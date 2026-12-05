@@ -9,12 +9,13 @@
 
 Hold the full comparison. The best analytic target in the bounded search is
 =u=3/2= (Fricke partner =18=), with elliptic model
-\(y^2=x^3-3024x-26136\). Its symmetric fifth has positive sign, full
-mod-seven elliptic image, and two concrete primes at which to try measuring
-the Fano classes. Its central order is unknown. Even the independent
+\(y^2=x^3-3024x-26136\). The quintic sign is positive, and the elliptic mod-seven image is full.
+The bounded graph pilot gives rows (4,3) and (0,5) modulo seven, proving
+that the seven-adic Selmer rank is at least two on this fibre. The exact
+Selmer rank and the analytic order are open. Even the independent
 eight-digit central-value recipe asks for 1.89 billion terms.
 
-There is also a useful control with the complementary advantage.
+There is a second lower-bound control that reuses the seed measurements.
 At =u=78/25= the two existing graph certificates specialize with independent
 rows. This gives a seven-adic Selmer lower bound of two on a different
 rational isogeny class without computing another Fano surface. Its quintic
@@ -99,8 +100,8 @@ at 97. The two marking pairs have square roots
 requires good reduction, finite split markings off the excluded chart
 values, and residue 2 or 6 modulo seven. It tests primes from 11 through
 251. For =u=3= it finds no eligible prime in that range. These are
-preconditions for a measurement. Neither row has been measured on either
-candidate. At =u=5= even the prime selection remains to do.
+preconditions for a measurement. The bounded pilot below supplies the two
+rows at =u=3/2=. At =u=5= even the prime selection remains to do.
 
 For each candidate, two rows with unit determinant give the lower bound.
 For an integral basis one still needs the upper bound on that fibre. In
@@ -112,6 +113,51 @@ vanishing also uses a separate packet comparison and reciprocity argument.
 The generic independence theorem supplies neither conclusion at a
 specified rational point. [[file:../../papers/sym5-fano-selmer/sections/05-integral-basis.tex][How the two bounds give the basis]] ·
 [[file:../C1331/report--order-two-proof-and-dependencies.org][What the seed vanishing uses]]
+
+** Measured graph rows at u=3/2 (4 December 2026)
+:PROPERTIES:
+:ID: org:01a244a2-67ab-70de-b6e7-96cfdc9453ec
+:ADDED: [2026-12-04 Fri 22:17]
+:END:
+
+For \(T=\operatorname{Sym}^5 T_7(E)(-2)\) on the displayed minimal curve,
+the two Fano classes span a primitive rank-two submodule of
+\(H^1_f(\mathbf Q,T)\). The prime-to-seven isogeny and rational half-traces
+are taken in the conventions of Paper B. Local target generators are the
+lexicographically first affine points of order seven.
+
+| p | #E(F_p) | Target generator | A (point; log mod 7) | B (point; log mod 7) |
+|---+---------+------------------+----------------------+----------------------|
+| 167 | 168 | (13,83) | (64,87); 4 | (64,80); 3 |
+| 223 | 231 | (0,63) | O; 0 | (130,65); 5 |
+
+For each marked root the detector is eight times the dot product of the five
+raw logs with (0,2,2,5,3). At 167 the two z-markings both give 2 and the
+two w-markings both give 6. At 223 the corresponding logs are 0,0 and 2,2.
+These are root logs. On the common minimal model, a root generator maps
+with multiplier (2,4) for (z,w) at 167, and (1,6) at 223. Taking the
+half-sums gives the table. Both signs were evaluated separately. The
+summation domains contain 1,247,964 lines counted across markings and
+twists. Their individual membership and counts were checked, and the
+orbit evaluation made 388,000 transverse chord comparisons.
+[[file:graphs/rows.json][Row certificate]] · [[file:graphs/README.org][Replay and normalization]]
+
+By the graph-functional theorem the table gives linear functionals of the
+global classes modulo seven. Its determinant is \(20\equiv6\pmod7\).
+Thus no nonzero pair of coefficients modulo seven annihilates both rows.
+The good Frobenius at 11 has \(\det(1-F\mid T/7)=6\); this rules out
+invariant seven-power torsion in \(V/T\), where \(V=T\otimes\mathbf Q_7\).
+Consequently \(H^1(\mathbf Q,T)\) injects into \(H^1(\mathbf Q,V)\).
+The projected cycle classes satisfy the rational finite conditions by the
+good-reduction cycle-class theorem at seven and local vanishing away from
+seven, as in Paper B. The integral Selmer lattice is their finite-condition
+inverse image. Independence modulo seven persists in this lattice: a
+relation in its reduction would also be one in global cohomology.
+Over \(\mathbf Z_7\) two such elements extend to a basis of their ambient
+finite free lattice. This proves the primitive lower bound and leaves the
+complementary rank undetermined.
+[[file:../../papers/sym5-fano-selmer/sections/03-independence.tex][Graph theorem]] ·
+[[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex][Local conditions and cycle classes]]
 
 ** A named control where the lower bound already follows
 :PROPERTIES:
@@ -187,11 +233,8 @@ before funding geometric frame work. [[file:../C1345/analytic/README.md][Seed cu
 :ADDED: [2026-12-04 Fri 22:03]
 :END:
 
-- Approve at most a bounded witness pilot at 167 and 223 on =u=3/2=:
-  check smooth specialization and recover the two rows. A unit determinant
-  makes the named fibre a lower-bound example at the smallest positive-sign
-  conductor in the scan. A zero determinant means this pair of tests did
-  not establish independence. It does not disprove independence.
+- The authorized graph pilot is complete at =u=3/2=. It establishes the
+  rank-two lower bound. Stage 2 remains on hold.
 - For a basis-normalized leading term, establish a credible upper-bound
   route as well as a resource-bounded analytic method. An exploratory
   regulator on the span of A and B would have a weaker interpretation. Before
@@ -211,7 +254,7 @@ before funding geometric frame work. [[file:../C1345/analytic/README.md][Seed cu
 |----------+--------------------------------------|
 | Why does the smallest elliptic conductor point to the wrong target? | The comparison needs even quintic sign, and the analytic budget follows the quintic conductor. Ordering by the elliptic conductor enforces neither condition. |
 | Can the existing graph witnesses detect a genuinely different fibre? | Yes at 78/25. The two triangular rows survive independent local sign changes. A further good Frobenius rules out a torsion explanation. |
-| What would the first new graph calculation settle at 3/2? | A unit determinant at 167 and 223 would certify two independent classes. Either a zero row or parallel rows would leave other detectors open. |
+| Which combination did the first row miss at 3/2? | At 167 the points are negatives, so the row kills A+B. At 223 the same sum has log 5. The joint kernel over the residue field is zero. |
 | Could a rank-two regulator already be called a leading term? | Exact order two also needs central vanishing and a nonzero quadratic coefficient. A positive functional-equation sign permits order zero and higher even orders. |
 
 * Replay and source scope

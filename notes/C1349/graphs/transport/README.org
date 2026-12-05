@@ -1,0 +1,31 @@
+#+title: Local transport control for the two-prime graph pilot
+
+At =u=3/2= the source parameters are =z=261= and =w=81/29=.  The
+quotient of the =z= root by the order-three subgroup with kernel abscissa
+=3(z-5)(z+27)= has short coefficients equal to those of
+=E: y^2=x^3-3024x-26136= multiplied by =96^4= and =96^6=. The =w= root
+is the same quotient scaled by =c=1/58=. The =z= map includes the
+geometric factor 9; the =w= map uses the inverse scaling. The half-trace
+is four times the sum of the two marked images on seven-torsion.
+
+The exact control compares every point in the two root seven-torsion
+subgroups with PARI's independently computed isogeny and group law. The
+common target generators are =(13,83)= at 167 and =(0,63)= at 223. Unit
+root logs transport to =(2,4)= for =(z,w)= at 167 and =(1,6)= at 223.
+The half-trace of a unit in one marking, with zero in the other, has logs
+=(1,2)= and =(4,3)= respectively. Equal unit inputs in both markings give
+the original transport factors. The point at infinity maps to infinity.
+
+#+begin_src sh
+nix shell nixpkgs#pari -c env PYTHONDONTWRITEBYTECODE=1 python3 notes/C1349/graphs/transport/control.py | cmp - notes/C1349/graphs/transport/control.json
+#+end_src
+
+=verify.py --detectors notes/C1349/graphs/transport/detectors.json= takes
+eight raw graph JSON files as positional arguments, four per prime. It
+checks root models, orders, marked parameters, seven-primary generators,
+class shape, the supplied detector relations, both group maps, half-traces,
+target logs and the determinant. The reducer produced the same coefficients
+at both primes. A nonzero determinant proves independence only conditional
+on correctness of the raw fixed-line sums, detector and geometric transport
+identities, smooth marked cubic threefolds, and the relevant genus-two curve
+hypotheses. This verifier does not independently establish those conditions.

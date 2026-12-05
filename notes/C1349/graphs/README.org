@@ -1,0 +1,89 @@
+#+title: Replay of the two graph evaluations on the fibre u = 3/2
+#+date: 2026-12-04
+
+The two rows in [[file:rows.json][the certificate]] use the minimal curve
+\(E:y^2=x^3-3024x-26136\). Rows are ordered by prime (167, 223) and
+columns by rational Fano cycle (A, B). Each target generator is the
+lexicographically first affine point of order seven. All logarithms,
+determinants and ranks in the certificate are over \(\mathbf F_7\).
+
+* Checking the evidence
+
+Run from the Othello repository root. Use the pinned Nix Ergodis toolchain,
+a matching Ergodis rlib, PARI/GP 2.17.3, Singular 4.4.1, SageMath 10.9
+and a C compiler. The default Ergodis library and RPC paths can be
+overridden by =ERGODIS_RLIB= and =ERGODIS_RPC=.
+
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c nix shell nixpkgs#pari nixpkgs#singular -c bash notes/C1349/graphs/replay.sh check
+nix develop ~/src/ergodis/nix -c nix shell nixpkgs#sage -c bash notes/C1349/graphs/replay.sh domains
+#+end_src
+
+The first replay verifies the manifests, recomputes the projective
+smoothness and quotient checks, independently checks the transported
+seven-torsion points with PARI, and assembles the two graph rows from
+the stored fixed-line sums. It tests the resulting matrix by exact
+Ergodis elimination and by enumerating all 49 pairs of coefficients.
+
+The second replay regenerates the lines for all eight markings and four
+nonidentity conjugacy classes per marking. It tests the unpolarized
+descended cubic at four distinct points on every proposed projective
+line. A binary cubic vanishing at all four vanishes on the line. The
+distinct reduced echelon representatives attain the Lefschetz counts
+calculated from the independently checked elliptic traces. Thus the
+enumerator supplies the entire domain of each sum. Each domain has a
+SHA-256 digest of its sorted ten-byte reduced echelon representatives.
+
+To regenerate a marked sum, for example:
+
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c nix shell nixpkgs#sage -c bash notes/C1349/graphs/replay.sh marking 167 z 42
+#+end_src
+
+Use the same command once for each of the following arguments.
+
+| p | Source | Signed markings |
+|---+--------+-----------------|
+| 167 | z | 42, −42 |
+| 167 | w | 108, −108 |
+| 223 | z | 22, −22 |
+| 223 | w | 133, −133 |
+
+The extra seed control uses =marking 23 z 9=. Each production marking
+has its own output and resource guard. Apply the supervisor's heavy-run
+gate to any longer combined schedule. [[file:measure/replay.sh][Marked-sum commands]]
+
+* Normalization and trust boundary
+
+With \(z=261\), \(w=81/29\), the two marking pairs live in the same
+quadratic field. At both test primes the elliptic group order has
+seven-adic valuation one, and the two markings split. For each class of
+twisted fixed lines, the evaluator reconstructs the five star coordinates
+from conic incidences, checks additional available edges and a transverse
+chord on the orbits where that chart applies, checks Frobenius
+compatibility, and sums. At 167 the group has full rational two-torsion.
+Doubling every edge kills any two-torsion translation in the triangle
+relations; multiplying the resulting seven-primary logs by four recovers
+the original normalization. The selected root-group element has exact
+order seven in this calculation even if the full group is noncyclic.
+[[file:measure/marked_sums.py][Measurement]] ·
+[[file:geometry/README.md][Smoothness, incidence charts and counts]]
+
+For both primes the fixed-line detector in Paper B, Section 3, has row
+\((0,2,2,5,3)\). The factor eight accounts for the cup form and for taking
+the difference with inversion. Transport the first source by nine times
+the normalized Vélu map of degree three and the second by the reciprocal
+isomorphism of scale \(1/58\). Trace the two markings with coefficient
+\(1/2=4\bmod7\), then identify the quotient with the minimal model using
+scale 96. The independent PARI calculation checks the transport on each
+element of each seven-primary line. A second assembly applies the resulting
+scalar factors directly to the raw graph logs.
+[[file:transport/README.org][Transport control]] ·
+[[file:../../../papers/sym5-fano-selmer/sections/03-independence.tex][Graph-functional theorem and detector]]
+
+The arithmetic interpretation imports Paper B's specialization,
+fixed-line evaluation, isogeny transport and finiteness of projected
+cycle classes under good reduction at seven. The computations test the
+finite-field hypotheses on this fibre. The independent line and elliptic
+checks share the marked pencil and theorem with the evaluator. The
+certificate describes only the two named graph maps.

@@ -72,3 +72,25 @@ seven-adic Selmer lower bound of two, at far greater analytic cost.
 Hold the full comparison. May a bounded two-prime graph pilot at 167 and
 223 be run on =u=3/2= before any commitment to Stage 2? The direct
 eight-digit central-value recipe alone asks for 1.89 billion terms.
+
+Supervisor decision: the bounded pilot at 167 and 223 is approved. Stage 2
+stays on hold.
+
+** DONE Measure the two graph rows at u=3/2
+:PROPERTIES:
+:ID: org:01a2449a-02a9-75e2-95d6-01f16637c693
+:ADDED: [2026-12-04 Fri 22:07]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 22:17] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+Evaluate the four split markings per prime on the common minimal elliptic
+curve, then compute the rank of the resulting two-by-two matrix modulo seven.
+
+Completed: the target rows at 167 and 223 are (4,3) and (0,5), with
+determinant 6 modulo seven. The two Fano classes span a primitive
+rank-two submodule of the seven-adic Selmer lattice. The complementary
+rank and analytic order remain open. [[file:graphs/README.org][Graph certificates and replay]] ·
+[[file:report--second-fibre-feasibility.org][Updated feasibility report]].
