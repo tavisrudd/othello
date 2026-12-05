@@ -688,5 +688,15 @@
     "cautions": "The common evaluation unit must agree on both split marking traits. The assertion determines primitivity, not the two-cycle index.",
     "statement_sha256": "b2717852d6a450929ed031bc5f2df86b1996e246601218e88a0b9b1fb1161c64",
     "terminal_sha256": null
+  },
+  "prop:other-fibre-central": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "E at u=3/2 with coefficients [0,0,0,-3024,-26136] and L(Sym^5 E,3) in arithmetic normalization",
+    "hypotheses": "PARI/GP 2.17.3 supplies the symmetric-fifth conductor, root number, gamma shifts and bad Euler denominators at 2, 3 and 29. Continuation and the functional equation follow from symmetric-power automorphy.",
+    "conclusion": "The certified interval is [-4.251303,4.251293] times 10^(-10) at cutoff 20 billion.",
+    "cautions": "Zero belongs to the interval. The exact central order is open. The independent trace checks cover all good primes below the cutoff.",
+    "statement_sha256": "ed7c414e7112119afb25814b497286d6f8bc649b1f7616a1854013f8bd1bdb67",
+    "terminal_sha256": null
   }
 }

@@ -12,10 +12,11 @@ Hold the full comparison. The best analytic target in the bounded search is
 \(y^2=x^3-3024x-26136\). The quintic sign is positive, and the elliptic mod-seven image is full.
 The bounded graph pilot gives rows (4,3) and (0,5) modulo seven, proving
 that the seven-adic Selmer rank is at least two on this fibre. The exact
-Selmer rank and the analytic order are open. The 1.89-billion-term central-value run returned −2.743 × 10⁻⁹ and
-−4.048 × 10⁻⁹ on its two weights. The result is consistent with zero
-at eight decimal places; the total numerical error is uncertified.
-[[file:central/full-result/merged.txt][Two-weight result]] · [[file:central/full-result/replay.sh][Partition and sums replay]].
+Selmer rank and the analytic order are open. At cutoff 20 billion, a certified
+approximate functional equation places the central value in
+=[−4.251303, 4.251293] × 10⁻¹⁰= with the imported PARI local parameters.
+This interval includes zero and excludes both earlier SYMPOW estimates.
+[[file:../../papers/sym5-fano-heights/verification/family-central/README.md][Central-value certificate and replay]].
 
 There is a second lower-bound control that reuses the seed measurements.
 At =u=78/25= the two existing graph certificates specialize with independent

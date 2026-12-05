@@ -310,6 +310,9 @@ digraph dependencies {
   "prop:mixed-primitive-potential" -> "lem:mixed-frame-means" [label="uses"];
   "prop:mixed-primitive-potential" -> "lem:mixed-chen-periods" [label="uses"];
   "prop:mixed-primitive-potential" -> "prop:gu-reduction" [label="uses"];
+  "prop:other-fibre-central";
+  "prop:other-fibre-central" -> "NewtonThorne" [label="imports"];
+  "prop:other-fibre-central" -> "family-central" [label="evidence"];
   "prop:other-fibre-selmer";
   "prop:other-fibre-selmer" -> "Rudd" [label="imports"];
   "prop:other-fibre-selmer" -> "family-graphs" [label="evidence"];

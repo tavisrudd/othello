@@ -623,5 +623,17 @@
         "matched": "The rank is one. The optimal member 4400s1 has coefficients [0,1,0,67,263]. The second member 4400s2 has coefficients [0,1,0,-1933,32263]. Their isogeny degree is three."
       }
     ]
+  },
+  "NewtonThorne": {
+    "citation": "NewtonThorne",
+    "pinpoint": "Symmetric power functoriality for holomorphic modular forms, II, Theorem A and Corollary B (arXiv:2009.07180v2)",
+    "used": "Symmetric-fifth automorphy, hence analytic continuation and the functional equation for the non-CM rational fibre",
+    "conventions": [
+      {
+        "aspect": "arithmetic normalization",
+        "requirement": "weight-six functional equation with central argument three",
+        "matched": "At u=3/2 the elliptic curve has multiplicative reduction at 29. PARI supplies the local parameters in sym5.local."
+      }
+    ]
   }
 }

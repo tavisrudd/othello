@@ -105,14 +105,24 @@ rank and analytic order remain open. [[file:graphs/README.org][Graph certificate
   Agent: gpt-6.2-astra-high
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
-The two 1,890,058,240-term smoothings give −2.7429737044783641 × 10⁻⁹
-and −4.0479485972103121 × 10⁻⁹. Both round to zero at eight decimal
-places. The difference of 1.305 × 10⁻⁹ measures numerical stability;
-there is no total certified error bound at this cutoff. The result supports
-the rank-at-least-two prediction and leaves exact vanishing open.
-All eight workers succeeded in 21 min 47 s with largest worker RSS 24,320 KiB.
-[[file:central/full-result/merged.txt][Result]] · [[file:central/full-result/replay.sh][Replay of the terminal records]] ·
-[[file:central/README.md][Full-run recipe and error boundary]].
+At =u=3/2= the certified central value lies in
+=[−4.251303, 4.251293] × 10⁻¹⁰= with the imported PARI conductor, root
+number, gamma shifts and bad Euler factors. The proof at cutoff 20 billion
+includes the truncation tail, numerical errors and all good-prime traces.
+Zero is inside. The exact analytic order remains open.
+[[file:../../papers/sym5-fano-heights/verification/family-central/README.md][Certificate, bounds, and full evaluator commands]].
+
+The certificate and local input are from Ergodis C1621 at =ed6f46bd8=.
+The binary lower endpoint is −4.251302317… × 10⁻¹⁰. The lower endpoint
+in the paper rounds outward. The certified tail contribution is below
+3.922 × 10⁻¹⁰. The independent trace checks combined the checked prefix
+and extended range. Full regeneration at the larger cutoff takes about
+70 minutes and was not repeated for this fold-in.
+[[file:~/src/ergodis-private/notes/C1621/report-implementation.org][Implementation and production run]].
+
+The earlier SYMPOW estimates at 1,890,058,240 terms both fall outside
+the certified enclosure. Their sharded sums remain as historical checks.
+[[file:central/full-result/merged.txt][Original sums]] · [[file:central/README.md][Original run]].
 
 The supervisor authorized this central-value test alone. The direct
 eight-digit SYMPOW recipe uses 1,890,058,240 terms with two smoothing

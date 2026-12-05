@@ -103,7 +103,7 @@ The [evidence registry](evidence.json) records what each current command regener
 
 The [graph bundle](family-graphs/README.md) checks the rows at 167 and 223 on the rational fibre $`u=3/2`$. The [specialization replay](family-transfer/README.md) transports the published rows at 23 and 97 to $`u=78/25`$ and checks the Frobenius and root-number data for both fibres. Each pair gives a Selmer lower bound of two.
 
-The [central-sum replay](family-central/README.md) combines the eight retained worker records at $`u=3/2`$ for two choices of smoothing. The reported stability has no certified total error bound.
+At $`u=3/2`$, the certified symmetric-fifth central value lies in $`[-4.251303,4.251293]\times10^{-10}`$ with PARI local data and a cutoff of 20 billion. The fast replay checks the stored endpoints and trace coverage. Full regeneration and independent trace verification use the external FLINT-enabled evaluator. [Central-value certificate and commands](family-central/README.md)
 
 The [CM anchor replay](cm-anchor/) computes the target curve and the signs of its three Hecke factors. Its derivative evaluations give numerical evidence for three simple zeros. The projector and height identities are derived in the manuscript.
 

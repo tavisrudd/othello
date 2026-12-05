@@ -42,6 +42,8 @@ N^2/s=2^{10+k_2+j_2}.
 
 The computed five-primary index cancels the remaining explicit factor of five. The criterion still requires $`v_5(N)=v_5(s)/2`$. At two, square order of the two-primary group would force $`k_2+j_2`$ to be even if the leading-term equality holds at $`q_0`$. This parity prediction remains open.
 
+At the distinct fibre $`u=3/2`$, the symmetric-fifth central value lies in $`[-4.251303,4.251293]\times10^{-10}`$ using the stated PARI local data. This interval contains zero. The exact analytic order remains open. [Certificate and replay](verification/family-central/README.md)
+
 ## Reproducing the results
 
 From this directory, `make release-check` builds the manuscript, compares its PDF with a fresh pinned build, checks the portable finite certificates and runs the fast Green, analytic endpoint and arithmetic checks. The [verification guide](verification/README.md) covers dependencies, the full Green continuation and the native geometric replays.

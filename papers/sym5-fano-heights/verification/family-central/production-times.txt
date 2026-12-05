@@ -1,0 +1,6 @@
+value: Elapsed (wall clock) time (h:mm:ss or m:ss): 1:10:16
+value: Maximum resident set size (kbytes): 57312
+value: Exit status: 0
+verify: Elapsed (wall clock) time (h:mm:ss or m:ss): 1:14:57
+verify: Maximum resident set size (kbytes): 45956
+verify: Exit status: 0

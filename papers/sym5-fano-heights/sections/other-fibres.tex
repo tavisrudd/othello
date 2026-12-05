@@ -55,11 +55,34 @@ as in \cite[\S4, local conditions and cycle classes]{Rudd}.
 For each fibre the symmetric-fifth root number is \(+1\). The functional
 equation permits a nonzero central value, whereas the Bloch--Kato rank
 conjecture predicts \(\operatorname{ord}_{s=3} L(\Sym^5 E_u,s)\ge2\).
-At \(u=3/2\), two smoothings of the central sum, each truncated at
-\(1{,}890{,}058{,}240\) terms, give \(-2.74\times10^{-9}\) and
-\(-4.05\times10^{-9}\). Both round to zero to eight decimal places.
-Their difference in absolute value, \(1.3\times10^{-9}\), measures
-sensitivity to the smoothing. There is no certified total error bound.
-These values are consistent with the predicted order of at least two.
-Exact central vanishing and the exact Selmer dimension remain open at
-both fibres.
+
+\begin{proposition}\label{prop:other-fibre-central}
+\coverage{absent}\imports{NewtonThorne}\evidence{family-central}
+For \(E_{3/2}:y^2=x^3-3024x-26136\), use the symmetric-fifth local
+data from PARI/GP 2.17.3. They consist of conductor \(317499070821433344\), root
+number \(+1\), real gamma shifts \((-2,-1,-1,0,0,1)\), and Euler
+denominators \(1,1,1-T\) at \(2,3,29\), respectively.
+With these inputs,
+\[
+ L(\Sym^5 E_{3/2},3)\in[-4.251303,\,4.251293]\times10^{-10}.
+\]
+\end{proposition}
+\begin{proof}
+At 29 the curve has multiplicative reduction and hence has no complex
+multiplication. Symmetric-power automorphy supplies continuation and
+the functional equation \cite[Theorem~A and Corollary~B]{NewtonThorne}.
+We use \texttt{lfunsympow} and \texttt{lfuneuler} for the stated local
+data. For every good prime below \(M=2\times10^{10}\) the trace was
+independently checked by point orders in the Hasse interval, with direct
+point counts below 1000. The good Euler polynomials then give the
+prime-power coefficients exactly. For smoothing parameter one, the
+truncated approximate functional equation gives a sum of absolute value
+at most \(3.3\times10^{-11}\), including kernel and rounding errors.
+The coefficient tail contributes at most \(3.922\times10^{-10}\).
+The displayed interval rounds outward the two endpoints obtained by
+adding the tail to the signed truncated sum. The certificate and its
+replay are in \path{verification/family-central/}.
+\end{proof}
+The enclosure contains zero and is consistent with the predicted
+central vanishing. Exact central vanishing and the exact Selmer
+dimension remain open at both fibres.

@@ -1,0 +1,5 @@
+framing=ok source=ok
+replay=identical
+mesh_samples=64 within_bounds=ok
+traces_proved=93082319 bad_primes=3 seconds=331.3
+check=pass
