@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1343
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-04: significance of Paper B plus heights note after C1341 Stage B; any priority wording needs a ledger row first
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-04 Fri 19:13]
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+- Card state STARTED → DONE [2026-12-04 Fri 19:27]
+  Note: Audit notes/C1343/report.org: no predecessor located (to our knowledge, MathSciNet not covered) for (1) explicit higher-codim BB leading-term numerical check, (2) central rank-two BB height determinant, (3) symmetric power of an elliptic curve. Nearest: Golyshev 2023, Golyshev-Kerr 2024, A'Campo-Bekki-Horawa 2612.03407 (non-central Beilinson, rank two, 100 digits). Ledger wording proposed, not applied.
   Agent: opus-5.5-medium
   Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
@@ -53,15 +57,20 @@ power of an elliptic curve. Each verdict is one of: pre-empted (cite),
 no predecessor located (with coverage), or undetermined. The report proposes
 ledger-row wording; it does not edit any paper or ledger.
 
-* TODO Literature audit: prior numerical verifications of Beilinson-Bloch-Kato leading terms with explicit higher-codimension cycles (precedent for the 176c2 Sym^5 rank-two regulator match)
+* DONE Literature audit: prior numerical verifications of Beilinson-Bloch-Kato leading terms with explicit higher-codimension cycles (precedent for the 176c2 Sym^5 rank-two regulator match)
 :PROPERTIES:
 :ID: org:01a243fa-5878-7513-9380-5392cd33dd75
 :ADDED: [2026-12-04 Fri 19:13]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 19:27] \\
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Outcome: the audit report [[file:report.org][report.org]] with three verdicts, read depth on
+all sources, forward-citation sets under forward-sets/, and proposed ledger
+wording. Stop condition: verdicts reached or about 90 minutes spent.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.

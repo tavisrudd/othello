@@ -1,0 +1,333 @@
+#+title: C1343 report: prior numerical Beilinson–Bloch leading-term checks with explicit higher-codimension cycles
+#+date: 2026-12-04
+
+* Opening summary
+:PROPERTIES:
+:ID: org:01a243fa-5878-7513-9380-c1343a000001
+:END:
+
+Question. Before the 176c2 result, did anyone numerically verify a Beilinson–Bloch(–Kato)
+leading-term or height-versus-central-derivative prediction using explicit homologically trivial
+algebraic cycles of codimension at least two? The 176c2 result is the one recorded in
+=notes/C1341/report--stage-b.org=: Sym^5 h^1(E), cycles A and B on E^5 in codimension 3,
+analytic order two at s = 3, a 2x2 height regulator R, and
+L''(Sym^5 E,3)/(2 Omega) = R/(2^13 11^3) to 31 significant digits. That result is internal
+evidence taken from the brief. This audit does not re-check it.
+
+Verdicts (each gated by MathSciNet = NOT COVERED, so "to our knowledge" is mandatory):
+
+1. *Any explicit higher-codimension numerical leading-term or height-versus-L′ check at all:*
+   **no predecessor located**, with two qualifications that the ledger wording must carry.
+   (a) The nearest predecessor is Golyshev 2023 (arXiv:2308.10813; Experimental Results,
+   DOI 10.1017/exp.2023.15). It numerically compares L′(M,2) of rank-4 weight-3 hypergeometric
+   Calabi–Yau motives, presumed to have analytic rank 1, with an archimedean "height" built
+   from biextension period minors. The ratios are found rational to about 10 digits. Golyshev
+   does not exhibit a cycle: the class c_{z0} in CH^2 is only "signalled" through the Beilinson
+   rank conjecture. Only the archimedean component is used, under the assumption that the
+   chosen z0 has no non-archimedean contribution. So Golyshev 2023 pre-empts any wording such
+   as "first numerical Beilinson–Bloch central-derivative check beyond abelian type". It does
+   not pre-empt wording that requires *explicit algebraic cycles* together with a *full*
+   height pairing.
+   (b) Rank-one height = c·L′ *theorems* in higher codimension already exist: Zhang 1997 for
+   Heegner cycles on Kuga–Sato varieties, then Qiu, Lilienfeldt–Shnidman, and
+   Yuan–Zhang–Zhang for Gross–Kudla–Schoen cycles. These are proved identities, not numerical
+   checks, and the claim must not read as "first height–L-derivative relation in higher
+   codimension". No published numerical evaluation of such a height against L′ was located.
+   Laga–Shnidman and Bloch–de Jong–Sertöz relate cycle heights to Néron–Tate heights
+   (abelian-type motives h^1(B)(−1)). Those reduce the leading-term question to the Birch and
+   Swinnerton-Dyer conjecture (BSD), and neither paper compares with an L-value.
+2. *Analytic rank at least two with a regulator determinant:* **no predecessor located.**
+   Buhler–Schoen–Top 1997 has eleven symmetric-cube cases with a cycle-rank lower bound of two
+   and numerically computed leading L-terms, but it computes no height. Golyshev–Kerr 2024
+   (arXiv:2409.19549) computes 2x2 Beilinson *regulator* determinants for explicit higher Chow
+   cycles. Those are K_4/K_2 classes at non-central points (L″(M,0), L′(M,0), L′(M,1)): that is
+   Beilinson's conjecture, not the central Beilinson–Bloch height. A'Campo–Bekki–Horawa
+   (arXiv:2612.03407v1, 2 Dec 2026, source #28) is the closest rank-two predecessor. It studies
+   ∧^2 h^1(C) ≅ h^2(Jac C) for genus-2 curves over Q. It constructs explicit classes in
+   H^3_M(C^2, Q(2)), that is, higher Chow / K_1 classes, not homologically trivial cycles in
+   CH^p(X)_0. It matches L″(M_std(C),1) against a regulator determinant with two motivic
+   columns, up to a rational factor of small height, to 100 digits certified by ball arithmetic.
+   This holds for 41 of the 87 genus-2 curves of conductor below 1000 with Néron–Severi rank 1,
+   and the conjecture is proved for five modular curves. The motive has weight 2, so s = 1 is not
+   the centre (3/2); the paper itself calls this Beilinson's conjecture. It therefore pre-empts
+   any unqualified phrasing such as "first rank-two numerical check of a Beilinson-type
+   leading-term conjecture", and it exceeds our precision (100 against 31 digits). It does not
+   pre-empt the central-point / height-pairing / homologically-trivial-cycle version.
+   Candelas–de la Ossa–McGovern 2025 meet a central rank-1 weight-4 case and state that computing the height regulator is
+   "beyond us".
+3. *For a symmetric power of an elliptic curve:* **no predecessor located.** Buhler–Schoen–Top
+   (Sym^3: vanishing order versus cycle rank, no heights) and Martin–Watkins (L-functions only,
+   per the C1339 audit) are the nearest works.
+
+Read depth. *One* source was read at full text (Golyshev 2023, arXiv v1). Ten were read in
+part, the tenth being A'Campo–Bekki–Horawa (#28): its load-bearing sections (abstract, all of
+§1, all of §6, the full bibliography, and the Appendix A table header) were read, but not
+§§2–5, 7 or the full tables, so it is recorded as partial and the full-text count stays at one. The rest are secondary only or abstract/metadata only, as marked in the source table.
+Six forward-citation sets were enumerated on all three services, and the largest set of each was
+screened. The Buhler–Schoen–Top set is reused from C1339. Every negative is a bounded negative
+over the coverage stated below.
+
+Strongest predecessor overall: *Golyshev 2023* for verdict 1, and *A'Campo–Bekki–Horawa 2026* for the
+rank-two determinant shape in verdict 2 (explicit classes, 100 digits, but non-central Beilinson
+regulators), with *Golyshev–Kerr 2024* as the earlier non-central 2x2 precedent. *Buhler–Schoen–Top 1997* is the strongest
+predecessor for verdicts 2 and 3 (rank-two cycle evidence for Sym^3, with no heights).
+
+* Source table
+:PROPERTIES:
+:ID: org:01a243fa-5878-7513-9380-c1343a000002
+:END:
+
+Cache keys refer to =/tmp/persistent/tavis/lit-search/=. "Keyword search" means a mechanical
+=grep= over the full pdftotext extraction. It is recorded separately from the read depth, which
+covers only the sections actually read.
+
+| #  | Source                                                                                                                   | Read depth                                                                                                                                                                                                                              | Access / version                                                                                                                                                                                       | Bearing                                                                                                                                                                                                                                                          |
+|----+--------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1  | V. Golyshev, /On L-derivatives and biextensions of Calabi–Yau motives/, arXiv:2308.10813                                 | full text                                                                                                                                                                                                                               | arXiv v1 (21 Aug 2023). Cache =arXiv:2308.10813=, SHA-256 =bbe8264ff7834afd89df26520422ffe864a415dbd197cfb1492bcaf837bde70e=. Published Experimental Results version (DOI 10.1017/exp.2023.15; Crossref lists vol. 4, 2023) **not read** | Closest predecessor for verdict 1. §7: archimedean height of an unexhibited c_{z0} in CH^2_0, assumed to have no non-archimedean part. §8 table: r(z0) = L′(M,2)/(Γ̃(0)·det minor) is "?"-rational to about 10 digits. Rank 1 only, scalar, Deligne-period normalization up to Q^×.                              |
+| 2  | V. Golyshev, M. Kerr, /The arithmetic of Calabi–Yau motives and mobile higher regulators/, arXiv:2409.19549              | partial: abstract, Theorems A–B statements, introduction through the outline (pp. 1–5)                                                                                                                                                  | arXiv v2 (13 Dec 2024). Cache =arXiv:2409.19549=, SHA-256 =2759eef1ea74eb7f5281e68555b21fdbb1c6de7e784cf6542da533b0a3e64c60=                                                                          | Explicit K_4 / K_2 higher Chow cycles; 2x2 Beilinson regulator determinants; numerical rationality of L″(M_t,0)/r(t) and L′(M_t,0)/r(t). Non-central: Beilinson, not Beilinson–Bloch heights. Calls itself the first verifications of Beilinson's First Conjecture for families of Sp4 motives in higher weight. It cites [Go23] for the rank-1 CH^2(X,0) ("BSD") regulators. |
+| 3  | P. Candelas, X. de la Ossa, J. McGovern, /Classical weight-four L-value ratios as sums of Calabi–Yau invariants/, arXiv:2410.07107 | partial: abstract, introduction p. 2, §3 passage "Shimura's theorem and the Beilinson–Bloch conjectures"                                                                                                                                 | arXiv v2 (6 Jan 2025). Cache =arXiv:2410.07107=, SHA-256 =28f875a26761506754c9af416c94512a154034e98c9ffc218353bcf29c8e3a46=                                                                           | Central rank-1 weight-4 L′_{33.4.a.b}(2) for a Calabi–Yau (Reye congruence / AESZ22). Verbatim: "Unfortunately it is beyond us to compute this regulator at this time." This is direct evidence that no such computation existed in that community as of 2025.                        |
+| 4  | S. Bloch, R. de Jong, E. C. Sertöz, /Computing heights via limits of Hodge structures/, arXiv:2208.00017                  | partial: abstract, §§1.1–1.3                                                                                                                                                                                                            | arXiv v2 (2 Mar 2023). Cache =arXiv:2208.00017=, SHA-256 =6e9383aa42557746ec132771f3d80535445999f73fc3a6838e878949ecf1688f=. Published DOI 10.1080/10586458.2023.2188318 not read                    | Computes Beilinson–Bloch heights of the ruling difference on a nodal cubic threefold (equal to a Néron–Tate height on a sextic curve under a regular-model hypothesis). No L-value comparison; the keyword search found one hit for "derivative", not an L-derivative. Verbatim: "As far as we know, no general technique exists that is able to handle height computations in higher dimensions." |
+| 5  | J. Buhler, C. Schoen, J. Top, /Cycles, L-functions and triple products of elliptic curves/, DOI 10.1515/crll.1997.492.93 | partial: abstract and pp. 93–95 (introduction), Remark 9.4; plus a keyword search of the complete 44-page OCR                                                                                                                             | Journal version, cache =10.1515/CRLL.1997.492.93=, SHA-256 =7c507e928c427a9466d4923845c676cddec08de19f10f408ed6f7dc303cd21d8=, scanned. The text was produced by tesseract OCR in this task (scratch only, not cached). OCR passages were *not* checked against page images, but the passages relied on agree with C1339's web-rendered read of pp. 93–95 | Sym^3, 76 curves; in 11 the cycle-rank lower bound is 2; "empirical" vanishing orders; leading terms L^{(r)}(2) computed numerically (§7, §9 tables). In the OCR, "height" occurs only in reference-list titles and "regulator" only in [Friedman] (number fields). No height computation or leading-term–height comparison. |
+| 6  | J. Laga, A. Shnidman, /Ceresa cycles of bielliptic Picard curves/, arXiv:2312.12965                                       | partial: abstract, §1.6, §§6.2–6.3                                                                                                                                                                                                      | arXiv v2 (19 Dec 2024). Cache =arXiv:2312.12965=, SHA-256 =b35be2eebd1a1ab99880483ce0f1c2d739b0b85c6a020584894e2cd7b11a9b91=. Published Crelle version not read                                       | h^3(J)^{μ6} ≅ h^1(E^Δ)(−1); the Beilinson–Bloch height is proportional to a Néron–Tate height. §6.2 states only the rank conjecture, which it shows is equivalent to weak BSD for E^Δ. Central L-values (§6) are about vanishing. No leading-term check.                                                                     |
+| 7  | E. Lupoian, J. Rawson, /Ceresa cycles of X_0(N)/, arXiv:2501.14060                                                       | partial: abstract, §§1.1–1.3, §7 (Gross–Kudla conjecture, Props. 7.6–7.7)                                                                                                                                                                | arXiv v3 (17 Oct 2026). Cache =arXiv:2501.14060=, SHA-256 =074132762382fd9de412c6ddf42963ff1a930007630c934821140af9e6ec7f87=                                                                          | States L′(F,2) = Ω(F)⟨Γ^3_F,Γ^3_F⟩_BB (Gross–Kudla). Proves only vanishing ⇔ vanishing, "by-passing any difficult height calculations". No height value.                                                                                                       |
+| 8  | M. Broe, /The Beilinson–Bloch conjecture for some non-isotrivial varieties over global function fields/, arXiv:2509.03602 | partial: abstract, §1, §7 (pp. 35–36)                                                                                                                                                                                                   | arXiv v3 (23 Feb 2026). Cache =arXiv:2509.03602=, SHA-256 =1a650ac11af6083d6fc4bc7d257b38c3536bed351f30cbae1740f3e342806831=                                                                         | Over F_q(t): proves the Beilinson–Bloch conjecture for some cubic threefolds and fivefolds, which there is equivalent to BSD for an intermediate-Jacobian abelian variety. Function field, abelian type, no numerical height.                                    |
+| 9  | T. Dokchitser, R. de Jeu, D. Zagier, /Numerical verification of Beilinson's conjecture for K_2 of hyperelliptic curves/, arXiv:math/0405040 | partial: abstract, §1 opening                                                                                                                                                                                                           | arXiv v2 (4 May 2005). Cache =arXiv:math/0405040=, SHA-256 =a9d5c2cce63f2351991789add5ac9cd213b9783b9cbb0e648313e314eadb3ccf=. Published Compositio version not read                                 | K_2 regulators of curves at s = 2: Beilinson's conjecture at a non-central point, not Beilinson–Bloch heights. Template only.                                                                                                                                                                                  |
+| 10 | C. Qiu, /Modularity and heights of CM cycles on Kuga–Sato varieties/, arXiv:2105.12561                                   | partial: abstract, §§1.1–1.2                                                                                                                                                                                                            | arXiv v2 (16 Jan 2024). Cache =arXiv:2105.12561=, SHA-256 =ab9f2e46b65ca4c1a00ee9bfeaa9483ce3f252c6b2330d92dbf40a99eab49288=                                                                          | Proved higher-weight general Gross–Zagier formula. Its Table 1 attributes the weight 2k > 2, X_0(N) Heegner case to S. Zhang (1997). Theorem, not a numerical check.                                                                                                                    |
+| 11 | S. Zhang, /Heights of Heegner cycles and derivatives of L-series/, Invent. Math., DOI 10.1007/s002220050179             | secondary only: Qiu (#10, partial) §1.1, and Lilienfeldt–Shnidman via C1339 (partial there); Crossref metadata for the DOI                                                                                                                    | Crossref record: Inventiones Mathematicae, published 1997-09-03                                                                                                                                         | Proved rank-one height = c·L′ for Heegner cycles of codimension k on Kuga–Sato varieties. Seed S3 below.                                                                                                                                                                  |
+| 12 | Gross–Zagier, /Heegner points and derivatives of L-series/                                                               | secondary only: Qiu (#10) §1.1                                                                                                                                                                                                          | —                                                                                                                                                                                                      | Divisor case (classical BSD). Excluded by the question.                                                                                                                                                                                                       |
+| 13 | D. Lilienfeldt, A. Shnidman, /Derivatives of Rankin–Selberg L-functions and heights of generalized Heegner cycles/, arXiv:2408.04375 | secondary only: C1339 =literature-audit.org= (partial read there: v1 intro and Theorem 1.1)                                                                                                                                          | —                                                                                                                                                                                                      | Proved rank-one formula for generalized Heegner cycles. Not numerical.                                                                                                                                                                                         |
+| 14 | Yuan–Zhang–Zhang, /Triple product L-series and Gross–Kudla–Schoen cycles/                                               | secondary only: C1339 =literature-audit.org= (partial read there: intro, Conj. 1.3.1, Thm. 1.3.2)                                                                                                                                       | —                                                                                                                                                                                                      | Proved rank-one height/L′ identity for Gross–Kudla–Schoen cycles under local hypotheses. Not numerical.                                                                                                                                                       |
+| 15 | Martin–Watkins, /Symmetric powers of elliptic curve L-functions/, arXiv:math/0604095                                    | secondary only: C1339 (partial there: intro, §§2, 5)                                                                                                                                                                                    | —                                                                                                                                                                                                      | L-function numerics for higher symmetric powers; no cycles or heights.                                                                                                                                                                                         |
+| 16 | K. Gu, /The Beilinson–Bloch heights of generalized Ceresa cycles/, arXiv:2609.33223                                       | secondary only: =papers/sym5-fano-heights/literature-audit.md= (partial there); plus keyword search here of the full extraction: zero hits for =L-function\vert{}L-series\vert{}L'(\vert{}derivative=                                    | Cache =arXiv:2609.33223=, SHA-256 =e0415711f5181a2bab22fdb8c6881a608d9056a55992eb5be53098dfbea2ca73=                                                                                                   | Height formula as an intersection number; no L-comparison.                                                                                                                                                                                                       |
+| 17 | R. Wang, /Explicit computation of the height of a Gross–Schoen cycle/ (PhD thesis, Leiden, 2022)                          | abstract/metadata only: Leiden repository item 3480450 landing page (WebFetch) and search-result snippets                                                                                                                                | Chapter PDFs requested at =scholarlypublications.universiteitleiden.nl/access/item%3A{3480444,3480445,3480449,3480450,3480347}/download= returned HTML (21205 bytes), not PDF. **Could not access**       | Computes ⟨Δ,Δ⟩ numerically for one plane quartic over Q (bad reduction at 29 and 163, per snippet). The abstract mentions no L-function comparison. Open gap (see Coverage).                                                                                             |
+| 18 | Ellenberg–Logan–Srinivasan, /Certifying nontriviality of Ceresa classes of curves/, arXiv:2412.02015                    | abstract/metadata only: web-search snippet                                                                                                                                                                                              | Cache =arXiv:2412.02015= (present, not opened here)                                                                                                                                                    | ℓ-adic non-triviality certification; not heights.                                                                                                                                                                                                              |
+| 19 | /Experiments with Ceresa classes of cyclic Fermat quotients/, arXiv:2112.00520                                           | abstract/metadata only: web-search summary; plus keyword search of the full extraction (only hit: numerical Abel–Jacobi image, p. ~24)                                                                                                 | Cache =arXiv:2112.00520=, SHA-256 =411b68feaa5d3e8036880af4f529da900a7ff445eff8f8c1242046467149155d=                                                                                                   | Order-of-vanishing and torsion evidence; no height.                                                                                                                                                                                                             |
+| 20 | /Heights of Ceresa and Gross–Schoen cycles/, arXiv:2407.01304                                                            | abstract/metadata only: web-search summary; plus keyword search (only BSD mentions in the introduction)                                                                                                                                 | Cache =arXiv:2407.01304=, SHA-256 =520f869f4125bf21265039eafcfb24e04183a8b6994d753b996e2ebe72b911fe=                                                                                                   | Positivity and variation in families; theoretical.                                                                                                                                                                                                            |
+| 21 | Goswami–Spelta, genus-3 Ceresa limit heights, arXiv:2604.01842                                                           | abstract/metadata only: web-search summary; plus keyword search (no L-derivative hit)                                                                                                                                                   | Cache =arXiv:2604.01842=, SHA-256 =0f2dd724bcc621322286aa8c61d980c5a122ff19c684341356a1a9b916690f20=                                                                                                   | Degeneration of archimedean heights; no L-values.                                                                                                                                                                                                              |
+| 22 | C. Schoen, /Complex multiplication cycles and a conjecture of Beĭlinson and Bloch/, Trans. AMS                           | abstract/metadata only: AMS and Duke listing via web-search summary                                                                                                                                                                     | Not fetched                                                                                                                                                                                            | Abel–Jacobi images of CM cycles as evidence for the rank conjecture; no height/L′ comparison is described.                                                                                                                                                 |
+| 23 | Darmon–Daub–Lichtenstein–Rotger, Chow–Heegner points via iterated integrals; Bertolini–Darmon–Prasanna, /Chow–Heegner points on CM elliptic curves and values of p-adic L-functions/ | abstract/metadata only: web-search snippets; BDP title in the OpenAlex citing list of S3                                                                                                                                        | Not fetched                                                                                                                                                                                            | Abel–Jacobi images of diagonal / generalized Heegner cycles give *points on E* (divisors, BSD), largely p-adic. Excluded.                                                                                                                                    |
+| 24 | Dummigan–Stein–Watkins, /Constructing elements in Shafarevich–Tate groups of modular motives/                           | abstract/metadata only: title in the S3 OpenAlex citing list                                                                                                                                                                            | Not fetched                                                                                                                                                                                            | Bloch–Kato at central *values* (rank 0); no heights.                                                                                                                                                                                                         |
+| 25 | /Algebraic cycles and values of Green's functions/ (2022; "Products of elliptic curves", 2025)                          | abstract/metadata only: titles in the S3 OpenAlex citing list                                                                                                                                                                           | Not fetched                                                                                                                                                                                            | The auditor's inference from the titles alone: these concern the Gross–Kohnen–Zagier algebraicity conjecture for higher Green's functions, not L′ comparisons. Not verified.                                                                                            |
+| 26 | Shnidman–Sweeting, /Griffiths non-vanishing in families of triple products of curves/, arXiv:2612.00332                 | secondary only: C1339 (abstract only there)                                                                                                                                                                                             | —                                                                                                                                                                                                      | Rank / non-vanishing only.                                                                                                                                                                                                                                       |
+| 27 | S. Bloch, /Height pairings for algebraic cycles/, DOI 10.1016/0022-4049(84)90032-x; A. Beilinson, /Height pairing between algebraic cycles/, DOIs 10.1007/bfb0078364 (LNM 1289) and 10.1090/conm/067/902590 (Contemp. Math. 67) | abstract/metadata only: Crossref and OpenAlex records (used as forward-citation seeds)                                                                                                                                                | —                                                                                                                                                                                                      | Formulations of the conjecture. Seeds S4–S6.                                                                                                                                                                                                                   |
+| 28 | L. A'Campo, H. Bekki, A. Horawa, /On a rank-two case of Beilinson's conjecture/, arXiv:2612.03407 | partial: abstract; all of §1 (Theorems 1.2, 1.3, 1.4, 1.7, 1.8, §1.9 and the AI-methodology note); all of §6 (numerics); full reference list [1]–[49]; Appendix A, Table 3 header and first rows | arXiv v1 (2 Dec 2026). Cache key =arxiv:2612.03407v1=, SHA-256 =a2ac2b0dd3f29bc9bbff111696158bd084783673c013f73dc9c3e3a3db498d8c= (verified here against =pdf/arxiv_2612.03407v1.pdf=). Source named by Tavis; added after the initial search | *Conjecture:* Beilinson's conjecture (higher regulator to Deligne cohomology), not Beilinson–Bloch heights. *Classes:* explicit α_P = (ΔC, φ∘π_1) − ({P}×C, φ∘π_2) − (C×{∞}, φ∘π_1) in H^3_M(C^2,Q(2)), built from torsion points and functions φ with div φ = N P − N∞, and combinations α(D) over torsion packets; integrality via Scholl's criterion (Theorem 4.15). *Motive:* ∧^2 h^1(C) ≅ h^2(A) of genus-2 Jacobians, through the rank-5 standard motive M_std(C). *Point:* L″(M_std(C),1), equivalent to the leading term at s = 2; weight 2, centre 3/2, so non-central. *Rank:* two (determinant R(D_1,D_2) with two motivic columns; Theorem 1.2 also has a constant column; the ϱ_Q = 2 variant uses one class). *Precision:* LLL relation π·c^+·c^−·L″ = q·det R found to 100 digits with certified ball arithmetic, for 41/87 curves of conductor < 1000 (§6.6, Theorem 1.3); a naive quadrature cross-check agrees to about 10 digits. *Proofs:* prediction proved for X_0(26), X_0(37), X_1(13), X_1(16), X_1(18) through Siegel units and Rankin–Selberg (Theorem 1.4). *Bibliography:* the only prior numerical Beilinson check it cites is Dokchitser–de Jeu–Zagier (#9); it cites no Beilinson–Bloch height computation. |
+
+* Pinned forward-citation sets
+:PROPERTIES:
+:ID: org:01a243fa-5878-7513-9380-c1343a000003
+:END:
+
+Queries, all run 2026-12-04 by HTTP GET:
+- OpenAlex count: =https://api.openalex.org/works/https://doi.org/<DOI>= (field =cited_by_count=).
+- Crossref count: =https://api.crossref.org/works/<DOI>= (field =is-referenced-by-count=).
+- Semantic Scholar count: =https://api.semanticscholar.org/graph/v1/paper/DOI:<DOI>?fields=title,citationCount=.
+- OpenAlex list: =https://api.openalex.org/works?filter=cites:<OpenAlexID>&per-page=200&cursor=…&select=id,doi,title,publication_year,abstract_inverted_index=.
+- Semantic Scholar list: =https://api.semanticscholar.org/graph/v1/paper/DOI:<DOI>/citations?fields=title,year,abstract,externalIds&limit=500&offset=…=.
+
+Every count query returned HTTP 200 and resolved to the expected title. The one exception is
+Semantic Scholar on 10.1090/conm/067/902590, which returned HTTP 404 with the body "Paper with id
+… not found". That is a record-not-indexed error, not an empty set. Seeds were resolved by
+pinned DOI; the DOIs of S3–S6 were first obtained from a Crossref bibliographic query, and the
+returned title, author and date were checked.
+
+| Seed | Work                                     | DOI                            | OpenAlex ID  | OpenAlex | Crossref | Sem. Scholar | Screened set (largest) | Records returned | With abstract |
+|------+------------------------------------------+--------------------------------+--------------+----------+----------+--------------+------------------------+------------------+---------------|
+| S1   | Bloch–de Jong–Sertöz 2023                | 10.1080/10586458.2023.2188318  | W4365448519  |        2 |        1 |            1 | OpenAlex               |                2 |             2 |
+| S2   | Golyshev 2023                            | 10.1017/exp.2023.15            | W4385345721  |        4 |        1 |            1 | OpenAlex               |                4 |             2 |
+| S3   | Zhang 1997                               | 10.1007/s002220050179          | W1985684082  |      111 |       46 |          110 | OpenAlex               |              106 |            79 |
+| S4   | Bloch 1984                               | 10.1016/0022-4049(84)90032-x   | W2087916801  |      101 |       44 |           80 | OpenAlex               |               96 |            77 |
+| S5   | Beilinson 1987 (LNM)                     | 10.1007/bfb0078364             | W2184907553  |      157 |       54 |          273 | Semantic Scholar       |              273 |           148 |
+| S6   | Beilinson 1987 (Contemp. Math.)          | 10.1090/conm/067/902590        | W4231126846  |      187 |       35 |    404 error | OpenAlex               |              178 |           135 |
+| S7   | Buhler–Schoen–Top 1997 (reused, C1339)   | 10.1515/crll.1997.492.93       | W1958130529  |       24 |        5 |           28 | Semantic Scholar (C1339) |             28 |            17 |
+
+The S7 counts were re-queried today and are identical to C1339's. Its screen is reused, not
+redone. The OpenAlex lists return slightly fewer records than =cited_by_count= (106/111, 96/101,
+178/187). The three services disagree by up to a factor of 5 (S5: Crossref 54, Semantic Scholar
+273). This disagreement is reportable and limits every negative.
+
+Screen. The sets were screened over title plus available abstract; a record with no abstract was
+screened by title alone. The mechanical discriminator, case-insensitive and verbatim, selects a
+record when both of these match:
+=A = numeric|computation|computing|compute|experiment|verif|evidence|example= and
+=B = height|regulator|L-function|L-series|derivative|leading=.
+Selections: S1 1/2, S2 1/4 (all 4 also inspected by hand), S3 14/106, S4 20/96, S5 18/273,
+S6 18/178. Every selected title was triaged by hand on its metadata. In S3, every title containing
+"cycle" (27) was also listed and inspected. Promoted out of the sets: Golyshev 2023 (from S4 and
+S5; it became #1), Golyshev–Kerr 2024 (from S2; #2), and Laga–Shnidman (via C1339's S7; #6).
+Nothing else selected describes a numerical height-versus-L-value comparison for a cycle of
+codimension at least two. The raw sets and scripts are saved in =notes/C1343/forward-sets/=
+(=fetch.py=, =screen.py=, =*.json=).
+
+Indexing gap. Recent arXiv-only papers are poorly represented in these graphs: S1 has no arXiv
+preprint citers in OpenAlex, and Golyshev–Kerr reaches S2 only through its arXiv DOI. Recent
+work was therefore also covered by the web searches below.
+
+* Load-bearing queries (verbatim)
+:PROPERTIES:
+:ID: org:01a243fa-5878-7513-9380-c1343a000004
+:END:
+
+Web searches (Claude WebSearch, 2026-12-04):
+- =numerical verification Beilinson-Bloch conjecture height algebraic cycle L-function derivative= (extended)
+- =numerical computation height Heegner cycle Kuga-Sato derivative L-series higher weight Gross-Zagier example=
+- =arXiv computing Beilinson-Bloch height Ceresa cycle numerically genus 3 curve L-function=
+- ="Beilinson-Bloch" "rank two" OR "rank 2" height regulator determinant numerical example higher codimension cycles=
+- =Schoen "complex multiplication cycles" conjecture of Beilinson and Bloch=
+- ="Beilinson-Bloch" conjecture numerical evidence leading coefficient central derivative "height pairing" computed example cycle weight 3 OR "weight four"= (extended)
+- =Laga Shnidman Ceresa cycles bielliptic Picard curves height Néron-Tate L-function=
+- =Sertöz height homologically trivial cycle threefold L-function derivative numerical comparison 2024 2025 arXiv=
+- ="Heegner cycles" heights numerical computation "weight 4" newform derivative Zhang formula verified example=
+- =symmetric cube OR "symmetric power" elliptic curve Beilinson-Bloch height cycle "leading coefficient" OR "leading term" numerical=
+- =explicit value height Gross-Schoen cycle OR Ceresa cycle computed numerically compare L-function derivative example curve=
+- =Calabi-Yau threefold central L-derivative L'(M,2) height algebraic cycle explicit curves numerical Beilinson-Bloch rank one Bönisch OR Candelas OR "van Straten"=
+- ="On L-derivatives and biextensions of Calabi-Yau motives" arXiv=
+- =Ruihua Wang "Gross-Schoen" height plane quartic explicit computation arXiv=
+
+None of these returned a numerical height-versus-L′ comparison for explicit cycles. The search
+results were used to identify sources, not as an exhaustively screened set.
+
+zbMATH Open API (=https://api.zbmath.org/v1/document/_search?search_string=…=):
+- =ab:"Beilinson-Bloch" & ab:numerical= returned 3 records: the refined Tamagawa number
+  conjectures for GL_2 (2025), one licence-masked record (2010), and a Chow groups / homological
+  projective duality paper (2016). None is relevant.
+- =ab:"Gross-Schoen" & ab:height & ab:explicit= returned 1 record (admissible constants for genus 2
+  curves, 2010). Not relevant.
+- =ab:"Beilinson-Bloch" & ab:height & ab:computation= returned 2 records: a licence-masked record
+  with author codes bloch.spencer-j and de-jong.robin (2024, presumably source #4) and "Asymptotics
+  of local height pairing" (2025). Neither compares with an L-value.
+- =ti:height & ti:cycles & ab:numerical=, =ab:"Heegner cycles" & ab:height & ab:numerical=, and
+  =ab:"height pairing" & ab:"algebraic cycles" & ab:numerical= returned HTTP 404, and a retry
+  returned HTTP 502 (proxy error). These count as *could not access*, not as empty.
+
+* Coverage statement
+:PROPERTIES:
+:ID: org:01a243fa-5878-7513-9380-c1343a000005
+:END:
+
+Searched and found nothing that pre-empts the explicit-cycle claim:
+- the seven forward sets above, on title and abstract;
+- the fourteen web searches;
+- three zbMATH queries that returned results;
+- keyword searches of the full extractions of sources #2–#10, #16 and #19–#21;
+- the full Buhler–Schoen–Top OCR (no height computation).
+
+Could not access (open gaps, carried forward):
+- *MathSciNet: NOT COVERED* (institutional authentication). Every verdict keeps "to our knowledge".
+- Google Scholar: not attempted (it blocks automated access).
+- zbMATH: three queries errored (HTTP 404/502); zbMATH was not systematically screened by MSC class.
+- Wang's Leiden thesis (#17): full text unreachable. It is the one located work that computes a
+  higher-codimension (Gross–Schoen, codimension 2 on C^3) Beilinson–Bloch height numerically
+  *for a specific curve over Q*. Its abstract mentions no L-comparison, so a comparison is
+  unlikely but not excluded. It would at most bear on verdict 1 in rank ≤ 1 for a non-symmetric-power motive.
+- Published versions of #1, #4, #6 and #9 were not read; their arXiv versions were.
+- Schoen 1993 (#22), DDLR/BDP (#23), Dummigan–Stein–Watkins (#24) and Green's-function papers
+  (#25) were characterised from metadata only.
+
+* Distinctions applied
+:PROPERTIES:
+:ID: org:01a243fa-5878-7513-9380-c1343a000006
+:END:
+
+- *Beilinson (K-theory / higher Chow CH^p(X,q), q > 0; non-central s) versus Beilinson–Bloch
+  (CH^p(X)_0, central s, height pairing).* This excludes Dokchitser–de Jeu–Zagier and the
+  Golyshev–Kerr and A'Campo–Bekki–Horawa regulator determinants as predecessors for the central
+  height claim. They remain
+  the nearest precedent for the shape "numerical 2x2 regulator of explicit cycles".
+- *Proved rank-one formula versus numerical check.* Zhang, Qiu, Lilienfeldt–Shnidman and
+  Yuan–Zhang–Zhang are theorems. They make any "first height–L′ identity in higher codimension"
+  wording false.
+- *p-adic versus archimedean.* Bertolini–Darmon–Prasanna and Darmon–Rotger are p-adic or produce
+  points on E; excluded.
+- *Abelian-type reduction.* Bloch–de Jong–Sertöz (cubic threefold), Laga–Shnidman (h^3(J)^{μ6} ≅
+  h^1(E^Δ)(−1)) and Broe (intermediate Jacobian) reduce to BSD for an abelian variety. The
+  auditor's inference: Sym^5 h^1(E) has h^{5,0} = 1, so it is not of the form h^1(B)(−k), and no
+  such reduction is available for the 176c2 case. This is a substantive discriminator for the
+  ledger wording.
+
+* Proposed claim-ledger rows (for the owning lane; not applied)
+:PROPERTIES:
+:ID: org:01a243fa-5878-7513-9380-c1343a000007
+:END:
+
+Verdict 1, explicit higher-codimension numerical check (no predecessor located):
+#+begin_quote
+To our knowledge, this is the first numerical verification of the Beilinson–Bloch leading-term
+prediction in which the height pairing is evaluated on explicitly constructed homologically
+trivial cycles of codimension greater than one, for a motive that does not reduce to the Birch
+and Swinnerton-Dyer conjecture for an abelian variety. Rank-one height formulas for Heegner and
+Gross–Kudla–Schoen cycles are theorems (Zhang; Yuan–Zhang–Zhang) and are not numerical checks of
+this kind. Golyshev (2023) compared central derivatives of rank-one Calabi–Yau motives
+numerically with archimedean extension heights, without exhibiting the cycles.
+[Evidence: C1343 report; MathSciNet not covered; 1 full-text read.]
+#+end_quote
+
+Verdict 2, rank two with a regulator determinant (no predecessor located):
+#+begin_quote
+To our knowledge, no earlier numerical comparison of a central second derivative with a 2x2
+Beilinson–Bloch height determinant of algebraic cycles has been published. Buhler, Schoen and
+Top (1997) gave rank-two lower bounds for symmetric-cube cycle groups without heights.
+A'Campo, Bekki and Horawa (2026) verified a rank-two case of Beilinson's conjecture numerically to
+100 digits: explicit higher Chow (K_1) classes on C^2 for genus-2 curves, against L″ at the
+non-central point s = 1. Golyshev and Kerr (2024) computed 2x2 Beilinson regulator determinants of
+higher Chow cycles at non-central points. The present case differs from both: it is the centre,
+with a height pairing on homologically trivial cycles.
+#+end_quote
+
+Verdict 3, symmetric power of an elliptic curve (no predecessor located):
+#+begin_quote
+To our knowledge, this is the first leading-term comparison involving a computed cycle height for
+an odd symmetric power Sym^n h^1(E) with n ≥ 3 (the case with an integral central point). Earlier symmetric-power work compared cycle ranks
+with orders of vanishing (Buhler–Schoen–Top, Sym^3) or computed L-values alone (Martin–Watkins).
+#+end_quote
+
+Wording to avoid: "first ever verification of Beilinson–Bloch" without qualifiers; "first
+height–L-derivative relation in higher codimension" (false: Zhang 1997); "first numerical
+Beilinson–Bloch check beyond elliptic curves" (Golyshev 2023 is a near-predecessor); "first
+2x2 regulator for Calabi–Yau-type or higher-weight motives" (Golyshev–Kerr); any "rank two"
+phrase that does not also say *central* and *Beilinson–Bloch height pairing*, for example
+"first rank-two case of Beilinson's conjecture" or "first rank-two regulator verification"
+(pre-empted by A'Campo–Bekki–Horawa, 2 Dec 2026); and any comparison of precision that implies
+31 digits is exceptional (theirs is 100).
+
+Surfaces that would repeat these verdicts, to be checked by the owning lane and not edited here:
+the heights-note manuscript and its claim ledger (=papers/sym5-fano-heights/=); the Paper B
+manuscript and ledger (=papers/sym5-fano-selmer/=); =papers/sym5-fano-heights/literature-audit.md=;
+any results snapshot or public summary of the cubic-threefolds lane. None was checked or updated
+in this task.
+
+* Incidental observations (for cubic-threefolds discovery-track triage)
+:PROPERTIES:
+:ID: org:01a243fa-5878-7513-9380-c1343a000008
+:END:
+
+- Candelas–de la Ossa–McGovern (#3, §3) give a concrete central rank-1 weight-4 target,
+  L′_{33.4.a.b}(2) on the Reye-congruence / AESZ22 family, and state that they cannot compute the
+  height regulator. This is a possible external application of a height-computation pipeline.
+  Provenance: arXiv:2410.07107v2, §3 Beilinson–Bloch passage.
+- Golyshev (#1, §8) reports rational ratios such as −2^3·5^{−2} to about 10 digits with "?"
+  marks. The full-height (finite-place) version of those checks has not been done. Provenance:
+  arXiv:2308.10813v1 §§7–8.
+
+* Addendum 2026-12-04: A'Campo–Bekki–Horawa (source #28)
+:PROPERTIES:
+:ID: org:01a243fa-5878-7513-9380-c1343a000009
+:END:
+
+Added at the coordinator's request (named by Tavis). It was not found by the original searches:
+it was posted two days before the forward-set snapshots, and it cites none of seeds S1–S7. Its
+Beilinson citation is the 1985 /Higher regulators/ paper and its Bloch citations are on higher
+K-theory, none of which is a seed here. So no forward screen could have caught it. That is a
+reminder that the seed choice was height-specific, not a gap in the Beilinson–Bloch screen. Effect on verdicts:
+- Verdict 1 (explicit higher-codimension Beilinson–Bloch check): unchanged. The paper works with
+  higher Chow classes at a non-central point; there is no height pairing on CH^p(X)_0.
+- Verdict 2 (rank two): the verdict for the *central Beilinson–Bloch height* determinant is
+  unchanged (no predecessor located). Unqualified "rank-two Beilinson" phrasing is now
+  pre-empted, and the ledger wording was narrowed accordingly.
+- Verdict 3 (symmetric power of an elliptic curve): unchanged. ∧^2 h^1 of a genus-2 curve is not
+  a symmetric power of an elliptic curve. If Jac C is isogenous to E_1 × E_2, the factor
+  h^1(E_1) ⊗ h^1(E_2) appears instead (the auditor's inference).
+
+Bibliography leads: its numerical predecessor list is Dokchitser–de Jeu–Zagier only (already #9).
+Horawa–Prasanna [24] (adjoint / motivic action, symmetric square of an abelian surface) concerns
+Beilinson-type regulators for adjoint motives and was not pursued, because it does not bear on
+central heights. No new lead bears on the three verdicts.

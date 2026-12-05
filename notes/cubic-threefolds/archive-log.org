@@ -19,6 +19,7 @@
 - [2026-12-03 Thu 19:44] [[file:../C1322/index.org][C1322]] — Paper B released as v0.1.0 and v0.2.0 (concept DOI 10.5281/zenodo.24802771); controls K1-K4, three cold reads answered, internal computational audit final; successors C1331-C1333.
 - [2026-12-04 Fri 07:54] [[file:../C1331/index.org][C1331]] — Linear order-two proof in Paper B (4e18acdd2..cf031f0f7), all controls replayed byte for byte; supervisor review passed. Cold read moves to C1340; mirror sync assigned 2026-12-04.
 - [2026-12-04 Fri 09:38] [[file:../C1340/index.org][C1340]] — Two cold reads triaged; Paper B revised twice (f573cda5d, e788783c8): leading-term section 06d, fixed-prime arguments exposed; Peng note corrected (83bb16a9c) around the confirmed gap in his Lemma 5.1.7(1). Specialist contact and mirror sync are Tavis's decisions.
+- [2026-12-04 Fri 19:27] [[file:../C1343/index.org][C1343]] — Audit notes/C1343/report.org: no predecessor located (to our knowledge, MathSciNet not covered) for (1) explicit higher-codim BB leading-term numerical check, (2) central rank-two BB height determinant, (3) symmetric power of an elliptic curve. Nearest: Golyshev 2023, Golyshev-Kerr 2024, A'Campo-Bekki-Horawa 2612.03407 (non-central Beilinson, rank two, 100 digits). Ledger wording proposed, not applied.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
