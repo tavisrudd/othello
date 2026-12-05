@@ -953,3 +953,35 @@ factors with the remaining dyadic volume explicit. The [[file:review--heights-v0
 recommended major revision of Section 5. The [[file:triage--heights-v02-cold.org][triage]] records the
 resulting source, frame and continuation proofs, the status of each
 comment, and the unresolved exact equality.
+
+* DONE Cold referee read of the revised 41-page heights draft
+:PROPERTIES:
+:ID: org:01a2446a-a153-72f2-aa26-66802632e5bc
+:ADDED: [2026-12-04 Fri 21:16]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 21:21] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+Obtain a fresh PDF-only report on the draft at =d4e1141c7= and triage it.
+Local exposition may be revised. A substantive major-revision finding or
+a numerical correction requires a supervisor decision before editing.
+
+The [[file:review--heights-v02-cold-2.org][second referee report]] recommends major revision. The
+[[file:triage--heights-v02-cold-2.org][triage]] records two substantive proof obligations and no numerical
+correction. The separate introduction wording was authorized after this
+cold read was launched.
+
+** Question for supervisor
+:PROPERTIES:
+:ID: org:01a2446f-afd1-75aa-81f7-edfe4f6f79db
+:ADDED: [2026-12-04 Fri 21:21]
+:END:
+
+Should the next revision establish exact compatibility for all the
+monodromy equations and prove the square-order statement for the discrete
+local conditions, or explicitly condition the relevant statements? The
+referee also requests review of the geometric supplement with the PDF.
+Mirror sync awaits the supervisor's decision.

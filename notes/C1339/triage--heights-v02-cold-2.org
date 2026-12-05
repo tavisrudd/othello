@@ -1,0 +1,17 @@
+#+title: Decision on the second PDF-only referee read of the v0.2 heights draft
+
+The [[file:review--heights-v02-cold-2.org][fresh report]] recommends *major revision* on the 41-page PDF at
+=d4e1141c7=. The referee reproduced the printed finite coefficient, diagonal
+frame orders, search counts and relative discrepancy from the displayed
+data. It proposes no numerical correction. The mathematical stop rule applies.
+
+| Referee items | Assessment | Decision |
+|---------------+------------+----------|
+| 1–3. Integral source and frames | The paper attributes parts of all three geometric comparisons to its mathematical supplement. The PDF-only referee could not verify those arguments. It requests precise proof statements, especially for the integral filtered lift, boundary restriction and cusp support. This is a verification limit, not a counterexample. | Submit the relevant proof appendices for specialist review if the supervisor authorizes that scope. |
+| 4. Monodromy compatibility | Full column rank certifies at most one solution. A least-squares solution whose interval residual contains zero need not solve the exact rectangular system. Existence for the particular named cycle and its reality constraints needs an exact argument. | Substantive. Request a supervisor decision before revising the proof or claim. |
+| 5. Necessity of the parity filter | Since the denominator is a square, the even-valuation restriction on the quotient also requires even valuations of the relevant finite Bloch–Kato orders. The index equation alone does not give this. The referee reproduced the counts for the specified list. | Substantive. Seek the exact self-duality and local-condition argument or label the filter as an extra hypothesis, subject to the supervisor's decision. |
+| 6 and minor comments | The referee requests clearer separation of shared inputs, numerical replays and unevaluated checks, plus organizational and bibliographic changes. | Defer edits in response to the report at this gate. |
+
+The separately authorized introduction paragraph quoting priority rows N1
+and N2 postdates the cold read. The referee did not assess that wording.
+It changes neither the proof of compatibility nor the recognition filter.
