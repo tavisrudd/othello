@@ -1,0 +1,35 @@
+#+title: A direct model of the marked sextic compositum
+
+The degree-16 and degree-24 input polynomials are the minimal polynomials
+of the marked units in the descent certificate, in increasing order of
+degree. Over the latter field the former polynomial has exactly two
+irreducible factors, of degrees 2 and 14. The actual composite has
+relative degree two by the cyclic-sextic construction, so it is
+represented by the unique quadratic factor. This identifies the model
+by the marked generators, before using its signature and discriminant
+as checks. The reduced absolute equation and the equation used in both
+Bach-range enumerations coincide coefficient by coefficient.
+
+The octic X_0(7) model is rebuilt from the j-invariant of 176c2.
+PARI's unconditional =bnfcertify= returns 1 for its trivial class group.
+Its degree-16 and degree-24 extensions are handled by the adjacent
+intermediate-field replay. The orbit calculation in the census uses
+Ergodis. Maximal orders, polynomial factorization over number fields
+and ideal-class relations use PARI/GP 2.17.3, for which this version
+of Ergodis has no number-field class-group equivalent.
+
+In the 130-second single-thread pilot PARI selected a bound of 6,177
+by its explicit-formula test under GRH, with 807 generating prime
+ideals. The first relation pass delivered a matrix of size 807 by 453.
+The next pass had begun when the timeout expired. Neither this matrix
+size nor the full prime census measures the rank of the class group.
+A full authorized run has a 90-minute wall limit and 1,400,000 KiB
+virtual-memory cap. The standalone runner requires all three final
+class-group records. No special Hecke value enters it.
+
+#+begin_src sh
+python3 notes/C1347/class48/check-model.py
+GP=gp bash notes/C1347/class48/replay-model.sh
+# Longer run, after obtaining the heavy slot; supply an unused log filename.
+GP=gp bash notes/C1347/class48/run-direct.sh /absolute/path/to/direct.log
+#+end_src

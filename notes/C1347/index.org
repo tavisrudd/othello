@@ -49,3 +49,15 @@ Outcome: the class-group bundle and the two-route comparison. Stop at the gate o
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+The proper intermediate class groups and
+Bach cutoffs are in [[file:intermediate/report.org][the intermediate replay]] and [[file:bounds/report.org][the bound table]].
+The full field has 50,767 prime ideals of norm at most 613,103. The
+130-second PARI pilot reached a first relation matrix of size 807 by 453.
+Further relation collection is required for an independent degree-48 result.
+
+The [[file:class48/report.org][direct compositum calculation]], [[file:census/report.org][Bach-range census]] and [[file:descent.org][Selmer comparison]]
+are linked here. The [[file:replay.sh][short replay]] covers the subfields and census.
+The full relation run needs a heavy slot. Its pilot processed 453 relation
+columns in its first pass. The proposed run uses one low-priority worker,
+a 90-minute timeout and a 1,400,000 KiB address-space limit.

@@ -1,0 +1,153 @@
+#+title: An eigenspace-only class-group certificate
+
+The existing unit and residue certificates do not give an
+independent vanishing proof for
+\(\operatorname{Cl}(M)[7]^{(\theta)}\). A direct GRH check can
+reduce the factor base to one prime per split orbit and certify
+only its projected relations. This avoids computing the full
+class group or a full unit basis of the degree-48 field. It
+still requires new principal-ideal relations in that field.
+No relation collection was run in this bounded pass.
+[[file:descent.org][Field and character conventions]]
+
+* Project the factor base
+
+Write \(A=\operatorname{Cl}(M)/7\operatorname{Cl}(M)\) and use
+the character idempotent \(e_\theta\) for
+\(\Delta=\operatorname{Gal}(M/K)=\langle\sigma\rangle\).
+For a prime \(\mathfrak P\) of \(M\), any
+\(g\) in its decomposition group fixes \([\mathfrak P]\).
+On \(e_\theta A\) the same \(g\) acts as \(\theta(g)\).
+Since \(\theta\) is faithful, any nontrivial decomposition
+group therefore gives \(e_\theta[\mathfrak P]=0\).
+This applies to ramified as well as inert primes. An orbit
+with trivial decomposition group contributes at most one
+generator, with
+\(e_\theta[\sigma^j\mathfrak P]=5^j e_\theta[\mathfrak P]\).
+A Bach factor base can consequently be replaced in this
+eigenspace by one representative \(\mathfrak P_{\mathfrak q}\)
+for each prime of \(K\) that splits completely in \(M/K\)
+and has norm within the generation bound. A smaller
+Belabas–Diaz y Diaz–Friedman generation bound would give the
+same reduction once its explicit criterion is verified.
+[[https://doi.org/10.1090/S0025-5718-1990-1023756-8][Bach]] ·
+[[https://doi.org/10.1090/S0025-5718-07-02003-0][Belabas–Diaz y Diaz–Friedman]]
+
+An exact principal-ideal identity with exponents \(a_{\mathfrak q,j}\)
+on \(\sigma^j\mathfrak P_{\mathfrak q}\) gives the projected row
+\[
+  \left(\sum_{j=0}^{5} 5^j a_{\mathfrak q,j}\right)_{\mathfrak q}
+     \pmod 7.
+\]
+Prime factors with nontrivial decomposition group can appear in
+the identity and project to zero. Any additional split orbit
+outside the chosen columns needs an extra column or an exact
+elimination. A checker need only verify the generator list to its
+bound, each principal-ideal identity and full column rank in
+\(\mathbf F_7\). The last assertion proves \(e_\theta A=0\)
+even if there are further relations. For a finite abelian
+seven-primary group vanishing of the quotient by seven implies
+vanishing of the group. To certify both faithful characters,
+repeat the projected rank calculation with \(3^j\) for the inverse
+character. The lower characters for the full seven-part are
+controlled separately by class-group results in the intermediate
+fields.
+
+This permits targeted relation search or principal-ideal
+verification without =bnfinit= on the entire degree-48 field.
+It does not give a bound on the effort to find sufficient
+relations. The obvious relations from rational integers have
+equal exponents around each orbit, hence zero faithful row.
+Extension of ideal relations from \(K,M_2,M_3\) gives the same
+zero projection by invariance under the corresponding nontrivial
+subgroup. The stored norm-one units have zero finite valuations
+and supply no rows. Their ordinary and split-prime residue
+tests detect unit classes in Kummer theory. The unit overgroup
+exponent matrix and small-shell witness also concern units.
+The degree-16 and degree-24 class-group diagnostics control
+lower characters but give no faithful projected relations.
+[[file:../../papers/sym5-fano-selmer/verification/selmer_unit_basis.py][Unit and residue checks]] ·
+[[file:../../papers/sym5-fano-selmer/verification/hecke_value_estimate.py][Unit overgroup check]] ·
+[[file:../../papers/sym5-fano-selmer/verification/selmer_descent_rows.json][Intermediate diagnostics]]
+
+* The dual unramified test retains a class-group input
+
+The dual of the desired eigenspace is the inverse-character
+part of the space of everywhere-unramified \(C_7\) characters
+of \(M\). Let \(N=M(\zeta_7)\). Here \(N/M\) has degree six,
+prime to seven, so restriction and inflation identify those
+unramified characters with the corresponding invariant
+characters over \(N\). Indeed a seven-valued inertia character
+that restricts to zero factors through a quotient of order
+prime to seven. Using the Kummer identification over \(N\),
+the character on the radical is the cyclotomic character
+times the inflated inverse character \(\theta^{-1}\).
+This comparison uses unramified local conditions at all primes,
+including the primes over seven.
+
+Away from seven, the Kummer classes are unramified exactly
+when the finite valuations are multiples of seven. Imposing
+that divisibility at every prime yields the virtual-unit
+sequence
+\[
+0\longrightarrow\mathcal O_N^\times/\mathcal O_N^{\times7}
+\longrightarrow
+\{x\in N^\times : v_{\mathfrak q}(x)\in7\mathbf Z
+                          \text{ for every finite }\mathfrak q\}
+/N^{\times7}
+\longrightarrow\operatorname{Cl}(N)[7]
+\longrightarrow0.
+\]
+The remaining local unramified tests at seven cut the relevant
+character of the middle term. A saturated unit lattice describes
+its left term only. In particular the known faithful units of
+\(M\) do not enumerate the reflected virtual-unit term over
+\(N\). Poitou duality can identify an equivalent kernel or
+cokernel, but it still requires a complete reflected radical
+space or an independent bound on its class-group quotient.
+The present ordinary row and moment are necessary Selmer
+equations on \(M\), not that complete unramified-character
+calculation.
+[[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex::318][Kummer exact sequence and scope of the local conditions]]
+
+* Limits of transfer to smaller fields
+
+For the degree-144 auxiliary field
+\(L=M\mathbf Q(\zeta_7)^+\), the group
+\(\operatorname{Gal}(L/K)\) is abelian of order 18 and prime
+to seven. Class-group extension and norm identify the class
+group of a fixed field, on its seven-primary part, with
+invariants under the fixing subgroup. The inflated
+\(\theta\)-component is visible in those invariants only
+when the subgroup lies in \(\ker\theta=\operatorname{Gal}(L/M)\).
+The visible fixed fields relative to \(K\) therefore all
+contain \(M\). Permutation norm identities within this tower
+cannot recover the desired character from smaller relative
+subfields. The same obstruction already explains the absence
+of that character in the degree-16 and degree-24 fields.
+
+There is also a representation-level restriction on candidate
+nonnormal subfields of the full seven-division field. Put
+\(G=\mathrm{GL}_2(\mathbf F_7)\), with line stabilizer \(B\)
+and its upper-unitriangular subgroup \(U\) of order seven.
+The character to track is the principal series
+\(\operatorname{Ind}_B^G\theta\). If a subgroup \(H\) contains
+\(U\) and moves its fixed line, two different unipotent axes
+generate \(\mathrm{SL}_2(\mathbf F_7)\).
+The principal series has no invariants under
+\(\mathrm{SL}_2\), as that group is transitive on lines and
+\(\theta\) is nontrivial on its diagonal in \(B\).
+If \(H\) preserves the line then \(H\subseteq B\).
+The \(U\)-invariants of the principal series have two
+one-dimensional diagonal summands, from the fixed point and
+the other orbit on the projective line. Their characters are
+\(\theta\) and its diagonal swap. An invariant for \(H\)
+forces its diagonal image into one of their order-six
+kernels, so \(|H|\le42\) and the fixed field has degree at
+least 48. The same argument applies to a conjugate of \(U\).
+This rules out a smaller fixed field of this type at the
+permutation-representation level. It is not a class-group
+transfer across an extension of degree divisible by seven.
+No usable integral norm relation for a prime-to-seven
+subgroup of the full division group is supplied by the
+existing certificates.

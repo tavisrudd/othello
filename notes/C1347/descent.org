@@ -1,0 +1,187 @@
+#+title: The class-group input in Paper B's Selmer descent
+
+Paper B's upper bound reduces to
+\(\operatorname{Cl}(M)[7]^{(\theta)}=0\) for a specific absolute
+degree-48 field. The already verified local and global moment
+rows cut the four unit directions to two. A direct class-group
+certificate for this character, or for the full seven-primary
+class group of \(M\), substitutes for the certified octic Hecke
+value. No absolute degree-144 class-group calculation occurs in
+Paper B's proof. This memo takes the card's GRH premise as given.
+[[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex][Paper B, Selmer upper bound]]
+
+* The field and character used in the descent
+
+The Galois image on \(E[7]\) is \(\mathrm{GL}_2(\mathbf F_7)\).
+The line stabilizer has fixed field \(K\) of degree eight. Write
+\(\eta,\eta'\) for its two diagonal characters, with
+\(\varepsilon=\eta\eta'\). The induced character in the residual
+representation is \(\chi=\eta\varepsilon^3\). The Kummer twist is
+\(\theta=\varepsilon/\chi=\eta^{-3}\eta'^{-2}\), and
+\(M=\overline{\mathbf Q}^{\ker(\theta|_{G_K})}\).
+Thus \(\Delta=\operatorname{Gal}(M/K)\) is cyclic of order six.
+The article fixes \(\theta(\sigma)=5\), so its inverse evaluates
+to \(3\). This orientation matters for a certificate of a single
+eigenspace.
+
+Let \(P\) generate the original marked line and let \(Q\) generate
+the dual-isogeny line in \(E/\langle P\rangle\). With \(d\) the
+resolvent specified by the octic and the cubic factor for \(x(P)\),
+the quadratic and cubic fields are \(M_2=K(\sqrt d)\) and
+\(M_3=K(x(Q))\). Their compositum is \(M\).
+
+| Field | Absolute degree | Absolute discriminant | Class-group information in Paper B's files |
+|-------+-----------------+-----------------------+-------------------------------------------|
+| \(K\) | 8 | \(2^4 7^7 11^6\) | Class number one verified by =bnfcertify=. |
+| \(M_2\) | 16 | \(2^{20}7^{15}11^{12}\) | Empty PARI cyclic-invariant list under GRH. |
+| \(M_3\) | 24 | \(2^{16}7^{23}11^{18}\) | Empty PARI cyclic-invariant list under GRH. |
+| \(M\) | 48 | \(2^{64}7^{49}11^{36}\) | Article proves both faithful seven-primary character parts vanish via Hecke. |
+
+The two intermediate PARI outputs are stored diagnostics and
+lack a separately stored relation certificate to a stated bound.
+Paper B does not use their class numbers. Combined with the
+published faithful vanishing they imply trivial full seven-primary
+class group of \(M\), under the premise. That combination uses
+the Hecke proof and cannot serve as the independent replacement.
+[[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex::281][Field and Kummer definitions]] ·
+[[file:../../papers/sym5-fano-selmer/verification/selmer_descent_fields.json][Field data and marked primes]] ·
+[[file:../../papers/sym5-fano-selmer/verification/selmer_descent_rows.json][Intermediate diagnostics and octic certification]] ·
+[[file:../../papers/sym5-fano-selmer/verification/README.md::132][Unused data identified in the verification guide]]
+
+* What cuts the Selmer image to dimension two
+
+The cokernel of the residual evaluation map into
+\(\operatorname{Ind}_{G_K}^{G_{\mathbf Q}}\chi\) is
+\(E[7]\otimes\varepsilon^3\). It has no invariants, and its
+quotient map is the global moment \(\mathrm m\). Saturation and
+residual reduction inject \(\operatorname{Sel}(T)/7\) into
+\((M^\times/M^{\times 7})^{(\theta)}\), and its image has
+\(\mathrm m_*=0\). Integral unramifiedness away from \(2,7\),
+including at \(11\), and local triviality at \(2\) force the
+valuations there to be multiples of seven. At \(7\) the scalar
+\(-1\) in every relevant decomposition group has \(\theta=-1\),
+so the permutation module on primes contributes no valuation
+direction in this character. The result is
+\[
+0\longrightarrow
+(\mathcal O_M^\times/\mathcal O_M^{\times7})^{(\theta)}
+\longrightarrow\mathcal K_0
+\longrightarrow\operatorname{Cl}(M)[7]^{(\theta)}
+\longrightarrow0 .
+\]
+The four free archimedean orbits give four unit directions.
+The fifth orbit has stabilizer of order two and contributes no
+faithful direction. The field has no seventh root of unity.
+
+- The ordinary row \(\mathrm{loc}_7\) comes from evaluation at the
+  formal-group line in \(\operatorname{Fil}^3\). Its degree-one
+  prime of \(K\) has a unique prime \(\mathfrak P\) above it in
+  \(M\), with \((e,f)=(2,3)\). On units the certificate tests
+  whether \(u_\theta^{342}\equiv 1\bmod\mathfrak P^3\), where
+  \(342=7^3-1\). Calibration on a nonzero generator of the local
+  line gives the row \((0,2,4,4)\).
+- At \(65731\), completely split in the full seven-division
+  field, the marked seventh-power residue logarithms evaluate
+  the global moment through its eight lines. The first
+  coordinate on the units is zero and the second gives row
+  \((4,4,1,4)\). This is an evaluation of a necessary global
+  equation. It is not an additional local Selmer condition.
+
+The four stored relative units are checked as integral with norm
+one, including both relative norms. The first four selected
+residue columns have determinant \(3\bmod7\) for \(\theta\), so
+the units span the four-dimensional unit part. The independent
+row minor is \(6\bmod7\). Consequently the common kernel on
+\(\mathcal K_0\) has dimension \(2+\delta\), with
+\(\delta=\dim_{\mathbf F_7}\operatorname{Cl}(M)[7]^{(\theta)}\).
+The upper bound uses only this implication, without identifying
+the entire residual kernel with the Selmer image.
+[[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex::370][Ordinary row, moment and dimension bound]] ·
+[[file:../../papers/sym5-fano-selmer/verification/selmer_unit_basis.py][Independent check of the stored units and rows]] ·
+[[file:../../papers/sym5-fano-selmer/verification/selmer_unit_basis.json][Checked mod-seven minors]]
+
+* Paper B's class-group argument and the alternative
+
+The Artin–Hecke character is \(\psi=\iota\circ\theta^{-1}\)
+with arithmetic Frobenius and \(\iota(3)=e^{\pi i/3}\).
+Its finite conductor has norm \(2^{12}7^2=200704\) and its
+infinite modulus contains one real place. The corresponding
+ray class group of \(K\) is \(C_6^2\times C_2^2\). The programme
+identifies the quadratic and cubic norm subgroups, fixes the
+character convention and computes the root number. This ray
+step identifies the \(L\)-function, not the seven-part of the
+ordinary class group upstairs.
+[[file:../../papers/sym5-fano-selmer/verification/hecke_ray_character.py][Ray character via the relative norm subgroups]] ·
+[[file:../../papers/sym5-fano-selmer/verification/hecke_ray_character.json][Ray group and conductor]]
+
+Norm and extension at primes away from six give the ratio
+\(h_{\rm rel}=h_Mh_K/(h_{M_2}h_{M_3})\). Inclusion and exclusion
+of the invariant subgroups leaves exactly the faithful component
+at seven. The integer \(N=12^4 h_{\rm rel}/d_\Upsilon\) of
+Lemma =lem:integrality= has seven-adic order equal to the sum
+of the lengths of the \(\theta\) and \(\theta^{-1}\) parts.
+The unit index \(d_\Upsilon\) has prime factors only \(2,3\).
+The four relative units and their \(\sigma\)-images generate a
+rank-eight subgroup \(\mathcal G\) in the relative unit lattice
+\(\mathcal C\). The \(\theta^{-1}\) residue check has determinant
+\(4\bmod7\). Together with the \(\theta\) determinant it proves
+\([\mathcal C:\mathcal G]\) is prime to seven.
+
+The certified overgroup \(\mathcal G'\) has
+\([\mathcal G':\mathcal G]=290709\). The packing computation
+bounds \([\mathcal C:\mathcal G']\le 22{,}776{,}299\).
+The ratio \(|L_K(1,\psi)|^2/H_0\) is
+\(N/[\mathcal C:\mathcal G']\), and the certified analytic
+interval puts it within \(8.4\cdot10^{-9}\) of one, below the
+gap to another admissible rational. This gives \(7\nmid N\).
+Although =hecke_value_estimate.py= also records conditional
+smoothed estimates, its load-bearing step here is the exact
+overgroup identity and integer exponent matrix. The analytic
+input is the independently bounded contour enclosure from
+=hecke_value_integral=, not a smoothed estimate. The published
+argument neither assumes a class-group calculation in \(M\)
+nor consumes the GRH class numbers of \(M_2,M_3\).
+[[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex::527][Integrality, relative class number and Hecke proof]] ·
+[[file:../../papers/sym5-fano-selmer/verification/hecke_value_estimate.py][Exact overgroup check and separate heuristic estimates]] ·
+[[file:../../papers/sym5-fano-selmer/verification/hecke_value_integral.json][Certified analytic enclosure]]
+
+Conversely, a Bach-bound certificate independently proving
+\(\operatorname{Cl}(M)[7]^{(\theta)}=0\) suffices. A certificate
+of zero for the whole seven-primary group avoids needing to
+compute the action of \(\sigma\) on ideal classes. The usual
+conservative Bach generator bound \(12(\log|D_M|)^2\) is
+approximately \(613{,}103.193\) in ideal norm. To certify absence
+of seven-torsion by relations, confirm generation to the bound
+and verify enough exact principal-ideal relations to have full
+rank modulo seven. Relations on a smaller factor base need a
+certificate expressing the remaining bounded primes. An upper
+bound on generator norm by itself establishes no relation rank.
+The existing intermediate invariants and smoothed sums do not
+provide this certificate for \(M\). No class-group computation
+was run for this memo.
+[[https://doi.org/10.1090/S0025-5718-1990-1023756-8][Bach, explicit generator bounds]]
+
+* Degree 144
+
+Two natural uses of the number 144 must be kept distinct.
+The full ray group above has order 144 over \(K\), so its full
+ray class field has absolute degree 1152. The field cut out by
+the order-six quotient \(\psi\) is \(M\) of absolute degree 48.
+
+A separate absolute degree-144 torsion auxiliary field can be
+formed by adjoining the cubic field of \(x(P)\) to \(M\).
+Equivalently it is \(M\mathbf Q(\zeta_7)^+=K(P,x(Q))\).
+Indeed the two independent cubic diagonal characters are
+\(\eta^2,\eta'^2\), and the quadratic character is \(\eta^3\).
+The field \(M\) already sees \(\eta'^2,\eta^3\). Adjoining the
+cubic \(\varepsilon^2=\eta^2\eta'^2\) or \(\eta^2\) therefore
+has the same effect. This adds a factor of three over \(M\).
+If a class-group computation instead takes place in this
+larger field \(L\), extension and norm identify
+\(\operatorname{Cl}(M)_7\) with
+\(\operatorname{Cl}(L)_7^{\operatorname{Gal}(L/M)}\).
+Vanishing of the full upstairs seven-part is sufficient.
+A nontrivial upstairs result needs its descended invariants
+before drawing any conclusion for \(M\). This larger field
+is unnecessary for the induced-character argument.
+[[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex::173][Diagonal characters and the actual fixed field]]

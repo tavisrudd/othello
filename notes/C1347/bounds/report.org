@@ -1,0 +1,140 @@
+#+title: Bach generation bounds and PARI completeness for the four descent fields
+
+Under the stated GRH premise, Bach's ordinary ideal class-group
+generation bounds for \(K,M_2,M_3,M\) are respectively
+\(11369,61908,117631,613103\) in prime-ideal norm. The last
+integer is the floor of \(12(\log |D_M|)^2\), which is strictly
+between \(613103.1929018248\) and \(613103.1929018249\).
+This is a bound on generating ideals. Certifying a class group also
+requires controlling the relation lattice.
+
+* The applicable Bach bound
+
+Eric Bach, /Explicit bounds for primality testing and related
+problems/, Math. Comp. 55 (1990), no. 191, 355–380, Theorem 4,
+gives a detecting prime for a nontrivial ideal character.
+Use the first inequality, for \(\chi(\mathfrak p)\ne1\),
+with bound \(3\log^2(D_K^2N\mathfrak f)\).
+An ordinary ideal class character is unramified of conductor
+\(\mathfrak f=(1)\); every prime ideal is in its domain
+and the value is never zero. The bound is therefore
+\(12(\log |D_K|)^2\) with the natural logarithm. If the classes
+of the primes in this range generated a proper subgroup, the
+finite quotient would have a nontrivial character. Its pullback
+would contradict the detecting-prime assertion. No residue-degree
+restriction applies to this first inequality. In particular
+one must retain primes of norm \(p^f\) in range even if \(f>1\)
+and allow ramified primes. The other two inequalities in Theorem 4
+address different constraints and are unnecessary here.
+[[https://doi.org/10.1090/S0025-5718-1990-1023756-8][Bach, primary bibliographic record]] ·
+[[https://mathoverflow.net/questions/464527/generators-of-the-ideal-class-group][Theorem 4 inequalities and conductor-one specialization]] ·
+[[https://www.math.u-bordeaux.fr/~kbelabas/pub/OnBach.pdf][Belabas–Diaz y Diaz–Friedman, introduction, ordinary class-group statement]].
+The publisher PDF was inaccessible during this check; the quoted
+inequality and the ordinary class-group specialization were
+cross-checked against the latter sources.
+
+For an explicit enumeration, take every rational prime \(p\)
+through the listed integer cutoff, perform prime-ideal decomposition
+in the maximal order, and retain all primes with \(p^{f(\mathfrak p/p)}\)
+at most that cutoff. A correct list of these norms supplies
+the generating range even if PARI internally chooses a much smaller
+factor base. The generation theorem applies to the Dedekind/Hecke
+GRH input for these fields. This work takes the task's GRH premise
+as given.
+
+* What PARI supplies
+
+The stable PARI manual under =bnfinit= gives the following contract
+for the class group of a field, its regulator and fundamental units.
+Its =tech= entry \([c_1,c_2,\ldots]\) supplies initial guesses for
+\(B_i=c_i(\log |D|)^2\). The routine can raise those guesses.
+It finds relations over the factor base \(S(B_1)\) of prime
+ideals of norm \(<B_1\). It checks that the ideals of \(S(B_2)\)
+lie in the span of \(S(B_1)\) by ideal decompositions.
+It certifies generation by \(S(B_2)\) using a field-specific
+Belabas–Diaz y Diaz–Friedman test improved by Grenié and Molteni.
+The current stable manual cites the universal \(c_2=4\)
+as a sufficient generation constant. The 2.13.3 manual cites
+Bach's \(c_2=12\) instead. Passing \([12,12]\) is neither
+an instruction to keep the final cutoffs fixed nor evidence that
+a particular run decomposed every prime through the Bach range.
+Record the installed version and final diagnostic bounds if
+using the internal proof of generation.
+[[https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#bnfinit][PARI catalogue, bnfinit and tech]] ·
+[[https://pari.math.u-bordeaux.fr/pub/pari/manuals/2.13.3/users.pdf#page=352][PARI 2.13.3 manual, Bach as the uniform bound]].
+
+Generation controls surjectivity. If \(\mathcal L\) is the
+lattice of exact relations found on the factor base, it lies
+in the full relation lattice \(\mathcal L_{\rm true}\).
+The quotient by \(\mathcal L\) can still have extra torsion,
+including extra 7-torsion. Once generation is proved, a relation
+quotient of order prime to seven already proves the true 7-part is
+zero. A nonzero claimed 7-part needs control of the 7-index in the
+relation lattice. The analytic class-number formula
+check is the second part of the algorithm. For a full-rank
+unit subgroup \(U'\) containing torsion, if \(h'\) is the
+computed relation index and \(R'\) its computed unit regulator,
+then
+\[
+ \frac{h'R'}{hR}
+   =[\mathcal L_{\rm true}:\mathcal L]\,
+      [\mathcal O_K^\times:U'] .
+\]
+Thus proving this positive integer is one forces both lattices
+to be complete. PARI's documented successful returned =bnf=
+under GRH has this completeness guarantee. The analytic
+check and the factor-base span check serve separate roles.
+For full finite abelian output, read =bnf.cyc= and its class
+number =bnf.no= and verify their product identity. A class number
+alone does not distinguish its 7-primary invariant factors.
+[[https://pari.math.u-bordeaux.fr/Events/PARI2012/talks/bnfinit.pdf][Grenié, bnfinit implementation overview, sections 1–2]] ·
+[[https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#bnfinit][PARI class-group structure and exact algebraic flag]].
+
+To make an explicit Bach-range certificate in addition to the
+documented GRH guarantee, retain the prime-ideal enumeration
+above and certify each decomposition in the reported generators:
+if =bnfisprincipal= returns exponent vector \(e\) and principal
+generator \(t\), verify the ideal identity
+\(P=(t)\prod_i G_i^{e_i}\). Check identities for \(G_i^{d_i}\)
+as well, with \(d_i\) the reported invariant factors.
+=bnfinit(P,1)= retains exact algebraic representations and
+permits compact factored witnesses. Use the class-number/regulator
+completeness criterion as well: the ideal identities alone only
+prove a surjection from the claimed presentation onto the true
+class group. The unconditional =bnfcertify= is a separate optional
+check, and is not used by the stated GRH approach.
+[[https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#bnfisprincipal][PARI catalogue, bnfisprincipal and its output convention]] ·
+[[https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#bnfcertify][PARI catalogue, unconditional certification]].
+
+* Exact replay of the bounds
+
+The field discriminants come from Paper B's field description
+and retained intermediate-field certificate.
+[[file:../../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex][Field discriminants for \(K,M\)]] ·
+[[file:../../../papers/sym5-fano-selmer/verification/selmer_descent_rows.json][Discriminants for \(M_2,M_3\)]].
+
+The checker writes \(|D|=2^b u\) with \(1\le u<2\) and computes
+\(\log |D|=b\log 2+\log u\). For \(1\le x\le2\) and
+\(r=(x-1)/(x+1)\), the series for \(\log x\) is
+\(2\sum_{j\ge0}r^{2j+1}/(2j+1)\). Its tail after \(m=32\)
+terms is nonnegative and at most
+\(2r^{2m+1}/((2m+1)(1-r^2))\).
+All operations, including outward decimal rounding, are exact
+rational operations. The retained output shows both strict
+interval endpoints and each certified floor.
+
+Ergodis capability was checked first using the installed core
+and private operator command inventories and the computational
+mathematics guide. This calculation needs logarithms and
+arbitrary-precision rational enclosures; Ergodis's finite-domain
+kernels have no matching operation, so no kernel or Evolve search
+was run. The series avoids any floating-point or interval library.
+PARI is needed for the field and class-group computations, which
+this bound calculation did not run.
+[[file:../../../../ergodis/docs/computational-mathematics.md][Ergodis/CAS capability boundary]].
+
+From the Othello root:
+#+begin_src sh
+python3 notes/C1347/bounds/check_bach_bound.py | cmp - notes/C1347/bounds/bach_bound.txt
+sha256sum -c notes/C1347/bounds/SHA256SUMS
+#+end_src

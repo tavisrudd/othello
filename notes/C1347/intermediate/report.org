@@ -1,0 +1,55 @@
+#+title: Intermediate-field class groups and the remaining faithful component
+
+* Result
+The degree-16 and degree-24 intermediate fields both have trivial class
+group in a fresh PARI 2.17.3 run under its GRH assumption. The computation
+uses the recorded minimal polynomial of a primitive unit in each field,
+not the tower presentation used in the source computation. The two
+polynomials, discriminants, class-group outputs and replay are adjacent.
+The source identifies those generators with the intermediate fields; the
+present calculation checks their discriminants but does not independently
+reconstruct the embeddings.
+
+Combining those class groups with Paper B's Hecke-value theorem, which
+kills the two faithful 7-primary components, gives
+Cl(M)[7^infinity] = 0. This is not an independent second Selmer proof:
+the faithful component is exactly the part supplied by the Hecke argument.
+The subfield replay includes no degree-48 ideal relations.
+
+* Decomposition
+For the cyclic extension M/K of degree six, ideal extension and norm
+identify the fixed components of the 7-primary class group with the
+7-primary class groups of the corresponding subfields, because six is a
+unit in Z_7. Their character factors are x-1, x+1 and x^2+x+1. The
+quadratic and cubic intermediate fields cover all three; their displayed
+trivial class groups therefore kill those factors. The remaining factor
+x^2-x+1 splits over Z_7 into the theta and theta-inverse parts. Paper B's
+class-group theorem kills both by its certified Hecke value. Consequently
+the full 7-primary class group is trivial, while the demand for a
+class-group-based proof independent of that theorem remains open.
+
+The field is not a CM field: its signature (6,21) has both real and
+complex embeddings. A CM minus-class-number shortcut is therefore not
+available for M itself. The degree-16 and degree-24 fields are intermediate
+over the non-Galois degree-eight field K; their vanishing cannot by itself
+rule out a faithful C6 component.
+
+* Reproduction and limits
+Ergodis source and private library searches found no number-field ideal
+class-group implementation; PARI was used for the class-group step. Run
+from the repository root, with PARI 2.17.3 and GNU coreutils:
+
+#+begin_src sh
+GP=gp bash notes/C1347/intermediate/replay.sh
+sha256sum -c notes/C1347/intermediate/SHA256SUMS
+#+end_src
+
+The replay runs each bnfinit with one thread, 35-second timeout and a
+2,500,000 KiB virtual-memory limit. The observed class-group data are
+conditional on the GRH assumption accepted for this task and on PARI's
+class-group algorithm. The independent primitive polynomials and rerun
+are a cross-check of presentation, not an independent implementation.
+A 25-second bnfcertify attempt for degree 16 timed out; no unconditional
+certificate is asserted. The computation does not produce or verify a
+Bach-bound relation certificate and does not establish that the requested
+independent degree-48 gate is met.
