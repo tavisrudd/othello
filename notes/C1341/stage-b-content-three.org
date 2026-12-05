@@ -1,0 +1,222 @@
+#+title: Target content at 3 from smooth primitive cubic models
+#+date: 2026-12-04
+
+The mixed target comparison satisfies \(v_3(\lambda_{AB})=0\).
+The naive reciprocal cubic is a cone in characteristic three.
+A uniform projective change gives smooth integral cubic models
+for both reciprocal markings over the local arithmetic base.
+All four marked sources then have smooth proper Fano models.
+The good-prime image-dimension argument applies to these models
+and does not require a separate norm-polynomial computation at 3.
+
+* The primitive pencil on the arithmetic base
+:PROPERTIES:
+:ID: org:01a243b4-7551-7435-abda-996a85a3d056
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Use the five marked variables \((a,b,x,y,w)\) and write the
+marked cubic as \(tP+3Q'\), with
+\[
+\begin{split}
+ Q'&=-ab(a+b)+a x^2+b y^2-(a+b)w^2,\\
+ P&=a^3+a^2b-2ab^2-b^3-bx^2+(a+b)y^2+2xyw-aw^2 .
+\end{split}
+\]
+If \(s\) is a marking, \(t=6/(s-1)\), so
+\(2P+(s-1)Q'\) is an integral homogeneous equation for the
+generic marked cubic. This is also valid at a pole of the
+\(t\)-chart. In particular a limit of the ratio \(t\)
+itself is unnecessary to define the cubic across a closed
+arithmetic point where its two homogeneous coordinates
+both vanish. At the seed, writing
+\(b_{\rm mark}=(1+\sqrt{-11})/2\), this expression gives
+the primitive equations
+\(-P+(1-b_{\rm mark})Q'\) and
+\((2b_{\rm mark}-1)P+(14-b_{\rm mark})Q'\), up to units.
+
+At the local arithmetic base near \(u=7\) or \(u=-7\),
+the rational function \(z=(5u^2-729)/(u^2-5)\) is a unit
+and reduces to one. Take the finite étale marking cover
+\(s^2=z\) over that base; its two residue markings are
+\(s=\pm1\). The A reductions are projectively \(P\) and
+\(P+2Q'\). Their saturated singular ideals are unit
+ideals. Thus both A markings have smooth proper cubic
+models on the corresponding neighborhoods.
+
+The B marking is \(s_B=27/s\) on the same étale cover;
+write \(k=1/s\). The naive integral equation reduces to
+\(P+Q'\) for both values of \(s\). The reduction is the
+cone
+\[
+ (a-b)^3+(a-b)(x^2+y^2+w^2)-xyw=0 .
+\]
+Its singularity is the vertex \([1:1:0:0:0]\). The
+projective singular scheme has degree 16 supported at
+that point. Thus the naive B model does not satisfy
+the good-source criterion even though its reduction is
+fixed on every trait.
+
+* A simultaneous smooth model for B
+:PROPERTIES:
+:ID: org:01a243b4-7551-7435-abda-9969161d2389
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Set \(c=a-b\). Substitute \(a=b+c,\ b=Z/3\) in
+\(2P+(27k-1)Q'\) over the generic arithmetic base.
+The resulting cubic is integral:
+\[
+\begin{split}
+ F_B'={}&-2kZ^3+(1-9k)cZ^2\\
+ &+Z\bigl((3-9k)c^2+(9k-1)x^2+(9k+1)y^2-18kw^2\bigr)\\
+ &+2c^3+(27k-1)cx^2+2cy^2-(27k+1)cw^2+4wxy .
+\end{split}
+\]
+The coordinate change is invertible in characteristic
+zero, so this is a projective model of the same marked
+generic family. It is a single model on the arithmetic
+neighborhood, rather than a choice made separately
+on each trait. Its two residue cubics are
+\[
+    kZ^3+Z^2c-Zx^2+Zy^2-c(x^2+y^2+w^2)+wxy-c^3=0,
+              \qquad k=1,-1 .
+\]
+Both have unit saturated singular ideals in the exact
+test below. In characteristic three the cubic must be
+included with its five partials in the singular ideal.
+For instance the derivatives alone would not distinguish
+the two \(kZ^3\) terms. Openness of smoothness and
+properness then give smooth cubic families after
+restricting about the two arithmetic points. The
+relative Fano schemes of lines are smooth proper surfaces
+there. In particular the normal bundle of a line on a
+smooth cubic has degree zero and embeds into
+\(\mathcal O(1)^3\); its splitting implies \(H^1=0\),
+giving the Jacobian rank for the relative Fano scheme.
+
+* Target model and content
+:PROPERTIES:
+:ID: org:01a243b4-7551-7435-abda-9968d79d0ff6
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+The short quotient model is replaced near 3 by
+\[
+ x_{\rm old}=9X+3d(z+27),\quad y_{\rm old}=27Y,\qquad d=z-5.
+\]
+Its equation becomes
+\[
+ Y^2=X^3+d(z+27)X^2-72d^2(z+27)X
+                  -d^3(z+27)(64z+2160).
+\]
+All its coefficients are integral in the arithmetic
+neighborhood. Its discriminant is
+\(2^{12}z^3(z+27)^2d^6\), a unit since
+\(z\equiv1\) and \(d\equiv2\) modulo 3. The target is
+therefore a good abelian scheme over this same local base.
+The marking trace for B uses the normalized cover
+\(s^2=z\), not the ramified equation \(s_B^2=729/z\)
+before normalization.
+
+The generic star maps, including the isogeny and reciprocal
+transport, are rational maps into that abelian scheme.
+They extend from the smooth proper Fano sources by the
+regular-base dual-Picard extension argument in the
+[[file:stage-b-target-content.org][target-content criterion]].
+The original reciprocal \(c\) is not a unit at 3, but no
+integrality of its affine formula is required. Inversion,
+addition, signed permutations and trace on the étale
+marking cover are morphisms on these models.
+
+For every trait through the arithmetic closed point, the
+special image from a source pair lies in the proper image
+of the corresponding two smooth special Fano surfaces.
+Their product has dimension four, so no horizontal
+addition-image component can contain the generic point
+of the special target fivefold. This dimension argument
+also applies directly on the local arithmetic base,
+because the source maps now extend over the entire
+neighborhood. The rational norm-one identity eliminates
+the order along the arithmetic prime above 3, which is
+fixed under \(u\mapsto-u\). Good rational-base vertical
+orders are already zero in the canonical frame. The bad
+base quadratics \(u^2-5\), \(5u^2-729\), and \(u^2-27\)
+are nonzero modulo 3 at \(u=\pm7\), so none passes through
+this arithmetic closed point. The
+function is therefore a unit at the generic point of the
+codimension-two special target fibre. Restricting to
+\(u=7\) gives zero valuation at its good Gauss point.
+The prescribed C1339 function also has Gauss valuation
+zero there. Thus \(v_3(\lambda_{AB})=0\). The conclusion
+uses the smooth transformed B models and not a choice of
+one limiting trait.
+
+* What an abscissa probe would measure
+:PROPERTIES:
+:ID: org:01a243b4-7551-7435-abda-99670de28b8f
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+If \(R=P_{\rm im}/Q_{\rm im}\) is the primitive relative
+abscissa quotient with divisor the projected signed
+sum-image, the norm of the canonical mixed function in
+the 32 coordinate inversions equals \(R^2\) up to a
+constant of absolute value one. After setting \(u=7\)
+and changing to the good target \(X\)-coordinates above,
+one may restrict to a generic affine line
+\(X_j=\xi_j Z+\zeta_j\) over a residue extension, with
+independent generic \(\xi_j,\zeta_j\). For either numerator
+or denominator, its first nonzero reduced coefficient
+polynomial does not vanish identically under this
+substitution: at \(Z=0\) it evaluates in the independent
+\(\zeta_j\). Hence the one-variable coefficient content
+gives the same valuation as the full multivariable Gauss
+content. The first computation in such a probe would be
+the first nonzero reduction of each specialized signed
+image polynomial after clearing the common 3-adic
+content, with the ratio taken in the relative primitive
+frame. A single reduced image cycle would not supply
+that content. Here the smooth-source argument proves
+that the two contents agree, which suffices without
+constructing the probe polynomials.
+
+* Compact exact replay
+:PROPERTIES:
+:ID: org:01a243b4-7551-7435-abda-99663e5ed3c8
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+The following Singular calculation includes the cubic
+equation in each saturated Jacobian ideal. Outputs are
+dimensions and degrees of the affine cones; the two
+entries for a unit ideal are \((-1,0)\).
+#+begin_src singular
+LIB "elim.lib"; LIB "primdec.lib";
+ring R=3,(a,b,x,y,w),dp;
+poly Q=-a*b*(a+b)+a*x2+b*y2-(a+b)*w2;
+poly P=a3+a2*b-2*a*b2-b3-b*x2+(a+b)*y2+2*x*y*w-a*w2;
+ideal J=a,b,x,y,w;
+proc singideal(poly f) {
+  list L=sat(ideal(f)+jacob(f),J);
+  return(std(L[1]));
+}
+ideal A1=singideal(P); dim(A1); mult(A1);
+ideal A2=singideal(P+2*Q); dim(A2); mult(A2);
+// Both A dimensions −1 and degrees 0.
+ideal B0=singideal(P+Q); dim(B0); mult(B0);
+ideal B0red=std(radical(B0)); B0red; mult(B0red);
+// Dimension 1, degree 16, radical (w,y,x,a-b), reduced degree one.
+ring S=3,(Z,c,x,y,w),dp;
+ideal J=Z,c,x,y,w;
+poly F=Z2*c-Z*x2+Z*y2-c*w2-c*x2-c*y2+w*x*y-c3;
+ideal B1=singideal(F+Z3); dim(B1); mult(B1);
+ideal B2=singideal(F-Z3); dim(B2); mult(B2);
+// Both transformed B dimensions −1 and degrees 0.
+#+end_src
+
+Singular 4.4.1 verifies the unit ideals and cone singular
+scheme. The displayed integral coordinate substitutions
+are identities over characteristic zero, verifiable by
+expansion. No numerical height or content computation
+at another prime enters this result.

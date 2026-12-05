@@ -1,0 +1,144 @@
+#+title: The 11-adic mixed frame scalar as a local intersection
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a243b4-7569-7018-8709-ad980997d887
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+The proposed abscissa probe reduces the unresolved v₁₁(λ_AB) to the
+difference of two weighted root counts, but the available symmetries do not
+force that difference to vanish. One still needs an exact local intersection
+or content calculation for the *actual* positive projected polynomial. The
+published mixed tropical wall cancellation is relative to the zero vertex;
+it does not determine this common additive content.
+
+The geometry of the two exceptional lines is explicit. On either branch of
+the special fibre u² = 5, the blowup coordinate κ = (u²−5)/11 has target
+κ = 4 modulo 11. Its reciprocal value is κ = 0. The deck involution exchanges
+the two branches and preserves κ; it exchanges the positive polynomial with
+the negative one, not necessarily the two restrictions of the same positive
+polynomial. No new wall census is needed to formulate the missing test.
+
+* Probe formula, including multiplicities
+:PROPERTIES:
+:ID: org:01a243b4-7569-7018-8709-ad970f5ac9ee
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Use the primitive positive projected polynomial P(u,Z) of
+[[file:stage-b-green.org][the mixed Green calculation]], so the inversion norm of the
+norm-one family function is represented, up to the already fixed unit, by
+(P(u,Z)/P(−u,Z))². At u = 7 the C1339 target function has zero valuation at
+the designated identity vertex. Write c_+ and c_- for the 11-adic contents
+of the coefficients of P(7,Z) and P(−7,Z), after the same quotient chart and
+primitive target normalization. Then
+
+  v₁₁(λ_AB) = (c_+ − c_-)/16.                               (1)
+
+This is the existing norm and 32-sheet factor, not a new value for λ_AB.
+To measure either content, take a Gauss-generic tuple ξ in an unramified
+extension with algebraically independent residue coordinates. Evaluation at
+ξ has valuation equal to coefficient content, including possible common
+factors; the resulting univariate F(u)=P(u,ξ) is nonzero. After extending
+the valued field to split F, factor it as a∏(u−a_j). The contribution of
+the leading scalar cancels in the difference, and
+
+  c_+ − c_- = Σ_j [v₁₁(7−a_j) − v₁₁(−7−a_j)].                  (2)
+
+Roots in neither residue disc give zero difference; roots of negative
+valuation also cancel. Roots in the two distinct discs u≡7 and u≡−7 carry
+their intersection multiplicities *and their 11-adic depths*. A root deeper
+than the first infinitesimal neighborhood contributes more than one, and
+ramified roots can have fractional individual depth. Therefore an unweighted
+count of roots modulo 11 is not enough in general. Formula (2) can equally
+be evaluated by local Weierstrass preparation or direct ideal lengths; it
+requires a generic probe in the same target chart as the C1339 zero vertex.
+
+* The blowup and the two involutions
+:PROPERTIES:
+:ID: org:01a243b4-7569-7018-8709-ad963f21125f
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Let T=u²−5, L=5u²−729=5T−704, z=L/T. At p = 11 the two reductions
+u≡±7 are exactly the distinct roots of T, and 704 = 64·11. Blow up the
+ideal (11,T), and use the exceptional-line coordinate κ=T/11. On its
+finite chart,
+
+  z = 5 − 64/κ,              z mod 11 = 5 − 9/κ.
+
+At the actual rational sections u=±7, T=44 and κ=4, so z reduces to 0.
+The point κ=0 is z=infinity, κ=2 is z=−27, and κ=infinity is z=5. Thus
+the exceptional line resolves the collision of the two multiplicative and
+the additive pencil values; it is not a single smooth abelian fibre.
+
+The deck map σ:u↦−u takes the branch centered at +7 to the one centered at
+−7 and fixes T, κ and z. By contrast the reciprocal map r(u)=−27/u
+exchanges the branches and sends
+
+  κ ↦ (64−5κ)/(5+11κ),       κ mod 11 ↦ 4−κ.
+
+It exchanges the target point κ=4 with κ=0 and fixes the additive point
+κ=2. These statements follow directly from the formulas and do not use a
+wall certificate.
+
+Deck anti-invariance identifies P(−u,Z) with the opposite signed projected
+divisor. It does not identify P(u,Z) with its own deck transform. The
+reciprocal map also exchanges the two Fano markings and introduces a
+three-isogeny and norm, so it is not a scalar symmetry of the same mixed
+positive divisor at κ=4. Consequently equality of the total degrees of the
+pencil or of the two exceptionals does not imply equality of the two local
+intersection lengths in (2). A calculation at the target point is still
+needed.
+
+* A concrete obstruction to symmetry-only cancellation
+:PROPERTIES:
+:ID: org:01a243b4-7569-7018-8709-ad95a4ff6273
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+The elementary polynomial
+
+  P₀(u,Z) = 11 + (u−7)Z
+
+is primitive over Q[u] and has no factor depending only on u. Its quotient
+P₀(u,Z)/P₀(−u,Z) is norm-one under σ and has no horizontal base fibre at
+either target section. Nevertheless P₀(7,Z)=11 has content 1 while
+P₀(−7,Z)=11−14Z has content 0. Equivalently its generic-probe root lies in
+the +7 disc at depth 1 and none lies in the −7 disc. Replacing P₀ by P₀¹⁶
+makes the content difference divisible by 16, so even that integrality
+constraint cannot force cancellation.
+
+This is a local algebra example, not the Fano polynomial or a claimed value
+of λ_AB. It demonstrates why primitivity, norm-one anti-invariance,
+absence of horizontal base divisors and rational target specialization do
+not alone determine the scalar. In the homogenized Z-line the entire
+special fibre over (11,u−7) lies in the closure of the positive divisor:
+the source or its resolved map can acquire exceptional components there.
+The good-prime dimension argument cannot be used at 11 until an explicit
+proper extension with special source fibres of the needed dimension is
+proved.
+
+* Required finite calculation
+:PROPERTIES:
+:ID: org:01a243b4-7569-7018-8709-ad94fa5f487c
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+The shortest decisive check is either:
+
+1. calculate c_+−c_- exactly from one Gauss-generic univariate probe of the
+   actual relative P, with a certified generic residue and all 11-adic
+   depths; or
+2. construct a proper local model over the two blown-up branches, extend
+   the based marked Fano maps and the addition/abscissa map, and compute
+   the vertical exceptional multiplicity at the two sections.
+
+It would also suffice to prove a genuine symmetry of the actual positive
+incidence image equating those two local intersection lengths; the deck and
+Fricke identities recorded here do not do so. The target 11-adic wall
+census and zero-vertex normalization remain valid as published. They do
+not fix the relative family content c_+−c_-. No extra wall enumeration or
+long calculation was run.

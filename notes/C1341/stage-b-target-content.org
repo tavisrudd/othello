@@ -7,7 +7,7 @@
 :ADDED: [2026-12-04 Fri 17:35]
 :END:
 
-The prescribed C1339 mixed frame and the canonical Green frame at u=7 differ by a rational scalar whose prime factors belong to {2,3,7,11}. Six exact maximal minors per marking and four finite-field ranks certify smoothness of the two source cubics outside this list. This includes p=5, where the signed sums still use integer multiplicities. The uncomputed exponents affect the archimedean answer through log|λ|/7680. [[file:stage-b-content/certificate.txt][Integer and finite-field certificate]].
+The Macaulay argument below bounds the mixed target scalar support by {2,3,7,11}. The separate [[file:stage-b-content-three.org][smooth characteristic-three models]] and [[file:stage-b-content-seven.org][chordal specialization at seven]] reduce it to {2,11}. Six exact maximal minors per marking and four finite-field ranks certify smoothness of the two source cubics outside this list. This includes p=5, where the signed sums still use integer multiplicities. The uncomputed exponents affect the archimedean answer through log|λ|/7680. [[file:stage-b-content/certificate.txt][Integer and finite-field certificate]].
 
 * The geometric criterion
 :PROPERTIES:

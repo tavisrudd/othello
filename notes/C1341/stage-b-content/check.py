@@ -50,23 +50,24 @@ def minor(rows, seed, binary):
     pivots = [indices[i] for i in flat]
     return abs(int(fmpz_mat([rows[i] for i in pivots]).det()))
 
-for name,n,d in [('A',(0,-1),(1,0)),('B',(-3,6),(14,-1))]:
-    rows = macaulay(n,d)
-    common = 0
-    for seed in (1341, 1342, 1343, 1344, 1345, 1346):
-        v = minor(rows,seed,sys.argv[1])
-        common = gcd(common,v)
-        print(name, seed, 'minor decimal length', len(str(v)), flush=True)
-    rest = common
-    for p in (2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61):
-        e=0
-        while rest%p==0:
-            rest//=p
-            e+=1
-        if e: print(name,'factor',p,e)
-    print(name, 'remaining cofactor', rest)
-    assert rest == 1
-    for p in (5,7,13,19):
-        field = ' '.join(str(row[j]%p) for j in range(420) for row in rows)
-        reduced = run([sys.argv[1],str(p)],input=field,text=True,capture_output=True,check=True)
-        print(name, 'rank at',p,len(reduced.stdout.split()))
+if __name__ == '__main__':
+    for name,n,d in [('A',(0,-1),(1,0)),('B',(-3,6),(14,-1))]:
+        rows = macaulay(n,d)
+        common = 0
+        for seed in (1341, 1342, 1343, 1344, 1345, 1346):
+            v = minor(rows,seed,sys.argv[1])
+            common = gcd(common,v)
+            print(name, seed, 'minor decimal length', len(str(v)), flush=True)
+        rest = common
+        for p in (2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61):
+            e=0
+            while rest%p==0:
+                rest//=p
+                e+=1
+            if e: print(name,'factor',p,e)
+        print(name, 'remaining cofactor', rest)
+        assert rest == 1
+        for p in (5,7,13,19):
+            field = ' '.join(str(row[j]%p) for j in range(420) for row in rows)
+            reduced = run([sys.argv[1],str(p)],input=field,text=True,capture_output=True,check=True)
+            print(name, 'rank at',p,len(reduced.stdout.split()))

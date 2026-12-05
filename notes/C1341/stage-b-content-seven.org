@@ -1,0 +1,315 @@
+#+title: Mixed target content at 5 and at the chordal reduction prime 7
+#+date: 2026-12-04
+
+The mixed canonical target comparison has zero valuation at 5
+and at 7. At 5 all four marked source cubics are smooth, including
+the reciprocal marking in the \(t=\infty\) chart. At 7 the B-source
+has chordal reduction. The mixed-characteristic secant charts and
+a degree comparison over traits give a fixed limiting surface in
+the good elliptic fivefold. Thus the signed addition-image closures
+cannot contain the generic point of the codimension-two target
+fibre. The argument also bounds the diagonal comparison primes
+once the smooth-source test at the target is available.
+
+* Smooth sources at 5 and the A-source at 7
+:PROPERTIES:
+:ID: org:01a243b4-755d-770e-8b9b-8438f2c409df
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+At \(p=5\), the target marking \(s^2=-11\) reduces to
+\(s=\pm2\). These give \(t=1,3\) for \(t=6/(s-1)\).
+The reciprocal markings \(27/s=\pm1\) give \(t=\infty,2\).
+The saturated gradient ideals of the four marked cubics
+are all unit ideals, as checked below. The elliptic target
+is good, the marking extension is étale, and the reciprocal
+twist coordinate \(c=-21/11\) is a unit. The actual signed
+sum-image divisor uses integral group signs and does not
+divide by the projector order. Thus \(p=5\) causes no
+problem for this application. The good-prime content criterion
+gives \(v_5(\lambda_{AB})=0\).
+[[file:stage-b-target-content.org][Arithmetic vertical criterion]].
+
+At \(p=7\) the closed point under \(u=7\) is \(u=0\).
+The target elliptic power is good, and the A marking satisfies
+\(s^2=3\) in the residue field. Both A cubics are smooth by
+the saturated gradient calculation below. The B marking at
+the same point instead satisfies \(s_B^2=5\), so it is chordal.
+This is the only obstruction to the smooth-source argument at
+this closed point.
+
+* A chordal chart over the valuation base
+:PROPERTIES:
+:ID: org:01a243b4-755d-770e-8b9b-8437992a060e
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Put \(T=u^2-5,\ L=5u^2-729\), so that \(z=L/T\).
+For the reciprocal B cubic,
+\[
+           w-5=704\,u^2/L .
+\]
+The nonzero factor is a unit at the closed point in
+characteristic seven. After an étale extension choose
+\(\epsilon=u\sqrt{704/L}\) in its Henselian neighborhood.
+The two marked chordal parameters \(t_0\) are roots of
+\(t_0^2-3t_0-9=0\), which is separable and irreducible
+modulo seven. The binary-to-marked matrix and the
+catalectic normalization of the
+[[file:stage-b-secant.org][chordal incidence calculation]]
+are invertible over this base. In particular the
+determinant and cubic scale there are units modulo seven.
+
+Multiply the normalized binary smoothing section by 1536.
+The polynomial in the affine binary coordinate \(p\) is
+\[
+ G_{12}(p)=(3-2t_0)(p^{12}+1)-66(p^{10}+p^2)
+            +(66t_0-99)(p^8+p^4)+132p^6 .
+\]
+Its degree is twelve and its gcd with its derivative is one
+over the residue field of \(t_0\) at seven. Its exact
+discriminant over the quadratic field is
+\(2^{132}3^{22}5^3\). The hyperelliptic curve \(C\) from
+this branch divisor is consequently smooth over an
+unramified base after choosing the square roots of the unit
+normalization constants. The normalized value of the
+incidence polynomial \(f/(w-5)\) has discriminant
+\((34-7t_0)/1679616\), a unit at seven. Its leading
+and constant coefficients are units as well. Thus the
+normalized genus-two incidence curve and the normalized
+root elliptic curve of Paper B are both smooth here.
+The ratio \(c/\epsilon\) is a unit, so the reciprocal
+isomorphism to the smooth target extends in these
+normalized coordinates.
+
+These formulas produce generic secant points in the
+special fibre over every trait through the arithmetic
+closed point whose generic point lies in the smooth
+characteristic-zero family. To see this, use a completed
+trait, after a residue extension if required, and choose
+two distinct points \(p,q\) of the binary quartic outside
+the branch and projection exceptional loci. Fix the two
+tangent coordinates of their joining line. In binary
+coordinates adapted to \(p,q\), the four remaining line
+coordinates are the two normal endpoint displacements
+of order \(\epsilon\) and the two \(x_2\) coefficients of
+order \(\epsilon^2\). Divide the four line equations by
+\(\epsilon^2\). At the central point the endpoint
+equations are the two nonzero branch squares, and the
+mixed equations solve linearly for the \(x_2\)
+coefficients. Their Jacobian in these four variables is
+invertible, since the square roots, binary determinant
+and catalectic scale are units and \(2\ne0\).
+Hensel lifting gives actual lines with these reductions.
+This is a calculation over the trait, independent of
+an analytic stable-reduction theorem.
+
+On this generic chart, conic projection has the two
+distinct endpoint projections as its reduced intersections.
+The selected incidence ordinate divided by \(\epsilon\)
+reduces on the first factor to
+\[
+      y_p\,\frac{-4(t_0-3)}{9(1+p^2)^3},
+\]
+with the same expression on the other factor in its
+own coordinate. Here \(y_p^2=G_{12}(p)/1536\) in the
+chosen quartic chart. The ratio follows by substituting
+the first-order secant into \(w+Uy\), with \(L_w=1\),
+as in the explicit chordal incidence derivative. It is
+a unit at a generic point modulo seven. The same holds
+on the other edge charts by the marked \(A_5\) action.
+Thus the reduced unbased star image is the sum of
+two copies of the central map from \(C\) to the
+elliptic fifth power, with the two hyperelliptic choices
+represented by \(y_p,y_q\). The based constant extends:
+it is a rational section of a smooth abelian scheme
+over a regular local base, so the rigidified dual-Picard
+extension applies. Hence it gives the same central
+translation for all traits considered here.
+
+* Exhausting the special B cycle by degree
+:PROPERTIES:
+:ID: org:01a243b4-755d-770e-8b9b-8436a408e894
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+For one marking, let \(\Phi:\operatorname{Jac}(C)\to E^5\)
+be the homomorphism from the five central edge maps.
+Every edge on \(C\) factors through degree two to the
+normalized incidence curve and degree two to the root
+elliptic curve, followed by the reciprocal isomorphism.
+Thus each degree is four. The \(A_5\)-equivariant star
+directions and the polarization give Gram matrix
+\(2(I+J)\), where \(J\) is the five-by-five all-ones
+matrix. Its determinant is \(192\). The homomorphism
+extends between the smooth abelian schemes, and its
+polarized Gram identity also extends by separatedness.
+It stays an isogeny of degree \(192\), hence separable
+in characteristic seven.
+
+On a smooth hyperelliptic genus-five Jacobian,
+\(W_2\) is generically parametrized with degree one by
+\(\operatorname{Sym}^2 C\). No nonzero translation
+preserves \(W_2\), since such a translation would
+preserve \(W_2+W_2=W_4\), a principal theta divisor.
+Thus the prime-to-seven isogeny is generically one-to-one
+on \(W_2\) onto its image also in the special fibre.
+This ensures that the image cycle has multiplicity one,
+rather than only identifying its support.
+
+Use the square of the product principal polarization
+as the degree test in the target fifth power. The
+central surface \(\Phi(W_2)\) has degree
+\[
+             2\cdot10\cdot\det
+                    \begin{pmatrix}4&2\\2&4\end{pmatrix}=240 .
+\]
+Here \(W_2\) has its minimal class and the two-coordinate
+minors of the Rosati matrix compute its intersections
+with two coordinate point classes. The same argument
+gives degree 240 for each generic marked B pushforward.
+Indeed the generic Fano class is minimal in its Albanese
+and the root star matrix is the same \(2(I+J)\).
+[[file:../C1339/report--divisor-side-height-integrals.org][Generic star normalization, \(c_w=2\)]].
+
+Over any trait as above, the closure of the generic B-image
+cycle in the proper abelian scheme has an effective special
+cycle of the same degree 240. This follows by taking the
+flat schematic closures of its components and retaining
+the pushforward multiplicities. The Hensel-lifted chart
+shows that its support contains the fixed translate of
+\(\Phi(W_2)\), already of degree 240. Effective positive
+degrees then exclude any other component or extra
+multiplicity. This applies to either marking. It
+determines the entire special image over every such
+trait without assuming the characteristic-zero Fano
+surface limit spreads as a smooth source.
+
+* From traits to the arithmetic content
+:PROPERTIES:
+:ID: org:01a243b4-755d-770e-8b9b-84358472af8e
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Suppose a horizontal signed addition-image component
+contained the generic point of the fivefold over
+\((7,u=0)\). Take the closure of the source graph in
+the product of the two proper relative line schemes
+and the target. This graph closure is proper over the
+target. Lift that point to the closure. A trait through
+the lifted point, with generic point in the dense
+characteristic-zero graph, exists by the standard
+Noetherian specialization lemma. The specialization of
+its B point lies in the fixed surface just computed.
+The A point lies in the smooth A-image surface by proper
+extension over the local regular base. The same holds
+after all the signed permutations and inversion. Thus
+the target specialization lies in a sum of two fixed
+surfaces, of dimension at most four. The finitely many
+such sums cannot contain the generic point of the
+five-dimensional fibre. This is the required contradiction.
+[[https://stacks.math.columbia.edu/tag/054F][DVR realizing a specialization]].
+
+The rational norm-one identity cancels the vertical order
+above \(7\) because deck fixes that arithmetic prime.
+There is no rational-base vertical order at a good point
+in the canonical mixed frame. The singular geometric base
+points do not reduce to \(u=0\) here. Since the horizontal
+supports avoid the generic point of the special fivefold,
+the canonical function is a unit in its regular local
+ring. Its restriction along \(u=7\) has zero Gauss
+valuation at seven, as does the prescribed C1339 function.
+Therefore \(v_7(\lambda_{AB})=0\).
+[[file:stage-b-green.org][Canonical norm-one frame and target comparison]].
+
+* Corollary for individual diagonal frames
+:PROPERTIES:
+:ID: org:01a243b4-755d-770e-8b9b-8434bb1d8133
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+All ingredients of the chordal trait argument work at
+either diagonal anchor for every residue characteristic
+outside \(\{2,3,5,11\}\). The binary branch discriminant
+has only \(2,3,5\) as prime factors. The marked binary
+matrix and cubic scale are units outside \(2,3\)
+after the étale splitting extension. The normalized
+incidence cubic has discriminant numerator of norm one
+and leading-coefficient numerator of norm \(-5\).
+The factor \(704=2^6\cdot11\) enters the local
+smoothing square at both anchors. The B star degree
+is \(192\) as above. For AA the normalized degree-three
+quotient is added to each root edge. This gives matrix
+\(6(I+J)\), isogeny degree \(6^6\), and central image
+degree \(2160\), all with the same degree comparison.
+At infinity the target uses the minimal polynomial
+coordinates of the period report.
+
+The specified individual canonical frames have no good
+rational-base vertical orders and can be chosen to
+specialize to one at their respective chordal anchors.
+At any of the indicated primes, apply the trait argument
+to both sources of an AA or BB sum-image at its anchor.
+The horizontal supports avoid the generic point of the
+fivefold there. The only possible component of the
+principal divisor through that point is the arithmetic
+vertical prime, so the function is \(p^m\) times a local
+unit. Its restriction to the chordal anchor is one and
+therefore has Gauss valuation zero. This forces \(m=0\).
+
+Consequently, at every prime outside \(\{2,3,5,11\}\)
+where the smooth-source content criterion holds at \(u=7\),
+both diagonal canonical-to-target scalars have zero
+valuation. Prime 7 also gives zero for both diagonals:
+AA has smooth A-sources at the arithmetic target and
+BB has the fixed two B surfaces by the trait argument
+above. The chart and anchor calculation gives a finite
+S-unit reduction when combined with any uniform integral
+smoothness certificate at the target. It does not on its
+own exclude additional target bad-reduction primes.
+[[file:stage-b-diagonal-chen.org][Individual charge frames and anchor choices]].
+
+* Compact exact replays
+:PROPERTIES:
+:ID: org:01a243b4-755d-770e-8b9b-8433f650beaa
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+In Singular 4.4.1 use the marked forms and saturated
+gradient test:
+#+begin_src singular
+LIB "elim.lib";
+ring R=5,(a,b,x,y,w),dp;
+poly F0=-3*a*b*(a+b)+3*a*x2+3*b*y2+(-3*a-3*b)*w2;
+poly F1=a3+a2*b-2*a*b2-b3-b*x2+(a+b)*y2+2*x*y*w-a*w2;
+ideal J=a,b,x,y,w;
+proc singdim(poly f) { list l=sat(jacob(f),J); return(dim(std(l[1]))); }
+singdim(F0+F1); singdim(F0+3*F1); singdim(F0+2*F1); singdim(F1);
+// Four outputs −1.
+ring S=(7,s),(a,b,x,y,w),dp;
+minpoly=s2-3;
+poly F0=-3*a*b*(a+b)+3*a*x2+3*b*y2+(-3*a-3*b)*w2;
+poly F1=a3+a2*b-2*a*b2-b3-b*x2+(a+b)*y2+2*x*y*w-a*w2;
+ideal J=a,b,x,y,w;
+number tA=6/(s-1); number tB=6/(-s-1);
+singdim(F0+tA*F1); singdim(F0+tB*F1);
+// Two outputs −1.
+ring B=(7,t),(p),dp;
+minpoly=t2-3t-9;
+poly G=(3-2*t)*(p12+1)-66*(p10+p2)+(66*t-99)*(p8+p4)+132*p6;
+deg(G); gcd(G,diff(G,p));
+// Outputs 12 and 1.
+#+end_src
+
+The exact characteristic-zero discriminant was calculated with
+SymPy 1.14.0 using \(t=(3+3\sqrt5)/2\):
+#+begin_src python
+from sympy import Poly, Symbol, factorint, sqrt
+p = Symbol("p")
+t = (3+3*sqrt(5))/2
+g = (3-2*t)*(p**12+1)-66*(p**10+p**2)+(66*t-99)*(p**8+p**4)+132*p**6
+assert factorint(Poly(g, p, extension=sqrt(5)).discriminant()) == {2:132, 3:22, 5:3}
+#+end_src
+
+The proofs identify integer valuations. They do not evaluate
+a real height or a scalar at a remaining exceptional place.

@@ -1,0 +1,254 @@
+#+title: Dyadic inversion and the two target discs
+#+date: 2026-12-04
+
+* Outcome
+:PROPERTIES:
+:ID: org:01a243b4-7576-71d6-a5bb-af18382ab778
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Dyadic inversion does not by itself equate the two probe lengths or force
+v₂(λ_AB) = 0. There is an explicit norm-one, inversion-even rational-family
+example with all the stated special-fibre symmetries and nonzero target
+scalar. It is a counterexample to the proposed *symmetry argument*, not to
+any assertion about the actual Fano cycles.
+
+There is nevertheless a uniform good elliptic model on a definite smaller
+pair of discs: v₂(u−7) > 2 and v₂(u+7) > 2. It uses the same cubic and
+quadratic extensions as the C1339 target model, with an analytic recentering
+of y. On the larger requested discs v₂(u∓7) > 1, this particular square-root
+construction is not justified by its standard convergence bound. A good
+model for the target abelian family also does not by itself provide a
+proper, flat extension of the marked Fano maps or control the scalar.
+
+* The involutions and the overlap of residue classes
+:PROPERTIES:
+:ID: org:01a243b4-7576-71d6-a5bb-af17ec2ff5b7
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+The two discs in the question are
+
+  D_+ = {v₂(u−7) > 1},       D_- = {v₂(u+7) > 1}.
+
+They are disjoint because v₂(7−(−7)) = v₂(14) = 1, although both reduce to
+the same point modulo 2. Deck σ:u↦−u exchanges them and fixes
+z=(5u²−729)/(u²−5). For the mixed signed divisor it exchanges the positive
+and negative summands. In the target's potentially good model, the separate
+residue-trivial involution sending h=√19 to −h acts as simultaneous
+inversion on the special fibre. The [[file:../C1339/stage4-normalization/README.md][C1339 calculation]] proves that the
+rational trace cycles are fixed by this descent action and that their signed
+projected special divisors cancel, with multiplicities.
+
+Those facts determine the *reduced divisor after removing vertical order*.
+They do not fix the vertical order itself. At the target the C1339 rational
+function is separately normalized to have Gauss valuation zero; the
+canonical family function need not share that normalization. The tame
+cubic action does prove integrality of the resulting target vertical
+valuation for an inversion-even rational function, but an arbitrary integer
+is still possible. Deck norm-one says that the two disc orders are
+opposites; when the orders are nonzero that is not equality.
+
+* A uniform good model on a smaller pair of discs
+:PROPERTIES:
+:ID: org:01a243b4-7575-776d-a337-0eca0839d5cb
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Let δ=u−7 and assume v₂(δ)>1. The equality
+
+  z(u)+11 = 16(u−7)(u+7)/(u²−5)
+
+gives v₂(z+11)=v₂(δ)+3: v₂(u+7)=1 and v₂(u²−5)=2. The same result holds
+on the negative disc after u↦−u. In particular z stays a dyadic unit and the
+target elliptic curve varies through smooth characteristic-zero fibres.
+
+In the C1339 Weierstrass coordinates, apply the same fixed rational change
+used at z=−11 to the family short model. It has the form
+
+  y² = x³ − x² + C(z)x + D(z),
+
+with C(−11)=−77 and D(−11)=289. Put d=z+11. Direct substitution of the
+family coefficients gives the exact expansions
+
+  C+77 = (9/2)d + (31/96)d² − (9/512)d³ − d⁴/12288,
+  3C+D−58 = −(23/2)d − d²/3 + (43/512)d³
+              + (53/147456)d⁴ − (5/32768)d⁵ + d⁶/3538944.
+
+Now adjoin κ³=4 and h²=19, along with the unramified quadratic extension
+used by C1339. On the smaller disc v₂(δ)>2, one has v₂(d)>5. Define
+
+  h(u)² = (18+3C(z)+D(z))/4,
+  h(u) = h · sqrt(h(u)²/19),
+
+using the binomial square root that equals h at u=7. Indeed
+v₂(h(u)²/19−1)>2, so this square root converges. Its coefficients are
+analytic on the disc. The change
+
+  x=3+κ²X,       y=2h(u)+4Y
+
+gives the exact family equation
+
+  Y²+h(u)Y = X³+2κX² + κ²(C(z)+21)X/16.                      (1)
+
+The last two coefficients have positive valuation: at the target the
+linear coefficient has valuation 1/3, and v₂(C+77)>4 on this disc. The
+coefficient h(u) is a unit reducing to 1. Hence (1) has the smooth special
+fibre Y²+Y=X³, uniformly on the smaller disc; its projective closure is a
+good elliptic model. Its fifth power gives a common good *family* of target
+abelian varieties there, not an isomorphism of all fibres to one fixed
+elliptic curve. In fact their j-invariant varies nontrivially with u.
+
+The same formula works on the negative disc, because z is even. The
+involution h↦−h sends the chosen branch h(u) to −h(u), fixes u and κ, and
+on reduction sends Y to Y+1, i.e. inversion. This is the uniform extension
+of the target-model symmetry on the smaller discs. For a specialization
+whose parameter field already contains h, one cannot simply assume a
+nontrivial field automorphism fixing that parameter field; the semilinear
+argument must instead be made over the universal base and then specialized,
+with flat cycle closures. The good model alone does not supply those
+closures or certify all the edge maps.
+
+For the full discs v₂(u∓7)>1, d can have valuation arbitrarily close to 4,
+so v₂(h(u)²/19−1) can be at most 2. The above binomial argument then does
+not prove the existence of this recentering over the same fixed extension.
+This is a limitation of this construction, not a proof that no other
+uniform good model exists.
+
+* Exact counterexample to cancellation from inversion
+:PROPERTIES:
+:ID: org:01a243b4-7575-776d-a337-0ec90357b1ad
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Use the target's rational abscissa x and define
+
+  P(u,x)=4+(u−7)x,       F(u,x)=P(u,x)/P(−u,x).
+
+The polynomial is primitive over Z₂[u,x], has no base-only factor, and
+F(−u,x)=F(u,x)⁻¹. It is even under elliptic inversion because x is. At
+either generic target section it has no whole fibre as a horizontal divisor.
+In the good target model x=3+κ²X,
+
+  P(7,x)=4,
+  P(−7,x)=4−14x=−38−14κ²X.
+
+The two Gauss valuations are 2 and 1: the X coefficient in the second has
+valuation 1+4/3, larger than that of −38. Hence v_G(F(7,x))=1. After
+removing that vertical power, F(7,x)/2 = 1/(2−7x) reduces to a nonzero
+constant on the good special elliptic curve; its specialized divisor is
+zero and is fixed by inversion. The corresponding zero-Gauss target frame
+has scalar λ=2.
+
+This example has the same formal deck norm-one law, evenness, cancellation
+of the reduced divisor and integrality of the vertical order. It shows that
+those statements alone cannot prove equal probe lengths or v₂(λ_AB)=0.
+It is not the actual projected Fano polynomial, nor is it asserted to
+satisfy the extra proper-flat addition-image hypotheses the user asks to
+investigate. Those geometric hypotheses could still exclude this behavior.
+
+* What would close the actual case
+:PROPERTIES:
+:ID: org:01a243b4-7575-776d-a337-0ec81fe55ba5
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+One must construct or certify proper flat relative Fano surface models over
+the relevant dyadic neighborhood and extend their based edge maps and
+three-isogeny transport to the uniform good abelian model. If each special
+addition source remains dimension four and its image is not the entire
+fivefold at the relevant codimension-two base point, the good-prime
+horizontal-divisor argument would prevent a new whole-fibre factor. To use
+that argument at 2 one must also identify the arithmetic base divisor and
+show that semilinear inversion and deck normalization remove its order.
+A graph closure with non-flat exceptional fibres is not enough: such an
+exceptional fibre could create the whole-target factor seen in the example.
+The calculation of the actual marked source and scalar, or a proof of this
+uniform extension and purity, remains the decisive gate. No claim is made
+about v₂(λ_AB) beyond the target integrality supplied by C1339.
+
+* Conditional minimal-surface argument and the integral gluing gap
+:PROPERTIES:
+:ID: org:01a243b4-7575-776d-a337-0ec729714084
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+There is a useful stronger consequence if the *source intermediate
+Jacobian*, with its principal polarization, specializes to a product
+J₀ = E⁵ of supersingular elliptic curves, and the effective Fano surface
+specializes to an inversion-invariant pure effective surface cycle of
+minimal class θ³/3!. It does not require assuming that every component is a
+coordinate surface.
+
+For each coordinate pair, the projection degree of the entire cycle to
+E² is one, by intersecting the minimal class with the two degree-one
+coordinate polarizations. Each irreducible surface component has a
+nonzero projection degree for at least one pair: otherwise every term of
+its positive θ²-degree would vanish. A dominant projection has positive
+integral degree, including inseparable degree. Since the total is one, the
+unique component dominating that pair occurs with multiplicity one and
+maps birationally to E². Inversion preserves the coordinate-pair degree,
+so inversion carries this component to itself: a distinct image component
+would also contribute at least one to the same degree.
+
+The rational inverse E²⇢S⊂J₀ extends to a morphism E²→J₀ by Weil's
+extension theorem. A morphism of abelian varieties is a translation of a
+homomorphism, hence S = a+H for an abelian surface subgroup H, and the chosen
+pair projection is an isomorphism on H. Inversion invariance implies
+2a∈H. The quotient J₀/H is a supersingular abelian threefold, since it is
+isogenous to a quotient of E⁵, and has 2-rank zero. Its geometric
+2-torsion has only the identity as a *point*. Thus a∈H and S=H. This
+argument is scheme-theoretically compatible with nonreduced 2-torsion: it
+uses geometric points, not the false statement that the 2-torsion group
+scheme is trivial. There are at most ten such components, because each
+occupies at least one of the ten pair projections. The hypotheses therefore
+force the effective special cycle to be a finite sum of inversion-stable
+abelian surfaces through the origin.
+
+The needed product principally polarized structure is not established at
+the dyadic target. The target E⁵ has a product good model after the displayed
+extension, but the source intermediate Jacobian is only related to that
+target by the marked star isogeny. The [[file:../C1339/report--mixed-fano-sum-divisor.org][star calibration]] gives the
+root-star pairing matrix 2G with G=I₅+11ᵗ and det(G)=6. Its 2-primary
+determinant is nontrivial; an isogeny to a superspecial product therefore
+does not exhibit an integral symplectic product lattice at 2 or a product
+principal polarization. Supersingularity up to isogeny does not imply
+superspeciality or a product polarization. The integral symplectic Milnor
+splitting in [[file:stage-b-limits.org][the complex five-cusp calculation]] concerns a different
+characteristic-zero degeneration and does not identify this dyadic
+principal polarization. The concrete missing input is the finite flat
+2-primary kernel and polarization of the *source* Jacobian's good model,
+or an independent decomposition of its principally polarized special fibre.
+
+Even if the conditional product description were proved, it would strengthen
+the description of the specialized surface but would not by itself fix the
+vertical rational-function scalar: the counterexample above has a zero,
+inversion-invariant specialized divisor and nonzero vertical order. One
+still needs a proper relative incidence model linking the two discs.
+
+* Regularity as an alternative extension criterion
+:PROPERTIES:
+:ID: org:01a243b4-7575-776d-a337-0ec6068df829
+:ADDED: [2026-12-04 Fri 17:57]
+:END:
+
+Smoothness over the two-dimensional dyadic base is stronger than needed to
+extend the actual edge maps. If the relevant total Fano scheme is regular
+and the target is an abelian scheme, a rational map from that regular scheme
+to the abelian scheme extends by the regular-source form of Weil's
+extension theorem. To obtain the required dimension bound at every trait
+one also needs properness and flatness with pure two-dimensional fibres.
+For the Fano scheme cut out by the four cubic line equations in Gr(2,5), an
+explicit proof that the special fibre is pure of dimension two and that the
+four equations form a regular sequence would give a Cohen–Macaulay total
+space; over a regular two-dimensional base, miracle flatness then supplies
+flatness when the fibre dimensions are correct. It does *not* supply
+regularity of that total space.
+
+The missing local calculation is therefore the actual characteristic-two
+marked cubic and the Jacobian ranks of the four line equations, including
+points of its special Fano scheme and the ramified marking base. The
+characteristic-zero five-cusp Milnor calculation and the smoothness of the
+dyadic elliptic target do not establish those ranks. No new characteristic-two
+Fano scan, regularity certificate or simultaneous-resolution theorem is
+claimed here.

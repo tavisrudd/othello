@@ -13,6 +13,7 @@ fn main() {
     io::stdin().read_to_string(&mut input).unwrap();
     let entries: Vec<u8> = input.split_whitespace().map(|s| s.parse::<u8>().unwrap()).collect();
     let indices = match std::env::args().nth(1).as_deref() {
+        Some("2") => pivots::<2>(entries),
         Some("5") => pivots::<5>(entries),
         Some("7") => pivots::<7>(entries),
         Some("13") => pivots::<13>(entries),

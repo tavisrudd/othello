@@ -1,0 +1,44 @@
+#+title: A local criterion for the two remaining mixed content exponents
+#+date: 2026-12-04
+
+* Reduction to two residue discs
+:PROPERTIES:
+:ID: org:01a243b4-465c-7250-988c-25f386d843c8
+:ADDED: [2026-12-04 Fri 17:56]
+:END:
+
+Take the positive projected equation P(u,Z) primitive in the base, using the same abscissa frame at the two target points. A change of abscissa coordinates depending evenly on u is allowed if it is invertible throughout the discs under consideration. Let ξ have independent generic residues at the designated Gauss valuation. For the dyadic weighted valuation first adjoin the required ramification and write each abscissa as its prescribed origin plus a uniformizer power times a unit variable. Normalize the valuation by v(p)=1. The inversion norm of the canonical mixed function is the square of P(u,Z)/P(−u,Z), up to a sign. Consequently
+\[
+ 16v_p(\lambda_{AB}) = v(P(7,\xi))-v(P(-7,\xi)).
+\]
+All factors and signs are in [[file:stage-b-green.org][the mixed norm computation]]. This chart can have a common scalar independent of u; it cancels.
+
+Factor the resulting one-variable polynomial over the algebraic closure of the Gauss field, with multiplicities. Let N_±(s) count roots at distance valuation strictly greater than s from ±7. Writing h=v(14) and integrating each root's contribution gives
+\[
+ 16v_p(\lambda_{AB})=\int_h^\infty (N_+(s)-N_-(s))\,ds .
+\]
+Roots exactly on an endpoint of a depth interval cause no ambiguity. Roots outside the two open discs cancel by the ultrametric inequality. This gives one finite local intersection problem per prime. If computed from the original positive sum-images, the counts must keep the generic pushforward multiplicities; signed cancellations may be made after addition. At a generic probe a root is an incidence with a sum-image at a particular parameter. The root count is a valuation-weighted intersection length. A count of reduced points is insufficient.
+
+* A sufficient cancellation criterion using reductions at discs
+:PROPERTIES:
+:ID: org:01a243b4-465c-7250-988c-25f2aba8adff
+:ADDED: [2026-12-04 Fri 17:56]
+:END:
+
+There is also a way to prove the exponent zero without solving those incidences. Write the two probed coefficient polynomials before substituting ξ as F(u,Z) and G(u,Z), primitive as vectors of polynomials in u on each disc, with any weighted probe rescaling included. For a closed base disc use its Gauss valuation on the coefficients and the specified independent Gauss variables for Z. Define ψ to be the difference of the two minimum coefficient valuations. This is a continuous, piecewise affine function of the base disc. Subdivide the finite tree spanned by all roots of the coefficient polynomials where two coefficient valuations tie. There are finitely many breakpoints because each polynomial valuation is a sum of distances to its finitely many roots. On terminal branches ψ is eventually constant by primitivity; no coefficient vector vanishes identically at the endpoint. Include ties in the interior of a tree edge, since minima can change there.
+
+Suppose on one of the two open discs the following holds. At every branching or slope-change disc in this subdivision, after scaling F and G separately to valuation zero, their reduced ratio at the generic base residue parameter is a rational function of that parameter alone. Then ψ is constant on the open disc and extends with the same value to its boundary point. To prove this, reduce at a disc with coordinate t. In any finite residue direction t=c the outgoing slope of the minimum is the order of the common base factor of the reduced coefficient vector at c: substitute t=c+t′ and take sufficiently small positive depth. In the direction to infinity the slope is minus the maximum residual degree. If the two normalized reduced vectors are proportional over the rational function field in t, their primitive vectors agree projectively over the residue polynomial ring. Their slope differences in all directions, including infinity, are exactly the divisor orders of the base proportionality function. These sum to zero. Thus ψ is harmonic at every interior vertex. Constant terminal rays and induction removing leaves force zero slope also toward the root. Applying this to both target discs makes their difference zero.
+
+This criterion is stronger than vanishing of the signed divisor at the two fixed target specializations. For example a numerator with one term divisible by a uniformizer can exchange leading terms at a smaller disc, producing a reduced ratio that depends on Z there. [[file:stage-b-content-two-geometry.org][Dyadic control]]. If one argues via an inertia automorphism acting by inversion, it must preserve the actual valuation/centre or give the required proportionality in another way at every vertex used. It can exchange ramified conjugate discs. An inertia calculation over the two rational targets alone does not verify that hypothesis.
+
+* Dyadic pencil calculation on the six-letter lattice
+:PROPERTIES:
+:ID: org:01a243b4-465b-7004-b8a0-966357f701c2
+:ADDED: [2026-12-04 Fri 17:56]
+:END:
+
+In the integral hyperplane on six letters eliminate the sixth coordinate. The primitive marked parameter specializes over the unramified quadratic dyadic field with b²=b−3. Native matrix reduction gives rank 250/420 in degree six at 2 for either source. The singular vectors in projective four-space over the residue field of four elements comprise a plane with 21 points. Choose lifts of a basis of that plane and extend them by two coordinate vectors. The minimum coefficient valuations of terms of degrees 0,1,2,3 in its three coordinates are 0,0,2,2 respectively. The unique weighting which keeps degrees one and three at valuation zero replaces the three coordinates by half-coordinates and multiplies the cubic by 2. Ergodis SMT-LIB2 checks this integral weighting and the elementary target/CM unit equations. [[file:stage-b-content/linear.smt2][Linear arithmetic]], [[file:stage-b-content/certificate.txt][exact certificate]].
+
+In the new special fibre, write the three plane coordinates as x and the other two as y. The equation is a ternary cubic in x plus two independent x-linear forms times the two y-squares. The mixed y-product coefficient is zero. Their common kernel in x is the line (1,1,1). Take its coordinate as x₃. The coefficients of x₃³ and x₁x₂x₃ are nonzero for both markings, as checked over the residue field. Over its algebraic closure this is a chordal cubic. Indeed choose x₁,x₂ to be the two square coefficients. In the coefficient plane, translate x₃ by a linear form in x₁,x₂ to eliminate its x₁²x₃ and x₂²x₃ terms (these are the pure-square terms in ∂₃). The remaining terms divisible by x₁ or x₂ times a square of a linear form are absorbed by translating y₁,y₂. Scalar changes then give the catalectic form x₁y₁²+x₂y₂²+x₃³+x₁x₂x₃. Its five rational singular points over the field of four elements are part of a singular curve. Counting these points would not justify treating them as five isolated singularities.
+
+The calculation concerns the reduced cubic at the marked targets. Identifying the reductions of the signed hypersurface at every required probe disc still needs control of the accompanying Fano maps in residue characteristic two. The report at 11 gives the exceptional-component calculation and concrete scalar control at that prime. [[file:stage-b-content-eleven.org][The 11-adic discs]].
