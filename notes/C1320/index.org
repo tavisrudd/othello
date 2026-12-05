@@ -179,3 +179,20 @@ from the hub. Equality uses the two-plus-two lift with the spare hub.
 Strict comparability uses the singleton-median lift with that hub in
 [[file:report--decet-free-vertices.org][the free-vertex theorem]]. These subcases allow unbounded depths.
 The all-depth verdicts for the five complete profiles remain pending.
+
+Dyadic five-profile follow-up, 2026-12-05 — resumed by the supervisor
+after identifying the socket failure as specific to the delegated
+worker. Native Ergodis and Evolve both passed in the main session.
+The [[file:report--dyadic-five-profiles.org][five-profile report]] proves
+that all five canonical demands occur and that every such configuration
+of diameter at most four at two has H = P = G. The exact search covers
+14,577 labelled vectors in 798 rooted-ball orbits, with 595 orbits at
+diameter four. All labelled rational models in the domain have H = P
+under arbitrary uniform integral dilation. In the models with separate
+lengths for the two levels, the remaining regions with a demand-four
+hub admit only profile A; at the two unequal basepoints proper
+products complete all minors. In arbitrary trees D with balanced
+free counts (2,0) or (0,2) is generated, and every E satisfies
+2H ⊆ P. The [H:G] > 1 search produced no witness. Two approaches
+are budget-spent on the five unrestricted profiles. The report
+records the exact open regions and the ej + tt mystery ledger.

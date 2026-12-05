@@ -1,0 +1,281 @@
+{
+  "constraints": [
+    "total red = 4",
+    "hub red + resident pins <= 4",
+    "arm red <= arm blue",
+    "singleton blue arm has zero reds"
+  ],
+  "evolve": [
+    {
+      "generation": 0,
+      "plan": {
+        "name": "evolve-g0-c0",
+        "output": "predicate",
+        "program": [
+          {
+            "name": "total_red",
+            "op": "field"
+          },
+          {
+            "op": "const",
+            "value": 4
+          },
+          {
+            "op": "eq"
+          },
+          {
+            "name": "hub_red",
+            "op": "field"
+          },
+          {
+            "name": "hub_capacity",
+            "op": "field"
+          },
+          {
+            "op": "le"
+          },
+          {
+            "op": "and"
+          },
+          {
+            "name": "arm0_red",
+            "op": "field"
+          },
+          {
+            "name": "arm0_capacity",
+            "op": "field"
+          },
+          {
+            "op": "le"
+          },
+          {
+            "op": "and"
+          },
+          {
+            "name": "arm1_red",
+            "op": "field"
+          },
+          {
+            "name": "arm1_capacity",
+            "op": "field"
+          },
+          {
+            "op": "le"
+          },
+          {
+            "op": "and"
+          },
+          {
+            "name": "arm2_red",
+            "op": "field"
+          },
+          {
+            "name": "arm2_capacity",
+            "op": "field"
+          },
+          {
+            "op": "le"
+          },
+          {
+            "op": "and"
+          }
+        ],
+        "role": "diagnostic",
+        "schema": "ergodis-attack-plan-v0"
+      },
+      "result": {
+        "equivalent_to": null,
+        "evaluation": {
+          "first_false": 0,
+          "first_mismatch": null,
+          "maximum_score": 1,
+          "minimum_score": 0,
+          "outcome_hash": "dc634c2647cfc4aef7fd2000c98ca4ae9e607ee237d1f748e20da8afaafd214c",
+          "output": "predicate",
+          "rows": 385,
+          "weighted_correct": 385,
+          "weighted_false_negative": 0,
+          "weighted_false_positive": 0,
+          "weighted_rows": 385,
+          "weighted_true": 20
+        },
+        "first_obstruction": null,
+        "groups": null,
+        "hash": "1f49e5627dfa85c604f279b5dcbace8b20fceca147115ab469acc8d618b638b4",
+        "plan": "evolve-g0-c0"
+      }
+    }
+  ],
+  "helper_sha256": "fb24e262e7e600fcfeea07b002612746e1d351d52cc4581757d904027722789f",
+  "profiles": [
+    {
+      "blue_arms": [
+        3,
+        1,
+        1
+      ],
+      "resident_pins": 1,
+      "surviving_red_allocations": [
+        [
+          1,
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          0
+        ]
+      ],
+      "tested_allocations": 126
+    },
+    {
+      "blue_arms": [
+        2,
+        2,
+        1
+      ],
+      "resident_pins": 1,
+      "surviving_red_allocations": [
+        [
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          0
+        ]
+      ],
+      "tested_allocations": 126
+    },
+    {
+      "blue_arms": [
+        3,
+        1
+      ],
+      "resident_pins": 2,
+      "surviving_red_allocations": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "tested_allocations": 56
+    },
+    {
+      "blue_arms": [
+        2,
+        2
+      ],
+      "resident_pins": 2,
+      "surviving_red_allocations": [
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "tested_allocations": 56
+    },
+    {
+      "blue_arms": [
+        3
+      ],
+      "resident_pins": 3,
+      "surviving_red_allocations": [
+        [
+          1,
+          3
+        ]
+      ],
+      "tested_allocations": 21
+    }
+  ],
+  "schema": "c1320-dyadic-profile-native-v1",
+  "scope": "Only five demand-four profiles on a trivalent rooted hub; arm interiors and Hodge generation are not tested.",
+  "surviving_allocations": 20,
+  "tested_allocations": 385,
+  "total_red_control_domain": [
+    0,
+    5
+  ]
+}
