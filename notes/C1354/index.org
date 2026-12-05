@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1354
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1351 staged go; supervisor call on Tavis's delegation 2026-12-05
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :ID: org:01a246f4-15be-7696-872c-4daab2a71745
 :ADDED: [2026-12-05 Sat 09:05]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 15:37]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
 #+title: C1354 — Sym^3 analogue at BST t = 5/2 (E 39a, conductor 59319): Stage 1 archimedean source term for the Buhler-Schoen-Top cycles, then heights vs L''(Sym^3 E,2)
 #+date: 2026-12-05
