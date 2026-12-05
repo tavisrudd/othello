@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1342
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1339 Stage 4c: the candidate set for q is dense without a saturation bound (Tavis 2026-12-04: queued)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
 :ID: org:01a24311-981f-757d-8ad0-ccc0ab02692f
 :ADDED: [2026-12-04 Fri 14:59]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-04 Fri 20:00]
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
 #+title: C1342 — Global saturation bound for the Fano cycles A,B of 176c2: bound the index I and Sha away from 7 to pin down the Bloch-Kato rational factor
 #+date: 2026-12-04
@@ -28,7 +33,11 @@ Global saturation bound for the Fano cycles A,B of 176c2: bound the index I and 
 :ADDED: [2026-12-04 Fri 14:59]
 :END:
 
-Allowed paths: notes/C1342/ only. Gate and budget to be set before dispatch; read-only inputs are notes/C1339/ and Paper B.
+Allowed paths: notes/C1342/ only. Read-only inputs: notes/C1339/ (report--bsd-recognition.org: the leading-term formula and the meaning of I and s), notes/C1341/, notes/C1345/, Paper B.
+
+Why now (supervisor, 2026-12-04): kappa/R contains q0 = 1/(2^13 11^3) to relative 5e-45 (C1345, C1341 Stage D). Substituting q0 into the C1339 formula forces I^2/s = 2^{14+k2+j2} 3^4 5^{1+j5}, hence 2v_3(I) - v_3(s) = 4 and 2v_5(I) - v_5(s) = 1 + j5, so the formula predicts 9 | I, 5 | I and 4 | I (180 | I). This is a falsifiable prediction.
+
+Gate: for p = 2, 3, 5, decide v_p(I) or bound it, using the p-adic Abel-Jacobi images of A, B in H^1_f(Q, Sym^5 T_p(E)(-2)): first the cheap direction, graph-of-Frobenius functionals at good primes reduced mod p as in Paper B's 7-adic independence. A nonzero 2x2 determinant mod p proves v_p(I) = 0 and falsifies the prediction at p (report question at once: that would point at a frame or formula error). A vanishing determinant at every tested prime is evidence only; then attempt the divisibility direction (exhibit a p-divisible combination, or a p-Selmer bound) within budget. State I's definition exactly as C1339 uses it. Budget about three hours; Ergodis first; report heavy as usual.
 
 * TODO Global saturation bound for the Fano cycles A,B of 176c2: bound the index I and Sha away from 7 to pin down the Bloch-Kato rational factor
 :PROPERTIES:
@@ -36,9 +45,7 @@ Allowed paths: notes/C1342/ only. Gate and budget to be set before dispatch; rea
 :ADDED: [2026-12-04 Fri 14:59]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Outcome: report.org with v_p(I) (or bounds) at 2, 3, 5, the verdict on the 180 | I prediction, and a replay bundle. Stop at the gate, at a falsification (question), or at the budget.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.

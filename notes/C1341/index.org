@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1341
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1339 Stage 6/6b: the only remaining structural route to the archimedean means (Tavis 2026-12-04: pause, keep as open research card)
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-04 Fri 16:31]
   Agent: opus-5.5-medium
   Session-ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
+- Card state STARTED → DONE [2026-12-04 Fri 20:00]
+  Note: Archimedean heights of A,B at 176c2 computed (Stage B 3a2399000), cold-reviewed (Stage C d684f328b) and three focused fresh referee reads accept the geometric identifications (Stage D 5df309738). With certified kappa (C1345): |kappa/(R q0)-1| < 5.08e-45 (3.21e-49 using L(3)=0), q0 = 1/(2^13 11^3). Rationality open. Conditional draft released to local mirrors.
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
 #+title: C1341 — Derive the normalized curvature source for the Fano height family on X_0(3) from the relative Fano chain, and solve from the z=27 CM anchor and the real zero arc to the 176c2 archimedean heights
 #+date: 2026-12-04
@@ -42,10 +46,15 @@ eight-dimensional archimedean means by a one-dimensional problem on the
 base u-line of the reciprocal Fano family (genus 0, covering X_0(3)), and
 use the family's exact anchors as hard tests before trusting any number.
 
-* TODO Derive the normalized curvature source for the Fano height family on X_0(3) from the relative Fano chain, and solve from the z=27 CM anchor and the real zero arc to the 176c2 archimedean heights
+* DONE Derive the normalized curvature source for the Fano height family on X_0(3) from the relative Fano chain, and solve from the z=27 CM anchor and the real zero arc to the 176c2 archimedean heights
 :PROPERTIES:
 :ID: org:01a24311-97ea-7726-a3fd-d84391ca2fe1
 :ADDED: [2026-12-04 Fri 14:59]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 20:00] \\
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
 
 Stage A decision (2026-12-04): stop before numerical continuation. The
