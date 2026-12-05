@@ -1,0 +1,148 @@
+#+title: Generic residual translates at both multiplicative cusps
+#+date: 2026-12-04
+
+The arithmetic use of this avoidance lemma is in [[file:stage-b-eleven-integral-comparison.org][the Stage B comparison]].
+
+* Outcome
+:PROPERTIES:
+:ID: org:01a243e8-7a52-71fb-bd6a-d4a3ad08c5f8
+:ADDED: [2026-12-04 Fri 18:53]
+:END:
+
+For an adapted projective Mumford model, five generic residual unit
+coordinates make the two effective surface closures disjoint on every
+special torus orbit. The degree-six moving probe already specified in
+[[file:stage-b-eleven-comparison.org][the comparison report]] has enough independent parameters to realize such
+avoidance simultaneously over both multiplicative cusps, including all
+points of the cover above z = 0. No torsion grid or new wall enumeration is
+needed for this geometric avoidance.
+
+This is not yet the equality between the exceptional degree and the
+parabolic pairing. Ordinary boundary disjointness does not by itself
+eliminate the toric component corrections in the compactified comparison.
+The weighted-cycle transport and comparison of the chosen algebraic classes
+with the parabolic extension remain separate gates.
+
+* Orbit-dimension lemma
+:PROPERTIES:
+:ID: org:01a243e8-7a52-71fb-bd6a-d4a2b4134162
+:ADDED: [2026-12-04 Fri 18:53]
+:END:
+
+Let K be a discretely valued field with algebraically closed residue field,
+A/K a totally split five-dimensional torus quotient, and X,Y⊂A pure
+surfaces. Choose a projective periodic rational Mumford subdivision refined
+so the tropicalization of every irreducible component of X and Y is a
+subcomplex. A common finite refinement can also accommodate the finitely
+many signs, permutations and source markings used in the signed sum. Work
+on a toric chart in the universal covering and then descend by the period
+lattice. Assume the chosen model realizes these adapted subdivisions and
+that the closures used are the corresponding schematic closures.
+
+For a k-dimensional cell τ in the subdivision, its special torus orbit
+O_τ has dimension 5−k. If a source meets O_τ, the adaptedness assumption
+gives
+
+  dim(closure(X) ∩ O_τ) ≤ 2−k,
+  dim(closure(Y) ∩ O_τ) ≤ 2−k.
+
+The empty case includes k>2. This is the orbit/intersection dimension
+formula for a tropical subcomplex, not an assumption of smooth or schön
+initial degenerations. For a toric chart it follows from
+[[https://gubler.app.uni-regensburg.de/Publikationen/1108.6126.pdf#page=48][Gubler, A guide to tropicalizations, Corollary 14.4]]: the local cone
+of Trop(X) projects to Trop(closure(X)∩O_τ), whose dimension is 2−k.
+Adaptedness is essential; the dimension statement is not justified merely
+by properness of an arbitrary compactification.
+
+The residual unit torus (k×)^5 acts on O_τ through its quotient torus.
+The set of translates carrying closure(Y)∩O_τ into an intersection with
+closure(X)∩O_τ is contained in the image of the difference map. Its
+dimension is at most 4−2k, strictly less than dim O_τ = 5−k. Its closure is
+therefore proper. There are finitely many orbits modulo the period lattice
+and finitely many signed source pairs, so the complement of their bad loci
+is a nonempty Zariski-open subset of (k×)^5. For a translate in that open,
+the *supports* of the two schematic closures are disjoint on the whole
+special fibre. This dimension argument includes nonreduced initial schemes
+because emptiness is checked on supports.
+
+At a multiplicative cusp a unit section of the split Tate torus acts on the
+Mumford model and its residue acts on each orbit as above. If the selected
+section is an elliptic five-tuple p, the ordinary incidence condition
+p ∈ X+gY is equivalently X ∩ (p−gY) ≠ ∅. The finite abscissa quotient
+introduces only the finitely many choices of signs of p; intersect the
+corresponding opens. Finite ramification and splitting extensions do not
+change the dimension inequalities.
+
+* The existing probe has enough parameters
+:PROPERTIES:
+:ID: org:01a243e8-7a52-71fb-bd6a-d4a1f86ce748
+:ADDED: [2026-12-04 Fri 18:53]
+:END:
+
+The comparison report uses r⁶=z+27 and
+
+  X_j=(r⁶−32)r²(a_j r⁴+b_j),       1≤j≤5.
+
+Work in characteristic 11 after a finite residue extension. At infinity,
+X_j/z² has residue a_j. At any chosen point r=r₀ over z=0, r₀⁶=27 and
+
+  X_j = −5(27a_j+r₀²b_j).                                   (1)
+
+Both −5 and r₀ are units. Thus the linear map
+(a_j,b_j) ↦ (X_j/z² at infinity, X_j at r₀) is invertible. Its product over
+the five coordinates is dominant. Away from the finitely many ramification
+values of the degree-two elliptic abscissa map, adjoining the ordinate
+square roots gives finite separable covers of these generic abscissae.
+The abscissa map on the smooth locus of the nodal fibre is a finite dominant
+map from the residual multiplicative coordinate to the affine abscissa
+line, away from its two branch values and the node. Hence the lifted five
+residual elliptic unit coordinates are generic on each cusp torus.
+
+There are six points over z=0 after the cover is split. They are not six
+independent choices: all are controlled by the same a_j,b_j. Independence
+is unnecessary. For each individual point, (1) is a dominant map from the
+parameter space to the five abscissae. Therefore the inverse image of its
+finite collection of bad toric-translate loci is proper. The same is true
+at infinity, where the a_j alone dominate. The intersection of the finitely
+many complementary opens is nonempty over the infinite algebraic closure
+of F₁₁. It remains nonempty after excluding the abscissa branch values and
+any finite set of additional forbidden residual loci. Hensel lifting of
+these smooth residual points supplies sections after finite extension.
+This proves simultaneous existence; it does not claim an independently
+prescribed residue tuple at every point above z=0.
+
+At the generic exceptional point, changing from the original independent
+abscissae to this moving generic probe preserves the Gauss valuation. To
+replace the original probe in the compactified degree, one still needs the
+comparison of local orders of their evaluation ratio. In particular the
+fact that both are generic on the smooth open is not by itself a proof that
+their boundary terms agree.
+
+* What disjointness does and does not prove
+:PROPERTIES:
+:ID: org:01a243e8-7a52-71fb-bd6a-d4a07108b28d
+:ADDED: [2026-12-04 Fri 18:53]
+:END:
+
+The lemma supplies a common residual probe for which each ordinary
+pair-source intersection has empty support on both multiplicative boundary
+fibres. It also works simultaneously for the finitely many positive and
+negative summands. This removes an actual geometric intersection there on
+the chosen adapted model.
+
+It does not identify the chosen extension of the signed cross-correspondence
+with its parabolic extension. Compactified graph classes and the theorem of
+the square can differ from the smooth-open class by vertical toric
+components. Two horizontal closures can be disjoint while the vertical
+correction to an orthogonalized divisor has nonzero intersection; the
+nonidentity-component inverse intersection matrix in the comparison report
+is a concrete instance. Thus disjointness is not a replacement for the
+weighted tropical-cycle or boundary-orthogonality calculation.
+
+To conclude m = 32N·cup one must still establish: the actual source cycles
+and their adapted tropicalizations on the exceptional family; the equality
+of evaluation-ratio boundary orders when moving the probe; compatible
+extensions at the good and additive punctures; and vanishing, or an explicit
+value, of the toric correction pairing. The avoidance lemma is conditional
+on these model identifications, but its dimension and genericity arguments
+are independent of any new numerical wall census.

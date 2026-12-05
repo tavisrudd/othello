@@ -1,0 +1,71 @@
+#+title: A coarse degree bound for the exceptional-line content
+
+Write \(P(u,Z)\) for the primitive positive numerator in the fixed short
+abscissa coordinates. In the 11-adic degree comparison the signed
+exceptional order \(m\) satisfies \(|m|\le\deg_u P\). Indeed translate
+a generic abscissa probe polynomial of integral content zero to either
+blowup centre. At the exceptional valuation its order is the minimum
+of \(i+v_{11}(c_i)\) among the translated coefficients. Some \(c_i\)
+is a unit. Both orders lie between zero and the degree, and their
+difference gives the signed order.
+[[file:../stage-b-eleven-comparison.org][Blowup and primitivity]].
+
+The bound uses the actual affine incidence chart for a generic ordered
+pair of lines. Use one pair of graph coordinates (six per line), the
+marking \(s\), and \(u\), with
+\((s^2-5)(u^2-5)+704=0\). The second marking is \(27/s\);
+conjugating either marking changes no degree bound. Thus there are
+fourteen affine unknowns. Each Fano line gives four cubic restriction
+equations of total degree at most four after multiplying by the
+denominator of \(t=6/(s-1)\), or its reciprocal-marking counterpart.
+The remaining five equations prescribe the five abscissae of the
+based addition image as independent indeterminates.
+
+For a rational expression take the greater of its numerator and
+denominator degrees. Sum of operand bounds bounds addition, subtraction,
+multiplication and division. Exponentiation by an integer costs its
+absolute exponent times the operand bound. The script evaluates the
+five conjugate incidence edge formulas with these rules, including the
+two transports and subtraction of the moving rational base points.
+A signed permutation may pair any base edge or its zero with any edge
+on the other side. The maximum of all nine possibilities bounds every
+output numerator after subtracting a generic constant. One may take
+degree \(165787\) for each of the five equations. Use independent
+unknowns for the two lines so the final point additions have generic
+secants. Subtraction of an origin base point is the identity.
+[[file:../../C1339/mixed-sum/chart.md][Dense incidence chart]] ·
+[[file:../../C1339/mixed-sum/base.md][Both moving base points]].
+
+Over the function field of the generic probe, the generically finite
+components of the graph intersection have total multiplicity at most
+\(4^9\,165787^5\) by affine Bézout. A component with image of smaller
+dimension in the five abscissae contributes degree zero in \(u\).
+Excluded lower-dimensional chart loci cannot dominate the five
+abscissae. Source multiplicities of a proper pushforward are counted
+by this bound, since the original generically finite map is counted with
+its degree. The base-primitive polynomial has no base-only factor.
+As a conservative count allow two sign-permutation projectors, four
+marking pairs, inversion, and all 32 abscissa sheets separately. This
+overcounts the actual positive polynomial and gives the bound in
+[[file:certificate.txt][the certificate]]. Multiplication by a constant in the field of the
+probe does not affect an exceptional-order difference. Thus a sufficiently
+precise congruence of the *actual integer* determines it uniquely.
+A residue of a different cohomological pairing requires a separate
+compactification comparison before this extraction applies.
+
+Run from the Othello root:
+#+begin_src sh
+bash notes/C1341/stage-b-degree/replay.sh
+#+end_src
+The script propagates rational-expression degrees, with exact integer
+arithmetic, through the existing nonlinear elliptic circuit.
+
+For the proposed comparison \(m=32N\,\mathrm{cup}\), the replay obtains
+\(m_0=17{,}694{,}720\) and \(m_0/16=1{,}105{,}920\). The certified
+cup is \(144\bmod 11^{90}\). The integer inequality
+\(2(D+|m_0|)<11^{90}\) implies that any congruent integer in the degree
+interval has \(m=m_0+11^{90}k\) with \(-1\le2k\le1\). Native Ergodis
+SMT-LIB2 checks that \(k\ne0\) is unsatisfiable and \(k=0\) is
+satisfiable. The exact inequality also proves the exclusion directly.
+This is a conditional extraction; it isolates the mathematical work
+required of the compactification argument.

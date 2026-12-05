@@ -1,0 +1,4 @@
+Raw coordinate degree bound: 165787
+Bound for the signed primitive numerator's u-degree: 123935208059881234676869421978048318668800
+11-adic digits for unique signed integer extraction: 40
+Conditional signed degree and scalar exponent: 17694720 1105920

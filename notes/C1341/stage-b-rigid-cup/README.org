@@ -1,0 +1,80 @@
+#+title: Exact 11-adic parabolic pairing on the positive exceptional branch
+#+date: 2026-12-04
+
+The exact Laurent recurrence gives the reconstructed parabolic cup
+
+  cup ≡ 144 (mod 11^90)
+
+on the branch whose square roots of 5 and 27 both reduce to 7. The opposite
+sheet gives −144 modulo the same power. In particular the two residues are
+1 and −1 modulo 11. The 11-adic computation recognizes 144 as a candidate;
+it does not alone prove the value is rational or identify this pairing with
+an integral intersection degree. The source polynomial and its full-trace
+normalization are the inputs of [[file:../stage-b-eleven-pairing.org][the parabolic pairing report]].
+
+* Exact calculation
+
+Use x=y² and
+
+  z=(5+27x)/(1−x),  h=32y/(1−x),
+  C(z)=z⁵+287z⁴+13810z³+278550z²+1792125z+1366875.
+
+The short-frame connection is ∇e=a e+b f, ∇f=c e−a f, where
+
+  a=−(z′/12)(3/z−4/(z+27)),
+  b=−z′/z,  c=−(z+243)b/(144(z+27)),  Q(e,f)=1.
+
+All three coefficients are y times series in x integral at 11. The
+reconstructed A source is α_A=−24 C(z)z′h⁻⁷ e⁵dy. Its unique odd Laurent
+primitive has the form F_A=y⁻⁵ Σ_i,n f_{i,n}xⁿ e^{5−i}f^i. Equating
+the coefficient of y^{2n−6}dy in ∇F_A gives a triangular recurrence
+with divisor 2n−5. The initial negative divisors −5,−3,−1 are 11-units;
+there is no logarithmic term. Exact rational FLINT series implement this
+recurrence. Their global precision cap is explicitly set to the required
+length; the script checks a high coefficient of z and the precision of
+every input series, preventing silent short-series truncation.
+
+For B multiply the source by
+z⁵C(729/z)/(3⁷u⁷C(z)) and expand
+
+  u⁻⁷ = 5⁻⁷/² Σ_{j≥0} binom(−7/2,j)
+                          [−22(1−x)/(5x)]^j.
+
+The coefficient of y⁻¹ in −F_5 α_B gives the double-cover chordal residue;
+divide by two. The type-II residue is −4860/√27 on the selected branch;
+both cusps contribute zero. The code obtains both square roots by Hensel
+lifting with residue 7. The exact AA control replaces α_B by α_A: the
+resulting chordal residue is 67500, agreeing with the independently computed
+−135000 correction before division by the double-cover degree.
+
+* Precision and replay
+
+The jth binomial coefficient is 11-integral, while the displayed factor
+contributes 11^j. In the coefficient of the residue, the Laurent recurrence
+requires primitive coefficients only through index j+5. The product of its
+odd recurrence denominators has 11-adic order at most
+v₁₁((2j+5)!), since the finite negative divisors are units. All other series
+coefficients have 11-integral denominators. Thus term j has valuation at
+least
+
+  j − v₁₁((2j+5)!) ≥ (8j−5)/10.
+
+The script selects J so that this lower bound is at least the requested
+precision for all j≥J. It sums j<J as exact rational numbers, reducing only
+after cancellation, and checks the stated bound on every nonzero computed
+term. The certificate includes a separate 25-digit run and verifies its
+overlap with the 90-digit run. These are exact congruences conditional on
+the source, frame and local parabolic comparison used as input; there is no
+finite-place divisor comparison in the computation. No independent
+implementation has been run. The exact AA control, precision overlap, Hensel
+identities, and opposite sheet are internal cross-checks.
+
+From the Othello root:
+
+#+begin_src sh
+bash notes/C1341/stage-b-rigid-cup/replay.sh
+#+end_src
+
+The replay checks the manifest, runs Python-FLINT 0.9.0 and compares the
+entire generated certificate. It uses rational series arithmetic; no Sage
+or numerical approximation is involved. The files are uncommitted task work.

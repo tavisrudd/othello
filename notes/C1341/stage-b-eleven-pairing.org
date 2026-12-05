@@ -1,0 +1,267 @@
+#+title: Exceptional-line degree and the 11-adic mixed target content
+#+date: 2026-12-04
+
+The final degree comparison and the value of the mixed entry are in [[file:stage-b-eleven-integral-comparison.org][the Stage B comparison]].
+
+The 11-adic target content splits into an intersection degree on
+one exceptional \(z\)-line and one local intersection at the
+target section above \(z=0\). This gives a degree-to-valuation
+formula without an abscissa resultant. The Fricke lift that
+preserves an exceptional line is even for the mixed cup, so
+it does not force the degree to vanish. The parabolic cup of the
+reconstructed differential on the positive branch has a nonzero
+modulo-11 residue calculation. Identifying that cup with the
+integral intersection degree requires boundary comparison.
+The local target length vanishes by the logarithmic Picard
+argument in the [[file:stage-b-eleven-toroidal.org][identity-vertex report]].
+
+* Exact intersection formula on the blown-up base
+:PROPERTIES:
+:ID: org:01a243d1-d64e-76a7-8cc1-75dfe7003db9
+:ADDED: [2026-12-04 Fri 18:29]
+:END:
+
+Use \(T=u^2-5\), \(z=5-704/T\), and blow up \((11,T)\) on
+the arithmetic base. There are two disjoint exceptional
+curves \(E_+,E_-\) over the two roots of \(T\) in characteristic
+eleven, labeled by \(u\equiv 7,-7\), respectively. Each meets
+the strict transform \(C_0\) of the original special fibre
+once and has self-intersection \(-1\). The coordinate
+\(\kappa=T/11\) on either curve satisfies
+\(z=5-64/\kappa\). In particular the target section \(u=7\)
+meets \(E_+\) transversely at \(\kappa=4\), which is \(z=0\)
+on reduction. Its characteristic-zero \(z\)-coordinate is
+\(-11\).
+[[file:stage-b-content-eleven.org][Exceptional coordinate and probe conventions]].
+
+Work over the Gauss valuation ring of a field with five
+independent residue coordinates \(\xi_j\), and take the
+abscissa probe \(x_j=\xi_j\) in the original short \(C_z\)
+coordinates. This probe is even in \(u\), and its specialization
+at \(u=7\) gives the target identity vertex: the \(x_j\) remain
+generic in the nodal reduction. Let \(G\) denote the evaluation
+on this probe of the relative primitive projected function
+\(P(u,Z)/P(-u,Z)\) from the
+[[file:stage-b-green.org][mixed Green frame]]. Its square is
+the inversion norm of the canonical mixed function up to its
+irrelevant sign. Write its divisor on the regular blown-up
+base as
+\[
+        \operatorname{div}(G)=I+m_+E_+ +m_-E_- ,
+\]
+where \(I\) is the signed horizontal divisor, including any
+terms from the rational probe chart. The coefficient along
+\(C_0\) is zero: the valuation is deck-invariant and
+\(G(-u)=G(u)^{-1}\). Intersecting a principal divisor with
+\(E_+\) gives zero, so
+\[
+          m_+=I\cdot E_+ .
+\]
+This is an exact intersection degree, with residue degrees
+and signed multiplicities, rather than a count of intersection
+points. It does not require \(G\) itself to have good
+reduction on the exceptional line.
+
+Let \(\mathfrak s_7\) be the target section and \(P_7\) its closed
+point on \(E_+\). Transversality gives
+\[
+  16\,v_{11}(\lambda_{AB})
+       = I\cdot E_+ + (I\cdot\mathfrak s_7)_{P_7}.
+\]
+The factor 16 is norm degree 32 divided by the square above.
+The prescribed C1339 function has valuation zero at this
+vertex. The second term is the signed local intersection
+length on the two-dimensional base. This formula is the
+degree version of the valuation-weighted root count in the
+[[file:stage-b-content-eleven.org][11-adic probe report]].
+
+In characteristic zero the probe has zero order at the two
+points over \(z=0\). Indeed they are algebraically conjugate
+over \(\mathbf Q(\xi)\), so their orders agree, and deck
+negates the two orders. This excludes an entire horizontal
+cusp divisor. It does not exclude a codimension-two intersection
+at \(P_7\). For example, the horizontal local polynomial
+\(z+11a\) reduces to the same \(z\) for every 11-adic unit
+\(a\), yet its order at \(z=-11\) is \(1+v_{11}(a-1)\).
+Thus an exceptional-line intersection, even with its full
+multiplicity, cannot by itself give the target offset.
+
+* Fricke acts evenly on either exceptional line
+:PROPERTIES:
+:ID: org:01a243d1-d64e-76a7-8cc1-75de3862c131
+:ADDED: [2026-12-04 Fri 18:29]
+:END:
+
+Use \(r_+(u)=27/u\). Because \(27\equiv 5\bmod11\) and
+\(u^2\equiv5\) on the exceptional centers, this lift
+preserves each exceptional line. It acts there by
+\(z\mapsto729/z\). The lift \(r_-(u)=-27/u\) exchanges
+the two lines and differs by deck.
+
+The sign on the mixed pairing is determined before reduction.
+Write \(c_u=3u/z\) and \(c_r=3r_+(u)/w\), where \(w=729/z\).
+The map
+\(a_u=\phi_z\circ\iota_{z\to w}(c_r)^{-1}\) from \(C_w\)
+to \(C_z\) has pullback multiplier \(1/c_r\) on the original
+short differentials. The reciprocal dual map
+\(\Psi_u=\iota_{w\to z}(c_u)\circ\phi_w^\vee\) has
+multiplier \(3c_u\). Since \(c_uc_r=1/3\), these maps agree.
+On the projected classes they give
+\[
+       a_u^{\times5}B(r_+(u))=A(u),\qquad
+       a_u^{\times5}A(r_+(u))=243B(u).
+\]
+The degree \(243\) in the pairing of two pushforwards
+cancels the second multiplier. Swapping the two arguments
+of the base cup with alternating coefficient pairing is
+symmetric. Thus \(r_+\) is even on the mixed cup. The
+odd lift \(r_-\) compares opposite exceptional lines, and
+does not force a zero on either. This agrees with the deck
+relation \(I\cdot E_-=-(I\cdot E_+)\).
+[[file:../C1339/stage6-modular.org][Modular transport calculation]].
+
+* What a parabolic computation supplies
+:PROPERTIES:
+:ID: org:01a243d1-d64e-76a7-8cc1-75ddb1805fb9
+:ADDED: [2026-12-04 Fri 18:29]
+:END:
+
+On the open part of the exceptional \(z\)-line where the
+elliptic scheme and marked source models are smooth, the
+projected degree-six source classes belong to the Leray
+piece \(H^1(\operatorname{Sym}^5 H^1(3))\). The signed
+addition projection compares the intersection with the
+bilinear pairing of these classes. With the geometric
+conventions of the [[file:curvature.org][current calculation]],
+the intersection of \(T_{AB}\) with the degree-32 abscissa
+multisection gives factor \(32N\) on the ordered base
+pairing, \(N=3840\). In each slot the abscissa point class
+is twice the elliptic origin class, giving 32. The signs
+retain only the five cross terms and the signed group sum
+contributes \(N\) after inserting both projectors.
+Pure terms and terms pulled back from the base lose a slot
+and are killed by the signs. The overall sign of the
+residue convention must be matched to the ordered cup.
+
+On a compactification, a parabolic lift of the cohomology
+classes gives a scalar pairing, computed by local primitive
+residues. To identify it with \(I\cdot E_+\) one must extend
+the relative divisor and the probe through the removed
+points in the integral model. The horizontal intersection
+includes any contributions of the actual closure at those
+points, including the \(z=5\) junction with \(C_0\).
+The smooth Leray calculation does not determine these
+integral extensions. Nor does it give the target length
+\((I\cdot\mathfrak s_7)_{P_7}\).
+
+Here is a concrete residue calculation for the normalized
+reconstructed differential. Write \(u_*\) for the root of
+\(5\) reducing to \(7\) at eleven. On the region
+\(|z-5|>|11|\) the positive branch is
+\[
+ u_+(z)=u_*\left(1-\frac{704}{5(z-5)}\right)^{1/2}.
+\]
+In the original short \(\omega_z\) frame the algebraic
+sources are
+\[
+ \alpha_A=\frac{P_*(u^2)\omega_z^5\,dz}{1408\,T^4(z+27)},\qquad
+ \alpha_B=-\frac{u^3P_*(729/u^2)\omega_z^5\,dz}
+                         {3^7\cdot1408\,T^4(z+27)}.
+\]
+For the [[file:stage-b-cartier.org][Cartier candidate]] with
+the normalization of the [[file:stage-b-trace.org][branch
+traces]], put \(a=[X^5]P_*(X)=223948800000\) and let
+\(C(z)\) be the displayed monic degree-five polynomial.
+Then \(P_*(u^2)=aT^5C(z)/(9375\cdot2048)\), so
+\[
+ \alpha_A=-\frac{a\,C(z)\,\omega_z^5 dz}
+                 {2\cdot9375\cdot2048\,(z-5)(z+27)},\qquad
+ \frac{\alpha_B}{\alpha_A}=\frac{z^5 C(729/z)}
+                                {3^7 u^7 C(z)}.
+\]
+The latter is understood as an identity of coefficient
+functions without dividing at zeros of \(C\). Thus there
+is no apparent \(11^{-5}\) in the sources after simplifying.
+
+Use the residue convention
+\(\sum_{b}\operatorname{Res}_{b}Q(F_{A,b},\alpha_B)\),
+where \(\nabla F_{A,b}=\alpha_A\) on the local boundary
+annulus and the pairing is algebraic. This formula follows
+by representing the compactly supported lift with the
+boundary primitives in the Čech de Rham complex. A
+change of primitive by a flat section has zero contribution
+once \(\alpha_B\) is also locally exact. At the two cusps
+the inhomogeneous forms and the affine-split Deligne
+primitive are regular, hence contribute zero. At type II,
+pass to \(r^6=z+27\). The residue equals that of the
+symmetric Chen differential since their difference is
+an exact derivative. It is the negative of the pole
+correction computed in the [[file:stage-b-chen.org][Chen
+calculation]], in algebraic rather than physical Betti
+scale. This gives \(-4860/u_*(-27)\equiv5\bmod11\), where
+\(u_*(-27)\) means the continued branch value with square
+\(27\), reducing to \(7\).
+
+At the annulus about \(z=5\), take \(\epsilon^2=z-5\) and
+the untwisted smooth elliptic frame. Its off-diagonal
+connection starts at \(-\epsilon/2880\), and A has the
+middle derivative \(75/64\) in this frame. The primitive
+of A after allowing its finite principal part is obtained
+from the smooth Gauss–Manin connection at \(\epsilon=0\),
+with analytic Taylor solution on the open unit disc.
+[[https://msp.org/ant/2019/13-7/ant-v13-n7-p01-p.pdf#page=56][Convergent
+Gauss–Manin isocrystal for smooth proper models]].
+Expand \(u^{-7}\) as a convergent series in
+\(704/(5\epsilon^2)\). Its term indexed by \(j\ge1\)
+has valuation at least \(j\). The relevant coefficient
+of the A primitive goes at most to order \(5+2j\),
+since the unexpanded leading B source has pole order six
+and its regular multiplier has nonnegative even powers.
+The coefficientwise denominator cost of this primitive
+is bounded by \(v_{11}((5+2j)!)<j\). This follows by
+the triangular coefficient recurrence of a connection
+with integral coefficients, with the finite starting
+negative exponents \(-5,\ldots,-1\) prime to eleven.
+The source is even in \(\epsilon\) in the one-form
+coefficient, and the recurrence in the untwisted frame
+does not require a logarithmic primitive. Thus every term
+with \(j\ge1\) vanishes in the residue modulo 11, with
+the same bound giving a finite truncation at higher
+precision.
+
+In term \(j=0\), on reduction \(w(5)=5\), so the
+ratio of chordal leading coefficients is
+\(u_*^3/3^7\equiv-1\bmod11\). The algebraic AA self
+correction on the double cover was \(-135000\), so the
+reduced mixed correction on the base annulus is
+\(+67500\), including division by two for the cover.
+The parabolic residue is its negative, \(-67500\equiv
+7\bmod11\). The sum of the four terms in this convention
+is therefore \(5+7\equiv1\bmod11\). This computes a
+parabolic residue for the reconstructed form. It is
+not a value of \(m_+\) or of \(v_{11}(\lambda_{AB})\).
+
+* The target offset vanishes
+:PROPERTIES:
+:ID: org:01a243d1-d64d-733a-b298-8fd28bfa11be
+:ADDED: [2026-12-04 Fri 18:29]
+:END:
+
+The target \(z=0\) is nodal for both cubic sources, with
+six and ten nodes, and the elliptic target is split
+multiplicative. The fixed C1339 arithmetic trait
+identifies \(11\) with a unit times \(s^2\), so its
+individual Tate initial monomials alone cannot rule out
+arithmetic exceptional components over the cusp.
+
+The [[file:stage-b-eleven-toroidal.org][identity-vertex report]]
+uses the uniform node charts and the logarithmic Picard
+mapping property on the two-dimensional arithmetic base.
+The part of the addition graph specializing to the smooth
+locus of the nodal target comes from finitely many monoid
+charts of dimension at most four on the closed fibre.
+The generic five-abscissa probe avoids all their images,
+giving \((I\cdot\mathfrak s_7)_{P_7}=0\) and
+\(16v_{11}(\lambda_{AB})=I\cdot E_+\). The remaining
+unknown is the integral exceptional-line degree, including
+its boundary contributions.
