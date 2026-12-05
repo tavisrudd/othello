@@ -23,7 +23,26 @@ secondary only, through the heights note. The full-text count is 0.
      step uses the absolute scale \(q\) from Task 2 and the de Rham integrality lattice of the
      cycle class. A Hodge-theoretic remark (§1.3) explains why no purely algebraic test can
      replace it.
-3. Task 2 (λ): see § 2.
+3. *Task 2, λ: found exactly by the main route.* The route is the velocity contraction on the
+   hyperelliptic limit curve, exact sympy (=branch_contraction.out=). Take the Ceresa difference
+   \(\Xi=\varphi(C)-[-1]_*\varphi(C)\) in the pilot normalization, where
+   \(J=\oint g\,w\,da\) are the coordinates on integral product cycles. Then
+   \[ \operatorname{Res}_{a=2}g=\frac{27}{\pi^2},\qquad \lambda=\frac1{4\pi^2}=-\frac1{(2\pi i)^2},\qquad \lambda^2=\frac1{16\pi^4}. \]
+   So \(g_{\rm geom}=-(2\pi i)^{-2}(4a^2+29a+34)/(a-2)\): in de Rham normalization the scale is
+   \(q=-1\).
+   - For BST's projected cycle \(A=P_*\Xi\), multiply \(\lambda\) by the eigenvalue of \(P\) on
+     the \(\mathrm{Sym}^3\) piece. That eigenvalue is 3 if \(P^2=3P\) as recorded in C1351; the
+     convention is not re-read here.
+   - Check: \(q\) times the certified Tate cocycle is the integral vector
+     \((0,16,0,8\,|\,592,-104,16,0)\). The Betti class of an integral cycle must be integral, and
+     it is.
+4. *Exact identification (Task 1b) after λ.*
+   - The residue is now exact and independent of the identification. With the kernel enclosure,
+     it fixes \(4\pi^2c_{\rm geom}\) to within \(10^{-74}\) of \((34,29,4)\).
+   - Equality follows once denominators are bounded: \(D\cdot4\pi^2c_{\rm geom}\in\mathbf Z^3\)
+     for some explicit \(D<10^{70}\). The heights note proves the analogous statement (its
+     integral-lattice lemma, \(D_{\rm src}\)) for Sym^5. Its Sym^3 transfer is not written here.
+     That transfer is the one remaining gap in Task 1b.
 
 * 1. Task 1
 
@@ -160,17 +179,91 @@ the cusps vanish and the class is parabolic. This is what a Tate class \(\mathbf
 - The Kodaira–Spencer zero at \(s=0\) is what allows \(h^{2,2}\ne0\). An untwisted modular local
   system would have only types (4,0) and (0,4).
 
-* 2. Task 2 — λ
+* 2. Task 2 — λ by the double-conic contraction
 
-(see below)
+** 2.1 Geometry at a = 2 (exact)
 
-* Reproducibility (Task 1)
+- BST's quartic is \(Q_0^2+(a-2)G\), with \(Q_0=x^2+y^2+z^2\) and \(G=\sum x^2y^2\). On \(s^2=a-2\)
+  the family is \(C_s=\{Q_0=s\,u,\ u^2=-G\}\subset\mathbf P(1,1,1,2)\), which is smooth over the
+  \(s\)-disc.
+- The central fibre \(C_0\) is the hyperelliptic curve \(u^2=h(p)\) over the conic
+  \((1-p^2,\,i(1+p^2),\,2p)\), with
+  \(h=(p^4-2p^3+2p^2+2p+1)(p^4+2p^3+2p^2-2p+1)\), of genus 3.
+- The map \(\pi\) is derived here. Quotient by \(x\mapsto-x\) and then pass to \(X_B=(y/z)^2\).
+  This gives \((x_B,y_B)=(y^2/z^2,\ y(2x^2+a(y^2+z^2))/z^3)\), which lands exactly on BST's (4.1).
+  In the good frame it is \(X'=(a+2)y^2/z^2\), \(Y'=(a+2)\,y(2u+s(y^2+z^2))/z^3\). Then
+  \(\varphi=(\pi,\pi\sigma,\pi\sigma^2)\), where \(\sigma\) permutes the coordinates cyclically.
+  The script checks that all three images lie on \(E_0:Y'^2=X'^3+4X'^2+16X'\) (\(j=0\)).
+- Another valid choice of the double covers changes \(\varphi\) by an automorphism of \(C\) or of
+  \(E\). Generically that changes the Sym^3 class at most by a sign.
+- \(E_s\) depends on \(s^2\), so the first-order trivialization is the identity in \((X',Y')\).
+  The first-order motion is \(\delta x=u/(2x)\), which satisfies \(dQ_0=u\).
+
+** 2.2 Contraction and conversion
+
+- *Velocity forms.* The forms \(\eta_{ij}=V_i\omega_j-V_j\omega_i\) are holomorphic. In exact
+  arithmetic they satisfy \(\eta_{ij}=\tfrac12\varepsilon_{ijk}\,\omega_k\). This holds for
+  \(\omega_0=2i(p^2-1)\,dp/u\), \(\omega_1=2(p^2+1)\,dp/u\) and \(\omega_2=-4ip\,dp/u\).
+- *Contraction value.* Pair with the test class
+  \(\iota(\omega',\omega',\eta')=2\sum_{\rm cyc}\omega'_i\wedge\omega'_j\wedge\eta'_k\), and use
+  the cup product \(\int_C\alpha\wedge\beta=2\pi i\sum\operatorname{Res}((\textstyle\int\alpha)\beta)\).
+  - Each of the 12 local residues equals 2. They sit over the origin, at
+    \(p\in\{0,\infty,\pm1,\pm i\}\), on both sheets.
+  - Their sum is \(S=24\). This equals \(\tfrac12\cdot\deg\pi\cdot L\) per factor, with
+    \(\deg\pi=4\) and \(L=4\).
+  - Hence \(F'(0)=2\cdot2\cdot2\pi i\,S\).
+- *Conversion to the residue.*
+  - The flat-frame gauge gives \(a_3=c_3s^3+\dots\) and \(a_2=-D_\tau a_3\). Then
+    \(I\tau'=g\mu^3/(3s^2)\), using \(\nabla v=(g/6)\,\iota(\omega,\omega,\omega)\), which is the
+    pilot normalization.
+  - The Kodaira–Spencer coefficient is \(k=s/24\). Together with \(\theta=2\pi iL/\mu\) and
+    \(Q_1=\int\iota(eBB)\wedge\iota(eeB)=-12\), this gives
+    \(\operatorname{Res}_{a=2}g=27/\pi^2\). All periods \(\mu\) cancel.
+  - Every step is in =branch_contraction.py=.
+- *Inputs.*
+  - The contraction formula for the first derivative of a normal function at a point where
+    \(\Xi_0=0\), with a smooth closed \(F^2\) representative: [imported, Griffiths; the
+    heights-note chordal argument, simpler here because \(\Gamma_0=0\)].
+  - The cup-product residue formula and the gauge asymptotics: [derived here].
+  - The hyperelliptic vanishing \(\Xi_0=0\) and the oddness: [derived here, §1.1 step 5].
+
+** 2.3 Fallback not needed
+
+The main route closed, so the fallback (a certified iterated-integral evaluation) was not run.
+
+* 3. ej + tt closeout
+
+- *ej, free upgrade, done:* Betti integrality is a second, independent check on \(\lambda\). It
+  costs nothing given the certificate.
+- *ej, Stage 2 payoff:* every archimedean input except the frame comparisons is now exact or
+  certified. These are the source, the scale and the integral Betti class
+  \((0,16,0,8\,|\,592,-104,16,0)\). The Green transport can start from \(g_{\rm geom}\) directly.
+- *tt, defect:* the Task 1b separation still relies on an untransferred lattice lemma. A cheaper
+  close is possible. A second exact datum (for example the \(s^3\) term of the same
+  contraction, or the cusp constant at \(a=\infty\)) together with the residue would fix all
+  three coefficients without any lattice lemma, given the certified kernel.
+- *tt, opportunity:* the identity \(\eta_{ij}=\tfrac12\varepsilon_{ijk}\omega_k\) says that the
+  first-order Ceresa derivative at the double conic is half the cross product. This should hold
+  for any \(S_4\)-symmetric quartic pencil through a double conic. It is a discovery-track
+  candidate, not in scope.
+
+* Mystery ledger
+
+| Feature                                                                    | Status                                                                                                     |
+|----------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------|
+| \(h^{2,2}=1\) Tate class in \(H^1_{\rm par}\) of the twisted Sym^3          | Explained (§1.3): it comes from the KS zero at \(s=0\) and is realised by the BST family                   |
+| Tate cocycle divisible by 8; \(q=-1\) exactly                              | Partly settled: integrality is consistent with this. Divisibility by 8 is unexplained; the expected source is \(\Xi=2\,\mathrm{Ce}\) times the symmetrisation factors. Owner: Stage 2 package B (projector conventions) |
+| \(\eta_{ij}=\tfrac12\varepsilon_{ijk}\omega_k\) exactly                     | Open: why this holds for the octahedral pencil is unexplained (§3 tt). Discovery-track candidate           |
+| Numerator \(4a^2+29a+34\) (discriminant \(3^3\cdot11\))                    | Open, as in Stage 1. It depends on the frame                                                               |
+
+* Reproducibility
 
 Bundle =notes/C1354/stage2a/=: =exact_checks.py/.out= (sympy, exact), =kernel_certificate.py/.out=
-(python-flint 0.9.0 ball arithmetic, 17 s), =versions.txt=, =SHA256SUMS=. Replay from that
-directory:
+(python-flint 0.9.0 ball arithmetic, 17 s), =branch_contraction.py/.out= (sympy, exact, 22 s),
+=versions.txt=, =SHA256SUMS=. Replay from that directory:
 - =uv run -q --with sympy python exact_checks.py=
 - =uv run -q --with python-flint==0.9.0 python kernel_certificate.py=
+- =uv run -q --with sympy python branch_contraction.py=
 
 Why not Ergodis: neither native Ergodis (datalog, rules and SAT kernels under
 =~/src/ergodis/crates=) nor its Evolve layer provides rational-function algebra, ODE

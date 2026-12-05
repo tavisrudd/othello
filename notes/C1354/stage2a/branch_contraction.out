@@ -1,0 +1,27 @@
+h(p) = (p**4 - 2*p**3 + 2*p**2 + 2*p + 1)*(p**4 + 2*p**3 + 2*p**2 - 2*p + 1)  degree 8
+image curves check: ok
+omega_0 = (0) + (2*I*(p - 1)*(p + 1)/((p**4 - 2*p**3 + 2*p**2 + 2*p + 1)*(p**4 + 2*p**3 + 2*p**2 - 2*p + 1))) u   [dp]
+omega_1 = (0) + (2*(p**2 + 1)/((p**4 - 2*p**3 + 2*p**2 + 2*p + 1)*(p**4 + 2*p**3 + 2*p**2 - 2*p + 1))) u   [dp]
+omega_2 = (0) + (-4*I*p/((p**4 - 2*p**3 + 2*p**2 + 2*p + 1)*(p**4 + 2*p**3 + 2*p**2 - 2*p + 1))) u   [dp]
+eta_01 = (0) + (-2*I*p/((p**4 - 2*p**3 + 2*p**2 + 2*p + 1)*(p**4 + 2*p**3 + 2*p**2 - 2*p + 1))) u   [dp]
+eta_02 = (0) + (-(p**2 + 1)/((p**4 - 2*p**3 + 2*p**2 + 2*p + 1)*(p**4 + 2*p**3 + 2*p**2 - 2*p + 1))) u   [dp]
+eta_12 = (0) + (I*(p - 1)*(p + 1)/((p**4 - 2*p**3 + 2*p**2 + 2*p + 1)*(p**4 + 2*p**3 + 2*p**2 - 2*p + 1))) u   [dp]
+residue ((0, 1, 2), I, 1, 2)
+residue ((0, 1, 2), I, -1, 2)
+residue ((0, 1, 2), -I, 1, 2)
+residue ((0, 1, 2), -I, -1, 2)
+residue ((1, 2, 0), 0, 1, 2)
+residue ((1, 2, 0), 0, -1, 2)
+residue ((1, 2, 0), oo, 1, 2)
+residue ((1, 2, 0), oo, -1, 2)
+residue ((2, 0, 1), 1, 1, 2)
+residue ((2, 0, 1), 1, -1, 2)
+residue ((2, 0, 1), -1, 1, 2)
+residue ((2, 0, 1), -1, -1, 2)
+S_res = sum of residues = 24
+Legendre constant L = 4
+Q1 = int iota(eBB)^iota(eeB) = -12   (int_E A^B = 1 per factor)
+Residue of g at a=2 (pilot normalization, Ceresa difference Xi): 27/pi**2
+lambda_B = 1/(4*pi**2)    q = lambda_B (2 pi i)^2 = -1
+q * Tate cocycle [0, -16, 0, -8] = [0, 16, 0, 8]
+q * Tate cocycle [-592, 104, -16, 0] = [592, -104, 16, 0]

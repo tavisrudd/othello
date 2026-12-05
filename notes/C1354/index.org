@@ -76,3 +76,9 @@ Verdict GO, gated on one exact scalar: the source is
 g(a) = λ(4a²+29a+34)/(a-2) on BST's a-line (uncertified pilot; kernel of
 the real monodromy system has dimension 1). Missing input: λ, the
 double-conic (a = 2, t = ∞) branch derivative. Stage 2 not started.
+
+Stage 2a: [[file:report-stage2a.org][Stage 2a report]], bundle =stage2a/=.
+Degree bound proved. The kernel is one-dimensional (certified) and
+enclosed at 1e-76 about (34,29,4). λ = 1/(4π²) exactly for Ξ
+(Res_{a=2} g = 27/π²), confirmed by an integral Betti cocycle. Open: the
+Sym^3 transfer of the integral-lattice lemma, for exact separation.
