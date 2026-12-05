@@ -148,5 +148,8 @@ any decision waiting on Tavis.
   (ergodis-private C1621, branch `sympow-kernel`); it may link FLINT/Arb
   in its own crate and supports 64-bit primes. PARI `lfunsympow` is the
   imported source for bad factors. Queued behind C1339.
+- 2026-12-05: Ergodis kernels take no external GPL code (no msolve, no
+  Singular binding or hint); LGPL FLINT is allowed. Exact-algebra kernel
+  is ergodis-private C1622.
 - 2026-12-05: supervisor may open queued follow-on cards on Tavis's
   "your call" (C1354, Sym^3 at BST t = 5/2).
