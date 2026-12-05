@@ -37,13 +37,53 @@ Allowed paths: notes/C1353/ only. Read-only: notes/C1346/ (report.org eq. (1)-(2
 Background: with I = 180N, the recognized centre q0 requires N^2/s = 2^{10+k_2+j_2} 5^{j_5-1} (C1346 eq. (2)), so 2v_5(N) - v_5(s) = j_5 - 1 with 0 <= j_5 <= 2. If the 5-part of Sha has square order, j_5 = 1 is forced: an independent prediction, like the 7-adic unit.
 Gate: (a) decide whether Flach's alternating pairing gives square order of the 5-primary Sha in these local conditions (the heights note currently has parity only away from 2 and 5); (b) compute j_5 directly from the primal and dual integral finite lattices at 5 (C1346's dual lift and the 4400s2 Selmer line are the starting point). Report j_5 and whether it matches the prediction; a mismatch is a question at once. Budget about two hours; Ergodis first; report heavy as usual.
 
-* TODO Compute j_5, the primal-to-dual global index at 5 for Sym^5 176c2, and test the prediction j_5 = 1 implied by q0 (given 0 <= j_5 <= 2 and square-order Sha at 5)
+* DONE Compute j_5, the primal-to-dual global index at 5 for Sym^5 176c2, and test the prediction j_5 = 1 implied by q0 (given 0 <= j_5 <= 2 and square-order Sha at 5)
 :PROPERTIES:
 :ID: org:01a2450a-7127-76ce-b7ab-d54309facf62
 :ADDED: [2026-12-05 Sat 00:10]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 14:08] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
 
 Outcome: j_5 with proof, the parity status of Sha at 5, and the verdict on the prediction.
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+[Proved under the stated realization.] The dual lattice has index five in
+the primal finite lattice when the rational finite rank is two. Thus
+\(j_5=1\), matching the prediction independently of the real center.
+More generally \([S:S']=5^{r-1}\) for \(r=\dim H^1_f(\mathbf Q,V)\)
+with the named finite realization of the report.
+
+[Proved.] The class \(A\) generates \(S'/5S\). At 181, each marking has
+two fixed lines with opposite elliptic logarithms and opposite tangent
+Euler factors. Their weighted contributions add on each marking and
+under the trace. This detects the actual integral symmetric quotient
+without dividing by \(5!\). The elliptic Selmer line of 4400s2 bounds
+the whole kernel of the discrete polarization map.
+
+[Proved assuming finiteness.] That kernel lies in the image of rational
+finite cohomology. Consequently \(5\psi\) induces an isomorphism on
+the finite primal and dual Shafarevich–Tate quotients. Flach's pairing
+then gives a perfect alternating pairing on the primal quotient. Its
+order is a square. This deduction does not require rank two.
+
+[Exact finite checks.] Native Ergodis and an independent replay agree
+on both smoothness ranks, all candidate eigenplanes, the five-slot
+incidences and the marked elliptic logs. The separate elliptic Kummer
+control has \([39](27,22)=(44,159)\) on 4400s2 modulo 181.
+
+[ej and tt closeout.] The fixed-point test works even though elliptic
+Frobenius at 181 has a repeated residual eigenvalue. The same primitive
+class accounts for the entire discrete kernel, leaving zero kernel on
+the finite quotients. The [[file:report.pdf][report and mystery ledger]] distinguish this
+result from the open size of the five-primary quotient and the residual
+leading-term equality. [[file:verification/README.md][Replay and source pins]].
+
+The [[file-rev:bbfbbc2b4:~/src/othello/notes/C1353/report.pdf][reviewed proof]]
+and [[file-rev:bbfbbc2b4:~/src/othello/notes/C1353/verification/SHA256SUMS][evidence manifest]]
+belong to the same commit. The [[file-rev:bbfbbc2b4:~/src/othello/notes/C1353/review-final.md][final PDF-only referee]]
+recommends acceptance after minor revision and finds no blocking gap.
+Its remaining publication suggestions concern the abstract, the visibility
+of imported assumptions and reader access to the supplement.
