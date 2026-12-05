@@ -77,7 +77,7 @@
       "(cd verification/frames && sha256sum --strict -c SHA256SUMS)",
       "bash verification/frames/replay.sh"
     ],
-    "replay_scope": "The marked cycle, source, parabolic degree and diagonal models are mathematical inputs to the Green replay. The guide identifies imports and the calculations that can be regenerated."
+    "replay_scope": "The frame scripts reproduce the marked coefficients, the integral maximal-minor gcds and the seven-adic reciprocal chordal equations. Local model extensions and the cup comparison are proved in the PDF."
   },
   "analytic-kappa": {
     "role": "Certified central derivative and primitive period with signed interval division by the regulator",
@@ -142,5 +142,21 @@
       "bash verification/exceptional-open/degrees.sh --check --portable"
     ],
     "replay_scope": "Checks the polynomial maximal minors, the parameter at infinity, and the integral projection degrees for each marking calibration. Local intersection lengths also use the independent-parameter argument in the proposition."
+  },
+  "dyadic-mixed": {
+    "role": "Finite six-axis kernel and full-disc polynomial checks",
+    "checksum_manifest": "verification/dyadic-mixed/SHA256SUMS",
+    "commands": [
+      "bash verification/dyadic-mixed/replay.sh"
+    ],
+    "replay_scope": "Finite orbit and commutant ranks, full comparison of the conjugate kernels, and coefficientwise two-adic integrality of the recentered square. The uniform trait argument is in the manuscript."
+  },
+  "ternary-mixed": {
+    "role": "Exact smoothness of four marked ternary target source models",
+    "checksum_manifest": "verification/ternary-mixed/SHA256SUMS",
+    "commands": [
+      "bash verification/ternary-mixed/replay.sh"
+    ],
+    "replay_scope": "Independently recomputes the four degree-six matrix ranks and checks the integral model transformations."
   }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
-for pair in 'branch-trace branch-trace' 'chordal-secant secant' 'limits limits' \
+for pair in 'seven-secant seven-secant' 'branch-trace branch-trace' 'chordal-secant secant' 'limits limits' \
     'cusp-incidence cusp-incidence' 'cusp-hessian cusp-hessian'; do
     read -r checker transcript <<< "$pair"
     uv run --no-project --with sympy==1.14.0 python "check-$checker.py" |

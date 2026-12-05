@@ -1,0 +1,283 @@
+\begin{lemma}[Boundary means of the primitive mixed frame]
+\label{lem:mixed-frame-means}
+\coverage{absent}\uses{prop:mixed-primitive-frame}
+Let \(F_0\) be the normalized frame of
+Proposition~\ref{prop:mixed-primitive-frame}. Its complex probability Haar
+mean of \(\log|F_0|\) is continuous at smooth parameters. At each
+specified puncture, for a local complex parameter \(t\), the mean is
+\(o(|\log|t||)\).
+\end{lemma}
+
+\begin{proof}
+At a smooth parameter, use local holomorphic numerator and denominator
+for \(F_0\) and cancel their common power of the base parameter. Both
+then restrict to nonzero holomorphic functions on the fibre, since
+the vertical order is zero. Their logarithms converge in local
+\(L^1\) by holomorphic convergence to nonzero limits. A partition of
+unity on the smooth proper family and the smooth variation of its
+Haar forms give continuity of the mean.
+
+For a smooth elliptic fibre write \(\mu\) for the abscissa pushforward
+of its probability Haar measure and let \(D\) be the degree-four
+duplication map on the abscissa line. Its coefficients are rational
+over \(\mathbf Q(u^2)\). The identity \(D^*\mu=4\mu\) follows by
+pulling back through the degree-two abscissa map and using the
+multiplication-by-two map on the elliptic curve. Near an abscissa
+branch value the density of \(\mu\) in a smooth coordinate is
+\(O(|x-x_0|^{-1})\). Thus \(\mu\) has a continuous potential, by the
+local integrability of the logarithmic kernel against a density in
+\(L^p\) for some \(p>1\). Two probability measures with continuous
+potentials satisfying the pullback identity must agree. Their
+potential difference satisfies \(h=4^{-1}h\circ D\) up to a constant,
+so its oscillation is zero.
+
+Write \(\omega_{\rm FS}\) for the probability Fubini--Study form and
+\(\mu_k=4^{-k}(D^k)^*\omega_{\rm FS}\). Near a puncture choose a
+homogeneous lift \(\widetilde D_t\) with meromorphic coefficients.
+On vectors \(v\) of norm one its norm is bounded above by
+\(C|t|^{-M}\) and below by \(C^{-1}|t|^M\), after increasing \(C,M\).
+For the lower bound, the resultant identities express powers of
+the two coordinates as polynomial combinations of the lift
+coordinates with meromorphic coefficients. At least one coordinate
+of a unit vector has modulus at least \(1/\sqrt{2}\).
+Consequently
+\[
+ g_t([v])=\tfrac14\log\|\widetilde D_t(v)\|-\log\|v\|,
+ \qquad
+ dd^cg_t=\tfrac14 D_t^*\omega_{\rm FS}-\omega_{\rm FS},
+ \qquad
+ \|g_t\|_\infty=O(1+|\log|t||).
+\]
+The series \(\sum_{j\ge0}4^{-j}g_t\circ D_t^j\) gives a continuous
+potential for the balanced measure by the pullback identity and
+uniqueness. Its first \(k\) terms give the potential for \(\mu_k\)
+relative to \(\omega_{\rm FS}\). The remaining terms have sup norm
+\(O(4^{-k}(1+|\log|t||))\), uniformly on the punctured disc.
+
+Replace one factor at a time in \(\mu^{\otimes 5}\) by \(\mu_k\).
+For almost every slice in the other four slots, \(\log|G|\) is the
+logarithm of a nonzero rational function in the remaining coordinate.
+The exceptional slices form proper algebraic subsets and have
+measure zero under the product measures, whose factors are
+absolutely continuous. In one slot the Poincar\'e--Lelong measure
+has total variation bounded by the sum of the numerator and
+denominator degrees in that slot. Integrating by parts against the
+potential difference gives
+\[
+ \left|\int\log|G|\,d\mu^{\otimes 5}
+       -\int\log|G|\,d\mu_k^{\otimes 5}\right|
+ \le C_G4^{-k}(1+|\log|t||).
+\]
+These logarithms are integrable since the local logarithms of
+holomorphic functions belong to each finite \(L^q\), and the product
+densities are locally in some \(L^p\) with \(p>1\).
+
+For fixed \(k\) let \(H_k\) be the function-field norm of \(G\) along
+the product map \((D^k)^{\times 5}\). Change of variables gives
+\[
+ \int\log|G|\,d\mu_k^{\otimes 5}
+ =4^{-5k}\int\log|H_k|\,d\omega_{\rm FS}^{\otimes 5}.
+\]
+Duplication commutes with the deck involution and \(G\) has deck
+norm one, so \(H_k\) has deck norm one as well. Each puncture is
+deck-stable as a rational closed point. Hence the vertical order
+of \(H_k\) on the constant product of abscissa lines at that point
+is zero. In a finite atlas on this product, cancel the common
+parameter power in local expressions for \(H_k\). Holomorphic
+\(L^1\) convergence of the logarithms then makes the last integral
+bounded as \(t\to0\) for this fixed \(k\).
+Dividing the estimate by \(|\log|t||\) and taking the upper limit
+as \(t\to0\) gives a bound \(C_G4^{-k}\) for the normalized mean
+of \(\log|G|\) in absolute value. Letting \(k\to\infty\) gives
+zero. Finally, the abscissa norm identity
+\(\operatorname{Nm}_a(F_0)=G^2\) and invariance of Haar under the
+32 coordinate inversions identify the Haar mean of \(\log|F_0|\)
+with \(1/16\) of the projected Haar mean of \(\log|G|\).
+\end{proof}
+
+\begin{proposition}[Archimedean identification of the primitive frame]
+\label{prop:mixed-primitive-potential}
+\coverage{absent}\uses{lem:mixed-frame-means,prop:gu-reduction}
+Use the projected-source calculation in
+\eqref{eq:source-canonical-period-derivative} and the local regularizations of
+the mixed continuation in Section~\ref{sec:green-continuation}.
+The corrected mixed potential, with value zero at
+\(u=i\sqrt{27}\), is
+\[
+ -\frac{1}{2N}\int_{E_u(\mathbf C)^5}\log|F_0|\,d\mu_u ,
+\]
+where \(\mu_u\) is probability Haar measure.
+\end{proposition}
+
+\begin{proof}
+\emph{Curvature on the smooth base.}
+Let \(\pi\) denote the projection of the elliptic fifth power and let
+\(\omega\) be the curvature of its metrized product polarization.
+Use \(dd^c=(i/\pi)\partial\bar\partial\), so that
+\(dd^c\log|t|=\delta_0\) in a local coordinate. The normalization
+\eqref{eq:absolute-height-sum} gives the archimedean mean in the
+statement with \(d\mu_u=\omega^5/5!\) on each fibre. Poincar\'e--Lelong
+on the total space, followed by fibre integration, gives its
+curvature
+\[
+ -\frac{1}{N\,5!}\sum_g\chi(g)
+ (\pi_{AB})_*\bigl((m_g^*\omega)^5\cap[V_A\times V_B]\bigr).
+\]
+Here the products are relative over the parameter line,
+\(\pi_{AB}\) is their structure map and \(m_g(P,Q)=P+gQ\).
+There is no fibre divisor, by the normalization of \(F_0\).
+The factor two from the inversion term in
+\eqref{eq:sum-divisor} cancels the \(2\) in \(2N\), since
+inversion preserves \(\omega\).
+
+Work on a simply connected Betti chart. For a positive oriented
+integral basis \(\alpha,\beta\) of elliptic one-forms, the curvature
+on the elliptic family is \(\alpha\wedge\beta\) in flat real torus
+coordinates. Indeed \([n]^*\omega=n^2\omega\) for the rigidified
+canonical metric. Translation by a flat \(n\)-torsion section
+therefore preserves \(\omega\), since its composition with \([n]\)
+is \([n]\). These sections are dense in the real tori, so the
+coefficients in flat coordinates are independent of the fibre
+coordinates. Under \([n]^*\) the terms with zero or one fibre
+differential scale by \(1\) or \(n\) and hence vanish. The remaining
+coefficient is one by the degree of the elliptic polarization.
+
+Write \(\alpha_i,\beta_i\) for the copies in slot \(i\). The two-source
+term in the pullback of the elliptic curvature by addition is
+\[
+ \alpha_i(A)\wedge\beta_i(B)-\beta_i(A)\wedge\alpha_i(B).
+\]
+For a signed permutation, put its permuted forms and signs in the
+second argument. Summing against the inversion character retains
+only terms odd in every second-source slot. In degree five these
+are precisely the five two-source terms, each used once, with
+multinomial coefficient \(5!\). Grouping the first-source forms
+before the second-source forms costs \((-1)^{5\cdot4/2}=1\).
+For any resulting closed flat five-form \(\gamma\), differentiating
+its integral over a moving bounding chain gives the fibre integral
+of \(\gamma\) on the swept surface by Stokes. Equivalently the latter
+one-form is the derivative of the evaluation of the real
+Abel--Jacobi lift on \(\gamma\). This applies to the projected
+cycles, which are homologically trivial. The two surface fibres
+each have real dimension four, so extracting their fibre
+integrals introduces no sign when commuting their base
+one-forms.
+
+The signed average acts as the self-adjoint idempotent \(\Pi\)
+on these evaluations. It can be placed on both arguments by
+self-adjointness and idempotence, just as in the sign and degree
+calculation of Proposition~\ref{prop:gu-reduction}. Thus the
+curvature is the negative of the paired wedge of the derivatives
+of the two projected real lifts. In the flat symmetric basis,
+each term pairs complementary words. A word with \(k\) occurrences
+of the second vector has sign \((-1)^k\), with \(\binom5k\) such
+words. This gives exactly \(-Q(d\sigma_A\wedge d\sigma_B)\) for
+the \(Q\) of Section~\ref{sec:green-continuation}. The real lifts
+used there come from the filtered Abel--Jacobi source
+\eqref{eq:source-canonical-period-derivative}. To compare its
+algebraic and Betti normalizations, put \(L=2\pi i\). Let \(\mathcal P\)
+send an elliptic de Rham class to its two periods in the oriented
+flat basis. If \(Q_{\rm dR}^{(1)}\) is the algebraic elliptic trace
+and \(Q_{\rm B}^{(1)}\) the unit alternating form on evaluations,
+the comparison is
+\[
+ Q_{\rm B}^{(1)}(\mathcal P e,\mathcal P f)
+ =L Q_{\rm dR}^{(1)}(e,f)=4L=8\pi i
+ \qquad (e=dx/y,\ f=xe).
+\]
+For the induced map \(\mathcal P_5=\operatorname{Sym}^5\mathcal P\),
+the tensor cup on five elliptic slots restricts to the symmetric
+pairing. Thus
+\[
+ Q_{\rm B}(\mathcal P_5 a,\mathcal P_5 b)=L^5 Q_{\rm dR}(a,b).
+\]
+The symmetric pairing here uses the complementary-word weights
+above, so the period map introduces no further factorial.
+
+For each surface \(i=A,B\), write \(\lambda_{i,\rm dR}\) for the
+swept-surface functional on the flat five-forms before passing to
+Betti evaluations. Its trace uses the two complex dimensions of
+the surface, so the comparison of fibre integrations is
+\(\lambda_{i,\rm B}(\mathcal P_5 a)=L^2\lambda_{i,\rm dR}(a)\).
+Taking cup-duals, with the same ordering in the two frames, gives
+\[
+\begin{aligned}
+ Q_{\rm B}(d v_{i,\rm B},\mathcal P_5 a)
+ &=L^2 Q_{\rm dR}(d v_{i,\rm dR},a),\
+ d v_{i,\rm B}&=L^{-3}\mathcal P_5(d v_{i,\rm dR})
+ \qquad (i=A,B).
+\end{aligned}
+\]
+Accordingly the two swept contractions enter the source with one
+factor \(L^{-3}\) each. Their pairing in period coordinates
+contains the five elliptic cup factors and the two source factors,
+\(L^5(L^{-3})^2=L^{-1}\) relative to the algebraic pairing. The
+factor \(L^{-3}\) in each source of
+Section~\ref{sec:green-continuation} implements this comparison.
+After passing to the real lifts in that flat basis, the curvature
+is the paired wedge already obtained using probability Haar
+measure.
+
+\emph{The total continued potential at the punctures.}
+For a gauge \(v_i\mapsto v_i+g_i\) in \(F^0\), the real lift
+\(\sigma_i\) is unchanged. Isotropy gives
+\(Q(g_i,\sigma_j)=Q(g_i,v_j)\). Differentiate the change in
+\(L_{AB}\) and add the change in \(J_{AB}\). The terms involving
+\(Q(v_i,\nabla g_j)\) cancel by skew symmetry. The terms involving
+\(Q(g_i,dv_j)\) vanish since the displayed source differential
+takes values in \(F^0\). The differential of the change in the
+combined expression is therefore
+\[
+ \tfrac12\bigl(Q(g_A,\nabla g_B)+Q(g_B,\nabla g_A)\bigr).
+\]
+On the good chordal covers only one gauge is needed, so the
+change is constant. The regularized lifts and elliptic periods
+there give a bounded endpoint and a regular Chen differential.
+On the good type-II cover the regularizations give the same
+bounded endpoint and regular differential. The mixed gauge
+differential above has only the simple poles evaluated in
+Section~\ref{sec:green-continuation}, with descended residues
+\(4860/(2\pi i\sqrt{27})\) at \(\sqrt{27}\) and its negative at
+\(-\sqrt{27}\). Taking \(-2\pi\) times the imaginary part of its
+primitive gives
+\[
+ \frac{4860}{\sqrt{27}}
+ \log\left|\frac{u-\sqrt{27}}{u+\sqrt{27}}\right|
+\]
+up to a bounded term at these points. This is the correction in
+the continued potential. It converts the singular part of the
+original combined expression to that of the regularized
+expression, which is bounded. The logarithmic correction is
+regular at the other punctures.
+
+At a multiplicative cusp the coefficients of the source in the
+flat period monomials are regular and the periods are
+\(O(1+|\log|t||)\). Thus \(dv_i\) is bounded by
+\(O((1+|\log|t||)^5)\,|dt|\). The primitives are bounded on a sector
+and the Chen differential is integrable there. The affine-split
+endpoint estimate of Section~\ref{sec:green-continuation} gives
+a bounded endpoint. A real flat shift changes the combined
+expression only by an additive constant in its imaginary part,
+so these estimates apply to the continued potential. This proves
+sublogarithmic growth at every puncture.
+
+\emph{The additive constant.}
+The difference of the two single-valued potentials is harmonic
+on the smooth open by the curvature comparison. Each has
+sublogarithmic growth at the punctures, by the preceding
+argument and Lemma~\ref{lem:mixed-frame-means}. A harmonic
+function with this growth has a removable singularity: the
+logarithmic coefficient and the negative powers in its harmonic
+Laurent expansion all vanish. The difference is therefore
+constant on the compact parameter line.
+
+The CM point \(u=i\sqrt{27}\) is a smooth unit parameter for the
+frame. Here unit means that its vertical order is zero, so that
+its restriction is a nonzero rational function on the fibre.
+Complex conjugation on that fibre is induced by the deck
+involution on its coefficients, hence sends the function to
+its inverse. Haar measure is invariant under conjugation, so
+the integral of its logarithm equals its negative and is zero.
+The continued potential has the same anchor value, which
+removes the constant.
+\end{proof}

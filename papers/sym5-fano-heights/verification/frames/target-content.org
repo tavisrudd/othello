@@ -3,7 +3,7 @@
 
 * Outcome
 
-The Macaulay argument below bounds the mixed target scalar support by {2,3,7,11}. The separate smooth characteristic-three models ([[file:three-supersingular.org][models at three]]) and chordal specialization at seven ([[file:eleven-transport.org][trait argument]]) reduce it to {2,11}. Six exact maximal minors per marking and four finite-field ranks certify smoothness of the two source cubics outside this list. This includes p=5, where the signed sums still use integer multiplicities. The uncomputed exponents affect the archimedean answer through log|λ|/7680. Integer and finite-field certificate ([[file:../green/certificates/target.txt][target frame certificate]]).
+[Proved] The Macaulay ranks and proper smooth Fano sources give unit order at every prime outside {2,3,7,11} for the primitive family frame in the manuscript. Its order at 11 is 1 105 920. [Proved] The two specialized primitive abscissa equations have equal Gauss content at 2, 3 and 7. The manuscript proves this for the actual mixed section on two strict dyadic discs, the transformed ternary source families, and the reciprocal seven-adic chordal chart. The integral determinant and modular rank tests are in the [[file:target-smoothness.txt][target smoothness transcript]].
 
 * The geometric criterion
 

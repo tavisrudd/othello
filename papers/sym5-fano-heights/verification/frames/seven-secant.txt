@@ -1,0 +1,5 @@
+partial_z F restricted to the quartic equals (-3*t - 3) G_12 mod 7
+both degree-12 branch forms have nonzero derivative resultant over F_49
+normalized incidence cubic discriminant -1; monic elliptic quotient discriminant 3*t - 1 mod 7
+reciprocal marking t=2-b at seven; w-5 has order two along u=0
+mixed target z=3,w=5 mod 7: epsilon_w²/u²=3, c²/epsilon_w²=5, target discriminant=3

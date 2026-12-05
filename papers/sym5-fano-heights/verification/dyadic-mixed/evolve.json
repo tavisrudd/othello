@@ -1,0 +1,84 @@
+{
+  "data": {
+    "holdout": {
+      "bytes": 9069,
+      "positives": 4,
+      "sha256": "23107ead813a569ed8257502d4bb74b62326400068ef897e977218423d2a9af1"
+    },
+    "train": {
+      "bytes": 17745,
+      "positives": 28,
+      "sha256": "6816b92d5cb7697afec8eb3d10995859f3757e1c9e4b6738bb1c146bae14288a"
+    }
+  },
+  "holdout_perfect": 1,
+  "holdout_rows": 172,
+  "proposed_plan": {
+    "name": "generic-sparse-exception-dnf",
+    "output": "predicate",
+    "program": [
+      {
+        "name": "conjugation",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 0
+      },
+      {
+        "op": "eq"
+      },
+      {
+        "name": "second",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 0
+      },
+      {
+        "op": "eq"
+      },
+      {
+        "op": "and"
+      },
+      {
+        "op": "not"
+      },
+      {
+        "name": "conjugation",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 1
+      },
+      {
+        "op": "eq"
+      },
+      {
+        "name": "first",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 0
+      },
+      {
+        "op": "eq"
+      },
+      {
+        "op": "and"
+      },
+      {
+        "op": "not"
+      },
+      {
+        "op": "and"
+      }
+    ],
+    "role": "diagnostic",
+    "schema": "ergodis-attack-plan-v0"
+  },
+  "training_rows": 340
+}

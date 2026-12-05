@@ -1,0 +1,5 @@
+F_2: 1 nonzero orbits span rank 4; commutant dimension 2
+F_3: 6 nonzero orbits span rank 4; commutant dimension 1
+J commutes with both generators and satisfies J²+J+I=0
+F_4 conjugation 0: kernel size 16 on 256 vectors; opposite eigenline verified
+F_4 conjugation 1: kernel size 16 on 256 vectors; opposite eigenline verified

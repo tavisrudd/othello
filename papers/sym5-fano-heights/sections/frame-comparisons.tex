@@ -379,4 +379,36 @@ a flat lift.
 
 
 \input{sections/mixed-frame-proof}
+
+\input{sections/mixed-frame-content}
+
+\input{sections/mixed-frame-means}
+
+\input{sections/mixed-three-unit}
+
+\input{sections/mixed-seven-unit}
+
+\input{sections/mixed-dyadic-unit}
+
+\begin{proposition}[The mixed arithmetic-frame correction]\label{prop:mixed-correction}
+\coverage{absent}\uses{prop:exceptional-cup-degree,prop:mixed-primitive-frame,prop:mixed-frame-content,prop:mixed-primitive-potential,lem:mixed-three-unit,lem:mixed-seven-unit,lem:mixed-dyadic-unit}
+For the two full marked traces at \(u=7\), let \(h_0(7)\) be the
+continued mixed potential anchored at \(i\sqrt{27}\). With
+\(f_{AB}\) normalized as in \eqref{eq:normalized-trace-function},
+\[
+  |\lambda_0|=11^{1\,105\,920},\qquad
+  -\frac1{2N}\int\log|f_{AB}|\,d\mu=h_0(7)+144\log 11 .
+\]
+\end{proposition}
+\begin{proof}
+The abscissa norm is \(G^2\) and the identity-vertex offset is zero.
+Thus the order at 11 is \(m/16\). The other primes have zero order
+by Proposition~\ref{prop:mixed-frame-content} and the three local
+lemmas. Since \(\lambda_0\) is rational this determines its absolute
+value. The primitive Haar height is \(h_0(7)\) by
+Proposition~\ref{prop:mixed-primitive-potential}. Replacing
+\(F_0|_7=\lambda_0 f_{AB}\) by \(f_{AB}\) adds
+\(\log|\lambda_0|/(2N)=144\log 11\).
+\end{proof}
+
 \input{sections/diagonal-frame-proof}

@@ -1,0 +1,94 @@
+\begin{proposition}[A common model on the exceptional curve]
+\label{prop:exceptional-global-model}
+\coverage{absent}\uses{lem:exceptional-tate-fan,prop:exceptional-horizontal-intersection}\imports{StacksFormalGlue,MilneAbVarGlue}
+Over a finite field of definition, after a finite separable splitting
+cover \(C'\to E_+\), the elliptic
+fifth power over the inverse image of \(U\) has a projective
+compactification \(X\to C'\) with smooth proper total space. At points
+above \(5\) and \(-27\) its completed model is the smooth abelian
+model. At points above \(0\) and \(\infty\) its completed model is an
+adapted projective regular Mumford model as in
+Lemma~\ref{lem:exceptional-tate-fan}, with reduced simple
+normal-crossings fibre. The identifications with the elliptic fifth
+power over the punctured traits are the specified ones. For probes unramified at the Tate fibres with tropical value zero,
+the cover may split the marked sources and point sheets. Inversion
+and translation by each resulting point section extend on \(X\).
+\end{proposition}
+\begin{proof}
+First take a finite separable cover splitting the markings and the root
+\(r^6=z+27\), and making the elliptic curve split Tate at the two cusps
+and an abelian scheme at the other two boundary points. At the finitely
+many Tate points choose local uniformizers \(b\). Weak approximation on
+the function field chooses a monic polynomial whose coefficients are
+simultaneously congruent, to sufficient order at these points, to those
+of \(T^{e_0}+bT+b\), with \(e_0\) as in the lemma. It is Eisenstein
+and separable at each such point. Adjoining a root and normalizing gives
+a finite separable cover, totally ramified of degree \(e_0\) at each
+Tate point. Take the remaining finite separable splitting extensions,
+including the point sheets, before choosing the final fans. If these
+extensions increase the Tate ramification, the lemma applies with the
+new ramification index, a multiple of \(e_0\). Finite base change
+preserves the good abelian models. Thus all local models below are
+chosen only after the common cover has been fixed.
+
+Let \(A\to U'\) be the fifth power over the inverse image of \(U\),
+and let \(\Theta\) be the product of the symmetric zero-section line
+bundles on its elliptic factors, rigidified at the origin. It is
+relatively ample and extends as such over each good abelian trait.
+At a Tate point let \(L\) be the ample line bundle supplied by the
+adapted model. Its generic restriction has the same N\'eron--Severi
+class as a positive power \(\Theta^a\), by the scalar quadratic form
+in the proof of Lemma~\ref{lem:exceptional-tate-fan}. This class
+comparison alone does not identify the line bundles. Rigidify their
+quotient \(M=L_\eta\otimes\Theta_\eta^{-a}\) at the origin. Since
+\(M\) is algebraically trivial, \([-1]^*M\simeq M^{-1}\), with the
+rigidifications respected \cite[Chapter~I, Proposition~8.4 and Remark~8.5]{MilneAbVarGlue}. Consequently
+\[
+ (L\otimes[-1]^*L)_\eta\simeq\Theta_\eta^{2a}.
+\]
+Inversion extends to the model, so the line bundle on the left is
+ample there. The isomorphism is defined over the completed fraction
+field: rigidification makes the inversion isomorphism canonical. Taking
+suitable positive powers at the finitely many boundary points gives
+ample local line bundles whose generic restrictions are identified
+with one common power \(\Theta^m\). Use its extension over each good
+abelian trait. These identifications include the prescribed generic
+identifications of the models.
+
+Replace \(m\) by a sufficiently large multiple so that all these line
+bundles are relatively very ample and their higher cohomology vanishes,
+with formation of sections commuting with base change. Write
+\(V_U=f_*\Theta^m\), and let \(V_x\) be the corresponding finite free
+module of sections over the completed local ring at each boundary
+point. The chosen line-bundle isomorphisms identify their generic
+fibres. Formal gluing of finite modules
+\cite[Theorem~15.91.18 and Proposition~15.91.19]{StacksFormalGlue}
+applies on affine neighbourhoods where one missing point is cut out by
+a uniformizer; on their overlaps use the given open bundle. It gives
+a vector bundle \(V\) on \(C'\) with these prescribed
+restrictions. The complete linear systems embed \(A\) and each local
+model in the corresponding projective bundle. Let \(X\) be the
+scheme-theoretic closure of \(A\) in \(\mathbf P(V)\).
+
+This closure is flat over \(C'\): locally over a discrete valuation
+ring its defining ideal is the contraction of its generic-fibre
+ideal, so the quotient has no uniformizer torsion. Completion is flat
+and commutes with this contraction; the completed closure is therefore
+the given local model, whose flatness gives the same contraction
+property. Hence \(X\) has the required completed models and generic
+identifications. For inversion and each point translation, take the closure of the
+graph in \(X\times_{C'}X\). The same flat contraction identifies it
+over each completed trait with the graph of the local automorphism,
+which extends by the abelian group law or the Tate lemma. Both
+projections are isomorphisms over the open and the completions, hence
+by faithfully flat descent everywhere. The model is projective over the proper curve \(C'\).
+
+The open part is smooth over the base field. At a boundary point the
+completed local models are regular: this holds for the good abelian
+models and for the semistable charts of the Tate models. Excellence
+descends regularity from completion. Over a perfect base field,
+regularity of a finite-type scheme implies smoothness, so the total
+space is smooth and proper. The argument applies over the finite field of definition, after finite
+extensions needed for the construction, and after passage to a perfect
+geometric field.
+\end{proof}

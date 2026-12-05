@@ -27,7 +27,7 @@ rank 35. The controls verify that including the cubic does not by itself
 force full rank.
 
 The input equations are those in the manuscript and the working note
-`notes/C1341/stage-b-content-three.org`; the scripts reproduce them
+the section on the mixed target scalar at three in the manuscript; the scripts reproduce them
 explicitly. Native Ergodis was tried first, followed by Ergodis-Evolve's
 blind-holdout runner, then the standard-library replay and identities.
 Evolve receives labels by parsing the freshly generated native rank

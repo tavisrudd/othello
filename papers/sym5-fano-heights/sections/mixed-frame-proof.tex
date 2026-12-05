@@ -4,10 +4,30 @@ quotient, \(N=2^5 5!=3840\), and let \(E_+\) be the exceptional
 parameter line over \(11\) on the branch \(u\equiv7\pmod {11}\).
 Write \(m=\operatorname{ord}_{E_+}G\) and
 \(U=E_+\setminus\{0,5,-27,\infty\}\), with coordinate \(z\).
-The ordinary Leray classes and their compact lifts live on \(U\).
-The horizontal closures use the common model in G2.1. To identify their
-compactified pairing with the arithmetic degree one also uses G2.2;
-G2.3 enters when converting \(m\) to a height.
+The comparison uses the following sequence of geometric identifications.
+\begin{center}\small
+\begin{tabular}{@{}p{.41\linewidth}p{.52\linewidth}@{}}
+\toprule
+Quantity & Identification used in the proof\\
+\midrule
+Marked ordinary classes and compact lifts &
+Proposition~\ref{prop:exceptional-marked-classes} and
+Lemma~\ref{lem:parabolic-cycle-lift}; boundary restrictions in
+Proposition~\ref{prop:exceptional-marked-boundary}.\\
+Horizontal incidence and compact cup &
+Proposition~\ref{prop:exceptional-horizontal-intersection} measures the
+arithmetic degree; Propositions~\ref{prop:exceptional-global-model}
+and~\ref{prop:exceptional-cup-degree} identify it on one proper model.\\
+Primitive rational section and continued height &
+Propositions~\ref{prop:mixed-primitive-frame}
+and~\ref{prop:mixed-primitive-potential} fix the divisor and the CM value.\\
+Support of the target scalar &
+Proposition~\ref{prop:mixed-frame-content} and
+Lemmas~\ref{lem:mixed-three-unit}--\ref{lem:mixed-dyadic-unit}
+give Proposition~\ref{prop:mixed-correction}.\\
+\bottomrule
+\end{tabular}
+\end{center}
 \begin{proposition}[Marked classes on the exceptional open]
 \label{prop:exceptional-marked-classes}
 \coverage{absent}\uses{lem:parabolic-cycle-lift,prop:marked-source-specialization}\imports{CCMSpecialization}
@@ -92,14 +112,13 @@ the degree-normalized trace with residue degrees recovers that sum.
 Proposition~\ref{prop:exceptional-horizontal-intersection} gives
 the arithmetic degree and avoidance at the potentially good fibres.
 Proposition~\ref{prop:exceptional-tate-closures} below calculates the
-remaining boundary lengths on the two completed Tate models. If the
-global compactification realizes these models, the translated
-closures contribute exactly the arithmetic open lengths.
+remaining boundary lengths on the two completed Tate models. The
+global compactification below realizes these models.
 
 \begin{proposition}[Restrictions on the four exceptional fibres]
 \label{prop:exceptional-marked-boundary}
 \coverage{absent}\uses{lem:marked-squares,lem:diagonal-identity-vertex,lem:exceptional-component-detection}\imports{BLR,HolmesMolchoOrecchiaPoiret,MolchoWise}
-On a common model as in G2.1, take the horizontal closures of the
+On the common model of Proposition~\ref{prop:exceptional-global-model}, take the horizontal closures of the
 actual projected traces on the exceptional curve in characteristic
 eleven. Above \(5\) and \(-27\) both restrictions vanish in untwisted
 rigid degree six. Above zero the restriction of \(A\) vanishes, and
@@ -210,7 +229,7 @@ periodic. Thus the local integrals give a linear test on the
 weighted cycle on the real period torus
 \cite[Proposition~8.4 and Theorem~10.5]{GublerKuennemann}
 and \cite[Definition~3.4, Theorem~3.5 and \S4.2]{Mihatsch}.
-For the signed horizontal closure in G2.1 the test is zero for every
+For the signed horizontal closure on the common model the test is zero for every
 \(v\) and every pair \(L_1,L_2\). Poincar\'e duality then gives zero
 restriction in \(H^6(E_v)\). This argument tests the actual refined
 class of the horizontal closure and requires its full tropical cycle
@@ -242,31 +261,146 @@ on the union.\end{proof}
 
 \input{sections/exceptional-tate-closures}
 
-\input{sections/exceptional-specialization}
-Lemma~\ref{lem:parabolic-cycle-lift} supplies the compact
-lifts of the two ordinary cycle classes identified above. Applying
-Lemma~\ref{lem:exceptional-boundary-comparison} to those lifts and
-the fibre restrictions just proved identifies the closure pairing
-with the parabolic pairing.
+\input{sections/exceptional-global-model}
 
+\input{sections/exceptional-specialization}
 Choose local primitives \(\nabla F_{A,x}=\alpha_A\) on the puncture
 annuli and put
 \[
  c_+=\sum_x\operatorname{Res}_x Q(F_{A,x},\alpha_B),\qquad
  Q(e,f)=1,\quad e=dX/(2Y),\quad f=Xe.
 \]
-The compact-support \v Cech formula gives this ordered trace with the
-indicated residue sign. A single abscissa has two point sheets, giving
-\(2^5=32\) sheets. Self-adjointness and idempotence of the signed
-projector contribute \(N\) once. Incidence uses the translate by the
-negative of the second surface; inversion acts by \(-1\) on five odd
-elliptic factors. In the sixfold cup, moving the second base one-form
-past relative degree five gives another minus sign. Hence
+\begin{proposition}[The compact cup and arithmetic degree]
+\label{prop:exceptional-cup-degree}
+\coverage{absent}\uses{prop:exceptional-global-model,prop:exceptional-tate-closures,prop:exceptional-horizontal-intersection,prop:exceptional-marked-boundary,lem:exceptional-boundary-comparison,lem:mixed-horizontal-degree}
+With the unit elliptic pairing and degree-normalized auxiliary traces,
+\[
+ m=32N c_+,\qquad c_+=144,\qquad m=17\,694\,720.
+\]
+\end{proposition}
+\begin{proof}
+First choose the finite-field probe. The independent probe coefficients
+of Proposition~\ref{prop:exceptional-horizontal-intersection} range
+over an integral affine parameter space over the finite field of
+surface data. The markings, the root and the adapted proper Tate
+models are chosen over a finite extension of that field before the
+probe. Over the locus where the elliptic abscissae avoid branch values,
+the five point choices form a finite \'etale cover. The same holds at
+the four boundary fibres after shrinking the coefficient space: the
+independent residual abscissae avoid the branch values and nodes.
+In particular every Tate point sheet is unramified and has tropical
+value zero.
+
+At a Tate boundary, the bad translations are contained in the finite
+union of differences of the two orbitwise images from
+Proposition~\ref{prop:exceptional-tate-closures}; the Zariski closure of each difference is a proper
+subset of its orbit torus. At the good boundaries the proper
+support bounds in Proposition~\ref{prop:exceptional-horizontal-intersection}
+give proper closed avoidance conditions. Remove their inverse images
+under the finite \'etale sheet covers, together with the branch locus.
+These removals leave a nonempty open because the generic probe avoids
+all these sets. Apply the same argument to every effective signed
+summand before taking signs.
+
+On the smooth curve the effective source-pair incidence schemes are
+quasiprojective of finite type over the coefficient space. Their
+generic fibres are finite and reduced by
+Proposition~\ref{prop:exceptional-open-lengths}. In a projective
+closure of each incidence scheme over the coefficient space, the
+complement has empty generic fibre (a finite scheme over a field is
+proper). Remove its closed image and the locus of positive-dimensional
+fibres; the resulting incidences are finite. Generic flatness preserves
+each length and residue degree in the total degree, before taking any
+signed sums. Make these choices simultaneously for all signed
+permutations of the probe. Choose a closed point of this nonempty open; its residue
+field is finite. Its signed length therefore equals the generic
+arithmetic length, which Proposition~\ref{prop:exceptional-horizontal-intersection}
+identifies with \(m\) after degree-normalized descent. Now form the
+finite splitting cover for its point sheets and the common model of
+Proposition~\ref{prop:exceptional-global-model} over this finite
+field. Rebuild the Tate fans if the cover adds ramification. This
+specialization computes the signed degree of the original generic probe.
+
+On that finite-field fibre, Lemma~\ref{lem:parabolic-cycle-lift}
+applies also after point translation: on the affine base the ordinary
+Leray filtration has \(F^2=0\), and the projected class has zero
+fibre restriction. Translation induces the identity on \(R^5\) by its
+fibrewise action on abelian cohomology, so it preserves the class in
+\(F^1=\operatorname{gr}^1\). The lemma supplies the Frobenius eigenlifts of the ordinary classes identified
+in Proposition~\ref{prop:exceptional-marked-classes}.
+Proposition~\ref{prop:exceptional-marked-boundary} and
+Lemma~\ref{lem:exceptional-boundary-comparison} identify the closure
+pairing with their compact-support pairing. The compact-support
+\v Cech formula gives the displayed ordered residue with the stated
+sign. The open incidence length agrees with the closure intersection,
+since the translated closures are disjoint at the boundary. All
+proper pushforward multiplicities are retained.
+
+Let \(h\) be the auxiliary splitting cover, of degree \(d\) over \(E_+\),
+including the sixth-root cover. For a top-degree pairing on this cover
+write \(\operatorname{Tr}_h^0=d^{-1}\operatorname{Tr}_h\).
+The projection formula gives
+\(\operatorname{Tr}_h^0h^*=1\), with ramification and residue
+degrees included in \(\operatorname{Tr}_h\).
+For zero-cycles on the common model upstairs write
+\(\deg_h^0=d^{-1}\deg_h\), where \(\deg_h\) uses residue degrees
+over the field of the specialized probe.
+Write \(Z_A,Z_B\) for the unprojected marked cycles, retaining the
+degrees of their proper image maps. For a point sheet \(P\), let
+\(T_P\) denote translation, \(\iota=[-1]\), and use the signed
+projector \(\Pi=N^{-1}\sum_g\chi(g)g_*\). The signed Chow degree
+for this sheet and its projection are
+\[
+\begin{aligned}
+ D_P
+ &=\sum_g\chi(g)\deg_h^0(\overline Z_A\cdot
+                      \overline{T_P\iota g_*Z_B})\\
+ &=N\deg_h^0(\overline Z_A\cdot
+                                \overline{T_P\iota\Pi Z_B}),\\
+ \sum_P D_P
+ &=N\sum_P\deg_h^0(\overline{\Pi Z_A}\cdot
+                                \overline{T_P\iota\Pi Z_B}).
+\end{aligned}
+\]
+The last equality is summed over the complete point probe. Expanding
+the first projector and moving a signed permutation to the second slot
+relabels the abscissae and their point sheets. Its character on the
+second projector cancels its weight in the first projector. The
+generic total degree is invariant under this relabelling of independent
+coefficients, and all these totals are preserved in the specialization.
+Write \(D'_P\) for the individual doubly projected degree in the last
+sum, without the factor \(N\).
+
+In the relative symmetric-power local system, denote the two compact
+lifts by \(\widetilde\alpha_A,\widetilde\alpha_B\) and the ordinary
+classes by \(\alpha_A,\alpha_B\). The remaining identifications are
+\[
+\begin{aligned}
+ D'_P
+ &=d^{-1}\int_{h^{-1}U}(-1)^5 Q(h^*\widetilde\alpha_A
+                                        \wedge(-h^*\alpha_B))\\
+ &=\int_U Q(\widetilde\alpha_A\wedge\alpha_B)\\
+ &=\sum_x\operatorname{Res}_x Q(F_{A,x},\alpha_B)=c_+.
+\end{aligned}
+\]
+The minus on \(\alpha_B\) is the action of \(\iota\) on five odd
+elliptic factors. The factor \((-1)^5\) moves the second base
+one-form past the first relative class of degree five. The last
+line uses the unit elliptic pairing \(Q(e,f)=1\).
+There are \(2^5\) point sheets, and the degree on each already
+uses the normalized auxiliary trace. Consequently
 \begin{equation}\label{eq:mixed-degree-cup}
- m=32N c_+ \qquad\text{under G2.1 and G2.2}.
+ m=\sum_{P\ \mathrm{sheet}}D_P=N\sum_P D'_P=32N c_+.
 \end{equation}
-The trace and residues are divided by the degree of every splitting
-cover, including ramification in local residue coordinates.
+
+The exact recurrence and tail bound below give
+\(c_+\equiv144\pmod{11^{90}}\). The independent degree bound in
+Lemma~\ref{lem:mixed-horizontal-degree} gives
+\(|m|\leq B\), and \(2(B+32N\cdot144)<11^{90}\). Since \(m\) is an
+integer, the congruence and this bound force
+\(m=32N\cdot144=17\,694\,720\). Equation~\eqref{eq:mixed-degree-cup}
+then gives the exact equality \(c_+=144\) in the coefficient field.
+\end{proof}
 
 \smallskip\noindent\emph{Exact residue and independent degree bound.}
 The following finite calculation specifies the residue independently of
@@ -361,13 +495,57 @@ with their signs; cancellation can only lower the numerator degree.
 On this chart there are twelve affine line coordinates and \(s,u\).
 The eight restrictions of the cubic to the two lines, after clearing
 the linear marking denominators, and
-\(u^2(s^2-5)=5s^2-729\) have degree at most four. For fixed \(Z\)
-the degree circuit for the based edges bounds each of the five
-remaining equations by \(165787\). B\'ezout bounds the lengths of
-the isolated solutions on the open even if clearing denominators
-introduces other components. The displayed prefactor bounds the four
-marking pairs, signed permutations and abscissa sheets with room to
-spare. This proves the bound on \(\deg_u P\).
+\(u^2(s^2-5)=5s^2-729\) have degree at most four.
+For the remaining five equations give each affine variable degree
+one and each constant abscissa degree zero. Store for every rational
+expression a common bound on the degrees of its numerator and
+denominator. For any binary arithmetic operation on expressions of
+bounds \(d_1,d_2\) use \(d_1+d_2\), and for an integer power \(k\)
+use \(|k|d_1\). This counts denominator clearing even when no
+cancellation is used.
+
+Here is the degree ledger for one edge, with the same first four
+rows for the direct and reciprocal markings. Linear relabellings
+of the line chart preserve the initial bounds. The incidence
+notation is that of \eqref{eq:marked-residual-conic} and the
+degree circuit in the verification supplement.
+\[
+\begin{array}{l|r}
+\text{Expression or step} & \text{Numerator and denominator bound}\\ \hline
+\text{Two-by-two incidence determinant} &22\\
+\text{Six conic and ordinate interpolation coefficients}
+    &(38,40,36,38,36,38)\\
+\text{Conic trace and norm, then residual line coefficients}
+    &(154,156,226,270)\\
+\text{Edge slope and untransported abscissa and ordinate}
+    &(269,742,1334)\\
+\text{Direct degree-three transport} &(3034,5118)\\
+\text{Reciprocal twist} &(748,1343)
+\end{array}
+\]
+For a secant addition of coordinate degree bounds
+\((d_x,d_y)\) and \((d_X,d_Y)\), the slope has bound
+\(D=d_y+d_Y+d_x+d_X\), the new abscissa has bound
+\(2D+d_x+d_X\), and the new ordinate has bound
+\(D+d_x+(2D+d_x+d_X)+d_y\).
+The direct transported base points have bounds \((94,119)\)
+and \((82,100)\), and the reciprocal ones have bounds
+\((13,19)\) and \((10,15)\). The largest bounds after base
+addition are \((19858,36375)\) and \((5007,9221)\),
+respectively. These dominate the bounds for the other base point
+and for an origin translation. A final secant addition therefore
+bounds the abscissa by \(165787\). Clearing the denominator of
+its difference from \(Z_j\) leaves the same bound.
+
+Affine B\'ezout bounds the sum of the local intersection lengths at
+isolated solutions of fourteen equations in fourteen variables by
+the product of their total degrees, including when clearing
+denominators introduces positive-dimensional components elsewhere.
+The bound for one marking and signed chart is therefore
+\(4^9\cdot165787^5\). Include the four marking pairs, the two
+sign conventions, at most \((32\cdot120)^2\) signed permutations,
+and the \(32\) point sheets. This gives the stated bound \(B\)
+on \(\deg_u P\), with \(2B<11^{40}\).
 
 Now give the independent \(Z_j\) Gauss valuation zero with
 algebraically independent residues. Translate \(u=u_*+v\), where
@@ -381,10 +559,8 @@ between zero and \(\deg_u P\). Apply the same argument to
 \(P(-u,Z)\) and subtract.
 \end{proof}
 
-Under G2.1 and G2.2, \eqref{eq:mixed-degree-cup} gives
-\(m\equiv32N\cdot144\pmod{11^{90}}\). Since
-\(2(B+32N\cdot144)<11^{90}\), these hypotheses and the independent
-degree bound give \(m=17\,694\,720\).
+The bound in Lemma~\ref{lem:mixed-horizontal-degree} completes the
+exact calculation in Proposition~\ref{prop:exceptional-cup-degree}.
 
 \begin{lemma}[The primitive quotient at the target section]
 \label{lem:mixed-target-order}
@@ -433,24 +609,6 @@ Gauss point, where its prescribed valuation is zero. Taking valuations
 in the norm identity at \(7\) gives the formula.
 \end{proof}
 
-This base factor is a separate normalization condition. For example,
-multiplication of \(F\) by \(b(u)/b(-u)\) preserves the generic fibre
-divisor and the deck norm-one identity, and multiplies \(h_{\rm base}\) by
-\((b(u)/b(-u))^{32}\). To fix the base factor it suffices to prove
-zero order at each smooth parameter for the normalized norm quotient:
-if its support is then confined to the geometric punctures, each
-puncture on the rational \(u\)-line is fixed as a closed point by
-the deck involution. Indeed the inverse images of infinity, zero
-and the type-II parameter have equations \(u^2=5,729/5,27\),
-respectively; the two chordal points are \(0,\infty\). The three
-quadratics are irreducible over \(\mathbf Q\). A rational deck
-norm-one base function has order zero at every such closed point.
-It is then a constant of square one.
-
-Under G2.3, \(h_{\rm base}=\pm1\). The lemma gives
-\(16v_{11}(\lambda_{AB})=m\), hence
-\(v_{11}(\lambda_{AB})=1\,105\,920\) under G2.1--G2.3.
-Unit order at the other primes is the support assumption in G2.3.
-Under G2.1--G2.3 the mixed correction in
-\eqref{eq:matrix} is
-\(+v_{11}(\lambda_{AB})\log 11/(2N)=+144\log 11\).
+Multiplying a generic frame by \(b(u)/b(-u)\) preserves deck norm
+one and multiplies \(h_{\rm base}\) by \((b(u)/b(-u))^{32}\). We next
+fix this ambiguity on the whole smooth parameter line.

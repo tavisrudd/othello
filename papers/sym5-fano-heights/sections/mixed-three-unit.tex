@@ -1,0 +1,80 @@
+\begin{lemma}[The mixed target scalar at three]
+\label{lem:mixed-three-unit}
+\coverage{absent}\uses{prop:mixed-primitive-frame,prop:mixed-frame-content}\evidence{ternary-mixed}
+In the arithmetic frame of Proposition~\ref{prop:mixed-frame-content},
+\(v_3(\lambda_0)=0\). Equivalently, \(d_3(H_+)=d_3(H_-)\).
+\end{lemma}
+\begin{proof}
+Work on the regular arithmetic parameter surface near the two sections
+\(u=\pm7\). The function \(z=(5u^2-729)/(u^2-5)\) reduces to one.
+The cover \(s^2=z\) is finite \`etale there; write \(k=1/s\), so
+\(k=\pm1\) on the two geometric residue points. In the marked variables
+\((a,b,x,y,w)\), put
+\[
+\begin{aligned}
+ Q'&=-ab(a+b)+ax^2+by^2-(a+b)w^2,\\
+ P&=a^3+a^2b-2ab^2-b^3-bx^2+(a+b)y^2+2xyw-aw^2.
+\end{aligned}
+\]
+The first marked cubic has the homogeneous equation
+\(2P+(s-1)Q'=0\), including the pole of the affine pencil parameter.
+Its residue equations are \(P=0\) and \(P+2Q'=0\).
+
+For the reciprocal marking use \(2P+(27k-1)Q'=0\). Set
+\(c=a-b\), \(b=Z/3\). This generically invertible projective change
+gives an integral cubic whose two reductions are
+\[
+ kZ^3+Z^2c-Zx^2+Zy^2-c(x^2+y^2+w^2)+wxy-c^3=0,
+ \qquad k=\pm1.
+\]
+For each of the four residue cubics, multiply the cubic by all
+monomials of degree three and its five partial derivatives by all
+monomials of degree four. The resulting 385 by 210 matrix over
+\(\mathbf F_3\) has rank 210. The exact replay in
+\path{verification/ternary-mixed/} verifies these four ranks and the
+integral coordinate identity. The cubic itself is essential in
+characteristic three. Full rank says that the homogeneous singular
+ideal contains every sextic, so its projective zero locus is empty
+also over an algebraic closure. Properness and openness of smoothness
+therefore give smooth projective models for all four marked cubics
+over neighborhoods of the two arithmetic points.
+
+Their Fano schemes are smooth proper relative surfaces. Indeed, for a
+line on a smooth cubic threefold the normal bundle is the kernel of
+\(\mathcal O(1)^3\twoheadrightarrow\mathcal O(3)\); it has degree
+zero and summands of degree at most one, hence has vanishing \(H^1\).
+The target elliptic curve has a good model on the same base: with
+\(d=z-5\), the change \(x_{\rm old}=9X+3d(z+27)\),
+\(y_{\rm old}=27Y\) gives
+\[
+ Y^2=X^3+d(z+27)X^2-72d^2(z+27)X
+       -d^3(z+27)(64z+2160).
+\]
+Its discriminant is \(2^{12}z^3(z+27)^2d^6\), a unit at both
+points; the displayed polynomial identity is checked in the same
+bundle.
+
+Apply the degree-one elliptic extension argument of
+Proposition~\ref{prop:mixed-frame-content} to the five generic
+coordinates of each based star map, after its actual elliptic
+transport. Their targets are the smooth model just constructed.
+This extends even the reciprocal map whose raw change of scale
+is nonunit at three. All signed addition maps thus extend over
+the two-dimensional base with their generic trace multiplicities.
+
+Over either codimension-two arithmetic point, each product of two Fano
+surfaces has dimension four. Its proper image in the target fifth power
+therefore misses the generic point of the five-dimensional special
+fibre. This applies to every signed summand and its closure, because the
+maps extend on the entire neighborhood, not merely on individual
+traits. The rational norm-one identity for the primitive mixed frame
+forces its order along the \(u\mapsto-u\)-stable prime over three to be
+zero. The remaining rational-base divisors in its construction do not
+pass through these points: \(u^2-5\), \(5u^2-729\), and \(u^2-27\)
+are units there. The frame is therefore a unit in the regular local
+ring at the generic point of the special target fibre. Restriction to
+\(u=7\) gives zero Gauss order. The prescribed target function also has
+zero Gauss order on the good model, so its scalar \(\lambda_0\) is a
+three-adic unit. The content equality follows from
+Proposition~\ref{prop:mixed-frame-content}.
+\end{proof}

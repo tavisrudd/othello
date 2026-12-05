@@ -6,7 +6,7 @@ Tavis Rudd · December 2026 · Draft
 
 [Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
-Two Fano surfaces on the fifth power of the elliptic curve 176c2 give a height determinant $`R`$. With the primitive period $`\Omega`$, put $`q=L''(3)/(2\Omega R)`$ and $`q_0=1/(2^{13}11^3)`$. Under the exceptional-line and diagonal-frame hypotheses in the manuscript's status table, $`|q/q_0-1|<5.08\times10^{-45}`$ without using central vanishing. The computed Tamagawa factor $`c_{11}=1620/1331`$ accounts exactly for the factor $`11^3`$ in the denominator of $`q_0`$. Rationality of $`q`$ and its exact equality with $`q_0`$ remain open.
+Two Fano surfaces on the fifth power of the elliptic curve 176c2 give a height determinant $`R`$. With the primitive period $`\Omega`$, put $`q=L''(3)/(2\Omega R)`$ and $`q_0=1/(2^{13}11^3)`$. Under the diagonal-frame hypotheses in the manuscript's status table, $`|q/q_0-1|<5.08\times10^{-45}`$ without using central vanishing. The computed Tamagawa factor $`c_{11}=1620/1331`$ accounts exactly for the factor $`11^3`$ in the denominator of $`q_0`$. Rationality of $`q`$ and its exact equality with $`q_0`$ remain open.
 
 The only nonzero finite height entry is the second diagonal, $`(496/45)\log 11`$. Transport of the two normal functions on the parameter line gives $`R=128422088.586074980635\ldots`$ under the geometric hypotheses. The analytic enclosure for $`\kappa=L''(3)/(2\Omega)`$ is independent of the height computation. Its relative radius is below $`5.08\times10^{-45}`$ and improves to $`3.21\times10^{-49}`$ using the companion's theorem $`L(3)=0`$.
 

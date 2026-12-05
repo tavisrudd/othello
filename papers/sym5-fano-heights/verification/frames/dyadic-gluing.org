@@ -106,15 +106,19 @@ The other disc follows by deck. The exact parameter identity is
 \]
 In the common original coordinates, write the elliptic equation
 as \(y^2=x^3-x^2+C(z)x+D(z)\). Use the expansions in the
-dyadic model report. They give
-\(h(z)^2=(18+3C(z)+D(z))/4=19+2v\,U(v)\)
-with \(U\) an integral series and \(U(0)=-23\cdot7/11\)
-a unit. Enlarge the coefficient discrete valuation ring to
-contain \(h_0=\sqrt{19}\), \(\sqrt2\), \(\pi=\sqrt[3]2\),
-and \(\zeta\), a primitive cube root of unity. Choose
-\(\kappa=\pi^2\). With \(h=h_0+\sqrt2\,w\), the equation becomes
+dyadic model report. Write \(Q=(z+11)/16=v(7+v)/(11+7v+v^2)\), and let
+\(H=(18+3C+D)/4\). The full polynomial reduces to
+\(H\equiv19+Q^4\pmod 2\) in \(\mathbf Z_{(2)}[Q]\).
+Thus the constant shift \(h_0=\sqrt{19}\) leaves an odd
+coefficient of \(Q^4\). Use instead \(h_*=h_0+Q^2\).
+Then \(H=h_*^2+2v U_*(v)\) with \(U_*(v)\) integral and
+\(U_*(0)=-161/11\). These identities are verified coefficientwise
+in the [[file:../dyadic-mixed/README.md][mixed dyadic calculation]].
+Enlarge the coefficient discrete valuation ring to contain
+\(h_0,\sqrt2,\pi=\sqrt[3]2\) and a primitive cube root \(\zeta\);
+put \(\kappa=\pi^2\). With \(h=h_*+\sqrt2\,w\) the equation is
 \[
- w^2+\sqrt2h_0w=v\,U(v).
+ w^2+\sqrt2 h_* w=v U_*(v).
 \]
 The unit derivative with respect to \(v\) solves \(v\) as a power
 series in \(w\) over the coefficient ring. This is a regular
@@ -125,7 +129,7 @@ valuation. The marking square roots lift analytically from
 \(\sqrt{-11}\) because \(v_2(z+11)>4\). This construction uses
 both branches of \(h\); it does not require a binomial square
 root for \(h/h_0\) on the full open disc.
-Dyadic coefficients and recentering ([[file:dyadic-gluing.org][dyadic charts]]).
+Dyadic coefficients and recentering ([[file:../dyadic-mixed/identities.py][coefficient identities]]).
 
 On this cover \(x=3+\kappa^2X\) and \(y=2h+4Y\) give
 \[
@@ -352,4 +356,4 @@ spans with the existing native Ergodis rank driver. It also
 checks the Tao Gram and Smith identities, the two kernel
 eigenspaces over (mathbf F_4), the factor through
 (zeta-1) at three, and the torsion and cover polynomial
-identities. Replay and certificate ([[file:check-limits.py][exact coordinate checks]]).
+identities. Replay and certificate ([[file:../dyadic-mixed/README.md][mixed dyadic bundle]]).

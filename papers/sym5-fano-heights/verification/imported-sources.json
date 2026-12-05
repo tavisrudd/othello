@@ -481,5 +481,29 @@
         "matched": "The periodic split Mumford model has the integral strictly convex support function and polarization cocycle of the chamber construction."
       }
     ]
+  },
+  "StacksFormalGlue": {
+    "citation": "StacksFormalGlue",
+    "pinpoint": "More on Algebra, Theorem 15.91.18 (05ES) and Proposition 15.91.19 (05ET)",
+    "used": "Effective gluing of the section lattices of the chosen very ample bundles.",
+    "conventions": [
+      {
+        "aspect": "base and category",
+        "requirement": "Principal open and completion at a boundary point, with equal generic modules.",
+        "matched": "On the curve take an affine neighbourhood isolating the missing point and use the same finite-dimensional generic linear system."
+      }
+    ]
+  },
+  "MilneAbVarGlue": {
+    "citation": "MilneAbVarGlue",
+    "pinpoint": "Abelian Varieties, Chapter I, Proposition 8.4 and Remark 8.5",
+    "used": "Inversion on the algebraically trivial difference between two rigidified line bundles on an abelian variety.",
+    "conventions": [
+      {
+        "aspect": "polarization",
+        "requirement": "Match actual ample powers on the completed generic fibres.",
+        "matched": "Tensor a local ample line bundle with its inversion pullback so the algebraically trivial difference cancels."
+      }
+    ]
   }
 }

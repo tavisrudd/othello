@@ -1,0 +1,141 @@
+\begin{proposition}[Primitive rational mixed frame]\label{prop:mixed-primitive-frame}
+\coverage{absent}\uses{prop:cm-anchor,lem:mixed-target-order,prop:exceptional-cup-degree}
+On the rational \(u\)-line let \(S\) be the complement of
+\(0,\infty\) and the three closed points
+\(u^2=5,729/5,27\). There is a unique, up to sign, rational function
+\(F_0\) of generic divisor \(D_{AB}\) on the elliptic fifth power
+such that \(\sigma F_0=F_0^{-1}\) and
+\(\operatorname{ord}_{E_q^5}(F_0)=0\) for every closed point
+\(q\in S\). With the primitive quotient \(G=P(u,Z)/P(-u,Z)\)
+of Comparison~2 and the five-abscissa map \(a\), one has
+\[
+  \operatorname{Nm}_a(F_0)=G^2,\qquad
+  F_0|_7=\lambda_0 f_{AB},\qquad
+  v_{11}(\lambda_0)=m/16=1\,105\,920 .
+\]
+Here \(\lambda_0\in\Q^\times\) and \(v_{11}(11)=1\).
+\end{proposition}
+\begin{proof}
+Start with the deck norm-one function of Proposition~\ref{prop:cm-anchor}.
+At the finitely many smooth parameter fibres of nonzero order, the
+orders of a conjugate pair \(q,\sigma q\) are \(n_q,-n_q\).
+At a fixed point the order vanishes. For one representative of each
+nonfixed pair choose a rational irreducible equation \(p_q(u)\).
+Multiplication by the product of
+\((p_q(u)/p_q(-u))^{-n_q}\) removes these orders and preserves deck
+norm one. A second such function differs by an element of
+\(\Q(u)^\times\), since the generic fibre is geometrically integral
+and proper. This ratio has order zero on \(S\), and each omitted point
+is fixed as a rational closed point (the three quadratics are
+irreducible). Its divisor is zero, and deck norm one fixes its constant
+to a sign.
+
+By Lemma~\ref{lem:mixed-target-order} the quotient of the abscissa norm
+by \(G^2\) is a base function. At every smooth parameter the finite
+degree-32 abscissa map on the product has just one prime over the
+generic point of the abscissa fibre. Thus the norm has zero vertical
+order there; both horizontal equations in \(G\) are free of parameter
+factors. The base quotient has deck norm one, so the same fixed-point
+argument makes it a sign. To determine the sign take a smooth real
+parameter and five sufficiently negative generic real abscissae in
+the short model. Their elliptic ordinates are nonreal; the 32 sheets
+pair by complex conjugation. The norm is positive there, as is
+\(G^2\). At the smooth target section specialization of the horizontal
+divisor gives \(D_{AB}|_7\) by the proper marked pushforwards, as in
+Proposition~\ref{prop:cm-anchor}. The target scalar and its order
+therefore follow from Lemma~\ref{lem:mixed-target-order}.
+\end{proof}
+
+\begin{proposition}[Prime support and three content tests]\label{prop:mixed-frame-content}
+\coverage{absent}\uses{prop:mixed-primitive-frame,lem:dyadic-valuation}\imports{Rudd}\evidence{frames}
+For the primitive family frame on \(S\) and the arithmetic function
+of \eqref{eq:normalized-trace-function}, one has
+\(v_p(\lambda_0)=0\) for all rational primes outside
+\(\{2,3,7,11\}\). For both signs write
+\[
+ H_\pm(W)=P\bigl(\pm7,(24^2(W_j+3)-192)_{j=1}^5\bigr)
+       =\sum_\alpha c_{\pm,\alpha} W^\alpha .
+\]
+For \(p=3,7\) set \(d_p(H)=\min_{c_\alpha\ne0}v_p(c_\alpha)\);
+set \(d_2(H)=\min_{c_\alpha\ne0}
+(3v_2(c_\alpha)+4|\alpha|)/3\). For each of these three primes,
+with \(v_p(p)=1\),
+\[
+ 16v_p(\lambda_0)=d_p(H_+)-d_p(H_-).
+\]
+\end{proposition}
+\begin{proof}
+At \(u=\pm7\) the two homogeneous pencil parameters are
+\((-b:1)\) and \((6b-3:14-b)\), where \(b=(1+\sqrt{-11})/2\).
+Their conjugates give the other markings. The second pair has
+coprime norms \(99,185\). For each marking use the matrix of the
+five first partials times the quartic monomials in five variables;
+the target consists of all 210 sextics. In the basis \(1,b\),
+restriction of scalars gives a matrix with 700 rows and 420 columns.
+The gcds of the six selected integral maximal minors in the
+target-smoothness certificate are respectively
+\[
+ 2^{413}3^{264}5\,11^6,\qquad
+ 2^{422}3^{654}5^2 7^{100}11^{19}37 .
+\]
+At the additional candidate primes the direct ranks are 420 for
+the first matrix at 5 and for the second at 5 and 37. The homogeneous
+pair includes the reciprocal chart at infinity. The rank criterion
+shows that the partials have no common projective zero over any
+geometric residue field outside the four excluded primes. The
+certificate and its integer determinant replay are in
+\path{verification/frames/}.
+
+Fix such a prime \(p\). On the integral parameter line near both
+target sections the function \(z=(5u^2-729)/(u^2-5)\) and the
+markings \(s,27/s\), \(s^2=z\), are regular, with the marking cover
+\'etale. The three omitted quadratic equations do not meet the sections
+there: at 7 their primitive integral values are \(44,-484,22\).
+At \(-7\) they take the same values. The short target is isomorphic
+to the good Weierstrass target near these two points by its unit
+discriminant there (and 24 is a unit).
+The two pencil cubics are smooth on a neighbourhood after the
+marking cover, by the preceding projective smoothness test. Their
+relative Fano surfaces are proper and smooth of relative dimension
+two: for a line on a smooth cubic the normal bundle is the kernel
+of \(\mathcal O(1)^3\twoheadrightarrow\mathcal O(3)\).
+It has degree zero and summands of degree at most one, giving
+\(H^1=0\) and tangent dimension two on every geometric fibre.
+
+For each of the five rational elliptic coordinates on a regular
+Fano source \(Y\), close the divisor of its generic section in
+the smooth elliptic curve over \(Y\). The total space is regular,
+so the closure defines a line bundle. Its fibre degree is locally
+constant, hence one everywhere. On every geometric elliptic fibre
+a degree-one line bundle has one section up to scale and vanishing
+first cohomology. Cohomology and base change give a line bundle
+of sections on \(Y\). The evaluation map cuts out a relative
+effective Cartier divisor, since it cuts each fibre in a divisor
+of length one. This divisor is finite flat of degree one over
+\(Y\), hence a section extending the rational coordinate.
+The signed addition images now extend properly. At a point
+\((p,u=\pm7)\) their fibres are contained in images of products
+of surfaces of dimension four. None contains the generic point of
+the five-dimensional target fibre. In the regular local ring at that
+generic point, every horizontal image prime is therefore absent.
+The prime over \(p\) has zero order by deck symmetry of its
+irreducible fibre over the parameter line. All other possible
+vertical primes through this point come from smooth characteristic-zero
+parameters and have zero order by the construction of \(F_0\).
+Thus \(F_0\) is a unit in this local ring. Restriction to \(u=7\)
+and the arithmetic Gauss normalization give \(v_p(\lambda_0)=0\).
+Integer signed sums suffice also at \(p=5\).
+
+For the content test, the abscissa norm at \(u=7\) of the first
+proposition has 32 sheets. Every coordinate inversion fixes the
+relevant Gauss point, where the prescribed \(f_{AB}\) has order
+zero, including at 2 by Lemma~\ref{lem:dyadic-valuation}.
+Thus the valuation of the norm equals \(32v_p(\lambda_0)\).
+In the arithmetic coordinates \(W_j=x_j-3\), the right side
+of the norm identity is \((H_+/H_-)^2\). At odd good primes
+the residues of the \(W_j\) are algebraically independent at the
+product Gauss point. At 2 the good chart has
+\(W_j=\pi^4X'_j\) with \(\pi^3=2\), and the reduced \(X'_j\)
+are likewise algebraically independent. Distinct lowest-weight
+monomials cannot cancel. This gives the stated minima.
+\end{proof}

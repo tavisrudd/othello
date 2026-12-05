@@ -1,0 +1,166 @@
+\begin{lemma}[The mixed target scalar is a unit at seven]
+\label{lem:mixed-seven-unit}
+\coverage{absent}\uses{prop:mixed-primitive-frame,prop:mixed-frame-content,prop:marked-source-specialization,lem:diagonal-trait-support}\evidence{frames}
+For the primitive mixed frame of
+Proposition~\ref{prop:mixed-primitive-frame}, one has
+\(v_7(\lambda_0)=0\). In particular the support bound of
+Proposition~\ref{prop:mixed-frame-content} gives
+\[
+ |\lambda_0|=2^{v_2(\lambda_0)}3^{v_3(\lambda_0)}
+              11^{1\,105\,920}.
+\]
+\end{lemma}
+
+\begin{proof}
+Work over the strict henselization \(S_7\) of the regular local
+surface at \((7,u)\) on the integral parameter line. Both target
+sections \(u=\pm7\) meet its closed point. On this chart
+\[
+ z-5=-704/(u^2-5),\qquad
+ w=729/z,\qquad w-5=u^2\delta,\qquad \delta=-(z-5)/z .
+\]
+The closed values of \(z,w\) are \(3,5\), respectively.
+In particular \(z\), \(z-5\), \(z+27\) and \(\delta\) are units.
+The good elliptic model \eqref{eq:source-good-model} has
+discriminant \(z^3/(z+27)^4\), a unit. The change from the original
+target to this model uses the square root of the unit
+\((z-5)(z+27)\). Thus the abelian fifth power is good on this
+chart and the deck involution acts on it over \(u\mapsto-u\).
+
+For the first trace the two markings \(s^2=z\) split on the strict
+henselization. Its homogeneous cubic parameters at the closed
+point are the reductions of \(-b\) and its conjugate, with
+\(b=(1+\sqrt{-11})/2\). The first matrix in the target-smoothness
+certificate of Proposition~\ref{prop:mixed-frame-content} has
+six maximal minors with gcd \(2^{413}3^{264}5\,11^6\). Thus its
+restriction-of-scalars rank at seven is 420, which gives
+surjectivity onto sextics on both geometric marking charts.
+The cubics are smooth and the relative Fano schemes are proper
+smooth surfaces over \(S_7\). Their based maps extend to the good
+target by the degree-one line-bundle argument of
+Proposition~\ref{prop:mixed-frame-content}. On every trait the
+specialized images are therefore contained in the images of
+these fixed closed surfaces.
+
+For the reciprocal trace, both marking charts have
+\(s_w^2=w\) with \(s_w\) reducing to a square root of five.
+Write \(\theta=6/(s_w-1)\) and let \(\theta_0\) be its value at
+\(w=5\). The equation \(\theta_0^2-3\theta_0-9=0\) is
+separable modulo seven. Both \(s_w\) and \(s_w-1\) are units, so
+\(d\theta/dw=-3/[s_w(s_w-1)^2]\) is a unit on each chart.
+With \(\epsilon=u\sqrt{\delta}\), the smoothing parameter is
+\(w-5=\epsilon^2\), and \(\theta-\theta_0\) is \(\epsilon^2\)
+times a unit. The reciprocal isomorphism has scale
+\(c=3u/z\). Consequently \(c/\epsilon=3/(z\sqrt{\delta})\)
+is a unit, and the normalized root model for the reciprocal
+trace maps isomorphically to the good target. In short
+coordinates, division by \(c^2,c^3\) on the original root
+model is division by the unit powers of \(c/\epsilon\) on
+the root model already normalized by \(\epsilon\).
+
+We check the chordal secant inputs of
+the \hyperref[par:chordal-eleven-order]{chordal proof at eleven} on these two charts.
+The binary quartic matrix of \path{verification/frames/secant.org}
+has an even block with minor \(2(\theta_0-6)/27\) after using
+the sum and difference of the outer columns. The remaining
+pivots are units times \(\theta_0-3\). Its catalectic scale
+is \(16(\theta_0-6)/27\). These are units at seven on both
+charts by the quadratic equation for \(\theta_0\).
+The normalized degree-twelve binary branch form has affine
+polynomial
+\[
+ G_{12}(p)=(3-2\theta_0)(p^{12}+1)-66(p^{10}+p^2)
+             +(66\theta_0-99)(p^8+p^4)+132p^6 .
+\]
+The branch equation is \(Y^2=G_{12}/1536\). The leading
+coefficient has norm \(-45\) and the Sylvester matrix of \(G_{12},G_{12}\prime\)
+has full rank 23 over the quadratic residue field on both charts. Thus the homogeneous branch divisor
+is reduced and the double cover is smooth in the closed fibre.
+For the normalized incidence equation, the coefficients of
+\(f/(w-5)\) in descending powers of the abscissa are
+\[
+ \frac{4-\theta_0}{288},\qquad
+ \frac{17}{288}-\frac{5\theta_0}{432},\qquad
+ \frac{5}{288}-\frac{\theta_0}{864},\qquad
+ \frac{\theta_0-4}{288}.
+\]
+Its discriminant \((34-7\theta_0)/1679616\) and its leading
+and constant coefficients are units at seven. The incidence
+coordinate scale \(144/(s_w-1)\) in the root edge map is also a
+unit. These branch and incidence formulas are recorded in
+\path{verification/frames/diagonal-arithmetic.org} and
+\path{verification/frames/limits.org}.
+
+Over each reciprocal chart choose two generic binary endpoints
+of the chordal quartic, with distinct conic projections and
+nonzero endpoint branch roots. The conic projection on the
+quartic uses \(U=\mathrm i(1-p^2)/(1+p^2)\), a separable map
+of degree two in the closed characteristic. The normalized
+incidence ordinate on the generic secant chart is its branch
+root times \(-4(\theta_0-3)/(9(1+p^2)^3)\).
+All the needed conic denominators and the binary determinant
+are units on the indicated generic open. In the four line
+equations of the chordal calculation, scale the two endpoint
+normal displacements by \(\epsilon\) and the two mixed
+displacements by \(\epsilon^2\). Division of all four equations
+by \(\epsilon^2\) takes place over \(S_7\) before taking a trait.
+The two branch roots and the unit catalectic coefficient make the
+divided Jacobian invertible. Hensel lifting over a completed
+trait, with extensions allowed, gives each generic central
+secant with its two chosen branch signs. No bound on the
+contact with \(\epsilon=0\) enters this argument.
+
+The chosen base line gives a rational point of the root elliptic
+fifth power over each marked chart. Each of its unbased
+coordinates extends over the regular local surface, by the
+degree-one extension argument used for the first trace.
+Hence subtraction of the base point induces a fixed
+translation on the closed fibre, independent of the trait.
+The lifted secants give the corresponding translated image of
+\(W_2(C)\) for the smooth genus-five branch curve \(C\).
+Before reciprocal transport the root star Gram matrix is
+\(2(I+J)\) as in the \hyperref[par:chordal-eleven-order]{chordal proof at eleven}.
+The central edge maps extend over the arithmetic chordal
+divisor using the smooth branch curve and good root model, so
+this matrix specializes unchanged. Its determinant \(192\)
+is prime to seven. The restriction to \(W_2(C)\) has generic
+degree one: a kernel translation preserving that surface would
+preserve its sum with itself, a translate of the principal
+theta divisor. The degree against the square of the product
+polarization is \(2\cdot10\cdot12=240\) for both the generic
+image cycle and the resulting central surface. By proper
+specialization and positivity the fixed central surface spends
+the full degree on every trait, with multiplicity one. Thus
+each reciprocal marking has a single fixed based surface
+support after transport, just as in the chordal calculation.
+
+Consider the generic point of the closed abelian fivefold
+over \((7,u)\). If a horizontal signed addition image met
+this point, a normalization trait as in
+Lemma~\ref{lem:diagonal-trait-support} would lift, after
+extension, to a pair from its generic marked surfaces.
+Properness puts the two specializations in the fixed lists of
+first and reciprocal surface supports just proved. The sum of
+any such pair, after signed permutations and any final
+inversion, has dimension at most four. Its support cannot
+contain the generic point of the fivefold. Therefore no
+horizontal prime of the mixed frame passes through that
+point.
+
+The arithmetic fibre over seven is geometrically integral
+over the generic point of the parameter line in characteristic
+seven. Its vertical order is zero because the prime is
+deck-stable and \(\sigma F_0=F_0^{-1}\). The same argument applies
+to the characteristic-zero fibre at \(u=0\), which is
+geometrically integral in the good target. Every other
+rational-base divisor through the closed point comes from a
+smooth parameter of Proposition~\ref{prop:mixed-primitive-frame}
+and has order zero by its normalization. The other specified
+punctures do not meet \((7,u)\). The factorization criterion in
+the regular local ring at the generic point of the closed
+fivefold now makes \(F_0\) a unit there. Specialization at
+\(u=7\) has order zero in the good Gauss valuation. The prescribed
+\(f_{AB}\) in \eqref{eq:normalized-trace-function} also has
+order zero there. Thus \(F_0|_7=\lambda_0 f_{AB}\) gives
+\(v_7(\lambda_0)=0\).
+\end{proof}

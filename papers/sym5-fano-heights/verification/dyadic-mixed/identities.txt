@@ -1,0 +1,9 @@
+Tao: Gram 6I-J, Smith 1,6,6,6,6; conjugate F4 kernels each have 16 vectors
+Tao at 3: radical restriction factors through zeta-1
+Incident axis: complementary root-curve 3-line cubic irreducible at s=10 mod 37
+Torsion: 2-discriminant square on marking cover; simple cubic controls at 5,13
+Torsion: actual reciprocal 3-line and dyadic x-shift identities
+Dyadic model: formal 2-torsion cubic, pi^5 and pi^7 corrections, full-disc parameter
+Dyadic cover: h²−19 = Q⁴ mod 2; (h²−19)/(2Q) is nonintegral
+Shift h0+Q²: (h²−19−Q⁴)/(2Q) integral; corrected U_*(0)=−161/11
+Dyadic linear coefficient: C(16Q−11)+77 is divisible by 8Q

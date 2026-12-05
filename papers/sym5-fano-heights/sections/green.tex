@@ -11,53 +11,20 @@ their geometric derivations are also collected by topic in
 outputs as initial data and normalizations.
 
 \subsection*{Geometric hypotheses for the absolute heights}
-The following conditions on the named marked families enter
+The following comparisons on the named marked families enter
 Proposition~\ref{prop:green-heights}. Use the branch
 \(u\equiv7\pmod{11}\), the proper pushforward of each marked surface,
 and the normalizations of \eqref{eq:matrix}. The residue calculation,
 interval continuation and determinant division use the same conditions.
 
 \begin{enumerate}
-\item[\textbf{G2.}] Use the positive exceptional line \(E_+\) in the
-blowup of \((11,u^2-5)\), and let \(U\) be its complement of
-\(z=0,5,-27,\infty\). The mixed comparison has three inputs.
-\begin{enumerate}
-\item[\textbf{G2.1}] There is a common finite splitting cover
-\(C'\to E_+\) for the marked sources and the point probes, allowing
-ramification. The elliptic fifth power over the inverse image of \(U\)
-has a compactification with smooth proper total space and a proper map
-to \(C'\). At every point over \(5,-27\) use the smooth abelian model.
-At every point over \(0,\infty\) use a split projective regular
-Mumford model adapted to all the effective summands, with embedded
-vertex stars and reduced simple normal-crossings fibre. Take horizontal
-closures with the proper pushforward multiplicities.
-Lemma~\ref{lem:exceptional-tate-fan} constructs the required
-projective models over the completed Tate traits. The global
-hypothesis asks for a single compactification realizing the local
-models on a common curve.
-\item[\textbf{G2.2}] On the common model of G2.1, split the point
-sheets of the independent probe of Comparison~2. Use the actual
-proper pushforwards. At each Tate fibre suppose the point translation
-and inversion extend to the model and act on its toric strata.
-For every effective marked summand the intersection of its closure
-with the orbit of a \(k\)-cell has dimension at most \(2-k\).
-Use strata and unshifted supports defined before choosing the
-independent residual translation, so its image on each orbit is
-generic. Proposition~\ref{prop:exceptional-tate-closures} proves these
-assertions over both completed Tate traits for the constructed
-models. Normalize traces on refinements by degree. These conditions
-compare the intersection of translated closures with the arithmetic
-horizontal degree of Proposition~\ref{prop:exceptional-horizontal-intersection}.
-\item[\textbf{G2.3}] Let \(F\) be the rational deck norm-one family
-frame of the continued mixed potential, \(a\) the five-abscissa map,
-and \(G\) the primitive horizontal abscissa quotient in the short
-coordinates of Comparison~2. Assume that
-\(h_{\rm base}=\operatorname{Nm}_a(F)/G^2\) has zero order at every
-smooth parameter outside the specified punctures. For
-\(F|_7=\lambda_{AB} f_{AB}\) in the normalization of
-\eqref{eq:normalized-trace-function}, assume
-\(v_p(\lambda_{AB})=0\) for every rational prime \(p\ne11\).
-\end{enumerate}
+\item[\textbf{G2 (proved).}] On the positive exceptional line the common
+compactification, boundary intersections and degree-normalized compact
+cup are given by Propositions~\ref{prop:exceptional-global-model}
+and~\ref{prop:exceptional-cup-degree} (G2.1--2). The primitive
+family section of the continued potential has target scalar supported
+at 11, of order \(1\,105\,920\). Proposition~\ref{prop:mixed-correction}
+gives its complete arithmetic-frame correction (G2.3).
 \item[\textbf{G3.}] Use the based diagonal pushforwards before the
 final elliptic transport. Assume their weighted inertia specializations
 and their extensions to the good target charts of Comparison~3.
@@ -76,10 +43,9 @@ Proposition~\ref{prop:exceptional-open-lengths} treats the arithmetic
 specialization of each effective incidence over the smooth open.
 Proposition~\ref{prop:exceptional-horizontal-intersection} identifies
 the full arithmetic horizontal degree on the sixth-root cover.
-On G2.1, Proposition~\ref{prop:exceptional-marked-boundary} and
-Lemma~\ref{lem:exceptional-boundary-comparison} identify the closure
-pairing with their compact cup. G2.2 compares this pairing, with
-the projector and sheet factors, to an arithmetic intersection.
+On the global model, Proposition~\ref{prop:exceptional-cup-degree}
+identifies the compact cup with the arithmetic intersection including
+the projector and the 32 abscissa sheets.
 The diagonal
 chordal order at eleven, identity-vertex avoidance, and comparison of
 the signed Tate walls at eleven are also proved below. Section~3
@@ -89,14 +55,13 @@ does not enter the transport.
 The source fit encloses the solution of the monodromy system. Existence
 comes from the geometric Betti class; the integral denominator and
 the two branch values isolate its polynomial. The Laurent recurrence
-verifies a cup residue modulo \(11^{90}\). Its conversion to a degree
-uses the arithmetic incidence comparison in G2.
-Lemma~\ref{lem:mixed-horizontal-degree} bounds the order of the
-primitive horizontal quotient independently of this comparison. Writing
-\(m=\operatorname{ord}_{E_+}G\), Lemma~\ref{lem:mixed-target-order}
-gives \(32v_{11}(\lambda_{AB})=2m+v_{11}(h_{\rm base}(7))\).
-G2.3 fixes the base factor and the support needed to convert this
-local valuation to the real correction.
+verifies a cup residue modulo \(11^{90}\). The compact intersection and independent horizontal degree bound
+then give \(m=17\,694\,720\) and \(c_+=144\).
+Propositions~\ref{prop:mixed-primitive-frame}
+and~\ref{prop:mixed-primitive-potential} identify the rational
+frame of the continued mixed height. Its abscissa norm is \(G^2\);
+the good target models at 2, 3 and 7 give the three content
+equalities in Proposition~\ref{prop:mixed-frame-content}.
 For the diagonal cusp constant, the incidence bounds in Comparison~3
 give \(D_{\rm inc}\le2^{153}\) and \(|v_p(c)|<2^{184}\).
 The integer lattice check excludes every nonzero exponent difference
@@ -136,12 +101,10 @@ Entry & Geometric input & Integrality or support input & Numerical operation \\
 neutral component at the Tate fibre. &
 Descent gives integer fibre orders; the target comparison is a unit at
 every prime. & Add zero to the individual height.\\
-\(AB\) & G2: the cup computes the signed degree with its sheet and projector factors; the
-identity-vertex offset is zero. &
-The scalar is supported at 11; the degree is integral and bounded, with
-\(m=16v_{11}(\lambda_{AB})\). &
-Isolate \(m\) from the residue modulo \(11^{90}\);
-add \(144\log 11\).\\
+\(AB\) & The compact cup gives the signed degree; the primitive frame
+has zero identity-vertex offset. &
+The order at 11 is \(m/16\); all other orders vanish. &
+The contribution from 11 is \(+144\log 11\).\\
 \(BB\) & G3: degree-243 reciprocal norm, cusp specialization
 and common nodal profile. &
 The rational cusp constant has support in \(\{2,3,5\}\) and bounded
@@ -155,21 +118,25 @@ Isolate the cusp exponent by lattice exclusion; add
 \input{sections/green-continuation}
 
 \begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
-\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,prop:exceptional-marked-classes,prop:exceptional-open-lengths,prop:exceptional-horizontal-intersection,prop:exceptional-marked-boundary,lem:mixed-horizontal-degree,lem:mixed-target-order,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,lem:diagonal-product-support,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
-Assume the mixed boundary and diagonal frame hypotheses
-G2 and G3 of Table~\ref{tab:height-status}. Then for the
-two named cycles the following midpoints enclose the Haar means \(r_{ij}\), the archimedean
-contributions \(a_{ij}\), and the entries of the full height matrix
-\(H\), each with absolute error less than \(10^{-12}\):
+\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,prop:exceptional-marked-classes,prop:exceptional-open-lengths,prop:exceptional-cup-degree,prop:mixed-correction,prop:exceptional-marked-boundary,lem:mixed-horizontal-degree,lem:mixed-target-order,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,lem:diagonal-product-support,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
+For the full mixed traces, the three quantities
+\(r_{AB},a_{AB},H_{AB}=H_{BA}\) have respective midpoints
+\[
+    7370966.1674734081128,\qquad
+    -959.7612197231000,\qquad -959.7612197231000,
+\]
+each with absolute error below \(10^{-12}\).
+
+Assume now the diagonal frame hypothesis G3 of Table~\ref{tab:height-status}.
+The two diagonal rows have the same absolute error bound:
 \[
 \begin{array}{c|r|r|r}
 ij&r_{ij}&a_{ij}&H_{ij}\\\hline
 AA&888392763.2511346261208&-115676.1410483248211&-115676.1410483248211\\
-AB&7370966.1674734081128&-959.7612197231000&-959.7612197231000\\
 BB&8790372.3177684874134&-1144.5797288761051&-1118.1495943137053
 \end{array}
 \]
-The off-diagonal entries coincide. The absolute determinant lies in the ball
+The absolute determinant lies in the ball
 \[
  128422088.586074980635318793783315941915482021260578917411262
  \ \pm\ 3.89\cdot10^{-52}.

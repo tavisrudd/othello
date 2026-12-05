@@ -74,7 +74,7 @@ c_+=\sum_x\operatorname{Res}_x Q(F_{A,x},\alpha_B),
 \qquad \nabla F_{A,x}=\alpha_A.
 ```
 
-**Proved on the model of G2.1.** The [component tests](toric-orthogonality.org)
+**Proved on the common compactification.** The [component tests](toric-orthogonality.org)
 identify the compact cup with the horizontal closure pairing. Negation
 on relative degree five and moving the second base one-form past the
 first relative five-form give two minus signs. The abscissa cover has
@@ -86,17 +86,9 @@ deck cancellation of the rational chart factors give total horizontal
 degree $`6m`$ on the root cover. The [open certificates](../exceptional-open/README.md)
 check the cubic pencil and the four-coordinate degrees.
 
-**Conditional on G2.1 and G2.2.** Comparing this degree to the
-intersection of the translated closures on the compact model gives $`m=32\cdot3840\,c_+`$. The recurrence checks
-$`c_+\equiv144\pmod{11^{90}}`$. With the proven horizontal degree
-bound this isolates $`m=17\,694\,720`$.
+**Proved for the compact cup.** Gluing the polarized completed models gives a smooth proper total space. Specializing the independent translations to a finite-field point on the constant-length open compares the translated closures with the generic arithmetic degree. The identity $`m=32\cdot3840\,c_+`$, modular recurrence and horizontal degree bound give $`m=17\,694\,720`$ and $`c_+=144`$.
 
-**Proved for the primitive quotient.** The [identity-vertex argument](eleven-toroidal.org)
-gives zero offset for that quotient. For the normalized mixed family
-section the exact formula is
-$`32v_{11}(\lambda_{AB})=2m+v_{11}(h_{\rm base}(7))`$.
-Condition G2.3 fixes the norm base factor and the support of the scalar.
-Under G2.1–G2.3 the mixed correction is $`+144\log 11`$.
+**Proved for the primitive frame.** Its abscissa norm is exactly the square of the primitive horizontal quotient. The [identity-vertex argument](eleven-toroidal.org) gives zero target offset, so the order of its target scalar at eleven is $`1\,105\,920`$. The Haar potential is identified by curvature, boundary growth and the CM value. The [good-prime argument](target-content.org) bounds the scalar support by $`\{2,3,7,11\}`$. The transformed ternary cubics, the reciprocal chordal specialization at seven and the two strict dyadic discs give zero at the three remaining primes. The resulting correction is $`+144\log 11`$. [Ternary smoothness](../ternary-mixed/README.md) · [Seven-adic branch check](seven-secant.txt) · [Dyadic kernels and full-disc equations](../dyadic-mixed/README.md)
 The [exceptional-line comparison](eleven-integral-comparison.org) gives
 the arithmetic model and cover conventions.
 
