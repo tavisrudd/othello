@@ -150,6 +150,10 @@ any decision waiting on Tavis.
   imported source for bad factors. Queued behind C1339.
 - 2026-12-05: worker `codex-2` is tmux window `othello:7` (pane %234),
   on C1320 ten-slot association.
+- 2026-12-05: launch or resume Codex panes only with Tavis's bash alias
+  `cx` (`choom -n 1000 -- codex --yolo`), e.g. `cx resume <session-id>`;
+  plain `codex` stops on approval prompts. To restart a pane: `/quit`,
+  read the printed session id, then `cx resume <id>`.
 - 2026-12-05 (standing, all workers): use sol or terra
   sub-agents wherever work can be delegated; put this in every
   assignment. Cold reads stay on fresh gpt-6-astra. Never delegate math
