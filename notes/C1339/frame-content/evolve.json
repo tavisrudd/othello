@@ -1,0 +1,103 @@
+{
+  "holdout_perfect": 1,
+  "holdout_positives": 6,
+  "holdout_rows": 9,
+  "inputs": {
+    "rank-holdout.jsonl": {
+      "bytes": 589,
+      "sha256": "f16a057ac0a5b00e42af18450884cde57df51311a1a58fff77b668e62495bff6"
+    },
+    "rank-train.jsonl": {
+      "bytes": 961,
+      "sha256": "2f34d4809114a0a8a9e8b0a70a7ba4868140de6a0feabbc17cdbc61ac7888854"
+    }
+  },
+  "proposed_plan": {
+    "name": "generic-sparse-exception-dnf",
+    "output": "predicate",
+    "program": [
+      {
+        "name": "prime",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 2
+      },
+      {
+        "op": "eq"
+      },
+      {
+        "op": "not"
+      },
+      {
+        "name": "prime",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 3
+      },
+      {
+        "op": "eq"
+      },
+      {
+        "op": "not"
+      },
+      {
+        "op": "and"
+      },
+      {
+        "name": "prime",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 7
+      },
+      {
+        "op": "eq"
+      },
+      {
+        "name": "reciprocal_marking",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 1
+      },
+      {
+        "op": "eq"
+      },
+      {
+        "op": "and"
+      },
+      {
+        "op": "not"
+      },
+      {
+        "op": "and"
+      },
+      {
+        "name": "prime",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 11
+      },
+      {
+        "op": "eq"
+      },
+      {
+        "op": "not"
+      },
+      {
+        "op": "and"
+      }
+    ],
+    "role": "diagnostic",
+    "schema": "ergodis-attack-plan-v0"
+  },
+  "training_rows": 17
+}
