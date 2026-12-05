@@ -68,7 +68,7 @@
     "commands": [
       "uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py"
     ],
-    "replay_scope": "Regenerates the continuation and computes the determinant assuming the three geometric comparisons and exact monodromy compatibility for the named heights. Residual checks test consistency. The original bounded test uses an imported derivative interval. The separate analytic bundle supplies the sharper enclosure."
+    "replay_scope": "Regenerates the continuation and computes the determinant assuming the marked branch, mixed boundary and diagonal frame comparisons for the named heights. Residual checks test consistency. The original bounded test uses an imported derivative interval. The separate analytic bundle supplies the sharper enclosure."
   },
   "frames": {
     "role": "Reviewed geometric comparison arguments and their exact arithmetic inputs",

@@ -1,0 +1,3 @@
+period transport steps: 33
+period transport steps: 25
+degree-three pushforward on elliptic evaluations: [[0, -1], [3, -3]]

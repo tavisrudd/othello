@@ -31,26 +31,44 @@ On the resulting finite group the pairing is perfect and skew-symmetric.
 Since \(\ell\) is odd, it is alternating and the order is a square.
 Consequently \(v_\ell(s/I^2)=v_\ell(s)-2v_\ell(I)\) is even under the
 finiteness hypotheses of Proposition~\ref{prop:leading-term-criterion}.
-At \(2,5\) the monomial lattice and its Tate dual differ; the search
-imposes no parity restriction at those primes.
+The two exceptional primes require a separate argument about the search.
 
- The list admits
-every dyadic exponent and makes no assertion that a given fraction
-arises from actual local groups or a global cycle index. Deduplication
-in \([1,2)\) gives the following exact counts:
+\paragraph{Removing the need for parity at two and five.}
+Fix a height cutoff \(H_0\) on the reduced fraction \(x=s/I^2\), before
+multiplication by the local factors. By unique factorization its orbit
+modulo integral powers of two has the unique representative
+\(5^b(u/v)^2\), where \(u,v>0\) are relatively prime to each other
+and to \(70\), and \(b\in\mathbf Z\). Indeed, strip all factors of two
+and five from numerator and denominator. Every remaining exponent is
+even by the odd-prime argument above, and the seven-part is a unit.
+Removing the dyadic part of a reduced fraction only decreases its
+numerator or denominator. Conversely the representative with no factor
+of two realizes the least possible height in that orbit. Thus the orbit
+occurs at the cutoff exactly when
+\[
+ u^2,v^2\le H_0,\qquad
+ -\lfloor\log_5(H_0/v^2)\rfloor\le b\le
+  \lfloor\log_5(H_0/u^2)\rfloor .
+\]
+Multiplication by the three allowed factors \(5^j\), \(0\le j\le2\),
+extends this integer interval by two at the upper end. Distinct
+\((u,v,b+j)\) give distinct dyadic orbits by their odd-prime valuations.
+The independent dyadic factor in the local criterion ranges over all
+powers of two in the search. Consequently neither an odd value of
+\(v_2(s)\) nor an odd value of \(v_5(s)\) can discard a candidate within
+the chosen height bound. This proves coverage without a square-order
+theorem for either exceptional primary group.
+
+Summing the lengths of these intervals gives the last row below,
+also obtained by enumerating reduced fractions and deduplicating
+the centers in \([1,2)\):
 \[
 \begin{array}{c|rrr}
  H_0&10&100&1000\\\hline
  \text{reduced fractions}&29&147&1591\\
- \text{distinct centers per octave}&13&29&491
+ \text{distinct centers per octave}&13&29&491 .
 \end{array}
 \]
-Enumerating coprime numerator/denominator pairs gives one check. For
-another, remove powers of 2 and express each center before multiplication
-by \(810/1331\) as \(5^t(u/v)^2\) with \(u,v\) coprime to each other
-and to 70. Each such pair with \(u^2,v^2\le H_0\) gives
-\(3+\lfloor\log_5(H_0/u^2)\rfloor+\lfloor\log_5(H_0/v^2)\rfloor\)
-centers. Summing gives the same three counts.
 
 Take the 29 centers through height 100 first, with relative target
 radius \(\epsilon=10^{-6}\). A second look adds the 462 remaining
@@ -105,7 +123,7 @@ The persistent record is
 \href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
 For this draft, match the SHA-256 of \path{verification/SHA256SUMS}:
 \begin{verbatim}
-02eb4ff283312307de5068c5e2d1441cbd93f33860c7360926cfb6b63d671e82
+98be256de869579cb7f5a70988c5e9af527e5e9b0c47e40566481c92f923ea90
 \end{verbatim}
 It identifies the exact evidence independently of the version shown on the
 repository landing page.
@@ -135,7 +153,7 @@ The geometric section and integral lift.\\
 Height transport & Use stored complex balls; check finite recurrences,
 frame arithmetic and determinant. &
 Repeat period and Green continuation on the chosen paths. &
-Source and frame identifications G1--G3; exact compatibility M.\\
+Marked source and special-fibre comparisons G1--G3.\\
 Analytic coefficient & Recompute the period and divide the retained
 derivative enclosures by it. &
 Generate the Dirichlet coefficients and repeat the quadratures with

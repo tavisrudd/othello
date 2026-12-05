@@ -1,0 +1,168 @@
+\paragraph{Comparison 2: the mixed frame at eleven.}\label{par:mixed-comparison}
+Let \(G=P(u,Z)/P(-u,Z)\) be the primitive signed abscissa
+quotient, \(N=2^5 5!=3840\), and let \(E_+\) be the exceptional
+parameter line over \(11\) on the branch \(u\equiv7\pmod {11}\).
+Write \(m=\operatorname{ord}_{E_+}G\) and
+\(U=E_+\setminus\{0,5,-27,\infty\}\), with coordinate \(z\).
+We spell out the geometric inputs used in the following calculation;
+they are hypotheses of this comparison, in addition to the source
+identification in Comparison~1.
+
+\begin{enumerate}
+\item[(i)] The specialization of the actual marked pair cycles to
+\(U\) has the multiplicities of the two first Leray forms
+\(\alpha_A,\alpha_B\) used below. At the chordal and type-II
+punctures their limiting supports on a common tame good-reduction
+cover are finite unions of surfaces, including all traits of the
+arithmetic family. At the two Tate punctures the corresponding
+logarithmic node charts and an adapted regular projective Mumford
+model control all such traits. In particular, the identity-vertex
+probe has zero local target-section contribution.
+\item[(ii)] On that compactification, the signed projected closure of
+at least one source restricts to zero in degree six on each removed
+fibre. Its compactly supported parabolic lift extends by zero, and
+its difference from the ordinary closure class is supported on those
+fibres. This is a boundary-restriction assertion, not a consequence
+of avoidance of the boundary by a generic incidence probe.
+\item[(iii)] The primitive quotient and the target frame have no
+additional vertical or chart contributions in the comparison below;
+the target scalar \(\lambda_{AB}\) is a unit at every prime other
+than \(11\). In particular this includes the dyadic comparison. The
+incidence graph used in the degree bound below covers every horizontal
+component with its multiplicity.
+\end{enumerate}
+These hypotheses make the conclusions below conditional. The local
+chart calculations and the proposed boundary and arithmetic arguments
+are described in \path{verification/frames/}; the residue and degree
+calculations are exact arithmetic in \path{verification/green/}.
+
+\smallskip\noindent\emph{Ordinary incidence and the parabolic cup.}
+The adapted probe on the sixth-root cover \(r^6=z+27\) is
+\[
+ Z_j=(z-5)r^2(a_jr^4+b_j),\qquad 1\leq j\leq5,
+\]
+with independent parameters. Its residual abscissae are generic in
+the good charts at \(z=5,-27\), and in the identity tori at zero
+and infinity. At a \(k\)-cell of an adapted Tate subdivision the
+ambient orbit has dimension \(5-k\), while each effective surface
+closure meets it in dimension at most \(2-k\). Thus the bad residual
+translations have dimension at most \(4-2k<5-k\). A single generic
+choice avoids the finitely many bad loci for all signed summands and
+all punctures. This proves avoidance for effective closures, before
+forming their signed difference. Proper pushforward and refined
+specialization then identify the open intersection with the signed
+incidence count, including multiplicities. On the root cover the
+exceptional self-intersection is \(-6\); deck symmetry gives zero
+order on the strict transform, so the horizontal incidence has degree
+\(6m\), and division by the cover degree returns \(m\).
+
+The second boundary statement is separate. For orientation, at a Tate
+fibre the six-node source has fifteen based tropical squares, each
+covering a subtorus with weight \(36\) at zero and \(4\) at infinity.
+Their weighted cycle is invariant under inversion, so its signed
+projection has zero weighted tropicalization. On a regular split Mumford
+model the components are smooth projective toric varieties; products
+of two invariant divisor classes span their fourth cohomology. The
+model-intersection formula pairs a component restriction with such a
+product by integrating the corresponding piecewise-linear model
+functions against the \emph{weighted} tropical cycle. Thus zero
+weighted cycle gives zero component restrictions. Passing from components
+to the full normal-crossing fibre also requires the weight argument:
+over a finite residue field, positive \v Cech degree in total degree
+six has weights below six, while the restriction of a codimension-three
+class has weight six. At the potentially good punctures, five odd
+elliptic factors require relative degree five, so the projected
+relative degree-six class vanishes. Hypothesis (ii) records the
+application of these arguments to the actual closures and charts.
+
+Let \(a,b\) be the projected ordinary closure classes and \(a_c,b_c\)
+the zero extensions of compactly supported parabolic lifts. Their
+differences are supported on the boundary. On each fibre at least one
+of \(a,b\) restricts to zero, and \(a_c,b_c\) restrict to zero there.
+The support projection formula therefore kills every cross term and
+gives \(\int a\smile b=\int a_c\smile b_c\). This is the step that
+identifies the ordinary incidence with the parabolic pairing.
+
+Choose local primitives \(\nabla F_{A,x}=\alpha_A\) on the puncture
+annuli and put
+\[
+ c_+=\sum_x\operatorname{Res}_x Q(F_{A,x},\alpha_B),\qquad
+ Q(e,f)=1,\quad e=dX/(2Y),\quad f=Xe.
+\]
+The compact-support \v Cech formula gives this ordered trace with the
+indicated residue sign. A single abscissa has two point sheets, giving
+\(2^5=32\) sheets. Self-adjointness and idempotence of the signed
+projector contribute \(N\) once. Incidence uses the translate by the
+negative of the second surface; inversion acts by \(-1\) on five odd
+elliptic factors. In the sixfold cup, moving the second base one-form
+past relative degree five gives another minus sign. Hence
+\begin{equation}\label{eq:mixed-degree-cup}
+ m=32N c_+.
+\end{equation}
+The trace and residues are divided by the degree of every splitting
+cover, including ramification in local residue coordinates.
+
+\smallskip\noindent\emph{Exact residue and independent degree bound.}
+The following finite calculation specifies the residue independently of
+the desired degree. Put \(x=y^2\), \(z=(5+27x)/(1-x)\),
+\(C(z)=\sum_{i=0}^5 C_i z^i\) as in Comparison~1, and
+\[
+\begin{gathered}
+ D=\frac{64}{(1-x)^2},\quad
+ a=-\frac D{12}\left(\frac3z-\frac4{z+27}\right),\quad
+ b=-\frac Dz,\quad c=-\frac{z+243}{144(z+27)}b,\\
+ S_A=-\frac{24\cdot64}{32^7}C(z)(1-x)^5,\quad
+ S_B=-\frac{24\cdot64}{32^7 3^7}
+       \left(\sum_{i=0}^5 C_i729^i z^{5-i}\right)(1-x)^5.
+\end{gathered}
+\]
+For \(0\le i\le5\) define \(F_{i,m}=0\) for negative indices and
+recursively, for \(m\ge0\),
+\[
+ (2m-5)F_{i,m}=[x^m](\delta_{i0}S_A)
+ -\sum_{\ell=0}^{m-1}\bigl((5-2i)a_{m-1-\ell}F_{i,\ell}
+ +(6-i)b_{m-1-\ell}F_{i-1,\ell}
+ +(i+1)c_{m-1-\ell}F_{i+1,\ell}\bigr),
+\]
+where terms with subscripts outside \(0,\ldots,5\) are omitted.
+Set \(F_5(x)=\sum_m F_{5,m}x^m\). With the square roots reducing
+to \(7\) modulo \(11\), the chordal and type-II residues are
+respectively
+\[
+ -\frac{1}{2\sqrt5^{\,7}}\sum_{j\ge0}
+ \binom{-7/2}{j}\left(-\frac{22}{5}\right)^j
+ [x^{j+5}]\bigl(F_5S_B(1-x)^j\bigr),
+ \qquad -\frac{4860}{\sqrt{27}}.
+\]
+Exact rational arithmetic gives their sum congruent to \(144\) modulo
+\(11^{90}\). Indeed the \(j\)-th summand has valuation at least
+\(j-v_{11}((2j+5)!)\ge(8j-5)/10\), so 114 terms suffice. As an
+independent normalization check within the recurrence, replacing
+\(S_B\) by \(S_A\) gives \(-[x^5](F_5S_A)/2=67500\). The opposite
+sheet changes the mixed residue's sign.
+
+The \emph{total-degree B\'ezout bound} is independent of this residue.
+In the dense incidence graph the cleared cubic equations have degree
+at most four, there are nine such constraints, and rational degree
+propagation through all edge, base-point and addition cases bounds each
+of the five abscissa equations by \(165787\). Counting both markings,
+all signed permutations and all sheets gives
+\[
+ |m|\le B:=4\cdot2(32\cdot120)^2\cdot32\cdot4^9\cdot165787^5
+ =123935208059881234676869421978048318668800.
+\]
+This uses hypothesis (iii) to pass from the graph to the primitive
+degree; it is not a bound on the valuation of arbitrary coefficients.
+By \eqref{eq:mixed-degree-cup},
+\(m\equiv32N\cdot144\pmod{11^{90}}\), and
+\(2(B+32N\cdot144)<11^{90}\). Therefore
+\(m=17\,694\,720\).
+
+Finally, the abscissa norm multiplies a good-fibre valuation by \(32\),
+whereas the inversion norm of the primitive function is \(\pm G^2\).
+With the zero target-section offset in (i), this gives
+\(16v_{11}(\lambda_{AB})=m\), hence
+\(v_{11}(\lambda_{AB})=1\,105\,920\). By (iii) there are no other
+prime contributions, and the scale in \eqref{eq:matrix} is
+\(2N=7680\). The mixed archimedean frame correction is consequently
+\(+v_{11}(\lambda_{AB})\log 11/(2N)=+144\log 11\).

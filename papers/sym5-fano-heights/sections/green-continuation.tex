@@ -70,17 +70,13 @@ For the stipulated source the real parts of the six loop integrals
 give the right-hand side for the real initial primitive. The matrix
 stacks the three \(\Sym^5\) monodromies minus the identity, with the
 transpose convention of \texttt{system} in \path{verification/green/periods.py}.
-An interval solve of the normal equations proves that this matrix has
-rank six and encloses its least-squares solution. The replay bounds all
-rows of the rectangular residual, but a small residual does not prove
-that it vanishes exactly. Condition M in Table~\ref{tab:height-status}
-is the separate assertion that the named source admits a real initial
-primitive satisfying all three stacked monodromy equations exactly.
-Under M the enclosed solution is that primitive, uniquely: no real
-homogeneous vector survives the three constraints. The initial imaginary
-part is set to zero before restoring the factor \((2\pi i)^{-3}\);
-other choices differ by a real flat vector after the Tate twist. The filtered source and branch values are the geometric input G1;
-G2 and G3 govern the mixed and diagonal frame comparisons, respectively. The primitive is transported in the upper
+An interval solve bounds the least-squares solution of the fixed-source
+system and checks its rectangular residual. We give the independent
+existence argument before using the solution as initial data.
+
+\input{sections/monodromy-proof}
+
+The primitive is transported in the upper
 half-plane via \(12i\) to \(X=49\) and \(X=729/49\), the latter using the
 reciprocal isogeny on the two periods and its fifth tensor with the
 \(3^{-5}\) trace factor. The exact transport matrix is in

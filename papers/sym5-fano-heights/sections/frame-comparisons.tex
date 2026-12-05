@@ -9,10 +9,12 @@ outputs are in \path{verification/green/README.md}.
 
 \paragraph{Comparison 1: the projected source.}\label{par:source-comparison}
 Put \(X=u^2\), \(z=(5X-729)/(X-5)\), and let \(Y_s+Y_{-s}\) be the
-proper pushforward of the two marked surfaces. The filtered-class comparison uses the full first Leray representative;
-the branch computation uses multiplicity one on the specialized components.
-Their derivations are given in the filtered-cycle and branch records cited below.
-Then the forcing polynomial in the full-trace normal-function equation is
+proper pushforward of the two marked surfaces. For the final identification assume the following marked
+specializations: on the chordal double cover the limiting image is
+the reduced hyperelliptic Abel surface with the marked secant map;
+on the sixfold cover of the five-cusp fibre the limiting marked Abel
+map has the indicated rank-two joining components. We specify their
+multiplicities and contractions below. Then the forcing polynomial in the full-trace normal-function equation is
 \[
 \begin{aligned} P_*(X)&=11664(X-5)^5 C\!\left(\frac{5X-729}{X-5}\right),
  \\ C(z)&=z^5+287z^4+13810z^3+278550z^2+1792125z+1366875.\end{aligned}
@@ -21,20 +23,48 @@ Here the first Leray class, its infinitesimal invariant, and a lift of the
 normal function have different roles. The filtered comparison of
 \cite[Corollary 1 and \S\S2.1--2.5]{Saito} maps the first class to the full
 invariant. A lift is determined only modulo a flat section; the forcing term
-is unchanged by that addition. The integral period basis and branch and reality conditions specify the
-lift used in the subsequent transport, subject to the exact compatibility
-condition M in Table~\ref{tab:height-status}.
+is unchanged by that addition. The coefficient isolation below uses the Betti class of the geometric
+source before the coefficients are known. The exact implication for the
+initial primitive is proved in Section~\ref{sec:green-continuation}.
 
 To see the denominator, let \(\Pi\) be the normalized odd and symmetric
 projector. In relative degree five inversion acts by \(-1\), hence
 \(\frac12\Pi(1-[-1]_*)(Y_s+Y_{-s})=\Pi(Y_s+Y_{-s})\). Thus the half trace
 does not discard either marking. For each prime \(p\), take \(R=\mathbf Z[t]_{(p)}\) and the closure of
 the full two-marking cycle in the good fifth power over \(R\). Its
-third Chern class lies in \(\mathbb H^6(\Omega^{\geq 3}_{/\mathbf Z})\)
-and is twice its filtered cycle class in characteristic zero. The integral
-signed sum is \(N\Pi\); its relative degree-six class vanishes. The
-filtered edge class therefore lies in \(F^2H^5_{\rm dR}\,dt\), modulo
-\(\nabla F^3H^5_{\rm dR}\). The integral multidegree-\((1,1,1,1,1)\)
+structure sheaf has a finite locally free resolution since the ambient
+is regular and projective over the discrete valuation ring. Its
+third Chern class lies integrally in
+\(\mathbb H^6(\Omega^{\geq3}_{/\mathbf Z})\): on a flag bundle use
+\(d\log\) for the line classes, then the projective bundle formula.
+The filtered formula follows on graded forms from the projective-space
+calculation (the powers of the hyperplane class give a basis), and
+then on the finite filtration. In characteristic zero this class is
+twice the filtered cycle class. Indeed, on a smooth projective
+compactification take the closure of the same cycle. The leading
+codimension-three term of Riemann--Roch gives
+\(\operatorname{ch}_3=c_3/2=[Z]\), and Hodge degeneration injects
+truncated into ordinary de Rham cohomology there. Restriction gives
+the filtered equality on the smooth open.
+
+Apply the integral signed sum \(N\Pi\). A surviving elliptic factor
+must have degree one, so the relative degree-six class vanishes over the
+fraction field. It vanishes over \(R\) as well: relative Hodge groups
+are free by elliptic Künneth, and the differentials of their spectral
+sequence vanish after inverting \(p\), hence successively over \(R\).
+The truncation injects on the surviving graded terms by the same
+argument. The base has differential module \(R\,dt\), giving
+\[
+ 0\to dt\wedge\Omega^{\ge2}_{/R}[-1]\to
+ \Omega^{\ge3}_{/\mathbf Z}\to\Omega^{\ge3}_{/R}\to0 .
+\]
+Here the left term denotes the relative forms shifted by one and
+tensored with \(R\,dt\). Exactness in hypercohomology lifts the class
+to \(F^2H^5_{\rm dR}\,dt\), unique modulo \(\nabla F^3\).
+The first, filtered version of \cite[Corollary 1]{Saito} applies with
+cycle codimension three, higher Chow degree zero and Leray index one;
+its index-zero component is zero. The comparison with the bounding-chain
+derivative uses this full filtered lift. The integral multidegree-\((1,1,1,1,1)\)
 Künneth component followed by the tensor-to-symmetric quotient gives the
 ordinary monomial lattice in \(\operatorname{Sym}^5 H^1_{\rm dR}(E/R)\),
 without another projector denominator. The signed permutation sum contributes
@@ -45,25 +75,107 @@ without another projector denominator. The signed permutation sum contributes
 \]
 the discriminant \(z^3/(z+27)^4\) is a unit at every Gauss prime.
 The invariant differential \(\omega_g=dx/(2y+x+r)\) and
-\(\eta_g=x\omega_g\) form an integral basis, and the Higgs coefficient
-for \(d/dt\) is the unit \(-z^{-1}dz/dt\). In the symmetric fifth,
-the filtered representative has components \(W_0,\ldots,W_3\). Removing
-\(W_3,W_2,W_1\) successively by connection coboundaries divides by
-\(3b,4b,5b\), where \(b\) is that unit. Consequently the common
-coefficient denominator divides
-\(2\cdot3840\cdot120\cdot60=55\,296\,000\); the factor \(120\) is
-retained as slack. This is an integral lift of the filtered derivative, not a global
-Abel--Jacobi primitive; the latter retains a flat-origin ambiguity. See
-\path{verification/frames/filtered-cycle.org} and
-\path{verification/frames/denominator.org} for the lift and frame change.
+\(\eta_g=x\omega_g\) form an integral basis: in the parameter \(-x/y=q\) the only pole of
+\(x\omega_g\) is \(q^{-2}dq\), removed by the integral primitive
+\(-q^{-1}\) whose residue pairing with \(\omega_g\) is a unit.
+Write \(T=X-5, L_0=5X-729, M_0=L_0+27T\) and \(h=t-64/t\).
+The change of frames
+\[
+ \omega_X=\omega_g/(3hT),\qquad
+ \eta_X=12hT(\eta_g+\omega_g/12)
+\]
+takes the Higgs coefficient \(1/(36TL_0M_0)\) in \(X\) to
+\(b=-(dz/dt)/z\) in \(t\). This is a Gauss unit even at 2 and 3.
+In the monomials \(W_i=\omega_g^{5-i}\eta_g^i\) the allowed gauge
+is \(F^3=\langle W_0,W_1,W_2\rangle\).
+Eliminating \(W_3,W_2,W_1\) in that order divides by \(3b,4b,5b\);
+\(d/dt\) preserves every \(p^j R\). The same triangular equations give
+uniqueness. If \(P=T^5\mathcal R(L_0/T)\), the resulting coefficient
+of \(\omega_g^5dt\) is
+\(-\mathcal R(z)(dz/dt)/(2\cdot3^5h^7)\). Because \(z(t)\) reduces to a
+nonconstant rational function at every prime, its substitution preserves
+the minimum coefficient valuation in \(\mathcal R\). Returning to \(P\)
+by integral homogeneous substitution can only increase this minimum.
+Allowing an extra factor \(120\) therefore gives a common denominator
+\(D_0=2\cdot3840\cdot60\cdot120=55\,296\,000\).
+This proves the integral denominator for the full trace independently
+of the monodromy fit.
 
-The degree is at most five. In minimal local frames the chordal and
-five-cusp derivatives are \(75/64\) and \(-45/64\); they give
-\([X^5]P_*=223948800000\) and
-\(P_*(27)=1346200212461322240\). The branch comparison uses the actual
-specialized cycles and their multiplicities; the exact contraction
-calculation is recorded in \path{verification/frames/branch-trace.org}.
-For \(A=223948800000\) and \(Y=X/27\), the period enclosure bounds the
+For clarity, the degree bound here concerns the actual geometric
+source. In the period coordinate \(\tau\) its scalar has weight seven:
+the highest Hodge vector has five elliptic factors and the differential
+has weight minus two. In the cusp gauge the constant term of the
+canonical derivative vanishes: the rational admissible lift splits
+locally (on the single unipotent block \(W_{-2}\subset\mathrm{im}\log T_c\)),
+and positive \(\tau\)-derivatives kill constant terms. At the two marked
+branches put \(\tau-\tau_0=r^2\). For a holomorphic lift the pairing
+with the highest line and its first two \(\tau\)-derivatives are
+holomorphic in \(r\) by horizontality. Its odd part therefore starts
+at \(r^5\); six derivatives give order at least \(-7\).
+Dividing the scalar by
+\(\Theta\eta(\tau)^6\eta(3\tau)^6\sqrt{(z-5)(z+27)}\),
+where \(\Theta\) is the weight-one hexagonal theta series, removes the
+weight and marking character. The eta product has simple zeros at both
+cusps; the weight-one valence formula gives the single simple zero of
+\(\Theta\) at the elliptic point in its disc coordinate. Thus the quotient
+on the \(z\)-line has poles of order at most four and two at \(5,-27\)
+and vanishes at infinity. Its numerator over
+\((z-5)^4(z+27)^2\) has degree at most five. Returning to the algebraic
+frame gives \(P=T^5\mathcal R(L_0/T)\) with that bound. The trace descends over the rational base, and uniqueness
+of the triangular gauge makes its polynomial rational.
+
+Here are the two branch computations in the minimal frame. On the
+ordered hyperelliptic square set \(v(p)=(1,p,\ldots,p^4)\); let \(b(p,q)\)
+be the binomial coordinates of \((x+py)^2(x+qy)^2\). The star tangents
+are \(Dv(p),Dv(q)\); differentiation of the marked secant gives normal
+velocity \(2kDb(p,q)/(q-p)^2\). Subtract the tangent directions
+\(kD((x+py)^4+(x+qy)^4)/(q-p)^2\); the remainder is bounded across
+the diagonal. The inverse cup in these coordinates is accounted for by
+the antidiagonal \((-1)^l/\binom4l\) times the marking scalar \(\lambda\).
+With \(I\) an increasing triple and \(l<m\) its complement in
+\(\{0,\dots,4\}\), put \(J_I=2\det[b,v(p),v(q)]_I/(q-p)^2\).
+The ordered pair integral extracts the complementary powers; exchanging
+the two copies cancels the degree two of the parametrization. It gives
+\[
+ \sum_I \operatorname{sgn}(I,l,m)
+ \frac{(-1)^{l+m}[p^{4-l}q^{4-m}]J_I}{\binom4l\binom4m}=-25/24 .
+\]
+The marked edge map has degree \(2\cdot2\cdot3=12\), so its five-star
+Gram matrix has diagonal 12 and off-diagonal 6. Substitution in that
+matrix gives \(k\det(D)\lambda^2=-36\) for either marking. Hence the
+full trace is \(2(-36)(-25/24)/4^3=75/64\).
+
+At the five cusps the disjoint \(A_2\) Milnor pairs are unimodular and
+span the rank-ten polarization lattice. In their product limit the
+minimal Fano class has degree one under projection to each pair of
+elliptic factors. Given the ten rank-two joining images in the specified
+coordinate planes, positivity forces multiplicity one for each and
+leaves zero ample degree for any residual surface. In the based-star
+coordinates the two factor cups each contribute 6. The determinant of
+the joining velocity, the two cusp columns and their two duals is
+\(-1/16\) for one pair; transitivity and determinant one give the same
+result for each pair. Thus the trace is \(2\cdot10\cdot6^2(-1/16)/4^3
+=-45/64\). The symbolic secant substitution, cusp tangent determinant
+and finite sum have exact replays in \path{verification/frames/}.
+
+Passing from these component contractions to a singular-fibre
+derivative requires the indicated marked specializations, including
+control at the intersections. For instance at the contracted chordal
+point, a constant \((3,2)\) test has local primitive
+\(\iota_{\bar z\partial_{\bar z}}\alpha/2\).
+Cutting off this primitive changes the endpoint by \(O(|r|^2)\),
+since the complex structure is stationary to first order and a
+\((3,1)\) form restricts to zero on the central surface. Bounded
+mass and the bounded normal velocity above allow the cutoff to shrink.
+For intersecting cusp components the corresponding support and
+first-variation assertions are part of the marked branch input.
+Finally a source \(c r^{-6}W_0\,dr\) and Higgs coefficient
+\(\beta r+O(r^2)\) leave middle coefficient \(4c\beta^3\) after the
+three polar eliminations. The chordal pair \((c,\beta)\) is
+\((-[X^5]P/32,-1/2880)\), the cusp pair
+\((3P(27)/(704\cdot22^4),-1/5184)\). Consequently
+\([X^5]P=223948800000\) and \(P(27)=1346200212461322240\).
+For \(A=223948800000\) and \(Y=X/27\), the variable-source period enclosure of Section~\ref{sec:green-continuation} bounds the
 four free coefficients of \(P_*(27Y)/(A27^5)\) within
 \(1.508\cdot10^{-55}\) of the displayed candidate. Returning to raw
 coordinates makes each error less than \(1.795\cdot10^{-38}\).
@@ -73,107 +185,6 @@ integer. The leading coefficient and value at \(27\) then fix the remaining
 coefficients. This isolates the polynomial; it does not by itself choose
 a flat lift.
 
-\paragraph{Comparison 2: the mixed frame at eleven.}\label{par:mixed-comparison}
-Let \(E_+\) be the exceptional parameter line for the marking
-\(u\equiv7\pmod{11}\), and put
-\(U=E_+\setminus\{0,5,-27,\infty\}\). Let \(m\) be the ordinary signed
-incidence degree of the primitive abscissa quotient on this line. The weighted specialization in
-\path{verification/frames/eleven-transport.org} gives the two first Leray
-forms \(\alpha_A,\alpha_B\) of the projected closures. The identity-vertex
-argument in \path{verification/frames/eleven-toroidal.org} gives zero
-target-section offset. On a common splitting cover, with a sixth root of
-\(z+27\) and a regular toroidal refinement at the Tate fibres, put
-\[
- c_+=\sum_x\operatorname{Res}_x Q(F_{A,x},\alpha_B),
- \qquad \nabla F_{A,x}=\alpha_A,\qquad Q(e,f)=1.
-\]
-Under these hypotheses \(m=32\cdot3840\,c_+\), and the correction to the
-mixed archimedean entry in the frame of \eqref{eq:matrix} is
-\(+144\log11\).
 
-Indeed, the ordinary intersection counts the open incidence when a generic
-probe avoids the effective source closures on the boundary. On a
-\(k\)-cell the ambient orbit has dimension \(5-k\) and each surface
-meets it in dimension at most \(2-k\), so a generic residual translate
-avoids intersection. Separately, the signed weighted tropical source
-vanishes on the relevant boundary components. Together with vanishing in
-relative degree six at potentially good fibres, this makes at least one
-projected class restrict to zero on each removed fibre. The support
-projection formula therefore identifies the ordinary cup with the cup of
-the compactly supported parabolic lifts. This second vanishing is essential:
-boundary avoidance alone does not give the equality of cups.
-
-The \(32\) abscissa sheets and one self-adjoint projector contribute
-\(32\cdot3840\). Negation on the five odd factors and passage of a base
-one-form through relative degree five give two minus signs, hence the
-positive ordered cup. The exact residue recurrence gives
-\(c_+\equiv144\pmod{11^{90}}\). The incidence degree bound is
-\[
- |m|\le 123935208059881234676869421978048318668800.
-\]
-This interval contains only one integer in the residue class
-\(32\cdot3840\cdot144\pmod{11^{90}}\), namely \(m=17\,694\,720\).
-The inversion norm is a square, and the target comparison gives
-\(16v_{11}(\lambda_{AB})=m\). Thus
-\(v_{11}(\lambda_{AB})=1\,105\,920\) and division by \(7680=2\cdot3840\)
-gives \(+144\log11\). The geometry is described in
-\path{verification/frames/eleven-integral-comparison.org}; the recurrence
-and degree-bound arithmetic are recorded in
-\path{verification/green/certificates/rigid-cup.json} and
-\path{verification/green/certificates/intersection-degree.txt}.
-
-\paragraph{Comparison 3: the individual diagonal frames.}\label{par:diagonal-comparison}
-Let \(F_A\) be the individual \(AA\) function with symmetrized signed
-addition divisor, zero finite geometric base orders, and value one at the
-chordal anchor. At the multiplicative point its order means the tropical
-mean slope. Let \(F_B\) be its reciprocal partner under the one-way
-fivefold norm of degree \(3^5=243\), interpreted in rational tensor powers.
-The integral-frame calculation uses vanishing of the weighted diagonal specialization at \(z=0\), vanishing of the
-horizontal signed divisor on the good covers of degrees
-\(2\) at \(z=5\) and \(6\) at \(z=-27\), and the arithmetic support and
-target comparisons stated below. Then \(F_A\) has an ordinary rational
-representative and its type-II residue \(c\) satisfies
-\[
- |c|=3^{537477120},\qquad
- v_3(\lambda_{BB})=4\,423\,680,\quad
- v_{11}(\lambda_{BB})=-2\,678\,784.
-\]
-The corresponding \(AA\) comparison orders vanish, and the other primes
-contribute zero to these target-frame corrections.
-
-For the integrality assertion, the signed addition divisor is
-homologically trivial; its line bundle is in \(\operatorname{Pic}^0\), on
-which inversion acts by minus one. The symmetrized divisor is therefore
-geometrically principal, and Hilbert 90 descends a function with that
-divisor to \(\mathbf Q(z)\). At smooth points its fibre orders are
-integers. At \(z=0\), weighted tropical cancellation makes the potential
-harmonic and hence constant on the compact period torus; its mean equals
-its integral order on the neutral multiplicity-one component. At either
-good cover, if the order is \(k\), the leading coefficient is a nonzero
-constant because the specialized horizontal divisor is zero. Inertia sends
-the cover parameter to \(\zeta s\), while it fixes the descended function
-and this constant, so the cover degree divides \(k\). Integral powers of
-base polynomials cancel all finite orders. The ratio to any common power of
-the tensor frame then has no divisor on the projective base and equals one
-at the chordal anchor. Thus the individual \(AA\) frame is ordinary; this
-argument does not assert an ordinary representative for \(BB\).
-
-The type-II residue is rational. The arithmetic comparisons give prime
-support in \(\{2,3,5\}\) and \(|v_p(c)|<2^{184}\). The independent
-cusp continuation gives
-\[
- |h_{AA}^{\rm ind}(-27)+69984\log3|<9.96\cdot10^{-133},\qquad
- \log|c|=-7680h_{AA}^{\rm ind}(-27).
-\]
-An exact lattice exclusion for the bounded exponent differences then
-singles out \(|c|=3^{537477120}\); the sign of \(c\) is immaterial.
-The norm comparison gives
-\(v_3(\lambda_{BB})=2v_3(c)/243=4\,423\,680\), while the common nodal
-profile gives
-\(v_{11}(\lambda_{BB})=-7680(82080/243+496/45)=-2\,678\,784\).
-The local construction and its arithmetic hypotheses are in
-\path{verification/frames/integral-frame.org} and
-\path{verification/frames/diagonal-arithmetic.org}; the cusp enclosure and
-finite exponent exclusion are in
-\path{verification/green/certificates/diagonal.txt} and
-\path{verification/green/certificates/separation.txt}.
+\input{sections/mixed-frame-proof}
+\input{sections/diagonal-frame-proof}

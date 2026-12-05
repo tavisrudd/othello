@@ -1,0 +1,116 @@
+\paragraph{Exact monodromy compatibility.}\label{par:exact-monodromy}
+Exact compatibility follows from the filtered cycle and branch comparisons in
+Comparison~1. Start with the projected geometric
+cycle, before identifying its forcing polynomial. The product of the odd
+projectors kills every relative cohomological degree of the fifth power
+except degree five. On that degree the permutation projector selects
+\(\Sym^5 R^1\), with the cohomological signs. The Betti Leray spectral
+sequence therefore sends the rational degree-six cycle class with its
+third Tate twist to a rational class in \(H^1\) of this twisted local
+system. The filtered edge comparison gives a de Rham representative of
+the same class. In particular the three gauge eliminations in Comparison~1
+change the representative by \(\nabla\beta\) for a section \(\beta\) in
+the third Hodge filtration. On flat cycles, differentiation of an
+evaluation is evaluation of the covariant derivative. Thus adding
+\(\nabla\beta\) adds the evaluations of \(\beta\) to a local primitive,
+with a plus sign, and preserves the class of its affine jumps. This uses
+the full two-marking trace and the filtered lift of
+\path{verification/frames/filtered-cycle.org}. The same gauge argument
+applies on a punctured good cover where the gauge is meromorphic.
+
+On the \(X\)-line take \(U=\mathbf P^1\setminus\{5,27,729/5,\infty\}\).
+Write \(P_{\rm geom}\) for the geometric polynomial of degree at most
+five supplied by the filtered comparison before coefficient isolation.
+The untwisted source descends as the form
+\(P_{\rm geom}(X)\omega_X^5\,dX/(64(X-27))\), where \(\omega_X\)
+is the unscaled first-kind differential. Indeed \(dX=2u\,du\) and
+\(M_0=32(X-27)\). The reality assertion descends as well. Remove \(0\)
+and any extra branch values to use a common finite étale cover for the
+square root \(u\) and the markings. On this cover the source represents
+the real Betti class of the projected cycle by the filtered comparison.
+Pullback in \(H^1\) of a real local system is injective, since transfer
+composed with pullback is multiplication by the cover degree. The
+imaginary part of the twisted class thus vanishes downstairs. Restoring
+the extra points preserves this conclusion, since the elliptic system
+and source extend on \(U\) and restriction from \(U\) to a smaller
+open is injective on \(H^1\). The latter follows from the surjection of
+fundamental groups on filling the extra punctures. This allows the
+basepoint \(X=0\) even though it is a branch value of \(u^2\).
+The three based loops generate \(\pi_1(U,0)\). The loop at \(\infty\)
+is the inverse of their ordered product.
+
+Set \(A_*=223948800000\), the leading coefficient fixed by the chordal
+branch, and let \(J_\gamma(P)\) be the integral in the scaled period
+coordinates of \(w\,P(X)/(A_*27^5(X-27))\,dX\) along a based loop.
+Let \(M_\gamma\) be the elliptic cycle matrix with \(Y^\gamma=YM_\gamma\).
+For the column of monomial evaluations \(w\), this gives
+\(w^\gamma=N_\gamma w\), where \(N_\gamma\) has the rows of
+\texttt{sym\_five(\(M_\gamma\))}. For an initial column \(c\), the
+defect between the transported primitive and the transported initial value is
+\[
+  J_\gamma(P)-(N_\gamma-I)c.
+\]
+The positive real scale \(A_*27^5/(64S^5)\) restores the unscaled source.
+Multiplication by \((2\pi i)^{-3}=i/(2\pi)^3\) restores the third Tate
+twist, so the normalized defect has real Betti values precisely when
+its untwisted real part vanishes. The Leray-class argument gives an exact
+solution \(a=\operatorname{Re}c\) for \(P=P_{\rm geom}\) on all three
+generators:
+\begin{equation}\label{eq:exact-monodromy-coboundary}
+  (N_\gamma-I)a=\operatorname{Re}J_\gamma(P_{\rm geom}).
+\end{equation}
+Equivalently, the real part of the untwisted loop cocycle is a
+coboundary. A global flat origin is unnecessary for this assertion.
+
+The period fit now applies to an existing exact solution with the two
+geometric branch values. Its eighteen rows for the eight real source
+coordinates and six coboundary coordinates are precisely
+\eqref{eq:exact-monodromy-coboundary} with the four free polynomial
+coefficients expanded in the basis \((X/27)^i-1\), \(1\le i\le4\).
+The degree and denominator bound in Comparison~1
+turn the coefficient enclosure into \(P_{\rm geom}=P_*\). Thus
+\eqref{eq:exact-monodromy-coboundary} holds for the stipulated polynomial.
+The existence input is the Betti class before the fit. The residual
+enclosure for the fixed polynomial is a separate numerical check.
+The independent coefficient fit and reciprocal period solve are
+\texttt{source\_fit.py} and \texttt{reciprocal.py} in \path{verification/green/}.
+
+For the loop at \(27\), the elliptic matrix has eigenvalues primitive
+sixth roots, so their fifth symmetric power has no eigenvalue one.
+Consequently \(a\) is unique. The last six columns of
+\texttt{system} solve for \(-a\) because their right-hand side is
+\(-\operatorname{Re}J_\gamma(P_*)\). The sign reversal in
+\texttt{calibrated\_initial} supplies \(a\) to \texttt{initialize}.
+Taking \(c=a\) then gives the primitive used there. A different
+imaginary part of \(c\) changes the twisted primitive by a real flat
+vector. Hence the geometric lift in the same filtered gauge and the
+initialized lift have the same real affine compatibility.
+
+For the reciprocal branch take \(r=-27/u\), so \(X_r=729/X\).
+The full \(A\) trace depends only on \(z(r)\), so this choice of square
+root gives the same \(A\) source. Put \(z_r=z(r)\) and use
+\(\Psi=\kappa\circ\widehat\phi_{z_r}\)
+in the notation of Section~\ref{sec:anchor}.
+The normalized V\'elu isogeny pulls back the quotient differential to
+the root differential. Its dual pulls back the root differential to
+three times the quotient differential. The twist map \(\kappa\) scales
+the root coordinates by \((c_\kappa^{-2},c_\kappa^{-3})\) with
+\(c_\kappa=3u/z\), so its pullback scales the differential by
+\(c_\kappa\). Pushforward by \(\Psi\) is three times inverse pullback.
+The polynomial differentials in the two frames have the additional
+scales \(T^{-1}\) and \(T_r^{-1}\), where
+\(T_r=r^2-5=-L_0/u^2\). Hence
+\(\Psi_*\omega_r=T/(c_\kappa T_r)\,\omega_u=-u\omega_u/3\).
+The real evaluation matrix \(R\) is determined by this identity on
+first-kind periods and their conjugates. Those two period columns are
+independent, and the integral isogeny matrix is isolated entrywise by
+the reciprocal period solve. Along the stated upper-half-plane stems
+at \(u=7\) this gives
+\(R=\left(\begin{smallmatrix}0&-1\\3&-3\end{smallmatrix}\right)\).
+The resulting evaluation operator is \texttt{sym\_five(\(R^{\mathsf T}\))}.
+Since \(\widehat\phi_{z_r}\phi_{z_r}=[3]\), the trace relation on the
+degree-five summand divides the transported primitive by \(3^5\).
+With \(dr/du=27/u^2\) and \(M_{0,r}=-27M_0/u^2\), the resulting
+derivative is the displayed \(F_Bw\), with its minus sign and factor
+\(3^{-7}\). Pullback and real isogeny transport preserve real affine
+jumps. This initializes the reciprocal lift up to a real flat vector.

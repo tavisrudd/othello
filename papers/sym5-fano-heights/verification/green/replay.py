@@ -81,6 +81,8 @@ def main():
     args = parser.parse_args()
     verify_integrity()
     if not args.fast:
+        check("source-fit.txt", "source_fit.py")
+        check("reciprocal.txt", "reciprocal.py")
         check("mixed.txt", "mixed.py")
         check("diagonal.txt", "diagonal.py", "--order", "260")
     check("rigid-cup.json", "rigid_cup.py", "--precision", "90")

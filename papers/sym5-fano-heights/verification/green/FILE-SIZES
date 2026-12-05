@@ -1,4 +1,4 @@
-11582  README.md
+12575  README.md
 3666  analytic_period.py
 192  certificates/cusp-bound.txt
 821  certificates/diagonal.txt
@@ -6,8 +6,10 @@
 659  certificates/mixed.txt
 1394  certificates/pari.txt
 820  certificates/period.txt
+123  certificates/reciprocal.txt
 2026  certificates/rigid-cup.json
 5137  certificates/separation.txt
+1170  certificates/source-fit.txt
 1205  certificates/target.txt
 9032  chen.py
 3154  cusp.py
@@ -19,9 +21,11 @@
 2152  leading-term.gp
 4226  mixed.py
 8438  periods.py
+1331  reciprocal.py
 3282  recognition.py
-3442  replay.py
-20  requirements.txt
+3540  replay.py
+34  requirements.txt
 3931  rigid_cup.py
 1967  separate.py
+3193  source_fit.py
 3715  target.py

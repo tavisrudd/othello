@@ -22,7 +22,7 @@ determinant and $`q_0=1/(2^{13}11^3)`$.
 Both signed intervals contain zero. The entries in
 [comparison.json](comparison.json) are outward decimal endpoints and
 bounds. The entries under `height_comparison` use the full determinant
-ball from the Green certificate under the geometric identifications and exact monodromy compatibility. Neither is needed for the analytic interval alone.
+ball from the Green certificate under the marked source and special-fibre frame identifications. Neither is needed for the analytic interval alone.
 The enclosure for $`\kappa`$ uses the period and derivative certificates.
 
 ## Replay

@@ -133,20 +133,20 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Three Haar means, the full height matrix of the two Fano cycles and its absolute determinant on 176c2.",
-    "hypotheses": "G1–G3: integral projected source and branch scales, mixed ordinary/parabolic comparison and diagonal arithmetic frames. M: exact compatibility of the named real lift with every stacked monodromy equation.",
+    "hypotheses": "G1–G3: marked branch specialization and first variation, mixed boundary and target support, and diagonal arithmetic frame comparisons. The filtered denominator and exact real monodromy implication are proved in the manuscript.",
     "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
-    "statement_sha256": "1a9c246bf0489e0407b193c8720ec59f453427efbc700c0e8bcde3b7b4a3e7d1",
+    "statement_sha256": "4817a2efbac5c2cede638d9a746b9c622859579ff0bb04c2c4a169e2fc79cb6b",
     "terminal_sha256": null
   },
   "prop:certified-kappa": {
     "coverage": "absent",
     "declarations": [],
     "objects": "Uncompleted quintic central derivative and its ratio to the absolute determinant",
-    "hypotheses": "Euler factors, functional equation and primitive period for kappa alone. G1–G3 and M enter only in the conditional comparison with the heights.",
+    "hypotheses": "Euler factors, functional equation and primitive period for kappa alone. G1–G3 enter only in the conditional comparison with the heights.",
     "conclusion": "Two certified relative radii and two absolute relative-discrepancy bounds",
     "cautions": "The sharper calculation also uses exact central vanishing. Both discrepancy intervals contain zero.",
-    "statement_sha256": "aef515fc9a005eed21d4b42ec6e3ec948e2be5d7f17c649a5e03b4fb7b559d5d",
+    "statement_sha256": "6a698924ad47f0efbacdfff496d7ee80fb537316fda14097e9f02a0a9a01d958",
     "terminal_sha256": null
   },
   "prop:fano-saturation": {

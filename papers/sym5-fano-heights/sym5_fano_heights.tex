@@ -29,10 +29,10 @@ In the scalar convention of equation~\eqref{eq:matrix}, we compute the
 finite part of their absolute Beilinson--Bloch height matrix: its only
 nonzero entry is \((496/45)\log 11\) on the second diagonal.
 The archimedean calculation transports two normal functions on a parameter
-line. Its interpretation uses three geometric identifications: the
-integral filtered source, the exceptional-line degree at eleven and the
-diagonal arithmetic frames. Assuming these identifications and exact
-compatibility of the named lift with the monodromy equations, we enclose
+line. The integral filtered lift bounds the source denominator, and its
+Betti class gives exact monodromy compatibility. Assuming the marked
+branch specializations, the exceptional-line comparison at eleven and
+the arithmetic comparisons of the diagonal frames, we enclose
 the absolute determinant at \(R=128422088.586074980635\ldots\).
 For the primitive period \(\Omega\), put \(\kappa=L''(3)/(2\Omega)\)
 and \(q_0=1/(2^{13}11^3)\). An independent enclosure for \(\kappa\) gives,
@@ -145,19 +145,22 @@ Gu's height formula \cite[Theorem 1.3]{Gu}; the marked maps, seven-adic
 basis, analytic continuation and functional equation \cite[\S\S2,6]{Rudd};
 the filtered comparison \cite[Corollary 1]{Saito}.
 The sharper analytic enclosure also uses central vanishing from \cite{Rudd}.\\
-Proved in the mathematical supplement; assumed in the PDF &
-\textbf{G1}: the full projected integral source with its two branch scales.
-\textbf{G2}: the signed incidence degree on the exceptional line at 11 is
-\(32\cdot3840\) times the ordered parabolic cup, with zero target offset.
-\textbf{G3}: the individual \(AA\) and reciprocal \(BB\) frames
-have the stated integral orders and prime support.
-Section~\ref{sec:green} gives the reductions and cites the detailed proofs
-in \path{verification/frames/}. Each received a separate focused review.\\
-Additional compatibility condition &
-\textbf{M}: the named real lift in the prescribed branch and period gauge
-satisfies all the stacked monodromy equations exactly.\\
+Source and arithmetic deductions proved here &
+The full-trace filtered lift and denominator in Comparison~1;
+exact monodromy compatibility given the geometric source
+(Section~\ref{sec:green-continuation}); and coverage of the bounded
+recognition search at 2 and 5 without a parity assumption
+(Section~\ref{sec:comparison}).\\
+Geometric hypotheses for the named heights &
+\textbf{G1}: identification of the two marked special-fibre
+derivatives with the branch contractions in Comparison~1.
+\textbf{G2}: specialization, boundary restriction and target support
+for the exceptional-line incidence at 11 (Comparison~2).
+\textbf{G3}: the weighted diagonal specializations and arithmetic
+chart comparisons for the target frames (Comparison~3).
+The supplement gives the proposed geometric arguments for these inputs.\\
 Conditional conclusion &
-Under G1--G3 and M, Proposition~\ref{prop:green-heights} encloses the
+Under G1--G3, Proposition~\ref{prop:green-heights} encloses the
 height matrix and its absolute determinant \(R\);
 Proposition~\ref{prop:certified-kappa} then bounds
 \(\lvert\kappa/(Rq_0)-1\rvert\). Rationality and exact equality remain open.\\
