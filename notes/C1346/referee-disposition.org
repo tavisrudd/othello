@@ -1,0 +1,11 @@
+#+title: Disposition of the two cold reads
+#+date: 2026-12-04
+
+| Submission | Recommendation | Disposition |
+|------------+----------------+-------------|
+| [[file:dyadic.org][Local comparison]] · [[file:review--dyadic.org][verbatim referee report]] | Accept the mathematical comparisons as a partial technical note after minor clarification. | Stated the curve, both torsion inputs and the polarized embedding at the outset. Printed the order-three matrix, specified each saturation inside its ambient lattice and gave the direction of the differential change. The absolute volume remains open. The note accompanies the leading-term account. |
+| [[file:global-two.org][Cubic descent]] · [[file:review--global-two.org][verbatim referee report]] | Accept after minor expository revisions. | Added the coefficient exact sequence, local Frobenius cokernel, dyadic norm-valuation formula and definitions of both Selmer lattices. The unit \(-\theta\) gives a single global lifting test; neither its lift nor its exclusion has been proved. |
+
+The referees independently checked the new small algebra and the scope of the
+two proofs. The native and integer replays cover the finite computations.
+The analytic comparison occurs only after the arithmetic calculation.

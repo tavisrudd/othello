@@ -1,0 +1,210 @@
+#+title: Referee report on the cubic descent bound at two
+
+* Recommendation
+Accept the argument with minor expository revisions. The claimed bound
+[S₂:S′₂] ≤ 2 is correct under the finite-lattice setup stated in the
+submission and its cited leading-term account. I find no missing global
+or local condition that invalidates the upper bound. The identification
+of this quotient with the residual integral Selmer image is justified,
+and the final criterion distinguishing j₂ = 0 from j₂ = 1 is exact.
+The submission does not establish which alternative occurs, and says so.
+
+This is a cold review of global-two.org, including its final paragraph
+identifying −θ. I consulted only the cited leading-term account and the
+two cited proof inputs on global torsion and inertia at 11. I did not
+consult drafting context or earlier referee reports. The recommendation
+concerns this arithmetic argument, not the full leading-term formula or
+an independent novelty claim.
+
+* Summary and contribution
+The note improves the coefficient-lattice bound j₂ ≤ 2 to j₂ ≤ 1.
+It identifies the polarized residual quotient with E[2], proves that
+classes arising from the integral quintic finite group are unramified
+at all odd primes, and embeds their image in a square-norm subgroup of
+the multiplicative group of a cubic field. Class number one and the
+unit rank reduce that subgroup to one binary dimension. The explicit
+unit −θ generates this dimension and remains nontrivial at two.
+
+The useful contribution is the connection between the symmetric-fifth
+integral comparison and a small cubic descent. In particular, the note
+handles the multiplicative prime 11 explicitly instead of assuming that
+the quintic classes satisfy elliptic local Kummer conditions. It also
+checks the integral torsion needed to turn an upper-bound argument into
+an exact description of the remaining lifting problem.
+
+* Significance and scope
+This is a meaningful refinement within the leading-term calculation:
+it removes one possible binary exponent from the global comparison and
+reduces the unresolved issue to a specified residual class. The bound
+uses neither an analytic coefficient nor an absolute exponential volume.
+The proof actually bounds the residual image independently of the
+rank-two interpretation; that interpretation is needed to express the
+result as the stated determinant correction.
+
+The scope is deliberately limited. An ambient one-dimensional space is
+not a proof that its nonzero element comes from a global finite quintic
+class. Nontrivial localization at two does not supply this lift. The
+note maintains these distinctions correctly, and does not confuse the
+local index with the global index.
+
+* Correctness
+** Residual representation and exactness
+The cup-polarization lattice has diagonal factors 1, 5, 10, 10, 5, 1
+in the stated monomial coordinates. At two its quotient has precisely
+the two displayed basis residues. The swap and transvection act as the
+standard two-dimensional representation over the field with two
+elements. Because the quotient is killed by two and is a quotient of
+T/2T, the action factors through the residual elliptic representation.
+Thus Q is indeed E[2].
+
+Let H and H′ denote the inverse-image finite subgroups for T and T′.
+The coefficient long exact sequence gives
+ker(H → H¹(F,Q)) = im(H′). Passing to rational cohomology gives S₂
+and S′₂, but could in general kill an additional torsion subgroup.
+Here that issue is resolved: from
+0 → Q → V/T′ → V/T → 0 and Q raised to Galois invariants equal to
+zero, the map on invariant cosets is injective. The cited calculation
+makes both invariant groups of order two, so the map is surjective as
+well. Since the rational representation has no invariants, the boundary
+maps identify these invariant groups with the respective integral
+H¹ torsion groups. Consequently all torsion in H comes from H′.
+It follows that H/im(H′), its residual image, and S₂/S′₂ are
+canonically isomorphic. This establishes the asserted exactness, rather
+than merely an inequality between their sizes.
+
+** Odd primes and the tame boundary at 11
+At a good odd prime the stated torsion-free inertia argument is valid:
+a continuous homomorphism into the torsion-free lattice which becomes
+zero rationally was already zero integrally.
+
+At 11 the rational finite condition is the unramified condition, and
+H¹ of the unramified quotient with coefficients in the invariant line
+is the cokernel of Frobenius minus one. The scalar 11³ − 1 is nonzero
+and therefore invertible over the coefficient field. Thus this finite
+group is zero and each integral finite class is a torsion boundary.
+
+I checked the displayed matrices independently. Frobenius on the
+quintic has entries binomial(j,i) 11^(5−j)/121 for i ≤ j;
+inertia has entries binomial(j,i) 3^(j−i). Modulo two both matrices
+are the same transvection. Their simultaneous fixed vectors have
+exactly the displayed three-dimensional span. Counting simultaneous
+fixed vectors modulo four gives eight vectors, all killed by two.
+Together with the eight vectors modulo two this also rules out any
+invariant of order four or higher: an invariant of higher order would
+have an invariant multiple of order four. This independently confirms
+the local invariant-coset claim in the cited input.
+
+For the three integral lifts the inertia boundaries, in order of
+coordinates v₀ through v₅, are
+
+| Lift      | (τ − 1)w/2            | Image in Q |
+|-----------+-----------------------+------------|
+| v₀        | (0,0,0,0,0,0)         | 0          |
+| v₂ + v₄   | (45,57,27,6,0,0)      | u          |
+| v₁ + v₄   | (42,54,27,6,0,0)      | u          |
+
+Since u = (τ − 1)v in Q, these restrictions are coboundaries.
+The remaining inertia kernel has no pro-two quotient and acts
+trivially, so it supplies no additional residual cocycle. This is
+sufficient for unramifiedness. There is no need to prove that the
+Frobenius value of the residual cocycle vanishes: an unramified class
+may have a nonzero Frobenius value. Frobenius is nevertheless essential
+in identifying the invariant cosets whose boundaries exhaust the local
+finite group, and the note includes that check.
+
+** Cubic descent and the unit bound
+Exact reduction modulo θ³ − θ² + θ + 1 confirms that
+−5θ² + 8θ − 4 satisfies x³ − x² − 77x + 289. Irreducibility and
+nonrationality give the asserted equality of cubic fields.
+
+The permutation-module norm sequence is split by the diagonal because
+three is odd. Hence the identification of H¹(F,E[2]) with the
+square-norm kernel in L×/L×² is exact. For an unramified cohomology
+class, choose a cocycle whose restriction to rational inertia is zero.
+On an inertia subgroup at a place of L, the relevant permutation
+coordinate is fixed. Its evaluation therefore gives a trivial inertia
+character. This justifies even valuations at odd places of L, including
+places above 11 even though L/F is ramified there.
+
+The shifted polynomial is X³ + 2X² + 2X + 2, so there is one dyadic
+place, with ramification index three and residue degree one. For a
+square-norm element a, the formula
+v₂(Norm(a)) = sum of f_w v_w(a) over dyadic w
+then forces the sole remaining valuation to be even. The residue degree
+one, rather than just uniqueness of the dyadic place, is essential and
+is correctly stated.
+
+I obtain discriminant −44 and Minkowski bound approximately 1.876826.
+The field discriminant can only have smaller absolute value, so every
+ideal class has an integral ideal of norm less than two; it must be
+principal. An element with even finite valuations is consequently a
+unit times a square. The signature is (1,1), giving two dimensions for
+units modulo squares. Norm takes unit classes into {1,−1}, and −1
+has norm −1. Its kernel therefore has exactly one dimension. This
+proves the claimed bound, without an elliptic local condition at two.
+
+** Explicit generator and final lifting criterion
+The constant term of the cubic gives Norm(θ) = −1, hence
+Norm(−θ) = 1. At seven, f(2) = 7 and f′(2) is 2 modulo seven,
+so the indicated degree-one place exists and is unramified. The residue
+of −θ is 5, whereas the nonzero squares modulo seven are 1, 2, 4.
+Thus −θ is not a global square and generates the norm-square unit line.
+
+For the dyadic check, every unit is 1 modulo the uniformizer ϖ because
+the residue field has two elements. Squaring 1 + aϖ gives 1 modulo
+ϖ², since the valuation of 2 is three. On the other hand
+−θ = −1 − ϖ is 1 + ϖ modulo ϖ². Thus the generator is also
+nonsquare locally. The local version of the same split permutation
+sequence transfers this nontriviality back to H¹ at two. The asserted
+injectivity on this global line follows.
+
+Since S₂/S′₂ is the actual residual image, it has order two exactly
+when the nonzero class −θ belongs to that image. The final iff is
+therefore justified. It is a lifting criterion, not a determination of
+the lift's existence.
+
+* Exposition and organization
+The note is concise and its proof order is effective: residual module,
+integral exactness, odd-prime restrictions, cubic arithmetic, and the
+remaining lift. The local calculation at 11 is the most delicate part
+and receives adequate concrete detail. The distinction between the
+ambient line and the actual Selmer image is particularly clear.
+
+For a standalone journal presentation, the note should state the
+polarized diagonal factors and define S₂ and S′₂ in place, even if
+briefly, rather than requiring the leading-term account for these
+notations. This is an exposition issue; the cited setup supplies the
+needed information.
+
+* Major comments
+There is no major correctness objection requiring a new argument.
+Acceptance should retain the current scope: j₂ belongs to {0,1}, and
+its value is equivalent to the stated global lift. Neither the cubic
+unit calculation nor the nonzero dyadic localization warrants claiming
+j₂ = 1. Any future strengthening must prove the global lift or exclude
+it with a valid finite local or global obstruction.
+
+* Minor comments
+1. Display the short exact sequence
+   0 → Q → V/T′ → V/T → 0 in the torsion paragraph. It makes the
+   asserted injection and the direction of the map immediately clear.
+2. Explain the zero rational finite group at 11 as the cokernel of
+   Frobenius minus one on the inertia-invariant line. The present
+   sentence is correct but leaves that identification implicit.
+3. State the dyadic norm-valuation formula explicitly. It highlights
+   why residue degree one is enough to force the last valuation even.
+4. Add the polarized diagonal factors near the definition of Q and
+   short in-place definitions of the two finite lattices for readers
+   using this note independently.
+5. The small checks above are independently reproducible elementary
+   algebra, not a replacement for the cited proof inputs' full
+   certificates. The recommendation does not require new large
+   computations or a new computational dependency.
+
+* Editorial assessment
+The proof is sound, the improvement is concrete, and the outstanding
+arithmetic question is accurately delimited. I recommend acceptance
+with the minor clarifications above. The only unresolved mathematical
+issue within the stated alternatives is whether −θ actually lifts to
+the global integral quintic finite group; the note correctly leaves
+that issue open.

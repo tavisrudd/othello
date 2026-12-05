@@ -1,0 +1,105 @@
+#+title: A cubic descent bound on the global determinant correction at two
+#+date: 2026-12-04
+
+Under the rank-two finite-lattice comparison of the [[file:report.org][leading-term account]],
+one has \([S_2:S'_2]\le2\), or \(j_2\in\{0,1\}\). The six-dimensional
+coefficient lattices alone give only \(j_2\le2\). The following calculation
+uses integral Galois cohomology and the class group of a cubic field.
+
+Let \(F=\mathbf Q,\ T=\operatorname{Sym}^5 T_2(E)(-2)\) for 176c2,
+\(T'=T^\vee(1)\subset T\) under the cup polarization, and \(Q=T/T'\).
+The two free lattices \(S_2,S'_2\) are the images of integral cohomology
+in the common rational finite Selmer space for \(T,T'\), respectively,
+using inverse-image finite conditions. The embedding of \(T'\) has
+diagonal \(1,5,10,10,5,1\) in the monomial basis. The residues \(u=x^3y^2,v=x^2y^3\) form a basis of \(Q\). Interchanging
+\(x,y\) interchanges \(u,v\); \(y\mapsto y+x\) fixes \(u\) and sends
+\(v\mapsto v+u\). These transformations generate
+\(\operatorname{GL}_2(\mathbf F_2)\), and the mod-two twist is trivial.
+Thus \(Q\simeq E[2]\) as a Galois module. The map on \(Q\) depends
+only on the elliptic matrix modulo two.
+
+Let \(H_T\) be the inverse image of the rational finite Selmer space
+in \(H^1(F,T)\). Its map to \(H^1(F,Q)\) has kernel the image of
+\(H_{T'}\), by the coefficient sequence and the common rational
+condition. The quotient \(S_2/S'_2\) is consequently a quotient of
+this residual image. In fact the two groups agree. In the sequence
+\[
+          0\longrightarrow Q\longrightarrow V/T'
+               \longrightarrow V/T\longrightarrow0
+\]
+one has \(Q^{G_F}=0\),
+and both \((V/T')^{G_F}\) and \((V/T)^{G_F}\) have order two by
+the [[file:../C1339/stage4c-torsion/README.md][global mod-four calculation]]. Their map is injective and hence bijective.
+As \(V^{G_F}=0\), all integral \(H^1\) torsion on the primal side
+comes from dual torsion and maps to zero in \(H^1(F,Q)\).
+
+At every good odd prime the residual image is unramified: inertia
+acts trivially on \(T\), so \(H^1(I,T)=\operatorname{Hom}_{\rm cont}(I,T)\)
+is torsion-free, and a rationally unramified class was unramified
+before reduction. At 11 the rational finite group is the cokernel of Frobenius minus
+one on \(V^{I_{11}}\). It is zero because Frobenius acts by \(11^3\ne1\) on the unique inertia-invariant line.
+Every finite integral class there is the boundary of an invariant
+coset of \(V/T\). The order of this local invariant group is eight by
+the [[file:../C1339/inertia-at-11/README.md][split Tate calculation]]. We can exhibit all eight elements, already
+of order dividing two. Write \(v_j=x^{5-j}y^j\). The residues
+\[
+ v_0,\qquad v_2+v_4,\qquad v_1+v_4
+\]
+are independent and fixed by both local generators modulo two (the
+two matrices act by the same transvection in the chosen Frobenius
+lift). Dividing their integral lifts by two therefore gives a basis
+of the invariant cosets as an elementary abelian group.
+
+For such a lift \(w\), evaluate its boundary on the tame generator
+as \((\tau-1)w/2\) with \(y\mapsto y+3x\). The \(v_5\) coefficient
+of every chosen lift is zero. The only contribution to the \(v_3\)
+coefficient of this boundary comes from \(v_4\) with multiplier
+\(\binom43 3/2=6\), which vanishes modulo two. The image in \(Q\)
+thus lies in the span of \(\bar v_2=(\tau-1)\bar v_3\) in \(Q\).
+This span consists of inertia coboundaries. The representation is tame on
+the pro-two quotient at 11, with the remaining inertia kernel acting
+trivially and having no continuous homomorphism to \(Q\). This proves
+that every residual image is unramified at 11 as well. No local Kummer
+condition on the quintic classes at two has been used.
+
+Let \(L\) be the field of one nonzero two-torsion abscissa. It is the
+cubic field \(\mathbf Q(\theta)\), \(\theta^3-\theta^2+\theta+1=0\):
+substitution gives a root \(-5\theta^2+8\theta-4\) of
+\(x^3-x^2-77x+289\). The first polynomial is irreducible by the
+rational root test, and this expression in its power basis is nonrational.
+The étale permutation module \(\operatorname{Res}_{L/F}\mu_2\) on the
+three abscissae has norm kernel isomorphic to \(E[2]\) (the three
+nonzero sum-zero vectors carry the same permutation action). The
+diagonal splits the norm since three is odd. Shapiro and Kummer
+therefore embed \(H^1(F,E[2])\) into \(L^\times/L^{\times2}\)
+with image the kernel of the rational norm modulo squares. A class
+unramified at an odd rational prime gives unramified characters
+at every place of \(L\) over that prime: restrict an inertia-trivial
+cocycle to the corresponding decomposition subgroup and evaluate the
+appropriate permutation coordinate. In local Kummer coordinates its
+valuations are all even. This applies also at 11 despite ramification
+of \(L/F\) there.
+
+The dyadic prime of \(L\) is unique, of residue degree one, since
+the polynomial of \(\theta-1\) is \(X^3+2X^2+2X+2\), Eisenstein at
+two. For \(\alpha\in L^\times\),
+\(v_2(N_{L/F}\alpha)=\sum_{w\mid2} f_w v_w(\alpha)=v_w(\alpha)\)
+at this unique place. The square-norm condition makes that valuation even. The defining cubic has discriminant \(-44\). Its field
+discriminant has absolute value at most 44, with signature \((1,1)\).
+Minkowski's bound \((4/\pi)(3!/3^3)\sqrt{44}<2\) implies class
+number one. Thus the element of \(L^\times/L^{\times2}\) is a unit
+modulo squares. Dirichlet's theorem gives two binary unit dimensions
+(the rank-one free part and the sign). Norm of \(-1\) is \(-1\),
+so exactly one dimension has square norm. This proves the bound.
+
+One can name the generator. The unit \(-\theta\) has norm \(+1\).
+At the degree-one prime over 7 with \(\theta\equiv2\), it reduces to
+\(5\), a nonsquare in \(\mathbf F_7\); the defining polynomial has
+simple root 2 there. It is also nonsquare in \(L_2\): with
+\(\varpi=\theta-1\) a uniformizer and \(v_\varpi(2)=3\),
+\(-\theta\equiv1+\varpi\bmod\varpi^2\), whereas the square of every
+unit is \(1\bmod\varpi^2\). Thus the ambient global line injects on
+localization at two. The remaining alternatives are precise: \(j_2=1\) iff the class of \(-\theta\) lifts to the global integral quintic finite
+group; otherwise \(j_2=0\). The local index two in [[file:dyadic.org][the dyadic comparison]]
+does not decide this lifting test. No determinant volume or analytic
+coefficient enters the cubic calculation.

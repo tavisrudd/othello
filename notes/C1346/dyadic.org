@@ -1,0 +1,135 @@
+#+title: Dyadic comparison for the monomial quintic lattice
+#+date: 2026-12-04
+
+* The integer sought
+:PROPERTIES:
+:ID: org:01a24446-698b-71d4-be12-45a405acdf04
+:ADDED: [2026-12-04 Fri 20:36]
+:END:
+
+Let \(E:y^2=x^3-x^2-77x+289\). Use the Néron tangent basis and the primal lattice \(T=\operatorname{Sym}^5
+T_2(E)(-2)\) of the [[file:../C1339/normalization.org][normalization ledger]]. Put \(V=T[1/2]\),
+\(D=V/T\), and identify \(T'=T^\vee(1)\) rationally with a sublattice
+of \(T\) by the specified cup polarization. Over \(F=\mathbf Q_2\), the
+potentially crystalline Weil–Deligne representation has no inertia
+invariants (the wild scalar acts by \(-1\)). Thus \(D_{\rm cris,F}(V)=0\),
+and the Bloch–Kato exponential identifies \(t_F=D_{\rm dR,F}(V)/F^0\)
+with \(H^1_f(F,V)\). In these coordinates let
+\[
+ A=\exp_F^{-1}\bigl(\operatorname{im}H^1(F,T)\cap H^1_f(F,V)\bigr),
+ \qquad k_2=\log_2\operatorname{vol}(A).
+\]
+The Haar measure gives the stated Néron basis volume one. The Euler
+polynomial is 1, the rational invariants vanish, and both
+\((V/T)^{G_F}\) and \((V/T')^{G_F}\) have order two. The embedding
+of \(T'\) has binomial diagonal \(1,5,10,10,5,1\), and the local residual
+elliptic image contains a three-cycle. Thus \(c_{2,2}=2^{1+k_2}\).
+The local torsion assertion uses the [[file:../C1339/stage4c-local/README.md][mod-four local Galois calculation]].
+
+* Exact comparison with the actual dual
+:PROPERTIES:
+:ID: org:01a24446-698b-71d4-be12-45a33e91554f
+:ADDED: [2026-12-04 Fri 20:36]
+:END:
+
+[Proved, using local Tate duality and Bloch–Kato orthogonality.] Let
+\(A'\) be defined in the same rational tangent space using \(T'\). Then
+\([A:A']=2\). This index compares the two integral structures at the
+same place. The global index \([S_2:S'_2]\) concerns a different group.
+
+Indeed \(Q=T/T'\) consists of the two middle monomials modulo two,
+since the binomial coefficients are \(1,5,10,10,5,1\). The local
+image on \(E[2]\) contains a three-cycle. In an eigenbasis over
+\(\mathbf F_4\) its action on the two surviving monomials has
+eigenvalues \(\zeta_3,\zeta_3^{-1}\). This calculation is legitimate
+after scalar extension: the binomial sublattice is the image of the
+polarized dual functor and is stable under a change of elliptic basis.
+For \(x\mapsto y,\ y\mapsto x+y\), the quotient matrix in the original
+coordinates is \(\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)\);
+subtracting the identity gives rank two, as in the [[file:verification/check.py][finite replay]].
+Neither \(Q\) nor \(Q^\vee(1)\) has local invariants. Local duality
+and the local Euler characteristic give \(H^2(F,Q)=0\) and
+\(|H^1(F,Q)|=|Q|=4\).
+
+The quotient map \(V/T'\to V/T\) has kernel \(Q\) with zero
+invariants. Both groups of local invariant cosets have order two,
+so their map is an isomorphism. This identifies the torsion in
+\(H^1(F,T')\to H^1(F,T)\), since \(V^{G_F}=0\). Dualizing the same
+inclusion gives the corresponding surjection on discrete modules
+with kernel \(Q^\vee(1)\); their invariant groups likewise have order
+two and map isomorphically. Thus \(H^2(F,T')\to H^2(F,T)\) is an
+isomorphism. The coefficient exact sequence now identifies the
+cokernel on free \(H^1\) lattices with \(H^1(F,Q)\), of order four.
+
+Write \(M'\subset M\) for those free lattices. They pair perfectly over
+\(\mathbf Z_2\) by integral local Tate duality (equivalently, dualize
+the local complex and divide \(H^1\) by its torsion). Their rational
+finite subspaces are mutual annihilators by Bloch–Kato, Proposition 3.8.
+Intersecting the lattices with this subspace gives sublattices \(A'\subset A\), saturated in their respective ambient lattices. We identify them by the rational exponential.
+The perfect pairing induces identifications \(M/A=(A')^*\) and
+\(M'/A'=A^*\), where \(^*=\operatorname{Hom}(-,\mathbf Z_2)\).
+Thus \(4=[M:M']=[A:A']^2\), proving the assertion.
+The equality fixes a ratio of volumes; the common absolute scale
+does not occur in the index equation.
+
+* A degree-six good model and the remaining comparison
+:PROPERTIES:
+:ID: org:01a24446-698b-71d4-be12-45a231886aea
+:ADDED: [2026-12-04 Fri 20:36]
+:END:
+
+[Proved.] Put \(\pi^3=2,\ i^2=-1,\ K=F(\pi,i)\). Eisenstein's
+criterion and the coprime degrees give \([K:F]=6\). Its ramification
+index is divisible by both three and two, so its residue field is
+\(\mathbf F_2\). Over \(F(i)\) make the change \(x=-x', y=i y'\).
+The resulting equation is \(y'^2=x'^3+x'^2-77x'-289\). Set
+\[
+             x'=1+\pi^4 X,\qquad y'=2+4Y .
+\]
+Substitution gives the integral equation
+\[
+             Y^2+Y=X^3+\pi^2 X^2-9\pi X-23 .
+\]
+The original discriminant divided by \((\pi^2)^{12}\) is
+\(-11^3\), a unit. Its reduction \(Y^2+Y=X^3+1\) has three
+points and trace zero. This gives an explicit supersingular
+good model. Writing \(u=\pi^2\), the old differential in the good basis is
+\(\omega_{\rm old}=i u^{-1}\omega_{\rm good}\), by substitution
+in \(dx/(2y)\) and \(dX/(2Y+1)\). In a
+Serre-dual complementary basis the opposite scale is \(\pi^2\),
+up to an upper triangular change and units. On the three homological
+tangent monomials with differential-dual exponents
+\(5,4,3\) (i.e. exponents of the vector dual to \(\omega\)), the
+diagonal scales are respectively \(u^5,u^3,u\), \(u=\pi^2\).
+Here this is a Hodge-basis calculation, and uses no ordinary
+filtration. The determinant has \(v_2(u^9)=6\), with \(v_2(2)=1\).
+
+[Proved.] Let \(B\) consist of the elements of \(H^1_f(F,V)\)
+whose restriction belongs to the image of the integral finite
+group over \(K\). Use the base exponential to view \(B\) in \(t_F\).
+Restriction and corestriction are compatible with the rational
+finite condition. Since their composite on base classes is six,
+\(6B\subseteq A\subseteq B\), including after passing to images
+modulo torsion. In particular \(B\) is a lattice and
+\[
+        0\le\log_2[B:A]\le3,\qquad
+        k_B-3\le k_2\le k_B,\quad k_B=\log_2\operatorname{vol}_F(B).
+\]
+This argument works for the non-Galois extension \(K/F\). The bound
+refers to volumes on the rank-three base subspace. The determinant
+of the model change concerns two de Rham reference bases; substituting
+it for the integral cohomological determinant would leave out the image
+of the integral exponential upstairs.
+
+[Open.] One still needs a basis for that integral finite lattice on
+the restricted subspace and the index of descent, or a direct integral
+comparison over \(F\). The strongly divisible extension comparison in
+[[https://arxiv.org/html/2603.26035v1][Čoupek–Gazaki–Marmora, Theorem A]] assumes \(0\le r<p-1\);
+a twist cannot put the six weights of width five in that range at
+two. The all-height exactness statement for Breuil–Kisin modules
+alone does not identify the required extension lattice in the
+three specified tangent coordinates. The rank-two computations for
+[[https://arxiv.org/html/2605.11100v1][Dummigan–Golyshev–de Jeu–Kerr, §6]] concern a twisted Legendre family
+and its \(K_2\) motive. The multiplicative calculation of Dummigan–Watkins,
+Proposition 4.2, requires multiplicative reduction and \(p>6\) here.
+Neither the dual index nor the good model determines \(k_B\) or \(k_2\).

@@ -46,3 +46,26 @@ Outcome: report.org with the local-factor table, the reduced condition, and the 
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+The [[file:report.org][leading-term account]] gives the prime-by-prime iff, the complete local
+factor at 11 and the seven-primary unit verdict. The [[file:dyadic.org][local dyadic comparison]]
+gives finite-lattice index two and an explicit degree-six model. The
+[[file:global-two.org][cubic descent]] shows that the global dyadic correction has order at most
+two and identifies its only possible nonzero class. The [[file:referee-disposition.org][two fresh referees]]
+accepted these comparisons with exposition fixes. The exact local factor
+at two still requires the absolute integral exponential volume. The
+task heading stays open for that reason.
+
+** Question for supervisor
+:PROPERTIES:
+:ID: org:01a2444f-d0da-75bd-a1eb-c636f2c7c15e
+:ADDED: [2026-12-04 Fri 20:46]
+:END:
+
+The absolute dyadic volume is the sole unevaluated local factor. Local
+duality fixes a relative index, and the explicit good model bounds
+descent once its integral lattice is known. A third check of integral
+comparison theorems identifies a remaining mixed-weight saturation
+problem. The new bounds have passed cold review. Should this accounting
+be accepted as partial, or should the next gate be the construction of
+the mixed-weight integral comparison on the degree-six good model?

@@ -1,0 +1,265 @@
+#+title: Local factors and the rank-two leading-term identity for 176c2
+#+date: 2026-12-04
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a24446-69b2-761b-8c0d-f293fbc49656
+:ADDED: [2026-12-04 Fri 20:36]
+:END:
+
+For \(E:y^2=x^3-x^2-77x+289\), the bad-place factors in the Néron volume
+are \(c_{11}=1620/1331\) and \(c_2=2^{1+k_2}\). The integer \(k_2\)
+is the base-two logarithm of the volume of a rank-three inverse
+exponential lattice. Its value remains undetermined.
+The global primal-to-dual correction at two has order at most two by
+[[file:global-two.org][descent in a cubic field]]. The two global torsion orders are each 2. All good-place factors and
+the real component factor equal one. These inputs are independent of
+the analytic leading term.
+
+[Equivalence, under the realization hypotheses below.] Write
+\(q=L''(\operatorname{Sym}^5 E,3)/(2\Omega R)>0\), \(s=\prod_\ell
+|\Sha_\ell^{\rm BK}|\), \(I=\prod_\ell I_\ell\), and
+\(J=2^{j_2}5^{j_5}\) for the primal-to-dual global index. In the
+specified normalization *the formula holds iff*
+\[
+                  q\, I^2=\frac{810}{1331}\,2^{k_2}J\,s.             \tag{1}
+\]
+If the recognized center \(q=q_0=1/(2^{13}11^3)\) is exact, this becomes
+the prime-by-prime conditions below. An interval containing \(q_0\) cannot
+supply that hypothesis. Without the absolute dyadic volume and the global
+dual comparison there is no numerical criterion solely in the primal
+\(I\) and \(s\) from these calculations. The arithmetic determinant at
+seven is a unit unconditionally.
+
+* Integral lattices, period and pairing
+:PROPERTIES:
+:ID: org:01a24446-69b2-761b-8c0d-f2922d7a1ef1
+:ADDED: [2026-12-04 Fri 20:36]
+:END:
+
+Use \(T_\ell=\operatorname{Sym}^5T_\ell(E)(-2)\) in the monomial quotient,
+\(V_\ell=T_\ell[1/\ell]\), \(D_\ell=V_\ell/T_\ell\). On the primal
+side \(S_\ell\) is the image in \(H^1_f(\mathbf Q,V_\ell)\) of integral
+cohomology with the inverse-image finite conditions. On the discrete
+module take the image-defined local conditions and
+\(\Sha_\ell^{\rm BK}=H^1_f(\mathbf Q,D_\ell)/
+\operatorname{im}H^1_f(\mathbf Q,V_\ell)\). Write \(S'_\ell\) for the
+free finite lattice from \(T'_\ell=T_\ell^\vee(1)\), transported into
+the same rational space by the cup polarization. Define \(I_\ell\) as
+the index in \(S_\ell\) of the named classes \(A,B\) of Paper B §2.
+In (1) assume the rational motivic and finite realization comparisons
+in rank two with these rational bases on both sides, a nondegenerate
+height and finiteness of the products. The leading-term identity itself
+is the assertion being tested. [[file:../C1339/normalization.org][Determinant convention and sources, including Bloch–Kato §5 and Burns–Flach (16)–(17)]].
+
+- [Imported.] The positive primitive period is
+  \(\Omega=u_+^6|u_-|^3/(2\pi)^3=1.7043120489462352042579128\ldots\)
+  for \(dx/(2y)\). With \(w_1>0\), \(\Re w_2=w_1/2\), take \(u_+=w_1\),
+  \(u_-=2w_2-w_1\). The connected real curve has a conjugate integral
+  homology basis; the symmetric quintic has three swapped pairs. Every
+  conjugation-fixed coset lifts to the rational diagonal in each pair,
+  so \(c_\infty=1\). The factor \(1/2\) in \(L''/2\) is Taylor's \(2!\);
+  the convention uses the uncompleted Euler product.
+  [[file:../C1345/report.org][Primitive-period computation]] · [[file:../C1339/normalization.org][Comparison determinant and real quotient]].
+- [Imported.] \(R=|h_{AA}h_{BB}-h_{AB}^2|\) for the absolute
+  Beilinson–Bloch pairing on \(E^5\), arithmetic degree divided by the
+  extension degree, finite intersections weighted by \(\log p\) and
+  real Green-current contribution with coefficient \(1/2\). The dual
+  basis is the cup identification of these same cycles. The reviewed
+  regulator starts \(128422088.586074980635\). It is obtained separately
+  from the analytic coefficient. [[file:../C1341/report--stage-d.org][Geometric comparison]] · [[file:../C1341/stage-b-target-height/certificate.txt][Height entries and regulator enclosure]].
+- [Proved in the cited comparison.] The rational cup form has
+  anti-diagonal entries \(\pm1/\binom5i\). Thus \(T'_\ell\) corresponds
+  to the sublattice with diagonal \(1,5,10,10,5,1\). In rank two,
+  \(I_\ell'=I_\ell/[S_\ell:S_\ell']\), so the integral-basis regulator
+  is divided by \(II'=I^2/J\). Only 2 and 5 can contribute to \(J\),
+  with \(j_2\in\{0,1\}\) by the [[file:global-two.org][cubic descent]] and \(0\le j_5\le2\). Both named classes are integral even in
+  the dual lattices there. The exponents measure global Selmer images.
+  [[file:../C1339/report--leading-term-precision.org][Polarization and two indices]] · [[file:../C1342/report.org][Small-prime divisibility]].
+
+* Local and global accounting
+:PROPERTIES:
+:ID: org:01a24446-69b2-761b-8c0d-f291b521e640
+:ADDED: [2026-12-04 Fri 20:36]
+:END:
+
+Here \(p\) names the place and \(\ell\) the coefficient prime. The
+off-diagonal factor is the ratio of the orders of the integral finite
+and unramified groups. The diagonal factor includes the Euler mass,
+the invariant torsion and the exponential volume in the chosen tangent
+basis. A place of good reduction contributes one away from its residue
+characteristic.
+
+| Place and coefficients | Factor | Computation independent of the L-value |
+|------------------------+--------+----------------------------------------|
+| 2, odd \(\ell\) | 1 | The curve is additive, potentially good. The nontrivial finite wild inertia image contains a determinant-one involution, hence the scalar \(-1\). It kills invariants in odd degree on the odd-primary discrete module. |
+| 2, \(\ell=2\) | \(2^{1+k_2}\) | Euler polynomial 1; the local invariant torsion has order 2. The rational exponential is an isomorphism. Its integral determinant in Néron coordinates is the one outstanding local quantity. [[file:dyadic.org][Dyadic calculation and two relative comparisons]] |
+| 11, \(\ell\ne11\) | \(4,81,5\) at \(\ell=2,3,5\); otherwise 1 | Split Tate reduction, \(v_{11}(\Delta)=3\). In the quotient by the invariant line, take the Frobenius-fixed torsion of the tame inertia coinvariants. The native and integer calculations agree. |
+| 11, \(\ell=11\) | \(11^{-3}\) | Dummigan–Watkins, Proposition 4.2: \(11>5+1\), \(n=2l+1=5\), \(l=2\). The valuation is \(v_{11}(3)-l(l+1)/2=-3\). |
+| 3 and 5, diagonal | 1 at each | The curve is ordinary at both primes, \(a_3=-1,\ a_5=-3\). The three positive character grades have parameters \(r=1,2,3\); \((r-1)!\) is a unit at both primes. In the Néron basis the exponential volume \(p^{-6}\) cancels the Euler mass \(p^6\), with no invariant torsion. |
+| Other good diagonal primes, including 7 | 1 | The good-reduction integral comparison applies for \(p>6\); see Dummigan–Watkins §4 and Bloch–Kato, Theorem 4.1(iii). |
+| Global torsion in denominator | \(2\cdot2=4\) | The groups are \(H^0(\mathbf Q,D_\ell)\) and its actual Tate-dual lattice analogue. Good Frobenius determinants at 3 and 19 have reduced numerators with gcd 4; at the exceptional coefficient use the other Frobenius. The full mod-four elliptic image fixes exactly two vectors on each quintic lattice. |
+
+At 11 use \(x\mapsto x,\ y\mapsto y+3x\) for tame inertia and
+\(x\mapsto11x,\ y\mapsto y+x\) for a Frobenius lift before the twist.
+On inertia cohomology the lift acts by its coefficient action divided
+by 11. The raw transvection index is \(29160\); taking fixed points
+gives 1620. Independently, orders of simultaneous invariants at
+\(\ell=2,3,5,7\) are \(8,81,25,7\); dividing by the \(\ell\)-parts
+of \(11^3-1=1330\) gives \(4,81,5,1\). For other \(\ell\ne11\)
+the five pivots \(3j\), \(1\le j\le5\), are units. Thus \(c_{11}\)
+includes factors at several coefficient primes. [[file:../C1339/inertia-at-11/README.md][Tate parameter, integral matrices and invariant-line argument]] · [[https://doi.org/10.4310/PAMQ.2009.v5.n1.a4][Dummigan–Watkins, §4, especially Proposition 4.2]].
+
+At 3 and 5 the integral argument first compares the ordinary elliptic
+connected line and étale quotient in weight one, then takes monomials.
+Only the three positive grades enter the finite tangent lattice. The
+ordinary unit root modulo \(p\) is \(-1,2\) respectively. Its odd
+powers on a cyclotomically trivial Frobenius lift exclude residual
+invariants on the grades and their Tate duals. This makes the integral
+cohomology sequences on the flag exact. For the rank-one exponential
+comparison use the integral determinant theorem on the crystalline
+constituents and the Tamagawa determinant ratio with the Néron basis.
+Perrin-Riou C.2.1, C.2.6 gives the latter identity for a potentially
+semistable representation with chosen bases. Its hypotheses have no
+Fontaine–Laffaille width restriction. This distinction matters for
+\(r=3\) at 3. The unit computation on this grade uses the argument in
+the cited local proof, including its dual of zero tangent. The general
+good-reduction claim in Dummigan–Watkins Guess 4.1 is unnecessary.
+[[file:../C1339/stage4c-local/README.md][Ordinary proof and normalized bases]] · [[https://perso.ens-lyon.fr/laurent.berger/autrestextes/tamagawa.pdf][Berger, Theorem 0.2 and Proposition II.3]] · [[https://archive.numdam.org/item/AST_1995__229__1_0.pdf#page=186][Perrin-Riou, Appendix C.2.6]].
+
+At 2 the local mod-four argument uses the local \(S_3\) image on \(E[2]\)
+and an element equal to \(-1\bmod4\). There is one residual fixed
+direction on each lattice and all invariant cosets are killed by two.
+This is an independent computation from the global mod-four count.
+Combining all the evaluated factors gives
+\((1620/1331)\cdot 2/4=810/1331\), leaving precisely the multiplier
+\(2^{k_2}Js/I^2\) in (1). [[file:../C1339/stage4c-torsion/README.md][Global torsion proof and both integral representations]].
+
+* What the recognized rational would require
+:PROPERTIES:
+:ID: org:01a24446-69b2-761b-8c0d-f290cd845f0a
+:ADDED: [2026-12-04 Fri 20:36]
+:END:
+
+[Exact arithmetic criterion.] For general \(q>0\), (1) holds iff \(q\)
+is rational and its valuations at every prime are those of the right
+side after dividing by \(I^2\). Positivity removes the sign. For the
+specific hypothesis \(q=q_0\), put \(a_\ell=v_\ell(I)\) and
+\(b_\ell=v_\ell(s)\). The formula holds iff all the following integer
+conditions on \(I,\Sha\) hold, with the specified local volume and
+dual indices.
+
+| Coefficient prime | Necessary and sufficient condition at \(q_0\) | Independent arithmetic information |
+|-------------------+-----------------------------------------------+------------------------------------|
+| 2 | \(2a_2-b_2=14+k_2+j_2\) | \(a_2\ge2\) from integral trace descent; \(j_2=1\) iff the explicit cubic unit \(-\theta\) lifts. |
+| 3 | \(2a_3-b_3=4\) | \(A\) is divisible by nine, so \(a_3\ge2\). The required \(b_3\) is twice the excess \(a_3-2\). |
+| 5 | \(2a_5-b_5=1+j_5\) | \(a_5\ge\max(1,j_5)\) by the common mod-five elliptic Selmer line and the dual lift. |
+| 7 | \(a_7=b_7=0\) already | Paper B proves \(I_7=I'_7=1\) and \(\Sha_7^{\rm BK}=0\). Thus the required equality \(2a_7=b_7\) is satisfied. |
+| 11 | \(2a_{11}=b_{11}\) | The entire local denominator \(11^3\) is accounted for at this place. Preserving this exponent in the global ratio requires the indicated cancellation. |
+| Every other prime | \(2a_\ell=b_\ell\) | There is no local multiplier at these primes. No global support bound is assumed beyond finiteness. |
+
+The exponent 13 has no derivation from the computed local factors.
+At coefficient 2 the off-diagonal factor at 11 contributes \(+2\),
+local torsion at 2 contributes \(+1\), and the two global torsion
+orders contribute \(-2\). The resulting known exponent is \(+1\).
+The remaining equation is
+\(1+k_2+j_2+b_2-2a_2=-13\). In contrast the exponent \(-3\) at 11
+comes directly from the split multiplicative diagonal comparison.
+
+Equivalently, using the proved \(I=180N\), \(N\in\mathbf Z_{>0}\),
+the recognized-center test reduces to
+\[
+                  N^2/s=2^{10+k_2+j_2}5^{j_5-1}.                     \tag{2}
+\]
+The second division of \(A\) at 3 absorbs the entire required factor
+\(3^4\) into \(180^2\). It leaves the condition \(b_3=2v_3(N)\).
+For a concrete conditional benchmark, if \(I=180\), \(s=1\) and
+\(q=q_0\), then agreement with (1) requires \(j_5=1\) and
+\(k_2=-10-j_2\in\{-10,-11\}\). This gives the two dyadic targets
+\(c_{2,2}=2^{-9},2^{-10}\) for that particular minimal-index,
+trivial-Sha scenario. Neither scenario supplies an independent local
+measurement. Assuming only the normalization and realization hypotheses, (1) is
+the exact test; passing (2) tests the arithmetic of \(q_0\). The
+geometric and analytic bounds give \(|q/q_0-1|<3.21\cdot10^{-49}\)
+with central vanishing. Rationality and exact recognition remain open.
+[[file:../C1342/report.org][Reviewed small-prime lower bounds]] · [[file:../C1341/report--stage-d.org][Reviewed regulator and interval]] · [[file:../C1345/report.org][Independent analytic enclosure]].
+
+[Seven-primary verdict.] The valuation of the arithmetic side is
+proved to be zero: the two Selmer bases agree, the discrete
+Shafarevich–Tate group is zero, and all local and torsion factors
+are seven-adic units. The candidate \(q_0\) has that valuation.
+A seven-adic valuation of the actual real ratio requires an
+algebraic identification (rational in this formulation). Proximity
+in the real absolute value gives no such valuation.
+[[file:../C1339/normalization.org][Discrete Selmer propagation]] · [[https://doi.org/10.5281/zenodo.24802771][Paper B, seven-primary leading-term section]].
+
+* Absolute dyadic volume: integral comparison check
+:PROPERTIES:
+:ID: org:01a2444f-3569-7291-b9ad-824484e4c429
+:ADDED: [2026-12-04 Fri 20:46]
+:END:
+
+The degree-six good model gives a specific ramified base on which to try
+an integral crystalline computation. In the convention
+\(\operatorname{HT}(\mathbf Q_2(1))=-1\), the target over this field has
+weights \(-3,-2,-1,0,1,2\). Three possible shortcuts have different
+obstructions:
+
+- Riedel's Theorem 1.1 and Corollary 1.2 identify the integral lattice
+  for a crystalline representation over an *unramified* base and in a
+  measure from \(D_{\exp}(T)\). Over \(\mathbf Q_2\) our representation
+  is not crystalline; the explicit good-reduction field is ramified.
+  [[https://arxiv.org/pdf/1609.07627][Riedel, Theorem 1.1]].
+- Du–Zhao give a localized prismatic Herr complex over ramified bases.
+  Theorem 6.4 gives an integral injection and a rational isomorphism in
+  the crystalline case. Remark 6.9 identifies the finite group as the
+  saturation of the image in integral Galois cohomology. Their integral
+  equality for weights in \([-r,0]\) does not apply to this mixed-weight
+  target. Twisting the extension twists its quotient \(\mathbf Z_2\)
+  as well. One would need the actual coefficient module, the image
+  compared with the Néron tangent lattice, its saturation on the base
+  subspace, and the descent index in the dyadic lemma.
+  [[https://arxiv.org/html/2611.37653v1][Du–Zhao, §6.2, Theorem 6.4 and Remark 6.9]].
+- The factorial formula for the syntomic correction \(C(\mathcal X,n)\)
+  in Theorem 7.2.2 of /The de Rham and the syntomic logarithm/ concerns
+  the full determinant for a smooth projective scheme over a number ring.
+  It does not provide the integral exponential image of this quintic
+  quotient with descent through bad reduction. The reciprocal
+  polarization coefficients \(1/\binom5i\) preclude extracting it by
+  treating the symmetrizing average as a dyadic integral projector.
+  [[https://arxiv.org/html/2603.21471v1][Theorem 7.2.2 and its definition of the correction]].
+
+Neither the finite rank certificates nor these comparison statements
+specify a numerical value of \(k_2\). This leaves the card's full local
+computation open.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a24446-69b2-761b-8c0d-f28f9aad5565
+:ADDED: [2026-12-04 Fri 20:36]
+:END:
+
+Run from the Othello root:
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c bash notes/C1346/verification/replay.sh
+#+end_src
+
+The [[file:verification/check.py][new control]] uses the existing Ergodis prime-field
+rank kernel on the dyadic polarized quotient. Enumeration of its four
+vectors checks the rank independently. The native rank kernel also verifies the three independent invariant halves
+at 11. Exact integer and fraction arithmetic checks their projected boundaries,
+the cubic field generator, the model substitution, reduction, basis scale
+and the scalar simplification. The same command verifies the existing
+native/Evolve and integer-minor certificates at 11, the mod-four
+torsion and the cycle-lattice defects. Python supplies the rational
+and polynomial arithmetic outside the finite rank kernel. No L-value
+or regulator enters this replay. See [[file:verification/certificate.txt][outputs]],
+[[file:verification/SHA256SUMS][hashes]] and [[file:verification/BYTES][byte counts]].
+
+| Structural question (ej / tt) | Result or remaining input |
+|--------------------------------+---------------------------|
+| Can duality give the missing dyadic determinant? | The full local cohomology lattices have index four, and the finite lattices have index two. This fixes their ratio in common coordinates. Both volumes still admit a common undetermined scale in this calculation. |
+| Can the local dual index be seen globally? | The global quotient embeds in a single explicit unit line. The nonzero class remains nonzero at two; realizing it by a global finite quintic class remains open. |
+| Does potential good reduction recover the scale? | The explicit degree-six model gives a tangent change of determinant valuation six. Restriction/corestriction leaves a descent correction of at most three binary exponents once the integral lattice upstairs is known. The absolute integral lattice on the restricted subspace remains open. |
+| Are the two denominator exponents equally well explained? | Eleven is local, subject to global index–Sha cancellation. At two the known terms give \(+1\); the target \(-13\) requires the first row of the criterion. |
+| What would give a numerical iff in just the global indices and Sha? | Compute the absolute dyadic exponential volume. The two cycle comparison indices \(I,I'\) then suffice; if using only \(I\), one also needs \(j_2,j_5\). An exact analytic recognition is separately necessary to replace the actual ratio by \(q_0\). |

@@ -1,0 +1,259 @@
+#+title: Referee report — Dyadic comparison for the monomial quintic lattice
+#+date: 2026-12-04
+
+* Summary and contribution
+
+The submission proves an exact comparison between the integral finite
+cohomology lattices for the monomial symmetric fifth power and its actual
+Tate dual at 2. The comparison is \([A:A']=2\), not merely an upper bound.
+It also exhibits a degree-six extension giving good supersingular reduction,
+computes the determinant of the associated change of tangent reference
+basis, and bounds the remaining restriction–corestriction defect by three
+powers of 2. It explicitly leaves the absolute exponential volume open.
+
+My assessment is that these results are mathematically sound, subject to the
+stated imported local Galois calculation and normalization. I found no
+incorrect new proof. In particular, the torsion terms in the comparison are
+accounted for, the homological basis-change direction is correct, and the
+bound for the non-Galois extension is valid. These results do not determine
+\(k_2\), \(k_B\), or the numerical dyadic Tamagawa factor.
+
+This was a fresh review of dyadic.org and its cited normalization and local
+Galois material. I did not consult earlier reviews. I checked the small
+algebra independently rather than relying on the verification script being
+packaged with the submission.
+
+* Significance and scope
+
+The strongest result is the exact finite-lattice index. It combines a small
+residual calculation with integral local duality and the self-annihilating
+rational finite condition. That combination supplies information which does
+not follow from the inclusion of coefficient lattices alone. The explicit
+good model is also useful: it replaces an abstract potential-good-reduction
+assertion by a concrete extension and equation, and identifies a reference
+basis determinant without confusing it with an arithmetic lattice volume.
+
+The mathematical contribution is nevertheless narrow. The argument uses
+standard duality and restriction–corestriction machinery, specialized to one
+representation. It is useful as a lemma or technical note supporting a
+larger calculation. On the material submitted, I would not regard it as a
+completed determination of the local factor or as a substantial standalone
+journal article. I have not conducted a priority search and make no claim
+that these specialized results are new in the literature.
+
+* Correctness
+
+** The rational finite space and the stated target
+
+Given the imported assertion that wild inertia acts by a nontrivial scalar
+on the potentially crystalline Weil–Deligne representation, there are no
+inertia invariants, and the crystalline module over the base field vanishes.
+The Bloch–Kato exponential therefore identifies the stated tangent quotient
+with rational finite cohomology. Its dimension is three. The formula
+\(c_{2,2}=2^{1+k_2}\) is consistent with the explicitly imported measure
+convention, Euler polynomial 1, and local torsion order 2. This is a
+normalization identity, not a computation of its right-hand side.
+
+The local Galois reference supplies torsion order 2 for both the primal and
+actual dual lattices, not just for the primal. This matters in the following
+argument. Its mod-four scalar acts as minus the identity modulo four in
+both functorial lattice constructions, so invariant cosets are killed by
+2; its residual calculation then gives their order. I found no inconsistency
+between that input and the lattice conventions of the submission.
+
+** The coefficient quotient and cohomological index
+
+The polarized dual sublattice has generators with binomial multipliers
+\(1,5,10,10,5,1\). Over \(\mathbf Z_2\), only the two middle
+multipliers contribute to the quotient, so \(Q\) has order four and is
+killed by 2. This conclusion uses the actual dual and would not be correct
+if one silently substituted another copy of the monomial lattice.
+
+For an independent residual calculation, take the order-three element
+\(x\mapsto y,\ y\mapsto x+y\). On the surviving classes of
+\(x^3y^2,x^2y^3\), its matrix is
+\[
+ \begin{pmatrix}0&1\\1&1\end{pmatrix}.
+\]
+Subtracting the identity gives an invertible matrix over \(\mathbf F_2\).
+I also checked directly that the binomial sublattice is stable for this
+substitution. Thus neither \(Q\) nor its Tate dual has invariants under
+this element, and hence neither has local invariants. The mod-two
+cyclotomic twist is trivial. Local duality and the Euler characteristic
+then give \(H^2(F,Q)=0\) and \(|H^1(F,Q)|=4\), as asserted.
+
+There is no missing torsion correction in passing to free cohomology. The
+zero invariant kernel makes the map
+\((V/T')^{G_F}\to(V/T)^{G_F}\) injective; the imported equal orders make
+it an isomorphism. Since rational invariants vanish, these groups identify
+with the respective torsion subgroups of integral \(H^1\). Applying the
+same reasoning to the dual inclusion gives the isomorphism on \(H^2\).
+The coefficient long exact sequence consequently gives a cokernel of order
+four on integral \(H^1\), and the torsion isomorphism leaves that same
+cokernel on the free lattices. Thus \([M:M']=4\) is justified.
+
+** Integral pairing and the square-root step
+
+The free quotients of the two integral \(H^1\) groups pair perfectly over
+\(\mathbf Z_2\). The possible torsion contributes through the neighboring
+terms of integral duality; it does not destroy this perfect pairing on free
+quotients. The rational finite spaces are exact mutual annihilators under
+the rational pairing. This is the relevant assertion of
+[[https://math.stanford.edu/~conrad/BSDseminar/refs/BKTamagawa.pdf][Bloch–Kato, Proposition 3.8]].
+The rational polarization identifies the two finite spaces used here.
+
+For clarity, saturation is used within each ambient lattice: \(A\) is
+saturated in \(M\), and \(A'\) is saturated in \(M'\). It is not an
+assertion that \(A'\) is saturated in \(A\). Perfectness and saturation
+make the restriction maps onto the respective integral duals surjective,
+with kernels precisely the finite intersections. They give
+\(M/A\simeq(A')^*\) and \(M'/A'\simeq A^*\).
+The quotient-index identity is therefore
+\[
+ [M:M']=[A:A']\,[(A')^*:A^*]=[A:A']^2.
+\]
+Together with the preceding order-four calculation, this proves
+\([A:A']=2\). No division by 2 inside an integral pairing is used, so the
+residue characteristic does not invalidate this step.
+
+** Good reduction and the direction of the basis change
+
+The degree and ramification assertions are correct. The cubic extension
+is totally ramified by Eisenstein, and \(F(i)/F\) is ramified quadratic.
+Their coprime degrees give degree six for their compositum. The ramification
+index is divisible by both 3 and 2 and cannot exceed six, so the residue
+field is \(\mathbf F_2\).
+
+The original equation, recovered from the local reference, is
+\(y^2=x^3-x^2-77x+289\). After the first substitution the cubic is
+\(g(x')=x'^3+x'^2-77x'-289\), and direct expansion gives
+\[
+ g(1+z)=z^3+4z^2-72z-364.
+\]
+Combining this with \((2+4Y)^2=4+16Y+16Y^2\) and \(\pi^3=2\)
+gives exactly the displayed integral good equation. Independently, the
+original Weierstrass discriminant is \(-340736=-2^8 11^3\), and the
+second change divides it by \((\pi^2)^{12}=2^8\). The resulting
+unit discriminant proves good reduction. The special fiber has affine
+points \((1,0),(1,1)\) and the point at infinity, hence trace zero and
+supersingular reduction.
+
+The sign of the scaling is also correct. With
+\(u=\pi^2\), and invariant differentials in the displayed equations,
+one obtains the more explicit identity
+\[
+ \omega_{\rm old}=i u^{-1}\omega_{\rm good}.
+\]
+A Serre-dual complementary covector therefore has opposite diagonal scale,
+up to a triangular change. Passing to the dual homological basis reverses
+these scales. The tangent monomials with exponents 5, 4, 3 in the
+differential-dual vector have diagonal scales \(u^5,u^3,u\), up to units.
+Their determinant has valuation 6, as stated. Had the calculation been made
+in the covector basis without dualizing, its sign would have been reversed.
+The submission avoids that error.
+
+** Descent and the absolute volume
+
+Restriction is injective on rational base cohomology because corestriction
+composed with restriction is multiplication by six, which is invertible
+rationally. Corestriction preserves integral cohomology and the rational
+finite condition. Therefore an element of \(B\) has six times its base
+class in the integral finite image, proving \(6B\subseteq A\subseteq B\).
+Normality of the extension is not needed.
+
+Since 3 is a unit in \(\mathbf Z_2\), these inclusions imply
+\(2B\subseteq A\subseteq B\). In particular \(B\) is a lattice and
+\(B/A\) is an elementary abelian group of rank at most three. The stated
+bounds on the index and the logarithmic volumes follow with the correct
+sign. They refer to the three-dimensional base space, not the full
+cohomology over the extension.
+
+None of this identifies an absolute lattice in the chosen tangent
+coordinates. The index \([A:A']=2\) fixes only the ratio of its two
+volumes. The good-model determinant relates reference bases; it does not
+identify the inverse exponential image of integral finite cohomology.
+Likewise, the descent estimate is relative to the unknown \(k_B\).
+Consequently no numerical value, or absolute numerical interval, for
+\(k_2\) follows from the proved results.
+
+I checked the hypotheses in
+[[https://arxiv.org/html/2603.26035v1][Čoupek–Gazaki–Marmora, Theorem A]]:
+the strongly divisible extension comparison has the stated small-weight
+restriction. A twist preserves weight width five, so it cannot satisfy
+that restriction at 2. The all-height Breuil–Kisin exactness assertion does
+not itself furnish the required coordinate comparison. I also checked the
+scope of [[https://arxiv.org/html/2605.11100v1][Dummigan–Golyshev–de Jeu–Kerr, §6]];
+it is not a ready-made rank-six symmetric-power comparison. I could not
+retrieve the linked Dummigan–Watkins PDF through the available web tool,
+so I have not independently rechecked the precise bound quoted for its
+Proposition 4.2. No new proof in this submission depends on applying it.
+
+* Exposition and organization
+
+The note is concise and logically ordered. Its separation of proved
+comparisons from the open absolute normalization is especially important
+and is maintained consistently. It does not overstate what the good model
+or duality calculation achieves.
+
+For independent circulation, however, it depends too heavily on neighboring
+project files. The curve equation, the exact dual embedding, and the two
+local torsion orders should appear explicitly in the opening setup. The
+external project ledger can remain the source of the broader normalization,
+but a reader should not have to reconstruct the elliptic curve before
+checking the change of variables.
+
+* Major comments
+
+1. The absolute exponential volume remains the main unresolved arithmetic
+   quantity. The submitted statements acknowledge this correctly. Any use
+   of the note as completion evidence for a numerical local factor must be
+   rejected. Completing that objective requires an integral comparison on
+   the restricted subspace and its descent index, or a direct comparison
+   over the base field. A reference-basis determinant is insufficient.
+
+2. The local index theorem should state its imported hypotheses explicitly:
+   the specified polarization, vanishing rational invariants, both torsion
+   orders, and the residual order-three action. They are available in the
+   cited material, and I do not see a mathematical gap once they are included.
+   Making them visible would distinguish the new proof from its inputs and
+   make the statement portable.
+
+3. For a standalone journal submission, the authors should explain what
+   wider theorem this local comparison supports and what novelty is claimed.
+   The present note is a sound partial result of modest scope; it does not
+   by itself establish the stronger arithmetic computation motivating it.
+
+* Minor comments
+
+1. Replace “saturated sublattices \(A'\subset A\)” by “\(A'\) and \(A\)
+   are saturated in \(M'\) and \(M\), respectively.” The current intended
+   meaning is correct but the wording can suggest a false saturation claim.
+
+2. State \(\omega_{\rm old}=i u^{-1}\omega_{\rm good}\) and specify that
+   the displayed tangent scales express the old homological basis in the
+   good basis. This makes the determinant direction immediately checkable.
+   If a Haar-volume consequence is subsequently written, recall that a
+   determinant of valuation 6 scales volume by \(2^{-6}\) under the
+   corresponding normalized absolute value, not by \(2^6\).
+
+3. Spell out that the torsion order-two assertion in the setup applies to
+   \(V/T'\) as well as \(V/T\). The proof currently obtains this from
+   the linked local calculation, but the second order first appears in the
+   middle of the argument.
+
+4. The elementary order-three quotient matrix can be printed directly. It
+   makes the residual calculation readable without the finite replay and
+   leaves the replay as a useful independent control.
+
+* Editorial recommendation
+
+Accept the mathematical comparisons as a partial technical note, with
+minor expository revisions. I found no defect requiring withdrawal of a
+proved assertion. The exact local index is 2; the good model and determinant
+valuation are correct; and the descent defect is bounded by three powers
+of 2. The absolute exponential volume is still undetermined.
+
+For a journal decision on this document alone, I would request substantial
+expansion of its mathematical context and contribution before recommending
+publication as a standalone article. That reservation concerns scope and
+significance, not a discovered error in the new proofs.
