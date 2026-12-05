@@ -1,0 +1,271 @@
+#+title: C1354 Stage 1 — archimedean source term for the BST cycles at t = 5/2 (route memo)
+#+date: 2026-12-05
+
+* Summary
+
+Sources: one literature source (Gu) was read in part at first hand; every other source is
+secondary only, through C1351 or the heights note. None was read at full text.
+
+1. *Verdict: GO for Stage 2, gated on one exact scalar.* The source term of the first BST normal
+   function is a rational function on BST's \(a\)-line with at most three coefficients. A real
+   monodromy pilot in double precision, not certified, pins it up to one real scale:
+   \[ g(a)=\lambda\,\frac{4a^2+29a+34}{a-2}\qquad(\text{frame } \omega=dx/y \text{ of BST (4.1)}). \]
+   The second cycle's source follows from this one by \(t\mapsto1/t\) and the isogeny \(\psi\), so
+   it adds no unknown.
+2. *The exact missing input is \(\lambda\).* Equivalently it is the residue \(108\lambda\) of \(g\)
+   at \(a=2\), which is the first derivative of the normal function where \(C_a\) becomes a double
+   conic. The regulator scales as \(\lambda^4\), so \(\lambda^2\) must be exact. Section 3.4 gives
+   a derivation route for it, the analogue of the Sym^5 chordal branch value 75/64, and a fallback.
+3. The structure is much closer to Sym^5 than C1351 expected. The \(t\)-line is the reciprocal
+   line: \(a(1/t)=-3-a(t)\). The double-conic point \(a=2\) sits at \(t=\infty\). This is the
+   hyperelliptic analogue of the chordal degeneration, and the Ceresa class vanishes there, which
+   gives an AA anchor. The self-reciprocal points \(t=\pm i\) have \(a=a'=-3/2\), a CM fibre, which
+   gives an AB anchor as in the self-reciprocal-fibre proposition of the heights note. BB is 64
+   times the AA potential at \(a'=-19/3\) (provisional factor, see section 2).
+4. The finite-height claim in C1351 holds as far as Gu's paper goes. Gu's Theorem 1.3 holds for
+   every cycle dimension \(d\) (read). Reduction to the Tate skeletons at 3 and 13 is the project's
+   own sum-divisor deduction, not a statement in Gu. It is plausible but unproved for \(d=1\).
+5. New structural fact (proved here by representation theory, section 2.3). The
+   \(\mathrm{Aut}(C_a)\)-invariant part of the primitive \(\wedge^3H^1(C_a)\) is exactly
+   \(\mathrm{Sym}^3H^1(E_a)\). So BST's projected first cycle carries the whole Ceresa class of
+   \(C_a\), and Zhang's Gross–Schoen formula gives an independent route to the diagonal entries.
+6. Stage 2 effort is about 0.35–0.75 of the Sym^5 heights effort, down from C1351's 0.4–0.9. The
+   source package has shrunk to deriving \(\lambda\) plus certified versions of the bound and the
+   fit. The frame comparisons at 3, 13 and the target's other primes are now the main risk.
+
+* 1. The BST construction at t = 5/2
+
+From C1351 §1 (BST read in part there). None of it was re-read here.
+
+| Item                | Value at \(t=5/2\)                                                                                                               |
+|---------------------+----------------------------------------------------------------------------------------------------------------------------------|
+| Parameters          | \(a=(2t^2+5)/(t^2-1)=10/3\), partner \(a'=-3-a=-19/3=a(2/5)\)                                                                     |
+| Elliptic curve      | \(E_{10/3}\) = [1,1,0,1,0], conductor 39, nonsplit \(I_1\) at 3, split \(I_1\) at 13 (PARI, C1351 bundle)                       |
+| Variety, motive     | \(W=E^3\), Gross–Schoen projector \(P\) with \(P_*H^3(W)\simeq\mathrm{Sym}^3H^1(E)\)                                              |
+| Curves              | \(C_a: x^4+y^4+z^4+a(x^2y^2+y^2z^2+z^2x^2)=0\), genus 3, at \(a=10/3\) and \(a'=-19/3\)                                           |
+| Cycles              | \(A=P_*\Xi_a\), \(\Xi_a=\varphi(C_a)-[-1]_*\varphi(C_a)\); \(B=\psi_*P_*\Xi_{a'}\), \(\psi=\phi^3\), \(\deg\phi=4\)                |
+| Codimension, field  | 1-cycles in a threefold (codimension 2); both over \(\mathbf Q\) since \((a-2)(a+5)=49t^2/(t^2-1)^2\) (checked, =family_data.out=) |
+| Height pairing      | Gu's Fourier-type pairing on \(E^3\) with canonical adelic metrics; \(E^3\) is semistable over \(\mathbf Q\)                      |
+
+* 2. What the archimedean height needs, and what transfers
+
+** 2.1 Geometry of the parameter lines (exact, =family_data.out=)
+
+In the BST model rescaled by \(c=a^2-4\) (\(X=cx\), \(Y=cy\), the same \(dx/y\)):
+\(Y^2=X^3+2a(a-2)X^2+(a-2)^2(a+2)^2X\), with
+\(\Delta=-256(a-2)^6(a+1)(a+2)^4\) and \(c_4=16(a-2)^2(a^2-12a-12)\).
+
+| \(a\)     | Fibre type   | Plane quartic \(C_a\)                   | \(t\)-preimage            | Role                                     |
+|-----------+--------------+------------------------------------------+---------------------------+------------------------------------------|
+| \(-1\)    | \(I_1\)      | four nodes (\(\tfrac12\sum(x^2-y^2)^2\)) | \(t^2=-4/3\)              | multiplicative cusp                      |
+| \(-2\)    | \(I_4\)      | four lines                               | \(t^2=-3/4\)              | multiplicative cusp                      |
+| \(\infty\)| \(I_1\)      | trinodal quartic                         | \(t=\pm1\)                | multiplicative cusp                      |
+| \(2\)     | \(I_0^*\), \(j=0\) | double conic \((x^2+y^2+z^2)^2\)   | \(t=\infty\) (branch)     | hyperelliptic limit; analogue of chordal |
+| \(-3/2\)  | smooth, CM   | smooth                                   | \(t=\pm i\) (fixed by \(t\mapsto1/t\)) | self-reciprocal anchor       |
+
+The Euler numbers \(1+4+1+6=12\) give a rational elliptic surface, BST's \(X_1(4)\)-type line.
+Because \(a(1/t)=-3-a(t)\), the \(t\)-line is the reciprocal line of the pair. The map
+\(t\mapsto a\) has its branch points at \(t=0\) (\(a=-5\)) and at \(t=\infty\) (\(a=2\)).
+
+** 2.2 Ingredient map (Sym^5 heights note → BST Sym^3)
+
+| Ingredient                  | Sym^5 / 176c2 (heights note)                                         | BST Sym^3, \(t=5/2\)                                                                                                    | Status                         |
+|-----------------------------+----------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------+--------------------------------|
+| Normal-function system      | \(\mathrm{Sym}^5\) of the \(2\times2\) period system; \(v_i'=s_iw\)   | \(\mathrm{Sym}^3\) of the Gauss–Manin system in =monodromy_rank.py=; \(w=(p^3,p^2q,pq^2,q^3)\)                           | transfers, rank 4              |
+| Source degree bound         | Comparison 1: admissibility at the cusps, parity at two branches     | Same argument with a unipotent block of length 4 and one branch (§3.1)                                                 | hand derivation; proof to write |
+| Existence and reality       | Leray class, monodromy coboundary, real part (twist 3)               | Same, imaginary part (twist 2); the pilot confirms that only this variant has a kernel                                   | transfers                      |
+| Coefficient isolation       | 4 complex unknowns; 18×14 interval system; two branch values         | 3 real unknowns; 12×7 system, kernel of dimension 1 (pilot)                                                             | numerical, not certified       |
+| Integral lattice          | \(D_{\rm src}=2\cdot3840\cdot60\cdot120\)                             | Analogue with signed group order 48 and \(\mathrm{Sym}^3\) gauge factors; needed only to separate the ratio 17/2, 29/4 | to derive                      |
+| Absolute scale            | Chordal branch value 75/64 (contraction on \(W_2(C)\))               | Double-conic branch value: contraction of the velocity along the hyperelliptic limit curve (§3.4)                       | *missing input*                |
+| AA anchor                 | Chordal anchor, potential 0                                          | \(a=2\): the Ceresa cycle of a hyperelliptic curve based at a Weierstrass point is 0; real path 2 → 10/3 has no singular point | transfers; base point to check |
+| AB anchor                 | Self-reciprocal CM fibre \(u=3\sqrt{-3}\), zero arc                  | \(t=\pm i\), \(a=a'=-3/2\) (CM); expect a zero arc on \(\lvert t\rvert=1\)                                               | expected to transfer           |
+| BB                        | \(1/243\) of the reciprocal AA potential                             | \(h(B,B)=h(A_{a'},\psi^*\psi_*A_{a'})\); with \(\phi^*\mathcal O([0])\simeq\mathcal O(4[0])\) this gives a factor 64 (provisional) | provisional                    |
+| Green transport           | Taylor-ball Chen integrals, 210–240 digits                           | Same code with sym_three; lower dimension, shorter paths                                                                | transfers                      |
+| Frame comparisons         | G2 (exceptional line at 11), G3 (dyadic disk, ternary node)          | Family-frame scalars at \(t=5/2\): primes 3, 13, and any prime where the \(t\)-family model or \(\psi\) is bad at the target (2, 5, 7 to be checked) | new; main risk                 |
+
+** 2.3 The Ceresa class lies entirely in the BST piece (proved here)
+
+The group \(G\) of signed coordinate permutations acts on \(C_a\), giving \(S_4\) in
+\(\mathrm{PGL}_3\). It acts on \(H^0(K_C)\), the linear forms, through its determinant-one lift
+(the rotation representation \(W\), \(\det W=1\)). With \(H^1(C)\simeq H^1(E)\otimes W\), the
+\(G\)-invariants of \(\wedge^3H^1(C)=\mathrm{Sym}^3H\otimes\wedge^3W\oplus(H\otimes\det H)\otimes
+S_{21}W\) are \(\mathrm{Sym}^3H\). This holds because \(W\otimes\wedge^2W\simeq W\otimes W\) contains
+the trivial representation once, and that copy is \(\wedge^3W\), so \(S_{21}W\) has none. Also
+\((H\otimes W)^G=0\), so the primitive quotient changes nothing. The Ceresa Abel–Jacobi class is
+\(\mathrm{Aut}\)-invariant. Hence it lies in the BST \(\mathrm{Sym}^3\) piece.
+
+Consequences:
+- The archimedean normal function of \(A\) is the Ceresa normal function of the quartic pencil.
+- Zhang's formula, quoted as Gu's Theorem 1.2, expresses the self-height of the Ceresa class
+  through an intersection on \(\mathrm{Jac}(C)\). Its explicit form brings in the archimedean
+  invariants of the single Riemann surface \(C_{10/3}(\mathbf C)\). This is an independent check
+  route for \(h(A,A)\) and \(h(B,B)\), but not for \(h(A,B)\), and those invariants are not
+  computable with certification today.
+
+* 3. The source term
+
+** 3.1 Degree bound (hand derivation; analogue of Comparison 1 in the heights note)
+
+Canonical gauge: \(\nabla\tilde\nu=g(a)\,\omega^3\,da\). Write
+\(v=\sum_{i=0}^3a_ie^{3-i}B^i\) and \(\nabla v\in F^1\), so the gauge equations are
+\(D_\tau a_i+(4-i)a_{i-1}=0\) and \(I=D_\tau a_0=-D_\tau^4a_3/6\).
+- At the multiplicative cusps \(-1,-2\), admissibility gives \(I=O(q_c)\). The minimal models are
+  nodal (\(x(x+3)^2\) and \(x^2(x+16)\)), so \(\omega\) is a unit there and \(g\) is regular.
+- At \(\infty\), with \(X=a^2X'\), the model is \(x(x+1)^2\) and \(\omega=w\,\omega'\). The source
+  becomes \(-g\,w\,dw\,\omega'^3\), so \(\operatorname{ord}_\infty g\ge-1\).
+- At \(a=2\), on \(s^2=a-2\), the model \(X'^3+4X'^2+16X'\) is smooth and
+  \(\omega=s^{-1}\omega'\). The Higgs field has a simple zero in \(s\). The odd lift has
+  \(\operatorname{ord}a_3\ge3\), because the holomorphy of \(a_2=-D_\tau a_3\) excludes \(s^1\). So
+  \(\operatorname{ord}_s(I\,d\tau)\ge-4\). The source in the good frame is
+  \(2g\,s^{-2}\,ds\,\omega'^3\), which gives \(\operatorname{ord}_{a=2}g\ge-1\).
+Hence \(g=(c_0+c_1a+c_2a^2)/(a-2)\) with \(c_i\in\mathbf Q\). This assumes that \(A\) is defined over
+\(\mathbf Q(a)\), with no degeneration of \(\varphi\) off \(\{-1,\pm2,\infty\}\). That is a check for
+package B.
+
+** 3.2 Pilot: monodromy coboundary system (=pilot/monodromy_rank.py=)
+
+Base point \(a=-1.5\), with real roots, periods from tanh-sinh quadrature at 30 digits. Loops run
+around \(-2,-1\) (circles) and around \(2\) (a stem in the upper half-plane). The integration is
+DOP853 with rtol \(10^{-13}\).
+- Recovered monodromies: \(\begin{psmallmatrix}1&0\\-4&1\end{psmallmatrix}\) (\(I_4\)),
+  \(\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}\) (\(I_1\)), \(-I\) (\(I_0^*\)). They are integral
+  to \(10^{-13}\), and \(\lvert N w_0-w_1\rvert\le5\cdot10^{-11}\).
+- Imaginary-part system (twist 2, the correct one for codimension 2): singular values
+  2.30, then \(9.0\cdot10^{-13}\). The kernel has dimension 1.
+- Real-part system (twist 3, wrong for this case): smallest singular value \(2.1\cdot10^{-2}\), so
+  there is no kernel. This is the control.
+- Kernel ratios: \(c_0/c_2=8.50000000000004\) and \(c_1/c_2=7.24999999999988\), which are
+  \(17/2\) and \(29/4\) to \(4\cdot10^{-14}\) and \(1.2\cdot10^{-13}\).
+- Enlarged basis (=monodromy_rank_enlarged.py=), adding \(a^3/(a-2)\), \((a-2)^{-2}\), \((a+1)^{-1}\)
+  and \((a+2)^{-1}\): the kernel grows to dimension 3, and the extra directions use the
+  inadmissible \((a-2)^{-2}\) and \((a+2)^{-1}\) terms. The degree bound is therefore load-bearing,
+  as it was in Sym^5.
+
+** 3.3 What this does and does not establish
+
+Under the bound of §3.1, any admissible geometric source on the \(a\)-line lies in a
+one-dimensional real space. BST's first cycle is not torsion, so its source spans that space,
+which numerically is \(\lambda(4a^2+29a+34)/(a-2)\). This is a numerical observation in double
+precision, not certified. Stage 2 must repeat it in ball arithmetic and separate the ratios with an
+integral denominator, as the heights note does with \(D_{\rm src}\).
+
+** 3.4 The missing scalar λ: derivation route and fallback
+
+- *Primary route: branch derivative at \(a=2\).* On \(s^2=a-2\) (equivalently \(s\approx\sqrt7/t\)) the
+  quartic is \(Q_0^2+(a-2)G\), with \(Q_0=x^2+y^2+z^2\) and \(G=\sum x^2y^2\). Its stable limit is the
+  genus-3 hyperelliptic double cover of the conic \(Q_0=0\) branched at \(Q_0=G=0\), whose Jacobian
+  is isogenous to \(E_2'^3\) with \(j=0\).
+  The first \(s\)-derivative of the normal function is the contraction of the normal velocity of
+  the limit curve against a closed (2,1) test form. This is the curve analogue of the "normalized
+  contractions" (−25/24 and 75/64) in the marked-source proof of the heights note. It is exact
+  algebra on one hyperelliptic curve with octahedral symmetry, and it is smaller than the Sym^5
+  computation on the ordered square. The residue is \(108\lambda\).
+- *Fallback:* evaluate the Ceresa Abel–Jacobi pairing with
+  \(\omega_1\wedge\omega_2\wedge\omega_3\) at one smooth fibre by the iterated-integral
+  (harmonic-volume) formula. Here \(\omega_k\) are the pullbacks of the elliptic differential under
+  \(\pi,\pi\sigma,\pi\sigma^2\). Then fix \(\lambda\) through the integral lattice. This is
+  certifiable with ball arithmetic but heavier.
+- *Lead only:* the Collino–Pirola infinitesimal invariant of the genus-3 Ceresa normal function
+  (§ Sources, row 4) may give \(\lambda\) in closed form for the pencil \(F+aG\).
+
+* 4. Finite heights: the C1351 claim checked
+
+- Gu, Theorem 1.3 (read): for any pure-dimension-\(d\) cycle \(V\) on \(A\),
+  \(h_{BB,F}(\mathrm{Ce}(V))=\frac{(-1)^d}{(2d+1)![K:\mathbf Q]}\widehat Q^{2d+1}\cdot[V\times V]\). At
+  \(d=1\) the factor is \(-1/6\), which matches Theorem 1.2 (Zhang, curve case). Corollary 1.6 gives
+  the bilinear and family versions, which cover \(h(A,B)\). Admissible extensions use
+  Künnemann's semistable models (Gu §2.1). \(E^3\) is semistable over \(\mathbf Q\), so no base
+  change is needed, except the unramified quadratic one at 3 for the nonsplit Tate skeleton.
+- "Only 3 and 13 contribute" is not in Gu. It is the project's sum-divisor reduction
+  (the heights note's Gu-reduction proposition, read in C1351, not re-read here) applied at
+  \(d=1\), \(g=3\), with signed group order 48. Good primes of \(E\) contribute zero after Gauss-point
+  normalization, regardless of the reduction of \(C_a\). This is why the double conic mod 5
+  (C1351) is harmless. Status: the transfer is plausible and checked at the level of argument
+  shape; a written \(d=1\) proof is still owed (C1351 package C).
+
+* 5. Precision and analytic cost
+
+- Target: a 50-digit regulator, as in C1345, so a 50-digit \(\kappa/R\) recognition band.
+- Archimedean side: about 60-digit potentials. The Sym^5 transport ran at 210–240 digits only
+  because of polar gauges and long paths. Here the system is 4-dimensional, AA uses the real
+  segment \(2\to10/3\), and BB and AB use short complex paths. The expected cost is minutes.
+- Analytic side: \(L''(\mathrm{Sym}^3E,2)\) at 50 digits needs about 29.5k terms, or 114k at 100
+  digits (PARI lfuncost, C1351 bundle, not rerun). That is seconds uncertified. For a certified
+  value: the merged ergodis-private C1621 kernel encloses symmetric-power values, and derivative
+  support is in C1624. Both are as stated by the supervisor; neither was inspected here. Stage 2's
+  analytic half waits on C1624 and the archimedean half does not.
+
+* 6. Proved / imported / numerically checked
+
+| Class                     | Items                                                                                                                                              |
+|---------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------|
+| Proved here (exact)       | Kodaira data and frames on the \(a\)-line; the \(t\)-line identities (=family_data.out=); \(\mathrm{Aut}\)-invariant part = \(\mathrm{Sym}^3\) (§2.3)        |
+| Derived by hand, unwritten | Degree bound \(g=(c_0+c_1a+c_2a^2)/(a-2)\) (§3.1); BB factor 64                                                                                    |
+| Imported                  | Gu Thm 1.3 and Cor 1.6 (read); Künnemann models (via Gu); admissibility and Saito filtered comparison (as used in the heights note); BST construction (via C1351) |
+| Numerical, not certified  | 1-dimensional kernel; ratios 17/2 and 29/4; monodromy matrices (=monodromy_rank.out=)                                                               |
+| Missing                   | \(\lambda\) (§3.4); base-point check for the AA anchor; frame comparisons at the target's primes                                                    |
+
+* 7. Go/no-go and Stage 2 plan
+
+*GO*, gated on \(\lambda\). Recommended Stage 2 order:
+1. Derive \(\lambda\) by the double-conic contraction. If that stalls, use the fallback. If neither
+   gives an exact \(\lambda^2\), stop: NO-GO for the full comparison. The diagonal ratio
+   \(h(B,B)/h(A,A)\) and the finite matrix remain as side results.
+2. Write the degree-bound proof, certify the coboundary fit in balls, and separate the ratios with
+   the integral lattice. This is small.
+3. Package B (explicit \(\varphi\), \(\phi\), base points, the factor 64) and finite heights at 3
+   and 13 (C1351 package C).
+4. Transport AA, BB and AB with the anchors of §2.2, then do the frame comparisons. This carries
+   the highest risk.
+5. \(L''(2)\) once C1624 lands, then the recognition band and a cold review.
+Effort: about 0.35–0.75 of the Sym^5 heights effort (C1351 estimate 0.4–0.9, with package D cut
+from 0.15–0.30 to about 0.08–0.15).
+
+* Mystery ledger
+
+| Feature                                                                   | Status                                                                                                                         |
+|---------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------|
+| Numerator \(4a^2+29a+34\), discriminant \(297=3^3\cdot11\)                 | Open. It depends on the frame (\(\omega\) rescalings multiply \(g\) by cubes), so the 11 may not be intrinsic. Recompute in a minimal frame in Stage 2 |
+| Kernel exactly 1-dimensional with 3 unknowns and 12 equations             | Settled numerically; explained by the rank-1 space of admissible real classes. No mystery                                      |
+| Whole Ceresa class lands in BST's piece                                    | Settled (§2.3)                                                                                                                 |
+
+* Reproducibility
+
+Bundle =notes/C1354/pilot/=: =family_data.py/.out= (exact, sympy), =monodromy_rank.py/.out=
+(pilot), =monodromy_rank_enlarged.py/.out= (enlarged basis), =versions.txt=, =SHA256SUMS=. Replay
+from that directory:
+=uv run -q --with sympy --with numpy --with scipy --with mpmath python <script>.py=. Each script
+runs in under a minute and well under 1 GiB.
+
+Why not Ergodis: Ergodis has no ODE integration, elliptic-period or numerical-SVD layer (a
+bounded search of =~/src/ergodis= for these found none). Why not PARI: the pilot needs complex ODE
+transport along loops, so Python with scipy and mpmath was used. Both scripts are uncertified
+double-precision or exact sympy computations. Nothing here is paper-facing. An independent replay
+does not yet exist; Stage 2's ball-arithmetic fit is meant to provide one.
+
+* Sources (read depth)
+
+Full-text count: 0 of 5 named literature sources.
+
+| # | Source                                                                                     | Read depth                                                                                                       | Access                                                                                              |
+|---+--------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------|
+| 1 | K. Gu, /The Beilinson–Bloch heights of generalized Ceresa cycles/, arXiv:2609.33223v2       | partial: §1 (Thm 1.2, Thm 1.3, Cor 1.6, Cor 1.8) and §2 (pp. 1–5); later section headings only                     | cache key =arXiv:2609.33223=, SHA-256 =e0415711f5181a2bab22fdb8c6881a608d9056a55992eb5be53098dfbea2ca73= (pdftotext) |
+| 2 | Buhler–Schoen–Top, J. reine angew. Math. 492 (1997) 93–133                                  | secondary only: C1351 report §1–§2 (C1351's own depth: partial, OCR plus page images for Table 9.3)               | not opened here                                                                                     |
+| 3 | S.-W. Zhang, Gross–Schoen cycles and dualising sheaves (Invent. Math. 2010)                 | secondary only: Gu §1, Theorem 1.2 (partial read, row 1). The explicit archimedean-invariant form is not consulted | not opened                                                                                          |
+| 4 | Collino–Pirola, infinitesimal invariant of the genus-3 Ceresa normal function               | secondary only: C1351 row 3, itself abstract/metadata only (search snippets). Lead only                          | not fetched                                                                                         |
+| 5 | Künnemann (semistable regular models, admissible extensions)                               | secondary only: Gu §2.1 (partial read, row 1)                                                                      | not opened                                                                                          |
+
+Internal records read: the C1354 card, the cubic-threefolds lane index, the C1351 report, and in
+the heights note (read-only) the abstract and §1, =anchor.tex=, =green.tex=,
+=green-continuation.tex=, =monodromy-proof.tex=, =marked-source-proof.tex= and
+=frame-comparisons.tex= lines 1–215. The named-expert routing file has no entry for heights or
+normal functions, so no dossier was loaded. No absence claim is made.
+
+* Notes for the owning lane (not applied; outside the allowed paths)
+
+- Discovery-track candidates (incidental): (1) the reciprocal \(t\)-line puts the hyperelliptic
+  point at \(t=\infty\), mirroring the Sym^5 chordal branch; (2) the order-4 cases
+  \(t=3/2, 10/3\) of C1351 could be probed with the same monodromy pilot on their lines, since the
+  source space has the same shape.
+- C1351 says there is "no rational CM anchor on the \(t\)-line". That is correct, but \(t=\pm i\) is
+  the self-reciprocal CM point (\(a=-3/2\)), the exact analogue of the Sym^5 anchor.

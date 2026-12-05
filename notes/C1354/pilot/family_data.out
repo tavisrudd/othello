@@ -1,0 +1,20 @@
+Delta = -256*(a - 2)**6*(a + 1)*(a + 2)**4
+c4    = 16*(a - 2)**2*(a**2 - 12*a - 12)
+a=-1: ord Delta = 1, c4 value = 144, ord c4 = 0
+a=-2: ord Delta = 4, c4 value = 4096, ord c4 = 0
+a=2: ord Delta = 6, c4 value = 0, ord c4 = 2
+a=oo: ord Delta = 12 - 11 = 1, ord c4 = 4 - 4 = 0
+model at a=2 after X=(a-2)X': x**3 + 4*x**2 + 16*x  disc = -12288
+model at a=oo after X=a^2X': x*(x + 1)**2
+a(1/t) + 3 + a(t) = 0
+a(i) = -3/2
+(a-2)(a+5) = 49*t**2/((t - 1)**2*(t + 1)**2)
+a(5/2) = 10/3  a(2/5) = -19/3
+da/dt = -14*t/((t - 1)**2*(t + 1)**2)
+a = -1 at t in [-2*sqrt(3)*I/3, 2*sqrt(3)*I/3]
+a = -2 at t in [-sqrt(3)*I/2, sqrt(3)*I/2]
+a = 2 at t in []
+a = oo at t = +-1
+F(a=2) - Q0^2 = 0
+F(a=-2) = (x - y - z)*(x - y + z)*(x + y - z)*(x + y + z)
+F(a=-1) * 2 = 2*(x**4 - x**2*y**2 - x**2*z**2 + y**4 - y**2*z**2 + z**4)
