@@ -1,0 +1,238 @@
+#+TITLE: C1339 — The fine supersingular chart at three
+#+DATE: 2026-12-05
+
+* Result and normalization
+:PROPERTIES:
+:ID: org:01a247c6-5738-71a8-84c3-24fce40ece84
+:ADDED: [2026-12-05 Sat 12:55]
+:END:
+
+[Proved in the manuscript] The first diagonal frame has Gauss order
+\(2v_3(c)v_3(z)/6\) on the entire open edge \(0<v_3(z)<6\), including
+the type-II limit. Here \(v_3(3)=1\), \(c=F_A(-27)\), the chordal
+value is one, and both markings enter before signed addition. At the
+actual ordinary targets the arithmetic scalar orders are
+\((v_3(\lambda_{AA}),v_3(\lambda_{BB}))=(0,4\,423\,680)\).
+The [[file:../../papers/sym5-fano-heights/sections/ternary-diagonal.tex][three numbered statements]] give the modular chart, uniform
+specialization and scalar deduction. The supervisor's assignment
+calls the fine chart G3(b). The manuscript has used G3(c) for that
+same chart and G3(b) for the dyadic disk; the letter references here
+follow the manuscript. [Conditional] The full dyadic disk is now
+the remaining support input for the height determinant.
+
+* 1. The fine chart with its coarse parameter
+:PROPERTIES:
+:ID: org:01a247c6-5738-71a8-84c3-24fbdb5d2fa8
+:ADDED: [2026-12-05 Sat 12:55]
+:END:
+
+[Imported] Katz and Mazur, /Arithmetic Moduli of Elliptic Curves/,
+Theorem 7.6.1(2) with §7.7, give regularity. Theorem 13.4.7 on
+printed page 411 describes the completed special fibre for a
+representable auxiliary problem finite étale over the elliptic
+stack. Apply it to full level four and a cyclic isogeny of degree
+three. For \(n=1\) the two branches are the Frobenius graph and
+its transpose; their defining equations have independent linear
+terms. The scan at [[https://math.bu.edu/people/jsweinst/AWS/Files/KatzMazurArithmeticModuli.pdf][Katz–Mazur]] has SHA-256
+=8eaf162af4a36f6974b9e9b9b5f4b0ed5de48bef37ebbfc20c52b12eea5acad8=.
+A geometric fine level removes the automorphisms at the supersingular
+invariant. The chart describes the pair before passage to the coarse
+modular curve.
+
+[Proved] Write \(j_R=(z+3)^3(z+27)/z\) for the root and
+\(j_C=(z+243)^3(z+27)/z^3\) for the quotient. The cyclic pair
+identifies the coarse function field with the \(z\)-line by degree
+four of \(j_C\). At a generic ordinary component, simultaneous good
+ordinary reduction forces \(v_3(z)=0\) or \(6\). The respective
+residue pairs are \((\bar z^3,\bar z)\) and
+\((1/\bar h,1/\bar h^3)\), where \(h=z/729\). The generic parameters
+are transcendental. No horizontal zero or pole of \(z\) passes
+through this good chart. The local regular equations are consequently
+\(xy=3,\ z=x^6U\), \(U\) a unit. A good trait in the open range
+lifts to the node after finite extension by closing its cyclic subgroup
+and choosing prime-to-three level.
+
+* 2. Uniform support, including the type-II branch
+:PROPERTIES:
+:ID: org:01a247c6-5738-71a8-84c3-24fae0028367
+:ADDED: [2026-12-05 Sat 12:55]
+:END:
+
+[Proved] The six-axis presentation gives the good principally polarized
+Jacobian as the quotient of the fifth power of the elliptic axis by
+its actual finite flat kernel over each trait. The two-primary part is
+one of the two étale rotation kernels. The three-primary part is four
+copies of the cyclic modular line. On \(E_0:Y^2=X^3-X\), every
+subgroup of length three is connected and killed by Frobenius. Its
+length identifies it with the Frobenius kernel. The order-three
+automorphism \((X,Y)\mapsto(X+1,Y)\) has this kernel for \(1-\zeta\)
+and rotates the nonzero two-torsion. Thus the existing five-column
+matrix for the polarization has both required kernel schemes, up to
+conjugation. Its degree matches their product. The special quotient
+is the principal product. The transported star, composed with the
+axis sum, is \(6I\); in particular it has finite fibres, including
+when the reduction has an inseparable factor.
+
+[Proved] Put \(t=v_3(z)\) and \(q=v_3(z+27)\). On the good root
+the two nonconstant raw base ordinates have orders \((t-2q)/4\)
+and \(-(t+2q)/4\). They are strictly negative throughout the open
+edge, for both choices of \(s^2=z\). This places both raw base points
+at the special origin. Equivariance of the oriented edges and their
+two-torsion triangle constants put every transported orbit translation
+in the fixed two-torsion list. Pulling this list back by the special
+star bounds the translations in the Jacobian itself, independently
+of the trait and residue extension.
+
+[Proved] Each based principal cycle has class \(\theta^3/3!\), so
+each projection to a pair in the principal product has degree one.
+The residual \(A_5\) action is faithful and transitive on factor
+pairs. The product-support lemma then bounds all effective cycles
+by a fixed finite list of subgroup graphs and the translates just
+determined. Proper star pushforward uses the degrees on the components.
+The list remains finite for the full trace, including all four marking
+pairs, the signed permutations and inversion. Pair sums have dimension
+at most four in the good fivefold. After a finite normalization splitting
+the markings and twist, the Chow coefficient map extends: its graph has
+a finite fibre because every closed point is dominated by a trait with
+one of these finitely many limits. Properness and normality give the
+extension, so the characteristic-zero type-II cycle specializes into
+the same list. This supplies the limit on the branch without assuming
+a smooth Fano cubic at \(z=-27\).
+
+* 3. Ordinary endpoints and the midpoint relation
+:PROPERTIES:
+:ID: org:01a247c6-5738-71a8-84c3-24f9d5c4b4f3
+:ADDED: [2026-12-05 Sat 12:55]
+:END:
+
+[Proved] The four smooth ordinary marked cubics are covered by
+Lemma 5.20 on the mixed target at three. On the reciprocal chart the marking is
+\(\pm27\sqrt h\), with \(h=-1/11\); \(h\) is the square of its
+signed unit. Its final target is identified with the good root at
+\(Z=1/h\). The square root for the reciprocal transport lifts
+étale locally near \(Z=-11\), and the explicit root equation there
+has unit discriminant. The based coordinates extend on the smooth
+proper Fano surfaces. Dimension four for the proper additions excludes
+the generic target at both ordinary points.
+
+[Proved] Double the frame by simultaneous inversion to descend the
+generic elliptic twist on the fine chart. At the generic point of
+the special fivefold the norm is \(x^{2b}y^{2a}\) times a unit:
+the support argument removes the horizontal incidence divisors and
+the geometric normalization removes the horizontal base divisors.
+Divide by the norm factor before comparing traits. The component
+orders depend only on the two coarse Gauss valuations, hence agree
+across level choices. The chordal anchor gives \(a=0\); the type-II
+residue satisfies \(v_3(c)=(a+b)/2\), giving
+\(b=1\,074\,954\,240\). At \(u=7\) the reciprocal norm divides \(b\)
+by \(3^5=243\). The old arithmetic frames have no ternary contribution
+on good reduction.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a247c6-5738-71a8-84c3-24f82d9dbccc
+:ADDED: [2026-12-05 Sat 12:55]
+:END:
+
+- [ej, settled] Two opposite Frobenius directions account for the
+  two different coarse residue coordinates. At the closed node a
+  fine branch parameter has order one; the coarse \(z\) has order
+  six on that branch.
+- [tt, settled] Testing finitely many residues at ordinary sections
+  leaves all traits through the supersingular point unexamined.
+  The valuation argument on the actual based edges and specialization
+  of the principal minimal class apply to every trait, including
+  ones with transcendental residue extension.
+- [tt, settled] The connected part of the kernel contributes its
+  group-scheme length. Its set of geometric points alone cannot
+  identify the polarized quotient or justify a reciprocal division
+  by 243.
+- [Conditional] The fixed support over the whole dyadic disk still
+  needs a proof. No ternary interpolation or characteristic-three
+  kernel argument supplies it.
+
+* Verification and referee
+:PROPERTIES:
+:ID: org:01a247c6-5738-71a8-84c3-24f77b75bbf5
+:ADDED: [2026-12-05 Sat 12:55]
+:END:
+
+[Exact computation] The [[file:../../papers/sym5-fano-heights/verification/ternary-diagonal/README.md][ternary diagonal bundle]] reconstructs the two marked lines, reduces their
+incidence coordinates in the generic quadratic algebra, adds the conjugate
+points there, and recovers both signed raw star formulas identically over
+\(\mathbf Q(s)\). It also checks the discriminants, both ordinary residues,
+the reciprocal twist, the special rotation and the degree division. The
+certificate has SHA-256
+=ed6ad943733df29c3857962a474905fade6fb998c0a3f1d7c007bd7fab46c854=.
+The bundle manifest has SHA-256
+=4d2d48c7e43fa265371cdb1e47a2ad329bac97e3da9ad2a6141146facabb5304=.
+
+[Finite checks] Native Ergodis ran first on the two raw points and
+corrupted-curve controls at five markings in each of two fields.
+Evolve used the twenty rows at 23 for training and recovered all twenty
+held-out outcomes at 47. That rule tests the corrupted coefficient on
+those fields. Neither interface performs reduction and inversion in the
+quadratic incidence algebra over \(\mathbf Q(t)\); the subsequent
+symbolic replay uses SymPy 1.14.0 for those operations. A second
+execution of both modes reproduced the certificate and transcripts.
+The geometric statement for every trait follows from the proof in the PDF.
+
+Portable replay from the manuscript directory:
+
+#+begin_src sh
+bash verification/ternary-diagonal/replay.sh --check
+#+end_src
+
+The native replay checks the compiler and both artifact hashes before use.
+From the same directory, with the standard sibling checkouts and build cache:
+
+#+begin_src sh
+ergodis_src=$(realpath ../../../ergodis)
+ergodis_deps="$HOME/.cache/ergodis/target/ergodis-private/debug"
+nix develop "path:$ergodis_src/nix" -c env \
+  ERGODIS_RLIB="$ergodis_deps/deps/libergodis-9c2c036edc8169f1.rlib" \
+  EVOLVE_RUNNER="$ergodis_deps/hadamard" \
+  bash verification/ternary-diagonal/replay.sh --native
+#+end_src
+
+The [[file:review--ternary-support.md][first PDF-only referee]] found no defect in the ternary argument and
+asked for a dependency table, an explanation of the finite list versus
+uniqueness at a fixed centre, a branch table, and independent regeneration
+of the finite inputs. The revised PDF adds the tables, the specialization
+roadmap, the normalized DVR orders and the ordinary twist comparison.
+
+The release check independently rebuilds the 109-page PDF byte for byte
+and verifies the 60 pinned statements and their evidence. The fast
+arithmetic replays regenerate the six-axis finite orbit ranks and
+closed product matrix identities, the four characteristic-three
+smoothness ranks and the transformed cubic identities. They also
+regenerate the cusp bound and the exponent separation from the retained
+Green enclosures. Repeating the long wall enumeration or the complete
+high-precision continuation is outside this chart calculation. All 18
+verification checksum manifests passed. The reviewed PDF has SHA-256
+=76f4fa8a74a5b84330292c235bff585380b4170a62d274e500e9aeba47b51e85=.
+The read-only export audit of the reviewed paper commit =c628cd1dd=
+returned zero findings.
+
+The [[file:review--fine-ternary-final.md][fresh PDF-only referee on the revised manuscript]] found no substantive
+ternary gap and recommended favorable revision with computational verification
+before publication. From the printed equations the referee independently
+reconstructed all four ordinary smoothness ranks and the rotation and
+polarization matrix identities. The referee checked the reciprocal conversion
+from the stated cusp exponent. The fast release replay separately regenerated
+the cusp bound and lattice exclusion. A complete independent audit of the
+other computer-assisted parts of the paper remains a publication request.
+
+For the next editorial pass, the level-four cover is finite étale over the
+elliptic moduli stack away from two. The inversion product is explicitly
+\(F_A\,[-1]^*F_A\); divide its orders by two. In the notation of the
+arithmetic target, the direct section is \(z=-11\) and the reciprocal
+section is \(w=-729/11\), where \(h=w/729=-1/11\). Their original
+\(F_A\)-orders are zero and \(2v_3(c)\) respectively, before division of
+the latter by 243 for \(F_B\). The referee also suggested a compact notation
+table and a printed excerpt of the exponent-exclusion certificate.
+
+The ternary chart is ready for review. The remaining height hypothesis is
+the uniform diagonal support test at two.
+
+go C1339 cubic-threefolds whole dyadic disk for the diagonal frames

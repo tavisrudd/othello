@@ -1103,10 +1103,17 @@ the chordal-normalized first diagonal on every smooth complex fibre.
 Its logarithmic coefficient at infinity is 82 080 in log|1/z| units.
 The two scalar orders at eleven are 0 and −2 678 784. The certified
 type-II interval now determines the modulus of the rational residue.
-[Conditional] The diagonal heights and regulator require the whole
-dyadic disk and the fine ternary chart with its two ordinary sections.
 The [[file:review--tate-haar-final.md][PDF-only referee on the absolute comparison]] recommends minor revision.
 The release check passed on the reviewed PDF at =21fb6dfa7=.
+
+[Proved in the manuscript] On the [[file:report--g3-fine-ternary-chart.org][fine chart at three]], both marked
+traces have fixed finite special support on every supersingular trait,
+including the type-II limit, and on both ordinary targets. The midpoint
+and reciprocal norm give ternary orders (0, 4 423 680).
+[Conditional] Only the full dyadic disk remains in the diagonal
+height and regulator proposition. The manuscript labels this disk
+G3(b) and the fine ternary chart G3(c). The [[file:review--fine-ternary-final.md][PDF-only referee report]]
+assesses the fine chart and both ordinary specializations.
 
 The original task comprises the following geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
 checkable statement about the actual marked cycles and models for each.
