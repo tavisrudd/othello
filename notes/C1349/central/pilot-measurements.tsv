@@ -1,0 +1,14 @@
+case	cutoff	prime_window_start	large_primes	wall_s	user_s	peak_rss_kib
+original-coefficient-prefix	10000000	0	664132	7.88	7.85	6576
+original-coefficient-window	100000000	99000000	54332	1.26	1.25	10008
+original-coefficient-window	300000000	299000000	51358	1.57	1.56	12924
+original-coefficient-window	1000000000	999000000	47957	3.61	3.59	19244
+original-coefficient-window	1890058240	1889058240	46861	4.00	3.98	24260
+native-coefficient-window	1890058240	1889058240	46861	3.93	3.91	24080
+native-coefficient-prefix	10000000	0	664132	7.99	7.96	6496
+native-coefficient-shard-small	10000000	0	0	0.53	0.52	6444
+native-coefficient-shard-0	10000000	0	239344	2.62	2.61	6560
+native-coefficient-shard-1	10000000	3343333	243955	2.76	2.75	6616
+native-coefficient-shard-2	10000000	7111111	180833	2.35	2.34	6684
+pristine-rebuild-prefix	10000000	0	664132	10.62	10.57	6464
+pristine-rebuild-window	1890058240	1889058240	46861	5.06	5.04	24412

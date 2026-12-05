@@ -94,3 +94,53 @@ determinant 6 modulo seven. The two Fano classes span a primitive
 rank-two submodule of the seven-adic Selmer lattice. The complementary
 rank and analytic order remain open. [[file:graphs/README.org][Graph certificates and replay]] ·
 [[file:report--second-fibre-feasibility.org][Updated feasibility report]].
+
+** TODO Evaluate the central value at u = 3/2
+:PROPERTIES:
+:ID: org:01a244aa-f5b3-741a-a683-759378868a75
+:ADDED: [2026-12-04 Fri 22:26]
+:END:
+The supervisor authorized this central-value test alone. The direct
+eight-digit SYMPOW recipe uses 1,890,058,240 terms with two smoothing
+parameters. A linked Ergodis/SYMPOW streaming prefix of 10,000,000
+terms took 7.88 s on one core and peaked at 6,576 KiB RSS. A window
+of 46,861 primes just below the full cutoff took 4.00 s. Scaling the
+whole prefix by the length ratio and adding the slowest measured
+per-prime time for all 93,082,322 primes gives 2.62 hours serial.
+The full-size tables in the window peaked at 24,260 KiB. A single
+worker is expected to stay below 32 MiB RSS; the wall-time estimate
+is empirical. The launch limits are six hours and 2 GiB aggregate,
+with low scheduling priority and at most sixteen threads.
+
+The coefficient-tail check below does not certify the recipe's
+nominal eight digits. Its sufficient cutoff of 24 billion terms is
+for the coefficient tail alone. The authorized cutoff is unchanged.
+[[file:central-error/README.md][Tail comparison and exact check]].
+
+The production kernel also forms the symmetric-fifth coefficient
+exactly in signed 128-bit arithmetic for every large prime. Its
+10-million-term prefix took 7.99 s; its endpoint window took 3.93 s
+at 24,080 KiB RSS. Recombining the smooth terms and three disjoint
+largest-prime intervals at the prefix reproduced both serial sums to
+within 6.1e-14. Full run: one smooth part and seven disjoint prime
+intervals, eight single-thread workers at nice +10, 180,000 KiB
+address-space ceiling per worker (under 1.38 GiB summed worker caps,
+under 256 MiB expected resident). The upper timing estimate is 2.65
+serial hours. The original and 9/8-dilated weights are evaluated on
+the same coefficients. Their difference measures numerical stability.
+
+Tool boundary: native Ergodis counts the quadratic character of the
+cubic for small good-prime traces; its table and census cost O(p)
+per prime. The Othello kernel links that library and computes every
+large-prime fifth-power coefficient from a_p as an exact integer.
+The small-prime-power checker inverts the three paired quadratic
+Euler factors. For large-prime a_p we use SYMPOW's elliptic
+point-counting routine: a linear census at each of 93 million primes
+would exceed the time and memory limits. SYMPOW also supplies the
+prime-power/multiplicative enumeration and tabulated archimedean
+weights for the two approximate functional equations. The native
+census does not supply a streaming L-series engine, gamma-weight
+tables or directed-rounding Mellin integration. Evolve's predicate
+search cannot certify a transcendental approximation or its tail.
+The exact tail-only checker is separate. The full result obtained by
+this pipeline is numerical.
