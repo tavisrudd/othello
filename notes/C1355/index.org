@@ -1,0 +1,62 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1355
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Fable review of v0.11.0, 2026-12-05: a referee would look for a counterexample to N1 there
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a24809-4456-727e-b177-ba25d020943f
+:ADDED: [2026-12-05 Sat 14:08]
+:END:
+#+title: C1355 — Bounded precedent check of heights-note priority row N1 against the Ceresa and Gross-Schoen height literature (numerical heights of explicit codimension>1 cycles; precision of the 'does not reduce to BSD for an abelian variety' qualifier)
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24809-4456-727e-b177-ba2442ffd13a
+:ADDED: [2026-12-05 Sat 14:08]
+:END:
+
+Fable's review of heights note v0.11.0 (2026-12-05): "The heights
+literature on Ceresa and Gross–Schoen cycles is the place a referee would
+look for a counterexample. Your qualifier about not reducing to Birch and
+Swinnerton-Dyer is doing real work there, so make sure it is precise."
+N1 (claim ledger, papers/sym5-fano-heights/claim-proof-novelty-ledger.md)
+lost its conditional clause on 2026-12-05 by author decision. The
+4 December precedent audit is notes/C1343/report.org.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24809-4456-727e-b177-ba23d1431f3e
+:ADDED: [2026-12-05 Sat 14:08]
+:END:
+
+Allowed paths: =notes/C1355/=. The ledger and manuscript are read-only;
+any rewording of N1 is proposed in the report and decided by Tavis.
+
+Search, bounded and recorded per notes/literature-audit-conventions.md
+(read depth on every source; coverage statement; MathSciNet NOT COVERED
+keeps "to our knowledge"): numerical or explicit computations of
+Beilinson-Bloch heights of Ceresa cycles, Gross-Schoen (modified diagonal)
+cycles, generalized Ceresa cycles (Gu), and Gross-Kudla-Schoen triple
+products, and any comparison of such heights with L-function leading
+terms. For each, decide whether it is a counterexample to N1 as worded,
+and whether the BSD-reduction qualifier excludes it precisely.
+
+Gate: an audit report with verdict (N1 stands / needs sharper qualifier /
+pre-empted), the exact proposed wording if any, and the list of surfaces
+quoting N1 (ledger, manuscript intro, README, portfolio summary).
+
+* TODO Bounded precedent check of heights-note priority row N1 against the Ceresa and Gross-Schoen height literature (numerical heights of explicit codimension>1 cycles; precision of the 'does not reduce to BSD for an abelian variety' qualifier)
+:PROPERTIES:
+:ID: org:01a24809-4456-727e-b177-ba221e6d751f
+:ADDED: [2026-12-05 Sat 14:08]
+:END:
+
+Outcome: the audit verdict and, if needed, proposed N1 wording.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
