@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1351
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-04: targets using the Paper B / heights machinery; BST cycles have no heights (C1343 audit)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+:ID: org:01a244cc-30bf-77e2-87fe-99ef0327e4a1
+:ADDED: [2026-12-04 Fri 23:02]
+:END:
+#+title: C1351 — Scope: Buhler-Schoen-Top Sym^3 rank-two cases as a second, cheaper leading-term comparison with our height machinery
+#+date: 2026-12-04
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a244cc-30bf-77e2-87fe-99eeece06299
+:ADDED: [2026-12-04 Fri 23:02]
+:END:
+
+Scope: Buhler-Schoen-Top Sym^3 rank-two cases as a second, cheaper leading-term comparison with our height machinery
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a244cc-30bf-77e2-87fe-99edec5e91a0
+:ADDED: [2026-12-04 Fri 23:02]
+:END:
+
+Allowed paths: notes/C1351/ only. Read-only: notes/C1343/ (audit, Buhler-Schoen-Top read record), notes/C1341/, notes/C1345/, papers/sym5-fano-heights/, literature cache.
+Questions (reading and small computations only): (1) how Buhler-Schoen-Top construct their cycles for the Sym^3 rank-two cases (varieties, codimension, field of definition); (2) for each of their cases: curve, conductor of Sym^3, sign, the cost of a certified L'' at the centre (term count), and whether our machinery transfers: finite heights (Gu's formula, Tate skeleton), archimedean heights (a one-parameter family with Green transport, or a direct method), frames; (3) pick the cheapest case and estimate the total cost of a full leading-term comparison. Read depth recorded per literature-audit conventions.
+Gate: report.org with a ranked table, a go/no-go and the cheapest case's cost breakdown. Budget about two hours. Ergodis first.
+
+* TODO Scope: Buhler-Schoen-Top Sym^3 rank-two cases as a second, cheaper leading-term comparison with our height machinery
+:PROPERTIES:
+:ID: org:01a244cc-30bf-77e2-87fe-99ec6130d474
+:ADDED: [2026-12-04 Fri 23:02]
+:END:
+
+Outcome: scoping report and go/no-go.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

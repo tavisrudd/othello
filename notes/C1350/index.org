@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1350
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-04: targets using the Paper B / heights machinery; CM fibre could give a proved case
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+:ID: org:01a244cc-3046-73cc-89e6-93ae10b23237
+:ADDED: [2026-12-04 Fri 23:02]
+:END:
+#+title: C1350 — Scope: proved Beilinson-Bloch leading term at the CM fibre z=27 of the Fano family (eigencycles under CM, rank-one Gross-Zagier/BDP-type formulas for the Hecke-character factors)
+#+date: 2026-12-04
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a244cc-3046-73cc-89e6-93addee19cce
+:ADDED: [2026-12-04 Fri 23:02]
+:END:
+
+Scope: proved Beilinson-Bloch leading term at the CM fibre z=27 of the Fano family (eigencycles under CM, rank-one Gross-Zagier/BDP-type formulas for the Hecke-character factors)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a244cc-3046-73cc-89e6-93ac8c67d8b7
+:ADDED: [2026-12-04 Fri 23:02]
+:END:
+
+Allowed paths: notes/C1350/ only. Read-only: notes/C1341/ (CM anchor, stage-b-frame.org), notes/C1344/, notes/C1333/, Paper B, papers/sym5-fano-heights/, literature cache.
+Questions (reading and small computations only, no heavy runs): (1) the exact CM fibre at z = 27 (and any other CM fibres of the family): curve, CM order, whether it is smooth and rational with Fano cycles A, B defined over Q; (2) the decomposition of L(Sym^5 E, s) into Hecke-character L-functions there, signs and analytic orders at s = 3 (certified only where cheap), and whether the two cycles split into eigencycles for the CM action (contrast with C1344's non-CM scalar result); (3) which published rank-one formulas (Zhang's higher-weight Gross-Zagier for Heegner cycles on Kuga-Sato varieties, Bertolini-Darmon-Prasanna, others) could apply to each eigen-height, with exact hypotheses checked against our setting; read depth recorded per literature-audit conventions.
+Gate: report.org with a go/no-go for a proved leading-term statement at a CM fibre, the exact missing step if no-go, and a cost estimate for the go path. Budget about two hours. Ergodis first.
+
+* TODO Scope: proved Beilinson-Bloch leading term at the CM fibre z=27 of the Fano family (eigencycles under CM, rank-one Gross-Zagier/BDP-type formulas for the Hecke-character factors)
+:PROPERTIES:
+:ID: org:01a244cc-3045-74cb-bb1d-113ab51ee9d2
+:ADDED: [2026-12-04 Fri 23:02]
+:END:
+
+Outcome: scoping report and go/no-go.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
