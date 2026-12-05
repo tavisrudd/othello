@@ -62,3 +62,10 @@ The supervisor approved the single degree-48 relation run at nice +10,
 with a 90-minute timeout and a 1,400,000 KiB address-space limit. The
 [[file:factor-base/report.org][independent generation check]] certifies its 807-ideal factor base
 by the strict inequality of Belabas, Diaz y Diaz and Friedman.
+
+The [[file:relations/report.org][mod-seven replay]] projects the collected relations onto all six
+cyclic characters. It checks the indices of the named prime ideals
+against the live factor base. The two faithful characters each have
+132 generating columns. The direct run must supply 132 independent
+rows in each faithful quotient for this test to prove vanishing.
+The subfield calculations already settle the other four characters.

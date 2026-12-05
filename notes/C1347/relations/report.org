@@ -1,0 +1,42 @@
+#+title: Seven-primary relation ranks in the six character components
+
+The 807 prime ideals generate the ordinary class group by the
+[[file:../factor-base/report.org][explicit-formula certificate]]. A principal relation among them gives a
+row modulo seven. Their span can prove that a character component is
+zero before PARI finishes computing the full class group and regulator.
+
+Write F for the free module over the field with seven elements on the
+807 primes, and let s be a generator of the order-six automorphism group.
+For each t in {1,2,3,4,5,6}, use the quotient F/(s-t)F. On an orbit of
+length l with representative P, the class of s^j P equals t^j P. There
+is one coordinate for that orbit precisely when t^l = 1. A relation
+with exponents a_j then has coordinate sum_j a_j t^j. Projecting every
+row gives a matrix whose column deficiency bounds the dimension of the
+corresponding component of the class group modulo seven. It is the exact
+dimension of that quotient for the relations supplied, once all
+conjugates of those relations are included. The two faithful characters
+are t=3 and t=5. Changing the choice of generator can interchange the two
+columns of results. Vanishing of both is independent of this choice.
+
+The [[file:action.gp][action calculation]] reconstructs the marked field, finds an order-six
+automorphism by exact substitution and enumerates the primes in the
+pre-Hermite factor-base order of PARI 2.17.3 (buch2.c, FBgen and
+subFBgen). For a prime ideal (p,a), its image is the unique ideal above p
+containing s(a). The code checks that the resulting map is a permutation
+of the 807 labels and has order six. The [[file:extract.py][extraction script]] also compares
+every ideal descriptor appearing in the relation log with this enumeration.
+
+The retained rows are integer exponent vectors from PARI's relation cache.
+The [[file:rank.rs][rank calculation]] calls the Ergodis canonical row basis over the field of
+seven elements on the whole matrix and on each [[file:matrices.py][character quotient]].
+The replay independently recomputes the coordinates and ranks. It takes
+the principality of each recorded ideal product from PARI's collection
+algorithm. Its debug output supplies exponents without algebraic witnesses
+for independent principalization. The [[file:../class48/run-direct.sh][bounded PARI run]] regenerates this
+input; the number reached before a wall-clock timeout can depend on the
+host. To extract the same prefix, use the first recorded count of rows.
+
+#+begin_src sh
+# From the repository root, inside nix develop ~/src/ergodis/nix.
+GP=gp ERGODIS_RLIB=/path/to/libergodis.rlib bash notes/C1347/relations/replay.sh
+#+end_src
