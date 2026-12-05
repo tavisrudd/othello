@@ -62,7 +62,8 @@ def python_rank(rows):
 
 def main():
     fs = {'A+':terms(P), 'A-':terms(P+[(2*c,i) for c,i in Q]),
-          'B+':terms(B+[(1,(0,0,0))]), 'B-':terms(B+[(-1,(0,0,0))])}
+          'B+':terms(B+[(1,(0,0,0))]), 'B-':terms(B+[(-1,(0,0,0))]),
+          **{f'C{i}':terms([(1,(i,i,i))]) for i in range(4)}}
     for name,f in fs.items():
         rows = matrix(f)
         if len(sys.argv) == 3 and sys.argv[1] == '--native':

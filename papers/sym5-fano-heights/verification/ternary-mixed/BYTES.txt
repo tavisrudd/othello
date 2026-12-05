@@ -1,11 +1,11 @@
- 2728 README.md
+ 3538 README.md
   369 native.rs
- 2582 rank.py
- 1188 evolve.py
+ 2644 rank.py
+ 1855 evolve.py
  2045 identities.py
-  811 replay.sh
-   52 ranks.txt
-   79 evolve.txt
+ 1421 replay.sh
+  100 ranks.txt
+  299 evolve.txt
    71 identities.txt
-  425 transcript.txt
-10350 total
+  743 transcript.txt
+13085 total
