@@ -23,6 +23,8 @@ digraph dependencies {
   "lem:marked-squares" -> "Rudd" [label="imports"];
   "lem:marked-squares" -> "Stacks" [label="imports"];
   "lem:marked-squares" -> "walls" [label="evidence"];
+  "lem:mixed-chen-periods";
+  "lem:mixed-chen-periods" -> "prop:marked-source-specialization" [label="uses"];
   "lem:mixed-dyadic-unit";
   "lem:mixed-dyadic-unit" -> "prop:mixed-primitive-frame" [label="uses"];
   "lem:mixed-dyadic-unit" -> "prop:mixed-frame-content" [label="uses"];
@@ -187,6 +189,7 @@ digraph dependencies {
   "prop:mixed-primitive-frame" -> "prop:exceptional-cup-degree" [label="uses"];
   "prop:mixed-primitive-potential";
   "prop:mixed-primitive-potential" -> "lem:mixed-frame-means" [label="uses"];
+  "prop:mixed-primitive-potential" -> "lem:mixed-chen-periods" [label="uses"];
   "prop:mixed-primitive-potential" -> "prop:gu-reduction" [label="uses"];
   "prop:other-fibre-selmer";
   "prop:other-fibre-selmer" -> "Rudd" [label="imports"];

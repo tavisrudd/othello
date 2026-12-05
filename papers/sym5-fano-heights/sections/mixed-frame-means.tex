@@ -95,9 +95,84 @@ zero. Finally, the abscissa norm identity
 with \(1/16\) of the projected Haar mean of \(\log|G|\).
 \end{proof}
 
+\begin{lemma}[Additive periods of the mixed continuation]
+\label{lem:mixed-chen-periods}
+\coverage{absent}\uses{prop:marked-source-specialization}
+On the smooth complex \(u\)-line, take the full mixed primitives
+with the real affine Betti jumps of
+\eqref{eq:exact-monodromy-coboundary}. The real potential
+\(-2\pi\operatorname{Im}(L_{AB}+\int J_{AB})\), with the type-II
+real logarithmic correction of Section~\ref{sec:green-continuation},
+has zero additive period around every puncture. It descends to the
+smooth parameter line.
+\end{lemma}
+\begin{proof}
+For a loop the two primitives continue by
+\(v_i\mapsto Mv_i+c_i\), where \(M\) preserves the Betti cup and
+\(c_i\) is real. The real representatives transform in the same way.
+After removing the common linear change, the imaginary change of
+the endpoint is
+\[
+ -\tfrac12\operatorname{Im}\{Q(c_A,v_B)+Q(c_B,v_A)\}.
+\]
+Indeed all terms pairing real vectors are real. The change of the
+Chen one-form is
+\(\tfrac12\{Q(c_A,dv_B)+Q(c_B,dv_A)\}\).
+Thus the real differential of the combined potential is
+single-valued. Its periods are additive constants, independent of the
+radius of a loop in a punctured disc. Changing the primitives by
+constant real vectors leaves this differential unchanged. The explicit
+real logarithmic correction is itself single-valued.
+
+At a good puncture pass to the finite local cover making the elliptic
+family good. In the regular gauges of Section~\ref{sec:green-continuation}
+the source derivatives are holomorphic on the full disc. The
+primitives and the real endpoints are single-valued there and the
+holomorphic Chen differential has zero circle integral. For the
+change back to the original gauges the combined complex differential
+changes by
+\(\tfrac12(Q(g_A,\nabla g_B)+Q(g_B,\nabla g_A))\), as computed below.
+It is zero at the chordal points, where only one polar gauge is used.
+At either type-II point its residue is purely imaginary by the displayed
+residue calculation in Section~\ref{sec:green-continuation}. Its
+circle integral is therefore real, even with the local covering
+multiplicity, so the imaginary part has zero period. A loop upstairs
+traverses the downstairs loop a positive number of times. An additive
+real period that vanishes after this multiplication vanishes downstairs.
+
+At either multiplicative parameter let \(t\) be a local coordinate.
+In the displayed elliptic system the pole is simple with nilpotent
+residue (substitute \(T=0\) or \(L_0=0\) in \(a^2+bc\)).
+Thus the flat period rows have at most logarithmic growth on a sector
+containing a full turn: the fundamental matrix is a holomorphic
+invertible matrix times the exponential of a nilpotent residue times
+\(\log t\). The scalar source coefficients \(s_A,s_B\) are regular
+there. Consequently
+\[
+   |dv_i|\le C(1+|\log |t||)^5|dt|.
+\]
+On such a sector each primitive has a finite radial limit \(b_i\);
+the integral over an arc of radius \(r\) of angle at most \(2\pi\)
+is \(O(r(1+|\log r|)^5)\). The two determinations a full turn apart
+therefore have the same limit in the continued flat coordinates.
+Their affine relation gives \(c_i=(I-M)b_i\).
+Because \(c_i,M\) are real, subtracting \(\operatorname{Re} b_i\)
+from \(v_i\) kills this affine jump exactly. In these local origins
+the endpoint returns to its identical value by symplectic invariance:
+both its arguments undergo the same linear \(M\). The primitives
+remain bounded and the integral of \(J_{AB}\) around the circle
+is \(O(r(1+|\log r|)^5)\). Its imaginary contribution to the real
+period tends to zero. The period is independent of \(r\), so it is
+exactly zero.
+
+Loops about the punctures generate the first homology of the punctured
+projective line. All periods of the real differential therefore vanish,
+which proves descent of the potential with its chosen initial value.
+\end{proof}
+
 \begin{proposition}[Archimedean identification of the primitive frame]
 \label{prop:mixed-primitive-potential}
-\coverage{absent}\uses{lem:mixed-frame-means,prop:gu-reduction}
+\coverage{absent}\uses{lem:mixed-frame-means,lem:mixed-chen-periods,prop:gu-reduction}
 Use the projected-source calculation in
 \eqref{eq:source-canonical-period-derivative} and the local regularizations of
 the mixed continuation in Section~\ref{sec:green-continuation}.
@@ -262,7 +337,9 @@ so these estimates apply to the continued potential. This proves
 sublogarithmic growth at every puncture.
 
 \emph{The additive constant.}
-The difference of the two single-valued potentials is harmonic
+The rational Haar mean is single-valued, and
+Lemma~\ref{lem:mixed-chen-periods} proves the same for the full
+continued potential. Their difference is harmonic
 on the smooth open by the curvature comparison. Each has
 sublogarithmic growth at the punctures, by the preceding
 argument and Lemma~\ref{lem:mixed-frame-means}. A harmonic

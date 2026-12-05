@@ -448,5 +448,15 @@
     "cautions": "The corresponding diagonal scalar comparisons still assume G3.",
     "statement_sha256": "bee47ae317379efb3676a82b209e628b3800a1df0e461098871af9b77c96be96",
     "terminal_sha256": null
+  },
+  "lem:mixed-chen-periods": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Additive real holonomy of the total corrected mixed Chen potential on the smooth complex parameter line.",
+    "hypotheses": "Actual mixed primitives with exact real affine Betti jumps, regularized good gauges, and the explicit local differential system at the multiplicative parameters.",
+    "conclusion": "Every puncture has zero real period, hence the mixed potential is single-valued.",
+    "cautions": "A bounded sector branch alone need not descend. The endpoint returns after the local affine adjustment and the circle integral of the Chen term tends to zero.",
+    "statement_sha256": "8c5e49f623beee7cd1caa4b5fd6bb21f7edac3310d056d495a65dc0e83d5d508",
+    "terminal_sha256": null
   }
 }
