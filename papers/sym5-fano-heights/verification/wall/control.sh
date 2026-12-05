@@ -3,11 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 (cd .. && sha256sum --quiet --strict -c SHA256SUMS)
-root="$HOME/.cache/ergodis/target/fano-heights"
+root="${HEIGHT_SCRATCH:-${TMPDIR:-/tmp}}"
 mkdir -p "$root"
 scratch=$(mktemp -d "$root/control.XXXXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
-lib=${ERGODIS_RLIB:-"$HOME/.cache/ergodis/target/ergodis/debug/deps/libergodis-d084198c99ed27c7.rlib"}
+lib=${ERGODIS_RLIB:?Set ERGODIS_RLIB to the public Ergodis library built in its Nix shell}
 # Preserve the pilot's input reader, individual determinants and period scanner.
 {
     sed '/^    let mut calls = 0u64;/,$d' anchor_cost.rs

@@ -909,12 +909,24 @@ The [[file:report--smt-wall-enumeration.org][independent SMT recount]] reproduce
 The finite torus fibres account for every integer shift. Ergodis certifies
 528 admissible windows and 696 exclusions over all three families.
 
-* TODO Clarify the computational referee’s wall evidence in the heights note
+* DONE Clarify the computational referee’s wall evidence in the heights note
 :PROPERTIES:
 :ID: org:01a24451-99e3-74d5-b552-ce192a7f2076
 :ADDED: [2026-12-04 Fri 20:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 20:58] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Map the geometric inputs to their code, state each counter’s scope, and
 identify which evidence a reader can regenerate and which is historical.
 Rebuild with the paper checker and verify the export audit.
+
+The verification guide maps the marked maps, bases, directions, offsets
+and corners to their mathematical sources and replay routines. The PDF
+specifies the 62-representative WW counter’s inputs and labels the
+unreplayed integration pilots. The three READMEs use GitHub math syntax.
+Both checksum layers and the Green byte-count manifest were refreshed.
+The paper release check reproduced the tracked 28-page PDF.

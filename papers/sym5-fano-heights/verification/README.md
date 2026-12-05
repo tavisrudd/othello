@@ -8,7 +8,7 @@ python3 verification/check.py
 python3 verification/crossing-example.py
 ```
 
-The portable checker verifies the statement pins and evidence links, then reaggregates 11,520 recorded wall rows and 357,120 support contributions. It obtains coefficients 0, 0 and 496/45. It row-reduces the retained theta matrices, reproduces the CM fibre smoothness certificates and period enclosure, and tests the bounded recognition comparator. These checks take the geometric charts and row generation as inputs; the manuscript gives the coverage, multiplicity and lifting arguments.
+The portable checker verifies statement pins, registry links and file hashes, then reaggregates 11,520 recorded wall rows and 357,120 support contributions. It obtains coefficients 0, 0 and 496/45. It row-reduces the retained theta matrices, reproduces the CM fibre smoothness certificates and period enclosure, and tests the bounded recognition comparator. These checks take the geometric charts and row generation as inputs; the manuscript gives the coverage, multiplicity and lifting arguments.
 
 The Green calculation has a separate replay:
 
@@ -17,7 +17,7 @@ uv run --no-project --with-requirements verification/green/requirements.txt pyth
 uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py
 ```
 
-The fast command uses stored complex Green balls and rechecks their downstream arithmetic; the full command recomputes the mixed and diagonal continuations. Both check the supplement's integrity and compare regenerated outputs with retained certificates. Append `--pari` to either command to reproduce the independent PARI/GP comparison; this also requires `gp`. The numerical result is conditional on the integral-source, mixed-frame and diagonal-frame geometric identifications stated in the manuscript. The raw Haar means \(r_{ij}\) and archimedean contributions \(a_{ij}=-r_{ij}/7680\) are distinct; only the second diagonal receives the finite contribution. The comparison with the earlier numerical \(\kappa\) does not prove rationality or a leading-term equality.
+The fast command uses stored complex Green balls and rechecks their downstream arithmetic; the full command recomputes the mixed and diagonal continuations. Both check the supplement's integrity and compare regenerated outputs with retained certificates. Append `--pari` to either command to reproduce the independent PARI/GP comparison; this also requires `gp`. The numerical result is conditional on the integral-source, mixed-frame and diagonal-frame geometric identifications stated in the manuscript. The raw Haar means $`r_{ij}`$ and archimedean contributions $`a_{ij}=-r_{ij}/7680`$ are distinct; only the second diagonal receives the finite contribution. The comparison with the earlier numerical $`\kappa`$ does not prove rationality or a leading-term equality.
 
 ## Native geometric replays
 
@@ -30,10 +30,37 @@ export ERGODIS_SOURCE="$(cd ergodis-public && pwd)"
 export ERGODIS_BUILD="$ERGODIS_SOURCE/target"
 nix develop "path:$ERGODIS_SOURCE/nix" -c bash
 cd "$ERGODIS_SOURCE"
-cargo build --locked --lib --no-default-features -p ergodis --target-dir "$ERGODIS_BUILD"
+mkdir -p "$ERGODIS_BUILD"
+cargo build --locked --lib --no-default-features -p ergodis \
+  --target-dir "$ERGODIS_BUILD" --message-format=json > "$ERGODIS_BUILD/cargo-artifacts.jsonl"
+export ERGODIS_RLIB="$(python3 - "$ERGODIS_BUILD" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+target = Path(sys.argv[1]).resolve() / "debug"
+with (target.parent / "cargo-artifacts.jsonl").open() as messages:
+    reported = {
+        Path(filename).resolve()
+        for line in messages
+        for message in [json.loads(line)]
+        if message.get("reason") == "compiler-artifact" and message["target"]["name"] == "ergodis"
+        for filename in message["filenames"]
+        if filename.endswith(".rlib")
+    }
+matches = [
+    path for path in (target / "deps").glob("libergodis-*.rlib")
+    if any(path.samefile(artifact) for artifact in reported)
+]
+if len(matches) != 1:
+    raise SystemExit("Expected one matching Ergodis rlib under debug/deps")
+print(matches[0])
+PYTHON
+)"
+test -f "$ERGODIS_RLIB"
 ```
 
-Stay in that shell, locate the freshly built `$ERGODIS_BUILD/debug/deps/libergodis-*.rlib`, and export its absolute path as `ERGODIS_RLIB`. Use a fresh target directory if more than one rlib matches. The native drivers and library must use the same Rust compiler. Return to the paper directory and run:
+The driver needs the hashed library in `debug/deps` because its parent also contains the transitive dependencies. The native drivers and library must use the same Rust compiler. Stay in the compiler shell, return to the paper directory and run:
 
 ```sh
 bash verification/geometry/replay.sh
@@ -44,9 +71,25 @@ bash verification/theta/replay.sh --line-inputs
 bash verification/theta/replay.sh
 ```
 
-The geometry replay checks dyadic data, the family and the marking. The wall commands regenerate one marked plane and the offset squares, then use an independent scalar counter on a sample. The theta commands regenerate the line samples, minor positions and residual cofactor vectors, and reconstruct the residual evaluation matrices. The final theta command also needs `uv` and either network access or cached wheels for SymPy 1.14.0 and python-flint 0.9.0. The [replay index](replay-index.org) lists further public commands and their scope.
+The geometry replay regenerates the recorded dyadic, family and marking controls. The wall commands regenerate one marked plane and the offset squares, then use the scalar counter on the worked row. The theta commands regenerate the line samples, minor positions and residual cofactor vectors, and reconstruct the residual evaluation matrices and the selected-sheet acceptance trace. The final theta command also needs `uv` and either network access or cached wheels for SymPy 1.14.0 and python-flint 0.9.0.
 
-For the full wall table, `bash verification/wall/replay.sh --full` regenerates all rows; `bash verification/wall/control.sh --all` checks the 62 reciprocal orbit representatives using a second integer implementation on the same charts. These longer computations default to one worker, with at most twelve via `HEIGHT_WORKERS`. The counters do not independently establish the geometric coverage of those charts.
+`bash verification/wall/replay.sh --full` regenerates the ZZ, ZW and WW tables. `bash verification/wall/control.sh --all` independently recomputes zero-wall crossings and all 31 anchors on each of 62 WW orbit representatives. The scalar counter uses the common marked atlas and orbit partition, reads the pole degrees from the full table, and compares its anchors with that table. These longer computations default to one worker, with at most twelve via `HEIGHT_WORKERS`. The scalar driver creates and removes a temporary directory under `HEIGHT_SCRATCH`, defaulting to `TMPDIR` or `/tmp`. Give the scratch root as an absolute path.
+
+## Geometry and the wall evaluator
+
+The finite-place section supplies chart coverage and multiplicity. Its opening identifies the cited results under the bibliography key `Rudd`. The wall replay evaluates the resulting formulas on marked charts.
+
+| Input | Mathematical source | Replay and comparison |
+| --- | --- | --- |
+| Five marked maps and their transports | Rudd, Definition 2.3 and Proposition 2.4 for the residual-line maps, and Lemma 2.2 and Definition 2.10 for the Vélu and reciprocal transports. The final coordinate change to the common elliptic curve is given in the finite-place section. | `edge` in [hensel_ramified.rs](wall/hensel_ramified.rs) evaluates the raw rational formulas and transports. `evaluate` checks the resulting based points against the common Weierstrass equation. |
+| Base values | The marked maps are translated by their values on the marked base line. The fifth raw formula is exceptional at that line, where the origin is fixed by the cited convention. | `based` subtracts four stored raw base values per marking, in two equal pairs, after transport to the common curve. These constants can be recovered by evaluating the four regular formulas at the base line and applying the stated transport. The fifth value is the elliptic origin, so the generic fifth output needs no translation. |
+| Cell directions | The finite-place section determines the primitive vectors from the special-fibre geometry. It calibrates their lengths using the imported root-star polarization and minimal-class formula. | `surfaces` in [full.rs](wall/full.rs) builds the 15 first-cubic squares from the length-six vectors and reads the reciprocal squares from the marked corner data. It computes the reciprocal sides modulo six and checks their rank and fourth vertex. |
+| Plane and component offsets | The finite-place proof uses constancy on the connected smooth locus and the tangent branches in the chosen Tate orientation. | [segre_offsets.rs](wall/segre_offsets.rs) lifts the stored line witnesses, evaluates the marked maps, and compares the resulting offsets to those stored with the 15 plane and six other component witnesses. |
+| Secant corners | The finite-place proof gives the opposite matching planes and the signed pair of triple indicators for each of the 45 node pairs. | `check_node_pairs` finds the opposite matchings and signs. [replay.sh](wall/replay.sh) compares the component and node-pair records with [marked-incidences.txt](wall/marked-incidences.txt), and [squares.awk](wall/squares.awk) constructs the four corners from those records. |
+
+## Retained evidence
+
+The [evidence registry](evidence.json) records what each current command regenerates. The version 2 referee packet included the dyadic and family summaries as retained files and omitted their generators. The current supplement includes the [geometry replay sources](geometry/). The textual specialization and tame descent give the dyadic proof. The integration pilot data and generators are outside the supplement. Their numerical observations and model-based cost estimates serve as context. The period reconstruction takes the analytic derivative interval as an imported input. The [replay index](replay-index.org) collects the current commands and records these boundaries.
 
 ## Statement coverage
 

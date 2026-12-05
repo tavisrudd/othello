@@ -4,25 +4,29 @@
     "checksum_manifest": "verification/SHA256SUMS",
     "commands": [
       "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/geometry/replay.sh"
-    ]
+    ],
+    "replay_scope": "Regenerates data/dyadic.txt with verification/geometry/replay.sh. Referee packet v2 retained the summary and omitted those sources. The textual dyadic proof is separate."
   },
   "marking": {
     "role": "Finite sign and determinant controls on the based markings.",
     "checksum_manifest": "verification/SHA256SUMS",
     "commands": [
       "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/geometry/replay.sh"
-    ]
+    ],
+    "replay_scope": "Regenerates the retained determinant and sign controls."
   },
   "walls": {
-    "role": "Independent summation of the signed wall records; the geometric atlas is an input.",
+    "role": "Signed wall records, their aggregation and an independent WW crossing and anchor count.",
     "checksum_manifest": "verification/SHA256SUMS",
     "commands": [
       "python3 verification/replay.py",
       "python3 verification/crossing-example.py",
       "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/wall/plane-witness.sh",
       "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/wall/replay.sh --offsets",
+      "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/wall/replay.sh --full",
       "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/wall/control.sh --all"
-    ]
+    ],
+    "replay_scope": "Regenerates all three wall tables. The scalar recount checks zero-wall crossings and all 31 anchors on each of 62 WW orbit representatives, using the common atlas, orbit partition and supplied pole degrees."
   },
   "theta": {
     "role": "Independent ranks of the two retained theta row matrices on both sheets; the cited construction supplies the evaluation points.",
@@ -31,34 +35,39 @@
       "python3 verification/replay.py",
       "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/theta/replay.sh --line-inputs",
       "bash verification/theta/replay.sh"
-    ]
+    ],
+    "replay_scope": "Regenerates the line inputs and both residual matrices, including the selected-sheet acceptance trace."
   },
   "cm": {
     "role": "Both smoothness checks for the self-reciprocal cubic over the characteristic-23 residue fields.",
     "checksum_manifest": "verification/SHA256SUMS",
     "commands": [
       "python3 verification/replay.py"
-    ]
+    ],
+    "replay_scope": "Regenerates the smoothness checks from the bundled cubic and residue-field inputs."
   },
   "family": {
     "role": "Reciprocal parameter and fibre scaling controls; conjugation and cycle specialization are mathematical inputs.",
     "checksum_manifest": "verification/SHA256SUMS",
     "commands": [
       "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/geometry/replay.sh"
-    ]
+    ],
+    "replay_scope": "Regenerates data/family.txt with verification/geometry/replay.sh. Referee packet v2 retained the summary and omitted those sources."
   },
   "recognition": {
     "role": "Preassigned test sizes, certified imported period interval, and independent interval comparator controls.",
     "checksum_manifest": "verification/SHA256SUMS",
     "commands": [
       "python3 verification/replay.py"
-    ]
+    ],
+    "replay_scope": "Regenerates the comparator checks and period enclosure using the imported derivative interval."
   },
   "green": {
     "role": "Interval transport for the two diagonals and mixed entry, arithmetic frame translation, finite determinant and bounded candidate comparison under the stated geometric hypotheses.",
     "checksum_manifest": "verification/green/SHA256SUMS",
     "commands": [
       "uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py"
-    ]
+    ],
+    "replay_scope": "Regenerates the continuation, interval transport and conditional comparison. The geometric identifications and derivative interval are inputs."
   }
 }

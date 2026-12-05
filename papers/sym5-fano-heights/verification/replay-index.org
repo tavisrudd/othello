@@ -44,4 +44,17 @@ bash verification/wall/replay.sh --full
 bash verification/wall/control.sh --all
 #+end_src
 
-Both counters use the same geometric charts. Chart coverage and multiplicity are established by the manuscript's arguments, not by this independent arithmetic comparison.
+The full generator regenerates ZZ, ZW and WW. The scalar implementation
+recomputes zero-wall crossings and all 31 anchors for each of 62 WW orbit
+representatives. It uses the common marked atlas, orbit partition and pole
+degrees from the full table. The manuscript establishes chart coverage
+and multiplicity.
+
+* Retained evidence and imported inputs
+
+The version 2 referee packet contained =data/dyadic.txt= and
+=data/family.txt= as retained summaries. The current supplement ships
+=geometry/replay.sh= and the sources that regenerate them. The dyadic
+specialization and tame descent are proved in the text. The historical
+integration pilots have no data or generators in the supplement.
+The period code uses an imported analytic derivative interval.

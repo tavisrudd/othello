@@ -407,6 +407,10 @@ fn add([x, y]: Point, [xx, yy]: Point) -> Option<Point> {
 fn based(mut point: Point, j: usize, reciprocal: bool) -> Option<Point> {
     let i = Ball::integer;
     let s = Ball::monomial(1, 2);
+    // The first four base values come from evaluating the raw edge formulas
+    // at the marked base line and applying the two transports to E. The
+    // fifth raw chart is exceptional there and has base value O by the
+    // cited marked-map convention. Subtracting O leaves that point intact.
     let base = match (reciprocal, j) {
         (_, 4) => return Some(point),
         (true, 0 | 1) => [(i(465) - i(33) * s) / i(98), (i(957) + i(418) * s) / i(343)],

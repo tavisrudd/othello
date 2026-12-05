@@ -128,7 +128,9 @@ leading-term formula. Rationality of \(\kappa/R\) remains open.
 Write \(a,b,c\) for the entries of \(H\) in the order \(AA,AB,BB\).
 Entry errors at most \(e\) change the determinant by at most
 \((|a|+2|b|+|c|)e+2e^2\), using the measured centers on the right.
-Three pilots help distinguish the practical limits of the representations.
+The following cost estimates depend on their stated sampling models.
+The integration pilots are unreplayed observations. Their raw data and
+generators are outside the supplement.
 
 \begin{itemize}
 \item A signed Green integral on pairs of surfaces, using a zero-cycle
@@ -183,15 +185,15 @@ bash verification/wall/control.sh --sample
 bash verification/theta/replay.sh --line-inputs
 bash verification/theta/replay.sh
 \end{verbatim}
-The \texttt{--all} mode of \texttt{wall/control.sh} recounts all 62
-reciprocal orbit representatives. The \texttt{--full} mode of
-\texttt{wall/replay.sh} regenerates all three tables. Both counters
-take as input the same marked squares; chart coverage and multiplicity
-are proved in Section~\ref{sec:finite}. The theta descent recomputes
+The \texttt{--full} mode of \texttt{wall/replay.sh} regenerates the
+(ZZ), (ZW) and (WW) tables. The scalar \texttt{--all} mode of
+\texttt{wall/control.sh} independently counts zero-wall crossings and
+recomputes all 31 anchors on each of 62 (WW) orbit representatives.
+It takes the marked squares, orbit partition and pole degrees as inputs.
+Section~\ref{sec:finite} proves chart coverage and multiplicity. The theta descent recomputes
 both residue matrices. Its characteristic-zero interpretation uses
 the section and lift in Section~\ref{sec:jacobian}. The supplement
 guide specifies dependencies and the compiler-compatible library.
-The estimated integration costs concern the tested sampling models.
 
 The Green transport and the conditional target calculation have a separate
 replay in \path{verification/green/}. Its guide gives the full continuation
