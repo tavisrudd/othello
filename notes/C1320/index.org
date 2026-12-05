@@ -214,3 +214,21 @@ All 39 earlier exceptional two-level layouts also have H = P when
 the first length is one and the second is arbitrary. The full
 A/B/C/D questions remain budget-spent after the exchange and
 depth-reduction approaches. No nonunit association index was found.
+
+* TODO Ten-slot integral association: the rank-26 integral kernel
+:PROPERTIES:
+:ID: org:01a24818-f906-7350-82ea-5645b2857d4c
+:ADDED: [2026-12-05 Sat 14:25]
+:END:
+Agreed by Tavis 2026-12-05 after the dyadic rounds: this kernel is the
+bottleneck at every prime (the only gap at p >= 5, and what remains in
+the separating cases at 2 and 3). Question: is the integral kernel of
+evaluation at six pins (rank 26 inside the rank-42 lattice H) generated
+by primitive vectors on association lines and products on fewer slots?
+Inputs: [[file:report--six-pin-large-prime.org][six pins at p >= 5]] (rank-16 image, ten linear
+spaces, saturated tangent images), [[file:report--crowded-ten-small-primes.org][crowded vertices]],
+[[file:report--dyadic-depth.org][dyadic depth]]. Settle it at p >= 5 first; record how the
+argument transfers to the separating cases at 2 and 3.
+
+Allowed paths: =notes/C1320/=; the paper is read-only. Same computation,
+sub-agent, heavy and budget rules as the earlier ten-slot items.
