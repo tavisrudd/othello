@@ -548,9 +548,13 @@ the real place.
 - /Settled (tt)./ The period-six circle alone would leave the partial
   boxes and the additive constant free. The split secant sections
   carry their characteristic classes across the coefficient trait.
-  Identity avoidance and the primitive-function calculation then fix the additive constants. This explains the agreement of the
-  reciprocal coefficient in ordinary identity-normalized frames on
-  the two different elliptic curves.
+  Identity avoidance and the primitive-function calculation fix the
+  additive constants. The match with 176c2 at 11 is structural on
+  these two transverse traits. Both have the same marked zero-cusp
+  walls and geometric reciprocal normalization, and both generic
+  arithmetic orders vanish. Hence the coefficient at identity order
+  zero is \(496/45\) and the family identity order is \(-2678784\)
+  at both primes. Each local height uses its own \(\log p\).
 - /Open for the full comparison./ The remaining good-prime support and
   the mixed additive terms at two and three have their own gates.
   The archimedean matrix and height determinant still require the

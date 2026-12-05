@@ -333,3 +333,39 @@ relative to the vertex. The one-way norm fixes its absolute order at
 six- and ten-node strata, based offsets, tangent orientation and
 period wraps. The [[file:tate29/README.md][exact replay]] checks the residue minor, all forty-five
 partial boxes and the conversion of the geometric wall sum.
+
+** DONE Assemble the finite height matrix on the fibre at 3/2
+:PROPERTIES:
+:ID: org:01a24892-d57f-77b9-922c-f8f1db16698b
+:ADDED: [2026-12-05 Sat 16:38]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 16:44] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
+
+Use the direct, primitive mixed and norm-compatible reciprocal family
+frames. Determine the remaining mixed Gauss orders at two and three,
+prove support away from the four named places, and assemble the matrix
+for the archimedean comparison.
+
+The [[file:finite-matrix/report.org][finite height matrix]] in the family frames has entries
+\(46656\log 3,\ 144\log 11,\ 384\log 3-(3040/9)\log 29\) in the order
+\(AA,AB,BB\). The mixed order vanishes on the circles \(v_2(u)=-1\)
+and \(v_3(u)=1\). A binary cubic discriminant test proves simultaneous
+smoothness of the four marked pencils at every remaining good prime,
+including the marking at the affine pencil pole at five. The
+[[file:finite-matrix/README.md][replay]] verifies the coefficient identities, circle domains and
+matrix assembly.
+
+** TODO Transport the real height matrix to the fibre at 3/2
+:PROPERTIES:
+:ID: org:01a24897-e78d-76ea-9626-02611a488f50
+:ADDED: [2026-12-05 Sat 16:44]
+:END:
+
+Starting from the proved family frames, plan and begin certified
+transport of the two normal functions to the named endpoints. Enclose
+the real contributions in the same frames as the finite matrix before
+forming the determinant. The certified derivative is supplied separately.
