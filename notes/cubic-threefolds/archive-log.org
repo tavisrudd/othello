@@ -31,6 +31,7 @@
 - [2026-12-05 Sat 13:36] [[file:../C1339/index.org][C1339]] — G1-G3 proved in the heights note (final 27f88ae37): mixed entry (cup 144, +144 log 11), all five diagonal frame specializations incl. closed dyadic disk; |q/q0-1|<5.08e-45 now unconditional on geometric inputs; fresh PDF-only referee minor revision, no gap; all bundles replayed by supervisor. Releases v0.8.0-v0.10.0.
 - [2026-12-05 Sat 14:09] [[file:../C1353/index.org][C1353]] — j5 = 1 in rank two, matching the q0 prediction (bbfbbc2b4/46a877630): A primitive at 181 gives the five-adic dual index; 5 x cup pairing gives square order of finite BK Sha at 5. --check and --native replays pass (supervisor, pinned rustc). PDF-only referee: minor revision, no blocking gap.
 - [2026-12-05 Sat 15:05] [[file:../C1355/index.org][C1355]] — Verdict: no counterexample located; N1 needs a sharper qualifier (simple rational Hodge realization of level > 1; independent evaluation of both sides). Proposed wording in report.org awaits Tavis. 1 full text, 13 partial; MathSciNet not covered. (21ef18715)
+- [2026-12-05 Sat 15:42] [[file:../C1356/index.org][C1356]] — Family theorem in heights note Prop 9.3 (6a61a03ec): Selmer rank >= 2 on u = 7 + 11155n and for density one by parameter height (exceptions O(H^{3/2} log H)). Two PDF-only referees: minor revision, no gap. Released heights mirror 2a454d5.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

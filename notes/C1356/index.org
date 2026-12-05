@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1356
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Fable review 2026-12-05: specialization to every fibre opens a family theorem; Tavis go
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 15:01]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-05 Sat 15:42]
+  Note: Family theorem in heights note Prop 9.3 (6a61a03ec): Selmer rank >= 2 on u = 7 + 11155n and for density one by parameter height (exceptions O(H^{3/2} log H)). Two PDF-only referees: minor revision, no gap. Released heights mirror 2a454d5.
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
