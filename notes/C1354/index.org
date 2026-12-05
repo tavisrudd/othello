@@ -1,0 +1,62 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1354
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1351 staged go; supervisor call on Tavis's delegation 2026-12-05
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a246f4-15be-7696-872c-4daab2a71745
+:ADDED: [2026-12-05 Sat 09:05]
+:END:
+#+title: C1354 — Sym^3 analogue at BST t = 5/2 (E 39a, conductor 59319): Stage 1 archimedean source term for the Buhler-Schoen-Top cycles, then heights vs L''(Sym^3 E,2)
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a246f4-15be-7696-872c-4da9626c8f81
+:ADDED: [2026-12-05 Sat 09:05]
+:END:
+
+C1351 (closed) scoped the Sym^3 analogue of the C1339 height comparison on
+Buhler-Schoen-Top's rank-two cases and gave a staged go; see
+[[file:../C1351/report.org][the C1351 report]] and its PARI bundle. Cheapest case:
+t = 5/2 (a = 10/3), E = [1,1,0,1,0] of conductor 39, Sym^3 conductor 59,319,
+sign +1; a 50-digit L''(2) needs about 30k terms. Finite heights transfer
+(Gu; Tate skeletons at 3 and 13). The archimedean source term is new work
+and is the gate. No Selmer-side result exists for these cases.
+
+Opened 2026-12-05 by the supervisor on Tavis's delegation ("your call").
+Queued behind C1339; not dispatched.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a246f4-15be-7696-872c-4da84e3a9ea0
+:ADDED: [2026-12-05 Sat 09:05]
+:END:
+
+Allowed paths: =notes/C1354/= only. C1351, C1339 and the heights note are
+read-only.
+
+Stage 1 only: decide whether the archimedean source term for the BST cycles
+at t = 5/2 can be computed with a proof (route memo: construction, the
+integrals involved, the precision needed, and what is proved / imported /
+numerically checked). Stage 2 (the 50-digit L''(2) and the height
+comparison) is chosen by the supervisor with Tavis from that memo.
+Computation: Ergodis first, other tools only with the reason recorded;
+every number in one committed bundle. Budget: two approaches or about two
+hours.
+
+* TODO Sym^3 analogue at BST t = 5/2 (E 39a, conductor 59319): Stage 1 archimedean source term for the Buhler-Schoen-Top cycles, then heights vs L''(Sym^3 E,2)
+:PROPERTIES:
+:ID: org:01a246f4-15be-7696-872c-4da7433f627c
+:ADDED: [2026-12-05 Sat 09:05]
+:END:
+
+Outcome: the Stage 1 route memo above, with the gate verdict (go, no-go, or
+the exact missing input).
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
