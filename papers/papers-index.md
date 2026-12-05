@@ -198,6 +198,12 @@ Gates: The Clebsch Cubic-Phase Codes and Their Magic*
 - *Boundary:* exact analytic order two is only a conditional remark; the mirror-field descent, the Fricke-seed family and the Heegner-point computations are not in the paper. Novelty wording lives only in the paper's claim–proof–novelty ledger.
 - *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/sym5-fano-selmer) · [DOI](https://doi.org/10.5281/zenodo.24802771).
 
+**sym5-fano-heights** — *Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve*
+- [Manuscript and verification](sym5-fano-heights/README.md). For the two Fano cycles of 176c2, the finite part of the real Beilinson–Bloch height matrix is `(496/45) log 11` in the second diagonal entry and zero elsewhere. A one-variable transport gives a conditional value of the height determinant `R`, and `R/(2¹³·11³)` agrees with the previously computed `L''(Sym⁵E,3)/(2Ω)` to relative `4.4·10⁻³²`.
+- *Scope:* draft; the archimedean values are conditional on stated geometric identifications of the source and the arithmetic frames; the agreement is numerical evidence and rationality of the ratio is open.
+- *Boundary:* novelty wording lives only in the paper's claim–proof–novelty ledger.
+- *Status:* draft released by the author. [Standalone paper](https://github.com/tavisrudd/sym5-fano-heights) · [DOI](https://doi.org/10.5281/zenodo.24852205).
+
 **5 · `complete-repair-ports`** — *Complete Bounded Repair Ports: Transfer, Reliability, and
 Geometric Structure*
 - *Status:* six-part private manuscript assembled and rebuilt, with synchronized proof and novelty
