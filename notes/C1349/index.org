@@ -222,3 +222,9 @@ there and its symmetric fifth has monodromy of rank five. The
 available coefficient prime 7 also fails the packet theorem's lower
 bound of 14. Exact central vanishing remains open.
 [[file:report--stage-2a.org][Stage 2a audit, certificate and mystery ledger]]
+
+Supervisor decision — the derivative extension is assigned to Ergodis
+C1624. Stage 2a task 2 is answered: split multiplicative reduction at
+29 violates the companion's crystalline rigidity hypothesis; the
+available coefficient prime 7 fails its lower bound of 14. This
+settles applicability. Exact central vanishing remains open.
