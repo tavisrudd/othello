@@ -1,7 +1,7 @@
-full rows=483 columns=807 rank=451 deficiency=356
-character-1 rows=483 columns=140 rank=140 deficiency=0
-character-2 rows=483 columns=135 rank=135 deficiency=0
-character-3 rows=483 columns=132 rank=13 deficiency=119
-character-4 rows=483 columns=135 rank=135 deficiency=0
-character-5 rows=483 columns=132 rank=13 deficiency=119
-character-6 rows=483 columns=133 rank=16 deficiency=117
+full rows=1403 columns=807 rank=807 deficiency=0
+character-1 rows=1403 columns=140 rank=140 deficiency=0
+character-2 rows=1403 columns=135 rank=135 deficiency=0
+character-3 rows=1403 columns=132 rank=132 deficiency=0
+character-4 rows=1403 columns=135 rank=135 deficiency=0
+character-5 rows=1403 columns=132 rank=132 deficiency=0
+character-6 rows=1403 columns=133 rank=133 deficiency=0

@@ -157,8 +157,8 @@ rank modulo seven. Relations on a smaller factor base need a
 certificate expressing the remaining bounded primes. An upper
 bound on generator norm by itself establishes no relation rank.
 The existing intermediate invariants and smoothed sums do not
-provide this certificate for \(M\). No class-group computation
-was run for this memo.
+provide this certificate for \(M\). The [[file:report.org][direct computation]] now supplies the full-rank relation matrix on
+a factor base independently certified to generate.
 [[https://doi.org/10.1090/S0025-5718-1990-1023756-8][Bach, explicit generator bounds]]
 
 * Degree 144

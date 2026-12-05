@@ -28,7 +28,11 @@ The next pass had begun when the timeout expired. Neither this matrix
 size nor the full prime census measures the rank of the class group.
 The supervisor authorized one PARI run at nice +10, with a 90-minute
 wall limit and 1,400,000 KiB virtual-memory cap. The standalone runner requires all three final
-class-group records. No special Hecke value enters it.
+class-group records for a full invariant-factor result. The seven-primary
+calculation has a separate stopping criterion. The first 1,403 retained
+rows already span all 807 columns modulo seven, as the
+[[file:../relations/report.org][character and full-matrix replay]] verifies. No special Hecke value enters
+either calculation.
 
 #+begin_src sh
 python3 notes/C1347/class48/check-model.py

@@ -1,0 +1,88 @@
+#+title: A direct class-group check of the seventh-power obstruction for 176c2
+
+* Result
+
+The ordinary class groups of all four descent fields have trivial
+seven-primary part under the assigned GRH premise. In degree 48, 1,403
+principal-ideal relation rows on 807 generating ideals have rank 807
+modulo seven. Thus the finite relation quotient has order prime to
+seven, and so does the class group onto which it surjects. This test
+does not require a regulator or an exact full class number. Both
+faithful components also have rank 132 on 132 columns separately.
+Together with the two unit rows below this independently supplies
+the missing class-group input to Paper B's Selmer upper bound of two.
+
+* What the descent needs
+
+Let K be the octic line field in the seven-division field of 176c2.
+The order-six Kummer character cuts out an extension M/K. Its quadratic
+and cubic intermediate fields are denoted by M2 and M3. For each field
+the following integer bounds the norms needed to generate its ordinary
+ideal class group, under the assigned GRH premise.
+
+| Field | Degree over Q | Bach bound on prime-ideal norm | Class group result |
+|-------+---------------+--------------------------------+----------------------------|
+| K     |             8 |                         11,369 | Class number 1; PARI bnfcertify succeeds |
+| M2    |            16 |                         61,908 | Class number 1 under GRH |
+| M3    |            24 |                        117,631 | Class number 1 under GRH |
+| M     |            48 |                        613,103 | Seven-primary part trivial (807 independent rows modulo seven) |
+
+The [[file:bounds/report.org][bound calculation]] encloses the logarithms in Bach's theorem with exact
+rational arithmetic. The [[file:class48/report.org][marked compositum replay]] checks that M is cut out
+by the unique quadratic factor of the degree-16 equation over M3. Its
+signature is (6,21), and its absolute discriminant is 2^64 7^49 11^36.
+All the computations here use the ordinary class group.
+
+* Generators and relations
+
+There are 50,767 prime ideals of M in the full Bach range. The
+[[file:census/report.org][two prime-decomposition calculations]] agree at every good prime. At
+2, 7 and 11 the counts use ideal factorization in the maximal order.
+The [[file:factor-base/report.org][strict explicit-formula inequality]] separately proves that the 807
+ideals of norm below 6,177 already generate the whole group. Thus
+their relations alone suffice for an independent test at seven.
+
+For an order-six automorphism s, write t for its scalar in a mod-seven
+character. Each orbit of length l in the factor base supplies one
+generating column when t^l = 1 and none otherwise. Both faithful
+characters, t=3 and t=5, have 132 columns. The full ranks in both projected
+relation matrices also suffice for vanishing of the whole seven-part:
+norm and extension from the proper subfields already settle the other
+characters, since the relative degree is a unit at seven.
+The [[file:relations/report.org][rank replay]] reconstructs the permutation of ideals and checks the
+ranks over the field of seven elements. The generation proof and these
+rank tests use no special Hecke value.
+
+* Comparison with the Hecke-value argument
+
+Paper B proves vanishing of both faithful components by enclosing the
+octic Hecke value and using exact unit-index and denominator controls.
+With the proper-subfield results above this gives Cl(M)[7^infinity]=0.
+In the Selmer argument it is enough that the component for the chosen
+faithful Kummer character vanish. The four-dimensional unit space then
+contains the Selmer image. Two necessary rows, (0,2,4,4) and (4,4,1,4),
+have first two-column minor 6 modulo seven. The resulting upper bound
+is two and the two geometric classes attain it. The [[file:descent.org][comparison memo]]
+identifies the common local conditions and the separate Hecke input.
+
+* What the replay checks
+
+The [[file:replay.sh][short replay]] checks the fields, the generator bounds, the complete prime
+census, and the ranks of the retained rows. Ergodis supplies the exact
+Frobenius-orbit and mod-seven matrix computations. Its interfaces take
+the arithmetic matrices as input. They do not construct the maximal
+order, factor its ideals or collect principal relations, for which the
+bundle uses PARI 2.17.3. The independent norm-bound certificate uses
+Arb for the real constants and directed rounding. The [[file:class48/run-direct.sh][direct PARI run]]
+has its own 90-minute limit, one thread, nice +10 and a 1,400,000 KiB
+virtual-memory cap. Recomputing a rank from stored rows checks that
+linear-algebra step. Principality of the supplied rows comes from PARI.
+
+* Structural closeout and mystery ledger
+
+| Question | Evidence | Consequence |
+|----------+----------+-------------|
+| Must every prime below the universal bound be principalized individually? | The explicit-formula margin at 6,177 is strictly positive. | The smaller 807-column relation lattice suffices. |
+| Which part cannot come from the proper subfields? | The norm-extension identities and the cyclic character decomposition. | Only the two faithful characters can contribute. |
+| Does the direct computation resolve the faithful components? | Both 132-column projections have rank 132, and the unprojected rank is 807. | The direct Selmer bound equals the Hecke-value bound. |
+| Is an exact regulator required to prove that the seven-part is zero? | Every full-rank principal-relation presentation surjects onto the class group. | A relation index prime to seven, or full mod-seven rank on both remaining characters, suffices. |

@@ -1,5 +1,10 @@
 #+title: Seven-primary relation ranks in the six character components
 
+The retained 1,403 principal relations have full rank 807 modulo seven.
+Both faithful character quotients independently have rank 132 of 132.
+The [[file:ranks.txt][rank table]] gives all six components. The certified generator bound
+then proves that the whole seven-primary part is trivial.
+
 The 807 prime ideals generate the ordinary class group by the
 [[file:../factor-base/report.org][explicit-formula certificate]]. A principal relation among them gives a
 row modulo seven. Their span can prove that a character component is
@@ -34,7 +39,9 @@ the principality of each recorded ideal product from PARI's collection
 algorithm. Its debug output supplies exponents without algebraic witnesses
 for independent principalization. The [[file:../class48/run-direct.sh][bounded PARI run]] regenerates this
 input; the number reached before a wall-clock timeout can depend on the
-host. To extract the same prefix, use the first recorded count of rows.
+host. For the same prefix on the stated inputs, extract the first 1,403 rows
+with =extract.py --rows 1403 RELATION_LOG ACTION_LOG rows.txt=, where
+ACTION_LOG is the output of =action.gp= from this directory.
 
 #+begin_src sh
 # From the repository root, inside nix develop ~/src/ergodis/nix.

@@ -39,10 +39,15 @@ Premise (Tavis 2026-12-04): GRH is proved (Alpoge) and confirmed in Lean. Take t
 
 Gate: a report giving the 7-part of the class group of the degree-48 field (discriminant 2^64 7^49 11^36) and of the intermediate fields used by the descent, computed under the now-proved GRH (Bach bound, with the bound used stated explicitly) and certified to that bound; a comparison with Paper B's Hecke-value route showing both give rank Sel <= 2; a replay bundle (script, certificate, replay command, SHA-256). Ergodis first, then PARI/GP with reasons recorded. Report heavy before any run over about 15 minutes or 4 GiB. No manuscript edits: whether Paper B gets a remark is a later decision.
 
-* TODO GRH route for Paper B's Selmer upper bound: unconditional class-group 7-part of the degree-48 field via the Bach bound, as an independent second proof
+* DONE GRH route for Paper B's Selmer upper bound: unconditional class-group 7-part of the degree-48 field via the Bach bound, as an independent second proof
 :PROPERTIES:
 :ID: org:01a24411-2a5c-7117-bf03-0d92858b1b64
 :ADDED: [2026-12-04 Fri 19:38]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 00:59] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Outcome: the class-group bundle and the two-route comparison. Stop at the gate or after about two hours.
@@ -50,22 +55,12 @@ Outcome: the class-group bundle and the two-route comparison. Stop at the gate o
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
 
-The proper intermediate class groups and
-Bach cutoffs are in [[file:intermediate/report.org][the intermediate replay]] and [[file:bounds/report.org][the bound table]].
-The full field has 50,767 prime ideals of norm at most 613,103. The
-130-second PARI pilot reached a first relation matrix of size 807 by 453.
-Further relation collection is required for an independent degree-48 result.
+The [[file:report.org][class-group report]] proves that the seven-primary class group of each
+descent field is trivial under the assigned GRH premise. In degree 48
+the [[file:factor-base/report.org][generation certificate]] and [[file:relations/ranks.txt][rank of the principal relations]]
+give a second proof of the Selmer upper bound two. The [[file:descent.org][comparison with
+the Hecke-value proof]] identifies the common unit, local and cycle inputs.
 
-The [[file:class48/report.org][direct compositum calculation]], [[file:census/report.org][Bach-range census]] and [[file:descent.org][Selmer comparison]]
-are linked here. The [[file:replay.sh][short replay]] covers the subfields and census.
-The supervisor approved the single degree-48 relation run at nice +10,
-with a 90-minute timeout and a 1,400,000 KiB address-space limit. The
-[[file:factor-base/report.org][independent generation check]] certifies its 807-ideal factor base
-by the strict inequality of Belabas, Diaz y Diaz and Friedman.
-
-The [[file:relations/report.org][mod-seven replay]] projects the collected relations onto all six
-cyclic characters. It checks the indices of the named prime ideals
-against the live factor base. The two faithful characters each have
-132 generating columns. The direct run must supply 132 independent
-rows in each faithful quotient for this test to prove vanishing.
-The subfield calculations already settle the other four characters.
+The [[file:replay.sh][short replay]] verifies the retained arithmetic data and recomputes
+the ranks. The [[file:class48/run-direct.sh][long replay]] collects relations with PARI, one thread at
+nice +10, a 90-minute timeout and a 1,400,000 KiB address-space limit.

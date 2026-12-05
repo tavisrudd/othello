@@ -7,6 +7,7 @@ args = argparse.ArgumentParser(description=__doc__)
 args.add_argument("log", type=Path)
 args.add_argument("action_log", type=Path)
 args.add_argument("output", type=Path)
+args.add_argument("--rows", type=int, help="stop after this many relation records")
 args = args.parse_args()
 known = {}
 for line in args.action_log.read_text().splitlines():
@@ -39,6 +40,10 @@ for line in args.log.read_text().splitlines():
         assert waiting
         rows.append(line.rstrip())
         waiting = False
+        if args.rows == len(rows):
+            break
+if args.rows is not None and len(rows) != args.rows:
+    raise SystemExit("Requested relation prefix is incomplete")
 assert not waiting and labels and rows
 args.output.write_text("\n".join(rows) + "\n")
 print(f"Matched {len(labels)} distinct logged ideal labels. Retained {len(rows)} relations.")
