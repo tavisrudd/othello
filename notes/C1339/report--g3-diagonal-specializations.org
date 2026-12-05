@@ -1,0 +1,26 @@
+#+title: G3 diagonal specializations on the good inertia covers
+
+* Triage of the five comparisons
+:PROPERTIES:
+:ID: org:01a2477f-5555-71d7-b9b5-62101116b21b
+:ADDED: [2026-12-05 Sat 11:37]
+:END:
+
+The release at =4491de38b= assumes G3. The supervisor accepted G2 at
+=e167114aa=. The following order ranks the open proof work, with the
+geometric comparison at the good inertia anchors first. Each row
+specifies what would decide it and which other assertion it would leave
+open.
+
+| Rank | Place and model | Deciding test | Boundary of the test |
+|------+-----------------+---------------+----------------------|
+| 1 | Potentially good fibres, ε²=z−5 and r⁶=z+27 | Use the two actual principal-Jacobian cycles of Proposition 5.1, extend the based star, and specialize its proper pushforward. At type II a good two-dimensional chart at every p≥5 permits comparison of the marked cycle on all incident traits. | The chordal arithmetic models require their own integral chart, especially at three. Prime-to-six torsion on the tame chart says nothing about the wild charts. |
+| 2 | Multiplicative fibres, s²=z or s²=1/z | Compare the six- and ten-node line charts, their signed box degrees, offsets and period wraps for the full trace. The existing geometric and arithmetic charts can be used to test each normalization separately. | A tropical divisor determines its potential only up to a constant. |
+| 3 | Tate-trait normalization at eleven | Audit the printed intrinsic wall comparison, absence of a horizontal divisor at the identity vertex and the independent chordal order. The common s-coordinate already fixes the difference of the two profiles; the absolute mean also needs the geometric diagonal frame. | The manuscript already proves the local comparison. Recounting the walls cannot decide the good-place transports. |
+| 4 | Fine supersingular chart at three, xy=3 | Identify the polarized quotient, based maps and support for every trait with 0<v₃(z)<6 and the ordinary endpoints; only then use both vertical orders. | Smoothness of both endpoint models and the midpoint value alone leave a possible horizontal divisor through the node. |
+| 5 | Entire dyadic disk v₂(z+27)≥4 | A good-cover and finite-flat argument must identify the actual kernels, base translations and norm probe on every residue branch, including the two anchor limits. | The accepted mixed argument controls two strict discs. Its based coordinates and torsion interpolation do not directly cover the boundary of the larger disk. |
+
+The first row is the subject of this round. Degrees are scheme-theoretic.
+The geometric comparison uses the complete two-marking trace before the
+signed projector; arithmetic valuations have vₚ(p)=1. No change to the
+height proposition follows until its proof is in the manuscript.

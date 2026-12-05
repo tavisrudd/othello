@@ -1070,7 +1070,8 @@ The [[file:review--full-proofs-cold.org][fresh PDF-only referee]] recommends maj
 :ADDED: [2026-12-04 Fri 21:50]
 :END:
 
-December 5. [Proved, computer-assisted] The common polarized
+December 5. The supervisor accepted G2 as closed at =e167114aa=.
+[Proved, computer-assisted] The common polarized
 compactification gives the exact compact cup 144 and exceptional order
 17 694 720. The mixed family frame is identified by its primitive
 divisor, Haar curvature and CM value. Its target scalar is a unit at
@@ -1092,7 +1093,7 @@ checkable statement about the actual marked cycles and models for each.
   double cover and the sixfold cover of the five-cusp fibre. Prove the
   multiplicities, first variations and absence of an extra contribution
   at the contracted point and at the intersections of cusp components.
-- G2. Identify the specialized first Leray classes on the punctured
+- G2 [closed, accepted]. Identify the specialized first Leray classes on the punctured
   exceptional line at 11. Construct the compactly supported parabolic
   lifts and prove the required restriction on each removed fibre.
   Verify exhaustion of the incidence graph with multiplicities, the
