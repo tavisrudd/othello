@@ -1,5 +1,7 @@
 # Computational referee packet, version 2
 
+These are the archived submissions for the computational review. The commands below describe the submitted revision. To use the historical archive builder, run its copy in the extracted submission layout. The current draft ships its replay commands and sources directly in its verification directory.
+
 This packet contains the verification directory and the manuscript source and Nix build files needed to build the PDF and run
 `verification/check.py`. It does not contain the PDF or the public
 Ergodis dependency. It checks arithmetic and replay inputs; it does not prove
