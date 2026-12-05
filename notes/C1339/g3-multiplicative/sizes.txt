@@ -1,0 +1,11 @@
+6183 README.md
+2486 native.rs
+2051 evolve.py
+7703 check.py
+2668 replay.sh
+2938 marked-incidences.txt
+539 squares.awk
+446 source-manifest.json
+241 native.txt
+904 evolve.json
+27912 certificate.json

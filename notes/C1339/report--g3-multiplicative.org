@@ -1,0 +1,153 @@
+#+title: Weighted marked surfaces at the two multiplicative fibres
+
+[Proved] The direct surface fills fifteen two-dimensional subtori through
+zero at the cusp z=0 and forty-five at infinity. Each occurs with local
+degree 36 and 4 respectively, per marking. The reciprocal surface at
+infinity fills fifteen such subtori with degree 4. At zero its forty-five
+tiles have degree 4 and side one third of a period. Their positions
+matter even after taking the full trace.
+
+* 1. Each positive marked surface
+:PROPERTIES:
+:ID: org:01a24794-4f3d-7386-900e-974d0308ec1e
+:ADDED: [2026-12-05 Sat 12:00]
+:END:
+
+[Proved, using the marked line and degree inputs in the PDF] Work over a
+split geometric trait of the parameter curve, in the positive
+exceptional chart at 11 if arithmetic comparison is desired. Set s²=z
+at zero and s²=1/z at infinity. Use v(s)=1 and write the target as
+(R/nZ)⁵. Write A for the direct Vélu star and B for the reciprocal
+root star transported isomorphically to this target. For *each*
+marking the top-dimensional pushforward is the sum of the parameter
+squares in the following table. The pencil column gives one marking;
+substituting −s gives the other.
+
+| Place | Map | Pencil coordinate | Number of nodes | n | q | Pair projection degree | Fixed-radius degree | Squares |
+|-------+-----+-------------------+-----------------+---+---+------------------------+---------------------+---------|
+| zero | A | 6/(s−1) | 6 | 6 | 6 | 108 | 36 | 15 full |
+| zero | B | 6s/(27−s) | 10 | 6 | 2 | 12 | 4 | 45 partial |
+| infinity | A | 6s/(1−s) | 10 | 2 | 2 | 108 | 4 | 45 full |
+| infinity | B | 6/(27s−1) | 6 | 2 | 2 | 12 | 4 | 15 full |
+
+The split smoothings meet −6 or zero transversely. At every distinct
+pair of nodes one line joins the pair and belongs to the cubic by
+the two endpoint double roots. No three nodes are collinear. The coupled
+line-chart computation in the manuscript therefore gives exactly one
+square uv=s, hk=s per unordered pair. A single node gives uv=s and a
+smooth coordinate; a smooth line gives a smooth chart. These strata
+supply at most one slope or no slope, respectively. The common
+logarithmic model over R[[s]] makes these descriptions valid on both
+the geometric and arithmetic traits. A logarithmic torus coordinate
+on a square has a constant and two integral coefficients modulo the
+target period. Its evaluation is unchanged by passage between the two
+traits with the same normalized s; the coefficient prime has no log
+generator. See [[file:../../papers/sym5-fano-heights/sections/wall-detail.tex][local line equations]],
+[[file:../../papers/sym5-fano-heights/sections/intrinsic-tate-walls.tex][common log chart]] and
+[[file:../../papers/sym5-fano-heights/verification/frames/eleven-transport.org][models and weighted transport]].
+
+The connected curve of lines through a given node is its tangent-quadric
+(3,3) divisor. At each crossing the two continuations are parallel
+edges of the two-node chart. This attaches one slope line to each
+node. In six-label coordinates modulo constants, the six-node vector
+family consists of e₀,…,e₄,−1 and the ten-node family of the ten
+triple indicators avoiding label 5. Indeed a five-cycle on the other
+labels fixes just the singleton line. The stabilizer of a partition
+acts as S₃ on each triple. In the sum of the two three-letter
+permutation representations there is no sign constituent, and quotient
+by the global constants leaves exactly one trivial line. Equivariance
+and transitivity give one absolute scale q on each source.
+
+Integrate the degree over any pair of target circles. An interior
+square contributes its projected absolute determinant once in area
+and once in fixed-radius degree, including inseparable length.
+Cauchy–Binet now gives n²d=q⁴ det G₂, where the determinant is 3 for
+the six directions and 27 for the ten. The generic degrees d=108,12
+come from the polarized minimal class in the PDF. The discriminant
+lengths are n=6,2 after marking. These data determine the four
+scales. In the ambient five-dimensional lattice every pair has a
+unit minor, so its initial-map degree is q². For the triple pair take
+one slot in each set difference. The same argument applies to every
+choice of node, marking and cusp.
+
+Where q=n each edge returns to its initial image. Connectedness of
+the special Fano surface gives one vertex value. The line with
+coordinates (0,0,y,−y,w,−w) avoids every node and evaluates to zero
+by basing. Thus each pair parametrizes its subtorus through zero once.
+At zero for B the initial corner is the matching-plane offset of the
+fixed 11-adic computation (Lemma on marked squares). The opposite
+matching is determined by crossing both partitions. Starting at the
+first plane corner, signs of the two length-two triple vectors are
+uniquely determined by the prescribed opposite corner modulo six:
+divide by two and use independence modulo three. This identifies
+all 45 tiles, with their actual offsets, on the geometric trait by
+the common log chart. The other marking interchanges the strata by
+s↦−s. The Tate target splits over an unramified coefficient extension
+of the unmarked trait, so inertia fixes its entire real skeleton.
+Its action on residues or local branches leaves the pushed weighted
+cycle unchanged. The trace counts both markings including coincidences.
+
+* 2. Full signed addition with wraps
+:PROPERTIES:
+:ID: org:01a24794-4f3d-7386-900e-974c0f80ab0c
+:ADDED: [2026-12-05 Sat 12:00]
+:END:
+
+[Proved] At either cusp of Statement 1 take any ordered pair of
+markings, boxes b₁+C₁[0,1]² and b₂+C₂[0,1]² and signed permutation g.
+For b=b₁+gb₂ and A=[C₁,gC₂] of rank four, write I for the gcd of
+the absolute four-row minors of A. At a generic point x of its wall
+away from all projected faces the unsigned contribution equals
+
+  I · #{h ∈ Z⁵ : x+nh−b ∈ A(0,1)⁴}.
+
+Here x is any lift. Only finitely many h enter; full column rank gives
+one preimage per admissible h. The initial torus map for each such
+preimage has degree I in the saturated tangent torus. Rank below four
+has no four-dimensional image. Add these integers with coefficient
+χ(g) over the signed permutations, all pairs of boxes, and both
+markings for *each* source (four ordered pairs). Symmetrization adds
+the inverse translate. There is no averaging over the markings in
+the trace. The projector denominator belongs to the height pairing.
+For A=nD, put j=[sat(DZ⁴):DZ⁴]. The local sheet degree is n⁴j and
+the generic covering degree of D on the real unit tori is j: the
+kernel is the preimage of the saturation modulo Z⁴. Thus the weight
+of that whole translated wall is n⁴j² per box pair. A partial box
+still uses the finite translate count in the displayed formula.
+
+On all three full rows inversion preserves each weighted subtorus
+through zero. In the signed addition, g and (−1)g cancel whenever
+the second input has this invariance. In particular the direct
+diagonal has zero tropical divisor on both cusps and its periodic
+piecewise affine valuation profile is constant there. For the
+reciprocal diagonal at zero the offsets remain. Multiplication by
+three sends the even corners to zero and winds a four-box I/16
+times; scaling the inverse-branch jump by 1/3 gives I²/48 in the
+division formula of the paper. This uses the same two degrees above.
+The local constancy alone supplies no absolute vertical order.
+
+* Computation and mystery ledger
+:PROPERTIES:
+:ID: org:01a24794-4f3d-7386-900e-974b0afcccf3
+:ADDED: [2026-12-05 Sat 12:00]
+:END:
+
+[[file:g3-multiplicative/README.md][Finite bundle and replay]].
+[Exactly checked] Native Ergodis ran first on pair ranks and controls,
+then Evolve tested held-out labels. Integer determinant gcds and the
+explicit periodic kernel enumeration need exact integer arithmetic
+beyond those rank and holdout interfaces. All pair saturations and
+45 opposite and adjacent corner choices were checked. The four-column
+sample checks both factors of the full-period weight independently;
+the lattice proof, rather than that sample, quantifies over all boxes.
+
+- [ej, settled] At infinity the ten-node direct star also fills its
+  full period. Distinct primitive columns can give a nonsaturated
+  four-column lattice. The finite kernel contributes a second index
+  to a wall even when each two-column lattice is saturated.
+- [tt, settled] The trace counts two surfaces but an ordered diagonal
+  addition counts four marking pairs. Multiplying a single height
+  by an additional trace factor after summing the pairs would count
+  the same markings twice.
+- [Open] The additive constants, dyadic disk and fine ternary charts
+  are separate comparisons. The wall calculation does not decide them.
