@@ -1113,6 +1113,23 @@ and normalization. Separate what is assumed from what the degree,
 residue and exponent certificates then imply. Remove a geometric
 hypothesis from the height proposition only when its proof is in the PDF.
 
+** Question for supervisor
+:PROPERTIES:
+:ID: org:01a24730-3ce1-70df-ad68-dcd4235ec5eb
+:ADDED: [2026-12-05 Sat 10:11]
+:END:
+
+The new assignment names two different pairs of fibres. In the
+[[file:../../papers/sym5-fano-heights/sections/green.tex][accepted G2.1 and G2.2]], the split Tate targets with periodic
+fans are at z = 0 and z = ∞. The chordal junction at z = 5 and the
+five-cusp point at z = −27 have good abelian targets after the stated
+covers. Their torus rank is zero. Proposition 5.4 already proves
+arithmetic probe avoidance at both of those points.
+
+Should this round construct the Mumford models and test the closures at
+z = 0 and z = ∞, where the Tate-orbit comparison remains open, or work
+on the smooth abelian models at the two named points?
+
 ** Marked derivatives and the remaining arithmetic hypotheses
 :PROPERTIES:
 :ID: org:01a244b6-4b69-738c-8c5d-bd3d99a50fdb
