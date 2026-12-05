@@ -1,0 +1,15 @@
+Native Ergodis, F_3, degree 6, 385 x 210:
+A+ 210 / 210
+A- 210 / 210
+B+ 210 / 210
+B- 210 / 210
+Ergodis-Evolve blind-holdout, two training and two holdout rows:
+Evolve: Error: campaign rejected request: plan program length is out of bounds
+Python standard-library elimination:
+A+ 210 / 210
+A- 210 / 210
+B+ 210 / 210
+B- 210 / 210
+Exact rational identities:
+B cubic coordinate identity: exact
+target discriminant identity: exact

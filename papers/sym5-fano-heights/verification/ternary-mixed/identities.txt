@@ -1,0 +1,2 @@
+B cubic coordinate identity: exact
+target discriminant identity: exact
