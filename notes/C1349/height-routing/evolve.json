@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 11,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "e_mod11",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 8
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 11
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 628,
+      "sha256": "9ecbc7f28330c0cb9ab3615b7bb832f0f32bc991370023ce7205ebb7c5dff84c"
+    },
+    "train": {
+      "bytes": 626,
+      "sha256": "fdf1eae3646d4386bea406f1fc8946841c2b5a0e8054e4322543bb7fbdc33aab"
+    }
+  },
+  "scope": "22 distinct rational lifts: t=0 train,t=1 holdout,j=0..10; finite normalized coordinate z=8 iff e=8; undefined e=0 negative"
+}

@@ -1,0 +1,239 @@
+#+title: The height comparison at the reciprocal Fano fibre u = 3/2
+#+date: 2026-12-05
+
+* Feasibility
+:PROPERTIES:
+:ID: org:01a24864-6465-74ee-8ac9-7eb360166a74
+:ADDED: [2026-12-05 Sat 15:47]
+:END:
+
+Proceed first with the two diagonal entries at 2 and 3. The theorems on the
+closed dyadic disk and the fine ternary chart already cover both parameters.
+The largest unresolved finite calculation is at 29, where the actual marked
+surfaces specialize on a split Tate curve. The family also meets the
+exceptional component at 11, although the specialized elliptic curve has
+good reduction there. A complete regulator is not yet available.
+
+** 1. Cycles, height and comparison frames (imported)
+:PROPERTIES:
+:ID: org:01a24864-6465-74ee-8ac9-7eb2671ac47c
+:ADDED: [2026-12-05 Sat 15:47]
+:END:
+
+At \(u_0=3/2\) use \(z=261,\ w=729/z=81/29,\ s^2=z,\ r=27/s\).
+Both pairs of markings lie over \(\mathbf Q(\sqrt{29})\). Transport the
+first pair by the normalized three-isogeny and the reciprocal pair by
+\((x,y)\mapsto(x/c^2,y/c^3)\), \(c=3u_0/z=1/58\). Divide short
+coordinates by \(96^2,96^3\) to reach \(E:y^2=x^3-3024x-26136\).
+For each marking use the surface with its five based edge maps. In
+each column take the full trace \(V_i\) of the transported surface,
+equivalently the half-trace of the odd difference after projection.
+Proposition 9.1 detects the resulting two classes at this specific fibre.
+Proposition 9.3 spreads the same named classes over the smooth open;
+its density assertion supplies no rank upper bound at this parameter.
+[[file:../../papers/sym5-fano-heights/sections/other-fibres.tex][Family and named-fibre propositions]] ·
+[[file:../../papers/sym5-fano-heights/verification/family-transfer/certificate.txt][Model and transport]].
+
+Use the product polarization and absolute field-degree convention of the
+heights paper. With \(N=2^5 5!\), put \(\mathcal S=\sum_g\chi(g)g_*\),
+\(T_{ij}=m_*(V_i\times\mathcal S V_j)\) and \(D_{ij}=T_{ij}+[-1]^*T_{ij}\).
+The proof of the Gu reduction applies to these projected cycles on \(E^5\).
+For a frame \(F\) of \(D_{ij}\), the finite entry at \(p\) is
+\[
+ h_{ij,p}(F)=\frac{\log p}{2N}\int v_p(F)\,d\mu_p,\qquad v_p(p)=1.
+\]
+The measure is probability Haar on the Tate skeleton and a point mass
+at the good Gauss point after potentially good reduction. Divide orders
+on extensions by their ramification index. The archimedean term is
+\(-(2N)^{-1}\int\log|F|\,d\mu_\infty\).
+[[file:../../papers/sym5-fano-heights/sections/finite.tex::prop:gu-reduction][Principal-divisor height formula]].
+
+Use the same three family frames at all places. They are the direct
+diagonal \(F_A\) with chordal residue one, the primitive mixed \(F_0\)
+with deck norm one and zero orders on the smooth parameter line, and
+the reciprocal \(F_B\) with one-way isogeny norm \(F_A(w)\). The last is
+a rational tensor frame: clear its power before taking orders, then
+divide by that power. Its Haar mean at every place is the mean for
+\(F_A(w)\) divided by \(3^5\), with the full degree also in residue
+characteristic three. If \(F|_{u_0}=\lambda f\) for a separately
+normalized target function, subtract \(v_p(\lambda)\log(p)/(2N)\)
+from the finite entry and add \(\log|\lambda|/(2N)\) at infinity.
+Use the product formula after clearing any tensor power. This allows a
+direct family-frame calculation of the global determinant while preserving
+a comparison with the target-frame finite matrix.
+[[file:../../papers/sym5-fano-heights/sections/diagonal-frame-proof.tex][Diagonal norm and finite orders]] ·
+[[file:../../papers/sym5-fano-heights/sections/mixed-frame-content.tex][Primitive mixed section and abscissa norm]].
+
+** 2. Which geometric inputs transfer?
+:PROPERTIES:
+:ID: org:01a24864-6465-74ee-8ac9-7eb1ff9ccbcb
+:ADDED: [2026-12-05 Sat 15:47]
+:END:
+
+| Seed input | What carries over to \(u_0\) | Remaining test |
+|------------+-------------------------------+----------------|
+| G1, projected source | The two-marking chordal and five-cusp calculations determine the forcing polynomial on the family. The Betti argument fixes the primitive, and the CM and type-II anchors fix the constants of the continued potentials. | Continue to \(X=u_0^2=9/4\) and the reciprocal \(X=(27/u_0)^2=324\) with new paths, periods, branches and interval bounds. \(z=261\) lies outside the zero arc \(5<z<729/5\). |
+| G2, mixed section | The family norm is \(\operatorname{Nm}_a(F_0)=G^2\) on the five-abscissa quotient. The positive exceptional sheet at 11 already has a proper model, computed cup and signed order. | Establish the actual probe and prime support at this section. The seed's three special unit tests and its global scalar are statements at \(u=7\). |
+| G3, diagonal sections | The geometric cusp slopes, the degree-normalized reciprocal norm, the dyadic disk theorem and the ternary interpolation formula are family statements. | Specialize those formulas with the correct places and units. The arithmetic Tate comparison for 176c2 is proved over \(\mathbf Z_{11}\). The constancy comparison and wall multiplicities at 29 require arithmetic models there. |
+
+[[file:../../papers/sym5-fano-heights/sections/marked-source-proof.tex][G1 marked derivatives]] ·
+[[file:../../papers/sym5-fano-heights/sections/green-continuation.tex][Primitive and continuation]] ·
+[[file:../../papers/sym5-fano-heights/sections/mixed-frame-means.tex][Mixed family potential]] ·
+[[file:../../papers/sym5-fano-heights/sections/diagonal-nodes.tex][Geometric and eleven-adic domains of the Tate boxes]].
+
+** 3. Finite places and first exact deliverable
+:PROPERTIES:
+:ID: org:01a24864-6465-74ee-8ac9-7eb0acfc70de
+:ADDED: [2026-12-05 Sat 15:47]
+:END:
+
+The routing certificate proves the finite rational identities in item 1
+and the residue and discriminant tests in items 3 and 4. The chart
+theorems and the seed cup are imported. A proposed new frame equality
+below remains conditional until the indicated support or specialization
+test has a proof.
+
+1. /First piece: diagonal Gauss means at 2 and 3./ The
+   [[file:height-routing/README.md][bounded arithmetic certificate]] gives
+   \(v_2(z+27)=v_2(w+27)=5\) and \((v_3(z),v_3(w))=(2,4)\).
+   Both direct parameters lie in the closed disk \(v_2(t+27)\ge4\).
+   Both ternary valuations are strictly between 0 and 6 and the elliptic
+   targets have potentially good reduction. The ordered pairs of
+   valuations of the two quotient invariants \((j(E_z),j(E_w))\) are
+   \((14,14)\) at two and \((2,3)\) at three. Here \(R_w\) is
+   isomorphic to \(E_z\), whereas \(F_A(w)\) lives on \(E_w^5\). The
+   fine-chart lift lemma therefore applies after a finite extension. For either argument \(t\),
+   the published orders for \(F_A(t)\) are zero on the dyadic disk and
+   \((2v_3(F_A(-27))/6)v_3(t)\) on the ternary node. The cusp constant,
+   with chordal residue one, is given in Proposition 5.24. The first
+   certificate should give all four orders for \(F_A(z),F_B(u_0)\) and
+   the corresponding exact coefficients of \(\log 2,\log 3\).
+   Check the reciprocal factor and the sign against the principal-divisor formula. These are
+   finite contributions in the fixed family frames. A claim about an
+   ordinary rational target function's fractional Gauss order requires
+   the additional scalar or descent calculation for that function.
+   [[file:../../papers/sym5-fano-heights/sections/dyadic-diagonal.tex][Closed disk, dyadic Gauss order]] ·
+   [[file:../../papers/sym5-fano-heights/sections/ternary-diagonal.tex][Fine chart and supersingular orders]].
+
+2. /Mixed tests at 2 and 3./ At two \(v_2(u_0)=-1\), outside both
+   strict disks \(v_2(u\mp7)>1\) used in the seed mixed-unit lemma.
+   Work on the \(1/u\)-chart; pull both marked systems and the reciprocal
+   scale to a common good elliptic model. At three \(u_0\) specializes to
+   zero and the two diagonal arguments lie inside the supersingular edge;
+   the seed's ordinary charts at \(u=\pm7\) do not contain it. For each
+   place test the mixed signed addition images on a common trait, including
+   both based translations. A sufficient test is confinement of every
+   four-dimensional source product to a fixed proper closed abscissa
+   subset for *all* traits through the proposed Gauss probe, together with
+   the vertical order of \(F_0\) on every component it meets. Use the
+   norm \(G^2\) to count orders on the 32 sheets. A single specialized
+   pair of surfaces of dimension four does not rule out extra components
+   on varying traits. Check the deck action on the same integral chart
+   before inferring a zero order from it.
+   [[file:../../papers/sym5-fano-heights/sections/mixed-dyadic-unit.tex][Seed dyadic domains]] ·
+   [[file:../../papers/sym5-fano-heights/sections/mixed-three-unit.tex][Seed ternary domains]].
+
+3. /Split multiplicative place 29./ The target has \(v_{29}(\Delta_{\min})=3\);
+   the node is split. The marked parameter \(s=3\sqrt{29}\) has valuation
+   one in the doubled units \(v_s=2v_{29}\), and the target Tate period
+   then has length six. The direct and reciprocal parameters meet zero
+   and infinity to order one in base units. Verify exhaustion of the
+   six- and ten-node special cubics over the algebraic residue field, the
+   two-node line charts and transverse smoothings, the character vectors,
+   based offsets and isogeny on components for both markings. Check the
+   signed pushforward degrees, pole profiles, period wraps and the
+   identity-vertex order. Only after those comparisons may the
+   characteristic-zero box and wall sums be reused. Pairing full squares
+   under inversion could dispose of \(AA\) and \(AB\) early; the partial
+   reciprocal squares are the critical \(BB\) test. To pass from a
+   relative wall mean to the family-frame mean, also fix the absolute
+   order at the identity vertex. The seed coefficient \(496/45\) and its
+   scalar conversions are not inputs at 29.
+   [[file:central-error/README.md][Split-node test]] ·
+   [[file:../../papers/sym5-fano-heights/sections/wall-detail.tex][Line charts and offsets]] ·
+   [[file:../../papers/sym5-fano-heights/sections/intrinsic-tate-walls.tex][Signed arithmetic wall comparison]].
+
+4. /Good primes and the exceptional sheet at 11./ In rational target
+   frames the good Gauss order can be set to zero: the smooth model has
+   multiplicity one and a rational scalar removes its integral order.
+   In family frames these places still need a support argument.
+   At 11, \((u_0^2-5)/11=-1/4\) is a unit. On the blowup
+   \(z=5-64/((u^2-5)/11)\), \(u_0\bmod11=7\), \(z\bmod11=8\) and
+   \(w\bmod11=10\). The same-residue control \(u=7\) lands at \(z=0\) instead. Both new parameters lie on the smooth exceptional open
+   away from \(0,5,-27,\infty\). The computed positive-sheet order of
+   \(G\) is \(m=17\,694\,720\). To transport it, check that at this
+   transverse section the independent Gauss abscissae miss every
+   horizontal signed image, and identify the short-coordinate probe
+   with the minimal-model Gauss point. Then \(v_{11}(F_0)=m/16\) by
+   the norm, without a new compact-cup calculation. This is a local
+   comparison to prove; the equality on the seed Tate trait alone
+   would not give it. For the direct and reciprocal diagonals the same
+   smooth-locus proof compares to the generic component order \(a_{11}\).
+
+   Away from the displayed primes, work with the four homogeneous
+   marked pencils at \(s=\pm3\sqrt{29},\,r=\pm9/\sqrt{29}\).
+   Bound failures of smoothness by gcds of integral Jacobian minors
+   for those pencils, then test remaining primes individually. Also
+   check marking, short-model and transport denominators, including
+   residue characteristic five for the integral signed sum. On a
+   verified smooth chart, proper addition images of relative dimension
+   at most four miss the generic fivefold. Combine this with zero
+   generic vertical order for \(F_0\) by deck symmetry and the known
+   generic orders \(a_p\) for \(F_A\). The seed's determinant gcds at
+   \(u=\pm7\) cannot exclude extra good-prime frame corrections here.
+   [[file:../../papers/sym5-fano-heights/sections/exceptional-open-lengths.tex][Smoothness of the exceptional open]] ·
+   [[file:../../papers/sym5-fano-heights/sections/mixed-frame-proof.tex][Cup and specialization of the primitive quotient]] ·
+   [[file:../../papers/sym5-fano-heights/sections/diagonal-good-anchors.tex][Generic diagonal component orders]].
+
+** 4. Work estimates and the regulator gate
+:PROPERTIES:
+:ID: org:01a24864-6465-74ee-8ac9-7eaf0bdbea66
+:ADDED: [2026-12-05 Sat 15:47]
+:END:
+
+These are planning estimates per proof attempt. They distinguish mathematical
+work from elapsed compute time. Each piece stops after two approaches or
+about two hours if its gate remains open. Report any proposed run over
+about 15 minutes or 4 GiB before starting it.
+
+| Piece | Estimated effort | Acceptance evidence |
+|-------+------------------+---------------------|
+| Dyadic and ternary diagonal means | One short session, about 30–60 minutes. | Four exact orders in fixed frames, normalized local height coefficients, independent replay. |
+| Exceptional good prime at 11 | One session, about 1–2 hours. | Fixed-section avoidance in the regular local chart and the norm-to-Gauss comparison for all three entries. |
+| Remaining good-prime support | One session for the first two integral rank tests; residual primes can each require another. | A finite gcd list with certified removal or an explicit unresolved prime. |
+| Mixed frames at 2 and 3 | One two-hour attempt per prime. Any new common compactification needs a separately scoped attempt. | Simultaneous support and vertical content on the actual disk or fine trait, or the specific missing comparison. |
+| Tate geometry at 29 | One two-hour attempt for nodes and based offsets; a second phase for the wall calculation only if the geometry agrees. | Exact local charts, weighted walls and absolute means. A fresh seed-sized wall enumeration previously cost an estimated 1.7 core-hours per marking pair. Obtain heavy clearance before such a run. |
+| Archimedean matrix | One session to adapt and test endpoint and reciprocal periods; full ball transport depends on required precision. | Two compatible paths or equivalent monodromy control, CM check, branch choice, endpoint balls in precisely the three finite-place frames. |
+
+After all entries are available, form
+\(R_{3/2}=|H_{AA}H_{BB}-H_{AB}^2|\) by outward interval arithmetic
+and separate it from zero before dividing. This is the height determinant
+of the named cycles. An equality with a regulator on a saturated full
+motivic lattice needs rank and index information beyond their known
+seven-adic independence. For the later ratio, use primitive real and
+anti-real eigencycles for the Néron differential on this minimal curve
+and the same symmetric-fifth period convention. The certified
+uncompleted derivative is a separate C1624 input. Fix the candidate
+height bound and required precision before inspecting a numerical ratio.
+Exact central vanishing remains a separate gate for interpreting the
+quadratic Taylor coefficient as a leading term.
+[[file:../../papers/sym5-fano-heights/sections/analytic-enclosure.tex][Period and Taylor conventions]] ·
+[[file:../C1339/stage4-weights/cost.md][Seed wall cost estimate]].
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a24864-6465-74ee-8ac9-7eae8d2df91b
+:ADDED: [2026-12-05 Sat 15:47]
+:END:
+
+- /Settled in the plan./ The two additive primes are accessible for the
+  diagonal family frames because the published disk and node statements
+  quantify over all good-cover traits in their domains. The two special
+  scalar rows printed for the seed have narrower scope.
+- /Open./ The split Tate length agrees with the seed length. Equality
+  of periods alone does not determine the locations of the reciprocal
+  partial squares or the absolute offset.
+- /Open./ The elliptic conductor does not delimit the family-frame
+  corrections. The smooth exceptional parameter at eleven is the first
+  good-prime test. A determinant of the full height matrix awaits these
+  comparisons and the new archimedean endpoint balls.

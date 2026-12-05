@@ -228,3 +228,40 @@ C1624. Stage 2a task 2 is answered: split multiplicative reduction at
 29 violates the companion's crystalline rigidity hypothesis; the
 available coefficient prime 7 fails its lower bound of 14. This
 settles applicability. Exact central vanishing remains open.
+
+** DONE Plan the height comparison at the fibre 3/2
+:PROPERTIES:
+:ID: org:01a24865-163d-7387-be21-d029f1eb1dfc
+:ADDED: [2026-12-05 Sat 15:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 15:49] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
+
+The supervisor authorized Stage 2b on 5 December 2026. Work in
+notes/C1349/ on the finite heights, family frames and height determinant
+of the two named cycles, with the papers read-only. The separate C1624
+derivative is an external input. Report the plan and the first exact
+finite-height piece separately.
+
+The [[file:report--stage-2b-heights.org][height plan]] distinguishes the family formulas from the seed-only
+comparisons. It routes the two diagonal columns on the dyadic disk and
+the ternary supersingular chart first, then the exceptional good-prime
+specialization, prime support, mixed entries and the arithmetic Tate
+walls at 29. The [[file:height-routing/README.md][routing certificate]] checks the parameter arithmetic.
+The full determinant and ratio are open.
+
+** TODO Evaluate diagonal finite contributions at two and three
+:PROPERTIES:
+:ID: org:01a24865-163d-7387-be21-d028a4a0bdf0
+:ADDED: [2026-12-05 Sat 15:48]
+:END:
+
+For the direct diagonal and the degree-normalized reciprocal diagonal at
+u=3/2, give the exact normalized Gauss orders and the coefficients of
+log 2 and log 3 in the family frames. Identify precisely which
+rational-target frame orders can be inferred. Use the fixed curves,
+trace conventions and replay order in the Stage 2b plan. Report this
+piece before moving to other places.
