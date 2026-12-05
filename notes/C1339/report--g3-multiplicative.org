@@ -180,3 +180,25 @@ conditional target scalar formula and exponent exclusion. The three
 remaining assumptions G3(a)–(c) specify separately the absolute
 normalization, the dyadic disk, and the fine ternary chart with its
 two named ordinary sections.
+
+[Exactly checked] From the paper root at =34fb4425c=,
+=make release-check= reproduced the 103-page PDF byte for byte,
+checked all 55 statement pins and passed both new portable replays.
+Both bundles also reproduced their native Ergodis and Evolve outputs
+with the compiler and artifact hashes in their READMEs. Each accepted
+good-anchor and Tate numerical output is byte-identical to its
+card-bundle counterpart. Every paper verification SHA-256 manifest passed.
+The export audit of this revision returned
+zero findings. The reviewed manuscript SHA-256 is
+=641cc479f0099af40934686665d62997b0851e24d38cf2b52e8cc806f4d3cb27=.
+
+The [[file:review--weighted-diagonal-final.md][fresh final PDF-only report]] recommends minor revision for journal
+presentation and a separate computational audit. It finds no specific
+proof defect in the weighted good limits, signed boxes, period wraps
+or identity-relative means, and accepts the separation from G3(a)–(c).
+It independently checks the printed crossing and scalar conversions
+and the type-II matrix. Its remaining requests concern the synopsis,
+pointers to the larger certificates and journal verification of those
+calculations. The release check replays the declared fast suite. The
+full high-precision continuation and large independent wall enumeration
+were outside this round's runs.
