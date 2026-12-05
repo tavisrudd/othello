@@ -698,5 +698,15 @@
     "cautions": "Zero belongs to the interval. The exact central order is open. The independent trace checks cover all good primes below the cutoff.",
     "statement_sha256": "ed7c414e7112119afb25814b497286d6f8bc649b1f7616a1854013f8bd1bdb67",
     "terminal_sha256": null
+  },
+  "prop:family-selmer": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The two rational half-trace cycle classes in the symmetric-fifth, twist minus two, seven-adic Bloch–Kato Selmer group.",
+    "hypotheses": "Smooth marked open containing u=7; u−7 lies in p Z_p for p=5,23,97 in the progression assertion. Height is max(|a|,b) in primitive coordinates with b positive.",
+    "conclusion": "The named classes are independent throughout the stated progression and for all but O(H^{3/2} log H) rational parameters of height at most H.",
+    "cautions": "The counts order parameters. The conclusion is a rank lower bound; the root numbers and central-value computations for the named examples are separate.",
+    "statement_sha256": "666ad028e6ff07f48bb76e368df0a5cbe1258cba98a63fb411c6cbc499f9ecf2",
+    "terminal_sha256": null
   }
 }

@@ -101,7 +101,7 @@ The [evidence registry](evidence.json) records what each current command regener
 
 ## Other fibres and the CM anchor
 
-The [graph bundle](family-graphs/README.md) checks the rows at 167 and 223 on the rational fibre $`u=3/2`$. The [specialization replay](family-transfer/README.md) transports the published rows at 23 and 97 to $`u=78/25`$ and checks the Frobenius and root-number data for both fibres. Each pair gives a Selmer lower bound of two.
+The [graph bundle](family-graphs/README.md) checks the rows at 167 and 223 on the rational fibre $`u=3/2`$. The [specialization replay](family-transfer/README.md) transports the published rows at 23 and 97 to $`u=78/25`$ and checks the Frobenius and root-number data for both fibres. Each pair gives a Selmer lower bound of two. The same seed measurements at 23 and 97 and the Frobenius test at five enter the progression and density-one proposition. Its universal good model at seven and its specialization argument are proved in the manuscript.
 
 At $`u=3/2`$, the certified symmetric-fifth central value lies in $`[-4.251303,4.251293]\times10^{-10}`$ with PARI local data and a cutoff of 20 billion. The fast replay checks the stored endpoints and trace coverage. Full regeneration and independent trace verification use the external FLINT-enabled evaluator. [Central-value certificate and commands](family-central/README.md)
 

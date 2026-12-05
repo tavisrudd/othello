@@ -71,3 +71,7 @@ source. The two new signs are PARI local-factor computations, and the sign
 comparison only gives even parity when analytic continuation and the
 functional equation are used. The script performs no central-value,
 derivative, or regulator computation.
+
+## The progression through the seed
+
+The family proposition reuses the two seed rows from Proposition 3.9 of the cited paper. Their determinant is 4 modulo seven. At five the seed has good reduction and trace −3. The determinant of one minus arithmetic Frobenius on the twisted symmetric fifth is 10044/125, congruent to 1 modulo seven, as computed just after Lemma 4.3 there. Lemma 3.7 supplies the smoothness and the split marking pairs at 23 and 97. These are imported finite data. The replay above checks the same split markings and the transfer of the rows. The manuscript proves constancy on the three residue disks, the good model at seven for primitive parameters, and density by height using the two relative classes.

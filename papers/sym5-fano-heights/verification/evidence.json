@@ -120,7 +120,7 @@
     ]
   },
   "family-transfer": {
-    "role": "Specialization of the graph witnesses at 23 and 97 to 78/25, and arithmetic controls for the two fibres.",
+    "role": "Specialization of the graph witnesses at 23 and 97 to 78/25, and arithmetic controls for the two fibres. The family proposition reuses the seed graph measurements and imports the Frobenius-at-five test from the companion paper.",
     "checksum_manifest": "verification/family-transfer/SHA256SUMS",
     "commands": [
       "bash verification/family-transfer/replay.sh --root-numbers"

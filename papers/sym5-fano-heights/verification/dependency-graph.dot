@@ -224,6 +224,11 @@ digraph dependencies {
   "prop:exceptional-tate-closures" -> "GublerTropAnalytic" [label="imports"];
   "prop:exceptional-tate-closures" -> "HolmesMolchoOrecchiaPoiret" [label="imports"];
   "prop:exceptional-tate-closures" -> "MolchoWise" [label="imports"];
+  "prop:family-selmer";
+  "prop:family-selmer" -> "Rudd" [label="imports"];
+  "prop:family-selmer" -> "Niziol" [label="imports"];
+  "prop:family-selmer" -> "Zywina" [label="imports"];
+  "prop:family-selmer" -> "family-transfer" [label="evidence"];
   "prop:fano-saturation";
   "prop:fano-saturation" -> "lem:based-markings" [label="uses"];
   "prop:fano-saturation" -> "prop:local-leading-factors" [label="uses"];

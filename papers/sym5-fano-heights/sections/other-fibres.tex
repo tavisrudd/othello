@@ -52,7 +52,7 @@ rational local cohomology vanishes at every other finite prime
 as in \cite[\S4, local conditions and cycle classes]{Rudd}.
 \end{proof}
 
-For each fibre the symmetric-fifth root number is \(+1\). The functional
+For the two fibres \(u=3/2,78/25\) the symmetric-fifth root number is \(+1\). The functional
 equation permits a nonzero central value, whereas the Bloch--Kato rank
 conjecture predicts \(\operatorname{ord}_{s=3} L(\Sym^5 E_u,s)\ge2\).
 
@@ -86,3 +86,114 @@ replay are in \path{verification/family-central/}.
 The enclosure contains zero and is consistent with the predicted
 central vanishing. Exact central vanishing and the exact Selmer
 dimension remain open at both fibres.
+
+\begin{proposition}[Two Selmer classes in the reciprocal family]\label{prop:family-selmer}
+\coverage{absent}\imports{Rudd,Niziol,Zywina}\evidence{family-transfer}
+Let \(U\) be the smooth open of the rational \(u\)-line containing
+\(7\) on which the two marked traces and their transports above are
+defined. Put \(V_u=\Sym^5 V_7(E_u)(-2)\).
+For every \(u\in U(\Q)\) with \(u-7\in p\Z_p\) at \(p=5,23,97\),
+the classes of \(A_u,B_u\) are independent in \(H^1_f(\Q,V_u)\).
+In particular this holds on the progression \(u=7+11155n\) in \(U\).
+
+For \(u=a/b\) in lowest terms with \(b>0\), put \(H(u)=\max(|a|,b)\).
+Among all rational parameters of height at most \(H\), at most
+\(O(H^{3/2}\log H)\) lie outside \(U\) or fail this independence.
+Thus the same two classes give a Selmer lower bound of two for
+density one by parameter height.
+\end{proposition}
+
+\begin{proof}
+Write \(T_u=\Sym^5 T_7(E_u)(-2)\), \(M_u=T_u/7T_u\). The projector
+and the half-traces have denominators \(120\) and \(2\), both units at
+seven. By \cite[Proposition~2.6]{Rudd}, the projected integral
+degree-six classes belong to \(H^1(\Q,T_u)\).
+
+First we check the rational finite local conditions for every \(u\).
+With \(u=a/b\) as above put
+\[
+ D=a^2-5b^2,\qquad N=5a^2-729b^2,\qquad P=a^2-27b^2 .
+\]
+All three are units at seven. If \(b\) is a unit, a zero would require
+one of \(5,3,6\), respectively, to be a square modulo seven. If
+\(7\mid b\), then \(a\) is a unit. Thus \(z=N/D\), \(z+27=32P/D\)
+and \(d=-704/D\) are units. Since \(z-5=b^2d\), the change
+\(x=b^2X,\ y=b^3Y\) in the short equation of \cite[\S2.2]{Rudd} gives
+\[
+ Y^2=X^3-27d^2(z+27)(z+243)X+54d^3(z+27)(z^2-486z-19683).
+\]
+Its discriminant is \(2^{12}3^{12}z^3(z+27)^2d^6\), a seven-adic
+unit even when \(7\mid b\). On the smooth projective fifth power
+over \(\Z_7\), take the closures of the cycles and apply the relative
+projector formed from the zero section, diagonal and permutations.
+Their generic degree-six geometric classes vanish. The good-reduction
+regulator theorem with codimension three gives the finite condition
+at seven, also on the direct summand \(V_u\)
+\cite[Theorem~3.2]{Niziol}. At every finite \(p\ne7\),
+\(H^1(\Q_p,V_u)=0\) by \cite[Proposition~4.1(1)]{Rudd}.
+At the real place two is invertible.
+
+At \(p=23,97\) the hypotheses \(u-7\in p\Z_p\) give the seed
+reductions of \(z,w,3u/z\), with unit denominators. The corresponding
+pairs of markings are simple and split. The marked cubics, the based
+incidence maps on their dense chord charts and the two transports
+therefore reduce to the same data as at \(u=7\).
+The graph functional on \(H^1(\Q,T_u)/7\) evaluates the half-traces
+by proper pushforward, with the factor \((\deg\phi_z)^2\) on the
+isogeny column \cite[Theorem~3.2 and Lemma~3.7]{Rudd}.
+In the seed generators of \cite[Proposition~3.9]{Rudd} the certificate gives
+\((0,1)\) at \(23\) and \((3,0)\) at \(97\), of determinant \(4\bmod7\).
+Hence the two classes are independent modulo seven, also in
+\(H^1(\Q,M_u)\) by the multiplication-by-seven sequence. At five the
+short model has the same good reduction and trace \(-3\) as the seed, so
+\(\det(1-F_5\mid M_u)=1\bmod7\) as in the calculation following
+\cite[Lemma~4.3]{Rudd}. This implies \(M_u^{G_\Q}=0\).
+A nonzero invariant in \(V_u/T_u\) would give an invariant
+of order seven. Thus \(H^1(\Q,T_u)\) injects into \(H^1(\Q,V_u)\),
+and a rational relation scaled to integral coefficients with one a unit
+would contradict residual independence. This proves the progression claim.
+
+For the density assertion, spread the two classes over the parameter line.
+The marked Fano surfaces over the marking cover are smooth and proper.
+The based maps extend over the local rings on that cover by the
+N\'eron property of the root elliptic schemes and agree with the
+incidence formulas on the chord charts \cite[Theorem~3.2, proof, Step~1, and
+Lemma~3.3, proof]{Rudd}. All four marked cubics at \(u=7\) have smooth reductions and
+nonempty chord charts at \(23\) \cite[Lemma~3.7]{Rudd}. Thus the
+corresponding characteristic-zero fibres are smooth and the charts meet
+them. Finite presentation spreads the extended maps over a neighbourhood
+of these marked points. Proper pushforward and half the finite
+trace give the two relative cycles. For \(\pi:E_U^5\to U\) the relative
+projector on \(R^j\pi_*\F_7(3)\) kills every row except \(j=5\).
+The five \(H^1\) projectors pick that row and the permutation signs
+give \(M=\Sym^5 E_U[7](-2)\). Projecting Leray in total degree six
+therefore gives two classes in \(H^1(U,M)\). Pullback of the cycle
+classes and of this edge map identifies their specializations with the
+reductions of the two named integral classes.
+
+Choose cocycles \(\alpha,\beta\) for the arithmetic fundamental group
+of \(U\), and write \(\rho\) for its action on a geometric fibre \(M_*\).
+The finite image \(G\) of
+\[
+ g\longmapsto(\alpha(g),\beta(g),\rho(g))
+   \quad\text{in }(M_*\oplus M_*)\rtimes\operatorname{GL}(M_*)
+\]
+records both cocycles. Their classes on \(G\) are independent because
+a coboundary relation would restrict to one at \(u=7\).
+The linear projection of \(G\) contains the seed Frobenius at five,
+which fixes no nonzero vector. At every rational point with full
+specialization image in \(G\), inflation is injective in degree one
+and the linear fixed space is again zero. The same integral argument
+and the finite local conditions now give rational Selmer independence.
+
+Apply quantitative Hilbert irreducibility to the minimal polynomial
+of a primitive element for the finite Galois extension of \(\Q(u)\)
+cut out by \(G\). Away from finitely many poles and discriminant
+zeros, the specialized conjugates are distinct and the splitting group
+is the specialization image up to conjugacy. The one-variable rational
+bound of \cite[\S1.1, Theorem~1.2]{Zywina} gives
+\(O(H^{3/2}\log H)\) exceptions with a constant depending on the
+cover, among \(\asymp H^2\) rational parameters. Finally,
+\(j(E_u)=(z+27)(z+243)^3/z^3\) is nonconstant, so the progression
+alone gives infinitely many distinct \(j\)-invariants.
+\end{proof}

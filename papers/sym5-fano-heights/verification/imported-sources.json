@@ -1,13 +1,18 @@
 {
   "Rudd": {
     "citation": "Rudd",
-    "pinpoint": "Lemma 2.2, Definition 2.3, Propositions 2.4 and 2.6, Definition 2.10, Lemma 3.3, proof of Theorem 3.2, and the seven-primary leading-term section; §6 for the local factors, continuation, functional equation and exact central order",
+    "pinpoint": "Lemma 2.2, Definition 2.3, Propositions 2.4 and 2.6, Definition 2.10, Lemma 3.3, proof of Theorem 3.2, and the seven-primary leading-term section; §6 for the local factors, continuation, functional equation and exact central order; Definition 2.7, Proposition 2.11, Theorem 3.2, Lemmas 3.7–3.8, Proposition 3.9, Proposition 4.1(1) and the calculation following Lemma 4.3 for the family Selmer proposition",
     "used": "Marked edge maps, specialization and basis of the integral seven-adic lattice",
     "conventions": [
       {
         "aspect": "cycle normalization",
         "requirement": "both traced markings",
         "matched": "The notation V is the full based trace before projection."
+      },
+      {
+        "aspect": "family seed",
+        "requirement": "Degree-three normalized isogeny and reciprocal isomorphism on the respective half-traces.",
+        "matched": "The graph rows at u=7 are (0,1),(3,0) in the source generators. The determinant at five acts on Sym^5 T_7(E)(−2)."
       }
     ]
   },
@@ -633,6 +638,30 @@
         "aspect": "arithmetic normalization",
         "requirement": "weight-six functional equation with central argument three",
         "matched": "At u=3/2 the elliptic curve has multiplicative reduction at 29. PARI supplies the local parameters in sym5.local."
+      }
+    ]
+  },
+  "Niziol": {
+    "citation": "Niziol",
+    "pinpoint": "Theorem 3.2, p. 395",
+    "used": "Finite local condition for the rational Abel–Jacobi classes at seven.",
+    "conventions": [
+      {
+        "aspect": "regulator domain",
+        "requirement": "Smooth projective model and a cycle with vanishing geometric generic class.",
+        "matched": "Use the fifth power of the good elliptic model over Z_7, codimension three, then the symmetric-fifth direct summand with twist −2."
+      }
+    ]
+  },
+  "Zywina": {
+    "citation": "Zywina",
+    "pinpoint": "§1.1, Theorem 1.2 (Cohen–Serre), second estimate, n=1 and k=Q",
+    "used": "Count rational specializations with smaller Galois image.",
+    "conventions": [
+      {
+        "aspect": "count and height",
+        "requirement": "Multiplicative height on the affine rational line and a finite splitting group over Q(u).",
+        "matched": "Height is max(|a|,b) for a reduced rational a/b. Use a primitive element of the finite arithmetic affine cover."
       }
     ]
   }
