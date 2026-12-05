@@ -1,0 +1,79 @@
+#+title: Numerical diagonal potential with the infinity anchor
+#+date: 2026-12-04
+
+This is a numerical experiment for the auxiliary canonical-valued AA frame,
+not the C1339 target normalization and not a rigorous enclosure. The input
+source and its scale are conditional on the existing branch and period
+calibrations. BB is defined in the Fricke partner frame by
+h_BB(u) = h_AA(−27/u)/243. No comparison to the specified arithmetic
+rational functions is made here.
+
+In the Betti coordinates and pairing used by the existing mixed Chen code,
+L = Q(v,σ), J = Q(v,dv), and dI = J. The unanchored potential is
+−2π Im(L+I). The independently checked physical residues are
+
+  R∞ = −135000/(2πi),    R_{±√27} = −14580/(2πi).
+
+We add
+
+  [−14580 log(u²−27) + 82080 log(u²−5)]/(2πi)
+
+inside L+I. Its residues at ±√27 are −14580/(2πi), at each ±√5 are
+82080/(2πi), and at infinity are
+−2(−14580+82080)/(2πi) = −135000/(2πi). Thus it cancels the calculated
+infinity and type-II logarithms and leaves the specified diagonal cusp
+charges. The anchor sets the resulting height's finite part at infinity to
+zero. The runner estimates that finite part by an increasing real sequence
+U = 10^n, reached from 7 by paths that avoid the I₃ point 27/√5. The
+logarithms contribute through their real parts, so their branch arguments do
+not change the resulting imaginary part.
+
+Run from the Othello root:
+
+#+begin_src sh
+uv run --with python-flint==0.9.0 --with mpmath==1.3.0 python notes/C1341/stage-b-diagonal-numeric/run.py --digits 120 --order 255 --step-order 60 --max-power 5
+#+end_src
+
+The code imports the existing task-owned =stage-b-periods/periods.py= and
+=chen.py=, calibrates the same projected source and Betti periods, and
+performs diagonal Chen integration with Q(v,dv). It repeats the target and
+infinity paths with upper and lower bends. Midpoint recentering discards
+interval error information at every step; printed last digits are not error
+bounds. The geometric sequence offers an empirical convergence check only.
+The earlier order-180 source fit had an enclosure discrepancy of 0.23 and
+was rejected for quantitative use. A straight real path across the I₃
+fibre is invalid and is not used by this runner.
+
+* Midpoint results and finite-part limitation
+:PROPERTIES:
+:ID: org:01a243ad-3cbd-736a-9da7-cf7a62602447
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+For both bends +3i and −3i the run =controls.txt= produced the same displayed
+values. The target-path comparison gave
+h_AA(27/7)−h_AA(7) approximately −112985.531198913293. The actual estimate
+of the anchor-at-infinity potential changes as follows:
+
+| U | AA at 7 | BB at 7 |
+|---+---------+---------|
+| 100 | −115095.446640626 | −938.604847076 |
+| 1000 | −115670.337484459 | −940.970653018 |
+| 10000 | −115676.083013024 | −940.994297168 |
+| 100000 | −115676.140467972 | −940.994533609 |
+
+The BB column uses deck-evenness of the diagonal potential to write
+h_AA(−27/7) = h_AA(27/7). The two largest cutoffs and a presumed 1/U² tail
+would extrapolate to approximately −115676.1410483 and −940.994535997,
+but neither that tail law nor an error estimate has been certified. The
+source-fit discrepancy bound in this run is about 2.31·10⁻¹⁷ before midpoint
+recentring. The large numerical values and their displayed digits must not be
+interpreted as rigorous error bounds, as target-frame heights, or as a BSD
+comparison. An independent regular local expansion at infinity and
+propagation of source and rounding errors are necessary for such a claim.
+
+The independent path-shape and Taylor-order control =order40.txt= uses bends
+±5i and order 40 in place of ±3i and order 60. At U = 100000 it differs
+from the first run by approximately 8.6·10⁻²¹ for AA and 3.6·10⁻²³ for BB.
+This is an empirical consistency check, not an enclosure. Reproduce it by
+adding =--bend 5 --step-order 40= to the command above.

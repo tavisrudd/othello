@@ -1,0 +1,125 @@
+#+title: Validated diagonal finite parts in the smooth infinity chart
+
+The AA convention is the auxiliary frame with masses \(82080\)
+at \(u=\pm\sqrt5\) and value zero at infinity. The BB partner
+is its Fricke pullback divided by \(243\). The AA curvature
+and stipulated masses are invariant under \(u\mapsto-u\), and
+the infinity anchor fixes the constant. Thus AA is even, and
+the BB sample at \(7\) uses the AA value at \(27/7\). These are
+separate from the C1339 target-normalized frames. The supplied geometric branch
+values and the physical Tate comparison enter through the
+existing Betti fit. [[file:../stage-b-diagonal-chen.org][Individual diagonal convention]],
+[[file:../stage-b-periods.org][Betti calibration]].
+
+* Polar gauge
+:PROPERTIES:
+:ID: org:01a243ad-3cb1-75f2-9969-c333885f797c
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+Put \(s=1/u\) and use the smooth elliptic frame
+\((s^{-1}\omega,s\eta)\) at infinity, with the same reciprocal
+constant scaling as the period solver. Let
+\(T_s=1-5s^2,\ L_s=5-729s^2,\ M_s=L_s+27T_s\).
+The source has the form \(s^{-6}f(s)W_0\,ds\) with \(f\)
+even and analytic at zero. The induced symmetric-power
+connection matrix is odd there. Write its action on
+sections with constant frame coefficients as
+\(sC_1+s^3C_3+\cdots\), and write \(f_j\) for the
+coefficient of \(s^j\). The following choices cancel
+the three polar powers:
+\[
+ g=s^{-5}g_5+s^{-3}g_3+s^{-1}g_1,\qquad
+ g_5=f_0W_0/5,\quad
+ g_3=(f_2W_0+C_1g_5)/3,\quad
+ g_1=f_4W_0+C_1g_3+C_3g_5 .
+\]
+These sections have support in \(W_0,W_1,W_2\), hence \(g\)
+is in \(F^0\). The rational numerator of
+\(\alpha+\nabla g\) is divisible by \(s^6\) by this recurrence.
+The solver checks the six low coefficients and then forms
+the regular rational source by removing them before any
+Taylor division. This avoids cancellation in evaluation
+near the anchor.
+
+Set \(v^{\rm reg}=v+g\) with the Tate factor included in
+both terms. The real lift \(\sigma\) does not change. Write
+\(L=Q(v,\sigma)\), \(J=Q(v,dv)\), and
+\(U=Q(g,\nabla g)\). The difference
+\[
+ L^{\rm reg}+\int J^{\rm reg}-(L+\int J)
+   =\int U+\mathrm{constant}
+\]
+follows because \(Q(v,g)\) from the exact term in the
+Chen differential cancels \(Q(g,\sigma)\) at the endpoint.
+Here \(Q(v-\sigma,g)=0\) and \(Q(g,dv)=0\) by isotropy.
+Only the \(W_2/s\) term in \(g\) pairs with its covariant
+derivative. If \(b\) is the elliptic connection entry
+raising the symmetric monomial index, then \(U\) is a
+constant multiple of \(b(s)/s^2\). The solver checks
+\(\operatorname{Res}_0 U=-135000/(2\pi i)\)
+and subtracts this over \(s\) by exact polynomial cancellation.
+It integrates \(J^{\rm reg}-(U-\operatorname{Res}_0 U/s)\).
+The other log terms in the chosen convention reduce in
+the \(s\)-chart to
+\[
+   \frac{-14580\log(1-27s^2)+82080\log(1-5s^2)}{2\pi i},
+\]
+whose real potential has value zero at \(s=0\).
+
+* Continuation and enclosure
+:PROPERTIES:
+:ID: org:01a243ad-3cb1-75f2-9969-c332d97876b7
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+Start with the calibrated \(A\) primitive and period matrix at
+\(u=7\), convert to the minimal \(s\)-frame and add \(g\).
+To reach zero, follow the polygon from \(s=1/7\) via
+\(1/7+i/20\) and \(i/20\). For the reciprocal target
+\(s=7/27\) use the same initial segment, followed by
+\(7/27+i/20\) and \(7/27\). These paths avoid all six poles.
+The value at the anchor is obtained by evaluating the
+regular primitives at \(s=0\). No fit or extrapolation
+in the inverse coordinate enters.
+
+The integration uses local Arb Taylor recurrences. Each step
+has length at most one eighth of the nearest pole distance.
+Disc bounds on the connection and rational regular source
+control the Cauchy tails. Incoming period errors are propagated
+separately from the centered local Taylor solve by Gronwall,
+and the degree-five tensor estimate controls the derivative
+and primitive errors. The cup form has absolute coefficient
+sum 32, which gives the corresponding integral error bound.
+The final Hodge projection and both endpoint values use the
+resulting enclosures. [[file:../stage-b-periods/chen.org][Sensitivity method]].
+
+Run from the Othello root:
+
+#+begin_src sh
+bash notes/C1341/stage-b-diagonal-balls/replay.sh
+#+end_src
+
+* Results
+:PROPERTIES:
+:ID: org:01a243ad-3cb1-75f2-9969-c33169891cf3
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+The order-150 regular propagation gives the following
+enclosures in the stipulated individual frames. The source
+calibration uses order 300.
+
+| Entry at \(u=7\) | Midpoint | Absolute radius |
+|------------------+----------+-----------------|
+| AA | −115676.141048324821109479 | 4.01e−19 |
+| BB | −940.99453599686466842825 | 3.13e−21 |
+
+The anchor calculation uses 46 regular steps to \(s=0\),
+and the reciprocal evaluation uses 42 steps to \(s=7/27\).
+The atom-free Fricke difference obtained from these two
+enclosures, \(AA-243\,BB+82080\log(11/27)\), is enclosed by
+\(39282.48522856821716602\pm6.06\cdot10^{-18}\).
+The values remain conditional on the branch calibration
+and the physical normalization described above.
+[[file:certificate.txt][Validation certificate]].

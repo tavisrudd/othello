@@ -1,0 +1,119 @@
+#+title: One-path Chen calculation of the canonical mixed potential
+
+This calculation uses the branch-normalized mixed normal-function
+source and the type II residue correction. It targets the canonical
+odd potential anchored to zero at \(u_0=i\sqrt{27}\). It does
+not calculate the arithmetic frame scalar that compares this
+potential with the C1339 archimedean entry.
+[[file:../stage-b-green.org][Canonical mixed frame]],
+[[file:../stage-b-periods.org][Period normalization and reciprocal map]].
+
+Both lifts use the same Betti coordinates on the target near \(u=7\).
+The initial \(v_A\) comes from the period cocycle and real coboundary
+calculation, with a choice of the remaining real flat vector.
+For \(v_B\), transport \(v_A(-27/7)\) by \(3^{-5}\operatorname{Sym}^5R\),
+where \(R=\left(\begin{smallmatrix}0&-1\\3&-3\end{smallmatrix}\right)\)
+is the degree-three matrix on elliptic period evaluations.
+The replay rechecks its action on the two first-kind periods at
+the base. After initializing, continue both lifts along a common
+path in \(u\), using the target Gauss–Manin system and the two sources
+\[
+ S_A=\frac{u}{M}P_*(u^2),\qquad
+ S_B=-\frac{u^4}{3^7M}P_*(729/u^2).
+\]
+The Tate conversion of both sources is the same as for the smooth
+curvature sample.
+
+For their real lifts \(\sigma_A,\sigma_B\) set
+\[
+ L=\tfrac12\bigl(Q(v_A,\sigma_B)+Q(v_B,\sigma_A)\bigr),
+ \qquad
+ J=\tfrac12\bigl(Q(v_A,dv_B)+Q(v_B,dv_A)\bigr).
+\]
+The local residue correction at \(p=\sqrt{27}\) is
+\(R_+=4860/(p(2\pi i))\), with the opposite residue at \(-p\).
+The path from \(7\) to \(u_0\) in the upper half-plane gives
+\[
+ h_{\rm can}(7) =
+ -2\pi\,\operatorname{Im}\left(
+ L(7)-L(u_0)-\int_7^{u_0}J
+ \right)+\frac{4860}{p}\log\frac{7-p}{7+p}.
+\]
+The modulus of the cross ratio at \(u_0\) is one.
+The residue is purely imaginary, so the logarithmic contribution
+uses only the real logarithm of the modulus. The changes in the
+endpoint terms and the integral cancel if either initial lift is
+changed by a real flat vector.
+
+The sign and prefactor can be checked on a smooth disk. Write
+\(f_i=v_i-\sigma_i\) in \(F^0\). The flat alternating form
+kills \(F^0\times F^0\) and its conjugate. In a local coordinate
+write subscripts \(u,\bar u\) for flat derivatives. Horizontality
+of the canonical lift gives \(v_{i,u}\in F^0\), while
+\(\sigma_{i,\bar u}\in F^0\) and
+\(\sigma_{i,u}\in\overline{F^0}\). Differentiating
+\(Q(f_i,\sigma_{j,\bar u})=0\) and its conjugate gives
+\[
+ Q(v_i-\bar v_i,\sigma_{j,u\bar u})
+   =Q(\sigma_{i,u},\sigma_{j,\bar u})
+    -Q(\sigma_{i,\bar u},\sigma_{j,u}).
+\]
+Differentiation of \(L-\bar L\) gives the same right-hand
+side because the terms with \(v_{i,u}\) or
+\(\bar v_{i,\bar u}\) pair to zero. With
+\(dd^c=(i/\pi)\partial\bar\partial\), this yields
+\(dd^c(-2\pi\operatorname{Im}L)=-Q(d\sigma_A\wedge d\sigma_B)\).
+The holomorphic integral and logarithms only adjust the
+harmonic and divisor terms.
+
+* Controls and error propagation
+:PROPERTIES:
+:ID: org:01a243ad-3ca0-7557-9550-f626e51ef042
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+The straight path has 23 Taylor steps. A detour through \(7+3i\)
+gives the same centered numerical value, \(-1305.058139006065373\).
+The two midpoint values agree within \(1.83\cdot10^{-94}\) in
+one run. A separate continuation from the CM point to \(-7\)
+gives the deck-odd counterpart with a defect of about
+\(2.05\cdot10^{-19}\). These midpoint differences check path
+continuation and phase. They are not bounds on the total error.
+
+For error control, the local Taylor solve uses the exact
+algebraic path and adds Cauchy tails for the periods, the
+two primitives and the Chen integral. Directly carrying the
+full incoming balls through the coefficient recurrence gave
+an unusably wide final enclosure. Instead the certified run
+starts the local solve at the incoming state midpoint and
+bounds the change produced by the incoming error separately.
+If \(M_0\) bounds the connection row sums in the normalized
+segment coordinate and \(E\) is the incoming maximum period
+error, the segment error is at most \(Ee^{M_0}\).
+For a bound \(K\) on the centered periods, the change of any
+fifth monomial is at most \(5(K+Ee^{M_0})^4Ee^{M_0}\).
+The rational source bounds multiply this to give derivative
+errors for both primitives. The primitive errors and their
+derivative errors bound the cup products by bilinearity.
+The sum of the absolute coefficients in the symmetric cup
+form is 32. At each endpoint the local Taylor error and
+rounding radius are added to the propagated error. The \(L\)
+terms use interval projection with the resulting balls.
+
+The geometric branch values, the identification of the
+Chen primitive with the curvature and the residue correction
+are inputs to the numerical certification. The frame constant
+\(\lambda\) of C1339 would add \(\log|\lambda|/7680\) to the
+canonical value. This calculation does not determine \(\lambda\).
+[[file:chen-midpoint.txt][Detour and reflection control]].
+
+The certified straight path uses 45 steps at Taylor order 295,
+with subdivision to at most one eighth of the nearest pole
+distance. The resulting enclosure is
+\[
+      h_{\rm can,AB}(7)
+        =-1305.05813900606537303\ \pm\ 4.36\cdot10^{-18}.
+\]
+The logarithmic term is approximately \(-1787.558262664220916\).
+The enclosure is for the stated canonical frame and inputs.
+[[file:chen-certified.txt][Certified straight-path evaluation]].

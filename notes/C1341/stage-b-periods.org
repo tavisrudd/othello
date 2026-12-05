@@ -1,0 +1,266 @@
+#+title: Betti reality test for the branch-normalized Fano source
+
+Numerical continuation of the actual Gauss–Manin system recovers
+the proposed monic \(z\)-polynomial from the two supplied branch
+values and Betti reality. The loop integrals and linear system
+are enclosed by complex and real ball arithmetic. Each monic
+\(z\)-coefficient agrees with the candidate within
+\(5.68\cdot10^{-49}\) in absolute error. The real cocycle
+components of the exact candidate, after a shared real
+coboundary, are bounded by \(1.924\cdot10^{-69}\) in the stated
+basis. The fit is an independent readout of the coefficients. The
+result is a numerical comparison with explicit errors.
+It does not establish exact identity of the rational
+coefficients or independently identify either branch value
+with a cycle derivative.
+
+* Coordinate and periods
+:PROPERTIES:
+:ID: org:01a243ad-3c93-70bd-a2fb-5bc5024e808a
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+Set \(X=u^2\) and \(T=X-5\), \(L=5X-729\), \(M=L+27T\).
+The even source \(uP_*(u^2)\omega^5du/M\) becomes
+\[
+ \frac{P_*(X)}{64(X-27)}\omega^5\,dX .
+\]
+We use the polynomial Weierstrass model of the elliptic target and
+its relative de Rham frame \((\omega,\eta)=(dx/y,x\,dx/y)\).
+In the \(X\)-coordinate the diagonal entry of its Gauss–Manin
+matrix is
+\[
+ a=-\frac1{12}\left(\frac1T+\frac{15}L+\frac{64}M\right)
+\]
+and the off-diagonal entries are \(b=1/(36TLM)\) and \(Ab/3\).
+A fixed scale of \(1000\) on the Weierstrass differential reduces
+the numerical size of the coefficients. With the corresponding
+inverse scale on the second-kind form, the upper off-diagonal
+entry is multiplied by \(1000^2\) and the lower by \(1000^{-2}\).
+The resulting common nonzero real factor in the source cannot
+affect membership in the real cohomology space.
+[[file:picard-fuchs.org][Algebraic period system and source]].
+
+The basepoint \(X=0\) is smooth in this frame. For the
+three real roots \(e_1>e_2>e_3\) of the scaled cubic,
+put \(d=\sqrt{e_1-e_3}\), \(m=(e_2-e_3)/(e_1-e_3)\).
+The Weierstrass half-periods are \(\omega_1=K(m)/d\) and
+\(\omega_3=iK(1-m)/d\) with complete elliptic integrals.
+The period matrix of the two differential forms on the integral
+cycles has first row \(4(\omega_1,\omega_3)\)
+and second row \(-4(\eta_1,\eta_3)\), where
+\(\eta_1=dE(m)-e_1\omega_1\) and
+\(\eta_1\omega_3-\eta_3\omega_1=\pi i/2\).
+The factors of four follow from \(x=\wp(w)\),
+\(y=\wp'(w)/2\). Analytic continuation of this period matrix
+along counterclockwise squares with radii \(2,4,10\), reached
+by stems above the real axis, gives the monodromies
+\[
+ \begin{pmatrix}1&0\\-1&1\end{pmatrix},\quad
+ \begin{pmatrix}2&3\\-1&-1\end{pmatrix},\quad
+ \begin{pmatrix}1&3\\0&1\end{pmatrix}
+\]
+around \(5,27,729/5\), respectively. The integral entries
+are certified by unique-integer enclosures. Their ordered
+product around the three punctures is \(-I\), as required by
+the missing fourth puncture at \(X=\infty\).
+[[https://dlmf.nist.gov/23.6.iv][Weierstrass and elliptic integral conventions]],
+[[https://dlmf.nist.gov/23.2.iii][Quasiperiods and Legendre relation]].
+
+* Real cocycle with fixed branch values
+:PROPERTIES:
+:ID: org:01a243ad-3c93-70bd-a2fb-5bc4d10dbf98
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+On each loop, with the two analytically continued first-kind
+periods denoted by \(p,q\), integrate
+\[
+   \frac{(X/27)^i}{X-27}
+     (p^5,p^4q,p^3q^2,p^2q^3,pq^4,q^5)\,dX,\qquad
+     0\le i\le5.
+\]
+These are the period cocycles of the six basis sources in the
+real Betti frame, up to the common scalar just described.
+A change in the primitive modifies the loop values by the
+coboundary of the initial vector for the fifth symmetric
+power monodromy. A rational class in degree six after the
+third Tate twist has imaginary periods in this untwisted
+Betti frame. The third Tate factor has the phase of
+\((2\pi i)^3\). The condition tested is therefore vanishing
+of the real part of the cocycle modulo a real coboundary.
+It is imposed on all three free generators, with a single
+six-coordinate coboundary shared by them.
+
+Divide \(P_*(X)\) by \(A\,27^5\), with \(A=223948800000\) the
+supplied leading coefficient, and write \(Y=X/27\). With
+\(B=1346200212461322240\) the supplied evaluation at \(27\),
+the normalized polynomial is
+\[
+ (B/(A\,27^5)-1)+Y^5+\sum_{i=1}^4 c_i(Y^i-1).
+\]
+The 18 real conditions have fourteen unknowns, the real and
+imaginary parts of the four \(c_i\) and the six components
+of the coboundary. The matrix has full column rank by the
+ball determinant test of its normal matrix. Any exact
+Betti-real source obeying these two branch conditions lies
+in the enclosed least-squares solution. This rank check
+does not prove that the exact overdetermined system has a
+solution. Existence uses the geometric branch data, or
+must be proved separately. [[file:stage-b-cusp-incidence.org][Supplied branch normalizations]].
+
+The proposed candidate satisfies the two input branch conditions
+by exact polynomial arithmetic:
+\[
+ P_*(X)=11664\,(X-5)^5P_z\!\left(\frac{5X-729}{X-5}\right),
+ \qquad
+ P_z=z^5+287z^4+13810z^3+278550z^2+1792125z+1366875 .
+\]
+Its coefficients are used only in the comparison and the
+separate residual calculation. In particular the fit leaves
+the four free coefficients complex and does not impose
+rationality or the proposed answer.
+
+* Error bounds
+:PROPERTIES:
+:ID: org:01a243ad-3c93-70bd-a2fb-5bc367c06925
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+The homogeneous period differential equations are solved by
+Taylor recurrences with the polynomial denominator \(TLM\).
+Each straight segment is subdivided until the disc of radius
+twice the step length is free of poles. On that disc a
+product of lower bounds on the distances to the poles
+bounds the denominator away from zero. Upper bounds on
+the matrix row sums and Gronwall along radial lines bound
+the continued period entries. The integrating factor and
+fifth monomials then give a bound for the derivative of
+each primitive. Cauchy's coefficient estimate bounds the
+discarded tails at the step endpoint by twice the disc
+bound times \(2^{-N}\) for Taylor order \(N\). Each step
+adds these tails to both components of the ball enclosure.
+This controls truncation separately from Arb rounding.
+An interval solve of the normal equations bounds the
+least-squares solution and the resulting monic coefficients.
+
+For the independent candidate test, take the exact candidate
+coefficients and a fixed numerical real primitive from the
+integer coboundary columns. Re-evaluate all real components
+of the cocycle plus that coboundary in interval arithmetic.
+The upper bound on their absolute values is a statement
+about this particular primitive and the chosen real Betti
+basis. It does not assert that they are exactly zero.
+[[file:stage-b-periods/README.md][Replay and numerical certificate]].
+
+* Smooth-source sample on the target fibre
+:PROPERTIES:
+:ID: org:01a243ad-3c93-70bd-a2fb-5bc2c4b13d2f
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+Let \(J_\gamma\) be the untwisted period cocycle and \(N_\gamma\)
+the fifth symmetric monodromy in evaluation coordinates. If
+\(v_0\) is the initial primitive in those coordinates, the
+jump in the transported frame is
+\(J_\gamma-(N_\gamma-I)v_0\). The fitted real coboundary
+therefore determines \(\operatorname{Re}v_0\) with the opposite
+sign from the fitted coboundary. We take
+\(\operatorname{Im}v_0=0\), since after the third Tate twist
+another choice differs by a real flat vector and has zero
+effect on the derivative of the real lift. Restoring the
+source factor omitted from the loop basis multiplies the
+primitive by
+\[
+   \frac{223948800000\cdot27^5}{64\cdot1000^5(2\pi i)^3}.
+\]
+The factor \(1000^{-5}\) restores the original Weierstrass
+frame and division by \((2\pi i)^3\) uses ordinary real
+Betti coefficients in the Tate-twisted variation.
+
+Transport the initial primitive along the polygonal path
+\(0,12i,49+12i,49\), since \(X=49\) corresponds to \(u=7\).
+Write \(e=(p,q)\) for the two first-kind periods and
+\(U_k=e^{5-k}\bar e^k\). In this basis decompose
+\(v-\bar v=\sum_k d_kU_k\). If \(c\) is the coefficient
+of \(\bar e\) in \(\partial_X e\), the derivative of
+the projection onto the conjugate of \(F^0\) along \(F^0\)
+on the \(U_2\) component is \(-3cU_3\).
+Thus \(D=\partial_u\sigma=-42c d_2U_3\) at \(u=7\).
+The factor \(14\) converts \(d/dX\) to \(d/du\).
+For normalized symmetric tensors in the evaluation coordinates
+of the two oriented cycles, the cup pairing is
+\[
+ Q(x,y)=\sum_{k=0}^5(-1)^k\binom5k x_k y_{5-k}.
+\]
+Consequently \(dd^ch^\infty_{AA}\) has smooth scalar coefficient
+\(4i Q(D,\bar D)\) in \(d\operatorname{Re}u\wedge
+d\operatorname{Im}u\), using the negative Hain curvature sign.
+This sample uses the fitted source enclosure and is conditional
+on the two geometric branch values and their full-trace
+normalization. It does not use the unidentified vertical
+frame or evaluate any height.
+[[file:curvature.org][Normalized curvature]],
+[[file:../C1339/stage6-invariant/report--projected-normal-function.org][Real lift formula]].
+
+* Reciprocal transport of the smooth sample
+:PROPERTIES:
+:ID: org:01a243ad-3c93-70bd-a2fb-5bc1f7378141
+:ADDED: [2026-12-04 Fri 17:49]
+:END:
+
+Take \(r=-27/u\). The sign of \(r\) does not affect the
+specialized \(A\)-cycle, which descends to \(z\), but the
+derivative of this choice is \(dr/du=27/u^2\). Let \(\Psi\)
+be the composite of the dual of the reciprocal Vélu
+isogeny with the chosen twist isomorphism into the target
+elliptic curve. The projected normal functions satisfy
+\(\Psi_*^{\times5}\nu_A(r)=3^5\nu_B(u)\).
+In the polynomial Weierstrass frame,
+\[
+ \Psi_*\omega_r=\frac{T(u)}{cT(r)}\omega_u
+              =-\frac{u}{3}\omega_u,\qquad c=\frac{3u}{z(u)}.
+\]
+The signs here use the explicit twist of the reciprocal
+cycle, including the sign of \(c\) and the negative
+factor in \(T(r)=-L(u)/u^2\). The period continuation at
+\(X_r=r^2\), from the same integral basis at \(X=0\), gives
+the source period vector \(e_r\). The real matrix \(R\) on
+elliptic period evaluations is determined by
+\[
+ R e_r=-\frac{u}{3}e_u,\qquad
+ R\bar e_r=-\frac{u}{3}\bar e_u .
+\]
+The two columns on the left are independent for an elliptic
+period lattice. The ball calculation isolates integral
+entries of \(R\) and checks \(\det R=3\). Real lifts commute
+with this morphism of Hodge structures, and the induced
+matrix is flat. Thus
+\[
+     D_B=\frac{27}{u^2\,3^5}\operatorname{Sym}^5(R)D_A(r).
+\]
+For the mixed density use
+\(\rho_{AB}=2i[Q(D_A,\bar D_B)+Q(D_B,\bar D_A)]\).
+The BB density has the independent projection-formula
+check \(\rho_{BB}(u)=(27/u^2)^2\,3^{-5}\rho_{AA}(r)\).
+[[file:picard-fuchs.org][Reciprocal period scale]],
+[[file:../C1339/report--family-height-probe.org][Reciprocal cycle comparison]].
+
+At \(u=7\) the degree-three matrix on elliptic evaluations is
+\(\left(\begin{smallmatrix}0&-1\\3&-3\end{smallmatrix}\right)\).
+The corresponding smooth Haar densities in the \(u\)-coordinate
+are as follows. The bounds are conditional on the branch and Tate
+normalizations used above.
+
+| Entry | Midpoint | Absolute error bound |
+|-------+----------+----------------------|
+| AA | −1.022468453284231632461406 | 3.99e−26 |
+| AB | −0.3213572715154893 | 7.05e−17 |
+| BB | −0.10100115619623147 | 5.18e−18 |
+| BB by projection formula | −0.101001156196231471 | 4.09e−19 |
+
+The AA entry is from order 360. The mixed replay uses order 255.
+The two BB enclosures overlap. These values apply to the smooth
+part of the curvature current and do not evaluate a local height.
+[[file:stage-b-periods/certificate.txt][Order-360 certificate]],
+[[file:stage-b-periods/mixed-certificate.txt][Order-255 reciprocal certificate]].

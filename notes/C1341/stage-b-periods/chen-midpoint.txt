@@ -1,0 +1,26 @@
+loop 5.000000000000000 steps 77 monodromy [[1, 0], [-1, 1]]
+loop 27.00000000000000 steps 89 monodromy [[2, 3], [-1, -1]]
+loop 145.8000000000000 steps 134 monodromy [[1, 3], [0, 1]]
+smallest singular value (midpoint): 0.2981884458
+normal matrix determinant excludes zero: True
+certified least-squares coefficient discrepancy bound: [2.10172089269e-13 +/- 2.94e-25]
+normalized X coefficient 1: [16.416779051974 +/- 4.26e-13] + [+/- 8.59e-16]j
+normalized X coefficient 2: [-30.3796787075141 +/- 2.29e-14] + [+/- 3.19e-16]j
+normalized X coefficient 3: [24.90406950160037 +/- 6.73e-15] + [+/- 4.36e-17]j
+normalized X coefficient 4: [-8.748148148148148 +/- 5.35e-16] + [+/- 6.06e-18]j
+monic z coefficients (midpoints): ['[1366875.00000000000000057 +/- 3.33e-18]', '[1792125.00000000000000075 +/- 4.89e-18]', '[278550.000000000000000115 +/- 5.08e-20]', '[13810.0000000000000000059 +/- 3.61e-20]', '[287.000000000000000000109 +/- 2.63e-22]', '[1.00000000000000000000000 +/- 3e-29]']
+certified monic z discrepancy bound: [7.91402262834e-7 +/- 1.40e-19]
+candidate reality residual upper bound: [2.68116889362e-27 +/- 1.16e-39]
+Chen evaluation is midpoint-only after recentering
+Chen path steps: 23
+L(7): [-111.1908721405483050694479 +/- 2.23e-23] + [-26.77032275937829005295133 +/- 2.11e-24]j
+L(CM): [2678.329883409473123482807 +/- 2.71e-23] + [35.61492897719573836206373 +/- 3.22e-24]j
+Integral 7→CM: [-2645.528505418470098662261 +/- 1.06e-23] + [14.40702798607217938598096 +/- 6.02e-26]j
+Log correction: [-1787.558262664220916018448 +/- 4.89e-22]
+Canonical mixed value: [-1305.058139006065373033510 +/- 3.39e-22]
+Detoured path steps: 19
+Detoured canonical mixed value: [-1305.058139006065373033510 +/- 3.39e-22]
+Difference from first path: [+/- 1.83e-94]
+Reflected path steps: 21
+Canonical mixed value at −7: [1305.058139006065373033305 +/- 3.62e-22]
+Deck-oddness defect: [-2.049773840046655999077030e-19 +/- 1.85e-44]
