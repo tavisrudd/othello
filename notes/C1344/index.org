@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1344
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-04: route from the 31-digit leading-term match to an explanatory theorem; cheap test that could split rank two into two rank-one problems
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-04 Fri 19:31]
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+- Card state STARTED → DONE [2026-12-04 Fri 19:37]
+  Note: No split (report 1d67a4e47, 67762293e): any self-correspondence of E^5 preserving span(A,B) acts by a scalar, by non-CM open image (Sym^5 V absolutely irreducible) plus Abel-Jacobi naturality and Paper B's 7-adic independence. Rank-one splitting route closed; Kudla genus-2 route is the fallback. Supervisor replayed in the Ergodis nix env.
   Agent: opus-5.5-medium
   Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
