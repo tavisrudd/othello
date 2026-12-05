@@ -1070,6 +1070,16 @@ The [[file:review--full-proofs-cold.org][fresh PDF-only referee]] recommends maj
 :ADDED: [2026-12-04 Fri 21:50]
 :END:
 
+December 5 review checkpoint. [Proved on the specified model] The
+two marked classes at eleven have compact lifts and the required
+restrictions at all four punctures. The characteristic-zero incidence
+graph accounts for the horizontal multiplicities, and the primitive
+quotient has zero offset at the target section. [Conditional] The
+arithmetic exceptional intersection and the base factor of the
+normalized mixed function still have to be identified. G2 at eleven
+remains open after the two approaches. The [[file:report--exceptional-marked-restrictions.org][proofs, normalization test and mystery ledger]]
+record the finite result. The height proposition retains G2 and G3.
+
 The regulator enclosure for the named cycles assumes the following
 geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
 checkable statement about the actual marked cycles and models for each.

@@ -133,7 +133,7 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Three Haar means, the full height matrix of the two Fano cycles and its absolute determinant on 176c2.",
-    "hypotheses": "G2 and G3: mixed boundary and target support, and diagonal arithmetic frame comparisons. The marked branch calculation, filtered denominator and real monodromy implication are given in the manuscript.",
+    "hypotheses": "G2 and G3: common model, arithmetic incidence and target normalization for the mixed height, and diagonal arithmetic frame comparisons. The marked source, compact lifts, local boundary restrictions on the specified model and generic graph degree bound are proved in the manuscript.",
     "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
     "statement_sha256": "8c883dff141fa30ecfd20015b7868b8670c047a1e7ed39f88ef43adbb3f7427f",
@@ -195,7 +195,7 @@
     "objects": "The ordinary closure pairing and the compactly supported pairing over the exceptional line.",
     "hypotheses": "Compatible representatives on the open; on each removed fibre one ordinary restriction vanishes.",
     "conclusion": "The two traces agree.",
-    "cautions": "The required parabolic lifts and geometric restrictions for the named cycles enter through G2.",
+    "cautions": "The marked classes satisfy the restriction test on the local models of G2. Identifying the resulting trace with the arithmetic probe is a separate input.",
     "terminal_sha256": null,
     "statement_sha256": "b563f33db3527db63cfe6f5c2ea58bfbd7a1602e823e945b6e2cdf55585dd15d"
   },
@@ -267,6 +267,46 @@
     "conclusion": "Two independent rational seven-adic Selmer classes on each fibre.",
     "cautions": "Only the lower bounds follow. Both root numbers are positive; analytic vanishing is conjectural.",
     "statement_sha256": "187f1e06c77166b2782cc6146c939551081b1b833f670df142d59b118a5d5edc",
+    "terminal_sha256": null
+  },
+  "prop:exceptional-marked-classes": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The two horizontal marked traces on the positive exceptional open at eleven.",
+    "hypotheses": "Full marked pushforward, the short frame, and traces divided by each covering degree.",
+    "conclusion": "The ordinary rigid Leray classes have the stated representatives and unique compactly supported Frobenius eigenlifts.",
+    "cautions": "The eigenlift concerns the open. Identifying its cup with the mixed arithmetic order requires the common model and arithmetic comparison.",
+    "statement_sha256": "7ba64f2454a323f7eb4d72f6d6ea0a46f19b598543d24494bcf0c8d59a105175",
+    "terminal_sha256": null
+  },
+  "prop:exceptional-marked-boundary": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Horizontal closures on the equal-characteristic exceptional curve at eleven.",
+    "hypotheses": "The common model is smooth abelian at the two good punctures and adapted, split, regular and strictly semistable at the two Tate cusps.",
+    "conclusion": "Both projected restrictions vanish at the good punctures. The six-node trace vanishes on the full Tate fibre, for A at zero and B at infinity.",
+    "cautions": "The statement is on the specified local models. Effective support along arithmetic traits and global existence of the common incidence model are separate.",
+    "statement_sha256": "6165be35347c9a9f748ce07931ffd249526ecd0e3128e2441a7cb1a98a94a540",
+    "terminal_sha256": null
+  },
+  "lem:mixed-horizontal-degree": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The primitive positive polynomial of the marked horizontal abscissa pushforward and its deck quotient.",
+    "hypotheses": "Constant independent Gauss abscissae in the original short chart and exceptional valuation normalized by v(11)=1.",
+    "conclusion": "The dense graph degree bounds the u-degree including generic pushforward multiplicities, and this bounds the absolute exceptional order.",
+    "cautions": "An arithmetic comparison is needed to turn the parabolic residue into a congruence for this order.",
+    "statement_sha256": "6363c61d0deb34d4025daa47145ac1b52a9b0fcadeb6e94a54c2651b495a49b0",
+    "terminal_sha256": null
+  },
+  "lem:mixed-target-order": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The primitive horizontal quotient, normalized mixed family section, and target at u=7.",
+    "hypotheses": "Original short Gauss abscissae, marked node models, target valuation zero at the identity vertex and normalization v(11)=1.",
+    "conclusion": "The quotient has zero section offset. The norm of a family section differs from its square by a rational base factor, yielding the stated valuation formula.",
+    "cautions": "Determining the base factor and support of the target scalar requires the frame normalization.",
+    "statement_sha256": "34a0c893ac53b5d17c2f3f9996e87966cb5dd967e71f1cdb1e46702be8d960b0",
     "terminal_sha256": null
   }
 }

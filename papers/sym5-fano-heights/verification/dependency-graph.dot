@@ -19,6 +19,13 @@ digraph dependencies {
   "lem:marked-squares" -> "Rudd" [label="imports"];
   "lem:marked-squares" -> "Stacks" [label="imports"];
   "lem:marked-squares" -> "walls" [label="evidence"];
+  "lem:mixed-horizontal-degree";
+  "lem:mixed-horizontal-degree" -> "Rudd" [label="imports"];
+  "lem:mixed-horizontal-degree" -> "Fulton" [label="imports"];
+  "lem:mixed-horizontal-degree" -> "green" [label="evidence"];
+  "lem:mixed-target-order";
+  "lem:mixed-target-order" -> "lem:diagonal-identity-vertex" [label="uses"];
+  "lem:mixed-target-order" -> "lem:mixed-horizontal-degree" [label="uses"];
   "lem:parabolic-cycle-lift";
   "lem:parabolic-cycle-lift" -> "KedlayaWeights" [label="imports"];
   "lem:three-division-mean";
@@ -42,6 +49,13 @@ digraph dependencies {
   "prop:eleven-mean" -> "lem:marked-squares" [label="uses"];
   "prop:eleven-mean" -> "lem:three-division-mean" [label="uses"];
   "prop:eleven-mean" -> "walls" [label="evidence"];
+  "prop:exceptional-marked-boundary";
+  "prop:exceptional-marked-boundary" -> "lem:marked-squares" [label="uses"];
+  "prop:exceptional-marked-boundary" -> "lem:diagonal-identity-vertex" [label="uses"];
+  "prop:exceptional-marked-boundary" -> "lem:exceptional-component-detection" [label="uses"];
+  "prop:exceptional-marked-classes";
+  "prop:exceptional-marked-classes" -> "lem:parabolic-cycle-lift" [label="uses"];
+  "prop:exceptional-marked-classes" -> "prop:marked-source-specialization" [label="uses"];
   "prop:fano-saturation";
   "prop:fano-saturation" -> "lem:based-markings" [label="uses"];
   "prop:fano-saturation" -> "prop:local-leading-factors" [label="uses"];

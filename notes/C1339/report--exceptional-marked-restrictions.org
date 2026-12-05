@@ -1,0 +1,100 @@
+#+title: The marked exceptional-line comparison at eleven
+#+date: 2026-12-05
+
+* Result for the mixed height
+
+[Conditional] G2 at eleven remains open. The ordinary and compactly
+supported classes have been identified. On the specified good and
+split toric models their closure restrictions give the parabolic cup.
+The horizontal graph counts the generic multiplicities, and the
+primitive horizontal quotient has zero offset at the target section.
+An equality of degrees across the two arithmetic models and an
+identification of the normalized family function are still needed to
+deduce the mixed height. The regulator proposition retains G2 and G3.
+
+| Status | Numbered statement in the [[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][manuscript]] | What it establishes |
+|--------+-----------------------------+---------------------|
+| Proved with imported specialization and weight theorems | =prop:exceptional-marked-classes=, =lem:parabolic-cycle-lift= | On the positive sheet and with the full marking trace, the two short-frame forms represent the specialized Leray classes. Inverting Frobenius minus its cycle eigenvalue on the local ambiguity constructs their compact lifts. |
+| Proved on the stated common model | =prop:exceptional-marked-boundary= | Both closures have zero restriction over the potentially good points. The six-node trace supplies zero restriction for A at zero and B at infinity. Degrees of the based maps specialize before the slope is computed on the residue trait. |
+| Proved for the characteristic-zero horizontal pushforward | =lem:mixed-horizontal-degree= | At independent constant abscissae every contributing source pair is on the dense open. The graph records lengths and generic map degrees. Its bound on the numerator degree also bounds the exceptional valuation of the primitive quotient. |
+| Proved for the primitive quotient | =lem:mixed-target-order= | In the blowup chart u = 7 + 11t, the section t = 0 meets the exceptional line at the multiplicative puncture. Identity-vertex avoidance makes the residual factor of the primitive quotient a unit there. |
+| Conditional for the target scalar | =lem:mixed-target-order= and =prop:green-heights= | If H is the ratio of the family norm to the square of the primitive quotient, the exact identity is 32 v₁₁(λ_AB) = 2m + v₁₁(H(7)). The claimed correction also requires the arithmetic incidence congruence for m and global prime support. |
+
+* Where the two approaches stop
+
+[Proved on the specified model] In the first approach the based
+coordinate maps extend over the punctured arithmetic node chart.
+Specializing the pullbacks of two coordinate origins transports the
+pair degree to the characteristic-eleven trait. With its own Tate period
+this recovers the full-period squares and their transverse multiplicities
+at either cusp. Testing the signed tropical pushforward on each component
+then gives the requisite vanishing. Above the good punctures the
+coordinate inversions act on the abelian model itself, and their odd
+projectors kill degree six. This proves a statement about the
+one-parameter compactified intersection.
+
+[Proved] In the second approach one works directly with the primitive
+horizontal pushforward in characteristic zero. The discarded part of
+a five-dimensional source graph has dimension at most four and misses
+five independent abscissae. At the arithmetic target, a surviving
+horizontal factor through the section would instead give a trait
+limiting to the generic identity vertex. The marked node theorem
+excludes this trait. No equality between the analytic residues and an
+arithmetic intersection is used in either degree bound or offset test.
+
+[Conditional] On the adapted sixth-root cover the remaining incidence
+comparison asks whether the proper signed intersection on the single
+common compactification has degree equal to the horizontal intersection
+with the arithmetic exceptional divisor, with the cover trace divided
+by six. This requires compatible closures at the chordal junction and
+the five-cusp point along every incident mixed-characteristic trait.
+Vanishing of a cohomological restriction on one punctured trait leaves
+these effective limits undetermined. Generic exhaustion in characteristic
+zero also leaves them undetermined. These two approaches reach the
+review checkpoint without proving this equality.
+
+[Conditional] For the norm base factor the PDF gives a separate
+criterion. If the rational deck norm-one quotient has zero order at
+all smooth parameters outside the specified punctures, its divisor is
+supported on deck-stable rational closed points. Its order is then
+zero at each, so it is a constant of square one. The remaining
+identification is that the canonical mixed Green frame has precisely
+this extension for the actual target section. A computation of the
+residue or a degree bound for horizontal incidence cannot select it.
+
+* Mystery ledger
+
+- [Proved] The period at infinity differs from that at zero because the
+  six-node marking there uses the reciprocal isomorphism to the common
+  target. Constancy of the two-coordinate degree fixes the slope on each
+  residue trait, including its scheme-theoretic weight.
+- [Proved] Coefficient size does not enter the horizontal degree bound.
+  Translating to the exact eleven-adic centre preserves primitivity,
+  and the independent residue of the exceptional coordinate prevents
+  cancellation of terms of least valuation.
+- [Proved, normalization test] Let hₐ(u) = (u−a)/(−u−a) and take the
+  ratio with a = 7 + 11ʳ in the numerator and a = 7 + 11 in the
+  denominator, for an integer r > 1. Both factors have exceptional
+  order one on the positive sheet. Their ratio has exceptional order
+  zero and section order r−1. Multiplying a family frame by this ratio
+  preserves its generic fibre divisor and deck norm one. It introduces
+  smooth base divisors, exactly what the normalized-frame criterion
+  must exclude. This example concerns the freedom before normalization.
+- [Conditional] The common arithmetic intersection and the smooth
+  base orders of the chosen mixed frame remain the two tests at
+  eleven. Global support, including the dyadic place, remains open.
+
+* Evidence and validation
+
+The changes are geometric proofs with the established marked inputs.
+No new numerical computation was used. The [[file:../../papers/sym5-fano-heights/verification/green/intersection_degree.py][degree circuit]]
+and [[file:../../papers/sym5-fano-heights/verification/green/certificates/intersection-degree.txt][degree certificate]],
+and the [[file:../../papers/sym5-fano-heights/verification/green/rigid_cup.py][Laurent recurrence]]
+and [[file:../../papers/sym5-fano-heights/verification/green/certificates/rigid-cup.json][two-sheet residue certificate]],
+are pinned in the [[file:../../papers/sym5-fano-heights/verification/green/SHA256SUMS][Green bundle]].
+The [[file:mixed-sum/base.md][marked base computation]] retains the generic
+residual lines and based translations used by the graph. [Numerically
+checked by exact modular arithmetic] The residue congruence is unchanged.
+From =papers/sym5-fano-heights/=, =make release-check= reproduced the
+tracked PDF and passed the manuscript, frame, Green, analytic and
+arithmetic checks. No new independent residue precision is claimed.

@@ -19,29 +19,34 @@ and the subsequent node calculation give identity-vertex avoidance for
 the six- and ten-node pair, including all mixed-characteristic traits.
 The application to the primitive target section also requires the
 divisor comparison in (iii).
-\item[(ii)] The boundary comparison uses the horizontal closures of the
-actual marked cycles, with their pushforward multiplicities. On the
-common good-reduction covers at \(5\) and \(-27\), the boundary
-restrictions are the pullbacks of the specialized classes on the
-smooth elliptic fifth power with its extended odd projectors. At each
-Tate puncture the actual identified six-node marking has the split
-source charts, marked slopes and based vertex positions described
-below in the common target period lattice. Its closure is taken on
-a split projective regular Mumford model with embedded vertex stars
-and reduced simple normal-crossings fibre after finite base change.
-\item[(iii)] The primitive quotient and the target frame have no
-additional vertical or chart contributions in the comparison below;
-the target scalar \(\lambda_{AB}\) is a unit at every prime other
-than \(11\). In particular this includes the dyadic comparison. The
-incidence graph used in the degree bound below covers every horizontal
-component with its multiplicity.
+\item[(ii)] Use one smooth proper sixfold over the normalized splitting
+curve, with the unmodified good abelian model above the potentially
+good points and adapted split regular projective Mumford models at the
+Tate cusps. The latter have embedded vertex stars and reduced simple
+normal-crossings fibres. Use the horizontal closures of the marked
+pushforward cycles in this model.
+\item[(iii)] The primitive quotient and the normalized target frame
+have the stated vertical divisors on the arithmetic probe, including
+the comparison at the target section. The scalar \(\lambda_{AB}\) is
+a unit at every prime other than \(11\), including at two.
 \end{enumerate}
 These hypotheses make the conclusions below conditional. The local
 chart calculations and the proposed boundary and arithmetic arguments
 are described in \path{verification/frames/}; the residue and degree
 calculations are exact arithmetic in \path{verification/green/}.
 
-\smallskip\noindent\emph{The ordinary classes on the positive sheet.}
+\begin{proposition}[Marked classes on the exceptional open]
+\label{prop:exceptional-marked-classes}
+\coverage{absent}\uses{lem:parabolic-cycle-lift,prop:marked-source-specialization}
+On the sheet \(u\equiv7\) of the smooth open \(U\), the ordinary first
+rigid Leray classes of the full projected marked traces \(A,B\) are
+represented by \(A_z\omega_z^5\,dz,B_z\omega_z^5\,dz\) below in the
+short frame. Over a finite field of definition of size \(q\), each
+has a unique compactly supported \(q^3\)-eigenlift in the untwisted
+convention. Use the unit elliptic pairing for the residue and divide
+each auxiliary cover trace by its degree.
+\end{proposition}
+\begin{proof}
 Work over the unramified completion at eleven. On the lift of \(U\)
 invert \(z(z-5)(z+27)\) and take the chart
 \[
@@ -91,6 +96,15 @@ coordinate \(y^2=(z-5)/(z+27)\) gives the two represented
 differentials below. This identifies ordinary classes of the
 horizontal specializations; the incidence calculation also uses
 their behaviour at the four missing fibres.
+Lemma~\ref{lem:parabolic-cycle-lift} identifies the compact lift.
+In the complex of pairs (a global differential, local primitives),
+start with any primitives of the displayed ordinary representative.
+The ambiguity in the lift is a quotient of the local horizontal
+sections. Frobenius minus \(q^3\) is invertible there by the weight
+bound in that lemma. Subtract the unique element of the kernel of
+forgetting supports that maps under Frobenius minus \(q^3\) to the
+defect of the initial lift. This constructs the stated eigenlift.
+\end{proof}
 
 \smallskip\noindent\emph{Ordinary incidence and the parabolic cup.}
 The adapted probe on the sixth-root cover \(r^6=z+27\) is
@@ -112,28 +126,72 @@ exceptional self-intersection is \(-6\); deck symmetry gives zero
 order on the strict transform, so the horizontal incidence has degree
 \(6m\), and division by the cover degree returns \(m\).
 
-For the boundary restriction in (ii), use the first marking at zero
-and the reciprocal marking at infinity. Write \(s^2=z\) at zero and
-\(s^2=1/z\) at infinity, with \(v_s(s)=1\). The identified six-node
-source has fifteen unit squares from the two-node line charts
-\(uv=s,\ hk=s\). In the common target the Tate period has length
-\(n=6\) at zero and \(n=2\) at infinity. The marked slope in each
-primitive node direction has absolute scale \(n\). Two distinct
-directions span a saturated rank-two lattice. Thus the initial
-monomial map has degree \(n^2\) in its tangent torus. Every edge
-returns to its initial position modulo the period, and the connected
-source incidence complex and based smooth line place the common
-vertex image at zero. Each square covers its subtorus once with
-weight \(n^2\), counted in the parametrized surface pushforward.
-The one-node and smooth-line charts have tropical images of dimension
-at most one. For transport to the exceptional line, (ii) requires
-these slopes and offsets for the actual based maps. The uniform
-logarithmic node charts compare the evaluations of the same
-characteristic sections on the two traits
-\cite[Theorem~6.11]{HolmesMolchoOrecchiaPoiret}. The monomial degrees use the integral tangent lattice
-of the marked target (compare the toric lattice-index formula
-of \cite[Theorem~3.2]{FultonSturmfels}). With these identifications
-the full weighted cycle is invariant under inversion.
+\begin{proposition}[Restrictions on the four exceptional fibres]
+\label{prop:exceptional-marked-boundary}
+\coverage{absent}\uses{lem:marked-squares,lem:diagonal-identity-vertex,lem:exceptional-component-detection}
+On a common model as in (ii), take the horizontal closures of the
+actual projected traces on the exceptional curve in characteristic
+eleven. Above \(5\) and \(-27\) both restrictions vanish in untwisted
+rigid degree six. Above zero the restriction of \(A\) vanishes, and
+above infinity that of \(B\) vanishes. A further splitting cover uses
+the pullback families and degree-normalized trace.
+\end{proposition}
+\begin{proof}
+First work over the marking traits with \(s^2=z\) at zero and
+\(s^2=1/z\) at infinity, normalized by \(v_s(s)=1\). The six-node
+marking has pencil parameter \(6/(s-1)\) at zero and \(6/(27s-1)\)
+at infinity, with the opposite sign of \(s\) for its conjugate.
+Both specialize transversely to \(t=-6\). The common target has Tate
+period length \(n=6\) at zero and \(n=2\) at infinity: after splitting
+the unit twist the discriminant of \eqref{eq:source-good-model} has
+orders three and one in the unramified parameter, with unit \(c_4\).
+The first marking uses the degree-three isogeny and the reciprocal
+marking the twist isomorphism.
+
+The node charts and the extension over \(R[[s]][1/s]\) proved with
+Lemma~\ref{lem:diagonal-identity-vertex} apply to these two parameters:
+in both cases \(t+6\) is a uniformizer times a unit. Over this connected
+base the Fano surface is smooth and proper and its based maps to the
+good elliptic fifth power extend. Pull the two coordinate origin
+divisors back along the actual maps. Their intersection degree is
+constant by proper flat specialization. At \((11)\) this gives the
+degree over the equal-characteristic punctured trait. The two degrees
+are therefore \(d=108\) and \(d=12\), respectively, by the polarization
+calculation in Lemma~\ref{lem:marked-squares}. Equivariance of the
+unbased edges, and hence the affine action on the based star, extends
+by separatedness.
+
+Here is the slope calculation on that equal-characteristic trait.
+The fifteen secants give the fifteen charts \(uv=s,\ hk=s\). On a
+strict chart the logarithmic Picard extension of each based coordinate
+has characteristic in the group of the chart monoid modulo the period
+\(ns\), so its tropicalization is affine on the square. The one-node
+and smooth strata have images of dimension at most one. For a fixed
+node the curve of lines through it is connected; at each other-node
+secant its two branches give opposite parallel edges of this affine
+square, as in Lemma~\ref{lem:marked-squares}. Thus its slope is fixed
+up to sign along the curve. The order-five stabilizer fixes only the
+corresponding line through \(v_i\), where the six primitive vectors
+are the five coordinate vectors and their negative sum. Transitivity
+gives one absolute integral scale \(b\). For a two-coordinate
+projection, a square contributes its projected area times its local
+degree. Both are the absolute determinant of its projected slope
+columns, the latter by the fixed-radius degree lemma, including
+inseparable length. The squared minors of the six primitive columns
+sum to three in this projection. Integrating over the period square
+therefore gives \(n^2d=3b^4\), so \(b=n\) at both punctures.
+
+Every edge consequently returns to its initial vertex modulo the
+period. The special surface is connected by proper connected
+specialization, and the base line has value zero. It is in a smooth
+stratum: it is a section over the marking trait, and a section of
+\(uv=s\) cannot have both \(u,v\) in the maximal ideal. Each square
+covers the subtorus through zero spanned by its two primitive
+directions once, with transverse degree \(n^2\), since every pair
+spans a saturated lattice. Inversion fixes this whole weighted cycle.
+Under a ramified base change of index \(e\) the side lengths and
+periods both scale by \(e\); the integral slopes and transverse
+degrees persist. This also proves the assertion on the common cover.
 The product of the five odd projectors factors through
 \((1-[-1]_\ast)/2\), so the signed projected horizontal cycle has
 zero weighted tropicalization. Signed permutations and translations
@@ -185,21 +243,30 @@ restriction in \(H^6(E_v)\). This argument tests the actual refined
 class of the horizontal closure and requires its full tropical cycle
 in the target lattice, including its weights.
 
-At a potentially good puncture the specialization on the elliptic
-product in (ii) has zero projected degree-six class. Each of the five
-odd projectors selects degree one on its elliptic factor, so their
-product selects relative degree five.
+Above \(5\), the split model \eqref{eq:source-good-model} has
+unit discriminant. Above \(-27\), set \(r^6=z+27\) and replace
+\((x,y)\) by \((r^4x,r^6y)\) in the sense of scaled coordinates;
+the new discriminant is \(r^{24}z^3/(z+27)^4=z^3\), a unit.
+The horizontal closure commutes with each coordinate inversion
+on the smooth abelian model, since the inversion is an automorphism
+over the trait. Refined restriction commutes with these automorphisms
+and is additive with the proper pushforward multiplicities.
+Each odd projector selects degree one on its elliptic factor.
+Their product kills the entire degree-six cohomology of this fibre.
+A translating section extends by properness and carries a zero
+restriction to zero.
+
+On the full reduced Tate fibre, apply the component detection argument
+of Lemma~\ref{lem:exceptional-component-detection} in rigid cohomology.
+Proper cohomological descent and purity of the smooth proper strata
+give weights below six in all positive \v Cech degrees of total
+degree six \cite[\S2.3, Theorem~2.7]{Tsuzuki}. An algebraic
+codimension-three class has weight six over its finite field of
+definition. Its zero restrictions on all components thus give zero
+on the union.\end{proof}
 
 \input{sections/exceptional-specialization}
-Lemma~\ref{lem:exceptional-component-detection} gives vanishing on
-the whole reduced Tate fibre over a finite residue field. In total
-degree six the positive \v Cech degrees have weights below six.
-After a finite field extension the restriction of the algebraic
-codimension-three class is a weight-six Frobenius eigenclass in
-untwisted cohomology. The same argument works in rigid cohomology
-by proper cohomological descent for the cover by components and
-purity of its smooth proper strata
-\cite[\S2.3, Theorem~2.7]{Tsuzuki}. Lemma~\ref{lem:parabolic-cycle-lift} supplies the compact
+Lemma~\ref{lem:parabolic-cycle-lift} supplies the compact
 lifts of the two ordinary cycle classes identified above. Applying
 Lemma~\ref{lem:exceptional-boundary-comparison} to those lifts and
 the fibre restrictions just proved identifies the closure pairing
@@ -263,28 +330,153 @@ independent normalization check within the recurrence, replacing
 \(S_B\) by \(S_A\) gives \(-[x^5](F_5S_A)/2=67500\). The opposite
 sheet changes the mixed residue's sign.
 
-The \emph{total-degree B\'ezout bound} is independent of this residue.
-In the dense incidence graph the cleared cubic equations have degree
-at most four, there are nine such constraints, and rational degree
-propagation through all edge, base-point and addition cases bounds each
-of the five abscissa equations by \(165787\). Counting both markings,
-all signed permutations and all sheets gives
+\begin{lemma}[Horizontal graph degree and exceptional order]
+\label{lem:mixed-horizontal-degree}
+\coverage{absent}\imports{Rudd,Fulton}\evidence{green}
+On the original short abscissa chart over \(\mathbf Q(u)\), let
+\(P\) be the positive horizontal equation of the signed pushforward
+to the five abscissae, with its generic multiplicities, cleared of all
+base factors and primitive over \(\mathbf Z\). Use the deck conjugate
+as denominator. At the generic positive exceptional point, normalized
+by \(v(11)=1\), one has
 \[
- |m|\le B:=4\cdot2(32\cdot120)^2\cdot32\cdot4^9\cdot165787^5
- =123935208059881234676869421978048318668800.
+ |\operatorname{ord}_{E_+}(P(u,Z)/P(-u,Z))|
+ \leq \deg_u P\leq
+ B:=4\cdot2(32\cdot120)^2\cdot32\cdot4^9\cdot165787^5 .
 \]
-This uses hypothesis (iii) to pass from the graph to the primitive
-degree; it is not a bound on the valuation of arbitrary coefficients.
+\end{lemma}
+\begin{proof}
+Work in characteristic zero first, one marking pair and one signed
+permutation at a time. Over the marking curve the two smooth
+geometrically integral Fano surfaces have a product family of
+dimension five. Close the graph of their based addition and abscissa
+map from its dense affine line charts. A general line is disjoint
+from the projection line and its projection meets the conic
+transversely in two points with defined residual ordinates, by the
+marked edge construction in \cite[Definition~2.3]{Rudd}.
+For the Grassmann chart with independent \(a,b\) in
+\eqref{eq:marked-residual-conic}, nonemptiness can also be seen on
+the line \((a,b,x,y,w)=(1-v,v,v+1,v,1)\), obtained by relabelling
+the base line. There \(L_y,L_w\) are independent and the coefficient
+of \(L_y\) in \(tx\) in this basis is
+\(t(2t+3)/(t^2+3t+9)\), nonzero generically. Relabelling gives a
+dense open for each edge. Their finite intersection is dense. The
+nonconstant elliptic edge in each slot avoids the finitely many
+excluded isogeny and base-addition points generically. In the final
+addition the two lines vary independently, so the secant denominators
+are again generically nonzero. An origin base point uses the identity
+map.
+
+Fix algebraically independent constant abscissae \(Z_1,\ldots,Z_5\).
+The complement of that dense open in the graph closure has dimension
+at most four and misses this generic tuple. The same holds for an
+image of dimension less than five and for images that do not dominate
+the abscissa space. For a dominant image hypersurface
+\(H(u,Z)=0\), its intersections over the generic tuple have degree
+\(\deg_u H\). Each occurs with the generic degree of the graph over
+that hypersurface: one can discard the proper closed complement of
+the finite flat locus before taking the tuple. This is precisely the
+multiplicity of the proper pushforward, including residue degrees.
+Thus all contributions of positive \(u\)-degree to the horizontal
+divisor are counted in the dense chart. Coincident components add
+with their signs; cancellation can only lower the numerator degree.
+
+On this chart there are twelve affine line coordinates and \(s,u\).
+The eight restrictions of the cubic to the two lines, after clearing
+the linear marking denominators, and
+\(u^2(s^2-5)=5s^2-729\) have degree at most four. For fixed \(Z\)
+the degree circuit for the based edges bounds each of the five
+remaining equations by \(165787\). B\'ezout bounds the lengths of
+the isolated solutions on the open even if clearing denominators
+introduces other components. The displayed prefactor bounds the four
+marking pairs, signed permutations and abscissa sheets with room to
+spare. This proves the bound on \(\deg_u P\).
+
+Now give the independent \(Z_j\) Gauss valuation zero with
+algebraically independent residues. Translate \(u=u_*+v\), where
+\(u_*^2=5\) and \(u_*\equiv7\bmod 11\). Translation preserves
+primitivity over the Gauss valuation ring. In
+\(P(u_*+v,Z)=\sum_i c_i v^i\) every coefficient is integral and
+some coefficient is a unit. At the exceptional divisor of the blowup
+of \((11,v)\) the residue of \(v/11\) is transcendental over the
+Gauss residue field. Hence the order is \(\min_i(v_{11}(c_i)+i)\),
+between zero and \(\deg_u P\). Apply the same argument to
+\(P(-u,Z)\) and subtract.
+\end{proof}
+
+The lemma bounds the primitive horizontal quotient. The comparison
+with the arithmetic intersection and the vertical divisor of the
+normalized target section still uses G2.
 By \eqref{eq:mixed-degree-cup},
 \(m\equiv32N\cdot144\pmod{11^{90}}\), and
 \(2(B+32N\cdot144)<11^{90}\). Therefore
 \(m=17\,694\,720\).
 
-Finally, the abscissa norm multiplies a good-fibre valuation by \(32\),
-whereas the inversion norm of the primitive function is \(\pm G^2\).
-With the zero target-section offset in (i), this gives
+\begin{lemma}[The primitive quotient at the target section]
+\label{lem:mixed-target-order}
+\coverage{absent}\uses{lem:diagonal-identity-vertex,lem:mixed-horizontal-degree}
+Let \(Z\) be a tuple of five independent Gauss abscissae in the
+original short coordinates, with \(v_{11}(11)=1\). For the primitive
+horizontal quotient of Lemma~\ref{lem:mixed-horizontal-degree},
+\(v_{11}(G(7,Z))=m\). For a rational mixed family frame \(F\) with
+generic divisor \(D_{AB}\) and \(F|_7=\lambda_{AB}f_{AB}\), write
+\(H=\operatorname{Nm}_a(F)/G^2\), where \(a\) is the fivefold
+abscissa map. Then \(H\in\mathbf Q(u)^\times\) and
+\[
+ 32v_{11}(\lambda_{AB})=2m+v_{11}(H(7)).
+\]
+\end{lemma}
+\begin{proof}
+Work over the Gauss valuation ring with residue field
+\(\mathbf F_{11}(\bar Z_1,\ldots,\bar Z_5)\). In the blowup chart
+\(u=7+11t\), the target section is \(t=0\), transverse to the
+exceptional divisor \(11=0\). Their intersection lies above \(z=0\):
+\((u^2-5)/11=4+14t+11t^2\) is a unit there and
+\(z=5-64/((u^2-5)/11)\). In the regular local ring at \((11,t)\),
+write \(G=11^m h\) with \(h\) of generic exceptional order zero.
+
+A horizontal prime of \(h\) through this point would give a trait of
+a horizontal abscissa image approaching the generic identity probe.
+Indeed the generic fibre of the blowup is unchanged and \(P\) and its
+conjugate have only horizontal image factors over \(\mathbf Q[u,Z]\).
+Independent constant abscissae put the generic point of such a prime
+in the finite locus of its image graph, as in the preceding lemma.
+After a finite extension it lifts to a marked pair and to point
+coordinates above the abscissae. At the closed point the Weierstrass
+abscissa is finite and generic; its two preimages lie in the smooth
+nodal locus. Lemma~\ref{lem:diagonal-identity-vertex}, with the
+six- and ten-node charts verified there, excludes this trait for
+every constituent of the signed sum. The only vertical prime is
+\((11)\). Unique factorization in the regular local ring therefore
+makes \(h\) a unit. Restricting to \(t=0\) proves the first equality.
+
+The norm divisor on the generic abscissa chart is \(2a_*T_{AB}\),
+since \(D_{AB}=T_{AB}+[-1]_*T_{AB}\) and \(a[-1]=a\).
+Removing twice the divisor of \(G\) leaves a unit on affine
+five-space over \(\mathbf Q(u)\), hence the base factor \(H\).
+Every sheet of the target probe evaluates \(f_{AB}\) at the identity
+Gauss point, where its prescribed valuation is zero. Taking valuations
+in the norm identity at \(7\) gives the formula.
+\end{proof}
+
+This base factor is a separate normalization condition. For example,
+multiplication of \(F\) by \(b(u)/b(-u)\) preserves the generic fibre
+divisor and the deck norm-one identity, and multiplies \(H\) by
+\((b(u)/b(-u))^{32}\). To fix the base factor it suffices to prove
+zero order at each smooth parameter for the normalized norm quotient:
+if its support is then confined to the geometric punctures, each
+puncture on the rational \(u\)-line is fixed as a closed point by
+the deck involution. Indeed the inverse images of the two Tate
+parameters and the type-II parameter have equations \(u^2=5,729/5,27\),
+respectively; the two chordal points are \(0,\infty\). The three
+quadratics are irreducible over \(\mathbf Q\). A rational deck
+norm-one base function has order zero at every such closed point.
+It is then a constant of square one.
+
+Under the frame condition in (iii), \(H=\pm1\). The lemma gives
 \(16v_{11}(\lambda_{AB})=m\), hence
-\(v_{11}(\lambda_{AB})=1\,105\,920\). By (iii) there are no other
-prime contributions, and the scale in \eqref{eq:matrix} is
-\(2N=7680\). The mixed archimedean frame correction is consequently
+\(v_{11}(\lambda_{AB})=1\,105\,920\) under the arithmetic incidence
+comparison. Its support at all other primes is the further assumption
+in (iii). With both conditions the mixed correction in
+\eqref{eq:matrix} is
 \(+v_{11}(\lambda_{AB})\log 11/(2N)=+144\log 11\).
