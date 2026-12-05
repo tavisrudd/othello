@@ -188,11 +188,13 @@ flowchart LR
 ## Research Software: `ergodis`
 
 [Source, installation, and CLI guide](https://github.com/tavisrudd/ergodis) ·
+[Live browser demo](https://tavisrudd.github.io/ergodis/) ·
+[Benchmarks, wins and losses](https://github.com/tavisrudd/ergodis/blob/main/BENCHMARKS.md) ·
 [Mathematical paper](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf)
 
-`ergodis` is a standalone Rust finite-domain compiler and exact solver for structured linear-recovery problems, implementing the labelled-cost and quotient-compression theory of *Exact Compositional Transfer of Bounded Linear Recovery*. It synthesizes quotient spaces, functional labels, generated-span states, and compressed support families before dispatching to a specialized exact engine or a residual CP-SAT model—computing prescribed-coset costs, composing concatenation towers with coefficient witnesses, analyzing bounded reliability, and scheduling simultaneous repairs under heterogeneous capacities.
+`ergodis` is an exact, structure-compiling solver and reasoning engine in Rust. It began as the implementation of the labelled-cost and quotient-compression theory of *Exact Compositional Transfer of Bounded Linear Recovery*, and still computes prescribed-coset repair costs, composes concatenation towers with coefficient witnesses and schedules simultaneous repairs. It now also covers discrete optimization and multi-budget scheduling, recursive relational queries (positive Datalog), structured Boolean satisfiability, and checked SMT-LIB 2 solving for quantifier-free uninterpreted functions with linear integer arithmetic (`QF_UFLIA`), alongside storage repair, GPU checkpoint recovery and exact quantum error-correction code distance.
 
-Bundled workloads cover recursive XOR repair, LRC batching, repair DAGs, QC-LDPC search, vector repair, and GPU MDS checkpoint recovery, benchmarked against matched controls (Graphillion, HiGHS, OR-Tools max-flow, CryptoMiniSat, CP-SAT). Across eight coding and storage workloads run cold and warm against a CP-SAT control, `ergodis` achieves a geometric-mean speedup of **`104.16×` cold** and **`81.48×` warm** over the twelve profiles where both solvers completed (four further profiles yield lower bounds only because the control timed out). These are declared-instance engineering benchmarks, not a universal solver ranking and not evidence for any mathematical theorem.
+Instead of flattening a model into generic clauses or inequalities, `ergodis` compiles its symmetries, linear relations, repeated blocks and budget grids up front into native and WebAssembly kernels. It decides or collapses the structured core and fails closed on the rest, so it can run alone or in front of a general-purpose solver such as CP-SAT, Gurobi, Z3 or Kissat. Its answers carry certificates that the solver-free `ergodis-verify` crate replays. The benchmark page compares it with matched CP-SAT, Z3, Soufflé and SAT-solver controls and lists the losses beside the wins. These are engineering measurements on declared inputs, not a general solver ranking and not evidence for any mathematical theorem.
 
 ---
 
