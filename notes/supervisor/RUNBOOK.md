@@ -152,7 +152,10 @@ any decision waiting on Tavis.
   on C1320 ten-slot association.
 - 2026-12-05 (standing, all workers): use sol (gpt-6.1-sol) or terra
   sub-agents wherever work can be delegated; put this in every
-  assignment. Cold reads stay on fresh gpt-6-astra.
+  assignment. Cold reads stay on fresh gpt-6-astra. Never delegate math
+  they cannot handle: new proof steps, gate-deciding arguments and
+  full-context work stay with the worker (or astra); sol/terra get only
+  bounded, checkable work, verified by the worker.
 - 2026-12-05: Ergodis kernels take no external GPL code (no msolve, no
   Singular binding or hint); LGPL FLINT is allowed. Exact-algebra kernel
   is ergodis-private C1622.
