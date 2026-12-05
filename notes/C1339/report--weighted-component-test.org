@@ -1,0 +1,165 @@
+#+title: Component restrictions of the six-node source at eleven
+
+The transported six-node signed source has zero refined restriction in
+degree six on every component of the split regular target Mumford model
+with embedded vertex stars used for the exceptional-line comparison.
+The same tests give zero in the rational Chow group of each smooth toric
+component. The equality concerns the classes of the horizontal closures.
+Inversion of weighted squares does not identify their residual
+algebraic supports or coefficients as cycles before rational equivalence.
+[[file:../../papers/sym5-fano-heights/verification/frames/toric-orthogonality.org][Toric component test]] ·
+[[file:../../papers/sym5-fano-heights/verification/frames/eleven-integral-comparison.org][Exceptional-line comparison]]
+
+* Weighted input in the marked target
+
+At zero set \(s^2=z\), with \(v_s(s)=1\). The first marking has the
+six-node source at \(t=-6\); the reciprocal marking has the ten-node
+source at \(t=0\). The common short target has Tate length six. At
+infinity set \(s^2=1/z\); the reciprocal marking is six-node and the
+first marking is ten-node. The common target length there is two, using
+the short-model rescaling at infinity. In particular the fixed
+mixed-characteristic \(s^2=-11\) calculation with period six does not
+supply the period at infinity.
+
+For each of the six-node markings the endpoint chart of a secant is
+\(uv=s,\ hk=s\) up to absorbing units, so the square has side length
+one. The target node has thickness \(s^n\) with \(n=6\) or \(2\).
+The slope in each primitive direction \(M(e_j)\) is \(\pm nM(e_j)\)
+in the target integral lattice. Every pair of distinct directions spans
+a saturated rank-two lattice. The two-coordinate projection comparison
+fixes the slope scale in the target coordinates, using the same
+parametrized surface cycle as the marked pushforward. The fixed-radius
+monomial degree is the lattice index, including inseparable degree.
+Each of the fifteen square images is therefore a full subtorus of
+weight \(n^2\). Connectedness and the based smooth line anchor all
+vertices at zero. Each weighted subtorus is inversion invariant.
+The one-node and smooth-line charts contribute at most one-dimensional
+images to this two-dimensional tropical cycle.
+[[file:stage4-weights/fano-squares.md][Fixed-trait square calculation]] ·
+[[file:../../papers/sym5-fano-heights/verification/frames/eleven-transport.org][Transport, local degrees and reciprocal cusp]]
+
+The arithmetic chart over \(R[[s]]\) has divisorial logarithmic
+structure on \(s=0\). The equation of the positive exceptional branch
+and the split source charts give a log-regular base with log-smooth
+sources and a log curve in the target. The logarithmic Picard extension
+compares the same characteristic sections on the two traits, with
+the same base parameter of valuation one. This compares offsets and
+slopes. The fixed-radius degrees then follow from the same integral
+exponents. Neither the log Picard extension nor the tropical square
+calculation asserts that the corresponding residual units agree.
+[[https://arxiv.org/pdf/2007.10792][Holmes–Molcho–Orecchia–Poiret, Theorem 6.11]] ·
+[[file:../../papers/sym5-fano-heights/verification/frames/eleven-toroidal.org][Arithmetic chart and identity-vertex comparison]]
+
+The full odd projector factors through \((1-[-1]_\ast)/2\) because
+there are five odd factors. Tropical pushforward commutes with signed
+permutations, and translations, where required for the pairing, send
+zero weighted cycle to zero. Apply the projector to the generic
+horizontal cycle, then take closures term by term on a common
+refinement. This does not require each signed permutation to extend
+to an automorphism of a fixed model. A reduced image in place of a
+pushforward would require its own accounting of generic degrees.
+
+This argument uses the common marked elliptic fifth power in the
+comparison, including its target period lattice. The principally
+polarized intermediate Jacobian used for the good product limit at
+\(z=-27\) is a different model: the axis isogeny has degree \(6^4\).
+Its subgroup graphs and their minimal-class argument concern potentially
+good reduction. A principal-model calculation at a Tate cusp could be
+used only after tracking the actual marked isogeny on the period and
+cocharacter lattices, with the degree and lattice indices of cycle
+pushforward. The principal-model surface degrees cannot be read as
+weights in the marked target. Likewise, the two-dimensional arithmetic
+probe that measures the exceptional order and the completed DVR of a
+Tate puncture are different bases. The weighted argument makes no
+identification of the primitive signed abscissa function with a
+regular model on the latter base.
+[[file:../../papers/sym5-fano-heights/verification/frames/eleven-transport.org][Principal good model and target comparison]] ·
+[[file:../../papers/sym5-fano-heights/verification/frames/eleven-integral-comparison.org][Arithmetic and parabolic comparisons]]
+
+* All toric components
+
+Let \(V\) be a generic effective irreducible surface, \(\bar V\)
+its horizontal closure, and \(E_v\) a component of the chosen regular
+Mumford model. Work over a splitting field and use a sufficiently fine,
+projective periodic subdivision so the star of \(v\) embeds modulo the
+period lattice. Each invariant prime divisor of the smooth projective
+toric fivefold \(E_v\) is its intersection with the corresponding
+neighboring component. The latter is a Cartier divisor on the regular
+model and cuts out that boundary divisor with multiplicity one. Thus
+any toric divisor test on \(E_v\) can be supplied by a line bundle of a
+vertical divisor on the total model. Products of two such divisor
+classes test \(i_v^!\bar V\), a two-cycle on \(E_v\). Toric intersection
+duality makes these tests faithful on the rational Chow group, and
+their cohomology classes span degree four.
+[[https://arxiv.org/abs/alg-geom/9403002][Fulton–Sturmfels, toric Chow classes and Minkowski weights]]
+
+For a pair of these model line bundles \(L_1,L_2\), take the
+normalization of the proper horizontal closure. If \(W\) is a
+prime component of its special fibre, put \(e_W=\operatorname{ord}_W(s)\)
+and normalize its analytic valuation by dividing by \(e_W\). The model
+measure at this point has coefficient
+\(e_W\deg_W(c_1(L_1)c_1(L_2))\), including the residue degree. The
+value of the model function \(h_v\) of \(E_v\) there is
+\(\operatorname{ord}_W(E_v)/e_W\). The projection formula consequently
+gives
+\[
+\deg\!\left(i_v^![\bar V]\,c_1(L_1|_{E_v})\,c_1(L_2|_{E_v})\right)
+ =\int h_v\,d\mu_{V,L_1,L_2}.
+\]
+This keeps both multiplicities even if the special fibre is not reduced,
+and normalization includes all branches. After a ramified subdivision
+cover the source-square lengths and target periods scale together.
+Their ratio and the integral tangent indices are unaffected. It requires horizontal
+closures. An independently added vertical cycle has empty generic
+tropicalization and is outside this formula.
+
+The three vertical model functions are periodic piecewise affine
+functions of the same target moment coordinates. On a polyannular lift
+their test is the integral of \(h_v\,d'd''\ell_1\,d'd''\ell_2\)
+against the weighted moment cycle, where \(\ell_i\) is the model
+potential of \(L_i\). The product is the delta-form product, which
+includes contribution on faces. Generic-position intersection with
+the fixed fan is unnecessary. Use local analytic moment charts on
+injective lifts of small domains in the target real torus. Their
+weights are counted by transverse monomial degrees, and the analytic
+delta-form presentation agrees with the algebraic model measure by
+the formal-metric comparison. The integral therefore depends on the
+whole weighted tropical cycle, including its multiplicities. Apply
+linearity to the signed projected horizontal closure and obtain zero
+for every \(v\) and every pair of test divisors.
+[[https://arxiv.org/pdf/1406.7637][Gubler–Künnemann, Proposition 8.4 and Theorem 10.5]] ·
+[[https://arxiv.org/pdf/2112.10018][Mihatsch, Definition 3.4, Theorem 3.5 and §4.2]]
+
+The weighted sum of full subtori through zero suffices for this argument on the
+actual target subdivision. A special positioning of its vertices along
+a single test orbit is unnecessary. For the full reduced
+normal-crossings fibre after finite-field descent, the positive Čech
+degrees in total degree six have weights less than six. The algebraic
+cycle class is a weight-six Frobenius class before the Tate twist. Its
+componentwise zero restriction therefore gives zero on the union as
+used in the parabolic comparison. This conclusion concerns the
+multiplicative boundary term, and the arithmetic support of the target
+scalar and the effective incidence avoidance have their own hypotheses.
+[[file:../../papers/sym5-fano-heights/verification/frames/eleven-integral-comparison.org][Weight and incidence arguments]]
+
+* Limitation on equality of cycles
+
+Take a product of five split Tate elliptic curves. Fix the third
+coordinate at a torus unit \(a\) with
+\(\bar a\ne\bar a^{-1}\), fix the fourth and fifth at the
+identity, and let the first two vary. This surface and its inverse
+have identical weighted tropicalization. In the identity component
+open torus their two reduced surface supports have third coordinate
+\(\bar a\) and \(\bar a^{-1}\), respectively. They are distinct even
+after a refinement keeping that open torus. Their difference therefore
+need not vanish as an actual algebraic cycle on the component. Toric
+tests show the weaker equality of refined Chow classes required by
+the cohomological comparison.
+
+The cached Dolgachev description of the complex six-node surface is
+background for its connected strata, with cache key arXiv:1501.06432
+and SHA-256
+=98a898303e06a395bad95888a826e677a955d4b8fc88914c6ede54e31406601e=.
+The residual chart comparison uses the arithmetic equations above.
+The analytic and logarithmic references were absent from the cache at
+lookup and were consulted at the linked public copies.

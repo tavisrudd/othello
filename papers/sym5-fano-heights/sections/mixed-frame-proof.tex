@@ -9,19 +9,26 @@ they are hypotheses of this comparison, in addition to the source
 identification in Comparison~1.
 
 \begin{enumerate}
-\item[(i)] The specialization of the actual marked pair cycles to
-\(U\) has the multiplicities of the two first Leray forms
-\(\alpha_A,\alpha_B\) used below. At the chordal and type-II
+\item[(i)] At the chordal and type-II
 punctures their limiting supports on a common tame good-reduction
 cover are finite unions of surfaces, including all traits of the
 arithmetic family. At the two Tate punctures the corresponding
-logarithmic node charts and an adapted regular projective Mumford
-model control all such traits. In particular, the identity-vertex
-probe has zero local target-section contribution.
-\item[(ii)] On that compactification, the signed projected closure of
-at least one source restricts to zero in degree six on each removed
-fibre. For a form representing the actual class as in (i), compact lifting on the open follows from Lemma~\ref{lem:parabolic-cycle-lift}. This is a boundary-restriction assertion, not a consequence
-of avoidance of the boundary by a generic incidence probe.
+comparison uses the adapted regular projective Mumford model for
+the effective incidence. Lemma~\ref{lem:diagonal-identity-vertex}
+and the subsequent node calculation give identity-vertex avoidance for
+the six- and ten-node pair, including all mixed-characteristic traits.
+The application to the primitive target section also requires the
+divisor comparison in (iii).
+\item[(ii)] The boundary comparison uses the horizontal closures of the
+actual marked cycles, with their pushforward multiplicities. On the
+common good-reduction covers at \(5\) and \(-27\), the boundary
+restrictions are the pullbacks of the specialized classes on the
+smooth elliptic fifth power with its extended odd projectors. At each
+Tate puncture the actual identified six-node marking has the split
+source charts, marked slopes and based vertex positions described
+below in the common target period lattice. Its closure is taken on
+a split projective regular Mumford model with embedded vertex stars
+and reduced simple normal-crossings fibre after finite base change.
 \item[(iii)] The primitive quotient and the target frame have no
 additional vertical or chart contributions in the comparison below;
 the target scalar \(\lambda_{AB}\) is a unit at every prime other
@@ -33,6 +40,57 @@ These hypotheses make the conclusions below conditional. The local
 chart calculations and the proposed boundary and arithmetic arguments
 are described in \path{verification/frames/}; the residue and degree
 calculations are exact arithmetic in \path{verification/green/}.
+
+\smallskip\noindent\emph{The ordinary classes on the positive sheet.}
+Work over the unramified completion at eleven. On the lift of \(U\)
+invert \(z(z-5)(z+27)\) and take the chart
+\[
+ u^2=5-704/(z-5),\qquad u\ne0 .
+\]
+It is smooth over the valuation ring: the derivative \(2u\) is
+invertible. Its special fibre splits into the sheets \(u=\pm7\).
+Equation~\eqref{eq:source-good-model} defines an elliptic scheme there:
+its discriminant is \(z^3/(z+27)^4\). Adjoining the square root of
+\((z-5)(z+27)\) is étale and splits its twist. We may calculate on a
+further marking cover and apply the trace divided by its degree.
+
+Take the horizontal closures of the characteristic-zero surface
+cycles in the smooth total elliptic fifth power, with their proper
+pushforward multiplicities. Each horizontal integral closure is flat
+over the valuation ring and its special fibre gives its refined
+specialization. Proper pushforward commutes with this operation;
+equivalently one may close the graph before projecting to the target.
+For these relative cycles Chiarellotto--Ciccioni--Mazzari
+\cite[Proposition 1.6.2 and Corollary 1.6.7]{CCMSpecialization} give
+\[
+ \mathrm{cl}_{\rm rig}(\mathrm{sp}_{\rm CH}Y)
+   =\mathrm{sp}\bigl(\mathrm{cl}_{\rm dR}Y\bigr).
+\]
+Specialize the algebraic sign projections and the marking trace
+termwise. The five odd projections allow only relative degree five;
+thus the displayed identity in degree six identifies the ordinary
+first Leray classes on the two sides. It also applies to a translated
+cycle in this step: translation fixes relative cohomology and the
+next ordinary Leray filtration step on the smooth affine base is zero.
+
+For clarity, in the short elliptic frame the two scalar coefficients,
+with \(T=u^2-5\), multiply \(\omega_z^5\,dz\) by
+\[
+ A_z=\frac{P_*(u^2)}{1408T^4(z+27)},\qquad
+ B_z=-\frac{u^3 P_*(729/u^2)}{3^7\,1408T^4(z+27)}.
+\]
+These follow from the full marked trace of Comparison~1 and its
+reciprocal, by the frame factor \(3u/z\) and the chain rule for
+\(729/z\). Substitution of \(P_*\) cancels the apparent powers of
+eleven: \(A_z=-5832C(z)/((z-5)(z+27))\) and
+\(3^7u^7C(z) B_z=z^5 C(729/z)A_z\). On the positive tube the
+lift of \(u\) is \(\sqrt5(1-704/(5(z-5)))^{1/2}\), with
+\(\sqrt5\equiv7\pmod {11}\). This is the convergent branch used in
+the residue formula. The change to the unit-pairing frame and the
+coordinate \(y^2=(z-5)/(z+27)\) gives the two represented
+differentials below. This identifies ordinary classes of the
+horizontal specializations; the incidence calculation also uses
+their behaviour at the four missing fibres.
 
 \smallskip\noindent\emph{Ordinary incidence and the parabolic cup.}
 The adapted probe on the sixth-root cover \(r^6=z+27\) is
@@ -54,32 +112,101 @@ exceptional self-intersection is \(-6\); deck symmetry gives zero
 order on the strict transform, so the horizontal incidence has degree
 \(6m\), and division by the cover degree returns \(m\).
 
-The second boundary statement is separate. For orientation, at a Tate
-fibre the six-node source has fifteen based tropical squares, each
-covering a subtorus with weight \(36\) at zero and \(4\) at infinity.
-Their weighted cycle is invariant under inversion, so its signed
-projection has zero weighted tropicalization. On a regular split Mumford
-model the components are smooth projective toric varieties; products
-of two invariant divisor classes span their fourth cohomology. The
-model-intersection formula pairs a component restriction with such a
-product by integrating the corresponding piecewise-linear model
-functions against the \emph{weighted} tropical cycle. Thus zero
-weighted cycle gives zero component restrictions. Passing from components
-to the full normal-crossing fibre also requires the weight argument:
-over a finite residue field, positive \v Cech degree in total degree
-six has weights below six, while the restriction of a codimension-three
-class has weight six. At the potentially good punctures, five odd
-elliptic factors require relative degree five, so the projected
-relative degree-six class vanishes. Hypothesis (ii) records the
-application of these arguments to the actual closures and charts.
+For the boundary restriction in (ii), use the first marking at zero
+and the reciprocal marking at infinity. Write \(s^2=z\) at zero and
+\(s^2=1/z\) at infinity, with \(v_s(s)=1\). The identified six-node
+source has fifteen unit squares from the two-node line charts
+\(uv=s,\ hk=s\). In the common target the Tate period has length
+\(n=6\) at zero and \(n=2\) at infinity. The marked slope in each
+primitive node direction has absolute scale \(n\). Two distinct
+directions span a saturated rank-two lattice. Thus the initial
+monomial map has degree \(n^2\) in its tangent torus. Every edge
+returns to its initial position modulo the period, and the connected
+source incidence complex and based smooth line place the common
+vertex image at zero. Each square covers its subtorus once with
+weight \(n^2\), counted in the parametrized surface pushforward.
+The one-node and smooth-line charts have tropical images of dimension
+at most one. For transport to the exceptional line, (ii) requires
+these slopes and offsets for the actual based maps. The uniform
+logarithmic node charts compare the evaluations of the same
+characteristic sections on the two traits
+(\href{https://arxiv.org/abs/2007.10792}{Holmes--Molcho--Orecchia--Poiret,
+Theorem~6.11}). The monomial degrees use the integral tangent lattice
+of the marked target. With these identifications the full weighted
+cycle is invariant under inversion.
+The product of the five odd projectors factors through
+\((1-[-1]_\ast)/2\), so the signed projected horizontal cycle has
+zero weighted tropicalization. Signed permutations and translations
+act on this equality by pushforward.
+
+Let \(E_v\) be any component of the Tate model at a vertex \(v\).
+Its invariant prime divisors are its intersections with the
+neighboring components, one for each ray in the embedded vertex star.
+Regularity makes each neighboring component a Cartier divisor, and
+simple normal crossings gives multiplicity one on restriction.
+Consequently every pair of toric divisor classes can be tested using
+line bundles \(L_1,L_2\) of vertical Cartier divisors on the total
+model. Products of the toric divisor classes span \(H^4(E_v)\).
+
+For an effective generic surface \(V\), take the normalization of
+its proper horizontal closure \(\bar V\). At a prime component \(W\)
+of the normalized special fibre put \(e_W=\operatorname{ord}_W(s)\).
+The atom of the mixed model measure \(\mu_{V,L_1,L_2}\) at the
+corresponding analytic point has mass
+\(e_W\deg_W(c_1(L_1)c_1(L_2))\), including the residue degree.
+At that point the model function \(h_v\) of \(E_v\) has value
+\(\operatorname{ord}_W(E_v)/e_W\). The projection formula for the
+normalization therefore gives
+\[
+\deg\bigl(i_v^![\bar V]\cdot c_1(L_1|_{E_v})\cdot c_1(L_2|_{E_v})\bigr)
+  =\int h_v\,d\mu_{V,L_1,L_2}.
+\]
+Here \(i_v^!\) is refined restriction by the component divisor.
+The cancellation of \(e_W\) keeps the branch multiplicities in the
+intersection.
+
+On a local polyannular lift in the split Tate uniformization,
+the three model functions are piecewise affine functions of the
+same moment coordinates. If \(\ell_1,\ell_2\) are the potentials of
+the two vertical line bundles, the integral on that chart pairs
+\(h_v\,d'd''\ell_1\,d'd''\ell_2\) with the weighted tropical cycle
+of \(V\). This is the delta-form product, including the contributions
+on faces. The formal-metric comparison identifies it with the model
+measure, and analytic moment coordinates give the same weights by
+their transverse monomial degrees. Local lifts differ by period
+translations and the functions of the vertical divisors are
+periodic. Thus the local integrals give a linear test on the
+weighted cycle on the real period torus
+(\href{https://arxiv.org/abs/1406.7637}{Gubler--K\"unnemann,
+Proposition~8.4 and Theorem~10.5};
+\href{https://arxiv.org/abs/2112.10018}{Mihatsch,
+Definition~3.4, Theorem~3.5 and \S4.2}).
+For the signed horizontal closure in (ii) the test is zero for every
+\(v\) and every pair \(L_1,L_2\). Poincar\'e duality then gives zero
+restriction in \(H^6(E_v)\). This argument tests the actual refined
+class of the horizontal closure and requires its full tropical cycle
+in the target lattice, including its weights.
+
+At a potentially good puncture the specialization on the elliptic
+product in (ii) has zero projected degree-six class. Each of the five
+odd projectors selects degree one on its elliptic factor, so their
+product selects relative degree five.
 
 \input{sections/exceptional-specialization}
-Applied to the two classes in (i) and their parabolic lifts,
-Lemma~\ref{lem:exceptional-boundary-comparison} identifies the closure
-pairing with the parabolic pairing. Lemma~\ref{lem:exceptional-component-detection}
-reduces the fibre restriction in (ii) to component restrictions for
-the algebraic class. For the residue calculation one can make the component test in rigid cohomology itself: proper cohomological descent for the cover by the components gives the same spectral sequence (\href{https://www.numdam.org/item/RSMUP_2012__128__17_0/}{Tsuzuki, \S2.3}), and its smooth proper strata have their usual pure weights. Parabolic lifting does not give this fibrewise assertion. The vanishing of each required restriction for the
-actual weighted cycle still enters through (ii).
+Lemma~\ref{lem:exceptional-component-detection} gives vanishing on
+the whole reduced Tate fibre over a finite residue field. In total
+degree six the positive \v Cech degrees have weights below six.
+After a finite field extension the restriction of the algebraic
+codimension-three class is a weight-six Frobenius eigenclass in
+untwisted cohomology. The same argument works in rigid cohomology
+by proper cohomological descent for the cover by components and
+purity of its smooth proper strata
+(\href{https://www.numdam.org/item/RSMUP_2012__128__17_0/}{Tsuzuki,
+\S2.3}). Lemma~\ref{lem:parabolic-cycle-lift} supplies the compact
+lifts of the two ordinary cycle classes identified above. Applying
+Lemma~\ref{lem:exceptional-boundary-comparison} to those lifts and
+the fibre restrictions just proved identifies the closure pairing
+with the parabolic pairing.
 
 Choose local primitives \(\nabla F_{A,x}=\alpha_A\) on the puncture
 annuli and put

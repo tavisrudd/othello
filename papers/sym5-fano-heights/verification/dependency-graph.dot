@@ -2,7 +2,9 @@ digraph dependencies {
   "lem:based-markings";
   "lem:based-markings" -> "Rudd" [label="imports"];
   "lem:based-markings" -> "marking" [label="evidence"];
+  "lem:diagonal-identity-vertex";
   "lem:diagonal-product-support";
+  "lem:diagonal-tate-profiles";
   "lem:diagonal-trait-support";
   "lem:dyadic-valuation";
   "lem:dyadic-valuation" -> "Fulton" [label="imports"];

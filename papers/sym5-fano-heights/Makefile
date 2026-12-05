@@ -11,6 +11,7 @@ check: manuscript
 
 .PHONY: release-check
 release-check: check
+	cd verification/geometry && sha256sum --strict -c eleven_singular.sha256 && python3 check_eleven_singular.py
 	$(TEXSHELL) python3 verification/check-manuscript.py
 	uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py --fast
 	bash verification/frames/replay.sh

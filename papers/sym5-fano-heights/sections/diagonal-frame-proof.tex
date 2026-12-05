@@ -7,8 +7,8 @@ one at the chordal point \(z=5\). At \(z=0\), order means the mean
 valuation on the Tate skeleton. Let \(F_B\) be the reciprocal frame
 whose norm under the fifth power of the one-way three-isogeny is \(F_A\)
 at \(w=729/z\). Write \(F_i|_7=\lambda_{ii}f_{ii,7}\) in the frames of
-\eqref{eq:normalized-trace-function}. Assume the weighted specializations, proper support on the indicated traits,
-and equality of logarithmic characters specified below (G3). Then the local
+\eqref{eq:normalized-trace-function}. Assume the weighted specializations, and proper support on the indicated traits
+specified below (G3). Then the local
 comparisons give
 \[
  |F_A(-27)|=3^{537477120},\qquad
@@ -179,6 +179,8 @@ would stabilize the theta divisor as a group scheme, again impossible.
 The normalized chordal residue one gives \(a_3=0\) and \(a_p=0\) for
 \(p\ge7\).
 
+\input{sections/chordal-eleven-order}
+
 At the type-II anchor put \(r^6=z+27\) and \(d=z-5\). For \(p\ge5\)
 the good model has discriminant \(d^6z^3\), a unit there. The axis
 isogeny kernel is contained in the six-torsion and extends étale. The
@@ -304,27 +306,209 @@ point it is \(v_3(c)=(a_3+b)/2\), and at the reciprocal ordinary point
 \(v_3(w)=6\) it is \(b\). The reciprocal marked curves there are smooth
 in their transformed models. Thus \(v_3(\lambda_{BB})=2v_3(c)/243\).
 
-At \(p=11\) work at \(t=z\) or \(t=1/z\), with \(s^2=t\). Over an
-unramified extension of \(\mathbf Z_{11}[[s]]\) the paired node charts
-of the six- and ten-node cubics have equations \(ab=s,cd=s\), up to
-units. The target periods have lengths six and two in \(s\)-units.
-The logarithmic Picard extension identifies the tropical coordinates
-with the same characters on the source charts, modulo the period,
-on the geometric and arithmetic traits. Unit factors have order zero
-on both traits, so all affine offsets also agree. The full-rank images
-of the product boxes account for the wall multiplicities by their
-monomial indices, including inseparable degree. The coordinate poles
-agree as well. The two signed profiles consequently differ by a
-constant. At the generic identity vertex, tropical coordinate zero
-requires each logarithmic character to become a unit after subtracting
-a period multiple. The range of period multiples is finite on each
-bounded source box. Making those characters units preserves the rank
-of the source monoid, and the nonzero monomial \(s\) cuts the dimension
-of the resulting special fibre down to at most four. Its image in the
-special fivefold therefore misses the generic probe. The chordal
-comparison gives \(a_{11}=0\), leaving the same \(s\)-power at the probe
-on both traits. This fixes the constant and gives equality of the means
-after dividing by two to return to \(v_t\) and \(v_{11}\) units.
+At \(p=11\) use \(t=z\) at zero and \(t=1/z\) at infinity, and
+put \(s^2=t\). The following comparison separates the common
+logarithmic chart from the geometric assertions needed to apply it to
+\(F_A\).
+
+\begin{lemma}[Comparison of Tate profiles]\label{lem:diagonal-tate-profiles}
+\coverage{absent}
+Let \(R\) be an unramified extension of \(\mathbf Z_{11}\), and let
+\(S=\operatorname{Spec}R[[s]]\) carry the log structure of \(s=0\).
+Consider a rational function on the fifth power of a split Tate curve
+whose period has order \(n\) in \(s\)-units. Suppose that, on a common
+finite polyhedral subdivision, the following hold.
+\begin{enumerate}
+\item Each relevant source chart and its map to the logarithmic Picard
+of the target are defined over \(S\). The characteristic sections of
+the five coordinate maps, modulo the period, give the indicated affine
+maps on every maximal source box. Their weighted pushforwards, together
+with the coordinate-pole divisors, account for all jumps of the two
+valuation profiles, with the same signed multiplicities on both traits.
+\item Near the generic identity vertex over \((11,s)\), the function
+has no horizontal zero or pole through the generic special fivefold.
+Its order along the arithmetic vertical divisor \(11=0\) is \(a\).
+\end{enumerate}
+Compare the geometric \(s\)-trait with an arithmetic trait for which
+\(v(s)=1\) and \(v(11)=2\). Then the two profiles differ by the constant
+\(2a\). In particular they agree if \(a=0\), and their normalized means
+agree after division by two.
+\end{lemma}
+\begin{proof}
+A characteristic section on a strict \'{e}tale source chart belongs to
+the group completion of its characteristic monoid, modulo the target
+period. Evaluating the same section on either trait gives the same
+integer coefficients and the same offset in \(s\)-units: \(11\) is
+not a generator of the chosen log structure, and a chart unit remains
+a unit on both traits. The first hypothesis includes equality of the
+weights and of the pole contributions; it therefore gives equal
+normal derivatives across every wall on the common subdivision. The
+difference of the two continuous piecewise-affine profiles is an
+affine function on the real universal cover. Periodicity under the
+full Tate lattice makes its linear part zero, so it is constant.
+
+At the generic identity vertex, the local ring is regular with
+parameters \(11,s\). By the second hypothesis, factorization there
+writes the function as \(11^a s^b u\), where \(u\) is a unit. The
+geometric and arithmetic vertex orders are respectively \(b\) and
+\(2a+b\). Their difference fixes the constant. Probability Haar
+measure preserves this constant; division by two converts the marking
+valuation to the base valuation on either trait.
+\end{proof}
+
+\begin{lemma}[Identity-vertex avoidance from the node charts]
+\label{lem:diagonal-identity-vertex}
+\coverage{absent}
+Let \(S=\operatorname{Spec}R[[s]]\), where \(R/\mathbf Z_{11}\) is
+finite unramified, with log structure from \(s=0\). Let \(Y_1,Y_2\)
+be proper relative surfaces whose closed fibres admit finitely many
+strict \'{e}tale charts of the following forms over \(S\): a smooth
+relative surface; \(uv=s\) times a relative smooth curve; or
+\(uv=s,\ hk=s\). Suppose the based addition map
+\((Y_1\times_S Y_2)_{s\ne0}\to E^5\) is defined over \(S[s^{-1}]\),
+where \(E\) is the smooth part of a proper split nodal elliptic model
+with node thickness \(n=2\) or \(6\). Then, after a finite unramified
+extension of \(R\), the closures of its horizontal images cannot meet
+the generic point of the identity-vertex torus in the special target
+fibre. This remains true after taking a finite union of such images,
+including signed and marked translates.
+\end{lemma}
+\begin{proof}
+The three source charts have respectively zero, one, and two nodal
+factors. Each is log smooth over \(S\): the monoid of one nodal factor
+is \(\mathbf N^2\), with the base generator sent to \((1,1)\);
+the smooth variables have trivial log structure. The fibre product
+of two such charts is again log smooth, with relative dimension four.
+The base is log regular because its characteristic ideal is \((s)\)
+and \(R[[s]]/(s)\) is regular. The logarithmic N\'{e}ron mapping
+property extends each of the five coordinate maps uniquely to the
+logarithmic Picard group. The exact tropicalization sequence identifies
+the kernel with the ordinary degree-zero Picard group, which for the
+split irreducible nodal curve is its smooth locus. In particular a
+trait mapping to that locus has zero tropical coordinate modulo the
+period \(ns\).
+
+On one source chart, let \(Q\) be its fine saturated characteristic
+monoid. Choose lifts \(\alpha_j\in Q^{\rm gp}\) of the five tropical
+coordinates. Bounded monodromy bounds the integers \(k_j\) in the
+conditions that \(\alpha_j-k_jns\) become units on a trait with
+positive order of \(s\). For each of the finitely many tuples \(k\),
+adjoin both signs of these five elements to \(Q\), then saturate in
+\(Q^{\rm gp}\). The resulting monoid \(Q_k\) has the same group rank
+as \(Q\). Its monoid algebra over the residue field is a domain; if
+the monomial \(s\) is not a unit, quotienting by it reduces the
+dimension by one. If it is a unit, the special fibre is empty. Adding
+the smooth variables, each resulting special chart has dimension at
+most four. On it the extended map lands in the ordinary smooth target;
+its special image therefore has dimension at most four. The finitely
+many charts and tuples give a finite union of proper subsets of the
+five-dimensional identity torus.
+
+To see that this controls every trait, choose a point of the source
+over the generic point of a horizontal image and extend its field so
+that the point is defined. Properness of \(Y_1\times_S Y_2\) extends
+it to a trait. Equip that trait with its divisorial log structure.
+The logarithmic Picard extension on the trait is unique by applying
+the mapping property with the trait itself as base and the identity
+as test source; no log smoothness of the trait over \(S\) is used.
+If the target limit is in the identity torus, all five tropical
+coordinates vanish modulo \(ns\), and the trait factors through one
+of the charts just counted. Its special point thus lies in the finite
+union above, which omits the generic identity vertex. A finite union
+of marked or signed images obeys the same bound.
+\end{proof}
+
+For the six- and ten-node cubics, the following calculation covers
+all three types of line in the source charts. Let \(L\) be a line on
+one of these cubics. The three normal derivatives of its equation
+restrict to quadrics on \(L\simeq\mathbf P^1\). Their common zeros
+are exactly the singular points of the cubic on \(L\). A singular
+point is an ordinary node, and the Hessian sends the tangent direction
+of \(L\) to a nonzero normal covector; hence the common root there is
+simple. Since the listed node vectors contain no collinear triple,
+\(L\) contains at most two nodes.
+
+The differential of the line-restriction equations is the map
+\(H^0(\mathcal O_L(1))^3\to H^0(\mathcal O_L(3))\) given by these
+quadrics. After dividing their common factor, their residual system is
+basepoint free. With no node it contains a basepoint-free pencil of
+quadrics; multiplication by linear forms has rank four. With one node
+the residual linear forms span \(H^0(\mathcal O_L(1))\), giving rank
+three; with two nodes a residual constant gives rank two. Thus the
+line scheme is smooth of relative dimension two at a line without
+nodes.
+
+At a node \([1:0]\), write the cubic equation as
+\(X_0Q(X)+C(X)=0\), where \(Q\) is nondegenerate. Directions of lines
+through the node form the complete intersection \(Q=C=0\) in
+\(\mathbf P^3\). If this curve is singular at a direction \(x\), then
+\(dC(x)=\lambda dQ(x)\); Euler's identities show that
+\([-\lambda:x]\) is another singular point on the line. Conversely a
+second singular point gives this dependence. The direction curve is
+therefore smooth at every one-node line. For such a line, the
+Hessian-induced quadratic form on \(\ell^\perp/\ell\), where \(\ell\)
+is its tangent direction at the node, is nondegenerate. Eliminating
+the transverse mixed coefficients leaves this form as the transverse
+quadratic term in the line equations. The node smoothing coefficient
+is a unit, so the relative Morse lemma gives \(uv=s\) times a smooth
+relative coordinate after an \'{e}tale extension. At a line containing
+two nodes, the same elimination at the two endpoints gives two
+nondegenerate transverse forms and the chart \(uv=s, hk=s\). Every
+such line is the secant of its two nodes. These are precisely the
+charts in Lemma~\ref{lem:diagonal-identity-vertex}.
+
+At \(t=0\), the singular-locus check is direct, including over an
+algebraic closure of \(\mathbf F_{11}\). The cubic is
+\(p_3=\sum_{i=0}^5 x_i^3\) on \(H:\sum_i x_i=0\). A singular
+point has \(3x_i^2\) independent of \(i\). The common square is
+nonzero at a projective point, so all six coordinates are \(\pm a\).
+The hyperplane equation forces three signs of each kind: for
+\(0\le j\le6\), \(2j-6\) is divisible by eleven only when \(j=3\).
+Modulo simultaneous sign this gives exactly ten points. The Hessian
+restricted to \(H\) has radical only the radial line there: a vector
+in its radical has \(x_i v_i\) independent of \(i\), so \(v\) is a
+multiple of \(x\). Thus all ten points are ordinary nodes. At them
+the pencil derivative \(g_3\) is nonzero modulo eleven; direct
+substitution gives \(\pm4\) for the pencil as written. Since the
+marking parameter has unit first derivative in \(s\), their smoothing
+is transverse over the arithmetic base.
+
+At \(t=-6\), the six points obtained by permuting
+\((-5,1,1,1,1,1)\) have unit Hessians and transverse smoothing: at
+one node the two binary Hessian blocks have determinants \(-324\) and
+\(-1620\), and the half-cubic has first term \(-10(t+6)\).
+The group action transports these unit calculations to the other
+five. There are no additional singular points over
+\(\overline{\mathbf F}_{11}\). To check this, eliminate \(x_5\) using
+\(\sum_i x_i=0\), and form the five partial derivatives of
+\(p_3-6g_3\). The matrix of their products with the 70 quartic
+monomials has 350 rows and 210 degree-six monomial columns. The exact
+certificate in \path{verification/geometry/eleven_singular.json}
+gives a \(204\)-square minor of determinant \(5\) in \(\mathbf F_{11}\),
+and checks that the six displayed points are zeros. If a seventh
+geometric zero existed, degree-six forms would separate any seven
+such points: at each point take a product of six linear forms, one
+vanishing at each other point and not at the chosen point. The seven
+evaluation maps would be independent, while the minor leaves a
+quotient of dimension at most six. Thus the six nodes exhaust the
+singular locus over the algebraic closure.
+
+The listed nodes are consequently the only singularities in both
+special cubics, and their unit first smoothing coefficients show that
+the cubic discriminant on the completed base is a power of \(s\) times
+a unit. The Fano source is then smooth and proper over
+\(S[s^{-1}]\). The base after inverting \(s\) is Dedekind: its two-dimensional
+regular local ring has only one height-two prime, which contains \(s\).
+The good elliptic scheme there is the Néron model of its generic
+fibre (Bosch--Lütkebohmert--Raynaud, \emph{Néron Models},
+\S1.2, Proposition 8). Its mapping property for the smooth Fano
+source extends each based map over this entire open. The target discriminant is likewise a power
+of \(s\) times a unit. Lemma~\ref{lem:diagonal-identity-vertex} therefore
+gives identity-vertex avoidance at both cusps, for all traits. The
+following argument supplies the signed wall multiplicities of the
+same function and fixes the additive constant.
+
+\input{sections/intrinsic-tate-walls}
 
 For the geometric mean at a Tate cusp, the complex Haar logarithmic
 slope equals the mean of the valuation profile. One can see this after
@@ -356,8 +540,8 @@ following maps of the \emph{actual} marked families.
 \begin{enumerate}
 \item At both geometric inertia anchors use the two covers specified
 above and specialize the based pushforwards with their
-scheme-theoretic multiplicities. On the arithmetic chordal chart
-at \(p=3\) and \(p\ge7\), and the type-II chart at \(p\ge5\),
+scheme-theoretic multiplicities. The chordal argument at eleven is given above. On the remaining
+arithmetic chordal charts at \(p=3\) and \(p\ge7\) and the type-II chart at \(p\ge5\),
 the given marked transport must extend on every trait to the special
 surfaces used in the degree comparison. For smooth target points the
 proper models must extend both signed addition maps.
@@ -371,17 +555,6 @@ quotients, based translations and transport maps uniformly as in
 Lemma~\ref{lem:diagonal-product-support}. The trait test then gives
 the Gauss order, including the midpoint formula; equality just at
 the endpoints would not suffice.
-\item At each Tate cusp over \(\mathbf Z_{11}[[s]]\), with
-\(s^2=z\) or \(s^2=1/z\), the comparison is between the generic
-\(s\)-trait and the actual arithmetic target with \(v_{11}(s^2)=1\).
-On a common subdivision one needs the same characters modulo period
-(including offsets in \(s\)-units), the weighted pushforward on all
-maximal boxes and the coordinate pole divisors. The marked maps on
-the identity-vertex charts must omit the generic probe. Equality of
-the jumps then determines the profiles up to a constant and the
-probe determines that constant. The mean uses probability Haar
-measure on each skeleton and division by two in passing from the
-marking valuation to the base valuation.
 \end{enumerate}
 The local equations are recorded in
 \path{verification/frames/diagonal-arithmetic.org} and its companion

@@ -1,0 +1,176 @@
+#+title: The chordal anchor fixes the arithmetic order of the AA frame at eleven
+
+The chordal anchor on the \(z\)-line gives \(a_{11}=0\) for \(F_A\).
+The proof uses the integral marked secant chart on every trait through
+\((11,z-5)\), the polarized degree \(240\) before the final elliptic
+transport, and extension of two rational translation sections over one
+regular local surface. It concerns the generic arithmetic order of the
+individual \(AA\) frame. The comparisons at the reciprocal Tate
+target require their own argument.
+
+* A single regular chart and its translation sections
+
+Work over \(S=\operatorname{Spec}(\mathbf Z_{(11)}[\epsilon]_{(11,\epsilon)}^{\rm sh})\)
+with \(z=5+\epsilon^2\). This is a Noetherian regular local surface with
+algebraically closed residue field \(k\). Hensel's lemma separates the
+two roots of \(s_{\rm mark}^2=z\) and permits the binary coordinate
+choice. Put \(t=6/(s_{\rm mark}-1)\); the two values \(t_0\) at
+\(\epsilon=0\) satisfy \(t_0^2-3t_0-9=0\) and reduce to \(1,2\).
+The derivative \(dz/dt=-12s_{\rm mark}/t^2\) is a unit, so
+\(t-t_0=\epsilon^2\) times a unit on each marked chart. In particular,
+each marked cubic is its chordal cubic plus \(\epsilon^2\) times a
+regular cubic on \(S\). This exact divisibility is what permits
+arbitrarily high contact with the chordal anchor.
+
+Use the normalized incidence equations of the marked construction, with
+the ordinate divided by \(\epsilon\). They give a smooth root elliptic
+scheme over \(S\): its cubic comes from \(f(v)/\epsilon^2\), with unit
+discriminant at the closed point. The target quotient has good reduction
+on the same chart. Equivalently, on the target use the generalized
+Weierstrass equation with discriminant \(z^3/(z+27)^4\), and absorb the
+unit in \(h/\epsilon=\sqrt{z+27}\) into the frame. The last degree-three
+map extends over \(S\). Its generic kernel is a subgroup of the
+constant finite étale root three-torsion over the strictly Henselian
+base. Take the quotient by the extending subgroup. The generic
+identification with the prescribed good quotient extends: over this
+base, in short Weierstrass coordinates, an origin-preserving
+isomorphism scales the coordinates by the square and cube of a
+parameter whose twelfth power is the ratio of two unit discriminants.
+The parameter is a unit by normality.
+
+For each marking the distinguished line \(\ell_0\), given by
+\(a=b=x=0\), is defined over the fraction field of \(S\). Its value
+under the unbased root star \(f=(f_{i5})_{i=0}^4\) belongs to the
+root elliptic fifth power over that same field. The edge formula defines
+a morphism on the smooth generic Fano surface, including \(\ell_0\):
+the unordered incidence pair is taken by its sum and the rational map
+to the abelian variety extends. Evaluating this morphism, followed by
+the generic coordinate normalization, defines the rational section
+\(f(\ell_0)\) of the good root fifth power over \(S\).
+The based star subtracts this section. Choosing a point of the smooth
+central hyperelliptic curve over the Henselian base at \(\epsilon=0\)
+fixes the endpoint Abel map as well. Thus the only translations in its
+sum are the fixed two endpoint origins and the two values of
+\(f(\ell_0)\), one for each marking.
+[[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Edge morphisms and the distinguished line]].
+
+Here is the extension argument over this mixed-characteristic surface.
+For a rational section of a proper abelian scheme over \(S\), resolve
+its indeterminacy by blowing up closed points of the regular surface.
+Stacks Lemma 54.4.3 has precisely these hypotheses and gives such a
+resolution over the base in mixed characteristic. Each last exceptional
+curve is a projective line over its centre's residue field. Its image in
+the abelian fibre is a point, since abelian varieties admit no
+nonconstant morphisms from projective lines over any field.
+The contraction property in Stacks Lemma 54.16.1 gives descent across
+this blowup. Iterate to descend the section to \(S\); it remains a
+section by separatedness. This argument uses properness for resolution
+and the abelian fibres to eliminate the exceptional ambiguity.
+The two translation values therefore have fixed reductions at the
+closed point on all traits through it.
+[[https://stacks.math.columbia.edu/tag/0C5H][Elimination of indeterminacy on regular surfaces]] ·
+[[https://stacks.math.columbia.edu/tag/0C5J][Universal property of contraction]] ·
+[[https://www.math.ias.edu/~bhatt/teaching/mat731f17/lectures.pdf#page=11][No rational curves on an abelian variety, Corollary 1.3.15]].
+
+* The same specialization on all traits of the chart
+
+Let a discrete valuation trait through the closed point have generic
+point in the smooth characteristic-zero locus. Extend its residue
+field and complete it as needed, and adjoin a square root of \(z-5\)
+if it was originally given before passing to \(S\). There is no bound
+on the valuation of \(\epsilon\). At a generic reduced pair \(p,q\)
+of distinct quartic points, use the binary basis adapted to the
+secant. Keep its two tangent endpoint coordinates fixed. In the four
+other coordinates put the two endpoint normal corrections at order
+\(\epsilon\) and the two remaining mixed corrections at order
+\(\epsilon^2\). The catalectic identity and the exact divisibility of
+the cubic deformation make all four equations divisible by
+\(\epsilon^2\) over \(S\) in this chart. Modulo the closed point the
+two pure equations are the two branch squares and the mixed pair
+solves for the remaining coefficients. The branch form reduces to
+\((3-2t_0)(p^{12}+1)\), with simple roots. Off the branch and secant
+exceptional loci the Jacobian is invertible; its factors include
+the branch square roots, the binary determinant and the catalectic
+scale, all units there. Hensel lifting gives actual secants with
+these reductions. The divided equations use only \(\epsilon^2\)
+and integral coefficients, so their residue equations are independent
+of the relative valuations of \(11\) and \(\epsilon\).
+[[file:../C1341/stage-b-eleven-comparison.org][Chordal junction unit checks]] ·
+[[file:../C1341/stage-b-content-seven.org][Divided secant equations and normalized ordinate]].
+
+On this dense chart the conic projections of the two endpoints give
+the two simple intersections. The normalized incidence ordinate
+reduces at the first endpoint to
+\(y_p[-4(t_0-3)/(9(1+p^2)^3)]\), and the analogous expression holds
+at the second endpoint. This coefficient is nonzero on the generic
+chart at eleven. The smooth hyperelliptic double cover \(C\), with twelve branch
+points, maps to the normalized genus-two incidence curve via
+\(U=\mathrm i(1-p^2)/(1+p^2)\) and this ordinate. The incidence curve
+has degree two over the \(U\)-line, while the composite from \(C\)
+has degree four, so the first map has degree two. The map
+\((U,R)\mapsto(U^2,R)\) to the root elliptic curve has degree two
+also. Thus the central root-star edge has degree four on \(C\).
+The five central edge maps define a homomorphism
+\(\Phi:J(C)\to E_{\rm root}^5\), and the based sum on the ordered
+square has image a fixed translate of \(\Phi(W_2(C))\).
+
+For this homomorphism the star Gram matrix \(2(I+J)\) follows from
+the edge degree four and the invariant dot product of the star
+directions. The same matrix on the generic Fano Albanese is the
+generic root normalization. For the central map the matrix identity
+can be taken over the characteristic-zero chordal fibre and extended
+over the arithmetic chordal divisor: the explicit smooth
+hyperelliptic and incidence curves extend there. The edge maps extend
+on the regular relative curve by the same point-blowup and contraction
+argument, now over the arithmetic chordal divisor. Thus the identity
+of induced homomorphisms persists by separatedness.
+Its determinant is \(192\), so the central root isogeny is separable
+at eleven. Its restriction to \(W_2\) has generic degree one. Indeed,
+if a nonzero geometric kernel translate met \(W_2\) in a dense
+surface it would preserve \(W_2\), hence preserve \(W_2+W_2=W_4\),
+a translate of the principal theta divisor. The latter has trivial
+translation stabilizer.
+
+For both the central \(W_2\) and the generic Fano surface the
+polarization class upstairs is the minimal surface class.
+Each two-coordinate degree of the pushforward is the corresponding
+minor of \(2(I+J)\), namely \(12\). Thus the degree against the
+square of the product polarization is \(2\cdot10\cdot12=240\)
+on both fibres. Over any trait as above the effective closure of
+the generic root image, with its mapping multiplicities, specializes
+to an effective surface cycle of the same degree. The Hensel lifts
+show that its support contains the fixed translated \(\Phi(W_2)\),
+already of full degree \(240\). Positivity excludes further surface
+components or multiplicity. This applies to both markings and
+gives two fixed special supports. The final degree-three transport
+is proper and finite, so their transported supports are again fixed.
+[[file:report--divisor-side-height-integrals.org][Generic star normalization and pair degrees]].
+
+* The local order at the anchor
+
+Take any horizontal addition-image prime through the generic point
+of the closed fivefold. A normalization of its local ring at that
+point supplies a trait with generic point in the smooth
+characteristic-zero divisor. Lift its generic point to the
+proper summand pair after a field extension, and after a further
+trait extension specialize both points in the proper good root
+fifth powers. Their specializations lie in the two fixed marked
+supports proved above. The closed point of the image therefore lies
+in one of the finitely many signed, permuted or inverted sums of
+two fixed surfaces, all of dimension at most four. Such a union
+cannot contain the generic point of the fivefold. This excludes
+every horizontal prime of the signed divisor there, including
+those whose traits have high contact with the geometric anchor.
+
+At that generic closed-fibre point the smooth model has a regular
+local ring with base parameters \(11,\epsilon\). The only possible
+divisor of \(F_A\) through the point is the arithmetic prime: the
+horizontal images have just been excluded and the geometric order
+along \(\epsilon=0\) is zero by normalization. The \(11\)-prime
+has ramification index one on this chart since adjoining the
+square root of \(z-5\) is étale at its generic point. Hence
+\(F_A=11^{a_{11}}\) times a local unit. Restrict this equality to
+the chordal divisor; its generic value \(F_A|_{\epsilon=0}=1\)
+has eleven-adic order zero, whereas the unit retains order zero
+at the generic closed-fibre point of that divisor. This gives
+\(a_{11}=0\).

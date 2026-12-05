@@ -238,5 +238,25 @@
     "cautions": "The existence of a parabolic lift does not identify a reconstructed form with an actual cycle or force the restriction of the ordinary closure on a proper boundary fibre to vanish.",
     "statement_sha256": "1999172cf8bdfb524063d8fa70da45c0ecda6adb9bf561e85d7a7baa0157f414",
     "terminal_sha256": null
+  },
+  "lem:diagonal-tate-profiles": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The two valuation profiles on the real Tate torus",
+    "hypotheses": "A common subdivision, equal weighted walls and poles, a regular arithmetic chart, and identity-vertex avoidance",
+    "conclusion": "The profiles differ by twice the vertical arithmetic order in marking units.",
+    "cautions": "The value of that order needs an arithmetic normalization of the same rational function.",
+    "statement_sha256": "e5fe931f18f0861ebcd03f30d9d818d663de1a2bc35f11caced345c463b78609",
+    "terminal_sha256": null
+  },
+  "lem:diagonal-identity-vertex": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The generic point of the identity torus for the two marked surface images",
+    "hypotheses": "Proper source surfaces, the listed strict étale node charts, and extension of the based addition maps over the smooth open",
+    "conclusion": "Every horizontal image avoids the generic identity-vertex point, also for a finite union.",
+    "cautions": "This bounds support. The vertical arithmetic order is a separate input.",
+    "statement_sha256": "09206712d9269c4469f5e566a51751aa108c73ff53db3eb4f3019a2a28d908ef",
+    "terminal_sha256": null
   }
 }

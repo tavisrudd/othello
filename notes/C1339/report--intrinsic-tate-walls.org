@@ -1,0 +1,179 @@
+#+title: Intrinsic Tate walls of the individual AA frame
+
+The signed tropical divisor of the intrinsic \(F_A\) agrees on the
+geometric and arithmetic traits at both Tate cusps, provided the
+marked maps extend on the common smooth open as in the source and
+identity-vertex arguments. The needed tropical contribution of
+poles is part of this signed divisor. The comparison places no
+condition on coordinate poles of an abscissa representative.
+Agreement of signed divisors does not assert agreement of the
+separate tropicalizations of the effective pole cycles.
+
+* Specialization as a divisor
+
+Write \(D_{AA}=T_{AA}+[-1]^*T_{AA}=\sum_\nu c_\nu(g_\nu)_*[Y_\nu]\)
+on the proper elliptic fifth power. Include the coefficients of
+the whole trace and the marking cover. The two-source products
+are smooth and proper on the common open \(s\ne0\), since their
+discriminants have no other divisors on the chart. The actual
+based maps on this open extend to the elliptic scheme by its
+mapping property over the regular one-dimensional open. The
+resulting maps \(g_\nu\) are proper.
+
+The geometric trait pulls back the original generic divisor
+identity by extension of fields. For the fixed arithmetic trait
+localize \(R[[s]][1/s]\) at the height-one prime of its
+characteristic-zero point, for example \((s^2+11)\) at \(z=-11\).
+This is a discrete valuation ring whose closed fibre is a smooth
+elliptic fifth power. The frame's zero fibre order at finite
+geometric \(z\) ensures it restricts there as a nonzero rational
+function. Its restricted Cartier divisor has precisely the
+cycle obtained by intersecting \(\operatorname{div}(F_A)\) with
+the fibre. The Cartier projection formula computes the
+specialization of each proper pushforward as the pushforward
+of the source fibre. The equality is at the cycle level in
+this proper intersection situation. For a component mapping
+generically finitely onto a horizontal divisor, the generic
+point of a fibre divisor counts all orders and residue degrees
+of the source branches. If a source component has smaller
+image dimension, proper pushforward in divisor dimension
+discards it. The source fibre is smooth of the expected
+dimension, so there is no excess source term. Components whose
+images coincide on the target fibre contribute with the sum of
+their signed coefficients. This step does not follow from
+equality in the Chow group of the target, where the principal
+divisor class is already zero.
+[[https://doi.org/10.1007/978-1-4612-1700-8][Fulton, Intersection Theory, §§2.3–2.4, Theorem 6.2(a) and §20.3]]
+
+The possible vertical divisor above \((11)\) has coefficient
+\(a_{11}\). Its generic fibre over either characteristic-zero
+valued field is empty, so it supplies no tropical wall. The
+factor \(11^{a_{11}}\) measures a constant profile difference
+at the identity vertex. The base divisor \((s)\) likewise only
+enters the constant via its order there. For the identity-vertex
+argument it is necessary that the remaining divisor have no
+support through the generic vertex, including any vertical
+divisor along an additional height-one prime of the chart.
+At the finite characteristic-zero points the latter are excluded
+by the frame's normalization on the geometric base. The
+source-supported terms are excluded at the vertex by the
+logarithmic identity-avoidance lemma. This uses the normalized
+function and the marked comparison, not just a choice of
+equation on affine space.
+[[file:../../papers/sym5-fano-heights/sections/chordal-eleven-order.tex][Arithmetic vertical order]] ·
+[[file:../../papers/sym5-fano-heights/sections/diagonal-frame-proof.tex][Identity-vertex avoidance and normalization]]
+
+* Weighted comparison
+
+At zero use \(s^2=z\) and the six-node first marking. At infinity
+use \(s^2=1/z\) and the ten-node first marking. The target period
+lengths are six and two in marking units. The doubled node charts
+\(uv=s,\ hk=s\) are attached to pairs of persistent nodes with
+unit Hessians and smoothing coefficients. After strict étale
+splitting, the geometric secants are indexed by their two node
+sections. The completed chart at each geometric secant is a
+single relative two-node tube. This identifies the strata on the
+geometric and arithmetic traits with their multiplicities. It
+also explains why raw counts over an unsplit residue field should
+be replaced by geometric counts, or by counts weighted by the
+residue degrees.
+[[file:../../papers/sym5-fano-heights/verification/frames/eleven-transport.org][Arithmetic node charts]] ·
+[[file:stage4-weights/fano-squares.md][Fixed-radius degree calculation]]
+
+The base carries its logarithmic structure only along \(s=0\).
+The source product is log smooth and the nodal target is a log
+curve. Apply the logarithmic Néron mapping property to the actual
+marked sum maps. Their coordinate characteristic sections modulo
+the period determine the affine maps on the source boxes.
+Evaluating the sections on the two traits gives the same map,
+including offsets, since \(v_s(s)=1\) and a unit on the common
+strict étale chart has valuation zero in both. Leading residual
+units need not agree and can change translations in the residual
+torus. They leave the index of a full-rank monomial map unchanged.
+The log map alone does not compute the degree or prove that a
+list of source strata is exhaustive.
+[[https://arxiv.org/pdf/2007.10792][Holmes–Molcho–Orecchia–Poiret, Theorem 6.11]]
+
+A product chart with \(k\) nodal factors maps tropically through
+its \(k\) annular coordinates. Properness lets every analytic
+source point specialize into the listed strata. A chart with
+any smooth factor in place of one of the four annular factors,
+or a rank-deficient four-box, thus supplies no top-dimensional
+part of a tropical divisor. In particular smooth strata cannot
+give an extra wall through varying their residual coordinates.
+A rank-four box is a product of two tubes at closed secant
+strata. At a rational interior radius its initial degeneration
+is a four-torus. Its full-rank initial map, up to residual
+translation, is monomial. The degree to its tangent torus is
+the index \([N_\sigma:B\mathbf Z^4]\) of the image of its integral
+slope matrix in the saturated tangent lattice. This is the
+scheme degree in either characteristic. A degree divisible
+by eleven is counted in full. One way to check that higher-order
+terms do not change the degree is to use the Laurent coset
+basis for the monomial map. Replacing its coordinates by the
+actual functions changes that basis map by an operator of norm
+less than one on the fixed-radius affinoids.
+[[https://arxiv.org/pdf/1404.7044][Gubler–Rabinoff–Werner, Theorem 8.4 and equation (8.4.3)]]
+
+The output here is the tropicalization of the proper pushforward
+cycle. It counts the above degrees with the signed trace weights,
+including when several boxes wrap or cover the same target cell.
+A tropicalization of the reduced image alone would instead
+require dividing by the generic degree. Inversion and the
+coordinate signs act on the same affine maps on both traits.
+Refine both subdivisions by the finitely many image walls and
+sum before comparing. This checks the weighted cycle on all
+top-dimensional cells. The lower-dimensional images mark faces
+but supply no independent codimension-one cycle. There is no
+extra horizontal image if the pushforward divisor identity
+specializes as above. The source list and coefficient convention
+must be for the actual first marking at each cusp.
+
+* Principal slope and the additive constant
+
+Locally lift an injective real-domain chart of the Tate quotient
+to a polyannulus. There the valuation of a meromorphic function
+at the section of Gauss points is the difference of the Laurent
+valuation minima for a local analytic numerator and denominator.
+At a generic facet where one of these minima changes, the
+initial hypersurface has total multiplicity equal to the
+exponent width in the primitive transverse direction. The wall
+weight for the quotient is the signed difference. This gives
+the moment-chart form of the principal-divisor slope formula,
+or follows directly from local non-archimedean Poincaré–Lelong.
+Period lifts translate both the local function and divisor
+presentations, so the equality is on the real period torus.
+The semistable-pair formulation has hypotheses on the
+horizontal divisor in the chosen pair. The polyannular
+calculation avoids assuming a global strictly semistable pair
+adapted to every algebraic component.
+[[https://arxiv.org/pdf/1406.7637][Gubler–Künnemann, Theorem 7.2]] ·
+[[https://arxiv.org/pdf/2112.10018][Mihatsch, Corollary 5.6]] ·
+[[https://arxiv.org/pdf/1404.7044][Gubler–Rabinoff–Werner, Theorems 6.9 and 6.12 for semistable pairs]]
+
+Equality of signed weights means equality of every affine slope
+jump. On the universal cover of the flat real torus the
+difference of the two profiles is affine, and periodicity
+forces the linear part to vanish. This uses the flat torus:
+harmonicity does not imply constancy on every
+higher-dimensional skeleton. At the generic identity vertex
+the unit times \(11^{a_{11}}s^b\) has marking valuations \(b\)
+and \(2a_{11}+b\), respectively. Thus the difference is
+\(2a_{11}\). Given the established identity avoidance and
+\(a_{11}=0\), the two normalized means agree without a
+separate pole-wall hypothesis. This establishes the transfer
+of the means. Evaluation of the geometric means and the
+other G3 arithmetic specializations still use their own
+arguments.
+
+Equality of the signed tropical divisor does not identify the
+positive and negative contributions individually. In a unit
+polyannulus, \((X-a)/(X-b)\) with distinct residue units has
+one zero and one pole at the same tropical location, while its
+signed tropical divisor there is zero, as for the constant
+function. On the proper product, the analogous comparison
+can be made with two distinct degree-two divisors of unit
+points of one Tate factor with the same group sum. To claim
+equality of the separate effective pole cycles between traits
+would require control of coincidence and cancellation before
+tropicalization. The profile needs only the signed statement.

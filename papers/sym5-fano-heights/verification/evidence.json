@@ -103,5 +103,13 @@
       "nix develop path:./verification/arithmetic -c bash verification/arithmetic/replay.sh"
     ],
     "replay_scope": "Matrix minors, invariant orders and finite local computations are replayed. The absolute dyadic exponential volume remains undetermined."
+  },
+  "six-node-jacobian": {
+    "role": "Exact exhaustion of the geometric singular locus of the six-node cubic in characteristic eleven.",
+    "checksum_manifest": "verification/geometry/eleven_singular.sha256",
+    "commands": [
+      "(cd verification/geometry && sha256sum -c eleven_singular.sha256 && python3 check_eleven_singular.py)"
+    ],
+    "replay_scope": "Rebuilds the degree-six Jacobian matrix, checks a 204-square minor and tests six points. Separation by degree-six forms gives exhaustion over the algebraic closure. The determinant and optional Ergodis rank checks share the definition of the cubic."
   }
 }

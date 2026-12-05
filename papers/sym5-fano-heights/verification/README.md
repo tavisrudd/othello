@@ -21,6 +21,8 @@ The fast command uses stored complex Green balls and rechecks their downstream a
 
 The [analytic enclosure](analytic/README.md) computes the derivative and primitive period independently of the regulator. The [arithmetic supplement](arithmetic/README.md) gives the small-prime saturation and local factors. For the heights of the named cycles, the following bound uses the marked branch derivatives proved in the paper and assumes the two arithmetic frame comparisons in addition to the certified interval division. It gives $`|\kappa/(Rq_0)-1|<5.08\times10^{-45}`$. Rationality and equality of the quotient with the proposed center remain open.
 
+The [characteristic-eleven singular-locus certificate](geometry/eleven_singular.md) verifies a minor of a degree-six Jacobian matrix. Together with interpolation at seven points this proves that the six displayed geometric nodes exhaust the singular locus. The optional native rank calculation uses the same matrix builder.
+
 ## Native geometric replays
 
 The native drivers use the public Ergodis source snapshot `144e0ea541ff0f092865586a0f91de892c11a929`. The source is not included here. With network access for Git, Nix inputs and uncached Cargo crates, choose a directory outside this paper and run:
