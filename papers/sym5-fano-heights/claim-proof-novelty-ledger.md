@@ -1,6 +1,6 @@
 # Claim, proof and attribution ledger
 
-The literature audit owns the comparison with prior work. The scope here is the specified pencil, cycles, projector, models and scalar conventions. No priority or absence-of-prior-work claim is made. Formal coverage is absent throughout.
+The literature audit owns the comparison with prior work. The scope here is the specified pencil, cycles, projector, models and scalar conventions. The only priority claims are rows N1–N3 below; every other surface quotes them. Formal coverage is absent throughout.
 
 | Statement | Proof or imported result | Computational boundary and attribution |
 |---|---|---|
@@ -14,3 +14,15 @@ The literature audit owns the comparison with prior work. The scope here is the 
 | `prop:green-heights` | Green transport on the parameter line and the finite height matrix. The geometric supplement supplies the filtered lift, exceptional-line comparison and diagonal frame calculations. | The interval replay uses these mathematical inputs and yields enclosures for the three entries and the absolute determinant. The analytic bundle separately compares the two intervals. |
 | `eq:candidate` and bounded recognition | Local factors and dual lattice comparisons in the arithmetic section; enumeration by reduced fractions and odd mantissas. | The interval meets one prescribed band at height 1000. The certified relative-discrepancy bound leaves the exact value open. |
 | `prob:archimedean` and integration pilots | Certified regulator comparison and bounded recognition; historical surface-integration and elliptic Jensen controls | Rationality and exact equality remain open. Pilot errors depend on the stated sampling assumptions. |
+
+## Priority rows
+
+Source: the 4 December 2026 precedent audit (task C1343, `notes/C1343/report.org`), which located no predecessor for any of the three claims. MathSciNet was not covered; one source was read at full text and ten in part. Approved for the manuscript by the author on 4 December 2026.
+
+| Row | Claim (quote verbatim) | Boundary |
+|---|---|---|
+| N1 | To our knowledge, this is the first numerical verification of the Beilinson–Bloch leading-term prediction in which the height pairing is evaluated on explicitly constructed homologically trivial cycles of codimension greater than one, for a motive that does not reduce to the Birch and Swinnerton-Dyer conjecture for an abelian variety. | Rank-one height formulas for Heegner and Gross–Kudla–Schoen cycles are theorems (Zhang; Yuan–Zhang–Zhang), not numerical checks of this kind. Golyshev (2023) compared central derivatives of rank-one Calabi–Yau motives numerically with archimedean extension heights, without exhibiting the cycles. |
+| N2 | To our knowledge, no earlier numerical comparison of a central second derivative with a 2×2 Beilinson–Bloch height determinant of algebraic cycles has been published. | Buhler, Schoen and Top (1997) gave rank-two lower bounds for symmetric-cube cycle groups without heights. A'Campo, Bekki and Horawa (2026) verified a rank-two case of Beilinson's conjecture numerically to 100 digits, with higher Chow classes on C² for genus-two curves, against L″ at the non-central point s = 1. Golyshev and Kerr (2024) computed 2×2 Beilinson regulator determinants of higher Chow cycles at non-central points. The present case is central, with a height pairing on homologically trivial cycles. |
+| N3 | To our knowledge, this is the first leading-term comparison involving a computed cycle height for an odd symmetric power of h¹ of an elliptic curve of degree at least three. | Buhler–Schoen–Top compared cycle ranks with orders of vanishing for Sym³; Martin–Watkins computed L-values alone. |
+
+Avoid: unqualified "first verification of Beilinson–Bloch"; "first height–L-derivative relation in higher codimension" (false, Zhang 1997); "first numerical Beilinson–Bloch check beyond elliptic curves"; any "rank two" claim without both *central* and *Beilinson–Bloch height pairing*; any suggestion that the precision is exceptional.
