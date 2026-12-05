@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1351
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-04: targets using the Paper B / heights machinery; BST cycles have no heights (C1343 audit)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :ID: org:01a244cc-30bf-77e2-87fe-99ef0327e4a1
 :ADDED: [2026-12-04 Fri 23:02]
+:END:
+:LOGBOOK:
+- Card state TODO → DONE [2026-12-04 Fri 23:14]
+  Note: Staged go: cheapest Sym^3 case t=5/2 (E conductor 39, Sym^3 conductor 59,319); archimedean source term is the gate; report notes/C1351/report.org.
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
 #+title: C1351 — Scope: Buhler-Schoen-Top Sym^3 rank-two cases as a second, cheaper leading-term comparison with our height machinery
 #+date: 2026-12-04
@@ -49,4 +55,8 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
 
 ** Result 2026-12-04 (supervisor)
+:PROPERTIES:
+:ID: org:01a244d7-12e0-71ac-991c-b4d2e9392f5f
+:ADDED: [2026-12-04 Fri 23:14]
+:END:
 Scoping done by a supervisor-dispatched agent: [[file:report.org][report.org]], PARI scripts and outputs in pari/ (replayed by the supervisor; PARI used because Ergodis has no elliptic-curve or L-function code). Verdict: staged go. Cheapest case t = 5/2 (a = 10/3), E = [1,1,0,1,0] of conductor 39, Sym^3 conductor 59,319, sign +1, 50-digit L''(2) about 30k terms. Only six of Buhler-Schoen-Top's eleven cases have empirical order two. Finite heights transfer (Gu; Tate skeletons at 3 and 13); the archimedean source term is new work and is the gate. No Selmer-side result exists for these cases. Incidental: BST Table 9.3 marks the reduction at 7 for t = 6 as nonsplit, PARI says split (likely typo); for discovery-track triage.

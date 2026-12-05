@@ -25,6 +25,7 @@
 - [2026-12-04 Fri 20:00] [[file:../C1341/index.org][C1341]] — Archimedean heights of A,B at 176c2 computed (Stage B 3a2399000), cold-reviewed (Stage C d684f328b) and three focused fresh referee reads accept the geometric identifications (Stage D 5df309738). With certified kappa (C1345): |kappa/(R q0)-1| < 5.08e-45 (3.21e-49 using L(3)=0), q0 = 1/(2^13 11^3). Rationality open. Conditional draft released to local mirrors.
 - [2026-12-04 Fri 20:28] [[file:../C1342/index.org][C1342]] — Proved lower bounds v2(I)>=2, v3(I)>=2, v5(I)>=1, so 180 | I, independent of q0 and of the leading-term conjecture (1c668532c, d02538589, 03c42ced8, 80a3483f1). Fresh gpt-6-astra referee: accept after minor revision; fixes committed. Mod-p graph test structurally blind at 2,3,5. Exact valuations and Sha open. Supervisor replay passed.
 - [2026-12-04 Fri 20:47] [[file:../C1346/index.org][C1346]] — Partial, accepted (0f0bc9382 and earlier): c_11 = 1620/1331 explains 11^3 in q0; 7-part a unit; global torsion 2,2; c_infty = 1; j_2 <= 1, local dual index 2. Formula holds iff q I^2 = (810/1331) 2^{k_2} J s. k_2 (absolute dyadic volume) open -> C1348. Two cold reads accept; supervisor replay passed.
+- [2026-12-04 Fri 23:14] [[file:../C1351/index.org][C1351]] — Staged go: cheapest Sym^3 case t=5/2 (E conductor 39, Sym^3 conductor 59,319); archimedean source term is the gate; report notes/C1351/report.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
