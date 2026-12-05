@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1353
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis/Fable review 2026-12-05 of the heights abstract: the 5 in q0's criterion is unaccounted unless J or Sha supplies an odd 5-adic valuation; C1346 eq. (2)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+:ID: org:01a2450a-7127-76ce-b7ab-d546012f25dd
+:ADDED: [2026-12-05 Sat 00:10]
+:END:
+#+title: C1353 — Compute j_5, the primal-to-dual global index at 5 for Sym^5 176c2, and test the prediction j_5 = 1 implied by q0 (given 0 <= j_5 <= 2 and square-order Sha at 5)
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2450a-7127-76ce-b7ab-d5451b9c38c9
+:ADDED: [2026-12-05 Sat 00:10]
+:END:
+
+Compute j_5, the primal-to-dual global index at 5 for Sym^5 176c2, and test the prediction j_5 = 1 implied by q0 (given 0 <= j_5 <= 2 and square-order Sha at 5)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2450a-7127-76ce-b7ab-d5448af6953f
+:ADDED: [2026-12-05 Sat 00:10]
+:END:
+
+Allowed paths: notes/C1353/ only. Read-only: notes/C1346/ (report.org eq. (1)-(2), dual lattice at 5), notes/C1342/, Paper B, papers/sym5-fano-heights/.
+Background: with I = 180N, the recognized centre q0 requires N^2/s = 2^{10+k_2+j_2} 5^{j_5-1} (C1346 eq. (2)), so 2v_5(N) - v_5(s) = j_5 - 1 with 0 <= j_5 <= 2. If the 5-part of Sha has square order, j_5 = 1 is forced: an independent prediction, like the 7-adic unit.
+Gate: (a) decide whether Flach's alternating pairing gives square order of the 5-primary Sha in these local conditions (the heights note currently has parity only away from 2 and 5); (b) compute j_5 directly from the primal and dual integral finite lattices at 5 (C1346's dual lift and the 4400s2 Selmer line are the starting point). Report j_5 and whether it matches the prediction; a mismatch is a question at once. Budget about two hours; Ergodis first; report heavy as usual.
+
+* TODO Compute j_5, the primal-to-dual global index at 5 for Sym^5 176c2, and test the prediction j_5 = 1 implied by q0 (given 0 <= j_5 <= 2 and square-order Sha at 5)
+:PROPERTIES:
+:ID: org:01a2450a-7127-76ce-b7ab-d54309facf62
+:ADDED: [2026-12-05 Sat 00:10]
+:END:
+
+Outcome: j_5 with proof, the parity status of Sha at 5, and the verdict on the prediction.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
