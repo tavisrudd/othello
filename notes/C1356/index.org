@@ -1,0 +1,62 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1356
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Fable review 2026-12-05: specialization to every fibre opens a family theorem; Tavis go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a2483a-3304-77de-b011-7cc4cd23e600
+:ADDED: [2026-12-05 Sat 15:01]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 15:01]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1356 — Family theorem: Selmer rank >= 2 for Sym^5 at infinitely many (or a positive proportion of) fibres E_u of the Fano family; Stage 1 feasibility memo
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2483a-3304-77de-b011-7cc34acb33a7
+:ADDED: [2026-12-05 Sat 15:01]
+:END:
+
+The two Fano cycles specialize to every fibre E_u of the reciprocal Fano
+family over X_0(3) (heights note, sections/other-fibres.tex). Independence
+mod 7 is proved at u = 3/2 and u = 78/25 by the fixed-line Frobenius-graph
+method (Paper B section 3). Fable (2026-12-05): a statement "rank >= 2 for
+infinitely many fibres / a positive proportion" would turn two examples
+into a theorem about a family.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2483a-3304-77de-b011-7cc2c01ea5f7
+:ADDED: [2026-12-05 Sat 15:01]
+:END:
+
+Allowed paths: notes/C1356/ only; papers are read-only.
+Stage 1 only (about two hours): a feasibility memo. Candidate routes:
+(a) a Hilbert-irreducibility / Chebotarev argument that the 2x2 Frobenius
+graph determinant is nonzero mod 7 for u outside a thin set; (b) a
+uniform choice of auxiliary primes by congruence classes of u (as the
+u = 78/25 reduction to the u = 7 fibre suggests); (c) a density count by
+exact search over small-height u, Ergodis first. Decide which route can
+give infinitely many fibres with proof, the obstacles (independence of the
+Abel-Jacobi classes vs nonvanishing of the graph determinant, bad fibres,
+CM fibres), and a go/no-go for Stage 2. Same computation, sub-agent,
+heavy and budget rules.
+
+* TODO Family theorem: Selmer rank >= 2 for Sym^5 at infinitely many (or a positive proportion of) fibres E_u of the Fano family; Stage 1 feasibility memo
+:PROPERTIES:
+:ID: org:01a2483a-3304-77de-b011-7cc1f5456407
+:ADDED: [2026-12-05 Sat 15:01]
+:END:
+
+Outcome: the Stage 1 memo with a recommended route and go/no-go.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
