@@ -136,7 +136,7 @@
     "hypotheses": "The diagonal entries and determinant assume support on the full dyadic disk and the fine ternary chart, including its ordinary endpoints (G3(b),(c)).",
     "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
-    "statement_sha256": "da4bc5c59755b2f998bbd112d4b1672fc129b4f5c047888a32443c61c494627a",
+    "statement_sha256": "f4654bcaa33c72ec0641c6cf8faa8e850c7a12adafe1b60121d84f5ee91f2297",
     "terminal_sha256": null
   },
   "prop:certified-kappa": {
@@ -146,7 +146,7 @@
     "hypotheses": "Euler factors, functional equation and primitive period for kappa alone. G3 enters only in the conditional comparison with the heights.",
     "conclusion": "Two certified relative radii and two absolute relative-discrepancy bounds",
     "cautions": "The sharper calculation also uses exact central vanishing. Both discrepancy intervals contain zero.",
-    "statement_sha256": "661c82ba50e3554f9f01576969c87fa11e07c8c96a528d62226adb62ffe5fb61",
+    "statement_sha256": "ae466a17397bd8b79e029bd90d07f499e2ab4c3c98d2de85b31af60757998456",
     "terminal_sha256": null
   },
   "prop:fano-saturation": {

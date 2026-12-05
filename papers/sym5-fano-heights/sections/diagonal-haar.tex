@@ -58,6 +58,29 @@ Divide by \(|\log|t||\), first pass to the limit superior for fixed
 \(k\), and then let \(k\to\infty\).
 \end{proof}
 
+The comparison uses the curvature and real affine periods from
+Proposition~\ref{prop:mixed-primitive-potential} and
+Lemma~\ref{lem:mixed-chen-periods}, with both sources equal to \(A\).
+The boundary data below are in the indicated local coordinate \(t\)
+on the \(u\)-line or its good cover. Here \(e\) is the order of a
+local \(z\)-line parameter in \(t\); \(b_\infty\) is the common
+frame order at the two poles before the absolute comparison.
+The last column is the coefficient of \(\log|t|\) in the continued
+height, computed in the proof.
+\[
+\begin{array}{l|c|c|c|r}
+ z &t&e&v_t(F_A)&\text{height coefficient}\\\hline
+ 5&s=1/u&2&0&0\\
+ -27&r^6=\pm u-\sqrt{27}&6&0&0\\
+ 0&t=z&1&0&0\\
+ \infty&t=1/z&1&b_\infty&82080
+\end{array}
+\]
+The good orders use Proposition~\ref{prop:diagonal-anchor-orders}.
+At the Tate cusps Proposition~\ref{prop:diagonal-box-wraps} proves
+constancy on the skeleton, and Lemma~\ref{lem:diagonal-haar-slope}
+converts the order to a complex mean slope.
+
 \begin{proposition}[Absolute Haar normalization of the first diagonal]
 \label{prop:diagonal-haar}
 \coverage{absent}\uses{lem:diagonal-haar-slope,prop:diagonal-anchor-orders,prop:diagonal-box-wraps,lem:mixed-chen-periods,prop:mixed-primitive-potential,prop:marked-source-specialization}\evidence{diagonal-haar,green}
@@ -175,8 +198,10 @@ constant restrictions at the two good ends give \(0\) and
 \(-\log|F_A(-27)|/(2N)\). At the Tate points the profiles are constant
 by Proposition~\ref{prop:diagonal-box-wraps}. Lemma~\ref{lem:diagonal-haar-slope}
 therefore gives logarithmic growth for \(H_A\), with coefficient zero
-above \(z=0\) by the frame normalization. The coefficients above
-\(z=\infty\) agree because the frame descends to the \(z\)-line.
+above \(z=0\) by the frame normalization. Above \(z=\infty\) the coefficient of \(H_A\) is
+\(-b_\infty/(2N)\) at both points since \(F_A\) descends in \(z\).
+For \(P_A\), boundedness of the raw potential and the simple zero
+of \(u^2-5\) give \(+82080\) at each point separately.
 The single-valued harmonic difference \(H_A-P_A\) now has at most
 logarithmic growth at all punctures. A harmonic function of this
 growth on a punctured disc is a constant multiple of \(\log|t|\)

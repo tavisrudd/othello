@@ -159,7 +159,8 @@ leading order at type II, then \(6k=-2m\), and the normalization at
 For each signed summand the incidence graph uses eight equations of
 degree at most four, one degree-two marking equation and five graph
 equations of degree at most \(2^{21}\). All fourteen have binary
-logarithmic coefficient one-norm at most \(2^{20}\). These bounds follow
+logarithmic coefficient one-norm at most \(2^{20}\). The degree product is bounded by
+\(4^8\cdot2\cdot(2^{21})^5=2^{122}\). The coefficient estimates follow
 by propagating numerator and denominator degrees and coefficient norms
 through the based incidence and isogeny formulas. On the open chart
 the graph has codimension fourteen, so a proper-intersection chain
@@ -188,8 +189,12 @@ with certified error less than \(1/2\). The vector
 and its last coordinate is bounded by
 \(3B_0/2+7680\cdot10^{174-124}\). The separation certificate takes this box, the three rounded logarithms,
 an integer unimodular basis change, and a rational right inverse as inputs.
-It checks the basis change and inverse exactly and bounds every lattice
-coordinate of a vector in the box strictly between \(-1/2\) and \(1/2\).
+For the \(3\)-by-\(4\) reduced basis matrix \(A\) the right inverse
+is \(D=A^{\mathsf T}(AA^{\mathsf T})^{-1}\). With the four box
+coordinate bounds \(w_j\) (rounding the last up), the certificate
+in \path{verification/green/certificates/separation.txt} gives
+\(\sum_j w_j|D_{ji}|<1/100\) for each of the three columns, by
+cross-multiplication of its printed fractions.
 Since those coordinates are integers, the output excludes every nonzero
 vector in the box and gives \(e=0\). The geometric support and frame
 comparisons supply the inputs to this finite exclusion.
@@ -301,7 +306,7 @@ valuation to the base valuation on either trait.
 
 \begin{lemma}[Identity-vertex avoidance from the node charts]
 \label{lem:diagonal-identity-vertex}
-\coverage{absent}
+\coverage{absent}\imports{HolmesMolchoOrecchiaPoiret,MolchoWise}
 Let \(S=\operatorname{Spec}R[[s]]\), where \(R/\mathbf Z_{11}\) is
 finite unramified, with log structure from \(s=0\). Let \(Y_1,Y_2\)
 be proper relative surfaces whose closed fibres admit finitely many
@@ -323,19 +328,31 @@ is \(\mathbf N^2\), with the base generator sent to \((1,1)\);
 the smooth variables have trivial log structure. The fibre product
 of two such charts is again log smooth, with relative dimension four.
 The base is log regular because its characteristic ideal is \((s)\)
-and \(R[[s]]/(s)\) is regular. The logarithmic N\'{e}ron mapping
-property extends each of the five coordinate maps uniquely to the
-logarithmic Picard group. The exact tropicalization sequence identifies
-the kernel with the ordinary degree-zero Picard group, which for the
+and the divisor it defines is regular of codimension one. Write \(X/S\)
+for the proper vertical logarithmic elliptic curve and \(U=S[s^{-1}]\)
+for the dense trivial-log open. For a log smooth test scheme \(Y/S\),
+restriction identifies sections of the sheafified
+\(\operatorname{LogPic}^0_{X/S}\) on \(Y\) with sections of
+\(\operatorname{Pic}^0_{X_U/U}\) on \(Y_U\)
+\cite[Theorem~6.11]{HolmesMolchoOrecchiaPoiret}. Apply this to the
+product of the two source charts, using the origin to identify
+\(E_U\) with its Jacobian. The exact tropicalization sequence
+\cite[Theorem~4.14.6]{MolchoWise} identifies its kernel with the
+ordinary multidegree-zero Picard group, which for the
 split irreducible nodal curve is its smooth locus. In particular a
 trait mapping to that locus has zero tropical coordinate modulo the
 period \(ns\).
 
 On one source chart, let \(Q\) be its fine saturated characteristic
 monoid. Choose lifts \(\alpha_j\in Q^{\rm gp}\) of the five tropical
-coordinates. Bounded monodromy bounds the integers \(k_j\) in the
-conditions that \(\alpha_j-k_jns\) become units on a trait with
-positive order of \(s\). For each of the finitely many tuples \(k\),
+coordinates. The target graph has one loop of length \(ns\) in
+additive characteristic notation. Bounded monodromy on this loop
+means \(l_jns\le\alpha_j\le h_jns\) in the monoid order for
+some integers \(l_j,h_j\) on the chart
+\cite[Definition~2.1.3.1 and \S3]{MolchoWise}. A trait with
+\(v(s)>0\) taking the \(j\)-th coordinate to the identity component
+therefore satisfies \(v(\alpha_j)=k_jnv(s)\) with
+\(l_j\le k_j\le h_j\). For each of the finitely many tuples \(k\),
 adjoin both signs of these five elements to \(Q\), then saturate in
 \(Q^{\rm gp}\). The resulting monoid \(Q_k\) has the same group rank
 as \(Q\). Its monoid algebra over the residue field is a domain; if

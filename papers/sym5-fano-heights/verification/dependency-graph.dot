@@ -13,6 +13,8 @@ digraph dependencies {
   "lem:diagonal-haar-slope" -> "lem:mixed-frame-means" [label="uses"];
   "lem:diagonal-haar-slope" -> "SilvermanAdvanced" [label="imports"];
   "lem:diagonal-identity-vertex";
+  "lem:diagonal-identity-vertex" -> "HolmesMolchoOrecchiaPoiret" [label="imports"];
+  "lem:diagonal-identity-vertex" -> "MolchoWise" [label="imports"];
   "lem:diagonal-product-support";
   "lem:diagonal-tate-profiles";
   "lem:diagonal-trait-support";
