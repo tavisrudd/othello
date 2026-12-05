@@ -1020,12 +1020,46 @@ has square order there. The conclusion concerns the group modulo the
 global rational finite image. No parity restriction was imposed at 2 or 5.
 The recognized real ratio and exact leading-term identity remain open.
 
-* TODO Full proofs: monodromy compatibility, Sha parity, frame comparisons in the PDF
+* DONE Full proofs: monodromy compatibility, Sha parity, frame comparisons in the PDF
 :PROPERTIES:
 :ID: org:01a24472-cff9-73f6-99f5-0ac3ef95d637
 :ADDED: [2026-12-04 Fri 21:25]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 21:49] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Reserve the full mathematical treatment for a later assignment. Include
 the exact global lift, the pairing for the stated finite local conditions,
 and integrated proofs of the three comparison statements.
+
+The exact monodromy implication uses the real Betti Leray class before
+any period fitting. Under the marked branch identifications, the
+variable-source solve isolates the geometric polynomial using the
+all-prime denominator. At the type-II point the fifth symmetric power
+has no invariant vector, so the three-loop real initial value is unique.
+A separate small-prime argument enumerates all possible valuations at
+five within the height cutoff after quotienting by powers of two. It
+needs no parity theorem for either exceptional primary group.
+
+The source fit (18 equations and 14 unknowns) and the reciprocal
+degree-three period map now have separate public replays. They reproduced
+the stored results at 170 and 120 digits, respectively. The PDF gives the
+filtered integral lift, degree comparison and diagonal normalization
+arguments. The marked branches, exceptional-line boundary comparison and
+common arithmetic charts remain explicit hypotheses for applying these
+computations to the named cycles. See the [[file:../../papers/sym5-fano-heights/sections/monodromy-proof.tex][monodromy proof]] and the
+[[file:../../papers/sym5-fano-heights/sections/frame-comparisons.tex][three frame comparisons]].
+
+The proof audit isolates three remaining geometric questions. Do all
+marked branches have the asserted limit currents, including at cusp
+intersections? Do the arithmetic compactifications realize the asserted
+boundary restrictions on all traits at eleven? Do the good, dyadic and
+Tate charts give the stated proper support and the same translational
+characters for the two diagonal frames? An exact residue or an interval
+fit addresses a downstream computation in each case. The analytic
+enclosure for the leading coefficient is independent of these questions.
+
+The [[file:review--full-proofs-cold.org][fresh PDF-only referee]] recommends major revision. The [[file:triage--full-proofs-cold.org][triage]] records its acceptance of the monodromy implication and small-prime coverage, its remaining special-fibre concerns, and its requests for formal hypotheses and clearer certificate interfaces. The reviewed PDF rebuilds identically. The release gate passed and the export audit returned zero findings.

@@ -1,0 +1,159 @@
+#+TITLE: Referee report: Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
+#+SUBTITLE: Independent review of the December 2026 manuscript
+
+* Scope and recommendation
+
+I recommend major revision before acceptance. The manuscript contains substantial and potentially significant mathematics, and the conditional numerical comparison is striking. I did not find a demonstrated contradiction in the principal numerical constants or a counterexample to the main statements. My recommendation concerns the verification burden, the precise formulation of the geometric assumptions, and the distinction between a conditional numerical experiment and verification of an arithmetic leading-term formula. It is not a recommendation to reject the work on the basis of an identified false theorem.
+
+This report concerns exactly the 51-page PDF entitled /Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve/, with SHA-256:
+
+ffef079cdd7bf10a7dac5c068802c26577220a9756f84674b588c473dbecc0c9
+
+I read the manuscript from the outset. I used only this PDF as mathematical input. I did not consult its supplement, its references, source files, previous reviews, or other manuscripts. I performed several small independent calculations from formulas printed in the PDF. Accordingly, statements below that an argument is coherent do not constitute verification of a cited theorem in its original source or independent replay of the large certified computations. This distinction matters particularly for Theorem 1.1 and Propositions 3.1, 5.1, and 6.1.
+
+* Contribution, significance, and scope
+
+The paper studies two explicitly specified projected Fano-surface cycles on the fifth power of the elliptic curve 176c2. Its principal unconditional claim, relative to its cited geometric inputs and computer-assisted calculations, is the finite height matrix in Theorem 1.1. In its explicitly normalized rational-function frames, the dyadic contributions vanish, and the only nonzero finite contribution is (496/45) log 11 in the second diagonal entry.
+
+The second principal contribution is a method for transporting the archimedean height through normal functions on a parameter curve. The calculation combines a filtered cycle-class construction, a bounded rational source polynomial, monodromy constraints, regularized Green transport, and arithmetic comparisons of frames. Under G1–G3, it gives a positive height determinant near 128422088.586074980635 and a comparison with an independently computed analytic coefficient at roughly 45 decimal places in relative error. The stronger analytic interval additionally uses central vanishing.
+
+The arithmetic sections provide a separate saturation result, local factors, a conditional determinant-line formula, and a finite recognition procedure. Particularly useful distinctions are maintained between a real approximation, rationality of the ratio, an exact proposed rational value, and the arithmetic conditions needed for the leading-term identity. The dyadic volume and global arithmetic data remain undetermined.
+
+If established with accessible computational evidence, the finite calculation and transport method would be of considerable interest. The manuscript also offers an exact construction of source-Jacobian sections and a possible independent diagonal-height route. That route is not yet a numerical verification: its elliptic corrections and comparison with the fitted complex sections remain open. The paper says this, and this limitation should remain prominent.
+
+The claims of priority cannot be independently assessed in a PDF-only review. More importantly, the language of a first numerical “verification” on page 2 should explicitly say that the height calculation is conditional on G1–G3. Agreement to many digits does not establish those geometric comparisons, the rationality of the real ratio, or the leading-term formula.
+
+* Assessment of correctness
+
+** Finite heights and scalar normalization
+
+The reduction to a principal-divisor logarithmic mean is carefully normalized. Proposition 2.1 tracks the signed projector, inversion, polarization, field-degree normalization, and the distinction between Fourier and ordinary heights. The factor 1/7680 is not merely inferred from the eventual analytic match. Lemma 2.2 also addresses the integral principal-divisor issue rather than stopping at a rational cohomological vanishing.
+
+The dyadic argument is structurally convincing. It uses the residue action of the involution to cancel the specialized signed cycle, then descends an inversion-invariant function to the twist and uses tame inertia on the nonzero constant reduction to prove integral valuation. These are materially stronger statements than just choosing a convenient dyadic scalar. They explain why the prescribed normalization makes the dyadic contribution zero.
+
+The fixed-radius degree lemma and its application are valuable parts of the paper. The Banach-algebra argument establishes finite freeness and scheme-theoretic degree even when residual maps are inseparable. The determinant presentation then gives the multiplicity of a codimension-one image. This directly addresses a real difficulty in converting tropical pictures into intersection multiplicities.
+
+I checked the logic of the simultaneous local smoothing calculation in Section 2.5. Performing the two Morse changes in the special fibre and then absorbing the two smoothing units simultaneously does not require an unjustified independence of the two endpoint equations. The treatment of lines with zero or one node also explains why the top-dimensional squares suffice for a generic degree computation. The later coverage and pushforward discussion is substantially more informative than a bare enumeration of walls.
+
+I independently checked the final scalar conversion:
+
+(253952/3)/7680 = 496/45.
+
+The double-anchor convention, conversion from v_s to v_11, four marking pairs, degree-32 abscissa norm, and inversion norm are all visible in the text. I found no arithmetic inconsistency in this chain. The full signed wall sum and the marked offsets remain computer-assisted inputs that I have not regenerated. The two wall counters share the geometric atlas, maps, offsets, and multiplicities; their agreement is useful evidence about enumeration, but it is not independent evidence for those shared inputs. The manuscript appropriately acknowledges this.
+
+** Source polynomial and its integral denominator
+
+Comparison 1 is central to the entire archimedean calculation. The distinction between the first Leray class, the full filtered invariant, and a normal-function lift is mathematically important and is treated explicitly. The argument does not identify a flat lift merely from an infinitesimal invariant.
+
+The proposed denominator proof proceeds through an integral third Chern class, the signed sum, a surviving Künneth component, and triangular elimination in an integral elliptic frame. The use of the full two-marking trace, the factor two from c_3, the projector factor 3840, and the elimination divisors are stated. This is a plausible route to an a priori denominator bound, independent of the numerical fit. Nevertheless, it is a substantial mathematical argument in its own right and deserves a separate formal proposition with its precise input cycle, base ring, target lattice, and output statement. In particular, the final claim should state explicitly whether D_0 times each coefficient is integral or merely that each reduced denominator is bounded by D_0. The printed argument appears intended to establish the former.
+
+The degree bound is another essential input, not an empirical truncation of a fit. The discussion of weight, cusp behavior, branch parity, and pole orders should be separated into a lemma with local coordinates and transformation conventions stated together. The assertions about the admissible cusp splitting and the conversion from branch regularity to the indicated pole orders are too important to remain compressed between the denominator calculation and the numerical branch contractions.
+
+I independently expanded the displayed formula for P_* and obtained, in increasing powers of X,
+
+-8914321181203070976,
+1953852385726660608,
+-133913144667340800,
+4065805393920000,
+-52896706560000,
+223948800000.
+
+It follows that P_*(27) = 1346200212461322240, as printed. I also independently evaluated the finite determinant/coefficient sum for the chordal contraction, using the stated binomial coordinates, and obtained -25/24. The resulting full-trace contractions are 75/64 and -45/64 with the printed multiplicities and scalars. These checks support the algebra after the geometric identifications; they do not prove the marked specializations in G1.
+
+The final coefficient-isolation argument is valid in principle: a sufficiently narrow enclosure for an existing rational polynomial, together with an a priori denominator bound and the two branch constraints, can identify it exactly. The existence of that polynomial and the certification of the enclosure cannot be replaced by a small residual for a fitted candidate.
+
+** Exact monodromy compatibility
+
+Section 5.1 contains a genuine existence argument, not merely a numerical consistency test. The projected geometric cycle supplies a real Betti class; the filtered comparison supplies a de Rham representative; gauge changes preserve its cohomology class. Transfer on a finite cover and injectivity under removal of additional points explain descent to the stated punctured X-line. The loop at infinity is not an omitted independent condition once the three finite loops generate the fundamental group.
+
+The Tate-twist conversion is also explicit. Multiplication by (2 pi i)^(-3) converts the relevant reality condition into the vanishing of the real part of the untwisted cocycle modulo a coboundary, producing equation (10). This supplies an exact solution for the geometric source before its coefficients are isolated. Once that source is identified with P_*, the compatibility statement applies to the stipulated polynomial.
+
+I checked the uniqueness argument at X = 27: the displayed elliptic monodromy has primitive sixth-root eigenvalues, and its fifth symmetric power has no eigenvalue one. Thus the homogeneous coboundary problem has no nonzero solution. The remaining imaginary ambiguity in the untwisted initial primitive becomes a real flat ambiguity after the Tate twist, which is the ambiguity the Green-potential calculation claims to cancel.
+
+This is a strength of the manuscript. A referee should not characterize the rectangular interval solve alone as proving existence; equally, it would be inaccurate to say that the paper offers only such a solve. The actual issue is whether the filtered source and G1 have been supplied in the precise form used. I have not independently verified the interval linear algebra or the period continuation.
+
+** Arithmetic frames and the conditional height theorem
+
+The arithmetic frame comparisons are indispensable. Their logarithmic corrections are much larger than the final off-diagonal entry, so they cannot be treated as harmless choices of normalization. Comparison 2 correctly distinguishes avoiding boundary incidence from proving the boundary-restriction statement needed to identify ordinary incidence with a parabolic cup product. This is a particularly important distinction.
+
+Under the listed assumptions, the extraction of the mixed degree is coherent: an integral degree is constrained by a residue modulo 11^90 and an independent degree bound, and the displayed inequality isolates it. The subsequent factors give v_11(lambda_AB) = 1105920 and the correction 144 log 11. A residue calculation by itself would not establish the degree or the support of the scalar; hypotheses (ii) and (iii) are doing genuine work here.
+
+The diagonal argument similarly distinguishes an analytic cusp value from an arithmetic scalar. Rationality, support at 2, 3, and 5, and a bounded exponent box are what allow a certified logarithmic relation to isolate the cusp scalar. I checked the arithmetic consequences
+
+2(537477120)/243 = 4423680
+
+and
+
+-7680(82080/243 + 496/45) = -2678784.
+
+The numerical factors in the BB frame table are internally consistent.
+
+My principal concern is presentation of the hypotheses. G3 presently refers to weighted specializations, support on “the indicated traits,” and equality of logarithmic characters across a long calculation that also contains proposed proofs. G1 and G2 likewise combine definitions, assumptions, and deductions. A conditional theorem should have a finite, independently recognizable list of geometric assertions. It should be possible to determine what has to be established without first accepting the resulting frame values. Put these assertions in numbered hypotheses, identify exactly which paragraphs are conditional deductions from them, and state explicitly which claimed arithmetic support statements are assumed and which are proved. This would substantially improve the auditability of Proposition 5.1.
+
+I do not regard the conditional formulation itself as an error. Nor should G1–G3 be silently promoted to theorems because their proposed arguments are available elsewhere. Under the review restriction, those other arguments are not evidence I have examined.
+
+** Analytic enclosure
+
+Section 6 has an appropriately independent analytic architecture. The first enclosure uses both completed coefficients A_1 and A_3 and does not insert central vanishing. The formula
+
+L''(3)/2 = A_3/2 + (b^2 - b')A_1/4
+
+follows from the stated evenness and G(0) = 2. The stronger interval then legitimately uses the additional vanishing input.
+
+The coefficient tail, trapezoidal discretization, grid truncation, and binning errors are separated, with explicit parameters. The period calculation also specifies primitive eigencycles, including the anti-real cycle in a tilted basis. This is sufficient to understand what is being certified and where the factor two in the Taylor coefficient enters. I have not regenerated millions of coefficients or the ball quadratures and therefore cannot certify the printed interval endpoints. A computational referee should inspect the complete error propagation and interval output, not only division of retained derivative intervals by a period interval.
+
+** Saturation, local factors, and recognition
+
+The arithmetic criterion is sensibly separated from the height transport. The paper does not infer rationality or seven-adic information about a real ratio from a real interval. Proposition 7.3 states the realization and finiteness assumptions and keeps the unresolved dyadic volume explicit. The distinction between the monomial lattice and its actual Tate dual is essential; omitting J would change the proposed formula.
+
+The small-prime arguments contain substantial representation-theoretic and integral cohomological content. The claimed divisibility by 180 is not derived from the numerical match. The proof also addresses the potentially delicate local condition at eleven in the five-primary argument rather than treating every residual preimage as automatically finite. I found no direct contradiction in these arguments, but the imported Selmer and rank results have not been checked in their original references in this review.
+
+The exceptional-prime recognition argument is correct as an elementary enumeration statement. After removing powers of two, a surviving reduced fraction is uniquely 5^b(u/v)^2 with the stated coprimality conditions. The representative with no factor of two has least height in its dyadic orbit. The bounds on b therefore characterize exactly the orbits present at the cutoff, and multiplying by the three factors 5^j extends the interval of exponents by two. This does not require square order for the two- or five-primary groups.
+
+I independently enumerated the fractions and obtained exactly:
+
+| H_0 | Reduced fractions | Distinct centers per octave |
+|-----+-------------------+-----------------------------|
+| 10 | 29 | 13 |
+| 100 | 147 | 29 |
+| 1000 | 1591 | 491 |
+
+The target dyadic orbit already has the representative x = 1/405 before the factor 810/1331: that factor times 1/405 is 2/1331, whose dyadic multiple 2^(-14) is q_0. Thus its appearance between cutoffs 100 and 1000 has a transparent exact explanation. The coverage upper bound evaluates to approximately 0.00086792534, consistent with the printed bound 0.000872.
+
+The conclusion is properly limited: a hit is a hit in a specified finite list, not an isolation of q_0 among all rational numbers. The logarithmic coverage is a measure under a stated null model, not a posterior probability for the conjecture. These limitations are explained unusually well and should be preserved.
+
+* Major revisions requested
+
+1. State the main outcome in consistently conditional language. In particular, qualify the introductory “numerical verification” claim and distinguish the finite-height theorem, the conditional height determinant, the independent analytic enclosure, and the unresolved exact arithmetic equality.
+
+2. Replace the distributed descriptions of G1–G3 with precise, numbered hypotheses about the actual marked cycles and arithmetic models. State the quantifiers on traits and support, the needed boundary restrictions, and the normalization of logarithmic characters. Mark which subsequent statements are deductions from these assumptions. This is the most important revision.
+
+3. Isolate the source denominator and degree bounds as formal results. Give the exact integral lattice statement and a concise local table establishing the degree bound. Preserve the logical order in which the geometric class establishes existence, the interval system bounds its coefficients, and the denominator separates the rational candidate.
+
+4. Make the numerical certification interface visible in the paper. The supplement is a legitimate place for large data, but include the dimensions and rank bound for the source fit, the exact unknown-vector convention, the key interval residual/solution bounds, and the inputs and conclusions of the exponent-separation certificate. At present several decisive claims are described largely by program names. Acceptance should include independent examination of the archived computations; this report does not supply that examination.
+
+5. Reduce the interruption of the principal argument by the unfinished source-Jacobian route. Section 3 has mathematical value, but its exact algebraic section, complex fitted section, and unevaluated elliptic correction should be distinguished at the outset in a compact diagram or table. Consider placing the long supporting admissibility argument in an appendix while retaining a clear statement of the independent-check problem.
+
+* Minor comments and concrete corrections
+
+- Page 34 describes “eight real source coordinates and six coboundary coordinates,” while the following description uses four free polynomial coefficients and the polynomial has already been proved rational. If the implementation allows four complex coefficients during the enclosure, say so explicitly and explain why that enlarged solve is being used. If it uses four real coefficients, the stated dimension needs correction. The PDF alone does not resolve this ambiguity.
+
+- Distinguish the denominator D_0 in Comparison 1 from the unrelated projected-degree bound D_0 on page 30. Reusing the notation obscures two different exact-isolation arguments.
+
+- Use different names for the signed permutation operator D, the sum divisor D, and the differential-system denominator D when these appear in adjoining sections. Similarly, the source functions F_A and F_B are easily confused with the rational diagonal frames carrying the same names.
+
+- In the worked crossing on page 14, specify whether “signed multiplicity -32” means the zero-divisor contribution to the slope jump or already incorporates chi(g). The subsequent multiplication by chi(g) shows that the latter has not yet been included. The final +128 contribution is arithmetically consistent, but the terminology invites a double sign.
+
+- The rounding conventions in Proposition 5.1 are sensible. Retain the explicit distinction between the displayed twelve-decimal entry accuracy and the much smaller underlying interval radii used for the determinant.
+
+- The unreplayed integration pilots do not validate the certified determinant. Their present disclaimer is appropriate; they could be shortened to reduce distraction from the actual proof path.
+
+- The references and novelty claims require ordinary editorial verification. This report has not checked the existence, versions, exact hypotheses, or attribution of the cited external results.
+
+I found no concrete numerical error in the independently checked formulas, and I do not identify an established false mathematical assertion in the PDF. The dimension wording on page 34 is an internal ambiguity requiring resolution, rather than evidence that the fit or the source is wrong. The other concerns above concern proof accessibility, the precise boundary of the hypotheses, and editorial scope; they should not be represented as counterexamples.
+
+* Editorial conclusion
+
+The manuscript has a credible and sophisticated mathematical structure, a potentially important finite-height computation, and a striking conditional comparison. Its strongest features are the attention to multiplicities and normalization, the geometric existence argument behind monodromy compatibility, and the explicit refusal to infer exact rationality from numerical proximity.
+
+I would consider a substantially revised version favorably if the geometric hypotheses are made fully precise, the source-bound arguments are organized as checkable results, and the certified calculations receive independent examination. The paper should be evaluated as a finite-height theorem and a conditional archimedean/leading-coefficient computation, with a separate arithmetic criterion. It does not presently establish the exact leading-term identity, and it explicitly leaves essential arithmetic quantities open.
