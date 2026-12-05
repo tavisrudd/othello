@@ -149,8 +149,10 @@ any decision waiting on Tavis.
   in its own crate and supports 64-bit primes. PARI `lfunsympow` is the
   imported source for bad factors. Queued behind C1339.
 - 2026-12-05: worker `codex-2` is tmux window `othello:7` (pane %234),
-  on C1320 ten-slot association; it uses gpt-6.1-sol sub-agents wherever
-  work can be delegated (Tavis). Cold reads stay on gpt-6-astra.
+  on C1320 ten-slot association.
+- 2026-12-05 (standing, all workers): use sol (gpt-6.1-sol) or terra
+  sub-agents wherever work can be delegated; put this in every
+  assignment. Cold reads stay on fresh gpt-6-astra.
 - 2026-12-05: Ergodis kernels take no external GPL code (no msolve, no
   Singular binding or hint); LGPL FLINT is allowed. Exact-algebra kernel
   is ergodis-private C1622.
