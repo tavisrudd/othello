@@ -1,0 +1,33 @@
+A 1341 minor decimal length 288
+A 1342 minor decimal length 286
+A 1343 minor decimal length 284
+A 1344 minor decimal length 285
+A 1345 minor decimal length 282
+A 1346 minor decimal length 289
+A factor 2 415
+A factor 3 263
+A factor 5 2
+A factor 11 6
+A remaining cofactor 1
+A rank at 5 420
+A rank at 7 420
+A rank at 13 420
+A rank at 19 420
+B 1341 minor decimal length 700
+B 1342 minor decimal length 695
+B 1343 minor decimal length 703
+B 1344 minor decimal length 700
+B 1345 minor decimal length 696
+B 1346 minor decimal length 699
+B factor 2 419
+B factor 3 658
+B factor 5 2
+B factor 7 100
+B factor 11 20
+B factor 13 1
+B factor 19 1
+B remaining cofactor 1
+B rank at 5 420
+B rank at 7 370
+B rank at 13 420
+B rank at 19 420

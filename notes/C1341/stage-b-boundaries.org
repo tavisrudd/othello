@@ -1,0 +1,190 @@
+#+title: Diagonal boundary data and Fricke frame freedom
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a243a0-79d7-767e-987d-c01d947a4fee
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+The isogeny and the six singular fibres impose exact relations between the
+AA and BB boundary coefficients, but they do not give their numerical
+values. On the u-line the two conjugate type-I₁ points are exchanged with
+the two type-I₃ points by the reciprocal involution; the two type-II points
+are exchanged with each other. In a Fricke norm frame the entire AA height
+is 243 times the pullback of the BB height, so the same relation holds for
+all corresponding logarithmic coefficients.
+
+The rational scalar freedom can be counted exactly. If a diagonal frame is
+deck-invariant, rational over Q, regular and nonzero at all good base
+fibres, and its vertical divisor is supported only at the six singular
+fibres, then after fixing its target value its residual scalar group has
+rank two. If both target functions and an exact Fricke norm relation are
+fixed, a rank-one subgroup remains. Independently imposing the potentially
+good CM Gauss normalization on both diagonals removes that subgroup.
+This is a uniqueness result *conditional on the existence of such a frame*;
+the target and CM conditions may be arithmetically incompatible with
+boundary-only scalar adjustments. It does not compute the underlying
+biextension boundary masses or an absolute diagonal value.
+
+* The points and their reciprocal exchange
+:PROPERTIES:
+:ID: org:01a243a0-79d6-768f-8b91-d22551600ad9
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+Use
+
+  T = u² − 5,     L = 5u² − 729,     M = L + 27T = 32(u² − 27),
+  z = L/T,       r(u) = −27/u,         z(r(u)) = 729/z(u).
+
+The [[file:picard-fuchs.org][elliptic fibre calculation]] identifies T = 0 as two type-I₁
+fibres, L = 0 as two type-I₃ fibres and M = 0 as two type-II fibres;
+u = 0 and infinity are smooth. The maps of individual points are
+
+  +√5 ↔ −27/√5,     −√5 ↔ +27/√5,
+  +√27 ↔ −√27.
+
+Thus Fricke interchanges the multiplicative fibre pairs and swaps the
+additive pair. The latter lies over z = −27; the smooth CM anchor z = 27
+has u² = −27. The target u = 7 has z = −11 and r(7) = −27/7 with
+z = −729/11. Both are smooth and distinct.
+
+On the common smooth base, the product three-isogeny from the reciprocal
+BB target to the AA target has degree 3⁵ = 243. In compatible norm frames
+F_AA(u) = Nm(F_BB(r(u))), Haar invariance gives the exact functional relation
+
+  h_AA(u) = 243 h_BB(r(u)).                                  (1)
+
+This assumes an actual norm comparison of the rational functions; it is
+not the consequence of equal global heights alone. Its existence and target
+compatibility, including the 243rd-power scalar obstruction over Q, are
+explained in [[file:stage-b-frame.org][the frame audit]]. In particular, rational tensor powers or an
+extended scalar field may be needed. At each point above, r has nonzero
+finite derivative, so if h has a local term −μ log|u−p|, (1) implies
+
+  μ_A(T) = 243 μ_B(L),   μ_A(L) = 243 μ_B(T),
+  μ_A(M) = 243 μ_B(M).                                      (2)
+
+Here μ(T), μ(L), μ(M) denote common coefficients at the two points of each
+pair, assuming deck-invariant diagonal sections and metrics. These equalities
+carry the actual coefficients, including a section's vertical correction.
+They do not assert any of them to be zero or any particular multiple of the
+elliptic monodromy width. A coefficient on a sixfold local cover must be
+converted back by the ramification factor. Invariant boundary forms and
+heights can have further non-logarithmic singular behavior; (2) is a
+statement only when the displayed logarithmic coefficients are defined.
+
+* Exact rational boundary-unit calculation
+:PROPERTIES:
+:ID: org:01a243a0-79d6-768f-8b91-d224c47e27c4
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+The irreducible polynomials T,L,M have distinct zero sets over Q. A rational
+function b(u) whose divisor is supported there, with no zero or pole at the
+good point infinity, has uniquely
+
+  b(u) = c T^p L^q M^s,     p,q,s ∈ Z,     p + q + s = 0.
+
+This also makes b even in u. Indeed each irreducible has degree two and the
+degree condition cancels its order at infinity. The conclusion is a
+statement about principal divisors on P¹_Q; it does not assume the existence
+of a chosen extension of the height line. If rational tensor powers are
+allowed, replace the integer exponents by rational ones after a common
+power. Fix b(7) = 1. Since T(7)=44, L(7)=−484 and M(7)=704, a convenient
+basis is
+
+  g₁ = −z/11,       g₂ = (z + 27)/16,
+  b = g₁^q g₂^s.                                             (3)
+
+Their divisors, written as the formal sums of the two points in each fibre,
+are div(g₁) = [L] − [T] and div(g₂) = [M] − [T]. Multiplying a function by
+b changes the local height by −log|b|/(2N), N = 3840, and hence shifts its
+logarithmic coefficient at a point by ord_p(b)/(2N) in the convention
+h = −μ log|u−p| + O(1). The three shifts are proportional to
+(−q−s,q,s), separately for each diagonal. They sum to zero, as any
+principal base divisor must. This explicit two-dimensional ambiguity is
+compatible with the degree-zero condition and with all six singular
+supports; a total degree or a list of fibre types cannot determine it.
+
+At the CM anchor the unit values are
+
+  g₁(27) = −27/11,      g₂(27) = 27/8.
+
+Thus, while b(7) = 1, it changes the target-minus-CM height difference by
+
+  [q log(27/11) + s log(27/8)]/(2N).                          (4)
+
+These are exact cross-ratio contributions of the boundary divisors. The
+prime 11 occurs only in the first logarithm and the prime 2 only in the
+second. Therefore no nontrivial rational pair (q,s) makes (4) vanish. In
+particular, if the independently normalized CM values and target frame are
+both fixed *for each diagonal*, then the residual boundary-only rational
+unit is trivial. This proves at most uniqueness of such an extension: it
+cannot show that the required scalar relating an arbitrary target-matching
+frame to the independent CM frame lies in the subgroup generated by 27/11
+and 27/8. Failure of that membership means that one must admit further
+vertical points, alter other frame data, or change the chosen normalization;
+it cannot be resolved by the singular fibres alone.
+
+* Residual freedom with the Fricke norm fixed
+:PROPERTIES:
+:ID: org:01a243a0-79d6-768f-8b91-d22332c6a278
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+The reciprocal target has
+
+  g₁(r(7)) = (27/11)²,       g₂(r(7)) = −27/11.
+
+Start from an exactly balanced pair, both already fixed at u = 7. Preserve
+the norm relation by replacing
+
+  F_BB(u) ↦ b(u) F_BB(u),
+  F_AA(u) ↦ b(r(u))^243 F_AA(u).
+
+With b as in (3), both target restrictions remain fixed exactly when
+b(7) = b(r(7)) = 1. By prime factorization this is equivalent to
+s = −2q, so the residual group is generated by
+
+  b_* = g₁/g₂²,      b_*(7) = b_*(r(7)) = 1,
+  b_*(27) = −64/297.
+
+Thus the two targets and even an exact Fricke norm relation leave one
+rational boundary parameter. Its change at CM preserves the AA:BB ratio,
+while modifying the individual diagonal constant and the boundary data.
+Requiring the BB CM section to have zero canonical finite Gauss valuation
+at every place of Q(√−3) excludes every nonzero rational power of b_*, since
+|b_*(27)| ≠ 1; the AA condition is then compatible with the norm. This
+agrees with the independent CM construction in the frame audit. The
+argument presupposes that a balanced, target-matching, CM-normalized frame
+with no other vertical support exists; none is constructed here.
+
+If only the *CM ratio* h_AA = 243 h_BB is imposed, rather than the two
+individual finite-place normalizations, the rank-one freedom above remains.
+Consequently the ratio is not an absolute diagonal anchor. If the Fricke
+norm is not imposed, imposing that ratio on two independent boundary-unit
+changes forces q_A = 243 q_B and s_A = 243 s_B by the prime independence
+in (4), leaving two rational parameters.
+
+* What remains to evaluate
+:PROPERTIES:
+:ID: org:01a243a0-79d6-768f-8b91-d222a9a685da
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+The rational base-unit group describes changes of section, not the
+uncomputed intrinsic asymptotic of the Fano biextension metric. It cannot
+supply the monodromy height pairing, limiting mixed Hodge structure,
+divisor orders on bad models, or the smooth curvature integral. Even after
+choosing a frame with its vertical divisor fully specified, these inputs are
+needed to compute the true μ values and the Green potential. Conversely,
+if such values are computed in a different family frame, (3)–(4) give the
+exact transfer whenever its scalar has only the stated support.
+
+The Stage 4 target prescriptions fix individual rational functions at
+u = 7, not their continuation to the boundary. Equality there therefore
+fixes no boundary exponent by itself. A frame with vertical divisor at a
+good point is outside the restricted unit group and gives additional
+Green charges. No target height or numerical boundary mass is inferred.

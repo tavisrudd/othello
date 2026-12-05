@@ -1,0 +1,345 @@
+#+title: Canonical mixed Green potential and the remaining frame moments
+#+date: 2026-12-04
+
+The mixed divisor admits a rational norm-one frame with no
+archimedean point masses anywhere on the compact base. The six
+singular fibres have zero logarithmic slope in this frame. Each
+deck pair is also a pair of algebraic conjugates, so its two
+slopes must agree by the function-field valuation formula and
+be opposite by the norm-one identity. Thus the smooth mixed
+curvature determines a unique odd Green potential. Its
+conversion at \(u=7\) to the C1339 frame still requires one
+rational scalar. The finite C1339 calculations give the
+normalization conditions needed to extract this scalar from a
+concrete family function or its inversion norm. They do not
+supply that function's specialization.
+
+* The mixed rational frame
+:PROPERTIES:
+:ID: org:01a243a0-79fa-7302-baea-9ddd31374c0f
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+Let \(\jmath(u)=-u\), \(N=3840\), and let \(f\) be a rational
+function with the required mixed horizontal divisor. Use the
+norm-one construction of the
+[[file:../C1339/report--family-height-probe.org][Stage 6 family report]],
+so that \(f\jmath(f)=1\) over \(\mathbf Q(u)\).
+For each good closed point of the base let \(m_p\) be the
+vertical order of \(f\) along the integral smooth fibre. The
+orders satisfy \(m_{\jmath p}=-m_p\) and are zero at
+deck-fixed closed points. At good finite points with nonzero
+orders choose one monic irreducible polynomial \(p(u)\) per
+deck pair. Dividing by
+\[
+       \prod_p \left(\frac{p(u)}{p(-u)}\right)^{m_p}
+\]
+removes all good-fibre orders and preserves the norm-one
+identity. The point at infinity is good and deck-fixed, so
+its order was already zero. Denote the resulting frame by
+\(f_{\rm can}\).
+
+This rational frame is unique up to sign. The ratio of two
+choices is a rational base function with norm one and vertical
+divisor supported on the bad closed points. These are exactly
+the three deck-fixed rational closed points defined by the
+irreducible quadratics for the pairs
+\[
+          u=\pm\sqrt5,\quad u=\pm27/\sqrt5,\quad
+          u=\pm\sqrt{27}.
+\]
+A norm-one ratio has zero order at each, hence is a constant
+with square one. The representatives of individual geometric
+points must not be treated as independent rational primes.
+
+* How a boundary slope is computed
+:PROPERTIES:
+:ID: org:01a243a0-79fa-7302-baea-9ddcf7878e51
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+Write \(s\) for a local parameter at a geometric point, with
+valuation \(v_s(s)=1\). The real Haar mean of the log of a
+rational function on the fibre is \(M(s)\). Its coefficient
+of \(\log|s|\) is the canonical function-field valuation mean
+\[
+                   \mathcal V_s(f)=\int v_s(f)\,d\mu_s .
+\]
+Here \(\mu_s\) is the canonical nonarchimedean probability
+measure over the completed function field. The following
+proof in this family also describes finite calculations for
+that number.
+
+At any potentially good point pass to the cover \(s=r^e\)
+on which the elliptic power has good reduction. The measure is
+a point mass at the Gauss valuation of the smooth model.
+Write \(f=r^m g\) where \(g\) has a nonzero rational
+restriction to the smooth fibre. Local convergence of
+logarithms of holomorphic numerators and denominators in
+\(L^1\), and smooth convergence of the Haar form, give
+\(M(r)=m\log|r|+O(1)\). The coefficient in \(s\) is \(m/e\).
+This proves the assertion at both type II points as well as
+the good points. It also gives the constant after regularization:
+the Haar mean of \(\log|g_0|\) on the smooth limiting fibre.
+
+At a multiplicative point write the Tate parameter
+\(q(s)=s^n\) times a unit, choosing split coordinates locally.
+Norm \(f\) along the \(2^5\) independent coordinate inversions
+to obtain a rational function \(P/Q\) in the five Tate
+\(x\)-coordinates. Norming multiplies both Haar means by 32.
+The inversion folds each circle onto \(0\le a_j\le1/2\),
+where \(|w_j|=|q|^{a_j}\) in Tate uniformization. Write
+\[
+   L_R(a)=\min_{\alpha:R_\alpha\ne0}
+         \left(v_s(R_\alpha)+n\sum_j a_j\alpha_j\right)
+\]
+for either polynomial \(R=P,Q\), including the scalar
+coefficients after transforming into Tate coordinates. Then
+\[
+     \mathcal V_s(f)=\frac1{32}
+             \mathbf E_{a\in[0,1/2]^5}\bigl(L_P(a)-L_Q(a)\bigr).
+\]
+The expectation here is uniform probability. A further
+ramified splitting cover uses its normalized valuation and
+then divides the resulting slope by its ramification.
+The formula for the function-field mean is the Gauss
+valuation of the leading monomials. The analogous Newton
+mean at the arithmetic Tate place is used in the
+[[file:../C1339/stage4-normalization/README.md][C1339 normalization]].
+
+For the complex assertion, use the Tate series for the
+\(x\)-coordinate on the interior of the folded range. Its
+unique leading monomial is \(w_j\) for \(0<a_j<1/2\).
+Outside finitely many walls where polynomial terms tie,
+the unique leading term gives \(L_R(a)\), uniformly in
+the angular variables as \(s\to0\). To justify integrating
+the angular means, let \(d_j=\deg_j R\) and multiply the
+polynomial pulled back to the annuli by
+\(\prod_j\theta(w_j;q)^{2d_j}\). The standard Tate theta
+product has angular log mean zero in the open folded
+range, by one-variable Jensen on each factor. Its zeros
+cancel the Tate-coordinate poles. On the whole folded
+annulus the functions \(\theta\) and \(\theta^2 x\) are
+uniformly bounded, as follows from their product and
+series there, including the zero at \(w_j=1\). The
+modified polynomial therefore has a uniform bound by a
+fixed power of \(|s|^{-1}\). The angular mean of its
+logarithm is jointly convex in the radial log coordinates,
+by plurisubharmonicity and torus averaging. Dividing by
+\(\log|s|<0\) gives a concave function with a uniform
+lower bound. Its value at an interior point outside the
+walls is bounded. Concavity there, expressing that point
+as a convex combination of a variable point and an
+opposite point with uniformly positive weights, gives a
+uniform upper bound on the whole folded cube. Dominated
+convergence now gives the displayed slope. This argument
+uses the standard split Tate expansion and works after a
+finite splitting cover if needed.
+
+The valuation formulation is invariant under algebraic
+conjugacy of the parameter and its residue field. Indeed
+conjugacy identifies the valued functions, the polarized
+abelian varieties and their Gauss points or skeleton
+probability measures. In the Tate calculation it maps
+the formal Tate model, Tate parameter and coordinate
+coefficients to the conjugate ones with the same
+valuations. It is immaterial that conjugacy need not give
+a map of complex analytic discs compatible with absolute
+value. The two complex statements use a common
+algebraically defined slope.
+
+For \(f_{\rm can}\), deck identifies the family over one
+bad point with the family over its partner and changes the
+function to its reciprocal. Thus the two slopes are
+opposite. Algebraic conjugacy over \(\mathbf Q\) makes them
+equal. The resulting slope is zero separately at every
+one of the six bad points. This includes the finite
+monodromy type II points because the normalized Gauss
+formula already accounts for the ramification factor.
+
+* The mixed potential without point masses
+:PROPERTIES:
+:ID: org:01a243a0-79fa-7302-baea-9ddb59ac9c6b
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+Let \(\rho_{AB}=-Q(d\sigma_A\wedge d\sigma_B)\) be the
+smooth curvature form of the [[file:curvature.org][relative-current calculation]].
+The boundary estimates above show \(O(\log|s|)\) growth for
+each local Haar height. For the diagonals the curvature on
+a punctured disc has a fixed sign by the polarized
+biextension curvature formula. The local subharmonic
+potential with that sign has at most logarithmic growth,
+so subtracting a suitable logarithm makes it bounded above
+and its positive Riesz mass is finite across the puncture.
+The mixed form has finite total variation by the
+pointwise Cauchy–Schwarz inequality for the same
+polarized tangent pairing and the two diagonal masses.
+Thus the mixed curvature extends by its integrable density,
+without prescribing atoms. The difference between its extension
+and \(dd^c h\) is supported at the puncture. Testing against
+a fixed smooth test function rescaled to a disc of radius
+\(\varepsilon\) bounds that difference by \(O(|\log\varepsilon|)\),
+using the \(O(|\log|s||)\) bound on \(h\) and the finite
+variation of the density. A nonzero derivative of a point
+mass would give a negative power of \(\varepsilon\), so the
+difference is at most a point mass. The Riesz decomposition
+identifies its coefficient with the limiting quotient of
+circular means by \(\log|s|\). Here all slopes and good-fibre
+vertical orders vanish.
+Consequently the Haar height of \(f_{\rm can}\) satisfies
+\(dd^c h_{\rm can}=\rho_{AB}\) globally as currents.
+
+With chordal distance \([u,v]\) on the sphere,
+\(dd^c_u\log[u,v]=\delta_v-\omega_{\rm FS}\), where
+\(\omega_{\rm FS}\) has mass one. Oddness under deck makes
+\(\int \rho_{AB}=0\). The canonical mixed solution is
+\[
+ h_{\rm can}(u)=\int_{\mathbf P^1}\log[u,v]\,\rho_{AB}(v).
+\]
+Indeed the difference is constant on the compact base,
+and oddness of both sides fixes it to zero. In particular
+at the target
+\[
+ h_{\rm can}(7)=
+ \int_{\operatorname{Re}v>0}
+    \log\left|\frac{7-v}{7+v}\right|\,\rho_{AB}(v).
+\]
+The folded formula uses the exact deck antisymmetry, and
+does not require an independent complex anchor. Reality
+and deck also give the mixed zero along the imaginary
+axis. The kernel is locally integrable at the regular
+target. This is a one-complex-dimensional quadrature in
+the canonical rational mixed frame.
+
+* Matching the C1339 target function
+:PROPERTIES:
+:ID: org:01a243a0-79fa-7302-baea-9ddacf15bdf9
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+Let \(f_7\) be the exact target function prescribed by the
+[[file:../C1339/stage4-normalization/README.md][primitive Weierstrass normalization]].
+It has Gauss valuation zero at every odd good prime, zero
+at the identity vertex at 11, and zero at the potentially
+good dyadic Gauss point. Write
+\(f_{\rm can}|_7=\lambda f_7\), with
+\(\lambda\in\mathbf Q^\times\). Then
+\[
+          h^\infty_{AB,f_7}(7)
+             = h_{\rm can}(7)+\frac{\log|\lambda|}{7680}.
+\]
+These finite target normalizations suffice to recover
+\(\lambda\) in absolute value once the candidate canonical
+function can be evaluated at the designated valuations:
+\(v_p(\lambda)=v_{G,p}(f_{\rm can}|_7)\).
+The aggregate finite mean zero for the mixed entry in
+C1339 is in the \(f_7\) frame. It does not evaluate those
+valuations in the canonical family frame.
+
+There is a norm-polynomial computation that avoids the
+numerator of the fivefold function. Push the generic
+signed sum-image divisor \(T_{AB}\) to the affine
+inversion-quotient \(x\)-space. Let \(R(u,Z)=P(u,Z)/Q(u,Z)\)
+have that projected divisor, taking the two polynomials
+primitive over \(\mathbf Q[u]\) separately, with coefficients
+in the polynomial model's \(x\)-coordinates \(Z\). Because
+the projected divisor is odd in \(u\), one can take
+\(Q(u,Z)=P(-u,Z)\). This is a primitive choice of the
+rational norm representative before specialization.
+The quotient has zero Gauss order on the generic affine
+fibre of every finite prime of \(\mathbf Q[u]\).
+The inversion norm \(\mathcal N(f_{\rm can})\) has generic
+divisor \(2p_*T_{AB}\) and is \(R^2\) up to a rational base
+factor. Comparing at finite good fibres proves that the
+factor has no divisor there. On each bad rational closed
+point its order vanishes since both norms are norm-one
+under deck. The factor is therefore constant of absolute
+value one, which suffices here.
+
+Specialize \(R\) at \(u=7\), convert to the C1339 coordinates,
+and write \(R_7=cP_7^{\rm prim}/Q_7^{\rm prim}\) with
+primitive integer polynomials. Common factors on
+specialization cancel from both contents by Gauss's lemma.
+At each odd prime the C1339 designated evaluation on
+a polynomial is its ordinary coefficient Gauss valuation,
+including the identity vertex at 11. At 2, replace the
+variable by \(x_j-3\) and give that variable weight \(4/3\).
+Thus, writing \(R_7^{\rm prim}=P_7^{\rm prim}/Q_7^{\rm prim}\),
+\[
+        v_p(\lambda)
+          =\frac1{16}\left(v_p(c)+v_{G,p}(R_7^{\rm prim})\right).
+\]
+At odd primes the second term vanishes. At 2 it is the
+difference of two finite coefficient minima with the stated
+weights. This also gives an exact recipe for all frame
+logarithms through \(\log|\lambda|=\sum_p v_p(\lambda)\log p\).
+It requires the specialized contents and the dyadic
+initial terms of the relative signed image polynomials.
+Existing finite means integrate the fixed target divisor
+data. They do not give the arithmetic contents brought in
+by specialization of a family primitive polynomial.
+
+* Diagonals, product formula, and an alternate frame calculation
+:PROPERTIES:
+:ID: org:01a243a0-79fa-7302-baea-9dd9f087e81d
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+For a general frame \(f\), choose a zero-cycle multisection
+\(Z\) of degree \(d\), disjoint from the horizontal divisor
+on the generic fibre. On the smooth proper model set
+\[
+ g=f^d/\operatorname{Nm}_Z(f),\qquad
+ \frac1d\operatorname{ord}_t(g)
+       =-\frac1d\deg_t(D_{\rm hor}\cdot Z).
+\]
+The local intersection includes multiplicities and is
+computed by restricting a Cartier divisor to the finite
+multisection. The identity follows from
+\(\operatorname{ord}_t(\operatorname{Nm}_Z f)
+=d\,\operatorname{ord}_{X_t}(f)+\deg_t(D_{\rm hor}\cdot Z)\).
+Thus this normalization makes the good vertical orders
+computable from relative incidences without first finding
+\(f\). At the bad fibres the Gauss and Tate formulas above
+compute the additional log coefficients in the same frame.
+The diagonal anchors with specialized divisors zero fix
+the additive constants once these coefficients and their
+real frame normalizations are supplied.
+[[file:stage-b-diagonal-anchor.org][Diagonal anchor calculation]].
+
+At the target the zero-cycle-normalized height differs by
+\(\log|\operatorname{Nm}_{Z_7}(f_7)|/(7680d)\) from the
+\(f_7\) height. Over all finite primes that logarithm can
+be recovered by valuation of the same norm via the
+product formula. At a good integral model it is an
+intersection of the zero-cycle with the divisor, plus the
+known generic-fibre normalization of the function at the
+Gauss point. The corresponding local intersection at a
+bad model also includes its vertical components. Neither
+is the finite *mean* of the function. This is the precise
+distinction between calculating an evaluation norm and
+using the already integrated C1339 finite coefficients.
+[[file:../C1339/report--divisor-side-height-integrals.org][Zero-cycle frame and proper intersections]].
+
+The product formula cancels any rational scalar in the
+arithmetically summed height at each algebraic parameter.
+Thus even arithmetic height variation under specialization
+is insensitive to replacing the family frame by a rational
+base factor, while the local real mean changes by
+\(-\log|b(u)|/7680\). A known absolute arithmetic height at
+the target, together with the finite terms in the chosen
+frame, would fix the archimedean value there. The CM
+diagonal ratio and the exact zero diagonal anchors supply
+no such independent absolute value. The exact BB finite
+correction in C1339 is
+\((496/45)\log 11\approx26.4301345624\), with zero finite
+terms in the other two entries in that frame. A rational
+scalar of absolute value two, by comparison, changes a
+real local entry by \(\log2/7680\approx0.00009025354\) and
+moves precisely the opposite amount into the finite
+contribution. The canonical mixed potential is therefore
+computable from the smooth source alone. Its comparison at
+the target remains an arithmetic normalization calculation,
+and the diagonal Green problem still requires its boundary
+and frame moments.

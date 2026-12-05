@@ -1,0 +1,178 @@
+#+title: Can the 11-adic diagonal calculation determine the z = 0 boundary?
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a243a0-79ee-7026-bd1b-9ff7f7bd5da1
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+The published 11-adic diagonal coefficients do not by themselves determine
+the characteristic-zero z = 0 logarithmic height coefficients. The two
+calculations have the same underlying nodal cubic limits and compatible
+elliptic Tate lengths, but the published marked offsets, individual wall
+weights and zero-vertex scalars have been certified on one mixed-characteristic
+trait. Their equality with the characteristic-zero trait needs a comparison
+of the actual relative Fano maps and initial units. The decisive obstruction
+is visible even without the wall calculation: a rational base scalar can
+preserve the complete target function at z = −11 while changing its
+characteristic-zero order at z = 0.
+
+The existing [[file:../C1339/stage4-weights/full-report.md][certificate]] gives the target finite height matrix
+=diag(0,496/45) log 11= and target rational-function means with coefficients
+0 and −253952/3. These are exact at the 176c2 fibre in the stated rational
+normalization; no new wall enumeration is used here. They are not asserted as
+boundary coefficients.
+
+* What does transfer at the elliptic and cubic level
+:PROPERTIES:
+:ID: org:01a243a0-79ee-7026-bd1b-9ff666fd76dc
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+On the marked cover set s² = z, with target s² = −11. The two source cubic
+parameters are
+
+  t_A = 6/(s−1) → −6,       t_B = 6/(27/s−1) = 6s/(27−s) → 0.
+
+These are the same limits over Q((s)) as in the 11-adic calculation. The
+first is the six-node cubic and the second is the ten-node Segre cubic. The
+[[file:../C1339/stage4-weights/fano-squares.md][marked geometry]] computes the six-node Hessian determinants −324 and
+−1620, its smoothing coefficient −10, and the Segre smoothing values ±4.
+All are 11-adic units. Thus the ordinary double points and nonzero first
+smoothing terms remain nondegenerate after reduction at 11; the displayed
+combinatorial secants 15 and 45 are compatible with characteristic zero.
+This compares the marked singular cubics, not yet all edge maps or their
+based Tate positions.
+
+For the root curve R_z and the target quotient E_z, the j-invariants are
+
+  j(R_z) = (z+27)(z+3)³/z,
+  j(E_z) = (z+27)(z+243)³/z³.
+
+The formal Tate inverse j(q)=q⁻¹+744+⋯ therefore gives, over Q((z)),
+
+  q_R = z/3⁶ + O(z²),       q_E = z³/3¹⁸ + O(z⁴).
+
+Both leading coefficients are 11-adic units. At z = −11 the displayed
+j-values have valuations −1 and −3, respectively; the higher terms in the
+Tate inverse do not change those valuations. Thus the target Tate period
+has length 3 for v₁₁ and length 6 for v_s(s)=1, matching the formal z = 0
+cover. The relation q_E/q_R³ → 1 also agrees with the degree-three transport.
+This calculation supports the scale and fibre-type comparison. It does not
+fix the tropical translate of a based surface or certify a rational
+function's normalization.
+
+* The exact offset and wall comparison still required
+:PROPERTIES:
+:ID: org:01a243a0-79ee-7026-bd1b-9ff53912f8e9
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+The target certification uses 15 first-surface squares with slope six and
+45 reciprocal squares with slope two, on a period-six torus in v_s units.
+The first squares pass through zero. The reciprocal square offsets lie in
+{0,2,4}⁵ modulo six, and their signs and positions come from actual marked
+component witnesses and based edge evaluations, not just the slope
+lattices. In particular the certificate's [[file:../C1339/stage4-weights/pilot.md][offset proof]] distinguishes the two
+nodal branches by their residual tangent signs. Those are valuations at
+the target trait; they do not by themselves exhibit the same initial
+monomials and residual units over Q((s)). Equality of singular-fibre
+combinatorics, scales, and the fact that an offset is even are insufficient
+to identify the 45 translated squares. Even an algebraic three-torsion
+statement would have to be shown for the *actual based vertex differences*,
+not inferred from their images in the component group.
+
+A sufficient transfer would construct the five based edge maps in a common
+integral model over a neighborhood of the codimension-two point
+(11,s) = (0,0), identify the relevant Fano components and branch labels,
+and write each vertex and wall initial function as a monomial in s times a
+unit that remains a unit after reduction modulo 11. The signs, residue-field
+factorizations, multiplicities and zero/pole cancellations must match under
+both specializations. One must also compare the rational trace, the
+32-sheet abscissa norm, and the target scalar rather than only one marking.
+After those checks the existing combinatorial wall census could be reused;
+the present evidence does not provide that comparison.
+
+The distinction between the two valuations is concrete. In Q₁₁((s)), the
+series 11s²+s³ has s-adic order 2. At the target s² = −11, with v_s(s)=1
+and v_s(11)=2, it has valuation 3 because it is s³(1−s). The leading
+s-adic coefficient is nonzero in characteristic zero but divisible by 11;
+the target valuation is governed by the next term. Similar cancellation
+or a characteristic-11 change in an initial factor can change a wall or its
+offset. Conversely, when an initial coefficient and every required
+reduction are proven units with the same labels, this specific obstruction
+is absent. The quoted Hessian and elliptic units establish that for those
+particular expressions, not for the full marked wall input.
+
+* Zero-vertex gauges and the rational target frame
+:PROPERTIES:
+:ID: org:01a243a0-79ee-7026-bd1b-9ff4d5ae57d4
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+Let v₀ and v∞ be the zero-vertex valuations of a chosen diagonal family
+function at z = 0 and z = infinity, measured in base parameters after any
+ramification has been divided out. Assume they are rational and equal on
+each u-deck pair, the sections are nonzero on the corresponding generic
+Tate fibres, and the family function has no unaccounted vertical support on
+good fibres. With a common positive tensor power, one can impose zero at
+both multiplicative cusp pairs while preserving the exact target
+specialization: multiply by
+
+  b(z) = (−z/11)^(−v₀) ((z+27)/16)^(v₀+v∞).                  (1)
+
+Each factor is 1 at z = −11. The first has orders +1 at z = 0 and −1 at
+infinity; the second has orders +1 at z = −27 and −1 at infinity. Formula
+(1) therefore changes the cusp zero-vertex values by −v₀ and −v∞,
+respectively. Fractional powers mean a rational tensor power, not a claim
+that the displayed root is a rational function. This construction may
+introduce a vertical divisor at the additive z = −27 fibre. If that fibre
+is forbidden as well, a single exponent remains and simultaneous zero
+requires v∞ = −v₀. If the two points over a cusp have different values,
+or the absolute zero-vertex value is not defined in a compatible family
+frame, a scalar over Q(z) cannot supply the asserted correction.
+
+Fixing the *individual CM finite-Gauss normalizations* at z = 27 adds an
+independent restriction. The two base units in (1) have absolute values
+27/11 and 27/8 at CM. Prime factorization shows that the adjustment in (1)
+preserves a previously fixed CM absolute frame only when v₀ = v∞ = 0.
+Thus target matching and the two zero-vertex gauges can be arranged as
+above, but simultaneous CM normalization is not automatic. These are
+section choices and vertical-divisor data, not intrinsic assertions that
+the height currents have zero boundary coefficient. The full rational
+boundary-unit classification and Fricke compatibility appear in
+[[file:stage-b-boundaries.org][the boundary audit]].
+
+The obstruction to transferring the target scalar is especially explicit:
+
+  b(z) = −z/11 has b(−11) = 1 and ord_{z=0}(b) = 1.
+
+Multiplying either diagonal family function by b leaves its target
+rational function, every target 11-adic wall and target mean unchanged, but
+shifts its characteristic-zero z = 0 function valuation by one and its
+local height logarithmic coefficient by 1/(2·3840). It moves the opposite
+order to the z = infinity cusp. The leading coefficient −1/11 is a unit for
+the z-adic valuation but not for the 11-adic valuation, exactly exhibiting
+the two-trait normalization issue. For a Fricke-balanced pair, use the
+corresponding balanced boundary-unit modification from the boundary audit;
+one degree of freedom remains even after both target functions and the
+norm relation are fixed. The separate CM normalization can remove that
+freedom if an extension with all stated support restrictions exists.
+
+* Remaining gate
+:PROPERTIES:
+:ID: org:01a243a0-79ee-7026-bd1b-9ff3404457e6
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+A proof of transfer needs a common relative model with certified marked
+vertex and wall initial units, plus an explicit comparison of the target
+rational function with the chosen characteristic-zero family frame and its
+vertical divisor. The 11-adic signed coefficients are then inputs to the
+same tropical computation only after the cycle, offset, scalar, multiplicity
+and ramification comparisons have been established. Finally, converting the
+formal nonarchimedean boundary into the complex biextension logarithm needs
+the appropriate metrized-line or limiting mixed Hodge comparison; a match
+of tropical divisors alone is not that comparison. No zero value or
+numerical characteristic-zero boundary mass is claimed.

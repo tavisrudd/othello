@@ -1,0 +1,241 @@
+#+title: Canonical Fricke-odd diagonal Green potential
+#+date: 2026-12-04
+
+The curvature difference \(AA-243BB\) has a canonical Green
+potential in a Fricke-odd rational-line frame with no boundary
+point masses. Its single-path formula has one logarithmic correction,
+\[
+             135000\log\frac{|u|}{\sqrt{27}} .
+\]
+The two type II contributions of the diagonal terms cancel in the
+difference. The correction comes from the ordinary chordal branch
+points at zero and infinity. The canonical value does not directly
+give the difference in the specified C1339 target frames.
+
+* Removing vertical and boundary masses
+:PROPERTIES:
+:ID: org:01a243a0-7a06-739a-875b-7fcc9af50782
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+Write \(r(u)=-27/u\) for the Fricke lift and \(u_0=3\sqrt{-3}\)
+for its smooth fixed point. Its pushforward isogeny gives
+\(\rho_{AA}=243\,r^*\rho_{BB}\) for the smooth curvatures.
+The factor is the degree \(3^5\) on the abelian power. Hence
+\[
+    \rho_D=\rho_{AA}-243\rho_{BB}
+\]
+is Fricke-odd and its total mass is zero. The curvature forms
+are integrable by the logarithmic growth and positivity argument
+in the [[file:stage-b-green.org][Green calculation]].
+
+Choose an arbitrary rational diagonal frame \(F_B\).
+The one-way norm \(F_A=\operatorname{Nm}_{a_u}(F_B\circ r)\)
+gives the actual AA divisor. Its local Haar mean is \(243\)
+times the BB mean at \(r(u)\). Thus the mean in the frame
+\(F_D=F_A/F_B^{243}\) represents an odd potential, zero at
+\(u_0\).
+[[file:stage-b-frame.org][One-way norm and target-frame constraint]].
+
+The good vertical orders of \(F_D\) form an antisymmetric
+rational divisor of degree zero on \(\mathbf P^1\).
+Let \(b\) be a rational function with that divisor.
+Then \(b(b\circ r)=c\) is a nonzero rational constant.
+In a rational tensor power one may divide by the multiplier
+represented by \(b^2/c\) with exponent \(1/2\), which has
+Fricke norm one and the desired divisor. Its absolute
+value is one at \(u_0\). This removes all good vertical
+orders without losing oddness or the fixed-point value.
+It does not impose a second norm relation on the two
+individual diagonal frames.
+
+At the two type II points Fricke interchanges the branches
+and negates the slope in the odd frame. Algebraic conjugacy
+equates those slopes by the good-reduction
+function-field valuation formula. They therefore vanish
+separately. At the four multiplicative points there is
+one common rational log-mean slope at the two zeros of
+\(z\), and its negative at the two poles, by conjugacy
+and Fricke. If the common value at the zeros is \(m\),
+multiply \(F_D\) by \((z/27)^{-m}\) in a rational tensor
+power. Since \(z\circ r=729/z\) and the zeros and poles
+are simple on the u-line, this removes the four slopes
+and has value one at the smooth CM point. The rational
+Newton-envelope mean in the
+[[file:stage-b-green.org][boundary formula]] ensures
+that \(m\) is rational. One need not know its value to
+characterize the resulting potential as the unique
+solution of \(dd^c h=\rho_D\) with no point masses and
+\(h(u_0)=0\). That analytic characterization is independent
+of the starting diagonal frame.
+
+* Self Chen residues
+:PROPERTIES:
+:ID: org:01a243a0-7a06-739a-875b-7fcbaf001393
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+Use \(L_i=Q(v_i,\sigma_i)\) and \(J_i=Q(v_i,dv_i)\)
+in the physical Betti convention of the
+[[file:stage-b-chen.org][mixed Chen calculation]].
+Adding a polar regularization \(g_i\in F^0\) gives
+\[
+ L_i+I_i=L_i^{\rm reg}+I_i^{\rm reg}-\int U_i+\mathrm{const},
+ \qquad
+ dI_i=J_i,\qquad U_i=Q(g_i,dg_i).
+\]
+Only the coefficient of \(W_2\) in \(g_i\) matters. Suppose
+in a smooth frame with parameter \(s\) the source has leading
+term \(c_i s^{-6}W_0\,ds\) and the off-diagonal elliptic
+connection coefficient is \(b_1s+O(s^2)\). The pole
+elimination gives a leading \(W_2\) coefficient
+\(4c_i b_1^2/(3s)\) and the middle derivative
+\(w_{i,3}=4c_i b_1^3\). Consequently
+\[
+  \operatorname{Res}_s U_i
+       =\frac{Q(W_2,W_3)\,w_{i,3}^2}{3b_1}.
+\]
+Here \(w_{i,3}\) is in the same physical convention as
+\(Q\). A cover of order \(e\) divides the residue by \(e\)
+when it descends. As for the mixed term, higher poles
+of \(J_i\) cancel against those in \(L_i\) and the exact
+shift \(dS\). The sole remaining local correction is
+\(\operatorname{Res}U_i\log s\), with the sign of an
+addition to \(L_i+I_i\). At the multiplicative cusps
+the affine-split Deligne lift has no poles and the same
+boundedness proof as in the mixed case applies.
+
+The following table retains the rational coefficient \(C\)
+in residues \(R=C/(2\pi\mathrm i)\). The middle derivative
+values in the table use the algebraic frame. They are
+divided by \((2\pi\mathrm i)^3\) for the analytic lift
+while \(Q(W_2,W_3)=(8\pi\mathrm i)^5/10\), so the omitted
+common analytic factor is just \(1/(2\pi\mathrm i)\).
+
+| Point | Cover order | \(b_1\) | \(w_{A,3}^{\rm alg}\) | \(w_{B,3}^{\rm alg}\) | \(C_{AA}\) | \(C_{BB}\) |
+|-------+-------------+---------+-----------------------+-----------------------+------------+------------|
+| \(u=\infty\), \(s=1/u\) | 1 | \(-1/2880\) | \(75/64\) | 0 | \(-135000\) | 0 |
+| \(u=0\), \(s=u\) | 1 | \(-1/56687040\) | 0 | \(-25/46656\) | 0 | \(-5000/9\) |
+| \(u=p\) or \(-p\), \(p=\sqrt{27}\), \(s^6=z+27\) | 6 | \(-1/5184\) | \(-45/64\) | \(-w_{A,3}^{\rm alg}/(3u)\) | \(-14580\) | \(-60\) |
+
+At infinity \(s^{-1}\omega,s\eta\) are the minimal
+elliptic forms. From the leading source coefficient
+\(a=[X^5]P_*(X)=223948800000\), the leading scalar \(c_A\)
+is \(-a/32\). The off-diagonal connection coefficient is
+\(-s^{-4}b(1/s)\), giving the first \(b_1\) in the table.
+At zero the polynomial frame is already minimal. Here
+\(c_B=a\,729^5/(3^7\cdot864)\) by reciprocal transport,
+and \(b_1=-1/(18\cdot5\cdot729\cdot864)\). At type II the
+two values follow from the scaled incidence normalization
+and the reciprocal source. The sign of either common
+source orientation cannot affect the self residues.
+[[file:picard-fuchs.org][Connection and reciprocal transport]],
+[[file:stage-b-cusp-incidence.org][Type II normalization]],
+[[file:stage-b-secant.org][Chordal frame]].
+
+For the AA term the local supplements are the two
+type II logarithms and the logarithm in \(s=1/u\) at
+infinity. For BB they are the two type II logarithms
+and \(\log u\) at zero. The individual residue sums
+do not vanish. In the convention where \(R=C/(2\pi\mathrm i)\),
+the uncorrected self potential has log coefficient \(-C\).
+The global smooth curvature masses of the two self
+terms are therefore \(-164160\) and \(-6080/9\),
+respectively. These follow by integrating the current of
+the uncorrected single-valued imaginary potential, whose
+atomic masses are the negatives of those residue coefficients
+summed pointwise. Their ratio is \(243\). In particular
+one cannot remove all atoms of a single self potential
+and retain a compact-base potential for its smooth
+curvature.
+
+* The combined continuation
+:PROPERTIES:
+:ID: org:01a243a0-7a06-739a-875b-7fca356f6968
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+At each type II point \(C_{AA}-243C_{BB}=0\).
+The combined residue at zero is \(+135000/(2\pi\mathrm i)\)
+and the one at infinity is its negative. Thus for
+\(L_D=L_A-243L_B\) and \(J_D=J_A-243J_B\) add
+\((135000/(2\pi\mathrm i))\log u\) to \(L_D+I_D\),
+where \(dI_D=J_D\). The imaginary part then has
+zero increment on every small loop and is bounded
+at all punctures. The only possible imaginary
+increments before the correction are from the displayed
+logarithms, whose periods are real because their residues
+are purely imaginary. Comparison with the normalized
+Fricke-odd Green potential gives
+\[
+ h_{D,\rm can}(7)=
+ -2\pi\,\operatorname{Im}
+ \left(L_D(7)-L_D(u_0)-\int_7^{u_0} J_D\right)
+ +135000\log(7/\sqrt{27}).
+\]
+The last term is approximately \(40228.8816671751\).
+It can cancel a large contribution from the other terms
+and is not a numerical value of the potential.
+The endpoint lifts and their imaginary-constant calibration
+are the same as for the mixed computation. The added
+integral \(J_D\) is a linear row in the same augmented
+system once the elliptic periods are transported.
+
+At \(u=7\), let the canonical difference-frame function
+restrict, in the corresponding tensor power, to
+\(\lambda_D f_{AA,7}/f_{BB,7}^{243}\).
+Then the difference of the specified real local entries is
+\(h_{D,\rm can}(7)+\log|\lambda_D|/7680\).
+Here \(\lambda_D\) is a rational scalar, or a rational
+power of one if tensor powers were used. The target Gauss
+normalizations can recover it from a concrete canonical
+function and its arithmetic specialization. They are
+not supplied by the first-order normal functions or by
+the relative CM ratio. The exact finite correction to the
+global arithmetic difference in the prescribed C1339
+frames is \(-(13392/5)\log 11\), about
+\(-6422.5226986632\). This is separate from the unknown
+local frame comparison.
+[[file:../C1339/report--heights-consolidated.org][Finite height matrix]].
+
+* A separate convention for the two individual diagonals
+:PROPERTIES:
+:ID: org:01a243a0-7a06-739a-875b-7fc9499511d7
+:ADDED: [2026-12-04 Fri 17:35]
+:END:
+
+One can choose an individual AA potential supported by point masses
+of \(82080\) at each of \(u=\pm\sqrt5\), with no other masses, and
+set its value at infinity to zero. To realize the frame, the
+difference between these stipulated masses and the masses of a
+rational starting frame is a rational divisor of degree zero.
+Indeed both totals must equal \(164160\), from the smooth
+curvature calculation. After clearing denominators it is a
+principal divisor on \(\mathbf P^1\). The corresponding rational
+tensor multiplier moves the masses. The specialized divisor
+vanishes at infinity, so the remaining rational scalar can make
+the regular restriction there equal to one.
+[[file:stage-b-diagonal-anchor.org][Zero diagonal anchors]].
+
+In the Chen expression the global supplement for this AA
+convention is
+\[
+       \frac{-14580\log(u^2-27)+82080\log(u^2-5)}{2\pi\mathrm i}.
+\]
+Its log residue at infinity is
+\(-2(-14580+82080)/(2\pi\mathrm i)=-135000/(2\pi\mathrm i)\).
+It removes the type II and infinity poles and gives the stipulated
+atoms at the two remaining cusps. Define the BB potential by
+Fricke transport of this AA convention divided by \(243\).
+This puts its masses at \(u=\pm27/\sqrt5\) and sets its value at
+zero to zero. These choices obey the relative CM ratio in the
+transported frame. For their individual difference \(h_D^{\rm ind}\),
+the atom-free convention above instead satisfies
+\[
+       h_{D,\rm can}=h_D^{\rm ind}+82080\log|z/27|.
+\]
+The extra logarithm removes the positive masses at the poles
+of \(z\) and the negative masses at its zeros. It is zero at
+the chosen CM point. Like the relative frame, these individual
+potentials need a separate arithmetic comparison to the
+specified target functions.
