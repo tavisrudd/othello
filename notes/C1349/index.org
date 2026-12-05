@@ -95,11 +95,25 @@ rank-two submodule of the seven-adic Selmer lattice. The complementary
 rank and analytic order remain open. [[file:graphs/README.org][Graph certificates and replay]] ·
 [[file:report--second-fibre-feasibility.org][Updated feasibility report]].
 
-** TODO Evaluate the central value at u = 3/2
+** DONE Evaluate the central value at u = 3/2
 :PROPERTIES:
 :ID: org:01a244aa-f5b3-741a-a683-759378868a75
 :ADDED: [2026-12-04 Fri 22:26]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 23:43] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+The two 1,890,058,240-term smoothings give −2.7429737044783641 × 10⁻⁹
+and −4.0479485972103121 × 10⁻⁹. Both round to zero at eight decimal
+places. The difference of 1.305 × 10⁻⁹ measures numerical stability;
+there is no total certified error bound at this cutoff. The result supports
+the rank-at-least-two prediction and leaves exact vanishing open.
+All eight workers succeeded in 21 min 47 s with largest worker RSS 24,320 KiB.
+[[file:central/full-result/merged.txt][Result]] · [[file:central/full-result/replay.sh][Replay of the terminal records]] ·
+[[file:central/README.md][Full-run recipe and error boundary]].
+
 The supervisor authorized this central-value test alone. The direct
 eight-digit SYMPOW recipe uses 1,890,058,240 terms with two smoothing
 parameters. A linked Ergodis/SYMPOW streaming prefix of 10,000,000
