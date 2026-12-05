@@ -1,0 +1,111 @@
+#+title: A direct ball enclosure for the type-II diagonal anchor
+#+date: 2026-12-04
+
+The exact-source, no-loop calculation certifies
+
+  |h_AA(−27) + 69984 log 3| < 1·10⁻¹²⁵.
+
+The computed upper bound is in [[file:direct-ball-certificate.txt][the deterministic ball transcript]]. The
+potential uses the auxiliary AA frame with the specified multiplicative
+boundary charges and h_AA(∞)=0. BB is its Fricke partner divided by 243.
+The transcript also encloses both entries at u=7. These values do not
+include the separate comparison with the C1339 target-normalized functions.
+The geometric source, full-trace scale and physical Tate normalization are
+those of [[file:../stage-b-trace.org][the branch-trace calculation]]. The inequality alone is not an
+exact equality; it combines with an independently proved arithmetic
+separation bound only after the constant and frame are identified.
+
+* Regular type-II gauge
+
+Put p=√27>0, u=p+r⁶ and use the scaled elliptic frame
+e′=r e, f′=f/r. With D=TLM=r⁶D₀, the three elliptic connection entries
+are
+
+  a_r=(D₀+6a_N)/(rD₀),  b_r=6r b_N/D₀,
+  c_r=6r³ c_{N,0}/D₀,       c_N=r⁶c_{N,0}.
+
+The constant term of D₀+6a_N cancels identically: the two terms are
+64pT(0)L(0) and its negative. The source is r⁻⁶F(r)e′⁵dr with F even and
+regular. Write the connection rC₁+r³C₃+⋯. The polar recurrence
+
+g₅=F₀W₀/5,   g₃=(F₂W₀+C₁g₅)/3,
+g₁=F₄W₀+C₁g₃+C₃g₅,
+
+makes g=r⁻⁵g₅+r⁻³g₃+r⁻¹g₁ lie in F⁰ and makes α+∇g regular. Direct
+substitution proves the coefficients of r⁻⁶,r⁻⁴,r⁻² vanish; parity
+removes the other negative powers. The interval contains-zero checks in the
+code guard this exact cancellation; they are not used to infer it.
+
+For the exact source and the 1000-scaled frame, exact rational arithmetic
+gives
+
+  b₁=−15625/39204,   F₀=770301940419/6103515625,
+  (g₁)₂=(4/3)F₀b₁²=2673/100,
+  (1536/5)(g₁)₂² b₁=−87480.
+
+With the physical Tate and cup factors this is
+Res_r Q(g,∇g)=−87480/(2πi), six times the base residue. The program checks
+these exact rational identities independently of interval overlap. It
+subtracts this principal term before integrating; the vanishing constant in
+the residual numerator follows identically from the definition of b₁.
+The remaining explicit real logarithmic correction between u=7 and u=p is
+−14580 log(2p/(7+p))+82080 log(1/2).
+
+* No-loop origin and equianharmonic periods
+
+The regularizing section g is equivariant for type-II deck action. After a
+real flat shift removes the affine monodromy, the imaginary part of the
+difference from the actual regular primitive is invariant under the type-II
+monodromy, which has no fixed vector. A possible flat F³ ambiguity also
+vanishes: a nonzero binary quintic cannot be divisible by the cubes of two
+distinct Hodge lines. Thus the regular primitive can be initialized at zero
+for this height difference. A real flat shift changes the combined Chen
+potential only by a constant, which cancels between endpoints.
+
+At r=0 the scaled elliptic equation is y²=x³+B₀ with B₀>0. Let e₁<0 be its
+real root, e₂=e₁ζ and e₃=e₁ conjugate(ζ), ζ=exp(2πi/3). Then
+m=(e₂−e₃)/(e₁−e₃)=exp(iπ/3). The complete elliptic integrals K(m),E(m)
+are continued from m=1/2 avoiding their cuts; arg(e₁−e₃)=−5π/6 and the
+chosen square root has argument −5π/12. The Legendre relation fixes the
+second-kind period and the sign of the symplectic determinant, which the
+code also checks to contain 8πi. These are the standard
+[[https://dlmf.nist.gov/23.6.iv][Weierstrass elliptic-integral conventions]].
+
+The path goes from r=0 to the positive sixth root above u=7, changes to the
+regular infinity gauge, and continues to s=1/u=0. The other real target
+and its BB partner use the same detoured infinity path as the earlier
+[[file:../stage-b-diagonal-balls/README.org][diagonal computation]]. The canonical potential is single-valued in the
+base, so another sixth-root coordinate changes the local frame but not the
+cusp value. Deck invariance gives the same AA value at u=−p.
+
+* Enclosure and replay
+
+Every local Taylor disc has radius R=4 in its normalized step coordinate;
+the implementation rejects R outside 2≤R≤4. Positivity of a lower bound
+for the full shifted denominator is asserted on every disc. Cauchy tails
+are bounded by 2·4⁻²⁶⁰, while the periods, degree-five tensors, regular
+primitive and cup integral propagate their balls separately. The exact
+candidate source avoids the costly Betti-cocycle fit. The run uses 240
+decimal digits, order 260, 138 cusp steps, 122 infinity steps and 109
+reciprocal steps. The transcript labels the latter two entries =AA at 7=
+and =BB at 7= and separately prints their internal ball radii. The order-100 pilot returned a
+2.13·10⁻³⁶ bound with the same implementation. This is a precision control,
+not an independent proof program.
+
+From the Othello root:
+
+#+begin_src sh
+bash notes/C1341/stage-b-cusp-anchor/replay.sh
+#+end_src
+
+The manifest pins the shared task-owned period, Chen and infinity code as
+well as this runner and both transcripts. The replay runs Python-FLINT
+0.9.0, asserts the 10⁻¹²⁵ target and compares the deterministic transcript.
+The independent [[file:precision.txt][midpoint control]] uses the Betti-cocycle origin and
+finds log|c|=537477120 log 3, equivalently h_AA(−27)=−69984 log 3, as a
+PSLQ candidate. Its many displayed digits are heuristic; the rigorous
+inequality is the direct ball result.
+
+If the normalized rational function restricts to a nonzero constant c on
+the good type-II fibre, log|c|=−7680h_AA(−27). The constant-fibre and
+arithmetic frame comparison are additional geometric inputs.

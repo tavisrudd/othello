@@ -14,3 +14,6 @@ for manifest in "$card"/stage-b-*.sha256; do sha256sum --quiet -c "$manifest"; d
 bash "$card/stage-b-periods/replay.sh"
 for mode in mixed chen chen-control; do bash "$card/stage-b-periods/replay.sh" "$mode"; done
 bash "$card/stage-b-diagonal-balls/replay.sh"
+for bundle in rigid-cup degree anchor-bound anchor-separation cusp-anchor mixed-precision cm-control target-height; do
+    bash "$card/stage-b-$bundle/replay.sh"
+done

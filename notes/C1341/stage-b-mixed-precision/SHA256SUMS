@@ -1,0 +1,5 @@
+f2288d5893adfa012a91b7eea7265ccdbdf349b1d3daed3c44be30449a86e619  notes/C1341/stage-b-mixed-precision/precision.py
+4e5324e99650ba93b8804d4e632b665dca6c6716749d807a7e54021486335889  notes/C1341/stage-b-mixed-precision/certificate.txt
+224f633abee9a5f66636bb62f38bd23fbe5278e95d4fbdf96a624ac3a19b1337  notes/C1341/stage-b-periods/periods.py
+73d61f8e32e31581352516c4956d028175cf761243db33a04de1500ac16e4159  notes/C1341/stage-b-periods/chen.py
+529c1813c08ebda0112fdc6ba315fab3c0638525912007583265a0ae74ce2c6e  notes/C1341/stage-b-mixed-precision/replay.sh

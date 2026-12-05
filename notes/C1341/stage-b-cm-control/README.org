@@ -1,0 +1,59 @@
+#+title: Midpoint CM diagonal and mixed zero-arc controls
+#+date: 2026-12-04
+
+The auxiliary AA and one-way Fricke BB frames give the following midpoint
+values at z=27:
+
+  h_AA ≈ −157028.4817534972630723631505463745408587,
+  h_BB ≈ −646.2077438415525229315355989562738306943.
+
+These are numerical controls, not ball enclosures or C1339 target-frame
+heights. The initial value at u=7 is the previously enclosed AA value in
+[[file:../stage-b-cusp-anchor/direct-ball-certificate.txt][the direct diagonal transcript]]. The cusp-origin period construction
+uses the exact candidate source and requires no new monodromy calibration.
+The four independent upper/lower and bend-3/bend-5 continuations give the
+same displayed values. Order 70 and order 100 give the same displayed
+midpoints; within-run path differences fall from about 2.7·10⁻⁴⁰ to
+6.6·10⁻⁵⁹. The printed narrow intervals are formatting artifacts after
+midpoint recentering and are not error bounds.
+
+At u₀=i√27 the Fricke involution −27/u fixes u₀, while the other lift
+27/u sends it to −u₀. The BB value above is defined as
+h_AA(−u₀)/243. The comparison h_AA(u₀)−243h_BB(u₀) is therefore a
+numerical check of the two conjugate transports and deck-evenness, together
+with the chosen Fricke frame. It is not an independent direct integration
+of BB curvature; the ratio is built into the frame definition. The
+independent global CM isogeny identity has its own exact proof.
+
+* Mixed mesh
+
+=mesh.py= initializes A in the same cusp-origin basis, transports it to
+27/7 and uses the degree-three elliptic map to construct B at u=7. The
+resulting matrix in this period basis is
+
+  [ −1  −1 ]
+  [  1  −2 ],       determinant 3.
+
+The computed midpoint matrix is checked to within 10⁻³⁰ before its entries
+are rounded to these integers. After anchoring the mixed potential at
+u=i√27, a Chen integral evaluates the seven points
+u=i·{1,2,3,4,5,6,8}. Their corresponding z-values all lie in the real zero
+arc 5<z<729/5. The largest absolute mixed midpoint is 1.3·10⁻³⁶ at order
+70 and 3.9·10⁻⁵⁵ at order 100. Anchoring at CM is imposed, so the mesh
+checks continuation and the zero-arc symmetry away from that point; it is
+not an independent measurement of the CM constant. The exact norm-one
+symmetry proves the vanishing independently of these midpoint tests.
+
+* Replay
+
+From the Othello root:
+
+#+begin_src sh
+bash notes/C1341/stage-b-cm-control/replay.sh
+#+end_src
+
+The replay verifies the manifest and both diagonal and mesh outputs at the
+two listed precisions. It uses Python-FLINT 0.9.0 and mpmath 1.3.0 and
+imports existing task-owned cusp, period, Chen and diagonal code. These
+outputs are empirical controls; the replay does not propagate truncation or
+initial-state errors.

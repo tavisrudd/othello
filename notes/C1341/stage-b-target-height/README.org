@@ -1,0 +1,30 @@
+#+title: Stage B target heights and the prespecified recognition test
+
+This bundle reads the high-precision canonical Green intervals, verifies
+that they overlap the earlier enclosures, checks that the
+cusp enclosure meets the integral separation threshold, and converts
+the entries to the arithmetic frames. All log corrections are computed
+with outward-rounded Arb arithmetic. The details of the
+frame calculation and the hypotheses underlying the geometric pairing
+are linked from the [[file:../report--stage-b.org][Stage B report]].
+
+The sole nonzero finite term is \((496/45)\log 11\) on BB. The determinant
+uses the /total/ BB height. The returned interval is rounded outward again
+to decimal rational endpoints for the unmodified C1339 comparator.
+The program uses the pre-existing certified interval for
+\(L''(3)/(2\Omega)\) and the three prespecified thresholds. A final line
+compares the recognized center with the earlier higher-precision PARI
+approximation. That separate agreement inherits the numerical status
+of the PARI digits. Neither value establishes exact rationality.
+
+Replay from the Othello root:
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c bash notes/C1341/stage-b-target-height/replay.sh
+#+end_src
+
+The native Ergodis integer and congruence checks precede this step.
+The local frame-order SMT-LIB2 check separately verifies the integer
+factors from the intersection degree, midpoint and reciprocal norm.
+Arb supplies the transcendental ball arithmetic. The comparison uses the
+existing C1339 rational-band implementation so its candidate set is
+identical to the one recorded before any measurement.

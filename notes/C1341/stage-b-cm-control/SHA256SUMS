@@ -1,0 +1,15 @@
+a9d1819afcc899593a06603d451bc9939fafe4c8abb9fc41a69ac5009b2288c5  notes/C1341/stage-b-cusp-anchor/run.py
+d0abe9878efe4616c71b2bdebd14e4fef26ce429e0410e4a77a3d331e0d779bb  notes/C1341/stage-b-cusp-anchor/direct.py
+e0c260d9fa1385a6ae4a613558da24cc566e5b81f3ce3a20ef413bd9b426bf70  notes/C1341/stage-b-cusp-anchor/direct-ball-certificate.txt
+b0a3574dd56fc8b3d948e3f3bb9aa99ab0cc8e26bb42c9b8c38b095fa70daa50  notes/C1341/stage-b-diagonal-balls/infinity.py
+a6c79e1dab359d7745e309e136a83f046305319da76f1c4730fe49f469b661a8  notes/C1341/stage-b-diagonal-numeric/run.py
+224f633abee9a5f66636bb62f38bd23fbe5278e95d4fbdf96a624ac3a19b1337  notes/C1341/stage-b-periods/periods.py
+73d61f8e32e31581352516c4956d028175cf761243db33a04de1500ac16e4159  notes/C1341/stage-b-periods/chen.py
+329612eea0dbd5a659ae045455752904c1c59a5e4779a6c4aec0ca12068c6b93  notes/C1341/stage-b-cm-control/check.py
+0eb4c9baee76ecba9546a1120794a9634211d80eca5ea7348363a701cace258f  notes/C1341/stage-b-cm-control/mesh.py
+524fe9332f4dc3502716bf37a6404b552bdbc7cc46fddab0fc35de500c430b9a  notes/C1341/stage-b-cm-control/output.txt
+b46782af9a1110d5ddb1eea65359aa00346cfcba540c62c61368bddaf1a99544  notes/C1341/stage-b-cm-control/control.txt
+d7b030a08507ad2127d00b45db6d316ecb3d44d62b98ce7c9433607201ea2a00  notes/C1341/stage-b-cm-control/mesh-output.txt
+c1456bc7a2dbcfa4f0d228c46b6b64356c88073739fbd8f774196f41df358644  notes/C1341/stage-b-cm-control/mesh-control.txt
+f99405d1cd2fe8d34660d1bcbbfdd315d78590718639c14d6f09e75359d95da7  notes/C1341/stage-b-cm-control/README.org
+243503464d69a17ad25970c36b5aaee9d326fd20409898ba7057cc38bb9f7703  notes/C1341/stage-b-cm-control/replay.sh

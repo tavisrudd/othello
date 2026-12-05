@@ -1,0 +1,13 @@
+e0bfebd0983be89163a27f4cfea73ca883668ae0d1466bab4264c4191dec7f60  check.py
+f2271e5613c399e6260ea4e89f1c44036bc562317d0a649bce48375eb4ea6a0c  replay.sh
+0b6787dba76def593fe3e93d7f8605affa3cff495eb0cce95886bafaebe3a448  frame-orders.smt2
+c2bfef8626bd4f89a5cd628c3705a888a8c73d4ef58a0cf2ccf2f8d91f0ee964  solver.txt
+23047c80ca758e88b45d194e9a739674c4c91c56e09c535ab3c0d60651703697  certificate.txt
+c3d70710ace6e3ae9dd7ce162ec72e9a41e86827bbb62d388d1aef5a6ffcf646  ../stage-b-periods/chen-certified.txt
+8e943fae2ffab1408e98d2aa7f1643c04affdd53e4a72c2f365282ae97f7cc86  ../stage-b-diagonal-balls/certificate.txt
+e0c260d9fa1385a6ae4a613558da24cc566e5b81f3ce3a20ef413bd9b426bf70  ../stage-b-cusp-anchor/direct-ball-certificate.txt
+4e5324e99650ba93b8804d4e632b665dca6c6716749d807a7e54021486335889  ../stage-b-mixed-precision/certificate.txt
+9d6a67b0fefe60902e70c07ab9f4fc52808d65314f2e317771007832ed63f419  ../stage-b-anchor-separation/certificate.txt
+cf81f86f22d544450f4a2bb37983e144bc15474feb9176b8b3f3abcd5320423f  ../../C1339/stage4d-recognition/recognize.py
+a42c73f6e23f2df81ac5754d8a041aad8a6d20d16e27b45dfa35821a4a5a92ce  ../../C1339/stage4d-recognition/period.txt
+f41942b13de26d259d7d4d6e16dcf811b937a93280718142236726acbb44ed17  ../../C1339/verification/replay.stdout

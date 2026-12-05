@@ -1,0 +1,12 @@
+loop 5.000000000000000 steps 77 monodromy [[1, 0], [-1, 1]]
+loop 27.00000000000000 steps 89 monodromy [[2, 3], [-1, -1]]
+loop 145.8000000000000 steps 134 monodromy [[1, 3], [0, 1]]
+infinity based value: [-115676.141048324821109479 +/- 3.98e-19]
+gauge residue: [13922.874421679003973 +/- 6.20e-17]j
+expected residue: [13922.874421679003973 +/- 6.20e-17]j
+MIDPOINT ONLY; no propagated error
+AA cusp: [-76885.282410148988642604842660786038914049979198667297630200848245 +/- 2.87e-61]
+log|c|: [590478968.90994423277520519163483677885990384024576484579994251452 +/- 3.81e-57]
+heuristic PSLQ coefficient cap 100000000 : None
+heuristic PSLQ coefficient cap 10000000000 : [1, 0, -537477120, 0]
+heuristic PSLQ coefficient cap 1000000000000 : [1, 0, -537477120, 0]

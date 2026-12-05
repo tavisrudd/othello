@@ -1,0 +1,306 @@
+#+title: C1341 Stage B — branch derivatives, Green values and the target frame
+#+date: 2026-12-04
+
+* Result at 176c2
+:PROPERTIES:
+:ID: org:01a243ed-8e3b-7671-9733-4f1fe72a576c
+:ADDED: [2026-12-04 Fri 18:59]
+:END:
+
+The one-variable Green calculation gives the following archimedean
+heights for Paper B's two rational cycles at \(u=7,z=-11\), in C1339's
+arithmetic frames. In Paper B the half-trace is applied to the doubled
+marked class \(Z_s=\Pi(1-[-1]_*)Y_s=2\Pi Y_s\). Its two generators
+are precisely the projected full traces used here. The sole nonzero
+finite contribution is \((496/45)\log 11\) for BB. Each number in this
+table has absolute error below \(6\times10^{-31}\), including display rounding.
+
+| Entry | Archimedean | Sum over all places |
+|-------+-------------+---------------------|
+| AA | -115676.141048324821109479050292129084 | same |
+| AB | -959.761219723100014688178837902419 | same |
+| BB | -1144.579728876105131953396072705621 | -1118.149594313705314401068872379605 |
+
+The absolute determinant is \(128422088.586074980635318793783315941915\) to the same precision.
+The prespecified BSD-style comparator gives MISS at heights 10 and 100,
+then HIT in exactly one of the 491 bands at height 1000. Its center is
+\[
+ q_0=\frac{1}{10\,903\,552}=\frac{1}{2^{13}11^3}.
+\]
+This uses the previously certified bracket for
+\(\kappa=L''(\operatorname{Sym}^5 E,3)/(2\Omega)\). The earlier,
+higher-precision PARI approximation for \(\kappa\) agrees with \(Rq_0\)
+to all 31 significant digits reported in both working precisions. The bounded-search witness \(x=1/405,\ j_5=0,\ k_2+j_2=-14\)
+labels a band. It does not determine a local Tamagawa exponent.
+Substitution of the proposed center into the C1339 formula would require
+\(I^2/s=2^{14+k_2+j_2}3^4 5^{1+j_5}\), with \(I\) the global saturation
+index and \(s\) the product of the finite Sha orders.
+
+The height computation uses no \(L\)-value, Tamagawa ratio or comparison
+band to select its source, frames or cusp constant. Exact rationality of
+\(\kappa/R\) and its identification with the conjectural arithmetic
+factor remain open. The new geometric comparisons await independent
+review.
+[[file:stage-b-target-height/certificate.txt][Outward enclosures and unchanged C1339 comparator output]] ·
+[[file:../C1339/report--bsd-recognition.org][Prespecified cohorts and allowed local factors]].
+
+* What the two branch derivatives determine
+:PROPERTIES:
+:ID: org:01a243c7-c03d-7442-83e4-3c036c5ad980
+:ADDED: [2026-12-04 Fri 18:18]
+:END:
+
+For the full marked Fano trace A on the icosahedral pencil, the middle
+derivatives at the chordal and five-cusp degenerations are respectively
+\(75/64\) and \(-45/64\). These are exact geometric calculations in the
+elliptic algebraic de Rham convention with trace 4. In the parameter
+\(X=u^2\), they give
+\[
+ [X^5]P_*=223948800000,\qquad P_*(27)=1346200212461322240.
+\]
+The second evaluation is at the singular member \(z=-27\). The smooth CM
+anchor has \(z=+27\) and \(X=-27\). This distinction matters for both the
+scale and the height test.
+
+The two derivatives and Betti reality determine the source exactly:
+\[
+ C(z)=z^5+287z^4+13810z^3+278550z^2+1792125z+1366875,\qquad
+ P_*(X)=11664(X-5)^5 C\!\left(\frac{5X-729}{X-5}\right).
+\]
+This identification combines a geometric denominator bound with a certified
+interval. The separate Cartier prime search discovered the candidate.
+An independent Betti calculation also recovers all eighteen rational
+cocycle coordinates in the infinity gauge. The source is for the full
+trace with \(Q_E(\omega,\eta)=4\). The second source follows from the
+reciprocal transport in the [[file:picard-fuchs.org][period equation]].
+
+| Input or result | Status and evidence |
+|-----------------+---------------------|
+| Ordinary Jacobian-ring test | Proved limitation. The ambient rank-two directions span the tangent space. Restriction to the projected pencil gives a zero test kernel. Two native finite-field rank replays on the actual pencil check the ambient and restricted ranks. [[file:stage-b-jacobian.org][Jacobian ring]] |
+| Chordal derivative | Exact derivation from the reduced limit \(W_2\), secant incidence velocity, regular contracted class and ordered-square trace. The sum over ten placements is \(-25/24\). [[file:stage-b-secant.org][Secant chart]] · [[file:stage-b-trace.org][Two traces and conventions]] |
+| Five-cusp derivative | Exact derivation from the ten multiplicity-one product surfaces, the actual marked incidence charts and a cutoff at their intersections. [[file:stage-b-cusp.org][Central cycle]] · [[file:stage-b-cusp-incidence.org][Incidence and multiplicities]] |
+| Rational candidate | Forty-two training primes and twenty holdouts. Independent Hasse-invariant interpolation uses point counts. Native Ergodis supplies null spaces and congruence lattices. Exact arithmetic and SMT-LIB2 exclude independent vectors in the tested box. [[file:stage-b-cartier.org][Cartier method]] · [[file:stage-b-smt.org][Box certificate]] |
+| Betti identification | Imported Hodge reality plus the two geometric derivatives. A validated full-column-rank period system determines the other four complex coefficients. The monic candidate differs by at most \(5.69\cdot10^{-49}\) per coefficient in the \(z\) chart. This is an enclosure. [[file:parabolic.org][Hodge plane]] · [[file:stage-b-periods.org][Fit and continuation bounds]] |
+
+The denominator argument uses the arithmetic Gauss point at each prime.
+After the rational substitution \(z=t+64/t-11\) there is one generalized
+Weierstrass equation whose discriminant is a Gauss unit everywhere. Its
+Kodaira–Spencer coefficient in an integral basis is \(-z'/z\), also a
+unit everywhere. The third Chern class of the closure of each cycle
+provides an integral filtered lift of twice its characteristic-zero class.
+The signed projector clears with \(3840\). Three successive eliminations
+in the filtered Gauss–Manin complex divide only by \(3b,4b,5b\). Even
+allowing another \(5!\) for the symmetric-power basis bounds the raw
+polynomial denominators by \(55{,}296{,}000\). The validated errors on
+the four raw middle coefficients are below \(1.795\cdot10^{-38}\) each,
+so they isolate the candidate integers. The exact leading coefficient
+and evaluation at 27 then fix the constant. This argument uses no
+assumption that all sampled primes are good for a rational primitive.
+[[file:stage-b-filtered-cycle.org][Integral filtered class and comparison with the normal function]] ·
+[[file:stage-b-denominator.org][All-prime chart and separation bound]] ·
+[[file:stage-b-betti/README.org][Integral Betti monodromy]].
+
+Independently, the \(7^3\) Frobenius eigenspace in the ten-dimensional
+parabolic summand is a line. This agrees with the nonzero class of C1333.
+The two source variations have opposite deck parity, and reciprocal
+transport preserves nonvanishing. [[file:stage-b-frobenius.org][Frobenius and the scope of uniqueness]].
+
+* The hard tests and the Green solution
+:PROPERTIES:
+:ID: org:01a243c7-c03d-7442-83e4-3c02751f28d1
+:ADDED: [2026-12-04 Fri 18:18]
+:END:
+
+At \(z=27\) normalize each diagonal CM function at the finite potentially
+good Gauss points after taking a common tensor power. Comparing one
+function with the isogeny norm of the other then gives a unit of
+\(\mathbf Q(\sqrt{-3})\), of complex absolute value one. The isogeny
+has degree \(3^5\), so \(h_{AA}=243h_{BB}\) there. These normalizations
+can be imposed simultaneously with the seed specializations by rational
+interpolation. The mixed function has deck norm one, which gives
+\(h_{AB}=0\) on the entire real zero arc. Both tests are exact. Neither
+uses a fitted constant at the seed. Separately the signed divisors
+specialize to zero for AA at \(u=\infty\) and BB at \(u=0\), so their
+regularized rational functions may be set to one there. In the individual
+frames used for the numerical integration BB is the one-way norm partner
+of AA. Fricke fixes the CM point, so these frames satisfy the same
+diagonal ratio there.
+[[file:stage-b-frame.org][Independent CM normalization]] ·
+[[file:stage-b-diagonal-anchor.org][Absolute diagonal anchors]].
+
+Four path continuations give CM midpoints of −157028.4817534973 for AA
+and −646.2077438416 for its one-way Fricke partner BB. This checks
+transport in the chosen frames. The factor 243 enters the construction of
+BB, so these two numbers provide no independent determination of it.
+At seven further points on the real zero arc, the largest absolute mixed
+midpoint falls from 1.3 × 10⁻³⁶ at order 70 to 3.9 × 10⁻⁵⁵ at order
+100. These empirical checks use the zero CM anchor. The exact vanishing
+on the intervening arc follows from the deck symmetry.
+[[file:stage-b-cm-control/README.org][CM and seven-point arc controls]].
+
+The one-variable solution integrates the transported Abel–Jacobi lift
+along a single complex path. With the Tate-normalized alternating pairing
+\(Q\), holomorphic lifts \(v_i\), and their real Hodge representatives
+\(\sigma_i\), set \(L=\operatorname{sym}Q(v_i,\sigma_j)\) and
+\(J=\operatorname{sym}Q(v_i,dv_j)\), where sym denotes the mean over the
+two index orders. The imaginary part \(-2\pi\operatorname{Im}(L+\int J)\)
+has the prescribed smooth curvature. Local residue calculations remove
+the gauge poles and prescribe the logarithms of each Green function.
+One type-II monodromy loop fixes the imaginary flat offset. All real
+flat changes cancel from endpoint differences.
+[[file:stage-b-chen.org][Single-path identity]] ·
+[[file:stage-b-diagonal-chen.org][Diagonal residues and mass balance]].
+
+For AB use the rational norm-one frame with zero boundary masses and
+zero CM value. For AA put two masses of \(82080\) at \(u=\pm\sqrt5\)
+and set the infinity value to zero. For BB take the Fricke pullback of AA
+divided by 243. With those choices, at \(u=7, z=-11\) the enclosures are
+
+| Entry | Midpoint | Absolute radius |
+|-------+----------+-----------------|
+| AA | −115676.141048324821109479 | \(4.01\cdot10^{-19}\) |
+| AB | −1305.05813900606537303 | \(4.36\cdot10^{-18}\) |
+| BB | −940.99453599686466842825 | \(3.13\cdot10^{-21}\) |
+
+These are numerical certificates conditional on the geometric identification,
+Tate convention and named frames. They propagate the fitted coefficient
+intervals through the ODE, including the regularized infinity limit. The
+mixed form also has an independent continuation-path control. The smooth
+curvature masses integrate to \(-164160,0,-6080/9\), in AA, AB, BB order.
+In particular the mixed entry's zero mass does not permit removing the
+self-pairings' boundary terms.
+[[file:stage-b-periods/chen-certified.txt][Mixed enclosure]] ·
+[[file:stage-b-diagonal-balls/README.org][Diagonal regularization and remainder bounds]] ·
+[[file:stage-b-diagonal-balls/certificate.txt][First diagonal enclosures]].
+The exact-source fixed-frame and direct cusp transports refine all three
+values and agree with the original intervals.
+[[file:stage-b-mixed-precision/certificate.txt][Three mixed path controls]] ·
+[[file:stage-b-cusp-anchor/direct-ball-certificate.txt][Independent cusp-origin diagonal values]].
+
+* Translating to the arithmetic frame at 176c2
+:PROPERTIES:
+:ID: org:01a243c7-c03d-7442-83e4-3c01a8336a53
+:ADDED: [2026-12-04 Fri 18:18]
+:END:
+
+Write \(f_{\rm can}|_7=\lambda_{ij}f_7\) with \(f_7\) the corresponding
+C1339 target function. Its real mean is the table entry plus
+\(\log|\lambda_{ij}|/7680\). The finite coefficients \(0,0,496/45\)
+of \(\log 11\) belong to that target frame. A finite mean on one fibre
+does not give the vertical order of the restriction of a family function.
+
+For AB the comparison is a rational scalar. At ordinary good primes
+source properness bounds each signed addition image over the arithmetic
+point by dimension four, below the fivefold target dimension. An integral
+Macaulay minor certificate isolates the exceptional primes. Smooth primitive
+models in characteristic three and a mixed-characteristic chordal limit
+with a degree check at seven eliminate those two primes.
+[[file:stage-b-target-content.org][Arithmetic extension and certified minors]] ·
+[[file:stage-b-content-three.org][Prime 3]] · [[file:stage-b-content-seven.org][Prime 7 and diagonal support]].
+
+The dyadic calculation identifies the two closed source Jacobians with
+the principally polarized product of five supersingular elliptic curves.
+The crucial step matches the actual finite flat kernels, including the
+nonreduced 2-primary subgroup, with the kernels of a cube-root Hadamard
+matrix and its conjugate. Minimal-surface degrees and the based \(A_5\)
+action then bound the addition images on the two entire open Gauss
+discs. Their constant orders agree on their common boundary and are
+opposite under deck. Thus \(v_2(\lambda_{AB})=0\).
+[[file:stage-b-dyadic-gluing.org][Integral gluing and proof on both open discs]] ·
+[[file:stage-b-dyadic-check/README.md][Native orbit, centralizer and kernel checks]].
+
+At eleven the original identity-vertex probe gives
+\(16v_{11}(\lambda_{AB})=I\cdot E_+\). On the exceptional line use a
+deck-even probe whose five abscissae remain generic on all
+four good or toric boundary charts. Its generic order is unchanged
+and its strict-transform order vanishes. The arithmetic trait
+dimension bound excludes horizontal intersections at the boundary.
+On a common Mumford compactification the six-node source in the
+appropriate slot has zero weighted projected tropical cycle at each
+toric cusp. Component intersection tests remove the boundary
+correction to the parabolic cup. The degree is therefore the rigid
+residue for the actual specialized classes times \(32\cdot3840\).
+The residue is \(144\bmod 11^{90}\) in the positive chart. The
+independent Bézout degree bound admits just one intersection integer,
+\(17\,694\,720\). Thus AB has the correction \(144\log 11\) at the seed.
+[[file:stage-b-eleven-integral-comparison.org][Complete exceptional-line comparison and conventions]] ·
+[[file:stage-b-rigid-cup/certificate.json][Opposite sheets and independent precision control]] ·
+[[file:stage-b-degree/README.org][Degree bound and Ergodis integer extraction]].
+
+For the diagonals, the individually normalized AA function equals one
+at the chordal fibre \(z=5\). On the sixth-root good model at \(z=-27\),
+inertia acts by inversion and the signed limiting divisor vanishes.
+The limiting function is a rational constant \(c\ne0\). The proper
+integral models show that \(|c|\) is a \(\{2,3,5\}\)-unit.
+
+| Place | \(v_p(\lambda_{AA})\) | \(v_p(\lambda_{BB})\) | Input |
+|-------+------------------------+------------------------+-------|
+| 2 | 0 | 0 | One good-model disk contains the chordal point, seed and type-II fibre. The based translations land in finite special kernels. A norm evaluated at a generic five-tuple has no zero or pole in that disk. [[file:stage-b-dyadic-anchors.org][Disk proof]] · [[file:stage-b-two-diagonal-anchor.org][Ordinate check]] |
+| 3 | 0 | \(2v_3(c)/243\) | The fine modular chart has \(xy=3\) and \(v_3(z)=6v_3(x)\). Both base-point ordinates specialize to the origin on all interior traits. The Gauss valuation is affine and the type-II anchor is its midpoint. [[file:stage-b-three-supersingular.org][Finite-flat kernels, supports and midpoint]] |
+| 5 | \(v_5(c)\) | \(v_5(c)/243\) | The good type-II chart relates the constant to the ordinary arithmetic order. [[file:stage-b-diagonal-arithmetic.org][Comparison of charts]] |
+| 11 | 0 | \(-2678784\) | The common nodal charts transfer the full Tate profiles. The one-way degree-\(243\) norm transfers the mean. [[file:stage-b-diagonal-arithmetic.org][Tate profiles]] |
+
+The Bézout height bound for the fourteen incidence and graph equations
+gives \(|v_p(c)|<2^{184}\). A path between the finite-inertia and
+chordal anchors gives
+\[
+  \big|h_{AA}^{\rm ind}(-27)+69984\log 3\big|<9.96\times10^{-133},
+  \qquad \log|c|=-7680h_{AA}^{\rm ind}(-27).
+\]
+An exact lattice inverse applied to rounded values of the three logarithms
+excludes every nonzero difference vector in the exponent box at that
+precision. Hence \(|c|=3^{537477120}\) and \(v_3(\lambda_{BB})=4423680\).
+The exponent box is why this identification is exact. The separate
+recognition of the leading-term factor has no analogous denominator bound.
+[[file:stage-b-anchor-bound.org][Arithmetic elimination and frame corrections]] ·
+[[file:stage-b-cusp-anchor/README.org][Cusp transport and analytic controls]] ·
+[[file:stage-b-anchor-separation/README.org][Exact lattice and SMT-LIB2 exclusion]].
+
+* Mystery ledger and closeout (ej and tt)
+:PROPERTIES:
+:ID: org:01a243c7-c03d-7442-83e4-3c0039da3b94
+:ADDED: [2026-12-04 Fri 18:18]
+:END:
+
+| Question | Result or decisive test |
+|----------+-------------------------|
+| Is an uncomputed scalar still hidden in the CM test? | The absolute norm comparison is one in the independently normalized CM frames. Interpolation permits the seed frames simultaneously. |
+| Does the complex continuation require a high-dimensional Fano integral? | A one-complex-dimensional transport suffices in the named frames. The conversion to the seed frame uses arithmetic geometry. |
+| What measures the arithmetic correction? | The mixed correction is one compactified exceptional-line intersection. The two diagonals reduce to the finite-inertia cusp constant and the Tate profiles. |
+| Why can an enclosure determine the cusp constant? | Its prime support and exponent box are known from geometry. The explicit inverse lattice gives a separation threshold inside that box. |
+| Why does the analogous reasoning stop for the leading coefficient? | No global bound for the saturation index or the order of the other primary Sha groups is available. The finite candidate test therefore yields evidence only. |
+| Which arithmetic consequence can test the hit independently? | Conditional on the recognized center and C1339's leading-term formula, \(2v_3(I)-v_3(s)=4\) and \(2v_5(I)-v_5(s)=1+j_5\). The nonnegative Sha orders force \(9\mid I\) and \(5\mid I\). Together with \(4\mid I\) this predicts \(180\mid I\). A smaller independently computed local saturation at either odd prime would falsify this combination of predictions. |
+| What was the strongest negative control? | Ignoring the compactification can change an open intersection degree while preserving its generic Gauss valuation. The deck-even moving probe, strict transform and weighted boundary test serve different purposes. |
+
+* Replay
+:PROPERTIES:
+:ID: org:01a243c7-c03d-7442-83e4-3bff87e78bc7
+:ADDED: [2026-12-04 Fri 18:18]
+:END:
+
+Run the index from the Othello checkout in the compiler environment
+used for native Ergodis.
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c nix shell nixpkgs#fplll nixpkgs#singular -c bash notes/C1341/stage-b-replay.sh
+#+end_src
+The first group reproduces the source and original Green enclosures.
+The second group checks the exceptional intersection at eleven, the
+Bézout height bound, the high-precision cusp and seed enclosures,
+the finite-box exclusion, and the recognition bands.
+
+Native Ergodis supplies the finite-field ranks and quotient
+calculations. Its SMT-LIB2 frontend checks the integer constraints
+in the Cartier recovery, the dyadic weight selection, extraction of
+the exceptional degree, cusp-unit separation and final frame exponents.
+The determinant and rational inverse checks also verify the integer
+exclusions independently. FLINT and Arb supply the large-integer,
+logarithm and period operations. Singular computes saturations of
+nonlinear ideals. The recognition bands use the original C1339
+implementation and analytic bracket.
+
+The geometric ingredients most important to independent review are
+the filtered integral lift of the projected source, the identification
+of the ordinary exceptional-line degree with the parabolic cup, and
+the comparison of the diagonal Gauss orders through bad reduction.
+The numerical replays test their consequences; those identifications
+use the arguments linked above.

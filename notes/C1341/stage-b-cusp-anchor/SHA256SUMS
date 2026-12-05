@@ -1,0 +1,12 @@
+224f633abee9a5f66636bb62f38bd23fbe5278e95d4fbdf96a624ac3a19b1337  notes/C1341/stage-b-periods/periods.py
+73d61f8e32e31581352516c4956d028175cf761243db33a04de1500ac16e4159  notes/C1341/stage-b-periods/chen.py
+b0a3574dd56fc8b3d948e3f3bb9aa99ab0cc8e26bb42c9b8c38b095fa70daa50  notes/C1341/stage-b-diagonal-balls/infinity.py
+a9d1819afcc899593a06603d451bc9939fafe4c8abb9fc41a69ac5009b2288c5  notes/C1341/stage-b-cusp-anchor/run.py
+54ffeef2a1a4ce5c765eae2b017e771754bf2bb7faa7e705abae5e926e6a4212  notes/C1341/stage-b-cusp-anchor/validated.py
+d0abe9878efe4616c71b2bdebd14e4fef26ce429e0410e4a77a3d331e0d779bb  notes/C1341/stage-b-cusp-anchor/direct.py
+cdab924e70d74106c4cbf6f2713d545a50944d675d034e51f1624a22a9d2f389  notes/C1341/stage-b-cusp-anchor/direct_ball.py
+8d3976b3290d89d325783db3335ffddd719ff02d96f398a91ec19522bb9bb0f1  notes/C1341/stage-b-cusp-anchor/precision.py
+495bea8fff4a58d492ac0079c660e129743479803c7968db30497c77bd3effd5  notes/C1341/stage-b-cusp-anchor/README.org
+e0c260d9fa1385a6ae4a613558da24cc566e5b81f3ce3a20ef413bd9b426bf70  notes/C1341/stage-b-cusp-anchor/direct-ball-certificate.txt
+992abecba5fdddd14007de45e2d37a363fcd70060c7b9f9ebc70216f864f2f88  notes/C1341/stage-b-cusp-anchor/precision.txt
+7b8ba4ef98f1be905a88fb8467ee40d7d25a46260ad16655ee2037503710658d  notes/C1341/stage-b-cusp-anchor/replay.sh

@@ -1,0 +1,78 @@
+#+title: High-precision mixed canonical value at the seed
+#+date: 2026-12-04
+
+The certificate evaluates the canonical mixed potential
+at \(u=7\), in the odd rational-line frame anchored
+at \(u=+i\sqrt{27}\). It certifies rounding to thirty
+decimal places by enclosing the straight, detoured,
+and reflected paths separately. The rounded value is
+
+#+begin_example
+-1305.058139006065373033098713129398
+#+end_example
+
+The straight-path internal radius is less than
+\(7.909\cdot 10^{-78}\), and the certificate prints
+its ball rounded outward to 75 significant digits.
+The detour discrepancy is less than
+\(2.796\cdot 10^{-77}\) and the deck reflection
+discrepancy is less than \(2.386\cdot 10^{-77}\).
+The earlier fitted-source enclosure contains the
+new enclosure.
+[[file:certificate.txt][Generated certificate]].
+
+* Inputs and checks
+
+The script imports the prior period and Chen routines.
+It uses the exact monic source polynomial and the
+algebraic scale from the geometric branch traces.
+The two branch jets and the polynomial identity
+precede the target evaluation. Only the six
+initial-primitive coordinates are solved numerically.
+All three local loops contribute to that solve.
+Their integral monodromy matrices are reconstructed
+in the oriented real period basis and checked exactly.
+The residual is checked in the full rectangular
+system. The initial solve uses the fixed source
+rather than the output interval of a coefficient fit.
+
+The period basis starts at \(X=0\) with the three
+ordered real roots and extends along the old paths
+in the upper half-plane. At the seed the reciprocal
+column uses the fixed isogeny matrix; the existing
+initialization checks its period identity. The positive
+roots of 5 and 27 specify the real punctures, and the
+anchor is the positive imaginary one. The source
+has the fixed \((2\pi i)^{-3}\) Tate scale. The
+logarithmic correction is the exact type-II residue
+contribution in the same normalization. None of
+these choices uses a target-height value.
+
+The run uses 210 decimal digits of Arb working
+precision and Taylor order 440. The detour goes
+through \(7+3i\); the reflection continues from the
+straight endpoint to \(-7\). The independent path
+controls check overlap and deck oddness using
+balls. They share the same implementation and
+source, so they are checks of continuation and
+not independent derivations of the geometric input.
+The rounded decimal is checked against all three
+signed enclosures.
+[[file:../stage-b-filtered-cycle.org][Exact geometric source]] ·
+[[file:../stage-b-trace.org][Branch scale]] ·
+[[file:../stage-b-chen.org][Potential and residue convention]].
+
+* Replay
+
+From the Othello root:
+
+#+begin_src sh
+sha256sum --strict --check notes/C1341/stage-b-mixed-precision/SHA256SUMS
+PYTHONDONTWRITEBYTECODE=1 uv run --no-project --with python-flint==0.9.0 --with mpmath==1.3.0 python notes/C1341/stage-b-mixed-precision/precision.py > /tmp/c1341-mixed-check.txt
+cmp notes/C1341/stage-b-mixed-precision/certificate.txt /tmp/c1341-mixed-check.txt
+#+end_src
+
+This is a higher-precision evaluation in the same
+canonical frame, with a fixed exact source in place
+of the old fitted coefficient interval. It does not
+evaluate a rational frame-conversion scalar.
