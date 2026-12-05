@@ -44,7 +44,7 @@ The points where a specialist's judgment would help most are:
    degree of the field of definition) is used consistently with the
    leading-term formula.
 
-The draft is public at DOI: <DOI>. The computations are reproducible from
+The draft is public at DOI 10.5281/zenodo.24852205 (https://doi.org/10.5281/zenodo.24852205). The computations are reproducible from
 the accompanying verification tree. Any comments, however brief, would be
 very welcome, and I would of course be glad to acknowledge them.
 
