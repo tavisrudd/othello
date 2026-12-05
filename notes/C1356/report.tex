@@ -13,7 +13,7 @@
 \newcommand{\cl}{\operatorname{cl}}
 \newcommand{\et}{\mathrm{\acute et}}
 \title{Two independent Selmer classes in the reciprocal Fano family}
-\author{C1356 research note}
+\author{Cubic threefolds research notes}
 \date{5 December 2026}
 \begin{document}
 \maketitle
@@ -27,6 +27,14 @@ specialization argument uses a finite cover recording the two cycle classes.
 \end{abstract}
 
 \section{The family and the bound}
+Rudd constructs the two cycles and measures them at one elliptic curve
+in \cite{B}. The earlier working note \cite{C} spreads their arithmetic
+independence. We give that argument here and check the finite local
+conditions throughout the family. The additional ingredient at seven is
+a single change of Weierstrass coordinates valid for every rational
+parameter. This note supplies the proof for the family proposition in
+the companion height calculation.
+
 Put
 \[
  z=\frac{5u^2-729}{u^2-5},\qquad w=729/z,\qquad c=3u/z,\qquad E_u=E_z.
@@ -80,12 +88,15 @@ All coefficients are integral at seven.
 \end{inputdata}
 
 The model identities and fibre projector are \cite[Lemma 2.2, Proposition
-2.6, Definitions 2.7 and 2.10, Proposition 2.11]{B}. The spread about
-$7$ is \cite[``A density-one consequence of the named fibre'', step 1]{C}:
-the split smooth reductions at 23 give smoothness and a nonempty incidence
-chart above the seed. Over the local rings on the marking curve the
+2.6, Definitions 2.7 and 2.10, Proposition 2.11]{B}. For the spread about
+$7$ we follow \cite[``A density-one consequence of the named fibre'', step 1]{C}:
+Lemma 3.7 of \cite{B} certifies four smooth marked reductions at 23 and
+a nonempty incidence chart on each. Smoothness and nonemptiness of the
+chord chart thus hold on each characteristic-zero marked fibre at the seed. Over the local rings on the marking curve the
 smooth Fano surfaces map to abelian schemes by the N\'eron mapping
-property of the good root curves. The extended maps agree with the
+property of the good root curves, as in \cite[proof of Lemma 3.3,
+``All members'']{B}. Finite presentation spreads these local morphisms over
+an open retaining the seed. The extended maps agree with the
 incidence maps on the chord chart and hence on each fibre. The normalized
 kernel and the reciprocal scale extend after shrinking. Proper pushforward,
 the relative projector and finite trace now construct actual relative
@@ -98,8 +109,9 @@ gives its integral Abel--Jacobi class in $H^1(\Q,T_u)$ by Hochschild--Serre.
 
 \section{Good reduction and the two measurements}
 \begin{inputdata}[Imported local conditions]\label{in:local}
-For a smooth projective model over $\Z_7$ and a homologically trivial
-codimension-three cycle on that model with rational coefficients, the
+For a smooth projective model over $\Z_7$ and a rational-coefficient
+codimension-three cycle on that model with zero geometric generic cycle
+class, the
 generic Abel--Jacobi class is finite in $H^1(\Q_7,H^5_{\et}(\overline
 X,\Q_7(3)))$ \cite[Theorem 3.2]{N}. For every elliptic curve over $\Q$,
 Proposition 4.1(1) of \cite{B} gives $H^1(\Q_p,\Sym^5 V_7(E)(-2))=0$
@@ -145,13 +157,13 @@ of \cite[Proposition 3.9]{B}, the rows at $23,97$ are $(0,1),(3,0)$
 over $\F_7$. Both elliptic groups have order divisible by seven exactly once
 (orders $21,105$), and both primes are different from one modulo seven.
 All four marked reductions and incidence charts satisfy
-\cite[Lemmas 3.7--3.8]{B}. The good reduction at five gives
+\cite[Lemmas 3.7--3.8]{B}. The good reduction at five has trace $-3$ and gives
 $\det(1-F_5\mid M_7)=1\bmod7$ for arithmetic Frobenius
 \cite[check following Lemma 4.3]{B}.
 \end{inputdata}
 
 \begin{inputdata}[Imported graph functional]
-At a good prime $p\ne7$ with $p\not\equiv1\bmod7$ and
+At $p=23$ or $97$ with good reduction, $p\not\equiv1\bmod7$ and
 $7\parallel\#E_u(\F_p)$, Theorem 3.2(1)--(3) of \cite{B} gives
 a homomorphism $H^1(\Q,T_u)/7\to E_u(\F_p)[7]$ whose value on a
 projected cycle is its special-fibre graph value. Under a
@@ -232,7 +244,7 @@ For a separable irreducible polynomial over $\Q(u)$ with splitting
 group $G$, outside its poles and discriminant zeros the number of
 rational $u$ of height at most $H$ with smaller splitting group is
 $O(H^{3/2}\log H)$. On positive integers up to $H$ the bound is
-$O(\sqrt H\log H)$. Both constants can depend on the polynomial
+$O(\sqrt H\log H)$. Both implied constants can depend on the polynomial
 \cite[\S1.1, Theorem 1.2]{Z}.
 \end{inputdata}
 
@@ -254,15 +266,15 @@ even the progression supplies infinitely many distinct $j$-invariants.
 \bibitem{B} T. Rudd, \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two
 Selmer Group for the Symmetric Fifth Power of an Elliptic Curve} (2026).
 \href{https://doi.org/10.5281/zenodo.24802771}{doi:10.5281/zenodo.24802771}.
-\bibitem{C} \emph{Two independent rational symmetric-fifth cycles on
-176c2}, C1308, 30 November 2026, revision \texttt{47a1a545b},
+\bibitem{C} T. Rudd, working notes, \emph{Two independent rational symmetric-fifth cycles on
+176c2}, 30 November 2026, project note \path{notes/C1308/report--rational-pair-97.org}, revision \texttt{47a1a545b},
 ``Persistence in the rational pencil'' and ``A density-one consequence
 of the named fibre'', steps 1--3. The proof using the two cocycles is
 reproduced above.
 \bibitem{N} W. Nizio\l, \emph{On the image of $p$-adic regulators},
 Invent. Math. \textbf{127} (1997), 375--400.
 \bibitem{Z} D. Zywina, \emph{Hilbert's irreducibility theorem and the larger
-sieve}, \S1.1, Theorem 1.2 (Cohen--Serre).
-\href{https://arxiv.org/abs/1011.6465}{arXiv:1011.6465}.
+sieve} (2010), \S1.1, Theorem 1.2 (Cohen--Serre).
+\href{https://arxiv.org/abs/1011.6465v1}{arXiv:1011.6465v1}.
 \end{thebibliography}
 \end{document}

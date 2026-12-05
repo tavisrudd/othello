@@ -38,8 +38,10 @@ into a theorem about a family.
 :ADDED: [2026-12-05 Sat 15:01]
 :END:
 
-Allowed paths: notes/C1356/ only; papers are read-only.
-Stage 1 only (about two hours): a feasibility memo. Candidate routes:
+Stage 2 owns notes/C1356/ and papers/sym5-fano-heights/. The deliverables
+are the standalone proof and the manuscript proposition, with the PDF-only
+review and release gate below. The earlier Stage 1 memo was confined to
+notes/C1356/ and examined three routes:
 (a) a Hilbert-irreducibility / Chebotarev argument that the 2x2 Frobenius
 graph determinant is nonzero mod 7 for u outside a thin set; (b) a
 uniform choice of auxiliary primes by congruence classes of u (as the
@@ -61,12 +63,17 @@ heavy and budget rules.
   Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
 :END:
 
-Outcome: go for Stage 2. The [[file:report.org][feasibility memo]] gives an explicit progression with two independent rational Selmer classes and a density-one route for rational parameters ordered by height. The C1308 finite cover supplies arithmetic independence. A uniform good model at seven puts the projected classes in the Bloch–Kato finite subgroup, including when the parameter denominator is divisible by seven. The [[file:verification/README.md][bounded replay]] records the exact local controls. Stage 2 remains for separate authorization.
+Outcome: go for Stage 2. The [[file:report.org][feasibility memo]] gives an explicit progression with two independent rational Selmer classes and a density-one route for rational parameters ordered by height. The C1308 finite cover supplies arithmetic independence. A uniform good model at seven puts the projected classes in the Bloch–Kato finite subgroup, including when the parameter denominator is divisible by seven. The [[file:verification/README.md][bounded replay]] records the exact local controls. The supervisor accepted the memo at =65c01862c= and authorized the next stage below.
 
-* TODO Two independent Selmer classes on a progression and at density one
+* DONE Two independent Selmer classes on a progression and at density one
 :PROPERTIES:
 :ID: org:01a2484b-8985-7472-9877-0bbcbcafc154
 :ADDED: [2026-12-05 Sat 15:20]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 15:39] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
 :END:
 
 The supervisor authorized Stage 2 on 5 December 2026 after reviewing Stage 1.
@@ -75,3 +82,94 @@ PDF-only referee report, then put the proposition in the heights paper.
 This stage owns notes/C1356/ and papers/sym5-fano-heights/. Its gate is the
 manuscript build and release check. The density counts rational parameters
 by height. Priority and release remain with the author.
+
+[[file:report.pdf][Standalone proof]] · [[file:report.tex][Source]] · [[file:../../papers/sym5-fano-heights/sections/other-fibres.tex][Heights manuscript, Proposition 9.3]].
+
+On the smooth marked open, the two named classes in
+\(H^1_f(\mathbf Q,\mathrm{Sym}^5 V_7(E_u)(-2))\) are independent for
+\(u-7\in p\mathbf Z_p\) at \(5,23,97\), including \(u=7+11155n\).
+At most \(O(H^{3/2}\log H)\) rational parameters of primitive height at
+most \(H\) lie outside the open or fail independence. The proof counts
+parameters and gives a lower bound on each Selmer dimension.
+
+The [[file:../C1308/report--rational-pair-97.org::*Persistence in the rational pencil][two-prime progression]] and [[file:../C1308/report--rational-pair-97.org::*A density-one consequence of the named fibre][affine-cover argument]]
+come from C1308. Paper B, Theorem 3.2 and Proposition 3.9, gives the
+graph interpretation and the computed rows. Its Proposition 4.1(1)
+applies at all finite primes other than seven. The good equation after
+removing the denominator square from the Weierstrass scale is proved
+here. Nizioł, Theorem 3.2, then gives the finite condition for the two
+classes at seven. The proof supplies the relative cycles and affine
+action, so the public manuscript can be read with the published sources.
+
+Rebuild the standalone PDF from the repository root:
+
+#+begin_src sh
+nix develop "path:$PWD/papers/sym5-fano-heights#manuscript" -c bash notes/C1356/build-report.sh --check
+#+end_src
+
+The [[file:verification/README.md][finite bundle]] retains the projective controls at seven.
+The native Ergodis, Evolve and portable replays reproduced the accepted
+transcript. Stage 2 uses Paper B's exact graph and Frobenius data as
+imports. The universal estimates are proved in the text.
+
+** Review and verification
+:PROPERTIES:
+:ID: org:01a24854-88ef-76db-9083-b185d35498e2
+:ADDED: [2026-12-05 Sat 15:30]
+:END:
+
+The [[file:referee-standalone.md][initial PDF-only review]] of the note at =f9e60aafb=
+found no internal mathematical defect and requested clearer attribution
+and accessible sources for the spread. The revision gives the public
+Paper B pinpoints, spells out extension around the seed, supplies the
+trace at five and narrows the graph input to the two measured primes.
+The [[file:referee-standalone-final.md][fresh read of the revised standalone PDF]] found no substantive
+proof gap and recommended minor editorial revision for a separate
+publication. Here the standalone is the project proof record. Its
+numbered status labels and exact C1308 reference serve that purpose.
+The manuscript gives the argument with public references, states the
+smooth-open restriction in the proposition, and uses conventional
+theorem headings.
+
+The [[file:referee-heights.md][manuscript referee at =c7e67b5ff=]] recommended retaining
+Proposition 9.3 with clarifications. The revision at =36fd39db5=
+gives the two reduction cases at every prime away from seven,
+specifies the open and integral progression, explains the regular
+action on the conjugates of a primitive element, and distinguishes
+the two named examples outside the progression. Both manuscript
+versions passed =make manuscript= and =make release-check=. The final
+clean rebuild reproduced the PDF and checked all 71 pinned statements,
+their evidence records and the release replays. Proposition 9.3 has no analytic
+hypothesis. The sign and numerical central-value statements nearby
+apply to their two named examples.
+
+The [[file:referee-heights-final.md][final fresh PDF-only read of Proposition 9.3]]
+found no substantive defect in either specialization argument and
+recommended minor editorial revision. Its import inventory is available
+in the numbered standalone inputs, the paper's import registry and the
+graph bundle. The rank bound counts parameters of the indicated height.
+The referee treated the companion's original fixed-line enumerations and
+the quoted regulator and Hilbert theorems as imports. Neither cold
+review independently rederived those sources.
+
+The [[file:stage2.sha256][Stage 2 manifest]] pins the standalone proof, its deterministic
+build script, the finite bundle and all four PDF-only reports. The first
+standalone PDF is retrievable at =f9e60aafb= and the two paper PDFs at
+=c7e67b5ff= and =36fd39db5=.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a24853-23de-776e-8dac-c233a033b099
+:ADDED: [2026-12-05 Sat 15:28]
+:END:
+
+- /Settled./ Good reduction at seven holds on both primitive parameter
+  charts. When seven divides the denominator, rescaling by its square
+  and cube removes the apparent singularity of the short equation.
+- /Settled./ The fixed graph primes certify the seed. On other full-image
+  specializations the finite affine action preserves the two cocycles and
+  the seed's fixed-vector test. This explains how the density bound can
+  hold without imposing congruences at the two graph primes.
+- /Open beyond the result./ Other Selmer classes could raise the rank.
+  The progression and the count by parameter height supply neither a
+  uniform upper bound nor a distribution by conductor.
