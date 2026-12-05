@@ -182,5 +182,13 @@
       "bash verification/diagonal-haar/replay.sh --check",
       "bash verification/diagonal-haar/replay.sh --native"
     ]
+  },
+  "ternary-diagonal": {
+    "role": "Exact ternary chart and translated base-line formulas, good root equation, ordinary residues and conversion of the type-II order. The uniform arithmetic support is proved in the manuscript.",
+    "checksum_manifest": "verification/ternary-diagonal/SHA256SUMS",
+    "commands": [
+      "bash verification/ternary-diagonal/replay.sh --check",
+      "bash verification/ternary-diagonal/replay.sh --native"
+    ]
   }
 }

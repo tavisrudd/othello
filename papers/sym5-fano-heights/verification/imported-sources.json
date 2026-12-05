@@ -565,5 +565,22 @@
         "matched": "On the complex disc the Tate series is a meromorphic-germ uniformization. With v(t)=1 the neutral unit-torus abscissa reduces to U/(1-U)^2."
       }
     ]
+  },
+  "KatzMazur": {
+    "citation": "KatzMazur",
+    "pinpoint": "Theorem 7.6.1(2) and the Γ₀(pⁿ) entry in §7.7; Theorem 13.4.7 for n=1 (p. 411)",
+    "used": "Regularity and the characteristic-three Frobenius and Verschiebung branches of the fine modular model.",
+    "conventions": [
+      {
+        "aspect": "auxiliary level and prime",
+        "requirement": "Representable prime-to-p auxiliary moduli problem finite étale over the elliptic stack; cyclic p-isogeny with n=1.",
+        "matched": "Take full level four, p=3 and geometric residue field. The completed regular surface has two reduced transverse branches."
+      },
+      {
+        "aspect": "parameters",
+        "requirement": "The two local moduli are parameters for the universal source and target deformations.",
+        "matched": "The coarse z is recovered from the two j-invariants, giving vertical orders zero and six in v_3(3)=1 units."
+      }
+    ]
   }
 }

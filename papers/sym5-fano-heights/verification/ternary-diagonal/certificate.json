@@ -1,0 +1,229 @@
+{
+  "F3_nonzero_two_torsion": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "F3_x_plus_one_cycle": [
+    0,
+    1,
+    2,
+    0
+  ],
+  "base_points_on_R": [
+    [
+      "3*(s**4 + 22*s**2 + 96*s + 153)",
+      "-108*(s**4 + 8*s**3 + 30*s**2 + 88*s + 81)"
+    ],
+    [
+      "3*(s**2 + 3)*(s**2 + 19)",
+      "108*(s**4 + 22*s**2 - 7)"
+    ]
+  ],
+  "bivariate_substitutions": [
+    {
+      "b12_B": "54*(a**2 - 5*b**2)**3*(a**2 + 27*b**2)*(a**4 + 18*a**2*b**2 - 27*b**4)",
+      "b8_A": "-27*(a**2 - 5*b**2)**2*(a**2 + 3*b**2)*(a**2 + 27*b**2)",
+      "cleared_denominator_point_identities": true,
+      "curve": "R",
+      "marking": "s=a/b"
+    },
+    {
+      "b12_B": "54*(a**2 - 5*b**2)**3*(a**2 + 27*b**2)*(a**4 - 486*a**2*b**2 - 19683*b**4)",
+      "b8_A": "-27*(a**2 - 5*b**2)**2*(a**2 + 27*b**2)*(a**2 + 243*b**2)",
+      "cleared_denominator_point_identities": false,
+      "curve": "C",
+      "marking": "s=a/b"
+    },
+    {
+      "b12_B": "39366*(27*a**2 + b**2)*(729*a**2 - 5*b**2)**3*(19683*a**4 + 486*a**2*b**2 - b**4)",
+      "b8_A": "-2187*(27*a**2 + b**2)*(243*a**2 + b**2)*(729*a**2 - 5*b**2)**2",
+      "cleared_denominator_point_identities": true,
+      "curve": "R",
+      "marking": "s=27a/b"
+    },
+    {
+      "b12_B": "28697814*(27*a**2 + b**2)*(729*a**2 - 5*b**2)**3*(27*a**4 - 18*a**2*b**2 - b**4)",
+      "b8_A": "-177147*(3*a**2 + b**2)*(27*a**2 + b**2)*(729*a**2 - 5*b**2)**2",
+      "cleared_denominator_point_identities": false,
+      "curve": "C",
+      "marking": "s=27a/b"
+    }
+  ],
+  "curves": {
+    "C": {
+      "A": "-27*(z - 5)**2*(z + 27)*(z + 243)",
+      "B": "54*(z - 5)**3*(z + 27)*(z**2 - 486*z - 19683)",
+      "j": "(z + 27)*(z + 243)**3/z**3",
+      "short_discriminant": "2176782336*z**3*(z - 5)**6*(z + 27)**2"
+    },
+    "R": {
+      "A": "-27*(z - 5)**2*(z + 3)*(z + 27)",
+      "B": "54*(z - 5)**3*(z + 27)*(z**2 + 18*z - 27)",
+      "j": "(z + 3)**3*(z + 27)/z",
+      "short_discriminant": "2176782336*z*(z - 5)**6*(z + 27)**2"
+    }
+  },
+  "generic_incidence_recipes": [
+    {
+      "bivariate_incidence_coordinates": {
+        "r": {
+          "denominator": "t**2*(2*t + 3)**3",
+          "numerator": "-5*n*t**4 + 3*n*t**3 + 18*n*t**2 + 27*n*t + 81*n - 6*t**4 - 15*t**3 + 9*t**2 + 27*t"
+        },
+        "u": {
+          "denominator": "2*t + 3",
+          "numerator": "-n*(t - 3)"
+        }
+      },
+      "generic_sum": [
+        "3*(s**4 + 22*s**2 + 96*s + 153)",
+        "-108*(s**4 + 8*s**3 + 30*s**2 + 88*s + 81)"
+      ],
+      "name": "A",
+      "nonzero_rational_factors": {
+        "chord_X_linear": {
+          "denominator": "(2*t + 3)**2*(t**2 + 3*t + 9)**2",
+          "numerator": "-(t - 3)*(t + 6)*(t**2 - 3*t - 9)"
+        },
+        "incidence_cubic_discriminant": {
+          "denominator": "t**8*(t**2 + 3*t + 9)**6",
+          "numerator": "(t**2 - 3*t - 9)**4*(7*t**2 + 3*t + 9)**2"
+        },
+        "incidence_cubic_leading": {
+          "denominator": "(t**2 + 3*t + 9)**3",
+          "numerator": "t*(t + 6)*(t**2 - 3*t - 9)"
+        },
+        "m": {
+          "denominator": "1",
+          "numerator": "t**2 + 3*t + 9"
+        },
+        "q_discriminant": {
+          "denominator": "1",
+          "numerator": "-(t**2 - 3*t - 9)*(7*t**2 + 3*t + 9)"
+        },
+        "q_leading": {
+          "denominator": "1",
+          "numerator": "-t*(t - 3)"
+        },
+        "resultant_Lw": {
+          "denominator": "1",
+          "numerator": "-t**2*(2*t + 3)**2"
+        },
+        "resultant_ordinate_numerator": {
+          "denominator": "1",
+          "numerator": "t*(2*t + 3)*(t**2 - 3*t - 9)*(7*t**2 + 3*t + 9)"
+        },
+        "root_scale": {
+          "denominator": "t",
+          "numerator": "12*(t**2 + 3*t + 9)"
+        }
+      },
+      "q": "-n**2*t**2 + 3*n**2*t - n*t**2 - 3*n*t - 9*n - 2*t**2 - 3*t"
+    },
+    {
+      "bivariate_incidence_coordinates": {
+        "r": {
+          "denominator": "27*t**3",
+          "numerator": "2*n*t**5 + 3*n*t**4 + 54*n*t**2 + 81*n*t - t**5 - 3*t**4 - 162*t - 243"
+        },
+        "u": {
+          "denominator": "3*t",
+          "numerator": "-2*n*t**2 - 3*n*t + t**2 + 6*t + 9"
+        }
+      },
+      "generic_sum": [
+        "3*(s**2 + 3)*(s**2 + 19)",
+        "108*(s**4 + 22*s**2 - 7)"
+      ],
+      "name": "B",
+      "nonzero_rational_factors": {
+        "chord_X_linear": {
+          "denominator": "9*(t**2 + 3*t + 9)**2",
+          "numerator": "-(t + 6)*(2*t + 3)*(t**2 - 3*t - 9)"
+        },
+        "incidence_cubic_discriminant": {
+          "denominator": "t**8*(t**2 + 3*t + 9)**6",
+          "numerator": "(t**2 - 3*t - 9)**4*(7*t**2 + 3*t + 9)**2"
+        },
+        "incidence_cubic_leading": {
+          "denominator": "(t**2 + 3*t + 9)**3",
+          "numerator": "t*(t + 6)*(t**2 - 3*t - 9)"
+        },
+        "m": {
+          "denominator": "1",
+          "numerator": "t**2 + 3*t + 9"
+        },
+        "q_discriminant": {
+          "denominator": "1",
+          "numerator": "(t**2 - 3*t - 9)**2"
+        },
+        "q_leading": {
+          "denominator": "1",
+          "numerator": "-t*(2*t + 3)"
+        },
+        "resultant_Lw": {
+          "denominator": "1",
+          "numerator": "-9*t**2"
+        },
+        "resultant_ordinate_numerator": {
+          "denominator": "1",
+          "numerator": "-3*t*(t**2 - 3*t - 9)**2"
+        },
+        "root_scale": {
+          "denominator": "t",
+          "numerator": "12*(t**2 + 3*t + 9)"
+        }
+      },
+      "q": "-(n*t - 3)*(2*n*t + 3*n - t - 3)"
+    }
+  ],
+  "normalization_arithmetic": {
+    "divisor": 243,
+    "input": 537477120,
+    "twice": 1074954240,
+    "twice_divided": "4423680"
+  },
+  "schema": "ternary-diagonal-local-v1",
+  "scope": "Exact generic incidence and local polynomial identities; unit-chart residues and a bounded F3 rotation, not a trait or specialization theorem",
+  "short_root_good_model": {
+    "coordinate_change": "x_old=9X+3(Z-5)(Z+27), y_old=27Y",
+    "discriminant": "4096*z*(z - 5)**6*(z + 27)**2",
+    "reciprocal_twist_delta": "81*h**2*(729*h - 5)/(5*h - 1)",
+    "right_hand_side": "X**3 + X**2*z**2 + 22*X**2*z - 135*X**2 + 8*X*z**3 + 136*X*z**2 - 1960*X*z + 5400*X + 16*z**4 + 192*z**3 - 5280*z**2 + 30400*z - 54000",
+    "scope": "Exact coefficient identities; no assertion of extension on the fine node",
+    "twist_identity": "A_C(729h)=delta^2*A_R(1/h), B_C(729h)=delta^3*B_R(1/h)",
+    "unit_variable": "Z=1/h"
+  },
+  "unit_chart_j": {
+    "h_unit_z_729h": {
+      "exact": {
+        "C": "(3*h + 1)**3*(27*h + 1)/h**3",
+        "R": "(27*h + 1)*(243*h + 1)**3/h"
+      },
+      "residues_F3": {
+        "C": "h**(-3)",
+        "R": "1/h"
+      }
+    },
+    "z_unit": {
+      "exact": {
+        "C": "(z + 27)*(z + 243)**3/z**3",
+        "R": "(z + 3)**3*(z + 27)/z"
+      },
+      "residues_F3": {
+        "C": "z",
+        "R": "z**3"
+      }
+    }
+  }
+}

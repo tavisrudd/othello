@@ -109,6 +109,8 @@ The [CM anchor replay](cm-anchor/) computes the target curve and the signs of it
 
 The [diagonal gauge calculation](diagonal-haar/README.md) evaluates the type-II and chordal residues and the logarithmic coefficient at the two poles of the parameter. The manuscript identifies the absolute Haar mean by comparing the two equal slopes on the parameter line.
 
+The [ternary diagonal calculation](ternary-diagonal/README.md) checks the raw marked base coordinates, both ordinary charts and the scalar conversion. The proof on the fine supersingular chart in the paper supplies the uniform support and the interpolation between endpoint orders.
+
 ## Statement coverage
 
 The [claim map](claim-map.json) pins the theorem-like statements, including the Green enclosure, the certified analytic comparison and the open problem. Formal coverage is absent throughout. The [dependency graph](dependency-graph.dot) records statement-level dependencies; it does not check every proof step. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies arithmetic checks and their inputs.

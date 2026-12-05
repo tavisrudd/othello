@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 20,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "coefficient_B_corrupted",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 20
+  },
+  "inputs": {
+    "points-holdout.jsonl": {
+      "bytes": 1111,
+      "sha256": "aa8f639c801cedffb0cc02862c377347d1501e00171f7f82bc646b27db5380f4"
+    },
+    "points-train.jsonl": {
+      "bytes": 1109,
+      "sha256": "10839f5c15961155dded117602842c70cd05612aff316ea41d3269ff2bc6fad0"
+    }
+  },
+  "scope": "Five markings at two primes, both points, correct curve versus B+1 controls; no trait assertion"
+}

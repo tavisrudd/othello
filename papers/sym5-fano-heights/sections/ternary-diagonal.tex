@@ -1,0 +1,327 @@
+\begin{lemma}[The two branches of the fine modular chart at three]
+\label{lem:ternary-diagonal-chart}
+\coverage{absent}\imports{KatzMazur}\evidence{ternary-diagonal}
+Use the cyclic pair \(R_z\stackrel{\phi}{\longrightarrow}C=E_z\),
+with a full auxiliary level four and a fixed Weil pairing after
+unramified extension. At any geometric supersingular point, with
+residue field \(k=\overline{\mathbf F}_3\), the completed strict local
+ring has parameters \(x,y\) such that
+\[
+ S=W(k)[[x,y]]/(xy-3),\qquad z=x^6 U,\qquad U\in S^\times .
+\]
+With \(v(3)=1\), the generic points of \(y=0\) and \(x=0\) induce on
+the coefficient field the Gauss valuations in \(z\) and \(h=z/729\),
+respectively. Traits through the node with \(v(3)>0\) satisfy
+\(0<v(z)<6\). Conversely, a characteristic-zero parameter in this
+range with good elliptic reduction after extension lifts to such a
+fine chart after finite extension.
+\end{lemma}
+\begin{proof}
+The degree-three isogeny supplies the cyclic pair over the function
+field. Its two invariants are
+\[
+ j_R=(z+3)^3(z+27)/z,\qquad j_C=(z+243)^3(z+27)/z^3.
+\]
+The second map has degree four, the generic number of cyclic
+three-lines on an elliptic curve up to its scalar automorphisms.
+Thus \(z\) is a coordinate on the coarse characteristic-zero
+\(X_0(3)\); its zero and pole are the two cusps.
+For the fine chart apply \cite[Theorem~7.6.1(2), \S7.7 and
+Theorem~13.4.7]{KatzMazur} with prime power \(3^1\). Full level four
+is representable and finite \'{e}tale away from two. The total local
+ring is regular; the reduced special fibre consists of the graphs
+of relative Frobenius and its transpose, meeting transversely. Its
+two prime equations therefore multiply to three times a unit, and
+are regular parameters. Absorb the unit to obtain the indicated
+presentation over the unramified coefficient ring.
+
+At a generic ordinary branch both \(j\)'s are units with nonconstant
+residues. A negative valuation of \(z\) would give \(v(j_C)<0\);
+one greater than six would give \(v(j_R)<0\). For \(0<v(z)<6\)
+both \(j\)'s have positive valuation by the two formulas, including
+any cancellation in their numerators. Thus \(v(z)=0\) or \(6\).
+In the first case the residues \((j_R,j_C)\) are
+\((\bar z^3,\bar z)\). In the second they are
+\((1/\bar h,1/\bar h^3)\). The two Frobenius graphs have different
+generic points, so one case occurs on each. In particular the
+indicated residual parameters are transcendental. Since the horizontal
+cusps cannot pass through a point of good elliptic reduction
+(the invariant has a pole there on the generic cusp divisor whereas
+both invariants are regular on the good modular scheme), unique
+factorization now gives \(z=x^6U\). Along a trait on which the
+curves become good, the schematic closure of the generic cyclic
+line in the three-torsion is finite flat of length three. On the
+good model this is a cyclic subgroup for the modular problem:
+after splitting its generic generator its three sections sum as a
+Cartier divisor to the subgroup, by flat closure on the smooth
+curve. Prime-to-three level extends after unramified extension of
+the good trait. Positive valuations of both invariants put its
+closed point over the supersingular invariant zero.
+\end{proof}
+
+\begin{proposition}[Uniform ternary support of the marked diagonals]
+\label{prop:ternary-diagonal-support}
+\coverage{absent}\uses{lem:ternary-diagonal-chart,lem:mixed-dyadic-unit,lem:diagonal-product-support,prop:diagonal-type-ii,lem:mixed-three-unit,prop:mixed-frame-content}\imports{Rudd,StacksAnchorSpecialization,StacksAnchorFinite}\evidence{ternary-diagonal,ternary-mixed,diagonal-anchors,dyadic-mixed}
+On every trait of Lemma~\ref{lem:ternary-diagonal-chart} with smooth
+characteristic-zero generic parameter, take either marking \(s^2=z\),
+base at \(\ell_0\), and specialize on good models after finite
+extension. The principal Jacobian specializes to the principally
+polarized product \(E_0^5\), \(E_0:Y^2=X^3-X\). The special
+based star cycles, with proper pushforward multiplicities, belong
+to fixed finite lists over \(k\). The lists also contain the
+successive specializations of the good type-II limit at \(z=-27\).
+All signed sums for the two-marking trace and their inverses
+therefore have support in a fixed finite union of closed sets of
+dimension at most four. At each ordinary section \(z=-11\) and
+\(h=-1/11\), their closures in the good target likewise miss the
+generic point of the special fivefold.
+\end{proposition}
+\begin{proof}
+\emph{The polarized quotient on a trait.}
+Split the markings and identify the generic cyclic pair with the
+universal one on the fine cover, making a further coefficient
+extension if needed. In the generic presentation of
+Lemma~\ref{lem:mixed-dyadic-unit} the sum of five axes is
+\(C^5\to J\). It pulls the principal polarization back to
+\(H=6I-\mathbf1\mathbf1^{\mathsf T}\). Its kernel has a
+two-primary rotation summand of length \(2^4\) and three-primary
+summand \(D_3\otimes L\), where \(L\subset C[3]\) is the dual
+cyclic line and \(D_3\) is the four-dimensional sum-zero space
+in the five coordinates. These generic group and homomorphism
+identities specialize over the smooth characteristic-zero open by
+finite \'{e}taleness for the kernels and equality of morphisms for
+the maps. Over the good trait, the first summand extends in
+\'{e}tale two-torsion. The second extends as four copies of the
+flat line, embedded with the last coordinate minus the sum of
+the other four. This is the flat closure since the projection to
+the first four coordinates recovers the inputs.
+Dividing \(C^5\) by their product gives a good abelian model of the
+actual \(J\). Its generic polarization and the axis homomorphisms
+extend by the N\'eron property over a DVR. The pulled-back
+polarization is still \(H\); ampleness descends through the
+isogeny, and the polarization on the quotient has degree one by
+multiplicativity of degrees.
+
+On the geometric closed fibre \(j_C=0\). In characteristic three
+a good equation with this invariant is isomorphic to \(E_0\):
+after completing the square the quadratic coefficient vanishes,
+and translation and unit scaling give \(X^3-X\). The curve is
+supersingular (the Hasse invariant, the coefficient of \(X^2\),
+is zero). Every length-three subgroup of its three-torsion is
+connected. The cube of each element of its augmentation ideal is
+zero, since the local algebra has length three. Thus it is contained
+in the kernel of relative Frobenius and equals that kernel by length.
+The automorphism \(\zeta:(X,Y)\mapsto(X+1,Y)\) rotates the three
+nonzero two-torsion points. In \(\operatorname{End}(E_0)\) one has
+\(\zeta^2+\zeta+1=0\), since \(\zeta-1\) is a nonzero isogeny.
+Consequently \((1-\zeta)^\dagger(1-\zeta)=[3]\); its kernel is
+the unique length-three line just identified.
+
+Use the five-column matrix \(B\) in the proof of
+Lemma~\ref{lem:mixed-dyadic-unit}, interpreting each entry in
+\(\mathbf Z[\zeta]\) via this automorphism. Its identities
+\(B^\dagger B=H\) and \(BJ_D=\zeta B\) on the two-part persist:
+the latter is a calculation on the same \(\mathbf F_4\)-module
+of two-torsion. Conjugation exchanges the two rotations. All
+entries are one modulo \(1-\zeta\), so \(B\) also kills the
+sum-zero four copies of the Frobenius kernel as group schemes.
+These inclusions exhaust its kernel by length \(6^4\). Hence \(B\)
+or its conjugate identifies the closed polarized quotient with the
+claimed product. Under this identification the six inclusions are
+the five columns and their negative sum. The transported star rows
+are \(d_{i5}=i_i^\dagger-i_5^\dagger\); the root rows are the unique
+homomorphisms \(q_{i5}\) with \(\phi q_{i5}=d_{i5}\), with the
+orientation in Lemma~\ref{lem:mixed-dyadic-unit}. Both sets extend
+over the trait by the N\'eron property. A difference of two such
+root rows would map an abelian variety into a finite kernel and
+must vanish. The closed root and target curves are both isomorphic
+to \(E_0\), and their degree-three map is relative Frobenius up
+to isomorphism. Thus these rows range in finite lists over \(k\).
+The star \(d=(d_{i5})_{i<5}\) is an isogeny on the closed fibre:
+its composite with the five inclusions has matrix \(6I\) by the
+axis pairings. In particular each geometric fibre of \(d\) is finite.
+
+\emph{Where the marked translates reduce.}
+For the two root points \(A_s,B_s\) in the raw star of \(\ell_0\),
+the ordinates on the short equation are
+\[
+ y(A_s)=-108(s^4+8s^3+30s^2+88s+81),\qquad
+ y(B_s)=108(s^4+22s^2-7).
+\]
+Here the star is \((A_s,A_s,B_s,B_s,0)\). For the incidence calculation
+of \cite[\S2]{Rudd} the inverse label changes for coordinates \(0,2\)
+take \(\ell_0\), respectively, to
+\((1-n,n,n+1,n,1)\) and \((-n,1,n,-1,n+1)\) in the marked
+\((a,b,x,y,w)\) chart. Reduce the two elliptic coordinates modulo
+the quadratic cutting the residual conic on the line. The chord
+through the conjugate points has slope the ratio of their linear
+coefficients in \(n\); the elliptic addition law gives the displayed
+ordinates. The stabilizers of \(\ell_0\) identify the repeated
+coordinates as in Lemma~\ref{lem:based-markings}. The raw edge
+triangle constants are two-torsion, and the based star is obtained
+by subtracting its value on \(\ell_0\).
+
+Put \(t=v_3(z)\), \(q=v_3(z+27)\). The short root discriminant
+is \(2^{12}3^{12}z(z-5)^6(z+27)^2\). Between completed-square
+equations the ordinate changes only by a cube scaling; passage
+to a good model subtracts \(3+(t+2q)/4\) from its order. In the
+first parenthesis the unique term of least order is \(88s\), of
+order \(t/2<3\); in the second it is the constant. Consequently
+the good ordinates have orders \((t-2q)/4\) and \(-(t+2q)/4\).
+Both are negative: \(q=t\) if \(t<3\), \(q=3\) if \(t>3\),
+and \(q\ge3\) if \(t=3\). Both points reduce to the origin,
+also for the opposite sign of \(s\). Raw coordinates on each
+group translate of \(\ell_0\) are ordered differences of its raw
+coordinates, up to the edge triangle constants. Subtracting the
+base value and applying \(\phi\) therefore puts every affine
+translation in \(J\) over a point of the finite \(C[2]^5\) under
+\(d\). Possible translations in the closed product form a finite
+set independent of the trait. This argument uses the actual
+based line; finiteness of the linear action alone would leave
+the translations undetermined.
+
+\emph{Cycles and all traits.}
+Take the flat closure of the based Abel--Jacobi image in the
+proper good \(J\) on the trait. Equivalently, close the graph of
+the marked map before proper pushforward. Its specialized
+effective cycle has the minimal cohomology class
+\(\theta^3/3!\) by smooth proper specialization, using rational
+\(\ell\)-adic coefficients with \(\ell\ne3\). Thus it has degree
+one on each coordinate pair of the principal product. Its support
+contains the origin by the based section. The linear \(A_5\) action
+preserves the polarization and is faithful on prime-to-three Tate
+modules by the six-label representation. It is monomial on the
+product by the column degrees of a polarized isomorphism. The
+elliptic automorphisms fixing the origin have order twelve here:
+they are given by \(X\mapsto u^2X+r,\ Y\mapsto u^3Y\) with
+\(u^4=1,\ r^3=r\). Simplicity of \(A_5\) forces a faithful
+permutation action on the five factors, hence transitivity on
+pairs. The based cycle is stable under the corresponding affine
+action. Lemma~\ref{lem:diagonal-product-support} gives multiplicity
+one for every component and the fixed finite list of translates
+of subgroup graphs. All graphs, translations and star maps in
+this list are defined over the algebraic constant residue field,
+even for a trait with transcendental residue extension.
+Proper pushforward by a star uses its full generic degree on
+each component, including inseparable degree. This sends the
+finite list of cycles to another finite list.
+
+One can include the type-II branch without choosing an extension
+of the singular cubic there. On the finite normalization of \(S\)
+splitting the generic markings and elliptic twist, take the Chow
+form of each actual star cycle in the projective good target. At
+height one it has a unique projective limit. At the closed point
+every limit from the generic point belongs to the finite list just
+proved: every point of the fibre of the graph closure is dominated,
+after residue extension, by such a trait (normalize the blowup at
+a closed point of that fibre). For this test it suffices to take
+closed points over the algebraically closed residue field.
+The graph is proper, quasi-finite and birational over the normal
+surface, hence an isomorphism. The incidence interpretation of
+the Chow form, including specialization lengths, is given in
+Proposition~\ref{prop:diagonal-type-ii}. The value along the
+horizontal type-II divisor is the geometric good-cover cycle by
+that proposition. Its further specialization is the same Chow
+value at the closed point. This also proves agreement of all
+trait limits with a fixed marking and centre on the normalization.
+Taking the two markings before the pair product, and then
+addition, signed permutations and inversion, gives the asserted
+finite support bound. Each sum of two surfaces has dimension at
+most four; extending a point of the generic pair to the two
+proper closures shows that this bound covers their image closures.
+
+\emph{Ordinary endpoints.}
+On the first unit chart the two cubics near \(z=-11\) are the smooth
+models of Lemma~\ref{lem:mixed-three-unit}. On the other put
+\(h=z/729\); the markings are \(\pm27\sqrt h\), and the transformed
+cubics of that lemma are smooth near \(h=-1/11\).
+In both cases the square root of the relevant unit splits
+\'{e}tale locally. The cited integral identities and the four
+sextic ranks include both sign choices. To give the good target
+also on the second chart, put \(Z=1/h\), \(d=Z-5\). The root at
+\(Z\), in coordinates \(x_{\rm old}=9X+3d(Z+27)\),
+\(y_{\rm old}=27Y\), is
+\[
+ Y^2=X^3+d(Z+27)X^2+8d^2(Z+27)X+16d^3(Z+27).
+\]
+Its discriminant is \(2^{12} Z d^6(Z+27)^2\), a unit at \(Z=-11\).
+The reciprocal isomorphism of Section~\ref{sec:anchor} identifies
+\(C_{729h}\) generically with this root. The necessary square root
+of \((5Z-729)/(Z-5)\) is a unit on this neighbourhood and splits
+\'{e}tale locally; for the reciprocal parameter its square root
+is \(27\) divided by this one. At the first endpoint the good
+target is the one in Lemma~\ref{lem:mixed-three-unit}. The Fano
+schemes of the four smooth cubics are proper smooth surfaces.
+Each actual transported coordinate extends there by the
+degree-one divisor argument of Proposition~\ref{prop:mixed-frame-content}
+over the regular base. This gives a proper signed addition image
+whose special support has dimension at most four on each ordinary
+chart, as required. All of these comparisons persist under
+prime-to-three auxiliary level or identification of good elliptic
+models after extension.
+\end{proof}
+
+\begin{proposition}[Orders on the ternary edge and at its endpoints]
+\label{prop:ternary-diagonal-orders}
+\coverage{absent}\uses{lem:ternary-diagonal-chart,prop:ternary-diagonal-support,lem:diagonal-trait-support,prop:diagonal-anchor-orders,lem:diagonal-cusp-exponents}\evidence{ternary-diagonal,green}
+Use the normalized \(F_A\), the full markings and \(v_3(3)=1\).
+Let \(c=F_A(-27)\). The Gauss order of \(F_A\) at every good
+trait through the supersingular node, including the type-II
+specialization on its good cover, is
+\[
+ \frac{2v_3(c)}6\,v_3(z).
+\]
+On the two named ordinary sections in Lemma~\ref{lem:ternary-diagonal-chart}'s
+unit coordinates the orders are \(0\) at \(z=-11\) and \(2v_3(c)\)
+at \(h=-1/11\). Thus at \(u=7\) the arithmetic scalars have orders
+\(v_3(\lambda_{AA})=0\) and \(v_3(\lambda_{BB})=4\,423\,680\).
+\end{proposition}
+\begin{proof}
+Transport the rational function to the fifth power of the universal
+elliptic curve on the fine chart. At its generic point the two
+elliptic identifications differ at most by inversion, since the
+generic invariant is nonconstant. Use the product of the function
+and its simultaneous inverse pullback in the target coordinates.
+This rational function descends and its Gauss orders on good traits
+are twice those of \(F_A\), by invariance of the generic special
+fibre under inversion. At the generic point over each finite
+characteristic-zero parameter its order is zero, also on the
+type-II good cover by Proposition~\ref{prop:diagonal-anchor-orders}.
+Changing good models after a finite coefficient extension preserves
+this assertion by uniqueness of the abelian model on the trait.
+
+Work at the generic point of the closed fivefold over the node.
+The target is smooth over the regular \(S\); the local ring there
+is regular with parameters \(x,y\). Proposition~\ref{prop:ternary-diagonal-support}
+applied to both factors of the norm, and
+Lemma~\ref{lem:diagonal-trait-support}, exclude horizontal zero
+and pole divisors dominating the base at that point. The zero
+finite orders exclude the pullbacks of horizontal base primes.
+Consequently the norm is a unit times \(x^{2b}y^{2a}\), with
+\(a,b\) the orders after dividing by the norm factor.
+The special fibre of every good base trait is integral; its
+Gauss point maps to the generic point of the fivefold after
+residue extension. The unit stays a unit. As \(xy=3\), the order
+in the original frame is \(a+(b-a)v_3(z)/6\).
+
+These two component orders depend only on the corresponding
+coarse Gauss valuations (in \(z\) or \(h\)). Indeed a finite
+extension giving the auxiliary level or splitting a twist can be
+embedded over the completed valued coefficient field in a common
+algebraic closure. Good abelian models there agree after a common
+finite extension by the N\'eron property. Their geometrically
+integral closed fibres give the same normalized order of the
+original function, dividing any coefficient ramification. Thus
+the first branch has \(a=a_3=0\) by the chordal comparison in
+Proposition~\ref{prop:diagonal-anchor-orders}. A fine lift of the
+type-II point reduces to a supersingular point since \(j_C=j_R=0\).
+The restriction of the norm on that good horizontal divisor is
+\(c^2\); its trait has \(v_3(z)=3\). This gives \(b=2v_3(c)\).
+At either ordinary endpoint the preceding support test instead
+leaves only the one vertical prime, with its generic component
+order. Finally the old arithmetic frames have good-reduction
+mean zero at three. The one-way reciprocal norm divides the second
+order by \(3^5\), with the full isogeny degree even for inseparable
+reduction. Lemma~\ref{lem:diagonal-cusp-exponents} gives the
+stated integer.
+\end{proof}

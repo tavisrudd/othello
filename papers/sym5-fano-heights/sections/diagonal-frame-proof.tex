@@ -10,10 +10,10 @@ at \(w=729/z\). Write \(F_i|_7=\lambda_{ii}f_{ii,7}\) in the frames of
 \eqref{eq:normalized-trace-function}.
 
 \begin{proposition}[Target scalars in the diagonal frames]\label{prop:diagonal-target-scalars}
-\coverage{absent}\uses{prop:diagonal-anchor-orders,lem:diagonal-cusp-exponents,prop:diagonal-relative-profiles,prop:diagonal-haar,prop:eleven-mean}\evidence{green,frames}
+\coverage{absent}\uses{prop:diagonal-anchor-orders,lem:diagonal-cusp-exponents,prop:diagonal-relative-profiles,prop:diagonal-haar,prop:eleven-mean,prop:ternary-diagonal-orders}\evidence{green,frames}
 At \(u=7\) use the full traces, probability Haar measure and
-\(v_p(p)=1\). The type-II residue and the row at eleven are unconditional.
-Under G3(b) at two and G3(c) at three the full table is
+\(v_p(p)=1\). The type-II residue and the rows at three and eleven are proved.
+Only the zero row at two uses G3(b). The full table is
 \[
  |F_A(-27)|=3^{537477120},\qquad
  \begin{array}{c|rr}
@@ -201,6 +201,8 @@ comparisons supply the inputs to this finite exclusion.
 
 \end{proof}
 
+\input{sections/ternary-diagonal}
+
 \emph{Target orders in Proposition~\ref{prop:diagonal-target-scalars}.}
 At primes of good elliptic reduction, the old target means are zero.
 For \(p\ge5\), the smooth marked models at \(z=-11\) and \(w=-729/11\)
@@ -231,28 +233,8 @@ anchors. Its valuation is constant there by factoring its numerator
 and denominator, and is zero at the chordal anchor. The two target
 orders are therefore zero.
 
-Under G3(c), at \(p=3\) the original point \(z=-11\) has smooth marked models on
-the ordinary component of order \(a_3=0\). On a fine supersingular
-\(\Gamma_0(3)\) chart the regular equations are \(xy=3\),
-\(z=x^6 U\) with \(U\) a unit. Along \(y=0\), \(z\) is generically a unit. Along
-\(x=0\), \(z/729\) is generically a unit. Thus the respective
-orders of \(z\) are zero and six. Its characteristic-zero zero and pole are
-cusps outside the good tube. The two-primary axis kernel reduces to
-a rotation kernel on the étale two-torsion, and its cyclic three-line
-reduces to the kernel of Frobenius, the unique three-line on the
-supersingular elliptic curve. Together they give the same polarized
-product on every good trait through the node. The
-raw base points reduce to the origin. For example, writing
-\(t=v_3(z)\) and \(q=v_3(z+27)\), their good-model ordinate orders
-are \(-(t+2q)/4\) and \((t-2q)/4\), both negative for \(0<t<6\).
-G3(c) supplies containment in the fixed list of special sum-images. It excludes horizontal support
-at the generic good fivefold over the node. Taking a norm through
-the quadratic twist if needed, the remaining orders are those of
-\(x^b y^{a_3}\) times a unit, with the norm factor divided out. The
-Gauss order along a trait is \(a_3+(b-a_3)v_3(z)/6\). At the type-II
-point it is \(v_3(c)=(a_3+b)/2\), and at the reciprocal ordinary point
-\(v_3(w)=6\) it is \(b\). The reciprocal marked curves there are smooth
-in their transformed models. Thus \(v_3(\lambda_{BB})=2v_3(c)/243\).
+At three Proposition~\ref{prop:ternary-diagonal-orders} gives both
+orders from the two ordinary branches and the type-II midpoint.
 
 At \(p=11\) use \(t=z\) at zero and \(t=1/z\) at infinity, and
 put \(s^2=t\). The following comparison separates the common
@@ -497,8 +479,5 @@ the reciprocal norm gives
  =-2\,678\,784.
 \]
 
-The two
-remaining arithmetic support inputs in G3 concern the full dyadic
-disk and the fine chart at three, including its ordinary endpoints.
-The proposed local models are recorded in
-\path{verification/frames/diagonal-arithmetic.org}.
+The remaining support hypothesis G3(b) concerns the full dyadic disk
+of Comparison~3.

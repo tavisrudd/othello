@@ -1,0 +1,17 @@
+[
+  {
+    "bytes": 14855,
+    "path": "../stage4-marking/marking.rs",
+    "sha256": "5781597a3a7788cedde28f78d0bfa287eeb915970e28ac763c157410e97f9839"
+  },
+  {
+    "bytes": 8969,
+    "path": "../frames/denominator.org",
+    "sha256": "85a00bbd57879d736adfb7e2ddb47481c99cd7d253c4297841d38c7de32e19b4"
+  },
+  {
+    "bytes": 24450,
+    "path": "../../sections/marked-source-proof.tex",
+    "sha256": "0a45e5b865583d5dc71d7465823373966612d2348bbef438a9a620cb5587707c"
+  }
+]

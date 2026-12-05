@@ -18,6 +18,7 @@ release-check: check
 	uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py --fast
 	bash verification/frames/replay.sh
 	bash verification/ternary-mixed/replay.sh
+	bash verification/ternary-diagonal/replay.sh --check
 	bash verification/dyadic-mixed/replay.sh
 	bash verification/diagonal-anchors/replay.sh --check
 	bash verification/diagonal-nodes/replay.sh --check

@@ -133,20 +133,20 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Three Haar means, the full height matrix of the two Fano cycles and its absolute determinant on 176c2.",
-    "hypotheses": "The diagonal entries and determinant assume support on the full dyadic disk and the fine ternary chart, including its ordinary endpoints (G3(b),(c)).",
+    "hypotheses": "The two diagonal entries and determinant assume support on the full dyadic disk (G3(b)).",
     "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
-    "statement_sha256": "f4654bcaa33c72ec0641c6cf8faa8e850c7a12adafe1b60121d84f5ee91f2297",
+    "statement_sha256": "e8d40287393354787379e242d41b4baeb52ada50e52c61a8ad10da6b1f0ec461",
     "terminal_sha256": null
   },
   "prop:certified-kappa": {
     "coverage": "absent",
     "declarations": [],
     "objects": "Uncompleted quintic central derivative and its ratio to the absolute determinant",
-    "hypotheses": "Euler factors, functional equation and primitive period for kappa alone. G3 enters only in the conditional comparison with the heights.",
+    "hypotheses": "Euler factors, functional equation and primitive period for kappa alone. G3(b) enters only in the conditional comparison with the heights.",
     "conclusion": "Two certified relative radii and two absolute relative-discrepancy bounds",
     "cautions": "The sharper calculation also uses exact central vanishing. Both discrepancy intervals contain zero.",
-    "statement_sha256": "ae466a17397bd8b79e029bd90d07f499e2ab4c3c98d2de85b31af60757998456",
+    "statement_sha256": "fd040eb6d569d578d904e350b899f7d2f637ccb1318a2684fb66d533299212bd",
     "terminal_sha256": null
   },
   "prop:fano-saturation": {
@@ -225,7 +225,7 @@
     "objects": "The horizontal divisor of a rational function at the generic closed-fibre point of a smooth relative fivefold.",
     "hypotheses": "Regular excellent two-dimensional base, parameter vertical divisors, and a uniform finite proper-support bound over traits.",
     "conclusion": "The function there is a unit times the vertical parameter powers, so its Gauss order is determined by the vertical exponents.",
-    "cautions": "The arithmetic special-fibre inputs of G3 supply the uniform support bound.",
+    "cautions": "The uniform support is proved on the fine ternary chart. It is still assumed on the full dyadic disk.",
     "terminal_sha256": null,
     "statement_sha256": "6ae86223ed9a59fc4e029c933a4449eeacbe0db4212d2edb8c9709387013a9fd"
   },
@@ -445,7 +445,7 @@
     "objects": "Arithmetic mixed target frame and CM-anchored continued potential.",
     "hypotheses": "The full traces at u=7 and the prescribed identity and good Gauss normalization at finite primes.",
     "conclusion": "The positive absolute scalar is 11^1105920 and the complex mixed correction is +144 log(11).",
-    "cautions": "The corresponding diagonal scalar comparisons still assume G3.",
+    "cautions": "The dyadic diagonal scalar comparisons still assume G3(b).",
     "statement_sha256": "bee47ae317379efb3676a82b209e628b3800a1df0e461098871af9b77c96be96",
     "terminal_sha256": null
   },
@@ -523,10 +523,10 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "The finite-order-zero AA function, the norm-compatible rational tensor BB frame and their target scalars at u=7.",
-    "hypotheses": "The dyadic and ternary rows use G3(b),(c), including the anchor limits and ordinary endpoints. The residue at type II and orders at eleven follow from the absolute Haar comparison.",
-    "conclusion": "The modulus at type II is 3^537477120 and the orders at eleven are (0,-2678784). Under the named arithmetic support hypotheses the orders at three are (0,4423680) and the remaining rows vanish.",
+    "hypotheses": "Full marked traces and the normalized individual frame. Only the pair of target units at two uses the full dyadic disk hypothesis G3(b).",
+    "conclusion": "The type-II modulus is 3^537477120. The scalar orders at three are (0,4423680) and at eleven are (0,-2678784). Under the dyadic support hypothesis every other row vanishes.",
     "cautions": "The weighted positive surfaces and their relative Tate profiles are proved independently of these absolute scalar identifications.",
-    "statement_sha256": "4da1bd7af6e1e39b8b759f39685327f4cb5cdc2ad3e018250acb9cb941d0df8f",
+    "statement_sha256": "a959b0257e7c045033f6b2a224acb201faade2f25739f53a5caca4c8c09d9385",
     "terminal_sha256": null
   },
   "lem:diagonal-cusp-exponents": {
@@ -565,8 +565,38 @@
     "objects": "Individual first diagonal on the marked parameter line and its two Tate traits.",
     "hypotheses": "Full based trace, probability Haar measure, finite orders zero, chordal residue one and 2N=7680.",
     "conclusion": "The continued diagonal equals the rational Haar height. Its Tate height coefficients at zero and infinity are zero and 82080.",
-    "cautions": "Target units at two and the ordinary endpoints at three require separate arithmetic support arguments.",
+    "cautions": "The target units on the full dyadic disk require a separate arithmetic argument.",
     "statement_sha256": "1cf727e3bc1fd81138feaec38fb6f55da4e8492618be3d9fead76077019ab6a8",
+    "terminal_sha256": null
+  },
+  "lem:ternary-diagonal-chart": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Fine characteristic-three supersingular chart of the cyclic elliptic pair.",
+    "hypotheses": "Full prime-to-three level four, completed strict local ring and v(3)=1.",
+    "conclusion": "The two ordinary branch equations satisfy xy=3 and z=x^6 times a unit. Their Gauss coordinates are z and z/729.",
+    "cautions": "The sixth power describes the coarse parameter on the fine chart.",
+    "statement_sha256": "544bdec5c2eb270875700b16eab4a52a558150a9cacb9b0892d9545d16034899",
+    "terminal_sha256": null
+  },
+  "prop:ternary-diagonal-support": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Full based marked Fano traces, their polarized Jacobians and the transported stars on the fine ternary chart.",
+    "hypotheses": "All smooth-generic traits with 0<v_3(z)<6, the type-II limit and the two specified ordinary sections, with finite coefficient extensions allowed.",
+    "conclusion": "The good Jacobian is a polarized product on the supersingular fibre. The weighted cycles have uniformly finite possible specializations, and the signed additions miss the generic residual fivefold also at the ordinary targets.",
+    "cautions": "The length-three kernel and inseparable pushforward degrees are scheme-theoretic. Ordinary smoothness tests alone control only the endpoints.",
+    "statement_sha256": "e29ab742a785a62bb1c902791083ea6b35a2ad5f7c0e5c837b7fa3eb568ed640",
+    "terminal_sha256": null
+  },
+  "prop:ternary-diagonal-orders": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Normalized first diagonal on the fine supersingular edge and the arithmetic scalars at u=7.",
+    "hypotheses": "Chordal residue one, full trace, good Gauss fibre, v_3(3)=1 and the degree-243 reciprocal norm.",
+    "conclusion": "The trait order is 2 v_3(c) v_3(z)/6, giving target scalar orders (0,4423680).",
+    "cautions": "These are the orders at three. The dyadic diagonal frame uses an independent support hypothesis.",
+    "statement_sha256": "6bcd2b95b76864cd72fdc58300338a4959a614b4bae1a4db2c5440867e2242a7",
     "terminal_sha256": null
   }
 }
