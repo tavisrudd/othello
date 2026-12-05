@@ -1,0 +1,43 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1352
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1350 go path; Tavis 2026-12-04 yes
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+:ID: org:01a244e0-a426-7043-85d7-7e9781cdfd26
+:ADDED: [2026-12-04 Fri 23:25]
+:END:
+#+title: C1352 — psi piece at the CM fibre z=27: compute x_A in E_27(Q) (x) Q from the Fano trace and decide non-torsion; if so, a proved Gross-Zagier/Kolyvagin leading-term statement for that piece
+#+date: 2026-12-04
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a244e0-a426-7043-85d7-7e96b960220c
+:ADDED: [2026-12-04 Fri 23:25]
+:END:
+
+psi piece at the CM fibre z=27: compute x_A in E_27(Q) (x) Q from the Fano trace and decide non-torsion; if so, a proved Gross-Zagier/Kolyvagin leading-term statement for that piece
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a244e0-a426-7043-85d7-7e959c4c04a9
+:ADDED: [2026-12-04 Fri 23:25]
+:END:
+
+Allowed paths: notes/C1352/ only. Read-only: notes/C1350/ (report.org, go path), notes/C1341/, Paper B, papers/sym5-fano-heights/.
+Gate: the exact finite computation from C1350's go path: apply the psi-piece projector to the Fano-surface trace at z = 27, intersect with the two pulled-back graph divisors, sum in the group law to get x_A in E_27(Q) (x) Q, and decide whether it is a non-torsion multiple of the generator P. If non-torsion: state the proved relation of H_1 to the Neron-Tate height of P and the Gross-Zagier/Kolyvagin leading-term statement for L(psi, s-2), with every imported hypothesis checked and the Kimura-finiteness input read and recorded. If torsion: H_1 = 0, record and stop. Budget about one agent-day; Ergodis first (standing rule); report heavy as usual.
+
+* TODO psi piece at the CM fibre z=27: compute x_A in E_27(Q) (x) Q from the Fano trace and decide non-torsion; if so, a proved Gross-Zagier/Kolyvagin leading-term statement for that piece
+:PROPERTIES:
+:ID: org:01a244e0-a426-7043-85d7-7e94dbedd94b
+:ADDED: [2026-12-04 Fri 23:25]
+:END:
+
+Outcome: x_A and the torsion verdict, then the proved psi-piece statement or a recorded stop.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
