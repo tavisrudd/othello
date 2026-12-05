@@ -1,0 +1,14 @@
+z=27 (control, heights note)  p=23  s=2  rank of Jacobian sextic span: 210 / 210
+z=27 (control, heights note)  p=23  s=21  rank of Jacobian sextic span: 210 / 210
+z=-3 (j=-12288000, D=-27)  p=31  s=11  rank of Jacobian sextic span: 210 / 210
+z=-3 (j=-12288000, D=-27)  p=31  s=20  rank of Jacobian sextic span: 210 / 210
+z=-3 (second prime)  p=37  s=16  rank of Jacobian sextic span: 210 / 210
+z=-3 (second prime)  p=37  s=21  rank of Jacobian sextic span: 210 / 210
+z=-243 (j=0, D=-3)  p=31  s=6  rank of Jacobian sextic span: 185 / 210
+z=-243 (j=0, D=-3)  p=31  s=25  rank of Jacobian sextic span: 185 / 210
+z=-243 (second prime)  p=37  s=4  rank of Jacobian sextic span: 210 / 210
+z=-243 (second prime)  p=37  s=33  rank of Jacobian sextic span: 210 / 210
+z=5 (expected singular control)  p=29  s=11  rank of Jacobian sextic span: 185 / 210
+z=5 (expected singular control)  p=29  s=18  rank of Jacobian sextic span: 185 / 210
+z=0 (control)  p=29  s=0  rank of Jacobian sextic span: 204 / 210
+z=0 (control)  p=29  s=0  rank of Jacobian sextic span: 204 / 210

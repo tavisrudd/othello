@@ -1,0 +1,5 @@
+z=-3: minimal [0, 0, 1, -30, 63] conductor Mat([3, 3]) j -12288000 rank [0, 0] rootno 1
+   twist by 93: conductor [3, 3; 31, 2] rank [2, 2] rootno 1
+   Sym^5: conductor Mat([3, 8]) rootno -1 ord at s=3: 1
+z=-243: minimal [0, 0, 1, 0, 201089] conductor [3, 3; 31, 2] j 0 rank [2, 2] rootno 1
+   twist by 93: conductor Mat([3, 3]) rank [0, 0] rootno 1

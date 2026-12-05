@@ -42,3 +42,10 @@ Outcome: scoping report and go/no-go.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+** Result 2026-12-04 (supervisor)
+:PROPERTIES:
+:ID: org:01a244e0-01bd-71bb-80f8-d8756e4f8204
+:ADDED: [2026-12-04 Fri 23:24]
+:END:
+Scoping done by a supervisor-dispatched agent: [[file:report.org][report.org]], PARI scripts and outputs (replayed identically by the supervisor; PARI because Ergodis has no elliptic-curve or L-function code). Verdict: no-go for a proved full leading term; go path for the psi piece only. Smooth CM fibre z = 27 over Q(sqrt(-3)); E_27 = [0,0,0,-1815,-29282], conductor 4356, CM by Z[sqrt(-3)], rank 1. L(Sym^5 E_27, s) = L(psi^5,s) L(psi^3,s-1) L(psi,s-2), each sign -1 with a numerically simple zero (total order 3). A Q-rational CM projector splits A, B into three pieces; the height matrix is diag(H, H/243), so the anchor identities (mixed 0, ratio 243) are formal consequences of CM. psi^3, psi^5 need a Tate-type correspondence and the Beilinson-Bloch rank bound (open). psi piece: H_1 is a rational multiple of the Neron-Tate height of the generator of E_27(Q) if x_A is non-torsion; Gross-Zagier plus Kolyvagin then apply (2.5-5.5 agent-days).

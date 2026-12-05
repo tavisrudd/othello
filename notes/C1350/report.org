@@ -1,0 +1,432 @@
+#+title: C1350 report: a proved Beilinson–Bloch leading term at a CM fibre of the reciprocal Fano family?
+#+date: 2026-12-04
+
+* Verdict
+:PROPERTIES:
+:ID: org:c1350-report-verdict
+:END:
+
+*No-go* for a proved archimedean leading-term statement covering the
+whole CM height pairing of the two cycles. *Narrow go* for one of its
+three eigen-pieces.
+
+1. The smooth CM fibre is \(z=27\), \(u=\pm3\sqrt{-3}\). The target is
+   \(E_{27}: y^2=x^3-1815x-29282\) (conductor \(4356=2^2 3^2 11^2\),
+   \(j=54000\), CM by \(\mathbf Z[\sqrt{-3}]\), rank one). The fibre is
+   defined over \(K=\mathbf Q(\sqrt{-3})\), not \(\mathbf Q\). The class
+   \(A\) descends to \(\mathbf Q\); \(B\) descends only as a class of the
+   \(\chi_{-3}\)-twisted motive.
+2. Exactly (numerically certified product identity),
+   \(L(\mathrm{Sym}^5E_{27},s)=L(\psi^5,s)\,L(\psi^3,s-1)\,L(\psi,s-2)\).
+   Each factor has root number \(-1\) and a simple zero at its center.
+   The total order at \(s=3\) is three, not two as at 176c2.
+3. The CM action splits \(A\) and \(B\) into three \(\mathbf Q\)-rational
+   eigen-components \(A_k,B_k\) (\(k=1,3,5\)). The Gram matrix is
+   \(\mathrm{diag}(H,H/243)\) with \(H=H_1+H_3+H_5\),
+   \(H_k=h(A_k,A_k)\). The known anchor identities \(h(A,B)=0\) and
+   \(h(A,A)=243h(B,B)\) are forced piece by piece by the CM structure.
+   They carry no information about the individual \(H_k\).
+4. For \(k=1\) the piece is \(h^1(E_{27})(-2)\). Its height is a
+   Néron–Tate height on \(E_{27}(\mathbf Q)\), and Gross–Zagier with
+   Kolyvagin gives the rank-one leading term up to \(\mathbf Q^\times\).
+   This piece is a *go*: it needs one exact finite computation, namely
+   whether \(A_1\ne0\) (cost below).
+5. For \(k=3,5\), Zhang's 1997 higher-weight Gross–Zagier formula
+   applies to the CM newforms \(f_3\in S_4(\Gamma_0(1089))\) and
+   \(f_5\in S_6(\Gamma_0(4356))\), with auxiliary discriminants
+   \(-8\) and \(-95\) checked here. Bertolini–Darmon–Prasanna (BDP) and
+   Lilienfeldt–Shnidman do not fit: BDP is \(p\)-adic, and
+   Lilienfeldt–Shnidman's Rankin–Selberg setting would need
+   \(K'=\mathbf Q(\sqrt{-3})\), where the Heegner hypothesis fails.
+   *Missing step:* transferring a Heegner-cycle height to
+   \(h(A_k,A_k)\). That requires (M1) an algebraic correspondence
+   identifying Scholl's motive of \(f_k\) with the piece \(P_k\subset
+   h(E_{27}^5)\) (BDP's Conjecture 7 type, a Tate-conjecture case), and
+   (M2) \(\dim\mathrm{CH}(P_k)_0\otimes\mathbf Q\le1\) or injectivity of
+   the Abel–Jacobi map, which is the Beilinson–Bloch conjecture itself.
+   M2 is the genuine obstruction. Lilienfeldt–Shnidman state that the
+   complex result "seems difficult to make unconditional".
+
+Sources read at full text: *none*. Every literature verdict below rests
+on partial reads of primary sources (three) or on secondary reports;
+depths are listed per source.
+
+* Question 1: the CM fibres
+:PROPERTIES:
+:ID: org:c1350-report-q1
+:END:
+
+The family invariant is \(j(E_z)=(z+27)(z+243)^3/z^3\), with
+\(u^2=(5z-729)/(z-5)\) (Paper B §2.2;
+=notes/C1333/report--family-scope.org=). Solving \(j(E_z)=j_D\) for the
+13 rational CM \(j\)-invariants (=cm_fibres.gp=) gives these rational
+roots \(z\):
+
+| \(z\)  | CM disc. | \(j\)       | \(u^2\)            | Status                                                                    |
+|--------+----------+-------------+--------------------+---------------------------------------------------------------------------|
+| \(27\)   | \(-12\)  | 54000       | \(-27\)            | smooth; the anchor of the heights note; \(u=\pm3\sqrt{-3}\)               |
+| \(-3\)   | \(-27\)  | \(-12288000\) | 93                 | smooth (cubic Jacobian rank 210/210 mod 31 and 37); \(u=\pm\sqrt{93}\)    |
+| \(-243\) | \(-3\)   | 0           | \(7533/961\)       | smooth (210/210 mod 37; mod 31 is bad); \(u=\pm9\sqrt{93}/31\)            |
+| \(-27\)  | \(-3\)   | 0           | 27                 | degenerate: \(E_z\) is singular                                           |
+
+The other ten rational CM \(j\)-invariants have no rational \(z\)
+(irreducible factors of degree 2 to 4). The \(D=-12\) and \(D=-27\)
+equations also have cubic factors. There are infinitely many further CM
+fibres over number fields. *No rational CM fibre has rational \(u\)*, so
+at no CM fibre are both cycles defined over \(\mathbf Q\).
+
+** The fibre \(z=27\)
+:PROPERTIES:
+:ID: org:c1350-report-z27
+:END:
+
+- Curve: the minimal model of \(E_{27}\) is \([0,0,0,-1815,-29282]\),
+  conductor 4356. It is the quadratic twist by \(\mathbf Q(\sqrt{-11})\)
+  of \(y^2=x^3-15x+22\) (conductor 36). The rank is exactly one
+  (=ellrank= bounds \([1,1]\)), with root number \(-1\). \(R_{27}\) has
+  the same \(j\) and conductor and is three-isogenous to \(E_{27}\).
+- CM order: \(\gamma=\phi_{27}\kappa^{-1}\) has \(\gamma^2=[-3]\)
+  (heights note, Proposition cm-anchor). With \(j=54000\) the order is
+  \(\mathbf Z[\sqrt{-3}]\), of discriminant \(-12\) and conductor two in
+  \(\mathcal O_K\). \(\mathrm{End}_{\mathbf Q}=\mathbf Z\); the CM is
+  defined over \(K\) only.
+- Smoothness: \(E_{27}\) is nonsingular, and both marked cubics are
+  smooth. The heights note proves this mod 23, and =smooth.gp= replays
+  it. The same test detects the singular controls \(z=5\) (rank
+  185/210) and \(z=0\) (204/210).
+- Rationality: \(u=3\sqrt{-3}\) is the fixed point of the Fricke lift
+  \(r(u)=-27/u\), so \(w=z\). The fibre is over \(K=\mathbf Q(u)\).
+  Complex conjugation \(\sigma\) fixes \(A_u\) and negates \(B_u\)
+  (heights note, proof of Proposition cm-anchor). Hence \(A\in
+  \mathrm{CH}^3(E_{27}^5)_0\otimes\mathbf Q\) over \(\mathbf Q\), and
+  \(B\) is a \(\mathbf Q\)-rational class of
+  \(\mathrm{Sym}^5h^1\otimes\chi_{-3}\). Since \(\gamma^\sigma=-\gamma\),
+  the identity \(A=\gamma^{\times5}_*B\) is consistent with this.
+
+** The reciprocal pair \(z=-3\) and \(z=-243\)
+:PROPERTIES:
+:ID: org:c1350-report-z-3
+:END:
+
+\(z\mapsto729/z\) exchanges the two values, so this is one fibre pair
+seen from both ends.
+
+- The target \(E_{-3}=[0,0,1,-30,63]\) has conductor 27 and rank 0.
+- Its twist by \(\mathbf Q(\sqrt{93})\) has conductor \(3^3 31^2\) and
+  rank 2, the same data as \(E_{-243}=[0,0,1,0,201089]\) (\(j=0\)).
+- Over \(\mathbf Q\), \(L(\mathrm{Sym}^5E_{-3},s)\) has order 1 at
+  \(s=3\). The whole zero is in \(L(\psi^5,s)\), with root number
+  \(-1\). The \(\psi\) and \(\psi^3\) factors have root number \(+1\)
+  and do not vanish (=z_minus3.gp=).
+- So at \(u=\sqrt{93}\), \(A\) is conjecturally a pure \(\psi^5\)
+  eigencycle.
+- Its \(\psi\)-component vanishes unconditionally once the
+  Chow-injectivity input of the go path is granted, because
+  \(E_{-3}(\mathbf Q)\) is finite.
+- \(B\) lives in the \(\chi_{93}\)-twist, whose \(\psi\)-piece has
+  analytic rank 2. The twisted \(\mathrm{Sym}^5\) order overflowed the
+  2 GiB cap and was not computed.
+- This fibre is the cleanest single-Hecke-character test case for the
+  \(\psi^5\) obstruction below. It does not remove that obstruction.
+
+* Question 2: Hecke decomposition at \(z=27\) and eigencycles
+:PROPERTIES:
+:ID: org:c1350-report-q2
+:END:
+
+** \(L\)-functions
+:PROPERTIES:
+:ID: org:c1350-report-lfun
+:END:
+
+The algebraic Hecke character \(\psi\) of \(K\) of type \((1,0)\) with
+\(L(\psi,s)=L(E_{27},s)\) is PARI gchar
+\([65,3,1,-1,-1/2]\) on modulus \(132\). Its conductor ideal has norm
+\(1452\), and \(3\cdot1452=4356\). Over \(K\),
+\(h^1=\psi\oplus\bar\psi\) and \(\psi\bar\psi=\mathbf Q(-1)\). Hence
+\[
+\mathrm{Sym}^5h^1(E_{27})=P_5\oplus P_3\oplus P_1,\quad
+P_5=\mathrm{Ind}\,\psi^5,\ P_3=\mathrm{Ind}\,\psi^3(-1),\
+P_1=\mathrm{Ind}\,\psi(-2)\cong h^1(E_{27})(-2).
+\]
+
+| Piece | \(L\)-factor at \(s=3\) | \(\mathbf Q\)-conductor   | Newform                          | Sign | Order | Leading coefficient |
+|-------+--------------------------+---------------------------+----------------------------------+------+-------+---------------------|
+| \(P_5\) | \(L(\psi^5,s)\), center 3 | \(4356=2^2 3^2 11^2\)     | \(f_5\in S_6(\Gamma_0(4356))\), CM | \(-1\) | 1     | \(L'=3.93398\ldots\) |
+| \(P_3\) | \(L(\psi^3,s-1)\), center 2 | \(1089=3^2 11^2\)       | \(f_3\in S_4(\Gamma_0(1089))\), CM | \(-1\) | 1     | \(L'=3.17036\ldots\) |
+| \(P_1\) | \(L(\psi,s-2)=L(E_{27},s-2)\) | 4356                 | \(E_{27}\), weight 2             | \(-1\) | 1     | \(L'=4.07106\ldots\) |
+
+Checks in =hecke.gp= and =zhang_aux.gp=:
+- \(|L(\mathrm{Sym}^5)-\prod|=5\cdot10^{-32}\) at \(s=3.7+0.4i\).
+- The conductor product \(2^4 3^6 11^6\) matches =lfunsympow=.
+- =lfuncheckfeq= gives \(\le-124\).
+- The \(a_n\) are integral, and the nebentypus is trivial: \(\varepsilon(p)=1\) at inert \(p\).
+- The 2-part of the conductor disappears in \(\psi^3\) but not in
+  \(\psi^5\). This is consistent with a cubic 2-adic component of
+  \(\psi\), since \((\mathcal O_K/2)^\times\) has order 3. That reading
+  is our inference; the computation shows only the conductors.
+
+Status of the orders:
+- Root number \(-1\) proves odd order for every piece.
+- Order exactly one rests on PARI's numerical \(L'\) values. These are
+  well separated from zero but not interval-certified.
+- For \(P_1\), order one is certified independently by the rank-one
+  theorem below.
+
+** Eigencycles: CM versus C1344
+:PROPERTIES:
+:ID: org:c1350-report-eigen
+:END:
+
+*Construction of the splitting.*
+- Let \(T=\sum_i\gamma_{(i)}\), with \(\gamma\) acting in slot \(i\).
+  On \(\psi^{5-j}\bar\psi^j\) it acts by \(\pm(5-2j)\sqrt{-3}\), so
+  \(T^2\) acts on \(P_5,P_3,P_1\) by \(-75,-27,-3\).
+- \(\sigma T=-T\), so \(T^2\) is a \(\mathbf Q\)-rational
+  correspondence. The Lagrange idempotents \(\pi_k\) are polynomials in
+  \(T^2\), hence explicit Chow-level correspondences built from
+  pushforwards by isogenies.
+- The Rosati adjoint of \(\gamma\) is \(-\gamma\), so \(T^2\) and the
+  \(\pi_k\) are self-adjoint for the height pairing.
+
+*Height consequences.*
+- Put \(A_k=\pi_kA\) and \(B_k=\pi_kB\). Then \(A_k=\gamma^{\times5}_*B_k\).
+- \(h(A_k,A_{k'})=0\) for \(k\ne k'\).
+- \(h(A_k,B_k)=0\), by the \(\sigma\)-sign argument of the heights note.
+- \(h(A_k,A_k)=243\,h(B_k,B_k)\), by the anchor's projection formula.
+- Therefore \(\mathrm{Gram}(A,B)=\mathrm{diag}(H,H/243)\) with
+  \(H=\sum_kH_k\). Rank two holds iff \(H\ne0\), which holds iff
+  \(A\ne0\) if heights are definite.
+
+*Contrast with C1344.*
+- For non-CM 176c2, every correspondence preserving
+  \(\mathrm{span}(A,B)\) is scalar.
+- Here \(\gamma^{\times5}\) preserves the span with non-scalar matrix
+  \(\left(\begin{smallmatrix}0&-243\\1&0\end{smallmatrix}\right)\).
+  Its characteristic polynomial \(x^2+243\) has no rational eigenvalue,
+  so it does not split the plane over \(\mathbf Q\).
+- \(T^2\) does split it, but into the three pieces \(P_k\), not into
+  two lines of the plane.
+- The eigen-heights are therefore \(H_1,H_3,H_5\), one per Hecke
+  character.
+- None of them is determined by the anchor identities: those hold in
+  every piece for formal reasons.
+
+*Expected ranks (Beilinson–Bloch).*
+- Each \(\mathrm{CH}(P_k/\mathbf Q)_0\otimes\mathbf Q\) has expected
+  dimension one, and so does its \(\chi_{-3}\)-twist (same
+  \(L\)-function). The total is three over \(\mathbf Q\) and six over
+  \(K\).
+- \(A\) is one vector in the three-dimensional \(\mathbf Q\)-space, so
+  the \(A,B\) Gram determinant is not the regulator of the order-3
+  zero, even conjecturally.
+- The meaningful leading-term statements are per piece:
+  \(H_k\in L'(\psi^k,c_k)\cdot(\text{period})\cdot\mathbf Q^\times\)
+  whenever \(A_k\ne0\).
+- Whether each \(A_k\) is nonzero is unknown.
+
+* Question 3: which rank-one formulas apply
+:PROPERTIES:
+:ID: org:c1350-report-q3
+:END:
+
+| Formula | Setting and hypotheses (as read) | Our pieces | Verdict |
+|---------+----------------------------------+------------+---------|
+| Gross–Zagier + Kolyvagin (weight 2) | Modular \(E/\mathbf Q\); auxiliary \(K'\) with Heegner hypothesis and \(L(E^{K'},1)\ne0\) | \(P_1\): \(N=4356\); \(K'=\mathbf Q(\sqrt{-95})\) or \(\mathbf Q(\sqrt{-167})\) has 2, 3, 11 split and nonzero twisted value | Applies. Gives \(L'(E_{27},1)\in\mathbf Q^\times\Omega\hat h(P)\). Secondary-only source here |
+| Zhang 1997, Thm 0.2.1 and Cor 0.3.2 | Newform of weight \(2k\) on \(\Gamma_0(N)\); every prime factor of \(N\) split in \(K'\); \(u=\lvert\mathcal O_{K'}^\times\rvert/2\). No squarefree or non-CM condition seen in §0 or §5 | \(f_3\) (weight 4, \(N=1089\), \(K'=\mathbf Q(\sqrt{-8})\)); \(f_5\) (weight 6, \(N=4356\), \(K'=\mathbf Q(\sqrt{-95})\)). Twisted central values are nonzero | Applies to \(f_k\), giving \(L'(f_k/K')\propto\langle s_{f},s_{f}\rangle\) for a Heegner cycle on the Kuga–Sato variety. Does *not* reach \(A_k\) without M1 and M2 |
+| Zhang 1997, Thm 5.3.3 | Rank statement *assuming* injectivity of the \(\ell\)-adic Abel–Jacobi map on CM cycles, plus Nekovář's Kolyvagin argument for \(\ell\nmid2N\) | — | Conditional, and states exactly the M2 gap |
+| Lilienfeldt–Shnidman 2024 (arXiv v1), Thm 1.1 | \(f\in S_{2k}(\Gamma_0(N))\) newform; \(\chi\) an *unramified* character of \(K'\) of type \((2t,0)\), \(0<t\le k-1\); \(K'\) of *odd* discriminant; Heegner hypothesis; generalized Heegner cycles on \(W_{2k-2}\times A^{2t}\) | Writing \(L(\psi^5)\) as a Rankin–Selberg factor needs \(f=f_3\), \(\chi=\psi^2\), \(K'=K\). But 3 is ramified in \(K\), so the Heegner hypothesis fails. \(\psi^2\) is ramified at 2, 11 and \(\sqrt{-3}\). The product \(L(\psi^5)L(\psi)\) would also have even order | Does not apply. Their Remark 1.6 describes our motive type (CM powers), notes the Tate conjecture is open there, and calls the complex Corollary 1.5 hard to make unconditional |
+| BDP, Chow–Heegner points (long version) | The \(\theta_\psi\)-isotypic part of the Kuga–Sato variety \(W_r\) versus \(A^{r+1}\). Conjecture 7 asks for a cycle \(\Pi^?\in\mathrm{CH}^{r+1}(W_r\times A^{r+1})\); it follows from Tate/Hodge and is unconditional only for \(r=0\). Formulas are \(p\)-adic (Rubin-type) | \(P_3,P_5\) versus \(f_3,f_5\) | Not a height formula. It names M1 precisely: open for \(r\ge1\) |
+| BDP generalized Heegner cycles (Duke) | \(p\)-adic Gross–Zagier for \(p\)-adic Abel–Jacobi images | — | Not archimedean. Secondary only |
+| Nekovář \(p\)-adic heights; Shnidman; Disegni | \(p\)-adic heights of (generalized) Heegner cycles | \(f_3,f_5\) at split ordinary \(p\) | A *\(p\)-adic* leading term is plausible unconditionally. Lilienfeldt–Shnidman §1.2 say \(p\)-adic variants are unconditional because Nekovář's height factors through Abel–Jacobi. Galois-level M1 is automatic (both realizations are \(\mathrm{Ind}\,\psi^k\)). Hypotheses unread: secondary only |
+
+** The exact missing step for \(k=3,5\)
+:PROPERTIES:
+:ID: org:c1350-report-missing
+:END:
+
+Zhang gives \(L'(f_k,c_k)\,L(f_k\otimes\chi_{D'},c_k)\doteq
+(f_k,f_k)\,\langle s_{f_k},s_{f_k}\rangle\). Here \(s_{f_k}\) is an
+\(f_k\)-isotypic Heegner class on the Kuga–Sato variety, taken in a
+quotient by the height kernel.
+
+To reach \(h(A_k,A_k)\), two inputs are needed:
+- *M1, motivic.* An algebraic correspondence \(\Pi_k\) between the
+  Kuga–Sato variety (fibre power \(2k_Z-2\), with \(k_Z=2,3\)) and
+  \(E_{27}^5\) inducing \(h(f_k)\cong P_k\). This is BDP's Conjecture 7
+  type. Ad hoc, it might be built from CM fibres, but no such
+  construction is known to us.
+- *M2, rank one in Chow.* Either \(\dim_{\mathbf Q}
+  \mathrm{CH}^3(P_k)_0\otimes\mathbf Q\le1\), or injectivity of
+  \(\mathrm{AJ}_\ell\) on it. This is needed to write
+  \(A_k=q\,\Pi_{k*}s_{f_k}\). Selmer rank one would not suffice:
+  archimedean heights are not known to factor through Abel–Jacobi.
+
+M2 is the Beilinson–Bloch conjecture for \(P_k\). It is open in every
+weight above two, and no CM-specific shortcut was found. A *conditional*
+theorem is within reach: assume M1 and M2, then \(H_k\in\mathbf
+Q^\times\cdot L'(\psi^k,c_k)/(\text{explicit period})\) whenever
+\(A_k\ne0\). It would restate Zhang's corollaries in our coordinates
+and is of low novelty.
+
+* The go path: the \(\psi\)-piece \(H_1\)
+:PROPERTIES:
+:ID: org:c1350-report-go
+:END:
+
+*Target statement.*
+\(H_1=h(A_1,A_1)=q\cdot L'(E_{27},1)/\Omega_{E_{27}}\) with
+\(q\in\mathbf Q\) explicit, and \(q\ne0\) if and only if the exact point
+\(x_A\) below is non-torsion.
+
+*Proof sketch.*
+1. \(\Gamma=\mathrm{sym}(\Delta_E\times Z_\gamma\times Z_\gamma)\)
+   defines a map \(h^1(E)(-2)\to\mathrm{Sym}^5h^1(E)\). Here \(Z_\gamma\)
+   is the graph class of \(\gamma\) on \(E\times E\), which is symmetric
+   in \(h^1\otimes h^1\). Because \(\gamma^\sigma\otimes\gamma^\sigma=
+   \gamma\otimes\gamma\), \(\Gamma\) is \(\mathbf Q\)-rational. It is an
+   isomorphism onto \(P_1\) in homological motives.
+2. Kimura finite-dimensionality of abelian motives upgrades this to Chow.
+   Then \(\Gamma^t_*\) is injective on \(\mathrm{CH}(P_1)_0\otimes
+   \mathbf Q\), which is isomorphic to \(E_{27}(\mathbf Q)\otimes
+   \mathbf Q=\mathbf Q\cdot P\).
+3. Put \(x_A=\Gamma^t_*\pi_1A\in E_{27}(\mathbf Q)\otimes\mathbf Q\).
+   This is a finite algebraic object: intersect the Fano-surface trace
+   with two pulled-back graph divisors, after applying \(\pi_1\) (a
+   polynomial in pushforwards by \(\gamma\)-sums), then add in the group
+   law.
+4. Functoriality of the height under correspondences gives
+   \(H_1=r\,\hat h(x_A)\) with \(r\in\mathbf Q^\times\), computed from
+   the class of \(\Gamma^t\pi_1\Gamma\) on \(h^1\). Gross–Zagier and
+   Kolyvagin give \(L'(E_{27},1)\in\mathbf Q^\times\Omega\hat h(P)\).
+
+*Cost estimate* (agent time, no heavy compute):
+| Step | Work | Estimate |
+|------+------+----------|
+| (a) | Write \(\Gamma\), \(\pi_1\) and \(r\) exactly; read Kimura and the height functoriality at full text | ½–1 day |
+| (b) | Compute \(x_A\) from the \(z=27\) Fano traces over \(K\), reusing the C1339/C1341 edge maps; intersections with divisor pullbacks; group-law sum; identify \(x_A=mP\) | 1–3 days; main risk is degree of the trace and the field of the intersection points |
+| (c) | Cross-check \(m\) by the complex Abel–Jacobi value from the C1341 period/Chen code, projected to the level-one part of the Hodge structure | ½–1 day |
+| (d) | Read Gross–Zagier and Kolyvagin at full text; check the 2- and 3-parts if an exact BSD constant is wanted | ½ day |
+
+If \(m=0\), then \(H_1=0\), and the whole CM height lives in the
+\(\psi^3,\psi^5\) pieces, where the result is no-go. In that case the
+go path ends as a proved vanishing, not a leading-term statement. A
+cheaper first probe is the reduction of \(x_A\) modulo a few good
+primes: a nonzero image mod \(p\) of a non-torsion multiple shows
+\(m\ne0\).
+
+* Computation, replay and trust boundary
+:PROPERTIES:
+:ID: org:c1350-report-replay
+:END:
+
+Ergodis was not used. It is a combinatorial/exact-solver engine with no
+elliptic-curve or Hecke \(L\)-function machinery. All computations use
+PARI/GP 2.17.3 via =nix shell nixpkgs#pari=; each run takes under a
+minute and under 2 GiB. Replay from the repository root:
+=bash notes/C1350/replay.sh= (expected: six "identical" lines);
+=sha256sum -c notes/C1350/SHA256SUMS= from =notes/C1350=.
+
+| Script | Establishes | Kind |
+|--------+-------------+------|
+| =cm_fibres.gp= | rational CM roots \(z\); \(E_{27}\) model, conductor, rank \([1,1]\), \(u^2\) | exact, plus =ellrank= |
+| =hecke.gp= | \(\psi\); conductors, signs and orders of \(\psi,\psi^3,\psi^5\); product identity | numerical \(L\)-values; signs exact |
+| =smooth.gp= | Jacobian-span smoothness of marked cubics at \(z=27,-3,-243\) and controls | exact mod-\(p\) linear algebra |
+| =other_cm.gp=, =z_minus3.gp= | \(z=-3,-243\) curves, twists, \(\mathrm{Sym}^5\) order and its \(\psi^5\) location | exact and numerical |
+| =zhang_aux.gp= | trivial nebentypus; Heegner discriminants with nonzero twisted values | numerical |
+
+Not done: interval certification of \(L'\neq0\) for \(\psi^3,\psi^5\);
+the twisted \(\mathrm{Sym}^5\) order at \(z=-3\) (stack cap); whether
+the Fano-cycle relative construction extends over \(z=-3,-243\) beyond
+smoothness of the cubics; any value of \(A_k\). This is a scoping report.
+No result here is paper-facing.
+
+* Sources and read depth
+:PROPERTIES:
+:ID: org:c1350-report-sources
+:END:
+
+Full-text count: 0 external sources. No absence-of-prior-work claim is
+made, so no citing-set screen was run.
+
+- S.-W. Zhang, /Heights of Heegner cycles and derivatives of L-series/,
+  Invent. Math. 130, 99–152 (1997), per the PDF header. *Partial*:
+  §0 (pp. 99–102: definitions, Thm 0.2.1, Cor 0.3.2–0.3.6), §5.2–5.3
+  (Thm 5.2.2, 5.3.2, 5.3.3) and the reference list. A grep for
+  "assume/condition" covered the rest; §1–4 were not read. Published
+  version, from the author's page. Cache key =10.1007/s002220050179=
+  (the DOI was taken from the Springer URL in search results); SHA-256
+  =2a07d6c86239ed8897a4a8bab147520422fdbc2ee78c7a2e6c77f3a65a8d747f=.
+- D. Lilienfeldt and A. Shnidman, /Derivatives of Rankin–Selberg
+  L-functions and heights of generalized Heegner cycles/,
+  arXiv:2408.04375v1. *Partial*: abstract and §1.1–1.3 (Thm 1.1,
+  Cor 1.2–1.5, Remark 1.6, strategy), plus a grep for the hypotheses.
+  Already in the cache under that key; SHA-256
+  =284f4da27c4c23cb2708e16ebf074ab41d8745e26309a9c66afa1ab53e828be1=.
+- M. Bertolini, H. Darmon and K. Prasanna, /Chow–Heegner points on CM
+  elliptic curves and values of p-adic L-functions/, long version from
+  =math.mcgill.ca/darmon/pub/Articles/Research/52.BDP2/bdp2.pdf=.
+  *Partial*: introduction through Conjecture 7 and the following
+  discussion (pp. 1–7). Venue not recorded. *Not cached*: no DOI or
+  arXiv key was visible in the consulted pages. SHA-256
+  =15bc7501bc8a4e5a4135f892af242990d46372412c04dae05d660abf5879da43=.
+- The same authors, the outline version of the same title (=.../53.BDP3/paper.pdf=).
+  *Abstract only*. SHA-256 =e6f8d4c3…5c9296=; not cached (no key).
+- A. Shnidman, /p-adic heights of generalized Heegner cycles/, Ann. Inst.
+  Fourier 66 (2016), no. 3, pp. 1117–1174, per its cover page.
+  *Abstract/metadata only* (cover page). SHA-256 =13ea1b2a…7462bf3=;
+  not cached (no pinned key; an arXiv id was seen only in search results).
+- T. Du and Z. Peng, arXiv:2603.15795v1. *Partial*: abstract and
+  intro pp. 1–3; used only as a pointer that Zhang's formula is the
+  current higher-weight Gross–Zagier formula. Cached under that key.
+- *Secondary only*:
+  - Gross–Zagier and Kolyvagin, via Zhang §0.
+  - Nekovář's Kolyvagin method and \(p\)-adic heights, via Zhang §5.3 and Lilienfeldt–Shnidman §1.
+  - Castella–Hsieh, Elias and Disegni, via Lilienfeldt–Shnidman §1.
+  - The BDP Duke paper on generalized Heegner cycles, via the BDP Chow–Heegner introduction.
+- *Not consulted* (named as go-path inputs; no bibliographic detail
+  asserted): Kimura finite-dimensionality of abelian motives;
+  functoriality of the Beilinson–Bloch height for correspondences on
+  abelian varieties.
+- Internal, read in this session:
+  - Full: C1350 card; =notes/C1333/report--family-scope.org=; heights note =sections/anchor.tex=.
+  - Partial:
+    - Paper B =sections/02-fano-cycles.tex= lines 1–135.
+    - =notes/C1341/stage-b-frame.org= lines 1–150.
+    - =notes/C1341/stage-b-diagonal-anchor.org= lines 1–120.
+    - =notes/C1341/stage-b-cm-control/README.org=.
+    - =notes/C1344/report.org= lines 1–60.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:c1350-report-mystery
+:END:
+
+- *Settled.* The anchor identities \(h(A,B)=0\) and \(243\) are formal
+  consequences of the CM structure, piece by piece.
+- *Open.*
+  - Why does every one of the three Hecke factors have sign \(-1\) at
+    \(z=27\), while at \(z=-3\) only \(\psi^5\) does?
+  - Is this sign pattern forced by the Fano construction (one cycle per
+    piece), or a coincidence of conductor \(4356\)?
+  - Evidence gap: the values of \(A_k\). Owning successor: the go path
+    above, which decides \(A_1\). \(A_3\) and \(A_5\) would need complex
+    Abel–Jacobi projections from the C1341 period code.
+- *Open.* At \(z=-3\), \(A\) is conjecturally a pure \(\psi^5\) class.
+  It is the natural test case if M1 ever becomes available.
+
+* Summary
+:PROPERTIES:
+:ID: org:c1350-report-summary
+:END:
+
+1. Smooth CM fibre: \(z=27\), \(u=\pm3\sqrt{-3}\), over \(K=\mathbf Q(\sqrt{-3})\). \(E_{27}=[0,0,0,-1815,-29282]\), conductor 4356, CM by \(\mathbf Z[\sqrt{-3}]\), rank 1.
+2. \(A\) descends to \(\mathbf Q\); \(B\) is \(\chi_{-3}\)-twisted. No rational CM fibre has both cycles over \(\mathbf Q\).
+3. Other rational CM fibres: \(z=-3\) (\(D=-27\)) and \(z=-243\) (\(j=0\)), a reciprocal pair over \(\mathbf Q(\sqrt{93})\), both smooth; \(z=-27\) is degenerate.
+4. \(L(\mathrm{Sym}^5E_{27},s)=L(\psi^5,s)L(\psi^3,s-1)L(\psi,s-2)\); all three have sign \(-1\) and order 1 (numerical), total order 3.
+5. A \(\mathbf Q\)-rational CM idempotent splits \(A,B\) into eigen-pieces. The Gram matrix is \(\mathrm{diag}(H,H/243)\), \(H=H_1+H_3+H_5\). The anchor identities are formal and do not constrain the \(H_k\).
+6. \(\psi\)-piece: GO. \(H_1\) is a rational multiple of \(\hat h(P)\), and Gross–Zagier with Kolyvagin gives \(L'(E_{27},1)\in\mathbf Q^\times\Omega\hat h(P)\).
+7. \(\psi^3,\psi^5\): NO-GO. Zhang 1997 applies to \(f_3\in S_4(\Gamma_0(1089))\) and \(f_5\in S_6(\Gamma_0(4356))\), but only for Kuga–Sato Heegner cycles.
+8. Missing step: M1, a correspondence between the Kuga–Sato variety and \(E^5\) (BDP Conjecture 7, Tate-type); and M2, rank one in Chow or Abel–Jacobi injectivity (the Beilinson–Bloch conjecture). Lilienfeldt–Shnidman do not apply (Heegner hypothesis fails for \(K'=K\)).
+9. Go-path cost: about 2.5–5.5 agent-days. The crux is the exact point \(x_A=\Gamma^t_*\pi_1A\in E_{27}(\mathbf Q)\otimes\mathbf Q\). If it is torsion, \(H_1=0\) and nothing is gained.
+10. A \(p\)-adic leading term for \(\psi^3,\psi^5\) looks reachable without M2. It needs Selmer rank one and \(p\)-adic Gross–Zagier, whose hypotheses were not read.

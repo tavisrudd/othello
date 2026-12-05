@@ -1,0 +1,4 @@
+modulus 9 type [[1, 0]] psi = [0, 0, -1, -1/2]~
+  k=1 cond Mat([3, 3]) rootno 1 ord at center: 0 L^(oz)(center) = 0.588879583428483319104563166549
+  k=3 cond Mat([3, 2]) rootno 1 ord at center: 0 L^(oz)(center) = 0.759965749993307635913622747426
+  k=5 cond Mat([3, 3]) rootno -1 ord at center: 1 L^(oz)(center) = 1.53442516130954559021858988094
