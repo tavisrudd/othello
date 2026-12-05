@@ -1,0 +1,274 @@
+#+title: Dyadic comparison of the AA anchor values
+
+The individual AA frame has zero dyadic order at the
+target and at the type-II anchor. In particular
+\(v_2(c)=0\). The comparison uses a single good
+elliptic model over the open disk
+\(v_2(z+27)>3\). Its abscissae require neither the
+ordinate twist nor the cubic marking field.
+
+* The good elliptic disk and the finite flat kernels
+:PROPERTIES:
+:ID: org:01a243e9-0eae-722e-bbe0-168e273d68a4
+:ADDED: [2026-12-04 Fri 18:54]
+:END:
+
+Put \(d=z-5\), \(\delta=z+27\), and write
+\[
+ a^3=27\delta/z,\qquad
+ z=729/(a^3-27),\qquad
+ E_a:y^2+axy+y=x^3 .
+\]
+The disk \(v_2(a)>1\) maps onto
+\(v_2(\delta)>3\). With \(a=2w\) it has
+regular arithmetic parameter ring \(R[[w]]\)
+after a finite coefficient extension. The
+special elliptic curve is \(E_0:y^2+y=x^3\).
+Complete the square on \(E_a\), shifting
+its short abscissa to \(x+a^2/12\).
+The change to the original short quotient
+curve has squared scaling
+\[
+                    L^2=-4azd.
+\]
+For the sign check, the ratio of the two
+quartic-scaled short coefficients is
+\(16a^2z^2d^2\), and the ratio of the
+sextic-scaled constant terms is
+\(-1728z^2\delta d^3=(-4azd)^3\).
+Only the squared scale is used for abscissae.
+The distinguished three-torsion line
+\(X_{\rm short}=-9d\delta\) becomes the
+line at \(x=0\) of \(E_a\). It extends
+finite étale and reduces to the distinguished
+line of \(E_0[3]\).
+
+Let \(\pi^3=2\) and adjoin a primitive cube
+root of unity \(\zeta\). On a nonzero
+two-torsion point, \(q=-x/y\) satisfies
+\[
+                q^3-aq+2=0.
+\]
+Together with the origin this is the
+monogenic finite flat algebra
+\(R[[w]][q]/(q(q^3-aq+2))\).
+Indeed the parameter is regular at the
+closed support and generates the closed
+fibre algebra \(k[q]/(q^4)\); the displayed
+identity follows from the 2-torsion equation
+on the generic fibre and extends by flatness.
+Nakayama then gives the identification.
+With \(\sigma=a/\pi^2=\pi w\), the scaled
+nonzero roots \(q_j/\pi\) satisfy
+\(t^3-\sigma t+1=0\) and lift the three
+distinct roots of \(t^3+1\). Index them
+so that \(q_{j+1}/\pi\equiv
+\zeta(q_j/\pi)\bmod\sigma\).
+The rotation fixing the origin has an
+interpolating polynomial
+\(a_1q+a_2q^2+a_3q^3\).
+Interpolation in the scaled roots gives
+\(a_1-\zeta\in(\sigma)\) and
+\(a_2\in(\sigma/\pi)=(w)\).
+For the third coefficient use trace.
+The nonzero roots have sums of first,
+second, and third powers \(0,2a,-6\).
+The rotation preserves their sum, so
+\(a_3=aa_2/3\). Thus the polynomial
+extends integrally and reduces to
+\(q\mapsto\zeta q\).
+The group law and finite-field action
+identities extend by flatness.
+
+The two possible marked two-primary
+gluing kernels are therefore the
+finite flat eigenspaces described in
+the axis gluing argument. Both have the
+corresponding product gluing kernel
+on the closed fibre. The third-primary
+kernel is the line just identified
+tensored with its four-dimensional
+axis module. Consequently the good
+principally polarized quotients on
+the two choices have product closed
+fibres. It suffices to construct these
+quotients on each trait after extending
+its fraction field by the required
+marking and twist. No regular model
+of their simultaneous covers is
+needed for the abscissa comparison.
+[[file:stage-b-dyadic-gluing.org][Axis eigenspaces
+and product polarization]].
+
+* Both based points reduce to the origin
+:PROPERTIES:
+:ID: org:01a243e9-0eae-722e-bbe0-168d8c18e054
+:ADDED: [2026-12-04 Fri 18:54]
+:END:
+
+Take either marking \(s^2=z\). Denote by
+\(X_A,X_B\) the transported short
+abscissae of the two raw points
+\(A_s,B_s\). Vélu substitution gives
+\[
+\begin{split}
+ X_A={}&\frac{3}{16(s+3)^2}
+ \bigl(-331776+(23040s-1536)\delta
+ +(3808-1440s)\delta^2+(24s-200)\delta^3
+ +3\delta^4\bigr),\\
+ X_B={}&\frac{3}{64}
+ \bigl(12288-51200\delta+6208\delta^2
+                 -240\delta^3+3\delta^4\bigr).
+\end{split}
+\]
+These identities follow by substituting the
+raw abscissae into
+\(X\mapsto X+v/(X-k)+u/(X-k)^2\)
+with \(k=3d\delta\),
+\(v=2(3k^2+A_{\rm root})\), and
+\(u=4(k^3+A_{\rm root}k+B_{\rm root})\).
+[[file:../C1339/mixed-sum/base.md][Raw base points]] ·
+[[file:../C1339/mixed-sum/chart-circuit.py][Vélu
+transport convention]].
+
+On the entire open disk, both
+\(v_2(s+1),v_2(s-1)\) equal one because
+their product has valuation two and
+their difference has valuation one.
+The same argument gives
+\(v_2(s\pm3)=1\).
+The three nonconstant coefficient
+valuations in the first bracket are
+at least \(10,6,4\) in ascending
+order. In the second they are
+\(11,6,4\). As \(v_2(\delta)>3\),
+all four nonconstant terms of each
+bracket have valuation strictly
+above twelve. Both constants have
+valuation twelve. Thus
+\(v_2(X_A)=v_2(X_B)=6\) for both
+markings, including the range
+\(3<v_2(\delta)<4\).
+
+On the disk away from the two punctures,
+\(v_2(d)>3\), \(v_2(a)>1\), and
+\(v_2(a^2/12)>0\). In the good
+abscissa the transported raw points
+therefore have
+\[
+        v_2(x)=4-v_2(a)-v_2(d)<0 .
+\]
+Both reduce to the point at infinity.
+The full raw star at the base line
+has these entries and the origin.
+The affine translations of the based
+\(A_5\) action are obtained downstairs
+by applying the fixed integral label
+matrices to this raw base vector and
+subtracting it. They all reduce to the
+origin on the marked good elliptic
+fifth power. Upstairs, they reduce to
+points in the finite kernel of the
+specialized star isogeny.
+
+* The full disk has one Gauss order
+:PROPERTIES:
+:ID: org:01a243e9-0eae-722e-bbe0-168ce17fe309
+:ADDED: [2026-12-04 Fri 18:54]
+:END:
+
+Use five fixed independent good
+abscissae \(x_i=\xi_i\) with algebraically
+independent residues, over the Gauss
+coefficient field. For the inversion
+norm of the individual frame use
+\[
+ G(a)=\operatorname{Nm}(F^{\rm ind}_{AA})
+    \bigl(z,-4azd(\xi_i+a^2/12)\bigr).
+\]
+This is a rational function of \(a\).
+All choices of ordinate twist and mark
+have disappeared from its evaluation.
+
+For completeness, the finite support
+test on a trait applies uniformly here.
+The special good quotient has only the
+fixed finite choices of gluing kernels
+above. The composition of an axis
+isogeny with the marked star isogeny
+has a fixed integral matrix over the
+generic elliptic field, since the
+nonconstant-(j) elliptic curve there
+has geometric endomorphism ring
+\(\mathbf Z\). Changing the marking
+or twist permits only the finite label
+and sign choices. These compositions
+identify a finite list of specialized
+star maps for the fixed quotients.
+On each trait the minimal surface
+class on the product principal
+polarization gives coordinate-pair
+projection degree one. Its effective
+special components are translates
+of finitely many degree-one graphs.
+The origin lies on one of them,
+and the affine \(A_5\) orbit gives
+the other supports by transitivity
+on pairs. The translations lie in
+the fixed finite kernels just proved,
+so the list is independent of the
+trait, even if its marking extension
+is ramified. The sum of any two
+such surfaces has dimension at most
+four. The argument applies to both
+signs of the marking and all orbit
+terms before taking the signed sum.
+[[file:stage-b-dyadic-gluing.org][Minimal-class
+graph and trait support argument]].
+
+An algebraic point of the parameter
+disk, after extension of the Gauss
+coefficient field, has this same
+specialization with all five
+\(\xi_i\) still residually independent.
+Away from the two punctures any
+zero or pole of \(G\) there would
+specialize a horizontal sum-image
+component to that generic tuple.
+The finite surface support excludes
+it. There are no other finite base
+factors of the prescribed frame.
+At \(z=5\) the good abscissa in the
+chordal model is a unit rescaling of
+the one used here. The anchored
+function has order zero and constant
+value one there. At \(z=-27\),
+\(a\) is a unit times the square
+of the sixth-root parameter and
+the normalized abscissa is likewise
+a unit rescaling. The type-II anchor
+function has order zero and constant
+value \(c\). Thus these two parameter
+values also give neither zeros nor
+poles of \(G\), and their evaluated
+norms are 1 and \(c^{32}\).
+
+A rational function with no zero or
+pole in the open disk has constant
+valuation there. In a factorization
+over the algebraic closure, each finite
+root or pole is outside the disk and
+has constant distance in valuation
+from every point inside. This proves
+\(v_2(G)=0\) throughout. At the
+type-II anchor this gives
+\(32v_2(c)=0\). At \(z=-11\)
+the good elliptic Gauss valuation of
+each of the 32 inversion translates
+is the same, so it gives zero order
+for the individual AA function itself.
+This is the dyadic conversion order
+because the designated target frame
+also has zero Gauss order there.
+[[file:stage-b-diagonal-arithmetic.org][Anchor
+frame and conversion orders]].

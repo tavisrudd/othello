@@ -1,0 +1,35 @@
+#+title: Finite separation of the integral cusp exponents
+
+The bound \(|v_p(c)|<2^{184}\) for \(p=2,3,5\) is geometric.
+The logs alone have no exponent bound.
+[[file:../stage-b-anchor-bound.org][Arithmetic Bézout and the vertical corrections]].
+
+Compare the exponent triple with \((0,537477120,0)\). A difference
+vector has coordinates of absolute value at most \(H=2^{184}+537477120\).
+Take \(S=10^{174}\), \(l_i\) the nearest integer to \(S\log p_i\), and
+the integer lattice with rows \((e_i,l_i)\).
+If \(|h_{AA}(-27)+69984\log 3|<10^{-124}\), the last coordinate
+of the difference in that lattice has absolute value at most
+\(3H/2+7680S\,10^{-124}\). The factor 7680 converts the Green
+height to \(-\log|c|\). The script verifies the rounding inequalities
+by interval arithmetic and checks a unimodular change of basis.
+For the transformed row matrix \(B\), the exact rational right inverse
+\(B^t(BB^t)^{-1}\) gives all three integral basis coefficients.
+Multiplying the coordinate bounds by the absolute entries of each
+inverse column gives a value below one half in every case. Therefore
+the only possible difference is zero. A separate two-coordinate
+calculation needs only \(10^{-65}\) if the vanishing at two is
+already used.
+
+The Ergodis SMT-LIB2 replay checks the resulting simultaneous integer
+exclusion with a satisfiable zero-vector control. FLINT computes real
+logarithm enclosures and supplies the unimodular basis transformation.
+The exact inverse check suffices for the exclusion even if the basis
+reduction is treated as a search oracle. The actual cusp enclosure
+is an independent analytic input.
+[[file:../stage-b-cusp-anchor/README.org][Cusp normalization and interval transport]].
+
+From the Othello root:
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c bash notes/C1341/stage-b-anchor-separation/replay.sh
+#+end_src
