@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1346
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-04: explain 2^13 11^3 prime by prime; depends on C1342 and the certified kappa
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-04 Fri 20:28]
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+- Card state STARTED → DONE [2026-12-04 Fri 20:47]
+  Note: Partial, accepted (0f0bc9382 and earlier): c_11 = 1620/1331 explains 11^3 in q0; 7-part a unit; global torsion 2,2; c_infty = 1; j_2 <= 1, local dual index 2. Formula holds iff q I^2 = (810/1331) 2^{k_2} J s. k_2 (absolute dyadic volume) open -> C1348. Two cold reads accept; supervisor replay passed.
   Agent: opus-5.5-medium
   Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
@@ -36,10 +40,15 @@ Bloch-Kato local-factor accounting for Sym^5 176c2 at s=3: Tamagawa factors at 2
 Allowed paths: notes/C1346/ only. Read-only: notes/C1339/report--bsd-recognition.org, notes/C1342/, notes/C1341/, papers/sym5-fano-selmer/.
 Gate: each term of the Bloch-Kato leading-term formula for Sym^5 T(E)(-2) at s=3 computed independently of the L-value: local Tamagawa factors at 2 and 11 from local Galois cohomology on the explicit reduction types, the torsion terms, the period and pairing normalization. Conclude with the exact statement "the formula holds iff <conditions on I and Sha>" and the status of the 7-part. Depends on C1342 (saturation) for the final reduction; do not start before the supervisor assigns it.
 
-* TODO Bloch-Kato local-factor accounting for Sym^5 176c2 at s=3: Tamagawa factors at 2 and 11, torsion, period normalization; reduce the leading-term formula to the conditions on the saturation index I and Sha
+* DONE Bloch-Kato local-factor accounting for Sym^5 176c2 at s=3: Tamagawa factors at 2 and 11, torsion, period normalization; reduce the leading-term formula to the conditions on the saturation index I and Sha
 :PROPERTIES:
 :ID: org:01a2440a-d17d-779f-aac0-64ea1b8e9826
 :ADDED: [2026-12-04 Fri 19:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 20:47] \\
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
 
 Outcome: report.org with the local-factor table, the reduced condition, and the 7-part verdict.
@@ -69,3 +78,11 @@ comparison theorems identifies a remaining mixed-weight saturation
 problem. The new bounds have passed cold review. Should this accounting
 be accepted as partial, or should the next gate be the construction of
 the mixed-weight integral comparison on the degree-six good model?
+
+** Supervisor answer 2026-12-04
+:PROPERTIES:
+
+:ID: org:01a24450-430d-75c0-9be3-0345a11e1d41
+:ADDED: [2026-12-04 Fri 20:47]
+:END:
+Accepted as partial (supervisor decision). The accounting settles c_11 = 1620/1331, so the 11^3 in q0 is the Tamagawa factor at 11; the 7-part is a unit; j_2 <= 1 with local dual index 2. The absolute dyadic volume k_2 is not attempted here: it moves to a dedicated successor card (mixed-weight integral comparison on the degree-six good model at 2), queued TODO and not started.
