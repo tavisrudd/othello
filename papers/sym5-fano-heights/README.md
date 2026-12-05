@@ -14,7 +14,7 @@ q=\frac{L''(\mathrm{Sym}^5 E,3)}{2\Omega R},\qquad \left|\frac{q}{q_0}-1\right|<
 
 The height calculation covers both marked traces throughout the closed dyadic disk, including its two anchor limits. The displayed analytic bound uses the functional equation and the primitive period.
 
-> To our knowledge, this is the first numerical comparison with the Beilinson–Bloch leading-term prediction in which the height pairing is evaluated on explicitly constructed homologically trivial cycles of codimension greater than one, for a motive that does not reduce to the Birch and Swinnerton-Dyer conjecture for an abelian variety.
+> To our knowledge, this is the first numerical test of the Beilinson–Bloch leading-term prediction for a motive whose rational Hodge realization is simple and has level greater than one, in which the predicted complex central leading coefficient and the global height pairing on explicitly constructed homologically trivial cycles of codimension greater than one are evaluated independently.
 >
 > To our knowledge, no earlier numerical comparison of a central second derivative with a 2×2 Beilinson–Bloch height determinant of algebraic cycles has been published.
 
