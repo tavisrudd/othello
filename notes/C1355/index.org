@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1355
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Fable review of v0.11.0, 2026-12-05: a referee would look for a counterexample to N1 there
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 14:09]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-05 Sat 15:05]
+  Note: Verdict: no counterexample located; N1 needs a sharper qualifier (simple rational Hodge realization of level > 1; independent evaluation of both sides). Proposed wording in report.org awaits Tavis. 1 full text, 13 partial; MathSciNet not covered. (21ef18715)
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
