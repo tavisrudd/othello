@@ -358,3 +358,21 @@ closes the watch for the revision. The separate August 18 question
 about a surface representative of the cubic-threefold atom still
 requires a comparison of the evaluation maps in the revised formalism
 with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.04518v2)
+
+### 2026-12-05 — upstream SYMPOW can crash on a prime that equals its own Fermat base
+
+**Provenance:** C1349 central-sum run; notes/C1349/central/README.md, section "Point-order factorisation repair" (commit a0f38a881).
+**Was I looking for this?:** no — the run was evaluating the Sym^5 central sums at u = 3/2; the repair itself was task work.
+**Observed / musing:** SYMPOW 2.023.7 uses 1,662,803 both as a Fermat-test base and, at primes 94,775,777 and 793,193,719, as the residual factor of a point-order multiple. The zero residue sends a prime to SQUFOF, which exhausts its multipliers and reads past the array. Deterministic Miller–Rabin (bases 2, 7, 61) below 2^32 repairs it; PARI confirms both factorisations.
+**Why it may matter / strongest question:** any large SYMPOW run past ~10^8 can abort silently or misbehave; worth an upstream report, and other SYMPOW-based certificates in this repository could be checked for the same primes.
+**Evidence:** CHECKED (two aborted shards reproduced; PARI control check_point_orders.gp)
+**Status:** open lead
+
+### 2026-12-05 — Buhler–Schoen–Top Table 9.3 likely misprints the reduction type at 7 for t = 6
+
+**Provenance:** C1351 scoping, notes/C1351/report.org and its PARI scripts.
+**Was I looking for this?:** no — the scoping asked how BST build their cycles and which case is cheapest for a Sym^3 height test.
+**Observed / musing:** Table 9.3 marks multiplicative reduction at 7 for t = 6 as nonsplit; PARI's ellap gives split.
+**Why it may matter / strongest question:** a sign or Euler-factor slip at 7 would change the local factor any reproduction of the t = 6 case uses; confirm against the published erratum list before citing the table.
+**Evidence:** CHECKED (PARI, one computation; not independently replayed by the supervisor)
+**Status:** open lead
