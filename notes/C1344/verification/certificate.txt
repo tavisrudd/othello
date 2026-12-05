@@ -1,0 +1,7 @@
+F7 commutator ranks (torus; torus and upper unipotent): 30 35
+F7 symmetric-fifth commutant dimension: 1
+F7 recorded graph-functional rows on A,B: rank 2
+positive reciprocal lift u,v; z,w: 7 27/7 -11 -729/11
+target j-invariants: -199794688/1331 8192/11
+conditional total off-diagonal strictly between -960 -959
+conditional H_AA - 243 H_BB strictly between 155997 156241

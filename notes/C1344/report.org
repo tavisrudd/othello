@@ -1,0 +1,278 @@
+#+title: Can a correspondence split the Fano height pairing at 176c2?
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2440f-cd9e-7181-ba7f-a4aaec4fa82a
+:ADDED: [2026-12-04 Fri 19:36]
+:END:
+
+No. Let \(X=E^5\) for 176c2 and \(W=\mathbf Q A+\mathbf Q B
+\subset\mathrm{CH}^3(X)_{\rm hom}\otimes\mathbf Q\) in the full-trace
+normalization. Every degree-preserving algebraic self-correspondence of
+\(X\) that preserves \(W\) acts on it by a scalar. This still holds
+after extending coefficients to a quadratic field. There is therefore
+no pair of distinct eigen-heights from this construction at 176c2.
+The proof uses the two independent seven-adic cycle classes. It needs
+no height computation, conjectural height nondegeneracy, or assumption
+on the global motivic rank.
+
+| Candidate | Action on the two cycles at 176c2 | Height adjoint on \(W\) | Distinct eigenspaces? |
+|-----------+------------------------------------+--------------------------+-----------------------|
+| Icosahedral labels and their group algebra | Each induced linear \(A_5\) label action is \(I_2\); the sum with coefficients \(b_g\) acts by \((\sum b_g)I_2\). | Self-adjoint on \(W\) | No |
+| Deck \(u\mapsto-u\) | Exchanges the two rational parameter points \(7,-7\); the identity identification of target coordinates acts by \(I_2\). In the two marked frames the transition is \(\mathrm{diag}(1,-1)\). Actual conjugation of the quadratic marking field fixes both traces. | \(I_2\) is self-adjoint. The frame transition has different source and target markings. | No |
+| Reciprocal family, degree \(3^5\) | The positive lift sends \(7\) to \(27/7\). In those two fibre bases the push has matrix \(\left(\begin{smallmatrix}0&1\\243&0\end{smallmatrix}\right)\). Its return by the polarized dual acts by \(243I_2\). | The one-way push and pull are adjoints between fibres; the return scalar is self-adjoint. | No |
+| Fricke isogeny of the marked intermediate Jacobians | Using the common elliptic target markings, the odd label correction gives \(-I_2\) on the projected target motive. The uncorrected rational comparison gives \(I_2\). | Both scalar actions are self-adjoint. | No |
+| Family Hecke pull–push | A branch to another isogenous fibre has no endomorphism matrix at the seed. For a closed isogeny chain the marked action is scalar. For any algebraic return correspondence preserving \(W\) the matrix is \(\lambda I_2\), by the proposition below. A specific value of \(\lambda\) needs a specified correspondence. | Every preserving scalar is self-adjoint for the symmetric bilinear pairing. | No |
+
+* Why any preserving correspondence is scalar
+:PROPERTIES:
+:ID: org:01a2440f-cd9e-7181-ba7f-a4a9971fa738
+:ADDED: [2026-12-04 Fri 19:36]
+:END:
+
+/Proposition (deduced from Paper B and Serre's open-image theorem)./
+Let \(F/\mathbf Q\) be a number field and \(L/\mathbf Q\) a coefficient
+number field. Take the base changes of \(A,B\) and their \(L\)-span.
+If \(Z\in\mathrm{CH}^5(X_F\times X_F)\otimes L\) preserves this span,
+its \(L\)-linear action there is a scalar matrix.
+
+Write \(\Pi\) for Paper B's signed projector and
+\(V=\Pi H^5_{\rm et}(X_{\overline{\mathbf Q}},\mathbf Q_7(3))
+=\mathrm{Sym}^5 V_7(E)(-2)\). Paper B gives \(\Pi A=A,\ \Pi B=B\)
+in rational Chow and proves that their étale Abel–Jacobi images form
+a basis of a rank-two seven-adic Selmer lattice. Only their independence
+in \(H^1(\mathbf Q,V)\) is needed. The graph evaluations at \(23,97\)
+already give the two rows \((0,1),(3,0)\) modulo seven, of determinant
+four. Restriction to \(F\) preserves rational seven-adic independence
+since corestriction after restriction is multiplication by
+\([F:\mathbf Q]\). Scalar extension to \(\overline{\mathbf Q}_7\)
+also preserves this independence.
+[[file:../../papers/sym5-fano-selmer/sections/01-introduction.tex][Paper B, Selmer basis theorem]] ·
+[[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Projected rational cycles]] ·
+[[file:../../papers/sym5-fano-selmer/sections/03-independence.tex][Graph functionals and independence]].
+
+Choose an embedding \(L\hookrightarrow\overline{\mathbf Q}_7\).
+On the specified plane \(W_L\), \(\Pi Z\Pi\) acts as \(Z\) by
+preservation. On \(V\) its realization commutes with \(G_F\).
+The elliptic curve is non-CM (its rational \(j=-199794688/1331\)
+is nonintegral). The image of \(G_F\) on \(V_7(E)\) is open, hence
+Zariski dense in \(\mathrm{GL}_2\). A scalar Tate twist does not affect
+a commutant. For the quintic the diagonal torus separates the six
+monomials \(x^{5-i}y^i\); the infinitesimal substitution
+\(x\,\partial_y\) connects each successive pair by the nonzero
+coefficient \(i\). A commuting matrix is therefore diagonal with all
+diagonal entries equal. This works over \(\overline{\mathbf Q}_7\).
+Denote the resulting scalar by \(s\).
+[[https://pi.math.cornell.edu/~zywina/papers/OpenImageANTS.pdf][Zywina, introduction, statement of Serre’s theorem over number fields]].
+
+The étale Abel–Jacobi map is natural for the correspondence operation
+\(p_{2*}(p_1^*(-)\cup [Z])\). More explicitly, on the first
+Hochschild–Serre filtration quotient a homologically trivial cycle is
+already in filtration one. Only the geometric (filtration-zero) part
+of the correspondence class can contribute there; the remaining products
+are in filtration at least two. Hence on the two Abel–Jacobi images the
+operator is \(H^1(F,s\,\mathrm{id}_V)=s\,\mathrm{id}\).
+Write \(ZA=aA+bB,\ ZB=cA+dB\). Independence now forces \(b=c=0\)
+and \(a=d=s\) under the chosen embedding. In particular the scalar
+comes from \(L\). This proves the proposition on actual Chow classes,
+without assuming injectivity of Abel–Jacobi anywhere outside their span.
+[[https://epub.uni-regensburg.de/26684/1/jannsen12.pdf#page=38][Jannsen, Continuous étale cohomology, §6, Abel–Jacobi edge map]].
+
+The same obstruction applies to algebraic correspondences over
+\(\mathbf C\) with an asserted \(L\)-linear action on these two cycles.
+The correspondence and the two rational equivalences expressing its
+matrix descend to a finitely generated subfield \(K\subset\mathbf C\):
+each involves only finitely many cycles, rational functions and
+coefficients. The algebraic constants \(F=K\cap\overline{\mathbf Q}\)
+form a number field. Regularity of \(K/F\) gives
+\(G_K\twoheadrightarrow G_F\); its kernel acts trivially on this
+constant \(V\). Inflation \(H^1(F,V)\to H^1(K,V)\) is injective
+and the geometric representation has the same image. The preceding
+argument therefore applies before base change to \(\mathbf C\).
+
+This does not assert that every correspondence preserves the span:
+a cycle could have an additional Abel–Jacobi-invisible component
+outside it. It rules out using such a correspondence as a nonscalar
+endomorphism of the specified span. A semilinear operation, an abstract
+linear transformation of a Selmer group, or an operation on a different
+motive requires a separate construction.
+
+* The explicit maps
+:PROPERTIES:
+:ID: org:01a2440f-cd9e-7181-ba7f-a4a8f17e4570
+:ADDED: [2026-12-04 Fri 19:36]
+:END:
+
+** Fricke transports the ordered pair to another fibre
+:PROPERTIES:
+:ID: org:01a2440f-cd9e-7181-ba7f-a4a789e30ef5
+:ADDED: [2026-12-04 Fri 19:36]
+:END:
+
+Write \(z=(5u^2-729)/(u^2-5)\), \(w=729/z\), \(v=27/u\) and
+\(c_u=3u/z\). Then \(z(v)=w,\ c_uc_v=1/3\).
+Let \(D_z,D_w\) be the projected traces on the two root curves.
+Suppressing the common final model isomorphism and using fifth powers
+of elliptic maps on cycles, one has
+\[
+ A_u=(\phi_z^5)_*D_z,\quad B_u=(\kappa_u^5)_*D_w,\qquad
+ A_v=(\phi_w^5)_*D_w,\quad B_v=(\kappa_v^5)_*D_z .
+\]
+Here \(\kappa_u:R_w\to E_z\) is the coordinate scaling by \(c_u\),
+and \(\phi_z:R_z\to E_z\) is the normalized Vélu quotient.
+The elliptic map \(L_u=\phi_w\kappa_u^{-1}:E_z\to E_w\) immediately
+sends the second cycle to the first at \(v\). The maps
+\(L_u\phi_z\) and \([3]\kappa_v\) from \(R_z\) to \(E_w\) have
+the same differential, since the pullback multipliers are \(1/c_u\)
+and \(3c_v\). Homomorphisms of elliptic curves in characteristic zero
+are determined by their differential. On the projected fifth power,
+\([3]^5\) here means coordinatewise multiplication by 3, whose
+pushforward acts by \(3^5\). Thus \((L_u^5)_*A_u=243B_v\).
+The same identity gives \(L_vL_u=[3]\). The negative lift
+\(v=-27/u\) changes the sign of the reciprocal frame. Neither lift
+fixes \(u=7\). At the two targets the exact \(j\)-invariants are
+\(-199794688/1331\) and \(8192/11\), so there is no geometric elliptic
+isomorphism returning the one-way arrow. A quasi-isogeny return is
+legitimate, but its composite on the non-CM elliptic curve is rational
+multiplication. [[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Models and normalized transports]] · [[file:../C1341/stage-b-frame.org][Negative lift and the one-way norm of divisors]].
+
+There is also an actual isogeny between the marked intermediate
+Jacobians. If \(q_b\) denotes the based star and \(\alpha=\kappa_u^{-1}\phi_z\),
+the integral marked comparison obeys \(q_{s'}g=P\alpha^5 q_s\) with an
+odd label correction \(P\). Compose with the target marking of the second
+root curve. In the two ambient target identifications this leaves only
+the label action \(P\); the uncorrected comparison leaves the identity.
+On the selected rational Chow summand a label matrix acts by its
+determinant. Thus the induced target operator has sign \(-1\), and
+the polarized reverse induces \(-243\) since the composition is
+coordinatewise multiplication by three. These are endomorphisms after
+ambient identification by quasi-isogenies. They do not interchange
+the cycles defined by the two different Fano surfaces: the two
+resulting classes on the common target have independent Abel–Jacobi
+images. [[file:../C1339/stage4e-fricke.md][Marked integral isogeny, its gluing and direction]].
+
+** Label and deck actions
+:PROPERTIES:
+:ID: org:01a2440f-cd9e-7181-ba7f-a4a668dc6fc2
+:ADDED: [2026-12-04 Fri 19:36]
+:END:
+
+The star action on the five-dimensional coefficient space is the
+augmentation action of the six labels. Its determinant is the sign
+on the six labels, identically \(+1\) on \(A_5\). The rational
+Chow–Künneth decomposition identifies the projected motive with
+the categorical alternating fifth power of \(h^1(E)\) tensored with
+the ordinary label determinant. Hence the label action fixes both
+cycles in Chow. The based maps can acquire translations before
+projection; this argument uses the linear induced Albanese maps.
+Precomposition with a source automorphism also preserves the
+fundamental cycle being pushed forward. Exchanging \(s\) and \(-s\)
+in either full trace fixes it: the marked label matrix is
+\(-M_\gamma\) of determinant \(+1\). Central inversion on the
+target itself acts by \(-I_2\).
+[[file:../../papers/sym5-fano-heights/sections/finite.tex][Based markings lemma and rational Chow determinant]].
+
+Deck on the parameter cover changes \(c_u\) to \(-c_u\).
+Therefore \(A_{-u}=A_u,\ B_{-u}=-B_u\) when the two target models
+are identified by the common coordinates. At \(u=7\) both parameter
+values are rational; no automorphism of the ground field sends \(7\)
+to \(-7\). The operation on the family sections would give a linear
+map on an abstract framed two-space, but does not realize the
+sign change on Chow classes by a fixed-fibre correspondence. Conjugation
+in the marking field \(\mathbf Q(\sqrt{-11})/\mathbf Q\) is a different
+operation and fixes \(A,B\) individually. [[file:../../papers/sym5-fano-heights/sections/anchor.tex][Deck action and rational specializations]].
+
+** Hecke returns
+:PROPERTIES:
+:ID: org:01a2440f-cd9e-7181-ba7f-a4a508ab1cee
+:ADDED: [2026-12-04 Fri 19:36]
+:END:
+
+For an ordinary cyclic-isogeny branch the target elliptic curve is
+the corresponding quotient. A non-CM elliptic curve has no cyclic
+self-isogeny of degree greater than one: its nonzero integral
+endomorphisms are \([n]\), with kernel \((\mathbf Z/|n|)^2\) in
+characteristic zero. A closed chain of elliptic isogenies on the fifth
+power acts on the projected motive by the corresponding fifth power.
+More generally matrices on \(E^5\) act by the label determinant
+on that summand (for an isogeny the degree is \(\det(M)^2\), so the
+same determinant formula holds for pushforward). For a cycle-valued
+Hecke correspondence beyond graphs of homomorphisms use the proposition.
+It covers a finite sum, trace or pull–push once the construction gives
+a degree-zero algebraic self-correspondence preserving the two
+target cycles' span. An operator on modular forms alone gives no
+such fixed-fibre Chow action.
+
+* Height controls and the CM contrast
+:PROPERTIES:
+:ID: org:01a2440f-cd9e-7181-ba7f-a4a489bca272
+:ADDED: [2026-12-04 Fri 19:36]
+:END:
+
+For \(H=\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)\)
+the adjoint test is \(HT=T^{\mathsf t}H\), with the same bilinear
+pairing extended to the coefficient field. For the formal deck matrix
+this requires \(b=0\). For the one-way positive Fricke matrix treated
+as a formal endomorphism it requires \(a=243c\). Indeed its two formal
+eigenvectors \(A+9\sqrt3 B\) and \(A-9\sqrt3 B\) have mutual pairing
+\(a-243c\). In the reported total
+height boxes, \(-960<b<-959\) and \(155997<a-243c<156241\). Both checks
+use the finite correction in \(c\). They are consistency checks subject
+to the height paper's geometric hypotheses. Neither enters the obstruction
+proof. Ordinary diagonalization of a real symmetric matrix can always
+give orthogonal real linear combinations. Without an algebraic operator
+and a compatible factorization of the motive, it supplies no rank-one
+special-value formulas.
+
+At the smooth self-reciprocal fibre \(z=27,\ u=3\sqrt{-3}\), the
+situation is different. Actual field conjugation fixes \(A\) and negates
+\(B\); invariance of the absolute pairing implies \(h(A,B)=0\).
+There is a CM isogeny \(\gamma\) with \(\gamma^2=[-3]\) and
+\((\gamma^5)_*B=A\). If either cycle is nonzero then both are, and the
+opposite conjugation signs make them independent. On this plane its
+matrix is \(\left(\begin{smallmatrix}0&1\\-243&0\end{smallmatrix}\right)\).
+The norm comparison gives \(h(A,A)=243h(B,B)\). The matrix is therefore
+skew-adjoint. Its composite with conjugation on the left is self-adjoint
+with square \(243I\) and eigenvalues \(\pm9\sqrt3\). This comparison
+does not assume nonvanishing at the CM fibre, nor does it specialize
+a diagonalizing operation to 176c2.
+[[file:../../papers/sym5-fano-heights/sections/anchor.tex][Self-reciprocal fibre proposition]].
+
+* Verification and mystery ledger
+:PROPERTIES:
+:ID: org:01a2440f-cd9d-70d5-88f7-9577ab47a2ff
+:ADDED: [2026-12-04 Fri 19:36]
+:END:
+
+The native Ergodis matrix kernel row-reduces two degree-five commutator
+systems modulo seven. On the monomials \(x^{5-i}y^i\), use the diagonal
+matrix from \(y\mapsto3y\) and the unipotent from \(y\mapsto x+y\).
+The torus alone gives rank 30 in 36 unknown matrix entries, and the
+two together give rank 35. Scalars account for the remaining dimension.
+The same native checker recovers rank two for the three recorded
+graph-functional rows. Python supplies the deterministic input matrices
+and exact rational comparisons of endpoints and height intervals.
+The six distinct weights and nonzero adjacent coefficients give a
+separate direct calculation of the ranks. These residual checks are on
+the named group elements; they are not an assumption that every
+finite extension still has full mod-seven image. The open-image proof
+uses characteristic zero.
+
+#+begin_src sh
+cd ~/src/othello
+nix develop ~/src/ergodis/nix -c bash notes/C1344/verification/replay.sh
+#+end_src
+
+The replay reuses the tracked Ergodis rank driver and a compatible
+native library (\( \texttt{ERGODIS\_RLIB} \) may specify it). Source
+and input hashes are in [[file:verification/SHA256SUMS][the manifest]];
+[[file:verification/certificate.txt][the certificate]] records the ranks,
+both \(j\)-invariants and the interval controls.
+
+| Question | Disposition |
+|----------+-------------|
+| Why does a quadratic pair of eigenvalues appear in the reciprocal calculation? | The one-way arrows exchange two *different* fibres. Their composition is scalar. The positive swap matrix written between the two bases cannot be used to diagonalize the fixed-seed height. |
+| Could a Hecke correspondence invisible to the elementary graph calculation still split the rank? | If it preserves this Chow plane, Abel–Jacobi injectivity there rules out a nonscalar action even for a general algebraic correspondence. No classification of all Chow correspondences is required. |
+| What extra information does the computation at 176c2 buy? | The crucial computed input is independence of the two seven-adic cycle classes. The current real regulator is unnecessary for the no-go. |
+| Does this rule out every rank-one approach? | No. A comparison with other cycles or analytic constructions on a different motive would require its own theorem. The proposed fixed-fibre eigensplitting is excluded. |
