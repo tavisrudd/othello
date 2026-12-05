@@ -1,0 +1,180 @@
+#+title: C1354 Stage 2a — degree bound, certified kernel, and the scalar λ
+#+date: 2026-12-05
+
+* Summary
+
+Sources: no literature source was newly read at full text. The Hodge-theory inputs are cited
+secondary only, through the heights note. The full-text count is 0.
+
+1. *Task 1a, degree bound: proved here, with imported inputs labelled.* The canonical-gauge
+   source of the BST normal function \(A_a\), in the BST frame \(\omega=dx/y\), is
+   \(g=(c_0+c_1a+c_2a^2)/(a-2)\) with \(c_i\in\mathbf Q\) (Theorem 1).
+2. *Task 1b, kernel: proved, computer-assisted.*
+   - The real (twist-2) monodromy conditions on the space \(S\) of such sources have a solution
+     space of dimension exactly 1, spanned by the geometric source, with \(c_2\ne0\) (Theorem 2).
+     The rank and invertibility statements are certified in ball arithmetic, and existence is
+     geometric.
+   - The kernel direction is enclosed within \(2.7\cdot10^{-76}\) of \((17/2,\,29/4,\,1)\).
+   - For \(g_0=(4a^2+29a+34)/(a-2)\), the real loop cocycle divided by \(4\pi^2\) lies within
+     \(10^{-76}\) of the integer vectors \((0,-16,0,-8)\) and \((-592,104,-16,0)\). This is the
+     Tate period \((2\pi i)^2\) of an algebraic class.
+   - *Gap:* the identification of the line with \(4a^2+29a+34\) is an enclosure, not an
+     equality. Exact equality needs a rational-separation step, as in the heights note. That
+     step uses the absolute scale \(q\) from Task 2 and the de Rham integrality lattice of the
+     cycle class. A Hodge-theoretic remark (§1.3) explains why no purely algebraic test can
+     replace it.
+3. Task 2 (λ): see § 2.
+
+* 1. Task 1
+
+** 1.1 Theorem 1 (degree bound)
+
+/Setting./ \(U=\mathbf P^1_a\setminus\{-1,-2,2,\infty\}\). \(E_a:\ Y^2=X^3+2a(a-2)X^2+(a-2)^2(a+2)^2X\)
+is the BST curve (4.1) rescaled by \(c=a^2-4\); the frame \(\omega=dX/Y\) equals BST's \(dx/y\).
+\(V=\mathrm{Sym}^3R^1\) with Hodge filtration \(F^p\). \(A_a=P_*\Xi_a\) is BST's first cycle. Its
+normal function \(\nu\) is a section of \(J(V(2))=V_{\mathbf C}/(F^2+V_{\mathbf Z})\) over the open
+set where the construction is defined.
+
+/Statement./ There is a unique lift \(v\) of \(\nu\) with \(\nabla v=g(a)\,\omega^3\,da\) and
+\(\nabla v\in F^3\otimes\Omega^1\), the canonical gauge. Its coefficient satisfies
+\(g\in\mathbf Q(a)\), and \(g=(c_0+c_1a+c_2a^2)/(a-2)\).
+
+/Proof./
+1. /Canonical gauge./ Take a holomorphic lift with \(\nabla\tilde\nu\in F^1\otimes\Omega^1\)
+   (Griffiths transversality of normal functions). Then remove its \(F^1/F^2\) and \(F^2/F^3\)
+   components by adding sections of \(F^2\) and of \(F^3\). This is possible because the
+   Kodaira–Spencer map \(F^p/F^{p+1}\to F^{p-1}/F^p\otimes\Omega^1\) is an isomorphism on \(U\). In
+   the BST frame its coefficient is \(M_{01}=1/(4(a-2)(a+1)(a+2))\), which is nonzero on \(U\)
+   (=exact_checks.out= item 1; exact). The added sections lie in \(F^2\), so \(\nu\) is unchanged.
+   Uniqueness: two canonical lifts differ by a section of \(F^2\) whose derivative lies in
+   \(F^3\), and the isomorphism forces it to be 0.
+   [Proved here.]
+2. /Rationality./ The cycle is defined over \(\mathbf Q(a)\) (BST; via C1351 §1). The filtered
+   cycle class descends to \(\mathbf Q(a)\), and the three gauge eliminations are rational. So
+   \(g\in\mathbf Q(a)\). [Imported: filtered comparison, Saito arXiv:math/0506020 Cor. 1, used in
+   the same way in the heights note, Comparison 1.]
+3. /Points of \(U\)./ \(\nu\) is holomorphic on \(U\). Where the construction of \(\varphi\)
+   degenerates at an auxiliary point of \(U\), the local monodromy is trivial and admissibility
+   extends \(\nu\) holomorphically. This is the heights note's argument for "auxiliary
+   punctures", unchanged. The frame \(\omega\) generates \(F^3\) on \(U\), since \(\Delta\ne0\)
+   there. So \(g\) is regular on \(U\).
+   [Imported: admissibility of geometric normal functions (Steenbrink–Zucker; M. Saito),
+   secondary only via the heights note.]
+4. /Cusps \(a=-1,-2,\infty\)./ The Kodaira types are \(I_1,I_4,I_1\), from \(\Delta\) and
+   \(c_4\) (Stage 1 =family_data.out=; exact).
+   - Write \(v=\sum a_ie^{3-i}B^i\) in a flat frame, with \(e=A+\tau B\). The canonical gauge
+     equations are \(D_\tau a_i+(4-i)a_{i-1}=0\) for \(i=1,2,3\), with \(I:=D_\tau a_0=-D_\tau^4a_3/6\).
+   - Admissibility gives holomorphic \(a_i\) in \(q_c\) after subtracting a rational flat
+     vector. Then \(D_\tau=(2\pi i/w_c)q_c\partial_{q_c}\) gives \(I=O(q_c)\), so \(I\,d\tau\) is
+     holomorphic in \(q_c\). This is the heights note's cusp argument with block length 4 in
+     place of 6.
+   - Here \(q_c\) is a unit times the local parameter \((a+1)\), \((a+2)\) or \(w=1/a\),
+     because \(j\) has a pole of order 1, 4, 1 and \(q_c=e^{2\pi i\tau/w_c}\) with \(w_c\) the
+     local width.
+   - At \(-1\) and \(-2\) the model is minimal and nodal, \(x(x+3)^2\) and \(x^2(x+16)\). So
+     \(\omega\) is a unit times \(e\), and \(g\) is regular there.
+   - At \(\infty\), substituting \(X=a^2X'\) and \(Y=a^3Y'\) gives the nodal model \(x(x+1)^2\)
+     and \(\omega=w\,\omega'\). The source becomes \(-g\,w\,dw\,\omega'^3\), so
+     \(\operatorname{ord}_\infty g\ge-1\).
+   [Steps derived here; the cusp lemma is imported from the heights note, Comparison 1.]
+5. /The twist point \(a=2\) (\(I_0^*\), \(j=0\))./
+   - On \(s^2=a-2\), substituting \(X=(a-2)X'\) and \(Y=(a-2)^{3/2}Y'\) gives the smooth model
+     \(X'^3+4X'^2+16X'\). Then \(\omega=s^{-1}\omega'\).
+   - The Kodaira–Spencer coefficient in the frame \((\omega',\eta')\) is
+     \((a-2)M_{01}=1/(4(a+1)(a+2))\), which equals \(1/48\ne0\) at \(a=2\) (exact). So
+     \(\tau-\tau_0\) has order 2 in \(s\).
+   - The pulled-back local system has trivial monodromy on the \(s\)-disc. Admissibility then
+     extends \(v\) holomorphically (heights note: \(M_{-2}=0\) for a pure weight \(-1\) variation).
+   - The deck map \(s\mapsto-s\) fixes the \(\mathbf Q(a)\)-cycle. It changes the twist
+     isomorphism by \([-1]\) on each factor, which acts on \(H^3\) by \(-1\). So the lift is odd,
+     and \(a_3\) is odd and holomorphic.
+   - The gauge equation \(a_2=-D_\tau a_3\) must be holomorphic. With
+     \(D_\tau=(d\tau/ds)^{-1}\partial_s\) and \(d\tau/ds\) of order 1, this excludes the \(s^1\)
+     term, so \(\operatorname{ord}_s a_3\ge3\). Then \(\operatorname{ord}_sI\ge-5\) and
+     \(\operatorname{ord}_s(I\,d\tau)\ge-4\).
+   - In the good frame the source is \(2g\,s^{-2}\,ds\,\omega'^3\). Hence
+     \(\operatorname{ord}_sg\ge-2\), that is, \(\operatorname{ord}_{a=2}g\ge-1\).
+   [Derived here; parity and extension follow the heights note's branch argument.]
+6. A rational function regular on \(\mathbf A^1\setminus\{2\}\), with at most a simple pole at 2
+   and at most a simple pole at \(\infty\), has the stated form. ∎
+
+** 1.2 Theorem 2 (the real monodromy conditions cut \(S\) to the geometric line)
+
+/Statement./
+- Let \(S_{\mathbf R}=\{(c_0+c_1a+c_2a^2)/(a-2)\}\). Based at \(a=-3/2\), take the loops around
+  \(-2,-1,2\) of =kernel_certificate.py=, and let \(J_\gamma(g)=\oint_\gamma g\,w\,da\) with
+  \(w=(p^3,p^2q,pq^2,q^3)\).
+- Condition (twist 2): there is \(b\in\mathbf R^4\) with
+  \(\operatorname{Im}J_\gamma(g)=(N_\gamma-I)b\) for all three loops.
+- The set of \(g\in S_{\mathbf R}\) satisfying this condition is exactly the line
+  \(\mathbf R\,g_{\rm geom}\) spanned by the source of Theorem 1. On that line \(c_2\ne0\), and
+  \[ \lvert c_0/c_2-17/2\rvert\le2.7\cdot10^{-76},\qquad \lvert c_1/c_2-29/4\rvert\le7.4\cdot10^{-77}. \]
+
+/Proof./
+- /Containment./ \(g_{\rm geom}\in S\) by Theorem 1. It satisfies the condition: the Leray
+  argument of the heights note (Exact monodromy compatibility) shows that the loop cocycle of the
+  untwisted source is a rational class times \((2\pi i)^2\), which is real, modulo complex
+  coboundaries. \(g_{\rm geom}\ne0\): otherwise \(\nu\) would be a flat section of \(J\), hence
+  torsion, because \(V\) has no invariants (\(N_2=-I\)). That contradicts BST's non-torsion
+  result at \(a=10/3\).
+  [Imported: the Leray/filtered-class argument (heights note), BST Thm 4.8 via C1351.]
+- /At most one dimension (certified)./
+  - The integer monodromies are certified: \(\begin{psmallmatrix}1&0\\-4&1\end{psmallmatrix}\),
+    \(\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}\), \(-I\).
+  - The \(12\times7\) system in \((c_0,c_1,c_2,b)\) has a certified invertible \(6\times6\) minor in
+    the columns \((c_0,c_1,b)\): rows (0,1,2,5,6,9), determinant \(272110.7589\pm3\cdot10^{-5}\).
+    So the rank is at least 6 and the kernel has dimension at most 1.
+  - A kernel vector with \(c_2=0\) would be killed by that invertible minor, so it is 0.
+  - Solving the minor with \(c_2=1\) gives the enclosures above.
+  - Ball arithmetic: python-flint arb at 700 bits, Taylor order 330, Cauchy tails on discs of
+    twice the step (=kernel_certificate.out=). ∎
+- /Control./ The twist-3 (real-part) system has a certified invertible \(7\times7\) minor, so it
+  has no kernel. In particular \(S\) contains no nonzero exact (de Rham-trivial) source.
+
+/Tate integrality (certified)./ For \(g_0=(4a^2+29a+34)/(a-2)\), fix the coboundary on the loop
+at 2, where \((N_2-I)=-2I\). The real cocycle on the loops at \(-1\) and \(-2\), divided by
+\(4\pi^2\), lies in balls of radius \(<1.4\cdot10^{-76}\) about \((0,-16,0,-8)\) and
+\((-592,104,-16,0)\). These vectors lie in the image of \(N_\gamma-I\), so the local invariants at
+the cusps vanish and the class is parabolic. This is what a Tate class \(\mathbf Q(-2)\) predicts.
+
+/What is not proved./ The equality \(g_{\rm geom}\in\mathbf R\,g_0\).
+- Enclosures alone cannot certify a rational point; a separation step is needed.
+- Once the absolute normalization \(q\) is known (Task 2), it closes as in the heights note.
+  The geometric coefficients then lie in \(\tfrac1{D}\mathbf Z\) (de Rham integrality of the
+  cycle class with projector denominators). The enclosure radius \(10^{-76}\), times
+  \(D\lvert q\rvert\), separates them.
+- The Betti side gives a second, independent check: \(q\,m(g_0)\) must be an integral cocycle.
+
+** 1.3 Structural remark (why the kernel is a line, and why no algebraic shortcut exists)
+
+- \(\dim H^1_{\rm par}(U,V)=5\). This is exact group cohomology with the integer monodromies
+  (=exact_checks.out= item 3).
+- \(H^1_{\rm par}\) is pure of weight 4, and its \(F^2\) is identified with \(S\), which has
+  dimension 3. [Imported: Zucker's \(L^2\) Hodge theory, not consulted here.] Hodge symmetry then
+  forces \(h^{4,0}+h^{3,1}=2\) and \(h^{2,2}=1\).
+- The real elements of \(F^2\) are \(H^{2,2}_{\mathbf R}\), a line. It contains the class of the
+  cycle family, a Tate class.
+- \(H^{2,2}=F^2\cap\overline{F^2}\) depends on complex conjugation. So the line is not cut out by
+  algebraic de Rham data such as the Poincaré pairing on \(S\), whose radical is \(F^3\). An
+  exact identification needs either the cycle itself (Task 2) or Frobenius on the Tate piece.
+- The Kodaira–Spencer zero at \(s=0\) is what allows \(h^{2,2}\ne0\). An untwisted modular local
+  system would have only types (4,0) and (0,4).
+
+* 2. Task 2 — λ
+
+(see below)
+
+* Reproducibility (Task 1)
+
+Bundle =notes/C1354/stage2a/=: =exact_checks.py/.out= (sympy, exact), =kernel_certificate.py/.out=
+(python-flint 0.9.0 ball arithmetic, 17 s), =versions.txt=, =SHA256SUMS=. Replay from that
+directory:
+- =uv run -q --with sympy python exact_checks.py=
+- =uv run -q --with python-flint==0.9.0 python kernel_certificate.py=
+
+Why not Ergodis: neither native Ergodis (datalog, rules and SAT kernels under
+=~/src/ergodis/crates=) nor its Evolve layer provides rational-function algebra, ODE
+transport or ball arithmetic. Why python-flint: it is the arb ball library already used for the
+same certificate in the heights note (=verification/green/periods.py=); this code is an
+adaptation of that scheme. Independent replay: the Stage 1 double-precision pilot (scipy) agrees
+with the certified values to \(10^{-12}\).

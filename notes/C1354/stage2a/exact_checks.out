@@ -1,0 +1,7 @@
+1. GM matrix equals factored form: True
+   trace: 0
+2. KS coefficient in good frame at a=2: 1/(4*(a + 1)*(a + 2)) value 1/48
+   KS coefficient at oo in frame (a omega, eta/a), d/dw: 1/(4*w*(w + 1)*(2*w - 1)*(2*w + 1))  at w=0: -oo
+3. dim Z^1 = 12, dim B^1 = 4 , dim H^1 = 8
+   local-coboundary conditions: 3  dim Z^1_par = 9  dim H^1_par = 5
+   monodromy of the product loop (inverse of loop at oo), unipotent: Matrix([[-1, -1], [4, 3]])
