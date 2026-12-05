@@ -1,0 +1,150 @@
+#+title: Certifying the three wall tables by finite torus fibres and integer SMT
+#+date: 2026-12-04
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a24458-f079-76ac-b8b7-d8ef7c950eb6
+:ADDED: [2026-12-04 Fri 20:56]
+:END:
+
+Starting with the marked incidence file and the 15 coordinate squares, an
+independent enumeration reproduces the 3,137,608 bytes of the reference table.
+It covers the five pole degrees, the squared-index sum and all 31 support
+values for each of the 3,840 labelled signed permutations in each family.
+Neither the Cramer period scanner, the scalar WW counter, their orbit
+partitions nor stored pole degrees enter the enumeration. The reference
+table enters only in the final comparison. The finite coefficients therefore
+have the same values, 0, 0 and 496/45, in the paper's normalization.
+
+| Family | Distinct right squares times labelled left squares | Distinct rank-four box inputs after grouping |
+|--------+---------------------------------------------------+------------------------------------------------------|
+| ZZ     |                                             1,350 |                                                  285 |
+| ZW     |                                           230,400 |                                              219,180 |
+| WW     |                                           691,200 |                                              565,935 |
+
+The scope is the enumeration with the stated marking, deck action, tent
+weights and geometric multiplicities. The geometric identification of the
+atlas and the height comparison remain inputs from the paper.
+
+* Eliminating integer shifts without dropping a crossing
+:PROPERTIES:
+:ID: org:01a24458-f079-76ac-b8b7-d8ee5fa296c7
+:ADDED: [2026-12-04 Fri 20:56]
+:END:
+
+Write the crossing equation as b + sum L_i u_i y_i = 6k + t v + epsilon h,
+where each primitive column u_i has entries 0 or ±1. A Z column has
+length L_i = 6 and a W column has length L_i = 2. The origin b is even.
+Put M = [u_1,u_2,u_3,u_4,-v], s_i = L_i y_i/6 and s_5 = t/6.
+Reducing modulo the unit period gives M s = -b/6 in the five-torus at
+epsilon = 0. For transverse M put d = |det M| and N = d M^{-1}.
+
+The complete fibre is the translate of a finite group. In numerators modulo
+3d it is
+#+begin_example
+             -N (b/2) + 3 G,     G = image(N : Z^5 → (Z/d)^5).
+#+end_example
+Indeed M^{-1}Z^5/Z^5 has order d, by the determinant-index formula, and N
+maps integer lifts onto its numerators modulo d. The code closes the five
+column generators under addition, verifies it has exactly d distinct
+elements, and checks M N = d Id. Thus it accounts for every period shift.
+Conversely an admitted torus solution has a unique lift into each indicated
+source interval and the time interval, taking the infinitesimal displacement
+at a face. The resulting k is then determined. Reversing v negates t and
+preserves the first four coordinates. The code groups opposite rays while
+retaining each deck's signed displacement and its multiplicity.
+
+A singular matrix contributes zero transverse determinant. Equivalently a
+generic displaced segment misses its lower-dimensional span. For this
+integer model one may take a nonzero integral annihilating row of signed
+minors of an independent set of columns. Its coefficients have magnitude
+at most 16 by the determinant bound for matrices of order at most four
+with entries of magnitude at most one. The highest nonzero term against
+(±1, ±257, ..., ±257^4) dominates all earlier ones. No choice of period
+shift makes a displaced singular system transverse.
+
+* What Ergodis proves
+:PROPERTIES:
+:ID: org:01a24458-f079-76ac-b8b7-d8ed33180ed1
+:ADDED: [2026-12-04 Fri 20:56]
+:END:
+
+For each numerator r in [0,3d), a W coordinate is admitted exactly when
+0 ≤ r < d for a positive infinitesimal derivative, or 0 < r ≤ d for a
+negative one. At zero a negative derivative wraps to the far end of the
+period. A Z coordinate occupies a whole circle and contributes once on
+either face. The sign is taken separately for every source coordinate and
+deck, from N h, using the same strict domination of the cofactor expansion.
+The time gate admits min(r,3d-r) < d. Equality contributes zero in the
+limiting tent. For time distance j the numerator per admitted deck is
+#+begin_example
+             2 (product L_i) (d-j).
+#+end_example
+This is |det [L_i u_i,-v]| (2-|t|). The five pole degrees independently
+come from the squared four-column minors divided by 81 after summation.
+The squared-index sum uses the square of their gcd on each box.
+
+The finite reduction gives a conjunction of scalar integer formulas for
+each candidate. Identical scalar subproblems share one Ergodis decision.
+There are 408 denominator/residue pairs, with d ranging from 1 through 16.
+Each of the three windows is encoded in SMT-LIB2 as a pinned integer and
+two inclusive bounds after clearing the open endpoint. The C++ accumulation
+reads the solver's decisions. It handles no exceptional face by a fallback
+inequality.
+
+| Window                         | SAT | UNSAT |
+|--------------------------------+-----+-------|
+| W, positive derivative         | 136 |   272 |
+| W, negative derivative         | 136 |   272 |
+| Positive time-tent weight      | 256 |   152 |
+
+The Ergodis frontend solves 1,224 shared subproblems. Its result checker
+runs on the lowered conditions. A separate Python checker substitutes every
+SAT model into the original inequalities and checks the nonnegative rational
+combination of input rows giving a contradiction in every UNSAT case.
+Completeness for integer shifts uses the finite group argument above.
+Farkas certificates alone would only exclude points in their linear windows.
+
+The [[file:wall-smt/direct.smt2][uneliminated five-variable control]] tests the
+worked WW box at k = 0. Ergodis returns (32,80,64,16,-64) over denominator
+96, giving tent 128. Raising the fifth shift by one produces a checked
+Farkas contradiction even in the closed source box. This exercises the
+original variables independently of the torus reduction.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a24458-f079-76ac-b8b7-d8ecfb5af68b
+:ADDED: [2026-12-04 Fri 20:56]
+:END:
+
+From the Othello root, with sibling Ergodis revision =88e01f1c=:
+
+#+begin_src sh
+nix develop "path:$(realpath ../ergodis/nix)" -c bash notes/C1339/wall-smt/replay.sh
+#+end_src
+
+[[file:wall-smt/SHA256SUMS][The manifest]] pins the input incidence file,
+comparison table, solver frontend, source and compact certificates.
+[[file:wall-smt/CORE.sha256][The core manifest]] pins the Ergodis crate.
+[[file:wall-smt/summary.json][The solver certificate summary]] hashes the
+canonical requests, lowered conditions, model values and proof trees.
+[[file:wall-smt/coverage.txt][The coverage receipt]] records each family.
+The replay builds the frontend in the pinned Nix environment, regenerates
+and checks the certificates, and compares every output byte. The
+uncompressed table digest is in [[file:wall-smt/TABLE.sha256][TABLE.sha256]].
+The two negative controls and the positive shifted-origin control run in
+addition to the 1,224 tabulation decisions.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a24458-f078-7463-a8a1-ce9679f23647
+:ADDED: [2026-12-04 Fri 20:56]
+:END:
+
+The large difference between the number of table entries and the number
+of feasibility questions has an exact explanation. Integer shifts
+parametrize finite torus fibres, and every normalized coordinate shares
+the same three window queries at a given denominator and residue. The
+replay settles the endpoint, wrap and integer-shift questions for this
+atlas. No residual discrepancy remains in any family. The geometric
+construction of the marked atlas is outside the enumerative check.

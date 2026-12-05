@@ -882,10 +882,15 @@ nontrivial base points and the Weyl stabilizer calculation. The exceptional
 base coordinate and geometric identification of the edge maps remain cited
 inputs. The 26-page PDF and version 2 archive rebuilt byte for byte.
 
-* TODO Independent SMT-LIB2 certification of the wall enumeration
+* DONE Independent SMT-LIB2 certification of the wall enumeration
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 17:05]
 :ID: org:01a2437d-7dcb-7519-aebe-c1e4e2bdbce3
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 20:56] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis 2026-12-04: Ergodis now accepts SMT-LIB2 (CDCL(T); QF_UFIDL and
@@ -899,3 +904,17 @@ cores reproduce the 11,520-row wall tables independently of the existing
 counters. This answers the referees' request for independent inspection
 of the enumeration. Queue after C1341 Stage B; allowed paths
 notes/C1339/ and papers/sym5-fano-heights/verification/.
+
+The [[file:report--smt-wall-enumeration.org][independent SMT recount]] reproduces all 11,520 labelled rows byte for byte.
+The finite torus fibres account for every integer shift. Ergodis certifies
+528 admissible windows and 696 exclusions over all three families.
+
+* TODO Clarify the computational referee’s wall evidence in the heights note
+:PROPERTIES:
+:ID: org:01a24451-99e3-74d5-b552-ce192a7f2076
+:ADDED: [2026-12-04 Fri 20:48]
+:END:
+
+Map the geometric inputs to their code, state each counter’s scope, and
+identify which evidence a reader can regenerate and which is historical.
+Rebuild with the paper checker and verify the export audit.

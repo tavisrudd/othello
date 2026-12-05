@@ -1,0 +1,3 @@
+ZZ signed actions=3840 boxes=1350 shapes=765 distinct transverse box inputs=285
+ZW signed actions=3840 boxes=230400 shapes=7200 distinct transverse box inputs=219180
+WW signed actions=3840 boxes=691200 shapes=18090 distinct transverse box inputs=565935
