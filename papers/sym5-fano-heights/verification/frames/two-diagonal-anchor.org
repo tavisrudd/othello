@@ -10,7 +10,11 @@ target frames this gives
 \]
 The proof uses a common abscissa probe normalized by the short
 discriminant. All elliptic and Jacobian fibre assertions below
-are geometric, after finite extensions of the traits.
+are geometric, after finite extensions of the traits. The
+[[file:../../sections/dyadic-diagonal.tex][closed-disk lemma and the two diagonal propositions]] give a single
+finite normal cover and treat the Chow limits at both anchor
+divisors. The [[file:../dyadic-diagonal/README.md][dyadic diagonal calculation]] checks the model and
+marked-coordinate identities used there.
 
 * Fixed good Weierstrass coordinates on the disk
 

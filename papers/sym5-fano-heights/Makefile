@@ -19,6 +19,7 @@ release-check: check
 	bash verification/frames/replay.sh
 	bash verification/ternary-mixed/replay.sh
 	bash verification/ternary-diagonal/replay.sh --check
+	bash verification/dyadic-diagonal/replay.sh --check
 	bash verification/dyadic-mixed/replay.sh
 	bash verification/diagonal-anchors/replay.sh --check
 	bash verification/diagonal-nodes/replay.sh --check

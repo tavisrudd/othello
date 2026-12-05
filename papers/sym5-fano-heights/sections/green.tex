@@ -10,7 +10,7 @@ their geometric derivations are also collected by topic in
 \path{verification/frames/}. The interval continuation uses their
 outputs as initial data and normalizations.
 
-\subsection*{Geometric hypotheses for the absolute heights}
+\subsection*{Geometric comparisons for the absolute heights}
 The following comparisons on the named marked families enter
 Proposition~\ref{prop:green-heights}. Use the branch
 \(u\equiv7\pmod{11}\), the proper pushforward of each marked surface,
@@ -30,15 +30,13 @@ probability Haar height of the finite-order-zero \(AA\) rational frame
 equals the continuation normalized at the chordal anchor.
 Proposition~\ref{prop:diagonal-haar} gives its coefficient \(82080\)
 in \(\log|1/z|\) at infinity.
-\item[\textbf{G3(b) (conditional).}] Use the based full traces,
-probability Haar measure and \(v_p(p)=1\).
-On every good trait of \(v_2(z+27)\ge4\) off the punctures
-and at both anchor limits on their good covers, assume the marked
-polarized quotients, based translations and star maps extend so the
-special addition images lie in a fixed finite union of proper
-subsets over the constant residue field in the good
-\(Y^2+Y=X^3\) model. This is the support input for the five
-independent residual abscissae.
+\item[\textbf{G3(b) (proved).}] On every good trait with
+\(v_2(z+27)\ge4\) and at both good-cover anchor limits,
+the based full traces have special addition supports in a fixed
+finite union of proper subsets of \((Y^2+Y=X^3)^5\).
+The five independent residual abscissae avoid this union.
+Propositions~\ref{prop:dyadic-diagonal-support} and~\ref{prop:dyadic-diagonal-orders}
+give both diagonal target units at two.
 \item[\textbf{G3(c) (proved).}] On the fine ternary chart \(xy=3\)
 the full marked sums have proper special support at the
 supersingular node and both ordinary targets. The Gauss order of
@@ -111,7 +109,7 @@ Entry & Geometric input & Integrality or support input & Numerical operation \\
 \midrule
 \(AA\) & Ordinary function fixed by the chordal value one and the
 neutral component at the Tate fibre. &
-Descent gives integer fibre orders. Under G3(b) the target scalar is a unit at
+Descent gives integer fibre orders. The target scalar is a unit at
 every prime. & Add zero to the individual height.\\
 \(AB\) & The compact cup gives the signed degree; the primitive frame
 has zero identity-vertex offset. &
@@ -120,7 +118,7 @@ The contribution from 11 is \(+144\log 11\).\\
 \(BB\) & Degree-243 reciprocal norm, cusp specialization
 and common nodal profile. &
 The rational cusp constant has support in \(\{2,3,5\}\) and bounded
-integral exponents. Under G3(b) the target orders are supported at 3 and 11. &
+integral exponents. The target orders are supported at 3 and 11. &
 Isolate the cusp exponent by lattice exclusion; add
 \((4\,423\,680\log 3-2\,678\,784\log 11)/7680\).\\
 \bottomrule
@@ -139,8 +137,6 @@ For the full mixed traces, the three quantities
 \]
 each with absolute error below \(10^{-12}\).
 
-Assume now the fixed-support condition G3(b) on the whole dyadic
-disk of Table~\ref{tab:height-status}.
 The two diagonal rows have the same absolute error bound:
 \[
 \begin{array}{c|r|r|r}
@@ -164,5 +160,5 @@ Only \(H_{BB}\) receives a finite contribution, \((496/45)\log 11\).
 Taking \(H_{AA}H_{BB}-H_{AB}^2\) on the unrounded intervals gives the
 positive determinant inside the displayed endpoints. The supplement
 records the intervals before decimal rounding and the continuation
-replay. The intervals for the arithmetic heights have the hypotheses of the proposition.
+replay.
 \end{proof}

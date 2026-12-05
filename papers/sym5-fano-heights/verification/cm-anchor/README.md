@@ -9,7 +9,7 @@ bash replay.sh --numerics  # Also recompute the Hecke L-values.
 ```
 
 Set `GP` to the executable if it is not on `PATH`. Each replay checks
-`SHA256SUMS` and limits each process to 120 seconds and 2,000,000 KiB of
+`SHA256SUMS` and limits each process to 600 seconds and 2,000,000 KiB of
 virtual memory. The numerical output can vary with the PARI version and
 arithmetic implementation.
 

@@ -13,6 +13,7 @@ bash verification/diagonal-anchors/replay.sh --check
 bash verification/diagonal-nodes/replay.sh --check
 bash verification/diagonal-haar/replay.sh --check
 bash verification/ternary-diagonal/replay.sh --check
+bash verification/dyadic-diagonal/replay.sh --check
 #+end_src
 
 The release gate includes a byte comparison of the tracked PDF against a pinned build, the portable finite checks and the fast Green, analytic endpoint and local arithmetic replays. The portable checks aggregate recorded wall rows, row-reduce theta matrices, check smoothness and periods, and test recognition. They rely on the geometric arguments identifying the supplied rows and their multiplicities.
@@ -67,4 +68,4 @@ The period code uses an imported analytic derivative interval.
 
 The [[file:arithmetic/README.md][arithmetic replay]] covers the saturation and local-factor certificates. The [[file:analytic/README.md][analytic replay]] bounds the leading coefficient before its final division by the height interval.
 
-The diagonal heights and determinant assume G3(b), the support input on the full dyadic disk. The analytic interval for the central coefficient is independent of that input.
+The manuscript proves all three entries and the determinant enclosure using the marked frame comparisons, including support on the closed dyadic disk. The analytic interval for the central coefficient is independent of the heights.

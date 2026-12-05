@@ -1,0 +1,272 @@
+\begin{lemma}[Good coordinates on the closed dyadic disk]
+\label{lem:dyadic-diagonal-model}
+\coverage{absent}\uses{lem:mixed-dyadic-unit,lem:ternary-diagonal-chart}\evidence{dyadic-diagonal,dyadic-mixed}
+Set \(T=(z+27)/16\) and normalize \(v(2)=1\). On a finite normal
+cover of \(\operatorname{Spec}\mathbf Z_2[T,1/z]\), in a neighbourhood
+of its entire special fibre, both the root \(R_z\) and axis \(C=E_z\)
+extend in coordinates
+\[
+ Y^2+hY=X^3+aX,\qquad X=x_{\rm short}/U,\qquad
+ U^6=\Delta_{\rm short}.
+\]
+Each has discriminant one and special equation \(E_0:Y^2+Y=X^3\).
+On either marking the two possible generic rotations of \(C[2]\)
+extend on the full finite flat group, with special actions induced
+by \((X,Y)\mapsto(\zeta^{\pm1}X,Y)\) for a primitive cube root
+\(\zeta\). The axis three-line specializes to \(E_0[1-\zeta]\).
+These assertions hold at every geometric point above \(2\), including
+the boundary \(v(z+27)=4\) and centres of both anchor sections.
+\end{lemma}
+\begin{proof}
+Use the short coefficients \(A,B\) of each curve and put
+\(u^{12}=\Delta_{\rm short},\ U=u^2,\ a=A/U^2,\ b=B/U^3\).
+Adjoin \(u\), a square root \(h\) of \(4b\), the markings and the
+torsion coordinates used below to the generic field, and take the
+normalization in a common finite extension. The base is excellent,
+so this cover is finite. All choices are allowed. The identities
+\[
+ a^3=j/(-48)^3,\qquad h^4=16b^2=-(1+64a^3)/27
+\]
+show directly why these coefficients are integral even over the
+horizontal divisors \(z=5,-27\). Indeed \(z+3=8(2T-3)\) and
+\(z+243=8(2T+27)\); the two formulas for \(j\) in
+Lemma~\ref{lem:ternary-diagonal-chart} put \(a^3\) in
+\(2\mathbf Z_2[T,1/z]\). Thus \(a/\pi\) is integral for
+\(\pi^3=2\), and \(h\) reduces to one at every geometric point over
+two. The substitution \(y_{\rm short}/u^3=Y+h/2\) gives the claimed
+equation, with discriminant one as a polynomial identity. In
+particular the normalized equation exists also where \(U=0\);
+the abscissa equality describes its generic change of coordinates.
+
+At a special point use the local ring of the normal cover, enlarged
+to split the roots, \(\zeta\) and \(c_0^3=-1/h\). Put \(t=-X/Y\).
+As in Lemma~\ref{lem:mixed-dyadic-unit}, \(t\) is defined on
+the entire finite two-torsion over this local ring. Its powers
+\(1,t,t^2,t^3\) form a basis by flatness and the closed algebra
+\(k[t]/(t^4)\). Substituting \(Y=-h/2\) gives the nonzero-root cubic
+\[
+ t^3+4at/h^2+2/h=0.
+\]
+Its scaled roots \(w_j=t_j/\pi\) solve
+\(w^3+(2\pi a/h^2)w+1/h=0\). The correction coefficient is
+divisible by \(\pi^5\), including at the boundary of the disk.
+The three roots are integral with distinct unit residues. Index
+them so \(w_j\equiv c_0\zeta^j\) in the residue field. Factoring
+the difference of cubes gives
+\(w_j-c_0\zeta^j\in(\pi^5)\), since the other factor reduces to
+a unit. Interpolate the rotation by
+\(P(t)=p_1t+p_2t^2+p_3t^3\). The matrix with rows
+\((w_j,w_j^2,w_j^3)\) has unit determinant. Applying its inverse to
+\((w_{j+1}-\zeta w_j)_j\) gives
+\[
+ p_1-\zeta\in(\pi^5),\qquad p_2\in(\pi^4),\qquad
+ p_3\in(\pi^3).
+\]
+The same computation gives the other rotation. The integral
+endomorphisms obey the group law and the rotation relation by
+flatness of the finite group and its square. On the closed algebra
+the first sends \(t\) to \(\bar\zeta t\), exactly the restriction
+of the displayed elliptic automorphism.
+
+The nonzero points of the dual three-line on \(C\) have short
+abscissa \(-9(z-5)(z+27)\). Its normalized abscissa has sixth power
+\[
+ \frac{9^6(z+27)^4}{6^{12}z^3}
+     =\frac{16T^4}{z^3}.
+\]
+The equality uses \(\Delta_C=6^{12}(z-5)^6z^3(z+27)^2\);
+in particular it still gives an integral abscissa at the chordal
+point. The finite \'etale three-torsion splits after finite cover,
+and reduction of that abscissa is zero. The line therefore has
+closed points \(O,(0,0),(0,1)\), precisely \(E_0[1-\zeta]\).
+\end{proof}
+
+\begin{proposition}[Uniform dyadic support of the based diagonal traces]
+\label{prop:dyadic-diagonal-support}
+\coverage{absent}\uses{lem:dyadic-diagonal-model,lem:mixed-dyadic-unit,lem:diagonal-product-support,prop:ternary-diagonal-support,prop:diagonal-chordal,prop:diagonal-type-ii}\imports{StacksAnchorFinite,StacksAnchorSpecialization}\evidence{dyadic-diagonal,dyadic-mixed,ternary-diagonal}
+For every mixed-characteristic DVR with \(v(2)=1\) in normalized
+units and \(v(z+27)\ge4\), use either marking, the star based at
+\(\ell_0\) and the good models of Lemma~\ref{lem:dyadic-diagonal-model}
+after finite extension. For a smooth generic source the principally
+polarized closed Jacobian is \(E_0^5\). The special root and
+transported star cycles, with proper pushforward degrees, belong to
+fixed finite lists over \(\overline{\mathbf F}_2\). These lists
+include the successive specializations of both geometric anchor
+cycles on their good covers. For the full trace all four ordered
+marking pairs, signed permutations and inversions give special
+addition supports in a fixed finite union of closed sets of
+dimension at most four in the good fivefold.
+\end{proposition}
+\begin{proof}
+\emph{The quotient and maps.}
+Work locally on the cover of the lemma. For the generic axis
+presentation \(C^5\to J\) of Lemma~\ref{lem:mixed-dyadic-unit},
+its actual kernel extends as follows. At two the rotation and
+its inverse extend, so the corresponding idempotents of
+\(\mathbf F_4\otimes_{\mathbf F_2}\mathbf F_4\) split the finite
+flat radical module and give the flat summand of length \(2^4\)
+with the prescribed generic eigenspace. At three take the
+four sum-zero copies of the split \'etale line, embedded by the
+five axis coordinates. Their length is \(3^4\). These constructions
+agree on overlaps by flat closure. The quotient \(p:C^5\to J\)
+by their product is an abelian scheme. The polarized special
+quotient is the one identified by the five-column matrix \(B\)
+or its conjugate in Lemma~\ref{lem:mixed-dyadic-unit}: the two
+summands are its kernel as group schemes and
+\(B^\dagger B=H=6I-\mathbf1\mathbf1^{\mathsf T}\).
+
+For clarity, the generic principal polarization extends even
+if the normal cover is singular. The integral map \(H\) kills
+the flat kernel, hence descends to \(J\to(C^5)^\vee\). Its lift
+to \(J^\vee\) extends because the dual isogeny \(p^\vee\) is
+finite: the closure of the graph of the generic lift is finite
+birational over the normal \(J\). Its pullback is \(H\) on every
+fibre, so ampleness and the isogeny degrees give a principal
+polarization. The axis inclusions and their adjoints now give the
+good star \(d=(i_j^\dagger-i_5^\dagger)_{0\le j<5}\); its
+composition with \(p\) is \(6I\). In particular it is an isogeny
+on every fibre, including in characteristic two. The map
+\(\phi:R_z\to C\) extends by quotienting by its split \'etale
+three-kernel. The quotient and \(C\) are generically isomorphic
+good elliptic curves. Their origin-preserving isomorphism scheme
+has finite fibres and is of finite type, as is seen in the
+plane embeddings by \(3[O]\). It is proper by the valuative
+criterion: over a DVR both an isomorphism and its inverse
+extend by the N\'eron property of good elliptic curves.
+It is therefore finite. The finite-graph argument extends
+the generic identification. Each root row lifts its axis row through the
+finite \(\phi\) by the same argument. On the fixed polarized
+special product the inclusions are the five columns of \(B\) and
+their negative sum. The root isogeny has only finitely many
+possibilities on \(E_0\), by its three-kernel and the finite
+origin-preserving automorphism group. A root row, if it exists,
+is uniquely determined by its composition with \(\phi\), since
+the difference would map an abelian variety to a finite group.
+
+\emph{The marked translations.}
+For a smooth generic parameter write \(q=v(z+27)\) and
+\(e=v(z-5)\). Both are at least four. For \(s^2=z\) one has
+\(v(s-3)=v(s+3)=1\): the product has valuation two and the
+difference has valuation one. The raw points of
+Proposition~\ref{prop:ternary-diagonal-support} have ordinates
+\begin{align*}
+ y(A)/(-108)&=(z+27)(z+8s+3)-128s,\\
+ y(B)/108&=128+(z+27)(z-5).
+\end{align*}
+Since \(z+8s+3=(z+27)+8(s-3)\), the products on the right have
+orders at least eight. Both short ordinates have order nine.
+An affine integral good point of the root would satisfy
+\[
+ v(y_{\rm short})\ge v(\Delta_R)/4-1
+ =2+3e/2+q/2\ge10
+\]
+by \(y_{\rm short}=u^3(Y+h/2)\). Thus both raw points reduce to
+the origin for either sign of \(s\). The five raw coordinates of
+\(\ell_0\) are \((A,A,B,B,0)\); label changes take differences up to
+two-torsion triangle constants. Subtracting the raw base and applying
+\(\phi\) puts every based orbit translation above \(C[2]^5\) under
+\(d\). This is a fixed finite set on the closed product. The orbit
+sections themselves extend near every centre: their rational graphs
+are proper, and all their special limits belong to this finite
+inverse image. At height one properness gives a unique limit.
+At a closed centre each closed point of a graph fibre is reached
+by a DVR dominating its local ring (use a divisor over its blowup).
+The graph is consequently quasi-finite there, hence finite; the
+base is normal. This also shows why arbitrary residue extensions
+of the DVR introduce no new translations.
+
+\emph{Cycles and anchors.}
+On the good trait the effective specialization of the based Fano
+surface retains its minimal class \(\theta^3/3!\) by prime-to-two
+smooth proper specialization, and contains the origin. Each
+coordinate-pair degree is one. As in Lemma~\ref{lem:mixed-dyadic-unit},
+the faithful linear \(A_5\) action is monomial and transitive on
+unordered pairs: a trivial permutation action would embed the
+simple group in a product of groups of order 24. Its affine
+translations were bounded above. Lemma~\ref{lem:diagonal-product-support}
+therefore gives weight one on each component and a finite list of
+translated subgroup graphs. All their entries, translations and star
+rows belong to the constant residue field after algebraic closure.
+Proper pushforward counts the generic degree of each restricted
+map, including inseparable degree, and adds coincident cycles.
+
+To treat the two horizontal anchor divisors, take the Chow form
+of each generically based star on the normal surface cover, using
+the projective embedding of the good target. One may also adjoin
+\(\sqrt{z-5}\) and \(\sqrt[6]{z+27}\) in the finite normalization.
+At height one properness extends the projective coefficient point.
+At every geometric closed centre over two the graph fibre has
+only finitely many closed points: a dominating DVR at any such
+point has smooth generic parameter, and its Chow limit is one
+of the weighted cycles just determined. This trait test is the
+one used in Proposition~\ref{prop:ternary-diagonal-support}.
+Properness, quasi-finiteness and normality extend the Chow map
+at the centre. In characteristic zero its values on the two
+anchor divisors are the good-cover cycles of
+Propositions~\ref{prop:diagonal-chordal} and~\ref{prop:diagonal-type-ii}
+by uniqueness of specialization on the common good model.
+Their subsequent dyadic limits are thus in the same lists.
+The finite birational and cycle-specialization steps use
+\cite{StacksAnchorFinite,StacksAnchorSpecialization}.
+Finally the proper sum of each pair of listed surfaces has
+dimension at most four. Taking the finite union for both markings
+before the pair product, all signs and all coordinate inversions
+gives the stated support.
+\end{proof}
+
+\begin{proposition}[Dyadic Gauss order in the diagonal frames]
+\label{prop:dyadic-diagonal-orders}
+\coverage{absent}\uses{lem:dyadic-diagonal-model,prop:dyadic-diagonal-support,prop:diagonal-anchor-orders,lem:dyadic-valuation}\evidence{dyadic-diagonal,frames}
+Use \(F_A(5)=1\), the zero finite base orders, the based full trace
+and \(v(2)=1\). On the disk \(v(z+27)\ge4\) the good Gauss order
+of \(F_A\) is zero, including the two anchor residues. At \(u=7\)
+the arithmetic frame scalars satisfy
+\(v_2(\lambda_{AA})=v_2(\lambda_{BB})=0\).
+\end{proposition}
+\begin{proof}
+Give \(K=\mathbf Q_2(\xi_1,\ldots,\xi_5)\) the Gauss valuation
+with five algebraically independent residues. On the generic
+discriminant cover of the axis put \(x_j=U\xi_j\) in the norm
+of \(F_A\) under the 32 coordinate inversions. This is a
+rational function on the cover over \(K\), since the inversion
+norm depends only on the abscissae. Take its field norm down
+to \(K(z)\), denoting the result by \(N(z)\) and the cover
+degree by \(n\).
+
+For any smooth point of the disk over \(\overline K\), even one
+whose parameter depends on the \(\xi_j\), all points over the
+probe specialize to abscissae \(\bar\xi_j\) on \(E_0^5\).
+By Proposition~\ref{prop:dyadic-diagonal-support} the abscissa
+images of all horizontal zero and pole supports lie, on
+specialization, in a fixed finite union of sets of dimension
+at most four defined over \(\overline{\mathbf F}_2\). The five
+residues avoid them. This proves that the characteristic-zero
+probe misses the horizontal divisor; the finite base orders of
+the frame are zero. At either anchor in characteristic zero
+the normalized good abscissae are again \(\xi_j\); they are
+independent over its algebraic coefficient field. The good-cover
+residues are the constants one and \(c\), so the substituted
+function has respective residues one and \(c^{32}\). Thus no
+point over the disk is a zero or pole, including every point
+of the cover over a branch value. Taking the field norm preserves
+this assertion, with \(N(5)=1\).
+
+Factor \(N\) over \(\overline K\). The distance to each finite
+root or pole outside a closed nonarchimedean disk is constant
+throughout the disk. Hence its valuation is everywhere its
+value at 5, namely zero. To extract a Gauss order on a specified
+coefficient trait take fresh \(\xi_j\) with residues independent
+over that trait. The restriction to \(K\) is the same Gauss
+valuation, so the factorization still applies. For each branch
+of the cover the evaluated inverted points are generic on
+the good special fivefold; each contributes the Gauss order
+of \(F_A\). Good models and their Gauss points are identified
+after a common extension, and the order is normalized by
+\(v(2)=1\). The norm therefore gives \(32n\) times the original
+order, also at an anchor with branch multiplicities. At the two
+targets \(z=-11\) and \(w=-729/11\) the parameters satisfy
+\(v(z+27)=v(w+27)=4\). The target functions have dyadic order
+zero by Lemma~\ref{lem:dyadic-valuation}. The reciprocal frame
+divides the second order by the full degree 243. This proves
+both scalar equalities.
+\end{proof}

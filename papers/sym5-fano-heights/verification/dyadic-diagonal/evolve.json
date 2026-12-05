@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 28,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "perturbed_equation",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 28
+  },
+  "inputs": {
+    "formulas-holdout.jsonl": {
+      "bytes": 1489,
+      "sha256": "069c0a444f441286e232ca9c66d61c54ee060f829a23d7bc55e716a968e3633e"
+    },
+    "formulas-train.jsonl": {
+      "bytes": 1487,
+      "sha256": "7b4252f8cb7b6326087d42d56be9b31f9f145dc2e8920c64c26030c25458ca08"
+    }
+  },
+  "scope": "Finite formula/control labels, two markings per prime; not a geometric rule"
+}

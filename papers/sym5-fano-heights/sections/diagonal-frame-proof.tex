@@ -23,16 +23,15 @@ Propositions~\ref{prop:ternary-diagonal-support}--\ref{prop:ternary-diagonal-ord
  and~\ref{prop:diagonal-relative-profiles}
  & The fine ternary chart gives the orders at three. The arithmetic
  Tate comparison transfers the geometric slopes at eleven.\\
-G3(b) & Uniform support on the full dyadic disk is the remaining
- hypothesis for the target units at two.\\ \bottomrule
+Propositions~\ref{prop:dyadic-diagonal-support} and~\ref{prop:dyadic-diagonal-orders}
+ & The marked supports on the closed dyadic disk give both target units at two.\\ \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{proposition}[Target scalars in the diagonal frames]\label{prop:diagonal-target-scalars}
-\coverage{absent}\uses{prop:diagonal-anchor-orders,lem:diagonal-cusp-exponents,prop:diagonal-relative-profiles,prop:diagonal-haar,prop:eleven-mean,prop:ternary-diagonal-orders}\evidence{green,frames}
+\coverage{absent}\uses{prop:diagonal-anchor-orders,lem:diagonal-cusp-exponents,prop:diagonal-relative-profiles,prop:diagonal-haar,prop:eleven-mean,prop:ternary-diagonal-orders,prop:dyadic-diagonal-orders}\evidence{green,frames}
 At \(u=7\) use the full traces, probability Haar measure and
-\(v_p(p)=1\). The type-II residue and the rows at three and eleven are proved.
-Only the zero row at two uses G3(b). The full table is
+\(v_p(p)=1\). The type-II residue and all finite target orders are
 \[
  |F_A(-27)|=3^{537477120},\qquad
  \begin{array}{c|rr}
@@ -221,6 +220,7 @@ comparisons supply the inputs to this finite exclusion.
 \end{proof}
 
 \input{sections/ternary-diagonal}
+\input{sections/dyadic-diagonal}
 
 \emph{Target orders in Proposition~\ref{prop:diagonal-target-scalars}.}
 At primes of good elliptic reduction, the old target means are zero.
@@ -228,29 +228,8 @@ For \(p\ge5\), the smooth marked models at \(z=-11\) and \(w=-729/11\)
 give the usual proper-support comparison, except for the chordal
 reciprocal point at seven and the nodal points at eleven. The chordal
 argument above also handles the reciprocal point at seven. At five
-these good Gauss orders are both \(a_5=v_5(c)=0\). For the dyadic deduction assume G3(b). Both
-points lie in \(v_2(z+27)\ge4\) together with the chordal anchor.
-Use a sixth root of the short discriminant to scale the five
-abscissae to a fixed good model. With \(q=v_2(z+27)\), the valuation of
-\(j\) on both elliptic curves is \(q+9\ge13\). In a good model this
-forces the coefficient of \(XY\) to have order at least one, since
-otherwise \(v_2(c_4)<4\). After removing that coefficient, translating
-\(X\) and scaling to discriminant one, the reduction is
-\(Y^2+Y=X^3\). The two-torsion rotation extends on the finite flat
-group, and the normalized abscissa of the axis three-line has order
-\(2q/3-2>0\). Its reduction is the kernel of an elliptic rotation minus
-one. These are the two kernels of the product-polarization isogeny.
-The two raw base ordinates have order nine, while a point reducing to
-the affine good curve would have original short ordinate of order at
-least ten. Both points thus reduce to the origin. The pair-degree
-argument bounds the possible sum-images by a fixed finite union over
-the constant residue field. Evaluate the inversion norm at five
-independent residue abscissae in these coordinates and take the
-function-field norm from the discriminant cover. This rational probe
-has no zeros or poles on the disk, including the two constant-residue
-anchors. Its valuation is constant there by factoring its numerator
-and denominator, and is zero at the chordal anchor. The two target
-orders are therefore zero.
+these good Gauss orders are both \(a_5=v_5(c)=0\). Proposition~\ref{prop:dyadic-diagonal-orders}
+gives the two target units at two.
 
 At three Proposition~\ref{prop:ternary-diagonal-orders} gives both
 orders from the two ordinary branches and the type-II midpoint.
@@ -497,6 +476,3 @@ the reciprocal norm gives
  v_{11}(\lambda_{BB})=-7680\left(\frac{82080}{243}+\frac{496}{45}\right)
  =-2\,678\,784.
 \]
-
-The remaining support hypothesis G3(b) concerns the full dyadic disk
-of Comparison~3.

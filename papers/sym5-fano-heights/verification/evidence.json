@@ -190,5 +190,13 @@
       "bash verification/ternary-diagonal/replay.sh --check",
       "bash verification/ternary-diagonal/replay.sh --native"
     ]
+  },
+  "dyadic-diagonal": {
+    "role": "Exact normalized elliptic equations, formal two-division coordinates, marked raw ordinates and both anchor scalings. The all-trait specialization and the probe norm are proved in the manuscript.",
+    "checksum_manifest": "verification/dyadic-diagonal/SHA256SUMS",
+    "commands": [
+      "bash verification/dyadic-diagonal/replay.sh --check",
+      "bash verification/dyadic-diagonal/replay.sh --native"
+    ]
   }
 }

@@ -1,0 +1,374 @@
+{
+  "anchor_covers": [
+    {
+      "chart": "chordal",
+      "cover_degree": 2,
+      "curves": {
+        "C": {
+          "A": {
+            "degree": 8,
+            "leading": "-214272",
+            "order": 4
+          },
+          "B": {
+            "degree": 12,
+            "leading": "-38168064",
+            "order": 6
+          },
+          "Delta": {
+            "degree": 22,
+            "leading": "278628139008000",
+            "order": 12
+          },
+          "U_order": "2",
+          "dual_x": {
+            "degree": 4,
+            "leading": "-288",
+            "order": 2
+          },
+          "normalized_a_order": "0",
+          "normalized_b_order": "0",
+          "normalized_dual_x_order": "0"
+        },
+        "R": {
+          "A": {
+            "degree": 8,
+            "leading": "-6912",
+            "order": 4
+          },
+          "B": {
+            "degree": 12,
+            "leading": "152064",
+            "order": 6
+          },
+          "Delta": {
+            "degree": 18,
+            "leading": "11145125560320",
+            "order": 12
+          },
+          "U_order": "2",
+          "normalized_a_order": "0",
+          "normalized_b_order": "0"
+        }
+      },
+      "substitution": "z=5+t^2"
+    },
+    {
+      "chart": "type_II",
+      "cover_degree": 6,
+      "curves": {
+        "C": {
+          "A": {
+            "degree": 24,
+            "leading": "-5971968",
+            "order": 6
+          },
+          "B": {
+            "degree": 36,
+            "leading": "10319560704",
+            "order": 6
+          },
+          "Delta": {
+            "degree": 66,
+            "leading": "-46005119909369701466112",
+            "order": 12
+          },
+          "U_order": "2",
+          "dual_x": {
+            "degree": 12,
+            "leading": "288",
+            "order": 6
+          },
+          "normalized_a_order": "2",
+          "normalized_b_order": "0",
+          "normalized_dual_x_order": "4"
+        },
+        "R": {
+          "A": {
+            "degree": 24,
+            "leading": "663552",
+            "order": 6
+          },
+          "B": {
+            "degree": 36,
+            "leading": "-382205952",
+            "order": 6
+          },
+          "Delta": {
+            "degree": 54,
+            "leading": "-63107160369505763328",
+            "order": 12
+          },
+          "U_order": "2",
+          "normalized_a_order": "2",
+          "normalized_b_order": "0"
+        }
+      },
+      "substitution": "z=-27+t^6"
+    }
+  ],
+  "curves": {
+    "C": {
+      "A": "-27*(z - 5)**2*(z + 27)*(z + 243)",
+      "B": "54*(z - 5)**3*(z + 27)*(z**2 - 486*z - 19683)",
+      "Delta": "2176782336*z**3*(z - 5)**6*(z + 27)**2",
+      "normalization_relation": "U^6=Delta, a=A/U^2, b=B/U^3",
+      "normalized_discriminant": "1",
+      "normalized_identity": "(1+64a^3)/(-27)=16b^2"
+    },
+    "R": {
+      "A": "-27*(z - 5)**2*(z + 3)*(z + 27)",
+      "B": "54*(z - 5)**3*(z + 27)*(z**2 + 18*z - 27)",
+      "Delta": "2176782336*z*(z - 5)**6*(z + 27)**2",
+      "normalization_relation": "U^6=Delta, a=A/U^2, b=B/U^3",
+      "normalized_discriminant": "1",
+      "normalized_identity": "(1+64a^3)/(-27)=16b^2"
+    }
+  },
+  "dual_three_line": {
+    "anchor_cancellation": [
+      {
+        "cancelled_pullback": "(t**2 + 32)**4/(4096*(t**2 + 5)**3)",
+        "chart": "chordal",
+        "cover_degree": 2,
+        "leading": "256/125",
+        "order": 0,
+        "value_at_anchor": "256/125"
+      },
+      {
+        "cancelled_pullback": "t**24/(4096*(t**2 - 3)**3*(t**4 + 3*t**2 + 9)**3)",
+        "chart": "type_II",
+        "cover_degree": 6,
+        "leading": "-1/80621568",
+        "order": 24,
+        "value_at_anchor": "0"
+      }
+    ],
+    "base_parameter_identity": "(x3/U)^6=16*T_base^4/z^3, T_base=(z+27)/16",
+    "complement": "x**3 - 9*x**2*z**2 - 198*x**2*z + 1215*x**2 + 27*x*z**4 - 10476*x*z**3 - 192510*x*z**2 + 2697300*x*z - 7381125*x - 27*z**6 - 13446*z**5 - 1742877*z**4 - 14852916*z**3 + 501285915*z**2 - 2984926950*z + 5380840125",
+    "complement_degree": 3,
+    "complement_leading": "1",
+    "division_polynomial_degree": 4,
+    "division_polynomial_leading": "3",
+    "normalized_sixth_power": "(z + 27)**4/(4096*z**3)",
+    "normalized_x": "(45 - 9*z)*(z + 27)/U",
+    "ordinate_squared": "-432*z**2*(z - 5)**3*(z + 27)",
+    "x": "-9*(z - 5)*(z + 27)"
+  },
+  "nonzero_two_torsion": {
+    "degree": 3,
+    "leading": "1",
+    "parameter": "T=-X/Y",
+    "polynomial": "T**3 + 4*T*a/h**2 + 2/h",
+    "sign_control_difference": "4/h",
+    "substitution": "X=hT/2, Y=-h/2",
+    "wrong_positive_parameter_constant": "-2/h"
+  },
+  "ordinary_targets": [
+    {
+      "curves": {
+        "C": {
+          "A": "-25657344",
+          "B": "50309627904",
+          "Delta": "-12443797103972173479936",
+          "after_T_pi_q_pi_cubed_two": {
+            "constant_coefficient": "1/h",
+            "constant_coefficient_v2": "0",
+            "leading": "1",
+            "linear_coefficient_v2": "5/3"
+          },
+          "dual_x": "2304",
+          "torsion_cubic_coefficient_v2": {
+            "constant": "1",
+            "leading": "0",
+            "linear": "7/3"
+          },
+          "v2_A": 15,
+          "v2_B": 20,
+          "v2_Delta": 44,
+          "v2_U": "22/3",
+          "v2_a": "1/3",
+          "v2_b": "-2",
+          "v2_dual_x": 8,
+          "v2_h": "0",
+          "v2_normalized_dual_x": "2/3"
+        },
+        "R": {
+          "A": "884736",
+          "B": "368050176",
+          "Delta": "-102841298379935318016",
+          "after_T_pi_q_pi_cubed_two": {
+            "constant_coefficient": "1/h",
+            "constant_coefficient_v2": "0",
+            "leading": "1",
+            "linear_coefficient_v2": "5/3"
+          },
+          "torsion_cubic_coefficient_v2": {
+            "constant": "1",
+            "leading": "0",
+            "linear": "7/3"
+          },
+          "v2_A": 15,
+          "v2_B": 20,
+          "v2_Delta": 44,
+          "v2_U": "22/3",
+          "v2_a": "1/3",
+          "v2_b": "-2",
+          "v2_h": "0"
+        }
+      },
+      "v2_z_plus_27": 4,
+      "z": "-11",
+      "z_plus_27": "16"
+    },
+    {
+      "curves": {
+        "C": {
+          "A": "13937211703296/14641",
+          "B": "23011785992158838784/1771561",
+          "Delta": "-36547818482950157766365527811593429057536/285311670611",
+          "after_T_pi_q_pi_cubed_two": {
+            "constant_coefficient": "1/h",
+            "constant_coefficient_v2": "0",
+            "leading": "1",
+            "linear_coefficient_v2": "5/3"
+          },
+          "dual_x": "-3048192/121",
+          "torsion_cubic_coefficient_v2": {
+            "constant": "1",
+            "leading": "0",
+            "linear": "7/3"
+          },
+          "v2_A": 15,
+          "v2_B": 20,
+          "v2_Delta": 44,
+          "v2_U": "22/3",
+          "v2_a": "1/3",
+          "v2_b": "-2",
+          "v2_dual_x": 8,
+          "v2_h": "0",
+          "v2_normalized_dual_x": "2/3"
+        },
+        "R": {
+          "A": "-4989865918464/14641",
+          "B": "4314861634279440384/1771561",
+          "Delta": "-68771168357259145919049391769911296/2357947691",
+          "after_T_pi_q_pi_cubed_two": {
+            "constant_coefficient": "1/h",
+            "constant_coefficient_v2": "0",
+            "leading": "1",
+            "linear_coefficient_v2": "5/3"
+          },
+          "torsion_cubic_coefficient_v2": {
+            "constant": "1",
+            "leading": "0",
+            "linear": "7/3"
+          },
+          "v2_A": 15,
+          "v2_B": 20,
+          "v2_Delta": 44,
+          "v2_U": "22/3",
+          "v2_a": "1/3",
+          "v2_b": "-2",
+          "v2_h": "0"
+        }
+      },
+      "v2_z_plus_27": 4,
+      "z": "-729/11",
+      "z_plus_27": "-432/11"
+    }
+  ],
+  "raw_ordinate_identities": {
+    "relation": "z=s^2",
+    "y_A_div_minus_108": "(z+27)(z+8s+3)-128s",
+    "y_B_div_108": "128+(z+27)(z-5)"
+  },
+  "schema": "dyadic-diagonal-formulas-v1",
+  "scope": "Formula and leading-coefficient checks only; no geometric extension, finite-flat kernel or trait conclusion",
+  "specialized_raw_ordinate_norms": [
+    {
+      "raw_ordinates": [
+        {
+          "constant": "-27648",
+          "half_norm_v2": "9",
+          "norm": "-191102976",
+          "s_coefficient": "-13824",
+          "v2_norm": 18
+        },
+        {
+          "constant": "13824",
+          "half_norm_v2": "9",
+          "norm": "191102976",
+          "s_coefficient": "0",
+          "v2_norm": 18
+        }
+      ],
+      "z": "5",
+      "z_mod_8": 5
+    },
+    {
+      "raw_ordinates": [
+        {
+          "constant": "0",
+          "half_norm_v2": "9",
+          "norm": "5159780352",
+          "s_coefficient": "13824",
+          "v2_norm": 18
+        },
+        {
+          "constant": "13824",
+          "half_norm_v2": "9",
+          "norm": "191102976",
+          "s_coefficient": "0",
+          "v2_norm": 18
+        }
+      ],
+      "z": "-27",
+      "z_mod_8": 5
+    },
+    {
+      "raw_ordinates": [
+        {
+          "constant": "13824",
+          "half_norm_v2": "9",
+          "norm": "191102976",
+          "s_coefficient": "0",
+          "v2_norm": 18
+        },
+        {
+          "constant": "-13824",
+          "half_norm_v2": "9",
+          "norm": "191102976",
+          "s_coefficient": "0",
+          "v2_norm": 18
+        }
+      ],
+      "z": "-11",
+      "z_mod_8": 5
+    },
+    {
+      "raw_ordinates": [
+        {
+          "constant": "-32472576/121",
+          "half_norm_v2": "9",
+          "norm": "3267332872077312/14641",
+          "s_coefficient": "525312/11",
+          "v2_norm": 18
+        },
+        {
+          "constant": "38251008/121",
+          "half_norm_v2": "9",
+          "norm": "1463139613016064/14641",
+          "s_coefficient": "0",
+          "v2_norm": 18
+        }
+      ],
+      "z": "-729/11",
+      "z_mod_8": 5
+    }
+  ],
+  "translated_model": {
+    "equation": "Y^2+hY=X^3+aX",
+    "relation": "h^2=4b"
+  }
+}

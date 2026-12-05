@@ -19,7 +19,7 @@ uv run --no-project --with-requirements verification/green/requirements.txt pyth
 
 The fast command uses stored complex Green balls and rechecks their downstream arithmetic; the full command recomputes the mixed and diagonal continuations. Both check the supplement's integrity and compare regenerated outputs with retained certificates. Append `--pari` to either command to reproduce the independent PARI/GP comparison; this also requires `gp`. The [frame comparisons](frames/README.md) supply the geometric interpretation of the integral source and of the mixed and diagonal arithmetic frames. They were examined in three separate focused reads. The continuation program takes these comparisons as mathematical inputs. The raw Haar means $`r_{ij}`$ and archimedean contributions $`a_{ij}=-r_{ij}/7680`$ are distinct. Only the second diagonal receives the finite contribution.
 
-The [analytic enclosure](analytic/README.md) computes the derivative and primitive period independently of the regulator. The [arithmetic supplement](arithmetic/README.md) gives the small-prime saturation and local factors. For the heights of the named cycles, the following bound uses the marked branch derivatives proved in the paper and assumes the remaining diagonal arithmetic frame comparison. It gives $`|\kappa/(Rq_0)-1|<5.08\times10^{-45}`$. Rationality and equality of the quotient with the proposed center remain open.
+The [analytic enclosure](analytic/README.md) computes the derivative and primitive period independently of the regulator. The [arithmetic supplement](arithmetic/README.md) gives the small-prime saturation and local factors. For the heights of the named cycles, the bound uses the marked branch derivatives and the mixed and diagonal arithmetic frame comparisons proved in the paper. It gives $`|\kappa/(Rq_0)-1|<5.08\times10^{-45}`$. Rationality and equality of the quotient with the proposed center remain open.
 
 The [characteristic-eleven singular-locus certificate](geometry/eleven_singular.md) verifies a minor of a degree-six Jacobian matrix. Together with interpolation at seven points this proves that the six displayed geometric nodes exhaust the singular locus. The optional native rank calculation uses the same matrix builder.
 
@@ -110,6 +110,8 @@ The [CM anchor replay](cm-anchor/) computes the target curve and the signs of it
 The [diagonal gauge calculation](diagonal-haar/README.md) evaluates the type-II and chordal residues and the logarithmic coefficient at the two poles of the parameter. The manuscript identifies the absolute Haar mean by comparing the two equal slopes on the parameter line.
 
 The [ternary diagonal calculation](ternary-diagonal/README.md) checks the raw marked base coordinates, both ordinary charts and the scalar conversion. The proof on the fine supersingular chart in the paper supplies the uniform support and the interpolation between endpoint orders.
+
+The [closed dyadic disk calculation](dyadic-diagonal/README.md) verifies the normalized good equations, formal two-division cubic and marked ordinates. The manuscript extends the actual kernel and the weighted cycles across the disk and both anchors. Run `bash verification/dyadic-diagonal/replay.sh --check` for the portable replay.
 
 ## Statement coverage
 

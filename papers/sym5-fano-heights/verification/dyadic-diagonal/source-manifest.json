@@ -1,0 +1,17 @@
+[
+  {
+    "bytes": 14855,
+    "path": "../stage4-marking/marking.rs",
+    "sha256": "5781597a3a7788cedde28f78d0bfa287eeb915970e28ac763c157410e97f9839"
+  },
+  {
+    "bytes": 991,
+    "path": "../ternary-diagonal/inputs.py",
+    "sha256": "15a76b719afb8b53d669470e306ebe8ff6a856758a14388a25a45b4c738de92d"
+  },
+  {
+    "bytes": 6888,
+    "path": "../dyadic-mixed/identities.py",
+    "sha256": "0fc8d68a655380a88884638f3ad6f5626928973a609bcca566e7216628943c34"
+  }
+]
