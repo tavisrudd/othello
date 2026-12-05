@@ -1,22 +1,22 @@
 \subsection{Continuation and error bounds}\label{sec:green-continuation}
 
 \paragraph{Differential system.}
-Put \(X=u^2\), \(T=X-5\), \(L_0=5X-729\), \(M=L_0+27T\),
-\(D=TL_0M\), and \(S=1000\). Here \(P_*(X)=11664T^5C(L_0/T)\)
+Put \(X=u^2\), \(T=X-5\), \(L_0=5X-729\), \(M_0=L_0+27T\),
+\(D=TL_0M_0\), and \(S=1000\). Here \(P_*(X)=11664T^5C(L_0/T)\)
 is the polynomial above. The columns of the elliptic period matrix \(Y\)
 are the periods on the two flat cycles. In the \(u\)-coordinate they satisfy
 \[
 \begin{gathered} \frac{dY}{du}=\frac1D
  \begin{pmatrix}a&b\\c&-a\end{pmatrix}Y,\\
- a=-\frac u6(L_0M+15TM+64TL_0),\quad b=\frac{S^2u}{18},\quad
- c=-\frac{27\cdot704^2}{3S^4}M(L_0+243T)b.\end{gathered}
+ a=-\frac u6(L_0M_0+15TM_0+64TL_0),\quad b=\frac{S^2u}{18},\quad
+ c=-\frac{27\cdot704^2}{3S^4}M_0(L_0+243T)b.\end{gathered}
 \]
 With \(p,q\) the first row of \(Y\), write
 \(w=(p^{5-k}q^k)_{k=0}^5\). In flat coordinates the primitive
 derivatives are \(v_i'=F_iw\), where
 \[
- F_A=\frac{uP_*(u^2)}{S^5(2\pi i)^3 M},\qquad
- F_B=-\frac{u^4P_*(729/u^2)}{3^7S^5(2\pi i)^3 M}.
+ F_A=\frac{uP_*(u^2)}{S^5(2\pi i)^3 M_0},\qquad
+ F_B=-\frac{u^4P_*(729/u^2)}{3^7S^5(2\pi i)^3 M_0}.
 \]
 The cup in these coordinates is
 \(Q(x,y)=\sum_{k=0}^5(-1)^k\binom5k x_k y_{5-k}\).
@@ -70,10 +70,17 @@ For the stipulated source the real parts of the six loop integrals
 give the right-hand side for the real initial primitive. The matrix
 stacks the three \(\Sym^5\) monodromies minus the identity, with the
 transpose convention of \texttt{system} in \path{verification/green/periods.py}.
-An interval solve of the normal equations proves this matrix has
-rank six and encloses the compatible solution. The replay checks all
-rows of the rectangular residual. Thus no real homogeneous vector
-survives the three constraints. The primitive is transported in the upper
+An interval solve of the normal equations proves that this matrix has
+rank six and encloses its least-squares solution. The replay bounds all
+rows of the rectangular residual, but a small residual does not prove
+that it vanishes exactly. Condition M in Table~\ref{tab:height-status}
+is the separate assertion that the named source admits a real initial
+primitive satisfying all three stacked monodromy equations exactly.
+Under M the enclosed solution is that primitive, uniquely: no real
+homogeneous vector survives the three constraints. The initial imaginary
+part is set to zero before restoring the factor \((2\pi i)^{-3}\);
+other choices differ by a real flat vector after the Tate twist. The filtered source and branch values are the geometric input G1;
+G2 and G3 govern the mixed and diagonal frame comparisons, respectively. The primitive is transported in the upper
 half-plane via \(12i\) to \(X=49\) and \(X=729/49\), the latter using the
 reciprocal isogeny on the two periods and its fifth tensor with the
 \(3^{-5}\) trace factor. The exact transport matrix is in

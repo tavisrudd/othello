@@ -22,19 +22,47 @@ These conditions check the choice of sign and transport. The target
 The canonical \(AA\) potential is zero at the chordal anchor; its
 finite-inertia continuation fixes the cusp constant under the third
 identification above. The reciprocal \(BB\) potential uses the one-way
-norm. To pass from these integration frames to the functions of
-\eqref{eq:matrix}, add respectively
-\[
- 0,\qquad 144\log 11,\qquad
- (4\,423\,680\log 3-2\,678\,784\log 11)/7680.
-\]
+norm. For an individual function equal to \(\lambda_{ij}f_{ij}\) at the
+target, equation~\eqref{eq:matrix} requires adding
+\(\log|\lambda_{ij}|/7680\) to its Green height. The three conversions
+are shown in Table~\ref{tab:frame-corrections}. All use G1 for the source.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Inputs determining the three frame corrections at the target.
+The last column describes computations after the geometric identifications.}
+\label{tab:frame-corrections}
+\begin{tabular}{@{}lp{.27\linewidth}p{.27\linewidth}p{.31\linewidth}@{}}
+\toprule
+Entry & Geometric input & Integrality or support input & Numerical operation \\
+\midrule
+\(AA\) & G3: ordinary function fixed by the chordal value one and the
+neutral component at the Tate fibre. &
+Descent gives integer fibre orders; the target comparison is a unit at
+every prime. & Add zero to the individual height.\\
+\(AB\) & G2: the cup computes the signed degree with its sheet and projector factors; the
+identity-vertex offset is zero. &
+The scalar is supported at 11; the degree is integral and bounded, with
+\(m=16v_{11}(\lambda_{AB})\). &
+Isolate \(m\) from the residue modulo \(11^{90}\);
+add \(144\log 11\).\\
+\(BB\) & G3: degree-243 reciprocal norm, cusp specialization
+and common nodal profile. &
+The rational cusp constant has support in \(\{2,3,5\}\) and bounded
+integral exponents; the target orders are supported at 3 and 11. &
+Isolate the cusp exponent by lattice exclusion; add
+\((4\,423\,680\log 3-2\,678\,784\log 11)/7680\).\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \input{sections/green-continuation}
 
 \begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
 \coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor}\evidence{green,frames}\imports{Saito,Rudd}
-For the two named cycles, using the three comparisons above,
-the following midpoints enclose the Haar means \(r_{ij}\), the archimedean
+Assume the supplementary geometric identifications G1--G3 and exact
+monodromy compatibility M of Table~\ref{tab:height-status}. Then for the
+two named cycles the following midpoints enclose the Haar means \(r_{ij}\), the archimedean
 contributions \(a_{ij}\), and the entries of the full height matrix
 \(H\), each with absolute error less than \(10^{-12}\):
 \[
@@ -60,5 +88,5 @@ Only \(H_{BB}\) receives a finite contribution, \((496/45)\log 11\).
 Taking \(H_{AA}H_{BB}-H_{AB}^2\) on the unrounded intervals gives the
 positive determinant inside the displayed endpoints. The supplement
 records the intervals before decimal rounding and the continuation
-replay. The three geometric identifications are inputs to this computation.
+replay. The intervals for the arithmetic heights have the hypotheses of the proposition.
 \end{proof}

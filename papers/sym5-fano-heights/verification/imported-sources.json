@@ -349,5 +349,29 @@
         "matched": "On the first graded piece only the geometric correspondence contributes."
       }
     ]
+  },
+  "FlachCT": {
+    "citation": "FlachCT",
+    "pinpoint": "Theorem 1, p. 117; Theorem 2 and corollary, p. 120",
+    "used": "Square-order filter for the finite primary quotient",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "Odd coefficient prime and a perfect integral antisymmetric pairing",
+        "matched": "The quintic cup pairing identifies the actual Tate dual with the monomial lattice away from 2 and 5."
+      }
+    ]
+  },
+  "NekovarCT": {
+    "citation": "NekovarCT",
+    "pinpoint": "Sections 6.2–6.5, especially (6.3.1) and (6.5.1)",
+    "used": "Identification of the group paired by Flach",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "Rational finite subspaces, inverse images on the lattice and images on its discrete quotient",
+        "matched": "The group is the discrete Selmer group modulo the global rational finite image; the elliptic symmetric power is de Rham at the coefficient prime."
+      }
+    ]
   }
 }

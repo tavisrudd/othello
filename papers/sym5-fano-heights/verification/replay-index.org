@@ -62,3 +62,5 @@ The period code uses an imported analytic derivative interval.
 * Arithmetic and leading-term checks
 
 The [[file:arithmetic/README.md][arithmetic replay]] covers the saturation and local-factor certificates. The [[file:analytic/README.md][analytic replay]] bounds the leading coefficient before its final division by the height interval.
+
+The interval calculation of the named heights assumes G1–G3 and exact compatibility M in the manuscript. The analytic interval for the central coefficient uses none of those four inputs.

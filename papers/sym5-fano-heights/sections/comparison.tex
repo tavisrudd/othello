@@ -13,7 +13,28 @@ by powers of two. Limit the positive reduced fraction \(x=s/I^2=n/m\)
 to \(\max(n,m)\leq H_0\). Retain the fractions prime to seven in both
 terms with even valuations away from 2 and 5. Use as centers
 \((810/1331)5^j n/m\), \(0\le j\le2\), and their dyadic multiples.
-These are necessary constraints on a proposed value. The list admits
+Here the parity filter follows from Flach's pairing for the particular
+discrete Selmer quotient in Section~\ref{sec:arithmetic}.
+Indeed, for \(\ell\ne2,5\) the quintic cup product is alternating and
+its six antidiagonal coefficients are \(\ell\)-adic units, giving
+\(T_\ell\simeq T_\ell^\vee(1)\) integrally. The representation is
+unramified outside \(2,11,\ell\) and de Rham at \(\ell\), as a symmetric
+power and twist of an elliptic Tate module. Use the rational Bloch--Kato
+subspaces at every finite place, including bad places. They are mutual
+annihilators for the dual representation under local Tate duality
+\cite[Proposition 3.8]{BlochKato}. On \(T_\ell\) we take their inverse
+images, and on \(V_\ell/T_\ell\) their images. Thus the group paired by
+\cite[Theorems 1--2]{FlachCT}, in the conventions of
+\cite[\S\S6.2--6.5]{NekovarCT}, is precisely our quotient of the discrete
+Selmer group by the image of the global rational finite group.
+On the resulting finite group the pairing is perfect and skew-symmetric.
+Since \(\ell\) is odd, it is alternating and the order is a square.
+Consequently \(v_\ell(s/I^2)=v_\ell(s)-2v_\ell(I)\) is even under the
+finiteness hypotheses of Proposition~\ref{prop:leading-term-criterion}.
+At \(2,5\) the monomial lattice and its Tate dual differ; the search
+imposes no parity restriction at those primes.
+
+ The list admits
 every dyadic exponent and makes no assertion that a given fraction
 arises from actual local groups or a global cycle index. Deduplication
 in \([1,2)\) gives the following exact counts:
@@ -45,7 +66,7 @@ the union of the bands occupies at most
 This is a bound on accidental coverage under that model. A miss concerns
 only the specified height cutoff.
 
-Using the outward determinant bounds of Proposition~\ref{prop:green-heights},
+Under the height hypotheses of Table~\ref{tab:height-status}, using the outward determinant bounds of Proposition~\ref{prop:green-heights},
 the certified interval for \(\kappa\) divided by the enclosure for \(R\)
 misses all bands at heights 10 and 100 and lies inside exactly one band at height
 1000. Its center and the corresponding product are
@@ -71,34 +92,12 @@ The following cost estimates depend on their stated sampling models.
 The integration pilots are unreplayed observations. Their raw data and
 generators are outside the supplement.
 
-\begin{itemize}
-\item A signed Green integral on pairs of surfaces, using a zero-cycle
-anchor, gave a central estimate of \(-126\) for the archimedean \(BB\)
-term with empirical standard error 106 in two batches of 2048 pairs.
-The largest observed magnitude was about \(336\,000\).
-Independent square-root sampling at the observed dispersion would cost
-about \(2\cdot10^{18}\) core-years for absolute error \(10^{-10}\) on
-that term alone. A change of rational anchor changes a local mean.
-\item Direct traversal on the abscissa quotient allows \(19\,322\,634\,240\)
-inverse intersections per shared point before cancellations. Assuming
-a hypothetical design scale \(R_{\rm design}=1.178\), \(10\,\mu{\rm s}\) per solution, standard deviation one
-and \(|a|+2|b|+|c|=4\), the six-digit sampling design at five Gaussian
-standard errors would cost about \(127\,000\) core-years.
-\item On the source Jacobians an elliptic Jensen integral removes two real
-dimensions. At 128 lattice points per random shift, four shifts gave nominal
-two-sided 95\% half-widths of 0.06804 at \(z\) and 0.08371 at \(w\).
-Each uses the sample standard deviation of its four shift means divided
-by two and multiplied by the 97.5th percentile of Student's \(t_3\).
-The same shifts were reused at successive resolutions. The intervals
-describe shift variation conditional on the fitted integrands. Changing the fibre
-anchor shifted the estimates by \(1.09\cdot10^{-7}\) and
-\(5.21\cdot10^{-7}\). Under the same illustrative conditioning, the
-corresponding error budgets for those source means are
-\(6.14\cdot10^{-12}\) and \(1.49\cdot10^{-9}\).
-Even a \(1/n\) half-width extrapolation for the measured implementation
-gives about \(61\,000\) and \(316\) core-years, respectively. The fits,
-variance models and rates here give no lower bound for a different method.
-\end{itemize}
+Two batches of 2048 surface pairs gave an empirical standard error of
+106 for the archimedean \(BB\) entry in a different rational anchor.
+On the source Jacobians, four shifts of 128 lattice points gave
+nominal 95\% half-widths of 0.06804 and 0.08371 for the fitted integrands.
+These are sampling diagnostics. Section~\ref{sec:jacobian} leaves the
+elliptic corrections and the comparison of sections unevaluated.
 
 \paragraph{Computational supplement.}
 The supplement is the paper's own \texttt{verification/} directory.
@@ -106,7 +105,7 @@ The persistent record is
 \href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
 For this draft, match the SHA-256 of \path{verification/SHA256SUMS}:
 \begin{verbatim}
-fb1a8f5348176a18539b740f1f57b04ff9e99ce25b1be85f7969d8a34d68c619
+02eb4ff283312307de5068c5e2d1441cbd93f33860c7360926cfb6b63d671e82
 \end{verbatim}
 It identifies the exact evidence independently of the version shown on the
 repository landing page.
@@ -117,11 +116,37 @@ commands. From the repository root run
 python3 verification/check.py
 python3 verification/crossing-example.py
 \end{verbatim}
-The portable replay sums every signed row, checks the two theta lines,
-and reproduces the smoothness and period certificates. The crossing
-command follows matching one to an interior wall intersection and
-also verifies the three-division example. To regenerate the marked
-inputs and recount the worked row, enter the compiler shell once:
+Table~\ref{tab:replay-scope} gives the scope of each check.
+
+\begin{table}[htbp]
+\centering\small
+\caption{What the supplement checks and which inputs remain shared.}
+\label{tab:replay-scope}
+\begin{tabular}{@{}p{.18\linewidth}p{.29\linewidth}p{.25\linewidth}p{.19\linewidth}@{}}
+\toprule
+Calculation & Lightweight replay & Regeneration & Shared input \\
+\midrule
+Wall sums & Sum 11,520 retained rows and check a worked crossing. &
+Generate offsets, recompute signed counts on all sheets and compare the
+scalar orbit counter. & Marked maps, coverage, multiplicities and atlas.\\
+Theta sections & Reduce retained matrices and check ranks. &
+Generate the marked line inputs and both residue matrices. &
+The geometric section and integral lift.\\
+Height transport & Use stored complex balls; check finite recurrences,
+frame arithmetic and determinant. &
+Repeat period and Green continuation on the chosen paths. &
+Source and frame identifications G1--G3; exact compatibility M.\\
+Analytic coefficient & Recompute the period and divide the retained
+derivative enclosures by it. &
+Generate the Dirichlet coefficients and repeat the quadratures with
+both precision settings. &
+Euler factors, functional equation and period convention.
+Only the tighter bound uses central vanishing.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To regenerate the marked inputs and recount the worked row, enter the compiler shell once:
 \begin{verbatim}
 nix develop "path:$ERGODIS_SOURCE/nix"
 bash verification/wall/plane-witness.sh

@@ -21,15 +21,23 @@ Here the first Leray class, its infinitesimal invariant, and a lift of the
 normal function have different roles. The filtered comparison of
 \cite[Corollary 1 and \S\S2.1--2.5]{Saito} maps the first class to the full
 invariant. A lift is determined only modulo a flat section; the forcing term
-is unchanged by that addition. The integral period basis and the branch and
-reality conditions fix the lift used in the subsequent transport.
+is unchanged by that addition. The integral period basis and branch and reality conditions specify the
+lift used in the subsequent transport, subject to the exact compatibility
+condition M in Table~\ref{tab:height-status}.
 
 To see the denominator, let \(\Pi\) be the normalized odd and symmetric
 projector. In relative degree five inversion acts by \(-1\), hence
 \(\frac12\Pi(1-[-1]_*)(Y_s+Y_{-s})=\Pi(Y_s+Y_{-s})\). Thus the half trace
-does not discard either marking. The integral filtered class is represented
-by the third Chern class of the cycle closure, which is twice its cycle
-class in characteristic zero. The signed permutation sum contributes
+does not discard either marking. For each prime \(p\), take \(R=\mathbf Z[t]_{(p)}\) and the closure of
+the full two-marking cycle in the good fifth power over \(R\). Its
+third Chern class lies in \(\mathbb H^6(\Omega^{\geq 3}_{/\mathbf Z})\)
+and is twice its filtered cycle class in characteristic zero. The integral
+signed sum is \(N\Pi\); its relative degree-six class vanishes. The
+filtered edge class therefore lies in \(F^2H^5_{\rm dR}\,dt\), modulo
+\(\nabla F^3H^5_{\rm dR}\). The integral multidegree-\((1,1,1,1,1)\)
+Künneth component followed by the tensor-to-symmetric quotient gives the
+ordinary monomial lattice in \(\operatorname{Sym}^5 H^1_{\rm dR}(E/R)\),
+without another projector denominator. The signed permutation sum contributes
 \(N=2^5 5!=3840\). In the good Weierstrass model
 \[
  y^2+xy+ry=x^3-5rx-r-7r^2,\qquad
@@ -44,8 +52,8 @@ the filtered representative has components \(W_0,\ldots,W_3\). Removing
 \(3b,4b,5b\), where \(b\) is that unit. Consequently the common
 coefficient denominator divides
 \(2\cdot3840\cdot120\cdot60=55\,296\,000\); the factor \(120\) is
-retained as slack. The integral filtered lift, rather than the ordinary
-projective-bundle formula alone, is used here. See
+retained as slack. This is an integral lift of the filtered derivative, not a global
+Abel--Jacobi primitive; the latter retains a flat-origin ambiguity. See
 \path{verification/frames/filtered-cycle.org} and
 \path{verification/frames/denominator.org} for the lift and frame change.
 

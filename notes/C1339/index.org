@@ -985,3 +985,47 @@ monodromy equations and prove the square-order statement for the discrete
 local conditions, or explicitly condition the relevant statements? The
 referee also requests review of the geometric supplement with the PDF.
 Mirror sync awaits the supervisor's decision.
+
+Supervisor decision, 4 December: publish the draft with the geometric and
+monodromy conditions explicit. Check the scope of Flach's pairing for the
+recognition filter and distinguish the different levels of replay.
+
+* DONE State the hypotheses of the draft height comparison
+:PROPERTIES:
+:ID: org:01a24472-cff9-73f6-99f5-0ac42a155d92
+:ADDED: [2026-12-04 Fri 21:25]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 21:27] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+Separate the imported and supplementary arguments, the exact monodromy
+condition and the certified interval calculations. Document the parity
+check, rebuild the draft and run the release and export checks.
+
+The draft now states G1–G3 as mathematical-supplement inputs and M as a
+separate exact compatibility condition. Full column rank gives uniqueness
+under M; small residuals are a consistency check. The analytic interval
+for the leading coefficient needs none of these conditions. Tables identify
+the corrections for each entry and the common inputs to the replay levels.
+
+For the search filter the applicable result is Flach, Theorems 1–2 and the
+corollary (pp. 117 and 120); Nekovář §§6.2–6.5 explicitly uses the same
+discrete quotient. The quintic lattice is integrally symplectic away from
+2 and 5, the polarization transports the rational finite subspaces and
+their propagated local conditions, and the finite primary group therefore
+has square order there. The conclusion concerns the group modulo the
+global rational finite image. No parity restriction was imposed at 2 or 5.
+The recognized real ratio and exact leading-term identity remain open.
+
+* TODO Full proofs: monodromy compatibility, Sha parity, frame comparisons in the PDF
+:PROPERTIES:
+:ID: org:01a24472-cff9-73f6-99f5-0ac3ef95d637
+:ADDED: [2026-12-04 Fri 21:25]
+:END:
+
+Reserve the full mathematical treatment for a later assignment. Include
+the exact global lift, the pairing for the stated finite local conditions,
+and integrated proofs of the three comparison statements.

@@ -1,6 +1,6 @@
 # Green-pairing verification at 176c2
 
-Using the geometric identifications stated below, the replay gives the following enclosures for the two marked Fano traces at $`u=7`$, $`z=-11`$, in the arithmetic frames of the paper. The absolute error in each displayed number is below $`6\cdot10^{-31}`$.
+Assuming the three geometric identifications and exact monodromy compatibility stated below, the replay gives the following enclosures for the two marked Fano traces at $`u=7`$, $`z=-11`$, in the arithmetic frames of the paper. The absolute error in each displayed number is below $`6\cdot10^{-31}`$.
 
 | Pair | Archimedean height | Sum over all places |
 | --- | ---: | ---: |
@@ -24,7 +24,7 @@ Add `--fast` to use the retained complex Green balls and rerun the arithmetic an
 
 ## Geometric inputs
 
-The source identification and the pairing and frame comparisons are geometric inputs. Their arguments and independent checks are detailed in the [frame supplement](../frames/README.md). The Green replay takes these identifications and the finite-place inputs below. The full marked traces use $`Q_E(\omega,\eta)=4`$ in elliptic algebraic de Rham cohomology, with Abel–Jacobi lifts scaled by $`(2\pi i)^{-3}`$. The projected full traces are the two generators of the paper, which uses a half-trace on the doubled marked class.
+The source identification and the pairing and frame comparisons are geometric inputs. Their arguments and independent checks are detailed in the [frame supplement](../frames/README.md). Identifying the mixed primitive with the named cycle also assumes that its stacked monodromy equations have an exact solution in the specified real gauge. The full-rank interval solve encloses the least-squares solution and tests the residuals for consistency. The Green replay takes these identifications and the finite-place inputs below. The full marked traces use $`Q_E(\omega,\eta)=4`$ in elliptic algebraic de Rham cohomology, with Abel–Jacobi lifts scaled by $`(2\pi i)^{-3}`$. The projected full traces are the two generators of the paper, which uses a half-trace on the doubled marked class.
 
 The source identification uses the exact branch derivatives $`75/64`$ at the chordal degeneration and $`-45/64`$ at the five-cusp degeneration, together with Betti reality and a geometric denominator bound. The resulting source in $`X=u^2`$ is
 

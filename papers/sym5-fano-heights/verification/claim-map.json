@@ -133,20 +133,20 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Three Haar means, the full height matrix of the two Fano cycles and its absolute determinant on 176c2.",
-    "hypotheses": "Integral filtered lift and source scale, mixed exceptional degree comparison, integral diagonal scalar and specified Gauss orders in the bad-reduction charts.",
+    "hypotheses": "G1–G3: integral projected source and branch scales, mixed ordinary/parabolic comparison and diagonal arithmetic frames. M: exact compatibility of the named real lift with every stacked monodromy equation.",
     "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
-    "statement_sha256": "afa21ee3a4067884d95f73b639c3b845403053a77de1ec3991a5442ef03c2d4a",
+    "statement_sha256": "1a9c246bf0489e0407b193c8720ec59f453427efbc700c0e8bcde3b7b4a3e7d1",
     "terminal_sha256": null
   },
   "prop:certified-kappa": {
     "coverage": "absent",
     "declarations": [],
     "objects": "Uncompleted quintic central derivative and its ratio to the absolute determinant",
-    "hypotheses": "Euler factors, functional equation, primitive period, certified analytic and Green intervals",
+    "hypotheses": "Euler factors, functional equation and primitive period for kappa alone. G1–G3 and M enter only in the conditional comparison with the heights.",
     "conclusion": "Two certified relative radii and two absolute relative-discrepancy bounds",
     "cautions": "The sharper calculation also uses exact central vanishing. Both discrepancy intervals contain zero.",
-    "statement_sha256": "0ac8362cb34f5550e70ee95bd300b7b523c87d19b89bac405a5fe04c6c5451cd",
+    "statement_sha256": "aef515fc9a005eed21d4b42ec6e3ec948e2be5d7f17c649a5e03b4fb7b559d5d",
     "terminal_sha256": null
   },
   "prop:fano-saturation": {
