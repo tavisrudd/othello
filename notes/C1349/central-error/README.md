@@ -21,8 +21,7 @@ Here `theta = pi/20` and integer `c >= 1`. Its coefficient hypothesis
 is `|a_n| <= d_6(n)n^(5/2)`. Hasse proves it at good primes. PARI
 2.17.3 `lfunsympow` reports bad reciprocal Euler factors `1`, `1`, and
 `1/(1-T)` at 2, 3, and 29 respectively; these also obey the coefficient
-bound. This is a software-derived local-factor input, not an independent
-proof of the local factors or of the continuation and functional equation.
+bound. At 29 the node is also checked directly: translating the double root 15 to zero gives tangent cone y² = 16x², so the reduction is split multiplicative. The one-dimensional inertial invariant in the fifth symmetric power then has eigenvalue one. The factors at two and three remain software-derived inputs. This check does not prove analytic continuation or the functional equation.
 For reproducibility, run the command below and inspect the bad-factor list
 in the first output component:
 

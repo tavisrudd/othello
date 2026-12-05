@@ -7,6 +7,12 @@ assert 564000000**2 > N
 assert 564000000 * 100**3 < 2300000 * (2 * 314)**3
 assert 1 - Fraction(11, 70)**2 / 2 > Fraction(49, 50)
 
+# At 29 the reduced cubic has a double root at 15, with distinct rational tangents.
+prime, root = 29, 15
+assert (root**3 - 3024*root - 26136) % prime == 0
+assert (3*root**2 - 3024) % prime == 0
+assert 3*root % prime == 4**2 % prime != 0
+
 def bound(m, c):
     return Fraction(1080 * 2300000**c * factorial(c) * factorial(c+1)
                     * factorial(c+2) * 50**(3*c+6),

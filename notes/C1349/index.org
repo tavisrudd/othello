@@ -168,3 +168,27 @@ control took 8.45 s; the endpoint took 3.50 s at 24,072 KiB, and the
 window crossing the second failure passed. The same conservative
 extrapolation gives 2.38 serial hours. The corrected run starts from
 index one with the same eight workers, scheduling and memory caps.
+
+The [[file:central-error/check.py][coefficient-tail checker]] verifies the split node at 29 directly.
+At the double root 15, the translated tangent cone has slopes ±4 over
+the residue field. PARI 2.17.3 independently gives elliptic trace 1
+and symmetric-fifth Euler factor 1/(1−T). The tail estimate applies
+at 24 billion terms; the completed run used 1,890,058,240 terms and
+still has no certified total error bound.
+
+Local files left uncommitted, with paths relative to =central/=:
+
+- The top-level =*.log= and =*.time= files and the directories
+  =pilot-shards-checked/= and =pilot-shards-test/= contain raw build,
+  timing and pilot output. The tracked summaries are =pilot-control.tsv=
+  and =pilot-measurements.tsv=. The eight final worker records cited for
+  the two central sums are already tracked in =full-result/=.
+- =native_trace.rs= is an exploratory trace driver. The production
+  implementation is tracked in =trace_library.rs=. The =native_trace=
+  executable and =libtrace_library.a= are local build products.
+- =run-cache/= and the ignored =__pycache__/= contain regenerable cache
+  data. =sympow-2.023.7/= and =upstream.tar.bz2= are the extracted
+  SYMPOW source and its download. The tracked build script pins the
+  archive checksum.
+
+The remaining Stage 2 work awaits the supervisor's decision.
