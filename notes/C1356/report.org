@@ -1,0 +1,82 @@
+#+title: C1356 — A family Selmer lower bound from the two Fano cycles
+#+date: 2026-12-05
+
+* Stage 2 decision
+:PROPERTIES:
+:ID: org:01a24845-5c3a-705f-bd13-ccf4c6e68d38
+:ADDED: [2026-12-05 Sat 15:13]
+:END:
+
+*Go.* The shortest proof gives Selmer rank at least two throughout an explicit arithmetic progression. A stronger version gives the same bound for density one of rational parameters ordered by height. Both use the two named cycles. The additional local input is a good model of the elliptic target at seven for /every/ smooth rational parameter, including fractions whose denominator is divisible by seven.
+
+The arithmetic specialization argument already exists in [[file:../C1308/report--rational-pair-97.org::*A density-one consequence of the named fibre][C1308]]. It proves independence in rational Galois cohomology on the way to its Griffiths-group conclusion. One cannot deduce Selmer independence from a rank in a Griffiths group alone. The intermediate cohomology statement and good reduction at seven supply the required implication. The proposed Stage 2 work is to collect the argument, its imports and its finite witnesses in one manuscript statement. This memo is the Stage 1 deliverable.
+
+* 1. The family, coefficients and local conditions
+:PROPERTIES:
+:ID: org:01a24845-5c3a-705f-bd13-ccf341e7f194
+:ADDED: [2026-12-05 Sat 15:13]
+:END:
+
+1. /Imported construction./ Let U be the smooth open of the rational u-line containing 7 on which the two marked Fano surfaces, their based edge maps and their transports are defined. Set
+   \[
+   z=(5u^2-729)/(u^2-5),\qquad w=729/z,\qquad c=3u/z.
+   \]
+   For each rational u in U, take both markings above z and w, related by r=27/s, and the half-traces of the odd projected surfaces. The first trace goes through the normalized degree-three isogeny, the second through the reciprocal isomorphism of scale c. This gives two homologically trivial codimension-three cycles on \(E_u^5\), with actual rational descent of the traces. The projector has denominator 120. It and the half-trace are integral at seven. Write \(T_u=\operatorname{Sym}^5T_7(E_u)(-2)\), \(V_u=T_u\otimes\mathbf Q_7\), and \(M_u=T_u/7T_u\). The integral Abel–Jacobi classes of the two cycles lie in \(H^1(\mathbf Q,T_u)\). These conventions agree with [[file:../../papers/sym5-fano-heights/sections/other-fibres.tex][the heights note, Other fibres]] and [[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Paper B, The Fano cycles]].
+
+2. /Uniform good reduction at seven (deduced here)./ Write a finite rational parameter as \(u=a/b\) with coprime integers and \(b>0\). Put \(D=a^2-5b^2\), \(N=5a^2-729b^2\) and \(P=a^2-27b^2\). All three are 7-adic units. For \(b\) prime to seven, a zero modulo seven would make one of \(5,3,6\), respectively, a square. The nonzero squares are \(1,2,4\). For \(7\mid b\), reduce at \((a:0)\), where \(a\) is a unit. It follows that \(z=N/D\) and \(z+27=32P/D\) are units, and \(z-5=b^2 d\) with \(d=-704/D\) a unit. In the published short model substitute \(x=b^2 X,\ y=b^3Y\). The resulting equation is
+   \[
+   Y^2=X^3-27d^2(z+27)(z+243)X+
+       54d^3(z+27)(z^2-486z-19683).
+   \]
+   Its discriminant is \(2^{12}3^{12}z^3(z+27)^2d^6\), a unit in \(\mathbf Z_7\). Thus the elliptic target has a smooth projective model over \(\mathbf Z_7\). The scaling removes the apparent discriminant zero when \(7\mid b\). The model and discriminant before scaling are given in the [[file:../../papers/sym5-fano-heights/verification/family-transfer/check.py][published transfer checker]].
+
+3. /Finite local condition (deduction using two imports)./ For all u in U(ℚ), both rational cycle classes lie in \(H^1_f(\mathbf Q,V_u)\). At seven apply Nizioł, Theorem 3.2, to codimension three on the smooth projective fifth power of the model in item 2. One can take closures of the cycles on that model. Their geometric generic classes vanish, and applying the projector to the regulator preserves the crystalline finite condition. This argument needs good reduction of the target. It puts no condition on the reduction of the marked cubic at seven. For every finite \(p\ne7\), Paper B, Proposition “Local conditions” (1), treats /every/ elliptic curve over ℚ: \(H^1(\mathbf Q_p,V_u)=0\), including at the varying bad primes. At the real place higher cohomology vanishes since 2 is invertible. The ordinary filtration and the rank /upper/ bound computed for 176c2 are unnecessary. [[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex][Paper B, Local conditions and the Selmer lattice]] · [[https://webusers.imj-prg.fr/~wieslawa.niziol/imagereg.pdf][Nizioł, p. 395, Theorem 3.2]]
+
+* 2. Route (b) gives an explicit progression
+:PROPERTIES:
+:ID: org:01a24845-5c3a-705f-bd13-ccf20228bf49
+:ADDED: [2026-12-05 Sat 15:13]
+:END:
+
+4. /Imported measurements and their transport./ Take the smooth rational parameters \(u\equiv7\pmod p\) in \(\mathbf Z_p\) for \(p=5,23,97\). The graph primes are 23 and 97. At those primes the expressions for z, w and c have unit denominators and agree with the seed. The marking covers split with the same pairs of distinct roots. The based incidence maps, the reduced Fano surfaces, the prime-to-seven isogeny and the reciprocal transport therefore give the same reduced projected cycles. Smooth proper specialization and the graph functional in Paper B identify each measured value with a linear functional of the /global integral class modulo seven/. Taking the half-trace removes any dependence on the enumeration of the two markings. In the seed generators the two rows on (A,B) are (0,1) and (3,0), with determinant 4 in \(\mathbf F_7\). A change of generator multiplies a row by a unit. Each row measures just one local coordinate. Their determinant suffices to rule out every residual relation. The prime 5 is used only for the elliptic Galois representation, so the projector denominator at 5 is immaterial. At 5 the same good elliptic reduction gives \(\det(1-F_5\mid M_u)=1\bmod7\). [[file:../../papers/sym5-fano-selmer/sections/03-independence.tex][Paper B, graph functional and three rows]] · [[file:../C1308/report--rational-pair-97.org::*Persistence in the rational pencil][C1308, progression at the seed]]
+
+5. /Torsion and the conclusion./ For any fibre with the preceding determinant test, \(M_u^{G_{\mathbf Q}}=0\). An invariant of positive order in \(V_u/T_u\) would give an invariant of order seven by taking a suitable multiple. Hence \(H^1(\mathbf Q,T_u)\to H^1(\mathbf Q,V_u)\) is injective. In a rational dependence, clear powers of seven to obtain a relation with coefficients in \(\mathbf Z_7\), one a unit. Injectivity makes this an integral relation, which the two graph rows contradict. With item 3 this proves the lower bound for the rational Bloch–Kato group. In particular the positive integers in U with \(u=7+5\cdot23\cdot97\,n\) give an explicit positive proportion of integral parameters. The finite complement of U has no effect on this assertion. For rational parameters ordered by the height in item 8, this same explicit set has density \(1/((5+1)(23+1)(97+1))\). Indeed primitive pairs are equidistributed among the primitive residue pairs modulo the fixed squarefree modulus, by Möbius inversion in the height box. At a prime p the affine residue 7 admits p−1 pairs \((7b,b)\) among the \(p^2-1\) primitive pairs, and the three factors multiply by the Chinese remainder theorem. The nonconstant \(j=(z+27)(z+243)^3/z^3\) has finite fibres, so there are infinitely many distinct elliptic j-invariants. C1308 also proves that this progression contains infinitely many geometric isogeny classes, by producing new denominator primes of j.
+
+6. /Independent witness using the 78/25 transfer./ Let \(u_0=78/25\). On the three residue disks \(u-u_0\in23\mathbf Z_{23},97\mathbf Z_{97},11^2\mathbf Z_{11}\), respectively, the heights note's rows (0,−1) and (3,0) persist, as does its torsion exclusion \(\det(1-F_{11}\mid M_u)=4\bmod7\). The sign change is in the reciprocal column at 23 because this disk reduces to −7. On the 11-adic disk use \(e=(u^2-5)/11\). At \(u_0\), \(e=269/625\) is a unit. Varying u by a multiple of \(11^2\) fixes e modulo 11 and hence fixes \(z=5-64/e\) and the good short equation modulo 11. Simply substituting in the unreduced formula for z at the common class modulo 11 would divide by zero. The progression \(u=u_0+23\cdot97\cdot11^2 n\) gives another infinite witness. Here \(v_5(u)=-2\) and \(v_5(z)=1\), so j has negative 5-adic valuation and every smooth member is non-CM. [[file:../../papers/sym5-fano-heights/verification/family-transfer/certificate.txt][Published finite input]] · [[file:verification/README.md][Stage 1 replay and negative control]]
+
+* 3. Route (a) gives density one for the named arithmetic classes
+:PROPERTIES:
+:ID: org:01a24845-5c3a-705f-bd13-ccf1dc99b5f1
+:ADDED: [2026-12-05 Sat 15:13]
+:END:
+
+7. /The finite cover (imported construction, checked at the seed)./ Spread the actual marked traces over U, shrinking about 7 as in C1308. For \(\pi:E_U^5\to U\), the projector kills every geometric cohomology row except the fifth. The projected degree-six relative cycle classes give \(a,b\in H^1(U,M)\), \(M=\operatorname{Sym}^5 E_U[7](-2)\), whose specializations are the reductions of the named integral classes. Here U is over ℚ, and its arithmetic étale fundamental group acts on the residual local system. Choose cocycles and let G be the finite image of \(g\mapsto(a(g),b(g),\rho(g))\) in \((M\oplus M)\rtimes\operatorname{GL}(M)\). Both cocycles descend to G. No nonzero linear combination is a coboundary on G, since its restriction to the decomposition group of the rational point 7 would then be a coboundary, contradicting the graph rows. The linear image of G contains an element without fixed vectors on M, by the test at 5 at that same seed. Changing cocycle representatives conjugates the affine action. [[file:../C1308/report--rational-pair-97.org::*A density-one consequence of the named fibre][C1308, steps 1–3]] · [[file:../C1333/report--family-scope.org::*Arithmetic independence spreads from the certified fibre][C1333, arithmetic specialization]]
+
+8. /Application of Hilbert irreducibility./ At every rational u with full specialization image in G up to conjugacy, inflation from G to the fibre Galois group is injective in degree one. Both residual classes stay independent. The fixed-vector test also persists because the linear image is the same. Items 3 and 5 now give
+   \[
+   \dim_{\mathbf Q_7} H^1_f(\mathbf Q,\operatorname{Sym}^5 V_7(E_u)(-2))\ \geq\ 2.
+   \]
+   For the finite Galois extension of \(\mathbf Q(u)\) cut out by G, take the minimal polynomial of a primitive element. After omitting finitely many poles and discriminant zeros its specialized splitting-field group is the specialization image. Hilbert irreducibility puts failure of full image inside a thin set. For \(H(a/b)=\max(|a|,b)\) in lowest terms, the quantitative form bounds the number of failing rational parameters of height at most H by \(O(H^{3/2}\log H)\), among \(\asymp H^2\) parameters. For positive integral u at most H the bound is \(O(\sqrt H\log H)\). Both implicit constants can depend on the one finite cover. The rational estimate is the second bound of [[https://davidzywina.github.io/papers/Quantitative-HIT.pdf][Zywina, §1.1, Theorem 1.2 (Cohen–Serre)]], specialized to one variable over ℚ. It does not require a regular extension. This yields density one by /parameter height/. Ordering isogeny classes by conductor is a different counting problem.
+
+9. /Limits of the argument./ Full image controls the cohomology classes. Hilbert irreducibility does not say that the /same pair of fixed primes/ measures independent coordinates at every full-image parameter. Eligibility and the marked reductions vary. Chebotarev for the linear representation alone loses the two affine cocycles. No new moving-prime detector is required for the Selmer bound above. Singular parameters are outside U. CM gives no obstruction to the finite-condition argument in item 3. If the claim is restricted to non-CM fibres, the rational CM j-invariants form a finite set and j(u) is nonconstant, so only finitely many parameters are removed. [[https://arxiv.org/html/2411.13526v1][Barquero-Sanchez and Calvo-Monge, Table 3, rational CM j-invariants]]
+
+* 4. Route (c), verification and remaining work
+:PROPERTIES:
+:ID: org:01a24845-5c3a-705f-bd13-ccf09164c7fb
+:ADDED: [2026-12-05 Sat 15:13]
+:END:
+
+The [[file:../C1349/report--second-fibre-feasibility.org][prior height-bounded census]] was designed to find affordable named examples. Point counts test eligibility, and root numbers concern the analytic side. Neither supplies the two global class measurements. Enumerating more u would not prove infinitude or convert a finite sample into a density theorem. Use route (b) as the explicit example in Stage 2, and route (a) for the family statement. No new fixed-line domains, analytic L-series runs or density census are needed.
+
+The [[file:verification/README.md][finite verification bundle]] checks local residues on the transferred example, the depth of its disk at eleven and the projective residue classes used in the seven-adic model. The graph measurements themselves are imported from the published rows. The exact identities in items 2, 5 and 7–8 carry the universal quantifiers. The source depth for the external theorem inputs is =partial=: Nizioł, introduction and Theorem 3.2 in the author's copy of the published paper, and Zywina, §1.1, including both estimates in Theorem 1.2. Cache keys and PDF SHA-256 are =web:niziol-imagereg= (=f1a8c7e8585c36e071cb6bd349598a7a0ed7b6c58ae90428d20dbcbeb5ede846=) and =web:zywina-quantitative-hit= (=747448eb7e431066b9d0008486ac7032aaccc0aef88e643efb687befbb466d19=). The rational CM input uses arXiv:2411.13526v1 at =partial= depth, the web text of Table 3 and its preceding paragraph. Stage 2 should present the earlier specialization argument with attribution to its source and identify item 2 as the local calculation used here.
+
+* Mystery ledger and closeout
+:PROPERTIES:
+:ID: org:01a24845-5c3a-705f-bd13-ccefbfe7a9e1
+:ADDED: [2026-12-05 Sat 15:13]
+:END:
+
+- /Settled./ The constant-prime witness and the density result already shared the arithmetic independence mechanism in C1308. The passage to the finite Selmer group uses the ambient fifth power at seven and the uniform local proposition away from seven. It does not require a uniform descent computation.
+- /Settled./ The prime seven seems exceptional if a parameter has denominator divisible by seven. Removing its square from the Weierstrass scaling produces a smooth model. The transfer at eleven has the opposite issue: the parameter denominator in z loses a digit, which explains the deeper residue disk there.
+- /Open outside the lower bound./ None of the routes here bounds the complementary Selmer classes or determines analytic order on these fibres. Density for distinct elliptic curves ordered by conductor requires additional input.
+- /Stage 2 gate./ State the height convention and the arithmetic finite cover, cite the existing frozen graph evidence and the two precise local inputs, include the denominator chart at seven, and submit the resulting PDF to a fresh referee. No Stage 2 manuscript or release is part of this memo.

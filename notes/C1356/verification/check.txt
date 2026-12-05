@@ -1,0 +1,1 @@
+PASS: four counts, determinant, imported row rank, eight projective points; 121 disjoint local parameters, all eleven d residues, 11 seed labels and 110 controls

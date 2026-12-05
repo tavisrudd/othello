@@ -50,13 +50,15 @@ Abel-Jacobi classes vs nonvanishing of the graph determinant, bad fibres,
 CM fibres), and a go/no-go for Stage 2. Same computation, sub-agent,
 heavy and budget rules.
 
-* TODO Family theorem: Selmer rank >= 2 for Sym^5 at infinitely many (or a positive proportion of) fibres E_u of the Fano family; Stage 1 feasibility memo
+* DONE Family theorem: Selmer rank >= 2 for Sym^5 at infinitely many (or a positive proportion of) fibres E_u of the Fano family; Stage 1 feasibility memo
 :PROPERTIES:
 :ID: org:01a2483a-3304-77de-b011-7cc1f5456407
 :ADDED: [2026-12-05 Sat 15:01]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 15:13] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
 
-Outcome: the Stage 1 memo with a recommended route and go/no-go.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Outcome: go for Stage 2. The [[file:report.org][feasibility memo]] gives an explicit progression with two independent rational Selmer classes and a density-one route for rational parameters ordered by height. The C1308 finite cover supplies arithmetic independence. A uniform good model at seven puts the projected classes in the Bloch–Kato finite subgroup, including when the parameter denominator is divisible by seven. The [[file:verification/README.md][bounded replay]] records the exact local controls. Stage 2 remains for separate authorization.
