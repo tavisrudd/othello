@@ -1,0 +1,188 @@
+#+title: Toric component tests for the multiplicative boundary at eleven
+
+A zero weighted tropical surface cycle has zero degree-six
+restriction class on each component of a regular Mumford
+model of the elliptic fifth power. This conclusion uses
+the whole weighted cycle, including its lattice indices.
+The mixed tropical Haar mean alone does not imply it.
+
+* Regular models and vertical tests
+
+Let \(K\) be the complete discretely valued field at a
+multiplicative puncture of the exceptional line, and normalize
+its valuation by \(v(s)=1\). After splitting, the elliptic
+fifth power has the uniformization \(A^{\rm an}=T^{\rm
+an}/\Lambda\), with \(T=\mathbf G_m^5\). Its real period
+torus is \(N_{\mathbb R}/v(\Lambda)\) for cocharacter
+lattice \(N\). Work on a projective regular Mumford model
+\(\mathscr A\) after the finite base cover needed for the
+chosen rational subdivision. Choose its periodic subdivision
+fine enough that the star of each vertex embeds in the period
+torus. This prevents self-incidences or multiple edges with
+the same pair of endpoint vertices in a component chart.
+The argument also allows a normal-crossing special fibre
+with multiplicities, using its reduced boundary for
+the cohomological restriction.
+For a product of Tate elliptic curves a sufficiently
+ramified tame cover allows the coordinate box
+subdivision into unit lattice cubes, followed by
+the compatible staircase triangulation. Its cones
+are unimodular and the subdivision can be made
+arbitrarily fine in the original normalization.
+The conventional convex quadratic support function
+with a small staircase perturbation makes this
+periodic subdivision projective.
+
+Write \(E_v\) for the toric component at a vertex \(v\).
+Each invariant prime divisor of \(E_v\) is its intersection
+with the neighboring component for the corresponding ray
+in the star. On the regular model, restriction of that
+neighboring component as a vertical Cartier divisor has
+multiplicity one on this intersection. The invariant prime
+divisors generate \(\operatorname{Pic}(E_v)\), and products
+of their divisor classes span \(H^4(E_v)\) in rational Weil
+cohomology. Thus it suffices to test the surface restriction
+against \(L_1|_{E_v}\,L_2|_{E_v}\) with \(L_i\) line bundles
+of vertical Cartier divisors on \(\mathscr A\). One may
+also lift toric divisor classes as rational piecewise
+linear functions by prescribing vertex values on
+\(\operatorname{star}(v)\) and interpolating simplicially
+on the remainder of the periodic model.
+
+These are algebraic line bundles because the components
+are algebraic Cartier divisors on the projective Mumford
+model. Equivalently their formal metrics come from the
+periodic piecewise affine functions described by the
+Mumford chart construction. In this vertical case the
+generic line bundle is trivial, so the metric functions
+are periodic, without any nontrivial polarization
+quasi-period. On a lift of a polytope to \(N_{\mathbb R}\)
+the function is the valuation of the monomial local
+equation. Picking another lift translates the formula
+by the period and gives the same function downstairs.
+[[https://gubler.app.uni-regensburg.de/Publikationen/arXiv2tropical.pdf][Gubler,
+Tropical varieties, Proposition 6.3 and Proposition 6.6]].
+
+* Component intersection as a weighted tropical integral
+
+For a surface \(C\) in \(A\), take the proper flat
+closure and its normalization \(\overline C^\nu\).
+If \(W\) is a prime special component upstairs, let
+\(e_W=\operatorname{ord}_W(s)\) and \(\xi_W\) be the
+corresponding divisorial analytic point, with valuation
+divided by \(e_W\). Pull the model line bundles back to
+\(\overline C^\nu\). Its mixed Chambert–Loir measure is
+\[
+ \mu_C(L_1,L_2)=\sum_W
+ e_W\deg_W(c_1(L_1)c_1(L_2))\,\delta_{\xi_W}.
+\]
+The degrees include residue degrees. If \(h_v\) is
+the model function of \(E_v\), then
+\[
+ h_v(\xi_W)=
+     \frac{\operatorname{ord}_W(E_v)}{e_W}.
+\]
+Consequently the projection formula gives
+\[
+ \deg\bigl(i_v^*[\overline C]\cdot L_1|_{E_v}
+                          \cdot L_2|_{E_v}\bigr)
+     =\int h_v\,d\mu_C(L_1,L_2).                     \tag{1}
+\]
+Here \(i_v^*\) is refined restriction by the component
+Cartier divisor. The formula also holds with rational
+signed multiplicities by linearity. Normalization in
+this argument removes any ambiguity about branches
+mapping to the same residual surface component.
+
+Theorem 10.5 of Gubler–Künnemann identifies the
+measure with the product of the first Chern delta-forms
+on the proper surface. Locally in a torus chart, the
+metrics in (1) are given by piecewise affine functions
+\(\ell_1,\ell_2\) of the same moment coordinates.
+Thus the chart expression for (1) integrates
+\[
+       h_v\,d'd''\ell_1\,d'd''\ell_2
+\]
+against the weighted tropical cycle of the surface.
+The product is the delta-form product (equivalently
+the corner-divisor intersection), which includes
+intersections on lower-dimensional faces. No
+generic-position hypothesis on the surface and
+this fixed regular subdivision is required.
+
+To apply the local formula on the Tate quotient,
+take small rational domains on the real torus that
+lift injectively to the real cocharacter space. Their
+analytic inverse images lift to polyannular moment
+charts in \(T^{\rm an}\). The tropical weights here
+are the intrinsic moment-map weights, computed by
+the local finite degrees in transverse monomial
+coordinates. In comparing these charts with algebraic
+charts on the proper surface, shrink to compact
+rational domains and approximate the finitely many
+invertible analytic coordinates by algebraic ones
+with the same valuations and initial forms. This is
+the algebraic approximation used for analytic moment
+presentations in Proposition 8.4 of Gubler–Künnemann.
+The common graph moment chart gives the same
+weighted cycle under the two projections, which are
+integral affine isomorphisms on the tropical graph.
+The local Chern-current formula and projection
+formula then compute the same integral. Equivalently
+one can use analytic moment charts and their intrinsic
+weights directly. A partition of unity on the real
+torus combines the local formulas. The change of
+lift translates all the piecewise affine functions
+and the weighted tropical cycle together, so every
+local contribution descends without a period-lattice
+factor.
+[[https://arxiv.org/pdf/1406.7637][Gubler–Künnemann,
+Proposition 8.4, §§9–10 and Theorem 10.5]] ·
+[[https://arxiv.org/pdf/2112.10018][Mihatsch, Definition 3.4
+and Theorem 3.5 on analytic moment-map weights, and §4.2
+for compatibility with the algebraic delta-forms]].
+
+If the weighted tropicalization of a signed surface
+cycle is zero, the integrals in (1) vanish for every
+test pair and each \(E_v\). Since products of toric
+divisor classes span \(H^4(E_v)\), Poincaré duality
+on the smooth proper toric component gives
+\(i_v^*[\overline C]=0\) in \(H^6(E_v)\).
+One may make an unramified field extension to split
+the strata, or compute geometrically and descend.
+Traces scale by residue degrees or by the appropriate
+ramification of base parameters in (1). The
+vanishing is unchanged by these finite extensions.
+
+* Application to the source pair
+
+At the six-node cusp the based tropical squares fill
+subtori with inversion-invariant multiplicities.
+Thus the weighted tropicalization of the projected
+six-node source vanishes. Reciprocity places this
+source in the other argument at infinity. After
+a common log subdivision the local test above gives
+the required zero boundary restriction on the
+appropriate argument at each cusp. This uses the
+weighted identification on the equal-characteristic
+exceptional family, transported through the uniform
+log-node charts, rather than the zero scalar Haar
+mean on the fixed mixed-characteristic trait.
+Inversion
+pairing of the marked Fano squares ([[file:toric-orthogonality.org][weighted boundary calculation]]) ·
+Uniform log-node charts ([[file:eleven-toroidal.org][identity vertex]]).
+
+For a proper finite-field compactification with reduced
+simple-normal-crossing toric fibre, the component
+Čech spectral sequence shows that its weight-six
+boundary restriction injects into the degree-six
+classes on the components. In total degree six the
+terms of positive Čech degree have weights strictly
+less than six. A class from the smooth proper
+total space is pure of weight six. Its restriction
+therefore vanishes on the full boundary fibre once
+the component restrictions vanish. The localization
+and projection formulas pair it trivially with every
+degree-six class supported at that fibre.
+[[file:eleven-comparison.org][Exceptional-line
+comparison and its other boundary hypotheses]].

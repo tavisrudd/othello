@@ -1,73 +1,10 @@
 \section{Testing the leading coefficient}\label{sec:comparison}
 
-Take the periods \(u_+,u_-\) of the Néron differential on primitive
-integral real and anti-real Betti generators. In the period convention
-of Dummigan--Watkins~\cite[Proposition 3.3]{DW}, set
-\[
- \Omega=|u_+|^6|u_-|^3/(2\pi)^3,\quad
- \kappa=L''(3)/(2\Omega),\qquad R=|\det H|.
-\]
-The anti-real generator has period twice the imaginary part, in absolute
-value, of the second period of a tilted basis. The companion's bound
-\(20.073395<L''(3)/2<20.0733965\) and interval arithmetic for the
-elliptic periods give \(11.7780045106<\kappa<11.7780053908\).
-The period calculation brackets the single real root of the Weierstrass
-cubic and uses arithmetic--geometric means for the complete elliptic
-integrals and their complements.
-
-\paragraph{Arithmetic model.}
-Use the following global hypotheses. The primal motivic space has rank
-two with rational basis \(A,B\), and its regulator identifies its
-\(\Q_\ell\)-realization with rational finite Selmer cohomology for
-each \(\ell\). Assume the dual comparison under rational self-duality,
-nondegeneracy of the absolute height pairing, finiteness of the
-discrete Bloch--Kato groups and the determinant-line leading-term
-formula in the indicated Betti and Néron bases.
-Write \(T_\ell=\Sym^5 T_\ell(E)(-2)\) and put
-\[
- S_\ell=H^1_f(\Q,T_\ell)/\mathrm{tors},\qquad
- I_\ell=[S_\ell:\Z_\ell\operatorname{cl}_\ell(A)+
-                      \Z_\ell\operatorname{cl}_\ell(B)],\qquad
- I=\prod_\ell I_\ell .
-\]
-The comparison uses the fixed rational normalization of both cycles.
-Assume the two cycle classes lie in these primal lattices and give
-bases at almost all primes, and that the discrete groups are trivial
-at almost all primes. Thus \(I\) and
-\(s=\prod_\ell|\ShaBK_\ell|\) are finite. The integral comparison at
-seven gives \(I_7=1\) and \(\ShaBK_7=0\)~\cite{Rudd}. Under the
-global assumptions \(q=\kappa/R\) is rational and a seven-adic unit.
-In the Néron tangent volume convention the
-model used by the test is
-\begin{equation}\label{eq:candidate}
- q=\frac{810}{1331}\,2^{k_2+j_2}5^{j_5}\frac{s}{I^2},
- \qquad 0\leq j_2,j_5\leq2,\quad 4\mid I,\quad 7\nmid Is .
-\end{equation}
-Here \(2^{k_2}\) is the as yet undetermined dyadic exponential volume.
-The exponents \(j_\ell\) compare the primal lattice with the image of
-its actual Tate dual under rational self-duality. The corresponding
-dual covolume is \(I/(2^{j_2}5^{j_5})\), which may be fractional.
-
-For clarity, the arithmetic inputs underlying this bounded search are
-as follows. On the split Tate curve at 11 inertia translates \(y\) by
-\(3x\); on the torsion inertia coinvariants of the quintic monomials the
-Frobenius-fixed tame cocycle groups at \(2,3,5\) have orders \(4,81,5\).
-The volume at 11 gives \(11^{-3}\), so \(c_{11}=1620/1331\).
-The dyadic torsion contribution is 2 and each of the two global invariant
-torsion groups has order 2. The good diagonal factors at 3 and 5 use
-ordinary integral comparison in the Néron basis. The primal/dual
-lattice inclusion on quintic monomials has diagonal entries
-\(1,5,10,10,5,1\); only 2 and 5 affect the comparison.
-The finite fixed-group orders and the diagonal inclusion are exact
-lattice computations. The ordinary factor calculation at 3 and 5 also
-uses integral comparison on the ordinary graded lines. The dyadic
-exponential volume and the global indices away from seven remain
-unknown. The supplement identifies the local calculations and the
-inputs to the conditional formula separately. Under
-the stated comparisons the odd-primary orders in \(s\) away from 5
-are squares by duality. Equation~\eqref{eq:candidate} therefore requires
-\(11q\in\{1,2,5,10\}(\Q^\times)^2\). The global saturation index \(I\)
-has no available upper bound. This leaves arbitrarily close candidates.
+Let \(q=\kappa/R\) in the normalization of Section~\ref{sec:analytic-enclosure}.
+The prime-by-prime conditions of Section~\ref{sec:arithmetic} motivate
+a finite recognition test. The test searches a prescribed list; a proof of
+the leading-term formula would also have to determine the global indices
+and the dyadic volume.
 
 \paragraph{A prespecified numerical comparison.}
 For bounds \(0<R_-\leq R\leq R_+\), compare the interval
@@ -116,13 +53,15 @@ misses all bands at heights 10 and 100 and lies inside exactly one band at heigh
  q_0=\frac1{2^{13}11^3},\qquad
  Rq_0=11.778004872730921137929987749250514\ldots .
 \]
-The independently computed PARI/GP value of \(\kappa\), recorded before
-the height calculation to 31 significant digits, is
-\(11.77800487273092113792998774925\). The relative difference from
-this recorded decimal is \(4.37\cdot10^{-32}\). The wider certified
-analytic interval establishes the band hit under the geometric
-hypotheses. The tighter agreement is numerical evidence for the
-leading-term formula. Rationality of \(\kappa/R\) remains open.
+The independent analytic enclosure of Proposition~\ref{prop:certified-kappa}
+and the regulator enclosure give
+\[
+ \left|\frac{\kappa}{R q_0}-1\right|<5.08\cdot10^{-45}.
+\]
+Both enclosures were obtained before dividing the analytic interval by
+the height interval. The interval for the signed discrepancy contains zero.
+Without a bound on the denominator of \(q\), this inequality cannot
+isolate \(q_0\) among rational numbers.
 
 \paragraph{Precision at the target.}
 Write \(a,b,c\) for the entries of \(H\) in the order \(AA,AB,BB\).
@@ -163,7 +102,7 @@ variance models and rates here give no lower bound for a different method.
 
 \paragraph{Computational supplement.}
 The supplement is the paper's own \texttt{verification/} directory.
-Its public home at release will be the standalone repository
+Its public home is the standalone repository
 \texttt{sym5-fano-heights}.
 The verification guide names the dependencies, inputs and public replay
 commands. From the repository root run
@@ -195,9 +134,11 @@ both residue matrices. Its characteristic-zero interpretation uses
 the section and lift in Section~\ref{sec:jacobian}. The supplement
 guide specifies dependencies and the compiler-compatible library.
 
-The Green transport and the conditional target calculation have a separate
-replay in \path{verification/green/}. Its guide gives the full continuation
-command and a short check using the stored intervals. The identity
+The geometric inputs to Green transport are detailed in
+\path{verification/frames/}; the continuation and the height calculation
+are in \path{verification/green/}. The leading-coefficient and local
+arithmetic replays are in \path{verification/analytic/} and
+\path{verification/arithmetic/}, respectively. The identity
 \[
  7680^2\det H = r_{AA}r_{BB}-r_{AB}^2-7680d\,r_{AA},
  \qquad d=(496/45)\log 11 ,
@@ -206,7 +147,7 @@ relates the sign conventions for means and heights.
 
 \begin{problem}[Arithmetic identification of the regulator]\label{prob:archimedean}
 \coverage{absent}\uses{prop:green-heights}
-Establish the geometric comparisons of Section~\ref{sec:green}
-unconditionally. Is \(\kappa/R\) rational and equal to \(1/(2^{13}11^3)\)
-in the stated period convention?
+Is \(\kappa/R\) rational in the stated period convention? Is it equal
+to \(1/(2^{13}11^3)\)? Determine the absolute dyadic exponential volume
+and the global indices in the arithmetic criterion.
 \end{problem}

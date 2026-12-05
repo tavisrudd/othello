@@ -1,7 +1,7 @@
 {
   "Rudd": {
     "citation": "Rudd",
-    "pinpoint": "Lemma 2.2, Definition 2.3, Propositions 2.4 and 2.6, Definition 2.10, Lemma 3.3, proof of Theorem 3.2, and the seven-primary leading-term section",
+    "pinpoint": "Lemma 2.2, Definition 2.3, Propositions 2.4 and 2.6, Definition 2.10, Lemma 3.3, proof of Theorem 3.2, and the seven-primary leading-term section; §6 for the local factors, continuation, functional equation and exact central order",
     "used": "Marked edge maps, specialization and basis of the integral seven-adic lattice",
     "conventions": [
       {
@@ -215,6 +215,138 @@
         "aspect": "vertical test",
         "requirement": "regular ambient arithmetic scheme and proper finite support for the resulting zero-cycle",
         "matched": "The test is supported on a projective fibre component. The finite degree is weighted by the logarithm of the residue cardinality."
+      }
+    ]
+  },
+  "Saito": {
+    "citation": "Saito",
+    "pinpoint": "Corollary 1 and §§2.3–2.5",
+    "used": "Filtered first Leray class of a homologically trivial cycle",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "smooth projective variation with specified class",
+        "matched": "The comparison is applied on the smooth locus before determining the coefficients in the integral elliptic frame."
+      }
+    ]
+  },
+  "DW": {
+    "citation": "DW",
+    "pinpoint": "§2, Proposition 3.3(2), and §4, Proposition 4.2",
+    "used": "Primitive quintic period and local multiplicative determinant",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "connected real curve and Néron differential",
+        "matched": "Primitive anti-real cycle on the tilted lattice; split Tate reduction at eleven."
+      }
+    ]
+  },
+  "Serre": {
+    "citation": "Serre",
+    "pinpoint": "Open-image theorem for non-CM elliptic curves over number fields",
+    "used": "Zariski density and scalar quintic commutant",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "non-CM and finite ground-field extension",
+        "matched": "The rational j-invariant is nonintegral; restriction to a finite extension preserves openness."
+      }
+    ]
+  },
+  "Miller": {
+    "citation": "Miller",
+    "pinpoint": "Definition 1.1, Theorems 1.2 and 7.7, proof of Theorem 7.4, Table 3",
+    "used": "Five-primary elliptic descent for the twist",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "isogeny class and rank match the certified conductor range",
+        "matched": "The twist has conductor 4400 and belongs to the rank-one isogeny class s. The specific prime and exception list enter the proof."
+      }
+    ]
+  },
+  "MazurRubin": {
+    "citation": "MazurRubin",
+    "pinpoint": "Theorem 2.3.4",
+    "used": "Comparison of the two residual Selmer structures",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "dual orthogonal local conditions",
+        "matched": "Apply to the elliptic residual representation and the specified relaxed and ordinary local lines."
+      }
+    ]
+  },
+  "BlochKato": {
+    "citation": "BlochKato",
+    "pinpoint": "Proposition 3.8, Theorem 4.1 and §§5.5–5.15",
+    "used": "Local finite subspaces and the conjectural global volume identity",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "specified Tate twist, tangent measure and dual lattice",
+        "matched": "Integral conditions on the lattice are inverse images; on the discrete quotient they are images. The global identity is the conjecture being tested."
+      }
+    ]
+  },
+  "BurnsFlach": {
+    "citation": "BurnsFlach",
+    "pinpoint": "§§3.2, 3.4 and 4.3, equations (16)–(17), Conjectures 1 and 4",
+    "used": "Real and integral comparison in the determinant line",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "leading term in the chosen rational bases",
+        "matched": "The arithmetic criterion assumes the indicated rational realizations and finiteness and keeps the real quotient as an unknown."
+      }
+    ]
+  },
+  "Berger": {
+    "citation": "Berger",
+    "pinpoint": "Theorem 0.2 and Proposition II.3",
+    "used": "Integral determinant comparison on ordinary crystalline graded lines",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "rank-one crystalline characters and specified integral bases",
+        "matched": "The weight-one elliptic lattice is fixed before taking graded monomials; the factorials for the three tangent grades are units at the primes used."
+      }
+    ]
+  },
+  "PerrinRiou": {
+    "citation": "PerrinRiou",
+    "pinpoint": "Appendix C, especially C.2.6",
+    "used": "Rank-one exponential determinant comparison",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "potentially crystalline ordinary rank-one characters",
+        "matched": "Used on the graded lines, including the weight-three line at coefficient three, in the Néron volume."
+      }
+    ]
+  },
+  "Yelton": {
+    "citation": "Yelton",
+    "pinpoint": "Theorem 1(a)",
+    "used": "Generators of the elliptic four-division field",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "roots of the separable cubic over the splitting field",
+        "matched": "The rule for square roots of differences is applied to the minimal cubic at two."
+      }
+    ]
+  },
+  "Jannsen": {
+    "citation": "Jannsen",
+    "pinpoint": "§6, first Hochschild–Serre edge map",
+    "used": "Naturality of the étale Abel–Jacobi class",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "degree-preserving correspondences and homologically trivial cycles",
+        "matched": "On the first graded piece only the geometric correspondence contributes."
       }
     ]
   }

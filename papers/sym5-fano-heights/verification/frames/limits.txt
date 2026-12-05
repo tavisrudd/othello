@@ -1,0 +1,7 @@
+A2 transverse quadratic coefficients: [-10*t/3 - 2, 2*t/3 + 4, 8*t/3 - 2]
+A2 constant smoothing derivative: 7*t/3 + 1
+A5 orbit: five independent projective cusps with isotropic cusp lines.
+Gram minor for the double-determinant component: 42*t - 72
+Chordal smoothing section is nonzero at the marked singular point.
+Normalized chordal incidence cubic coefficients: [1/72 - t/288, 17/288 - 5*t/432, 5/288 - t/864, t/288 - 1/72]
+Normalized chordal incidence cubic discriminant: 17/839808 - 7*t/1679616

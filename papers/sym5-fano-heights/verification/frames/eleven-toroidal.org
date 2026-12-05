@@ -1,0 +1,155 @@
+#+title: The identity-vertex offset at eleven
+#+date: 2026-12-04
+
+The remaining global degree is evaluated in [[file:eleven-integral-comparison.org][the compactified comparison]].
+
+The local term \((I\cdot\mathfrak s_7)_{P_7}\) in the
+[[file:eleven-integral-comparison.org][exceptional-line formula]] is zero.
+Every horizontal addition-image trait approaching the smooth locus of
+the nodal target factors through a locus of relative dimension at most
+four at \(11=s=0\). Here \(s^2=z\) is the marking cover. The
+identity-vertex probe has five algebraically independent residual
+abscissae and avoids all these images. The resulting formula is
+\(16v_{11}(\lambda_{AB})=I\cdot E_+\). The [[file:eleven-integral-comparison.org][compactified comparison]] computes the remaining integral degree.
+
+* Source and target over the arithmetic cusp
+:PROPERTIES:
+:ID: org:01a243d1-d65c-7430-af3c-12ee98d86250
+:ADDED: [2026-12-04 Fri 18:29]
+:END:
+
+Complete at the point above \(z=0\) on the positive exceptional
+line. The equation \(u^2=5-704/(z-5)\) has a unique branch with
+\(u\equiv7\bmod 11\) by Hensel's lemma. After the finite marking
+cover and an unramified extension to split the quadratics, the base
+is \(S=\operatorname{Spec}R[[s]]\) for an unramified complete
+discrete valuation ring \(R\) above \(\mathbf Z_{11}\). Equip \(S\)
+with the divisorial log structure of \(s=0\). Its closed point
+has \(11=s=0\). Kato log regularity follows directly: the
+characteristic ideal at the boundary is \((s)\), its quotient
+is regular, and the dimension drop equals the characteristic
+rank one. In particular eleven carries trivial log structure.
+Write \(U=S[s^{-1}]\).
+
+The marked parameters \(6/(s-1)\) and \(6s/(27-s)\) give the
+six-node cubic at \(t=-6\) and the ten-node cubic at \(t=0\),
+respectively. The node positions in the
+[[file:eleven-transport.org][weighted endpoint charts]]
+persist identically over \(s=0\). Their Hessians and transverse
+smoothing coefficients are units at eleven. The line charts in that
+calculation therefore extend over \(R[[s]]\): eliminate the mixed
+coefficients by the implicit function theorem and apply relative
+Morse at each endpoint. The endpoint critical values vanish
+identically modulo \(s\), by the same endpoint coefficient
+elimination on the equisingular family over \(R\). Their first
+\(s\)-coefficients are units. Over the strict henselization, the
+resulting split node equations are \(uv=s\) and \(hk=s\) up to
+unit factors that can be absorbed in the branch coordinates.
+This procedure works étale locally. The critical point equations
+have invertible Hessian, and the quadratic remainder can be split
+by changes of basis and square roots of units. Lines meeting no
+node have smooth charts. The Fano schemes are proper, so these
+charts give log-smooth sources in a neighborhood of the closed
+fibre, and hence over the local base. A product of the two sources
+has relative dimension four and is log smooth over \(S\). The same
+argument applies with both signs of the marking.
+
+The short model of \(C_z\) has \(c_4\) a unit and discriminant
+\(s^6\) times a unit. Its fibre at \(s=0\) is irreducible nodal
+with the origin in the smooth locus. It is a proper log curve
+with the node chart \(xy=s^6\), after splitting and absorbing a
+unit. Its monoid map is \(\mathbf N\to\mathbf N^2\oplus_{\mathbf N}\mathbf N\),
+where the two maps used in the pushout are the diagonal and
+multiplication by six. It is the base change of the saturated
+ordinary nodal chart. This gives the proper, vertical, saturated
+log-smooth curve with connected reduced fibres used by the
+logarithmic Picard theorem. The pair-addition maps defining the signed cycle are maps
+to \(C_z^5\) over \(U\). Indeed the constituents extend over
+\(U\) by the regular-base extension for abelian schemes, applied
+to the smooth Fano sources there. Coordinate signs and finite
+marking sums are handled on each constituent map.
+
+* Extending only the part of the graph used by the probe
+:PROPERTIES:
+:ID: org:01a243d1-d65c-7430-af3c-12ede4aa13cd
+:ADDED: [2026-12-04 Fri 18:29]
+:END:
+
+For a log-smooth source pair \(Y/S\), apply the logarithmic
+Néron mapping property coordinatewise to its map over \(U\),
+using \(C_z|_U=\operatorname{Pic}^0(C_z|_U)\). The hypothesis is a
+log-regular base with a log curve, and the test source must be
+log smooth over that base. Both conditions hold here.
+[[https://arxiv.org/pdf/2007.10792][Holmes–Molcho–Orecchia–Poiret, Theorem 6.11]].
+
+The extended map takes values in the degree-zero logarithmic
+Picard group of the target. The kernel of tropicalization is
+\(\operatorname{Pic}^{[0]}\), the ordinary multidegree-zero
+Picard group. For these irreducible nodal fibres the Abel map
+identifies this kernel with the smooth locus of the short
+Weierstrass model. On the nodal fibre this is the gluing
+multiplier on the normalization, and on smooth fibres it is the
+usual Abel isomorphism.
+[[https://arxiv.org/pdf/1807.11364][Molcho–Wise, Theorem 4.14.6]].
+
+On a strict étale source chart with characteristic monoid \(Q\),
+lift each of the five tropical coordinates to
+\(\alpha_j\in Q^{\mathrm{gp}}\). The target dual graph has one
+loop and its period is \(\delta=6s\) in additive log notation.
+A tropical coordinate vanishes on a trait precisely when
+\(\alpha_j-k_j\delta\) maps to a unit for some integer \(k_j\).
+Bounded monodromy gives bounds on these integers that are
+uniform on the chart for traits with positive order of \(s\).
+The strict étale local lifts and the unit-locus description are
+the ones used in the proof of the tropical diagonal theorem.
+[[https://arxiv.org/pdf/1807.11364][Molcho–Wise, Lemma 4.12.3]].
+
+For each of the finitely many tuples \((k_1,\ldots,k_5)\), form
+the chart obtained by adjoining every
+\(\pm(\alpha_j-k_j\delta)\) to \(Q\) and saturating inside
+\(Q^{\mathrm{gp}}\). Its monoid \(Q'\) has the same group rank
+as \(Q\). The underlying chart is the base change of the
+smooth map from the original source chart to
+\(S\times_{\mathbf Z[\mathbf N]}\mathbf Z[Q]\), written here
+with affine spectra understood. Its closed toric fibre is
+\(k[Q']/(\chi^s)\), with \(k=R/(11)\). This fibre is empty
+if \(\chi^s\) is a unit. Otherwise the monoid ring is a domain,
+and the nonzero monomial cuts the dimension down by one.
+The smooth parameters thus leave closed fibre dimension at most
+four. The extended addition maps on these charts land in the
+ordinary smooth target. A finite collection of source charts
+suffices over the proper closed source fibre.
+
+A trait in the closure of an addition image lifts to the source
+after extension of its fraction field, by properness of the
+source and a choice of a point above its generic image. If the
+target specializes to its smooth locus, it is a section of the
+ordinary Picard kernel on this trait. With the divisorial log
+structure of its closed point, the trait maps to the original
+source log chart. Uniqueness of its logarithmic Picard
+extension follows by applying the same mapping theorem to the
+pulled-back log curve with the trait as base and the identity
+as test source. This use of the theorem requires no log
+smoothness of the trait over \(S\). Its tropical coordinates
+therefore vanish, so it factors through one of the monoid
+charts above.
+
+The special image in \((C_z^{\mathrm{sm}})^5\) of each such
+chart has dimension at most four. Taking abscissae preserves
+the dimension bound. A trait of the horizontal probe divisor
+through \(P_7\) would meet the generic identity-vertex abscissa
+probe in that union, which is impossible. The generic
+abscissae are also away from the poles and the node of the
+Weierstrass chart. The probe uses the original short abscissae,
+which are regular on the affine Weierstrass chart over (S).
+The only coordinate pole of the abscissa is at the origin at
+infinity. Clearing a base denominator in either projected
+polynomial contributes no horizontal fibre because each is
+primitive over the characteristic-zero base, and the given
+ratio is in that frame. Thus no chart divisor can contribute
+a horizontal intersection at this probe. A coefficient common
+only modulo eleven is accounted for by the arithmetic vertical
+order, which is the remaining exceptional degree. The argument may be checked after the
+finite marking cover because a putative trait lifts after
+finite extension. This removes the local offset without using
+the individual fixed-trait wall weights.

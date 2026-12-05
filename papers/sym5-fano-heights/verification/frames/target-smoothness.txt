@@ -1,0 +1,27 @@
+A minor 1 decimal length 278
+A minor 2 decimal length 280
+A minor 3 decimal length 291
+A minor 4 decimal length 277
+A minor 5 decimal length 285
+A minor 6 decimal length 282
+A minor gcd factor 2 413
+A minor gcd factor 3 264
+A minor gcd factor 5 1
+A rank at 5 420
+A minor gcd factor 11 6
+A remaining cofactor 1
+B minor 1 decimal length 694
+B minor 2 decimal length 699
+B minor 3 decimal length 705
+B minor 4 decimal length 688
+B minor 5 decimal length 707
+B minor 6 decimal length 694
+B minor gcd factor 2 422
+B minor gcd factor 3 654
+B minor gcd factor 5 2
+B rank at 5 420
+B minor gcd factor 7 100
+B minor gcd factor 11 19
+B minor gcd factor 37 1
+B rank at 37 420
+B remaining cofactor 1

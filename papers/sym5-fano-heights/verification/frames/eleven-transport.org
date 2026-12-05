@@ -1,0 +1,349 @@
+#+title: Weighted cusp surfaces on the exceptional line at eleven
+
+The six-node marked surface is inversion invariant as a
+weighted tropical cycle at both multiplicative punctures
+of the exceptional line. With the marking parameter of
+valuation one, its fifteen squares each have weight 36 at
+\(z=0\) and weight 4 at \(z=\infty\). The arithmetic
+five-cusp limit at \(z=-27\) has uniform finite surface
+support on the common good-reduction cover. In particular,
+proper signed addition images there miss the generic
+good-model probe.
+
+* Universal node charts and the two markings
+
+For the multiplicative punctures use \(s^2=z\) near zero
+and \(s^2=1/z\) near infinity. The two marked pencil
+coordinates are as follows.
+| Cusp | First marking parameter | Reciprocal marking parameter | Target Tate length in units of v_s |
+|------+-------------------------+------------------------------+------------------------------------|
+| Zero | 6/(s−1) | 6s/(27−s) | 6 |
+| Infinity | 6s/(1−s) | 6/(27s−1) | 2 |
+
+Both lengths follow from the discriminant proportional to
+\((z-5)^6z^3(z+27)^2\), with smooth short scale at zero
+and the change \(X\mapsto X/z^2\) at infinity. In each
+pencil the difference from the indicated singular value
+\(0\) or \(-6\) is a unit times \(s\) over
+\(\mathbf Z_{11}[[s]]\).
+
+At \(t=-6\) the six nodes have representatives obtained
+by permuting \((-5,1,1,1,1,1)\). At
+\((a,b,x,y,w)=(-2,1,-3,0,0)\) the two binary blocks
+of the projective Hessian have determinants \(-324\)
+and \(-1620\) and the half-cubic there is
+\(-10(t+6)\). At \(t=0\) the ten nodes are the
+sign vectors with three plus signs and three minus
+signs, up to overall sign. Their Hessian is the
+polarized diagonal form, whose radical on the
+sum-zero hyperplane is exactly the radial line,
+and the smoothing coefficient at each node is
+\(\pm4\). These data give unit Hessians and
+transverse smoothing in characteristic eleven.
+No three of the six-node vectors are dependent.
+For the ten-node vectors, two independent sign
+vectors agree on some indices and disagree on
+others, so any linear combination having squares
+all equal is proportional to one of the two
+vectors. Thus no three nodes of either cubic
+are collinear. Each pair secant lies on the cubic
+since the restriction has two double roots.
+
+On an étale line chart, the mixed restriction
+coefficients have linear parts given by the
+endpoint Hessian polar to the line. Eliminate
+one variable at each endpoint when both are
+nodes. The two remaining endpoint equations have
+nondegenerate binary Hessians and order-one
+smoothing terms. Over the henselian arithmetic
+base the nodes persist identically modulo \(s\),
+so relative Morse gives \(uv=s,hk=s\) after
+splitting and absorbing units. At a line with
+one node the three nonconstant equations eliminate
+three variables and give \(uv=s\) with a smooth
+parameter. At a line with no node the restriction
+differential has rank four and the chart is
+smooth. These are universal charts over the
+arithmetic base, with the same branch equations
+on the characteristic-zero and characteristic-eleven
+slices.
+Node and line
+coefficient calculations ([[file:eleven-transport.org][weighted endpoint charts]]).
+
+The positive exceptional branch itself lifts at
+both punctures from
+\(u^2=5-704/(z-5)\). Its reduction is the root
+\(u\equiv7\), and the derivative \(2u\) is a
+unit. Thus completing at these points and adjoining
+the displayed marking introduces no second log
+parameter.
+
+Give the arithmetic base the divisorial log
+structure of \(s=0\) alone. The proper Fano
+sources are log smooth relative to it in these
+charts. The normalized elliptic nodal model has
+node parameter \(s^n\), where \(n=6\) or \(2\)
+as above. On the smooth open the based star maps
+are maps to the good elliptic scheme. The
+logarithmic Néron mapping property extends each
+coordinate to the logarithmic Picard group of the
+nodal elliptic model. On a strict étale source
+chart a tropical coordinate is represented by an
+element of the group of the characteristic monoid
+modulo \(n s\). It is affine in
+\(v(u),v(h)\) on a two-node square, affine in
+\(v(u)\) on a one-node edge, and constant on a
+smooth vertex region. This also explains
+specialization of offsets. The mixed-characteristic
+trait with \(s^2=-11\) at zero and the
+equal-characteristic trait have the same geometric
+closed strata in these arithmetic charts. Both send
+the log parameter \(s\) to a parameter of valuation
+one, and eleven has trivial log structure. The
+affine functions are the evaluations of the same
+characteristic section. They agree as functions of
+the square coordinates, including their constant
+terms modulo the target period. For either trait
+the same calculation applies to the other marking
+by base change; branch swaps reverse the affected
+edge parameter but do not change the weighted
+square.
+Log extension on the
+regular arithmetic base ([[file:eleven-toroidal.org][identity vertex]]) ·
+[[https://arxiv.org/pdf/2007.10792][Holmes–Molcho–Orecchia–Poiret,
+Theorem 6.11]].
+
+* Slopes, positions and weights
+
+The curve of lines through a fixed cubic node is
+the \((3,3)\) divisor obtained by projecting from
+that node onto its tangent quadric. This divisor
+is connected and reduced. Its crossings are
+exactly the secants to other nodes, by eliminating
+the quadric coordinate from the local second-node
+equation. At such a crossing the edges belonging
+to the fixed node are the opposite parallel
+edges of the same affine square. Hence a single
+signed slope line is attached to each node.
+
+Use the six-label coordinates of original, with
+\(M(h)=(h_i-h_5)_{i<5}\). Equivariance of the
+marked star coordinates makes the primitive six-node
+directions \(M(e_j)\). The node stabilizer fixes
+just this line, since its order-five subgroup
+cycles the other five labels. For the ten-node
+surface the stabilizer preserves the two triples
+and acts transitively on each. It fixes just the
+line of the triple indicator, and the primitive
+vectors can be taken as the indicators of the ten
+triples avoiding label 5. These statements concern
+the integral tropical lattice, independent of
+the residue characteristic. Transitivity gives a
+common absolute slope scale \(q\) within a
+surface. The sums of the primitive-vector outer
+products are \(I+J\) in the six-node case and
+\(3(I+J)\) in the ten-node case, where \(J\)
+is the all-ones matrix. Their two-coordinate
+principal determinants are 3 and 27.
+
+For a generic projection to two elliptic
+coordinates only full-rank interiors of squares
+contribute. At a fixed rational radius the
+two torus coordinates have a unit times a
+single initial Laurent monomial. Their degree is
+the lattice index of the exponent matrix,
+including inseparable degree. One way to see
+that the units do not alter the degree is that
+the coset monomials for the exponent lattice
+supply a finite free basis for the pure monomial
+substitution on Laurent affinoids. Replacing
+the two monomials by the full coordinates
+perturbs the basis map by an operator of norm
+less than one, so the basis persists. This applies
+over both DVRs. The determinant also gives
+the area of the image of the unit skeleton square.
+Integration over the two-dimensional target
+torus gives
+\[
+ n^2d=q^4\det(G_2),
+\]
+where \(d\) is the generic two-coordinate degree
+and \(G_2\) is the two-coordinate minor of the
+primitive Gram matrix above. The degrees 108 for
+\(A\) and 12 for \(B\) are the intersections
+from their generic star polarizations. These
+integers are unchanged on the good marked open
+at eleven by proper specialization of the
+surface intersections. The family there has
+smooth Fano sources and based maps to an
+abelian scheme. Applying the formula gives
+| Cusp | A squares | A slope factor q | B squares | B slope factor q |
+|------+-----------+------------------+-----------+------------------|
+| Zero | 15 | 6 | 45 | 2 |
+| Infinity | 45 | 2 | 15 | 2 |
+
+All pair lattices in the full ambient tropical
+lattice are saturated. For the six-node vectors
+this follows from the five coordinate vectors
+and their negative sum. For two distinct
+triple indicators it follows by choosing a
+coordinate in each respective set difference.
+Thus each square's initial-map degree in its
+tangent torus is \(q^2\).
+
+For each of the two six-node surfaces the
+edge length-one displacement is a full period
+in its primitive direction. The incidence
+complex is connected by proper connected
+specialization of the Fano surface over the
+trait, and all its vertex images therefore
+coincide. The based line is the same marked
+line on the \(t=-6\) cubic in the two
+calculations. Its coordinates have the first
+two entries zero, so it meets none of the six
+nodes. Its tropical value is zero. Each of the
+fifteen squares consequently fills the
+subtorus through zero for its pair of
+primitive directions once, with weight
+\(q^2\). They are inversion invariant with
+multiplicity. The ten-node source at infinity
+also has full-period edges and its based line
+avoids all ten sign nodes, so the corresponding
+45 subtori there have weight four.
+
+At zero the ten-node slopes have length
+one-third of a period. Their marked vertex
+offsets and edge orientations are exactly the
+ones of the fixed-trait calculation, by the
+common characteristic section on the same
+closed strata. In particular the matching-plane
+witnesses in that calculation are points of the
+same smooth strata. The opposite offsets
+determine the two signed length-two directions
+modulo six, since the two distinct indicator
+directions are independent modulo three.
+This identifies the locations and the weight
+four of all 45 squares without a second
+incidence enumeration.
+Projection
+degrees ([[file:anchor-bound.org][degree bounds]]) ·
+Matching-plane
+offset witnesses ([[file:eleven-toroidal.org][generic offset]]).
+
+* Uniform support at the five-cusp point
+
+At \(z=-27\) take the common cover
+\(r^6=z+27\), over a strict henselian unramified
+eleven-adic base \(R\), adjoining the unit
+splittings required for the reciprocal marking.
+The identity \(w+27=27(z+27)/z\) gives the
+same cover for the reciprocal source. The
+good normalizations of the quotient elliptic
+schemes use \(X/r^2,Y/r^3\). The base
+\(R[[r]]\) is regular.
+
+The sum of five marked elliptic axes gives
+an isogeny with degree \(6^4\). On the good
+elliptic product over the regular base, the
+kernel extends as a finite étale subgroup
+because it is prime to eleven and the torsion
+group splits after strict henselian base
+change. Taking the quotient gives a good
+model of the intermediate Jacobian over this
+base. The principal polarization and its
+inverse extend as homomorphisms of good
+abelian schemes. The polarization remains
+principal and positive on fibres, as its
+pullback by the axis isogeny is the same
+positive Gram matrix. The characteristic-zero
+central five-cusp computation gives the
+product principally polarized abelian variety
+of its five elliptic vanishing factors. These
+factors have good \(j=0\) models over \(R\)
+since their normalized constant terms are
+units at eleven. More generally, if the central
+factor embeddings require a finite coefficient
+extension, each factor is an abelian subvariety
+of the good central model over its fraction
+field. Its prime-to-eleven Tate module is then
+unramified, so it has good reduction by
+Néron–Ogg–Shafarevich. Replace \(R\) by that
+valuation ring and use the regular base
+\(R[[r]]\). The product isomorphism and its
+inverse extend by the Néron property for
+good abelian schemes. This gives
+the product also on the geometric special
+fibre. The marked homomorphisms, the
+\(A_5\) action and its based translations
+extend over the same regular base.
+[[file:dyadic-gluing.org][Axis kernel and
+extension argument]] ·
+Characteristic-zero cusp
+product ([[file:limits.org][product limit]]).
+
+Take any trait through the arithmetic
+closed point with generic point in the
+smooth-source family. The flat closure of
+the based Fano surface in the good principally
+polarized model has effective special cycle
+of minimal class. In the product fibre each
+two-factor projection has total degree one:
+this is its intersection against the two
+origin divisor classes, computed from the
+minimal class \(\theta^3/3!\). Each surface
+component has positive degree in some
+two-factor projection by positivity of its
+\(\theta^2\)-degree. Thus it has multiplicity
+one and is birational to that factor product.
+Its inverse rational map to the good abelian
+fibre extends to the whole factor product
+by the extension theorem for maps from a smooth
+variety to an abelian variety. The component
+is a translate of a graph of homomorphisms.
+Each graph entry is zero or an elliptic
+isomorphism, since its degree is measured by
+projection to one original factor and the
+entry's output factor. There are finitely
+many graphs with these entries.
+
+A product-polarized automorphism is monomial:
+the sum of degrees of the entries of each
+column is one by the adjoint polarization
+identity. The factor permutation action of
+\(A_5\) is faithful. The action on the
+abelian special fibre is faithful on a
+prime-to-eleven Tate module, and an action
+trivial on permutations would put the simple
+group \(A_5\) inside a product of elliptic
+automorphism groups of order at most six.
+Its five-factor permutation action is
+therefore transitive on unordered pairs.
+At least one special component contains the
+origin, by basing and properness. Every other
+component is an affine \(A_5\) translate of
+this one: send a pair dominated by the
+origin component to a pair dominated by the
+other component, and use uniqueness of the
+degree-one contributor. As the specialized
+translations are fixed, the list of possible
+component supports is finite and independent
+of the trait.
+
+Every point in the arithmetic closure of the
+generic Fano image occurs on such a trait,
+by taking a dominating discrete valuation
+from the normalization of a blowup of its
+local ring. Hence the full arithmetic closed
+support is contained in that finite union
+of surfaces. Each marked signed addition
+image on the good quotient elliptic fifth
+power consequently has closed support of
+dimension at most four. The adapted
+five-abscissa probe, which has independent
+residual coordinates in \(X/r^2\), misses it.
+No arithmetic joining-line lift or
+component-by-component incidence degree
+is needed for this support bound.
+[[file:dyadic-gluing.org][Minimal-class
+graph classification and trait argument]] ·
+[[file:eleven-comparison.org][Adapted probe]].

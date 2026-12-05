@@ -1,0 +1,265 @@
+#+title: An integer height bound for the two AA anchors
+
+Let \(c\) be the value at \(z=-27\) of the individual
+AA frame normalized to 1 at \(z=5\), with all
+its base charge at infinity. The following bound is
+deliberately generous:
+\[
+        |v_p(c)|<10^{70}\qquad(p=2,3,5).
+\]
+It follows from the same rational incidence formulas
+as the relative degree calculation, using arithmetic
+Bézout in place of geometric Bézout. No eliminated
+polynomial has to be computed.
+
+* The scalar and the vertical factors
+
+Use \(W=X_{\rm short}/(36(z-5)(z+27))\), the shifted
+abscissa \(x_g+1/12\) of the generalized model.
+Write \(q\) for the five-abscissa quotient and
+let \(P_+,P_-\in\mathbf Z[z,W_1,\ldots,W_5]\)
+be the primitive polynomials for the positive
+and negative parts of the horizontal closure of
+\(q_*T_{AA}\). These polynomials have no
+nonconstant factor in \(\mathbf Q[z]\) because they define horizontal closures.
+Primitivity over \(\mathbf Z\) means coefficient content one. The former
+condition controls geometric base orders, the latter arithmetic content. Put \(G=P_+/P_-\).
+For the individual frame \(F=F^{\rm ind}_{AA}\)
+the inversion norm satisfies
+\[
+              \operatorname{Nm}(F)=H(z)G^2.
+\]
+The exponent two comes from
+\(D=T_{AA}+[-1]_*T_{AA}\) and \(q[-1]=q\).
+The norm has 32 sheets.
+
+At any finite smooth point, including the
+good cover at the chordal point \(z=5\),
+the absence of a base-polynomial factor makes
+the order of \(G\) zero at the good-model
+Gauss point. The order of \(H\) there is also
+zero by the specification of the individual
+frame. At \(z=0\) the first marked source
+has inversion-invariant weighted tropical
+surface. For this characteristic-zero local
+base the node and slope proof is the same:
+the six-node Hessians are nondegenerate,
+the marked Tate length is six, the
+two-factor degree is 108, and the based
+full-period squares have weight 36.
+Thus the AA signed tropical sum is zero.
+The tropical divisor formula makes the
+valuation profile of the rational function
+on the elliptic fifth power constant. Its
+inversion norm also has constant profile,
+since coordinate inversion preserves the
+period torus and its Gauss points. Hence
+the profile of (G) is constant. Its
+identity value is zero by primitivity in
+(W). The mean is zero as well. Since
+\(F\) has no charge at zero, \(H\) has
+order zero there. The only possible finite
+factor of \(H\) is therefore \(z+27\):
+\[
+                       H(z)=C(z+27)^k,\qquad k\in\mathbf Z.
+\]
+This retains the full vertical correction,
+including the compensating order at infinity.
+[[file:denominator.org][Generalized model and short
+coordinate change]] ·
+[[file:eleven-transport.org][Six-node slope and
+weighted squares]] ·
+[[file:diagonal-arithmetic.org][Individual frame
+and the two rational anchors]].
+
+On the cover \(z+27=r^6\) put \(W_j=r^{-4}U_j\).
+Indeed the good short abscissa is
+\(r^{-2}X_{\rm short}=36(z-5)U_j\).
+Let \(m\) be the leading order of \(G\)
+after this substitution and let \(g_{\rm II}\)
+be its leading coefficient. At the chordal
+point let \(g_5=G(5,W)\). The quotient leading
+coefficients are rational nonzero constants:
+the zero-cycle anchors give a constant
+specialization of \(F\), and the quotient
+of its norm by \(G^2\) is a base function.
+Since the order of \(F\) at the good type-II
+fibre is zero, \(6k=-2m\). The chordal
+normalization fixes
+\(C=(32^k g_5^2)^{-1}\). Consequently,
+for every rational prime,
+\[
+        32v_p(c)=
+        2(v_p(g_{\rm II})-v_p(g_5))-k v_p(32).
+                                                        \tag{1}
+\]
+No integration or good arithmetic reduction
+at the prime \(p\) is required for this
+identity of rational numbers.
+
+* Bounds for the primitive projected polynomials
+
+Use the generic marked graph in the same dense
+Grassmannian charts as the relative degree
+bound. A fixed term of the AA signed sum is a
+graph in affine space with 19 coordinates:
+twelve line coordinates for the two Fano
+surfaces, \(z,s\) with \(s^2=z\), and the
+five output abscissae. The four plus four
+incidence equations have degree at most four
+after multiplying by the marked linear
+denominators. The marking equation has
+degree two. The remaining five graph
+equations are the numerator-minus-observed-
+abscissa-times-denominator equations.
+Take both marked choices \(\pm s\) for
+each surface. Both use the direct three-isogeny.
+The based coordinate is obtained by addition of
+the negative of one of the two marked base
+points, and coordinate inversion and
+permutation act on the second input.
+Relative degree
+circuit ([[file:../green/intersection_degree.py][degree propagation]]) · Incidence
+circuit ([[file:../green/incidence.py][incidence formulas]]).
+
+Here is a compact exact check of the coarse
+input bounds. To a fraction \(A/B\) assign
+\((d_A,d_B,h_A,h_B)\), with degrees in all
+affine input variables and \(h\) bounding
+the base-two logarithm of the coefficient
+one-norm of the indicated integer polynomial.
+Use \((1,0,0,0)\) for a variable, and use
+the binary lengths of the numerator and
+denominator for a rational constant. Products
+add entries and inversion exchanges the two
+pairs. For addition put
+\[
+\begin{split}
+d_{\rm num}&=\max(d_A+d_D,d_C+d_B),&
+d_{\rm den}&=d_B+d_D,\\
+h_{\rm num}&=1+\max(h_A+h_D,h_C+h_B),&
+h_{\rm den}&=h_B+h_D.
+\end{split}
+\]
+This is the recurrence for \(A/B+C/D\).
+In the AA adaptation use
+\(t=6/(s-1)\) for one sign and substitute
+\(-s\) for the other, which leaves these
+bounds unchanged. Apply the direct
+transport of the degree circuit to each
+of the five =elliptic_edge= formulas.
+For each output edge take its transported
+point alone or add either transported
+base point from that circuit. Apply the
+last =add= to each pair of these choices
+and divide the resulting abscissa by
+\(36(z-5)(z+27)\). Coordinate signs
+need no new height operations. The maxima
+before forming the observed-abscissa equation
+are
+\[
+  (d_{\rm num},d_{\rm den},h_{\rm num},h_{\rm den})
+       \le (102560,102558,748753,748744).
+\]
+In particular it suffices to use degree
+\(2^{21}\) for each of the five graph
+equations and log one-norm \(2^{20}\) for
+all fourteen equations. The incidence and
+marking equations are much smaller.
+
+For each term, work on the dense open where
+the circuit denominators are nonzero. The
+eight cubic-incidence equations and the
+marking equation give the expected family
+dimension five, and the graph equations
+are independent in the five output
+coordinates there. Its projective closure
+is consequently an expected-codimension
+component of the fourteen homogenized
+equations. Components in a denominator
+locus or at infinity need not be taken.
+Arithmetic Bézout applies along a chain
+of proper intersections containing the
+desired component. At its generic point
+none of the fourteen equations can be
+omitted, since the codimension is fourteen;
+thus the components on such a chain can
+be chosen to meet each next equation
+properly. The degree bound is
+\(4^8\cdot2(2^{21})^5=2^{122}\).
+Starting with canonical height zero on
+projective space, the arithmetic Bézout
+height bound is at most this degree
+bound times \(14\cdot2^{20}\), hence
+less than \(2^{147}\). These bounds use
+natural log for canonical height. The
+binary log one-norm bounds are larger
+than the corresponding natural log bounds.
+[[https://www.numdam.org/item/ASENS_2013_4_46_4_549_0/][D’Andrea–Krick–Sombra,
+Theorem 2.58]].
+
+Projection to \([1:z:W_1:\cdots:W_5]\)
+is a standard coordinate projection. Its
+pushforward, with the generic map degree
+included, does not increase degree or
+canonical height. Bound the total number
+of terms by \(2^{30}\), which exceeds
+the following explicit allowance. There are four pairs of marking signs,
+3840 signed permutations of the second source and at most two global
+inversions. Even allowing 32 abscissa sheets and all pairs of the ten
+Plücker charts of each line Grassmannian gives at most
+\(4\cdot3840\cdot2\cdot32\cdot10^2=98{,}304{,}000<2^{30}\).
+The graph pushforward degree already counts its generic fibre multiplicity.
+The positive and negative projected
+closures each have degree less than
+\(2^{153}\) and canonical height less
+than \(2^{178}\). Subcycles and
+cancellations can only lower these bounds.
+For a primitive integral hypersurface
+equation its canonical height is its
+logarithmic Mahler measure. The
+coefficient bound in terms of that
+measure gives, for each of \(P_+,P_-\),
+\[
+     D=2^{153}\text{ as a degree bound},\qquad
+     h_2(P)<2^{180},
+\]
+where \(h_2(P)=\log_2\|P\|_\infty\).
+[[https://www.numdam.org/item/ASENS_2013_4_46_4_549_0/][D’Andrea–Krick–Sombra,
+Propositions 2.53 and 2.64 and Lemma 2.32]].
+
+* Bounding the anchor coefficients
+
+At \(z=5\) use the coefficients of
+\(P_\pm(5,W)\). At type II use those of
+the lowest power of \(r\) in
+\(P_\pm(r^6-27,r^{-4}U)\).
+All these polynomials have binary log
+one-norm less than
+\[
+        2^{180}+6\log_2(D+1)+D\log_2(28)<2^{181}.
+\]
+Indeed the original polynomial has at
+most \((D+1)^6\) terms, the evaluation
+at five costs at most \(5^D\), and the
+binomial expansion at type II costs at
+most \(28^D\). The lowest occurring
+\(r\)-power for either polynomial is
+between \(-4D\) and \(6D\), so
+\(|m|\le10D\). To express each rational
+constant \(g_5,g_{\rm II}\) choose the
+ratio of any pair of corresponding
+nonzero coefficients in its two proportional
+leading polynomials. Each numerator and
+denominator is a nonzero integer of
+absolute value less than \(2^{2^{181}}\).
+Its valuation at any rational prime is
+between zero and \(2^{181}\).
+Putting these bounds and \(|k|\le10D/3\)
+in (1) gives \(|v_p(c)|<2^{184}<10^{70}\).
+
+* Replay
+
+The [[file:../green/cusp_bound.py][coefficient and degree calculation]]
+evaluates the four-entry recurrence and verifies the exponent ceiling.
+It runs in the [[file:../green/README.md][Green replay]].

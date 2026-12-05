@@ -1,0 +1,292 @@
+#+title: First-order joining-line incidence at the five-cusp member
+#+date: 2026-12-04
+
+The exact incidence calculation yields a constant normal velocity on
+each generic product chart at \(z=-27\). The normalized determinant
+for one cusp pair is \(-9/4\), and the two elliptic parameters of
+that pair survive in the map to the limiting elliptic fifth power.
+The resulting projected component trace gives the same rational
+branch ratio as the Cartier calculation, subject to identifying the
+componentwise contraction with the normal-function derivative across
+the intersections of the central components.
+
+* The local incidence calculation
+
+Use \(7t^2+3t+9=0\) and the ordered cusp vectors of
+[[file:limits.org][the limit calculation]], writing \(P_i\) for their
+six-coordinate columns. Choose \(r^6=z+27\) and scale the short
+target by \(X'=X/r^2,\ Y'=Y/r^3\). Its central curve is smooth and
+its first-order deformation is zero. The same scaling applies
+to the root short model. Normalized Vélu preserves \(dX'/Y'\)
+under pullback, so edge velocities can be computed on the root.
+
+Consider the line joining \(P_0,P_1\). Write its perturbed
+endpoints as
+\[
+ P_0+r^2A\alpha+r^3a_3\gamma+O(r^4),\qquad
+ P_1+r^2B\beta+r^3b_3\delta+O(r^4).
+\]
+Here the endpoint corrections lie in a complementary
+three-dimensional space spanned by \(P_2,P_3,P_4\). At
+orders two and three the mixed line equations require the polar
+hyperplanes of the opposite endpoints. Each has a rank-one
+quadratic form and a radical, with generators \(\alpha,\beta\).
+Use their coefficients \(A,B\) as the exact rescaled coordinate
+parameters, leaving the order-three terms in fixed complementary
+directions \(\gamma,\delta\). Solving the order-four mixed
+equations gives the effective cubic terms of the two leading
+endpoint equations. The nonzero rank-one quadratic terms,
+effective cubic terms and constant smoothing terms give smooth
+elliptic curves at each endpoint.
+Polar and mixed-coefficient check ([[file:check-cusp-incidence.py][exact joining-pair calculation]]).
+
+For each of the five edges \(i5\), transport this pair by an
+inverse marking permutation as in the Selmer paper. Projection of the
+transported line to the conic \(Q_0\) gives two distinct
+intersections in each of these five charts. Write \(U=tx/L_w\)
+and \(v=U^2\). The specialized incidence cubic is
+\[
+  f(v)=\alpha_f (v-v_*)^3,\qquad
+  \alpha_f=-91t/729-20/243,\qquad v_*=7t/9-1/3.
+\]
+Every intersection over \(v_*\) lies at exactly one endpoint
+of the transported line. The other intersections have
+\(v\ne v_*\).
+
+At a singular incidence, the order-three directional derivatives
+of \(v\) and of \(r_D=(w+Uy)/L_w\) involve only the order-three
+displacement of that endpoint. The order-two displacement makes
+no contribution to order three, since quadratic terms in it
+enter at order four. Implicit differentiation of the conic \(Q_0\)
+allows a unique correction along the secant, since each root is
+simple. Evaluating \(dX'/Y'\) on the resulting first-order
+normalized root point gives
+\[
+     V_{\mathrm{sing}}=\frac{\delta_3 v}{\kappa\,\delta_3 r_D},
+       \qquad \kappa=-432/(s_{\rm mark}-1).
+\]
+The endpoint scalar \(a_3\) or \(b_3\) cancels, even though it
+varies on its elliptic curve. At an exterior incidence the normalized
+point specializes to the origin. Its parameter \(-X'/Y'\) is
+\(-rX_0/Y_0+O(r^2)\), so its velocity is \(-2X_0/Y_0\) in
+\(dX'/Y'\). This also is constant on the product chart.
+Consequently the total first-order velocity of the five edges
+on the generic joining chart is
+\[
+ V_{01}=\left(
+  -\frac{7t+15}{648},\ 0,\ \frac{7t-12}{648},\
+  \frac{7t+15}{648},\ \frac{7t-12}{648}\right)^{T}.
+\]
+Changing the base point translates all charts by a common
+velocity, which cancels in the projected trace.
+
+The order-two incidence computation checks rank two separately.
+On edge \(05\), the only singular incidence is at the first
+endpoint and its radical direction has
+\(\delta_2 v=(50388480-59626368t)/343\ne0\). On edge \(45\),
+the only singular incidence is at the second endpoint and its
+radical direction has
+\(\delta_2 v=(78941952t+42830208)/343\ne0\).
+Each changes the corresponding normalized \(X'\) at the centre.
+Thus independent changes in \(A\) and \(B\) vary two independent
+edge functions. These two derivatives measure rank of the central
+map. The order-three calculation instead measures velocity out
+of the central fibre.
+
+* Integral product and central cycle multiplicities
+
+The principal product follows at the level of lattices. In each
+Milnor ball an \(A_2\) point is twice suspended from the plane
+cusp \(x^3+y^2\). The plane Milnor fibre is a double cover of a
+disc with three branch points, hence a genus-one surface with one
+boundary circle, and its middle skew pairing is unimodular.
+The integral Thom–Sebastiani formula for the Seifert pairing
+tensors with a rank-one unit matrix for each quadratic suspension.
+After the two suspensions the intersection pairing is still the
+same skew pairing up to overall sign. See the [[https://www.journalofsing.org/volume18/volume18.pdf#page=148][Milnor lattice
+and suspension formulas, §4]].
+
+The five local rank-two lattices map to the third integral
+homology of a smooth cubic. Their cycle representatives are
+contained in disjoint Milnor balls, and intersection with small
+perturbations preserves the local forms, with zero pairing
+between different balls. Nondegeneracy gives an injection of
+the direct sum. Its rank ten equals the ambient rank, and
+unimodularity makes its index one. Thus this is an integral
+orthogonal decomposition of the full principal polarization
+lattice, before taking Hodge limits.
+
+The independent versal cusp parameters of the
+[[file:limits.org][limit calculation]] give a pure
+variation over the local weighted cover
+\(a_i=r_i^4A_i,\ b_i=r_i^6\) with \(A_i\) near zero. Its
+removed locus consists of the coordinate divisors \(r_i=0\),
+since \(4A_i^3+27\) is a unit there. Each monodromy is trivial
+on this cover, since the corresponding \(A_2\) operator on the
+rank-two summand has order six. In this flat integral frame
+the period map to the bounded realization of Siegel space
+extends holomorphically over the coordinate divisors. The
+extension remains in the open domain by the maximum principle
+applied to a supporting linear functional at any hypothetical
+boundary value. Each deck action fixes the central point
+\(r_i=A_i=0\) and therefore preserves the limiting Hodge
+filtration. The image of its operator minus identity is
+precisely its Milnor summand. This proves that each integral
+summand underlies one principally polarized elliptic factor of
+the limit. Its deck automorphism has order six, giving \(j=0\).
+No isogeny index remains in this product decomposition.
+
+On the joining chart the checker identifies the full
+holomorphic tangent lines, in addition to the nonzero rank
+controls. On a singular incidence over an endpoint, the
+normalized pullback differential on the central source factor
+is the slope
+\(\delta_2 v/(\kappa\,\delta_3 r_D)\) times \(dA/a_3\) or
+\(dB/b_3\), with the directional coefficients taken on the
+radical and transverse generators respectively. It uses zero
+on outer incidences. The two resulting five-entry slope
+columns are nonzero and proportional to \(\ell(P_0)\) and
+\(\ell(P_1)\) respectively. The checker compares all the
+two-by-two minors with those cusp columns over the quadratic
+field.
+
+These are the images of the actual product directions through
+the star isogeny. For a verification independent of the line
+equations, a linear numerator \(\ell\) in the Griffiths
+residue localizes on cusp \(i\) with leading coefficient
+proportional to \(\ell(P_i)\): the weight scaling in the
+Milnor ball gives \(r^{-1}\) in the period of the pole-two
+form, and terms of the numerator vanishing at the cusp have
+higher weight. The linear numerator space and the edge
+functionals are identified by the \(A_5\)-equivariant residue
+map and the edge-map computation in the Selmer paper. The star homomorphism
+extends between the smooth abelian schemes on the cover and
+is still an isogeny there, since its integral homology map is
+locally constant of full rank.
+
+The weighted joining charts are realized by the nearby family,
+not only by an initial polynomial condition. Choose a remaining
+direction outside the polar hyperplane at each endpoint and put
+its coefficient at order four. Divide the two mixed equations
+by \(r^4\) and the two endpoint equations by \(r^6\).
+The previous terms vanish by the polar and radical identities.
+At \(r=0\) the mixed equations solve for the two order-four
+coefficients, since each polar is nonzero. Substitution leaves
+the two nondegenerate endpoint equations from the exact mixed
+calculation, with leading dependence on the transverse amplitudes
+through their nonzero quadratic terms. At a point with
+\(a_3b_3\ne0\), the resulting four equations have invertible
+Jacobian in the two polar corrections and the two amplitudes,
+after eliminating the mixed equations. The analytic implicit
+function theorem then lifts a dense open of both endpoint
+curves to actual joining charts.
+
+Work upstairs in the principally polarized abelian limit.
+The closure of the Fano image over the disc gives a special
+effective cycle with the same minimal cohomology class
+\(\theta^3/3!\) as on the smooth fibre. One can take the
+schematic closure in the relative intermediate Jacobian, flat
+over the disc, and then its two-dimensional cycle. The rank-two
+and tangent calculations lift each joining chart, through the
+finite star isogeny, to a dense open of a translate of the
+corresponding coordinate product upstairs. In fact any smooth
+open chart whose tangent lies in that fixed subtorus maps
+locally into a coset, and its irreducible projective closure
+fills the coset. Its degree to the coordinate pair, together
+with any multiplicity in the effective fibre, contributes at
+least one to the intersection with point pullbacks from those
+two elliptic factors.
+
+For the product principal class this intersection equals one.
+Thus the component multiplicity is one and its projection to
+that pair has degree one. This argument applies to each of
+the ten pairs by transitivity. There is no further positive
+surface component: at a smooth point of any such surface
+the differential has rank two, so some pair of coordinate
+projections has rank two and its intersection degree is
+positive, already exhausted by the corresponding product.
+This verifies multiplicity upstairs, before applying the star
+isogeny. It does not address a first-order current supported
+near intersections of those central products.
+[[https://publications.ias.edu/sites/default/files/intermediatejacobian.pdf][Clemens–Griffiths, principal polarization and minimal Fano class]].
+
+* The product factor cups and determinant
+
+Let \(P\) be the matrix of cusp columns and
+\(P^\vee=P(P^TP)^{-1}\). Write \(\ell(v)=(v_i-v_5)_{i=0}^4\)
+for the based star linear coordinate map. The total normalized
+star cup matrix \(6(I+J)\) is constant in the family and follows
+from the degree-twelve chordal edge calculation and the \(A_5\)
+pairing. The cup contribution of cusp \(i\) is the rank-one
+matrix
+\[
+       6\,\ell(P_i)\ell(P_i^\vee)^T.
+\]
+Indeed its image is the holomorphic cusp line from numerator
+evaluation, the five such lines are independent, and the
+matrix sum is the total star cup matrix. This identifies the
+coefficient and the complementary row without a choice of a
+CM period on each Milnor elliptic curve.
+
+The exact marked determinant is
+\[
+ \det\big[V_{01},\,\ell(P_0),\,\ell(P_1),\,
+                \ell(P^\vee_0),\,\ell(P^\vee_1)\big]=-\frac1{16}.
+\]
+Including the two cup scalars gives \(-9/4\). The \(A_5\)
+action is transitive on the unordered pairs, and acts on the
+star directions through the determinant-one standard
+representation. It transports the determinants, with exchange
+of the endpoints exchanging both pairs of columns. The
+unbased edge triangle constants are two-torsion and have zero
+first derivative in the stationary abelian frame. Any single
+based translation term cancels from the total by the symmetric
+cup matrix.
+
+* Conversion to the branch coefficient
+
+For the full trace use both marking roots of \(7t^2+3t+9=0\).
+The determinant is rational and the same for each. With the
+pairing \(Q(v,\alpha)\) of the Picard–Fuchs report, contraction
+of the normalized alternating \(W_2\) test against the ten
+product components gives a middle-derivative coefficient
+\(-45/64\) in the \(W_3'\) frame for \(dX'/Y'\) and
+\(X'dX'/Y'\). Here the two alternating-normalization factors
+\(1/10\) in test and pairing cancel. Grouping the holomorphic
+and antiholomorphic factors into the two surface cups changes
+the sign, and \(Q(W_3',W_2')=-4^5/10\). No inversion doubling
+enters \(\Pi\operatorname{Ce}(V)=\Pi V\) in the original full-trace
+convention. This is the componentwise trace; using it for the
+singular central derivative requires excluding an additional
+intersection contribution.
+
+In the notation of the period report, \(T_*=22\) and
+\(z'=1408u/T^2\). The leading polar source in the scaled frame
+has coefficient
+\[
+        c = \frac{3P_*(27)}{704\cdot22^4}
+\]
+on \(r^{-6}(\omega')^5 dr\). The off-diagonal coefficient
+of the scaled connection is
+\[
+     (Tr)^2 b\,\frac{du}{dr}
+       =\frac{ur}{3Lz'}=-\frac{r}{5184}+O(r^7).
+\]
+Removing the three leading polar terms leaves \(4c(-1/5184)^3\)
+in the middle component. Thus the componentwise value corresponds
+to \(P_*(27)=1346200212461322240\). With the chordal
+componentwise value \([X^5]P_*=223948800000\), their ratio is
+\(3756997728/625\), exactly the independently reconstructed
+Cartier ratio.
+
+* Exact replay
+
+From this directory, run =bash replay.sh=.
+
+The existing native Ergodis controls and exact cubic checks
+are in the [[file:limits.org][limit report]]. The checker
+here verifies the rational incidence branches, both rank
+controls, the two tangent directions and the star determinant over the specified quadratic
+field. The checker and certificate are 7893 and 409 bytes.
+The replay does not evaluate a period or settle the
+intersection-current identification.

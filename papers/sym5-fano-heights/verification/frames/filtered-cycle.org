@@ -1,0 +1,139 @@
+#+title: A bounded-denominator filtered lift of the full Fano class
+#+date: 2026-12-04
+
+* An arithmetic local lemma
+
+Let \(R=\mathbf Z[t]_{(p)}\), with derivation \(\partial_t\), and let
+\(E/R\) be a smooth Weierstrass elliptic scheme. Write \(V=H^1_{\rm dR}(E/R)\).
+Suppose \(W_i=e^{5-i}f^i\) are the ordinary symmetric monomials in an
+integral basis of \(V\), with \(e\) generating the Hodge line. Suppose the
+coefficient \(b\) of \(f\,dt\) in \(\nabla e\) is a unit in \(R\).
+Let \(Y\) be an integral combination of surfaces in \(E^5_{\mathbf Q(t)}\).
+Put \(N=2^5 5!=3840\), and project the family cycle by the normalized signed
+average of the individual inversions and permutations. Then in the gauge
+\(\nabla v=I(t)e^5dt\) for its full normal-function invariant,
+\[
+                 2N\,5\cdot4\cdot3\, I(t)\in R.
+\]
+The normalization of \(I\) here is algebraic de Rham: comparison to the
+analytic primitive introduces the third Tate factor. The assertion concerns
+a genuine cycle over the function field. An arbitrary rational Hodge line
+or an element of ordinary de Rham cohomology with an unspecified filtered
+lift does not have this consequence.
+
+* Integral cycle class before projection
+
+We may spread the data on an open neighbourhood of the Gauss point in
+\(\mathbf A^1_{\mathbf Z}\), or take the filtered limit of such opens. The
+total space \(D=E^5_R\) is regular and projective over an affine regular
+base. For each irreducible surface choose its scheme-theoretic closure
+\(Z\subset D\); its structure sheaf admits a finite vector bundle
+resolution. Take \(c_3(\mathcal O_Z)\) and combine these classes linearly
+with the coefficients of \(Y\). This defines an integral class in
+\(\mathbb H^6(D,\Omega^{\ge3}_{D/\mathbf Z})\).
+
+Here are the integral details of the construction. The map \(d\log\)
+lands in closed one-forms and gives the first Chern class already in the
+first truncated complex. On a projective bundle of rank \(r\) the map
+\(\bigoplus_{i=0}^{r-1}F^{a-i}[-2i]\longrightarrow Rp_*F^a\) given
+by powers of this class is a quasi-isomorphism, with \(F^a=\Omega^{\ge a}\).
+On associated form degrees this is the projective bundle formula for
+differential forms: locally on a trivializing open use the product with
+projective space, \(H^q(\mathbf P^{r-1},\Omega^j)=0\) for \(q\ne j\),
+and the generator \(c_1^j\) for \(q=j\). These formulas are integral,
+by the Euler sequence, or by the coordinate Čech representative of
+\(c_1^j\). The filtration is finite. Hence the usual projective bundle
+relation constructs all Chern classes in the indicated truncated
+groups over \(\mathbf Z\). The flag splitting and Whitney formula
+give the classes of virtual bundles as well. Only sums, cup products
+and integral projective bundle decompositions enter this construction.
+The Stacks projective-bundle citation gives the ordinary formula;
+the associated-form-degree argument above supplies its filtered version.
+[[https://stacks.math.columbia.edu/tag/0FLE][Stacks, first Chern class]] ·
+[[https://stacks.math.columbia.edu/tag/0FMT][Stacks, projective bundle formula and projective-space computation]].
+
+Over characteristic zero \(c_3(\mathcal O_Z)=2[Z]\) in rational
+cohomology, by the leading term of Riemann–Roch for a codimension-three
+sheaf. Lower Chern character components vanish and \(\operatorname{ch}_3=c_3/2\).
+We need this equality in the *filtered* complex. On a sufficiently
+small smooth arithmetic generic open, compactify its total space and
+resolve the boundary in characteristic zero. On this smooth projective
+compactification use the closure of the same integral subvariety and
+its structure sheaf. On a smooth projective complex variety the map
+from the cohomology of the truncated de Rham complex to full de Rham
+cohomology is injective by Hodge degeneration. Consequently the
+filtered Chern class there equals twice the filtered class of that
+cycle. Restriction gives the required equality on the original open.
+The compactification is used only for this characteristic-zero
+identification. The integral lift itself was constructed on \(D\).
+
+* Passage to the normal function
+
+Apply the integral signed group sum to this filtered class. Generically
+one gets \(2N\) times the filtered class of the projected cycle. Its
+restriction in relative degree six vanishes: every individual elliptic
+degree must be odd for a surviving summand, forcing total degree five.
+
+The relative truncated degree-six group over \(R\) is torsion-free.
+Indeed the relative Hodge groups of \(E^5\) are free over this DVR by
+the elliptic calculation and Künneth. All Hodge-to-de Rham differentials
+vanish over the characteristic-zero fraction field. Inducting page by
+page from free \(E_1\) implies vanishing over \(R\). The same induction
+for the truncated complex, mapping into the full one, preserves the
+injection of its terms on the associated graded. Thus a class in the
+relative truncated group that vanishes generically is zero.
+
+Since the base has one differential \(dt\), the truncations have the
+following exact sequence of complexes:
+\[
+ 0\to\Omega^1_{R/\mathbf Z}\otimes
+ \Omega^{\ge2}_{D/R}[-1]\to\Omega^{\ge3}_{D/\mathbf Z}
+ \to\Omega^{\ge3}_{D/R}\to0 .
+\]
+It follows that the integral signed class has a lift in
+\(F^2H^5_{\rm dR}(D/R)\,dt\). Change of lift is the image of the
+Gauss–Manin map out of \(F^3H^5_{\rm dR}(D/R)\). Apply the integral
+filtered Künneth component for multidegree \((1,1,1,1,1)\), then the
+quotient \(V^{\otimes5}\to\operatorname{Sym}^5 V\). The Künneth
+decomposition is filtered by the tensor Hodge filtration: cup products
+give it on the free Hodge groups and hence on the finite filtration.
+The quotient commutes with the connection; it sends \(e^{\otimes5}\)
+to \(e^5\) without a binomial factor. No division by another projector
+is required.
+
+In characteristic zero the filtered edge class just constructed gives the
+full invariant of the projected Abel–Jacobi normal function. In the
+notation of M. Saito, take \(p=3,n=0,i=1\), on a smooth projective
+family over the smooth open with \(D_{\rm boundary}=\varnothing\).
+The \(i=0\) component vanishes after projection, making the \(i=1\)
+component independent of splitting. The first version of Corollary 1
+uses \(F^3\mathrm{DR}(R^5)\). The second, graded version loses the
+information used here. Concretely, on a Betti disc the Deligne
+cycle cocycle consists of its Betti and filtered de Rham representatives
+and the cochain connecting them. After choosing a bounding chain on
+one fibre and continuing it, the degree-five comparison cochain is the
+lift of the Abel–Jacobi class. Its differential is the degree-one
+filtered representative, up to a flat origin and the derivative of an
+\(F^3\) section. This is precisely the gauge ambiguity in the curve
+calculation. The possible overall chain sign does not affect integrality.
+[[https://arxiv.org/pdf/math/0506020][M. Saito, Corollary 1 and §§2.3–2.5]] ·
+Chain convention and the algebraic Tate normalization ([[file:branch-trace.org][branch normalization]]).
+
+* Eliminating three rows
+
+A representative after the symmetric quotient has only \(W_0,W_1,W_2,W_3\)
+components because it lies in \(F^2\). A change by
+\(\nabla(g_0 W_0+g_1W_1+g_2W_2)\) is allowed. Eliminate the \(W_3,W_2,W_1\)
+components in that order. The leading coefficients of these three linear
+operations are \(3b,4b,5b\). The other connection entries are integral
+because the family is smooth and the basis is integral. The derivation
+preserves \(R\), including every fractional ideal \(p^jR\), since \(t\)
+is a coordinate and \(p\) is constant. The successive denominators
+divide \(3,3\cdot 4,3\cdot4\cdot5\). The resulting \(W_0\) coefficient
+is unique: apply the same three highest-component equations to the
+difference of two eliminations. This proves the local lemma, including
+at residue characteristics \(2,3,5\).
+
+The accompanying [[file:denominator.org][all-prime Weierstrass chart and numerical separation]]
+applies this bound at the Gauss prime for every rational prime and
+returns to the original polynomial coordinate.

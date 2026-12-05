@@ -5,7 +5,7 @@
     "objects": "Height matrix of A,B on E^5",
     "hypotheses": "Specified scalar normalization, both marked surface traces and imported height pairing",
     "conclusion": "The exact finite matrix has only one nonzero entry, (496/45)log(11).",
-    "cautions": "Three real means remain.",
+    "cautions": "The three archimedean means use separate frame identifications and interval continuation.",
     "statement_sha256": "320f1aff920e1913214ef676fa49c48c5a1446e113b21b3dae67db18ed2dc1a5",
     "terminal_sha256": null
   },
@@ -113,10 +113,10 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Real regulator and the bounded arithmetic test",
-    "hypotheses": "Target curves, rational normalization and a qualified determinant enclosure",
-    "conclusion": "Asks for unconditional geometric comparisons and exact rational identification of the leading coefficient divided by the regulator.",
-    "cautions": "The measured agreement supplies numerical evidence only.",
-    "statement_sha256": "0c62c270a6ef8b5598281951e7f155ea885a19b648e4ce52cf52128237d612da",
+    "hypotheses": "The stated real pairing, Néron period and integral lattices.",
+    "conclusion": "Asks for rationality and exact equality with the recognized center, the dyadic volume and the remaining global indices.",
+    "cautions": "Certified proximity does not imply the equality.",
+    "statement_sha256": "e9cac5a61adb2650fac6643b72db401242c58a0ea407b2b53d0bf66c44bff5a8",
     "terminal_sha256": null
   },
   "lem:vertical-tests": {
@@ -134,9 +134,49 @@
     "declarations": [],
     "objects": "Three Haar means, the full height matrix of the two Fano cycles and its absolute determinant on 176c2.",
     "hypotheses": "Integral filtered lift and source scale, mixed exceptional degree comparison, integral diagonal scalar and specified Gauss orders in the bad-reduction charts.",
-    "conclusion": "Conditional outward enclosures for all entries and the absolute determinant.",
+    "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
-    "statement_sha256": "e45d7f4f6b074db7e17c3ab9c430c03d6770ccc1891a2e6aaf659ac3d154031f",
+    "statement_sha256": "afa21ee3a4067884d95f73b639c3b845403053a77de1ec3991a5442ef03c2d4a",
+    "terminal_sha256": null
+  },
+  "prop:certified-kappa": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Uncompleted quintic central derivative and its ratio to the absolute determinant",
+    "hypotheses": "Euler factors, functional equation, primitive period, certified analytic and Green intervals",
+    "conclusion": "Two certified relative radii and two absolute relative-discrepancy bounds",
+    "cautions": "The sharper calculation also uses exact central vanishing. Both discrepancy intervals contain zero.",
+    "statement_sha256": "0ac8362cb34f5550e70ee95bd300b7b523c87d19b89bac405a5fe04c6c5451cd",
+    "terminal_sha256": null
+  },
+  "prop:fano-saturation": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Index of the two named cycles in the free integral finite lattice",
+    "hypotheses": "Rational finiteness of the classes, rank-two bases and finite index product for the global formulation",
+    "conclusion": "The valuations at two, three and five are at least two, two and one",
+    "cautions": "The proof is independent of the recognized center and does not give exact valuations.",
+    "statement_sha256": "c5d57d7b421421c505295f54517803d781ec331fae821201280fece1f45d6b7b",
+    "terminal_sha256": null
+  },
+  "prop:local-leading-factors": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Local Tamagawa volumes, torsion and the actual dual lattice",
+    "hypotheses": "Néron tangent determinant, ordinary monomial lattice and dual from the polarization",
+    "conclusion": "All stated local components except the absolute dyadic exponential volume, and the two global torsion orders",
+    "cautions": "The eleven denominator comes from the split multiplicative diagonal factor.",
+    "statement_sha256": "9537cfb7e5148edc1f358bb5500529eeb6f252961d7540050adb81005831105e",
+    "terminal_sha256": null
+  },
+  "prop:leading-term-criterion": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Integral primal and dual finite lattices and the real leading-term quotient",
+    "hypotheses": "Rational realization, nondegeneracy, finiteness of the indices and Bloch–Kato groups",
+    "conclusion": "Necessary and sufficient normalized determinant-line equation with arithmetic seven-primary unit",
+    "cautions": "The arithmetic unit is independent of any assertion that the real quotient is rational.",
+    "statement_sha256": "ea1db87ed169b9a1187764084b08a11edfc15c7afcffe9975c9784b030b6fb12",
     "terminal_sha256": null
   }
 }

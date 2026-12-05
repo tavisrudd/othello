@@ -1,0 +1,17 @@
+5746 README.md
+18059 central_derivative.c
+2177 check.py
+3825 compare.py
+1514 comparison.json
+855 control.json
+882 primary.json
+1153 prime-control.gp
+1080 prime-control.txt
+775 replay.py
+1542 replay.sh
+315 period/SHA256SUMS
+3748 period/period.py
+991 period/period-70.json
+1392 period/period-110.json
+1162 period/replay.py
+1205 ../green/certificates/target.txt

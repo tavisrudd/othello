@@ -6,12 +6,22 @@ archimedean contribution and \(r_{ij}\) the unscaled Haar integral in
 parameter line of Section~\ref{sec:anchor}. This replaces integration
 on \(E^5(\C)\) by a path integral in one complex variable. Three
 geometric identifications enter the conversion to arithmetic heights.
-We give the numerical result conditional on all three.
+We use three geometric comparisons, each examined in a separate focused
+review after the integral normalization of the first diagonal was supplied.
+The proofs use the marked Fano cycles of \cite[\S2]{Rudd} and the
+local geometry described below. The supplement records the geometric
+arguments and identifies their inputs in \path{verification/frames/}.
+The interval calculation in \path{verification/green/} starts from their
+conclusions.
 
 \begin{enumerate}
 \item The filtered de Rham class obtained from the signed projected
-cycle must give the derivative of its full Abel--Jacobi trace in the
-integral elliptic frame. The calculation uses the common denominator
+cycle gives the derivative of its full Abel--Jacobi trace in the
+integral elliptic frame. On the smooth projective family the first Leray
+class maps to the full infinitesimal invariant under the filtered comparison
+of \cite[Corollary 1 and \S\S2.3--2.5]{Saito}. Half-tracing the two
+markings of the odd cycle cancels the factor two from inversion in degree
+five. The calculation uses the common denominator
 \(2\cdot3840\cdot5!\cdot(3\cdot4\cdot5)=55\,296\,000\)
 for the raw coefficients. With this bound the period enclosures and
 the chordal and five-cusp derivatives \(75/64,-45/64\) isolate the
@@ -21,33 +31,33 @@ polynomial
 \]
 In the \(X=u^2\) coordinate the forcing polynomial for the full
 trace is \(11664(X-5)^5 C((5X-729)/(X-5))\).
-\item At 11 the intersection on the exceptional parameter line for
-the positive marking must equal \(32\cdot3840\) times the parabolic
-cup product of the specialized sources. The residue calculation gives
-\(144\bmod 11^{90}\). With the intersection degree bound, the proposed
-identification gives the correction \(+144\log 11\) to the mixed
+\item At 11 the signed classes restrict trivially to the boundary, and the
+test section avoids the horizontal incidence there. Compactly supported lifts
+therefore compute the ordinary intersection degree. The intersection on the exceptional parameter line for
+the positive marking equals \(32\cdot3840\) times the parabolic
+cup product of the specialized sources. The residue replay gives
+\(144\bmod 11^{90}\). With the geometric intersection degree bound, this gives the correction \(+144\log 11\) to the mixed
 archimedean entry.
-\item The diagonal frames must have the specified integral Gauss orders
-at bad reduction. The comparison uses an individual \(AA\) frame equal
+\item The diagonal frame comparison uses specified Gauss orders at bad
+reduction. It uses an individual \(AA\) frame equal
 to one at the chordal point and a rational cusp constant with
-\(\lvert c\rvert=3^{537477120}\) at the type-II point. It assumes the
-integrality and finite support of its exponent vector and the bound
+\(\lvert c\rvert=3^{537477120}\) at the type-II point. The arithmetic inputs for isolating this constant are integral exponents,
+prime support in \(\{2,3,5\}\) and the bound
 \(\lvert v_p(c)\rvert<2^{184}\). In the \(BB\) entry the frame orders at
 3 and 11 are then \(4\,423\,680\) and \(-2\,678\,784\).
 \end{enumerate}
 
-The integrality assumption in the third comparison matters: an arbitrary
+Integrality is needed in the third comparison: an arbitrary
 rational tensor power of a frame would allow fractional exponents in
-\(c\). One way to justify the individual \(AA\) frame is to start with
+\(c\). To obtain the individual \(AA\) frame, start with
 an ordinary function for its principal divisor on the \(z\)-line.
-At \(z=0\) the signed tropical cycle must vanish with its weights; a
+At \(z=0\) the signed tropical cycle vanishes with its weights by inversion of the full-period subtori. A
 constant tropical potential then has mean equal to its integral order
 at the neutral component. At the chordal and type-II points a zero
 specialized divisor gives a nonzero constant leading coefficient on
 the good cover. For cover parameter \(s\), inertia sends \(s\) to
 \(\zeta s\), so constancy forces the order of a descended function
-to be divisible by the cover degree. Under these local assumptions one
-can cancel every finite order by an integral power of a base
+to be divisible by the cover degree. These local computations allow one to cancel every finite order by an integral power of a base
 polynomial. Two such frames with the same horizontal divisor then
 differ by a constant, fixed at the chordal anchor. The numerical
 replay uses this integral normalization.
@@ -78,10 +88,10 @@ norm. To pass from these integration frames to the functions of
  (4\,423\,680\log 3-2\,678\,784\log 11)/7680.
 \]
 
-\begin{proposition}[Conditional numerical enclosures]\label{prop:green-heights}
-\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor}\evidence{green}
-Assume the three geometric identifications above in the indicated frames.
-The following midpoints enclose the Haar means \(r_{ij}\), the archimedean
+\begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
+\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor}\evidence{green,frames}\imports{Saito,Rudd}
+For the two named cycles, using the three comparisons above,
+the following midpoints enclose the Haar means \(r_{ij}\), the archimedean
 contributions \(a_{ij}\), and the entries of the full height matrix
 \(H\), each with absolute error less than \(10^{-12}\):
 \[
@@ -92,9 +102,10 @@ AB&7370966.1674734081128&-959.7612197231000&-959.7612197231000\\
 BB&8790372.3177684874134&-1144.5797288761051&-1118.1495943137053
 \end{array}
 \]
-The off-diagonal entries coincide and
+The off-diagonal entries coincide. The absolute determinant lies in the ball
 \[
- 128422088.586074980635 < |\det H| < 128422088.586074980636 .
+ 128422088.586074980635318793783315941915482021260578917411262
+ \ \pm\ 3.89\cdot10^{-52}.
 \]
 \end{proposition}
 

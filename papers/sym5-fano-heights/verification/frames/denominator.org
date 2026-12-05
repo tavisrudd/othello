@@ -1,0 +1,193 @@
+#+title: An all-prime Gauss chart for the source denominator
+
+The coefficient bound can be taken in the raw polynomial
+\(P_*(X)\), since its leading coefficient and value at \(27\)
+are fixed. A common denominator at most \(5\cdot10^{37}\)
+would suffice. The good generalized Weierstrass model below
+gives a unit Higgs coefficient at the Gauss valuation of
+every prime, including \(2,3,5,11\). The [[file:filtered-cycle.org][integral filtered cycle-class comparison]] now proves that the conservative bound
+\(2\cdot3840\cdot120\cdot60=55{,}296{,}000\) suffices to
+identify the polynomial exactly. This reconstruction requires no
+estimate on the size of the rational numerators.
+Exact algebra and numerical cutoff replay ([[file:../green/README.md][period and source replay]]).
+
+* Reconstruction cutoff in raw coordinates
+
+Write \(A=[X^5]P_*=223948800000\) and \(Y=X/27\).
+The period calculation bounds each of the four free
+coefficients of \(P_*/(A27^5)\) in \(Y\) within
+\(1.508\cdot10^{-55}\) of the candidate. In the raw
+\(X\)-polynomial the corresponding coefficient with index
+\(i\) is multiplied by \(A27^{5-i}\), for \(1\le i\le4\).
+Their errors are therefore all less than
+\(1.795\cdot10^{-38}\). The candidate is integral in
+raw coordinates and meets both exact branch values.
+If a rational middle coefficient differs from its
+candidate integer and has denominator at most
+\(5\cdot10^{37}\), its distance from that integer is
+at least \(1/(5\cdot10^{37})\), contradicting the enclosure.
+The leading coefficient is fixed and the constant then
+follows from the value at \(27\).
+This argument never divides by the leading coefficient in
+the \(z\)-coordinate.
+Cocycle fit and its enclosure ([[file:../green/periods.py][period calculation]]).
+
+* One explicit smooth model at every Gauss prime
+
+Let \(r=(z+27)^{-1}\) and use
+\[
+ E_g:\quad y^2+xy+ry=x^3-5rx-r-7r^2 .
+\]
+Completing the square and shifting \(x\) by \(1/12\) gives
+short coefficients
+\[
+ A_g=-\frac{z+243}{48(z+27)},\qquad
+ B_g=\frac{z^2-486z-19683}{864(z+27)^2},
+ \qquad \Delta_g=\frac{z^3}{(z+27)^4}.
+\]
+The ratio to the actual quotient elliptic model \(E_z\)
+is the change
+\[
+ x_{\rm sh}=(6h)^2(x+1/12),\qquad
+ y_{\rm sh}=(6h)^3(y+(x+r)/2),\qquad h^2=(z-5)(z+27).
+\]
+Use the rational cover
+\[
+ z=t+\frac{64}{t}-11,\qquad h=t-\frac{64}{t}.
+\]
+It gives \(dz/dt=1-64/t^2\). In
+\(R_p=\mathbf Z_{(p)}[t]_{(p)}\), each of \(z,z+27,h,dz/dt\)
+is a unit at every prime \(p\) because its reduction is a
+nonzero rational function of the residue indeterminate.
+In particular \(E_g\) is an elliptic scheme at every Gauss
+prime. The rational change to short form is used in
+characteristic zero to calculate the connection. Good
+reduction at two and three follows from the generalized
+equation and its unit discriminant.
+
+For this good model let
+\(\omega_g=dx/(2y+x+r)\) and \(\eta_g=x\omega_g\) in relative
+de Rham cohomology. These are an integral basis. At infinity
+use the formal parameter \(q=-x/y\). The Weierstrass equation
+gives \(x=q^{-2}-q^{-1}+O(1)\), and
+\(\omega_g=(1+q+O(q^2))\,dq\) by the unit implicit derivative
+at the origin. Thus \(\eta_g=q^{-2}dq+O(1)dq\).
+Its pole is removed by the integral Čech primitive
+\(-q^{-1}\), and the resulting Čech coordinate generates
+\(H^1(\mathcal O)\) by the unit residue pairing with
+\(\omega_g\). This argument uses neither division by two
+nor a choice of a short integral equation.
+The Gauss–Manin connection is integral in this basis,
+and \(d/dt\) preserves \(R_p\).
+
+* The coefficient of the highest Hodge line
+
+Put \(T=X-5,\ L=5X-729,\ M=L+27T\) with \(X=u^2\).
+In the polynomial frame \(\omega_X,\eta_X\) the Higgs
+entry of the Gauss–Manin connection in \(X\) is
+\(b_X=1/(36TLM)\). The exact frame change to \(E_g\) is
+\[
+ \omega_X=\frac{\omega_g}{3hT},\qquad
+ \eta_X=12hT\,(\eta_g+\omega_g/12).
+\]
+Since \(X=(5z-729)/(z-5)\) and \(T=-704/(z-5)\), the entry
+in the good frame, with derivative in \(t\), is
+\[
+ b_g=36h^2T^2 b_X\frac{dX}{dt}=-\frac{1}{z}\frac{dz}{dt}.
+\]
+This is a Gauss unit at every prime. Write
+\(R(z)=T^{-5}P_*(X)\), a polynomial of degree at most five
+in \(z\). The same substitutions give the normal function's
+canonical derivative in the good frame:
+\[
+ \frac{P_*(X)}{2M}\omega_X^5\,dX
+   =-\frac{R(z)}{2\cdot3^5 h^7}\omega_g^5\frac{dz}{dt}\,dt .
+\]
+A denominator bound for \(R\) therefore transfers to the raw
+\(P_*\), because \(P_*(X)=T^5R(L/T)\) is an integral
+polynomial substitution. The Gauss valuation of \(R(z(t))\)
+is the minimum valuation of its coefficients: after removing
+that common power of \(p\), its reduction is nonzero at the
+transcendental element \(\bar z(t)\).
+Original polynomial connection and scale ([[file:../green/chen.py][connection and pairing]]).
+
+* Integral lift and comparison
+
+Here the integral surface cycle is the full trace. If \(Y_s\) is the
+proper pushforward of the based marked surface, including the indicated
+elliptic isogeny, then the projected source in the filtered degree-five
+summand is
+\[
+ \tfrac12\Pi(1-[-1]_*) (Y_s+Y_{-s})=\Pi(Y_s+Y_{-s}).
+\]
+This equality concerns the source class: simultaneous inversion acts by
+\(-1\) on the five odd factors. The unprojected sum descends integrally
+by finite pushforward from the marking cover. Pulling it back along the
+rational \(t\)-cover and transporting by the generic elliptic isomorphism
+still gives an integral cycle to which the filtered lemma applies.
+In that lemma \(I_g\) is the coefficient of \(\omega_g^5\,dt\) in algebraic
+de Rham normalization; \(\omega_g\) is the invariant differential of
+the good elliptic scheme over each Gauss discrete valuation ring.
+Definitions of the projector and marked Fano cycles ([[https://doi.org/10.5281/zenodo.24802771][Selmer paper, §2]]).
+
+The local lattice needed here is a filtered one. Let \(\mathcal X\)
+be the fifth power of the good elliptic scheme over \(R_p\),
+and close the unprojected cycle in this regular scheme. Its
+structure sheaf has a finite vector-bundle resolution on the
+quasi-projective ambient. The integral filtered Chern class
+\(c_3\) of this resolution restricts to twice the cycle class
+in characteristic zero. Apply the integer signed sum over
+the \(3840\) coordinate signs and permutations. On the
+characteristic-zero relative \(H^6\) it acts by zero because
+the five odd factors retain only degree five.
+The relative truncated \(H^6\) is torsion-free: the Hodge
+groups of a power of an elliptic scheme are free over the
+DVR, and their Hodge-to-de Rham differentials vanish over
+the fraction field, hence integrally. Comparison of the
+spectral sequences for the truncated and full complexes
+gives the same degeneration for the truncation. The relative
+filtered restriction of the signed class is thus zero already
+over the DVR.
+
+The absolute filtered complex over \(\mathbf Z_{(p)}\) maps
+to the relative filtered complex over \(R_p\). The kernel
+for the degree-three truncation is the relative degree-two
+truncation wedged with \(dt\) and shifted by one. The
+corresponding exact sequence gives an integral representative
+in \(\Omega^1_{R_p}\otimes F^2 H^5_{\rm dR}(\mathcal X/R_p)\)
+for the scaled cycle class. The relative Künneth decomposition
+by degree in each elliptic factor is integral because the
+relative cohomology is free, and respects the filtration by
+the Hodge Künneth decomposition and degeneration. Keep its
+\((1,1,1,1,1)\) component. Passing to the symmetric quotient
+of this tensor of five integral elliptic lattices is integral.
+With ordinary symmetric monomials this quotient introduces no further
+denominator. The factor 120 in the reported common bound is slack.
+
+The required comparison identifies the filtered Chern class of
+the actual cycle under this sequence, modulo \(\nabla F^3\),
+with the derivative of its filtered relative Abel–Jacobi
+extension. Ordinary de Rham cycle-class agreement alone would
+not justify that step. In particular, passing to the absolute
+function field and forgetting the filtration loses the data
+used by the canonical gauge. The integral filtered Chern-class
+construction and its generic compatibility with the original
+filtered cycle give the input for the linked relative
+Abel–Jacobi comparison.
+
+Once that comparison is applied, the remaining denominator
+calculation is explicit. In the good frame, remove the
+\(W_3,W_2,W_1\) components in succession by subtracting
+\(\nabla\) of \(W_2,W_1,W_0\) sections. The divisors are
+\(3b_g,4b_g,5b_g\), respectively. Derivatives and
+all other connection entries preserve \(R_p\).
+Thus \(60\) clears the gauge divisions and
+\(2\cdot3840\cdot120\cdot60\) is a conservative common
+denominator for the canonical coefficient over every
+\(R_p\). The factor \(2\cdot3^5h^7/(dz/dt)\) in the
+source identity can only improve this bound for \(R(z)\).
+The monic \(z\)-coefficient intervals are not needed for
+this denominator argument.
+
+The replay takes the period enclosure as input. Its reproduction of the
+raw coefficient cutoff checks the ensuing inequality only.

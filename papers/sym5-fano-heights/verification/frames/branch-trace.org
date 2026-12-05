@@ -1,0 +1,52 @@
+#+title: Two geometric branch traces in the algebraic period frame
+#+date: 2026-12-04
+
+* Values and conventions
+
+In the polynomial model of the connection ([[file:../green/chen.py][connection model]]), use the full two-marking Fano trace, the primitive symmetric-fifth projector, and the convention that the cup pairing against the Abel–Jacobi lift evaluates the test form on the bounding chain. The elliptic algebraic trace of the ordered pair \(\omega=dx/y,\ \eta=x\,dx/y\) is 4 (its analytic integral is \(8\pi i\)). This follows at the origin from the residue pairing with local parameter \(-x/y\), where \(\omega\sim 2\,dt\) and \(\eta\sim 2\,dt/t^2\). The algebraic trace divides each analytically integrated elliptic cup by \(2\pi i\). In unadjusted analytic coordinates the corresponding lift has the common factor \((2\pi i)^{-3}\) relative to this algebraic convention.
+
+The two middle derivatives in their minimal local frames are respectively \(75/64\) and \(-45/64\). For the chordal member this uses the reduced multiplicity-one limit and the cutoff argument below. For the five-cusp member the trace uses the product decomposition, multiplicity-one argument and incidence cutoff in the linked cusp reports. The coefficient comparison is
+\[
+ [X^5]P_*=223948800000,\qquad P_*(27)=1346200212461322240,
+ \qquad X=u^2.
+\]
+Here \(P_*(27)\) is a polynomial value at the type-II branch above \(z=-27\). The smooth CM test is at \(z=+27\).
+
+* Chordal contraction on the ordered square
+
+Write \(v(p)=(1,p,\dots,p^4)^T\) and let \(b(p,q)\) be the five binomial coordinates of the binary quartic \((X+pY)^2(X+qY)^2\). At the chordal point the limiting Abel surface is the degree-two image of the ordered hyperelliptic square. Its tangent columns are the values at p and q of the marked holomorphic forms. Relative to these forms the central cup matrix is \(\lambda R_0\), with \((R_0)_{l,4-l}=(-1)^l/\binom4l\). The normal velocity in marked star coordinates is \(2kD b/(q-p)^2\), modulo translation and tangential motion, where D is the change of basis. These data, including the square-root-to-minimal-coordinate change, are checked on the actual pencil in [[file:secant.org][the secant calculation]]. Common translation velocities pair to zero: contracting a constant with the projected degree-four class gives the alternating contraction of a symmetric cup matrix.
+
+For a triple I with ordered complement l,m put
+\[
+ J_I(p,q)=2\det[b(p,q),v(p),v(q)]_I/(q-p)^2 .
+\]
+These are alternating polynomials of bidegree at most (4,4). In the product integral the two remaining forms pair against their complementary coordinates, so only the coefficient of \(p^{4-l}q^{4-m}\) enters. The antiholomorphic placements in the two factors contribute equally by antisymmetry and cancel the covering degree two. Moving the two holomorphic factors next to their respective antiholomorphic factors contributes a minus sign. The normalized symmetric test has 1/10 from the choices of two slots. Thus after dividing by \(Q(W_3,W_2)=-4^5/10\) each marking contributes
+\[
+ \frac{k\det(D)\lambda^2}{4^3}
+ \sum_I \operatorname{sgn}(I,l,m)
+ \frac{(-1)^{l+m}[p^{4-l}q^{4-m}]J_I}{\binom4l\binom4m}.
+\]
+One may replace the two de Rham complementary forms by their (0,1) parts here: every extra holomorphic factor gives at least four, hence has zero first variation on a complex surface at a stationary period. The two normalized cups contribute \(4^2\) in the numerator. The finite sum is \(-25/24\), and \(k\det(D)\lambda^2=-36\) at each marking. Both roots enter with coefficient one: the Ceresa half-difference becomes the original cycle after projection to the odd character. This gives \(75/64\) for the full trace.
+
+* Why the singular point contributes no extra term
+
+Pass to the local cover parametrized by \(s=1/u\) and identify nearby tori by the flat real marking. Their complex structures have stationary first jet since the smooth minimal elliptic model is even in s. The chordal limiting image in its principally polarized Jacobian is the reduced surface \(W_2(C)\) of the smooth hyperelliptic curve, with one singular point, the contracted hyperelliptic pencil. [[file:limits.org][Limit, hypotheses and geometric source]]. One can perform this argument before the marked isogeny by pulling constant test forms back to that Jacobian. At every smooth point of the multiplicity-one central cycle the reduced relative surface is locally a graph over the central surface and the disk: a finite transverse projection has local degree one by conservation of number. Analytic subcycles of smaller dimension do not contribute to the surface fundamental current.
+
+For a constant (3,2) test form \(\alpha\) at the central fibre take a small coordinate ball about the exceptional image. There it has primitive \(\beta=\frac12\iota_{\bar z\partial_{\bar z}}\alpha\) of type (3,1). In fixed flat coordinates replace the test by \(\alpha-d(\chi\beta)\), with a cutoff equal to one on a smaller ball. The replaced test literally vanishes there. Its integral over a bounding chain differs by the endpoint integral of \(\chi\beta\). The latter is zero on the central surface and is \(O(|s|^2)\) on the nearby surface, since the complex structure changes by that order, the primitive has holomorphic degree three and the masses of the effective fibres are bounded by their polarized degree. This proves equality of the derivatives. For a fixed ball, the complement contributes the ordinary integral of the velocity contraction. The local residual cycle can be filled inside the ball on which the test vanishes; use nested balls and take the family parameter sufficiently small compared with their separation. Equivalently use a smooth ambient isotopy of the graph off the smaller ball, completed by a relative bounding chain inside the larger ball.
+
+The derivatives of the cutoff are bounded after multiplication by the radial primitive, uniformly as the ball shrinks. On the ordered square the apparent pole of the velocity is removable modulo the two tangent directions: subtract \(k(P^4+Q^4)/(q-p)^2\) from the binary velocity. This leaves the bounded polynomial \(-kY^2(P+Q)^2\) with \(Y=(Q-P)/(q-p)\), in the binary fourth symmetric power. Use the other affine chart at infinity. The first-variation integrand is consequently dominated on the compact square and the inverse image of the exceptional point has measure zero. Letting the cutoff shrink recovers the displayed uncut contraction. This argument uses a bounded representative modulo tangent on the parametrizing square and does not assume a normal-bundle section on the singular image.
+
+* Cusp and conversion to polynomial coordinates
+
+At \(r^6=z+27\) the limiting curve has equianharmonic period, stationary to first order. The joining-line calculations give ten component contractions of \(-9/4\) per marking. The two marks and the elliptic normalization give \(2\cdot 10(-9/4)/4^3=-45/64\). [[file:cusp-incidence.org][Marked incidence, product and determinant]], [[file:cusp.org][central components and first variation]].
+
+At the chordal point the leading principal part is \(-[X^5]P_*\,s^{-6}\omega_{\min}^5 ds/32\) and the first off-diagonal term of the connection is \(-s/2880\). At the cusp these two coefficients are \(3P_*(27)/(704\cdot22^4)\) and \(-1/5184\), respectively, in r. In each frame, starting with \(c\,s^{-6}W_0 ds\) and off-diagonal \(\beta s\), eliminate the poles in the first three slots using \(-c s^{-5}/5\), \(-c\beta s^{-3}/3\) and \(-4c\beta^2 s^{-1}/3\). The factors 5, 4 and 3 are the symmetric-power derivation multiplicities; the remaining middle coefficient is \(4c\beta^3\). Higher terms in these minimal gauges do not enter that constant middle coefficient. This gives the two polynomial coefficients above. Their ratio \(3756997728/625\) is exactly the prediction obtained before computing the geometric traces using Cartier reduction.
+
+* Replay
+
+From this directory, run =bash replay.sh=.
+This checks the coefficient extraction and normalization. The singular-family comparison and the degree-one limits are geometric inputs.
+
+* Joining the local arguments
+
+The three hypotheses of the cusp cutoff hold in the marked intermediate Jacobian. The five unimodular Milnor lattices give the principal product and the ten generic joins exhaust its minimal surface cycle by the pair-degree count in the incidence report. The map from the marked Jacobian to the elliptic fifth power on the punctured disk is an isogeny of fixed degree. On the good cover its map on real flat lattices extends as a constant invertible real matrix. Holomorphicity at the centre follows by continuity of both complex structures. Thus the order-two estimate for the elliptic period map holds upstairs as well. Closures of horizontal effective components over a disk are flat; conservation of local degree one away from the intersections yields the graphs and the relative filling argument used in the cutoff. Take the cutoff tube radii to zero: the adjusted coordinate forms stay uniformly bounded since the local primitives vanish linearly in the radius. On each component the computed normal velocity is constant and the complement of the retained region shrinks to a lower-dimensional set. Dominated convergence gives the uncut component integral. These facts supply the family input for the cusp trace; the component and cutoff reports can also be read as separate local lemmas.

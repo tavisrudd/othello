@@ -1,0 +1,76 @@
+#+title: The integral individual AA frame on the z-line
+
+* Integral normalization at finite points
+
+Let \(D=T_{AA}+[-1]^*T_{AA}\) on the generic fifth power over
+\(k=\mathbf Q(z)\), with the full-trace convention. The signed addition
+divisor \(T_{AA}\) is homologically trivial, so its line bundle lies in
+\(\operatorname{Pic}^0\). Inversion acts there by minus one. Consequently
+\(\mathcal O(D)\) is geometrically trivial integrally. The divisor descends
+by the full trace. The conjugates of a function with divisor \(D\) differ
+by constants on the proper geometrically integral generic fibre. Hilbert 90
+therefore gives a function \(f_0\) with this divisor over \(k\).
+Signed addition divisor and its homology class ([[file:../../sections/green.tex][height normalization]]). We show that the particular individual AA frame of the Green
+calculation can be represented by one rational function. The argument
+uses the following local inputs from the submitted proof.
+
+1. At a smooth point, the coefficient of the vertical fibre of
+   \(\operatorname{div}f_0\) on the smooth model is its Gauss order.
+   The fibre has multiplicity one, so the order is integral.
+2. At \(z=0\) the elliptic curve has multiplicative reduction already
+   in the \(z\) parameter (discriminant order three and unit \(c_4\)).
+   The quadratic marking cover is needed for the source, not the
+   target identity component. On that cover the first source fills
+   inversion-invariant full-period subtori, with their multiplicities.
+   Thus the signed diagonal tropical divisor vanishes. Its potential
+   is harmonic and constant on the compact period torus; in particular
+   its mean equals its value at the identity vertex. The latter is the
+   order along the multiplicity-one neutral component of the product
+   Néron model over the original trait, after an unramified extension
+   to split the torus if necessary. It is an integer in \(v_z\) units.
+   This uses the weighted specialization of the source and would not
+   follow merely from an integral value at one vertex.
+   [[file:anchor-bound.org][Vanishing at zero]] ·
+   [[file:eleven-transport.org][Multiplicities and cusp coordinates]].
+3. At \(z=5\) and \(z=-27\) take a characteristic-zero good cover with
+   uniformizer \(s\), of degree \(e=2\) and \(6\), respectively.
+   The specialized horizontal divisor of \(f_0\) vanishes as a divisor,
+   by the full-trace specialization at the chordal and type-II fibres.
+   If the order of \(f_0\) on the good fibre is \(k\), the leading
+   term of \(s^{-k}f_0\) is therefore a nonzero constant on a proper
+   geometrically integral fibre. To compute inertia one may extend
+   the residue constants to contain the \(e\)-th roots of unity.
+   Under the deck generator \(s\mapsto\zeta s\) the descended \(f_0\)
+   is fixed and the residue constant is fixed. The same leading term
+   transforms by \(\zeta^{-k}\). Hence \(e\mid k\), so the order in
+   the original base coordinate is \(k/e\in\mathbf Z\).
+   This argument applies to the good-cover leading coefficient of
+   the unnormalized \(f_0\), before any prescribed root or constant
+   has been chosen. [[file:diagonal-anchor.org][Chordal specialization]]
+   · [[file:diagonal-arithmetic.org][Type-II specialization]].
+
+For each finite closed point \(v\) let \(g_v(z)\) be its monic
+irreducible polynomial and \(n_v\) the order just computed. Only
+finitely many are nonzero. Multiplication of \(f_0\) by
+\(\prod_v g_v(z)^{-n_v}\) gives zero order, or zero mean slope at the
+multiplicative point, at every finite point. Divide by its nonzero
+rational value at the chordal anchor. Rationality at that anchor follows
+by good reduction and descent of the constant leading coefficient.
+This constructs an ordinary rational function \(F\).
+
+To compare with the previous rational tensor frame, clear its denominator
+by \(d>0\). The ratio of its \(d\)-th power to \(F^d\) is a rational
+base function, since both have generic horizontal divisor \(dD\).
+Its order at every finite point is zero by construction. Its order
+at infinity is then zero by degree on the projective line, and its
+value at the chordal point is one. Thus the two \(d\)-th powers agree.
+This avoids identifying an arbitrary Haar mean at infinity with an
+integer vertex value. The mass \(82080\) prescribed there is in
+height units; the function logarithm is \(-7680\) times the height.
+There is no division by 7680 in the integral base multipliers.
+
+The type-II value of this \(F\) has absolute value \(|c|\).
+The other hypotheses of the unit reconstruction (bad-prime support,
+arithmetic height bound and measured log interval) remain necessary.
+The lemma supplies the integral exponents required by that reconstruction;
+it introduces no change to the computed entries.

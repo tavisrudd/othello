@@ -930,3 +930,14 @@ specifies the 62-representative WW counter’s inputs and labels the
 unreplayed integration pilots. The three READMEs use GitHub math syntax.
 Both checksum layers and the Green byte-count manifest were refreshed.
 The paper release check reproduced the tracked 28-page PDF.
+
+* TODO Heights note v0.2 draft
+:PROPERTIES:
+:ID: org:01a2445b-191a-7672-97a4-5346136bff33
+:ADDED: [2026-12-04 Fri 20:59]
+:END:
+
+Incorporate the reviewed height identifications, certified analytic enclosure,
+saturation bounds, arithmetic normalization and operator test. Bundle the
+evidence, rebuild and audit the export, then obtain and triage a fresh
+PDF-only cold read. Keep the draft designation.

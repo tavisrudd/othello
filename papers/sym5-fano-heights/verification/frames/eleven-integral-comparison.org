@@ -1,0 +1,280 @@
+#+title: Which exceptional-line pairing measures the mixed height at eleven
+#+date: 2026-12-04
+
+Let \(E_+\) be the exceptional curve with residual marking
+\(u\equiv7\pmod {11}\). Let \(m\) be the order at its generic point of
+the primitive signed abscissa quotient \(G=P(u,Z)/P(-u,Z)\) in the
+original short coordinates. The comparison in this note is
+\[
+ m=32\cdot3840\,c_+,\qquad
+ c_+=\sum_x\operatorname{Res}_x Q(F_{A,x},\alpha_B),
+ \quad \nabla F_{A,x}=\alpha_A .
+\]
+In the unit-pairing elliptic frame the residue replay gives
+\(c_+\equiv144\pmod {11^{90}}\). The geometric degree bound and the
+original target-section comparison then give
+\(m=17\,694\,720\), \(v_{11}(\lambda_{AB})=1\,105\,920\).
+The target mixed archimedean height is the canonical Green entry plus
+\(144\log 11\). This argument uses the whole signed surface cycle at a
+multiplicative boundary. Knowing its mean, or the valuation of a
+function at one torus point, would leave a boundary term unaccounted for.
+
+* Exceptional-line comparison proposition
+
+Let \(U=E_+\setminus\{0,5,-27,\infty\}\), where \(E_+\) is the exceptional
+line above \(u\equiv7\). Use the finite cover given by \(r^6=z+27\),
+then a common splitting cover for the generic point probes and source
+markings and the toroidal refinement at both Tate fibres. Traces on each
+cover are divided by its degree. Assume the actual projected source
+forms in the good elliptic frame are the two first Leray classes from the
+[[file:filtered-cycle.org][filtered cycle calculation]], with the normalization and polynomial of
+the geometric branch traces ([[file:branch-trace.org][branch normalization]]) and [[file:denominator.org][the reconstruction]]. Let
+\(a,b\) denote the classes of the ordinary projected closures on the
+compactified sixfold, and \(a_c,b_c\) the zero extensions of their
+parabolic lifts with compact support. For these classes the ordinary
+signed probe degree is \(m=32N c_+\), \(N=3840\). Consequently the
+prime-eleven part of the target-frame correction is \(+144\log 11\).
+The exclusions at the other primes are separate inputs to the
+total mixed frame conversion ([[file:../green/target.py][target conversion]]).
+
+| Passage | Multiplier or sign |
+|---------+--------------------|
+| Sixth-root base cover | Horizontal intersection upstairs is \(6m\); trace is divided by 6. |
+| Five abscissae on each fibre | \(2^5=32\) point sheets. |
+| Signed sum to projected cup | \(N\) once, by self-adjointness and idempotence. |
+| Inversion on five odd factors and passage of a base one-form through relative degree five | Two minus signs give the positive ordered cup. |
+| Inversion norm of the primitive function | Square, giving \(16v_{11}(\lambda_{AB})=m\) after the zero target-offset lemma. |
+| Height coefficient | \(v_{11}(\lambda_{AB})/(2N)=c_+\). |
+
+* The two arithmetic probes
+
+On the blowup of \((11,u^2-5)\), the original even abscissa probe gives
+\(m=I\cdot E_+\) because \(E_+^2=-1\) and the strict-transform
+coefficient is zero by deck symmetry. The local target length at
+\(u=7\) is zero by the logarithmic Picard argument on the two-dimensional
+base. The abscissa norm multiplies the good-fibre valuation by 32, while
+the norm function is \(\pm G^2\). Consequently \(16v_{11}(\lambda_{AB})=m\).
+This uses the original generic identity-vertex probe throughout.
+Blowup, sign convention and target-section formula ([[file:eleven-integral-comparison.org][exceptional-line comparison]]) ·
+Identity-vertex specialization on all traits ([[file:eleven-toroidal.org][identity vertex]]).
+
+Compute the same generic exceptional order with the adapted probe on
+\(r^6=z+27\):
+\[
+ X_j=(z-5)r^2(a_jr^4+b_j),\qquad 1\le j\le5 .
+\]
+At the generic exceptional point these are algebraically independent
+Gauss coordinates over the residue function field. Substitution therefore
+preserves the orders of numerator and denominator separately. The cover
+has ramification index one there, and its residual map of curves has
+degree six. The cover splits étale at each junction with the strict
+transform: there \(r^6=32\) and both 6 and 32 are units. Compute on the
+normalization, or on its resolution away from the exceptional curve.
+At each of the six junctions deck acts by \(u\mapsto-u\), fixing \(r\)
+and the residual parameters. It identifies the strict-transform valuation
+with itself: its residue function field has the free coordinate \(u\).
+The strict-transform order is consequently zero there. The cover is
+regular locally at the exceptional curve, including the ramification at
+the smooth horizontal divisors over \(z=-27,\infty\); at these two points
+it is the root cover in the parameter \(z+27\) or its inverse. By the
+projection formula the exceptional self-intersection upstairs is \(-6\).
+Thus the signed horizontal intersection of this probe is \(6m\).
+For this equality, one does not replace the identity probe's
+target-section length by the length at a moving section.
+
+Pullback may create a whole /horizontal/ parameter fibre of zeros or
+poles when a moving abscissa degenerates. On the smooth part integrality
+and genericity of the parameters exclude it. At the four punctures the
+signed base-only orders also vanish. At \(z=5\) deck fixes each point
+above \(u=\infty\); at \(w=5\) it fixes \(u=0\). At type II, \(r=0\)
+and the two lifts \(u=\pm\sqrt{27}\) are conjugate. At infinity, the
+residue parameter on the root cover is \(1/r=0\) and the two values
+\(u=\pm\sqrt5\) are conjugate. At zero, adjoining a root of
+\(r^6=27\) and the other sixth roots adds only a subfield of
+\(\mathbf Q(\sqrt3,\sqrt{-3})\); the two values
+\(u=\pm27/\sqrt5\) remain conjugate. The independent coefficients
+\(a_j,b_j\) may be kept transcendental in this argument. At each
+conjugate pair the orders agree by arithmetic descent and have opposite
+sign by deck. Poles of the affine abscissa chart occur only at the
+listed punctures. These arguments control chart factors before reduction.
+
+* The arithmetic intersection lies over the smooth open
+
+Let \(U\) be the exceptional line minus \(0,5,-27,\infty\).
+There the pair sources and the fivefold have smooth projective models,
+étale locally after splitting the markings. Proper pushforward of their
+pair fundamental cycles commutes with specialization by refined base
+change. Intersecting with the five generic abscissa equations yields the
+ordinary incidence count, with lengths and residue degrees. Equivalently,
+intersect the relative incidence cycle with the special parameter:
+both orders of refined intersection give that count. One can make
+these intersections proper on \(U\) using the independent parameters.
+After splitting the ordinates there are 32 point probes, counted with
+multiplicity; division by the degree of the auxiliary base change
+returns the abscissa count. The branch values do not occur in the
+generic zero-dimensional incidence, by an extra independent equation.
+
+No horizontal incidence approaches the generic residual probe at a
+removed point, even along a mixed-characteristic trait. At the junction
+the two chordal parameters are associates since
+\(w-5=-u^2(z-5)/z\), with unit multiplier. The unit secant chart and
+degree exhaustion on the common good cover give a finite union of
+limiting surfaces for each source. At type II the common
+potentially good marked target is a principally polarized product.
+The minimal class, the based origin component and its affine
+icosahedral translates again bound the limiting supports uniformly on
+all traits. Each sum has dimension at most four. In both good charts
+the adapted probe has five independent residual abscissae.
+At zero and infinity the strict étale log charts over the arithmetic
+base control all traits approaching the identity torus: adjoining the
+equalities of tropical coordinates with periods leaves a special
+source-pair dimension at most four. The smoothing equations are units
+times the same boundary parameter on the entire chart. Thus a generic
+five-tuple in the identity torus misses all these arithmetic special
+images. The finite list of charts and bounds covers every choice of
+sign and marking. This excludes actual horizontal branches meeting a
+bad point, separately from any cohomological comparison.
+[[file:eleven-comparison.org][Adapted good charts and junction units]] ·
+[[file:eleven-transport.org][Uniform nodal, chordal and five-cusp specializations]] ·
+Log-chart dimension bound ([[file:eleven-toroidal.org][identity vertex]]).
+
+* From incidence to parabolic cohomology
+
+On the exceptional curve choose a common finite splitting cover for the
+elliptic point probes and the potentially good fibres. At the two Tate
+cusps take an adapted periodic projective Mumford subdivision for both
+actual effective source surfaces and all signed translates. A further
+ramification and toroidal refinement give regular charts with
+normal-crossings boundary. A rational periodic subdivision adapted to
+a finite list of tropical polyhedra is obtained by a common refinement
+with their supporting rational walls, followed by projective toric
+subdivision; refinement preserves adaptedness. All trace comparisons on
+this cover are divided by its degree. At good points the closures of
+the two surfaces and their moving translate are disjoint for the
+generic parameters. At the multiplicative points a \(k\)-cell has
+ambient orbit dimension \(5-k\); each source cuts a locus of dimension
+at most \(2-k\). Generic residual unit translation makes them disjoint
+since \(4-2k<5-k\). The displayed abscissa probe is dominant on every
+required residual unit torus. The finite intersection of the allowed
+opens is nonempty. Hence the ordinary intersection on the compact
+sixfold counts exactly the open incidence. The tropical argument at
+this step concerns *effective* sources. It precedes subtraction.
+[[file:toric-avoidance.org][Adapted torus orbits, dimension bounds and simultaneous probes]].
+
+One may choose the residual parameters in a sufficiently large finite
+field. All source degrees, resulting generic finite intersection degrees,
+the two nonzero initial coefficients at the generic arithmetic Gauss
+point, the avoidances and the dimension bounds persist on a nonempty
+open of the parameter space. This follows from generic flatness on the
+finite incidence and properness of the closed boundary. Exclude also
+the recurrence discriminants of the separable point covers. Lifting
+parameters afterwards does not change the arithmetic orders. In
+particular finite-field purity applies to the resulting smooth proper
+compactification.
+
+On \(U\), the odd projector in each elliptic factor and the permutation
+projector isolate \(R^5\), in which the projected fundamental class
+has base degree one. These relative projectors split the derived
+cohomology on the elliptic power (the section gives the elliptic
+degree-zero and degree-two summands). Moving translation does not
+change this first Leray piece: it is the identity on relative
+cohomology and the next ordinary filtration step vanishes on the
+affine base curve. In rigid cohomology its two represented classes
+are exactly \(\alpha_A,\alpha_B\) in the
+positive-sheet formula ([[file:eleven-integral-comparison.org][exceptional-line comparison]]). Indeed
+the flat closures on the smooth open are relative cycles, with the
+specialization multiplicities from the preceding proper pushforward.
+The cycle-class specialization diagram identifies their rigid classes
+with the specialization of their algebraic de Rham classes on the
+lift. This can be done on the algebraic étale marking chart before
+restricting to the positive tube. There the lift of the sheet has
+\(u=\sqrt5(1-704/(5(z-5)))^{1/2}\) with \(u\equiv7\).
+The unit-frame change and the integral filtered calculation apply to
+these same relative cycles. No general assertion about specializing
+a complex normal function is needed here.
+[[https://msp.org/ant/2013/7-3/ant-v7-n3-p02-s.pdf#page=11][Chiarellotto–Ciccioni–Mazzari, Corollary 1.6.7 and Theorem 1.4.1]] ·
+[[file:filtered-cycle.org][Filtered first Leray component of the fundamental cycles]].
+
+The two coefficient classes have local primitives in the boundary
+annuli. Lift them to compactly supported degree-one cohomology on the
+base and hence, by the relative splitting, to compactly supported
+middle classes on the open sixfold. Extend by zero to the smooth
+proper model. Let \(a,b\) be the ordinary projected closure classes
+there, and \(a_c,b_c\) the extensions of the parabolic lifts. Then
+\(a-a_c, b-b_c\) have support on boundary fibres, and the extended
+classes restrict to zero on that boundary. It is enough that *one*
+of \(a,b\) restrict to zero on each boundary fibre. Indeed the
+supported differences split over the disjoint fibres. Their pairing
+on each fibre is zero by restriction of the other argument and the
+support projection formula. Pairings of the compactly supported lifts
+with either boundary difference vanish as well.
+
+* Boundary orthogonality lemma
+
+For the signed source pair above, at least one projected closure restricts
+to zero in degree six on each removed fibre. For a split regular toric
+fibre with reduced normal-crossings boundary, vanishing of the signed
+weighted tropicalization implies zero restriction to each toric
+component: test against pairs of toric divisors with their model
+intersection multiplicities. For an algebraic cycle defined over a finite
+residue field, these component tests detect its weight-six restriction
+on the whole fibre. Extensions of the parabolic lifts restrict to zero
+on the boundary. The support projection formula therefore gives
+\(\int a\smile b=\int a_c\smile b_c\). The vanishing argument and the
+boundary-avoidance argument for effective sources serve distinct purposes.
+
+At a potentially good fibre the degree-six restriction vanishes:
+five odd elliptic factors require total relative degree five. At a
+Tate cusp the signed six-node source is zero as a /weighted tropical
+cycle/. Its based squares cover full subtori with weights 36 at zero
+and 4 at infinity. Each is invariant under inversion. This source
+occurs in opposite slots at the two cusps. Translating a zero weighted
+cycle preserves zero. The component test against two toric divisors
+therefore gives zero in \(H^6\) on every component. On the full reduced
+normal-crossings fibre its weight-six restriction injects into the
+direct sum of the component restrictions: all terms of positive Čech
+degree in total degree six have weights less than six. The untwisted
+class of an algebraic codimension-three cycle over the chosen finite
+field has Frobenius eigenvalue the cube of the field size. The
+weight bound for the strata follows from rigid Weil II, or directly
+from the smooth projective toric strata after splitting. Thus the
+restriction vanishes on the union. This proves the requisite
+orthogonality on the actual compactification and removes the possible
+boundary correction to the parabolic trace.
+[[https://arxiv.org/abs/math/0210149][Kedlaya, Fourier transforms and p-adic Weil II, Theorem 5.3.2]] ·
+[[file:toric-orthogonality.org][Component test via model intersections and toric measures]] ·
+[[file:eleven-transport.org][Weighted transport on the exceptional family]].
+
+* Traces, signs and the integer
+
+Inserting the first normalized projector amounts to unweighted
+averaging of the output signed permutations of the original signed
+sum. Each output permutation preserves the generic probe degree
+by relabeling its independent parameters. Inserting both projectors
+thus contributes \(N=2^5 5!=3840\), once. For a single point \(p\)
+the incidence uses the intersection of the first projected cycle
+with \(p\) minus the second. Negation is minus one on its relative
+degree five. Meanwhile the sixfold cup is minus the ordered cup
+on the base, because the second base one-form passes five relative
+degrees. The two signs cancel. The single-point trace is therefore
+\(+N c_+\) for the signed sum, or \(+2N c_+\) for its inversion norm
+divisor. There are 32 abscissa sheets. The square relation above, or
+equivalently using the signed sum once before norming, gives
+\(m=32N c_+\). Geometric base changes multiply both traces by their
+degree. The local residue ramification factors have already been
+included on the original base. With \(e=dX/(2Y),f=Xe\) the elliptic
+trace is \(Q(e,f)=1\), by the residue at the origin.
+
+The two Tate cusps give zero local residue. The other two residues
+are computed on the good charts at the chordal and additive punctures.
+The precision-90 replay has 114 terms and the independent precision-25
+truncation agrees. The negative sheet gives the negative residue.
+The congruence alone leaves infinitely many integers possible.
+Independently the fourteen-variable incidence Bézout bound gives
+\(|m|\le123935208059881234676869421978048318668800\).
+Since \(m\equiv 32N\cdot144\pmod{11^{90}}\), that interval contains only
+\(17\,694\,720\). Native Ergodis checks the last integer exclusion
+as linear arithmetic; the geometric comparison is external to that
+solver.
+Residue recurrence, precision proof and replay ([[file:../green/rigid_cup.py][residue replay]]) ·
+Degree circuit, extraction and SMT-LIB2 control ([[file:../green/intersection_degree.py][degree replay]]).

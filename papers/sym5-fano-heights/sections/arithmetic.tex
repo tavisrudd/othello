@@ -1,0 +1,530 @@
+\section{Saturation and the leading-term identity}\label{sec:arithmetic}
+
+Let \(T_\ell=\Sym^5 T_\ell(E)(-2)\) be the monomial quotient lattice,
+\(V_\ell=T_\ell[1/\ell]\) and \(D_\ell=V_\ell/T_\ell\). Use
+inverse-image finite conditions on integral cohomology and image
+conditions on discrete cohomology. Write \(S_\ell\) for the image of
+\(H^1_f(\Q,T_\ell)\) in \(H^1_f(\Q,V_\ell)\) and put
+\[
+ \ShaBK_\ell=H^1_f(\Q,D_\ell)/\operatorname{im}H^1_f(\Q,V_\ell).
+\]
+The cup polarization identifies the actual Tate dual \(T_\ell^\vee(1)\)
+with a sublattice \(T'_\ell\) of \(T_\ell\). In the monomial basis
+the pairing has antidiagonal entries \(\pm\binom5i^{-1}\), since precisely
+\(i!(5-i)!\) of the \(5!\) terms pair complementary words. Thus under
+this identification the dual has diagonal \((1,5,10,10,5,1)\).
+Write \(S'_\ell\subset S_\ell\) for its image in the common rational
+finite space. Define
+\[
+ I_\ell=[S_\ell:\Z_\ell\operatorname{AJ}_\ell(A)+
+                      \Z_\ell\operatorname{AJ}_\ell(B)],\qquad
+ J_\ell=[S_\ell:S'_\ell].
+\]
+Here the brackets for \(I_\ell\) assume a rational finite basis. Only
+\(2,5\) can divide \(J_\ell\): at these primes
+\(\ell S_\ell\subseteq S'_\ell\subseteq S_\ell\).
+In rank two this gives \(J=\prod_\ell J_\ell=2^{j_2}5^{j_5}\) with
+\(0\le j_2,j_5\le2\).
+
+\subsection{Small-prime saturation}
+
+\begin{proposition}\label{prop:fano-saturation}
+\coverage{absent}\imports{Rudd,Serre,Miller,MazurRubin}\evidence{arith-saturation}\uses{lem:based-markings,prop:local-leading-factors}
+Suppose the named rational Abel--Jacobi classes are finite. Both belong
+to \(2S_2\), the class of \(A\) belongs to \(9S_3\), and their
+reductions in \(S_5/5S_5\) span at most a line. Both classes also
+belong to \(S'_5\). If they form a rational basis at every coefficient
+prime and all but finitely many indices are one, then
+\(180\mid I=\prod_\ell I_\ell\), with \(v_5(I)\ge\max(1,j_5)\).
+\end{proposition}
+
+At three the marked star map has a single lattice defect before the
+elliptic isogeny. This makes its exterior fifth power divisible on
+coefficients. Icosahedral symmetry and a quadratic Kummer calculation
+give the second division. At five rotation forces the two reductions
+through the Selmer group of a rank-one elliptic twist.
+
+\begin{proof}
+Use the marked surfaces and elliptic transports of \cite[\S2]{Rudd}.
+Over \(K=\Q(\sqrt{-11})\) apply the integral elliptic projector
+\(\pi_1^{\otimes5}\) and the tensor-to-symmetric quotient to one marked
+surface. The projector kills its geometric degree-six class and
+leaves a single geometric row in the Hochschild--Serre spectral sequence.
+This gives a class \(x\in H^1(K,T_\ell)\). Inversion acts by \(-1\)
+there and the symmetrizing average acts as the identity after the
+quotient. Thus the named half-trace is rationally
+\(\operatorname{cor}_{K/\Q}x\).
+Lemma~\ref{lem:based-markings} gives the associated based linear map
+as minus the action of the odd permutation \(j\mapsto 2j\) of the
+six labels on the five label differences. Its determinant is
+\((-1)^5(-1)=+1\). Thus \(x\) is invariant rationally under the
+nontrivial \(\sigma\in\operatorname{Gal}(K/\Q)\).
+
+At two, \(H^1(K,T_2)_{\rm tors}=(V_2/T_2)^{G_K}\) since the rational
+invariants vanish. The mod-two image over \(K\) is cyclic of order
+three: \(K\) is the discriminant field of the two-division cubic.
+The mod-four calculation in Proposition~\ref{prop:local-leading-factors}
+supplies \(-1\bmod4\) over \(K\) as well, so all fixed torsion is killed by two. In an eigenbasis for the
+order-three element the fixed directions are the monomials of exponents
+\((4,1)\) and \((1,4)\) and the marking involution exchanges them.
+Consequently \(\ker(1+\sigma)=\operatorname{im}(\sigma-1)\) on the
+two-dimensional torsion module. Subtracting a torsion class gives a
+\(\sigma\)-invariant integral lift of \(x\) modulo torsion.
+Inflation--restriction descends this lift (\(T_2^{G_K}=0\)), and
+corestriction of a restricted class multiplies by two. Rational
+finiteness survives division. This proves the assertions at two.
+
+For the first surface let \(g:\operatorname{Alb}(S)\to R_{-11}^5\)
+be the based root-star map, and \(f=\phi^{\times5}g\), where
+\(\phi:R_{-11}\to E\) is the marked three-isogeny with its target
+identification. The alternating Gram determinant of the root star is
+\((6\cdot2^5)^2\) on the principally polarized lattice (the five label
+Gram has diagonal \(2\), off-diagonal \(1\), with the common
+scale in the elliptic summands), giving \(\deg g=192\).
+Equivalently the transported map has degree \(46656\) and
+\(\deg\phi^{\times5}=243\). We use the six-letter label
+equivariance of the linear star map and the unbased edge equivariance
+of \cite[\S\S2--3]{Rudd}. In \(W=\F_3^6/\F_3\mathbf1\)
+let \(W_0\) be the kernel of the sum of coordinates. The reduction
+of \(g_*T_3\operatorname{Alb}(S)\) has codimension one in
+\(W\otimes R_{-11}[3]\). The quotient has trivial \(A_5\)-action by
+perfectness. Transitivity makes the sum the only invariant form on
+\(W\), up to scalar. Thus the reduction has exact sequence
+\[
+ 0\longrightarrow W\otimes k\longrightarrow
+ \operatorname{im}(g_*\bmod3)\longrightarrow W_0\otimes L
+ \longrightarrow0,
+ \qquad k=\ker\phi,\quad L=\phi(R_{-11}[3]).
+\]
+Indeed \(k\) is the unique stable line over \(K\). Its abscissa on
+\(R_{-11}:y^2=x^3+884736x+368050176\) is \(-768\), with
+ordinate of square class \(-1\). The other abscissae, scaled by 192,
+satisfy \(X^3-4X^2+64X-48=0\), irreducible modulo seven and hence
+without a root in a quadratic field. The Weil pairing gives the
+characters \(\chi_{-1},\chi_3\) on \(k,L\), respectively.
+
+The image of \(f_*\bmod3\) has rank four. Poincar\'e duality gives the
+pushforward on \(H^5(3)\) as \((\bigwedge^5T_3 f)(-2)\),
+divisible by three. Compose with the integral quotient that sends an
+exterior product to the determinant of its five labels times the
+product of its elliptic vectors, using the star orientation.
+After division by three and reduction the image is in
+\(L^4E[3](-2)\). Modulo \(L^5(-2)\), the map factors through
+\[
+  \bigwedge^4(W_0\otimes L)\otimes(W\otimes k)(-2).
+\]
+To see this, take the Smith basis \(e,b\) on the source elliptic
+lattice with \(\phi(e)=a,\ \phi(b)=3c\) in a target basis.
+On the fast directions the star image has a basis of four lifts of
+\(W_0\) and one label multiplied by three. Two slow elliptic
+directions contribute at least nine. A term with no slow directions
+lands in \(L^5\) after division. With one slow direction only the
+four fast basis vectors of \(W_0\) can contribute. The remaining
+map is exterior multiplication on the labels, together with the
+divided Smith map \(k\to E[3]/L\), which is independent of a lift
+modulo \(L\).
+
+On the Albanese use the integral three-adic cycle
+\((S-[-1]_*S)/2\), of zero geometric class. Its integral first edge
+class has coefficient \((\bigwedge^5T_3\operatorname{Alb}(S))(-2)\)
+since the odd-primary cohomological dimension of \(K\) is two.
+Let \(b\) denote its image in the displayed label-valued group
+in cohomology. Changing the based surface by translation by \(P\)
+changes its first edge by the Kummer cocycle of \(P\) wedged with
+the geometric four-homology class of the surface. This follows by
+applying addition to \(([P]-[0])\times S\); the two signs of inversion
+in the half-difference cancel in degree five. The pushed four-class
+has two letters of each elliptic basis vector by the diagonal
+\(\mathrm{SL}_2\)-torus in the non-CM Galois closure~\cite{Serre}.
+Its integral word decomposition therefore already has two kernel
+letters in each term. Wedging with the Kummer cocycle leaves these
+two letters. The one-kernel quotient kills this change, as is seen by
+extending a basis of \(W_0\otimes L\) to one of \(W\otimes L\).
+Hence \(b\) is \(A_5\)-invariant. The determinant of \(W_0\) has
+trivial \(A_5\)-action and \(W^{A_5}=0\): a fixed six-tuple modulo
+constants changes by a homomorphism from \(A_5\) to the constants,
+which is zero, and any fixed six-tuple is constant. Thus \(b=0\).
+
+The divided integral corestriction for \(A/3\) now reduces to the
+image of \(H^1(\Q,L^5(-2))=H^1(\Q,\F_3(\chi_3))\).
+The preimage is unramified outside \(2,3,11\): at a good place
+away from three the integral inertia cohomology is torsion-free so
+the divided finite class restricts to zero, and the unramified
+coefficient inclusion is injective on inertia cohomology.
+Write \(\F_3(\chi_3)=\mu_3\otimes\chi_{-1}\).
+Over \(\Q(i)\) the corresponding Kummer classes are the
+anti-invariant localized units modulo cubes. The Gaussian integers
+are principal, each of \(2,3,11\) has just one prime above it, and
+the unit group has order four. Their anti-invariant group is zero.
+This makes the integral lift of \(A/3\) divisible once more.
+
+At five use \(U=E[5]^{\otimes5}(-2)\) and the unbased edges around
+a chosen hub. The incident five-cycle acts equivariantly on the map
+and hence fixes its projected tensor-valued edge class in
+\(H^1(K,U)\); the Koszul sign of the rotation is positive.
+The symmetric quotient of the rational translation difference
+vanishes: its first edge is obtained from a Galois-equivariant
+map from five copies of the standard representation to the
+irreducible fifth symmetric power. These have distinct highest weights.
+At the split prime 23, Frobenius has trace and determinant 3
+modulo five. Its action minus identity on the twisted tensor has
+rank 32, by taking products of its two distinct eigenvalues. This
+also excludes torsion on the symmetric quotient over \(K\).
+Consequently the based and unbased symmetric classes agree integrally.
+A representative of the tensor cocycle can be made zero at a chosen
+Frobenius at 23 by a unique coboundary. Its rotations still vanish
+there, so uniqueness forces its values into the invariant tensors.
+The nonconstant binary word orbits have length five and their
+sums vanish in the symmetric quotient. The remaining two words
+give the pure fifth-power module
+\(W_5=\langle x^5,y^5\rangle(-2)\simeq D[5]\),
+where \(D=E^{(5)}\) (the inverse square of the mod-five cyclotomic
+character is the quadratic character of five). Corestricting gives
+the preimages over \(\Q\) of the two named reductions.
+
+At good places away from five these preimages are unramified by the
+same inertia argument as at three. At two wild inertia acts by
+\(-1\) on \(W_5\) and its dual, so the local Euler characteristic
+gives \(H^1(\Q_2,W_5)=0\).
+At 11, for a tame generator \(\tau:y\mapsto y+3x\), a finite rational
+class evaluates in \((\tau-1)V_5\), whose \(y^5\) coefficient is zero.
+That coefficient remains zero after integral reduction and after
+adding a residual coboundary. The pure-module inertia coinvariant
+is generated by the class of \(y^5\). Thus even in the presence of
+ambient inertia torsion the preimage is unramified. The twist splits
+at 11 and the elliptic component group has order three; its
+five-primary Kummer condition is unramified.
+
+On \(D:y^2=x^3+x^2-1933x+32263\) the point \(P=(27,22)\) reduces
+to the nonsingular nonidentity point \((2,2)\) at five. The
+twist isomorphism is \((x,y)\mapsto(5x-2,5\sqrt5\,y)\).
+The component group at five has order one and the nonsingular
+additive group has order five. Hence \(P\) has nonzero local
+Kummer class. Since \(a_5(E)=-3\), the original ordinary inertia
+grades \(1,\omega\) become \(\omega^2,\omega^3\) on \(D[5]\).
+There is no local five-torsion and local Euler characteristic gives
+two cohomology dimensions. The Kummer line is self-annihilating.
+Relaxing only the condition at five, the quotient by the ordinary
+Selmer group maps injectively into the local quotient by this line.
+Poitou--Tate duality identifies its image with the annihilator of
+the localizations of the ordinary Selmer group in that quotient
+\cite[Theorem 2.3.4]{MazurRubin}. The localization of \(P\)
+generates the Kummer line, so this annihilator is zero.
+
+The curve \(D\) is \(4400\mathrm{s}2\), of rank one. At 17 the
+trace is \(-6\), with characteristic discriminant \(3\) modulo five,
+so \(D[5]\) is irreducible. Miller's five-primary BSD theorem
+and the list in the proof of Theorem 7.4 give \(\operatorname{Sha}(D)[5]=0\)
+for the optimal rank-one curve in this isogeny class
+\cite[Theorem 7.7 and Table 3]{Miller}. The minimal-degree isogeny
+has cyclic kernel and its degree is prime to five by irreducibility,
+so the vanishing transfers to \(D\). Its five-Selmer group therefore
+has dimension one. Both quintic reductions come from this line.
+Reduction embeds integral cohomology modulo five in residual
+cohomology, and division of an integral class with finite rational
+image stays finite. This gives the asserted bound on the free lattice
+reductions. Since \(T'_5\) is the inverse image of \(W_5\), the
+coefficient sequence also lifts the classes integrally to \(T'_5\).
+Taking the three lower bounds proves the assertion about \(I\).
+\end{proof}
+
+\subsection{Local factors and the dyadic dual index}
+
+Use the N\'eron differential \(\omega=dx/(2y)\) and a Serre-dual
+complement \(\eta\) in de Rham cohomology. The three tangent monomials
+in the homological quotient are
+\((\omega^*)^5,(\omega^*)^4\eta^*,(\omega^*)^3(\eta^*)^2\), with
+the de Rham generator of the Tate twist. Give their lattice volume
+one at each coefficient prime. Let \(P_p\) be the Euler polynomial of
+the uncompleted symmetric-fifth function. For \(p\ne\ell\) the
+factor \(c_{p,\ell}\) is the ratio of the orders of the integral
+finite and unramified groups. At \(p=\ell\) it is
+\[
+ c_{p,p}=|P_p(p^{-3})|_p\,\#D_p^{G_{\Q_p}}\,
+ \operatorname{vol}\!\left(
+ \exp_p^{-1}\operatorname{im}\bigl(H^1_f(\Q_p,T_p)
+                                  \to H^1_f(\Q_p,V_p)\bigr)\right).
+\]
+These are the Bloch--Kato product factors, with \(|p|_p=p^{-1}\)
+\cite[Theorem 4.1 and \S5.5--5.9]{BlochKato}.
+Define \(k_2\) as the base-two logarithm of the volume in this
+formula at two.
+
+\begin{proposition}\label{prop:local-leading-factors}
+\coverage{absent}\imports{Rudd,BlochKato,DW,Berger,PerrinRiou,Yelton}\evidence{arith-local}
+Writing \(c_p=\prod_\ell c_{p,\ell}\), one has
+\[
+ c_2=2^{1+k_2},\qquad c_{11}=1620/1331,\qquad
+ c_p=1\quad(p\ne2,11),\qquad c_\infty=1.
+\]
+Each of the two global torsion products
+\(\prod_\ell\#(V_\ell/T_\ell)^{G_\Q}\) and
+\(\prod_\ell\#(V_\ell/T'_\ell)^{G_\Q}\) equals two.
+The local free finite lattices at two for \(T'_2\subset T_2\)
+have index two. Globally \(J_2\le2\).
+\end{proposition}
+
+\begin{proof}
+At two the additive potentially good reduction has nontrivial wild
+inertia~\cite[\S4]{Rudd}. Its finite two-group image at odd
+coefficients has determinant one, and any involution in this image
+is the scalar \(-1\). Thus \(c_{2,\ell}=1\) for odd \(\ell\), and
+the same scalar kills global odd-primary invariants on both quintic
+lattices. The Weil--Deligne inertia invariants are zero, giving
+\(P_2=1\) and \(D_{\rm cris}(V_2)=0\). The rational exponential is
+therefore an isomorphism.
+
+For the dyadic torsion put \(f(X)=X^3-X^2-77X+289\). The
+Newton polygon of \(f(1+X)=X^3+2X^2-76X+212\) has one slope
+\(-2/3\). The two-division field over \(\Q_2\) has group \(S_3\)
+and its discriminant subfield \(U=\Q_2(\sqrt{-11})\) is unramified.
+For cyclically ordered roots let
+\(\delta=(e_1-e_2)(e_2-e_3)(e_3-e_1)=\pm4\cdot11\sqrt{-11}\).
+The norm of \(\delta/4\) from \(U(i)\) to \(\Q_2(i)\) is \(11^3\),
+a nonsquare there (neither \(11\) nor \(-11\) is a square over
+\(\Q_2\)). Hence \(\delta\) remains nonsquare after adjoining the cubic
+extension. The elliptic four-division field over the two-division
+field with \(i\) adjoined contains the square roots of the three
+root differences and therefore \(\sqrt\delta\)
+\cite[Theorem 1(a)]{Yelton}. The corresponding mod-four Galois
+kernel over that field lies in the trace-zero matrices via
+\(1+2A\mapsto A\). The action on \(\sqrt\delta\) supplies a
+nonzero functional on this subspace, invariant under conjugation
+by the order-three subgroup. Summing three conjugates of a vector
+on which it takes value one gives a fixed trace-zero vector with
+the same nonzero value. The centralizer of the order-three subgroup
+is \(\F_4\), whose trace-zero subspace is the scalar line. The
+sum is therefore the identity matrix, yielding \(-1\bmod4\)
+already over the two-division field. On either twisted quintic
+lattice this element acts by \(-1\bmod4\), so all fixed
+torsion is killed by two. The two residual order-three fixed
+directions are exchanged by a transposition. Their dual has the
+same fixed dimension, since taking order-three invariants is a
+direct summand and the resulting transposition module is a
+two-dimensional permutation module. The fixed dimension is one,
+locally and globally. This proves the torsion counts and \(c_{2,2}\).
+
+At 11 the reduction is split multiplicative with \(v_{11}(\Delta)=3\).
+For \(\ell\ne11\) choose a split Tate basis with tame generator
+\(\tau(x,y)=(x,y+3x)\) and a Frobenius lift
+\((x,y)\mapsto(11x,y+x)\). The off-diagonal factor is the order
+of the Frobenius-fixed torsion in the inertia coinvariants.
+On these coinvariants Frobenius acts by its twisted coefficient
+action divided by 11. In the basis \(v_i=x^{5-i}y^i\), the
+inertia difference has full rank on the span of \(v_0,\ldots,v_4\),
+with columns \((\binom ji3^{j-i})_{i<j}\) for \(1\le j\le5\),
+and index \(3^5 5!=29160\). On the remaining free quotient
+Frobenius acts by \(11^{-3}\). On the finite group the kernel and
+cokernel of Frobenius minus one have equal order. The gcd of the
+maximal minors after adjoining the Frobenius-minus-one columns
+(with the denominator \(11^3\) cleared) is 1620. Its factors at
+\(\ell=2,3,5\) are \(4,81,5\). At other coefficient primes
+the inertia pivots are units. For \(\ell=11\) the diagonal
+formula is Dummigan--Watkins's split multiplicative comparison
+\cite[Proposition 4.2]{DW}, applicable since \(11>6\); it
+gives \(11^{v_{11}(3)-3}=11^{-3}\).
+
+Good places have unramified lattices at off-diagonal coefficients.
+At good diagonal primes above six the good-reduction comparison
+gives one~\cite[Theorem 4.1(iii)]{BlochKato}\cite[\S4]{DW}.
+At three and five one can instead use the integral ordinary
+elliptic filtration before forming the monomial quotient. Its
+characters on the connected line and the \'etale quotient are
+\(\chi\lambda^{-1},\lambda\), with \(\chi\) cyclotomic and
+\(\lambda\) unramified of unit-root value \(\alpha\). The
+residues of \(\alpha\) are \(-1,2\), respectively. On a
+cyclotomically trivial Frobenius lift the graded eigenvalues are
+\(\alpha^{5-2j}\), none equal to one modulo the coefficient prime,
+also on the dual grades. Thus all graded discrete invariants and
+integral \(H^2\) vanish. The three positive grades
+\(\chi^r\lambda^{1-2r}\), \(r=1,2,3\), have full cohomology equal
+to their finite cohomology by the exponential sequence and the
+local Euler characteristic. The other three have zero finite
+tangent space. The saturated positive submodule gives precisely
+the integral finite lattice: the quotient has torsion-free
+\(H^1\), and the positive flag gives exact integral \(H^1\)
+sequences by the vanishings just proved.
+
+The weight-one integral elliptic comparison makes the connected
+generator project to a N\'eron tangent generator and a generator of
+the annihilator of the invariant differential project to an \'etale
+generator. The resulting three graded monomial tangent generators
+have unit determinant in the stated basis. For a rank-one positive
+grade the exponential determinant formula gives the ratio of its
+Tamagawa factor to that of its Tate dual as the ideal of
+\(((r-1)!)^{-1}\) times a unit (the unramified period in this
+basis). This is the rank-one case of the determinant comparison
+of \cite[Theorem 0.2 and Proposition II.3]{Berger}, using the
+potentially semistable determinant identity
+\cite[Appendix C.2.6]{PerrinRiou}. The dual has zero tangent
+and its Euler factor is a unit, by the valuation \(r-1\) or
+the nontrivial residue when \(r=1\). Each factorial is a unit at
+three and five. This use of the rank-one formula at \(r=3\)
+does not require a weight-three Fontaine--Laffaille comparison at
+three. The three exponential volumes multiply to \(p^{-6}\)
+and the Euler factors to \(p^6\), giving one.
+
+The real elliptic period lattice has a conjugate integral homology
+basis since the discriminant is negative. In the quintic monomial
+quotient conjugation exchanges three pairs and the twist is even.
+In each pair every fixed rational-mod-integral coset lifts to a
+rational diagonal vector. The real fixed-coset quotient in
+\cite[\S3, before Lemma 3.4]{DW} is thus trivial.
+
+For the dyadic dual index, write \(Q=T_2/T'_2\).
+The middle monomials \(v_2,v_3\) form its basis. Swapping
+\(x,y\) swaps them and \(y\mapsto y+x\) fixes \(v_2\) and sends
+\(v_3\) to \(v_3+v_2\), so \(Q\simeq E[2]\) with no
+local or global invariants. The local dual also has no invariants.
+Local Euler characteristic gives \(\#H^1(\Q_2,Q)=4\).
+The map of local discrete invariant groups from \(V_2/T'_2\)
+to \(V_2/T_2\) is an isomorphism by the torsion calculation;
+the dual inclusion gives the same conclusion. Thus the maps on
+\(H^1\) torsion and on \(H^2\) are isomorphisms. The coefficient
+sequence shows that the free full local cohomology lattices
+\(M'\subset M\) have index four. Local Tate duality pairs them
+perfectly, and their rational finite subspaces are mutual annihilators
+\cite[Proposition 3.8]{BlochKato}. If \(A'_{\rm loc}\subset A_{\rm loc}\)
+are the saturated finite sublattices in the two full lattices, the
+quotients \(M/A_{\rm loc},M'/A'_{\rm loc}\) are the integral duals of
+\(A'_{\rm loc},A_{\rm loc}\), respectively. Consequently
+\([M:M']=[A_{\rm loc}:A'_{\rm loc}]^2\), giving local index two.
+
+Globally, the same argument on invariant cosets identifies \(S_2/S'_2\)
+with the image of integral finite classes in \(H^1(\Q,Q)\);
+the global torsion maps isomorphically. The residual image is unramified
+at every good odd prime because the integral lattice there is unramified.
+At 11 the rational finite group is zero, as Frobenius acts by
+\(11^3\ne1\) on the unique inertia-fixed line. Its integral
+finite classes are boundaries of invariant cosets. The off-diagonal
+ratio four and the unramified mass two give eight invariant cosets,
+spanned by the halves of \(v_0,v_2+v_4,v_1+v_4\) in the split
+Tate basis. Each of these vectors is fixed modulo two by both
+generators. For such a lift \(w\), the projected boundary
+\((\tau-1)w/2\) has zero \(v_3\) coefficient modulo two, since
+the contribution from \(v_4\) has multiplier six. Its
+\(v_2\) coefficient is an inertia coboundary on \(Q\), proving
+unramifiedness at 11 as well.
+
+The cubic field of one nonzero two-torsion abscissa is
+\(L=\Q(\theta)\), \(\theta^3-\theta^2+\theta+1=0\), with abscissa
+\(-5\theta^2+8\theta-4\). As a Galois module, \(E[2]\) is the
+norm kernel in the permutation module on the three abscissae.
+The diagonal splits the norm, so Shapiro and Kummer identify
+\(H^1(\Q,E[2])\) with the square-norm classes in
+\(L^\times/L^{\times2}\). The unramifiedness at odd primes
+implies even valuations at every place above them, also above
+11 by restricting the inertia-trivial cocycle and taking its
+permutation coordinate. The polynomial of \(\theta-1\) is
+Eisenstein at two, so the unique dyadic place has residue degree
+one and the norm condition forces its valuation to be even.
+The defining discriminant is \(-44\) and Minkowski's bound
+\((4/\pi)(3!/3^3)\sqrt{44}<2\) gives class number one.
+The classes are therefore represented by units. Since the signature
+is \((1,1)\) and \(-1\) has norm \(-1\), the square-norm units
+modulo squares form a line. The norm-one unit \(-\theta\) is
+nontrivial there, as it reduces to the nonsquare five at
+\((7,\theta-2)\). Thus \(J_2\le2\), with equality precisely
+when this unit class lifts to the global integral finite group.
+\end{proof}
+
+The local index at two fixes the ratio of the primal and dual
+volumes. Their common scale in N\'eron coordinates remains open,
+so the computation leaves \(k_2\) undetermined.
+
+\subsection{The conditional equality}
+
+\begin{proposition}\label{prop:leading-term-criterion}
+\coverage{absent}\imports{Rudd,BlochKato,BurnsFlach,DW}
+\uses{prop:fano-saturation,prop:local-leading-factors}
+Suppose the two rational motivic finite groups have the named
+rank-two bases, the dual basis being identified by cup polarization.
+Assume the rational finite realization comparisons, nondegeneracy
+of the height pairing, finiteness of the two index products and
+finiteness of \(s=\prod_\ell\#\ShaBK_\ell\). Use the primitive
+period \(\Omega=u_+^6|u_-|^3/(2\pi)^3\), where \(u_+,u_-\)
+are the primitive real and imaginary periods of \(dx/(2y)\).
+For \(R=|\det(h(i,j))|\) in the named cycle frame, put
+\(q=L''(3)/(2\Omega R)>0\). The normalized leading-term formula
+holds if and only if
+\begin{equation}\label{eq:candidate}
+                    q I^2=\frac{810}{1331}\,2^{k_2}J s .
+\end{equation}
+At seven the arithmetic factor is a unit. If, in addition, the
+real ratio is exactly \(q_0=1/(2^{13}11^3)\), the equality is
+equivalent to
+\[
+ \frac{(I/180)^2}{s}=2^{10+k_2+j_2}5^{j_5-1}.
+\]
+\end{proposition}
+
+\begin{proof}
+Use the determinant-line normalization of
+\cite[\S5.11--5.15]{BlochKato} and
+\cite[Conjecture 1, (16)--(17), and Conjecture 4]{BurnsFlach}.
+The Betti-to-tangent comparison uses the three swapped homology
+pairs and the same tangent basis as the local factors, giving the
+primitive period above \cite[Proposition 3.3(2)]{DW}.
+The absolute real trivialization in the specified motivic bases
+is \((\Omega R)^{-1}\). The height is the absolute arithmetic
+pairing, with finite intersections weighted by \(\log p\) and
+real currents weighted by \(1/2\) in the arithmetic degree.
+The polarization identifies the dual with the same cycle frame.
+The regulator of the integral bases is \(R/(II')\), where
+\(I'=I/J\). Both named cycles lie in the dual finite lattices
+by Proposition~\ref{prop:fano-saturation} and
+\(2S_2\subseteq S'_2\). The determinant formula multiplies this
+regulator and \(\Omega\) by the local volume factors and by
+\(s\) divided by the product of the two global torsion orders.
+The resulting scalar is
+\((1620/1331)2^{1+k_2}/4=(810/1331)2^{k_2}\) times
+\(Js/I^2\), as required.
+
+At seven the cup pairing is integral and unimodular in the monomial
+basis, and the Selmer basis and discrete vanishing of
+\cite[seven-primary leading-term calculation]{Rudd} give
+\(I_7=J_7=1\) and \(\ShaBK_7=0\). Thus every factor of the arithmetic
+quantity has seven-adic valuation zero. Substituting \(q_0\) into
+\eqref{eq:candidate} and using \(180\mid I\) gives the stated
+conditional criterion.
+\end{proof}
+
+Writing \(a_\ell=v_\ell(I)\) and \(b_\ell=v_\ell(s)\),
+the exact \(q_0\) criterion requires
+\(2a_2-b_2=14+k_2+j_2\), \(2a_3-b_3=4\), and
+\(2a_5-b_5=1+j_5\), with \(2a_\ell=b_\ell\) at all other
+primes. The exponent \(-3\) at 11 comes from the split
+multiplicative diagonal comparison. At two the evaluated local and
+torsion factors give \(+1\). The target exponent \(-13\)
+there depends on the remaining volume and global lattice data.
+The sign of the real height determinant is discarded in \(R\);
+a geometric calculation of that sign gives no integrality or
+saturation information. Likewise the seven-adic unit assertion
+concerns the arithmetic quantity in \eqref{eq:candidate}.
+Assigning that valuation to \(q\) needs an algebraic
+identification of the real ratio. A real interval containing
+\(q_0\) supplies proximity alone.
+
+\begin{remark}\label{rem:scalar-correspondences}
+\coverage{absent}\imports{Rudd,Serre,Jannsen}
+Any degree-preserving algebraic self-correspondence of \(E^5\)
+over a number field that preserves the span of \(A,B\) in rational
+Chow acts by a scalar on that span. The statement also holds
+with coefficients in a number field, embedded in
+\(\overline{\Q}_7\). Indeed, sandwich the correspondence
+by the signed projector of \cite[\S2]{Rudd}. This preserves its
+action on the span and makes its cohomological action an endomorphism
+of \(\Sym^5 V_7(E)(-2)\). The nonintegral rational \(j\)-invariant
+excludes complex multiplication, so Serre's open-image theorem
+gives a Zariski-dense image over each finite extension
+\cite{Serre}. The quintic is absolutely irreducible and its
+commutant consists of scalars. By naturality of the first
+Hochschild--Serre edge map \cite[\S6]{Jannsen}, the action on
+the two Abel--Jacobi images is by the same scalar. Their rational
+independence over \(\Q\) persists by restriction and
+corestriction, and then by extension of coefficients. It follows
+that the Chow action on the preserved span is scalar. In
+particular such a preserving action cannot distinguish two
+height eigenspaces. The assertion applies only to an action
+preserving the specified plane on this fibre.
+\end{remark}

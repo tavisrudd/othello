@@ -1,0 +1,186 @@
+\section{Certified central derivative}\label{sec:analytic-enclosure}
+
+Write \(L(s)=L(\Sym^5 E,s)\) for the uncompleted Euler product in the
+arithmetic variable. Use the Néron differential \(dx/(2y)\) on
+\(E\colon y^2=x^3-x^2-77x+289\), and let \(u_+>0\) and \(u_-\) be its
+periods on primitive real and anti-real eigencycles of complex
+conjugation, respectively. The period convention of
+\cite[Proposition~3.3(2)]{DW} gives the representative
+\[
+ \Omega=\frac{u_+^6|u_-|^3}{(2\pi)^3},
+ \qquad \kappa=\frac{L''(3)}{2\Omega}.
+\]
+The factorial extracts the quadratic Taylor coefficient. We compare
+\(\kappa\) with \(Rq_0\), where \(q_0=1/(2^{13}11^3)\).
+
+\begin{proposition}[Analytic enclosure and comparison]\label{prop:certified-kappa}
+\coverage{absent}\imports{Rudd,DW}\uses{prop:green-heights}\evidence{analytic-kappa}
+The interval
+\[
+\begin{split}
+[\,11.7780048727309211379299877492505141366301569074362486280980,\ &\\
+  11.7780048727309211379299877492505141366301570270648969299513\,]&
+\end{split}
+\]
+contains \(\kappa\) and has radius divided by midpoint below
+\(5.08\cdot10^{-45}\). Using also \(L(3)=0\) gives the interval
+\[
+\begin{split}
+[\,11.7780048727309211379299877492505141366301569672467944803240,\ &\\
+  11.7780048727309211379299877492505141366301569672543510777253\,]&
+\end{split}
+\]
+with radius divided by midpoint below \(3.21\cdot10^{-49}\).
+Under the hypotheses of Proposition~\ref{prop:green-heights},
+\[
+ \left|\frac{\kappa}{Rq_0}-1\right|<5.08\cdot10^{-45},
+ \qquad
+ \left|\frac{\kappa}{Rq_0}-1\right|<3.21\cdot10^{-49}
+       \quad\text{using }L(3)=0 .
+\]
+Both signed discrepancy intervals contain zero.
+\end{proposition}
+
+\begin{proof}
+The local-factor and continuation lemmas of \cite[\S6]{Rudd}
+give the entire even function
+\[
+ \Phi(z)=G(z)L(3+z),\qquad
+ G(z)=Q^z\prod_{j=1}^3\Gamma(j+z),\qquad
+ Q=\frac{\sqrt{2^{12}11^5}}{(2\pi)^3}.
+\]
+Here the Euler factors at \(2\) and \(11\) are \(1\) and
+\((1-11^{-s})^{-1}\). At \(2\) the twist by \(-4\) has tame
+inertia of order three, and the quintic of the original unitary
+representation has inertia invariants zero and conductor exponent
+\(4+4+2+2=12\). At \(11\) the split multiplicative representation gives
+one monodromy block and conductor exponent \(5\). Their signs are
+both \(-1\). The three archimedean pairs give
+\(\prod_{j=0}^2\Gamma_{\mathbf C}(s-j)\), with
+\(\Gamma_{\mathbf C}(s)=2(2\pi)^{-s}\Gamma(s)\), and sign \(+1\).
+The completion is bounded in closed vertical strips of finite
+width by the cited continuation lemma.
+
+Set \(A_k=[z^{k-1}]\Phi\) for \(k=1,3\).
+Integrating \(\Phi(z)/z^k\) around the strip between
+\(\Re z=-2\) and \(2\), evenness makes the two vertical integrals
+add. The horizontal integrals tend to zero, since the completion
+is bounded and \(k\ge 1\). Hence
+\[
+ A_k=\frac1\pi\int_{\mathbf R}\frac{\Phi(2+it)}{(2+it)^k}\,dt.
+\]
+Logarithmic differentiation of \(G\) at zero gives
+\(b=(\log G)'(0)=\log Q+5/2-3\gamma\) and
+\(b'=(\log G)''(0)=\pi^2/2-9/4\).
+Since \(G(0)=2\) and \(\Phi'(0)=0\), coefficient extraction gives
+\[
+ \frac{L''(3)}2=\frac{A_3}2+\frac{b^2-b'}4 A_1 .
+\]
+The second bound uses the central vanishing theorem of
+\cite[\S6]{Rudd} to set \(A_1=0\).
+
+\paragraph{Integral and quadrature bounds.}
+Let \(a_n\) be the Dirichlet coefficients. For a good prime \(p\), the
+elliptic reciprocal roots satisfy \(\alpha+\beta=p+1-\#E(\mathbf F_p)\)
+and \(\alpha\beta=p\). Pairing the six quintic roots gives the three
+quadratic factors \(1-p^j(\alpha^{5-2j}+\beta^{5-2j})T+p^5T^2\),
+\(j=0,1,2\). The Hasse bound and the two bad factors give
+\(|a_n|\le d_6(n)n^{5/2}\), with \(d_6\) the sixfold divisor function.
+The computation uses exact elliptic traces and integer polynomial
+inversion to obtain the first \(m\) coefficients.
+
+For \(c>1/2\), rotate the rays in the three Euler gamma integrals
+by \(\operatorname{sgn}(t)\theta\), \(0<\theta<\pi/2\). The resulting
+decay estimate is
+\[
+ \left|\frac{G(c+it)}{(c+it)^k}\right|
+ \le B(c,k,\theta)e^{-3\theta |t|},
+ \qquad
+ B(c,k,\theta)=
+ \frac{Q^c\prod_{j=1}^3\Gamma(c+j)}{c^k(\cos\theta)^{3c+6}}.
+\]
+Indeed each rotated ray contributes
+\(e^{-\theta|t|}\Gamma(c+j)/(\cos\theta)^{c+j}\).
+Write \(D(c,k,\theta)=B(c,k,\theta)(1+1/(c-1/2))^6\).
+The integral test for \(\zeta(c+1/2)\) gives the bound
+\(D(c,k,\theta)e^{-3\theta|t|}\) after multiplying by any coefficient
+cutoff of \(L\). Four errors enter the ball calculation.
+
+\begin{enumerate}
+\item Shift the omitted coefficient integral from \(2\) to \(c>2\).
+On the new line its Dirichlet sum is bounded by
+\(m^{1-c}\sum_n d_6(n)n^{-3/2}\le 3^6 m^{1-c}\).
+With \(\theta=\pi/20\), its contribution to \(A_k\) is at most
+\(2 B(c,k,\theta) 3^6 m^{1-c}/(3\pi\theta)\).
+\item On applying the step-\(h\) trapezoid rule to the truncated series,
+the nonzero frequencies in Poisson summation have magnitude
+\(2\pi r/h\), \(r\ge1\). Shift the Fourier integrals to
+\(\Re z=1,3\) according to their signs, giving the factor
+\(e^{-2\pi r/h}\). Integrating the two line bounds and summing over
+\(r\) gives the error
+\[
+ \frac{2(D(1,k,\theta)+D(3,k,\theta))}
+ {3\pi\theta(e^{2\pi/h}-1)},\qquad \theta=\pi/6.
+\]
+\item For grid indices \(|j|>J\), the bound on \(\Re z=2\) summed
+from \(J+1\) gives
+\[
+ \frac{2hD(2,k,\theta)e^{-3\theta h(J+1)}}{\pi(1-e^{-3\theta h})},
+ \qquad \theta=\pi/3.
+\]
+\item Group adjacent coefficient indices in bins with center \(n_0\)
+and \(\lvert\log(n/n_0)\rvert\le1/32\). The integral remainder for
+the degree-\((K-1)\) Taylor polynomial of
+\(\exp(-it\log(n/n_0))\) has magnitude at most
+\((|t|/32)^K/K!\). Since \(\sum |a_n|n^{-5}\le(5/3)^6\),
+the error per node is at most \((5/3)^6(Jh/32)^K/K!\)
+before multiplication by the quadrature weights. The program
+sums the absolute weights over the retained nodes.
+\end{enumerate}
+
+The integration parameters in the two runs are
+\[
+\begin{array}{c|rrrrr}
+\text{precision (bits)}&m&h&J&c&K\\\hline
+192 & 9\,000\,000 & 1/20 & 800 &43&54\\
+224 &11\,000\,000 & 1/22 & 920 &46&60 .
+\end{array}
+\]
+Outward-rounded complex balls enclose the finite sums.
+The program adds the four error bounds before returning decimal
+endpoints for the completed coefficients and the uncompleted
+derivative.
+
+\paragraph{Periods and interval division.}
+Let \(r\) be the unique real root of \(x^3-x^2-77x+289\), put
+\(S=\sqrt{3r^2-2r-77}\) and \(k^2=(1-(3r-1)/(2S))/2\).
+For the real period the substitution \(x=r+v^2\) reduces the
+oval integral to the reciprocal square root of
+\(v^4+(3r-1)v^2+S^2\), with a factor \(2\) from the substitution.
+The anti-real oval uses \(x=r-v^2\) and the opposite sign on the
+middle term. Scaling \(v=\sqrt S\,t\) and setting \(t=\tan\psi\)
+reduce them to complete elliptic integrals with complementary
+moduli. Thus
+\[
+ u_+=\frac{\pi}{\sqrt S\,\operatorname{AGM}(1,\sqrt{1-k^2})},\qquad
+ |u_-|=\frac{\pi}{\sqrt S\,\operatorname{AGM}(1,\sqrt{k^2})}.
+\]
+Both sheets enter each oval integral. For a tilted period basis
+\(w_1=u_+\), \(\Re w_2=w_1/2\), the primitive anti-real
+eigenvector is \(2w_2-w_1\).
+
+Bisection of \(-r\) on \([9,10]\), enclosing arithmetic and geometric
+iterates, and Machin's alternating arctangent series enclose
+\(\Omega\) by rational fixed-point arithmetic. The tighter of the two
+period runs is used for division. With positive endpoints the
+quotient of two intervals \([a,b]\) and \([c,d]\) is enclosed by
+\([a/d,b/c]\). Dividing the derivative bounds by the period
+bounds gives the two enclosures for \(\kappa\) by exact rational
+arithmetic. Under the geometric comparisons in
+Proposition~\ref{prop:green-heights}, its full determinant ball
+encloses \(R\). Dividing the two bounds for \(\kappa\) by
+that ball times \(q_0\), and subtracting one, gives the strict
+discrepancy bounds and the zero containments. The supplement in
+\path{verification/analytic/} records the two precision controls,
+the independent small-prime coefficient check, and the replays.
+\end{proof}

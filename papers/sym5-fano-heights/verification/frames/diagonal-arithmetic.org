@@ -1,0 +1,510 @@
+#+title: Arithmetic conversion of the individual diagonals at eleven
+
+* Proposition on the two diagonal frames
+
+On the single \(z\)-line, let \(F_A\) be the ordinary rational AA function
+with symmetrized signed divisor, zero finite geometric base orders (mean
+slope at the multiplicative point) and residue one at \(z=5\). Let
+\(F_B^{\otimes}\) be its reciprocal partner normalized by the one-way
+fivefold norm of degree \(3^5=243\), in rational tensor powers of the
+group of functions. To take a valuation or a mean of this tensor, take
+an ordinary common power and divide the result by the power. Only AA
+requires the existence of an ordinary rational representative over the base.
+
+Write \(a_p\) for the arithmetic Gauss order of \(F_A\) at the generic
+point of the residual parameter line. At the seed \(u=7\), write
+\(F_i|_7=\lambda_{ii} f_{ii,7}\), with the tensor convention for B.
+Here \(f_{ii,7}\) is the target function in the
+finite-place normalization ([[file:../../sections/green.tex][height normalization]]).
+These target-comparison orders are
+
+| \(p\) | \(v_p(\lambda_{AA})\) | \(v_p(\lambda_{BB})\) | Geometric comparison |
+|-----+---------------------+---------------------+----------------------|
+| 2 | 0 | 0 | [[file:two-diagonal-anchor.org][Based ordinates on the common disk]] |
+| 3 | 0 | 4423680 | [[file:three-supersingular.org][Type-II midpoint and the reciprocal norm]] |
+| 5 | 0 | 0 | The type-II arithmetic order equals \(v_5(c)\). |
+| 11 | 0 | −2678784 | The common nodal chart transports the two full Tate profiles. |
+| other | 0 | 0 | [[file:target-content.org][Proper source support]] and the good anchor comparisons below. |
+
+Four inputs determine the absolute value of the type-II residue \(c\).
+
+1. The [[file:integral-frame.org][finite-order lemma]] gives \(c\in\mathbf Q^\times\). It uses
+   weighted tropical cancellation at zero and tame inertia on the two good covers.
+2. The chordal and type-II comparisons on all traits bound its prime support
+   by \(\{2,3,5\}\). For \(p\ge5\) the type-II comparison gives \(v_p(c)=a_p\),
+   and the chordal comparison gives \(a_p=0\) for \(p\ge7\).
+3. The [[file:anchor-bound.org][arithmetic degree and height bound]] gives \(|v_p(c)|<2^{184}\).
+4. The independent cusp transport ([[file:../green/diagonal.py][cusp continuation]]) gives
+   \(|h_{AA}(-27)+69984\log3|<9.96\cdot10^{-133}\) in the individual frame,
+   where \(\log|c|=-7680h_{AA}(-27)\).
+
+The three-prime exclusion ([[file:../green/separate.py][lattice exclusion]]) now proves
+\(|c|=3^{537477120}\). In particular \(2v_3(c)/243=4423680\).
+The argument determines the absolute value, which is all the height uses.
+
+* AA on its own parameter line
+
+The first full trace \(V_A\) is pulled back from the
+\(z\)-line, where its horizontal diagonal divisor and a
+function with that divisor are defined. Rational base
+multipliers on this line move all logarithmic slope to
+\(z=\infty\), with mass \(82080\). Indeed each of the two
+points \(u^2=5\) lies unramified above \(z=\infty\)
+and has that mass in the individual convention. The
+normalized value at \(z=5\) is zero. Choose the rational
+tensor frame \(F(z)\) accordingly. In the good twist at
+\(z=5\), its order is zero and it restricts to the constant
+one. The diagonal horizontal divisor is zero there,
+by inversion of the full trace in the good frame.
+[[file:diagonal-anchor.org][Cycle cancellation and normalization]].
+
+At eleven the punctures \(0,5,-27,\infty\) are distinct
+on this single axis. In particular the coefficient \(704\)
+that appears in the map from \(u\) to \(z\) is unnecessary
+for the arithmetic anchor. Use the square root
+\(\epsilon^2=z-5\) directly, with the good twisted target
+and the two analytic markings near \(s=\pm\sqrt5\).
+Their chordal parameters are the roots of
+\(t_{\rm cub}^2-3t_{\rm cub}-9\); at eleven they are \(1,2\).
+Both the parameter change and the normalized central
+image remain valid. The binary branch form reduces to
+\((3-2t_{\rm cub})(p^{12}+1)\), which is separable,
+and the normalized incidence denominator and the leading
+ordinate multiplier are units as in the recorded
+junction check. The line chart over \(\epsilon\) divides
+the endpoint equations by the same smoothing square
+\(z-5=\epsilon^2\) on either trait. It therefore gives
+the generic secant parametrization over the arithmetic
+closed point as well. The reduced central secant image
+exhausts the special cycle by the same positive-degree
+comparison used at seven: the normalized generic AA
+star has isogeny degree \(6^6\), prime to eleven, and
+the central minimal surface image has the full two-cycle
+degree \(2160\). This argument is on the \(z\)-line.
+It avoids a nonunit \(u\)-dependent smoothing scale.
+[[file:eleven-comparison.org][Unit checks at the chordal junction]],
+Trait chart and degree comparison ([[file:eleven-transport.org][trait argument]]).
+
+It follows that the horizontal supports of the AA signed
+addition images at the arithmetic anchor lie in a finite
+union of sums of two special surfaces of dimension at most
+four. In particular they avoid the generic point of the
+fivefold fibre at \(11=\epsilon=0\).
+The only remaining divisor there is the arithmetic one,
+since the normalized function has no \(\epsilon\)-order.
+Restriction to the anchor yields one and hence has Gauss
+valuation zero. Therefore the arithmetic order of \(F(z)\)
+at the generic point of the residue \(z\)-line is zero.
+The anchor twist changes coordinates by units at that
+generic point; the extension \(\epsilon^2=z-5\) is
+unramified there and does not change the normalized order.
+
+* Matching the characteristic-zero and arithmetic Tate profiles
+
+Use local coordinate \(t=z\) at zero and \(t=1/z\) at
+infinity. On either cusp use a marking parameter \(s\)
+with \(s^2=t\) (at infinity \(s\) is the inverse original
+marking). Work over \(R[[s]]\) for an unramified extension
+of \(\mathbf Z_{11}\) splitting the node data, with log
+structure from \(s=0\). The two traits in this comparison
+are the geometric \(s\)-adic trait and the arithmetic
+specialization with \(v_{11}(t)=1\); the latter has
+\(v_s(11)=2\) in the normalized marking-valuation units.
+The cubic at \(t=0\) is the six-node member at \(z=0\)
+and the ten-node member at \(z=\infty\). At infinity the
+marked cubic parameter is \(6s/(1-s)\), so the
+ten-node equations have smoothing parameter \(s\) times
+a unit exactly as for the ten-node chart on the
+reciprocal side at the fixed arithmetic target.
+In both cases the node positions and their joining lines
+form sections over the equisingular locus \(s=0\).
+The relative Hessians and smoothing coefficients are
+units at eleven. The split Fano charts at the two
+endpoints of a secant therefore give the common source
+chart \(ab=s,cd=s\), with optional unit changes.
+The target has split nodal chart of thickness six in
+\(s\)-units at zero and thickness two at infinity.
+The latter follows from the short discriminant of
+degree eleven after the standard minimal change
+\(x\mapsto t^2x,\ y\mapsto t^3y\).
+Uniform log chart and identity probe ([[file:eleven-toroidal.org][identity vertex]]),
+Unit node and fixed-radius degree calculations ([[file:eleven-transport.org][weighted endpoint charts]]).
+
+In the common log model each local target tropical
+coordinate has a character in the group completion of
+the source chart, modulo the period. The characters
+restrict to the same affine maps on the secant squares
+over the two traits. More explicitly, choose the
+strict étale chart at a closed secant section. Its
+generization on that section still sees the two
+unsmoothed endpoint nodes, and the restrictions of
+the two logarithmic equations and the character in
+that chart give the same integer coefficients and
+offset in \(s\)-units. Both traits have \(v_s(s)=1\);
+unit factors have valuation zero in both. Thus the
+maximal boxes of the transported addition images,
+including their offsets, agree. These boxes exhaust
+the codimension-one tropical zero walls, since the
+other source charts contain at most one annular
+variable, and coordinate pole walls agree as well.
+At a fixed-radius torus the local degree on a full-rank
+box is its integral monomial index. This is valid
+including inseparable degree and persists under the
+higher-order unit perturbations, as in the fixed-radius
+proof used for the original walls. Consequently the
+valuation profiles of the inversion norm differ
+only by a constant on the common torus: the
+distributional jumps agree under signed summation,
+and periodicity removes a residual affine term.
+The same comparison applies to mean valuations of
+\(F\) by dividing the mean of the norm by \(32\).
+
+The identity-vertex probe determines that constant.
+The toroidal proof excludes every horizontal component
+through the generic identity vertex at \(11=s=0\).
+At infinity it applies in the minimal \(t^2x,t^3y\)
+chart with period \(2s\); the source node charts are
+the ten-node charts just described, and the same finite
+unit-locus argument has dimension at most four.
+Thus near the probe \(F\) is an arithmetic uniformizer
+power times an \(s\)-power times a unit. The arithmetic
+order is zero by the anchor calculation above. The
+remaining \(s\)-power specializes with the same order
+on both traits. Divide valuations by two when passing
+to either \(v_{11}\) or \(v_t\). In these units
+\[
+   \overline v_{11}F(z_{\rm ar})=
+   \overline v_t F(z_{\rm cusp})
+\]
+at either arithmetic point with \(v_{11}(t)=1\).
+The two sides are means on the respective Tate
+circles. They are not in general equal to the
+identity-vertex order. Here the vertex comparison fixed
+only the constant of an otherwise nonconstant valuation
+profile.
+
+* Conversion at the target
+
+With \(N=3840\), a function-field mean \(M_t\) gives
+the log coefficient \(-M_t/(2N)\) in the height.
+At \(z=-11\) we use the cusp \(z=0\), with no canonical
+atom, hence arithmetic \(\overline v_{11}F(-11)=0\).
+The old original AA mean is also zero. Since multiplying
+by a scalar adds its valuation to the mean, this gives
+\(v_{11}(\lambda_{AA})=0\).
+
+At \(w=-729/11\) the cusp is infinity and
+\(v_{11}(1/w)=1\). The canonical AA coefficient
+\(82080\) of \(\log|1/w|\) gives
+\[
+ \overline v_{11}F(w)=-7680\cdot82080 .
+\]
+The one-way reciprocal isogeny \(a_w:E_z\to E_w\) sends
+the full trace \(B(z)\) to \(A(w)\), and hence its
+fivefold norm gives the AA divisor from the BB divisor.
+Use the corresponding norm-compatible choice of the
+individual BB frame. The norm multiplies the Haar
+mean valuation by \(243\). This follows by pulling the
+norm back under the isogeny and averaging the sum of
+the translates by all kernel elements. It makes
+no assertion that the identity Gauss point has a
+single preimage. The original BB mean is
+\(7680(496/45)\). Thus
+\[
+ v_{11}(\lambda_{BB})
+ =-\frac{7680\cdot82080}{243}-7680\frac{496}{45}
+ =-2678784 .
+\]
+The arithmetic correction to the canonical BB real
+entry is \(-(1744/5)\log 11\) from the frame conversion
+alone. The prescribed finite contribution is still
+\((496/45)\log 11\) in the original frame.
+One-way norm ([[file:diagonal-anchor.org][diagonal frame]]),
+Exact AA and BB Tate means ([[file:../../sections/green.tex][height normalization]]).
+
+* Why the chordal anchor alone does not fix five
+
+At five both \(z=-11\) and \(w=-729/11\) are smooth
+arithmetic points with good target and smooth marked
+sources, as in the original-content calculation. Their
+canonical AA Gauss orders equal the generic arithmetic
+order \(a_5\) of \(F\) on the \(z\)-line. The old
+diagonal frames have zero finite Gauss means there.
+Accordingly the two frame exponents are \(a_5\) and
+\(a_5/243\). The anchor argument above does not fix
+\(a_5\): \(z=5\) meets the cusp \(z=0\) modulo five,
+and its characteristic-zero elliptic fibre has
+\(j=32\cdot248^3/125\), nonintegral at five.
+The finite-inertia anchor below provides a different
+comparison at this prime.
+
+* The primitive chordal anchor at three
+
+Let \(t_{\rm cub}=3k\) at the chordal mark, so \(k^2-k-1=0\).
+At the nearby marked family the primitive equation is
+\(kP+Q'\) with \(k=2/(s_{\rm mark}-1)\).
+The parameter and both marks are integral near \(z=5\)
+and \(dk/dz\) is a unit. The matrix \(3M\), with \(M\)
+the binary-to-marked matrix of the secant calculation,
+is integral and has determinant \(-32(5k-8)\), a unit.
+Direct substitution into the primitive cubic gives
+\(16(k-2)\operatorname{Cat}\), again a unit multiple.
+The binary frame changes are integral on the binomial
+coordinate lattice. They are the coefficient changes in
+the degree-four divided-power representation, so an
+invertible binary frame gives an invertible change also
+in characteristic three.
+
+Use \(\epsilon^2=z-5\). The normalized binary branch
+equation is \(Y^2=G_{12}/1536=(G_{12}/3)/512\).
+In terms of \(k\), the primitive polynomial is
+\[
+ \frac{G_{12}}3=(1-2k)(p^{12}+1)-22(p^{10}+p^2)
+        +3(22k-11)(p^8+p^4)+44p^6 .
+\]
+Its degree-twelve discriminant reduces to \(2\) modulo
+three in \(\mathbf F_3[k]/(k^2-k-1)\), and its leading
+coefficient is a unit. Thus the hyperelliptic curve
+is smooth in this reduction. Over a trait, take two
+distinct central binary points outside the branch locus.
+The same four divided line equations are integral in
+the primitive frame and their endpoint linearizations
+are units when the two branch square roots are nonzero.
+Their mixed equations have the unit catalectic scale
+as coefficient. The implicit function argument
+therefore lifts both branches over every such trait.
+
+For the edge incidence use \(\ell_w=L_w/3\) and
+\(\ell_y=L_y/3\); its conic is \(\ell_w\ell_y=k^2x^2\).
+On the charts where \(\ell_w\) is a unit, rescale the
+ordinate to \(\widetilde r=3r_D/\epsilon\).
+Its central ratio to the chosen hyperelliptic branch
+is \(-4(k-1)/(1+p^2)^3\), a unit at the generic point.
+The normalized incidence quotient equation is
+\[
+ \widetilde r^2=\frac1{32}
+ \bigl((4-3k)v^3+(17-10k)v^2+(5-k)v+(3k-4)\bigr).
+\]
+Its discriminant is \((34-21k)/256\), a unit at three.
+Its leading and constant coefficients are units.
+Thus the central genus-two curve and its root elliptic
+quotient are smooth. The genus-two cover of the
+\(v\)-line uses the same \(v=U^2\), and both the
+degree-two maps in the central incidence construction
+remain separable. These good models use the
+generalized incidence equations, without dividing by
+three to complete a short Weierstrass square.
+Characteristic-zero chart and incidence formulas ([[file:secant.org][characteristic-zero secant]]),
+Primitive generic cubic ([[file:three-supersingular.org][models at three]]).
+
+Do the degree comparison before the final degree-three
+elliptic transport. The root star on the hyperelliptic
+Jacobian has polarization Gram matrix \(2(I+J)\)
+and degree \(192\), by the degree-four central edge
+maps. The homomorphism extends between the smooth
+abelian schemes and keeps its degree. Unlike at seven
+or eleven, its reduction need not be separable.
+Its connected kernel, if nontrivial, has order three
+and is \(\alpha_3\) or \(\mu_3\).
+
+The restriction of this isogeny to \(W_2\) is still
+generically degree one. A nonzero geometric
+translation preserving \(W_2\) would preserve the
+theta divisor \(W_2+W_2=W_4\), which has trivial
+translation stabilizer. This excludes separable degree
+larger than one. If the restriction were inseparable,
+the one-dimensional Lie algebra of the connected
+kernel would be tangent to \(W_2\) at its generic
+point. The invariant vector field then preserves the
+ideal of the reduced, integral \(W_2\). For either
+\(\alpha_3\) or \(\mu_3\), the distribution algebra
+is generated by this tangent operator; a stable ideal
+is therefore stable under the full group scheme.
+Preservation passes to the scheme-theoretic image
+\(W_2+W_2\) by flat base change. It would give a
+nontrivial finite group scheme stabilizing a principal
+theta divisor, again impossible. Thus a possible
+ambient inseparable degree contributes no multiplicity
+to this restriction.
+
+The central root image consequently has degree 240,
+the full degree of the generic root image. Positivity
+and specialization over each trait exclude extras or
+extra multiplicities, just as in the seven-adic
+degree comparison. The final degree-three transport
+extends between good target elliptic models and is
+finite. Applying it afterward preserves the required
+support dimension even if it is inseparable. Hence the
+AA addition supports avoid the generic fivefold over
+the arithmetic anchor. The anchor frame specializes
+to one, so its arithmetic Gauss order on the
+\(z\)-line is zero. Near \(z=-11\) the AA source is
+smooth over the arithmetic base at three and the
+target has good reduction. The original target frame
+has zero order there. This gives \(v_3(\lambda_{AA})=0\).
+Degree comparison in the root coordinates ([[file:eleven-transport.org][trait argument]]),
+[[file:denominator.org][Good target model]].
+
+For BB, the one-way norm still reduces the question
+to the AA good-model Gauss order at \(w=-729/11\),
+divided by \(243\). Here \(v_3(w)=6\), in the region
+of the collision of \(0\) and \(-27\). The anchor
+calculation fixes the generic arithmetic order of AA
+but does not compute the order on this reciprocal
+exceptional component. The smooth reciprocal target
+model at \(u=7\) alone does not give that comparison.
+
+* The dyadic diagonal relation
+
+The dyadic trait-catalogue and support argument also
+apply to the two equal-source addition images for AA.
+The valuation in the canonical AA frame is therefore
+constant on \(v_2(u-7)>1\), using the same fixed
+weighted abscissae for the Gauss probe. There is no
+charged base point in that disc. Deck invariance of
+AA, unlike mixed deck norm one, does not force that
+constant to be zero.
+
+The Fricke point \(r(7)=-27/7\) lies in the same disc,
+because \(r(7)-7=-76/7\) has valuation two.
+The degree-three elliptic norm between the good
+models multiplies the fivefold Gauss valuation by
+\(243\). This follows either by residue-field norms
+at the good Gauss point or by the Haar norm formula
+since at good reduction the canonical measure is
+the Gauss point mass. With both old original Gauss
+orders zero, the individual exponents satisfy
+\[
+ v_2(\lambda_{AA})=243\,v_2(\lambda_{BB}).
+\]
+The common scale is fixed by the [[file:two-diagonal-anchor.org][separate dyadic anchor]].
+[[file:dyadic-gluing.org][Dyadic support and finite flat gluing]].
+
+* Review of the eleven-adic comparison
+
+The profile match requires an actual common secant
+chart and its logarithmic Picard morphism over
+\(R[[s]]\). The character of that morphism in the
+group completion of the source monoid, modulo the
+period, is the datum to restrict to both traits.
+The ordinary node sections persist over \(s=0\), so
+the strict étale neighborhoods of the closed secants
+restrict to their characteristic-zero generizations.
+Eleven is not an additional log generator on this
+base: it is not invertible on the noncuspidal
+locus. Thus a transverse factor of eleven cannot
+enter the tropical character as an unnoticed shift
+when the arithmetic trait is substituted. Units in
+the chart remain units on either trait. This is
+why the affine offsets, as well as the slopes,
+are transported.
+
+Full-rank product boxes and the coordinate poles
+account for all codimension-one slope jumps of the
+inversion norm. Lower-dimensional images cannot
+contribute further jumps. The fixed-radius degree
+argument retains multiplicities even when an index
+is divisible by eleven. Equal jumps of periodic
+piecewise-affine functions give profiles that differ
+by a constant. The toroidal identity-probe result
+and the anchor arithmetic order fix this constant;
+neither identifies the profile with its value at
+the origin. The arithmetic conclusion uses the
+whole transferred profile. At three and five the
+primes divide the unit data or collide the base
+punctures, so this eleven-adic profile argument
+does not transport to those primes.
+
+* The finite-inertia anchor at minus twenty-seven
+
+Put \(r^6=z+27\). The involution \(r\mapsto-r\) acts
+as elliptic inversion on the central good model. Since
+the full trace before the signed projector descends
+to the \(z\)-line, specialization of its proper closure
+commutes with this involution. It follows that the
+specialized signed sum divisor is identically zero,
+by pairing terms under simultaneous inversion as in
+the chordal anchor argument. None of the vertical charge
+of the individual frame is at this point. Restriction
+of the rational function therefore gives a constant
+\(c\in\mathbf Q^\times\), with
+\[
+             \log |c|=-7680\,h_{AA}^{\rm ind}(-27).
+\]
+The good model over the totally ramified sixth-root
+trait has residue field \(\mathbf Q\). Its special fibre
+is geometrically integral, so a function with zero
+divisor restricts to a rational constant there. If a
+further coefficient extension is used to split the
+marked sources, uniqueness of the good abelian model
+makes this residue Galois invariant. The [[file:integral-frame.org][finite-order lemma]] constructs this rational function
+before evaluating at the cusp. Its comparison with a common tensor power
+on the projective base fixes the order at infinity. The mass \(82080\) at
+infinity is in height units. The function logarithm is \(-7680\) times
+the height.
+Integral principality and normalization ([[file:../../sections/green.tex][height normalization]]),
+[[file:diagonal-anchor.org][Specialization of the signed cycles]],
+Product pure limit ([[file:limits.org][product limit]]).
+
+For every prime \(p\ge5\), the regular chart with parameter
+\(r\) near \((p,r)\) has a good elliptic model. In the
+short coordinates obtained by removing the invertible
+sixth- and fourth-power scalings of six, put \(d=z-5\).
+Twisting the short denominator model by \(d(z+27)\)
+and then dividing the coordinates by \(r^2,r^3\)
+gives
+\[
+ Y^2=X^3-\frac{d^2(z+243)r^2}{48}X
+                  +\frac{d^3(z^2-486z-19683)}{864}.
+\]
+Its discriminant is \(d^6z^3\), a unit on the indicated
+chart. The marked square roots of \(z\) are étale
+there. The root edge has good reduction as well, by
+the prime-to-\(p\) elliptic three-isogeny. The kernel of
+the five-axis isogeny is contained in the six-torsion,
+which is finite étale on this chart, and extends as
+an étale subgroup after strict henselization.
+The quotient abelian scheme carries the generic
+principal polarization by extension of the polarization
+homomorphism. On the central section its characteristic-zero
+polarized product isomorphism extends along the
+arithmetic trait after a finite extension, by good
+reduction on both sides. Thus the arithmetic closed
+fibre is a polarized product too.
+[[file:denominator.org][Short model before the twist]],
+[[file:dyadic-gluing.org][Axes isogeny and product support argument]].
+
+On every trait through that closed point, the special
+surface retains its minimal class on this product. Each
+coordinate pair has total projection degree one. By
+positivity every component dominates a pair, hence is a
+degree-one translate of a graph. The origin component
+and the affine \(A_5\) orbit pin a finite list of allowed
+translates uniformly over all traits. Here the action on
+pairs is transitive because its faithful product action
+embeds into five-letter permutations (the elliptic
+automorphism groups are solvable). The affine translations
+extend as rational sections over the regular chart,
+as in the dyadic proof. Applying its same trait selection
+argument gives closed AA sum-image support of dimension
+at most four. The generic point of the fivefold over
+\((p,r)\) therefore sees only the arithmetic order \(a_p\)
+and the order zero along \(r=0\). Restricting the local
+unit after removal of the arithmetic factor gives
+\[
+                     v_p(c)=a_p\qquad(p\ge5).
+\]
+In particular the common conversion order at five is
+\(v_5(c)\) for AA and \(v_5(c)/243\) for BB. The chordal
+arguments on the AA line give \(a_p=0\) for every
+\(p\ge7\), including eleven. Thus the absolute value of
+\(c\) is a positive \(\{2,3,5\}\)-unit with integer
+exponents. This support bound leaves the two wild-prime
+exponents open. The displayed regular chart is not a
+good model at two or three. The dyadic target disc
+does not contain the anchor. The equation \(z=-27\)
+gives \(u^2=27\), and both roots have \(v_2(u-7)=1/2\)
+since \(v_2(27-49)=1\). At three the reciprocal target lies
+in the depth-six portion of the collision and its good
+model does not identify the arithmetic order across
+the intervening components.

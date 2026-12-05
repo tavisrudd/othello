@@ -1,0 +1,14 @@
+  461 flake.nix
+  567 flake.lock
+  979 replay.sh
+  829 rank.rs
+ 5480 saturation.py
+  626 twist.gp
+  722 saturation.txt
+ 3460 tate-minors.py
+  466 tate-minors.txt
+ 4079 torsion.py
+  468 torsion.json
+ 4438 dyadic.py
+  461 dyadic.txt
+23036 total

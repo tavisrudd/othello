@@ -1,0 +1,116 @@
+#+title: Good-prime content of the canonical mixed target scalar
+#+date: 2026-12-04
+
+* Outcome
+
+The Macaulay argument below bounds the mixed target scalar support by {2,3,7,11}. The separate smooth characteristic-three models ([[file:three-supersingular.org][models at three]]) and chordal specialization at seven ([[file:eleven-transport.org][trait argument]]) reduce it to {2,11}. Six exact maximal minors per marking and four finite-field ranks certify smoothness of the two source cubics outside this list. This includes p=5, where the signed sums still use integer multiplicities. The uncomputed exponents affect the archimedean answer through log|λ|/7680. Integer and finite-field certificate ([[file:../green/certificates/target.txt][target frame certificate]]).
+
+* The geometric criterion
+
+Work locally at a prime p and at both sections u = ±7. Suppose:
+
+1. the marked cubic families for both traces are smooth and projective,
+   and their relative Fano schemes are smooth and proper of pure relative
+   dimension two, over a regular integral Noetherian base neighborhood stable under
+   σ:u↦−u;
+2. the target is an abelian scheme of relative dimension five there, the
+   marking cover is finite étale, and the transported, based star maps are
+   rational maps of the indicated generic families to that abelian scheme;
+3. the horizontal signed addition-image divisors are formed by proper
+   pushforward from products of those relative Fano schemes, with the actual
+   trace and isogeny multiplicities, and the chosen norm-one function has no
+   extra rational-base vertical divisor through u = ±7.
+
+A rational map from a regular Noetherian source Y to the given abelian scheme extends here. Pull the dual abelian scheme back to Y and take the rigidified Poincaré line bundle associated with the rational section on the domain of definition. The total dual scheme is regular, so the closure of a Cartier divisor for the bundle extends it as a line bundle. Rigidify using its restriction at the zero section. The homomorphism from the dual scheme to its dual associated with the extended line bundle is zero on the dense open and hence everywhere by flatness and separatedness. On each geometric fibre the bundle is therefore algebraically trivial. Relative duality now gives the section over Y. This argument uses regularity of Y, which follows from smoothness over the regular arithmetic neighborhood. The version of Weil extension that starts with a map on a fibrewise dense open would require verifying that hypothesis separately. [[https://math.stanford.edu/~conrad/249CS15Page/handouts/abvarnotes.pdf][Conrad, Abelian Varieties, §3.3, for the fibrewise criterion]].
+
+For a line on a smooth cubic threefold, its two-dimensional normal bundle is the kernel of the surjection from three copies of O(1) to O(3). It has degree zero and its summands have degree at most one. Hence it has zero first cohomology. The Grassmannian equations for the Fano scheme are transverse, including over the residue field. This gives the smooth projective Fano family used above.
+
+Let Z be the fivefold fibre over the codimension-two point (p,u = 7), and
+η_Z its generic point in the total abelian scheme. A product of two Fano
+surfaces above that point has dimension four. The image of its proper
+addition map has dimension at most four, including after specialization;
+the same is true for every signed summand and its closure by properness.
+No such horizontal component contains η_Z. This is a dimension bound on
+the image of the *special fibre of the proper source*, not the false claim
+that a general horizontal divisor cannot contain a codimension-two fibre.
+
+The rational norm-one identity f_can(u) f_can(−u) = 1 holds as an equality
+of functions on the integral total space. The irreducible divisor above p
+is σ-stable, so its order is its own negative and hence zero. Other possible
+rational-base divisors through η_Z are excluded by hypothesis 3. Thus the
+principal divisor of f_can has no component through η_Z. The regular
+local ring O_{X,η_Z} then makes f_can a unit there. Its restriction to
+u = 7 has zero Gauss valuation at p. The original function f_7 has zero Gauss
+valuation at odd good primes. Therefore, from f_can|₇ = λ_AB f_7,
+
+  v_p(λ_AB) = 0.                                             (1)
+
+This proof does not say that every scalar specialization is a unit: the
+proper source, purity, and absence of other vertical base components are
+essential. It also does not apply directly at an elliptic bad-reduction
+place or at a nonsmooth cubic.
+
+* Explicit arithmetic audit at the target
+
+Put s² = −11. The two marked parameters are s and 27/s. At the target
+z = −11 and w = −729/11. The known characteristic-zero singular z-values
+of the cubic pencil are 0, 5 and −27. Their differences at the two marked
+values have numerators supported on
+
+  z(z−5)(z+27): {2,11},
+  w(w−5)(w+27): {2,3,7,11}.
+
+The elliptic target has bad primes 2 and 11. The marking cover and source
+trace introduce 2 and 11; the degree-three isogeny and reciprocal twist
+scale c = −21/11 introduce only 2,3,7,11 in the usual formulas. The
+projector denominator 120 adds 5 when working with rational projected
+cycles. The 24-scaling between Weierstrass models introduces only 2 and 3.
+These are candidate exceptional primes, not by themselves a complete
+smoothness proof.
+
+For the explicit incidence chart of the edge construction ([[https://doi.org/10.5281/zenodo.24802771][Selmer paper, §2]]), the parameter
+is t = 6/(a−1) and m = t²+3t+9, where a is s or 27/s. The cubic
+f(v) used for the genus-two incidence curve satisfies the exact identities
+
+  [v³]f = −f(0) = t(t+6)(t²−3t−9)/m³,
+  disc_v(f) = (t²−3t−9)^4 (7t²+3t+9)^2/(t^8 m^6).
+
+Reducing their numerators and denominators modulo s²+11 and taking norms
+shows that the first marking uses no primes outside {2,3,11}; the reciprocal
+marking uses no primes outside {2,3,5,7,11,29,37}. In particular 29 enters
+through the reciprocal z+3 factor in m and the elliptic scaling, and 5,37
+occur in the chosen reciprocal t-chart. These primes can be chart artifacts;
+the list is deliberately conservative. The formula lets the norm check be
+repeated directly, and no p-adic wall computation is used.
+
+At 23, 31 and 59 the exact matrix test below gives smooth source fibres
+for all four markings. Openness and the normal étale marking base give
+a neighborhood of the two target parameters. Weil extension and the
+dimension argument therefore give
+
+  v₂₃(λ_AB) = v₃₁(λ_AB) = v₅₉(λ_AB) = 0.
+
+The comparisons for the other types of target fibre are in the
+[[file:eleven-integral-comparison.org][eleven-adic proof]] and the
+[[file:dyadic-gluing.org][dyadic proof]].
+
+* Integral Macaulay certificate
+
+Put b=(1+√−11)/2, so b²=b−3. At the first marking use t=−b and at the reciprocal marking t=(6b−3)/(14−b). Use the homogeneous numerator and denominator of the latter directly, so the reciprocal t chart includes infinity. Their coefficients have no common geometric prime above p outside {2,3,11}, since their original ratio is 6s/(27−s) with s²=−11. Produce the 350 by 210 matrix of the five first partial derivatives multiplied by the quartic monomials. Entries are expressed in the integral basis 1,b. Restriction of scalars gives a 700 by 420 integer matrix for each marking. Surjectivity onto all degree-six polynomials over a residue field excludes a projective common zero of the partials. Surjectivity on restriction of scalars suffices simultaneously in every residue field of the quadratic order at p, including both conjugate markings.
+
+The [[file:check-target-smoothness.py][portable checker]] selects six
+maximal minors by row reduction modulo 23 after fixed permutations,
+computes their determinants over the integers, and factors their gcd.
+For each gcd prime outside {2,3,7,11} it checks rank 420 directly at
+that prime. This proves smoothness at all primes outside {2,3,7,11},
+including the chart primes 29 and 37. The [[file:target-smoothness.txt][transcript]]
+records the gcd factorizations and rank checks. The extension argument
+then gives the morphisms, and equality over the generic fibres fixes the trace.
+
+Over the local base at u=±7 the marking cover s²=z is étale away from 2,3,7,11, and the polynomial Weierstrass target is smooth there by its displayed discriminant. The reciprocal trace uses 27/s. The signed projectors are used in their integer-sum presentation for the rational function, so their eventual height denominator imposes no extra residue characteristic exclusion. Thus
+
+  |λ_AB| = 2^a 3^b 7^c 11^d,   a,b,c,d integral.
+
+This is a support bound. It supplies no upper bound on the four exponents. In particular it does not promote the canonical-frame height to a number in the prescribed target frame.
+
+Run =bash replay.sh= from this directory to regenerate the matrix transcript.

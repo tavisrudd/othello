@@ -1,0 +1,156 @@
+#+title: Dyadic comparison with the finite-inertia AA anchor
+
+The individual AA Gauss order on the closed disk
+\(v_2(z+27)\ge4\) is zero, since the disk contains the
+normalized chordal anchor \(z=5\). The constant \(c\) at
+\(z=-27\) is therefore a dyadic unit. In the original
+target frames this gives
+\[
+ v_2(\lambda_{AA})=v_2(\lambda_{BB})=v_2(c)=0.
+\]
+The proof uses a common abscissa probe normalized by the short
+discriminant. All elliptic and Jacobian fibre assertions below
+are geometric, after finite extensions of the traits.
+
+* Fixed good Weierstrass coordinates on the disk
+
+Put \(q=v_2(z+27)\) and \(d=z-5\). Then
+\(v_2(z)=0\), \(v_2(d)=q\) for \(4\le q<5\),
+\(v_2(d)\ge5\) at \(q=5\), and \(v_2(d)=5\) for
+\(q>5\). The root and quotient elliptic invariants are
+\[
+ j_R=\frac{(z+27)(z+3)^3}{z},\qquad
+ j_C=\frac{(z+27)(z+243)^3}{z^3}.
+\]
+Each has valuation \(q+9\), so the two elliptic curves
+have potentially good supersingular reduction. Consider
+a good integral generalized Weierstrass equation. If
+\(v_2(a_1)<1\), then its \(b_2=a_1^2+4a_2\) has
+order \(2v_2(a_1)\), and \(c_4=b_2^2-24b_4\) has
+order \(4v_2(a_1)<4\). In fact the good \(c_4\) has order
+\((q+9)/3>4\). Thus \(a_1/2\) is integral and a change of
+ordinate removes \(a_1\). Translate the abscissa to
+remove \(a_2\), using that three is a unit. The result is
+\[
+                 Y^2+hY=X^3+\kappa X+\ell.
+\]
+Here \(h\) is a unit, and \(c_4=-48\kappa\) shows
+\(\kappa\) is in the maximal ideal. A constant
+ordinate translation can remove \(\ell\) after an
+étale extension, since the derivative of the equation
+for the translation is a unit.
+
+Let \(U^6=\Delta_{\mathrm{short}}\) for the chosen original
+short elliptic equation. Its abscissa changes to
+\(X=x_{\rm short}/U\) on the good model with discriminant
+one. Indeed \(b_2=0\) and both completed-square
+equations are short, so there is only scaling.
+Starting from any good equation above, the remaining
+scaling needed to achieve discriminant one is a unit
+scaling. A further finite extension gives the needed
+square and sixth roots. The reduced equation is then
+always \(Y^2+Y=X^3\), since \(\bar h^4=1\) forces
+\(\bar h=1\). This holds in the actual coordinate
+\(x_{\rm short}/U\) for each choice of the sixth root.
+[[file:denominator.org][Quotient invariants and short discriminant]].
+
+* Finite flat product and affine orbit
+
+On the good quotient elliptic curve, the formal
+two-torsion interpolation of the dyadic gluing proof
+applies to this equation over each trait. It extends
+either generic rotation on the nonzero two-torsion
+points and specializes to the corresponding rotation
+on the nonreduced two-torsion. The quotient-axis
+three-line is finite étale. Its short abscissa is
+\(-9(z-5)(z+27)\) and the short discriminant is
+\(6^{12}(z-5)^6z^3(z+27)^2\). Hence its normalized
+abscissa has valuation \(2q/3-2>0\). Its reduction is
+precisely the three-line at \(X=0\), the kernel of an
+elliptic rotation minus one. Thus both kernel
+specializations are the Tao kernels, giving the
+polarized product for every trait in the disk.
+[[file:dyadic-gluing.org][Formal interpolation and product polarization]].
+
+The raw root ordinates are the two formulas used at
+three. Here \(v_2(s-3)=v_2(s+3)=1\), because their
+product is \(z-9=(z+27)-36\), of order two, and
+their difference has order one. The ordinate
+parentheses are
+\[
+  (z+27)(z+8s+3)-128s,\qquad 128+(z+27)(z-5).
+\]
+Both have order seven, since \(z+8s+3=(z+27)+8(s-3)\).
+Thus each raw ordinate has order nine. An affine
+integral point on the good model would have original
+short ordinate of order at least
+\[
+        v_2(\Delta_{\mathrm{short}}(R))/4-1
+           =2+3v_2(d)/2+q/2\ge10 .
+\]
+The subtracted one allows for completing the square.
+So both points reduce to the origin, including after
+negating the marking. This confines the affine orbit
+translations under the star map to a fixed finite
+list, and their Jacobian lifts to the corresponding
+finite inverse images under the star isogeny.
+The same minimal product-degree argument as at three
+therefore gives a fixed finite list of possible
+special source surfaces and sum-images. The root-to-quotient
+elliptic three-isogenies have finitely many possible
+reductions on the fixed normalized product: their kernels
+lie in the fixed three-torsion and target identifications
+differ by a finite automorphism group. The linear star
+maps likewise have bounded polarization degree and hence
+only finitely many matrix entries in the definite elliptic
+endomorphism lattice. All these sum-images have dimension
+at most four.
+[[file:three-supersingular.org][Orbit translations and trait support]].
+
+* A rational probe with constant Gauss order
+
+Take the norm of the AA function under the 32 coordinate
+inversions, which is rational in the five short abscissae.
+Evaluate it at \(x_j=U\xi_j\) over the Gauss coefficient
+field with five independent residues \(\bar\xi_j\).
+This gives a rational function on the finite discriminant
+cover of the base. For any trait with \(q\ge4\), the
+special normalized coordinates are exactly \(\bar\xi_j\)
+on the fixed good model from above. The list of possible
+proper special sum-images is defined over the algebraic
+closure of the constant residue field, even when the
+parameter itself depends on the Gauss residues.
+The independent abscissae avoid their finite abscissa
+images. Thus the probe meets neither a zero nor a pole
+of the horizontal function anywhere in the disk where
+the characteristic-zero sources are smooth.
+
+At the two exceptional characteristic-zero points
+\(z=5,-27\) contained in this disk, the AA function has
+zero base order and its good-twist residues are the
+constants one and \(c\), respectively. The discriminant
+scaling is exactly a good short scaling also in the
+characteristic-zero local traits at those two points.
+The same probe is generic there and the inversion norm
+has residues one and \(c^{32}\). Thus those points do not
+add any zeros or poles of the evaluated function.
+
+Take the function-field norm of this evaluated function
+from the discriminant cover to the base. There are no
+zeros or poles in the closed disk, by the preceding
+avoidance at all points over it. Factoring a rational
+function over an algebraic closure of the Gauss
+coefficient field now shows that its valuation is
+constant in the disk: the distance to every zero or pole
+outside a closed disk is constant on the disk.
+Each conjugate of the generic probe gives the same
+Haar order, so the function-field norm merely multiplies
+it by the cover degree, in addition to the factor 32
+from coordinate inversion. Its value at \(z=5\) has
+valuation zero, so the constant valuation is zero, including
+at \(z=-27\). This proves
+the stated dyadic comparison. At the target the old frame has
+zero finite Gauss order, and the reciprocal AA point
+has \(v_2(z+27)\ge4\) as well. The reciprocal norm
+therefore divides the same order by \(3^5\).
+[[file:diagonal-arithmetic.org][Finite-inertia anchor and target conversions]].

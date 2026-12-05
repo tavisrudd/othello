@@ -1,0 +1,439 @@
+#+title: Integral comparison for the exceptional-line degree at eleven
+
+This note proves the smooth-open and junction inputs to the
+[[file:eleven-integral-comparison.org][exceptional-line comparison]].
+
+On the smooth part of the exceptional line, proper pushforward
+and refined specialization give the actual signed addition
+divisor. Its abscissa intersection uses \(32N\) times the
+ordered pairing, where \(N=3840\). At the junction
+\(z=5\), both chordal smoothing parameters vanish on the
+same divisor upstairs, and the binary and genus-two branch
+discriminants are units at eleven. The compactified comparison adds the boundary tests at the four
+punctures and identifies the algebraic trace. The integer degree
+bound then makes the residue calculation decisive.
+
+* Smooth specialization and the projection factor
+
+Restrict to the locus of the exceptional \(z\)-line on which
+both marked Fano surfaces and the elliptic target are smooth.
+Work étale locally on the base and retain both markings.
+Over this locus the proper pair sources have relative
+dimension four. Restriction of their fundamental cycles
+commutes with the proper pushforward under the sum maps
+by refined Gysin base change. The images cannot acquire a
+whole fibre of the elliptic fifth power, since that fibre
+has dimension five. Thus this step gives the actual
+specialized signed cycle with its multiplicities. It does
+not require finding equations of the signed divisor.
+
+Write \(T_{AB}=\sum_g\chi(g)m_{g*}(V_A\times V_B)\)
+before passage to abscissae and let \(q\) be the map to
+the five abscissae. Negation commutes with \(q\), so the
+horizontal divisor of the inversion norm is \(2q_*T_{AB}\).
+The ratio \(P(u,Z)/P(-u,Z)\) represents its half and hence
+uses \(q_*T_{AB}\). A generic abscissa point pulls back to
+the product of the degree-two point classes on the five
+elliptic fibres, giving the factor \(32\). The signed sum
+extracts one cross term in each slot. The \(5!\) terms
+cancel the polarization factorial. Regrouping by source
+takes ten transpositions, with positive sign. The
+self-adjoint idempotent \(\Pi\) can be inserted on both
+sources, giving precisely \(N\) times the ordered cup of the
+projected classes. This determines the sign relative to the
+ordered cup with the pairing \(Q\) of the
+curvature calculation ([[file:../../sections/green.tex][Green transport]]). A local
+primitive residue formula must still be matched to the
+orientation of that ordered cup and to its Tate trace.
+In particular the norm factor and N are both units
+at eleven.
+
+On the smooth open, a moving abscissa divisor in slot \(i\)
+has class \(2[0]+\pi^*L_i\), where \(L_i\) accounts for the
+base twisting of the relative degree-two linear system. In
+the product, a term involving \(\pi^*L_i\) is independent
+of the second source coordinate in slot \(i\) after pullback.
+Pairing \(g\) with the sign reversal in its output slot \(i\)
+fixes this term and reverses the character. It cancels.
+This treats all base twists of the smooth abscissa system.
+
+* The chordal junction and a moving probe
+
+Near the junction with the original special component set
+\(d=z-5\). The exact equations are
+\[
+ Td=-704,\qquad w-5=-u^2d/z .
+\]
+Both chordal smoothing parameters are therefore associates.
+On adjoining a square root of \(d\) and splitting units,
+the two marked chordal charts use the same transverse
+parameter. At eleven the two values of \(t_0\) are \(1,2\).
+The binary branch form from the
+integral chordal chart ([[file:eleven-transport.org][trait argument]])
+reduces to \((3-2t_0)(p^{12}+1)\). Its leading coefficient
+and its derivative at each root are nonzero. The incidence
+discriminant numerator \(34-7t_0\) and the leading ordinate
+multiplier \(-4(t_0-3)/9\) are units. The reciprocal target
+scale \(3u/z\) is also a unit at the junction.
+
+The good model there uses \(X/d\) for the abscissa.
+The fixed constant short abscissa probe used at \(z=0\)
+does not stay generic in that chart. One can instead use a
+deck-even moving probe
+\[
+ X_j=36(z-5)(z+27)(\xi_j+1/12)
+\]
+from the [[file:denominator.org][generalized Weierstrass
+frame]]. Its local points remain generic in the good model
+at the chordal junction and in the minimal multiplicative
+charts. At the generic point of the exceptional
+line, multiplying the independent abscissae by nonzero
+rational functions of \(z\) preserves the Gauss valuation.
+Deck evenness also keeps the order on the original special
+component zero. This makes such a probe available for a
+new degree computation even though it does not justify
+dropping the junction contribution in the original
+constant-probe calculation. To prove the moving probe
+has no junction contribution, use the generic secant
+lifts and degree exhaustion of the integral chordal
+chart on each source. The marked arithmetic base
+\(R[[T,\epsilon]]/(T\epsilon^2+704)\) is regular, so the
+based translations extend. The endpoint square roots,
+catalectic scale, and normalized incidence data are
+units. The central star isogeny degrees \(192\) and
+\(6^6\) are prime to eleven. The argument on a trait
+through the junction thus uses two central surface
+supports, of combined addition-image dimension at most
+four in the smooth target. This suffices for generic
+probes there.
+
+At \(z=0\) the logarithmic
+identity-vertex argument ([[file:eleven-toroidal.org][identity vertex]]) excludes a local term for a
+properly normalized generic probe. At infinity the reciprocal
+parameter exchanges the two cubic markings, so the
+uniform node charts are the same after the marking
+cover. The target minimal chart obtained by
+\(X\mapsto X/z^2\) has discriminant of order one in
+\(1/z\) and unit \(c_4\). The same log argument applies
+with the resulting node thickness on the cover. At \(z=-27\),
+\(w+27=27(z+27)/z\), so a common type-II cover is available.
+On \(r^6=z+27\), the good short model uses
+\(X/r^2\), so the generalized Weierstrass probe above
+specializes with abscissae zero there. A single probe
+generic at all four punctures is available on this
+degree-six cover:
+\[
+       X_j=(r^6-32)r^2(a_jr^4+b_j),
+\]
+with independent residual parameters \(a_j,b_j\).
+At type II, \(X_j/r^2\) specializes to \(-32b_j\).
+At the chordal point, \(X_j/(z-5)\) is generic. At
+\(z=0\) the short abscissae are finite and generic, and
+at infinity \(X_j/z^2\) specializes to \(a_j\).
+This polynomial has no extra finite poles. Its abscissae
+remain deck even. At the generic exceptional point the
+cover is unramified with residue degree six, and the
+abscissa substitution preserves the Gauss valuation.
+The pulled-back intersection degree is divided by six
+in the projection formula. The exact joining-chart computation at
+type II has unit pivots at eleven. With
+\(7t^2+3t+9=0\) over the unramified quadratic residue
+field, the cusp coordinate Gram determinant reduces
+to \(8+2t\), the polar pivot to \(1+6t\), the two
+residual quadratic pivots to \(7+t\) and \(4t\), the
+corrected endpoint cubics to \(8+5t\), and the pencil
+smoothing value to \(2+t\). The independent incidence
+rank tests reduce to \(5+6t\) and \(7+6t\).
+Weighted joining chart ([[file:check-cusp-hessian.py][cusp Hessian checker]])
+Incidence rank test ([[file:check-cusp-incidence.py][joining-pair checker]]).
+Uniform exhaustion also needs the rational limiting
+incidence maps over the arithmetic base. Their
+characteristic-zero coset identities must spread as
+identities of maps, since a zero differential alone
+does not exclude an inseparable map in characteristic
+eleven. The good upstairs abelian model can be obtained
+from the dual kernel of the prime-to-eleven star isogeny
+after splitting torsion étale. The remaining step for
+exhaustion is to lift the reduced charts through this
+model and match the central cycle degrees. The smooth specialization calculation
+does not by itself establish these compactification steps
+or the identification of the compactly supported Leray
+classes with the reconstructed parabolic source.
+Use the exact geometric differential established by
+the [[file:filtered-cycle.org][filtered cycle-class proof]]
+and the [[file:denominator.org][denominator and separation
+proof]], with its algebraic Tate convention.
+
+* Trace sign and compactification criterion
+
+Write a Leray representative base first, as \(dt\otimes
+\theta_A\), with \(\theta_A\) of relative degree five.
+The ordered addition intersection uses the coefficient
+cup \(Q_{\rm fib}(\alpha\wedge\beta)\), with positive
+sign. The sixfold cup of the two degree-six classes is
+its negative: moving the second base one-form past the
+first relative five-form takes five transpositions. On the
+base, take local primitives \(\nabla f_A=\alpha\) on the
+puncture annuli. Replacing \(\alpha\) near each puncture
+by \(\alpha-\nabla(\chi f_A)\), with \(\chi=1\) toward
+the puncture, represents the compactly supported lift.
+Stokes with clockwise inner boundaries gives
+\[
+ \operatorname{Tr} Q_{\rm fib}(\alpha_c\wedge\beta)
+       = \sum_p\operatorname{Res}_p Q_{\rm fib}(f_A,\beta).
+\]
+The same sign is obtained from the compact-support Čech
+formula. The good frame \(e=dX/(2Y),f=Xe\) has
+\(Q_E(e,f)=1\): for \(t=-X/Y\) at the origin the
+residue of \((\int e)f\) is one. The unhalved
+\((dX/Y,X dX/Y)\) frame has pairing four and would
+scale the five-fold unit pairing by \(4^5\).
+
+If the compactified intersection agrees with the
+parabolic extension, the formula in the good frame is
+\[
+ m_+=32N\sum_p\operatorname{Res}_p Q_{\rm fib}(f_A,\beta).
+\]
+For the lifted probe the cover multiplies both degree and
+trace by six before division. The inversion norm of the
+family function has order \(2m_+\); this factor does not
+enter the formula for \(m_+\) itself.
+
+Equality here also requires control of the comparison
+class at the multiplicative boundary. On a common
+proper model, the signed product of the five graph
+abscissa classes and a compactly supported extension
+of the cross correspondence agree on the smooth open.
+One must show the difference supported on the boundary
+pairs trivially with the extended pair-source cycle,
+or compute its degree. The absence of a direct
+intersection with the generic identity-vertex probe
+does not imply this: after compactifying addition,
+the smooth-open theorem of the square can differ
+from its chosen extension by toric component terms.
+For example, on an \(I_n\) elliptic fibre the negative
+intersection matrix of the \(n-1\) nonidentity
+components has inverse
+\(M_{ab}=\min(a,b)-ab/n\). Distinct sections on the
+same nonidentity component can have zero geometric
+intersection there but nonzero correction when their
+divisors are made orthogonal to the components.
+The formula follows by taking the second difference
+in \(a\) with zero endpoints \(0,n\). This example
+only shows why graph avoidance is insufficient for
+the comparison. After a potentially good cover the abelian
+theorem of the square applies on the full smooth
+model, and base line twists cancel slot by slot.
+
+One possible global comparison is to pass to full
+prime-to-eleven level, average the moving probe over
+the translations in each factor, and use the Scholl
+projector on a Kuga–Sato model. At the generic
+exceptional point each translated probe still measures
+the same Gauss valuation. In the smooth open, after
+splitting the abscissae into points on a further finite
+cover, incidence with the moving probe is a graph of a
+translation composed with \(-g\). Its action on the
+parabolic local system is the stated sign and
+permutation action. The torsion average and signed
+projector give the parabolic summand on the modular
+compactification. Applying this to the arithmetic
+degree needs a common model on which graph
+intersection agrees with the logarithmic incidence
+condition at the boundary. The log Picard diagonal
+provides a finite comparison locus but does not by
+itself establish equality of ordinary refined Gysin
+intersections with their logarithmic counterparts.
+[[https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf][Scholl,
+Motives for modular forms]].
+
+* Finite extraction once an integral congruence is known
+
+Let \(D=\deg_uP(u,Z)\) in the original constant abscissa
+chart. Evaluate at independent Gauss abscissae and scale
+by a constant so that the coefficient content of
+\(P(u,\xi)\) at eleven is zero. Let \(u_*\) be the exact
+11-adic root of five above the positive exceptional center.
+Translation by \(u_*\) preserves content, so write
+\(P(u_*+v,\xi)=\sum_{i=0}^D c_iv^i\), with all
+\(v_{11}(c_i)\ge0\) and at least one zero. The ordinary
+blowup at \((11,v)\) computes the valuation
+\[
+ \min_i\bigl(v_{11}(c_i)+i\bigr)\in[0,D].
+\]
+The exceptional coordinate \(v/11\) is transcendental over
+the Gauss residue field of the coefficients, which excludes
+cancellation among the initial terms. The same argument
+applies to \(P(-u,\xi)\), and their common scaling
+cancels. Consequently \(|I\cdot E_+|\le D\). An exact
+congruence for \(I\cdot E_+\) modulo \(11^k>2D\)
+determines its integer value uniquely. An upper bound for
+\(D\) suffices. If the comparison also yields integrality
+of the quotient by \(32N\), the bound for that quotient
+is \(\lfloor D/(32N)\rfloor\).
+
+* Boundary orthogonality from a vanishing weighted tropical surface
+
+The original wall proof ([[file:toric-orthogonality.org][weighted boundary calculation]])
+identifies the first six-node surface with an inversion-invariant
+weighted tropical cycle. Its based squares cover subtori with
+the recorded lattice multiplicities. This is stronger than the
+zero mixed Haar mean. It implies zero weighted tropical cycle
+after the odd projection of that surface. The reciprocal
+marking puts the six-node surface in the other slot at infinity.
+Transport to the equal-characteristic exceptional line uses the
+same uniform node charts with trivial log structure on eleven.
+The characteristic monomial maps are then functions of the
+node boundary alone. Their slopes, offsets and residual degrees
+must be transported as weighted cycles through these charts.
+
+Here is a local test for the consequence of that equality.
+Use a regular simplicial Mumford subdivision fine enough that
+the star of each vertex is embedded modulo the period lattice.
+Let \(E_v\) be the toric component at the vertex \(v\), and
+let \(C\) be a surface cycle. Products of toric divisor classes
+span the degree-four cohomology of \(E_v\). Each test line
+bundle on \(E_v\) is described by a piecewise linear function
+on its fan. Prescribe the corresponding values at the
+neighbors of \(v\), choose values at the remaining vertices,
+and interpolate on simplices. After clearing denominators the
+result is a vertical model line bundle extending the test
+bundle. Model functions for the component divisor and the
+two test line bundles are thus piecewise linear on the same
+skeleton.
+[[https://gubler.app.uni-regensburg.de/Publikationen/arXiv2tropical.pdf][Gubler,
+Proposition 6.6]].
+
+Let \(h_v\) be the model function for \(E_v\) and
+\(L_1,L_2\) the two model line bundles. The model
+intersection \(i_v^*[\overline C]\cdot L_1|_{E_v}
+\cdot L_2|_{E_v}\) is the integral of \(h_v\) against
+the mixed Chambert–Loir measure of \(L_1,L_2\) on
+\(C\). At a generic branch of a surface component
+the coefficient of \(h_v\) is the order of \(E_v\)
+divided by the order of the base parameter. The measure's
+multiplicity supplies the latter order, giving exactly
+the ordinary vertical intersection multiplicity.
+On torus charts these model metrics and functions are
+pulled back from the displayed piecewise linear functions.
+The equality of the measure with the product of first
+Chern delta-forms expresses the integral using the
+weighted tropical cycle. Thus \(\operatorname{Trop}(C)=0\)
+makes every such toric degree zero.
+[[https://arxiv.org/pdf/1406.7637][Gubler–Künnemann,
+Theorem 10.5]].
+
+An equivalent numerical check on a transversal
+Mumford subdivision is the orbit-closure formula.
+Components of the surface special fibre are the fixed
+orbit closures for codimension-two cells. Their
+multiplicities are sums of the transverse lattice
+indices. Restriction to a specified ambient component
+weights each summand by the value of its piecewise
+linear component function at the transverse tropical
+point. This is the same ratio of orders as above.
+[[https://gubler.app.uni-regensburg.de/Publikationen/arXiv2tropical.pdf][Gubler,
+Theorem 6.10 and Proposition 7.14]].
+
+For a simple-normal-crossings toric fibre (D_p), the
+image of the pure degree-six class of the smooth proper
+total space in (H^6(D_p)) lies in weight six. In the
+component Čech spectral sequence, this weight injects
+into the classes of the individual components. The
+terms with positive Čech degree in total degree six
+have smaller weights. Thus vanishing on each toric
+component implies orthogonality to every
+boundary-supported middle class at that fibre.
+One orthogonal argument suffices per cusp. The correction
+of the other then pairs to zero, and the orthogonal
+class requires no correction there. The argument
+allows opposite slots to be orthogonal at the two
+cusps. At a potentially good puncture, pass to good
+reduction. On the abelian fibre the five odd projectors
+kill degree six outright, since only the tensor of five
+degree-one factors survives.
+
+* Moving probes and the exceptional-line comparison
+
+At the generic point of the exceptional line, the
+elliptic fifth power has good reduction. A prime-to-eleven
+torsion translation extends to an automorphism over this
+valuation ring after the finite level extension, and
+therefore preserves the Gauss divisorial valuation.
+This remains true for translations that specialize
+to nonidentity toric components at a puncture of the
+exceptional line.
+
+For a fixed torsion level the toric component shifts
+sample a finite grid. These averages converge to Haar
+as the level increases. At the original multiplicative
+cusp the original signed three-division formula gives exactly
+the Haar mean already at level three because its
+pole and squared-index terms cancel. One cannot
+transport an arbitrary finite grid by an isogeny that
+acts noninvertibly on that grid.
+
+A proof using the entire tropical profile can bypass
+this grid issue. For the mixed horizontal divisor (D),
+the tropical addition pushforward of the product gives
+zero when either projected source has zero weighted
+tropical cycle. At the first cusp the even-inversion
+factor (T+[-1]_*T) can equivalently be written using
+the odd part of the first source, whose weighted
+tropicalization is zero. At the other cusp the second
+projector vanishes tropically. Pullback to the uniformizing
+torus and tropical Poincaré–Lelong then make the Gauss
+valuation profile of its defining rational function
+constant on the period torus. This step requires the
+weighted identities on the exceptional family itself.
+
+For two generic residual moving probes (P) and
+(P+t), their evaluation ratio has exceptional
+valuation zero and reduces to a rational function on
+the normalized exceptional line after a common finite
+cover. Its total order is zero. At a multiplicative
+puncture the local order is the difference of the two
+tropical profile values, with the ramification factor
+for that puncture. At a potentially good puncture, the
+two generic residual probes measure the same
+smooth-model Gauss order. Thus a constant profile at
+the multiplicative punctures would preserve the degree
+of the open part of the intersection. This compares the
+two probes without assuming a deck action on a chosen
+field of torsion points.
+
+For sufficiently large prime-to-eleven level, some
+torsion shift avoids every difference of the two
+surface tropical supports at both cusps and all signed
+translates. Each difference is a finite union of
+rational polytopes of dimension at most four in a
+five-dimensional torus. Each cusp separately has a
+surjective map from the torsion group to its coordinate
+grid, so the union bound suffices for simultaneous
+avoidance. Refine the Mumford subdivisions to
+separate the disjoint supports. The two closures then
+have no common boundary points at those cusps.
+At good punctures the adapted residual generic probe
+gives the same disjointness once the integral cycle
+support is established.
+
+Inserting the projector on the first input as well
+as on the second takes the unweighted output average:
+\[
+ \sum_{h,g}\chi(h)\chi(g)\,m_*(h_*V_A\times g_*V_B)
+   =\sum_h h_*T.
+\]
+This average preserves the generic probe degree. A
+translation by the moving point leaves the Leray class
+unchanged on the smooth affine open. Translation acts
+as the identity on the relative cohomology sheaves,
+the cycle is in the first Leray step, and the second
+step is zero there. On the compactification the
+orthogonality test above addresses the change of the
+lift at a puncture.
+
+The weighted specialization and five-cusp exhaustion are established in
+[[file:eleven-transport.org][the weighted charts]]. The normalized local
+Gauss evaluations and the compact-support comparison are in
+[[file:eleven-toroidal.org][the identity-vertex argument]] and
+[[file:eleven-integral-comparison.org][the compactified degree proof]].

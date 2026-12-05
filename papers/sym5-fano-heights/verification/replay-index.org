@@ -11,7 +11,7 @@ python3 verification/check.py
 python3 verification/crossing-example.py
 #+end_src
 
-The release gate includes a byte comparison of the tracked PDF against a pinned build, the portable finite checks and the fast Green replay. The portable checks aggregate recorded wall rows, row-reduce theta matrices, check smoothness and periods, and test recognition. They rely on the geometric arguments identifying the supplied rows and their multiplicities.
+The release gate includes a byte comparison of the tracked PDF against a pinned build, the portable finite checks and the fast Green, analytic endpoint and local arithmetic replays. The portable checks aggregate recorded wall rows, row-reduce theta matrices, check smoothness and periods, and test recognition. They rely on the geometric arguments identifying the supplied rows and their multiplicities.
 
 * Green continuation
 
@@ -20,7 +20,7 @@ uv run --no-project --with-requirements verification/green/requirements.txt pyth
 uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py
 #+end_src
 
-The fast replay uses stored complex Green balls; the full replay recomputes the mixed and diagonal continuations. Add =--pari= to either command, with PARI/GP available, to replay the independent numerical leading coefficient. Both recheck the arithmetic and compare outputs with the retained certificates. The resulting height determinant remains conditional on the three geometric identifications in the manuscript.
+The fast replay uses stored complex Green balls; the full replay recomputes the mixed and diagonal continuations. Add =--pari= to either command, with PARI/GP available, to replay the independent numerical leading coefficient. Both recheck the arithmetic and compare outputs with the retained certificates. The geometric interpretations of the normalized inputs are given in the [[file:frames/README.md][frame comparisons]]. The [[file:analytic/README.md][analytic enclosure]] supplies an independent, high-precision interval for the comparison with the regulator.
 
 * Native geometry
 
@@ -58,3 +58,7 @@ The version 2 referee packet contained =data/dyadic.txt= and
 specialization and tame descent are proved in the text. The historical
 integration pilots have no data or generators in the supplement.
 The period code uses an imported analytic derivative interval.
+
+* Arithmetic and leading-term checks
+
+The [[file:arithmetic/README.md][arithmetic replay]] covers the saturation and local-factor certificates. The [[file:analytic/README.md][analytic replay]] bounds the leading coefficient before its final division by the height interval.

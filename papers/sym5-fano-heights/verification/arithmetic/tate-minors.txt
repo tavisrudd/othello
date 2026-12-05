@@ -1,0 +1,8 @@
+unit residue: 2
+inertia matrix: [[3, 9, 27, 81, 243], [0, 6, 27, 108, 405], [0, 0, 9, 54, 270], [0, 0, 0, 12, 90], [0, 0, 0, 0, 15]]
+raw order: 29160
+b = 0 fixed order: 1620 local indices: {2: 4, 3: 81, 5: 5, 7: 1}
+b = 1 fixed order: 1620 local indices: {2: 4, 3: 81, 5: 5, 7: 1}
+dual raw order: 29160
+dual b = 0 fixed prime-to-11 order: 1620 local indices: {2: 4, 3: 81, 5: 5, 7: 1}
+dual b = 1 fixed prime-to-11 order: 1620 local indices: {2: 4, 3: 81, 5: 5, 7: 1}

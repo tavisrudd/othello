@@ -1,0 +1,255 @@
+#+title: The chordal and five-cusp limits of the projected Fano cycle
+#+date: 2026-12-04
+
+* Result
+
+At \(z=5\) the chordal degeneration has a smooth hyperelliptic limit
+with the icosahedral orbit of twelve branch points. At \(z=-27\)
+the cubic has five ordinary cusps, with independent local smoothing
+parameters, and its limiting intermediate Jacobian is the
+principally polarized product of five equianharmonic elliptic curves.
+The projected Fano normal-function values vanish modulo torsion
+at both limits. The source polynomial requires the first derivatives,
+which remain unevaluated. The local deck actions allow the required
+derivative at each point, including after imposing the symmetric-fifth
+projector at the five-cusp limit.
+
+* Chordal member at \(z=5\)
+
+Use the marked form \(F_t\) of the elliptic-factor report ([[https://doi.org/10.5281/zenodo.24802771][Selmer paper, §2]]), with
+coordinates \((a,b,x,y,w)\) and \(s=1+6/t,\ z=s^2\). Write
+\[
+ P_t(a,b)=t(a^3+a^2b-2ab^2-b^3)-3ab(a+b).
+\]
+The known saturated singular-scheme computation gives a reduced
+projective curve of degree four and Hilbert polynomial \(4n+1\)
+at either root \(t_0\) of \(t^2-3t-9=0\). To see that it is
+geometrically integral, any geometric components would be
+permuted by \(A_5\). There are at most four, and \(A_5\) has no
+nontrivial action on that many objects. Each component then spans
+the whole irreducible ambient representation, hence has degree
+at least four. Thus there is one component. Its arithmetic genus
+zero makes it a smooth rational normal quartic. Every secant is
+contained in the cubic because the endpoints are singular and the
+restriction of the cubic has a double zero at each. This identifies
+the member as the chordal cubic.
+
+The smoothing section on the quartic is nonzero. On the locus
+\(a=t/3,\ b=1,\ y=w=0\) the value of \(F_t\) is
+\[
+ P_t(t/3,1)=t(t+6)(t^2-3t-9)/27.
+\]
+At \(t=t_0\), choose \(x^2=-\partial_a P_{t_0}(t_0/3,1)/3\)
+to obtain a marked singular point. Extend that \(x\) as a constant
+when differentiating along the displayed locus. Since the
+coordinate gradient vanishes at the point, the partial parameter
+derivative there equals the derivative of the displayed scalar
+polynomial at its simple root. The restricted cubic smoothing
+section therefore gives a nonzero \(A_5\)-invariant effective
+divisor of degree twelve on the quartic. The action on that curve
+is faithful by irreducibility and nondegeneracy. Its only orbit of
+size at most twelve is the twelve-point orbit with stabilizer of
+order five, so the divisor is exactly that orbit with multiplicity
+one.
+
+The chordal stable-reduction construction gives the Jacobian of
+the double cover of the quartic branched at this divisor. The
+identification holds on the simple-branch locus of the chordal
+exceptional divisor, which contains this direction. The limiting
+cycle is the minimal class \(W_2\) of that smooth genus-five
+hyperelliptic Jacobian, up to translation. Translation vanishes
+after the primitive projection, and the primitive normal function
+has zero limit. The quadratic cover acts through the hyperelliptic
+involution, hence by minus identity on the projected fifth power.
+The normal derivative may be odd and first-order in the cover
+coordinate. The symmetric central \(W_2\) determines its value
+at the centre. The derivative requires the embedded smoothing of
+\(W_2\) in the relative Jacobian.
+[[https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/plms.12375][Casalaina-Martin, Grushevsky, Hulek and Laza, chordal exceptional divisor]].
+[[https://arxiv.org/abs/1109.1456][Collino, Naranjo and Pirola, Remark 5.19]].
+
+* Five-cusp member at \(z=-27\)
+
+Here \(7t^2+3t+9=0\). Put \(h=-7t/9-2/3\). In the affine chart
+\(b=1\), \(P_t(a,1)=t(a-h)^3\). At \((a,x,y,w)=(h,0,0,0)\)
+the coefficients of \(x^2,y^2,w^2\) are
+\[
+ -10t/3-2,\qquad 2t/3+4,\qquad 8t/3-2 .
+\]
+They are units. The analytic splitting lemma eliminates the three
+quadratic directions and leaves a cubic in the remaining direction.
+In fact \(x=y=w=0\) solves the transverse critical-point equations
+identically in \(a\). Thus this is an \(A_2\) hypersurface point.
+The \(A_5\) orbit consists of five independent projective points
+and exhausts the degree-five reduced singular scheme. The
+constant smoothing term at the representative point is
+\(\partial_t P_t(h,1)=7t/3+1\ne 0\), with \(h\) held fixed in
+this partial derivative. Equivariance gives the same
+nonvanishing at each cusp.
+
+The five cusp points form a projective coordinate basis. In
+coordinates with cusp \(i\) at the \(i\)th coordinate point, the
+cubic \(X_i^3\) supplies the constant term at that cusp. A monomial
+\(X_i^2X_j\) supplies a nonzero linear term along its null Hessian
+direction for a suitable \(j\). These monomials vanish to at least
+second order at all other cusps. They surject onto the direct sum
+of the five local \(T^1\) spaces of dimension two. Thus the
+simultaneous local smoothing can be studied with five independent
+versal pairs \((a_i,b_i)\) for the term \(x^3+a_ix+b_i\).
+
+The five Milnor lattices are orthogonal in the third homology
+of a nearby smooth cubic and each has rank two with unimodular
+alternating intersection form. These follow from the local
+\(A_2\) intersection pairing and disjoint Milnor balls. Together
+they use all ten dimensions and give an integral symplectic
+direct sum. Set \(b_i=r_i^6,\ a_i=r_i^4 A_i\) near \(A_i=0\).
+Scaling the kernel variable by \(r_i^2\) and the three quadratic
+variables by \(r_i^3\) gives the smooth elliptic period model with
+constant term one, and central elliptic invariant \(j=0\).
+The local pure period systems extend on these covers. The
+original diagonal smoothing has each \(r_i\) a local unit times
+the sixth root of \(t-t_0\), and each \(A_i\) of order at least two
+on that cover. Taking the pure Hodge limits on the five
+orthogonal Milnor spaces gives the stated product polarization.
+On the projected variation the type-II deck monodromy has no
+eigenvalue one. Equivariance of the extending admissible normal
+function puts its limiting value in the finite fixed subgroup,
+hence it is zero modulo torsion.
+
+The weighted Jacobian model identifies the limiting pure periods
+and deck characters. For example the residue with linear
+numerator \(\ell\) and denominator \(F_t^2\) has leading period
+in the \(i\)th cusp proportional to \(r_i^{-1}\ell(p_i)\):
+the weighted affine volume has order eleven and the squared
+denominator order twelve. Thus the \(H^{1,0}\) lines of the
+five elliptic factors correspond to evaluation on the independent
+cusp points \(p_i\). This gives the limiting *pure* Hodge frame
+and supplies no period of the relative Fano chain.
+
+* The cusp deck test on the projected target
+
+Let \(H_i\) denote the elliptic rank-two factor from cusp \(i\).
+The \(i\)th deck generator acts trivially on the other \(H_j\)
+and has inverse eigencharacters on \(H_i^{1,0}\) and
+\(H_i^{0,1}\). The latter is the eigenspace allowed for a
+derivative along \(r_i\) by equivariance of a value-zero lift.
+In the ambient fifth exterior power, the other factors may
+contribute their invariant determinants. In particular a term of
+the shape
+\[
+ \bigwedge^2H_0\ \otimes\ \bigwedge^2H_1\ \otimes\ H_2^{0,1}
+\]
+is allowed along \(r_2\) and has type \((2,3)\).
+
+The alternating projector onto \(\operatorname{Sym}^5 U\) in
+\(\bigwedge^5(W\otimes U)\) pairs the five \(W\) entries by their
+determinant. It is essential that the two Hodge lines for a cusp
+correspond to different \(W\) lines. In the basis of evaluation
+coordinates above the holomorphic \(W\) vectors are dual to
+\(p_i\), and the antiholomorphic ones are their dual basis under
+the invariant symmetric form. Indeed the polarization matches the
+two Hodge types in each cusp, with distinct cusp spaces orthogonal.
+Let \(B=(p_i\cdot p_j)\). In holomorphic evaluation coordinates
+the antiholomorphic \(W\) vectors then have columns proportional
+to the corresponding columns of \(B\). The permitted term
+displayed above has determinant proportional to the
+\(B\)-minor on rows \(2,3,4\) and columns \(0,1,2\).
+In the checker ordering this minor is \(42t-72\ne 0\).
+Consequently the deck action alone allows a contribution to the
+projected jet. Keeping only terms with exactly one elliptic
+entry per cusp would omit this contribution.
+
+* The required relative measurement
+
+On either smooth local cover choose a primitive for the
+normal function that is holomorphic after the \(F^0\) polar
+adjustment in the parabolic calculation ([[file:branch-trace.org][local polar adjustments]]).
+The elliptic period map has zero first derivative there.
+The coefficient of \(e^2f^3\,dr\) at the origin is therefore
+the derivative of the projected normal function there, independent
+of a flat choice of lift. In the coordinate of that calculation it
+is \(32k\), where \(k\) is the leading polar source coefficient.
+The chordal measurement needs the derivative of the primitive
+Fano extension out of the symmetric \(W_2\) limit. The cusp
+measurement needs the derivative of the relative Fano class in
+the weight-scaled coordinates, with the determinant components
+kept until projection. Neither the specialized cycle value nor
+multiplication in the ordinary Jacobian ring supplies these
+derivatives. The absolute jets and their ratio follow from the cutoff and contractions in [[file:branch-trace.org][the branch trace calculation]].
+
+* An exact local construction for the chordal measurement
+
+Choose the cover coordinate \(\epsilon^2=z-5\), write the cubic
+to order two as \(F_0+\epsilon^2G\), and use rational normal
+coordinates sending a generic secant to \(x_0=\lambda,\ x_4=\mu\).
+Normalize \(F_0\) to the catalectic determinant
+\[
+ x_0x_2x_4+2x_1x_2x_3-x_0x_3^2-x_1^2x_4-x_2^3 .
+\]
+The order-one line equation forces the order-one part of \(x_2\)
+to vanish. Motion of the endpoints along the quartic lets one
+set the order-one parts \(x_1(p)\) and \(x_3(q)\) to zero.
+The \(\lambda^3\) and \(\mu^3\) coefficients at order two
+then impose
+\[
+ \left(x_3(p)/\epsilon\right)^2=G(p),\qquad
+ \left(x_1(q)/\epsilon\right)^2=G(q)
+\]
+at \(\epsilon=0\). The other two order-two coefficients solve
+for the two coefficients of the order-two part of \(x_2\).
+This describes the four first-order secant lifts over generic
+distinct endpoints, parametrized by the two independent
+hyperelliptic square roots.
+
+For the the Selmer paper edge map, the residual-incidence equation
+\(r_D^2=f(v)\) has \(f\) divisible by \(z-5\) in the local ring.
+The exact specialized coefficients of \(f/(z-5)\), in descending
+powers of \(v\), are
+\[
+ \frac{1}{72}-\frac{t}{288},\quad
+ \frac{17}{288}-\frac{5t}{432},\quad
+ \frac{5}{288}-\frac{t}{864},\quad
+ \frac{t}{288}-\frac{1}{72}.
+\]
+Their cubic discriminant is \((34-7t)/1679616\ne0\).
+The normalized incidence coordinate \(r_D/\epsilon\) gives a
+smooth curve with equation \((r_D/\epsilon)^2=(f/(z-5))(u_D^2)\).
+Its coefficients and the normalized elliptic coefficients have
+no order-one variation in \(\epsilon\). On a chart where the two
+incidence points are distinct and unramified, their conic
+parameter derivatives follow by implicit differentiation of
+the projection of the first-order secant. The initial
+\(r_D/\epsilon\) sign is selected by incidence with that secant,
+and its derivative then follows from the smooth incidence
+equation. This gives a local algebraic procedure for the
+first-order edge maps, with the signs and the degree-three
+transport taken from the Selmer paper.
+
+An absolute scale needs the trace of the resulting contracted
+\((3,2)\) class against the limiting Fano cycle. The ordinary
+contraction formula for an embedded deformation is available
+in [[https://msp.org/pjm/1998/183-2/pjm-v183-n2-p08-s.pdf][Westhoff, Theorem 2.1 and its proof]].
+For singular \(W_2\), the theorem uses a normal class on a
+desingularization. The generic secant calculation omits
+diagonal and hyperelliptically conjugate endpoint pairs and
+the exceptional locus of the projection from the chosen base
+line. A global relative cycle model or a calculation of
+Čech representatives across those loci is needed before
+using the trace. The local first-order equations reduce the
+input needed for such a calculation but do not give the
+absolute jet on their own.
+
+* Exact checks
+
+From this directory, run =bash replay.sh=.
+
+The existing native Ergodis controls were replayed first.
+The saturated scheme computations were replayed with Singular
+4.4.1. The exact coefficient checker works in the two stated
+quadratic fields by polynomial reduction, enumerates the projective
+cusp orbit via determinant-one matrices over the field of five
+elements and checks the determinant obstruction and the normalized chordal incidence cubic. The checker and
+certificate are 3356 and 499 bytes respectively. The direct
+splitting argument checks the analytic cusp type independently
+of interpreting the scheme multiplicity. The computations contain
+no Fano normal-function period or height evaluation.

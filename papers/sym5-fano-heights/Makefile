@@ -13,3 +13,6 @@ check: manuscript
 release-check: check
 	$(TEXSHELL) python3 verification/check-manuscript.py
 	uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py --fast
+	bash verification/frames/replay.sh
+	python3 verification/analytic/replay.py
+	nix develop "path:$(CURDIR)/verification/arithmetic" -c bash verification/arithmetic/replay.sh

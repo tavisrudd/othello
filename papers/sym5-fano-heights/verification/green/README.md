@@ -1,6 +1,6 @@
 # Green-pairing verification at 176c2
 
-Conditional on the geometric identifications below, the replay gives the following enclosures for the two marked Fano traces at $`u=7`$, $`z=-11`$, in the arithmetic frames of the paper. The absolute error in each displayed number is below $`6\cdot10^{-31}`$.
+Using the geometric identifications stated below, the replay gives the following enclosures for the two marked Fano traces at $`u=7`$, $`z=-11`$, in the arithmetic frames of the paper. The absolute error in each displayed number is below $`6\cdot10^{-31}`$.
 
 | Pair | Archimedean height | Sum over all places |
 | --- | ---: | ---: |
@@ -24,7 +24,7 @@ Add `--fast` to use the retained complex Green balls and rerun the arithmetic an
 
 ## Geometric inputs
 
-The enclosures are conditional on the source identification, the pairing and rational-frame comparisons, and the finite-place inputs below. The full marked traces use $`Q_E(\omega,\eta)=4`$ in elliptic algebraic de Rham cohomology, with Abel–Jacobi lifts scaled by $`(2\pi i)^{-3}`$. The projected full traces are the two generators of the paper, which uses a half-trace on the doubled marked class.
+The source identification and the pairing and frame comparisons are geometric inputs. Their arguments and independent checks are detailed in the [frame supplement](../frames/README.md). The Green replay takes these identifications and the finite-place inputs below. The full marked traces use $`Q_E(\omega,\eta)=4`$ in elliptic algebraic de Rham cohomology, with Abel–Jacobi lifts scaled by $`(2\pi i)^{-3}`$. The projected full traces are the two generators of the paper, which uses a half-trace on the doubled marked class.
 
 The source identification uses the exact branch derivatives $`75/64`$ at the chordal degeneration and $`-45/64`$ at the five-cusp degeneration, together with Betti reality and a geometric denominator bound. The resulting source in $`X=u^2`$ is
 
@@ -65,6 +65,6 @@ The cusp check propagates the degree and coefficient bounds in the incidence gra
 
 The analytic input $`40.146790\le L''(\operatorname{Sym}^5 E,3)\le40.146793`$ comes from the central derivative error-budget table in §6 of *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*. For the Dummigan–Watkins representative $`\Omega=u_+^6|u_-|^3/(2\pi)^3`$, the periods are the primitive real and anti-real periods of $`y^2=x^3-x^2-77x+289`$. The fixed-point calculation uses bisection for the real root, the arithmetic–geometric mean for both elliptic periods, and Machin's formula for $`\pi`$. It gives the outward comparator bracket $`11.7780045106<\kappa<11.7780053908`$ from the imported derivative interval.
 
-The earlier PARI/GP calculation differentiates the continuation of the finite-prime Euler product given by `lfunsympow(E,5)` at $`s=3`$. It checks conductor $`2^{12}11^5`$, sign $`+1`$, gamma shifts and the primitive periods of the tilted lattice. Its 128- and 176-bit runs agree on $`\kappa\approx11.77800487273092113792998774925`$ at the 29 fractional places retained in `certificates/pari.txt`. The relative discrepancy between the retained decimal and $`R/(2^{13}11^3)`$ is about $`4.365226842\cdot10^{-32}`$. This is a numerical precision check. The bands use the derivative error budget and the fixed-point period enclosure.
+The earlier PARI/GP calculation differentiates the continuation of the finite-prime Euler product given by `lfunsympow(E,5)` at $`s=3`$. It checks conductor $`2^{12}11^5`$, sign $`+1`$, gamma shifts and the primitive periods of the tilted lattice. Its 128- and 176-bit runs agree on $`\kappa\approx11.77800487273092113792998774925`$ at the 29 fractional places retained in `certificates/pari.txt`. The [analytic replay](../analytic/README.md) supersedes this decimal comparison with certified derivative and ratio intervals. The original recognition bands use the derivative error budget and the fixed-point period enclosure.
 
 The height of $`x=n/m`$ is the maximum of its coprime positive numerator and denominator. At $`H=10,100,1000`$, enumerate all such integers up to $`H`$, retaining $`7\nmid nm`$ and even valuations away from $`2`$ and $`5`$. For each eligible fraction and $`j_5\in\{0,1,2\}`$, fold $`(810/1331)5^{j_5}x`$ into $`[1,2)`$ and retain the earliest eligible height of each center. This accounts for all integer dyadic shifts and gives $`13,29,491`$ centers per octave. The band for $`d`$ is $`[d/(1+4\epsilon),d(1+4\epsilon)]`$ with $`\epsilon=10^{-6}`$ for the first 29 centers and $`10^{-7}`$ for the 462 added at height $`1000`$. The exact comparison enumerates only those dyadic lifts that can intersect the quotient interval. It gives the witness $`x=1/405,\ j_5=0,\ k_2+j_2=-14`$, which leaves the local Tamagawa exponent undetermined.

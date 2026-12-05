@@ -1,0 +1,355 @@
+#+title: Dyadic axes, product polarization, and mixed content
+
+On the full open dyadic discs \(v_2(u\mp7)>1\), a regular
+ramified cover gives good principally polarized models of both
+marked source Jacobians. Their geometric closed fibres are the
+product principally polarized \(E_0^5\), where
+\(E_0:Y^2+Y=X^3\). The identification comes from equality of
+the finite flat gluing kernels with those of a five-column
+cube-root Hadamard isogeny. The two-primary comparison uses
+the coordinate algebra of the local group scheme.
+
+Over each regular cover, the based Fano orbit constrains the
+trait limits to a finite set of surfaces. This excludes the
+generic point of the codimension-two target fibre from every
+signed addition-image closure. Constancy of the mixed Gauss
+order on each full open disc, together with their common Gauss
+boundary and deck norm one, then gives \(v_2(\lambda_{AB})=0\).
+
+* The generic axes and their gluing modules
+
+Work over the characteristic-zero marking field \(\mathbf Q(s)\),
+\(s^2=z\). The six order-five invariant elliptic axes in the
+intermediate Jacobian \(J\) are copies of the quotient elliptic
+curve \(C=E_z\). Denote their oriented embeddings by \(i_j\).
+Conjugation identifies the axes, with orientation given by
+\(6e_j-\mathbf1\) in the six-letter representation. A stabilizer
+acts identically on its axis, since it fixes that invariant line
+and hence acts identically on the tangent of the elliptic curve.
+In particular \(\sum i_j=0\). The generic elliptic curve has
+endomorphism ring \(\mathbf Z\) as its \(j\)-invariant varies.
+
+If \(c\) is the degree of the polarization restricted to an axis,
+the order-five sum is \(5 i_j i_j^\dagger/c\), with \(i_j^\dagger\)
+the adjoint for the principal elliptic polarization. The quotient
+map \(i_j^\dagger:J\to C\) has connected kernel by duality of the
+elliptic embedding. Since the group sum factors through the
+embedded axis, \(5/c\) is integral. Double transitivity and
+\(\sum i_j=0\) give the off-diagonal pairing \(-c/5\), also integral.
+Thus \(c=5\), and the Gram matrix is \(6I_6-\mathbf1\mathbf1^t\).
+The sum \(F:C^5\to J\) of five axes pulls the principal polarization
+back to the corresponding principal minor \(H\), of determinant
+\(6^4\) and Smith entries \(1,6,6,6,6\).
+Consequently its kernel \(K\) has length \(6^4\).
+Axis and quotient construction ([[https://doi.org/10.5281/zenodo.24802771][Selmer paper, §2]]).
+
+For \(p=2,3\), the \(p\)-part of \(\ker H\) is
+\(D_p\otimes C[p]\), where \(D_p\) is the four-dimensional
+six-label sum-zero module modulo constants. To see the identification,
+take the coordinate of label 5 to be zero in the quotient of six
+coordinates by the diagonal. The kernel of \(H\bmod p\) is then
+the condition that the other five coordinates sum to zero. The
+\(p\)-part of \(K\) has dimension four over \(\mathbf F_p\) on
+geometric generic points.
+
+The finite linear algebra uses label order \((\infty,0,1,4,2,3)\).
+The permutations \(x\mapsto x+1\) and \(x\mapsto-1/x\) have
+zero-based images \((0,2,4,1,5,3)\) and \((1,0,3,2,4,5)\).
+In the chart with last coordinate zero, represent vectors by
+\((a,b,c,d,-a-b-c-d,0)\), permute, subtract the new last
+coordinate, and keep the first four. Enumerating all nonzero
+vectors gives orbit-span rank four for both primes. Row reduction
+of the two commutation equations on sixteen matrix entries gives
+commutant dimensions two and one over \(\mathbf F_2\) and
+\(\mathbf F_3\), respectively. In characteristic two a generator
+\(J_D\) of the commutant field \(\mathbf F_4\) is
+\[
+ J_D=\begin{pmatrix}
+ 0&1&1&0\\1&0&0&1\\0&1&1&1\\1&0&1&1
+ \end{pmatrix},
+ \qquad J_D^2+J_D+I=0.
+\]
+Thus \(D_2\) is simple and \(\operatorname{End}_{A_5}D_2=\mathbf F_4\).
+The simple \(D_3\) has commutant \(\mathbf F_3\).
+
+Write \(d=z-5\), and use the short quotient curve
+coefficients of original. The discriminant of its 2-division
+cubic is \(11664^2z^3d^6(z+27)^2\), a square over the
+marking field. The cubic is irreducible there: at \(s=1\)
+it is irreducible modulo five, with polynomial \(x^3+x-1\).
+A monic cubic over \(\mathbf Q[s]\) with a rational function
+root would have a polynomial root and specialize to one.
+Thus the generic two-torsion Galois action is a cyclic rotation
+\(J_C\) of its three nonzero points. In \(D_2\otimes C[2]\),
+the two generic candidates for \(K_2\) are the kernels of
+\(J_D\otimes1-1\otimes J_C\) and
+\(J_D\otimes1-1\otimes J_C^2\).
+Indeed \(D_2\otimes C[2]\) is an \(A_5\)-module \(D_2^{\oplus2}\).
+An \(A_5\)-stable submodule of dimension four is a line in the
+multiplicity space over \(\mathbf F_4\); the cyclic Galois
+action has two distinct eigenlines there.
+
+At three, a four-dimensional \(A_5\)-submodule is
+\(D_3\otimes L_3\) for a line \(L_3\subset C[3]\), since
+the commutant is \(\mathbf F_3\). The \(3\)-division polynomial
+has the rational root \(x=-9d(z+27)\), with irreducible cubic
+quotient. For the latter the \(s=1\) reduction modulo thirteen
+is \(x^3-6x^2-6x-5\), without roots. This gives the unique
+Galois-stable line and identifies \(K_3\).
+
+* A regular good cover of each full open disc
+
+Write \(u=7+2v\) on the first disc, with \(v_2(v)>0\).
+The other disc follows by deck. The exact parameter identity is
+\[
+ z+11=16v(7+v)/(11+7v+v^2).
+\]
+In the common original coordinates, write the elliptic equation
+as \(y^2=x^3-x^2+C(z)x+D(z)\). Use the expansions in the
+dyadic model report. They give
+\(h(z)^2=(18+3C(z)+D(z))/4=19+2v\,U(v)\)
+with \(U\) an integral series and \(U(0)=-23\cdot7/11\)
+a unit. Enlarge the coefficient discrete valuation ring to
+contain \(h_0=\sqrt{19}\), \(\sqrt2\), \(\pi=\sqrt[3]2\),
+and \(\zeta\), a primitive cube root of unity. Choose
+\(\kappa=\pi^2\). With \(h=h_0+\sqrt2\,w\), the equation becomes
+\[
+ w^2+\sqrt2h_0w=v\,U(v).
+\]
+The unit derivative with respect to \(v\) solves \(v\) as a power
+series in \(w\) over the coefficient ring. This is a regular
+two-dimensional cover \(\operatorname{Spec}\mathcal O[[w]]\).
+Every \(v\) of positive valuation lifts after an extension,
+and the quadratic equation has both \(w\) roots of positive
+valuation. The marking square roots lift analytically from
+\(\sqrt{-11}\) because \(v_2(z+11)>4\). This construction uses
+both branches of \(h\); it does not require a binomial square
+root for \(h/h_0\) on the full open disc.
+Dyadic coefficients and recentering ([[file:dyadic-gluing.org][dyadic charts]]).
+
+On this cover \(x=3+\kappa^2X\) and \(y=2h+4Y\) give
+\[
+ Y^2+hY=X^3+2\kappa X^2+\ell X,\qquad
+ \ell=\kappa^2(C(z)+21)/16 .
+\]
+The coefficient \(\ell\) has valuation \(1/3\) uniformly:
+\(C(-11)+21=-56\), while \(v_2(C(z)+77)>3\).
+The resulting elliptic scheme has geometric closed fibre \(E_0\).
+
+* Finite flat specialization of the kernels
+
+On nonzero two-torsion the formal parameter \(q=-X/Y\)
+satisfies
+\[
+ q^3+(4\kappa/h)q^2+(4\ell/h^2)q+2/h=0 .
+\]
+The finite flat algebra is the monogenic algebra given by
+\(q\) times this cubic. The equality follows over the
+generic field from \(Y=-h/2\); on the closed fibre the
+parameter generates \(\bar k[q]/(q^4)\), and Nakayama
+gives the algebra identification over the cover.
+After putting \(q=\pi y\), the two nonconstant
+corrections to \(y^3+1/h\) have valuations at least
+\(7/3\) and \(5/3\), respectively. Hensel lifting over the
+complete base gives roots \(q_j=\pi c\zeta^j+O(\pi^6)\),
+where \(c^3=-1/h\). This divisibility statement holds
+in the power series ring.
+
+Interpolate the rotation \(q_j\mapsto q_{j+1}\) by
+\(p(q)=a_1q+a_2q^2+a_3q^3\), with \(p(0)=0\).
+The interpolation matrix in the scaled roots \(q_j/\pi\)
+is invertible over the base: its entries are units and its
+Vandermonde differences are units. Interpolating the error
+\(p(q_j)-\zeta q_j\in(\pi^6)\) therefore gives
+\[
+ a_1-\zeta\in(\pi^5),\qquad a_2\in(\pi^4),\qquad
+ a_3\in(\pi^3).
+\]
+This proves extension as a finite flat group-scheme
+endomorphism, since the integral polynomial is a group
+endomorphism generically and the scheme and its square
+are flat. Its reduction is \(q\mapsto\zeta q\), exactly the
+automorphism \((X,Y)\mapsto(\zeta X,Y)\) on \(E_0[2]\).
+Choosing the opposite rotation gives its inverse. The
+relations of the \(\mathbf F_4\)-action hold by flatness.
+The two kernel eigenspaces are direct summands, via the
+two idempotents of \(\mathbf F_4\otimes_{\mathbf F_2}\mathbf F_4\).
+The generic choice of \(K_2\) thus extends as a finite
+flat subgroup, with its indicated special kernel as a
+scheme.
+
+For the line \(L_3\), the fixed rational abscissa in the
+original coordinates is \((-9d(z+27)+192)/24^2\).
+At \(z=-11\) its difference from \(3\) is \(4/3\); the
+variation in this difference is divisible by
+\((z+11)^2/24^2\). Dividing by \(\kappa^2\) shows
+its good abscissa reduces to \(X=0\) over the cover.
+Thus \(L_3\) extends as a finite étale subgroup and
+its special fibre is the line fixed by \(\zeta\) on \(E_0[3]\).
+It has points \(O,(0,0),(0,1)\). For the three-primary subgroup in residue characteristic two, this point
+description gives the full subgroup scheme because it is
+étale.
+
+For the reciprocal cubic the root curve \(R_{729/z}\)
+identifies with \(C_z\) by the specified twist. Under
+that isomorphism its rational three-kernel abscissa maps
+to \(-9(z-5)(z+27)\). Indeed
+\(3(w-5)(w+27)/c^2=-9(z-5)(z+27)\) with
+\(w=729/z,\ c=3u/z\). Taking its quotient by this
+finite étale line gives the good model of the reciprocal
+axis curve from the model just constructed. The degree-three
+isogeny identifies the full finite flat two-torsion, and
+\(\zeta\) descends on the closed quotient. The latter is
+geometrically \(E_0\), and the dual three-line is its unique
+\(\zeta\)-fixed line. This gives the same two kernel
+comparisons for the reciprocal axes.
+Reciprocal isomorphism and Vélu kernel ([[https://doi.org/10.5281/zenodo.24802771][Selmer paper, §2]]).
+
+* Identification of the principally polarized closed fibres
+
+Let \(B_6\) have entries \(\zeta^a\) with exponent rows
+\[
+\begin{pmatrix}
+0&0&0&0&0&0\\
+0&0&1&1&2&2\\
+0&1&0&2&2&1\\
+0&1&2&0&1&2\\
+0&2&2&1&0&1\\
+0&2&1&2&1&0
+\end{pmatrix}.
+\]
+Every difference of distinct rows has two occurrences of each
+exponent, so \(B_6^\dagger B_6=6I\). Delete the all-ones row,
+swap columns 4 and 5 in zero-based labels, and keep the first
+five columns. The resulting endomorphism \(B\) of \(E_0^5\)
+has \(B^\dagger B=H\) and kernel length \(6^4\).
+On \(D_2\), its matrix over \(\mathbf F_4\), writing
+\(2=\zeta,\ 3=\zeta^2\), is
+\[
+ \begin{pmatrix}
+ 2&2&1&1\\3&0&3&1\\2&1&0&2\\3&1&1&0\\0&2&3&2
+ \end{pmatrix}.
+\]
+It satisfies \(BJ_D=\zeta B\) and has rank two
+(the leading two-by-two minor is nonzero). Row reduction over
+\(\mathbf F_4\) is valid as a matrix operation on the finite
+flat group scheme \(E_0[2]\) with its \(\mathbf F_4\)-action.
+Thus this is exactly one of the two special two-kernels, and
+conjugating \(\zeta\) realizes the other.
+
+At three every entry is congruent to one modulo \(\zeta-1\).
+On the sum-zero module the map therefore kills
+\(D_3\otimes E_0[\zeta-1]\). This has length \(3^4\), which
+is the entire three-part of \(\ker B\). The two finite flat
+kernel comparisons identify the specialized quotient by \(K\)
+with the product via \(B\) or its conjugate. Polarizations
+agree because their pullbacks are both \(H\).
+
+Over the regular cover the described finite flat subgroups
+have the actual generic kernel. Their quotient gives an
+abelian scheme model of \(J\), with the descended principal
+polarization. The comparison above applies to its geometric
+closed fibres, including after residue extension along a
+trait. This identifies a polarized product by the actual
+kernel, including its nonreduced two-primary part.
+
+* Trait limits and the arithmetic vertical order
+
+The \(A_5\) action and the affine translations of the based
+surface extend over the regular cover. For each \(g\), the
+translation is the rational section given by the image of
+the orbit line \(g\ell_0\). Use the regular-source extension
+argument with the rigidified Poincaré line bundle on the
+smooth dual abelian scheme. The same argument extends the
+edge homomorphisms and the isogeny transport between good
+schemes. [[file:target-content.org][Extension via the dual Picard scheme]].
+
+A group automorphism preserving the product polarization is
+monomial: in a column of its matrix on \(E_0^5\), the sum of
+the degrees of the entries is one. Thus exactly one entry is
+an elliptic automorphism. The \(A_5\) action is faithful
+on the closed fibre by smooth proper base change away from
+two. Its projection to permutations of the five factors is
+faithful too. Otherwise simplicity would put \(A_5\) wholly
+inside \(\operatorname{Aut}(E_0)^5\), which is impossible
+since \(\lvert\operatorname{Aut}(E_0)\rvert=24\) and a
+nontrivial projection would be injective. The resulting
+five-letter \(A_5\) is transitive on the unordered pairs.
+[[https://www.pdmi.ras.ru/~lowdimma/BSD/Silverman-Arithmetic_of_EC.pdf#page=424][Silverman, Appendix A.1]].
+
+Over a trait through the arithmetic closed point, take the
+closure of the generic based surface in the good abelian
+model. It is flat over the trait, its special support is
+pure of dimension two, and the special cycle retains its
+minimal class by smooth proper specialization. Each coordinate
+pair projection has total degree one. Every component has
+positive degree for some pair, by positivity of its
+polarization degree. Thus each component maps birationally
+to a pair and has multiplicity one. The inverse rational
+map extends to the elliptic product, so the component is a
+translate of an abelian subgroup graph. Each graph entry
+is zero or an elliptic automorphism, since projection to
+any second pair has degree at most one. There are finitely
+many such graphs. At least one component contains zero
+because the generic based surface contains the zero section.
+The affine \(A_5\) action is transitive on the components:
+send a pair dominated by that component to a pair dominated
+by the component in question and use uniqueness of the
+degree-one contributor. All translates therefore lie in
+the finite list obtained from the origin graphs and the fixed
+specializations of the affine orbit translations.
+
+This bounds the support of the integral closure of the
+generic surface over the arithmetic closed point. For a
+point of the closure over this point, one can normalize the
+blowup of the maximal ideal of its local ring and take a
+generic point of an exceptional divisor. The corresponding
+discrete valuation ring dominates the local ring, has the
+generic surface point as generic image and realizes the
+chosen point in a trait-limit support. Thus the finite list
+bounds every point of the closed fibre of the surface
+closure, rather than only a selected collection of trait
+cycles. Products of the proper closures and their proper
+addition images consequently have at most four-dimensional
+support over the arithmetic closed point. The same applies
+after the finite abscissa map and to the other marking terms.
+
+On each open-disc cover the rational-base divisor of the
+canonical norm-one function does not meet this chart.
+The bad rational-base points all lie outside these open
+discs, as follows from the valuations of \(u^2-49\) at
+their roots. At the generic point of the closed target
+fivefold, no horizontal signed component passes through
+by the support bound. The function there is an arithmetic
+uniformizer power times a unit in the regular local ring.
+Its weighted Gauss order is therefore constant for points
+of each open disc, as all such points lift to the cover
+and specialize to the same Gauss generic point in the good
+model. This argument allows a priori different constants
+on the two covers.
+
+Finally, take the inversion norm and generic abscissae
+\(x_j=3+\kappa^2X_j\); this substitution is independent
+of \(u\) and \(h\) on both discs. The norm has Gauss
+valuation 32 times that of the function. Equivalently
+one can use the rational polynomial norm ratio in those
+same abscissae. Its Gauss valuation is continuous at
+the common Berkovich boundary of the two open \(u\)-discs
+since both polynomials have finite nonzero Gauss norm there.
+The common boundary is the disc of radius \(1/2\), because
+\(v_2(7-(-7))=1\). The two constants therefore agree.
+Deck norm one makes them opposite, so both are zero.
+The normalized original target function has zero dyadic
+Gauss order. The ratio of the canonical family restriction to that
+target function thus has valuation zero.
+Gauss probes and the scalar ([[file:target-content.org][target support]]),
+Target dyadic frame ([[file:target-content.org][target support]]).
+
+* Finite replay
+
+The replay checks the two module centralizers and all orbit
+spans with the existing native Ergodis rank driver. It also
+checks the Tao Gram and Smith identities, the two kernel
+eigenspaces over (mathbf F_4), the factor through
+(zeta-1) at three, and the torsion and cover polynomial
+identities. Replay and certificate ([[file:check-limits.py][exact coordinate checks]]).

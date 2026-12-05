@@ -1,0 +1,212 @@
+#+title: The three-adic supersingular edge and the AA anchor
+
+The finite-flat gluing at a good supersingular trait gives a
+principally polarized product. The two endpoint orders differ
+by twice the order of the type-II anchor relative to the first
+endpoint. The raw base
+points reduce to the origin throughout the supersingular tube,
+which controls the affine orbit translations on all traits.
+
+* The product at a supersingular trait
+
+Work over a trait on which the root elliptic curve and its
+cyclic three-subgroup extend to a good elliptic scheme with
+a finite flat subgroup. The axes Gram matrix is
+\(H=6I_5-\mathbf 1\mathbf 1^{\mathsf t}\).
+The generic kernel has two-primary part one of the two
+rotation kernels on \(D_2\otimes E[2]\). Its three-primary
+part is \(D_3\otimes L_3\), where \(L_3\) is the cyclic
+subgroup in the elliptic correspondence. These are statements
+about the actual generic kernel from the six-axis computation.
+
+On a geometric supersingular fibre in characteristic three,
+\(E_0[3]\) has a unique subgroup of length three, the
+kernel of relative Frobenius. It is \(\alpha_3\). Indeed
+both \(E_0[3]\) and its dual are connected, and the
+supersingular elliptic curve has a-number one.
+An order-three automorphism \(\zeta\) of \(E_0\) satisfies
+\(1+\zeta+\zeta^2=0\) and \(\deg(1-\zeta)=3\).
+Its kernel is therefore the same \(\alpha_3\).
+The finite étale two-torsion carries its nontrivial
+order-three rotation. For example on
+\(y^2=x^3-x\) the automorphism \(x\mapsto x+1\)
+permutes the three nonzero two-torsion points.
+The two rotation kernels on \(D_2\otimes E_0[2]\)
+are those of the Tao matrix or its conjugate.
+Its three-primary kernel is \(D_3\otimes\alpha_3\), by
+the length calculation. Thus the actual finite flat kernel
+limits agree with the Tao kernel as group schemes. The
+identity \(B^\dagger B=H\) gives the product polarization.
+[[file:dyadic-gluing.org][Six-axis kernel and Tao matrix]].
+
+The finite flat cyclic subgroup is the one supplied by the
+\(\Gamma_0(3)\) structure on the fine modular model. The
+kernel extends there as the direct sum of a finite étale
+two-kernel and four copies of that finite flat subgroup,
+after splitting the prime-to-three level. Consequently the
+quotient extends as an abelian scheme whenever the generic
+elliptic scheme is identified with the modular universal one.
+A quadratic twist is immaterial to the geometric
+product conclusion over traits where the identification
+is made.
+
+* The midpoint relation on a fine chart
+
+Take full auxiliary level prime to three of order at least
+three, and use the strict complete local ring at a
+supersingular point. Katz–Mazur, Theorem 7.6.1(2) and
+the \([\Gamma_0(p^n)]\) entry in §7.7 give regularity.
+Theorem 13.4.7 for \(n=1\) gives the two transverse
+branches of the reduced fibre. In this regular local
+ring the product of their prime equations is three
+times a unit. Absorbing that unit gives the fine local
+chart \(xy=3\) over the unramified Witt coefficient ring.
+[[https://math.bu.edu/people/jsweinst/AWS/Files/KatzMazurArithmeticModuli.pdf][Katz–Mazur, Arithmetic Moduli of Elliptic Curves]].
+The modular Hauptmodul is \(z\), with
+\(j=(z+243)^3(z+27)/z^3\) and Fricke parameter
+\(729/z\). Neither the zero nor the pole of \(z\)
+in characteristic zero belongs to the tube of this good
+elliptic node, since both are modular cusps. Its orders
+at the two arithmetic generic components are zero
+and six. The first component has \(z\) a unit and
+the second has \(729/z\) a unit. Orienting \(x\) as the
+equation of the second component gives \(z=x^6U\),
+with \(U\) a unit. These equations use \(v_3(3)=1\);
+after a ramified extension they retain their stated
+valuation meaning without replacement of three by a
+uniformizer.
+
+Transport the canonical function to the fifth power of the
+universal elliptic curve and, to descend through the quadratic
+elliptic twist, take the product of its values at a point and
+its inverse. The support argument below applies to both signs.
+This norm doubles all Gauss orders and the anchor order. The local
+ring there is regular with parameters \(x,y\). The function
+is consequently \(x^b y^a\) times a unit in that ring
+(or the corresponding multiple if using a norm). The
+normalized Haar valuation on a trait is
+\[
+    a+(b-a)\frac{v_3(z)}6.
+\]
+Indeed the good model measure is supported at the
+generic point of its smooth special fibre, where the
+unit stays a unit. This assertion includes the branch
+\(z=-27\): in the good characteristic-zero trait its
+order is zero, so specialization of the unit and the
+displayed powers gives the valuation of the constant
+\(c\). Here \(v_3(z)=3\), so the midpoint order is
+\((a+b)/2\). The chordal anchor gives \(a=0\),
+and the reciprocal norm gives
+\[
+       b=2v_3(c),\qquad v_3(\lambda_{BB})=\frac{2v_3(c)}{243}.
+\]
+For the endpoint comparison write \(z=729k\) on the
+second ordinary chart. Then the quotient and root invariants
+reduce to \(k^{-3}\) and \(k^{-1}\), respectively, for
+unit \(k\). At the reciprocal target \(k=-1/11\equiv1\)
+so both are ordinary. The two markings are \(s=27\sqrt{k}\)
+and \(-27\sqrt{k}\), giving the two smooth transformed
+Fano models (the reduced marks are \(1,-1\)). Their
+proper extended star maps exclude horizontal support at
+the generic special fivefold on the ordinary chart, so
+the Gauss order is the second component order. The
+fifth power of the isogeny multiplies orders on good
+fibres by \(243\), including for inseparable reduction.
+Uniform smooth marked models at three ([[file:three-supersingular.org][models at three]]).
+
+* Uniform translations over the supersingular tube
+
+The raw star of the chosen base line has coordinates
+\((A_s,A_s,B_s,B_s,O)\), where \(s^2=z\).
+Replace \(s\) by \(-s\) for the opposite marking.
+The two relevant ordinates on the short root curve are
+\[
+\begin{aligned}
+ y(A_s)&=-108(s^4+8s^3+30s^2+88s+81),\\
+ y(B_s)&=108(z^2+22z-7).
+\end{aligned}
+\]
+The root discriminant is
+\[
+ \Delta_{\mathrm{short}}=2^{12}3^{12}z(z-5)^6(z+27)^2.
+\]
+Raw star formulas and symbolic replay ([[file:check-limits.py][exact star coordinates]]),
+Short root model ([[https://doi.org/10.5281/zenodo.24802771][Selmer paper, §2]]).
+
+Set \(t=v_3(z)\) and \(q=v_3(z+27)\) on a trait with
+\(0<t<6\). Then \(v_3(z-5)=0\). Passing to a good model
+decreases the valuation of either ordinate by
+\[
+ \frac{v_3(\Delta_{\mathrm{short}})}4=3+\frac{t+2q}{4}.
+\]
+Indeed two completed-square Weierstrass equations in
+residue characteristic three differ by an ordinate scaling,
+and passing to a good equation divides the discriminant
+by a twelfth power. The least term in the \(B_s\)
+parenthesis is its constant term. The unique least term
+in the \(A_s\) parenthesis is \(88s\), of order \(t/2\).
+The good-model ordinates of \(B_s\) and \(A_s\) therefore
+have respective orders
+\[
+ -\frac{t+2q}{4},\qquad \frac{t-2q}{4}.
+\]
+Both are strictly negative. For \(t<3\) one has \(q=t\).
+For \(t>3\) one has \(q=3\), and at \(t=3\) one has
+\(q\ge3\). The calculation is unchanged by \(s\mapsto -s\)
+and by any ramified extension with the original
+normalization of \(v_3\). Both points reduce to the
+origin on every good trait, since all affine points of
+the smooth special elliptic curve have integral coordinates.
+At the characteristic-zero branch \(z=-27\), the raw
+ordinates are nonzero and the discriminant has positive
+order. The points again reduce to the origin on the
+good cover of that trait.
+
+For an orbit line of the base, the raw star values are
+differences of the base raw coordinates, using equivariance
+of the raw edges. The triangle constants vanish generically
+since they are rational two-torsion on the marking field
+and the root curve has no nonzero such point.
+In any event adding two-torsion leaves a finite special
+list. Hence the affine orbit translations have reductions
+in a fixed finite list in the root power, for all the traits
+under consideration. Their lifts in the Jacobian power-model
+quotient have a fixed finite list as well: under the
+star isogeny each lift lies over one of those points.
+The linear part and the star isogeny have only the fixed
+kernel and the two Tao identifications already described.
+Changing a good elliptic identification on the special
+fibre acts by a finite elliptic automorphism group.
+
+Now specialize the based Fano surface on each such trait.
+Its product polarization class is minimal, and the
+coordinate-pair degree-one and affine orbit argument
+makes its possible components a fixed finite list.
+Indeed every component dominates some pair with degree
+one and is a translate of a graph whose entries are zero
+or elliptic automorphisms. An origin component exists
+because the base line maps to zero. Transitivity on
+pairs and the finite affine translations pin all
+remaining components. The two markings satisfy the same
+bounds. Sums of pairs after the star and the elliptic
+three-isogeny consequently lie in a fixed finite
+union of varieties of dimension at most four. The same
+holds after inversion.
+
+If a horizontal divisor of the transported function
+passed through the generic fivefold over the fine node,
+one could choose a discrete valuation ring dominating
+its local ring there by normalized blowup, with generic
+point in that divisor over the smooth characteristic-zero
+family. Lifting the valuation through the marking and
+twist extensions gives a trait as above. Its specialization
+would then lie in the fixed sum-image list, a contradiction.
+This argument uses traits to control the support on the
+fine chart. It does not require a regular simultaneous
+model of the quadratic twist. At the characteristic-zero
+point over \(z=-27\) the zero diagonal charge and the
+zero specialized signed divisor give the constant residue
+\(c\), so there is no additional horizontal order on that
+branch. The regular local unit on the fine chart remains
+a unit on restriction along the branch.
+[[file:diagonal-arithmetic.org][Finite-inertia anchor and arithmetic frames]].

@@ -63,11 +63,45 @@
     "replay_scope": "Regenerates the comparator checks and period enclosure using the imported derivative interval."
   },
   "green": {
-    "role": "Interval transport for the two diagonals and mixed entry, arithmetic frame translation, finite determinant and bounded candidate comparison under the stated geometric hypotheses.",
+    "role": "Interval transport for all three entries, arithmetic frame translation and determinant of the absolute height pairing.",
     "checksum_manifest": "verification/green/SHA256SUMS",
     "commands": [
       "uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py"
     ],
-    "replay_scope": "Regenerates the continuation, interval transport and conditional comparison. The geometric identifications and derivative interval are inputs."
+    "replay_scope": "Regenerates the continuation and computes the determinant using the reviewed geometric comparisons. The original bounded test uses an imported derivative interval. The separate analytic bundle supplies the sharper enclosure."
+  },
+  "frames": {
+    "role": "Reviewed geometric comparison arguments and their exact arithmetic inputs",
+    "checksum_manifest": "verification/frames/SHA256SUMS",
+    "commands": [
+      "(cd verification/frames && sha256sum --strict -c SHA256SUMS)",
+      "bash verification/frames/replay.sh"
+    ],
+    "replay_scope": "The marked cycle, source, parabolic degree and diagonal models are mathematical inputs to the Green replay. The guide identifies imports and the calculations that can be regenerated."
+  },
+  "analytic-kappa": {
+    "role": "Certified central derivative and primitive period with signed interval division by the regulator",
+    "checksum_manifest": "verification/analytic/SHA256SUMS",
+    "commands": [
+      "python3 verification/analytic/replay.py",
+      "bash verification/analytic/replay.sh"
+    ],
+    "replay_scope": "Full replay recomputes both precision runs; the portable replay checks retained analytic balls, the periods and exact rational endpoint division."
+  },
+  "arith-saturation": {
+    "role": "Residual and local computations for the divisibility bounds at two, three and five",
+    "checksum_manifest": "verification/arithmetic/SHA256SUMS",
+    "commands": [
+      "nix develop path:./verification/arithmetic -c bash verification/arithmetic/replay.sh"
+    ],
+    "replay_scope": "Finite computations check the stated reduction and elliptic twist data; the integral geometric classes and their finite realization enter the proof."
+  },
+  "arith-local": {
+    "role": "Local Tamagawa and primal/dual torsion calculations",
+    "checksum_manifest": "verification/arithmetic/SHA256SUMS",
+    "commands": [
+      "nix develop path:./verification/arithmetic -c bash verification/arithmetic/replay.sh"
+    ],
+    "replay_scope": "Matrix minors, invariant orders and finite local computations are replayed. The absolute dyadic exponential volume remains undetermined."
   }
 }

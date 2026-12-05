@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "conductor": 659664896,
+  "root_number": 1,
+  "curve": [0, -1, 0, -77, 289],
+  "cutoff": 9000000,
+  "bits": 192,
+  "inverse_step": 20,
+  "grid_half_width": 800,
+  "coefficient_line": 43,
+  "log_taylor_order": 54,
+  "denominator_power_of_ten": 52,
+  "completed_constant": ["-875157707770", "875157707783"],
+  "completed_quadratic": ["401467912342855568080223668426664148856359783387671009", "401467912342855568080223668426664148856359784467279112"],
+  "uncompleted_quadratic": ["200733956171427784040111834213332074428174079471154659", "200733956171427784040111834213332074428185704456320484"],
+  "absolute_error_upper": {
+    "1": {"aliasing": "449062725", "vertical_tail": "67480671", "coefficient_tail": "874641159125", "log_taylor": "1"},
+    "3": {"aliasing": "49899027", "vertical_tail": "16870168", "coefficient_tail": "473034700", "log_taylor": "1"}
+  }
+}

@@ -1,0 +1,195 @@
+#+title: First-order chordal incidence in the marked elliptic frame
+#+date: 2026-12-04
+
+The first-order lifted secant has a closed velocity formula on the
+generic chordal chart. In the untwisted elliptic differential of
+the Selmer paper its five based edge velocities, up to a common translation
+vector, are the five marked linear functionals applied to
+\(2k P^2 Q^2/(q-p)^2\), where \(k=-t/48\) at either chordal mark.
+The expression gives a regular contraction against two tangent
+vectors on the ordered hyperelliptic square. The associated trace
+and its comparison to the full-trace Fano source are separate from
+this incidence calculation.
+
+* A marked parametrization and frame
+
+At \(z=5\) put \(m=t^2+3t+9\). On the chordal singular curve
+normalize \(L_w=1\) and write \(U=tx,\ Y_0=ty\). The equations
+\(L_y=U^2,\ w=-Uy\) come from the vanishing residual quadratic
+and its two derivatives. The \(x\)-derivative gives
+\(U^2+Y_0^2+1=0\). In particular the base line \(a=b=x=0\)
+is disjoint from the singular quartic. Projection from that line
+maps the quartic two-to-one onto the conic \(Q_0\); it does
+not project via the degree-two system of a base secant.
+
+Choose \(U=\mathrm i(1-p^2)/(1+p^2)\) and
+\(Y_0=2\mathrm i p/(1+p^2)\). In coordinates \(a,b,x,y,w\) the
+column of the singular point is
+\[
+ (1+p^2)^2
+ \left(\frac{-3U^2-t-3}{m},\frac{(t+3)U^2+t}{m},
+       \frac U t,\frac {Y_0}t,\frac{-UY_0}t\right)^{\!T}.
+\]
+The coefficient matrix \(M\) of this column in
+\(1,p,p^2,p^3,p^4\) identifies binary quartics in the binomial
+basis with the five marked coordinates. It is
+\[
+ \begin{pmatrix}
+ 1/6-t/18&0&t/9-1&0&1/6-t/18\\
+ t/18-1/3&0&t/9&0&t/18-1/3\\
+ \mathrm i(t/9-1/3)&0&0&0&-\mathrm i(t/9-1/3)\\
+ 0&2\mathrm i(t/9-1/3)&0&2\mathrm i(t/9-1/3)&0\\
+ 0&2t/9-2/3&0&2/3-2t/9&0
+ \end{pmatrix}.
+\]
+Direct substitution gives \(F_0=\lambda\,\operatorname{Cat}\), where
+\(\lambda=16t/27-32/9\) and
+\(\operatorname{Cat}=c_0c_2c_4+2c_1c_2c_3-c_0c_3^2-c_1^2c_4-c_2^3\)
+in binomial coordinates \(c_0,\ldots,c_4\). Both marks satisfy
+\(t^2-3t-9=0\), and every identity below holds in that quadratic
+field with \(\mathrm i\) adjoined.
+
+For the star matrix \(D\) take the rows of \(M\) through the linear
+map of the Selmer paper ([[https://doi.org/10.5281/zenodo.24802771][Selmer paper, §2]])
+\((a,b,x,y,w)\mapsto(a+x,a-x,b+y,b-y,-a-b+w,-a-b-w)\)
+and subtract row five from each of rows zero through four,
+numbering from zero. The central incidence map from the
+hyperelliptic curve to the normalized genus-two incidence curve
+has degree two by the formula for \(U\). The successive elliptic
+quotients have degrees two and three, so each central edge has
+degree twelve. The mixed edge cup product is proportional to the
+\(A_5\)-invariant symmetric form of the marked representation.
+The star directions \(e_i-e_5\) have pairings two and one, giving
+diagonal twelve and off-diagonal six after normalizing the
+elliptic cup product to one. If \(G_\star\) is this matrix, then
+\[
+ \det D=1280t/243-2048/81,\qquad
+ D^{-1}G_\star D^{-T}=(9t/2+27/2)R_0,\qquad
+ (R_0)_{ab}=\frac{(-1)^a}{\binom4a}[a+b=4].
+\]
+
+* Signed secants and incidence derivatives
+
+Use \(\epsilon^2=z-5\) as cover parameter, and
+\(G=\partial_{z-5}F\) at the chordal member. For affine binary
+points \(P=X+pY,\ Q=X+qY\) define \(y_p^2=G(P^4)/\lambda\)
+and the analogous \(y_q\). Since \(\operatorname{Cat}\) scales
+by the sixth power of the binary determinant, the two normalized
+order-one endpoint displacements, omitting tangent motions, are
+\[
+ 4y_p\,P Q^3/(q-p)^3,\qquad
+ -4y_q\,P^3 Q/(q-p)^3 .
+\]
+The minus sign in the second displacement makes the choice
+consistent with exchanging the two points, since the binary
+determinant changes sign. Substitution in the affine line
+equation gives exactly the two branch squares above, as in the
+generic secant calculation of [[file:limits.org][the limit report]].
+
+Here is the direct first-order check on edge \(45\). At the
+central point \(p\), let \(v_p=4P Q^3/(q-p)^3\), expressed in
+marked coordinates. The derivative of intersection with \(Q_0\)
+determines the movement
+\[
+  \xi_p=-\frac{dQ_0(v_p)}{dQ_0(Q^4)},\qquad
+  \widehat v_p=v_p+\xi_p Q^4.
+\]
+The actual movement has the factor \(y_p\). Evaluating the
+incidence ordinate \(w+Uy\) after normalizing \(L_w=1\) gives
+\[
+ B_p=\frac{d(w+Uy)(\widehat v_p)}{L_w(P^4)}
+       =\frac{r_D/\epsilon}{y_p}.
+\]
+In these formulas the differentials are in marked coordinates at
+\(P^4\), and \(Q_0\) denotes its defining quadratic polynomial.
+For \(q\) use \(v_q=-4P^3Q/(q-p)^3\) and interchange the two
+central points in the implicit derivative. The explicit the Selmer paper
+incidence map then gives the untwisted edge velocity
+\[
+ \kappa^{-1}
+ \left(\frac{2U(P^4)dU(\widehat v_p)}{B_p}
+      +\frac{2U(Q^4)dU(\widehat v_q)}{B_q}\right),
+ \qquad \kappa=144/(s_{\rm mark}-1),\quad s_{\rm mark}=1+6/t.
+\]
+Both square roots cancel in this ratio. The elliptic quotient is
+the normalized Vélu map, so it preserves \(dx'/y'\) under pullback
+in the untwisted models.
+
+For example at \(p=2,q=3\), the first shift coefficient is
+\(\xi_p=-8/5\), and \(B_p=4/375-4t/1125\). The central
+pullback \(d(U^2)/(\kappa (r_D/\epsilon))\) on that same
+hyperelliptic factor therefore has the signed coefficient
+\[
+       k=-t/48=-\frac{s_{\rm mark}+1}{32}
+\]
+multiplying \(2w(P^4)\,dp/y_p\), with the the Selmer paper ordinate
+and the positive \(p\)-displacement as chosen above. The same
+rational identities over the quadratic field hold for the
+conjugate marking. From the global polynomial Weierstrass
+equation of the period report ([[file:../green/chen.py][period connection]]), the
+minimal differential at \(u=\infty\) is the untwisted one
+multiplied by \(1/\sqrt{-704}\), with compatible cover
+coordinate \(\epsilon/(1/u)=\sqrt{-704}\) at the limit.
+Its squared \(k\) is \(-(t+3)/540672\).
+
+The exact rational substitution into the velocity formula,
+for symbolic \(p,q\), gives
+\[
+       V_{45}=(2w)\!\left(\frac{2kP^2Q^2}{(q-p)^2}\right).
+\]
+The other edges follow by the \(A_5\) action. Indeed the
+binary expression \(P^2Q^2/\det(P,Q)^2\) is equivariant under
+binary coordinate changes after the determinant normalization,
+and the marked representation is the fourth symmetric power
+for the induced projective action on the quartic. Moving the
+base line used to remove the constant in the star formula adds
+a translation independent of \(p,q\). The direct rational
+check determines the displayed velocity even before taking the
+quotient by generic tangent displacements.
+
+* Primitive and diagonal behavior
+
+In the affine chart, differentiation with
+\(Y=(Q-P)/(q-p)\) gives
+\[
+ \partial_p\!\left(\frac{2kP^2Q^2}{(q-p)^2}\right)
+   =\frac{4kP Q^3}{(q-p)^3},\qquad
+ \partial_q\!\left(\frac{2kP^2Q^2}{(q-p)^2}\right)
+   =-\frac{4kP^3 Q}{(q-p)^3}.
+\]
+If only these derivatives modulo the central tangent are used,
+uniqueness holds up to more than translation. Writing the partial
+derivatives of a difference as linear combinations of \(P^4,Q^4\),
+the mixed derivative identity and independence of
+\(P^4,Q^4,P^3Y,Q^3Y\) force the mixed coefficients to vanish.
+The difference is a sum of separate functions of \(p\) and \(q\),
+each with derivative on its own tangent line, plus a translation.
+The actual incidence formula determines the full generic
+velocity and avoids this ambiguity.
+
+For contraction on the ordered square the apparent pole at
+\(p=q\) can be removed by subtracting
+\(k(P^4+Q^4)/(q-p)^2\), a tangent displacement on the generic
+chart. Writing \(\delta=q-p\), the regular difference is
+\[
+       2k\left(-2P^2Y^2-2\delta P Y^3-\delta^2 Y^4/2\right).
+\]
+Binary coordinate changes give the same regularity at infinity.
+The calculation also applies on the inverse image of \(p=q\)
+where the two curve points are hyperelliptic conjugates. The
+pullback of contraction against two tangent vectors is unchanged
+by the subtracted tangent terms on the dense open, so extends
+across this locus. The tangent map itself drops rank on the
+contracted curve, so this argument concerns the contracted class
+and does not identify the unsaturated normal quotient there.
+
+* Exact replay
+
+From this directory, run =bash replay.sh=.
+
+The rational checks verify the catalectic identity, signed example
+of the normalized central edge, generic incidence velocity and
+binary cup matrix. The script and certificate are 4555 and 271
+bytes respectively. They use the previously checked smooth
+incidence cubic and the marked geometric description, with no
+numerical period or height evaluation.

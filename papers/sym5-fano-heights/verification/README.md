@@ -1,6 +1,6 @@
 # Verification and replay
 
-Run commands from the paper directory. `make release-check` builds the manuscript, checks warnings and portable certificates, compares the tracked PDF byte for byte with a fresh build at the pinned `SOURCE_DATE_EPOCH`, and runs the fast Green replay. It uses Nix, Python 3.11 or later, GNU Make and `uv`; the Green replay installs the versions in `verification/green/requirements.txt`. For the portable finite checks alone run:
+Run commands from the paper directory. `make release-check` builds the manuscript, checks warnings and portable certificates, compares the tracked PDF byte for byte with a fresh build at the pinned `SOURCE_DATE_EPOCH`, and runs the fast Green, analytic endpoint, and arithmetic checks. It uses Nix, Python 3.11 or later, GNU Make and `uv`; the Green replay installs the versions in `verification/green/requirements.txt`. For the portable finite checks alone run:
 
 ```sh
 python3 verification/check.py
@@ -17,7 +17,9 @@ uv run --no-project --with-requirements verification/green/requirements.txt pyth
 uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py
 ```
 
-The fast command uses stored complex Green balls and rechecks their downstream arithmetic; the full command recomputes the mixed and diagonal continuations. Both check the supplement's integrity and compare regenerated outputs with retained certificates. Append `--pari` to either command to reproduce the independent PARI/GP comparison; this also requires `gp`. The numerical result is conditional on the integral-source, mixed-frame and diagonal-frame geometric identifications stated in the manuscript. The raw Haar means $`r_{ij}`$ and archimedean contributions $`a_{ij}=-r_{ij}/7680`$ are distinct; only the second diagonal receives the finite contribution. The comparison with the earlier numerical $`\kappa`$ does not prove rationality or a leading-term equality.
+The fast command uses stored complex Green balls and rechecks their downstream arithmetic; the full command recomputes the mixed and diagonal continuations. Both check the supplement's integrity and compare regenerated outputs with retained certificates. Append `--pari` to either command to reproduce the independent PARI/GP comparison; this also requires `gp`. The [frame comparisons](frames/README.md) supply the geometric interpretation of the integral source and of the mixed and diagonal arithmetic frames. They were examined in three separate focused reads. The continuation program takes these comparisons as mathematical inputs. The raw Haar means $`r_{ij}`$ and archimedean contributions $`a_{ij}=-r_{ij}/7680`$ are distinct. Only the second diagonal receives the finite contribution.
+
+The [analytic enclosure](analytic/README.md) computes the derivative and primitive period independently of the regulator. The [arithmetic supplement](arithmetic/README.md) gives the small-prime saturation and local factors. Exact division of the analytic and regulator intervals certifies $`|\kappa/(Rq_0)-1|<5.08\times10^{-45}`$. Rationality and equality of the quotient with the proposed center remain open.
 
 ## Native geometric replays
 
@@ -93,4 +95,4 @@ The [evidence registry](evidence.json) records what each current command regener
 
 ## Statement coverage
 
-The [claim map](claim-map.json) pins all fourteen theorem-like statements, including the conditional Green proposition and the open problem. Formal coverage is absent throughout. The [dependency graph](dependency-graph.dot) records statement-level dependencies; it does not check every proof step. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies arithmetic checks and their inputs.
+The [claim map](claim-map.json) pins the theorem-like statements, including the Green enclosure, the certified analytic comparison and the open problem. Formal coverage is absent throughout. The [dependency graph](dependency-graph.dot) records statement-level dependencies; it does not check every proof step. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies arithmetic checks and their inputs.

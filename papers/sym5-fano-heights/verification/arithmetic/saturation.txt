@@ -1,0 +1,12 @@
+split Frobenius 23: tensor F−1 rank 32; twist trace at 17: -6
+4400s2 point (27,22) specializes to nonsingular (2,2) at 5
+W fixed dimension at 3: 0
+252 exterior generators: one-slow map after /3 is the sum on W: 1 1 1 1 1
+root 3-line: x=-768, ordinate square class -1; other cubic has no F7 root
+C5 word orbits: 8 symmetric image rank 2, pure coordinates 0 and 5
+Tate transvection at 11: rank 4 top pure vector adds one dimension
+eligible split good q in [13,269] for 2:
+eligible split good q in [13,269] for 3: 23 47 53 71 113 137 257 269
+eligible split good q in [13,269] for 5: 53 97 163
+minimal twist [0,1,0,-1933,32263]; conductor 4400; c5=1; c11=3; rank bounds 1,1
+q=257 twist order 240; [48]P=(35,235) has order 5
