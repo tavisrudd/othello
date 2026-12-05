@@ -3,16 +3,15 @@ TEXSHELL ?= nix develop "path:$(CURDIR)\#manuscript" -c
 .PHONY: all manuscript check
 all: manuscript
 manuscript: $(SOURCE).pdf
-$(SOURCE).pdf: $(SOURCE).tex formal-annotations.tex $(wildcard sections/*.tex) refs.bib
-	SOURCE_DATE_EPOCH=1796342400 FORCE_SOURCE_DATE=1 $(TEXSHELL) latexmk -xelatex -halt-on-error -interaction=nonstopmode $(SOURCE).tex
-check: manuscript
+$(SOURCE).pdf: $(SOURCE).tex formal-annotations.tex $(wildcard sections/*.tex) refs.bib verification/check-manuscript.py
+	$(TEXSHELL) python3 verification/check-manuscript.py --update
+check:
+	$(TEXSHELL) python3 verification/check-manuscript.py
 	python3 verification/check.py
-	@if test -f $(SOURCE).log && grep -E 'Overfull|undefined references|Citation .* undefined|multiply defined|LaTeX Warning' $(SOURCE).log; then exit 1; fi
 
 .PHONY: release-check
 release-check: check
 	cd verification/geometry && sha256sum --strict -c eleven_singular.sha256 && python3 check_eleven_singular.py
-	$(TEXSHELL) python3 verification/check-manuscript.py
 	uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py --fast
 	bash verification/frames/replay.sh
 	python3 verification/analytic/replay.py
