@@ -1,0 +1,110 @@
+\section{Transport of the archimedean heights}\label{sec:green}
+
+Put \(a_{ij}=-r_{ij}/7680\), so that \(a_{ij}\) is the
+archimedean contribution and \(r_{ij}\) the unscaled Haar integral in
+\eqref{eq:matrix}. We continue the two normal functions on the
+parameter line of Section~\ref{sec:anchor}. This replaces integration
+on \(E^5(\C)\) by a path integral in one complex variable. Three
+geometric identifications enter the conversion to arithmetic heights.
+We give the numerical result conditional on all three.
+
+\begin{enumerate}
+\item The filtered de Rham class obtained from the signed projected
+cycle must give the derivative of its full Abel--Jacobi trace in the
+integral elliptic frame. The calculation uses the common denominator
+\(2\cdot3840\cdot5!\cdot(3\cdot4\cdot5)=55\,296\,000\)
+for the raw coefficients. With this bound the period enclosures and
+the chordal and five-cusp derivatives \(75/64,-45/64\) isolate the
+polynomial
+\[
+ C(z)=z^5+287z^4+13810z^3+278550z^2+1792125z+1366875.
+\]
+In the \(X=u^2\) coordinate the forcing polynomial for the full
+trace is \(11664(X-5)^5 C((5X-729)/(X-5))\).
+\item At 11 the intersection on the exceptional parameter line for
+the positive marking must equal \(32\cdot3840\) times the parabolic
+cup product of the specialized sources. The residue calculation gives
+\(144\bmod 11^{90}\). With the intersection degree bound, the proposed
+identification gives the correction \(+144\log 11\) to the mixed
+archimedean entry.
+\item The diagonal frames must have the specified integral Gauss orders
+at bad reduction. The comparison uses an individual \(AA\) frame equal
+to one at the chordal point and a rational cusp constant with
+\(\lvert c\rvert=3^{537477120}\) at the type-II point. It assumes the
+integrality and finite support of its exponent vector and the bound
+\(\lvert v_p(c)\rvert<2^{184}\). In the \(BB\) entry the frame orders at
+3 and 11 are then \(4\,423\,680\) and \(-2\,678\,784\).
+\end{enumerate}
+
+The integrality assumption in the third comparison matters: an arbitrary
+rational tensor power of a frame would allow fractional exponents in
+\(c\). One way to justify the individual \(AA\) frame is to start with
+an ordinary function for its principal divisor on the \(z\)-line.
+At \(z=0\) the signed tropical cycle must vanish with its weights; a
+constant tropical potential then has mean equal to its integral order
+at the neutral component. At the chordal and type-II points a zero
+specialized divisor gives a nonzero constant leading coefficient on
+the good cover. For cover parameter \(s\), inertia sends \(s\) to
+\(\zeta s\), so constancy forces the order of a descended function
+to be divisible by the cover degree. Under these local assumptions one
+can cancel every finite order by an integral power of a base
+polynomial. Two such frames with the same horizontal divisor then
+differ by a constant, fixed at the chordal anchor. The numerical
+replay uses this integral normalization.
+
+For the analytic step, transport the lift in the symmetric fifth of the
+elliptic period system. Write \(v_i\) for a holomorphic lift,
+\(\sigma_i\) for its real Hodge representative and \(Q\) for the
+Tate-normalized alternating pairing. If \(\mathrm{sym}_{ij}\) denotes
+the average over the two orders of \(i,j\), the potential comes from
+\[
+ -2\pi\,\operatorname{Im}\,\mathrm{sym}_{ij}
+ \left(Q(v_i,\sigma_j)+\int Q(v_i,dv_j)\right).
+\]
+Local residues prescribe its logarithmic terms. The mixed potential
+vanishes on the real zero arc by the deck norm-one identity. At the
+smooth CM fibre \(z=27\) the one-way norm of the degree-\(3^5\)
+isogeny gives \(a_{AA}=243a_{BB}\) in the compatible CM frames.
+These conditions check the choice of sign and transport. The target
+\(u=7,\ z=-11\) lies outside the arc.
+
+The canonical \(AA\) potential is zero at the chordal anchor; its
+finite-inertia continuation fixes the cusp constant under the third
+identification above. The reciprocal \(BB\) potential uses the one-way
+norm. To pass from these integration frames to the functions of
+\eqref{eq:matrix}, add respectively
+\[
+ 0,\qquad 144\log 11,\qquad
+ (4\,423\,680\log 3-2\,678\,784\log 11)/7680.
+\]
+
+\begin{proposition}[Conditional numerical enclosures]\label{prop:green-heights}
+\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor}\evidence{green}
+Assume the three geometric identifications above in the indicated frames.
+The following midpoints enclose the Haar means \(r_{ij}\), the archimedean
+contributions \(a_{ij}\), and the entries of the full height matrix
+\(H\), each with absolute error less than \(10^{-12}\):
+\[
+\begin{array}{c|r|r|r}
+ij&r_{ij}&a_{ij}&H_{ij}\\\hline
+AA&888392763.2511346261208&-115676.1410483248211&-115676.1410483248211\\
+AB&7370966.1674734081128&-959.7612197231000&-959.7612197231000\\
+BB&8790372.3177684874134&-1144.5797288761051&-1118.1495943137053
+\end{array}
+\]
+The off-diagonal entries coincide and
+\[
+ 128422088.586074980635 < |\det H| < 128422088.586074980636 .
+\]
+\end{proposition}
+
+\begin{proof}
+Ball continuation of the two diagonal potentials and the mixed path
+integral gives the three archimedean enclosures after the displayed
+frame translations. Multiplication by \(-7680\) gives the first column.
+Only \(H_{BB}\) receives a finite contribution, \((496/45)\log 11\).
+Taking \(H_{AA}H_{BB}-H_{AB}^2\) on the unrounded intervals gives the
+positive determinant inside the displayed endpoints. The supplement
+records the intervals before decimal rounding and the continuation
+replay. The three geometric identifications are inputs to this computation.
+\end{proof}

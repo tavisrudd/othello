@@ -1,13 +1,13 @@
 # Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
 
-Tavis Rudd · December 2026
+Tavis Rudd · December 2026 · Draft
 
-[Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Claim and proof ledger](claim-proof-novelty-ledger.md) · [Literature audit](literature-audit.md)
+[Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
-Two Fano surfaces give cycles on the fifth power of 176c2. In the specified rational normalization the finite contribution to their height matrix is zero except for the second diagonal entry, where it equals \((496/45)\log 11\). The note identifies the remaining complex integrals, gives a second formula on the source Jacobians, and proves a mixed-height normalization at a smooth CM fibre. The real regulator at 176c2 remains open.
+Two Fano surfaces give cycles on the fifth power of the elliptic curve 176c2. In the specified rational normalization the finite contribution to their height matrix is zero except for the second diagonal entry, where it equals \((496/45)\log 11\). The note evaluates the complex integrals by transport on the parameter line and also gives a diagonal formula on the source Jacobians.
 
-Run `make check` here to build the manuscript and check the portable arithmetic certificates (Python 3.11+, GNU Make and Nix; a preinstalled TeX environment with XeLaTeX, BibTeX and latexmk can instead use `make check TEXSHELL=`). The full geometric generators and their original execution environments are indexed in the verification guide.
+Conditional on the geometric identification of the integral source and the mixed and diagonal arithmetic frames, the computed absolute height determinant is \(R\approx128422088.58607498\). The quotient \(R/(2^{13}11^3)\) agrees with an earlier numerical value of \(\kappa=L''(3)/(2\Omega)\); the relative difference from its recorded 31-digit decimal is approximately \(4.4\times10^{-32}\). Establishing the geometric identifications and the rationality of \(\kappa/R\) remains open.
 
-At release, the standalone repository **sym5-fano-heights** will be the public home of the paper and its `verification/` supplement. The geometric inputs and replay generators are pinned at source revision `30ecfdff0`. The in-tree commands, run from the paper directory, include `python3 verification/check.py` for the portable checks and `python3 verification/crossing-example.py` for the worked wall intersection. The [replay guide](verification/README.md) gives the native marked-plane, full wall and theta replays.
+From this directory, run `make release-check` to build the manuscript, compare its PDF with a fresh pinned build, check the portable finite certificates and run the fast Green calculation. See the [verification guide](verification/README.md) for dependencies, the full Green continuation and native geometric replays.
 
-The [computational referee packet](verification/referee/README.md) includes the versioned archive, its SHA-256 digest, a pinned public dependency and a claim-to-file map.
+The standalone repository **sym5-fano-heights** is the public home of the draft and its verification supplement.

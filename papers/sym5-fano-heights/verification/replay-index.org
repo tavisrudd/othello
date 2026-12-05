@@ -1,119 +1,47 @@
-#+title: C1339 heights replay index
+#+title: Heights verification replay index
 
-* Integrity gate
+All commands run from the paper directory. The [[file:README.md][verification guide]] gives the public Ergodis pin, build instructions and boundaries of the checks.
 
-From the Othello root, run the read-only checker with Python 3.11 or newer.
-
-#+begin_src sh
-python3 notes/C1339/stage5-replay/check.py
-#+end_src
-
-Stage 5 checked 41 tracked manifests and 378 SHA-256 entries, including
-inputs outside the bundle where an original manifest pins them. All entries
-matched. Strict GNU =sha256sum= independently passed all 41 manifests. Some manifests use repository-relative paths and others use paths
-relative to the manifest directory. Running all manifests from the same
-directory gives false missing-file errors. The checker resolves each path
-with its original convention and fails on changed or missing bytes. The
-checks cover the listed files and trust the tracked manifests. Review their
-Git history when auditing provenance. Numerical outputs checked by hash
-retain the error bounds and scope of their original computations.
-
-* Environments and commands
-
-Run from the Othello root. Enter the indicated environment and set the
-bundle path before running a table command.
+* Release and portable arithmetic
 
 #+begin_src sh
-B=notes/C1339
+make release-check
+python3 verification/check.py
+(cd verification && sha256sum --strict -c SHA256SUMS)
+python3 verification/crossing-example.py
 #+end_src
- Use the original bundle
-links for input parameters, seed conventions, artifact coverage and
-limitations. The checks in this index leave the retained outputs in place.
-Use a temporary directory for generated scratch files.
 
-| Environment | Entry and prerequisites |
-|-------------+-------------------------|
-| Native | =nix develop ../ergodis/nix=. Use the matching cached Ergodis library or set =ERGODIS_RLIB= as documented by the wrapper. |
-| PARI | =nix shell nixpkgs#pari=. Confirm =gp --version= gives PARI/GP 2.17.3. |
-| Native + PARI | =nix shell nixpkgs#pari -c nix develop ../ergodis/nix=. |
-| Python | Use =python3= for standard-library scripts and the pinned =uv run --with= dependencies in each command or replay wrapper. The Native shell supplies Python and uv on the original host. |
-| FLINT C | Use a C11 compiler, =pkg-config= and FLINT 3.6.0. The [[file:../../../notes/C1339/stage4e-qmc/README.md][original host environment]] gives the exact Nix store paths for FLINT, GMP and MPFR. Confirm =pkg-config --modversion flint=. |
-| Singular | =nix shell nixpkgs#singular=. Run the named =Singular -q= scripts. |
+The release gate includes a byte comparison of the tracked PDF against a pinned build, the portable finite checks and the fast Green replay. The portable checks aggregate recorded wall rows, row-reduce theta matrices, check smoothness and periods, and test recognition. They rely on the geometric arguments identifying the supplied rows and their multiplicities.
 
-The Stage 5 scoped runs set a 4 GiB virtual-memory ceiling per process,
-limited BLAS to one thread, used timeouts, and resolved uv packages offline. The
-table marks fresh runs explicitly. The integrity gate also covers the
-manifests of computational bundles whose generators were deferred.
-
-* Normalization, inertia and structural controls
-
-| Bundle | Environment | Read-only replay or archived recipe | Stage 5 |
-|--------+-------------+---------------------------------------+---------|
-| [[file:../../../notes/C1339/verification/README.md][Analytic leading term]] | PARI | =bash $B/verification/replay.sh --check= | Replayed at 128 and 176 bits, with byte-for-byte comparison |
-| [[file:../../../notes/C1339/local-log-probe/README.md][Local logarithms]] | PARI | =bash $B/local-log-probe/replay.sh=, with =PARI_GP= pointing to a wrapper that runs =gp -D nbthreads=1 "$@"= under the Stage 5 memory bound | Replayed |
-| [[file:../../../notes/C1339/determinant-mod49/README.md][Determinant modulo 49]] | Native | =(cd "$B/determinant-mod49" && set -o pipefail && python3 probe.py \vert cmp - certificate.json)= | Replayed |
-| [[file:../../../notes/C1339/inertia-at-11/README.md][Inertia at 11]] | Native + PARI | =python3 $B/inertia-at-11/replay.py= | Replayed |
-| [[file:../../../notes/C1339/graph-structure/README.md][Graph structure]] | Native | =python3 $B/graph-structure/replay.py --check --native-lib "$ERGODIS_RLIB" --hadamard "$HADAMARD"= with the original prebuilt paths in the README | Replayed |
-| [[file:../../../notes/C1339/stage4-normalization/README.md][Signs and orbit counts]] | Native | =bash $B/stage4-normalization/replay.sh --check= | Replayed |
-| [[file:../../../notes/C1339/stage4c-local/README.md][Local-factor ledger]] | Native + PARI | Follow the inertia and torsion checks in the ledger | Ledger cites the separately replayed controls |
-| [[file:../../../notes/C1339/stage4c-torsion/README.md][Torsion]] | Python / Native | =python3 $B/stage4c-torsion/replay.py=, compare to =certificate.json=. The index replay in the next row also runs the native-rank recipe. | Replayed |
-| [[file:../../../notes/C1339/stage4c-index/certificate.txt][Index and torsion with native rank]] | Native | =bash $B/stage4c-index/replay.sh= | Replayed |
-| [[file:../../../notes/C1339/report--bsd-recognition.org][Recognition and precision budget]] | Native | =bash $B/stage4d-recognition/replay.sh= | Replayed controls. Recognition of the actual regulator awaits an independent interval. |
-| [[file:../../../notes/C1339/structure-leads.org::*Replay][Exploratory structure scripts]] | Singular / Python / PARI | See the archived recipe. Run in =$B/structure-leads-scripts= with =Singular -q sing2.sing=, =sing3.sing=, =sing4.sing= and =s5.sing=, =uv run --with sympy python3 schur.py=, or =gp -q r.gp=. | Historical exploratory recipes with no dedicated output manifest |
-
-* Finite and real divisor computations
-
-| Bundle | Environment | Read-only replay or archived recipe | Stage 5 |
-|--------+-------------+---------------------------------------+---------|
-| [[file:../../../notes/C1339/mixed-sum/README.md][Mixed divisor circuits and witnesses]] | Native / Python | =bash $B/mixed-sum/replay.sh=. Each separate native driver takes =--check "$ERGODIS_RLIB"=. The drivers are =control-replay.sh=, =deformation-replay.sh= and =line-algebra-replay.sh=. | Aggregate wrapper replayed, including the base-line check, all three native drivers, chart checks and witness. |
-| [[file:../../../notes/C1339/height-integrals/README.md][Ambient diagonal and height integrals]] | Native + PARI | =bash $B/height-integrals/replay.sh=. The wrapper also runs the elliptic control, degree count, surface sampler check and Green-function tests. | Entire wrapper replayed, including both diagonal seeds. |
-| [[file:../../../notes/C1339/stage4-marking/README.md][Marking]] | Native | =bash $B/stage4-marking/replay.sh --check= | Replayed |
-| [[file:../../../notes/C1339/stage4-picard/README.md][Picard classes]] | Native | =bash $B/stage4-picard/replay.sh --check= | Replayed |
-| [[file:../../../notes/C1339/stage4-finite/report.org][Finite contributions]] | Native | =bash $B/stage4-finite/replay.sh= and =bash $B/stage4-finite/dyadic-replay.sh= | Both replayed |
-| [[file:../../../notes/C1339/stage4-tate/README.md][Tate means]] | Native | =bash $B/stage4-tate/replay.sh --check= | Replayed |
-| [[file:../../../notes/C1339/stage4-theta/README.md][Theta map]] | Native | =bash $B/stage4-theta/replay.sh= | Replayed |
-| [[file:../../../notes/C1339/stage4-sum-fibres/README.md][Finite sum fibres]] | Native | =bash $B/stage4-sum-fibres/replay.sh --check= | Replayed |
-| [[file:../../../notes/C1339/stage4-weights/README.md][Signed image weights]] | Native | =bash $B/stage4-weights/replay.sh --check=. The full row enumeration is =bash $B/stage4-weights/full-replay.sh --check=. | Short replay passed. Full enumeration deferred. |
-
-* Archimedean section, controls and feasibility
-
-| Bundle | Environment | Read-only replay or archived recipe | Stage 5 |
-|--------+-------------+---------------------------------------+---------|
-| [[file:../../../notes/C1339/stage4e-section/README.md][Certified level-three sections]] | Native / Python | =bash $B/stage4e-section/replay.sh --descent-check= for descent. Use =--check= for the full finite sampling and recovery. | Both rank and minor outputs replayed using the saved exact row fixtures. Full descent exceeded the 160-second Stage 5 replay limit. Full sampling and recovery deferred. |
-| [[file:../../../notes/C1339/stage4e-center/README.md][Center]] | Native / Python | =bash $B/stage4e-center/replay.sh= | Replayed |
-| [[file:../../../notes/C1339/stage4e-tangent/README.md][Exact tangent jet]] | Python | =uv run --with sympy==1.14.0 --with python-flint==0.8.0 python $B/stage4e-tangent/jet.py=, compare to =jet-output.txt= | Replayed |
-| [[file:../../../notes/C1339/stage4e-prym-control/README.md][Prym control and lifts]] | Native / Python | =bash $B/stage4e-prym-control/replay.sh= and =bash $B/stage4e-prym-control/replay-lifts.sh= | Both replayed |
-| [[file:../../../notes/C1339/stage4e-complex/README.md][Complex samples]] | Python | =bash $B/stage4e-complex/replay.sh= | Artifacts checked |
-| [[file:../../../notes/C1339/stage4e-complex-reference/README.md][Complex reference]] | Python | =uv run --with numpy==2.5.5 --with scipy==1.18.1 --with sympy==1.14.0 --with python-flint==0.8.0 python $B/stage4e-complex-reference/reference.py= with the environment variable =REF_SOURCE= set to =z= and then =w=, compare to the two saved outputs | Artifacts checked |
-| [[file:../../../notes/C1339/stage4e-analytic-fit/README.md][Analytic fits]] | Python | =uv run --with numpy==2.5.5 --with scipy==1.18.1 python $B/stage4e-analytic-fit/check.py=, compare to =check-output.txt=. Longer fits use =bash $B/stage4e-analytic-fit/replay.sh z 7 32= and =w 7 32=. | Basis check replayed. Longer fits deferred. |
-| [[file:../../../notes/C1339/stage4e-pilot/README.md][Monte Carlo, denominator and periods]] | Python | See the README for the full pilot and denominator commands. Short interval control uses =uv run --with python-flint==0.8.0 python $B/stage4e-pilot/period-check.py=, compare to =period-check.txt=. | Short interval control replayed. Pilot and denominator artifacts checked. |
-| [[file:../../../notes/C1339/stage4e-global/README.md][Global elliptic-height control]] | Python | =uv run --with python-flint==0.8.0 --with sympy==1.14.0 python $B/stage4e-global/control.py=, compare to =output.txt= | Replayed |
-| [[file:../../../notes/C1339/stage4e-qmc/README.md][Quasi-Monte Carlo control]] | FLINT C | =bash $B/stage4e-qmc/replay.sh --check= | Replayed |
-| [[file:../../../notes/C1339/stage4e-fibre/README.md][Fibre integration pilot]] | FLINT C / Python | =bash $B/stage4e-fibre/replay.sh --check=. See the bundle for the characteristic control =replay-characteristic.sh=. | Fibre and characteristic controls both replayed, with byte-for-byte comparison. |
-| [[file:../../../notes/C1339/stage4e-jensen/README.md][Jensen quadrature]] | Python | =bash $B/stage4e-jensen/replay.sh --check= | Artifacts checked. Full lattice regeneration deferred. |
-
-The section rank checks used the same Ergodis-Private library and native
-compiler as the original wrapper. The rank mode consumes the saved matrices
-and independently regenerates the two minor certificates.
+* Green continuation
 
 #+begin_src sh
-cd notes/C1339/stage4e-section
-lib=${ERGODIS_RLIB:-"$HOME/.cache/ergodis/target/ergodis-private/debug/deps/libergodis-9c2c036edc8169f1.rlib"}
-scratch=$(mktemp -d)
-trap 'rm -rf -- "$scratch"' EXIT
-set -e -o pipefail
-rustc --edition=2024 -O -L "dependency=$(dirname "$lib")" \
-  --extern "ergodis=$lib" orbit.rs -o "$scratch/orbit"
-for matrix in section other-sheet; do
-  "$scratch/orbit" --rank "$matrix-rows.txt" | cmp - "$matrix-minors.txt"
-done
+uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py --fast
+uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py
 #+end_src
 
-* Longer regeneration
+The fast replay uses stored complex Green balls; the full replay recomputes the mixed and diagonal continuations. Add =--pari= to either command, with PARI/GP available, to replay the independent numerical leading coefficient. Both recheck the arithmetic and compare outputs with the retained certificates. The resulting height determinant remains conditional on the three geometric identifications in the manuscript.
 
-The full weight enumeration, section sampling and descent, complex sample
-and reference generation, analytic fits, Monte Carlo and denominator pilots,
-and the full Jensen lattices retain their original commands above. For
-timed runs or large allocations, consult the linked bundles for the resource
-estimates and launch separately. None of the checks here extends the sampled
-domains or tightens the original numerical error bounds.
+* Native geometry
+
+Build the pinned public Ergodis library in its Nix shell and set =ERGODIS_RLIB= as described in the [[file:README.md][verification guide]]. In that same shell run:
+
+#+begin_src sh
+bash verification/geometry/replay.sh
+bash verification/wall/plane-witness.sh
+bash verification/wall/replay.sh --offsets
+bash verification/wall/control.sh --sample
+bash verification/theta/replay.sh --line-inputs
+bash verification/theta/replay.sh
+#+end_src
+
+The geometry replay checks the dyadic data, family and marking; the wall and theta commands regenerate the marked examples, residual matrices and selected certificates. The final theta command uses the Python packages identified in the guide.
+
+For longer checks of the wall table and the reciprocal representatives:
+
+#+begin_src sh
+bash verification/wall/replay.sh --full
+bash verification/wall/control.sh --all
+#+end_src
+
+Both counters use the same geometric charts. Chart coverage and multiplicity are established by the manuscript's arguments, not by this independent arithmetic comparison.

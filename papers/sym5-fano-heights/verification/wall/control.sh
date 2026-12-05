@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 (cd .. && sha256sum --quiet --strict -c SHA256SUMS)
-root="$HOME/.cache/ergodis/target/othello-c1339"
+root="$HOME/.cache/ergodis/target/fano-heights"
 mkdir -p "$root"
 scratch=$(mktemp -d "$root/control.XXXXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT

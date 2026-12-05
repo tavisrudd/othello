@@ -114,9 +114,9 @@
     "declarations": [],
     "objects": "Real regulator and the bounded arithmetic test",
     "hypotheses": "Target curves, rational normalization and a qualified determinant enclosure",
-    "conclusion": "Asks for the three means or their determinant.",
-    "cautions": "This problem is open.",
-    "statement_sha256": "68d4fee641bf7c6fa1eacc91be668d83747e83cc12253bf593f34e362bd5d92d",
+    "conclusion": "Asks for unconditional geometric comparisons and exact rational identification of the leading coefficient divided by the regulator.",
+    "cautions": "The measured agreement supplies numerical evidence only.",
+    "statement_sha256": "0c62c270a6ef8b5598281951e7f155ea885a19b648e4ce52cf52128237d612da",
     "terminal_sha256": null
   },
   "lem:vertical-tests": {
@@ -127,6 +127,16 @@
     "conclusion": "The pushed products over the full pullback divisor converge in the numerical cycle space to the refined restriction of the representing class.",
     "cautions": "The tests are ambient vertical arithmetic cycles with zero Green current. Pullback to a modification uses operational classes.",
     "statement_sha256": "f3167397c8084c91147f173123633b8eb4549f94a84b336cd5057c7e1c7cab11",
+    "terminal_sha256": null
+  },
+  "prop:green-heights": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Three Haar means, the full height matrix of the two Fano cycles and its absolute determinant on 176c2.",
+    "hypotheses": "Integral filtered lift and source scale, mixed exceptional degree comparison, integral diagonal scalar and specified Gauss orders in the bad-reduction charts.",
+    "conclusion": "Conditional outward enclosures for all entries and the absolute determinant.",
+    "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
+    "statement_sha256": "e45d7f4f6b074db7e17c3ab9c430c03d6770ccc1891a2e6aaf659ac3d154031f",
     "terminal_sha256": null
   }
 }

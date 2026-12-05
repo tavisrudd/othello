@@ -8,3 +8,8 @@ $(SOURCE).pdf: $(SOURCE).tex formal-annotations.tex $(wildcard sections/*.tex) r
 check: manuscript
 	python3 verification/check.py
 	@if test -f $(SOURCE).log && grep -E 'Overfull|undefined references|Citation .* undefined|multiply defined|LaTeX Warning' $(SOURCE).log; then exit 1; fi
+
+.PHONY: release-check
+release-check: check
+	$(TEXSHELL) python3 verification/check-manuscript.py
+	uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py --fast

@@ -19,6 +19,7 @@ digraph dependencies {
   "lem:vertical-tests" -> "Fulton" [label="imports"];
   "lem:vertical-tests" -> "GilletSoule" [label="imports"];
   "prob:archimedean";
+  "prob:archimedean" -> "prop:green-heights" [label="uses"];
   "prop:cm-anchor";
   "prop:cm-anchor" -> "Rudd" [label="imports"];
   "prop:cm-anchor" -> "Gu" [label="imports"];
@@ -28,6 +29,10 @@ digraph dependencies {
   "prop:eleven-mean" -> "lem:marked-squares" [label="uses"];
   "prop:eleven-mean" -> "lem:three-division-mean" [label="uses"];
   "prop:eleven-mean" -> "walls" [label="evidence"];
+  "prop:green-heights";
+  "prop:green-heights" -> "thm:finite-matrix" [label="uses"];
+  "prop:green-heights" -> "prop:cm-anchor" [label="uses"];
+  "prop:green-heights" -> "green" [label="evidence"];
   "prop:gu-reduction";
   "prop:gu-reduction" -> "lem:integral-picard" [label="uses"];
   "prop:gu-reduction" -> "Gu" [label="imports"];

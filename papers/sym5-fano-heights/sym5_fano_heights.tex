@@ -20,6 +20,7 @@
 \date{December 2026}
 \begin{document}
 \maketitle
+\begin{center}\small Draft\end{center}
 \begin{abstract}
 Two cycles obtained from Fano surfaces of cubic threefolds give an integral
 seven-adic Selmer basis for the symmetric fifth power of the elliptic curve
@@ -31,9 +32,13 @@ Gu's height formula, cancellation on a good dyadic model and intersection
 multiplicities on the Tate skeleton at eleven. On the source intermediate
 Jacobians the two diagonal entries also admit formulas in terms of
 level-three theta sections and elliptic point heights.
-A smooth self-reciprocal fibre fixes the mixed archimedean mean at zero in
-a compatible family normalization. The three means at \(176\mathrm{c}2\)
-remain to be determined.
+Transport of the two normal functions in one complex variable gives a
+conditional value \(128422088.586074980635\ldots\) for the absolute height
+determinant \(R\). The computation assumes an integral identification of
+the projected source and comparisons of the mixed and diagonal frames at
+bad reduction. For \(q_0=1/(2^{13}11^3)\), \(Rq_0\) agrees with the
+previously computed \(L''(3)/(2\Omega)\) to relative \(4.4\cdot10^{-32}\)
+at the recorded precision. Rationality of \(L''(3)/(2\Omega R)\) is open.
 \end{abstract}
 
 \section{The finite height matrix}\label{sec:introduction}
@@ -109,8 +114,10 @@ the good dyadic model and the marked walls in the next section.
 The two wall counters share the same atlas. The fixed-radius degree
 calculation in the proof of Lemma~\ref{lem:marked-squares} identifies
 its geometric multiplicities before either count is used.
-The source formulas, family anchor and bounded recognition test are
-independent consequences or tests for the unresolved real entries.
+Section~\ref{sec:green} gives the normalized archimedean entries and the
+three geometric identifications on which their enclosures depend.
+Section~\ref{sec:comparison} compares their determinant with the
+independently computed leading coefficient.
 In the finite calculation \(G\) is the signed permutation group,
 \(G_0\) the star Gram matrix on the elliptic
 edge directions, and \(W=116x-631\) a nodal coordinate at 11.
@@ -122,6 +129,7 @@ a different equation.
 \input{sections/finite}
 \input{sections/jacobian}
 \input{sections/anchor}
+\input{sections/green}
 \input{sections/comparison}
 \paragraph{Acknowledgment.} AI assistants were used in the derivations, computation
 and preparation of this note. Ergodis was used for exact finite computations.

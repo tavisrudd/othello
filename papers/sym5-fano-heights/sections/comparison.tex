@@ -106,14 +106,28 @@ from every band. The comparator calls these outcomes \texttt{HIT} and
 the union of the bands occupies at most
 \(8(29\cdot10^{-6}+462\cdot10^{-7})/\log 2<0.000872\) of an octave.
 This is a bound on accidental coverage under that model. A miss concerns
-only the specified height cutoff. A certified or statistically qualified
-interval for \(R\) is required before the comparison can be run on data.
+only the specified height cutoff.
+
+Using the outward determinant bounds of Proposition~\ref{prop:green-heights},
+the certified interval for \(\kappa\) divided by the enclosure for \(R\)
+misses all bands at heights 10 and 100 and lies inside exactly one band at height
+1000. Its center and the corresponding product are
+\[
+ q_0=\frac1{2^{13}11^3},\qquad
+ Rq_0=11.778004872730921137929987749250514\ldots .
+\]
+The independently computed PARI/GP value of \(\kappa\), recorded before
+the height calculation to 31 significant digits, is
+\(11.77800487273092113792998774925\). The relative difference from
+this recorded decimal is \(4.37\cdot10^{-32}\). The wider certified
+analytic interval establishes the band hit under the geometric
+hypotheses. The tighter agreement is numerical evidence for the
+leading-term formula. Rationality of \(\kappa/R\) remains open.
 
 \paragraph{Precision at the target.}
 Write \(a,b,c\) for the entries of \(H\) in the order \(AA,AB,BB\).
 Entry errors at most \(e\) change the determinant by at most
 \((|a|+2|b|+|c|)e+2e^2\), using the measured centers on the right.
-No empirical conditioning estimate is available for the target.
 Three pilots help distinguish the practical limits of the representations.
 
 \begin{itemize}
@@ -148,13 +162,9 @@ variance models and rates here give no lower bound for a different method.
 \paragraph{Computational supplement.}
 The supplement is the paper's own \texttt{verification/} directory.
 Its public home at release will be the standalone repository
-\texttt{sym5-fano-heights}. The referee archive, checksum, build instructions and claim-to-file
-map are in the referee packet (\path{verification/referee/}). Its table distinguishes
-the geometric inputs shared by the counters from the independent
-intersection checks. The geometric inputs, generators and
-certificates used here are pinned at revision \texttt{30ecfdff0}
-of the source checkout. From the paper directory (the standalone
-repository root at release), run
+\texttt{sym5-fano-heights}.
+The verification guide names the dependencies, inputs and public replay
+commands. From the repository root run
 \begin{verbatim}
 (cd verification && sha256sum --strict -c SHA256SUMS)
 python3 verification/check.py
@@ -183,21 +193,18 @@ the section and lift in Section~\ref{sec:jacobian}. The supplement
 guide specifies dependencies and the compiler-compatible library.
 The estimated integration costs concern the tested sampling models.
 
-As a sign check on a future height computation, putting
-\(d=(496/45)\log 11\) in~\eqref{eq:matrix} gives
+The Green transport and the conditional target calculation have a separate
+replay in \path{verification/green/}. Its guide gives the full continuation
+command and a short check using the stored intervals. The identity
 \[
- 7680^2\det H = r_{AA}r_{BB}-r_{AB}^2-7680d\,r_{AA}.
+ 7680^2\det H = r_{AA}r_{BB}-r_{AB}^2-7680d\,r_{AA},
+ \qquad d=(496/45)\log 11 ,
 \]
+relates the sign conventions for means and heights.
 
-\begin{problem}[Archimedean regulator]\label{prob:archimedean}
-\coverage{absent}
-Determine the three logarithmic means in~\eqref{eq:matrix} in the
-specified rational normalization, or enclose their determinant directly
-with a certified error. Does the resulting quotient \(\kappa/R\) satisfy
-the bounded-height test above?
+\begin{problem}[Arithmetic identification of the regulator]\label{prob:archimedean}
+\coverage{absent}\uses{prop:green-heights}
+Establish the geometric comparisons of Section~\ref{sec:green}
+unconditionally. Is \(\kappa/R\) rational and equal to \(1/(2^{13}11^3)\)
+in the stated period convention?
 \end{problem}
-The mixed zero arc of Proposition~\ref{prop:cm-anchor} supplies a
-normalization check for an evaluation along the family. The diagonal
-section lines determine algebraic inputs, while the arithmetic scale,
-elliptic point corrections and mixed entry still enter a global
-leading-term calculation.
