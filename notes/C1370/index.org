@@ -87,3 +87,11 @@ control reproduces the direct 100-digit result at t=6. Its measured
 target sample gives an estimate of 98 min and 4.74 GiB for t=5/9.
 Requested caps are 120 min and 8 GiB with one thread, nice +10 and
 OOM adjustment +600. [[file:t5-9/theta-check.org][Method, calibration, bounds and command]].
+
+The approved 100-digit t=5/9 run stopped in PARI lfunan on a failed
+memory allocation, before computing a derivative. Exit 1 at 120.97 s,
+peak RSS 2,957,016 KiB, with the 8 GiB virtual-memory limit in force.
+The 33-digit numerical check agrees with the native certificate. The
+100-digit gate remains open. [[file:report-round2.org][Four-case summary and failed-run receipt]].
+The four unique registered candidates in order (6, 4/3, 2, 5/9) are
+1/13440, 1/2496, 1/304 and 3/133. All four secondary tests passed.

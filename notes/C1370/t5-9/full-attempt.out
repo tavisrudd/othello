@@ -1,0 +1,11 @@
+  ***   Warning: new maximum stack size = 7000002560 (6675.723 Mbytes).
+  *** lfunan: Warning: increasing stack size to 16000000.
+  *** lfunan: Warning: increasing stack size to 32000000.
+  *** lfunan: Warning: increasing stack size to 64000000.
+  *** lfunan: Warning: increasing stack size to 128000000.
+  *** lfunan: Warning: increasing stack size to 256000000.
+  *** lfunan: Warning: increasing stack size to 512000000.
+  *** lfunan: Warning: increasing stack size to 1024000000.
+  *** lfunan: Warning: increasing stack size to 2048000000.
+  *** lfunan: Warning: increasing stack size to 4096000000.
+ERROR error("not enough memory")

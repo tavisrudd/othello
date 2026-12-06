@@ -1,0 +1,5 @@
+t	candidate	least_denominator	multiplier	scaled_candidate	PARI_digits
+6	1/13440	13440	35	1/384	100
+4/3	1/2496	2496	13	1/192	100
+2	1/304	304	19	1/16	100
+5/9	3/133	133	133	3	33

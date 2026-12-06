@@ -1,17 +1,27 @@
-#+title: Two further symmetric-cube comparisons in the Buhler–Schoen–Top family
+#+title: Four symmetric-cube comparisons in the Buhler–Schoen–Top family
 #+date: 2026-12-05
 
 * Registered outcomes
 
-For each target the positive reduced fractions n/d with n,d≤10⁸
+For t=6, 4/3, 2 and 5/9 the positive reduced fractions n/d with n,d≤10⁸
 and a local square-class test were fixed in git before evaluating
 q=L''(2)/(2ΩR). The projected cycles, orientation and period
 conventions are those in the case registrations.
 
-| BST t | Registration | Certified comparison | Unique registered fraction | Secondary test on the fraction |
-|-------+--------------+----------------------+----------------------------+--------------------------------|
-| 2     | fb0ae8faa    | 335cb45e4            | 1/304                      | 19q=1/16, passes              |
-| 5/9   | 53b2a38ca    | 92e44f996            | 3/133                      | 133q=3, passes                |
+| BST t | Registration | Unique candidate | Least denominator | Secondary result on candidate | Independent PARI digits |
+|-------+--------------+------------------+-------------------+-------------------------------+------------------------|
+| 6     | dd9506bbd    | 1/13440          |             13440 | 35q=1/384, passes             |                    100 |
+| 4/3   | 52cbdbf1c    | 1/2496           |              2496 | 13q=1/192, passes             |                    100 |
+| 2     | fb0ae8faa    | 1/304            |               304 | 19q=1/16, passes              |                    100 |
+| 5/9   | 53b2a38ca    | 3/133            |               133 | 133q=3, passes                |                     33 |
+
+For each row the certified q interval lies strictly between the
+candidate's two Farey neighbors of order 10⁸. This proves uniqueness
+among all reduced fractions with denominator ≤10⁸ and proves the
+minimum-denominator column. All four primary and all four secondary
+tests passed. The scaled values in this table are exact arithmetic
+on the candidates. Exact equality of the analytic ratios with those
+candidates remains open in all four cases.
 
 *Proved from the certified intervals and the stated analytic and height
 inputs.* At t=2 the outward ratio is [0.00328947368421 ± 3.35e−15];
@@ -25,10 +35,10 @@ the interval. Both registered tests passed in both cases.
 lies inside the certified L''(2) interval. Commit 0157c5d37 includes
 its receipt, independent period check and regulator substitution.
 At t=5/9 the direct 33-digit PARI result agrees with the native
-interval [70.3210973899938523,70.3210973900747831]. The independent
-100-digit target calculation still needs a heavy slot. The tested
-command, analytic grid bounds and resource estimates are in
-t5-9/theta-check.org. No third target was evaluated.
+interval [70.3210973899938523,70.3210973900747831]. The approved 100-digit run at this target stopped inside
+PARI lfunan, before returning the vector of 92,962,299 coefficients.
+The numerical receipt for the derivative therefore remains at 33 digits.
+The completed 100-digit checks for t=6 and 4/3 are in report.org.
 
 *Imported and conditional.* The absolute height calculation uses the
 C1354/C1367 cycle and frame normalization, comparison of the projected
@@ -39,7 +49,36 @@ prediction has the arithmetic hypotheses in each registration. The
 finite tests do not prove that either analytic ratio is rational or
 that either central L-value vanishes exactly.
 
+* The 100-digit attempt at t=5/9
+
+One thread ran at nice +10 and OOM adjustment +600 under the approved
+120 min wall and 8 GiB virtual-address-space limits. At 120.97 seconds
+PARI reported “not enough memory” during coefficient generation and
+exited with status 1. The last printed stack size was 4,096,000,000
+bytes. Measured peak RSS was 2,957,016 KiB (2.82 GiB). RSS measures
+resident pages; the allocation request that failed and the minimum
+required address space are unknown. The probe-based 4.74 GiB peak
+estimate did not establish that full coefficient generation would fit.
+The process stopped before the first theta sum. The native certified
+interval and the completed independent 33-digit check still apply.
+
+The generator and exact numerical parameters were committed at
+efaf98c6c. The command below, issued from the repository root,
+names the receipt directory used by this attempt. Preserve the two
+saved outputs t5-9/full-attempt.out and t5-9/full-attempt.stats.
+Full regeneration requires its own heavy allocation.
+
+#+begin_src sh
+bash notes/C1370/t5-9/theta-run.sh full /cache/tavis/ergodis/c1370-t59-pari-UAokQovg
+#+end_src
+
 * Extra juice and Tao closeout
+
+Across all four rows the scaled candidates have prime support contained
+in {2,3}. The exact four-case check verifies this stronger finite
+observation directly from the candidate arithmetic, including the
+unrestricted 7 at t=2. The arithmetic interpretation continues to use
+the hypotheses in each registration.
 
 For t=2 the exact Farey neighbors show that denominator 304 is already
 forced as a lower bound without local assumptions. The observed
@@ -67,7 +106,7 @@ were fixed before the ratio in 7f9a1be55.
 | Does the additive 7-diagonal at t=2 independently predict the observed parity? | Open. The multiplicative diagonal formula does not cover this reduction. An additive Tamagawa calculation at the residue characteristic is needed. |
 | Do the displayed fractions equal the true ratios? | Open. Interval isolation proves the finite-list statements. An arithmetic rationality and denominator bound, or an exact leading-term theorem, would identify the analytic values. |
 | Is either central vanishing exact? | Open in this calculation. Nonzero certified second derivatives and the positive signs give order exactly two conditional on central vanishing. |
-| Has the independent 100-digit gate passed at t=5/9? | Pending the target calculation. The full t=6 regression and single target sample are in t5-9/theta-check.org. |
+| Has the independent 100-digit gate passed at t=5/9? | Open. PARI exhausted available allocation at the coefficient-generation stage under the approved cap. The direct 33-digit control and the separate 100-digit t=6 regression passed. |
 
 * Reproducibility
 
@@ -75,3 +114,14 @@ Each registration, height calculation and result has a manifest in its
 case directory. t2/full-check.org records the approved 100-digit replay.
 t5-9/result.org lists the native value and independent trace replay,
 the height and period inputs, and the direct 33-digit check.
+
+The four-case replay uses exact rational arithmetic on each certified
+ratio interval and checks each available PARI derivative against the
+native certificate. It also checks the number of printed significant
+digits. The failed 100-digit attempt contributes no derivative.
+A compact replay from the repository root is
+
+#+begin_src sh
+python3 -I notes/C1370/four-case-check.py | cmp - notes/C1370/four-case.tsv
+sha256sum --quiet -c notes/C1370/four-case.sha256
+#+end_src
