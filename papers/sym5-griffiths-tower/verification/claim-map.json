@@ -63,14 +63,15 @@
       "geometry",
       "smoothness",
       "detector",
-      "specialization",
       "neron",
       "fano"
     ],
     "kind": "lemma",
-    "statement_sha256": "1c0f197ea87bfff1c63aeddbb04d45f292a38d0bd90a0f21404997c2e88072fa",
+    "statement_sha256": "54d02020c4fef6279714c76303fc2bb54b4e6b1505db695f82da7cc05c8fd903",
     "uses": [
-      "lem:crater"
+      "lem:crater",
+      "prop:specialization",
+      "lem:transport"
     ]
   },
   "lem:sibling": {
@@ -112,6 +113,17 @@
       "prop:level"
     ]
   },
+  "lem:transport": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "cycleclass"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "8f8dae5d00723c2f30c9ad0695cf57000e589d3aacd0a3665bdfe10eb958fa07",
+    "uses": []
+  },
   "prop:level": {
     "coverage": "absent",
     "declarations": [],
@@ -124,6 +136,19 @@
     "kind": "proposition",
     "statement_sha256": "a8c30cdada2c8878732f365e75155eec8ff43f6b06ec397919ec8bf2c47864a2",
     "uses": []
+  },
+  "prop:lower-powers": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "c67aed637b0ff6ea6a00e418658ccd3bcda043649927e7e89bc12eea3c441006",
+    "uses": [
+      "lem:griffiths",
+      "prop:moving",
+      "thm:tower"
+    ]
   },
   "prop:moving": {
     "coverage": "absent",
@@ -142,6 +167,19 @@
       "lem:transitive",
       "lem:griffiths"
     ]
+  },
+  "prop:specialization": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "basechange",
+      "cycleclass",
+      "geometry"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "24ee1eea4fa92d2bcd7e656910afade95e672e75d99483adacee648f3bf6976d",
+    "uses": []
   },
   "thm:tower": {
     "coverage": "absent",

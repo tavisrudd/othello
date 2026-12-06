@@ -1,4 +1,28 @@
 {
+  "basechange": {
+    "citation": "SGA4",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "The model is a power of an abelian scheme over a henselian discrete valuation ring with residue characteristic different from seven, and the Fano schemes are smooth and projective over it.",
+        "requirement": "Proper base change needs a proper morphism over a henselian base; the trace morphism needs a smooth morphism; local constancy of higher direct images needs smooth and proper."
+      }
+    ],
+    "pinpoint": "Exposé XII, §5; Exposé XVI; Exposé XVIII, §2",
+    "used": "Proper base change, local constancy of higher direct images, and the trace (Gysin) morphism for smooth morphisms with its base change compatibility."
+  },
+  "cycleclass": {
+    "citation": "SGA4half",
+    "conventions": [
+      {
+        "aspect": "Coefficients",
+        "matched": "Coefficients are 7-adic and every field has characteristic different from seven; the varieties are powers of elliptic curves and Fano surfaces.",
+        "requirement": "Cycle classes with coefficients prime to the characteristic, on smooth varieties over a field."
+      }
+    ],
+    "pinpoint": "Cycle, §2",
+    "used": "The cycle class of a proper pushforward of the fundamental class of a smooth variety is the Gysin image of 1."
+  },
   "detector": {
     "citation": "RuddSelmer",
     "conventions": [
@@ -94,17 +118,5 @@
     ],
     "pinpoint": "Lemma 3.7 at 23, proof of Theorem 3.2, Steps 1 and 7",
     "used": "Smooth reductions, nonempty incidence opens and the specialization identity."
-  },
-  "specialization": {
-    "citation": "Stacks",
-    "conventions": [
-      {
-        "aspect": "Multiplicity",
-        "matched": "The special surface has multiplicity one and the based map is proper.",
-        "requirement": "Use the fundamental class of the smooth source and proper pushforward."
-      }
-    ],
-    "pinpoint": "Tag 0H4M",
-    "used": "Specialization over a discrete valuation ring commutes with proper pushforward."
   }
 }

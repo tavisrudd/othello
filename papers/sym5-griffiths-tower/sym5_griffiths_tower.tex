@@ -27,17 +27,18 @@
 \maketitle
 \begin{abstract}
 We prove that the symmetric-fifth summand of the rational Griffiths group
-of the fifth power of the elliptic curve \(176\mathrm{c}2\) is
+of the fifth power of the non-CM elliptic curve \(176\mathrm{c}2\) is
 infinite-dimensional over each of the base fields \(\overline{\Q}\) and
 \(\C\). We construct independent codimension-three cycles at depths
 \(3,6,9,\ldots\) in a tower of \(3\)-isogenies. The depth-\(N\) cycle is
 defined over a field of degree at most \(2\cdot3^N\) with solvable Galois
 closure. At two primes over \(23\), the same cycle has respectively nonzero
-and zero integral Abel--Jacobi localization. A Galois element fixing all
-earlier cycles exchanges the primes and moves the new class. Products of
-homologically trivial cycles on \(E^3\) with divisors have zero
-Abel--Jacobi image in this summand, so the classes do not arise from
-cycles on \(E^3\) in this way.
+and zero integral Abel--Jacobi localization. The nonzero value is
+imported from a companion paper, where it rests on a detector theorem and
+an exact computer enumeration. A Galois element fixing all earlier cycles
+exchanges the primes and moves the new class. Correspondences from
+\(E^m\) with \(m\le4\) have zero Abel--Jacobi image in this summand, so
+the classes do not come from lower powers of the curve.
 \end{abstract}
 
 \section{Cycles on one elliptic fivefold}
@@ -49,8 +50,11 @@ For an algebraically closed field \(k\) of characteristic zero, write
 \(\Griff^3(E_k^5)_{\Q}\) for the rational Griffiths
 group~\cite{Griffiths69}: homologically trivial codimension-three
 cycles modulo algebraic equivalence, with rational coefficients. The
-correspondence \(\Pi\) selects the symmetric fifth power of \(H^1(E)\)
-in degree five. The surface cycle \(B\) is the reciprocal Fano cycle
+correspondence \(\Pi\) of~\eqref{eq:tower-projector} selects the
+symmetric fifth power of \(H^1(E)\) in degree five, and this paper
+studies the symmetric-fifth summand \(\Pi\Griff^3(E^5_k)_\Q\), the part
+of the Griffiths group not reached from lower powers of \(E\)
+(Proposition~\ref{prop:lower-powers}). The surface cycle \(B\) is the reciprocal Fano cycle
 constructed in \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two
 Selmer Group for the Symmetric Fifth Power of an Elliptic
 Curve}~\cite{RuddSelmer}. We recall both constructions below. Write
@@ -70,9 +74,14 @@ are linearly independent in \(\Pi\Griff^3(E^5_k)_{\Q}\) for
 \(k=\overline{\Q}\) and \(k=\C\).
 \end{theorem}
 
-The first new class has a field of definition of degree at most \(54\).
+The first new class is constructed over a field of degree at most \(54\).
 To construct it we follow a chain of \(3\)-isogenies with two possible
-local behaviours at \(23\). One prime returns to the marked Fano surface
+local behaviours at \(23\). Modulo a fixed prime over \(23\) the tower
+parameters run through the cycle \(9,1,13\) of period three. Only at
+residue \(9\) does the construction specialize to the Fano surface of
+\(B\) with a nonzero local class: at residue \(1\) a marking reduces to
+the excluded value \(s=1\), and at residue \(13\) the local cohomology
+group is zero. This is why only depths divisible by three occur. One prime returns to the marked Fano surface
 of the original cycle \(B\). At the other the root elliptic curve has
 \(493\) points over \(\F_{23^2}\), forcing the entire local cohomology group
 to vanish. The Galois closure that defines the new cycle contains primes
@@ -83,13 +92,17 @@ translate. Global torsion-freeness preserves this distinction rationally.
 \paragraph{Dependencies.}
 Table~\ref{tab:dependencies} separates what is proved here from what is
 imported. The essential imported input is the nonzero value
-\eqref{eq:B-detector-input} of the detector at \(23\) on \(B\). It
-rests on the detector theorem of~\cite{RuddSelmer} and on an exact
-computer enumeration of fixed lines carried out there.
-Section~\ref{sec:imported-geometry} states these inputs with their
-normalizations and derives the value from the enumerated data by
-arithmetic that can be checked by hand; Appendix~\ref{app:evidence}
-identifies the computations.
+\eqref{eq:B-detector-input} of the detector at \(23\) on \(B\). It is
+imported from~\cite{RuddSelmer}: it rests on the detector theorem
+\cite[Theorem 3.2(1)--(2)]{RuddSelmer} and on two exact computations
+there, the enumeration of fixed lines giving the raw rows and the
+smoothness checks at \(23\) \cite[Lemmas 3.7, 3.8, Table 2]{RuddSelmer}.
+Those computations are replayed by the verification package
+of~\cite{RuddSelmer}, not by the package of this paper.
+Section~\ref{sec:imported-geometry} states these inputs exactly and
+derives the value from the enumerated data by arithmetic that can be
+checked by hand; Appendix~\ref{app:evidence} identifies the
+computations.
 
 \begin{table}[ht]
 \centering
@@ -98,20 +111,24 @@ identifies the computations.
 \toprule
 Input & Source & Status\\
 \midrule
-Fano cycles, projector, \(B\), transport and specialization
-(Sections~\ref{subsec:marked-geometry}--\ref{subsec:cycle-descent})
- & \cite[\S2, Thm.~3.2]{RuddSelmer}, \cite[\S2]{RuddFamily}
+Edge maps, projector, Fano cycle \(Z_s\), cycle \(B\)
+ & \cite[Defs.~2.3--2.10, Props.~2.4(1), 2.6, 2.11]{RuddSelmer}
  & proved there\\
+Direct cycle \(X_z\), transport, specialization
+ & Def.~\ref{def:direct-cycle}, Lemma~\ref{lem:transport},
+   Prop.~\ref{prop:specialization}
+ & defined and proved here\\
 Detector \(\Lambda_p\) and its isogeny transport
- & \cite[Thm.~3.2]{RuddSelmer}
+ & \cite[Thm.~3.2(1)--(2)]{RuddSelmer}
  & proved there\\
 Smoothness and incidence at the markings \(\pm3\) modulo \(23\)
  & \cite[Lemma~3.7]{RuddSelmer}
- & exact computer enumeration there\\
+ & Gr\"obner-basis and line computations there, not replayed here\\
 Detector rows at \(23\), hence
 \(\Lambda_{23}(\cl B)=(0,6)\)
  & \cite[Lemma~3.8, Prop.~3.9]{RuddSelmer}
- & exact computer enumeration there; final arithmetic displayed here\\
+ & exact enumeration there, not replayed here; final arithmetic displayed
+   here\\
 Image \(\mathrm{GL}_2(\F_7)\) of \(G_\Q\) on \(E[7]\)
  & Lemma~\ref{lem:residual-image}
  & proved here\\
@@ -119,7 +136,7 @@ Return chain, sibling counts, finite inputs of the \(3\)-adic image
  & Lemmas~\ref{lem:crater}, \ref{lem:sibling}, Prop.~\ref{prop:level}
  & proved here from exact finite computations
    (Appendix~\ref{app:evidence})\\
-Local and global cohomology, tower, independence
+Local and global cohomology, tower, independence, lower powers
  & Sections~\ref{sec:local}--\ref{sec:independence}
  & proved here from cited classical results\\
 \bottomrule
@@ -187,13 +204,13 @@ along an isogeny tower of a fixed curve. Here the curve is the single
 curve \(176\mathrm{c}2\), the variety is \(E^5\), the cycles have
 codimension three and lie in the symmetric-fifth summand, and the tower
 consists of \(3\)-isogenies, so the comparison of conjugate localizations
-at \(23\) replaces the quadratic characters. A product
-with a divisor on \(E^2\) does not carry classes from \(E^3\) into this
-summand. Indeed, in \(H^1(E)^{\otimes2}\) the class of a divisor lies in
-the alternating line: \(E\) is non-CM and its Hodge group is
-\(\mathrm{SL}_2\). The symmetric-fifth projection therefore kills the
-Abel--Jacobi image of the product of a homologically trivial cycle on
-\(E^3\) with that divisor. The
+at \(23\) replaces the quadratic characters.
+Proposition~\ref{prop:lower-powers} shows that correspondences from
+\(E^m\), \(m\le4\), have zero Abel--Jacobi image in the symmetric-fifth
+summand, so classes on \(E^3\), such as theirs, cannot be carried to
+the classes constructed here. The whole group \(\Griff^3(E^5)\) does contain
+\(\Griff^2(E^3)\); Section~\ref{subsec:lower-powers} records why their
+theorem does not apply to \(176\mathrm{c}2\). The
 conjectures of Beilinson and Bloch predict that the homologically trivial
 cycles over a fixed number field have finite rank modulo rational
 equivalence~\cite{Beilinson87,Bloch84}. If they hold, no infinite
@@ -234,15 +251,39 @@ Every value they establish is printed where it is used and can be
 checked by hand.
 
 The imported computations are those of~\cite[\S7 and
-Table~9]{RuddSelmer}. There, exact enumerations of fixed lines over
-\(\F_{23}\) (\texttt{twist\_fixed\_lines} and
-\texttt{rational\_pair\_97}) produce the smoothness and incidence checks
-of~\cite[Lemma~3.7]{RuddSelmer} and the raw rows at \(23\); a second
-enumerator and incidence evaluator (the control K1 of that paper)
-recomputes them. The detector identity of~\cite[Lemma~3.8]{RuddSelmer}
-is produced by \texttt{detector\_rows}, an exact computation over
-\(\F_7\). These programs are archived with~\cite{RuddSelmer} and are not
-replayed by the package of this paper. The detector
+Table~9]{RuddSelmer}, programs in SageMath~10.9 archived with that paper.
+For each marking \(s=\pm3\) of the reduction \(9\) of \(w\) over
+\(\F_{23}\) they do the following, and \cite[Lemmas 3.7, 3.8 and
+Table~2]{RuddSelmer} are their outputs.
+\begin{itemize}
+\item \emph{Smoothness of the cubic.} A Gr\"obner-basis computation shows
+  that the ideal of the five partial derivatives of the reduced cubic
+  form has Krull dimension zero, so the projective cubic has no singular
+  point over \(\overline\F_{23}\). The same program asserts that
+  \(\Phi_s\) has nonzero discriminant and constant term.
+\item \emph{Fixed lines.} For each of the four permutations
+  \(h_2,h_5,h'_5,h_3\) it enumerates the lines \(L\) on the cubic over
+  \(\overline\F_{23}\) with \(hF(L)=L\), and asserts that their number
+  equals the Lefschetz number of \(hF\) on the Fano surface. The counts
+  are \(555,530,530,588\) at each marking.
+\item \emph{Incidence.} On each Frobenius orbit of fixed lines it
+  evaluates the incidence recipe and compares the result with an
+  independent evaluation of the chord through the two incidence points.
+  The recipe is defined and agrees on every orbit, which shows that the
+  incidence open is nonempty.
+\item \emph{Raw rows.} It sums \(f_{i5}(L)\) over the fixed lines and
+  records the logarithms; reduced modulo seven they are the rows
+  \((3,3,5,5,6)\) and \((0,3,2,2,6)\) of~\eqref{eq:detector-23-input}.
+\end{itemize}
+The programs are \texttt{twist\_fixed\_lines} and
+\texttt{rational\_pair\_97}, with a second line enumerator and incidence
+evaluator (the control K1 of that paper) that recomputes the four
+markings at \(23\) in a few seconds each. The detector identity
+of~\cite[Lemma~3.8]{RuddSelmer}, which gives the coefficient vector
+\(8(5,5,2,0,1)\), is produced by \texttt{detector\_rows}, an exact
+linear-algebra computation over \(\F_7\). The package of this paper does
+not replay these computations; the verification package
+of~\cite{RuddSelmer} does. The detector
 theorem~\cite[Theorem~3.2]{RuddSelmer} and the remaining imported
 geometry are proofs, not computations.
 

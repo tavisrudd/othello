@@ -127,14 +127,7 @@ $729/t$ gives
 \end{array}
 \] On each displayed root model the sum of $1+\chi(x^3+Ax+B)$
 over $x\in\F_{23}$, with the point at infinity, gives the indicated count.
-The verification files repeat the modular-root and sibling counts in a
-second presentation of the quadratic field.
 \end{proof}
-
-The half trace \(X_t\) of \eqref{eq:direct-cycle} lives on the root
-equation \eqref{eq:root-model}, including at a nonsplit marking. The
-Fricke twist describes transport to a different quotient curve. It
-introduces no additional twist in the following count.
 
 \begin{lemma}\label{lem:sibling}\coverage{absent}\uses{lem:local-h1,lem:crater}\imports{geometry}\evidence{crater}
 The two nonrational roots of $g_{13}$ modulo $23$ are $3\pm7i$ in
@@ -148,51 +141,147 @@ For $y^2=x^3+Ax+B$, the count is
 $530+\sum_{x\in\F_{529}}\chi(x^3+Ax+B)$, with $\chi(0)=0$. The Frobenius trace is $37$, so its eigenvalues
 on $R[7]$ are $3$ and $6$. On $T_R/7T_R$ they are
 $3^a6^{5-a}529^{-2}$ for $0\le a\le5$, namely $3,5,6$ each twice. None is
-$1$; Lemma~\ref{lem:local-h1} applies. The count is for the root
-model itself, independently of whether either marking is rational.
+$1$; Lemma~\ref{lem:local-h1} applies.
 \end{proof}
 
-\begin{lemma}\label{lem:return}\coverage{absent}\uses{lem:crater}\imports{geometry,smoothness,detector,specialization,neron,fano}
+\paragraph{Where the local groups vanish.}
+Lemma~\ref{lem:sibling} is a statement about the displayed root model,
+not about its \(j\)-invariant. The quadratic twist of the
+\(493\)-point model has Frobenius trace \(-37\) and \(530+37=567=3^4\cdot7\)
+points over \(\F_{529}\). Its Frobenius eigenvalues on \(R[7]\) are
+\(1\) and \(4\), so on \(T_R/7T_R\) they are \(4^{6-a}\) for
+\(0\le a\le5\), and the eigenvalue \(1\) occurs twice; by
+Lemma~\ref{lem:local-h1} its local group is nonzero. The argument
+therefore applies the count only to the curve that carries the class.
+The direct cycle \(X_t\) of Definition~\ref{def:direct-cycle} lies on
+\(R_t^5\), given by the integral equation~\eqref{eq:root-model}, also
+when its markings are not rational. At the sibling prime this equation
+reduces to the \(493\)-point model, and the local class vanishes there
+before any quadratic extension is made to transport \(X_t\) to \(E\); a
+zero class stays zero under restriction and isomorphism. Transporting
+first to an isogenous curve defined over the same field could replace
+the root model by its twist, and the vanishing would fail.
+
+The same count explains the residue \(13\) of Lemma~\ref{lem:crater}.
+There the root model has \(27\) points over \(\F_{23}\), trace \(-3\),
+and Frobenius eigenvalues \(5\) and \(6\) on \(R[7]\); on
+\(T_R/7T_R\) they are \(3,5,6\), each twice, so
+\(H^1(\Q_{23},T_R)=0\) and the localization at the returning prime
+vanishes. At residue \(1\) one marking reduces to \(s=1\), where the
+coefficient \(a_s=6/(s-1)\) has a pole, so the cycle has no smooth
+special fibre to specialize to. Only the returns to residue \(9\), at
+depths divisible by three, carry a nonzero local class.
+
+\begin{proposition}\label{prop:specialization}\coverage{absent}\imports{basechange,cycleclass,geometry}
+Let \(\mathcal O\) be a henselian discrete valuation ring with fraction
+field \(K\) of characteristic zero and finite residue field \(k\) of
+characteristic different from \(7\). Let \(\mathcal R/\mathcal O\) be an
+elliptic curve, and for \(1\le i\le r\) let \(\mathcal S_i\) be a smooth
+projective \(\mathcal O\)-scheme with geometrically connected fibres of
+dimension two, \(f_i:\mathcal S_i\to\mathcal R^5\) an
+\(\mathcal O\)-morphism, and \(a_i\in\Z_{(7)}\). Put
+\[
+ Y=\Pi\sum_ia_i(f_{i,K})_*[\mathcal S_{i,K}],\qquad
+ \overline Y=\Pi\sum_ia_i(f_{i,k})_*[\mathcal S_{i,k}],
+\]
+and identify \(T_{R_K}\) with \(T_{R_k}\) by smooth proper base change.
+Then \(\cl(Y)=\operatorname{inf}\cl(\overline Y)\) in \(H^1(K,T_{R_K})\),
+and inflation \(H^1(k,T_{R_k})\to H^1(K,T_{R_K})\) is injective.
+\end{proposition}
+\begin{proof}
+Fix \(\Lambda=\Z/7^\mu\); all groups below are finite, so the statement
+for \(\Z_7\)-coefficients follows by passing to the limit over \(\mu\).
+Put \(X=\mathcal R^5\), smooth and projective over
+\(S=\operatorname{Spec}\mathcal O\) of relative dimension five, and write
+\(X_K,X_k\) for its fibres.
+
+\emph{A class on the model.} Each \(f_i\) is a proper morphism of smooth
+\(S\)-schemes of relative dimensions two and five, so the trace morphism
+for smooth morphisms gives a Gysin map
+\(f_{i*}:H^0(\mathcal S_i,\Lambda)\to H^6(X,\Lambda(3))\), compatible
+with base change to \(K\) and to \(k\) \cite[Exp.~XVIII, \S2]{SGA4}. On
+each fibre, \(f_*(1)\) is the cycle class of the proper pushforward of
+the fundamental class, multiplicity included
+\cite[Cycle, \S2]{SGA4half}. The correspondence \(\Pi\) is built from
+diagonals, zero sections and permutations of the factors, so it acts on
+\(H^*(X_T,\Lambda)\) for every \(S\)-scheme \(T\), compatibly with base
+change, and on a fibre this is its usual action, which commutes with the
+cycle class. Hence
+\(c=\Pi\sum_ia_if_{i*}(1)\in H^6(X,\Lambda(3))\) restricts to
+\(\cl(Y)\) on \(X_K\) and to \(\cl(\overline Y)\) on \(X_k\).
+
+\emph{Comparison of the spectral sequences.} Let \(g:X\to S\) be the
+structure map. The sheaves \(R^bg_*\Lambda(3)\) are locally constant
+\cite[Exp.~XVI]{SGA4}, so they are \(G_k\)-modules
+\(M_b=H^b(X_{\overline k},\Lambda(3))\), and their restriction to
+\(\operatorname{Spec}K\) is \(M_b\) with \(G_K\) acting through
+\(G_K\to G_k\); this identifies \(M_b\) with
+\(H^b(X_{\overline K},\Lambda(3))\). Since \(\mathcal O\) is henselian,
+\(H^a(S,R^bg_*\Lambda(3))=H^a(k,M_b)\) and
+\(H^n(X,\Lambda(3))=H^n(X_k,\Lambda(3))\) by proper base change
+\cite[Exp.~XII, \S5]{SGA4}. The Leray spectral sequence of \(g\) thus
+maps isomorphically to the Hochschild--Serre spectral sequence of
+\(X_k\), and maps to that of \(X_K\) by inflation
+\(H^a(k,M_b)\to H^a(K,M_b)\) on \(E_2\)-terms. The projector acts on all
+three spectral sequences compatibly and kills every row \(b\ne5\)
+\cite[Proposition 2.6]{RuddSelmer}, so
+\[
+ \Pi H^6(X_k,\Lambda(3))=H^1(k,\Pi M_5)
+ \xrightarrow{\ \operatorname{inf}\ }
+ H^1(K,\Pi M_5)=\Pi H^6(X_K,\Lambda(3))
+\]
+is the restriction from \(X\) to \(X_K\). Applied to \(c\) this gives
+\(\cl(Y)=\operatorname{inf}\cl(\overline Y)\). Inflation on \(H^1\) is
+injective by the inflation--restriction sequence.
+\end{proof}
+
+\begin{lemma}\label{lem:return}\coverage{absent}\uses{lem:crater,prop:specialization,lem:transport}\imports{geometry,smoothness,detector,neron,fano}
 Let $\mathcal K$ be a number field, $v$ a place with
-$\mathcal K_v=\Q_{23}$, and $t$ a $v$-adic unit with $t\equiv9\pmod v$.
-The direct construction is defined at $t$, $R_t$ has good reduction $R_9$,
-and its cycle $X_t$ extends over $\Z_{23}$ with special fibre
-$\bar X_9=\tfrac12(\bar Z_3+\bar Z_{-3})$. Under the identification of
-Tate modules by reduction,
+$\mathcal K_v=\Q_{23}$, and $t\in\mathcal K$ a $v$-adic unit with
+$t\equiv9\pmod v$. Then $t$ is admissible, $R_t$ has good reduction
+$R_9$, and under the identification of Tate modules by reduction
 \[
  \operatorname{loc}_v\cl(X_t)=\operatorname{inf}\bigl(\cl(\bar X_9)\bigr)
- \ne0\quad\text{in }H^1(\Q_{23},T_{R_t}).
+ \ne0\quad\text{in }H^1(\Q_{23},T_{R_t}),
 \]
+where $\bar X_9=\tfrac12(\bar Z_3+\bar Z_{-3})$ is built from the
+reduced marked cubics at $s=\pm3$ over $\F_{23}$.
 \end{lemma}
 \begin{proof}
-Hensel's lemma gives the two markings in $\Z_{23}$ with residues $\pm3$.
-At these residues the reduced cubics, incidence double covers and root
-curve are smooth, and the incidence open is nonempty
-(Section~\ref{subsec:local-detector-input}). Smoothness of the proper
-flat models follows from smoothness of the special fibre. The recipe
-scalars are units: \(\theta=6/(s-1)\) reduces to \(3,10\), and
-\(\theta^2+3\theta+9\) to \(4,1\). The incidence open meets the generic
-fibre by flatness. On each smooth generic Fano surface the rational edge
-maps extend by Weil's extension theorem for maps to an abelian variety.
-The source is smooth over the valuation ring and the abelian scheme
-\(\mathcal R\) is its generic fibre's Néron model, so each map extends
-uniquely over \(\Z_{23}\) \cite[\S1.2]{BLR}.
+Since \(t\equiv9=3^2\), Hensel's lemma gives the two markings in
+$\Z_{23}$, with residues $\pm3$. The parameter \(9\) satisfies
+\(9\cdot36\cdot4\not\equiv0\), so \(R_t\) has good reduction \(R_9\).
+The recipe scalars are units: \(\theta=6/(s-1)\) reduces to \(3,10\), and
+\(\theta^2+3\theta+9\) to \(4,1\). By the smoothness input of
+Section~\ref{subsec:local-detector-input}, the reduced cubics are
+smooth, the reduced \(\Phi_s\) are separable with nonzero constant
+term, and the special Fano surfaces meet the incidence open. The
+singular locus of the cubic over \(\Z_{23}\) is proper and misses the
+special fibre, so it is empty; the relative Fano scheme \(\mathcal S\)
+is smooth and projective \cite[(4.2)]{AltmanKleiman}. Its structure map
+is smooth, hence open, so the incidence open, which meets the special
+fibre, also meets the generic fibre. Thus \(t\) is admissible.
 
-The special Fano surface is geometrically connected and smooth, hence
-geometrically integral \cite{AltmanKleiman}. The incidence open is therefore
-dense, and separatedness identifies the extended edge maps with the reduced
-formulas on the whole special fibre. For the based product map $f^\flat$,
-form the relative image cycle $f^\flat_*[\mathcal S]$ with its pushforward
-multiplicity. Refined pullback commutes with proper pushforward \cite{Stacks},
-and smoothness gives special-fibre multiplicity one. Thus its specialization
-is $(f^\flat_{\rm sp})_*[S_{\rm sp}]$, with no extra component from the
-incidence complement. Inversion, projection by $\Pi$, and half trace commute
-with specialization.
+On the generic Fano surface the edge maps are morphisms. The abelian
+scheme \(\mathcal R\) over \(\Z_{23}\) is the N\'eron model of its
+generic fibre and \(\mathcal S\) is smooth, so each edge map extends
+uniquely to \(\mathcal S\to\mathcal R\) \cite[\S1.2, Proposition~8]{BLR}.
+The special Fano surface is smooth and geometrically connected, hence
+geometrically integral \cite{AltmanKleiman}. On it the extension agrees
+with the reduced recipe on the dense incidence open, and so everywhere,
+because \(\mathcal R\) is separated. Thus \(f^\flat\) and
+\([-1]\circ f^\flat\) for both markings extend over \(\Z_{23}\) with
+the reduced maps as special fibres. Proposition~\ref{prop:specialization},
+with these four maps and coefficients \(\pm\tfrac12\), gives
+\(\operatorname{loc}_v\cl(X_t)=\operatorname{inf}\cl(\bar X_9)\).
 
-Proper base change and the projected cohomological construction give the
-displayed inflation identity \cite{RuddSelmer}. At $t=w$, the isomorphism
-$\kappa:R_w\simeq E$ has good reduction at $23$ and carries $X_w$ to the
-original cycle $B$. The nonzero local functional on $\cl(B)$
-\cite{RuddSelmer} therefore shows $\cl(\bar X_9)\ne0$. Inflation is injective,
-so the same special class proves the assertion for every such $t$.
+It remains to see that \(\cl(\bar X_9)\ne0\). Apply the identity just
+proved to \(t=w\) over \(\Q\), for which \(w\equiv9\pmod{23}\). The
+isomorphism \(\kappa:R_w\to E\) has good reduction at \(23\), since both
+scales in~\eqref{eq:base-identification} are units there, and carries
+\(X_w\) to \(B\); by Lemma~\ref{lem:transport} it carries
+\(\operatorname{loc}_{23}\cl(X_w)\) to \(\operatorname{loc}_{23}\cl(B)\),
+which is nonzero by~\eqref{eq:B-detector-input}. Hence
+\(\operatorname{inf}\cl(\bar X_9)\ne0\), so \(\cl(\bar X_9)\ne0\), and
+injectivity of inflation proves the assertion for every such \(t\).
 \end{proof}

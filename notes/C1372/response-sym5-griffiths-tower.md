@@ -73,3 +73,62 @@ Gate: `make manuscript` then `make release-check`, exit 0 (12 statements, 9 impo
 - Two pinpoints into [22] named the wrong tables: the raw rows are in its Table 2 (was cited as
   Table 1) and the transport in its Table 3 (was cited as Table 2). Fixed in the text and in
   `verification/imported-sources.json`.
+
+# Round 2: Fable cold read (`notes/C1372/coldread-sym5-griffiths-tower.md`)
+
+Gate: `make manuscript` without warnings; `make release-check` exit 0 (15 statements, 10 imports,
+2 evidence entries).
+
+1. **Imported nonvanishing.** The intro dependency paragraph and table now say: the value
+   `Lambda_23(cl B) = (0,6)` is imported from the Fano/Selmer paper, resting on its Theorem 3.2(1)-(2)
+   and on the computations behind its Lemmas 3.7, 3.8 and Table 2; those are replayed by that
+   paper's package, not by this one (stated in the body, Appendix A and the README). **No replay
+   was added here.** The companion scripts run in seconds per marking, but they are SageMath 10.9
+   programs that import about eight other modules of the companion package; adding them would
+   vendor that code and a Sage toolchain into a package that is otherwise standard-library Python.
+   That is an architecture choice for the coordinator/author; it is a cheap add if wanted. No second
+   certificate was requested or added.
+2. **"Proof of" citations.** All replaced. Relative Fano smoothness now cites Altman-Kleiman (4.2)
+   directly. Isogeny transport is a new Lemma (`lem:transport`) proved here. The correspondence
+   argument of Lemma 5.1 cites the statement Proposition 5.3. The detector is stated exactly
+   (`eq:detector-statement`) with the composite through `loc_p` and `inf^{-1}` displayed; the
+   pinpoint for that definition is "[22, §3.2, Step 7]" because the companion displays the
+   definition there (it is a definition, not a proof step, but flag it if the coordinator wants a
+   different treatment).
+   **Specialization:** proved here as `prop:specialization` (Gysin pushforward of 1 from smooth
+   projective models, base change of the trace, proper base change, comparison of Leray and
+   Hochschild-Serre sequences). **Narrowing, reported:** the statement covers cycles of the form
+   `Pi sum a_i f_{i*}[S_i]` with `S_i` smooth projective over the henselian base, not arbitrary
+   relative cycles. This covers every use in the paper (both Fano markings over Z_23, inversion,
+   half trace), so no result is weakened. The general case would need a cycle class on the regular
+   total space (absolute purity), which was avoided. Citations to SGA 4 (Exp. XII §5, XVI, XVIII §2)
+   and SGA 4½ (Cycle §2) are at exposé/section level; the pinpoints were not checked against the
+   sources (not in the literature cache).
+   Lemma 3.7 (`lem:return`) is rewritten on top of it, without the Stacks citation.
+3. **Direct construction and smooth locus.** New `def:direct-cycle` defines admissible parameters
+   and the half trace `X_z = (1/2) nu_* Z_s` in full, says it is defined in this paper for general
+   z, equals `D_w` of [22, Def. 2.10] at z = w, and lists which companion statements apply (Defs
+   2.3, 2.7, Props 2.4(1), 2.6, each for one marked member over a field). The unused "direct smooth
+   locus is open / relative cycles" paragraph was removed. Appendix A now says exactly what is
+   computed at 23: a Gröbner-basis check that the partials have no common zero over the algebraic
+   closure, the assertion on `Phi_s`, enumeration of the lines fixed by `hF` for the four
+   permutations with Lefschetz-count assertions (555, 530, 530, 588 at each marking), the chord
+   comparison on every orbit, the raw rows; programs `twist_fixed_lines`, `rational_pair_97`, K1
+   (seconds per marking), `detector_rows` for the identity. Values checked against the companion's
+   `marked-sums-k1/23-w-±3.json` and `twist_fixed_lines.json`.
+4. **Lower powers.** New `prop:lower-powers`: for m <= 4, Pi Gamma_* kills rational Abel-Jacobi
+   classes (Schur for SL_2), and the span of B, beta_3, ... meets the span of such images only in
+   zero over Q-bar. A paragraph states the limit: the whole Griff^3(E^5) contains Griff^2(E^3), and
+   Shnidman-Sweeting do not apply to 176c2 (no rational 2-torsion; quadratic twists keep the
+   2-division field). Summand named in the abstract, README lede and first paragraph. Title unchanged.
+5. **Depths divisible by three; twist.** Intro now explains the period-three residues 9, 1, 13: at 1
+   a marking reduces to the excluded s = 1, at 13 the local group is zero. A paragraph after Lemma
+   3.6 gives the twist (567 = 3^4 * 7 points, eigenvalue 1 twice, nonzero local group) and the
+   residue-13 computation (27 points, eigenvalues 5, 6 on R[7], 3, 5, 6 twice on T/7). These
+   eigenvalue computations are hand arithmetic in the text, not in the replay package.
+6. **Abstract and README lede.** "non-CM" added; the imported status of the value at 23 stated; the
+   E^3 sentence replaced by the lower-powers statement. The two are still checked to match.
+
+Not done in this round (outside the six items): cold-read minors 2, 6-8, 10-23 (section heading,
+notation clashes, Bloch-Kato paragraph, eta-quotient, `psi_n` comments, sigma-action convention,
+`literature-audit.md` public-package question).

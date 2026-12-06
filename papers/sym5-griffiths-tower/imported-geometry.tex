@@ -1,12 +1,12 @@
 \section{The geometric input}\label{sec:imported-geometry}
 
-This section states the inputs of Table~\ref{tab:dependencies} taken
-from~\cite{RuddSelmer,RuddFamily}, with the normalizations needed to
-check how they are used; their proofs are in those papers. The rest of
-the argument uses only the cycles \(X_z\) and \(B\) with their
-transport (Section~\ref{subsec:cycle-descent}), the specialization
-identity~\eqref{eq:specialization-input}, and the
-value~\eqref{eq:B-detector-input}. A first reading may skip the
+This section defines the cycles and states the inputs of
+Table~\ref{tab:dependencies} taken from~\cite{RuddSelmer}, each by a
+numbered statement of that paper, with the normalizations needed to
+check how they are used. The rest of the argument uses only the cycles
+\(X_z\) and \(B\) of Definition~\ref{def:direct-cycle} and
+\eqref{eq:base-cycle-B}, the transport Lemma~\ref{lem:transport}, and
+the value~\eqref{eq:B-detector-input}. A first reading may skip the
 incidence formulas of Section~\ref{subsec:marked-geometry}.
 All cycle groups in this section have coefficients in
 \(\Z_{(7)}\). We use the covariant Tate module and put
@@ -32,9 +32,9 @@ The projectivization of the negative eigenspace of
 \(q\mapsto-q\) is a line \(\ell_0\) on every member. This is the
 base line. Write \(S_s\) for the Fano scheme of lines on \(\mathcal V_s\).
 For a smooth cubic, \(S_s\) is a smooth projective geometrically
-connected surface. Over a discrete valuation ring a smooth family of cubic
-threefolds has a smooth projective relative Fano scheme with these fibres
-\cite[\S2.1 and proof of Theorem 3.2, Step 1]{RuddSelmer}.
+connected surface, and the Fano scheme of a smooth cubic threefold over
+a discrete valuation ring is smooth and projective over it
+\cite[(4.2)]{AltmanKleiman}.
 
 Put \(d=z-5\). The root and quotient curves are
 \begin{align}
@@ -135,28 +135,64 @@ class~\cite[(3.23)]{Jannsen}, the \'etale Abel--Jacobi class, lies in
 \end{equation}
 Inversion acts by \(-1\) on the selected geometric cohomology.
 These are \cite[Definition 2.5 and Proposition 2.6]{RuddSelmer}.
-For the marked data above set
-\begin{equation}\label{eq:direct-cycle}
+\begin{definition}\label{def:direct-cycle}
+Let \(k\) be a field of characteristic zero. A parameter \(z\in k\) is
+\emph{admissible} if \(z(z+27)(z-5)\ne0\) and each square root \(s\) of
+\(z\) in \(\overline k\) satisfies: \(s\ne1\), \(s^2\ne-3\) and
+\(a_s^2+3a_s+9\ne0\); the cubic \(\mathcal V_s\) is smooth; \(\Phi_s\)
+is separable with nonzero constant term; and some line on
+\(\mathcal V_s\) lies in the incidence open, that is, misses \(\ell_0\),
+projects to a line meeting \(Q_0\) in two distinct points, and over each
+meets exactly one residual line. For a marking \(s\) of an admissible
+\(z\), defined over \(k(s)\), put
+\[
  Z_s=\Pi\big((f_s^\flat)_*[S_s]-[-1]_*(f_s^\flat)_*[S_s]\big),
- \qquad X_z=\tfrac12(Z_s+Z_{-s}).
-\end{equation}
-Proper pushforward includes its multiplicity. The half trace means
-one half of finite pushforward along the marking cover \(s^2=z\),
-including when this cover splits. It defines \(X_z\) over the field
-of \(z\); conjugation exchanges the two cycles on the fixed variety
-\(R_z^5\). All denominators are units at seven. This is the direct
-trace construction of \cite[\S2]{RuddFamily}, extending
-\cite[Definition 2.7 and \S2.5]{RuddSelmer}.
+\]
+a cycle on \(R_z^5\) over \(k(s)\); proper pushforward includes its
+multiplicity. The \emph{direct cycle} is
+\[
+ X_z=\tfrac12\,\nu_*Z_s,
+\]
+where \(\nu\) is the finite map from \(R_z^5\) over the marking algebra
+\(k[s]/(s^2-z)\) to \(R_z^5\) over \(k\). If \(z\) is a square in \(k\),
+then \(X_z=\tfrac12(Z_s+Z_{-s})\).
+\end{definition}
 
-On cohomology an isogeny \(\psi:R\to R'\) of elliptic curves commutes with
-\(\Pi\) under product pushforward. Cycle classes are functorial:
-\begin{equation}\label{eq:isogeny-aj-transport}
- \cl((\psi^{\times5})_*Y)=\psi_*\cl(Y)\quad(\Pi Y=Y).
-\end{equation}
-If \(\deg\psi\) is prime to seven, the map
-\(\psi_*:T_R\to T_{R'}\) is an isomorphism. These facts follow from
-\cite[proof of Proposition 2.11 and proof of Theorem 3.2, Step 7]{RuddSelmer}
-and the dual-isogeny identity on Tate modules.
+The conditions on \(s\) are the hypotheses under which the edge maps and
+\(Z_s\) are defined and satisfy their relations
+\cite[Definitions 2.3, 2.7 and Proposition 2.4(1)]{RuddSelmer}; those
+statements concern one marked member over a field of characteristic
+zero, which is the setting here. The half trace \(X_z\) is defined in
+this paper for every admissible \(z\). At \(z=w\) below it is the cycle
+\(D_w\) of \cite[Definition 2.10]{RuddSelmer}. By
+\cite[Proposition 2.6]{RuddSelmer} applied on \(R_z^5\), \(X_z\) is
+homologically trivial, \(\Pi X_z=X_z\), and its class lies in
+\(H^1(k,T_{R_z})\). All denominators are units at seven.
+
+\begin{lemma}\label{lem:transport}\coverage{absent}\imports{cycleclass}
+Let \(\psi:R\to R'\) be an isogeny of elliptic curves over a field \(k\)
+of characteristic different from \(7\), and let \(Y\) be a
+codimension-three cycle on \(R^5\) with \(\Pi Y=Y\). Then
+\(\Pi(\psi^{\times5})_*Y=(\psi^{\times5})_*Y\) as cycle classes, and
+\[
+ \cl\big((\psi^{\times5})_*Y\big)=\psi_*\cl(Y)
+ \quad\text{in }H^1(k,T_{R'}),
+\]
+where \(\psi_*:T_R\to T_{R'}\) is \(\Sym^5\) of the map on Tate modules.
+If \(\deg\psi\) is prime to seven, \(\psi_*\) is an isomorphism.
+\end{lemma}
+\begin{proof}
+The cycle class commutes with proper pushforward
+\cite[Cycle, \S2]{SGA4half}, and the Hochschild--Serre spectral sequence
+is functorial for it. On geometric cohomology \(\psi_*\) preserves the
+K\"unneth type of each factor, so \((\psi^{\times5})_*\) commutes with
+\(\pi_1^{\otimes5}\), which projects to the classes of type
+\((1,\ldots,1)\), and with permutations of the factors; hence with
+\(\Pi\). On \(H^1(\overline R,\Z_7)=T_7(R)(-1)\) the pushforward is the
+map of covariant Tate modules, which gives the displayed identity.
+Finally \(\psi\widehat\psi=\deg\psi\), so \(\psi_*\) on \(T_7\) has inverse
+\((\deg\psi)^{-1}\widehat\psi_*\) when \(7\nmid\deg\psi\).
+\end{proof}
 
 Put \(w=-729/11\) and
 \(E:y^2=x^3-x^2-77x+289\). The exact model identities imported from
@@ -176,79 +212,52 @@ coefficients differ by its square and cube. Set
 \begin{equation}\label{eq:base-cycle-B}
  B=(\kappa^{\times5})_*X_w.
 \end{equation}
-It is defined over \(\Q\), is homologically trivial, satisfies
-\(\Pi B=B\), and has class in \(H^1(\Q,T_E)\)
-\cite[Definition 2.10 and Proposition 2.11]{RuddSelmer}.
+This is the cycle \(B\) of \cite[Definition 2.10]{RuddSelmer}. It is
+defined over \(\Q\), is homologically trivial, satisfies \(\Pi B=B\),
+and has class in \(H^1(\Q,T_E)\) \cite[Proposition 2.11]{RuddSelmer}.
 
-\subsection{Smoothness and the local detector}\label{subsec:local-detector-input}
-The direct smooth locus consists of the parameters \(z\) with
-\(z(z+27)(z-5)\ne0\) for which both markings \(s^2=z\) satisfy:
-\(s\ne1\), \(s^2\ne-3\), \(a_s^2+3a_s+9\ne0\);
-\(\mathcal V_s\) is smooth and \(\Phi_s\) is separable with nonzero constant
-term; and the incidence open described above is nonempty. These
-conditions define an open subset of the parameter line. Over its
-marking cover the Fano schemes are smooth and projective, the edge
-maps extend over local discrete valuation rings by the N\'eron mapping
-property, and proper pushforward, inversion, \(\Pi\), and finite
-trace give relative cycles. This is the direct version of
-\cite[\S2, conditions (U2)--(U4) and ``Relative cycles'']{RuddFamily};
-only the two direct markings are imposed here.
-
-The finite smoothness input needed below is precisely the following
-special case of \cite[Lemma 3.7]{RuddSelmer}:
-over \(\F_{23}\), at each marking \(s=3,-3\), the cubic \(\mathcal V_s\)
+\subsection{The detector at 23}\label{subsec:local-detector-input}
+The finite smoothness input is the case \(p=23\), \(w\) of
+\cite[Lemma 3.7]{RuddSelmer}: over \(\F_{23}\), at each marking
+\(s=3,-3\) of the reduction \(9\) of \(w\), the cubic \(\mathcal V_s\)
 is smooth, \(D_s\) and \(R_9\) are nonsingular, and the incidence
 recipe is defined on a nonempty open of \(S_s\), where it agrees with
-an independent chord evaluation.
+an independent chord evaluation. That lemma is computer-assisted:
+smoothness of the cubic is certified by a Gr\"obner-basis computation
+showing that its five partial derivatives have no common zero over
+\(\overline\F_{23}\), and the incidence open by evaluating the recipe at
+enumerated lines (Appendix~\ref{app:evidence}).
 
-Here is the specialization statement used with these data. Let
-\(\mathcal O\) be a henselian discrete valuation ring of
-characteristic zero, with fraction field \(K\) and finite residue
-field \(k\) of characteristic different from seven. Let
-\(\mathcal R/\mathcal O\) be an elliptic scheme and let
-\(\mathcal Y\) be a relative codimension-three cycle on
-\(\mathcal R^5\), with \(\Pi\mathcal Y=\mathcal Y\). If \(Y\) and
-\(\overline Y\) are its generic and special fibres, proper base change
-and the projector identification give
-\begin{equation}\label{eq:specialization-input}
- \cl(Y)=\operatorname{inf}\cl(\overline Y)
-       \quad\hbox{in }H^1(K,T_{R_K}),\qquad
- \cl(\overline Y)\in H^1(k,T_{R_k}).
+The detector is the following. Call an elliptic curve \(R/\F_p\)
+\emph{eligible} if \(p\notin\{2,3,5,7,11\}\),
+\(\#R(\F_p)=7m\) with \(7\nmid m\), and \(p\not\equiv1\pmod7\). Let
+\(F\) be the \(p\)-power endomorphism and \(\Gamma_F=\{(P,F(P))\}\).
+Intersect a projected cycle \(Y\) on \(R^5\) with the pullbacks of
+\(\Gamma_F\) on factors \((1,2)\) and \((3,4)\), push the resulting
+zero-cycle to factor five, and add its points in
+\(R(\F_p)\otimes\Z_{(7)}=R(\F_p)[7]\). Call the result
+\(\lambda_p(Y)\) \cite[Definition 3.1]{RuddSelmer}. Let \(R'/\Q\) have good eligible reduction \(R\) at
+\(p\). The imported statement \cite[Theorem 3.2(1)]{RuddSelmer} is: there
+is a homomorphism \(\Lambda_p:H^1(\Q,T_{R'})\to R(\F_p)[7]\) with
+\begin{equation}\label{eq:detector-statement}
+ \Lambda_p(\cl Y)=\lambda_p(\overline Y)
 \end{equation}
-Here the two lattices are identified by smooth proper base change;
-inflation is injective. This is the argument of
-\cite[proof of Theorem 3.2, Steps 1 and 7]{RuddSelmer}, which depends
-only on the local ring, not on a global field of definition. For the
-Fano cycles, smoothness of the relative cubic and of the root curve,
-and a nonempty special-fibre incidence open, ensure that the extended
-edge maps agree with the reduced recipe. Consequently the relative
-cycle specializes to the proper image of the special Fano surface,
-with its pushforward multiplicity, followed by the same inversion,
-projector, and trace.
-
-For clarity we also specify the detector and the exact certificate.
-For \(p\notin\{2,3,5,7,11\}\) and an elliptic curve \(R/\F_p\) with
-\(\#R(\F_p)=7m\), \(7\nmid m\), and \(p\not\equiv1\pmod7\),
-let \(F\) be the \(p\)-power endomorphism and
-\(\Gamma_F=\{(P,F(P))\}\). Intersect a projected cycle \(Y\) on
-\(R^5\) with the pullbacks of \(\Gamma_F\) on factors \((1,2)\)
-and \((3,4)\), push the resulting zero-cycle to factor five, and
-add its points in \(R(\F_p)\otimes\Z_{(7)}=R(\F_p)[7]\).
-Call the result \(\lambda_p(Y)\). If \(R\) is the good reduction
-of an elliptic curve \(R'/\Q\), then
-\cite[Theorem 3.2(1)]{RuddSelmer}
-gives a homomorphism
+for every codimension-three cycle \(Y\) on \(R'^5\) over \(\Q\) with
+coefficients in \(\Z_{(7)}\) and \(\Pi Y=Y\), where \(\overline Y\) is
+its reduction at \(p\). The homomorphism is defined in
+\cite[\S3.2, Step 7]{RuddSelmer} as a composite
 \[
- \Lambda_p:H^1(\Q,T_{R'})\longrightarrow R(\F_p)[7]
+ H^1(\Q,T_{R'})\xrightarrow{\ \operatorname{loc}_p\ }H^1(\Q_p,T_{R'})
+ \xrightarrow{\ \operatorname{inf}^{-1}\ }H^1(\F_p,T_R)
+ \longrightarrow H^1(\F_p,T_R/7T_R)
+ \xrightarrow{\ \mu_p\ }R(\F_p)[7],
 \]
-factoring modulo seven, with
-\(\Lambda_p(\cl Y)=\lambda_p(\overline Y)\) for every
-\(\Q\)-defined codimension-three cycle with \(\Pi Y=Y\).
-Its construction factors through localization and the inverse of
-inflation on unramified classes. In particular a nonzero value implies
-a nonzero localized class and a nonzero special-fibre class.
-For an isogeny \(\psi:R\to R'\) over \(\F_p\) of degree prime
-to seven between curves satisfying the displayed order conditions,
+where every class in the image of \(\operatorname{loc}_p\) is unramified
+and \(\mu_p\) is cup product with a fixed class followed by the trace.
+We use only that \(\Lambda_p\) factors through \(\operatorname{loc}_p\):
+a nonzero value \(\Lambda_p(\cl Y)\) implies
+\(\operatorname{loc}_p\cl(Y)\ne0\). For an isogeny \(\psi:R\to R'\) over
+\(\F_p\) of degree prime to seven between eligible curves,
 \cite[Theorem 3.2(2)]{RuddSelmer} gives
 \begin{equation}\label{eq:graph-transport-input}
  \lambda_p((\psi^{\times5})_*Y)
@@ -293,7 +302,5 @@ precise input
 \end{equation}
 where \((0,6)\) has order seven and \(\#E(\F_{23})=21\)
 \cite[Proposition 3.9 and Table 3]{RuddSelmer}.
-Equivalently, the special-fibre class of \(X_w\), which reduces to
-\((\overline Z_3+\overline Z_{-3})/2\) on \(R_9^5\), is nonzero.
-Both scales in \eqref{eq:base-identification} are units at 23, so this
-identification is compatible with reduction and inflation.
+Consequently \(\operatorname{loc}_{23}\cl(B)\ne0\) in
+\(H^1(\Q_{23},T_E)\).
