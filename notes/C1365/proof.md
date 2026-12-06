@@ -11,10 +11,7 @@ for the image of $\Pi$ on codimension-three cycles homologous to zero modulo
 algebraic equivalence, with rational coefficients. Let $B$ be the second Fano cycle
 of [B, Definition def:cycles-AB].
 
-**Theorem (thm:tower).** Let $E'=E_w$ be the quotient curve of [F, §2] at
-$w=-729/11$, which is 3-isogenous to $E$, and let $3^{\ell_0}$ be a level with
-$\rho_{E',3^\infty}(G_{\mathbf Q})\supset1+3^{\ell_0}M_2(\mathbf Z_3)$ (Serre). Let
-$N_0\ge\max(3,\ell_0)$ be divisible by three. There are codimension-three cycles
+**Theorem (thm:tower).** Put $N_0=3$. There are codimension-three cycles
 $\beta_N$ on $E^5$ with coefficients in $\mathbf Z_{(7)}$, one for each
 $N\equiv0\pmod 3$ with $N\ge N_0$, such that $\beta_N$ is defined over a number field
 of degree at most $2\cdot3^N$ with solvable Galois closure, and the classes of
@@ -24,12 +21,12 @@ independent over $\mathbf Q$. The same holds in
 $\Pi\operatorname{Griff}^3(E^5_{\mathbf C})_{\mathbf Q}$. In particular both groups
 are infinite-dimensional.
 
-An explicit $\ell_0$ would make $N_0$ explicit; it is not needed.
+The quotient $E_w$ at $w=-729/11$ has exact $3$-adic level $3$ (Proposition prop:serre-level).
 
 *Trust boundary.* Every nonvanishing statement rests on one computer-assisted input
 of [B]: the certificate $\Lambda_{23}(\mathrm{cl}\,B)\ne0$ [B, prop:independence],
 with the smoothness of the marked reductions at 23 [B, lem:smoothness]. The new
-arguments add one exact finite-field computation [C] and otherwise are proved here.
+arguments use exact finite computations at 7, 13 and 23, with the remaining deductions proved here.
 
 **Idea.** The cycles come from the Fano surfaces of the icosahedral pencil at the
 points of a 3-isogeny tower on $X_0(3)$ starting at the point $w=-729/11$ that gives
@@ -74,7 +71,7 @@ uses no independence of characters.
 | H^1(L,V) = 0 at good places away from 7  | reproved after [F, lem:away]     | lem:local-h1            |
 | Alg. trivial classes have zero AJ image  | proved following [B, prop:griffiths]     | lem:aj-alg              |
 | Period three; 493 points over F_529      | computational [C]                | lem:crater, lem:sibling |
-| Serre's open image theorem               | background                       | lem:transitive          |
+| Level three of the image on $T_3(E_w)$    | proved below using two traces    | prop:serre-level, lem:transitive |
 | Everything else                          | proved here                      |                         |
 
 ## 1. Conventions
@@ -203,6 +200,47 @@ untwisted model the sibling group would not vanish.
 Let $E'=E_w$, so that $E'/C_w\cong R_w\cong E$, and let
 $\rho\colon G_{\mathbf Q}\to\mathrm{GL}_2(\mathbf Z_3)$ be the action on $T_3(E')$.
 
+**Proposition prop:serre-level.** In a basis adapted to the rational kernel
+$C_w$, the image on $T_3(E_w)$ is the full inverse image of the upper
+triangular group modulo three. Its least congruence level is $3$.
+
+*Proof.* Set $h=1512/11$. The substitution $(x,y)\mapsto
+(x/h^2+1/3,y/h^3)$ takes the quotient equation of [B, §2] at $w=-729/11$
+to $y^2=x^3-x^2+3x+1$. Indeed the short coefficients of the latter are
+$8/3,52/27$, and those of the former are $h^4(8/3),h^6(52/27)$.
+At the good primes $7,13$, direct point counts give traces $-2,-4$.
+The $3$-division polynomial $3x^4-4x^3+18x^2+12x-13$ has the four
+distinct roots $0,5,6,12$ modulo $13$. These counts and substitutions are
+certified in serre-level.json, with exact replay by serre-level.py.
+
+Let $G$ be the image and $B_3$ the upper triangular group over $\mathbf F_3$.
+The rational kernel puts $\bar G$ in $B_3$. At $7$, Frobenius has repeated
+eigenvalue $-1$ modulo $3$ but is nonscalar: its discriminant $-24$ is
+not divisible by $9$, as it would be for a scalar reduction. Its square
+and cube therefore give a nontrivial unipotent and $-I$ modulo three.
+Complex conjugation has determinant $-1$, so the image on the diagonal
+has all four elements. With the unipotent this gives $\bar G=B_3$.
+
+At $13$ the four roots are the abscissae of the four lines in $E_w[3]$,
+so Frobenius fixes all four and is scalar modulo $3$. Its trace gives
+the scalar $+1$. Thus $F_{13}=1+3M$ with $\mathrm{tr}(M)=-2$ and
+$\det M=(13+1+4)/9=2$. Modulo $3$ its discriminant is $2$, so $\bar M$
+preserves no line and its trace is nonzero. Let $W$ be the image of
+$G\cap(1+3M_2(\mathbf Z_3))$ under $1+3X\mapsto\bar X$. This vector
+space contains $\bar M$ and is stable under conjugation by $B_3$.
+Write $D=\operatorname{diag}(1,-1)$, $e=e_{12}$, $f=e_{21}$ and
+$U=1+e$. Project $\bar M$ to its $(-1)$-eigenspace part for
+$\operatorname{Ad}D$, obtaining $Y=be+cf$ with $c\ne0$.
+Then $UYU^{-1}-Y=c(D-e)$, whose $D$-even part gives $cD$.
+Since $UDU^{-1}-D=e$ in characteristic three, $W$ contains $e,D,f$.
+These span the traceless matrices. The nonzero trace of $\bar M$ gives
+$W=M_2(\mathbf F_3)$.
+
+For $n\ge1$, $(1+3^nX)^3\equiv1+3^{n+1}X\bmod 3^{n+2}$.
+Thus all higher congruence layers are full. Successive lifting and
+closedness of the Galois image now give $1+3M_2(\mathbf Z_3)\subset G$.
+Since $B_3$ is proper, the asserted level is minimal. $\square$
+
 **Construction.** Put $K_0=\mathbf Q$, $t_0=w$, $P_0=(23)$. Suppose $t_{N-1}\in K_{N-1}$
 and a prime $P_{N-1}$ of $K_{N-1}$ with completion $\mathbf Q_{23}$ and
 $t_{N-1}\equiv\bar t_{(N-1)\bmod3}\pmod{P_{N-1}}$ are given. The coefficients of
@@ -238,8 +276,7 @@ kernel is a $3$-group. Also
 $[K_N:\mathbf Q]\le3^N$.
 
 **Lemma lem:transitive.** Let $\ell_0\ge1$ with $\rho(G_{\mathbf Q})\supset1+3^{\ell_0}M_2(\mathbf Z_3)$
-(such $\ell_0$ exists by Serre's open image theorem, $E'$ having no complex
-multiplication). For $N\ge\ell_0$, $G_{\widetilde K_{N-1}}$ acts transitively on the roots
+(here $\ell_0=1$ by Proposition prop:serre-level). For $N\ge\ell_0$, $G_{\widetilde K_{N-1}}$ acts transitively on the roots
 of $g_{t_{N-1}}$; in particular $g_{t_{N-1}}$ is irreducible over
 $\widetilde K_{N-1}$, and over every extension of $\widetilde K_{N-1}$ of degree prime
 to three.
@@ -405,8 +442,7 @@ Hence the class of the multiple vanishes over $L'$. Corestriction composed
 with restriction is $[L':L]$ on $H^1(L,V)$, so $\mathrm{cl}(\gamma)$ vanishes
 over $L$ as well. $\square$
 
-Let $\mathcal S=\{0\}\cup\{N\equiv0\pmod3:\ N\ge N_0\}$, where $N_0\ge3$ is a multiple
-of three with $N_0\ge\ell_0$ for $\ell_0$ as in Lemma lem:transitive. For $N\in\mathcal S$ let
+Let $\mathcal S=\{0\}\cup\{N\equiv0\pmod3:\ N\ge N_0\}$, where $N_0=3$ by Proposition prop:serre-level and Lemma lem:transitive. For $N\in\mathcal S$ let
 $\mathcal L_{<N}$ be the Galois closure over $\mathbf Q$ of the compositum of $F_n$,
 $n\in\mathcal S$, $n<N$ (with $F_0=\mathbf Q$), and put
 $\mathcal L_{N-1}=\widetilde K_{N-1}\mathcal L_{<N}$. Since $F_n=K_n(\sqrt{\Delta_n})$ and
@@ -511,6 +547,5 @@ Lemma lem:torsion-free. The permissible initial level may depend on the fibre.
 thm:graph-functional Steps 1 and 7], [F, §2], Altman–Kleiman, Theorem 1.16(i),
 and Stacks Project, Tag 0H4M. Lemma lem:aj-alg uses the Hodge argument of
 [B, prop:griffiths]. Computational: Lemma lem:crater and the
-count in Lemma lem:sibling, exact and independently replayed. Background: Serre's open
-image theorem, which enters only through the existence of $\ell_0$; an explicit $\ell_0$ would
-make $N_0$ explicit.
+count in Lemma lem:sibling, exact and independently replayed. The two point counts and four division-polynomial roots for
+Proposition prop:serre-level have an independent exhaustive replay.

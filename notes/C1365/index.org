@@ -63,3 +63,6 @@ Independent reviews (2026-12-05): referee-astra.md and placement-astra.md.
 The referee read the [[file-rev:a5c2a9eeb:notes/C1365/proof.md][pre-revision proof]].
 The revised proof and the responses are in proof.md and report.org, section
 “Independent referee and placement reviews”. The explicit Serre level is pending.
+
+The explicit level is 3 (prop:serre-level), hence N_0=3. The finite
+certificate and replay commands are in report.org, “Explicit starting level”.
