@@ -1,0 +1,20 @@
+{
+  "capability_source_hashes": {
+    "../ergodis-private/crates/ball-setup/src/ball.rs": "680f1430aa8ec31d8b1b1e85aebd5bd19b58117f246d6331ba5eaf8caee41aee",
+    "../ergodis-private/crates/ball-setup/src/lib.rs": "aefdb6716943c880da9695412d68772266d356bc6292e62a54ee87618a4f5c17",
+    "../ergodis/src/lib.rs": "c789af86fa7ec1140fdb5e15410365553e3867d5e8dcf3144489388ac934578f"
+  },
+  "paper_sources": {
+    "papers/sym5-fano-heights/verification/green/README.md": "b7d4523991042fb2c802d26858ea3959527f1762b9b73a574c0b36a267bec1e9",
+    "papers/sym5-fano-heights/verification/green/certificates/diagonal.txt": "e0c260d9fa1385a6ae4a613558da24cc566e5b81f3ce3a20ef413bd9b426bf70",
+    "papers/sym5-fano-heights/verification/green/certificates/mixed.txt": "4e5324e99650ba93b8804d4e632b665dca6c6716749d807a7e54021486335889",
+    "papers/sym5-fano-heights/verification/green/chen.py": "08bcef6c728b8ed74e8b6c7c3fe4e7fcec494b40ac18efd8dd1c6b133889fafb",
+    "papers/sym5-fano-heights/verification/green/diagonal.py": "b7cff3e4482317442215ce15d23a621ef80252867430f2d876bc801dd4a5a024",
+    "papers/sym5-fano-heights/verification/green/infinity.py": "391fcf1eb5cb75fc2b59d36c6ebe066843ce3eed4d6e962d1d836b25cb1700ce",
+    "papers/sym5-fano-heights/verification/green/mixed.py": "629a059d73a1318f1f34830dcaa2bc0860079fda75cf670b26e8e9cea34cc167",
+    "papers/sym5-fano-heights/verification/green/periods.py": "5ae6f010668adc03cdf7126f7b1dd1e2df4073dea0bfdda927e0901d23b6881b",
+    "papers/sym5-fano-heights/verification/green/requirements.txt": "fe3c529e0b09ab1426504e95fa612469105f9c745647283a07040775a35dcc87"
+  },
+  "revision": "36fd39db5374ee1964a9fb2254f9b3b8263d18b5",
+  "validator_sha256": "14b9ffd1529e551e78e9af6e25bdbc61b140ab7dc4375e74149e73df32cfbea7"
+}

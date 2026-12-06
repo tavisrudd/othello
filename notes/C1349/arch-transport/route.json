@@ -1,0 +1,168 @@
+{
+  "conventions": {
+    "checked_samples": 5,
+    "dual_normalized_cup_factor": "1/243",
+    "s_derivative": "du/ds=-1/s^2 with period gauge diag(1/s,s)",
+    "s_diagonal_cleared_coefficient_identity": true,
+    "s_zero_denominator": 160,
+    "scope": "Exact sample identities plus geometric clearance; no ODE solution or height value",
+    "sym5_cup_factor": 243,
+    "u_derivative": "d/d u =2u d/dX"
+  },
+  "s_A12": {
+    "axis_segment_count_at_max_step_1_over_400": 278,
+    "segment_clearance_squared_lower": [
+      "48205249/19600000000",
+      "1/144",
+      "108358814041/2250000000000"
+    ],
+    "vertices": [
+      [
+        "1/7",
+        "0"
+      ],
+      [
+        "1/7",
+        "1/12"
+      ],
+      [
+        "2/3",
+        "1/12"
+      ],
+      [
+        "2/3",
+        "0"
+      ]
+    ]
+  },
+  "s_A8": {
+    "axis_segment_count_at_max_step_1_over_400": 310,
+    "segment_clearance_squared_lower": [
+      "48205249/19600000000",
+      "1/64",
+      "108358814041/2250000000000"
+    ],
+    "vertices": [
+      [
+        "1/7",
+        "0"
+      ],
+      [
+        "1/7",
+        "1/8"
+      ],
+      [
+        "2/3",
+        "1/8"
+      ],
+      [
+        "2/3",
+        "0"
+      ]
+    ]
+  },
+  "s_B12": {
+    "axis_segment_count_at_max_step_1_over_400": 103,
+    "segment_clearance_squared_lower": [
+      "48205249/19600000000",
+      "1/144",
+      "60198094609/81000000000000"
+    ],
+    "vertices": [
+      [
+        "1/7",
+        "0"
+      ],
+      [
+        "1/7",
+        "1/12"
+      ],
+      [
+        "1/18",
+        "1/12"
+      ],
+      [
+        "1/18",
+        "0"
+      ]
+    ]
+  },
+  "s_B8": {
+    "axis_segment_count_at_max_step_1_over_400": 135,
+    "segment_clearance_squared_lower": [
+      "48205249/19600000000",
+      "1/64",
+      "60198094609/81000000000000"
+    ],
+    "vertices": [
+      [
+        "1/7",
+        "0"
+      ],
+      [
+        "1/7",
+        "1/8"
+      ],
+      [
+        "1/18",
+        "1/8"
+      ],
+      [
+        "1/18",
+        "0"
+      ]
+    ]
+  },
+  "step_count_arithmetic": {
+    "additional_A12_B12": 381,
+    "additional_A8_B8": 445,
+    "seed_record_cusp": 138,
+    "seed_record_infinity": 122,
+    "seed_record_reciprocal": 109
+  },
+  "u_diag": {
+    "segment_clearance_squared_lower": [
+      "3253863999409/1562500000000",
+      "541794628489/1390625000000"
+    ],
+    "vertices": [
+      [
+        "7",
+        "0"
+      ],
+      [
+        "4",
+        "4"
+      ],
+      [
+        "3/2",
+        "0"
+      ]
+    ]
+  },
+  "u_rect": {
+    "segment_clearance_squared_lower": [
+      "3253863999409/1000000000000",
+      "9",
+      "541794628489/1000000000000"
+    ],
+    "vertices": [
+      [
+        "7",
+        "0"
+      ],
+      [
+        "7",
+        "3"
+      ],
+      [
+        "3/2",
+        "3"
+      ],
+      [
+        "3/2",
+        "0"
+      ]
+    ]
+  }
+}

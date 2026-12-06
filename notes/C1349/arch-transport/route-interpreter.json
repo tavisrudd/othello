@@ -1,0 +1,17 @@
+{
+  "bundled_flint_libraries": {
+    "libflint-6839011d.so.24.0.0": "871a4132fd1e9f3638391b2208e07088f8e3e72a10e41d45f58b150a60c2a1a9"
+  },
+  "flint_init_sha256": "2e5f8f1768d14eccd7961353c635195bd557f297edff8b8de09e2d211f03ec2d",
+  "flint_version": "3.6.0",
+  "interpreter_sha256": "20341168c41f91f4328c68d1f1a8d563f5734d515e617ff80a8dcfce323218b7",
+  "modules": [
+    "periods",
+    "chen",
+    "infinity",
+    "diagonal",
+    "mixed"
+  ],
+  "python_flint_version": "0.9.0",
+  "python_version": "3.12.12"
+}

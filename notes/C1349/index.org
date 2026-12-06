@@ -359,13 +359,26 @@ including the marking at the affine pencil pole at five. The
 [[file:finite-matrix/README.md][replay]] verifies the coefficient identities, circle domains and
 matrix assembly.
 
-** TODO Transport the real height matrix to the fibre at 3/2
+** DONE Transport the real height matrix to the fibre at 3/2
 :PROPERTIES:
 :ID: org:01a24897-e78d-76ea-9626-02611a488f50
 :ADDED: [2026-12-05 Sat 16:44]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 17:04] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
 :END:
 
 Starting from the proved family frames, plan and begin certified
 transport of the two normal functions to the named endpoints. Enclose
 the real contributions in the same frames as the finite matrix before
 forming the determinant. The certified derivative is supplied separately.
+
+The [[file:arch-transport/report.org][real transport and height matrix]] give
+\(231288910.339036595154\le R_{3/2}\le231288910.339036595155\)
+for the two named full traces. Each real entry has the same exterior
+18-decimal endpoints on two contours. The negative direct diagonal
+and positive determinant prove negative definiteness on their span.
+The [[file:arch-transport/README.md][replay]] checks both normalizations against the seed heights and
+verifies the determinant independently by rational interval arithmetic.
