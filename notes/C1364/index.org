@@ -43,5 +43,12 @@ Allowed paths: notes/C1364/ only; papers read-only. Stage 1 (about two hours): p
 
 Outcome: notes/C1364/report.org.
 
+Stage 1 (2026-12-05, =file-rev:1712da44f=): both tasks proved modulo the recorded
+imports. Over z, for density one: A_z gives a Selmer class in V_z and B_z one in
+V_z (x) chi_delta, so rank >= 2 over Q(sqrt delta). The B-half is the Fricke image of
+the A-half. At 7, H^1_g = H^1_f for Sym^5 V(-2) in every reduction type. The H^1_g
+inclusion is imported from Raskind–Xarles Thm 13 (stated without proof) with
+Nekovář–Nizioł Thm 5.9 as backup. Go for the family paper. Report: [[file:report.org]].
+
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
