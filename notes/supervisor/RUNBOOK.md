@@ -161,7 +161,8 @@ any decision waiting on Tavis.
   full-context work stay with the worker (or astra); sol/terra get only
   bounded, checkable work, verified by the worker.
 - 2026-12-05: every cold read follows AGENTS.md "Paper prose" exactly:
-  fresh gpt-6-astra (never a Claude sub-agent), no drafting context or
+  fresh gpt-6-astra or a Claude sub-agent running Fable (no other
+  Claude model), no drafting context or
   earlier reviews, full journal-style report from the outset (summary and
   contribution, significance and scope incl. literature positioning,
   correctness, exposition incl. abstract and README lede, major and minor
