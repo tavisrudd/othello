@@ -1,0 +1,50 @@
+{
+  "nodes": {
+    "holdout_perfect": 1,
+    "holdout_rows": 14,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "nonzero_tests",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 14
+  },
+  "roots": {
+    "holdout_perfect": 1,
+    "holdout_rows": 101,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "cubic",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 97
+  }
+}

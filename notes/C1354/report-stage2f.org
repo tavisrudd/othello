@@ -1,0 +1,539 @@
+#+title: The absolute BST frames and the leading-term test at t = 5/2
+#+date: 2026-12-05
+
+* Result
+
+In the normalization of [[file:report-stage2e.org][Stage 2e, E4–E8]], the two dyadic diagonal
+orders are d_A=−3072 and d_B=0, and the mixed order on the target
+component at seven is m=−3072. These are exact, computer-assisted
+determinations of rational frame orders. The computations that
+determine them use three cusp limits and no L-value.
+
+For C=Π Ce(V), the absolute height matrix is positive definite and
+its determinant is R=28850.695038413223859660384806554077167
+with error below 5.3·10^−34. With the primitive Dummigan–Watkins
+period Ω=50.33566216074022234078618286433780697785, the certified
+interval for L''(2)/(2ΩR) is contained in
+[1.5650040064102056, 1.5650040064103066]·10^−6. Its unique
+registered candidate is 1/638976 = 1/(2¹⁴·3·13). Equality to this
+rational is numerically supported; the interval does not prove it.
+The comparison with the independently evaluated, uncertified PARI
+L'' differs from the candidate by less than 2.3·10^−44 in absolute
+value, using the enclosed heights and period.
+
+The registered secondary square-class test fails at 13. On checking
+the primary source after the test, Stage 2d's diagonal Tamagawa
+exponent at 13 was off by one. Dummigan–Watkins Proposition 4.2
+gives −1. The candidate has exactly this valuation. The registered
+test, its negative verdict and the source correction are all retained.
+
+* 1. Regularized Haar constants (proved)
+
+Let E over a number-field parameter curve have multiplicative reduction
+at a rational point with parameter w. Work over a fixed number field K
+splitting that fibre. Write q_T=βwⁿ(1+O(w)) for its Tate period.
+For each embedding into a local field, use probability Haar at the
+complex place and normalized mean valuation on the Tate skeleton at
+a finite place. Let f be any nonzero rational function on E³ over the
+function field; for rational tensor powers first clear the denominator.
+Let L be the mean w-adic valuation of f, with v_w(w)=1. Then the
+constant terms of these means, after removing L log|w| at infinity
+and L v_p(w) at p, satisfy the product formula:
+\[
+ \operatorname{avg}_{\sigma} C_\sigma =
+ \sum_p \operatorname{avg}_{v\mid p} C_v\log p .
+\]
+Here the finite valuations extend v_p(p)=1 and the averages have the
+usual local degree divided by [K:Q]. This assertion includes the
+existence of the constants. The smooth parameter can approach the cusp
+over any finite local extension admitting the indicated Tate
+coordinates. For the rational data below the archimedean constants are
+equal at conjugate embeddings.
+
+Proof. Take the norm of f to three abscissae and divide means by eight.
+Use the standard Tate abscissa, changing the original one by its affine
+Weierstrass transformation. The Laurent coefficients in w of this
+change lie in a fixed number field and converge in a neighbourhood
+of zero at each place. Indeed j^−1=q_T+O(q_T²) has an integral inverse
+power series; the minimal invariants c₄,c₆ identify the unit scale
+after a finite root of a unit, and comparison of Weierstrass
+coefficients gives the translation. The binomial expansions of these
+units converge on a possibly smaller disc at every place. Thus the
+norm is a quotient of two polynomials in the Tate abscissae whose
+finitely many nonzero coefficients have the form c_I w^{h_I}(1+O(w)),
+c_I∈K×. Invert each torus coordinate if necessary and integrate over
+the folded cube 0≤r_i≤1/2 (normalized Lebesgue measure), where the
+absolute torus radii are |q_T|^{r_i}.
+
+For either polynomial the minimum of h_I+n I·r has a unique index off
+finitely many planes. On such a cell its additive constant in the
+complex angular logarithmic average is
+\[
+              \log|c_I|+(I\cdot r)\log|\beta|.
+\]
+At a finite place the same expression uses v(c_I), v(β). In fact the
+generic abscissa on a fixed interior radius has leading monomial U_i,
+and at a tie the slot residues in independent variables give a Gauss
+valuation. At r_i=1/2 the limiting expression is a nonconstant sum
+of reciprocal monomials; at r_i=0 it is the nonconstant rational
+function U_i/(1−U_i)². Hence the finite-place error after removing
+the minimum times v(w) is bounded uniformly in r, by the extreme
+values of finitely many coefficient orders plus the β terms. Boundaries
+of cells can be omitted in taking the integral.
+
+For the complex limit the following detail justifies integration across
+cell boundaries. Write U_i=T_i ξ_i, |ξ_i|=1, |T_i|=|q_T|^{r_i}.
+Real positive T_i suffice since Haar integrates the phases. Divide
+each Tate abscissa by T_i. On a fixed narrow annulus about |ξ_i|=1
+clear the possible pole by (1−T_i ξ_i)². Along any sequence w→0,
+pass to a subsequence on which T_i and q_T/T_i² converge. If
+T_i→T≠0 the meromorphic limit of the scaled abscissa is
+ξ_i/(1−Tξ_i)². If T_i→0 it is ξ_i+lim(q_T/T_i²)/ξ_i. Both follow
+from the Tate abscissa expansion, uniformly after clearing the pole
+(the other translates are a converging geometric tail). Both limits
+are nonconstant. Divide the polynomial by the maximum absolute
+scaled coefficient |c_I(w)| Π T_i^{I_i} and clear the slot poles
+to its multidegree. The normalized expressions have convergent
+holomorphic subsequences with nonzero limit: at least one polynomial
+coefficient survives and the slot functions are independent.
+The angular integrals of their logarithms are uniformly bounded.
+For detail, on a real torus chart around a zero of a nonzero limit,
+some finite-order real directional derivative of a rotated real part
+is nonzero (uniqueness on the totally real torus). It stays bounded
+away from zero on a smaller box for the sequence. One-dimensional
+slicing and the divided-difference inequality for that order k give
+sublevel measure O(ε^{1/k}) for |f|<ε. Integrating this bound in
+−log ε gives uniform integrability; finite boxes cover the torus.
+The cleared pole factors themselves have bounded angular logarithmic
+mean by Jensen's formula. Thus the difference from the logarithm of
+the largest scaled coefficient is bounded uniformly. Where the
+minimum is unique and 0<r_i<1/2, only one scaled monomial survives,
+with unit angular modulus. The difference tends to zero there.
+
+Subtract the two polynomials, integrate, and divide by eight.
+Dominated convergence now gives both constants and the common
+slope L. Each surviving constant is an integral of the displayed
+expressions for finitely many algebraic c_I and β. All but finitely
+many finite places give zero contribution to those expressions.
+The ordinary product formula, term by term with the same cell
+volumes and first moments, proves the assertion. In particular the
+argument requires no interchange of unbounded sets of primes with
+a limit of specialized heights.
+
+* 2. Dyadic diagonal orders (proved, computer-assisted)
+
+For F of E4 set w=a−a₀ at a₀=−2 or −1, and define
+\[
+ K(a_0)=24\lim_{w\to0}\{P(a)+D(a)-(L/24)\log|w|\}.
+\]
+Here D(a) is the base logarithm of E4; L=−576 at −2 and L=0 at −1.
+For every odd prime the finite constant of statement 1 is zero.
+Indeed the uniform nodal charts of E3 and E6 have arithmetic
+vertical order zero. In the −2 disk the 4-line configuration and
+its six unit smoothings work also at 3; in the −1 disk at 3 use
+T=s²+3=a+1 on the double-conic chart of E6(3). These give mean
+L v_p(w) for sufficiently small w, including after the splitting
+extensions.
+
+At two use the E7 models with b=w/16 at −2 and b=−w/16 at −1.
+They extend as nodal models over (2,b), beyond the good b-unit
+disks. At b=0 the four reduced lines of the first quartic are
+W,W+x,W+y,W+x+y. They have no triple point. Their six nodes have
+A₀=x²+xy+y² nonzero, so the smoothing coefficient A₀² is a unit
+at each. The characteristic-zero lines lift these four distinct
+labels: after z=2W−x−y their primitive equations are the four
+indicated linear forms with the corresponding integer signs.
+For the second quartic the two reduced conics are U²+ZV,V²+ZU.
+They meet transversely in the chart Z=1 at U=V=0 and U³=1,V=U².
+The smoothing coefficient is Z⁴, a unit. Both quartics are flat
+and the generic b=0 nodes have thickness one; locally their node
+charts are uv=b times a unit, by the regular factorization argument
+of E6. The good elliptic models of E7 are nodal at b=0, with unit c₄
+and discriminant a unit times b⁴ or b, respectively. After splitting,
+the periods have exactly those orders.
+
+For the first quartic the first abscissa is (4b−1)b(y/z)². The
+2-torsion at zero is on the opposite component. The two labels
+of tangent on a line, ±4 in the old Y/X, become 0,−1 in the new
+Y_g/X_g=(Y/X)/8−1/2 at b=0. They remain distinct in characteristic
+two. The six edges have the same endpoints and wraps as in E3
+in v(b) units: at a z=0 node the first abscissa goes towards zero
+valuation, the second towards twice v(b), and the third stays at
+v(b). In the source node chart, z restricted to each branch vanishes
+simply (in reduction z=x+y there), giving radius min(l,v(b)−l)
+at its Gauss points. The cyclic checks give all the edges. Equivalently
+these are the common logarithmic characteristic sections on the split
+node charts of E6, evaluated on either trait. For the second quartic,
+on a representative conic at b=0 the reduced abscissa is
+(U+V)(1+U+V), with V=U²; it is nonconstant on both conics.
+Both vertices go to the identity and the projected loop profile is
+constant. The identity-torus avoidance argument of E6, applied with
+T=b, puts F at that generic point in the form 2^d times a unit:
+the horizontal neutral order at b=0 is zero by construction. Its
+vertical order is d_A or d_B, by restriction to the generic arithmetic
+b-fibre and E7. The finite means on sufficiently small punctured
+dyadic traits are therefore d_A−576 v₂(b) and d_B. It follows from
+statement 1 and E4 that
+\[
+       K(-2)=(d_A+2304)\log2,\qquad K(-1)=d_B\log2.
+\]
+This is the link to the normalized frame that the good target models
+alone did not give.
+
+Here are the analytic endpoint and its error certificate. Use
+s²=a−2, s_c=i√(2−a₀), s=s_c+x, and match the imported regular
+transport at x=δ=2^−66 on the positive real ray. Put
+G=288 log|a+1|−216 log|a+2|−72 log|a−2|. Write J for the regular
+Chen integral and v for the canonical primitive. By integration by
+parts as in E2 the limiting canonical constant P−G is
+\[
+ -2\pi\Im\{J(\delta)-Q(v_\delta,h_\delta)
+       +\int_\delta^0 Q(v,dv)+Q(v_*,\Re v_*)\}-G(a_\delta).
+\]
+Indeed after subtracting the real limiting vector the remaining
+imaginary part is an invariant cubic word. Its endpoint pairing
+tends to zero as (Im τ)^−3, as shown in E2. The singular-looking
+moving gauge thus need not be extrapolated by fitting values of P.
+
+To bound the omitted tail, write the good connection as R/x+B(x).
+The entries decompose using s/(2(s²+c))=(1/4)Σ_{r²=−c}1/(s−r)
+for c=3,4; the only polynomial entry is −s/2. The residues square
+to zero and have row-sum norm at most one. On 0≤x≤δ the other
+poles are at distance at least 2−√3−δ, giving ||B||≤12 by summing
+their row norms (the residue row norms at ±i√3 and ±2i are 1/2
+and 1/4). Conjugate by I+R log(x/δ). Gronwall and
+∫₀¹(1+|log z|)² dz=5 give ||Y(x)||≤K(1+|log(x/δ)|),
+K=||Y(δ)||exp(60δ). The exact source of E2 now gives
+||v_*−v_δ||_∞≤V=16000K³δ, also bounding total variation:
+the scalar bound 1000 suffices and ∫₀¹(1+|log z|)³ dz=16.
+The error in using v_δ in the endpoint and omitting the final
+integral is at most 2π·8 V(3||v_δ||+2V). Finally
+G+D=−24 log|a+2|−72 log|a−2|+288 log 3−192 log 4.
+The resulting intervals isolate d_A within 0.000016 of −3072 and
+d_B within 0.000003 of zero. E4 needs at most the square of the
+ordinary frame at its quadratic good anchor, so both orders are in
+(1/2)Z. This proves d_A=−3072 and d_B=0. The coarser matching radius
+2^−62 isolates the same orders.
+
+* 3. The mixed cusp constant and its support (proved)
+
+Use the branch tending to t=+1 on the upper a-path of E5. Let w=1/a.
+There is a *rational number* c≠0 such that the limiting archimedean
+Haar mean for the mixed function of divisor D_AB is log|c|. For odd
+p≠7 its valuation vanishes and v₇(c)=−m, with m the target order
+of E8. In contrast to the two diagonal means, no denominator from a
+cell volume occurs in v₂(c).
+
+First, the mixed F_AB is ordinary rational. At the finite geometric
+cusps the neutral components have multiplicity one; the good branches
+are already unfolded on t, and the first elliptic target at t=0 is
+smooth. Remove those integral finite orders from a rational starting
+function and set its constant value at zero to one. This gives the
+frame of E5 and the exact deck identity. At w=0 both source curves
+reduce to G=0, a plane quartic with three nodes at the coordinate
+points, and both targets have an I₁ Tate skeleton. At [1:0:0]
+the last two cyclic abscissae in the scaled model are
+(1−4w²)(z/x)² and (1−4w²)(x/y)². In the interior of the annulus
+z and y have positive valuation and x is a unit. These two
+abscissae therefore specialize to zero and infinity, both smooth
+points of the central cubic X(X+1)². Only the first tropical
+slot moves. Cyclic permutation treats the other nodes; all vertex
+images are neutral. The reciprocal map at a' has the same description.
+The isogeny is a homomorphism in each slot, so its tropical image
+preserves each coordinate axis. Every unsigned addition surface
+therefore has tropicalization contained in the union of the three
+coordinate faces r_i=0 modulo the period (including the lower-rank
+images). This applies separately to zeros and poles.
+
+Over the completed split function field consider the Tate lift to the
+open polyannulus 0<r_i<1. Its rational function is analytic and
+invertible on that open polyannulus by the preceding support
+calculation. On any smaller closed interior polyannulus its Laurent
+expansion has one dominating monomial at each interior radius:
+a tied initial Laurent polynomial which is not a monomial has a
+torus zero over the algebraically closed residue field, by the
+torus hypersurface tropicalization theorem. Equivalently, the two
+invertible initial forms of a function and its analytic inverse
+multiply to one in the Laurent polynomial ring. The exponent is
+locally constant and the cube is connected. The normalized mixed
+valuation is zero on the whole skeleton, so the exponent is zero
+and the w-order of its coefficient is zero. Denote its nonzero
+residue by c. The common constant term is in the splitting field:
+the minimal cubic at infinity has nodal tangents over Q(i), the
+unit Tate identification is defined over the split meromorphic
+germ (the Tate parameter is fixed by j), and conjugation exchanges
+orientations at most by inversion. Representatives shifted by
+periods give the same initial constant. Hence c∈Q×. One can see
+the same descent on the folded cube: the initial of the abscissa
+norm is c⁸ on its whole interior. Statement 1, or its individual
+place limit proof, gives log|c| and v_p(c) as the limiting means.
+Indeed for almost every radius the leading monomials of the two
+abscissa polynomials then have identical exponents, horizontal
+orders cancel and the ratio of coefficient initials is c⁸.
+
+At every odd prime the infinity source chart G+w(x⁴+y⁴+z⁴)=0
+has three ordinary nodes with unit smoothings (after étale splitting);
+the scaled cubic is also nodal of width one. The reciprocal base
+w'=−w/(1+3w) differs by a unit. Over Z_p[[w]] Hensel lifting defines
+t by t²=(1+5w)/(1−2w), with t(0)=+1. Away from 7 this is étale
+as a parameter change at w=0 and the generic arithmetic order is
+zero by E6. At 7,
+(t−1)/7=w/((1−2w)(1+t)) reduces to a nonconstant rational
+function. Thus the vertical Gauss point of this w-chart is precisely
+the opposite strict component to the target of E8, and has order −m.
+The two-source nodal argument of E6 applies over the closed point
+with boundary w=0. Its horizontal neutral order is zero and its
+arithmetic profile is constant on sufficiently small traits by the
+loop symmetry. This proves the support assertion. In particular
+\[
+        24 P_{AB}(+1)=\log|c|=n_2\log2+k\log7,\quad
+        n_2\in\mathbf Z,\quad k=-m\in\mathbf Z .
+\]
+
+* 4. Size bound and isolation at seven (proved, computer-assisted)
+
+Put U_i=X_i/(a−2), where X_i are the first monic elliptic abscissae.
+For B=Nm(F_AB) on their product, the deck involution identifies the
+horizontal pole polynomial with the reflected zero polynomial.
+Consequently, in the affine coordinates (t,U),
+\[
+ B=c_0\,N(t,U)/N(-t,U)\,((t-1)/(t+1))^e
+\]
+with v₇(c₀)=0. Here N is the positive horizontal divisor equation
+with multiplicities, primitive over Q[t] (no fibre factors). At a
+finite t≠±1 the U-chart sees Gauss at the neutral point: the
+abscissae specialize to independent nonconstant rational functions
+of the three slot variables, including at the two finite nodal
+parameters. Thus no other vertical t-factor occurs. At t=±1 the
+U_i have order −1 and independent scaled residues on the neutral
+component, since X_i/a² is the minimal abscissa. Therefore the order
+of N there lies between −deg_U N and zero (at least one coefficient
+has order zero). The same holds for its reflection, giving
+|e|≤deg_U N. The deck identity gives c₀²=1.
+
+One total-degree bound for N is H=96·6²·2048³. To see it, use affine
+plane coordinates for each source curve and the parameter t: this is a
+threefold in affine five-space cut out on the smooth dense open by two
+equations of degrees ≤6. For a rational expression count the maximum
+degree of numerator and denominator. Sums and products add such bounds.
+Each cyclic ratio has degree ≤1. Hence the original monic quotient
+abscissa and ordinate have degrees ≤6,11. Use the two quotient formulas
+of E5 with the reciprocal parameter 1/t for the second source; this
+is the desired dual, since composition has multiplier 4 and hence is
+[4] in characteristic zero. Starting with γ,ε,ε² of degrees ≤4,4,8,
+the first quotient outputs bounds 24,43 and its translation raises
+the abscissa bound to 32. The second has new coefficients of degrees
+≤8,12. It gives 84,183 before the scaling and ≤86,186 afterwards.
+The chord slope on addition has degree ≤11+186+6+86. Subtracting
+the two abscissae and γ from its square and dividing by a−2 gives
+degree ≤676 per resulting U_i. Sign and permutation do not raise
+these bounds. Each generic affine hyperplane in (t,U₁,U₂,U₃)
+therefore pulls back with a numerator of degree at most
+1+3·676<2048. Three general hyperplanes intersect the image in its
+degree, with generic finite map multiplicity accounted for by their
+isolated preimages on the smooth dense open. Projective Bézout
+bounds these by 6²·2048³ per signed source product even if the
+cleared equations have other components on the boundary. Lower
+dimensional images do not contribute. There are at most 96 such
+terms before cancellation; pushforward to the abscissae already
+accounts for the norm. This proves the bound.
+
+Over Q₇(U) with the coefficient Gauss valuation, changing from the
+unit t-disc to the radius-1/7 disc about −1 increases the Gauss order
+of each polynomial by between zero and its t-degree. This follows by
+integral translation and scaling of its coefficients. The reflected
+pair have equal initial orders. The U_i are independent good Gauss
+coordinates in both valuations, since the good quadratic twist uses
+precisely U_i. The abscissa norm has order 8m at the target component
+(each slot has degree two). The last base factor contributes at most
+|e|. In particular |k|≤2H, a deliberately loose bound independent
+of the sizes of the coefficients of N.
+
+Section 5 gives 24P_AB(+1) in
+[5977.835977897922473283643627857448129445 ± 4.89·10^−37].
+Testing n₂=0 isolates 3072 as the possible nearest integer k.
+For uniqueness set α=log7/log2, L=2H+3072. Take the coprime integers
+p=16253543881183983 and s=5789629146453352. The exact interval
+test in orders.py gives s>L and
+\[
+ L|s\alpha-p|+s\,|24P_{AB}(+1)-3072\log7|/\log2<0.010 .
+\]
+For the actual integers n₂,k the integer s n₂+(k−3072)p has absolute
+value less than one. Coprimality and |k−3072|<s then give k=3072,
+n₂=0. This proves m=−3072; closeness to log(7^3072) by itself
+would not establish the order.
+
+* 5. The mixed Frobenius enclosure (proved, computer-assisted)
+
+Use the directed path of E5 from the CM point through the upper
+a-plane to a=16 and put x=1/a, z=16x. The A and reflected B'
+connections use their own minimal rows diag(a,1/a)Y and
+diag(a',1/a')Y. Their residues at x=0 are the same matrix
+R₀=[[-1,−1],[1,1]]/4, with R₀²=0. The scalar source in this frame
+is C(4a²+29a+34)/(a−2)·(da/dx)/a³ and likewise for a'; this
+includes the sign of the reflected path. The code expands the two
+original rational matrices by conjugation and checks their residues
+symbolically. Write the nonpolar part as B(x). Partial fraction
+bounds on its absolute Taylor coefficients give
+Σ||B_j||(1/8)^j≤50: the code bounds the sum of the absolute
+coefficient series of all four entries, which dominates the sum
+of the row-sum norms. The absolute coefficient sum for the source without
+C is ≤400 there. These estimates use the rational poles, including
+the repeated pole in the reflected minimal frame.
+
+Let ρ=1/16, Y=H(z)(I+R₀ log z)C₀ with H(0)=I. In the recurrence
+for H_n the inverse of n−ad(R₀) is
+n^−1+n^−2 ad(R₀)+n^−3 ad(R₀)². Its norm is at most 3/n because
+||R₀||≤1/2. Thus the absolute series for H at |z|≤2 is bounded
+by M_H=exp(3·50/8): dominate by the scalar solution with
+logarithmic derivative 3ρ Σ||B_j||(ρz)^j and integrate to 2.
+Enclose H(1) by the first N coefficients and a term
+M_H 2^{1−N} per entry. Invert it in balls to obtain C₀ from the
+incoming Y(1). The matching transport and the initial CM term use
+the certified Stage 2d Taylor recurrence; the reciprocal integral
+matrix on the three-slot evaluations has maximum row sum 64.
+
+Write dv/dz=Σ_{j=0}³ S_j(z)(log z)^j. Expand the ordered monomial
+in the two period columns; the coefficient polynomials of the logs
+have bounds M=3200ρ(M_H||C₀||)³ on |z|≤2, including the normalized
+source. Multiply the reflected bound by 64 after its transfer.
+For V=∫₀ᶻdv write V=Σ V_l(z)(log z)^l. The primitive of
+z^n(log z)^j has its l-th log coefficient
+z^{n+1}(-1)^{j−l}j!/[l!(n+1)^{j−l+1}], for 0≤l≤j. On |z|≤2
+each analytic V_l has bound 32M, also seen by substituting t z
+in the integral and integrating |log t|^k on [0,1]. Therefore
+the error in V(1) from the truncated V₀ is ≤32M 2^{1−N}.
+Let c_i=v_i(1)−V_i(1). The limiting mixed endpoint is the
+imaginary part of [Q(c_A,Re c_B)+Q(c_B,Re c_A)]/2: both imaginary
+invariant words are on the same invariant line of the target, as
+in E2. Constant real shifts are included through these real parts.
+
+To complete the Chen integral, subtract ∫₀¹J from its incoming
+value; the directed path goes from 1 to 0. The constants c_i
+contribute [Q(c_A,V_B(1))+Q(c_B,V_A(1))]/2. Compute the rest
+from the coefficients of the polarized products Q(V_l,S_j), using
+∫₀¹ z^n(log z)^h dz=(-1)^h h!/(n+1)^{h+1}.
+The absolute moment of each monomial is ≤6!. On |z|≤2 each
+polarized product is bounded by 8·32 M_A M_B. There are sixteen
+pairs l,j. Consequently the sum of omitted moment tails is
+≤16·8·32·6! M_A M_B 2^{1−N}, less than the 10¹⁰ multiplier used
+in the code. All finite coefficient arithmetic uses complex balls.
+These inequalities bound analytic truncation independently of
+whether successive runs agree. N=500 at a=16 and N=480 at a=20
+give intersecting enclosures; the latter uses the same larger
+majorants (ρ≤1/16). The factor −48π converts the imaginary part
+of the resulting expression, relative to the CM anchor, to the
+logarithmic Haar mean 24P_AB.
+
+* 6. Absolute matrix, period and registered recognition test
+
+1. *Height matrix (proved, computer-assisted).* In the order
+   AA, B'B', AB the corrections to minus the three Stage 2d
+   Ξ-potentials are
+   - −512 log 2−288 log 3+288 log 13,
+   - +1536 log 2−288 log 3−216 log 13,
+   - −128 log 7.
+   Multiply B'B' by 64 and divide all entries by four for C.
+   In matrix order AA,AB,BB the enclosures are
+   14.6621166983822118178076078847429797685 ± 2.1·10^−38,
+   −83.60195153814378684465981083570479659 ± 2.7·10^−36,
+   2444.39340353592172047109415993519410349 ± 3.3·10^−36.
+   The sign of the mixed entry uses E5's isogeny. Multiplying both
+   cycles by six gives the BST projector frame; the ratio test here
+   uses C, as registered.
+2. *Period (proved with imported period convention).* For Δ=−39,
+   Dummigan–Watkins, Proposition 3.3(2), n=3, l=1, gives exactly
+   |(c^−)³ c^+/(2πi)|, with primitive integral ± eigencycles and
+   the minimal Néron differential. Their separate notation Ω^− uses
+   half the imaginary generator in the negative-discriminant case.
+   To compute the primitive generators, complete the square on 39a1:
+   y²=x³+(5/4)x²+x with differential dx/(2y). Quotient by (0,0)
+   with the normalized Vélu map; the new cubic has roots 13/4,0,−3/4
+   and the pullback preserves the differential up to sign.
+   The positive real period r and primitive imaginary magnitude h
+   of this rectangular lattice are 2K(3/16)/2 and 2K(13/16)/2,
+   by the real-root elliptic integral (K uses the parameter).
+   The original connected real circle covers the identity circle
+   of the quotient with kernel of order two, hence u_+=2r.
+   The image period lattice is of index two and contains 2r but not
+   r. Of its two remaining possibilities, a rectangular one would
+   give a disconnected real locus. It is therefore generated by
+   2r,r+ih, with u_−=2h. Ball evaluation gives the periods and
+   Ω in comparison.json, independently of Stage 2d's PARI periods.
+3. *Input L-value (imported).* The Stage 2d Ergodis enclosure of
+   L''(Sym³39a1,2) is [4.54545660104938243,4.54545660104967553]
+   with the conductor, bad Euler factors, gamma factor and sign
+   specified in Stage 2d §1 and the standard analytic continuation.
+   If L(2)=0, the positive second derivative and the even functional
+   equation give order exactly two. The central-value enclosure in
+   Stage 2d contains zero. The 100-digit PARI derivative supplies
+   the numerical cross-check.
+4. *Finite test (proved as an interval/list statement).* The
+   registered list [[file-rev:03c07a3d4:~/src/othello/notes/C1354/stage2f/candidates.org][candidates.org]] preceded the first evaluation
+   of the corrected q. It includes every reduced positive n/d
+   with numerator and denominator at most 10⁸, in the specified
+   frame and period. The exact outward dyadic endpoints of q are
+   in comparison.json. They contain 1/638976 and differ by less
+   than 10^−16; two distinct reduced fractions with denominators
+   at most 10⁸ are separated by at least 10^−16. Hence the list
+   has exactly one match. This uses the certified L'' interval,
+   independent of how many digits of the PARI value agree.
+5. *Conditional shape and correction.* For the matching rational,
+   q/(12/39²)=13/65536, with odd valuation at 13. This fails
+   the predeclared secondary test. In the primary text of
+   Dummigan–Watkins Proposition 4.2 the exponent for a multiplicative
+   prime p>n+1 is v_p(v_p(Δ))−l(l+1)/2, n=2l or 2l+1. Since
+   n=3,l=1 and v₁₃(Δ)=1, the exponent is −1. The −2 used in
+   Stage 2d does not follow from that proposition. Replacing just
+   that factor in the old expression gives q/[12/(3²·13)]=2^−16
+   for the candidate. This explains the failed parity check after
+   the fact; it is not a second prospective test. No Selmer index,
+   small-prime Tamagawa product, exact rational equality, or
+   leading-term conjecture is proved by this recognition.
+
+* ej and tt closeout; mystery ledger
+
+| Question | Outcome |
+|----------+---------|
+| What fixes a vertical order when the target has good reduction? | The regularized multiplicative-cusp constant compares the ordinary disk to the normalized family frame. At −2 the change from w to b=w/16 contributes 2304 before isolation. |
+| Why can one separate an unknown power of 7 from a power of 2? | The mixed unsigned surfaces miss the open period cube at t=1, giving a single rational cusp scalar. A geometric degree bound and a coprime rational approximation isolate both exponents. |
+| Is the common magnitude 3072 forced by a symmetry of the two orders? | Each occurrence is proved independently by its cusp comparison. An identity relating the dyadic diagonal and the mixed order at 7 is not established. |
+| Did the arithmetic shape predict the observed 13? | The registered shape failed. Its 13-factor was transcribed incorrectly in Stage 2d. The primary proposition accounts for the observed parity after correction. |
+| Does the recognition give the rational leading coefficient? | It establishes uniqueness at the stated height and supports the rational numerically. The exact identity and the arithmetic origin of the remaining power of two stay open. |
+
+The additional numerical controls change the cutoff radius for both
+diagonal limits and the matching point and expansion order for the
+mixed one. The portable rational replay independently bounds the logarithms,
+the two elliptic integrals by their positive hypergeometric series,
+and π by Machin's formula. It reconstructs the ratio from the
+imported potential and L'' enclosures. A separate rational audit
+used just the recorded endpoints and the registered height cap. The source audit at 13
+was made after testing; the earlier conditional H0–H2 ratios were
+known before registration, as recorded at the time.
+
+* Reproducibility and source depth
+
+Bundle [[file:stage2f/README.md][stage2f]], with the programs, results, exact input hashes, sizes
+and replay commands. Native Ergodis and Evolve precede the external
+algebra and ball transport. All claims of an exact order use an
+arithmetic lattice, an existence argument and an interval separation.
+The code never uses q to fit the orders.
+
+No full external paper was read this round. Dummigan–Watkins,
+/Critical values of symmetric power L-functions/, targeted primary
+read, §§2–3 (primitive eigencycles, Lemmas 3.1–3.2, Proposition
+3.3 and the following convention), §4 Proposition 4.2. DOI
+10.4310/PAMQ.2009.v5.n1.a4; cached published PDF SHA-256
+21b3629bafcf1b9814a94126ef563254c7dc9bf3bb07de106f792c07927f490c.
+The Tate abscissa expansion, tropical pushforward and neutral-torus
+extension are imported as in E3/E6; the constant-term comparison
+in §1 is derived here. The heights note's dyadic-diagonal.tex,
+diagonal-haar.tex and mixed-seven-unit.tex were consulted for local
+model, Haar and vertical-support methods.
+
+Bounded lookups on the unused hyperelliptic alternative included
+Zhang, arXiv:0812.0371, Theorems 1.5.5–1.5.6 and §5.3; de Jong,
+arXiv:1002.1618, Theorems 1.4–1.5, 1.7 and §6; Bouw–Wewers,
+arXiv:1211.4459, Assumption 4.1(b); and Gehrunger–Pink,
+arXiv:2404.14214v2, introduction and §4.6. These partial reads
+supply no numerical input to the frame or ratio.

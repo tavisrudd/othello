@@ -1,0 +1,22 @@
+31373 ../report-stage2f.org
+ 1667 candidates.org
+ 3031 README.md
+ 3198 comparison.py
+ 2263 diagonal.py
+ 2425 evolve.py
+ 6970 mixed_cusp.py
+ 2252 orders.py
+ 4938 portable.py
+ 2334 native.rs
+  621 generate.sh
+ 1304 replay.sh
+ 3567 native.csv
+ 1016 comparison.json
+  285 diagonal-control.json
+  286 diagonal.json
+  960 evolve.json
+  129 mixed-control.json
+  129 mixed-cusp.json
+  423 orders.json
+ 1762 source-SHA256SUMS
+70933 total

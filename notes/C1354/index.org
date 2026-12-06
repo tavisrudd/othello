@@ -25,16 +25,21 @@
 :ADDED: [2026-12-05 Sat 09:05]
 :END:
 
+The final frame calculation and recognition test are in the
+[[file:report-stage2f.org][Stage 2f report]]. At t = 5/2 the two dyadic diagonal orders are
+−3072 and 0, and the mixed order at seven is −3072. For the cycles
+Π Ce(V) the positive regulator is approximately 28850.69503841322385966.
+The certified interval for L''/(2ΩR) contains exactly one registered
+rational, 1/638976. The secondary square-class prediction fails at
+13. A subsequent check of Dummigan–Watkins corrects the exponent
+there from −2 to −1. Exact rational equality remains open.
+
 C1351 (closed) scoped the Sym^3 analogue of the C1339 height comparison on
 Buhler-Schoen-Top's rank-two cases and gave a staged go; see
 [[file:../C1351/report.org][the C1351 report]] and its PARI bundle. Cheapest case:
 t = 5/2 (a = 10/3), E = [1,1,0,1,0] of conductor 39, Sym^3 conductor 59,319,
 sign +1; a 50-digit L''(2) needs about 30k terms. Finite heights transfer
-(Gu; Tate skeletons at 3 and 13). The archimedean source term is new work
-and is the gate. No Selmer-side result exists for these cases.
-
-Opened 2026-12-05 by the supervisor on Tavis's delegation ("your call").
-Queued behind C1339; not dispatched.
+(Gu; Tate skeletons at 3 and 13). The archimedean source term was the Stage 1 gate. No Selmer-side result exists for these cases.
 
 * Scope and gate
 :PROPERTIES:
