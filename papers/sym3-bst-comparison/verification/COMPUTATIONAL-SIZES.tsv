@@ -2,9 +2,9 @@
 805	pilot/family_data.out
 2550	pilot/family_data.py
 1370	pilot/monodromy_rank.out
-5958	pilot/monodromy_rank.py
+5959	pilot/monodromy_rank.py
 1384	pilot/monodromy_rank_enlarged.out
-5769	pilot/monodromy_rank_enlarged.py
+5770	pilot/monodromy_rank_enlarged.py
 2563	replay.sh
 1491	stage2a/branch_contraction.out
 8156	stage2a/branch_contraction.py
@@ -55,9 +55,9 @@
 4860	stage2e/profile.py
 5093	stage2e/quadrature.py
 818	stage2e/walls.rs
-1667	stage2f/candidates.org
+1346	stage2f/candidates.org
 1016	stage2f/comparison.json
-3198	stage2f/comparison.py
+3202	stage2f/comparison.py
 285	stage2f/diagonal-control.json
 286	stage2f/diagonal.json
 2263	stage2f/diagonal.py
@@ -70,4 +70,4 @@
 2334	stage2f/native.rs
 423	stage2f/orders.json
 2252	stage2f/orders.py
-4938	stage2f/portable.py
+4941	stage2f/portable.py

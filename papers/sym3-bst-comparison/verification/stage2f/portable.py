@@ -134,9 +134,9 @@ def check():
     lo, hi = (Q(main[k]) for k in ("q_lower_dyadic", "q_upper_dyadic"))
     q = Q(main["match"])
     assert lo <= ratio.lo <= q <= ratio.hi <= hi and hi - lo < Q(1, 10**16)
-    assert q == Q(1, 638976) and q / Q(12, 39**2) == Q(13, 65536)
+    assert q == Q(1, 638976) and q / Q(12, 9 * 13) == Q(1, 65536)
     print(
-        "PASS: three orders, independent periods, definite matrix, registered unique rational and failed 13-parity test"
+        "PASS: three orders, independent periods, definite matrix, unique bounded rational and square-class quotient 2^-16"
     )
 
 

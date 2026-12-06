@@ -1,4 +1,4 @@
-"""Run the finite candidate test fixed in candidates.org using outward enclosures."""
+"""Run the finite candidate test specified in candidates.org using outward enclosures."""
 
 from fractions import Fraction as F
 from pathlib import Path

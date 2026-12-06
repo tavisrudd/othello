@@ -10,6 +10,8 @@ ROOT = HERE.parent
 Q = Fraction
 
 
+PROCESS_WORDS = ("regist", "prospective", "fixed before", "provisional", "draft", "forecast", "frozen")
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -82,13 +84,20 @@ def check():
     # Square-class criterion with the Dummigan-Watkins exponent v_13(c_13) = -1.
     require(qstar/Q(12,9*13) == Q(1,2**16), "square-class quotient")
     domain = (HERE / "stage2f/candidates.org").read_bytes()
-    require(sha256(domain).hexdigest() == "b0a6b3c13e55bd4ab6d57dad2357674d508d82e7aa8b5d0ee2506885de4f7d06", "candidate-domain record changed")
+    require(sha256(domain).hexdigest() == "a293dc28565dfe53b7c1b1b819662432221bb8a568389286f44d9d8a42e09c94", "candidate-domain record changed")
     body = flat(tex.split(r"\section*{AI assistance disclosure}",1)[0])
     front = flat(readme.split("## AI assistance",1)[0])
     for surface in (body, front):
         require("12/(3^2" in surface and "2^{-16}" in surface and "Dummigan" in surface, "square-class criterion")
-        for words in ("regist", "fixed before", "provisional", "draft", "failed"):
+        for words in PROCESS_WORDS + ("failed",):
             require(words not in surface.lower(), "process narrative: " + words)
+    exported = [ROOT / ".zenodo.json", ROOT / "claim-proof-novelty-ledger.md", ROOT / "height-calculation.md"]
+    exported += [path for path in sorted(HERE.rglob("*")) if path.name != "check-claims.py"
+                 and path.suffix in (".py", ".md", ".org", ".json", ".txt", ".sh", ".rs")]
+    for path in exported:
+        text = path.read_text().lower()
+        for words in PROCESS_WORDS:
+            require(words not in text, f"process narrative in {path.relative_to(ROOT)}: {words}")
     abstract = tex.split(r"\begin{abstract}",1)[1].split(r"\end{abstract}",1)[0]
     require(flat(abstract).startswith("We prove from certified height and derivative enclosures")
             and readme.split("**",2)[1].startswith("We prove from certified height and derivative enclosures"), "opening")

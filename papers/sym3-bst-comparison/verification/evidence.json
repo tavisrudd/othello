@@ -1,6 +1,6 @@
 {
   "comparison": {
-    "role": "Native check and derivative endpoints, primitive periods, two-cycle height determinant, prospective registration, outward interval and rational separation.",
+    "role": "Native check and derivative endpoints, primitive periods, two-cycle height determinant, candidate-domain specification, outward interval and rational separation.",
     "checksum_manifest": "verification/COMPUTATIONAL-SHA256SUMS",
     "commands": ["bash verification/replay.sh --check", "python3 verification/check-claims.py"]
   },

@@ -6,7 +6,7 @@ for the Sym^3 normal-function source pin the source up to scale?
 Family (BST (4.1), rescaled X = c x, Y = c y with c = a^2 - 4):
     Y^2 = X^3 + A2 X^2 + A4 X,  A2 = 2a(a-2),  A4 = (a-2)^2 (a+2)^2.
 Singular fibres: a = -1 (I1), -2 (I4), oo (I1), 2 (I0*).
-Candidate admissible sources (provisional pole bound, see report):
+Candidate admissible sources (with a simple pole at a = 2 assumed):
     g(a) = (c0 + c1 a + c2 a^2) / (a - 2).
 For each based loop gamma, J_gamma(g) = int_gamma g(a) w(a) da with
 w = (p^3, p^2 q, p q^2, q^3), (p, q) the periods of dX/Y on two integral

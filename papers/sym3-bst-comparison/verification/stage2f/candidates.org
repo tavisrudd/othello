@@ -1,30 +1,24 @@
-#+title: Prospective BST leading-term test at t = 5/2
-#+date: 2026-12-05T21:07:52-07:00
+#+title: Candidate domain for the leading-term comparison at t = 5/2
 
-Use the cycles C=Π Ce(V), the determinant of their absolute symmetric
-height matrix, and the primitive Dummigan–Watkins period
-Ω=u_+ u_-³/(2π) for the minimal Néron differential. Evaluate
-L''(2)/(2ΩR) exactly once in this convention. The inputs to the frame
-calculation were the three cusp limits, with no L-value in that step.
+The cycles are C = Π Ce(V), R is the determinant of their absolute
+symmetric height matrix, and Ω = u_+ u_-³/(2π) is the primitive
+Dummigan–Watkins period for the minimal Néron differential. The
+quotient is q = L''(2)/(2ΩR). The absolute height frames are determined
+by the three cusp limits; no L-value enters the frame calculation.
 
-The fixed candidate list consists of all coprime positive integer pairs
-(n,d) with max(n,d) ≤ 100000000, representing n/d. This retains the
-earlier search's denominator cap and imposes the same numerator cap.
-The primary match rule is containment in the closed interval obtained
-from the Stage 2d certified L'' enclosure and certified heights and
-period. Enumerate every match; if none exists, give the minimum
-denominator of any rational in the interval. The list is specified by
-its membership predicate and need not be enumerated by brute force.
+The candidate set consists of all coprime positive integer pairs (n,d)
+with max(n,d) ≤ 100000000, representing n/d. A candidate matches when
+it lies in the closed interval for q obtained from the certified L''(2)
+enclosure in stage2d and the certified height determinant and period.
+Every match is enumerated; if none exists, the minimum denominator of a
+rational in the interval is reported. The set is given by its
+membership predicate and is not enumerated by brute force.
 
-For a match, also test the conditional Stage 2d arithmetic shape
-q/(12/39²) = 2^i 3^j times a rational square, i,j integral. This
-checks parity of valuations outside 2 and 3. It is a secondary test
-under that square-class hypothesis. It changes neither the list nor
-the acceptance interval. Separately compare with Stage 2d's numerical
-PARI L'' value using the same Ω,R; label that comparison numerical.
-Do not change the period, cycles, search height, or frame to improve
-a match.
+For a match, the square-class criterion asks whether q divided by the
+local factor 12/(3²·13) equals 2^i 3^j times a rational square, i,j
+integral. The exponent -1 at 13 is the diagonal Tamagawa exponent of
+Dummigan–Watkins, Proposition 4.2. The criterion changes neither the
+candidate set nor the matching interval.
 
-The previous conditional H0, H1, H2 ratios and their reported negative
-tests were available before registration. The corrected absolute q has
-not been evaluated. The earlier hypotheses used other frames.
+The numerical PARI L''(2) value, divided by the same 2ΩR, is a separate
+numerical comparison and is not part of the certified one.

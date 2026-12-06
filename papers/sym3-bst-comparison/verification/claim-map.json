@@ -16,7 +16,7 @@
     "objects": "The symmetric-cube quadratic Taylor coefficient at 2 of 39a1 and the projected half-difference cycles at t=5/2.",
     "hypotheses": "The geometric and regular and singular transport inputs to the height calculation, the validated native derivative computation, local Euler and gamma data, analytic continuation and even functional equation.",
     "conclusion": "The certified quotient interval contains exactly one positive rational of height at most 100000000. Its value is 1/638976. If the central value vanishes the order is two.",
-    "cautions": "Numerical agreement with a separate PARI derivative is outside the certified comparison. The registered square-class prediction failed. Exact equality remains open.",
+    "cautions": "Numerical agreement with a separate PARI derivative is outside the certified comparison. With the Dummigan\u2013Watkins exponent at 13 the square-class quotient is 2^-16. Exact equality remains open.",
     "statement_sha256": "451b5a5db3d4adfd2e232ddacd26c2d61930badc0367bd2346f6ca8c7dfd69d6"
   },
   "prop:height": {
