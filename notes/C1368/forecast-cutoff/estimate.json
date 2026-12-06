@@ -1,0 +1,80 @@
+{
+  "cutoff_grid": 1000000,
+  "finite_radius_reserve": "0.000001",
+  "by_control": {
+    "Q/4": {
+      "gap_lower": "0.000099454490268119",
+      "tail_only_fail_pass": [
+        971679000000,
+        971680000000
+      ],
+      "reserved_fail_pass": [
+        972810000000,
+        972811000000
+      ]
+    },
+    "Q/64": {
+      "gap_lower": "0.000130534018476907",
+      "tail_only_fail_pass": [
+        956508000000,
+        956509000000
+      ],
+      "reserved_fail_pass": [
+        957366000000,
+        957367000000
+      ]
+    },
+    "4Q": {
+      "gap_lower": "0.000397817961072480",
+      "tail_only_fail_pass": [
+        896069000000,
+        896070000000
+      ],
+      "reserved_fail_pass": [
+        896335000000,
+        896336000000
+      ]
+    }
+  },
+  "proposed_cutoff": 973000000000,
+  "proposed_tail_upper": "0.000048561461960627",
+  "total_half_width_must_be_less_than": "0.000049727245134059",
+  "available_finite_radius_lower": "0.000001165783173433",
+  "width_with_reserved_radius_upper": "0.000099122923921253",
+  "reference_finite_radius_upper": "8.380094841E-9",
+  "linear_finite_radius_projection_upper": "5.58481663E-7",
+  "hours_baseline_and_sensitivity_rounded_up": {
+    "tail_only_threshold": {
+      "value": [
+        "59.9",
+        "170.9"
+      ],
+      "check": [
+        "144.0",
+        "411.3"
+      ]
+    },
+    "reserved_threshold": {
+      "value": [
+        "59.9",
+        "171.1"
+      ],
+      "check": [
+        "144.2",
+        "411.9"
+      ]
+    },
+    "proposed": {
+      "value": [
+        "59.9",
+        "171.2"
+      ],
+      "check": [
+        "144.2",
+        "412.0"
+      ]
+    }
+  },
+  "trace_shard_width": 1073741824,
+  "proposed_shards": 907
+}

@@ -1,0 +1,99 @@
+#+title: Forecast-versus-control precision for the ordinary second derivative
+
+At eight threads, M=973000000000 is the proposed cutoff: about 60 h for
+the value and 144 h for the full check. The slower fourth-root scaling
+scenario gives 172 h and 412 h, respectively, rounded up to hours.
+Only the independent point-order pass can be checkpointed in external
+shards. A certificate replay still costs approximately another value
+run and is already included in the 144 h check estimate.
+
+1. /Certified separations and native tail bounds./ Write F=2ΩR and
+   Q=81/877952. Positive outward intervals for F times each rational
+   bound the distance from FQ to each control below. An interval of
+   full width strictly less than a gap cannot contain both bands'
+   representatives. The registered quotient test uses outward endpoints;
+   taking distances between the full bands accounts for the uncertainty
+   in F. The table gives the first passing cutoff on a million-term
+   grid in each native bisection, for smoothing one and the ordinary
+   order-two tail. The immediately preceding grid point fails each
+   indicated budget. [[file:estimate.json][Exact brackets and tail budget]].
+
+   | Control | Gap at least | Tail alone | With 10⁻⁶ finite radius |
+   |---------+--------------+------------+-------------------------|
+   | Q/4     | 0.000099454490268119 | 971680000000 | 972811000000 |
+   | Q/64    | 0.000130534018476907 | 956509000000 | 957367000000 |
+   | 4Q      | 0.000397817961072480 | 896070000000 | 896336000000 |
+
+   For each entry we require twice (tail plus reserved finite radius)
+   to be strictly less than the gap. Q/4 sets the cost. Distinguishing
+   two alternatives from each other is unnecessary for this question.
+   With zero finite error the limiting crossover is already between
+   971679000000 and 971680000000. This is a threshold for the present
+   direct error bound; the true truncation error can be smaller.
+
+2. /Estimated finite error and resource cost./ At the proposed rounded
+   M, the native tail radius is at most 0.000048561461960627. The
+   remaining finite-radius allowance exceeds 0.000001165783173433;
+   spending 10⁻⁶ gives full width at most 0.000099122923921253.
+   The 3/2 certificate had finite radius below 8.381 × 10⁻⁹.
+   A linear-in-M extrapolation gives 5.59 × 10⁻⁷ here. This is a
+   planning estimate: the native finite bound uses the actual
+   coefficient bins, cell errors and weights for this conductor.
+   The exact smallest M for the complete enclosure is unknown before
+   evaluation. Check the actual full width and four inclusions afterward,
+   including the possibility of four exclusions. The present calculation
+   uses neither target coefficient sums nor an assumed central zero.
+
+   At the reserved grid threshold, the projected eight-thread times
+   are 59.9 h and 144.2 h, as at the proposed rounded cutoff. These
+   are wall times for production and the complete subsequent check;
+   their sum is about 204 h. They scale the 3235 s and 7788 s comparator
+   by M/14600000000. Multiplying again by its fourth root gives
+   171.2 h and 412.0 h at the rounded cutoff. Shards improve recovery
+   from interruption; they do not shorten the underlying proof.
+   [[file:../../C1349/second-derivative/run-stats.txt][Baseline measurements]].
+
+3. /Verified command semantics and small control./ Perform the dense
+   =symmetric-power-l check= once with the same request and stored
+   certificate, omitting =--verify-traces=. This verifies source
+   identity, regenerates the dense certificate byte for byte, and
+   checks the kernel mesh samples. Both production and this replay
+   run as whole jobs. Separately partition [0,M+1) into half-open
+   intervals. For each run
+
+   #+begin_src sh
+   ergodis-tools symmetric-power-l ap --curve 0,0,0,26136,20555964 \
+       --range "$lo" "$hi" --verify --threads 8
+   #+end_src
+
+   This calls the same trace producer and independent point-order
+   verifier as the integrated check. Require exit zero, proved equal
+   to good-prime count in every receipt, exhaustive contiguous
+   coverage, and four bad primes altogether. Bind each receipt to
+   the curve, binary digest, certificate hash and interval in an
+   external manifest. Publish a receipt atomically after validation;
+   on restart retry only missing or invalid receipts. For example
+   907 shards of width 2³⁰ (the last shortened) cover this M. Run
+   shards serially at the agreed thread cap. A failed shard restarts
+   at its own lower bound. In the light [[file:shards.json][control through 4095]],
+   three contiguous subranges and the whole-range call both proved
+   all 560 good traces, skipped the four bad primes, and agreed on
+   the first two raw trace sums.
+
+   The range hash covers ASCII prime/trace lines in fixed sieve
+   windows. The dense certificate uses binary little-endian pairs
+   only for large good primes, with different window boundaries.
+   Hashing concatenated receipt hashes will not reconstruct the
+   certificate digest. The dense replay supplies that comparison.
+   The split procedure covers the same point-order checks as the
+   integrated command, but produces separate receipts. The integrated
+   =check --verify-traces= cannot consume or resume external receipts.
+   Source at ergodis-private 5a2f10cf: tasks/tools/src/c1621.rs
+   (run_ap, run_check), crates/symmetric-power-l/src/trace_range.rs
+   (trace_range, run_window) and src/afe.rs in the same crate
+   (small-prime table and large-prime digests).
+
+4. /Replay./ From the Othello root run
+   =bash notes/C1368/forecast-cutoff/replay.sh=. It runs only the
+   native tail probes and the short point-order control. The Python
+   driver compares outward endpoints with exact rational arithmetic.

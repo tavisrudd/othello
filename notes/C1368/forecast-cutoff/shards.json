@@ -1,0 +1,53 @@
+{
+  "curve": "0,0,0,26136,20555964",
+  "control": {
+    "range": [
+      0,
+      4096
+    ],
+    "primes": 560,
+    "bad": 4,
+    "proved": 560,
+    "sum_ap": -683,
+    "sum_ap2": 1109655,
+    "stream_sha256": "b7ee2d5251bd44d84497ece20587e56d386f89c3cb5cc7164e4ef1a2ec36ebea"
+  },
+  "shards": [
+    {
+      "range": [
+        0,
+        513
+      ],
+      "primes": 93,
+      "bad": 4,
+      "proved": 93,
+      "sum_ap": -218,
+      "sum_ap2": 22016,
+      "stream_sha256": "b623c99c05dd6ff631d160b935507a2ff035590c5bf36392284132af67f85972"
+    },
+    {
+      "range": [
+        513,
+        1009
+      ],
+      "primes": 71,
+      "bad": 0,
+      "proved": 71,
+      "sum_ap": 106,
+      "sum_ap2": 52982,
+      "stream_sha256": "81c75b29937074cc04cde8879b5fc25353df58cf77e93d006ed19974d65a330b"
+    },
+    {
+      "range": [
+        1009,
+        4096
+      ],
+      "primes": 396,
+      "bad": 0,
+      "proved": 396,
+      "sum_ap": -571,
+      "sum_ap2": 1034657,
+      "stream_sha256": "dfdcf0f3e0f016684023a596fb7bf2b36ec97f8aba2c0456f3565ed588253f14"
+    }
+  ]
+}

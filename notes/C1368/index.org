@@ -56,3 +56,18 @@ requests a separate heavy authorization.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+** Question for supervisor
+:PROPERTIES:
+:ID: org:01a249f8-28b0-7184-ad0a-3425ee4b64ee
+:ADDED: [2026-12-05 Sat 23:08]
+:END:
+
+Does Tavis authorize M=973000000000 with eight threads, the previously
+proposed nice +10 and 2 GiB cap, and separately resumable trace receipts?
+The [[file:forecast-cutoff/report.org][forecast-only cutoff estimate]] gives a tail-only threshold near
+971.68 billion, or 972.811 billion with 10⁻⁶ finite-radius reserve.
+At the rounded M the estimated value/check times are 60/144 hours
+(slower scenario 172/412). The dense replay is a whole job; the
+independent point-order pass supports 907 resumable shards. The
+derivative run remains pending Tavis's decision.
