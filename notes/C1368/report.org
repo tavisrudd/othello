@@ -41,6 +41,12 @@ three-primary divisibility.
    isolated match does not prove equality. A leading-term interpretation
    additionally needs central vanishing and the hypotheses below.
 
+Registration chronology. The immutable prediction and the four-candidate
+list were committed in =9a76e0b95= at 2026-12-06 05:03:28 UTC
+(parent =c5dcf1160=). No height, period, or L-value computation for u=3
+preceded that commit. There is no third-fibre analytic or height
+computation commit yet. Record its first commit here when it exists.
+
 * From the exact criterion to a rule one can falsify
 :PROPERTIES:
 :ID: org:01a249bb-e101-7328-bf77-a0891df1943c

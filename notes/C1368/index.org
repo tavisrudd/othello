@@ -41,7 +41,11 @@ Allowed paths: notes/C1368/ only. Stage 1: from the exact criterion (heights not
 :ADDED: [2026-12-05 Sat 21:52]
 :END:
 
-Outcome: notes/C1368/report.org.
+The [[file-rev:9a76e0b95:~/src/othello/notes/C1368/report.org][registered prediction]] for u=3 is 81/877952, with three fixed controls.
+All eight markings passed the smoothness and incidence-chart checks at
+349 and 359. The graph rank remains open. The [[file:report.org][report]] estimates the
+marked-line workload and records the separate analytic cost. No third-fibre
+height, primitive period or L-value has been computed.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
