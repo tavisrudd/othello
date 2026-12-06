@@ -41,7 +41,7 @@ attributions from memory, to be source-checked before manuscript use.
 
 ## 3. Overclaiming and dependency
 - Everything rests on one finite-field value: cl(X̄_9) ≠ 0 in
-  H^1(F_23, Sym^5 T_7(R_9)(-2)), a group whose 7-torsion is one-dimensional.
+  H^1(F_23, Sym^5 T_7(R_9)(-2)), a group ≅ (Z/7)^2 (corrected 2026-12-06: two-dimensional, see notes/C1375/redteam-astra-what-forces.md); the detector reads one coordinate.
   Imported from the unrefereed companion via a calibrated computer-assisted
   detector, not replayed here. A nonzero residue mod 7 is not self-certifying.
 - Wording: name the input ("certificate at 23"), say "computer-assisted" in the
