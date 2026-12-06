@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1359
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Fable review 2026-12-05 of the family theorem; Tavis go
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :ID: org:01a248ee-3f1c-7681-bedc-54dfac6a7963
 :ADDED: [2026-12-05 Sat 18:18]
+:END:
+:LOGBOOK:
+- Card state TODO → DONE [2026-12-05 Sat 19:43]
+  Note: No-go (ea5eee2f5): Paper B's fixed-prime (29) reciprocity proof applies only on a density-zero set in every progression and by height; infinitely many sign-positive zeros remain open; further obstruction: three companion central values.
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
 #+title: C1359 — Unconditional central vanishing in the Fano family via reciprocity: which fibres satisfy the reciprocity hypotheses (crystallinity, the bound at 7), and whether infinitely many do; feasibility
 #+date: 2026-12-05

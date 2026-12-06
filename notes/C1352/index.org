@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1352
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1350 go path; Tavis 2026-12-04 yes
 :CREATED_BY: opus-5.5-medium
@@ -15,6 +15,9 @@
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 - Card state STARTED → NEXT [2026-12-05 Sat 18:08]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state NEXT → STARTED [2026-12-05 Sat 19:43]
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:

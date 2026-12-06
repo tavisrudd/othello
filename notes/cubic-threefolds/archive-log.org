@@ -35,6 +35,7 @@
 - [2026-12-05 Sat 18:32] [[file:../C1361/index.org][C1361]] — Synergy map (439c42d5c): six-axis pencil = Fano pencil; chordal/conference = same pencil mod 11; only concrete input: six-axis K_2 -> 2-part of cycle index (C1362).
 - [2026-12-05 Sat 18:47] [[file:../C1362/index.org][C1362]] — Gate met (5a950b4b3): K_2 pushforward gives no division beyond the corestriction factor; residue N_1 complements T'/2T, so halved classes lie in S'_2 iff in 2S_2; v_2(I) >= 4 - j2 (conditional on rank-two basis); at q0: k2 + 3 j2 + b2 >= -6, excluding I = 180, s = 1. Next: mod-2 local evaluation (e.g. at 7) to decide j2.
 - [2026-12-05 Sat 18:49] [[file:../C1358/index.org][C1358]] — Sign -1 for 0.4997 of 9.7M fibres to height 4000 (5d290d582); explicit sign formula, proved at p>=5, p!=11, numerically checked at 2,3,11; no congruence pattern; first -1 fibre on the progression u=-1383/1396.
+- [2026-12-05 Sat 19:43] [[file:../C1359/index.org][C1359]] — No-go (ea5eee2f5): Paper B's fixed-prime (29) reciprocity proof applies only on a density-zero set in every progression and by height; infinitely many sign-positive zeros remain open; further obstruction: three companion central values.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
