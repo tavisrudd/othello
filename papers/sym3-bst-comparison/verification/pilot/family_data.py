@@ -1,4 +1,4 @@
-"""C1354 Stage 1: exact data for the BST family on the a-line and t-line.
+"""exact data for the BST family on the a-line and t-line.
 
 Checks (sympy, exact):
   1. Discriminant and c4 of Y^2 = X^3 + A2 X^2 + A4 X (BST (4.1) rescaled by

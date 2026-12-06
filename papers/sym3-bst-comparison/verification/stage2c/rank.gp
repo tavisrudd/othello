@@ -1,4 +1,4 @@
-\\ C1354 Stage 2c, Task 2: E(Q) rank for E = 39a = [1,1,0,1,0] (BST E_{10/3}).
+\\ E(Q) rank for E = 39a = [1,1,0,1,0] (BST E_{10/3}).
 \\ Reason for PARI: no elliptic-curve layer in Ergodis (native or Evolve).
 E = ellinit([1,1,0,1,0]);
 print("conductor ", ellglobalred(E)[1]);

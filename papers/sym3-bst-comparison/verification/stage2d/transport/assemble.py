@@ -1,13 +1,13 @@
-"""C1354 Stage 2d tasks 3-4: height matrix, determinant and the ratio q.
+"""height matrix, determinant and the ratio q.
 
 Recomputes the three certified family-frame potentials (transport.py, mixed.py),
 then forms, in ball arithmetic,
     H_Xi = [[P_AA(10/3) + x_AA, P_AB(5/2) + x_AB], [., 64 (P_AA(-19/3) + x_BB)]],
 for each frame hypothesis (x = frame corrections),
-    H_C = H_Xi / 4  (C = Pi Ce(V); A_BST = 6 C, Stage 2c),
+    H_C = H_Xi / 4  (C = Pi Ce(V); A_BST = 6 C),
     R = |det H_C|,  Omega = u+ u-^3 / (2 pi)  (39a1, Neron differential; criterion/local.out),
     q = L''(2) / (2 Omega R),
-with L''(2) from task 1 (PARI 100 digits; certified to 13 digits by Ergodis).
+with L''(2) from PARI (100 digits; certified to 13 digits by Ergodis).
 Replay: uv run -q --with python-flint==0.9.0 python assemble.py
 """
 from flint import acb, arb, fmpq

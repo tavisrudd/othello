@@ -1,4 +1,4 @@
-"""C1354 Stage 2a, Task 1: exact (sympy) inputs to the degree bound and to the
+"""exact (sympy) inputs to the degree bound and to the
 kernel theorem.
 
   1. The Gauss-Manin matrix of (dX/Y, X dX/Y) equals the factored form used in
@@ -6,13 +6,13 @@ kernel theorem.
   2. Frames: at a = 2 the good frame omega' = (a-2)^(1/2) omega has
      Kodaira-Spencer coefficient (a-2) M01 = 1/(4(a+1)(a+2)), equal to 1/48 at
      a = 2; at a = oo, omega = w omega' with w = 1/a; at a = -1, -2 the BST
-     model is minimal and nodal (Delta, c4 in family_data.out of Stage 1).
+     model is minimal and nodal (Delta, c4 in family_data.out).
   3. Group cohomology of the integer monodromy (free group on the loops at
      -2, -1, 2; loop at oo is the inverse product): dim H^1 = 8 and
      dim of the parabolic subspace (locally coboundary at all four
      punctures) = 5.
   4. The lattice of admissible integral cocycle normalizations used for the
-     Tate cocycle (printed for Task 2).
+     Tate cocycle (printed for the branch calculation).
 
 Replay: uv run -q --with sympy python exact_checks.py
 """

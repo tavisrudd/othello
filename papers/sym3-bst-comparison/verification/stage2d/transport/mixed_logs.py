@@ -1,4 +1,4 @@
-"""C1354 Stage 2d: numerical log-coefficients of the mixed potential P_AB at its singular fibres.
+"""numerical log-coefficients of the mixed potential P_AB at its singular fibres.
 
 On the t-line the mixed potential can degenerate where a(t) or a'(t) = -3 - a(t)
 hits a cusp: t^2 = -4/3 (a = -1, a' = -2), t^2 = -3/4 (a = -2, a' = -1),

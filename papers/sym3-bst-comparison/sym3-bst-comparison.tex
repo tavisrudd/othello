@@ -80,6 +80,8 @@ The interval for \(q\) contains exactly one rational of height at most
 If \(L(2)=0\), its order of vanishing at 2 is exactly two.
 \end{theorem}
 
+Buhler--Schoen--Top computed an approximate second derivative. To
+compare it with the cycles one also needs their absolute height pairing.
 The difficulty in computing \(R\) is that a scalar multiplying a
 rational function changes its local height at several places.
 Normalizing that function at a single complex fibre lets us transport
@@ -134,6 +136,24 @@ isogeny. In particular the determinant for the two cycles as scaled by
 
 \section{Fixing the absolute height}\label{sec:frames}
 
+The comparison uses three inputs of different kinds.
+\begin{enumerate}
+\item \emph{Geometric identities.} Gu's intersection formula, the
+signed projection, and the cusp calculation identify the pairings
+with the corrected potentials in Table~\ref{tab:height}. The
+supplement~\cite{heightcalc}, from \emph{The family section and the sign}
+through \emph{Assembly}, derives these identifications.
+\item \emph{Computer-assisted real integrals.} Use the three
+potential balls in the last table of \emph{Assembly} in~\cite{heightcalc}.
+Their radii are below \(6\times10^{-42},4\times10^{-40}\) and
+\(7\times10^{-36}\) in order \(AA,B'B',AB\). Table~\ref{tab:height}
+rounds these inputs for display.
+\item \emph{Analytic input.} Use the native derivative enclosure
+with the local data and functional equation of Section~\ref{sec:derivative}.
+The determinant, primitive period, interval division and bounded-rational
+conclusion are deduced below.
+\end{enumerate}
+
 \paragraph{Geometric inputs.}
 For a pair of image curves add the first to the signed sum of the
 48 group images of the second. More precisely, let
@@ -173,8 +193,11 @@ coefficient
 \]
 Here the value refers to a full difference, before the factor three
 from the cyclic sum. The filtered connection restricts the numerator to degree two.
-Real monodromy and an integral coefficient denominator bound of 1536
-isolate its direction. Contraction at the double conic gives
+Real monodromy encloses the ratios of the three coefficients of
+\(4\pi^2(a-2)g\). Each coefficient belongs to \(1536^{-1}\mathbb Z\);
+with their scale fixed, the enclosure contains one lattice point
+(\cite{heightcalc}, \emph{The source of the normal function}).
+Contraction at the double conic gives
 \(\operatorname{Res}_{a=2}g=27/\pi^2\), fixing its scale.
 The diagonal potential starts at zero there. For the mixed potential
 the conjugate isogenies at \(a=a'=-3/2\) have opposite signs, fixing
@@ -229,7 +252,7 @@ leading coefficient is one rational scalar. Its logarithm has the
 form \(n\log2-m\log7\), with \(m\) the order on the opposite
 component through the target \(t=5/2\). Put \(k=-m\). A Bézout bound on the abscissa norm gives
 \(|k|\le 2H\), \(H=96\cdot6^2\cdot2048^3\).
-Let \(J\) denote the enclosed logarithm and \(\alpha=\log7/\log2\).
+Write \(J=n\log2+k\log7\) for the enclosed logarithm and put \(\alpha=\log7/\log2\).
 For the coprime integers \(p=16253543881183983\) and
 \(s=5789629146453352>2H+3072\), the enclosure gives
 \[
@@ -308,7 +331,11 @@ The good Euler factors use the symmetric cube of the elliptic
 Frobenius eigenvalues. Ergodis evaluates the smoothed moments of
 orders zero, one and two through \(n=100000\), bounds the tails
 and rounding errors, and converts the moments to the ordinary
-derivative. A separate point-order check verifies all 9590 good-prime
+derivative. In terms of the completed function \(\Lambda=GL\),
+\(G(s)=59319^{s/2}\prod_{\mu}\Gamma_{\mathbb R}(s+\mu)\), this
+conversion is the product rule
+\(L''=(\Lambda''-2G'L'-G''L)/G\) at 2. Both lower-order terms
+are retained. A separate point-order check verifies all 9590 good-prime
 traces through the cutoff. The portable calculation takes the validated
 derivative enclosure as an input. At 100-digit working precision,
 a separate PARI evaluation gives

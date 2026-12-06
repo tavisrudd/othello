@@ -1,4 +1,4 @@
-"""C1354 Stage 2d task 2: exact reduction data of the target fibres (frame-comparison inputs).
+"""exact reduction data of the target fibres (frame-comparison inputs).
 
 For a = 10/3, a' = -19/3 (BST a-line) and t = 5/2 (t-line), prints the p-adic valuations of
 the special-point distances a - z, z in {-1 (I_1), -2 (I_4), 2 (double conic / branch), oo},

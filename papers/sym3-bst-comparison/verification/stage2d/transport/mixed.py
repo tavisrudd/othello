@@ -1,4 +1,4 @@
-"""C1354 Stage 2d task 3: mixed (AB) Green potential at t = 5/2.
+"""mixed (AB) Green potential at t = 5/2.
 
 On the t-line, a(t) = (2t^2+5)/(t^2-1) and a'(t) = a(1/t) = -3 - a(t).  So a
 path of a from -3/2 (t = i, the self-reciprocal CM fibre) to 10/3 (t = 5/2)

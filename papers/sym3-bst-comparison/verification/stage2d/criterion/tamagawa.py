@@ -1,4 +1,4 @@
-"""C1354 Stage 2d task 4: off-diagonal Tamagawa factors c_{p,l} (l != p) for Sym^n at multiplicative p.
+"""off-diagonal Tamagawa factors c_{p,l} (l != p) for Sym^n at multiplicative p.
 
 Recipe of the heights note (arithmetic section, 'At 11 ...'): split Tate basis, tame
 inertia tau: (x, y) -> (x, y + k x) with k = v_p(Delta), Frobenius lift

@@ -35,10 +35,14 @@ Native Rust and Evolve generators and their recorded outputs are included for
 inspection but require separately supplied Ergodis libraries and Evolve;
 no native executable or service is bundled and the default replay uses none.
 
-The numerical artifacts originate from the recorded computation. The path in the native L-value transcript was shortened to its
-local filename; no numeric data changed. The registration and output files are
-preserved as recorded. The manifest covers this computational bundle, not the
-separately maintained manuscript and claim-map checks.
+The derivatives and potential enclosures retain their recorded numerical data.
+The native receipt uses a relative certificate filename and public script
+descriptions identify the mathematics. The registration is byte-identical
+to the record made before evaluation. The provisional frame calculations
+in `stage2d/criterion` and `stage2d/transport/assemble.py` predate the
+absolute orders. The final comparison and the original square-class verdict
+are in `stage2f/comparison.json`. The subsequent correction to the factor
+at 13 is explained in the paper.
 
 Additional modes `--source` and `--regular` regenerate the source and regular
 transport outputs, respectively, using pinned Python dependencies through

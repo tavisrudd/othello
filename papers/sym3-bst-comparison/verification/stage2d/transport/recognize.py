@@ -1,4 +1,4 @@
-"""C1354 Stage 2d task 4: small-height rational recognition test for q (numerical check only).
+"""small-height rational recognition test for q (numerical check only).
 
 Takes the H0, H1, H2 regulators (potentials from assemble.out), and for every period shape
 Omega' = u+^i u-^(4-i) (2 pi)^(-c), i = 0..4, c = -1..3, and each hypothesis, tests

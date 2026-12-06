@@ -1,4 +1,4 @@
-"""C1354 Stage 2b, Task 1: exact inputs to the Sym^3 integral-lattice lemma and
+"""exact inputs to the Sym^3 integral-lattice lemma and
 the rational separation of the geometric source.
 
 Lemma: at a Gauss point where an integral

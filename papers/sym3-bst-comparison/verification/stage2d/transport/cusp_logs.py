@@ -1,4 +1,4 @@
-"""C1354 Stage 2d: numerical log-coefficients of the regular-gauge AA potential at the cusps.
+"""numerical log-coefficients of the regular-gauge AA potential at the cusps.
 
 Evaluates P_Xi(s) on approach to s = i sqrt3 (a = -1, I_1), s = 2i (a = -2, I_4)
 and s -> +infinity (a = infinity, I_1), and prints the successive slopes

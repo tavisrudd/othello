@@ -1,4 +1,4 @@
-"""C1354 Stage 2c, Task 1: exact reduction data for the finite height matrix.
+"""exact reduction data for the finite height matrix.
 
 Checks, for a = 10/3 (cycle A) and a' = -19/3 (source of cycle B):
   * reduction of the BST quartic at 13 and at 3 (two conics / four lines /

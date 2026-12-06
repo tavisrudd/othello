@@ -1,4 +1,4 @@
-"""C1354 Stage 2a, Task 2: exact branch derivative at the double-conic point a = 2.
+"""exact branch derivative at the double-conic point a = 2.
 
 Family near a = 2: s^2 = a - 2, C_s: {Q0 = s u, u^2 = -G} in P(1,1,1,2),
 Q0 = x^2+y^2+z^2, G = x^2y^2+y^2z^2+z^2x^2 (the BST quartic is Q0^2 + s^2 G).

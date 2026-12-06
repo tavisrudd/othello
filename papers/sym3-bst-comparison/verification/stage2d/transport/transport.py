@@ -1,18 +1,18 @@
-"""C1354 Stage 2d task 3: archimedean Green transport of the BST normal function.
+"""archimedean Green transport of the BST normal function.
 
 Certified (python-flint ball arithmetic) evaluation of the family-frame Green
 potential of the BST normal function on the double cover s^2 = a - 2 of BST's
 a-line, anchored at the double-conic point s = 0 (a = 2, t = infinity), where
-the Ceresa difference Xi vanishes (Stage 2a).
+the Ceresa difference Xi vanishes .
 
-Conventions (Stage 2a/2b, heights-note green-continuation section with m = 3):
+Conventions (with m = 3):
   * Good frame on the s-line: X = s^2 X', Y = s^3 Y', omega' = s omega,
     eta' = X' omega' = eta / s.  Y_good = diag(s, 1/s) Y_BST.  Then
         dY_good/ds = (s / (2 (s^2+3))) [[-1, 1/(s^2+4)], [-(s^2+4), 1]] Y_good,
     regular at s = 0 (derived in transport.py docstring of stage2d; checked
-    numerically below against the a-line system of Stage 2a).
+    numerically below against the a-line system).
   * Source of Xi in flat Betti coordinates (values on the product cycles with
-    k B-factors), with C = 1/(4 pi^2) = -(2 pi i)^-2 (Stage 2b, exact):
+    k B-factors), with C = 1/(4 pi^2) = -(2 pi i)^-2 (exact):
         dv/ds = 2 C (4 s^4 + 45 s^2 + 108) / s^4 * w_good,
         w_good = (P^3, P^2 Q, P Q^2, Q^3), (P, Q) = first row of Y_good.
   * Cup Q(x, y) = sum_k (-1)^k binom(3,k) x_k y_{3-k}.
@@ -22,7 +22,7 @@ Conventions (Stage 2a/2b, heights-note green-continuation section with m = 3):
   * Potential P = -2 pi Im( Q(v_r, sigma) + int_0^s Q(v_r, dv_r) ), sigma real
     with v_r - sigma in F^2.  P(0) = 0 (anchor: Xi_0 = 0).
 The potential is computed for Xi (C = 1/(4 pi^2)); BST's A = P_* Xi has 9x it
-and Pi Ce(V) has 1/4 of it (Stage 2c: P_* Xi = 3 Pi Xi = 6 Pi Ce).
+and Pi Ce(V) has 1/4 of it (P_* Xi = 3 Pi Xi = 6 Pi Ce).
 
 Replay: uv run -q --with python-flint==0.9.0 python transport.py
 """
@@ -354,7 +354,7 @@ def initial_Y0():
 def main():
     Y0, Ya, nsteps = initial_Y0()
     det = Y0[0][0] * Y0[1][1] - Y0[0][1] * Y0[1][0]
-    print("a-line base periods at a=-3/2 (Stage 2a): p =", Ya[0][0].str(15), " q =", Ya[0][1].str(15))
+    print("a-line base periods at a=-3/2: p =", Ya[0][0].str(15), " q =", Ya[0][1].str(15))
     print("Y_good(0): P =", Y0[0][0].str(25), " Q =", Y0[0][1].str(25))
     print("           P' =", Y0[1][0].str(25), " Q' =", Y0[1][1].str(25))
     print("det Y_good(0) / (8 pi i) =", (det / (8 * PI * I)).str(30))

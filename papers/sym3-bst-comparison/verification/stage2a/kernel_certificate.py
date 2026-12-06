@@ -1,7 +1,7 @@
-"""C1354 Stage 2a, Task 1: certified (ball-arithmetic) monodromy system for the
+"""certified (ball-arithmetic) monodromy system for the
 BST Sym^3 source on the a-line.
 
-Rigorous version of the Stage 1 pilot.  Every quantity is an arb/acb ball
+Certified version of the numerical pilot.  Every quantity is an arb/acb ball
 (python-flint); Taylor tails are bounded by Cauchy estimates on discs of twice
 the step radius (the same scheme as the heights note's verification/green
 periods.py, adapted to this family).
