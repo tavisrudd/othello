@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1360
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Fable review 2026-12-05 of the family theorem; Tavis go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a248ee-3f7f-7377-b33a-b4c44fcf6cca
+:ADDED: [2026-12-05 Sat 18:18]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 18:18]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1360 — Griffiths-group independence of the two Fano cycles across the family: does the 176c2 argument modulo algebraic equivalence spread by specialization; feasibility
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a248ee-3f7f-7377-b33a-b4c3b052c234
+:ADDED: [2026-12-05 Sat 18:18]
+:END:
+
+Fable (2026-12-05): Paper B shows the two cycles are independent modulo algebraic equivalence at 176c2; if that spreads across the family, the result also concerns Griffiths groups.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a248ee-3f7f-7377-b33a-b4c24f1dc96a
+:ADDED: [2026-12-05 Sat 18:18]
+:END:
+
+Allowed paths: notes/C1360/ only. Stage 1 feasibility (about two hours): identify the 176c2 Griffiths-independence argument in Paper B, decide whether it spreads by specialization to the progression or density one (as the Selmer independence does), and the exact obstruction otherwise. Go/no-go. Same rules as the lane: labels proved/imported/conditional/numerically checked; Ergodis first; committed bundles; heavy rule; ej+tt closeout and mystery ledger.
+
+* TODO Griffiths-group independence of the two Fano cycles across the family: does the 176c2 argument modulo algebraic equivalence spread by specialization; feasibility
+:PROPERTIES:
+:ID: org:01a248ee-3f7f-7377-b33a-b4c1b3657be9
+:ADDED: [2026-12-05 Sat 18:18]
+:END:
+
+Outcome: as in Scope.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

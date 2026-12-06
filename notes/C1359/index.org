@@ -1,0 +1,42 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1359
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Fable review 2026-12-05 of the family theorem; Tavis go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a248ee-3f1c-7681-bedc-54dfac6a7963
+:ADDED: [2026-12-05 Sat 18:18]
+:END:
+#+title: C1359 — Unconditional central vanishing in the Fano family via reciprocity: which fibres satisfy the reciprocity hypotheses (crystallinity, the bound at 7), and whether infinitely many do; feasibility
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a248ee-3f1c-7681-bedc-54dea93b46d7
+:ADDED: [2026-12-05 Sat 18:18]
+:END:
+
+Fable (2026-12-05): if the companion paper's reciprocity argument for L(3) = 0 runs for infinitely many fibres with root number +1, the family gives degree-six L-functions with provable double central zeros. C1349 found it fails at u = 3/2: crystallinity fails at 29 (split multiplicative, N of rank 5) and 7 fails the bound 14. Candidate: the progression u = 7 + 11155n, which reduces to the 176c2 fibre at 5, 23, 97.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a248ee-3f1c-7681-bedc-54ddabdcc7de
+:ADDED: [2026-12-05 Sat 18:18]
+:END:
+
+Allowed paths: notes/C1359/ only; Paper B and the family paper read-only. Stage 1 feasibility (about two hours): list the exact hypotheses of Paper B's reciprocity proof of L(3) = 0, decide which fail generically in the family and why, and whether an infinite set of fibres (a progression, or a set defined by local conditions at finitely many primes) satisfies all of them. Go/no-go with the exact missing input. Same rules as the lane: labels proved/imported/conditional/numerically checked; Ergodis first; committed bundles; heavy rule; ej+tt closeout and mystery ledger.
+
+* TODO Unconditional central vanishing in the Fano family via reciprocity: which fibres satisfy the reciprocity hypotheses (crystallinity, the bound at 7), and whether infinitely many do; feasibility
+:PROPERTIES:
+:ID: org:01a248ee-3f1c-7681-bedc-54dcba26cc23
+:ADDED: [2026-12-05 Sat 18:18]
+:END:
+
+Outcome: as in Scope.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
