@@ -1,0 +1,307 @@
+#+title: C1354 Stage 2d — L''(2), frame comparisons, Green transport and the leading-term ratio at t = 5/2
+#+date: 2026-12-05
+
+* Summary
+
+Sources: no literature source was newly opened; all imports are through the heights note
+(read-only) and earlier C1354 stages. Full-text count 0. The named-expert routing file has no
+entry for heights or normal functions (bounded search, no hits), so no dossier was loaded.
+
+1. *Task 1, L''(Sym^3 E, 2): done.* \(E\) = 39a1 = [1,1,0,1,0], conductor of Sym^3 = 59319,
+   root number +1, analytic order 2.
+   - Certified (Ergodis ball enclosure, replayed with all 9590 prime traces proved):
+     \(L''(2)\in[4.54545660104938243,\ 4.54545660104967553]\), 13 digits.
+   - Numerically checked to 100 digits (PARI lfun, functional-equation check \(2^{-365}\)):
+     \(L''(2)=4.5454566010495298342690771812214571068804269219212330514976795554\ldots\);
+     \(|L(2)|,|L'(2)|<10^{-113}\). The PARI value lies in the Ergodis enclosure.
+   - Why not Ergodis for 40 digits: the C1624 kernel evaluates its mesh and sums in double
+     precision (\(\eta=2\cdot10^{-16}\) in =ergodis-value.out=), so its certified enclosures stop
+     at about 13–15 digits. It was run first and is the certified anchor.
+2. *Task 2, frame comparisons: partial.* Statements F1–F7 (§2). Proved: the exact reduction
+   data, the AA anchor normalization, and \(H_{AB}=0\) (total height) at the CM fibre \(t=i\).
+   Conditional or open: the frame exponent at every bad prime of the targets
+   (2, 3, 5, 7, 13, 29). Two structured hypotheses (H1, H2) are recorded; neither is proved.
+3. *Task 3, Green transport: done for the family-frame potentials (certified, 35–41 digits).*
+   In the normalization of \(\Xi\) (source \(-(2\pi i)^{-2}(4a^2+29a+34)/(a-2)\)):
+   - \(P_{AA}(10/3)=8.765252572286143168720477211566033316866\pm6\cdot10^{-42}\)
+   - \(P_{AA}(-19/3)=41.47008127097336162604123795201335552\pm4\cdot10^{-40}\), so
+     \(P_{BB}=64\,P_{AA}(-19/3)\)
+   - \(P_{AB}(5/2)=85.331307073495044325154092182092181\pm7\cdot10^{-36}\)
+   - Under H0 (no frame correction), \(R=|\det H_C|=998.89344820381458296882782911572350\pm8\cdot10^{-35}\).
+   The absolute \(R\) needs the Task 2 frame exponents, so R is *conditional*.
+4. *Task 4, criterion and q: derived conditionally; no recognition.*
+   \(\Omega=u_+u_-^3/(2\pi)=50.335662160740222340786182864337806978\) (derived here up to a
+   rational factor). \(q=L''(2)/(2\Omega R)\):
+   - H0: \(q=4.520147109186412725718399710924653975\cdot10^{-5}\pm5\cdot10^{-42}\)
+   - H1: \(q=1.784779715476834468306822166782804823\cdot10^{-6}\)
+   - H2: \(q=4.2607849362991\cdot10^{-7}\) (\(R=105969.80133443462887877220757\))
+   No rational with denominator \(\le10^8\) matches to \(10^{-30}\), for any of 25 period shapes
+   under each hypothesis. The precision is ample; the missing input is the frame exponents.
+
+* 1. Task 1 — L''(Sym^3 E, 2)
+
+Bundle =stage2d/lvalue/=. Local data (=sym3.local=): \(m=3\), \(N=59319=3^313^3\), \(\varepsilon=+1\),
+gamma shifts \((-1,0,0,1)\) (that is \(\Gamma_{\mathbf C}(s)\Gamma_{\mathbf C}(s-1)\)), bad factors
+\(1+T\) at 3 (\(a_3=-1\), nonsplit) and \(1-T\) at 13 (split). PARI's =lfunsympow= agrees on
+conductor, gamma factor and root number; its Dirichlet coefficients start
+\(1,-3,-1,3,-12,\ldots\).
+
+| Quantity             | Value                                                    | Label                          |
+|----------------------+----------------------------------------------------------+--------------------------------|
+| \(L''(2)\), 13 digits  | \([4.54545660104938243,\,4.54545660104967553]\)            | proved (computer-assisted, Ergodis C1624 kernel; imported: local data from PARI, standard analytic continuation) |
+| \(L''(2)\), 100 digits | \(4.54545660104952983426907718122145710688042692192123\ldots\) | numerically checked (PARI lfun) |
+| \(L(2), L'(2)\)        | \(<10^{-113}\) (PARI); \(<7\cdot10^{-14}\) certified       | order 2 numerically checked; even order from \(\varepsilon=+1\) |
+
+Ergodis run: cutoff \(10^5\), tail \(\le9\cdot10^{-103}\), 106 s, 46 MiB; the =check= replay was
+bit-identical and proved all good-prime traces.
+
+* 2. Task 2 — frame comparisons at the target
+
+** 2.1 Setting
+
+Stage 2c computed the finite heights in the /local normalization/: the frame \(f_{ij}\) has
+valuation 0 at every good Gauss point and at the identity vertex at 3 (over \(\mathbf Q_9\)) and 13.
+There the finite matrix is 0. So the total height is the archimedean height of that same
+\(f_{ij}\). The transport (Task 3) computes instead the potential \(P\) of a /family frame/ \(F\),
+normalized at an anchor. If \(F_a=\lambda f_a\) with \(\lambda\in\mathbf Q^\times\), then
+\[ H=P\mp\tfrac1{2N}\log|\lambda|_\infty=P+\sum_p e_p\log p,\qquad e_p=\pm\tfrac1{2N}v_p(\lambda). \]
+A frame comparison at \(p\) is the determination of \(e_p\) at the target.
+
+A structural fact found here makes this concrete. The regular-gauge potential has logarithmic
+singularities at the multiplicative cusps (§3.3, numerical):
+\(P_{AA}=288\log|a+1|-216\log|a+2|+O(1)\), bounded at \(a=\infty\) and regular at the anchor.
+Changing the gauge by an \(F^2\)-section changes \(P\) by \(\operatorname{Im}\int Q(h,dh)\), whose
+residues are of the same kind. So the cusp coefficients are exactly where the frame scalar lives.
+
+** 2.2 Statements
+
+/Model/: BST's rescaled curve \(E_a: Y^2=X^3+2a(a-2)X^2+(a-2)^2(a+2)^2X\), frame \(dX/Y\), on
+the \(a\)-line and its double cover \(s^2=a-2\); \(t\)-line \(a=(2t^2+5)/(t^2-1)\),
+\(a'=-3-a\). /Normalization/: \(\Xi\)-units (the potentials of §3); heights of
+\(C=\Pi\,\mathrm{Ce}(V)\) are 1/4 of these, BST's are 9 times these.
+
+- *F1 (reduction data; proved, exact, =criterion/frames.out=).* For \(a=10/3\):
+  \(v_{13}(a+1)=1\), \(v_2(a+2)=4\), \(v_2(a-2)=2\), \(v_3(a)=-1\), \(v_5(a+5)=2\).
+  For \(a'=-19/3\): \(v_2(a'+1)=4\), \(v_{13}(a'+2)=1\), \(v_5(a'-2)=2\), \(v_3(a')=-1\).
+  For \(t=5/2\): \(t^2-1=21/4\), \(t^2+1=29/4\), \(4t^2+3=28\), \(3t^2+4=91/4\).
+  Hence at 13 the targets lie in the \(I_1\) disc (A) and the \(I_4\) disc (B), at 3 both lie in
+  the \(\infty\) disc, at 2 the A-target lies in the colliding cluster \(\{2,-2\}\) and the
+  B-target in the \(-1\) disc, at 5 the B-target is in the double-conic disc, at 7 the
+  \(t\)-line points \(t=\pm1\) and \(t^2=-3/4\) collide, and at 29 \(t\equiv\pm i\), the CM anchor.
+  The BST model at \(a'\) has \(v_5(\Delta)=12\) and at \(a\) has \(v_2(\Delta)=36\), so it is
+  non-minimal there. The dual isogeny scalar at the target is \(\hat\kappa^3=-0.512\) to 20 digits,
+  consistent with \(\hat\kappa=-4/5\) (numerically checked).
+- *F2 (good primes; conditional).* For \(p\notin\{2,3,5,7,13,29\}\), \(e_p=0\) for AA, BB and AB.
+  Reason: the targets and anchors reduce to smooth points of the family away from all special
+  points, so a family frame with unit content on the smooth model has unit content at the
+  target. Condition: hypothesis (G), that the potentials \(P\) are the archimedean heights of
+  algebraic family frames with unit content on the smooth locus (the analogue of the heights
+  note's G3(a), not proved here).
+- *F3 (anchor, AA; proved given Stage 2a).* \(P_{AA}(s=0)=0\) and the primitive is fixed by
+  \(v_r(0)=0\). The real-cocycle condition at the loop around \(a=2\) (\(N_2=-I\)) forces the
+  flat constant to be real, and real flat shifts do not change \(P\). Together with
+  \(\Xi_0=0\) (Stage 2a), this fixes the anchor. (Whether the frame at the anchor fibre
+  \(E_0'\), which has bad reduction at 2 and 3, has unit content is part of F5.)
+- *F4 (anchor, AB; total height proved, family-frame value conditional).* At \(t=i\)
+  (\(a=a'=-3/2\)) the family isogeny specializes to an endomorphism with
+  \(\hat\kappa=-2i\) (certified to \(10^{-29}\)), so \(\psi_*\) is \(8\) times an automorphism
+  \(u\) with \(u_*^2=[-1]_*\). Since \(u_*\) preserves the height and \([-1]_*=-1\) on the cycles,
+  \(\langle A,u_*A\rangle=-\langle A,u_*A\rangle\). So \(H_{AB}(i)=0\). The transport sets
+  \(P_{AB}(i)=0\); equality of the two needs \(e_p(i)=0\) at the CM fibre (open). Consistency
+  check (numerical): \(P_{AB}\to0\) at both multiplicative cusp fibres \(t^2=-4/3,-3/4\)
+  (\(5\cdot10^{-6}\) at distance \(10^{-5}\)), and \(P_{AB}\) is not identically 0 on
+  \(|t|=1\) (no zero arc, unlike Sym^5).
+- *F5 (13 and 2: cusp discs; conditional on (N)).* Hypothesis (N), the Néron principle: if
+  \(P=\mu_z\log|a-z|+O(1)\) at a cusp \(z\) and the tropical height jump vanishes (true at 13
+  and 3, Stage 2c), then \(e_p\log p=-\mu_z v_p(a-z)\log p\) when the target reduces to \(z\).
+  With \(\mu_{-1}=288\), \(\mu_{-2}=-216\) (numerical, §3.3): AA gets \(-288\log13+864\log2\);
+  the \(a'\)-diagonal gets \(-1152\log2+216\log13\). This is hypothesis *H2*. At 2 it is
+  doubtful: the cusp \(-2\) and the branch point 2 collide mod 2, and the source lattice needs
+  \(2^9\) (Stage 2b).
+- *F6 (3 and 5; conditional on (N)).* At 3 both targets reduce to \(a=\infty\), where
+  \(\mu_\infty=0\) numerically, so (N) gives \(e_3=0\). At 5 the B-target reduces to the
+  double-conic point, where \(P\) is regular (\(\mu_2=0\), proved by the regular gauge), so (N)
+  gives \(e_5=0\) for the diagonal. The non-minimal BST model at 5 (\(v_5(\Delta)=12\)) and
+  \(\hat\kappa=-4/5\) still leave the mixed frame at 5 open.
+- *F7 (7 and 29, mixed only; open).* No statement. At 7 two special points of the
+  \(t\)-line collide; at 29 the target is congruent to the CM anchor.
+
+Hypothesis H1 (recorded because it is the naive product-formula completion) uses the
+archimedean values: \(-288\log|a+1|+216\log|a+2|\) at each fibre. It differs from H2 by
+\(\pm72\log3\) and is inconsistent with the anchor unless a constant \(72\log3\)-type term is added.
+
+* 3. Task 3 — Green transport
+
+Bundle =stage2d/transport/=. Ball arithmetic (python-flint 0.9.0, 800 bits, Taylor order 240,
+Cauchy tails on discs of twice the step).
+
+** 3.1 Method (derived here, following the heights note's continuation section with m = 3)
+
+- Good frame on the \(s\)-line: \(Y_{\rm good}=\mathrm{diag}(s,1/s)Y_{\rm BST}\) satisfies
+  \(dY/ds=\frac{s}{2(s^2+3)}\begin{psmallmatrix}-1&1/(s^2+4)\\-(s^2+4)&1\end{psmallmatrix}Y\),
+  regular at \(s=0\) (derived here; the KS entry \(s/24\) matches Stage 2a).
+- Source: \(dv/ds=2c(4s^4+45s^2+108)s^{-4}w_{\rm good}\), \(c=1/(4\pi^2)\) (Stage 2b, exact).
+  The periods are even in \(s\), so \(v\) is odd with poles \(s^{-3},s^{-1}\) and no logarithm.
+- Regular gauge \(h=s^{-3}\alpha\cdot F+s^{-1}\beta\cdot F\), \(F=(\omega'^3,\omega'^2\eta')\);
+  the 4×2 consistency systems are solvable (residual balls contain 0). \(v_r=v+h\), \(v_r(0)=0\).
+- Potential \(P=-2\pi\operatorname{Im}(Q(v_r,\sigma)+\int_0^sQ(v_r,dv_r))\), \(\sigma\) real with
+  \(v_r-\sigma\in F^2\), \(Q(x,y)=\sum(-1)^k\binom3kx_ky_{3-k}\).
+- Mixed: on the \(a\)-plane with the reflected path \(a'=-3-a\); \(v_B=\mathrm{Sym}^3(\hat M)v_{a'}\),
+  \(\hat M=\begin{psmallmatrix}0&1\\-4&0\end{psmallmatrix}\), found by lattice search and
+  certified by the relation \(\hat\kappa(p_a,q_a)=(p_{a'},q_{a'})\hat M\) in balls. For the mixed
+  entry the canonical and regular gauges give the same potential: the difference is
+  \(\tfrac12Q(v_B-\sigma_B,h_A)=0\) by isotropy of \(F^2\) (derived here).
+- Imported by analogy (conditional): the identification of \(P\) with the archimedean height in
+  the heights note's units, including the factor and the overall sign of \(Q\). On \(E^3\) the
+  Koszul sign is \((-1)^3\), against \(+1\) on \(E^5\), so the global sign is not fixed here. It
+  does not affect \(R\).
+
+** 3.2 Certified values and checks
+
+| Quantity                     | Value (\(\Xi\) units)                       | Radius             | Check                                                   |
+|------------------------------+---------------------------------------------+--------------------+---------------------------------------------------------|
+| \(\det Y_{\rm good}(0)/8\pi i\) | 1                                           | \(10^{-34}\)        | integral oriented basis                                 |
+| \(P_{AA}(10/3)\)               | 8.765252572286143168720477211566033316866   | \(6\cdot10^{-42}\) | two paths agree                                         |
+| \(P_{AA}(-19/3)\)              | 41.47008127097336162604123795201335552      | \(4\cdot10^{-40}\) | three paths, both sides of the cusps, agree             |
+| \(P_{AB}(5/2)\)                | 85.331307073495044325154092182092181        | \(7\cdot10^{-36}\) | two paths agree                                         |
+| \(\hat\kappa(-3/2)\)           | \(-2i\)                                     | \(3\cdot10^{-29}\) | CM endomorphism                                         |
+| \(P_{AA}(-3/2)\)               | \(-112.59539377322249073125243635912\)      | \(5\cdot10^{-41}\) | not used                                                |
+
+Labels: the potentials are proved (computer-assisted) as values of the stated analytic
+expressions. Their identification with heights is conditional (§3.1, F2–F7).
+
+** 3.3 Cusp asymptotics (numerically checked, =cusp_logs.out=, =mixed_logs.out=)
+
+- AA at \(a=-1\) (\(I_1\)): slope \(dP/d\log|a+1|\to288\) (287.98 at distance \(10^{-5}\)).
+- AA at \(a=-2\) (\(I_4\)): \(\to-216\) (215.99999 at \(10^{-5}\)).
+- AA at \(a=\infty\): slope tends to 0 (6.1, 2.7, 1.4 as \(s\) doubles); \(P\to\approx37.8\).
+- AB at the cusp fibres \(t^2=-4/3,-3/4\): \(P_{AB}\to0\), no logarithm.
+- AB at \(t\to1\) along \(|t|=1\): slope 64, 45, 29 per doubling of \(|a|\); the limit is not determined.
+
+** 3.4 Height matrix and determinant (\(C=\Pi\,\mathrm{Ce}(V)\) units, \(H_C=H_\Xi/4\))
+
+| Hypothesis | \(H_{AA}\)        | \(H_{AB}\)       | \(H_{BB}\)          | \(R=\lvert\det\rvert\)                    | Definite                   |
+|------------+-------------------+------------------+---------------------+-------------------------------------------+----------------------------|
+| H0         | 2.191313143071536 | 21.3328267683738 | 663.521300335574    | 998.89344820381458296882782911572350      | positive                   |
+| H1         | −12.990228397185  | 21.3328267683738 | −1982.50119581260   | 25298.0538333685721852645843147878        | negative                   |
+| H2         | −32.765249593211  | 21.3328267683738 | −3248.10255235830   | 105969.801334434628878772207570           | negative                   |
+
+The expected sign for codimension-2 cycles is positive definite, but the global sign of \(Q\) is
+not fixed (§3.1), so definiteness does not separate the hypotheses yet. Fixing the sign is a
+cheap follow-up: compare with any one known Ceresa height, or redo the Koszul bookkeeping.
+BST's normalization multiplies \(R\) by \(36^2\) (Stage 2c, proved).
+
+* 4. Task 4 — criterion, period and q
+
+** 4.1 Primitive period (derived here; rational factor unfixed)
+
+For \(M=\mathrm{Sym}^3h^1(E)(2)\): \(F_\infty\) acts by \(+1\) on \(\mathbf Q(2)\), so
+\(M_B^+=\langle e_+^3,e_+e_-^2\rangle(2\pi i)^2\). The tangent space is \(M_{\rm dR}/F^2\), with basis
+\(\omega\eta^2,\eta^3\). Expanding \(e_\pm\) in \(\omega,\eta\) gives the 2×2 determinant
+\[ c^+(M)=\frac{2\,u_+u_-^3}{2\pi\,k^5},\qquad u_+\eta_--u_-\eta_+=2\pi k,\ k\in\mathbf Q. \]
+So \(\Omega=u_+u_-^3/(2\pi)\) up to a rational factor. For the Néron differential of 39a1
+(\(\Delta=-39\), \(\Lambda=\mathbf Z\omega_1+\mathbf Z\omega_2\), \(\operatorname{Re}\omega_2=\omega_1/2\)):
+\(u_+=3.30675140269354241787942791015783\), \(u_-=2|\operatorname{Im}\omega_2|=4.57317726730133598337345837219609\),
+\(\Omega=50.335662160740222340786182864337806978\). Because \(\Delta<0\), the ± sublattices have index 2
+in \(H_1\), which adds a power of 2 to the rational factor.
+
+** 4.2 Local factors (=criterion/tamagawa.out=)
+
+The heights note's coinvariant recipe was calibrated on its own case: Sym^5 at 11 with \(k=3\)
+reproduces 1620 once the free-quotient factor \(11^3-1\) is divided out. For Sym^3:
+
+| \(p\)          | Reduction                 | \(c_{p,\ell}\), \(\ell\ne p\)    | \(c_{p,p}\)                                                     | Label                                    |
+|----------------+---------------------------+----------------------------------+-----------------------------------------------------------------+------------------------------------------|
+| 13             | split \(I_1\)             | 6 = 2·3                          | \(13^{-2}\) (analogue of the DW Prop. 4.2 use, \(13^{v(1)-2}\)) | off-diagonal computed; diagonal conditional |
+| 3              | nonsplit \(I_1\)          | 2                                | unknown (DW's split comparison does not apply; \(3\) is small)   | off-diagonal computed; diagonal open     |
+| 2              | good                      | 1                                | unknown (Fontaine–Laffaille needs \(p>4\))                       | open                                     |
+| \(p\ge5\) good | good                      | 1                                | 1 (BK Thm 4.1(iii), \(p\) larger than the weight span)           | imported by analogy                      |
+| \(\infty\)     | \(\Delta<0\)              | —                                | power of 2 from the ± sublattices                               | open                                     |
+
+** 4.3 Criterion (conditional, by analogy with the heights note's leading-term criterion)
+
+Assume: the rank-2 motivic group has the basis \(C_A,C_B\) (\(C=\Pi\,\mathrm{Ce}\)); the rational
+realization comparisons; nondegeneracy; finiteness of the index products and of
+\(s=\#\text{Ш}_{\rm BK}\). Define \(I=[S:\mathbf Z\,\mathrm{AJ}(C_A)+\mathbf Z\,\mathrm{AJ}(C_B)]\)
+and \(J\) as the dual-lattice index under the cup on \(\mathrm{Sym}^3\) (monomial dual diagonal
+\((1,3,3,1)\), so only \(\ell=3\) can divide \(J\)). Then the normalized Bloch–Kato/Burns–Flach
+formula reads
+\[ q:=\frac{L''(2)}{2\,\Omega\,R}\quad\text{satisfies}\quad qI^2=\Bigl(\prod_pc_p\Bigr)\frac{J\,s}{T\,T'}, \]
+with \(T,T'\) the global torsion orders of \(T_\ell\) and its dual. Known pieces:
+\(\prod c_p=12/1521\cdot2^{x_2}3^{x_3}\) (conditional, with \(x_2,x_3\) open). The factor 36 enters
+only through the cycles: with BST's cycles \(R_{\rm BST}=36^2R\) and the cycle index is
+multiplied by \(36^2\) in \(I^2\), so the criterion is invariant. *Predicted shape:* \(q\in\mathbf Q_{>0}\),
+equal to \(12/39^2\) times a ratio supported on 2, 3 and squares.
+
+** 4.4 Intervals and recognition (=transport/assemble.out=, =recognize.out=)
+
+| Hypothesis | \(q=L''(2)/(2\Omega R)\)                             | Ergodis-only interval                 |
+|------------+------------------------------------------------------+---------------------------------------|
+| H0         | 4.520147109186412725718399710924653975e-5 ± 5e-42    | [4.520147109186e-5 ± 6e-18]           |
+| H1         | 1.784779715476834468306822166782804823e-6            | [1.7847797154768e-6 ± 9e-20]          |
+| H2         | 4.2607849362991e-7 (from \(R=105969.80133443462887877\ldots\))    | —                                     |
+
+Recognition: for each hypothesis and each period shape \(u_+^iu_-^{4-i}(2\pi)^{-c}\)
+(\(0\le i\le4\), \(-1\le c\le3\)), no continued-fraction convergent with denominator \(\le10^8\)
+matches \(q\) to \(10^{-30}\). That is 0 of 75. Smallest-height candidates: none. The H0
+convergents start \(1/22123\) (CF \([0;22123,5,1,3,13,\ldots]\)), so H0 is not a small rational.
+Conclusion: 40 digits would recognize any rational of height up to about \(10^{15}\). The
+failure says the frame hypotheses H0–H2 are not the right absolute normalization, or that the
+period carries a different rational or transcendental factor. It is not a precision limit.
+
+* ej + tt closeout
+
+- *ej, done:* the cusp coefficients \(\mu_{-1}=288\), \(\mu_{-2}=-216\), \(\mu_\infty=0\) turn
+  Task 2 from an open-ended search into a finite exponent problem. With (N) the only unknowns
+  are constants at 2, 3, 5, 7 and 29. A lattice-exclusion search like the heights note's cusp
+  constant is now possible: \(q\) rational at 40 digits over a box of exponents.
+- *ej, cheap next:* an exponent-box search. Add \(\sum_pn_p\log p\), \(p\in\{2,3,5,7,13,29\}\),
+  \(|n_p|\le N_0\), to each entry and test \(q\) for small height. The cost is a few minutes.
+  It is numerology unless the box is justified, so it was not run; record it as a successor.
+- *tt, defect:* the overall sign and unit of \(P\) are imported by analogy from Sym^5, and the
+  Koszul sign differs. One independent calibration (for example Zhang's formula on \(C_{10/3}\),
+  or a degenerate check at the \(I_4\) cusp) would fix it.
+- *tt, opportunity:* \(P_{AB}\to0\) at both multiplicative cusp fibres while \(P_{AA}\) has
+  logarithms there. This suggests the mixed frame is anchor-trivial at 13 and 7, which would
+  leave only 2, 5 and 29 for AB.
+- *tt, correction to earlier stages:* the good-frame central curve \(E_0':Y^2=X^3+4X^2+16X\)
+  has \(j=2048/3\), not 0 (=frames.out=; \(\tau=-\tfrac12+0.3909i\)). Stages 1–2a call it
+  \(j=0\). The Stage 2a contraction used the explicit equation, so \(\lambda\) is unaffected;
+  only the label is wrong.
+
+* Mystery ledger
+
+| Feature                                                         | Status                                                                                                   |
+|-----------------------------------------------------------------+----------------------------------------------------------------------------------------------------------|
+| \(\mu_{-1}=288=8\cdot36\), \(\mu_{-2}=-216=-6\cdot36\), sum \(-72\) | Open. Numerical only; the ratio \(-4/3\) and the 36 are unexplained. Gate: an exact residue computation at the cusps (the U-term and the limiting MHS). Owner: successor card |
+| \(P_{AB}\to0\) at the cusp fibres, no zero arc on \(\lvert t\rvert=1\) | Open. The vanishing at cusps is numerical. Why Sym^3 has no zero arc when Sym^5 does is unexplained |
+| \(\hat\kappa(10/3)=-4/5\) (to 20 digits)                         | Open, exact value not proved. It explains \(v_5(\Delta)=12\) at \(a'\)                                      |
+| \(j(E_0')=2048/3\), not 0                                      | Settled here (exact); the earlier label was wrong                                                       |
+| No small-height \(q\) under H0–H2                              | Open; gate: Task 2 exponents (F5–F7) and the sign/unit calibration of \(P\)                              |
+| Kernel and Betti divisibility by 8 (Stage 2a)                   | Open, unchanged                                                                                          |
+| \(\eta_{ij}=\tfrac12\varepsilon_{ijk}\omega_k\) (Stage 2a)       | Open, unchanged                                                                                          |
+
+* Reproducibility
+
+All bundles live under =notes/C1354/stage2d/=, each with =SHA256SUMS= and =versions.txt=.
+- =lvalue/=: =replay.sh pari= (10 s) and =replay.sh ergodis= (4 min, needs the C1624 binary,
+  SHA-256 9f88ee90…148dd, FLINT 3.6.0). Commit 6684ef6a5.
+- =transport/=: =uv run -q --with python-flint==0.9.0 python transport.py=, then =mixed.py=,
+  =assemble.py= (each under 30 s), =cusp_logs.py= and =mixed_logs.py= (under 2 min),
+  =recognize.py=. Run from that directory; it imports =../../stage2a/kernel_certificate.py=
+  for the initial periods. Commit 420b39d62.
+- =criterion/=: =local.gp= (PARI), =tamagawa.py=, =frames.py= (sympy). Commit 4b0698cc6.
+Why not Ergodis for Tasks 2–4: neither native Ergodis nor Evolve has ODE transport, ball
+arithmetic, elliptic periods or polynomial valuations (as recorded in Stages 2a–2c). For Task 1
+Ergodis was run first; it is limited to about 13 digits by its double-precision mesh.
+Independent replay: the path-independence checks (2–3 contours per entry) share the code and the
+ball library, so they are not independent. The PARI value is an independent check of the
+13-digit Ergodis enclosure.
+
+* Sources (read depth)
+
+Full-text count: 0. Internal records read: the heights note =sections/arithmetic.tex= (in full),
+=green.tex= and =green-continuation.tex= (in full), the family-heights derivative README, the
+C1349 arch-transport report (first 140 lines) and second-derivative replay recipe. Imported
+secondary only: Bloch–Kato (Thm 4.1, §5), Burns–Flach, Dummigan–Watkins Prop. 4.2, through the
+heights note's arithmetic section. No absence claim is made.

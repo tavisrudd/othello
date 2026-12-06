@@ -97,3 +97,12 @@ Stage 2c: [[file:report-stage2c.org][Stage 2c report]], bundle =stage2c/=.
   cancels them.
 - P_*Ξ = 6 Π Ce(V) in CH²_Q (rank of 39a is 0), so H_BST = 36 H.
 - Zhang cross-check not done. Next: frame comparisons and Green transport.
+
+Stage 2d: [[file:report-stage2d.org][Stage 2d report]], bundles =stage2d/lvalue=, =stage2d/transport=, =stage2d/criterion=.
+- L''(Sym^3 E,2) = 4.54545660104952983426907718122145710688... (PARI, 100 digits);
+  certified to 13 digits by Ergodis (double-precision mesh limit).
+- Certified family-frame potentials (Xi units): P_AA(10/3) = 8.7652525722861431687...,
+  P_AA(-19/3) = 41.470081270973361626..., P_AB(5/2) = 85.331307073495044325...;
+  R (H0, Pi Ce units) = 998.893448203814582968...; Omega = u+ u-^3/(2 pi) = 50.33566216...
+- Frame exponents at 2, 3, 5, 7, 13, 29 open; cusp logs 288 log|a+1| - 216 log|a+2| (numerical).
+  No small-height q under H0-H2 at 30 digits. Next: exponent-box search and sign/unit calibration.
