@@ -35,10 +35,15 @@ Astra (2026-12-05): Shnidman-Sweeting's companion (arXiv:2612.00336, section 13)
 
 Allowed paths: notes/C1365/ only. Stage 1 feasibility (about two hours): read the companion's section 13 (shared literature cache first; record read depth), decide whether the tower construction transfers (nonvanishing along the tower via the period-three return at 23; global torsion over the tower; independence of successive twist classes, noting their quadratic norm argument does not transfer directly to a cubic tower), and give a go/no-go with the exact missing input for dim Griff^3(E^5_C) in the Sym^5 summand = infinity. Lane rules: labels proved/imported/conditional/numerical; Ergodis first; heavy rule; ej+tt closeout and mystery ledger.
 
-* TODO 3-isogeny tower over 176c2 and an infinite-dimensional Griffiths group in the Sym^5 summand of E^5: feasibility
+* DONE 3-isogeny tower over 176c2 and an infinite-dimensional Griffiths group in the Sym^5 summand of E^5: feasibility
 :PROPERTIES:
 :ID: org:01a24979-5ba9-7302-9052-f7cb63d528a8
 :ADDED: [2026-12-05 Sat 20:50]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 22:05] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a2476d-f66a-7d71-a044-6faa13d3dd4a
 :END:
 
 Outcome: notes/C1365/report.org.
@@ -66,3 +71,7 @@ The revised proof and the responses are in proof.md and report.org, section
 
 The explicit level is 3 (prop:serre-level), hence N_0=3. The finite
 certificate and replay commands are in report.org, “Explicit starting level”.
+
+Standalone paper ready: [[file-rev:c80d79cdf:papers/sym5-griffiths-tower/sym5_griffiths_tower.pdf][An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve]].
+Both release checks and export audits passed. See report.org, “Standalone
+paper and family cross-reference”, for the source pin and clean replay.

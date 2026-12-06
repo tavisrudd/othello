@@ -451,3 +451,51 @@ the Galois closure of K_(N−1), so [K_N:Q]=3^N at every depth; the possible
 quadratic factor in the field of the transported cycle remains. The theorem
 does not identify minimal fields of definition of the classes. No unknown
 3-adic constant remains for the fixed curve.
+
+* Standalone paper and family cross-reference (2026-12-05)
+
+The [[file-rev:c80d79cdf:papers/sym5-griffiths-tower/sym5_griffiths_tower.pdf][eleven-page standalone paper]] and the
+[[file-rev:c80d79cdf:papers/sym5-fano-family/sym5_fano_family.tex][family-paper paragraph]] are ready for materialization and synchronization.
+The paper proves independence of B, beta_3, beta_6, ... over each base
+field. It proves the first congruence level directly using the exact
+bundle at [[file-rev:e4b1d9e3d:notes/C1365/serre-level.py][the two-prime calculation]].
+
+Imported. Section 2 states the geometric hypotheses, maps, scales and
+conclusions used from the Selmer paper. It gives both raw detector rows
+at 23, the fixed-line functional, the transported order-seven point,
+the specialization identity and the mod-seven image. These are the
+inputs; the portable arithmetic bundle checks the new calculations.
+The reference to the cube result is to Shnidman–Sweeting, Section 13 of
+arXiv:2612.00336. The separate statement of placement is in placement-astra.md.
+
+Checked. Both paper directories passed =make release-check=. The commit
+=c80d79cdf= for the public source passed both of the following audits:
+
+#+begin_src sh
+python3 papers/scripts/export-paper-repos.py audit --source-ref c80d79cdf --repository sym5-griffiths-tower --json
+python3 papers/scripts/export-paper-repos.py audit --source-ref c80d79cdf --repository sym5-fano-family --json
+#+end_src
+
+Both returned zero findings. The tower plan has 28 files, 222389 bytes, with
+no exclusions. A fresh extraction of exactly those files reproduced every
+arithmetic check and the PDF byte for byte (SHA-256
+=1ffc4dc19ff242bedda448b33f6a89f6649099475e8156164d1e2a460c295fe3=).
+The gate checks 11 statement digests, 10 source entries, the two evidence
+entries, and agreement of the abstract/README ledes and the AI disclosure.
+The family's updated PDF has SHA-256
+=76b492c4ade50acde0520578559e6c2a8ec149edeeba495ce183fd629015ae7e=.
+Mirror operations belong to the supervisor.
+
+** ej + tt closeout and mystery ledger
+
+- Settled: the distinction from multiplying a class on E^3 by an elliptic
+  divisor. The H^1 tensor H^1 component of a divisor class on E^2 lies
+  in the alternating line for non-CM E. The symmetric-fifth projection
+  kills this contribution to Abel–Jacobi. The introduction records why
+  the fivefold construction supplies different classes.
+- Settled: the quotient starts at the first possible positive return N=3;
+  the parameter fields have degrees exactly 3^N. The upper bound on the
+  cycle fields allows quadratic transport.
+- Open beyond the theorem: whether that quadratic factor is needed for
+  individual Griffiths classes, and the dimension of the full span of
+  their conjugates at fixed depth. Neither enters the independence result.
