@@ -54,13 +54,50 @@ this stamp round if status language is exact (Tavis rule).
 Round 2 (later): literature comparison with Buhler-Schoen-Top and
 Shnidman-Sweeting (audit, ledger rows), root-number data, cold read.
 
-* TODO Standalone family paper: Selmer rank >= 2 for Sym^5 across the Fano family (progression + density one), fast priority-stamp release
+* DONE Standalone family paper: Selmer rank >= 2 for Sym^5 across the Fano family (progression + density one), fast priority-stamp release
 :PROPERTIES:
 :ID: org:01a248e5-0b2f-7241-9ac0-25531ae3edc0
 :ADDED: [2026-12-05 Sat 18:08]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 18:16] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
 :END:
 
 Outcome: papers/sym5-fano-family ready for first export.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+** DONE Standalone manuscript and export gate
+:PROPERTIES:
+:ID: org:01a248ec-2342-70ca-b93f-cd230349044f
+:ADDED: [2026-12-05 Sat 18:16]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 18:16] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
+
+The [[file-rev:5b4e25f79:~/src/othello/papers/sym5-fano-family/sym5_fano_family.pdf][five-page paper]] proves independence on the smooth congruence
+locus of 7 modulo 5, 23 and 97 and bounds the exceptional rational
+parameters by O(H^{3/2} log H). Its project sources are independent
+of the heights manuscript. The worked fibre at 3/2 has graph determinant
+6 modulo seven. The statement about analytic vanishing is conditional
+on the Bloch–Kato rank prediction. The [[file-rev:5b4e25f79:~/src/othello/papers/sym5-fano-family/verification/README.md][standalone supplement]] distinguishes
+replay of the retained measurements from full fixed-line enumeration.
+
+The source commit contains the PDF, bibliography, evidence ledger and
+both registry entries. The committed release check reproduced the PDF
+byte for byte and passed its finite checks. The exporter audit on HEAD
+reported =findings=0=. The stamp-round exception permits deferring a
+fresh cold read. Literature comparisons and root-number data remain
+for the later round.
+
+Mystery ledger (ej and tt). For parameter height, good reduction at
+seven also holds when seven divides the denominator. The theorem counts
+rational parameters; it supplies infinitely many distinct j-invariants,
+without asserting a density ordered by elliptic-curve height. The generic
+rank upper bound remains open.
