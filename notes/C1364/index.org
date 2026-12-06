@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1364
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Astra review 2026-12-05; Tavis go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a24979-5b73-77a2-bef0-378309ed877e
+:ADDED: [2026-12-05 Sat 20:50]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 20:50]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1364 — Descent to all of X_0(3): cycles on E_z and its quadratic twist by delta(z), Selmer classes in both eigenspaces at density one; plus H^1_g = H^1_f at 7 for every reduction type
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24979-5b73-77a2-bef0-3782dd08952c
+:ADDED: [2026-12-05 Sat 20:50]
+:END:
+
+Astra (2026-12-05): the direct Fano cycle is defined over the z-line; only the reciprocal transport needs sqrt(delta), delta(z) = (5z - 729)/(z - 5). Keep A_z on E_z^5 and B_z on the quadratic twist (E_z^delta)^5; run the residual Hilbert-irreducibility argument on M and M (x) chi_delta with seed z = -11. Target: H^1_f(Q, V_z) >= 1 and H^1_f(Q, V_z (x) chi_delta) >= 1 for density one of X_0(3)(Q), i.e. rank >= 2 over Q(sqrt delta). Also: the etale AJ map lands in H^1_g (Raskind-Xarles, On p-adic intermediate Jacobians, Thm 13 per Astra; verify) and dim H^1_g/H^1_f = dim D_cris(V*(1))^{phi=1} should vanish for Sym^5 V(-2) at 7 in all reduction types, removing the good-reduction-at-7 lemma.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24979-5b73-77a2-bef0-37819a8f7ef2
+:ADDED: [2026-12-05 Sat 20:50]
+:END:
+
+Allowed paths: notes/C1364/ only; papers read-only. Stage 1 (about two hours): prove or refute the two-eigenspace descent and the general local lemma, with exact citations (read depth recorded), Ergodis-first for any finite check, committed bundles. Gate: proved statements or an exact obstruction; go/no-go for folding into the family paper. Lane rules: labels proved/imported/conditional/numerical; Ergodis first; heavy rule; ej+tt closeout and mystery ledger.
+
+* TODO Descent to all of X_0(3): cycles on E_z and its quadratic twist by delta(z), Selmer classes in both eigenspaces at density one; plus H^1_g = H^1_f at 7 for every reduction type
+:PROPERTIES:
+:ID: org:01a24979-5b73-77a2-bef0-378052a35928
+:ADDED: [2026-12-05 Sat 20:50]
+:END:
+
+Outcome: notes/C1364/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

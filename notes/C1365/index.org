@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1365
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Astra review 2026-12-05 (Shnidman-Sweeting companion, section 13); Tavis go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a24979-5ba9-7302-9052-f7ce7305d096
+:ADDED: [2026-12-05 Sat 20:50]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 20:50]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1365 — 3-isogeny tower over 176c2 and an infinite-dimensional Griffiths group in the Sym^5 summand of E^5: feasibility
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24979-5ba9-7302-9052-f7cdf634f554
+:ADDED: [2026-12-05 Sat 20:50]
+:END:
+
+Astra (2026-12-05): Shnidman-Sweeting's companion (arXiv:2612.00336, section 13) builds infinitely many independent Griffiths classes on E^3 for fixed E from a 2-isogeny tower and quadratic-twist characters. Analogue: a 3-isogeny tower over 176c2 with Fano cycles transported to E^5. Astra's check (verified by the supervisor): at 23, a_23 = 3, Frobenius discriminant -83, 3 splits in Q(sqrt -83) with ideal class order 3 (Nm((5+sqrt -83)/2) = 27), so the horizontal 3-isogeny cycle has period three and the existing nonzero certificate at 23 may recur every third step.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24979-5ba9-7302-9052-f7cc6d3b16f2
+:ADDED: [2026-12-05 Sat 20:50]
+:END:
+
+Allowed paths: notes/C1365/ only. Stage 1 feasibility (about two hours): read the companion's section 13 (shared literature cache first; record read depth), decide whether the tower construction transfers (nonvanishing along the tower via the period-three return at 23; global torsion over the tower; independence of successive twist classes, noting their quadratic norm argument does not transfer directly to a cubic tower), and give a go/no-go with the exact missing input for dim Griff^3(E^5_C) in the Sym^5 summand = infinity. Lane rules: labels proved/imported/conditional/numerical; Ergodis first; heavy rule; ej+tt closeout and mystery ledger.
+
+* TODO 3-isogeny tower over 176c2 and an infinite-dimensional Griffiths group in the Sym^5 summand of E^5: feasibility
+:PROPERTIES:
+:ID: org:01a24979-5ba9-7302-9052-f7cb63d528a8
+:ADDED: [2026-12-05 Sat 20:50]
+:END:
+
+Outcome: notes/C1365/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
