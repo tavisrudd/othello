@@ -23,9 +23,9 @@ EXPECTED_FILES = {
     "analytic/tail.txt",
     "analytic/value_native.txt",
     "check-numeric.py",
-    "forecast/check.py",
-    "forecast/checked.txt",
-    "forecast/targets.txt",
+    "criterion/check.py",
+    "criterion/checked.txt",
+    "criterion/targets.txt",
     "height-inputs.md",
     "heights/assemble.py",
     "heights/assembly.txt",
@@ -65,7 +65,7 @@ def main():
         ("analytic/refine.py", "analytic/refined.json"),
         ("heights/assemble.py", "heights/assembly.txt"),
         ("periods/comparison.py", "periods/comparison.json"),
-        ("forecast/check.py", "forecast/checked.txt"),
+        ("criterion/check.py", "criterion/checked.txt"),
     ]
     for script, expected in checks:
         require(script in manifest["files"] and expected in manifest["files"],
@@ -77,7 +77,7 @@ def main():
                 "regenerated output differs: " + expected)
     print("PASS: artifact hashes and sizes, dense endpoints and native receipts, "
           "moment refinement, height determinant, rational periods, complete bounded "
-          "square-class search and frozen forecast arithmetic.")
+          "square-class search and target-band arithmetic.")
 
 
 if __name__ == "__main__":

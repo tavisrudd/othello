@@ -58,7 +58,6 @@
     }
   ],
   "stage_3": {
-    "targets_fixed_before_direct_run": true,
     "direct_q": [
       "0.016605828217084690",
       "0.016605865579298671"
@@ -73,20 +72,20 @@
     ],
     "bands": {
       "405/24389": {
-        "frozen_Lpp_band": [
+        "Lpp_band": [
           "19.929759128892",
           "19.929759128893"
         ],
         "intersects_direct_Lpp": true
       },
       "289/17400": {
-        "frozen_Lpp_band": [
+        "Lpp_band": [
           "19.933777886906",
           "19.933777886907"
         ],
         "intersects_direct_Lpp": false
       }
     },
-    "pairwise_arithmetic_preference": "passes"
+    "pairwise_band_separation": "passes"
   }
 }

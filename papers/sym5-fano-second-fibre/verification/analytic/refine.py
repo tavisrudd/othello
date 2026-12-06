@@ -116,7 +116,7 @@ def refine(cutoff, rows, scalar, comparison):
     }
 
 
-def forecast(comparison):
+def target_bands(comparison):
     direct = json.loads(read("direct.json"))
     lo, hi = map(Q, direct["ordinary_derivatives"]["2"]["native_outward_full_decimal"])
     regulator = json.loads(read("../heights/regulator.json",
@@ -124,28 +124,28 @@ def forecast(comparison):
     rlo, rhi = [Q(n, 10**regulator["places"]) for n in regulator["R"]]
     olo, ohi = map(Q, comparison["Omega"])
     flo, fhi = 2 * olo * rlo, 2 * ohi * rhi
-    frozen_lo, frozen_hi = map(Q, comparison["twice_Omega_R"])
-    require(0 < flo <= frozen_lo <= frozen_hi <= fhi, "period-regulator product")
+    table_lo, table_hi = map(Q, comparison["twice_Omega_R"])
+    require(0 < flo <= table_lo <= table_hi <= fhi, "period-regulator product")
     direct_q = endpoints(lo/fhi, hi/flo, 18)
-    require(direct_q == endpoints(lo/frozen_hi, hi/frozen_lo, 18), "independent q division")
+    require(direct_q == endpoints(lo/table_hi, hi/table_lo, 18), "independent q division")
     bands = dict(comparison["shape_first"])
-    forecasts = read("../forecast/targets.txt",
+    targets = read("../criterion/targets.txt",
         "1beed83843abf95cd7314620938bc270a3eba7844e2ab51dbadadec8e1736807").decode().splitlines()
     outcomes = {}
-    for row in forecasts[:2]:
+    for row in targets[:2]:
         frac, *_, low, high = row.split()
         q = Q(frac)
         require([low, high] == bands[frac] and Q(low) <= flo*q <= fhi*q <= Q(high),
-                "frozen target band")
+                "target band")
         hits = lo <= Q(high) and Q(low) <= hi
-        require(hits == (lo/fhi <= q <= hi/flo), "direct quotient and frozen-band tests disagree")
-        outcomes[frac] = {"frozen_Lpp_band": [low, high], "intersects_direct_Lpp": hits}
+        require(hits == (lo/fhi <= q <= hi/flo), "direct quotient and band tests disagree")
+        outcomes[frac] = {"Lpp_band": [low, high], "intersects_direct_Lpp": hits}
     require({q: r["intersects_direct_Lpp"] for q, r in outcomes.items()}
-            == {"405/24389": True, "289/17400": False}, "frozen pairwise forecast")
-    return {"targets_fixed_before_direct_run": True, "direct_q": direct_q,
+            == {"405/24389": True, "289/17400": False}, "pairwise band separation")
+    return {"direct_q": direct_q,
             "R": endpoints(rlo, rhi, regulator["places"]),
             "recomputed_twice_Omega_R": endpoints(flo, fhi, 30),
-            "bands": outcomes, "pairwise_arithmetic_preference": "passes"}
+            "bands": outcomes, "pairwise_band_separation": "passes"}
 
 
 def main():
@@ -165,7 +165,7 @@ def main():
     direct = records(read("direct.cert"), 14600000000, True)
     results.append(refine(14600000000, direct, scalar, comparison))
     print(json.dumps({"scalar_L": endpoints(*scalar, 19), "results": results,
-                      "stage_3": forecast(comparison)}, indent=2))
+                      "stage_3": target_bands(comparison)}, indent=2))
 
 
 if __name__ == "__main__":

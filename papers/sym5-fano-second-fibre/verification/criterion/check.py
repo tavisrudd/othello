@@ -1,4 +1,4 @@
-"""Verify frozen valuation profiles, formal witnesses and predicted derivative bands."""
+"""Verify valuation profiles, formal witnesses and predicted derivative bands."""
 from fractions import Fraction
 import json
 from pathlib import Path

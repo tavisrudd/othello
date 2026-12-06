@@ -35,7 +35,7 @@ Any mismatch or missing artifact fails the replay.
   applies directed arithmetic-geometric means and Machin's arctangent identity,
   and reproduces the primitive periods and Omega. It then repeats the complete
   bounded square-class enumeration described below.
-* `forecast/check.py` checks the two rational targets 405/24389 and
+* `criterion/check.py` checks the two rational targets 405/24389 and
   289/17400, their valuation profiles, formal arithmetic witnesses and
   disjoint derivative bands. The refinement separately compares those bands
   with the direct interval.

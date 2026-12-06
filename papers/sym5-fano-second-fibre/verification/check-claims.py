@@ -10,6 +10,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
 
+PROCESS_WORDS = ("forecast", "reviewer", "frozen", "draft", "preferred", "decision rule",
+                 "regist", "prospective", "fixed before")
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -71,8 +75,13 @@ def main():
                   "cutoff \\(10^{10}\\)", "Exactly 31 candidates pass"):
         require(words in criterion, "criterion section: " + words)
     for surface in (flat(tex.split(r"\section*{AI assistance disclosure}", 1)[0]), flat(readme.split("## AI assistance", 1)[0])):
-        for words in ("forecast", "reviewer", "frozen", "draft", "preferred", "decision rule"):
+        for words in PROCESS_WORDS:
             require(words not in surface.lower(), "process narrative: " + words)
+    for path in sorted(HERE.rglob("*")):
+        if path.suffix in (".py", ".md", ".json", ".txt", ".sh") and path.name != "check-claims.py":
+            text = path.read_text().lower()
+            for words in PROCESS_WORDS:
+                require(words not in text, f"process narrative in {path.relative_to(ROOT)}: {words}")
     disclosure = tex.split(r"\section*{AI assistance disclosure}", 1)[1].split(r"\bibliographystyle", 1)[0]
     readme_disclosure = readme.split("## AI assistance", 1)[1].split("## Citation", 1)[0]
     require(flat(disclosure) == flat(readme_disclosure), "AI disclosures differ")
