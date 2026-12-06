@@ -1,0 +1,39 @@
+#+title: Runtime gate for the independent 100-digit t=2 check
+#+date: 2026-12-05
+
+The registered certified test is complete at 335cb45e4. Its sole match
+is 1/304 and the secondary test passes. These resource measurements
+concern the separately required independent PARI evaluation.
+
+Direct one-thread PARI 2.17.3 at requested precision 45 produced
+17.8694364416089642858295085077619301614663094, inside the certified
+interval. It used 54.21 s wall and 824532 KiB peak RSS. PARI reported
+2316750 coefficients at 208 bits. At requested precision 80 the cost
+was 6504349 coefficients at 339 bits. This calibration reached its
+3300000000-byte configured stack cap and returned e_STACK after 287.72 s,
+peak RSS 3229356 KiB. The 80-digit pilot produced no derivative and
+changed neither registered test outcome. GP's effective word precision
+can exceed the requested decimal precision.
+
+The 100-digit direct second derivative costs 9388459 coefficients at
+404 bits (lfuncost(L,[2,0,0],2)). Scaling the failed 80-digit peak
+by term count gives 4.45 GiB and by term count times word precision
+gives 5.29 GiB, both before allowing for the unfinished allocation.
+Operational estimate: 5–7.5 GiB and 9–18 minutes. Request one sequential
+100-digit run with 8 GiB address-space cap, 7500000000-byte PARI stack,
+25-minute wall cap, one thread, nice +10, OOM adjustment +600. It will
+perform only the second derivative; an FE check and lower derivatives
+are unnecessary for this independent comparison. The higher-precision
+run awaits supervisor clearance. The t=5/9 registration and evaluation
+follow the t=2 gate.
+
+Replay pilots from the repository root, with separate output names;
+the timing and RSS are observations and will vary by host:
+#+begin_src sh
+gp_bin=$(nix shell nixpkgs#pari --command sh -c 'command -v gp')
+(ulimit -v 2900000; /run/current-system/sw/bin/time -f 'wall_s=%e peak_KiB=%M exit=%x' -o /tmp/t2-pilot.stats timeout 8m nice -n 10 "$gp_bin" -fq notes/C1370/t2/pari-pilot.gp > /tmp/t2-pilot.out 2>&1)
+(ulimit -v 3990000; PILOT_80=1 /run/current-system/sw/bin/time -f 'wall_s=%e peak_KiB=%M exit=%x' -o /tmp/t2-pilot80.stats timeout 13m nice -n 10 "$gp_bin" -fq notes/C1370/t2/pari-pilot.gp > /tmp/t2-pilot80.out 2>&1)
+#+end_src
+The second command returned status 1. For the proposed full run use
+=bash notes/C1370/t2/pari-run.sh <output-directory>=. The runner checks
+the periods and the 100-digit decimal against the certified interval.

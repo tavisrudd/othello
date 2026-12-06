@@ -1,0 +1,12 @@
+  ***   Warning: new maximum stack size = 1600000000 (1525.879 Mbytes).
+version = [2, 17, 3]; precision = 57
+cost = [2316750, 208]
+  *** lfun: Warning: increasing stack size to 16000000.
+  *** lfun: Warning: increasing stack size to 32000000.
+  *** lfun: Warning: increasing stack size to 64000000.
+  *** lfun: Warning: increasing stack size to 128000000.
+  *** lfun: Warning: increasing stack size to 256000000.
+  *** lfun: Warning: increasing stack size to 512000000.
+  *** _lfuninit_worker: Warning: increasing stack size to 1024000000.
+Lsecond_at_2 = 17.8694364416089642858295085077619301614663094
+stack = 6992

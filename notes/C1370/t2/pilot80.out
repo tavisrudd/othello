@@ -1,0 +1,13 @@
+  ***   Warning: new maximum stack size = 3300003840 (3147.129 Mbytes).
+version = [2, 17, 3]; precision = 96
+cost = [6504349, 339]
+  *** lfun: Warning: increasing stack size to 16000000.
+  *** lfun: Warning: increasing stack size to 32000000.
+  *** lfun: Warning: increasing stack size to 64000000.
+  *** lfun: Warning: increasing stack size to 128000000.
+  *** lfun: Warning: increasing stack size to 256000000.
+  *** _direllsympow_worker: Warning: increasing stack size to 512000000.
+  *** lfun: Warning: increasing stack size to 1024000000.
+  *** lfun: Warning: increasing stack size to 2048000000.
+  *** _lfuninit_worker: Warning: increasing stack size to 3300003840.
+ERROR e_STACK

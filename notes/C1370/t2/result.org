@@ -40,4 +40,4 @@ determinants are ±1 and each neighbor uses the largest denominator
 ≤10⁸ in its residue class. This proves completeness even when the
 interval width exceeds the global 10⁻¹⁶ separation bound.
 A separate direct elliptic-period check and two-route Green control
-are in heights.org. The 100-digit PARI L-value check has its own receipt.
+are in heights.org. The independent 100-digit PARI L-value check is a separate gate.

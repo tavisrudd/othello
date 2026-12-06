@@ -66,3 +66,10 @@ passed. Exact equality to the analytic ratios is open.
 :END:
 
 Repeat the two-case gate on the next two cost-ranked fibres. Keep both registrations and all outcomes under this card.
+
+The t=2 list was registered at fb0ae8faa. The certified derivative and
+height determinant isolate 1/304, with 19q=1/16 on the candidate.
+[[file-rev:335cb45e4:notes/C1370/t2/result.org][Certified comparison]].
+The 45-digit independent pilot agrees. The 80-digit calibration hit its
+3.3 GB stack cap. [[file:t2/resources.org][Heavy estimate and bounded command]]
+for the required 100-digit check; t=5/9 remains next in sequence.
