@@ -6,7 +6,9 @@
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\Ce}{\operatorname{Ce}}
+\newcommand{\Sha}{\mathrm{Sha}}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{inputstatement}{Input}[section]
 \newcommand{\uses}[1]{}
 \newcommand{\coverage}[1]{}
 \newcommand{\evidence}[1]{}
@@ -27,8 +29,8 @@ the certified interval. Here \(L''(2)\) is the central second derivative
 of the symmetric-cube \(L\)-function, \(\Omega\) the primitive period
 and \(R\) the height determinant of the cycles. The theorem is
 conditional on two stated inputs: geometric identities expressing the
-heights through transported complex potentials, derived in an
-accompanying supplement, and a computer-certified enclosure of
+heights through transported complex potentials, and a
+computer-certified enclosure of
 \(L''(2)\). Limits at degenerating fibres fix the finite-place height
 corrections independently of the \(L\)-value. The rational is
 consistent with the square-class condition that the local factors of
@@ -40,7 +42,8 @@ remains open.
 
 The conjectures of Beilinson and Bloch~\cite{Beilinson87,BlochHeights}
 predict that the rank of the group of homologically trivial one-cycles
-on the cube of an elliptic curve \(E/\Q\), in the part cut out by the
+on the cube of an elliptic curve \(E/\Q\), taken modulo rational
+equivalence with rational coefficients, in the part cut out by the
 symmetric cube, equals the order of vanishing of \(L(\Sym^3E,s)\) at
 its centre \(s=2\). Buhler, Schoen and Top attach two algebraic cycles to the cube of an
 elliptic curve by mapping a plane quartic and its reciprocal partner to
@@ -55,7 +58,8 @@ symmetric cube to a height determinant. For a nonzero central value
 the Bloch--Kato conjecture~\cite{BlochKato} gives the analogous formula
 with periods, Tamagawa factors and a Shafarevich--Tate group;
 Dummigan and Watkins state it explicitly for symmetric powers of
-elliptic curves~\cite[Conjecture 2.3]{dw}. Both sides can be evaluated
+elliptic curves~\cite[Conjecture 2.3]{dw}; Section~\ref{sec:square}
+writes out the rank-two form used here. Both sides can be evaluated
 without using that formula. The choice of cycles matters even for a
 numerical test: multiplying both cycles by six multiplies their height
 determinant by \(6^4\).
@@ -107,6 +111,31 @@ seven. A degenerating fibre links those orders to the constant term
 of the complex potential. An integral bound then separates the orders
 without using any derivative.
 
+Table~\ref{tab:status} records what Theorem~\ref{thm:comparison} rests
+on. No height input uses \(L''(2)\): the frames are fixed by
+normalizations at \(a=2\), at \(t=0\) and at the cusps, and each
+integer in Appendix~\ref{app:heights} is isolated by a lattice and an
+integration bound.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+Ingredient & Status & Where\\\midrule
+Cycle normalization, factor \(6^4\) & proved & Section~\ref{sec:cycles}\\
+Height pairing, Fourier identity & imported & \cite{Kunnemann}, \cite[Thm.~1.3]{gu}\\
+Frames, cusp orders, normal function & stated inputs, argued & Appendix~\ref{app:heights}\\
+Potentials and cusp integrals & computer-certified & Appendix~\ref{app:heights}\\
+Determinant enclosure & proved from the rows above & Proposition~\ref{prop:height}\\
+Primitive period & proved; normalization imported & Section~\ref{sec:derivative}; \cite[Prop.~3.3]{dw}\\
+Enclosure of \(L''(2)\) & computer-certified, given local data & Appendix~\ref{app:derivative}\\
+Interval for \(q\), uniqueness, order & proved from the above & Section~\ref{sec:derivative}\\\bottomrule
+\end{tabular}
+\caption{Status of the ingredients of Theorem~\ref{thm:comparison}.
+``Computer-certified'' means an interval enclosure produced by ball
+arithmetic and recorded with the article; Appendices~\ref{app:heights}
+and~\ref{app:derivative} state what each computation certifies.}
+\label{tab:status}
+\end{table}
+
 \paragraph{Related work.}
 Buhler, Schoen and Top prove cycle rank at least two in eleven of the
 seventy-six cases they examine and compare it with numerically
@@ -147,7 +176,11 @@ conjecture for regulators in motivic cohomology numerically to 100
 digits~\cite{ACampoBekkiHorawa}. A comparison of the same kind for the symmetric fifth power, with two
 Fano cycles on the fifth power of an elliptic curve, is made
 in~\cite{HeightsNote}; the cycles and the order of vanishing come
-from~\cite{Rudd}.
+from~\cite{Rudd}. Against this background, this paper adds the
+absolute height determinant of the projected Buhler--Schoen--Top cycles,
+with finite-place corrections fixed by cusp limits, and compares it with
+a certified enclosure of \(L''(2)\). It proves neither central vanishing
+nor the leading-term formula.
 
 \section{Two projected cycles}\label{sec:cycles}
 
@@ -186,8 +219,10 @@ to~\cite[Example 2.3 and Lemma 2.4]{bst}, write
 coordinate-origin factors and then sums the three cyclic permutations.
 On the odd part the first operation retains the triple \(h^1\) summand
 and terms of type \((1,0,0)\) whose codimension-two Chow group is zero.
-On the triple summand the geometric symmetric cube of the odd elliptic
-motive is zero and the standard isotypic part is killed by the cyclic
+On the triple summand the symmetric cube in the category of Chow
+motives is zero: Kimura shows that \(\Sym^{2g+1}h^1(C)=0\) for a curve
+of genus \(g\)~\cite{Kimura}, and its realization is the third exterior
+power of the two-dimensional \(H^1(E)\). The standard isotypic part is killed by the cyclic
 sum. The remaining alternating part is the cohomological symmetric cube.
 Consequently \(P_*\Xi=3\Pi\Xi=6C_i\), also after the reciprocal
 isogeny. In particular the determinant for the two cycles as scaled by
@@ -195,23 +230,9 @@ isogeny. In particular the determinant for the two cycles as scaled by
 
 \section{Fixing the absolute height}\label{sec:frames}
 
-The comparison uses three inputs of different kinds.
-\begin{enumerate}
-\item \emph{Geometric identities.} Gu's intersection formula, the
-signed projection, and the cusp calculation identify the pairings
-with the corrected potentials in Table~\ref{tab:height}. The
-supplement~\cite{heightcalc}, from \emph{The family section and the sign}
-through \emph{Assembly}, derives these identifications.
-\item \emph{Computer-assisted real integrals.} Use the three
-potential balls in the last table of \emph{Assembly} in~\cite{heightcalc}.
-Their radii are below \(6\times10^{-42},4\times10^{-40}\) and
-\(7\times10^{-36}\) in order \(AA,B'B',AB\). Table~\ref{tab:height}
-rounds these inputs for display.
-\item \emph{Analytic input.} Use the native derivative enclosure
-with the local data and functional equation of Section~\ref{sec:derivative}.
-The determinant, primitive period, interval division and bounded-rational
-conclusion are deduced below.
-\end{enumerate}
+This section derives the corrections in Table~\ref{tab:height} from
+the input statements of Appendix~\ref{app:heights}, which also lists
+the full potential balls.
 
 \paragraph{Geometric inputs.}
 For a pair of image curves add the first to the signed sum of the
@@ -237,8 +258,10 @@ map to the origin, and the reciprocal isogeny folds the four-line
 quartic's vertices from \(1,3\bmod4\) to \(0\bmod1\).
 Every edge in the target is then a loop through the origin, with its
 multiplicity preserved by inversion. The opposite signs cancel the
-tropical divisor. Its periodic potential is constant, so all finite
-entries vanish in this target normalization. For a general tropical
+tropical divisor. Its periodic potential is constant, so the finite
+local heights of \(F\) vanish in this target normalization. The nonzero
+logarithms of Table~\ref{tab:height} come from comparing this
+normalization with the family frames below. For a general tropical
 formula for non-archimedean local heights see~\cite{BGK}.
 
 \paragraph{Real transport.}
@@ -253,12 +276,13 @@ coefficient
 \]
 Here the value refers to a full difference, before the factor three
 from the cyclic sum. The filtered connection restricts the numerator to degree two.
-Real monodromy encloses the ratios of the three coefficients of
-\(4\pi^2(a-2)g\). Each coefficient belongs to \(1536^{-1}\mathbb Z\);
-with their scale fixed, the enclosure contains one lattice point
-(\cite{heightcalc}, \emph{The source of the normal function}).
-Contraction at the double conic gives
-\(\operatorname{Res}_{a=2}g=27/\pi^2\), fixing its scale.
+Write \(4\pi^2(a-2)g=c_0+c_1a+c_2a^2\). Real monodromy encloses
+\(c_0/c_2\) and \(c_1/c_2\) within \(3\times10^{-76}\) of \(17/2\) and
+\(29/4\). Contraction at the double conic gives
+\(\operatorname{Res}_{a=2}g=27/\pi^2\), that is
+\(c_0+2c_1+4c_2=108\), which fixes the scale. Each \(c_i\) lies in
+\(1536^{-1}\mathbb Z\), and these data leave the single point
+\((34,29,4)\) (Input~\ref{inp:normal-function}).
 The diagonal potential starts at zero there. For the mixed potential
 the conjugate isogenies at \(a=a'=-3/2\) have opposite signs, fixing
 the mixed height at zero. Certified complex integration gives the
@@ -303,7 +327,7 @@ are \((a+2)/16\) and \(-(a+1)/16\). The regularized complex
 constants in unscaled divisor units are therefore
 \((d_A+2304)\log2\) and \(d_B\log2\), with \(d_A,d_B\) the two
 vertical orders. Certified integrations give \(|d_A+3072|<0.000016\) and
-\(|d_B|<0.000003\). The half-integral lattice, from the quadratic
+\(|d_B|<0.000003\) (Input~\ref{inp:diagonal-cusps}). The half-integral lattice, from the quadratic
 good cover, isolates \(-3072,0\).
 
 At the mixed cusp \(t=1\), each edge moves in one elliptic slot.
@@ -316,18 +340,21 @@ Write \(J=n\log2+k\log7\) for the enclosed logarithm and put \(\alpha=\log7/\log
 For the coprime integers \(p=16253543881183983\) and
 \(s=5789629146453352>2H+3072\), the enclosure gives
 \[
- (2H+3072)|s\alpha-p|+s|J-3072\log7|/\log2<0.010 .
+ (2H+3072)|s\alpha-p|+s|J-3072\log7|/\log2<0.010 ;
 \]
+the first term is below \(0.00947\), and
+\(|J-3072\log7|<6.2\times10^{-37}\) makes the second below
+\(5.2\times10^{-21}\).
 Thus \(sn+(k-3072)p\) is an integer of absolute value less than one,
 and \(|k-3072|<s\). This forces \((n,m)=(0,-3072)\).
-The accompanying supplement~\cite{heightcalc} supplies the local charts,
-degree bound and singular integration estimates for these geometric inputs.
+Input~\ref{inp:mixed-cusp} gives the local charts, degree bound and
+integration estimate for this step.
 
 \begin{proposition}[Absolute height from the local inputs]\label{prop:height}
 \coverage{absent}\imports{bst,gu,heightcalc}\evidence{heights}
 Let \(c_A,c_{B'},c_{AB}\) denote the exact corrections in
 Table~\ref{tab:height}. Take its family-frame identifications and
-the full regular-transport enclosures of~\cite{heightcalc} as inputs.
+the full transport enclosures of Appendix~\ref{app:heights} as inputs.
 Then the matrix for \(C_A,C_B\) is positive definite and
 \[
  |R-28850.69503841322385966038480655407716724|<2.9\times10^{-34}.
@@ -378,7 +405,9 @@ generator has magnitude \(2h\). In particular
 \]
 The positive hypergeometric series for \(K\) gives an independent
 rational enclosure: beyond any term the successive ratios are at most
-\(m\), so a geometric series bounds the remainder.
+\(m\), so a geometric series bounds the remainder. The displayed bounds
+use the first 700 terms of each series and Machin's formula for \(\pi\)
+with an alternating-series remainder.
 
 \paragraph{Analytic and computational inputs.}
 Use analytic continuation and the even functional equation about
@@ -398,14 +427,17 @@ These agree with the rule of Martin and Watkins at a prime of
 multiplicative reduction: conductor exponent three and Euler factor
 \((1-a_p^3p^{-s})^{-1}\), here with \(a_3=-1\), \(a_{13}=1\)~\cite{MartinWatkins}.
 The good Euler factors use the symmetric cube of the elliptic
-Frobenius eigenvalues. Ergodis evaluates the smoothed moments of
-orders zero, one and two through \(n=100000\), bounds the tails
-and rounding errors, and converts the moments to the ordinary
-derivative. In terms of the completed function \(\Lambda=GL\),
-\(G(s)=59319^{s/2}\prod_{\mu}\Gamma_{\mathbb R}(s+\mu)\), this
+Frobenius eigenvalues. A ball-arithmetic evaluation of the smoothed
+functional equation, summed through \(n=10^5\) with explicit tail and
+rounding bounds, encloses the moments of orders zero, one and two and
+converts them to the ordinary derivative; Appendix~\ref{app:derivative}
+states the identity, the bounds and what the certificate checks. In
+terms of the completed function \(\Lambda=GL\),
+\(G(s)=59319^{s/2}\prod_{\mu}\Gamma_{\mathbb R}(s+\mu)\), the
 conversion is the product rule
-\(L''=(\Lambda''-2G'L'-G''L)/G\) at 2. Both lower-order terms
-are retained. A separate point-order check verifies all 9590 good-prime
+\(L''=(\Lambda''-2G'L'-G''L)/G\) at 2. Evenness of \(\Lambda\) about 2
+forces \(\Lambda'(2)=0\) but does not give \(L'(2)=0\) unless
+\(L(2)=0\), so both lower-order terms are retained. A separate point-order check verifies all 9590 good-prime
 traces through the cutoff. The portable calculation takes the validated
 derivative enclosure as an input. A separate numerical PARI evaluation
 at 100-digit working precision gives, to forty significant digits,
@@ -428,7 +460,7 @@ forces the order to be even. The completion factor is regular and
 nonzero there, and \(L''(2)>0\) gives order exactly two.
 \end{proof}
 
-\section{The search bound and the square-class criterion}
+\section{The search bound and the square-class criterion}\label{sec:square}
 
 The candidate domain consists of the reduced positive fractions of
 height at most \(10^8\), and a candidate matches when it lies in the
@@ -444,22 +476,378 @@ Proposition~\ref{prop:height}. The resulting interval lies within
 this agreement measures consistency with a separate numerical
 calculation; the theorem uses only the certified derivative.
 
-Under the leading-term formula, the rank-two form of the Bloch--Kato
-conjecture~\cite{BlochKato} in the normalization of~\cite{dw}, a matching rational \(q_*\) divided
-by the local factor has even valuations outside 2 and 3. At 13 the
-diagonal Tamagawa exponent is given by Dummigan--Watkins: for a
-multiplicative prime \(p>n+1\), \(n=2l+1\),
-\cite[Proposition 4.2]{dw} gives
-\(v_p(c_p)=v_p(v_p(\Delta_E))-l(l+1)/2\). Here \(n=3\) and
-\(v_{13}(\Delta_E)=1\), so the exponent is \(-1\) and the local
-factor is \(12/(3^2\cdot13)\). The criterion holds:
+\paragraph{The square-class criterion.}
+Assume that \(C_A,C_B\) span the symmetric-cube part of the rational
+Chow group, that the Abel--Jacobi map is injective on it, and that the
+Bloch--Kato Shafarevich--Tate group \(\Sha\) is finite. With the period
+of Section~\ref{sec:derivative}, which is the Deligne period of
+\cite[Proposition 3.3(2)]{dw} for \(n=3\), the rank-two analogue of
+\cite[Conjecture 2.3]{dw} reads
 \[
- \frac{1/638976}{12/(3^2\cdot13)}=2^{-16}.
+ q\,I^2=\Bigl(\prod_p c_p\Bigr)\frac{J\,\#\Sha}{T\,T'} .
 \]
-Determining the
-remaining local and integral cycle indices would give an arithmetic
-test of the power of two. Exact rational equality and central
+Here \(I\in\Q_{>0}\) is the generalized index of the lattice spanned by
+the Abel--Jacobi images of \(C_A,C_B\) in the integral Selmer lattice,
+\(J\) is the index of that lattice in its dual under the cup product,
+\(T,T'\) are the orders of the global torsion of the Galois lattice
+and of its dual, and \(c_p\) are the Bloch--Kato Tamagawa numbers. We
+use this formula only through its square class away from 2 and 3.
+\(I^2\) is a rational square. The skew-symmetric pairing on \(\Sha\)
+makes its order a square or twice a square~\cite[\S6.1]{dw}. The cup
+product on the symmetric cube has diagonal \((1,3,3,1)\) in the monomial
+basis, so \(J\) is a power of 3. Assume further that \(T\), \(T'\) and
+the Tamagawa numbers at good primes have no prime factor at least 5.
+
+The number \(c_p\) is a ratio of lattice indices in the Bloch--Kato
+normalization, not the order of a component group, so its valuation can
+be negative. For a multiplicative prime \(p>n+1\) with \(n=2l+1\),
+\cite[Proposition 4.2]{dw} gives
+\(v_p(c_p)=v_p(v_p(\Delta_E))-l(l+1)/2\). Here \(n=3\), \(l=1\) and
+\(v_{13}(\Delta_E)=1\), so \(v_{13}(c_{13})=-1\). The criterion is
+therefore that \(13q\) have even valuation at every prime \(p\ge5\). For
+the matching rational, \(13/638976=1/(2^{14}\cdot3)\) has none of these
+primes, so the criterion holds. It tests the prime 13 only: the powers
+of 2 and 3 in \(q\), and the 2- and 3-parts of the local and integral
+indices, are not determined here. Exact rational equality and central
 vanishing for this comparison remain open.
+
+\appendix
+
+\section{The height inputs}\label{app:heights}
+
+This appendix states the geometric inputs of Section~\ref{sec:frames}
+with the arguments that support them. Conventions are those of the
+paper; \(\Xi\) is a full Ceresa difference and \(\omega=dX/Y\). The
+product polarization, tropical pushforward with lattice multiplicities,
+the principal-divisor slope formula and the extension of a source
+morphism to the logarithmic Picard group on a nodal chart are used as
+geometric inputs; the corresponding arguments for the fifth power are
+developed in~\cite{HeightsNote}. The interval records and scripts are
+distributed with the article~\cite{heightcalc}.
+
+\begin{inputstatement}[Source of the normal function]\label{inp:normal-function}
+In the canonical gauge the covariant derivative of the normal function
+of \(\Xi\) is \(g(a)\,\omega^{\otimes3}\,da\) with
+\(4\pi^2(a-2)g=34+29a+4a^2\).
+\end{inputstatement}
+
+\paragraph{Argument.}
+The off-diagonal entry \(1/[4(a-2)(a+1)(a+2)]\) of the elliptic
+connection is invertible on the smooth open set and removes the two
+lower filtration slots. Admissibility at the multiplicative cusps gives
+a regular source differential in the minimal frame. At infinity that
+frame changes by \(\omega=w\omega'\), \(w=1/a\), allowing at most
+linear growth in \(g\). Over \(s^2=a-2\) the good period is
+\(s\omega\); the holomorphic normal function is odd, the period
+parameter has order of variation two, and the last canonical coordinate
+starts at \(s^3\). The remaining period derivatives give at most a
+simple pole at \(a=2\), so \(4\pi^2g=(c_0+c_1a+c_2a^2)/(a-2)\).
+
+The real Betti jumps around the cusps impose a real linear system on
+the \(c_i\) and the constants of integration. Enclosed minors give a
+line of solutions with \(c_0/c_2\) and \(c_1/c_2\) within
+\(3\times10^{-76}\) of \(17/2\) and \(29/4\). For the scale write the
+good source quartic as \(Q=su\), \(u^2=-G\), with \(Q=x^2+y^2+z^2\)
+and \(G=x^2y^2+y^2z^2+z^2x^2\), and contract the infinitesimal motion
+of the hyperelliptic fibre with the three cyclic quotient forms. Their
+antisymmetric velocity contractions are
+\(\eta_{ij}=\tfrac12\epsilon_{ijk}\omega_k\), the twelve local
+residues of the cup integral are each two, and the period conversion
+gives \(c_0+2c_1+4c_2=108\).
+
+For integrality use the filtered integral cycle class on the cube of a
+good Weierstrass model over a coefficient Gauss ring. The two gauge
+eliminations divide by \(2b\) and \(3b\), where \(b\) is the
+off-diagonal connection coefficient. At odd primes \(b\) is a unit. At
+two use \(a=-2+16w\) and the model of Input~\ref{inp:diagonal-cusps};
+the coefficient \(4/[w(4w-1)(16w-1)]\) has valuation two, and
+converting back to \(a\) gives dyadic lower bounds \(-7,-7,-9\). Hence
+\(1536c_i\in\mathbb Z\), and the enclosed line and the residue give
+\((c_0,c_1,c_2)=(34,29,4)\).
+
+\begin{inputstatement}[Family section, pairing constant and sign]\label{inp:sign}
+Let \(F_{ij}\) be a rational function with divisor
+\(T_{ij}+[-1]^*T_{ij}\), \(T_{ij}=m_*(V_i\times48\Pi V_j)\), scaled
+as in Section~\ref{sec:frames}. The height of the projected
+\(\Xi_i,\Xi_j\) is \(-1/24\) times the adelic mean of \(\log|F_{ij}|\).
+Its archimedean term is \(-P-D\), where \(P\) is the transported
+potential and \(D\) the horizontal logarithm, which for the diagonal
+frame is
+\[
+ D(a)=-288\log|(a+1)/3|+192\log|(a+2)/4|,
+\]
+and for the mixed frame is zero.
+\end{inputstatement}
+
+\paragraph{Argument.}
+Inversion kills the degree-zero Picard part of
+\(T_{ij}+[-1]^*T_{ij}\). Scale the diagonal function to neutral order
+zero at each finite parameter prime, using the quadratic good cover at
+\(a=2\) and rational tensor powers if needed; its residual value at the
+hyperelliptic fibre is constant, and is scaled to one. The mixed cover
+is already unfolded on the \(t\)-line; normalize at \(t=0\). Then
+\(F_{AB}(t)F_{AB}(-t)=1\).
+
+The signed projection leaves the primitive Beauville-degree-one
+component. Gu's dimension-one intersection coefficient is
+\(-1/(6[K:\Q])\)~\cite[Theorem 1.3 and Proposition 5.3]{gu}, and the
+Haar volume convention absorbs \(3!\). For \(C_i\) the principal-divisor
+integral has coefficient \(-1/96\); for the projected \(\Xi_i\) it is
+\(-1/24\). The word pairing is
+\(Q(v,w)=\sum_k(-1)^k\binom3k v_kw_{3-k}\); its ordered product changes
+sign on interleaving the first and second source forms. The transported
+potential is \(-2\pi\operatorname{Im}(Q(v,\sigma)+\int Q(v,dv))\), with
+\(\sigma\) the real representative of the normal function and the
+regular gauge at the double conic, and comparison of curvatures puts its
+negative in the height. The regularizing gauge on the \(s\)-cover is
+\(h=((72s^{-3}+54s^{-1})W_0+9s^{-1}W_1)/(4\pi^2)\), with \(W_j\) the
+symmetric word with \(j\) second-row factors. Integrating
+\(-2\pi\operatorname{Im}Q(h,dh)\) gives coefficients \(288,-216,-72\)
+on \(\log|a+1|,\log|a+2|,\log|a-2|\). The Tate Haar slopes at the two
+multiplicative finite cusps are \(0,-576\) in divisor units. Removing
+the singular terms leaves a harmonic difference with at most
+logarithmic growth at infinity, whose constant the anchor fixes. The
+mixed harmonic difference is constant on the compact \(t\)-line and
+zero at the conjugate isogenies above \(a=-3/2\).
+
+\begin{inputstatement}[Cusp constants and vertical orders]\label{inp:cusp-constants}
+At a split Tate cusp of the family, the regularized archimedean Haar
+constant of \(\log|F|\) equals the sum over finite places of the
+regularized finite constants times \(\log p\).
+\end{inputstatement}
+
+\paragraph{Argument.}
+For a split Tate trait with uniformizer \(w\) write its period
+\(q_T=\beta w^e(1+O(w))\). Take the norm of the rational function down
+to the three abscissae and divide the mean by eight. In the Tate
+abscissa each norm polynomial has finitely many coefficients
+\(c_Iw^{h_I}(1+O(w))\). At a folded radius
+\(r\in(0,1/2)^3\) off the ties, the unique minimizer of
+\(h_I+eI\cdot r\) gives the initial monomial. Removing the coefficient
+of \(\log|w|\) from its angular mean leaves
+\(\log|c_I|+(I\cdot r)\log|\beta|\); at a finite place the same cells
+give \(v(c_I)+(I\cdot r)v(\beta)\). After subtracting the denominator
+contribution, the product formula for the \(c_I\) and \(\beta\),
+integrated against the common cell volumes and moments, gives the
+statement.
+
+For the limit across the walls, finite places use Gauss norms in
+independent residue variables. At infinity set
+\(|U_i|=T_i=|q_T|^{r_i}\), rescale the Tate abscissa by \(T_i^{-1}\) and
+clear \((1-U_i)^2\) on an annulus about the angular unit circle.
+Subsequence limits of the abscissae in \(\xi_i=U_i/T_i\) are
+\(\xi_i/(1-T\xi_i)^2\) for \(T_i\to T>0\) or \(\xi_i+\lambda/\xi_i\) for
+\(T_i\to0\), with \(\lambda=\lim q_T/T_i^2\); all are nonconstant.
+After division by the largest scaled coefficient the cleared norm
+polynomials have compact holomorphic subsequences with nonzero limits.
+On finitely many angular charts a directional derivative of finite
+order \(k\) of a rotated real part is bounded away from zero near each
+limiting zero, so sublevel sets have measure \(O(\epsilon^{1/k})\) and
+the logarithms are uniformly integrable. Jensen's formula controls the
+cleared denominators.
+
+\begin{inputstatement}[The diagonal cusps]\label{inp:diagonal-cusps}
+At \(a=-2\) and \(a=-1\) the mean orders relative to the neutral vertex
+are \(-576\) and \(0\), and the vertical orders are \(d_A=-3072\) and
+\(d_B=0\).
+\end{inputstatement}
+
+\paragraph{Argument.}
+At \(a=-2\) the quartic splits into four lines and at \(a=-1\) into
+two conics; the \(I_4\) period is folded only after the reciprocal
+diagonal is computed. At the four-line cusp each vertex has component
+coordinates \((\eta_y\eta_z,\eta_z\eta_x,\eta_x\eta_y)\) modulo four from
+its line signs. On an edge with \(z=0\) at the node the three abscissa
+orders in thickness-one units are \(1-2\min(l,1-l)\),
+\(1+2\min(l,1-l)\) and \(1\); cyclic permutation gives all six edges.
+For every pair of edges and every signed permutation, sum their
+two-dimensional tiles weighted by the gcd of the slope cross product,
+including inversion. On the cut chambers the mean-valuation potential is
+affine; integrating by vertex averages on tetrahedra gives \(-576\).
+At the two-conic cusp, after folding \(I_4\) to \(I_1\), the signed
+loops cancel.
+
+At two put \(b=(a+2)/16\) at the four-line cusp. The integral elliptic
+coordinates are \(X=64x_g\), \(Y=512(y_g+x_g/2)\). In the source use
+\(z=2W-x-y\); with \(A=x^2+xy+y^2\) the reduced quartic is
+\[
+ W^4+AW^2+xy(x+y)W+bA^2=0 .
+\]
+At \(b=0\) the six intersections of \(W,W+x,W+y,W+x+y\) are
+transverse and \(A\) is nonzero on them. At the second cusp put
+\(b=-(a+1)/16\); over the unramified cube roots of unity the special
+fibre is \((U^2+ZV)(V^2+ZU)+bZ^4=0\), two conics meeting transversely
+at four points of \(Z=1\). The elliptic discriminants are units times
+\(b^4\) and \(b\). The first profile has mean \(-576v_2(b)\) relative to
+the neutral value and the second has mean zero.
+
+At the generic neutral torus the closures of the horizontal signed
+addition images miss the generic point. In a local product of two nodal
+curve charts with \(k\) nodal factors use the split logarithmic Picard map,
+adjoin both signs of the bounded character differences and saturate;
+the central image has dimension at most \((k+1)-1+(2-k)=2\) in a torus
+of dimension three. Hence the residual orders at the neutral point are
+the vertical order plus the known horizontal order. Away from two the
+two cusp constants vanish; at three the boundary \(s^2+3=0\) of the
+good \(s\)-cover is regular and the unit anchor fixes the order.
+
+By Input~\ref{inp:cusp-constants} the two complex constants are
+\((d_A+2304)\log2\) and \(d_B\log2\), where \(2304=576v_2(16)\), and
+\(d_A,d_B\in\tfrac12\mathbb Z\) by the degree of the good cover. The
+regular transport is matched at distance \(\delta=2^{-66}\) from each
+singular \(s\). In the good frame the residue \(R_0\) squares to zero,
+the regular remainder has norm at most 12, and conjugation by
+\(1+R_0\log(x/\delta)\) bounds the growth by
+\(K(1+|\log(x/\delta)|)\) with \(K=\|Y(\delta)\|e^{60\delta}\). The
+remaining variation of the primitive is at most \(V=16000K^3\delta\),
+contributing at most \(2\pi\cdot8V(3\|v(\delta)\|+2V)\) to the endpoint
+pairing and Chen integral. After the exact gauge logarithms are
+subtracted, the resulting intervals give \(|d_A+3072|<0.000016\) and
+\(|d_B|<0.000003\).
+
+\begin{inputstatement}[The mixed cusp]\label{inp:mixed-cusp}
+The Haar constant of the mixed function at \(t=1\) is \(\log|c|\) with
+\(c\in\Q^\times\), \(\log|c|=n\log2+k\log7\) with \(n,k\in\mathbb Z\),
+\(|k|\le2H\), \(H=96\cdot6^2\cdot2048^3\), and
+\[
+ \log|c|\in5977.835977897922473283643627857448129445\pm4.89\times10^{-37}.
+\]
+\end{inputstatement}
+
+\paragraph{Argument.}
+Take \(w=1/a\) on the branch tending to \(t=1\); both quartics have a
+trinodal fibre. At a coordinate node two cyclic abscissae approach zero
+and infinity in the scaled nodal cubic \(X(X+1)^2\), and only the third
+slot moves, so every unsigned addition surface lies tropically in a
+coordinate face of the period cube. The mixed function and its inverse
+are analytic on the open cube with initial forms multiplying to one, so
+a unique monomial dominates; its exponent is zero because the tropical
+valuation is constant. Its coefficient \(c\) descends to \(\Q^\times\),
+since the two split orientations over \(\Q(i)\) differ by inversion and
+period shifts.
+
+For odd \(p\ne7\) deck inversion forces order zero at the generic
+arithmetic fibre, and the trinodal charts extend this to the cusp. At
+seven the two strict components satisfy \(XY=-7\) over the unramified
+splitting field with \(X=s(1+t)\), \(Y=s(1-t)\); deck inversion
+exchanges them and negates the order, and the target \(t=5/2\) lies on
+\(X=0\). Hence \(\log|c|=n\log2+k\log7\), with \(m=-k\) the target
+order.
+
+For the bound on \(k\), in coordinates \(U_i=X_i/(a-2)\) the abscissa
+norm has the form
+\[
+ \pm\frac{N(t,U)}{N(-t,U)}\Bigl(\frac{t-1}{t+1}\Bigr)^j,\qquad |j|\le\deg_UN .
+\]
+At
+\(t=\pm1\) the scaled abscissae have order \(-1\) and independent
+residues, bounding the order of \(N\) between \(-\deg_UN\) and zero.
+The two source plane equations have degree at most six; through the
+quotient maps, translation, isogeny scaling and addition each output
+slot has numerator and denominator degree at most 676, so a generic
+hyperplane of \((t,U)\) pulls back with degree below 2048. Bézout for
+three planes, with all 96 signed terms, bounds the degree by \(H\).
+Translating and shrinking the Gauss disc about \(-1\) by seven raises a
+polynomial order by at most its \(t\)-degree, and the norm has order
+\(8m\); hence \(|k|\le2H\).
+
+For the enclosure, match the two minimal period systems at \(a=16\)
+with \(z=16/a\). Their common residue is
+\(R_0=\bigl(\begin{smallmatrix}-1&-1\\1&1\end{smallmatrix}\bigr)/4\),
+and the Frobenius form \(Y=H(z)(1+R_0\log z)C_0\) reduces the source to
+four logarithmic degrees, integrated termwise by
+\(\int_0^1z^j(\log z)^kdz=(-1)^kk!/(j+1)^{k+1}\). The regular
+partial-fraction matrices have total coefficient norm below 50 at
+\(|1/a|=1/8\), and the analytic factor is bounded by \(\exp(150/8)\) on
+\(|z|\le2\), since \((j-\operatorname{ad}R_0)^{-1}\) has norm at most
+\(3/j\). Truncation at order \(N=500\) leaves a tail of \(2^{1-N}\),
+propagated to the primitive and its polarized cup integral. A second
+calculation with a different matching point and order agrees within the
+enclosure.
+
+\paragraph{Assembly and the potential balls.}
+At the two target parameters the horizontal logarithm is
+\[
+ D=384\log2+384\log3-288\log13,\qquad D=-1536\log2+384\log3+192\log13 .
+\]
+At three the infinity chart has mean 2304 in each unscaled diagonal,
+contributing \(96\log3\) after division by 24; at thirteen the
+reciprocal four-line mean contributes \(-24\log13\); the dyadic orders
+contribute \(d_A\log2/24\) and \(d_B\log2/24\). The mixed terms vanish
+away from seven. Combining \(-D\) with these orders gives the
+corrections of Table~\ref{tab:height}; the good source and target at 5
+and 29 contribute zero. The potential balls, by centre and outward
+radius, are
+\begin{center}\footnotesize
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}\toprule
+Potential & Centre & Radius\\\midrule
+\(P_A\) & \(8.76525257228614316872047721156603331686586\) & \(5.75{\times}10^{-42}\)\\
+\(P_{B'}\) & \(41.470081270973361626041237952013355519630\) & \(3.65{\times}10^{-40}\)\\
+\(P_{AB}\) & \(85.33130707349504432515409218209218097\) & \(6.83{\times}10^{-36}\)\\\bottomrule
+\end{tabular}
+\end{center}
+They are the real-path direct value, the reciprocal value reached on the
+positive real side of the two diagonal cusps, and the mixed value reached
+through the upper half of the \(a\)-plane; a second contour for each
+agrees within these radii.
+
+\section{The derivative enclosure}\label{app:derivative}
+
+\paragraph{Identity.}
+Let \(w=4\), \(N=59319\), \(\gamma(s)=\prod_\mu\Gamma_{\mathbb R}(s+\mu)\)
+with the shifts of Section~\ref{sec:derivative}, and
+\(\Lambda(s)=N^{s/2}\gamma(s)L(s)\). Assume that \(\Lambda\) is entire,
+satisfies \(\Lambda(s)=\Lambda(w-s)\), and has the usual decay in
+vertical strips. These follow from the automorphy of the symmetric
+cube~\cite{KimShahidi,NewtonThorne} once the local data are those of
+the automorphic representation; the local data of
+Section~\ref{sec:derivative} are taken as an input. Put
+\[
+ K_{v,j}(y)=\frac1{2\pi i}\int_{\operatorname{Re}z=\sigma}
+ \frac{\gamma(v+z)y^{-z}}{z^{j+1}}\,dz,\qquad
+ S_j(v,C)=\sum_{n\ge1}a_nn^{-v}K_{v,j}(nC).
+\]
+A contour shift and the functional equation give, at the centre,
+\[
+ L''(2)=\frac{4S_2(2,N^{-1/2})}{\gamma(2)}
+ +\Bigl(\bigl((\log g)'(2)\bigr)^2-(\log g)''(2)\Bigr)L(2),
+ \qquad g(s)=N^{s/2}\gamma(s),
+\]
+with \(L(2)=2S_0(2,N^{-1/2})/\gamma(2)\); the factor four combines the
+two equal arms of the functional equation and the factorial of order
+two. If \(\phi\) is the inverse Mellin transform of \(\gamma\), which is
+positive, then
+\(K_{v,j}(y)=\int_y^\infty\phi(x)x^v\log(x/y)^j\,dx/(xj!)\), so
+\(0\le K_{v,j}(y)\le y^{-\sigma}\gamma(v+\sigma)/\sigma^j\) for every
+\(\sigma>0\) in the domain of absolute convergence.
+
+\paragraph{Bounds.}
+The sums are truncated at \(n=10^5\). With Deligne's bound on the
+coefficients and the kernel inequality, minimized over trial values of
+\(\sigma\), the tails of the three arms are below
+\(9\times10^{-103}\), \(8\times10^{-105}\) and \(7\times10^{-107}\). FLINT
+ball arithmetic encloses the kernels on a mesh with 192 sample points
+and explicit bounds on each cell, and the terms are summed in fixed point with rounding error below
+\(3.3\times10^{-16}\), \(4.7\times10^{-16}\) and \(5.1\times10^{-16}\).
+The good-prime coefficients come from point counts at all 9590 good
+primes below \(10^5\) and the symmetric-cube recurrence; the bad
+factors are those of Section~\ref{sec:derivative}. The result is
+\(|L(2)|<4.2\times10^{-14}\), \(|L'(2)|<6.9\times10^{-14}\) and the
+interval for \(L''(2)\) in Theorem~\ref{thm:comparison}.
+
+\paragraph{What is certified.}
+The evaluation is a trusted execution of the Ergodis tool with
+FLINT~3.6.0, executable SHA-256
+\begin{center}\small
+\texttt{9f88ee9025baebee1a5285a005ede7abf4c4860658e8715c6e306e66f83148dd}.
+\end{center}
+Its certificate records the request, local data, mesh, trace coverage
+and endpoints, and a second run reproduced it byte for byte, rechecking
+direct ball evaluations of the kernels against the cell bounds. The
+portable checker distributed with the article decodes the certificate
+and checks its coverage and endpoints; it does not recompute the trace
+proofs or kernel cells. The separate PARI value of
+Section~\ref{sec:derivative} is a numerical check only.
 
 \section*{AI assistance disclosure}
 This project was developed with extensive assistance from OpenAI Codex and

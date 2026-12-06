@@ -43,8 +43,9 @@ descriptions identify the mathematics. The frame calculations in
 rational height frames, not the absolute frames determined by the cusp
 limits. `stage2f/comparison.json` records the comparison. Its
 `conditional_square_class` field evaluates the shape with the factor
-12/39^2, whose exponent at 13 is -2; with the Dummigan–Watkins exponent -1
-used in the paper the quotient is 2^-16.
+12/39^2, whose exponent at 13 is -2. The paper uses the Dummigan–Watkins
+exponent -1 and tests only primes at least 5: 13 times the matching rational
+has no such prime factor.
 
 Additional modes `--source` and `--regular` regenerate the source and regular
 transport outputs, respectively, using pinned Python dependencies through

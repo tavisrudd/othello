@@ -95,14 +95,21 @@ def check():
     gap = max(qstar-plo, phi-qstar)
     require(gap < Q("2.3e-44") and gap/qstar < Q("1.5e-38"), "PARI agreement bound")
     require(r"\(2.3\times10^{-44}\)" in tex and "$2.3\\times10^{-44}$" in readme, "PARI agreement statement")
-    # Square-class criterion with the Dummigan-Watkins exponent v_13(c_13) = -1.
-    require(qstar/Q(12,9*13) == Q(1,2**16), "square-class quotient")
+    # Square-class criterion with the Dummigan-Watkins exponent v_13(c_13) = -1:
+    # 13q has no prime factor at least 5.
+    rest = 13*qstar
+    for prime in (2, 3):
+        while rest.denominator % prime == 0:
+            rest *= prime
+        while rest.numerator % prime == 0:
+            rest /= prime
+    require(rest == 1, "square-class criterion")
     domain = (HERE / "stage2f/candidates.org").read_bytes()
     require(sha256(domain).hexdigest() == "a293dc28565dfe53b7c1b1b819662432221bb8a568389286f44d9d8a42e09c94", "candidate-domain record changed")
     body = flat(tex.split(r"\section*{AI assistance disclosure}",1)[0])
     front = flat(readme.split("## AI assistance",1)[0])
     for surface in (body, front):
-        require("12/(3^2" in surface and "2^{-16}" in surface and "Dummigan" in surface, "square-class criterion")
+        require("13q" in surface and "Dummigan" in surface and "2^{-16}" not in surface, "square-class criterion")
         require("1/638976" in surface and "thirteen significant digits" in surface and "Exact equality remains open" in surface, "abstract claims")
         for words in PROCESS_WORDS + ("failed",):
             require(words not in surface.lower(), "process narrative: " + words)
@@ -123,7 +130,7 @@ def check():
     paper_disclosure = tex.split(r"\section*{AI assistance disclosure}",1)[1].split(r"\bibliographystyle",1)[0]
     readme_disclosure = readme.split("## AI assistance",1)[1].split("## Citation",1)[0]
     require(flat(paper_disclosure) == flat(readme_disclosure) and "assumes responsibility" in paper_disclosure, "AI disclosures")
-    print("PASS: height and comparison claims, imports, square-class quotient, interval division and disclosures.")
+    print("PASS: height and comparison claims, imports, square-class criterion, interval division and disclosures.")
 
 
 if __name__ == "__main__":

@@ -140,13 +140,21 @@ def check():
     lo, hi = (Q(main[k]) for k in ("q_lower_dyadic", "q_upper_dyadic"))
     q = Q(main["match"])
     assert lo <= ratio.lo <= q <= ratio.hi <= hi and hi - lo < Q(1, 10**16)
-    assert q == Q(1, 638976) and q / Q(12, 9 * 13) == Q(1, 65536)
+    assert q == Q(1, 638976)
+    # Square class away from 2 and 3: 13q has no prime factor at least 5.
+    rest = 13 * q
+    for prime in (2, 3):
+        while rest.denominator % prime == 0:
+            rest *= prime
+        while rest.numerator % prime == 0:
+            rest /= prime
+    assert rest == 1
     # Numerical PARI value, treated as exact, against the same enclosures.
     pari = re.search(r"L''\(2\) = (\S+)", (old / "lvalue" / "lvalue.out").read_text()).group(1)
     numerical = Bounds(Q(pari), Q(pari)) / (2 * omega * det)
     assert max(q - numerical.lo, numerical.hi - q) < Q("2.3e-44")
     print(
-        "PASS: three orders, independent periods, definite matrix, unique bounded rational, square-class quotient 2^-16 and numerical PARI agreement"
+        "PASS: three orders, independent periods, definite matrix, unique bounded rational, square class of 13q away from 2 and 3, and numerical PARI agreement"
     )
 
 
