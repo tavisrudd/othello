@@ -1,0 +1,5 @@
+PARI/GP 2.17.3 (nix shell nixpkgs#pari); default(realprecision,100)
+ergodis-tools: ~/.cache/ergodis/c1624-production-54d6aaf3d/ergodis-tools
+  SHA-256 9f88ee9025baebee1a5285a005ede7abf4c4860658e8715c6e306e66f83148dd
+  built from ergodis-private 54d6aaf3d with FLINT 3.6.0 (feature flint)
+Commands: see replay.sh. ergodis value took 106 s / 46 MiB; check --verify-traces 112 s / 46 MiB.

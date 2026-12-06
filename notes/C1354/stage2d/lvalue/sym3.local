@@ -1,0 +1,7 @@
+m 3
+conductor 59319
+root_number 1
+gamma -1,0,0,1
+bad 3 1,1
+bad 13 1,-1
+provenance PARI/GP [2, 17, 3] lfunsympow(ellinit([1, 1, 0, 1, 0]), 3); bad factors 1 - a_p^3 T with a_3 = -1, a_13 = 1
