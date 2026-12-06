@@ -1,0 +1,264 @@
+{
+  "det_mod_7": 6,
+  "fixed_lines_across_all_markings_and_twists": 1247964,
+  "kernel_basis_mod_7": [],
+  "matrix_A_B_mod_7": [
+    [
+      4,
+      3
+    ],
+    [
+      0,
+      5
+    ]
+  ],
+  "primes": [
+    167,
+    223
+  ],
+  "rank_mod_7": 2,
+  "rows": [
+    {
+      "A": {
+        "log": 4,
+        "point": [
+          64,
+          87
+        ]
+      },
+      "B": {
+        "log": 3,
+        "point": [
+          64,
+          80
+        ]
+      },
+      "markings": [
+        {
+          "fixed_line_counts": [
+            28725,
+            27890,
+            27890,
+            27723
+          ],
+          "quotient_point": [
+            147,
+            62
+          ],
+          "raw": [
+            0,
+            0,
+            6,
+            2,
+            5
+          ],
+          "root_log": 2,
+          "root_point": [
+            33,
+            69
+          ],
+          "s": 42,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            28725,
+            27890,
+            27890,
+            27723
+          ],
+          "quotient_point": [
+            147,
+            62
+          ],
+          "raw": [
+            0,
+            0,
+            5,
+            1,
+            5
+          ],
+          "root_log": 2,
+          "root_point": [
+            33,
+            69
+          ],
+          "s": 125,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            28725,
+            27890,
+            27890,
+            27723
+          ],
+          "quotient_point": [
+            147,
+            105
+          ],
+          "raw": [
+            0,
+            0,
+            4,
+            3,
+            6
+          ],
+          "root_log": 6,
+          "root_point": [
+            27,
+            148
+          ],
+          "s": 108,
+          "source": "w"
+        },
+        {
+          "fixed_line_counts": [
+            28725,
+            27890,
+            27890,
+            27723
+          ],
+          "quotient_point": [
+            147,
+            105
+          ],
+          "raw": [
+            0,
+            0,
+            4,
+            3,
+            6
+          ],
+          "root_log": 6,
+          "root_point": [
+            27,
+            148
+          ],
+          "s": 59,
+          "source": "w"
+        }
+      ],
+      "p": 167,
+      "target_generator": [
+        13,
+        83
+      ],
+      "target_order": 168
+    },
+    {
+      "A": {
+        "log": 0,
+        "point": null
+      },
+      "B": {
+        "log": 5,
+        "point": [
+          130,
+          65
+        ]
+      },
+      "markings": [
+        {
+          "fixed_line_counts": [
+            52315,
+            49730,
+            49730,
+            47988
+          ],
+          "quotient_point": null,
+          "raw": [
+            0,
+            0,
+            1,
+            6,
+            1
+          ],
+          "root_log": 0,
+          "root_point": null,
+          "s": 22,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            52315,
+            49730,
+            49730,
+            47988
+          ],
+          "quotient_point": null,
+          "raw": [
+            0,
+            0,
+            1,
+            6,
+            1
+          ],
+          "root_log": 0,
+          "root_point": null,
+          "s": 201,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            52315,
+            49730,
+            49730,
+            47988
+          ],
+          "quotient_point": [
+            124,
+            154
+          ],
+          "raw": [
+            0,
+            0,
+            5,
+            3,
+            4
+          ],
+          "root_log": 2,
+          "root_point": [
+            30,
+            194
+          ],
+          "s": 133,
+          "source": "w"
+        },
+        {
+          "fixed_line_counts": [
+            52315,
+            49730,
+            49730,
+            47988
+          ],
+          "quotient_point": [
+            124,
+            154
+          ],
+          "raw": [
+            0,
+            0,
+            4,
+            2,
+            4
+          ],
+          "root_log": 2,
+          "root_point": [
+            30,
+            194
+          ],
+          "s": 90,
+          "source": "w"
+        }
+      ],
+      "p": 223,
+      "target_generator": [
+        0,
+        63
+      ],
+      "target_order": 231
+    }
+  ],
+  "transverse_chord_checks": 388000
+}

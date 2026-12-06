@@ -1,0 +1,9 @@
+{
+  "title": "Selmer Rank in a Symmetric Fifth-Power Family",
+  "creators": [{"name": "Rudd, Tavis"}],
+  "description": "A lower bound for the Selmer rank of a symmetric fifth-power representation across a family of elliptic curves, including an arithmetic progression and a density-one result.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": ["Selmer groups", "symmetric powers", "elliptic curves", "Fano surfaces"]
+}

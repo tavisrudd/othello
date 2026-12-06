@@ -1,0 +1,18 @@
+# Finite verification
+
+Run from the standalone paper root:
+
+```sh
+bash verification/replay.sh --check
+```
+
+The check uses Python 3, GNU coreutils, PARI/GP and Singular. The paper's manuscript development shell supplies these tools. It has no external Git checkout dependency. All sources and certificates needed by the portable replay are included.
+
+- family-graphs: both graph rows at u=3/2, their geometric charts and elliptic transports, with full optional line-domain and marked-sum replays.
+- family-transfer: exact rational specialization and good-prime torsion determinants at u=3/2 and u=78/25.
+- progression-inputs: finite local models, seed row rank and the eight-point good-model checksum at seven; archived native/Evolve controls with independent Fraction replay.
+- seed-inputs: arithmetic on the imported seed determinant and progression modulus. The specialization and density arguments remain mathematical arguments in the manuscript; this script proves neither.
+
+The optional `bash verification/replay.sh --graphs-full` requires SageMath with NumPy and a C17 compiler and reruns line enumeration. It is separate from the fast release check.
+
+SHA256SUMS and byte-counts.tsv cover the durable files, excluding inventory files and hidden replay scratch. Child manifests retain their own integrity checks.

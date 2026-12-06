@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 55,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "d",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 3
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 66
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 2599,
+      "sha256": "fc5cc71dbcc7b28e04fb3e44360fbb9fad4f995b7dd1276ec36c0041232c1e5a"
+    },
+    "train": {
+      "bytes": 3092,
+      "sha256": "d72ba074929ae81d82b178fc5db055855e5d343196a0c87f3704c7f292e00be1"
+    }
+  },
+  "scope": "121 disjoint (j,t); t=0..5 train, t=6..10 holdout; all eleven d residues; label chart defined and seed z=2; finite disk only"
+}

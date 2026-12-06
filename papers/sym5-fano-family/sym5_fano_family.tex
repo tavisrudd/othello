@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\AJ}{\operatorname{AJ}}
+\newcommand{\et}{\mathrm{\acute et}}
+\title{Selmer Rank in a Symmetric Fifth-Power Family}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two surfaces of lines on cubic threefolds give independent classes in the
+seven-adic Bloch--Kato Selmer group of the symmetric fifth power of an
+elliptic curve on a density-one set of rational parameters. Among parameters
+of height at most \(H\), the exceptional set has size \(O(H^{3/2}\log H)\).
+Independence also holds on the smooth locus of the progression
+\(7+11155\Z\). Two reductions of a single fibre detect the classes.
+A finite cover of the parameter line records both residual classes, and a
+uniform model at seven puts their lifts in the Selmer group.
+\end{abstract}
+
+\section{Two classes across the family}
+Set \(z=(5u^2-729)/(u^2-5)\), \(w=729/z\), and \(d=z-5\). We study the elliptic curve
+\[
+ E_u:\quad y^2=x^3-27d^2(z+27)(z+243)x
+                    +54d^3(z+27)(z^2-486z-19683)
+\]
+over the rational parameter line. The reciprocal parameters \(z,w\)
+supply two Fano surface cycles \(A_u,B_u\) on \(E_u^5\)
+(Section~\ref{sec:cycles}). Write \(U\) for the open locus of their
+smooth marked construction, defined there. It contains \(7\) and \(3/2\) and has finite complement. Use the covariant Tate module and put
+\[
+ T_u=\Sym^5 T_7(E_u)(-2),\qquad
+ V_u=T_u\otimes_{\Z_7}\Q_7,\qquad M_u=T_u/7T_u .
+\]
+Here \((-2)\) is the inverse square of the cyclotomic character.
+The Bloch--Kato group \(H^1_f(\Q,V_u)\) imposes the finite local condition
+at every place. For \(u=a/b\) in lowest terms with \(b>0\), set
+\(H(u)=\max(|a|,b)\).
+
+\begin{theorem}\label{thm:family-selmer}
+The seven-adic Abel--Jacobi images of \(A_u,B_u\) are independent in
+\(H^1_f(\Q,V_u)\) for every \(u\in U(\Q)\) such that
+\[
+                   u-7\in p\Z_p\qquad(p=5,23,97).
+\]
+In particular the Selmer dimension is at least two for every
+\(u\in(7+11155\Z)\cap U(\Q)\).
+
+Among all rational parameters of height at most \(H\), at most
+\(O(H^{3/2}\log H)\) lie outside \(U\) or fail this independence.
+The bound therefore holds for density one by parameter height.
+\end{theorem}
+
+In \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group
+for the Symmetric Fifth Power of an Elliptic Curve}~\cite{Rudd},
+the fibre at \(u=7\) gives two cycles on the fifth power of 176c2.
+At 23 one cycle has a nonzero graph evaluation and the other has zero
+evaluation; at 97 their roles are reversed. These two measurements persist
+in congruence disks. To pass from disks to density one, we record the
+two cycle classes as translations in a finite affine group. Hilbert
+irreducibility preserves the whole group for most parameters, and hence
+preserves the obstruction to a relation. The varying curves have
+\(j=(z+27)(z+243)^3/z^3\), so even the progression supplies infinitely
+many distinct \(j\)-invariants.
+
+\section{The rational cycles}\label{sec:cycles}
+We recall the construction in \cite[\S2]{Rudd} and extend it over the
+parameter line. On the double cover \(s^2=z\) put \(r=27/s\), so
+\(r^2=w\). For a marking \(h\in\{s,-s,r,-r\}\) take the cubic in
+the hyperplane \(\sum x_i=0\) on the six labels \(\mathbf P^1(\F_5)\):
+\[
+ (h-1)\sum_i x_i^3+6\sum_{\{i,j,k\}\in\mathcal O}x_ix_jx_k=0.
+\]
+Here \(\mathcal O\) is the \(\operatorname{PSL}_2(\F_5)\)-orbit of
+\(\{\infty,0,1\}\). Its Fano surface \(S_h\) parametrizes lines on this
+cubic. Projection from a fixed line in the pencil gives the five
+oriented edge maps of \cite[Definition 2.3 and Proposition 2.4]{Rudd}.
+Each sends a general line to the sum of the two elliptic images of its
+incidences on the conic component of the discriminant. Base each map
+at the common line of \cite[\S2]{Rudd}, and keep the five edges indexed
+by the last label, in that paper's order. The product map sends
+\(S_h\) to \(R_{h^2}^5\). For \(d_t=t-5\), the root curve is
+\[
+ R_t:\quad y^2=x^3-27d_t^2(t+3)(t+27)x
+                      +54d_t^3(t+27)(t^2+18t-27).
+\]
+Write \(Y_h\) for the proper pushforward of \([S_h]\), with its degree.
+
+On any elliptic curve \(R\) with origin \(O\), set
+\[
+ \pi_1=\Delta_R-O\times R-R\times O,\qquad
+ \Pi=\frac1{120}\sum_{\sigma\in\mathfrak S_5}\operatorname{sgn}(\sigma)
+                  \,\sigma_*\circ\pi_1^{\otimes5},\qquad
+ Z_h=\Pi(Y_h-[-1]_*Y_h).
+\]
+Use \((Z_s+Z_{-s})/2\) for the direct trace and
+\((Z_r+Z_{-r})/2\) for the reciprocal trace. These expressions mean
+one half of finite pushforward from the marking cover, also when a
+rational marking splits the cover. Transport the first on all five
+factors by the degree-three isogeny \(R_z\to E_u\) normalized on
+\(dx/y\), and the second by \(R_w\to E_u\),
+\((x,y)\mapsto(x/c^2,y/c^3)\), where \(c=3u/z\). Indeed \(c^2\)
+is the twist factor in \cite[Lemma 2.2]{Rudd}. Denote the resulting
+codimension-three cycles by \(A_u,B_u\), respectively.
+
+Take \(U\subset\mathbb A^1_{\Q}\) where \(z,w,c\) are finite and
+invertible, the four marked cubics, their conic discriminant covers
+and root elliptic curves and the target are smooth, and each incidence
+formula has a nonempty defining chart. These are open conditions.
+Over each local ring of the smooth marking curve on this locus the
+smooth Fano scheme maps to the good elliptic scheme: the generic edge
+map extends by the N\'eron mapping property and agrees on the incidence
+chart with the stated fibre map \cite[proof of Lemma 3.3]{Rudd}.
+The extensions glue by uniqueness. Both transports extend, since their
+kernel or scale extends there. Thus proper pushforward, the zero section,
+the projector and the finite marking trace give relative cycles on
+\(E_U^5\). The four marked reductions at 23 in \cite[Lemmas 3.7--3.8]{Rudd}
+verify the conditions at \(7\); the good marked reductions in
+Section~\ref{sec:example} do the same at \(3/2\).
+
+On a geometric fibre \(\pi_1^{\otimes5}\) selects degree five.
+Permuting the five odd-degree factors contributes the Koszul sign, so
+the signed average selects the ordinary symmetric fifth. Since
+\(H^1_{\et}(\overline E,\Z_7)=T_7(E)(-1)\), the summand with
+twist three is \(T_u\). In particular the degree-six geometric cycle
+class vanishes. All denominators in the traces and projector are
+units at seven, giving integral Abel--Jacobi classes in \(H^1(\Q,T_u)\).
+
+\section{Local conditions and the progression}
+\begin{lemma}\label{lem:local}
+Every \(E_u\) for \(u\in U(\Q)\) has good reduction at seven. Both
+rational cycle classes lie in \(H^1_f(\Q,V_u)\).
+\end{lemma}
+\begin{proof}
+Write \(u=a/b\) as above. The three integers
+\(D=a^2-5b^2,\ N=5a^2-729b^2,\ P=a^2-27b^2\) are units at seven.
+Indeed, if \(7\nmid b\), their vanishing would make respectively
+\(5,3,6\) a square modulo seven. If \(7\mid b\), they reduce to
+\(a^2,5a^2,a^2\). Thus \(z=N/D\), \(z+27=32P/D\) and
+\(d'=-704/D\) are units. Since \(d=b^2 d'\), the change
+\((x,y)=(b^2X,b^3Y)\) replaces \(d\) by \(d'\) in the equation
+for \(E_u\). Its discriminant \(2^{12}3^{12}z^3(z+27)^2(d')^6\)
+is a unit, including for denominators divisible by seven.
+
+Take the closures of the cycles on the smooth projective fifth power
+of this model over \(\Z_7\), with rational coefficients, and apply
+the relative projector. Their geometric generic cycle classes vanish.
+The good-reduction regulator theorem \cite[Theorem 3.2]{Niziol}
+places their Abel--Jacobi classes in the finite subgroup for
+\(H^5_{\et}(\overline E_u^5,\Q_7(3))\), hence in its direct summand
+for \(V_u\). At every finite \(p\ne7\), including primes of bad reduction,
+\(H^1(\Q_p,V_u)=0\) by \cite[Proposition 4.1(1)]{Rudd}. The first
+cohomology at the real place vanishes since two is invertible.
+\end{proof}
+
+\begin{lemma}\label{lem:integral}
+Suppose \(M_u^{G_{\Q}}=0\) and the reductions of the two integral
+classes are independent in \(H^1(\Q,M_u)\). Then their rational images
+are independent in \(H^1_f(\Q,V_u)\).
+\end{lemma}
+\begin{proof}
+A nonzero fixed element of \(V_u/T_u\) would have a nonzero fixed
+multiple of order seven. Hence \(H^1(\Q,T_u)\to H^1(\Q,V_u)\) is
+injective. A rational relation would give an integral relation whose
+coefficients are not both divisible by seven, by scaling with a power
+of seven. Reduction would contradict the hypothesis. Apply
+Lemma~\ref{lem:local}.
+\end{proof}
+
+For a prime of good reduction \(p\not\equiv1\pmod7\) with
+\(7\parallel\#E_u(\F_p)\), the graph functional of
+\cite[Theorem 3.2]{Rudd} measures an integral projected cycle modulo
+seven. It intersects the reduction with the Frobenius graphs in
+two disjoint pairs of slots and sums the resulting zero-cycle in the
+last elliptic factor, taking its seven-primary component. A
+prime-to-seven isogeny \(\phi\) transports the value by
+\((\deg\phi)^2\phi\).
+
+For \(u\equiv7\pmod{p\Z_p}\) at \(p=23,97\), the denominators of
+\(z,w,c\) are units and the marked models reduce to those at \(u=7\). The pairs of
+markings for \((z,w)\) reduce respectively to
+\((\{\pm9\},\{\pm3\})\) at 23 and
+\((\{\pm38\},\{\pm39\})\) at 97. These simple roots, the based maps,
+the normalized isogeny and the reciprocal scale give the same special
+cycles with their multiplicities. In particular smoothness, the chord
+charts and graph eligibility follow from the measured fibre. In its
+target generators the values are \cite[Proposition 3.9]{Rudd}
+\[
+\begin{array}{c|r|cc}
+p&\#E_u(\F_p)& A_u&B_u\\\hline
+23&21&0&1\\
+97&105&3&0
+\end{array}
+\]
+Since the determinant is \(-3\ne0\) in \(\F_7\), the two classes are
+independent in \(H^1(\Q,T_u)/7\), which injects into \(H^1(\Q,M_u)\).
+At \(u\equiv7\pmod{5\Z_5}\) the elliptic model has the same good
+reduction as at \(u=7\). The elliptic trace there is \(-3\) and
+\(\det(1-F_5\mid M_u)=1\bmod7\) for arithmetic Frobenius
+\cite[check following Lemma 4.3]{Rudd}. Thus \(M_u^{G_{\Q}}=0\).
+Lemma~\ref{lem:integral} proves the progression in
+Theorem~\ref{thm:family-selmer}, since \(5\cdot23\cdot97=11155\).
+
+\section{Density by parameter height}\label{sec:density}
+To detect a relation after specialization one needs the action on the
+classes as well as on the coefficients. A single finite cover carries
+both kinds of data.
+
+Let \(f:E_U^5\to U\) be the structure map and
+\(M=\Sym^5 E_U[7](-2)\). By smooth proper base change and the fibre
+calculation of Section~\ref{sec:cycles}, \(\Pi R^j f_*\F_7(3)\)
+vanishes for \(j\ne5\) and equals \(M\) for \(j=5\).
+The projected Leray spectral sequence therefore gives an isomorphism
+\[
+ \Pi H^6_{\et}(E_U^5,\F_7(3))\simeq H^1_{\et}(U,M).
+\]
+The two relative cycles define classes on the right. By naturality
+of cycle classes, change of coefficients and the edge map, restriction
+to \(u\in U(\Q)\) gives precisely the reductions of
+\(\AJ(A_u),\AJ(B_u)\).
+
+Choose a geometric base point with fibre \(M_*\). Write \(\rho\) for
+the action of the arithmetic fundamental group \(\pi_1(U)\) on \(M_*\).
+Torsors under the finite locally constant sheaf \(M\) identify the
+two degree-one classes with continuous cocycles \(\alpha,\beta\),
+up to coboundaries. Let \(G\) be the image of
+\[
+ \pi_1(U)\longrightarrow (M_*\oplus M_*)\rtimes\operatorname{GL}(M_*),
+ \qquad g\longmapsto(\alpha(g),\beta(g),\rho(g)).
+\]
+The cocycle law makes this a homomorphism. The two translation coordinates
+on \(G\) are independent in \(H^1(G,M_*)\). Indeed, a coboundary
+relation on \(G\) would restrict to one at \(u=7\), contrary to the
+two graph rows. Moreover the linear projection of \(G\) contains
+the Frobenius measured at five on that fibre, so \(M_*^G=0\).
+
+At any rational point whose specialization image is all of \(G\),
+inflation to \(G_{\Q}\) is injective on first cohomology: if a
+cocycle becomes the coboundary of a vector after pullback, surjectivity
+gives the same coboundary on \(G\). Thus the specialized residual classes
+remain independent and \(M_u^{G_{\Q}}=0\). A change of path conjugates
+the data and preserves both conclusions. Lemma~\ref{lem:integral}
+now gives rational Selmer independence.
+
+Take a primitive element of the finite Galois extension of \(\Q(u)\)
+cut out by \(G\). Away from the poles and discriminant zeros of its
+minimal polynomial, the conjugates give distinct roots on each fibre.
+Their permutation action is faithful, so the specialized splitting
+group equals the specialization image up to conjugacy. The quantitative
+Hilbert irreducibility theorem of Cohen and Serre, in the form of
+\cite[Theorem 1.2]{Zywina} for one variable over \(\Q\), bounds the
+number of smaller splitting groups among the rationals of height at
+most \(H\) by \(O(H^{3/2}\log H)\). The constant depends on the fixed
+cover. The omitted points contribute \(O(1)\); the number of rationals
+being counted is \(\asymp H^2\). This proves the density assertion of
+Theorem~\ref{thm:family-selmer}. The integral version of the same theorem
+gives \(O(\sqrt H\log H)\) exceptions among the positive integers up to \(H\).
+
+\section{A fibre outside the progression}\label{sec:example}
+The parameter \(3/2\) lies outside the disk about seven at 23.
+One can test this fibre directly by changing the graph primes.
+
+\begin{proposition}\label{prop:second-fibre}
+At \(u=3/2\) the classes of the two traces are independent in
+the Selmer group \(H^1_f(\Q,V_{3/2})\).
+\end{proposition}
+\begin{proof}
+Here \(z=261,\ w=81/29,\ c=1/58\). Dividing the short coordinates by
+\(96^2,96^3\) gives \(y^2=x^3-3024x-26136\). At 167 and 223 both
+markings of each source are rational in the residue field. The
+finite computation checks smoothness and the incidence charts, then
+evaluates the fixed-line formula of \cite[Theorem 3.2]{Rudd}. For the
+columns \(A,B\) the results on the displayed elliptic model are
+\[
+\begin{array}{r|c|c|r|c|cc}
+p & s & r & \#E(\F_p)&\text{generator of }E(\F_p)[7]& A&B\\\hline
+167&\pm42&\pm108&168&(13,83)&4&3\\
+223&\pm22&\pm133&231&(0,63)&0&5
+\end{array}
+\]
+The markings are paired by \(r=27/s\). Neither prime is one modulo
+seven and both orders have valuation one at seven. The calculation
+sums the fixed-line contributions on each marking, takes the two
+half-traces and transports to the common target before taking the
+displayed discrete logarithms. The determinant \(20\equiv6\pmod7\)
+proves residual independence. At the good prime 11 the elliptic trace
+is zero and \(\det(1-F_{11}\mid M_{3/2})=6\bmod7\). Hence
+\(M_{3/2}^{G_{\Q}}=0\), and Lemma~\ref{lem:integral} applies.
+\end{proof}
+
+The calculation files accompanying the paper give the marked sums,
+the rank tests for the cubic equations and the elliptic transports.
+The compact replay checks the finite models and assembles the graph
+rows from the retained sums. The line enumerator and the four
+twisted fixed-line sums per marking also admit a full replay. The
+two measurements at \(u=7\) are imported from \cite{Rudd}.
+
+\begin{remark}[Central vanishing]
+The Bloch--Kato rank prediction for this twist identifies the rational
+Selmer dimension with the order of \(L(\Sym^5 E_u,s)\) at \(s=3\)
+\cite{BlochKato}. It therefore predicts a zero of order at least two
+on the progression, on the density-one set above, and at \(u=3/2\).
+The theorem proves a lower bound on Selmer dimension. Whether these
+two cycles span the Selmer group on most fibres remains open.
+\end{remark}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

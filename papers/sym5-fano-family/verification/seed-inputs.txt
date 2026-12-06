@@ -1,0 +1,1 @@
+progression modulus=11155=5*23*97; seed graph determinant=4 mod7; seed det(1-F5)=10044/125=1 mod7

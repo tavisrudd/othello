@@ -383,3 +383,9 @@ id = "sym5_fano_heights"
 dir = "papers/sym5-fano-heights"
 main = "sym5_fano_heights.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sym5_fano_family"
+dir = "papers/sym5-fano-family"
+main = "sym5_fano_family.tex"
+lane = "cubic-threefolds"

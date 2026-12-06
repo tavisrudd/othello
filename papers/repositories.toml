@@ -809,3 +809,15 @@ reason = "private proof and priority ledger"
 [[repository.exclude_path]]
 path = "literature-audit.md"
 reason = "private literature audit"
+
+[[repository]]
+name = "sym5-fano-family"
+source = "papers/sym5-fano-family"
+paper_ids = ["sym5_fano_family"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+
+[[repository.exclude_path]]
+path = "claim-proof-novelty-ledger.md"
+reason = "private proof and priority ledger"
