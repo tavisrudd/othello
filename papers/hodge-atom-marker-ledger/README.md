@@ -20,3 +20,12 @@ make check
 
 The checked-in Nix flake pins the manuscript toolchain. This work is licensed
 under the [Creative Commons Attribution 4.0 International License](LICENSE).
+
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+organization, literature research, source verification, and manuscript drafting
+and revision. The author checked the resulting arguments and cited sources,
+reviewed and edited all AI-assisted material, and assumes responsibility for all
+content.
