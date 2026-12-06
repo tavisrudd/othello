@@ -10,15 +10,15 @@ disclosure (task 6) was added separately by the supervisor (commit 5381b450c) an
 1. Good reduction at seven (intro sentence). Proved; `lem:local` now states good reduction for
    every rational u (D, N, P are units at 7 because 5, 3, 6 are non-squares mod 7; with 7 | b they
    reduce to a^2, 5a^2, a^2). Checked against (U1): D, N, P never vanish over Q.
-2. Nizioł re-verified (Theorem 3.2, hypotheses as stated; read depth in the paper's
-   `literature-audit.md`). Backup: Nekovář, Banff 1998 (CRM Proc. 24, 2000), Theorem 3.1(i),
+2. Nizioł re-verified (Theorem 3.2, hypotheses as stated; read depth in
+   `notes/C1357/literature-audit.md`). Backup: Nekovář, Banff 1998 (CRM Proc. 24, 2000), Theorem 3.1(i),
    statement read in the author's PostScript; same conclusion for potentially good reduction;
    survey, proof elsewhere. Nekovář–Nizioł Theorem 5.9 (H^1_st) consulted and not cited.
 3. Related work: Buhler–Schoen–Top (Example 6.8: Griff^2 rank two on an infinite congruence disk
    family; Remark 6.9: second cycle via an Atkin–Lehner isogeny), Shnidman–Sweeting (Theorem B,
    Corollary C: density one, rank >= 1, Sym^3), Collino–Naranjo–Pirola (Theorem 1.1, general
    cubic). Ledger row N1 added first, quoted verbatim in the manuscript ("to our knowledge";
-   MathSciNet NOT COVERED). Search record in `papers/sym5-fano-family/literature-audit.md`.
+   MathSciNet NOT COVERED). Search record in `notes/C1357/literature-audit.md` (the exporter treats audit files as internal, so it lives with the card).
 4. Fricke structure: `prop:fricke-exchange` (proved): psi_u = phi_w tau_c^{-1}: E_u -> E_{27/u},
    degree 3 over Q; psi_* B_u = A_{27/u}, psi_* A_u = [3]_* B_{27/u}; A_{-u} = A_u, B_{-u} = -B_u.
    Key step: psi phi_z tau_{c'}^{-1} multiplies dx/y by 1/(cc') = 3, so equals [3] (End = Z
