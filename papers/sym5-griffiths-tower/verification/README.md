@@ -29,11 +29,13 @@ descending counts. Sample identities are consistency tests, not proofs of
 symbolic identities.
 
 `arithmetic/independent_replay.py` uses its own field arithmetic and a different
-irreducible quadratic to reproduce the chain and the descending counts at
-3 ± 7i. Its complete standard output must equal `independent_replay.out`. It
-also compares point counts of the seed models at primes 29, 31, 37, 41, 43 and
-47. Agreement at these primes is a finite consistency test, not a proof of
-rational isomorphism.
+irreducible quadratic to reproduce the chain 9 → 1 → 13 → 9 and the point counts
+of the root model at all six sibling parameters (567 at 1 ± 7i, 493 at 9 ± 6i
+and 3 ± 7i), translating each sibling into the model i² = −1 through a square
+root of −1. It shares no code with the other programs. Its complete standard
+output must equal `independent_replay.out`. It also compares point counts of
+the seed models at primes 29, 31, 37, 41, 43 and 47. Agreement at these primes
+is a finite consistency test, not a proof of rational isomorphism.
 
 `arithmetic/serre-level.py --check` regenerates the exact finite inputs in
 `serre-level.json`: point counts at seven and thirteen, roots of the
@@ -76,8 +78,8 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 
 | Artifact | Bytes |
 |---|---:|
-| `independent_replay.out` | 160 |
-| `independent_replay.py` | 2637 |
+| `independent_replay.out` | 333 |
+| `independent_replay.py` | 3297 |
 | `serre-level.json` | 761 |
 | `serre-level.py` | 1902 |
 | `tower23.json` | 1504 |

@@ -1,6 +1,9 @@
 """Independent finite-field replay using a different quadratic field model.
 
-Run with Python 3; the expected standard output is independent_replay.out.
+Recomputes the return chain 9 -> 1 -> 13 -> 9 and the point counts over
+F_529 of the root model at all six sibling parameters (the two nonrational
+roots of each forward cubic). Run with Python 3; the expected standard output
+is independent_replay.out.
 """
 p=23
 def irr(b,c): return all((x*x+b*x+c)%p for x in range(p))
@@ -26,13 +29,13 @@ def roots_fwd(t):
     jt=J3(t); back=mul(sc(729),inv(t))
     R=[X for X in F if X!=(0,0) and J1(X)==jt]
     return R,back
-t=sc(9); chain=[t]
+t=sc(9); chain=[t]; sibs=[]
 for k in range(3):
     R,back=roots_fwd(t)
     assert len(R)==4 and back in R
     rat=[X for X in R if X!=back and pw(X,p)==X]; irr2=[X for X in R if pw(X,p)!=X]
     assert len(rat)==1 and len(irr2)==2
-    if k==2: sib=irr2
+    sibs.append((t,irr2))
     t=rat[0]; chain.append(t)
 print("chain",chain)
 def coeffs(t):
@@ -47,7 +50,14 @@ def count(A,B):
         if r==(0,0): n+=1
         elif pw(r,(p*p-1)//2)==(1,0): n+=2
     return n
-for s in sib: print("sib",s,count(*coeffs(s)))
+# all six siblings: residues 1+-7i, 9+-6i, 3+-7i in the i^2=-1 model
+# A square root r of -1 in this model translates each element u+v*x to a+b*r;
+# a conjugate pair is printed as a+-b*i with b<=11, independently of the choice of r.
+r=next(X for X in F if mul(X,X)==sc(-1))
+def as_i(X): return next((a,min(bb,p-bb)) for a in range(p) for bb in range(p)
+                         if add(sc(a),mul(sc(bb),r))==X)
+for parent,pair in sibs:
+    for s in pair: print("sib of",parent,s,"= %d+-%di"%as_i(s),count(*coeffs(s)))
 # j(E) mod 23 vs j(R_9)
 jE=(-199794688*pow(1331,-1,p))%p
 A,B=coeffs(sc(9));
