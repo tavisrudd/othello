@@ -1,0 +1,32 @@
+#+title: Registered BST comparison at t = 4/3
+#+date: 2026-12-06T05:25:23+00:00
+
+Fix the target at a=11 and its degree-four reciprocal at a'=-14.
+Use the minimal Néron differential, primitive periods Ω=u_+u_-³/(2π)
+and the absolute determinant R of the same direct and transported
+projected half-difference classes as in the first registration.
+Test q=L''(2)/(2ΩR). Register every reduced n/d with
+1≤n,d≤100000000. Include every candidate inside the closed certified
+interval. If none, give the minimum denominator of a fraction inside.
+Separately record sign or singularity failure, and separately report
+any obstruction to defining the absolute frames. Such an obstruction
+does not constitute a failed registered numerical test.
+
+Secondary hypothesis: 13q has even valuations away from 2 and 3,
+under the same torsion, index and Sha hypotheses as at t=6.
+The exact C1351 reduction data give split I1 at 3 and split I4 at 13.
+All possible lift shears in the prime-to-p minor recipe leave only
+2,3 factors (local-factors.json). DW Proposition 4.2 gives diagonal
+13-adic exponent −1. At 2 the curve is potentially good with nontrivial
+wild inertia (conductor exponent three). At an auxiliary prime ℓ>3
+its finite wild inertia image is a nontrivial 2-subgroup of SL₂(Q_ℓ):
+the determinant is unramified and the unique involution is −I. On the
+symmetric cube that involution acts as −1. Wild invariants vanish and
+higher wild cohomology vanishes by averaging, including on the
+ℓ-primary torsion module. Thus this place introduces no ℓ-factor for
+ℓ>3. Multipliers at the excluded primes are unrestricted.
+
+The t=6 record, BST's rounded derivative and C1351's conductor and
+reduction table were available before this registration. No ratio or
+candidate outcome for t=4/3 was evaluated. Freeze the list, frame,
+normalization, confidence rule and secondary test at this commit.
