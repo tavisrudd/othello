@@ -101,3 +101,65 @@ what it does not.
   The two can drift; a later pass could reduce the supplement to a pointer.
 - `stage2f/comparison.json` still carries the `conditional_square_class` field
   computed with 12/39^2; the verification README explains it.
+
+# Round 2: cold read (`notes/C1372/coldread-sym3-bst-comparison.md`)
+
+Commit 1c028bd20. Gate: `make manuscript` without warnings, `make release-check` exit 0,
+`export-paper-repos.py audit --source-ref HEAD --repository sym3-bst-comparison` findings=0.
+
+1. Curve label. [1,1,0,1,0] is Cremona 39a4 = LMFDB 39.a4. Fixed in the abstract, Section 1
+   (both labels, torsion Z/2), README, claim map, `data/transport/assemble.py`,
+   `data/criterion/local.gp`, `finite/rank.gp`, `data/lvalue/lvalue.gp` (comments only; the
+   recorded outputs are unchanged). Nothing assumed the optimal curve: `local.gp` computes
+   disc, Tamagawa data and the Neron lattice from ellinit([1,1,0,1,0]); the period is derived
+   from this model's own two-isogeny; v_13(Delta)=1 is this model's. No number changed.
+2. Height inputs. Theorem 1 now assumes (H1)-(H8). Proved in the paper: Lemma
+   lem:principal (D_ij principal over Q: Pi kills H^4, Pic^0, Hilbert 90), Proposition
+   prop:gu-reduction (constant -1/96, -1/24 for full differences, derived for E^3 from Gu
+   Thm 1.3 and Prop 5.3 given (H1)), Lemmas lem:source, lem:dyadic, lem:mixed (the integers
+   (34,29,4), d_A=-3072, d_B=0, (n,k)=(0,3072) from the hypotheses), the 64 pushforward
+   factor. Hypotheses: (H1) principal-divisor formula and canonical measures; (H2) normal
+   function form, residue, integrality; (H3) archimedean term -P-D; (H4) local orders,
+   including identity-vertex avoidance at 2, 3, 7, 13 and the 3-adic, 13-adic, 5 and 29
+   contributions; (H5) constant term of the complex Haar slope; (H6) the ball enclosures.
+   Appendix A now says its arguments are outlines and that the E^5 companion lemmas are not
+   cited as proofs. Abstract and README lede: "We prove that, under stated hypotheses ...",
+   kept identical.
+3. Imports. Gu Theorem 1.3 and Proposition 5.3 quoted (arXiv v2, cache key
+   arXiv:2609.33223). DW Proposition 3.3(2), Proposition 4.2, Lemma 3.4, Section 4 Euler
+   factors and equations, Proposition 4.4 checked against the cached text and quoted or
+   paraphrased with pinpoints. Local data and root number: new Lemma lem:local-data
+   derives them from the Weil-Deligne representation chi x sp(4); PARI is now only a
+   cross-check. Not checked against a source: the epsilon-factor formulas for chi x sp(n)
+   and the archimedean Hodge types (recorded in the ledger); the Gubler reference for (H1).
+4. Precision. No new L''(2) run. Appendix B states the executable (ergodis-tools, FLINT
+   3.6.0, SHA-256, not distributed), the trust base, why the width is 13 digits (S_2
+   fixed-point rounding times 8 pi^3 plus the L(2) term), and that an open higher-precision
+   ball-arithmetic run is not part of this release. (H7), (H8) are the hypotheses.
+5. Square class. Section 5 states a conjecture formulated here, the l-parts of c_3, c_13
+   (trivial for l>=5 by DW Section 4 / Prop 4.4), c_infinity a power of 2, fixes the
+   antecedent of J (index of S in its dual), and calls the test a single parity bit.
+   `cusps/comparison.py` now evaluates 13q; `comparison.json` regenerated
+   (conditional_square_class true; all other fields identical); `candidates.org`
+   rewritten to state the same test.
+6. Theorem states that L(2)=0 is not proved. The uniqueness claim is now: every other
+   rational in the interval has denominator > 1.5e13 (proof in the text; exact checks in
+   `cusps/portable.py` and `check-claims.py`). Sensitivity table not added (optional).
+7. Section 2: P_*Xi = 6C and 36^2 R are now an unused remark, marked not proved; Table 1 no
+   longer says "proved". Also notes Pi Ce(V) = Pi V.
+8. Process residue: verification README rewritten (no changed-criterion or clean-up
+   sentence); directories renamed by content (stage2a->source, stage2b->lattice,
+   stage2c->finite, stage2d->data, stage2e->walls, stage2f->cusps, pilot->family) with all
+   scripts, manifests and links updated; "pilot" removed from docstrings (it remains in one
+   recorded output line of `source/branch_contraction.out`, which is evidence).
+   PROCESS_WORDS guard left in place.
+
+Unfinished from the cold read (not in the coordinator's numbered list or out of time):
+- Minor comments 7, 8, 11, 15-17 (partly), 20, 21, 23, 24-25 (bibliography: Martin-Watkins
+  ANTS version, Wang journal ref, duplicate DOIs, Bloch rank reference), 28 (invisible
+  annotation macros); notation collisions other than the cusp logarithm (now lambda).
+- Related-work comparison with Bloch-de Jong-Sertoz (Section 2 of the cold read).
+- Major 5(a) heuristic and 5(b) sensitivity table.
+- `height-calculation.md` still duplicates Appendix A.
+- (H7): local-global compatibility for Sym^3 at 3, 13, infinity not cited or proved.
+- `literature-audit.md` still contains internal identifiers (not shipped in the mirror).
