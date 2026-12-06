@@ -50,5 +50,11 @@ the A-half. At 7, H^1_g = H^1_f for Sym^5 V(-2) in every reduction type. The H^1
 inclusion is imported from Raskind–Xarles Thm 13 (stated without proof) with
 Nekovář–Nizioł Thm 5.9 as backup. Go for the family paper. Report: [[file:report.org]].
 
+Fold-in (2026-12-05, =file-rev:1437d7da5=): papers/sym5-fano-family gains sec:zline
+(thm:zline, prop:zline-fricke, lem:local-seven), one abstract sentence, a README
+section, three claim-map rows and verification/zline-twist.py. Nekovář–Nizioł is the
+primary citation for the H^1_g step. make manuscript, make release-check and the
+export audit (findings=0) pass.
+
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
