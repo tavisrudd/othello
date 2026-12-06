@@ -187,3 +187,6 @@ any decision waiting on Tavis.
   is ergodis-private C1622.
 - 2026-12-05: supervisor may open queued follow-on cards on Tavis's
   "your call" (C1354, Sym^3 at BST t = 5/2).
+- 2026-12-05 late: Codex quota is low. Workers finish their current
+  items; assign no new work to any Codex pane until Tavis says otherwise.
+  Corrections inside an item already assigned are allowed.
