@@ -10,9 +10,9 @@
       "comparison"
     ],
     "objects": "The ordinary central second derivative and the quotient by the primitive period and the two full-trace heights on the three-halves fibre.",
-    "hypotheses": "(H1) the finite height coefficients and the real Green enclosures; (H2) the native enclosures of the truncated sums and their coefficient tail; (H3) the identification of the PARI/GP local data with those of the Newton-Thorne automorphic representation, giving continuation, the even functional equation and contour decay.",
+    "hypotheses": "(H1) the finite height coefficients (computed, recorded in the pinned heights supplement, proved in no manuscript) and the real Green enclosures; (H2) the native enclosures of the truncated sums and their coefficient tail; (H3) the identification of the PARI/GP local data with those of the Newton-Thorne automorphic representation, giving continuation, the even functional equation and contour decay.",
     "conclusion": "Direct enclosures, relative error below 1.13e-6 and exact order two conditional on central vanishing.",
     "cautions": "Neither an unrestricted rational identification nor central vanishing follows. The native execution and Green transports are imported computational evidence.",
-    "statement_sha256": "e349a6af2f03b380a57a7bddbd1d38f8cf268e421c538b832941177415c7b789"
+    "statement_sha256": "de2e71fc28cec1eb02e22fff7a26aeb7c421f9b3e4b3236b2e8e6adc18017d41"
   }
 }

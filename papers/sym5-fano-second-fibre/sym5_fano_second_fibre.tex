@@ -26,13 +26,15 @@ the Fano family, the normalized ratio of the second derivative at the
 centre of \(L(\Sym^5 E,s)\) to the height determinant of two Fano
 cycles on \(E^5\) agrees with \(405/29^3\) to relative error below
 \(1.13\times10^{-6}\). The certified inputs are enclosures of the real
-heights and of the \(L\)-series sums; the local factors of the
+heights and of the \(L\)-series sums. The finite height coefficients
+on this fibre are a further input: they are computed and recorded in a
+public supplement, but proved in no manuscript. The local factors of the
 \(L\)-function at \(2\) and \(3\), and with them its functional equation
 with the stated conductor, are assumed. Assume in addition the
 Bloch--Kato leading-term formula, the central vanishing \(L(3)=0\), that
 the two cycles span the rank-two motivic group, finiteness of the
-Bloch--Kato quotients and nondegeneracy of the height pairing. Then a
-rational ratio lies in one of eight square classes, and no other fraction of the shape the formula allows,
+Bloch--Kato quotients and nondegeneracy of the height pairing. Then the
+ratio is rational and lies in one of eight square classes, and no other fraction of the shape the formula allows,
 with numerator and denominator at most \(10^6\), lies in the certified
 interval. Compared with the curve \(176\mathrm{c}2\), the fibre changes
 the split multiplicative prime from \(11\) to \(29\) and the sign of the
@@ -76,8 +78,10 @@ Taylor coefficient, which is defined even when the central value is nonzero.
 \coverage{absent}\imports{heights,family}\evidence{comparison}
 Assume the following inputs.
 \begin{enumerate}
-\item[(H1)] The finite height coefficients~\eqref{eq:finite} and the
-  real height enclosures of Table~\ref{tab:heights}.
+\item[(H1)] The finite height coefficients~\eqref{eq:finite}, which are
+  computed on this fibre and recorded in the public supplement
+  of~\cite{heights} at a pinned commit, but proved in no manuscript; and
+  the real height enclosures of Table~\ref{tab:heights}.
 \item[(H2)] The enclosures of the truncated smoothed sums through
   \(M=14600000000\) and of their coefficient tail, listed in
   Appendix~\ref{app:budget}.
@@ -124,7 +128,7 @@ Input & Status & Where\tabularnewline
 \midrule
 Cycles \(A,B\); residual independence at seven & Proved; imported & \cite[Prop.~7.1, Lemma~3.3]{family}\tabularnewline
 Height frames and finite-place method & Proved; imported & \cite[Props.~2.1, 5.15]{heights}\tabularnewline
-Finite coefficients~\eqref{eq:finite} & Computed on this fibre by that method; retained & Sec.~\ref{sec:height}\tabularnewline
+Finite coefficients~\eqref{eq:finite} & Computed on this fibre; recorded in the pinned supplement of~\cite{heights}; proved in no manuscript & Sec.~\ref{sec:height}, App.~\ref{app:budget}\tabularnewline
 Real entries of Table~\ref{tab:heights} & Validated ball integration; retained endpoints & App.~\ref{app:budget}\tabularnewline
 \(\Omega\), \(R\), interval division, bounded search & Proved here in exact rational arithmetic & Secs.~\ref{sec:height}, \ref{sec:criterion}\tabularnewline
 Local data at \(2\), \(3\) and root number, hence the functional equation with this conductor & PARI/GP output; assumed & Sec.~\ref{sec:analytic}\tabularnewline
@@ -324,12 +328,15 @@ shift, and the good-prime coefficient
 bound for the fifth symmetric power. We evaluate \(L\) by
 Dokchitser's method~\cite{Dokchitser}, which expresses values and
 derivatives through rapidly convergent sums weighted by inverse Mellin
-transforms of the gamma factor. As a consistency check of the
-functional equation with these data, not a proof of it, the scalar
-evaluation of Corollary~\ref{cor:refined} uses two smoothing
-parameters, \(1\) and \(5/4\), whose results coincide when the
-functional equation holds; the two enclosures of \(L(3)\), of radii
-\(4.26\times10^{-10}\) and \(1.21\times10^{-8}\), overlap.
+transforms of the gamma factor. The scalar evaluation of
+Corollary~\ref{cor:refined} uses two smoothing parameters, \(1\) and
+\(5/4\), whose values coincide when the functional equation holds. The
+midpoints of its truncated sums for \(L(3)\) are
+\(-4.9\times10^{-16}\) and \(8.3\times10^{-16}\), inside rounding radii
+of \(3.3\times10^{-11}\). This agreement is consistent with the
+functional equation, but at the centre it is a weak test, since both
+values are also consistent with \(L(3)=0\); it is not a proof of
+\((\mathrm{H}3)\).
 
 \begin{proof}[Proof of Theorem~\ref{thm:comparison}]
 In the symmetrically smoothed approximate functional equation let
@@ -379,8 +386,8 @@ the enclosure \(\lvert L(3)\rvert<4.26\times10^{-10}\) given by the
 scalar evaluation at cutoff \(2\times10^{10}\) in
 Appendix~\ref{app:budget}. Then
 \[
- L''(3)\in[19.929758967898122,19.929759289886457],\qquad
- |q/q_*-1|<8.1\times10^{-9}.
+ L''(3)\in[19.929759011560355,19.929759246224224],\qquad
+ |q/q_*-1|<5.9\times10^{-9}.
 \]
 \end{corollary}
 
@@ -393,7 +400,8 @@ so
 The gamma recurrence gives
 \((\log g)'(3)=\tfrac12\log N-3\log(2\pi)-3\gamma_E+5/2\) and
 \((\log g)''(3)=\pi^2/2-9/4\), where \(\gamma_E\) is Euler's constant.
-Thus \(|C|<330\). The scalar enclosure and the enclosure of \(L_M\)
+Rational bounds for \(\log N\), \(\log2\pi\), \(\pi\) and
+\(\gamma_E\) give \(234.55<C<234.62\), so \(0<C<235\). The scalar enclosure and the enclosure of \(L_M\)
 give \(\lvert L(3)-L_M\rvert<4.597\times10^{-10}\). The divisor bound
 of the preceding proof at \(\sigma=16\), with
 \(\gamma(19)/\gamma(3)=16!17!18!/(2^{49}\pi^{48})\), gives
@@ -583,13 +591,15 @@ determinant becomes \(80\equiv3\pmod7\), still nonzero.
 \end{proof}
 
 \begin{corollary}\label{cor:shape}
-Under the hypotheses of Proposition~\ref{prop:criterion}, if \(q\) is
-rational then \(q=29a\,t^2\) with \(a\in\{1,2,3,5,6,10,15,30\}\) and
+Under the hypotheses of Proposition~\ref{prop:criterion}, \(q\) is
+rational and \(q=29a\,t^2\) with \(a\in\{1,2,3,5,6,10,15,30\}\) and
 \(t\in\Q_{>0}\), and the reduced denominator of \(q\) is prime to seven.
 \end{corollary}
 
 \begin{proof}
-In~\eqref{eq:arithmetic}, \(I^2\) is a square and \(v_\ell(s_f)\) is
+By~\eqref{eq:arithmetic}, \(q\) is rational, since \(I\), \(J\) and
+\(s_f\) are finite and \(k_2,k_3\) are integers. There \(I^2\) is a
+square and \(v_\ell(s_f)\) is
 even for odd \(\ell\ne5\). Hence \(v_p(q)\) is even for every prime
 \(p\notin\{2,3,5,29\}\), and \(v_{29}(q)=-3+v_{29}(s_f)-2v_{29}(I)\) is
 odd. At seven, \(v_7(q)=v_7(s_f)\ge0\) since \(7\nmid I\).
@@ -615,8 +625,9 @@ factorization \(29a=fg\): for each \(j\ge1\) with \(gj^2\le10^6\) and
 enclosure. Exactly 31 candidates pass, of which only \(q_*\) lies in
 the direct quotient interval of Theorem~\ref{thm:comparison}. The
 candidate of smallest denominator is \(q_2=289/17400\); the next is
-\(q_*\). There is no proved height bound or rationality theorem for
-\(q\).
+\(q_*\). Unconditionally, \(q\) is not known to be rational. Under the
+hypotheses of Proposition~\ref{prop:criterion} it is, and what is missing
+for identifying it is a bound on the height of \(q\).
 
 \paragraph{Calibration.}
 The following figures carry no certified error bound. Without the
@@ -627,7 +638,9 @@ the density of shape-allowed fractions in the coarse enclosure, about
 scalar-assisted intervals for \(L''(3)\) differ from
 \(q_*\cdot2\Omega R\) by relative amounts \(7.7\times10^{-15}\) and
 \(7.6\times10^{-15}\), far inside the certified relative radii
-\(1.1\times10^{-6}\) and \(8.1\times10^{-9}\). The certified radii are
+\(1.1\times10^{-6}\) and \(5.9\times10^{-9}\). At the same density about
+\(5\times10^{-4}\) shape-allowed fractions would be expected in the
+scalar-assisted interval. The certified radii are
 therefore far from sharp; the midpoint agreement is evidence, not
 proof.
 
@@ -705,7 +718,7 @@ from its kernel-cell and rounding errors. Likewise \(C\) times the tail
 cutoff \(2\times10^{10}\), with its own tail and rounding, gives
 \(\lvert L(3)\rvert\le4.2514\times10^{-10}\); adding the half-width of
 \(L_M\) gives \(\lvert L(3)-L_M\rvert\le4.5961\times10^{-10}\). The
-refinement uses the bound \(|C|<330\) rather than the value of \(C\).
+refinement uses the bound \(0<C<235\).
 The coarse interval of Section~\ref{sec:criterion} comes from the same
 direct method at cutoff \(10^{10}\), where
 \(L''(3)\in[19.92234134,19.93717691]\).
@@ -718,10 +731,10 @@ Contribution & Theorem~\ref{thm:comparison} & Corollary~\ref{cor:refined}\\
 \midrule
 Finite sum \(D_M\): kernel cells and rounding & \(8.381\times10^{-9}\) & \(8.381\times10^{-9}\)\\
 Coefficient tail beyond \(M\) & \(2.24121\times10^{-5}\) & \\
-\(330\,\lvert L(3)-L_M\rvert\) & & \(1.5167\times10^{-7}\)\\
+\(235\,\lvert L(3)-L_M\rvert\) & & \(1.0801\times10^{-7}\)\\
 Second-moment tail \(\lvert4R_2/\gamma(3)\rvert\) & included above & \(9.453\times10^{-10}\)\\
 \midrule
-Half-width & \(2.24205\times10^{-5}\) & \(1.6100\times10^{-7}\)\\
+Half-width & \(2.24205\times10^{-5}\) & \(1.1734\times10^{-7}\)\\
 \bottomrule
 \end{tabular}
 \caption{Half-widths of the enclosures of \(L''(3)\) at

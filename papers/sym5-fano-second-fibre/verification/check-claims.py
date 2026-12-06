@@ -60,7 +60,7 @@ def main():
     require((tail["cutoff"], tail["order"], tail["t0"]) == ("14600000000", "2", "1")
             and Q(tail["tail_upper"]) < Q("2.242e-5"), "native coefficient-tail record")
     qstar = Q(405, 29**3)
-    for bounds, threshold in [(qrange, "1.13e-6"), (refined["results"][-1]["refined_q"], "8.1e-9")]:
+    for bounds, threshold in [(qrange, "1.13e-6"), (refined["results"][-1]["refined_q"], "5.9e-9")]:
         require(max(abs(Q(x) / qstar - 1) for x in bounds) < Q(threshold), "relative error")
     abstract = tex.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
     require(flat(abstract).startswith("We prove from certified enclosures") and

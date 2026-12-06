@@ -24,8 +24,10 @@ Any mismatch or missing artifact fails the replay.
 * `analytic/refine.py` decodes the direct and coarse (cutoff 10^10) derivative certificates
   and the independent scalar certificate. Exact rational arithmetic recombines
   their finite sums and bounds the second-moment tail at integer contour shift
-  sixteen. The local gamma shifts imply gamma(3) = 1/(4 pi^6). The resulting
-  refined interval is [19.929758967898122, 19.929759289886457].
+  sixteen. The local gamma shifts imply gamma(3) = 1/(4 pi^6). Rational bounds
+  for log N, log 2pi, pi and Euler's constant prove 0 < C < 235 for the
+  coefficient of L(3). The resulting refined interval is
+  [19.929759011560355, 19.929759246224224].
 * `heights/assemble.py` checks the two retained contour endpoint records for
   each real entry. Positive atanh series with geometric remainder bounds
   enclose log(3), log(11) and log(29). Directed rational interval arithmetic
@@ -39,7 +41,8 @@ Any mismatch or missing artifact fails the replay.
   midpoints of the certified derivative intervals from the value predicted by
   405/24389, the number of reduced fractions with entries at most 1,000,000 in
   the direct quotient interval, the expected number of shape-allowed fractions
-  there, and the overlap of the scalar enclosures at smoothings 1 and 5/4.
+  there and in the scalar-assisted interval, and the midpoints of the
+  truncated central-value sums at smoothings 1 and 5/4.
 * `criterion/check.py` checks the two rational targets 405/24389 and
   289/17400, their valuation profiles, formal arithmetic witnesses and
   disjoint derivative bands. The refinement separately compares those bands

@@ -1,8 +1,8 @@
 {
   "files": {
     "README.md": {
-      "bytes": 7444,
-      "sha256": "467e4e532e2f1dfb820af74bda782a4934cc721d35d4d9823c85f04e04302166"
+      "bytes": 7606,
+      "sha256": "e425f8d3016d99127916d65ea8edbd64129e3ff0c45783340f3291c2e6e2d827"
     },
     "analytic/central-value.cert": {
       "bytes": 640,
@@ -37,12 +37,12 @@
       "sha256": "da82fad59295ad33252e3186ffc643139b0c4cf6e5917ec99aa53c695382e6a9"
     },
     "analytic/refine.py": {
-      "bytes": 8224,
-      "sha256": "8880bbb3d3180b870353f2dde721d6b826220b49f5fa7a615861bf74b8346d4f"
+      "bytes": 10141,
+      "sha256": "76b4c41aac21c9b520e2176b8a7be11fa1cf01e6055f883503492a01730afdcb"
     },
     "analytic/refined.json": {
-      "bytes": 2268,
-      "sha256": "06925985897a4057fc158558680f9cd9809cb2c4b75135636553f2539de45a08"
+      "bytes": 2324,
+      "sha256": "735b959b872e583c7547798113743cf2e2afdcb9657c32e81918e206ec826b8b"
     },
     "analytic/sym5.local": {
       "bytes": 175,
@@ -57,12 +57,12 @@
       "sha256": "3b32470fa05aaad2d5f148598ff6e365e9ae0e56e48aa9fbf2110d6ca4d233b1"
     },
     "calibration/check.py": {
-      "bytes": 2496,
-      "sha256": "3b58c620965472951968f4df03e73f8b03604dfb7eafd3bd9f05e9c66841ad89"
+      "bytes": 2822,
+      "sha256": "218e1d085c8a79e1fb1f433535ed61efc41b81c7c3b5f1ba957d73ddfa6cc020"
     },
     "calibration/checked.txt": {
-      "bytes": 427,
-      "sha256": "0b7ba86b1559f262dcb996cbdaaf5c820ee144ba39a13c739a6f05a3fc76d277"
+      "bytes": 527,
+      "sha256": "5cf141f14b96df732fbf1a5650e9bbc77d2f4338cca4413e8120911d48e715da"
     },
     "check-numeric.py": {
       "bytes": 3188,

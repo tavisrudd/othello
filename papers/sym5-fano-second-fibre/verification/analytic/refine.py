@@ -81,12 +81,63 @@ def moment_tail(cutoff):
     return Q(4, sigma**2) * gamma_ratio_upper * N**8 * a * Q(root_upper, cutoff**16) * polynomial
 
 
+def exp_lower(x, terms=None):
+    terms = terms or int(4 * x) + 40
+    # Partial Taylor sums of exp at x >= 0 are lower bounds.
+    total, term = Q(0), Q(1)
+    for k in range(terms):
+        total += term
+        term = term * x / (k + 1)
+    return total
+
+
+def exp_upper(x, terms=None):
+    terms = terms or int(4 * x) + 40
+    # For 0 <= x and remainder ratio r < 1: exp(x) <= S_K / (1 - x^(K+1)/(K+1)!).
+    ratio = Q(x)**terms / factorial(terms)
+    require(ratio < 1, "exp upper bound")
+    return exp_lower(x, terms) / (1 - ratio)
+
+
+def log_upper(c, u):
+    require(c < exp_lower(u), "log upper bound")
+    return u
+
+
+def log_lower(c, v):
+    require(exp_upper(v) < c, "log lower bound")
+    return v
+
+
+def coefficient_bounds():
+    """Rational proof of 0 < C < 235 for C = ((log g)'(3))^2 - (log g)''(3)."""
+    pi_lo, pi_hi = Q(314159, 100000), Q(314160, 100000)
+    log_n_hi = log_upper(N, Q("40.2993"))
+    log_2pi_lo = log_lower(2 * pi_lo, Q("1.8378"))
+    log_2pi_hi = log_upper(2 * pi_hi, Q("1.8380"))
+    # Euler's constant: H_n - log n - 1/(2n) < gamma < H_n - log n.
+    n = 1000
+    harmonic = sum(Q(1, k) for k in range(1, n + 1))
+    log_n_upper = log_upper(n, Q("6.90776"))
+    log_n_lower = log_lower(n, Q("6.90775"))
+    gamma_lo = harmonic - log_n_upper - Q(1, 2 * n)
+    gamma_hi = harmonic - log_n_lower
+    log_n_lo = log_lower(N, Q("40.2992"))
+    first_hi = log_n_hi / 2 - 3 * log_2pi_lo - 3 * gamma_lo + Q(5, 2)
+    first_lo = log_n_lo / 2 - 3 * log_2pi_hi - 3 * gamma_hi + Q(5, 2)
+    second_lo, second_hi = pi_lo**2 / 2 - Q(9, 4), pi_hi**2 / 2 - Q(9, 4)
+    require(first_lo > 0 and second_lo > 0, "signs")
+    lo, hi = first_lo**2 - second_hi, first_hi**2 - second_lo
+    require(0 < lo and hi < 235, "coefficient bound")
+    return lo, hi
+
+
 def refine(cutoff, rows, scalar, comparison):
     tlo, thi, _, _ = rows[0]
     dlo, dhi, full_lo, full_hi = rows[2]
     scalar_difference = max(abs(scalar[0] - thi), abs(scalar[1] - tlo))
     moment = moment_tail(cutoff)
-    error = 330 * scalar_difference + moment
+    error = 235 * scalar_difference + moment
     lo, hi = dlo - error, dhi + error
     require(full_lo < lo <= hi < full_hi and 0 < hi-lo < Q("1e-6"), "refinement gate")
     factor_lo, factor_hi = map(Q, comparison["twice_Omega_R"])
@@ -164,7 +215,10 @@ def main():
     results = [refine(10**10, old, scalar, comparison)]
     direct = records(read("direct.cert"), 14600000000, True)
     results.append(refine(14600000000, direct, scalar, comparison))
-    print(json.dumps({"scalar_L": endpoints(*scalar, 19), "results": results,
+    c_lo, c_hi = coefficient_bounds()
+    print(json.dumps({"scalar_L": endpoints(*scalar, 19),
+                      "C_bounds": [str(float(c_lo))[:10], str(float(c_hi))[:10]],
+                      "results": results,
                       "stage_3": target_bands(comparison)}, indent=2))
 
 
