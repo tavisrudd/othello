@@ -110,3 +110,7 @@ rank upper bound remains open.
 The [[file:2026-12-05-referee-revision.md][referee revision report]] records how each of the seven
 referee points was addressed, the citation read depths (Nizioł, Silverman,
 Stacks Tag 0H4M) and the new fricke-hauptmodul replay.
+The [[file:2026-12-05-round-2-revision.md][round-2 revision report]] covers the Fricke exchange of
+the two cycles, the root-number section with the fibre at 9/5, the related-work
+paragraph with ledger row N1, and the Nekovář backup for the condition at
+seven; its [[file:literature-audit.md][literature audit]] records read depths and the search.
