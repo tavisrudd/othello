@@ -1,0 +1,17 @@
+{
+ "field": "F_529 = F_23[i]/(i^2+1)",
+ "steps": [
+  {"t": "9", "fricke": "12", "forward_F23": "1", "siblings": [
+   {"t": "1+7i", "points_F529": 567, "trace_F529": -37},
+   {"t": "1+16i", "points_F529": 567, "trace_F529": -37}
+  ]},
+  {"t": "1", "fricke": "16", "forward_F23": "13", "siblings": [
+   {"t": "9+6i", "points_F529": 493, "trace_F529": 37},
+   {"t": "9+17i", "points_F529": 493, "trace_F529": 37}
+  ]},
+  {"t": "13", "fricke": "3", "forward_F23": "9", "siblings": [
+   {"t": "3+7i", "points_F529": 493, "trace_F529": 37},
+   {"t": "3+16i", "points_F529": 493, "trace_F529": 37}
+  ]}
+ ]
+}
