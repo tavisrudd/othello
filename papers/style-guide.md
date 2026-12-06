@@ -265,6 +265,17 @@ should be evident in the exposition. Choose the right example, warn the reader
 at the right place, describe the difficulty honestly, and arrange the proof so
 that its idea is visible.
 
+### AI assistance disclosure (mandatory)
+
+Every paper carries an unnumbered section titled "AI assistance disclosure"
+immediately before the bibliography, in the standard form used by *Fano
+Surfaces of Cubic Threefolds and a Rank-Two Selmer Group*: which systems
+assisted, with what (proof exploration, literature research, exact
+computation, verification, drafting and revision), and that the author
+checked the results, reviewed all AI-assisted material, and takes
+responsibility for all content. A paper may add one sentence naming tools
+used for exact computation.
+
 ## Literature, novelty, and tone
 
 - Cite the source that proves the statement actually used, preferably at theorem
