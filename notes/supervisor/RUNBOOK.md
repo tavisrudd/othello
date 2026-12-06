@@ -160,6 +160,8 @@ any decision waiting on Tavis.
   they cannot handle: new proof steps, gate-deciding arguments and
   full-context work stay with the worker (or astra); sol/terra get only
   bounded, checkable work, verified by the worker.
+- 2026-12-05: abstracts and README ledes say "We prove", not "This paper
+  proves" (Tavis). Keep paper abstracts in step with README ledes.
 - 2026-12-05: Ergodis kernels take no external GPL code (no msolve, no
   Singular binding or hint); LGPL FLINT is allowed. Exact-algebra kernel
   is ergodis-private C1622.
