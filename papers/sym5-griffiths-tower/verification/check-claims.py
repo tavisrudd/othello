@@ -40,7 +40,8 @@ def statements(text):
 
 def lede(text):
     for old, new in [(r"\mathbf Q", r"\Q"), (r"\mathbf C", r"\C"),
-                     (r"\(", "$"), (r"\)", "$")]:
+                     (r"\(", "$"), (r"\)", "$"), ("$`", "$"), ("`$", "$"),
+                     ("**", "")]:
         text = text.replace(old, new)
     return flat(text)
 
@@ -78,7 +79,7 @@ def main():
                 "artifact size: " + filename)
     readme = (ROOT / "README.md").read_text()
     abstract = paper.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
-    opener = readme.split("\nWe prove ", 1)[1].split("\n\n", 1)[0]
+    opener = readme.replace("\n**We prove ", "\nWe prove ").split("\nWe prove ", 1)[1].split("\n\n", 1)[0]
     checked(lede(abstract).startswith(lede("We prove " + opener)), "abstract/README ledes differ")
     disclosure = paper.split(r"\section*{AI assistance disclosure}")[1].split(r"\bibliographystyle")[0]
     readme_disclosure = readme.split("## AI assistance")[1].split("## Citation")[0]
