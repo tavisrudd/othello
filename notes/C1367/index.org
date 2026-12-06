@@ -1,0 +1,66 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1367
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1354 Stage 2f 2026-12-05; Tavis go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a249a1-201c-74f5-9bd0-9f4a387dcc4c
+:ADDED: [2026-12-05 Sat 21:33]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 21:33]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1367 — Short standalone note: a leading-term comparison for Sym^3 on the Buhler-Schoen-Top cycles at t = 5/2 (q = 1/638976 registered and matched), fast priority stamp
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a249a1-201c-74f5-9bd0-9f496aa8f7b8
+:ADDED: [2026-12-05 Sat 21:33]
+:END:
+
+C1354 (Stages 1-2f, through ce9cb3e81): Sym^3 of 39a at BST t = 5/2 (a = 10/3);
+source term exact; P_*Xi = 6 Pi.Ce(V); finite heights zero; frame orders exact;
+R = 28850.69503841322385966..., error < 5.3e-34; L''(2) certified to ~13 digits
+(Ergodis) and to 100 digits numerically (PARI); certified ratio interval
+[1.5650040064102056, 1.5650040064103066]e-6 with unique registered candidate
+1/638976 = 1/(2^14 3 13) (list registered at 03c07a3d4 before evaluation);
+PARI agreement to 2.3e-44. The registered square-class test failed at 13 and
+was traced to a Tamagawa exponent corrected from Dummigan-Watkins Prop 4.2 after
+the test; all three are recorded.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a249a1-201c-74f5-9bd0-9f482173cd3c
+:ADDED: [2026-12-05 Sat 21:33]
+:END:
+
+Allowed paths: papers/sym3-bst-comparison/ (new; adjust the name if the
+registry requires), notes/C1367/, notes/C1354/ (read), papers/repositories.toml
+and lean/trust/papers.toml (entries for this paper only). Fast priority-stamp
+round modelled on papers/sym5-fano-second-fibre: Makefile release-check,
+verification bundles with root-relative replay, .zenodo.json, README in house
+style, claim ledger skeleton, mandatory AI disclosure in paper and README. Read
+papers/style-guide.md completely first. Content: the comparison with every input
+labelled; the registration timing and the failed-then-corrected test stated
+plainly; what 13 certified digits and 40 numerical digits do and do not show.
+A bounded literature check (Buhler-Schoen-Top, Dummigan-Watkins, Gu) with read
+depth recorded; no priority sentence without a ledger row. Gate: release-check
+passes; export audit findings=0.
+
+* TODO Short standalone note: a leading-term comparison for Sym^3 on the Buhler-Schoen-Top cycles at t = 5/2 (q = 1/638976 registered and matched), fast priority stamp
+:PROPERTIES:
+:ID: org:01a249a1-201c-74f5-9bd0-9f47e3afc59f
+:ADDED: [2026-12-05 Sat 21:33]
+:END:
+
+Outcome: the paper ready for first export.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
