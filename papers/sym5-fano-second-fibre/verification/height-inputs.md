@@ -106,7 +106,7 @@ The diagonal potential $D(s)$, $s=1/u$, is chordal-normalized by
 $D(0)=0$. A regular primitive starts at
 $r=(u-\sqrt{27})^{1/6}=0$, reaches $u=7$, changes from the type-II
 gauge to the infinity gauge, and is matched to the chordal anchor.
-The corrected Chen expression includes
+The Chen expression includes
 $-14580\log|1-27s^2|+82080\log|1-5s^2|$.
 From the same matching state, detours of imaginary heights $1/12$
 and $1/8$ reach $s=2/3$ and $s=1/18$. They establish respectively
@@ -120,7 +120,7 @@ $\left(\begin{smallmatrix}0&-1\\3&-3\end{smallmatrix}\right)$,
 acting on the reciprocal primitive by its transposed fifth symmetric
 power divided by $243$. The elliptic cup is $4$, the period cup is
 $8\pi i$, and the source carries $(2\pi i)^{-3}$.
-The CM value at $u=i\sqrt{27}$ fixes the mixed constant. The corrected
+The CM value at $u=i\sqrt{27}$ fixes the mixed constant. The
 potential includes
 $(4860/\sqrt{27})\log|(u-\sqrt{27})/(u+\sqrt{27})|$.
 The routes from seven through $7+3i,3/2+3i$, and through $4+4i$,

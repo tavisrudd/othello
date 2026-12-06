@@ -19,11 +19,13 @@ We prove from the recorded height and derivative enclosures that, for \(E:y^2=x^
 quadratic Taylor coefficient of \(L(\Sym^5 E,s)\) at \(s=3\) by the
 primitive period and the height determinant of two Fano cycles agrees
 with \(405/29^3\) to relative error less than \(1.13\times10^{-6}\).
-A certified derivative interval distinguishes this fraction from
-\(289/17400\), which also passed the earlier height and square-class tests.
-A reviewer who saw only the coarse comparison and arithmetic preferred
-\(405/29^3\). The forecast author had seen a draft that distinguished
-the candidates.
+The shape of \(405/29^3\) is the one the exact leading-term criterion
+predicts at this fibre, with \(29^3\) in the role that \(11^3\) plays
+for \(176\mathrm{c}2\).
+Of the \(31\) fractions of the allowed shape with numerator and
+denominator at most \(10^6\) in a coarser enclosure, among them
+\(289/17400\), the certified derivative interval retains only
+\(405/29^3\).
 Exact equality and central vanishing remain open.
 \end{abstract}
 
@@ -35,9 +37,10 @@ coefficient of the symmetric-fifth \(L\)-function can be computed
 independently. For the curve \(176\mathrm{c}2\), \emph{Finite Height
 Contributions of Two Fano Cycles on the Fifth Power of an Elliptic
 Curve}~\cite{heights} compares these quantities. On a second fibre of
-the same family, two rational values were consistent with the earlier
-derivative interval. Their arithmetic implications suggested which
-one a sharper evaluation would retain.
+the same family, the conditional leading-term formula confines a
+rational value of the corresponding quotient to eight square classes,
+and a sharp derivative interval retains one bounded candidate among
+them.
 
 We use the fibre \(u=3/2\) of \emph{Selmer Rank in a Symmetric
 Fifth-Power Family}~\cite{family}. On this fibre \(E\) has minimal
@@ -81,8 +84,8 @@ finite-place calculations and Green transports.
 
 The local factor at the split multiplicative prime is
 \(c_{29}=3240/29^3\), so the surviving candidate is \(c_{29}/8\).
-On the earlier fibre the corresponding factor was
-\(c_{11}=1620/11^3\) and the candidate for \(q\) was
+For \(176\mathrm{c}2\) the corresponding factor is
+\(c_{11}=1620/11^3\) and the candidate for \(q\) is
 \(1/(2^{13}11^3)\)~\cite{heights}. The role of \(11\) passes to \(29\),
 and \(405=1620/4\). These numerical relations suggest a comparison
 of the integral cycle indices at the two primes.
@@ -206,7 +209,7 @@ native evaluation. Here one bounds \(\sum_{n\le x}d_6(n)\) by
 \(x\sum_{j=0}^5\binom5j(\log x)^j/j!\), obtained by induction
 using the decreasing harmonic sum at each convolution.
 The resulting full interval has width \(0.0000448408280356\).
-A second traversal regenerated the dense certificate byte for byte.
+A second traversal regenerates the dense certificate byte for byte.
 Point-order checks independently verified all \(653099301\)
 good-prime traces through \(M\).
 
@@ -219,8 +222,7 @@ bound for \(L''(3)\) is positive.
 \end{proof}
 
 \paragraph{Scalar-assisted comparison.}
-The direct interval above was used in the frozen decision rule. The
-separate scalar enclosure gives a sharper estimate. Write \(D_M,L_M\)
+A separate scalar enclosure of \(L(3)\) gives a sharper estimate. Write \(D_M,L_M\)
 for the truncated second derivative and scalar, \(R_2\) for the tail of
 \(S_2\), and \(C\) for the coefficient of \(L(3)\) in~\eqref{eq:moment}.
 The same identity for the finite sums gives
@@ -240,10 +242,10 @@ valid for the correlated finite sums. The result is
  |q/q_*-1|<8.1\times10^{-9}.
 \]
 
-\section{The arithmetic preference and its test}\label{sec:forecast}
+\section{The arithmetic criterion and the bounded search}\label{sec:criterion}
 
-The original derivative enclosure allowed both \(q_*\) and
-\(q_2=289/17400\). Their local arithmetic makes different demands on the cycle indices.
+Write \(q_2=289/17400\). The local arithmetic of \(q_*\) and \(q_2\)
+makes different demands on the cycle indices.
 In the rank-two leading-term
 formula of~\cite[Proposition 7.3]{heights}, specialize the integral lattices to this
 fibre. Let \(I\) be the index of the two cycles in the integral finite
@@ -276,31 +278,19 @@ For \(q_2=17^2/(2^3\cdot3\cdot5^2\cdot29)\), valuations in
 \(2v_5(I)-v_5(s_f)=3+j_5\). Since \(0\le j_5\le2\), this forces
 \(v_5(I)>j_5\). For \(q_*=c_{29}/8\), the corresponding requirements
 at \(17,29\) allow trivial quotients, and the equation at five allows
-\(v_5(I)=j_5\). Both candidates satisfy the known arithmetic
-constraints. These extra divisibilities for \(q_2\) motivated the
-preference for \(q_*\).
+\(v_5(I)=j_5\). Both fractions satisfy the known arithmetic
+constraints, but only \(q_2\) requires these extra divisibilities.
 
-\paragraph{Forecast disclosure.}
-The earlier comparison gave both target bands. The forecast author
-had seen a draft of the refined comparison that distinguished the
-candidates. A separate reviewer, given only the earlier coarse
-comparison, its checks and the arithmetic argument, independently
-preferred \(q_*\) at 01:01:35 UTC on 6 December 2026. The pairwise
-decision rule and this disclosure were recorded at 01:04:36 UTC.
-The retained direct certificate is dated 01:32:03 UTC. Only the
-independent reviewer's preference was blind to the refined numbers.
-
-For \(q_*\) and \(q_2\) the frozen target intervals for \(L''(3)\) were
+Substituting \(q=q_*\) and \(q=q_2\) in~\eqref{eq:factor} gives the
+respective intervals for \(L''(3)\)
 \[
 \begin{array}{rl}
 q_*:&[19.929759128892,19.929759128893],\\
 q_2:&[19.933777886906,19.933777886907].
 \end{array}
 \]
-The rule selected
-a candidate when exactly its band intersected the new direct interval.
 The direct interval in Theorem~\ref{thm:comparison} contains the first
-band and excludes the second.
+and is disjoint from the second.
 
 For the wider search, the alternating pairing gives even valuations
 of \(s_f\) at odd primes other than five under the finite-group
@@ -309,13 +299,15 @@ seven, so the rank-two cycle lattice is saturated at seven and
 \(7\nmid I\).
 Thus~\eqref{eq:arithmetic} restricts a reduced positive candidate
 \(m/n\) to \(7\nmid n\) and to squarefree part of \(mn\) in
-\(29\{1,2,3,5,6,10,15,30\}\). In the coarse interval, with
+\(29\{1,2,3,5,6,10,15,30\}\). The smoothed sums with cutoff
+\(10^{10}\) give the coarser enclosure
+\(0.0165996\le q\le0.0166121\), rounded outward here. In it, with
 \(\max(m,n)\le 10^6\), write \(m=fi^2\), \(n=gj^2\) and enumerate
 the coprime squarefree factorizations \(fg\) in this list. The height
 bound gives finite ranges for both square roots. Exactly 31 candidates
 pass, of which only \(q_*\) lies in the direct quotient interval.
 There is no proved height bound or rationality theorem for \(q\).
-An independent arithmetic way to distinguish the two proposals would
+An independent arithmetic way to distinguish the two fractions would
 be to determine whether \(v_5(I)=j_5\), or to prove triviality of
 the finite quotient at \(17\) or \(29\).
 

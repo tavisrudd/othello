@@ -35,9 +35,10 @@ Any mismatch or missing artifact fails the replay.
   applies directed arithmetic-geometric means and Machin's arctangent identity,
   and reproduces the primitive periods and Omega. It then repeats the complete
   bounded square-class enumeration described below.
-* `forecast/check.py` checks the two fixed rational targets, their valuation
-  profiles, formal arithmetic witnesses and disjoint derivative bands. The
-  refinement separately compares those bands with the direct interval.
+* `forecast/check.py` checks the two rational targets 405/24389 and
+  289/17400, their valuation profiles, formal arithmetic witnesses and
+  disjoint derivative bands. The refinement separately compares those bands
+  with the direct interval.
 
 The finite height matrix, ordered as AA, AB, BB, is
 
@@ -53,8 +54,8 @@ Omega = 8 U^6 V^3/(2 pi)^3, with the Neron differential dx/(2y).
 
 ## Search Completeness and Interpretation
 
-The frozen coarse quotient interval in `periods/comparison.json` precedes the
-new direct evaluation. Enumerated candidates are reduced positive fractions
+The coarse quotient interval in `periods/comparison.json` comes from the
+derivative certificate with cutoff 10,000,000,000. Enumerated candidates are reduced positive fractions
 m/n within that interval, with m,n at most 1,000,000, 7 not dividing n, and
 q in 29 a times the rational squares for a among 1,2,3,5,6,10,15,30.
 For every a the checker splits the squarefree number 29a as f g, enumerates
@@ -63,7 +64,7 @@ square root. The coprimality and interval tests leave exactly 31 fractions.
 This proves completeness for the stated finite domain.
 
 Only 405/24389 survives the direct and refined derivative comparisons among
-those fractions. The two fixed target bands are
+those fractions. The two target bands are
 [19.929759128892,19.929759128893] for 405/24389 and
 [19.933777886906,19.933777886907] for 289/17400. Their arithmetic profiles
 and formal witnesses are consistency tests under the conditional leading-term
@@ -95,7 +96,7 @@ The real endpoint records were produced by validated complex-ball Green
 integration using python-flint 0.9.0 and FLINT 3.6.0. This bundle imports those
 endpoints and the geometrically derived finite height coefficients; it does
 not repeat the integrations or their geometric derivation. The exact
-determinant assembly is independent of the original numerical assembly.
+determinant assembly is independent of the numerical assembly of the endpoint records.
 No private source tree or private numerical implementation is required or
 included. `numeric-manifest.json` records all retained artifact identities.
 

@@ -1,8 +1,8 @@
 {
   "files": {
     "README.md": {
-      "bytes": 6761,
-      "sha256": "866b3bfdddc511b8169599947be7f4e340f993fa455938d7a63b986f7588474f"
+      "bytes": 6813,
+      "sha256": "1866f9f9f0e7322571bf0f24568443cc919d6a25692946eba34717c78b9c0cbb"
     },
     "analytic/archived-derivative.cert": {
       "bytes": 872,
@@ -73,8 +73,8 @@
       "sha256": "1beed83843abf95cd7314620938bc270a3eba7844e2ab51dbadadec8e1736807"
     },
     "height-inputs.md": {
-      "bytes": 8696,
-      "sha256": "1484a62b4c2f98fb5915784998353ccdf90f7e91e7bf33961c030d1b9c2fc386"
+      "bytes": 8676,
+      "sha256": "3c625b9a0918f91766477b7be63a7ec036bafde7ea2c0b6bc304dcd55d6bd8dd"
     },
     "heights/assemble.py": {
       "bytes": 2687,

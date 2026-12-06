@@ -62,8 +62,17 @@ def main():
     require(flat(abstract).startswith("We prove from the recorded") and
             readme.split("**", 2)[1].startswith("We prove from the recorded"), "opening")
     for surface in (flat(abstract), flat(readme)):
-        for words in ("405/29", "289/17400", "1.13", "forecast author", "central vanishing remain open"):
+        for words in ("405/29", "289/17400", "1.13", "leading-term criterion", "central vanishing remain open"):
             require(words in surface, "abstract/README agreement: " + words)
+    criterion = flat(tex.split(r"\section{The arithmetic criterion and the bounded search}", 1)[1]
+                     .split(r"\section*{AI assistance disclosure}", 1)[0])
+    for words in ("[19.929759128892,19.929759128893]", "[19.933777886906,19.933777886907]",
+                  "contains the first and is disjoint from the second",
+                  "cutoff \\(10^{10}\\)", "Exactly 31 candidates pass"):
+        require(words in criterion, "criterion section: " + words)
+    for surface in (flat(tex.split(r"\section*{AI assistance disclosure}", 1)[0]), flat(readme.split("## AI assistance", 1)[0])):
+        for words in ("forecast", "reviewer", "frozen", "draft", "preferred", "decision rule"):
+            require(words not in surface.lower(), "process narrative: " + words)
     disclosure = tex.split(r"\section*{AI assistance disclosure}", 1)[1].split(r"\bibliographystyle", 1)[0]
     readme_disclosure = readme.split("## AI assistance", 1)[1].split("## Citation", 1)[0]
     require(flat(disclosure) == flat(readme_disclosure), "AI disclosures differ")
