@@ -407,3 +407,9 @@ id = "sym5_griffiths_tower"
 dir = "papers/sym5-griffiths-tower"
 main = "sym5_griffiths_tower.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sym5_griffiths_density"
+dir = "papers/sym5-griffiths-density"
+main = "sym5_griffiths_density.tex"
+lane = "cubic-threefolds"

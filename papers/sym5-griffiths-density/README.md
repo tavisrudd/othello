@@ -1,4 +1,4 @@
-# Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves
+# Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q
 
 Tavis Rudd · December 2026
 

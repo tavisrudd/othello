@@ -1,0 +1,20 @@
+{
+  "title": "Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "The symmetric-fifth summand of the Griffiths group of the fifth power of an elliptic curve over Q is infinite-dimensional for a density-one set of curves, via local certificates, 3-isogeny towers of Fano-surface cycles, Chebotarev density and a sieve, with exact finite-field verification.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Griffiths groups",
+    "elliptic curves",
+    "symmetric powers",
+    "isogenies",
+    "algebraic cycles",
+    "Chebotarev density"
+  ]
+}
