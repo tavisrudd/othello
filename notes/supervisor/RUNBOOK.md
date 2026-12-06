@@ -205,3 +205,7 @@ any decision waiting on Tavis.
   exception to the "never in ergodis core" kernel rule, for the converter
   only. The work goes through ergodis-private's own C cards; publishing
   the needed tools stays a fallback for claims no standard format fits.
+- 2026-12-06 (standing): the supervisor keeps papers/summary/README.md
+  (paper rows) and ABSTRACTS.md in step with every paper's abstract and
+  status, as part of each export: update the summary authority, commit,
+  then copy it over ~/src/math-papers/math-papers-summary and commit there.
