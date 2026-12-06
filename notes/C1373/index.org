@@ -1,0 +1,73 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1373
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Astra cross-paper synergy brainstorm item 2, re-derived by Fable in Ergodis C1630, 2026-12-06
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 247275a5-9dc5-4e68-bfe6-51229c4fab0c
+:ID: org:01a24c2a-bd86-70f0-ba93-037d49c2ea10
+:ADDED: [2026-12-06 Sun 09:23]
+:END:
+#+title: C1373 — Prove that half-rate MDS ambient codes admit no transversal cubic phase at distance three
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24c2a-bd86-70f0-ba93-037cd9957f50
+:ADDED: [2026-12-06 Sun 09:23]
+:END:
+
+Origin: an Astra cross-paper brainstorm (2026-12-06) combined the
+Clebsch cubic-phase criterion with the MDS–CSS conductor theorem. Fable
+re-derived both steps while reviewing Ergodis card C1630; nothing has been
+checked beyond that.
+
+Claim. Let a nested CSS code over a prime field of characteristic at least
+five have ambient X-code =L=, a half-rate MDS code, and X-stabilizer space
+=S ⊆ L=. A weighted transversal cubic with weight vector =w= exists exactly
+when =w ⋆ S ⊆ (L^{⋆2})^⊥= (the cubic-phase paper's criterion). For half-rate
+MDS =L= the right side has dimension at most one (the MDS–CSS conductor
+theorem). Distance at least two forces =w= to have full support, so
+multiplication by =w= is injective and =dim S ≤ 1=. A one-dimensional
+full-support =S = ⟨s⟩= admits the logical operator =Z_i^a Z_j^b= with
+=a s_i + b s_j = 0=, which is not a stabilizer because =L^⊥= is MDS of
+distance =n/2 + 1 ≥ 3=. Hence the distance is at most two, consistent with
+the Clebsch =[[22,10,2]]_11= and =[[14,6,2]]_7= codes.
+
+General budget: for full-support cubic weights =dim S ≤ n − dim L^{⋆2}=;
+for codes nondegenerate on the Z side at distance =d= also
+=d − 1 ≤ dim S= (Fable's lower bound, unverified for degenerate codes). So
+=dim L^{⋆2} ≤ n − d + 1=: a transversal cubic-type gate needs a structured
+ambient code with a small Schur square.
+
+Related: [[file:../C1102/index.org][C1102]] (cubic-phase companion note), the MDS–CSS
+transversal-groups paper (lane =ame-lu=, C1224 and C1240).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24c2a-bd86-70f0-ba93-037b392e23eb
+:ADDED: [2026-12-06 Sun 09:23]
+:END:
+
+Allowed paths: this card's folder. No manuscript edit until Tavis decides
+where the result goes.
+
+Gate: a written proof of the claim with every hypothesis explicit
+(characteristic, full support, nondegeneracy), a check against the two
+Clebsch codes, and a literature audit per
+=notes/literature-audit-conventions.md= covering triorthogonal codes, CSS-T
+codes, the XP formalism and divisible-code bounds. Close as a novelty
+failure if prior work states the obstruction.
+
+* TODO Prove the distance-two obstruction and audit its novelty
+:PROPERTIES:
+:ID: org:01a24c2a-bd86-70f0-ba93-037a55bb234a
+:ADDED: [2026-12-06 Sun 09:23]
+:END:
+
+Write the proof, test it on the two Clebsch codes, then run the literature
+audit. Record whether the two-sided budget gives a usable bound beyond the
+MDS case.
