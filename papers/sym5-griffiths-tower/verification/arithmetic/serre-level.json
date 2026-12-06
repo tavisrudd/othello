@@ -1,0 +1,60 @@
+{
+  "frobenius_minus_identity_over_three": {
+    "determinant": 2,
+    "trace": -2
+  },
+  "model": [
+    0,
+    -1,
+    0,
+    3,
+    1
+  ],
+  "parameter": "-729/11",
+  "rows": [
+    {
+      "affine_counts": [
+        2,
+        2,
+        2,
+        1,
+        0,
+        2,
+        0
+      ],
+      "discriminant": -24,
+      "division_roots": [
+        6
+      ],
+      "p": 7,
+      "trace": -2
+    },
+    {
+      "affine_counts": [
+        2,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "discriminant": -36,
+      "division_roots": [
+        0,
+        5,
+        6,
+        12
+      ],
+      "p": 13,
+      "trace": -4
+    }
+  ],
+  "scale": "1512/11"
+}

@@ -1,0 +1,167 @@
+\section{Local classes at 23}
+
+The local argument uses two features of good reduction. Integral cohomology is
+controlled by Frobenius invariants, while the direct cycle specializes with its
+full proper-pushforward multiplicity. The returning branch then inherits a
+nonzero class from the original cycle; the two sibling branches have zero local
+cohomology.
+
+For an elliptic curve $R$ in characteristic different from $7$, write
+$T_R=\Sym^5 T_7(R)(-2)$ and $V_R=T_R\otimes_{\Z_7}\Q_7$. Here the Tate
+module is covariant. Put $T=T_E$.
+
+\begin{lemma}\label{lem:local-h1}\coverage{absent}\imports{local}
+Let $L/\Q_p$ be finite, with $p\ne7$, and let $R/L$ have good reduction.
+Then $H^0(L,V_R)=H^1(L,V_R)=0$, and the connecting map gives a natural
+isomorphism
+\[
+ (V_R/T_R)^{G_L}\xrightarrow{\sim}H^1(L,T_R).
+\]
+Restriction on $H^1(L,T_R)$ to any finite extension of $L$ is injective.
+Also $H^1(L,T_R)=0$ if and only if $(T_R/7T_R)^{G_L}=0$.
+\end{lemma}
+\begin{proof}
+If $q$ is the residue cardinality, the Frobenius eigenvalues on $V_R$ have
+absolute value $q^{1/2}$, so $H^0(L,V_R)=0$. Since
+$V_R^\vee(1)\simeq V_R$, local duality gives $H^2(L,V_R)=0$; the local Euler
+characteristic then gives $H^1(L,V_R)=0$. The long exact sequence for
+$0\to T_R\to V_R\to V_R/T_R\to0$ gives the isomorphism, and restriction
+corresponds to inclusion of invariants. Finally, the $7$-torsion of $V_R/T_R$
+is $T_R/7T_R$, and every nonzero subgroup of this $7$-primary torsion group
+contains nonzero $7$-torsion.
+\end{proof}
+
+\begin{lemma}\label{lem:torsion-free}\coverage{absent}\imports{residual}
+If the Galois closure of a number field $L$ over $\Q$ is solvable, then
+$H^0(L,T/7T)=0$ and $H^1(L,T)$ is torsion-free.
+\end{lemma}
+\begin{proof}
+The image of $G_{\Q}$ on $E[7]$ is $\mathrm{GL}_2(\F_7)$
+\cite{RuddSelmer}. Writing $\widetilde L$ for the normal closure, the image of $G_{\widetilde L}$ is normal with solvable quotient. The perfect group
+$\mathrm{SL}_2(\F_7)$ maps trivially to that quotient; in particular the image
+of $G_L$ contains $-I$. This element acts as $-1$ on $T/7T$, since the
+symmetric power is odd and the determinant twist is unchanged. The invariant
+group therefore vanishes. The long exact sequence for multiplication by $7$
+now gives $H^1(L,T)[7]=0$; its torsion is $7$-primary.
+\end{proof}
+
+Let $t=(\eta(\tau)/\eta(3\tau))^{12}$ and define
+\[
+ J_3(t)=\frac{(t+27)(t+3)^3}{t},\qquad
+ J_1(t)=\frac{(t+27)(t+243)^3}{t^3}.
+\]
+The degree-three family isogeny $\phi_t:R_t\to E_t$ has
+$j(R_t)=J_3(t)$ and $j(E_t)=J_1(t)$ \cite{RuddSelmer,RuddFamily}.
+
+\begin{lemma}\label{lem:moduli}\coverage{absent}\imports{geometry,fricke}
+On $t(t-5)(t+27)\ne0$, the pair $(E_t,\ker\widehat\phi_t)$ defines the
+coarse-moduli coordinate $t$ on $Y_0(3)$, and its quotient is $R_t$.
+The Fricke involution is $t\mapsto729/t$. If $t$ is noncuspidal and
+$J_3(t)\ne0,1728$, the three non-backtracking order-three subgroups on the quotient of the modular pair
+are indexed, equivariantly under every Galois group fixing $t$, by the roots of
+\[
+ g_t(X)=\frac{(X+27)(X+243)^3-J_3(t)X^3}{X-729/t}.
+\]
+\end{lemma}
+\begin{proof}
+The family defines a map on the stated open to $Y_0(3)$, extending to a
+morphism $\mu:\mathbf P^1\to X_0(3)$ of smooth projective curves. Both
+$j\circ\mu=J_1$ and the forgetful map $j$ have degree four, so $\mu$ has
+degree one and is an isomorphism. The identity $J_1(729/t)=J_3(t)$ and the
+birationality of $t\mapsto(J_1(t),J_3(t))$ identify the Fricke involution.
+The four subgroups of order three on the quotient give the four points above
+$J_3(t)$; the Fricke point is the backtracking subgroup. Since the only
+automorphisms of that quotient are $\pm1$, and both preserve every subgroup, distinct
+subgroups give distinct coarse points. Division by the backtracking factor
+therefore gives the stated cubic and its equivariant indexing.
+\end{proof}
+
+Set $w=-729/11$. Then $J_3(w)=j(E)=-199794688/1331$,
+$R_w\simeq E$ over $\Q$, and $w\equiv9\pmod{23}$ \cite{RuddSelmer}.
+
+\begin{lemma}\label{lem:crater}\coverage{absent}\uses{lem:moduli}\evidence{crater}
+The curve $E$ has $21$ points over $\F_{23}$, with Frobenius trace $3$ and
+discriminant $-83$. Starting at $\bar t_0=9$, the unique $\F_{23}$-root
+of each forward cubic gives
+\[
+ \bar t_0=9,\qquad \bar t_1=1,\qquad \bar t_2=13,\qquad \bar t_3=9.
+\]
+At each step the other two roots are distinct conjugates in
+$\F_{529}\setminus\F_{23}$, and the Fricke point is a fourth distinct root
+of the corresponding quartic. The root models at $9,1,13$ are nonsingular
+and have respectively $21,21,27$ points over $\F_{23}$.
+\end{lemma}
+\begin{proof}
+Substitute $9,1,13$ successively in $g_t$. Enumerating its roots in
+$\F_{23}[i]/(i^2+1)$ and testing the omitted Fricke point gives the stated
+factorizations. On each displayed root model the sum of $1+\chi(x^3+Ax+B)$
+over $x\in\F_{23}$, with the point at infinity, gives the indicated count.
+The verification files repeat the modular-root and sibling counts in a
+second presentation of the quadratic field.
+\end{proof}
+
+The half trace \(X_t\) of \eqref{eq:direct-cycle} lives on the root
+equation \eqref{eq:root-model}, including at a nonsplit marking. The
+Fricke twist describes transport to a different quotient curve. It
+introduces no additional twist in the following count.
+
+\begin{lemma}\label{lem:sibling}\coverage{absent}\uses{lem:local-h1,lem:crater}\imports{geometry}\evidence{crater}
+The two nonrational roots of $g_{13}$ modulo $23$ are $3\pm7i$ in
+$\F_{529}$, where $i^2=-1$. At either root $t'$ the model
+\eqref{eq:root-model} is nonsingular and has $493$ points over $\F_{529}$.
+Consequently, if $L/\Q_{23}$ has residue field $\F_{529}$ and $R/L$ has
+good reduction isomorphic to this model, then $H^1(L,T_R)=0$.
+\end{lemma}
+\begin{proof}
+For $y^2=x^3+Ax+B$, the count is
+$530+\sum_{x\in\F_{529}}\chi(x^3+Ax+B)$, with $\chi(0)=0$. The Frobenius trace is $37$, so its eigenvalues
+on $R[7]$ are $3$ and $6$. On $T_R/7T_R$ they are
+$3^a6^{5-a}529^{-2}$ for $0\le a\le5$, namely $3,5,6$ each twice. None is
+$1$; Lemma~\ref{lem:local-h1} applies. The count is for the root
+model itself, independently of whether either marking is rational.
+\end{proof}
+
+\begin{lemma}\label{lem:return}\coverage{absent}\uses{lem:crater}\imports{geometry,smoothness,detector,specialization,neron,fano}
+Let $\mathcal K$ be a number field, $v$ a place with
+$\mathcal K_v=\Q_{23}$, and $t$ a $v$-adic unit with $t\equiv9\pmod v$.
+The direct construction is defined at $t$, $R_t$ has good reduction $R_9$,
+and its cycle $X_t$ extends over $\Z_{23}$ with special fibre
+$\bar X_9=\tfrac12(\bar Z_3+\bar Z_{-3})$. Under the identification of
+Tate modules by reduction,
+\[
+ \operatorname{loc}_v\cl(X_t)=\operatorname{inf}\bigl(\cl(\bar X_9)\bigr)
+ \ne0\quad\text{in }H^1(\Q_{23},T_{R_t}).
+\]
+\end{lemma}
+\begin{proof}
+Hensel's lemma gives the two markings in $\Z_{23}$ with residues $\pm3$.
+At these residues the reduced cubics, incidence double covers and root
+curve are smooth, and the incidence open is nonempty
+(Section~\ref{subsec:local-detector-input}). Smoothness of the proper
+flat models follows from smoothness of the special fibre. The recipe
+scalars are units: \(\theta=6/(s-1)\) reduces to \(3,10\), and
+\(\theta^2+3\theta+9\) to \(4,1\). The incidence open meets the generic
+fibre by flatness. On each smooth generic Fano surface the rational edge
+maps extend by Weil's extension theorem for maps to an abelian variety.
+The source is smooth over the valuation ring and the abelian scheme
+\(\mathcal R\) is its generic fibre's Néron model, so each map extends
+uniquely over \(\Z_{23}\) \cite[\S1.2]{BLR}.
+
+The special Fano surface is geometrically connected and smooth, hence
+geometrically integral \cite{AltmanKleiman}. The incidence open is therefore
+dense, and separatedness identifies the extended edge maps with the reduced
+formulas on the whole special fibre. For the based product map $f^\flat$,
+form the relative image cycle $f^\flat_*[\mathcal S]$ with its pushforward
+multiplicity. Refined pullback commutes with proper pushforward \cite{Stacks},
+and smoothness gives special-fibre multiplicity one. Thus its specialization
+is $(f^\flat_{\rm sp})_*[S_{\rm sp}]$, with no extra component from the
+incidence complement. Inversion, projection by $\Pi$, and half trace commute
+with specialization.
+
+Proper base change and the projected cohomological construction give the
+displayed inflation identity \cite{RuddSelmer}. At $t=w$, the isomorphism
+$\kappa:R_w\simeq E$ has good reduction at $23$ and carries $X_w$ to the
+original cycle $B$. The nonzero local functional on $\cl(B)$
+\cite{RuddSelmer} therefore shows $\cl(\bar X_9)\ne0$. Inflation is injective,
+so the same special class proves the assertion for every such $t$.
+\end{proof}

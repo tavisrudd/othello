@@ -1,0 +1,159 @@
+{
+  "lem:crater": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "crater"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "cf9be038c194728d439dcbf4252cf27ad68f80de12d5aaf888d5e36b165c93db",
+    "uses": [
+      "lem:moduli"
+    ]
+  },
+  "lem:griffiths": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "hodge"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "4a9d93f533432184987a154e91c74e514890445ed586aa809d95830932e8c5d9",
+    "uses": []
+  },
+  "lem:local-h1": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "local"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "d3af562b5a2de2289b77c81197215824e2d5c1de72a1d2249a890734831804c3",
+    "uses": []
+  },
+  "lem:moduli": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "geometry",
+      "fricke"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "75faabc4d727661fbccde511b6ad67b9b2d26948eab83d68dfa73f59ee84a8cc",
+    "uses": []
+  },
+  "lem:return": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "geometry",
+      "smoothness",
+      "detector",
+      "specialization",
+      "neron",
+      "fano"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "1c0f197ea87bfff1c63aeddbb04d45f292a38d0bd90a0f21404997c2e88072fa",
+    "uses": [
+      "lem:crater"
+    ]
+  },
+  "lem:sibling": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "crater"
+    ],
+    "imports": [
+      "geometry"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "551b6095f9da47dc0c8298db1e1c8b008315979bfcb39135ea7a2fb34715ede8",
+    "uses": [
+      "lem:local-h1",
+      "lem:crater"
+    ]
+  },
+  "lem:torsion-free": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "residual"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "a2212238f7f108c1589517be63f0d21d37cf57bf08e0a01a35e7f4b26db67c5b",
+    "uses": []
+  },
+  "lem:transitive": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "3589be3883c7e2245b02767dc4ff33b8f572017452a4e68c6136b59adc4e9cd2",
+    "uses": [
+      "lem:moduli",
+      "prop:level"
+    ]
+  },
+  "prop:level": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "level"
+    ],
+    "imports": [
+      "geometry"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "a8c30cdada2c8878732f365e75155eec8ff43f6b06ec397919ec8bf2c47864a2",
+    "uses": []
+  },
+  "prop:moving": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "geometry"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "1287e633bc2181e3eae0a2b9daa6471fd5be8279a4dcb273f4c2bf9c8f5b6993",
+    "uses": [
+      "lem:local-h1",
+      "lem:sibling",
+      "lem:return",
+      "lem:torsion-free",
+      "lem:transitive",
+      "lem:griffiths"
+    ]
+  },
+  "thm:tower": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "crater",
+      "level"
+    ],
+    "imports": [
+      "geometry",
+      "detector",
+      "residual"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "75fa7a95e7b1035f4f862e1cd5e47398eb0c4ef4998b7d47c6dc61d25f1dce1f",
+    "uses": [
+      "prop:moving",
+      "lem:griffiths",
+      "lem:torsion-free",
+      "lem:return",
+      "lem:transitive"
+    ]
+  }
+}

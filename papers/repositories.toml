@@ -845,3 +845,11 @@ release_output_policy = "immutable-source"
 [[repository.exclude_path]]
 path = "claim-proof-novelty-ledger.md"
 reason = "private proof and priority ledger"
+
+[[repository]]
+name = "sym5-griffiths-tower"
+source = "papers/sym5-griffiths-tower"
+paper_ids = ["sym5_griffiths_tower"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"

@@ -1,0 +1,100 @@
+\section{Independence under conjugation}
+
+We use rational Abel--Jacobi classes to detect algebraic equivalence.
+Their localizations at \(23\) vanish rationally by Lemma~\ref{lem:local-h1}.
+We will first distinguish two \emph{integral} global classes by their
+localizations, and only then pass to rational coefficients.
+
+\begin{lemma}\label{lem:griffiths}\coverage{absent}\imports{hodge}
+Let \(L\) be a number field, and let \(\gamma=\Pi\gamma\) be a
+codimension-three cycle on \(E_L^5\) with coefficients in \(\Z_{(7)}\).
+If a positive multiple of \(\gamma\) is algebraically trivial over
+\(\overline{\Q}\), its class in \(H^1(L,T_E\otimes\Q_7)\) is zero.
+\end{lemma}
+\begin{proof}
+We give the correspondence argument of \cite[proof of Proposition 5.3]{RuddSelmer}. After clearing denominators and
+enlarging \(L\) to a finite extension \(L'\), the multiple is a sum of
+correspondence images of degree-zero divisors on smooth projective
+curves \(C_i\). Applying \(\Pi\) to each correspondence gives a map
+\[
+ H^1(\overline C_i,\Q_7)(-2)\longrightarrow
+ \Pi H^5(\overline E^5,\Q_7)=\Sym^5 V_7(E)(-5),\qquad
+ V_7(E)=T_7(E)\otimes\Q_7.
+\]
+The source in Betti realization has Hodge types \((3,2),(2,3)\).
+Since \(E\) is non-CM, its Hodge group on \(H^1\) is \(\mathrm{SL}_2\),
+whose fifth symmetric power is irreducible in characteristic zero.
+The target has a \((5,0)\) part, so the image of the correspondence is
+zero. Comparison gives the same conclusion in \'etale cohomology.
+After twisting by \((3)\), the map on \(H^1(L',-)\) sends the Kummer
+class of the divisor to the Abel--Jacobi class of its projected image.
+Each summand therefore vanishes. Corestriction after restriction is
+multiplication by \([L':L]\), which gives the conclusion over \(L\).
+\end{proof}
+
+\begin{proposition}\label{prop:moving}\coverage{absent}\uses{lem:local-h1,lem:sibling,lem:return,lem:torsion-free,lem:transitive,lem:griffiths}\imports{geometry}
+For each \(n=3,6,\ldots\) there is a Galois element fixing every
+conjugate of \(B,\beta_3,\ldots,\beta_{n-3}\) and moving the class
+of \(\beta_n\) in \(\Pi\Griff^3(E_{\overline\Q}^5)_{\Q}\).
+\end{proposition}
+\begin{proof}
+Let \(D\) be the compositum of \(\widetilde K_{n-1}\) with the Galois
+closures of all preceding \(F_j\), including \(F_0=\Q\). Over
+\(\widetilde K_{n-1}\), the field \(D\) is obtained by adjoining square
+roots of the conjugates of the earlier \(\Delta_j\), since all conjugates
+of their \(K_j\) already lie in \(\widetilde K_{n-1}\). Thus
+Lemma~\ref{lem:transitive} makes \(g_{t_{n-1}}\) irreducible over \(D\).
+
+Choose a prime \(v\) of \(D\) over \(P_{n-1}\). In \(D_v\) the cubic
+has the linear root giving \(P_n\), and the complementary quadratic factor
+giving \(Q_n\), which may now split. Since the global minimal polynomial
+over \(D\) is still the entire cubic, in \(D(t_n)\) we can select one
+prime over \(v\) for the linear root and another for any irreducible
+factor of the quadratic. Their restrictions to \(K_n\) are \(P_n,Q_n\).
+Lift the two primes to \(\mathfrak P,\mathfrak Q\) in the normal closure
+\(L/\Q\) of \(DF_n\). The extension \(L/D\) is Galois, so there is a
+\(\sigma\in G_D\) with \(\sigma\mathfrak Q=\mathfrak P\).
+
+Write \(y\in H^1(L,T_E)\) for the restriction of \(\cl(\beta_n)\).
+At \(\mathfrak Q\) it is zero by \eqref{eq:local-pair}: first restrict
+the zero class from \((K_n)_{Q_n}\), then apply the transport isomorphism.
+At \(\mathfrak P\) it is nonzero. Indeed the initial class at \(P_n\)
+remains nonzero upon restriction to \(L_{\mathfrak P}\) by
+Lemma~\ref{lem:local-h1}, and transport induces an isomorphism of lattices.
+Functoriality under conjugation gives
+\[
+        \operatorname{loc}_{\mathfrak P}(\sigma y)=0,\qquad
+        \operatorname{loc}_{\mathfrak P}y\ne0.
+\]
+In particular \(\sigma y-y\ne0\) integrally. The field \(L\) lies in
+a multiquadratic extension of the solvable division field
+\(\Q(E'[3^{n+1}])\), obtained by adjoining the conjugates of the finitely
+many transport square roots. Hence its Galois group is solvable.
+Lemma~\ref{lem:torsion-free} gives torsion-freeness of \(H^1(L,T_E)\);
+its map to rational cohomology is injective, since the kernel is
+\(7\)-primary torsion by the exact sequence for \(T_E\subset T_E\otimes\Q_7\).
+Lemma~\ref{lem:griffiths} now shows that \(\sigma\beta_n-\beta_n\)
+is nonzero in the rational Griffiths group. Every earlier conjugate is
+defined over \(D\), and hence fixed by \(\sigma\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tower}]
+The imported detector at \(23\) gives \(\cl(B)\ne0\) over \(\Q\).
+Lemmas~\ref{lem:torsion-free} and~\ref{lem:griffiths} give \(B\ne0\)
+in the rational Griffiths group. A relation with largest positive index
+\(n\) would put \(\beta_n\) in the rational span of the earlier classes.
+Proposition~\ref{prop:moving} fixes that span pointwise and moves
+\(\beta_n\), a contradiction.
+
+Finally a relation by algebraic equivalence over \(\C\) consists of
+finitely many curve correspondences and degree-zero divisors after
+clearing denominators. Spread these data, the relation, and any rational
+equivalences it uses over a finitely generated algebra over a number
+field of definition for the finitely many cycles involved. Shrink to an
+open where the families and divisors specialize. A closed point has
+residue field finite over the number field and yields an algebraic
+equivalence over \(\overline{\Q}\) among the same cycles, up to simultaneous
+conjugacy. Applying the inverse conjugation recovers the excluded
+relation. The degree bound and the solvable closures were obtained in
+the construction of the \(\beta_n\).
+\end{proof}

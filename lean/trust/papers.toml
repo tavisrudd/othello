@@ -401,3 +401,9 @@ id = "sym3_bst_comparison"
 dir = "papers/sym3-bst-comparison"
 main = "sym3-bst-comparison.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sym5_griffiths_tower"
+dir = "papers/sym5-griffiths-tower"
+main = "sym5_griffiths_tower.tex"
+lane = "cubic-threefolds"

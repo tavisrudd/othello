@@ -1,0 +1,19 @@
+{
+  "title": "An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "An isogeny-tower construction of infinitely many independent classes in the Griffiths group of the fifth power of an elliptic curve, with portable exact finite-field certificates.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Griffiths groups",
+    "elliptic curves",
+    "symmetric powers",
+    "isogenies",
+    "algebraic cycles"
+  ]
+}

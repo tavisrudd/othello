@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Griff}{Griff}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\AJ}{AJ}
+\newcommand{\uses}[1]{}
+\newcommand{\coverage}[1]{}
+\newcommand{\imports}[1]{}
+\newcommand{\evidence}[1]{}
+\title{An Infinite-Dimensional Griffiths Group\\ on the Fifth Power of an Elliptic Curve}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the symmetric-fifth summand of the rational Griffiths group
+of the fifth power of the elliptic curve \(176\mathrm{c}2\) is
+infinite-dimensional over each of the base fields \(\overline{\Q}\) and
+\(\C\). We construct independent codimension-three cycles at depths
+\(3,6,9,\ldots\) in a tower of \(3\)-isogenies. The depth-\(N\) cycle is
+defined over a field of degree at most \(2\cdot3^N\) with solvable Galois
+closure. At two primes over \(23\), the same cycle has respectively nonzero
+and zero integral Abel--Jacobi localization. A Galois element fixing all
+earlier cycles exchanges the primes and moves the new class.
+\end{abstract}
+
+\section{Cycles on one elliptic fivefold}
+Let \(E/\Q\) be the non-CM elliptic curve
+\[
+                  y^2=x^3-x^2-77x+289 \qquad (176\mathrm{c}2).
+\]
+For an algebraically closed field \(k\) of characteristic zero, write
+\(\Griff^3(E_k^5)_{\Q}\) for homologically trivial codimension-three
+cycles modulo algebraic equivalence, with rational coefficients. The
+correspondence \(\Pi\) selects the symmetric fifth power of \(H^1(E)\)
+in degree five. The surface cycle \(B\) is the reciprocal Fano cycle
+constructed in \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two
+Selmer Group for the Symmetric Fifth Power of an Elliptic
+Curve}~\cite{RuddSelmer}. We recall both constructions below.
+
+\begin{theorem}\label{thm:tower}\coverage{absent}\uses{prop:moving,lem:griffiths,lem:torsion-free,lem:return,lem:transitive}\imports{geometry,detector,residual}\evidence{crater,level}
+For every positive multiple \(N\) of three there is a homologically
+trivial cycle \(\beta_N=\Pi\beta_N\) on \(E^5\) with coefficients in
+\(\Z_{(7)}\), defined over a number field of degree at most \(2\cdot3^N\)
+with solvable Galois closure. The classes
+\[
+                 B,\quad\beta_3,\quad\beta_6,\quad\beta_9,\quad\ldots
+\]
+are linearly independent in \(\Pi\Griff^3(E^5_k)_{\Q}\) for
+\(k=\overline{\Q}\) and \(k=\C\).
+\end{theorem}
+
+The first new class has a field of definition of degree at most \(54\).
+To construct it we follow a chain of \(3\)-isogenies with two possible
+local behaviours at \(23\). One prime returns to the marked Fano surface
+of the original cycle \(B\). At the other the root elliptic curve has
+\(493\) points over \(\F_{23^2}\), forcing the entire local cohomology group
+to vanish. The Galois closure that defines the new cycle contains primes
+of both kinds over a common prime of the field defining all earlier cycles.
+Conjugation therefore distinguishes the new integral class from its
+translate. Global torsion-freeness preserves this distinction rationally.
+
+In \emph{Selmer Rank in a Symmetric Fifth-Power Family}~\cite{RuddFamily},
+two Fano classes persist as the elliptic curve varies. Here we fix the
+elliptic fivefold and vary the surfaces mapping to it. Shnidman and
+Sweeting construct independent classes on a fixed elliptic cube using a
+\(2\)-isogeny tower, Nori's character eigenspaces and quadratic
+norms~\cite[\S13]{ShnidmanSweeting}. For the odd-degree tower here,
+the comparison of conjugate localizations supplies independence.
+
+\input{imported-geometry}
+\input{local-classes}
+\input{tower}
+\input{independence}
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,16 @@
+{
+  "crater": {
+    "checksum_manifest": "verification/arithmetic/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Finite modular roots, point counts on the root equations, mod-seven eigenvalues, and independent finite-field reconstruction."
+  },
+  "level": {
+    "checksum_manifest": "verification/arithmetic/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Isomorphism to the quotient model, counts at 7 and 13, division roots and the first congruence layer arithmetic."
+  }
+}

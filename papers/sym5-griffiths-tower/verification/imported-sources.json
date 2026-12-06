@@ -1,0 +1,122 @@
+{
+  "detector": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Sign",
+        "matched": "The graph, two rows, root point and rational transport are given in the geometric input.",
+        "requirement": "Keep the same Frobenius graph, edge ordering, normalized root scale and reciprocal half trace."
+      }
+    ],
+    "pinpoint": "Theorem 3.2, Lemmas 3.7–3.8, Proposition 3.9, Tables 1–2, at p=23",
+    "used": "The geometric graph detector on B is the order-seven point (0,6)."
+  },
+  "fano": {
+    "citation": "AltmanKleiman",
+    "conventions": [
+      {
+        "aspect": "Fibre",
+        "matched": "Smoothness is imported for both markings at 23.",
+        "requirement": "Use a smooth cubic threefold at the returning residue."
+      }
+    ],
+    "pinpoint": "(1.4), (1.12), (1.16)(i), (4.2)",
+    "used": "Smoothness and geometric connectedness of Fano surfaces of smooth cubics."
+  },
+  "fricke": {
+    "citation": "RuddFamily",
+    "conventions": [
+      {
+        "aspect": "Parameter",
+        "matched": "The sibling count evaluates the coefficients of R_t itself.",
+        "requirement": "The direct trace has target R_t, before any reciprocal transport."
+      }
+    ],
+    "pinpoint": "§2 and the section on the Fricke involution",
+    "used": "Direct marking trace and the Fricke coordinate t ↦ 729/t."
+  },
+  "geometry": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Normalization",
+        "matched": "The geometric input gives the equations and based product, including the factor t−5.",
+        "requirement": "Use the same root equation, scaling and ordered based edges at both markings."
+      }
+    ],
+    "pinpoint": "§2.1–2.5, Lemma 2.2, Definitions 2.3, 2.5, 2.7, 2.10 and Propositions 2.4, 2.6, 2.11; Theorem 3.2, Step 7",
+    "used": "Pencil, normalized models and maps, based product, projector, cycle descent and transport."
+  },
+  "hodge": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Twist",
+        "matched": "The correspondence and its Kummer realization are both given in the proof.",
+        "requirement": "Compare the two weight-five realizations before twisting by (3)."
+      }
+    ],
+    "pinpoint": "Proof of Proposition 5.3",
+    "used": "Curve correspondences cannot reach the irreducible symmetric-fifth Hodge structure; specialization of a relation from C."
+  },
+  "local": {
+    "citation": "RuddFamily",
+    "conventions": [
+      {
+        "aspect": "Tate twist",
+        "matched": "The local lemma uses exactly that self-dual-up-to-twist representation.",
+        "requirement": "Use the covariant T_7 and twist by −2."
+      }
+    ],
+    "pinpoint": "Away-from-seven local conditions, lemma at good places",
+    "used": "Weight, local duality and Euler characteristic for the good-reduction local lattice; the proof is repeated for finite extensions."
+  },
+  "neron": {
+    "citation": "BLR",
+    "conventions": [
+      {
+        "aspect": "Source",
+        "matched": "The Fano scheme of each marked cubic is smooth and projective over Z_23.",
+        "requirement": "The source of the extended maps must be smooth over the ring."
+      }
+    ],
+    "pinpoint": "§1.2, Proposition 8",
+    "used": "An abelian scheme over the discrete valuation ring is the Néron model of its generic fibre."
+  },
+  "residual": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Curve",
+        "matched": "Global cohomology after transport uses the displayed curve 176c2.",
+        "requirement": "The statement is for 176c2."
+      }
+    ],
+    "pinpoint": "Proposition 4.4",
+    "used": "The residual image on E[7] is GL_2(F_7)."
+  },
+  "smoothness": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Residue",
+        "matched": "The returning prime has completion Q_23 and t reduces to 9.",
+        "requirement": "Both direct markings must have residues 3 and −3."
+      }
+    ],
+    "pinpoint": "Lemma 3.7 at 23, proof of Theorem 3.2, Steps 1 and 7",
+    "used": "Smooth reductions, nonempty incidence opens and the specialization identity."
+  },
+  "specialization": {
+    "citation": "Stacks",
+    "conventions": [
+      {
+        "aspect": "Multiplicity",
+        "matched": "The special surface has multiplicity one and the based map is proper.",
+        "requirement": "Use the fundamental class of the smooth source and proper pushforward."
+      }
+    ],
+    "pinpoint": "Tag 0H4M",
+    "used": "Specialization over a discrete valuation ring commutes with proper pushforward."
+  }
+}
