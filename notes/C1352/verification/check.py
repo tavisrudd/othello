@@ -52,3 +52,28 @@ assert data["coefficient_mod_7"] == 6 and 144*5 == 72*comb(5,2)
 assert json.loads((base/"twist.json").read_text()) == {
     "D": -95, "curve": "4356c2", "minus_symbol_sum": "16", "split": [1,1,1]}
 print("PASS: marked graph logs, good reduction, CM comparison and generator residue")
+
+from fractions import Fraction
+from math import gcd
+
+def ball(s):
+    mid, rad = s.strip("[]").split("+/-")
+    return Fraction(mid.strip() or 0), Fraction(rad.strip())
+
+sep = json.loads((base/"transport.json").read_text())
+hgt = json.loads((base/"height-bound.json").read_text())
+d = sep["clearing_multiple"]
+u,v = sep["separation_a"],sep["separation_q"]
+M = sep["coefficient_bound"]
+assert d==960*6*84 and M==2*d*(hgt["multiplier_abs_lt"]+216)
+assert gcd(u,v)==1 and v>2*M
+center,radius = ball(sep["generator_ratio"])
+assert 2*M*(abs(v*center-u)+v*radius)<1
+center,radius = ball(sep["real_residual"])
+assert 4*d*v*(abs(center)+radius)<1
+# Check the same separation independently from the two rounded input intervals.
+w,ew=ball(sep["real_log_ratio"])
+r,er=ball(sep["generator_ratio"])
+assert 4*d*v*(abs(w+216*r+6588)+ew+216*er)<1
+print("PASS: all bounded rational multiples separated, positive sign, H1 coefficient -3240")
+assert 5*216**2 == 3240*72

@@ -1,0 +1,376 @@
+#+title: Determining the rational sum of the two CM graph intersections
+#+date: 2026-12-05
+
+* Result and method
+:PROPERTIES:
+:ID: org:01a2495e-329c-7504-9fb6-0a13bc921b8a
+:ADDED: [2026-12-05 Sat 20:20]
+:END:
+
+1. *Proved with a finite computation.* For the trace A and normalized
+   graph correspondence of [[file:report.org][the CM report]], the sum
+   x_A in E(Q)⊗Q equals 216P. Here P=(209/4,1089/8) on the minimal
+   model y²=x³−1815x−29282. In particular H₁=−3240 ĥ_{2[O]}(P).
+   The bound on the algebraic intersection below is independent of
+   complex transport. It permits exact reconstruction of its group
+   sum by one separated elliptic logarithm. The closed points of the
+   intersection in characteristic zero are not individually enumerated.
+
+* Bounding the algebraic group sum
+:PROPERTIES:
+:ID: org:01a2495e-329c-7504-9fb6-0a127abd99d9
+:ADDED: [2026-12-05 Sat 20:20]
+:END:
+
+2. *Proved.* Write x_A=mP. Then 960m is an integer and |m|<10³⁰.
+   All heights below are absolute logarithmic heights, normalized by
+   the field degree. Write h for the affine height with a 1 included
+   and ĥ for the canonical height for 2[O].
+
+   Before tensoring with Q, the product of the two graph divisors
+   contracted against 240A defines a point Q₀ over
+   L=Q(√3,√−3): 240 clears both the signed projector and the
+   half-sum. Every conjugate gives the same element in the rational
+   tensor product, since the two markings are traced and conjugation
+   negates the normalized CM graph in both slots. The trace of Q₀
+   down to Q therefore represents 960mP, proving the denominator
+   assertion.
+
+** Removing the base-line translation
+:PROPERTIES:
+:ID: org:01a2495e-329c-7504-9fb6-0a1150ec3189
+:ADDED: [2026-12-05 Sat 20:20]
+:END:
+
+   On either smooth marked Fano surface write F=(F_i) for the five
+   positive-quotient images of the unbased edge maps. Translating
+   this map by any point b in E⁵ leaves the signed-symmetric
+   contracted Albanese sum unchanged. To see this, form the same
+   pushforward and two divisor intersections universally over the
+   translation parameter b. Pushforward to E⁵_b × E in codimension
+   one gives a line bundle. Its restrictions, after subtraction of
+   the restriction at zero, induce a homomorphism E⁵ → Pic⁰(E).
+   The H¹⊗H¹ component of that divisor detects the homomorphism
+   faithfully. Before graph contraction its cross term pairs the
+   varying surface with a symmetric fifth tensor. Test on pure
+   powers ξ⊗⁵, which span in characteristic zero. The addition law
+   in each slot pulls ξ back to F_i^*ξ + pr_i^*ξ. A term of base
+   degree one thus integrates four of the F_i^*ξ over the surface.
+   Each such integral is zero: Paper B, graph theorem, proof Step 3
+   (minimal-class cup formula), writes it as products of alternating
+   pairings; all four factors have the same elliptic letter ξ pulled
+   through the common isogeny. Paper B's edge pullback formula makes
+   their polarization pairings zero. This kills the cross term,
+   hence the homomorphism. It applies to the based star, to its
+   inverse, and after the isogeny; the based and unbased sums agree.
+
+** A proper representative on six affine coordinates
+:PROPERTIES:
+:ID: org:01a2495e-329c-7504-9fb6-0a10c6a0fb5b
+:ADDED: [2026-12-05 Sat 20:20]
+:END:
+
+   Transpose the five single-slot projectors onto the two normalized
+   graph classes and the fifth Albanese map. They act identically
+   there. Only the signed permutation average remains on the star.
+   Move the two divisor factors separately. On E² the normalized
+   γ graph is the difference of the fibres of three maps to E:
+   (X,Y) ↦ Y−γX with coefficient one, X with coefficient −3,
+   and Y with coefficient −1. Indeed restriction to the axes
+   removes γ^*[O] and [O]; the kernel of γ sums to zero. In CH
+   with rational coefficients any fibre over a torsion point is
+   linearly equivalent to the fibre over O, since its difference
+   is pulled back from a torsion element of Pic⁰(E). For each
+   product choose two general torsion values. They exist since
+   E²_tors is Zariski dense. A nondominant map S → E² misses the
+   chosen pair. For a dominant map the inverse images are reduced
+   isolated points, by generic smoothness in characteristic zero.
+   The images of the complement of any fixed dense chart and of
+   its ramification locus have dimension at most one. Avoid them
+   for both signs of both torsion values. This permits using just
+   the two x-coordinate fibre equations on the chosen chart;
+   their other sign choices only increase our bounds.
+
+   Use a Grassmann chart of lines, two pivot columns and six
+   entries t₁,…,t₆ for a 2 by 5 matrix, eliminating the sixth
+   ambient coordinate by the sum-zero hyperplane. A line lies
+   on the cubic when the four binary cubic coefficients vanish,
+   of degrees at most three. For each edge take Paper B's five
+   linear forms (v,w,q,y,h)=(L_y,L_w,t x,y,w_old) on the line.
+   Using u=q/w as line coordinate, write v/w=V₀+V₁u,
+   y/w=Y₀+Y₁u and h/w=H₀+H₁u. Each coefficient is a ratio of
+   two two-row minors. This chart and V₁≠0 are generic: hyperplanes
+   through the base line project to lines in its quotient plane.
+   The general such hyperplane cuts a smooth cubic surface containing
+   the base line (Bertini away from it; on it the two restrictions
+   of the transverse conic form and the remaining transverse
+   coefficient have no common zero by smoothness of the cubic).
+   More explicitly, tangency at a point of the base line forces
+   the chosen hyperplane to be its tangent hyperplane; these form
+   at most a curve in the dual plane. A smooth cubic surface has
+   lines skew to the base line; each projects onto the chosen line
+   in the plane. Thus the projected line is general. The same
+   argument applies to every conjugate edge and finitely many such
+   dense opens intersect on the irreducible Fano surface.
+
+   The conic cuts this line at the roots of u²=V₀+V₁u. On the
+   smaller root model R=[−16335,790614] the corresponding points
+   have coordinates (x_c+x_s u², y_s(h/w+u y/w)). Summing them
+   by a chord gives the edge on R:
+   #+begin_example
+   l = y_s (H₁+Y₀+Y₁ V₁)/(x_s V₁)
+   b = y_s (H₀+Y₁ V₀) − l (x_c+x_s V₀)
+   x = l² − (2 x_c+x_s(2 V₀+V₁²)),       y = −l x−b.
+   #+end_example
+   At s=±3√3 the three quotient constants are computed from the
+   cubic f in Paper B §2 and checked in =verification/charts.py=.
+   On this root model the kernel of the three-isogeny has x₀=99.
+   With W=x+26136/(x−99)+574992/(x−99)², its map to E is
+   (W/9,y W′/27). The derivative follows from the normalized
+   Vélu pullback of the invariant differential. The isomorphism
+   E→R scales coordinates by (√−3)² and (√−3)³, up to a simultaneous
+   choice of sign of the CM endomorphism. Following it by the same
+   isogeny gives γ. Thus for two distinct edges the x-coordinate
+   of F_j−γF_i is ((Y_j+Y_{γi})/(X_j−X_{γi}))²−X_j−X_{γi}.
+   Its denominator is generically nonzero by the independent
+   label vectors in Paper B's edge pullback formula.
+
+** Uniform bounds, independent of the translating torsion
+:PROPERTIES:
+:ID: org:01a2495e-329c-7504-9fb6-0a0fedb542b4
+:ADDED: [2026-12-05 Sat 20:20]
+:END:
+
+   For this minimal E the usual homogeneous doubling polynomials are
+   F=X⁴−2aX²Y²−8bXY³+a²Y⁴ and G=4X³Y+4aXY³+4bY⁴. They have no
+   common projective root by nonsingularity. The row-sum upper bound
+   gives h(x(2Q)) ≤ 4h(x(Q))+16. For the reverse inequality, the
+   integral 8 by 8 Sylvester matrix of (F,G) has nonzero
+   determinant r. The adjugate expresses both rX⁷ and rY⁷ as
+   integral cubic multiples of F,G. Its entries have absolute
+   value at most 7!(3400000)⁷. The archimedean sum of the eight
+   corresponding monomials costs less than exp(130) including
+   these entries, the nonarchimedean norm costs at most one, and
+   the r factors cancel by the product formula. Thus
+   h(x(2Q)) ≥ 4h(x(Q))−130. Telescoping gives
+   |h(x(Q))−ĥ(Q)|<44 for every Q over every number field (use
+   x(O)=∞ with height zero). In particular h(x(T))<44 for
+   torsion. Three exact doublings of P give a reduced fraction
+   whose larger numerator or denominator has 257 bits. Hence
+   ĥ(P) ≥ (256 log 2−44)/64 > 1.
+
+   To bound the degrees and coefficients of the six equations, keep
+   a numerator and denominator without cancellation. Give a chart
+   variable or constant weight one. Addition, subtraction, division
+   and multiplication produce weight equal to the sum of the two
+   weights. Both resulting polynomials have degree at most the
+   weight w. For their joint coefficients use the greater of 1 and
+   the two polynomial ℓ¹ norms at archimedean places and the max
+   norm elsewhere. Its normalized logarithm is bounded by 1001w:
+   each leaf has height <1000, products multiply local norms, and
+   a sum costs at most another factor 2 at infinity. This includes
+   x(T), all constants of the isogenies and the five linear forms.
+   In detail, the row coefficients are sums of terms from the two
+   half-sums and three differences defining the forms; substitution
+   of the eliminated label only adds or subtracts a copy of a row.
+   Their heights are <1000 by the expressions t=6/(s−1), (t+3),
+   1/2 and 3 and the elementary height inequalities. Both
+   conjugate triples of quotient chart constants have denominators and
+   conjugate numerators <10³⁰, as checked separately.
+   Each row form has at most seven affine monomials including its
+   constant. Treating each coefficient-times-variable as weight two
+   gives the majorant 14.
+
+   The four cubic equations have coefficient height <1001·10000
+   apiece: expanding a coefficient of the binary cubic uses at
+   most three products of three ambient row forms per polarization
+   term for pure cubes, or three for a mixed triple; each of the
+   six ambient row entries has at most five variable or constant
+   summands, and the cubic is the sum of six cubes and ten marked
+   triples. Using the unexpanded sums gives weight below 10000.
+   The six-minor and chord operations above give D=188083 as a
+   common degree bound for the two additional equations; the
+   numerator for the fifth image coordinate has rational-expression
+   weight 5862, including its denominator. The sign of the slope
+   and the choice of distinct edge labels leave these bounds unchanged.
+   =verification/height-bound.py= implements precisely these weight
+   recurrences. Its joint height bound H sums the six individual
+   bounds, so it also applies when different coefficients dominate
+   at different places. The weights of (x,y) on R are (1464,3039);
+   the weight of x(φf_i) is 5862. Substitution gives the following
+   conservative bounds, in natural logarithms for heights.
+
+   | Quantity | Upper bound |
+   |----------+-------------|
+   | Degree product B | 2865392406009 |
+   | Joint coefficient height H | 1129626498 |
+   | Affine height of a line | 19420939202743862703108 |
+   | Height of x of its fifth image | 113845545606484523171486958 |
+   | Sum of absolute point multiplicities | 34384708872108000 |
+
+   By affine Bézout there are at most B=3⁴D² isolated solutions.
+   Krick–Pardo–Sombra, Corollary 2.11 and its last display on p. 25,
+   bounds h(V(f₁,…,f₆)) by
+   (H Σ_i 1/d_i + 12 log 7) ∏_i d_i for six polynomials over
+   the algebraic numbers of positive degrees d_i in six variables.
+   Thus each isolated solution has height at most (6H+24)B. Its point height
+   dominates the usual affine max height. Its variety height sums
+   nonnegative component heights, so components in chart denominators
+   cause no difficulty. Substituting a point into the fifth x-map
+   bounds the height of its image by 5862((6H+24)B+1001). Each
+   graph pair has sum of absolute coefficients 5². Allow two signs
+   for the Ceresa difference, two markings and 120 permutations,
+   even discarding the averaging denominators in an upper bound.
+   The degree-zero projection in the fifth slot only subtracts O.
+   The triangle inequality for the seminorm √ĥ on E(Qbar)⊗Q now
+   bounds |m|√ĥ(P) by 2·2·120·25·B times the square root of
+   the fifth-coordinate height bound plus 44 inside the root.
+   The exact integer comparison is <10³⁰ after using ĥ(P)>1.
+
+   Source depth: Krick, Pardo and Sombra, /Sharp estimates for the
+   arithmetic Nullstellensatz/, partial, §§1.1.2, 1.2.3–4 and
+   Corollary 2.11. [[https://www.maia.ub.edu/~sombra/publications/arith-nss/maino.pdf][Author's text]].
+
+* Identifying the group sum in the complex torus
+:PROPERTIES:
+:ID: org:01a2495e-329c-7504-9fb6-0a0eb8fe8c88
+:ADDED: [2026-12-05 Sat 20:20]
+:END:
+
+3. *Proved with ball arithmetic.* Use the heights note's full-trace
+   geometric source, primitive derivatives and rescaled local gauge
+   (sections “Degree bound for the geometric source”, “Continuation
+   and error bounds” and the type-II diagonal Haar comparison).
+   More precisely, over the punctured complex u-disc put
+   H_Z=H¹(E_u,Z), Λ=(H_Z⊗⁵)^{S₅} in flat word coordinates.
+   We identify its third Tate twist with this real lattice by
+   dividing by (2πi)³. Its Jacobian is the quotient by Λ and
+   F⁰=F³ before twisting. Each surface-minus-inverse is integrally
+   null-homologous on the fifth power (inversion fixes its even
+   homology and that homology is torsion-free). Choose bounding
+   chains locally. Summing the chains for the two markings,
+   applying the integral single-slot projectors and the signed
+   sum of the 120 permutations gives a lift for 240A with
+   monodromy differences in Λ. This construction produces integral
+   symmetric jumps directly, before taking the Jacobian quotient.
+
+   In the filtered comparison of §§5.1–5.2 of the heights manuscript,
+   each of the three eliminations changes the geometric representative
+   only by ∇β for β∈F³. Add the evaluations of β to its primitive;
+   this preserves the section in the Jacobian and yields exactly
+   the stipulated forcing term. On the good cover r⁶=u−√27 add the
+   equivariant polar section in F⁰ of Proposition 5.33. Its regular
+   source has a unique primitive with value zero at the origin.
+   A deck transform fixes that value and transforms the derivative
+   equivariantly, so the translation part of its monodromy vanishes.
+   The geometric regular primitive and this zero-origin solution now
+   integrate the same differential. Their difference is a flat
+   constant c modulo F⁰. Since the former has jumps in (1/240)Λ,
+   the constant 240(M−1)c belongs modulo a period to F⁰ on the disc.
+   The intersection of all its F⁰ spaces is zero: these are binary
+   quintics divisible by the cube of the varying Hodge line, and
+   two distinct such lines suffice. Local holomorphicity gives a
+   single period on the disc (equivalently use the countably many
+   period translates and the identity theorem). Here the elliptic
+   family has nonconstant j. Thus 240(M−1)c lies in Λ.
+
+   M has order six and no eigenvalue 1, since the elliptic weights
+   ±1 give fifth-power weights ±1,±3,±5 on a primitive sixth root.
+   Thus Σ_{j=0}⁵Mʲ=0 and 6 is an integral group-ring multiple of
+   M−1. In particular 1440c is integral. At the CM point contraction
+   of an integral tensor by the two integral normalized graphs is
+   integral. There is no new symmetrizer denominator here, as the
+   input tensor is already symmetric. Multiplication by 1440
+   therefore makes the zero-origin contraction agree with the
+   geometric one in the elliptic torus. Every torsion ambiguity
+   of the integral representative Q₀ over L in Statement 2 is
+   killed by 84: 97 splits completely in L and reduction injects
+   torsion into E(F₉₇), since the formal logarithm is an isomorphism
+   on the first formal group at this unramified odd prime. Hence,
+   with D₀=960·6·84, the contracted complex log multiplied by D₀
+   represents (D₀m)P up to the overall symplectic orientation.
+   Explicitly 4Q₀ differs from [960m]P by a torsion point of E(L),
+   and 960·6 is divisible by 1440. The subsequent factor 84 kills
+   that torsion while preserving integrality of the period shift.
+
+   In the regular u-frame let X=u², T=X−5, L=5X−729, M=L+27T,
+   S=1000. The geometric primitive derivative in coordinate j is
+   u P_*(X) p^(5−j)q^j/(S⁵(2πi)³ M), with
+   P_*(X)=11664T⁵ C(L/T) and C(z)=z⁵+287z⁴+13810z³+
+   278550z²+1792125z+1366875. The paired first- and second-kind
+   period rows solve the matrix equation displayed in §5.2 of
+   the heights manuscript. The pin includes both that equation
+   and the Cauchy recurrences for its discs; see the verification
+   README for exact commands that regenerate the enclosures.
+
+   The transported first-kind periods in the scaled frame are p,q.
+   Write e=(p,q), f=conjugate(e), δ=p conjugate(q)−q conjugate(p),
+   and v=Σ c_j S(e^(5−j)f^j) in the ten-word averaging convention
+   (in general the denominator is binom(5,j)). At the CM point
+   these are eigenvectors for γ. The normalized graph pair in this basis gives Γf=−12 S(e²f³)/δ², so Γᵗ S(e²f³)=−(6/5)δ² f;
+   all higher-weight pairs contract to zero, and the holomorphic
+   component vanishes in the elliptic Jacobian. The elliptic log
+   coordinate on flat cochains (a,b) is pb−qa up to sign, with
+   period lattice generated by p,q. The scaled model has Weierstrass
+   coordinate scale 18(X−5)/1000 relative to the minimal curve,
+   where X=u²=−27. Thus the logarithm for dx/y on the minimal
+   model is, up to orientation,
+   Z=−(6/5)·(−576/1000)·δ³ c₃.
+
+   The real period for dx/y on the identity component is
+   Ω₀=4K(k)/√(e₁−e₃), with e₁=11+22√3, e₂=−22, e₃=11−22√3
+   and elliptic parameter k=(e₂−e₃)/(e₁−e₃). Write
+   t²=(e₁−e₃)/(209/4−e₃) with t>0. In this orientation the
+   elliptic log of P divided by Ω₀ is
+   r_P=1−t R_F(1−t²,1−kt²,1)/(2K(k)), by integration from
+   infinity on the positive-y branch. The real part of any elliptic
+   period is a half-integral multiple of Ω₀ (add its conjugate).
+   Statement 2 and the comparison of integral lifts therefore give
+   2D₀(m r_P ± Re Z/Ω₀) ∈ Z for one choice of sign.
+
+   =verification/transport.py= uses validated Taylor discs first
+   from the type-II regular origin to u=7, then along
+   7 → 7+3i → i√27, with both endpoints enclosed. It checks
+   Re Z/Ω₀+216 r_P+6588 in a ball of radius less than
+   1/(4D₀q), where a/q is the reduced approximant in the certificate:
+   the ball is centered at zero with radius at most 1.52·10⁻⁷⁰,
+   and the threshold exceeds 5.73·10⁻⁴⁹. The primitive real
+   period Ω₀ for dx/y used here differs from the full real Néron
+   period Ω_E in the leading-term statement by the component count
+   and the differential factor. Here E(R) has two components and
+   the Néron differential is dx/(2y), so these factors cancel. The quadrature is
+   performed on the geometric primitive, independently of the
+   point whose elliptic logarithm is compared.
+
+   Here is the finite separation argument. Set M₀=2D₀(10³⁰+216).
+   Direct interval checks give q>2M₀ and 2M₀|q r_P−a|<1.
+   For 0<|n|≤M₀, coprimality gives distance at least 1/q from
+   na/q to an integer. Consequently the distance of n r_P
+   from an integer exceeds 1/(2q). Taking n=2D₀(m±216), the
+   preceding log comparison forces this distance below 1/(2q)
+   for one of the signs. Thus m=±216. The independent evaluation
+   of both graphs over F₉₇ gives m≡6 (mod 7), selecting +216.
+   This proves Statement 1, including the sign in Paper B's edge
+   convention. The exact group-law coordinates of [216]P can be
+   regenerated from the four signed hexadecimal coordinate integers
+   defined in =verification/group-sum.py= and checked by their
+   combined SHA-256 digest.
+
+* Closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a2495e-329c-7504-9fb6-0a0d16419f66
+:ADDED: [2026-12-05 Sat 20:20]
+:END:
+
+- Settled: the two possible overall orientations of the complex
+  comparison are separated already at one good prime. The bounded
+  denominator and geometric height bound rule out every other
+  rational coefficient, including large multiples invisible at 97.
+- Settled: the arbitrary real constant allowed in a Green-height
+  difference can affect the CM point before tensoring with Q.
+  The local integral monodromy at the type-II fibre bounds and
+  kills it after the displayed multiplication.
+- Open beyond this computation: the factorization 216=6³ follows
+  numerically from the exact integer, but the proof does not
+  explain it by a degree-six map or three successive divisibilities.
+  Neither higher-level eigencycle height is measured here.
