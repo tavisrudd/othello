@@ -1,0 +1,298 @@
+#+title: Independent referee report: finite heights for the symmetric fifth power of 176c2
+#+date: 2026-12-05
+
+* Recommendation and scope
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71c4ee84db75
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+My recommendation is minor revision on the arithmetic and logical-scope issues examined here, with the computational supplement and the essential unpublished inputs still requiring the journal's normal independent verification. I do not identify a demonstrated fatal mathematical gap in the PDF. Several integral arguments deserve clearer statements and a more accessible verification record, but these requests should not be confused with a counterexample or a missing argument that the manuscript already supplies.
+
+This is a fresh, independent report on the complete 118-page PDF entitled /Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve/, by Tavis Rudd, dated December 2026. The PDF reviewed was:
+
+=/home/tavis/src/othello/papers/sym5-fano-heights/sym5_fano_heights.pdf=
+
+Its SHA-256, independently checked, is:
+
+=6aef07edd443697f1615b0f75de45df53eae349c5a0faa05271c78bb27605e4c=
+
+I read the complete PDF, including the references. I did not read the manuscript source, other project documents, previous reports, project history, the computational supplement, or the cited papers. No other agent was consulted. The substantive review is therefore PDF-only: I assess the arguments and dependency statements presented here, rather than claiming to have independently established the imported theorems or replayed the retained certificates. A few exact arithmetic checks described below were independently calculated from numbers printed in the PDF.
+
+The principal emphasis of this report is Section 7, the distinction between bounded recognition and exact arithmetic identification, and the separate fixed-model and exponent-bound arguments. The discussion also addresses the geometric and analytic architecture on which those conclusions depend.
+
+* Summary and significance
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71c3486d777c
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The paper studies two explicit codimension-three cycles on the fifth power of the elliptic curve 176c2. It gives a normalization of their rational sum-divisor functions, computes the finite contribution to the height matrix, identifies archimedean heights by transporting normal functions, and compares the resulting determinant with the central quadratic coefficient of the primitive symmetric-fifth L-function. The finite matrix has only one nonzero entry, namely (496/45) log 11 in the second diagonal. The resulting determinant is approximately 128422088.586074980635.
+
+The arithmetic part develops information that is considerably stronger than a numerical match alone: rational finite local conditions for the named classes at coefficient primes 2, 3 and 5; specified divisibilities at 2 and 3; an elliptic bound on their residual images at 5; a specialization detecting the first cycle modulo 5; and a computation of the index between the primal and dual five-adic Selmer lattices. Under finiteness it also obtains square order of the five-primary Bloch–Kato quotient. The normalized leading-term formula is then expressed as a conditional identity involving the remaining cycle index, the dyadic volume, the dyadic dual index and the finite group orders.
+
+If the imported results and computer-assisted steps withstand independent checking, this is a substantial contribution. A height calculation for a rank-two space of higher cycles in this Hodge-theoretic range is valuable. The manuscript is also unusually explicit about the normalization problem: scalar changes move contributions between places, and a correct differential equation alone does not fix an absolute height. Much of Section 5 is devoted to precisely those issues.
+
+The paper does not prove that the real quotient is rational or equal to the proposed value. Its abstract, status table, conditional arithmetic proposition and concluding problem consistently retain those questions. The claim should continue to be presented in that form.
+
+* General assessment of the proof architecture
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71c2548edacf
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The finite-place calculation in Section 2 has a coherent sequence: identify the signed projector and divisor, fix a scalar convention, establish the dyadic valuation statement, identify the weighted Tate cells at 11, and count their signed contributions. The factors from the four marking pairs, symmetrization, the 32-sheet abscissa quotient and probability Haar measure are explained rather than left implicit. Lemma 2.5 supplies a useful local multiplicity argument that explicitly counts lengths, including inseparable residue maps. The independent counters share the geometric cells, a limitation the paper correctly states.
+
+The continuation argument is not presented merely as a fit to a differential equation. Comparison 1 obtains a degree bound and an integral denominator for the geometric source, while Section 5.2 uses the geometric Betti class to supply existence of an exactly compatible solution before applying interval isolation. In particular, the small fixed-source residual is explicitly not used as a proof of exact monodromy compatibility. This distinction is essential and should survive any shortening of the paper.
+
+For the mixed height, the primitive family frame, its arithmetic correction and the absolute complex comparison have separate arguments. The local content tests at 2, 3 and 7 are needed in addition to the order at 11. For the diagonal heights, the chordal anchor, type-II residue, arithmetic supports and Tate profile comparisons are likewise treated separately. Propositions 5.39 and 5.40 address the closed dyadic disk and both anchor limits; the claim is not supported merely by a computation on one strict open disk. The finite-flat kernel arguments also address more than the geometric points of a characteristic-two torsion group.
+
+The amount of geometry imported or proved to justify these continuations is very large. I regard the PDF as giving arguments for these comparisons, not as replacing them by the final decimal agreement. A journal referee or specialist checking those geometric arguments must still verify the exact hypotheses of the cited logarithmic Picard, tropical intersection and filtered comparison results. My report does not certify these external results from their citations alone.
+
+Section 3 is an additional source-Jacobian route, with an unevaluated elliptic correction and an uncompleted comparison between an algebraic theta section and a fitted complex section. It is explicitly excluded from the Section 5 transport. Its incomplete numerical evaluation consequently is not a gap in Proposition 5.44. It must not be described as an already completed independent numerical verification of that proposition.
+
+* Rational local membership and integral divisibility
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71c18aed72ac
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+** Rational membership at the coefficient prime
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71c05a11534e
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+Proposition 7.1 makes the distinction between rational finite conditions and integral divisibility correctly. At 3 and 5 it uses good reduction of the elliptic fifth power and a cited cycle-class theorem. At 2 it first passes to a finite Galois extension with good reduction and then descends the vanishing in crystalline period cohomology by restriction and corestriction. The latter composition is multiplication by the finite extension degree on a rational vector space. This does not require that degree to be a two-adic unit. Nor does the assertion Dcris(V2) = 0 imply that the finite subgroup itself is zero: the exponential and the tangent space have a separate role.
+
+At primes different from the coefficient prime, the proof uses rational self-duality, local duality and absence of invariants to make the entire rational degree-one local group vanish. The stated reasons for the absence of invariants distinguish good reduction, wild inertia at 2, and the Tate invariant line at 11. This is an argument for all required places, rather than an assertion of good reduction only at the coefficient prime.
+
+The application of Nizioł is important enough to deserve a short explicit statement of the precise result used, including the cycle group and the finite condition. The PDF identifies the smooth proper model, rational coefficients and codimension, and I do not treat the mere fact that this is an imported theorem as a gap. A more explicit formulation would make independent checking much easier.
+
+** Division at two
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71bf44f8c1e0
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The division by two is not inferred simply from the word “trace.” The proof first constructs an integral projected class over the quadratic marking field and explains why its rational class is invariant. It then deals with the obstruction to integral invariance: the torsion is killed by two, its two residual directions are exchanged by the marking involution, and on that module the kernel of the norm equals the image of the difference operator. Subtracting torsion produces an invariant lift. Inflation–restriction, using the vanishing of the integral invariants, then descends it; corestriction of its restriction is twice the descended class.
+
+This is the necessary order of operations. Descent of a rational invariant alone would not establish the claimed integral division. The argument is compressed, however. I recommend isolating the elementary descent statement as a short lemma, with the torsion module and the two actions displayed. This is a request for detail, not a finding that the obstruction was ignored.
+
+** The two divisions at three
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71be33aebd42
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The two factors of three have different origins. The first comes from the index-three root-star image and the rank-four residual image after the elliptic three-isogeny. The Smith-basis discussion on page 102 explains why the exterior fifth-power map is divisible by three and identifies the relevant quotient after division.
+
+The second division uses the vanishing of an invariant class in a label-valued residual cohomology group, followed by a quadratic Kummer argument. The translation correction is not merely asserted to vanish: the text explains that the four-homology class carries two kernel letters and is killed by the one-kernel quotient. The invariant label module then has no A5-fixed vectors. Finally, over Q(i), the anti-invariant localized units modulo cubes vanish because the Gaussian integers are principal, the three allowed primes each have a unique prime above them, and the finite unit group contributes nothing modulo cubes.
+
+The passage from the divided integral class to its preimage in the pure residual line is the hardest integral step in Proposition 7.1. I recommend a commutative diagram recording the divided coefficient map, the one-kernel quotient, the pure-line inclusion, reduction modulo three and corestriction. It would prevent readers from mistakenly interpreting divisibility of a coefficient map as automatic divisibility of every integral cohomology class. The PDF supplies additional cohomological and symmetry arguments precisely because this inference would otherwise be insufficient.
+
+With inverse-image finite conditions, division of an integral lift whose rational image is finite remains rationally finite. The proof uses that convention consistently. The resulting lower bounds combine to 4 times 9 times 5 = 180 for the total cycle index, when the stated global basis and finite-product hypotheses hold.
+
+* The five-primary descent and specialization
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71bd950d08b8
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+** The elliptic Selmer bound
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71bc37c38630
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The argument at five first obtains the pure fifth-power residual module from a cyclic permutation action on the tensor realization. It uses the invertibility of Frobenius minus one at 23 to choose a unique normalized cocycle; this makes the passage from invariance of a cohomology class to invariance of cocycle values legitimate. The nonconstant word-orbit sums disappear in the symmetric quotient. The pure module is identified with the five-torsion of the quadratic twist D = E^(5).
+
+The local conditions on the resulting elliptic classes are then considered separately. In particular, the discussion at 11 uses the top monomial coefficient to test the pure inertia coinvariant. This addresses a real potential problem: ambient integral inertia torsion does not by itself justify an unramified preimage in a residual submodule. The proof does not simply omit this issue.
+
+The condition at 5 is initially relaxed. The point (27,22) is used to show that the global elliptic Selmer group has nonzero localization on the one-dimensional Kummer line. Together with self-annihilation and Poitou–Tate duality, this excludes any enlargement from relaxing that one local condition. The conclusion concerns a global relaxed Selmer group; it is not an assertion that every local class is Kummer.
+
+Finally, the dimension-one assertion is not based only on a tabulated rank. The manuscript specifies the optimal curve, the degree-three isogeny to D, a residual irreducibility test, Miller's theorem, and the cited exhaustive list controlling the analytic five-valuation. These ingredients, if the cited statements apply exactly as described, give vanishing of the elliptic five-primary Tate–Shafarevich group and hence the stated five-Selmer dimension.
+
+For publication, the precise imported assertion from Miller should be extracted into a compact lemma with all its hypotheses, and the relevant data rows should have a stable bibliographic locator. In particular, the reader should be able to distinguish the rank assertion, the analytic order used in the theorem, the optimality flag and the transfer through the prime-to-five isogeny. This is a source-verification requirement, not a demand to reprove elliptic BSD inside this paper. I have not inspected Miller or the tables in this PDF-only review.
+
+** Detection at 181 and the global dual index
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71bb51fc0b13
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The specialization is a substantial extra argument, not a consequence of the proposed leading-term value. Lemmas 7.4–7.6 provide an equivariant cohomology test, the two fixed lines, their tangent Euler factors and their raw elliptic images. Proposition 7.7 explains how that test pairs with the projected cycle's first Hochschild–Serre edge and why the two markings use the same nonzero scalar. Without the common orientation argument, two individually nonzero contributions could cancel; the text addresses it.
+
+The finite calculation printed in Lemma 7.6 admits useful direct checks. From the displayed curve and points I independently reproduced #R(F181) = 195, [5](68,123) = O, all four doublings Q -> 2Q, and the respective values H, -H, H, -H after multiplication by 39. The fixed-point expression is 3 for each marking in F5, so the sum is a nonzero common scalar. These checks support the point-arithmetic part only. They do not independently verify the smoothness ranks, the enumeration of fixed lines, the specialization theorem or the equivariant lift construction.
+
+The passage to the global index in Theorem 7.2 is logically well separated. Lemma 7.3 bounds the entire kernel on the discrete Selmer groups, not just the images of the two named cycles. The primitive class A then fills that kernel's rational part. Consequently S'/5S is a line and [S:S'] = 5^(r-1). In rank two this gives j5 = 1. Merely proving that A and B have collinear residual images would not suffice to establish this lattice index; the manuscript supplies the stronger kernel statement.
+
+The square-order conclusion also has its required extra hypotheses. The injection on finite Bloch–Kato quotients becomes an isomorphism only after the primal and dual finite groups have equal orders by duality. The enlarged integral alternating unimodular form is used to obtain skew-symmetry, and odd residue characteristic then gives alternation. The proof does not claim that an arbitrary imperfect integral cup on the original lattice immediately yields a perfect alternating self-pairing. It also does not transfer the five-primary conclusion to two without further work.
+
+* Local factors, the exact criterion and what remains unknown
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71ba1602e8bb
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The monomial lattice and its actual Tate dual are explicitly specified. This is necessary at 2 and 5; replacing them without tracking their index would change the proposed arithmetic formula. The local ordinary determinant discussion at 3 and 5 separately treats the graded finite cohomology, integral exactness and exponential volumes. It specifically avoids assuming a weight-three Fontaine–Laffaille result at three. A specialist should check the cited rank-one determinant comparison in exactly the tangent generators used here; the PDF at least states the normalization and explains why the factorials are units.
+
+The dyadic argument computes a relative index and some torsion factors but leaves the absolute exponential volume unknown. That distinction is maintained in Proposition 7.8 and Problem 8.1. Similarly, the global dyadic index is bounded by two, with its remaining alternative expressed by a norm-one unit class. It is not claimed to have been determined by the local index alone.
+
+The algebra in Proposition 7.9 is consistent. The integral regulator is R/(I I'), with I' = I/J, and the two global torsion orders contribute a denominator of four. Substituting the local factors gives
+
+q I^2 = (810/1331) 2^k2 J s.
+
+Using j5 = 1, q = 1/(2^13 11^3), and I = 180 N gives
+
+N^2/s = 2^(10+k2+j2).
+
+I independently checked the numerical powers in this conversion and the two second-diagonal frame orders: -7680(82080/243 + 496/45) = -2678784 at 11, and 2(537477120)/243 = 4423680 at 3.
+
+This remains a conditional equivalence for a normalized leading-term formula. Real proximity to q0 does not prove rational finite realization, finiteness of the Bloch–Kato quotients, exact cycle indices, or the absolute dyadic volume. The paper states these limits. In particular, the seven-adic unit assertion for the arithmetic expression is not automatically a seven-adic assertion about an unidentified real number.
+
+* The fixed-model argument and the exponent bounds
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71b901d484e5
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+These are separate proof obligations and should be evaluated separately.
+
+** Fixed-model convergence in Lemma 3.3 and Proposition 3.2
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71b8a5e30b3b
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The source-diagonal proof needs an actual numerical restriction on each fixed special-fibre component. A sequence of model approximations on changing modifications is not, by itself, a class on that fixed component. Lemma 3.3 explicitly addresses this: it tests the pushed products against vertical arithmetic classes, uses refined Cartier restriction and proper pushforward, and appeals to adelic convergence to obtain convergence in the finite-dimensional numerical cycle space.
+
+The use of the whole pullback Cartier divisor E_j = pi_j^*E, rather than only a strict transform, is important. The proof retains multiplicities and does not assume that the induced map E_j -> E is flat. In Proposition 3.2 the limiting argument is also in the correct order: fix n, pass through the model approximation limit, and only then send n to infinity in the estimate C n^(4-2a-k). Thus the text does not silently assume uniform convergence in n.
+
+The most delicate imported point is the representing arithmetic class and the applicability of the cited adelic-intersection convergence theorem to the precise cohomological tests. I recommend a more explicit statement of the cited theorem in the notation used in Lemma 3.3. The fixed-model restriction is independent of the chosen representative because all numerical test pairings agree, as the manuscript explains. I do not identify a contradiction in that explanation. This issue belongs to the ancillary source-diagonal formula and does not automatically invalidate the independent Section 5 calculation.
+
+** Horizontal order bound in Lemma 5.13
+:PROPERTIES:
+:ID: org:01a24911-c526-7501-ac8d-71b7f87ec63d
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The proof of the mixed correction needs an integer bound independent of the desired residue. Lemma 5.13 counts the horizontal graph over generic abscissae, retains generic mapping degrees, bounds the isolated solutions on a dense chart by Bézout, and then bounds the exceptional valuation by the u-degree of a primitive polynomial after translation to the blowup centre. This last valuation argument is separate from the cohomological residue calculation.
+
+From the printed formula for B I independently checked both 2B < 11^40 and 2(B + 32N times 144) < 11^90. These inequalities are ample for the stated residue separation. They do not certify the preceding rational-map degree ledger, whose regeneration is in the supplement.
+
+** Exponent bound and recognition in Lemma 5.34
+:PROPERTIES:
+:ID: org:01a24911-c525-75d2-bb1a-7ed3178917ea
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The identification of the type-II constant is not unrestricted integer-relation recognition. The argument has four necessary inputs: a rational constant, support in {2,3,5}, an independently bounded box of integral exponents, and a certified narrow logarithmic interval. The finite lattice calculation then excludes every nonzero exponent difference in that box.
+
+The bound is developed through the graph in projective space, degrees and coefficient norms of fourteen defining forms, arithmetic Bézout with retained components, coordinate projection, and a Mahler-measure-to-coefficient estimate. The regular-sequence argument at the generic point explains why the retained component cuts are proper. Keeping generic pushforward degrees and allowing cancellation only to decrease the effective bounds are both appropriate. The coefficient-height circuit is nevertheless an essential computational input; its numerical bounds are not verifiable merely by observing that the final exponent limit is very large.
+
+For auditability, I recommend one small table giving the actual circuit inputs and the certified upper bounds needed by this lemma, together with the exact integer/rational lattice witness. The paper specifies the form of that witness and the right-inverse test; a reader should not have to infer which output proves which inequality. This is a request to expose the finite certificate, not a claim that a lattice exclusion cannot establish the equality.
+
+The huge bound |v_p(c)| < 2^184 is compatible with the precision used: only three prime logarithms occur, and the certificate tests an explicit finite box. The method would not apply without the prime-support theorem or if the constant had not been identified with the normalized Haar height. The manuscript cites those dependencies. None of this yields a denominator bound for the unrelated real quotient q.
+
+* Numerical comparison and computational scope
+:PROPERTIES:
+:ID: org:01a24911-c525-75d2-bb1a-7ed2a78fed48
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+Section 6 gives a self-contained analytic error strategy once the Euler factors, continuation and functional equation are imported. The broader derivative enclosure does not use central vanishing; the sharper enclosure does. The truncation, quadrature, tail and coefficient-binning errors are stated separately, and the final interval division uses positive denominator bounds. The paper also distinguishes displayed rounded height entries from the underlying balls used for the determinant.
+
+The historical rational search has an important limitation that the revised exposition should preserve prominently. Its original height-1000 list allowed the then-unknown five-primary index to vary. Once j5 = 1 is independently established, the same centre requires x = 1/2025 up to powers of two. Its odd denominator is already greater than 1000. Thus the proposed value is not a surviving hit in the refined height-1000 search. Section 8 says this explicitly and correctly declines to assign statistical significance to the old band widths.
+
+Likewise, an interval containing q0, even at 44 or 48 digits, proves proximity and does not establish rationality or exact equality. No denominator bound for q is supplied, and the paper explicitly says none is known. This limitation differs from Lemma 5.34, where the unknown is known to be a rational constant with bounded prime exponents. The two recognition problems should never be conflated.
+
+The paper explains in what sense the analytic and height calculations are independent: the height calculation takes no analytic leading coefficient as an input. It also records that the analytic reference decimal was available and that one geometric normalization proof was completed later. Those facts limit any claim of a blind prediction, but do not by themselves invalidate an independently proved normalization or a certified comparison. The strongest evidence remains conditional on the geometric identifications; agreement of the final decimals cannot substitute for them.
+
+Table 3 usefully separates lightweight replay from regeneration and lists shared inputs. A replay of stored rows does not rederive the marked geometry. A second counter using the same cells does not independently prove coverage. A ball continuation does not prove its source or anchor identification. The manuscript generally observes these distinctions. Publication should retain the supplement's precise version identification and provide a durable, accessible record of the essential checks.
+
+* Attribution and presentation requests
+:PROPERTIES:
+:ID: org:01a24911-c525-75d2-bb1a-7ed1c61fd7cd
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+1. Give compact exact statements of the imported results used for rational local membership, the rank-one elliptic five-primary calculation, and the ordinary rank-one determinant comparison. State which assertions are imported from the unpublished base paper and which depend on Gu's preprint. A bibliography entry alone is less useful than a theorem statement with hypotheses and the identified objects in this application.
+
+2. Add the two integral diagrams suggested above for the two-adic descent and the divided three-adic map. These are unusually delicate arguments and should be easy to distinguish from rational representation theory.
+
+3. Make the five-primary dependency chain easy to scan: pure residual module; local conditions away from five; equality of relaxed and ordinary elliptic Selmer groups; imported dimension one; primitive specialization; full discrete kernel; global dual index; square order under finiteness. This will also prevent readers from treating the index as fitted to q0.
+
+4. Present the fixed-model convergence and the two finite bounds as separate verification obligations. The geometric height computation does not become exact merely because a residue or real logarithm is computed very accurately.
+
+5. Repair the sentence on page 23 saying that Section 8 gives the measured precision and cost of the integration pilots. Section 8, as supplied, does not give that promised account. Either remove the sentence or supply the stated material, clearly marking the pilots as uncertified and outside the main proof.
+
+6. Improve the stable bibliographic locators for the curve tables and authors' manuscripts, and retain exact versions for the essential preprints. The two “to our knowledge” priority claims are appropriately qualified, but this PDF-only report does not independently establish them.
+
+* Final assessment
+:PROPERTIES:
+:ID: org:01a24911-c525-75d2-bb1a-7ed08ab1a4a2
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+This is a mathematically ambitious and carefully normalized computer-assisted paper. The arithmetic section supplies arguments for the small-prime local conditions and divisibility, rather than assuming them. Its five-primary lattice computation has a separate geometric detection step, and its square-order statement retains the finiteness hypotheses. The bounded recognition used for a frame constant is logically different from the open exact identification of the final real quotient, and the manuscript mostly makes that distinction well.
+
+My requests concern clarity of delicate integral bridges, explicit presentation of the finite certificates and accurate attribution of imported theorems. They are not a list of demonstrated fatal gaps. Subject to independent verification of the supplement and the essential cited inputs, I consider the arithmetic conclusions suitable for publication after those targeted revisions. The resulting published claim must remain a certified numerical comparison with a conditional arithmetic criterion, not a proof of the exact leading-term equality.
+
+* Signed-off addendum: corrected final proof
+:PROPERTIES:
+:ID: org:01a24911-c525-75d2-bb1a-7ecf3afc86a3
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+Date: 2026-12-05.
+
+I compared the corrected current PDF with the previously reviewed PDF blob at commit =d83722639=. This follow-up used only those two PDFs as manuscript evidence; I did not inspect sources, other reports, the supplement, or external references. The prior full review above remains the basis of the substantive assessment.
+
+The current PDF SHA-256 is:
+
+=2c67ea0a48a482d380a572b4d5a274696efae0933372c9320ff0ada80c5db191=
+
+The prior PDF blob has SHA-256:
+
+=6aef07edd443697f1615b0f75de45df53eae349c5a0faa05271c78bb27605e4c=
+
+Both hashes were independently checked. Both PDFs contain 118 pages. I compared the complete extracted text in layout and raw modes, removing page footers for the raw comparison, and reread the corrected passage and the passages displaced around Tables 2 and 3.
+
+** Actual change and location of the reference
+:PROPERTIES:
+:ID: org:01a24911-c525-75d2-bb1a-7ece7c7ed208
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+The only substantive text change is deletion of this sentence:
+
+#+begin_quote
+Section 8 gives the measured precision and its cost under the tested sampling model.
+#+end_quote
+
+It used to appear on printed page 23, at the end of Section 3, in the final paragraph before Section 4, /A zero of the mixed height/. It immediately followed the sentence explaining that the full-ratio pilots used approximate roots and fitted coefficients. It was a forward reference to Section 8; it was not a reference located in Section 8 and was not a bibliographic citation.
+
+The corrected paragraph now ends with the statement about approximate roots and fitted coefficients. This is the deletion explicitly offered as one way to resolve recommendation 5 in my original report. That recommendation is satisfied.
+
+The deletion causes pagination and line-layout changes. Two unchanged text blocks also move relative to floating tables: the opening differential-system material in Section 5.2 around Table 2, and the supplement replay explanation around Table 3. In the complete normalized raw-text comparison, those blocks are identical before and after the move. The token multiset loses exactly the 14 words of the deleted sentence and gains none. I found no changed theorem, formula, numerical enclosure, arithmetic condition, proof claim or bibliography entry. Layout-mode differences involving detached mathematical superscripts and accents do not represent new mathematical content in the raw comparison.
+
+** Assessment and remaining recommendations
+:PROPERTIES:
+:ID: org:01a24911-c525-75d2-bb1a-7ecdc05e4731
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+
+My substantive assessment stands. The verdict remains minor revision on the arithmetic and logical-scope issues, subject to independent verification of the computational supplement and essential imported results. This editorial correction neither repairs nor alters a mathematical argument, and it does not change the open status of rationality or exact equality of the final real quotient. The distinction between the unevaluated source-Jacobian pilot route and the Section 5 height calculation remains explicit.
+
+Recommendations 1, 2, 3, 4 and 6 remain outstanding in the sense stated in the original report:
+
+- State the precise imported results and hypotheses for rational local membership, the elliptic five-primary calculation and ordinary determinant comparison.
+- Add the suggested integral diagrams for the two-adic descent and the divided three-adic map.
+- Make the five-primary dependency chain easier to scan, including the full discrete kernel and the finiteness hypotheses for square order.
+- Expose the fixed-model convergence and the independent finite degree and exponent bounds as separate verification obligations, with accessible finite certificate inputs and witnesses.
+- Improve stable bibliographic locators and preserve exact versions for essential unpublished inputs.
+
+These remain requests for clarity, attribution and auditability, not newly discovered fatal gaps. No supplementary computation or imported theorem has acquired independent verification merely through this PDF comparison. The qualification attached to the original publication recommendation therefore remains unchanged.
+
+Signed off: Independent arithmetic and scope referee (=arithmetic_scope_referee=), 2026-12-05. The corrected PDF identified above resolves recommendation 5; all other substantive findings and qualifications in this report stand.

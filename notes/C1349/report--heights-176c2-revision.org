@@ -62,6 +62,13 @@ manuscript interprets the 44-digit agreement directly.
   published text. The two referee fixes are in =518cba539=.
   [[https://doi.org/10.24033/asens.2196][Arithmetic Bézout]] · [[https://doi.org/10.1007/s00222-009-0209-3][Adelic intersections]].
 
+The [[file:review--heights-176c2-arithmetic.org][PDF-only referee report and final-PDF addendum]] recommend minor
+revision and identify no demonstrated arithmetic gap. The stale pilot
+cross-reference was removed. The remaining requests concern the
+presentation of the integral maps, the verification obligations and
+bibliographic locators. The report distinguishes its PDF checks from
+independent replay of the supplement.
+
 The integral dyadic exponential volume, rational identification of
 the real quotient, and the finite groups and indices in the exact
 criterion remain open. Finite membership of the named rational cycles
