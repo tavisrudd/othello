@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1371
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-05: earlier reads did not follow the AGENTS.md cold-read protocol
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a249f6-c615-7770-a8f9-783d75b2118a
+:ADDED: [2026-12-05 Sat 23:07]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 23:07]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1371 — Protocol-compliant cold referee reads (fresh gpt-6-astra, full journal-style report) of the five papers released 2026-12-05
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a249f6-c615-7770-a8f9-783c5155db73
+:ADDED: [2026-12-05 Sat 23:07]
+:END:
+
+Earlier reads were narrow, partly by Claude sub-agents, and skipped under the stamp rule; they missed thin bibliographies and process text in abstracts. Protocol: AGENTS.md "Paper prose" (fresh gpt-6-astra, no drafting context or earlier reviews, full journal-style report from the outset) and papers/style-guide.md "Revision and review protocol".
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a249f6-c615-7770-a8f9-783bbf65fbab
+:ADDED: [2026-12-05 Sat 23:07]
+:END:
+
+Allowed paths: notes/C1371/. One fresh gpt-6-astra read per paper (sym5-fano-heights, sym5-fano-family, sym5-fano-second-fibre, sym3-bst-comparison, sym5-griffiths-tower) on the current PDF after its citation/audit commit; reports saved verbatim with the PDF SHA-256. No paper revisions in this card; revisions follow per report.
+
+* TODO Protocol-compliant cold referee reads (fresh gpt-6-astra, full journal-style report) of the five papers released 2026-12-05
+:PROPERTIES:
+:ID: org:01a249f6-c615-7770-a8f9-783aaa768754
+:ADDED: [2026-12-05 Sat 23:07]
+:END:
+
+Outcome: five verbatim referee reports.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
