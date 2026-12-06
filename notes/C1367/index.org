@@ -54,13 +54,53 @@ A bounded literature check (Buhler-Schoen-Top, Dummigan-Watkins, Gu) with read
 depth recorded; no priority sentence without a ledger row. Gate: release-check
 passes; export audit findings=0.
 
-* TODO Short standalone note: a leading-term comparison for Sym^3 on the Buhler-Schoen-Top cycles at t = 5/2 (q = 1/638976 registered and matched), fast priority stamp
+* DONE Short standalone note: a leading-term comparison for Sym^3 on the Buhler-Schoen-Top cycles at t = 5/2 (q = 1/638976 registered and matched), fast priority stamp
 :PROPERTIES:
 :ID: org:01a249a1-201c-74f5-9bd0-9f47e3afc59f
 :ADDED: [2026-12-05 Sat 21:33]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 21:48] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
 :END:
 
 Outcome: the paper ready for first export.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+The standalone [[file:../../papers/sym3-bst-comparison/sym3-bst-comparison.pdf][comparison paper]] and [[file:../../papers/sym3-bst-comparison/height-calculation.md][mathematical supplement]] are ready for export.
+The PDF proves uniqueness in the registered height-bounded list from the
+specified geometric and computational inputs. Its regulator uses the
+projected half-differences. The original BST scaling multiplies the
+determinant by 36². The secondary prediction failed; its local exponent
+was corrected after testing. The [[file:literature.org][source audit]] records partial primary reads
+of all three requested works, including the empirical status of the
+vanishing order in BST's table.
+
+The release gate passed both in the paper directory and in a clean archive
+of the committed public files, with the private ledger omitted. Both builds
+gave PDF SHA-256 c13a2b01f87b78bc6ca09d32d27b600056b2d8075ff4abe33ac15f18178bea38.
+The export audit found zero findings. The [[file:../../papers/sym3-bst-comparison/verification/README.md][verification guide]] distinguishes
+the portable rational replay from the complex-ball transports, native
+prime-trace validation and numerical PARI cross-check.
+
+The first two PDF-only referee reads found the conditional theorem sound
+and requested a clearer account of the geometric inputs. The revised
+manuscript states the height proposition, gives the finite isolation
+bounds, lists the three classes of input, and identifies the unrounded
+transport balls in the supplement. It specifies which uncertainty enters
+the higher-precision numerical comparison. Reports:
+[[file:cold-referee-initial.md][first read]], [[file:cold-referee-second.md][second read]]. The [[file:cold-referee-release.md][release-PDF read]] recommends minor revision
+and finds no blocking mathematical defect under the stated inputs.
+Its remaining editorial points concern prominence of the input boundary
+and reference stability. The public verification guide and the README give
+the file locations; the degree bound is derived in the supplement.
+
+Closeout and mystery ledger: treating every printed endpoint as an exact
+fraction independently recovers the claimed containment, even after the
+period and regulator are rounded to the manuscript bounds. A deliberate
+perturbation of a theorem endpoint fails its statement digest. The
+arithmetic origin of the remaining power of two, the unrestricted rational
+identity and exact central vanishing are still open.

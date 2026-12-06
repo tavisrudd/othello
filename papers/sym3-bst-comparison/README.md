@@ -25,6 +25,8 @@ The registered square-class prediction **failed at 13**. It required even valuat
 
 From the paper root run `bash verification/replay.sh --check` for the portable arithmetic or `make release-check` for the computational checks, claim map and a byte-identical rebuild of the PDF. The geometric identifications and the validated derivative computation are inputs to the comparison. The supplement derives the height corrections, and the verification guide gives the transport, quadrature and native certificate replay commands. [Verification guide](verification/README.md) · [Claim map](verification/claim-map.json)
 
+The direct and reciprocal diagonal balls and the mixed ball have separate transport records. The native certificate is paired with its local-data file and point-order check. [Diagonal transport](verification/stage2d/transport/transport.out) · [Mixed transport](verification/stage2d/transport/mixed.out) · [Derivative certificate](verification/stage2d/lvalue/sym3.cert) · [Native check](verification/stage2d/lvalue/ergodis-check.out)
+
 ## AI assistance
 
 This project was developed with extensive assistance from OpenAI Codex and
