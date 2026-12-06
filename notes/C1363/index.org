@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1363
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1358 root numbers; Tavis go 2026-12-05
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 18:49]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-05 Sat 19:47]
+  Note: u = 9/5 (E: y^2 = x^3 - 72x - 36, cond 6480, sign -1): Selmer rank >= 2 (graph rows at 149, 419; det 2 mod 7); certified |L'(3)| < 1.94e-12 (C1624 kernel); L'''(3)/3! ~ 176.10 (sympow): consistent with predicted order >= 3, numerically exactly 3. Commits 5f737463a, 892135c5b, c9b733ec5.
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:

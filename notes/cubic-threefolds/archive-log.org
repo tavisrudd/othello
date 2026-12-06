@@ -36,6 +36,7 @@
 - [2026-12-05 Sat 18:47] [[file:../C1362/index.org][C1362]] — Gate met (5a950b4b3): K_2 pushforward gives no division beyond the corestriction factor; residue N_1 complements T'/2T, so halved classes lie in S'_2 iff in 2S_2; v_2(I) >= 4 - j2 (conditional on rank-two basis); at q0: k2 + 3 j2 + b2 >= -6, excluding I = 180, s = 1. Next: mod-2 local evaluation (e.g. at 7) to decide j2.
 - [2026-12-05 Sat 18:49] [[file:../C1358/index.org][C1358]] — Sign -1 for 0.4997 of 9.7M fibres to height 4000 (5d290d582); explicit sign formula, proved at p>=5, p!=11, numerically checked at 2,3,11; no congruence pattern; first -1 fibre on the progression u=-1383/1396.
 - [2026-12-05 Sat 19:43] [[file:../C1359/index.org][C1359]] — No-go (ea5eee2f5): Paper B's fixed-prime (29) reciprocity proof applies only on a density-zero set in every progression and by height; infinitely many sign-positive zeros remain open; further obstruction: three companion central values.
+- [2026-12-05 Sat 19:47] [[file:../C1363/index.org][C1363]] — u = 9/5 (E: y^2 = x^3 - 72x - 36, cond 6480, sign -1): Selmer rank >= 2 (graph rows at 149, 419; det 2 mod 7); certified |L'(3)| < 1.94e-12 (C1624 kernel); L'''(3)/3! ~ 176.10 (sympow): consistent with predicted order >= 3, numerically exactly 3. Commits 5f737463a, 892135c5b, c9b733ec5.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
