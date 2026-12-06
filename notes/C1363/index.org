@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1363
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1358 root numbers; Tavis go 2026-12-05
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a2490a-e861-7219-a289-fa0d4ff4dc56
+:ADDED: [2026-12-05 Sat 18:49]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 18:49]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1363 — Order-three test at a sign -1 fibre: prove Selmer rank >= 2 at u = 1 (or the smallest suitable sign -1 fibre) and certify L'(Sym^5 E_u, 3) = 0 to many digits
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2490a-e861-7219-a289-fa0ce2cba956
+:ADDED: [2026-12-05 Sat 18:49]
+:END:
+
+C1358: the Sym^5 sign is -1 on about half the family (explicit formula; smallest -1 fibres u = +-1, +-2, +-1/2). Where Selmer rank >= 2 holds and the sign is -1, Bloch-Kato predicts order >= 3 at s = 3. With sign -1, L(3) = 0 is automatic; the test is L'(3) = 0.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2490a-e861-7219-a289-fa0b365401e1
+:ADDED: [2026-12-05 Sat 18:49]
+:END:
+
+Allowed paths: notes/C1363/ only; papers read-only. (1) Choose the smallest-conductor sign -1 fibre in the smooth open U (u = 1 first; check it is in U and not CM). (2) Prove Selmer independence of A_u, B_u there by the graph method of the family paper / Paper B at suitable auxiliary primes (as done at u = 3/2: two primes with a 2x2 determinant nonzero mod 7), Ergodis first. (3) Certify L'(Sym^5 E_u, 3) with the merged ergodis-private kernel (ergodis-tools symmetric-power-l, --features flint, derivatives from C1624), local data from PARI lfunsympow with the reason recorded; also L''' if the kernel supports it, to see whether the order looks exactly three. Report heavy before any run over ~15 min or ~4 GiB. Gate: committed bundles with replay and SHA-256; labels proved/imported/numerically checked; the verdict on the order-three prediction at this fibre.
+
+* TODO Order-three test at a sign -1 fibre: prove Selmer rank >= 2 at u = 1 (or the smallest suitable sign -1 fibre) and certify L'(Sym^5 E_u, 3) = 0 to many digits
+:PROPERTIES:
+:ID: org:01a2490a-e861-7219-a289-fa0a4c84fd26
+:ADDED: [2026-12-05 Sat 18:49]
+:END:
+
+Outcome: notes/C1363/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
