@@ -81,3 +81,20 @@ generally: which avoiding subgroups persist at depth 1, with the genus of their
 covers. Budget: two approaches or about two hours. Deliverable:
 notes/C1377/depth1.md + committed bundle. Fallback (option a): write up the
 finiteness theorem after reading Cadoret §3–4.
+
+** Result 2026-12-06: depth-1 test (notes/C1377/depth1.md, bundle depth1/, bc6cee850)
+:PROPERTIES:
+:ID: org:01a24db5-0e51-7431-af9c-e2990bbf2d8c
+:ADDED: [2026-12-06 Sun 16:34]
+:END:
+t = -u^2 obstruction dissolves at depth 0 under the relaxed condition (T): (53, -1)
+passes every certificate condition (gaps: appendix lemmas not rechecked at 53;
+incidence open at 53 not separately certified). Depth never moves the marking
+square class (t_k/t a square; x·y = h^4 on X_0(9); 15758 steps, p < 600).
+New obstruction, proved: a certificate forces j - 1728 to be a square mod p;
+-3 non-square at p ≡ 2 mod 3, so j = 1728 - 3v^2 (genus 0) avoids every
+certificate at every prime and depth. Cofinite statement false for the method as
+defined. Sibling-sign covers genus 3, 5 (no family); X_0(21) genus 1 (rank 0
+imported); S_4 classes genus 2; mixed subgroups not enumerated. Ergodis not used
+(reason in report). Next options: restate target excluding 1728 - 3Q^2, or extend
+certificates to conjugate markings (test at 11, 17 or 23 on a t = -3u^2 residue).
