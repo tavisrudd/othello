@@ -70,3 +70,12 @@ detector-23 implementation (notes/C1375/detector-23/); literature audit
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+* Decision 2026-12-06 (Tavis): title
+:PROPERTIES:
+:ID: org:01a24da5-9412-72e1-a1c8-d12c1e8071fc
+:ADDED: [2026-12-06 Sun 16:17]
+:END:
+Retitle sym5-griffiths-density to "Infinite-Dimensional Symmetric-Fifth
+Griffiths Groups for Almost All Elliptic Curves over Q" (apply in the response
+round after cold read 2, so the running read sees a stable tree).

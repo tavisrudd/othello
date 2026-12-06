@@ -68,3 +68,16 @@ cl(X_t) ∈ 7·H^1 provable given the certificate at 23; thin set holds with
 repair; cofinite route has a genus-0 obstruction t = -u^2 at depth 0. Prior
 art: Cadoret 2021 (ℓ >> 0), Kerr–Tayou, Hain–Matsumoto; only the explicit ℓ = 7
 instance may be new. Next tasks await Tavis.
+
+* STARTED Depth-1 test of the t = -u^2 obstruction (Tavis 2026-12-06, option c)
+:PROPERTIES:
+:ID: org:01a24da5-9422-73a0-b47c-958d1be7fffa
+:ADDED: [2026-12-06 Sun 16:17]
+:END:
+Question: at the first tower level, does the genus-0 family t = -u^2 (t never
+a square mod p ≡ 3 mod 4) still avoid every certificate class, or do deeper
+levels (markings of the depth-1 parameter, its square class) rescue it? More
+generally: which avoiding subgroups persist at depth 1, with the genus of their
+covers. Budget: two approaches or about two hours. Deliverable:
+notes/C1377/depth1.md + committed bundle. Fallback (option a): write up the
+finiteness theorem after reading Cadoret §3–4.
