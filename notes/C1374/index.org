@@ -1,0 +1,61 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1374
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Astra brainstorm 2026-12-06, verified by supervisor; Tavis approved making it the main theorem
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:ID: org:01a24cf9-3299-7785-b6ad-1989cd7b28ff
+:ADDED: [2026-12-06 Sun 13:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 13:09]
+  Agent: opus-5.5-medium
+  Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:END:
+#+title: C1374 — Tower paper: exact Galois-module structure of the tower classes (rank 3^n per return, Ind of the transport character) as main theorem
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24cf9-3299-7785-b6ad-19884450c0d5
+:ADDED: [2026-12-06 Sun 13:08]
+:END:
+
+Tower paper: exact Galois-module structure of the tower classes (rank 3^n per return, Ind of the transport character) as main theorem
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24cf9-3299-7785-b6ad-19875f26e588
+:ADDED: [2026-12-06 Sun 13:08]
+:END:
+
+Allowed paths: papers/sym5-griffiths-tower/ (authority only), notes/C1374/,
+the cubic-threefolds discovery track. No mirror writes (supervisor exports
+after Tavis's go-ahead).
+
+Gate: the verified argument in notes/C1374/verified-argument.md is the main
+theorem of the tower paper, with the old independence theorem and the
+lower-powers proposition as corollaries; exact field degree, Ind
+structure, Shapiro classes and multiquadratic bound stated and proved; the
+Bloch-Kato vanishing only as a labelled conjectural remark; abstract,
+README lede, claim ledger/claim-map and annotations updated; `make` and
+the verification checkers pass; a fresh Fable cold referee read
+(journal-style) with no blocking defect left unanswered.
+
+* TODO Tower paper: exact Galois-module structure of the tower classes (rank 3^n per return, Ind of the transport character) as main theorem
+:PROPERTIES:
+:ID: org:01a24cf9-3299-7785-b6ad-1986cb111674
+:ADDED: [2026-12-06 Sun 13:08]
+:END:
+
+Drafted by a Claude sub-agent (Codex out of quota, Tavis 2026-12-06).
+Steps: read papers/style-guide.md and notes/formal-annotation-conventions.md;
+rewrite per the gate; build and run checkers; commit; then a separate Fable
+cold read; then one response round.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
