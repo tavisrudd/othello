@@ -1,0 +1,211 @@
+#+title: C1358 report — root numbers of L(Sym^5 E_u, s) across the reciprocal Fano family
+#+date: 2026-12-05
+
+* Result
+
+For u = a/b in lowest terms (b > 0) put
+
+- N = 5a^2 - 729b^2, D = a^2 - 5b^2, P = a^2 - 27b^2,
+
+so that z = N/D, z + 27 = 32P/D and E_u is isomorphic over Q to
+
+  y^2 = x^3 - 27*704^2*256*P*R x - 54*704^3*32*P*S,
+  R = 31a^2 - 243b^2,  S = N^2 - 486ND - 19683D^2,
+
+with discriminant 2^a 3^b 11^c * N^3 P^2 D (constant only at 2, 3, 11).
+The global root number of L(Sym^5 E_u, s) is
+
+  w(u) = e2(u) e3(u) e11(u) * (-1)^{#{p >= 5, p != 11 : p | ND}}
+                            * prod_{p | P, p >= 7, p != 11} (-1/p)^{v_p(P)}
+
+where
+
+- e2(u) = +1 iff ab is odd (v_2(u) = 0), else -1;
+- e3(u) = +1 iff v_3(a) is 1 or 2 (v_3(u) in {1,2}), else -1;
+- e11(u) = +1 iff a = +-4b mod 11 and v_11(N) = v_11(D) = 1 and v_11(P) is odd, else -1.
+
+Status by factor:
+
+1. The factors at every prime p >= 5, p != 11 (the (-1)^omega term and the P product, and the
+   prime 5, which divides ND exactly when 5 | ab and never divides P): *proved* below from standard
+   epsilon-factor facts (imported) and an exact model computation.
+2. e2 e3 and e11: *numerically checked*. They are fitted from PARI and agree with PARI's
+   lfunsympow sign on every fibre of the census. No proof is given; the 2- and 3-adic local Sym^5
+   root numbers are wild and rest on PARI's implementation (imported). Only the product e2 e3 is
+   determined by the data; the split into separate 2- and 3-adic factors is a gauge choice.
+3. The global signs themselves: PARI lfunsympow (*imported*), cross-checked against Watkins'
+   sympow (independent implementation) on every fibre of height <= 40 whose conductor sympow
+   accepts (see Evidence).
+
+There is no congruence pattern. The (-1)^omega(ND) factor counts distinct primes of the two
+irreducible binary quadratic forms N, D; it is a Moebius-type parity, and everything else is
+locally constant in u at 2, 3, 11 and 4 (the Kronecker symbol (-1/.) of the prime-to-66 part of P).
+So the sign -1 proportion should tend to 1/2 under a Chowla/Helfgott-type parity hypothesis
+for (-1)^omega on the quartic binary form ND (*conditional*; not proved, Helfgott's unconditional
+results cover binary forms of degree at most 3).
+
+* Proportion of sign -1 by height
+
+| heights | fibres (u>0) | sign -1 | proportion | cumulative proportion |
+|---|---|---|---|---|
+| (0,10] | 63 | 34 | 0.53968 | 0.53968 |
+| (10,30] | 492 | 245 | 0.49797 | 0.50270 |
+| (30,100] | 5532 | 2784 | 0.50325 | 0.50320 |
+| (100,300] | 48708 | 24460 | 0.50218 | 0.50229 |
+| (300,1000] | 553588 | 276479 | 0.49943 | 0.49969 |
+| (1000,2000] | 1824792 | 911757 | 0.49965 | 0.49966 |
+| (2000,3000] | 3039200 | 1520473 | 0.50029 | 0.50001 |
+| (3000,4000] | 4254828 | 2124874 | 0.49940 | 0.49974 |
+
+Total: 9727203 fibres u = a/b > 0 with max(a,b) <= 4000 (each also stands for -u), 4861106 with sign -1. The explicit formula agrees with PARI on every one (formula_mismatches is empty). Source: summary.json (numerically checked; signs imported from PARI).
+
+* Smallest-height fibres with sign -1
+
+Every sign -1 fibre of height <= 12 (u > 0; -u has the same sign):
+
+1/1, 1/2, 2/1, 1/3, 2/3, 1/4, 3/4, 4/1, 1/5, 2/5, 1/6, 5/6, 2/7, 3/7, 4/7, 6/7, 7/3, 7/4, 3/8, 5/8, 8/1, 8/5, 1/9, 4/9, 5/9, 7/9, 8/9, 9/4, 9/5, 7/10, 9/10, 10/3, 10/7, 10/9, 2/11, 4/11, 6/11, 8/11, 11/1, 11/2, 11/9, 5/12, 12/1, 12/7, 12/11
+
+The smallest are u = +-1 and u = +-2, +-1/2 (heights 1 and 2). u = 3 and 3/2 and 7 have sign +1.
+
+Membership in U is not checked here: the manuscript defines U by open conditions with finite
+complement but does not list the complement, so a listed fibre may in principle lie outside U.
+Bloch–Kato with Selmer rank >= 2 predicts central order >= 3 at a sign -1 fibre only where the
+family theorem gives Selmer rank >= 2: the progression 7 + 11155Z (p-adically at 5, 23, 97), the
+fibre 3/2 (sign +1), and an inexplicit density-one set. The density-one set is not effective, so
+the effective statement is for the progression.
+
+On the progression u = 7 mod p (p = 5, 23, 97), the census holds 1297 fibres (signed u, height <= 4000), 655 with sign -1. Apart from u = 7 (sign +1) the lattice a = 7b mod 11155 has no points below height 1396 (the next point is -1383/1396). The smallest progression fibres with sign -1 are -1383/1396, -1369/1398, -1362/1399, -1341/1402, -1404/1393, -1292/1409. At these the family theorem gives Selmer rank >= 2 (provided u is in U), and Bloch–Kato with the sign -1 predicts ord_{s=3} L(Sym^5 E_u, s) >= 3 (conditional on Bloch–Kato).
+
+* Proof of the local factors at p >= 5, p != 11
+
+** Proposition (local rule; proved, from imported standard facts)
+
+Let E/Q_p, p >= 5. Then w_p(Sym^5 E) = w_p(E), except when E has potentially good reduction with
+inertia image of order e = 3, where w_p(Sym^5 E) = 1.
+
+Imported facts: (i) eps(sp(n) x chi) = (-chi(Frob))^{n-1} for chi unramified, and = eps(chi)^n for
+chi ramified [Tate, Number theoretic background; Rohrlich, Elliptic curves and the Weil–Deligne
+group]; (ii) eps(chi) eps(chi^{-1}) = chi(-1), eps(chi mu) = mu(p)^{a(chi)} eps(chi) for mu
+unramified, inductivity in degree zero with lambda(K/Q_p) = 1 for K unramified quadratic;
+(iii) Rohrlich's table for p >= 5: w_p(E) = (-1/p) for e = 2, 6, (-3/p) for e = 3, (-2/p) for e = 4.
+
+Proof. Work with the unitarised Weil–Deligne representation rho of E, which has trivial
+determinant; the central point of Sym^5 is its unitary centre.
+
+- Potentially multiplicative: rho = sp(2) x chi with chi^2 = 1, so Sym^5 rho = sp(6) x chi^5 =
+  sp(6) x chi. Unramified chi: (-chi(F))^5 = -chi(F) = w_p(E). Ramified chi: eps(chi)^6 =
+  chi(-1)^3 = chi(-1) = eps(chi)^2 = w_p(E).
+- Potentially good, abelian (p = 1 mod e): rho = chi + chi^{-1}, chi of order e on inertia.
+  Sym^5 rho = sum over j in {1,3,5} of chi^j + chi^{-j}, and each pair with chi^j ramified gives
+  chi(-1)^j, unramified pairs give 1. For e = 2, 4, 6 all three are ramified: chi(-1)^9 = chi(-1)
+  = w_p(E). For e = 3, chi^3 is unramified and the product is chi(-1)^6 = 1.
+- Potentially good, nonabelian (e = 3, 4, 6 with p = -1 mod e): rho = Ind_K psi, K/Q_p unramified
+  quadratic, psi tame with psi restricted to Q_p^x equal to the unramified quadratic character eta
+  (trivial determinant), hence psi o sigma = psi^{-1} and psi(p) = -1. Then
+  Sym^5 rho = Ind psi^5 + Ind psi^3 + Ind psi. Since psi^e is trivial on units and at p (e even)
+  or psi^6 is (e = 3), psi^5 = psi^{-1} and Ind psi^5 = Ind psi.
+  e = 4: psi^3 = psi^{-1} too, so w = w_p(E)^3 = w_p(E).
+  e = 3: psi^3 is unramified, Ind psi^3 is unramified with epsilon 1, so w = w_p(E)^2 = 1.
+  e = 6: w = eps(Ind psi^3). Here psi^3 = chi o N with chi quadratic on Z_p^x and chi(p) = +-i
+  (chi^2 = eta). So Ind psi^3 = chi + chi eta and eps = eps(chi)^2 eta(p) = -eps(chi)^2.
+  As chi^{-1} = chi eta, eps(chi)^2 = -chi(-1). Hence w = chi(-1) = (-1/p) = w_p(E) by (iii).
+QED.
+
+** Model computation for the family (proved; the polynomial identities are checked by symbolic.gp)
+
+The scaling (x, y) -> (x mu^{-2}, y mu^{-3}), mu = b/D, takes E_u to the displayed integral model
+in a, b. Its discriminant is a constant (supported on 2, 3, 11) times N^3 P^2 D. The pairwise
+resultants of N, D, P and of R with N, D are supported on {2, 3, 11}, and when 5 | b (the only
+way 5 | N) the forms D, P, R are units at 5. Fix p >= 5, p != 11.
+
+- p | N, k = v_p(N): c4 is a unit (P, R units), v_p(Delta) = 3k: split or nonsplit
+  multiplicative. Modulo p, P = (594/5) b^2 and S = -19683 D^2, so -c6 = 864 B' is 5 times a
+  nonzero square when p > 5; 5 is a square mod p because 5a^2 = 729b^2. For p = 5 (so 5 | b),
+  P = a^2, S = -19683 a^4 and -c6 is 2*3*11 = 1 mod 5 times a square. Split, so w_p(E) = -1.
+- p | D: c4 unit (P = -22b^2, R = -88b^2 mod p), v_p(Delta) = v_p(D); S = N^2 mod p and -c6 is a
+  square times 864*54*704^3*32*22, a square. Split, w_p(E) = -1.
+- p | P, k = v_p(P): v_p(j) >= 0, v_p(Delta) = 2k, so e = 12/gcd(12, 2k): e = 6 or 2 for k odd,
+  e = 3 for k = 2, 4 mod 6, good for k = 0 mod 6. Primes dividing P have (3/p) = 1, so
+  p = +-1 mod 12. By the Proposition and Rohrlich's table the Sym^5 local sign is (-1/p) for k odd
+  and 1 for k even, i.e. (-1/p)^k.
+- Every other p >= 5, p != 11 is a prime of good reduction (including p | b).
+
+With w_infinity(Sym^5) = i^6 i^4 i^2 = +1 (Hodge types (5,0), (4,1), (3,2)), the global sign is
+the product of the local signs, which gives the displayed formula with e2 e3 e11 the product of
+the local Sym^5 signs at 2, 3, 11.
+
+* Evidence
+
+Bundle (all under notes/C1358/):
+
+- census.gp — per-fibre PARI sign and the explicit formula; asserts the discriminant identity.
+- models.gp — minimal models for the sympow comparison.
+- symbolic.gp — the model, discriminant and resultant identities used in the proof.
+- run.py — shard driver, aggregation, sympow cross-check, summary.json writer, --check mode.
+- summary.json — canonical output: totals, per-height counts, buckets, sign -1 lists,
+  progression fibres, per-shard stream hashes (SHA-256 and bytes of the full PARI stream),
+  sympow cross-check counts.
+- SHA256SUMS — hashes of the above.
+
+Replay (from the Othello repository root; PARI/GP 2.17.3 from nixpkgs, sympow 2.023.7):
+
+#+begin_src sh
+GP=$(nix shell nixpkgs#pari --command sh -c 'command -v gp')
+SP=$(nix shell nixpkgs#sympow --command sh -c 'command -v sympow')
+$GP -q notes/C1358/symbolic.gp
+python3 notes/C1358/run.py --gp $GP --sympow $SP --hmax 4000 --workers 10 --check
+(cd notes/C1358 && sha256sum -c SHA256SUMS)
+#+end_src
+
+The recorded run: 32 height shards, 10 workers, wall clock 18m45s on a shared 24-core host
+(load about 13), peak resident memory 0.56 GB; each single gp shard run took about 5 minutes.
+The full replay therefore exceeds 15 minutes of wall clock in total although every individual run
+is well under it; going beyond height 4000 would need either more workers or a split replay.
+sympow cross-check (heights <= 40): 575 fibres agree, 404 refused by sympow ("Curve conductor is
+too large"), 0 disagree.
+
+What the census certifies: for every u = a/b with 0 < a, 0 < b, max(a, b) <= 4000 (and hence
+-u), PARI's Sym^5 sign, and that the explicit formula equals it. It does not certify the wild
+local factors e2 e3 e11 beyond that finite domain, does not check membership in U, and does not
+compute any central L-value or order of vanishing.
+
+Ergodis first. The merged ergodis-private kernel (ergodis-tools symmetric-power-l: ap, value,
+check, tail) computes traces and certified L-values from *imported* local data: its value command
+takes the conductor and root number as input (--local). It has no local epsilon-factor code, so it
+cannot produce the sign; PARI lfunsympow and sympow are used for all signs. The Ergodis kernel was
+not needed for anything in this task.
+
+* ej + tt closeout
+
+ej pass (cheap upgrades done in this task):
+
+1. Fricke consistency of the formula, proved by inspection: u -> 27/u (isogenous fibre) sends
+   (N, D, P) to (-729D, -N, -27P) up to the 3-part, swaps the N and D primes, keeps the
+   prime-to-66 part of |P|, keeps ab odd, sends v_3(u) to 3 - v_3(u) (so {1,2} is stable), and sends
+   a = +-4b mod 11 to 27b = +-4a, i.e. a = +-15b = +-4b mod 11. All factors are invariant, as the
+   isogeny requires.
+2. The prime 5 needed no special factor: 5 | N iff 5 | b, 5 | D iff 5 | a, both split, so 5 joins
+   the omega count (proved in the model section).
+3. The progression statistics were added because only there is Selmer rank >= 2 effective.
+
+tt pass (what an expert would ask):
+
+1. Is the Sym^5 local rule known? It is the p >= 5 case of the local tables of Dummigan, Martin
+   and Watkins (symmetric-power root numbers). It was derived here, not compared line by line with
+   their tables; that comparison is the cheap way to promote the 2-, 3-adic factors to imported.
+2. Does any congruence class carry a biased sign? No: the omega(ND) parity is independent of
+   every congruence condition, and the data on the progression (655 of 1297) is balanced.
+3. Order of the omega factor vs Liouville: the rule counts distinct primes (exponents do not
+   matter at N and D primes, since split multiplicative reduction gives -1 for any I_k), so the
+   relevant parity function is (-1)^omega, not lambda.
+
+* Mystery ledger
+
+| item | status | gap / owner |
+|---|---|---|
+| e2 e3 = [ab odd][v_3(u) in {1,2}] has no dependence on unit classes | open, numerically checked on the census | prove via Tate's algorithm at 2, 3 plus the DMW wild tables; successor card if wanted |
+| e11 rule (needs a = +-4b mod 11 and v11 pattern (1,1,odd)) | open, numerically checked | p = 11 is tame, so the Proposition applies; only the reduction types at 11 (where N, D, P and the model constant 11^6 meet) remain; cheap successor |
+| limit proportion 1/2 | conditional | needs a Chowla-type parity theorem for (-1)^omega on the quartic binary form ND; not available unconditionally |
+| membership of the listed fibres in U | open | the manuscript does not list the complement of U; owned by the family paper (C1357 lane work) |
+| per-height fluctuation (0.5397 at height <= 10, within 0.003 of 1/2 beyond 100) | settled | small-sample noise; no residual bias visible |
+

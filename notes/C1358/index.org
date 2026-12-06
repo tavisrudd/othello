@@ -35,13 +35,22 @@ Fable (2026-12-05): numerical data on how often the Sym^5 sign is -1 across the 
 
 Allowed paths: notes/C1358/ only. Compute the global root number of L(Sym^5 E_u, s) for rational u in the smooth family open, ordered by parameter height up to a bound fitting the heavy rule, with PARI lfunsympow / local root numbers (reason recorded: Ergodis has no L-function or local epsilon code; try the merged ergodis-private symmetric-power-l kernel first for anything it covers). Report the proportion of -1 by height, any congruence pattern in u explaining it (prove it if visible), and the fibres of smallest height with sign -1. Gate: committed bundle with replay and SHA-256; a proved local-sign formula if the pattern is clean. Same rules as the lane: labels proved/imported/conditional/numerically checked; Ergodis first; committed bundles; heavy rule; ej+tt closeout and mystery ledger.
 
-* TODO Root-number statistics for Sym^5 across the Fano family: distribution of the sign over fibres E_u by parameter height, and the order >= 3 prediction where it is -1
+* DONE Root-number statistics for Sym^5 across the Fano family: distribution of the sign over fibres E_u by parameter height, and the order >= 3 prediction where it is -1
 :PROPERTIES:
 :ID: org:01a248ee-3eb1-76ba-a876-f0fb8a6dddbe
 :ADDED: [2026-12-05 Sat 18:18]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 18:48] \\
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a/agent:a6d4660a8256841d6
 :END:
 
 Outcome: as in Scope.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Report: [[file:report.org]]. Bundle: census.gp, models.gp, symbolic.gp, run.py, summary.json, SHA256SUMS.
+Outcome: sign -1 proportion 0.4997 over 9,727,203 fibres to height 4000; explicit sign formula
+(proved at p >= 5, p != 11; 2-, 3-, 11-adic factors numerically checked); no congruence pattern.
