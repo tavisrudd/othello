@@ -58,11 +58,9 @@ and multiplicity.
 
 * Retained evidence and imported inputs
 
-The version 2 referee packet contained =data/dyadic.txt= and
-=data/family.txt= as retained summaries. The current supplement ships
-=geometry/replay.sh= and the sources that regenerate them. The dyadic
-specialization and tame descent are proved in the text. The historical
-integration pilots have no data or generators in the supplement.
+The supplement retains the dyadic and family summaries in =data/dyadic.txt=
+and =data/family.txt=. The sources and =geometry/replay.sh= regenerate
+them. The manuscript proves the dyadic specialization and tame descent.
 The period code uses an imported analytic derivative interval.
 
 * Arithmetic and leading-term checks

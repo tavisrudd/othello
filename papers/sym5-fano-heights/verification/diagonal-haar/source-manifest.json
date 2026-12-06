@@ -15,8 +15,8 @@
     "source_relative_to_bundle": "../green/periods.py"
   },
   {
-    "bytes": 11339,
-    "sha256": "3a6fc24df1286ce92e6cfb729615fbbc529374a654dddd572a396cf23e38a650",
+    "bytes": 11712,
+    "sha256": "c28341bd263ff38ac9ac74bbbdf1d27a888e17f6bfe81fd23e413e5c928dce87",
     "source_relative_to_bundle": "../../sections/green-continuation.tex"
   }
 ]

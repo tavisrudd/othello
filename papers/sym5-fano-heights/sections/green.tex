@@ -4,83 +4,41 @@ Put \(a_{ij}=-r_{ij}/7680\), so that \(a_{ij}\) is the
 archimedean contribution and \(r_{ij}\) the unscaled Haar integral in
 \eqref{eq:matrix}. We continue the two normal functions on the
 parameter line of Section~\ref{sec:anchor}. This replaces integration
-on \(E^5(\C)\) by a path integral in one complex variable. The marked Fano maps and their elliptic quotients are those of
-\cite[\S2]{Rudd}. We give the source and frame comparisons below;
-their geometric derivations are also collected by topic in
-\path{verification/frames/}. The interval continuation uses their
-outputs as initial data and normalizations.
+on \(E^5(\C)\) by a path integral in one complex variable. Write \(Y\) for the elliptic period matrix,
+\(p,q\) for its first row and \(v_i\) for a primitive of the projected
+normal function. The transport has the form
+\[
+ Y'=A(u)Y,\qquad
+ v_i'=s_i(u)(p^{5-k}q^k)_{k=0}^5,\qquad
+ J_{ij}=\tfrac12\{Q(v_i,dv_j)+Q(v_j,dv_i)\},
+\]
+where \(Q\) is the alternating quintic cup. The source determines
+\(s_i\). Integrating \(J_{ij}\) and adding the endpoint pairing
+then gives the real potential up to its frame normalization.
+Section~\ref{sec:green-continuation} gives the coefficients and error bounds.
 
-\subsection*{Geometric comparisons for the absolute heights}
-The following comparisons on the named marked families enter
-Proposition~\ref{prop:green-heights}. Use the branch
-\(u\equiv7\pmod{11}\), the proper pushforward of each marked surface,
-and the normalizations of \eqref{eq:matrix}. The residue calculation,
-interval continuation and determinant division use the same conditions.
+\emph{Source.} The geometric Betti class gives existence before the
+monodromy solve. The two marked branch derivatives and integral
+coefficient lattice isolate the polynomial giving the forcing term.
 
-\begin{enumerate}
-\item[\textbf{G2 (proved).}] On the positive exceptional line the common
-compactification, boundary intersections and degree-normalized compact
-cup are given by Propositions~\ref{prop:exceptional-global-model}
-and~\ref{prop:exceptional-cup-degree} (G2.1--2). The primitive
-family section of the continued potential has target scalar supported
-at 11, of order \(1\,105\,920\). Proposition~\ref{prop:mixed-correction}
-gives its complete arithmetic-frame correction (G2.3).
-\item[\textbf{G3(a) (proved).}] For the full based trace, the
-probability Haar height of the finite-order-zero \(AA\) rational frame
-equals the continuation normalized at the chordal anchor.
-Proposition~\ref{prop:diagonal-haar} gives its coefficient \(82080\)
-in \(\log|1/z|\) at infinity.
-\item[\textbf{G3(b) (proved).}] On every good trait with
-\(v_2(z+27)\ge4\) and at both good-cover anchor limits,
-the based full traces have special addition supports in a fixed
-finite union of proper subsets of \((Y^2+Y=X^3)^5\).
-The five independent residual abscissae avoid this union.
-Propositions~\ref{prop:dyadic-diagonal-support} and~\ref{prop:dyadic-diagonal-orders}
-give both diagonal target units at two.
-\item[\textbf{G3(c) (proved).}] On the fine ternary chart \(xy=3\)
-the full marked sums have proper special support at the
-supersingular node and both ordinary targets. The Gauss order of
-the individual frame interpolates between \(0\) and \(2v_3(c)\)
-on the two branches (Propositions~\ref{prop:ternary-diagonal-support}
-and~\ref{prop:ternary-diagonal-orders}).
-\end{enumerate}
-Proposition~\ref{prop:exceptional-marked-classes} identifies the
-ordinary classes and constructs their compact lifts.
-Proposition~\ref{prop:exceptional-open-lengths} treats the arithmetic
-specialization of each effective incidence over the smooth open.
-Proposition~\ref{prop:exceptional-horizontal-intersection} identifies
-the full arithmetic horizontal degree on the sixth-root cover.
-On the global model, Proposition~\ref{prop:exceptional-cup-degree}
-identifies the compact cup with the arithmetic intersection including
-the projector and the 32 abscissa sheets.
-Propositions~\ref{prop:diagonal-tate-boxes} and~\ref{prop:diagonal-box-wraps}
-give the weighted Tate surfaces, offsets and wraps for the full trace.
-Propositions~\ref{prop:diagonal-chordal}--\ref{prop:diagonal-anchor-orders}
-give both geometric good limits, the chordal traits at three and
-\(p\ge7\), the type-II traits at \(p\ge5\), and the prime support of
-the cusp residue. The identity-vertex comparison fixes the relative
-offset of the two Tate profiles at eleven. Section~3
-does not enter the transport.
+\emph{Mixed frame.} On the positive exceptional line over eleven, the
+marked Leray classes admit compact lifts. At each removed fibre at least
+one restriction vanishes (Proposition~\ref{prop:exceptional-marked-boundary}),
+so the compact cup computes the horizontal intersection on the common
+model (Proposition~\ref{prop:exceptional-cup-degree}). Its degree bound
+turns a residue modulo \(11^{90}\) into the exact order \(17\,694\,720\).
+The five-abscissa norm and the local content comparisons then give the
+target correction \(144\log 11\).
 
-\paragraph{What the certificates test.}
-The source fit encloses the solution of the monodromy system. Existence
-comes from the geometric Betti class; the integral denominator and
-the two branch values isolate its polynomial. The Laurent recurrence
-verifies a cup residue modulo \(11^{90}\). The compact intersection and independent horizontal degree bound
-then give \(m=17\,694\,720\) and \(c_+=144\).
-Propositions~\ref{prop:mixed-primitive-frame}
-and~\ref{prop:mixed-primitive-potential} identify the rational
-frame of the continued mixed height. Its abscissa norm is \(G^2\);
-the good target models at 2, 3 and 7 give the three content
-equalities in Proposition~\ref{prop:mixed-frame-content}.
-For the diagonal cusp constant, the incidence bounds in Comparison~3
-give \(D_{\rm inc}\le2^{153}\) and \(|v_p(c)|<2^{184}\).
-The integer lattice check excludes every nonzero exponent difference
-in the resulting box. Proposition~\ref{prop:diagonal-anchor-orders} gives the support of \(c\). Proposition~\ref{prop:diagonal-haar} identifies
-the logarithm used in that exclusion with the indicated height.
-The programs check the recurrences, bounds and exclusions on their
-given inputs; verification of a geometric multiplicity uses the
-corresponding specialization argument.
+\emph{Diagonal frames.} Chordal normalization and the reciprocal
+isogeny fix the absolute Haar means. The weighted Tate squares fix
+their relative profiles; the identity vertex fixes the additive scale.
+At three the fine chart interpolates the Gauss orders. Over the
+whole disk \(v_2(z+27)\ge4\), including traits through either good-cover
+anchor, the based sums specialize into a fixed finite union of proper
+subsets of the good fivefold. The generic five-abscissa probe avoids
+them, giving both diagonal target units (Propositions~\ref{prop:dyadic-diagonal-support}
+and~\ref{prop:dyadic-diagonal-orders}).
 
 \input{sections/frame-comparisons}
 
@@ -126,6 +84,13 @@ Isolate the cusp exponent by lattice exclusion; add
 \end{table}
 
 \input{sections/green-continuation}
+
+In these frames the computed Haar log-means are positive. The sign
+in \eqref{eq:matrix} makes the real entries negative. The finite
+term increases the second diagonal entry without changing its sign.
+The resulting matrix is negative definite; the regulator convention
+\(R=|\det H|\) takes the absolute determinant. The displayed entries
+are rounded for orientation; the determinant uses their full balls.
 
 \begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
 \coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,prop:exceptional-marked-classes,prop:exceptional-open-lengths,prop:exceptional-cup-degree,prop:mixed-correction,prop:exceptional-marked-boundary,lem:mixed-horizontal-degree,lem:mixed-target-order,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,prop:diagonal-target-scalars,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}

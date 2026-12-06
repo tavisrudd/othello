@@ -48,16 +48,26 @@ that in the path integral with a fixed basepoint. This also handles the
 real affine parts of Betti monodromy.
 
 \paragraph{Mixed entry.}
-The initial elliptic matrix at \(X=0\) is computed on the ordered
-real roots \(e_1>e_2>e_3\) of the scaled Weierstrass cubic.
-Put \(d=\sqrt{e_1-e_3}\) and \(m=(e_2-e_3)/(e_1-e_3)\).
-In parameter notation for the complete elliptic integrals,
-\(w_1=K(m)/d\), \(w_3=iK(1-m)/d\),
-\(\eta_1=d\,E(m)-e_1w_1\), and
+At \(X=0\) the scaled elliptic equation used to initialize the period
+matrix is \(y^2=x^3+Ax+B\), where
+\[
+ A=\frac{-27\cdot704^2(-864)(-1944)}{1000^4},\qquad
+ B=\frac{54(-704)^3(-864)
+  \bigl(729^2-486\cdot3645-19683\cdot25\bigr)}{1000^6}.
+\]
+Set \(s=\sqrt{-A/3}>0\) and
+\(\theta=\frac13\arccos(-B/(2s^3))\), using the real principal branch of
+\(\arccos\). The ordered roots are
+\[
+ e_1=2s\cos\theta,\quad e_2=2s\cos(\theta-2\pi/3),\quad
+ e_3=2s\cos(\theta+2\pi/3),\qquad e_1>e_2>e_3.
+\]
+Put \(d=\sqrt{e_1-e_3}>0\) and \(m=(e_2-e_3)/(e_1-e_3)\).
+For the standard complete elliptic integrals \(K,E\) on \(0<m<1\),
+use \(w_1=K(m)/d\), \(w_3=iK(1-m)/d\),
+\(\eta_1=dE(m)-e_1w_1\), and
 \(\eta_3=(\eta_1w_3-i\pi/2)/w_1\).
 The period rows are \((4w_1,4w_3)\) and \((-4\eta_1,-4\eta_3)\).
-The function \texttt{initial\_periods} in
-\path{verification/green/periods.py} specifies the scaled cubic.
 
 The three based loops run counterclockwise around \(5,27,729/5\)
 in the \(X\)-plane. Their stems go first to \(12i\) and then above
@@ -200,7 +210,8 @@ certificate gives the following radii at its printed centers:
  \text{radius}&4.57\cdot10^{-55}&1.72\cdot10^{-58}&1.12\cdot10^{-57}.
 \end{array}
 \]
-See \path{verification/green/certificates/target.txt}. The determinant calculation uses the
-underlying balls before formatting the entries or the table in
-the proposition. The source and arithmetic frame comparisons supply
+See \path{verification/green/certificates/target.txt}. The displayed height entries are rounded values; their printed digits do
+not by themselves determine the precision of the determinant. The
+determinant calculation uses the full enclosures before those entries
+are rounded. The source and arithmetic frame comparisons supply
 the inputs to this interval calculation.

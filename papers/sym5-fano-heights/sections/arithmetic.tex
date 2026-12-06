@@ -441,34 +441,67 @@ the integral finite lattice: the quotient has torsion-free
 sequences by the vanishings just proved.
 
 \paragraph{The three ordinary determinant factors.}
-Write \(X_r=\mathbf Z_p(\chi^r\lambda^{1-2r})\) for a positive
-graded line. On the saturated positive filtration the inverse image of
-\(H^1_f(\Q_p,T_p)/{\rm tors}\) under the exponential has determinant
-equal to the product of its three graded determinants: exactness of
-the integral finite sequences above gives multiplicativity, and the
-adapted monomial tangent basis has triangular change of basis.
-The weight-one integral elliptic comparison makes the connected
-generator project to a N\'eron tangent generator and a generator of
-the annihilator of the invariant differential project to an \'etale
-generator. The resulting three graded monomial tangent generators
-have unit determinant in the stated basis. For a rank-one positive
-grade the exponential determinant formula gives the ratio of its
-Tamagawa factor to that of its Tate dual as the ideal of
-\(((r-1)!)^{-1}\) times a unit (the unramified period in this
-basis). This is the rank-one case of the determinant comparison
-of \cite[Theorem 0.2 and Proposition II.3]{Berger}, using the
-potentially semistable determinant identity
-\cite[Appendix C.2.6]{PerrinRiou}. The dual has zero tangent
-and its Euler factor is a unit, by the valuation \(r-1\) or
-the nontrivial residue when \(r=1\). Each factorial is a unit at
-three and five. This use of the rank-one formula at \(r=3\)
-does not require a weight-three Fontaine--Laffaille comparison at
-three. On \(D_{\rm cris}(X_r)\) the Frobenius eigenvalue has
-valuation \(-r\), hence \(\lvert1-\varphi_r\rvert_p=p^r\).
-The unit rank-one Tamagawa factor then gives exponential volume
-\(p^{-r}\) for each \(r\). In order, the volumes are
-\(p^{-1},p^{-2},p^{-3}\) and the Euler masses are \(p,p^2,p^3\).
-Their products cancel.
+Choose an integral generator \(e\) of the connected Tate line and a
+lift \(f\) of a generator of its \'etale quotient. Filter the
+symmetric \emph{quotient} by the number \(j\) of connected factors.
+The graded monomial \(e^jf^{5-j}(-2)\) generates its integral line
+without a binomial multiplier. The positive submodule \(T^+\)
+has \(j=3,4,5\). With \(r=j-2\), its successive lines are
+\(X_r=\Z_p(\chi^r\lambda^{1-2r})\).
+On a cyclotomically trivial Frobenius lift both a grade and its Tate
+dual have a nontrivial residual eigenvalue: the odd powers of
+\(-1\bmod 3\) and \(2\bmod 5\) are never one.
+This kills the invariants of their divisible quotients and, by local
+Tate duality, their integral \(H^2\). D\'evissage gives both
+vanishings for the filtered subquotients as well. Thus \(H^1\)
+on the positive flag is a succession of extensions of free
+rank-one lattices. Rationally \(H_f^1(V^+)=H^1(V^+)\) by the
+exponential and Euler characteristic, while the quotient has
+\(H_f^1=0\). Integrally \(H^1(T/T^+)\) is torsion free by the
+invariant vanishing. Hence the preimage of the rational finite group
+is exactly the image of \(H^1(T^+)\).
+
+For the tangent determinant, trivialize the ordinary connected and
+\'etale height-one groups over the completed strict unramified base.
+The connected group is of multiplicative type and its dual is
+\'etale. Restriction of the N\'eron differential to the connected
+group generates its invariant differentials, since the quotient is
+\'etale. Thus the connected de Rham generator projects to a unit
+multiple of \(\omega^*\) in the elliptic tangent line. Polarization
+identifies the quotient generator with its integral dual after the
+Tate twist. The annihilator of \(\omega\) therefore maps onto the
+\'etale grade by a unit. In an adapted de Rham basis the positive
+monomials consequently have triangular change of basis with unit
+diagonal factors relative to the three tangent monomials above. A
+change of the Serre-dual complement has triangular determinant one.
+The exponential is functorial on the flag, so the determinant
+of its integral inverse image is the product for the three lines
+in precisely this volume convention.
+
+Apply \cite[Theorem 0.2, Conjecture 0.1 and Proposition II.3]{Berger}
+to each \(X_r\) over \(\Q_p\), \(p=3,5\). The base is unramified,
+\(p\ne2\), and each rank-one crystalline representation has filtration
+length zero and semisimple Frobenius, including \(p=r=3\).
+In the determinant identity of \cite[Appendix C.2.5--C.2.6,
+C.2.10]{PerrinRiou}, the common determinant of \(-\varphi\) on
+\(D_{\rm cris}(X_r^\vee(1))\) cancels between the two expressions
+for the Euler characteristic line. The remaining gamma factor is
+\(\Gamma^*(r)^{-1}=1/(r-1)!\) in the determinant ideal.
+After removing the Tate period, the comparison for the unramified
+character has unit valuation in the bases just described: a unit
+Frobenius multiplier admits a unit period over
+\(W(\overline{\F}_p)\), by solving the multiplicative equation
+modulo \(p\) and lifting by the surjectivity of \(x\mapsto x^p-x\).
+Thus the ratio of integral Tamagawa ideals for \(X_r\) and its Tate
+dual is a unit, since \(0!,1!,2!\) are units at both primes.
+The dual tangent vanishes, its discrete invariants vanish, and its
+Euler factor is a unit: the dual Frobenius has valuation \(r-1\),
+with nontrivial residue for \(r=1\). Its Tamagawa factor is one.
+On \(X_r\) the Frobenius valuation is \(-r\), giving Euler mass
+\(p^r\) and hence exponential volume \(p^{-r}\).
+Multiplication over the three positive grades cancels all three
+masses. The remaining grades have zero tangent and unit Euler
+factors. This proves \(c_{3,3}=c_{5,5}=1\).
 
 The real elliptic period lattice has a conjugate integral homology
 basis since the discriminant is negative. In the quintic monomial
@@ -588,7 +621,7 @@ The resulting scalar is
 
 At seven the cup pairing is integral and unimodular in the monomial
 basis, and the Selmer basis and discrete vanishing of
-\cite[seven-primary leading-term calculation]{Rudd} give
+\cite[Theorems 1.1 and 6.12, \S6.8, (25)]{Rudd} give
 \(I_7=J_7=1\) and \(\ShaBK_7=0\). Thus every factor of the arithmetic
 quantity has seven-adic valuation zero. Substituting \(q_0\) into
 \eqref{eq:candidate} gives a factor \(5^{j_5-1}\) after writing

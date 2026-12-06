@@ -21,7 +21,6 @@
 \date{December 2026}
 \begin{document}
 \maketitle
-\begin{center}\small Draft\end{center}
 \begin{abstract}
 We prove a leading-term comparison for the elliptic curve \(176\mathrm{c}2\). The ratio
 \(q=L''(\Sym^5 E,3)/(2\Omega R)\) agrees with \(q_0=1/(2^{13}11^3)\)
@@ -112,14 +111,11 @@ level is the largest \(|p-q|\) for which \(H^{p,q}\ne0\).
 To our knowledge, this is the first numerical test of the Beilinson–Bloch leading-term prediction for a motive whose rational Hodge realization is simple and has level greater than one, in which the predicted complex central leading coefficient and the global height pairing on explicitly constructed homologically trivial cycles of codimension greater than one are evaluated independently.
 To our knowledge, no earlier numerical comparison of a central second derivative with a 2×2 Beilinson–Bloch height determinant of algebraic cycles has been published.
 
-Section~\ref{sec:green} proves the geometric identifications used
-by the height computation, including at both anchors of the closed
-dyadic disk. With the cited theorems and computer-assisted bounds,
-Proposition~\ref{prop:green-heights} encloses the determinant of the
-named cycles. The additional realization and finiteness hypotheses
-belong to the exact arithmetic criterion in
-Proposition~\ref{prop:leading-term-criterion}. The equality of the
-real quotient with the proposed rational value remains open.
+Here \(E\) has nonintegral \(j\)-invariant and hence no complex
+multiplication. Its Hodge group contains \(\mathrm{SL}_2\) on
+\(H^1(E)\). The symmetric fifth is irreducible for this group and has
+extreme types \((5,0),(0,5)\), so it is simple of level five; a Tate
+twist preserves these two properties.
 
 The rank-one height formulas for Heegner and Gross--Kudla--Schoen cycles
 are theorems~\cite{ZhangHeegner,YuanZhangZhangTriple}. Golyshev's
@@ -131,61 +127,67 @@ A'Campo, Bekki and Horawa (at \(s=1\) for genus-two curves) and of
 Golyshev and Kerr use higher Chow regulators at non-central
 points~\cite{ACampoBekkiHorawa,GolyshevKerrRegulators}.
 
+An identity relating a derivative to a height leaves a separate
+numerical question: can one evaluate each side for the named cycles
+without using the value of the other?
+
 \begin{table}[htbp]
 \centering\small
-\caption{Status of the finite height theorem, its archimedean extension
-and the leading-coefficient comparison.}\label{tab:height-status}
-\begin{tabular}{@{}p{.26\linewidth}p{.69\linewidth}@{}}
+\caption{Inputs and conclusions of the global comparison.}\label{tab:height-status}
+\begin{tabular}{@{}p{.19\linewidth}p{.76\linewidth}@{}}
 \toprule
-Status & Result or input \\
+Step & Mathematical input and evidence \\
 \midrule
-Proved here &
-Theorem~\ref{thm:finite-matrix} gives the normalized finite matrix.
-Proposition~\ref{prop:certified-kappa} encloses the analytic quantity
-\(\kappa\) by itself with no height hypotheses. Both use the cited inputs
-and the specified computer-assisted steps.\\
-Imported &
-Gu's height formula \cite[Theorem 1.3]{Gu}; the marked maps, seven-adic
-basis, analytic continuation and functional equation \cite[\S\S2,6]{Rudd};
-the filtered comparison \cite[Corollary 1]{Saito}.
-The sharper analytic enclosure also uses central vanishing from \cite{Rudd}.\\
-Source and arithmetic deductions proved here &
-The marked derivatives (Proposition~\ref{prop:marked-source-specialization}), the filtered lift and denominator in Comparison~1;
-the compact cup, horizontal degree and mixed order at eleven, the primitive mixed potential and its complete arithmetic-frame correction (Comparison~2); the diagonal good-cover cycles, their tame arithmetic transports, the weighted Tate boxes and their signed wraps, and the absolute diagonal Haar comparison, including the target orders at eleven, and the supersingular edge and ordinary target orders at three (Comparison~3);
-exact monodromy compatibility given the geometric source
-(Section~\ref{sec:green-continuation}). Theorem~\ref{thm:five-dual-index}
-uses specialization at 181 to compute \(j_5=1\) in rank two and
-proves square order at five under finiteness.\\
-Dyadic comparison proved here &
-Propositions~\ref{prop:dyadic-diagonal-support} and~\ref{prop:dyadic-diagonal-orders}
-give support for both marked traces throughout the closed disk, including
-both anchor limits, and the two diagonal target units at two.\\
-Numerical conclusion &
-Proposition~\ref{prop:green-heights} encloses the
-height matrix and its absolute determinant \(R\);
-Proposition~\ref{prop:certified-kappa} then bounds
-\(\lvert\kappa/(Rq_0)-1\rvert\). Rationality and exact equality remain open.\\
-Arithmetic criterion &
-Proposition~\ref{prop:leading-term-criterion} assumes the named rank-two
-primal and dual motivic bases identified by cup polarization, rational
-finite realization, a nondegenerate height and finite index products and
-Bloch--Kato groups of finite total order. Even parity of \(k_2+j_2\)
-is predicted if \(q=q_0\), the leading-term equality holds and the
-two-primary group has square order.\\
+Finite height &
+The marked maps come from \cite[\S2]{Rudd}. Gu's height identity
+\cite[Theorem 1.3]{Gu} gives the Haar means. We prove the local
+multiplicities and use the signed wall count to obtain
+Theorem~\ref{thm:finite-matrix}.\\
+Real height &
+The zero at the reciprocal fibre (Proposition~\ref{prop:cm-anchor})
+fixes the mixed additive constant. From the marked limits
+(Proposition~\ref{prop:marked-source-specialization}) and Saito's filtered comparison
+\cite[Corollary 1]{Saito}, we identify the source, then the mixed
+and diagonal frames. The source, cup-residue and cusp-separation
+certificates fix their exact coefficients. Taylor enclosures give the
+height entries and \(R\) (Proposition~\ref{prop:green-heights}).\\
+Analytic side &
+Using the continuation and functional equation of \cite{Rudd} and the
+primitive period of \cite[Proposition 3.3(2)]{DW}, the independent
+quadrature and period certificates enclose \(L''(3)/(2\Omega)\)
+(Proposition~\ref{prop:certified-kappa}). Its narrower interval also
+uses the central vanishing in \cite{Rudd}.\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Section~\ref{sec:arithmetic} gives the separate arithmetic criterion and
-its realization and finiteness hypotheses. Section~\ref{sec:comparison}
-concludes with the numerical comparison for this curve.
-In the finite calculation \(G\) is the signed permutation group,
-\(G_0\) the star Gram matrix on the elliptic
-edge directions, and \(W=116x-631\) a nodal coordinate at 11.
-In Section~\ref{sec:jacobian}, \(W\) denotes an odd surface cycle.
-The dyadic uniformizing parameter with \(u^3=4\) is local to the
-proof at 2; the family parameter in Section~\ref{sec:anchor} satisfies
-a different equation.
+The source-Jacobian construction in Section~\ref{sec:jacobian} uses the binary
+gluing classification of \cite[Lemmas 2.1, 2.3 and Proposition 2.4]{SixAxis}.
+It gives a separate diagonal formula whose numerical evaluation is open;
+the global comparison passes directly from Section~\ref{sec:finite}
+to Sections~\ref{sec:anchor} and~\ref{sec:green}.
+The exact arithmetic criterion is Proposition~\ref{prop:leading-term-criterion}.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{.78\linewidth}@{}}
+\toprule
+Notation & Meaning by section \\
+\midrule
+\(G,W\) & In the finite calculation, the signed permutation group and
+the nodal coordinate \(116x-631\). In the mixed frame \(G\) is the
+signed abscissa quotient; on the Jacobian \(W\) is the odd surface cycle.\\
+\(R,P\) & \(R\) is the absolute height determinant; \(R_z\) is the
+root elliptic curve. \(P(X)\) is a forcing polynomial; \(P(u,Z)\)
+is a primitive abscissa equation.\\
+\(X,u\) & \(X=E^5\) is the cycle ambient space. In the differential
+system \(X=u^2\), with \(u\) the parameter of the reciprocal cover.\\
+Dyadic scales & The fixed good chart uses \(u^3=4\); on a cover
+with \(\pi^3=2\) one may take \(u=\pi^2\). The mixed chart uses
+\(\kappa=\pi^2\); on the closed disk \(U^6=\Delta_{\rm short}\)
+scales the abscissa.\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \input{sections/finite}
 \input{sections/jacobian}

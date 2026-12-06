@@ -1,29 +1,6 @@
 \section{Testing the leading coefficient}\label{sec:comparison}
 
 Let \(q=\kappa/R\) in the normalization of Section~\ref{sec:analytic-enclosure}.
-\paragraph{A finite candidate set.}
-Let \(\mathcal C\) be the set of centers \((810/1331)5^j2^ex\) with
-\(0\le j\le2\), \(e\in\mathbb Z\), and \(x=s/I^2=n/m>0\) a reduced
-fraction of height \(\max(n,m)\le1000\), with numerator and denominator
-prime to seven and even valuations away from two and five. These are
-the local factors of
-Proposition~\ref{prop:leading-term-criterion} with the five-primary
-index left free. The parity condition
-comes from odd-primary alternating duality at primes where the quintic
-lattice is self-dual \cite[Theorems~1--2]{FlachCT}. The set \(\mathcal C\)
-has 491 distinct centers per octave. The interval meets no band of
-\(\mathcal C\) with \(\max(n,m)\le100\) and exactly one band with
-\(\max(n,m)\le1000\). It comes from \(j=0\) and \(x=1/405\):
-\[
-  2^{-14}(810/1331)(1/405)=q_0=1/(2^{13}11^3).
-\]
-The independent specialization at 181 gives \(j_5=1\)
-in rank two. With that index the same center requires \(x=1/2025\)
-up to powers of two, since \(5/2025=1/405\). Its odd denominator
-is divisible by 2025, so it lies outside the subset of \(\mathcal C\)
-with \(j=1\). The band widths are properties of the set \(\mathcal C\)
-and give no statistical significance for the comparison.
-
 \paragraph{The independent numerical check.}
 The height computation
 uses the chordal unit normalization of the individual \(AA\) frame,
@@ -54,19 +31,48 @@ and~\ref{prop:certified-kappa} give
 The signed discrepancy interval contains zero. No denominator bound
 is known that would turn this enclosure into exact equality.
 
-\paragraph{Computational supplement.}
+The sign conventions also give
+\[
+ 7680^2\det H = r_{AA}r_{BB}-r_{AB}^2-7680d\,r_{AA},
+ \qquad d=(496/45)\log 11 .
+\]
+The exact arithmetic criterion in
+Proposition~\ref{prop:leading-term-criterion} has its separate
+realization, index and finiteness hypotheses.
+
+\begin{problem}[Arithmetic identification of the regulator]\label{prob:archimedean}
+\coverage{absent}\uses{prop:green-heights}
+Is \(\kappa/R\) rational in the stated period convention? Is it equal
+to \(1/(2^{13}11^3)\)? Determine \(k_2\) for \(176\mathrm{c}2\): with the three tangent monomials
+of Section~\ref{sec:arithmetic} assigned covolume one, compute
+\[
+ 2^{k_2}=\operatorname{vol}\!\left(\exp_2^{-1}
+       \operatorname{im}\bigl(H^1_f(\Q_2,T_2)\to H^1_f(\Q_2,V_2)\bigr)\right).
+\]
+Determine also the remaining cycle and dyadic dual indices in the arithmetic
+criterion.
+\end{problem}
+Under the realization, rank, index and finiteness hypotheses of
+Proposition~\ref{prop:leading-term-criterion}, put \(N=I/180\).
+At \(q=q_0\), the remaining equalities are \(2v_\ell(N)=v_\ell(s)\) for every
+odd \(\ell\) and \(2v_2(N)-v_2(s)=10+k_2+j_2\).
+
+
+\appendix
+\section{Computational supplement}\label{app:replay}
 The supplement is the paper's own \texttt{verification/} directory.
 The persistent record is
 \href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
 For this version, match the SHA-256 of \path{verification/SHA256SUMS}:
 \begin{verbatim}
-b45bd671629d4045f3675b57eb2aa6022c32ed9afd294e0b5270f6d3f5343550
+9157ee5f99347bf26294d903c734bdc5d2ded90cc0b7a7c1b844f2c71cb4276a
 \end{verbatim}
 It identifies the exact evidence independently of the version shown on the
 repository landing page.
 The verification guide names the dependencies, inputs and public replay
-commands. From the repository root run
+commands. The PDF has a separate checksum. From the repository root run
 \begin{verbatim}
+sha256sum sym5_fano_heights.pdf
 (cd verification && sha256sum --strict -c SHA256SUMS)
 python3 verification/check.py
 python3 verification/crossing-example.py
@@ -128,6 +134,13 @@ both residue matrices. Its characteristic-zero interpretation uses
 the section and lift in Section~\ref{sec:jacobian}. The supplement
 guide specifies dependencies and the compiler-compatible library.
 
+For the outward enclosures of the height entries and determinant, the monodromy fit, and the integer
+separation witnesses, see respectively
+\texttt{target.txt}, \texttt{source-fit.txt} and
+\texttt{separation.txt} in \path{verification/green/certificates/}.
+The initial cubic and oriented elliptic periods are given in
+Section~\ref{sec:green-continuation}. The analytic directory contains
+the primary and control quadratures with their separate error budgets.
 The geometric inputs to Green transport are detailed in
 \path{verification/frames/}; the continuation and the height calculation
 are in \path{verification/green/}. The leading-coefficient and local
@@ -139,24 +152,4 @@ bash verification/five-index/replay.sh --check
 \end{verbatim}
 The portable calculation reproduces the native fixed-plane and elliptic
 tables at 181 in both markings. The specialization argument and the
-passage to the global lattice are in Section~\ref{sec:five-index}. The identity
-\[
- 7680^2\det H = r_{AA}r_{BB}-r_{AB}^2-7680d\,r_{AA},
- \qquad d=(496/45)\log 11 ,
-\]
-relates the sign conventions for means and heights. The exact arithmetic criterion in
-Proposition~\ref{prop:leading-term-criterion} has its separate
-realization, index and finiteness hypotheses.
-
-\begin{problem}[Arithmetic identification of the regulator]\label{prob:archimedean}
-\coverage{absent}\uses{prop:green-heights}
-Is \(\kappa/R\) rational in the stated period convention? Is it equal
-to \(1/(2^{13}11^3)\)? Determine \(k_2\) for \(176\mathrm{c}2\): with the three tangent monomials
-of Section~\ref{sec:arithmetic} assigned covolume one, compute
-\[
- 2^{k_2}=\operatorname{vol}\!\left(\exp_2^{-1}
-       \operatorname{im}\bigl(H^1_f(\Q_2,T_2)\to H^1_f(\Q_2,V_2)\bigr)\right).
-\]
-Determine also the remaining cycle and dyadic dual indices in the arithmetic
-criterion.
-\end{problem}
+passage to the global lattice are in Section~\ref{sec:five-index}.

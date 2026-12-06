@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
-**We prove that for the elliptic curve 176c2 the central second derivative of the symmetric-fifth-power L-function, divided by twice the primitive period Ω and the Beilinson–Bloch height determinant R of two explicit Fano cycles, agrees with 1/(2¹³·11³) to 44 digits.** We compute the heights independently of the L-value by combining local intersections with continuation of the cycles’ normal functions.
+**We prove that for the elliptic curve 176c2 the central second derivative of the symmetric-fifth-power L-function, divided by $`2\Omega R`$, where Ω is the primitive period and R the Beilinson–Bloch height determinant of two explicit Fano cycles, agrees with 1/(2¹³·11³) to 44 digits.** We compute the heights independently of the L-value by combining local intersections with continuation of the cycles’ normal functions.
 
 ```math
 q=\frac{L''(\mathrm{Sym}^5 E,3)}{2\Omega R},\qquad \left|\frac{q}{q_0}-1\right|<5.08\times10^{-45},\qquad q_0=\frac{1}{2^{13}\,11^{3}} .
@@ -18,7 +18,7 @@ The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator. In
 >
 > To our knowledge, no earlier numerical comparison of a central second derivative with a 2×2 Beilinson–Bloch height determinant of algebraic cycles has been published.
 
-*Selmer Rank in a Symmetric Fifth-Power Family* (Tavis Rudd, December 2026 draft) proves independence of the two cycles on an explicit progression and for a density-one set of rational parameters.
+The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://doi.org/10.5281/zenodo.24887030) extends the independence of the two classes to an arithmetic progression and a density-one set of rational parameters. The marked maps and the Selmer basis on 176c2 come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, v0.6.0](https://doi.org/10.5281/zenodo.24851864).
 
 ## What is proved, assumed and open
 
@@ -47,7 +47,7 @@ The computed five-primary index cancels the remaining explicit factor of five. T
 
 ## Reproducing the results
 
-From this directory, `make release-check` builds the manuscript, compares its PDF with a fresh pinned build, checks the portable finite certificates and runs the fast Green, analytic endpoint and arithmetic checks. The [verification guide](verification/README.md) covers dependencies, the full Green continuation and the native geometric replays.
+From this directory, `make release-check` rebuilds the PDF byte for byte, checks the supplement manifest, verifies the portable finite certificates, and recomputes the period and the comparison. It uses the retained source fit, complex Green balls and derivative quadratures. The [verification guide](verification/README.md) gives separate commands to regenerate these inputs. The SHA-256 printed in the PDF identifies `verification/SHA256SUMS`. To identify the manuscript itself, run `sha256sum sym5_fano_heights.pdf`.
 
 ## AI assistance
 
