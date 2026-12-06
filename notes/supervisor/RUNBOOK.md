@@ -190,3 +190,10 @@ any decision waiting on Tavis.
 - 2026-12-05 late: Codex quota is low. Workers finish their current
   items; assign no new work to any Codex pane until Tavis says otherwise.
   Corrections inside an item already assigned are allowed.
+- 2026-12-05 late: cold readers of a paper that imports from companion
+  papers get read-only access to those companions' public repositories
+  under ~/src/math-papers/ (manuscript, README, verification), and may run
+  their documented replays when these take minutes. They use them to check
+  imported statements against the exact companion text and record which
+  they checked. Still no access to notes/ or to drafting history. Put this
+  in every cold-read brief.
