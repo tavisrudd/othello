@@ -40,3 +40,12 @@ The manuscript must not claim that the finite model constructs a gauge theory,
 interacting fermionic phase, topological qubit, or positive dimer partition
 function. This is a staged source-lane manuscript, not a public citable
 release.
+
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, exact computation, verification, and
+manuscript drafting and revision. The author checked the resulting arguments,
+computations, code, and cited sources, reviewed and edited all AI-assisted
+material, and assumes responsibility for all content.
