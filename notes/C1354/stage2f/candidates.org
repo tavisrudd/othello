@@ -1,0 +1,30 @@
+#+title: Prospective BST leading-term test at t = 5/2
+#+date: 2026-12-05T21:07:52-07:00
+
+Use the cycles C=Π Ce(V), the determinant of their absolute symmetric
+height matrix, and the primitive Dummigan–Watkins period
+Ω=u_+ u_-³/(2π) for the minimal Néron differential. Evaluate
+L''(2)/(2ΩR) exactly once in this convention. The inputs to the frame
+calculation were the three cusp limits, with no L-value in that step.
+
+The fixed candidate list consists of all coprime positive integer pairs
+(n,d) with max(n,d) ≤ 100000000, representing n/d. This retains the
+earlier search's denominator cap and imposes the same numerator cap.
+The primary match rule is containment in the closed interval obtained
+from the Stage 2d certified L'' enclosure and certified heights and
+period. Enumerate every match; if none exists, give the minimum
+denominator of any rational in the interval. The list is specified by
+its membership predicate and need not be enumerated by brute force.
+
+For a match, also test the conditional Stage 2d arithmetic shape
+q/(12/39²) = 2^i 3^j times a rational square, i,j integral. This
+checks parity of valuations outside 2 and 3. It is a secondary test
+under that square-class hypothesis. It changes neither the list nor
+the acceptance interval. Separately compare with Stage 2d's numerical
+PARI L'' value using the same Ω,R; label that comparison numerical.
+Do not change the period, cycles, search height, or frame to improve
+a match.
+
+The previous conditional H0, H1, H2 ratios and their reported negative
+tests were available before registration. The corrected absolute q has
+not been evaluated. The earlier hypotheses used other frames.
