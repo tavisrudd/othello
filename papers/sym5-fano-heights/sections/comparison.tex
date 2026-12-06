@@ -1,135 +1,60 @@
 \section{Testing the leading coefficient}\label{sec:comparison}
 
 Let \(q=\kappa/R\) in the normalization of Section~\ref{sec:analytic-enclosure}.
-The prime-by-prime conditions of Section~\ref{sec:arithmetic} motivate
-a finite recognition test. We report the list fixed before interval division and before the
-specialization at 181. The coverage calculation measures the portion of
-one octave occupied by the test bands under a log-uniform distribution.
-A proof of
-the leading-term formula would also have to determine the global indices
-and the dyadic volume.
-
-\paragraph{The original finite search and its coverage.}
-For bounds \(0<R_-\leq R\leq R_+\), compare the interval
-\([\kappa_-/R_+,\kappa_+/R_-]\) with a finite list modulo multiplication
-by powers of two. Limit the positive reduced fraction \(x=s/I^2=n/m\)
-to \(\max(n,m)\leq H_0\). Retain the fractions prime to seven in both
-terms with even valuations away from 2 and 5. Use as centers
-\((810/1331)5^j n/m\), \(0\le j\le2\), and their dyadic multiples.
-Here the parity filter follows from Flach's pairing for the particular
-discrete Selmer quotient in Section~\ref{sec:arithmetic}.
-Indeed, for \(\ell\ne2,5\) the quintic cup product is alternating and
-its six antidiagonal coefficients are \(\ell\)-adic units, giving
-\(T_\ell\simeq T_\ell^\vee(1)\) integrally. The representation is
-unramified outside \(2,11,\ell\) and de Rham at \(\ell\), as a symmetric
-power and twist of an elliptic Tate module. Use the rational Bloch--Kato
-subspaces at every finite place, including bad places. They are mutual
-annihilators for the dual representation under local Tate duality
-\cite[Proposition 3.8]{BlochKato}. On \(T_\ell\) we take their inverse
-images, and on \(V_\ell/T_\ell\) their images. Thus the group paired by
-\cite[Theorems 1--2]{FlachCT}, in the conventions of
-\cite[\S\S6.2--6.5]{NekovarCT}, is precisely our quotient of the discrete
-Selmer group by the image of the global rational finite group.
-On the resulting finite group the pairing is perfect and skew-symmetric.
-Since \(\ell\) is odd, it is alternating and the order is a square.
-Consequently \(v_\ell(s/I^2)=v_\ell(s)-2v_\ell(I)\) is even under the
-finiteness hypotheses of Proposition~\ref{prop:leading-term-criterion}.
-Theorem~\ref{thm:five-dual-index} now gives even valuation also at
-five under its finiteness hypotheses. The original list allowed both
-parities at five and all three values of \(j\). We keep that list and
-its coverage when reporting the outcome.
-
-\paragraph{Coverage of the original list at two and five.}
-Fix a height cutoff \(H_0\) on the reduced fraction \(x=s/I^2\), before
-multiplication by the local factors. By unique factorization its orbit
-modulo integral powers of two has the unique representative
-\(5^b(u/v)^2\), where \(u,v>0\) are relatively prime to each other
-and to \(70\), and \(b\in\mathbf Z\). Indeed, strip all factors of two
-and five from numerator and denominator. Every remaining exponent is
-even by the odd-prime argument above, and the seven-part is a unit.
-Removing the dyadic part of a reduced fraction only decreases its
-numerator or denominator. Conversely the representative with no factor
-of two realizes the least possible height in that orbit. Thus the orbit
-occurs at the cutoff exactly when
+\paragraph{What the finite search found.}
+The original search used the local factors of
+Proposition~\ref{prop:leading-term-criterion} with the five-primary
+index still unknown. It took reduced fractions \(x=s/I^2=n/m>0\) of
+height \(\max(n,m)\le1000\), with numerator and denominator prime to
+seven and even valuations away from two and five. The parity condition
+comes from odd-primary alternating duality at primes where the quintic
+lattice is self-dual \cite[Theorems~1--2]{FlachCT}. Multiplying by
+\((810/1331)5^j\), \(0\le j\le2\), and allowing powers of two produced
+491 distinct centers per octave. The interval missed the bands
+through height 100 and met just one of the original bands through
+height 1000. It came from \(j=0\) and \(x=1/405\):
 \[
- u^2,v^2\le H_0,\qquad
- -\lfloor\log_5(H_0/v^2)\rfloor\le b\le
-  \lfloor\log_5(H_0/u^2)\rfloor .
+  2^{-14}(810/1331)(1/405)=q_0=1/(2^{13}11^3).
 \]
-Multiplication by the three allowed factors \(5^j\), \(0\le j\le2\),
-extends this integer interval by two at the upper end. Distinct
-\((u,v,b+j)\) give distinct dyadic orbits by their odd-prime valuations.
-The independent dyadic factor in the local criterion ranges over all
-powers of two in the search. Consequently neither an odd value of
-\(v_2(s)\) nor an odd value of \(v_5(s)\) can discard a candidate within
-the chosen height bound. This proves coverage independently of the subsequent square-order result at five and of
-any parity assumption at two.
+The independent specialization at 181 subsequently gave \(j_5=1\)
+in rank two. With that index the same center requires \(x=1/2025\)
+up to powers of two, since \(5/2025=1/405\). Its odd denominator
+is divisible by 2025, so it lies outside the refined height-1000 list.
+The widths of the original search bands describe that historical list.
+They give no statistical significance for the comparison.
 
-Summing the lengths of these intervals gives the last row below,
-also obtained by enumerating reduced fractions and deduplicating
-the centers in \([1,2)\):
+\paragraph{The independent numerical check.}
+Before the first recorded quotient comparison, the height computation
+used the chordal unit normalization of the individual \(AA\) frame,
+the CM zero for the mixed potential, and the following additive
+corrections to the transported real entries in the order \(AA,AB,BB\):
 \[
-\begin{array}{c|rrr}
- H_0&10&100&1000\\\hline
- \text{reduced fractions}&29&147&1591\\
- \text{distinct centers per octave}&13&29&491 .
-\end{array}
+  0,\qquad 144\log 11,\qquad
+  (4423680\log3-2678784\log11)/7680 .
 \]
+The numerical choices preceded the division. The analytic reference
+decimal was already available, and the proof identifying the individual
+integral frame at the type-II anchor was completed afterward. The
+height calculation itself takes no analytic leading coefficient as input.
 
-Take the 29 centers through height 100 first, with relative target
-radius \(\epsilon=10^{-6}\). A second look adds the 462 remaining
-centers through 1000 with \(\epsilon=10^{-7}\), preserving the earlier
-bands. A hit requires the whole observed interval inside a unique band
-\([c/(1+4\epsilon),c(1+4\epsilon)]\); a miss requires disjointness
-from every band. The comparator calls these outcomes \texttt{HIT} and
-\texttt{MISS}. Partial overlap with a single band gives
-\texttt{INCONCLUSIVE}, and intersection with several bands gives
-\texttt{AMBIGUOUS}. Under the explicit null of a uniform logarithmic mantissa,
-the union of the bands occupies at most
-\(8(29\cdot10^{-6}+462\cdot10^{-7})/\log 2<0.000872\) of an octave.
-This is a bound on accidental coverage under that model. A miss concerns
-only the specified height cutoff.
-
-Using the outward determinant bounds of Proposition~\ref{prop:green-heights},
-the certified interval for \(\kappa\) divided by the enclosure for \(R\)
-misses all bands at heights 10 and 100 and lies inside exactly one band at height
-1000. Its center and the corresponding product are
+For the frames of Theorem~\ref{thm:finite-matrix} put
+\(R_\infty=\det H_\infty\), before adding the finite height. Since
+only the second diagonal changes,
 \[
- q_0=\frac1{2^{13}11^3},\qquad
- Rq_0=11.778004872730921137929987749250514\ldots .
+ R-R_\infty=(H_\infty)_{AA}\,(496/45)\log11<0 .
 \]
-The fraction \(x=1/405\) represents the matched orbit: multiplication
-by \(810/1331\) gives \(2/1331\), and scaling by \(2^{-14}\)
-gives \(q_0\). With the computed \(j_5=1\), the same orbit requires
-\(x=1/2025\) up to powers of two, since
+Omitting that finite term raises the determinant by about \(2.4\%\)
+of its final value. With it included, the strongest numerical evidence
+for the local calculations is the 44-digit agreement with the
+independent analytic enclosure, including the sign and size of that
+correction. Propositions~\ref{prop:green-heights}
+and~\ref{prop:certified-kappa} give
 \[
- (810/1331)\,5\,(1/2025)=(810/1331)(1/405)=2/1331 .
+ Rq_0=11.778004872730921137929987749250514\ldots,\qquad
+ \left|\frac{\kappa}{Rq_0}-1\right|<5.08\cdot10^{-45}.
 \]
-Every reduced representative has denominator divisible by the odd
-integer 2025, so its minimum height is 2025. The height-1000 hit
-belongs to the original broader list. The specialization at 181 tests
-its arithmetic interpretation independently. The refined list through
-1000 excludes this orbit.
-The independent analytic enclosure of Proposition~\ref{prop:certified-kappa}
-and the regulator enclosure give
-\[
- \left|\frac{\kappa}{R q_0}-1\right|<5.08\cdot10^{-45}.
-\]
-Both enclosures were obtained before dividing the analytic interval by
-the height interval. The interval for the signed discrepancy contains zero.
-Without a bound on the denominator of \(q\), this inequality cannot
-isolate \(q_0\) among rational numbers.
-
-\paragraph{Precision at the target.}
-Write \(a,b,c\) for the entries of \(H\) in the order \(AA,AB,BB\).
-Entry errors at most \(e\) change the determinant by at most
-\((|a|+2|b|+|c|)e+2e^2\), using the measured centers on the right.
-The unreplayed integration pilots gave a standard error of 106 for the
-\(BB\) entry in another anchor (two batches of 2048 pairs) and nominal
-95\% half-widths of 0.06804 and 0.08371 for the two fitted source
-integrands (four shifts of 128 points). These describe sampling
-precision only. The determinant enclosure uses the unrounded continuation
-balls of Proposition~\ref{prop:green-heights}.
+The signed discrepancy interval contains zero. No denominator bound
+is known that would turn this enclosure into exact equality.
 
 \paragraph{Computational supplement.}
 The supplement is the paper's own \texttt{verification/} directory.
@@ -137,7 +62,7 @@ The persistent record is
 \href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
 For this draft, match the SHA-256 of \path{verification/SHA256SUMS}:
 \begin{verbatim}
-fe68c08696d22f07a9530a20edb7dec400c14fd3044f661a369fa1dd6632c8d6
+5b0e55452492d8391f212089a7e092adce75d0e1b5e01274770d1ab7b3838801
 \end{verbatim}
 It identifies the exact evidence independently of the version shown on the
 repository landing page.

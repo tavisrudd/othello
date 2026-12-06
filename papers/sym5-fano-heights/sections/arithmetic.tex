@@ -30,8 +30,9 @@ the five-primary index independently of the leading-term formula.
 \subsection{Small-prime saturation}
 
 \begin{proposition}\label{prop:fano-saturation}
-\coverage{absent}\imports{Rudd,Serre,Miller,MazurRubin,CremonaEC}\evidence{arith-saturation}\uses{lem:based-markings,prop:local-leading-factors}
-Suppose the named rational Abel--Jacobi classes are finite. Both belong
+\coverage{absent}\imports{Rudd,Serre,Miller,MazurRubin,CremonaEC,Niziol,BlochKato}\evidence{arith-saturation}\uses{lem:based-markings,prop:local-leading-factors}
+For \(\ell=2,3,5\) the Abel--Jacobi images of \(A,B\) lie in
+\(H^1_f(\Q,V_\ell)\). Both integral images belong
 to \(2S_2\), the class of \(A\) belongs to \(9S_3\), and their
 reductions in \(S_5/5S_5\) span at most a line. Both classes also
 belong to \(S'_5\). If they form a rational basis at every coefficient
@@ -46,6 +47,43 @@ give the second division. At five rotation forces the two reductions
 through the Selmer group of a rank-one elliptic twist.
 
 \begin{proof}
+\emph{Rational local conditions.}
+Fix \(\ell\in\{2,3,5\}\). At \(p=\ell\) take \(K_v=\Q_\ell\) for
+\(\ell=3,5\), where \(E\) has good reduction. For \(\ell=2\) take
+a finite Galois extension \(K_v/\Q_2\) over which the potentially
+good elliptic curve has good reduction
+(Proposition~\ref{prop:local-leading-factors}). The fifth power of its
+abelian scheme is smooth and projective over \(\mathcal O_{K_v}\).
+Take the closures there of the rational projected cycles. Their
+geometric generic classes vanish. Nizio\l's cycle class theorem
+\cite[Theorem~3.2]{Niziol}, in codimension three, places their local
+Abel--Jacobi images in the finite subgroup for
+\(H^5_{\mathrm{\acute et}}(E^5_{\overline{K_v}},\Q_\ell(3))\).
+The rational projector commutes with Galois and carries this subgroup
+to that of its direct summand \(V_\ell\). At two the map
+\[
+ H^1(\Q_2,B_{\rm cris}\otimes V_2)\longrightarrow
+ H^1(K_v,B_{\rm cris}\otimes V_2)
+\]
+is injective: corestriction after restriction is multiplication by
+\([K_v:\Q_2]\) on a rational vector space. Thus vanishing after
+extension implies the defining finite condition over \(\Q_2\).
+This proves membership even though \(D_{\rm cris}(V_2)=0\);
+the integral exponential volume requires a separate calculation.
+
+At \(p\ne\ell\), rational cup duality gives \(V_\ell^\vee(1)\simeq
+V_\ell\). Local duality and the local Euler characteristic formula
+therefore give \(H^1(\Q_p,V_\ell)=0\) as soon as \(H^0=0\).
+At good reduction the Frobenius eigenvalues on the twisted quintic
+have complex absolute value \(p^{1/2}\) for arithmetic Frobenius.
+At two the wild scalar \(-1\) acts on an odd power; at eleven the
+Tate inertia line has arithmetic Frobenius eigenvalue \(11^3\)
+(Proposition~\ref{prop:local-leading-factors}). Each case gives
+\(H^0=0\). Real degree-one cohomology vanishes on rational
+coefficients. This verifies every local condition. The proof of
+divisibility below uses the inverse images of these subspaces on
+integral lattices.
+
 Use the marked surfaces and elliptic transports of \cite[\S2]{Rudd}.
 Over \(K=\Q(\sqrt{-11})\) apply the integral elliptic projector
 \(\pi_1^{\otimes5}\) and the tensor-to-symmetric quotient to one marked
@@ -86,11 +124,15 @@ Equivalently the transported map has degree \(46656\) and
 \(\deg\phi^{\times5}=243\). We use the six-letter label
 equivariance of the linear star map and the unbased edge equivariance
 of \cite[\S\S2--3]{Rudd}. In \(W=\F_3^6/\F_3\mathbf1\)
-let \(W_0\) be the kernel of the sum of coordinates. The reduction
-of \(g_*T_3\operatorname{Alb}(S)\) has codimension one in
+let \(W_0\) be the kernel of the sum of coordinates. Since \(v_3(192)=1\), the image on Tate lattices has index three.
+Its reduction inside the target therefore has codimension one in
 \(W\otimes R_{-11}[3]\). The quotient has trivial \(A_5\)-action by
 perfectness. Transitivity makes the sum the only invariant form on
-\(W\), up to scalar. Thus the reduction has exact sequence
+\(W\), up to scalar. The defining hyperplane is therefore
+\(\ker(\mathrm{sum}\otimes h)\) for an elliptic linear form \(h\).
+Its kernel line on \(R_{-11}[3]\) is Galois-stable. The calculation
+below identifies it with \(k=\ker\phi\), so the reduced image has
+exact sequence
 \[
  0\longrightarrow W\otimes k\longrightarrow
  \operatorname{im}(g_*\bmod3)\longrightarrow W_0\otimes L
@@ -99,8 +141,9 @@ perfectness. Transitivity makes the sum the only invariant form on
 \]
 Indeed \(k\) is the unique stable line over \(K\). Its abscissa on
 \(R_{-11}:y^2=x^3+884736x+368050176\) is \(-768\), with
-ordinate of square class \(-1\). The other abscissae, scaled by 192,
-satisfy \(X^3-4X^2+64X-48=0\), irreducible modulo seven and hence
+ordinate of square class \(-1\). Dividing the three-division polynomial by
+\(3(x+768)\) gives \(x^3-768x^2+2359296x-339738624\).
+With \(x=192X\), the remaining abscissae satisfy \(X^3-4X^2+64X-48=0\), irreducible modulo seven and hence
 without a root in a quadratic field. The Weil pairing gives the
 characters \(\chi_{-1},\chi_3\) on \(k,L\), respectively.
 
@@ -126,14 +169,25 @@ After division by three and reduction the image is in
 \]
 To see this, take the Smith basis \(e,b\) on the source elliptic
 lattice with \(\phi(e)=a,\ \phi(b)=3c\) in a target basis.
-On the fast directions the star image has a basis of four lifts of
-\(W_0\) and one label multiplied by three. Two slow elliptic
-directions contribute at least nine. A term with no slow directions
+Use the five label basis vectors \(w_0,\ldots,w_4\) given by the
+images of the first five standard six-tuples. Each has sum one.
+The star image is the full inverse image of its residual hyperplane,
+by index three. In the \(e\)-direction take the columns
+\(w_i-w_4\) for \(0\le i<4\), and \(3w_4\); in the \(b\)-direction
+take all five \(w_j\). Under \(\phi\) the latter columns each gain a
+factor of three. Two such columns contribute at least nine. A term with no slow directions
 lands in \(L^5\) after division. With one slow direction only the
 four fast basis vectors of \(W_0\) can contribute. The remaining
 map is exterior multiplication on the labels, together with the
 divided Smith map \(k\to E[3]/L\), which is independent of a lift
-modulo \(L\).
+modulo \(L\): changing the lift by \(3v\) adds \(\phi(v)\bmod3\).
+On the labels the resulting map is
+\(\det W_0\otimes W\to\det W\), exterior multiplication. In the
+displayed basis its five values on the last label are equal and
+nonzero, since \(w_j\equiv w_4\pmod{W_0}\). Thus one can first
+apply the undivided star modulo three and pass to the quotient by
+wedges containing two kernel letters, then apply this label map
+and the divided elliptic map.
 
 On the Albanese use the integral three-adic cycle
 \((S-[-1]_*S)/2\), of zero geometric class. Its integral first edge
@@ -154,10 +208,17 @@ extending a basis of \(W_0\otimes L\) to one of \(W\otimes L\).
 Hence \(b\) is \(A_5\)-invariant. The determinant of \(W_0\) has
 trivial \(A_5\)-action and \(W^{A_5}=0\): a fixed six-tuple modulo
 constants changes by a homomorphism from \(A_5\) to the constants,
-which is zero, and any fixed six-tuple is constant. Thus \(b=0\).
+which is zero, and any fixed six-tuple is constant. In particular, with \(G_K\) acting trivially on the label space,
+the containing cohomology group is
+\(\det W_0\otimes W\otimes H^1(K,L^{\otimes4}\otimes k(-2))\).
+Its \(A_5\)-invariants vanish, so \(b=0\) before taking the label
+determinant.
 
-The divided integral corestriction for \(A/3\) now reduces to the
-image of \(H^1(\Q,L^5(-2))=H^1(\Q,\F_3(\chi_3))\).
+Apply the integral divided map to the edge class and corestrict.
+This gives an integral lift \(\widetilde a\) of
+\(\operatorname{AJ}_3(A)/3\). The exact cohomology sequence of
+\(L^5\subset L^4 E[3]\) and \(b=0\) give a preimage over \(K\) in
+the subline. Its corestriction maps to \(\widetilde a\bmod3\) from \(H^1(\Q,L^5(-2))=H^1(\Q,\F_3(\chi_3))\).
 The preimage is unramified outside \(2,3,11\): at a good place
 away from three the integral inertia cohomology is torsion-free so
 the divided finite class restricts to zero, and the unramified
@@ -166,8 +227,12 @@ Write \(\F_3(\chi_3)=\mu_3\otimes\chi_{-1}\).
 Over \(\Q(i)\) the corresponding Kummer classes are the
 anti-invariant localized units modulo cubes. The Gaussian integers
 are principal, each of \(2,3,11\) has just one prime above it, and
-the unit group has order four. Their anti-invariant group is zero.
-This makes the integral lift of \(A/3\) divisible once more.
+the unit group has order four. Conjugation fixes all three valuation coordinates and acts on no
+nonzero unit modulo cubes. Its minus eigenspace is therefore zero.
+Thus \(\widetilde a\) reduces to zero in \(H^1(\Q,T_3/3T_3)\).
+Exactness for multiplication by three gives an integral preimage of
+\(\widetilde a\); its rational image is \(\operatorname{AJ}_3(A)/9\)
+and satisfies the local conditions just proved.
 
 At five use \(U=E[5]^{\otimes5}(-2)\) and the unbased edges around
 a chosen hub. The incident five-cycle acts equivariantly on the map
@@ -222,19 +287,32 @@ the localizations of the ordinary Selmer group in that quotient
 \cite[Theorem 2.3.4]{MazurRubin}. The localization of \(P\)
 generates the Kummer line, so this annihilator is zero.
 
-The curve \(D\) is \(4400\mathrm{s}2\). Its rank-one isogeny class
-has optimal curve \(4400\mathrm{s}1:y^2=x^3+x^2+67x+263\), linked
-to \(D\) by a rational isogeny of degree three
-\cite[conductor 4400, class s]{CremonaEC}. At 17 the trace is
-\(-6\), with characteristic discriminant \(3\) modulo five, so
-\(D[5]\) is irreducible. Miller's Theorem~7.7 gives the five-part of
-BSD in this case. In the proof of his Theorem~7.4 and Table~3 all
-optimal curves in this conductor range with nonunit analytic
-five-part of \(\Sha\) have rank zero \cite{Miller}. Thus the
-five-primary \(\Sha\) vanishes for \(4400\mathrm{s}1\). The
-degree-three isogeny transfers this vanishing to \(D\).
-Its five-Selmer group therefore
-has dimension one. Both quintic reductions come from this line.
+Cremona's tables give the coefficient vectors
+\([0,1,0,67,263]\) and \([0,1,0,-1933,32263]\) for
+\(4400\mathrm{s}1\) and \(4400\mathrm{s}2=D\), respectively.
+Both rows give rank one and torsion order one. The optimality flags
+are respectively one and zero, and the two off-diagonal entries of
+the isogeny degree matrix are three
+\cite[class 4400s, \texttt{allcurves}, \texttt{opt\_man} and
+\texttt{allisog}]{CremonaEC}. At 17 the trace is \(-6\);
+the discriminant \((-6)^2-4\cdot17\equiv3\pmod5\) is nonsquare, so
+Frobenius has no stable line over \(\F_5\). This proves irreducibility
+of \(D[5]\), also for the optimal curve via the prime-to-five isogeny.
+
+Miller's rank-one theorem for conductor below 5000 and irreducible
+\(E[p]\) gives the \(p\)-part of BSD, with finiteness and the predicted
+valuation of \(\#\Sha\) \cite[Definition~1.1 and Theorem~7.7]{Miller}.
+To read off that valuation, use the exhaustive enumeration of
+\emph{optimal} curves with analytic order divisible by five in the
+proof of \cite[Theorem~7.4 and Table~3]{Miller}. All twelve entries are
+rank zero. The rank-one optimal member at conductor 4400 consequently
+has analytic five-valuation zero. Theorem~7.7 makes this the actual
+valuation, hence its five-primary group vanishes. The isogeny and its
+dual compose to multiplication by three, an automorphism on
+five-primary groups, so the same vanishing holds for \(D\).
+The exact sequence from \(D(\Q)/5D(\Q)\) through the five-Selmer
+group to \(\Sha(D)[5]\) now gives dimension one.
+Both quintic reductions come from this line.
 Reduction embeds integral cohomology modulo five in residual
 cohomology, and division of an integral class with finite rational
 image stays finite. This gives the asserted bound on the free lattice

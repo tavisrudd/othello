@@ -16,7 +16,6 @@ The literature audit owns the comparison with prior work. The scope here is the 
 | `eq:candidate` and bounded recognition | Local factors and dual lattice comparisons in the arithmetic section; enumeration by reduced fractions and odd mantissas. | The interval meets one band from the original list at height 1000. The representative with the computed index at five first occurs at height 2025. The certified relative-discrepancy bound leaves the exact value open. |
 | `prob:archimedean` and integration pilots | Certified regulator comparison and bounded recognition; historical surface-integration and elliptic Jensen controls | Rationality and exact equality remain open. Pilot errors depend on the stated sampling assumptions. |
 | `rem:cm-factor-heights` | The conjugate CM characters give three rational orthogonal pieces; the root-number calculation gives three negative signs. | Nonzero first derivatives and exact order three are numerical observations. The individual heights are undetermined. |
-| `prop:second-height` (preliminary comparison) | The two traces at 3/2 have a negative-definite height matrix. The companion family paper proves their seven-adic Selmer independence. | The direct derivative enclosure and interval division allow both stated rational candidates. Exact central vanishing and rational identification remain open. |
 
 ## Priority rows
 

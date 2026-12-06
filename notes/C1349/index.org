@@ -110,7 +110,7 @@ At =u=3/2= the certified central value lies in
 number, gamma shifts and bad Euler factors. The proof at cutoff 20 billion
 includes the truncation tail, numerical errors and all good-prime traces.
 Zero is inside. The exact analytic order remains open.
-[[file:../../papers/sym5-fano-heights/verification/family-central/README.md][Certificate, bounds, and full evaluator commands]].
+[[file:paper-archive/verification/family-central/README.md][Certificate, bounds, and full evaluator commands]].
 
 The certificate and local input are from Ergodis C1621 at =ed6f46bd8=.
 The binary lower endpoint is −4.251302317… × 10⁻¹⁰. The lower endpoint

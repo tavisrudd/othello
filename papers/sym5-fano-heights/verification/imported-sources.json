@@ -1,18 +1,13 @@
 {
   "Rudd": {
     "citation": "Rudd",
-    "pinpoint": "Lemma 2.2, Definition 2.3, Propositions 2.4 and 2.6, Definition 2.10, Lemma 3.3, proof of Theorem 3.2, and the seven-primary leading-term section; §6 for the local factors, continuation, functional equation and exact central order; Definition 2.7, Proposition 2.11, Theorem 3.2, Lemmas 3.7–3.8, Proposition 3.9, Proposition 4.1(1) and the calculation following Lemma 4.3 for the family Selmer proposition",
+    "pinpoint": "Lemma 2.2, Definition 2.3, Propositions 2.4 and 2.6, Definition 2.10, Lemma 3.3, proof of Theorem 3.2, and the seven-primary leading-term section; §6 for the local factors, continuation, functional equation and exact central order",
     "used": "Marked edge maps, specialization and basis of the integral seven-adic lattice",
     "conventions": [
       {
         "aspect": "cycle normalization",
         "requirement": "both traced markings",
         "matched": "The notation V is the full based trace before projection."
-      },
-      {
-        "aspect": "family seed",
-        "requirement": "Degree-three normalized isogeny and reciprocal isomorphism on the respective half-traces.",
-        "matched": "The graph rows at u=7 are (0,1),(3,0) in the source generators. The determinant at five acts on Sym^5 T_7(E)(−2)."
       }
     ]
   },
@@ -244,11 +239,6 @@
         "aspect": "application",
         "requirement": "connected real curve and Néron differential",
         "matched": "Primitive anti-real cycle on the tilted lattice; split Tate reduction at eleven."
-      },
-      {
-        "aspect": "second fibre",
-        "requirement": "Primitive eigencycles on the rectangular lattice of a positive-discriminant minimal model.",
-        "matched": "At 3/2 the real Betti determinant contributes eight to the quintic period. The diagonal split multiplicative comparison has v29(Delta)=3."
       }
     ]
   },
@@ -634,42 +624,6 @@
       }
     ]
   },
-  "NewtonThorne": {
-    "citation": "NewtonThorne",
-    "pinpoint": "Symmetric power functoriality for holomorphic modular forms, II, Theorem A and Corollary B (arXiv:2009.07180v2)",
-    "used": "Symmetric-fifth automorphy, hence analytic continuation and the functional equation for the non-CM rational fibre",
-    "conventions": [
-      {
-        "aspect": "arithmetic normalization",
-        "requirement": "weight-six functional equation with central argument three",
-        "matched": "At u=3/2 the elliptic curve has multiplicative reduction at 29. PARI supplies the local parameters in sym5.local."
-      }
-    ]
-  },
-  "SecondDerivative": {
-    "citation": "SecondDerivative",
-    "pinpoint": "Order-two certificate for the fibre at u=3/2, cutoff 10^10, SHA-256 e77f3a224096730591083ef41cb32ca92f99fbf2350453c7fd0d04aeb1754aae; certified ordinary derivatives report, 5 December 2026.",
-    "used": "Interval for the ordinary second derivative with absolute error bounds.",
-    "conventions": [
-      {
-        "aspect": "analytic normalization",
-        "requirement": "Uncompleted derivative in the arithmetic variable at s=3, including the scalar term.",
-        "matched": "The order-two certificate uses the minimal equation, positive sign and six real gamma shifts of the central-value computation with no vanishing assumption."
-      }
-    ]
-  },
-  "Family": {
-    "citation": "Family",
-    "pinpoint": "Selmer Rank in a Symmetric Fifth-Power Family, December 2026 draft, Theorem 1.1 and Proposition 5.1.",
-    "used": "Selmer rank lower bound in the family and seven-adic independence of the two traces at 3/2.",
-    "conventions": [
-      {
-        "aspect": "cycle normalization",
-        "requirement": "The two rational marked traces with reciprocal scale 3u/z.",
-        "matched": "Proposition 5.1 uses the same ordered direct and reciprocal cycles; it supplies a lower bound on Selmer rank."
-      }
-    ]
-  },
   "DKS": {
     "citation": "DKS",
     "pinpoint": "Theorem 2.58(1), Proposition 2.64, Proposition 2.53(2) and Lemma 2.32(2)",
@@ -679,6 +633,18 @@
         "aspect": "normalization and multiplicities",
         "requirement": "Natural logarithms, canonical projective height, proper hypersurface cuts and standard coordinate projection of effective cycles.",
         "matched": "The equations form a system of parameters at the generic graph point. The projection keeps the generic degree. Both operations bound the degree and canonical height before conversion to binary coefficient height."
+      }
+    ]
+  },
+  "Niziol": {
+    "citation": "Niziol",
+    "pinpoint": "Theorem 3.2, p. 395, with the smooth projective model over the complete discrete valuation ring of the introduction.",
+    "used": "The rational Abel–Jacobi images of geometrically homologically trivial codimension-three cycles on the model satisfy the coefficient-prime finite condition.",
+    "conventions": [
+      {
+        "aspect": "good and potentially good reduction",
+        "requirement": "A smooth projective model over the valuation ring, rational coefficients, and trivial geometric generic class.",
+        "matched": "Use the fifth power of the good elliptic model at three and five, and after a finite Galois extension at two. Project the rational finite subgroup; restriction on cohomology with crystalline period-ring coefficients is injective by corestriction."
       }
     ]
   }

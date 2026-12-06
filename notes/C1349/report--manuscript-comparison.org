@@ -1,13 +1,18 @@
 #+title: The comparison at the second fibre in the heights manuscript
 #+date: 2026-12-05
 
+The 176c2 paper now ends with its own regulator comparison. The
+[[file:paper-archive/README.md][archived second-fibre section and proof bundles]] are retained for a
+separate note when the sharper derivative is available. The
+[[file:report--heights-176c2-revision.org][176c2 revision record]] describes the arithmetic and frame chronology.
+
 * Result and hypotheses
 :PROPERTIES:
 :ID: org:01a248c8-b4e5-7745-a886-a4bbe05e8e86
 :ADDED: [2026-12-05 Sat 17:37]
 :END:
 
-The [[file:../../papers/sym5-fano-heights/sections/second-height.tex][manuscript proposition]] compares the quadratic Taylor coefficient at
+The [[file:paper-archive/sections/second-height.tex][manuscript proposition]] compares the quadratic Taylor coefficient at
 the minimal curve y²=x³−3024x−26136 with the absolute height determinant
 of its two named full Fano traces. It gives the exact finite matrix in
 family frames, the positive determinant of the negative-definite global
@@ -23,7 +28,7 @@ checks all remaining good places. The numerical inputs are the
 [[file:finite-matrix/report.org][finite matrix]], [[file:arch-transport/report.org][two-contour Green transport]], [[file:period-comparison/report.org][period and bounded comparison]]
 and the [[file:second-derivative/report.org][second-derivative bundle]], specifically its [[file:second-derivative/value.json][original direct certificate summary]] from the
 [[file:~/src/ergodis-private/notes/C1624/report--certified-derivatives.org][order-two derivative report]]. The
-[[file:../../papers/sym5-fano-heights/verification/family-heights/README.md][paper verification bundle]] archives the second derivative certificate
+[[file:paper-archive/verification/family-heights/README.md][paper verification bundle]] archives the second derivative certificate
 with the published local data. The proof uses the positive-discriminant
 case of Dummigan–Watkins, Proposition 3.3(1), for the integral Betti
 determinant; this accounts for the factor eight relative to the plain

@@ -1,0 +1,68 @@
+#+title: Scope and arithmetic of the 176c2 height comparison
+#+date: 2026-12-05
+
+The heights manuscript ends with the comparison for 176c2. The
+[[file:paper-archive/README.md][second-fibre archive]] retains the two former section sources, the four
+verification bundles and their pinned inputs for a separate note.
+The CM zero in the transport argument still belongs to the proof at
+176c2. The three approved priority rows are verbatim.
+
+* Chronology of the first comparison
+:PROPERTIES:
+:ID: org:01a24907-2917-7324-91cb-48a18306c730
+:ADDED: [2026-12-05 Sat 18:45]
+:END:
+
+On 4 December the analytic reference was recorded in =c0aad9dd1= and
+the bounded comparator in =768ba150d=. The branch traces and anchors
+were recorded in =f713c997f=. The mixed order at eleven was recorded in
+=2f0569c41= and the diagonal cusp and target calculations in =68939c75b=,
+before the first recorded regulator comparison at =3a2399000=. Its
+[[file-rev:3a2399000:notes/C1341/stage-b-target-height/check.py][target arithmetic]] adds zero, 144 log 11, and
+(4423680 log 3 − 2678784 log 11)/7680 to the three transported real
+entries. The initial analytic decimal was available. The integral
+justification for the individual AA frame was strengthened afterward
+([[file-rev:d684f328b:notes/C1341/triage--cold-referee-stage-b.org][disposition M1 and M4]]). This chronology supports a claim about which
+frame orders had been specified, and no claim of blinding.
+
+The [[file:../../papers/sym5-fano-heights/verification/green/certificates/target.txt][certified height entries]] give the effect of omitting the finite term
+by a single determinant identity. Its sign is negative in
+R − R-infinity, because the only correction to the matrix is positive
+in the second diagonal and the first diagonal is negative. The
+percentage in Section 8 divides the difference by the final R.
+The historical band at height 1000 uses j = 0. With the subsequently
+proved j = 1, the same dyadic orbit has minimum height 2025. The
+manuscript interprets the 44-digit agreement directly.
+
+* External inputs checked for the arithmetic revision
+:PROPERTIES:
+:ID: org:01a24907-2916-702a-b9fe-8eec21cc53bd
+:ADDED: [2026-12-05 Sat 18:45]
+:END:
+
+- Nizioł, /On the image of p-adic regulators/, introduction and Theorem
+  3.2 (p. 395), read in the published text. The base is a complete DVR
+  with perfect residue field. The cycle theorem uses a smooth projective
+  model and rational coefficients. Applied after potential good reduction
+  at two, the crystalline-period-ring obstruction descends by rational
+  corestriction. At three and five the model already has good reduction.
+  [[https://webusers.imj-prg.fr/~wieslawa.niziol/imagereg.pdf][Published article]].
+- Miller, /Proving the Birch and Swinnerton-Dyer conjecture for
+  specific elliptic curves of analytic rank zero and one/, Definition
+  1.1, proof of Theorem 7.4, Table 3 and Theorem 7.7, read in v3. The
+  rank-zero list determines the analytic five-valuation for the
+  rank-one optimal curve by exclusion. The rank-one irreducibility
+  theorem identifies it with the actual valuation. Cremona's optimality,
+  rank and isogeny rows identify both curves and justify the transfer.
+  [[https://arxiv.org/pdf/1010.2431v3][Miller v3]] · [[https://github.com/JohnCremona/ecdata/tree/6fedd3ab463a70e52061ebc0b04832ad19fd2e01][Pinned elliptic curve data]].
+- D’Andrea, Krick and Sombra, Theorem 2.58(1), Propositions 2.53(2)
+  and 2.64 and Lemma 2.32(2), checked in the article. Zhang,
+  /Gross–Schoen cycles and dualising sheaves/, §2.1, pp. 15–19,
+  including the statement and proof of Lemma 2.1.2, read in the
+  published text. The two referee fixes are in =518cba539=.
+  [[https://doi.org/10.24033/asens.2196][Arithmetic Bézout]] · [[https://doi.org/10.1007/s00222-009-0209-3][Adelic intersections]].
+
+The integral dyadic exponential volume, rational identification of
+the real quotient, and the finite groups and indices in the exact
+criterion remain open. Finite membership of the named rational cycles
+does not compute any of these quantities.

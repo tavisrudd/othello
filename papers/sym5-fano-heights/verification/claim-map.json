@@ -153,10 +153,10 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Index of the two named cycles in the free integral finite lattice",
-    "hypotheses": "Rational finiteness of the classes, rank-two bases and finite index product for the global formulation",
-    "conclusion": "The valuations at two, three and five are at least two, two and one",
+    "hypotheses": "Named projected cycles on the fifth power of 176c2. The global index assertion requires rational bases and a finite index product.",
+    "conclusion": "Both classes satisfy the rational finite conditions at coefficient primes two, three and five. The index valuations there are at least two, two and one respectively.",
     "cautions": "The proof is independent of the recognized center and does not give exact valuations.",
-    "statement_sha256": "c5d57d7b421421c505295f54517803d781ec331fae821201280fece1f45d6b7b",
+    "statement_sha256": "5f4fe5643f9ecc2a9216edfd14a66ce9a95b087e12ed62fa35d748637682154a",
     "terminal_sha256": null
   },
   "prop:local-leading-factors": {
@@ -623,10 +623,10 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "The primal and Tate-dual global finite lattices at five and their discrete Bloch–Kato quotients.",
-    "hypotheses": "The named rational classes belong to the rational finite subspace. Index five uses rational rank two. The pairing uses finiteness of both quotients.",
+    "hypotheses": "Index five uses rational rank two. Square order uses finiteness of the two five-primary quotients.",
     "conclusion": "The named first cycle generates the line S′/5S, giving index 5^(r−1). Five times cup induces a perfect alternating pairing on the finite primal quotient.",
     "cautions": "Neither rank two nor the orders of the quotients follow from the specialization. The calculation is independent of the proposed real center.",
-    "statement_sha256": "52da16724a9a12a621558241bf3aeff13cce893e7734adc61b45fea0da9c3530",
+    "statement_sha256": "e14de4d71fd93c671f461aa2f9b2e167a28c7c9088b2a8e29aa9523ddd772885",
     "terminal_sha256": null
   },
   "lem:five-discrete-kernel": {
@@ -673,30 +673,10 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Integral symmetric-quotient Abel–Jacobi class of the first named Fano cycle.",
-    "hypotheses": "Finite rational realization, the specified half-trace and prime-to-five transport, and the based/unbased comparison.",
+    "hypotheses": "The specified half-trace and prime-to-five transport, with the based/unbased comparison and the proved finite membership.",
     "conclusion": "The first cycle is nonzero modulo five in the global primal lattice.",
     "cautions": "The common evaluation unit must agree on both split marking traits. The assertion determines primitivity, not the two-cycle index.",
-    "statement_sha256": "b2717852d6a450929ed031bc5f2df86b1996e246601218e88a0b9b1fb1161c64",
-    "terminal_sha256": null
-  },
-  "prop:other-fibre-central": {
-    "coverage": "absent",
-    "declarations": [],
-    "objects": "E at u=3/2 with coefficients [0,0,0,-3024,-26136] and L(Sym^5 E,3) in arithmetic normalization",
-    "hypotheses": "PARI/GP 2.17.3 supplies the symmetric-fifth conductor, root number, gamma shifts and bad Euler denominators at 2, 3 and 29. Continuation and the functional equation follow from symmetric-power automorphy.",
-    "conclusion": "The certified interval is [-4.251303,4.251293] times 10^(-10) at cutoff 20 billion.",
-    "cautions": "Zero belongs to the interval. The exact central order is open. The independent trace checks cover all good primes below the cutoff.",
-    "statement_sha256": "d74e054f70c59ea4c891a92c0b7686dbc6cefda0e83c96dcdb2c56316b58df92",
-    "terminal_sha256": null
-  },
-  "prop:second-height": {
-    "coverage": "absent",
-    "declarations": [],
-    "objects": "Full projected Fano traces on the minimal fibre y²=x³−3024x−26136 and their family-frame local heights.",
-    "hypotheses": "Probability Haar, primitive Néron periods, split real period lattice, and the local analytic inputs in the preceding central-value proposition.",
-    "conclusion": "Exact finite matrix; negative-definite global form with determinant 231288910.339036595154…; positive ordinary second derivative; quotient between 0.0165996662656953503 and 0.0166120275306880102.",
-    "cautions": "Order two requires exact central vanishing. The local shape is conditional on rank-two leading-term and finiteness hypotheses. Two different rationals of that shape lie in the interval.",
-    "statement_sha256": "b4f04cdc71b2a80f10f648f1e3624080c9be3416ec68911bdbe77b0a8d5f0a76",
+    "statement_sha256": "43d3c8cd8cf4aee5f4b3daee56c8e295617235d122e541362c5a303adece611b",
     "terminal_sha256": null
   }
 }

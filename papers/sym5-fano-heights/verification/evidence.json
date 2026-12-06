@@ -112,20 +112,6 @@
     ],
     "replay_scope": "Rebuilds the degree-six Jacobian matrix, checks a 204-square minor and tests six points. Separation by degree-six forms gives exhaustion over the algebraic closure. The determinant and optional Ergodis rank checks share the definition of the cubic."
   },
-  "family-graphs": {
-    "role": "Graph values in the two cycle columns on the fibre at 3/2.",
-    "checksum_manifest": "verification/family-graphs/SHA256SUMS",
-    "commands": [
-      "bash verification/family-graphs/replay.sh check"
-    ]
-  },
-  "family-transfer": {
-    "role": "Specialization of the graph witnesses at 23 and 97 to 78/25, and arithmetic controls for the two fibres. The family proposition reuses the seed graph measurements and imports the Frobenius-at-five test from the companion paper.",
-    "checksum_manifest": "verification/family-transfer/SHA256SUMS",
-    "commands": [
-      "bash verification/family-transfer/replay.sh --root-numbers"
-    ]
-  },
   "cm-factor-signs": {
     "role": "Model, sign metadata, numerical central derivatives and product cross-check at the self-reciprocal CM fibre. The projector identities follow algebraically.",
     "checksum_manifest": "verification/cm-anchor/SHA256SUMS",
@@ -207,24 +193,5 @@
       "nix develop \"path:$HOME/src/ergodis/nix\" -c bash verification/five-index/replay.sh --native"
     ],
     "replay_scope": "Checks both smoothness ranks, all fixed eigenplanes in each marking, the transverse conic, all five edge slots, elliptic logarithms and tangent weights. Independent finite-field replay checks the Frobenius and cup calculations. The fixed-point trace formula, local finite conditions and global duality are proved in the text."
-  },
-  "family-central": {
-    "role": "Enclosure of the symmetric-fifth central value at u=3/2 from the approximate functional equation through 20 billion terms, using the specified local data.",
-    "checksum_manifest": "verification/family-central/SHA256SUMS",
-    "commands": [
-      "bash verification/family-central/replay.sh",
-      "bash verification/family-central/full-replay.sh tail",
-      "bash verification/family-central/full-replay.sh value",
-      "bash verification/family-central/full-replay.sh check"
-    ],
-    "replay_scope": "The fast check verifies the binary certificate, its request identity, both trace-coverage records and outward decimal bounds. Full regeneration and independent trace verification require the external FLINT-enabled evaluator. Both historical SYMPOW estimates fall outside the enclosure. Exact vanishing is open."
-  },
-  "family-heights": {
-    "role": "Second-fibre finite heights, real Green transport, integral period, derivative certificate and comparison interval.",
-    "checksum_manifest": "verification/family-heights/SHA256SUMS",
-    "commands": [
-      "bash verification/family-heights/replay.sh --check"
-    ],
-    "replay_scope": "Portable exact checks verify specialized data, the stored enclosures and final divisions. Recomputing complex Green transport and the analytic derivative uses the separate replays described with the bundle."
   }
 }

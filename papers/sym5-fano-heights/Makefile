@@ -29,8 +29,4 @@ release-check: check
 	bash verification/diagonal-haar/replay.sh --check
 	python3 verification/analytic/replay.py
 	nix develop "path:$(CURDIR)/verification/arithmetic" -c bash verification/arithmetic/replay.sh
-	nix develop "path:$(CURDIR)#family" -c bash verification/family-graphs/replay.sh check
-	nix develop "path:$(CURDIR)#family" -c bash verification/family-transfer/replay.sh --root-numbers
 	nix develop "path:$(CURDIR)#family" -c bash verification/cm-anchor/replay.sh
-	bash verification/family-central/replay.sh
-	bash verification/family-heights/replay.sh --check
