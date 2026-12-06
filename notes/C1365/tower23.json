@@ -1,0 +1,125 @@
+{
+ "E_F23_points": 21,
+ "J1(w)": "8192/11",
+ "J3(w)=j(176c2)": true,
+ "T_mod7_frob_eigs_crater_F23": [
+  1,
+  1,
+  2,
+  2,
+  4,
+  4
+ ],
+ "T_mod7_frob_eigs_descending_F529": [
+  3,
+  3,
+  5,
+  5,
+  6,
+  6
+ ],
+ "a23": 3,
+ "alpha_norm": 27,
+ "chain": [
+  "9",
+  "1",
+  "13",
+  "9"
+ ],
+ "crater_root_curves": [
+  {
+   "#R(F23)": 21,
+   "j_R": "12",
+   "t": "9"
+  },
+  {
+   "#R(F23)": 21,
+   "j_R": "21",
+   "t": "1"
+  },
+  {
+   "#R(F23)": 27,
+   "j_R": "15",
+   "t": "13"
+  }
+ ],
+ "descending_points_at_t2": [
+  {
+   "#R(F529)": 493,
+   "group_law_replay": true,
+   "j_R": "15+11i",
+   "j_R_in_F23": false,
+   "seven_torsion_F529": false,
+   "t": "3+7i"
+  },
+  {
+   "#R(F529)": 493,
+   "group_law_replay": true,
+   "j_R": "15+12i",
+   "j_R_in_F23": false,
+   "seven_torsion_F529": false,
+   "t": "3+16i"
+  }
+ ],
+ "dim_T_mod7_invariants_crater": 2,
+ "dim_T_mod7_invariants_descending": 0,
+ "frob_disc": -83,
+ "norm_3_principal": false,
+ "norm_9_elements": [
+  [
+   -3,
+   0
+  ],
+  [
+   3,
+   0
+  ]
+ ],
+ "period_three": true,
+ "reduced_forms_-83": [
+  [
+   1,
+   1,
+   21
+  ],
+  [
+   3,
+   -1,
+   7
+  ],
+  [
+   3,
+   1,
+   7
+  ]
+ ],
+ "steps": [
+  {
+   "backtrack": "12",
+   "descending_F529": [
+    "1+7i",
+    "1+16i"
+   ],
+   "forward_F23": "1",
+   "t": "9"
+  },
+  {
+   "backtrack": "16",
+   "descending_F529": [
+    "9+6i",
+    "9+17i"
+   ],
+   "forward_F23": "13",
+   "t": "1"
+  },
+  {
+   "backtrack": "3",
+   "descending_F529": [
+    "3+7i",
+    "3+16i"
+   ],
+   "forward_F23": "9",
+   "t": "13"
+  }
+ ]
+}

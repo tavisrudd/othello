@@ -1,0 +1,250 @@
+#+title: C1365 Stage 1 — a 3-isogeny tower over 176c2 and an infinite-dimensional Sym^5 Griffiths group
+#+date: 2026-12-05
+
+* Verdict
+
+*GO for Stage 2.*  The tower argument transfers, and it transfers more cleanly than
+expected.  The quadratic norm argument of Shnidman–Sweeting is not needed: it is
+replaced by /local annihilation at a sibling prime/.  On the period-three crater of
+176c2 at 23, the descending (non-crater) neighbours of each crater point carry a
+family root model whose Frobenius over F_529 has no eigenvalue 1 on
+Sym^5 T_7(-2) mod 7, so the whole local group H^1 vanishes there.  A Galois element
+that fixes every earlier class but moves the crater branch onto a descending branch
+therefore kills the local class of the new cycle at a prime where the old one was
+nonzero.  The new class is not invariant, hence not in the span of the old ones.
+
+Strongest statement now available (label: *proved here at sketch level*, resting on
+the imports and the two routine inferences I1, I2 listed below):
+
+#+begin_quote
+Theorem (target of Stage 2).  Let E = 176c2 and Π the symmetric-fifth projector.
+There are cycles β_0 = B, β_3, β_6, … of codimension three on E^5 over Q̄, with
+β_{3m} defined over a solvable number field of degree at most 2·3^{3m}, whose classes
+in Π Griff^3(E^5_{Q̄}) ⊗ Q are linearly independent.  Hence
+dim_Q Π Griff^3(E^5_{Q̄}) ⊗ Q = dim_Q Π Griff^3(E^5_C) ⊗ Q = ∞.
+#+end_quote
+
+Exact missing input for a paper-grade proof (no new computation is required):
+1. I1 — write Step 7 of Paper B's graph-functional theorem for a place v of a number
+   field with completion Q_23 (the step is purely local: proper base change over the
+   valuation ring and inflation from F_23), giving loc_v cl(A_t) = loc_23 cl(B) when
+   t ≡ w mod v.
+2. I2 — show each tower parameter t_N lies in the smooth locus U of the family
+   paper, by the same openness argument the family paper uses at u = 7 (smooth
+   special fibre at the crater prime forces a smooth generic fibre).
+3. A cold referee read of the Galois bookkeeping (Section "Independence").
+
+Sources: one external source, read *partial* (Section 13 in full); zero at full text.
+In-repository sources: Paper B (papers/sym5-fano-selmer) and the family paper
+(papers/sym5-fano-family), read at the cited statements.
+
+* Sources and read depth
+
+- Shnidman, Sweeting, /Nonvanishing of modified diagonal classes via semistable
+  reduction/, arXiv:2612.00336 (preprint as served 2026-12-05).  Depth: *partial*.
+  Access: litcache key arXiv:2612.00336, sha256
+  422184f994994963a13cd7c9dd5c55b2289dd7beb99fdad3389819569cef7ee7.  Read: contents,
+  Theorems 13.1 and 13.2, Lemmas 13.3 to 13.5, proof of Theorem 13.2, Remark 13.6.
+- Nori's eigenspace lemma, cited as [18, Prop. 1] by Shnidman–Sweeting.  Depth:
+  *secondary only*, through their Lemma 13.3.  Not used in our argument.
+- Paper B, papers/sym5-fano-selmer (repository source).  Read: Introduction;
+  Definition graph functional; Theorem graph-functional parts (1) to (3) and Step 7 of
+  its proof; Lemma smoothness; Proposition three rows; Proposition image modulo seven;
+  Proposition geometric independence.
+- Family paper, papers/sym5-fano-family (repository source).  Read: Section 1;
+  Section 2 (cycles, open set U, Remark on the family over X_0(3)); Lemma away.
+
+The arXiv version number was not recorded at fetch time; the cache sha256 pins the bytes.
+
+* What Shnidman–Sweeting do in Section 13 (imported, partial read)
+
+- Over K = Q(t), E: y^2 = x(x−1)(x−1+t); twist d = 4 − t.  Theorem 13.1 (from their
+  semistable-reduction Theorem A): the Ceresa class pulled back to E_d^3 has infinite
+  order under local conditions (a place v ∤ 2∞ with v(t) > 0, and −I in the 2-adic image).
+- Theorem 13.2: with (a) a prime q > 2 dividing t, (b) 2-adic image Γ(2), (c) a prime
+  p ≡ ±5 mod 12 with v_p(t−1) > 0, dim_Q Gr^1(E^3_{Q̄}) ⊗ Q = ∞.
+- Mechanism: a 2-isogeny tower E_n over quadratic fields K_n, each with its own twist
+  d_n; Nori's lemma puts κ_n in the χ_{d_n}-eigenspace; independence follows from
+  d_{n+1} being a nonsquare in M_{n+1} = K_{n+1}(√d_1, …, √d_n), proved by taking
+  Nm_{K_{n+1}/K_n} (which kills d_1, …, d_n mod squares because the degree is 2) and a
+  degree-one prime P_n above p with t_n ≡ 1 (Lemma 13.4), where the norm is ≡ 3, a
+  nonsquare mod p (Lemma 13.5).
+- Inference (ours): in a cubic tower the norm has odd degree, so Nm(d_i) ≡ d_i mod
+  squares and the old twists are not killed.  Their Lemma 13.4 (a degree-one prime
+  carried up the tower) does transfer, as the crater branch below.
+
+* Setup on X_0(3)
+
+(imported) The family paper's parameter t = z is the Hauptmodul (η(τ)/η(3τ))^12 of
+X_0(3), with j(E_t) = J1(t) = (t+27)(t+243)^3/t^3, j(R_t) = J3(t) = (t+27)(t+3)^3/t,
+Fricke t ↦ 729/t, and the /direct trace/ cycle A_t = Π((Z_s+Z_{−s})/2) on R_t^5 for
+s^2 = t is defined over Q(t) (family paper Section 2 and Remark "the family over
+X_0(3)").  At w = −729/11 the reciprocal cycle B of Paper B is A_w transported by the
+rational twist R_w ≅ E (c = −21/11).
+
+(computed, tower23.py) J3(w) = j(176c2) = −199794688/1331 and J1(w) = 8192/11.
+
+Forward step.  For a point t, the points t' with J1(t') = J3(t) other than the
+Fricke point 729/t are the three non-backtracking neighbours: E_{t'} has the
+j-invariant of R_t, and R_{t'} is a non-backtracking 3-isogenous quotient.  They are
+the roots of a cubic over Q(t).
+
+* The crater at 23 (proved; computation tower23.py)
+
+1. a_23(E) = 3, #E(F_23) = 21, Frobenius discriminant −83; Z[π] = O_K for
+   K = Q(√−83) since −83 is a fundamental discriminant; reduced forms give h(−83) = 3;
+   no element of norm 3, only ±3 of norm 9, and (5+√−83)/2 has norm 27 and is not
+   divisible by 3, so the primes above 3 have class order exactly 3.
+2. On X_0(3) over F_23: starting at t̄_0 = w̄ = 9, the forward cubic at each step has
+   exactly one F_23-root and two conjugate roots in F_529 \ F_23; the F_23-roots give
+   the chain 9 → 1 → 13 → 9.  *Period three is verified directly on X_0(3)(F_23)*,
+   independently of the class-group route of item 1.
+3. The family root models along the crater have 21, 21, 27 points over F_23: t̄_2 = 13
+   carries the quadratic twist.  All are nonsingular.
+4. The two descending neighbours t' of t̄_2 (roots 3±7i, i^2 = −1, in F_529) have
+   nonsingular root models with *493 = 17·29* points over F_529, the quadratic twist
+   of the F_529-isogeny class of Ē (567 points).  Replayed by the group law: random
+   points are killed by 493 and not by 567.
+5. Mod 7, Frobenius on T_R = Sym^5 T_7(R)(−2) has eigenvalues {1,1,2,2,4,4} on the
+   crater over F_23 and {3,3,5,5,6,6} at the descending points over F_529.
+
+Consequence (proved): for v | 23 with completion Q_529 and R good at v with that
+reduction, (T_R/7)^{G_v} = 0, so H^1(K_v, T_R) ≅ (V_R/T_R)^{G_v} = 0 (using
+H^1(K_v, V_R) = 0, the family paper's Lemma away, whose proof works over any finite
+extension of Q_p).  *Every* local class vanishes there, whatever the reduction of the
+cycle.
+
+* The tower
+
+Hensel induction (proved): put K_0 = Q, t_0 = w, P_0 = 23.  Given t_{N−1} ∈ K_{N−1}
+and a degree-one unramified prime P_{N−1} with t_{N−1} ≡ t̄_{(N−1) mod 3}, the forward
+cubic factors over (K_{N−1})_{P_{N−1}} = Q_23 as a linear factor (root ≡ crater point)
+times an irreducible unramified quadratic (roots ≡ the descending points), because the
+three residues are distinct.  Let t_N be the root on the linear factor,
+K_N = K_{N−1}(t_N), P_N the induced degree-one prime, and Q'_N the prime of K_N above
+P_{N−1} with completion Q_529.  Then t_{3m} ≡ 9 = w̄ mod P_{3m} for every m.
+
+Transport (proved): compose the family isogenies φ_{t_i}: R_{t_i} → E_{t_i} (over
+Q(t_i)), the identifications E_{t_i} ≅ R_{t_{i−1}} (equal j ≠ 0, 1728, so quadratic
+twists over K_N), and the dual of φ_{t_0}: E_w → R_w ≅ E.  This gives an isogeny
+ψ_N: R_{t_N} → E of 3-power degree over F_N = K_N(√Δ_N), Δ_N the product of the twist
+classes; [F_N : Q] ≤ 2·3^N and F_N has solvable Galois closure.  Put β_N = (ψ_N^{×5})_* A_{t_N}.  Degree prime to 7
+makes ψ_N an integral isomorphism on T_7, and Π commutes with ψ_N on cohomology (Paper
+B, Step 7 of the graph theorem).
+
+Torsion control (proved, from imported Prop. image mod 7): G_Q acts on E[7] through
+GL_2(F_7).  For any field L with solvable Galois closure, the image of G_L contains
+SL_2(F_7) (a normal subgroup of GL_2(F_7) with solvable quotient contains SL_2(F_7),
+as PSL_2(F_7) is simple), Sym^5 of the standard representation of SL_2(F_7) is
+irreducible and nontrivial, so H^0(L, T/7) = 0 for T and for every quadratic twist of
+it, and H^1(L, T) is torsion-free.  All fields in the tower are solvable.
+
+* Nonvanishing along the tower
+
+(imported) Paper B Proposition three rows: Λ_23(cl B) ≠ 0 (logarithm 1); Λ_23 factors
+through loc_23 (Theorem graph-functional (1), Step 7); smoothness of the four marked
+reductions at 23 with r ≡ ±3 (Lemma smoothness).
+
+(inference I1, routine) For N = 3m: t_N ≡ w mod P_N and the marking s = √t_N reduces
+to ±3 (9 is a square mod 23), so the reduced marked cubics, edge maps and root curve
+at P_N coincide with those of B at 23.  Step 7 is local, so
+loc_{P_N} cl(A_{t_N}) = infl(cl(Ā)) = loc_23 cl(B) up to the F_23-isomorphism R̄_w ≅ Ē,
+which is nonzero.  (I2: t_N ∈ U by openness.)
+
+* Independence: replacement for the quadratic norm argument (proved at sketch level)
+
+Let 𝓛_{N−1} be the Galois closure of the compositum of the fields of definition of
+β_0, …, β_{N−1}; every Galois conjugate of every earlier β_n is fixed by
+G_{𝓛_{N−1}}.  Let 𝓛 ⊇ 𝓛_{N−1}F_N be Galois over Q.  Fix N = 3m ≥ 3.
+
+1. Choose a prime 𝔮_0 of 𝓛_{N−1} above P_{N−1}.  Over its completion the forward
+   cubic of t_{N−1} still has the crater root and the descending roots (Hensel), so
+   there are primes 𝔔 of 𝓛 above P_N and 𝔔' of 𝓛 above Q'_N, both above 𝔮_0.
+2. Gal(𝓛/𝓛_{N−1}) is transitive on primes above 𝔮_0: pick σ with σ𝔔' = 𝔔.
+3. loc_𝔔(σ·y) is the transport by σ of loc_{𝔔'}(y) for y = cl(β_N) ∈ H^1(𝓛, T).
+   loc_{𝔔'}(y) is a restriction of a class in H^1((K_N)_{Q'_N}, T_R) = 0, so
+   loc_𝔔(σ·y) = 0.
+4. loc_𝔔(y) is the restriction of loc_{P_N} cl(A_{t_N}) ≠ 0 from Q_23.  For p ≠ 7,
+   H^1(K_v, T) ≅ (V/T)^{G_v} naturally, and restriction is the inclusion of invariants,
+   so restriction is injective on local H^1 away from 7: loc_𝔔(y) ≠ 0.
+5. Hence σ·y ≠ y in H^1(𝓛, T), and σ·y − y is non-torsion (torsion-free).  By the
+   argument of Paper B Prop. geometric independence (E non-CM; Sym^5 H^1(E) irreducible
+   with a (5,0) part; restriction injective with Q_7 coefficients), σβ_N − β_N is not
+   algebraically equivalent to zero over Q̄ with rational coefficients.
+6. So β_N is not G_{𝓛_{N−1}}-invariant in Π Griff^3(E^5_{Q̄}) ⊗ Q, while the span of
+   all conjugates of β_0, …, β_{N−1} is.  β_N lies outside that span.  Induction gives
+   the theorem; the passage to C is the spreading-out argument of the same proposition.
+
+The quadratic characters χ_{Δ_N} still exist (they are why β_N needs F_N), but the
+argument never uses their independence.  The cubic-tower obstruction to the norm trick
+is therefore bypassed rather than solved.
+
+* Answers to the four points
+
+- (a) Nonvanishing: yes, every third step.  t_{3m} ≡ w mod a degree-one prime, so the
+  23-certificate of B recurs exactly (proved period three; I1 routine).
+- (b) Transport: 3-power isogenies over solvable fields, integral isomorphisms on T_7
+  (proved).  Twists appear; the D-point models are twisted (computed), which is what
+  makes the sibling local group vanish.
+- (c) Global torsion: H^1(L, T) torsion-free over every solvable L, including all
+  twists (proved from Paper B's mod-7 image).
+- (d) Independence: sibling-prime local annihilation plus non-invariance under
+  G_{𝓛_{N−1}} (proved at sketch level); no norm or Kummer independence needed.
+
+* Computational bundle
+
+| File          | sha256                                                           |
+|---------------+------------------------------------------------------------------|
+| tower23.py    | 1a909a1defc0faef275e4dd0aacb779633c35c3e5556d61cbbc6ecc7b05ffa38 |
+| tower23.json  | a939f30d410fea3f8573c8df1e9ed3fae2c4dc868179c51eca287a1853a5f5f7 |
+
+Replay: =python3 -I notes/C1365/tower23.py= (pure Python 3, no dependencies; under a
+second; rewrites tower23.json byte-identically).  Independent routes: period three is
+checked both by the class group of −83 and by iterating X_0(3)(F_23); the decisive
+count 493 is checked both by a character sum and by the group law.  Ergodis was not
+used: these are exact finite-field identities, not a search or optimisation, and no
+Ergodis adapter computes point counts or modular-curve fibres.
+
+* ej + tt closeout
+
+- ej (cheap, done): the vanishing at descending points needs no geometry of the cycle
+  there (no smoothness, no fixed-line count), only the point count of the root model.
+  This removes the expected Stage 2 computation over F_529.
+- ej (queue candidate): steps N ≡ 1 mod 3 would add more classes if a new graph
+  certificate at t̄_1 = 1 (21 points, eligible) is nonzero; steps N ≡ 2 mod 3 cannot
+  be detected at the crater, since t̄_2 carries the 27-point twist with no 7-torsion.
+- ej (inference): over the field F_{3m}, the classes β_0, …, β_{3m} give a lower bound
+  m + 1 for the AJ-image rank, but placing them in H^1_f needs the local condition at 7
+  over ramified fields, which is the H^1_g = H^1_f question of C1364.
+- tt (growth rate): the argument yields ≫ log X independent classes over fields of
+  degree ≤ X.  Using the whole 3-ary tree of conjugates rather than one path could give
+  polynomial growth; that needs a freeness statement for the Gal(𝓛/𝓛_{N−1})-module
+  spanned by β_N, not just non-invariance.  Open.
+- tt (generality): the mechanism is a template.  Any non-CM E with a rational ℓ-isogeny
+  (ℓ ≠ 7), a crater prime p of odd class order for 𝔭, one nonzero cycle certificate at
+  p, and a sibling twist with no Frobenius eigenvalue 1 on Sym^5 mod 7, gives dim = ∞.
+  That suggests the same for density-one fibres of the family paper, to be checked.
+- tt (defect watch): the cold read should test step 3, that the descending-prime
+  completion of K_N is Q_529 with the twisted model (and not the 567-point twist), since
+  this is the one place where a sign slip would void the argument.
+
+* Mystery ledger
+
+1. Why the family root model is twisted at the descending points (493 points, not
+   567).  Open, unexplained by ej+tt.  Gap: compute the twist class δ(t, t') on the
+   forward correspondence as a function.  Owner: Stage 2 of C1365 (or C1364, which
+   studies the Fricke twist δ(z)).
+2. Why t̄_2 = 13 carries the 27-point twist on the crater.  Open; the same twist
+   computation settles it.  The product of the twists around the crater is trivial, as
+   it must be.
+3. Logarithmic versus polynomial growth of independent classes in the field degree.
+   Open.  Gap: freeness of the Galois span of β_N.  Owner: optional Stage 2 item.
+
+No other genuine mystery remains: period three, the degree-one branch and the torsion
+control are explained by the class group of −83 and the mod-7 image.
+
+* Discovery-track note
+
+Nothing logged: the incidental twist observation is a deliverable of this task, and the
+lane discovery log is outside the allowed paths.  Recommend the supervisor log the
+"sibling-prime local annihilation" template in the cubic-threefolds discovery track.

@@ -45,3 +45,11 @@ Outcome: notes/C1365/report.org.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Stage 1 (2026-12-05): GO for Stage 2.  Report notes/C1365/report.org; bundle
+notes/C1365/tower23.py and tower23.json (replay: python3 -I notes/C1365/tower23.py).
+Period three of the 23-crater verified on X_0(3)(F_23) (9 -> 1 -> 13 -> 9).
+Independence by sibling-prime local annihilation: the descending-point root models
+have 493 points over F_529, so H^1 of Sym^5 T_7(-2) vanishes there.  Missing input:
+routine number-field form of Paper B's Step 7 (I1), smooth-locus membership of the
+tower parameters (I2), cold read of the Galois bookkeeping.
