@@ -1,0 +1,77 @@
+#+title: Two further symmetric-cube comparisons in the Buhler–Schoen–Top family
+#+date: 2026-12-05
+
+* Registered outcomes
+
+For each target the positive reduced fractions n/d with n,d≤10⁸
+and a local square-class test were fixed in git before evaluating
+q=L''(2)/(2ΩR). The projected cycles, orientation and period
+conventions are those in the case registrations.
+
+| BST t | Registration | Certified comparison | Unique registered fraction | Secondary test on the fraction |
+|-------+--------------+----------------------+----------------------------+--------------------------------|
+| 2     | fb0ae8faa    | 335cb45e4            | 1/304                      | 19q=1/16, passes              |
+| 5/9   | 53b2a38ca    | 92e44f996            | 3/133                      | 133q=3, passes                |
+
+*Proved from the certified intervals and the stated analytic and height
+inputs.* At t=2 the outward ratio is [0.00328947368421 ± 3.35e−15];
+at t=5/9 it is [0.0225563909774 ± 5.66e−14]. Exact rational endpoint
+comparisons put each interval between the two neighboring fractions
+of denominator at most 10⁸ on either side of its candidate. In each
+case the displayed denominator is also the least possible throughout
+the interval. Both registered tests passed in both cases.
+
+*Numerically checked.* The direct 100-digit PARI derivative at t=2
+lies inside the certified L''(2) interval. Commit 0157c5d37 includes
+its receipt, independent period check and regulator substitution.
+At t=5/9 the direct 33-digit PARI result agrees with the native
+interval [70.3210973899938523,70.3210973900747831]. The independent
+100-digit target calculation still needs a heavy slot. The tested
+command, analytic grid bounds and resource estimates are in
+t5-9/theta-check.org. No third target was evaluated.
+
+*Imported and conditional.* The absolute height calculation uses the
+C1354/C1367 cycle and frame normalization, comparison of the projected
+pair, and analytic continuation estimates specified in the per-case
+height reports. The analytic evaluations use the given Euler factors
+and completed symmetric-cube functional equation. The square-class
+prediction has the arithmetic hypotheses in each registration. The
+finite tests do not prove that either analytic ratio is rational or
+that either central L-value vanishes exactly.
+
+* Extra juice and Tao closeout
+
+For t=2 the exact Farey neighbors show that denominator 304 is already
+forced as a lower bound without local assumptions. The observed
+7-parity of 19q on the unique candidate is zero. The forecast
+deliberately left that prime unrestricted, so it supplies a diagnostic
+datum only. For t=5/9 the determinant uses a positive-discriminant
+rectangular period lattice. The factor two in 2u₊u₋³/(2π) is fixed
+independently by the period lattice; checking it before evaluating q
+excludes a normalization ambiguity in the candidate denominator.
+
+The t=5/9 dyadic frame calculation gives an all-depth side result.
+Formal-identity exclusion over every finite extension covers the
+change from good to multiplicative reduction along the infinity disk.
+Together with the cusp scalar this proves zero mixed order throughout
+that disk. At seven, depth two affects the direct diagonal mean, while
+the arithmetic mixed scalar contributes only once. Both conclusions
+were fixed before the ratio in 7f9a1be55.
+
+* Mystery ledger
+
+| Question | Status and evidence gap |
+|----------+-------------------------|
+| Missing sign or factor two at t=5/9? | Settled for this comparison by the two continuations with oriented multiplier −18/5, the rectangular AGM certificate and the independent PARI period check. |
+| Could the dyadic mixed order change past the core? | Settled for the infinity disk and its reciprocal by the formal-group proof in t5-9/dyadic.org. |
+| Does the additive 7-diagonal at t=2 independently predict the observed parity? | Open. The multiplicative diagonal formula does not cover this reduction. An additive Tamagawa calculation at the residue characteristic is needed. |
+| Do the displayed fractions equal the true ratios? | Open. Interval isolation proves the finite-list statements. An arithmetic rationality and denominator bound, or an exact leading-term theorem, would identify the analytic values. |
+| Is either central vanishing exact? | Open in this calculation. Nonzero certified second derivatives and the positive signs give order exactly two conditional on central vanishing. |
+| Has the independent 100-digit gate passed at t=5/9? | Pending the target calculation. The full t=6 regression and single target sample are in t5-9/theta-check.org. |
+
+* Reproducibility
+
+Each registration, height calculation and result has a manifest in its
+case directory. t2/full-check.org records the approved 100-digit replay.
+t5-9/result.org lists the native value and independent trace replay,
+the height and period inputs, and the direct 33-digit check.

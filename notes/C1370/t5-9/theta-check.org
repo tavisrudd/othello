@@ -1,0 +1,129 @@
+#+title: A memory estimate and independent PARI check for the symmetric cube at 5/9
+#+date: 2026-12-05
+
+* Resource request
+
+The measured one-thread t=2 direct PARI run took 430.11 s and
+5,564,336 KiB for a 100-digit derivative. PARI's lfuncost rises from
+9,388,459 to 56,006,529 terms at the same 404 bits for t=5/9. Linear
+scaling gives 43 min and 31.7 GiB. The direct 33-digit control on
+t=5/9 used 1,861,632 KiB and agrees with the certified native interval.
+
+The proposed independent computation uses PARI 2.17.3 for the curve,
+coefficients, inverse Mellin kernel and quadrature arithmetic. It
+keeps the exact coefficient vector and evaluates each kernel value as
+needed. The host runs one thread at nice +10 and OOM adjustment +600.
+The sample on the target curve at x=16 used 310,676 KiB and 27.76 s.
+It generated 5,810,144 coefficients in 5.802 s and summed them in
+21.841 s. At x=1 the full run needs 92,962,299 coefficients. A linear
+extrapolation gives 4.74 GiB peak and
+(16·5.802 + 16·21.841/(1−exp(−1/16)))/60 = 97.68 min. Changes in
+PARI's stack growth and coefficient density can affect both estimates.
+The requested limits are 120 min wall, 8 GiB virtual memory and a
+7,000,000,000-byte GP stack. The runner stops on timeout, memory
+exhaustion, unsuccessful exit or a failed receipt check.
+
+* Independent numerical method
+
+For the symmetric cube let N be its conductor, with weight 4 and sign +1.
+PARI constructs this L-data directly from the minimal elliptic model.
+Write γ(s) for the product of the four real gamma factors with shifts
+−1,0,0,1, and g(s)=N^(s/2)γ(s). Gamma duplication gives
+
+  γ(s) = 4(2π)^(1−2s) Γ(s)Γ(s−1),
+  K(u) = 8 u^(−1/2) K₁(4π√u).
+
+The Mellin transform of K is γ. With θ(x)=Σ aₙK(nx/√N),
+the Mellin transform of θ is Λ(s)=g(s)L(s). The cusp form has entire
+completion, and the imported functional equation gives θ(1/x)=x⁴θ(x).
+Thus f(y)=exp(2y)θ(exp y) is even. Integrating f and y²f over R gives
+Λ(2) and Λ''(2). Since Λ'(2)=0, differentiation of Λ/g gives
+
+  L''(2) = (Λ''(2) + (c²−d)Λ(2))/G,
+  G = g(2) = N/(2π³),
+  c = (log g)'(2) = (log N)/2 + 1 − 2γ_E − 2 log(2π),
+  d = (log g)''(2) = π²/3 − 1.
+
+This formula also applies when Λ(2) is nonzero. theta-check.gp uses
+PARI's lfunan(lfunsympow(...)) and gammamellininvinit. Its small C
+loop calls PARI's gammamellininvrt on the square root of the kernel
+argument, as prescribed by its degree-four API. The loop skips zero
+coefficients and releases temporary stack objects every 64 terms.
+No native Ergodis coefficient, period, height or registered candidate
+enters the PARI derivative calculation. The 480-bit calculation uses
+h=1/16, Y=20 and M(y)=ceil(729√N exp(−y)). It prints the finer answer
+and an embedded h=1/8 answer. The 321 nonnegative nodes include zero
+once and have weight two elsewhere.
+
+* Analytic error for exact arithmetic
+
+The following bounds apply to the discretization, coefficient cutoff
+and omitted grid nodes under the same analytic L-data as the native
+certificate. The finite PARI evaluation is a numerical check. Its
+floating-point rounding is outside the analytic bounds.
+
+1. Set w=14/5, b=cos(w/2). The integral representation of K₁ gives
+   |K(u exp(iw))| ≤ b K(b²u). On the positive ray K is decreasing,
+   so K(v) ≤ 4γ(4)v⁻⁴ by integration over (0,v). The local root bounds
+   give |aₙ| ≤ d₄(n)n^(3/2), including the stated bad Euler factors.
+   Since ζ(5/2)<2 by the integral test, the resulting strip bound is
+   |f(x±iw)| ≤ C exp(−2|x|), C=4·16·γ(4)N² b⁻⁷. Evenness supplies
+   the negative half of the strip. Shift the Fourier transform of
+   (y²+c²−d)f(y) by ±iw, then sum the nonzero Poisson modes. After
+   division by G the error is at most
+   2C(w²+w+1/2+|c²−d|)/(G(exp(2πw/h)−1)). Here the extra w comes
+   from bounding |x±iw| by |x|+w in the strip integral.
+2. At u≥729, K(u) ≤ exp(−4π√u), using K₁(z) ≤ K_{3/2}(z) and the
+   elementary half-integer formula. At each prime power,
+   binom(k+3,3) ≤ 4^k, whence d₄(n) ≤ n². Bound the decreasing tail
+   n^(7/2)exp(−4π√(n exp(y)/√N)) by its integral from M(y).
+   With the substitution z=4π√(n exp(y)/√N) this gives at most
+   D exp(−9y/2), D=2(16π²)^(−9/2)N^(9/4)Γ(9,108π).
+   Multiplying by exp(2y), allowing both grid halves and summing the
+   geometric majorant gives 2hD(Y²+|c²−d|)/(G(1−exp(−5h/2))).
+3. For z=4π√(exp(y)/√N) at y≥Y one has z≥108π. The first term and
+   the integral bound the entire series of n^(7/2)exp(−z√n) by
+   exp(−z)+2z⁻⁹Γ(9,z) ≤ 2exp(−z). Indeed the positive polynomial
+   in the second term relative to exp(−z) is at most 2/(z−8).
+   For consecutive grid nodes the bound including its weight
+   exp(2y)(y²+|c²−d|) decreases by a factor at most
+   exp(2h−z(Y)(exp(h/2)−1))(1+h/Y)² < 1. The geometric sum starting
+   at Y also bounds all omitted nodes beyond Y.
+
+theta-bounds.py evaluates these explicit upper bounds with 600-bit
+Arb balls. Their sum is below 1.59·10⁻¹⁰⁵ at t=5/9 and
+2.96·10⁻¹¹⁰ at t=6 on the fine grid. At h=1/8 the respective bounds
+are 2.11·10⁻⁴⁴ and 3.93·10⁻⁴⁹. The t=6 curve provides a regression against
+the stock PARI derivative from the preceding round. The streamed
+t=6 value differs from the direct 100-digit printout by 3.80·10⁻⁹⁹,
+within half its final decimal unit. Its two grids differ by
+5.59·10⁻⁶². The control took 90.09 s and 65,064 KiB. The independent
+t=5/9 high-precision receipt remains the outstanding gate.
+
+* Replay from the repository root
+
+#+begin_src sh
+d=notes/C1370/t5-9
+tmp=$(mktemp -d)
+nix shell nixpkgs#pari --command gp -fq "$d/stock-cost.gp" | cmp - "$d/stock-cost.out"
+uv run --offline -q --with python-flint==0.9.0 python "$d/theta-bounds.py" | cmp - "$d/theta-bounds.json"
+python3 -I "$d/theta-verify.py" control "$d"
+python3 -I "$d/theta-verify.py" probe "$d"
+bash "$d/theta-run.sh" control "$tmp"
+bash "$d/theta-run.sh" probe "$tmp"
+sha256sum --quiet -c "$d/theta.sha256"
+#+end_src
+
+The probe and control receipts include machine timings. A replay
+compares their numerical values independently of those timings.
+The PARI 2.17.3 source archive SHA-256 is
+8d9c4fcd584c468d27e0f23c36836587284452094c4b1c404c20c4b810462dcb.
+The proposed heavy command, after host allocation, is
+
+#+begin_src sh
+bash notes/C1370/t5-9/theta-run.sh full /path/to/receipt-directory
+#+end_src
+
+For a successful full run, substitute the resulting full.out with
+round2-compare.py --pari. The primary registered comparison continues
+to use the independent native interval in t5-9/check.out.

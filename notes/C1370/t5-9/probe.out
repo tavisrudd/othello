@@ -1,0 +1,10 @@
+  ***   Warning: new maximum stack size = 1100001280 (1049.043 Mbytes).
+  *** lfunan: Warning: increasing stack size to 16000000.
+  *** lfunan: Warning: increasing stack size to 32000000.
+  *** lfunan: Warning: increasing stack size to 64000000.
+  *** lfunan: Warning: increasing stack size to 128000000.
+  *** lfunan: Warning: increasing stack size to 256000000.
+mode = probe; PARI = [2, 17, 3]; N = 16261426944; last coefficient = 5810144
+coefficient_generation_ms = 5802
+probe_x = 16; theta = -115764.947672578876061909478799737924871900668465706890645339839404206885661399566396710008963660228958568415817873932939709612411106647964863531
+sample_ms = 21841

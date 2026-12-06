@@ -73,3 +73,17 @@ height determinant isolate 1/304, with 19q=1/16 on the candidate.
 The 45-digit independent pilot agrees. The 80-digit calibration hit its
 3.3 GB stack cap. [[file:t2/resources.org][Heavy estimate and bounded command]]
 for the required 100-digit check; t=5/9 remains next in sequence.
+
+The t=2 direct 100-digit check passed in 430.11 s at 5.31 GiB.
+[[file-rev:0157c5d37:notes/C1370/t2/full-check.org][Independent t=2 receipt]].
+The t=5/9 list was registered at 53b2a38ca, with the height assembly
+at 7f9a1be55. [[file-rev:92e44f996:notes/C1370/t5-9/result.org][Certified t=5/9 comparison]] isolates
+3/133 and the secondary test passes. Both local square-class tests and
+both finite-list tests passed. [[file:report-round2.org][Two-case results and mystery ledger]].
+
+The remaining gate is independent PARI verification at 100 digits for
+t=5/9. Direct PARI scales to about 31.7 GiB. The streamed PARI
+control reproduces the direct 100-digit result at t=6. Its measured
+target sample gives an estimate of 98 min and 4.74 GiB for t=5/9.
+Requested caps are 120 min and 8 GiB with one thread, nice +10 and
+OOM adjustment +600. [[file:t5-9/theta-check.org][Method, calibration, bounds and command]].
