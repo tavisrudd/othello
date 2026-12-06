@@ -1,0 +1,32 @@
+#+title: Registered symmetric-cube comparison at t=5/9
+#+date: 2026-12-05
+
+The registration is 53b2a38ca and the height inputs were fixed at
+7f9a1be55 before evaluating the ratio. With the positive-discriminant
+DW period and the direct negative-a orientation, the height determinant
+is 344308.158443137085939312964895849111814 ± 3.85e-34. The native
+cutoff is 5500000; the certified L''(2) interval is
+[70.3210973899938523,70.3210973900747831]. The independent trace
+replay proved 380796 good traces and reproduced the certificate.
+The supplied conductor, sign and bad Euler factors are in sym3.local.
+
+The certified ratio interval [0.0225563909774 ± 5.66e-14] contains
+the unique registered fraction 3/133. The exact dyadic endpoints
+in comparison.json are strictly between its two Farey neighbors with
+denominators at most 10⁸: 2255639/99999996 and 2255638/99999951.
+The minimum possible denominator is 133. The secondary test passes:
+on this candidate, 133q=3, with all valuations even outside 2,3.
+Neither registered test failed. Exact rational equality remains open.
+
+A direct one-thread PARI control at requested precision 33 gives
+70.3210973900343434759921895390331 inside the native interval, using
+97.31 seconds and 1861632 KiB peak RSS. This is a lower-precision
+control; the required independent 100-digit check is a separate gate.
+For reproducibility from the repository root:
+#+begin_src sh
+bash notes/C1370/t5-9/native.sh --check
+uv run --offline -q --with python-flint==0.9.0 python notes/C1370/round2-compare.py notes/C1370/t5-9 | cmp - notes/C1370/t5-9/comparison.json
+nix shell nixpkgs#pari --command gp -fq notes/C1370/t5-9/pari-pilot.gp
+#+end_src
+Height and period replay inputs are in heights.org. The rational
+candidate test uses outward bounds, not the numerical PARI value.

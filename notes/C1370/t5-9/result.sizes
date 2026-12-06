@@ -1,0 +1,13 @@
+    1802  notes/C1370/t5-9/result.org
+    4874  notes/C1370/t5-9/comparison.json
+    1260  notes/C1370/t5-9/native.sh
+     872  notes/C1370/t5-9/sym3.cert
+     832  notes/C1370/t5-9/value.out
+     343  notes/C1370/t5-9/check.out
+     671  notes/C1370/t5-9/pilot.out
+      37  notes/C1370/t5-9/pilot.stats
+     415  notes/C1370/t5-9/pari-pilot.gp
+     673  notes/C1370/t5-9/registration.sha256
+    1507  notes/C1370/t5-9/height.sha256
+    4678  notes/C1370/round2-compare.py
+    6053  notes/C1370/test.py

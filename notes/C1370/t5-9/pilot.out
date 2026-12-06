@@ -1,0 +1,12 @@
+  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).
+PARI version = [2, 17, 3]; requested decimal precision = 33
+cost = [5880552, 142]
+  *** lfun: Warning: increasing stack size to 16000000.
+  *** lfun: Warning: increasing stack size to 32000000.
+  *** lfun: Warning: increasing stack size to 64000000.
+  *** lfun: Warning: increasing stack size to 128000000.
+  *** lfun: Warning: increasing stack size to 256000000.
+  *** lfun: Warning: increasing stack size to 512000000.
+  *** lfun: Warning: increasing stack size to 1024000000.
+  *** _lfuninit_worker: Warning: increasing stack size to 2048000000.
+Lsecond_at_2 = 70.3210973900343434759921895390331
