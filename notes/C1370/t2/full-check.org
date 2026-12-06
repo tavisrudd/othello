@@ -1,0 +1,22 @@
+#+title: Independent 100-decimal PARI check at BST t=2
+#+date: 2026-12-05
+
+The check passed in 430.11 seconds, with 5564336 KiB peak RSS and exit 0.
+One thread, nice +10 and OOM score adjustment +600 were used. The direct
+PARI 2.17.3 result starts 17.86943644160896428582950850776193016146630937641048
+and lies inside the certified Ergodis interval. The 100-decimal receipt
+is pari.out. The primitive period agrees to 95 decimal places.
+Substitution in the same independently computed height determinant gives
+[0.00328947368421052631578947368421052631579 ± 3.65e-42]. This is the
+numerical PARI substitution; the finite-list test uses the certified
+Ergodis interval. The unique match remains 1/304. Earlier 80-digit
+stack exhaustion was a resource observation, not a failed registered test.
+
+From the repository root, replay the arithmetic check on the saved receipt:
+#+begin_src sh
+python3 -I notes/C1370/t2/period.py --check --pari notes/C1370/t2/pari.out
+uv run --offline -q --with python-flint==0.9.0 python notes/C1370/round2-compare.py notes/C1370/t2 --pari notes/C1370/t2/pari.out | cmp - notes/C1370/t2/comparison-pari.json
+#+end_src
+Full independent regeneration uses =bash notes/C1370/t2/pari-run.sh <output-directory>=
+in the heavy window documented in resources.org. Its measured time and RSS
+are host observations. All files named in full-check.sha256 are tracked.
