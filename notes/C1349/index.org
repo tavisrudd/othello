@@ -419,3 +419,18 @@ vanishing remain open.
 The [[file:report--manuscript-comparison.org][comparison report]] links the paper proposition, certificate bundle
 and PDF-only reviews. Central vanishing and rational identification
 remain open on this fibre.
+
+** DONE Forecast the second-fibre arithmetic before the new direct comparison
+:PROPERTIES:
+:ID: org:01a248e1-645d-7507-a498-8b11907e9921
+:ADDED: [2026-12-05 Sat 18:04]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 18:04] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
+
+The [[file:stage-3/report.org][Stage 3 plan]] records the local and global costs of the two fractions,
+the information available when the forecast was made, and an independent
+assessment restricted to the frozen Stage 2 arithmetic.

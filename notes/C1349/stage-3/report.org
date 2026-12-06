@@ -1,0 +1,204 @@
+#+title: Stage 3 — an arithmetic forecast for the Fano fibre at 3/2
+#+date: 2026-12-06 01:04:20 UTC
+
+* Forecast and timing
+:PROPERTIES:
+:ID: org:01a248e1-07b2-75af-9b64-31980ce63887
+:ADDED: [2026-12-05 Sat 18:03]
+:END:
+
+Of the two proposed values for the quotient, the local and global
+arithmetic favors *405/29³*. It equals c₂₉/8 and allows the named cycles
+to generate the dual Selmer lattice at five. Its competitor, 289/17400,
+requires an extra factor of five in that cycle index and nontrivial
+finite Bloch–Kato groups at /both/ 17 and 29. Those groups and the
+index are unknown. The preference uses the heuristic that additional
+global factors need independent evidence. The exact criterion admits
+both candidates. No probability is assigned to either.
+
+The [[file:../period-comparison/report.org][Stage 2 comparison]], committed at =97cfe2aee= on 5 December at
+17:29:22 −07:00, already printed both target bands, the conditional
+identity for 405/29³, and its numerator's agreement with the local
+constant. It did not select a winner. During the subsequent paper
+fold-in the author of this memo saw a draft of the refined comparison
+that distinguished the candidates. This memo therefore cannot serve
+as a prediction made before that information existed. A fresh reviewer
+with no drafting context independently returned the preference above at
+*2026-12-06 01:01:35 UTC*, using only =97cfe2aee=, specifically
+=period-comparison/report.org=, =period-comparison/check.txt= and the
+heights paper's =sections/arithmetic.tex=. The reviewer had the original
+coarse comparison but no refined output. The arithmetic and comparison
+rule below are frozen for comparison with the separate new direct run.
+
+* 1. Exact criterion on the named fibre (conditional)
+:PROPERTIES:
+:ID: org:01a248e1-07b2-75af-9b64-3197c631ecfd
+:ADDED: [2026-12-05 Sat 18:03]
+:END:
+
+Let E be the minimal curve y²=x³−3024x−26136. Use the two ordered
+full projected star traces A,B, the absolute height determinant R,
+the Néron differential dx/(2y), and the integral positive-discriminant
+period Ω=8U⁶V³/(2π)³. Put q=L″(Sym⁵E,3)/(2ΩR) in the uncompleted
+motivic normalization. For every coefficient prime ℓ take
+T=Sym⁵ Tℓ(E)(−2); identify its integral polarized dual T′ inside T.
+In the common rational finite cohomology let S,S′ be the torsion-free
+images of the corresponding integral finite groups. Write
+Iℓ=[S:〈A,B〉], Jℓ=[S:S′], I=∏Iℓ and J=∏Jℓ. Let s be the product
+of orders of the discrete Bloch–Kato Selmer groups modulo their
+rational finite images for T. The local finite conditions are inverse
+images on integral lattices and images on discrete quotients.
+
+Assume a rational rank-two motivic basis given by A,B, the rational
+finite realization identifications for both lattices at every ℓ,
+nondegeneracy, finite index products, finite s, and exact central
+vanishing for the rank-two leading term. The two frames then give
+integral regulator RJ/I². In these normalizations the leading-term
+formula is equivalent to
+\[
+ q I^2 = C\,2^{k_2+j_2}3^{k_3}5^{j_5}s,
+ \qquad C=\frac{2^8\,3^4\,5}{29^3}.
+\]
+Seven-adic independence gives a lower bound on rank. Neither the
+rank upper bound nor central vanishing is an input to the measured
+ordinary-derivative quotient itself.
+
+* 2. Tamagawa factors and cycle divisibilities (imported, with exact checks)
+:PROPERTIES:
+:ID: org:01a248e1-07b2-75af-9b64-3196ad85ac1f
+:ADDED: [2026-12-05 Sat 18:03]
+:END:
+
+These are the [[file:../period-comparison/report.org][Stage 2 local arguments, §§2–3]], in the integral tangent
+basis of the heights note. At p=ℓ=2,3 let p^kₚ be the volume of the
+inverse exponential image of the free finite lattice, assigning volume
+one to the three monomial tangent generators. The two integer
+exponents are open. The factors below are for the quintic.
+
+| Place | Local factor | Input |
+|-------+--------------+-------|
+| 2     | 2^(3+k₂)     | Eight invariant cosets at two. |
+| 3     | 2·3^k₃       | Two dyadic invariant cosets; no diagonal three-torsion. |
+| 29    | 3240/29³     | Split Tate period of valuation three. |
+| Good primes, including 5 and 11 | 1 | Ordinary integral comparison at five; the family-frame height at eleven does not enter c₁₁. |
+| Real  | 8            | Three integral negative eigendirections. |
+
+At 29 the five inertia-difference columns have determinant of absolute
+value 3⁵·5!. Adjoining the twisted Frobenius differences gives gcd
+3240 of maximal minors. The diagonal factor is 29⁻³. The corresponding
+seed factor was 1620/11³, so changing 11 to 29 alone misses a factor of
+two. Both global torsion orders are two. After division by their product
+four, the listed local factors give C·2^k₂·3^k₃.
+
+In rank two, 4 divides I because both traces descend twice at two;
+3 divides I because the direct star is divisible by three. A second
+division at three would require a new argument over Q(√2). The two
+independent graph rows at 167 and 223 give I₇=1. The cup has dual
+sublattice elementary divisors (1,5,10,10,5,1). Hence J=2^j₂5^j₅
+with 0≤j₂,j₅≤2, and both named classes lift into S′ at five by the
+five-label rotation. Thus 12 divides I and v₅(I)≥j₅. The seed bound
+180|I and its computed j₅=1 do not transfer to this fibre. Here the
+elliptic twist by five has rank two by the recorded descent bounds.
+
+* 3. Discriminating arithmetic (proved consequences of statement 1)
+:PROPERTIES:
+:ID: org:01a248e1-07b2-75af-9b64-3195c64a6888
+:ADDED: [2026-12-05 Sat 18:03]
+:END:
+
+Put aₚ=vₚ(I), bₚ=vₚ(s). The table gives the required value of 2aₚ−bₚ
+at *every* prime. In both columns b₇=0 since a₇=0.
+
+| p | 405/29³ | 289/17400 |
+|---+---------+-----------|
+| 2 | 8+k₂+j₂ | 11+k₂+j₂ |
+| 3 | k₃      | 5+k₃ |
+| 5 | j₅      | 3+j₅ |
+| 17 | 0 | −2 |
+| 29 | 0 | −2 |
+| All others | 0 | 0 |
+
+Indeed 405=3⁴·5 and 289/17400=17²/(2³·3·5²·29). Subtraction
+of their prime valuations from the right side of statement 1 gives
+the table. At odd primes other than five the perfect alternating
+pairing makes bₚ even. Thus the first candidate requires even k₃,
+the second odd k₃. The argument gives no square-order theorem at
+five for this fibre.
+
+For the second candidate, b₁₇=2a₁₇+2 and b₂₉=2a₂₉+2. Thus
+(17·29)² divides s even for saturated cycles at both primes.
+At five, b₅≥0 gives a₅≥2,2,3 for j₅=0,1,2 respectively.
+In all three cases 5 divides the residual dual index I₅/J₅.
+For the first candidate dual saturation a₅=j₅ is compatible, with
+b₅=j₅. It forces neither saturation nor vanishing at 17 or 29.
+If a square-order result for s₅ is separately proved, the first
+candidate needs even j₅ and the second needs odd j₅.
+
+For an algebraic consistency check, write a tuple as
+(I,j₂,j₅,k₂,k₃,s). The first column admits (48,0,0,0,2,1);
+the second admits (43200,0,1,1,1,(17·29)²). These are formal
+solutions of the recorded constraints only. An individual local
+volume or global group could rule one out.
+
+* 4. Decision rule and independent arithmetic tests (planned)
+:PROPERTIES:
+:ID: org:01a248e1-07b2-75af-9b64-31946323b42c
+:ADDED: [2026-12-05 Sat 18:03]
+:END:
+
+1. Use the frozen 2ΩR interval and the original ordinary derivative
+   convention. The target bands for L″(3) are
+   [19.929759128892,19.929759128893] for 405/29³ and
+   [19.933777886906,19.933777886907] for 289/17400. Compare using
+   interval intersections with rational endpoints. If only the first
+   band meets the new enclosure, the arithmetic preference passes this
+   pairwise test. If only the second meets it, the preference fails.
+   If neither meets it, reject both, and if both meet it, the test is
+   unresolved. The difference in q is exactly 49/14633400; an L″
+   interval of full width below 0.004 cannot meet both. A single
+   surviving fraction, including among the original height-bounded
+   list, does not prove rationality, equality or central vanishing.
+
+2. Determine the *new* j₅ via dim(S′/5S)=2−j₅. Bound this image
+   by the kernel of multiplication by five from the discrete Selmer
+   group for V/T to that for V/T′. Its coefficient kernel T′/5T
+   identifies with the pure fifth powers E^(5)[5]. Check the induced
+   local conditions at 2,3,5,29. Compute the twist’s elliptic five-Selmer
+   bound and localization at five; rank two by two-descent alone
+   does not give that bound. Seek good primes splitting the marking
+   field Q(√29) and containing the fifth roots of unity in the residue
+   field. Evaluate both marked rotations with the reciprocal isogeny,
+   trace signs and tangent weights on this fibre. Two independent
+   detections of A,B modulo 5S imply a₅=j₅=0 and exclude 289/17400.
+   A single nonzero detection gives j₅≤1; proving equality then also
+   needs an upper bound one on dim(S′/5S). Vanishing of probes does
+   not prove an upper bound. The fixed-line calculation at 181 in
+   [[file:../../../papers/sym5-fano-heights/sections/five-index.tex][the seed theorem]] is a method, not a specialization on this fibre.
+
+3. Independent alternatives are to compute the parity of the integral
+   exponential volume k₃, or to prove the 17- or 29-primary finite
+   quotient trivial. Either triviality would exclude 289/17400 under
+   statement 1. Good reduction at 17, the known local gcd at 29 and
+   graph saturation at seven alone do not prove those vanishings.
+
+* Mystery ledger and replay
+:PROPERTIES:
+:ID: org:01a248e1-07b2-75af-9b64-31932d6b71d7
+:ADDED: [2026-12-05 Sat 18:03]
+:END:
+
+The ej and tt checks isolate three distinct reasons the second
+candidate costs additional arithmetic: the forced groups at 17 and
+29 and the strict residual dual index at five. No local factor or
+known global saturation theorem eliminates it. The outstanding
+tests concern k₃, the residual five-adic image and the finite groups,
+independently of any additional analytic precision.
+
+The native Ergodis and Evolve checks in the [[file:../period-comparison/README.md][original bundle]] were
+replayed first. The additional table uses rational fractions with
+signed valuations and outward decimal endpoints, operations outside
+the finite-field rank and predicate kernels. From the repository root
+run =bash notes/C1349/stage-3/replay.sh=. It checks the manifest and
+the two profiles, formal witnesses and disjoint target bands using
+only the frozen comparison at =97cfe2aee=. The full derivative
+calculation is separate.
