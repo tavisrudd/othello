@@ -1,0 +1,650 @@
+\section{The certificate at 23}\label{app:certificate}
+This appendix proves the certificate at \(23\) in the form in which the
+paper uses it: the geometric conditions in the first part
+of~\eqref{eq:C23}, and the nonvanishing~\eqref{eq:loc23}.
+
+\begin{theorem}\label{thm:cert23}\coverage{absent}\uses{prop:cert-computation,lem:cert-value,lem:cert-fixed,lem:cert-edge}\evidence{census23,certificate23}
+\begin{enumerate}
+\item The residue \(9\) is a good residue at \(23\)
+  (Definition~\ref{def:good-residue}), with markings \(\pm3\).
+\item The image of \(\cl(\bar X_9)\) in
+  \(H^1(\F_{23},T_{R_9}/7T_{R_9})\) is nonzero.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:loc23}\coverage{absent}\uses{thm:cert23,lem:return,lem:transport}
+There is a nonzero class \(\bar y\in H^1(\F_{23},T_{E_0}/7T_{E_0})\) with
+\(\loc_{23}(\cl(B)\bmod7)=\operatorname{inf}(\bar y)\). In particular
+\eqref{eq:loc23} holds, and so does the first part of~\eqref{eq:C23}.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:cert23}(1) and Lemma~\ref{lem:return} with \(K=\Q\),
+\(v=23\) and \(t=w\), \(\loc_{23}\cl(X_w)=\operatorname{inf}\cl(\bar X_9)\).
+The isomorphism \(\kappa\colon R_w\to E_0\) extends to an isomorphism of
+abelian schemes over \(\Z_{23}\), so the induced map of Tate modules
+commutes with inflation, and \(B=(\kappa^{\times5})_*X_w\). By
+Lemma~\ref{lem:transport},
+\(\loc_{23}\cl(B)=\operatorname{inf}(\bar\kappa_*\cl(\bar X_9))\). Reduce
+modulo \(7\) and put \(\bar y=\bar\kappa_*(\cl(\bar X_9)\bmod7)\), which
+is nonzero by Theorem~\ref{thm:cert23}(2). The conditions in the first
+part of~\eqref{eq:C23} are among those of a good residue.
+\end{proof}
+
+\paragraph{Method and sources.}
+The method is that of the detector theorem
+of~\cite[Theorem~3.2]{RuddSelmer}: a class in
+\(H^1(\F_p,\Sym^5T_7(-2)/7)\) is tested by a cup product, and for a Fano
+cycle the cup product is computed from the lines fixed by the maps
+\(hF\), where \(F\) is Frobenius and \(h\) runs over the group \(A_5\) of
+symmetries of the cubic. We carry this out for \(p=23\) and the two
+cubics that define \(\bar X_9\), with two changes. The test class is
+written down directly, so no graph of Frobenius enters. The
+normalization of the cup form on the second cohomology of the Fano
+surface, which in~\cite[Lemma~3.3]{RuddSelmer} rests on a computed
+witness, is replaced by Lemma~\ref{lem:cert-degree}, which fixes it up
+to the square of a unit of \(\F_7\); this suffices for nonvanishing.
+
+Three kinds of input are used. \emph{Proved here:}
+Lemmas~\ref{lem:cert-edge} to~\ref{lem:cert-value} and the deduction of
+Theorem~\ref{thm:cert23}. \emph{Cited:} the construction of the edge maps
+and their behaviour under \(A_5\)~\cite[\S2, (2.1) and
+Proposition~2.4]{RuddSelmer}, which does not depend on the detector
+theorem; the Fano scheme of a smooth cubic threefold over a
+base~\cite[(1.4), (1.12), (1.16)(i), (4.2)]{AltmanKleiman}; the N\'eron
+property of abelian schemes~\cite[\S1.2, Proposition~8]{BLR}; the
+Albanese variety and the class of the complex Fano
+surface~\cite[Theorem~11.19, Proposition~13.1]{ClemensGriffiths}; its
+integral cohomology in degree two~\cite[\S3, Proposition~2]{BeauvillePi1},
+which uses that its first homology is
+torsion-free~\cite{Collino}; the compatibility of cycle classes with
+pullback~\cite[Cycle, Th\'eor\`eme~2.3.8(ii)]{SGA4half}; and Bertini's
+theorem. \emph{Computer-checked:} the finite statements of
+Proposition~\ref{prop:cert-computation}, each with the program that
+certifies it.
+
+A first reading may retain the functional~\eqref{eq:cert-theta}, the
+identity~\eqref{eq:cert-system} between fixed-line sums and quintuple
+products, and formula~\eqref{eq:cert-value}.
+
+\subsection{Setting and the test class}
+Throughout, \(k=\F_{23}\), \(\bar k\) is an algebraic closure with
+arithmetic Frobenius \(\varphi\), and cohomology is \'etale cohomology
+with coefficients in the twists \(\F_7(r)\). Since \(23\equiv2\pmod7\) has
+order three, \(H^0(k,\F_7(r))\) and \(H^1(k,\F_7(r))\) vanish unless
+\(3\mid r\); evaluation at \(\varphi\) identifies \(H^1(k,\F_7)\) with
+\(\F_7\). A variety \(Y\) over \(k\) has the exact sequences
+\[
+ 0\to H^1(k,H^{j-1}(Y_{\bar k},\F_7(r)))\to H^j(Y,\F_7(r))\to
+ H^j(Y_{\bar k},\F_7(r))^{\varphi}\to0 ,
+\]
+and if \(Y\) is smooth and projective of dimension \(n\) the trace of
+\(Y_{\bar k}\) gives \(\int_Y\colon H^{2n+1}(Y,\F_7(n))\to H^1(k,\F_7)=\F_7\).
+A cycle of codimension \(c\) with coefficients in \(\Z_{(7)}\) has a class
+in \(H^{2c}(Y,\F_7(c))\), the reduction of its \(7\)-adic class; classes
+commute with proper pushforward. For a closed point \(P\) of \(Y\) and
+\(\xi\in H^1(Y,\F_7)\), \(\int_Y\xi\cup[P]\) is the corestriction of
+\(P^*\xi\) from the residue field of \(P\).
+
+Let \(R\) be the curve \(R_9\colon y^2=x^3+21x+12\) over \(k\). It has
+\(21\) points (Appendix~\ref{app:evidence}), so its Frobenius
+endomorphism \(F\) has characteristic polynomial
+\(X^2-3X+23\equiv(X-1)(X-2)\pmod7\). Fix a nonzero homomorphism
+\(\chi\colon R(k)\to\F_7\). The isogeny \(F-1\colon R\to R\) is a torsor
+under \(R(k)\); let \(x\in H^1(R,\F_7)\) be the class of its pushout along
+\(\chi\). For \(Q\in R(k')\), with \(k'/k\) of degree \(n\), the fibre
+over \(Q\) consists of the points \(P\) with \(F(P)-P=Q\), on which
+\(\varphi^n\) acts by \(P\mapsto P+\operatorname{Tr}_{k'/k}Q\). Hence
+\begin{equation}\label{eq:cert-restriction}
+ \operatorname{cores}_{k'/k}(Q^*x)=\chi(\operatorname{Tr}_{k'/k}Q),
+\end{equation}
+and in particular \(O^*x=0\). The geometric class \(\bar x\) is nonzero
+and \(F^*\bar x=\bar x\). Let \(\bar y\) span the eigenspace of \(F^*\) on
+\(H^1(R_{\bar k},\F_7)\) with eigenvalue \(2\), tensored with
+\(\mu_7\), and normalized by \(\int_{R_{\bar k}}\bar x\,\bar y=1\). As
+\(\varphi\) acts on \(H^1(R_{\bar k},\F_7)\) through \((F^*)^{-1}\) and
+on \(\mu_7\) by \(2\), the class
+\(\bar y\in H^1(R_{\bar k},\F_7(1))\) is invariant, and it lifts uniquely
+to \(y\in H^1(R,\F_7(1))\) because \(H^1(k,\F_7(1))=0\). The Frobenius
+endomorphism, a morphism over \(k\), satisfies \(F^*x=x\) and
+\(F^*y=2y\), by uniqueness of the lifts. A class in \(H^1(R\times R,-)\)
+that vanishes on \(R\times O\) and on \(O\times R\) is zero, by the exact
+sequence above and the K\"unneth formula; so for the group law \(\mu\),
+\begin{equation}\label{eq:cert-additive}
+ \mu^*x=\mathrm{pr}_1^*x+\mathrm{pr}_2^*x,\qquad
+ \mu^*y=\mathrm{pr}_1^*y+\mathrm{pr}_2^*y,
+\end{equation}
+and \([-1]^*\) is \(-1\) on \(x\) and on \(y\).
+
+The \emph{test class} and the functional it defines are
+\begin{equation}\label{eq:cert-theta}
+ \vartheta=\mathrm{pr}_1^*x\cup\mathrm{pr}_2^*x\cup\mathrm{pr}_3^*x\cup
+   \mathrm{pr}_4^*y\cup\mathrm{pr}_5^*y\in H^5(R^5,\F_7(2)),\qquad
+ \Theta(a)=\int_{R^5}a\cup\vartheta
+\end{equation}
+for \(a\in H^6(R^5,\F_7(3))\). Since \(T_R/7T_R\) is the direct
+summand \(\Pi H^5(R^5_{\bar k},\F_7(3))\), there are injections
+\[
+ H^1(k,T_R/7T_R)\hookrightarrow H^1(k,H^5(R^5_{\bar k},\F_7(3)))
+ \hookrightarrow H^6(R^5,\F_7(3)),
+\]
+under which the reduction modulo \(7\) of
+\(\cl(Y)\in H^1(k,T_R)=\Pi H^6(R^5,\Z_7(3))\) goes to the class \([Y]\)
+of the cycle. So Theorem~\ref{thm:cert23}(2) follows from
+\(\Theta([\bar X_9])\ne0\).
+
+\subsection{The edge maps at \texorpdfstring{\(s=\pm3\)}{s = 3, -3}}
+We use the labels \(0,\dots,5\) of~\cite[\S2.1]{RuddSelmer} for the six
+coordinates, in the order \((\infty,0,1,4,2,3)\) of the points of
+\(\mathbf P^1(\F_5)\), on which \(A_5=\mathrm{PSL}_2(\F_5)\) acts;
+\(g\in A_5\) sends the basis vector \(e_i\) to \(e_{g(i)}\). Let \(W_\Z\)
+be the lattice of vectors of coordinate sum zero, with basis
+\(e_i-e_5\), \(0\le i\le4\), and \(W=W_\Z\otimes\Q\); it is absolutely
+irreducible, also modulo \(7\), and its invariant bilinear forms are the
+multiples of the dot product. In the coordinates
+\((a+x,a-x,b+y,b-y,-a-b+w,-a-b-w)\), the base line \(\ell_0\) is
+\(a=b=x=0\), projection from \(\ell_0\) has target the plane with
+coordinates \([a:b:x]\), and \(Q_0\) is the conic
+\(L_yL_w=\theta^2x^2\) with \(L_y=\theta a+(\theta+3)b\) and
+\(L_w=-(\theta+3)a-3b\). Over the point of \(Q_0\) with \(L_w=1\) and
+\(\theta x=u\), the cubic meets the plane spanned by \(\ell_0\) and
+\((a,b,x)\), with coordinates \(\lambda(a,b,x)+(y,w)\), in \(\ell_0\) and
+the two lines \(w+uy=\pm r\lambda\), where \(r^2=\Phi_s(u^2)\); they meet
+on \(\ell_0\). A line \(L\) is in the \emph{domain of the recipe} if it
+misses \(\ell_0\) and its projection meets \(Q_0\) in two distinct points
+with \(L_w\ne0\). At each of these \(L\) has one point, with
+\(\lambda=1\), which determines \(r\) and so a point \((u,r)\) of
+\(D_s\); for \(r=0\) the two residual lines coincide and the point is
+\((u,0)\). The recipe sets
+\(f_{45}(L)=\rho_s(u_1,r_1)+\rho_s(u_2,r_2)\), with
+\(\rho_s\colon D_s\to R_t\) the double cover
+of~\cite[\S2.3]{RuddSelmer}, and \(f_{ij}=f_{45}\circ g^{-1}\) for
+\(g\in A_5\) with \(g(4)=i\), \(g(5)=j\).
+
+\begin{lemma}\label{lem:cert-edge}\coverage{absent}\uses{lem:cert-degree}\imports{fano,neron,selmer-edge}\evidence{census23,certificate23}
+Let \(s\in\{3,-3\}\), and suppose that the reduction of
+\(\mathcal V_s\) modulo \(23\) is smooth and that the reduction of
+\(\Phi_s\) is separable with nonzero constant term.
+\begin{enumerate}
+\item Over \(\Z_{23}\) the cubic \(\mathcal V_s\) is smooth, its Fano
+  scheme \(\mathcal S_s\) is smooth and projective with geometrically
+  connected fibres of dimension two, and \(R_9\) is an abelian scheme
+  \(\mathcal R\). Over \(\Q\) the hypotheses of
+  \cite[Proposition~2.4]{RuddSelmer} hold.
+\item Each edge map of the generic fibre extends uniquely to a morphism
+  \(\mathcal S_s\to\mathcal R\). On the special fibre \(S_s\) the
+  extension \(f_{45}\) is given by the recipe on its domain, and the
+  extensions \(f_{ij}\colon S_s\to R\) are the maps that define
+  \(\bar Z_s\).
+\item On \(S_s\), for \(g\in A_5\) and distinct labels \(i,j,l\):
+  \(f_{g(i)g(j)}\circ g=f_{ij}\), \(f_{ji}=-f_{ij}\) and
+  \(f_{ij}+f_{jl}+f_{li}=O\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The singular locus of the cubic is closed in a proper
+\(\Z_{23}\)-scheme and misses the special fibre, so it is empty; the
+Fano scheme is then as stated~\cite[(1.4), (1.12), (1.16)(i),
+(4.2)]{AltmanKleiman}. The discriminant~\eqref{eq:disc-model} at \(t=9\)
+is a unit at \(23\). The leading coefficient of \(\Phi_s\) is a unit
+(Appendix~\ref{app:evidence}), so \(\Phi_s\) is separable with nonzero
+constant term over \(\Q\) because its reduction is.
+
+(2) The abelian scheme \(\mathcal R\) is the N\'eron model of its generic
+fibre~\cite[\S1.2, Proposition~8]{BLR} and \(\mathcal S_s\) is smooth,
+which gives the extensions. The recipe has coefficients in \(\Z_{(23)}\),
+since \(2\), \(3\), \(\theta\), \(s-1\), \(t+3\), \(\theta^2+3\theta+9\)
+and the leading coefficient of \(\Phi_s\) are units; its domain is an
+open subscheme of \(\mathcal S_s\) on which it defines a morphism to
+\(\mathcal R\), symmetric in the two points. This morphism agrees with
+the extension of \(f_{45}\) on the generic fibre, hence everywhere on the
+domain, as \(\mathcal R\) is separated and \(\mathcal S_s\) is flat. The
+group \(A_5\) acts on \(\mathcal S_s\), so the extension of \(f_{ij}\) is
+\(f_{45}\circ g^{-1}\). These are the maps of
+Lemma~\ref{lem:return}.
+
+(3) The first two relations hold on the generic
+fibre~\cite[Proposition~2.4(1)]{RuddSelmer}, hence on \(\mathcal S_s\).
+There \(f_{ij}+f_{jl}+f_{li}\) is constant with value of order at most
+two~\cite[Proposition~2.4(2)]{RuddSelmer}, since \(f_{45}\) is not
+constant (Lemma~\ref{lem:cert-degree}); its specialization is a point of
+\(R(k)\) of order at most two, and \(R(k)\) has odd order.
+\end{proof}
+
+\begin{lemma}\label{lem:cert-degree}\coverage{absent}\imports{fano-albanese,selmer-edge}
+Let \(s\in\{3,-3\}\) be as in Lemma~\ref{lem:cert-edge}, let \(S\) be the
+Fano surface of \(\mathcal V_s\) over \(\C\), and let \(\mathcal E\) be
+the unimodular alternating form on \(H^1(S,\Z)\) given by the principal
+polarization of its Albanese
+variety~\cite[Theorem~11.19]{ClemensGriffiths}. Then \(f_{45}\) is not
+constant, and there is an integer \(c_s\) dividing \(16\) with
+\[
+ \mathcal E(f_{45}^*\xi,f_{45}^*\eta)=c_s\int_{R_9}\xi\,\eta
+ \qquad\text{for }\xi,\eta\in H^1(R_9,\Z).
+\]
+\end{lemma}
+\begin{proof}
+The Albanese map embeds \(S\) in a principally polarized abelian
+fivefold with class \(\theta^3/3!\)
+\cite[Proposition~13.1]{ClemensGriffiths}, so for
+\(a_1,\dots,a_4\in H^1(S,\Z)\)
+\begin{equation}\label{eq:cert-pfaffian}
+ \int_Sa_1a_2a_3a_4=\mathcal E(a_1,a_2)\mathcal E(a_3,a_4)
+ -\mathcal E(a_1,a_3)\mathcal E(a_2,a_4)+\mathcal E(a_1,a_4)\mathcal E(a_2,a_3).
+\end{equation}
+As a representation of \(A_5\), \(H^1(S,\Q)\simeq W\otimes U\) with
+trivial action on the plane \(U\)~\cite[(2.1)]{RuddSelmer}, and
+\(\mathcal E\) is invariant; since \(W\) is absolutely irreducible and
+orthogonal, \(\mathcal E\) is the product of the dot product on \(W\)
+and an alternating form on \(U\).
+
+The curve \(D_s\colon r^2=\Phi_s(u^2)\) has genus two and the commuting
+involutions \((u,r)\mapsto(-u,r)\) and \((u,r)\mapsto(-u,-r)\), whose
+product is the hyperelliptic involution. Their quotients are
+\(\rho_s\colon D_s\to R_9\) and \(\rho'\colon D_s\to R'\), with \(R'\) the
+elliptic curve \(Y^2=X^3\Phi_s(1/X)\) and \(\rho'(u,r)=(u^{-2},ru^{-3})\).
+Let \(f'\) be the map \(S\to R'\) extending
+\(L\mapsto\rho'(u_1,r_1)+\rho'(u_2,r_2)\) on the domain of the recipe.
+We show that \((f_{45},f')\colon S\to R_9\times R'\) has degree \(16\).
+
+It is the composite of \(\psi\colon S\dashrightarrow D_s^{(2)}\),
+\(L\mapsto(u_1,r_1)+(u_2,r_2)\), the birational map from the symmetric
+square to \(\operatorname{Pic}^2(D_s)\), and the map
+\(\nu=(\rho_{s*},\rho'_*)\) to \(R_9\times R'\). On the Jacobian the two
+involutions differ by \(-1\), so \(\rho_{s*}\rho'^*=0=\rho'_*\rho_s^*\),
+while \(\rho_{s*}\rho_s^*\) and \(\rho'_*\rho'^*\) are multiplication by
+two. Thus \(\nu\circ(\rho_s^*+\rho'^*)=[2]\), of degree \(16\); the two
+factors are dual for the principal polarizations and have the same
+degree, so \(\deg\nu=4\).
+
+The degree of \(\psi\) is four. Let \(M_1,M_2\) be the residual lines of
+two general points of \(D_s\), over points \(q_1\ne q_2\) of \(Q_0\).
+They meet \(\ell_0\) in the distinct points \([y:w]=[1:-u_i]\), so they
+are skew, and they span a hyperplane \(H\supset\ell_0\), which is general
+among such hyperplanes. By Bertini's theorem \(H\cap\mathcal V_s\) is
+smooth outside \(\ell_0\); at a point \(P\) of \(\ell_0\) it is singular
+only if \(H\) is the tangent hyperplane at \(P\), and these form a
+one-parameter family; so \(H\cap\mathcal V_s\) is a smooth cubic surface.
+On it two skew lines have exactly five common transversals: the pencil
+of conics residual to \(M_1\) has five singular fibres, the pairs of
+lines meeting \(M_1\), and \(M_2\) is a section of it, meeting one line
+of each pair. One transversal is \(\ell_0\). Let \(L\) be another.
+Three pairwise meeting lines of a smooth cubic surface are coplanar, and
+the only line coplanar with \(\ell_0\) and \(M_i\) besides these two
+is the residual line \(M_i'\). If \(L\) met \(\ell_0\) it would
+equal both \(M_1'\) and \(M_2'\), which are distinct; so \(L\) misses
+\(\ell_0\), and with it the point \(M_i\cap M_i'\) of \(\ell_0\).
+So \(L\) projects to the line \(q_1q_2\), lies
+in the domain of the recipe, and \(\psi(L)=M_1+M_2\). Conversely a line
+\(L\) in the domain with \(\psi(L)=M_1+M_2\) meets both, lies in \(H\),
+and is such a transversal. So the general fibre of \(\psi\) has four
+points, and \(\deg(f_{45},f')=4\cdot4=16\). In particular \(f_{45}\) and
+\(f'\) are surjective.
+
+In the coordinates above, the elements \(\iota=(2\,3)(4\,5)\) and
+\(\jmath=(0\,1)(4\,5)\) of \(A_5\) change the signs of \((y,w)\) and of
+\((x,w)\); they preserve \(\ell_0\) and \(Q_0\) and send \((u,r)\) to
+\((u,-r)\) and \((-u,-r)\). Hence \(f_{45}\circ\iota=f_{45}\circ\jmath=-f_{45}\),
+while \(f'\circ\iota=-f'\) and \(f'\circ\jmath=f'\). So
+\(f_{45}^*H^1(R_9,\Q)\) lies in \((e_4-e_5)\otimes U\) and
+\(f'^*H^1(R',\Q)\) in \((e_2-e_3)\otimes U\), the common eigenspaces of
+\(\iota\) and \(\jmath\) on \(W\otimes U\) with these signs. These two
+subspaces are orthogonal for \(\mathcal E\), because
+\((e_4-e_5)\cdot(e_2-e_3)=0\). Take bases \(\xi,\eta\) of
+\(H^1(R_9,\Z)\) and \(\xi',\eta'\) of \(H^1(R',\Z)\) with
+\(\int\xi\eta=\int\xi'\eta'=1\), and apply~\eqref{eq:cert-pfaffian} to
+the pullback of the class of a point of \(R_9\times R'\):
+\[
+ 16=\int_Sf_{45}^*(\xi\eta)\,f'^*(\xi'\eta')
+   =\mathcal E(f_{45}^*\xi,f_{45}^*\eta)\,\mathcal E(f'^*\xi',f'^*\eta').
+\]
+Both factors are integers, and the first is \(c_s\).
+\end{proof}
+
+\subsection{Cohomology of the Fano surface modulo seven}
+Fix \(s\in\{3,-3\}\) as in Lemma~\ref{lem:cert-edge}, write \(S=S_s\) for
+the Fano surface over \(k\), and put, for \(0\le i\le4\),
+\[
+ x_i=f_{i5}^*x\in H^1(S,\F_7),\qquad y_i=f_{i5}^*y\in H^1(S,\F_7(1)).
+\]
+Let \(\mathbf V\) be the \(\F_7\)-vector space with basis
+\(x_0,\dots,x_4,y_0,\dots,y_4\), the sum of two copies \(W_x\), \(W_y\) of
+\(W_\Z\otimes\F_7\) in which \(x_i\) and \(y_i\) correspond to \(e_i-e_5\).
+Let \(\omega\) be the alternating form on \(\mathbf V\) with
+\(\omega(x_i,y_j)=\delta_{ij}+1\), the dot product of \(e_i-e_5\) and
+\(e_j-e_5\), and \(\omega(x_i,x_j)=\omega(y_i,y_j)=0\), and let \(I_0\) be
+the symmetric form on \(\bigwedge^2\mathbf V\) with
+\begin{equation}\label{eq:cert-I0}
+ I_0(a_1\wedge a_2,a_3\wedge a_4)=\omega(a_1,a_2)\omega(a_3,a_4)
+ -\omega(a_1,a_3)\omega(a_2,a_4)+\omega(a_1,a_4)\omega(a_2,a_3).
+\end{equation}
+Both are invariant under \(A_5\). We write the same letters for the
+elements of \(\mathbf V\) and \(\bigwedge\mathbf V\) and for the
+cohomology classes they name.
+
+\begin{lemma}\label{lem:cert-cohomology}\coverage{absent}\uses{lem:cert-edge,lem:cert-degree}\imports{fano-albanese,fano-h2,selmer-edge}
+\begin{enumerate}
+\item For \(g\in A_5\), \(g^*x_i=x_{g^{-1}(i)}-x_{g^{-1}(5)}\) with
+  \(x_5=0\), and likewise for \(y\); \(F^*x_i=x_i\) and \(F^*y_i=2y_i\).
+  So \(\mathbf V\to H^1(S,\F_7)\oplus H^1(S,\F_7(1))\) intertwines
+  \(g^*\) with the action of \(g^{-1}\).
+\item The classes \(\bar x_i,\bar y_i\) form a basis of
+  \(H^1(S_{\bar k},\F_7)\), and cup product induces an isomorphism from
+  \(\bigwedge^2H^1(S_{\bar k},\F_7)\) to \(H^2(S_{\bar k},\F_7)\).
+\item There is \(\gamma_s^2\in\{1,2,4\}\subset\F_7\) such that
+  \(\int_{S_{\bar k}}a_1a_2a_3a_4=\gamma_s^2\,I_0(a_1\wedge a_2,a_3\wedge a_4)\)
+  for \(a_1,\dots,a_4\) among the \(\bar x_i,\bar y_i\). In particular
+  \(I_0\) is nondegenerate.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) By Lemma~\ref{lem:cert-edge}(3),
+\(f_{i5}\circ g=f_{g^{-1}(i)g^{-1}(5)}=f_{g^{-1}(i)5}-f_{g^{-1}(5)5}\), and
+\eqref{eq:cert-additive} gives the formula. The maps \(f_{i5}\) are
+defined over \(k\) and commute with \(F\).
+
+(2), (3) By smooth and proper base change for \(\mathcal S_s\) and the
+comparison theorem, \(H^*(S_{\bar k},\Z_7)\) is \(H^*(S_\C,\Z)\otimes\Z_7\),
+compatibly with cup products, traces, the action of \(A_5\) and the maps
+\(f_{ij}^*\). The group \(H_1(S_\C,\Z)\) is torsion-free~\cite{Collino},
+so \(H^2\) and \(H^3\) are, and the cohomology with coefficients \(\F_7\)
+is the reduction of the integral one. The image of
+\(\bigwedge^2H^1(S_\C,\Z)\) in \(H^2(S_\C,\Z)\) has index
+two~\cite[\S3, Proposition~2]{BeauvillePi1}, which gives the second
+assertion of~(2).
+
+Trivialize \(\mu_7\) over \(\bar k\) and lift \(\bar x,\bar y\) to a basis
+\(\tilde x,\tilde y\) of \(H^1(R_{\bar k},\Z_7)\) with
+\(\int\tilde x\tilde y=1\). By~\cite[Proposition~2.4(2)]{RuddSelmer},
+whose hypothesis is Lemma~\ref{lem:cert-degree}, there is an injection
+\(\upsilon\) of \(H^1(R_9)\) into \(U\) with
+\(f_{i5}^*\xi=(e_i-e_5)\otimes\upsilon(\xi)\). With the product form of
+\(\mathcal E\) from the proof of Lemma~\ref{lem:cert-degree},
+\[
+ \mathcal E(f_{i5}^*\tilde x,f_{j5}^*\tilde y)=\gamma_s(\delta_{ij}+1),\qquad
+ \mathcal E(f_{i5}^*\tilde x,f_{j5}^*\tilde x)=
+ \mathcal E(f_{i5}^*\tilde y,f_{j5}^*\tilde y)=0,
+\]
+where \(2\gamma_s=c_s\) divides \(16\); so \(\gamma_s\) is a unit of
+\(\Z_7\) and its square is \(1\), \(2\) or \(4\) modulo \(7\). The Gram
+determinant of \(\mathcal E\) on the ten classes
+\(f_{i5}^*\tilde x,f_{i5}^*\tilde y\) is \((6\gamma_s^5)^2\), a unit; as
+\(\mathcal E\) is unimodular, they form a basis of
+\(H^1(S_{\bar k},\Z_7)\). This gives the first assertion of~(2),
+and~\eqref{eq:cert-pfaffian} gives~(3). The cup form on
+\(H^2(S_{\bar k},\F_7)\) is perfect, so \(I_0\) is nondegenerate; this is
+also checked directly (Proposition~\ref{prop:cert-computation}).
+\end{proof}
+
+By (1) and (2), \(H^1(S_{\bar k},\F_7)\) is a sum of two copies of
+\(W\otimes\F_7\) as a representation of \(A_5\). Let \(\mathsf e_1\) and
+\(\mathsf e_W\) be the central idempotents of \(\F_7[A_5]\) for the
+trivial representation and for \(W\), and
+\begin{equation}\label{eq:cert-c}
+ \mathsf c=1-\mathsf e_1-\mathsf e_W=\sum_{h\in A_5}\mathsf c_h\,h,\qquad
+ \mathsf c_h=[h=1]-\frac{1+5(\#\mathrm{Fix}(h)-1)}{60},
+\end{equation}
+with \(\mathrm{Fix}(h)\) the set of fixed labels. It acts on cohomology
+by \(\mathsf c^*=\sum_h\mathsf c_hh^*\), which by
+Lemma~\ref{lem:cert-cohomology}(1) is the action of \(\mathsf c\) on
+\(\bigwedge\mathbf V\), since \(\mathsf c_h=\mathsf c_{h^{-1}}\).
+
+\subsection{The arithmetic diagonal}
+Let \(\xi_\alpha\) run over the basis of \(\bigwedge^2\mathbf V\) of
+products of two basis vectors; as a class, \(\xi_\alpha\) lies in
+\(H^2(S,\F_7(r_\alpha))\), where \(r_\alpha\) is its number of factors
+\(y\). An entry of the Gram matrix of \(I_0\) or of its inverse is
+nonzero only if \(r_\alpha+r_\beta=2\), because \(\omega\) pairs \(W_x\)
+only with \(W_y\). Define, in \(H^4(S\times S,\F_7(2))\),
+\[
+ \delta=\sum_{h\in A_5}\mathsf c_h\,(1\times h)^*[\Delta_S],\qquad
+ \delta'=\gamma_s^{-2}\sum_{\alpha,\beta}(I_0^{-1})_{\alpha\beta}\,
+   \mathrm{pr}_1^*\xi_\alpha\cup\mathrm{pr}_2^*(\mathsf c^*\xi_\beta).
+\]
+
+\begin{lemma}\label{lem:cert-diagonal}\coverage{absent}\uses{lem:cert-cohomology}
+\(\delta=\delta'\) in \(H^4(S\times S,\F_7(2))\).
+\end{lemma}
+\begin{proof}
+\emph{Over \(\bar k\).} The K\"unneth component of the diagonal in
+\(H^j\otimes H^{4-j}\) is annihilated by \(1\otimes\mathsf c^*\) for
+\(j\ne2\): \(H^0\) and \(H^4\) are trivial representations, \(H^1\) and
+its dual \(H^3\) are sums of copies of \(W\), and \(\mathsf c\) kills
+both types. The component with \(j=2\) is the inverse of the cup form,
+which by Lemma~\ref{lem:cert-cohomology} is
+\(\gamma_s^{-2}\sum(I_0^{-1})_{\alpha\beta}\,\bar\xi_\alpha\otimes\bar\xi_\beta\).
+So \(\delta\) and \(\delta'\) have the same image over \(\bar k\).
+
+\emph{Over \(k\).} The difference \(\delta-\delta'\) lies in
+\(H^1(k,H^3(S_{\bar k}\times S_{\bar k},\F_7(2)))\). Both classes are fixed
+by the idempotent \((1\times\mathsf c)^*\) and by the diagonal action of
+\(A_5\): for \(\delta\) because \(\mathsf c\) is central and the diagonal
+is invariant, for \(\delta'\) because \(I_0\) is invariant and
+\(\mathbf V\to H^1\) is equivariant. Both operators are idempotents
+of the group algebra of \(A_5\times A_5\) over \(\F_7\) and commute with
+\(\varphi\), so
+\[
+ \delta-\delta'\in H^1\bigl(k,\bigl((1\otimes\mathsf c^*)
+ H^3(S_{\bar k}\times S_{\bar k},\F_7(2))\bigr)^{A_5}\bigr).
+\]
+As \(\mathsf c\) kills \(H^0\), \(H^1\) and \(H^3\), the module in
+brackets is \(H^1(S_{\bar k})\otimes\mathsf c^*H^2(S_{\bar k})\). Its first
+factor is a sum of copies of the self-dual irreducible representation
+\(W\), and \(\mathsf c^*H^2\) contains no copy of \(W\); so the
+invariants vanish.
+\end{proof}
+
+The geometric classes alone would leave a term in \(H^1(k,H^3)\)
+undetermined, and that term is where a count over \(k\) could fail to
+determine a class over \(k\). The idempotent \(\mathsf c\) removes it.
+
+\subsection{Fixed lines and quintuple products}
+For \(h\in A_5\) the map \(hF\) of \(S\) has differential zero, so its
+graph meets the diagonal transversally and its fixed scheme
+\(\mathrm{Fix}(hF)\) is finite and reduced. Put
+\begin{equation}\label{eq:cert-sums}
+ \sigma_{h,i}=\sum_{L\in S(\bar k),\ hF(L)=L}f_{i5}(L)\in R(k),\qquad
+ b_{g,i}=\sum_{h\in A_5}\mathsf c_h\,\chi(\sigma_{hg,i}),
+\end{equation}
+for \(g\in A_5\) and \(0\le i\le4\). Let \(\ell_S\) be the linear form on
+\(\bigwedge^5\mathbf V\) that is
+\(a_1\wedge\dots\wedge a_5\mapsto\int_Sa_1\cdots a_5\) on
+\(\bigwedge^3W_x\otimes\bigwedge^2W_y\), whose classes lie in
+\(H^5(S,\F_7(2))\), and zero on the other summands. It is invariant under
+\(A_5\). Let \(\mathcal L\) be the space of all \(A_5\)-invariant linear
+forms on \(\bigwedge^3W_x\otimes\bigwedge^2W_y\), extended by zero, and
+for \(\ell\in\mathcal L\) put
+\begin{equation}\label{eq:cert-forms}
+ \mathsf m_{g,i}(\ell)=\sum_{\alpha,\beta}(I_0^{-1})_{\alpha\beta}\,
+   \ell\bigl(x_i\wedge\xi_\alpha\wedge\tau_g(\mathsf c\,\xi_\beta)\bigr),
+ \qquad
+ \mathsf D(\ell)=\sum_{I\sqcup J=\{0,\dots,4\}}\operatorname{sgn}(I,J)\,
+   \ell(x_I\wedge y_J),
+\end{equation}
+where \(\tau_g=\bigwedge^2\bigl(g^{-1}|_{W_x}\oplus2\,g^{-1}|_{W_y}\bigr)\),
+\(I\) runs over the three-element subsets with complement \(J\),
+\(x_I\) and \(y_J\) are the products in increasing order, and
+\(\operatorname{sgn}(I,J)\) is the sign of the permutation \((I,J)\).
+
+\begin{lemma}\label{lem:cert-fixed}\coverage{absent}\uses{lem:cert-diagonal,lem:cert-cohomology}\imports{cycle-pullback}
+For all \(g\in A_5\) and \(0\le i\le4\),
+\begin{equation}\label{eq:cert-system}
+ \mathsf m_{g,i}(\ell_S)=\gamma_s^2\,b_{g,i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pull the identity of Lemma~\ref{lem:cert-diagonal} back along
+\((1,gF)\colon S\to S\times S\), cup with \(x_i\) and apply \(\int_S\).
+
+Since \((1\times h)\circ(1,gF)=(1,hgF)\) and the intersection is
+transversal, \((1,gF)^*\delta=\sum_h\mathsf c_h[\mathrm{Fix}(hgF)]\)
+\cite[Cycle, Th\'eor\`eme~2.3.8(ii)]{SGA4half}. For a closed point \(P\)
+of \(S\), \(\int_Sx_i\cup[P]\) is the corestriction of
+\(f_{i5}(P)^*x\), which by~\eqref{eq:cert-restriction} is \(\chi\) of
+the sum of the conjugates of \(f_{i5}(P)\). So
+\(\int_Sx_i\cup(1,gF)^*\delta=b_{g,i}\).
+
+On the other side \((gF)^*=F^*g^*\) acts on the classes \(\xi_\beta\) as
+\(\tau_g\) acts on \(\bigwedge^2\mathbf V\), by
+Lemma~\ref{lem:cert-cohomology}(1). Every term of
+\(x_i\cup(1,gF)^*\delta'\) with a nonzero coefficient has exactly two
+factors \(y\), so its integral is a value of \(\ell_S\), and
+\(\int_Sx_i\cup(1,gF)^*\delta'=\gamma_s^{-2}\,\mathsf m_{g,i}(\ell_S)\).
+\end{proof}
+
+\subsection{The value on a Fano cycle}
+\begin{lemma}\label{lem:cert-value}\coverage{absent}\uses{lem:cert-edge,lem:cert-cohomology}\imports{cycleclass}
+For \(s\in\{3,-3\}\) as in Lemma~\ref{lem:cert-edge},
+\begin{equation}\label{eq:cert-value}
+ \Theta([\bar Z_s])=\tfrac15\,\mathsf D(\ell_S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(\bar Z_s=\Pi Y_0\) with
+\(Y_0=f^\flat_*[S]-([-1]\circ f^\flat)_*[S]\). Each class \(a\) among
+\(x,y\) has \(O^*a=0\) and degree one. The correspondence
+\(\pi_1^{\otimes5}\) is the identity plus terms that turn a cycle into
+one pulled back from \(R^4\) along a coordinate projection or pushed
+forward from the locus where one coordinate is \(O\); against a product of
+five such classes, one from each factor, the first kind integrates a
+class of degree one over \(R\) and the second restricts one to \(O\), so
+both give zero. A permutation \(\varpi\) of the factors satisfies
+\(\int[\varpi_*Y]\cup\vartheta=\int[Y]\cup\varpi^*\vartheta\). Hence, by
+the projection formula for \(f^\flat\) and \([-1]\circ f^\flat\),
+\[
+ \Theta([\bar Z_s])=\frac1{120}\sum_{\varpi\in\mathfrak S_5}
+ \operatorname{sgn}(\varpi)\Bigl(\int_S(f^\flat)^*\varpi^*\vartheta
+ -\int_S(f^\flat)^*[-1]^*\varpi^*\vartheta\Bigr),
+\]
+and the second integral is the negative of the first, as \([-1]^*\) is
+\(-1\) on each of five factors.
+
+For the unbased star \(f=(f_{05},\dots,f_{45})\), the pullback of
+\(\varpi^*\vartheta\) is \(x_{i_1}x_{i_2}x_{i_3}y_{i_4}y_{i_5}\) for the
+permutation \((i_1,\dots,i_5)\) of \(0,\dots,4\) given by \(\varpi\), so
+the signed sum is \(3!\,2!\,\mathsf D(\ell_S)\) and the total is
+\(2\cdot\tfrac{12}{120}\mathsf D(\ell_S)\).
+
+Replacing \(f\) by \(f^\flat=f-f(\ell_0)\) leaves the \(y_i\) unchanged,
+as \(H^1(k,\F_7(1))=0\), and by~\eqref{eq:cert-additive} replaces \(x_i\)
+by \(x_i-\epsilon_i\) with \(\epsilon_i\in H^1(k,\F_7)\). Products of two
+such classes vanish, as \(k\) has cohomological dimension one. A term
+with one of them is \(\epsilon_i\) times a geometric integral
+\(\int_{S_{\bar k}}x_ax_by_cy_d\) with four distinct indices, which is
+\(\gamma_s^2I_0(x_a\wedge x_b,y_c\wedge y_d)=\gamma_s^2(-1+1)=0\)
+by~\eqref{eq:cert-I0}.
+\end{proof}
+
+\subsection{The finite computation and the proof}
+The next statement collects the finite facts. The programs belong to the verification package of
+Appendix~\ref{app:evidence}, most of them to its directory
+\texttt{detector-23}. They are exact; their trust boundary is Python
+integer arithmetic, NumPy integer arrays and the Gr\"obner bases of SymPy
+over \(\F_{23}\). The homomorphism \(\chi\) is fixed by \(\chi(Q)=c\)
+when \(15Q=c\,(5,14)\) on \(R\). The class representatives
+\(h_2,h_5,h_5',h_3\) are the permutations of the labels with one-line
+forms \(013254\), \(024153\), \(045231\) and \(120534\).
+
+\begin{proposition}\label{prop:cert-computation}\coverage{absent}\evidence{census23,certificate23}
+Let \(s\in\{3,-3\}\), over \(\F_{23}\).
+\begin{enumerate}
+\item \emph{Good residue.} The scalars of
+  Definition~\ref{def:good-residue} are nonzero; the cubic
+  \(\mathcal V_s\) is smooth; \(\Phi_s\) is \(21v^3+6v^2+12v+2\) for
+  \(s=3\) and \(8v^3+2v^2+v+15\) for \(s=-3\), with discriminants \(3\)
+  and \(9\); and of the \(375\) lines of \(S_s\) over \(\F_{23}\),
+  \(328\), respectively \(312\), lie in the incidence open.
+\item \emph{Linear algebra over \(\F_7\).} The form \(I_0\) has rank
+  \(45\); \(\dim\mathcal L=3\); the forms \(\mathsf m_{g,i}\) span a
+  plane in the dual of \(\mathcal L\), and it contains \(\mathsf D\).
+\item \emph{Fixed lines.} On \(S_s\) the map \(hF\) has \(375\), \(555\),
+  \(530\), \(530\), \(588\) fixed lines for \(h=1,h_2,h_5,h_5',h_3\).
+  The vectors \((\chi(\sigma_{h,i}))_{0\le i\le4}\) are zero for \(h=1\),
+  and for the other representatives they are
+  \[
+  \begin{array}{c|cccc}
+   s&h_2&h_5&h_5'&h_3\\\hline
+   3&(3,3,3,3,0)&(5,0,0,0,0)&(5,0,0,0,0)&(6,6,6,0,0)\\
+   -3&(0,0,3,3,0)&(2,0,0,0,0)&(2,0,0,0,0)&(6,6,6,0,0)
+  \end{array}
+  \]
+\item \emph{The value.} With \(\sigma\) extended to \(A_5\) by
+  \(\sigma_{ghg^{-1},i}=\sigma_{h,g^{-1}(i)}-\sigma_{h,g^{-1}(5)}\), the
+  \(300\) equations \(\mathsf m_{g,i}(\ell)=b_{g,i}\) have a solution
+  \(\ell\in\mathcal L\), and
+  \(N_s=\sum_{g,i}v_{g,i}b_{g,i}\) equals \(5\) for every vector \(v\) with
+  \(\sum_{g,i}v_{g,i}\mathsf m_{g,i}=\mathsf D\) on \(\mathcal L\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Each part is the output of a program. (1): \texttt{density23.py} for the
+scalars; \texttt{smoothness.py}, which finds a power of every variable
+among the leading monomials of a Gr\"obner basis of the five partial
+derivatives; \texttt{certificate.py} for \(\Phi_s\) and for the lines,
+on which it applies the recipe and tests that both incidence points have
+\(r\ne0\). (2): \texttt{certificate.py}, by Gaussian elimination. (3):
+\texttt{run.py} and \texttt{certificate.py}. A line fixed by \(hF\) is a
+line over \(\F_{23}\) of the form of \(\mathbf P^4\) on which Frobenius
+acts as \(hF\), by Galois descent, since \((hF)^n=F^n\) for \(n\) the
+order of \(h\). The search runs over every point \(P\) over \(\F_{23}\)
+of the twisted cubic and every line through \(P\) in the tangent
+hyperplane, and keeps the lines on the cubic; every such line has a
+point over \(\F_{23}\), so the list is complete. The counts agree with
+the Lefschetz numbers of \(hF\). The value \(f_{i5}(L)\) is computed by
+the recipe at \(g^{-1}L\). The recipe is undefined when \(g^{-1}L\) meets
+\(\ell_0\) (this includes the lines through the node of a residual line
+pair, which lies on \(\ell_0\)), when its projection is tangent to
+\(Q_0\), or when it passes through the point of \(Q_0\) with \(L_w=0\).
+Of the \(12{,}890\) pairs \((L,i)\) at each marking, the recipe is
+defined for the first choice of \(g\) in all but \(370\) at \(s=3\) and
+\(412\) at \(s=-3\); in these it is undefined for both choices of \(g\)
+and for \(f_{5i}\), and
+\(f_{i5}(L)=f_{ij}(L)+f_{j5}(L)\) is used for a label \(j\) at which
+both are defined, by Lemma~\ref{lem:cert-edge}(3). Wherever several of
+the four expressions \(f_{45}(g^{-1}L)\), \(-f_{45}(g'^{-1}L)\) for
+\(f_{i5}(L)\) are defined they agree (\(39{,}921\) and \(39{,}924\)
+comparisons). (4): \texttt{certificate.py}, for one vector \(v\); if
+\(b=\mathsf m(\ell)\) then \(\sum v_{g,i}b_{g,i}=\mathsf D(\ell)\) for
+every such \(v\). The extension of \(\sigma\)
+is Lemma~\ref{lem:cert-edge}(3) applied to \(L\mapsto gL\), which maps
+the fixed lines of \(hF\) to those of \(ghg^{-1}F\).
+\end{proof}
+
+By~\eqref{eq:cert-system} the solvability in~(4) is forced, and \(N_s\)
+does not depend on \(v\); the computation confirms both. The two
+markings are exchanged by a coordinate permutation outside
+\(A_5\)~\cite[Lemma~2.1]{RuddSelmer}, so the equality \(N_3=N_{-3}\) is
+not an independent confirmation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cert23}]
+(1) The conditions of Definition~\ref{def:good-residue} are
+\(9\cdot36\cdot4\not\equiv0\), \(9=3^2\), and
+Proposition~\ref{prop:cert-computation}(1) at both markings.
+
+(2) Let \(s=\pm3\). The hypotheses of Lemma~\ref{lem:cert-edge} hold by
+Proposition~\ref{prop:cert-computation}(1). Choose \(v\) with
+\(\sum v_{g,i}\mathsf m_{g,i}=\mathsf D\) on \(\mathcal L\). By
+\eqref{eq:cert-value} and~\eqref{eq:cert-system},
+\[
+ \Theta([\bar Z_s])=\tfrac15\,\mathsf D(\ell_S)
+ =\tfrac15\sum_{g,i}v_{g,i}\,\mathsf m_{g,i}(\ell_S)
+ =\tfrac15\,\gamma_s^2N_s=\gamma_s^2 ,
+\]
+as \(N_s=5\). Therefore
+\(\Theta([\bar X_9])=\tfrac12(\gamma_3^2+\gamma_{-3}^2)\). Both terms are
+nonzero squares in \(\F_7\), and \(-1\) is not a square modulo \(7\), so
+the sum is nonzero. As shown after~\eqref{eq:cert-theta}, this
+proves~(2).
+\end{proof}
+
+\begin{remark}\label{rem:cert-normalization}
+The functional \(\Theta\) agrees on these cycles with the logarithm of
+the functional \(\lambda_{23}\)
+of~\cite[Definition~3.1]{RuddSelmer}, whose evaluation carries the
+factor \((p-1)^2\equiv1\pmod7\). The calibration
+\cite[Lemma~3.3]{RuddSelmer} gives \(\gamma_s^2=4\) for every member of
+the pencil; then \(\Theta([\bar X_9])=4\), the point of \(R(k)\) with
+this logarithm is \(4\cdot(5,14)\), and its image under
+\(\bar\kappa\) is \((0,6)\in E_0(\F_{23})\), the value
+of~\cite[Proposition~3.9]{RuddSelmer}. The program \texttt{run.py}
+reproduces this value. Nothing in this paper uses it.
+\end{remark}

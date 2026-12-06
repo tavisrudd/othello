@@ -57,10 +57,11 @@ proof or numerical approximation is claimed.
 
 ## The Certificate at 23
 
-The certificate at 23 — smoothness of the marked cubics at s = ±3, the
-incidence opens, the enumerated fixed lines, the detector identity, and the
-calibration — consists of computations of the cited Selmer paper, replayed by
-its own verification package (SageMath).
+The paper uses the certificate at 23 in the form proved in its appendix
+"The certificate at 23": the residue 9 is a good residue, and the class of the
+reduced cycle is nonzero modulo 7. The value Λ₂₃(cl B) = (0,6) of the cited
+Selmer paper, with its calibration, is computed by that paper's own
+verification package (SageMath); it is reproduced below but not used.
 
 **Independent implementation of Λ₂₃(cl B).** `detector-23/` recomputes the
 value Λ₂₃(cl B) = (0,6) from the published formulas of the Selmer paper and
@@ -83,10 +84,28 @@ identity B = (κ^{×5})_* X_w. This checks the finite computation, not
 Theorem 3.2 itself, Lemma 3.4, or the specialization of the edge maps.
 `detector-23/README.md` records the search domain, controls and conventions.
 
+**Finite checks of the appendix "The certificate at 23".** The appendix
+proves that the residue 9 is a good residue at 23 and that the class of the
+reduced cycle is nonzero modulo 7, without the detector theorem of the Selmer
+paper. Its Proposition on the finite computation rests on `detector-23/`:
+`smoothness.py` (smoothness of the two cubics at s = ±3), `run.py` (the
+fixed lines and their sums) and `certificate.py`, which prints
+`certificate.json`: the cubic Φ_s with its discriminant and constant term;
+the number of F₂₃-lines in the incidence open (328 and 312 of 375); rank 45
+of I₀, dim L = 3, rank 2 of the forms m_{g,i} and membership of D in their
+span; for every fixed line and edge map the route by which the value was
+obtained (the recipe at the first choice of g in all but 370 and 412 of
+12,890 cases, a triangle f_{ij} + f_{j5} in those), the reasons the recipe
+was undefined, and the agreement of all defined direct routes (39,921 and
+39,924 comparisons, no mismatch); consistency of the 300 equations
+m_{g,i}(ℓ) = b_{g,i}; and N₃ = N₋₃ = 5. The appendix deduces the
+nonvanishing from N_s ≠ 0; the programs certify the numbers, not that
+deduction.
+
 The default replay only checks `detector-23/SHA256SUMS`. The full replay
-regenerates all four outputs and compares them byte for byte; it needs the
+regenerates all five outputs and compares them byte for byte; it needs the
 `detector` shell of the paper flake (Python 3 with NumPy and SymPy), takes
-about four minutes on one core and under 1 GiB of memory:
+about six minutes on one core and under 1 GiB of memory:
 
 ```sh
 make detector-check
@@ -110,6 +129,8 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `independent.out` | 249 |
 | `independent.py` | 3310 |
 | `detector-23/a5.py` | 1678 |
+| `detector-23/certificate.json` | 5579 |
+| `detector-23/certificate.py` | 7524 |
 | `detector-23/compare.py` | 4308 |
 | `detector-23/comparison.json` | 5074 |
 | `detector-23/detector_la.py` | 11561 |
@@ -117,7 +138,7 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `detector-23/gf.py` | 6779 |
 | `detector-23/identities.json` | 570 |
 | `detector-23/identities.py` | 2883 |
-| `detector-23/replay.sh` | 1139 |
+| `detector-23/replay.sh` | 1307 |
 | `detector-23/results.json` | 13422 |
 | `detector-23/run.py` | 16744 |
 | `detector-23/smoothness.json` | 279 |

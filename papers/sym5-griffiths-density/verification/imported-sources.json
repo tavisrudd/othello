@@ -52,6 +52,23 @@
     "pinpoint": "Chapter II and Appendix A",
     "used": "An elliptic curve over Q with complex multiplication has one of thirteen integral j-invariants (the class-number-one orders)."
   },
+  "cycle-pullback": {
+    "citation": "SGA4half",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied to (1, hgF): S → S × S and the diagonal; the graph of hgF meets the diagonal transversally because dF = 0, so the preimage is the reduced finite fixed scheme and Lu^*O_Δ is its structure sheaf.",
+        "requirement": "The preimage keeps the codimension; the class on X' is that of Lu^*O_Y."
+      },
+      {
+        "aspect": "Coefficients",
+        "matched": "n = 7 over F_23.",
+        "requirement": "Z/n with n invertible on the base."
+      }
+    ],
+    "pinpoint": "Cycle, Théorème 2.3.8(ii)",
+    "used": "For X' → X with X' smooth over the base and a closed subscheme Y of X of fibrewise codimension c whose preimage is again of fibrewise codimension c, the pullback of the cycle class of Y is the class of the derived pullback of its structure sheaf."
+  },
   "cycleclass": {
     "citation": "SGA4half",
     "conventions": [
@@ -75,6 +92,35 @@
     ],
     "pinpoint": "(1.4), (1.12), (1.16)(i), (4.2)",
     "used": "Smoothness, projectivity and geometric connectedness of Fano schemes of smooth cubic threefolds, also over a base."
+  },
+  "fano-albanese": {
+    "citation": "ClemensGriffiths",
+    "conventions": [
+      {
+        "aspect": "Domain",
+        "matched": "Applied to V_s at s = ±3 over C; smoothness follows from smoothness modulo 23.",
+        "requirement": "Smooth cubic threefolds over the complex numbers."
+      },
+      {
+        "aspect": "Normalization",
+        "matched": "Used only through the quadrilinear identity (cert-pfaffian), which is insensitive to the sign of the alternating form.",
+        "requirement": "θ is the class of the principal polarization."
+      }
+    ],
+    "pinpoint": "Theorem 11.19 and Proposition 13.1",
+    "used": "For a smooth complex cubic threefold V with Fano surface S: Alb(S) → J(V) is an isomorphism, so Alb(S) is principally polarized of dimension five, and the image of S under the Albanese map has class θ^3/3!."
+  },
+  "fano-h2": {
+    "citation": "BeauvillePi1",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied at s = ±3 over C and transferred to F_23-bar by smooth proper base change; 7 is prime to the index two.",
+        "requirement": "Smooth cubic threefold over C; the index statement uses torsion-freeness of H_1 (Collino, LNM 947), which was read only as recalled by Beauville."
+      }
+    ],
+    "pinpoint": "§3, Proposition 2 and its proof; torsion-freeness of H_1 is Collino's theorem as recalled there",
+    "used": "For the Fano surface F of a smooth complex cubic threefold, H_1(F,Z) is torsion-free and the image of the exterior square of H^1(F,Z) in H^2(F,Z) has index two; hence modulo 7 the cup product from the exterior square of H^1 to H^2 is an isomorphism and the cohomology modulo 7 is the reduction of the integral cohomology."
   },
   "hodge": {
     "citation": "RuddSelmer",
@@ -147,6 +193,28 @@
     ],
     "pinpoint": "The seesaw theorem, cited by name",
     "used": "A line bundle on R × R trivial on every R × {x} and on {O} × R is trivial."
+  },
+  "selmer-edge": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Nonconstancy at s = ±3 is proved in Lemma cert-degree without Lemma 3.3.",
+        "requirement": "Proposition 2.4(2) assumes that f_45 is not constant; the cited paper derives this from its Lemma 3.3."
+      },
+      {
+        "aspect": "Coordinates",
+        "matched": "Same labels, action and basis in the appendix and in verification/detector-23.",
+        "requirement": "Labels 0..5 for the points (∞,0,1,4,2,3); g e_i = e_{g(i)}; basis e_i − e_5 of W."
+      },
+      {
+        "aspect": "Domain",
+        "matched": "Applied over Q at s = ±3 and transferred to F_23 through the smooth model over Z_23 (Lemma cert-edge).",
+        "requirement": "Characteristic zero."
+      }
+    ],
+    "pinpoint": "§2: equation (2.1), Definition 2.3, Proposition 2.4(1) and (2), Lemma 2.1; none of §3",
+    "used": "For a smooth member in characteristic zero with D and R nonsingular: H^1 of the Fano surface is W ⊗ U as a representation of A_5; the edge maps satisfy f_{g(i)g(j)}∘g = f_ij and f_ji = −f_ij; if f_45 is not constant, f_ij^* ξ = (e_i − e_j) ⊗ υ(ξ) and f_ij + f_jk + f_ki is a constant of order at most two."
   },
   "selmer-geometry": {
     "citation": "RuddSelmer",

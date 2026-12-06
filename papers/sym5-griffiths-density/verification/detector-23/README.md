@@ -118,6 +118,44 @@ identity class is enumerated, and σ is computed for all 60 elements.
 paper's verification package (v0.6.0, commit 0fb7435d), with the SHA-256
 identities of the source files in its header.
 
+## Finite checks of the appendix "The certificate at 23"
+
+`certificate.py` prints `certificate.json` for the two markings s = ±3 of the
+residue 9. It uses the same modules, labels and normalizations as `run.py` and
+asserts that its logarithms of the class sums equal those of `results.json`.
+
+- **Good residue.** Φ_s = 21v³ + 6v² + 12v + 2 (s = 3) and 8v³ + 2v² + v + 15
+  (s = −3) over F₂₃, with discriminants 3 and 9 and nonzero constant terms;
+  the scalars θ, m, s² + 3 and the discriminant of the root model are
+  nonzero. Of the 375 lines over F₂₃, 328 and 312 lie in the incidence open:
+  the recipe for f₄₅ is defined on them and neither incidence point has
+  r = 0.
+- **Linear algebra over F₇.** I₀ has rank 45; dim L = 3; the forms m_{g,i}
+  have rank 2 on L and D lies in their span.
+- **Routes.** For each fixed line L and each i, the value f_{i5}(L) is taken
+  from the first defined expression among f₄₅(g⁻¹L) for the two g with
+  g(4) = i, g(5) = 5, then −f₄₅(g⁻¹L) for the two g with g(4) = 5, g(5) = i,
+  then a triangle f_{ij}(L) + f_{j5}(L). The recipe is undefined on a line
+  that meets ℓ₀, whose projection from ℓ₀ is tangent to Q₀, or whose
+  projection passes through the point of Q₀ with L_w = 0. The two residual
+  lines over a point of Q₀ meet on ℓ₀, so a line through that node meets ℓ₀
+  and falls under the first case; where the residual lines coincide (r = 0)
+  the incidence point (u, 0) of D is still determined. At s = 3 the first
+  expression is defined in 12,520 of the 12,890 cases and a triangle is used
+  in 370 (235 for the identity class, 135 for h₂); at s = −3 the numbers are
+  12,478 and 412 (315 and 97). In the triangle cases all four direct
+  expressions are undefined. The file records the counts of each reason.
+- **Agreement.** Wherever several of the four direct expressions are defined
+  they agree: 39,921 comparisons at s = 3 and 39,924 at s = −3, no mismatch.
+- **The value.** The 300 equations m_{g,i}(ℓ) = b_{g,i} have a solution in
+  L, and N_s = Σ v_{g,i} b_{g,i} = 5 at both markings for a solution v of
+  Σ v_{g,i} m_{g,i} = D on L. The table `theta` lists
+  (c₃N₃ + c₋₃N₋₃)/10 mod 7 for c₃, c₋₃ ∈ {1, 2, 4}; every entry is
+  nonzero, and the entry for (4, 4) is 4.
+
+The markings s and −s are exchanged by a coordinate permutation outside A₅,
+so the equality N₃ = N₋₃ is not an independent confirmation.
+
 ## What this certifies
 
 By exhaustive finite computation: the fixed-line counts and sums and the raw
@@ -139,9 +177,9 @@ nix develop "path:$PWD#detector" -c bash verification/replay.sh --detector
 
 The `detector` shell of the paper flake supplies the pinned Python 3 with
 NumPy and SymPy (Python 3.14.6, NumPy 2.5.1, SymPy 1.14.0 at the locked
-nixpkgs revision). `replay.sh` checks `SHA256SUMS`, regenerates the four JSON
+nixpkgs revision). `replay.sh` checks `SHA256SUMS`, regenerates the five JSON
 outputs in a temporary directory and compares them byte for byte with the
-tracked files; it writes nothing here. It takes about four minutes on one
+tracked files; it writes nothing here. It takes about six minutes on one
 core and under 1 GiB of memory. Outputs are deterministic (sorted keys, no
 timestamps or paths; the one random control uses seed 1375). NumPy is used
 only for integer arrays and small determinants, SymPy only in

@@ -244,9 +244,10 @@ Marked cubics, edge maps, projector, Fano cycles \(Z_s\), the cycle \(B\)
 Detector \(\Lambda_{23}\) and its factorization through \(\loc_{23}\) modulo \(7\)
  & \cite[Thm.~3.2(1), \S3.2 Step~7]{RuddSelmer}
  & proved there\\
-Certificate at \(23\): smoothness at \(s=\pm3\) and \(\Lambda_{23}(\cl B)=(0,6)\)
- & \cite[Lemma~3.7, Prop.~3.9]{RuddSelmer}
- & computer-assisted there; finite computation recomputed independently here\\
+Certificate at \(23\): good residue \(9\) and
+\(\loc_{23}(\cl(B)\bmod7)\ne0\)
+ & Appendix~\ref{app:certificate}; method of \cite[Thm.~3.2]{RuddSelmer}
+ & proved here, computer-assisted; value \((0,6)\) of \cite[Prop.~3.9]{RuddSelmer} not used\\
 Specialization of Fano cycle classes; modular coordinate on \(Y_0(3)\)
  & \cite[Prop.~3.7, Lemma~3.4]{RuddTower}
  & proved there\\
@@ -425,6 +426,8 @@ their predicted values. This checks the finite computation, not the detector
 theorem~\cite[Thm.~3.2]{RuddSelmer}, \cite[Lemma~3.4]{RuddSelmer}, or the
 specialization of the edge maps. It needs NumPy and SymPy and runs in about
 four minutes, so it is a separate, optional replay step.
+
+\input{appendix-certificate}
 
 \section*{AI assistance disclosure}
 This project was developed with extensive assistance from OpenAI Codex and

@@ -1,4 +1,17 @@
 {
+  "cor:loc23": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "8e0a49c03a5410e7cc1bc600e92f3a59cb686e044797fe260e052568204e8aa7",
+    "uses": [
+      "thm:cert23",
+      "lem:return",
+      "lem:transport"
+    ]
+  },
   "lem:aj": {
     "coverage": "absent",
     "declarations": [],
@@ -29,6 +42,91 @@
     "kind": "lemma",
     "statement_sha256": "644eaa527336a815ad9919b4689175fa74d2876d1ee961232456396c215e6cec",
     "uses": []
+  },
+  "lem:cert-cohomology": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "fano-albanese",
+      "fano-h2",
+      "selmer-edge"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "1317925dfe32365233da9da3689c48730dd68a1f828c937834e0d4387a938bc1",
+    "uses": [
+      "lem:cert-edge",
+      "lem:cert-degree"
+    ]
+  },
+  "lem:cert-degree": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "fano-albanese",
+      "selmer-edge"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "3fe1eb07644e04e57d19ae7c2800c11502c49f4d91aa51648db90318cf348d25",
+    "uses": []
+  },
+  "lem:cert-diagonal": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "87b9a9f6edef24ae25c752fd38f5d37643079c9ac11052db420ad226c3dfa5c1",
+    "uses": [
+      "lem:cert-cohomology"
+    ]
+  },
+  "lem:cert-edge": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23",
+      "certificate23"
+    ],
+    "imports": [
+      "fano",
+      "neron",
+      "selmer-edge"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "158e55d589406bc303b243e858dc96c659dc19625da9b1995c0712b3c625d57c",
+    "uses": [
+      "lem:cert-degree"
+    ]
+  },
+  "lem:cert-fixed": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "cycle-pullback"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "32195452134f03d2b2c206161aff1b6403797e4948bffcb197d9f09104b54049",
+    "uses": [
+      "lem:cert-diagonal",
+      "lem:cert-cohomology"
+    ]
+  },
+  "lem:cert-value": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "cycleclass"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "d5f7d6939628e28a091a3a918abb2f96007d160d2de0483d412c2cceef0c9725",
+    "uses": [
+      "lem:cert-edge",
+      "lem:cert-cohomology"
+    ]
   },
   "lem:frobenius-criterion": {
     "coverage": "absent",
@@ -189,6 +287,18 @@
     "statement_sha256": "b16b7e4b525a920b4a18c31935853a4b01cfcac6488d428bf92fb642fd70cab3",
     "uses": []
   },
+  "prop:cert-computation": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23",
+      "certificate23"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "4fd08571cab16cc88446b87e7317d50a193cece2bc5a66aa9ee6720ca2e5d4c2",
+    "uses": []
+  },
   "prop:certificate-23": {
     "coverage": "absent",
     "declarations": [],
@@ -253,6 +363,23 @@
     "uses": [
       "lem:local-tower",
       "lem:moduli"
+    ]
+  },
+  "thm:cert23": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23",
+      "certificate23"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "6acca18f385ab6f1c4e5828312451ee722242c94f2cbb0a2e90f23b0ad376629",
+    "uses": [
+      "prop:cert-computation",
+      "lem:cert-value",
+      "lem:cert-fixed",
+      "lem:cert-edge"
     ]
   },
   "thm:certificate": {
