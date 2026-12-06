@@ -1,0 +1,22 @@
+{
+ "s=14": {
+  "groebner_size": 21,
+  "smooth": true,
+  "theta": 4
+ },
+ "s=20": {
+  "groebner_size": 20,
+  "smooth": true,
+  "theta": 10
+ },
+ "s=3": {
+  "groebner_size": 21,
+  "smooth": true,
+  "theta": 3
+ },
+ "s=9": {
+  "groebner_size": 21,
+  "smooth": true,
+  "theta": 18
+ }
+}
