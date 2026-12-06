@@ -98,3 +98,14 @@ defined. Sibling-sign covers genus 3, 5 (no family); X_0(21) genus 1 (rank 0
 imported); S_4 classes genus 2; mixed subgroups not enumerated. Ergodis not used
 (reason in report). Next options: restate target excluding 1728 - 3Q^2, or extend
 certificates to conjugate markings (test at 11, 17 or 23 on a t = -3u^2 residue).
+
+* STARTED Conjugate-marking certificates (Tavis 2026-12-06, option b)
+:PROPERTIES:
+:ID: org:01a24db6-a494-7122-9abc-f11e5a3380fe
+:ADDED: [2026-12-06 Sun 16:35]
+:END:
+Test whether certificates extend to residues with non-square marking (√t ∉ F_p):
+the two cubic threefolds V_s, V_{-s} are Frobenius-conjugate; does
+X_t = ½(Z_s + Z_{-s}) descend to F_p with a computable local class, and is it
+nonzero at one small prime (11, 17 or 23) on a t = -3u^2 residue? Budget: two
+approaches or about two hours. Deliverable notes/C1377/conjugate.md + bundle.
