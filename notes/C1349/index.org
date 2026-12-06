@@ -382,3 +382,25 @@ for the two named full traces. Each real entry has the same exterior
 and positive determinant prove negative definiteness on their span.
 The [[file:arch-transport/README.md][replay]] checks both normalizations against the seed heights and
 verifies the determinant independently by rational interval arithmetic.
+
+** DONE Compare the primitive period and height determinant at 3/2
+:PROPERTIES:
+:ID: org:01a248bf-5c13-74f3-8807-453004c831c1
+:ADDED: [2026-12-05 Sat 17:27]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 17:27] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
+
+With the integral real period for positive discriminant, the
+[[file:period-comparison/report.org][second-fibre comparison]] gives q in [0.0165996662656953503,
+0.0166120275306880102]. Under the rank-two leading-term criterion
+its square class must be 29 times a divisor of 30. The smallest
+denominator passing the shape test gives 289/17400; 405/29³ also
+survives and is the unique integer multiple of 1/29³ in the interval.
+The [[file:period-comparison/README.md][replay]] gives the local factors, index restrictions, precision targets
+and all 31 surviving candidates through rational height one million.
+The two wild diagonal volumes, exact rational identity and central
+vanishing remain open.

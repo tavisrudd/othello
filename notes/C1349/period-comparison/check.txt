@@ -1,0 +1,1 @@
+PASS: exact discriminant/support, ordered primitive-period root model and finite sign controls; no periods evaluated

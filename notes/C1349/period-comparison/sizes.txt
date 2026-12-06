@@ -1,0 +1,19 @@
+ 2163 README.md
+ 1986 check.py
+  117 check.txt
+ 2698 comparison.json
+ 5270 comparison.py
+  664 derivative.json
+  854 evolve.json
+ 1857 evolve.py
+  197 input-SHA256SUMS
+ 2577 invariants.py
+  472 invariants.txt
+  596 local.gp
+  637 local.txt
+ 2357 native.rs
+  680 native.txt
+ 1728 replay.sh
+19457 report.org
+  861 search-plan.org
+   81 source-SHA256SUMS

@@ -1,0 +1,13 @@
+p=2 conductor exponent=6 Kodaira code=-1 elliptic component group=2
+p=3 conductor exponent=4 Kodaira code=-4 elliptic component group=1
+p=29 conductor exponent=1 Kodaira code=7 elliptic component group=3
+division cubic=Mat([x^3 - 3024*x - 26136, 1])
+3-lines E=[x + 72, 1; x^3 - 72*x^2 - 864*x - 42336, 1]
+3-lines partner=[x - 24, 1; x^3 + 24*x^2 - 2592*x + 34848, 1]
+twist5 minimal=[0, 0, 0, -75600, -3267000] 2-descent=[2, 2, 0]
+p=5 ap=-3
+p=7 ap=-1
+p=11 ap=0
+p=13 ap=-2
+p=17 ap=6
+period check (imaginary then real)=[0.3783833763788638958706102260871820356499079662301840800*I, 0.3377678281654468450134902160577707436980712324025364714]

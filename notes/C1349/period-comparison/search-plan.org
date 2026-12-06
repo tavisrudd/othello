@@ -1,0 +1,14 @@
+#+title: Comparison search fixed before interval division
+
+Use the normalized Dummigan–Watkins determinant for the sign of this
+minimal discriminant. Also display the product of elliptic eigencycle
+periods alone for comparison with the negative-discriminant seed.
+For each positive reduced fraction m/n use height max(m,n). Search
+through height one million, retaining the first three by denominator
+both without a shape filter and under the necessary square-class
+filter. For rank two, finite Tate–Shafarevich group and the integral
+leading-term formula, the exponent at 29 is odd and every exponent
+outside 2,3,5,29 is even. At seven the graph rows exclude a denominator
+under these assumptions. Report minimal denominators and the separation
+in L'' for competing candidates. This search bound is an experimental
+choice, with no height theorem behind it.
