@@ -1,0 +1,20 @@
+u,z,w,c,target scale [3, -171, -81/19, -1/19, 24]
+minimal model [0, 0, 0, 26136, 20555964] discriminant [-1, 1; 2, 8; 3, 10; 11, 6; 19, 3] j 73728/6859
+bad prime, conductor exponent, Kodaira, elliptic components, ap [2, 4, -1, 2, 0]
+bad prime, conductor exponent, Kodaira, elliptic components, ap [3, 4, -4, 1, 0]
+bad prime, conductor exponent, Kodaira, elliptic components, ap [11, 2, -1, 4, 0]
+bad prime, conductor exponent, Kodaira, elliptic components, ap [19, 1, 7, 3, 1]
+leading Tate unit at 19 12
+3-line abscissa, ordinate square class [76032, 11]
+residual cubic in 3-division Mat([x^3 + 76032*x^2 - 34685190144*x + 1794750478811136, 1])
+2-division Mat([x^3 + 26136*x + 20555964, 1])
+good prime, elliptic trace [5, -3]
+good prime, elliptic trace [7, -1]
+good prime, elliptic trace [13, 4]
+good prime, elliptic trace [17, -3]
+good prime, elliptic trace [23, -3]
+good prime, elliptic trace [29, -6]
+good prime, elliptic trace [31, -2]
+good prime, elliptic trace [37, 8]
+twist by -11; model, valuation of discriminant at 11, two-torsion roots at 11 [[0, 0, 0, 216, -15444], 0, [Mod(0, 11), Mod(2, 11), Mod(9, 11)]~]
+two-torsion abscissae from completed square at 11 [Mod(0, 11), Mod(2, 11), Mod(9, 11)]~

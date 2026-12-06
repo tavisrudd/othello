@@ -1,0 +1,9 @@
+3c2f52cdbd2c59b38a8789d88171b98893515c955d191b9ebc28586f98e63ac6  notes/C1331/k1-native/trace.py
+47809842f5918aad65cc1305e2be0ba4ad3673094ddbb229da9f2eb55dbe2a17  notes/C1349/scan/model.gp
+8fbf7df2b4e5ccc8f67cd1e10edc342512f0319ba2a864a3c9bb29c965464e2d  notes/C1349/scan/certificate.json
+7e4b423d596a8df777b645f6b84df5bc867b9b95995a0dc05afa160031bf855b  notes/C1349/second-derivative/run-stats.txt
+da82fad59295ad33252e3186ffc643139b0c4cf6e5917ec99aa53c695382e6a9  notes/C1349/second-derivative/direct.json
+c08f9577c0d699264bc1aa460e2771b981a845ee3bc7e27a35204da81f7c920f  papers/sym5-fano-heights/verification/arithmetic/tate-minors.py
+d647c644760377158d52cc83b23667647bd47f9df8b704a269d9ca7ee93948f8  papers/sym5-fano-family/verification/fibre-9-5/graphs/geometry/check.py
+7c52bb9765d8c6de2038222f5adb4440dc4a3485dffdd06f20974b0881b17b45  papers/sym5-fano-family/verification/fibre-9-5/graphs/geometry/charts.gp
+1a11b554a39c6b2b45c41f1c17d78c9479a34dbceca697c33d2c1e302a6c2a32  papers/sym5-fano-family/verification/fibre-9-5/graphs/support/elliptic_trace.py

@@ -1,0 +1,229 @@
+#+title: C1368 — A blind third-fibre prediction for the symmetric fifth
+#+date: 2026-12-06 05:02 UTC
+
+* Prediction and test
+:PROPERTIES:
+:ID: org:01a249bb-e101-7328-bf77-a08a6f505a97
+:ADDED: [2026-12-05 Sat 22:02]
+:END:
+
+For the direct orientation *u = 3*, the prediction is
+*q = 81/877952 = 81/(128·19³)*. Its Fricke partner u = 9 is excluded
+from the test. This is a conjecture about the heights of the two named
+cycles and the ordinary second derivative. Two measured ratios do not
+determine a law. The extrapolation below makes a definite choice for
+the new additive prime and for the change of the direct cycle's
+three-primary divisibility.
+
+1. /Normalization (fixed)./ Use z=(5u²−729)/(u²−5), w=729/z, the
+   based direct star followed by the degree-three isogeny, and the
+   reciprocal star with scale 3u/z. Use the two projected traces with
+   each conjugate marking counted once after the odd projection, the
+   monomial symmetric quotient, and R=|det h(A,B)|. Take the primitive
+   Betti lattice and minimal Néron differential with the period branch
+   for the sign of the minimal discriminant. The observable is
+   q=L″(Sym⁵ E,3)/(2ΩR) for the uncompleted motivic L-function.
+   [[file:../../papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex][Second-fibre conventions]].
+2. /Registered alternatives (conjectural)./ Besides Q=81/877952,
+   retain Q/4=81/3511808 and 4Q=81/219488 to test a factor of two
+   in the effective cycle index. A fourth control Q/64=81/56188928
+   tests omitting the newly visible dyadic torsion at the additive
+   prime 11. These four rationals are ordered before any third-fibre
+   height, period or L-value evaluation. The graph logs are auxiliary
+   specializations modulo seven, distinct from all of those quantities.
+3. /Decision rule (fixed)./ Use outward intervals for the three height
+   entries, the absolute determinant, the primitive period and the
+   ordinary derivative. If the interval for 2ΩR contains zero the test
+   is inconclusive. Otherwise reject each candidate outside the quotient
+   interval. Call the prediction consistent and discriminating only if
+   Q is inside and all three controls are outside. If all four miss,
+   record four exclusions before doing any new rational search. Even an
+   isolated match does not prove equality. A leading-term interpretation
+   additionally needs central vanishing and the hypotheses below.
+
+* From the exact criterion to a rule one can falsify
+:PROPERTIES:
+:ID: org:01a249bb-e101-7328-bf77-a0891df1943c
+:ADDED: [2026-12-05 Sat 22:02]
+:END:
+
+4. /Imported, conditional criterion./ For each coefficient prime ℓ put
+   T=Sym⁵ Tℓ(E)(−2), T′=T∨(1) inside T by cup, S and S′ the
+   torsion-free integral finite images in the common rational space,
+   and D=V/T. Write I=∏[S:〈A,B〉], J=∏[S:S′], s for the product
+   of the orders of the finite discrete Selmer quotients by the images
+   of rational finite cohomology, and H for the product of the two
+   global invariant-torsion orders. In rank two, J=2^j₂ 5^j₅ with
+   0≤j₂,j₅≤2. Under rational realization in both lattices, rank two
+   with the named cycles a basis over the rationals, nondegenerate
+   height, finiteness, and exact central vanishing, the leading-term
+   conjecture in these conventions requires q=(∏ c_v)Js/(HI²).
+   The graph method can supply the rank lower bound only.
+   [[file:../../papers/sym5-fano-heights/sections/arithmetic.tex][Seed criterion]] ·
+   [[file:../C1349/stage-3/report.org][Three-halves criterion and its timing disclosure]].
+5. /Computable rule (conjectural)./ For a regular oriented fibre with
+   positive quintic sign, define Tame as the product of the full
+   quintic multiplicative factors at bad p>6 and the off-diagonal
+   factors ∏_{ℓ≠p} c_{p,ℓ} at other bad p>6. Restrict the initial
+   prediction to multiplicative places that are split and the other
+   such bad places that are ramified quadratic twists of good curves.
+   For these latter places inertia acts by −1 on the odd quintic, so
+   the off-diagonal product is the order of the Frobenius-fixed
+   subspace of Sym⁵ E[2]. For split Tate reduction one uses the
+   actual valuation and unit of the Tate parameter in the
+   inertia/Frobenius calculation, including the diagonal factor.
+   We also restrict to the direct three-isogeny whose other three
+   kernel abscissae form an irreducible cubic. Define d=9 when the
+   rational kernel line's nonzero points have ordinate square class
+   −1 and d=3 otherwise. The index scale d records one expected
+   direct-star division by three, with a possible second division
+   on the Gaussian branch. The indicator is a heuristic drawn from
+   the seed's S-unit argument; the square class alone does not prove
+   a second division on any other fibre.
+
+   For σ the sign of the elliptic discriminant, predict
+   q=Hσ·Tame/d², with H₋=1/163840 and H₊=9/8. More precisely it
+   is the aggregate ((∏c_v)/Tame)Js/[H(I/d)²] that is conjectured
+   constant on each real branch. This explicitly leaves all local
+   diagonal additive factors, the small primes, global torsion,
+   residual indices and finite Selmer orders in the fitted aggregate.
+   The rule makes no assertion that any of them separately stay fixed.
+   For each prime ℓ an eventual independent calculation tests
+   2vℓ(I)−vℓ(s)=vℓ((∏c_v)/H)+vℓ(J)−vℓ(q).
+6. /Calibration (exact arithmetic on numerical matches)./ The seed
+   has (Tame,d)=(1620/11³,9) and q≈1/(2¹³·11³).
+   At three-halves these data are (3240/29³,3) and q≈405/29³.
+   Substituting the two matched rationals gives the two constants
+   exactly. At the seed 180 divides I under the criterion hypotheses
+   and j₅=1 under its realization and finiteness assumptions; at
+   three-halves only 12|I and v₅(I)≥j₅ were established. Transferring
+   180|I or j₅=1 to u=3 would introduce an extra assumption.
+   Each branch has only one calibration point; in particular an
+   alternative that drops the additive factor at 11 reproduces both
+   calibrations as well as the principal rule.
+
+* Local arithmetic at the new fibre
+:PROPERTIES:
+:ID: org:01a249bb-e101-7328-bf77-a08871619795
+:ADDED: [2026-12-05 Sat 22:02]
+:END:
+
+7. /Exact model and split Tate factor (computer-assisted, with imported
+   diagonal comparison)./ Here z=−171, w=−81/19, c=−1/19 and the
+   minimal target is y²=x³+26136x+20555964. Its j=73728/19³ is
+   nonintegral. Its bad primes are 2,3,11,19, with Kodaira types
+   I₀*, IV*, I₀*, I₃. At 19 the elliptic trace is +1, so reduction
+   is split. For the Tate parameter t, j=t⁻¹+744+O(t) gives
+   v₁₉(t)=3 and t/19³≡12. The residue is a cube; hence at ℓ=3
+   a Frobenius lift fixes a cube root of t after choosing a
+   Frobenius fixing a cube root of the uniformizer. Its translation
+   is 0 modulo three. Changing the lift by tame inertia removes the
+   translation in Z₃. At other ℓ≠19,3 the inertia step three is a
+   unit. On the basis x^(5−i)y^i, 0≤i≤4, the five inertia columns
+   are binom(j,i)3^(j−i) for i<j≤5 and zero otherwise. The twisted
+   Frobenius differences have diagonal entries 19^(5−i)−19³ after
+   clearing the unit 19³. The gcd of maximal minors of the two
+   juxtaposed matrices is 14580. This gives the fixed torsion order
+   on inertia coinvariants since kernel and cokernel have equal size
+   on the finite subgroup. Dummigan–Watkins, Proposition 4.2, gives
+   19^(v₁₉(3)−3)=19⁻³ at the diagonal coefficient. Thus c₁₉=14580/19³.
+   [[file:screen/local.txt][Model and Tate unit]] · [[file:screen/prediction.txt][Minor index]].
+8. /Other tame factor and cycle index (proved on the stated inputs)./
+   The quadratic twist by −11 has good reduction at 11 and its
+   two-division cubic has the distinct roots 0,2,9 modulo 11. Hence
+   the ramified twist inertia acts by −1 on the quintic ℓ-adic
+   lattice for ℓ≠11. Its rational invariant space is zero. The
+   inertia-invariant torsion is zero at odd ℓ and is the entire
+   six-dimensional mod-two space at ℓ=2. Frobenius fixes it by good
+   reduction and the splitting of the cubic on the good twist.
+   This gives c₁₁,₂=64. The diagonal 11-adic factor is outside
+   Tame. The direct isogeny's kernel abscissa is 76032 with ordinate
+   square class 11. The remaining abscissae form an irreducible cubic
+   over Q, so no second stable line appears over the quadratic marking
+   field. Consequently the family's index-three root-star map reduces
+   to the sum-of-labels hyperplane, and composing with the isogeny
+   sends its reduction into the four-dimensional sum-zero label space
+   tensored with the image line. Its exterior fifth pushforward is
+   divisible by three, as in the seed proof. Thus on rational finite
+   realization 3|I, and the prediction uses d=3. None of this proves
+   9∤I. With negative discriminant the predicted value is
+   (1/163840)·64·(14580/19³)/9=81/877952.
+   [[file:screen/local.txt][Division and twist data]] ·
+   [[file:../../papers/sym5-fano-heights/sections/arithmetic.tex][Integral divided pushforward]].
+
+* Eligibility and computational budget
+:PROPERTIES:
+:ID: org:01a249bb-e101-7328-bf77-a087a286fad9
+:ADDED: [2026-12-05 Sat 22:02]
+:END:
+
+9. /Imported sign and cost ordering; exact geometry./ In the C1349
+   census of positive reduced fractions of height at most 256, {3,9}
+   is the lowest-conductor positive-sign orbit outside the two
+   calibration orbits. Its elliptic conductor is 2979504 and the
+   quintic conductor is 1060954137691780755456 (PARI local metadata).
+   The source curves and the direct and reciprocal transports pass
+   the eight projective smoothness, discriminant-cover, and nonconstant
+   edge-chart tests at 349 and 359. Smooth reduction provides
+   characteristic-zero smooth models of these marked members.
+   [[file:../C1349/scan/certificate.json][Conductor census]] ·
+   [[file:screen/geometry.json][Geometry certificate]].
+10. /Graph eligibility, rank pending./ Native character sums through
+    4000 give the first split primes passing the order and observable
+    residue filters as 349 and 359. The smaller split order-seven
+    targets 17 and 101 have residue 3; Paper B's graph form is outside
+    the fixed-line span there. At 349 and 359 the orders are 364 and
+    357, respectively. The markings on (z,w) are (±35,±79) and
+    (±125,±152). Frobenius at 5 has det(1−Fr | Sym⁵ E[7](−2))=1
+    mod 7. Thus there is no global invariant seven-power torsion.
+    With good reduction at seven the family paper's rational finite
+    condition applies. The rank lower bound on this particular fibre
+    still requires a nonzero graph determinant. It cannot be inferred
+    from the order tests or from density one.
+11. /Heavy request: graph measurements only./ Measure both columns at
+    349 (detector residue 6) and 359 (residue 2); omit a pair only if
+    a nonzero minor already follows regardless of the missing entry.
+    Worst case eight marked sums and 4,021,452 fixed lines across all
+    twists and markings. Use one marking at a time, four workers, with
+    an 18-minute wall limit per marking and a 4 GiB whole-job memory
+    limit. Allow about 60–100 minutes for the series; stop at two
+    hours or an inconclusive second approach. C1363 measured 13.8 to
+    16.2 minutes per marking at slightly larger primes. No graph
+    summations from this schedule have started.
+    [[file:../C1363/report.org][Measured comparator]].
+12. /Analytic feasibility estimate only./ The dimensionless cutoff
+    M/√N used for the previous direct derivative would give M≈8.44·10¹¹.
+    At its measured eight-thread throughput the projections are about
+    52 hours for production and 125 hours for independent verification;
+    point-order checks at larger primes may cost more. This is an
+    estimate from the old fibre, not a certified tail or a reservation.
+    After eligibility, first bound the tail for the precision needed to
+    separate the four candidates, using the height and period enclosure.
+    A shorter cutoff may suffice. The current evidence does not
+    establish useful precision within an ordinary worker budget.
+    Stage 2 requires separate heavy authorization.
+    [[file:../C1349/second-derivative/run-stats.txt][Previous eight-thread costs]].
+
+* Mystery ledger and evidence
+:PROPERTIES:
+:ID: org:01a249bb-e101-7328-bf77-a0861ab9133c
+:ADDED: [2026-12-05 Sat 22:02]
+:END:
+
+- The extra numerator at 19 and the off-diagonal factor at 11 are
+  explained by the actual Tate lattice and the residual splitting on
+  the good twist. Changing only the multiplicative prime in the seed
+  would miss both.
+- The two fitted residuals differ by a large factor. Their assignment
+  to the real branch is the wager under test. An independent dyadic
+  volume or an index calculation at three or five would distinguish
+  an arithmetic mechanism from a fit to the available pair.
+- The cheap check beyond elliptic point counts is complete: all eight
+  charts admit nonconstant edge images. Only a fixed-line evaluation
+  can supply the two missing rows in this approach.
+
+The [[file:screen/README.md][screen bundle]] contains the command, input hashes, scripts, native
+counts, Evolve holdout, and independent geometry and integer checks.
+No height, primitive period or analytic value of the new fibre was
+computed or looked up in preparing this registration. The dated Git
+commit freezes the rule even if subsequent graph independence fails.

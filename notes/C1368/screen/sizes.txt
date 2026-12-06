@@ -1,0 +1,15 @@
+ 2153 README.md
+ 2977 counts.json
+  541 fibre.py
+13551 geometry.json
+  600 graphs.py
+  296 holdout.json
+ 1222 holdout.py
+ 1060 inputs.sha256
+ 1183 local.gp
+ 1208 local.txt
+ 2549 prediction.py
+  618 prediction.txt
+  764 prime_screen.py
+ 1278 replay.sh
+30000 total

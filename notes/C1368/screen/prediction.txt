@@ -1,0 +1,10 @@
+Tate valuation 3, unit residue 12, cube roots [10, 13, 15]
+inertia determinant, fixed torsion, c19 29160 14580 14580/6859
+first two eligible split primes [(349, 364), (359, 357)]
+first split good prime with det(1-Fr) nonzero mod 7: prime, trace, det 5 -3 1
+fitted residuals negative, positive 1/163840 9/8
+tame factors product at u=3 933120/6859
+registered lower control, principal, upper control 81/3511808 81/877952 81/219488
+rival omitting new tame additive 2-part 81/56188928
+reference cutoff at equal M/sqrt(N), rounded down 843975679463
+extrapolated value/check hours at constant throughput, rounded down 51 125

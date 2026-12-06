@@ -1,0 +1,17 @@
+read("notes/C1349/scan/model.gp");
+u=3; z=parameter(u); w=729/z; Q=curve(z); E=ellminimalmodel(Q);
+print("u,z,w,c,target scale ",[u,z,w,3*u/z,sqrtnint(Q.c4/E.c4,4)]);
+if(Q.a4!=24^4*E.a4 || Q.a6!=24^6*E.a6,error("scale"));
+print("minimal model ",E[1..5]," discriminant ",factor(E.disc), " j ",E.j);
+forprime(p=2,19,if(E.disc%p==0,g=elllocalred(E,p);print("bad prime, conductor exponent, Kodaira, elliptic components, ap ",[p,g[1],g[2],g[4],ellap(E,p)])));
+print("leading Tate unit at 19 ",lift(Mod(1/(19^3*E.j),19)));
+R=ellinit([-27*(z-5)^2*(z+3)*(z+27),54*(z-5)^3*(z+27)*(z^2+18*z-27)]);
+r=3*(z-5)*(z+27);
+print("3-line abscissa, ordinate square class ",[r,core(r^3+R.a4*r+R.a6)]);
+print("residual cubic in 3-division ",factor(elldivpol(R,3)/(3*(x-r))));
+print("2-division ",factor(x^3+E.a4*x+E.a6));
+forprime(p=5,37,if(E.disc%p,print("good prime, elliptic trace ",[p,ellap(E,p)])));
+H=ellminimalmodel(elltwist(E,-11));
+print("twist by -11; model, valuation of discriminant at 11, two-torsion roots at 11 ",[H[1..5],valuation(H.disc,11),polrootsmod(elldivpol(H,2),11)]);
+print("two-torsion abscissae from completed square at 11 ",polrootsmod(4*x^3+H.b2*x^2+2*H.b4*x+H.b6,11));
+quit;

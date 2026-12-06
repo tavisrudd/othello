@@ -1,0 +1,1 @@
+{"holdout_perfect": 1, "holdout_rows": 131, "proposed_plan": {"name": "generic-constant-conjunction", "output": "predicate", "program": [{"name": "gcd49", "op": "field"}, {"op": "const", "value": 7}, {"op": "eq"}], "role": "diagnostic", "schema": "ergodis-attack-plan-v0"}, "training_rows": 132}
