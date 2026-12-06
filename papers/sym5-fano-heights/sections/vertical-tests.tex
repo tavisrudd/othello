@@ -14,10 +14,16 @@ for the product of their normalized first Chern classes. Let
  \beta_j=(q_j)_*\bigl(P_j|_{E_j}\cap[E_j]\bigr)
  \ \longrightarrow\ i^!\zeta(\widehat\xi)\quad\text{in }N_r(E)_{\mathbf R}.
 \]
-Here \(\widehat\xi\) represents the mixed arithmetic Chern functional
-of the \(\bar N_i\) on \(Y\), \(\zeta\) forgets the Green current,
-and \(i^!\) denotes refined Cartier restriction. The numerical limit
-depends only on the metrized bundles.
+The mixed adelic intersection defines a real linear functional on the
+cohomological arithmetic Chow group
+\(\widehat{\mathrm{CH}}^{r+1}(Y)_{\mathbf R}\). Choose any representing
+class \(\widehat\xi\in\widehat{\mathrm{CH}}_{r+1}(Y)_{\mathbf R}\)
+in the homological arithmetic Chow group of this fixed model.
+Such a class exists by \cite[Lemma~2.1.2]{Zhang}, since
+\(\dim Y-m=r+1\). On an arithmetic cycle class \([(Z,g)]\),
+\(\zeta([(Z,g)])=[Z]\in\CH_{r+1}(Y)_{\mathbf R}\).
+Apply the refined Cartier pullback \(i^!\) to this Chow class and take
+its numerical class on \(E\). The result depends only on the metrized bundles.
 \end{lemma}
 
 \begin{proof}
@@ -50,9 +56,11 @@ its proof (p.~18) give
 \widehat{\deg}(\widehat b\cdot\widehat\xi)\)
 for this fixed cohomological test. The lemma treats mixed products;
 differences of semipositive approximations follow by multilinearity.
-Thus every numerical pairing with \(b\) converges to the pairing with
-\(i^!\zeta(\widehat\xi)\). A finite set of such pairings spans the
-dual of the finite-dimensional numerical cycle space. This gives the
-asserted convergence and the same limit for every representative
-of the functional.
+In particular, any two representatives give the same degree against
+every \(b\) after restriction: the degree is the value of the same
+functional at \((i_*b,0)\) divided by \(\log\#\kappa(v)\).
+These tests separate numerical classes on the smooth projective \(E\).
+Choosing finitely many that span the dual of \(N_r(E)_{\mathbf R}\)
+proves convergence there and identifies the limit with the stated
+restriction on the fixed model.
 \end{proof}

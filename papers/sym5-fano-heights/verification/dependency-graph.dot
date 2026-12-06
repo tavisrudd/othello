@@ -7,6 +7,8 @@ digraph dependencies {
   "lem:diagonal-cusp-exponents" -> "prop:diagonal-anchor-orders" [label="uses"];
   "lem:diagonal-cusp-exponents" -> "prop:diagonal-box-wraps" [label="uses"];
   "lem:diagonal-cusp-exponents" -> "prop:diagonal-haar" [label="uses"];
+  "lem:diagonal-cusp-exponents" -> "lem:mixed-horizontal-degree" [label="uses"];
+  "lem:diagonal-cusp-exponents" -> "DKS" [label="imports"];
   "lem:diagonal-cusp-exponents" -> "green" [label="evidence"];
   "lem:diagonal-cusp-exponents" -> "frames" [label="evidence"];
   "lem:diagonal-haar-slope";

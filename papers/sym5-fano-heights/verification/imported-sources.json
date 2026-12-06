@@ -669,5 +669,17 @@
         "matched": "Proposition 5.1 uses the same ordered direct and reciprocal cycles; it supplies a lower bound on Selmer rank."
       }
     ]
+  },
+  "DKS": {
+    "citation": "DKS",
+    "pinpoint": "Theorem 2.58(1), Proposition 2.64, Proposition 2.53(2) and Lemma 2.32(2)",
+    "used": "Canonical height of the horizontal AA incidence graph and coefficient bound for its projected primitive equations",
+    "conventions": [
+      {
+        "aspect": "normalization and multiplicities",
+        "requirement": "Natural logarithms, canonical projective height, proper hypersurface cuts and standard coordinate projection of effective cycles.",
+        "matched": "The equations form a system of parameters at the generic graph point. The projection keeps the generic degree. Both operations bound the degree and canonical height before conversion to binary coefficient height."
+      }
+    ]
   }
 }

@@ -148,7 +148,7 @@ at that point.
 \input{sections/diagonal-haar}
 
 \begin{lemma}[Isolation of the type-II exponent]\label{lem:diagonal-cusp-exponents}
-\coverage{absent}\uses{prop:diagonal-anchor-orders,prop:diagonal-box-wraps,prop:diagonal-haar}\evidence{green,frames}
+\coverage{absent}\uses{prop:diagonal-anchor-orders,prop:diagonal-box-wraps,prop:diagonal-haar,lem:mixed-horizontal-degree}\imports{DKS}\evidence{green,frames}
 In the finite-order-zero \(AA\) frame with chordal residue one, put
 \(c=F_A(-27)\). Its prime exponents have absolute value below \(2^{184}\).
 The certified cusp interval and the integer-lattice
@@ -174,22 +174,73 @@ leading order at type II, then \(6k=-2m\), and the normalization at
  32v_p(c)=2\bigl(v_p(g_{\rm II})-v_p(g_5)\bigr)-k v_p(32).
 \]
 
-For each signed summand the incidence graph uses eight equations of
-degree at most four, one degree-two marking equation and five graph
-equations of degree at most \(2^{21}\). All fourteen have binary
-logarithmic coefficient one-norm at most \(2^{20}\). The degree product is bounded by
-\(4^8\cdot2\cdot(2^{21})^5=2^{122}\). The coefficient estimates follow
-by propagating numerator and denominator degrees and coefficient norms
-through the based incidence and isogeny formulas. On the open chart
-the graph has codimension fourteen, so a proper-intersection chain
-through its generic point permits arithmetic B\'ezout. It bounds graph
-degree by \(2^{122}\) and canonical height by \(2^{147}\). Coordinate
-projection with generic multiplicities preserves the bounds, and fewer
-than \(2^{30}\) terms suffice even allowing all marking pairs, signed
-permutations, abscissa sheets and Grassmannian chart pairs. The
-projected degree of each \(P_\pm\) is then bounded by \(D_{\rm inc}=2^{153}\),
-and the coefficient bound from its Mahler measure gives
-\(\log_2\|P_\pm\|_\infty<2^{180}\). At either anchor the binary
+Fix one signed summand over \(\mathbf Q\). Its graph \(\Gamma\) in
+\(\PP^{19}\) is the closure of a graph over the marked curve
+\(s^2=z\), with six affine coordinates for each line and five output
+abscissae. The two Fano surfaces over the generic marking are
+geometrically integral. The line and edge charts used in
+Lemma~\ref{lem:mixed-horizontal-degree} are dense for either sign
+of \(s\), and the two lines vary independently. Inverting the chart
+denominators therefore retains the generic point of \(\Gamma\).
+On that open the eight coefficients of the two restricted cubics,
+the marking equation and the five equations for the outputs cut out
+the graph of dimension five. Clearing denominators and homogenizing
+gives fourteen integral forms \(f_i\). Their degrees \(d_i\) are
+bounded respectively by \(4\) (eight times), \(2\), and \(2^{21}\)
+(five times). The numerator and denominator degree and coefficient
+one-norm recurrence in the supplement gives
+\(\log_2\|f_i\|_1\le 2^{20}\) for every form.
+
+Use the canonical projective cycle height \(\widehat h\) of
+D'Andrea--Krick--Sombra, with natural logarithms and
+\(\widehat h(\PP^{19})=0\). For an effective equidimensional
+\(X/\mathbf Q\) cut properly by an integral form \(f\) of degree \(d\),
+their arithmetic B\'ezout inequality gives
+\[
+ \deg(X\cdot [f=0])=d\deg X,\qquad
+ \widehat h(X\cdot [f=0])
+ \le d\widehat h(X)+\deg X\log\|f\|_1 ,
+\]
+since the supremum on the unit torus is at most the coefficient
+one-norm \cite[Theorem~2.58(1)]{DKS}. At the generic point of
+\(\Gamma\) the fourteen forms generate an ideal primary to the
+maximal ideal of a regular local ring of dimension fourteen. Indeed,
+there the denominators are units and the graph has the expected
+codimension. They form a system of parameters, hence a regular
+sequence there. After each cut retain only the components containing
+\(\Gamma\), with their intersection multiplicities. The next cut is
+proper on those components. All discarded components have nonnegative
+canonical height and degree. Thus the same two upper bounds hold
+at each step, including for the reduced graph at the last step.
+Iteration with \(D_0=\prod_i d_i\le 4^8\cdot 2\cdot(2^{21})^5=2^{122}\)
+gives
+\[
+ \deg\Gamma\le D_0,\qquad
+ \widehat h(\Gamma)\le D_0\sum_i\frac{\log\|f_i\|_1}{d_i}
+ \le 2^{122}\,14\,2^{20}<2^{147}.
+\]
+
+Project onto the coordinate subspace with coordinates
+\([1:z:W_1:\cdots:W_5]\) on the affine chart. For standard coordinate
+projection, both degree and canonical height of the image cycle are
+bounded by those of the source \cite[Proposition~2.64]{DKS}. Its
+multiplicity is the generic field degree when the image has dimension
+five, and its pushforward is zero in dimension five otherwise.
+The four marking pairs, \(3840\) signed permutations and two inversion
+choices give fewer than \(2^{30}\) terms even allowing \(32\) sheets
+and \(10^2\) chart pairs. Each effective part of the signed sum is
+bounded by their sum, including after coincident components cancel.
+Consequently both projected divisors have degree
+\(\le D_{\rm inc}=2^{153}\) and height \(<2^{178}\).
+For a primitive integral homogeneous equation this height is its
+logarithmic Mahler measure. Applying the coefficient comparison to the homogeneous form in seven
+variables and then setting the first variable to one gives
+\cite[Proposition~2.53(2), Lemma~2.32(2)]{DKS}
+\[
+ \log_2\|P_\pm\|_\infty
+ \le \frac{2^{178}+D_{\rm inc}\log 8}{\log 2}<2^{180}.
+\]
+At either anchor the binary
 logarithmic coefficient one-norm is below
 \(2^{180}+6\log_2(D_{\rm inc}+1)+D_{\rm inc}\log_2(28)<2^{181}\), by binomial
 expansion. Each leading order at type II lies between \(-4D_{\rm inc}\) and

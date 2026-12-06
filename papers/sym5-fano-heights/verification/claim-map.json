@@ -125,8 +125,8 @@
     "objects": "Vertical numerical restrictions of mixed adelic Chern products on a regular arithmetic model",
     "hypotheses": "Smooth Cartier fibre component; integrable adelic bundles with smooth archimedean metrics and simultaneous model approximations",
     "conclusion": "The pushed products over the full pullback divisor converge in the numerical cycle space to the refined restriction of the representing class.",
-    "cautions": "The tests are ambient vertical arithmetic cycles with zero Green current. Pullback to a modification uses operational classes.",
-    "statement_sha256": "f3167397c8084c91147f173123633b8eb4549f94a84b336cd5057c7e1c7cab11",
+    "cautions": "Zhang supplies a homological arithmetic Chow representative on the fixed model. Its refined restriction modulo numerical equivalence is independent of the choice, as shown by the vertical tests.",
+    "statement_sha256": "bcd8df68fe1f76143c884f27845339255ffaf68e116e7bd1da4ec4d4aaa1a9c5",
     "terminal_sha256": null
   },
   "prop:green-heights": {
