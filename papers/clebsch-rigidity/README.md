@@ -79,3 +79,13 @@ nix run .#verify -- \
 This verifies sealed certificate evidence and hashes without rebuilding the
 q11 certificate. See `verification/README.md` for the trust boundary and the
 separate `nix run .#regenerate` command used after intentional source changes.
+
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted throughout
+with proof exploration, literature research, symbolic and finite computation,
+code and formal-proof development, verification, and manuscript drafting and
+revision. The author checked the resulting arguments, computations, code, and
+cited sources, reviewed and edited all AI-assisted material, and assumes
+responsibility for all content.
