@@ -1,0 +1,43 @@
+#+title: Finite registered comparison at BST t=2
+#+date: 2026-12-05
+
+Registration fb0ae8faa fixed all reduced positive n/d with n,d≤10⁸
+and the secondary local-factor test. The balanced ramified crossing at
+7 and the archimedean height inputs were committed at aafeb4b7d.
+The certified regulator of the projected pair is
+54365.9724718804055913673095114854903355 ± 6.22e-35. At cutoff 900000
+the Ergodis symmetric-cube kernel gives L''(2) in
+[17.8694364415937024,17.8694364416242593]; its trace verifier
+replayed the certificate and proved 71,271 good traces. The imported
+analytic data consist of the functional equation and the local
+polynomials listed in sym3.local.
+
+** Registered outcome
+
+The certified q interval [0.00328947368421 ± 3.35e-15] contains exactly
+one registered candidate, 1/304. Exact dyadic endpoints are in
+comparison.json. The closest fractions with denominator ≤10⁸ on either
+side of 1/304 are 328947/99999889 and 328947/99999887. The interval
+fits strictly between them. Its minimum possible denominator is 304.
+The secondary result passes: 19q evaluated on this candidate is 1/16,
+a square away from 2,3,7. Its recorded 7-adic valuation has parity zero;
+no parity was predicted for the additive 7-diagonal Tamagawa factor.
+Neither registered test failed. This finite containment gives numerical
+support for equality of the analytic ratio with 1/304. It supplies
+neither an exact equality nor a proof of central vanishing.
+
+Replay the certified calculation from the repository root:
+#+begin_src sh
+bash notes/C1370/t2/native.sh --check
+python3 -I notes/C1370/t2/frames.py --check
+uv run --offline -q --with python-flint==0.9.0 python notes/C1370/round2-compare.py --control
+uv run --offline -q --with python-flint==0.9.0 python notes/C1370/round2-compare.py notes/C1370/t2 | cmp - notes/C1370/t2/comparison.json
+#+end_src
+
+The Farey enumeration starts at the exact minimum-denominator fraction
+and traverses each neighbor to the interval boundary. Neighbor
+determinants are ±1 and each neighbor uses the largest denominator
+≤10⁸ in its residue class. This proves completeness even when the
+interval width exceeds the global 10⁻¹⁶ separation bound.
+A separate direct elliptic-period check and two-route Green control
+are in heights.org. The 100-digit PARI L-value check has its own receipt.
