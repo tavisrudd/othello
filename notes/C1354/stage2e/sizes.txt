@@ -1,0 +1,19 @@
+ 2298 README.md
+ 4286 algebra.py
+ 1240 check.py
+ 2181 evolve.py
+ 4860 profile.py
+ 5093 quadrature.py
+ 1063 dyadic.rs
+  809 native.rs
+  818 walls.rs
+  612 generate.sh
+  980 native-env.sh
+  751 replay.sh
+ 3911 native.csv
+  676 algebra.json
+ 1456 evolve.json
+ 4139 profile.json
+35496 ../report-stage2e.org
+ 1829 source-SHA256SUMS
+72498 total

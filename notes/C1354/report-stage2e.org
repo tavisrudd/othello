@@ -1,0 +1,586 @@
+#+title: BST at 5/2: the diagonal Tate profile, the Green frame, and the remaining vertical orders
+#+date: 2026-12-05
+
+* Frame verdict
+
+Three vertical orders remain. The native diagonal frames have unknown orders
+on two ordinary dyadic charts. The mixed frame has an unknown order on one
+component above 7. The other entries follow from the models below. In
+particular the mixed correction at 2 is zero even though the two diagonal
+corrections there are still unknown.
+
+Use the signed BST curve difference Ξ in both slots, projected onto the
+symmetric cube. Set A equal to the first difference, B' to the difference
+before the reciprocal isogeny, and B to its proper pushforward to the first
+elliptic cube. The entries in the following table are the coefficients of
+log p in the *total* height after writing its analytic term as *minus* the
+corresponding Stage 2d potential P. Thus a row gives H = -P + Σ e_p log p.
+The BB row is 64 times the B'B' row, including its analytic term. For the
+cycles Π Ce(V) divide the whole matrix by four. For BST's projected cycles
+multiply this Ξ matrix by nine (Stage 2c).
+
+| slot | 2 | 3 | 5 | 7 | 13 | 29 and all others |
+|------+---+---+---+---+----+-------------------|
+| AA   | d_A/24 − 384 | −288 | 0 | 0 | 288 | 0 |
+| B'B' | d_B/24 + 1536 | −288 | 0 | 0 | −216 | 0 |
+| AB   | 0 | 0 | 0 | m/24 | 0 | 0 |
+
+The displayed reductions to three orders are proved below with the named
+geometric imports and an exact rational polyhedral calculation. Assigning a
+value to any of d_A, d_B or m is conditional. They are valuations of
+specified rational tensor frames, in v_p(p)=1 units (E4, E7, E8).
+The certified analytic potentials and L'' enclosure are imported from
+Stage 2d. The gate for an absolute regulator was not met. The earlier
+conditional ratios have already been seen. No new q was computed and no
+denominator or frame exponent was inferred from those ratios.
+
+* E1. The analytic sign and unit (proved, with the Stage 2b/2c imports)
+
+Take the product principal polarization, the 48 signed permutations with
+character sign(π) times the product of the three signs, and probability Haar
+measure. For V_i the BST image curve put T=m_*(V_i × Σ_g χ(g)gV_j) and
+D=T+[-1]^*T. For every rational f of divisor D, Gu's Theorem 1.3 gives
+−1/3! (dimension one), and Proposition 5.3 gives the ordinary height sign
+(-1)^2=+1 (codimension two, primitive cycle, zero Lefschetz power). Applying
+the projector to one slot costs 1/48, inversion doubles T, and principal
+divisor height induction gives −1/96 times the adelic mean of log|f| for
+Π Ce in both slots. These are the conventions of Stage 2b §3. The projected
+Ξ is twice that cycle. Its archimedean Haar height is −∫log|f|/24 and its
+finite contribution is +mean(v_p f) log(p)/24.
+
+For clarity, the curvature fixes which sign of the transported expression
+has this unit. On a Betti chart use the positively oriented integral
+elliptic basis α,β with polarization α∧β. After projecting odd in each
+second slot the mixed term of the normalized polarization cube is the
+product of the three terms α_i(A)∧β_i(B)−β_i(A)∧α_i(B). The multinomial
+3! cancels the volume factorial. Moving the three first-source forms to
+the left gives (-1)^(3·2/2)=−1. Each real fibre of a swept curve has
+dimension two, so fibre integration adds no commuting sign. Differentiating
+the bounding-chain functional gives the real infinitesimal Abel–Jacobi
+lift. The two signed projectors reduce to one by self-adjointness and
+idempotence. Stokes and Poincaré–Lelong therefore give +Q(dσ_i∧dσ_j) for
+the curvature of the Ξ Haar height, with Q(x,y)=Σ(-1)^k binom(3,k)x_k y_(3−k).
+Here σ evaluates the geometric Ξ, with one factor (2πi)^−2 per source:
+the elliptic tensor trace contributes (2πi)^3, and integration on a complex
+curve contributes 2πi. This is also the Stage 2b word-coordinate source
+(the six permutations of three equal factors cancel the 1/6 in the tensor
+embedding). There is no further factorial. With dd^c=(i/π)∂∂̄, isotropy
+of F² gives curvature −Q(dσ_i∧dσ_j) for the Stage 2d P. Thus −P has the
+Haar curvature, and the remaining comparison is harmonic. This repeats
+the Betti-form calculation of the heights note, mixed-frame-means.tex,
+with three slots. A Koszul sign by itself would not fix the unit.
+
+* E2. Cusp residues of the analytic diagonal (proved)
+
+Write s²=a−2, C=1/(4π²), and use the Stage 2d good period rows e,f of
+(s dX/Y, X dX/(sY)). Write W_j for the averaged word with j copies of f.
+For every local branch of the analytic primitive dv=2C(4s⁴+45s²+108)
+s^−4 W_0 ds with the real Betti jumps of Stage 2a, the exact pole-removing
+gauge used in Stage 2d is
+\[
+ h=C[(72s^{-3}+54s^{-1})W_0+9s^{-1}W_1].
+\]
+Indeed the s² coefficient of W_0 is −W_0(0)/4+W_1(0)/16. Integrating
+the s^−4 and s^−2 terms of dv fixes the two Laurent slots successively.
+For v+h the real representative σ is unchanged. Integrating by parts
+in the Chen term contributes Q(v,h) at the endpoint. This cancels
+Q(h,σ), since v−σ and h belong to F². Q(h,dv)=0 as well. The change
+in P, up to an integration constant, is −2π Im∫Q(h,dh).
+
+The first-row off-diagonal connection coefficient is
+b=s/[2(s²+3)(s²+4)]. Legendre's period relation on the oriented basis for
+dX/Y and X dX/Y gives det(e,f)=8πi (equivalently the residue trace at
+infinity is 4). Hence Q(W_1,W_2)=−(8πi)^3/3, and (dW_1)_(W_2)=2b ds.
+All other surviving slots vanish. This gives
+\[
+ Q(h,dh)=\frac{864i}{\pi}\frac{ds}{s(s^2+3)(s^2+4)},\qquad
+ -2\pi\,\mathrm{Im}\int Q(h,dh)
+ =288\log|a+1|-216\log|a+2|-72\log|a-2|+c .
+\]
+In particular the residues in P at a=−1 and −2 are exactly +288 and
+−216. The last logarithm concerns the *change of gauge*: P in the
+regular gauge extends with value zero at a=2.
+
+Here is the boundedness argument needed to read residues from this
+differential. At either finite nodal cusp the canonical differential is
+O((1+|log|w||)^3)|dw| in a sector, with w a base uniformizer, by the
+Tate period expansion and regularity of g. At infinity take w=1/a and
+X=a²X', Y=a³Y'; the new scalar differential is −w g(1/w)dw, also
+regular. Thus v=v_*+O(|w|(1+|log|w||)^3). On comparison of the two
+sides of a loop the limiting imaginary part of v_* is fixed by the
+unipotent monodromy, because the affine shift is real. In a basis
+(p,pτ) adapted to the cusp its invariant line is generated by (0,1)^⊗3.
+One may translate the real part of v_* away. Express (0,1) as
+((1,τ)−(1,bar τ))/(τ−bar τ). Each Hodge projection of its third tensor
+is bounded since |τ|/Im τ is bounded in a sector. The Hodge projections
+of the error grow at most polynomially in |log|w|| times that error.
+The endpoint Q(v,σ) is bounded, as is the integral of Q(v,dv).
+More precisely its endpoint part from the invariant vector is
+O((Im τ)^−3), by pairing complementary Hodge words: the denominator
+has power six and the three determinants contribute power three.
+These estimates hold through a turn. The real differential of P is
+single-valued by cancellation of the real affine shifts in endpoint and
+Chen terms. Its small-loop period tends to zero by the same estimates,
+and is constant in the loop radius. The gauge logarithms add no real
+period. At the good branch the odd regular lift descends quadratically.
+Consequently P is single-valued on the a-line. In particular P is
+bounded at infinity.
+
+* E3. Unfolded Tate divisor (proved, computer-assisted)
+
+On the geometric trait at a=−2, give a+2 valuation one. For the Ξ
+height use the divisor D of E1, before its factor 1/24. For every
+rational function of divisor D the mean valuation minus the neutral
+valuation on the three-dimensional skeleton is −576. At a=−1 and
+infinity the corresponding difference is zero. At the 13-adic B'
+target the difference is also −576. The isogeny fold to the I₁
+target has constant profile, in accordance with Stage 2c.
+
+The curve maps in cyclic order by v=y/z, w=2(x/z)²+a(v²+1),
+X=(a²−4)v², Y=(a²−4)vw, and their cyclic variants. Substitution
+in the quartic gives the intermediate double-cover equation. This
+uses the variable ordering derived in Stage 2a; the printed first
+two letters of BST (4.4) are interchanged relative to (4.3).
+The three ratios of squared plane coordinates determine a generic
+point up to changing their signs; the three nonzero ordinates recover
+the signs of the successive ratios. Thus the image has proper
+pushforward multiplicity one.
+
+The four lines of the special plane quartic have labels (η_x,η_y,η_z)
+up to simultaneous negation, with equation Ση_i x_i=0. They meet
+in six ordinary nodes off the triple intersections, and G is a unit
+there. In the common Tate orientation, their retractions are
+(η_yη_z,η_zη_x,η_xη_y) in (R/4Z)^3: on each line the three
+tangent ratios Y/X are 4 times these signs, and v(X)=1. One may
+reverse all three orientations without changing D's mean. To check
+the wraps, the 2-torsion X=0 retracts to the opposite component
+(it is a nonidentity two-torsion specializing to the node).
+The subtraction of its standard Tate abscissa therefore has order
+at least two, and a minimal abscissa differs from that translated
+coordinate by a unit scale. Away from distance two the valuation
+of X at a Tate radius r is min(r,4−r). At the node z=0 the plane
+coordinate z has valuation min(l,1−l) on the skeleton, 0<l<1:
+it is transverse to both tangent lines in the thickness-one node
+chart. The first abscissa has valuation 1−2 min(l,1−l), the second
+1+2 min(l,1−l), the third one. Hence the first goes through 0,
+the second through 2; the third stays fixed. Cyclically permuting
+coordinates gives each edge once. These arguments work over F_13
+with the same nonzero coefficients and split branches. At −1 the
+two conic vertices go to the neutral component; at infinity the
+trinodal quartic has a single neutral vertex. Each edge is an affine
+Tate segment modulo the period (the annular lift is invertible), hence
+in the latter two cases a loop invariant under inversion. The signed
+projector cancels it. The same holds on the folded side at 13.
+
+For the nonconstant case, add every ordered pair of edges after applying
+each signed permutation to the second edge. Include the inverted tile.
+A rank-two tile with slope columns d,e has multiplicity
+gcd(d×e) times the sign character: this is the lattice index of the
+crossed monomial map. Overlaps and repeated wraps add. Lower ranks have
+no two-dimensional image. Product and proper pushforward of tropical
+cycles and the principal-divisor slope formula are the geometric inputs,
+as in intrinsic-tate-walls.tex. For a valuation (minimum convention)
+a positive wall of weight m lowers the directional derivative by
+m|n·v|, n its primitive normal, v the path velocity. The 108 signed
+nonzero tiles lie in the arrangement x_i=2k and ±x±y±z=2k.
+The complete list is generated from the six edges in profile.py.
+Starting at an interior rational point, integrate each jump along the
+segment to a mesh vertex. Periodicity along three basis periods uniquely
+fixes the initial affine gradient. Translate the constant to make the
+identity value zero. Two basepoints give identical values; all open
+crossings are checked to avoid tile edges. Each chamber is convex.
+Clip the reference cube [0,2]^3 at all indicated planes and tetrahedralize
+the 21 chambers. The normalized integral of an affine function on a
+tetrahedron is the average of its four vertex values. After eight
+translations the two vertices (0,0,0),(2,2,2) have value 0 and weight
+1/24 each; the six other all-even vertices have value −768 and the same
+weight. The 24 remaining vertices have value −576 and weight 1/36 each.
+This proves the mean. The mass, affine moments and sign convention are
+checked separately in the bundle.
+
+* E4. Horizontal frame comparison (proved)
+
+Over Q(a) descend a nonzero function of divisor D_AA: T is algebraically
+trivial by the signed projector on even degree, and inversion negates
+Pic⁰. Hilbert 90 descends the resulting principal divisor. Remove its
+orders at every finite base prime polynomial by scalar multiplication.
+At a nodal parameter use the order at the generic neutral component;
+at a=2 use the good s-cover, dividing orders by its ramification
+index. Work in rational tensor powers to permit this division (take the
+square first). At s=0 the source image is inversion-invariant, hence D
+specializes to zero and the residual function is constant. Normalize it
+to one. This defines F uniquely in rational tensor powers up to torsion
+constants, which have absolute value one. Proper specialization of the
+sum divisors on the smooth elliptic charts follows by intersecting the
+proper source pushforward with the Cartier fibre; components losing
+dimension have pushforward zero. In particular at the good anchor this
+specialization uses the proper good double-conic family of Stage 2a.
+
+At every smooth complex a,
+\[
+ \frac{1}{24}\int\log|F|=P(a)+D(a),\qquad
+ D(a)=-288\log|(a+1)/3|+192\log|(a+2)/4|.
+\]
+Indeed E1 gives harmonic difference. The Haar log coefficient at a
+Tate cusp is the *mean* of the valuation profile. For a nonconstant
+continuous piecewise affine profile the duplication proof of the heights
+note's complex Haar slope lemma applies as follows. In three slots
+the composite norm along multiplication by m=2^k and abscissa has
+degree 8m^6. The normalized Gauss order of this norm at the neutral
+torus is the mean of the profile on the m-division grid: the three
+signs and unit roots in the fibres leave the normalized grid mean
+unchanged. This follows by multiplying the Tate translates of the
+function and using independent residual abscissae at the neutral
+point. These grid means converge to the Haar mean by continuity. For
+each fixed k the Fubini–Study integral of the norm equals its Gauss
+order times log|w| plus O_k(1), by local L¹ convergence after removing
+the common parameter powers. The normalized error in replacing the
+canonical abscissa measures by the k-th duplication approximations
+is O(4^−k(1+|log|w||)); telescope three slots using the uniform
+potential bound and fixed multidegree, exactly as for five slots in
+the cited lemma. Taking the two limits in that order proves the slope.
+
+Thus the coefficients of ∫log|F|/24 are 0 at −1 and −24 at −2.
+The stated D removes the residues of the harmonic difference by E2.
+At a good point the Haar integral is continuous in the smooth
+family by L¹ convergence of logarithms of regular meromorphic
+sections. At each finite puncture a single-valued harmonic function
+with uniform sublogarithmic growth extends harmonically (Laurent
+expansion on annuli). At infinity the difference has at most logarithmic
+growth. An entire harmonic function of such growth is constant.
+At a=2 both sides vanish, fixing the constant. In particular at
+infinity the mean valuation of F is 2304 in v(1/a) units; the profile
+is constant there by E3.
+
+* E5. The reciprocal map and the mixed horizontal frame (proved)
+
+Let γ=2a(a−2), ε=a²−4. For every nonsingular pair on the t-line in
+characteristic zero the two successive quotients in BST, Theorem 6.1,
+send X to X+γ+ε²/X, Y to Y(ε²−X²)/X² in the first step. Translate
+the new abscissa by −γ+2ε. Apply the same quotient to the resulting
+coefficients γ−6ε and −4ε(γ−2ε). The last model has coefficients
+−2(γ−6ε),(γ+2ε)². Scaling its abscissa and ordinate by k²,k³
+with k=−t/2 gives exactly the monic BST model at a'=−3−a. Both
+quotient maps pull the new differential back to −dX/Y. Thus this
+forward map, the dual of the one pushing B' to A, has differential
+multiplier −2/t, exactly −4/5 at the target. BST allows either
+square-root sign. Along the upper a-plane path Im((a+5)/(a−2))<0,
+so the branch ending at positive 5/2 starts at −i. The algebraic
+quotient therefore has multiplier −2i at this CM end. In the real
+and purely imaginary period basis p,q of Stage 2a the matrix entries
+for this multiplier are integers. The certified interval for Im(q/p)
+lies strictly between 0.49 and 0.51, so the integers 2 Im(q/p) and
+−2/Im(q/p) must be 1 and −4. This recovers exactly the oriented
+matrix of Stage 2d; the interval is used only to separate integers. The other lift
+starts at +i and ends at −5/2; this distinguishes the two labels
+in the Stage 2d prose. Changing the sign of the isogeny changes
+only the sign of the mixed entry. Proper pushforward and the dual
+identity give factor 4³=64 for the second diagonal on the (1,1,1)
+summand by the projection formula.
+
+Over Q(t) construct F_AB as in E4, with neutral orders zero at the
+finite Tate cusps and unit constant at t=0 (the B' source there is
+inversion-invariant). The potentially good branch charts use s or s'
+as in E2, with s or s' a uniformizer up to a unit on this cover.
+Odd deck t↦−t fixes the first source and inverts the second isogeny;
+it negates D_AB. Thus F_AB(t)F_AB(−t)=1 in rational tensor powers:
+it is a base function with no finite orders and value one at zero.
+In particular the horizontal order at infinity is zero. At each Tate
+cusp the mixed profile is constant: at least one unspecialized source
+has the I₁ loop symmetry of E3, and every group isogeny preserves this
+symmetry. If it is the first source, use the inversion summand of D.
+Thus all mixed cusp means are zero in this normalization.
+
+The polarization of E2 gives a bounded canonical mixed P at both
+multiplicative cusps and at a=∞. On each good end only one source
+needs a gauge, and the other has derivative in F³ after transport.
+The mixed change is zero modulo an endpoint constant by F² isotropy.
+The small-loop argument in E2 polarizes (use the common invariant
+line at simultaneous Tate degenerations). Thus Haar/24 and P_AB
+differ by a harmonic constant on the compact t-line. At the CM
+point the archimedean Haar mean is zero: conjugation exchanges
+the two conjugate t-values, fixes the real a-model and preserves
+Haar, whereas the deck identity reverses the mean. The Stage 2d
+normalization there is zero. This proves the comparison for the
+chosen isogeny sign.
+
+* E6. Comparison over the odd traits (proved with the logarithmic mapping inputs)
+
+Use v_p(p)=1, taking unramified splitting or finite marking extensions
+with the extended valuation. On a chart with proper smooth source
+curves mapping to a good elliptic scheme the special images of each
+pair under signed addition have dimension at most two. Hence their
+horizontal closures miss the generic point of the special elliptic
+cube. In the regular local ring there the normalized function is a unit
+times the powers of the base prime divisors. Restricting to a target
+trait computes the Gauss order. This statement concerns the generic
+point of the *target cube*, and permits the two source curves to meet
+each other or their translates at particular points.
+
+Here is the nodal variant used below. Take a complete regular local
+surface A with one boundary parameter T cutting out a regular divisor;
+the residue field can first be strictly extended. Suppose the elliptic
+target has split multiplicative reduction with period a unit times
+T^n, and the proper source has disjoint nodes with charts uv=T times a
+unit (smooth charts are permitted). Let each source map on T≠0 be a
+morphism to the relative elliptic curve. At the generic neutral torus
+over the closed point, the horizontal closures of the pair images still
+miss that point. To see this, give the spaces their divisorial log
+structures. A source product chart with k=0,1,2 nodal factors is log
+smooth. Its morphism to the elliptic cube over T≠0 extends to the
+logarithmic Picard sheaf slot by slot (Holmes–Molcho–Orecchia–Poiret,
+Theorem 6.11). Modulo the period nT its characteristic coordinates
+are integral group elements α_i of the chart with bounded monodromy.
+For an identity-torus limit v(α_i)=k_i n v(T); only finitely many
+k_i occur. Adjoin both signs of α_i−k_i nT to the source monoid and
+saturate inside its group. On this chart the tropical classes are zero,
+so the maps land in the ordinary identity group by the logarithmic
+Picard exact sequence (Molcho–Wise, Theorem 4.14.6). In the closed
+fibre the rank of the monoid group is at most k+1 and quotient by
+the nonunit T removes one dimension; the 2−k smooth source variables
+bring the bound to two. If T became a unit the fibre is empty. These
+finite charts cover every possible trait to a generic neutral limit
+by properness of the source and the valuation equalities. Their
+images have dimension less than three. This is the two-curve version
+of the identity-vertex proof of the heights note. In particular a
+local frame is p^c T^d times a unit at the generic neutral torus
+when p,T define distinct prime divisors there; tangency is allowed.
+The orders also determine the scalar in comparisons with a constant
+target profile. For the nonconstant K₄ profile use its arithmetic
+slope computation E3 in addition to the neutral order.
+
+Here are the charts and scalar calibrations required in this application.
+
+1. For p≥5 on the a-line the double-conic cover Q=s u, u²=−G,
+   Q=x²+y²+z², has good source and target near a=2. Indeed Q=G=0
+   on the conic gives eight simple points: the squared coordinates
+   are proportional to (1,ζ,ζ²) in some order, ζ a primitive third
+   root; there are two orders modulo cyclic scaling and four sign
+   choices. The covering is tame. The good target has coefficients
+   2a,(a+2)². The three good-frame abscissae (a+2)(y/z)² extend
+   as maps to the abscissa line (no common zero of numerator and
+   denominator), and the lifts extend since the target is finite
+   over that line and the source normal. The same argument applies
+   to every cyclic slot. Thus F(2)=1 sets the ordinary vertical
+   order to zero. At smooth target parameters the plane model and
+   these maps extend directly. At an odd potential-good target
+   shifted into the double-conic chart, including B' at 5, the
+   generic arithmetic vertical divisor is the same one, since
+   s²=a−2 is a separable base change at its generic point.
+2. At 13 the −1 and −2 charts use T=a+1,a+2. The two transverse
+   conics or four transverse lines, their nodes, and the unit
+   smoothing coefficients are those of Stage 2c. The minimal
+   cubic has split nodal reduction with period order 1 or 4. Both
+   neutral horizontal orders of F are zero. E3 gives mean 0 for
+   A and −576 for B'. For the mixed t-chart the map to a is
+   étale at the indicated cusp; both nodal source models and the
+   isogeny are defined on its trivial-log open. Its mixed mean is
+   zero by E5 and the folded loop symmetry.
+3. At 3 the anchor a=2 and the cusp a=−1 meet. On the good s-cover
+   work over Z₃[[s]] with T=s²+3. This is a regular boundary divisor
+   (Eisenstein), and 3 has generic order one in the arithmetic
+   vertical divisor. In the closed fibre, Q=0 and −G=(x²−y²)²
+   on that conic. Thus the source is two copies of the smooth conic
+   meeting transversely at the four sign points x²=y²=z². It is
+   a flat nodal family near these points: the relative complete
+   intersection is flat of dimension one, and the central double
+   points are ordinary nodes (the two factors have simple crossing
+   along the conic). In the local nodal normal form uv=f the only
+   height-one discriminant near here is T=0: for s nonzero the
+   original quartic is smooth away from the listed cusps, also
+   generically in characteristic three. At the characteristic-zero
+   generic point of T the change to a is étale and the four nodes
+   have thickness one. Regular factorization gives f=T times a unit,
+   also after strict localization at a node. The good-frame cubic
+   has a nodal special fibre, discriminant a unit times T, unit c4.
+   Its period has order one. On both conic components the cyclic
+   abscissae are nonconstant units generically, hence neutral. In
+   particular the mixed-characteristic nodal argument above applies
+   at the neutral torus with horizontal order zero. On the s=0
+   trait the restricted function is one, so its neutral order at 3
+   is zero. This fixes c_3=0 for F, since s mod 3 is still a
+   dominant coordinate on the generic arithmetic vertical fibre.
+   At both targets use T=1/a (or 1/a'), the scaled cubic
+   X''=X/a², Y''=Y/a³ and quartic G+T(x⁴+y⁴+z⁴)=0.
+   The three ordinary nodes at the coordinate points have unit
+   smoothing; the nodal cubic has period of order one. Thus c_3=0
+   and the horizontal order from E4 give mean 2304 at both targets.
+4. For the mixed t-line, the ordinary p-Gauss order vanishes for
+   every odd p≠7 on the good generic vertical fibre: t↦−t fixes
+   that valuation and E5 negates it. The smooth target and anchor
+   at 29 lie in this chart even though they reduce to the same
+   point; no singular base parameter is involved. At 5 lift the
+   B' source to its good double-conic model; the normalized
+   elliptic models are good and the isogeny extends (extension of
+   homomorphisms of abelian schemes over a normal base,
+   Faltings–Chai I, Proposition 2.7). The product image again
+   misses the generic target point. At 3 use the two infinity
+   charts from item 3 with parameter t−1 (the other sign uses
+   t+1); 1/a and 1/a' are unit multiples of this parameter.
+   Both have ordinary nodes in the same log chart. Thus the mixed
+   target orders at 3,5,13,29 vanish. The other odd primes outside
+   7 are smooth by the valuation factorizations in Stage 2d F1.
+   For diagonal targets at 7 the a-line is smooth at both points;
+   item 1 applies.
+
+Finally D(10/3)=384 log 2+384 log 3−288 log 13, and
+D(−19/3)=−1536 log 2+384 log 3+192 log 13. Combine −D with
+the mean valuation divided by 24. At 13 for B' the −576 changes
+−192 to −216. At 3 the 2304 changes −384 to −288. Working with
+the final folded B divisor instead moves this contribution into its
+local scalar. Multiplying the absolute B' height by 64 is
+independent of that choice of frame.
+
+* E7. Dyadic proper models and the mixed order (proved)
+
+Take w=1/t=2(1+2h). The target has h=−2/5, reducing to zero.
+Put b=(a+2)/16=(1+3h+3h²)/(1−w²); here b is a unit and
+a'=−1−16b. Work on the open dyadic chart where these denominators
+and b are units. The elliptic good models for both sources have
+a₁=1 and a₃=0. For A set X=64x and Y=512(y+x/2); the remaining
+coefficients are b(8b−3), b²(4b−1)²,0. For B' write r=a'²−4,
+γ=2a'(a'−2), and set X=r+4x, Y=8(y+x/2). The remaining coefficients
+are (3r+γ−1)/4, r(2r+γ)/8, r²(2r+γ)/64. These are integral
+polynomials in b. Their discriminants reduce respectively to b⁴ and b.
+
+Both source curves have *smooth proper* plane models on the target
+residue disk; this is stronger than potential good reduction of the
+elliptic factors. For A put z=2W−x−y and divide the quartic by 16.
+With A₀=x²+xy+y² and B₀=xy(x+y) its reduction is
+\[
+ W^4+A_0 W^2+B_0 W+b A_0^2=0 .
+\]
+The W-derivative is B₀. On y=0 (or by symmetry x=0, x=y),
+a singular point would have W=0 or W=x after setting x≠0, by
+the other partials. Neither satisfies the equation when b≠0.
+The point x=y=0 is also excluded. The good abscissa of the first
+quotient is (4b−1)b(y/z)². Neither the two plane coordinates
+in it nor those of its cyclic variants have a common zero on the
+special curve; at infinity in the W direction its leading term is W⁴.
+
+For B' use the unramified third root ζ and coordinates
+\[
+ (3x,3y,3z)=(Z+2U+2V,\ Z+2ζ^2 U+2ζ V,\ Z+2ζ U+2ζ^2 V).
+\]
+After clearing the unit 3⁴ and dividing by 16 the reduced quartic is
+\[
+ (U^2+ZV)(V^2+ZU)+b Z^4=0 .
+\]
+At Z=0 the Z-derivative U³+V³ is nonzero at either point of the
+curve. At Z=1 the two affine partials force U²=V, V²=U, making
+the product zero, contrary to b≠0. The good abscissa is
+r((y−z)/2)((y+z)/2)/z². Its reduction up to a unit has numerator
+(U+V)(Z+U+V) and denominator Z², with no common zero on the curve.
+The cyclic maps follow by the diagonal Fourier action on U,V.
+The two projective equations are flat (unit coefficients and relative
+plane divisors), and the smooth fibres yield smooth models after
+localization. Lift the abscissa maps to the elliptic curves by
+normality and finiteness as in E6. The degree-four isogeny between
+the good models extends by the same homomorphism theorem, including
+at its residue characteristic. Therefore the horizontal sum divisors
+of all three pairs miss the generic special cube at h=−2/5.
+
+Here the deck change sends h to −1−h and fixes b and its good target
+model. It preserves the Gauss valuation of the h-chart over the generic
+vertical fibre. E5 negates that valuation for F_AB, so it vanishes.
+Absence of horizontal support at the target carries the zero to the
+arithmetic Gauss point. For F of E4 the deck fixes each diagonal.
+Call its two generic vertical valuations in the displayed A and B'
+good models d_A,d_B. They specialize unchanged at the target.
+This argument does not connect either vertical divisor to the
+valuation on the a=2 anchor model.
+
+* E8. The exceptional component at seven (finite result)
+
+It is important to distinguish the ordinary 7-Gauss point on the
+t-line from the point selected by 5/2≡−1. On the cover
+s²=a−2, s'²=a'−2, adjoining i with i²=−1, choose t=i s'/s.
+Then X=s+i s', Y=s−i s' satisfy XY=−7. The two branches are
+defined over the unramified quadratic extension. The ψ-normalized
+elliptic forms have a constant unit isogeny factor here
+(s'/s)(−2/t)=2i. On both good charts near s=s'=0 the double-conic
+models and the two elliptic schemes extend, as in E6 (7 is tame).
+The regular surface X Y=−7 therefore gives at the generic good
+target cube an expression F_AB=X^r Y^j times a unit. The deck
+interchanges X,Y and negates the frame, so j=−r. At the target
+X=s(1+t), Y=s(1−t); s is a unit, v₇(1+t)=1, v₇(1−t)=0.
+The target is a smooth point on X=0 in the special base, with both
+source curves smooth, hence the same order r specializes there.
+This is m in the table. Unit content at the crossing or on the
+generic t-line cannot fix it: X/Y has unit order on balanced
+traits, opposite orders on the two strict components, and order
+one on the target. This illustrates the local information loss;
+it is not a permitted global change of the fixed frame.
+
+* Second approach and stop condition
+
+The independent diagonal route is the canonical Gross–Schoen height
+of a stable genus-three curve. In de Jong, Theorem 8.2, its finite
+term at a semistable place in absolute normalization is
+21(ord(χ'₁₈)/18−λ(Γ)) log Nv / [K:Q], with χ'₁₈=2^−28χ₁₈
+in the stable Hodge lattice. This route supplies an additional
+check on what the dyadic equations establish: the two stable
+graphs at the targets are points by E7, so λ(Γ)=0 at both.
+Moreover a smooth plane quartic is canonically embedded over the
+residue field; no plane quadric contains it. The six-dimensional
+canonical quadratic multiplication map is therefore invertible on
+the special fibre, in characteristic two as well. The Horikawa index
+and the nodal discriminant are zero, so Proposition 9.3 gives
+ord(χ'₁₈)=0. Both complete dyadic summands in de Jong's frame vanish.
+Using this formula to identify d_A,d_B still requires the comparison
+from the Gross–Schoen metric in that Hodge frame to the *normalized*
+BST frame, including its value on the hyperelliptic anchor. The
+modular section vanishes there even over characteristic zero; it
+cannot be evaluated at that point as a unit. The self-height formula
+also supplies no mixed degree on the characteristic-seven component.
+These are the two approaches to the outstanding frame gate. This
+round stops at the finite result. A successor can address the
+degree of the mixed section on X=0 at seven independently of the
+dyadic calibration. An exact determination of the latter must
+compare mass at the two ordinary disks to the supersingular
+anchor (or identify the normalized leading Hodge section there).
+
+* ej and tt closeout; mystery ledger
+
+| Observation | Disposition |
+|-------------+-------------|
+| The finite matrix in the target-local normalization is zero, yet the reciprocal correction at 13 is nonzero. | Explained by the unfolded K₄ mean −576, the reciprocal norm and the horizontal comparison. Folding removes walls but does not fix a scalar. |
+| Ratio of the two analytic cusp coefficients. | Settled by a single rational differential, including the pole of the gauge change at the regularized anchor. |
+| The target is near the CM point at 29. | No correction: both are smooth and the mixed deck fixes the vertical valuation. |
+| The mixed dyadic order vanishes while the diagonal orders remain undetermined. | Explained by deck inversion on the h-chart. Exact smooth plane models remove the horizontal-support issue for both source curves. |
+| The odd 7-adic deck sign. | Opposite component orders are forced; the remaining integer or rational tensor order m is a geometric intersection problem. |
+| Previous small-denominator failures. | They use conditional gauges. Recognition awaits the three absolute orders, a primitive period and a candidate list committed before evaluation. |
+| Integral Betti divisibility by eight and the contraction identities in Stage 2a. | Unchanged; neither supplies a vertical frame order. |
+
+The extra check was the dyadic common smooth model and its transported
+abscissae. The useful failure test was to change a local unit normalization
+by X/Y at the 7-adic collision. It detects exactly the direction missed
+by checking only balanced traits.
+
+* Replay and reading depth
+
+Run =notes/C1354/stage2e/replay.sh --check= from the Othello root.
+The bundle README gives the native and symbolic replays, pins, limits
+and independent checks. Finite-field witnesses are diagnostics; the
+characteristic-zero residue and smoothness arguments use the identities
+above. The polyhedral quadrature is an exact finite calculation.
+
+No full external paper was read for this round. BST, /Cycles, L-functions
+and triple products of elliptic curves/, partial, equations (4.1)–(4.6)
+and Theorem 6.1 with proof, pp. 105–106, 113–114; primary page images
+inspected in the bounded lookup and formulas checked by substitution.
+DOI 10.1515/crll.1997.492.93, cached scan SHA-256
+b8ee5a5780eea0122373dc1e64adee5315f22fb79f3c86f85d75fcf23e7e1609.
+Gu, /The Beilinson–Bloch heights of generalized Ceresa cycles/,
+arXiv:2609.33223, partial, Theorems 1.2–1.3; the use of Proposition
+5.3 is through the checked Stage 2b reduction. De Jong, /On the height
+of Gross–Schoen cycles in genus three/, partial, §2 (2.3), Corollary
+4.2, Theorem 8.2 and Proposition 9.3, publisher full-text HTML, DOI
+10.1007/s40993-018-0131-0. The abelian-scheme homomorphism extension
+is imported from Faltings–Chai I.2.7 through Milne, [[https://www.jmilne.org/math/articles/SVp.pdf][Theorem 3.5, p. 38]] (statement and its reference).
+Gubler–Rabinoff–Werner, Gubler–Künnemann, Mihatsch, Molcho–Wise and
+Holmes–Molcho–Orecchia–Poiret were used through the statements in the
+heights note's intrinsic-tate-walls.tex and diagonal-frame-proof.tex;
+no new full-text reads of those works. The heights note's
+mixed-frame-means.tex and diagonal-haar.tex give the complex norm
+estimate and word-cup argument adapted above. No priority claim.

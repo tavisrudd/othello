@@ -106,3 +106,13 @@ Stage 2d: [[file:report-stage2d.org][Stage 2d report]], bundles =stage2d/lvalue=
   R (H0, Pi Ce units) = 998.893448203814582968...; Omega = u+ u-^3/(2 pi) = 50.33566216...
 - Frame exponents at 2, 3, 5, 7, 13, 29 open; cusp logs 288 log|a+1| - 216 log|a+2| (numerical).
   No small-height q under H0-H2 at 30 digits. Next: exponent-box search and sign/unit calibration.
+
+Stage 2e frame gate, finite result: [[file:report-stage2e.org][Frame orders at 5/2]], bundle =stage2e/=.
+The analytic sign and unit, cusp coefficients +288 and −216, and dual
+isogeny multiplier −4/5 are exact. The unfolded I₄ identity-normalized
+mean is −576. The ternary and 13-adic diagonal corrections and all
+mixed corrections except at seven are determined. Both dyadic source
+curves have good plane models; the two absolute dyadic diagonal orders
+and one exceptional 7-adic mixed order remain. The direct frame and
+Gross–Schoen approaches exhausted the frame sub-goal budget. Absolute
+R and the prospective recognition test await these orders.
