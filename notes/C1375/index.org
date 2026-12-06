@@ -1,0 +1,72 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1375
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1374 extension (Astra brainstorms + two red-team rounds); Tavis 2026-12-06: write the most defensible version as a new paper
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:ID: org:01a24d2d-fdfb-773d-a283-ec1a3495e9cc
+:ADDED: [2026-12-06 Sun 14:06]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 14:06]
+  Agent: opus-5.5-medium
+  Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:END:
+#+title: C1375 — New paper: infinite-dimensional Sym^5 Griffiths groups for almost all elliptic curves over Q (family, a_23 = ±3, Chebotarev density one)
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24d2d-fdfb-773d-a283-ec19fe1b9786
+:ADDED: [2026-12-06 Sun 14:06]
+:END:
+
+New paper: infinite-dimensional Sym^5 Griffiths groups for almost all elliptic curves over Q (family, a_23 = ±3, Chebotarev density one)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24d2d-fdfb-773d-a283-ec187d5b48b5
+:ADDED: [2026-12-06 Sun 14:06]
+:END:
+
+Allowed paths: papers/sym5-griffiths-density/ (new), notes/C1375/,
+the cubic-threefolds discovery track. Read-only: papers/sym5-griffiths-tower/,
+~/src/math-papers/sym5-fano-selmer/, notes/C1374/. No mirror writes; no new
+mirror repo or DOI (Tavis).
+
+Inputs: notes/C1374/extension-claims.md, extension-claims-2.md,
+verified-argument.md, redteam/*.md (all repairs binding).
+
+Gate (most defensible version):
+1. Theorems layered: (a) unconditional machinery (amplification, uniform
+   torsion bound, regular action, Frobenius separation, specialization);
+   (b) family theorem; (c) every E/Q with good reduction at 23 and a_23 = ±3
+   (density 66·23^8/(23^10-1), 1/8 by j-height); (d) Chebotarev density-one
+   theorem. Every theorem conditional only on a named, displayed input: the
+   certificate Λ_23(cl B) ≠ 0 from the Selmer companion; RSZB only where used.
+2. All red-team repairs applied; no claim beyond what the red teams verified.
+3. Independent second implementation of the 23 detector value from manuscript
+   formulas, with the negative controls of redteam/claims-L-M-N.md §L,
+   committed as a reproducibility bundle (Ergodis first) before release.
+4. Literature audit per notes/literature-audit-conventions.md; novelty only via
+   the claim ledger row; MathSciNet NOT COVERED keeps "to our knowledge".
+5. Style guide conformance, AI-assistance disclosure, no process details;
+   make + verification gate pass; fresh Fable cold read (journal-style) with
+   no unanswered blocking defect.
+
+* TODO New paper: infinite-dimensional Sym^5 Griffiths groups for almost all elliptic curves over Q (family, a_23 = ±3, Chebotarev density one)
+:PROPERTIES:
+:ID: org:01a24d2d-fdfb-773d-a283-ec17cd1ec029
+:ADDED: [2026-12-06 Sun 14:06]
+:END:
+
+Claude sub-agents (Codex out of quota). Parallel: drafting; independent
+detector-23 implementation (notes/C1375/detector-23/); literature audit
+(notes/C1375/literature-audit.md). Then reconcile, cold read, response round.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
