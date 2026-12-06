@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1377
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Astra brainstorm 2026-12-06 (monodromy/Faltings route); Tavis approved opening and red team
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:ID: org:01a24d93-0e8b-73fa-b03d-7a33b90e7ca4
+:ADDED: [2026-12-06 Sun 15:56]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 15:57]
+  Agent: opus-5.5-medium
+  Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:END:
+#+title: C1377 — Residual normal function of the Fano family: mod-7 Abel-Jacobi torsor over the modular curve, monodromy, genus, finiteness and thin exceptional set
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24d93-0e8b-73fa-b03d-7a32a2ef81b1
+:ADDED: [2026-12-06 Sun 15:56]
+:END:
+
+Residual normal function of the Fano family: mod-7 Abel-Jacobi torsor over the modular curve, monodromy, genus, finiteness and thin exceptional set
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24d93-0e8b-73fa-b03d-7a311dcf46c1
+:ADDED: [2026-12-06 Sun 15:56]
+:END:
+
+Allowed paths: notes/C1377/ (exploration). Read-only elsewhere. No paper edits.
+
+First gate (red team): notes/C1377/redteam.md with verdicts on claims 1–4 of
+notes/C1377/astra-claims.md, an exact recomputation of the monodromy and genus
+claims (committed bundle; Ergodis first), and a bounded literature audit
+notes/C1377/literature-audit.md per notes/literature-audit-conventions.md
+(torsion/vanishing loci of normal functions, mod-ℓ Abel–Jacobi torsors,
+Faltings/Hilbert-irreducibility finiteness for cycle classes). Later tasks
+(a theorem of finiteness of vanishing parameters; thin exceptional set; cofinite
+classification) are allocated only after this gate, on Tavis's word.
+
+* TODO Residual normal function of the Fano family: mod-7 Abel-Jacobi torsor over the modular curve, monodromy, genus, finiteness and thin exceptional set
+:PROPERTIES:
+:ID: org:01a24d93-0e8b-73fa-b03d-7a30e3c29294
+:ADDED: [2026-12-06 Sun 15:56]
+:END:
+
+Two Fable sub-agents in parallel: mathematical red team + recomputation; literature audit.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
