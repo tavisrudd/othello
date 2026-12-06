@@ -1,0 +1,126 @@
+#+title: C1363 report — order-three test at the sign -1 fibre u = 9/5
+#+date: 2026-12-05
+
+* Verdict
+
+At u = 9/5 (Fricke partner u = 15; z = 405, w = 9/5) the curve is
+E: y^2 = x^3 - 72x - 36 (conductor 6480 = 2^4 3^4 5), and L(Sym^5 E, s) has conductor
+755827200000 = 2^12 3^10 5^5 and sign -1.
+
+1. Selmer: the two Fano classes A_u, B_u are independent in H^1_f(Q, V_u), so the seven-adic
+   Bloch–Kato Selmer rank is at least two (*proved*, conditional on the imported Paper B
+   fixed-line evaluation theorem and its residue-class detectors, exactly as at u = 3/2).
+2. Analytic: with the PARI local data and the functional equation (*imported*),
+   L(3) = 0 is forced by the sign, and the merged Ergodis kernel certifies
+   |L'(Sym^5 E, 3)| <= 1.94e-12 (enclosure [-1.93953e-12, 1.93948e-12], cutoff 1e8, t0 = 1;
+   at t0 = 5/4 also [-9.92e-12, 9.94e-12] and L(3) in [-9.18e-13, 9.17e-13]).
+3. Third derivative: sympow gives L'''(3)/3! = 176.09676345486 (two estimates agree to 12
+   digits), i.e. L'''(3) ~ 1056.581 (*numerically checked*, not certified; the kernel stops at
+   order two).
+4. Verdict: Bloch–Kato with Selmer rank >= 2 and sign -1 predicts ord_{s=3} >= 3. The data agree:
+   L' vanishes to 1.9e-12 against a third Taylor coefficient of size 176, so the order is
+   numerically exactly three. Exact vanishing of L'(3) is not proved. Martin–Watkins already
+   list 6480 in their numerical order-three row for Sym^5 (*imported*, via notes/C1349
+   report--second-fibre-feasibility.org); what is new here is the Selmer lower bound from
+   explicit cycles and the certified bound on L'(3).
+
+* Fibre choice
+
+Smallest Sym^5 conductor among sign -1 fibres: in the C1349 census (positive u with numerator
+and denominator <= 256, notes/C1349/scan/certificate.json) the classes below 3/2 in conductor are
+9/5 (755827200000, sign -1) and 4 (187413115437056, sign -1). u = 1 has Sym^5 conductor
+6804074294881019013934895104 and was not chosen. A direct PARI rescan of heights <= 30 gave the
+same order (9/5 and 15 first, then 4 and 27/4, then 1/3).
+
+- No CM: j = 221184/125 is not an integer (*proved*).
+- z = 405, w = 9/5, c = 3u/z = 1/75 are finite and invertible. At 149, 401 and 419 the four
+  marked cubic threefolds, the conic discriminant covers and the root curves are smooth and
+  the incidence charts are nonempty (graphs/geometry/certificate.json), which places 9/5 in U by
+  the same argument the family paper uses at 3/2 (*proved* from the exact finite certificate).
+- Good reduction at 7 (6480 is prime to 7).
+
+* Selmer independence
+
+Graph primes need p not 1 mod 7, 7 exactly dividing #E(F_p), both markings split
+(5 a square mod p) and a Paper B detector for p mod 7 (residues 2 and 6). Candidates below
+700: 149 (res. 2), 401 (res. 2), 419 (res. 6) and others; 179 (res. 4) has no detector.
+
+| p   | p mod 7 | #E(F_p) | A (log mod 7) | B (log mod 7) |
+|-----+---------+---------+---------------+---------------|
+| 149 | 2       | 168     | 0             | 5             |
+| 401 | 2       | 420     | 0             | not measured  |
+| 419 | 6       | 420     | 1             | not measured  |
+
+det(rows 149, 419) = 0*B_419 - 5*1 = 2 mod 7, nonzero whatever B_419 is. The A column vanished
+at both residue-2 primes, so the 401 measurement was spent; 419's w markings were not needed.
+At the good prime 11, a_11 = -3 and det(1 - F_11 | M_u) = 1 mod 7 (selmer/invariants.gp,
+with controls reproducing the paper's 6 at u = 3/2 and 1 at 176c2), so M_u^{G_Q} = 0 and the
+family paper's Lemma (integral) and Lemma (local) give independence in H^1_f(Q, V_u).
+
+Imported: Paper B Theorem 3.2 (fixed-line evaluation), the detectors [5,5,2,0,1] (residue 2,
+Paper B rows at 23 and 653) and [0,2,2,5,3] (residue 6, row at 97), the family paper's cycle
+construction and lemmas. Exact finite computations: geometry, line domains (Lefschetz counts),
+marked sums, transports (with an independent PARI control), rank.
+
+* Analytic data
+
+Ergodis first: ergodis-tools symmetric-power-l (binary SHA-256
+9f88ee9025baebee1a5285a005ede7abf4c4860658e8715c6e306e66f83148dd, flint 3.6.0, built
+2026-12-05 15:41) certifies L^(k)(3) for k <= 2. It imports the conductor, sign, gamma shifts and
+bad Euler factors (lvalue/sym5.local from PARI lfunsympow, local.gp); Ergodis has no local
+epsilon-factor code. The order-three Taylor coefficient is outside the kernel (derivatives
+k <= 2, ergodis-private notes/C1624), so sympow supplies it numerically. PARI's own lfun at order
+three exceeded a 2 GiB stack on the shared host and was not pursued.
+
+Kernel run: cutoff 1e8, bits 3, t0 in {1, 5/4}, 77 s, 59 MB; check replay 83 s, identical.
+Arm tails <= 3e-29; the L' width is the binary64 rounding floor (bits 5 gives 1.83e-12).
+sympow normalization: it prints L^(k)/k!; control 5077a gives 1.7318499001193 = PARI lfun/6.
+
+* Evidence and replay
+
+- lvalue/: local.gp, sym5.local, replay.py, sym5.cert, value.json, check.json, sympow.sh,
+  sympow.txt, SHA256SUMS.
+- graphs/: adapted copy of papers/sym5-fano-family/verification/family-graphs (fibre.py holds
+  the u = 9/5 constants; changes listed in each script's docstring), geometry/certificate.json,
+  lines-149.json, lines-401.json, lines-419.json, measure/*.json (eight markings), transport/,
+  rows.json, replay.sh, SHA256SUMS.
+- selmer/invariants.gp.
+
+From the repository root (PARI 2.17.3, Singular 4.4.1, SageMath 10.9, sympow 2.023.7):
+
+#+begin_src sh
+(cd notes/C1363/lvalue && gp -q local.gp && sha256sum -c SHA256SUMS)   # local.gp rewrites sym5.local
+python3 notes/C1363/lvalue/replay.py check "$BIN" /tmp/x.cert --cutoff 100000000 --bits 3 --threads 8 | cmp - notes/C1363/lvalue/check.json
+SYMPOW=... bash notes/C1363/lvalue/sympow.sh | cmp - notes/C1363/lvalue/sympow.txt
+gp -q notes/C1363/selmer/invariants.gp
+GP=gp SINGULAR=Singular bash notes/C1363/graphs/replay.sh check
+SAGE=sage bash notes/C1363/graphs/replay.sh domains 419
+SAGE=sage bash notes/C1363/graphs/replay.sh marking 149 z 16 1
+#+end_src
+
+Heavy runs: each p = 401 marking took 13.8 min with four workers; the p = 419 markings took
+16.2 and 14.8 min (one slightly over the 15-minute guideline, run under an 18-minute timeout on
+a host at load about 25). Domains: 149 in 31 s, 401 in 5.8 min, 419 below 15 min. Peak memory
+below 0.3 GB per run.
+
+* ej + tt closeout
+
+1. ej: L''(3) is also forced small: with sign -1, Lambda(3+h) is odd, so
+   L''(3) = -2 (g'/g)(3) L'(3); the certified L'' interval (width 3.5e-11) is consistent.
+2. ej: the t0 = 5/4 enclosure of L(3) (width 1.8e-12, not forced by symmetry) independently tests
+   the imported sign and local data.
+3. tt: the A column vanished at both residue-2 primes (149, 401) but not at the residue-6 prime
+   419. Chance has probability 1/49 if the residue-2 detector values are uniform; a structural
+   reason (the residue-2 functional killing A on this fibre) is possible and open.
+4. tt: an expert would ask for the upper bound (Selmer rank exactly two) and for L'(3) = 0
+   exactly; neither is in reach here (the seed proof's upper bound used a degree-48 class-field
+   computation; exact vanishing at the seed used reciprocity).
+
+* Mystery ledger
+
+| item | status | gap / owner |
+|---|---|---|
+| A = 0 at 149 and 401 (both residue 2) | open | measure A at further residue-2 primes (cost about 15 min per marking at p ~ 400), or explain via the residue-2 functional; successor card if wanted |
+| L'(3) = 0 exactly | open, numerically checked to 1.9e-12 | needs a reciprocity or Gross–Zagier-type argument; not available for Sym^5 |
+| order exactly 3 | numerically checked (sympow) | certified L''' needs order-3 support in the Ergodis kernel (C1624 stops at 2) |
+| Selmer rank exactly 2 | open | upper bound as in the seed (class group of the 7-division field), owner: lane |

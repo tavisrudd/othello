@@ -35,13 +35,22 @@ C1358: the Sym^5 sign is -1 on about half the family (explicit formula; smallest
 
 Allowed paths: notes/C1363/ only; papers read-only. (1) Choose the smallest-conductor sign -1 fibre in the smooth open U (u = 1 first; check it is in U and not CM). (2) Prove Selmer independence of A_u, B_u there by the graph method of the family paper / Paper B at suitable auxiliary primes (as done at u = 3/2: two primes with a 2x2 determinant nonzero mod 7), Ergodis first. (3) Certify L'(Sym^5 E_u, 3) with the merged ergodis-private kernel (ergodis-tools symmetric-power-l, --features flint, derivatives from C1624), local data from PARI lfunsympow with the reason recorded; also L''' if the kernel supports it, to see whether the order looks exactly three. Report heavy before any run over ~15 min or ~4 GiB. Gate: committed bundles with replay and SHA-256; labels proved/imported/numerically checked; the verdict on the order-three prediction at this fibre.
 
-* TODO Order-three test at a sign -1 fibre: prove Selmer rank >= 2 at u = 1 (or the smallest suitable sign -1 fibre) and certify L'(Sym^5 E_u, 3) = 0 to many digits
+* DONE Order-three test at a sign -1 fibre: prove Selmer rank >= 2 at u = 1 (or the smallest suitable sign -1 fibre) and certify L'(Sym^5 E_u, 3) = 0 to many digits
 :PROPERTIES:
 :ID: org:01a2490a-e861-7219-a289-fa0a4c84fd26
 :ADDED: [2026-12-05 Sat 18:49]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 19:47] \\
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a/agent:a6d4660a8256841d6
 :END:
 
 Outcome: notes/C1363/report.org.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Report: [[file:report.org]]. Fibre u = 9/5 (E = [0,0,0,-72,-36], Sym^5 conductor 755827200000,
+sign -1). Selmer rank >= 2 proved (graph rows 149: (0,5), 419: A = 1, det 2 mod 7).
+Certified |L'(3)| <= 1.94e-12; sympow L'''(3)/3! = 176.0968: numerically order exactly 3.
