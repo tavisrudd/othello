@@ -5,7 +5,7 @@
     "commands": [
       "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/geometry/replay.sh"
     ],
-    "replay_scope": "Regenerates data/dyadic.txt with verification/geometry/replay.sh. Referee packet v2 retained the summary and omitted those sources. The textual dyadic proof is separate."
+    "replay_scope": "Regenerates data/dyadic.txt with verification/geometry/replay.sh. The textual dyadic proof is separate."
   },
   "marking": {
     "role": "Finite sign and determinant controls on the based markings.",
@@ -42,7 +42,7 @@
     "commands": [
       "nix develop \"path:$ERGODIS_SOURCE/nix\" -c bash verification/geometry/replay.sh"
     ],
-    "replay_scope": "Regenerates data/family.txt with verification/geometry/replay.sh. Referee packet v2 retained the summary and omitted those sources."
+    "replay_scope": "Regenerates data/family.txt with verification/geometry/replay.sh."
   },
   "recognition": {
     "role": "Preassigned test sizes, certified imported period interval, and independent interval comparator controls.",
@@ -61,7 +61,7 @@
     "replay_scope": "Regenerates the continuation and computes the determinant assuming the marked branch, mixed boundary and diagonal frame comparisons for the named heights. Residual checks test consistency. The original bounded test uses an imported derivative interval. The separate analytic bundle supplies the sharper enclosure."
   },
   "frames": {
-    "role": "Reviewed geometric comparison arguments and their exact arithmetic inputs",
+    "role": "Geometric comparison arguments and their exact arithmetic inputs",
     "checksum_manifest": "verification/frames/SHA256SUMS",
     "commands": [
       "(cd verification/frames && sha256sum --strict -c SHA256SUMS)",

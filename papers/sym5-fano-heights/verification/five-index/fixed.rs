@@ -1,7 +1,7 @@
 // The pinned marking implementation supplies the cubic, root curve and native row reduction.
 #[allow(dead_code)]
 mod marked {
-    include!("../stage4-marking/marking.rs");
+    include!("../marking/marking.rs");
 
     impl<const P: u8> Field<P> {
         fn power(a: i64, n: usize) -> i64 {

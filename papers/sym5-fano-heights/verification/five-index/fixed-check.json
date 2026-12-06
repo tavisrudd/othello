@@ -470,9 +470,9 @@
   "scope": "Exact finite formula and transcript comparison, with a nonzero Kummer control; no geometric, global Selmer or closure conclusion",
   "sources": [
     {
-      "bytes": 8269,
+      "bytes": 8262,
       "path": "fixed.rs",
-      "sha256": "460016d161a2379aa70cee0d7aa661d12431c9ad5bb8dbba62d9e81e8509696f"
+      "sha256": "06dd0d6064eb9d89e3bc240de908b62e30a8362acf70d2e1be9196da7ca534d3"
     },
     {
       "bytes": 1636,
@@ -486,13 +486,13 @@
     },
     {
       "bytes": 14855,
-      "path": "../stage4-marking/marking.rs",
+      "path": "../marking/marking.rs",
       "sha256": "5781597a3a7788cedde28f78d0bfa287eeb915970e28ac763c157410e97f9839"
     },
     {
-      "bytes": 15321,
+      "bytes": 15307,
       "path": "fixed-check.py",
-      "sha256": "fa3f9dc38eef3c15ded5072ad92673a18847f8a13587aaa5582a13404d286bf0"
+      "sha256": "6ff3a8496f384f554c611e7cda1f035045f405bcb08f721ae808c6f54ae56a05"
     }
   ],
   "twist_transcript_sha256": "5a162763780b1f60877a4eeec1cd2cb41d1fa2af10d3363b56e618bc7bbe0723",

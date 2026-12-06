@@ -17,7 +17,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 P = 181
-MARKING_SOURCE = ROOT.parent / "stage4-marking/marking.rs"
+MARKING_SOURCE = ROOT.parent / "marking/marking.rs"
 
 
 def inverse(a):
@@ -400,7 +400,7 @@ def recompute():
         pins.append(
             {
                 "path": (
-                    path.name if path.parent == ROOT else "../stage4-marking/marking.rs"
+                    path.name if path.parent == ROOT else "../marking/marking.rs"
                 ),
                 "bytes": len(payload),
                 "sha256": sha256(payload).hexdigest(),

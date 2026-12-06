@@ -1,13 +1,13 @@
 [
   {
     "bytes": 14855,
-    "path": "../stage4-marking/marking.rs",
+    "path": "../marking/marking.rs",
     "sha256": "5781597a3a7788cedde28f78d0bfa287eeb915970e28ac763c157410e97f9839"
   },
   {
-    "bytes": 991,
+    "bytes": 984,
     "path": "../ternary-diagonal/inputs.py",
-    "sha256": "15a76b719afb8b53d669470e306ebe8ff6a856758a14388a25a45b4c738de92d"
+    "sha256": "6cea68bae14e4ccaf37dd843df2f5c30b884342a397090e4c2baafef8f2b86b5"
   },
   {
     "bytes": 6888,

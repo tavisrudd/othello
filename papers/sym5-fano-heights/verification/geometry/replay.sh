@@ -10,5 +10,5 @@ rustc "${flags[@]}" -O dyadic.rs -o "$work/dyadic"
 python3 check_dyadic.py "$work/dyadic" | cmp - ../data/dyadic.txt
 rustc "${flags[@]}" rank.rs -o "$work/rank"
 python3 family.py "$work/rank" | cmp - ../data/family.txt
-rustc "${flags[@]}" -O ../stage4-marking/marking.rs -o "$work/marking"
+rustc "${flags[@]}" -O ../marking/marking.rs -o "$work/marking"
 "$work/marking" | cmp - ../data/marking.txt

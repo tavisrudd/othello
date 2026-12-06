@@ -1,6 +1,6 @@
 #[allow(dead_code)]
 mod actual {
-    include!("../stage4-marking/marking.rs");
+    include!("../marking/marking.rs");
     fn check<const P: u8>(s: i64, id: usize, values: &[i64]) {
         for control in 0..2 {
             let mut entries: Vec<i64> = values.to_vec();

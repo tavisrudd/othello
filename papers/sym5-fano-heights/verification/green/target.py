@@ -78,18 +78,18 @@ def main():
     center = check_bands(*map(Fraction, outward))
     candidate_kappa = determinant * center.numerator / center.denominator
     print("R times recognized center", candidate_kappa.str(58))
-    history = [
+    recorded = [
         line.removeprefix("precision_check=").split()[-1]
         for line in (CERTIFICATES / "pari.txt").read_text().splitlines()
         if line.startswith("precision_check=")
     ]
-    assert len(history) == 2 and history[0] == history[1]
-    printed_ratio = arb(history[0])
+    assert len(recorded) == 2 and recorded[0] == recorded[1]
+    printed_ratio = arb(recorded[0])
     # The stored precision check rounds to 29 fractional places.
     assert (candidate_kappa - printed_ratio).abs_upper() < arb("0.5e-29")
-    print("agrees with both PARI runs to 29 fractional places")
+    print("matches the 29-place PARI/GP value of pari.txt at both precisions")
     discrepancy = abs(printed_ratio / candidate_kappa - 1)
-    print("relative discrepancy from the rounded PARI decimal", discrepancy.str(12))
+    print("relative difference from the 29-place PARI/GP value", discrepancy.str(12))
 
 
 if __name__ == "__main__":

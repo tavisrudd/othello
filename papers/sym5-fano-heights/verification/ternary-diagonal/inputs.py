@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-MARKING = ROOT.parent / "stage4-marking/marking.rs"
+MARKING = ROOT.parent / "marking/marking.rs"
 DENOMINATOR = ROOT.parent / "frames/denominator.org"
 
 

@@ -18,7 +18,7 @@ both byte for byte and verifies source and bundle hashes and byte counts.
 ## Actual input formulas
 
 `inputs.py` extracts the root A, B and both raw point coordinates directly
-from `../stage4-marking/marking.rs`, the assignments in `marking`.
+from `../marking/marking.rs`, the assignments in `marking`.
 `check.py` reads the existing short Gauss coefficients from
 `../frames/denominator.org` and applies its stated short-model scale
 `h^2=(z-5)(z+27)`, with coordinate factors `(6h)^2,(6h)^3`, to get C.

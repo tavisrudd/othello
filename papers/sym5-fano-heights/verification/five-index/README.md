@@ -10,7 +10,7 @@ Portable replay uses Python 3.11 or later and its standard library,
 plus `bash` and `sha256sum`. Python 3.14.8 was used originally. It needs
 no Git checkout, project notes or external source tree. All paths resolve
 from the bundle. The shared mathematical input is the paper's
-existing `../stage4-marking/marking.rs`, pinned by hash and byte count.
+existing `../marking/marking.rs`, pinned by hash and byte count.
 
 The representation checker verifies the explicit Sym^5 submodule and
 quotient maps, determinant-valued alternating forms, rational dual lattice,

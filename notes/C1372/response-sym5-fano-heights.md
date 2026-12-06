@@ -93,3 +93,21 @@ Both `make manuscript` and `make release-check` exited successfully.
   (U-W, U-W, -W, 0, 0) arises only from permutations fixing {1,2} setwise. The label order or
   cycle needs the author's check; the conclusion alpha = -1 is unaffected.
 - Other minor comments not addressed in this round.
+
+# Round 3: second cold read (coldread2-sym5-fano-heights.md), items before export
+
+- **lem:based-markings vector.** The previous round's "not changed" verdict was wrong: it indexed
+  the labels 1..5. With the paper's labels numbered from zero and the appended v_5 = 0, the
+  vector is (v_0,...,v_5) = (U,U,W,W,0,0). gamma = (2 4 3 5) and
+  (M_g v)_i = v_{g^{-1}i} - v_{g^{-1}5} then give (U-W, U-W, -W, -W, 0), and the other cycle
+  direction gives the same vector. Printed vector corrected; alpha = -1 and C_i = 2 Pi Ce(Y_i)
+  unchanged. No copy in the verification files.
+- **Process residue.** "Referee packet v2" (twice) and "Reviewed" removed from
+  `verification/evidence.json`; `verification/replay-index.org` no longer contained such
+  wording. `verification/green/README.md`, `target.py` and `certificates/target.txt` now
+  describe the PARI/GP value recorded in `certificates/pari.txt` and its 29 places, with no
+  "earlier", "original", "stage-B" or "supersedes" wording.
+- **Directory rename.** `verification/stage4-marking/` is now `verification/marking/`; every
+  include!, path constant, JSON pin, README reference and manifest (bundle SHA256SUMS, BYTES,
+  sizes.txt, input pins and the top-level SHA256SUMS with its printed digest) was updated.
+- Gate: `make manuscript` without warnings, `make release-check` exit 0, export audit below.

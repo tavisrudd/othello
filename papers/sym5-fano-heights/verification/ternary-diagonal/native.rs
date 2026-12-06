@@ -1,6 +1,6 @@
 #[allow(dead_code)]
 mod actual {
-    include!("../stage4-marking/marking.rs");
+    include!("../marking/marking.rs");
     pub fn probe<const P: u8>() {
         for s in 2..=6 {
             let m = Field::<P>::marking(s);

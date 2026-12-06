@@ -12,5 +12,5 @@ height 1000 reduced fractions 1591 centers 491 HIT
 unique center 1/10903552 band [78125/851840340736, 2500001/27258880000000]
 witness x=1/405 j5=0 k2+j2=-14
 R times recognized center [11.77800487273092113792998774925051413663015696725057278686 +/- 4.64e-57]
-agrees with both PARI runs to 29 fractional places
-relative discrepancy from the rounded PARI decimal [4.36522684200e-32 +/- 3.82e-44]
+matches the 29-place PARI/GP value of pari.txt at both precisions
+relative difference from the 29-place PARI/GP value [4.36522684200e-32 +/- 3.82e-44]

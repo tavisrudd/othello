@@ -12,7 +12,7 @@
   "sources": [
     {
       "bytes": 14855,
-      "path": "../stage4-marking/marking.rs",
+      "path": "../marking/marking.rs",
       "sha256": "5781597a3a7788cedde28f78d0bfa287eeb915970e28ac763c157410e97f9839"
     }
   ]

@@ -17,7 +17,7 @@ checks source and bundle hashes and byte counts.
 
 No mathematical input file is copied. The root coefficients and both base-point
 ordinates are read from the actual assignments in
-`../stage4-marking/marking.rs` through the existing sibling
+`../marking/marking.rs` through the existing sibling
 `../ternary-diagonal/inputs.py`. The quotient coefficients and dual
 three-line abscissa are extracted from the assignments in
 `../dyadic-mixed/identities.py`, function `torsion_check`. Those sources
