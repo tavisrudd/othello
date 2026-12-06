@@ -9,9 +9,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 EXPECTED_FILES = {
     "README.md",
-    "analytic/archived-derivative.cert",
-    "analytic/archived-replay.json",
-    "analytic/archived-summary.json",
+    "analytic/coarse-derivative.cert",
+    "analytic/coarse-replay.json",
+    "analytic/coarse-summary.json",
     "analytic/central-value.cert",
     "analytic/check-direct.py",
     "analytic/check_native.txt",
@@ -22,6 +22,8 @@ EXPECTED_FILES = {
     "analytic/sym5.local",
     "analytic/tail.txt",
     "analytic/value_native.txt",
+    "calibration/check.py",
+    "calibration/checked.txt",
     "check-numeric.py",
     "criterion/check.py",
     "criterion/checked.txt",
@@ -33,7 +35,7 @@ EXPECTED_FILES = {
     "heights/matrix.json",
     "heights/mixed.json",
     "heights/regulator.json",
-    "periods/archived-derivative.json",
+    "periods/coarse-derivative.json",
     "periods/comparison.json",
     "periods/comparison.py",
     "replay.sh",
@@ -66,6 +68,7 @@ def main():
         ("heights/assemble.py", "heights/assembly.txt"),
         ("periods/comparison.py", "periods/comparison.json"),
         ("criterion/check.py", "criterion/checked.txt"),
+        ("calibration/check.py", "calibration/checked.txt"),
     ]
     for script, expected in checks:
         require(script in manifest["files"] and expected in manifest["files"],
@@ -77,7 +80,7 @@ def main():
                 "regenerated output differs: " + expected)
     print("PASS: artifact hashes and sizes, dense endpoints and native receipts, "
           "moment refinement, height determinant, rational periods, complete bounded "
-          "square-class search and target-band arithmetic.")
+          "square-class search, target-band arithmetic and uncertified calibration.")
 
 
 if __name__ == "__main__":

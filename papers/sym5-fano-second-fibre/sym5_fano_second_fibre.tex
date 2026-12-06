@@ -24,12 +24,15 @@ We prove from certified enclosures and the functional equation that,
 for the elliptic curve \(E:y^2=x^3-3024x-26136\), a second fibre of
 the Fano family, the normalized ratio of the second derivative at the
 centre of \(L(\Sym^5 E,s)\) to the height determinant of two Fano
-cycles agrees with \(405/29^3\) to relative error below
+cycles on \(E^5\) agrees with \(405/29^3\) to relative error below
 \(1.13\times10^{-6}\). The certified inputs are enclosures of the real
-heights and of the \(L\)-series sums; the local data and functional
-equation of the \(L\)-function are assumed. Under the conditional
-Bloch--Kato leading-term formula, a rational ratio lies in one of eight
-square classes, and no other fraction of the shape the formula allows,
+heights and of the \(L\)-series sums; the local factors of the
+\(L\)-function at \(2\) and \(3\), and with them its functional equation
+with the stated conductor, are assumed. Assume in addition the
+Bloch--Kato leading-term formula, the central vanishing \(L(3)=0\), that
+the two cycles span the rank-two motivic group, finiteness of the
+Bloch--Kato quotients and nondegeneracy of the height pairing. Then a
+rational ratio lies in one of eight square classes, and no other fraction of the shape the formula allows,
 with numerator and denominator at most \(10^6\), lies in the certified
 interval. Compared with the curve \(176\mathrm{c}2\), the fibre changes
 the split multiplicative prime from \(11\) to \(29\) and the sign of the
@@ -46,7 +49,7 @@ independently. For the curve \(176\mathrm{c}2\), \emph{Finite Height
 Contributions of Two Fano Cycles on the Fifth Power of an Elliptic
 Curve}~\cite{heights} compares these quantities. This paper makes the
 same comparison on a second fibre of the family. On this fibre the
-conditional leading-term formula of~\cite[Proposition 7.3]{heights},
+conditional leading-term formula of~\cite[Proposition 7.9]{heights},
 which takes the Bloch--Kato conjecture in the normalization of Burns
 and Flach~\cite{BlochKato,BurnsFlach}, confines a rational value of the
 quotient to eight square classes, and a sharp derivative interval
@@ -78,7 +81,9 @@ Assume the following inputs.
 \item[(H2)] The enclosures of the truncated smoothed sums through
   \(M=14600000000\) and of their coefficient tail, listed in
   Appendix~\ref{app:budget}.
-\item[(H3)] The local data of Section~\ref{sec:analytic}, analytic
+\item[(H3)] The identification of the local data of
+  Section~\ref{sec:analytic} with those of the automorphic
+  representation of~\cite{NewtonThorne}; with it, the analytic
   continuation, the even functional equation of the completed
   function and the decay used for its contour shift.
 \end{enumerate}
@@ -103,7 +108,13 @@ verification supplement recomputes the rational steps and checks the
 identity and mutual consistency of the retained outputs. It does not
 repeat the Green integrations, the finite-place geometry, the
 \(L\)-series summation or the trace proofs. Appendix~\ref{app:budget}
-states the numerical methods and the error budget.
+states the numerical methods, the error budget and which inputs can be
+regenerated from public material. The finite coefficients~\eqref{eq:finite}
+on this fibre, in particular \(-\tfrac{3040}{9}\log29\) and
+\(144\log11\), are neither proved here nor recomputed by the supplement.
+The agreement of \(q\) with \(q_*\) is therefore also the only check on
+them: the comparison tests these coefficients jointly with the
+conjectural formula.
 
 \begin{table}[ht]
 \centering\small
@@ -116,8 +127,8 @@ Height frames and finite-place method & Proved; imported & \cite[Props.~2.1, 5.1
 Finite coefficients~\eqref{eq:finite} & Computed on this fibre by that method; retained & Sec.~\ref{sec:height}\tabularnewline
 Real entries of Table~\ref{tab:heights} & Validated ball integration; retained endpoints & App.~\ref{app:budget}\tabularnewline
 \(\Omega\), \(R\), interval division, bounded search & Proved here in exact rational arithmetic & Secs.~\ref{sec:height}, \ref{sec:criterion}\tabularnewline
-Conductor, gamma factor, bad Euler factors & Computed by PARI/GP & Sec.~\ref{sec:analytic}\tabularnewline
-Continuation and functional equation & Imported theorem & \cite{NewtonThorne}\tabularnewline
+Local data at \(2\), \(3\) and root number, hence the functional equation with this conductor & PARI/GP output; assumed & Sec.~\ref{sec:analytic}\tabularnewline
+Automorphy of \(\Sym^5E\), continuation & Imported theorem & \cite{NewtonThorne}\tabularnewline
 Finite sums and tail through \(M\); prime traces & Validated computation, retained; traces proved by point orders & App.~\ref{app:budget}\tabularnewline
 Scalar enclosure of \(L(3)\) & Validated computation, retained & App.~\ref{app:budget}\tabularnewline
 Leading-term formula & Conjecture & \cite{BlochKato,BurnsFlach}\tabularnewline
@@ -144,7 +155,7 @@ not shaped by known divisibilities of the cycle index. At
 divisibility \(180\mid I\) of the cycle index and the five-adic dual
 index \(J_5=5\), both proved there, cancel its odd part \(405=3^4\cdot5\),
 and the candidate \(1/(2^{13}11^3)\) is the value at which
-\(s_f/(I/180)^2\) is a power of two~\cite[Proposition 7.3]{heights};
+\(s_f/(I/180)^2\) is a power of two~\cite[Proposition 7.9]{heights};
 here \(I\) is the cycle index, \(J_5\) the five-adic dual index and
 \(s_f\) the order of the finite Bloch--Kato quotients, as in
 Section~\ref{sec:criterion}.
@@ -208,8 +219,9 @@ For \(A\) the direct surfaces are pushed through the normalized
 three-isogeny, and for \(B\) the reciprocal root surfaces are transported
 to the same elliptic target. We use proper pushforwards with multiplicity
 and the product polarization. Proposition~7.1 of~\cite{family} gives independent
-seven-adic Abel--Jacobi classes. Its two specialization rows are
-\((4,3)\) and \((0,5)\) modulo seven. This imported result gives a rank
+seven-adic Abel--Jacobi classes: the graph functionals at the primes
+\(167\) and \(223\) take the values \((4,3)\) and \((0,5)\) modulo
+seven on the half-traces \(A/2,B/2\), with determinant \(20\equiv6\pmod7\). This imported result gives a rank
 lower bound. The quotient in~\eqref{eq:quotient} uses the two named cycles.
 
 \paragraph{Computer-assisted height inputs.}
@@ -298,15 +310,26 @@ reduction: the inertia invariants of the symmetric fifth power form one
 line, on which Frobenius acts trivially.
 Since \(E\) has multiplicative reduction at \(29\), it has no complex
 multiplication. By symmetric power
-functoriality~\cite[Theorem~A]{NewtonThorne}, \(L\) is then the
-standard \(L\)-function of a cuspidal automorphic representation of
-\(\operatorname{GL}_6(\mathbf A_\Q)\). We use analytic continuation,
-the even functional equation for \(gL\) with the local data above,
-the usual decay for its contour shift, and the good-prime coefficient
+functoriality~\cite[Theorem~A]{NewtonThorne}, the fifth symmetric power
+of the automorphic representation of \(E\) is a cuspidal automorphic
+representation \(\Pi\) of \(\operatorname{GL}_6(\mathbf A_\Q)\), and
+\(L(\Pi,s)\) has analytic continuation and a functional equation. That
+\(L(\Pi,s)=L(s)\), with the conductor, gamma factor, root number \(+1\)
+and bad Euler factors above, is an assumption of this paper. At \(29\)
+and at the infinite place these data follow from split multiplicative
+reduction and the Hodge numbers; at the additive primes \(2\) and \(3\)
+they are the output of PARI/GP, not proved here. Granting this, we use
+the even functional equation for \(gL\), the usual decay for its contour
+shift, and the good-prime coefficient
 bound for the fifth symmetric power. We evaluate \(L\) by
 Dokchitser's method~\cite{Dokchitser}, which expresses values and
 derivatives through rapidly convergent sums weighted by inverse Mellin
-transforms of the gamma factor.
+transforms of the gamma factor. As a consistency check of the
+functional equation with these data, not a proof of it, the scalar
+evaluation of Corollary~\ref{cor:refined} uses two smoothing
+parameters, \(1\) and \(5/4\), whose results coincide when the
+functional equation holds; the two enclosures of \(L(3)\), of radii
+\(4.26\times10^{-10}\) and \(1.21\times10^{-8}\), overlap.
 
 \begin{proof}[Proof of Theorem~\ref{thm:comparison}]
 In the symmetrically smoothed approximate functional equation let
@@ -391,7 +414,7 @@ contains zero, so it does not decide central vanishing.
 \section{The arithmetic criterion and the bounded search}\label{sec:criterion}
 
 This section specializes the leading-term formula
-of~\cite[Proposition 7.3]{heights} to the fibre and derives the
+of~\cite[Proposition 7.9]{heights} to the fibre and derives the
 square-class restriction used in the search. For each prime \(\ell\) let
 \(T_\ell=\Sym^5T_\ell(E)(-2)\) be the monomial quotient lattice,
 \(V_\ell=T_\ell[1/\ell]\) and \(D_\ell=V_\ell/T_\ell\). The cup
@@ -420,7 +443,8 @@ Assume that for every \(\ell\) the rational finite group
 \(H^1_f(\Q,V_\ell)\) is the realization of a rational motivic group of
 rank two with basis \(A,B\), the dual basis being identified by the
 polarization, and that the height pairing on that group is
-nondegenerate. Assume that \(s_f\) is finite, that \(I\) and \(J\) are
+nondegenerate, and that the local factors at \(2\), \(3\) and
+\(\infty\) are those listed in the proof. Assume that \(s_f\) is finite, that \(I\) and \(J\) are
 finite products, that \(L(3)=0\), and the leading-term formula
 of~\cite{BlochKato,BurnsFlach} for this motive. Then
 \(J=2^{j_2}5^{j_5}\) with \(0\le j_2,j_5\le2\), and
@@ -433,7 +457,7 @@ Moreover \(v_\ell(s_f)\) is even for every odd prime \(\ell\ne5\), and
 
 \begin{proof}
 \emph{The formula.} Follow the proof of~\cite[Proposition
-7.3]{heights}, which uses the determinant-line normalization
+7.9]{heights}, which uses the determinant-line normalization
 of~\cite[\S5]{BlochKato} and~\cite{BurnsFlach}. The Betti-to-tangent
 comparison gives \(\Omega\) as above, and the real trivialization in
 the specified bases is \((\Omega R)^{-1}\). The regulator of the
@@ -444,9 +468,14 @@ leading coefficient is \(L''(3)/2\), it reads
 \(q=(J/I^2)\,s_f\prod_vc_v/4\) once both torsion orders are known to
 be two.
 
-\emph{Local factors.} The table below lists the factors \(c_v\); the
-arguments are those of~\cite[Proposition 7.2]{heights}, with the
-fibre-specific inputs indicated.
+\emph{Local factors.} The table below lists the factors \(c_v\). The
+factor at \(29\) is derived below. The factors at \(2\), \(3\) and
+\(\infty\) are inputs: the table records the computations behind them,
+which follow the method of~\cite[Proposition 7.8]{heights} but are not
+proved here for this curve. They are powers of \(2\) and \(3\), so
+Corollary~\ref{cor:shape} and the bounded search do not depend on them;
+the exponents in~\eqref{eq:arithmetic} and the reading \(q_*=c_{29}/8\)
+do.
 \begin{center}\small
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
 \toprule
@@ -479,20 +508,40 @@ Thus \(\prod_vc_v/4=2^{8+k_2}3^{4+k_3}5/29^3\), and
 \eqref{eq:arithmetic} follows.
 
 \emph{The factor at \(29\).} The reduction is split multiplicative and
-the Tate parameter has valuation three. Its unit part is a cube, since
-\(\gcd(3,28)=1\), so for \(\ell\ne29\) a split Tate basis \(x,y\) admits
-the tame inertia generator \(y\mapsto y+3x\) and a Frobenius lift
-\((x,y)\mapsto(29x,y)\). The off-diagonal factor is the order of the
-Frobenius-fixed torsion in the inertia coinvariants. In the basis
-\(v_i=x^{5-i}y^i\), inertia minus one has columns
-\((\binom ji3^{j-i})_{i<j}\) for \(1\le j\le5\), of full rank on the
-span of \(v_0,\ldots,v_4\) with determinant \(3^5\cdot5!=29160\). On
-the free quotient Frobenius acts by \(29^{-3}\ne1\). Adjoin the
-Frobenius-minus-one columns \(\operatorname{diag}(29^{5-i}-29^3)\),
-\(0\le i\le4\), after clearing the twist. The kernel and cokernel of
-Frobenius minus one on the finite coinvariants have equal order, which
-is the greatest common divisor of the five-by-five minors:
-\(3240=2^3\cdot3^4\cdot5\). For \(\ell=29\) the split multiplicative
+the Tate parameter has valuation three. Fix \(\ell\ne29\) and a split
+Tate basis \(x,y\) of \(T_\ell(E)\), with \(x\) spanning the
+inertia-fixed line \(\Z_\ell(1)\). A tame inertia generator \(\tau\)
+acts by \(y\mapsto y+3x\), and a Frobenius lift \(\varphi\) by
+\(x\mapsto29x\), \(y\mapsto y+tx\) for some \(t\in\Z_\ell\).
+Replacing \(\varphi\) by \(\varphi\tau^k\) with \(k\in\Z_\ell\)
+changes \(t\) to \(t+87k\). For \(\ell\ne3,29\), in particular for
+\(\ell=2\) and \(\ell=7\), the number \(87=3\cdot29\) is an
+\(\ell\)-adic unit and one may take \(t=0\). For \(\ell=3\) the
+translation is the Kummer class of the unit part of the Tate parameter,
+which is trivial because every unit of \(\Z_{29}\) is a cube
+(\(\gcd(3,28)=1\)). So for every \(\ell\ne29\) there is a Frobenius
+lift \((x,y)\mapsto(29x,y)\).
+
+The off-diagonal factor is the order of the Frobenius-fixed torsion in
+\(H^1(I,T_\ell)\). Inertia acts through its tame quotient, so
+\(H^1(I,T_\ell)=(T_\ell)_I(-1)\): the inertia coinvariants with one
+further Tate twist, as in~\cite[Proposition 7.8]{heights}, where Frobenius
+on these coinvariants is the twisted coefficient action divided by the
+prime. In the basis \(v_i=x^{5-i}y^i\) of \(T_\ell\), Frobenius acts on
+\(v_i\) by \(29^{3-i}\), because of the twist \((-2)\), and hence on the
+image of \(v_i\) in \(H^1(I,T_\ell)\) by \(29^{2-i}\). Inertia minus one
+has columns \((\binom ji3^{j-i})_{i<j}\) for \(1\le j\le5\), of full
+rank on the span of \(v_0,\ldots,v_4\) with determinant
+\(3^5\cdot5!=29160\). So \(H^1(I,T_\ell)\) is a finite group \(F\),
+the quotient of that span, plus the line of \(v_5\), on which Frobenius
+acts by \(29^{-3}\ne1\) and which contributes no fixed torsion. Since
+\(F\) is finite, its Frobenius-fixed subgroup has the order of the
+cokernel of Frobenius minus one on \(F\), that is, of the five-by-ten
+matrix formed by the inertia columns and the columns
+\(\operatorname{diag}(29^{2-i}-1)\), \(0\le i\le4\). Multiplying the
+last five columns by the \(\ell\)-adic unit \(29^3\) gives
+\(\operatorname{diag}(29^{5-i}-29^3)\). The greatest common divisor of
+the five-by-five minors is \(3240=2^3\cdot3^4\cdot5\). For \(\ell=29\) the split multiplicative
 comparison of Dummigan and Watkins~\cite[Proposition 4.2]{DW},
 applicable since \(29>6\), gives the diagonal factor \(29^{-3}\).
 
@@ -523,12 +572,14 @@ the Galois module \(T_7/7T_7\) has no global invariants, so
 \(H^1(\Q,T_7)\) is torsion-free, and the two integral classes
 \(\operatorname{AJ}_7(A),\operatorname{AJ}_7(B)\) lie in
 \(S_7=H^1_f(\Q,T_7)\) with independent reductions in
-\(H^1(\Q,T_7/7T_7)\): the two graph rows have determinant
-\(20\equiv6\pmod7\). If \(7\) divided \(I_7\), then since \(S_7\) has rank
+\(H^1(\Q,T_7/7T_7)\), as the graph rows below show. If \(7\) divided \(I_7\), then since \(S_7\) has rank
 two there would be \(y\in S_7\) and \((a,b)\not\equiv(0,0)\pmod7\) with
 \(7y=a\operatorname{AJ}_7(A)+b\operatorname{AJ}_7(B)\). Reducing modulo
 seven gives a nontrivial relation between the two reductions, a
-contradiction. Hence \(I_7=1\).
+contradiction. Hence \(I_7=1\). The rows in~\cite{family} are computed
+for the half-traces, the classes \(A/2\) and \(B/2\) with
+\(\Z_{(7)}\) coefficients. For \(A,B\) the rows are doubled and the
+determinant becomes \(80\equiv3\pmod7\), still nonzero.
 \end{proof}
 
 \begin{corollary}\label{cor:shape}
@@ -566,6 +617,19 @@ the direct quotient interval of Theorem~\ref{thm:comparison}. The
 candidate of smallest denominator is \(q_2=289/17400\); the next is
 \(q_*\). There is no proved height bound or rationality theorem for
 \(q\).
+
+\paragraph{Calibration.}
+The following figures carry no certified error bound. Without the
+shape condition, \(11357\) reduced fractions with numerator and
+denominator at most \(10^6\) lie in the direct quotient interval; at
+the density of shape-allowed fractions in the coarse enclosure, about
+\(0.09\) would be expected there. The midpoints of the direct and the
+scalar-assisted intervals for \(L''(3)\) differ from
+\(q_*\cdot2\Omega R\) by relative amounts \(7.7\times10^{-15}\) and
+\(7.6\times10^{-15}\), far inside the certified relative radii
+\(1.1\times10^{-6}\) and \(8.1\times10^{-9}\). The certified radii are
+therefore far from sharp; the midpoint agreement is evidence, not
+proof.
 
 \paragraph{The two smallest candidates.}
 Substituting \(q=q_*\) and \(q=q_2\) in~\eqref{eq:factor} gives the
@@ -663,6 +727,20 @@ Half-width & \(2.24205\times10^{-5}\) & \(1.6100\times10^{-7}\)\\
 \caption{Half-widths of the enclosures of \(L''(3)\) at
 \(M=14600000000\).}\label{tab:budget}
 \end{table}
+
+\paragraph{What can be regenerated from public material.}
+The rational steps (the period, the determinant from the endpoints of
+Table~\ref{tab:heights}, the quotient, the refinement, the search and the
+calibration) are recomputed by the supplement. The Green integrals can be
+regenerated: the transport driver and its inputs are public in the
+repository of~\cite{heights} at a pinned commit named in the supplement,
+and run with python-flint 0.9.0. The finite coefficients~\eqref{eq:finite}
+are derived in the same pinned supplement; this paper's supplement
+retains them but does not recompute them. The \(L\)-series sums cannot be
+regenerated from public material: the evaluator is the author's native
+symmetric-power \(L\)-series program, built against FLINT 3.6.0 and not
+publicly released. Its certificates and execution records are public, and
+the supplement checks their identity and mutual consistency.
 
 \paragraph{What the supplement checks.}
 Running \path{verification/replay.sh} from the paper directory checks

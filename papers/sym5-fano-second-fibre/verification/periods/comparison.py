@@ -93,7 +93,7 @@ up, um = period(diff(e1, e2)), period(diff(e2, e3))
 product = div([up[i] ** 6 * um[i] ** 3 for i in (0, 1)], [(2 * x) ** 3 for x in pi])
 omega = [8 * x for x in product]
 D = list(
-    map(Q, json.loads(Path("archived-derivative.json").read_text())["ordinary_derivatives"]["2"])
+    map(Q, json.loads(Path("coarse-derivative.json").read_text())["ordinary_derivatives"]["2"])
 )
 reg = json.loads(Path("../heights/regulator.json").read_text())
 R = [Q(x, 10 ** reg["places"]) for x in reg["R"]]

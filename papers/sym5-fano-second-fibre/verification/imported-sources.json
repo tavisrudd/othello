@@ -7,7 +7,7 @@
   },
   "heights": {
     "citation": "heights",
-    "pinpoint": "Propositions 2.1, 5.15 and 7.3; sections on Green continuation and analytic enclosure",
+    "pinpoint": "Propositions 2.1, 5.15, 7.8 and 7.9; sections on Green continuation and analytic enclosure",
     "used": "Height frames, transport normalizations, integral tangent basis and comparison at the seed.",
     "conventions": [{"aspect": "normalization", "requirement": "Use full traces, absolute field-degree heights, the product polarization and the monomial de Rham basis.", "matched": "The named full traces give R. The positive-discriminant Betti basis gives the factor eight in the new period."}]
   }

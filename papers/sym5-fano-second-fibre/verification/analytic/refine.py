@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 CURVE = [0, 0, 0, -3024, -26136]
 N = 317499070821433344
 LOCAL_HASH = "4fe7bf705d303fb0784d33762be79b99d26ec7a690d0ca52133b0d110e9dcd10"
-ARCHIVE_HASH = "e77f3a224096730591083ef41cb32ca92f99fbf2350453c7fd0d04aeb1754aae"
+COARSE_HASH = "e77f3a224096730591083ef41cb32ca92f99fbf2350453c7fd0d04aeb1754aae"
 SCALAR_HASH = "a68e703ce6472892c40b5aa12e010ae7114ed1a73ba806a84c2aa39f3eb97167"
 COMPARISON_HASH = "143a349a360c77b7222286d9f54f8f463e72524831fb5bc5766aab6c567bc7d7"
 
@@ -151,13 +151,13 @@ def target_bands(comparison):
 def main():
     read("sym5.local", LOCAL_HASH)
     comparison = json.loads(read("../periods/comparison.json", COMPARISON_HASH))
-    old = records(read("archived-derivative.cert", ARCHIVE_HASH), 10**10, True)
-    old_report = json.loads(read("archived-summary.json"))
-    require(read("archived-summary.json") == read("archived-replay.json") and old_report["certificate_sha256"] == ARCHIVE_HASH,
-            "archived derivative check")
+    old = records(read("coarse-derivative.cert", COARSE_HASH), 10**10, True)
+    old_report = json.loads(read("coarse-summary.json"))
+    require(read("coarse-summary.json") == read("coarse-replay.json") and old_report["certificate_sha256"] == COARSE_HASH,
+            "coarse derivative check")
     for k, (_, _, lo, hi) in enumerate(old):
         outer_lo, outer_hi = map(Q, old_report["ordinary_derivatives"][str(k)])
-        require(outer_lo <= lo <= hi <= outer_hi, "archived printed bounds")
+        require(outer_lo <= lo <= hi <= outer_hi, "coarse printed bounds")
     scalar_rows = records(read("central-value.cert", SCALAR_HASH), 2*10**10, False)
     scalar = scalar_rows[0][2:]
     require(max(abs(x) for x in scalar) < Q("4.26e-10"), "scalar bound")

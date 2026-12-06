@@ -21,7 +21,7 @@ Any mismatch or missing artifact fails the replay.
   checks exact summation coverage, the count of good primes after removing
   the three bad primes, the mesh sample count, replay success, positivity of
   the second derivative, and its full width below one ten-thousandth.
-* `analytic/refine.py` decodes the direct and archived derivative certificates
+* `analytic/refine.py` decodes the direct and coarse (cutoff 10^10) derivative certificates
   and the independent scalar certificate. Exact rational arithmetic recombines
   their finite sums and bounds the second-moment tail at integer contour shift
   sixteen. The local gamma shifts imply gamma(3) = 1/(4 pi^6). The resulting
@@ -35,6 +35,11 @@ Any mismatch or missing artifact fails the replay.
   applies directed arithmetic-geometric means and Machin's arctangent identity,
   and reproduces the primitive periods and Omega. It then repeats the complete
   bounded square-class enumeration described below.
+* `calibration/check.py` reports uncertified evidence: the deviation of the
+  midpoints of the certified derivative intervals from the value predicted by
+  405/24389, the number of reduced fractions with entries at most 1,000,000 in
+  the direct quotient interval, the expected number of shape-allowed fractions
+  there, and the overlap of the scalar enclosures at smoothings 1 and 5/4.
 * `criterion/check.py` checks the two rational targets 405/24389 and
   289/17400, their valuation profiles, formal arithmetic witnesses and
   disjoint derivative bands. The refinement separately compares those bands
@@ -89,14 +94,14 @@ samples, and independent point-order proofs of all 653,099,301 good-prime
 traces. The dense certificate and the receipts are imported execution evidence:
 the portable checker verifies their identities and mutual consistency, but
 does not repeat the Euler summation, prove the traces again, or rederive the
-kernel bounds. The archived derivative cutoff is 10,000,000,000 and the scalar
+kernel bounds. The coarse derivative cutoff is 10,000,000,000 and the scalar
 cutoff is 20,000,000,000. Both compact certificates are included.
 
 The real endpoint records were produced by validated complex-ball Green
 integration using python-flint 0.9.0 and FLINT 3.6.0. This bundle imports those
 endpoints and the geometrically derived finite height coefficients; it does
-not repeat the integrations or their geometric derivation. The exact
-determinant assembly is independent of the numerical assembly of the endpoint records.
+not repeat the integrations or their geometric derivation. The determinant is
+assembled in exact rational arithmetic from the endpoint records, separately from the ball arithmetic that produced them.
 No private source tree or private numerical implementation is required or
 included. `numeric-manifest.json` records all retained artifact identities.
 
@@ -104,7 +109,7 @@ included. `numeric-manifest.json` records all retained artifact identities.
 
 The retained FLINT 3.6.0 executable had SHA-256
 `9f88ee9025baebee1a5285a005ede7abf4c4860658e8715c6e306e66f83148dd`.
-With a derivative-enabled `ergodis-tools` executable, these Bash commands reproduce the native request from the paper root. The executable is an external dependency of this optional replay.
+The evaluator `ergodis-tools` is the author's native symmetric-power L-series program, built against FLINT 3.6.0. It is not publicly released; its certificates and receipts above are. With a derivative-enabled `ergodis-tools` executable, these Bash commands reproduce the native request from the paper root. The executable is an external dependency of this optional replay.
 
 ```sh
 args=(--curve 0,0,0,-3024,-26136 --local verification/analytic/sym5.local
@@ -117,4 +122,4 @@ ergodis-tools symmetric-power-l check "${args[@]}" --certificate "$tmp/direct.ce
 ergodis-tools symmetric-power-l tail "${args[@]}" --cutoffs 14600000000
 ```
 
-The production value took 54 minutes and the replay with point-order checks took 2 hours 10 minutes on eight threads. Each used less than 56 MiB of recorded peak memory. The tail-only command produces the retained row in `analytic/tail.txt` without traversing the coefficients. [Finite geometry and real transport](height-inputs.md)
+The value command took 54 minutes and the check command with point-order proofs took 2 hours 10 minutes on eight threads. Each used less than 56 MiB of recorded peak memory. The tail-only command produces the retained row in `analytic/tail.txt` without traversing the coefficients. [Finite geometry and real transport](height-inputs.md)
