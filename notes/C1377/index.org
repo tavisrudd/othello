@@ -54,3 +54,17 @@ Two Fable sub-agents in parallel: mathematical red team + recomputation; literat
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+* Red-team gate result (2026-12-06)
+:PROPERTIES:
+:ID: org:01a24da4-7242-7077-b2d1-97553c7e069d
+:ADDED: [2026-12-06 Sun 16:15]
+:END:
+Red team: notes/C1377/redteam.md, bundle notes/C1377/compute/ (85996c5db).
+Literature audit: notes/C1377/literature-audit.md (06774e72c). First gate met.
+Torsor and full affine monodromy V ⋊ SL_2(F_7) hold; genus g = 61612 + 3k
+(k = cusps with nonzero residue, open); finiteness of admissible t ∈ K with
+cl(X_t) ∈ 7·H^1 provable given the certificate at 23; thin set holds with
+repair; cofinite route has a genus-0 obstruction t = -u^2 at depth 0. Prior
+art: Cadoret 2021 (ℓ >> 0), Kerr–Tayou, Hain–Matsumoto; only the explicit ℓ = 7
+instance may be new. Next tasks await Tavis.
