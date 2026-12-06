@@ -345,3 +345,60 @@ each under a few seconds.
 2. The 27-point twist at t̄_2 = 13 on the crater: same gap, same owner.
 3. Growth rate of the conjugate span: open, as above.
 4. The Serre level ℓ_0: not a mystery, an uncomputed constant; queue candidate.
+
+* Independent referee and placement reviews (2026-12-05)
+
+The cold gpt-6-astra referee received proof.md at a5c2a9eeb and its cited
+sources. It recommended acceptance after minor mathematical revisions,
+assuming [B]'s imported detector and geometry. Its complete report is in
+referee-astra.md. A separate fresh gpt-6-astra reader received only the theorem
+statement, the family paper's abstract and its README. It recommended a short
+standalone paper because the fixed-fivefold theorem has a distinct audience,
+provided independence requires a separate argument. Proposition prop:moving
+provides that argument. The placement opinion is in placement-astra.md.
+
+** Response and verification
+
+- Proved (§§2–4, 6–7). Perfectness of SL_2(F_7) and the action of −I give
+  torsion-freeness over solvable closures. The modular map starts on the
+  nonsingular model locus and extends to X_0(3). The correspondence of
+  weight five first maps to Sym^5 V_7(E)(−5); twisting by (3) gives the map
+  on Kummer classes. The base class B is detected using only the prime 23.
+- Proved (§5). The two based cycles have the same explicit root equation over
+  K_N. The marking trace descends a cycle on that equation. The Fricke twist
+  identifies a reciprocal root with a quotient model, and the quadratic
+  transport in the tower takes place after localization. Thus the group that
+  vanishes is the one belonging to the 493-point curve, including if the
+  transport extension changes the local group.
+- Proved with imported geometry (§5). Weil extension on the generic surface
+  and the Néron mapping property give the edge morphisms. Geometric
+  connectedness of the smooth Fano surface makes the reduced incidence chart
+  dense (Altman–Kleiman, Theorem 1.16(i)). Specialization of the proper
+  pushforward preserves multiplicities (Stacks Project, Tag 0H4M). The
+  reduced fundamental cycle has multiplicity one and no additional component.
+- Exactly computed in the existing bundle and independently replayed. The
+  exhaustive character sum on the displayed coefficients is the point count.
+  The group-law samples provide a consistency check. The worker reproduced
+  tower23.json byte for byte (SHA-256
+  a939f30d410fea3f8573c8df1e9ed3fae2c4dc868179c51eca287a1853a5f5f7)
+  and the independent transcript (SHA-256
+  08f6c26b8e9cec6565d134b4ad1facb8e9ab9911def1baab87119ac039074ac3).
+  The referee independently ran both scripts. The detector from [B] remains
+  an imported input.
+- Conditional scope (§8). For u ≡ 7 mod 23 the scale from the reciprocal root
+  to E_u is a unit and all local inputs agree. The same proof uses a non-CM
+  smooth fibre and residual image containing SL_2(F_7). The starting level
+  remains fibre-dependent. We make no claim for arbitrary tower primes.
+
+** ej + tt closeout and mystery ledger
+
+- Settled for this theorem: comparison of the actual coefficients answers
+  the sibling twist question without a general formula on the modular
+  correspondence. The negative control is the 567-point isogeny class.
+- Settled: the single detector at 23 proves the initial Griffiths class
+  nonzero as well as supplying the returning local class at every third level.
+- Open: the least congruence level of E_w. The assigned follow-up is to
+  identify its 3-adic image and exhibit a principal congruence subgroup,
+  starting with Ergodis. A uniform level for varying fibres is a separate
+  question. Growth of the full conjugate span beyond independence and a
+  closed formula for the forward-step twist remain open as recorded above.

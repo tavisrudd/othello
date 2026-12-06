@@ -72,7 +72,7 @@ uses no independence of characters.
 | Smooth marked reductions, r = +-3 mod 23 | imported [B, lem:smoothness]     | lem:smooth-locus        |
 | Openness of U; relative cycles           | imported [F, Section 2], adapted | lem:smooth-locus        |
 | H^1(L,V) = 0 at good places away from 7  | reproved after [F, lem:away]     | lem:local-h1            |
-| Alg. trivial classes have zero AJ image  | imported [B, prop:griffiths]     | lem:aj-alg              |
+| Alg. trivial classes have zero AJ image  | proved following [B, prop:griffiths]     | lem:aj-alg              |
 | Period three; 493 points over F_529      | computational [C]                | lem:crater, lem:sibling |
 | Serre's open image theorem               | background                       | lem:transitive          |
 | Everything else                          | proved here                      |                         |
@@ -120,44 +120,42 @@ $\mathbf Q$ is solvable. Then $H^0(L,T/7T)=0$, and $H^1(L,T)$ is torsion-free.
 
 *Proof.* By [B, prop:image] $G_{\mathbf Q}$ acts on $E[7]$ through
 $\mathrm{GL}_2(\mathbf F_7)$. Let $\widetilde L$ be the Galois closure of $L$ and $H$
-the image of $G_{\widetilde L}$, a normal subgroup with solvable quotient. Then
-$H\cap\mathrm{SL}_2(\mathbf F_7)$ is normal in $\mathrm{SL}_2(\mathbf F_7)$, whose normal
-subgroups are $1$, $\{\pm1\}$ and $\mathrm{SL}_2(\mathbf F_7)$. If it were contained in
-$\{\pm1\}$, the quotient would map onto the simple group $\mathrm{PSL}_2(\mathbf F_7)$,
-which is not solvable. So $H\supset\mathrm{SL}_2(\mathbf F_7)$, and the image of $G_L$
-contains $\mathrm{SL}_2(\mathbf F_7)$. On $T/7T$ this group acts through
-$\operatorname{Sym}^5$ of the standard representation (the cyclotomic twist is trivial
-on it), which is irreducible and nontrivial since $5<7$. Hence $H^0(L,T/7T)=0$, and
+the image of $G_{\widetilde L}$. It is normal in the full image, with solvable
+quotient. The perfect group $\mathrm{SL}_2(\mathbf F_7)$ has trivial image in
+that quotient. Thus $H$ and the image of $G_L$ contain $-I$, which acts by
+$-1$ on the odd symmetric power and trivially on the determinant twist. This
+gives $H^0(L,T/7T)=0$. The exact sequence
 $0\to H^0(L,T)/7\to H^0(L,T/7T)\to H^1(L,T)[7]\to0$ gives the second claim; torsion
 in $H^1(L,T)$ is 7-primary. $\square$
 
 ## 3. The crater at 23
 
 Let $t$ be the Hauptmodul $(\eta(\tau)/\eta(3\tau))^{12}$ of $X_0(3)$. By
-[F, rem:fricke] the root curve $R_t$ and quotient curve $E_t$ of [F, §2] satisfy
-$j(E_t)=J_1(t)=(t+27)(t+243)^3/t^3$ and $j(R_t)=J_3(t)=(t+27)(t+3)^3/t$, and
-the family isogeny $\phi_t\colon R_t\to E_t$ has degree three.
+[B, §2, “Two elliptic curves”; F, rem:fricke], the root and quotient of the
+degree-three family isogeny $\phi_t\colon R_t\to E_t$ have
+$j(R_t)=J_3(t)=(t+27)(t+3)^3/t$ and $j(E_t)=J_1(t)=(t+27)(t+243)^3/t^3$.
 
-*Moduli identification.* The map $\mu\colon t\mapsto(E_t,\ker\widehat\phi_t)$ from the
-$t$-line minus $\{0,\infty\}$ to $Y_0(3)$ satisfies $j\circ\mu=J_1$, of degree four,
-which is the degree of $X_0(3)\to X(1)$; so $\mu$ has degree one and is an isomorphism
-onto its image, and $t$ is a coordinate on $Y_0(3)$. A point $t$ corresponds to the
-pair $(E_t,C_t)$ with $C_t=\ker\widehat\phi_t$ and $E_t/C_t\cong R_t$, compatibly with
-the action of $G_{\mathbf Q}$, since $J_1$, $J_3$ and the models have rational
-coefficients. The Fricke involution $(E,C)\mapsto(E/C,E[3]/C)$ is $t\mapsto729/t$,
+*Moduli identification.* On the affine open $t(t-5)(t+27)\ne0$ both models are
+elliptic curves, so $t\mapsto(E_t,\ker\widehat\phi_t)$ defines a map to $Y_0(3)$.
+It extends to a morphism $\mu\colon\mathbf P^1\to X_0(3)$ of smooth projective
+curves over $\mathbf Q$. As $j\circ\mu=J_1$ and both $J_1$ and the forgetful
+map $j$ have degree four, $\mu$ has degree one and is an isomorphism. Thus $t$
+indexes coarse moduli points equivariantly. On the good open their representatives
+are $(E_t,C_t)$ with $C_t=\ker\widehat\phi_t$ and $E_t/C_t\cong R_t$.
+The Fricke involution $(E,C)\mapsto(E/C,E[3]/C)$ is $t\mapsto729/t$,
 because $t\mapsto(J_1(t),J_3(t))$ is birational onto its image and
 $J_1(729/t)=J_3(t)$ [F, rem:fricke; checked in C]. All curves below are isogenous to
 the non-CM curve $E$, so their $j$-invariants are not $0$ or $1728$ and their
 automorphism groups are $\{\pm1\}$.
 
-*Forward neighbours.* For $t\notin\{0,\infty\}$ with $j(R_t)\ne0,1728$, the points
-$t'$ with $E_{t'}\cong R_t$ and $C_{t'}\ne\ker\phi_t$ (the non-backtracking
-neighbours; $(R_t,\ker\phi_t)$ is the Fricke point $729/t$) are the
-roots of the monic cubic
+*Forward neighbours.* For a noncuspidal $t$ with $J_3(t)\ne0,1728$,
+the four subgroups of order three on the quotient of the pair indexed by $t$
+give the four points above $j=J_3(t)$. Removing the Fricke point gives
+the roots of the monic cubic
 $$g_t(X)=\frac{(X+27)(X+243)^3-J_3(t)X^3}{X-729/t},$$
-the omitted root $729/t$ being the Fricke (backtracking) point. Since
-$\operatorname{Aut}(R_t)=\{\pm1\}$ preserves every subgroup, distinct 3-subgroups of
-$R_t$ give distinct points of $X_0(3)$, and the three non-backtracking subgroups give
+where $729/t$ is the backtracking point. The only automorphisms are $\pm1$,
+both preserving every subgroup. Thus distinct subgroups give distinct points of
+$X_0(3)$, and the three non-backtracking subgroups give
 the three roots of $g_t$ bijectively and $G$-equivariantly for any $G$ fixing $t$.
 
 At $w=-729/11$: $J_3(w)=j(E)=-199794688/1331$ and $R_w\cong E$ over $\mathbf Q$ by
@@ -184,10 +182,11 @@ if $L$ is a finite extension of $\mathbf Q_{23}$ with residue field $\mathbf F_{
 and $R$ is an elliptic curve over $L$ with good reduction isomorphic to $R_{t'}$,
 then $H^1(L,T_R)=0$.
 
-*Proof.* The count is [C], an exact character sum. Since $R_{t'}$ is
-$\mathbf F_{529}$-isogenous to a quadratic twist of $R_{13}\otimes\mathbf F_{529}$
-(which has $567$ points), its order is $493$ or $567$; [C] separates the two by the group
-law at fixed sample points, which are killed by $493$ and not by $567$. The trace of Frobenius over $\mathbf F_{529}$ is
+*Proof.* For each $t'=3\pm7i$, [C] substitutes $t'$ in the coefficients of
+$R_t$ displayed in §5, checks its discriminant is nonzero, and sums the quadratic
+character over all $529$ possible abscissae. Including the point at infinity
+gives $493$. The group law at sample points supplies a separate consistency check.
+The trace of Frobenius over $\mathbf F_{529}$ is
 $529+1-493=37$, so its eigenvalues on $R[7]$ are the roots of
 $x^2-37x+529\equiv x^2-2x+4\pmod7$, namely $3$ and $6$. On $T_R/7T_R$ the eigenvalues
 are $3^a6^{5-a}\cdot529^{-2}$, $0\le a\le5$, which are $\{3,5,6\}$ each twice; none is
@@ -223,7 +222,8 @@ irreducible over $K_{N-1}$, exactly one sibling prime exists.
 Since $t_N\equiv9\pmod{P_N}$ whenever $3\mid N$, Lemma lem:crater(2) gives
 $$t_N\equiv w\pmod{P_N},\qquad N\equiv0\pmod 3. \tag{2}$$
 
-**Moduli.** The chain $t_0,\dots,t_N$ is a non-backtracking path of 3-isogenies
+**Moduli.** The residues $9,1,13$ avoid $0,5,-27$ modulo $23$, so the models of §3
+are nonsingular along the chain. The chain $t_0,\dots,t_N$ is a non-backtracking path of 3-isogenies
 $E'\to R_{t_0}\to R_{t_1}\to\dots\to R_{t_N}$, so (up to the identifications of
 §3) it is a cyclic subgroup $\mathcal C_{N+1}\subset E'[3^{N+1}]$ of order $3^{N+1}$
 with $\mathcal C_{N+1}\supset\mathcal C_N$, and
@@ -232,7 +232,9 @@ each step shows: an element of $G_{\mathbf Q}$ fixing $\mathcal C_{N+1}$ fixes
 $t_0,\dots,t_N$; and an element fixing $t_0,\dots,t_{N-1}$ and $\mathcal C_N$ fixes
 $t_N$ if and only if it fixes $\mathcal C_{N+1}$. In particular $\mathcal C_{N+1}$ is
 $G_{K_N}$-stable, and the Galois closure $\widetilde K_N$ of $K_N$ lies in
-$\mathbf Q(E'[3^{N+1}])$, which has solvable Galois group. Also
+$\mathbf Q(E'[3^{N+1}])$. Its Galois group is solvable since reduction modulo three has
+image in the solvable group $\mathrm{GL}_2(\mathbf F_3)$ and the congruence
+kernel is a $3$-group. Also
 $[K_N:\mathbf Q]\le3^N$.
 
 **Lemma lem:transitive.** Let $\ell_0\ge1$ with $\rho(G_{\mathbf Q})\supset1+3^{\ell_0}M_2(\mathbf Z_3)$
@@ -255,11 +257,20 @@ over an extension of degree prime to three. $\square$
 
 ## 5. Cycles on the tower
 
-**Direct cycles.** For a point $t$ and a square root $s$ of $t$, let $Z_s$ be the
-Fano cycle of the marked cubic $X_s$ on $R_t^5$ [B, def:fano-cycle; F, §2], and put
-$A_t=\tfrac12(Z_s+Z_{-s})$, one half of the finite pushforward from the marking cover,
-a cycle on $R_t^5$ over $\mathbf Q(t)$ with coefficients in $\mathbf Z_{(7)}$ and
-$\Pi A_t=A_t$ [F, §2, "direct trace"]. Let $U_{\rm dir}$ be the set of $t$ with $t\ne0$,
+**Direct cycles.** For the two markings $s^2=t$ the based edge maps have the
+same target $R_t$, given over $\mathbf Q(t)$ by [F, §2]:
+$$R_t:\quad y^2=x^3-27(t-5)^2(t+3)(t+27)x+54(t-5)^3(t+27)(t^2+18t-27).$$
+For each marking, $Z_s$ is the projected odd part of the proper image of the
+Fano surface on $R_t^5$ [B, def:fano-cycle]. Conjugating the marking exchanges
+$Z_s$ and $Z_{-s}$ on this fixed variety. Write $A_t$ for their half trace,
+the cycle called $X_t$ in [F, “The Fricke involution and the two cycles”]. Finite pushforward along the
+marking cover gives it over $\mathbf Q(t)$ with coefficients in $\mathbf Z_{(7)}$
+and $\Pi A_t=A_t$. In the notation of [F], the twist by
+$\delta(z)=(5z-729)/(z-5)$ enters the identification $R_{729/z}\simeq E_z^{\delta(z)}$
+used to transport the reciprocal half trace. The direct half trace here uses the
+displayed $R_t$ throughout, including at a nonsplit marking.
+
+Let $U_{\rm dir}$ be the set of $t$ with $t\ne0$,
 $R_t$ nonsingular, and conditions (U2)–(U4) of [F, §2] for the two markings $\pm s$.
 
 **Lemma lem:smooth-locus.** Let $\mathcal K$ be a number field, $v$ a place of
@@ -289,11 +300,27 @@ $3$ or $10$ mod 23, equals $4$ or $1$. For (U4), the lines on which the incidenc
 is defined form an open subscheme of the Fano scheme; it meets the special fibre
 [B, lem:smoothness], and an open subscheme of a flat $\mathcal O_v$-scheme that
 meets the special fibre meets the generic fibre. This is (U2)–(U4) at $t$, and
-$t\ne0$ with $R_t$ nonsingular, so $t\in U_{\rm dir}$. The edge maps extend over
-$\mathcal O_v$ by the Néron mapping property and agree on the special fibre with the
-recipe for the reduced cubic [B, proof of thm:graph-functional, Step 1]. Proper
-pushforward, the zero section, $\Pi$ and the half trace then give the relative cycle.
-$\square$
+$t\ne0$ with $R_t$ nonsingular, so $t\in U_{\rm dir}$.
+
+For each marking, Weil extension gives a morphism from the smooth generic Fano
+surface to $R_t$ agreeing with the edge formula on its incidence open
+[B, def:edge-maps]. The abelian scheme $\mathcal R$ is the Néron model of $R_t$.
+Since $\mathcal S$ is smooth over $\mathcal O_v$, each generic edge map extends
+uniquely to $\mathcal S\to\mathcal R$ [B, thm:graph-functional, Step 1].
+On the incidence open the formulas reduce to those for the cubic with marking
+$\pm3$. The special Fano surface is geometrically connected by Altman–Kleiman,
+*Foundations of the theory of Fano schemes*, Theorem 1.16(i). It is smooth,
+hence geometrically integral, so the incidence open is dense. Separatedness
+therefore identifies the extended and reduced maps on the whole fibre. Subtracting
+the images of the common base line gives the relative based product $f^\flat$.
+
+Define the relative image cycle by $f^\flat_*[\mathcal S]$, with the pushforward
+multiplicity. Smoothness gives $i^![\mathcal S]=[S_{\rm sp}]$ with multiplicity one
+for the special-fibre inclusion $i$. Refined pullback commutes with proper
+pushforward (Stacks Project, Tag 0H4M), so its specialization is $(f^\flat_{\rm sp})_*[S_{\rm sp}]$.
+Thus the incidence complement contributes no extra component. Inversion, the
+relative projector and the half trace over the two markings commute with this
+specialization [B, thm:graph-functional, Steps 1 and 7; F, §2]. $\square$
 
 **Lemma lem:local-23 (Step 7 at a place with completion $\mathbf Q_{23}$).** Let $\mathcal K$,
 $v$, $t$ be as in Lemma lem:smooth-locus, and identify $\mathcal K_v=\mathbf Q_{23}$. Then $R_t$ has good reduction at $v$ with reduction $R_9$, and
@@ -303,19 +330,13 @@ $\mathbf F_{23}$ built from the two reduced marked cubics, $T_{R_t}$ is identifi
 $T_{R_9}$ by reduction, and $\inf\colon H^1(\mathbf F_{23},T_{R_9})\to H^1(\mathbf Q_{23},T_{R_t})$
 is inflation. Moreover $\mathrm{cl}(\bar A_9)\ne0$, so $\operatorname{loc}_v\mathrm{cl}(A_t)\ne0$.
 
-*Proof.* By Lemma lem:smooth-locus the marked cubics, their Fano schemes, $R_t$ and
-the edge maps are smooth over $\mathcal O_v=\mathbf Z_{23}$, with special fibres those
-at $t=9$. The residue $9$ is a nonzero square, so both markings
-lie in $\mathbf Z_{23}$ with residues $\pm3$, and $A_t$ is the half-sum of two cycles
-over $\mathbf Q_{23}$. Specialization from $\mathbf Q_{23}$ to $\mathbf F_{23}$ is
-additive and commutes with proper pushforward [F, proof of lem:persistence, which
-cites Stacks Tag 0H4M]; the correspondence $\Pi$ extends over the abelian scheme
-$\mathcal R^5$ [B, proof of thm:graph-functional, Step 7] and so commutes with
-specialization. Hence the reduction of $A_t$ is $\bar A_9$. Now repeat [B, proof of
-thm:graph-functional, Step 7] over $\mathbf Z_{23}$: the class of the closure
-$\mathcal A$ in $H^6(\mathcal R^5,\mathbf Z_7(3))$ restricts to $\mathrm{cl}(A_t)$ on the
-generic fibre and to $\mathrm{cl}(\bar A_9)$ on the special fibre, the latter restriction
-is an isomorphism by proper base change, and after applying $\Pi$ the two sides are
+*Proof.* Lemma lem:smooth-locus constructs a relative cycle over $\mathbf Z_{23}$
+with generic fibre $A_t$ and special fibre $\bar A_9$. Apply [B, proof of
+thm:graph-functional, Step 7] to its class in $H^6(\mathcal R^5,\mathbf Z_7(3))$.
+Restriction gives $\mathrm{cl}(A_t)$ on the generic fibre and $\mathrm{cl}(\bar A_9)$
+on the special fibre. Proper base change identifies the cohomology of the abelian
+scheme over the henselian ring with that of its special fibre. After applying
+$\Pi$, the generic and special fibre classes lie respectively in
 $H^1(\mathbf Q_{23},T_{R_t})$ and $H^1(\mathbf F_{23},T_{R_9})$ [B, prop:sym5-projector(2)],
 compatibly with inflation. This is the displayed identity. It uses only the
 completion $\mathcal K_v$, so it holds for every number field.
@@ -347,16 +368,19 @@ homologically trivial with $\Pi\beta_N=\beta_N$ (§1), and
 $\mathrm{cl}(\beta_N)=\psi_{N*}\mathrm{cl}(A_{t_N})$ on $G_{F_N}$, with $\psi_{N*}$ a
 $G_{F_N}$-isomorphism $T_{R_{t_N}}\to T$ because the degree is prime to seven.
 
-**Proposition prop:nonvanishing.** For $N\equiv0\pmod3$:
+**Proposition prop:nonvanishing.** For positive $N\equiv0\pmod3$:
 1. $\operatorname{loc}_{P_N}\mathrm{cl}(A_{t_N})\ne0$ in $H^1(\mathbf Q_{23},T_{R_{t_N}})$;
 2. $\operatorname{loc}_{Q'}\mathrm{cl}(A_{t_N})=0$ for every sibling prime $Q'$ of $K_N$.
 
-*Proof.* (1) is Lemma lem:local-23 with $\mathcal K=K_N$, $v=P_N$, using (2) of §4. For (2),
-$N-1\equiv2$, so $t_N$ reduces at $Q'$ to a non-$\mathbf F_{23}$ root $t'$ of $g_{13}$;
-$t_N$ is integral at $Q'$ (root of a monic integral cubic), $R_{t_N}$ has good
-reduction $R_{t'}$ there (Lemma lem:sibling), and $(K_N)_{Q'}=\mathbf Q_{23^2}$. Lemma
-lem:sibling gives $H^1((K_N)_{Q'},T_{R_{t_N}})=0$. No property of the cycle at $Q'$ is
-used. $\square$
+*Proof.* (1) is Lemma lem:local-23 with $\mathcal K=K_N$, $v=P_N$, using (2) of §4.
+At a sibling $Q'$, $t_N$ is integral as a root of a monic integral cubic, and
+reduces to one of the two nonrational roots $t'$ of $g_{13}$. The equation of §5
+over $(K_N)_{Q'}$ reduces coefficient by coefficient to the nonsingular equation
+counted in Lemma lem:sibling. Its $493$ points over $\mathbf F_{529}$ therefore
+give $H^1((K_N)_{Q'},T_{R_{t_N}})=0$ for the target of the direct half trace.
+Only afterwards do we restrict this zero class to the quadratic transport field
+and apply $\psi_{N*}$. This holds for either local square class of $\Delta_N$.
+$\square$
 
 ## 6. Independence
 
@@ -365,14 +389,21 @@ $\gamma$ a codimension-three cycle on $E^5_L$ with coefficients in $\mathbf Z_{(
 $\Pi\gamma=\gamma$. If some positive multiple of $\gamma$ is algebraically equivalent
 to zero over $\overline{\mathbf Q}$, then $\mathrm{cl}(\gamma)=0$ in $H^1(L,V)$.
 
-*Proof.* The first paragraph of the proof of [B, prop:griffiths] uses only that the
-cycles are defined over a number field: over a finite $L'\supset L$ the multiple is
-$\sum\Gamma_{i*}\zeta_i$; the class of $\Pi\Gamma_{i*}\zeta_i$ is the image of a Kummer
-class under a map $H^1(\overline C_i,\mathbf Q_7)(-2)\to\operatorname{Sym}^5V_7(E)(-2)$
-underlying a morphism of Hodge structures of types $(3,2),(2,3)$ into the irreducible
-$\operatorname{Sym}^5H^1(E)$, which has a $(5,0)$ part since $E$ has no complex
-multiplication; so it is zero, and restriction $H^1(L,V)\to H^1(L',V)$ is injective.
-$\square$
+*Proof.* Clear denominators. Over a finite extension $L'/L$, the given multiple
+is a sum $\sum_i\Gamma_{i*}\zeta_i$ of images of degree-zero divisors on smooth
+projective curves $C_i$ [B, proof of prop:griffiths]. Each projected
+correspondence induces
+$$H^1(\overline C_i,\mathbf Q_7)(-2)\longrightarrow
+\Pi H^5(\overline E^5,\mathbf Q_7)=\operatorname{Sym}^5 V_7(E)(-5).$$
+In Betti cohomology the source has types $(3,2),(2,3)$. The target
+$\operatorname{Sym}^5 H^1(E)$ is irreducible as a rational Hodge structure
+because $E$ has no CM, and has a nonzero $(5,0)$ part. The image is thus zero.
+By comparison the displayed map is zero. Twisting both sides by $(3)$ gives
+$H^1(\overline C_i,\mathbf Q_7)(1)\to V$, the map carrying the Kummer class of
+$\zeta_i$ to the rational Abel–Jacobi class of $\Pi\Gamma_{i*}\zeta_i$.
+Hence the class of the multiple vanishes over $L'$. Corestriction composed
+with restriction is $[L':L]$ on $H^1(L,V)$, so $\mathrm{cl}(\gamma)$ vanishes
+over $L$ as well. $\square$
 
 Let $\mathcal S=\{0\}\cup\{N\equiv0\pmod3:\ N\ge N_0\}$, where $N_0\ge3$ is a multiple
 of three with $N_0\ge\ell_0$ for $\ell_0$ as in Lemma lem:transitive. For $N\in\mathcal S$ let
@@ -436,7 +467,10 @@ because $E$ and $\Pi$ are defined over $\mathbf Q$. For $N\in\mathcal S$, $N>0$,
 $W_{<N}$ be the span of all $\tau\beta_n$, $\tau\in G_{\mathbf Q}$, $n\in\mathcal S$,
 $n<N$. Each such cycle is defined over $\mathcal L_{N-1}$, so $G_{\mathcal L_{N-1}}$
 fixes $W_{<N}$ pointwise, and by Proposition prop:moving $\beta_N\notin W_{<N}$.
-The class of $\beta_0=B$ is nonzero [B, prop:griffiths]. Hence
+At $N=0$ the nonzero localization at $23$ in Lemma lem:local-23 gives
+$\mathrm{cl}(B)\ne0$ in $H^1(\mathbf Q,T)$. Lemma lem:torsion-free implies
+its rational class is nonzero, so Lemma lem:aj-alg gives $B\ne0$ in the
+Griffiths group. Hence
 $\{\beta_n:n\in\mathcal S\}$ is linearly independent: in a nontrivial relation, the
 largest index with nonzero coefficient would place that $\beta_N$ in $W_{<N}$, or, if
 that index is $0$, make $B$ zero.
@@ -454,27 +488,29 @@ $\square$
 
 ## 8. Remarks
 
-*Where the difficulty lies.* Nonvanishing along the tower is inherited, not
-recomputed: (2) and Lemma lem:local-23 transfer the single certificate of [B] at 23.
-The step that replaces the quadratic norm argument of [SS, proof of Thm 13.2] is
-Proposition prop:moving, and its only arithmetic input is the point count 493 at the
-sibling primes. The twist characters $\chi_{\Delta_N}$ are present but no independence
-among them is used.
+*The two primes.* At the degree-one prime, (2) and Lemma lem:local-23
+transfer the certificate of [B] at $23$. At its sibling the count $493$ forces
+local vanishing before transport. Proposition prop:moving uses transitivity
+over the earlier fields and global torsion-freeness to turn these local facts
+into independence.
 
-*Generality.* The argument uses four inputs: a non-CM curve over $\mathbf Q$ with a
-rational $\ell$-isogeny, $\ell\ne7$; a good ordinary prime $p\ne7$ at which the
-horizontal $\ell$-isogeny cycle has some period $m$; one nonzero local certificate for a
-cycle of the family at $p$; and a sibling neighbour whose family model has no
-Frobenius eigenvalue one on $\operatorname{Sym}^5T_7(-2)$ modulo seven. Then the
-members at steps divisible by $m$ beyond the Serre level are independent, by the
-same proof.
+*Other fibres.* For rational $u$ integral at $23$ with $u\equiv7\pmod{23}$,
+$z=(5u^2-729)/(u^2-5)\equiv-11$, $w=729/z\equiv9$, and the scale $c=3u/z$
+of $R_w\simeq E_u$ is a unit. Thus the same marked reductions give the same
+nonzero root class at $23$ and the same period-three path and sibling count.
+For smooth fibres of [F] with $E_u$ non-CM and residual image containing
+$\mathrm{SL}_2(\mathbf F_7)$, these observations supply the local inputs to
+the same cubic-tower argument. Non-CM supplies both the Hodge argument and
+an open $3$-adic image for the isogenous $E_w$, and the residual image supplies
+Lemma lem:torsion-free. The permissible initial level may depend on the fibre.
 
 *Notation.* $E'=E_w$ here is not the curve $E'$ of [B, thm:graph-functional, Step 7].
 
 *Trust boundary (detail).* Proved here: §§1, 2, 4, 6, 7 and the deductions in §§3, 5. Imported:
 [B, prop:image, prop:independence, lem:smoothness, lem:models, prop:sym5-projector,
-thm:graph-functional Steps 1 and 7, prop:griffiths], [F, §2, lem:away,
-lem:persistence (specialization step)]. Computational: Lemma lem:crater and the
+thm:graph-functional Steps 1 and 7], [F, §2], Altman–Kleiman, Theorem 1.16(i),
+and Stacks Project, Tag 0H4M. Lemma lem:aj-alg uses the Hodge argument of
+[B, prop:griffiths]. Computational: Lemma lem:crater and the
 count in Lemma lem:sibling, exact and independently replayed. Background: Serre's open
 image theorem, which enters only through the existence of $\ell_0$; an explicit $\ell_0$ would
 make $N_0$ explicit.

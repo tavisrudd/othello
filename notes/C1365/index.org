@@ -58,3 +58,8 @@ Stage 2 (2026-12-05): proof written (notes/C1365/proof.md, Theorem thm:tower), c
 read (notes/C1365/referee-stage2.md: minor revision, about 90% confidence, no fatal or
 serious gap), all referee points addressed.  Report section "Stage 2" in report.org.
 Theorem starts at N_0 >= max(3, l_0), l_0 a Serre level of the 3-adic image of E_w.
+
+Independent reviews (2026-12-05): referee-astra.md and placement-astra.md.
+The referee read the [[file-rev:a5c2a9eeb:notes/C1365/proof.md][pre-revision proof]].
+The revised proof and the responses are in proof.md and report.org, section
+“Independent referee and placement reviews”. The explicit Serre level is pending.
