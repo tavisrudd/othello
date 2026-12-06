@@ -114,9 +114,9 @@
     "declarations": [],
     "objects": "Real regulator and the bounded arithmetic test",
     "hypotheses": "The stated real pairing, Néron period and integral lattices.",
-    "conclusion": "Asks for rationality and exact equality with the recognized center, the absolute dyadic volume and the remaining cycle and dyadic dual indices.",
+    "conclusion": "Open questions on rational identification, the absolute dyadic exponential volume for 176c2 and the remaining cycle and dual indices.",
     "cautions": "Certified proximity does not imply the equality.",
-    "statement_sha256": "566c7a7b8cc68d24fd6652dbc787c135240c68089b1a4c985e2481a541de4d64",
+    "statement_sha256": "daceca214a92fbf7a0a24fab47e6017cca4530efc20638378c7a1316ca605abe",
     "terminal_sha256": null
   },
   "lem:vertical-tests": {
@@ -257,16 +257,6 @@
     "conclusion": "Every horizontal image avoids the generic identity-vertex point, also for a finite union.",
     "cautions": "This bounds support. The vertical arithmetic order is a separate input.",
     "statement_sha256": "09206712d9269c4469f5e566a51751aa108c73ff53db3eb4f3019a2a28d908ef",
-    "terminal_sha256": null
-  },
-  "prop:other-fibre-selmer": {
-    "coverage": "absent",
-    "declarations": [],
-    "objects": "Rational half-traces on the smooth reciprocal fibres at 3/2 and 78/25",
-    "hypotheses": "Good reduction at seven, good graph specializations, and absence of rational invariant seven-power torsion",
-    "conclusion": "Two independent rational seven-adic Selmer classes on each fibre.",
-    "cautions": "Only the lower bounds follow. Both root numbers are positive; analytic vanishing is conjectural.",
-    "statement_sha256": "187f1e06c77166b2782cc6146c939551081b1b833f670df142d59b118a5d5edc",
     "terminal_sha256": null
   },
   "prop:exceptional-marked-classes": {
@@ -696,17 +686,7 @@
     "hypotheses": "PARI/GP 2.17.3 supplies the symmetric-fifth conductor, root number, gamma shifts and bad Euler denominators at 2, 3 and 29. Continuation and the functional equation follow from symmetric-power automorphy.",
     "conclusion": "The certified interval is [-4.251303,4.251293] times 10^(-10) at cutoff 20 billion.",
     "cautions": "Zero belongs to the interval. The exact central order is open. The independent trace checks cover all good primes below the cutoff.",
-    "statement_sha256": "ed7c414e7112119afb25814b497286d6f8bc649b1f7616a1854013f8bd1bdb67",
-    "terminal_sha256": null
-  },
-  "prop:family-selmer": {
-    "coverage": "absent",
-    "declarations": [],
-    "objects": "The two rational half-trace cycle classes in the symmetric-fifth, twist minus two, seven-adic Bloch–Kato Selmer group.",
-    "hypotheses": "Smooth marked open containing u=7; u−7 lies in p Z_p for p=5,23,97 in the progression assertion. Height is max(|a|,b) in primitive coordinates with b positive.",
-    "conclusion": "The named classes are independent throughout the stated progression and for all but O(H^{3/2} log H) rational parameters of height at most H.",
-    "cautions": "The counts order parameters. The conclusion is a rank lower bound; the root numbers and central-value computations for the named examples are separate.",
-    "statement_sha256": "f83cfe36dfe1d34ac4662c3fa58fb1c19368581429818ddab3cf6b5c736e032d",
+    "statement_sha256": "d74e054f70c59ea4c891a92c0b7686dbc6cefda0e83c96dcdb2c56316b58df92",
     "terminal_sha256": null
   },
   "prop:second-height": {
@@ -716,7 +696,7 @@
     "hypotheses": "Probability Haar, primitive Néron periods, split real period lattice, and the local analytic inputs in the preceding central-value proposition.",
     "conclusion": "Exact finite matrix; negative-definite global form with determinant 231288910.339036595154…; positive ordinary second derivative; quotient between 0.0165996662656953503 and 0.0166120275306880102.",
     "cautions": "Order two requires exact central vanishing. The local shape is conditional on rank-two leading-term and finiteness hypotheses. Two different rationals of that shape lie in the interval.",
-    "statement_sha256": "c5ce0a54669800f4c49db23b90d8e83813c5b2d889a5f13f78fdc7262539733b",
+    "statement_sha256": "b4f04cdc71b2a80f10f648f1e3624080c9be3416ec68911bdbe77b0a8d5f0a76",
     "terminal_sha256": null
   }
 }

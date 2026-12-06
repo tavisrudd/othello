@@ -30,6 +30,12 @@ The finite matrix in the family frames is
 
 The geometric specialization and frame arguments are archived in proof/finite.org, proof/small-primes.org, proof/exceptional.org and proof/multiplicative.org. The retained real certificates are real/diagonal.json and real/mixed.json; real/regulator.json records their assembly with the finite terms. proof/real.org records the normalization, differential system and certification argument. The exact comparison is periods/comparison.py with periods/comparison.json and proof/periods.org; proof/comparison-plan.org records the fixed search bound and conditional shape filter. Mathematical statements conditional on the leading-term conjecture remain conditional.
 
+## Proof navigation
+
+The main PDF retains shortened accounts in sections/other-fibres.tex and sections/second-height.tex. The detailed second-fibre arguments remain archived here: [model and frame conventions](proof/model-and-frames.org), [finite geometry](proof/finite.org), [small primes](proof/small-primes.org), [the exceptional place](proof/exceptional.org), [multiplicative reduction](proof/multiplicative.org), [real certification](proof/real.org), and [periods and arithmetic comparison](proof/periods.org). [Comparison scope](proof/comparison-plan.org) records the fixed search bound.
+
+Family independence and the named-fibre lower bound are cited from Tavis Rudd, *Selmer Rank in a Symmetric Fifth-Power Family* (December 2026), Theorem 1.1 and Proposition 5.1, respectively. These replace the former numbered references to the heights paper's family proposition. The archived numerical certificates and detailed height arguments are retained.
+
 ## Repeat the Green integrations
 
 The validated Green implementation and its seed certificates already occur in verification/green/. All nine required files are byte-identical to the inputs used for these endpoints. dependencies.json pins those files; real/inputs.py copies them, relative to its own location, into scratch inside this bundle. No duplicate implementation or Git extraction is used.

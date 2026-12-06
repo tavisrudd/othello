@@ -13,10 +13,11 @@ coordinates by \(96^2,96^3\) to reach \(E:y^2=x^3-3024x-26136\).
 For each marking use the surface with its five based edge maps. In
 each column take the full trace \(V_i\) of the transported surface,
 equivalently the half-trace of the odd difference after projection.
-Proposition 9.1 detects the resulting two classes at this specific fibre.
-Proposition 9.3 spreads the same named classes over the smooth open;
-its density assertion supplies no rank upper bound at this parameter.
-[[file:../../../sections/other-fibres.tex][Family and named-fibre propositions]] ·
+Rudd, /Selmer Rank in a Symmetric Fifth-Power Family/ (December 2026),
+Proposition 5.1 detects the resulting two classes at this specific fibre.
+Theorem 1.1 spreads the same named classes over the smooth open; its
+density assertion supplies no rank upper bound at this parameter.
+[[file:../../../sections/other-fibres.tex][Shortened worked example in the heights paper]] ·
 [[file:../../../verification/family-transfer/certificate.txt][Model and transport]].
 
 Use the product polarization and absolute field-degree convention of the

@@ -646,30 +646,6 @@
       }
     ]
   },
-  "Niziol": {
-    "citation": "Niziol",
-    "pinpoint": "Theorem 3.2, p. 395",
-    "used": "Finite local condition for the rational Abel–Jacobi classes at seven.",
-    "conventions": [
-      {
-        "aspect": "regulator domain",
-        "requirement": "Smooth projective model and a cycle with vanishing geometric generic class.",
-        "matched": "Use the fifth power of the good elliptic model over Z_7, codimension three, then the symmetric-fifth direct summand with twist −2."
-      }
-    ]
-  },
-  "Zywina": {
-    "citation": "Zywina",
-    "pinpoint": "§1.1, Theorem 1.2 (Cohen–Serre), second estimate, n=1 and k=Q",
-    "used": "Count rational specializations with smaller Galois image.",
-    "conventions": [
-      {
-        "aspect": "count and height",
-        "requirement": "Multiplicative height on the affine rational line and a finite splitting group over Q(u).",
-        "matched": "Height is max(|a|,b) for a reduced rational a/b. Use a primitive element of the finite arithmetic affine cover."
-      }
-    ]
-  },
   "SecondDerivative": {
     "citation": "SecondDerivative",
     "pinpoint": "Order-two certificate for the fibre at u=3/2, cutoff 10^10, SHA-256 e77f3a224096730591083ef41cb32ca92f99fbf2350453c7fd0d04aeb1754aae; certified ordinary derivatives report, 5 December 2026.",
@@ -679,6 +655,18 @@
         "aspect": "analytic normalization",
         "requirement": "Uncompleted derivative in the arithmetic variable at s=3, including the scalar term.",
         "matched": "The order-two certificate uses the minimal equation, positive sign and six real gamma shifts of the central-value computation with no vanishing assumption."
+      }
+    ]
+  },
+  "Family": {
+    "citation": "Family",
+    "pinpoint": "Selmer Rank in a Symmetric Fifth-Power Family, December 2026 draft, Theorem 1.1 and Proposition 5.1.",
+    "used": "Selmer rank lower bound in the family and seven-adic independence of the two traces at 3/2.",
+    "conventions": [
+      {
+        "aspect": "cycle normalization",
+        "requirement": "The two rational marked traces with reciprocal scale 3u/z.",
+        "matched": "Proposition 5.1 uses the same ordered direct and reciprocal cycles; it supplies a lower bound on Selmer rank."
       }
     ]
   }

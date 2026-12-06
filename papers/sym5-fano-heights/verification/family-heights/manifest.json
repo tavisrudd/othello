@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 5483,
-    "sha256": "3f44f2ec322423e0ed152302c6e229e94d2c09d558bd4a2e9c5c34d1a4ea5692"
+    "bytes": 6438,
+    "sha256": "285d3329cd7f1042b376a5d5af0775822cf9c640e85628ea251464bed638aace"
   },
   "dependencies.json": {
     "bytes": 2232,
@@ -208,32 +208,32 @@
     "sha256": "808256cb01a717bdfc3c88dacaac9d48efd69e2a0ed0ee3c5b8c0a6d2157e90e"
   },
   "proof/exceptional.org": {
-    "bytes": 12097,
-    "sha256": "f5b332e78647662236b5e3046fafc19e192b8d2e70e1f9767f7e3b7f2728ba3b"
+    "bytes": 12157,
+    "sha256": "27d7e57b1e6ccb20b7fd156a7b2c8e8f34ff3661ee4fd811cf2ee3e58386eac0"
   },
   "proof/finite.org": {
     "bytes": 17222,
     "sha256": "7f13898e0b691ffb71a0491cf30a4dfec32bc33c94ce7e10a617c3126862c98b"
   },
   "proof/model-and-frames.org": {
-    "bytes": 4596,
-    "sha256": "3ae8f2f1808aa65b9a338bb50627063d28055924e2b8cec0af8a1ec0a24d4d97"
+    "bytes": 4673,
+    "sha256": "28a16fd9e0ab3b6fa3d2cd181fcd7cff3aed6d979c4a7cde5da13bdb40f692b6"
   },
   "proof/multiplicative.org": {
     "bytes": 30085,
     "sha256": "451e10100cafc2edbf699adda844dca50d65b37c44122b12361cf80933148e2a"
   },
   "proof/periods.org": {
-    "bytes": 17735,
-    "sha256": "fb8972e4a6499def0f5e220315a8a74ab3465d2280b3cf2d1d93be8b2f42798a"
+    "bytes": 17782,
+    "sha256": "53542fcb8bd7b866329efd941c877fa16356923d9310858d303502fef90c46f3"
   },
   "proof/real.org": {
     "bytes": 13107,
     "sha256": "85b95c2bd83645773fda9b927902858b4eee69d7bc53e7ec3955e7b27336408f"
   },
   "proof/small-primes.org": {
-    "bytes": 10005,
-    "sha256": "15b3e91c8e2d3bff03b09488220359b1a01e0400460ded15701424809b760e7b"
+    "bytes": 10055,
+    "sha256": "0cfa3cf13cb38e2bf727fd1448f8b1ebd2a40928da597951b6b568756737dad5"
   },
   "real/check.py": {
     "bytes": 3595,

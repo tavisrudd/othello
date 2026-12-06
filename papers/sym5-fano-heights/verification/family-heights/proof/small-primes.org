@@ -17,7 +17,8 @@ In column \(B\) use \(\pm27/\sqrt z\) and the reciprocal isomorphism
 with scale \(1/58\). Denote the corresponding full rational surface
 traces on \(E^5\) by \(V_A,V_B\), with proper pushforward multiplicities.
 Their signed projections give the half-traces of the odd differences
-in Proposition 9.1 of the heights paper.
+in Rudd, /Selmer Rank in a Symmetric Fifth-Power Family/ (December 2026),
+Proposition 5.1.
 [[file:../../../sections/other-fibres.tex][Specialized cycles and minimal equation]] ·
 [[file:model-and-frames.org][Transport to the common model]].
 

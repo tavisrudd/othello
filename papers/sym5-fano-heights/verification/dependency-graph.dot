@@ -224,11 +224,6 @@ digraph dependencies {
   "prop:exceptional-tate-closures" -> "GublerTropAnalytic" [label="imports"];
   "prop:exceptional-tate-closures" -> "HolmesMolchoOrecchiaPoiret" [label="imports"];
   "prop:exceptional-tate-closures" -> "MolchoWise" [label="imports"];
-  "prop:family-selmer";
-  "prop:family-selmer" -> "Rudd" [label="imports"];
-  "prop:family-selmer" -> "Niziol" [label="imports"];
-  "prop:family-selmer" -> "Zywina" [label="imports"];
-  "prop:family-selmer" -> "family-transfer" [label="evidence"];
   "prop:fano-saturation";
   "prop:fano-saturation" -> "lem:based-markings" [label="uses"];
   "prop:fano-saturation" -> "prop:local-leading-factors" [label="uses"];
@@ -318,10 +313,6 @@ digraph dependencies {
   "prop:other-fibre-central";
   "prop:other-fibre-central" -> "NewtonThorne" [label="imports"];
   "prop:other-fibre-central" -> "family-central" [label="evidence"];
-  "prop:other-fibre-selmer";
-  "prop:other-fibre-selmer" -> "Rudd" [label="imports"];
-  "prop:other-fibre-selmer" -> "family-graphs" [label="evidence"];
-  "prop:other-fibre-selmer" -> "family-transfer" [label="evidence"];
   "prop:second-height";
   "prop:second-height" -> "prop:gu-reduction" [label="uses"];
   "prop:second-height" -> "prop:exceptional-cup-degree" [label="uses"];
@@ -332,9 +323,8 @@ digraph dependencies {
   "prop:second-height" -> "prop:diagonal-haar" [label="uses"];
   "prop:second-height" -> "prop:mixed-primitive-potential" [label="uses"];
   "prop:second-height" -> "prop:other-fibre-central" [label="uses"];
-  "prop:second-height" -> "prop:other-fibre-selmer" [label="uses"];
+  "prop:second-height" -> "Family" [label="imports"];
   "prop:second-height" -> "DW" [label="imports"];
-  "prop:second-height" -> "BlochKato" [label="imports"];
   "prop:second-height" -> "SecondDerivative" [label="imports"];
   "prop:second-height" -> "family-heights" [label="evidence"];
   "prop:source-diagonal-height";

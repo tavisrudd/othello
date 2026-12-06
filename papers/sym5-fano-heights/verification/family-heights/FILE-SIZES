@@ -1,4 +1,4 @@
-    5483 README.md
+    6438 README.md
     2232 dependencies.json
     5129 derivative/README.md
      872 derivative/certificate.bin
@@ -51,13 +51,13 @@
     2357 periods/native.rs
      680 periods/native.txt
      861 proof/comparison-plan.org
-   12097 proof/exceptional.org
+   12157 proof/exceptional.org
    17222 proof/finite.org
-    4596 proof/model-and-frames.org
+    4673 proof/model-and-frames.org
    30085 proof/multiplicative.org
-   17735 proof/periods.org
+   17782 proof/periods.org
    13107 proof/real.org
-   10005 proof/small-primes.org
+   10055 proof/small-primes.org
     3595 real/check.py
      810 real/diagonal.json
      626 real/inputs.py

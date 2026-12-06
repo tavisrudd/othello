@@ -26,7 +26,8 @@ fivefold, denoted by \(\eta\). The finite contribution in a frame \(F\)
 of \(D_{ij}\) is \(v_\eta(F)\log(11)/(2N)\).
 [[file:model-and-frames.org][Model and trace conventions]] ·
 [[file:../../../sections/finite.tex][Heights paper, Proposition 2.1]] ·
-[[file:../../../sections/other-fibres.tex][Proposition 9.1]].
+Rudd, /Selmer Rank in a Symmetric Fifth-Power Family/ (December 2026),
+Proposition 5.1 supplies named-fibre independence.
 
 The following family inputs are imported from the heights paper.
 

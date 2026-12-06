@@ -227,7 +227,8 @@ Seven-adic independence is proved; a rank upper bound is open.
   independent modulo seven and global seven-primary invariant
   torsion vanishes. In rank two they give I₇=1 by reduction of
   the integral finite lattice. The discrete seven-primary group
-  could still be nonzero. [[file:../../../sections/other-fibres.tex][Named-fibre independence]].
+  could still be nonzero. Named-fibre independence is Rudd, /Selmer Rank in a Symmetric
+  Fifth-Power Family/ (December 2026), Proposition 5.1.
 
 Thus 12 divides I, 7 does not divide I, and J=2^j₂ 5^j₅ with
 0≤j₂,j₅≤2 by the elementary divisors (1,5,10,10,5,1). The lower
