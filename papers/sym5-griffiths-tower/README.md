@@ -1,10 +1,12 @@
 # An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193)
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_griffiths_tower.pdf) · [TeX source](sym5_griffiths_tower.tex) · [Verification guide](verification/README.md)
 
-We prove that the symmetric-fifth summand of the rational Griffiths group of the fifth power of the elliptic curve $176\mathrm{c}2$ is infinite-dimensional over each of the base fields $\overline{\mathbf Q}$ and $\mathbf C$. We construct independent codimension-three cycles at depths $3,6,9,\ldots$ in a tower of $3$-isogenies. The depth-$N$ cycle is defined over a field of degree at most $2\cdot3^N$ with solvable Galois closure.
+**We prove that the symmetric-fifth summand of the rational Griffiths group of the fifth power of the elliptic curve $`176\mathrm{c}2`$ is infinite-dimensional over each of the base fields $`\overline{\mathbf Q}`$ and $`\mathbf C`$.** We construct independent codimension-three cycles at depths $`3,6,9,\ldots`$ in a tower of $`3`$-isogenies. The depth-$`N`$ cycle is defined over a field of degree at most $`2\cdot3^N`$ with solvable Galois closure.
 
 One prime over 23 sees the nonzero integral Abel–Jacobi class of the original Fano cycle. At a second prime the root curve has 493 points over the quadratic residue field and the local cohomology group vanishes. A Galois element fixing the earlier cycles exchanges the primes and moves the new class.
 
@@ -23,7 +25,9 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve*, December 2026.
+Tavis Rudd, *An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve*, draft, December 2026, DOI
+[10.5281/zenodo.24886193](https://doi.org/10.5281/zenodo.24886193). The repository
+is `tavisrudd/sym5-griffiths-tower` on GitHub.
 
 ## License
 
