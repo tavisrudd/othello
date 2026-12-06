@@ -160,6 +160,13 @@ any decision waiting on Tavis.
   they cannot handle: new proof steps, gate-deciding arguments and
   full-context work stay with the worker (or astra); sol/terra get only
   bounded, checkable work, verified by the worker.
+- 2026-12-05: no process details anywhere in a paper or README (style
+  guide "No process details"): no reviewers, drafts, forecasts,
+  registration timing, corrected-mistake history. Process records stay in
+  notes/. Before any first export or release, read the abstract and README
+  lede against the style guide's abstract diagnostic, and grep the paper for
+  process words (reviewer, forecast, registered, fixed before, draft).
+  Checkers must never pin process phrases.
 - 2026-12-05: anyone (worker or sub-agent) responding to cold-reader or
   referee feedback reads papers/style-guide.md completely first and
   conforms to it; put this in every such brief. The AI assistance
