@@ -32,7 +32,9 @@ On the same parameters, apart from finitely many curves with complex
 multiplication, none of which lies in the progression, no nontrivial
 rational combination of the two cycles is algebraically equivalent to
 zero. The Griffiths group of codimension-three cycles on the complex fifth
-power therefore has rank at least two on these fibres.
+power therefore has rank at least two on these fibres, and the two cycles
+remain independent modulo algebraic equivalence on the geometric generic
+fibre.
 \end{abstract}
 
 \section{Two classes across the family}
@@ -43,8 +45,10 @@ Set \(z=(5u^2-729)/(u^2-5)\), \(w=729/z\), and \(d=z-5\). We study the elliptic 
 \]
 over the rational parameter line. The reciprocal parameters \(z,w\)
 supply two Fano surface cycles \(A_u,B_u\) on \(E_u^5\)
-(Section~\ref{sec:cycles}). Write \(U\) for the open locus of their
-smooth marked construction, defined there. It contains \(7\) and \(3/2\) and has finite complement. Use the covariant Tate module and put
+(Section~\ref{sec:cycles}). Write \(U\subset\mathbb A^1_\Q\) for the
+open set on which their construction is smooth, defined by conditions
+(U1)--(U4) of Section~\ref{sec:cycles}. It contains \(7\) and \(3/2\)
+and has finite complement. Use the covariant Tate module and put
 \[
  T_u=\Sym^5 T_7(E_u)(-2),\qquad
  V_u=T_u\otimes_{\Z_7}\Q_7,\qquad M_u=T_u/7T_u .
@@ -73,12 +77,16 @@ for the Symmetric Fifth Power of an Elliptic Curve}~\cite{Rudd},
 the fibre at \(u=7\) gives two cycles on the fifth power of 176c2.
 At 23 one cycle has a nonzero graph evaluation and the other has zero
 evaluation; at 97 their roles are reversed. These two measurements persist
-in congruence disks. To pass from disks to density one, we record the
+in congruence disks, because the graph evaluation of that paper is a
+formula in the reduced marked cubics, and every parameter of a disk has
+the same reduced cubics (Lemma~\ref{lem:persistence}). To pass from disks to density one, we record the
 two cycle classes as translations in a finite affine group. Hilbert
 irreducibility preserves the whole group for most parameters, and hence
 preserves the obstruction to a relation. The varying curves have
 \(j=(z+27)(z+243)^3/z^3\), so even the progression supplies infinitely
-many distinct \(j\)-invariants.
+many distinct \(j\)-invariants. The parameter \(z\) is the Hauptmodul
+of \(X_0(3)\), and \(z\mapsto w\) is its Fricke involution
+(Remark~\ref{rem:fricke}).
 
 The Selmer independence also controls the cycles modulo algebraic
 equivalence. Write \(\operatorname{Griff}^3\) for codimension-three cycles
@@ -99,7 +107,15 @@ two. This holds on the smooth locus of the progression \(7+11155\Z\), at
 The proof is the argument of \cite[Proposition~5.3]{Rudd} for the fibre
 at \(u=7\), run on each fibre (Section~\ref{sec:griffiths}). It uses
 only the lower bound on the Selmer group, which is what this paper
-proves, together with the absence of complex multiplication.
+proves, together with the absence of complex multiplication. Since the
+progression is infinite, a specialization argument transfers the
+statement to the geometric generic fibre. Let \(\bar\eta\) be a
+geometric point over the generic point of \(U_\C\).
+
+\begin{theorem}\label{thm:generic-griffiths}
+No nontrivial rational combination of \(A_{\bar\eta},B_{\bar\eta}\) is
+algebraically equivalent to zero on \(E^5_{\bar\eta}\).
+\end{theorem}
 
 \section{The rational cycles}\label{sec:cycles}
 We recall the construction in \cite[\S2]{Rudd} and extend it over the
@@ -141,21 +157,6 @@ factors by the degree-three isogeny \(R_z\to E_u\) normalized on
 is the twist factor in \cite[Lemma 2.2]{Rudd}. Denote the resulting
 codimension-three cycles by \(A_u,B_u\), respectively.
 
-Take \(U\subset\mathbb A^1_{\Q}\) where \(z,w,c\) are finite and
-invertible, the four marked cubics, their conic discriminant covers
-and root elliptic curves and the target are smooth, and each incidence
-formula has a nonempty defining chart. These are open conditions.
-Over each local ring of the smooth marking curve on this locus the
-smooth Fano scheme maps to the good elliptic scheme: the generic edge
-map extends by the N\'eron mapping property and agrees on the incidence
-chart with the stated fibre map \cite[proof of Lemma 3.3]{Rudd}.
-The extensions glue by uniqueness. Both transports extend, since their
-kernel or scale extends there. Thus proper pushforward, the zero section,
-the projector and the finite marking trace give relative cycles on
-\(E_U^5\). The four marked reductions at 23 in \cite[Lemmas 3.7--3.8]{Rudd}
-verify the conditions at \(7\); the good marked reductions in
-Section~\ref{sec:example} do the same at \(3/2\).
-
 On a geometric fibre \(\pi_1^{\otimes5}\) selects degree five.
 Permuting the five odd-degree factors contributes the Koszul sign, so
 the signed average selects the ordinary symmetric fifth. Since
@@ -164,7 +165,147 @@ twist three is \(T_u\). In particular the degree-six geometric cycle
 class vanishes. All denominators in the traces and projector are
 units at seven, giving integral Abel--Jacobi classes in \(H^1(\Q,T_u)\).
 
+\paragraph{The open set \(U\).}
+For a marking \(h\) put \(t=6/(h-1)\), so that the cubic above is
+\(p_3+t\,g_3=0\) in the notation of \cite[\S2.1]{Rudd}, and let \(f_h\)
+be the cubic polynomial and \(D_h\colon y^2=f_h(x^2)\) the curve of
+lines over the conic component of the discriminant
+\cite[\S2.3]{Rudd}. Let \(U\subset\mathbb A^1_\Q\) be the set of
+parameters \(u\) satisfying:
+\begin{enumerate}
+\item[(U1)] \(u(u^2-5)(5u^2-729)(u^2-27)\ne0\);
+\item[(U2)] for each of the four markings \(h\) over \(u\), \(h\ne1\),
+  \(h^2\ne-3\) and \(t^2+3t+9\ne0\);
+\item[(U3)] each marked cubic is smooth, and each \(f_h\) is separable
+  with nonzero constant term, so that \(D_h\) is nonsingular;
+\item[(U4)] for each marking, the incidence recipe of
+  \cite[Definition~2.3]{Rudd} is defined at some point of \(S_h\): some
+  line on the cubic misses the base line, its projection meets the conic
+  in two distinct points, and over each of them it meets exactly one of
+  the two residual lines.
+\end{enumerate}
+By (U1), \(z,w\) and \(c\) are finite and invertible. Since
+\(z-5=-704/(u^2-5)\), \(729-5z=704u^2/(u^2-5)\) and
+\(z+27=32(u^2-27)/(u^2-5)\), the discriminants of \(R_z\), \(R_w\) and
+\(E_u\) do not vanish. Condition (U2) makes the scalars \(t\),
+\(t^2+3t+9\) and \(18(h^2+3)/(h-1)\) of the recipe finite and nonzero.
+
+These conditions are open. Over the complement of the zeros in (U1),
+the marking curve \(s^2=z\) is finite \'etale of degree two, and (U2) is
+a nonvanishing condition on it. The singular locus of the family of
+marked cubics is closed and proper over the marking curve, and the
+discriminant and constant term of \(f_h\) are regular functions, so
+(U3) is open. Where (U1)--(U3) hold, the relative Fano scheme is smooth
+and projective over the marking curve: over each local ring it is the
+Fano scheme of a smooth cubic over a field or a discrete valuation ring
+\cite[proof of Theorem~3.2, Step~1]{Rudd}. The lines satisfying (U4)
+form an open subscheme of it, whose image under the smooth, hence open,
+structure map is open. Finally the marking curve is finite over the
+parameter line, so the image of the closed failure locus is closed.
+
+At \(7\) the markings lie in \(\Q(\sqrt{-11})\) and at \(3/2\) in real
+quadratic fields, while \(t^2+3t+9\) has its roots in
+\(\Q(\sqrt{-3})\); this gives (U1) and (U2). Conditions (U3) and (U4)
+hold at \(7\) because they hold for the four marked reductions at 23
+\cite[Lemma~3.7]{Rudd}: a smooth reduction forces a smooth generic
+fibre, and an open subscheme of a flat model that meets the special
+fibre also meets the generic fibre. The good marked reductions at 167
+and 223 in Section~\ref{sec:example} do the same at \(3/2\).
+
+\paragraph{Relative cycles.}
+Over each local ring of the marking curve above \(U\), the smooth Fano
+scheme maps to the good elliptic scheme: the generic edge map extends by
+the N\'eron mapping property and agrees on the incidence chart with the
+stated fibre map \cite[proof of Theorem~3.2, Step~1]{Rudd}. The
+extensions glue by uniqueness. Both transports extend, since their
+kernel or scale extends there. Thus proper pushforward, the zero
+section, the projector and the finite marking trace give relative cycles
+on \(E_U^5\).
+
+\begin{remark}[The family over \(X_0(3)\)]\label{rem:fricke}
+Let \(t(\tau)=(\eta(\tau)/\eta(3\tau))^{12}\), the standard Hauptmodul
+of \(\Gamma_0(3)\). Then
+\[
+ j(\tau)=\frac{(t+27)(t+243)^3}{t^3},\qquad
+ j(3\tau)=\frac{(t+27)(t+3)^3}{t},
+\]
+and \(\eta(-1/\tau)=\sqrt{\tau/i}\,\eta(\tau)\) gives
+\(t(-1/(3\tau))=729/t(\tau)\), so the Fricke involution acts by
+\(t\mapsto729/t\). Each difference of the two sides of a displayed
+identity is a rational function of \(t\) with poles only at the cusps
+\(t=\infty\) and \(t=0\), of bounded order. Its \(q\)-expansion is
+therefore determined by finitely many coefficients, and these vanish.
+Thus \(j(E_u)\) and \(j(R_z)\) are the two \(j\)-invariants of the point
+\(t=z\) of \(X_0(3)\), and \(\phi_z\) is a three-isogeny between them.
+The reciprocal parameter \(w=729/z\) is the Fricke image of \(z\); the
+two closed forms of \(j\) are exchanged by \(z\mapsto729/z\). The
+coefficient check is an exact computation in the accompanying
+verification files, as are the two identities below. The
+identity \((5z-729)/(z-5)=u^2\) shows that the parameter line is the
+double cover of \(X_0(3)\) branched over the Fricke pair \(z=5,\
+729/5\). On this cover the twisting factor
+\(9(5z-729)/(z^2(z-5))\) of \cite[Lemma~2.2]{Rudd} equals \(c^2\), with
+\(c=3u/z\), so the reciprocal transport is defined over \(\Q(u)\).
+\end{remark}
+
 \section{Local conditions and the progression}
+The Selmer conditions away from seven are empty for every fibre, and at
+seven they follow from good reduction. The residual classes are then
+detected by the graph functional of \cite{Rudd}, whose values at 23 and
+97 depend only on reductions.
+
+\begin{lemma}\label{lem:away}
+Let \(E'\) be an elliptic curve over \(\Q\) and
+\(V'=\Sym^5V_7(E')(-2)\). Then \(H^1(\Q_p,V')=0\) for every prime
+\(p\ne7\), and \(H^1(\mathbf R,V')=0\).
+\end{lemma}
+\begin{proof}
+The real case holds because a group of order two has no higher
+cohomology in a \(\Q_7\)-vector space. Let \(p\ne7\). By the semistable
+reduction theorem \cite[Proposition~VII.5.4]{SilvermanAEC} there is a
+finite extension \(L\) of \(\Q_p\), with residue field of \(q\)
+elements, over which \(E'\) has good or split multiplicative reduction.
+We show \(H^0(L,V')=0\).
+
+If the reduction over \(L\) is good, \(V_7(E')\) is unramified and the
+arithmetic Frobenius has eigenvalues \(\alpha,\beta\) of complex
+absolute value \(q^{1/2}\). Its eigenvalues on \(V'\) are
+\(\alpha^i\beta^{5-i}q^{-2}\), of absolute value \(q^{1/2}\ne1\).
+
+If the reduction is split multiplicative, Tate's uniformization
+\cite[Chapter~V]{SilvermanAdvanced} gives an exact sequence
+\(0\to\Q_7(1)\to V_7(E')\to\Q_7\to0\) on which inertia acts through a
+nontrivial unipotent map, since the Tate parameter has positive
+valuation. A generator of the image of tame inertia acts on
+\(\Sym^5V_7(E')\) by a single unipotent Jordan block of size six. The
+inertia invariants are therefore the line \(\Q_7(1)^{\otimes5}\), and
+in \(V'\) this line is \(\Q_7(3)\). The arithmetic Frobenius acts on it
+by \(q^3\ne1\).
+
+In both cases \(H^0(\Q_p,V')\subset H^0(L,V')=0\). The Weil pairing
+gives \(V_7(E')^\vee\cong V_7(E')(-1)\), hence
+\(V'^\vee(1)\cong\Sym^5V_7(E')(-5+2+1)=V'\). Local duality gives
+\(H^2(\Q_p,V')\cong H^0(\Q_p,V'^\vee(1))^\vee=0\), and the local Euler
+characteristic of \(V'\) is zero because \(p\ne7\). Hence
+\(H^1(\Q_p,V')=0\).
+\end{proof}
+
+At every finite \(p\ne7\) the Bloch--Kato condition is therefore
+empty. At seven we use Nizio{\l}'s theorem \cite[Theorem~3.2]{Niziol}.
+Its hypotheses are: \(\mathcal V\) is a complete discrete valuation ring
+whose fraction field \(K\) has characteristic zero and whose residue
+field is perfect of characteristic \(p\), and \(\mathcal X\) is a smooth
+projective scheme over \(\mathcal V\). Its conclusion is that for every
+\(i\) the cycle class map on homologically trivial cycles of
+codimension \(i\) on \(\mathcal X_K\), with rational coefficients, takes
+values in
+\(H^1_f(G_K,H^{2i-1}_{\et}(\mathcal X_{\overline K},\Q_p(i)))\). The
+statement and the standing assumptions of \cite[\S\S1--2]{Niziol}
+impose no bound relating \(p\) to the dimension of \(\mathcal X\) or to
+\(i\). We apply it with \(p=7\), \(\mathcal V=\Z_7\), \(\mathcal X\) a
+fifth power of a smooth Weierstrass model, of relative dimension five,
+and \(i=3\).
+
 \begin{lemma}\label{lem:local}
 Every \(E_u\) for \(u\in U(\Q)\) has good reduction at seven. Both
 rational cycle classes lie in \(H^1_f(\Q,V_u)\).
@@ -180,15 +321,18 @@ Indeed, if \(7\nmid b\), their vanishing would make respectively
 for \(E_u\). Its discriminant \(2^{12}3^{12}z^3(z+27)^2(d')^6\)
 is a unit, including for denominators divisible by seven.
 
-Take the closures of the cycles on the smooth projective fifth power
-of this model over \(\Z_7\), with rational coefficients, and apply
-the relative projector. Their geometric generic cycle classes vanish.
-The good-reduction regulator theorem \cite[Theorem 3.2]{Niziol}
-places their Abel--Jacobi classes in the finite subgroup for
-\(H^5_{\et}(\overline E_u^5,\Q_7(3))\), hence in its direct summand
-for \(V_u\). At every finite \(p\ne7\), including primes of bad reduction,
-\(H^1(\Q_p,V_u)=0\) by \cite[Proposition 4.1(1)]{Rudd}. The first
-cohomology at the real place vanishes since two is invertible.
+This Weierstrass model is a closed subscheme of \(\mathbf P^2_{\Z_7}\),
+so its fifth power \(\mathcal X\) is smooth and projective over
+\(\Z_7\), as Nizio{\l}'s theorem requires. The cycles \(A_u,B_u\) are
+homologically trivial with rational coefficients, since their
+geometric cycle classes lie in \(\Pi H^6=0\)
+(Section~\ref{sec:cycles}). Their restrictions to \(G_{\Q_7}\) are the
+classes of the same cycles over \(\Q_7\), which Nizio{\l}'s theorem
+places in \(H^1_f\) of \(H^5_{\et}(\overline E{}_u^5,\Q_7(3))\). The
+projector \(\Pi\) is defined over \(\Z_7\) and acts by a map of
+crystalline representations, and \(H^1_f\) is functorial, so the
+classes lie in the summand \(H^1_f(\Q_7,V_u)\). At the other places
+Lemma~\ref{lem:away} applies with \(E'=E_u\).
 \end{proof}
 
 \begin{lemma}\label{lem:integral}
@@ -205,24 +349,125 @@ of seven. Reduction would contradict the hypothesis. Apply
 Lemma~\ref{lem:local}.
 \end{proof}
 
-For a prime of good reduction \(p\not\equiv1\pmod7\) with
-\(7\parallel\#E_u(\F_p)\), the graph functional of
-\cite[Theorem 3.2]{Rudd} measures an integral projected cycle modulo
-seven. It intersects the reduction with the Frobenius graphs in
-two disjoint pairs of slots and sums the resulting zero-cycle in the
-last elliptic factor, taking its seven-primary component. A
-prime-to-seven isogeny \(\phi\) transports the value by
-\((\deg\phi)^2\phi\).
+\paragraph{The graph functional.}
+We use the following theorem of \cite{Rudd} without change. Let \(p\)
+be a prime outside \(\{2,3,5,7,11\}\) and \(\F_7\) the coefficient
+field. An elliptic curve \(R\) over \(\F_p\) is \emph{eligible} if
+\(\#R(\F_p)=7m\) with \(7\nmid m\) and \(p\not\equiv1\pmod7\); then
+\(R(\F_p)[7]\) is cyclic of order seven. Let \(F\) be the
+\(p\)-power Frobenius and \(\Gamma^{12},\Gamma^{34}\) the pullbacks to
+\(R^5\) of its graph along the projections to the factors \((1,2)\) and
+\((3,4)\). For a codimension-three cycle \(Y\) on \(R^5\) with
+coefficients in \(\Z_{(7)}\), let \(\lambda_p(Y)\in R(\F_p)[7]\) be the
+sum in the group \(R(\F_p)\otimes\Z_{(7)}=R(\F_p)[7]\) of the
+pushforward to the fifth factor of the zero-cycle class
+\(Y\cdot\Gamma^{12}\cdot\Gamma^{34}\)
+\cite[Definition~3.1]{Rudd}.
 
-For \(u\equiv7\pmod{p\Z_p}\) at \(p=23,97\), the denominators of
-\(z,w,c\) are units and the marked models reduce to those at \(u=7\). The pairs of
-markings for \((z,w)\) reduce respectively to
-\((\{\pm9\},\{\pm3\})\) at 23 and
-\((\{\pm38\},\{\pm39\})\) at 97. These simple roots, the based maps,
-the normalized isogeny and the reciprocal scale give the same special
-cycles with their multiplicities. In particular smoothness, the chord
-charts and graph eligibility follow from the measured fibre. In its
-target generators the values are \cite[Proposition 3.9]{Rudd}
+\begin{theorem}[{\cite[Theorem~3.2]{Rudd}}]\label{thm:graph}
+\leavevmode
+\begin{enumerate}
+\item Let \(E'\) be an elliptic curve over \(\Q\) with good eligible
+  reduction at \(p\), and \(T'=\Sym^5T_7(E')(-2)\). There is a
+  homomorphism \(\Lambda_p\colon H^1(\Q,T')\to E'(\F_p)[7]\), factoring
+  through \(H^1(\Q,T')\otimes\F_7\), such that
+  \(\Lambda_p(\AJ(Y))=\lambda_p(\overline Y)\) for every
+  codimension-three cycle \(Y\) on \(E'^5\) over \(\Q\) with
+  coefficients in \(\Z_{(7)}\) and \(\Pi Y=Y\), where \(\overline Y\) is
+  the reduction of \(Y\) at \(p\).
+\item If \(\phi\colon R\to R'\) is an isogeny of eligible curves over
+  \(\F_p\) of degree prime to seven, then
+  \(\lambda_p((\phi^{\times5})_*Y)=(\deg\phi)^2\phi(\lambda_p(Y))\) for
+  every such \(Y\) on \(R^5\) with \(\Pi Y=Y\).
+\item Let \(h\) be a marking in a number field, integral at a place
+  \(v\) over \(p\) with residue field \(\F_p\), such that the reduction
+  of the marked cubic at \(v\) is smooth, the reductions of \(D_h\) and
+  of \(R_{h^2}\) are nonsingular, and the reduction of \(R_{h^2}\) is
+  eligible. Let \(S\) be the Fano surface of the reduced cubic, \(G\) a
+  generator of \(R_{h^2}(\F_p)[7]\), and \(\log_G\) the projection to
+  the seven-primary part followed by the discrete logarithm. For
+  \(g\in A_5\) and \(0\le i\le4\) put
+  \[
+   \sigma_{g,i}=\sum_{L\in S(\overline\F_p),\ gF(L)=L}f_{i5}(L),\qquad
+   b_{g,i}=\sum_{g'\in A_5}c_{g'}\log_G\sigma_{g'g,i},
+  \]
+  where \(c_{g'}\in\Z[1/60]\) are the coefficients of the idempotent
+  \(1-e_1-e_W\) of \(\F_7[A_5]\) \cite[equation~(5)]{Rudd}. Then
+  \[
+   \log_G\lambda_p(\overline Z_h)=8\sum_{g,i}\kappa_{g,i}b_{g,i}
+  \]
+  for every solution \(\kappa\) over \(\F_7\) of the linear system of
+  \cite[equation~(6) and Theorem~3.2(3)]{Rudd}, which depends only on
+  \(p\bmod7\).
+\end{enumerate}
+\end{theorem}
+
+In part (3) the maps \(f_{i5}\) are the edge maps of the reduced cubic,
+given by the incidence recipe on the chart of (U4)
+\cite[proof of Theorem~3.2, Step~1]{Rudd}. Every input of the formula is
+thus determined by the reductions of the marked cubic and of
+\(R_{h^2}\), the residue of \(p\) modulo seven, and the choice of \(G\).
+This is why the graph values persist on congruence disks.
+
+\begin{lemma}\label{lem:persistence}
+Let \(p\in\{23,97\}\) and \(u\in U(\Q)\) with \(u-7\in p\Z_p\). Then
+\(E_u\) has good eligible reduction at \(p\), equal to that of \(E_7\),
+and
+\[
+ \Lambda_p(\AJ(A_u))=\Lambda_p(\AJ(A_7)),\qquad
+ \Lambda_p(\AJ(B_u))=\Lambda_p(\AJ(B_7))
+ \quad\text{in }E_7(\F_p)[7].
+\]
+\end{lemma}
+\begin{proof}
+\emph{Reductions.} At \(u=7\) the numbers \(u\), \(u^2-5=44\),
+\(5u^2-729=-484\) and \(u^2-27=22\) are units at 23 and 97. Hence
+\(z,w,c\) are units of \(\Z_p\) at \(u\), with the residues of
+\(z=-11\), \(w=-729/11\) and \(c=-21/11\). The Weierstrass coefficients
+of \(E_u\), \(R_z\) and \(R_w\) are polynomials in \(z\) or \(w\) with
+integer coefficients, so these curves have the same reductions as at
+\(u=7\), which are good and eligible: \(\#E_7(\F_p)=21,105\) and
+\(p\equiv2,6\pmod7\) \cite[\S3.3]{Rudd}. The isogeny \(\phi_z\) is given
+by V\'elu's formulas, whose coefficients are polynomials in \(z\) over
+\(\Z[1/6]\), and the reciprocal transport has unit scale \(c\). Both
+extend over \(\Z_p\) and reduce to the maps at \(u=7\).
+
+The residue of \(z\) is a nonzero square, \(-11\equiv9^2\pmod{23}\) and
+\(-11\equiv38^2\pmod{97}\). By Hensel's lemma both roots of \(s^2=z\)
+lie in \(\Z_p\), with residues \(\pm9\) and \(\pm38\); then \(r=27/s\)
+has residues \(\pm3\) and \(\pm39\). Each marked cubic at \(u\) is
+therefore defined over \(\Z_p\), and its reduction is the reduction of
+the corresponding marked cubic at \(u=7\). For those reductions the
+smoothness, nonsingularity and chart conditions are
+\cite[Lemma~3.7]{Rudd}.
+
+\emph{Graph values on the root curves.} By the preceding paragraph,
+Theorem~\ref{thm:graph}(3) applies to each of the four markings at
+\(u\) and at \(u=7\), with the same reduced data. Hence
+\(\lambda_p(\overline Z_h)\) at \(u\) equals \(\lambda_p(\overline Z_h)\)
+at \(u=7\) for each marking residue.
+
+\emph{Trace and transport.} Over \(\Q_p\) both markings of each source
+are rational, so \(A_u\) is the pushforward along
+\(\phi_z^{\times5}\) of \(\tfrac12(Z_s+Z_{-s})\), and \(B_u\) the
+pushforward along the reciprocal transport of \(\tfrac12(Z_r+Z_{-r})\).
+Specialization from \(\Q_p\) to \(\F_p\) is additive and commutes with
+proper pushforward along morphisms of \(\Z_p\)-schemes
+\cite[Tag~0H4M]{Stacks}; this is the step used at \(u=7\) in
+\cite[proof of Proposition~3.9]{Rudd}. Theorem~\ref{thm:graph}(2) then
+expresses \(\lambda_p(\overline A_u)\) as
+\(9\,\overline\phi_z\) applied to the half-sum of the two root values,
+and \(\lambda_p(\overline B_u)\) as the reduced reciprocal transport of
+its half-sum. Each ingredient is the same as at \(u=7\), and
+Theorem~\ref{thm:graph}(1) identifies these values with
+\(\Lambda_p(\AJ(A_u))\) and \(\Lambda_p(\AJ(B_u))\).
+\end{proof}
+
+\begin{proof}[Proof of the progression in Theorem~\ref{thm:family-selmer}]
+Let \(u\in U(\Q)\) with \(u-7\in p\Z_p\) for \(p=5,23,97\). By
+Lemma~\ref{lem:persistence}, the values at \(u\) are those at \(u=7\),
+which in fixed generators of \(E_7(\F_p)[7]\) are
+\cite[Proposition~3.9]{Rudd}
 \[
 \begin{array}{c|r|cc}
 p&\#E_u(\F_p)& A_u&B_u\\\hline
@@ -230,14 +475,18 @@ p&\#E_u(\F_p)& A_u&B_u\\\hline
 97&105&3&0
 \end{array}
 \]
-Since the determinant is \(-3\ne0\) in \(\F_7\), the two classes are
-independent in \(H^1(\Q,T_u)/7\), which injects into \(H^1(\Q,M_u)\).
-At \(u\equiv7\pmod{5\Z_5}\) the elliptic model has the same good
+The determinant is \(-3\ne0\) in \(\F_7\), and \(\Lambda_{23}\),
+\(\Lambda_{97}\) factor through \(H^1(\Q,T_u)\otimes\F_7\). So the two
+classes are independent in \(H^1(\Q,T_u)/7\), which injects into
+\(H^1(\Q,M_u)\) by the cohomology sequence of multiplication by seven.
+At \(u\equiv7\pmod{5\Z_5}\) one has \(u^2-5\equiv4\) and
+\(z\equiv-11\pmod5\), so the elliptic model has the same good
 reduction as at \(u=7\). The elliptic trace there is \(-3\) and
 \(\det(1-F_5\mid M_u)=1\bmod7\) for arithmetic Frobenius
-\cite[check following Lemma 4.3]{Rudd}. Thus \(M_u^{G_{\Q}}=0\).
+\cite[check following Lemma~4.3]{Rudd}. Thus \(M_u^{G_{\Q}}=0\).
 Lemma~\ref{lem:integral} proves the progression in
 Theorem~\ref{thm:family-selmer}, since \(5\cdot23\cdot97=11155\).
+\end{proof}
 
 \section{Density by parameter height}\label{sec:density}
 To detect a relation after specialization one needs the action on the
@@ -417,16 +666,7 @@ and at \(3/2\), and removes only finitely many further parameters, so the
 exceptional count of Theorem~\ref{thm:family-selmer} stands.
 \end{proof}
 
-The same specialization gives the geometric generic fibre. Let \(\eta\)
-be the generic point of \(U_\C\) and \(\bar\eta\) a geometric point over
-it.
-
-\begin{proposition}\label{prop:generic-griffiths}
-No nontrivial rational combination of \(A_{\bar\eta},B_{\bar\eta}\) is
-algebraically equivalent to zero on \(E^5_{\bar\eta}\).
-\end{proposition}
-
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:generic-griffiths}]
 A relation is defined over the function field of a smooth curve \(C'\)
 finite over an open of \(U_\C\). Spread it over a dense open
 \(C'^0\subset C'\) on which the data form flat families. The image of

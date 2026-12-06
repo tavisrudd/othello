@@ -1,4 +1,4 @@
-1709	README.md
+2189	README.md
 1868	check-manuscript.py
 2541	cm-exclusion.py
 742	cm-exclusion.txt
@@ -48,6 +48,8 @@
 909	family-transfer/certificate.txt
 4993	family-transfer/check.py
 195	family-transfer/replay.sh
+4493	fricke-hauptmodul.py
+337	fricke-hauptmodul.txt
 1532	progression-inputs/README.md
 690	progression-inputs/SHA256SUMS
 137	progression-inputs/byte-counts.tsv
@@ -59,6 +61,6 @@
 3668	progression-inputs/native.rs
 3194	progression-inputs/native.txt
 806	progression-inputs/replay.sh
-558	replay.sh
+622	replay.sh
 415	seed-inputs.py
 98	seed-inputs.txt

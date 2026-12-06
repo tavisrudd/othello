@@ -1,0 +1,5 @@
+check1a j(tau) = (t+27)(t+243)^3/t^3 through q^35: ok
+check1b j(3tau) = (t+27)(t+3)^3/t through q^35: ok
+check2 jE(729/z) = jR(z) and jR(729/z) = jE(z) at 39 points (degree <= 8): ok
+check3 (5z-729)/(z-5) = u^2 and delta(z) = (3u/z)^2 at 59 points (degree <= 16): ok
+branch points of u -> z: z = 5 and z = 729/5, exchanged by z -> 729/z

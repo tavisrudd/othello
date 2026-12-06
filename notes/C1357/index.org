@@ -101,3 +101,12 @@ seven also holds when seven divides the denominator. The theorem counts
 rational parameters; it supplies infinitely many distinct j-invariants,
 without asserting a density ordered by elliptic-curve height. The generic
 rank upper bound remains open.
+
+** Referee revision
+:PROPERTIES:
+:ID: org:01a24912-648a-7403-aa56-9237ea01c980
+:ADDED: [2026-12-05 Sat 18:57]
+:END:
+The [[file:2026-12-05-referee-revision.md][referee revision report]] records how each of the seven
+referee points was addressed, the citation read depths (Nizioł, Silverman,
+Stacks Tag 0H4M) and the new fricke-hauptmodul replay.
