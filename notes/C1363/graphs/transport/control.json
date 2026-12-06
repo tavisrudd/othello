@@ -1,0 +1,241 @@
+{
+  "rows": [
+    {
+      "p": 149,
+      "sources": {
+        "w": {
+          "images_of_nonzero_multiples": [
+            [
+              37,
+              78
+            ],
+            [
+              8,
+              142
+            ],
+            [
+              97,
+              39
+            ],
+            [
+              97,
+              110
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              37,
+              71
+            ]
+          ],
+          "matching_markings_half_trace_log": 3,
+          "one_marking_half_trace_log": 5,
+          "root_generator": [
+            30,
+            70
+          ],
+          "unit_transport_log": 3
+        },
+        "z": {
+          "images_of_nonzero_multiples": [
+            [
+              37,
+              71
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              97,
+              110
+            ],
+            [
+              97,
+              39
+            ],
+            [
+              8,
+              142
+            ],
+            [
+              37,
+              78
+            ]
+          ],
+          "matching_markings_half_trace_log": 4,
+          "one_marking_half_trace_log": 2,
+          "root_generator": [
+            31,
+            34
+          ],
+          "unit_transport_log": 4
+        }
+      },
+      "target_generator": [
+        8,
+        7
+      ]
+    },
+    {
+      "p": 401,
+      "sources": {
+        "w": {
+          "images_of_nonzero_multiples": [
+            [
+              9,
+              133
+            ],
+            [
+              365,
+              211
+            ],
+            [
+              251,
+              233
+            ],
+            [
+              251,
+              168
+            ],
+            [
+              365,
+              190
+            ],
+            [
+              9,
+              268
+            ]
+          ],
+          "matching_markings_half_trace_log": 1,
+          "one_marking_half_trace_log": 4,
+          "root_generator": [
+            63,
+            138
+          ],
+          "unit_transport_log": 1
+        },
+        "z": {
+          "images_of_nonzero_multiples": [
+            [
+              251,
+              168
+            ],
+            [
+              9,
+              133
+            ],
+            [
+              365,
+              190
+            ],
+            [
+              365,
+              211
+            ],
+            [
+              9,
+              268
+            ],
+            [
+              251,
+              233
+            ]
+          ],
+          "matching_markings_half_trace_log": 4,
+          "one_marking_half_trace_log": 2,
+          "root_generator": [
+            39,
+            132
+          ],
+          "unit_transport_log": 4
+        }
+      },
+      "target_generator": [
+        9,
+        133
+      ]
+    },
+    {
+      "p": 419,
+      "sources": {
+        "w": {
+          "images_of_nonzero_multiples": [
+            [
+              418,
+              65
+            ],
+            [
+              39,
+              343
+            ],
+            [
+              158,
+              66
+            ],
+            [
+              158,
+              353
+            ],
+            [
+              39,
+              76
+            ],
+            [
+              418,
+              354
+            ]
+          ],
+          "matching_markings_half_trace_log": 3,
+          "one_marking_half_trace_log": 5,
+          "root_generator": [
+            44,
+            99
+          ],
+          "unit_transport_log": 3
+        },
+        "z": {
+          "images_of_nonzero_multiples": [
+            [
+              39,
+              76
+            ],
+            [
+              158,
+              66
+            ],
+            [
+              418,
+              65
+            ],
+            [
+              418,
+              354
+            ],
+            [
+              158,
+              353
+            ],
+            [
+              39,
+              343
+            ]
+          ],
+          "matching_markings_half_trace_log": 1,
+          "one_marking_half_trace_log": 4,
+          "root_generator": [
+            164,
+            163
+          ],
+          "unit_transport_log": 1
+        }
+      },
+      "target_generator": [
+        39,
+        76
+      ]
+    }
+  ]
+}
