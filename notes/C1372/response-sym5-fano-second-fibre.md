@@ -170,3 +170,38 @@ Not done in this round (time limit or out of scope of the coordinator's list):
   D_M and L_M enclosures, listing the 31 fractions, the coarse-enclosure motivation,
   bibliography doi-field consistency, MartinWatkins publication data).
 - literature-audit.md internal identifiers (the export audit reports no finding).
+
+# Round 3: second cold read (notes/C1372/coldread2-sym5-fano-second-fibre.md), quick fixes
+
+Gate: `make manuscript` (no warnings) and `make release-check` exit 0; export audit
+findings=0 at 8d26e2932.
+
+1. Major 1. The finite height coefficients are now named as an input with their status
+   (computed on this fibre, recorded in the public supplement of the heights paper at the
+   pinned commit, proved in no manuscript) in (H1), Table 1, the abstract and the README
+   lede. "We prove" kept; abstract and lede in step.
+2. Major 2. The overlap claim is removed. The paper now prints the midpoints of the
+   truncated central-value sums at smoothings 1 and 5/4 (-4.9e-16 and 8.3e-16, rounding
+   radii 3.3e-11, from the retained central-value certificate via
+   verification/calibration/check.py) and says the agreement is a weak test at the centre
+   and not a proof of (H3). No new computation.
+3. Major 4. Corollary 4 now reads "q is rational and q = 29 a t^2 ..." with the reason
+   (eq. (arithmetic) and finiteness) in its proof; the abstract and lede say "the ratio
+   is rational and lies in one of eight square classes". The search paragraph separates
+   the unconditional statement (q not known rational) from the conditional one (missing:
+   a height bound).
+4. Major 5. refine.py now proves 234.55 < C < 234.62 in rational arithmetic (Taylor
+   bounds for exp, Euler's constant from H_1000) and uses C < 235. Corollary 2 becomes
+   L''(3) in [19.929759011560355, 19.929759246224224], |q/q_* - 1| < 5.9e-9 (was 8.1e-9);
+   Table 3 and the appendix text updated; check-claims threshold set to 5.9e-9. Expected
+   shape-allowed count in the scalar-assisted interval: 4.9e-4, from the committed
+   calibration check, now in the paper.
+
+Open after round 3 (left by instruction):
+- Major 3 of the second cold read: removing (H3) via local-global compatibility
+  (Harris-Taylor, Taylor-Yoshida, Caraiani) and computing the local conductor exponents
+  and root numbers at 2 and 3.
+- All minor comments of the second cold read.
+- The round-2 open items listed above (restated companion statements, proofs of the
+  factors at 2, 3 and infinity, Dummigan-Watkins Prop. 4.2 normalization, independent
+  public L-value recomputation, cold-read-1 minor comments).
