@@ -6,10 +6,15 @@
         "aspect": "Hypothesis",
         "matched": "The model is a power of an abelian scheme over a henselian discrete valuation ring with residue characteristic different from seven, and the Fano schemes are smooth and projective over it.",
         "requirement": "Proper base change needs a proper morphism over a henselian base; the trace morphism needs a smooth morphism; local constancy of higher direct images needs smooth and proper."
+      },
+      {
+        "aspect": "Hypothesis",
+        "matched": "The structure maps of the Fano schemes and of R^5 are smooth and projective over the henselian discrete valuation ring, and Λ = Z/7^μ with 7 invertible on it.",
+        "requirement": "Poincaré duality (Théorème 3.2.5) needs a smooth compactifiable morphism and torsion coefficients with n invertible on the base; the trace (Théorème 2.9) needs torsion coefficients prime to the residue characteristics."
       }
     ],
-    "pinpoint": "Exposé XII, §5; Exposé XVI; Exposé XVIII, §2",
-    "used": "Proper base change, local constancy of higher direct images, and the trace (Gysin) morphism for smooth morphisms with its base change compatibility."
+    "pinpoint": "Exposé XII, §5; Exposé XVI; Exposé XVIII, Théorème 2.9 (Var 2) and Théorème 3.2.5",
+    "used": "Proper base change, local constancy of higher direct images, Poincaré duality g^!Λ = Λ(d)[2d] for the smooth structure maps (giving f^!Λ = Λ(−3)[−6] for a morphism from a relative surface to the relative fivefold), the resulting Gysin map of a proper morphism, and base change compatibility of the trace morphisms from which it is built."
   },
   "cycleclass": {
     "citation": "SGA4half",
@@ -21,7 +26,7 @@
       }
     ],
     "pinpoint": "Cycle, §2",
-    "used": "The cycle class of a proper pushforward of the fundamental class of a smooth variety is the Gysin image of 1."
+    "used": "Compatibility of the cycle class with proper pushforward: on each fibre the Gysin image f_*(1) is the cycle class of the proper pushforward of the fundamental class, and the cycle class commutes with correspondences."
   },
   "detector": {
     "citation": "RuddSelmer",
@@ -117,21 +122,21 @@
     "conventions": [
       {
         "aspect": "Hypothesis",
-        "matched": "X is the fifth power of the smooth model of E over the ring of integers of F_{n,w}, w over 7; E has good reduction at 7 and F_{n,w} may be ramified over Q_7.",
+        "matched": "X is the fifth power of the smooth model of E over the ring of integers of F_{n,𝔴}, 𝔴 over 7; E has good reduction at 7 and F_{n,𝔴} may be ramified over Q_7.",
         "requirement": "V is a complete discrete valuation ring with fraction field of characteristic 0 and perfect residue field of characteristic p; X is smooth and projective over V. No condition on ramification."
       },
       {
         "aspect": "Domain",
-        "matched": "beta_n has Z_(7) coefficients and is tensored with Q; i=3 and the target is H^1(F_{n,w}, H^5(Ebar^5, Q_7(3))). A cycle on the generic fibre is the restriction of its closure.",
+        "matched": "beta_n has Z_(7) coefficients and is tensored with Q; i=3 and the target is H^1(F_{n,𝔴}, H^5(Ebar^5, Q_7(3))). A cycle on the generic fibre is the restriction of its closure.",
         "requirement": "Rational homologically trivial cycles, mapped to H^1(G_K, H^{2i-1}_et(X_Kbar, Q_p(i)))."
       },
       {
         "aspect": "Normalization",
-        "matched": "The same definition is used, and H^1_f is functorial for the Galois-equivariant projection Pi onto V_E and descends along the quadratic extension F_{n,w}/K_{n,v} by inflation-restriction.",
+        "matched": "The same definition is used, and H^1_f is functorial for the Galois-equivariant projection Pi onto V_E and descends along the quadratic extension F_{n,𝔴}/K_{n,v} by inflation-restriction.",
         "requirement": "H^1_f is the kernel of H^1(G_K,V) -> H^1(G_K, V tensor B_cris), as in Bloch-Kato."
       }
     ],
-    "pinpoint": "Theorem 3.2",
+    "pinpoint": "Theorem 3.2; standing hypotheses of §1",
     "used": "For a smooth projective scheme over a complete discrete valuation ring of mixed characteristic (0,7) with perfect residue field, the 7-adic cycle class of a homologically trivial cycle with rational coefficients on the generic fibre lies in the Bloch-Kato subgroup H^1_f."
   },
   "nos": {

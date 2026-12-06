@@ -18,8 +18,8 @@ module is covariant. Put $T=T_E$.
 \begin{lemma}\label{lem:local-h1}\coverage{absent}\imports{local}
 Let $L/\Q_p$ be finite, with $p\ne7$, let $R/L$ be an elliptic curve, and
 let $\chi:G_L\to\{\pm1\}$ be a character. Then
-$H^i(L,V_R\otimes\chi)=0$ for every $i$. If $R$ has good reduction, the
-connecting map gives a natural isomorphism
+$H^i(L,V_R\otimes\chi)=0$ for every $i$. The connecting map gives a
+natural isomorphism
 \[
  (V_R/T_R)^{G_L}\xrightarrow{\sim}H^1(L,T_R),
 \]
@@ -39,8 +39,9 @@ $V_R^\vee(1)\simeq V_R$, hence $(V_R\otimes\chi)^\vee(1)\simeq V_R\otimes\chi$,
 and local duality gives $H^2(L,V_R\otimes\chi)=0$; the local Euler
 characteristic vanishes for $p\ne7$, so $H^1(L,V_R\otimes\chi)=0$.
 
-Now let $R$ have good reduction and take $\chi=1$. The long exact sequence for
-$0\to T_R\to V_R\to V_R/T_R\to0$ gives the isomorphism, and restriction
+Now take $\chi=1$. Since $H^0(L,V_R)$ and $H^1(L,V_R)$ vanish, the long
+exact sequence for $0\to T_R\to V_R\to V_R/T_R\to0$ gives the isomorphism;
+no condition on the reduction of $R$ enters. Restriction
 corresponds to inclusion of invariants. Finally, the $7$-torsion of $V_R/T_R$
 is $T_R/7T_R$, and every nonzero subgroup of this $7$-primary torsion group
 contains nonzero $7$-torsion.
@@ -84,11 +85,16 @@ $j(E_t)=J_1(t)$, with $J_3,J_1$ as in~\eqref{eq:root-quotient-j}
 \cite{RuddSelmer,RuddFamily}.
 
 \begin{lemma}\label{lem:moduli}\coverage{absent}\imports{geometry,fricke}
-On $t(t-5)(t+27)\ne0$, the pair $(E_t,\ker\widehat\phi_t)$ defines the
-coarse-moduli coordinate $t$ on $Y_0(3)$, and its quotient is $R_t$.
-The Fricke involution is $t\mapsto729/t$. If $t$ is noncuspidal and
-$J_3(t)\ne0,1728$, the three non-backtracking order-three subgroups on the quotient of the modular pair
-are indexed, equivariantly under every Galois group fixing $t$, by the roots of
+On $t(t-5)(t+27)\ne0$, where the models \eqref{eq:root-model}
+and~\eqref{eq:quotient-model} are elliptic, the pair
+$(E_t,\ker\widehat\phi_t)$ defines the coarse-moduli coordinate $t$ on
+$X_0(3)$, and its quotient is $R_t$. The cusps are $t=0$ and $t=\infty$;
+the points $t=5$ and $t=-27$ are not cusps, and only the displayed models
+degenerate there. The Fricke involution is $t\mapsto729/t$. If $t$ is not
+a cusp and $J_3(t)\ne0,1728$, then $g_t$ is separable, and the three
+non-backtracking order-three subgroups on the quotient of the modular
+pair are indexed, equivariantly under every Galois group fixing $t$, by
+the roots of
 \[
  g_t(X)=\frac{(X+27)(X+243)^3-J_3(t)X^3}{X-729/t}.
 \]
@@ -97,13 +103,16 @@ are indexed, equivariantly under every Galois group fixing $t$, by the roots of
 The family defines a map on the stated open to $Y_0(3)$, extending to a
 morphism $\mu:\mathbf P^1\to X_0(3)$ of smooth projective curves. Both
 $j\circ\mu=J_1$ and the forgetful map $j$ have degree four, so $\mu$ has
-degree one and is an isomorphism. The identity $J_1(729/t)=J_3(t)$ and the
+degree one and is an isomorphism. The cusps are the poles $t=0,\infty$
+of $J_1$. The identity $J_1(729/t)=J_3(t)$ and the
 birationality of $t\mapsto(J_1(t),J_3(t))$ identify the Fricke involution.
 The four subgroups of order three on the quotient give the four points above
 $J_3(t)$; the Fricke point is the backtracking subgroup. Since the only
 automorphisms of that quotient are $\pm1$, and both preserve every subgroup, distinct
-subgroups give distinct coarse points. Division by the backtracking factor
-therefore gives the stated cubic and its equivariant indexing.
+subgroups give distinct coarse points, so the quartic
+$(X+27)(X+243)^3-J_3(t)X^3$ has four distinct roots. Division by the
+backtracking factor therefore gives the stated separable cubic and its
+equivariant indexing.
 \end{proof}
 
 Set $w=-729/11$. Then $J_3(w)=j(E)=-199794688/1331$,
@@ -135,6 +144,12 @@ $729/t$ gives
 \] On each displayed root model the sum of $1+\chi(x^3+Ax+B)$
 over $x\in\F_{23}$, with the point at infinity, gives the indicated count.
 \end{proof}
+
+The discriminant \(3^2-4\cdot23=-83\) is fundamental, \(3\) splits in
+\(\Q(\sqrt{-83})\) because \(-83\equiv1\pmod3\), and the class number is
+\(3\), the reduced forms being \((1,1,21)\) and \((3,\pm1,7)\). This is
+consistent with the period three of the chain; the proof uses only the
+enumeration.
 
 \begin{lemma}\label{lem:sibling}\coverage{absent}\uses{lem:crater}\imports{geometry}\evidence{crater,transport}
 The nonrational roots of $g_9$, $g_1$ and $g_{13}$ modulo $23$ are
@@ -196,14 +211,24 @@ Put \(X=\mathcal R^5\), smooth and projective over
 \(S=\operatorname{Spec}\mathcal O\) of relative dimension five, and write
 \(X_K,X_k\) for its fibres.
 
-\emph{A class on the model.} Each \(f_i\) is a proper morphism of smooth
-\(S\)-schemes of relative dimensions two and five, so the trace morphism
-for smooth morphisms gives a Gysin map
-\(f_{i*}:H^0(\mathcal S_i,\Lambda)\to H^6(X,\Lambda(3))\), compatible
-with base change to \(K\) and to \(k\) \cite[Exp.~XVIII, \S2]{SGA4}. On
-each fibre, \(f_*(1)\) is the cycle class of the proper pushforward of
-the fundamental class, multiplicity included
-\cite[Cycle, \S2]{SGA4half}. The correspondence \(\Pi\) is built from
+\emph{A class on the model.} Write \(g_i:\mathcal S_i\to S\) and
+\(g:X\to S\) for the structure maps, smooth and projective of relative
+dimensions two and five, so that \(g_i=g\circ f_i\). Poincar\'e duality
+for smooth morphisms \cite[Exp.~XVIII, Th\'eor\`eme~3.2.5]{SGA4} gives
+\(g_i^!\Lambda=\Lambda(2)[4]\) and \(g^!\Lambda=\Lambda(5)[10]\), hence
+\(f_i^!\Lambda=\Lambda(-3)[-6]\). As \(f_i\) is proper, adjunction gives
+the Gysin map
+\[
+ f_{i*}:H^0(\mathcal S_i,\Lambda)=H^6(\mathcal S_i,f_i^!\Lambda(3))
+ \longrightarrow H^6(X,\Lambda(3)).
+\]
+These identifications are built from the trace morphisms of \(g_i\) and
+\(g\), which commute with base change
+\cite[Exp.~XVIII, Th\'eor\`eme~2.9, (Var~2)]{SGA4}, so \(f_{i*}\) is
+compatible with base change to \(K\) and to \(k\). On each fibre,
+\(f_*(1)\) is the cycle class of the proper pushforward of the
+fundamental class, multiplicity included, by the compatibility of the
+cycle class with proper pushforward \cite[Cycle, \S2]{SGA4half}. The correspondence \(\Pi\) is built from
 diagonals, zero sections and permutations of the factors, so it acts on
 \(H^*(X_T,\Lambda)\) for every \(S\)-scheme \(T\), compatibly with base
 change, and on a fibre this is its usual action, which commutes with the
@@ -236,26 +261,30 @@ is the restriction from \(X\) to \(X_K\). Applied to \(c\) this gives
 injective by the inflation--restriction sequence.
 \end{proof}
 
-\begin{lemma}\label{lem:return}\coverage{absent}\uses{lem:crater,prop:specialization,lem:transport}\imports{geometry,smoothness,detector,neron,fano}
+\begin{lemma}\label{lem:return}\coverage{absent}\uses{lem:crater,prop:specialization,lem:transport}\imports{geometry,smoothness,neron,fano}
 Let $\mathcal K$ be a number field, $v$ a place with
 $\mathcal K_v=\Q_{23}$, and $t\in\mathcal K$ a $v$-adic unit with
 $t\equiv9\pmod v$. Then $t$ is admissible, $R_t$ has good reduction
 $R_9$, and under the identification of Tate modules by reduction
 \[
  \operatorname{loc}_v\cl(X_t)=\operatorname{inf}\bigl(\cl(\bar X_9)\bigr)
- \ne0\quad\text{in }H^1(\Q_{23},T_{R_t}),
+ \quad\text{in }H^1(\Q_{23},T_{R_t}),
 \]
 where $\bar X_9=\tfrac12(\bar Z_3+\bar Z_{-3})$ is built from the
-reduced marked cubics at $s=\pm3$ over $\F_{23}$.
+reduced marked cubics at $s=\pm3$ over $\F_{23}$. This class is nonzero
+if and only if $\operatorname{loc}_{23}\cl(B)\ne0$.
 \end{lemma}
 \begin{proof}
 Since \(t\equiv9=3^2\), Hensel's lemma gives the two markings in
 $\Z_{23}$, with residues $\pm3$. The parameter \(9\) satisfies
 \(9\cdot36\cdot4\not\equiv0\), so \(R_t\) has good reduction \(R_9\).
-The recipe scalars are units: \(\theta=6/(s-1)\) reduces to \(3,10\), and
-\(m=\theta^2+3\theta+9\) to \(4,1\). The leading coefficient
+The recipe scalars are units: \(\theta=6/(s-1)\) reduces to \(3,10\),
+\(m=\theta^2+3\theta+9\) to \(4,1\), and
+\(k_s=18(s^2+3)/(s-1)\) of~\eqref{eq:incidence-scale} to \(16,15\), at
+\(s\equiv3,-3\) respectively. The leading coefficient
 \(\theta(\theta^3+3\theta^2-27\theta-54)/m^3\) of \(\Phi_s\) is a unit too,
-since its cubic factor reduces to \(11\) and \(10\). By the smoothness input of
+since its cubic factor reduces to \(11\) and \(10\). As \(\theta m\) is a
+unit, the conic \(Q_0\) is smooth over \(\Z_{23}\). By the smoothness input of
 Section~\ref{subsec:local-detector-input}, the reduced cubics are
 smooth, the reduced \(\Phi_s\) are separable with nonzero constant
 term, and the special Fano surfaces meet the incidence open. As the
@@ -271,22 +300,34 @@ On the generic Fano surface the edge maps are morphisms. The abelian
 scheme \(\mathcal R\) over \(\Z_{23}\) is the N\'eron model of its
 generic fibre and \(\mathcal S\) is smooth, so each edge map extends
 uniquely to \(\mathcal S\to\mathcal R\) \cite[\S1.2, Proposition~8]{BLR}.
+The incidence conditions of Definition~\ref{def:direct-cycle} (the line
+misses \(\ell_0\), its projection meets \(Q_0\) in two distinct points,
+and over each it meets exactly one residual line) are open, so they
+define an open subscheme \(\mathcal U\subset\mathcal S\) whose fibres are
+the incidence opens of the two fibres. Because \(\theta\), \(m\), \(k_s\)
+and the leading coefficient of \(\Phi_s\) are units and \(Q_0\) is smooth,
+the same formulas define a morphism \(\mathcal U\to\mathcal R\) over
+\(\Z_{23}\), whose fibres are the recipes of the two fibres. The
+extended edge map agrees with it on the generic fibre of \(\mathcal U\),
+which is dense in \(\mathcal U\) since \(\mathcal U\) is smooth over
+\(\Z_{23}\); as \(\mathcal R\) is separated, they agree on \(\mathcal U\).
 The special Fano surface is smooth and geometrically connected, hence
-geometrically integral \cite{AltmanKleiman}. On it the extension agrees
-with the reduced recipe on the dense incidence open, and so everywhere,
-because \(\mathcal R\) is separated. Thus \(f^\flat\) and
+geometrically integral \cite{AltmanKleiman}. On it the extension therefore
+agrees with the reduced recipe on the dense open \(\mathcal U_{\F_{23}}\),
+and so everywhere, because \(\mathcal R\) is separated. Thus \(f^\flat\) and
 \([-1]\circ f^\flat\) for both markings extend over \(\Z_{23}\) with
 the reduced maps as special fibres. Proposition~\ref{prop:specialization},
 with these four maps and coefficients \(\pm\tfrac12\), gives
 \(\operatorname{loc}_v\cl(X_t)=\operatorname{inf}\cl(\bar X_9)\).
 
-It remains to see that \(\cl(\bar X_9)\ne0\). Apply the identity just
-proved to \(t=w\) over \(\Q\), for which \(w\equiv9\pmod{23}\). The
-isomorphism \(\kappa:R_w\to E\) has good reduction at \(23\), since both
-scales in~\eqref{eq:base-identification} are units there, and carries
-\(X_w\) to \(B\); by Lemma~\ref{lem:transport} it carries
-\(\operatorname{loc}_{23}\cl(X_w)\) to \(\operatorname{loc}_{23}\cl(B)\),
-which is nonzero by~\eqref{eq:B-detector-input}. Hence
-\(\operatorname{inf}\cl(\bar X_9)\ne0\), so \(\cl(\bar X_9)\ne0\), and
-injectivity of inflation proves the assertion for every such \(t\).
+It remains to compare with \(B\). Apply the identity just proved to
+\(t=w\) over \(\Q\), for which \(w\equiv9\pmod{23}\). The isomorphism
+\(\kappa:R_w\to E\) has good reduction at \(23\), since both scales
+in~\eqref{eq:base-identification} are units there, and carries \(X_w\) to
+\(B\); by Lemma~\ref{lem:transport} it carries
+\(\operatorname{loc}_{23}\cl(X_w)=\operatorname{inf}\cl(\bar X_9)\)
+isomorphically to \(\operatorname{loc}_{23}\cl(B)\). By injectivity of
+inflation, \(\cl(\bar X_9)\ne0\) if and only if
+\(\operatorname{loc}_{23}\cl(B)\ne0\), and the same injectivity gives the
+assertion for every such \(t\).
 \end{proof}

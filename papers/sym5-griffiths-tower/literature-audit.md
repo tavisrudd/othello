@@ -179,6 +179,64 @@ item, none from memory.
     is the introduction's statement of Theorem 13.2 (item 1); the manuscript quotes the hypotheses of
     Theorem 13.2.
 
+### Added in the second revision of 6 December 2026
+
+Items 40–50 respond to the second cold referee read. Bibliographic data come from the source named
+in each item; none was supplied from memory.
+
+40. **Bloch–Kato 1990** (`BlochKato`, item 28). Now `partial`: Proposition 3.8, Lemma 3.8.1,
+    Corollary 3.8.4 and Example 3.11, from the cached copy, key `10.1007/978-0-8176-4574-8_9`,
+    SHA-256 `ec89c6436c7e16580791eddd562c8c04a12442d8a8484f8ac75c5ea8dc04f5e5` (text layer; the
+    diagram of 3.8.4 is garbled, its final isomorphism `H^1_f/H^1_e ≅ Crys(V)/(1−f)Crys(V)` and
+    the duality statement of 3.8 are legible). Used in Remark `rem:hg` only (H^1_g = H^1_f at
+    places over 7); Example 3.11 is cited for the weight argument on `D_cris`, which it states
+    for Tate modules of abelian varieties ("the frobenius has no eigenvalues 1 by the Weil
+    conjectures").
+41. **Nizioł 1997** (item 38). §1 opening and the statements of Theorems 3.1–3.2 reread. Quoted
+    standing hypothesis: "Let V denote a complete discrete valuation ring with a fraction field K
+    of characteristic 0 and a perfect residue field k of positive characteristic p … Let X be a
+    smooth and projective scheme over V." Theorem 3.2: "The image of the cycle class map
+    (CH^i(X) ⊗ Q)_{hom∼0} → H^1(G_K, H^{2i−1}_et(X_{K̄}, Q_p(i))) is contained in the subgroup
+    H^1_f" (as extracted; a subscript on the first X may be lost in the text layer, and the
+    manuscript's use covers both readings because a cycle on the generic fibre is the restriction of
+    its closure). The proof and the comparison results it invokes from Nizioł's earlier paper were not
+    read; the manuscript relies on the statement and its standing hypotheses.
+42. **Nekovář–Nizioł, arXiv:1309.7620v5** (`NekovarNiziol`, item 27). `partial`: abstract,
+    Theorem A, Theorem B, §1.5, Remark 5.10; cache `arXiv:1309.7620`, SHA-256
+    `97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0`. Not cited: Theorem B is
+    stated for Soulé's étale regulators on higher K-theory; deducing the statement for cycle classes
+    needs a Chern-class comparison that was not read in this source.
+43. **SGA 4, Exposé XVIII** (`SGA4`). `partial`: table of contents, Théorème 2.9 (trace morphism
+    with (Var 2) base change) and Théorème 3.2.5 (Poincaré duality for smooth compactifiable
+    morphisms), in the retyped edition (version 71766d9, 2024-07-30), which marks the pages of the
+    original edition. Cache key `url:www.normalesup.org/~forgogozo/SGA4/18/18.pdf`, SHA-256
+    `458851856ba253e0a6047adb15da13a9124c9fe2ac922b214f2ac8c27b7abbc5`.
+44. **SGA 4½, Cycle** (`SGA4half`). Not read; the pinpoint stays at §2, and the import registry
+    states what it supplies (compatibility of the cycle class with proper pushforward).
+45. **Lilienfeldt, arXiv:2107.06731v3** (item 3). Theorem 1.4 and Remark 1.5 reread (Heegner
+    cycles attached to a fixed imaginary quadratic field and indexed by isogenies generate a
+    subgroup of infinite rank; Remark 1.5 gives infinite dimension over Q-bar and the relation to
+    Schoen). Now cited at Theorem 1.4 and Remark 1.5.
+46. **Ellenberg–Logan–Srinivasan** (item 35). Now `partial` for Remark 4, read in the cached text
+    (SHA-256 as in item 35): Bloch "in essence uses the Frobenius shadow in [Blo84, § 3]", and the
+    idea "also appears in the work of Buhler, Schoen, and Top [BST97, Theorem 4.8]".
+47. **Shnidman–Sweeting 2612.00336** (item 1). The sentence before Theorem 13.2 read in the cached
+    text: "For simplicity we assume K = Q, though a similar argument works over any number field
+    containing a prime above 3 with odd residue degree." Quoted in Section 5.1.
+48. **Buhler–Schoen–Top** (item 33). zbMATH document 1089027 re-fetched through the API: the summary
+    reports numerical data for 76 curves and that "for 11 of the cases considered, the rank of
+    Griff^2(E^3_Q) is shown to be at least 2". The manuscript sentence now states this and no more.
+49. **LMFDB** (`LMFDB`). Data only: API query `ec_curvedata/?Clabel=176c1`, record `176.a2`,
+    `elladic_images = ['3.4.0.1']`, `nonmax_primes = [3]`, first mod-m image `3.4.0.a.1`, on 6
+    December 2026. Cited as a check of Proposition `prop:level`, not in its proof.
+50. **Companion pin** (`RuddSelmer`, internal). Zenodo API record 24851864: version `v0.6.0`,
+    concept DOI `10.5281/zenodo.24802771`, related identifier `…/sym5-fano-selmer/tree/v0.6.0`.
+    `git ls-remote --tags` on the public repository: `v0.6.0` is commit
+    `0fb7435d5fd4ec66cf192887230657c020f235b7`. The local mirror has no tags; its later commit
+    `3dbbb37` changes only `README.md`, `PROVENANCE.md` and `export-manifest.json`. Companion
+    statements newly cited: Proposition 3.9 (value at 653) and §7, controls K1 and K2, read in the
+    mirror's `sections/07-computational-checks.tex`.
+
 ## Search record
 
 All on 5 December 2026.

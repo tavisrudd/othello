@@ -53,7 +53,7 @@
     "evidence": [],
     "imports": [],
     "kind": "lemma",
-    "statement_sha256": "91af220a6d308787905a0816baa45c85fb8084bd9bca2398e2c694b1ed28fe17",
+    "statement_sha256": "e9b5dc3dfaa34cf520ab75d71e3dda9ed6c6e1c4c42756c56870e5514306b7c1",
     "uses": []
   },
   "lem:crater": {
@@ -88,7 +88,7 @@
       "local"
     ],
     "kind": "lemma",
-    "statement_sha256": "3712e1bd28bc76d786176d1ec1e3a7cea275dfddcaf8efecc69d4999ad021a06",
+    "statement_sha256": "ed9b59bb035dfbf418b3e660d7a25127c88c7c6c1cf5e611619d830c604c51f7",
     "uses": []
   },
   "lem:lower-power-aj": {
@@ -109,7 +109,7 @@
       "fricke"
     ],
     "kind": "lemma",
-    "statement_sha256": "75faabc4d727661fbccde511b6ad67b9b2d26948eab83d68dfa73f59ee84a8cc",
+    "statement_sha256": "27cc7e0de3e156e08cfa04c98e1b253aac9965d32af77a33384e8c5c02ceaf43",
     "uses": []
   },
   "lem:regular": {
@@ -140,12 +140,11 @@
     "imports": [
       "geometry",
       "smoothness",
-      "detector",
       "neron",
       "fano"
     ],
     "kind": "lemma",
-    "statement_sha256": "54d02020c4fef6279714c76303fc2bb54b4e6b1505db695f82da7cc05c8fd903",
+    "statement_sha256": "faa911d80630368232b95b019907185c2dab6fce49c631c06e079075114016e8",
     "uses": [
       "lem:crater",
       "prop:specialization",
@@ -215,7 +214,7 @@
     "evidence": [],
     "imports": [],
     "kind": "lemma",
-    "statement_sha256": "3589be3883c7e2245b02767dc4ff33b8f572017452a4e68c6136b59adc4e9cd2",
+    "statement_sha256": "2ec731c8b24e3a5da6ba4a7dbde1ad82f8edf5f80efea4b69a1e64f468c091bf",
     "uses": [
       "lem:moduli",
       "prop:level"
@@ -242,7 +241,7 @@
       "geometry"
     ],
     "kind": "proposition",
-    "statement_sha256": "a8c30cdada2c8878732f365e75155eec8ff43f6b06ec397919ec8bf2c47864a2",
+    "statement_sha256": "297948df7725b560e7818b07c7d1bceacbe6ba3af108277f335a659eb7a3ab0f",
     "uses": []
   },
   "prop:selmer": {
@@ -303,7 +302,7 @@
       "detector"
     ],
     "kind": "theorem",
-    "statement_sha256": "fa873ae45f51e6eea48e55bcb74ba19bf5a07cc95e10351a9414d81cc783a97b",
+    "statement_sha256": "9069e1e72ab52838169a37f662546db9634c0d2ec638e4546a89fa3a36cc2791",
     "uses": [
       "lem:regular",
       "lem:sign",

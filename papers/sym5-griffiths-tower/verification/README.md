@@ -23,7 +23,9 @@ count 21 of E, and the counts 493 of the two descending curves at 3 ± 7i
 (Lemmas crater and sibling). Its other outputs are auxiliary consistency
 checks that the manuscript does not use: the Frobenius eigenvalues modulo seven
 on the six-dimensional symmetric-fifth-power representation for the crater and
-descending curves, the reduced forms of discriminant −83 and the norm data, the
+descending curves, the reduced forms of discriminant −83 (the manuscript
+states the class number 3 after Lemma crater for orientation, not in a
+proof) and the norm data, the
 rational j-invariants at the recorded samples, and group-law replays of the
 descending counts. Sample identities are consistency tests, not proofs of
 symbolic identities.

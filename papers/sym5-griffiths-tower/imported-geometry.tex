@@ -19,7 +19,7 @@ The group \(A_5=\operatorname{PSL}_2(\F_5)\) acts by
 \((gv)_q=v_{g^{-1}q}\). On the hyperplane \(\sum_{q\in\mathcal P}x_q=0\) of \(\Q^{\mathcal P}\), put
 \[
  p_3=\sum_qx_q^3,\qquad
- g_3=\sum_{\tau\in\mathcal O}\prod_{q\in\tau}x_q,
+ g_3=\sum_{o\in\mathcal O}\prod_{q\in o}x_q,
 \]
 where \(\mathcal O\) is the \(A_5\)-orbit of
 \(\{\infty,0,1\}\). For a marking \(s\ne1\), set
@@ -58,7 +58,7 @@ and the two points with \(x=3d(t+27)\)
 To specify the incidence construction, write
 \[
  (x_\infty,x_0,x_1,x_4,x_2,x_3)
- =(a+x,a-x,b+y,b-y,-a-b+w,-a-b-w).
+ =(a+x,a-x,b+y,b-y,-a-b+z,-a-b-z).
 \]
 Then \(\ell_0\) is \(a=b=x=0\). In the following formulas put
 \(a_s=\theta\), \(m=\theta^2+3\theta+9\), and
@@ -76,19 +76,22 @@ Only the first term contributes to \(v^3\), so the leading coefficient of
 \(\Phi_s\) is \(-\mathsf P(-3,\theta+3)/m^3
 =\theta(\theta^3+3\theta^2-27\theta-54)/m^3\).
 The planes through \(\ell_0\) are indexed by \([a:b:x]\); write
-\([\lambda:y:w]\) for coordinates in such a plane.
+\([\lambda:y:z]\) for coordinates in such a plane.
 The conic component of their residual-conic discriminant is
-\(Q_0:L_yL_w=\theta^2x^2\), where
-\(L_y=\theta a+(\theta+3)b\) and \(L_w=-(\theta+3)a-3b\).
-On \(L_w=1\), put \(u=\theta x\); the two residual lines are
-\(w+uy=\pm r\lambda\), with \(r^2=\Phi_s(u^2)\).
+\(Q_0:L_yL_z=\theta^2x^2\), where
+\(L_y=\theta a+(\theta+3)b\) and \(L_z=-(\theta+3)a-3b\). As linear
+forms in \(a,b\) these have determinant
+\((\theta+3)^2-3\theta=m\), so \(Q_0\) is a smooth conic whenever
+\(\theta m\ne0\) and the characteristic is not \(2\).
+On \(L_z=1\), put \(u=\theta x\); the two residual lines are
+\(z+uy=\pm r\lambda\), with \(r^2=\Phi_s(u^2)\).
 Thus the smooth projective completion
 \(D_s:r^2=\Phi_s(u^2)\) parametrizes these lines when \(\Phi_s\) is
 separable with nonzero constant term. If
-\(\Phi_s(v)=\alpha v^3+\beta v^2+\gamma v+\delta\), its map to the
+\(\Phi_s(v)=c_3v^3+c_2v^2+c_1v+c_0\), its map to the
 root curve, with the sign convention used for the detector, is
 \begin{equation}\label{eq:incidence-scale}
- \rho_s(u,r)=\big(k_s^2(\alpha u^2+\beta/3),k_s^3\alpha r\big),
+ \rho_s(u,r)=\big(k_s^2(c_3u^2+c_2/3),k_s^3c_3r\big),
  \qquad k_s=\frac{18(s^2+3)}{s-1}.
 \end{equation}
 For a general line \(\ell\) disjoint from \(\ell_0\), projection from
@@ -169,8 +172,8 @@ The conditions on \(s\) are the hypotheses under which the edge maps and
 \cite[Definitions 2.3, 2.7 and Proposition 2.4(1)]{RuddSelmer}; those
 statements concern one marked member over a field of characteristic
 zero, which is the setting here. The half trace \(X_t\) is defined in
-this paper for every admissible \(t\). At \(t=w\) below it is the cycle
-\(D_w\) of \cite[Definition 2.10]{RuddSelmer}. By
+this paper for every admissible \(t\). At \(t=w\) below it is the cycle that
+\cite[Definition 2.10]{RuddSelmer} denotes \(D_w\). By
 \cite[Proposition 2.6]{RuddSelmer} applied on \(R_t^5\), \(X_t\) is
 homologically trivial, \(\Pi X_t=X_t\), and its class lies in
 \(H^1(k,T_{R_t})\). All denominators are units at seven.
@@ -298,10 +301,10 @@ points, and its lexicographically first point of full order \(21\) is
 \(h_2,h_5,h'_5,h_3\) be the label permutations with one-line forms
 \(013254,024153,045231,120534\). For a reduced marked Fano surface put
 \[
- \sigma_{h,i}=\sum_{h\mathrm{Fr}_{23}(\ell)=\ell}f_{i5}(\ell).
+ \Sigma_{h,i}=\sum_{h\mathrm{Fr}_{23}(\ell)=\ell}f_{i5}(\ell).
 \]
 The five raw logarithms \((r_1,\ldots,r_5)\) mean that the vectors
-\((\log_{G_R}\sigma_{h,i})_{i=0}^4\), for these four elements in
+\((\log_{G_R}\Sigma_{h,i})_{i=0}^4\), for these four elements in
 order, are
 \[
  (r_1,r_1,r_2,r_2,0),\quad(r_3,0,0,0,0),\quad
@@ -314,7 +317,10 @@ identity and enumerated data are
  =8(5,5,2,0,1)\cdot(r_1,\ldots,r_5)=4\quad\text{in }\F_7,
 \end{equation}
 with raw rows \((3,3,5,5,6)\) and \((0,3,2,2,6)\), respectively
-\cite[Lemma 3.8 and Table 2]{RuddSelmer}.
+\cite[Lemma 3.8 and Table 2]{RuddSelmer}. Over \(\Z\) the dot products
+with \((5,5,2,0,1)\) are \(46\) and \(25\), both \(\equiv4\pmod7\), and
+\(8\equiv1\pmod7\). Equivalently, the two raw rows differ by
+\((3,0,3,3,0)\), which is orthogonal to \((5,5,2,0,1)\) modulo seven.
 Both markings give \(4T_1\), so the half trace does too. On
 \(E(\F_{23})\) the transport gives \(\overline\kappa(T_1)=(4,12)=2(0,6)\),
 and \eqref{eq:graph-transport-input} with \(\deg\kappa=1\) gives

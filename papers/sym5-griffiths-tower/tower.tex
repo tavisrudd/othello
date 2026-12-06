@@ -11,9 +11,10 @@ Serre's theorem bounds the index of the Galois image in
 so such a finite depth exists. The next proposition determines it.
 
 \begin{proposition}\label{prop:level}\coverage{absent}\imports{geometry}\evidence{level}
-In a basis adapted to \(C_w\), the image of \(G_{\Q}\) on \(T_3(E')\) is
-the inverse image of the upper triangular subgroup of
-\(\mathrm{GL}_2(\F_3)\). Its exact congruence level is \(3\).
+In a basis \(e_1,e_2\) of \(T_3(E')\) such that \(e_1\bmod3\) spans
+\(C_w\), the image of \(G_{\Q}\) on \(T_3(E')\) is the inverse image of
+the upper triangular subgroup of \(\mathrm{GL}_2(\F_3)\). Its exact
+congruence level is \(3\).
 \end{proposition}
 \begin{proof}
 With \(h=1512/11\), the substitution
@@ -55,6 +56,10 @@ and closedness of the Galois image give \(1+3M_2(\Z_3)\subset G\).
 The residual subgroup is proper, giving exactness of the stated level.
 \end{proof}
 
+As a check, the LMFDB records for \(E'\) (label \(176.\mathrm{a}2\)) the
+\(3\)-adic image with label \(3.4.0.1\), of level \(3\) and index
+\(4\)~\cite{LMFDB}, in agreement with Proposition~\ref{prop:level}.
+
 Start at \(t_0=w\), \(K_0=\Q\), \(P_0=(23)\).
 Given \((K_{n-1})_{P_{n-1}}=\Q_{23}\) with \(t_{n-1}\) on the cycle of
 Lemma~\ref{lem:crater}, lift the unique rational forward root by Hensel's
@@ -62,12 +67,15 @@ lemma. Choose \(t_n\) to be this root in a fixed \(23\)-adic embedding.
 Set \(K_n=K_{n-1}(t_n)\) and let \(P_n\) be the induced prime.
 Each \(t_n\) is \(P_n\)-integral and a \(P_n\)-unit, and the residues of the
 parameters repeat \(9,1,13\). In particular the displayed family models
-are nonsingular at the chosen parameters.
+are nonsingular at the chosen parameters. These residues differ from
+\(0\), \(5\) and \(-27\equiv19\), and \(J_3\) takes the values \(12,21,15\)
+at them, none congruent to \(0\) or to \(1728\equiv3\pmod{23}\). So every
+\(t_n\), and every conjugate of it, satisfies the hypotheses of
+Lemma~\ref{lem:moduli}.
 
 \begin{lemma}\label{lem:transitive}\coverage{absent}\uses{lem:moduli,prop:level}
 For \(n\ge1\) the three roots of \(g_{t_{n-1}}\) are conjugate over the
-Galois closure \(\widetilde K_{n-1}\) and over every extension of that
-field of degree prime to three. We have \([K_n:\Q]=3^n\) and
+Galois closure \(\widetilde K_{n-1}\). We have \([K_n:\Q]=3^n\) and
 \(\widetilde K_n\subset\Q(E'[3^{n+1}])\), a solvable extension of \(\Q\).
 \end{lemma}
 \begin{proof}
@@ -97,8 +105,7 @@ generator \(x\) of a lift it takes the values \(x+3^nAx\), with
 \(3^nAx\) ranging over \(E'[3]\). These generate all three cyclic lifts
 of \(\langle3x\rangle\). Thus the forward cubic is irreducible over
 \(\widetilde K_{n-1}\), and in particular over \(K_{n-1}\).
-A reducible cubic has a root, so it remains irreducible after any
-extension of degree prime to three. Multiplying the successive degrees
+Multiplying the successive degrees
 gives \([K_n:\Q]=3^n\).
 \end{proof}
 
@@ -207,7 +214,11 @@ it reduces to \(1\). By Proposition~\ref{prop:twist-product},
  \pmod{K_1^{\times2}}.
 \]
 The norm of this element is \(17\cdot29\cdot43\cdot112657\), not a square,
-so \([F_1:K_1]=2\).
+so \([F_1:K_1]=2\). For \(n\not\equiv1\pmod3\) the degree
+\([F_n:K_n]\) is also \(2\), by Lemma~\ref{lem:separation} below, which
+shows that \(\varepsilon_n\) differs from a conjugate and so is
+nontrivial. For \(n\equiv1\pmod3\) and \(n>1\) the degree is not decided
+here.
 
 Put \(M_n=\Q(E'[3^{n+1}])\), which contains \(\widetilde K_n\) by
 Lemma~\ref{lem:transitive}, and let \(L_n\) be the compositum of \(M_n\)
@@ -217,7 +228,7 @@ square roots. Thus \(L_n/\Q\) is finite and Galois with solvable group,
 and \(\operatorname{Gal}(L_n/M_n)\) is an elementary abelian \(2\)-group.
 For \(g\in\operatorname{Gal}(L_n/\Q)\) and a character \(\chi\) of
 \(\operatorname{Gal}(L_n/M_n)\) write
-\(\chi^g(\eta)=\chi(g^{-1}\eta g)\). Since \(M_n\supset K_n\), the
+\(\chi^g(\xi)=\chi(g^{-1}\xi g)\). Since \(M_n\supset K_n\), the
 restriction of \(\varepsilon_n\) is such a character; for \(g\) carrying
 \(K_n\) to \(gK_n\), the character \(\varepsilon_n^{g}\) is the transport
 character of the conjugate path, that of \(g\iota_n\) over \(gK_n\).
@@ -315,7 +326,8 @@ and let \(\iota:R\to R'\) be an isomorphism over \(\overline k\) with
 modules are unramified by the criterion of N\'eron, Ogg and
 Shafarevich~\cite[Theorem~1]{SerreTate}, so \(\psi\) is unramified, and
 the traces of Frobenius satisfy \(a_q(R)=\psi(\mathrm{Fr}_q)a_q(R')\).
-If \(a_q(R')\ne0\), this determines \(\psi\).
+If \(a_q(R')\ne0\), the value \(\psi(\mathrm{Fr}_q)=\pm1\) is the sign of
+\(a_q(R)/a_q(R')\), and it determines the unramified character \(\psi\).
 
 Choose a prime \(\mathfrak P\) of \(L_n\) over \(P_n\), and
 \(\mathrm{Fr}\) in its decomposition group inducing the \(23\)-power map on
