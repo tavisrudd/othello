@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym3-bst-comparison.pdf) · [TeX source](sym3-bst-comparison.tex) · [Mathematical supplement](height-calculation.md) · [Verification guide](verification/README.md)
 
-**We prove from certified height and derivative enclosures that $1/638976$ is the unique positive rational of height at most $10^8$ consistent with the normalized quadratic Taylor coefficient of the symmetric cube of the elliptic curve 39a1.** The normalization uses the primitive period and the height determinant of two projected Ceresa cycles at the Buhler–Schoen–Top parameter $t=5/2$. The quadratic coefficient is the leading coefficient if the central value vanishes. Both central vanishing and exact equality with the rational remain open.
+**For the elliptic curve $E=$ 39a1 at the Buhler–Schoen–Top rank-two parameter $t=5/2$, we compare the second derivative at the centre of the symmetric-cube $L$-function with the height determinant $R$ of two explicit cycles on $E^3$.** From certified enclosures of both, we prove that the normalized ratio $L''(2)/(2\Omega R)$, with $\Omega$ the primitive period, agrees with $1/638976=1/(2^{14}\cdot3\cdot13)$ to about thirteen significant digits, and that no other rational of height at most $10^8$ lies in the certified interval. The heights are computed independently of the $L$-value, and the rational is consistent with the square-class condition that the local factors of the Bloch–Kato formula impose away from 2 and 3. Exact equality remains open.
 
 ## The comparison
 

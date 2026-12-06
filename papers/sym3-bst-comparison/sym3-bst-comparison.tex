@@ -18,32 +18,40 @@ for the Buhler--Schoen--Top Cycles}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove from certified height and derivative enclosures that
-\(1/638976\) is the unique positive rational of height at most
-\(10^8\) consistent with the normalized quadratic Taylor coefficient
-of the symmetric cube of the elliptic curve \(39\mathrm{a}1\).
-This coefficient leads the Taylor series if the central value vanishes.
-The normalization uses the primitive period and the height determinant of
-two projected Ceresa cycles at the Buhler--Schoen--Top parameter \(t=5/2\).
-Cusp limits determine the absolute height frames independently of the
-\(L\)-value. With the Tamagawa exponent at 13 given by Dummigan and
-Watkins, the rational divided by the local factor \(12/(3^2\cdot13)\)
-is \(2^{-16}\), so its valuations away from 2 and 3 are even. Exact
-equality with the rational remains open.
+For the elliptic curve \(E=39\mathrm{a}1\) at the Buhler--Schoen--Top
+rank-two parameter \(t=5/2\), we compare the second derivative at the
+centre of the symmetric-cube \(L\)-function with the height determinant
+\(R\) of two explicit cycles on \(E^3\). From certified enclosures of
+both, we prove that the normalized ratio \(L''(2)/(2\Omega R)\), with
+\(\Omega\) the primitive period, agrees with
+\(1/638976=1/(2^{14}\cdot3\cdot13)\) to about thirteen significant
+digits, and that no other rational of height at most \(10^8\) lies in
+the certified interval. The heights are computed independently of the
+\(L\)-value, and the rational is consistent with the square-class
+condition that the local factors of the Bloch--Kato formula impose away
+from 2 and 3. Exact equality remains open.
 \end{abstract}
 
 \section{The comparison}
 
-Buhler, Schoen and Top attach two algebraic cycles to the cube of an
+The conjectures of Beilinson and Bloch~\cite{Beilinson87,BlochHeights}
+predict that the rank of the group of homologically trivial one-cycles
+on the cube of an elliptic curve \(E/\Q\), in the part cut out by the
+symmetric cube, equals the order of vanishing of \(L(\Sym^3E,s)\) at
+its centre \(s=2\). Buhler, Schoen and Top attach two algebraic cycles to the cube of an
 elliptic curve by mapping a plane quartic and its reciprocal partner to
-three elliptic quotients. They prove independence for the case studied
+three elliptic quotients~\cite{bst}. They prove independence for the case studied
 here~\cite[criterion 6.2 and Table 9.3]{bst}. At their parameter \(t=5/2\) the
 common target has minimal model
 \[
  E:\ y^2+xy=x^3+x^2+x,\qquad \Delta_E=-39 .
 \]
 A leading-term formula would relate the central derivative of the
-symmetric cube to a height determinant. Both sides can be evaluated
+symmetric cube to a height determinant. For a nonzero central value
+the Bloch--Kato conjecture~\cite{BlochKato} gives the analogous formula
+with periods, Tamagawa factors and a Shafarevich--Tate group;
+Dummigan and Watkins state it explicitly for symmetric powers of
+elliptic curves~\cite[Conjecture 2.3]{dw}. Both sides can be evaluated
 without using that formula. The choice of cycles matters even for a
 numerical test: multiplying both cycles by six multiplies their height
 determinant by \(6^4\).
@@ -52,7 +60,9 @@ Let \(C_A,C_B\) denote the signed projections of the half-differences
 between the two image curves and their inverses, defined in
 Section~\ref{sec:cycles}. Let \(R\) be the absolute determinant of their
 Beilinson--Bloch height pairing, using the product principal polarization
-and absolute heights. Write \(L(s)=L(\Sym^3 E,s)\) in its ordinary
+and absolute heights. Künnemann constructs this pairing unconditionally
+for cycles on abelian varieties~\cite{Kunnemann}; see~\cite[\S2.1]{gu}
+for the arithmetic-intersection form used here. Write \(L(s)=L(\Sym^3 E,s)\) in its ordinary
 motivic normalization. Define
 \begin{equation}\label{eq:ratio}
  q=\frac{L''(2)}{2\Omega R},\qquad
@@ -61,7 +71,8 @@ motivic normalization. Define
 where \(u_+,u_->0\) are the magnitudes of the primitive real and
 imaginary eigenperiods of the Néron differential. The factor two takes
 the quadratic Taylor coefficient, whether or not the constant term
-vanishes. The height of a reduced positive fraction \(n/d\) is
+vanishes; it is the leading coefficient if the central value vanishes.
+The height of a reduced positive fraction \(n/d\) is
 \(\max(n,d)\).
 
 \begin{theorem}[Bounded rational comparison]\label{thm:comparison}
@@ -82,6 +93,8 @@ If \(L(2)=0\), its order of vanishing at 2 is exactly two.
 
 Buhler--Schoen--Top computed an approximate second derivative. To
 compare it with the cycles one also needs their absolute height pairing.
+Cusp limits determine the absolute height frames independently of the
+\(L\)-value.
 The difficulty in computing \(R\) is that a scalar multiplying a
 rational function changes its local height at several places.
 Normalizing that function at a single complex fibre lets us transport
@@ -89,6 +102,48 @@ its potential, but gives no immediate value for its order at two or
 seven. A degenerating fibre links those orders to the constant term
 of the complex potential. An integral bound then separates the orders
 without using any derivative.
+
+\paragraph{Related work.}
+Buhler, Schoen and Top prove cycle rank at least two in eleven of the
+seventy-six cases they examine and compare it with numerically
+estimated orders of vanishing of the symmetric cube~\cite{bst}. Schoen computes Abel--Jacobi images of
+complex multiplication cycles on a Kuga fibre variety and obtains
+numerical evidence for a Beilinson--Bloch conjecture~\cite{Schoen93}.
+Martin and Watkins study symmetric-power \(L\)-functions of elliptic
+curves numerically, including higher-order central zeros and
+Bloch--Kato quotients~\cite{MartinWatkins}. In rank one, Gross and
+Kudla conjecture a formula for the first central derivative of a
+triple product \(L\)-function in terms of the height of a diagonal
+cycle~\cite[Conjecture 13.2]{GrossKudla}; Gross and Schoen construct
+the modified diagonal cycle and, given a suitable regular model, its
+height~\cite{GrossSchoen}, and
+Zhang relates that height to the dualising sheaf~\cite{Zhang}. Yuan,
+Zhang and Zhang prove the generalized Gross--Kudla conjecture for
+unramified representations, and in general up to a combination of
+\(\log p\) over ramified primes~\cite[Theorem 1.3.3]{YZZ}. On the
+Selmer side, Wang builds a bipartite Euler system for the symmetric
+cube from these diagonal cycles~\cite{WangLevelRaising}; Mundy
+constructs a nonzero Selmer class in odd analytic rank, under mild
+hypotheses and conditionally on consequences of Arthur's
+conjectures~\cite{Mundy}; and Loeffler and
+Zerbes prove the Bloch--Kato conjecture in analytic rank zero for
+level one~\cite{LoefflerZerbes}. Heights of Gross--Schoen and Ceresa
+cycles are studied by de Jong~\cite{deJongGS}, Gao and
+Zhang~\cite{GaoZhang} and Gu~\cite{gu}; Bloch, de Jong and Sertöz
+compute heights from limits of Hodge structures~\cite{BlochDeJongSertoz};
+and Burgos Gil, Gubler and Künnemann give a tropical formula for
+non-archimedean local heights~\cite{BGK}. Shnidman and Sweeting prove
+that, ordered by height, 100\% of the curves over a number field in the
+same pencil of plane quartics have modified diagonal class of infinite
+order modulo algebraic equivalence~\cite[Theorem B]{ShnidmanSweeting}, and that
+\(\mathrm{Gr}^1(E^3_{\bar\Q})\otimes\Q\) is infinite-dimensional for
+many elliptic curves~\cite[Theorem 13.2]{ShnidmanSweetingSemistable}.
+A'Campo, Bekki and Horawa test a rank-two case of Beilinson's
+conjecture for regulators in motivic cohomology numerically to 100
+digits~\cite{ACampoBekkiHorawa}. A comparison of the same kind for the symmetric fifth power, with two
+Fano cycles on the fifth power of an elliptic curve, is made
+in~\cite{HeightsNote}; the cycles and the order of vanishing come
+from~\cite{Rudd}.
 
 \section{Two projected cycles}\label{sec:cycles}
 
@@ -179,7 +234,8 @@ quartic's vertices from \(1,3\bmod4\) to \(0\bmod1\).
 Every edge in the target is then a loop through the origin, with its
 multiplicity preserved by inversion. The opposite signs cancel the
 tropical divisor. Its periodic potential is constant, so all finite
-entries vanish in this target normalization.
+entries vanish in this target normalization. For a general tropical
+formula for non-archimedean local heights see~\cite{BGK}.
 
 \paragraph{Real transport.}
 In the family choose the diagonal rational frame with neutral order
@@ -323,10 +379,20 @@ rational enclosure: beyond any term the successive ratios are at most
 \paragraph{Analytic and computational inputs.}
 Use analytic continuation and the even functional equation about
 \(s=2\) for the completed symmetric cube, with the usual decay for
-the smoothed contour shift. The local data are those of PARI/GP's
-symmetric-power construction: conductor \(59319=39^3\), root number
+the smoothed contour shift. The symmetric cube of a cusp form is
+automorphic by Kim and Shahidi~\cite{KimShahidi}; Newton and Thorne
+prove automorphy of every symmetric power, first for a class of forms
+containing those of all semistable elliptic curves over~\(\Q\)~\cite{NewtonThorneI}
+and then for every cuspidal eigenform without complex
+multiplication~\cite{NewtonThorne}.
+For the evaluation of motivic \(L\)-functions and their derivatives
+from a functional equation see~\cite{Dokchitser}. The local data are those of PARI/GP's
+symmetric-power construction~\cite{PARI}: conductor \(59319=39^3\), root number
 \(+1\), real gamma shifts \((-1,0,0,1)\), and inverse bad Euler
 factors \(1+T,1-T\) at 3 and 13, respectively, with \(T=p^{-s}\).
+These agree with the rule of Martin and Watkins at a prime of
+multiplicative reduction: conductor exponent three and Euler factor
+\((1-a_p^3p^{-s})^{-1}\), here with \(a_3=-1\), \(a_{13}=1\)~\cite{MartinWatkins}.
 The good Euler factors use the symmetric cube of the elliptic
 Frobenius eigenvalues. Ergodis evaluates the smoothed moments of
 orders zero, one and two through \(n=100000\), bounds the tails
@@ -368,7 +434,8 @@ and propagating the height and period intervals gives absolute agreement within 
 agreement within \(1.5\times10^{-38}\). The theorem uses the certified derivative. The additional digits
 measure agreement with the separate numerical calculation.
 
-Under the leading-term formula, a matching rational \(q_*\) divided
+Under the leading-term formula, the rank-two form of the Bloch--Kato
+conjecture~\cite{BlochKato} in the normalization of~\cite{dw}, a matching rational \(q_*\) divided
 by the local factor has even valuations outside 2 and 3. At 13 the
 diagonal Tamagawa exponent is given by Dummigan--Watkins: for a
 multiplicative prime \(p>n+1\), \(n=2l+1\),

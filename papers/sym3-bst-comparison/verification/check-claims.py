@@ -89,6 +89,7 @@ def check():
     front = flat(readme.split("## AI assistance",1)[0])
     for surface in (body, front):
         require("12/(3^2" in surface and "2^{-16}" in surface and "Dummigan" in surface, "square-class criterion")
+        require("1/638976" in surface and "thirteen significant digits" in surface and "Exact equality remains open" in surface, "abstract claims")
         for words in PROCESS_WORDS + ("failed",):
             require(words not in surface.lower(), "process narrative: " + words)
     exported = [ROOT / ".zenodo.json", ROOT / "claim-proof-novelty-ledger.md", ROOT / "height-calculation.md"]
@@ -101,8 +102,8 @@ def check():
         for words in PROCESS_WORDS:
             require(words not in text, f"process narrative in {path.relative_to(ROOT)}: {words}")
     abstract = tex.split(r"\begin{abstract}",1)[1].split(r"\end{abstract}",1)[0]
-    require(flat(abstract).startswith("We prove from certified height and derivative enclosures")
-            and readme.split("**",2)[1].startswith("We prove from certified height and derivative enclosures"), "opening")
+    require(flat(abstract).startswith("For the elliptic curve")
+            and readme.split("**",2)[1].startswith("For the elliptic curve"), "opening")
     paper_disclosure = tex.split(r"\section*{AI assistance disclosure}",1)[1].split(r"\bibliographystyle",1)[0]
     readme_disclosure = readme.split("## AI assistance",1)[1].split("## Citation",1)[0]
     require(flat(paper_disclosure) == flat(readme_disclosure) and "assumes responsibility" in paper_disclosure, "AI disclosures")
