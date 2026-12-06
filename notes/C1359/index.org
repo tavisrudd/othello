@@ -30,13 +30,23 @@ Fable (2026-12-05): if the companion paper's reciprocity argument for L(3) = 0 r
 
 Allowed paths: notes/C1359/ only; Paper B and the family paper read-only. Stage 1 feasibility (about two hours): list the exact hypotheses of Paper B's reciprocity proof of L(3) = 0, decide which fail generically in the family and why, and whether an infinite set of fibres (a progression, or a set defined by local conditions at finitely many primes) satisfies all of them. Go/no-go with the exact missing input. Same rules as the lane: labels proved/imported/conditional/numerically checked; Ergodis first; committed bundles; heavy rule; ej+tt closeout and mystery ledger.
 
-* TODO Unconditional central vanishing in the Fano family via reciprocity: which fibres satisfy the reciprocity hypotheses (crystallinity, the bound at 7), and whether infinitely many do; feasibility
+* DONE Unconditional central vanishing in the Fano family via reciprocity: which fibres satisfy the reciprocity hypotheses (crystallinity, the bound at 7), and whether infinitely many do; feasibility
 :PROPERTIES:
 :ID: org:01a248ee-3f1c-7681-bedc-54dcba26cc23
 :ADDED: [2026-12-05 Sat 18:18]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 19:42] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
 
-Outcome: as in Scope.
+Stage 1 is a no-go for an entire progression at fixed coefficient 29.
+The direct Fano class stays nonzero on an explicit refinement, but a
+varying split multiplicative prime permits a nonminimal tame lift.
+The fibres passing fixed-29 rigidity have density zero by parameter
+height. An infinite exceptional set with positive sign and three
+simultaneously nonzero companion values remains open.
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+[[file:report.org][Feasibility report and proof]], [[file:verification/README.md][exact 29-adic certificate and replay]],
+and [[file-rev:5d290d582:~/src/othello/notes/C1358/report.org][the sign census and integral family model]].

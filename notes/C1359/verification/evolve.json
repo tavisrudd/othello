@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 15,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "NDP",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 15
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 809,
+      "sha256": "8ba75c2689d39bf6f888da9ad1fd10ef4ef7b9412360f942800c2d76aa3deb75"
+    },
+    "train": {
+      "bytes": 806,
+      "sha256": "37f88e35ecad557f64f669b0bc87c65ecf9fd9704606651e425e3d1dd4abe525"
+    }
+  },
+  "scope": "P1(F29); training on 0, +/-(1..6), +/-11; all other points held out, including +/-13 and infinity; input NDP, label vanishing of Weierstrass discriminant"
+}

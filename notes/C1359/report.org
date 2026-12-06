@@ -1,0 +1,399 @@
+#+title: C1359 — Which Fano fibres admit the fixed-prime reciprocity proof?
+#+date: 2026-12-05
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2493a-1878-70ea-be2f-23d1c3ebbcac
+:ADDED: [2026-12-05 Sat 19:41]
+:END:
+
+*No-go for a progression by the reciprocity argument of Paper B as written.*
+For coefficient prime 29 and the biquadratic field used there, the fibres satisfying
+even the minimal-ramification hypothesis have density zero among the
+integers in every arithmetic progression, and among rational parameters by
+height. Every nonempty set cut out by finitely many open local conditions
+contains fibres violating it (Statement 4). This obstruction survives
+imposing good reduction at 29 and preserving the nonzero Fano class.
+It concerns admissibility of the proof. It gives no upper bound on the
+number of central zeros.
+
+The seed curve at \(u=7\) passes and has order exactly two (imported,
+Paper B). At \(u=3/2\) the sign is positive (imported local data, C1358)
+and crystallinity fails at 29. Whether infinitely many sign-positive
+fibres satisfy *all* the hypotheses remains open. Even a family
+passing the local rigidity tests would need simultaneous nonvanishing of
+three companion central values for the descent used in Paper B.
+
+* 1. The fibrewise implication (imported at the seed, conditional elsewhere)
+:PROPERTIES:
+:ID: org:01a2493a-1878-70ea-be2f-23d047801d79
+:ADDED: [2026-12-05 Sat 19:41]
+:END:
+
+Let \(u=a/b\) in lowest terms lie in the smooth open \(U(\mathbf Q)\)
+defined by (U1)–(U4) in the family paper. Put
+\(N=5a^2-729b^2, D=a^2-5b^2, P=a^2-27b^2, z=N/D\). The elliptic
+target is \(E_u\) of that paper; \(A_u\) is its direct marked half-trace,
+pushed forward by the degree-three isogeny on all five factors.
+Fix \(F^+=\mathbf Q(\sqrt3)\), \(F=F^+(\sqrt{-11})\), independently of
+the field of the marking. With covariant Tate module set
+\(T=\operatorname{Sym}^5 T_\ell(E_u)(-2)\), \(V=T[1/\ell]\).
+Equivalently \(V=(\operatorname{Sym}^5 H^1_{\rm et})(3)\).
+Write \(L_\delta=L(\operatorname{Sym}^5 E_u^{(\delta)},s)\) in arithmetic
+normalization, with centre 3. The fixed coefficient in Paper B is
+\(\ell=29\). The following are inputs or intermediate certificates,
+in their order of use.
+
+1. *Class and finiteness.* A class in \(H^1_f(\mathbf Q,T)\) whose restriction to
+   \(H^1_f(F,V)\) is nonzero. One class suffices. Paper B uses \(A_7\), integral
+   because 2 and \(5!\) are units, the graph at 71 to detect it modulo
+   29, Frobenius at 5 to exclude rational torsion in cohomology, and
+   restriction/corestriction of degree four. Statement 2 gives an
+   infinite family passing this input.
+2. *Even representation and coefficient place.* The non-CM modular
+   elliptic curve gives a cuspidal conjugate-self-dual relevant
+   \(\Pi_0\) on \(\mathrm{GL}_6(\mathbb A_F)\) with regular trivial
+   algebraic weight, strong coefficient field \(\mathbf Q\) and
+   \(\rho_{\Pi_0,\ell}(3)=V|_{G_F}\). Its unitary centre is \(1/2\).
+   Peng, Definition 5.1.6, requires all the following for this same
+   coefficient place.
+   - (Λ1, Λ2) \(\ell\ge 4\cdot3+2\), and the omitted set
+     \(\Sigma_+^{\Pi_0}\) avoids \(\ell\). Definition 3.1.1 includes the
+     places above rational primes ramified in \(F\) and all places needed
+     for unramifiedness of \(\Pi_0\) outside it.
+   - (Λ3) Residual absolute irreducibility and a perfect polarized
+     lattice pairing with the dual twisted by one. The fifth symmetric
+     Weil pairing and the twist give it at 29.
+   - (Λ4) The residual image over \(F\) contains a nontrivial scalar,
+     or the residual module is semisimple with
+     \(\operatorname{Hom}_{G_F}(\operatorname{End}\bar T,\bar T)=0\).
+     The inert-element condition of Lemma 2.3.4 with
+     \(F'=F_{\rm rflx,+}=F^+\), polynomial \(X^2-1\), requires a
+     prime-to-\(\ell\) element in the nonidentity CM coset, cyclotomic
+     value \(\xi\) with \(\xi^2-1\) a unit, generalized 1-space of
+     rank one for its associated \(h_\gamma\), and absence of
+     eigenvalue \(-\xi\). The seed uses \(-I\) and the Frobenius at
+     13, split in \(F^+\) and inert over \(F^+\). The square acts on
+     the twisted fifth with residues \(24,7,25,23,20,1\).
+   - (Λ5) Absolute irreducibility over \(F(\mu_\ell)\) and rigidity
+     for \((\Sigma_+^{\Pi_0},\varnothing)\). This means regular
+     Fontaine–Laffaille crystallinity at \(\ell\), unramifiedness
+     elsewhere outside the omitted set, and that *every local lift*
+     with the prescribed multiplier at every minimal place is minimally
+     ramified. There are no initial level-raising places. At the seed,
+     over \(F\) the residue sizes at 2, 3, 11 are \(4,3,11\), of orders
+     \(14,28,28\) modulo 29. Paper B checks the inertia and root-ratio
+     conditions as well, including split Tate valuation six at 11.
+   - (Λ6) Cohomological genericity of the residual spherical Hecke
+     system, in the sense of Definitions 3.1.9 and 3.2.5. The seed
+     uses split Frobenius at 23 and its Chebotarev class outside each
+     prescribed finite omission set.
+3. *Packet comparison used in Paper B.* Under the temporary assumption
+   \(L(\Pi_0,1/2)\ne0\), one needs the definite nonzero period with
+   the auxiliary odd system (a cuspidal six-block plus the trivial character),
+   compatible levels, integral eigenvectors and fixed coefficient
+   lattice. The even and odd cuspidal-block residual representations must be
+   absolutely irreducible, and both full systems cohomologically generic.
+   The required substitute for Peng's Hypothesis 3.2.3 identifies
+   the actual Galois multiplicity spaces on the two localizations.
+   For *each* rank 6 and 7, standard indefinite form, permitted
+   enlargement of omissions and subordinate neat level, the integral
+   localization must be free and concentrated in degree \(N'-1\)
+   (here \(N'\) is the rank). In characteristic zero the packet identity distinguishes the two
+   finite parts exchanging the six-block and character in the odd case. Paper B
+   constructs auxiliary packets at the two inert places over 349, an
+   avoiding prime \(p_*\) in the Frobenius class of 13, and the
+   hyperspecial choices at 29. The even-system deformation theorem uses
+   conditions D0–D4, including that same quantifier on levels.
+4. *Integral reciprocity.* For a fixed fibre under the nonvanishing
+   assumption, fix a scaling of the class, coefficient DVR
+   \((\mathcal O,\varpi)\), and constants \(a_0,b_0,c_0,d_0\).
+   For *every sufficiently large* \(m\), obtain a degree-one place of
+   \(F^+\) inert in \(F\), with extension \(w\), and
+   \(c_m\in H^1(F,\operatorname{Hom}(T_m,(\mathcal O/\varpi^m)(1)))\),
+   where \(T_m=T\otimes(\mathcal O/\varpi^m)\).
+   The exponent (least \(e\) for which \(\varpi^e\) annihilates the value) of the local
+   pairing at \(w\) is at least \(m-a_0-b_0-c_0\); that of the sum
+   elsewhere is at most \(d_0\). Peng's Setup 3.7.2 requires PI1–PI5:
+   disjointness, \(\ell\nmid p(p^2-1)\), the reflex-completion
+   condition on the CM type, the even and tensor level-raising and odd
+   Tate-generic tests, and intertwining genericity for both systems.
+   The other place above the same rational \(p\) stays unraised.
+   The proof uses the affine Frobenius of the nonzero class, saturated
+   integral monodromy filtrations, the localized potential map on the
+   semistable model (Liu, Theorems 2.16 and 2.18, including the
+   “very nice” condition for the cokernel), specialization of the
+   singular quotient, the global coefficient map and finite local
+   conditions. The raising place and map may vary with \(m\);
+   the constants may vary with \(u\), but must be uniform in \(m\).
+   Global reciprocity contradicts the two exponent bounds once
+   \(m>a_0+b_0+c_0+d_0\). The conclusion is vanishing *over \(F\)*.
+5. *Descent to the rational factor.* Artin formalism and odd symmetric
+   power give \(L_F=L_1 L_3 L_{-11} L_{-33}\), including the bad Euler
+   factors. All four are holomorphic at 3. To get \(L_1(3)=0\) from
+   this identity and \(L_F(3)=0\), the other three values must be
+   nonzero on the same fibre. The seed enclosures in Paper B are
+   respectively \((0.945,0.947),(5.389,5.392),(0.383,0.386)\). They
+   are certified for that one curve. Even a proved positive sign for
+   each companion would only permit nonvanishing. If the rational
+   sign is positive, vanishing implies order *at least two*. Exact
+   order two needs a separate nonzero second derivative.
+
+* 2. A nonzero class on a refinement (proved using imported seed data)
+:PROPERTIES:
+:ID: org:01a2493a-1878-70ea-be2f-23cf4e0ae2b1
+:ADDED: [2026-12-05 Sat 19:41]
+:END:
+
+For every \(u\in U(\mathbf Q)\) with \(u-7\in p\mathbf Z_p\) at
+\(p=5,71\) and with \(E_u\) good at 29, the image of \(A_u\) in
+\(H^1_f(F,V_{29})\) is nonzero.
+
+Indeed the seed values of \(u,u^2-5,N(u,1),P(u,1)\) are units at 71.
+Thus \(z,w=729/z,c=3u/z\) reduce to the seed data and the two direct
+markings lift the simple roots \(s=\pm29\bmod71\). The two reduced
+cubics, incidence charts, root curves and normalized isogeny are those
+in Paper B's proof of “The class at 29”. In detail, smoothness of the
+reduced Fano schemes gives the smooth sources for the Néron extension
+of the edge maps; on the incidence open their reductions are given by
+the same recipe. Equality there determines the reduced maps. Proper
+pushforward, trace, projector and contraction with the two Frobenius
+graphs commute with this specialization. This is the reduction
+argument in the family paper's persistence lemma, applied to the
+*direct* trace and the seed's 71-graph, with coefficient 29. Hence the
+graph Kummer value is the seed class of order 29 in a group of order
+87, nonzero modulo 29. At 5 the model has the same good reduction as
+the seed, so \(\det(1-\mathrm{Frob}_5\mid T)\equiv14\pmod{29}\)
+and \(H^0(\mathbf Q,V/T)=0\). The integral Abel–Jacobi class therefore
+survives rationalization. At 29 its regulator lies in the finite
+subspace by good reduction of \(E_u^5\) and Nizioł's Theorem 3.2
+as applied in Paper B (homologically trivial cycle, codimension three).
+Away from 29, after potentially good reduction purity gives no
+invariant, and after Tate reduction the invariant line has Frobenius
+\(q^3\). Self-duality, local duality and the local Euler characteristic
+give zero rational \(H^1\) there. Restriction to \(F\) preserves the
+finite conditions and is injective rationally by corestriction.
+
+In particular, impose \(u\equiv7\bmod 29\cdot71\) on the proposed
+integer progression. The complement of \(U\) is finite and the seed
+is good at 29. The nonconstant rational function \(j=(z+27)(z+243)^3/z^3\)
+has finite fibres, so these classes occur on infinitely many distinct
+elliptic curves. This supplies the required class at 29;
+no conjectural change of coefficients from 7 was used.
+
+* 3. The coefficient-prime discs (proved, with exhaustive exact check)
+:PROPERTIES:
+:ID: org:01a2493a-1878-70ea-be2f-23ceb6f443b7
+:ADDED: [2026-12-05 Sat 19:41]
+:END:
+
+For each rational smooth parameter reduced as \([a:b]\in
+\mathbf P^1(\mathbf F_{29})\), the reduction is multiplicative in
+exactly the four discs \(a/b=\pm11,\pm13\bmod29\). All other 26
+discs, including infinity, have good reduction. The forms \(D,N\)
+vanish respectively on the first and second pairs, \(P\) never
+vanishes, and \(c_4\) is a unit on both pairs. This follows from
+C1358's integral model with discriminant a nonzero constant supported at \(\{2,3,11\}\) times \(N^3 P^2 D\). The certificate checks the
+actual Weierstrass discriminant and \(c_4\) at every projective
+point. Multiplicative reduction has one nonzero nilpotent block on
+the elliptic representation. On the symmetric fifth the derivation
+maps the monomial with \(i\) occurrences of the second basis vector
+to \(i\) times the preceding monomial, giving rank five in
+characteristic zero. Unramified twists and finite extension preserve
+nonzero monodromy. This precludes crystallinity. On the good discs
+the crystalline weights span width five, within Fontaine–Laffaille
+range at 29 over the unramified completions used here.
+
+The progression \(7+11155n\) meets every affine residue at 29 because
+its step is a unit. The seed is on a good disc and \(3/2=16\bmod29\)
+on a multiplicative disc. C1349 identifies split multiplicative
+reduction at the latter fibre. At 7 the family paper proves good
+reduction everywhere and Selmer independence on the progression and
+on a density-one set. The coefficient prime 7 itself violates Λ1.
+
+* 4. Varying bad primes obstruct every fixed progression (proved)
+:PROPERTIES:
+:ID: org:01a2493a-1878-70ea-be2f-23cd03d11a8e
+:ADDED: [2026-12-05 Sat 19:41]
+:END:
+
+Fix \(\ell=29\). Let \(p\equiv1\pmod{12\cdot5\cdot11\cdot29}\)
+be prime. If \(p\mid D\), then the even system fails Λ5.
+In particular no nonempty open cylinder at finitely many places
+consists of admissible fibres, and the fraction passing Λ5 tends to
+zero by integer or rational parameter height.
+
+Proof. The congruence makes \(p\) split completely in \(F\) and makes
+5 a square modulo \(p\). A root of \(D\) in projective coordinates has
+\(b\ne0\bmod p\), \(N=-704b^2\bmod p\), \(P=-22b^2\bmod p\),
+and \(31a^2-243b^2=-88b^2\bmod p\). Thus \(c_4\) is a unit and the
+curve has split multiplicative reduction by C1358. The characteristic-zero
+six-dimensional Weil–Deligne parameter has nonzero monodromy and
+hence is ramified. Each place over \(p\) belongs to the even minimal
+set by Peng's Definition 3.1.1, regardless of whether residual
+monodromy survives.
+
+At a split place the local decomposition group lies in the identity
+component of the polarized group \(\mathcal G_6\). A lift is a
+\(\mathrm{GL}_6\) lift together with the prescribed multiplier as its
+second coordinate (LTXZZ, Notation 3.1.1 and Definition 3.1.2).
+Take the even geometric lift \(r\) in the first coordinate, with its
+automorphic twist. At \(p\ne\ell\) this twist is unramified; on
+inertia the lift is unipotent and factors through tame \(\mathbf Z_\ell\).
+There is a tame character \(\chi\) of order \(\ell\) on the local
+decomposition group: send a tame generator to \(\zeta_\ell\) and
+Frobenius to 1. The relation holds since \(p\equiv1\bmod\ell\).
+Use the coefficient ring with \(\zeta_\ell\) adjoined; it is totally
+ramified over \(\mathbf Z_\ell\) and \(\chi\equiv1\) in the residue
+field. The pair \((\chi r,\nu)\) therefore lifts the same polarized
+local residual system with the same multiplier \(\nu\).
+Rigidity quantifies over *all* such local lifts. It does not require
+this one to globalize or to come from an elliptic curve.
+
+For clarity, at a split place the minimality definition is Clozel–Harris–Taylor,
+§2.4.4, Definition 2.4.14. The prime-to-\(\ell\) inertia acts trivially
+here, so there is just its trivial isotypic component. On the tame
+generator \(t\), the kernel of every power of \(r'(t)-1\) for a
+minimal lift \(r'\) must reduce onto the corresponding residual kernel.
+For power six the latter is the full residual space. But
+\(\chi(t)r(t)\) has sole eigenvalue \(\zeta_\ell\ne1\), so the
+characteristic-zero kernel is zero, and hence so is the integral
+kernel. This violates the definition. In particular the obstruction
+is stronger than a failure to verify the seed's sufficient numerical
+inequality \(\ell\nmid\prod_{i=1}^6(p^i-1)\).
+
+For the density assertion take any finite collection of these primes
+outside the progression modulus. For each prime there are two simple
+affine roots of \(D\). The Chinese remainder theorem bounds the
+relative upper density of admissible integers in *any* progression by
+\(\prod_p(1-2/p)\) over that collection. The sum of \(1/p\) over
+primes in the displayed reduced residue class diverges (Dirichlet's
+theorem in its reciprocal-sum form). The bound tends to zero. For
+primitive rational pairs of height \(\max(|a|,|b|)\le H, b>0\),
+the reductions at any fixed finite set of primes are equidistributed
+on the product of the projective lines: count primitive pairs by
+Möbius inversion on the common divisor away from their modulus, with
+the same main term for each admissible primitive residue pair. Each
+projective class has \(p-1\) representatives. Thus the upper bound is
+\(\prod_p(1-2/(p+1))\), again tending to zero. For the cylinder
+assertion one can instead impose a root of \(D\) at a single unused
+prime and use weak approximation; infinitely many smooth rational
+parameters survive any given nonempty open conditions at the original
+places. The same holds within an integer progression by CRT.
+
+The sign was never used in this argument. It does not prove failure
+for *every* sign-positive fibre, or infinitude of positive signs in a
+particular progression. C1358's near-half split is numerically checked in a bounded census;
+the parity prediction and its fitted small-prime factors cannot supply
+a sign-density theorem. Conditionally, if the positive signs have positive
+lower density in the chosen height ordering, the relative density
+passing fixed-29 rigidity among them is zero. A sign-negative fibre
+already vanishes by its functional equation.
+
+* 5. What another approach would have to supply (conditional)
+:PROPERTIES:
+:ID: org:01a2493a-1878-70ea-be2f-23cc9b28e806
+:ADDED: [2026-12-05 Sat 19:41]
+:END:
+
+Finite restrictions can preserve much more than good reduction. On
+sufficiently small seed neighbourhoods at 11 and 5 the Tate
+transvection and irreducible residual Frobenius give the same large
+image argument, including irreducibility after abelian base change.
+The reduction witnesses at 13, 23 and 349 can also be kept by
+congruences at those primes. Chebotarev can then provide a new avoiding
+prime for a *given* finite forbidden set. These facts neither bound the
+set of new bad places of \(E_u\) nor identify the integral cohomology
+of both new packets. The equality \(z=-11\) at the seed does not
+hold throughout such a neighbourhood.
+
+- *Fixed-prime route.* Exhibit an infinite positive-sign subset
+  on which every actual omitted place passes Λ5, verify the residual
+  and packet comparisons at the required levels, and prove the three
+  companion nonvanishings there (or replace rational descent).
+  The exclusion in Statement 4 is necessary, not sufficient.
+- *Variable-prime route.* Peng, Lemma 5.1.7(1) and Corollary 5.1.9,
+  give cofiniteness for each fixed non-CM modular elliptic curve in
+  this setting, under the comparisons used there. They give no
+  admissibility bound uniform in \(u\), or membership for a specified
+  \(\ell\). One would need a nonzero rational Selmer class at a
+  demonstrably admissible coefficient for each of infinitely many
+  selected fibres. Nonzero realizations at infinitely many coefficients
+  *for each such fibre* would suffice for this part by cofiniteness.
+  The family theorem proves independence at 7. Neither this nor
+  independence modulo algebraic equivalence establishes that stronger
+  assertion. An application through Paper B's substitute for the
+  comparison would need the corresponding two localizations for
+  whatever coefficient it uses. Descent is still separate.
+
+* Evidence, closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a2493a-1878-70ea-be2f-23cb1a7e1eac
+:ADDED: [2026-12-05 Sat 19:41]
+:END:
+
+The exact projective calculation, generator, input hashes, byte counts,
+and replay are in [[file:verification/README.md][the verification bundle]].
+Ergodis field arithmetic was run first, then Evolve tested the
+zero-product predicate with both numerator-wall residues held out.
+The integer verifier was added afterwards to check the characteristic-zero
+factorization on the representatives and to make the certificate
+replayable without a compiled Ergodis installation. No analytic
+values or signs were newly computed.
+
+- *ej, settled.* Replacing 29 by any one of a fixed finite list of
+  primes \(\ell\ge14\) cannot rescue a progression. In Statement 4
+  use primes congruent to one modulo \(12\cdot5\cdot11\) times the
+  product of the coefficients. The same character and kernel argument
+  applies at each coefficient separately, at the same bad place.
+  Thus even the union of these admissible loci has density zero.
+- *tt, settled.* Detection and reciprocity have different quantifiers.
+  Statement 2 produces an infinite set of nonzero classes at 29
+  without varying any graph prime; Statement 4 still applies there.
+  Selecting a sign by itself addresses neither rigidity nor descent.
+- *Open.* Can infinitely many sign-positive fibres avoid all obstructing primes and pass the
+  remaining tests, or can a variable coefficient avoid the local
+  obstruction while detecting the same cycles? No such infinite set
+  or coefficient choice is provided by the cited results. Even given
+  vanishing over \(F\), simultaneous companion nonvanishing on a
+  common infinite set remains the analytic input. A verified zero
+  of one companion alone would make the product uninformative.
+  No new rational central zero of sign +1 is claimed.
+
+* Source record
+:PROPERTIES:
+:ID: org:01a2493a-1878-70ea-be2f-23ca7d92ba29
+:ADDED: [2026-12-05 Sat 19:41]
+:END:
+
+- *Imported, full text (specified statements).* Paper B, “The class
+  at 29”, “Actual packet comparison”, “Rigidity of the even system at
+  29”, “Integral reciprocity”, and the proof in “The rational factor”.
+  The family paper, open \(U\), relative cycles, the progression
+  theorem, its persistence and finite-condition proofs. C1349 Stage
+  2a and C1358, “Result” and “Model computation for the family”.
+  The exact Othello source blobs are pinned in the bundle. Attributions
+  to Nizioł's regulator comparison here follow the cited application
+  in these papers.
+- *Imported, full text (specified statements).* Peng v1, Definitions
+  3.1.1, 3.6.1 and 5.1.6, Setup 3.7.2, Propositions 3.2.4 and 3.7.8,
+  Lemma 5.1.7 and Corollary 5.1.9. The manuscript invokes a sequel
+  for the cohomological comparison; Paper B supplies a localized
+  replacement for its seed. [[https://arxiv.org/abs/2509.18615v1][Peng]].
+- *Imported, full text (specified statements).* Liu–Tian–Xiao–Zhang–Zhu
+  v1, §§3.1, 3.3–3.4 (split-place referral), Definition 3.6.1,
+  Theorem 3.6.3. Clozel–Harris–Taylor, published version, §2.4.4,
+  Corollary 2.4.13 and Definition 2.4.14, especially the kernel
+  reduction condition on p. 43. [[https://arxiv.org/abs/2108.06998v1][Deformation of rigid conjugate self-dual Galois representations]] and
+  [[https://doi.org/10.1007/s10240-008-0016-1][Automorphy for some l-adic lifts]].
+- *Imported, full text (specified statements).* Liu v2, Definition
+  2.15 and Theorems 2.16, 2.18, on the integral potential map for
+  proper strictly semistable models. [[https://arxiv.org/abs/1511.08268v2][Liu]].
+
+Cached primary-source PDFs used for the definition and statement checks:
+
+| arXiv cache key (v1 unless specified) | SHA-256 |
+|---------------------------------------+---------|
+| 2509.18615 | 795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664 |
+| 2108.06998 | fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a |
+| 1511.08268 v2 | 1fa785a5836280044133bc015982102503194d25219908ddab270c31eada2436 |
