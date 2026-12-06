@@ -60,13 +60,15 @@ cold read; then one response round.
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
 
-* TODO After landing: Fable direction read (reach and reusability)
+* TODO Fable cold referee read, with direction questions
 :PROPERTIES:
-:ID: org:01a24cfc-7056-7412-82d0-a9ddbe275a3d
+:ID: org:01a24cfc-b205-75d7-8084-1daba14e9d47
 :ADDED: [2026-12-06 Sun 13:12]
 :END:
-Tavis 2026-12-06: once the revision lands (cold read answered), commission a
-Fable sub-agent to advise where this result can go next and how to give it
-more reach and make it more reusable (amplification lemma as a standalone
-tool, other curves / isogeny degrees / odd symmetric powers, twisted Selmer
-families, framing). Brainstorm only; outcomes become new cards on Tavis's word.
+Tavis 2026-12-06: the Fable cold read of the revision also answers, as a
+section of its report after the journal-style parts, where this result can go
+next and how to give it more reach and make it more reusable (e.g. the
+amplification lemma as a standalone tool; other curves, isogeny degrees, odd
+symmetric powers; twisted Selmer families; framing). Same cold-read rules: fresh
+context, no notes/ or drafting history, read-only companion repos. Direction
+outcomes become new cards only on Tavis's word.
