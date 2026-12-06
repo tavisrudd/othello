@@ -35,13 +35,23 @@ Fable's cross-paper review (2026-12-05, from papers/summary/ABSTRACTS.md only) f
 
 Allowed paths: notes/C1361/ only; all papers read-only. Stage 1 (about two hours): (a) verify whether each named paper concerns the same pencil/family as papers/sym5-fano-heights and papers/sym5-fano-family; (b) for each claimed synergy, find the exact statement (theorem label, file:line) and decide whether it supplies an exact input to k2, j2, the cycle index, c11, the monodromy, or a Sym^3 cycle, or is framing only; (c) rank the concrete ones by payoff and cost; (d) name the next card for the top one. Label every claim; no claim without a source.
 
-* TODO Cross-paper synergy audit: icosahedral-pencil papers as exact inputs to the heights note's lattice data (k2, j2, 180N, c11) and to the family paper
+* DONE Cross-paper synergy audit: icosahedral-pencil papers as exact inputs to the heights note's lattice data (k2, j2, 180N, c11) and to the family paper
 :PROPERTIES:
 :ID: org:01a248f0-f0bd-7344-a53d-54ced29f885a
 :ADDED: [2026-12-05 Sat 18:21]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 18:28] \\
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a/agent:a884ac2a696e5ac8f
 :END:
 
 Outcome: notes/C1361/report.org with the verified synergy map.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Report: [[file:report.org][report.org]]. Same pencil: six-axis (exact) and
+chordal/conference (mod 11); other papers general or a different pencil. Top
+concrete synergy: two-adic divided pushforward from the six-axis kernel K_2 to
+v_2(I); proposed successor card in the report, section (d), not allocated.

@@ -1,0 +1,346 @@
+#+title: C1361 report: cross-paper synergy map for the Fano-cycle heights note and family paper
+#+date: 2026-12-05
+
+Labels: [proved-in-source] = stated and proved at the cited file:line;
+[inference] = my deduction, with the trivial check named; [unverified] = plausible, not checked.
+Paths are relative to the repository root. All papers were read only; no computation beyond
+the trivial checks named inline.
+
+* Result
+:PROPERTIES:
+:ID: org:01a248f7-a248-7161-9f45-f975f889999c
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+
+1. The A5 pencil of the six-axis paper is the pencil the Fano cycles come from (exact
+   identification, item (a1)). The chordal/conference paper is the same pencil reduced
+   modulo 11; its conference cubic is the six-node member z=0 and its chordal cubics are
+   the members z=5 (item (a2)). The 176c2 fibre z=-11 reduces modulo 11 to the conference
+   cubic, and its reciprocal partner w=-729/11 to the ten-node Segre member.
+2. The theta-lattice, integral-Hodge, one-stabilization and two-variable papers are not
+   about this family (general statements, or a different pencil).
+3. Only one proposed synergy is a concrete new input: the six-axis two-primary gluing kernel
+   K_2, already imported by the heights note for its theta/Green computations but *not* used
+   in its two-primary saturation (Prop fano-saturation). Run at two, the three-adic
+   "divided pushforward" argument of that proposition is the one available geometric handle
+   on v_2(I), hence on the factor 2^13 through 2a_2-b_2=14+k_2+j_2. It cannot touch k_2.
+4. Everything else is framing only or not applicable; see the table in (b).
+
+* (a) Same pencil or family?
+:PROPERTIES:
+:ID: org:01a248f7-a248-7161-9f45-f97405e62c4e
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+
+Reference object. The Fano cycles of the Selmer paper, the heights note and the family paper
+come from X_t = {p_3 + t g_3 = 0} in P(H), H the sum-zero hyperplane of Q^{P^1(F_5)} with
+the PSL_2(F_5) = A_5 action, marked parameter s=(t+6)/t, z=s^2
+[proved-in-source: papers/sym5-fano-selmer/sections/02-fano-cycles.tex:14-40; H is the
+absolutely irreducible five-dimensional W, :19-24]. The family paper uses the same cubics
+(h-1)Σx_i^3 + 6Σ_O x_ix_jx_k = 0 at the markings h ∈ {±s, ±r}, r=27/s, over the u-line with
+z=(5u^2-729)/(u^2-5) [proved-in-source: papers/sym5-fano-family/sym5_fano_family.tex:33,79-83].
+Trivial check [inference]: t=6/(h-1) gives s=(t+6)/t=h, so the family cubic at marking h is
+the Selmer-paper X_s with s=h. The heights note is the fibre u=7, z=-11 (curve 176c2)
+[proved-in-source: sym5_fano_family.tex:65-67; trivial check z(7)=-484/44=-11].
+
+** (a1) Six-axis paper (Integral Divisor Products on the Nonstandard A5-Invariant Cubic Pencil)
+:PROPERTIES:
+:ID: org:01a248f7-a248-7161-9f45-f97315b1bff9
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Source: papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/.
+Its pencil is P((Sym^3 W_5^*)^{A_5}), of dimension two [proved-in-source:
+sections/01-introduction.tex:3-10, :34-39]. Verdict: *same pencil, exactly*.
+- [inference] A_5 has a unique five-dimensional irreducible representation, p_3 and g_3
+  are independent A_5-invariant cubics on H [proved-in-source: 02-fano-cycles.tex:33-36],
+  so they span the two-dimensional invariant space; the two projective lines coincide.
+- Both papers cite the same source pencil, Hartlieb Lemma 5.5 / Proposition 5.7 / Remark 5.8
+  [proved-in-source: six-axis 01-introduction.tex:44-45; 02-fano-cycles.tex:69-70].
+- The heights note already imports the six-axis gluing classification for this component
+  [proved-in-source: papers/sym5-fano-heights/sections/jacobian.tex:116-121, refs.bib:44-50].
+- Consistency check [inference]: the six-axis Gram 6I_6-J_6 on label differences
+  e_i-e_0 gives 12 on the diagonal and 6 off it, i.e. 6(I+J), matching the heights root-star
+  Gram "diagonal 2, off-diagonal 1 with the common scale"
+  [arithmetic.tex:80-84] and "cup matrices 6(I+J)" [marked-source-proof.tex:437].
+- [unverified] Where the Fermat point of the six-axis remark (01-introduction.tex:47-55) sits
+  in the s- or z-coordinate; not needed for any verdict below.
+
+** (a2) Chordal and Conference Cubics (chordal-conference-reconstruction)
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-8194a99d104e
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Its pencil is the A_5-invariant cubic pencil in P(V), V = Aug(F_11^Ω)/..., Ω the six
+Sylow-5 subgroups, over F_11 and its neutral extensions
+[proved-in-source: ABSTRACTS.md:202 abstract; chordal_conference_reconstruction.tex:546-565].
+Verdict: *same pencil, reduced modulo 11*.
+- [inference] Ω ≅ A_5/D_10 is the unique transitive six-point A_5-set, so V ≅ H⊗F_11 as
+  A_5-modules (up to the outer automorphism, which is the marking swap s ↦ -s,
+  02-fano-cycles.tex:42-55).
+- Conference cubic = member z=0 (t=-6). [proved-in-source] its nodes are [1-6e_a]
+  (chordal_conference_reconstruction.tex:546-551), exactly six over F̄_11
+  (Remark rmk:node-count-complete, :567, computer-checked); the heights note's six-node
+  member t=-6 has nodes at the permutations of (-5,1,1,1,1,1) and transverse smoothing in
+  characteristic 11 (papers/sym5-fano-heights/sections/finite.tex:370-377;
+  diagonal-nodes.tex:30-32, :55). [inference] these are the same points up to scale, and a
+  pencil member singular at a point not in the base singular locus is unique (the Segre
+  member p_3=0 is smooth there: its gradient (75,3,3,3,3,3) is not constant).
+- Chordal cubics = the two members z=5, s=±√5 [inference; heights calls z=5 the chordal
+  point, diagonal-frame-proof.tex:6; 5=4^2 in F_11, so both are F_11-rational, matching
+  "two chordal cubics", Lemma lem:two-chordal-lines :815].
+- Arithmetic consequence [inference, trivial]: at u=7, z=-11 ≡ 0 (mod 11), so the A-source
+  cubic specializes at 11 to the conference cubic; w=729/z has v_11(w)=-1, so the B-source
+  specializes to the ten-node member z=∞ (t=0, Segre). This matches heights
+  diagonal-nodes.tex:26 ("positive arithmetic comparison traits at eleven, v(s)=1, v(11)=2").
+
+** (a3) Theta-divisor lattice (blown-up-theta-lattice)
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-8193397f4081
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Every smooth complex cubic threefold [proved-in-source: sections/01-introduction.tex:40-64].
+Verdict: *not pencil-specific*; applies to each member, sees nothing of the A_5 structure.
+
+** (a4) Integral Hodge on products of elliptic curves (elliptic-integral-hodge)
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-8192f8225133
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Products of elliptic curves [proved-in-source: sections/01-introduction.tex:12-25, Thm thm:main].
+Verdict: applies to E^5 for E=176c2 or E_u; *not about the pencil*.
+
+** (a5) One-stabilization (cubic-stabilization-m1)
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-8191e8b20977
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Every smooth complex cubic threefold [proved-in-source: sections/01-introduction.tex:9-10
+thm:every-cubic; :54-55 thm:hodge-conservation]. Verdict: *general*, not pencil-specific.
+
+** (a6) Two-variable rationalization (cubic-stabilization-irrationality)
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-8190cc5bc8e7
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Its arithmetic pencil has J(X_t) ~ E_0×E_1×E_2×E_+×E_- with j(E_0)=0
+[proved-in-source: cubic_stabilization_irrationality.tex:986-995, :129 thm:separated-pencil,
+:867 prop:pencil-local-rank]; it lies in the Klein-four locus (:169-170).
+Verdict: *different pencil* [inference]: an A_5 member has J ~ E^5 with j(E)=(z+27)(z+243)^3/z^3
+non-constant (sym5_fano_family.tex:74), so it has a constant CM factor only at countably many z.
+
+* (b) Proposed synergies: exact statements and verdicts
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-818fee2de732
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+
+Targets in the heights note (papers/sym5-fano-heights/sections/arithmetic.tex):
+k_2 = log_2 of the dyadic Bloch–Kato volume (:267-268); c_2=2^{1+k_2}, c_11=1620/1331,
+J_2 ≤ 2 (Prop prop:local-leading-factors, :270-281); 180 | I with 4 | I_2 from corestriction
+and 9 | I_3 from the divided pushforward (Prop prop:fano-saturation, :32-40, proof :47-240);
+criterion qI^2=(810/1331)2^{k_2}Js and 2a_2-b_2=14+k_2+j_2 (Prop
+prop:leading-term-criterion :465-485, :521-531).
+
+** S1. Chordal/conference cubics and the prime 11 (c11, chordal frame, bad-parameter monodromy)
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-818ee6ad5c20
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Source: Prop prop:nodes-mod-eleven (chordal_conference_reconstruction.tex:546), Lemma
+lem:hankel-singular-locus (:506), Remark rmk:node-count-complete (:567).
+- c11: *not applicable*. c_11 is the local Tamagawa factor of Sym^5 at split multiplicative
+  reduction, already computed from a Tate basis [proved-in-source: arithmetic.tex:325-335 and
+  Prop prop:local-leading-factors]. The chordal paper is projective geometry and
+  reconstruction over F_11 with no Galois or height content [inference].
+- chordal frame: *framing only*. The heights note already proves the chordal-point
+  geometry at z=5 from Casalaina-Martin–Laza style period extension
+  (marked-source-proof.tex:64-92; chordal-eleven-order.tex).
+- bad-parameter monodromy: *cross-check only*. The identification in (a2) says the
+  11-adic degeneration of the A-source is a six-node cubic with five independent vanishing
+  cycles (toric rank five), which agrees with split multiplicative E at 11
+  [inference]. The heights note proves the six-node local models itself (finite.tex:370-385).
+- Not used: the residual C_2-torsor and six-point recognition theorems (:202 abstract) have
+  no counterpart among k_2, j_2, I, c_11.
+- [unverified, no mechanism claimed] the heights half-cubic Hessian determinant -1620 at the
+  six nodes (finite.tex:374-375) equals the numerator of c_11=1620/1331 up to sign. Possibly
+  coincidence; flagged for the discovery track of the owning lane, not pursued.
+
+** S2. Six-axis exotic two-primary gluing packet vs k_2, j_2, 2^13
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-818d260f34f6
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Source: Lemma lem:relative-six-axis (six-axis 02-six-axis-polarization.tex:195-245):
+relative A_5-equivariant isogeny f: E⊗(Z^Ω/Z1) → J with f^*λ_Θ = λ_A, discriminants
+D_p ≅ H_p⊗E[p] (p=2,3), K_p maximal isotropic. Prop prop:six-axis-polarization (:103-116):
+Gram 6I_6-J_6, Smith type (1,6,6,6,6). Prop prop:principal-gluing-packet (:365-385):
+A_5-stable two-primary kernels = P^1(F_4); J uses one of the exotic pair; mod-two monodromy
+of E lies in A_3. Lemma lem:six-point-hearts (:14-21): End(H_2)=F_4.
+- Already consumed [proved-in-source]: heights jacobian.tex:105-135 (qπ = 2W_col diag(...,φ^∨),
+  the exotic sheet as B or B^2 over F_2) and mixed-dyadic-unit.tex:150-190 (K_2 is one of
+  ker(J_D⊗1-1⊗J_C^{±1}); generic mod-two Galois action cyclic of order three). These feed
+  the height R and the Green/theta computations, not the arithmetic indices.
+- k_2: *not applicable*. k_2 depends only on the local representation Sym^5 T_2(E)|G_{Q_2}
+  [proved-in-source: arithmetic.tex:248-268; C1348 report.org:10-24 shows no duality or
+  epsilon route fixes it]. A geometric gluing kernel over C carries no local 2-adic Hodge data
+  [inference].
+- I_2 (cycle index, hence N and the 2^13): *exact input, concrete*. Prop fano-saturation gets
+  9 | I_3 from the codimension of the reduction of g_*T_3Alb(S) in W⊗R[3] (arithmetic.tex:76-120)
+  but gets only 2 per class at two, from corestriction (:63-74). The integral 2-adic image
+  of T_2 J in W⊗T_2R is determined by K_2 (order 2^4, explicit matrix, jacobian.tex:122-128),
+  and deg g = 192 = 2^6·3 (arithmetic.tex:84). [inference] The same divided-pushforward
+  argument at two gives a lower bound a_2 ≥ 2 + (extra 2-divisibility of
+  ∧^5 T_2 g composed with the label-determinant quotient); whether the extra term is positive
+  is the content of the proposed card. Payoff: C1348's heuristic k_2 ∈ [2,5] would require
+  2v_2(N)-b_2 ∈ [12,16] (C1348 report.org:185-187), i.e. much more 2-divisibility than
+  I=180 provides; only a geometric divisibility argument can supply it.
+- j_2: *possible secondary input* [inference, speculative]. J_2=2 iff the norm-one unit class
+  -θ lifts to the global integral finite group (arithmetic.tex:453-457; proof of
+  prop:local-leading-factors). If the halved Abel–Jacobi classes produced by the divided
+  pushforward reduce mod 2 to that class, they exhibit the lift. Decided by the same card.
+- 2^13 itself: only through a_2 (and b_2, k_2) in 2a_2-b_2=14+k_2+j_2 [proved-in-source:
+  arithmetic.tex:521-531].
+
+** S3. Theta-divisor lattice (Z/2)^10 and multiplier -3 vs the index 180N
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-818c8af011c3
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Source: Thm thm:main-lattice (blown-up-theta-lattice/sections/01-introduction.tex:40),
+Thm thm:main-escape (:77), Thm thm:integral-decomposition (:107), identity
+ξ⋆θ^{[3]}=±θ^{[2]}∧y(ξ) (:158).
+- *Framing only* [inference]. (Z/2)^10 = Λ/2Λ for Λ=H^3(X,Z) of rank ten; it is a
+  saturation defect of H^3 of the blown-up theta divisor, generic for every cubic, and does
+  not see the A_5 isogeny or the Sym^5 Galois lattice. The -3 is the central map at the triple
+  point; the heights factor 9 at three comes from the root-star defect and a Kummer step
+  (arithmetic.tex:42-46), a different lattice.
+- Possible cross-check only: the Pontryagin identity (:158) could re-derive the heights
+  sum-divisor relation d[D]=6[Θ] (jacobian.tex:50-55). Low value.
+
+** S4. Integral Hodge on E^5 "for integral projectors at all primes"
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-818b86635c89
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Source: Thm thm:main (elliptic-integral-hodge/sections/01-introduction.tex:12-25);
+Problem prob:ten-slots (sections/11-open-problems.tex:12); Cor cor:kernels
+(sections/07-correspondence-closure.tex:46-58).
+- *Not applicable* [inference from proved-in-source statements]. The signed Sym^5 projector
+  Π (denominator 120) is a correspondence on E^5×E^5 = E^10, of codimension and dimension
+  five, with ten copies of one non-CM isogeny class: part (1) needs codim or dim ≤ 4, part (2)
+  needs at most nine repetitions. This is exactly the open case prob:ten-slots.
+- What it does give is already used: integral Künneth projectors π_1 are algebraic
+  (cor:kernels(2)); the heights note uses π_1^{⊗5} integrally (arithmetic.tex:49).
+- IHC on E^5 in codimension three controls cohomology classes, not divisibility of
+  Abel–Jacobi images of homologically trivial cycles, so it does not bound I [inference].
+
+** S5. Universal CH_0-triviality for the Fano-to-Jacobian passage
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-818adcb692f1
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Source: Cor cor:universal-ch0 (six-axis 03-divisor-products.tex:413-426), via
+Thm thm:six-axis-divided-powers (:373-411).
+- *Framing only* [inference]. The heights passage S → Alb(S)=J → R^5 → E^5 is a proper
+  pushforward along morphisms, with integrality controlled by π_1^{⊗5} and the isogenies
+  (arithmetic.tex:47-60); no decomposition of the diagonal of X is used or needed.
+
+** S6. Sharp-stabilization toric ranks vs Tamagawa data
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-8189ac0b0d53
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Source: Prop prop:pencil-local-rank (cubic_stabilization_irrationality.tex:867-884).
+- *Not applicable*. Different pencil (a6). On the A_5 pencil J ~ E^5, so the potential toric
+  rank is 0 or 5 at each prime [inference], far coarser than c_p for Sym^5.
+
+** S7. Minimal curve class as a source of Sym^3 cycles in the same family
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-81880eebb3d8
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Source: Thm thm:six-axis-divided-powers, eq eq:six-axis-minimal-class
+(six-axis 03-divisor-products.tex:373-385): Θ^4/4! lies in the divisor-product image P^4.
+- *Not applicable* [inference, standard Beauville decomposition]. The class is an integral
+  combination of products of divisors on J; a homologically trivial combination of such
+  products has zero Abel–Jacobi image after the standard weight argument ([n]^* acts on
+  CH^p_{(s)} by n^{2p-s}, AJ sees only s=1, symmetric divisor products lie in s=0, Pic^0
+  twists are absorbed by translation). It also lives on J, not on E^3, and its geometric
+  class is nonzero. No Sym^3 Selmer class can come from it.
+
+** S8 (found here). Mod-two monodromy and the dyadic discriminant field
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-8187039b5f30
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+- Six-axis Prop prop:principal-gluing-packet: mod-two monodromy of E over B° lies in A_3
+  [proved-in-source :378-381]. Heights: mod-two image over K=Q(√-11) cyclic of order three
+  (arithmetic.tex:65-66); family: disc(E_u) = 2^{12}3^{12}z^3(z+27)^2d'^6, square class z
+  (sym5_fano_family.tex:153-154). [inference] All three agree: the discriminant field of
+  E_u[2] is Q(√z), which is Q(s), the marking field; at z=-11 it is K.
+- *Cross-check only* for the family monodromy: the family paper works with E_u[7]
+  (sym5_fano_family.tex:220-246), where six-axis gives nothing beyond the prime-to-7 isogeny.
+- Minor [inference]: six-axis proof of thm:six-axis-divided-powers (:390-394) states the
+  isogeny identifies integral lattices away from 2,3, so T_7J ≅ T_7E⊗(Z^Ω/Z1) uniformly over
+  the smooth locus. The family paper reaches 7-adic integrality its own way
+  (sym5_fano_family.tex:132-138); framing only.
+
+** S9. Hodge conservation for the family
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-8186a4a13601
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+Source: Thm thm:hodge-conservation (cubic-stabilization-m1/sections/01-introduction.tex:54).
+- *Framing only*: with non-constant j(E_u), members with non-isogenous E give pairwise
+  non-birational X×P^1 [inference]; no input to any lattice datum.
+
+* (c) Ranked concrete synergies
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-81856a478bcc
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+
+| Rank | Synergy                                         | Target          | Payoff                                   | Cost                                  |
+|------+-------------------------------------------------+-----------------+------------------------------------------+---------------------------------------|
+|    1 | S2: K_2 divided pushforward at two              | a_2=v_2(I), j_2 | only geometric handle on 2^13            | moderate: F_2 linear algebra, template |
+|    2 | S1+(a2): conference cubic as the 11-adic fibre  | monodromy at 11 | cross-check of the 11-adic picture       | low: one paragraph, no computation    |
+|    3 | S3: Pontryagin identity vs sum divisor          | theta replay    | independent check of d[D]=6[Θ]           | low to moderate                       |
+
+Everything else (S4-S7, S9, k_2 and c_11 for every paper) is framing only or not applicable.
+
+* (d) Next card for the top synergy
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-8184bb361eec
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+
+Proposed title: "Two-adic divided pushforward: the cycle index at two from the six-axis
+exotic kernel K_2" (lane cubic-threefolds; not allocated by this card).
+
+Scope. Notes-only (notes/C<new>/), papers read-only. Inputs: heights arithmetic.tex
+Prop prop:fano-saturation proof at three (:76-240) as the template; the explicit K_2 and
+star composite qπ=2W_col diag(...) (jacobian.tex:105-135, mixed-dyadic-unit.tex:150-290);
+six-axis Lemma lem:relative-six-axis and Prop prop:principal-gluing-packet. Compute the image
+of T_2J (mod 2 and mod 4) in W⊗T_2R, its exterior fifth power composed with the
+label-determinant quotient to Sym^5 T_2E(-2), and the resulting 2-divisibility of the
+Abel–Jacobi classes before and after the corestriction step; then decide whether a halved
+class reduces to the -θ class (j_2).
+
+Gate. Either a proved bound "both classes lie in 2^a S_2" with a stated a ≥ 2 and the
+updated constraint on 2v_2(N)-b_2 and k_2+j_2, or a proof that this route gives no
+divisibility beyond the corestriction factor. Any finite F_2 linear algebra must follow
+notes/research-reproducibility-conventions.md (committed script, certificate, hashes,
+independent replay). Stop condition: the 2-adic analogue of the three-adic argument is
+fully run for both sheets B and B^2.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a248f7-a247-7624-b0ca-818391384f73
+:ADDED: [2026-12-05 Sat 18:28]
+:END:
+
+1. Why the heights note imports K_2 for heights and Green data but not for the two-primary
+   saturation. Open; the next card settles it.
+2. Half-cubic Hessian -1620 vs c_11 numerator 1620 (S1). Unexplained; may be coincidence.
+   Owner: the heights note's lane discovery track if anyone records it.
+3. Position of the Fermat point in the s-coordinate (a1). Not needed here.
