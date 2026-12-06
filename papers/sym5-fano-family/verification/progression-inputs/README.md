@@ -1,13 +1,7 @@
 # Finite progression inputs
 
-From the paper root run `bash verification/progression-inputs/replay.sh --check`. This requires only Python 3 and coreutils and reads no Git checkout or external source tree. It independently recomputes the archived native transcript and compares the archived output.
+From the paper root run `bash verification/progression-inputs/replay.sh --check`. This requires only Python 3 and coreutils and reads no Git checkout or external source tree. The portable Fraction implementation in `check.py` independently counts four reductions, checks the good-prime determinant, the rank of the imported seed rows, all eight projective parameters at seven and 121 disjoint normalized local parameters at eleven, and compares its output with `check.txt`.
 
-The native Ergodis and Evolve sources and immutable outputs are retained. Their original execution order was native, then Evolve, then independent Fraction replay. Packaging does not rerun Evolve. An optional full regeneration uses compatible pinned artifacts supplied as ERGODIS_RLIB and EVOLVE_RUNNER:
-
-```sh
-nix develop "path:$HOME/src/ergodis/nix" -c bash verification/progression-inputs/replay.sh --native
-```
-
-The compiler and both artifact hashes are enforced by native-env.sh; no library is built. Native uses FieldElement curve arithmetic and canonical row reduction. The portable Fraction implementation independently counts four reductions, checks the good-prime determinant, the rank of imported seed rows, all eight projective parameters at seven and 121 disjoint normalized local parameters at eleven. Evolve's archived training/holdout covers only those finite parameters and makes no universal assertion.
+The directory also holds a native Ergodis program (`native.rs`) with its output `native.txt`, and an Evolve run (`evolve.py`, `evolve.json`) over the same finite parameters; neither makes a universal assertion. The optional mode `replay.sh --native` recompiles `native.rs` with Rust 1.95.0 against an Ergodis library and reruns Evolve, then compares both outputs byte for byte. The library and the Evolve executable are supplied as `ERGODIS_RLIB` and `EVOLVE_RUNNER` and pinned by the SHA-256 hashes in `native-env.sh`, which also checks the compiler. Ergodis is public at https://github.com/tavisrudd/ergodis; the pin identifies the library artifact, not a source revision, so a library built from the public repository must match the hash, or the pin must be relaxed, for this optional mode to run. The `--check` mode does not need it.
 
 The seed rows are imported from the companion paper's graph-evaluation proposition, and the manuscript supplies specialization and local-condition arguments. This arithmetic certificate does not prove the progression or density theorem. The density error term is an imported theorem, not a computational output.

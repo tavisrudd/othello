@@ -1,12 +1,3 @@
-u=78/25; z=-38655/269; w=-21789/4295; c=-6994/107375
-j=820749592018944/21312862568875; j is nonintegral
-p=7; target short coefficients=(0,2); #E=9
-p=11; target short coefficients=(1,3); #E=18
-p=23; target short coefficients=(7,6); #E=21
-p=97; target short coefficients=(29,75); #E=105
-p=23; u=16; z=12; w=9; z-markings=[9, 14]; w-markings=[3, 20]; reciprocal sign=-1; graph row=(0, 6)
-p=97; u=7; z=86; w=66; z-markings=[38, 59]; w-markings=[39, 58]; reciprocal sign=1; graph row=(3, 0)
-graph determinant mod 7=3; a_11=-6; det(1-F) mod 7=4
 u=3/2; z=261; w=81/29; c=1/58; short-to-minimal scale=96
 p=7; target short coefficients=(0,2); #E=9
 p=11; target short coefficients=(4,0); #E=12

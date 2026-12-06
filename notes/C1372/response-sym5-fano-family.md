@@ -99,3 +99,53 @@ Ledger row N1 was not touched.
   Shnidman–Sweeting x2): not repeated; they are recorded in
   `papers/sym5-fano-family/literature-audit.md` from the earlier rounds.
 - Novelty wording: unchanged; no new priority claims.
+
+# Round 2: cold read `notes/C1372/coldread-sym5-fano-family.md`
+
+Gate: `make manuscript` (no warnings), `make release-check` exit 0; export audit run after commit.
+
+1. Companion dependence. Section 2 now defines the labels, the A_5 action, W, the cubics X_h,
+   the base line, Q_0, D_h, rho, the edge maps f_ij and the star f^flat, and Y_h with
+   multiplicity. The graph-functional paragraph now defines e_1, e_W with the explicit
+   coefficients c_g, the linear system for kappa (forms m_{g,i}, D on the three-dimensional
+   space L; solvable for p = 2, 6 mod 7), and, after the theorem, what "reduction" of Y and
+   Z_h means and the explicit raw-logarithm form 8 h_p . r. The abstract and README lede now
+   say the theorems rest on the companion for the cycles, the graph functional and the
+   computer-assisted seed evaluation. Nothing about joint refereeing. Not done: the
+   explicit formulas for m_{g,i} and D (they need the companion's Gram matrix I_0); they stay
+   cited to companion equation (6).
+2. "cap U(Q)" settled: new Lemma `lem:disk-in-U` proves every rational u with u-7 in 23Z_23
+   lies in U ((U1)-(U2) by residues, -3 and -27 non-squares mod 23; (U3)-(U4) from
+   companion Lemma 3.7 by the flat-model argument). Qualifiers dropped in Theorems 1.1, 1.2,
+   Proposition 5.2, Lemma 8.1, README.
+3. New Lemma `lem:family-class` (fibre of relative cycle via refined Gysin; cycle-class
+   compatibility; collapse of Leray and Hochschild-Serre using companion Proposition 2.6(1));
+   used for the z-line families too. Integrality in Section 2 now cites companion
+   Proposition 2.6(2) (checked in the companion source) and states Pi A_u = A_u. Fulton is
+   cited at chapter level; Fulton Ch. 6/10, Katz-Messing and Faltings are marked unchecked
+   in the ledger (theorem numbers removed from the text).
+4. Root numbers: proof moved directly after Proposition 9.x, with the explicit integral
+   model (c_4, c_6, discriminant, recomputed with SymPy) and the 5 does not divide P
+   argument. The fitted epsilon formula is removed from the body; a short "Observation"
+   reports the census and says the fit is in the supplement and not a proof. Global sign is
+   stated as not proved for any parameter. PARI/GP cross-check of L'(3): tried
+   `lfunsympow` + `lfuninit`; it overflowed a 4 GiB stack after about five minutes, so no
+   cross-check is included. The paper and verification README now state what is replayable
+   without the Ergodis evaluator (PARI local data, rows, invariants, sympow) and what is not
+   (the enclosure); Ergodis is named with its public URL instead of "the Ergodis kernel".
+5. Density section: new paragraph saying it is a formal consequence of the seed, G is not
+   determined, constant not explicit, no individual fibre outside the disks is certified.
+   Introduction now says the z-line theorem is rank at least one in each of the two Selmer
+   groups over Q.
+6. verification/README.md: u=78/25 removed (it was not used by the paper); family-transfer
+   check.py, certificate and README now cover only u=3/2; manifests regenerated.
+   "Ergodis has no power-series layer" and "archived" wording removed. progression-inputs
+   README rewritten without execution-order history and without the $HOME path. Gap: the
+   pinned Ergodis library is identified by SHA-256 only; the public source revision that
+   produced it is not recorded anywhere I could find, so the README says the pin identifies
+   an artifact, not a revision, and that the optional native mode needs a matching build or
+   a relaxed pin. Tavis may want to record the revision.
+
+Also done from the minor list: 4 (which cycle at 23/97), 7 (Pi commutes with isogeny
+pushforward), 16, 18, 21. Not done (low priority, not requested): minor 2, 3, 6 beyond the
+multiplicity clause, 8-14, 17, 19, 20, 22-27; [Rudd]/[RuddTower] still have no year field.

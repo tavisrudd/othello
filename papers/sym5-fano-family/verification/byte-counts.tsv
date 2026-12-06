@@ -1,4 +1,4 @@
-4492	README.md
+4838	README.md
 1868	check-manuscript.py
 2541	cm-exclusion.py
 742	cm-exclusion.txt
@@ -42,11 +42,11 @@
 2330	family-graphs/transport/control.py
 120	family-graphs/transport/detectors.json
 5822	family-graphs/transport/verify.py
-868	family-transfer/README.md
+544	family-transfer/README.md
 309	family-transfer/SHA256SUMS
 62	family-transfer/byte-counts.tsv
-909	family-transfer/certificate.txt
-4993	family-transfer/check.py
+370	family-transfer/certificate.txt
+2537	family-transfer/check.py
 195	family-transfer/replay.sh
 3655	fibre-9-5/graphs/SHA256SUMS
 4786	fibre-9-5/graphs/assemble.py
@@ -103,7 +103,7 @@
 1795	fibre-9-5/lvalue/value.json
 4493	fricke-hauptmodul.py
 337	fricke-hauptmodul.txt
-1532	progression-inputs/README.md
+1655	progression-inputs/README.md
 690	progression-inputs/SHA256SUMS
 137	progression-inputs/byte-counts.tsv
 2666	progression-inputs/check.py

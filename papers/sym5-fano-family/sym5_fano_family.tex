@@ -29,9 +29,11 @@ height; among parameters of height at most \(H\) the exceptions number
 \(O(H^{3/2}\log H)\). Apart from finitely many curves with complex
 multiplication, the same cycles are then independent modulo algebraic
 equivalence, so the Griffiths group of codimension-three cycles on the
-complex fifth power of \(E_u\) has rank at least two. The classes are
-detected on a single fibre by reduction, and quantitative Hilbert
-irreducibility spreads their independence across the family. On
+complex fifth power of \(E_u\) has rank at least two. The theorems
+rest on a companion paper for the construction of the cycles, the graph
+functional that detects them after reduction, and its computer-assisted
+evaluation on one seed fibre; quantitative Hilbert irreducibility then
+spreads their independence across the family. On
 \(X_0(3)\) itself, with coordinate \(z\), one cycle lives on \(E_z^5\)
 and the other on the fifth power of the quadratic twist by
 \(\delta(z)=(5z-729)/(z-5)\); for density one of the rational points
@@ -61,12 +63,13 @@ at every place. For \(u=a/b\) in lowest terms with \(b>0\), set
 
 \begin{theorem}\label{thm:family-selmer}
 The seven-adic Abel--Jacobi images of \(A_u,B_u\) are independent in
-\(H^1_f(\Q,V_u)\) for every \(u\in U(\Q)\) such that
+\(H^1_f(\Q,V_u)\) for every \(u\in\Q\) such that
 \[
                    u-7\in p\Z_p\qquad(p=5,23,97).
 \]
 In particular the Selmer dimension is at least two for every
-\(u\in(7+11155\Z)\cap U(\Q)\).
+\(u\in7+11155\Z\). Every such \(u\) lies in \(U(\Q)\)
+(Lemma~\ref{lem:disk-in-U}).
 
 Among all rational parameters of height at most \(H\), at most
 \(O(H^{3/2}\log H)\) lie outside \(U\) or fail this independence.
@@ -76,8 +79,8 @@ The bound therefore holds for density one by parameter height.
 In \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group
 for the Symmetric Fifth Power of an Elliptic Curve}~\cite{Rudd},
 the fibre at \(u=7\) gives two cycles on the fifth power of 176c2.
-At 23 one cycle has a nonzero graph evaluation and the other has zero
-evaluation; at 97 their roles are reversed. These two measurements persist
+At 23 the graph evaluation of \(A_7\) is zero and that of \(B_7\) is
+not; at 97 the roles are reversed. These two measurements persist
 in congruence disks, because the graph evaluation of that paper is a
 formula in the reduced marked cubics, and every parameter of a disk has
 the same reduced cubics (Lemma~\ref{lem:persistence}). To pass from disks to density one, we record the
@@ -128,8 +131,8 @@ these fibres; the rational-function identities of
 Remark~\ref{rem:fricke} and Section~\ref{sec:zline}; the residue
 comparisons of Lemma~\ref{lem:no-cm}.\\
 Numerical only &
-The factors \(\varepsilon_6,\varepsilon_{11}\) of the root-number formula
-and the \(L\)-values at \(u=9/5\) (Section~\ref{sec:root-numbers}). No
+The global signs, the local signs at \(2\), \(3\), \(11\), and the
+\(L\)-values at \(u=9/5\) (Section~\ref{sec:root-numbers}). No
 theorem depends on them.\\
 \bottomrule
 \end{tabular}
@@ -151,7 +154,10 @@ Section~\ref{sec:zline} descends to \(X_0(3)\) itself, where only one of
 the two cycles lives on \(E^5\) and the other lives on the quadratic twist
 by \(\delta(z)=(5z-729)/(z-5)\). For density one of the rational points
 \(z\) both classes are nonzero, so the Selmer rank over
-\(\Q(\sqrt{\delta(z)})\) is at least two (Theorem~\ref{thm:zline}). On
+\(\Q(\sqrt{\delta(z)})\) is at least two (Theorem~\ref{thm:zline}).
+Over \(\Q\) this is rank at least one in each of the two Selmer groups,
+of \(\Sym^5E_z\) and of its twist by \(\delta(z)\), equivalently of
+\(\Sym^5E_z\) and \(\Sym^5E_{729/z}\). On
 the \(z\)-line the curves can have good, additive potentially good, or
 potentially multiplicative reduction at seven, and the
 classes still satisfy the finite local condition there because
@@ -170,7 +176,7 @@ independent in \(H^1_f(\Q,V_u)\) and \(E_u\) has no complex
 multiplication. Then no nontrivial rational combination of \(A_u,B_u\)
 is algebraically equivalent to zero on \(E_u^5\) over \(\overline\Q\) or
 over \(\C\), and \(\operatorname{Griff}^3(E^5_{u,\C})\) has rank at least
-two. This holds on the smooth locus of the progression \(7+11155\Z\), at
+two. This holds on the progression \(7+11155\Z\), at
 \(u=3/2\), and for all rational parameters of height at most \(H\) with
 \(O(H^{3/2}\log H)\) exceptions.
 \end{theorem}
@@ -189,10 +195,10 @@ algebraically equivalent to zero on \(E^5_{\bar\eta}\).
 \end{theorem}
 
 Section~\ref{sec:root-numbers} compares the lower bound with the sign of
-the functional equation of \(L(\Sym^5E_u,s)\). The sign is \(-1\) on
-about half of the family, with an explicit formula whose factors at
-primes \(p\ge5\), \(p\ne11\), are proved and whose factors at \(2\), \(3\)
-and \(11\) are fitted to computed signs. Where the sign is \(-1\),
+the functional equation of \(L(\Sym^5E_u,s)\). We prove its local factors at
+primes \(p\ge5\), \(p\ne11\); those at \(2\), \(3\) and \(11\) are not
+determined, and the computed sign is \(-1\) for about half of the
+parameters of small height. Where the sign is \(-1\),
 Bloch--Kato and parity predict a central zero of order at least three
 and an odd Selmer rank. At \(u=9/5\) we prove the Selmer lower bound
 and test the predicted triple zero numerically.
@@ -249,27 +255,49 @@ the depth-\(N\) class is defined over a field of degree at most
 comparing its localizations at two primes above \(23\).
 
 \section{The rational cycles}\label{sec:cycles}
-We recall the construction in \cite[\S2]{Rudd} and extend it over the
+We recall the construction of \cite[\S2]{Rudd} and extend it over the
 parameter line. On the double cover \(s^2=z\) put \(r=27/s\), so
-\(r^2=w\). For a marking \(h\in\{s,-s,r,-r\}\) take the cubic in
-the hyperplane \(\sum x_i=0\) on the six labels \(\mathbf P^1(\F_5)\):
+\(r^2=w\). Let \(\mathcal P=\mathbf P^1(\F_5)\), with its six points
+labelled \(0,\dots,5\) in the order \((\infty,0,1,4,2,3)\), and let
+\(A_5\cong\operatorname{PSL}_2(\F_5)\) act on \(\Q^{\mathcal P}\) by
+permuting coordinates. The hyperplane \(H=\{\sum_qx_q=0\}\) is, as a
+representation, the irreducible five-dimensional representation \(W\) of
+\(A_5\). For a marking \(h\in\{s,-s,r,-r\}\) take the \(A_5\)-invariant
+cubic in \(\mathbf P(H)\)
 \[
- (h-1)\sum_i x_i^3+6\sum_{\{i,j,k\}\in\mathcal O}x_ix_jx_k=0.
+ X_h:\quad (h-1)\sum_q x_q^3+6\sum_{\{i,j,k\}\in\mathcal O}x_ix_jx_k=0,
 \]
-Here \(\mathcal O\) is the \(\operatorname{PSL}_2(\F_5)\)-orbit of
-\(\{\infty,0,1\}\). Its Fano surface \(S_h\) parametrizes lines on this
-cubic. Projection from a fixed line in the pencil gives the five
-oriented edge maps of \cite[Definition 2.3 and Proposition 2.4]{Rudd}.
-Each sends a general line to the sum of the two elliptic images of its
-incidences on the conic component of the discriminant. Base each map
-at the common line of \cite[\S2]{Rudd}, and keep the five edges indexed
-by the last label, in that paper's order. The product map sends
-\(S_h\) to \(R_{h^2}^5\). For \(d_t=t-5\), the root curve is
+where \(\mathcal O\) is the \(A_5\)-orbit of \(\{\infty,0,1\}\). Its Fano
+surface \(S_h\) parametrizes lines on \(X_h\), and \(A_5\) acts on it.
+For \(d_t=t-5\), the root curve is
 \[
  R_t:\quad y^2=x^3-27d_t^2(t+3)(t+27)x
                       +54d_t^3(t+27)(t^2+18t-27).
 \]
-Write \(Y_h\) for the proper pushforward of \([S_h]\), with its degree.
+
+\emph{Edge maps.} The involution \(q\mapsto-q\) of \(\mathcal P\) lies
+in \(A_5\); the projectivized \((-1)\)-eigenplane in \(H\) is a line
+\(\ell_0\) contained in every member, the \emph{base line}. Planes
+through \(\ell_0\) are parametrized by \(\mathbf P^2\); the residual conic
+of such a plane degenerates over a cubic curve and a conic
+\(Q_0\subset\mathbf P^2\), and over \(Q_0\) it is a pair of lines. These
+lines are parametrized by a genus-two curve \(D_h\colon y^2=f_h(x^2)\),
+with \(f_h\) an explicit cubic, and \((x,y)\mapsto(x^2,y)\) followed by an
+explicit scaling identifies the quotient elliptic curve with
+\(R_{h^2}\) \cite[\S2.3]{Rudd}; call the composite
+\(\rho\colon D_h\to R_{h^2}\). A line \(L\subset X_h\) disjoint from
+\(\ell_0\) projects to a line of \(\mathbf P^2\) meeting \(Q_0\) in two
+points, and over each of them \(L\) meets, in general, exactly one of
+the two residual lines; this gives points \(D_1(L),D_2(L)\) of \(D_h\).
+The \emph{edge map} \(f_{45}\colon S_h\to R_{h^2}\) is the morphism
+extending \(L\mapsto\rho(D_1(L))+\rho(D_2(L))\), and for labels \(i\ne j\)
+one puts \(f_{ij}=f_{45}\circ g^{-1}\) for any \(g\in A_5\) with
+\(g(4)=i\), \(g(5)=j\) \cite[Definition~2.3 and
+Proposition~2.4]{Rudd}. The \emph{star} is
+\(f^\flat=(f_{05},\dots,f_{45})-(f_{05},\dots,f_{45})(\ell_0)\colon
+S_h\to R_{h^2}^5\), and \(Y_h=f^\flat_*[S_h]\) is its proper
+pushforward, with multiplicity if \(f^\flat\) is not generically
+injective.
 
 On any elliptic curve \(R\) with origin \(O\), set
 \[
@@ -293,15 +321,20 @@ Permuting the five odd-degree factors contributes the Koszul sign, so
 the signed average selects the ordinary symmetric fifth. Since
 \(H^1_{\et}(\overline E,\Z_7)=T_7(E)(-1)\), the summand with
 twist three is \(T_u\). In particular the degree-six geometric cycle
-class vanishes. All denominators in the traces and projector are
-units at seven, giving integral Abel--Jacobi classes in \(H^1(\Q,T_u)\).
+class vanishes. Pushforward along a homomorphism of elliptic curves
+commutes with \(\pi_1^{\otimes5}\) and with permutations of the factors,
+hence with \(\Pi\), so \(\Pi A_u=A_u\) and \(\Pi B_u=B_u\). The
+denominators \(120\) of the projector and \(2\) of the traces are units
+at seven, so \(A_u,B_u\) have coefficients in \(\Z_{(7)}\). By
+\cite[Proposition~2.6(2)]{Rudd}, applied over \(\Q\) to \(E_u\), the
+seven-adic class of such a cycle in continuous \'etale cohomology lies
+in \(\Pi H^6(E_u^5,\Z_7(3))=H^1(\Q,T_u)\); this element is its integral
+Abel--Jacobi class \(\AJ\).
 
 \paragraph{The open set \(U\).}
 For a marking \(h\) put \(t=6/(h-1)\), so that the cubic above is
-\(p_3+t\,g_3=0\) in the notation of \cite[\S2.1]{Rudd}, and let \(f_h\)
-be the cubic polynomial and \(D_h\colon y^2=f_h(x^2)\) the curve of
-lines over the conic component of the discriminant
-\cite[\S2.3]{Rudd}. Let \(U\subset\mathbb A^1_\Q\) be the set of
+\(p_3+t\,g_3=0\) in the notation of \cite[\S2.1]{Rudd}, with
+\(p_3=\sum_qx_q^3\) and \(g_3\) the sum over \(\mathcal O\). Let \(U\subset\mathbb A^1_\Q\) be the set of
 parameters \(u\) satisfying:
 \begin{enumerate}
 \item[(U1)] \(u(u^2-5)(5u^2-729)(u^2-27)\ne0\);
@@ -487,19 +520,35 @@ Lemma~\ref{lem:local}.
 \end{proof}
 
 \paragraph{The graph functional.}
-We use the following theorem of \cite{Rudd} without change. Let \(p\)
-be a prime outside \(\{2,3,5,7,11\}\) and \(\F_7\) the coefficient
-field. An elliptic curve \(R\) over \(\F_p\) is \emph{eligible} if
-\(\#R(\F_p)=7m\) with \(7\nmid m\) and \(p\not\equiv1\pmod7\); then
-\(R(\F_p)[7]\) is cyclic of order seven. Let \(F\) be the
-\(p\)-power Frobenius and \(\Gamma^{12},\Gamma^{34}\) the pullbacks to
-\(R^5\) of its graph along the projections to the factors \((1,2)\) and
-\((3,4)\). For a codimension-three cycle \(Y\) on \(R^5\) with
-coefficients in \(\Z_{(7)}\), let \(\lambda_p(Y)\in R(\F_p)[7]\) be the
-sum in the group \(R(\F_p)\otimes\Z_{(7)}=R(\F_p)[7]\) of the
-pushforward to the fifth factor of the zero-cycle class
-\(Y\cdot\Gamma^{12}\cdot\Gamma^{34}\)
+We use the following theorem of \cite{Rudd}, restated with its
+definitions. Let \(p\) be a prime outside \(\{2,3,5,7,11\}\). An elliptic
+curve \(R\) over \(\F_p\) is \emph{eligible} if \(\#R(\F_p)=7m\) with
+\(7\nmid m\) and \(p\not\equiv1\pmod7\); then \(R(\F_p)[7]\) is cyclic
+of order seven. Let \(F\) be the \(p\)-power Frobenius and
+\(\Gamma^{12},\Gamma^{34}\) the pullbacks to \(R^5\) of its graph along
+the projections to the factors \((1,2)\) and \((3,4)\). For a
+codimension-three cycle \(Y\) on \(R^5\) with coefficients in
+\(\Z_{(7)}\), let \(\lambda_p(Y)\in R(\F_p)[7]\) be the sum in the group
+\(R(\F_p)\otimes\Z_{(7)}=R(\F_p)[7]\) of the pushforward to the fifth
+factor of the zero-cycle class \(Y\cdot\Gamma^{12}\cdot\Gamma^{34}\)
 \cite[Definition~3.1]{Rudd}.
+
+Let \(e_1\) and \(e_W\) be the central idempotents of \(\F_7[A_5]\) for
+the trivial representation and for \(W\). Then
+\[
+ 1-e_1-e_W=\sum_{g\in A_5}c_g\,g,\qquad
+ c_g=[g=1]-\frac{1+5(\#\mathrm{Fix}(g)-1)}{60},
+\]
+with \(\mathrm{Fix}(g)\) the fixed points of \(g\) on \(\mathcal P\)
+\cite[equation~(5)]{Rudd}. In part (3) below, \(\kappa=(\kappa_{g,i})\)
+denotes any solution over \(\F_7\) of the linear system
+\cite[equation~(6)]{Rudd}
+\(\sum_{g,i}\kappa_{g,i}m_{g,i}=\tfrac{(p-1)^2}{10}\mathsf D\), where
+\(m_{g,i}\) and \(\mathsf D\) are explicit linear forms on a
+three-dimensional space \(\mathcal L\) of \(A_5\)-invariant forms on
+\(\bigwedge^3W\otimes\bigwedge^2W\). The system depends only on
+\(p\bmod7\), and it has a solution for \(p\equiv2\) and for
+\(p\equiv6\pmod7\) \cite[Lemma~3.8]{Rudd}.
 
 \begin{theorem}[{\cite[Theorem~3.2]{Rudd}}]\label{thm:graph}
 \leavevmode
@@ -518,36 +567,75 @@ pushforward to the fifth factor of the zero-cycle class
   every such \(Y\) on \(R^5\) with \(\Pi Y=Y\).
 \item Let \(h\) be a marking in a number field, integral at a place
   \(v\) over \(p\) with residue field \(\F_p\), such that the reduction
-  of the marked cubic at \(v\) is smooth, the reductions of \(D_h\) and
-  of \(R_{h^2}\) are nonsingular, and the reduction of \(R_{h^2}\) is
-  eligible. Let \(S\) be the Fano surface of the reduced cubic, \(G\) a
-  generator of \(R_{h^2}(\F_p)[7]\), and \(\log_G\) the projection to
-  the seven-primary part followed by the discrete logarithm. For
-  \(g\in A_5\) and \(0\le i\le4\) put
+  of \(X_h\) at \(v\) is smooth, the reductions of \(D_h\) and of
+  \(R_{h^2}\) are nonsingular, and the reduction of \(R_{h^2}\) is
+  eligible. Let \(S\) be the Fano surface of the reduced cubic, with its
+  edge maps \(f_{i5}\), \(G\) a generator of \(R_{h^2}(\F_p)[7]\), and
+  \(\log_G\) the projection to the seven-primary part followed by the
+  discrete logarithm. For \(g\in A_5\) and \(0\le i\le4\) put
   \[
    \sigma_{g,i}=\sum_{L\in S(\overline\F_p),\ gF(L)=L}f_{i5}(L),\qquad
-   b_{g,i}=\sum_{g'\in A_5}c_{g'}\log_G\sigma_{g'g,i},
+   b_{g,i}=\sum_{g'\in A_5}c_{g'}\log_G\sigma_{g'g,i}.
   \]
-  where \(c_{g'}\in\Z[1/60]\) are the coefficients of the idempotent
-  \(1-e_1-e_W\) of \(\F_7[A_5]\) \cite[equation~(5)]{Rudd}. Then
+  Then
   \[
-   \log_G\lambda_p(\overline Z_h)=8\sum_{g,i}\kappa_{g,i}b_{g,i}
+   \log_G\lambda_p(\overline Z_h)=8\sum_{g,i}\kappa_{g,i}b_{g,i}.
   \]
-  for every solution \(\kappa\) over \(\F_7\) of the linear system of
-  \cite[equation~(6) and Theorem~3.2(3)]{Rudd}, which depends only on
-  \(p\bmod7\).
 \end{enumerate}
 \end{theorem}
 
-In part (3) the maps \(f_{i5}\) are the edge maps of the reduced cubic,
-given by the incidence recipe on the chart of (U4)
-\cite[proof of Theorem~3.2, Step~1]{Rudd}. Every input of the formula is
+Here \(\overline Y\) and \(\overline Z_h\) are reductions in the sense of
+specialization of cycles: the cycle over the number field extends, by
+closure, to a cycle on the smooth model over the local ring at \(v\), and
+\(\overline Z_h\) is the restriction of that cycle to the special fibre.
+Under the hypotheses of (3) the relative Fano scheme is smooth over the
+local ring, and specialization commutes with the proper pushforward along
+the star \cite[Tag~0H4M]{Stacks}, so \(\overline Z_h\) is the cycle built
+by the same recipe from the reduced cubic. The edge maps \(f_{i5}\) of
+the reduced cubic are given by the incidence recipe on the chart of
+(U4) \cite[proof of Theorem~3.2, Step~1]{Rudd}. In terms of five
+\emph{raw logarithms} \(\mathbf r\in\F_7^5\), the values
+\(\log_G\sigma_{g,i}\) at four elements of \(A_5\) listed in
+\cite[Lemma~3.8]{Rudd}, the right side of (3) equals
+\(8\,\mathbf h_p\cdot\mathbf r\) with \(\mathbf h_p=(5,5,2,0,1)\) for
+\(p\equiv2\) and \((0,2,2,5,3)\) for \(p\equiv6\pmod7\) (that lemma;
+Appendix~\ref{app:rows}). Every input of the formula is
 thus determined by the reductions of the marked cubic and of
 \(R_{h^2}\), the residue of \(p\) modulo seven, and the choice of \(G\).
 This is why the graph values persist on congruence disks.
 
+\begin{lemma}\label{lem:disk-in-U}
+Every \(u\in\Q\) with \(u-7\in23\Z_{23}\) lies in \(U(\Q)\).
+\end{lemma}
+\begin{proof}
+Such a \(u\) lies in \(\Z_{23}\) with \(u\equiv7\). The numbers \(u\),
+\(u^2-5\equiv44\), \(5u^2-729\equiv-484\) and \(u^2-27\equiv22\) are
+\(23\)-adic units, which gives (U1). Modulo \(23\) one has
+\(z\equiv-11\equiv9^2\) and \(w\equiv9\equiv3^2\), so by Hensel's lemma the
+four markings lie in \(\Z_{23}\), with residues \(\pm9\) and \(\pm3\).
+The conditions (U2)--(U4) are conditions on the marked cubics over the
+number field generated by the marking; each is unchanged by extending
+the field, so it suffices to check them over \(\Q_{23}\). No residue is
+\(1\); \(h^2\not\equiv-3\) because \(-3\) is not a square modulo \(23\);
+and \(t=6/(h-1)\) is a unit with \(t^2+3t+9\) a unit, because the
+discriminant \(-27\) of this quadratic is not a square modulo \(23\).
+This gives (U2), and makes the scalars of the recipe units. Each marked
+cubic is then defined over \(\Z_{23}\), and its reduction is the reduced
+marked cubic at \(u=7\), which is smooth, with \(D_h\) and the root curve
+nonsingular and the incidence recipe defined on a nonempty open subset
+of its Fano surface \cite[Lemma~3.7]{Rudd}. As at \(u=7\) in
+Section~\ref{sec:cycles}, a smooth reduction forces a smooth generic
+fibre; the cubic \(f_h\) has coefficients that are polynomials in \(t\),
+\(1/t\) and \(1/(t^2+3t+9)\), so a separable reduction with nonzero constant term
+forces the same over \(\Q_{23}\); and the open subscheme of the smooth
+projective relative Fano scheme on which the recipe is defined meets the
+special fibre, hence the generic fibre. This gives (U3) and (U4).
+\end{proof}
+
 \begin{lemma}\label{lem:persistence}
-Let \(p\in\{23,97\}\) and \(u\in U(\Q)\) with \(u-7\in p\Z_p\). Then
+Let \(p\in\{23,97\}\) and \(u\in U(\Q)\) with \(u-7\in p\Z_p\)
+(for \(p=23\) the first condition follows from the second, by
+Lemma~\ref{lem:disk-in-U}). Then
 \(E_u\) has good eligible reduction at \(p\), equal to that of \(E_7\),
 and
 \[
@@ -601,7 +689,8 @@ Theorem~\ref{thm:graph}(1) identifies these values with
 \end{proof}
 
 \begin{proof}[Proof of the progression in Theorem~\ref{thm:family-selmer}]
-Let \(u\in U(\Q)\) with \(u-7\in p\Z_p\) for \(p=5,23,97\). By
+Let \(u\in\Q\) with \(u-7\in p\Z_p\) for \(p=5,23,97\). Then
+\(u\in U(\Q)\) by Lemma~\ref{lem:disk-in-U}. By
 Lemma~\ref{lem:persistence}, the values at \(u\) are those at \(u=7\),
 which in fixed generators of \(E_7(\F_p)[7]\) are
 \cite[Proposition~3.9]{Rudd} (Appendix~\ref{app:rows})
@@ -638,10 +727,54 @@ The projected Leray spectral sequence therefore gives an isomorphism
 \[
  \Pi H^6_{\et}(E_U^5,\F_7(3))\simeq H^1_{\et}(U,M).
 \]
-The two relative cycles define classes on the right. By naturality
-of cycle classes, change of coefficients and the edge map, restriction
-to \(u\in U(\Q)\) gives precisely the reductions of
-\(\AJ(A_u),\AJ(B_u)\).
+The two relative cycles define classes on the right; the next lemma
+identifies their specializations.
+
+\begin{lemma}\label{lem:family-class}
+Let \(\mathcal Z\) be one of the two relative cycles of
+Section~\ref{sec:cycles} on \(E_U^5\), and \(\alpha_{\mathcal Z}\in
+H^1_{\et}(U,M)\) the image of its \(\F_7\)-cycle class. For
+\(u\in U(\Q)\), the pullback of \(\alpha_{\mathcal Z}\) along
+\(u\colon\operatorname{Spec}\Q\to U\) is the reduction modulo seven of
+\(\AJ(\mathcal Z_u)\in H^1(\Q,T_u)\), where \(\mathcal Z_u\) is
+\(A_u\) or \(B_u\).
+\end{lemma}
+
+\begin{proof}
+\emph{The fibre of the relative cycle.} The inclusion \(i_u\) of
+\(E_u^5\) in \(E_U^5\) is the pullback of the Cartier divisor \(u\) of
+the smooth curve \(U\), so it is a regular embedding and has a refined
+Gysin map \(i_u^!\) on cycles. The relative cycle is built from the
+fundamental class of the relative Fano scheme over the marking curve by
+proper pushforward along the relative star, the finite \'etale trace,
+the transports and the relative correspondence \(\Pi\). The relative
+Fano scheme is smooth over the marking curve above \(U\)
+(Section~\ref{sec:cycles}), so the Gysin pullback of its fundamental
+class is the fundamental class of the fibre, and refined Gysin maps
+commute with proper pushforward and flat pullback \cite[Ch.~6]{Fulton}.
+Hence \(i_u^!\mathcal Z=\mathcal Z_u\).
+
+\emph{Cycle classes.} The \'etale cycle class with \(\F_7(3)\)
+coefficients is compatible with this pullback, and the class of
+\(\mathcal Z_u\) in continuous \'etale cohomology
+\(H^6(E_u^5,\Z_7(3))\) reduces to its \(\F_7(3)\)-class. So the pullback
+of the \(\F_7\)-class of \(\mathcal Z\) is the reduction of the
+\(\Z_7\)-class of \(\mathcal Z_u\).
+
+\emph{Edge maps.} The Leray spectral sequence of \(f\) and the
+Hochschild--Serre spectral sequence of \(E_u^5\to\operatorname{Spec}\Q\)
+are compatible with base change along \(u\), and \(\Pi\) acts on both.
+By \cite[Proposition~2.6(1)]{Rudd}, \(\Pi\) annihilates
+\(H^j(\overline E{}_u^5,\Z_7)\) for \(j\ne5\) and
+\(\Pi H^5(\overline E{}_u^5,\Z_7(3))=T_u\); the cohomology of an abelian
+variety is torsion-free, so \(\Pi H^5\) with \(\F_7(3)\) coefficients is
+\(T_u/7T_u=M_u\). Both spectral sequences therefore collapse to
+\(\Pi H^6(E_u^5,\Z_7(3))=H^1(\Q,T_u)\) and
+\(\Pi H^6(E_u^5,\F_7(3))=H^1(\Q,M_u)\), compatibly with reduction
+modulo seven and with pullback from \(U\). The first identification
+sends the \(\Z_7\)-class of \(\mathcal Z_u\) to \(\AJ(\mathcal Z_u)\)
+(Section~\ref{sec:cycles}), which proves the lemma.
+\end{proof}
 
 Choose a geometric base point with fibre \(M_*\). Write \(\rho\) for
 the action of the arithmetic fundamental group \(\pi_1(U)\) on \(M_*\).
@@ -691,6 +824,16 @@ proves the density assertion of Theorem~\ref{thm:family-selmer}. The
 integral bound of the same theorem, \(O(H^{n-1/2}\log H)\) for
 \(t\in\Z\) with \(|t|\le H\), gives \(O(\sqrt H\log H)\) exceptions among
 the integers.
+
+The density statement is a formal consequence of the seed fibre: the
+argument uses only that one fibre has independent residual classes and
+no residual invariants. It determines nothing about \(G\), neither its
+order, nor the image of \(\rho\), nor its translation part. So the
+implied constant is not explicit, the exceptional parameters are
+controlled only through their number, and the theorem certifies no
+individual fibre outside the congruence disks; such fibres, as at
+\(u=3/2\) in Section~\ref{sec:example}, need their own graph
+evaluations.
 
 \section{The Fricke involution and the two cycles}\label{sec:fricke}
 The direct and reciprocal cycles are built from the same four marked
@@ -761,8 +904,8 @@ For \(u\in U(\Q)\) the following are equivalent: \(\AJ(A_u),\AJ(B_u)\)
 are independent in \(H^1_f(\Q,V_u)\); the same holds at \(-u\); the same
 holds at \(27/u\). The same equivalence holds for independence modulo
 algebraic equivalence. Hence Theorems~\ref{thm:family-selmer}
-and~\ref{thm:family-griffiths} hold on \(\pm(7+11155\Z)\cap U(\Q)\) and
-on \(\pm27/(7+11155\Z)\cap U(\Q)\), and at \(u=\pm3/2,\pm18\).
+and~\ref{thm:family-griffiths} hold on \(\pm(7+11155\Z)\) and
+on \(\pm27/(7+11155\Z)\), and at \(u=\pm3/2,\pm18\).
 \end{proposition}
 
 \begin{proof}
@@ -959,7 +1102,7 @@ E{}',\Q_7)(1)\) is crystalline over \(L\). By the crystalline comparison
 theorem \cite{Faltings}, \(D_{\mathrm{cris},L}\) of
 \(H^1_{\et}(\overline E{}',\Q_7)\) is the crystalline cohomology of the
 reduction tensored with \(L_0\), with \(\varphi^f\) the crystalline
-Frobenius. By \cite[Theorem~1]{KatzMessing} its characteristic
+Frobenius. By \cite{KatzMessing} its characteristic
 polynomial is that of the geometric Frobenius on \(\ell\)-adic
 cohomology, whose roots have complex absolute value \(q^{1/2}\). As
 \(D_{\mathrm{cris},L}\) is a tensor functor on crystalline
@@ -1022,8 +1165,10 @@ character of the \'etale double cover \(U\to U'\). Then
 \(M^\delta=\Sym^5E^\delta_{U'}[7](-2)\). The projected Leray argument of
 Section~\ref{sec:density}, applied to \(E^5_{U'}\) and to
 \((E^\delta_{U'})^5\), gives classes \(\alpha\in H^1_{\et}(U',M)\) and
-\(\beta\in H^1_{\et}(U',M^\delta)\). Their specializations at
-\(z\in U'(\Q)\) are the reductions of \(\AJ(A_z)\) and \(\AJ(B_z)\).
+\(\beta\in H^1_{\et}(U',M^\delta)\). By Lemma~\ref{lem:family-class},
+whose proof applies without change to these two families, their
+specializations at \(z\in U'(\Q)\) are the reductions of \(\AJ(A_z)\)
+and \(\AJ(B_z)\).
 Choose a geometric base point with fibre \(M_*\), and let \(G\) be the
 image of
 \[
@@ -1128,11 +1273,11 @@ Abel--Jacobi images of algebraically trivial cycles factor through
 first cohomology of curves, which has the wrong Hodge types to reach
 \(\Sym^5H^1(E_u)\) when \(E_u\) has no complex multiplication. With
 complex multiplication, \(\Sym^5H^1(E_u)\) has a summand of types
-\((3,2)\) and \((2,3)\), and the argument fails. The first lemma
+\((3,2)\) and \((2,3)\), and this method gives no conclusion. The first lemma
 excludes that case on the progression.
 
 \begin{lemma}\label{lem:no-cm}
-For \(u\in U(\Q)\) with \(u-7\in p\Z_p\) for \(p=5,23,97\), and for
+For \(u\in\Q\) with \(u-7\in p\Z_p\) for \(p=5,23,97\), and for
 \(u=3/2\), the curve \(E_u\) has no complex multiplication over
 \(\overline\Q\). At most eight parameters in \(U(\Q)\) give each
 complex multiplication \(j\)-invariant, so finitely many in all.
@@ -1204,7 +1349,7 @@ finitely generated over \(\overline\Q\). Shrink
 divisors of degree zero, and the cycles \(\Gamma_i\) and the identity
 are flat. Specialization of cycles to a closed point commutes with
 proper pushforward, flat pullback and intersection with the fibre
-\cite[Proposition~10.1]{Fulton}, so the fibre at a closed point, with
+\cite[Ch.~10]{Fulton}, so the fibre at a closed point, with
 residue field \(\overline\Q\), carries the same identity with the
 specialized curves, divisors and correspondences. Since
 \(E_u,A_u,B_u\) are defined over \(\Q\), they are their own
@@ -1229,7 +1374,7 @@ smooth and projective, the divisors stay of degree zero, and the cycles
 are flat. The image of \(C'^0\) omits finitely many points, so it
 contains a parameter \(u\) of the progression. Specialization to a point
 of \(C'^0\) over \(u\) commutes with the pushforwards and
-correspondences \cite[Proposition~10.1]{Fulton} and carries
+correspondences \cite[Ch.~10]{Fulton} and carries
 \(A_{\bar\eta},B_{\bar\eta}\) to \(A_u,B_u\), the fibres of the
 relative cycles of Section~\ref{sec:cycles}. It gives a relation on
 \(E^5_{u,\C}\), contrary to Theorem~\ref{thm:family-griffiths}.
@@ -1273,36 +1418,21 @@ of \(\Sym^5E_u\) at the primes \(p\ge5\), \(p\ne11\), is
 \]
 \end{proposition}
 
-The archimedean sign is \(+1\), by the computation from Hodge types in
-\cite[proof of Lemma~6.1]{Rudd}. The local signs at \(2\), \(3\) and
-\(11\) are not computed here. The following formula for their product
-is a numerical observation, not a theorem.
-
-\paragraph{Observation (fitted factors).}
-Let \(\varepsilon_6(u)=\delta_2\delta_3\), with \(\delta_2=+1\) exactly
-when \(ab\) is odd and \(\delta_3=+1\) exactly when
-\(v_3(a)\in\{1,2\}\), and let \(\varepsilon_{11}(u)=+1\) exactly when
-\(a\equiv\pm4b\pmod{11}\), \(v_{11}(N)=v_{11}(D)=1\) and \(v_{11}(P)\)
-is odd. For every \(u=\pm a/b\) with \(\max(a,b)\le4000\), the sign
-\(w(u)\) computed by PARI/GP equals
-\begin{equation}\label{eq:root-number-fit}
- w(u)=\varepsilon_{6}(u)\,\varepsilon_{11}(u)\,
- (-1)^{\#\{p\ge5,\ p\ne11\colon\ p\mid ND\}}
- \prod_{p\mid P,\ p\ge7,\ p\ne11}\Bigl(\frac{-1}{p}\Bigr)^{v_p(P)}.
-\end{equation}
-The factors \(\varepsilon_6\) and \(\varepsilon_{11}\) are fitted to
-these signs and are not proved.
-
 \begin{proof}
-The change of variables \((x,y)\mapsto(\mu^{-2}x,\mu^{-3}y)\),
-\(\mu=b/D\), gives an integral model in \(a,b\) whose discriminant is a
-constant supported on \(\{2,3,11\}\) times \(N^3P^2D\). The pairwise
-resultants of \(N,D,P\) are supported on \(\{2,3,11\}\). Fix
-\(p\ge5\), \(p\ne11\). If \(p\) divides \(N\) or \(D\), then \(c_4\) is
-a unit and \(-c_6\) is a square modulo \(p\), so the reduction is split
+With \(\mu=b/D\), the change of variables
+\((x,y)\mapsto(\mu^{-2}x,\mu^{-3}y)\) gives an integral model with
+\[
+ c_4=2^{24}3^{4}11^{2}\,P\,(31a^2-243b^2),\qquad
+ c_6=-2^{32}3^{6}11^{4}\,P\,(251a^4-6318a^2b^2+19683b^4),
+\]
+and discriminant \(2^{58}3^{12}11^{6}\,N^3P^2D\). The pairwise resultants
+of \(N,D,P\) are supported on \(\{2,3,11\}\), and \(5\nmid P\), since
+\(P\equiv a^2-2b^2\pmod5\) and \(2\) is not a square modulo \(5\). Fix
+\(p\ge5\), \(p\ne11\). If \(p\) divides \(N\) or \(D\), then \(c_4\) is a
+unit and \(-c_6\) is a square modulo \(p\), so the reduction is split
 multiplicative and the local sign of \(E_u\) is \(-1\)
 \cite[Proposition~3(iii)]{Rohrlich}. If \(p^k\) exactly divides \(P\),
-the reduction is potentially good with
+then \(p\ge7\), the reduction is potentially good with
 \(e=12/\gcd(12,2k)\in\{1,2,3,6\}\), and the local sign of \(E_u\) is
 \((-1/p)\) for \(e=2,6\) \cite[Proposition~2(v)]{Rohrlich}. Every other
 such prime is a prime of good reduction. For \(p\ge5\) the local sign of
@@ -1315,29 +1445,34 @@ exponent is \(6\) for \(e=2,6\) and \(4\) for \(e=3\). The local sign of
 checks in the accompanying files.
 \end{proof}
 
-The census behind the observation counts \(9{,}727{,}203\) positive parameters of height at most
-\(4000\), each standing also for \(-u\); \(4{,}861{,}106\) of them have
-sign \(-1\), a proportion of \(0.4997\). Since \((-1)^{\omega}\) of a
-quartic binary form carries the variation, a proportion of one half is
-what a Chowla-type parity hypothesis would give; we do not prove it. For
-root numbers of elliptic curves, Helfgott shows that a family with a place
-of multiplicative reduction has average root number zero over the
-rationals, assuming Chowla's conjecture and a square-free sieve hypothesis
-for two binary forms attached to the family \cite[\S2.2 and Main
-Theorem~2]{Helfgott}. Among the parameters \(u=\pm a/b\) of height at most \(4000\) with
-\(u-7\in p\Z_p\) for \(p=5,23,97\), \(655\) of \(1297\) have sign
-\(-1\); apart from \(u=7\), of sign \(+1\), none has height below
-\(1396\), and the first of sign \(-1\) is \(-1383/1396\).
+The archimedean sign is \(+1\), by the computation from Hodge types in
+\cite[proof of Lemma~6.1]{Rudd}. The local signs at \(2\), \(3\) and
+\(11\) are not determined here, so the global sign is not proved for any
+parameter.
+
+\paragraph{Observation.}
+For each \(u=\pm a/b\) with \(\max(a,b)\le4000\), PARI/GP computes the
+sign \(w(u)\); among the \(9{,}727{,}203\) positive parameters, each
+standing also for \(-u\), \(4{,}861{,}106\) have sign \(-1\), a proportion
+of \(0.4997\). On this range the quotient of \(w(u)\) by the product in
+Proposition~\ref{prop:root-number} agrees with a simple fitted function
+of \(a,b\) modulo powers of \(2\), \(3\) and \(11\), recorded in the
+supplement; this is not a proof of the local signs. A proportion of one
+half is what a Chowla-type parity hypothesis would give for
+\((-1)^{\omega}\) of the quartic binary form \(ND\); we do not prove it.
+For elliptic curves, Helfgott shows that a family with a place of
+multiplicative reduction has average root number zero over the
+rationals, assuming Chowla's conjecture and a square-free sieve
+hypothesis for two binary forms attached to the family \cite[\S2.2 and
+Main Theorem~2]{Helfgott}.
 
 We test the prediction at \(u=9/5\), a fibre of sign \(-1\) and small
 conductor, with Fricke partner \(u=15\). Here \(z=405\), \(w=9/5\), \(c=1/75\), and
 \(E_{9/5}\) is isomorphic to \(y^2=x^3-72x-36\), of conductor
 \(6480=2^4 3^4 5\). PARI/GP gives the symmetric fifth power conductor
 \(755827200000=2^{12}3^{10}5^5\) and sign \(-1\); we use these, and the
-bad Euler factors, as imported software inputs. The proved part of
-Proposition~\ref{prop:root-number} contributes \(-1\) from the prime
-\(5\), and the observed factor
-\(\varepsilon_6\varepsilon_{11}=+1\) agrees with the computed sign.
+bad Euler factors, as imported software inputs; the product in
+Proposition~\ref{prop:root-number} is \(-1\), from the prime \(5\).
 
 \begin{proposition}\label{prop:third-fibre}
 The parameter \(u=9/5\) lies in \(U\), the curve \(E_u\) has no complex
@@ -1356,7 +1491,7 @@ fixed-line formula of \cite[Theorem~3.2]{Rudd}, assembled as in
 Section~\ref{sec:example}, gives the graph values \((0,5)\) for
 \((A,B)\) at 149 and the value \(1\) for \(A\) at 419. The determinant
 \(0\cdot x-5\cdot1\equiv2\pmod7\) does not depend on the value \(x\) of
-\(B\) at 419, which was not computed. At the good prime 11 the trace is
+\(B\) at 419, so that value is not needed. At the good prime 11 the trace is
 \(-3\) and \(\det(1-F_{11}\mid M_{9/5})=1\bmod7\), so
 \(M_{9/5}^{G_\Q}=0\), and Lemma~\ref{lem:integral} applies. The
 statement at \(15=27/(9/5)\) follows from
@@ -1369,13 +1504,18 @@ zero of order at least three for this \(L\)-function, and parity
 predicts Selmer rank at least three. The following data are numerical.
 With the conductor, sign and bad Euler factors of PARI/GP as imported
 inputs, \(L(\Sym^5E_{9/5},3)=0\) follows from the sign, and an
-interval-arithmetic evaluation by the Ergodis kernel encloses
+interval-arithmetic evaluation with the open-source library Ergodis
+(\url{https://github.com/tavisrudd/ergodis}) encloses
 \(L'(\Sym^5E_{9/5},3)\) in
 \([-1.9396\cdot10^{-12},\,1.9395\cdot10^{-12}]\). The evaluation uses a
 smoothed approximate functional equation with the Dirichlet series
 truncated at \(10^8\), in interval arithmetic, and adds explicit bounds
-for rounding and for the truncated tail; its only imported inputs are
-the functional equation and the PARI/GP local data above. The program
+for rounding and for the truncated tail. It is a numerical computation
+with rigorous rounding and truncation control, conditional on the
+functional equation and the PARI/GP local data above. The supplement
+lets a reader replay the local data with PARI/GP alone; the enclosure
+itself needs the Ergodis evaluator, and no evaluation by other public
+software is included. The program
 \texttt{sympow} of Watkins, without error control, gives
 \(L'''(\Sym^5E_{9/5},3)/3!\approx176.0968\), with two internal estimates
 agreeing to twelve digits. The data agree with a zero of order exactly
