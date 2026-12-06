@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare positive rational enclosures with the Stage 4d candidate bands."""
+"""Compare positive rational enclosures with the candidate bands."""
 
 import argparse
 from dataclasses import dataclass
