@@ -1,4 +1,4 @@
-# An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve
+# Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193)
 
@@ -41,7 +41,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve*, December 2026, DOI
+Tavis Rudd, *Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve*, December 2026, DOI
 [10.5281/zenodo.24886193](https://doi.org/10.5281/zenodo.24886193). The repository
 is `tavisrudd/sym5-griffiths-tower` on GitHub.
 
