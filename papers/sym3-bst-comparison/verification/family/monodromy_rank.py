@@ -1,4 +1,4 @@
-"""Numerical pilot (uncertified, double precision).
+"""Floating-point family computation (uncertified, double precision).
 
 Question: on the BST a-line, does the real monodromy-coboundary condition
 for the Sym^3 normal-function source pin the source up to scale?

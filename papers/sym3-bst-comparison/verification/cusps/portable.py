@@ -7,7 +7,7 @@ import json
 import re
 
 here = Path(__file__).resolve().parent
-old = here.parent / "stage2d"
+old = here.parent / "data"
 grid = 10**62
 
 
@@ -141,6 +141,8 @@ def check():
     q = Q(main["match"])
     assert lo <= ratio.lo <= q <= ratio.hi <= hi and hi - lo < Q(1, 10**16)
     assert q == Q(1, 638976)
+    # Any other n/d in [lo, hi] has 1/(638976 d) <= hi - lo, so d > 1.5e13.
+    assert 1 / (638976 * (hi - lo)) > 15 * 10**12
     # Square class away from 2 and 3: 13q has no prime factor at least 5.
     rest = 13 * q
     for prime in (2, 3):

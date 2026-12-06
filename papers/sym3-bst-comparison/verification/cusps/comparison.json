@@ -14,6 +14,6 @@
   "q_using_numerical_PARI": "[1.5650040064102564102564102564102564103e-6 +/- 5.24e-44]",
   "match": "1/638976",
   "least_denominator_fraction": "1/638976",
-  "conditional_square_class": false,
+  "conditional_square_class": true,
   "numerical_difference_from_match": "[+/- 2.22e-44]"
 }

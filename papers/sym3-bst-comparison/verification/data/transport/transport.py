@@ -9,7 +9,7 @@ Conventions (with m = 3):
   * Good frame on the s-line: X = s^2 X', Y = s^3 Y', omega' = s omega,
     eta' = X' omega' = eta / s.  Y_good = diag(s, 1/s) Y_BST.  Then
         dY_good/ds = (s / (2 (s^2+3))) [[-1, 1/(s^2+4)], [-(s^2+4), 1]] Y_good,
-    regular at s = 0 (derived in transport.py docstring of stage2d; checked
+    regular at s = 0 (derived in transport.py docstring of data; checked
     numerically below against the a-line system).
   * Source of Xi in flat Betti coordinates (values on the product cycles with
     k B-factors), with C = 1/(4 pi^2) = -(2 pi i)^-2 (exact):
@@ -329,7 +329,7 @@ def endpoint_value(s, Y, v, Jt, gauge):
 
 # ---------------------------------------------------------------- initial periods via the a-line
 def initial_Y0():
-    sys.path.insert(0, "../../stage2a")
+    sys.path.insert(0, "../../source")
     import kernel_certificate as kc
     kc.ORDER = 200
     Ya = kc.initial_periods()

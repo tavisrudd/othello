@@ -1,4 +1,4 @@
-\\ local data and primitive periods of 39a1 for the Sym^3 criterion.
+\\ local data and primitive periods of 39a4 = [1,1,0,1,0] for the Sym^3 criterion.
 default(realprecision, 60);
 E = ellinit([1,1,0,1,0]);
 print("disc = ", E.disc, " = ", factor(E.disc), "  j = ", E.j);

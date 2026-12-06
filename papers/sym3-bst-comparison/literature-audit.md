@@ -49,7 +49,7 @@ Cache keys and SHA-256 refer to `/tmp/persistent/tavis/lit-search`.
 | Newton–Thorne I 2021 | partial | arXiv v3, key `arXiv:1912.11261`, SHA-256 `6d50b558…f379`; Crossref | abstract, introduction pp. 1–2, reference list |
 | Newton–Thorne II 2021 | partial | arXiv v2, key `arXiv:2009.07180`, SHA-256 `0f08214e…a6bf` | abstract |
 | Dokchitser 2004 | abstract/metadata only | arXiv API record for `math/0207280` (abstract, journal ref); Crossref | abstract |
-| PARI/GP 2.17.3 | software, not literature | version from `version()` in the paper's pinned Nix shell; `lfunsympow` used in `verification/stage2d/lvalue/lvalue.gp` | — |
+| PARI/GP 2.17.3 | software, not literature | version from `version()` in the paper's pinned Nix shell; `lfunsympow` used in `verification/data/lvalue/lvalue.gp` | — |
 
 Internal sources: the height supplement `height-calculation.md` (this paper's own); *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group* (partial: abstract) and *Finite Height Contributions of Two Fano Cycles* (partial: abstract), both companion papers by the author.
 

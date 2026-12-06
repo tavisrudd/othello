@@ -1,14 +1,15 @@
 # Computational verification
 
-From the paper root, run `bash verification/replay.sh`. This verifies the
-computational manifest and uses Python 3 standard-library rational interval
-arithmetic to check the recorded singular cusp enclosures, integer separation,
-periods, height determinant, the unique bounded candidate and the
-square-class quotient. It
+From the paper root, run `bash verification/replay.sh --check` (the default
+mode; `make release-check` runs it together with the claim and PDF checks).
+It verifies the computational manifest and uses Python 3 standard-library
+rational interval arithmetic to check the recorded singular cusp enclosures,
+integer separation, periods, height determinant, the interval for q, its
+denominator bound, the parity test at 13 and the numerical PARI agreement. It
 also checks retained finite-field rows and frame coefficients. It does not
-independently prove the geometric identifications, certify the input transport
-balls or reconstruct the certified L-value. `stage2f/candidates.org` fixes
-the rational candidate domain and comparison convention.
+prove the geometric identifications, certify the input transport balls or
+reconstruct the certified L-value. `cusps/candidates.org` states the rational
+candidate set and the parity test.
 
 Optional replay modes, also run from the paper root:
 
@@ -25,33 +26,31 @@ Optional replay modes, also run from the paper root:
   PARI/GP symmetric-cube L-value; it needs PARI/GP on PATH. This is numerical,
   not the certified L-value enclosure.
 
-`stage2a` and `stage2b` contain the source and lattice computations;
-`stage2c` contains finite-height inputs; `stage2d/transport` contains regular
-transport generators and outputs; `stage2e` contains exact wall and frame
-inputs; `stage2f` contains singular transport and comparison. The retained
-`stage2d/lvalue/sym3.cert` and local input record the native certified L-value
-run; its native checker is the separately built FLINT-enabled Ergodis tool
-and is not bundled. Its recorded enclosure is an input to the portable check.
-Native Rust and Evolve generators and their recorded outputs are included for
-inspection but require separately supplied Ergodis libraries and Evolve;
-no native executable or service is bundled and the default replay uses none.
+`source` holds the normal-function source and its residue; `lattice` the
+coefficient lattice bound; `finite` the finite-height inputs; `data/transport`
+the regular transport generators and outputs; `data/criterion` the local data
+and periods; `data/lvalue` the L-value records; `walls` the exact wall and frame
+inputs; `cusps` the singular transport, the comparison and the portable
+checker; `family` the floating-point family data used to locate the
+monodromy rank. The retained `data/lvalue/sym3.cert` and local input record
+the native certified L-value run; its checker is the separately built
+FLINT-enabled Ergodis tool, which is not distributed with the article. Its
+recorded enclosure is an input to the portable check. Native Rust and Evolve
+generators and their recorded outputs are included for inspection but require
+separately supplied Ergodis libraries and Evolve; the default replay uses no
+native executable or service.
 
-The derivatives and potential enclosures retain their recorded numerical data.
-The native receipt uses a relative certificate filename and public script
-descriptions identify the mathematics. The frame calculations in
-`stage2d/criterion` and `stage2d/transport/assemble.py` use auxiliary
-rational height frames, not the absolute frames determined by the cusp
-limits. `stage2f/comparison.json` records the comparison. Its
-`conditional_square_class` field evaluates the shape with the factor
-12/39^2, whose exponent at 13 is -2. The paper uses the Dummigan–Watkins
-exponent -1 and tests only primes at least 5: 13 times the matching rational
-has no such prime factor.
+The frame calculations in `data/criterion` and `data/transport/assemble.py`
+use auxiliary rational height frames, not the absolute frames determined by
+the cusp limits. `cusps/comparison.json` records the comparison; its
+`conditional_square_class` field evaluates the parity test of the paper: 13
+times the matching rational has even valuation at every prime at least 5.
 
 Additional modes `--source` and `--regular` regenerate the source and regular
 transport outputs, respectively, using pinned Python dependencies through
 `uv`; temporary files use a private `mktemp` directory. The exact retained
 certificate can be checked without native dependencies by the default replay:
-`stage2d/lvalue/check-certificate.py` decodes its request fingerprint,
+`data/lvalue/check-certificate.py` decodes its request fingerprint,
 local input, mesh and trace coverage, derivative endpoints and native receipt.
 This does not independently reproduce the native mesh or trace proofs.
 

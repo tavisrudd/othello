@@ -18,8 +18,8 @@ This script checks, exactly:
          Gauss valuation 2.
 It then converts the valuation bounds into a common denominator D for the
 coefficients c~ = (c~0, c~1, c~2) of P(a) = (a-2) g_dR(a), and checks that
-the certified enclosure (stage2a/kernel_certificate.out) together with the exact
-residue c~0 + 2c~1 + 4c~2 = 108 (stage2a/branch_contraction.out) separates
+the certified enclosure (source/kernel_certificate.out) together with the exact
+residue c~0 + 2c~1 + 4c~2 = 108 (source/branch_contraction.out) separates
 c~ = (34, 29, 4) in (1/D) Z^3.
 
 Replay: uv run -q --with sympy python lattice_bound.py

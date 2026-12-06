@@ -16,7 +16,7 @@ F'(0) = 2 (Ceresa difference) * 2 * sum_cyc int_C eta_ij ^ theta_k,
 eta_ij = V_i omega_j - V_j omega_i, theta_k = phi_k^* eta',
 int_C alpha ^ beta = 2 pi i sum_P Res_P((int alpha) beta).
 
-The conversion to the residue of the pilot source g at a = 2 uses the flat-frame
+The conversion to the residue of the source g at a = 2 uses the flat-frame
 gauge asymptotics.  All arithmetic exact.
 
 Replay: uv run -q --with sympy python branch_contraction.py

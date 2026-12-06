@@ -78,17 +78,20 @@ def check():
     low, high = Q(qlo)/10**6, Q(qhi)/10**6
     require(low <= lower <= qstar <= upper <= high, "published rational containment")
     require(high-low < Q(1,10**16), "candidate separation")
+    # Any other n/d in the interval has 1/(638976 d) <= high - low.
+    require(1/(638976*(high-low)) > 15*10**12 and high-low < Q("1.011e-19"), "denominator bound")
+    require(all(r"1.5\times10^{13}" in x for x in (tex, readme)), "denominator bound statement")
     require(max(1-low/qstar,high/qstar-1) < Q("3.3e-14"), "certified relative error")
-    native = (HERE / "stage2d/lvalue/ergodis-check.out").read_text()
+    native = (HERE / "data/lvalue/ergodis-check.out").read_text()
     require(f"L=[{llo}e0,{lhi}e0]" in native, "native enclosure")
-    table = load("stage2f/comparison.json")
+    table = load("cusps/comparison.json")
     require(low <= Q(table["q_lower_dyadic"]) <= qstar <= Q(table["q_upper_dyadic"]) <= high, "full precision division")
     require(table["match"] == str(qstar), "unique bounded match")
-    # stage2f/portable.py checks that the printed period and regulator bounds contain
+    # cusps/portable.py checks that the printed period and regulator bounds contain
     # its independent rational enclosures.
     # Numerical PARI agreement, recomputed from the printed forty-digit value and bounds.
     pari = "4.545456601049529834269077181221457106880"
-    pari_out = (HERE / "stage2d/lvalue/lvalue.out").read_text()
+    pari_out = (HERE / "data/lvalue/lvalue.out").read_text()
     require(f"L''(2) = {pari}" in pari_out and pari in tex and pari in readme, "PARI digits")
     plo = Q(pari)/(2*(Q(rc)+rad)*Q(omega_hi))
     phi = Q(pari)/(2*(Q(rc)-rad)*Q(omega_lo))
@@ -104,8 +107,8 @@ def check():
         while rest.numerator % prime == 0:
             rest /= prime
     require(rest == 1, "square-class criterion")
-    domain = (HERE / "stage2f/candidates.org").read_bytes()
-    require(sha256(domain).hexdigest() == "a293dc28565dfe53b7c1b1b819662432221bb8a568389286f44d9d8a42e09c94", "candidate-domain record changed")
+    domain = (HERE / "cusps/candidates.org").read_bytes()
+    require(sha256(domain).hexdigest() == "e6898bfa2b860a6b42d329e1de7992c48eebc8853d4940e6a88c5b829eb6653b", "candidate-domain record changed")
     body = flat(tex.split(r"\section*{AI assistance disclosure}",1)[0])
     front = flat(readme.split("## AI assistance",1)[0])
     for surface in (body, front):
@@ -123,10 +126,9 @@ def check():
         for words in PROCESS_WORDS:
             require(words not in text, f"process narrative in {path.relative_to(ROOT)}: {words}")
     abstract = tex.split(r"\begin{abstract}",1)[1].split(r"\end{abstract}",1)[0]
-    require(flat(abstract).startswith("We prove that, for the elliptic curve")
-            and readme.split("**",2)[1].startswith("We prove that, for the elliptic curve")
-            and "conditional on two stated inputs" in flat(abstract)
-            and "conditional on two stated inputs" in front, "opening")
+    require(flat(abstract).startswith("We prove that, under stated hypotheses")
+            and readme.split("**",2)[1].startswith("We prove that, under stated hypotheses")
+            and "L(2)=0" in flat(abstract) and "Cremona 39a4" in flat(abstract) and "39a1" not in tex + readme, "opening")
     paper_disclosure = tex.split(r"\section*{AI assistance disclosure}",1)[1].split(r"\bibliographystyle",1)[0]
     readme_disclosure = readme.split("## AI assistance",1)[1].split("## Citation",1)[0]
     require(flat(paper_disclosure) == flat(readme_disclosure) and "assumes responsibility" in paper_disclosure, "AI disclosures")

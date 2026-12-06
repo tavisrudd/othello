@@ -13,16 +13,18 @@
     "evidence": [
       "comparison"
     ],
-    "objects": "The symmetric-cube quadratic Taylor coefficient at 2 of 39a1 and the projected half-difference cycles at t=5/2.",
-    "hypotheses": "The geometric and regular and singular transport inputs to the height calculation, the validated native derivative computation, local Euler and gamma data, analytic continuation and even functional equation.",
-    "conclusion": "The certified quotient interval contains exactly one positive rational of height at most 100000000. Its value is 1/638976. If the central value vanishes the order is two.",
+    "objects": "The symmetric-cube quadratic Taylor coefficient at 2 of 39a4 and the projected half-difference cycles at t=5/2.",
+    "hypotheses": "Hypotheses (H1)-(H8): the height hypotheses (H1)-(H6), continuation and functional equation (H7), and validity of the native L''(2) enclosure (H8).",
+    "conclusion": "The certified quotient interval contains 1/638976 and every other rational in it has denominator greater than 1.5e13. L(2)=0 is not proved; if it holds, the order is two.",
     "cautions": "Numerical agreement with a separate PARI derivative is outside the certified comparison. With the Dummigan\u2013Watkins exponent -1 at 13, 13q has even valuation at every prime at least 5. Exact equality remains open.",
-    "statement_sha256": "451b5a5db3d4adfd2e232ddacd26c2d61930badc0367bd2346f6ca8c7dfd69d6"
+    "statement_sha256": "d085f9ce36f00cbde7ce73537e36a2457dcddb7614e6f492658f96361bfab9e2"
   },
   "prop:height": {
     "coverage": "absent",
     "declarations": [],
-    "uses": [],
+    "uses": [
+      "prop:gu-reduction"
+    ],
     "imports": [
       "bst",
       "gu",
@@ -31,10 +33,24 @@
     "evidence": [
       "heights"
     ],
-    "objects": "The two-by-two Beilinson–Bloch height matrix of the projected half-difference cycles on the cube of 39a1.",
-    "hypotheses": "Full-difference transport enclosures on the indicated paths, polarized height sign, local frames, isogeny and specialization of the geometric pairing as in the supplement.",
+    "objects": "The two-by-two Beilinson\u2013Bloch height matrix of the projected half-difference cycles on the cube of 39a4.",
+    "hypotheses": "Hypotheses (H1)-(H6): measures, normal-function source, archimedean term, local orders and identity-vertex avoidance, constant term of the complex Haar slope, and the ball enclosures.",
     "conclusion": "Positive definiteness and the stated absolute determinant interval.",
     "cautions": "The zero finite matrix in the target normalization coexists with logarithmic corrections to the transported family potentials. The portable checker accepts the geometric identifications as inputs.",
-    "statement_sha256": "0e56cadc1d7e8c91ce4ea4e9dba3d25381a833490a5846fdf59b4c73fbc6035d"
+    "statement_sha256": "7993e8c73479880e63edf1a1e727797e6e3f3835a9cb2fcf56547edb193968f8"
+  },
+  "prop:gu-reduction": {
+    "coverage": "absent",
+    "declarations": [],
+    "uses": [],
+    "imports": [
+      "gu"
+    ],
+    "evidence": [],
+    "objects": "The Beilinson\u2013Bloch pairing of the projected half-difference cycles on the cube of 39a4.",
+    "hypotheses": "(H1): principal-divisor formula with the canonical measures.",
+    "conclusion": "The pairing is -1/96 times the adelic mean of log|F_ij| (-1/24 for full differences).",
+    "cautions": "Uses Gu, Theorem 1.3 and Proposition 5.3, quoted from arXiv v2.",
+    "statement_sha256": "14124c0d2788822c20b5bf6fd2d65af56da43b25f4c01c78ab57fec6d2e07d11"
   }
 }

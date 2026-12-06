@@ -1,26 +1,55 @@
 {
-  "bst": {
-    "citation": "bst",
-    "pinpoint": "Example 2.3, Lemma 2.4, (4.1)–(4.6), Theorem 6.1, criterion 6.2 and Table 9.3.",
-    "used": "The two cycle construction, reciprocal isogeny and independence at the indicated parameter. The order of vanishing in Table 9.3 is empirical.",
-    "conventions": [{"aspect": "cycles and orientation", "requirement": "The projector P satisfies P squared = 3P and Xi is the full inversion difference.", "matched": "The paper works with projected half-differences. The dual degree-four isogeny has differential multiplier -2/t for the chosen sign."}]
-  },
-  "gu": {
-    "citation": "gu",
-    "pinpoint": "Version 2, Theorem 1.3 and Proposition 5.3.",
-    "used": "Fourier-type height of a half-difference as an arithmetic intersection, with comparison to the primitive Lefschetz height.",
-    "conventions": [{"aspect": "sign and scale", "requirement": "Dimension one, primitive codimension two in a principally polarized abelian threefold, degree-normalized absolute heights.", "matched": "Use the product polarization, probability Haar measure, odd signed projector of order 48, and Ce(V)=(V-[-1]V)/2."}]
-  },
-  "dw": {
-    "citation": "dw",
-    "pinpoint": "Section 2, Lemmas 3.1–3.2, Proposition 3.3(2) and Proposition 4.2.",
-    "used": "Primitive period convention and the p-adic exponent of the local Tamagawa factor at a multiplicative prime p>n+1.",
-    "conventions": [{"aspect": "period", "requirement": "Use the Néron differential and primitive generators of the conjugation eigensublattices.", "matched": "The minimal discriminant is negative. The rectangular quotient lattice determines twice each quotient period as the primitive period magnitude of the source."}, {"aspect": "local exponent", "requirement": "Multiplicative reduction, n=2l+1, p>n+1.", "matched": "At p=13 the type is I1, n=3, l=1, hence the diagonal exponent is -1."}]
-  },
-  "heightcalc": {
-    "citation": "heightcalc",
-    "pinpoint": "Accompanying mathematical supplement, sections on the normal function, family section, cusp constants and assembly.",
-    "used": "Previously computed absolute height orders, geometric frame identities and regular path enclosures supplied to the comparison.",
-    "conventions": [{"aspect": "units and paths", "requirement": "Use full-difference potentials on the indicated branches with the family scalar fixed at the anchor.", "matched": "The reciprocal diagonal is computed before the isogeny. It is multiplied by 64 before the common division by four for the projected half-difference cycles."}]
-  }
+ "bst": {
+  "citation": "bst",
+  "pinpoint": "Example 2.3, Lemma 2.4, (4.1)\u2013(4.6), Theorem 6.1, criterion 6.2 and Table 9.3.",
+  "used": "The two cycle construction, reciprocal isogeny and independence at the indicated parameter. The order of vanishing in Table 9.3 is empirical.",
+  "conventions": [
+   {
+    "aspect": "cycles and orientation",
+    "requirement": "The projector P satisfies P squared = 3P and Xi is the full inversion difference.",
+    "matched": "The paper works with projected half-differences. The dual degree-four isogeny has differential multiplier -2/t for the chosen sign."
+   }
+  ]
+ },
+ "gu": {
+  "citation": "gu",
+  "pinpoint": "arXiv v2, Theorem 1.3 and Proposition 5.3 (quoted in Section 3).",
+  "used": "Fourier-type height of a half-difference as an arithmetic intersection, with comparison to the primitive Lefschetz height.",
+  "conventions": [
+   {
+    "aspect": "sign and scale",
+    "requirement": "Dimension one, primitive codimension two in a principally polarized abelian threefold, degree-normalized absolute heights.",
+    "matched": "Use the product polarization, probability Haar measure, odd signed projector of order 48, and Ce(V)=(V-[-1]V)/2."
+   }
+  ]
+ },
+ "dw": {
+  "citation": "dw",
+  "pinpoint": "Section 2, Proposition 3.3(2), Lemma 3.4, Section 4 (Euler factors, equations (3)-(4)), Propositions 4.2 and 4.4, Section 6.1.",
+  "used": "Primitive period convention; Euler factors at multiplicative primes; c_infinity a power of 2; p-adic exponent of c_p at a multiplicative prime p>n+1; triviality of l-parts of c_p for l>n not dividing d_p; square order of Sha.",
+  "conventions": [
+   {
+    "aspect": "period",
+    "requirement": "Use the N\u00e9ron differential and primitive generators of the conjugation eigensublattices.",
+    "matched": "The minimal discriminant is negative. The rectangular quotient lattice determines twice each quotient period as the primitive period magnitude of the source."
+   },
+   {
+    "aspect": "local exponent",
+    "requirement": "Multiplicative reduction, n=2l+1, p>n+1.",
+    "matched": "At p=13 the type is I1, n=3, l=1, hence the diagonal exponent is -1."
+   }
+  ]
+ },
+ "heightcalc": {
+  "citation": "heightcalc",
+  "pinpoint": "Accompanying mathematical supplement, sections on the normal function, family section, cusp constants and assembly.",
+  "used": "Previously computed absolute height orders, geometric frame identities and regular path enclosures supplied to the comparison.",
+  "conventions": [
+   {
+    "aspect": "units and paths",
+    "requirement": "Use full-difference potentials on the indicated branches with the family scalar fixed at the anchor.",
+    "matched": "The reciprocal diagonal is computed before the isogeny. It is multiplied by 64 before the common division by four for the projected half-difference cycles."
+   }
+  ]
+ }
 }

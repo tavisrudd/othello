@@ -8,8 +8,8 @@ from flint import acb, arb, ctx
 
 ctx.prec = 500
 base = Path(__file__).resolve().parent
-trans = base.parent / "stage2d" / "transport"
-lvalue = base.parent / "stage2d" / "lvalue"
+trans = base.parent / "data" / "transport"
+lvalue = base.parent / "data" / "lvalue"
 
 
 def extract(file, key):
@@ -67,7 +67,8 @@ assert hi - lo < F(1, cap**2)
 match = nearest if max(nearest.numerator, nearest.denominator) <= cap else None
 check = None
 if match:
-    z = match / F(12, 39**2)
+    # Parity test away from 2 and 3: v_13(c_13) = -1 (Dummigan-Watkins, Prop. 4.2).
+    z = 13 * match
     from math import isqrt
 
     def square_away(n):

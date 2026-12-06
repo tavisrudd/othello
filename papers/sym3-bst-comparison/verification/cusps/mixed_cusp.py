@@ -6,7 +6,7 @@ import os, sys, json
 import sympy as sp
 from flint import acb, arb, acb_mat, acb_series, ctx
 
-old = Path(__file__).resolve().parent.parent / "stage2d" / "transport"
+old = Path(__file__).resolve().parent.parent / "data" / "transport"
 os.chdir(old)
 sys.path.insert(0, str(old))
 import transport as T

@@ -1,4 +1,4 @@
-\\ L(Sym^3 E, s) at the centre s = 2, E = 39a = [1,1,0,1,0].
+\\ L(Sym^3 E, s) at the centre s = 2, E = 39a4 = [1,1,0,1,0].
 default(parisizemax, 2*10^9);
 default(threadsizemax, 2*10^9);
 default(nbthreads, 8);

@@ -5,7 +5,7 @@ import json, os, sys
 from flint import acb, arb
 
 here = Path(__file__).resolve().parent
-old = here.parent / "stage2d" / "transport"
+old = here.parent / "data" / "transport"
 os.chdir(old)
 sys.path.insert(0, str(old))
 import transport as T
