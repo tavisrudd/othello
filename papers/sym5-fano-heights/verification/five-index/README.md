@@ -31,8 +31,8 @@ independent result matches `twist-control.txt`.
 
 `representation-certificate.json` also records the supplied matched-orbit
 arithmetic `(810/1331)*5*(1/2025)=2/1331=(810/1331)*(1/405)`, with height
-2025. This distinguishes the historical pre-specialization cutoff from
-the refined arithmetic; it performs no new recognition search.
+2025. With $`j=1`$ the matched center therefore lies outside the
+height-1000 candidate set; the file performs no new recognition search.
 
 To rerun native Ergodis, then both Evolve holdouts, then the portable
 checks, set the two artifact paths and invoke the pinned shell from the
