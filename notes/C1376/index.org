@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1376
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-06, from C1375 trust discussion
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:ID: org:01a24d64-a4b5-7316-98f0-b096a95bccd7
+:ADDED: [2026-12-06 Sun 15:06]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 15:06]
+  Agent: opus-5.5-medium
+  Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:END:
+#+title: C1376 — Explain what forces the detector value at 23 (Lambda_23(cl B) = (0,6) != 0): structural reason beyond computation
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24d64-a4b5-7316-98f0-b09513be7819
+:ADDED: [2026-12-06 Sun 15:06]
+:END:
+
+Explain what forces the detector value at 23 (Lambda_23(cl B) = (0,6) != 0): structural reason beyond computation
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24d64-a4b5-7316-98f0-b0942969d3c0
+:ADDED: [2026-12-06 Sun 15:06]
+:END:
+
+Allowed paths: notes/C1376/ only (exploration); read-only everything else.
+Gate: a report notes/C1376/report.md that either gives a proved or precisely
+conjectured structural explanation of why the class of the reduced cycle at
+residue 9 is nonzero in H^1(F_23, T/7T) (with the value (0,6)), with every
+supporting computation in a committed bundle, or records the finite set of
+explanations tested and why each fails. No paper edits; results enter a paper
+only through a later card.
+
+* TODO Explain what forces the detector value at 23 (Lambda_23(cl B) = (0,6) != 0): structural reason beyond computation
+:PROPERTIES:
+:ID: org:01a24d64-a4b4-7118-8666-acafcd6fa914
+:ADDED: [2026-12-06 Sun 15:06]
+:END:
+
+Fable sub-agent exploration; budget: two distinct approaches or about two hours.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
