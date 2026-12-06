@@ -35,13 +35,26 @@ C1354 (Stages 1-2f) and C1367 established the Sym^3 pipeline at BST t = 5/2 (E =
 
 Allowed paths: notes/C1370/ only; papers read-only. Order: rank the remaining BST order-two cases by expected cost (conductor, bad primes, frame work), then for each case in turn: (1) commit a registered candidate list (from the exact criterion and local factors) with a timestamp BEFORE evaluating the ratio; (2) run the pipeline (finite heights, frames, transport, Omega, certified L''(2) Ergodis-first, PARI 100-digit numerical check); (3) test and record, including any failed registered test. Heavy rule: report heavy before runs over ~15 min or ~4 GiB. Budget about two hours per case; stop after two cases and report.
 
-* TODO More Sym^3 comparisons: the remaining Buhler-Schoen-Top rank-two cases, each with a registered candidate list before evaluation, via the C1354 pipeline
+* DONE More Sym^3 comparisons: the remaining Buhler-Schoen-Top rank-two cases, each with a registered candidate list before evaluation, via the C1354 pipeline
 :PROPERTIES:
 :ID: org:01a249c6-0505-70e9-b9b9-4d8b6842e872
 :ADDED: [2026-12-05 Sat 22:14]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 22:43] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a2476d-f66a-7d71-a044-6faa13d3dd4a
 :END:
 
 Outcome: notes/C1370/report.org with per-case registration, result and status.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+The two-case gate passed. Both registered lists isolated a unique
+fraction (1/13440 at t=6 and 1/2496 at t=4/3); both secondary tests
+passed. Exact equality to the analytic ratios is open.
+[[file-rev:dd9506bbd:notes/C1370/t6/registration.org][First registration]];
+[[file-rev:52cbdbf1c:notes/C1370/t4-3/registration.org][second registration]].
+[[file-rev:db88a29e0:notes/C1370/t4-3/dyadic.org][Dyadic frame proof committed before the second evaluation]].
+[[file-rev:0b2156bee:notes/C1370/report.org][Results, replay and mystery ledger]].
