@@ -1,0 +1,9 @@
+925 bands.json
+317 input-SHA256SUMS
+462 local.gp
+526 replay.sh
+4570 report.org
+2379 scale.py
+190 sym5.local
+568 tails.sh
+1205 tails.txt

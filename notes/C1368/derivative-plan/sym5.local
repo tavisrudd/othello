@@ -1,0 +1,9 @@
+m 5
+conductor 1060954137691780755456
+root_number 1
+gamma -2,-1,-1,0,0,1
+bad 2 1
+bad 3 1
+bad 11 1
+bad 19 1,-1
+provenance PARI/GP [2, 17, 3] lfunsympow(ellinit([0, 0, 0, 26136, 20555964]), 5)

@@ -1,0 +1,283 @@
+#+title: The two Fano heights and the primitive period at u = 3
+#+date: 2026-12-06 UTC
+
+The finite height matrix in the absolute family frames is diagonal.
+Its entries are 46656 log 3 and 384 log 3 − (3040/9) log 19.
+After real transport, the matrix is negative definite and
+235262730.149257229901 ≤ R ≤ 235262730.149257229903.
+The primitive period satisfies 3.054680256125462839207708592 ≤ 10⁹ Ω
+≤ 3.054680256125462839207708594. The ordinary second derivative and
+the test of the four fixed candidates remain open.
+
+* 1. Named classes, frames and probability measure (imported)
+:PROPERTIES:
+:ID: org:01a249f3-766e-73e8-98d6-93e919c20c41
+:ADDED: [2026-12-05 Sat 23:03]
+:END:
+
+Put u=3, z=(5u²−729)/(u²−5)=−171, w=729/z=−81/19 and c=3u/z=−1/19.
+The minimal quotient is E:y²=x³+26136x+20555964, with differential
+dx/(2y). The short quotient coordinates are divided by 24²,24³ to
+reach this equation. Use the two full based star traces V_A,V_B on
+the fifth power of the quotient. For A push the stars at ±√z through
+the direct Vélu isogeny. For B take the root stars at ±27/√z and
+divide short coordinates by c²,c³. Let S be the determinant-weighted
+sum of the 3840 signed permutations. For addition m, put
+T_ij=m_*(V_i × S V_j), D_ij=T_ij+[-1]^*T_ij, with proper multiplicities.
+Use the chordal-residue-one F_A with zero finite geometric base orders,
+the primitive F₀ of norm (P(u,Z)/P(−u,Z))² under five short abscissae,
+and the tensor F_B with norm F_A(w) under the one-way isogeny in all
+five slots. For every p, v_p(p)=1 and the coefficient of log p equals
+the probability Haar mean of the frame order divided by 7680. The
+reciprocal mean is the direct mean at w divided by 243: translations
+preserve Haar and the isogeny sends Haar to Haar. These are the
+[[file:../../C1349/finite-matrix/report.org][frame conventions, statement 1]] and the heights note's principal-divisor formula.
+
+* 2. Additive primes and good reduction (proved using the imported local theorems)
+:PROPERTIES:
+:ID: org:01a249f3-766e-73e8-98d6-93e8c8a91006
+:ADDED: [2026-12-05 Sat 23:03]
+:END:
+
+At two both t=z,w have v₂(t+27)=4. The whole closed-disk theorem gives
+zero for both diagonal orders. Here v₂(u−7)=2, so the mixed frame has
+order zero by the strict-disc proof: the order is constant on each
+disc about ±7, the common boundary identifies the constants, and deck
+inversion negates them. At three v₃(u)=1. The valuations v₃(t)=2,4
+and v₃(j(E_t))=2,3 place both arguments in the fine supersingular
+chart. Its direct order is 2·537477120·v₃(t)/6. Dividing the second
+by 243 gives orders 358318080 and 2949120. Statement 2 of the
+[[file:../../C1349/finite-matrix/report.org][mixed-circle proof]] gives zero for F₀ on every such ternary trait.
+See the [[file:../../../papers/sym5-fano-heights/sections/mixed-dyadic-unit.tex][strict dyadic discs]] and the [[file:../../C1349/diagonal-small-primes/report.org][two diagonal valuation formulas]].
+
+At eleven both arguments specialize to the chordal point. For any
+geometric parameter in either open residue disc u≡±3 the denominators
+D=u²−5 and N=5u²−729 are units. The identities z−5=−704/D and
+w−5=704u²/N show that each difference has valuation one throughout
+both discs. On the strict henselian chart ε_t²=t−5, the weighted
+chordal theorem gives one based image of W₂(C) per marking with
+weight one, for every trait with smooth generic parameter. The
+translations on each fixed marked chart are independent of the trait.
+At the generic point of the special fivefold F_A=11^a times a unit
+since the proper sums have dimension at most four and the geometric
+base order is zero. The chordal residue one gives a=0. This applies
+at z and w and gives both diagonal entries zero.
+[[file:../../../papers/sym5-fano-heights/sections/diagonal-good-anchors.tex][Weighted chordal theorem]] ·
+[[file:../../../papers/sym5-fano-heights/sections/chordal-eleven-order.tex][Integral chart and absolute order at eleven]].
+
+For the mixed order let K be the completion of Q₁₁(ξ₁,…,ξ₅) for
+the coefficient Gauss valuation. On either disc use π²=11 and short
+abscissa Z=11X on the common target. The good chordal coordinates
+use ε_t² in place of 11. The two units (t−5)/11 have nonzero
+constant reductions on both discs since u²≡9. Transport from the
+reciprocal good chart to the direct one scales the abscissa by
+(w−5)/(c²(z−5))=−z/9, also a constant unit in reduction.
+The square-root choices for the ordinates introduce only finitely
+many signs. The based reductions of both individual stars therefore
+lie in finite lists of surfaces over the algebraic constant residue
+field in the common good coordinates. This holds for all geometric
+parameters in the two discs, including parameters depending on ξ.
+The only parameter punctures are outside them: the nonzero finite
+squares 5,27,729/5 all reduce to 5, whereas 3² reduces to 9.
+
+Consider J(u)=(P(u,11ξ)/P(−u,11ξ))² over K. For any parameter in
+either disc over an algebraic closure of K, every lift of the probe
+has algebraically independent good abscissa residues. Such a point
+cannot meet a horizontal summand of D_AB: by properness a generic
+preimage in a pair of surfaces would have a limit in one of the
+proper sums of the two fixed lists, including all signed images
+and inversions. Its image under the finite abscissa map has dimension
+at most four over the algebraic constants. Smooth characteristic-zero
+parameters have zero base order. Thus J has no zero or pole on
+either disc. Factor J over the algebraic closure. For every finite
+root or pole α outside the discs, v(3−α)=v(−3−α), including when
+v(α)<0. Hence v(J(3))=v(J(−3)). Deck inversion makes these
+opposite. All 32 lifts at either endpoint give the good Gauss order,
+so the mixed order at 3 on the u-line is zero at the prime eleven.
+The zero/pole argument is necessary: (u−14)/(u+14) has deck norm
+one but valuation one at u=3.
+
+For every prime p outside {2,3,11,19}, the parameter, N,D,u²−27,
+and both marked arguments are units. For t=z,w respectively the
+pairs (t−5,t+27) are (−176,−144) and (−176/19,432/19). In the
+homogeneous pencil at σ²=t, the binary forms satisfy
+K_σ=(5−σ²)F_{−σ}, disc(F_σ)=(σ²+27)², and
+F_σ(−β_i,α_i)=−4σ(σ²−5) at each of the three linear factors.
+These units prove smoothness of all four marked cubics, including
+the projective marking at five. On the étale marking cover the
+proper Fano surfaces are smooth and the based maps extend on their
+good targets. The closed sums have dimension at most four, so the
+generic good Gauss point avoids all horizontal supports. Smooth
+parameter base orders vanish. At the generic arithmetic prime
+deck symmetry gives zero for F₀, and the absolute direct theorem
+gives zero for F_A at p≥7 and at five by the pure power of three
+at −27. The fractional-linear determinant 704 is a unit, so both
+parameter maps preserve these generic orders. Factorization in the
+regular local ring at the closed generic point gives zero on the
+named section. This applies statement 3 of the [[file:../../C1349/finite-matrix/report.org][good-prime proof]]
+with all its unit tests verified here.
+
+* 3. The transverse split cusp at nineteen (proved with residue certificates)
+:PROPERTIES:
+:ID: org:01a249f3-766e-73e8-98d6-93e78028915a
+:ADDED: [2026-12-05 Sat 23:03]
+:END:
+
+Use S=Spec R[[s]] for R sufficiently large finite unramified over
+Z₁₉, with boundary s=0. Set z=s², choose d²=5, d≡9, and take the
+unique Hensel lift u²=(5s²−729)/(s²−5), u(0)=27/d. The section
+s²=−9·19 has u=3, with v_s=2v₁₉ on the arithmetic trait. At the
+reciprocal cusp s'=s/27. The marked root/quotient circle lengths
+are (2,6) at z and (6,2) at w by the split short discriminant
+formulas in [[file:../../C1349/tate29/report.org][the comparative Tate calculation, statement 2]].
+After minimalization at the pole the reciprocal scales w/c=81 and
+c'w=81/u=27 are units (c' denotes the reversed reciprocal scale).
+On the target minimal curve the repeated root is 1215/24²≡3 and
+the oriented tangent 27d/24≡3. This is the reduction of the same
+characteristic-zero oriented branch used in the geometric wall table.
+
+For each marking the source pencil meets the central parameters −6
+and 0 simply. At −6 the six permutations of (−5,1,1,1,1,1) are
+singular. The degree-six Jacobian matrix has a 204-square minor of
+determinant 3 modulo 19 among its 210 columns. Seven distinct points
+would give seven independent sextic evaluations (products of six
+separating hyperplanes), contrary to the bound six. At zero the
+squares of the six coordinates are all equal. Since 19>6 the signs
+split three against three, giving ten projective nodes. The
+[[file:../tate19/native.txt][native residue certificate]] verifies rank-four Hessians modulo the
+radial direction, unit smoothing at all nodes, the 15 and 45 pair
+secants, absence of collinear triples, and avoidance by the based line.
+
+These are exactly the residue hypotheses of the local line-chart
+proof in statements 3–4 of the comparative calculation. At a smooth
+line the normal quadrics span the required binary cubics after
+multiplication by linear forms. At a one-node line their common
+linear factor is simple by the Hessian pairing; eliminating three
+normals gives UV=s and one smooth variable. At a secant solve the
+two mixed coefficients; the two remaining equations vanish to second
+order in the respective endpoint ideals at s=0. Their binary
+Hessians are nonsingular on the orthogonal quotients. Splitting and
+pivoting on units over the strict henselization gives UV=s, HK=s,
+since both smoothing coefficients are units. The labelled node and
+secant sections extend over R. Properness and the transverse
+smoothing exclude further singular fibres locally off s=0.
+
+On these log-smooth charts the coordinate maps extend to the log
+Jacobian (Holmes–Molcho–Orecchia–Poiret, Theorem 6.11). On a secant
+the characteristic is b[s]+a[U]+a'[H] modulo n[s] for a loop
+of length n[s] (Molcho–Wise, Theorem D). The strict split secant
+section has the same characteristic generators over the generic
+and closed coefficient points. Thus both offsets and oriented
+columns specialize. The test line X+2Y+4Z=0 in each of the fifteen
+paired planes avoids all sign nodes and the other fourteen planes
+at nineteen. These lines identify the corners before specialization;
+the two distinct triple indicators are independent modulo three,
+fixing signs from opposite corners. The [[file:../tate19/corners-native.txt][45 partial-box checks]] also
+test both intermediate corners. Changing s to −s fixes radii.
+At z the direct squares have columns 6v_i,6v_j through zero,
+and the reciprocal ones have signed columns twice the triple
+indicators at the geometric offsets. At w the direct ten-node
+squares are full in period two.
+
+For columns M of an ordered pair of squares and signed offset b,
+the weight at a generic x is the gcd of its four-row minors times
+the number of k in Z⁵ with x+nk−b in M(0,1)⁴, or zero at lower
+rank. Each secant tube contributes its initial torus degree including
+inseparability; lower-dimensional strata give no four-wall. Proper
+pushforward through a Cartier fibre preserves multiplicities. Thus
+the signed sums with inversion give the geometric walls, including
+wraps. Inversion of full squares cancels the direct and symmetrized
+mixed walls. At the partial reciprocal the imported geometric
+five-component wall count gives relative mean 253952/3 in unmarked
+units. This uses the intrinsic divisors, including their poles. The
+slope formula and periodicity fix each profile up to a constant.
+
+To determine that constant use the generic identity torus over
+(19,s). For each source-product characteristic lift α_i through
+this torus, boundedness gives finitely many wraps k_i. Adjoining
+both signs of α_i−k_i n[s] and saturating the chart lets it map to
+the ordinary identity Picard group. Its group rank is unchanged
+and the nonunit s cuts the closed chart dimension to at most four,
+including its smooth directions. Proper lifting covers every
+horizontal limit on the generic five-torus. This is statement 6
+of the comparative calculation applied to the split charts above.
+The regular local ring then gives 19^a s^b times a unit. For each
+direct argument a=a₁₉=0; its reduction is nonconstant at (19).
+The geometric direct orders at zero and infinity give the means
+0 and −7680·82080 in unmarked units (transverse section). For F₀
+the reduced u(s) is nonconstant at (19) since 704 is a unit.
+Primitivity makes P(±u,Z) units at independent generic abscissae.
+At (s), u(0)=27/d has minimal polynomial proportional to 5u²−729;
+vanishing at independent abscissae would give that parameter factor
+in P. Hence its norm has order zero at both primes, as does F₀.
+The reciprocal norm now gives mean −7782400/3 and identity order
+−2678784. Dividing the mean by 7680 proves the height coefficient
+−3040/9. The other two coefficients are zero. [[file:matrix.json][Complete finite table]].
+
+* 4. Real transport and determinant (proved by enclosure computation)
+:PROPERTIES:
+:ID: org:01a249f3-766e-73e8-98d6-93e6cc0da1b5
+:ADDED: [2026-12-05 Sat 23:03]
+:END:
+
+In the same frames the two direct endpoints in the chart s=1/u
+are 1/3 and 1/9. The second uses 27/u and the norm divisor 243.
+Start at the equianharmonic cusp in its sixth-root gauge and transport
+to 7, subtract its polar primitive and add the good-chart primitive.
+Use a common chordal reference at s=0. For each endpoint continue
+by two upper rectangles of heights 1/8 and 1/12. The mixed Chen
+integral uses the exact-source calibration at 7, the CM reference
+u=i√27, and adds (4860/√27)log |(u−√27)/(u+√27)|. Its contours
+are 7→7+3i→3+3i→3 and 7→4+4i→3. The real single-valued period,
+gauge and tail bounds are the [[file:../../C1349/arch-transport/report.org][pinned Green recurrences and proof]].
+Only the endpoints and target finite matrix change. All six paths
+clear the pencil poles; the native route tests include controls with
+singular endpoints. The recurrences run at orders 220 and 360
+(diagonal and mixed), with Arb ball arithmetic and the imported
+geometric majorants. Each pair of path enclosures intersects before
+decimal rounding and the checks at 7 recover the pinned seed.
+
+After adding the finite terms, outward bounds on H_AA,H_AB,H_BB
+are [−257169.893484661114,−257169.893484661113],
+[−736.696978771999,−736.696978771998] and
+[−916.924797816016,−916.924797816015]. The rational replay sums
+the positive atanh series for log p with a geometric remainder and
+takes products before rounding to twelve places. It gives the
+positive determinant in the opening paragraph. Both diagonal
+entries are negative. [[file:regulator.json][Total matrix and determinant]] ·
+[[file:../primitive-period/report.org][Primitive Betti eigencycles and rational AGM enclosure]].
+
+* Mystery ledger and closeout
+:PROPERTIES:
+:ID: org:01a249f3-766e-73e8-98d6-93e5013eea14
+:ADDED: [2026-12-05 Sat 23:03]
+:END:
+
+- /ej./ The additive contribution at eleven vanishes although the
+  curve has bad reduction there. The nonzero exceptional mixed
+  term on the 3/2 fibre is attached to different marked residues.
+  Here both stars have fixed chordal reductions and the two-disc
+  argument controls the scalar. The deck-norm-one control in §2
+  distinguishes this support assertion from a sign check.
+- /tt./ The identical relative Tate weight at 11,29 and now 19
+  follows from the transverse family cusp with the same offsets.
+  The absolute reciprocal family coefficient follows separately
+  from the one-way norm. Changing its frame without adjusting the
+  real term would change the determinant.
+- /Open./ The rank lower bound and definiteness do not settle
+  central vanishing or the value of the second derivative. No L-value
+  enters these enclosures. The registration at 9a76e0b95 precedes
+  953713d63, the first commit containing target period and height
+  inputs. The four values and the decision rule are preserved in
+  the [[file-rev:9a76e0b95:~/src/othello/notes/C1368/report.org][dated registration]].
+
+From the Othello root use =bash notes/C1368/heights/replay.sh --check=.
+Use =nix develop "path:$HOME/src/ergodis/nix" -c bash notes/C1368/heights/replay.sh --native=
+for the two native tests and Evolve holdouts. The outside interval
+calculation is needed for the holonomic Taylor recurrences and
+primitive elliptic AGM, which the finite-field and Evolve checks
+do not implement. With GREEN_PYTHON set to a Python 3.12 interpreter
+with python-flint 0.9.0, run =bash notes/C1368/heights/transport.sh diagonal=
+and likewise =mixed= and =assemble= to regenerate the three
+enclosures. Run =nix shell nixpkgs#pari -c bash notes/C1368/primitive-period/replay.sh=
+for the independent period and minimal-model control.

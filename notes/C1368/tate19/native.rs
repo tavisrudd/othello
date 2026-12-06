@@ -1,0 +1,288 @@
+use ergodis::{matrix::Matrix, FieldElement, Prime};
+use std::collections::{BTreeMap, BTreeSet};
+type Exp = [usize; 5];
+type Poly = BTreeMap<Exp, i64>;
+fn r(n: i64) -> i64 {
+    n.rem_euclid(19)
+}
+fn inv(n: i64) -> i64 {
+    (1..19).find(|x| r(x * n) == 1).unwrap()
+}
+fn mul(a: &Poly, b: &Poly) -> Poly {
+    let mut c = Poly::new();
+    for (x, u) in a {
+        for (y, v) in b {
+            let e = std::array::from_fn(|k| x[k] + y[k]);
+            *c.entry(e).or_default() += u * v;
+        }
+    }
+    for v in c.values_mut() {
+        *v = r(*v);
+    }
+    c
+}
+fn sum(c: &mut Poly, a: &Poly, scale: i64) {
+    for (e, v) in a {
+        *c.entry(*e).or_default() = r(c.get(e).unwrap_or(&0) + scale * v);
+    }
+}
+fn diff(a: &Poly, i: usize) -> Poly {
+    a.iter()
+        .filter(|(e, _)| e[i] > 0)
+        .map(|(e, v)| {
+            let mut f = *e;
+            f[i] -= 1;
+            (f, r(v * e[i] as i64))
+        })
+        .collect()
+}
+fn eval(a: &Poly, x: &[i64]) -> i64 {
+    let f = |n: i64| FieldElement::<Prime<19>>::new(r(n) as u8).unwrap();
+    let mut result = f(0);
+    for (e, c) in a {
+        let mut term = f(*c);
+        for j in 0..5 {
+            for _ in 0..e[j] {
+                term = term * f(x[j]);
+            }
+        }
+        result = result + term;
+    }
+    result.value() as i64
+}
+fn mons(d: usize, n: usize) -> Vec<Vec<usize>> {
+    if n == 1 {
+        return vec![vec![d]];
+    }
+    let mut v = vec![];
+    for k in 0..=d {
+        for t in mons(d - k, n - 1) {
+            let mut e = vec![k];
+            e.extend(t);
+            v.push(e);
+        }
+    }
+    v
+}
+fn rank(rows: usize, cols: usize, a: Vec<i64>) -> usize {
+    Matrix::new::<19>(
+        rows,
+        cols,
+        a.into_iter().map(|v| r(v) as u8).collect::<Vec<_>>(),
+    )
+    .unwrap()
+    .canonical_row_basis::<19>()
+    .unwrap()
+    .rows()
+}
+fn det(mut a: Vec<Vec<i64>>) -> i64 {
+    let n = a.len();
+    let mut d = 1;
+    for j in 0..n {
+        let k = (j..n).find(|&k| a[k][j] != 0).unwrap();
+        if k != j {
+            a.swap(k, j);
+            d = r(-d);
+        }
+        let p = a[j][j];
+        d = r(d * p);
+        for i in j + 1..n {
+            let f = r(a[i][j] * inv(p));
+            for h in j..n {
+                a[i][h] = r(a[i][h] - f * a[j][h]);
+            }
+        }
+    }
+    d
+}
+fn main() {
+    let iv5 = |a: i64| (1..5).find(|b| (a * b) % 5 == 1).unwrap();
+    let mut triples = BTreeSet::new();
+    for a in 0..5 {
+        for b in 0..5 {
+            for c in 0..5 {
+                for d in 0..5 {
+                    if (a * d - b * c as i64).rem_euclid(5) != 1 {
+                        continue;
+                    }
+                    let mut v = vec![];
+                    for x in [5, 0, 1] {
+                        let y = if x == 5 {
+                            if c == 0 {
+                                5
+                            } else {
+                                a * iv5(c) % 5
+                            }
+                        } else {
+                            let den = (c * x + d) % 5;
+                            if den == 0 {
+                                5
+                            } else {
+                                (a * x + b) * iv5(den) % 5
+                            }
+                        };
+                        v.push(y as usize);
+                    }
+                    v.sort();
+                    triples.insert([v[0], v[1], v[2]]);
+                }
+            }
+        }
+    }
+    assert_eq!(triples.len(), 10);
+    let labels = [5, 0, 1, 2, 3, 4];
+    let mut coordinates = vec![];
+    for j in 0..5 {
+        let mut p = Poly::new();
+        let mut e = [0; 5];
+        e[j] = 1;
+        p.insert(e, 1);
+        coordinates.push(p);
+    }
+    let mut last = Poly::new();
+    for j in 0..5 {
+        let mut e = [0; 5];
+        e[j] = 1;
+        last.insert(e, 18);
+    }
+    coordinates.push(last);
+    let mut p3 = Poly::new();
+    for p in &coordinates {
+        sum(&mut p3, &mul(&mul(p, p), p), 1);
+    }
+    let mut g = Poly::new();
+    for triple in triples {
+        let mut p = Poly::from([([0; 5], 1)]);
+        for label in triple {
+            p = mul(
+                &p,
+                &coordinates[labels.iter().position(|&x| x == label).unwrap()],
+            );
+        }
+        sum(&mut g, &p, 1);
+    }
+    let mut cubic = p3.clone();
+    sum(&mut cubic, &g, -6);
+    let quadrics: Vec<_> = (0..5).map(|i| diff(&cubic, i)).collect();
+    let columns: Vec<Exp> = mons(6, 5)
+        .into_iter()
+        .map(|v| v.try_into().unwrap())
+        .collect();
+    let mut matrix = vec![];
+    for q in &quadrics {
+        for mon in mons(4, 5) {
+            let mut row = vec![0; 210];
+            for (e, a) in q {
+                let product = std::array::from_fn(|j| e[j] + mon[j]);
+                row[columns.binary_search(&product).unwrap()] = *a;
+            }
+            matrix.push(row);
+        }
+    }
+    let indices: Vec<Vec<usize>> = include_str!("minor-indices.txt")
+        .lines()
+        .map(|l| l.split_whitespace().map(|s| s.parse().unwrap()).collect())
+        .collect();
+    let minor: Vec<Vec<_>> = indices[0]
+        .iter()
+        .map(|&i| indices[1].iter().map(|&j| matrix[i][j]).collect())
+        .collect();
+    let minor_rank = rank(204, 204, minor.iter().flatten().copied().collect());
+    if minor_rank == 204 { println!("minor,204,{}",det(minor)); }
+    else {
+        let all_rank = rank(matrix.len(), 210, matrix.iter().flatten().copied().collect());
+        println!("minor_rank,{minor_rank},full_rank,{all_rank}");
+        assert_eq!(all_rank,204);
+    }
+    for family in [6, 10] {
+        let nodes: Vec<Vec<i64>> = if family == 6 {
+            (0..6)
+                .map(|i| (0..6).map(|j| if i == j { -5 } else { 1 }).collect())
+                .collect()
+        } else {
+            let mut n = vec![];
+            for a in 1..6 {
+                for b in a + 1..6 {
+                    n.push(
+                        (0..6)
+                            .map(|j| if [0, a, b].contains(&j) { 1 } else { -1 })
+                            .collect(),
+                    );
+                }
+            }
+            n
+        };
+        let t = if family == 6 { -6 } else { 0 };
+        let mut f = p3.clone();
+        sum(&mut f, &g, t);
+        let dq: Vec<_> = (0..5).map(|i| diff(&f, i)).collect();
+        for (index, node) in nodes.iter().enumerate() {
+            assert_eq!(eval(&f, node), 0);
+            for q in &dq {
+                assert_eq!(eval(q, node), 0);
+            }
+            let h = (0..5)
+                .flat_map(|i| {
+                    (0..5).map({
+                        let dq = &dq;
+                        move |j| eval(&diff(&dq[i], j), node)
+                    })
+                })
+                .collect();
+            assert_eq!(rank(5, 5, h), 4);
+            let smooth = eval(&g, node);
+            assert_ne!(smooth, 0);
+            let onbase = node[0] == 0
+                && node[1] == 0
+                && r(node[2] + node[5]) == 0
+                && r(node[3] + node[4]) == 0;
+            assert!(!onbase);
+            println!("node,{family},{index},hessian_rank=4,smoothing={smooth},base_avoided=1");
+        }
+        let mut secants = 0;
+        for i in 0..nodes.len() {
+            for j in i + 1..nodes.len() {
+                for k in j + 1..nodes.len() {
+                    let data = [
+                        nodes[i][..5].to_vec(),
+                        nodes[j][..5].to_vec(),
+                        nodes[k][..5].to_vec(),
+                    ]
+                    .concat();
+                    assert_eq!(rank(3, 5, data), 3);
+                }
+                for lambda in 0..19 {
+                    let point: Vec<_> =
+                        (0..6).map(|k| nodes[i][k] + lambda * nodes[j][k]).collect();
+                    assert_eq!(eval(&f, &point), 0);
+                }
+                secants += 1;
+                for control in 0..2 {
+                    let mut point: Vec<_> = (0..6).map(|k| nodes[i][k] + nodes[j][k]).collect();
+                    point[0] += control;
+                    point[5] -= control;
+                    let residual = eval(&f, &point);
+                    println!(
+                        "case,{family},{i},{j},{control},{residual},{}",
+                        u8::from(residual == 0)
+                    );
+                }
+            }
+        }
+        assert_eq!(secants, if family == 6 { 15 } else { 45 });
+        println!("secants,{family},{secants},no_collinear_triples=1");
+    }
+    let a = r(26136);
+    let b = r(20555964);
+    let roots: Vec<i64> = (0..19).filter(|x| r(x*x*x+a*x+b)==0 && r(3*x*x+a)==0).collect();
+    assert_eq!(roots.len(),1);
+    let root = roots[0];
+    let d = r(27 * inv(3));
+    let slope = r(27 * d * inv(24));
+    assert_eq!(r(slope*slope),r(3*root));
+    println!("split_target,double_root={root},slope={slope},opposite={}",r(-slope));
+    for sign in [1,-1] {
+        println!("marking,{sign},six_leading={},ten_leading={}",r(-6*sign),r(6*sign*inv(27)));
+    }
+    println!("parameters,u=3,z=-171,w=-81/19,c=-1/19,scale=24");
+}

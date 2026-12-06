@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 90,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "cubic_residual",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 30
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 4154,
+      "sha256": "4c18b6c50daf5cd9152cd3d90a38aa2fae4de7f1332330f14a873d752735ee8d"
+    },
+    "train": {
+      "bytes": 1473,
+      "sha256": "84bcf1a8d20affdb71a7a7a8c6166cd8d7477aea24d4083bc426ad287c85b5d9"
+    }
+  },
+  "scope": "six-node 15 secants train; ten-node 45 secants holdout; unperturbed and perturbed points; finite residual predicate only"
+}

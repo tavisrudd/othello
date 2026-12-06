@@ -1,0 +1,75 @@
+#+title: Derivative precision and host cost at the third fibre
+#+date: 2026-12-06 UTC
+
+At u=3 the four fixed candidates predict ordinary L″(3) values between
+0.00000207197 and 0.000530424. The closest two differ by more than
+0.000031079528208787. A direct derivative cutoff M=1100000000000
+gives a certified tail radius below 0.000005478257. At eight threads
+the baseline estimate is 68 hours for production and 163 hours for
+the full trace checker. Increased cost per prime could lift those
+times to roughly 200 and 481 hours. Production awaits authorization.
+
+1. /Imported analytic data./ Use the minimal curve and primitive
+   period from [[file:../heights/report.org][the height calculation]]. PARI/GP 2.17.3 supplies conductor
+   1060954137691780755456, sign +1, real shifts (−2,−1,−1,0,0,1)
+   and reciprocal bad polynomials 1 at 2,3,11 and 1−T at 19.
+   These data enter the C1624 approximate functional equation and its
+   contour tail bound, together with analytic continuation, the
+   functional equation, the required growth and the good coefficient
+   bound. No assumption on L(3) enters this derivative. Native
+   Ergodis and Evolve handled local/rank and route controls; the
+   native symmetric-power interface consumes local data and has no
+   constructor for the bad factors at additive primes. Only this
+   metadata extraction uses GP. [[file:sym5.local][Exact kernel input]].
+
+2. /Proved by interval arithmetic, conditional only on the listed analytic
+   inputs for the tail./ Multiplying the positive primitive-period
+   and regulator intervals gives 1.437304833578217446 ≤ 2ΩR ≤
+   1.437304833578217447. Multiplying this by each registered rational
+   gives the four bands in [[file:bands.json][the exact comparison scale]]. In particular
+   0.000132605987024160 ≤ (2ΩR)(81/877952) ≤ 0.000132605987024161.
+   This is the derivative implied by the predicted quotient. Its
+   actual value remains unmeasured. At smoothing one the native order-two
+   tail command bounds the truncation error before coefficient summation.
+   Choose the first sampled cutoff with tail radius less than one
+   quarter of the smallest band separation. A finite-arithmetic radius
+   at most 0.000007769882052196 then makes the final full width less
+   than the closest gap. This finite-radius condition must be checked
+   on the produced enclosure. At the former cutoff it was comfortably
+   met on a different fibre. A narrow interval can exclude all four.
+
+3. /Host estimate, not a bound./ The previous M=14600000000 evaluation
+   used eight threads, 3235 s for the value and 7788 s for the
+   checker with all point-order proofs. Peak memory was under 58 MB at
+   each stage. Scaling wall time by the ratio of cutoffs gives
+   67.8 h and 163.0 h. As a sensitivity check, scaling the time per
+   integer by a further fourth root of the cutoff ratio (the Hasse
+   interval baby-step/giant-step scale) gives 199.6 h and 480.4 h.
+   The cost distribution across primes, fixed costs and host load
+   can change both projections. The proposed budget is eight workers,
+   nice +10, OOM score adjustment +1000, sequential value and checker,
+   a shared 2 GiB cgroup limit with swap disabled, and stage timeouts
+   of 200 h and 481 h. On any cap, error or timeout stop and report.
+   This is substantially larger than the Selmer graph run.
+   [[file:../../C1349/second-derivative/run-stats.txt][Baseline measurements]] · [[file:tails.txt][Native cutoff survey]].
+
+4. /Replay and pending test./ From the Othello root,
+   =nix shell nixpkgs#pari -c bash notes/C1368/derivative-plan/replay.sh=
+   reconstructs the local metadata, the tail bounds and the bands.
+   Set ERGODIS_TOOLS to the flint-enabled ergodis-tools executable if
+   outside the default build. The two proposed dense commands, from
+   this directory under the resource controls above, are
+
+   #+begin_src sh
+   args=(--curve 0,0,0,26136,20555964 --local sym5.local --cutoff 1100000000000
+         --twice-s 6 --smoothing 1 --bits 3 --threads 8 --derivative-order 2
+         --certificate "$OUT/derivative.cert")
+   ergodis-tools symmetric-power-l value "${args[@]}"
+   ergodis-tools symmetric-power-l check "${args[@]}" --verify-traces
+   #+end_src
+
+   These commands have not run. After a verified enclosure, divide by
+   the positive interval for 2ΩR, round outward, and apply the
+   [[file-rev:9a76e0b95:~/src/othello/notes/C1368/report.org][registered inclusion/exclusion rule]] to all four
+   candidates. If all four miss, record the four exclusions before
+   any further rational search.
