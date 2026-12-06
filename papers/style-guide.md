@@ -280,6 +280,17 @@ Every paper README carries the same text as an "AI assistance" section
 immediately before its Citation section (or before License if there is no
 Citation section).
 
+### No process details
+
+A paper and its README contain mathematics, evidence, and evidence boundaries
+only. Do not narrate how the work was done: no account of who saw or reviewed
+what, drafts, forecasts, pre-registrations, the order in which results or
+tests were obtained, corrected mistakes, failed intermediate tests, or agent,
+card, or session history. State a candidate set by its mathematical
+definition, a test by its criterion and outcome, and a computation by what it
+certifies. Process records live in the repository notes, not in the paper.
+The AI assistance disclosure is the one exception and keeps its standard form.
+
 ## Literature, novelty, and tone
 
 - Cite the source that proves the statement actually used, preferably at theorem
