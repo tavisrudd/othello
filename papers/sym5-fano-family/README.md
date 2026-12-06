@@ -28,6 +28,10 @@ On every fibre where the Selmer independence holds and the curve has no complex 
 
 The map $`u\mapsto 27/u`$ sends $`z`$ to $`729/z`$. A three-isogeny $`\psi_u\colon E_u\to E_{27/u}`$ carries $`B_u`$ to $`A_{27/u}`$ and $`A_u`$ to $`[3]_*B_{27/u}`$, so independence holds at $`u`$ exactly when it holds at $`27/u`$; the sign change $`u\mapsto -u`$ fixes $`A_u`$ and negates $`B_u`$. The induced operator on the plane of the two classes has characteristic polynomial $`X^2-3^5`$, irreducible over $`\mathbb Q_7`$, so $`A\pm B`$ are not eigen-combinations and $`A,B`$ is the natural basis. The sign in the relation at 653 left open by the companion paper is a choice of labelling; the unsigned relation remains open.
 
+## The full modular curve
+
+Over $`X_0(3)`$ itself, with $`\delta(z)=(5z-729)/(z-5)`$, the direct cycle $`A_z`$ lives on $`E_z^5`$ and the reciprocal cycle $`B_z`$ on the fifth power of the quadratic twist of $`E_z`$ by $`\delta(z)`$. For all but $`O(H^{3/2}\log H)`$ rational $`z`$ of height at most $`H`$, both Abel–Jacobi classes are nonzero in their Selmer groups, so the Selmer rank of $`\mathrm{Sym}^5E_z`$ over $`\mathbb Q(\sqrt{\delta(z)})`$ is at least two. Rank two over $`\mathbb Q`$ is proved only on the parameter line, where $`\delta`$ is a square. A three-isogeny identifies $`B_z`$ with $`A_{729/z}`$. At seven the curves $`E_z`$ have every reduction type; a general local lemma ($`H^1_g=H^1_f`$ for $`\mathrm{Sym}^5V_7(E)(-2)`$ over $`\mathbb Q_7`$) puts the classes in the Selmer group.
+
 ## A fibre outside the progression
 
 At $`u=3/2`$ the curve has equation $`y^2=x^3-3024x-26136`$. The graph rows at 167 and 223 are $`(4,3)`$ and $`(0,5)`$; their determinant is 6 modulo seven. The two named cycles are therefore independent on this fibre as well. [Graph computations](verification/family-graphs/README.md)

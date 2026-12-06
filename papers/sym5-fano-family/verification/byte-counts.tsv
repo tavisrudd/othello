@@ -1,4 +1,4 @@
-3986	README.md
+4492	README.md
 1868	check-manuscript.py
 2541	cm-exclusion.py
 742	cm-exclusion.txt
@@ -114,7 +114,7 @@
 3668	progression-inputs/native.rs
 3194	progression-inputs/native.txt
 806	progression-inputs/replay.sh
-1504	replay.sh
+1556	replay.sh
 1878	root-numbers/census.gp
 535	root-numbers/models.gp
 7570	root-numbers/run.py
@@ -122,3 +122,5 @@
 1934	root-numbers/symbolic.gp
 415	seed-inputs.py
 98	seed-inputs.txt
+4687	zline-twist.py
+671	zline-twist.txt

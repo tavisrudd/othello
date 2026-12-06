@@ -38,7 +38,10 @@ codimension-three cycles on the complex fifth power of \(E_u\) therefore has
 rank at least two, and the cycles remain independent on the geometric generic
 fibre. The Fricke involution of \(X_0(3)\) lifts to \(u\mapsto27/u\) and
 exchanges the two cycles across a three-isogeny, so every statement passes to
-the image of the progression.
+the image of the progression. Over \(X_0(3)\) itself, for density one of
+the rational points \(z\), the two cycles give nonzero Selmer classes for
+the curve and for its quadratic twist by \(\delta(z)=(5z-729)/(z-5)\), so
+the Selmer rank over \(\Q(\sqrt{\delta(z)})\) is at least two.
 \end{abstract}
 
 \section{Two classes across the family}
@@ -101,6 +104,9 @@ reciprocal cycle of a three-isogenous fibre
 (Proposition~\ref{prop:fricke-exchange}). Independence therefore holds
 at \(u\) exactly when it holds at \(27/u\), and the symmetry that acts on
 a single fibre, \(u\mapsto-u\), fixes \(A_u\) and negates \(B_u\).
+Section~\ref{sec:zline} descends to \(X_0(3)\) itself, where only one of
+the two cycles lives on \(E^5\) and the other lives on a quadratic twist
+(Theorem~\ref{thm:zline}).
 
 The Selmer independence also controls the cycles modulo algebraic
 equivalence. Write \(\operatorname{Griff}^3\) for codimension-three cycles
@@ -727,6 +733,231 @@ equivalent to
 the three-isogenous fibre, so the Fricke structure moves the relation
 without explaining it. We leave the unsigned relation open.
 \end{remark}
+
+\section{The full modular curve}\label{sec:zline}
+On the parameter line, \(\delta(z)=(5z-729)/(z-5)\) equals \(u^2\), and
+only the reciprocal transport uses \(u\). Over \(X_0(3)\) itself we keep
+the direct cycle on \(E^5\) and move the reciprocal cycle to the
+quadratic twist by \(\delta\). The two cycles then give classes in two
+different Selmer groups, which over \(\Q(\sqrt\delta)\) become the two
+eigenspaces of one Selmer group. At seven the curves now have every
+reduction type, so the local condition needs a new argument
+(Lemma~\ref{lem:local-seven}).
+
+\paragraph{The cycles over the \(z\)-line.}
+The equation of \(E_u\) involves only \(z\); write \(E_z\) for it, and
+\(V_z,M_z\) for \(V_u,M_u\). Condition (U1) says exactly that \(z\) is
+finite and \(z\notin\{0,-27,5,729/5\}\): the points \(u^2=5\),
+\(5u^2=729\), \(u^2=27\), \(u=\infty\) and \(u=0\) map to \(z=\infty,0,-27,5\)
+and \(729/5\). Conditions (U2)--(U4) concern the four marked cubics,
+whose markings \(\pm s,\pm27/s\) with \(s^2=z\) depend only on \(z\). Let
+\(U'\subset\mathbb A^1_\Q\) be the open set of \(z\) satisfying these
+conditions. Then \(U\) is the preimage of \(U'\), the set \(U'\) has
+finite complement and contains \(-11\) and \(261\), the images of \(7\)
+and \(3/2\), and \(z\mapsto729/z\) preserves \(U'\)
+(Proposition~\ref{prop:fricke-exchange}).
+
+Put \(k=3/z\), write \(y^2=x^3+ax+b\) for \(E_z\), and let
+\(E_z^\delta\colon y^2=x^3+a\delta^2x+b\delta^3\) be its quadratic twist.
+The coefficients of \(R_w\) are \(a(k^2\delta)^2\) and \(b(k^2\delta)^3\),
+an identity of rational functions in \(z\) checked exactly in the
+verification files. Hence \(\tau_k(x,y)=(x/k^2,y/k^3)\) is an isomorphism
+\(R_w\to E_z^\delta\) over \(\Q(z)\), and it extends over \(U'\), where
+\(z\) and \(\delta\) are units. With \(X_z,X_w\) the direct and reciprocal
+half-traces of Section~\ref{sec:cycles}, put
+\[
+ A_z=(\phi_z^{\times5})_*X_z\ \text{ on } E_z^5,\qquad
+ B_z=(\tau_k^{\times5})_*X_w\ \text{ on } (E_z^\delta)^5 .
+\]
+Both are relative cycles over \(U'\), by the argument of
+Section~\ref{sec:cycles}. On the parameter line \(c=ku\), so
+\(\tau_c=\iota_u\circ\tau_k\) with \(\iota_u\colon E_z^\delta\to E_z\),
+\((x,y)\mapsto(x/u^2,y/u^3)\), and \(\iota_{u*}B_z=B_u\). Since
+\(V_7(E^\delta_z)=V_7(E_z)\otimes\chi_\delta\), with \(\chi_\delta\) the
+quadratic character of \(\Q(\sqrt{\delta})\), the class \(\AJ(B_z)\) lies
+in \(H^1(\Q,V_z\otimes\chi_\delta)\).
+
+\begin{theorem}\label{thm:zline}
+Among the \(z\in U'(\Q)\) of height at most \(H\), all but
+\(O(H^{3/2}\log H)\) satisfy the following: \(\delta(z)\) is not a square,
+\[
+ \AJ(A_z)\ne0\ \text{ in } H^1_f(\Q,V_z),\qquad
+ \AJ(B_z)\ne0\ \text{ in } H^1_f(\Q,V_z\otimes\chi_{\delta(z)}),
+\]
+and \(\dim H^1_f(\Q(\sqrt{\delta(z)}),V_z)\ge2\).
+\end{theorem}
+
+The theorem gives one class in each of two Selmer groups over \(\Q\). It
+does not give rank two over \(\Q\) for a single Selmer group: that is the
+statement of Theorem~\ref{thm:family-selmer}, on the thin set where
+\(\delta(z)\) is a square. The two classes are related by the Fricke
+involution.
+
+\begin{proposition}\label{prop:zline-fricke}
+Let \(z\in U'(\Q)\) and \(z'=729/z\). Then
+\(\psi=\phi_w\circ\tau_k^{-1}\colon E_z^\delta\to E_{z'}\) is an isogeny
+of degree three over \(\Q\), and \((\psi^{\times5})_*B_z=A_{z'}\). It
+induces a \(G_\Q\)-isomorphism \(T_z\otimes\chi_\delta\to T_{z'}\) that
+carries \(H^1_f(\Q,V_z\otimes\chi_\delta)\) onto \(H^1_f(\Q,V_{z'})\) and
+\(\AJ(B_z)\) to \(\AJ(A_{z'})\).
+\end{proposition}
+
+\begin{proof}
+The direct half-trace at \(z'\) is built from the markings \(\pm s'\)
+with \(s'^2=729/z\), that is, from \(\pm27/s\), and from the root curve
+\(R_w\). So it is \(X_w\), and \(A_{z'}=(\phi_w^{\times5})_*X_w\), as in
+the proof of Proposition~\ref{prop:fricke-exchange}. The identity
+follows because \(\tau_k\) is an isomorphism. The dual isogeny gives
+\(\hat\psi_*\psi_*=3^5\) on the integral lattices, a unit at seven, and
+the local conditions are functorial.
+\end{proof}
+
+\paragraph{The local condition at seven.}
+Lemma~\ref{lem:local} gives good reduction at seven on the parameter
+line. On the \(z\)-line bad reduction occurs. At
+\(z=7\) one has \(v_7(j)=-3\), so the reduction is potentially
+multiplicative. At \(z=12\) the curve is the twist by \(d=7\) of a curve
+with good reduction, and at \(z=1\) one has \(v_7(z+27)=v_7(j)=1\); both
+have additive, potentially good reduction. Each behaviour persists on a
+seven-adic disk, a set of positive density, so a density-one statement
+must cover every reduction type.
+
+\begin{lemma}\label{lem:local-seven}
+Let \(E'\) be an elliptic curve over \(\Q_7\) and
+\(V'=\Sym^5V_7(E')(-2)\). Then \(H^1_g(\Q_7,V')=H^1_f(\Q_7,V')\). If \(Y\) is
+a codimension-three cycle on \(E'^5\) with \(\Pi Y=Y\) and zero geometric
+class, then the image of its \'etale Abel--Jacobi class in
+\(H^1(\Q_7,V')\) lies in \(H^1_f(\Q_7,V')\).
+\end{lemma}
+
+\begin{proof}
+Choose a finite Galois extension \(L\) of \(\Q_7\) over which \(E'\)
+has good or split multiplicative reduction
+\cite[Proposition~VII.5.4]{SilvermanAEC}. Let \(q\) be the size of its
+residue field and \(L_0\) its maximal unramified subfield. For
+\(*\in\{f,g\}\), a class of \(H^1(\Q_7,V')\) lies in \(H^1_*\) if and
+only if its restriction to \(L\) does. Indeed, the kernel of
+\(H^1(\Q_7,V'\otimes B)\to H^1(L,V'\otimes B)\), for
+\(B=B_{\mathrm{cris}}\) or \(B_{\mathrm{dR}}\), is the cohomology of a finite
+group with coefficients in a \(\Q_7\)-vector space, which vanishes.
+
+\emph{Potentially good reduction.} Over \(L\), the curve has a smooth
+Weierstrass model over the ring of integers. Its fifth power is smooth
+and projective, so Nizio{\l}'s theorem \cite[Theorem~3.2]{Niziol} places
+the Abel--Jacobi class of \(Y_L\) in \(H^1_f\), and the projector
+preserves this, as in the proof of Lemma~\ref{lem:local}. By the
+preceding paragraph the class over \(\Q_7\) lies in \(H^1_f\). This case
+does not use \(H^1_g\).
+
+\emph{Potentially multiplicative reduction.} First, the class lies in
+\(H^1_g\). Nekov\'a\v{r} and Nizio{\l} prove that the \'etale regulators
+of a variety over a \(p\)-adic field factor through the potentially
+semistable subgroup \cite[Theorem~5.9]{NekovarNiziol}, which equals
+\(H^1_g\) because a de~Rham representation is potentially semistable
+\cite[Remark~5.10]{NekovarNiziol}. We apply this to \(K_0\) of \(E'^5\).
+The Chern character identifies \(K_0(E'^5)\otimes\Q\) with the rational
+Chow ring, and \'etale Chern classes are compatible with \'etale cycle
+classes, so on the codimension-three part the regulator is the
+\'etale Abel--Jacobi map. Raskind and Xarles state the cycle form
+directly, for smooth projective varieties over finite extensions of
+\(\Q_p\), and attribute it to Faltings \cite[Theorem~13]{RaskindXarles}.
+The projector is a map of Galois representations, so it preserves
+\(H^1_g\).
+
+Second, \(H^1_g=H^1_f\). By the Bloch--Kato dimension formula
+\cite[Corollary~3.8.4 and Proposition~3.8]{BlochKato}, the codimension of
+\(H^1_f\) in \(H^1_g\) is \(\dim D_{\mathrm{cris}}(V'^\vee(1))^{\varphi=1}\),
+and \(V'^\vee(1)\cong V'\) by the proof of Lemma~\ref{lem:away}. Over \(L\),
+the Tate curve gives an extension \(0\to\Q_7(1)\to V_7(E')\to\Q_7\to0\)
+\cite[Chapter~V]{SilvermanAdvanced}. Its class is the Kummer class of the
+Tate parameter, which has positive valuation. The finite subgroup of
+\(H^1(L,\Q_7(1))\) is the image of the units, by the dimension count of
+\cite[Example~3.9]{BlochKato} and the formal-group description
+\cite[Example~3.10.1]{BlochKato}. So the extension is semistable and not
+crystalline. Hence \(D_{\mathrm{st},L}(V_7(E'))\) has an \(L_0\)-basis
+\(e_0,e_1\) with \(\varphi e_1=7^{-1}e_1\), \(\varphi e_0=e_0\) and
+\(Ne_0=e_1\ne0\). On the symmetric fifth power, \(N\) acts as a
+derivation, \(N(e_0^ie_1^{5-i})=ie_0^{i-1}e_1^{6-i}\), so its kernel is
+the line through \(e_1^5\). Thus \(D_{\mathrm{cris},L}(V')\), the kernel
+of \(N\) on \(D_{\mathrm{st},L}(V')\), is a line on which the
+\(L_0\)-linear map \(\varphi^f\) acts by \(q^{-5}q^2=q^{-3}\), where
+\(q=7^f\). A vector of \(D_{\mathrm{cris}}(V')\subset
+D_{\mathrm{cris},L}(V')\) fixed by \(\varphi\) is fixed by \(\varphi^f\),
+so it is zero. The same computation at \(\ell\ne p\) is the inertia
+calculation of Lemma~\ref{lem:away}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zline}]
+\emph{Global classes.} Put \(M=\Sym^5E_{U'}[7](-2)\) and
+\(M^\delta=M\otimes\chi_\delta\), where \(\chi_\delta\) now denotes the
+character of the \'etale double cover \(U\to U'\). Then
+\(M^\delta=\Sym^5E^\delta_{U'}[7](-2)\). The projected Leray argument of
+Section~\ref{sec:density}, applied to \(E^5_{U'}\) and to
+\((E^\delta_{U'})^5\), gives classes \(\alpha\in H^1_{\et}(U',M)\) and
+\(\beta\in H^1_{\et}(U',M^\delta)\). Their specializations at
+\(z\in U'(\Q)\) are the reductions of \(\AJ(A_z)\) and \(\AJ(B_z)\).
+Choose a geometric base point with fibre \(M_*\), and let \(G\) be the
+image of
+\[
+ \pi_1(U')\longrightarrow(M_*\oplus M_*)\rtimes
+ (\operatorname{GL}(M_*)\times\{\pm1\}),\qquad
+ g\longmapsto(\alpha(g),\beta(g),\rho(g),\chi_\delta(g)),
+\]
+where \((h,\epsilon)\) acts on the first summand by \(h\) and on the
+second by \(\epsilon h\).
+
+\emph{The seed.} The point \(z=-11\) lies in \(U'(\Q)\) and
+\(\delta(-11)=49\), so \(\chi_\delta\) is trivial on its decomposition
+image \(D\subset G\), and \(\iota_7\) identifies the fibre of \(B\) with
+\(B_7\). On \(D\) the two translation coordinates are the residual
+classes of \(\AJ(A_7)\) and \(\AJ(B_7)\), whose graph values \(3\) at 97
+and \(1\) at 23 are nonzero \cite[Proposition~3.9]{Rudd}. So
+\(\alpha\ne0\) in \(H^1(G,M_*)\) and \(\beta\ne0\) in
+\(H^1(G,M_*\otimes\chi_\delta)\). The group \(D\) contains the image of
+Frobenius at five on the fibre \(176c2\), on which \(\chi_\delta=1\) and
+\(\det(1-F_5\mid M)=1\bmod7\) \cite[check following Lemma~4.3]{Rudd}.
+Hence \(M_*\) and \(M_*\otimes\chi_\delta\) have no nonzero
+\(G\)-invariants.
+
+\emph{Specialization.} Let \(z\in U'(\Q)\) have specialization image all
+of \(G\). As in Section~\ref{sec:density}, inflation is injective on first
+cohomology, so the reductions of \(\AJ(A_z)\) and \(\AJ(B_z)\) are
+nonzero, and \(M_z\), \(M_z\otimes\chi_{\delta(z)}\) have no nonzero
+\(G_\Q\)-invariants. Then \(H^1(\Q,T')\) is torsion-free for
+\(T'=T_z\) and \(T'=T_z\otimes\chi_{\delta(z)}\), as in the proof of
+Lemma~\ref{lem:integral}, so a class with nonzero reduction is nonzero in
+\(H^1(\Q,T'\otimes\Q_7)\). The character \(\chi_\delta\) is nontrivial on
+\(G\), since \(\delta\) has a simple zero at \(729/5\); so
+\(\chi_{\delta(z)}\) is nontrivial and \(\delta(z)\) is not a square.
+
+\emph{Local conditions.} At primes other than seven,
+Lemma~\ref{lem:away} applies to \(E_z\) and to \(E_z^\delta\). At seven,
+Lemma~\ref{lem:local-seven} applies to the same two curves, since
+\(\Sym^5V_7(E^\delta_z)(-2)=V_z\otimes\chi_\delta\). Both classes lie in
+\(H^1_f\).
+
+\emph{Counting.} The quantitative Hilbert irreducibility theorem
+\cite[Theorem~1.2]{Zywina}, applied to the finite cover of \(U'\) cut out
+by \(G\) as in Section~\ref{sec:density}, leaves \(O(H^{3/2}\log H)\)
+rationals of height at most \(H\) with smaller specialization image.
+
+\emph{Over \(K=\Q(\sqrt{\delta(z)})\).} Since \(2\) is invertible in
+\(\Q_7\), restriction identifies \(H^1(\Q,W)\) with the
+\(\operatorname{Gal}(K/\Q)\)-invariants of \(H^1(K,W)\) for
+\(W=V_z\) and \(W=V_z\otimes\chi_\delta\), and it preserves the finite
+local conditions. As \(G_K\)-modules the two coefficient modules agree,
+and the images are the two eigenspaces of
+\(\operatorname{Gal}(K/\Q)\) on \(H^1_f(K,V_z)\). Hence that group has
+dimension at least two.
+\end{proof}
+
+Proposition~\ref{prop:zline-fricke} gives a second route to the
+statement about \(B_z\). It is the statement about \(A_{729/z}\), and
+\(H(729/z)\le729H(z)\), so Hilbert irreducibility for \((M,\alpha)\) alone
+already bounds the exceptions for both classes by \(O(H^{3/2}\log H)\).
+In this form, Theorem~\ref{thm:zline} says that both fibres of a Fricke
+pair carry a nonzero class: \(H^1_f(\Q,V_z)\) and \(H^1_f(\Q,V_{729/z})\)
+are both nonzero for density one of \(z\).
 
 \section{A fibre outside the progression}\label{sec:example}
 The parameter \(3/2\) lies outside the disk about seven at 23.

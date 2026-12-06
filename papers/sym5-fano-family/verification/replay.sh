@@ -11,6 +11,7 @@ case "${1:---check}" in
   python3 seed-inputs.py | cmp - seed-inputs.txt
   python3 -I cm-exclusion.py | cmp - cm-exclusion.txt
   python3 -I fricke-hauptmodul.py | cmp - fricke-hauptmodul.txt
+  python3 -I zline-twist.py | cmp - zline-twist.txt
   gp -q root-numbers/symbolic.gp </dev/null >/dev/null
   python3 -I root-numbers/run.py --gp gp --prefix 100
   bash fibre-9-5/graphs/replay.sh check
