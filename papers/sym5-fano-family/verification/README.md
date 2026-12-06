@@ -11,6 +11,7 @@ The check uses Python 3, GNU coreutils, PARI/GP and Singular. The paper's manusc
 - family-graphs: both graph rows at u=3/2, their geometric charts and elliptic transports, with full optional line-domain and marked-sum replays.
 - family-transfer: exact rational specialization and good-prime torsion determinants at u=3/2 and u=78/25.
 - progression-inputs: finite local models, seed row rank and the eight-point good-model checksum at seven; archived native/Evolve controls with independent Fraction replay.
+- cm-exclusion: exact rational check that no fibre of the progression and not u=3/2 has complex multiplication (`lem:no-cm`): the j-invariant of the model agrees with the closed form, j(7) differs from each of the thirteen rational complex multiplication j-invariants modulo 5, 23 or 97, and j(3/2) is not an integer. Standard-library Python with exact fractions; it runs in under a second.
 - seed-inputs: arithmetic on the imported seed determinant and progression modulus. The specialization and density arguments remain mathematical arguments in the manuscript; this script proves neither.
 
 The optional `bash verification/replay.sh --graphs-full` requires SageMath with NumPy and a C17 compiler and reruns line enumeration. It is separate from the fast release check.

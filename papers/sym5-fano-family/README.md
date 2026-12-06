@@ -8,6 +8,10 @@ The representation is $\mathrm{Sym}^5 T_7(E_u)(-2)\otimes\mathbb Q_7$. For a red
 
 Two graph evaluations on the fibre $u=7$ detect the cycles after reduction modulo seven. They persist in congruence disks at 23 and 97. A third disk at five ensures that residual independence lifts to rational independence. Quantitative Hilbert irreducibility then applies to a finite cover that records the elliptic representation and both residual cycle classes. The definition of the cycles and the graph theorem come from [Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24802771).
 
+### Independence modulo algebraic equivalence
+
+On every fibre where the Selmer independence holds and the curve has no complex multiplication, no nontrivial rational combination of the two cycles is algebraically equivalent to zero, over $\overline{\mathbb Q}$ or over $\mathbb C$. The Griffiths group of codimension-three cycles on $E_u^5$ over $\mathbb C$ therefore has rank at least two on the smooth locus of the progression $7+11155\mathbb Z$, at $u=3/2$, and for all but $O(H^{3/2}\log H)$ parameters of height at most $H$. No fibre of the progression has complex multiplication, and only finitely many fibres do in all. The two cycles are also independent modulo algebraic equivalence on the geometric generic fibre. The proof runs the argument for the fibre at $u=7$ (Proposition 5.3 of the earlier paper) on each fibre.
+
 ### A fibre outside the progression
 
 At $u=3/2$ the curve has equation $y^2=x^3-3024x-26136$. The graph rows at 167 and 223 are $(4,3)$ and $(0,5)$; their determinant is 6 modulo seven. The two named cycles are therefore independent on this fibre as well. [Graph computations](verification/family-graphs/README.md)

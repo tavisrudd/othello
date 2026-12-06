@@ -8,6 +8,7 @@
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
 \newcommand{\Z}{\mathbf Z}
 \newcommand{\F}{\mathbf F}
 \newcommand{\Sym}{\operatorname{Sym}}
@@ -27,6 +28,11 @@ Independence also holds on the smooth locus of the progression
 \(7+11155\Z\). Two reductions of a single fibre detect the classes.
 A finite cover of the parameter line records both residual classes, and a
 uniform model at seven puts their lifts in the Selmer group.
+On the same parameters, apart from finitely many curves with complex
+multiplication, none of which lies in the progression, no nontrivial
+rational combination of the two cycles is algebraically equivalent to
+zero. The Griffiths group of codimension-three cycles on the complex fifth
+power therefore has rank at least two on these fibres.
 \end{abstract}
 
 \section{Two classes across the family}
@@ -73,6 +79,27 @@ irreducibility preserves the whole group for most parameters, and hence
 preserves the obstruction to a relation. The varying curves have
 \(j=(z+27)(z+243)^3/z^3\), so even the progression supplies infinitely
 many distinct \(j\)-invariants.
+
+The Selmer independence also controls the cycles modulo algebraic
+equivalence. Write \(\operatorname{Griff}^3\) for codimension-three cycles
+homologous to zero modulo algebraic equivalence, with rational
+coefficients.
+
+\begin{theorem}\label{thm:family-griffiths}
+Let \(u\in U(\Q)\) be a parameter at which \(\AJ(A_u),\AJ(B_u)\) are
+independent in \(H^1_f(\Q,V_u)\) and \(E_u\) has no complex
+multiplication. Then no nontrivial rational combination of \(A_u,B_u\)
+is algebraically equivalent to zero on \(E_u^5\) over \(\overline\Q\) or
+over \(\C\), and \(\operatorname{Griff}^3(E^5_{u,\C})\) has rank at least
+two. This holds on the smooth locus of the progression \(7+11155\Z\), at
+\(u=3/2\), and for all rational parameters of height at most \(H\) with
+\(O(H^{3/2}\log H)\) exceptions.
+\end{theorem}
+
+The proof is the argument of \cite[Proposition~5.3]{Rudd} for the fibre
+at \(u=7\), run on each fibre (Section~\ref{sec:griffiths}). It uses
+only the lower bound on the Selmer group, which is what this paper
+proves, together with the absence of complex multiplication.
 
 \section{The rational cycles}\label{sec:cycles}
 We recall the construction in \cite[\S2]{Rudd} and extend it over the
@@ -314,6 +341,99 @@ on the progression, on the density-one set above, and at \(u=3/2\).
 The theorem proves a lower bound on Selmer dimension. Whether these
 two cycles span the Selmer group on most fibres remains open.
 \end{remark}
+
+\section{Independence modulo algebraic equivalence}\label{sec:griffiths}
+Abel--Jacobi images of algebraically trivial cycles factor through
+first cohomology of curves, which has the wrong Hodge types to reach
+\(\Sym^5H^1(E_u)\) when \(E_u\) has no complex multiplication. With
+complex multiplication, \(\Sym^5H^1(E_u)\) has a summand of types
+\((3,2)\) and \((2,3)\), and the argument fails. The first lemma
+excludes that case on the progression.
+
+\begin{lemma}\label{lem:no-cm}
+For \(u\in U(\Q)\) with \(u-7\in p\Z_p\) for \(p=5,23,97\), and for
+\(u=3/2\), the curve \(E_u\) has no complex multiplication over
+\(\overline\Q\). At most eight parameters in \(U(\Q)\) give each
+complex multiplication \(j\)-invariant, so finitely many in all.
+\end{lemma}
+
+\begin{proof}
+An elliptic curve over \(\Q\) with complex multiplication has
+\(j\)-invariant equal to one of the thirteen integers
+\begin{gather*}
+ 0,\ 1728,\ -3375,\ 8000,\ -32768,\ 54000,\ 287496,\ -884736,\\
+ -12288000,\ 16581375,\ -884736000,\ -147197952000,\
+ -262537412640768000,
+\end{gather*}
+those of the imaginary quadratic orders of class number one
+\cite[Chapter~II and Appendix~A]{SilvermanAdvanced}.
+At \(u=7\) one has \(z=-11\) and \(j(7)=-199794688/1331\). If \(u-7\in
+p\Z_p\) with \(p\in\{5,23,97\}\), then \(u^2-5\equiv44\) and
+\(z\equiv-11\) are units at \(p\), so \(j(u)\) is \(p\)-integral and
+\(j(u)\equiv j(7)\pmod p\). For \(-32768\) the residues of \(j(7)\) and
+the integer differ modulo 23 and 97; for the other twelve integers they
+differ modulo each of \(5,23,97\). Hence \(j(u)\) is none of the thirteen.
+At \(u=3/2\), \(j=50577408/24389\) is not an integer. Finally
+\(j\) has degree four in \(z\) and \(z\) has degree two in \(u\), so
+\(j(u)=j_0\) has at most eight solutions for each \(j_0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family-griffiths}]
+Fix \(u\) as in the theorem; then \(\AJ(A_u),\AJ(B_u)\) are
+independent in \(H^1(\Q,V_u)\), which contains \(H^1_f(\Q,V_u)\).
+
+Suppose \(aA_u+bB_u\) is algebraically equivalent to zero over
+\(\overline\Q\) with \(a,b\) rational and not both zero. Then over a
+number field \(L\) a positive multiple equals
+\(\sum_i\Gamma_{i*}\zeta_i\), with \(\zeta_i\) of degree zero on smooth
+projective curves \(C_i\) and correspondences \(\Gamma_i\) from \(C_i\)
+to \(E_u^5\). After the projector, the seven-adic class of each term is
+the image of the Kummer class of \(\zeta_i\) under the map
+\(H^1(\overline C_i,\Q_7)(-2)\to\Pi H^5(\overline E{}_u^5,\Q_7)\)
+induced by \(\Pi\circ\Gamma_i\). Over \(\C\) this map underlies a
+morphism of rational Hodge structures from types \((3,2),(2,3)\) to
+\(\Sym^5H^1(E_u)\). Without complex multiplication the Mumford--Tate
+group of \(E_u\) is \(\operatorname{GL}_2\), so this target is
+irreducible with a nonzero \((5,0)\) part, and the morphism vanishes; by
+comparison so does the \'etale map. Thus \(a\AJ(A_u)+b\AJ(B_u)\) restricts
+to zero in \(H^1(L,V_u)\). Corestriction after restriction is
+multiplication by \([L:\Q]\), so the combination already vanishes in
+\(H^1(\Q,V_u)\), contrary to independence.
+
+Over \(\C\), a relation involves finitely many curves, cycles and
+rational functions, all defined over a ring \(R\) finitely generated over
+a number field. Shrink \(\operatorname{Spec}R\) to a smooth dense open
+over which the data form flat families. Since \(E_u,A_u,B_u\) are
+defined over \(\Q\), specializing at a closed point gives a relation of
+the same form over \(\overline\Q\), which is excluded. The cycles are
+homologous to zero by Section~\ref{sec:cycles} and the comparison
+theorem, so their classes span a rank-two subgroup of
+\(\operatorname{Griff}^3(E^5_{u,\C})\).
+
+For the listed parameter sets, independence is
+Theorem~\ref{thm:family-selmer} and Proposition~\ref{prop:second-fibre}.
+Lemma~\ref{lem:no-cm} excludes complex multiplication on the progression
+and at \(3/2\), and removes only finitely many further parameters, so the
+exceptional count of Theorem~\ref{thm:family-selmer} stands.
+\end{proof}
+
+The same specialization gives the geometric generic fibre. Let \(\eta\)
+be the generic point of \(U_\C\) and \(\bar\eta\) a geometric point over
+it.
+
+\begin{proposition}\label{prop:generic-griffiths}
+No nontrivial rational combination of \(A_{\bar\eta},B_{\bar\eta}\) is
+algebraically equivalent to zero on \(E^5_{\bar\eta}\).
+\end{proposition}
+
+\begin{proof}
+A relation is defined over the function field of a smooth curve \(C'\)
+finite over an open of \(U_\C\). Spread it over a dense open
+\(C'^0\subset C'\) on which the data form flat families. The image of
+\(C'^0\) omits finitely many points, so it contains a parameter \(u\) of
+the progression. Specializing at a point of \(C'^0\) over \(u\) gives a
+relation on \(E^5_{u,\C}\), contrary to Theorem~\ref{thm:family-griffiths}.
+\end{proof}
 
 \bibliographystyle{plain}
 \bibliography{refs}

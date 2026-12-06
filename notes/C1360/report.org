@@ -186,3 +186,24 @@ No other unexplained feature was found.
   - cm_exclusion.out 88357224a0905990fd6a625041e10a1d036145bbd0675e3b66c21e90c9a654b9
 - Independent replay: the congruence step can be checked by hand from
   j(7) = -199794688/1331 and the 13 integers; none run separately.
+
+* Stage 2 (2026-12-05): written into the family paper
+
+Supervisor go (Tavis approved). Changes in papers/sym5-fano-family:
+- =thm:family-griffiths= stated in Section 1 (fibrewise: any u in U(Q) with
+  Selmer independence and no CM; progression, u=3/2, density one with the same
+  O(H^{3/2} log H) exceptions). Cites Paper B Proposition 5.3 (=prop:griffiths=,
+  rendered number checked in the Paper B PDF).
+- New Section 6: =lem:no-cm= (Lemma N with proof), proof of
+  =thm:family-griffiths=, =prop:generic-griffiths= (geometric generic fibre).
+- CM j-list cited at chapter/appendix level: Silverman, Advanced Topics, GTM 151,
+  Chapter II and Appendix A (appendix "Some Useful Tables" confirmed from the
+  author's book page; section-level pin not verified against the book).
+- Bundle copied to verification/cm-exclusion.py and cm-exclusion.txt; wired
+  into verification/replay.sh --check; SHA256SUMS and byte-counts.tsv
+  regenerated; verification/README.md and README.md updated. No novelty or
+  priority claims; no ledger rows.
+- Gates: =make manuscript= pass (no LaTeX warnings in final pass);
+  =make release-check= pass.
+- Cold read: not launched. The routed reviewer model (gpt-6-astra) is not
+  available to this sub-agent.

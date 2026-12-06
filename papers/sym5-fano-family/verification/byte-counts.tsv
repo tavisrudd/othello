@@ -1,5 +1,7 @@
-1318	README.md
+1709	README.md
 1868	check-manuscript.py
+2541	cm-exclusion.py
+742	cm-exclusion.txt
 5185	family-graphs/README.md
 3489	family-graphs/SHA256SUMS
 3635	family-graphs/assemble.py
@@ -57,6 +59,6 @@
 3668	progression-inputs/native.rs
 3194	progression-inputs/native.txt
 806	progression-inputs/replay.sh
-504	replay.sh
+558	replay.sh
 415	seed-inputs.py
 98	seed-inputs.txt
