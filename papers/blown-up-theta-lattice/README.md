@@ -28,3 +28,12 @@ The build uses the repository's pinned manuscript environment and fails on
 LaTeX warnings or spacing-lint errors.  Every theorem in the paper is proved
 structurally; the earlier finite lattice certificates are regression evidence
 only and are not part of the manuscript's trust boundary.
+
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, exact computation, verification, and
+manuscript drafting and revision. The author checked the resulting arguments,
+computations, code, and cited sources, reviewed and edited all AI-assisted
+material, and assumes responsibility for all content.
