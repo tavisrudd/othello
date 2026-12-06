@@ -59,6 +59,16 @@ version will add it. Until then, the trust table in the
 manuscript is the authority on which claims are kernel-checked Lean theorems,
 compiled-evaluation leaves, exact executions, or explicit human transports.
 
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, symbolic and finite computation, code and
+formal-proof development, verification, and manuscript drafting and revision.
+The author checked the resulting arguments, computations, code, and cited
+sources, reviewed and edited all AI-assisted material, and assumes
+responsibility for all content.
+
 ## License
 
 CC BY 4.0.  See `LICENSE`.
