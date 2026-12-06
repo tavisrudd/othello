@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1352
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1350 go path; Tavis 2026-12-04 yes
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :ID: org:01a244e0-a426-7043-85d7-7e9781cdfd26
 :ADDED: [2026-12-04 Fri 23:25]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 18:04]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
 #+title: C1352 — psi piece at the CM fibre z=27: compute x_A in E_27(Q) (x) Q from the Fano trace and decide non-torsion; if so, a proved Gross-Zagier/Kolyvagin leading-term statement for that piece
 #+date: 2026-12-04
