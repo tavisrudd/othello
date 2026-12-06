@@ -1,0 +1,36 @@
+#+title: The primitive symmetric-fifth period at u = 3
+#+date: 2026-12-06 UTC
+
+1. /Proved by interval computation on the minimal model./ Let
+   E:y²=x³+26136x+20555964 with ω=dx/(2y). In the primitive integral
+   real and anti-real Betti eigencycles of the seed convention,
+   \
+   3.054680256125462839207708592 ≤ 10⁹ Ω ≤ 3.054680256125462839207708594.
+   \
+   The archimedean Tamagawa factor does not enter this period. The
+   full outward endpoints are in [[file:period.txt][period.txt]].
+
+2. /Normalization (imported); exact enclosures./ The cubic has one
+   real root r and is strictly increasing. Write
+   a=√(3r²+26136), k²=(1−3r/(2a))/2. The primitive elliptic periods
+   have magnitudes π/(√a AGM(1,√(1−k²))) and π/(√a AGM(1,k)).
+   These are U and V for the connected real locus. The primitive
+   symmetric-fifth period is U⁶V³/(2π)³ in this branch; see
+   Dummigan–Watkins, Proposition 3.3(2), in the convention of the
+   [[file:../../../papers/sym5-fano-heights/verification/period.py][seed calculation]].
+   Bisection isolates r. Alternating arctangent series in Machin's
+   identity enclose π. At each positive AGM iteration the two
+   iterates bracket the limit, so taking their outer endpoints
+   includes the remaining iteration error. All operations, including
+   integer square roots, round outwards on a 10⁻⁶⁰ grid. PARI's
+   two numerical lattice generators are complex conjugates; their
+   sum and difference reproduce U and iV. This is an independent
+   normalization control; the proof uses the rational intervals.
+   [[file:pari.txt][PARI control]].
+
+3. /Replay./ From the Othello root run
+   =GP=gp bash notes/C1368/primitive-period/replay.sh= with Python 3
+   and PARI 2.17.3. The native route and field checks and the Evolve
+   holdout preceded the AGM calculation. Ergodis does not supply the
+   integral elliptic Betti basis through its point-count interface;
+   the seed's rational interval implementation supplies the AGM.

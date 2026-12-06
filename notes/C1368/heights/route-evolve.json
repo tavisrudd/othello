@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 13,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "pole_crossings",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 6
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 713,
+      "sha256": "3c5382095bb8ae990810c72e3418ba9d819dcc79495678eb8d0a05e9b752371c"
+    },
+    "train": {
+      "bytes": 406,
+      "sha256": "2e56bb040d1651ce8a0b64886b4785bc298fae9f10c4880077322edb39bc35fb"
+    }
+  },
+  "scope": "u-segments train, s-segments holdout; straight real-axis crossing controls; finite crossing predicate only"
+}

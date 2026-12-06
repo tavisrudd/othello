@@ -1,0 +1,7 @@
+3956 period.py
+ 686 period.txt
+ 264 verify.gp
+ 377 pari.txt
+1995 report.org
+ 360 replay.sh
+7638 total
