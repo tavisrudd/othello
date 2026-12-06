@@ -105,3 +105,68 @@ Gate: `make manuscript` and `make release-check` both exit 0 after the revision.
   only.
 - verification/README.md unchanged (it is hashed in the numeric manifest and already
   carries the replay-scope statement).
+
+# Round 2: Fable cold read (notes/C1372/coldread-sym5-fano-second-fibre.md)
+
+Gate: `make manuscript` (no warnings) and `make release-check` exit 0; export audit
+`--source-ref HEAD --repository sym5-fano-second-fibre` reports findings=0 at 2960a3418.
+
+1. Factor 3240 at 29. The derivation now states H^1(I,T) = T_I(-1) (as heights
+   Prop. 7.8 does: "twisted coefficient action divided by the prime"), so Frobenius acts on
+   the image of v_i by 29^(2-i), columns diag(29^(2-i)-1) times the unit 29^3 give
+   diag(29^(5-i)-29^3), gcd 3240 (recomputed; without the extra twist the gcd is 72, which
+   the paper does not mention). Diagonal lift: l=3 by the cube argument; every other
+   l != 29, including 2 and 7, by replacing phi with phi tau^k, which changes the
+   translation by 87k with 87 an l-adic unit. No number changed.
+2. Reproducibility. New appendix paragraph "What can be regenerated from public material":
+   rational steps (supplement); Green integrals (public driver and inputs at the pinned
+   commit 6293ccab of the heights repository, python-flint 0.9.0); finite coefficients
+   (derived in the same pinned supplement, retained not recomputed here); L-series sums
+   (not regenerable: the evaluator is the author's unreleased native program built
+   against FLINT 3.6.0; certificates and records are public). verification/README.md says
+   the same. No code published or vendored.
+3. Functional equation. Table 1 now has "Automorphy of Sym^5 E, continuation: imported
+   theorem [Newton-Thorne]" and "Local data at 2, 3 and root number, hence the functional
+   equation with this conductor: PARI/GP output; assumed". (H3), Section 3 and the
+   abstract say the same: the identification of L(Pi,s) with the PARI local data is
+   assumed; at 29 and infinity it follows from split multiplicative reduction and the
+   Hodge numbers. Numerical test from retained data only: the scalar certificate's two
+   smoothings (1 and 5/4) give overlapping enclosures (radii 4.26e-10, 1.21e-8); reported
+   as a consistency check. No new run.
+4. Calibration. New committed check verification/calibration/check.py with output
+   checked.txt, part of replay.sh and the manifest: midpoint deviations 7.68e-15 (direct)
+   and 7.59e-15 (refined) from q_* 2 Omega R; 11357 unrestricted reduced fractions with
+   entries at most 1e6 in the direct q interval; 0.094 expected shape-allowed fractions
+   there at the coarse density. Paper paragraph "Calibration" labels them uncertified;
+   README mentions them.
+5. Joint test. The Dependencies paragraph says the finite coefficients, in particular
+   -(3040/9) log 29 and 144 log 11, are neither proved nor recomputed, and agreement with
+   q_* is the only check on them.
+6. Citations: heights Prop. 7.3 -> 7.9 and 7.2 -> 7.8, verified identical in the monorepo
+   at HEAD and the mirror at adf9def (Props. 2.1 and 5.15 unchanged); imported-sources.json
+   pinpoint updated. The bibliography pins the concept DOI only. The local factors at 2, 3
+   and infinity are now labelled inputs of Proposition 3 (added to its hypotheses), with
+   the statement that they are powers of 2 and 3, so Corollary 4 and the search do not
+   depend on them while the exponents in (eq:arithmetic) and the reading q_* = c_29/8 do.
+   Half-trace wording: the graph rows of the family paper are for A/2, B/2; for the full
+   traces the determinant is 80 = 3 mod 7, still nonzero (Section 2 and the saturation
+   proof).
+7. Abstract and README lede name the hypotheses of Proposition 3 (Bloch-Kato formula,
+   L(3)=0, the two cycles spanning, finiteness, nondegeneracy) and that the cycles live on
+   E^5; "We prove" kept; the two are in step.
+8. Verification docs: archived-* files renamed coarse-* (scripts and manifest updated);
+   "archived", "historical", "streamlined", "production" wording removed from
+   verification/README.md and height-inputs.md.
+
+Not done in this round (time limit or out of scope of the coordinator's list):
+- Cold-read major 6 beyond item 6: restating heights Prop. 7.9 and family Prop. 7.1 /
+  Lemma 3.3 as numbered imported statements, and defining the frames and cycles in a
+  paragraph each.
+- Proofs of the local factors at 2, 3 and infinity for this curve (labelled inputs instead).
+- Exact statement and normalization of Dummigan-Watkins Prop. 4.2 for the factor 29^-3.
+- Independent public recomputation of L''(3) at reduced precision (PARI lfun) or of one
+  real height entry; tightening |C| < 330 to an enclosure of C.
+- Minor comments 1-29 of the cold read other than those covered above (e.g. printing
+  D_M and L_M enclosures, listing the 31 fractions, the coarse-enclosure motivation,
+  bibliography doi-field consistency, MartinWatkins publication data).
+- literature-audit.md internal identifiers (the export audit reports no finding).
