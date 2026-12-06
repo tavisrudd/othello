@@ -35,13 +35,24 @@ Family paper: Selmer rank >= 2 at density one; C1358: Sym^5 sign -1 on about hal
 
 Allowed paths: notes/C1369/ only. A bounded literature check per notes/literature-audit-conventions.md (read depth on every source; shared cache first): Nekovar's parity results (Hilbert modular forms, Selmer complexes), Dokchitser-Dokchitser, symmetric-power parity via potential automorphy, any 2020-2026 work on parity for Sym^n. Verdict: proved (exact theorem, hypotheses checked against Sym^5 V_7(E)(-2)), proved under conditions (which), or open. If proved, state the upgraded corollary precisely. Lane rules apply (labels, Ergodis first, bundles, heavy rule, ej+tt closeout, mystery ledger).
 
-* TODO Literature check: is the p-parity conjecture known for Sym^5 (odd symmetric powers) of non-CM elliptic curves over Q? If so, upgrade the family bound to Selmer rank >= 3 on sign -1 fibres
+* DONE Literature check: is the p-parity conjecture known for Sym^5 (odd symmetric powers) of non-CM elliptic curves over Q? If so, upgrade the family bound to Selmer rank >= 3 on sign -1 fibres
 :PROPERTIES:
 :ID: org:01a249b2-3f20-76b3-a5e6-81d809f6c43e
 :ADDED: [2026-12-05 Sat 21:52]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 21:58] \\
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a/agent:a5db5e3dddf07280a
+:END:
 
 Outcome: notes/C1369/report.org.
+
+Result (2026-12-05): open, to our knowledge. Only relative 7-parity is known for odd
+symmetric powers (Garai–Jha–Shekhar arXiv:2611.08316 Thm 1.4 + Ex. 6.3.3), conditional on
+Λ-torsion, μ = 0 and a congruent anchor with known Sym^5 parity (none known for non-CM).
+Every E_u is ordinary at 7 (bundle a7_mod7.py, a7_mod7.out, SHA256SUMS). Rank >= 3 on
+sign -1 fibres stays conditional. Report: [[file:report.org]].
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.

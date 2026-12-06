@@ -1,0 +1,122 @@
+#+title: C1369 report — is 7-parity known for Sym^5 V_7(E)(-2), E non-CM over Q?
+#+date: 2026-12-05
+
+* Summary
+
+Verdict: *open, to our knowledge.* No located theorem proves the p-parity conjecture
+for V = Sym^5 V_7(E)(-2) for a non-CM elliptic curve E/Q, at p = 7 or any p. The strongest
+located result is a /relative/ one: Garai–Jha–Shekhar (arXiv:2611.08316, Thm 1.4 with
+Example 6.3.3) prove that, for two 7-ordinary curves E_1, E_2 with E_1[7] ≅ E_2[7], 7-parity
+for Sym^5 V_7(E_1)(-2) is equivalent to 7-parity for Sym^5 V_7(E_2)(-2), *provided* the
+Bloch–Kato Selmer group of Sym^5 over the cyclotomic Z_7-extension is Λ-torsion with
+μ = 0. Turning this into an absolute theorem needs an anchor curve, congruent mod 7, for
+which Sym^5 parity is already known. No such anchor is known for non-CM curves (for Sym^3
+the paper anchors with H. Wang's rank-zero Bloch–Kato theorem; there is no Sym^5 analogue).
+
+Free upgrade done here: every rational fibre E_u of the family is *ordinary at 7*
+(finite check over P^1(F_7); bundle below). So the ordinarity / Panchishkin hypothesis of
+every located relative result holds on the whole family; the obstacles are only the
+anchor and the Iwasawa hypotheses (Λ-torsion, μ = 0).
+
+The upgraded corollary (Selmer rank ≥ 3 on sign −1 fibres) is therefore *not* available
+unconditionally; its conditional form is stated in § "Conditional corollary".
+
+Sources: 0 read at full text; 6 partial (sections listed); 4 abstract/metadata only.
+MathSciNet NOT COVERED.
+
+* Object and conventions
+
+V = Sym^5 V_7(E)(-2). With V_7(E)^* ≅ V_7(E)(-1) (Weil pairing), V^*(1) ≅ V, and the
+induced pairing is alternating (odd symmetric power of a symplectic space), so V is
+symplectic self-dual, pure of weight −1, dimension 6, Hodge–Tate weights {−2,…,3}
+(cyclotomic weight 1). This matches GJS Example 6.3.3 with k = 2: V_m := (Sym^{2k+1} V_p E_m)(−k).
+p-parity: (−1)^{dim H^1_f(Q,V)} = W(V) (H^0 = 0 by purity).
+
+* Sources, read depth, and fit to V
+
+| Source | Read depth | Result | Fit to V = Sym^5 V_7(E)(−2) |
+|---|---|---|---|
+| Garai–Jha–Shekhar, /p-parity conjecture for Panchishkin Galois representations/, arXiv:2611.08316v1 (5 Nov 2026); cache key arXiv:2611.08316, sha256 fd24277a…298496 | partial: abstract, §1 (1.1–1.6, Thms 1.3, 1.4, A–E), Example 6.3.3, 6.3.4, Remark 6.5, §7 proofs of Thms E, C, D and Remark 7.4. Not read: §§2–5 proofs. Preprint version. | Relative 7-parity for symplectic self-dual, pure, de Rham, Panchishkin V_1, V_2 with A_1[π] ≅ A_2[π] compatible with A^−, assuming S_BK(A_1/Q_∞)^∨ Λ-torsion and μ = 0 (Thm 1.4). Ex. 6.3.3: odd symmetric powers (Sym^{2k+1} V_p E)(−k) of 7-ordinary congruent curves, p > 2k+1, satisfy all hypotheses except Λ-torsion and μ = 0 (stated as conjectural: Greenberg Conj. 3.1, Drinen). Absolute parity only for Sym^3 in Hida families (Thm D), anchored by H. Wang's Bloch–Kato theorem for Sym^3 f. | Hypotheses on V: p = 7 > 5 ✓; ordinary at 7 ✓ for all E_u (this report); symplectic, pure ✓. Missing: Λ-torsion + μ = 0 (open), and a congruent anchor with known Sym^5 parity (none known). *Relative only.* |
+| Nekovář, /On the parity of ranks of Selmer groups III/, Documenta Math. 12 (2007) 243–274 (biblio from author's page); cache key url:webusers.imj-prg.fr/~jan.nekovar/pu/parity3.pdf, sha256 5ee7f520…e8ba | partial: §0 introduction, §5.1.2 hypotheses, Thm 5.3.1 statement. Author's posted version. Erratum (Doc. Math. 14) not read. | (−1)^{h^1_f}/ε is constant in p-adic families over a 2-dimensional complete local domain with a skew pairing and Panchishkin condition at p (Thm 5.3.1). | Applies in principle to Sym^5 of the self-dual twist of the 7-adic Hida family through E (ordinary ✓). Relative only: needs a member with known parity; none known for Sym^5. Auditor inference: hypothesis check on that family not carried out. |
+| Nekovář, /On the parity of ranks of Selmer groups II/, C. R. Acad. Sci. Paris Sér. I 332 (2001) 99–104; cache key …/parity2.pdf, sha256 29e0f82d…a903 | partial: introduction, Thm A, Thm B and the deduction. | p-parity for E/Q with good ordinary reduction at p. | Elliptic curves only (2-dim). Not applicable to Sym^5. |
+| Nekovář, /On the parity of ranks of Selmer groups IV/ (appendix by Wintenberger), Compositio Math. 145 (2009) 1351–1359; cache key …/parity4app.pdf, sha256 0fd12052…866c | partial: Thm 1, Thm 2, Step 1. | p-parity for elliptic curves over totally real fields and their odd-degree extensions of abelian extensions. | Elliptic curves only. Not applicable. |
+| Nekovář, /Compatibility of arithmetic and algebraic local constants II. The tame abelian potentially Barsotti–Tate case/, Proc. LMS 116 (2018) 378–427; cache key …/tame.pdf, sha256 45749994…6937 | partial: abstract, introduction through Thm A. | Completes p-parity (p > 2) for Hilbert modular forms of parallel weight 2 and RM abelian varieties over totally real fields; local compatibility needs potentially Barsotti–Tate (HT weights {0,1}). | V has HT weights −2…3: not potentially Barsotti–Tate. Not applicable. |
+| Burungale–Kobayashi–Nakamura–Ota, /A local sign decomposition for symplectic self-dual Galois representations of rank two/, arXiv:2508.17776v1; cache key arXiv:2508.17776, sha256 c7142bf9…54c4 | abstract/metadata only (arXiv PDF first page). | Rank-two symplectic self-dual local theory; new p-parity cases for Hilbert modular forms at supercuspidal p. Characterised by GJS §1.2 as relative p-parity in rank two. | Rank two only; V has rank 6. Not applicable. |
+| T. Dokchitser, /Notes on the parity conjecture/, arXiv:1009.5389v2; cache key arXiv:1009.5389, sha256 5ec91c0f…b48e | partial: keyword scan for symmetric-power content (none); not read as a whole. | Survey of parity for elliptic curves / abelian varieties, regulator constants. | Dokchitser–Dokchitser regulator-constant methods treat Artin twists of abelian varieties (auditor inference from this survey and GJS §1.2); Sym^5 V_7(E) is not of that shape. Not applicable. |
+| Nekovář, /Selmer complexes/, Astérisque 310 (2006) | abstract/metadata only (author's publication page; Ch. 12 content known via parity III §0 and IV Step 1, i.e. secondary only for its parity results). | Parity for Hilbert modular forms in the potentially ordinary case (Ch. 12). | GL_2 only. Not applicable. |
+| J. Ray, /On a parity result for the symmetric square of modular forms with congruent residual representations/, arXiv:2406.03050v3 | abstract/metadata only (arXiv API). | λ-invariant parity for Sym^2. | Sym^2 is orthogonal; not the symplectic Sym^5 question. Not applicable. |
+| J. Pottharst, /Parity-induced Selmer growth for symplectic, ordinary families/, arXiv:0805.2508v1 | abstract/metadata only (arXiv API). | Growth of Selmer ranks in Z_p-power towers given odd rank over K. | Assumes parity input; does not prove parity for Sym^5. Not applicable. |
+
+Note: GJS §1.2 (read) is also the secondary source for the history (Birch–Stephens,
+Monsky, Kim supersingular, Česnavičius, Johansson–Newton); none of those cover rank > 2.
+
+* Screened sets (arXiv API, 2026-12-05, export.arxiv.org, fields = arXiv search fields as named)
+
+| Query (verbatim)                                          | Total | Members                                                                 |
+|-----------------------------------------------------------+-------+-------------------------------------------------------------------------|
+| =abs:parity AND abs:"symmetric power"=                    |     3 | 2209.11918, 2608.29796, 2607.12761 — titles off-topic (L-value distribution, SL_4 Euler char., MDS codes) |
+| =abs:parity AND abs:Selmer AND abs:symmetric=             |     2 | 2406.03050 (Ray, Sym^2), 2611.08316 (GJS) — both promoted above          |
+| =ti:parity AND abs:Selmer AND abs:"self-dual"=            |     3 | 1809.04244 (quartic/sextic twists, title-only, off-topic), 0805.2508, 2611.08316 |
+
+Discriminator: title (and abstract for promoted members) mentions parity of Selmer ranks for a
+representation of rank > 2 or a symmetric power. Empty vs error: each response parsed an
+=opensearch:totalResults= field. Web searches (four, general engines) surfaced no further
+Sym^n parity result; their result lists are not an exhaustive screen.
+
+* Coverage statement
+
+- MathSciNet: NOT COVERED (no authentication). "To our knowledge" stays on the verdict.
+- zbMATH Open: not queried (time box). Gap carried forward.
+- Google Scholar: not used (blocks automated access).
+- Citation graph: not run. GJS appeared 2026-11-05; a forward-citation check of it is the
+  natural refresh trigger for this verdict.
+- Searched and found nothing: arXiv API queries above; no absolute Sym^5 (or Sym^{2k+1},
+  k ≥ 2) parity theorem located.
+
+* Ordinarity of the family at 7 (task-owned computation)
+
+Claim (proved by finite computation): every E_u, u ∈ Q, has good ordinary reduction at 7.
+Good reduction is Lemma lem:local of papers/sym5-fano-family; the reduction of the unit-
+discriminant model depends only on (a:b) ∈ P^1(F_7). a_7 by class: u ≡ 0, ∞ → −2;
+u ≡ ±1 → 4; u ≡ 2,3,4,5 → −1. None ≡ 0 mod 7.
+Bundle: notes/C1369/a7_mod7.py, a7_mod7.out, SHA256SUMS. Replay:
+=python3 -I notes/C1369/a7_mod7.py=. Ergodis not used: an 8-class point count over F_7
+needs no library. No independent replay: the check is an exhaustive 8-case count, and
+Hasse (|a_7| ≤ 5) means ordinary iff a_7 ≠ 0.
+
+Consequence: Sym^5 V_7(E_u)(−2) is ordinary, hence Panchishkin at 7, for every fibre —
+the standing hypothesis of GJS Ex. 6.3.3 and Nekovář III holds family-wide.
+
+* Conditional corollary
+
+Let S be the density-one set of parameters of papers/sym5-fano-family on which
+dim H^1_f(Q, Sym^5 V_7(E_u)(−2)) ≥ 2. If 7-parity holds for V_u, then for every u ∈ S with
+W(Sym^5 E_u) = −1, dim H^1_f(Q, V_u) is odd and ≥ 2, hence ≥ 3; on u ∈ S with W = +1 it is
+even and ≥ 2 (no gain). By C1358 the sign is −1 on about half the fibres numerically
+(0.4997 to height 4000).
+
+Via GJS Thm 1.4 the hypothesis "7-parity for V_u" holds for all u with E_u[7] ≅ E'[7] if
+(i) S_BK(A_u/Q_∞)^∨ is Λ-torsion with μ = 0, and (ii) 7-parity is known for
+Sym^5 V_7(E')(−2) for some 7-ordinary E'. Neither (i) nor (ii) is available for non-CM E'.
+Auditor inference (not checked): a CM anchor E' with 7 split in its CM field would make (ii)
+reduce to GL_2 parity for CM forms of weights 6, 4, 2, but it forces E_u[7] to be dihedral,
+which a non-CM fibre with large mod-7 image cannot satisfy.
+
+* ej + tt closeout
+
+- ej: ordinarity at 7 family-wide was cheap and done; it removes the only local hypothesis
+  that could have varied by fibre.
+- tt: the obstruction is global, not local — an anchor point. The anchor problem is the
+  Bloch–Kato rank-zero theorem for Sym^5 (a Sym^5 analogue of H. Wang's Sym^3 result);
+  that is the lever, and it is far outside this lane.
+- tt: GJS Thm 1.4 also gives relative parity between any two fibres with isomorphic
+  mod-7 representations (given μ = 0). Fibres related by the Fricke 3-isogeny u ↦ 27/u have
+  isomorphic V_7, so this is vacuous there.
+
+* Mystery ledger
+
+1. Sign −1 on ~half the fibres while rank ≥ 2 holds on density one: consistent with
+   Bloch–Kato (even ≥ 2 on +1, odd ≥ 3 on −1); not a mystery. Settled.
+2. Whether S_BK(Sym^5 A_u/Q_∞) has μ = 0: open; owning successor would be a numerical
+   Iwasawa computation, not a literature task. Not queued.
+No further genuine mystery.
