@@ -1,0 +1,33 @@
+#+title: Registered BST comparison at t = 6
+#+date: 2026-12-06T05:17:18+00:00
+
+Use the minimal Néron differential on the target E (a=11/5), the
+primitive Dummigan–Watkins period Ω = u_+ u_-³/(2π) and the absolute
+height determinant R in the half-difference frame C=Π Ce. The two
+entries are the direct cycle and the degree-four transport of its
+reciprocal (a'=-26/5). The tested ratio is L''(2)/(2ΩR).
+
+Primary list: every coprime positive pair (n,d) with both n and d
+at most 100000000, representing n/d. Test closed interval containment.
+List all matches exactly; if none, give the minimum possible denominator
+of an unrestricted fraction in the interval. A sign failure or singular
+matrix is reported separately. The independent PARI check is numerical.
+
+Secondary test, conditional on the same leading-term and square-class
+hypotheses as the 39a1 test (including torsion, index and Sha). Require
+35q to have even valuations at all primes outside 2 and 3. The target
+has split I4, I1, I4 at 3,5,7. With k=v_p(Δ), Dummigan–Watkins
+Proposition 4.2 gives ord_p(c_p)=ord_p(k)-1 at p>4, hence −1
+at 5 and 7. The integral coinvariant-minor recipe leaves no prime
+outside 2 and 3 in the prime-to-p factors, for every possible
+Frobenius shear modulo gcd(k,p−1); see local-factors.json. No assumption
+about the diagonal 3-factor is needed for this test. The known good
+large-prime unit convention and the global square-class assumptions
+remain conditional. The primary predicate retains candidates failing
+the secondary test so that such failures can be observed and recorded.
+
+Before this commit the legacy 39a1 comparison, C1351's rounded
+second-derivative table, reduction data and the analytic cost estimates
+were available. The t=6 regulator, quotient and candidate matches
+have not been evaluated. Freeze the period, frame, bound, square-class
+condition and residual acceptance rule at this commit.

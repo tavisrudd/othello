@@ -1,0 +1,28 @@
+[
+  {
+    "p": 3,
+    "thickness": 4,
+    "off_diagonal_by_shear": [
+      32,
+      8
+    ],
+    "off_diagonal_away_from_two_three": 1
+  },
+  {
+    "p": 5,
+    "thickness": 1,
+    "off_diagonal_by_shear": [
+      2
+    ],
+    "off_diagonal_away_from_two_three": 1
+  },
+  {
+    "p": 7,
+    "thickness": 4,
+    "off_diagonal_by_shear": [
+      96,
+      24
+    ],
+    "off_diagonal_away_from_two_three": 1
+  }
+]

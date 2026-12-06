@@ -1,0 +1,31 @@
+#+title: Two further Buhler–Schoen–Top symmetric-cube comparisons
+#+date: 2026-12-05
+
+* Cost ranking before evaluation
+
+C1351's exact conductor and reduction records give the following order.
+The term counts are PARI cost estimates at 100 digits, not actual cutoffs.
+The empirical order is BST Table 9.3; no analytic vanishing is inferred.
+
+| rank | t   | N(Sym³)     | terms | frame work |
+| 1 | 6   |     1157625 |   497511 | three split multiplicative places; 7 on a nodal exceptional chart |
+| 2 | 4/3 |     3796416 |   896998 | two split multiplicative places and wild III* at 2 |
+| 3 | 2   |   444648393 |  9536573 | tame additive at 7, two multiplicative places |
+| 4 | 5/9 | 16261426944 | 56896182 | wild dyadic and three multiplicative places |
+| 5 | 1/8 | 30022235712 | 77129342 | wild dyadic and three multiplicative places |
+
+For t=6 the split I4 at seven uses the arithmetic reduction, correcting
+the sign printed in BST. The first two rows are the assigned bounded run.
+The analytic factor and the height determinant are kept independent
+until each registration commit.
+
+* t=6 registration
+
+See t6/registration.org and t6/local-factors.json. Reproduce the local
+table with =python3 -I notes/C1370/local-factors.py t6=. The script forms
+the four-row Sym³ matrices and evaluates all maximal minors by their
+integer permutation expansions. The coordinate substitution y -> y+b x
+changes b by multiples of p−1 under basis change, and inertia changes
+the lift by multiples of k (up to a p-unit). The enumeration includes
+every residual shear at every prime away from p. Only the prime-to-6 part
+of the prime-to-p local factors is used in the prospective test.
