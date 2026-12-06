@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1371
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-05: earlier reads did not follow the AGENTS.md cold-read protocol
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 23:07]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-05 Sat 23:32]
+  Note: Five protocol cold reads (gpt-6-astra, fresh, full journal-style) saved verbatim with input hashes (335bd8d3c); revisions under C1372.
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
