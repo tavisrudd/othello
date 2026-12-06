@@ -395,3 +395,9 @@ id = "sym5_fano_second_fibre"
 dir = "papers/sym5-fano-second-fibre"
 main = "sym5_fano_second_fibre.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sym3_bst_comparison"
+dir = "papers/sym3-bst-comparison"
+main = "sym3-bst-comparison.tex"
+lane = "cubic-threefolds"

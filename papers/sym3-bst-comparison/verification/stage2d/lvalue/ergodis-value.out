@@ -1,0 +1,11 @@
+m=3 twice_s=4 cutoff=100000 terms=100000 small_primes=65 large_primes=9527 omega_max=6
+seconds mesh=105.92 tables=0.00 hot=0.01 total=105.96 eta=2.015e-16
+arm 0 twice_s=4 scale=4.105850097566336e-3 sum=[+/- 3.33e-16] rounding<=3.298e-16 tail<=8.849e-103
+arm 1 twice_s=4 scale=4.105850097566336e-3 sum=[0.009162238189059 +/- 5.14e-16] rounding<=4.629e-16 tail<=7.351e-105
+arm 2 twice_s=4 scale=4.105850097566336e-3 sum=[0.018324743760420 +/- 8.57e-16] rounding<=5.053e-16 tail<=6.107e-107
+derivative order=0 t0=1 L=[-4.11948353181303929e-14,4.06039391736931701e-14]
+derivative order=1 t0=1 L=[-6.76119339038530844e-14,6.85958687589195240e-14]
+derivative order=2 t0=1 L=[4.54545660104938243e0,4.54545660104967553e0]
+large_trace_sha256=f5b3bac3f6708039dce072d240cdd02e4796a4201bbc7af99ae7b88ad86b6d05
+certificate=sym3.cert bytes=872 sha256=946077b7c6ecb79de7066af3b69c2624ba78c85af91403298aa415494d882439
+105.97 s 46384 KiB

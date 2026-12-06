@@ -1,0 +1,75 @@
+#+title: C1367 — Source checks for the symmetric-cube comparison
+#+date: 2026-12-05
+
+Three primary sources were read partially; none was read in full. This is an
+attribution and normalization check, with no novelty or priority conclusion.
+
+BST proves independence of the two cycle classes. Its central vanishing and
+order two at t = 5/2 are numerical observations, not a vanishing theorem.
+Dummigan–Watkins fixes an integral period representative and gives the
+13-adic Tamagawa exponent −1. Gu uses a normalized Ceresa cycle and a
+Fourier-type height whose sign must be retained.
+
+| Source | Version and read depth | Pinpoint input |
+|--------+------------------------+----------------|
+| Buhler–Schoen–Top | partial: published scan, authoritative page images; pp. 105–108, 113–114, 127, 130–131 | Equations (4.1)–(4.6), Theorem 6.1, criterion 6.2, Table 9.3 and its explanation |
+| Dummigan–Watkins | partial: published text; pp. 131–139 and 140–141 | Section 2 period definitions; Lemmas 3.1–3.2; Proposition 3.3(2); Proposition 4.2 |
+| Gu | partial: arXiv v2, 2 October 2026; pp. 1–3 and Section 5, Proposition 5.3 | Normalized Ceresa cycle, Fourier height, Theorem 1.3, Corollary 1.6, primitive comparison |
+
+BST, pp. 130–131, distinguishes the proved rank-two subgroup from the
+empirical order of vanishing in column 1. Table 9.3 gives t = 5/2,
+N_E = 3 times 13, empirical order 2, and L''(2) approximately 4.54546.
+Its cycle-independence assertion therefore supplies no proof that L(2) = 0.
+The manuscript must retain that hypothesis when interpreting L'' as a leading
+coefficient. A central-value enclosure containing zero also does not prove it.
+The displayed derivative is L'' itself, not L''/2!.
+
+BST's cycle is Xi = rho(C) − [−1]_*rho(C), with ordered map
+rho = (pi, pi sigma, pi sigma^2). The source's printed intermediate-coordinate
+letters in (4.4) conflict with (4.3); a corrected map is a project calculation,
+not a verbatim imported formula. The degree-four map used on the second cycle
+is the dual of the two-quotient chain printed in Theorem 6.1's proof.
+
+Dummigan–Watkins takes a Néron differential and primitive integral generators
+e^+ and e^- of the conjugation eigensublattices. Their c^+ and c^- are the
+integrals over those generators, fixed up to sign. For negative minimal
+discriminant, the two generators span a sublattice of index two. Proposition
+3.3(2), with n = 3 and l = 1, gives the natural period
+| (c^-)^3 c^+ / (2 pi i) |. The separate convention immediately following
+the proposition is Omega^+ = c^+ and i Omega^- = c^-/2 in this branch.
+Thus substituting Omega^- for the primitive imaginary magnitude loses a
+factor eight. Lemma 3.2's integral lattice correction is already included
+in Proposition 3.3 and must not be applied a second time.
+
+Proposition 4.2 concerns the p-part of the local Bloch–Kato factor at a
+multiplicative prime p > n + 1. It states
+ord_p(c_p) = ord_p(d_p) − l(l+1)/2, where d_p = ord_p(Delta).
+For n = 3 this is ord_p(d_p) − 1, not a positive power of d_p.
+At p = 13 for the displayed I_1 reduction, d_13 = 1 and the exponent is −1.
+This theorem does not determine every prime part of c_13, nor does it assert
+the project's complete diagonal rational factor or square-class test.
+
+Gu defines Ce(V) = (V − [−1]_*V)/2. His Fourier-type height is
+(-1)^d/[K:Q] times <Ce(V), F_L Ce(V)>_BB. Theorem 1.3 gives
+(-1)^d/((2d+1)![K:Q]) times Q_L^(2d+1) on V times V, with
+Q_L = m^*L − p_1^*L − p_2^*L and canonical metric. In dimension d = 1
+the arithmetic-intersection coefficient is negative, namely −1/(6[K:Q]).
+The cycle Xi is twice Ce(V), so replacing one by the other changes a
+quadratic height by four. Proposition 5.3 identifies Fourier and Lefschetz
+heights on primitive Beauville-degree-one codimension-two classes in a
+principally polarized threefold: its factor is h^0(L)/0! = 1. This comparison
+requires the stated primitive projection; Gu does not identify an arbitrary
+unprojected cycle with that summand. Corollary 1.6 gives an integrable adelic
+line bundle in a flat family; it does not evaluate this project's local terms.
+
+Access records (cache metadata records bytes, not read depth):
+
+- BST: key 10.1515/crll.1997.492.93; SHA-256
+  b8ee5a5780eea0122373dc1e64adee5315f22fb79f3c86f85d75fcf23e7e1609;
+  https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0492/LOG_0008.pdf
+- Dummigan–Watkins: key 10.4310/PAMQ.2009.v5.n1.a4; SHA-256
+  21b3629bafcf1b9814a94126ef563254c7dc9bf3bb07de106f792c07927f490c;
+  https://archive.intlpress.com/site/pub/files/_fulltext/journals/pamq/2009/0005/0001/PAMQ-2009-0005-0001-a004.pdf
+- Gu: key arXiv:2609.33223; SHA-256
+  e0415711f5181a2bab22fdb8c6881a608d9056a55992eb5be53098dfbea2ca73;
+  https://arxiv.org/pdf/2609.33223v2

@@ -1,0 +1,12 @@
+{
+  "comparison": {
+    "role": "Native check and derivative endpoints, primitive periods, two-cycle height determinant, prospective registration, outward interval and rational separation.",
+    "checksum_manifest": "verification/COMPUTATIONAL-SHA256SUMS",
+    "commands": ["bash verification/replay.sh --check", "python3 verification/check-claims.py"]
+  },
+  "heights": {
+    "role": "Local charts and frame orders, regular and singular integrations, and assembly in projected half-difference units.",
+    "checksum_manifest": "verification/height-inputs.sha256",
+    "commands": ["bash verification/replay.sh --check", "bash verification/replay.sh --profile", "bash verification/replay.sh --singular"]
+  }
+}

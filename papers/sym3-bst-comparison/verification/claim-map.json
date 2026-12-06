@@ -1,0 +1,40 @@
+{
+  "thm:comparison": {
+    "coverage": "absent",
+    "declarations": [],
+    "uses": [
+      "prop:height"
+    ],
+    "imports": [
+      "bst",
+      "gu",
+      "dw"
+    ],
+    "evidence": [
+      "comparison"
+    ],
+    "objects": "The symmetric-cube quadratic Taylor coefficient at 2 of 39a1 and the projected half-difference cycles at t=5/2.",
+    "hypotheses": "The geometric and regular and singular transport inputs to the height calculation, the validated native derivative computation, local Euler and gamma data, analytic continuation and even functional equation.",
+    "conclusion": "The certified quotient interval contains exactly one positive rational of height at most 100000000. Its value is 1/638976. If the central value vanishes the order is two.",
+    "cautions": "Numerical agreement with a separate PARI derivative is outside the certified comparison. The registered square-class prediction failed. Exact equality remains open.",
+    "statement_sha256": "451b5a5db3d4adfd2e232ddacd26c2d61930badc0367bd2346f6ca8c7dfd69d6"
+  },
+  "prop:height": {
+    "coverage": "absent",
+    "declarations": [],
+    "uses": [],
+    "imports": [
+      "bst",
+      "gu",
+      "heightcalc"
+    ],
+    "evidence": [
+      "heights"
+    ],
+    "objects": "The two-by-two Beilinson–Bloch height matrix of the projected half-difference cycles on the cube of 39a1.",
+    "hypotheses": "Full-difference transport enclosures on the indicated paths, polarized height sign, local frames, isogeny and specialization of the geometric pairing as in the supplement.",
+    "conclusion": "Positive definiteness and the stated absolute determinant interval.",
+    "cautions": "The zero finite matrix in the target normalization coexists with logarithmic corrections to the transported family potentials. The portable checker accepts the geometric identifications as inputs.",
+    "statement_sha256": "55e5f0514ea48c83b977fd7f01a28c60e59581588ddf33828812c56eb84e9ca2"
+  }
+}

@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ce}{\operatorname{Ce}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\uses}[1]{}
+\newcommand{\coverage}[1]{}
+\newcommand{\evidence}[1]{}
+\newcommand{\imports}[1]{}
+\title{A Symmetric Cube Leading-Term Comparison\\
+for the Buhler--Schoen--Top Cycles}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove from certified height and derivative enclosures that
+\(1/638976\) is the unique positive rational of height at most
+\(10^8\) consistent with the normalized quadratic Taylor coefficient
+of the symmetric cube of the elliptic curve \(39\mathrm{a}1\).
+This coefficient leads the Taylor series if the central value vanishes.
+The normalization uses the primitive period and the height determinant of
+two projected Ceresa cycles at the Buhler--Schoen--Top parameter \(t=5/2\).
+Cusp limits determine the absolute height frames independently of the
+\(L\)-value. The search bound was fixed before the quotient was evaluated.
+A separate, registered square-class test failed at 13. The local
+Tamagawa exponent was corrected after the test. Exact equality with
+the rational remains open.
+\end{abstract}
+
+\section{The comparison}
+
+Buhler, Schoen and Top attach two algebraic cycles to the cube of an
+elliptic curve by mapping a plane quartic and its reciprocal partner to
+three elliptic quotients. They prove independence for the case studied
+here~\cite[criterion 6.2 and Table 9.3]{bst}. At their parameter \(t=5/2\) the
+common target has minimal model
+\[
+ E:\ y^2+xy=x^3+x^2+x,\qquad \Delta_E=-39 .
+\]
+A leading-term formula would relate the central derivative of the
+symmetric cube to a height determinant. Both sides can be evaluated
+without using that formula. The choice of cycles matters even for a
+numerical test: multiplying both cycles by six multiplies their height
+determinant by \(6^4\).
+
+Let \(C_A,C_B\) denote the signed projections of the half-differences
+between the two image curves and their inverses, defined in
+Section~\ref{sec:cycles}. Let \(R\) be the absolute determinant of their
+Beilinson--Bloch height pairing, using the product principal polarization
+and absolute heights. Write \(L(s)=L(\Sym^3 E,s)\) in its ordinary
+motivic normalization. Define
+\begin{equation}\label{eq:ratio}
+ q=\frac{L''(2)}{2\Omega R},\qquad
+ \Omega=\frac{u_+u_-^3}{2\pi},
+\end{equation}
+where \(u_+,u_->0\) are the magnitudes of the primitive real and
+imaginary eigenperiods of the Néron differential. The factor two takes
+the quadratic Taylor coefficient, whether or not the constant term
+vanishes. The height of a reduced positive fraction \(n/d\) is
+\(\max(n,d)\).
+
+\begin{theorem}[Bounded rational comparison]\label{thm:comparison}
+\coverage{absent}\uses{prop:height}\imports{bst,gu,dw}\evidence{comparison}
+Use the geometric height identities and transport enclosures of
+Proposition~\ref{prop:height} and the validated native sums, local data and
+analytic hypotheses of Section~\ref{sec:derivative}. Then
+\[
+\begin{aligned}
+ 4.54545660104938243 &\le L''(2)\le 4.54545660104967553,\\
+ 1.5650040064102056 &\le 10^6 q\le 1.5650040064103066 .
+\end{aligned}
+\]
+The interval for \(q\) contains exactly one rational of height at most
+\(10^8\), namely \(1/638976=1/(2^{14}\cdot3\cdot13)\).
+If \(L(2)=0\), its order of vanishing at 2 is exactly two.
+\end{theorem}
+
+The difficulty in computing \(R\) is that a scalar multiplying a
+rational function changes its local height at several places.
+Normalizing that function at a single complex fibre lets us transport
+its potential, but gives no immediate value for its order at two or
+seven. A degenerating fibre links those orders to the constant term
+of the complex potential. An integral bound then separates the orders
+before any derivative enters the calculation.
+
+\section{Two projected cycles}\label{sec:cycles}
+
+For \(a=(2t^2+5)/(t^2-1)\), put \(a'=-3-a\). Let \(V_a\) be the
+image in \(E_a^3\) of
+\[
+ D_a:\quad x^4+y^4+z^4+a(x^2y^2+y^2z^2+z^2x^2)=0 .
+\]
+In the first elliptic quotient set \(r=y/z\), \(v=2(x/z)^2+a(r^2+1)\)
+and \(e=a^2-4\). Then \((X,Y)=(er^2,erv)\) satisfies
+\[
+ E_a:\quad Y^2=X^3+2a(a-2)X^2+e^2X .
+\]
+Apply this map to the three cyclic orderings of the plane coordinates.
+At \(t=5/2\), \((a,a')=(10/3,-19/3)\), and \(X=(8/3)^2x\),
+\(Y=(8/3)^3(y+x/2)\) identify \(E_a\) with \(E\).
+Use the image cycles with proper pushforward multiplicities.
+Write \(V_A=V_a\), \(V_{B'}=V_{a'}\) and
+\(V_B=(\psi^{\times3})_*V_{B'}\), where \(\psi:E_{a'}\to E_a\) is
+the reciprocal degree-four isogeny of~\cite[Theorem 6.1]{bst}.
+We choose its sign so that the dual pulls back the monic differential
+\(dX/Y\) with multiplier \(-2/t=-4/5\). The sign fixes the mixed
+entry of the matrix. Reversing it negates that entry and preserves the determinant.
+
+For \(G=\{\pm1\}^3\rtimes S_3\) acting by sign changes and
+permutations, put
+\[
+ \Pi=\frac1{48}\sum_{g=(\epsilon,\pi)\in G}
+           \operatorname{sgn}(\pi)\epsilon_1\epsilon_2\epsilon_3\,g_*,
+ \qquad C_i=\Pi\Ce(V_i),\quad
+ \Ce(V)=\tfrac12\bigl(V-[-1]_*V\bigr).
+\]
+These are codimension-two cycles in rational Chow. To translate
+to~\cite[Example 2.3 and Lemma 2.4]{bst}, write
+\(\Xi=2\Ce(V)\). Their correspondence \(P\) first removes the
+coordinate-origin factors and then sums the three cyclic permutations.
+On the odd part the first operation retains the triple \(h^1\) summand
+and terms of type \((1,0,0)\) whose codimension-two Chow group is zero.
+On the triple summand the geometric symmetric cube of the odd elliptic
+motive is zero and the standard isotypic part is killed by the cyclic
+sum. The remaining alternating part is the cohomological symmetric cube.
+Consequently \(P_*\Xi=3\Pi\Xi=6C_i\), also after the reciprocal
+isogeny. In particular the determinant for the two cycles as scaled by
+\(P\) is \(36^2R\).
+
+\section{Fixing the absolute height}\label{sec:frames}
+
+\paragraph{Geometric inputs.}
+For a pair of image curves add the first to the signed sum of the
+48 group images of the second. More precisely, let
+\(T=m_*(V_i\times(48\Pi)V_j)\) on the target cube, where \(m\)
+is addition. The odd projector kills the even cohomology of the
+curve class, so \(T\) is algebraically trivial as a divisor.
+Inversion acts by negation on \(\mathrm{Pic}^0\), hence
+\(T+[-1]^*T=\operatorname{div}(F)\) for a rational function
+defined up to a scalar (use Galois descent).
+Gu's Fourier height identity and primitive-pairing convention
+\cite[Theorem 1.3 and Proposition 5.3]{gu} give the height in projected
+\(\Xi\) units as \(-1/24\) times the adelic mean of \(\log|F|\).
+Here the measure is probability Haar, the signed projector contributes
+\(1/48\), symmetrization of the divisor contributes \(1/2\), and
+replacing the two half-differences by full differences contributes four.
+The signed projection is primitive: restriction to a coordinate
+origin kills its odd slot. At a finite prime \(v_p(p)=1\). Normalize \(F\) on the target to have
+order zero at the good Gauss point or the neutral vertex of the Tate
+skeleton. At 3 both trinodal quartics have all vertices at the origin
+after unramified splitting. At 13 the two conics of the direct quartic
+map to the origin, and the reciprocal isogeny folds the four-line
+quartic's vertices from \(1,3\bmod4\) to \(0\bmod1\).
+Every edge in the target is then a loop through the origin, with its
+multiplicity preserved by inversion. The opposite signs cancel the
+tropical divisor. Its periodic potential is constant, so all finite
+entries vanish in this target normalization.
+
+\paragraph{Real transport.}
+In the family choose the diagonal rational frame with neutral order
+zero at the finite cusps and unit value at the good double cover above
+\(a=2\); for the mixed frame use unit value at \(t=0\).
+The normal function, the moving Abel--Jacobi class of \(\Xi\), has
+canonical differential in the \((dX/Y)^{\otimes3}\) direction with
+coefficient
+\[
+ g(a)\,da=\frac{4a^2+29a+34}{4\pi^2(a-2)}\,da .
+\]
+Here the value refers to a full difference, before the factor three
+from the cyclic sum. The filtered connection restricts the numerator to degree two.
+Real monodromy and an integral coefficient denominator bound of 1536
+isolate its direction. Contraction at the double conic gives
+\(\operatorname{Res}_{a=2}g=27/\pi^2\), fixing its scale.
+The diagonal potential starts at zero there. For the mixed potential
+the conjugate isogenies at \(a=a'=-3/2\) have opposite signs, fixing
+the mixed height at zero. Certified complex integration gives the
+potentials \(P_A,P_{B'},P_{AB}\) in Table~\ref{tab:height}.
+Comparison with the polarized height gives their negatives. Commuting
+the three first-slot one-forms contributes \((-1)^3\) in the cup;
+the scale is fixed by the integral word pairing and Gu's formula.
+If \(D(a)\) is the horizontal logarithm for the diagonal family
+frame, its mean at infinity divided by 24 is \(P+D\). Thus its
+contribution to the global height is
+\(-P-D+\sum_p\operatorname{mean}(v_pF)\log(p)/24\). For the
+mixed frame the horizontal logarithm is zero. Table~\ref{tab:height}
+collects the terms added to \(-P\).
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrl@{}}\toprule
+Pair & Transported potential & Correction to minus the potential\\\midrule
+\(AA\)&\(8.76525257228614316872\)&\(-512\log2-288\log3+288\log13\)\\
+\(B'B'\)&\(41.47008127097336162604\)&\(1536\log2-288\log3-216\log13\)\\
+\(AB\)&\(85.33130707349504432515\)&\(-128\log7\)\\\bottomrule
+\end{tabular}
+\caption{Transport and rational frame corrections in projected full-difference
+units. Each displayed potential has error below \(10^{-20}\). The reciprocal diagonal precedes the isogeny.}
+\label{tab:height}
+\end{table}
+
+\paragraph{Why the local orders can be isolated.}
+At a Tate cusp take the norm of \(F\) down to three elliptic
+abscissae. Off finitely many walls of the period cube, one monomial
+of each abscissa polynomial has minimal valuation. Its leading
+coefficient supplies the regularized Haar constant at that place.
+The same cells and their first moments occur at every place. The
+product formula for those algebraic coefficients identifies the
+archimedean constant with a sum of finite constants times \(\log p\).
+This compares the family frame to the target normalization.
+
+For the two diagonal cusps \(a=-2,-1\) the mean orders relative to the
+neutral vertex are \(-576,0\), respectively. The first number comes
+from adding the six edges of the four-line graph with their signed
+lattice multiplicities. In the dyadic charts the smoothing parameters
+are \((a+2)/16\) and \(-(a+1)/16\). The regularized complex
+constants in unscaled divisor units are therefore
+\((d_A+2304)\log2\) and \(d_B\log2\), with \(d_A,d_B\) the two
+vertical orders. Certified integrations give \(|d_A+3072|<0.000016\) and
+\(|d_B|<0.000003\). The half-integral lattice, from the quadratic
+good cover, isolates \(-3072,0\).
+
+At the mixed cusp \(t=1\), each edge moves in one elliptic slot.
+The unsigned addition surfaces miss the open period cube, so its
+leading coefficient is one rational scalar. Its logarithm has the
+form \(n\log2-m\log7\), with \(m\) the order on the opposite
+component through the target \(t=5/2\). Put \(k=-m\). A Bézout bound on the abscissa norm gives
+\(|k|\le 2H\), \(H=96\cdot6^2\cdot2048^3\).
+Let \(J\) denote the enclosed logarithm and \(\alpha=\log7/\log2\).
+For the coprime integers \(p=16253543881183983\) and
+\(s=5789629146453352>2H+3072\), the enclosure gives
+\[
+ (2H+3072)|s\alpha-p|+s|J-3072\log7|/\log2<0.010 .
+\]
+Thus \(sn+(k-3072)p\) is an integer of absolute value less than one,
+and \(|k-3072|<s\). This forces \((n,m)=(0,-3072)\).
+The accompanying supplement~\cite{heightcalc} supplies the local charts,
+degree bound and singular integration estimates for these geometric inputs.
+
+\begin{proposition}[Absolute height from the local inputs]\label{prop:height}
+\coverage{absent}\imports{bst,gu,heightcalc}\evidence{heights}
+Let \(c_A,c_{B'},c_{AB}\) denote the exact corrections in
+Table~\ref{tab:height}. Take its family-frame identifications and
+the full regular-transport enclosures of~\cite{heightcalc} as inputs.
+Then the matrix for \(C_A,C_B\) is positive definite and
+\[
+ |R-28850.695038413223859660384806554077167|<5.3\times10^{-34}.
+\]
+\end{proposition}
+\begin{proof}
+Proper pushforward multiplies the reciprocal diagonal by \(4^3=64\):
+the composite of the isogeny and its dual is multiplication by four
+on each of the three \(h^1\) slots. The mixed transport already
+includes the isogeny. Passing to the half-differences gives
+\[
+ H_{AA}=(-P_A+c_A)/4,\quad H_{BB}=16(-P_{B'}+c_{B'}),\quad
+ H_{AB}=(-P_{AB}+c_{AB})/4 .
+\]
+The three entries are approximately
+\[
+ (H_{AA},H_{AB},H_{BB})=(14.6621166984,-83.6019515381,2444.3934035359)
+ \quad\text{(rounded).}
+\]
+Outward evaluation with the full
+input balls gives the stated bound on \(H_{AA}H_{BB}-H_{AB}^2\).
+This determinant and \(H_{AA}\) are both positive.
+\end{proof}
+
+\section{Period and second derivative}\label{sec:derivative}
+
+\paragraph{The primitive period.}
+Dummigan and Watkins~\cite[Proposition 3.3(2)]{dw} fix the period
+representative in~\eqref{eq:ratio} for negative discriminant and
+symmetric degree three. Complete the square on \(E\). Quotienting
+\(y^2=x^3+(5/4)x^2+x\) by its point \((0,0)\) gives a cubic with
+roots \(13/4,0,-3/4\). The quotient isogeny preserves the normalized
+differential up to sign. Put
+\[
+ K(m)=\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-m\sin^2\theta}} .
+\]
+Integration across adjacent real cuts gives the rectangular period
+lattice of the quotient with generators \(r=K(3/16)\) and
+\(ih=iK(13/16)\). On real identity components the isogeny has
+kernel of order two, so the original real generator is \(2r\).
+The source has connected real locus; its index-two lattice must
+therefore be generated by \(2r,r+ih\). Its primitive imaginary
+generator has magnitude \(2h\). In particular
+\[
+\begin{gathered}u_+=2K(3/16),\qquad u_-=2K(13/16),\\
+ 50.33566216074022234078618<\Omega<50.33566216074022234078619 .
+\end{gathered}
+\]
+The positive hypergeometric series for \(K\) gives an independent
+rational enclosure: beyond any term the successive ratios are at most
+\(m\), so a geometric series bounds the remainder.
+
+\paragraph{Analytic and computational inputs.}
+Use analytic continuation and the even functional equation about
+\(s=2\) for the completed symmetric cube, with the usual decay for
+the smoothed contour shift. The local data are those of PARI/GP's
+symmetric-power construction: conductor \(59319=39^3\), root number
+\(+1\), real gamma shifts \((-1,0,0,1)\), and inverse bad Euler
+factors \(1+T,1-T\) at 3 and 13, respectively, with \(T=p^{-s}\).
+The good Euler factors use the symmetric cube of the elliptic
+Frobenius eigenvalues. Ergodis evaluates the smoothed moments of
+orders zero, one and two through \(n=100000\), bounds the tails
+and rounding errors, and converts the moments to the ordinary
+derivative. A separate point-order check verifies all 9590 good-prime
+traces through the cutoff. The portable calculation takes the validated
+derivative enclosure as an input. At 100-digit working precision,
+a separate PARI evaluation gives
+\(L''(2)=4.5454566010495298342690771812214571\ldots\).
+Buhler, Schoen and Top report \(4.54546\) and empirical order two
+in their Table~9.3~\cite{bst}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison}]
+The native computation gives the first interval in the statement.
+Use the displayed period bounds and the determinant bound of
+Proposition~\ref{prop:height}. Divide the derivative interval by
+the positive interval for \(2\Omega R\). Outward rounding gives the stated decimal
+endpoints. Cross-multiplication places \(1/638976\) between them.
+Distinct reduced fractions of denominators at most \(10^8\) differ
+by at least \(10^{-16}\), whereas the interval for \(q\) has width
+less than \(1.1\times10^{-19}\). This proves uniqueness at height at most \(10^8\). If \(L(2)=0\), evenness of the completed function
+forces the order to be even. The completion factor is regular and
+nonzero there, and \(L''(2)>0\) gives order exactly two.
+\end{proof}
+
+\section{What the registered test found}
+
+Before computing the quotient in the absolute frames we registered
+the cycles, primitive period, inclusive height bound \(10^8\), and
+interval-membership rule on 5 December 2026. The paper supplement carries
+the dated record verbatim (source revision \texttt{03c07a3d4}). Earlier calculations with three provisional
+height frames and their unsuccessful searches were known at registration.
+The rational \(1/638976\) emerged from testing the list. The bound
+on the search height was a choice, not a consequence of an integral
+index theorem. The certified comparison gives relative error below
+\(3.3\times10^{-14}\). Substituting the printed 100-digit PARI derivative as a numerical value
+and propagating the height and period intervals gives absolute agreement within \(2.3\times10^{-44}\), or relative
+agreement within \(1.5\times10^{-38}\). The theorem uses the certified derivative. The additional digits
+measure agreement with the separate numerical calculation.
+
+The registration also specified a square-class test: for a matching
+rational \(q_*\), ask whether \(q_*/(12/39^2)\) has even valuations
+outside 2 and 3. This prediction failed:
+\[
+ \frac{1/638976}{12/39^2}=\frac{13}{2^{16}} .
+\]
+After the test we traced the odd valuation to the diagonal
+Tamagawa exponent used at 13. For a multiplicative prime \(p>n+1\),
+\(n=2l+1\), Dummigan--Watkins~\cite[Proposition 4.2]{dw} give
+\(v_p(c_p)=v_p(v_p(\Delta_E))-l(l+1)/2\). Here \(n=3\) and
+\(v_{13}(\Delta_E)=1\), so the exponent is \(-1\); the registered
+expression used \(-2\). Replacing that single exponent gives
+\[
+ \frac{1/638976}{12/(3^2\cdot13)}=2^{-16}.
+\]
+The proposition explains the correction at 13. Determining the
+remaining local and integral cycle indices would give an arithmetic
+test of the power of two. Exact rational equality and central
+vanishing for this comparison remain open.
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

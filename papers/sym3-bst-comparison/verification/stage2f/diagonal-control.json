@@ -1,0 +1,12 @@
+{
+  "-2": {
+    "twice_order": -6144,
+    "order_enclosure": "[-3072.000 +/- 2.07e-4]",
+    "potential_tail_bound": "[5.959548e-6 +/- 1.62e-14]"
+  },
+  "-1": {
+    "twice_order": 0,
+    "order_enclosure": "[+/- 3.81e-5]",
+    "potential_tail_bound": "[1.098441e-6 +/- 2.01e-13]"
+  }
+}

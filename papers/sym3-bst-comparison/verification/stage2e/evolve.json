@@ -1,0 +1,74 @@
+{
+  "normals": {
+    "holdout_perfect": 1,
+    "holdout_rows": 18,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "normal_support",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 1
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 18
+  },
+  "poles": {
+    "holdout_perfect": 1,
+    "holdout_rows": 101,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "vanishing_factors",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 1
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 97
+  },
+  "quartics": {
+    "holdout_perfect": 1,
+    "holdout_rows": 2,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "pencil_unit",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 1
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 2
+  }
+}

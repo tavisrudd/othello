@@ -1,0 +1,19 @@
+{
+  "title": "A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "A leading-term comparison for the symmetric cube of the elliptic curve at the Buhler–Schoen–Top parameter t = 5/2. A certified interval isolates 1/638976 in a registered finite candidate set, with an independent high-precision numerical comparison. The note separates the geometric height inputs, analytic certification and arithmetic candidate selection; the comparison does not prove an exact rational identity.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Beilinson–Bloch heights",
+    "symmetric cubes",
+    "elliptic curves",
+    "algebraic cycles",
+    "L-functions"
+  ]
+}

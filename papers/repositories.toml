@@ -833,3 +833,15 @@ release_output_policy = "immutable-source"
 [[repository.exclude_path]]
 path = "claim-proof-novelty-ledger.md"
 reason = "private proof and priority ledger"
+
+[[repository]]
+name = "sym3-bst-comparison"
+source = "papers/sym3-bst-comparison"
+paper_ids = ["sym3_bst_comparison"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+
+[[repository.exclude_path]]
+path = "claim-proof-novelty-ledger.md"
+reason = "private proof and priority ledger"

@@ -1,0 +1,13 @@
+initial periods p, q: [3.9641784068315370922 +/- 4.73e-20] [1.9820892034157685461 +/- 2.37e-20]j
+loop -2: steps 32, monodromy [[1, 0], [-4, 1]]
+loop -1: steps 32, monodromy [[1, 1], [0, 1]]
+loop 2: steps 91, monodromy [[-1, 0], [0, -1]]
+twist-2 system: invertible 6x6 minor on rows (0, 1, 2, 5, 6, 9) det [272110.7589 +/- 3.14e-5]
+kernel ratio c0/c2 enclosure: [8.500000000000000000000000000000000000000 +/- 3e-43]
+kernel ratio c1/c2 enclosure: [7.250000000000000000000000000000000000000 +/- 3e-44]
+contains 17/2: True  contains 29/4: True
+|c0/c2 - 17/2| <= [2.6734e-76 +/- 4.45e-81]  |c1/c2 - 29/4| <= [7.3849e-77 +/- 3.80e-82]
+max residual over all 12 rows at the enclosed vector: [8.8374e-75 +/- 4.81e-80]
+twist-3 control: invertible 7x7 minor on rows (0, 1, 2, 5, 7, 8, 10) det [41864759.03 +/- 2.37e-4] (no kernel)
+Tate cocycle loop -1: integers [0, -16, 0, -8], ball radius <= 1.24e-77
+Tate cocycle loop -2: integers [-592, 104, -16, 0], ball radius <= 1.37e-76

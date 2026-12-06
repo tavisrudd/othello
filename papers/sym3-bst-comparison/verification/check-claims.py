@@ -1,0 +1,95 @@
+"""Check statement/evidence links and the published interval deduction."""
+from fractions import Fraction
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+Q = Fraction
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def flat(value):
+    return " ".join(value.split())
+
+
+def load(name):
+    return json.loads((HERE / name).read_text())
+
+
+def statements(tex):
+    for env, statement in re.findall(r"\\begin\{(theorem|proposition)\}(.*?)\\end\{\1\}", tex, re.S):
+        label, = re.findall(r"\\label\{([^}]+)\}", statement)
+        attrs = dict(re.findall(r"\\(coverage|imports|evidence|uses)\{([^}]+)\}", statement))
+        body = re.sub(r"\\(?:coverage|imports|evidence|uses)\{[^}]+\}", "", statement)
+        yield label, attrs, sha256(flat(body).encode()).hexdigest()
+
+
+def check():
+    tex = (ROOT / "sym3-bst-comparison.tex").read_text()
+    readme = (ROOT / "README.md").read_text()
+    bibliography = (ROOT / "refs.bib").read_text()
+    claims = load("claim-map.json")
+    evidence = load("evidence.json")
+    sources = load("imported-sources.json")
+    entries = list(statements(tex))
+    require({label for label, _, _ in entries} == set(claims) and len(entries) == len(claims), "statement labels")
+    for label, attrs, digest in entries:
+        row = claims[label]
+        require(row["statement_sha256"] == digest, f"re-examine statement {label}")
+        require(attrs["coverage"] == row["coverage"] == "absent" and not row["declarations"], "formal coverage")
+        for key, registry in (("imports", sources), ("evidence", evidence), ("uses", claims)):
+            ids = attrs[key].split(",") if key in attrs else []
+            require(ids == row[key] and set(ids) <= set(registry), f"{label} {key}")
+    for source in sources.values():
+        key = re.escape(source["citation"])
+        require(re.search(r"@\w+\s*\{"+key+r",", bibliography), "missing bibliography entry "+key)
+        require(source["pinpoint"] and source["used"] and source["conventions"], key+" import scope")
+        for convention in source["conventions"]:
+            require(all(convention.get(k) for k in ("aspect","requirement","matched")),key+" convention")
+    for item in evidence.values():
+        require((ROOT / item["checksum_manifest"]).is_file() and item["commands"], "missing evidence")
+    for line in (HERE / "height-inputs.sha256").read_text().splitlines():
+        digest, name = line.split(None, 1)
+        require(sha256((ROOT / name).read_bytes()).hexdigest() == digest, "height supplement or upstream manifest changed")
+
+    # Recompute the quotient from the manuscript's decimal bounds alone.
+    # All divisions are monotone since R, Omega and both L'' endpoints are positive.
+    llo, lhi = "4.54545660104938243", "4.54545660104967553"
+    qlo, qhi = "1.5650040064102056", "1.5650040064103066"
+    rc, omega_lo, omega_hi = "28850.695038413223859660384806554077167", "50.33566216074022234078618", "50.33566216074022234078619"
+    require(all(x in tex for x in (rc, omega_lo, omega_hi)), "period or regulator endpoints")
+    require(all(x in s for x in (llo,lhi,qlo,qhi) for s in (tex,readme)), "derivative or quotient endpoints")
+    rad = Q("5.3e-34")
+    lower = Q(llo)/(2*(Q(rc)+rad)*Q(omega_hi))
+    upper = Q(lhi)/(2*(Q(rc)-rad)*Q(omega_lo))
+    qstar = Q(1,638976)
+    low, high = Q(qlo)/10**6, Q(qhi)/10**6
+    require(low <= lower <= qstar <= upper <= high, "published rational containment")
+    require(high-low < Q(1,10**16), "candidate separation")
+    require(max(1-low/qstar,high/qstar-1) < Q("3.3e-14"), "certified relative error")
+    native = (HERE / "stage2d/lvalue/ergodis-check.out").read_text()
+    require(f"L=[{llo}e0,{lhi}e0]" in native, "native enclosure")
+    table = load("stage2f/comparison.json")
+    require(low <= Q(table["q_lower_dyadic"]) <= qstar <= Q(table["q_upper_dyadic"]) <= high, "full precision division")
+    require(table["match"] == str(qstar) and table["conditional_square_class"] is False, "registration verdict")
+    require(qstar/Q(12,39**2) == Q(13,2**16) and qstar/Q(12,9*13) == Q(1,2**16), "post-test correction")
+    registration = (HERE / "stage2f/candidates.org").read_bytes()
+    require(sha256(registration).hexdigest() == "b0a6b3c13e55bd4ab6d57dad2357674d508d82e7aa8b5d0ee2506885de4f7d06", "registration changed")
+    abstract = tex.split(r"\begin{abstract}",1)[1].split(r"\end{abstract}",1)[0]
+    require(flat(abstract).startswith("We prove from certified height and derivative enclosures")
+            and readme.split("**",2)[1].startswith("We prove from certified height and derivative enclosures"), "opening")
+    paper_disclosure = tex.split(r"\section*{AI assistance disclosure}",1)[1].split(r"\bibliographystyle",1)[0]
+    readme_disclosure = readme.split("## AI assistance",1)[1].split("## Citation",1)[0]
+    require(flat(paper_disclosure) == flat(readme_disclosure) and "assumes responsibility" in paper_disclosure, "AI disclosures")
+    print("PASS: height and comparison claims, imports, registration, interval division and disclosures.")
+
+
+if __name__ == "__main__":
+    check()

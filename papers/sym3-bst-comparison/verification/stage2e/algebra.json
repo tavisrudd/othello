@@ -1,0 +1,39 @@
+{
+  "analytic_residues": {
+    "-1": 288,
+    "-2": -216,
+    "2": -72
+  },
+  "dual_differential": "-4/5",
+  "dyadic_good_discriminants_mod_2": [
+    "b^4",
+    "b"
+  ],
+  "dyadic_quartics_mod_2": [
+    "b*x**4 + b*x**2*y**2 + b*y**4 + u**4 + u**2*x**2 + u**2*x*y + u**2*y**2 + u*x**2*y + u*x*y**2",
+    "b*z**4 + u**3*z + u**2*v**2 + u*v*z**2 + v**3*z"
+  ],
+  "gauge_over_C": [
+    [
+      72,
+      0
+    ],
+    [
+      54,
+      9
+    ]
+  ],
+  "horizontal_log_coefficients_A_B": [
+    {
+      "2": 384,
+      "3": 384,
+      "13": -288
+    },
+    {
+      "2": -1536,
+      "3": 384,
+      "13": 192
+    }
+  ],
+  "ternary_anchor": "two conics meeting at four sign points"
+}
