@@ -90,3 +90,10 @@ Stage 2b: [[file:report-stage2b.org][Stage 2b report]], bundle =stage2b/=.
 - The d = 1 Gu reduction holds: only the skeletons at 3 and 13
   contribute. The finite matrix is not yet computed (plan in §4).
 - Open: the Chow-level comparison of P_*Ξ with Π Ce(V).
+
+Stage 2c: [[file:report-stage2c.org][Stage 2c report]], bundle =stage2c/=.
+- The finite height matrix is zero at 3, 13 and the good primes, because
+  all tropical curves are loops through the origin and the ι-pairing
+  cancels them.
+- P_*Ξ = 6 Π Ce(V) in CH²_Q (rank of 39a is 0), so H_BST = 36 H.
+- Zhang cross-check not done. Next: frame comparisons and Green transport.
