@@ -1,0 +1,124 @@
+{
+ "affine_types": {
+  "t=-27": [
+   {
+    "orbits": 19625,
+    "order": 6,
+    "ramification": 98024
+   }
+  ],
+  "t=0": [
+   {
+    "orbits": 16807,
+    "order": 7,
+    "ramification": 100842
+   },
+   {
+    "orbits": 16813,
+    "order": 7,
+    "ramification": 100836
+   }
+  ],
+  "t=5": [
+   {
+    "orbits": 58825,
+    "order": 2,
+    "ramification": 58824
+   }
+  ],
+  "t=inf": [
+   {
+    "orbits": 16807,
+    "order": 7,
+    "ramification": 100842
+   },
+   {
+    "orbits": 16813,
+    "order": 7,
+    "ramification": 100836
+   }
+  ]
+ },
+ "degree": 117649,
+ "dim_H1_geometric": 12,
+ "dim_H1_parabolic": 10,
+ "genus_claimed_by_astra_three_branch_points": 12600,
+ "genus_max": 61618,
+ "genus_min": 61612,
+ "genus_possible": [
+  61612,
+  61615,
+  61618
+ ],
+ "linear_group_order": 336,
+ "local_linear": {
+  "t=-27": {
+   "dim_coinvariants": 0,
+   "dim_fixed": 0,
+   "order_linear": 6
+  },
+  "t=0": {
+   "dim_coinvariants": 1,
+   "dim_fixed": 1,
+   "order_linear": 7
+  },
+  "t=5": {
+   "dim_coinvariants": 0,
+   "dim_fixed": 0,
+   "order_linear": 2
+  },
+  "t=inf": {
+   "dim_coinvariants": 1,
+   "dim_fixed": 1,
+   "order_linear": 7
+  }
+ },
+ "local_types": {
+  "t=-27": {
+   "kodaira": "II",
+   "valuations_c4_c6_disc": [
+    1,
+    1,
+    2
+   ]
+  },
+  "t=0": {
+   "kodaira": "I1",
+   "valuations_c4_c6_disc": [
+    0,
+    0,
+    1
+   ]
+  },
+  "t=5": {
+   "kodaira": "I0*",
+   "valuations_c4_c6_disc": [
+    2,
+    3,
+    6
+   ]
+  },
+  "t=inf": {
+   "kodaira": "I3",
+   "valuations_c4_c6_disc": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "orbits_of_SL2_on_V": 360,
+ "sym5_irreducible_and_no_invariants": true,
+ "torsion_locus": {
+  "distinct_nontrivial_stabilizers": 316,
+  "nonzero_vectors_with_nontrivial_stabilizer": 20880,
+  "stabilizer_types_count_of_subgroups": {
+   "order=2 det_image=2 sl_part=1 degree=336 genus=177": 56,
+   "order=3 det_image=1 sl_part=3 degree=112 genus=59": 28,
+   "order=3 det_image=3 sl_part=1 degree=336 genus=177": 56,
+   "order=42 det_image=6 sl_part=7 degree=48 genus=21": 8,
+   "order=6 det_image=2 sl_part=3 degree=112 genus=59": 112,
+   "order=6 det_image=6 sl_part=1 degree=336 genus=177": 56
+  }
+ }
+}
