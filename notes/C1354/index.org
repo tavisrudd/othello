@@ -82,3 +82,11 @@ Degree bound proved. The kernel is one-dimensional (certified) and
 enclosed at 1e-76 about (34,29,4). λ = 1/(4π²) exactly for Ξ
 (Res_{a=2} g = 27/π²), confirmed by an integral Betti cocycle. Open: the
 Sym^3 transfer of the integral-lattice lemma, for exact separation.
+
+Stage 2b: [[file:report-stage2b.org][Stage 2b report]], bundle =stage2b/=.
+- The source is exact, with denominator bound D = 1536:
+  g_Ξ = -(2πi)^-2 (4a²+29a+34)/(a-2).
+- BST's P = T∘Q with P² = 3P, and P_* = 3 on Ξ, so λ_A = 3/(4π²).
+- The d = 1 Gu reduction holds: only the skeletons at 3 and 13
+  contribute. The finite matrix is not yet computed (plan in §4).
+- Open: the Chow-level comparison of P_*Ξ with Π Ce(V).

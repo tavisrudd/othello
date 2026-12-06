@@ -1,0 +1,197 @@
+#+title: C1354 Stage 2b — exact source, BST projector, finite-height reduction, plan
+#+date: 2026-12-05
+
+* Summary
+
+Sources: Buhler–Schoen–Top (BST) was read in part. One page was checked against the page image;
+the other passages are OCR only. Gu was re-used from the Stage 2a read. The full-text count is 0.
+
+1. *Task 1, exact source: proved, computer-assisted.* The heights note's integral-lattice lemma,
+   adapted to Sym^3, gives the common denominator \(D=2^9\cdot3=1536\) for the de Rham source
+   coefficients \(\tilde c\). Combined with the certified kernel enclosure (Stage 2a) and the exact
+   residue 108, this separates them, so \(\tilde c=(34,29,4)\) exactly. Hence the source of the
+   Ceresa difference \(\Xi\), in the pilot normalization, is exactly
+   \[ g_\Xi(a)=-(2\pi i)^{-2}\,\frac{4a^2+29a+34}{a-2}. \]
+2. *Task 2, BST projector: checked against BST.* BST define \(P=T\circ Q\) (Example 2.3, p. 102),
+   where \(Q=\sum_T(-1)^{3-|T|}(q_T\circ p_T)\) and \(T=\mathrm{Id}+\tau+\tau^2\) with \(\tau\)
+   the cyclic shift. Lemma 2.4 gives \(T^2=3T\), \(Q^2=Q\), \(P=Q\circ T\) and \(P^2=3P\).
+   - On the Abel–Jacobi class of \(\Xi\), \(Q_*\) is the identity, since the class lies in the
+     Künneth (1,1,1) part. \(\tau_*\) fixes it, since the class is \(\iota(\mathrm{Sym}^3)\) and a
+     3-cycle is even. Hence \(P_*=3\).
+   - For BST's \(A=P_*\Xi\): \(\lambda_A=3/(4\pi^2)\), \(\lambda_A^2=9/(16\pi^4)\), \(q_A=-3\), and
+     the integral Betti cocycle is \(3\cdot(0,16,0,8\,|\,592,-104,16,0)\).
+   - BST's map (4.2)–(4.5) is the \(\pi\) used in Stage 2a, read in OCR: quotient by
+     \((x:y:z)\mapsto(-x:y:z)\), then \((u,v)=(y/z,(2x^2+ay^2+az^2)/z^2)\) and \((x,y)=(u^2,uv)\),
+     with \(\varphi=(\pi,\pi\sigma,\pi\sigma^2)\) and \(\Xi=\varphi(C)-[-1]_*\varphi(C)\) (4.6).
+3. *Task 3, finite heights.*
+   - *Reduction: proved by transfer.* The heights note's Gu-reduction proposition transfers to
+     \(d=1\), \(g=3\), \(N=48\) and \(3!\) (§3). Normalize \(f_{ij}\) to valuation zero at every
+     good Gauss point and at one chosen vertex at 3 and one at 13. Then only the Tate skeletons
+     at 3 and 13 contribute; 3 needs the unramified quadratic base change to split the torus.
+   - *Matrix: not computed.* Computing it needs the tropicalizations at 3 and 13 and the
+     skeleton integrals. That is a full package (C1351 estimated 0.10–0.15 of the Sym^5 effort)
+     and exceeded the remaining budget. §4 gives the plan.
+   - *Gap:* BST's Chow-level \(P_*\Xi\) and the heights note's \(\Pi\,\mathrm{Ce}(V)\) agree in
+     Abel–Jacobi up to the factor 6 (\(P_*=3\) and \(\Xi=2\,\mathrm{Ce}\)). Equality in rational
+     Chow, which the heights need, is not proved here.
+4. *Task 4, plan: written* (§4).
+
+* 1. Task 1 — the Sym^3 integral-lattice lemma and separation
+
+/Lemma (adapted from the heights note, "Integral lattice of the filtered source")./ Let \(R\) be
+a Gauss ring \(\mathbf Z[w]_{(p)}\) over which \(E_a\) has an integral Weierstrass model with unit
+discriminant, integral frame \((\omega_g,\eta_g=x\,\omega_g)\) and Higgs coefficient \(b_g\).
+Then the coefficient \(I_g\) of \(W_0=\omega_g^{\otimes3}\) in the de Rham source of \(\Xi\)
+satisfies \(v(I_g)\ge-v(2b_g)-v(3b_g)\).
+
+/Proof (transfer)./
+- The closure of \(\Xi\) in the smooth model \(D=E^3/R\) has an integral cycle class. In
+  codimension two, \(c_2(\mathcal O_Z)=-[Z]\), a unit factor, whereas in codimension three the
+  heights note has \(c_3=2[Z]\).
+- \(\Xi\) is homologically trivial on fibres, so no group projector is needed to kill the
+  relative degree-4 part.
+- The edge class lies in \(F^1H^3_{\rm dR}(D/R)\,dw\) modulo \(\nabla F^2\), integrally (Hodge
+  degeneration via elliptic Künneth over \(R\)). Take the integral Künneth (1,1,1) component and
+  pass to the symmetric quotient. The class \(\iota(x,y,z)\) maps to 6 times the monomial, which
+  matches the pilot's \(g/6\) normalization.
+- Two gauge eliminations follow: \(W_2\) via \(\nabla W_1\), with leading coefficient \(2b_g\), and
+  \(W_1\) via \(\nabla W_0\), with leading coefficient \(3b_g\). \(d/dw\) preserves fractional ideals.
+- Everything else is the heights note's argument unchanged. [Imported: the argument shape from
+  the heights note §Comparison 1. Exact inputs: =lattice_bound.out=.]
+
+/Exact inputs./
+- \(p\) odd: the rescaled BST model has \(\Delta\) with content \(2^8\), and
+  \(M_{01}=1/(4(a-2)(a+1)(a+2))\) has content \(1/4\). Both are Gauss units. So
+  \(v_3(\tilde c_i)\ge-1\) and \(\tilde c_i\) is integral at \(p\ge5\).
+- \(p=2\): put \(a=-2+16w\), \(X=64X'\) and \(Y=512(Y''+X'/2)\). This gives the integral model
+  \(Y''^2+X'Y''=X'^3+w(8w-3)X'^2+w^2(4w-1)^2X'\), with unit discriminant
+  \(-w^4(4w-1)^6(16w-1)\) and \(\omega_{\rm BST}=\omega_{\rm new}/4\).
+  - The Higgs coefficient is \(4/(w(4w-1)(16w-1))\), of valuation 2. So \(v(I)\ge-5\),
+    \(v_2(g)\ge-3\), and \(v_2(\tilde c)\ge(-7,-7,-9)\).
+- Hence \(D=2^9\cdot3=1536\).
+
+/Separation./ The kernel enclosure gives \(\lvert r_0-17/2\rvert\le2.68\cdot10^{-76}\) and
+\(\lvert r_1-29/4\rvert\le7.39\cdot10^{-77}\). With the exact residue
+\(\tilde c_0+2\tilde c_1+4\tilde c_2=108\), this gives
+\(\lvert\tilde c-(34,29,4)\rvert\le1.6\cdot10^{-75}\). Then \(D\) times that is
+\(2.5\cdot10^{-72}<1/2\), so \(\tilde c=(34,29,4)\).
+
+The conclusion does not depend on the normalizations being exactly right. Any rational factor
+\(k\) between the edge coefficient and \(\tilde c\) with \(\lvert k\rvert D\cdot10^{-75}\ll1\)
+still forces proportionality to \((34,29,4)\). The residue then fixes the scale exactly.
+
+* 2. Task 2 — BST's projector and λ for A
+
+| Item           | BST (page)                                         | Consequence                                                          |
+|----------------+----------------------------------------------------+----------------------------------------------------------------------|
+| \(P\)          | \(P=T\circ Q\), Ex. 2.3, p. 102 (page image)        | \(Q\) is the identity on Künneth (1,1,1); \(T\) is 3 on cyclic invariants |
+| Relations      | \(T^2=3T\), \(Q^2=Q\), \(P^2=3P\), Lemma 2.4 (page image) | Motive \((W,\tfrac13P)\), p. 96 and Remark 2.5                       |
+| Cycle          | \(\Xi_a=\varphi(C_a)-[-1]_*\varphi(C_a)\), (4.6), p. 106 (OCR) | Same \(\Xi\) as in Stage 2a                                  |
+| Map            | (4.2)–(4.5), pp. 105–106 (OCR)                      | Equal to the \(\pi\) derived in Stage 2a                              |
+| \(\lambda_A\)  | \(3\lambda_\Xi\)                                    | \(3/(4\pi^2)\); \(\lambda_A^2=9/(16\pi^4)\); de Rham source \(3(4a^2+29a+34)/(a-2)\) |
+
+* 3. Task 3 — the d = 1 Gu reduction
+
+/Proposition (transfer of the heights note's Gu-reduction proposition)./
+- Setting: \(V_A=\varphi(C_{10/3})\), \(V_B=\psi_*\varphi(C_{-19/3})\),
+  \(G=\{\pm1\}^3\rtimes S_3\), \(N=48\), \(\chi=\operatorname{sgn}(p)\prod\epsilon\),
+  \(\Pi=\mathcal A/N\) and \(C_i=\Pi\,\mathrm{Ce}(V_i)\).
+- Sum divisors: \(T_{ij}=m_*(V_i\times\mathcal AV_j)\), \(D_{ij}=T_{ij}+\iota^*T_{ij}\), and
+  \(\operatorname{div}f_{ij}=D_{ij}\).
+- Then
+  \[ h(C_i,C_j)=\mp\frac1{2N}\sum_v\frac{[k_v:\mathbf Q_v]}{[k:\mathbf Q]}\int\log\lvert f_{ij}\rvert_v\,d\mu_v,\qquad \mu_v=c_1(\overline L)_v^3/3! .\]
+
+/Proof sketch, with each changed constant./
+- Gu's Theorem 1.3 at \(d=1\) gives the factor \((-1)^1/3!\).
+- Primitivity: \(q=2\), \(g=3\), \(g+2-2q=1\), and \(LC_i=0\). Restriction to the coordinate
+  origins kills the odd projector.
+- Gu's Proposition 5.3: \(h_F=h^0(L)/(g+1-2q)!\cdot h_{\rm Lef}=h_{\rm Lef}\), with \((-1)^q=+1\).
+- The signed sum keeps the \((m^*\overline L)^3\) term odd in every argument, as before.
+- Principality of \(T_{ij}\) (the heights note's integral-Picard lemma): \(E\) is non-CM, and
+  \(\mathrm{SL}_2\) has no nonzero map from \(\mathrm{Sym}^3\) to a sum of standard representations.
+- The measures are Haar at \(\infty\), the Gauss point mass at good \(p\), and Haar on the
+  skeleton for split multiplicative reduction [Gubler, imported via the heights note]. At 13 the
+  reduction is split \(I_1\); at 3 it is nonsplit, so pass to \(\mathbf Q_9\), which is unramified,
+  where it splits.
+
+/Normalization./ \(\mathbf Q^\times\) lets us fix \(v_p(f)\) independently at every prime: zero at
+good Gauss points, and zero at the identity vertex at 3 and at 13. The product formula keeps the
+sum fixed. *So the reduction holds.* Bad reduction of \(C_a\) at good primes of \(E\) does not
+matter, which covers C1351's remark about the double conic mod 5. The constant \(\mp\) and the
+factor between \(C_i\) and BST's \(P_*\Xi\) need the Chow-level comparison noted in the Summary.
+
+/Not done: the finite matrix./ It needs the tropical curves of \(C_{10/3}\), \(C_{-19/3}\) at 3
+and 13, their images in the skeleton \((\mathbf R/v(q)\mathbf Z)^3\), and the skeleton integrals
+of \(\log\lvert f_{ij}\rvert\) (§4).
+
+* 4. Task 4 — plan for the remaining finite and frame work, and the Zhang check
+
+1. *Reductions (exact, small).* At 13, \(a\equiv-1\): \(C_{10/3}\) reduces to two conics
+   \((x^2+\omega y^2+\omega^2z^2)(x^2+\omega^2y^2+\omega z^2)\) meeting in 4 points, which gives a
+   banana graph with 4 edges. \(C_{-19/3}\) has \(a'\equiv-2\), four lines, so its graph is
+   \(K_4\). At 3, \(v_3(a)=-1\) gives the trinodal limit and a theta-type graph. Compute the edge
+   lengths from local node equations, with PARI or Sage via nix only for Puiseux expansions.
+2. *Tropical maps.* Tate-uniformize \(E\) at 13 (split, \(v(q)=1\)) and at 3 (over
+   \(\mathbf Q_9\)). Each \(\pi\circ\sigma^k\) gives a piecewise-linear map from the graph to
+   \(\mathbf R/\mathbf Z\), with slopes equal to the multiplicities of the degree-4 cover on edges.
+3. *Skeleton integrals.* \(\log\lvert f_{ij}\rvert\) on the 3-torus is the tropical potential of
+   \(\mathrm{trop}(D_{ij})\), a quadratic-plus-linear function fixed by the identity-vertex
+   normalization. Integrate exactly with rational arithmetic, as in the heights note's
+   §finite, which is easier for curves.
+4. *Frame comparisons.* At \(t=5/2\) compute the family-frame scalars at 3, 13 and every prime
+   where the \(t\)-family model or \(\psi\) is bad. Candidates are 2, 5 and 7: \(\psi\) has degree
+   \(4^3\), and \((a-2)(a+5)=49t^2/(t^2-1)^2\) has 7 in it. Use the same Gauss-point lattice as in
+   §1, with the \(p=2\) model above as a template.
+5. *Zhang cross-check of the diagonal.* The whole Ceresa class lies in the Sym^3 piece (Stage 1
+   §2.3). So
+   \(h(\Xi,\Xi)=c\cdot\langle\Delta_\xi,\Delta_\xi\rangle(C_{10/3})\), with
+   \(\langle\Delta,\Delta\rangle=\tfrac74\omega_a^2-\sum_v\varphi(C_v)\log Nv\) (Zhang). The constant
+   \(c\) comes from the isogeny \(\mathrm{Jac}(C)\to E^3\) of degree 64 from the two double covers
+   per factor.
+   - Finite parts: Zhang's \(\varphi\) and \(\epsilon\) invariants of the reduction graphs from
+     item 1, including the bad reduction of \(C\) at primes where \(E\) is good. Those terms must
+     cancel against \(\omega_a^2\), which is a strong check.
+   - Archimedean part: \(\varphi(C(\mathbf C))\) and \(\delta_F\), numerically only, as an
+     uncertified check.
+   - Cost: about one session for the finite graph invariants, one for the numerical archimedean
+     invariants.
+
+* ej + tt closeout
+
+- *ej, done:* the exact source and \(\lambda_A\) mean that every archimedean input except the
+  frames is now exact.
+- *ej, next:* the \(p=2\) Gauss model of §1 is reusable for the frame comparison at 2 in item 4.
+- *tt, defect:* the Chow-level identification of \(P_*\Xi\) with \(6\,\Pi\,\mathrm{Ce}(V)\) is
+  needed before any height number is quoted. It is cheap: compare the projectors on
+  \(\mathrm{CH}_1(E^3)\) by Beauville grading.
+
+* Mystery ledger
+
+| Feature                                                       | Status                                                                                     |
+|---------------------------------------------------------------+--------------------------------------------------------------------------------------------|
+| \(D\) needs \(2^9\): Higgs coefficient divisible by 4 at the \(p=2\) Gauss point | Explained: \(a=-2+16w\) sits in the \(I_4\) residue disc. It is a bound, not a sharp value  |
+| Betti class of \(A\) is \(3\cdot8\cdot\) a primitive vector              | Open. A factor 3 comes from \(T\) and 8 from Stage 2a. Owner: Chow comparison (tt above)     |
+| \(\eta_{ij}=\tfrac12\varepsilon_{ijk}\omega_k\)                           | Open (Stage 2a)                                                                            |
+
+* Reproducibility
+
+Bundle =notes/C1354/stage2b/=: =lattice_bound.py/.out= (sympy, exact, under 10 s), =versions.txt=,
+=SHA256SUMS=. Replay from that directory: =uv run -q --with sympy python lattice_bound.py=. It
+reads no files; the certified enclosure bounds and the residue are restated from
+=stage2a/kernel_certificate.out= and =stage2a/branch_contraction.out=. Why not Ergodis: neither
+native Ergodis nor Evolve has polynomial content valuations or elliptic models. The BST OCR used
+tesseract via =nix shell nixpkgs#tesseract nixpkgs#poppler-utils=; its outputs stay in scratch
+and do not enter git.
+
+* Sources (read depth)
+
+Full-text count: 0 of 2.
+
+| # | Source                                                                                | Read depth                                                                                                                                                                                       | Access                                                                                                     |
+|---+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------|
+| 1 | Buhler–Schoen–Top, J. reine angew. Math. 492 (1997) 93–133, published version          | partial: p. 94 and p. 96 (§0, the motive and \(P^2=3P\)) OCR; p. 102 Example 2.3 and Lemma 2.4 *verified against the page image*; p. 103 Remark 2.5 OCR; pp. 105–106 (4.1)–(4.6) OCR only | cache key =10.1515/CRLL.1997.492.93=, SHA-256 =7c507e928c427a9466d4923845c676cddec08de19f10f408ed6f7dc303cd21d8=; tesseract OCR at 200 dpi, scratch only |
+| 2 | K. Gu, arXiv:2609.33223v2                                                             | partial: §1–§2 (Stage 2a read); Prop. 5.3 statement via the heights note's use only                                                                                                              | cache key =arXiv:2609.33223=, SHA-256 =e0415711…ca73=                                                       |
+
+Internal records read: the heights note =sections/finite.tex= lines 1–200 (the Gu-reduction
+proposition and integral-Picard lemma) and =sections/frame-comparisons.tex= lines 215–370
+(the integral-lattice lemma).

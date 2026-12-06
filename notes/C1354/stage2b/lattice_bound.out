@@ -1,0 +1,13 @@
+odd p: content of Delta = 2^8 -> [0, 0, 0, 0] ; Higgs M01 valuations [0, 0, 0, 0]
+p=2 model: a1=1, a2 = w*(8*w - 3) , a4 = w**2*(4*w - 1)**2
+   Delta_new = -w**4*(4*w - 1)**6*(16*w - 1)   2-adic Gauss valuation: 0
+   Delta_new * 2^36 == Delta_BST(a(w)): True
+   omega_BST = (1/4) omega_new;  eta_new = X' omega_new = eta_BST / 16
+   Higgs b_new = 4/(w*(4*w - 1)*(16*w - 1))   valuation 2
+p=2: v(I_new) >= -5, I_new = (1/4) g  =>  v_2(g) >= -3 at the Gauss point of w
+   P(-2+16w) coefficients: [256*c2, 16*c1 - 64*c2, c0 - 2*c1 + 4*c2]  each has v_2 >= -1
+   => v_2(c~2) >= -9, v_2(c~1) >= -7, v_2(c~0) >= -7
+p=3: v_3(g) >= -1, (a-2) Gauss unit => v_3(c~i) >= -1 ; p >= 5: integral
+common denominator D = 2^9 * 3^1 = 1536
+enclosure: |c~ - (34,29,4)| <= 1.5956e-75 ; D * that = 2.4508e-72 < 1/2 : True
+=> D c~ in Z^3 within D*err < 1/2 of D (34,29,4): c~ = (34, 29, 4) exactly
