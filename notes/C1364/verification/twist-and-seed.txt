@@ -1,0 +1,15 @@
+check1 A(w) == a(z)(k^2 delta)^2: True
+check1 B(w) == b(z)(k^2 delta)^3: True
+check2 delta(z(u)) == u^2: True
+check2 k*u == c = 3u/z: True (definition: k = 3/z)
+check3 z(7) = -11  delta(-11) = 49  z(3/2) = 261
+check4 z, v7(j), v7(z-5), v7(z), v7(z+27)
+  z=-11  v7(j)=0  v7(d)=0  v7(z)=0  v7(z+27)=0
+  z=261  v7(j)=3  v7(d)=0  v7(z)=0  v7(z+27)=0
+  z=7  v7(j)=-3  v7(d)=0  v7(z)=1  v7(z+27)=0
+  z=49  v7(j)=-6  v7(d)=0  v7(z)=2  v7(z+27)=0
+  z=1/7  v7(j)=-1  v7(d)=-1  v7(z)=-1  v7(z+27)=-1
+  z=12  v7(j)=0  v7(d)=1  v7(z)=0  v7(z+27)=0
+  z=1  v7(j)=1  v7(d)=0  v7(z)=0  v7(z+27)=1
+  z=3  v7(j)=0  v7(d)=0  v7(z)=0  v7(z+27)=0
+  z=2  v7(j)=6  v7(d)=0  v7(z)=0  v7(z+27)=0

@@ -1,0 +1,238 @@
+#+title: C1364 Stage 1 — descent to X_0(3) and the local condition at 7 for every reduction type
+#+date: 2026-12-05
+
+* Summary
+- Task 1 (descent to all of X_0(3)): *proved*, modulo the imported inputs listed
+  below, which are exactly the imports the family paper already uses. For density one of
+  rational z on X_0(3), with O(H^{3/2} log H) exceptions among heights <= H,
+  AJ(A_z) != 0 in H^1_f(Q, V_z) and AJ(B_z) != 0 in H^1_f(Q, V_z (x) chi_delta), and
+  delta(z) is not a square. Hence dim H^1_f(Q(sqrt delta(z)), V_z) >= 2. Astra's
+  two-local-system Hilbert-irreducibility argument runs without obstruction. A
+  second route reaches the same statement: the B-half at z is the Fricke image of the
+  A-half at 729/z (see "Fricke shortcut").
+- Task 2 (the local condition at 7): *proved* that D_cris(V*(1))^{phi=1} = 0 for
+  V = Sym^5 V_7(E')(-2) and every elliptic curve E'/Q_7, in all reduction types.
+  The inclusion AJ ⊂ H^1_g is *imported* from Raskind–Xarles Theorem 13. That
+  theorem is stated without proof in the source and attributed to Faltings. The
+  proved backup is Nekovář–Nizioł Theorem 5.9. Combined with Bloch–Kato's dimension
+  formula (*imported*), H^1_g = H^1_f at 7. So the étale Abel–Jacobi class of any
+  Pi-projected, homologically trivial codimension-3 cycle on E'^5 over Q_7 lies in
+  H^1_f(Q_7, V). For potentially good reduction the H^1_g route is not needed: Nizioł
+  over a finite extension plus Galois descent of the f-condition suffices.
+- Family paper: *go*. The z-line theorem and the general local lemma can be folded in
+  as a new section. The u-line theorem is unchanged. The good-reduction lemma
+  (lem:local) stays valid and remains the simpler argument on the u-line.
+- Sources: four, all read at partial depth (none at full text), each recorded below.
+  Expert routing: notes/2026-07-07-named-expert-personas-context.md has no entry for
+  p-adic Hodge theory, Selmer groups or Hilbert irreducibility. No dossier was loaded.
+
+* Setting on the z-line
+Notation follows papers/sym5-fano-family/sym5_fano_family.tex (sec:cycles, rem:fricke).
+E_z: y^2 = x^3 + a(z) x + b(z), with d = z-5, a = -27 d^2 (z+27)(z+243) and
+b = 54 d^3 (z+27)(z^2-486z-19683). Put delta(z) = (5z-729)/(z-5), w = 729/z and k = 3/z.
+
+** U' and the two relative cycles (proved)
+(U1) on the u-line is equivalent to z ∉ {0, -27, 5, 729/5, ∞}. The point u = ∞ maps to
+z = 5, u = 0 to z = 729/5, u^2 = 5 to z = ∞, 5u^2 = 729 to z = 0, and u^2 = 27 to
+z = -27. Conditions (U2)–(U4) concern only the four marked cubics, with markings ±s
+(s^2 = z) and ±r = ±27/s. They therefore depend on z alone. Let U' ⊂ A^1_z be the open
+set where all four conditions hold. Then U is the preimage of U' under u ↦ z(u). U' has
+finite complement, contains z = -11 (u = ±7) and z = 261 (u = ±3/2), and is stable under
+z ↦ 729/z (prop:fricke-exchange).
+
+- A_z := phi_{z*} X_z on E_z^5, where X_z = (Z_s + Z_{-s})/2 on R_z^5. This needs only
+  z, so it is a relative cycle over U' (the family paper's "Relative cycles" paragraph,
+  read over the marking curve s^2 = z, which lies over the z-line).
+- B_z := tau_{k*} X_w on (E_z^delta)^5. Here E_z^delta: y^2 = x^3 + a delta^2 x + b delta^3
+  and tau_k(x,y) = (x/k^2, y/k^3). Check 1 of the bundle verifies the identities
+  A_R(w) = a(z)(k^2 delta)^2 and B_R(w) = b(z)(k^2 delta)^3 in Q(z). So tau_k is an
+  isomorphism R_w ≅ E^delta_z over Q(z), and it extends over U', where z and delta are
+  units.
+- On the u-line, delta = u^2, and tau_c equals (x,y ↦ x/u^2, y/u^3) ∘ tau_k with c = ku
+  (check 2). So B_z, transported to E by the isomorphism E^delta ≅ E over Q(u), is the
+  family paper's B_u. Under u ↦ -u it becomes -B_u.
+- Coefficients: Sym^5 V_7(E^delta)(-2) = V_z ⊗ chi_delta^5 = V_z ⊗ chi_delta, and
+  likewise Sym^5 E^delta[7](-2) = M ⊗ chi_delta as étale sheaves on U'. Here chi_delta
+  is the character of the étale double cover U → U' (u^2 = delta).
+
+* Task 1: two eigenspaces at density one
+** Theorem (proved; imports listed)
+For z ∈ U'(Q) outside a set containing O(H^{3/2} log H) of the rationals of height <= H:
+1. AJ(A_z) is nonzero in H^1_f(Q, V_z), and M_z^{G_Q} = 0.
+2. AJ(B_z) is nonzero in H^1_f(Q, V_z ⊗ chi_{delta(z)}), and (M_z ⊗ chi)^{G_Q} = 0.
+3. delta(z) is not a square in Q, and with K_z = Q(sqrt delta(z)) one has
+   dim H^1_f(K_z, V_z) >= 2. The classes Res AJ(A_z) and Res AJ(B_z) lie in the two
+   eigenspaces of Gal(K_z/Q). B_z is moved to E_z^5 over K_z by the isomorphism
+   E^delta ≅ E.
+
+** Proof
+(a) Global classes. Smooth proper base change and the projected Leray argument of
+sec:density, applied on U' to E^5_{U'} and (E^delta_{U'})^5, give
+alpha ∈ H^1_et(U', M) and beta ∈ H^1_et(U', M ⊗ chi). Their specializations at
+z ∈ U'(Q) are the residual classes of AJ(A_z) and AJ(B_z).
+
+(b) Finite group. Take the image G of pi_1(U') → (M_* ⊕ M_*) ⋊ (GL(M_*) × {±1}),
+g ↦ (alpha(g), beta(g), rho(g), chi(g)). The group acts on the second summand through
+chi·rho.
+
+(c) Seed. z = -11 lies in U'(Q) and delta(-11) = 49 (check 3), so chi is trivial on
+the decomposition image D ⊂ G of the seed. On D, alpha restricts to the residual class
+of A_7 and beta to that of ±B_7. These are the fibre 176c2 classes, with graph values
+3 ≠ 0 at 97 and 1 ≠ 0 at 23 (imported, [Rudd, Prop. 3.9]). So alpha ≠ 0 in
+H^1(G, M_*) and beta ≠ 0 in H^1(G, M_* ⊗ chi). D contains the image of Frob_5 of the
+seed fibre, with chi = 1 there and det(1 - F_5 | M) = 1 mod 7 (imported,
+[Rudd, check after Lemma 4.3]). Hence M_*^G = 0 and (M_* ⊗ chi)^G = 0.
+
+(d) Specialization. At z ∈ U'(Q) whose decomposition image is all of G, inflation is
+injective on H^1 by the same argument as sec:density, and the invariants vanish.
+Single-class form of lem:integral: if M'^{G_Q} = 0, then H^1(Q,T') is torsion-free, so
+a class with nonzero residue is nonzero in H^1(Q,V'). Full image also forces
+chi_delta(z) to be nontrivial, because chi is nontrivial on G. Indeed delta has a
+simple zero at z = 729/5, so chi is geometrically nontrivial. Hence delta(z) is not a
+square.
+
+(e) Local conditions. Away from 7, lem:away applies to E' = E_z and to E' = E_z^delta,
+which are elliptic curves over Q. At 7, E_z can have bad reduction of every type
+(check 4: z = 7, 49 give v_7(j) < 0; z = 12 is a ramified twist of a good curve;
+z = 1 has v_7(z+27) = 1). Each of these is a congruence condition of positive density,
+so lem:local does not extend to the z-line. Task 2 below covers all types.
+
+(f) Count. Apply the quantitative Hilbert irreducibility theorem of Cohen and Serre,
+in the form [Zywina, Thm 1.2] already imported in sec:density, to the finite cover of
+U' cut out by G. The specialization image is smaller than G for O(H^{3/2} log H) of the
+rationals z of height <= H. The complement of U' contributes O(1).
+
+(g) Over K_z. Since 2 is invertible in Q_7, restriction identifies H^1(Q, W) with the
+Gal(K/Q)-invariants of H^1(K, W). It is injective for W = V_z and for
+W = V_z ⊗ chi. It preserves the local finite conditions, since D_cris over a completion
+of K contains D_cris over Q_v. Over K, V_z ⊗ chi ≅ V_z, and the images of the two
+groups are the + and − eigenspaces of Gal(K/Q) acting on H^1_f(K, V_z). ∎
+
+** Fricke shortcut (proved, same imports)
+From the definitions, A_{729/z} = phi_{w*} X_w and B_z = tau_{k*} X_w. These are the same
+half-trace X_w on R_w^5, as in the first identity of prop:fricke-exchange. So
+psi := phi_w ∘ tau_k^{-1}: E_z^delta → E_{729/z} is a 3-isogeny over Q with
+psi_* B_z = A_{729/z}. Degree 3 is prime to 7, so psi_* identifies V_z ⊗ chi with
+V_{729/z} and M_z ⊗ chi with M_{729/z}, preserving H^1_f. Item 2 at z is therefore
+item 1 at 729/z. With H(729/z) <= 729 H(z), the B-exceptions are the Fricke image of
+the A-exceptions and are again O(H^{3/2} log H). So HIT on (M, alpha) alone suffices.
+The combined cover of (b) gives the same bound with one cover.
+
+** What the theorem does not give
+Over Q, a single fibre E_z with delta(z) non-square has one class in each of two
+different Selmer groups, not rank 2 in one of them. Rank >= 2 over Q in H^1_f(Q, V_z)
+remains a u-line statement (delta a square). The Griffiths statement over
+K_z (independence of A_z and B_z on E_{z,K}^5 modulo algebraic equivalence) should
+follow from [Rudd, Prop. 5.3] run over K_z. This was *not checked* here: that
+proposition was not read in Stage 1.
+
+* Task 2: H^1_g = H^1_f at 7 for every reduction type
+** Lemma (proved, with the imports marked)
+Let E'/Q_7 be any elliptic curve and V = Sym^5 V_7(E')(-2). Then
+D_cris(V*(1))^{phi=1} = 0, so H^1_g(Q_7, V) = H^1_f(Q_7, V). Consequently, for every
+codimension-3 cycle Y on E'^5 over Q_7 with Pi Y = Y and zero geometric class, the
+étale Abel–Jacobi class of Y lies in H^1_f(Q_7, V). The same holds for E' replaced by a
+quadratic twist, i.e. for V ⊗ chi.
+
+** Proof
+1. V*(1) ≅ V. The Weil pairing argument of lem:away is a statement about Galois
+   representations and holds at p = 7 as well.
+2. Choose a finite Galois extension L/Q_7 over which E' has good or split
+   multiplicative reduction, with residue field of q = 7^f elements and maximal
+   unramified subfield L_0 [Silverman AEC, Prop. VII.5.4]. Then
+   D_cris(V) = D_cris,L(V)^{Gal(L/Q_7)} ⊂ D_cris,L(V), the latter with sigma-semilinear
+   phi over L_0. If phi x = x, then phi^f x = x, and phi^f is L_0-linear.
+3. Good reduction over L. D_cris(H^1_et) has phi^f with characteristic polynomial
+   X^2 - aX + q. This is the crystalline Weil statement for abelian schemes, imported
+   from Katz–Messing (secondary only, via Nekovář Banff (3.10)). Using
+   V_7(E') ≅ H^1(1), D_cris(Q_p(1)) with phi^f = q^{-1}, and D_cris(Q_p(-2)) with
+   phi^f = q^2, the eigenvalues of phi^f on D_cris,L(V) are alpha^i beta^{5-i} q^{-3}.
+   These are algebraic of complex absolute value q^{-1/2} ≠ 1.
+4. Split multiplicative over L. The Tate curve gives 0 → Q_7(1) → V_7(E') → Q_7 → 0
+   (imported, [Silverman Advanced, Ch. V]). This extension is the Kummer class of the
+   Tate parameter q_E, which has v(q_E) > 0. It is not crystalline, because
+   H^1_f(L, Q_p(1)) is the image of the units, O_L^* ⊗ Q_p, under Kummer theory
+   ([BK, Example 3.9] gives the dimension [L:Q_p] against [L:Q_p]+1 for H^1; the
+   identification with units is the standard one, not re-read in the OCR). So in
+   D_st,L(V_7 E') = L_0 e_0 + L_0 e_1 one has phi e_1 = p^{-1} e_1, phi e_0 = e_0 and
+   N e_0 = e_1 ≠ 0. D_st is a tensor functor on semistable representations and N acts
+   on Sym^5 as a derivation, N(e_0^i e_1^{5-i}) = i e_0^{i-1} e_1^{6-i}. In
+   characteristic 0 its kernel is L_0 e_1^5. So D_cris,L = D_st,L^{N=0} is the line
+   e_1^5 ⊗ t^2, and phi^f = q^{-5} q^2 = q^{-3} ≠ 1 there. (This matches the inertia
+   computation in lem:away with l = p.)
+5. In both cases D_cris(V)^{phi=1} = 0. Bloch–Kato [BK, Cor. 3.8.4 with Prop. 3.8]
+   gives dim H^1_g − dim H^1_f = dim D_cris(V*(1))^{phi=1} = 0 for V de Rham.
+6. AJ lands in H^1_g (imported). Raskind–Xarles Theorem 13: for X smooth projective
+   over a finite extension K of Q_p, the étale AJ map CH^j(X)_hom → H^1(K, H^{2j-1}(X̄, Z_l(j)))
+   has image in H^1_g. Apply it with X = E'^5, j = 3, l = p = 7. Pi is a map of
+   Galois representations, so it preserves H^1_g, and the class lands in
+   H^1_g(Q_7, V) = H^1_f(Q_7, V). ∎
+7. Potentially good shortcut (proved from Nizioł). Over L, E'^5 has a smooth projective
+   model, so Nizioł Thm 3.2 puts the class in H^1_f(L, ·). The kernel of
+   H^1(Q_7, V ⊗ B_cris) → H^1(L, V ⊗ B_cris) is H^1(Gal(L/Q_7), ·) of a Q_7-vector
+   space, which is 0. So the class is already in H^1_f(Q_7, V). No H^1_g is needed.
+   This is the descent step of Nekovář Banff (3.9).
+
+** Consequence for the family paper
+lem:local is replaced by: for every z ∈ U'(Q), A_z and B_z have Selmer classes
+(local conditions at 7 by the Lemma, elsewhere by lem:away). On the u-line nothing
+changes. The good-reduction lemma stays true and is simpler there.
+
+* Imported inputs (exact citations, read depth)
+| Source                                                                                  | Use                                                                    | Depth   | Access                                                                                                                                                                                                                                                                                   |
+|-----------------------------------------------------------------------------------------+------------------------------------------------------------------------+---------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Raskind–Xarles, On p-adic intermediate Jacobians, arXiv:math/0601401v1                  | Thm 13: AJ image in H^1_g, X smooth projective over finite K/Q_p       | partial | cache arXiv:math/0601401, sha256 8bd4d9ee905d93ee3fbc4ea98456b12e10dd39c41cd4f358f640630090d5fab2, fetched 2026-12-05; read §4 setup (K finite over Q_p, X smooth projective), Lemma 11, Remark 12, Theorem 13, Corollary 14. Theorem 13 is stated without proof, "essentially due to Faltings". Published TAMS version not read. |
+| Nekovář–Nizioł, Syntomic cohomology and p-adic regulators ..., arXiv:1309.7620v5        | Thm B / Thm 5.9: regulators factor through pst Selmer (proved backup)  | partial | cache arXiv:1309.7620, sha256 97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0; read abstract, §1.4 Theorem B, §2 Remarks 2.12–2.13 (H_st as pst Yoneda Ext), the statement of Thm 5.9. Passing from the K_0 Chern class c_3(O_Y) = ±2![Y] to the cycle AJ is the auditor's inference (Riemann–Roch without denominators), not checked in the source. |
+| Nekovář, p-adic Abel–Jacobi maps and p-adic heights (Banff), DOI 10.1090/crmp/024/18    | Thm 3.1, (3.2), (3.9) descent, (3.10) Katz–Messing pointer, H^1_st = H^1_g [Hy] | partial | cache sha256 848c3f085e1eafd82accd25160b9417edcf4f0db0b014806f3d4182f1f2e11cb; read §§2.2–2.5, §3.0–3.4, 3.6–3.10. Survey; its semistable case rests on the 1998 preprint [Ne 3].                                                                                                    |
+| Bloch–Kato, L-functions and Tamagawa numbers of motives, DOI 10.1007/978-0-8176-4574-8_9 | Cor. 3.8.4 (H^1_f/H^1_e ≅ D_cris/(1-phi)), Prop. 3.8 duality             | partial | cache sha256 ec89c6436c7e16580791eddd562c8c04a12442d8a8484f8ac75c5ea8dc04f5e5; OCR text, §3.8 (Lemma 3.8.1 to (3.8.5)), garbled. The H^1_g−H^1_f formula is assembled from Cor. 3.8.4 plus the exact-annihilator statement of Prop. 3.8 (auditor's assembly).                             |
+Secondary only: Katz–Messing (crystalline Weil), via Nekovář Banff (3.10). Imported
+unchanged from the family paper (not re-read): [Rudd, Prop. 3.9, Lemma 4.3 check],
+[Zywina, Thm 1.2], [Silverman AEC VII.5.4], [Silverman Advanced Ch. V], Nizioł Thm 3.2.
+Full-text count: 0 of 4 newly consulted sources.
+
+* Verification bundle
+- notes/C1364/verification/twist-and-seed.py, .txt, SHA256SUMS. Standard-library exact
+  arithmetic. These are polynomial identities over Q; no Ergodis CLI applies, which
+  follows the precedent of the family paper's fricke-hauptmodul.py.
+- Replay (repo root):
+  python3 -I notes/C1364/verification/twist-and-seed.py | cmp - notes/C1364/verification/twist-and-seed.txt
+- SHA-256: script ced8dbf00961432c2cf83b55baac840884c8ca480934d5cf34391fe55e026c14,
+  output 97419293a9da9fbf01fc578fa610bb9456dfb1d8c65bec7042b15d047edb590e.
+- Independent replay: check 1 restates the family paper's verified identity
+  "twisting factor = c^2" (fricke-hauptmodul.py, item 3) in z-line form; the two are
+  consistent by check 2.
+
+* ej + tt closeout
+- ej (done): the Fricke shortcut. The B-half is the A-half transported by Fricke, so
+  the two-system cover is a convenience, not a necessity. It also shows
+  V_z ⊗ chi_delta ≅ V_{729/z}: the twisted eigenspace at z is the untwisted Selmer group
+  of the Fricke partner. "Rank >= 2 over Q(sqrt delta)" therefore says
+  H^1_f(Q,V_z) >= 1 and H^1_f(Q,V_{729/z}) >= 1, i.e. one class on each of the two
+  3-isogeny classes of the Fricke pair.
+- ej (done): potentially good reduction needs no H^1_g. Only the potentially
+  multiplicative case uses Raskind–Xarles or Nekovář–Nizioł.
+- tt: rank 1 per eigenspace over Q for density one of X_0(3)(Q) is the
+  Shnidman–Sweeting shape (100% rank >= 1) one symmetric power up, now on the full
+  modular curve. The u-line rank-two statement is the square-delta slice of it.
+- tt (open, cheap successor): the root numbers w(Sym^5 E_z) and
+  w(Sym^5 E_z ⊗ chi_delta) on the z-line. If both are −1 for a positive proportion,
+  parity predicts odd rank in each eigenspace. Not computed here.
+
+* Mystery ledger
+| Feature                                                                    | Status                                                                                                                           |
+|----------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------|
+| Why the u-line has good reduction at 7 while the z-line has every type     | Settled: on the u-line, z, z+27 and d are 7-units because 5, 3 and 6 are non-squares mod 7. Arbitrary z hits all residues.       |
+| Seed delta(-11) = 49 = 7^2                                                 | Settled as bookkeeping: the seed must lie on the u-line image for both classes to be detected on one fibre. 7 here is u, not p. |
+| Twisted eigenspace equals the Fricke partner's Selmer group                | Settled (Fricke shortcut).                                                                                                       |
+| Griffiths independence over K_z                                            | Open: needs [Rudd, Prop. 5.3] read over K_z. Owner: a successor card on the lane.                                               |
+| Root numbers of both eigenspaces on the z-line                             | Open: computation, PARI on sample z. Owner: a successor card.                                                                    |
+Raskind–Xarles Theorem 13 has no proof in the source. The proved backup is
+Nekovář–Nizioł plus the Riemann–Roch step, which is an inference not checked in the
+source. A referee-grade fold-in should cite N–N Thm 5.9 with that step written out,
+or a published proof of Faltings' de Rham AJ statement.
+
+* Go / no-go
+Go for the family paper. Add a z-line section with the Theorem of Task 1, labelled
+with the imports above, and the general local lemma at 7. Write the H^1_g step with
+Nekovář–Nizioł Thm 5.9 as the primary citation and Raskind–Xarles Thm 13 as a pointer.
+Do not claim rank >= 2 over Q on the z-line.
