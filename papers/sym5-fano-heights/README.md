@@ -6,13 +6,13 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
-**We prove that for the elliptic curve 176c2 the ratio of the central second derivative of the symmetric-fifth-power L-function to the height determinant of two explicit Fano cycles agrees with 1/(2¹³·11³) to 44 digits.** The height computation is computer-assisted and uses no L-value. With $`R`$ the Beilinson–Bloch height determinant and $`\Omega`$ the primitive period,
+**We prove that for the elliptic curve 176c2 the central second derivative of the symmetric-fifth-power L-function, divided by twice the primitive period Ω and the Beilinson–Bloch height determinant R of two explicit Fano cycles, agrees with 1/(2¹³·11³) to 44 digits.** We compute the heights independently of the L-value by combining local intersections with continuation of the cycles’ normal functions.
 
 ```math
 q=\frac{L''(\mathrm{Sym}^5 E,3)}{2\Omega R},\qquad \left|\frac{q}{q_0}-1\right|<5.08\times10^{-45},\qquad q_0=\frac{1}{2^{13}\,11^{3}} .
 ```
 
-The height calculation covers both marked traces throughout the closed dyadic disk, including its two anchor limits. The displayed analytic bound uses the functional equation and the primitive period.
+The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator. In rational rank two the dual Selmer lattice has index five in the primal lattice. Under the realization and finiteness hypotheses, the exact formula at the candidate still requires equalities between cycle indices and group orders at odd primes as well as a volume and index relation at two. Rationality and exact equality remain open.
 
 > To our knowledge, this is the first numerical test of the Beilinson–Bloch leading-term prediction for a motive whose rational Hodge realization is simple and has level greater than one, in which the predicted complex central leading coefficient and the global height pairing on explicitly constructed homologically trivial cycles of codimension greater than one are evaluated independently.
 >
