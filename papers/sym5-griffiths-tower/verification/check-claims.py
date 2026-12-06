@@ -24,7 +24,7 @@ def read_json(name):
 def statements(text):
     result = {}
     for kind, body in re.findall(
-            r"\\begin\{(theorem|proposition|lemma)\}(.*?)\\end\{\1\}", text, re.S):
+            r"\\begin\{(theorem|proposition|lemma|corollary)\}(.*?)\\end\{\1\}", text, re.S):
         label, = re.findall(r"\\label\{([^}]+)\}", body)
         checked(label not in result, label)
         annotations = dict(re.findall(r"\\(uses|imports|coverage|evidence)\{([^}]+)\}", body))

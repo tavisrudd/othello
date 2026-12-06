@@ -8,6 +8,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\Q}{\mathbf Q}
 \newcommand{\Z}{\mathbf Z}
 \newcommand{\F}{\mathbf F}
@@ -27,20 +28,26 @@
 \maketitle
 \begin{abstract}
 We prove that the symmetric-fifth summand of the rational Griffiths group
-of the fifth power of the non-CM elliptic curve \(176\mathrm{c}2\) is
-infinite-dimensional over each of the base fields \(\overline{\Q}\) and
-\(\C\). We construct independent codimension-three cycles at depths
-\(3,6,9,\ldots\) in a tower of \(3\)-isogenies. The depth-\(N\) cycle is
-defined over a field of degree at most \(2\cdot3^N\) with solvable Galois
-closure. At two primes over \(23\), the same cycle has respectively nonzero
-and zero integral Abel--Jacobi localization. The nonzero value is
-imported from a companion paper, where it rests on a detector theorem and
-an exact computer enumeration. A Galois element fixing all earlier cycles
-exchanges the primes and moves the new class. Correspondences from
-\(E^m\) with \(m\le4\) carry homologically trivial cycles to classes with
-zero Abel--Jacobi image in this summand, so the span of the new classes
-meets the images of homologically trivial cycles on lower powers of the
-curve only in zero.
+of the fifth power of the non-CM elliptic curve \(176\mathrm{c}2\) over
+\(\overline{\Q}\) contains a subrepresentation of
+\(\operatorname{Gal}(\overline{\Q}/\Q)\) isomorphic to
+\(\Q\oplus\bigoplus_{j\ge1}U_{3j}\), which injects into the corresponding
+group over \(\C\); in particular both are infinite-dimensional. Here
+\(U_n\) is induced from a quadratic character of a number field of degree
+\(3^n\), and it is absolutely irreducible of dimension \(3^n\). The copy of
+\(U_n\) is spanned by the conjugates of one codimension-three cycle, a
+Fano-surface cycle carried along a tower of \(3\)-isogenies to depth
+\(n\), and the quadratic extension cut out by the character is the field
+of definition of its Griffiths class. The conjugates are separated by a
+Frobenius element at \(23\) that fixes every path of the tower but takes
+opposite signs on the quadratic characters of two sibling paths. The
+classes are nonzero because of a nonzero Abel--Jacobi localization at
+\(23\) imported from a companion paper, where it rests on a detector
+theorem and an exact computer enumeration. Correspondences from \(E^m\)
+with \(m\le4\) carry homologically trivial cycles to classes with zero
+Abel--Jacobi image in this summand, so the subrepresentation meets the
+images of such cycles only in zero. The construction also gives nonzero
+classes in \(H^1(\Q,\Sym^5V_7(E)(-2)\otimes U_n)\).
 \end{abstract}
 
 \section{Cycles on one elliptic fivefold}
@@ -57,7 +64,7 @@ symmetric fifth power of \(H^1(E)\) in degree five, and this paper
 studies the symmetric-fifth summand \(\Pi\Griff^3(E^5_k)_\Q\). Images
 under correspondences of homologically trivial cycles on \(E^m\),
 \(m\le4\), have zero Abel--Jacobi class there
-(Proposition~\ref{prop:lower-powers}). The surface cycle \(B\) is the reciprocal Fano cycle
+(Lemma~\ref{lem:lower-power-aj}). The surface cycle \(B\) is the reciprocal Fano cycle
 constructed in \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two
 Selmer Group for the Symmetric Fifth Power of an Elliptic
 Curve}~\cite{RuddSelmer}. We recall both constructions below. Write
@@ -65,32 +72,80 @@ Curve}~\cite{RuddSelmer}. We recall both constructions below. Write
 with these coefficients have integral \(7\)-adic Abel--Jacobi classes,
 which the argument needs before it passes to rational coefficients.
 
-\begin{theorem}\label{thm:tower}\coverage{absent}\uses{prop:moving,lem:griffiths,lem:torsion-free,lem:return,lem:transitive}\imports{geometry,detector}\evidence{crater,level}
-For every positive multiple \(N\) of three there is a homologically
-trivial cycle \(\beta_N=\Pi\beta_N\) on \(E^5\) with coefficients in
-\(\Z_{(7)}\), defined over a number field of degree at most \(2\cdot3^N\)
-with solvable Galois closure. The classes
-\[
-                 B,\quad\beta_3,\quad\beta_6,\quad\beta_9,\quad\ldots
-\]
-are linearly independent in \(\Pi\Griff^3(E^5_k)_{\Q}\) for
-\(k=\overline{\Q}\) and \(k=\C\).
+Put \(G_\Q=\operatorname{Gal}(\overline\Q/\Q)\) and
+\(V_E=\Sym^5V_7(E)(-2)\), where \(V_7(E)\) is the rational covariant Tate
+module. For a number field \(L\subset\overline\Q\) the \(7\)-adic
+Abel--Jacobi class of a homologically trivial cycle \(Y=\Pi Y\) on
+\(E^5_L\) lies in \(H^1(L,V_E)\)~\eqref{eq:projected-aj}. Restriction to a
+finite extension is injective on these groups, since its kernel is a
+\(\Q_7\)-vector space killed by the degree. Write \(\mathcal H\) for their
+union over all number fields \(L\subset\overline\Q\), on which \(G_\Q\) acts
+by conjugation. By Lemma~\ref{lem:griffiths} the classes define a
+\(G_\Q\)-equivariant linear map
+\(\AJ:\Pi\Griff^3(E^5_{\overline\Q})_\Q\to\mathcal H\).
+
+\begin{theorem}\label{thm:tower}\coverage{absent}\uses{lem:regular,lem:sign,lem:separation,lem:amplification,lem:return,lem:local-h1,lem:torsion-free,lem:griffiths,lem:transport}\imports{geometry,detector}\evidence{crater,level}
+For every positive multiple \(n\) of three there are number fields
+\(K_n\subset F_n\) with \([K_n:\Q]=3^n\) and \([F_n:K_n]=2\), both with
+solvable Galois closure, and a homologically trivial cycle
+\(\beta_n=\Pi\beta_n\) on \(E^5\) over \(F_n\) with coefficients in
+\(\Z_{(7)}\), with the following properties. Let
+\(\varepsilon_n:G_{K_n}\to\{\pm1\}\) be the character with kernel
+\(G_{F_n}\), and let \(U_n=\operatorname{Ind}_{G_{K_n}}^{G_\Q}\varepsilon_n\),
+a rational representation of dimension \(3^n\).
+\begin{enumerate}
+\item The \(\Q\)-span of the \(G_\Q\)-conjugates of \(\beta_n\) in
+  \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) is isomorphic to \(U_n\), and
+  \(U_n\) is absolutely irreducible. The map \(\AJ\) is injective on this
+  span, and the \(\Q_7\)-span of its image is isomorphic to
+  \(U_n\otimes\Q_7\).
+\item The stabilizer in \(G_\Q\) of the class of \(\beta_n\) is
+  \(G_{F_n}\). Hence every number field over which some cycle with the
+  Griffiths class of \(\beta_n\) is defined contains \(F_n\).
+\item The spans in~(1) and the line \(\Q B\) form a direct sum. Thus there
+  is a \(G_\Q\)-equivariant linear injection
+  \[
+   \Q\oplus\bigoplus_{j\ge1}U_{3j}\hookrightarrow
+   \Pi\Griff^3(E^5_{\overline\Q})_\Q,
+  \]
+  whose image through depth \(3j\) has dimension \((27^{j+1}-1)/26\). Its
+  composite with base change to \(\Pi\Griff^3(E^5_\C)_\Q\) is injective,
+  and \(\AJ\otimes\Q_7\) is injective on the \(\Q_7\)-span of its image.
+\end{enumerate}
 \end{theorem}
 
-The first new class is constructed over a field of degree at most \(54\).
-To construct it we follow a chain of \(3\)-isogenies with two possible
-local behaviours at \(23\). Modulo a fixed prime over \(23\) the tower
-parameters run through the cycle \(9,1,13\) of period three. Only at
-residue \(9\) does the construction specialize to the Fano surface of
-\(B\) with a nonzero local class: at residue \(1\) a marking reduces to
-the excluded value \(s=1\), and at residue \(13\) the local cohomology
-group is zero. This is why only depths divisible by three occur. One prime returns to the marked Fano surface
-of the original cycle \(B\). At the other the root elliptic curve has
-\(493\) points over \(\F_{23^2}\), forcing the entire local cohomology group
-to vanish. The Galois closure that defines the new cycle contains primes
-of both kinds over a common prime of the field defining all earlier cycles.
-Conjugation therefore distinguishes the new integral class from its
-translate. Global torsion-freeness preserves this distinction rationally.
+The linear independence of \(B,\beta_3,\beta_6,\ldots\) over
+\(\overline\Q\) and \(\C\), and hence the infinite dimension of both
+groups, follows at once (Corollary~\ref{cor:independence}). The first new
+class lives over the field \(F_3\) of degree \(54\).
+
+The cycle \(\beta_n\) is the Fano-surface cycle of the depth-\(n\) curve in
+a tower of \(3\)-isogenies, carried back to \(E\) by an isogeny. That
+curve becomes isomorphic to the required quotient of an isogenous curve
+only over a quadratic extension \(F_n\) of the field \(K_n\) of its path,
+so \(G_{K_n}\) acts on \(\beta_n\) by the sign \(\varepsilon_n\), the
+transport character (Lemma~\ref{lem:sign}). The \(3^n\) paths of depth
+\(n\) are permuted simply transitively by one element \(\tau\) of the
+\(3\)-adic image (Lemma~\ref{lem:regular}), and the conjugates of
+\(\beta_n\) are, up to sign, the cycles transported along these paths.
+Under the multiquadratic Galois group over the \(3^{n+1}\)-division field
+of the curve at the root of the tower, each lies in the eigenline of its own transport character, and the whole
+problem is to show that these \(3^n\) characters are distinct. Since
+\(\langle\tau\rangle\) is a cyclic \(3\)-group, it suffices that its
+element of order three, which fixes the path to depth \(n-1\) and permutes
+the three final steps, moves the character; a nonzero eigenvector then
+spans an absolutely irreducible induced representation
+(Lemma~\ref{lem:amplification}). A Frobenius element at \(23\) moves it
+(Lemma~\ref{lem:separation}). A power of it acts trivially on the
+\(3\)-power torsion, yet on the returning branch the tower curve and its
+target both have Frobenius trace \(3\), while on a sibling branch, over
+\(\F_{529}\), they have traces \(37\) and \(-37\). Finally, the class of
+\(\beta_n\) is nonzero because at a prime over \(23\) the construction
+specializes to the Fano surface of \(B\), whose local class is the
+imported nonzero value, and global cohomology is torsion-free. Modulo a
+fixed prime over \(23\) the tower parameters run through the cycle
+\(9,1,13\) of period three, and only residue \(9\) gives a nonzero local
+class; this is why only depths divisible by three occur.
 
 \paragraph{Dependencies.}
 Table~\ref{tab:dependencies} separates what is proved here from what is
@@ -152,7 +207,8 @@ Return chain, sibling counts, finite inputs of the \(3\)-adic image
  & Lemmas~\ref{lem:crater}, \ref{lem:sibling}, Prop.~\ref{prop:level}
  & proved here from exact finite computations
    (Appendix~\ref{app:evidence})\\
-Local and global cohomology, tower, independence, lower powers
+Local and global cohomology, tower, transport characters, Galois-module
+structure, corollaries
  & Sections~\ref{sec:local}--\ref{sec:independence}
  & proved here from cited classical results\\
 \bottomrule
@@ -216,12 +272,15 @@ height~\cite[Theorem~C, Theorem~13.2 and Remark~13.6]{ShnidmanSweeting}.
 Their classes are Ceresa classes pulled back along a \(2\)-isogeny tower,
 separated by Nori's character eigenspaces for quadratic twists and a
 norm computation. This paper follows their idea of moving one cycle
-along an isogeny tower of a fixed curve. Here the curve is the single
-curve \(176\mathrm{c}2\), the variety is \(E^5\), the cycles have
-codimension three and lie in the symmetric-fifth summand, and the tower
-consists of \(3\)-isogenies, so the comparison of conjugate localizations
-at \(23\) replaces the quadratic characters.
-Proposition~\ref{prop:lower-powers} shows that correspondences from
+along an isogeny tower of a fixed curve, and its classes are likewise
+separated by quadratic characters. Here the curve is the single curve
+\(176\mathrm{c}2\), the variety is \(E^5\), the cycles have codimension
+three and lie in the symmetric-fifth summand, and the tower consists of
+\(3\)-isogenies. The quadratic characters are the transport characters
+of the paths of the tower, a Frobenius element at \(23\) shows that they
+are distinct, and the classes of one depth span an irreducible induced
+representation of dimension \(3^n\).
+Lemma~\ref{lem:lower-power-aj} shows that correspondences from
 \(E^m\), \(m\le4\), applied to homologically trivial cycles have zero
 Abel--Jacobi image in the symmetric-fifth summand. So Griffiths classes
 on \(E^3\) or another lower power, such as theirs, cannot be carried to
@@ -233,10 +292,9 @@ cycles over a fixed number field have finite rank modulo rational
 equivalence~\cite{Beilinson87,Bloch84}. If they hold, no infinite
 independent family of Griffiths classes is defined over a single number
 field. This alone does not force minimal fields of definition of
-unbounded degree. The fields constructed here do have unbounded degree:
-the field over which \(\beta_N\) is constructed contains a subfield of degree
-\(3^N\). We do not determine minimal fields of definition of the
-\(\beta_N\) or of their Griffiths classes.
+unbounded degree. Here the field of definition of the Griffiths class of
+\(\beta_n\) is exactly \(F_n\), of degree \(2\cdot3^n\)
+(Theorem~\ref{thm:tower}(2)).
 
 \input{imported-geometry}
 \input{local-classes}
@@ -254,8 +312,8 @@ paper's repository. The first, \texttt{tower23.py}, enumerates
 \(\F_{23}\) and \(\F_{529}=\F_{23}[i]/(i^2+1)\), tests all \(529\)
 candidate roots of each modular cubic, and counts points; it establishes
 the root tables and point counts of Lemmas~\ref{lem:crater}
-and~\ref{lem:sibling} and the mod-seven eigenvalues used in
-Lemma~\ref{lem:sibling}. The second, \texttt{independent\_replay.py},
+and~\ref{lem:sibling}, which Lemma~\ref{lem:separation} uses through the
+Frobenius traces \(3\) and \(37\). The second, \texttt{independent\_replay.py},
 recomputes the chain and the sibling counts with separate field
 arithmetic and a different irreducible quadratic. The third,
 \texttt{serre-level.py}, recomputes the finite inputs of

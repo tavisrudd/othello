@@ -107,6 +107,35 @@
     "pinpoint": "§1.2, Proposition 8",
     "used": "An abelian scheme over the discrete valuation ring is the Néron model of its generic fibre."
   },
+  "nos": {
+    "citation": "SerreTate",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "The 7-adic Tate module is used over finite extensions of Q_23.",
+        "requirement": "The Tate module is taken at a prime different from the residue characteristic."
+      },
+      {
+        "aspect": "Framing",
+        "matched": "Each curve has an integral Weierstrass model with nonsingular reduction, or is isogenous over the local field to a curve with good reduction, which has good reduction by the same criterion.",
+        "requirement": "Good reduction means that the Néron model is an abelian scheme."
+      }
+    ],
+    "pinpoint": "Theorem 1",
+    "used": "An elliptic curve with good reduction over a finite extension of Q_23 has unramified 7-adic Tate module; hence a quadratic character relating two such curves is unramified and is determined by their Frobenius traces when these are nonzero."
+  },
+  "seesaw": {
+    "citation": "Mumford",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Both factors are the elliptic curve R over the algebraic closure of Q.",
+        "requirement": "One factor is a complete variety, and the varieties are over an algebraically closed field."
+      }
+    ],
+    "pinpoint": "§5, the seesaw theorem",
+    "used": "A line bundle on R × R that is trivial on every fibre R × {x} and on {O} × R is trivial; applied to the divisor Γ_[−1] + Δ − 2(O × R) − 2(R × O)."
+  },
   "smoothness": {
     "citation": "RuddSelmer",
     "conventions": [

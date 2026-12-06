@@ -3,8 +3,9 @@
 The local argument uses two features of good reduction. Integral cohomology is
 controlled by Frobenius invariants, while the direct cycle specializes with its
 full proper-pushforward multiplicity. The returning branch then inherits a
-nonzero class from the original cycle; the two sibling branches have zero local
-cohomology. Only localizations at primes different from \(7\) enter. Since
+nonzero class from the original cycle; the sibling branches enter only through
+a point count, which Lemma~\ref{lem:separation} compares with that of a
+curve isogenous to \(E\). Only localizations at primes different from \(7\) enter. Since
 \(E\) has good reduction at \(7\), the rational classes of cycles on \(E^5\)
 satisfy the crystalline local condition of Bloch and Kato~\cite{BlochKato} at
 primes over \(7\), by Nizio{\l}'s theorem~\cite[Theorem~3.2]{Niziol}; see
@@ -129,42 +130,26 @@ $729/t$ gives
 over $x\in\F_{23}$, with the point at infinity, gives the indicated count.
 \end{proof}
 
-\begin{lemma}\label{lem:sibling}\coverage{absent}\uses{lem:local-h1,lem:crater}\imports{geometry}\evidence{crater}
+\begin{lemma}\label{lem:sibling}\coverage{absent}\uses{lem:crater}\imports{geometry}\evidence{crater}
 The two nonrational roots of $g_{13}$ modulo $23$ are $3\pm7i$ in
 $\F_{529}$, where $i^2=-1$. At either root $t'$ the model
-\eqref{eq:root-model} is nonsingular and has $493$ points over $\F_{529}$.
-Consequently, if $L/\Q_{23}$ has residue field $\F_{529}$ and $R/L$ has
-good reduction isomorphic to this model, then $H^1(L,T_R)=0$.
+\eqref{eq:root-model} is nonsingular and has $493$ points over
+$\F_{529}$, so its Frobenius trace over $\F_{529}$ is $37$.
 \end{lemma}
 \begin{proof}
 For $y^2=x^3+Ax+B$, the count is
-$530+\sum_{x\in\F_{529}}\chi(x^3+Ax+B)$, with $\chi(0)=0$. The Frobenius trace is $37$, so its eigenvalues
-on $R[7]$ are $3$ and $6$. On $T_R/7T_R$ they are
-$3^a6^{5-a}529^{-2}$ for $0\le a\le5$, namely $3,5,6$ each twice. None is
-$1$; Lemma~\ref{lem:local-h1} applies.
+$530+\sum_{x\in\F_{529}}\chi(x^3+Ax+B)$, with $\chi(0)=0$, and the trace
+is $530-493=37$.
 \end{proof}
 
-\paragraph{Where the local groups vanish.}
-Lemma~\ref{lem:sibling} is a statement about the displayed root model,
-not about its \(j\)-invariant. The quadratic twist of the
-\(493\)-point model has Frobenius trace \(-37\) and \(530+37=567=3^4\cdot7\)
-points over \(\F_{529}\). Its Frobenius eigenvalues on \(R[7]\) are
-\(1\) and \(4\), so on \(T_R/7T_R\) they are \(4^{6-a}\) for
-\(0\le a\le5\), and the eigenvalue \(1\) occurs twice; by
-Lemma~\ref{lem:local-h1} its local group is nonzero. The argument
-therefore applies the count only to the curve that carries the class.
-The direct cycle \(X_t\) of Definition~\ref{def:direct-cycle} lies on
-\(R_t^5\), given by the integral equation~\eqref{eq:root-model}, also
-when its markings are not rational. At the sibling prime this equation
-reduces to the \(493\)-point model, and the local class vanishes there
-before any quadratic extension is made to transport \(X_t\) to \(E\); a
-zero class stays zero under restriction and isomorphism. Transporting
-first to an isogenous curve defined over the same field could replace
-the root model by its twist, and the vanishing would fail.
+The count is a statement about the displayed root model, not about its
+\(j\)-invariant: its quadratic twist by the nontrivial unramified
+character has trace \(-37\). Lemma~\ref{lem:separation} uses exactly this
+difference.
 
-The same count explains the residue \(13\) of Lemma~\ref{lem:crater}.
-There the root model has \(27\) points over \(\F_{23}\), trace \(-3\),
-and Frobenius eigenvalues \(5\) and \(6\) on \(R[7]\); on
+\paragraph{Why only depths divisible by three.}
+At the residue \(13\) of Lemma~\ref{lem:crater} the root model has \(27\)
+points over \(\F_{23}\), trace \(-3\), and Frobenius eigenvalues \(5\) and \(6\) on \(R[7]\); on
 \(T_R/7T_R\) they are \(3,5,6\), each twice, so
 \(H^1(\Q_{23},T_R)=0\) and the localization at the returning prime
 vanishes. At residue \(1\) one marking reduces to \(s=1\), where the

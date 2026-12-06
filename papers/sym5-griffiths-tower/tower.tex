@@ -1,4 +1,4 @@
-\section{The isogeny tower and its first return}
+\section{The isogeny tower and its first return}\label{sec:tower}
 
 Write \(E'=E_w\) and \(C_w=\ker\widehat\phi_w\), so
 \(E'/C_w\simeq R_w\simeq E\) over \(\Q\). We shall use the exact depth at
@@ -99,38 +99,181 @@ extension of degree prime to three. Multiplying the successive degrees
 gives \([K_n:\Q]=3^n\).
 \end{proof}
 
-Over \((K_{n-1})_{P_{n-1}}\) the same monic cubic has one linear factor
-and one unramified quadratic factor, by its squarefree reduction. They
-give two primes of \(K_n\) above \(P_{n-1}\): the chosen \(P_n\) and a
-prime \(Q_n\) with unramified quadratic completion.
-For \(3\mid n\), Lemmas~\ref{lem:return} and~\ref{lem:sibling} give
-\begin{equation}\label{eq:local-pair}
-  \operatorname{loc}_{P_n}\cl(X_{t_n})\ne0,\qquad
-  \operatorname{loc}_{Q_n}\cl(X_{t_n})=0.
-\end{equation}
-At \(Q_n\) the equation for \(R_{t_n}\) is integral and reduces to the
-very model counted in Lemma~\ref{lem:sibling}. This proves the second
-identity over \(K_n\), before any quadratic extension used for transport.
 
+Over \((K_{n-1})_{P_{n-1}}=\Q_{23}\) the same monic cubic has one linear
+factor and one irreducible quadratic factor, by its squarefree reduction
+in Lemma~\ref{lem:crater}. The linear factor gives \(P_n\); the roots of
+the quadratic factor generate the unramified quadratic extension
+\(\Q_{529}\) of \(\Q_{23}\). For \(3\mid n\) the parameter \(t_{n-1}\) has
+residue \(13\), so these two roots reduce to \(3\pm7i\).
+
+\subsection{Transport and the tower classes}
 The subgroup \(\mathcal C_{n+1}\) is \(K_n\)-rational, so write
 \(q_{n+1}:E'\to E'/\mathcal C_{n+1}\) for its quotient isogeny.
-This quotient and \(R_{t_n}\) have the same non-CM \(j\)-invariant.
-They are therefore isomorphic by some \(\iota_n\) from \(R_{t_n}\) over
-\(F_n=K_n(\sqrt{\Delta_n})\), for \(\Delta_n\in K_n^\times\).
+This quotient and \(R_{t_n}\) have the same non-CM \(j\)-invariant, so
+there is an isomorphism \(\iota_n:R_{t_n}\to E'/\mathcal C_{n+1}\) over
+\(\overline\Q\), unique up to sign. For \(g\in G_{K_n}\) the conjugate
+\(g\iota_n\) is again such an isomorphism, so
+\(g\iota_n=\varepsilon_n(g)\,\iota_n\) for a character
+\(\varepsilon_n:G_{K_n}\to\{\pm1\}\), the \emph{transport character}. Let
+\(F_n\) be the fixed field of its kernel. Then
+\(F_n=K_n(\sqrt{\Delta_n})\) for some \(\Delta_n\in K_n^\times\),
+\([F_n:K_n]\le2\), and \(\iota_n\) is defined over \(F_n\).
 Composing \(\iota_n\) with \(\widehat q_{n+1}\), then with
 \(\widehat\phi_w:E'\to R_w\) and \(\kappa:R_w\to E\), gives an isogeny
-\(\psi_n:R_{t_n}\to E\) of degree \(3^{n+2}\). For positive multiples
-of three define
+\(\psi_n:R_{t_n}\to E\) over \(F_n\) of degree \(3^{n+2}\). For positive
+multiples of three define
 \[
- \beta_n=\Pi(\psi_n^{\times5})_* X_{t_n},\qquad \beta_0=B,\qquad F_0=\Q.
+ \beta_n=\Pi(\psi_n^{\times5})_* X_{t_n},\qquad \beta_0=B.
 \]
-The degree of \(F_n\) is at most \(2\cdot3^n\); its normal closure lies
-in a multiquadratic extension of \(\widetilde K_n\) and is solvable.
-In summary, \(K_n=\Q(t_1,\ldots,t_n)\) has degree \(3^n\), with normal
-closure \(\widetilde K_n\subset\Q(E'[3^{n+1}])\), and \(\beta_n\) is
-defined over \(F_n\supset K_n\), of degree at most two over \(K_n\). The
-proof of Proposition~\ref{prop:moving} adds two auxiliary fields \(D\)
-and \(L\).
-The degree of \(\psi_n\) is a \(7\)-adic unit. Its induced map on the
-projected lattices is an isomorphism, and carries the restriction of
-\(\cl(X_{t_n})\) to \(\cl(\beta_n)\).
+The degree of \(\psi_n\) is a \(7\)-adic unit, so by
+Lemma~\ref{lem:transport} its induced map on the projected lattices is an
+isomorphism carrying the restriction of \(\cl(X_{t_n})\) to
+\(\cl(\beta_n)\).
+
+Put \(M_n=\Q(E'[3^{n+1}])\), which contains \(\widetilde K_n\) by
+Lemma~\ref{lem:transitive}, and let \(L_n\) be the compositum of \(M_n\)
+with the normal closure of \(F_n\). The conjugates of \(\Delta_n\) lie in
+\(\widetilde K_n\), so \(L_n\) is obtained from \(M_n\) by adjoining their
+square roots. Thus \(L_n/\Q\) is finite and Galois with solvable group,
+and \(\operatorname{Gal}(L_n/M_n)\) is an elementary abelian \(2\)-group.
+For \(g\in\operatorname{Gal}(L_n/\Q)\) and a character \(\chi\) of
+\(\operatorname{Gal}(L_n/M_n)\) write
+\(\chi^g(\eta)=\chi(g^{-1}\eta g)\). Since \(M_n\supset K_n\), the
+restriction of \(\varepsilon_n\) is such a character; for \(g\) carrying
+\(K_n\) to \(gK_n\), the character \(\varepsilon_n^{g}\) is the transport
+character of the conjugate path, that of \(g\iota_n\) over \(gK_n\).
+
+\subsection{The Galois action on the tower classes}
+Three properties of this action prove the main theorem. The first is a
+consequence of the size of the \(3\)-adic image.
+
+\begin{lemma}\label{lem:regular}\coverage{absent}\uses{prop:level,lem:transitive}
+Let \(n\ge1\). There is \(\tau\in\operatorname{Gal}(L_n/\Q)\) of order
+\(3^n\) such that \(\tau^a\), for \(0\le a<3^n\), represent the cosets of
+\(\operatorname{Gal}(L_n/K_n)\), and such that
+\(\sigma=\tau^{3^{n-1}}\) fixes \(K_{n-1}\) pointwise and moves \(t_n\).
+\end{lemma}
+\begin{proof}
+Choose a basis \(e_1,e_2\) of \(T_3(E')\) with
+\(\mathcal C_{n+1}=\langle e_1\bmod 3^{n+1}\rangle\); then
+\(C_w=3^n\mathcal C_{n+1}\) is spanned by \(e_1\bmod3\). By the proof of
+Lemma~\ref{lem:transitive}, paths of depth \(n\) extending
+\(E'\to E'/C_w\) correspond to cyclic subgroups of order \(3^{n+1}\)
+containing \(C_w\), and \(K_n\) is the fixed field of the stabilizer of
+\(\mathcal C_{n+1}\). Such a subgroup has a unique generator of the form
+\(e_1+3ae_2\) modulo \(3^{n+1}\), with \(a\in\Z/3^n\); write
+\(\mathcal C(a)\) for the subgroup it generates, so that there are \(3^n\)
+of them and \(\mathcal C(0)=\mathcal C_{n+1}\).
+
+The matrix \(u=\left(\begin{smallmatrix}1&0\\3&1\end{smallmatrix}\right)\)
+lies in \(1+3M_2(\Z_3)\), hence in the Galois image by
+Proposition~\ref{prop:level}. It sends \(e_1+3ae_2\) to
+\(e_1+3(a+1)e_2\), so \(u\mathcal C(a)=\mathcal C(a+1)\), and its image
+\(\bar u\in\operatorname{Gal}(M_n/\Q)\) has order \(3^n\). Lift \(\bar u\)
+to \(g\in\operatorname{Gal}(L_n/\Q)\). Then \(g^{3^n}\) lies in the
+elementary abelian \(2\)-group \(\operatorname{Gal}(L_n/M_n)\), so
+\(g^{2\cdot3^n}=1\), and \(\tau=g^{3^n+1}\) maps to \(\bar u\) and has order
+\(3^n\). The elements \(\tau^a\) carry \(\mathcal C(0)\) to the \(3^n\)
+distinct subgroups \(\mathcal C(a)\), so they represent the cosets of its
+stabilizer \(\operatorname{Gal}(L_n/K_n)\). Finally \(\sigma\) acts on
+\(T_3(E')\) by \(u^{3^{n-1}}\equiv1\pmod{3^n}\). It therefore fixes every
+subgroup of \(E'[3^n]\), hence the path to depth \(n-1\) and \(K_{n-1}\),
+while \(\sigma\mathcal C(0)=\mathcal C(3^{n-1})\ne\mathcal C(0)\).
+\end{proof}
+
+The second property says that over \(K_n\) the only effect of
+conjugation on \(\beta_n\) is the sign of the transport.
+
+\begin{lemma}\label{lem:sign}\coverage{absent}\imports{geometry,seesaw}
+Let \(n\) be a positive multiple of three and \(g\in G_{K_n}\). Then
+\(g\beta_n=\varepsilon_n(g)\beta_n\) in
+\(\operatorname{CH}^3(E^5_{\overline\Q})\otimes\Z_{(7)}\), and
+\(g\cl(\beta_n)=\varepsilon_n(g)\cl(\beta_n)\).
+\end{lemma}
+\begin{proof}
+The cycle \(X_{t_n}\) and the isogenies \(\widehat q_{n+1}\),
+\(\widehat\phi_w\) and \(\kappa\) are defined over \(K_n\), so
+\(g\psi_n=\psi_n\circ[\varepsilon_n(g)]\) and
+\(g\beta_n=\Pi(\psi_n^{\times5})_*([\varepsilon_n(g)]^{\times5})_*X_{t_n}\).
+It suffices to show that \(([-1]^{\times5})_*Y=-Y\) for every cycle
+\(Y=\Pi Y\) on \(R^5\), where \(R\) is an elliptic curve over
+\(\overline\Q\) with origin \(O\).
+
+On \(R\times R\) let
+\(D=\Gamma_{[-1]}+\Delta_R-2(O\times R)-2(R\times O)\). Its restriction to
+\(R\times\{x\}\) is the divisor \((-x)+(x)-2(O)\) on \(R\), which is
+principal by Abel's theorem; for \(x=O\) the term \(R\times O\) restricts to
+the trivial bundle. Its restriction to \(\{O\}\times R\) is
+\((O)+(O)-2(O)=0\), the term \(O\times R\) again contributing the trivial
+bundle. By the seesaw theorem~\cite[\S5]{Mumford} \(D\) is principal. As
+correspondences, \(\Gamma_{[-1]}\circ\pi_1=(1\times[-1])_*\pi_1
+=\Gamma_{[-1]}-O\times R-R\times O\), which is therefore \(-\pi_1\) in
+\(\operatorname{CH}^1(R\times R)\). Since \([-1]^{\times5}\) commutes with
+permutations of the factors, \(\Gamma_{[-1]^{\times5}}\circ\Pi\) is the
+alternating average~\eqref{eq:tower-projector} applied to
+\((\Gamma_{[-1]}\circ\pi_1)^{\otimes5}=-\pi_1^{\otimes5}\), that is,
+\(-\Pi\). Hence \(([-1]^{\times5})_*Y=-Y\). The statement for classes follows from
+\(\cl(gY)=g\cl(Y)\).
+\end{proof}
+
+The third property is the arithmetic input. Write
+\(N_n=\operatorname{Gal}(L_n/M_n)\). Distinctness of transport characters
+is detected at \(23\): two elliptic curves with good reduction which become
+isomorphic over a quadratic extension differ by an unramified twist, and the
+twist is read off from Frobenius traces.
+
+\begin{lemma}\label{lem:separation}\coverage{absent}\uses{lem:regular,lem:crater,lem:sibling,lem:return}\imports{nos}\evidence{crater}
+Let \(n\) be a positive multiple of three and \(\sigma\) as in
+Lemma~\ref{lem:regular}. There is \(\eta\in N_n\) with
+\(\varepsilon_n(\eta)=1\) and \(\varepsilon_n^{\sigma}(\eta)=-1\).
+\end{lemma}
+\begin{proof}
+Let \(k\) be a finite extension of \(\Q_{23}\) with residue field
+\(\F_q\), let \(R,R'\) be elliptic curves over \(k\) with good reduction,
+and let \(\iota:R\to R'\) be an isomorphism over \(\overline k\) with
+\(g\iota=\psi(g)\iota\) for a character \(\psi\) of \(G_k\). Then
+\(\iota\) identifies \(V_7(R)\) with \(V_7(R')\otimes\psi\). Both Tate
+modules are unramified by the criterion of N\'eron, Ogg and
+Shafarevich~\cite[Theorem~1]{SerreTate}, so \(\psi\) is unramified, and
+the traces of Frobenius satisfy \(a_q(R)=\psi(\mathrm{Fr}_q)a_q(R')\).
+If \(a_q(R')\ne0\), this determines \(\psi\).
+
+Choose a prime \(\mathfrak P\) of \(L_n\) over \(P_n\), and
+\(\mathrm{Fr}\) in its decomposition group inducing the \(23\)-power map on
+the residue field. Since \((K_n)_{P_n}=\Q_{23}\), the decomposition group
+lies in \(\operatorname{Gal}(L_n/K_n)\). The field \(M_n\) is unramified at
+\(23\), because \(E'\) has good reduction there, and \(a_{23}(E')=a_{23}(E)=3\)
+by Lemma~\ref{lem:crater}. So \(\mathrm{Fr}\) acts on \(E'[3]\) with
+characteristic polynomial \(X^2-3X+23\equiv(X-1)(X+1)\pmod 3\), and
+\(\mathrm{Fr}^2\equiv1\pmod 3\) on \(T_3(E')\). Since
+\((1+3^mA)^3\in1+3^{m+1}M_2(\Z_3)\) for \(m\ge1\),
+\(\eta=\mathrm{Fr}^{2\cdot3^n}\) acts trivially on \(E'[3^{n+1}]\), that
+is, \(\eta\in N_n\).
+
+The value \(\varepsilon_n(\eta)\) is that of the local transport character
+of \(R_{t_n}\) and \(E'/\mathcal C_{n+1}\) over \((K_n)_{P_n}=\Q_{23}\).
+By Lemma~\ref{lem:return} and Lemma~\ref{lem:crater}, \(R_{t_n}\) has good
+reduction \(R_9\), with \(21\) points and trace \(3\); the quotient is
+isogenous to \(E'\) over \(\Q_{23}\), so it has good reduction and trace
+\(3\). Hence the local character is trivial and \(\varepsilon_n(\eta)=1\).
+
+The value \(\varepsilon_n^{\sigma}(\eta)\) is that of the transport
+character of \(\sigma\iota_n:R_{\sigma t_n}\to E'/\sigma\mathcal C_{n+1}\)
+over the completion of \(\sigma K_n=K_{n-1}(\sigma t_n)\) at
+\(\mathfrak P\). In the embedding of \(L_n\) into \(\overline\Q_{23}\)
+given by \(\mathfrak P\), the field \(K_{n-1}\) goes to \(\Q_{23}\) and
+\(t_n\) to the root of residue \(9\). The conjugate \(\sigma t_n\ne t_n\) is
+another root of the same cubic, of residue \(3\pm7i\), so the completion
+is \(\Q_{529}\). There \(R_{\sigma t_n}\) has good reduction to the model
+of Lemma~\ref{lem:sibling}, with \(493\) points over \(\F_{529}\) and
+trace \(37\), while \(E'/\sigma\mathcal C_{n+1}\) is isogenous to \(E'\),
+with trace \(a_{23}(E')^2-2\cdot23=-37\) over \(\F_{529}\). The local
+character is therefore the nontrivial unramified character of
+\(\Q_{529}\). The element \(\mathrm{Fr}^2\) fixes \(\Q_{529}\) and induces its
+Frobenius, so
+\(\varepsilon_n^{\sigma}(\eta)=(-1)^{3^n}=-1\).
+\end{proof}
+
+The proof needs only that the two transport characters, not \(L_n\),
+are unramified at \(\mathfrak P\).

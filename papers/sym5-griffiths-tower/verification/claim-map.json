@@ -1,4 +1,61 @@
 {
+  "cor:independence": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "647e27e6cd7e997b170699c9b3fdc8cb0f3422a22372e9e3a6cfe51c30eab413",
+    "uses": [
+      "thm:tower"
+    ]
+  },
+  "cor:lower-powers": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "168c9da80319e996bf22b979dcaa29eada4bd187433bba1614578a3a2de85059",
+    "uses": [
+      "lem:lower-power-aj",
+      "thm:tower",
+      "lem:griffiths"
+    ]
+  },
+  "cor:multiquadratic": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "b122b49a2ae02a67a74714a9cab352b3ad001a241a9515805f865c4389f369da",
+    "uses": [
+      "lem:regular",
+      "lem:separation"
+    ]
+  },
+  "cor:shapiro": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "b5fe38687b8025488edd86e6caa87805c23f9a3a54faf28599f2da6c83561bc0",
+    "uses": [
+      "thm:tower",
+      "lem:sign"
+    ]
+  },
+  "lem:amplification": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "91af220a6d308787905a0816baa45c85fb8084bd9bca2398e2c694b1ed28fe17",
+    "uses": []
+  },
   "lem:crater": {
     "coverage": "absent",
     "declarations": [],
@@ -34,6 +91,15 @@
     "statement_sha256": "d3af562b5a2de2289b77c81197215824e2d5c1de72a1d2249a890734831804c3",
     "uses": []
   },
+  "lem:lower-power-aj": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "f493de6c6caeb4ce0d1a1511f50ce6ed28b3ffe7741660bf66f483f24e3fea4e",
+    "uses": []
+  },
   "lem:moduli": {
     "coverage": "absent",
     "declarations": [],
@@ -45,6 +111,18 @@
     "kind": "lemma",
     "statement_sha256": "75faabc4d727661fbccde511b6ad67b9b2d26948eab83d68dfa73f59ee84a8cc",
     "uses": []
+  },
+  "lem:regular": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "3613c815e9fbd4f0b00e8e4c09eaab7442fb47b8ea5ca7a6a72a53f409d9216e",
+    "uses": [
+      "prop:level",
+      "lem:transitive"
+    ]
   },
   "lem:residual-image": {
     "coverage": "absent",
@@ -74,6 +152,24 @@
       "lem:transport"
     ]
   },
+  "lem:separation": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "crater"
+    ],
+    "imports": [
+      "nos"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "4ff4d1fb30987d0df1e71467790306fd4e4fb800b41fd59d145a93b244c73e2e",
+    "uses": [
+      "lem:regular",
+      "lem:crater",
+      "lem:sibling",
+      "lem:return"
+    ]
+  },
   "lem:sibling": {
     "coverage": "absent",
     "declarations": [],
@@ -84,11 +180,22 @@
       "geometry"
     ],
     "kind": "lemma",
-    "statement_sha256": "551b6095f9da47dc0c8298db1e1c8b008315979bfcb39135ea7a2fb34715ede8",
+    "statement_sha256": "e3bac166fe684049f7b2ad1acab8ef10f4f242548d823458cde4d032aa8e3564",
     "uses": [
-      "lem:local-h1",
       "lem:crater"
     ]
+  },
+  "lem:sign": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "geometry",
+      "seesaw"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "3cd36a14350d93cb0b2df1fcfffbd597c1e2c9447cda12b8db580d680fa19dbf",
+    "uses": []
   },
   "lem:torsion-free": {
     "coverage": "absent",
@@ -137,37 +244,6 @@
     "statement_sha256": "a8c30cdada2c8878732f365e75155eec8ff43f6b06ec397919ec8bf2c47864a2",
     "uses": []
   },
-  "prop:lower-powers": {
-    "coverage": "absent",
-    "declarations": [],
-    "evidence": [],
-    "imports": [],
-    "kind": "proposition",
-    "statement_sha256": "c67aed637b0ff6ea6a00e418658ccd3bcda043649927e7e89bc12eea3c441006",
-    "uses": [
-      "lem:griffiths",
-      "prop:moving",
-      "thm:tower"
-    ]
-  },
-  "prop:moving": {
-    "coverage": "absent",
-    "declarations": [],
-    "evidence": [],
-    "imports": [
-      "geometry"
-    ],
-    "kind": "proposition",
-    "statement_sha256": "1287e633bc2181e3eae0a2b9daa6471fd5be8279a4dcb273f4c2bf9c8f5b6993",
-    "uses": [
-      "lem:local-h1",
-      "lem:sibling",
-      "lem:return",
-      "lem:torsion-free",
-      "lem:transitive",
-      "lem:griffiths"
-    ]
-  },
   "prop:specialization": {
     "coverage": "absent",
     "declarations": [],
@@ -193,13 +269,17 @@
       "detector"
     ],
     "kind": "theorem",
-    "statement_sha256": "75fa7a95e7b1035f4f862e1cd5e47398eb0c4ef4998b7d47c6dc61d25f1dce1f",
+    "statement_sha256": "78f5a11f213ae4621efc0af149212781b8c524b21b7f5d57056505ab32619f23",
     "uses": [
-      "prop:moving",
-      "lem:griffiths",
-      "lem:torsion-free",
+      "lem:regular",
+      "lem:sign",
+      "lem:separation",
+      "lem:amplification",
       "lem:return",
-      "lem:transitive"
+      "lem:local-h1",
+      "lem:torsion-free",
+      "lem:griffiths",
+      "lem:transport"
     ]
   }
 }
