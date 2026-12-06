@@ -385,3 +385,11 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Why it may matter / strongest question:** (1) would turn the inequality into the rank part of Bloch–Kato; (4)–(5) would free the method from the fifth power.
 **Evidence:** OPEN (suggestions, unverified)
 **Status:** open lead; cheap upgrades graduated -> C1358 (root numbers), C1359 (vanishing via reciprocity), C1360 (Griffiths)
+
+### 2026-12-05 — further directions from Astra's reading of Shnidman–Sweeting
+
+**Provenance:** Astra (chat), relayed by Tavis; Shnidman–Sweeting arXiv:2612.00332 and companion arXiv:2612.00336.
+**Was I looking for this?:** no — the question was methods in that paper; two directions graduated (C1364, C1365).
+**Observed / musing:** (1) simultaneous Sym^3 rank >= 1 and Sym^5 rank >= 2 over the genus-zero modular curve for Gamma(2) cap Gamma_0(3), the common cover of the Legendre family and X_0(3); (2) a bad-reduction (tropical) detector for Fano cycles via the integral monodromy cokernel, noting no 7-adic leverage at multiplicative primes with component number prime to 7; (3) the scalar -I acting on Sym^5 V(-2) by -1 kills 7-primary global torsion when -I is in the Galois image.
+**Evidence:** OPEN
+**Status:** open lead
