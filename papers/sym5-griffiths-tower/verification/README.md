@@ -17,20 +17,23 @@ directory, leaving the published files unchanged. A normal replay takes seconds.
 `arithmetic/tower23.py` regenerates `tower23.json`. It enumerates the 23-element
 field and its quadratic extension represented by i² = −1, exhausts all 529
 possible roots of each modular equation, and counts all points of the stated
-elliptic curves. It checks the period-three chain 9 → 1 → 13 → 9, the two
-descending curves with 493 points over the quadratic field, and the absence of
-eigenvalue one in their six-dimensional symmetric-fifth-power representation
-modulo seven. The crater representation has eigenvalue one with multiplicity two.
-The generator also enumerates reduced forms of discriminant −83, checks the
-stated rational j-invariants at the recorded samples, and performs deterministic
-group-law consistency checks of the descending point counts. Sample identities
-are consistency tests, not proofs of symbolic identities.
+elliptic curves. The manuscript uses its period-three chain 9 → 1 → 13 → 9,
+the root tables, the counts 21, 21, 27 of the root models at 9, 1, 13, the
+count 21 of E, and the counts 493 of the two descending curves at 3 ± 7i
+(Lemmas crater and sibling). Its other outputs are auxiliary consistency
+checks that the manuscript does not use: the Frobenius eigenvalues modulo seven
+on the six-dimensional symmetric-fifth-power representation for the crater and
+descending curves, the reduced forms of discriminant −83 and the norm data, the
+rational j-invariants at the recorded samples, and group-law replays of the
+descending counts. Sample identities are consistency tests, not proofs of
+symbolic identities.
 
 `arithmetic/independent_replay.py` uses its own field arithmetic and a different
-irreducible quadratic to reproduce the chain and descending counts. Its complete
-standard output must equal `independent_replay.out`. It also compares point
-counts of the seed models at primes 29, 31, 37, 41, 43 and 47. Agreement at these
-primes is a finite consistency test, not a proof of rational isomorphism.
+irreducible quadratic to reproduce the chain and the descending counts at
+3 ± 7i. Its complete standard output must equal `independent_replay.out`. It
+also compares point counts of the seed models at primes 29, 31, 37, 41, 43 and
+47. Agreement at these primes is a finite consistency test, not a proof of
+rational isomorphism.
 
 `arithmetic/serre-level.py --check` regenerates the exact finite inputs in
 `serre-level.json`: point counts at seven and thirteen, roots of the
@@ -39,13 +42,27 @@ trace and determinant of the first Frobenius layer. The finite checks support
 the mathematical arguments in the manuscript; they do not alone prove a full
 adic-image theorem or infinite-dimensionality of a Griffiths group.
 
+`arithmetic/transport.py --check` regenerates `transport.json`. It recomputes
+the roots of the three forward cubics over the field of 529 elements and counts
+the root model at all six sibling parameters (567 points at 1 ± 7i, 493 at
+9 ± 6i and 3 ± 7i); computes the Frobenius eigenvalues modulo seven at residue
+13; checks at depths one to three that the square class of the transport
+product of Proposition twist-product equals the sign relating the Frobenius
+traces, on the returning branch and at the siblings; checks the formula for the
+leading coefficient of the incidence cubic at seven rational values (it is a
+degree-four polynomial divided by m³, so five values determine it) and its
+reductions at s = ±3; and verifies g_w, the root t₁ in Q(2^{1/3}), its residue
+1 at the prime where the cube root of 2 is 16, and Δ₁ = (1291 − 796α + 197α²)s²
+for an explicit s, with the norm 17·29·43·112657 of the first factor.
+
 The trust boundary comprises Python integer and rational arithmetic, these
 public programs, and the manuscript's mathematical deductions from their finite
 outputs. No Lean proof or numerical approximation is claimed. `SHA256SUMS`
-identifies all six load-bearing source and output files. To regenerate an
+identifies every source and output file. To regenerate an
 individual output, use `python3 -I -B arithmetic/tower23.py` from this directory,
 `python3 -I -B arithmetic/independent_replay.py > arithmetic/independent_replay.out`,
-or `python3 -I -B arithmetic/serre-level.py > arithmetic/serre-level.json`.
+`python3 -I -B arithmetic/serre-level.py > arithmetic/serre-level.json`, or
+`python3 -I -B arithmetic/transport.py > arithmetic/transport.json`.
 
 ## Manuscript and Claim Checks
 
@@ -65,3 +82,5 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `serre-level.py` | 1902 |
 | `tower23.json` | 1504 |
 | `tower23.py` | 11575 |
+| `transport.json` | 2261 |
+| `transport.py` | 9753 |

@@ -1,7 +1,9 @@
 \section{The isogeny tower and its first return}\label{sec:tower}
 
 Write \(E'=E_w\) and \(C_w=\ker\widehat\phi_w\), so
-\(E'/C_w\simeq R_w\simeq E\) over \(\Q\). We shall use the exact depth at
+\(E'/C_w\simeq R_w\simeq E\) over \(\Q\). The curve \(E'\) has
+\(j\)-invariant \(J_1(w)=8192/11\) and is \(176\mathrm{c}1\), with minimal
+model \(y^2=x^3-x^2+3x+1\); it is \(3\)-isogenous to \(E=176\mathrm{c}2\). We shall use the exact depth at
 which the Galois group can permute the three forward edges independently
 of all preceding edges. For a curve without complex multiplication,
 Serre's theorem bounds the index of the Galois image in
@@ -32,18 +34,19 @@ complex conjugation, gives the full diagonal quotient. Thus \(\bar G\)
 is the full upper triangular group.
 
 Frobenius at \(13\) fixes all four lines modulo three, hence is scalar
-there. Its trace singles out \(+I\). Write \(F_{13}=I+3M\). Then
-\(\operatorname{tr}M=-2\) and \(\det M=(13+1+4)/9=2\).
-Modulo three its discriminant is \(2\). In particular \(\bar M\)
+there. Its trace singles out \(+I\). Write \(F_{13}=I+3A\). Then
+\(\operatorname{tr}A=-2\) and
+\(\det A=\det(F_{13}-I)/9=\#E'(\F_{13})/9=2\).
+Modulo three its discriminant is \(2\). In particular \(\bar A\)
 preserves no line and has nonzero trace.
 Let \(W\) be the image of \(G\cap(1+3M_2(\Z_3))\) under
 \(1+3X\mapsto\bar X\). It is an \(\F_3\)-vector space stable under
 conjugation by \(\bar G\). Put \(e=e_{12}\), \(f=e_{21}\),
-\(D=\operatorname{diag}(1,-1)\), and \(U=1+e\). The odd part of
-\(\bar M\) under conjugation by \(D\) is \(Y=be+cf\) with \(c\ne0\).
-Since \(UYU^{-1}-Y=c(D-e)\), its even part puts \(D\) in \(W\).
-Now \(UDU^{-1}-D=e\), so \(e,f,D\in W\). These span the traceless
-matrices, and \(\operatorname{tr}\bar M\ne0\) gives \(W=M_2(\F_3)\).
+\(D_0=\operatorname{diag}(1,-1)\), and \(u=1+e\). The odd part of
+\(\bar A\) under conjugation by \(D_0\) is \(Y=be+cf\) with \(c\ne0\).
+Since \(uYu^{-1}-Y=c(D_0-e)\), its even part puts \(D_0\) in \(W\).
+Now \(uD_0u^{-1}-D_0=e\), so \(e,f,D_0\in W\). These span the traceless
+matrices, and \(\operatorname{tr}\bar A\ne0\) gives \(W=M_2(\F_3)\).
 
 For \(n\ge1\),
 \((1+3^nX)^3\equiv1+3^{n+1}X\bmod 3^{n+2}\).
@@ -57,7 +60,7 @@ Given \((K_{n-1})_{P_{n-1}}=\Q_{23}\) with \(t_{n-1}\) on the cycle of
 Lemma~\ref{lem:crater}, lift the unique rational forward root by Hensel's
 lemma. Choose \(t_n\) to be this root in a fixed \(23\)-adic embedding.
 Set \(K_n=K_{n-1}(t_n)\) and let \(P_n\) be the induced prime.
-Each \(t_n\) is integral and a unit at \(P_n\), and the residues of the
+Each \(t_n\) is \(P_n\)-integral and a \(P_n\)-unit, and the residues of the
 parameters repeat \(9,1,13\). In particular the displayed family models
 are nonsingular at the chosen parameters.
 
@@ -88,10 +91,10 @@ its cyclic subgroup. This proves the division-field inclusion. The
 modulo-three image is solvable and its higher congruence kernels are
 \(3\)-groups, so the division field is solvable.
 
-Every \(1+3^nM\) belongs to the Galois image by Proposition~\ref{prop:level}
+Every \(1+3^nA\) belongs to the Galois image by Proposition~\ref{prop:level}
 and fixes every conjugate of the preceding subgroup. On a primitive
-generator \(x\) of a lift it takes the values \(x+u\), with
-\(u=3^nMx\) ranging over \(E'[3]\). These generate all three cyclic lifts
+generator \(x\) of a lift it takes the values \(x+3^nAx\), with
+\(3^nAx\) ranging over \(E'[3]\). These generate all three cyclic lifts
 of \(\langle3x\rangle\). Thus the forward cubic is irreducible over
 \(\widetilde K_{n-1}\), and in particular over \(K_{n-1}\).
 A reducible cubic has a root, so it remains irreducible after any
@@ -104,25 +107,31 @@ Over \((K_{n-1})_{P_{n-1}}=\Q_{23}\) the same monic cubic has one linear
 factor and one irreducible quadratic factor, by its squarefree reduction
 in Lemma~\ref{lem:crater}. The linear factor gives \(P_n\); the roots of
 the quadratic factor generate the unramified quadratic extension
-\(\Q_{529}\) of \(\Q_{23}\). For \(3\mid n\) the parameter \(t_{n-1}\) has
-residue \(13\), so these two roots reduce to \(3\pm7i\).
+\(\Q_{529}\) of \(\Q_{23}\). By Lemma~\ref{lem:crater} the parameter \(t_{n-1}\) has residue \(9\),
+\(1\) or \(13\) as \(n\equiv1,2\) or \(0\pmod3\), and the two roots then
+reduce to \(1\pm7i\), \(9\pm6i\) or \(3\pm7i\), respectively.
 
 \subsection{Transport and the tower classes}
-The subgroup \(\mathcal C_{n+1}\) is \(K_n\)-rational, so write
-\(q_{n+1}:E'\to E'/\mathcal C_{n+1}\) for its quotient isogeny.
-This quotient and \(R_{t_n}\) have the same non-CM \(j\)-invariant, so
+The subgroup \(\mathcal C_{n+1}\) is \(K_n\)-rational, and so is the
+quotient \(E'/\mathcal C_{n+1}\). This quotient and \(R_{t_n}\) have the same non-CM \(j\)-invariant, so
 there is an isomorphism \(\iota_n:R_{t_n}\to E'/\mathcal C_{n+1}\) over
 \(\overline\Q\), unique up to sign. For \(g\in G_{K_n}\) the conjugate
 \(g\iota_n\) is again such an isomorphism, so
 \(g\iota_n=\varepsilon_n(g)\,\iota_n\) for a character
 \(\varepsilon_n:G_{K_n}\to\{\pm1\}\), the \emph{transport character}. Let
 \(F_n\) be the fixed field of its kernel. Then
-\(F_n=K_n(\sqrt{\Delta_n})\) for some \(\Delta_n\in K_n^\times\),
+\(F_n=K_n(\sqrt{\Delta_n})\) for some \(\Delta_n\in K_n^\times\), given
+explicitly by Proposition~\ref{prop:twist-product} below,
 \([F_n:K_n]\le2\), and \(\iota_n\) is defined over \(F_n\).
-Composing \(\iota_n\) with \(\widehat q_{n+1}\), then with
-\(\widehat\phi_w:E'\to R_w\) and \(\kappa:R_w\to E\), gives an isogeny
-\(\psi_n:R_{t_n}\to E\) over \(F_n\) of degree \(3^{n+2}\). For positive
-multiples of three define
+Let \(r_n:E'/C_w\to E'/\mathcal C_{n+1}\) be the quotient by
+\(\mathcal C_{n+1}/C_w\), an isogeny of degree \(3^n\) over \(K_n\), and
+identify \(E'/C_w\) with \(R_w\) through \(\widehat\phi_w\). Composing
+\(\iota_n\) with the dual \(\widehat r_n\) and with \(\kappa:R_w\to E\)
+gives an isogeny
+\[
+ \psi_n=\kappa\circ\widehat r_n\circ\iota_n:R_{t_n}\to E
+\]
+over \(F_n\) of degree \(3^n\). For positive multiples of three define
 \[
  \beta_n=\Pi(\psi_n^{\times5})_* X_{t_n},\qquad \beta_0=B.
 \]
@@ -130,6 +139,75 @@ The degree of \(\psi_n\) is a \(7\)-adic unit, so by
 Lemma~\ref{lem:transport} its induced map on the projected lattices is an
 isomorphism carrying the restriction of \(\cl(X_{t_n})\) to
 \(\cl(\beta_n)\).
+
+The transport character is explicit. Put
+\[
+ a(t)=(t-5)(t+3)(t^2+18t-27),\qquad
+ b(t)=(t-5)(t+243)(t^2-486t-19683).
+\]
+
+\begin{proposition}\label{prop:twist-product}\coverage{absent}\uses{lem:moduli,lem:transitive}\imports{geometry}\evidence{transport}
+For every \(n\ge1\),
+\[
+ \Delta_n\equiv\prod_{m=0}^{n-1}a(t_m)\,b(t_{m+1})
+ \pmod{K_n^{\times2}}.
+\]
+For \(t'=729/t\) the factor \(a(t)b(t')\) is \(\delta(t')\) modulo squares,
+with \(\delta\) as in~\eqref{eq:twist-factor}.
+\end{proposition}
+\begin{proof}
+Write \(A_R,B_R\) and \(A_E,B_E\) for the coefficients of the models
+\eqref{eq:root-model} and \eqref{eq:quotient-model}. Two short Weierstrass
+models with the same \(j\)-invariant, not \(0\) or \(1728\), have
+coefficients \((A',B')=(\mu^2A,\mu^3B)\) with
+\(\mu=AB'/(A'B)\), so they become isomorphic over the square root of
+\(\mu\equiv A'B/(AB')\) and the Galois group acts on such an isomorphism
+by the quadratic character of \(\mu\). For a root \(t'\) of \(g_t\) the
+curves \(E_{t'}\) and \(R_t\) have the same \(j\)-invariant by
+Lemma~\ref{lem:moduli}, and
+\[
+ \frac{A_E(t')B_R(t)}{A_R(t)B_E(t')}
+ =\frac{(t'+243)(t-5)(t^2+18t-27)}{(t'-5)(t+3)(t'^2-486t'-19683)}
+ \equiv a(t)\,b(t')
+\]
+modulo squares. All four coefficients are nonzero because the curves have no
+complex multiplication.
+
+We prove by induction on \(m\) that the transport character of an
+isomorphism \(R_{t_m}\to E'/\mathcal C_{m+1}\) is that of
+\(\prod_{j<m}a(t_j)b(t_{j+1})\). For \(m=0\), \(\widehat\phi_w\) gives
+\(R_w\simeq E'/C_w\) over \(\Q\). Given the statement for \(m\), compose
+with the isomorphism \(E_{t_{m+1}}\to R_{t_m}\), whose character is that
+of \(a(t_m)b(t_{m+1})\). The resulting isomorphism
+\(E_{t_{m+1}}\to E'/\mathcal C_{m+1}\) carries \(\ker\widehat\phi_{t_{m+1}}\)
+to \(\mathcal C_{m+2}/\mathcal C_{m+1}\): \(t_{m+1}\) is the coarse point of
+that pair (proof of Lemma~\ref{lem:transitive}), and the automorphisms
+\(\pm1\) preserve every subgroup. Passing to the quotients by these
+subgroups gives an isomorphism \(R_{t_{m+1}}\to E'/\mathcal C_{m+2}\) with
+the same character. At \(m=n\) the character is \(\varepsilon_n\), whose
+kernel cuts out \(K_n(\sqrt{\Delta_n})\).
+
+For \(t'=729/t\), \(b(729/t)\equiv-(729-5t)(t+3)(t^2+18t-27)\) modulo
+squares, because \(t'^2-486t'-19683=-3^9(t^2+18t-27)/t^2\); hence
+\(a(t)b(t')\equiv(5-t)(729-5t)\), which is \(\delta(729/t)\) modulo
+squares.
+\end{proof}
+
+At depth one,
+\[
+ g_w(X)=X^3+\frac{3^9\cdot101^2}{11^3}X^2-\frac{3^{14}\cdot37}{11^2}X
+        +\frac{3^{18}}{11}.
+\]
+With \(\alpha^3=2\), a root is
+\(t_1=-729(91809+72888\alpha+57832\alpha^2)/11^3\), so
+\(K_1=\Q(\sqrt[3]2)\); at the prime over \(23\) where \(\alpha\equiv16\)
+it reduces to \(1\). By Proposition~\ref{prop:twist-product},
+\[
+ \Delta_1\equiv a(w)\,b(t_1)\equiv1291-796\alpha+197\alpha^2
+ \pmod{K_1^{\times2}}.
+\]
+The norm of this element is \(17\cdot29\cdot43\cdot112657\), not a square,
+so \([F_1:K_1]=2\).
 
 Put \(M_n=\Q(E'[3^{n+1}])\), which contains \(\widetilde K_n\) by
 Lemma~\ref{lem:transitive}, and let \(L_n\) be the compositum of \(M_n\)
@@ -192,8 +270,8 @@ Let \(n\) be a positive multiple of three and \(g\in G_{K_n}\). Then
 \(g\cl(\beta_n)=\varepsilon_n(g)\cl(\beta_n)\).
 \end{lemma}
 \begin{proof}
-The cycle \(X_{t_n}\) and the isogenies \(\widehat q_{n+1}\),
-\(\widehat\phi_w\) and \(\kappa\) are defined over \(K_n\), so
+The cycle \(X_{t_n}\) and the isogenies \(\widehat r_n\) and \(\kappa\)
+are defined over \(K_n\), so
 \(g\psi_n=\psi_n\circ[\varepsilon_n(g)]\) and
 \(g\beta_n=\Pi(\psi_n^{\times5})_*([\varepsilon_n(g)]^{\times5})_*X_{t_n}\).
 It suffices to show that \(([-1]^{\times5})_*Y=-Y\) for every cycle
@@ -201,12 +279,12 @@ It suffices to show that \(([-1]^{\times5})_*Y=-Y\) for every cycle
 \(\overline\Q\) with origin \(O\).
 
 On \(R\times R\) let
-\(D=\Gamma_{[-1]}+\Delta_R-2(O\times R)-2(R\times O)\). Its restriction to
+\(\mathcal D=\Gamma_{[-1]}+\Delta_R-2(O\times R)-2(R\times O)\). Its restriction to
 \(R\times\{x\}\) is the divisor \((-x)+(x)-2(O)\) on \(R\), which is
 principal by Abel's theorem; for \(x=O\) the term \(R\times O\) restricts to
 the trivial bundle. Its restriction to \(\{O\}\times R\) is
 \((O)+(O)-2(O)=0\), the term \(O\times R\) again contributing the trivial
-bundle. By the seesaw theorem~\cite[\S5]{Mumford} \(D\) is principal. As
+bundle. By the seesaw theorem~\cite{Mumford} \(\mathcal D\) is principal. As
 correspondences, \(\Gamma_{[-1]}\circ\pi_1=(1\times[-1])_*\pi_1
 =\Gamma_{[-1]}-O\times R-R\times O\), which is therefore \(-\pi_1\) in
 \(\operatorname{CH}^1(R\times R)\). Since \([-1]^{\times5}\) commutes with
@@ -223,9 +301,9 @@ is detected at \(23\): two elliptic curves with good reduction which become
 isomorphic over a quadratic extension differ by an unramified twist, and the
 twist is read off from Frobenius traces.
 
-\begin{lemma}\label{lem:separation}\coverage{absent}\uses{lem:regular,lem:crater,lem:sibling,lem:return}\imports{nos}\evidence{crater}
-Let \(n\) be a positive multiple of three and \(\sigma\) as in
-Lemma~\ref{lem:regular}. There is \(\eta\in N_n\) with
+\begin{lemma}\label{lem:separation}\coverage{absent}\uses{lem:regular,lem:crater,lem:sibling}\imports{nos}\evidence{crater,transport}
+Let \(n\) be a positive integer with \(n\not\equiv1\pmod3\), and let
+\(\sigma\) be as in Lemma~\ref{lem:regular}. There is \(\eta\in N_n\) with
 \(\varepsilon_n(\eta)=1\) and \(\varepsilon_n^{\sigma}(\eta)=-1\).
 \end{lemma}
 \begin{proof}
@@ -247,33 +325,32 @@ lies in \(\operatorname{Gal}(L_n/K_n)\). The field \(M_n\) is unramified at
 by Lemma~\ref{lem:crater}. So \(\mathrm{Fr}\) acts on \(E'[3]\) with
 characteristic polynomial \(X^2-3X+23\equiv(X-1)(X+1)\pmod 3\), and
 \(\mathrm{Fr}^2\equiv1\pmod 3\) on \(T_3(E')\). Since
-\((1+3^mA)^3\in1+3^{m+1}M_2(\Z_3)\) for \(m\ge1\),
+\((1+3^mY)^3\in1+3^{m+1}M_2(\Z_3)\) for \(m\ge1\),
 \(\eta=\mathrm{Fr}^{2\cdot3^n}\) acts trivially on \(E'[3^{n+1}]\), that
-is, \(\eta\in N_n\).
-
-The value \(\varepsilon_n(\eta)\) is that of the local transport character
-of \(R_{t_n}\) and \(E'/\mathcal C_{n+1}\) over \((K_n)_{P_n}=\Q_{23}\).
-By Lemma~\ref{lem:return} and Lemma~\ref{lem:crater}, \(R_{t_n}\) has good
-reduction \(R_9\), with \(21\) points and trace \(3\); the quotient is
-isogenous to \(E'\) over \(\Q_{23}\), so it has good reduction and trace
-\(3\). Hence the local character is trivial and \(\varepsilon_n(\eta)=1\).
+is, \(\eta\in N_n\). As \(\mathrm{Fr}\in\operatorname{Gal}(L_n/K_n)\),
+\(\varepsilon_n(\eta)=\varepsilon_n(\mathrm{Fr})^{2\cdot3^n}=1\).
 
 The value \(\varepsilon_n^{\sigma}(\eta)\) is that of the transport
 character of \(\sigma\iota_n:R_{\sigma t_n}\to E'/\sigma\mathcal C_{n+1}\)
 over the completion of \(\sigma K_n=K_{n-1}(\sigma t_n)\) at
 \(\mathfrak P\). In the embedding of \(L_n\) into \(\overline\Q_{23}\)
 given by \(\mathfrak P\), the field \(K_{n-1}\) goes to \(\Q_{23}\) and
-\(t_n\) to the root of residue \(9\). The conjugate \(\sigma t_n\ne t_n\) is
-another root of the same cubic, of residue \(3\pm7i\), so the completion
-is \(\Q_{529}\). There \(R_{\sigma t_n}\) has good reduction to the model
-of Lemma~\ref{lem:sibling}, with \(493\) points over \(\F_{529}\) and
-trace \(37\), while \(E'/\sigma\mathcal C_{n+1}\) is isogenous to \(E'\),
-with trace \(a_{23}(E')^2-2\cdot23=-37\) over \(\F_{529}\). The local
-character is therefore the nontrivial unramified character of
-\(\Q_{529}\). The element \(\mathrm{Fr}^2\) fixes \(\Q_{529}\) and induces its
-Frobenius, so
+\(t_n\) to the root with residue in \(\F_{23}\). The conjugate
+\(\sigma t_n\ne t_n\) is another root of the same monic cubic, whose
+coefficients are integral there, so it is integral with residue
+\(9\pm6i\) if \(n\equiv2\) and \(3\pm7i\) if \(n\equiv0\pmod3\); the
+completion is \(\Q_{529}\). There \(R_{\sigma t_n}\) has good reduction to
+the model of Lemma~\ref{lem:sibling} at that residue, with \(493\) points
+over \(\F_{529}\) and trace \(37\), while \(E'/\sigma\mathcal C_{n+1}\) is
+isogenous to \(E'\), with trace \(a_{23}(E')^2-2\cdot23=-37\) over
+\(\F_{529}\). The local character is therefore the nontrivial unramified
+character of \(\Q_{529}\). The element \(\mathrm{Fr}^2\) fixes \(\Q_{529}\)
+and induces its Frobenius, so
 \(\varepsilon_n^{\sigma}(\eta)=(-1)^{3^n}=-1\).
 \end{proof}
 
 The proof needs only that the two transport characters, not \(L_n\),
-are unramified at \(\mathfrak P\).
+are unramified at \(\mathfrak P\). At depths \(n\equiv1\pmod3\) the
+siblings reduce to \(1\pm7i\), where the root model has trace \(-37\)
+over \(\F_{529}\), equal to that of \(E'\); then \(\eta\) takes the value
+\(1\) on both characters and gives no separation.

@@ -12,5 +12,12 @@
       "bash verification/replay.sh"
     ],
     "role": "Isomorphism to the quotient model, counts at 7 and 13, division roots and the first congruence layer arithmetic."
+  },
+  "transport": {
+    "checksum_manifest": "verification/arithmetic/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Root-model counts at every sibling over F_529, Frobenius eigenvalues at residue 13, square classes of the transport products against trace signs at depths one to three, the leading coefficient of the incidence cubic, and g_w, t_1 in Q(2^(1/3)) and the square class of Delta_1."
   }
 }

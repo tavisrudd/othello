@@ -1,36 +1,45 @@
-\section{Local classes at 23}\label{sec:local}
+\section{Cohomological inputs and local classes at 23}\label{sec:local}
 
 The local argument uses two features of good reduction. Integral cohomology is
 controlled by Frobenius invariants, while the direct cycle specializes with its
 full proper-pushforward multiplicity. The returning branch then inherits a
 nonzero class from the original cycle; the sibling branches enter only through
 a point count, which Lemma~\ref{lem:separation} compares with that of a
-curve isogenous to \(E\). Only localizations at primes different from \(7\) enter. Since
-\(E\) has good reduction at \(7\), the rational classes of cycles on \(E^5\)
-satisfy the crystalline local condition of Bloch and Kato~\cite{BlochKato} at
-primes over \(7\), by Nizio{\l}'s theorem~\cite[Theorem~3.2]{Niziol}; see
-also~\cite{NekovarNiziol}. The companion~\cite{RuddSelmer} uses this for its
-Selmer bound; the argument below does not.
+curve isogenous to \(E\). Lemma~\ref{lem:torsion-free} is the one global
+input: global cohomology of \(T_E\) over the tower fields is torsion-free.
+Only localizations at primes different from \(7\) enter the proof of
+Theorem~\ref{thm:tower}; the places over \(7\) enter only
+Proposition~\ref{prop:selmer}.
 
 For an elliptic curve $R$ in characteristic different from $7$, write
 $T_R=\Sym^5 T_7(R)(-2)$ and $V_R=T_R\otimes_{\Z_7}\Q_7$. Here the Tate
 module is covariant. Put $T=T_E$.
 
 \begin{lemma}\label{lem:local-h1}\coverage{absent}\imports{local}
-Let $L/\Q_p$ be finite, with $p\ne7$, and let $R/L$ have good reduction.
-Then $H^0(L,V_R)=H^1(L,V_R)=0$, and the connecting map gives a natural
-isomorphism
+Let $L/\Q_p$ be finite, with $p\ne7$, let $R/L$ be an elliptic curve, and
+let $\chi:G_L\to\{\pm1\}$ be a character. Then
+$H^i(L,V_R\otimes\chi)=0$ for every $i$. If $R$ has good reduction, the
+connecting map gives a natural isomorphism
 \[
- (V_R/T_R)^{G_L}\xrightarrow{\sim}H^1(L,T_R).
+ (V_R/T_R)^{G_L}\xrightarrow{\sim}H^1(L,T_R),
 \]
-Restriction on $H^1(L,T_R)$ to any finite extension of $L$ is injective.
-Also $H^1(L,T_R)=0$ if and only if $(T_R/7T_R)^{G_L}=0$.
+restriction on $H^1(L,T_R)$ to any finite extension of $L$ is injective,
+and $H^1(L,T_R)=0$ if and only if $(T_R/7T_R)^{G_L}=0$.
 \end{lemma}
 \begin{proof}
-If $q$ is the residue cardinality, the Frobenius eigenvalues on $V_R$ have
-absolute value $q^{1/2}$, so $H^0(L,V_R)=0$. Since
-$V_R^\vee(1)\simeq V_R$, local duality gives $H^2(L,V_R)=0$; the local Euler
-characteristic then gives $H^1(L,V_R)=0$. The long exact sequence for
+We follow the proof of \cite[Proposition~4.1(1)]{RuddSelmer}. Choose a
+finite extension $L'$ of $L$, with residue field of $q$ elements, over
+which $\chi$ is trivial and $R$ has good or split multiplicative
+reduction. In the first case the Frobenius eigenvalues on $V_R$ have
+absolute value $q^{5/2-2}=q^{1/2}$. In the second, inertia acts
+unipotently on $V_7(R)$ with one Jordan block, its invariants in $V_R$
+form the line $\Q_7(5)(-2)$, and Frobenius acts on it by $q^3$. Either way
+$H^0(L',V_R)=0$, so $H^0(L,V_R\otimes\chi)=0$. The Weil pairing gives
+$V_R^\vee(1)\simeq V_R$, hence $(V_R\otimes\chi)^\vee(1)\simeq V_R\otimes\chi$,
+and local duality gives $H^2(L,V_R\otimes\chi)=0$; the local Euler
+characteristic vanishes for $p\ne7$, so $H^1(L,V_R\otimes\chi)=0$.
+
+Now let $R$ have good reduction and take $\chi=1$. The long exact sequence for
 $0\to T_R\to V_R\to V_R/T_R\to0$ gives the isomorphism, and restriction
 corresponds to inclusion of invariants. Finally, the $7$-torsion of $V_R/T_R$
 is $T_R/7T_R$, and every nonzero subgroup of this $7$-primary torsion group
@@ -69,13 +78,10 @@ group therefore vanishes. The long exact sequence for multiplication by $7$
 now gives $H^1(L,T)[7]=0$; its torsion is $7$-primary.
 \end{proof}
 
-Let $t=(\eta(\tau)/\eta(3\tau))^{12}$ and define
-\[
- J_3(t)=\frac{(t+27)(t+3)^3}{t},\qquad
- J_1(t)=\frac{(t+27)(t+243)^3}{t^3}.
-\]
-The degree-three family isogeny $\phi_t:R_t\to E_t$ has
-$j(R_t)=J_3(t)$ and $j(E_t)=J_1(t)$ \cite{RuddSelmer,RuddFamily}.
+The degree-three family isogeny $\phi_t:R_t\to E_t$ of
+Section~\ref{subsec:marked-geometry} has $j(R_t)=J_3(t)$ and
+$j(E_t)=J_1(t)$, with $J_3,J_1$ as in~\eqref{eq:root-quotient-j}
+\cite{RuddSelmer,RuddFamily}.
 
 \begin{lemma}\label{lem:moduli}\coverage{absent}\imports{geometry,fricke}
 On $t(t-5)(t+27)\ne0$, the pair $(E_t,\ker\widehat\phi_t)$ defines the
@@ -130,32 +136,42 @@ $729/t$ gives
 over $x\in\F_{23}$, with the point at infinity, gives the indicated count.
 \end{proof}
 
-\begin{lemma}\label{lem:sibling}\coverage{absent}\uses{lem:crater}\imports{geometry}\evidence{crater}
-The two nonrational roots of $g_{13}$ modulo $23$ are $3\pm7i$ in
-$\F_{529}$, where $i^2=-1$. At either root $t'$ the model
-\eqref{eq:root-model} is nonsingular and has $493$ points over
-$\F_{529}$, so its Frobenius trace over $\F_{529}$ is $37$.
+\begin{lemma}\label{lem:sibling}\coverage{absent}\uses{lem:crater}\imports{geometry}\evidence{crater,transport}
+The nonrational roots of $g_9$, $g_1$ and $g_{13}$ modulo $23$ are
+$1\pm7i$, $9\pm6i$ and $3\pm7i$ in $\F_{529}$, where $i^2=-1$. At each of
+them the model \eqref{eq:root-model} is nonsingular. Over $\F_{529}$ it
+has $567$ points at $1\pm7i$, so Frobenius trace $-37$, and $493$ points at
+$9\pm6i$ and at $3\pm7i$, so trace $37$.
 \end{lemma}
 \begin{proof}
-For $y^2=x^3+Ax+B$, the count is
-$530+\sum_{x\in\F_{529}}\chi(x^3+Ax+B)$, with $\chi(0)=0$, and the trace
-is $530-493=37$.
+The roots are those of Lemma~\ref{lem:crater}. For $y^2=x^3+Ax+B$, the
+count is $530+\sum_{x\in\F_{529}}\chi(x^3+Ax+B)$, with $\chi$ the
+quadratic character of $\F_{529}^\times$ and $\chi(0)=0$, and the trace is
+$530$ minus the count.
 \end{proof}
 
-The count is a statement about the displayed root model, not about its
+Each count is a statement about the displayed root model, not about its
 \(j\)-invariant: its quadratic twist by the nontrivial unramified
-character has trace \(-37\). Lemma~\ref{lem:separation} uses exactly this
-difference.
+character has the opposite trace. The curve \(E\) has trace
+\(3^2-2\cdot23=-37\) over \(\F_{529}\). Lemma~\ref{lem:separation} uses
+exactly this comparison.
 
-\paragraph{Why only depths divisible by three.}
-At the residue \(13\) of Lemma~\ref{lem:crater} the root model has \(27\)
-points over \(\F_{23}\), trace \(-3\), and Frobenius eigenvalues \(5\) and \(6\) on \(R[7]\); on
-\(T_R/7T_R\) they are \(3,5,6\), each twice, so
-\(H^1(\Q_{23},T_R)=0\) and the localization at the returning prime
-vanishes. At residue \(1\) one marking reduces to \(s=1\), where the
-coefficient \(a_s=6/(s-1)\) has a pole, so the cycle has no smooth
-special fibre to specialize to. Only the returns to residue \(9\), at
-depths divisible by three, carry a nonzero local class.
+\paragraph{What the method reaches.}
+The nonvanishing argument below reaches only the returns of the tower to
+residue \(9\), that is, depths divisible by three. At residue \(13\) the
+root model has \(27\) points over \(\F_{23}\) and trace \(-3\); it is the
+unramified quadratic twist of a curve with trace \(3\), and the twist
+negates every Frobenius eigenvalue on the odd power \(T_R/7T_R\). Its
+eigenvalues on \(R[7]\) are \(5\) and \(6\), and on \(T_R/7T_R\) they are
+\(3,5,6\), each twice, so \(H^1(\Q_{23},T_R)=0\) by
+Lemma~\ref{lem:local-h1} and the localization at the returning prime
+vanishes. At residue \(1\) the root model has \(21\) points and the local
+group is nonzero, but one marking reduces to \(s=1\), where the
+coefficient \(a_s=6/(s-1)\) has a pole; the cycle has no smooth special
+fibre, and specialization gives no information. This paper does not
+decide whether the classes at these depths are zero. The separation of
+transport characters does not use a nonzero class and also holds at
+depths congruent to \(2\) modulo \(3\) (Lemma~\ref{lem:separation}).
 
 \begin{proposition}\label{prop:specialization}\coverage{absent}\imports{basechange,cycleclass,geometry}
 Let \(\mathcal O\) be a henselian discrete valuation ring with fraction
@@ -237,10 +253,14 @@ Since \(t\equiv9=3^2\), Hensel's lemma gives the two markings in
 $\Z_{23}$, with residues $\pm3$. The parameter \(9\) satisfies
 \(9\cdot36\cdot4\not\equiv0\), so \(R_t\) has good reduction \(R_9\).
 The recipe scalars are units: \(\theta=6/(s-1)\) reduces to \(3,10\), and
-\(\theta^2+3\theta+9\) to \(4,1\). By the smoothness input of
+\(m=\theta^2+3\theta+9\) to \(4,1\). The leading coefficient
+\(\theta(\theta^3+3\theta^2-27\theta-54)/m^3\) of \(\Phi_s\) is a unit too,
+since its cubic factor reduces to \(11\) and \(10\). By the smoothness input of
 Section~\ref{subsec:local-detector-input}, the reduced cubics are
 smooth, the reduced \(\Phi_s\) are separable with nonzero constant
-term, and the special Fano surfaces meet the incidence open. The
+term, and the special Fano surfaces meet the incidence open. As the
+leading coefficient is a unit, \(\Phi_s\) itself is separable with
+nonzero constant term. The
 singular locus of the cubic over \(\Z_{23}\) is proper and misses the
 special fibre, so it is empty; the relative Fano scheme \(\mathcal S\)
 is smooth and projective \cite[(4.2)]{AltmanKleiman}. Its structure map

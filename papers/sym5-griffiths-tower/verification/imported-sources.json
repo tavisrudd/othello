@@ -84,16 +84,21 @@
     "used": "Curve correspondences cannot reach the irreducible symmetric-fifth Hodge structure; specialization of a relation from C."
   },
   "local": {
-    "citation": "RuddFamily",
+    "citation": "RuddSelmer",
     "conventions": [
       {
         "aspect": "Tate twist",
-        "matched": "The local lemma uses exactly that self-dual-up-to-twist representation.",
-        "requirement": "Use the covariant T_7 and twist by −2."
+        "matched": "T_R = Sym^5 T_7(R)(-2) with the covariant Tate module, as in Section 2.",
+        "requirement": "Covariant T_7 and the twist (-2), so that V'^vee(1) is isomorphic to V' through the Weil pairing."
+      },
+      {
+        "aspect": "Domain",
+        "matched": "The lemma reproves the statement over finite extensions of Q_p, for twists by a quadratic character, which become trivial over a finite extension.",
+        "requirement": "The cited statement is over Q_p for a curve over Q and untwisted coefficients."
       }
     ],
-    "pinpoint": "Away-from-seven local conditions, lemma at good places",
-    "used": "Weight, local duality and Euler characteristic for the good-reduction local lattice; the proof is repeated for finite extensions."
+    "pinpoint": "Proposition 4.1(1) and its proof",
+    "used": "The argument of that proof (passage to a finite extension with good or split multiplicative reduction, weights, local duality and the Euler characteristic), repeated for finite extensions of Q_p and for twists by a quadratic character; the good-reduction lattice statements follow from the long exact sequence."
   },
   "neron": {
     "citation": "BLR",
@@ -106,6 +111,28 @@
     ],
     "pinpoint": "§1.2, Proposition 8",
     "used": "An abelian scheme over the discrete valuation ring is the Néron model of its generic fibre."
+  },
+  "niziol": {
+    "citation": "Niziol",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "X is the fifth power of the smooth model of E over the ring of integers of F_{n,w}, w over 7; E has good reduction at 7 and F_{n,w} may be ramified over Q_7.",
+        "requirement": "V is a complete discrete valuation ring with fraction field of characteristic 0 and perfect residue field of characteristic p; X is smooth and projective over V. No condition on ramification."
+      },
+      {
+        "aspect": "Domain",
+        "matched": "beta_n has Z_(7) coefficients and is tensored with Q; i=3 and the target is H^1(F_{n,w}, H^5(Ebar^5, Q_7(3))). A cycle on the generic fibre is the restriction of its closure.",
+        "requirement": "Rational homologically trivial cycles, mapped to H^1(G_K, H^{2i-1}_et(X_Kbar, Q_p(i)))."
+      },
+      {
+        "aspect": "Normalization",
+        "matched": "The same definition is used, and H^1_f is functorial for the Galois-equivariant projection Pi onto V_E and descends along the quadratic extension F_{n,w}/K_{n,v} by inflation-restriction.",
+        "requirement": "H^1_f is the kernel of H^1(G_K,V) -> H^1(G_K, V tensor B_cris), as in Bloch-Kato."
+      }
+    ],
+    "pinpoint": "Theorem 3.2",
+    "used": "For a smooth projective scheme over a complete discrete valuation ring of mixed characteristic (0,7) with perfect residue field, the 7-adic cycle class of a homologically trivial cycle with rational coefficients on the generic fibre lies in the Bloch-Kato subgroup H^1_f."
   },
   "nos": {
     "citation": "SerreTate",
@@ -133,7 +160,7 @@
         "requirement": "One factor is a complete variety, and the varieties are over an algebraically closed field."
       }
     ],
-    "pinpoint": "§5, the seesaw theorem",
+    "pinpoint": "The seesaw theorem, cited by name without a section number",
     "used": "A line bundle on R × R that is trivial on every fibre R × {x} and on {O} × R is trivial; applied to the divisor Γ_[−1] + Δ − 2(O × R) − 2(R × O)."
   },
   "smoothness": {

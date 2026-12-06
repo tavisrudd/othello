@@ -29,5 +29,6 @@ output = subprocess.check_output([sys.executable, '-I', '-B',
 if output != (root / 'independent_replay.out').read_bytes():
     raise SystemExit('Independent replay mismatch')
 subprocess.run([sys.executable, '-I', '-B', str(root / 'serre-level.py'), '--check'], check=True)
-print('Exact tower, independent finite-field, and Serre-level certificates verified')
+subprocess.run([sys.executable, '-I', '-B', str(root / 'transport.py'), '--check'], check=True)
+print('Exact tower, independent finite-field, Serre-level and transport certificates verified')
 PY

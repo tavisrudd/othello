@@ -1,0 +1,171 @@
+{
+ "depth_one": {
+  "delta1_square_class": [
+   1291,
+   -796,
+   197
+  ],
+  "g_w_ascending": [
+   "387420489/11",
+   "-176969853/121",
+   "200786283/1331",
+   "1"
+  ],
+  "norm_of_square_class": [
+   17,
+   29,
+   43,
+   112657
+  ],
+  "t1_residue_at_cube_root_16": 1,
+  "t1_times_minus_1331_over_729": [
+   91809,
+   72888,
+   57832
+  ]
+ },
+ "incidence": {
+  "formula": "theta*(theta^3+3*theta^2-27*theta-54)/m^3",
+  "reductions_mod_23": {
+   "-3": {
+    "cubic_factor": 10,
+    "m": 1,
+    "theta": 10
+   },
+   "3": {
+    "cubic_factor": 11,
+    "m": 4,
+    "theta": 3
+   }
+  },
+  "samples": 7
+ },
+ "residue_13": {
+  "eigenvalues_R7": [
+   5,
+   6
+  ],
+  "eigenvalues_T_mod_7": [
+   3,
+   3,
+   5,
+   5,
+   6,
+   6
+  ],
+  "points": 27,
+  "trace": -3
+ },
+ "siblings": {
+  "1": {
+   "forward": "13",
+   "fricke": "16",
+   "siblings": [
+    {
+     "points": 493,
+     "t": "9+6i",
+     "trace": 37
+    },
+    {
+     "points": 493,
+     "t": "9+17i",
+     "trace": 37
+    }
+   ]
+  },
+  "13": {
+   "forward": "9",
+   "fricke": "3",
+   "siblings": [
+    {
+     "points": 493,
+     "t": "3+7i",
+     "trace": 37
+    },
+    {
+     "points": 493,
+     "t": "3+16i",
+     "trace": 37
+    }
+   ]
+  },
+  "9": {
+   "forward": "1",
+   "fricke": "12",
+   "siblings": [
+    {
+     "points": 567,
+     "t": "1+7i",
+     "trace": -37
+    },
+    {
+     "points": 567,
+     "t": "1+16i",
+     "trace": -37
+    }
+   ]
+  }
+ },
+ "twist_signs": [
+  {
+   "returning": {
+    "depth": 1,
+    "legendre": 1,
+    "residue": 1,
+    "trace_sign": 1
+   },
+   "siblings": [
+    {
+     "character": 1,
+     "t": "1+7i",
+     "trace_sign": 1
+    },
+    {
+     "character": 1,
+     "t": "1+16i",
+     "trace_sign": 1
+    }
+   ]
+  },
+  {
+   "returning": {
+    "depth": 2,
+    "legendre": -1,
+    "residue": 13,
+    "trace_sign": -1
+   },
+   "siblings": [
+    {
+     "character": -1,
+     "t": "9+6i",
+     "trace_sign": -1
+    },
+    {
+     "character": -1,
+     "t": "9+17i",
+     "trace_sign": -1
+    }
+   ]
+  },
+  {
+   "returning": {
+    "depth": 3,
+    "legendre": 1,
+    "residue": 9,
+    "trace_sign": 1
+   },
+   "siblings": [
+    {
+     "character": -1,
+     "t": "3+7i",
+     "trace_sign": -1
+    },
+    {
+     "character": -1,
+     "t": "3+16i",
+     "trace_sign": -1
+    }
+   ]
+  }
+ ]
+}
