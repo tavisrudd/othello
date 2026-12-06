@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
-**For the symmetric fifth power of the elliptic curve 176c2, the ratio of the central second derivative of the L-function to the height determinant of two explicit algebraic cycles agrees with the rational number 1/(2¹³·11³) to 44 digits, with every geometric input to the height computation proved. The proof is computer-assisted and relies on the unpublished base paper and Gu’s preprint.** With $`R`$ the Beilinson–Bloch height determinant of two Fano surfaces on $`E^5`$ and $`\Omega`$ the primitive period,
+**We prove that for the elliptic curve 176c2 the ratio of the central second derivative of the symmetric-fifth-power L-function to the height determinant of two explicit Fano cycles agrees with 1/(2¹³·11³) to 44 digits.** The height computation is computer-assisted and uses no L-value. With $`R`$ the Beilinson–Bloch height determinant and $`\Omega`$ the primitive period,
 
 ```math
 q=\frac{L''(\mathrm{Sym}^5 E,3)}{2\Omega R},\qquad \left|\frac{q}{q_0}-1\right|<5.08\times10^{-45},\qquad q_0=\frac{1}{2^{13}\,11^{3}} .
