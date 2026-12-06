@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1362
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1361 synergy audit; Tavis go 2026-12-05
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a248fb-0e8e-76ba-90f5-2a7856f4527f
+:ADDED: [2026-12-05 Sat 18:32]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 18:32]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1362 — Two-adic divided pushforward: the cycle index at two from the six-axis gluing kernel K_2, and the resulting constraint on k2 + j2 and the 2^13
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a248fb-0e8e-76ba-90f5-2a77ced8be8a
+:ADDED: [2026-12-05 Sat 18:32]
+:END:
+
+From notes/C1361/report.org: feed the six-axis 2-primary gluing kernel K_2 (six-axis paper lem:relative-six-axis, 02-six-axis-polarization.tex:195; prop:principal-gluing-packet, :365) into the heights note's divided-pushforward argument (prop:fano-saturation, arithmetic.tex:32; the 3-adic version at :76-120). Target: the 2-part of the cycle index I, hence 2a_2 - b_2 = 14 + k2 + j2 (arithmetic.tex:521-531), possibly j2. k2 itself is a local 2-adic volume and out of reach here (C1348 waiting).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a248fb-0e8e-76ba-90f5-2a76e44c3c6f
+:ADDED: [2026-12-05 Sat 18:32]
+:END:
+
+Allowed paths: notes/C1362/ only; papers read-only. Gate: a proved bound 'both classes lie in 2^a S_2' with the updated constraint on k2 + j2 (and j2 if reached), or a proof that no division beyond the existing corestriction factor is available. Finite F_2 linear algebra Ergodis first, committed bundle with replay and SHA-256. Labels proved/imported/conditional; ej+tt closeout and mystery ledger; about two hours.
+
+* TODO Two-adic divided pushforward: the cycle index at two from the six-axis gluing kernel K_2, and the resulting constraint on k2 + j2 and the 2^13
+:PROPERTIES:
+:ID: org:01a248fb-0e8e-76ba-90f5-2a7550f3af71
+:ADDED: [2026-12-05 Sat 18:32]
+:END:
+
+Outcome: notes/C1362/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

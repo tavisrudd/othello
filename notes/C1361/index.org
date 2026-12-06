@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1361
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Fable cross-paper review 2026-12-05; Tavis
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 18:21]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-05 Sat 18:32]
+  Note: Synergy map (439c42d5c): six-axis pencil = Fano pencil; chordal/conference = same pencil mod 11; only concrete input: six-axis K_2 -> 2-part of cycle index (C1362).
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
