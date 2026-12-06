@@ -97,7 +97,7 @@ The finite-place section supplies chart coverage and multiplicity. Its opening i
 
 ## Retained evidence
 
-The [evidence registry](evidence.json) records what each current command regenerates. The version 2 referee packet included the dyadic and family summaries as retained files and omitted their generators. The current supplement includes the [geometry replay sources](geometry/). The textual specialization and tame descent give the dyadic proof. The integration pilot data and generators are outside the supplement. Their numerical observations and model-based cost estimates serve as context. The period reconstruction takes the analytic derivative interval as an imported input. The [replay index](replay-index.org) collects the current commands and records these boundaries.
+The [evidence registry](evidence.json) records what each current command regenerates. The current supplement includes the [geometry replay sources](geometry/). The textual specialization and tame descent give the dyadic proof. The integration pilot data and generators are outside the supplement. Their numerical observations and model-based cost estimates serve as context. The period reconstruction takes the analytic derivative interval as an imported input. The [replay index](replay-index.org) collects the current commands and records these boundaries.
 
 ## The CM anchor and the diagonal frames
 

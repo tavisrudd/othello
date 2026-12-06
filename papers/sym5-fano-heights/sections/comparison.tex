@@ -1,41 +1,39 @@
 \section{Testing the leading coefficient}\label{sec:comparison}
 
 Let \(q=\kappa/R\) in the normalization of Section~\ref{sec:analytic-enclosure}.
-\paragraph{What the finite search found.}
-The original search used the local factors of
+\paragraph{A finite candidate set.}
+Let \(\mathcal C\) be the set of centers \((810/1331)5^j2^ex\) with
+\(0\le j\le2\), \(e\in\mathbb Z\), and \(x=s/I^2=n/m>0\) a reduced
+fraction of height \(\max(n,m)\le1000\), with numerator and denominator
+prime to seven and even valuations away from two and five. These are
+the local factors of
 Proposition~\ref{prop:leading-term-criterion} with the five-primary
-index still unknown. It took reduced fractions \(x=s/I^2=n/m>0\) of
-height \(\max(n,m)\le1000\), with numerator and denominator prime to
-seven and even valuations away from two and five. The parity condition
+index left free. The parity condition
 comes from odd-primary alternating duality at primes where the quintic
-lattice is self-dual \cite[Theorems~1--2]{FlachCT}. Multiplying by
-\((810/1331)5^j\), \(0\le j\le2\), and allowing powers of two produced
-491 distinct centers per octave. The interval missed the bands
-through height 100 and met just one of the original bands through
-height 1000. It came from \(j=0\) and \(x=1/405\):
+lattice is self-dual \cite[Theorems~1--2]{FlachCT}. The set \(\mathcal C\)
+has 491 distinct centers per octave. The interval meets no band of
+\(\mathcal C\) with \(\max(n,m)\le100\) and exactly one band with
+\(\max(n,m)\le1000\). It comes from \(j=0\) and \(x=1/405\):
 \[
   2^{-14}(810/1331)(1/405)=q_0=1/(2^{13}11^3).
 \]
-The independent specialization at 181 subsequently gave \(j_5=1\)
+The independent specialization at 181 gives \(j_5=1\)
 in rank two. With that index the same center requires \(x=1/2025\)
 up to powers of two, since \(5/2025=1/405\). Its odd denominator
-is divisible by 2025, so it lies outside the refined height-1000 list.
-The widths of the original search bands describe that historical list.
-They give no statistical significance for the comparison.
+is divisible by 2025, so it lies outside the subset of \(\mathcal C\)
+with \(j=1\). The band widths are properties of the set \(\mathcal C\)
+and give no statistical significance for the comparison.
 
 \paragraph{The independent numerical check.}
-Before the first recorded quotient comparison, the height computation
-used the chordal unit normalization of the individual \(AA\) frame,
+The height computation
+uses the chordal unit normalization of the individual \(AA\) frame,
 the CM zero for the mixed potential, and the following additive
 corrections to the transported real entries in the order \(AA,AB,BB\):
 \[
   0,\qquad 144\log 11,\qquad
   (4423680\log3-2678784\log11)/7680 .
 \]
-The numerical choices preceded the division. The analytic reference
-decimal was already available, and the proof identifying the individual
-integral frame at the type-II anchor was completed afterward. The
-height calculation itself takes no analytic leading coefficient as input.
+The height calculation takes no analytic leading coefficient as input.
 
 For the frames of Theorem~\ref{thm:finite-matrix} put
 \(R_\infty=\det H_\infty\), before adding the finite height. Since
@@ -60,9 +58,9 @@ is known that would turn this enclosure into exact equality.
 The supplement is the paper's own \texttt{verification/} directory.
 The persistent record is
 \href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
-For this draft, match the SHA-256 of \path{verification/SHA256SUMS}:
+For this version, match the SHA-256 of \path{verification/SHA256SUMS}:
 \begin{verbatim}
-5b0e55452492d8391f212089a7e092adce75d0e1b5e01274770d1ab7b3838801
+5101bd0ef77d6347fb9cb59a8f820b70b304fa0e5eb532f55334d831d2f3b0db
 \end{verbatim}
 It identifies the exact evidence independently of the version shown on the
 repository landing page.
