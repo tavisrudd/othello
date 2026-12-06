@@ -33,6 +33,7 @@
 - [2026-12-05 Sat 15:05] [[file:../C1355/index.org][C1355]] — Verdict: no counterexample located; N1 needs a sharper qualifier (simple rational Hodge realization of level > 1; independent evaluation of both sides). Proposed wording in report.org awaits Tavis. 1 full text, 13 partial; MathSciNet not covered. (21ef18715)
 - [2026-12-05 Sat 15:42] [[file:../C1356/index.org][C1356]] — Family theorem in heights note Prop 9.3 (6a61a03ec): Selmer rank >= 2 on u = 7 + 11155n and for density one by parameter height (exceptions O(H^{3/2} log H)). Two PDF-only referees: minor revision, no gap. Released heights mirror 2a454d5.
 - [2026-12-05 Sat 18:32] [[file:../C1361/index.org][C1361]] — Synergy map (439c42d5c): six-axis pencil = Fano pencil; chordal/conference = same pencil mod 11; only concrete input: six-axis K_2 -> 2-part of cycle index (C1362).
+- [2026-12-05 Sat 18:47] [[file:../C1362/index.org][C1362]] — Gate met (5a950b4b3): K_2 pushforward gives no division beyond the corestriction factor; residue N_1 complements T'/2T, so halved classes lie in S'_2 iff in 2S_2; v_2(I) >= 4 - j2 (conditional on rank-two basis); at q0: k2 + 3 j2 + b2 >= -6, excluding I = 180, s = 1. Next: mod-2 local evaluation (e.g. at 7) to decide j2.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

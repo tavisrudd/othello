@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1362
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1361 synergy audit; Tavis go 2026-12-05
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 18:32]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-05 Sat 18:47]
+  Note: Gate met (5a950b4b3): K_2 pushforward gives no division beyond the corestriction factor; residue N_1 complements T'/2T, so halved classes lie in S'_2 iff in 2S_2; v_2(I) >= 4 - j2 (conditional on rank-two basis); at q0: k2 + 3 j2 + b2 >= -6, excluding I = 180, s = 1. Next: mod-2 local evaluation (e.g. at 7) to decide j2.
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
