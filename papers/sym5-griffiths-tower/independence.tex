@@ -1,4 +1,4 @@
-\section{Independence under conjugation}
+\section{Independence under conjugation}\label{sec:independence}
 
 We use rational Abel--Jacobi classes to detect algebraic equivalence.
 Their localizations at \(23\) vanish rationally by Lemma~\ref{lem:local-h1}.
@@ -39,7 +39,9 @@ of \(\beta_n\) in \(\Pi\Griff^3(E_{\overline\Q}^5)_{\Q}\).
 \end{proposition}
 \begin{proof}
 Let \(D\) be the compositum of \(\widetilde K_{n-1}\) with the Galois
-closures of all preceding \(F_j\), including \(F_0=\Q\). Over
+closures of all preceding \(F_j\), including \(F_0=\Q\). As a
+compositum of normal extensions, \(D\) is normal over \(\Q\), and it
+contains every \(F_j\) with \(j<n\). Over
 \(\widetilde K_{n-1}\), the field \(D\) is obtained by adjoining square
 roots of the conjugates of the earlier \(\Delta_j\), since all conjugates
 of their \(K_j\) already lie in \(\widetilde K_{n-1}\). Thus
@@ -86,15 +88,21 @@ in the rational Griffiths group. A relation with largest positive index
 Proposition~\ref{prop:moving} fixes that span pointwise and moves
 \(\beta_n\), a contradiction.
 
-Finally a relation by algebraic equivalence over \(\C\) consists of
-finitely many curve correspondences and degree-zero divisors after
-clearing denominators. Spread these data, the relation, and any rational
-equivalences it uses over a finitely generated algebra over a number
-field of definition for the finitely many cycles involved. Shrink to an
-open where the families and divisors specialize. A closed point has
-residue field finite over the number field and yields an algebraic
-equivalence over \(\overline{\Q}\) among the same cycles, up to simultaneous
-conjugacy. Applying the inverse conjugation recovers the excluded
-relation. The degree bound and the solvable closures were obtained in
+Finally a relation by algebraic equivalence over \(\C\) consists, after
+clearing denominators, of finitely many smooth projective curves \(C_i\),
+correspondences \(\Gamma_i\subset C_i\times E^5\), degree-zero divisors on
+the \(C_i\), and an identity of cycles modulo rational equivalence on
+\(E^5\). Let \(k_0\) be a number field over which the finitely many
+cycles of the relation are defined. All these data, together with the
+finitely many rational functions on subvarieties that realize the
+rational equivalence, are defined over a finitely generated
+\(k_0\)-algebra \(A\subset\C\). Shrinking \(\operatorname{Spec}A\), the
+\(C_i\) form smooth projective families, the \(\Gamma_i\) and the
+supports of the divisors and rational functions are flat, and the
+identity of cycles holds fibrewise. The fibre at a closed point, whose
+residue field is finite over \(k_0\), is an algebraic equivalence over
+\(\overline{\Q}\) among the same cycles, up to simultaneous conjugacy by
+an embedding of that residue field. Applying the inverse conjugation
+recovers the excluded relation. The degree bound and the solvable closures were obtained in
 the construction of the \(\beta_n\).
 \end{proof}

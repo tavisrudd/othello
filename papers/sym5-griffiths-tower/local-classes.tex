@@ -1,4 +1,4 @@
-\section{Local classes at 23}
+\section{Local classes at 23}\label{sec:local}
 
 The local argument uses two features of good reduction. Integral cohomology is
 controlled by Frobenius invariants, while the direct cycle specializes with its
@@ -36,13 +36,31 @@ is $T_R/7T_R$, and every nonzero subgroup of this $7$-primary torsion group
 contains nonzero $7$-torsion.
 \end{proof}
 
-\begin{lemma}\label{lem:torsion-free}\coverage{absent}\imports{residual}
+\begin{lemma}\label{lem:residual-image}\coverage{absent}
+The image of $G_\Q$ in $\operatorname{Aut}E[7]$ is $\mathrm{GL}_2(\F_7)$.
+\end{lemma}
+\begin{proof}
+This is \cite[Proposition~4.4]{RuddSelmer}; we repeat the short proof.
+The given model has discriminant $-2^8\cdot11^3$ and
+$c_4=3712$, prime to $11$. Reducing modulo $3$ and counting gives
+$\#E(\F_3)=5$, so Frobenius at $3$ has characteristic polynomial
+$X^2+X+3$. Its discriminant $-11\equiv3$ is not a square modulo seven,
+so $E[7]$ is irreducible. At $11$ the reduction is multiplicative with
+Tate parameter of valuation $3$, prime to $7$; hence inertia at $11$ acts
+on $E[7]$ through a nontrivial unipotent element, a transvection. Since
+$E[7]$ is irreducible, some conjugate transvection has a different axis.
+Two transvections of $\F_7^2$ with different axes generate
+$\mathrm{SL}_2(\F_7)$, and the determinant, the mod-seven cyclotomic
+character, is surjective onto $\F_7^\times$.
+\end{proof}
+
+\begin{lemma}\label{lem:torsion-free}\coverage{absent}\uses{lem:residual-image}
 If the Galois closure of a number field $L$ over $\Q$ is solvable, then
 $H^0(L,T/7T)=0$ and $H^1(L,T)$ is torsion-free.
 \end{lemma}
 \begin{proof}
-The image of $G_{\Q}$ on $E[7]$ is $\mathrm{GL}_2(\F_7)$
-\cite{RuddSelmer}. Writing $\widetilde L$ for the normal closure, the image of $G_{\widetilde L}$ is normal with solvable quotient. The perfect group
+The image of $G_{\Q}$ on $E[7]$ is $\mathrm{GL}_2(\F_7)$ by
+Lemma~\ref{lem:residual-image}. Writing $\widetilde L$ for the normal closure, the image of $G_{\widetilde L}$ is normal with solvable quotient. The perfect group
 $\mathrm{SL}_2(\F_7)$ maps trivially to that quotient; in particular the image
 of $G_L$ contains $-I$. This element acts as $-1$ on $T/7T$, since the
 symmetric power is odd and the determinant twist is unchanged. The invariant
@@ -98,8 +116,16 @@ and have respectively $21,21,27$ points over $\F_{23}$.
 \end{lemma}
 \begin{proof}
 Substitute $9,1,13$ successively in $g_t$. Enumerating its roots in
-$\F_{23}[i]/(i^2+1)$ and testing the omitted Fricke point gives the stated
-factorizations. On each displayed root model the sum of $1+\chi(x^3+Ax+B)$
+$\F_{529}=\F_{23}[i]/(i^2+1)$ and testing the omitted Fricke point
+$729/t$ gives
+\[
+\begin{array}{c|c|c}
+ t & \text{roots of } g_t \bmod 23 & 729/t \bmod 23\\\hline
+ 9 & 1,\ 1\pm7i & 12\\
+ 1 & 13,\ 9\pm6i & 16\\
+ 13 & 9,\ 3\pm7i & 3
+\end{array}
+\] On each displayed root model the sum of $1+\chi(x^3+Ax+B)$
 over $x\in\F_{23}$, with the point at infinity, gives the indicated count.
 The verification files repeat the modular-root and sibling counts in a
 second presentation of the quadratic field.

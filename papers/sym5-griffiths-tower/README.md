@@ -12,7 +12,21 @@ One prime over 23 sees the nonzero integral Abel–Jacobi class of the original 
 
 ## Arithmetic verification
 
-From the paper root, run `bash verification/replay.sh` to reproduce the finite computations at 7, 13 and 23. Run `make release-check` for those computations, the statement and source checks, and a byte-for-byte reconstruction of the PDF. The marked Fano construction, the mod-seven image of 176c2, and the original graph detector at 23 are imported and restated in the manuscript. [Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24802771)
+The four kinds of check below give different assurances. Imported inputs come from [Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24802771), cited at version v0.6.0; the dependency table of the manuscript lists them.
+
+| Claim                                                                  | Status                                                     | How to check                                     |
+|------------------------------------------------------------------------|------------------------------------------------------------|--------------------------------------------------|
+| Return chain 9, 1, 13, 9; root-model counts 21, 21, 27                 | exact computation in this package, with a second route     | `bash verification/replay.sh`                    |
+| Sibling count 493 over the field of 529 elements; no invariants mod 7  | exact computation in this package, with a second route     | `bash verification/replay.sh`                    |
+| Finite inputs of the 3-adic image (counts at 7, 13; roots mod 13)      | exact computation in this package                          | `bash verification/replay.sh`                    |
+| Mod-seven image of 176c2; local, tower and independence arguments      | proved in the manuscript                                   | reading                                          |
+| Arithmetic from the two raw detector rows to the point (0,6)           | displayed in the manuscript, not in this package           | by hand                                          |
+| Raw detector rows and smoothness at the markings modulo 23             | exact computer enumeration in the cited paper              | that paper's verification package                |
+| Fano cycle construction and the detector theorem                       | proved in the cited paper                                  | reading that paper                               |
+| Statement map, import registry, abstract and README ledes              | source consistency only, no mathematics                    | `make check`                                     |
+| Published PDF equals a clean build of the sources                      | build reproducibility only                                 | `make release-check`                             |
+
+The replay re-enumerates nothing from the cited paper: it neither recomputes the raw detector rows nor proves the detector identity.
 
 ## AI assistance
 
@@ -25,7 +39,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve*, draft, December 2026, DOI
+Tavis Rudd, *An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve*, December 2026, DOI
 [10.5281/zenodo.24886193](https://doi.org/10.5281/zenodo.24886193). The repository
 is `tavisrudd/sym5-griffiths-tower` on GitHub.
 

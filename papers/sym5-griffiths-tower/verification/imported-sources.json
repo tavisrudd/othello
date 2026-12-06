@@ -8,7 +8,7 @@
         "requirement": "Keep the same Frobenius graph, edge ordering, normalized root scale and reciprocal half trace."
       }
     ],
-    "pinpoint": "Theorem 3.2, Lemmas 3.7–3.8, Proposition 3.9, Tables 1–2, at p=23",
+    "pinpoint": "Theorem 3.2, Lemmas 3.7–3.8, Proposition 3.9, Tables 2–3, at p=23",
     "used": "The geometric graph detector on B is the order-seven point (0,6)."
   },
   "fano": {
@@ -82,18 +82,6 @@
     ],
     "pinpoint": "§1.2, Proposition 8",
     "used": "An abelian scheme over the discrete valuation ring is the Néron model of its generic fibre."
-  },
-  "residual": {
-    "citation": "RuddSelmer",
-    "conventions": [
-      {
-        "aspect": "Curve",
-        "matched": "Global cohomology after transport uses the displayed curve 176c2.",
-        "requirement": "The statement is for 176c2."
-      }
-    ],
-    "pinpoint": "Proposition 4.4",
-    "used": "The residual image on E[7] is GL_2(F_7)."
   },
   "smoothness": {
     "citation": "RuddSelmer",

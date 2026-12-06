@@ -1,9 +1,14 @@
 \section{The geometric input}\label{sec:imported-geometry}
 
-We record the part of \emph{Fano Surfaces of Cubic Threefolds and a
-Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic
-Curve} \cite{RuddSelmer} used below. In particular, the local input is
-an explicit nonzero localization at 23. All cycle groups in this section have coefficients in
+This section states the inputs of Table~\ref{tab:dependencies} taken
+from~\cite{RuddSelmer,RuddFamily}, with the normalizations needed to
+check how they are used; their proofs are in those papers. The rest of
+the argument uses only the cycles \(X_z\) and \(B\) with their
+transport (Section~\ref{subsec:cycle-descent}), the specialization
+identity~\eqref{eq:specialization-input}, and the
+value~\eqref{eq:B-detector-input}. A first reading may skip the
+incidence formulas of Section~\ref{subsec:marked-geometry}.
+All cycle groups in this section have coefficients in
 \(\Z_{(7)}\). We use the covariant Tate module and put
 \(T_R=\Sym^5T_7(R)(-2)\).
 
@@ -21,11 +26,11 @@ where \(\mathcal O\) is the \(A_5\)-orbit of
 \(\{\infty,0,1\}\). For a marking \(s\ne1\), set
 \(a_s=6/(s-1)\) and define
 \begin{equation}\label{eq:marked-cubic}
- \mathcal X_s=\{p_3+a_sg_3=0\}\subset\mathbf P(H),\qquad z=s^2.
+ \mathcal V_s=\{p_3+a_sg_3=0\}\subset\mathbf P(H),\qquad z=s^2.
 \end{equation}
 The projectivization of the negative eigenspace of
 \(q\mapsto-q\) is a line \(\ell_0\) on every member. This is the
-base line. Write \(S_s\) for the Fano scheme of lines on \(\mathcal X_s\).
+base line. Write \(S_s\) for the Fano scheme of lines on \(\mathcal V_s\).
 For a smooth cubic, \(S_s\) is a smooth projective geometrically
 connected surface. Over a discrete valuation ring a smooth family of cubic
 threefolds has a smooth projective relative Fano scheme with these fibres
@@ -64,7 +69,7 @@ Then \(\ell_0\) is \(a=b=x=0\). In the following formulas put
 \]
 Define the cubic polynomial
 \begin{equation}\label{eq:incidence-polynomial}
- f_s(v)=-P(A(v),B(v))
+ \Phi_s(v)=-P(A(v),B(v))
              -(3A(v)-\theta B(v))v/\theta^2.
 \end{equation}
 The planes through \(\ell_0\) are indexed by \([a:b:x]\); write
@@ -73,11 +78,11 @@ The conic component of their residual-conic discriminant is
 \(Q_0:L_yL_w=\theta^2x^2\), where
 \(L_y=\theta a+(\theta+3)b\) and \(L_w=-(\theta+3)a-3b\).
 On \(L_w=1\), put \(u=\theta x\); the two residual lines are
-\(w+uy=\pm r\lambda\), with \(r^2=f_s(u^2)\).
+\(w+uy=\pm r\lambda\), with \(r^2=\Phi_s(u^2)\).
 Thus the smooth projective completion
-\(D_s:r^2=f_s(u^2)\) parametrizes these lines when \(f_s\) is
+\(D_s:r^2=\Phi_s(u^2)\) parametrizes these lines when \(\Phi_s\) is
 separable with nonzero constant term. If
-\(f_s(v)=\alpha v^3+\beta v^2+\gamma v+\delta\), its map to the
+\(\Phi_s(v)=\alpha v^3+\beta v^2+\gamma v+\delta\), its map to the
 root curve, with the sign convention used for the detector, is
 \begin{equation}\label{eq:incidence-scale}
  \rho_s(u,r)=\big(k_s^2(\alpha u^2+\beta/3),k_s^3\alpha r\big),
@@ -92,7 +97,7 @@ morphism \(f_{45}:S_s\to R_z\). For \(i\ne j\), choose
 \(g\in A_5\) carrying \((4,5)\) to \((i,j)\) and put
 \(f_{ij}=f_{45}\circ g^{-1}\). This is independent of the choice,
 and \(f_{g(i)g(j)}\circ g=f_{ij}\), \(f_{ji}=-f_{ij}\).
-These assertions require characteristic zero, smooth \(\mathcal X_s\),
+These assertions require characteristic zero, smooth \(\mathcal V_s\),
 nonsingular \(D_s,R_z\), nonzero scalars in the displayed recipe,
 and a nonempty incidence open. They are
 \cite[Definition 2.3 and Proposition 2.4(1)]{RuddSelmer}.
@@ -112,7 +117,13 @@ For any elliptic curve \(R/k\), with origin \(O\), define
 \end{equation}
 For \(\operatorname{char}k\ne7\), this is a self-transpose
 idempotent over \(\Z_{(7)}\). It kills every geometric cohomological
-degree except five and
+degree except five and selects there the symmetric, not the
+alternating, fifth power of \(H^1\): by the K\"unneth formula
+\(\pi_1^{\otimes5}\) cuts out \(H^1(\overline R)^{\otimes5}\), on which a
+permutation of the factors acts with the Koszul sign of the
+degree-one classes, so the sign character of \(\mathfrak S_5\) on
+\(R^5\) becomes the trivial character on \(H^1(\overline R)^{\otimes5}\).
+Thus
 \[
  \Pi H^5(\overline R^5,\Z_7(3))=T_R.
 \]
@@ -153,9 +164,9 @@ Put \(w=-729/11\) and
 \begin{equation}\label{eq:base-identification}
 \begin{aligned}
  \kappa_w:R_w&\longrightarrow E_{-11},&
- (x,y)&\longmapsto(x/c^2,y/c^3),\quad c=-21/11,\\
+ (x,y)&\longmapsto\Bigl(\frac{x}{c^{2}},\frac{y}{c^{3}}\Bigr),\quad c=-\frac{21}{11},\\
  \kappa_0:E_{-11}&\longrightarrow E,&
- (x,y)&\longmapsto((x+192)/24^2,y/24^3).
+ (x,y)&\longmapsto\Bigl(\frac{x+192}{24^{2}},\frac{y}{24^{3}}\Bigr).
 \end{aligned}
 \end{equation}
 More generally the exact twist factor relating \(R_{729/z}\) to
@@ -168,18 +179,12 @@ coefficients differ by its square and cube. Set
 It is defined over \(\Q\), is homologically trivial, satisfies
 \(\Pi B=B\), and has class in \(H^1(\Q,T_E)\)
 \cite[Definition 2.10 and Proposition 2.11]{RuddSelmer}.
-The same curve \(E\) has residual image
-\begin{equation}\label{eq:residual-image-input}
- \operatorname{im}(G_\Q\to\operatorname{Aut}E[7])
-                   =\operatorname{GL}_2(\F_7)
-\end{equation}
-by \cite[Proposition 4.4]{RuddSelmer}.
 
 \subsection{Smoothness and the local detector}\label{subsec:local-detector-input}
 The direct smooth locus consists of the parameters \(z\) with
 \(z(z+27)(z-5)\ne0\) for which both markings \(s^2=z\) satisfy:
 \(s\ne1\), \(s^2\ne-3\), \(a_s^2+3a_s+9\ne0\);
-\(\mathcal X_s\) is smooth and \(f_s\) is separable with nonzero constant
+\(\mathcal V_s\) is smooth and \(\Phi_s\) is separable with nonzero constant
 term; and the incidence open described above is nonempty. These
 conditions define an open subset of the parameter line. Over its
 marking cover the Fano schemes are smooth and projective, the edge
@@ -191,7 +196,7 @@ only the two direct markings are imposed here.
 
 The finite smoothness input needed below is precisely the following
 special case of \cite[Lemma 3.7]{RuddSelmer}:
-over \(\F_{23}\), at each marking \(s=3,-3\), the cubic \(\mathcal X_s\)
+over \(\F_{23}\), at each marking \(s=3,-3\), the cubic \(\mathcal V_s\)
 is smooth, \(D_s\) and \(R_9\) are nonsingular, and the incidence
 recipe is defined on a nonempty open of \(S_s\), where it agrees with
 an independent chord evaluation.
@@ -251,10 +256,13 @@ to seven between curves satisfying the displayed order conditions,
 \end{equation}
 
 The input at 23 can be stated without the general fixed-line linear
-system. On \(R_9:y^2=x^3+21x+12\) over \(\F_{23}\), the
-lexicographically first point of full order 21 is \(G_R=(0,9)\).
-Project to the seven-primary part and take the logarithm normalized
-by \(\log_{G_R}(G_R)=1\) modulo seven. Let
+system. The curve \(R_9:y^2=x^3+21x+12\) over \(\F_{23}\) has \(21\)
+points, and its lexicographically first point of full order \(21\) is
+\(G_R=(0,9)\). Three points enter the normalization: the generator
+\(G_R\); its seven-primary projection \(T_1=15G_R=(5,14)\), using
+\(15\equiv1\pmod7\) and \(15\equiv0\pmod3\); and the logarithm of a point
+\(P\in R_9(\F_{23})\), the class \(\log_{G_R}P=\ell\in\F_7\) with
+\(15P=\ell\,T_1\). Thus \(\log_{G_R}G_R=\log_{G_R}T_1=1\). Let
 \(h_2,h_5,h'_5,h_3\) be the label permutations with one-line forms
 \(013254,024153,045231,120534\). For a reduced marked Fano surface put
 \[
@@ -274,15 +282,17 @@ identity and enumerated data are
  =8(5,5,2,0,1)\cdot(r_1,\ldots,r_5)=4\quad\text{in }\F_7,
 \end{equation}
 with raw rows \((3,3,5,5,6)\) and \((0,3,2,2,6)\), respectively
-\cite[Lemma 3.8 and Table 1]{RuddSelmer}.
-The order-seven point of logarithm one is \(T_1=(5,14)\), and
-\(\overline\kappa(T_1)=(4,12)=2(0,6)\) on \(E(\F_{23})\).
-Thus the half trace and the degree-one transport give the precise input
+\cite[Lemma 3.8 and Table 2]{RuddSelmer}.
+Both markings give \(4T_1\), so the half trace does too. On
+\(E(\F_{23})\) the transport gives \(\overline\kappa(T_1)=(4,12)=2(0,6)\),
+and \eqref{eq:graph-transport-input} with \(\deg\kappa=1\) gives
+\(4\cdot2(0,6)=(0,6)\), since \(4\cdot2\equiv1\pmod7\). This is the
+precise input
 \begin{equation}\label{eq:B-detector-input}
  \Lambda_{23}(\cl B)=(0,6)\ne O,
 \end{equation}
 where \((0,6)\) has order seven and \(\#E(\F_{23})=21\)
-\cite[Proposition 3.9 and Table 2]{RuddSelmer}.
+\cite[Proposition 3.9 and Table 3]{RuddSelmer}.
 Equivalently, the special-fibre class of \(X_w\), which reduces to
 \((\overline Z_3+\overline Z_{-3})/2\) on \(R_9^5\), is nonzero.
 Both scales in \eqref{eq:base-identification} are units at 23, so this

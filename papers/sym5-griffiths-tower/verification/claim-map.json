@@ -46,6 +46,15 @@
     "statement_sha256": "75faabc4d727661fbccde511b6ad67b9b2d26948eab83d68dfa73f59ee84a8cc",
     "uses": []
   },
+  "lem:residual-image": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "b930bde8e694b20d25983cd70ae10ec7d489ba70809687407238f3c92aeea676",
+    "uses": []
+  },
   "lem:return": {
     "coverage": "absent",
     "declarations": [],
@@ -84,12 +93,12 @@
     "coverage": "absent",
     "declarations": [],
     "evidence": [],
-    "imports": [
-      "residual"
-    ],
+    "imports": [],
     "kind": "lemma",
     "statement_sha256": "a2212238f7f108c1589517be63f0d21d37cf57bf08e0a01a35e7f4b26db67c5b",
-    "uses": []
+    "uses": [
+      "lem:residual-image"
+    ]
   },
   "lem:transitive": {
     "coverage": "absent",
@@ -143,8 +152,7 @@
     ],
     "imports": [
       "geometry",
-      "detector",
-      "residual"
+      "detector"
     ],
     "kind": "theorem",
     "statement_sha256": "75fa7a95e7b1035f4f862e1cd5e47398eb0c4ef4998b7d47c6dc61d25f1dce1f",

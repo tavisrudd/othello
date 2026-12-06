@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -53,9 +53,12 @@ correspondence \(\Pi\) selects the symmetric fifth power of \(H^1(E)\)
 in degree five. The surface cycle \(B\) is the reciprocal Fano cycle
 constructed in \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two
 Selmer Group for the Symmetric Fifth Power of an Elliptic
-Curve}~\cite{RuddSelmer}. We recall both constructions below.
+Curve}~\cite{RuddSelmer}. We recall both constructions below. Write
+\(\Z_{(7)}\) for the rationals with denominators prime to \(7\). Cycles
+with these coefficients have integral \(7\)-adic Abel--Jacobi classes,
+which the argument needs before it passes to rational coefficients.
 
-\begin{theorem}\label{thm:tower}\coverage{absent}\uses{prop:moving,lem:griffiths,lem:torsion-free,lem:return,lem:transitive}\imports{geometry,detector,residual}\evidence{crater,level}
+\begin{theorem}\label{thm:tower}\coverage{absent}\uses{prop:moving,lem:griffiths,lem:torsion-free,lem:return,lem:transitive}\imports{geometry,detector}\evidence{crater,level}
 For every positive multiple \(N\) of three there is a homologically
 trivial cycle \(\beta_N=\Pi\beta_N\) on \(E^5\) with coefficients in
 \(\Z_{(7)}\), defined over a number field of degree at most \(2\cdot3^N\)
@@ -76,6 +79,54 @@ to vanish. The Galois closure that defines the new cycle contains primes
 of both kinds over a common prime of the field defining all earlier cycles.
 Conjugation therefore distinguishes the new integral class from its
 translate. Global torsion-freeness preserves this distinction rationally.
+
+\paragraph{Dependencies.}
+Table~\ref{tab:dependencies} separates what is proved here from what is
+imported. The essential imported input is the nonzero value
+\eqref{eq:B-detector-input} of the detector at \(23\) on \(B\). It
+rests on the detector theorem of~\cite{RuddSelmer} and on an exact
+computer enumeration of fixed lines carried out there.
+Section~\ref{sec:imported-geometry} states these inputs with their
+normalizations and derives the value from the enumerated data by
+arithmetic that can be checked by hand; Appendix~\ref{app:evidence}
+identifies the computations.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}@{}}
+\toprule
+Input & Source & Status\\
+\midrule
+Fano cycles, projector, \(B\), transport and specialization
+(Sections~\ref{subsec:marked-geometry}--\ref{subsec:cycle-descent})
+ & \cite[\S2, Thm.~3.2]{RuddSelmer}, \cite[\S2]{RuddFamily}
+ & proved there\\
+Detector \(\Lambda_p\) and its isogeny transport
+ & \cite[Thm.~3.2]{RuddSelmer}
+ & proved there\\
+Smoothness and incidence at the markings \(\pm3\) modulo \(23\)
+ & \cite[Lemma~3.7]{RuddSelmer}
+ & exact computer enumeration there\\
+Detector rows at \(23\), hence
+\(\Lambda_{23}(\cl B)=(0,6)\)
+ & \cite[Lemma~3.8, Prop.~3.9]{RuddSelmer}
+ & exact computer enumeration there; final arithmetic displayed here\\
+Image \(\mathrm{GL}_2(\F_7)\) of \(G_\Q\) on \(E[7]\)
+ & Lemma~\ref{lem:residual-image}
+ & proved here\\
+Return chain, sibling counts, finite inputs of the \(3\)-adic image
+ & Lemmas~\ref{lem:crater}, \ref{lem:sibling}, Prop.~\ref{prop:level}
+ & proved here from exact finite computations
+   (Appendix~\ref{app:evidence})\\
+Local and global cohomology, tower, independence
+ & Sections~\ref{sec:local}--\ref{sec:independence}
+ & proved here from cited classical results\\
+\bottomrule
+\end{tabular}
+\caption{Dependencies of Theorem~\ref{thm:tower}.}
+\label{tab:dependencies}
+\end{table}
 
 In \emph{Selmer Rank in a Symmetric Fifth-Power Family}~\cite{RuddFamily},
 two Fano classes persist as the elliptic curve varies. Here we fix the
@@ -145,13 +196,55 @@ Abel--Jacobi image of the product of a homologically trivial cycle on
 \(E^3\) with that divisor. The
 conjectures of Beilinson and Bloch predict that the homologically trivial
 cycles over a fixed number field have finite rank modulo rational
-equivalence~\cite{Beilinson87,Bloch84}. Accordingly the fields of
-definition of the \(\beta_N\) have unbounded degree.
+equivalence~\cite{Beilinson87,Bloch84}. If they hold, no infinite
+independent family of Griffiths classes is defined over a single number
+field. This alone does not force minimal fields of definition of
+unbounded degree. The fields constructed here do have unbounded degree:
+the field over which \(\beta_N\) is constructed contains a subfield of degree
+\(3^N\). We do not determine minimal fields of definition of the
+\(\beta_N\) or of their Griffiths classes.
 
 \input{imported-geometry}
 \input{local-classes}
 \input{tower}
 \input{independence}
+
+\appendix
+\section{Computational evidence}\label{app:evidence}
+Theorem~\ref{thm:tower} uses two groups of exact finite computations.
+Neither uses floating-point arithmetic.
+
+The computations of this paper are three Python programs in exact
+integer arithmetic, in the \texttt{verification} directory of the
+paper's repository. The first, \texttt{tower23.py}, enumerates
+\(\F_{23}\) and \(\F_{529}=\F_{23}[i]/(i^2+1)\), tests all \(529\)
+candidate roots of each modular cubic, and counts points; it establishes
+the root tables and point counts of Lemmas~\ref{lem:crater}
+and~\ref{lem:sibling} and the mod-seven eigenvalues used in
+Lemma~\ref{lem:sibling}. The second, \texttt{independent\_replay.py},
+recomputes the chain and the sibling counts with separate field
+arithmetic and a different irreducible quadratic. The third,
+\texttt{serre-level.py}, recomputes the finite inputs of
+Proposition~\ref{prop:level}: the model scaling, the point counts at
+\(7\) and \(13\), the roots of the division quartic modulo \(13\), and the
+trace and determinant of the first congruence layer of Frobenius at \(13\).
+Each regenerates its output and compares it byte for byte with the
+archived file; \texttt{bash verification/replay.sh} runs all three.
+Every value they establish is printed where it is used and can be
+checked by hand.
+
+The imported computations are those of~\cite[\S7 and
+Table~9]{RuddSelmer}. There, exact enumerations of fixed lines over
+\(\F_{23}\) (\texttt{twist\_fixed\_lines} and
+\texttt{rational\_pair\_97}) produce the smoothness and incidence checks
+of~\cite[Lemma~3.7]{RuddSelmer} and the raw rows at \(23\); a second
+enumerator and incidence evaluator (the control K1 of that paper)
+recomputes them. The detector identity of~\cite[Lemma~3.8]{RuddSelmer}
+is produced by \texttt{detector\_rows}, an exact computation over
+\(\F_7\). These programs are archived with~\cite{RuddSelmer} and are not
+replayed by the package of this paper. The detector
+theorem~\cite[Theorem~3.2]{RuddSelmer} and the remaining imported
+geometry are proofs, not computations.
 
 \section*{AI assistance disclosure}
 This project was developed with extensive assistance from OpenAI Codex and
