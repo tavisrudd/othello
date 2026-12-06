@@ -639,3 +639,24 @@ lane handoff.
 Entries for Nori 1989, Zelinsky 1991, Bloch 1984, Bertolini–Darmon–Lilienfeldt–Prasanna 2021 and
 Serre's *Linear Representations* are in `papers/sym5-griffiths-tower/refs.bib` as recorded by the
 tower audit and should be copied from there, not retyped.
+
+## Addendum, response round 1 (6 December 2026)
+
+Additional sources for the referee's positioning request (M4) and pinpoint checks are recorded,
+with read depths and access, in `notes/C1375/literature-additions-1.md` (21 sources: none at full
+text, 15 `partial`, 3 `review only`, 3 `abstract/metadata only`). Changes to the records above:
+
+- R1 Buhler–Schoen–Top: upgraded to `partial` for §4 and Theorem 4.8 (pp. 105–107, image-checked).
+- P2 Ellenberg–Logan–Srinivasan: Propositions 3.1–3.3 additionally read; Chebotarev (Theorem 3.7)
+  shows existence of Frobenius certificates for non-torsion classes with large image; the
+  manuscript sentence was reworded accordingly.
+- R5 Schoen 2002: the reviewer's `Griff^2(E^3_C)` attribution remains unverified and conflicts with
+  Totaro arXiv:1502.02071v1 (introduction, partial), who describes a CM example; no `E^3` statement
+  is attributed to Schoen. Added to the ledger's "not to be written" list.
+- Fulton §20.3: not reached; no specialization citation made.
+
+Verdicts 1(a)–1(d) are unchanged. Surfaces repeating them: `papers/sym5-griffiths-density/claim-ledger.md`
+(rows N1–N4; N2's conditionality sentence and N3's comparison updated, evidence pointer moved to the
+paper's `literature-audit.md`), `papers/sym5-griffiths-density/literature-audit.md` (now carries the
+verdict table and coverage statement in self-contained form), manuscript and README (no novelty
+sentence; unchanged in that respect).

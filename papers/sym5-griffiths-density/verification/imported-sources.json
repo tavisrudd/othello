@@ -1,21 +1,4 @@
 {
-  "cert23": {
-    "citation": "RuddSelmer",
-    "conventions": [
-      {
-        "aspect": "Normalization",
-        "matched": "Only nonvanishing is used, so unit scalings and signs do not matter.",
-        "requirement": "The detector is defined with the cited graph, edge ordering and root scale."
-      },
-      {
-        "aspect": "Domain",
-        "matched": "Applied to E_0 = 176c2 at p = 23, where #E_0(F_23) = 21 and 23 ≢ 1 mod 7.",
-        "requirement": "Λ_p is defined on H^1(Q, T') for E' over Q with eligible good reduction at p."
-      }
-    ],
-    "pinpoint": "Lemma 3.7 and Proposition 3.9 at p = 23 (residues r ≡ ±3 of w); Theorem 3.2(1) and §3.2 Step 7 for the definition of the detector; Lemma 3.3 (calibration) underlies Theorem 3.2(3)",
-    "used": "Smoothness and incidence data at the markings ±3 of the residue 9, and the nonvanishing Λ_23(cl B) = (0,6), which by the definition of Λ_23 as a composite through loc_23, inflation and reduction mod 7 gives a nonzero unramified class loc_23(cl(B) mod 7)."
-  },
   "chebotarev": {
     "citation": "SerreChebotarev",
     "conventions": [
@@ -70,15 +53,20 @@
     "used": "For X' → X with X' smooth over the base and a closed subscheme Y of X of fibrewise codimension c whose preimage is again of fibrewise codimension c, the pullback of the cycle class of Y is the class of the derived pullback of its structure sheaf."
   },
   "cycleclass": {
-    "citation": "SGA4half",
+    "citation": "Jannsen",
     "conventions": [
       {
         "aspect": "Coefficients",
         "matched": "7-adic coefficients in characteristic 0 or p ≠ 7.",
-        "requirement": "Coefficients prime to the characteristic."
+        "requirement": "Coefficients prime to the characteristic, continuous étale cohomology."
+      },
+      {
+        "aspect": "Morphism",
+        "matched": "A proper morphism of smooth projective varieties is factored through its graph; the closed immersion is (3.25)(b), the projection follows from the trace characterization of the cycle class (SGA 4½, Cycle, Définition 2.3.2) and the projection formula.",
+        "requirement": "(3.25)(b) is stated for closed immersions."
       }
     ],
-    "pinpoint": "Cycle, §2",
+    "pinpoint": "(3.25)(b); with SGA 4½, Cycle, Définition 2.3.2 for projections",
     "used": "Cycle classes commute with proper pushforward."
   },
   "fano": {
@@ -90,7 +78,7 @@
         "requirement": "The cubic is smooth over the base."
       }
     ],
-    "pinpoint": "(1.4), (1.12), (1.16)(i), (4.2)",
+    "pinpoint": "(1.4), (1.12), (1.16)(i), (3.3), (4.2)",
     "used": "Smoothness, projectivity and geometric connectedness of Fano schemes of smooth cubic threefolds, also over a base."
   },
   "fano-albanese": {
@@ -115,12 +103,12 @@
     "conventions": [
       {
         "aspect": "Hypothesis",
-        "matched": "Applied at s = ±3 over C and transferred to F_23-bar by smooth proper base change; 7 is prime to the index two.",
+        "matched": "Applied at s = ±3 over C and transferred to F_23-bar by smooth proper base change; the passage to F_7 uses the computed rank 45 of I_0, not the index.",
         "requirement": "Smooth cubic threefold over C; the index statement uses torsion-freeness of H_1 (Collino, LNM 947), which was read only as recalled by Beauville."
       }
     ],
-    "pinpoint": "§3, Proposition 2 and its proof; torsion-freeness of H_1 is Collino's theorem as recalled there",
-    "used": "For the Fano surface F of a smooth complex cubic threefold, H_1(F,Z) is torsion-free and the image of the exterior square of H^1(F,Z) in H^2(F,Z) has index two; hence modulo 7 the cup product from the exterior square of H^1 to H^2 is an isomorphism and the cohomology modulo 7 is the reduction of the integral cohomology."
+    "pinpoint": "§3, Proposition 2; torsion-freeness of H_1 is Collino's theorem as recalled there",
+    "used": "For the Fano surface F of a smooth complex cubic threefold, cup product gives an isomorphism from the exterior square of H^1(F,Q) to H^2(F,Q); H_1(F,Z) is torsion-free (Collino, as recalled there). The index-two statement is recalled in a remark and not used."
   },
   "hodge": {
     "citation": "RuddSelmer",
@@ -156,7 +144,7 @@
       }
     ],
     "pinpoint": "Lemma 3.4 (version at doi:10.5281/zenodo.24886193)",
-    "used": "The coordinate t on Y_0(3), its Fricke involution t ↦ 729/t, and the Galois-equivariant indexing of the non-backtracking subgroups by the roots of g_t."
+    "used": "The coordinate t on Y_0(3), the pair (E_t, ker of the dual of phi_t) having coordinate t with quotient R_t, its Fricke involution t ↦ 729/t, and the Galois-equivariant indexing of the non-backtracking subgroups by the roots of g_t."
   },
   "neron": {
     "citation": "BLR",
@@ -175,7 +163,7 @@
     "conventions": [
       {
         "aspect": "Hypothesis",
-        "matched": "ℓ = 3 and ℓ = 7, with p ≥ 23 or p = 23.",
+        "matched": "ℓ = 3 and ℓ = 7 at primes p ≠ 3, 7 of good reduction; in Proposition sibling-sign any ℓ ≠ p.",
         "requirement": "ℓ different from the residue characteristic."
       }
     ],

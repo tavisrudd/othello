@@ -30,20 +30,20 @@ Galois on \(R[7]\).
 Let \(L/B\) be a finite Galois extension of number fields with \(R\)
 defined over \(B\), so that \(G=\Gal(L/B)\) acts on \(H^1(L,T_R)\). Let
 \(N\subset G\) be a subgroup and \(x\in H^1(L,T_R)\) a nonzero class.
-Suppose that there are \(g_1,\ldots,g_m\in G\), \(m>6\), and pairwise
-distinct characters \(\chi_1,\ldots,\chi_m:N\to\{\pm1\}\) with
+Suppose that there are \(g_1,\ldots,g_r\in G\), \(r>6\), and pairwise
+distinct characters \(\chi_1,\ldots,\chi_r:N\to\{\pm1\}\) with
 \(\eta(g_ix)=\chi_i(\eta)g_ix\) for all \(\eta\in N\). Then the image of
 \(x\) in \(H^1(L,V_R)\) is nonzero.
 \end{lemma}
 \begin{proof}
 Suppose \(x\in\mathcal K_L\). The group \(\mathcal K_L\) is \(G\)-stable
-and \(7\)-primary, so there is \(k\ge0\) with \(7^kx\ne0\) and
-\(7^{k+1}x=0\); as each \(g_i\) is an automorphism, the same \(k\) works
-for every \(g_ix\). The classes \(7^kg_ix\) are nonzero elements of
+and \(7\)-primary, so there is \(e\ge0\) with \(7^ex\ne0\) and
+\(7^{e+1}x=0\); as each \(g_i\) is an automorphism, the same \(e\) works
+for every \(g_ix\). The classes \(7^eg_ix\) are nonzero elements of
 \(\mathcal K_L[7]\) on which \(N\) acts by the characters \(\chi_i\),
 which remain pairwise distinct with values in \(\F_7^\times\). Eigenvectors
 for distinct characters are linearly independent, so
-\(m\le\dim\mathcal K_L[7]\le6\) by Lemma~\ref{lem:torsion}, a
+\(r\le\dim\mathcal K_L[7]\le6\) by Lemma~\ref{lem:torsion}, a
 contradiction.
 \end{proof}
 
@@ -51,34 +51,36 @@ The next lemma is a form of Mackey's irreducibility criterion and of
 Clifford's analysis of restriction to a normal subgroup
 \cite[\S7.4, Proposition~23 and \S8.1, Proposition~24]{SerreLinear}; the
 short proof is given because the field need not be algebraically closed
-and only a cyclic complement is available.
+and only a cyclic complement is available. It is applied with cyclic
+\(3\)-groups only.
 
 \begin{lemma}\label{lem:amplification}\coverage{absent}\imports{clifford}
 Let \(k\) be a field, \(G\) a group, \(N\) a normal subgroup, \(W\) a
 \(k[G]\)-module, and \(v\in W\) nonzero with \(\eta v=\chi(\eta)v\) for
 \(\eta\in N\) and a character \(\chi:N\to k^\times\); write
-\(\chi^g(\eta)=\chi(g^{-1}\eta g)\). Let \(\tau\in G\) have order \(p^n\)
-for a prime \(p\), and suppose \(\chi^{\tau^{p^{n-1}}}\ne\chi\). Then the
-characters \(\chi^{\tau^a}\), \(0\le a<p^n\), are pairwise distinct, the
-vectors \(\tau^av\) are linearly independent, and their span \(W_v\) is an
+\(\chi^g(\eta)=\chi(g^{-1}\eta g)\). Let \(\tau\in G\) have order \(3^n\)
+with \(n\ge1\), and suppose \(\chi^{\tau^{3^{n-1}}}\ne\chi\). Then the
+characters \(\chi^{\tau^i}\), \(0\le i<3^n\), are pairwise distinct, the
+vectors \(\tau^iv\) are linearly independent, and their span \(W_v\) is an
 absolutely irreducible \(k[\langle N,\tau\rangle]\)-module. If moreover
-\(G=\bigcup_a\tau^aH\) for a subgroup \(H\supset N\) acting on \(kv\) by a
+\(G=\bigcup_i\tau^iH\) for a subgroup \(H\supset N\) acting on \(kv\) by a
 character \(\varepsilon\), then \(W_v\) is the span of \(Gv\) and
 \(W_v\simeq\Ind_H^G\varepsilon\).
 \end{lemma}
 \begin{proof}
-For \(\eta\in N\), \(\eta\tau^av=\chi^{\tau^a}(\eta)\tau^av\). The stabilizer
-of \(\chi\) in the cyclic \(p\)-group \(\langle\tau\rangle\) is a subgroup;
-if nontrivial it contains \(\tau^{p^{n-1}}\). So the \(p^n\) characters are
-distinct and the eigenvectors \(\tau^av\) independent. If \(W'\) is a
+For \(\eta\in N\), \(\eta\tau^iv=\chi^{\tau^i}(\eta)\tau^iv\). The stabilizer
+of \(\chi\) in the cyclic \(3\)-group \(\langle\tau\rangle\) is a subgroup;
+if nontrivial it contains \(\tau^{3^{n-1}}\). So the \(3^n\) characters are
+distinct and the eigenvectors \(\tau^iv\) independent. If \(W'\) is a
 nonzero subspace of \(W_v\otimes_k\Omega\), for a field \(\Omega\supset k\),
 stable under \(N\) and \(\tau\), an element of \(W'\) with the fewest
-nonzero coordinates in the basis \(\tau^av\) has exactly one, since
-otherwise \(\eta u-\chi^{\tau^b}(\eta)u\) would have fewer for suitable
-\(\eta\); applying powers of \(\tau\) gives \(W'=W_v\otimes_k\Omega\). Under
-the last hypothesis, \(g=\tau^ah\) gives \(gv=\varepsilon(h)\tau^av\), and
-Frobenius reciprocity gives a surjection \(\Ind_H^G\varepsilon\to W_v\)
-from a space of dimension \([G:H]\le p^n=\dim W_v\).
+nonzero coordinates in the basis \(\tau^iv\) has exactly one, since
+otherwise \(\eta z-\chi^{\tau^j}(\eta)z\) would have fewer for suitable
+\(\eta\) and \(j\); applying powers of \(\tau\) gives
+\(W'=W_v\otimes_k\Omega\). Under the last hypothesis, \(g=\tau^ih\) gives
+\(gv=\varepsilon(h)\tau^iv\), and Frobenius reciprocity gives a surjection
+\(\Ind_H^G\varepsilon\to W_v\) from a space of dimension
+\([G:H]\le3^n=\dim W_v\).
 \end{proof}
 
 \subsection{Three-isogeny towers at a prime}\label{subsec:towers}
@@ -105,11 +107,14 @@ between the four subgroups of order three of \(\mathcal C_{\overline k}\)
 and the four roots of \(Q_J\), which are distinct. If \(J=J_3(t)\) and
 \(\mathcal C\) is the quotient of the modular pair with coordinate \(t\),
 the root \(729/t\) corresponds to the kernel of the dual isogeny, and the
-roots of \(g_t\) to the other three subgroups.
+roots of \(g_t\) to the other three subgroups. For \(x\in k\) with
+\(x(x-5)(x+27)\ne0\) the pair \((E_x,\ker\widehat\phi_x)\) has coordinate
+\(x\), and its quotient is \(R_x\).
 \end{lemma}
 \begin{proof}
 By~\cite[Lemma~3.4]{RuddTower}, \(x\) identifies the projective line with
-\(X_0(3)\), the Fricke involution is \(x\mapsto729/x\), and for
+\(X_0(3)\), the pair \((E_x,\ker\widehat\phi_x)\) has coordinate \(x\)
+with quotient \(R_x\), the Fricke involution is \(x\mapsto729/x\), and for
 noncuspidal \(t\) with \(J_3(t)\ne0,1728\) the three non-backtracking
 subgroups on the quotient are indexed by the roots of \(g_t\),
 equivariantly under every Galois group fixing \(t\). The pairs
@@ -123,11 +128,22 @@ with~\eqref{eq:disc-quartic}. The coordinate is defined over \(\Q\), so
 \end{proof}
 
 In the rest of this section \(p\) is a prime with \(p\ge5\), \(p\ne7\)
-and \(p\equiv11\pmod{12}\).
+and \(p\equiv2\pmod3\). An integer \(a\) satisfies condition~\((\mathrm
+T)\) if
+\[
+ (\mathrm T)\qquad 3\mid a,\quad a\ne0,\quad\text{and no elliptic curve over
+ }\F_p\text{ with trace }a\text{ has }j\text{-invariant }1728 .
+\]
+The last clause holds if \(a\) is odd, because a curve \(y^2=x^3+bx\) has
+the point \((0,0)\) of order two and hence even trace, and it holds if
+\(p\equiv3\pmod4\), because such a curve then has trace zero: the
+character values at \(x\) and \(-x\) are opposite. A quadratic twist of a
+curve with \(j=1728\) again has \(j=1728\), so \((\mathrm T)\) holds for
+\(a\) if and only if it holds for \(-a\).
 
 \begin{lemma}\label{lem:local-tower}\coverage{absent}\uses{lem:moduli}\imports{nos}\evidence{identities}
 Let \(\mathcal C\) be an elliptic curve over \(\Q_p\) with good reduction
-whose reduction has Frobenius trace \(a\) with \(3\mid a\) and \(a\ne0\).
+whose reduction has Frobenius trace \(a\) satisfying \((\mathrm T)\).
 Then \(j(\mathcal C)\) reduces to an element of \(\F_p\) other than
 \(0,1728\). The decomposition group fixes exactly two of the four
 subgroups of order three of \(\mathcal C\) and swaps the other two. The
@@ -139,12 +155,10 @@ are conjugate, in \(\F_{p^2}\setminus\F_p\).
 \begin{proof}
 Every curve over \(\F_p\) with \(j=0\) has a model \(y^2=x^3+b\); since
 \(p\equiv2\pmod3\), cubing permutes \(\F_p\) and the curve has \(p+1\)
-points. Every curve with \(j=1728\) has a model \(y^2=x^3+bx\); since
-\(p\equiv3\pmod4\), the character values at \(x\) and \(-x\) are opposite
-and the curve again has \(p+1\) points. So \(a\ne0\) excludes both
-\(j\)-invariants. The \(3\)-adic Tate module is unramified by the criterion of N\'eron, Ogg and
-Shafarevich~\cite[Theorem~1]{SerreTate}, and Frobenius acts on
-\(\mathcal C[3]\) with characteristic polynomial
+points. So \(a\ne0\) excludes \(j=0\), and \((\mathrm T)\) excludes
+\(j=1728\) for the reduction. The \(3\)-adic Tate module is unramified by
+the criterion of N\'eron, Ogg and Shafarevich~\cite[Theorem~1]{SerreTate},
+and Frobenius acts on \(\mathcal C[3]\) with characteristic polynomial
 \(X^2-aX+p\equiv X^2-1\pmod3\), hence with eigenvalues \(1\) and \(-1\).
 It fixes exactly the two eigenlines and, its square being the identity,
 swaps the other two lines. By Lemma~\ref{lem:moduli} the roots of
@@ -164,142 +178,273 @@ reduction the nonsingular model \(R_{\bar t}\) by~\eqref{eq:disc-model}, and
 cyclic subgroup \(C_{m+1}\subset E_t[3^{m+1}]\) of order \(3^{m+1}\)
 containing \(C_1\), and its parameters are the coordinates \(t_j\) of the
 modular pairs \((E_t/C_j,C_{j+1}/C_j)\), \(0\le j\le m\), with
-\(C_0=0\), so \(t_0=t\). By Lemma~\ref{lem:moduli} the parameter
-\(t_{j+1}\) is a root of \(g_{t_j}\), the extensions of a path by one step
-correspond to the three roots of \(g_{t_m}\), and a Galois element fixes a
-path if and only if it fixes its parameters.
+\(C_0=0\), so \(t_0=t\) by Lemma~\ref{lem:moduli}. By that lemma the
+parameter \(t_{j+1}\) is a root of \(g_{t_j}\) when
+\(J_3(t_j)\ne0,1728\), the extensions of a path by one step then
+correspond to the three roots of \(g_{t_m}\), and a Galois element fixes
+a path if and only if it fixes its parameters.
 
-For \(x\in\F_p\setminus\{0,-27\}\) such that \(\overline Q_{J_3(x)}\) is
-squarefree with exactly two roots in \(\F_p\), let \(f(x)\) be the root
-other than \(729/x\). Let \(D\) be the set of such \(x\).
+Let \(\mathcal T_p\) be the set of \(x\in\F_p\setminus\{0,-27\}\) such
+that \(\overline Q_{J_3(x)}\) is squarefree with exactly two roots in
+\(\F_p\), and for \(x\in\mathcal T_p\) let \(f(x)\) be the root other than
+\(729/x\).
 
 \begin{proposition}\label{prop:tower-at-p}\coverage{absent}\uses{lem:local-tower,lem:moduli}
-Suppose that \(R_{\bar t}\) has trace \(a\) with \(3\mid a\) and
-\(a\ne0\). There is a unique path \((t_m)_{m\ge0}\) of every depth all of
-whose parameters lie in \(\Q_p\). Each \(t_m\) is a unit, \(g_{t_m}\) has
+Suppose that \(R_{\bar t}\) has trace \(a\) satisfying \((\mathrm T)\).
+There is a unique path \((t_m)_{m\ge0}\) of every depth all of whose
+parameters lie in \(\Q_p\). Each \(t_m\) is a unit, \(g_{t_m}\) has
 exactly one root \(t_{m+1}\) in \(\Q_p\), and its other two roots lie in
 \(\Q_{p^2}\setminus\Q_p\) with residues in \(\F_{p^2}\setminus\F_p\). The
-residues satisfy \(\bar t_m\in D\) and \(\bar t_{m+1}=f(\bar t_m)\), and
-there is \(k\ge1\) with \(\bar t_{m+k}=\bar t_m\) for all \(m\). The map
-\(f\) is injective on \(D\).
+residues satisfy \(\bar t_m\in\mathcal T_p\) and
+\(\bar t_{m+1}=f(\bar t_m)\), and there is \(\nu\ge1\) with
+\(\bar t_{m+\nu}=\bar t_m\) for all \(m\). The map \(f\) is injective on
+\(\mathcal T_p\).
 \end{proposition}
 \begin{proof}
 Suppose the path to depth \(m\) is \(\Q_p\)-rational. The curve
 \(\mathcal C_m=E_t/C_{m+1}\) is defined over \(\Q_p\) and isogenous to
 \(R_t\), so it has good reduction with trace \(a\). By
-Lemma~\ref{lem:local-tower} the decomposition group fixes exactly two of
-its subgroups of order three. One is the kernel of the isogeny dual
-to \(E_t/C_m\to E_t/C_{m+1}\), which is backtracking; so exactly one forward subgroup is fixed,
-and by Lemma~\ref{lem:moduli} exactly one root of \(g_{t_m}\) lies in
-\(\Q_p\). The roots of \(Q_{j(\mathcal C_m)}=Q_{J_3(t_m)}\) have distinct
-residues, two in \(\F_p\), namely those of \(729/t_m\) and \(t_{m+1}\),
-and two outside. Reduction of \(Q_{J_3(t_m)}\) is \(\overline Q_{J_3(\bar
-t_m)}\), because \(t_m\) is a unit, so \(\bar t_m\in D\) (its residue is
-neither \(0\) nor \(-27\), as \(J_3(\bar t_m)\ne0\)) and
+Lemma~\ref{lem:local-tower} its \(j\)-invariant \(J_3(t_m)\) is not \(0\)
+or \(1728\), and the decomposition group fixes exactly two of its
+subgroups of order three. One is the kernel of the isogeny dual to
+\(E_t/C_m\to E_t/C_{m+1}\), which is backtracking; so exactly one forward
+subgroup is fixed, and by Lemma~\ref{lem:moduli} exactly one root of
+\(g_{t_m}\) lies in \(\Q_p\). The roots of
+\(Q_{j(\mathcal C_m)}=Q_{J_3(t_m)}\) have distinct residues, two in
+\(\F_p\), namely those of \(729/t_m\) and \(t_{m+1}\), and two outside.
+Reduction of \(Q_{J_3(t_m)}\) is \(\overline Q_{J_3(\bar t_m)}\), because
+\(t_m\) is a unit, so \(\bar t_m\in\mathcal T_p\) (its residue is neither
+\(0\) nor \(-27\), as \(J_3(\bar t_m)\ne0\)) and
 \(\bar t_{m+1}=f(\bar t_m)\). This gives the path by induction, and its
 uniqueness.
 
-If \(x,x'\in D\) and \(f(x)=f(x')=y\), then
+If \(x,x'\in\mathcal T_p\) and \(f(x)=f(x')=y\), then
 \(J_1(y)=J_3(x)\), and both \(729/x\) and \(y\) are roots in \(\F_p\) of
 \(\overline Q_{J_3(x)}\) by the Fricke identity; as it has exactly two,
-\(729/x\) is the root other than \(y\) of \(\overline Q_{J_1(y)}\). The same
-holds for \(x'\), so \(x=x'\). The sequence \(\bar t_m\) lies in the
-finite set \(D\); if \(\bar t_i=\bar t_j\) with \(i<j\) and \(i\) minimal,
-injectivity gives \(i=0\), so the sequence is purely periodic.
+\(729/x\) is the root other than \(y\) of \(\overline Q_{J_1(y)}\). The
+same holds for \(x'\), so \(x=x'\). The sequence \(\bar t_m\) lies in the
+finite set \(\mathcal T_p\); if \(\bar t_i=\bar t_j\) with \(i<j\) and
+\(i\) minimal, injectivity gives \(i=0\), so the sequence is purely
+periodic.
 \end{proof}
 
 For \(\bar w\in\F_p\) as in Proposition~\ref{prop:tower-at-p}, the set
 \(\mathcal Z(\bar w)=\{f^m(\bar w)\}\) is a cycle of \(f\) of some
-period \(k\), and its \emph{predecessor} \(\bar u=f^{k-1}(\bar w)\) is
-the unique element of \(D\) with \(f(\bar u)=\bar w\). By the proposition,
-the residues of the two non-rational roots of \(g_{t_{m}}\) whenever
-\(\bar t_m=\bar u\) are the two roots of \(\bar g_{\bar u}\) outside
-\(\F_p\).
+period \(\nu\), and its \emph{predecessor} \(\bar u=f^{\nu-1}(\bar w)\) is
+the unique element of \(\mathcal T_p\) with \(f(\bar u)=\bar w\). By the
+proposition, the residues of the two non-rational roots of \(g_{t_{m}}\)
+whenever \(\bar t_m=\bar u\) are the two roots of \(\bar g_{\bar u}\)
+outside \(\F_p\); we call them the \emph{siblings} of the step
+\(\bar u\to\bar w\).
+
+\begin{remark}\label{rem:crater}
+The cycle \(\mathcal Z(\bar w)\) is the crater of a \(3\)-isogeny volcano.
+The curve \(R_{\bar w}\) is ordinary, as \(0<|a|<2\sqrt p\). The
+discriminant \(a^2-4p\) of the ring generated by its Frobenius
+endomorphism is prime to \(3\), since \(3\mid a\) and \(p\equiv2\pmod3\),
+and \(3\) splits in \(\Q(\sqrt{a^2-4p})\), because the Frobenius
+eigenvalues modulo \(3\) are \(1\) and \(-1\). So the component of the
+\(3\)-isogeny graph containing \(R_{\bar w}\) has depth zero, and it is a
+cycle whose length is the order of the class of a prime above \(3\) in the
+class group of the common endomorphism ring of its curves, by a theorem
+of Kohel~\cite[Theorem~7(iii)--(iv) and Remark~8]{SutherlandVolcanoes}.
+At \(p=23\) the discriminant is \(-83\), and \(h(-83)=3\) is the period
+of the cycle \(9\to1\to13\to9\).
+\end{remark}
+
+\subsection{The sibling sign}\label{subsec:sibling-sign}
+For \(x\ne-243\) in a field of characteristic different from \(2\) and
+\(3\) put
+\[
+ \delta(x)=\frac{-2(x-5)(x^2-486x-19683)}{x+243},
+\]
+the ratio \(B/A\) of the coefficients of the model \(E_x\) of
+Section~\ref{subsec:fano}, and let \(J_1(5)=2^{14}31^3/5^3\). For an
+elliptic curve \(\mathcal C\) over \(\F_q\) write
+\(a_q(\mathcal C)=q+1-\#\mathcal C(\F_q)\), and write
+\(\bigl(\frac{\cdot}{p}\bigr)\) for the Legendre symbol.
+
+\begin{proposition}\label{prop:sibling-sign}\coverage{absent}\uses{lem:moduli}\imports{moduli,nos}\evidence{identities,sibling}
+Let \(p\ge5\) be a prime and \(\mathcal C\) an elliptic curve over
+\(\F_p\) with trace \(a\) and \(J=j(\mathcal C)\notin\{0,1728,J_1(5)\}\).
+Suppose that \(Q_J\) has exactly two roots \(x_1,x_2\) in \(\F_p\), and
+let \(s\) be one of its two other roots. Then \(R_{x_1}\), \(R_{x_2}\) and
+\(R_s\) are nonsingular, \(\delta(x_1)\delta(x_2)\ne0\),
+\(a_p(R_{x_i})=\pm a\), and
+\begin{equation}\label{eq:sibling-closed}
+ a_{p^2}(R_s)=\varsigma\,(a^2-2p),\qquad
+ \varsigma=\Bigl(\frac{5J(J-J_1(5))}{p}\Bigr)
+   \Bigl(\frac{\delta(x_1)\delta(x_2)}{p}\Bigr).
+\end{equation}
+If \(a\ne0\), the second factor is the sign of
+\(a_p(R_{x_1})a_p(R_{x_2})\).
+\end{proposition}
+\begin{proof}
+\emph{The roots.} The polynomial \(Q_J\) is monic of degree four, so the
+product of \(c-y\) over its roots \(y\) is \(Q_J(c)\). Let \(r,r'\) be the
+roots of \(X^2-486X-19683\). The identities
+\begin{equation}\label{eq:sibling-identities}
+ Q_J(-243)=3^{15}J,\qquad Q_J(5)=-5^3\bigl(J-J_1(5)\bigr),\qquad
+ Q_J(r)\,Q_J(r')=-3^{27}(J-1728)^2
+\end{equation}
+(Appendix~\ref{app:evidence}), with \(Q_J(0)=3^{18}\) and
+\(Q_J(-27)=3^9J\), show that no root is \(0\), \(-27\), \(-243\), \(5\),
+\(r\) or \(r'\). So \(\delta\) is defined and nonzero at every root, and
+\(R_y\) is nonsingular at every root \(y\) by~\eqref{eq:disc-model}. The
+roots are distinct by~\eqref{eq:disc-quartic}, and the two outside
+\(\F_p\) are \(s\) and \(s^p\). Multiplying,
+\[
+ \prod_y\delta(y)=\frac{2^4\,Q_J(5)\,Q_J(r)\,Q_J(r')}{Q_J(-243)}
+ =\frac{2^4\,3^{12}\,5^3\,(J-1728)^2\,(J-J_1(5))}{J},
+\]
+whose square class is that of \(5J(J-J_1(5))\).
+
+\emph{Each root.} Lift a short model \(y^2=x^3+Ax+B\) of \(\mathcal C\) to
+\(\Z_p\), giving an elliptic curve \(\widetilde{\mathcal C}\) with good
+reduction; \(A\) and \(B\) are units, as \(J\ne0,1728\). Put
+\(\delta_{\mathcal C}=B/A\). By Hensel's lemma the roots of
+\(Q_{j(\widetilde{\mathcal C})}\) are units lifting the four roots of
+\(Q_J\), two in \(\Q_p\) and two in \(\Q_{p^2}\). Let \(\tilde y\) be one
+of them, with residue \(y\), and \(K=\Q_p(\tilde y)\). By
+Lemma~\ref{lem:moduli}, \(\tilde y\) is the coordinate of a pair
+\((\widetilde{\mathcal C},C)\) with \(C\) defined over \(K\), and of
+\((E_{\tilde y},\ker\widehat\phi_{\tilde y})\), whose quotient is
+\(R_{\tilde y}\). So there is an isomorphism
+\(\iota:E_{\tilde y}\to\widetilde{\mathcal C}\) over \(\overline K\) with
+\(\iota(\ker\widehat\phi_{\tilde y})=C\); it has the form
+\((X,Y)\mapsto(\mu^2X,\mu^3Y)\) with
+\(\mu^2=\delta_{\mathcal C}/\delta(\tilde y)\), and for \(g\in G_K\),
+\(g\iota=\iota\circ[\chi(g)]\), where \(\chi\) is the quadratic character
+of \(K(\sqrt{\delta_{\mathcal C}\delta(\tilde y)})/K\). The induced
+isomorphism \(R_{\tilde y}\to\widetilde{\mathcal C}/C\) has the same
+character. Both curves have good reduction, the first because \(R_y\) is
+nonsingular and the second because it is isogenous to
+\(\widetilde{\mathcal C}\); for a prime \(\ell\ne p\) their \(\ell\)-adic
+representations are unramified~\cite[Theorem~1]{SerreTate} and differ by
+\(\chi\), which is therefore unramified. With \(\F_q\) the residue field
+of \(K\),
+\[
+ a_q(R_y)=\Bigl(\frac{\delta_{\mathcal C}\,\delta(y)}{\F_q}\Bigr)
+ \,a_q\bigl(\text{reduction of }\widetilde{\mathcal C}/C\bigr),
+\]
+where the symbol is the quadratic character of \(\F_q\).
+
+\emph{Conclusion.} For \(y=x_i\), \(q=p\) and the reduction of
+\(\widetilde{\mathcal C}/C\) is \(\F_p\)-isogenous to \(\mathcal C\), so
+\(a_p(R_{x_i})=\bigl(\frac{\delta_{\mathcal C}\delta(x_i)}{p}\bigr)a\);
+this gives \(a_p(R_{x_i})=\pm a\) and the last assertion. For \(y=s\),
+\(q=p^2\) and \(\widetilde{\mathcal C}/C\) is isogenous over \(\Q_{p^2}\)
+to \(\widetilde{\mathcal C}\), with trace \(a^2-2p\) over \(\F_{p^2}\).
+The quadratic character of \(\F_{p^2}\) is trivial on \(\F_p^\times\) and
+equals the Legendre symbol of the norm, so
+\[
+ a_{p^2}(R_s)=\Bigl(\frac{\delta(s)\delta(s^p)}{p}\Bigr)(a^2-2p)
+ =\Bigl(\frac{5J(J-J_1(5))}{p}\Bigr)\Bigl(\frac{\delta(x_1)\delta(x_2)}{p}\Bigr)(a^2-2p)
+\]
+by the product formula.
+\end{proof}
+
+Condition~(5) of Definition~\ref{def:certificate} below asks that the
+siblings of the step \(\bar u\to\bar w\) carry the quadratic twist of the
+count of the target. By the proposition, applied with
+\(J=J_3(\bar u)=J_1(\bar w)\) and \(\{x_1,x_2\}=\{\bar w,729/\bar u\}\), it
+says \(\varsigma=-1\): a Legendre symbol of the residue of \(J\), times a
+sign of traces. The factor \(J-J_1(5)\) comes from the factor \(t-5\) of
+the models, which vanishes where the root model degenerates.
+Shnidman and Sweeting compute the analogous norm of a twist class along
+their \(2\)-isogeny tower by a Legendre symbol at an auxiliary
+prime~\cite[Lemmas~13.4 and~13.5]{ShnidmanSweeting}.
+Appendix~\ref{app:evidence} checks~\eqref{eq:sibling-closed} against
+direct point counts over \(\F_{p^2}\) in every case with
+\(11\le p\le199\).
 
 \subsection{Global towers, regular action and separation}\label{subsec:global}
+
+\begin{setup}\label{setup:global}
 Let \(K\) be a number field, \(v\) a place with \(K_v=\Q_p\), and
 \(t\in K\) with \(v\)-adic residue \(\bar t\) as in
 Proposition~\ref{prop:tower-at-p}, such that \(R_t\) has no complex
-multiplication. The parameters \(t_m\) of the \(\Q_p\)-rational path are
-algebraic; let \(K_m=K(t_1,\ldots,t_m)\), with the place \(P_m\) induced
-by \(v\), so that \((K_m)_{P_m}=\Q_p\). The subgroup \(C_{m+1}\) is
-\(K_m\)-rational, and \(G_{K_m}\) is the stabilizer of \(C_{m+1}\) in
-\(G_K\). Choose a basis \(e_1,e_2\) of \(T_3(E_t)\) with
-\(C_{m+1}=\langle e_1\bmod3^{m+1}\rangle\) for every \(m\); this is
-possible because the \(C_{m+1}\) form a compatible chain of cyclic
-subgroups.
-
-By Serre's theorem~\cite[Introduction, (1)]{Serre}, the index of the
-image of \(G_K\) in \(\mathrm{GL}_2(\Z/3^m)\) is bounded independently of
-\(m\), since \(E_t\) has no complex multiplication. So the image of \(G_K\)
-in \(\mathrm{GL}_2(\Z_3)\) is a closed subgroup of finite index, hence
-open, and there is \(c\ge1\) with
-\(1+3^cM_2(\Z_3)\) contained in it. Fix such \(c\), put \(B=K_{c-1}\), and
-for \(n\ge1\) let \(m=c-1+n\).
-
-The depth-\(m\) paths extending the path to depth \(c-1\) are the
-subgroups \(\mathcal C(a)=\langle e_1+3^cae_2\rangle\bmod3^{c+n}\),
-\(a\in\Z/3^n\), with \(\mathcal C(0)=C_{m+1}\).
-
-Suppose that \(\bar t_m\notin\{0,-27,5\}\), so that \(R_{t_m}\) is
-defined and has good reduction at \(P_m\). The quotient
-\(E_t/C_{m+1}\) and \(R_{t_m}\) have the same \(j\)-invariant, not \(0\)
-or \(1728\), so there is an isomorphism
-\(\iota_m:R_{t_m}\to E_t/C_{m+1}\) over \(\overline\Q\), unique up to
-sign. For \(g\in G_{K_m}\), \(g\iota_m=\varepsilon_m(g)\iota_m\) for a
-character
-\begin{equation}\label{eq:transport}
- \varepsilon_m:G_{K_m}\to\{\pm1\},\qquad F_m=\text{the fixed field of }\ker\varepsilon_m,
-\end{equation}
-the \emph{transport character}; \([F_m:K_m]\le2\) and \(\iota_m\) is
-defined over \(F_m\).
-
-Let \(M=B(E_t[3^{c+n}])\), let \(L\) be the compositum of \(M\) with
-the normal closure of \(F_m\) over \(B\), and put \(G=\Gal(L/B)\),
-\(H=\Gal(L/K_m)\) and \(N=\Gal(L/M)\). For \(g\in G\) write
-\(\varepsilon_m^g(\eta)=\varepsilon_m(g^{-1}\eta g)\) on \(N\); this is the
-transport character of the conjugate path.
-
+multiplication.
+\begin{enumerate}
+\item The parameters \(t_m\) of the \(\Q_p\)-rational path are
+  algebraic. Let \(K_m=K(t_1,\ldots,t_m)\), with the place \(P_m\) induced
+  by \(v\), so that \((K_m)_{P_m}=\Q_p\). The subgroup \(C_{m+1}\) is
+  \(K_m\)-rational, and \(G_{K_m}\) is the stabilizer of \(C_{m+1}\) in
+  \(G_K\): by Lemma~\ref{lem:moduli}, which applies because
+  \(J_3(t_j)\ne0,1728\) (Lemma~\ref{lem:local-tower}), an element of
+  \(G_K\) fixes \(C_{m+1}\) exactly when it fixes \(t_1,\dots,t_m\).
+\item Choose a basis \(e_1,e_2\) of \(T_3(E_t)\) with
+  \(C_{m+1}=\langle e_1\bmod3^{m+1}\rangle\) for every \(m\); this is
+  possible because the \(C_{m+1}\) form a compatible chain of cyclic
+  subgroups. By Serre's theorem~\cite[Introduction, (1)]{Serre}, the index
+  of the image of \(G_K\) in \(\mathrm{GL}_2(\Z/3^m)\) is bounded
+  independently of \(m\), since \(E_t\) has no complex multiplication. So
+  the image of \(G_K\) in \(\mathrm{GL}_2(\Z_3)\) is open, and there is
+  \(c\ge1\) with \(1+3^c\mathrm{Mat}_2(\Z_3)\) contained in it. Fix such
+  \(c\), put \(K^+=K_{c-1}\), and for \(n\ge1\) let \(m=c-1+n\). The
+  depth-\(m\) paths extending the path to depth \(c-1\) are the subgroups
+  \(\mathcal C(i)=\langle e_1+3^cie_2\rangle\bmod3^{c+n}\),
+  \(i\in\Z/3^n\), with \(\mathcal C(0)=C_{m+1}\).
+\item Suppose that \(\bar t_m\notin\{0,-27,5\}\), so that \(R_{t_m}\) is
+  defined and has good reduction at \(P_m\). The quotient
+  \(E_t/C_{m+1}\) and \(R_{t_m}\) have the same \(j\)-invariant, not
+  \(0\) or \(1728\), so there is an isomorphism
+  \(\iota_m:R_{t_m}\to E_t/C_{m+1}\) over \(\overline\Q\), unique up to
+  sign. For \(g\in G_{K_m}\), \(g\iota_m=\varepsilon_m(g)\iota_m\) for a
+  character \(\varepsilon_m:G_{K_m}\to\{\pm1\}\), the \emph{transport
+  character}; let \(\widetilde K_m\) be the fixed field of its kernel, so
+  that \([\widetilde K_m:K_m]\le2\) and \(\iota_m\) is defined over
+  \(\widetilde K_m\).
+\item Let \(L_0=K^+(E_t[3^{c+n}])\), let \(L\) be the compositum of
+  \(L_0\) with the normal closure of \(\widetilde K_m\) over \(K^+\), and
+  put \(G=\Gal(L/K^+)\), \(H=\Gal(L/K_m)\) and \(N=\Gal(L/L_0)\). For
+  \(g\in G\) write \(\varepsilon_m^g(\eta)=\varepsilon_m(g^{-1}\eta g)\)
+  on \(N\); this is the transport character of the conjugate path.
+\end{enumerate}
+\end{setup}
 
 \begin{lemma}\label{lem:regular}\coverage{absent}\uses{prop:tower-at-p}\imports{serre-open}
-There is \(\tau\in G\) of order \(3^n\) such that the \(\tau^a\),
-\(0\le a<3^n\), represent the cosets of \(H\), and
-\(\sigma=\tau^{3^{n-1}}\) fixes \(K_{m-1}\) and moves \(t_m\). Moreover
-\(N\) is an elementary abelian \(2\)-group, normal in \(G\) and contained
-in \(H\).
+In Setup~\ref{setup:global}, with \(n\ge1\), there is \(\tau\in G\) of
+order \(3^n\) such that the \(\tau^i\), \(0\le i<3^n\), represent the
+cosets of \(H\), and \(\sigma=\tau^{3^{n-1}}\) fixes \(K_{m-1}\) and moves
+\(t_m\). Moreover \(N\) is an elementary abelian \(2\)-group, normal in
+\(G\) and contained in \(H\).
 \end{lemma}
 \begin{proof}
-The matrix \(u=\left(\begin{smallmatrix}1&0\\3^c&1\end{smallmatrix}\right)\)
+The matrix \(\gamma=\left(\begin{smallmatrix}1&0\\3^c&1\end{smallmatrix}\right)\)
 lies in the image of \(G_K\) and fixes \(e_1\bmod3^c\), so it lies in the
-image of the stabilizer \(G_B\) of \(C_c\). It sends \(e_1+3^cae_2\) to
-\(e_1+3^c(a+1)e_2\), and its image in \(\Gal(M/B)\) has order \(3^n\).
-Every \(\mathcal C(a)\) is \(M\)-rational, so the conjugates of \(K_m\) and
-of \(F_m\) over \(B\) are generated over subfields of \(M\) by square
-roots; hence \(N\) is an elementary abelian \(2\)-group. Lift the image
-of \(u\) to \(g\in G\); then \(g^{3^n}\in N\), so \(g^{2\cdot3^n}=1\), and
-\(\tau=g^{3^n+1}\) has order \(3^n\) and acts on \(T_3(E_t)\) as \(u\)
-does modulo \(3^{c+n}\). The \(\tau^a\) carry \(\mathcal C(0)\) to the
-\(3^n\) distinct \(\mathcal C(a)\), which are all the paths extending the
-prefix, and \(H\) is the stabilizer of \(\mathcal C(0)\) in \(G\). Finally
-\(\sigma\) acts by \(u^{3^{n-1}}\equiv1\pmod{3^{c+n-1}}\), so it fixes the
-path to depth \(m-1\), while
-\(\sigma\mathcal C(0)=\mathcal C(3^{n-1})\ne\mathcal C(0)\).
+image of the stabilizer \(G_{K^+}\) of \(C_c\). It sends
+\(e_1+3^cie_2\) to \(e_1+3^c(i+1)e_2\), and its image in
+\(\Gal(L_0/K^+)\) has order \(3^n\). Every \(\mathcal C(i)\) is
+\(L_0\)-rational, so the conjugates of \(K_m\) and of \(\widetilde K_m\)
+over \(K^+\) are generated over subfields of \(L_0\) by square roots;
+hence \(N\) is an elementary abelian \(2\)-group. Lift the image of
+\(\gamma\) to \(g\in G\); then \(g^{3^n}\in N\), so \(g^{2\cdot3^n}=1\),
+and \(\tau=g^{3^n+1}\) has order \(3^n\) and acts on \(T_3(E_t)\) as
+\(\gamma\) does modulo \(3^{c+n}\). The \(\tau^i\) carry \(\mathcal C(0)\)
+to the \(3^n\) distinct \(\mathcal C(i)\), which are all the paths
+extending the prefix, and \(H\) is the stabilizer of \(\mathcal C(0)\) in
+\(G\) by Setup~\ref{setup:global}(1). Finally \(\sigma\) acts by
+\(\gamma^{3^{n-1}}\equiv1\pmod{3^{c+n-1}}\), so it fixes the path to depth
+\(m-1\), while \(\sigma\mathcal C(0)=\mathcal C(3^{n-1})\ne\mathcal C(0)\).
 \end{proof}
 
 \begin{lemma}\label{lem:separation}\coverage{absent}\uses{lem:regular,prop:tower-at-p}\imports{nos}
-In this situation let \(a\) be the trace of \(R_{\bar t}\) and suppose
-that the two roots \(\bar s\) of \(\bar g_{\bar t_{m-1}}\) outside \(\F_p\)
-satisfy
+In Setup~\ref{setup:global} let \(a\) be the trace of \(R_{\bar t}\), and
+suppose that the two roots \(\bar s\) of \(\bar g_{\bar t_{m-1}}\)
+outside \(\F_p\) satisfy
 \begin{equation}\label{eq:sibling-sign}
  \#R_{\bar s}(\F_{p^2})=p^2+1+(a^2-2p).
 \end{equation}
 Then there is \(\eta\in N\) with \(\varepsilon_m(\eta)=1\) and
-\(\varepsilon_m^\sigma(\eta)=-1\).
+\(\varepsilon_m^\sigma(\eta)=-1\). Only \(a^2\) enters, so \(a\) may be
+replaced by the trace of any curve \(\F_p\)-isogenous to a quadratic twist
+of \(R_{\bar t}\).
 \end{lemma}
 \begin{proof}
-Let \(k\) be a finite extension of \(\Q_p\) with residue field \(\F_q\),
-and \(R,R'\) elliptic curves over \(k\) with good reduction, isomorphic
-over \(\overline k\) through \(\iota\) with \(g\iota=\psi(g)\iota\). Then
+Let \(L_1\) be a finite extension of \(\Q_p\) with residue field \(\F_q\),
+and \(R,R'\) elliptic curves over \(L_1\) with good reduction, isomorphic
+over \(\overline L_1\) through \(\iota\) with \(g\iota=\psi(g)\iota\). Then
 \(V_7(R)\simeq V_7(R')\otimes\psi\); both are unramified
 \cite[Theorem~1]{SerreTate}, so \(\psi\) is unramified, and
 \(a_q(R)=\psi(\mathrm{Fr}_q)a_q(R')\).
@@ -307,12 +452,13 @@ over \(\overline k\) through \(\iota\) with \(g\iota=\psi(g)\iota\). Then
 Choose a prime \(\mathfrak P\) of \(L\) over \(P_m\) and
 \(\mathrm{Fr}\) in its decomposition group inducing the \(p\)-power map on
 the residue field. Since \((K_m)_{P_m}=\Q_p\), \(\mathrm{Fr}\in H\). The
-field \(M\) is unramified at \(\mathfrak P\), as \(E_t\) has good reduction
-and \(p\ne3\), and \(\mathrm{Fr}\) acts on \(T_3(E_t)\) with characteristic
-polynomial \(X^2-aX+p\equiv(X-1)(X+1)\pmod3\). So \(\mathrm{Fr}^2\equiv1\pmod3\),
-and since \((1+3^jY)^3\in1+3^{j+1}M_2(\Z_3)\),
-\(\eta=\mathrm{Fr}^{2\cdot3^{c+n-1}}\) acts trivially on \(E_t[3^{c+n}]\):
-\(\eta\in N\). As \(\mathrm{Fr}\in H\),
+field \(L_0\) is unramified at \(\mathfrak P\), as \(E_t\) has good
+reduction and \(p\ne3\), and \(\mathrm{Fr}\) acts on \(T_3(E_t)\) with
+characteristic polynomial \(X^2-aX+p\equiv(X-1)(X+1)\pmod3\). So
+\(\mathrm{Fr}^2\equiv1\pmod3\), and since
+\((1+3^jY)^3\in1+3^{j+1}\mathrm{Mat}_2(\Z_3)\),
+\(\eta=\mathrm{Fr}^{2\cdot3^{c+n-1}}\) acts trivially on
+\(E_t[3^{c+n}]\): \(\eta\in N\). As \(\mathrm{Fr}\in H\),
 \(\varepsilon_m(\eta)=\varepsilon_m(\mathrm{Fr})^{2\cdot3^{c+n-1}}=1\).
 
 The value \(\varepsilon_m^\sigma(\eta)\) is that of the transport
@@ -338,7 +484,7 @@ Let \(p\ge5\), \(p\ne7\). A residue \(\bar w\in\F_p\) is \emph{good} if
 \(\bar w(\bar w+27)(\bar w-5)\ne0\), \(\bar w=\bar s^2\) for some
 \(\bar s\in\F_p\), and for both markings \(\pm\bar s\): \(\bar s\ne1\),
 \(\bar s^2\ne-3\), the scalars \(\theta=6/(\bar s-1)\),
-\(m=\theta^2+3\theta+9\) and \(\theta^3+3\theta^2-27\theta-54\) are
+\(\mu=\theta^2+3\theta+9\) and \(\theta^3+3\theta^2-27\theta-54\) are
 nonzero, the cubic \(\mathcal V_{\bar s}\) over \(\F_p\) is smooth,
 \(\Phi_{\bar s}\) is separable with nonzero constant term, and the
 incidence open of the Fano surface of \(\mathcal V_{\bar s}\) is nonempty.
@@ -358,12 +504,12 @@ reduction \(R_{\bar w}\), and
 \begin{proof}
 This is the argument of~\cite[Lemma~3.8]{RuddTower} with \(23\) replaced
 by \(p\). Hensel's lemma gives the markings \(\pm s\in\Z_p\) with residues
-\(\pm\bar s\). The scalars \(\theta,m\) and the leading coefficient of
+\(\pm\bar s\). The scalars \(\theta,\mu\) and the leading coefficient of
 \(\Phi_s\) are units, so \(\Phi_s\) is separable with nonzero constant term
 because its reduction is. The singular locus of the cubic over \(\Z_p\) is
 proper and misses the special fibre, hence is empty, and the relative Fano
 scheme \(\mathcal S\) is smooth and projective
-\cite[(4.2)]{AltmanKleiman}. Its structure map is open, so the incidence
+\cite[(3.3), (4.2)]{AltmanKleiman}. Its structure map is open, so the incidence
 open, which meets the special fibre, meets the generic fibre; thus \(t\) is
 admissible. The model \(R_t\) is nonsingular modulo \(v\)
 by~\eqref{eq:disc-model}. Each edge map on the generic Fano surface

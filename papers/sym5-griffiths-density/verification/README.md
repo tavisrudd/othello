@@ -9,10 +9,10 @@ bash verification/replay.sh
 The script works from any directory. It needs Bash and Python 3.9 or later,
 uses only the Python standard library, and needs no network access or external
 checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS` and
-`detector-23/SHA256SUMS`, then regenerates both arithmetic outputs and
-compares them byte for byte. All arithmetic is exact; the replay takes well
-under a second. The slow independent evaluation of Λ₂₃(cl B) runs only with
-`--detector` (see below).
+`detector-23/SHA256SUMS`, then regenerates the three arithmetic outputs and
+compares them byte for byte. All arithmetic is exact; the replay takes about
+fifteen seconds. The programs of `detector-23/` run only with `--detector`
+(see below).
 
 ## Certificates and Scope
 
@@ -46,10 +46,31 @@ points by tabulating square roots and builds the field of 529 elements as
 F₂₃[r]/(r² − 5). Its output must equal `independent.out`; it reproduces the
 census counts, the chain and the sibling counts, and #176c2(F₂₃) = 21.
 
-A third replay of the census and of the root-model traces, with the
-quadratic-character census of the native Ergodis library, is archived with the
-project notes (`notes/C1375/ergodis-census/` in the source repository); it is
-not part of this package because it needs a compiled library.
+`arithmetic/sibling.py --check` regenerates `sibling.json` and compares it
+with the tracked file. It establishes:
+
+- the identities behind the Proposition on the sibling sign: Q_J(−243) =
+  3¹⁵J, Q_J(5) = −5³(J − J₁(5)), Q_J(r)Q_J(r′) = −3²⁷(J − 1728)² for the roots
+  r, r′ = 243 ± 162√3 of X² − 486X − 19683, J₁(x) − 1728 =
+  (x² − 486x − 19683)²/x³, J₁(5) = 2¹⁴31³/5³, and that δ(x) is the ratio B/A
+  of the model E_x;
+- the closed form a_{p²}(R_s) = (5J(J − J₁(5))/p)(δ(x₁)δ(x₂)/p)(a² − 2p) and the
+  sign identity, against direct point counts of R_s over the field of p²
+  elements, for every prime 11 ≤ p ≤ 199 and every J ∉ {0, 1728, J₁(5)} for
+  which Q_J has exactly two roots in the prime field: 1019 cases at 42
+  primes, all in agreement;
+- at 23, the factors of the sibling sign along the cycle 9, 1, 13 and
+  h(−83) = 3;
+- at 653, a₆₅₃(176c2) = 3, the residues 468 of w and 642 of −11, their cycles
+  of period 20 with predecessors 204 and 590, sibling counts 427707 (the count
+  of the target) against the twisted count 425113, so the sibling condition
+  fails for both, and h(−2603) = 20;
+- that the cubic Q_J/(X − w), J = J₁(w), has no root modulo 19.
+
+The sibling counts at 23 agree with those of the other two programs.
+Searched domain and stop condition of the closed-form check: all primes
+11 ≤ p ≤ 199 and all J in each prime field; nothing is claimed beyond it
+computationally, since the closed form is proved in the manuscript.
 
 The trust boundary is Python integer and rational arithmetic, these public
 programs, and the manuscript's deductions from their finite outputs. No Lean
@@ -57,13 +78,14 @@ proof or numerical approximation is claimed.
 
 ## The Certificate at 23
 
-The paper uses the certificate at 23 in the form proved in its appendix
-"The certificate at 23": the residue 9 is a good residue, and the class of the
-reduced cycle is nonzero modulo 7. The value Λ₂₃(cl B) = (0,6) of the cited
-Selmer paper, with its calibration, is computed by that paper's own
-verification package (SageMath); it is reproduced below but not used.
+The manuscript proves the certificate at 23 in its appendix "The certificate
+at 23": the residue 9 is a good residue, and the class of the reduced cycle
+is nonzero modulo 7. The finite statements of that proof are checked by the
+programs below. The value Λ₂₃(cl B) = (0,6) of the cited Selmer paper, with
+its calibration, is computed by that paper's own verification package
+(SageMath); it is reproduced below as a corroboration and not used.
 
-**Independent implementation of Λ₂₃(cl B).** `detector-23/` recomputes the
+**Recomputation of Λ₂₃(cl B) (corroboration).** `detector-23/` recomputes the
 value Λ₂₃(cl B) = (0,6) from the published formulas of the Selmer paper and
 the tower paper, sharing no code with either package. It enumerates every
 fixed line of hF on the reduced Fano surfaces at the markings s = ±3 (source
@@ -128,6 +150,8 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `density23.py` | 11593 |
 | `independent.out` | 249 |
 | `independent.py` | 3310 |
+| `sibling.json` | 8011 |
+| `sibling.py` | 11638 |
 | `detector-23/a5.py` | 1678 |
 | `detector-23/certificate.json` | 5579 |
 | `detector-23/certificate.py` | 7524 |

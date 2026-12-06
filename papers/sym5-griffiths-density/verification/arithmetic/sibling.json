@@ -1,0 +1,498 @@
+{
+ "bound": 199,
+ "closed form": [
+  {
+   "cases": 3,
+   "closed form holds": 3,
+   "p": 11,
+   "sign identity holds": 3
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 13,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 6,
+   "closed form holds": 6,
+   "p": 17,
+   "sign identity holds": 6
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 19,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 8,
+   "closed form holds": 8,
+   "p": 23,
+   "sign identity holds": 8
+  },
+  {
+   "cases": 12,
+   "closed form holds": 12,
+   "p": 29,
+   "sign identity holds": 12
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 31,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 37,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 18,
+   "closed form holds": 18,
+   "p": 41,
+   "sign identity holds": 18
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 43,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 20,
+   "closed form holds": 20,
+   "p": 47,
+   "sign identity holds": 20
+  },
+  {
+   "cases": 24,
+   "closed form holds": 24,
+   "p": 53,
+   "sign identity holds": 24
+  },
+  {
+   "cases": 26,
+   "closed form holds": 26,
+   "p": 59,
+   "sign identity holds": 26
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 61,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 67,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 32,
+   "closed form holds": 32,
+   "p": 71,
+   "sign identity holds": 32
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 73,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 79,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 38,
+   "closed form holds": 38,
+   "p": 83,
+   "sign identity holds": 38
+  },
+  {
+   "cases": 42,
+   "closed form holds": 42,
+   "p": 89,
+   "sign identity holds": 42
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 97,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 48,
+   "closed form holds": 48,
+   "p": 101,
+   "sign identity holds": 48
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 103,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 50,
+   "closed form holds": 50,
+   "p": 107,
+   "sign identity holds": 50
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 109,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 54,
+   "closed form holds": 54,
+   "p": 113,
+   "sign identity holds": 54
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 127,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 62,
+   "closed form holds": 62,
+   "p": 131,
+   "sign identity holds": 62
+  },
+  {
+   "cases": 66,
+   "closed form holds": 66,
+   "p": 137,
+   "sign identity holds": 66
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 139,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 72,
+   "closed form holds": 72,
+   "p": 149,
+   "sign identity holds": 72
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 151,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 157,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 163,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 80,
+   "closed form holds": 80,
+   "p": 167,
+   "sign identity holds": 80
+  },
+  {
+   "cases": 84,
+   "closed form holds": 84,
+   "p": 173,
+   "sign identity holds": 84
+  },
+  {
+   "cases": 86,
+   "closed form holds": 86,
+   "p": 179,
+   "sign identity holds": 86
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 181,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 92,
+   "closed form holds": 92,
+   "p": 191,
+   "sign identity holds": 92
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 193,
+   "sign identity holds": 0
+  },
+  {
+   "cases": 96,
+   "closed form holds": 96,
+   "p": 197,
+   "sign identity holds": 96
+  },
+  {
+   "cases": 0,
+   "closed form holds": 0,
+   "p": 199,
+   "sign identity holds": 0
+  }
+ ],
+ "identities": {
+  "B/A of E_x = delta(x)": true,
+  "J_1(5) = 2^14 31^3 / 5^3": true,
+  "J_1(x) - 1728 = (x^2-486x-19683)^2 / x^3": true,
+  "Q_J(-243) = 3^15 J": true,
+  "Q_J(5) = -5^3 (J - J_1(5))": true,
+  "Q_J(r1) Q_J(r2) = -3^27 (J - 1728)^2": true
+ },
+ "special": {
+  "23": {
+   "-11 mod p": 12,
+   "3 | a_p": true,
+   "a_p odd": true,
+   "a_p(176c2)": 3,
+   "class number": 3,
+   "cycle of w": {
+    "J at predecessor": 15,
+    "Legendre (5J(J-J_1(5))/p)": 1,
+    "chi(delta(x1) delta(x2))": -1,
+    "cycle": [
+     9,
+     1,
+     13
+    ],
+    "p": 23,
+    "period": 3,
+    "predecessor": 13,
+    "residue": 9,
+    "sibling condition (5) holds": true,
+    "sibling points over F_p^2": 493,
+    "sibling root": [
+     3,
+     2
+    ],
+    "target-count p^2+1-(a^2-2p)": 567,
+    "trace of R at residue": 3,
+    "traces on cycle": [
+     3,
+     3,
+     -3
+    ],
+    "twist-count p^2+1+(a^2-2p)": 493
+   },
+   "discriminant a^2-4p": -83,
+   "p mod 12": 11,
+   "steps": [
+    {
+     "J at predecessor": 12,
+     "Legendre (5J(J-J_1(5))/p)": 1,
+     "chi(delta(x1) delta(x2))": 1,
+     "cycle": [
+      1,
+      13,
+      9
+     ],
+     "p": 23,
+     "period": 3,
+     "predecessor": 9,
+     "residue": 1,
+     "sibling condition (5) holds": false,
+     "sibling points over F_p^2": 567,
+     "sibling root": [
+      1,
+      2
+     ],
+     "target-count p^2+1-(a^2-2p)": 567,
+     "trace of R at residue": 3,
+     "traces on cycle": [
+      3,
+      -3,
+      3
+     ],
+     "twist-count p^2+1+(a^2-2p)": 493
+    },
+    {
+     "J at predecessor": 21,
+     "Legendre (5J(J-J_1(5))/p)": -1,
+     "chi(delta(x1) delta(x2))": 1,
+     "cycle": [
+      13,
+      9,
+      1
+     ],
+     "p": 23,
+     "period": 3,
+     "predecessor": 1,
+     "residue": 13,
+     "sibling condition (5) holds": true,
+     "sibling points over F_p^2": 493,
+     "sibling root": [
+      9,
+      5
+     ],
+     "target-count p^2+1-(a^2-2p)": 567,
+     "trace of R at residue": -3,
+     "traces on cycle": [
+      -3,
+      3,
+      3
+     ],
+     "twist-count p^2+1+(a^2-2p)": 493
+    }
+   ],
+   "w mod p": 9
+  },
+  "653": {
+   "-11 mod p": 642,
+   "3 | a_p": true,
+   "a_p odd": true,
+   "a_p(176c2)": 3,
+   "class number": 20,
+   "cycle of -11": {
+    "J at predecessor": 175,
+    "Legendre (5J(J-J_1(5))/p)": -1,
+    "chi(delta(x1) delta(x2))": -1,
+    "cycle": [
+     642,
+     90,
+     121,
+     361,
+     589,
+     217,
+     344,
+     205,
+     183,
+     574,
+     166,
+     415,
+     230,
+     207,
+     445,
+     31,
+     129,
+     529,
+     47,
+     590
+    ],
+    "p": 653,
+    "period": 20,
+    "predecessor": 590,
+    "residue": 642,
+    "sibling condition (5) holds": false,
+    "sibling points over F_p^2": 427707,
+    "sibling root": [
+     607,
+     152
+    ],
+    "target-count p^2+1-(a^2-2p)": 427707,
+    "trace of R at residue": 3,
+    "traces on cycle": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     3,
+     3,
+     -3,
+     -3,
+     -3,
+     -3,
+     3,
+     -3
+    ],
+    "twist-count p^2+1+(a^2-2p)": 425113
+   },
+   "cycle of w": {
+    "J at predecessor": 626,
+    "Legendre (5J(J-J_1(5))/p)": 1,
+    "chi(delta(x1) delta(x2))": 1,
+    "cycle": [
+     468,
+     175,
+     474,
+     526,
+     279,
+     508,
+     188,
+     401,
+     165,
+     296,
+     87,
+     371,
+     475,
+     647,
+     23,
+     539,
+     611,
+     447,
+     373,
+     204
+    ],
+    "p": 653,
+    "period": 20,
+    "predecessor": 204,
+    "residue": 468,
+    "sibling condition (5) holds": false,
+    "sibling points over F_p^2": 427707,
+    "sibling root": [
+     309,
+     109
+    ],
+    "target-count p^2+1-(a^2-2p)": 427707,
+    "trace of R at residue": 3,
+    "traces on cycle": [
+     3,
+     -3,
+     -3,
+     3,
+     3,
+     3,
+     -3,
+     -3,
+     3,
+     3,
+     -3,
+     -3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     -3,
+     -3,
+     3
+    ],
+    "twist-count p^2+1+(a^2-2p)": 425113
+   },
+   "discriminant a^2-4p": -2603,
+   "p mod 12": 5,
+   "w mod p": 468
+  },
+  "cubic Q_J/(X-w) has no root modulo": 19
+ }
+}

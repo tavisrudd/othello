@@ -9,6 +9,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem{setup}[theorem]{Setup}
 \newcommand{\Q}{\mathbf Q}
 \newcommand{\Z}{\mathbf Z}
 \newcommand{\F}{\mathbf F}
@@ -40,25 +41,27 @@ that this summand is infinite-dimensional, over \(\overline\Q\) and over
 ordered by naive height, and for a set of \(j\)-invariants of density one
 in \(\Q\). It is infinite-dimensional for every curve over \(\Q\) whose
 \(j\)-invariant is \(23\)-integral and reduces to \(12\), \(15\) or \(21\)
-modulo \(23\); among curves with good reduction at \(23\) these are the
-curves with \(a_{23}=\pm3\), a set of density
-\(66\cdot23^8/(23^{10}-1)\approx0.1248\), and the \(j\)-invariants form a
-set of density \(1/8\). The results are computer-assisted. They depend on
-one imported input, the nonvanishing at \(23\) of a \(7\)-adic
-Abel--Jacobi localization of a Fano-surface cycle on the fifth power of
-the curve \(176\mathrm{c}2\), established by exact computer enumeration in
-an earlier paper. The mechanism is a local certificate at a prime \(p\):
-a residue \(\bar w\) at which the specialized Fano cycle has a nonzero
-local class, a periodic path of rational \(3\)-isogenies over \(\F_p\)
-through \(\bar w\), and a sign condition on point counts at the sibling
-branches. A certificate produces, for every non-CM curve whose
-\(j\)-invariant reduces to that of the root curve at \(\bar w\), cycles
-carried along a \(3\)-isogeny tower whose conjugates span absolutely
-irreducible induced Galois representations of unbounded dimension. A
-uniform bound on the torsion of global cohomology replaces every control
-of the mod-\(7\) image. The certificate at \(23\) propagates by Chebotarev
-density to a set of primes of positive density, and a sieve over these
-primes gives density one.
+modulo \(23\), whatever its reduction at \(23\); among curves with good
+reduction at \(23\) these are the curves with \(a_{23}=\pm3\), a set of
+density \(66\cdot23^8/(23^{10}-1)\approx0.1248\), and the \(j\)-invariants
+form a set of density \(1/8\). The mechanism is a local certificate at a
+prime \(p\): a residue \(\bar w\) at which a specialized Fano-surface cycle
+has a nonzero local class, a periodic path of rational \(3\)-isogenies over
+\(\F_p\) through \(\bar w\), and a sign condition on point counts at the
+sibling branches, which we evaluate as a Legendre symbol. A certificate
+produces, for every non-CM curve whose \(j\)-invariant reduces to that of
+the root curve at \(\bar w\), cycles carried along a \(3\)-isogeny tower
+whose conjugates span absolutely irreducible induced Galois
+representations of unbounded dimension. A uniform bound on the torsion of
+global cohomology replaces every control of the mod-\(7\) image. We prove
+a certificate at \(23\) for a cycle on the fifth power of the curve
+\(176\mathrm{c}2\) constructed in earlier work from Fano surfaces of cubic
+threefolds; the proof is computer-assisted, through an enumeration of
+lines on two cubic threefolds over \(\F_{23}\). Chebotarev density carries
+the certificate to a set of primes of positive density, and a sieve over
+these primes gives density one. This step is not effective: no
+certificate at a second prime is exhibited, and neither the excluded set
+of primes nor the Chebotarev density is computed.
 \end{abstract}
 
 \section{Introduction}
@@ -75,28 +78,29 @@ Curve}~\cite{RuddTower} that this summand is infinite-dimensional. We show that 
 almost all elliptic curves over \(\Q\).
 
 Elliptic curves over \(\Q\) are ordered by the \emph{naive height}
-\(H(E)=\max(4|A|^3,27B^2)\) of their unique \emph{minimal short
-Weierstrass model} \(y^2=x^3+Ax+B\), with \(A,B\in\Z\) and no prime
-\(\ell\) such that \(\ell^4\mid A\) and \(\ell^6\mid B\); a set of curves
-has natural density \(\delta\) if the proportion of curves of height at
-most \(X\) lying in it tends to \(\delta\). Rational numbers \(a/b\) in
-lowest terms are ordered by \(\max(|a|,|b|)\). The conclusion
+\(H(E)=\max(4|a_4|^3,27a_6^2)\) of their unique \emph{minimal short
+Weierstrass model} \(y^2=x^3+a_4x+a_6\), with \(a_4,a_6\in\Z\) and no
+prime \(\ell\) such that \(\ell^4\mid a_4\) and \(\ell^6\mid a_6\); a set of
+curves has natural density \(\delta\) if the proportion of curves of height
+at most \(X\) lying in it tends to \(\delta\). Rational numbers \(g/h\) in
+lowest terms are ordered by \(\max(|g|,|h|)\). The conclusion
 below depends only on \(j(E)\), since an isomorphism over
 \(\overline\Q\) identifies the summands.
 
-All results depend on one input from \emph{Fano Surfaces of Cubic
-Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an
-Elliptic Curve}~\cite{RuddSelmer}, stated
-precisely as \eqref{eq:C23} in Section~\ref{sec:cycles}: on the fifth power
-of \(E_0=176\mathrm{c}2\) there is a cycle \(B\) over \(\Q\), built from
-Fano surfaces of cubic threefolds, whose \(7\)-adic Abel--Jacobi class
-has nonzero localization at \(23\). This is detected by an explicit
-functional, \(\Lambda_{23}(\cl B)=(0,6)\ne O\) in \(E_0(\F_{23})[7]\);
-together with smoothness of the reduced cubics it is computer-assisted
-in~\cite{RuddSelmer}. We call it the \emph{certificate at \(23\)}.
+The cycles come from Fano surfaces of cubic threefolds and are
+constructed in \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two
+Selmer Group for the Symmetric Fifth Power of an Elliptic
+Curve}~\cite{RuddSelmer}; this paper uses only that construction. On the
+fifth power of \(E_0=176\mathrm{c}2\) there is a cycle \(B\) over \(\Q\)
+whose \(7\)-adic Abel--Jacobi class has nonzero localization at \(23\)
+modulo seven. Together with smoothness of the reduced cubics this is the
+\emph{certificate at \(23\)}, stated as~\eqref{eq:C23} in
+Section~\ref{sec:cycles} and proved in Appendix~\ref{app:certificate} with
+a computer-checked enumeration of lines on two cubic threefolds over
+\(\F_{23}\).
 
-\begin{theorem}\label{thm:density-one}\coverage{absent}\uses{prop:chebotarev,thm:per-prime,lem:sieve}\imports{cert23,chebotarev,cm-list}\evidence{detector23}
-Assume the certificate at \(23\). The set of elliptic curves \(E\) over
+\begin{theorem}\label{thm:density-one}\coverage{absent}\uses{prop:chebotarev,thm:per-prime,lem:sieve}\imports{chebotarev,cm-list}
+The set of elliptic curves \(E\) over
 \(\Q\) for which \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) and
 \(\Pi\Griff^3(E^5_\C)_\Q\) are infinite-dimensional has natural density
 one, ordered by naive height. The set of \(j\in\Q\) such that every
@@ -104,15 +108,17 @@ elliptic curve with \(j\)-invariant \(j\) has this property has natural
 density one in \(\Q\), ordered by height.
 \end{theorem}
 
-The certificate at \(23\) acts on an explicit set of positive density.
+The certificate at \(23\) alone covers an explicit set of positive density.
 
 \begin{theorem}\label{thm:explicit}\coverage{absent}\uses{thm:family,lem:moduli,lem:sieve}\imports{cm-list}\evidence{census23}
-Assume the certificate at \(23\). Let \(F\) be a number field, \(v\) a
-place of \(F\) with \(F_v=\Q_{23}\), and \(E\) an elliptic curve over \(F\)
-without complex multiplication such that \(j(E)\) is \(v\)-integral and
+Let \(F\) be a number field, \(v\) a place of \(F\) with
+\(F_v=\Q_{23}\), and \(E\) an elliptic curve over \(F\) without complex
+multiplication such that \(j(E)\) is \(v\)-integral and
 \(j(E)\bmod v\in\{12,15,21\}\). Then \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\)
-and \(\Pi\Griff^3(E^5_\C)_\Q\) are infinite-dimensional. For \(F=\Q\) the
-hypothesis on complex multiplication is automatic, and
+and \(\Pi\Griff^3(E^5_\C)_\Q\) are infinite-dimensional. No condition is
+imposed on the reduction of \(E\) at \(v\); curves with additive,
+potentially good reduction are included. For \(F=\Q\) the hypothesis on
+complex multiplication is automatic, and
 \begin{enumerate}
 \item an elliptic curve over \(\Q\) with good reduction at \(23\) satisfies
   the hypothesis exactly when \(a_{23}(E)=\pm3\); these curves have natural
@@ -131,15 +137,15 @@ For a parameter \(t\), let \(R_t\) be the curve~\eqref{eq:root-model}, the
 quotient side of a family of \(3\)-isogenies with \(j(R_t)=J_3(t)=(t+27)(t+3)^3/t\).
 
 \begin{theorem}\label{thm:family}\coverage{absent}\uses{prop:certificate-23,thm:certificate}\imports{cm-list}\evidence{census23}
-Assume the certificate at \(23\). Let \(K\) be a number field, \(v\) a
-place of \(K\) with \(K_v=\Q_{23}\), and \(t\in K\) a \(v\)-integral
-parameter with \(t\bmod v\in\{9,1,13\}\) such that \(R_t\) has no complex
-multiplication. Then there are a finite extension \(B\) of \(K\), an
+Let \(K\) be a number field, \(v\) a place of \(K\) with
+\(K_v=\Q_{23}\), and \(t\in K\) a \(v\)-integral parameter with
+\(t\bmod v\in\{9,1,13\}\) such that \(R_t\) has no complex
+multiplication. Then there are a finite extension \(K^+\) of \(K\), an
 integer \(r\in\{0,1,2\}\), and for every integer \(n\ge2\) with
 \(n\equiv r\pmod3\) an absolutely irreducible \(\Q\)-linear representation
-\(U_n\) of \(\Gal(\overline\Q/B)\) of dimension \(3^n\), induced from a
-quadratic character of an extension of \(B\) of degree \(3^n\), with a
-\(\Gal(\overline\Q/B)\)-equivariant injection
+\(U_n\) of \(\Gal(\overline\Q/K^+)\) of dimension \(3^n\), induced from a
+quadratic character of an extension of \(K^+\) of degree \(3^n\), with a
+\(\Gal(\overline\Q/K^+)\)-equivariant injection
 \[
  \bigoplus_{n\ge2,\ n\equiv r\ (3)}U_n\hookrightarrow
  \Pi\Griff^3(R^5_{t,\overline\Q})_\Q
@@ -153,10 +159,14 @@ automatic.
 For \(t\) the parameter \(w=-729/11\), with \(R_w\simeq176\mathrm{c}2\),
 this recovers the infinite dimension proved in~\cite{RuddTower} by a
 different path, without the explicit level or the trivial summand
-established there.
+established there. The theorems concern curves defined over number
+fields, and their content is arithmetic: for a complex curve with
+transcendental \(j\)-invariant, infinite dimensionality would follow from
+that of a single member of the family \(R_t\) by specializing the cycles
+of the family, and we do not consider that case.
 
 \paragraph{The key idea.}
-Fix a prime \(p\) and a residue \(\bar w\in\F_p\). Three local facts at
+Fix a prime \(p\equiv2\pmod3\) and a residue \(\bar w\in\F_p\). Three local facts at
 \(p\) suffice to make the summand infinite-dimensional for every non-CM
 curve whose \(j\)-invariant reduces to \(J_3(\bar w)\)
 (Definition~\ref{def:certificate} and Theorem~\ref{thm:certificate}).
@@ -167,8 +177,10 @@ every curve in the isogeny class has exactly two rational subgroups of
 order three, the rational \(3\)-isogenies form disjoint cycles, and a
 tower of \(3\)-isogenies over a \(p\)-adic field returns to the residue
 \(\bar w\) periodically. Third, at the last step before each return, the
-two non-rational branches (the siblings) have root models whose point count over
-\(\F_{p^2}\) is that of the quadratic twist of the target. Given these,
+two non-rational branches (the siblings) have root models whose point
+count over \(\F_{p^2}\) is that of the quadratic twist of the target. This
+sign is a Legendre symbol of the residue of a \(j\)-invariant times a sign
+of traces (Proposition~\ref{prop:sibling-sign}). Given these,
 the cycle \(X_t\) at any lift \(t\) of \(\bar w\) and its transports
 along the tower are nonzero by specialization; the Galois group permutes
 the \(3^n\) paths of depth \(n\) through an element of the \(3\)-adic
@@ -184,9 +196,10 @@ The certificate at \(23\) is exact: \(\bar w=9\), the cycle of residues is
 \(9\to1\to13\to9\), the Frobenius trace is \(3\), and the siblings
 \(3\pm7i\in\F_{529}\) of the step \(13\to9\) carry a curve with \(493\)
 points, trace \(37\), against \(-37\) for the target. Its local class is
-the imported value. All three conditions are Frobenius conditions on a
-finite Galois extension of \(\Q\) once the local class is the
-localization of one global class modulo seven, which it is. Chebotarev's
+nonzero by Appendix~\ref{app:certificate}. All three conditions are
+Frobenius conditions on an explicit finite Galois extension of \(\Q\): the
+local class is the localization of one global class modulo seven, and the
+sibling sign is given by Proposition~\ref{prop:sibling-sign}. Chebotarev's
 theorem then gives a set of primes of positive density at which the
 certificate holds for \(\bar w=w\bmod p\), and a curve whose
 \(j\)-invariant reduces to \(j(E_0)\) at one of these primes has the
@@ -194,71 +207,86 @@ property. The local densities are about \(1/p\), and their sum over the
 Chebotarev set diverges.
 
 \paragraph{Strategy and where the difficulty lies.}
-Section~\ref{sec:cycles} recalls the cycles and states the imported input.
-Section~\ref{sec:machinery} proves the general machinery: the torsion
-bound and integral amplification, the amplification lemma, the structure
-of \(3\)-isogeny towers over \(\Q_p\) when Frobenius has eigenvalues
-\(\pm1\) on the \(3\)-torsion, the regular action of an element of the
-\(3\)-adic image, the Frobenius separation, and the return lemma.
+Section~\ref{sec:cycles} recalls the cycles and states the certificate at
+\(23\). Section~\ref{sec:machinery} proves the general machinery: the
+torsion bound and integral amplification, the amplification lemma, the
+structure of \(3\)-isogeny towers over \(\Q_p\) when Frobenius has
+eigenvalues \(\pm1\) on the \(3\)-torsion, the closed form of the sibling
+sign, the regular action of an element of the \(3\)-adic image, the
+Frobenius separation, and the return lemma.
 Section~\ref{sec:certificates} combines them into
 Theorem~\ref{thm:certificate}. Section~\ref{sec:twenty-three} verifies
 the certificate at \(23\) and proves Theorems~\ref{thm:family}
 and~\ref{thm:explicit}; Section~\ref{sec:chebotarev} proves
-Theorem~\ref{thm:density-one}. The difficulty is not the amplification,
-which is formal, but the two local inputs at \(p\): the nonvanishing of
-the local class, which comes from the global class of \(B\) through
-Chebotarev and so is not effective, and the sibling sign, which at \(23\)
-is a computed fact and at other primes is forced by matching Frobenius
-with that at \(23\). Nothing explains structurally why the sign at \(23\)
-is the one that separates (Section~\ref{sec:limits}).
+Theorem~\ref{thm:density-one}; Appendix~\ref{app:certificate} proves the
+certificate at \(23\). The difficulty is not the amplification, which is
+formal, but the two local inputs at \(p\). The nonvanishing of the local
+class is a finite computation at \(23\); at other primes it comes from the
+global class of \(B\) through Chebotarev, which is not effective. The
+sibling sign is a Legendre symbol; it need not take the separating value
+at a given prime, and at \(653\) it does not
+(Proposition~\ref{prop:653}).
 
 \paragraph{Dependencies and trust boundary.}
 Table~\ref{tab:dependencies} separates what is proved here from what is
-imported. Every theorem of this paper depends on~\cite{RuddSelmer} through
-the certificate at \(23\) and the definitions of the cycles; the
-certificate rests there on computer enumerations of lines on cubic
-threefolds over \(\F_{23}\), a Gr\"obner-basis smoothness check, and a
-computer-assisted calibration of the detector. Beyond the inputs of the
-table, Theorems~\ref{thm:family} and~\ref{thm:explicit} use Serre's open
+imported. From~\cite{RuddSelmer} the paper uses only the construction of
+the cycles in its Section~2: the pencil of cubics, the edge maps and their
+behaviour under \(A_5\), the projector, the Fano cycles, the cycle \(B\),
+and the model identities. It reproduces the arguments of its
+Propositions~4.1(1) and~5.3, and it uses neither the detector theorem nor
+the computed values of that paper. From~\cite{RuddTower} it uses the
+modular coordinate on \(Y_0(3)\), the specialization of Fano cycle classes,
+and the argument of its return lemma. The certificate at \(23\) is proved
+in Appendix~\ref{app:certificate}. That proof is computer-assisted
+through Proposition~\ref{prop:cert-computation}, whose finite statements
+are certified by programs of the verification package
+(Appendix~\ref{app:evidence}), and it cites results on Fano surfaces of
+cubic threefolds, the N\'eron property of abelian schemes, the
+compatibility of cycle classes with transversal pullback, and Bertini's
+theorem. Theorems~\ref{thm:family} and~\ref{thm:explicit} use Serre's open
 image theorem, whose \(3\)-adic level is not made effective here, and
 Theorem~\ref{thm:density-one} adds Chebotarev's theorem; its excluded set
-of primes and its Chebotarev density are not computed. The finite facts at
-\(23\) used here are recomputed by the verification package of this paper
-(Appendix~\ref{app:evidence}). The value \(\Lambda_{23}(\cl B)=(0,6)\)
-has also been recomputed from the published formulas of~\cite{RuddSelmer}
-by an independent implementation with negative controls; this checks the
-finite computation, not the detector
-theorem~\cite[Thm.~3.2]{RuddSelmer}, \cite[Lemma~3.4]{RuddSelmer}, or the
-specialization of the edge maps.
+of primes and its Chebotarev density are not computed. The other finite
+facts used here, and the checks of Proposition~\ref{prop:sibling-sign},
+are exact computations in the same package. The value
+\(\Lambda_{23}(\cl B)=(0,6)\) of~\cite[Proposition~3.9]{RuddSelmer} has
+been recomputed by the same code base as
+Proposition~\ref{prop:cert-computation}, with negative controls; this
+corroborates the enumeration and is not an input.
 
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
 \toprule
 Input & Source & Status\\
 \midrule
-Marked cubics, edge maps, projector, Fano cycles \(Z_s\), the cycle \(B\)
- & \cite[Defs.~2.3--2.10, Props.~2.4(1), 2.6, 2.11]{RuddSelmer}
+Pencil of cubics, edge maps, projector, Fano cycles \(Z_s\), the cycle
+\(B\), model identities
+ & \cite[\S2: (2.1), Lemmas~2.1--2.2, Defs.~2.3, 2.5, 2.7, 2.10, Props.~2.4, 2.6, 2.11]{RuddSelmer}
  & proved there\\
-Detector \(\Lambda_{23}\) and its factorization through \(\loc_{23}\) modulo \(7\)
- & \cite[Thm.~3.2(1), \S3.2 Step~7]{RuddSelmer}
+Weight argument for \(H^0\); Hodge argument for curves
+ & arguments of \cite[Props.~4.1(1), 5.3]{RuddSelmer}
+ & reproduced here\\
+Modular coordinate on \(Y_0(3)\); specialization of Fano cycle classes;
+return lemma
+ & \cite[Lemma~3.4, Prop.~3.7, Lemma~3.8]{RuddTower}
  & proved there\\
-Certificate at \(23\): good residue \(9\) and
-\(\loc_{23}(\cl(B)\bmod7)\ne0\)
+Certificate at \(23\)
  & Appendix~\ref{app:certificate}; method of \cite[Thm.~3.2]{RuddSelmer}
- & proved here, computer-assisted; value \((0,6)\) of \cite[Prop.~3.9]{RuddSelmer} not used\\
-Specialization of Fano cycle classes; modular coordinate on \(Y_0(3)\)
- & \cite[Prop.~3.7, Lemma~3.4]{RuddTower}
- & proved there\\
+ & proved here, computer-assisted\\
+Fano schemes and Fano surfaces, N\'eron property, cycle classes, Bertini
+ & \cite{AltmanKleiman,ClemensGriffiths,Collino,BeauvillePi1,BLR,SGA4half}
+ & classical\\
 Open image, Chebotarev density, rational CM \(j\)-invariants
  & \cite{Serre,SerreChebotarev,SilvermanAdvanced}
  & classical\\
-Census over \(\F_{23}\), cycle \(9,1,13\), sibling counts, Hensel derivatives,
-discriminant and model identities
+Census over \(\F_{23}\), cycle \(9,1,13\), sibling counts, Hensel
+derivatives, identities; checks of the sibling sign; data at \(653\)
  & Appendix~\ref{app:evidence}
- & exact computation here, with a second route\\
-Torsion bound, towers at \(p\), separation, certificates, Chebotarev step, sieve
+ & exact computation here, partly with a second route\\
+Torsion bound, towers, sibling sign, separation, certificates, Chebotarev
+step, sieve
  & Sections~\ref{sec:machinery}--\ref{sec:chebotarev}
  & proved here\\
 \bottomrule
@@ -270,27 +298,48 @@ and~\ref{thm:family}.}
 
 \paragraph{Related work.}
 Griffiths showed that homological and algebraic equivalence differ for
-cycles on a general quintic threefold~\cite{Griffiths69}, and Nori showed
-that the rational Griffiths group of the generic abelian threefold is
-infinite-dimensional~\cite{Nori89}; these arguments use transcendental
-parameters. Over number fields, Bloch detected a Ceresa cycle through the
-\'etale Abel--Jacobi map~\cite{Bloch84}, Zelinsky gave abelian
-threefolds over global fields with a Griffiths class of infinite order
-detected through reduction at a prime~\cite{Zelinsky91}, and Buhler,
-Schoen and Top studied one-cycles on \(E^3\) through triple products of
-elliptic curves~\cite{BuhlerSchoenTop}. Schoen computed the cycle class
-map for nullhomologous cycles over the algebraic closure of a finite
-field~\cite{SchoenFiniteField}. Ellenberg, Logan and Srinivasan certify
-that Ceresa classes are non-torsion through Frobenius at primes of good
-reduction and use Chebotarev's theorem to find such
-primes~\cite{EllenbergLoganSrinivasan}. The detection of cycle classes
-through Frobenius at a prime of good reduction thus goes back to Bloch and
-to Buhler, Schoen and Top; this paper uses such a detector only through
-the imported value at \(23\). Schoen proved that Heegner cycles span an
+cycles on a general quintic threefold~\cite{Griffiths69}. Clemens proved
+that the Griffiths group of one-cycles on a generic quintic threefold is
+not finitely generated, the image of its Abel--Jacobi map being
+infinite-dimensional after tensoring with \(\Q\)~\cite[Theorem~(0.2),
+Corollary~(0.3)]{Clemens83}, and Voisin extended this to general
+Calabi--Yau threefolds~\cite{Voisin00}; Nori showed that the rational
+Griffiths group of the generic abelian threefold is
+infinite-dimensional~\cite{Nori89}. These arguments use transcendental
+parameters. For curves, Ceresa showed that \(C-C^-\) is not algebraically
+equivalent to zero in the Jacobian of a very general curve of genus
+\(g\ge3\)~\cite{Ceresa83}, and Gross and Schoen introduced the modified
+diagonal cycle on the triple product of a pointed
+curve~\cite{GrossSchoen95}; Hain, Kerr and Tayou, and Gao and Zhang study
+these cycles in families through their normal functions and
+heights~\cite[Theorem~1]{Hain25}, \cite{KerrTayou},
+\cite[Theorem~1.1 and Remark~1.3]{GaoZhang}.
+
+Over number fields, Bloch detected a Ceresa cycle through the \'etale
+Abel--Jacobi map~\cite{Bloch84}, and Zelinsky gave abelian threefolds over
+global fields with a Griffiths class of infinite order detected through
+reduction at a prime~\cite{Zelinsky91}. Buhler, Schoen and Top detect
+infinite order of a \(\Sym^3\)-projected cycle in the Griffiths group of
+\(E^3\) by a computation with Frobenius at one prime of good
+reduction~\cite[Theorem~4.8]{BuhlerSchoenTop}, and Schoen computed the
+cycle class map for nullhomologous cycles over the algebraic closure of a
+finite field~\cite{SchoenFiniteField}. Ellenberg, Logan and Srinivasan
+certify that Ceresa classes are non-torsion by pairing them with the graph
+of Frobenius at primes of good
+reduction~\cite[Propositions~2.7 and~3.3]{EllenbergLoganSrinivasan}, and
+show by Chebotarev's theorem that such certificates exist for curves with
+large Galois image and non-torsion
+class~\cite[Theorem~3.7]{EllenbergLoganSrinivasan}. The detection of
+cycle classes through Frobenius at a prime of good reduction thus goes
+back to Bloch and to Buhler, Schoen and Top; Appendix~\ref{app:certificate}
+uses such a detector at \(23\). Schoen proved that Heegner cycles span an
 infinite-dimensional subspace of the rational Griffiths group of the
-elliptic modular threefold~\cite{Schoen86}, and Lilienfeldt proved
-infinite rank for products of Kuga--Sato varieties with powers of a curve
-with complex multiplication~\cite{Lilienfeldt24}.
+elliptic modular threefold~\cite{Schoen86}; Bertolini, Darmon and
+Prasanna produce generalized Heegner cycles over number fields that are
+non-torsion in the Griffiths group of a product of a Kuga--Sato variety
+with a curve with complex multiplication~\cite[Theorem~1]{BDP17}; and
+Lilienfeldt proved infinite rank for products of Kuga--Sato varieties with
+powers of a curve with complex multiplication~\cite{Lilienfeldt24}.
 
 Isogeny towers separated by Galois characters go back to Nori and were
 used over \(\overline\Q\) by Shnidman and Sweeting. They prove that the
@@ -302,13 +351,22 @@ quadratic twists~\cite[Theorem~13.2]{ShnidmanSweeting}. Their
 Remark~13.6 reads: ``When ordered by height, 100\% of \(t\in\Q^\times\)
 satisfy the three conditions of Theorem~13.2.'' Before Theorem~13.2 they
 note that ``a similar argument works over any number field containing a
-prime above 3 with odd residue degree.'' This paper follows their idea
-of moving one cycle along an isogeny tower of a fixed curve. It concerns
-a different summand, the symmetric fifth power on \(E^5\) in codimension
-three, and it orders all elliptic curves over \(\Q\) by naive height.
-Densities of elliptic curves over \(\Q\) with local conditions at finitely
-many primes are computed by Cremona and Sadek for long Weierstrass
-models~\cite{CremonaSadek} and by Cho and Jeong for short
+prime above 3 with odd residue degree.'' In a second paper they prove
+that this Griffiths group has rank at least one for \(100\%\) of the
+members of another one-parameter family~\cite[Corollary~C]{ShnidmanSweetingFamilies}.
+For the curves of~\cite[Theorem~13.2]{ShnidmanSweeting} the group
+\(\Griff^3(E^5_{\overline\Q})_\Q\) is therefore already
+infinite-dimensional: \(Z\mapsto Z\times E\times\{O\}\) embeds the
+Griffiths group of curves on \(E^3\), with the retraction
+\(Y\mapsto\mathrm{pr}_{123*}\bigl(Y\cdot(E^3\times\{O\}\times E)\bigr)\),
+and \(\Pi\) kills its image. The content of the theorems above is the
+symmetric-fifth summand. These curves also have all their \(2\)-torsion
+rational, so their minimal models satisfy \(a_6=-r^3-a_4r\) for an integer
+\(r\), and they number \(O(X^{1/2})\) up to height \(X\), a set of density
+zero. This paper follows their idea of moving one cycle along an isogeny
+tower of a fixed curve. Densities of elliptic curves over \(\Q\) with local
+conditions at finitely many primes are computed by Cremona and Sadek for
+long Weierstrass models~\cite{CremonaSadek} and by Cho and Jeong for short
 models~\cite{ChoJeong}; we prove the case we need in
 Lemma~\ref{lem:sieve}.
 
@@ -321,35 +379,61 @@ Lemma~\ref{lem:sieve}.
 \paragraph{What is not claimed.}
 For a general curve the paper gives no Galois-module structure over
 \(\Q\): the representations \(U_n\) are representations of
-\(\Gal(\overline\Q/B)\) for a field \(B\) that depends on the curve
+\(\Gal(\overline\Q/K^+)\) for a field \(K^+\) that depends on the curve
 through the level of its \(3\)-adic image, and only for depths in one
 class modulo the period. No trivial summand is produced, since one class
-alone does not escape the torsion bound. The constants are not effective:
-the \(3\)-adic level, the finite set of excluded primes in
+alone does not escape the torsion bound. The density-one theorem is not
+effective: the \(3\)-adic level, the finite set of excluded primes in
 Proposition~\ref{prop:chebotarev}, and the Chebotarev density of the set
-of good primes are not computed. Density one is proved for the naive
-height and for the height of \(j\); nothing is claimed for orderings by
-conductor or discriminant. The theorems concern the symmetric fifth power
-only.
+of good primes are not computed, and no certificate at a prime other than
+\(23\) is exhibited. Density one is proved for the naive height and for
+the height of \(j\); nothing is claimed for orderings by conductor or
+discriminant. The theorems concern the symmetric fifth power only.
 
 \paragraph{The sibling sign.}
-Separation at \(23\) rests on a computed coincidence: at the step
-\(13\to9\) the siblings carry \(493\) points over \(\F_{529}\), the count
-of the quadratic twist of the target, whereas at the step \(9\to1\) they
-carry \(567\) points, the count of the target itself, and give no
-separation. We know no structural reason for the sign. Had it been the
-other one at the step into \(9\), the mechanism would give nothing for
-the whole class of Theorem~\ref{thm:explicit}.
+By Proposition~\ref{prop:sibling-sign}, condition~(5) of a certificate is
+a Legendre symbol of the residue of \(J_1(\bar w)\) times the sign of the
+traces at the two rational roots. At \(23\) it holds at the step into
+\(9\) and fails at the step into \(1\)
+(Section~\ref{sec:twenty-three}); at the primes of
+Proposition~\ref{prop:chebotarev} it holds because their Frobenius agrees
+with that of \(23\) on the fields that compute both factors. At a given
+prime it may fail, and at the second prime where the detector
+of~\cite{RuddSelmer} sees the cycle \(B\) it does.
+
+\begin{proposition}\label{prop:653}\coverage{absent}\uses{prop:sibling-sign,prop:tower-at-p}\evidence{sibling}
+Let \(p=653\). Then \(p\equiv2\pmod3\), \(a_p(E_0)=3\) satisfies
+\((\mathrm T)\), \(w\equiv468\) and \(-11\equiv642\pmod p\), and the cycles
+of \(f\) through \(468\) and through \(642\) both have period \(20\), with
+predecessors \(204\) and \(590\). For both residues the siblings of the
+step into the residue have
+\(427707=p^2+1-(a^2-2p)\) points over \(\F_{p^2}\), the count of the
+target. So condition~(5) fails, and neither \((653,468)\) nor
+\((653,642)\) is a certificate.
+\end{proposition}
+\begin{proof}
+Exact enumeration (Appendix~\ref{app:evidence}). In agreement with
+Proposition~\ref{prop:sibling-sign}, \(\varsigma=1\) in both cases: the
+Legendre symbol and the sign of traces are \(1,1\) for \(468\) and
+\(-1,-1\) for \(642\).
+\end{proof}
+
+The residue \(642\) is that of the parameter \(-11\) of the second
+cycle \(A\) of~\cite[Definition~2.10]{RuddSelmer}. The class number of
+discriminant \(a^2-4p=-2603\) is \(20\), the period of both cycles, in
+agreement with Remark~\ref{rem:crater}.
 
 \paragraph{Open problems.}
 \begin{enumerate}
-\item The density-one theorem rests on one value. A second certificate
-  \((p,\bar w)\) whose local class is established independently of the
-  value at \(23\) would remove that dependence for its own Chebotarev
-  set. The detector of~\cite{RuddSelmer} gives nonzero values on \(B\) at
-  other primes \cite[Proposition~3.9]{RuddSelmer}; whether a residue on the
-  cycle of \(w\bmod p\) at such a prime satisfies the sibling condition,
-  and what the detector gives there, is open.
+\item The density-one theorem rests on one computation at \(23\). A
+  second certificate \((p,\bar w)\) would give its own Chebotarev set. The
+  detector of~\cite{RuddSelmer} gives nonzero values on \(B\) at \(23\)
+  and \(653\) and the value zero at \(97\)
+  \cite[Proposition~3.9]{RuddSelmer}, where moreover
+  \(97\equiv1\pmod3\); at \(653\) condition~(5) fails
+  (Proposition~\ref{prop:653}). Find a prime outside \(\{23,97,653\}\)
+  and a residue on a cycle satisfying condition~(5) at which the local
+  class is nonzero.
 \item Give an effective version: an explicit \(3\)-adic level for the
   family, an explicit excluded set, and a lower bound for the density of
   good primes.
@@ -361,16 +445,19 @@ the whole class of Theorem~\ref{thm:explicit}.
 
 \appendix
 \section{Computational evidence}\label{app:evidence}
-The computations of this paper are two Python programs in exact integer
-and rational arithmetic, using only the standard library, in the
-\texttt{verification} directory of the paper's repository;
-\texttt{bash verification/replay.sh} checks their SHA-256 identities and
-regenerates both outputs byte for byte. Neither uses floating-point
-arithmetic, and each runs in well under a second.
+The computations of this paper are Python programs in the
+\texttt{verification} directory of the paper's repository.
+\texttt{bash verification/replay.sh} checks the SHA-256 identities of all
+programs and outputs and regenerates the outputs of the three programs in
+\texttt{verification/arithmetic} byte for byte. These use exact integer
+and rational arithmetic and only the standard library, and together run
+in about fifteen seconds. The programs in \texttt{verification/detector-23}
+need NumPy and SymPy and run in about six minutes with
+\texttt{bash verification/replay.sh --detector}.
 
 The first program, \texttt{density23.py}, establishes the following.
 (i)~Over \(\F_{23}\) it counts the points of all \(529\) short
-Weierstrass pairs \((A,B)\) by Euler's criterion: \(506\) are
+Weierstrass pairs \((a_4,a_6)\) by Euler's criterion: \(506\) are
 nonsingular; \(33\) have trace \(3\) and \(33\) trace \(-3\); with trace
 \(\pm3\) the \(j\)-invariant takes exactly the values \(12,15,21\), each
 for \(11\) pairs of each sign; and every nonsingular pair with
@@ -387,8 +474,8 @@ model is nonsingular with \(567\), \(493\), \(493\) points over
 \(\F_{529}\). (v)~The quartics \((X+27)(X+3)^3-jX\) for \(j=12,21,15\)
 have \(\F_{23}\)-roots \(\{9,16\}\), \(\{1,3\}\), \(\{13,12\}\), with
 derivative \(18,7,2\) at \(9,1,13\). (vi)~At \(s=3,-3\) the scalars
-\(\theta,m\) and \(\theta^3+3\theta^2-27\theta-54\) are \(3,4,11\) and
-\(10,1,10\). (vii)~\(-11\) is a square modulo \(23\), \(23\equiv11\pmod{12}\),
+\(\theta,\mu\) and \(\theta^3+3\theta^2-27\theta-54\) are \(3,4,11\) and
+\(10,1,10\). (vii)~\(-11\) is a square modulo \(23\), \(23\equiv2\pmod3\),
 and none of the thirteen rational CM \(j\)-invariants
 of~\cite[Appendix~A]{SilvermanAdvanced} is congruent to \(12\), \(15\) or
 \(21\) modulo \(23\). (viii)~It verifies the identities
@@ -401,31 +488,48 @@ The second program, \texttt{independent.py}, shares no code with the
 first. It counts points by tabulating square roots, builds
 \(\F_{529}\) as \(\F_{23}[r]/(r^2-5)\), and reproduces the census
 in~(i), the chain \(9\to1\to13\to9\), the sibling counts \(567,493,493\),
-and \(\#E_0(\F_{23})=21\). The census in~(i) and the root-model traces
-in~(iii) were also reproduced with the quadratic-character census of
-the Ergodis library; that replay is archived with the project notes, not
-with the paper, because it needs a compiled library.
+and \(\#E_0(\F_{23})=21\).
 
-The certificate at \(23\) is computed in~\cite[\S7]{RuddSelmer}: the raw
-detector rows, the detector identity, the calibration and the smoothness
-checks are replayed by that paper's verification package. A third program,
-\texttt{detector-23}, recomputes the value \(\Lambda_{23}(\cl B)=(0,6)\)
-from the published formulas of~\cite{RuddSelmer,RuddTower}, sharing with
-them only the formulas, the labels and basis, and the identity
-\(B=(\kappa^{\times5})_*X_w\). It enumerates every \(hF\)-fixed line on
-the reduced Fano surfaces at the four markings \(\pm3\) and \(\pm9\) by a
-search over all points of \(\mathbf P^4(\F_{23})\) and their tangent
-directions; completeness is the agreement of each count with the Lefschetz
-number (\(375,555,588,530,530\) for the five classes), and smoothness is
-certified by a Gr\"obner basis. The raw rows, the class sums, the value of
-\cite[Thm.~3.2(3)]{RuddSelmer} at both markings of \(w\), and
-\(\Lambda_{23}(\cl B)=(0,6)\) agree with~\cite{RuddSelmer}; negative and
-invariance controls (degenerate stars, the sign flip \([-1]\), changes of
-representative, model and generator, and \(\Lambda_{23}(\cl A)=0\)) give
-their predicted values. This checks the finite computation, not the detector
-theorem~\cite[Thm.~3.2]{RuddSelmer}, \cite[Lemma~3.4]{RuddSelmer}, or the
-specialization of the edge maps. It needs NumPy and SymPy and runs in about
-four minutes, so it is a separate, optional replay step.
+The third program, \texttt{sibling.py}, concerns the sibling sign.
+(i)~It checks the identities~\eqref{eq:sibling-identities}, the identity
+\(J_1(x)-1728=(x^2-486x-19683)^2/x^3\), the value of \(J_1(5)\), and that
+\(\delta(x)\) is the ratio \(B/A\) of the model \(E_x\), as identities of
+rational functions checked at more points than their degrees, the third
+identity of~\eqref{eq:sibling-identities} in
+\(\Q(\sqrt3)\ni243\pm162\sqrt3\). (ii)~For every prime \(11\le p\le199\)
+and every \(J\in\F_p\setminus\{0,1728,J_1(5)\}\) for which \(Q_J\) has
+exactly two roots in \(\F_p\), it counts the points of \(R_s\) over
+\(\F_{p^2}\) at a root \(s\) outside \(\F_p\) and confirms
+\eqref{eq:sibling-closed} and the sign identity of
+Proposition~\ref{prop:sibling-sign}: \(1019\) cases at \(42\) primes, all
+in agreement. (iii)~At \(23\) it recomputes the cycle \(9,1,13\) with the
+two factors of \(\varsigma\) at each step, the residue
+\(J_1(w)\equiv15\), which is not \(J_1(5)\bmod23\), and \(h(-83)=3\).
+(iv)~At \(653\) it computes \(a_{653}(E_0)=3\), the residues \(468\) and
+\(642\), both cycles with their traces and predecessors, the sibling
+counts \(427707\) against the twisted count \(425113\), the two factors
+of \(\varsigma\), and \(h(-2603)=20\), the class numbers by counting
+reduced forms. (v)~It finds that the cubic \(Q_{J}/(X-w)\), with
+\(J=J_1(w)\), has no root modulo \(19\). The sibling counts at \(23\)
+agree with those of the first two programs.
+
+The directory \texttt{detector-23} holds the programs of
+Proposition~\ref{prop:cert-computation}: \texttt{smoothness.py},
+\texttt{run.py}, \texttt{certificate.py}, and \texttt{identities.py},
+which checks symbolically the decomposition of the cubic, the leading
+coefficient of \(\Phi_s\), and that the recipe lands on \(R_t\). It
+enumerates every \(hF\)-fixed line on the reduced Fano surfaces at the
+markings \(\pm3\) by a search over all points of \(\mathbf P^4(\F_{23})\)
+and their tangent directions; completeness is the agreement of each count
+with the Lefschetz number (\(375,555,588,530,530\) for the five classes),
+and smoothness is certified by a Gr\"obner basis. The same code, with
+\texttt{compare.py}, recomputes the value \(\Lambda_{23}(\cl B)=(0,6)\)
+of~\cite[Proposition~3.9]{RuddSelmer} from the published formulas
+of~\cite{RuddSelmer,RuddTower}, with negative and invariance controls
+(degenerate stars, the sign flip \([-1]\), changes of representative,
+model and generator, and \(\Lambda_{23}(\cl A)=0\) at the markings
+\(\pm9\)). That recomputation corroborates the enumeration and is not used
+in any proof.
 
 \input{appendix-certificate}
 

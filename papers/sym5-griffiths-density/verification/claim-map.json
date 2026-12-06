@@ -20,7 +20,7 @@
       "hodge"
     ],
     "kind": "lemma",
-    "statement_sha256": "7dddeff46f3f1ce70e042104a194570627b7f7fcfb29d633e83cbbeab6ecdd2d",
+    "statement_sha256": "5df1c823fd72b2b76625e7684a425869e9bee35dd1fc4d5d22b9d54abc6882a5",
     "uses": []
   },
   "lem:amplification": {
@@ -31,7 +31,7 @@
       "clifford"
     ],
     "kind": "lemma",
-    "statement_sha256": "1ef14d78a5e6f9d7e34ea88d49dea374af21f34b4fea357887e3b99219a9f6ac",
+    "statement_sha256": "d85a11e732af83e6c3ae0d43e30a7f683b219462b1b5aec9bcb764b11185f1cc",
     "uses": []
   },
   "lem:base-change": {
@@ -53,10 +53,11 @@
       "selmer-edge"
     ],
     "kind": "lemma",
-    "statement_sha256": "1317925dfe32365233da9da3689c48730dd68a1f828c937834e0d4387a938bc1",
+    "statement_sha256": "4ab0f9f580a64ee6dc29c277210e3f462e2c5660d7d8a9ec17c4d354f69c9795",
     "uses": [
       "lem:cert-edge",
-      "lem:cert-degree"
+      "lem:cert-degree",
+      "prop:cert-computation"
     ]
   },
   "lem:cert-degree": {
@@ -68,7 +69,7 @@
       "selmer-edge"
     ],
     "kind": "lemma",
-    "statement_sha256": "3fe1eb07644e04e57d19ae7c2800c11502c49f4d91aa51648db90318cf348d25",
+    "statement_sha256": "68d09c8b791122fc5154b0ba18a8a52e4b6dfe54c335690f55a2695323600afc",
     "uses": []
   },
   "lem:cert-diagonal": {
@@ -134,8 +135,10 @@
     "evidence": [],
     "imports": [],
     "kind": "lemma",
-    "statement_sha256": "1ea23451719dd4e0ec65b3d03003096c314dd2b486d7122e0d8f172576fc2349",
-    "uses": []
+    "statement_sha256": "774ffcdeced1b7fb1361083267463f681eddd36e6f578e946a7cf49ae72394ea",
+    "uses": [
+      "cor:loc23"
+    ]
   },
   "lem:integral-amplification": {
     "coverage": "absent",
@@ -143,7 +146,7 @@
     "evidence": [],
     "imports": [],
     "kind": "lemma",
-    "statement_sha256": "80c26f85ba53b6b25332b42335223fba9dbdfb979d6ef06343834c57601581b5",
+    "statement_sha256": "a7bbab038b1e9282ef22ae943912990c4e7edc208c9c9aaa7108b3620065ef32",
     "uses": [
       "lem:torsion"
     ]
@@ -153,10 +156,11 @@
     "declarations": [],
     "evidence": [],
     "imports": [
-      "local"
+      "local",
+      "nos"
     ],
     "kind": "lemma",
-    "statement_sha256": "5416faf100c57dd66e49851b9a8946f8cfe3dc80510f943797df229cd7d58d2f",
+    "statement_sha256": "17e15fdd776fa734bc28da93c51d619bdac11e4f7e8e12a7b957ccc4b5fd1c35",
     "uses": []
   },
   "lem:local-tower": {
@@ -169,7 +173,7 @@
       "nos"
     ],
     "kind": "lemma",
-    "statement_sha256": "625e74712808c3fed1d15fae2fc4736a29818054054d700c40ffac72ec097465",
+    "statement_sha256": "b6088744592f2b7463e69f783c534da1128058380886ebf67b19d719b44cb828",
     "uses": [
       "lem:moduli"
     ]
@@ -184,7 +188,7 @@
       "moduli"
     ],
     "kind": "lemma",
-    "statement_sha256": "ba49ef83b6ff1551870dc47405b8ee9efca2e13314248d427b3fca17f01292e9",
+    "statement_sha256": "df1dd69eb6995bfa799b9a88ad622275087280149bcb8add1a6a07acdcd1abcb",
     "uses": []
   },
   "lem:regular": {
@@ -195,7 +199,7 @@
       "serre-open"
     ],
     "kind": "lemma",
-    "statement_sha256": "d2315839e3c01c934ce4c2b4479d0e9a50510553aaf154b3c0ee0441b94eae5b",
+    "statement_sha256": "83dc7c4a3654bb8756c6c2fa49d99c65e0cc6e51b24c0cd8333541b08e2ef11e",
     "uses": [
       "prop:tower-at-p"
     ]
@@ -225,7 +229,7 @@
       "nos"
     ],
     "kind": "lemma",
-    "statement_sha256": "d907ba480ee5666b692ae591d05b5577c0aee6697c3e897ae09824cb3db5954b",
+    "statement_sha256": "788b3f56e722788c6d6dfdcbdf9481dd0d7eb085e3edb2964ba1f1e6c66c9268",
     "uses": [
       "lem:regular",
       "prop:tower-at-p"
@@ -237,7 +241,7 @@
     "evidence": [],
     "imports": [],
     "kind": "lemma",
-    "statement_sha256": "bca583401e52554b93b8fabe25410fcb413a75e2edc64c5480ac2ef57496a66b",
+    "statement_sha256": "299a4b48a6ecf2411f17b3f78074e652846113cd27ea820af63cafc3fefae86d",
     "uses": []
   },
   "lem:sign": {
@@ -254,17 +258,15 @@
   "lem:spread": {
     "coverage": "absent",
     "declarations": [],
-    "evidence": [
-      "detector23"
-    ],
+    "evidence": [],
     "imports": [
-      "fano",
-      "cert23"
+      "fano"
     ],
     "kind": "lemma",
     "statement_sha256": "c7634f44242957259d2d1b27d0b869b2f50a1d3d14c33f476be3a074f00513e5",
     "uses": [
-      "lem:return"
+      "lem:return",
+      "thm:cert23"
     ]
   },
   "lem:torsion": {
@@ -287,12 +289,27 @@
     "statement_sha256": "b16b7e4b525a920b4a18c31935853a4b01cfcac6488d428bf92fb642fd70cab3",
     "uses": []
   },
+  "prop:653": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "sibling"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "842920d978dbb722d2857853ae274414a757a2136f2ccdf95c37b5dde1d62e95",
+    "uses": [
+      "prop:sibling-sign",
+      "prop:tower-at-p"
+    ]
+  },
   "prop:cert-computation": {
     "coverage": "absent",
     "declarations": [],
     "evidence": [
       "census23",
-      "certificate23"
+      "certificate23",
+      "detector23"
     ],
     "imports": [],
     "kind": "proposition",
@@ -304,18 +321,15 @@
     "declarations": [],
     "evidence": [
       "census23",
-      "detector23"
+      "sibling"
     ],
-    "imports": [
-      "cert23",
-      "selmer-geometry"
-    ],
+    "imports": [],
     "kind": "proposition",
-    "statement_sha256": "ec0bbee97b04b33c7ff8aafe58d3ef4c50998091bee2698514a8400ceedd68dd",
+    "statement_sha256": "86814b193f5e0f142ec1a3a361e48eca233b06768b4a49189ab26ce22a1e36ab",
     "uses": [
-      "lem:return",
-      "lem:transport",
-      "prop:tower-at-p"
+      "thm:cert23",
+      "prop:tower-at-p",
+      "prop:sibling-sign"
     ]
   },
   "prop:chebotarev": {
@@ -323,23 +337,40 @@
     "declarations": [],
     "evidence": [
       "census23",
-      "detector23"
+      "sibling"
     ],
     "imports": [
-      "cert23",
       "chebotarev",
       "nos"
     ],
     "kind": "proposition",
-    "statement_sha256": "4d3d4aa188825a46aa1e49fb7c21514684a00027fb4e916bd0c524a58b596d37",
+    "statement_sha256": "1a44aa8b5a47f1a1142c986bdadc764aedca1c9e22c677ab5596ab29e41996d5",
     "uses": [
       "lem:frobenius-criterion",
       "lem:spread",
       "lem:local-tower",
       "prop:tower-at-p",
+      "prop:sibling-sign",
       "lem:return",
       "lem:transport",
       "prop:certificate-23"
+    ]
+  },
+  "prop:sibling-sign": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "identities",
+      "sibling"
+    ],
+    "imports": [
+      "moduli",
+      "nos"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "ecb3eecb31a0a85615460e41cc7bd3ddc88c966dd472b12c36d53d8f568fbbc7",
+    "uses": [
+      "lem:moduli"
     ]
   },
   "prop:specialization": {
@@ -350,7 +381,7 @@
       "specialization"
     ],
     "kind": "proposition",
-    "statement_sha256": "1517401a5b6c00d6f17cb6edc79869b4a3ee9e79fea53b76a4e3248fe6a8fcc3",
+    "statement_sha256": "8d2accf5470becf6066307f6b04dd0b29f581eef09e2838c47b614ae65409a1e",
     "uses": []
   },
   "prop:tower-at-p": {
@@ -359,7 +390,7 @@
     "evidence": [],
     "imports": [],
     "kind": "proposition",
-    "statement_sha256": "8ffa20c8f501f1ee41f5805b6ec82a918d8b9cc727a6bd1c8839beef245bdf8f",
+    "statement_sha256": "2cf30479862aa529eee539cd8419d2c686bcdb073e3f0be7467328ff857b3d97",
     "uses": [
       "lem:local-tower",
       "lem:moduli"
@@ -388,7 +419,7 @@
     "evidence": [],
     "imports": [],
     "kind": "theorem",
-    "statement_sha256": "06a9847d5b19101b1ff913ff83ca2ff62628412894e2687ceb9da3dc62a7cf44",
+    "statement_sha256": "e26ca32657997b0e1f3fbf8c55c4c84eae5fa211d302db08ac9a799048dc238b",
     "uses": [
       "lem:return",
       "prop:tower-at-p",
@@ -406,16 +437,13 @@
   "thm:density-one": {
     "coverage": "absent",
     "declarations": [],
-    "evidence": [
-      "detector23"
-    ],
+    "evidence": [],
     "imports": [
-      "cert23",
       "chebotarev",
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "b2d3c61a12ae697b6a66b8a14d1161e845ad30b902539cc2de8f033c0df9847e",
+    "statement_sha256": "985d3ab4a2a738b1b66d9d5d3feca30847977d94781515041e88ee86b08294f5",
     "uses": [
       "prop:chebotarev",
       "thm:per-prime",
@@ -432,7 +460,7 @@
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "8dcd9553ff03dcb3e94f37db50ad16f2c12aa1eb2568ee9bb5b5209bfa983bdf",
+    "statement_sha256": "0a348b3192a3c001cc863dc67e2f0a19d472adb682423827c454521da21b639f",
     "uses": [
       "thm:family",
       "lem:moduli",
@@ -449,7 +477,7 @@
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "2055a28685ff69b8055181c68f54926ae439d8591a7219193585efbeb3199291",
+    "statement_sha256": "02fe785f4ef96acbb332a8af129132d9f6d4e753d02638dd40e9c988021383f2",
     "uses": [
       "prop:certificate-23",
       "thm:certificate"
@@ -461,7 +489,7 @@
     "evidence": [],
     "imports": [],
     "kind": "theorem",
-    "statement_sha256": "75e0c63571f26f6cc6c74445a4d0724e057f3ae07f8b34e79a01514310331a4f",
+    "statement_sha256": "82746a519c9687136d274d5a6b199e3b69e35fbb1fe9f9f9cd376228cfd82d50",
     "uses": [
       "prop:chebotarev",
       "thm:certificate",

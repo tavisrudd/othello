@@ -50,13 +50,15 @@ Theorem~\ref{thm:cert23}. \emph{Cited:} the construction of the edge maps
 and their behaviour under \(A_5\)~\cite[\S2, (2.1) and
 Proposition~2.4]{RuddSelmer}, which does not depend on the detector
 theorem; the Fano scheme of a smooth cubic threefold over a
-base~\cite[(1.4), (1.12), (1.16)(i), (4.2)]{AltmanKleiman}; the N\'eron
+base~\cite[(1.4), (1.12), (1.16)(i), (3.3), (4.2)]{AltmanKleiman}; the N\'eron
 property of abelian schemes~\cite[\S1.2, Proposition~8]{BLR}; the
 Albanese variety and the class of the complex Fano
-surface~\cite[Theorem~11.19, Proposition~13.1]{ClemensGriffiths}; its
-integral cohomology in degree two~\cite[\S3, Proposition~2]{BeauvillePi1},
-which uses that its first homology is
-torsion-free~\cite{Collino}; the compatibility of cycle classes with
+surface~\cite[Theorem~11.19, Proposition~13.1]{ClemensGriffiths}; the
+torsion-freeness of its first homology~\cite{Collino}, which is essential,
+as it makes the cohomology modulo seven the reduction of the integral
+cohomology; the rational isomorphism from the exterior square of its
+first cohomology to its second cohomology~\cite[\S3, Proposition~2]{BeauvillePi1};
+the compatibility of cycle classes with
 pullback~\cite[Cycle, Th\'eor\`eme~2.3.8(ii)]{SGA4half}; and Bertini's
 theorem. \emph{Computer-checked:} the finite statements of
 Proposition~\ref{prop:cert-computation}, each with the program that
@@ -105,8 +107,11 @@ and \(F^*\bar x=\bar x\). Let \(\bar y\) span the eigenspace of \(F^*\) on
 on \(\mu_7\) by \(2\), the class
 \(\bar y\in H^1(R_{\bar k},\F_7(1))\) is invariant, and it lifts uniquely
 to \(y\in H^1(R,\F_7(1))\) because \(H^1(k,\F_7(1))=0\). The Frobenius
-endomorphism, a morphism over \(k\), satisfies \(F^*x=x\) and
-\(F^*y=2y\), by uniqueness of the lifts. A class in \(H^1(R\times R,-)\)
+endomorphism is a morphism over \(k\) fixing \(O\). The classes
+\(F^*y\) and \(2y\) have the same geometric image, so they are equal, as
+\(H^1(k,\F_7(1))=0\). The classes \(F^*x\) and \(x\) have the same
+geometric image, so they differ by a class in \(H^1(k,\F_7)\), which is
+detected by restriction to \(O\); as \(O^*F^*x=O^*x=0\), \(F^*x=x\). A class in \(H^1(R\times R,-)\)
 that vanishes on \(R\times O\) and on \(O\times R\) is zero, by the exact
 sequence above and the K\"unneth formula; so for the group law \(\mu\),
 \begin{equation}\label{eq:cert-additive}
@@ -130,7 +135,11 @@ summand \(\Pi H^5(R^5_{\bar k},\F_7(3))\), there are injections
 under which the reduction modulo \(7\) of
 \(\cl(Y)\in H^1(k,T_R)=\Pi H^6(R^5,\Z_7(3))\) goes to the class \([Y]\)
 of the cycle. So Theorem~\ref{thm:cert23}(2) follows from
-\(\Theta([\bar X_9])\ne0\).
+\(\Theta([\bar X_9])\ne0\). The group \(H^1(k,T_R/7T_R)\) is a plane
+(Remark~\ref{rem:local-group}), with one coordinate of type
+\(\bar x^2\bar y^3\) and one of type \(\bar x^5\); as \(\vartheta\) has type
+\(x^3y^2\), the functional \(\Theta\) reads only the first. Its
+nonvanishing is all that is needed.
 
 \subsection{The edge maps at \texorpdfstring{\(s=\pm3\)}{s = 3, -3}}
 We use the labels \(0,\dots,5\) of~\cite[\S2.1]{RuddSelmer} for the six
@@ -184,7 +193,7 @@ Let \(s\in\{3,-3\}\), and suppose that the reduction of
 (1) The singular locus of the cubic is closed in a proper
 \(\Z_{23}\)-scheme and misses the special fibre, so it is empty; the
 Fano scheme is then as stated~\cite[(1.4), (1.12), (1.16)(i),
-(4.2)]{AltmanKleiman}. The discriminant~\eqref{eq:disc-model} at \(t=9\)
+(3.3), (4.2)]{AltmanKleiman}. The discriminant~\eqref{eq:disc-model} at \(t=9\)
 is a unit at \(23\). The leading coefficient of \(\Phi_s\) is a unit
 (Appendix~\ref{app:evidence}), so \(\Phi_s\) is separable with nonzero
 constant term over \(\Q\) because its reduction is.
@@ -216,7 +225,8 @@ Fano surface of \(\mathcal V_s\) over \(\C\), and let \(\mathcal E\) be
 the unimodular alternating form on \(H^1(S,\Z)\) given by the principal
 polarization of its Albanese
 variety~\cite[Theorem~11.19]{ClemensGriffiths}. Then \(f_{45}\) is not
-constant, and there is an integer \(c_s\) dividing \(16\) with
+constant, and there is an integer \(c_s\in\{\pm1,\pm2,\pm4,\pm8,\pm16\}\)
+with
 \[
  \mathcal E(f_{45}^*\xi,f_{45}^*\eta)=c_s\int_{R_9}\xi\,\eta
  \qquad\text{for }\xi,\eta\in H^1(R_9,\Z).
@@ -294,10 +304,11 @@ subspaces are orthogonal for \(\mathcal E\), because
 \(\int\xi\eta=\int\xi'\eta'=1\), and apply~\eqref{eq:cert-pfaffian} to
 the pullback of the class of a point of \(R_9\times R'\):
 \[
- 16=\int_Sf_{45}^*(\xi\eta)\,f'^*(\xi'\eta')
-   =\mathcal E(f_{45}^*\xi,f_{45}^*\eta)\,\mathcal E(f'^*\xi',f'^*\eta').
+ \pm16=\int_Sf_{45}^*(\xi\eta)\,f'^*(\xi'\eta')
+   =\mathcal E(f_{45}^*\xi,f_{45}^*\eta)\,\mathcal E(f'^*\xi',f'^*\eta'),
 \]
-Both factors are integers, and the first is \(c_s\).
+the sign depending on the orientations. Both factors are integers, and
+the first is \(c_s\). Only \(7\nmid c_s\) is used below.
 \end{proof}
 
 \subsection{Cohomology of the Fano surface modulo seven}
@@ -321,7 +332,7 @@ Both are invariant under \(A_5\). We write the same letters for the
 elements of \(\mathbf V\) and \(\bigwedge\mathbf V\) and for the
 cohomology classes they name.
 
-\begin{lemma}\label{lem:cert-cohomology}\coverage{absent}\uses{lem:cert-edge,lem:cert-degree}\imports{fano-albanese,fano-h2,selmer-edge}
+\begin{lemma}\label{lem:cert-cohomology}\coverage{absent}\uses{lem:cert-edge,lem:cert-degree,prop:cert-computation}\imports{fano-albanese,fano-h2,selmer-edge}
 \begin{enumerate}
 \item For \(g\in A_5\), \(g^*x_i=x_{g^{-1}(i)}-x_{g^{-1}(5)}\) with
   \(x_5=0\), and likewise for \(y\); \(F^*x_i=x_i\) and \(F^*y_i=2y_i\).
@@ -332,8 +343,7 @@ cohomology classes they name.
   \(\bigwedge^2H^1(S_{\bar k},\F_7)\) to \(H^2(S_{\bar k},\F_7)\).
 \item There is \(\gamma_s^2\in\{1,2,4\}\subset\F_7\) such that
   \(\int_{S_{\bar k}}a_1a_2a_3a_4=\gamma_s^2\,I_0(a_1\wedge a_2,a_3\wedge a_4)\)
-  for \(a_1,\dots,a_4\) among the \(\bar x_i,\bar y_i\). In particular
-  \(I_0\) is nondegenerate.
+  for \(a_1,\dots,a_4\) among the \(\bar x_i,\bar y_i\).
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -347,10 +357,8 @@ comparison theorem, \(H^*(S_{\bar k},\Z_7)\) is \(H^*(S_\C,\Z)\otimes\Z_7\),
 compatibly with cup products, traces, the action of \(A_5\) and the maps
 \(f_{ij}^*\). The group \(H_1(S_\C,\Z)\) is torsion-free~\cite{Collino},
 so \(H^2\) and \(H^3\) are, and the cohomology with coefficients \(\F_7\)
-is the reduction of the integral one. The image of
-\(\bigwedge^2H^1(S_\C,\Z)\) in \(H^2(S_\C,\Z)\) has index
-two~\cite[\S3, Proposition~2]{BeauvillePi1}, which gives the second
-assertion of~(2).
+is the reduction of the integral one; this is where torsion-freeness is
+essential.
 
 Trivialize \(\mu_7\) over \(\bar k\) and lift \(\bar x,\bar y\) to a basis
 \(\tilde x,\tilde y\) of \(H^1(R_{\bar k},\Z_7)\) with
@@ -364,16 +372,29 @@ whose hypothesis is Lemma~\ref{lem:cert-degree}, there is an injection
  \mathcal E(f_{i5}^*\tilde x,f_{j5}^*\tilde x)=
  \mathcal E(f_{i5}^*\tilde y,f_{j5}^*\tilde y)=0,
 \]
-where \(2\gamma_s=c_s\) divides \(16\); so \(\gamma_s\) is a unit of
-\(\Z_7\) and its square is \(1\), \(2\) or \(4\) modulo \(7\). The Gram
-determinant of \(\mathcal E\) on the ten classes
-\(f_{i5}^*\tilde x,f_{i5}^*\tilde y\) is \((6\gamma_s^5)^2\), a unit; as
-\(\mathcal E\) is unimodular, they form a basis of
-\(H^1(S_{\bar k},\Z_7)\). This gives the first assertion of~(2),
-and~\eqref{eq:cert-pfaffian} gives~(3). The cup form on
-\(H^2(S_{\bar k},\F_7)\) is perfect, so \(I_0\) is nondegenerate; this is
-also checked directly (Proposition~\ref{prop:cert-computation}).
+where \(2\gamma_s=c_s\); so \(\gamma_s\) is a unit of \(\Z_7\), and its
+square modulo \(7\), a nonzero square, is \(1\), \(2\) or \(4\); this says
+no more than that \(\gamma_s\) is a unit. The Gram determinant of
+\(\mathcal E\) on the ten classes \(f_{i5}^*\tilde x,f_{i5}^*\tilde y\) is
+\((6\gamma_s^5)^2\), a unit; as \(\mathcal E\) is unimodular, they form a
+basis of \(H^1(S_{\bar k},\Z_7)\). This gives the first assertion of~(2),
+and~\eqref{eq:cert-pfaffian} gives~(3). For the second assertion of~(2):
+cup product is an isomorphism from \(\bigwedge^2H^1(S_\C,\Q)\) to
+\(H^2(S_\C,\Q)\)~\cite[\S3, Proposition~2]{BeauvillePi1}, so the image of
+\(\bigwedge^2H^1(S_{\bar k},\Z_7)\) is a lattice of full rank in
+\(H^2(S_{\bar k},\Z_7)\), on which the cup form, perfect on
+\(H^2(S_{\bar k},\Z_7)\), has Gram matrix \(\gamma_s^2I_0\) by~(3). This
+matrix has rank \(45\) modulo seven
+(Proposition~\ref{prop:cert-computation}(2)), so its determinant is a
+unit, the image has index prime to seven, and the map is an isomorphism
+modulo seven.
 \end{proof}
+
+\begin{remark}\label{rem:cert-index}
+Beauville proves that the image of \(\bigwedge^2H^1(S_\C,\Z)\) in
+\(H^2(S_\C,\Z)\) has index two~\cite[\S3, Proposition~2]{BeauvillePi1}.
+Only the rational isomorphism is used above.
+\end{remark}
 
 By (1) and (2), \(H^1(S_{\bar k},\F_7)\) is a sum of two copies of
 \(W\otimes\F_7\) as a representation of \(A_5\). Let \(\mathsf e_1\) and
@@ -544,7 +565,7 @@ when \(15Q=c\,(5,14)\) on \(R\). The class representatives
 \(h_2,h_5,h_5',h_3\) are the permutations of the labels with one-line
 forms \(013254\), \(024153\), \(045231\) and \(120534\).
 
-\begin{proposition}\label{prop:cert-computation}\coverage{absent}\evidence{census23,certificate23}
+\begin{proposition}\label{prop:cert-computation}\coverage{absent}\evidence{census23,certificate23,detector23}
 Let \(s\in\{3,-3\}\), over \(\F_{23}\).
 \begin{enumerate}
 \item \emph{Good residue.} The scalars of
@@ -586,7 +607,7 @@ on which it applies the recipe and tests that both incidence points have
 line over \(\F_{23}\) of the form of \(\mathbf P^4\) on which Frobenius
 acts as \(hF\), by Galois descent, since \((hF)^n=F^n\) for \(n\) the
 order of \(h\). The search runs over every point \(P\) over \(\F_{23}\)
-of the twisted cubic and every line through \(P\) in the tangent
+of the twisted form of the cubic threefold and every line through \(P\) in the tangent
 hyperplane, and keeps the lines on the cubic; every such line has a
 point over \(\F_{23}\), so the list is complete. The counts agree with
 the Lefschetz numbers of \(hF\). The value \(f_{i5}(L)\) is computed by

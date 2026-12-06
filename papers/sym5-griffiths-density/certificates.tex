@@ -6,10 +6,10 @@ argument.
 A \emph{certificate} is a pair \((p,\bar w)\) of a prime \(p\) and a
 residue \(\bar w\in\F_p\) such that
 \begin{enumerate}
-\item \(p\ge5\), \(p\ne7\) and \(p\equiv11\pmod{12}\);
+\item \(p\ge5\), \(p\ne7\) and \(p\equiv2\pmod3\);
 \item \(\bar w\) is a good residue (Definition~\ref{def:good-residue});
-\item the trace \(a\) of \(R_{\bar w}\) over \(\F_p\) satisfies \(3\mid a\)
-  and \(a\ne0\);
+\item the trace \(a\) of \(R_{\bar w}\) over \(\F_p\) satisfies
+  condition~\((\mathrm T)\) of Section~\ref{subsec:towers};
 \item \(\cl(\bar X_{\bar w})\ne0\) in \(H^1(\F_p,T_{R_{\bar w}})\);
 \item if \(\bar u\) is the predecessor of \(\bar w\) on its cycle
   \(\mathcal Z(\bar w)\) under \(f\) (Proposition~\ref{prop:tower-at-p}),
@@ -20,35 +20,38 @@ residue \(\bar w\in\F_p\) such that
 
 Condition~(5) says that at the last step before a return to \(\bar w\) the
 sibling branches carry the quadratic twist of the point count of the
-target. By (3) and Proposition~\ref{prop:tower-at-p}, applied to a lift
-of \(\bar w\) to \(\Z_p\), the cycle \(\mathcal Z(\bar w)\) and its
+target; by Proposition~\ref{prop:sibling-sign} it is the condition
+\(\varsigma=-1\) for \(J=J_1(\bar w)\) and \(\{x_1,x_2\}=\{\bar w,729/\bar u\}\).
+By (3) and Proposition~\ref{prop:tower-at-p}, applied to a lift of
+\(\bar w\) to \(\Z_p\), the cycle \(\mathcal Z(\bar w)\) and its
 predecessor exist. In that tower the curve \(E_t/C_{m+1}\) has good
 reduction \(\F_p\)-isogenous to \(R_{\bar w}\) and \(j\)-invariant
 \(J_3(t_m)\), so for \(\bar x=\bar t_m\in\mathcal Z(\bar w)\) with
-\(\bar x\ne5\) the model \(R_{\bar x}\) is a quadratic twist of a curve
-\(\F_p\)-isogenous to \(R_{\bar w}\), and has trace \(\pm a\).
+\(\bar x\ne5\) the model \(R_{\bar x}\) is \(\F_p\)-isogenous to
+\(R_{\bar w}\) or to its quadratic twist, and has trace \(\pm a\).
 
 \begin{theorem}\label{thm:certificate}\coverage{absent}\uses{lem:return,prop:tower-at-p,lem:regular,lem:sign,lem:separation,lem:amplification,lem:integral-amplification,lem:transport,lem:local-h1,lem:aj,lem:base-change}
 Let \((p,\bar w)\) be a certificate with cycle \(\mathcal Z(\bar w)\) of
-period \(k\). Let \(K\) be a number field, \(v\) a place with \(K_v=\Q_p\),
+period \(\nu\). Let \(K\) be a number field, \(v\) a place with \(K_v=\Q_p\),
 and \(t\in K\) a \(v\)-integral parameter whose residue \(\bar t\) lies in
 \(\mathcal Z(\bar w)\) and is not \(5\), such that \(R_t\) has no complex
-multiplication. Let \(m_0\in\{0,\ldots,k-1\}\) with
+multiplication. Let \(m_0\in\{0,\ldots,\nu-1\}\) with
 \(f^{m_0}(\bar t)=\bar w\). There are \(c\ge1\) and a finite extension
-\(B\supset K\) such that for every \(n\ge2\) with
-\(c-1+n\equiv m_0\pmod k\) there are a field \(K'\supset B\) of degree
-\(3^n\), a quadratic extension \(F'/K'\), and a homologically trivial
-cycle \(\beta=\Pi\beta\) on \(R_t^5\) over \(F'\) with coefficients in
-\(\Z_{(7)}\), with the following properties. Let
-\(\varepsilon:G_{K'}\to\{\pm1\}\) have kernel \(G_{F'}\) and
-\(U=\Ind_{G_{K'}}^{G_B}\varepsilon\).
+\(K^+\supset K\) such that for every \(n\ge2\) with
+\(c-1+n\equiv m_0\pmod\nu\) there are a field \(K'\supset K^+\) of degree
+\(3^n\), a quadratic extension \(\widetilde K'/K'\), and a homologically
+trivial cycle \(\beta=\Pi\beta\) on \(R_t^5\) over \(\widetilde K'\) with
+coefficients in \(\Z_{(7)}\), with the following properties. Let
+\(\varepsilon:G_{K'}\to\{\pm1\}\) have kernel \(G_{\widetilde K'}\) and
+\(U=\Ind_{G_{K'}}^{G_{K^+}}\varepsilon\).
 \begin{enumerate}
-\item The \(\Q\)-span of the \(G_B\)-conjugates of \(\beta\) in
+\item The \(\Q\)-span of the \(G_{K^+}\)-conjugates of \(\beta\) in
   \(\Pi\Griff^3(R^5_{t,\overline\Q})_\Q\) is isomorphic to \(U\), which is
   absolutely irreducible of dimension \(3^n\), and \(\AJ\) is injective on
   it.
-\item The spans for the different \(n\) form a direct sum, which injects
-  into \(\Pi\Griff^3(R^5_{t,\C})_\Q\).
+\item The spans for the different \(n\) form a direct sum, on which
+  \(\AJ\) is injective and which injects into
+  \(\Pi\Griff^3(R^5_{t,\C})_\Q\).
 \end{enumerate}
 In particular \(\Pi\Griff^3(R^5_{t,k})_\Q\) is infinite-dimensional for
 \(k=\overline\Q\) and \(k=\C\), and so is \(\Pi\Griff^3(E'^5_k)_\Q\) for
@@ -59,17 +62,19 @@ every elliptic curve \(E'\) over a number field with \(j(E')=j(R_t)\).
 \emph{The tower.} As \(\bar t\in\mathcal Z(\bar w)\subset D\) and
 \(\bar t\ne5\), the model \(R_t\) has good reduction at \(v\) with
 reduction \(R_{\bar t}\), whose trace is \(\pm a\) because
-\(R_{\bar t}\) is \(\F_p\)-isogenous to a quadratic twist of
-\(R_{\bar w}\); so Proposition~\ref{prop:tower-at-p} applies to \(t\).
+\(R_{\bar t}\) is \(\F_p\)-isogenous to \(R_{\bar w}\) or to its quadratic
+twist; as \((\mathrm T)\) holds for \(a\) and \(-a\),
+Proposition~\ref{prop:tower-at-p} applies to \(t\).
 Its residues satisfy \(\bar t_m=f^m(\bar t)\), so \(\bar t_m=\bar w\)
-exactly when \(m\equiv m_0\pmod k\), and then \(\bar t_{m-1}=\bar u\) for
-\(m\ge1\). Take \(c\), \(B=K_{c-1}\) as in
-Section~\ref{subsec:global}. Fix \(n\ge2\) with \(m=c-1+n\equiv
-m_0\pmod k\), put \(K'=K_m\), \(\varepsilon=\varepsilon_m\),
-\(F'=F_m\), and take \(L,G,H,N,\tau,\sigma\) from
-Section~\ref{subsec:global} and Lemma~\ref{lem:regular}. Since
-\(\bar t_m=\bar w\notin\{0,-27,5\}\), the transport character is defined.
-As \(\tau^a\) represent the cosets of \(H=\Gal(L/K_m)\), \([K':B]=3^n\).
+exactly when \(m\equiv m_0\pmod\nu\), and then \(\bar t_{m-1}=\bar u\) for
+\(m\ge1\). Take \(c\) and \(K^+=K_{c-1}\) as in
+Setup~\ref{setup:global}. Fix \(n\ge2\) with \(m=c-1+n\equiv
+m_0\pmod\nu\), put \(K'=K_m\), \(\varepsilon=\varepsilon_m\),
+\(\widetilde K'=\widetilde K_m\), and take \(L,G,H,N\) from
+Setup~\ref{setup:global} and \(\tau,\sigma\) from
+Lemma~\ref{lem:regular}. Since \(\bar t_m=\bar w\notin\{0,-27,5\}\), the
+transport character is defined. As the \(\tau^i\) represent the cosets of
+\(H=\Gal(L/K_m)\), \([K':K^+]=3^n\).
 
 \emph{The cycle.} Let \(r:E_t/C_1\to E_t/C_{m+1}\) be the quotient by
 \(C_{m+1}/C_1\), of degree \(3^m\) over \(K_m\), and identify \(E_t/C_1\)
@@ -78,8 +83,8 @@ with \(R_t\) through \(\widehat\phi_t\), over \(K\). Put
  \psi=\widehat r\circ\iota_m:R_{t_m}\to R_t,\qquad
  \beta=\Pi(\psi^{\times5})_*X_{t_m},
 \]
-an isogeny of degree \(3^m\) defined over \(F'\), and a cycle on
-\(R_t^5\) over \(F'\). By Lemma~\ref{lem:return}, applied over \(K_m\)
+an isogeny of degree \(3^m\) defined over \(\widetilde K'\), and a cycle
+on \(R_t^5\) over \(\widetilde K'\). By Lemma~\ref{lem:return}, applied over \(K_m\)
 at \(P_m\), \(t_m\) is admissible, so \(X_{t_m}\) is defined, and
 \(\loc_{P_m}\cl(X_{t_m})=\operatorname{inf}\cl(\bar X_{\bar w})\ne0\) by
 condition~(4) and injectivity of inflation.
@@ -89,8 +94,11 @@ defined over \(K_m\), and \(g\iota_m=\iota_m\circ[\varepsilon(g)]\) for
 \(g\in G_{K_m}\), since \([-1]\) commutes with every isomorphism. So
 \(g\beta=\Pi(\psi^{\times5})_*([\varepsilon(g)]^{\times5})_*X_{t_m}
 =\varepsilon(g)\beta\) by Lemma~\ref{lem:sign}, in
-\(\mathrm{CH}^3(R^5_{t,\overline\Q})\otimes\Z_{(7)}\), and likewise for its
-class.
+\(\mathrm{CH}^3(R^5_{t,\overline\Q})\otimes\Z_{(7)}\). For the class,
+\(g\cl(\beta)=\cl(\Pi((\psi\circ[\varepsilon(g)])^{\times5})_*X_{t_m})
+=\varepsilon(g)^5\cl(\beta)=\varepsilon(g)\cl(\beta)\) by
+Lemma~\ref{lem:transport}, since \([-1]\) acts on \(\Sym^5T_7\) by
+\((-1)^5\).
 
 \emph{Nonvanishing.} Let \(x\in H^1(L,T_{R_t})\) be the restriction of
 \(\cl(\beta)=\psi_*\cl(X_{t_m})\) (Lemma~\ref{lem:transport}). Let
@@ -98,30 +106,34 @@ class.
 \(\Q_p\) to \(L_{\mathfrak P}\) is injective on \(H^1(-,T_{R_{t_m}})\) by
 Lemma~\ref{lem:local-h1}, and \(\psi_*\) is an isomorphism of lattices as
 \(7\nmid3^m\), so \(\loc_{\mathfrak P}x\ne0\) and \(x\ne0\). By the action
-of \(H\), \(\tau^ax\) lies in the eigenspace of \(N\) for
-\(\varepsilon^{\tau^a}\). By Lemma~\ref{lem:separation}, whose hypothesis
+of \(H\), \(\tau^ix\) lies in the eigenspace of \(N\) for
+\(\varepsilon^{\tau^i}\). By Lemma~\ref{lem:separation}, whose hypothesis
 is condition~(5) at \(\bar t_{m-1}=\bar u\),
 \(\varepsilon^\sigma\ne\varepsilon\) on \(N\), so
 Lemma~\ref{lem:amplification} shows that the \(3^n\) characters
-\(\varepsilon^{\tau^a}\) are pairwise distinct. As \(3^n>6\),
+\(\varepsilon^{\tau^i}\) are pairwise distinct. As \(3^n>6\),
 Lemma~\ref{lem:integral-amplification} shows that the rational class
 \(y\) of \(x\) is nonzero. Hence \(\beta\ne0\) in
 \(\Pi\Griff^3(R^5_{t,\overline\Q})_\Q\) by Lemma~\ref{lem:aj}.
 
-\emph{The span.} The groups \(G_B\) and \(G_{K_m}\) act on the conjugates
-of \(\beta\) and of \(y\) through \(G\) and \(H\).
-Lemma~\ref{lem:amplification}, with \(p=3\), applied to \(v=\beta\) over
-\(\Q\) and to \(v=y\) over \(\Q_7\), shows that the spans are absolutely
-irreducible of dimension \(3^n\) and isomorphic to \(\Ind_H^G\varepsilon\),
-whose inflation to \(G_B\) is \(U\). The map \(\AJ\) is
-\(G_B\)-equivariant and nonzero on the first span, which is irreducible,
-so it is injective there. This proves~(1); it also shows
+\emph{The span.} The groups \(G_{K^+}\) and \(G_{K_m}\) act on the
+conjugates of \(\beta\) and of \(y\) through \(G\) and \(H\).
+Lemma~\ref{lem:amplification}, applied to \(v=\beta\) over \(\Q\) and to
+\(v=y\) over \(\Q_7\), shows that the spans are absolutely irreducible of
+dimension \(3^n\) and isomorphic to \(\Ind_H^G\varepsilon\), whose
+inflation to \(G_{K^+}\) is \(U\). The map \(\AJ\) is
+\(G_{K^+}\)-equivariant and nonzero on the first span, which is
+irreducible, so it is injective there. This proves~(1); it also shows
 \(\varepsilon\ne1\), so \([F':K']=2\).
 
 \emph{Direct sum and base change.} The spans for different \(n\) are
 irreducible of pairwise distinct dimensions, hence pairwise
-non-isomorphic, and a finite sum of pairwise non-isomorphic irreducible
-submodules is direct. The composite with base change to \(\C\) is
+non-isomorphic, and a sum of pairwise non-isomorphic irreducible
+submodules is direct; every submodule of such a direct sum is the sum of
+some of the summands, since a finitely generated submodule lies in a
+finite subsum, which is semisimple and multiplicity-free. The kernel of
+\(\AJ\) on the direct sum is such a submodule and meets no summand, so it
+is zero. The composite with base change to \(\C\) is
 injective by Lemma~\ref{lem:base-change}. Infinitely many \(n\) qualify.
 Finally, if \(j(E')=j(R_t)\), an isomorphism \(\iota:R_{t,\overline\Q}\to
 E'_{\overline\Q}\) commutes with \(\Pi\) (Lemma~\ref{lem:transport}) and
