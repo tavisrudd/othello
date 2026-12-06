@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1369
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Free-upgrade pass 2026-12-05; Tavis go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a249b2-3f20-76b3-a5e6-81db5cf4bb97
+:ADDED: [2026-12-05 Sat 21:52]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 21:52]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1369 — Literature check: is the p-parity conjecture known for Sym^5 (odd symmetric powers) of non-CM elliptic curves over Q? If so, upgrade the family bound to Selmer rank >= 3 on sign -1 fibres
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a249b2-3f20-76b3-a5e6-81da683ae03c
+:ADDED: [2026-12-05 Sat 21:52]
+:END:
+
+Family paper: Selmer rank >= 2 at density one; C1358: Sym^5 sign -1 on about half the family. If p-parity (parity of dim H^1_f vs the root number) is proved for Sym^5 of non-CM elliptic curves over Q at p = 7, the bound becomes >= 3 on sign -1 fibres.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a249b2-3f20-76b3-a5e6-81d9d1c4c968
+:ADDED: [2026-12-05 Sat 21:52]
+:END:
+
+Allowed paths: notes/C1369/ only. A bounded literature check per notes/literature-audit-conventions.md (read depth on every source; shared cache first): Nekovar's parity results (Hilbert modular forms, Selmer complexes), Dokchitser-Dokchitser, symmetric-power parity via potential automorphy, any 2020-2026 work on parity for Sym^n. Verdict: proved (exact theorem, hypotheses checked against Sym^5 V_7(E)(-2)), proved under conditions (which), or open. If proved, state the upgraded corollary precisely. Lane rules apply (labels, Ergodis first, bundles, heavy rule, ej+tt closeout, mystery ledger).
+
+* TODO Literature check: is the p-parity conjecture known for Sym^5 (odd symmetric powers) of non-CM elliptic curves over Q? If so, upgrade the family bound to Selmer rank >= 3 on sign -1 fibres
+:PROPERTIES:
+:ID: org:01a249b2-3f20-76b3-a5e6-81d809f6c43e
+:ADDED: [2026-12-05 Sat 21:52]
+:END:
+
+Outcome: notes/C1369/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

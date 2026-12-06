@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1368
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Free-upgrade pass 2026-12-05; Tavis go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a249b2-3eec-7756-a223-581444459b16
+:ADDED: [2026-12-05 Sat 21:52]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 21:52]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1368 — Third Sym^5 fibre: conjecture a local-factor formula for q from 176c2 (1/(2^13 11^3)) and u = 3/2 (405/29^3), register its value at a new fibre, then compute heights, R, Omega and certified L'' and test
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a249b2-3eec-7756-a223-5813598496b7
+:ADDED: [2026-12-05 Sat 21:52]
+:END:
+
+Pattern: 176c2 (u = 7) gives q0 = 1/(2^13 11^3) with c_11 = 1620/11^3; u = 3/2 gives q = 405/29^3 (405 = 1620/4) at its split multiplicative prime 29 (C1349, notes/C1349/stage-3 and second-derivative). Pipeline: C1349 bundles (finite-matrix, arch-transport, period-comparison), the merged ergodis-private symmetric-power-l kernel with certified derivatives.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a249b2-3eec-7756-a223-581207cf6330
+:ADDED: [2026-12-05 Sat 21:52]
+:END:
+
+Allowed paths: notes/C1368/ only. Stage 1: from the exact criterion (heights note arithmetic section, C1349 stage-3) write a conjectural formula for q at a general fibre in terms of computable local data (Tamagawa factors, the split multiplicative prime analogue of c_11, cycle-index divisibility), choose a new fibre in the smooth open with sign +1, Selmer rank >= 2 provable by the graph method, and a conductor small enough for a certified L'' at useful precision, and COMMIT the predicted value (and a short candidate list) with a timestamp before any height or L-value computation at that fibre. Stage 2: compute finite heights, R, Omega and certified L'', then test. Report heavy before runs over ~15 min or ~4 GiB. Lane rules apply (labels, Ergodis first, bundles, heavy rule, ej+tt closeout, mystery ledger).
+
+* TODO Third Sym^5 fibre: conjecture a local-factor formula for q from 176c2 (1/(2^13 11^3)) and u = 3/2 (405/29^3), register its value at a new fibre, then compute heights, R, Omega and certified L'' and test
+:PROPERTIES:
+:ID: org:01a249b2-3eec-7756-a223-5811b905bcb3
+:ADDED: [2026-12-05 Sat 21:52]
+:END:
+
+Outcome: notes/C1368/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
