@@ -95,6 +95,8 @@ def check():
     exported += [path for path in sorted(HERE.rglob("*")) if path.name != "check-claims.py"
                  and path.suffix in (".py", ".md", ".org", ".json", ".txt", ".sh", ".rs")]
     for path in exported:
+        if not path.is_file():
+            continue
         text = path.read_text().lower()
         for words in PROCESS_WORDS:
             require(words not in text, f"process narrative in {path.relative_to(ROOT)}: {words}")
