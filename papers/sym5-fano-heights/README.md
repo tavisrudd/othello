@@ -18,6 +18,10 @@ The height calculation covers both marked traces throughout the closed dyadic di
 >
 > To our knowledge, no earlier numerical comparison of a central second derivative with a 2×2 Beilinson–Bloch height determinant of algebraic cycles has been published.
 
+## A family theorem
+
+**The same two Fano cycles give Bloch–Kato Selmer rank at least two for the symmetric fifth power of density one of the curves in the Fano family.** For every rational parameter $`u`$ in the smooth family open with $`u-7\in p\mathbf Z_p`$ at $`p=5,23,97`$, in particular for every $`u=7+11155n`$ there, the Abel–Jacobi classes of the specialized cycles are independent in $`H^1_f(\mathbf Q,\mathrm{Sym}^5V_7(E_u)(-2))`$. Among rational parameters of height at most $`H`$, at most $`O(H^{3/2}\log H)`$ fail. The mechanism: the mod-7 classes spread over the family as classes in $`H^1(U,\mathrm{Sym}^5E_U[7](-2))`$, which cut out a finite Galois cover of the parameter line; independence holds at every parameter whose specialization has full Galois image, and quantitative Hilbert irreducibility (Zywina) bounds the exceptions by $`O(H^{3/2}\log H)`$. The Bloch–Kato conjecture then predicts a central zero of order at least two for almost every curve in the family.
+
 ## What is proved, assumed and open
 
 - **Proved.** The only nonzero finite height entry is $`(496/45)\log 11`$, on the second diagonal. The mixed entry is proved: the models at the exceptional fibre glue to a global model with compact cup $`144`$, and the normalized mixed frame contributes $`144\log 11`$. The diagonal frames are dyadic units. With their target orders at three and eleven, transport of the two normal functions gives $`R=128422088.586074980635\ldots`$. The computed Tamagawa factor $`c_{11}=1620/1331`$ accounts exactly for the $`11^3`$ in $`q_0`$. The factor $`2^{13}`$ is not yet explained: it depends on the undetermined dyadic volume and global lattice data.
@@ -54,6 +58,8 @@ At this fibre the global height matrix of the two full traces is negative defini
 With the stated PARI local data, the direct certificate at cutoff $`10^{10}`$ places the uncompleted second derivative in $`[19.9223413490180512,19.9371769087665243]`$. The central value lies in $`[-4.251303,4.251293]\times10^{-10}`$. Exact central vanishing is open. If it holds, the positive second derivative and root number $`+1`$ give analytic order exactly two.
 
 The quotient $`L''(3)/(2\Omega_{3/2}R_{3/2})`$ lies in **[0.0165996662656953503, 0.0166120275306880102]**. Under the rank-two leading-term hypotheses, its predicted square class is 29 times a divisor of 30. Both 289/17400 and 405/29³ have this shape and fit this direct enclosure. Rationality and the exact value remain open. [Second-fibre verification](verification/family-heights/README.md)
+
+This is not yet a test of the leading-term formula at this fibre: the quotient is known to about four digits, and more than one rational of the predicted shape fits. A sharper certified $`L''(3)`$ is in progress. Two checks are independent of that precision: the order at $`s=3`$ is exactly two if $`L(3)=0`$, since $`L''(3)`$ is certified nonzero; and the height matrix is negative definite, the sign the Hodge index conjecture predicts for homologically trivial cycles in codimension three.
 
 ## Reproducing the results
 
