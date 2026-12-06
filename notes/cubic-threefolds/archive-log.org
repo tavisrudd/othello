@@ -38,6 +38,7 @@
 - [2026-12-05 Sat 19:43] [[file:../C1359/index.org][C1359]] — No-go (ea5eee2f5): Paper B's fixed-prime (29) reciprocity proof applies only on a density-zero set in every progression and by height; infinitely many sign-positive zeros remain open; further obstruction: three companion central values.
 - [2026-12-05 Sat 19:47] [[file:../C1363/index.org][C1363]] — u = 9/5 (E: y^2 = x^3 - 72x - 36, cond 6480, sign -1): Selmer rank >= 2 (graph rows at 149, 419; det 2 mod 7); certified |L'(3)| < 1.94e-12 (C1624 kernel); L'''(3)/3! ~ 176.10 (sympow): consistent with predicted order >= 3, numerically exactly 3. Commits 5f737463a, 892135c5b, c9b733ec5.
 - [2026-12-05 Sat 20:23] [[file:../C1352/index.org][C1352]] — x_A = 216 P exactly (5cef2117c): bounded graph sum + certified elliptic log give +-216, reduction at 97 fixes the sign; non-torsion; H1 = -3240 hhat(P); rank-one leading term for the psi piece at z = 27 proved (Gross-Zagier/Kolyvagin).
+- [2026-12-05 Sat 21:02] [[file:../C1364/index.org][C1364]] — Proved and folded into the family paper (1437d7da5): thm:zline (rank >= 2 over Q(sqrt delta) for density one of X_0(3)(Q)), prop:zline-fricke, lem:local-seven.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

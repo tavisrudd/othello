@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1364
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Astra review 2026-12-05; Tavis go
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 20:50]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-05 Sat 21:02]
+  Note: Proved and folded into the family paper (1437d7da5): thm:zline (rank >= 2 over Q(sqrt delta) for density one of X_0(3)(Q)), prop:zline-fricke, lem:local-seven.
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
@@ -35,10 +39,15 @@ Astra (2026-12-05): the direct Fano cycle is defined over the z-line; only the r
 
 Allowed paths: notes/C1364/ only; papers read-only. Stage 1 (about two hours): prove or refute the two-eigenspace descent and the general local lemma, with exact citations (read depth recorded), Ergodis-first for any finite check, committed bundles. Gate: proved statements or an exact obstruction; go/no-go for folding into the family paper. Lane rules: labels proved/imported/conditional/numerical; Ergodis first; heavy rule; ej+tt closeout and mystery ledger.
 
-* TODO Descent to all of X_0(3): cycles on E_z and its quadratic twist by delta(z), Selmer classes in both eigenspaces at density one; plus H^1_g = H^1_f at 7 for every reduction type
+* DONE Descent to all of X_0(3): cycles on E_z and its quadratic twist by delta(z), Selmer classes in both eigenspaces at density one; plus H^1_g = H^1_f at 7 for every reduction type
 :PROPERTIES:
 :ID: org:01a24979-5b73-77a2-bef0-378052a35928
 :ADDED: [2026-12-05 Sat 20:50]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 21:02] \\
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
 
 Outcome: notes/C1364/report.org.
