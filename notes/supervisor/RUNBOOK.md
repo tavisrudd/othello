@@ -160,6 +160,10 @@ any decision waiting on Tavis.
   they cannot handle: new proof steps, gate-deciding arguments and
   full-context work stay with the worker (or astra); sol/terra get only
   bounded, checkable work, verified by the worker.
+- 2026-12-05: anyone (worker or sub-agent) responding to cold-reader or
+  referee feedback reads papers/style-guide.md completely first and
+  conforms to it; put this in every such brief. The AI assistance
+  disclosure is mandatory in every paper (style guide).
 - 2026-12-05: abstracts and README ledes say "We prove", not "This paper
   proves" (Tavis). Keep paper abstracts in step with README ledes.
 - 2026-12-05: Ergodis kernels take no external GPL code (no msolve, no
