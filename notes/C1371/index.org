@@ -35,13 +35,35 @@ Earlier reads were narrow, partly by Claude sub-agents, and skipped under the st
 
 Allowed paths: notes/C1371/. One fresh gpt-6-astra read per paper (sym5-fano-heights, sym5-fano-family, sym5-fano-second-fibre, sym3-bst-comparison, sym5-griffiths-tower) on the current PDF after its citation/audit commit; reports saved verbatim with the PDF SHA-256. No paper revisions in this card; revisions follow per report.
 
-* TODO Protocol-compliant cold referee reads (fresh gpt-6-astra, full journal-style report) of the five papers released 2026-12-05
+* DONE Protocol-compliant cold referee reads (fresh gpt-6-astra, full journal-style report) of the five papers released 2026-12-05
 :PROPERTIES:
 :ID: org:01a249f6-c615-7770-a8f9-783aaa768754
 :ADDED: [2026-12-05 Sat 23:07]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 23:26] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
 
-Outcome: five verbatim referee reports.
+Five independent gpt-6-astra readers delivered the reports below. Each
+reader received only the committed PDF and README in a separate directory,
+with a request for a full journal report from the outset. The heights
+and second-fibre abstracts changed during the first reads. Fresh readers
+reviewed the updated pairs; the five linked reports are their authors'
+verbatim files. Each contains the SHA-256 of the PDF examined.
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+| Paper and report | Revision read | Referee's verdict |
+|------------------+---------------+-------------------|
+| [[file:referee-sym5-fano-heights.md][Heights]] | db18f32d0 | Major revision. The abstract reduces the arithmetic condition too far, and the referee requests justification of the small-prime determinant normalization. |
+| [[file:referee-sym5-fano-family.md][Family]] | 51edc71f0 | Substantial revision. Complete the potentially good case of Lemma 6.3 and distinguish the fitted root-number factors from the proved identity. |
+| [[file:referee-sym5-fano-second-fibre.md][Second fibre]] | 12e2bcb3f | Major revision. The bounded selection checks out; the height and derivative certificates and the arithmetic specialization need fuller justification. |
+| [[file:referee-sym3-bst-comparison.md][BST comparison]] | 53104de4c | Major revision. The conditional interval comparison checks out; the higher-precision claim exceeds the printed inputs, and the original certification needs review. |
+| [[file:referee-sym5-griffiths-tower.md][Griffiths tower]] | 89237e6af | Revision and specialist review of the imported geometric detector. The referee finds the new tower argument sound on that input and would request major revision pending its assessment. |
+
+The [[file:inputs.sha256][input manifest]] covers the five PDFs and five READMEs. From the
+Othello root run =sha256sum --strict -c notes/C1371/inputs.sha256=.
+The four new bibliography commits are 51edc71f0 (family), 399b72805
+(second fibre), 53104de4c (BST) and 89237e6af (tower). The heights
+bibliography was already in place. The [[file:reports.sha256][report manifest]] uses paths
+relative to the same root.
