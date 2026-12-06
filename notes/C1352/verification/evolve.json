@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 16,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "weight",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 2
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 16
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 841,
+      "sha256": "5e1df3d54e04c3fc757900402a3885348e50ccc09dd782806eb585a6edcd3b0d"
+    },
+    "train": {
+      "bytes": 837,
+      "sha256": "d29ccd22c054de243d57c748ecd5a6a8d34cbf593be153ee9259d4e92e4589bb"
+    }
+  },
+  "scope": "Five tensor slots in the split eigenbasis mod 97, fixed remaining letter 0; even words train and odd words held out."
+}

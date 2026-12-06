@@ -52,3 +52,7 @@ Outcome: x_A and the torsion verdict, then the proved psi-piece statement or a r
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+The good-prime graph sum proves non-torsion. See
+[[file:report.org][the graph normalization and leading-term argument]]
+and [[file:verification/README.md][the replayable certificate]]. The global multiplier remains under study.

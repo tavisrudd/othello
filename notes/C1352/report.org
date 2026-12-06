@@ -1,0 +1,130 @@
+#+title: The level-one graph contraction of the CM Fano trace
+#+date: 2026-12-05
+
+* The good-prime computation
+
+Let E be y²=x³−1815x−29282 and P=(209/4,1089/8). Write A for
+the full odd Fano trace on E⁵ at z=27. Equivalently, take the
+half-sum of Paper B's two marked Ceresa differences at s=±√27 and
+push along the positive-coordinate degree-three model of the quotient.
+For an endomorphism b let D_b be the h¹⊗h¹ part of its graph
+{(X,bX)}. Write C_b(A) for the Albanese sum in the fifth factor of
+A intersected with D_b on slots 12 and 34.
+
+1. *Proved, with exact finite computation.* For γ²=−3 in End(E) and
+   x_A=C_γ(A)=mP in E(Q)⊗Q, the coefficient is integral at seven
+   and m ≡ 6 (mod 7). In particular x_A has infinite order in the
+   sense that it is nonzero after tensoring with Q.
+
+   At 97 both markings 30 and 67 are simple square roots of 27.
+   Paper B's cubic Jacobian and genus-two discriminant tests pass.
+   The elliptic curves have 84 points and are eligible in the sense
+   of its Theorem “The graph functional; evaluation by fixed lines”.
+   With generator (46,12) on the large root curve, the five raw
+   fixed-line sums modulo seven are (0,0,5,3,3) and (0,0,4,2,3).
+   Each enumeration checks its twisted line counts, orbit lengths and
+   chord evaluations. Doubling all edges and both chord evaluations
+   removes the triangle two-torsion; the logs undo doubling by 4.
+   The theorem evaluates each Frobenius graph as eight times the dot
+   product with (0,2,2,5,3), giving 6 in both cases. The theorem's
+   isogeny transport is 9φ. Taking the half-sum and passing to the
+   minimal curve by (x/18²,y/18³) gives (39,34).
+
+   The trace and norm of Frobenius are 14 and 97. The reduction is
+   ordinary, and it retains γ, so its Frobenius is 7±4γ.
+   The normalized graph class is additive in the endomorphism:
+   pull back the Poincaré divisor, a biextension. D_1 is invariant
+   under transposing its slots, so intersection against any term
+   containing D_1 vanishes on the signed-symmetric cycle A. Thus
+   C_F(A)=16 C_γ(A). The seven-primary projection on E(F_97) is [36].
+   Dividing the computed Frobenius point by 16 in that group gives
+   (28,70); the reduction of P is (28,27), of order seven.
+   The CM endomorphism changes sign under conjugation, so its pair
+   of normalized graph classes is rational as a correspondence.
+   The signed projector divides by 120 and the half-sum by two.
+   In particular every denominator in this graph computation is a
+   unit at seven (quadratic descent can introduce only powers of two).
+   Rational torsion has order two. This proves the assertion.
+
+2. *Proved, motivic normalization.* Use symmetrization by the average
+   in five tensor slots and Γ=sym(id⊗D_γ⊗D_γ). In a symplectic CM
+   eigenbasis e,f, the graph tensor is ±√(−3)(e⊗f+f⊗e). Write S
+   for tensor averaging. Then Γe=−12 S(e³f²) and Γf=−12 S(e²f³).
+   These two averages pair to 1/10: of the ten words with the chosen
+   content just the complementary word pairs nontrivially, with two
+   negative slot pairings. The Künneth reordering sign for five slots
+   is (−1)^10. It follows that ΓᵗΓ=[72/5] on h¹(E); the realization
+   on endomorphisms of this elliptic motive is faithful.
+
+   Over Q(√−3) split each h¹ factor by the two roots of γ²+3.
+   Each graph tensor pairs opposite eigenlines (the simultaneous
+   action of γ in both slots multiplies D_γ by 3). Thus Γ lands in
+   the weights with multiplicities (3,2) and (2,3). Their rational
+   projector is π=(T²+27)(T²+75)/(24·72), T the sum of the five
+   individual γ actions on the symmetric summand. Hence πΓ=Γ
+   and Γᵗπ=Γᵗ. The idempotent π−(5/72)ΓΓᵗ has zero realization.
+   The motive of E and all its tensor powers and summands are
+   Kimura finite-dimensional. A numerically trivial endomorphism
+   is nilpotent there, so this idempotent is zero in Chow motives.
+   Contracting A with the two graph divisors is exactly ΓᵗπA.
+
+3. *Proved, leading term up to a rational factor.* In the arithmetic
+   intersection convention of the heights note,
+   H₁=−(5/72)m² ĥ_{2[O]}(P). Indeed πA=(5/72)Γx_A, so the
+   projection formula gives (5/72) times the divisor self-pairing.
+   Faltings–Hriljac identifies that pairing with minus the canonical
+   height for twice the origin. In particular H₁ is nonzero.
+   The shifted factor is L(ψ,s−2)=L(E,s−2). It has a simple zero
+   at s=3 and Ω_E H₁/L′(E,1) belongs to Q×, with Ω_E the full real
+   Néron period. The proof uses the modular elliptic curve of
+   conductor 4356, certified analytic rank one, and rank-one
+   Mordell–Weil group generated modulo torsion by P (LMFDB,
+   4356c2 and its reliability statement). Gross–Zagier I.§7,
+   Theorem (7.3) gives the leading coefficient up to Q×. Independently
+   the auxiliary fundamental discriminant −95 splits 2, 3 and 11.
+   The exact minus modular-symbol sum for its primitive odd character
+   is 16: the Gauss sum and imaginary period are nonzero, so the
+   central twist value is nonzero. Factorization over Q(√−95) and
+   Gross–Zagier give infinite order for its traced Heegner point.
+   Kolyvagin's theorem gives rank one and finite Tate–Shafarevich
+   group over that field. Restriction to it has finite kernel on
+   Sha over Q, by inflation–restriction and finite generation of the
+   quadratic-field Mordell–Weil group. No exact BSD quotient enters.
+
+* Sources and read depth
+
+External research sources used at selected passages; full-text count
+zero. The proofs of the two Kimura inputs were consulted in André's
+account. The original journal paper is recorded at secondary depth.
+
+- André, Séminaire Bourbaki exp. 929, Propositions 2.1 and Theorems
+  2.8, 3.14 (partial, statements and proofs of the nilpotence and
+  curve results, tensor closure). [[https://www.numdam.org/item/SB_2003-2004__46__115_0.pdf][Seminar text]].
+  Kimura, Math. Ann. 331 (2005), Thm 4.2 and Prop. 7.5 (secondary).
+- Gross–Zagier, /Heegner points and derivatives of L-series/,
+  partial, I.§7, notably Theorem (7.3), p. 231.
+  [[https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf][Published text]].
+- Gross, /Kolyvagin's work on modular elliptic curves/, partial,
+  pp. 235–237, Theorem 1.3 (Kolyvagin [K1], Theorem A).
+  Its CM exclusion in §2 is for the weaker proof sketched there.
+  [[https://users.dm.unipi.it/lombardo/Kolyvagin/Gross.pdf][Published text]].
+- Holmes, /An Arakelov-theoretic approach to naïve heights on hyperelliptic
+  Jacobians/ and the Faltings–Hriljac theorem: use the explicit
+  divisor-height statement in [[https://nyjm.albany.edu/j/2014/20-45v.pdf][Theorem 26]]
+  (partial, sign and twice-theta convention). For correspondence
+  functoriality use the arithmetic projection formula as in the
+  heights note, proof of its CM anchor proposition.
+- [[https://www.lmfdb.org/EllipticCurve/Q/4356c2/][LMFDB curve record]]
+  and [[https://www.lmfdb.org/EllipticCurve/Q/Reliability][elliptic-curve reliability]],
+  partial (algebraic and analytic ranks, torsion, generator, scope
+  of the proven small-conductor database).
+- Internal inputs are Paper B, §§2–3 (edge maps, based trace,
+  projector, graph theorem and transport), C1350's go path and the
+  heights note's CM anchor.
+
+* Verification and outstanding computation
+
+[[file:verification/README.md][Exact enumerations, checksums, commands and tool boundaries]].
+The congruence settles non-torsion independently of the rational
+multiplier. A single good-prime reduction leaves infinitely many
+possible coefficients; a global determination is outstanding.
