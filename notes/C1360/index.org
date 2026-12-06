@@ -35,13 +35,24 @@ Fable (2026-12-05): Paper B shows the two cycles are independent modulo algebrai
 
 Allowed paths: notes/C1360/ only. Stage 1 feasibility (about two hours): identify the 176c2 Griffiths-independence argument in Paper B, decide whether it spreads by specialization to the progression or density one (as the Selmer independence does), and the exact obstruction otherwise. Go/no-go. Same rules as the lane: labels proved/imported/conditional/numerically checked; Ergodis first; committed bundles; heavy rule; ej+tt closeout and mystery ledger.
 
-* TODO Griffiths-group independence of the two Fano cycles across the family: does the 176c2 argument modulo algebraic equivalence spread by specialization; feasibility
+* DONE Griffiths-group independence of the two Fano cycles across the family: does the 176c2 argument modulo algebraic equivalence spread by specialization; feasibility
 :PROPERTIES:
 :ID: org:01a248ee-3f7f-7377-b33a-b4c1b3657be9
 :ADDED: [2026-12-05 Sat 18:18]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 18:21] \\
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a/agent:a0acb5d9624f5bfe7
 :END:
 
 Outcome: as in Scope.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Stage 1 (2026-12-05): GO. Report: [[file:report.org]]. Paper B's Griffiths
+argument needs residual independence, M_u^{G_Q}=0 (both proved fibrewise in
+the family paper) and non-CM of E_u (Lemma N in the report; bundle
+cm_exclusion.py, SHA256SUMS). Stage 2 = write-up in the family paper plus a
+novelty audit.

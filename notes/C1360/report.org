@@ -1,0 +1,188 @@
+#+title: C1360 report — Griffiths independence of the Fano cycles across the reciprocal family (Stage 1 feasibility)
+#+date: 2026-12-05
+
+* Verdict
+
+GO for Stage 2, and Stage 2 is small. The 176c2 argument for independence
+modulo algebraic equivalence (Paper B, =prop:griffiths=) uses exactly three
+inputs: residual (mod 7) independence of the two integral Abel–Jacobi classes,
+vanishing of =H^0(Q,T/7T)=, and the absence of complex multiplication on the
+elliptic curve. The family paper already proves the first two fibrewise, on the
+progression =7+11155Z=, at =u=3/2=, and on the density-one set. The third holds
+on every fibre of the progression and at =u=3/2= (proved below, with a
+committed check), and fails at most at finitely many parameters overall. No
+new mathematical input is missing; what remains for Stage 2 is the write-up and
+a novelty audit.
+
+Sources pinned at commit 5b4e25f79:
+- Paper B = papers/sym5-fano-selmer (=sections/05-integral-basis.tex=,
+  =prop:griffiths=; =sections/03-independence.tex= =cor:independence=;
+  =sections/04-selmer-upper-bound.tex= =lem:torsion-free=).
+- Paper C = papers/sym5-fano-family/sym5_fano_family.tex (=thm:family-selmer=,
+  =lem:local=, =lem:integral=, Section 3 progression, Section 4 density,
+  =prop:second-fibre=).
+
+Expert routing: notes/2026-07-07-named-expert-personas-context.md has no entry
+for cycles, Hodge theory or Selmer groups, so no dossier applied.
+
+* The 176c2 argument and its inputs (Paper B, =prop:griffiths=)
+
+Statement (imported, Paper B =prop:griffiths=): no nontrivial rational
+combination of A, B is algebraically equivalent to zero on E^5 over Qbar or
+over C, E = 176c2.
+
+Proof skeleton (imported, Paper B proof of =prop:griffiths=):
+1. Over Qbar: a relation n(aA+bB) = sum Gamma_i* zeta_i over a number field L,
+   with zeta_i degree-zero zero-cycles on curves C_i. Applying Pi, the
+   7-adic Abel–Jacobi class of each term is the image of the Kummer class of
+   zeta_i under the map H^1(Cbar_i,Q_7)(-2) -> Pi H^5 induced by Pi∘Gamma_i.
+2. Hodge step: over C that map underlies a morphism of rational Hodge
+   structures H^1(C_i)(-2) (types (3,2),(2,3)) -> Sym^5 H^1(E). For E without
+   CM the target is irreducible with a (5,0) part, so the morphism is zero;
+   by comparison the etale map is zero. Input H: E has no CM.
+3. So a·cl(A)+b·cl(B) vanishes in H^1(L,V); cores∘res = [L:Q] makes it zero
+   in H^1(Q,V), so torsion in H^1(Q,T), hence zero since H^1(Q,T) is
+   torsion-free. Input F: H^0(Q,T/7T)=0 (Paper B =lem:torsion-free=; the
+   proposition notes only this part of the lemma is used).
+4. Scaling out powers of 7 contradicts residual independence. Input R:
+   images of cl(A), cl(B) in H^1(Q,T)⊗F_7 independent (Paper B
+   =cor:independence=).
+5. Over C: spread a complex relation over a smooth ring R finitely generated
+   over a number field, specialize at a closed point; uses only that A, B, E
+   are defined over Q.
+
+The upper bound (Paper B =thm:upper-bound=) is not used; Paper B says so
+explicitly. This matters: Paper C proves only the lower bound, which is all
+the argument needs.
+
+* Which inputs specialize
+
+| Input                       | Fibrewise status on the family                                    | Label    | Source                                                     |
+|-----------------------------+-------------------------------------------------------------------+----------+------------------------------------------------------------|
+| R residual independence     | holds for u in U(Q), u≡7 mod p (p=23,97); at 3/2; density one     | imported | Paper C Sec. 3 table, =prop:second-fibre=, Sec. 4          |
+| F  M_u^{G_Q}=0              | holds for u≡7 mod 5 (F_5); at 3/2 (F_11); on density-one set      | imported | Paper C Sec. 3, =prop:second-fibre=, Sec. 4                |
+| torsion-free H^1(Q,T_u)     | follows from F                                                    | imported | Paper C =lem:integral= proof                               |
+| rational indep. in H^1(Q,V_u) | consequence of R+F                                              | imported | Paper C =lem:integral=, =thm:family-selmer=                |
+| H  E_u has no CM            | progression and 3/2: proved here; density one: fails at most finitely often | proved   | this report, Lemma N; cm_exclusion.py                      |
+| step 1 functoriality        | formal, holds on any fibre                                        | imported | Paper B proof of =prop:griffiths=                          |
+| step 5 spreading            | needs only E_u, A_u, B_u defined over Q; true for u in U(Q)       | imported | Paper B proof; Paper C Sec. 2 (cycles defined over Q)      |
+
+Note on the form of R used: Paper B's step 4 reduces a rational relation in
+H^1(Q,V) to a residual one. Paper C's =lem:integral= already performs that
+reduction, so on each good fibre one can use its conclusion directly: the
+images of AJ(A_u), AJ(B_u) are independent in H^1(Q,V_u) (indeed in
+H^1_f). Steps 1–3 then show any algebraically trivial combination has zero
+image in H^1(Q,V_u), which is the contradiction.
+
+** Lemma N (proved): no CM on the progression or at 3/2; finitely many CM fibres
+
+Statement. (a) For every u in U(Q) with u≡7 mod 5·23·97, E_u has no CM over
+Qbar. (b) E_{3/2} has no CM. (c) At most finitely many u in U(Q) give a CM
+fibre (at most 8 per CM j-invariant, 13 values).
+
+Proof. A curve over Q has CM over Qbar iff j lies in the list of 13 rational
+CM j-invariants (imported: class-number-one orders, Heegner–Baker–Stark; list
+as in Silverman, Advanced Topics in the Arithmetic of Elliptic Curves,
+Appendix A §3). Paper C gives j(u) = (z+27)(z+243)^3/z^3 with
+z=(5u^2-729)/(u^2-5); the script checks this against the Weierstrass model at
+five parameters (numerically checked). (a) For u in Z_(p) with u≡7 mod p and
+p in {5,23,97}, u^2-5 ≡ 44 and z ≡ z(7) = -11 are units, so j(u) is
+p-integral and j(u) ≡ j(7) = -199794688/1331 mod p. The 13 CM values are
+integers. The script verifies that for each CM value some p in {5,23,97} has
+j(7) ≢ j_CM mod p (for -32768 the separating primes are 23 and 97; for the
+other twelve all three). Hence j(u) ≠ j_CM. (b) j(3/2) = 50577408/24389 is
+not integral, so not a CM value. (c) j is a nonconstant rational function of u
+of degree at most 8 (degree 4 in z, z of degree 2 in u), so each equation
+j(u)=j_CM has at most 8 solutions. ∎
+
+Note: =thm:family-selmer= quantifies over U(Q), and Lemma N(a) is uniform over
+it; the congruence argument needs no knowledge of which u lie in U.
+
+** Resulting corollary (conditional only on writing it up; every input proved or imported)
+
+For u in U(Q) in the progression 7+11155Z, for u=3/2, and for all u in the
+density-one set of =thm:family-selmer= outside the finite CM set of Lemma
+N(c), no nontrivial rational combination of A_u, B_u is algebraically
+equivalent to zero on E_u^5 over Qbar or over C. So the Griffiths group of
+codimension-three cycles on E_u^5_C has rank at least two, for infinitely
+many distinct j-invariants (Paper C notes j varies on the progression), and
+the exceptional set among parameters of height at most H is still
+O(H^{3/2} log H). Proof: Paper B steps 1–5 verbatim with inputs R, F from
+Paper C and H from Lemma N.
+
+* Obstruction analysis
+
+No obstruction found. The point that could have failed is input H: the
+Hodge step needs Sym^5 H^1(E_u) irreducible, which needs E_u non-CM. With CM
+by K, Sym^5 H^1 splits off a rank-two piece of type (3,2)+(2,3), and H^1 of a
+CM elliptic curve twisted by (-2) could map onto it, so the argument would
+genuinely break there. Lemma N shows this happens nowhere on the progression
+and at most finitely often overall.
+
+A second point checked: the specialization mechanism in Paper C (the finite
+group G and Hilbert irreducibility) transports only Galois-cohomological
+statements. Algebraic equivalence is not transported by it. That is not
+needed: the Griffiths statement is deduced fibre by fibre from the
+Galois-cohomological one, as in Paper B, so it inherits the same parameter
+sets without any further specialization argument.
+
+* Stage 2 scope (proposed)
+
+1. Add the corollary and Lemma N to the family manuscript (lane owner's
+   paper edit; papers are read-only for this card). One proposition plus a
+   short proof citing Paper B's =prop:griffiths= steps.
+2. Novelty audit per notes/literature-audit-conventions.md before any
+   "first" claim: Griffiths rank at least two for E^5 (Sym^5 part) for a
+   density-one set / an explicit progression. Closest known: Buhler–Schoen–Top
+   (E^3, infinitely many curves), Shnidman–Sweeting (E^3, density one in a
+   family), Collino–Naranjo–Pirola (Fano cycle, general cubic threefold over
+   C). Not audited here.
+3. Optional ej upgrade (below): geometric generic fibre statement.
+
+* ej + tt closeout
+
+- ej (proved, cheap): independence on the geometric generic fibre. A relation
+  modulo algebraic equivalence on E^5 over the algebraic closure of C(u) is
+  defined over the function field of a finite cover C' of an open of U_C;
+  spread it over an open C'^0 and specialize, as in Paper B step 5, at a point
+  of C'^0 above a rational u of the progression avoiding the finitely many
+  bad points. This gives a relation on E_u^5 over C, contradicting the
+  corollary. So A, B are independent in the Griffiths group of the geometric
+  generic fibre. Worth one sentence in Stage 2.
+- ej: the Griffiths statement needs only the lower bound, and Paper C proves
+  only the lower bound; the two papers fit exactly. The remark in Paper C that
+  spanning is open does not affect the Griffiths statement.
+- tt: the Hodge step is the only place geometry enters; everything else is
+  Galois cohomology already proved fibrewise. Tao-style question: is there a
+  parameter set where the Selmer independence holds but the Griffiths one
+  fails? Only CM fibres, a finite set, possibly empty on U(Q).
+- tt: the complex normal functions of A_u, B_u over the u-line are not
+  addressed. Nonvanishing of the 7-adic Abel–Jacobi class over a number field
+  does not by itself imply the complex Abel–Jacobi class is non-torsion
+  (that implication is of Bloch–Beilinson type). Collino–Naranjo–Pirola prove
+  non-torsion for the primitive Fano normal function over the full moduli of
+  cubic threefolds, not for its Sym^5 projection on this pencil.
+
+* Mystery ledger
+
+| Item                                                           | Status   | Gap / owner                                                                 |
+|----------------------------------------------------------------+----------+-----------------------------------------------------------------------------|
+| Does the 176c2 argument use the upper bound?                   | settled  | No (Paper B states it; checked in proof).                                   |
+| Are there CM fibres on U(Q) at all?                            | open     | Finite (Lemma N(c)); emptiness needs rational roots of 13 degree-8 equations; cosmetic, Stage 2 optional. |
+| Complex normal function of the Sym^5-projected Fano cycle on this pencil non-torsion? | open | Not implied by 7-adic results; outside Stage 2; discovery-track candidate. |
+| Novelty of Griffiths rank ≥ 2 for E^5 in a density-one family  | open     | Stage 2 literature audit.                                                   |
+
+No other unexplained feature was found.
+
+* Computational bundle
+
+- Script: notes/C1360/cm_exclusion.py (stdlib Python, exact rationals).
+  Ergodis/Sage not used: the check is reduction of explicit rationals modulo
+  three small primes, which plain integer arithmetic does exactly.
+- Replay: =python3 -I notes/C1360/cm_exclusion.py= (under a second; output
+  must match notes/C1360/cm_exclusion.out).
+- Hashes: notes/C1360/SHA256SUMS.
+  - cm_exclusion.py e52655d3f5b52a4f1cbbdf98d23ad7754ba103b4e2b9142981ff81928ac3ed17
+  - cm_exclusion.out 88357224a0905990fd6a625041e10a1d036145bbd0675e3b66c21e90c9a654b9
+- Independent replay: the congruence step can be checked by hand from
+  j(7) = -199794688/1331 and the 13 integers; none run separately.

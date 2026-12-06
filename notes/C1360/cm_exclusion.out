@@ -1,0 +1,18 @@
+check1 model-j == closed-form j at 5 samples: ok
+j(7) = -199794688/1331
+CM j=0: j(7) differs mod [5, 23, 97]
+CM j=1728: j(7) differs mod [5, 23, 97]
+CM j=-3375: j(7) differs mod [5, 23, 97]
+CM j=8000: j(7) differs mod [5, 23, 97]
+CM j=-32768: j(7) differs mod [23, 97]
+CM j=54000: j(7) differs mod [5, 23, 97]
+CM j=287496: j(7) differs mod [5, 23, 97]
+CM j=-884736: j(7) differs mod [5, 23, 97]
+CM j=-12288000: j(7) differs mod [5, 23, 97]
+CM j=16581375: j(7) differs mod [5, 23, 97]
+CM j=-884736000: j(7) differs mod [5, 23, 97]
+CM j=-147197952000: j(7) differs mod [5, 23, 97]
+CM j=-262537412640768000: j(7) differs mod [5, 23, 97]
+check2 progression fibres are non-CM: ok
+check3 j(3/2) = 50577408/24389 not CM: ok
+check4 j nonconstant: ok
