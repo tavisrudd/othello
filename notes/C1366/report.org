@@ -1,0 +1,79 @@
+#+title: Standalone second-fibre comparison — first export gate
+#+date: 2026-12-05
+
+* Result
+:PROPERTIES:
+:ID: org:01a24998-f669-700c-a2f7-0c558b58da63
+:ADDED: [2026-12-05 Sat 21:24]
+:END:
+
+/Proved from the stated computational and analytic inputs./ The direct
+quotient interval is [0.016605828217084690,0.016605865579298671].
+It contains 405/29³ to relative error below 1.13×10⁻⁶ and excludes
+289/17400. Only 405/29³ survives among the 31 fractions in the
+height-bounded square-class search. A separate scalar-assisted
+calculation bounds the relative discrepancy by 8.1×10⁻⁹. The direct
+value supplied the recorded pairwise test. The forecast author had
+seen a distinguishing draft. A separate reviewer favored 405/29³
+using only the coarse band and arithmetic. The paper and README state
+the disclosure. The article cites only the heights and family papers.
+[[file-rev:4b4450b51:papers/sym5-fano-second-fibre/sym5_fano_second_fibre.pdf][Five-page paper]]
+· [[file-rev:4b4450b51:papers/sym5-fano-second-fibre/verification/README.md][Computation and retained-input boundary]].
+
+* Release and review
+:PROPERTIES:
+:ID: org:01a24998-f669-700c-a2f7-0c5457ca79ff
+:ADDED: [2026-12-05 Sat 21:24]
+:END:
+
+/Numerically checked./ From the paper directory, =make release-check=
+replayed the checksums, native receipts, determinant assembly, rational
+AGM period, finite enumeration, refinement, forecast and claim map.
+The clean XeLaTeX/BibTeX build has five pages; all bibliography keys
+resolve. Source and PDF reproduce byte for byte in a fresh directory
+with just the proposed export files. Both build gates gave PDF SHA-256
+=a527daead2fc2ef2b661b27548901ef08a2bc18de389d71222b6647f8876b10c=.
+The source comparison commit is =4b4450b51=. From the repository root:
+
+#+begin_src sh
+python3 papers/scripts/export-paper-repos.py audit --source-ref 4b4450b51 --repository sym5-fano-second-fibre --json
+#+end_src
+
+The audit returned zero findings; the plan has 45 files totalling
+187970 bytes. The export omits the private claim–proof–novelty ledger.
+Both registry entries refer only to this paper. The downstream mirror
+is reserved for the supervisor.
+
+A fresh referee asked that the paper identify the retained derivative
+and Green executions as inputs, narrow the blind-review claim, and
+explain the correction coefficient. Those revisions are in the theorem,
+abstract, analytic section and forecast disclosure. Two further fresh
+readers compared the PDFs blind. The specialist preferred the revised
+text at about 90 percent confidence; the adjacent reader preferred it
+and rated accessibility 7/10 (earlier text 6/10). Their subsequent
+requests for the replay entry point, the lattice index argument and
+a cited graph test were addressed. The numerical gate rejected a
+one-trace change in an isolated copy, and the claim gate rejected a
+one-unit change in the last printed digit of the README endpoint.
+The final five pages were inspected visually.
+
+* Mystery ledger (ej and tt)
+:PROPERTIES:
+:ID: org:01a24998-f669-700c-a2f7-0c5344070c98
+:ADDED: [2026-12-05 Sat 21:24]
+:END:
+
+- /Settled./ The original arithmetic preference and the later scalar
+  refinement have different roles. Both are now reproducible and
+  labelled as such.
+- /Settled./ A public reader can reproduce the denominator from the
+  per-contour height endpoints and the elliptic polynomial. The
+  supplement identifies the finite geometric and validated Green
+  integrations used to produce those inputs, with their normalizations.
+  The large native derivative and point-order computations remain
+  imported execution evidence for the portable check.
+- /Open./ Neither rationality nor an arithmetic height bound has been
+  proved. Central vanishing also remains open. Saturation of the
+  residual cycle index at five or triviality of the finite quotient
+  at seventeen or twenty-nine would distinguish the conditional
+  candidates by arithmetic alone.

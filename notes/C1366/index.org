@@ -54,13 +54,22 @@ role of 11, 405 = 1620/4) stated as an observation. Cite the heights note and
 the family paper; depend on Paper B and the family paper only. No novelty claim
 without a ledger row. Gate: release-check passes; export audit findings=0.
 
-* TODO Short standalone note: a second leading-term comparison for Sym^5 at the fibre u = 3/2 (q = 405/29^3 predicted and matched), fast priority stamp
+* DONE Short standalone note: a second leading-term comparison for Sym^5 at the fibre u = 3/2 (q = 405/29^3 predicted and matched), fast priority stamp
 :PROPERTIES:
 :ID: org:01a2498b-a353-7441-9cc5-41d055cdd1de
 :ADDED: [2026-12-05 Sat 21:10]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 21:24] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a2476d-f66a-7d71-a044-6faa13d3dd4a
 :END:
 
 Outcome: papers/sym5-fano-second-fibre ready for first export.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Release evidence: [[file:report.org][first-export report and mystery ledger]].
+[[file-rev:4b4450b51:papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex][Standalone note]]
+and [[file-rev:4b4450b51:papers/sym5-fano-second-fibre/verification/numeric-manifest.json][portable arithmetic certificate]].
