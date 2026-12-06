@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1361
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Fable cross-paper review 2026-12-05; Tavis
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a248f0-f0bd-7344-a53d-54d1f41b45dd
+:ADDED: [2026-12-05 Sat 18:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 18:21]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1361 — Cross-paper synergy audit: icosahedral-pencil papers as exact inputs to the heights note's lattice data (k2, j2, 180N, c11) and to the family paper
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a248f0-f0bd-7344-a53d-54d0964f253a
+:ADDED: [2026-12-05 Sat 18:21]
+:END:
+
+Fable's cross-paper review (2026-12-05, from papers/summary/ABSTRACTS.md only) flags: chordal/conference cubics and the prime 11 (c11, chordal frame, bad-parameter monodromy); the six-axis pencil paper's exotic two-primary gluing packet vs k2, j2 and 2^13; the theta-divisor lattice's (Z/2)^10 quotient and multiplier 3 vs the 180N index; integral Hodge on E^5 for integral projectors at all primes; CH0-triviality for the Fano-to-Jacobian passage; sharp stabilization toric ranks vs Tamagawa data; the minimal curve class as a source of Sym^3 cycles in the same family. Unverified: Fable assumed the A5 pencil is the one the Fano cycles come from.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a248f0-f0bd-7344-a53d-54cf9a597386
+:ADDED: [2026-12-05 Sat 18:21]
+:END:
+
+Allowed paths: notes/C1361/ only; all papers read-only. Stage 1 (about two hours): (a) verify whether each named paper concerns the same pencil/family as papers/sym5-fano-heights and papers/sym5-fano-family; (b) for each claimed synergy, find the exact statement (theorem label, file:line) and decide whether it supplies an exact input to k2, j2, the cycle index, c11, the monodromy, or a Sym^3 cycle, or is framing only; (c) rank the concrete ones by payoff and cost; (d) name the next card for the top one. Label every claim; no claim without a source.
+
+* TODO Cross-paper synergy audit: icosahedral-pencil papers as exact inputs to the heights note's lattice data (k2, j2, 180N, c11) and to the family paper
+:PROPERTIES:
+:ID: org:01a248f0-f0bd-7344-a53d-54ced29f885a
+:ADDED: [2026-12-05 Sat 18:21]
+:END:
+
+Outcome: notes/C1361/report.org with the verified synergy map.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
