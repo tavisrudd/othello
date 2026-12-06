@@ -822,6 +822,10 @@ release_output_policy = "immutable-source"
 path = "claim-proof-novelty-ledger.md"
 reason = "private proof and priority ledger"
 
+[[repository.exclude_path]]
+path = "literature-audit.md"
+reason = "private literature audit"
+
 [[repository]]
 name = "sym5-fano-second-fibre"
 source = "papers/sym5-fano-second-fibre"

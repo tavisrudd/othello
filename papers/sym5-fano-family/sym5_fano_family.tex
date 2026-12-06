@@ -23,25 +23,18 @@
 Let \(E_u\) be the elliptic curves of a one-parameter family attached to the
 pencil of \(A_5\)-invariant cubic threefolds; its parameter line is a double cover
 of \(X_0(3)\). We prove that for density one of the rational
-parameters \(u\), ordered by height, the symmetric fifth power of \(E_u\) has
-seven-adic Bloch--Kato Selmer rank at least two. Among parameters of height
-at most \(H\) the exceptions number \(O(H^{3/2}\log H)\), and every smooth
-parameter in the progression \(7+11155\Z\) is included. The classes come from
-two surfaces of lines on cubic threefolds. Two reductions of a single fibre
-detect them, quantitative Hilbert irreducibility on a finite cover of the
-parameter line that records both residual classes spreads their
-independence, and a uniform model at seven places the lifts in the Selmer
-group. On the same parameters, apart from finitely many curves with complex
-multiplication, none of them in the progression, the two cycles are
-independent modulo algebraic equivalence. The Griffiths group of
-codimension-three cycles on the complex fifth power of \(E_u\) therefore has
-rank at least two, and the cycles remain independent on the geometric generic
-fibre. The Fricke involution of \(X_0(3)\) lifts to \(u\mapsto27/u\) and
-exchanges the two cycles across a three-isogeny, so every statement passes to
-the image of the progression. Over \(X_0(3)\) itself, for density one of
-the rational points \(z\), the two cycles give nonzero Selmer classes for
-the curve and for its quadratic twist by \(\delta(z)=(5z-729)/(z-5)\), so
-the Selmer rank over \(\Q(\sqrt{\delta(z)})\) is at least two.
+parameters \(u\), ordered by height, two Fano-surface cycles give the
+symmetric fifth power of \(E_u\) seven-adic Bloch--Kato Selmer rank at
+least two, and that, apart from finitely many curves with complex
+multiplication, the same cycles are independent modulo algebraic
+equivalence, so the Griffiths group of codimension-three cycles on the
+complex fifth power of \(E_u\) has rank at least two. Among parameters of
+height at most \(H\) the exceptions number \(O(H^{3/2}\log H)\). The classes
+are detected on a single fibre by reduction, and quantitative Hilbert
+irreducibility spreads their independence across the family. Over
+\(X_0(3)\) itself the cycles give Selmer rank at least two over the
+quadratic field \(\Q(\sqrt{\delta(z)})\), where
+\(\delta(z)=(5z-729)/(z-5)\), for density one of the rational points \(z\).
 \end{abstract}
 
 \section{Two classes across the family}
@@ -102,11 +95,20 @@ is its Fricke involution (Remark~\ref{rem:fricke}). It lifts to
 \(u\mapsto27/u\), which carries the direct cycle of one fibre to the
 reciprocal cycle of a three-isogenous fibre
 (Proposition~\ref{prop:fricke-exchange}). Independence therefore holds
-at \(u\) exactly when it holds at \(27/u\), and the symmetry that acts on
+at \(u\) exactly when it holds at \(27/u\), so every statement passes to
+the image \(27/(7+11155\Z)\) of the progression
+(Proposition~\ref{prop:fricke-orbit}), and the symmetry that acts on
 a single fibre, \(u\mapsto-u\), fixes \(A_u\) and negates \(B_u\).
 Section~\ref{sec:zline} descends to \(X_0(3)\) itself, where only one of
-the two cycles lives on \(E^5\) and the other lives on a quadratic twist
-(Theorem~\ref{thm:zline}).
+the two cycles lives on \(E^5\) and the other lives on the quadratic twist
+by \(\delta(z)=(5z-729)/(z-5)\). For density one of the rational points
+\(z\) both classes are nonzero, so the Selmer rank over
+\(\Q(\sqrt{\delta(z)})\) is at least two (Theorem~\ref{thm:zline}). On
+the \(z\)-line the curves have every reduction type at seven, and the
+classes still satisfy the finite local condition there because
+\(H^1_g=H^1_f\) for the symmetric fifth power
+(Lemma~\ref{lem:local-seven}); for abelian varieties this also follows
+from statements of Nekov\'a\v{r} \cite[Theorem~3.1(ii) and \S3.2]{NekovarBanff}.
 
 The Selmer independence also controls the cycles modulo algebraic
 equivalence. Write \(\operatorname{Griff}^3\) for codimension-three cycles
@@ -169,10 +171,17 @@ and primes of bad semistable reduction, that over any number field
 \(\operatorname{rk}\operatorname{Griff}^1(E_u^3)\ge1\) for \(100\%\) of
 \(u\in K\smallsetminus\{0,1,-3\}\) ordered by height, so that
 Beilinson--Bloch predicts a central zero of \(L(\Sym^3E_u,s)\)
-\cite[Theorem~B and Corollary~C]{ShnidmanSweeting}. In the present family
-the rank is at least two, for both the Selmer group and the Griffiths
-group, one symmetric power higher, by graph values and Hilbert
-irreducibility. Collino,
+\cite[Theorem~B and Corollary~C]{ShnidmanSweeting}. In a companion paper,
+through the tropical modified diagonal class at primes of bad semistable
+reduction and Ceresa cycles of genus-three plane curves, they prove that
+\(\operatorname{Gr}_1(E^3_{\overline\Q})\otimes\Q\) is infinite-dimensional
+for the curves \(y^2=x(x-1)(x-1+t)\) at every \(t\in\Q\) satisfying three
+local and \(2\)-adic image conditions, which hold for \(100\%\) of \(t\)
+ordered by height \cite[Theorem~C and Theorem~13.2]{ShnidmanSweetingTropical}.
+In the present family the Selmer group of the symmetric fifth power has
+rank at least two over \(\Q\), with both classes coming from cycles
+defined over \(\Q\), and the Griffiths group of \(E_u^5\) has rank at
+least two, by graph values and Hilbert irreducibility. Collino,
 Naranjo and Pirola prove that the normal function of the Fano cycle
 \(F-F^-\) of a cubic threefold is not torsion, so that for a general
 cubic threefold \(F\) is not algebraically equivalent to \(F^-\)
@@ -180,10 +189,6 @@ cubic threefold \(F\) is not algebraically equivalent to \(F^-\)
 surfaces of special members of the pencil, through \(Y_h-[-1]_*Y_h\) and
 the symmetric fifth projector, and Theorem~\ref{thm:family-griffiths}
 concerns these explicit arithmetic members rather than a general cubic.
-To our knowledge, no earlier result
-gives rank at least two, either for the Griffiths group or for a
-Bloch--Kato Selmer group of a symmetric power of an elliptic curve, for
-density one of the members of a one-parameter family.
 
 \section{The rational cycles}\label{sec:cycles}
 We recall the construction in \cite[\S2]{Rudd} and extend it over the
@@ -822,6 +827,16 @@ have additive, potentially good reduction. Each behaviour persists on a
 seven-adic disk, a set of positive density, so a density-one statement
 must cover every reduction type.
 
+Nekov\'a\v{r} states, for every proper smooth variety over a finite
+extension of \(\Q_p\), that the image of the \(p\)-adic Abel--Jacobi map
+lies in \(H^1_{\mathrm{st}}=H^1_g\), and that \(H^1_{\mathrm{st}}=H^1_f\)
+whenever the \(p\)-adic monodromy--weight conjecture holds for the relevant
+cohomology, which he records as known for abelian varieties
+\cite[Theorem~3.1(ii) and \S3.2]{NekovarBanff}. Applied to \(E'^5\) and
+followed by the projector, this gives the next lemma. The proof below
+is direct for the representation at hand: it computes the crystalline
+part through the Tate curve.
+
 \begin{lemma}\label{lem:local-seven}
 Let \(E'\) be an elliptic curve over \(\Q_7\) and
 \(V'=\Sym^5V_7(E')(-2)\). Then \(H^1_g(\Q_7,V')=H^1_f(\Q_7,V')\). If \(Y\) is
@@ -1015,7 +1030,16 @@ of order at least two on every parameter set covered there. The sign
 adds information. Where \(w(u)=-1\) the order is odd, so Bloch--Kato
 predicts order at least three, and the parity conjecture,
 \((-1)^{\dim H^1_f(\Q,V_u)}=w(u)\), predicts odd Selmer rank, hence
-Selmer rank at least three. Both predictions are conditional.
+Selmer rank at least three. Both predictions are conditional. The
+parity statement for \(V_u\) is a case of the seven-parity conjecture
+for a symplectic self-dual representation. Garai, Jha and Shekhar prove a
+relative form of it: for odd symmetric powers \(\Sym^{2k+1}V_p(E)(-k)\),
+\(p>2k+1\), of two elliptic curves over \(\Q\) that are ordinary at \(p\)
+and have isomorphic mod-\(p\) representations, parity for one is
+equivalent to parity for the other, under the hypotheses there, which
+include that the Bloch--Kato Selmer group over the cyclotomic
+\(\Z_p\)-extension is \(\Lambda\)-torsion with \(\mu\)-invariant zero
+\cite[Theorem~1.4 and Example~6.3.3]{GJS}.
 
 \begin{proposition}\label{prop:root-number}
 For \(u=a/b\) in lowest terms with \(b>0\), put \(N=5a^2-729b^2\),
@@ -1066,8 +1090,12 @@ counts \(9{,}727{,}203\) positive parameters of height at most
 \(4000\), each standing also for \(-u\); \(4{,}861{,}106\) of them have
 sign \(-1\), a proportion of \(0.4997\). Since \((-1)^{\omega}\) of a
 quartic binary form carries the variation, a proportion of one half is
-what a Chowla-type parity hypothesis would give; no such theorem is
-available for quartic forms. Among the parameters \(u=\pm a/b\) of height at most \(4000\) with
+what a Chowla-type parity hypothesis would give; we do not prove it. For
+root numbers of elliptic curves, Helfgott shows that a family with a place
+of multiplicative reduction has average root number zero over the
+rationals, assuming Chowla's conjecture and a square-free sieve hypothesis
+for two binary forms attached to the family \cite[\S2.2 and Main
+Theorem~2]{Helfgott}. Among the parameters \(u=\pm a/b\) of height at most \(4000\) with
 \(u-7\in p\Z_p\) for \(p=5,23,97\), \(655\) of \(1297\) have sign
 \(-1\); apart from \(u=7\), of sign \(+1\), none has height below
 \(1396\), and the first of sign \(-1\) is \(-1383/1396\).
