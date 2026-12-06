@@ -63,10 +63,10 @@ def main():
     for bounds, threshold in [(qrange, "1.13e-6"), (refined["results"][-1]["refined_q"], "8.1e-9")]:
         require(max(abs(Q(x) / qstar - 1) for x in bounds) < Q(threshold), "relative error")
     abstract = tex.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
-    require(flat(abstract).startswith("For the elliptic curve") and
-            readme.split("**", 2)[1].startswith("For the elliptic curve"), "opening")
+    require(flat(abstract).startswith("We prove from certified enclosures") and
+            readme.split("**", 2)[1].startswith("We prove from certified enclosures"), "opening")
     for surface in (flat(abstract), flat(readme)):
-        for words in ("405/29", "1.13", "second fibre of the Fano family", "we prove that the normalized ratio",
+        for words in ("405/29", "1.13", "second fibre of the Fano family", "the normalized ratio of the second derivative",
                       "formula allows, with numerator and denominator at most", "lies in the certified interval",
                       "176", "central vanishing remain open"):
             require(words in surface, "abstract/README agreement: " + words)

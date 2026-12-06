@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_second_fibre.pdf) · [TeX source](sym5_fano_second_fibre.tex) · [Verification guide](verification/README.md)
 
-**For the elliptic curve $E:y^2=x^3-3024x-26136$, a second fibre of the Fano family, we compare the second derivative at the centre of $L(\mathrm{Sym}^5 E,s)$ with the height determinant of two Fano cycles.** From certified enclosures and the functional equation we prove that the normalized ratio agrees with $405/29^3$ to relative error below $1.13\times10^{-6}$, and that no other fraction of the shape the Bloch–Kato formula allows, with numerator and denominator at most $10^6$, lies in the certified interval. The shape parallels the curve 176c2, with $29^3$ in the role of $11^3$. Exact equality and central vanishing remain open.
+**We prove from certified enclosures and the functional equation that, for the elliptic curve $E:y^2=x^3-3024x-26136$, a second fibre of the Fano family, the normalized ratio of the second derivative at the centre of $L(\mathrm{Sym}^5 E,s)$ to the height determinant of two Fano cycles agrees with $405/29^3$ to relative error below $1.13\times10^{-6}$, and that no other fraction of the shape the Bloch–Kato formula allows, with numerator and denominator at most $10^6$, lies in the certified interval.** The shape parallels the curve 176c2, with $29^3$ in the role of $11^3$. Exact equality and central vanishing remain open.
 
 ## The comparison
 
