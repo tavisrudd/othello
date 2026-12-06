@@ -1,4 +1,4 @@
-12470  README.md
+12653  README.md
 3666  analytic_period.py
 192  certificates/cusp-bound.txt
 821  certificates/diagonal.txt
@@ -22,7 +22,7 @@
 4226  mixed.py
 8438  periods.py
 1331  reciprocal.py
-3282  recognition.py
+3294  recognition.py
 3540  replay.py
 34  requirements.txt
 3931  rigid_cup.py

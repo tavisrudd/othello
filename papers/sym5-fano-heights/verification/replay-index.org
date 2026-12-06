@@ -17,7 +17,7 @@ bash verification/dyadic-diagonal/replay.sh --check
 bash verification/five-index/replay.sh --check
 #+end_src
 
-The release gate includes a byte comparison of the tracked PDF against a pinned build, the portable finite checks and the fast Green, analytic endpoint and local arithmetic replays. The portable checks aggregate recorded wall rows, row-reduce theta matrices, check smoothness and periods, and test recognition. They rely on the geometric arguments identifying the supplied rows and their multiplicities.
+=make release-check= includes a byte comparison of the tracked PDF against a pinned build, the portable finite checks and the fast Green, analytic endpoint and local arithmetic replays. The portable checks aggregate recorded wall rows, check smoothness and periods, test recognition and recompute the printed determinant ball. They rely on the geometric arguments identifying the supplied rows and their multiplicities.
 
 * Green continuation
 
@@ -37,11 +37,9 @@ bash verification/geometry/replay.sh
 bash verification/wall/plane-witness.sh
 bash verification/wall/replay.sh --offsets
 bash verification/wall/control.sh --sample
-bash verification/theta/replay.sh --line-inputs
-bash verification/theta/replay.sh
 #+end_src
 
-The geometry replay checks the dyadic data, family and marking; the wall and theta commands regenerate the marked examples, residual matrices and selected certificates. The final theta command uses the Python packages identified in the guide.
+The geometry replay checks the dyadic data, family and marking; the wall commands regenerate the marked examples and selected certificates.
 
 For longer checks of the wall table and the reciprocal representatives:
 

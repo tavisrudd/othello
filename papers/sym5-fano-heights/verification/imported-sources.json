@@ -98,30 +98,6 @@
       }
     ]
   },
-  "Kramer": {
-    "citation": "Kramer",
-    "pinpoint": "Theorem 9(2)",
-    "used": "Weyl monodromy on the ordinary smooth hyperplane sections",
-    "conventions": [
-      {
-        "aspect": "cover",
-        "requirement": "27 lines on a smooth cubic surface",
-        "matched": "The generic hyperplane section and its unordered skew line pairs are used."
-      }
-    ]
-  },
-  "GublerHertel": {
-    "citation": "GublerHertel",
-    "pinpoint": "Theorem 1.4.3",
-    "used": "Local-height induction",
-    "conventions": [
-      {
-        "aspect": "metrics",
-        "requirement": "compatible sections and canonically metrized factors",
-        "matched": "Ratios of rational sections have zero net scalar in the absolute sum by the product formula."
-      }
-    ]
-  },
   "CollinoNaranjoPirola": {
     "citation": "CollinoNaranjoPirola",
     "pinpoint": "Propositions 5.2 and 5.4",
@@ -131,18 +107,6 @@
         "aspect": "reference",
         "requirement": "Albanese embedding with a chosen reference",
         "matched": "The classes of the surface and incidence curve are multiples of theta cubed and theta to the fourth. Translating both preserves these classes and changes the inversion translate of the incidence curve by minus twice the translation."
-      }
-    ]
-  },
-  "SixAxis": {
-    "citation": "SixAxis",
-    "pinpoint": "Lemmas 2.1, 2.3 and Proposition 2.4",
-    "used": "Exhaustion of the two marked exotic dyadic gluing candidates",
-    "conventions": [
-      {
-        "aspect": "component",
-        "requirement": "nonstandard cubic component and six-axis marking",
-        "matched": "Both sources specialize the marked six-axis construction. The binary graphs are the two primitive scalar choices."
       }
     ]
   },

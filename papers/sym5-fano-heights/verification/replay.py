@@ -34,49 +34,8 @@ def wall_sum():
     print("Finite table: 11520 rows, 357120 supports, coefficients 0, 0, 496/45")
 
 
-def rank31(table):
-    pivots = {}
-    for row in table:
-        v = row.copy()
-        for col in sorted(pivots):
-            if v[col]:
-                v = [(a-v[col]*b)%31 for a,b in zip(v,pivots[col])]
-        if any(v):
-            col = next(j for j,a in enumerate(v) if a)
-            scale = pow(v[col], -1, 31)
-            pivots[col] = [a*scale%31 for a in v]
-    return len(pivots)
-
-
-def theta_ranks():
-    columns = [0, 1, 3, 4, 5, 6, 8, 10, 11, 16, 18, 20, 36, 38, 40]
-    lines = {
-        "z": [4, 27, 30, 23, 27, 23, 10, 7, 10, 7, 11, 14, 5, 3, 1],
-        "w": [28, 14, 13, 27, 24, 12, 13, 15, 21, 0, 23, 21, 26, 17, 1],
-    }
-    for name, sheet in [("section-rows.txt", 2), ("other-sheet-rows.txt", 1)]:
-        rows = iter((DATA / name).read_text().splitlines())
-        ranks = {}
-        for header in rows:
-            key, branch, nr, nc = header.split()
-            assert key not in ranks and int(branch) == sheet
-            table = [list(map(int, next(rows).split())) for _ in range(int(nr))]
-            assert all(len(row)==int(nc) and all(0<=a<31 for a in row) for row in table)
-            ranks[key] = rank31(table)
-            if sheet == 2:
-                selected = [[row[i] for i in columns] for row in table]
-                assert rank31(selected) == ranks[key]
-                candidate = lines[key.split("-")[0]]
-                values = [sum(a*b for a, b in zip(row, candidate)) % 31 for row in selected]
-                assert any(values) == key.endswith("-ambient")
-        assert ranks == {"z":14 if sheet==2 else 15, "w":14 if sheet==2 else 15,
-                         "z-ambient":15, "w-ambient":15}
-    print("Theta ranks: 14 on both selected sums, 15 with ambient rows and on the other sheet")
-
-
 def main():
     wall_sum()
-    theta_ranks()
     period = subprocess.check_output([sys.executable, HERE / "period.py"])
     assert period == (DATA / "period.txt").read_bytes()
     print("AGM period and kappa enclosure reproduced from the imported derivative interval")

@@ -8,7 +8,7 @@ Assuming the three geometric identifications stated below, the replay gives the 
 | $`AB`$ | −959.761219723100014688178837902419 | −959.761219723100014688178837902419 |
 | $`BB`$ | −1144.579728876105131953396072705621 | −1118.149594313705314401068872379605 |
 
-The absolute determinant $`R`$ lies between $`128422088.586074980635`$ and $`128422088.586074980636`$. Using the independently specified bracket for $`\kappa=L''(\operatorname{Sym}^5 E,3)/(2\Omega)`$, the prespecified searches miss at reduced heights $`10`$ and $`100`$. At height $`1000`$, the quotient interval lies inside exactly one band, centered at $`1/(2^{13}11^3)`$. Exact equality between $`\kappa/R`$ and the center remains open.
+The absolute determinant $`R`$ lies between $`128422088.586074980635`$ and $`128422088.586074980636`$. The number $`1/(2^{13}11^3)`$ is identified from the computed quotient. With a bracket for $`\kappa=L''(\operatorname{Sym}^5 E,3)/(2\Omega)`$ of relative width below $`10^{-7}`$, `recognition.py` compares the quotient interval with bands about the numbers $`2^k5^j(810/1331)a/b`$ defined there. No band meets it at reduced heights $`10`$ and $`100`$. At height $`1000`$, the quotient interval lies inside exactly one band, centered at $`1/(2^{13}11^3)`$. Exact equality between $`\kappa/R`$ and the center remains open.
 
 ## Replay
 

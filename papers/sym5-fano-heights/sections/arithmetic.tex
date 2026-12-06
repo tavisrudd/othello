@@ -573,14 +573,36 @@ so the computation leaves \(k_2\) undetermined.
 
 \subsection{The conditional equality}
 
+The criterion below uses five hypotheses. Write \(M\) for the
+rational motivic finite group of the motive with \(\ell\)-adic
+realization \(V_\ell\), and
+\(M'\) for that of its dual.
+\begin{enumerate}
+\item[(H1)] \emph{Basis.} \(M\) and \(M'\) have dimension two, with
+bases \(A,B\), the dual basis being identified by cup polarization.
+\item[(H2)] \emph{Realization.} For every prime \(\ell\) the
+\(\ell\)-adic Abel--Jacobi map induces isomorphisms
+\(M\otimes\Q_\ell\to H^1_f(\Q,V_\ell)\) and likewise for \(M'\).
+\item[(H3)] \emph{Nondegeneracy.} The height pairing on \(M\) is
+nondegenerate.
+\item[(H4)] \emph{Indices.} The products \(I=\prod_\ell I_\ell\) and
+\(J=\prod_\ell J_\ell\) are finite.
+\item[(H5)] \emph{Finiteness.} The order
+\(s=\prod_\ell\#\ShaBK_\ell\) is finite.
+\end{enumerate}
+At \(\ell=7\), \(H^1_f(\Q,V_7)\) has dimension two with basis the
+images of \(A,B\), and \(\ShaBK_7=0\)~\cite{Rudd}; injectivity of the
+Abel--Jacobi map on \(M\) is not known, so (H1) and (H2) are not known
+even at seven. At \(\ell=5\) the dimension of \(H^1_f(\Q,V_5)\) is not
+known, and Theorem~\ref{thm:five-dual-index} is stated for every rank.
+Under (H1), the enclosure \(R>0\) of
+Proposition~\ref{prop:green-heights} gives (H3). Hypotheses (H4) and
+(H5) are open at every prime other than seven.
+
 \begin{proposition}\label{prop:leading-term-criterion}
 \coverage{absent}\imports{Rudd,BlochKato,BurnsFlach,DW}
 \uses{prop:fano-saturation,prop:local-leading-factors,thm:five-dual-index}
-Suppose the two rational motivic finite groups have the named
-rank-two bases, the dual basis being identified by cup polarization.
-Assume the rational finite realization comparisons, nondegeneracy
-of the height pairing, finiteness of the two index products and
-finiteness of \(s=\prod_\ell\#\ShaBK_\ell\). Use the primitive
+Assume (H1)--(H5). Use the primitive
 period \(\Omega=u_+^6|u_-|^3/(2\pi)^3\), where \(u_+,u_-\)
 are the primitive real and imaginary periods of \(dx/(2y)\).
 For \(R=|\det(h(i,j))|\) in the named cycle frame, put

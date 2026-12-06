@@ -63,6 +63,9 @@ def main():
         output = subprocess.check_output([sys.executable, HERE / "local" / program])
         assert output == (HERE / "local" / certificate).read_bytes(), certificate
     print("Verified the local inertia and torsion certificates", flush=True)
+    output = subprocess.check_output([sys.executable, HERE / "printed-heights.py"])
+    assert output == (HERE / "printed-heights.txt").read_bytes(), "printed-heights.txt"
+    print("Verified the determinant ball from the printed height entries", flush=True)
     for script in ("replay.py", "crossing-example.py"):
         subprocess.run([sys.executable, HERE / script], check=True)
 

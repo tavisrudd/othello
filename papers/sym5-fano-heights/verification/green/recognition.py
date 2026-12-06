@@ -1,4 +1,4 @@
-"""Exact comparison with the prespecified reduced-height bands."""
+"""Exact comparison of the quotient interval with the reduced-height bands."""
 from fractions import Fraction
 from math import gcd, isqrt
 

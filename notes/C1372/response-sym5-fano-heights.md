@@ -30,3 +30,66 @@ The published title is retained for continuity with its DOI. Section 3 keeps its
 The revised PDF has SHA-256 `8e218b24510ea1d1884802b9ad6ddd7856d9187227f301ce59a1370644432e7c`. The separate SHA-256 of `verification/SHA256SUMS` is `9157ee5f99347bf26294d903c734bdc5d2ded90cc0b7a7c1b844f2c71cb4276a`.
 
 Both `make manuscript` and `make release-check` exited successfully.
+
+# Round: fresh cold read of the revision (coldread-sym5-fano-heights.md)
+
+## Major comments
+
+1. **496/45 cancels from R.** Verified from the paper's own formulas (exact check:
+   `notes/C1372/heights-496-cancellation.md`, `.py`, `.out`). v_11(lambda_BB) =
+   -7680(82080/243 + c_BB) with c_BB the f_BB wall mean, so H_BB = g_BB + 576 log 3 -
+   (82080/243) log 11 for any c_BB; the AA wall mean cancels the same way; the mixed wall mean
+   does not (lambda_AB is fixed by the identity vertex). Section 8 now says so; the "2.4%" and
+   "strongest evidence ... sign and size of that correction" sentences are gone. The abstract no
+   longer features 496/45; the introduction states the cancellation after Theorem 1.1; the
+   README lede and "Proved" bullet say the comparison does not test it and list what it does
+   test. Title unchanged (it does not name 496/45).
+2. **What the agreement tests.** New paragraph "What the agreement tests" in Section 8: tested
+   finite corrections (144 log 11, 576 log 3, (82080/243) log 11, vanishing mixed wall mean),
+   invisibility of rational rescalings of A, B and of the pairing (examples: factor 2 in
+   lem:based-markings, half-trace, 1/(2N), weight of real currents), the unexplained 2^13,
+   q_0 identified a posteriori with the search set S of `verification/green/recognition.py`
+   (unique band hit at a,b <= 1000, none at a,b <= 100), and uniqueness of q_0 among rationals
+   with denominator <= 10^44 in the final enclosure (proved inline). The 11^3 and 3^4·5
+   cancellations are labelled consistency observations under the criterion's hypotheses.
+   "prespecified" wording removed from `verification/green/README.md` and `recognition.py`.
+3. **Imports.** Gu: Theorem 1.3, Remark 1.5 and Proposition 5.3 are now quoted (paragraph "The
+   imported height identity" after prop:gu-reduction), read from the cached arXiv PDF
+   (litcache key arXiv:2609.33223, v2). One fragment of Theorem 1.3 (the group containing Q-hat)
+   is elided with "..." because the PDF text layer drops its decorations. The introduction
+   names the dependence on the 2026 preprint. Saito: Corollary 1 quoted from arXiv
+   math/0506020v4 (fetched once; not in the cache). It contains no normalizing constant; the
+   text now says so and attributes the scalar to the marked branch derivatives and coefficient
+   isolation. Companion: the Prop. 2.6 citation is replaced by the paper's own identity
+   Delta - Gamma_[-1] = 2 pi_1 (proof of lem:integral-picard); the Rosati form 2(I+11^T) is now
+   derived (A_5-invariance gives c(I+11^T); the Clemens-Griffiths class theta^3/3! gives the Gram
+   determinant rule; degree 16 from companion Lemma 3.3 gives c = 2). The Pfaffian rule in
+   exceptional-open-lengths now cites [CG, §13] instead of the companion's proof of Theorem 3.2.
+4. **Deferred to the author:** restructuring or splitting Section 5 (major 4).
+5. **Deferred to the author:** perturbation table / lower-degree corroboration of the frame
+   exponents (major 5).
+6. **Proposition 5.1 (prop:green-heights).** Now prints the outward 60-digit entry balls of
+   `verification/green/certificates/target.txt` and the determinant ball obtained from them by
+   exact interval arithmetic (radius 6.69e-52), checked by the new committed
+   `verification/printed-heights.py` (output `printed-heights.txt`, run by `check.py`). The
+   proof names the propositions it combines and records the narrower 3.89e-52 ball.
+7. **Hypotheses.** Section 7 lists (H1)-(H5) with their status (seven-adic rank and Sha known,
+   injectivity of AJ unknown, H3 from R > 0 under H1, H4/H5 open). The abstract and README
+   replace "rational rank two" by "if H^1_f(Q, V_5) has dimension two ... at the prime five".
+8. **Section 3 removed** (`sections/jacobian.tex`), with its introduction paragraph, notation
+   entry, appendix theta row and commands, the theta replay (`verification/theta/`, two data
+   files, `theta_ranks` in `replay.py`), the `theta` evidence entry, the SixAxis, Kramer and
+   GublerHertel source records, and the two claim-map rows. "integration pilots", "release
+   gate", "statement pins", "selected-sheet acceptance trace" and "draft" are gone from the
+   README and verification guide.
+
+## Minor comments
+
+- Abstract and README lede now say "computer-assisted" and state 2^13 is unexplained.
+- Misprint in lem:based-markings: **not changed.** Under the stated convention
+  (M_g v)_i = v_{g^{-1}i} - v_{g^{-1}5} with gamma = (2 4 3 5), the image of (U,U,W,W,0) is
+  (U-W, -W, 0, U-W, 0). The suggested (U-W, U-W, -W, -W, 0) cannot arise from any permutation
+  (an image always has exactly one entry -v_{g^{-1}5}, and its last entry is 0). The printed
+  (U-W, U-W, -W, 0, 0) arises only from permutations fixing {1,2} setwise. The label order or
+  cycle needs the author's check; the conclusion alpha = -1 is unaffected.
+- Other minor comments not addressed in this round.

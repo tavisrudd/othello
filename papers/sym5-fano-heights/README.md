@@ -6,13 +6,13 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
-**We prove that for the elliptic curve 176c2 the central second derivative of the symmetric-fifth-power L-function, divided by $`2\Omega R`$, where Ω is the primitive period and R the Beilinson–Bloch height determinant of two explicit Fano cycles, agrees with 1/(2¹³·11³) to 44 digits.** We compute the heights independently of the L-value by combining local intersections with continuation of the cycles’ normal functions.
+**We prove, by a computer-assisted interval calculation, that for the elliptic curve 176c2 the central second derivative of the symmetric-fifth-power L-function, divided by $`2\Omega R`$, where Ω is the primitive period and R the Beilinson–Bloch height determinant of two explicit Fano cycles, agrees with 1/(2¹³·11³) to 44 digits.** We compute the heights independently of the L-value by combining local intersections with continuation of the cycles’ normal functions. The number $`q_0`$ is read off from the computed value; it is the only rational number with denominator at most $`10^{44}`$ in the enclosure. A rational rescaling of either cycle or of the pairing multiplies $`q`$ by a rational number, so the agreement does not test such normalizations.
 
 ```math
 q=\frac{L''(\mathrm{Sym}^5 E,3)}{2\Omega R},\qquad \left|\frac{q}{q_0}-1\right|<5.08\times10^{-45},\qquad q_0=\frac{1}{2^{13}\,11^{3}} .
 ```
 
-The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator. In rational rank two the dual Selmer lattice has index five in the primal lattice. Under the realization and finiteness hypotheses, the exact formula at the candidate still requires equalities between cycle indices and group orders at odd primes as well as a volume and index relation at two. Rationality and exact equality remain open.
+The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator; the factor 2¹³ is unexplained. If $`H^1_f(\mathbf Q,V_5)`$ has dimension two, the dual Selmer lattice at the prime five has index five in the primal lattice. Under the realization and finiteness hypotheses, the exact formula at the candidate still requires equalities between cycle indices and group orders at odd primes as well as a volume and index relation at two. Rationality and exact equality remain open.
 
 > To our knowledge, this is the first numerical test of the Beilinson–Bloch leading-term prediction for a motive whose rational Hodge realization is simple and has level greater than one, in which the predicted complex central leading coefficient and the global height pairing on explicitly constructed homologically trivial cycles of codimension greater than one are evaluated independently.
 >
@@ -22,10 +22,10 @@ The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://d
 
 ## What is proved, assumed and open
 
-- **Proved.** The split between finite and real heights depends on the rational frames. In the target frames, the finite matrix is zero except for the second diagonal entry, $`(496/45)\log 11`$. To express the transported real heights in these frames, the mixed real entry receives a correction of $`144\log 11`$. Adding the finite and real matrices gives the global determinant $`R=128422088.586074980635\ldots`$. The local Tamagawa factor $`c_{11}=1620/1331`$ accounts for the $`11^3`$ in the candidate denominator. The factor $`2^{13}`$ remains unexplained.
-- **Proved for the named cycles.** Their rational Abel–Jacobi classes satisfy the Bloch–Kato finite conditions at coefficient primes two, three and five. At five, elliptic descent bounds the image of the dual lattice modulo five times the primal lattice by one dimension. Specialization at 181 detects the first cycle on this line. In rational rank two the dual lattice has index five in the primal lattice, independently of the real comparison.
+- **Proved.** The split between finite and real heights depends on the rational frames. In the target frames, the finite matrix is zero except for the second diagonal entry, $`(496/45)\log 11`$. This coefficient cancels from $`R`$: the scalar converting the diagonal family frame to the target frame contains the same wall mean, so the numerical comparison does not test it. The comparison does test the frame corrections $`144\log 11`$, $`576\log 3`$ and $`(82080/243)\log 11`$ and the vanishing of the mixed wall mean. Adding the finite and real matrices gives the global determinant $`R=128422088.586074980635\ldots`$. The local Tamagawa factor $`c_{11}=1620/1331`$ accounts for the $`11^3`$ in the candidate denominator. The factor $`2^{13}`$ remains unexplained.
+- **Proved for the named cycles.** Their rational Abel–Jacobi classes satisfy the Bloch–Kato finite conditions at coefficient primes two, three and five. At five, elliptic descent bounds the image of the dual lattice modulo five times the primal lattice by one dimension. Specialization at 181 detects the first cycle on this line. If $`H^1_f(\mathbf Q,V_5)`$ has dimension two, the dual lattice has index five in the primal lattice, independently of the real comparison.
 - **Proved assuming finiteness.** If the primal and dual five-primary Bloch–Kato quotients are finite, five times the cup polarization gives a perfect alternating pairing on the primal quotient, so its order is a square.
-- **Assumed for the exact criterion.** The arithmetic equivalence below uses the stated realization, nondegeneracy, finite-index and finiteness hypotheses.
+- **Assumed for the exact criterion.** The arithmetic equivalence below uses five numbered hypotheses: a rank-two motivic basis, the realization isomorphisms at every prime, nondegeneracy of the height pairing, finiteness of the index products, and finiteness of the Bloch–Kato groups. At seven the Bloch–Kato group vanishes; the hypotheses are otherwise open.
 - **Independent of the heights.** The enclosure of $`L''(3)/(2\Omega)`$ has relative radius below $`5.08\times10^{-45}`$, and below $`3.21\times10^{-49}`$ using the companion paper's theorem $`L(3)=0`$.
 - **Open.** The absolute dyadic volume, the dyadic dual index, the remaining cycle indices and group orders, and rationality of $`q`$ and its exact equality with $`q_0`$.
 
@@ -62,7 +62,7 @@ finite computations.
 ## Citation
 
 Tavis Rudd, *Finite Height Contributions of Two Fano Cycles on the Fifth Power
-of an Elliptic Curve*, draft, December 2026, DOI
+of an Elliptic Curve*, December 2026, DOI
 [10.5281/zenodo.24852205](https://doi.org/10.5281/zenodo.24852205). The repository
 is `tavisrudd/sym5-fano-heights` on GitHub.
 

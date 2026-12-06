@@ -12,17 +12,65 @@ corrections to the transported real entries in the order \(AA,AB,BB\):
 \]
 The height calculation takes no analytic leading coefficient as input.
 
-For the frames of Theorem~\ref{thm:finite-matrix} put
-\(R_\infty=\det H_\infty\), before adding the finite height. Since
-only the second diagonal changes,
+The coefficient \(496/45\) of Theorem~\ref{thm:finite-matrix} does
+not affect \(R\). The family frame \(F_B\) has mean valuation
+\(-7680\cdot82080/243\) at 11, from the Haar slope and the
+relative Tate profile (Propositions~\ref{prop:diagonal-haar}
+and~\ref{prop:diagonal-relative-profiles}). The scalar
+\(\lambda_{BB}\) is the quotient of this frame by \(f_{BB}\), so
+\(v_{11}(\lambda_{BB})=-7680(82080/243+496/45)\) by
+Proposition~\ref{prop:diagonal-target-scalars}. Hence
 \[
- R-R_\infty=(H_\infty)_{AA}\,(496/45)\log11<0 .
+ H_{BB}=a_{BB}+\tfrac{496}{45}\log 11
+ =g_{BB}+576\log 3-\tfrac{82080}{243}\log 11,
 \]
-Omitting that finite term raises the determinant by about \(2.4\%\)
-of its final value. With it included, the strongest numerical evidence
-for the local calculations is the 44-digit agreement with the
-independent analytic enclosure, including the sign and size of that
-correction. Propositions~\ref{prop:green-heights}
+where \(g_{BB}\) is the continued Green height in the frame \(F_B\).
+Any other value of the wall mean would change \(a_{BB}\) and the
+finite entry by opposite amounts. The same holds for the mean of
+\(f_{AA}\), which enters \(\lambda_{AA}\) in the same way. The mixed
+wall mean does not cancel: \(\lambda_{AB}\) is fixed by the
+identity-vertex normalization of \(f_{AB}\)
+(Lemma~\ref{lem:mixed-target-order}), not by its mean.
+
+\paragraph{What the agreement tests.}
+At the finite places the comparison constrains the three frame
+corrections \(144\log 11\), \(576\log 3\) and \((82080/243)\log 11\),
+and the vanishing of the mixed wall mean. It also constrains every
+transcendental ingredient of \(R\) and of \(\kappa\), and the relative
+normalization of \(H_{AA}H_{BB}\) against \(H_{AB}^2\). It does not
+test the diagonal wall means. Replacing \(A,B\) by \(\alpha A,\beta B\)
+with \(\alpha,\beta\in\Q^\times\) multiplies \(R\) by
+\(\alpha^2\beta^2\), and rescaling the pairing by \(c\in\Q^\times\)
+multiplies \(R\) by \(c^2\). Such a change multiplies \(q\) by a
+rational number. The agreement therefore does not detect a common
+rational factor in the definition of the cycles (for example the
+factor \(2\) in Lemma~\ref{lem:based-markings} or the half-trace),
+in the factor \(1/(2N)\) of Proposition~\ref{prop:gu-reduction}, or
+in the weight of the real currents. Such a factor would change
+\(q_0\), and in particular its power of two, which is unexplained.
+
+The number \(q_0\) is identified from the computed quotient. Let
+\(\mathcal S\) be the set of numbers \(2^k5^j(810/1331)x\) with
+\(k\in\Z\), \(0\le j\le2\) and \(x=a/b\) in lowest terms, where
+\(a,b\le1000\) are prime to seven and are squares up to powers of
+two and five. The script \path{verification/green/recognition.py}
+encloses \(q\) using a bracket for \(\kappa\) of relative width below \(10^{-7}\) and the
+determinant ball. Exactly one element of \(\mathcal S\) lies within
+relative distance \(4\cdot10^{-7}\) of that interval, namely
+\(q_0\), with \(x=1/405\) and \(j=0\). For \(a,b\le100\) there is none.
+Within the final enclosure \(q_0\) is unique among all rationals of
+bounded denominator. If \(a/b\ne q_0\) then
+\(|a/b-q_0|\ge1/(2^{13}11^3b)\), while every point of the enclosure
+lies within \(5.08\cdot10^{-45}q_0\) of \(q_0\). Hence any other
+rational in the enclosure has \(b>1/(5.08\cdot10^{-45})>10^{44}\).
+The factorization of \(q_0\) is compared with the local factors in
+Proposition~\ref{prop:leading-term-criterion}. There the cancellation
+of \(11^3\) by \(c_{11}\) and of \(3^4\cdot5\) by the index data are
+consistency observations under the hypotheses of that proposition;
+the power of two remains free.
+
+\paragraph{The enclosure.}
+Propositions~\ref{prop:green-heights}
 and~\ref{prop:certified-kappa} give
 \[
  Rq_0=11.778004872730921137929987749250514\ldots,\qquad
@@ -31,11 +79,6 @@ and~\ref{prop:certified-kappa} give
 The signed discrepancy interval contains zero. No denominator bound
 is known that would turn this enclosure into exact equality.
 
-The sign conventions also give
-\[
- 7680^2\det H = r_{AA}r_{BB}-r_{AB}^2-7680d\,r_{AA},
- \qquad d=(496/45)\log 11 .
-\]
 The exact arithmetic criterion in
 Proposition~\ref{prop:leading-term-criterion} has its separate
 realization, index and finiteness hypotheses.
@@ -65,7 +108,7 @@ The persistent record is
 \href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
 For this version, match the SHA-256 of \path{verification/SHA256SUMS}:
 \begin{verbatim}
-9157ee5f99347bf26294d903c734bdc5d2ded90cc0b7a7c1b844f2c71cb4276a
+1bd4748820a841e5bfe9357dcf6dadcca3f651bf57a3c3a1ddcb857c258edd17
 \end{verbatim}
 It identifies the exact evidence independently of the version shown on the
 repository landing page.
@@ -90,9 +133,6 @@ Calculation & Lightweight replay & Regeneration & Shared input \\
 Wall sums & Sum 11,520 retained rows and check a worked crossing. &
 Generate offsets, recompute signed counts on all sheets and compare the
 scalar orbit counter. & Marked maps, coverage, multiplicities and atlas.\\
-Theta sections & Reduce retained matrices and check ranks. &
-Generate the marked line inputs and both residue matrices. &
-The geometric section and integral lift.\\
 Mixed target at 3 and 7 & Check the transformed ternary cubics and
 the reciprocal chordal branch at seven. & Regenerate the sextic
 ranks and the binary derivative resultant. & Extension over the
@@ -115,24 +155,20 @@ Only the tighter bound uses central vanishing.\\
 \end{tabular}
 \end{table}
 
-To regenerate the marked inputs and recount the worked row, enter the compiler shell once:
+To regenerate the marked inputs and recount the worked row, run
 \begin{verbatim}
 nix develop "path:$ERGODIS_SOURCE/nix"
 bash verification/wall/plane-witness.sh
 bash verification/wall/replay.sh --offsets
 bash verification/wall/control.sh --sample
-bash verification/theta/replay.sh --line-inputs
-bash verification/theta/replay.sh
 \end{verbatim}
 The \texttt{--full} mode of \texttt{wall/replay.sh} regenerates the
 (ZZ), (ZW) and (WW) tables. The scalar \texttt{--all} mode of
 \texttt{wall/control.sh} independently counts zero-wall crossings and
 recomputes all 31 anchors on each of 62 (WW) orbit representatives.
 It takes the marked squares, orbit partition and pole degrees as inputs.
-Section~\ref{sec:finite} proves chart coverage and multiplicity. The theta descent recomputes
-both residue matrices. Its characteristic-zero interpretation uses
-the section and lift in Section~\ref{sec:jacobian}. The supplement
-guide specifies dependencies and the compiler-compatible library.
+Section~\ref{sec:finite} proves chart coverage and multiplicity. The
+verification guide specifies the dependencies.
 
 For the outward enclosures of the height entries and determinant, the monodromy fit, and the integer
 separation witnesses, see respectively

@@ -35,15 +35,28 @@ Write \(Y_z,Y_w\) for the pushforwards of the fundamental cycles at
 \(s,27/s\) in these coordinates, and \(V_i=Y_i+\sigma_*Y_i\) for
 their full traces, where \(\sigma\) is conjugation on \(K\).
 All cycle pushforwards retain their multiplicities.
-\item \emph{Scale and projector} (Lemma 3.3, the proof of Theorem 3.2,
-and Proposition 2.6). The disjoint-edge intersection
-\(\deg(f_{45}^*[0]\,f_{23}^*[0])=16\) fixes the positive Rosati
-form on the root star to \(2(I+\mathbf1\mathbf1^{\mathsf T})\).
+\item \emph{Scale} (Lemma 3.3). The disjoint-edge intersection is
+\(\deg(f_{45}^*[0]\,f_{23}^*[0])=16\).
+\end{itemize}
+
+The positive Rosati form on the root star follows. The edge maps are
+equivariant for the doubly transitive label action of \(A_5\), whose
+augmentation representation is absolutely irreducible. The form is
+therefore \(c(I+\mathbf1\mathbf1^{\mathsf T})\) in the star coordinates
+with \(v_5=0\), for some \(c>0\). The Fano surface has class
+\(\theta^3/3!\) in its principally polarized intermediate
+Jacobian~\cite[\S13]{CG}. Hence the degree of
+\(f^*[0]\,g^*[0]\) for two maps to \(E\) is the Gram determinant
+\(Q(f,f)Q(g,g)-Q(f,g)^2\) of their pulled-back forms. For
+\(f_{45}\) and \(f_{23}=f_{25}-f_{35}\) the vectors are \(e_4\) and
+\(e_2-e_3\); both have norm \(2c\) and they are orthogonal. Thus
+\(4c^2=16\) and the form is \(2(I+\mathbf1\mathbf1^{\mathsf T})\).
 Transport multiplies this form by three in the first case and by one
 in the second. These are the two area calibrations used below.
-The integral elliptic odd correspondence agrees rationally with
-\((1-[-1]_*)/2\), giving the signed averaging convention below.
-\end{itemize}
+By the proof of Lemma~\ref{lem:integral-picard},
+\(\Delta-\Gamma_{[-1]}=2\pi_1\) for the integral elliptic odd
+correspondence \(\pi_1\), which therefore agrees rationally with
+\((1-[-1]_*)/2\). This gives the signed averaging convention below.
 
 Let \(G=\{\pm1\}^5\rtimes S_5\) act by coordinate inversions and
 permutations. Put \(N=3840\), \(\chi(g)=\operatorname{sgn}(p)\prod_a\epsilon_a\)
@@ -77,6 +90,39 @@ Beilinson--Bloch pairing in the convention of the main theorem,
 Here \(k\) can be any number field over which the data are computed,
 and the absolute values extend the usual ones on \(\Q\).
 \end{proposition}
+
+\paragraph{The imported height identity.}
+We use three statements of~\cite{Gu}, in Gu's notation. Let \(A\) be
+an abelian variety of dimension \(g\) over a number field \(K\), and
+\(L\) an ample symmetric line bundle on \(A\) rigidified along the
+identity section. Put \(Q=m^*L-p_1^*L-p_2^*L\),
+\(\mathcal F_L(Z)=p_{2,*}(p_1^*Z\cdot e^{c_1(Q)})\) and
+\(\mathrm{Ce}(V)=\frac12(V-[-1]^*V)\). For a cycle \(V\) of pure
+dimension \(d\), Gu defines
+\(h_{BB,\mathcal F}(\mathrm{Ce}(V))=\frac{(-1)^d}{[K:\Q]}
+\langle\mathrm{Ce}(V),\mathcal F_L\mathrm{Ce}(V)\rangle_{BB}\), the
+pairing taking the component of complementary codimension. All his
+heights are absolute: they are divided by \([K:\Q]\).
+\begin{itemize}
+\item \cite[Theorem 1.3]{Gu}: ``Let \(V\) be any cycle of pure
+dimension \(d\) on \(A\). Endow \(L\) with its canonical adelic metric.
+Let \(\widehat Q=m^*\overline L-p_1^*\overline L-p_2^*\overline L\)
+\ldots. Then we have
+\[
+ h_{BB,\mathcal F}(\mathrm{Ce}(V))=\frac{(-1)^d}{(2d+1)!\,[K:\Q]}\,
+ \widehat Q^{\,2d+1}\cdot[V\times V].\text{''}
+\]
+\item \cite[Remark 1.5]{Gu}: for \(1\le q\le g\) and a cycle \(z\) of
+codimension \(q\) and Beauville degree one,
+\(h_{BB,{\rm Lef}}(z)=\frac{(-1)^q}{[K:\Q]}\langle z,L^{g+1-2q}z\rangle_{BB}\).
+\item \cite[Proposition 5.3]{Gu}, final assertion: ``if \(2q\le g+1\)
+and \(z\in P^q_1(A)\) is primitive, then
+\(h_{BB,\mathcal F}(z)=\frac{h^0(L)}{(g+1-2q)!}\,h_{BB,{\rm Lef}}(z)\).''
+\end{itemize}
+Here \(A=X\), \(g=5\), \(d=2\), \(q=3\), \(K=k\), and \(L\) is the
+product polarization, so \(h^0(L)=1\). Theorem 1.3 is a global
+identity; the split into places in \eqref{eq:absolute-height-sum}
+comes from height induction for a principal divisor.
 
 \begin{proof}
 The product odd projector makes \([n]^*\) act by \(n^5\) on

@@ -8,7 +8,7 @@ python3 verification/check.py
 python3 verification/crossing-example.py
 ```
 
-The portable checker verifies statement pins, registry links and file hashes, then reaggregates 11,520 recorded wall rows and 357,120 support contributions. It obtains coefficients 0, 0 and 496/45. It row-reduces the retained theta matrices, reproduces the CM fibre smoothness certificates and period enclosure, and tests the bounded recognition comparator. These checks take the geometric charts and row generation as inputs; the manuscript gives the coverage, multiplicity and lifting arguments.
+The portable checker verifies the statement hashes, registry links and file hashes, then reaggregates 11,520 recorded wall rows and 357,120 support contributions. It obtains coefficients 0, 0 and 496/45. It reproduces the CM fibre smoothness certificates and period enclosure, tests the bounded recognition comparator, and recomputes the determinant ball of the height proposition from the printed entry balls ([printed-heights.py](printed-heights.py), output [printed-heights.txt](printed-heights.txt)). These checks take the geometric charts and row generation as inputs; the manuscript gives the coverage, multiplicity and lifting arguments.
 
 The Green calculation has a separate replay:
 
@@ -17,7 +17,7 @@ uv run --no-project --with-requirements verification/green/requirements.txt pyth
 uv run --no-project --with-requirements verification/green/requirements.txt python verification/green/replay.py
 ```
 
-The fast command uses stored complex Green balls and rechecks their downstream arithmetic; the full command recomputes the mixed and diagonal continuations. Both check the supplement's integrity and compare regenerated outputs with retained certificates. Append `--pari` to either command to reproduce the independent PARI/GP comparison; this also requires `gp`. The [frame comparisons](frames/README.md) supply the geometric interpretation of the integral source and of the mixed and diagonal arithmetic frames. The continuation program takes these comparisons as mathematical inputs. The raw Haar means $`r_{ij}`$ and archimedean contributions $`a_{ij}=-r_{ij}/7680`$ are distinct. Only the second diagonal receives the finite contribution.
+The fast command uses stored complex Green balls and rechecks their downstream arithmetic; the full command recomputes the mixed and diagonal continuations. Both check the supplement's integrity and compare regenerated outputs with retained certificates. Append `--pari` to either command to reproduce the independent PARI/GP comparison; this also requires `gp`. The [frame comparisons](frames/README.md) supply the geometric interpretation of the integral source and of the mixed and diagonal arithmetic frames. The continuation program takes these comparisons as mathematical inputs. The raw Haar means $`r_{ij}`$ and archimedean contributions $`a_{ij}=-r_{ij}/7680`$ are distinct. Only the second diagonal receives the finite contribution. That contribution cancels from the determinant: the diagonal frame scalar at 11 contains the same wall mean with the opposite sign.
 
 The [analytic enclosure](analytic/README.md) computes the derivative and primitive period independently of the regulator. The [arithmetic supplement](arithmetic/README.md) gives the small-prime saturation and local factors. The [five-primary index certificate](five-index/README.md) checks the two fixed lines on each marking at 181, their elliptic logs and tangent weights, and the coefficient kernel used in the global dual comparison. For the heights of the named cycles, the bound uses the marked branch derivatives and the mixed and diagonal arithmetic frame comparisons proved in the paper. It gives $`|\kappa/(Rq_0)-1|<5.08\times10^{-45}`$. Rationality and equality of the quotient with the proposed center remain open.
 
@@ -25,7 +25,7 @@ The [characteristic-eleven singular-locus certificate](geometry/eleven_singular.
 
 The [exceptional open at eleven](exceptional-open/README.md) has a geometric smoothness certificate and an exact check of the signed four-coordinate degrees. Together with the moving-probe argument they give all local source-pair lengths over the smooth open. The separate arithmetic proof excludes contributions at the four punctures. Gluing the good and Tate models identifies the compact cup with this intersection. The mixed target calculation proves the three remaining Gauss-content equalities using [the two strict dyadic discs](dyadic-mixed/README.md), [the integral ternary models](ternary-mixed/README.md) and [the chordal chart at seven](frames/seven-secant.txt).
 
-The [good-anchor checks](diagonal-anchors/README.md) verify the primitive chordal equations and type-II pair degrees in both CM orientations. The [Tate-box checks](diagonal-nodes/README.md) verify all sixty pair saturations and all forty-five partial boxes, with independent wrap counts on the stated sample. The manuscript proves the all-traits specialization and general wrap formulas. Both portable replays are part of the release gate.
+The [good-anchor checks](diagonal-anchors/README.md) verify the primitive chordal equations and type-II pair degrees in both CM orientations. The [Tate-box checks](diagonal-nodes/README.md) verify all sixty pair saturations and all forty-five partial boxes, with independent wrap counts on the stated sample. The manuscript proves the all-traits specialization and general wrap formulas. `make release-check` runs both portable replays.
 
 ## Native geometric replays
 
@@ -75,11 +75,9 @@ bash verification/geometry/replay.sh
 bash verification/wall/plane-witness.sh
 bash verification/wall/replay.sh --offsets
 bash verification/wall/control.sh --sample
-bash verification/theta/replay.sh --line-inputs
-bash verification/theta/replay.sh
 ```
 
-The geometry replay regenerates the recorded dyadic, family and marking controls. The wall commands regenerate one marked plane and the offset squares, then use the scalar counter on the worked row. The theta commands regenerate the line samples, minor positions and residual cofactor vectors, and reconstruct the residual evaluation matrices and the selected-sheet acceptance trace. The final theta command also needs `uv` and either network access or cached wheels for SymPy 1.14.0 and python-flint 0.9.0.
+The geometry replay regenerates the recorded dyadic, family and marking controls. The wall commands regenerate one marked plane and the offset squares, then use the scalar counter on the worked row.
 
 `bash verification/wall/replay.sh --full` regenerates the ZZ, ZW and WW tables. `bash verification/wall/control.sh --all` independently recomputes zero-wall crossings and all 31 anchors on each of 62 WW orbit representatives. The scalar counter uses the common marked atlas and orbit partition, reads the pole degrees from the full table, and compares its anchors with that table. These longer computations default to one worker, with at most twelve via `HEIGHT_WORKERS`. The scalar driver creates and removes a temporary directory under `HEIGHT_SCRATCH`, defaulting to `TMPDIR` or `/tmp`. Give the scratch root as an absolute path.
 
@@ -97,7 +95,7 @@ The finite-place section supplies chart coverage and multiplicity. Its opening i
 
 ## Retained evidence
 
-The [evidence registry](evidence.json) records what each current command regenerates. The current supplement includes the [geometry replay sources](geometry/). The textual specialization and tame descent give the dyadic proof. The integration pilot data and generators are outside the supplement. Their numerical observations and model-based cost estimates serve as context. The period reconstruction takes the analytic derivative interval as an imported input. The [replay index](replay-index.org) collects the current commands and records these boundaries.
+The [evidence registry](evidence.json) records what each current command regenerates. The current supplement includes the [geometry replay sources](geometry/). The textual specialization and tame descent give the dyadic proof. The period reconstruction takes the analytic derivative interval as an imported input. The [replay index](replay-index.org) collects the current commands and records these boundaries.
 
 ## The CM anchor and the diagonal frames
 
@@ -111,4 +109,4 @@ The [closed dyadic disk calculation](dyadic-diagonal/README.md) verifies the nor
 
 ## Statement coverage
 
-The [claim map](claim-map.json) pins the theorem-like statements, including the Green enclosure, the certified analytic comparison and the open problem. Formal coverage is absent throughout. The [dependency graph](dependency-graph.dot) records statement-level dependencies; it does not check every proof step. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies arithmetic checks and their inputs.
+The [claim map](claim-map.json) records a hash of each theorem-like statement, including the Green enclosure, the certified analytic comparison and the open problem. Formal coverage is absent throughout. The [dependency graph](dependency-graph.dot) records statement-level dependencies; it does not check every proof step. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies arithmetic checks and their inputs.

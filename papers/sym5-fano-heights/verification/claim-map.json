@@ -79,26 +79,6 @@
     "statement_sha256": "424bd9c7bc034a531fe30a8c4c2302ed3cf714db9ee2f02abaa054f45d21f152",
     "terminal_sha256": null
   },
-  "prop:sum-section": {
-    "coverage": "absent",
-    "declarations": [],
-    "objects": "The sum divisor on each marked source Jacobian",
-    "hypotheses": "Specified translated Abel embedding, glue and theta chart",
-    "conclusion": "The sum map has degree two and the section line is specified in 3Theta.",
-    "cautions": "Projective reconstruction leaves a metric scalar.",
-    "statement_sha256": "b95f2ee4f99570740abca4411d6db773d6fd0e3a2a5401ddd334b86a64f974f6",
-    "terminal_sha256": null
-  },
-  "prop:source-diagonal-height": {
-    "coverage": "absent",
-    "declarations": [],
-    "objects": "Projected heights on the two intermediate Jacobians",
-    "hypotheses": "Marked degrees, canonical metrics, based Abel map and correspondence corrections",
-    "conclusion": "The source formula determines each diagonal from a divisor height and elliptic point terms.",
-    "cautions": "Uses a mixed admissibility estimate at every finite place and the incidence-curve translation calculation. The elliptic corrections and metric scales are unevaluated.",
-    "statement_sha256": "e558b53e1284f42709ec1622375a258c62190d121b3a50f0726c6f4e6b8ce9b5",
-    "terminal_sha256": null
-  },
   "prop:cm-anchor": {
     "coverage": "absent",
     "declarations": [],
@@ -136,7 +116,7 @@
     "hypotheses": "Full marked traces, the normalized mixed and diagonal frames, and the geometric and arithmetic comparisons proved in Section 5.",
     "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
-    "statement_sha256": "0b89ce9b2060ce9d2fc63fdcbbc0a42009de9945b903aabdcd14f3809999fe9f",
+    "statement_sha256": "0a48e790ea6fd1416da259e0287d9292476bdd1f9f1ef7efe9bbfde64c5e1241",
     "terminal_sha256": null
   },
   "prop:certified-kappa": {
@@ -173,10 +153,10 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Integral primal and dual finite lattices and the real leading-term quotient",
-    "hypotheses": "Rational realization, nondegeneracy, finiteness of the indices and Bloch–Kato groups",
+    "hypotheses": "Hypotheses (H1)–(H5): rank-two motivic basis, realization isomorphisms at every prime, nondegeneracy of the height pairing, finite index products, finite Bloch–Kato groups",
     "conclusion": "Necessary and sufficient determinant-line equation, with the arithmetic seven-primary unit and the five-primary dual index evaluated; at the proposed center the residual factor is exactly 2^(10+k₂+j₂).",
     "cautions": "The arithmetic unit is independent of any assertion that the real quotient is rational.",
-    "statement_sha256": "e980ab1045f0559804d0c1533b538b934d91042aba19da27095c3c014ef32eeb",
+    "statement_sha256": "273a71e1aa787ca327128c8826c11b5d6eb78ece8d8b7e69622206c6123d165a",
     "terminal_sha256": null
   },
   "prop:marked-source-specialization": {

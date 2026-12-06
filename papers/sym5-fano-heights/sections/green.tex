@@ -90,40 +90,47 @@ in \eqref{eq:matrix} makes the real entries negative. The finite
 term increases the second diagonal entry without changing its sign.
 The resulting matrix is negative definite; the regulator convention
 \(R=|\det H|\) takes the absolute determinant. The displayed entries
-are rounded for orientation; the determinant uses their full balls.
+below are the outward enclosures used for the determinant.
 
 \begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
 \coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,prop:exceptional-marked-classes,prop:exceptional-open-lengths,prop:exceptional-cup-degree,prop:mixed-correction,prop:exceptional-marked-boundary,lem:mixed-horizontal-degree,lem:mixed-target-order,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,prop:diagonal-target-scalars,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
-For the full mixed traces, the three quantities
-\(r_{AB},a_{AB},H_{AB}=H_{BA}\) have respective midpoints
+In the frames of Theorem~\ref{thm:finite-matrix} the height entries
+lie in the balls
 \[
-    7370966.1674734081128,\qquad
-    -959.7612197231000,\qquad -959.7612197231000,
-\]
-each with absolute error below \(10^{-12}\).
-
-The two diagonal rows have the same absolute error bound:
-\[
-\begin{array}{c|r|r|r}
-ij&r_{ij}&a_{ij}&H_{ij}\\\hline
-AA&888392763.2511346261208&-115676.1410483248211&-115676.1410483248211\\
-BB&8790372.3177684874134&-1144.5797288761051&-1118.1495943137053
+\begin{array}{r@{\;}l}
+H_{AA}\in&-115676.141048324821109479050292129083695625\\
+ &\quad 642128779291012167\pm4.57\cdot10^{-55},\\
+H_{AB}\in&-959.761219723100014688178837902419240804\\
+ &\quad 359619479305693797367\pm1.72\cdot10^{-58},\\
+H_{BB}\in&-1118.149594313705314401068872379604997933\\
+ &\quad 93971295581730002202\pm1.12\cdot10^{-57}.
 \end{array}
 \]
-The absolute determinant lies in the ball
+The archimedean parts are \(a_{AA}=H_{AA}\), \(a_{AB}=H_{AB}\) and
+\(a_{BB}=H_{BB}-(496/45)\log 11\), and \(r_{ij}=-7680\,a_{ij}\).
+To five decimals \(r_{AA}=888392763.25113\),
+\(r_{AB}=7370966.16747\) and \(r_{BB}=8790372.31777\).
+Ball arithmetic on the displayed entries puts the absolute determinant in
 \[
- 128422088.586074980635318793783315941915482021260578917411262
- \ \pm\ 3.89\cdot10^{-52}.
+ 128422088.586074980635318793783315941915482021260578917411263
+ \ \pm\ 6.69\cdot10^{-52}.
 \]
 \end{proposition}
 
 \begin{proof}
-Ball continuation of the two diagonal potentials and the mixed path
-integral gives the three archimedean enclosures after the displayed
-frame translations. Multiplication by \(-7680\) gives the first column.
-Only \(H_{BB}\) receives a finite contribution, \((496/45)\log 11\).
-Taking \(H_{AA}H_{BB}-H_{AB}^2\) on the unrounded intervals gives the
-positive determinant inside the displayed endpoints. The supplement
-records the intervals before decimal rounding and the continuation
-replay.
+The proposition combines the frame corrections of
+Propositions~\ref{prop:mixed-correction}
+and~\ref{prop:diagonal-target-scalars} and the anchors of
+Propositions~\ref{prop:cm-anchor}
+and~\ref{prop:marked-source-specialization} with the certified
+continuation of Section~\ref{sec:green-continuation}. Ball continuation
+of the two diagonal potentials and the mixed path integral gives the
+three archimedean enclosures after the frame translations of
+Table~\ref{tab:frame-corrections}. Only \(H_{BB}\) receives a finite
+contribution, \((496/45)\log 11\). The script
+\path{verification/printed-heights.py} computes
+\(H_{AA}H_{BB}-H_{AB}^2\) from the displayed balls by exact rational
+interval arithmetic. The unrounded intervals of the continuation give
+the narrower ball of radius \(3.89\cdot10^{-52}\) recorded in
+\path{verification/green/certificates/target.txt}.
 \end{proof}
