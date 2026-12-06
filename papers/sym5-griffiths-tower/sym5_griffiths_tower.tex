@@ -34,7 +34,10 @@ infinite-dimensional over each of the base fields \(\overline{\Q}\) and
 defined over a field of degree at most \(2\cdot3^N\) with solvable Galois
 closure. At two primes over \(23\), the same cycle has respectively nonzero
 and zero integral Abel--Jacobi localization. A Galois element fixing all
-earlier cycles exchanges the primes and moves the new class.
+earlier cycles exchanges the primes and moves the new class. Products of
+homologically trivial cycles on \(E^3\) with divisors have zero
+Abel--Jacobi image in this summand, so the classes do not arise from
+cycles on \(E^3\) in this way.
 \end{abstract}
 
 \section{Cycles on one elliptic fivefold}
@@ -43,7 +46,8 @@ Let \(E/\Q\) be the non-CM elliptic curve
                   y^2=x^3-x^2-77x+289 \qquad (176\mathrm{c}2).
 \]
 For an algebraically closed field \(k\) of characteristic zero, write
-\(\Griff^3(E_k^5)_{\Q}\) for homologically trivial codimension-three
+\(\Griff^3(E_k^5)_{\Q}\) for the rational Griffiths
+group~\cite{Griffiths69}: homologically trivial codimension-three
 cycles modulo algebraic equivalence, with rational coefficients. The
 correspondence \(\Pi\) selects the symmetric fifth power of \(H^1(E)\)
 in degree five. The surface cycle \(B\) is the reciprocal Fano cycle
@@ -75,16 +79,74 @@ translate. Global torsion-freeness preserves this distinction rationally.
 
 In \emph{Selmer Rank in a Symmetric Fifth-Power Family}~\cite{RuddFamily},
 two Fano classes persist as the elliptic curve varies. Here we fix the
-elliptic fivefold and vary the surfaces mapping to it. Shnidman and
-Sweeting construct independent classes on a fixed elliptic cube using a
-\(2\)-isogeny tower, Nori's character eigenspaces and quadratic
-norms~\cite[\S13]{ShnidmanSweeting}. For the odd-degree tower here,
-the comparison of conjugate localizations supplies independence.
-A product with a divisor on \(E^2\) does not give this detection on \(E^5\).
-Indeed, in \(H^1(E)^{\otimes2}\) the class of a divisor lies in the
-alternating line: \(E\) is non-CM and its Hodge group is \(\mathrm{SL}_2\).
-The symmetric-fifth projection therefore kills the Abel--Jacobi image
-of the product of a homologically trivial cycle on \(E^3\) with that divisor.
+elliptic fivefold and vary the surfaces mapping to it. The surfaces are
+Fano surfaces of lines on cubic threefolds~\cite{ClemensGriffiths}.
+Collino, Naranjo and Pirola proved that the normal function of the
+difference of the Fano surface and its image under inversion has
+nontorsion primitive part~\cite{CNP}.
+
+\paragraph{Related work.}
+Griffiths showed that homological and algebraic equivalence differ for
+curves on a general quintic threefold~\cite{Griffiths69}, and Clemens
+showed that the rational Griffiths group of the general quintic threefold
+is infinite-dimensional~\cite{Clemens83}. Voisin proved the same for a
+general deformation of a Calabi--Yau threefold with nonzero
+\(h^1(T)\)~\cite{Voisin00}. For abelian varieties, Ceresa proved that a
+generic curve of genus at least three is not algebraically equivalent to
+its image under inversion in its Jacobian~\cite{Ceresa83}. Nori deduced
+that the rational Griffiths group of curves on the generic abelian
+threefold is infinite-dimensional~\cite{Nori89}. Bardelli~\cite{Bardelli89}
+and Colombo and Pirola~\cite{ColomboPirola94} constructed further
+independent cycles on general and generic abelian threefolds, and Fakhruddin
+studied cycles on generic abelian varieties of higher
+dimension~\cite{Fakhruddin96}. These arguments use transcendental
+parameters.
+
+Over number fields, Bloch proved with the \'etale Abel--Jacobi map that
+the Ceresa cycle of the Fermat quartic has infinite order modulo
+algebraic equivalence~\cite{Bloch84}, and Zelinsky gave abelian
+threefolds over global fields with a Griffiths class of infinite order,
+detected through reduction at a prime~\cite{Zelinsky91}. Schoen proved
+that Heegner cycles span an infinite-dimensional subspace of the rational
+Griffiths group of the elliptic modular threefold over
+\(\overline\Q\)~\cite{Schoen86}. Lilienfeldt extended this to Kuga--Sato
+varieties of higher weight and to their products with powers of an
+elliptic curve with complex multiplication; there the cycles are indexed
+by isogenies of the CM curve~\cite{Lilienfeldt24}. For the Gross--Schoen
+modified diagonal cycle~\cite{GrossSchoen} and the Ceresa cycle, Gao and
+Zhang prove a lower bound for Beilinson--Bloch heights over a Zariski
+open dense subset of the moduli space of curves of each genus
+\(g\ge3\)~\cite{GaoZhang}, and Kerr and Tayou prove that the
+positive-dimensional part of the torsion locus of the Ceresa normal
+function is not Zariski dense~\cite{KerrTayou}.
+
+Shnidman and Sweeting relate the modified diagonal cycle to a tropical
+invariant at primes of semistable reduction~\cite{ShnidmanSweeting} and
+deduce nonvanishing in families~\cite{ShnidmanSweetingFamilies}. For the
+curves \(E:y^2=x(x-1)(x-1+t)\), they prove that the rational Griffiths
+group of curves on \(E^3_{\overline\Q}\) is infinite-dimensional whenever
+\(t\in\Q\) satisfies explicit local conditions and the \(2\)-adic image is
+the full congruence subgroup of level two; these conditions hold for
+\(100\%\) of \(t\) ordered by
+height~\cite[Theorem~C, Theorem~13.2 and Remark~13.6]{ShnidmanSweeting}.
+Their classes are Ceresa classes pulled back along a \(2\)-isogeny tower,
+separated by Nori's character eigenspaces for quadratic twists and a
+norm computation. This paper follows their idea of moving one cycle
+along an isogeny tower of a fixed curve. Here the curve is the single
+curve \(176\mathrm{c}2\), the variety is \(E^5\), the cycles have
+codimension three and lie in the symmetric-fifth summand, and the tower
+consists of \(3\)-isogenies, so the comparison of conjugate localizations
+at \(23\) replaces the quadratic characters. A product
+with a divisor on \(E^2\) does not carry classes from \(E^3\) into this
+summand. Indeed, in \(H^1(E)^{\otimes2}\) the class of a divisor lies in
+the alternating line: \(E\) is non-CM and its Hodge group is
+\(\mathrm{SL}_2\). The symmetric-fifth projection therefore kills the
+Abel--Jacobi image of the product of a homologically trivial cycle on
+\(E^3\) with that divisor. The
+conjectures of Beilinson and Bloch predict that the homologically trivial
+cycles over a fixed number field have finite rank modulo rational
+equivalence~\cite{Beilinson87,Bloch84}. Accordingly the fields of
+definition of the \(\beta_N\) have unbounded degree.
 
 \input{imported-geometry}
 \input{local-classes}

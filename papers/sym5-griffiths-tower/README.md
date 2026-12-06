@@ -8,7 +8,7 @@ Tavis Rudd · December 2026
 
 **We prove that the symmetric-fifth summand of the rational Griffiths group of the fifth power of the elliptic curve $`176\mathrm{c}2`$ is infinite-dimensional over each of the base fields $`\overline{\mathbf Q}`$ and $`\mathbf C`$.** We construct independent codimension-three cycles at depths $`3,6,9,\ldots`$ in a tower of $`3`$-isogenies. The depth-$`N`$ cycle is defined over a field of degree at most $`2\cdot3^N`$ with solvable Galois closure.
 
-One prime over 23 sees the nonzero integral Abel–Jacobi class of the original Fano cycle. At a second prime the root curve has 493 points over the quadratic residue field and the local cohomology group vanishes. A Galois element fixing the earlier cycles exchanges the primes and moves the new class.
+One prime over 23 sees the nonzero integral Abel–Jacobi class of the original Fano cycle. At a second prime the root curve has 493 points over the quadratic residue field and the local cohomology group vanishes. A Galois element fixing the earlier cycles exchanges the primes and moves the new class. Products of homologically trivial cycles on $`E^3`$ with divisors have zero Abel–Jacobi image in this summand, so the classes do not arise from cycles on $`E^3`$ in this way.
 
 ## Arithmetic verification
 

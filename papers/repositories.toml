@@ -865,3 +865,7 @@ paper_ids = ["sym5_griffiths_tower"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository.exclude_path]]
+path = "literature-audit.md"
+reason = "private literature audit"
