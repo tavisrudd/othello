@@ -197,3 +197,11 @@ any decision waiting on Tavis.
   imported statements against the exact companion text and record which
   they checked. Still no access to notes/ or to drafting history. Put this
   in every cold-read brief.
+- 2026-12-05 late: certificates stay Ergodis-produced; public checkability
+  comes from converting them to standard formats (Arb balls, PARI/Sage
+  data, LRAT, documented hash-committed tables) for public checkers. The
+  converter is ergodis-private packages/certificate-provider (LRAT export
+  today); Tavis wants it migrated to ergodis core. This is an explicit
+  exception to the "never in ergodis core" kernel rule, for the converter
+  only. The work goes through ergodis-private's own C cards; publishing
+  the needed tools stays a fallback for claims no standard format fits.
