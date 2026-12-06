@@ -23,11 +23,15 @@ The group \(A_5=\operatorname{PSL}_2(\F_5)\) acts by
 \]
 where \(\mathcal O\) is the \(A_5\)-orbit of
 \(\{\infty,0,1\}\). For a marking \(s\ne1\), set
-\(a_s=6/(s-1)\) and define
+\(\theta=\theta_s=6/(s-1)\) and define
 \begin{equation}\label{eq:marked-cubic}
- \mathcal V_s=\{p_3+a_sg_3=0\}\subset\mathbf P^4,\qquad t=s^2,
+ \mathcal V_s=\{p_3+\theta g_3=0\}\subset\mathbf P^4,\qquad t=s^2,
 \end{equation}
 where \(\mathbf P^4\) is the projectivization of that hyperplane.
+In~\cite{RuddSelmer} the coefficient \(\theta\) is called \(t\), the
+parameter \(t=s^2\) is called \(z\), the marking \(s\) keeps its name,
+the plane coordinate \(z\) below is called \(w\), and \(\Phi_s\),
+\(k_s\), \(R_t\), \(D_s\) are called \(f\), \(k\), \(R_z\), \(D\).
 The projectivization of the negative eigenspace of
 \(q\mapsto-q\) is a line \(\ell_0\) on every member. This is the
 base line. Write \(S_s\) for the Fano scheme of lines on \(\mathcal V_s\).
@@ -61,7 +65,7 @@ To specify the incidence construction, write
  =(a+x,a-x,b+y,b-y,-a-b+z,-a-b-z).
 \]
 Then \(\ell_0\) is \(a=b=x=0\). In the following formulas put
-\(a_s=\theta\), \(m=\theta^2+3\theta+9\), and
+\(m=\theta^2+3\theta+9\) and
 \[
  \mathsf P(a,b)=\theta(a^3+a^2b-2ab^2-b^3)-3ab(a+b),\qquad
  \mathsf A(v)=\frac{-3v-\theta-3}{m},\quad
@@ -72,44 +76,82 @@ Define the cubic polynomial
  \Phi_s(v)=-\mathsf P(\mathsf A(v),\mathsf B(v))
              -(3\mathsf A(v)-\theta\mathsf B(v))v/\theta^2.
 \end{equation}
-Only the first term contributes to \(v^3\), so the leading coefficient of
-\(\Phi_s\) is \(-\mathsf P(-3,\theta+3)/m^3
-=\theta(\theta^3+3\theta^2-27\theta-54)/m^3\).
-The planes through \(\ell_0\) are indexed by \([a:b:x]\); write
-\([\lambda:y:z]\) for coordinates in such a plane.
-The conic component of their residual-conic discriminant is
-\(Q_0:L_yL_z=\theta^2x^2\), where
-\(L_y=\theta a+(\theta+3)b\) and \(L_z=-(\theta+3)a-3b\). As linear
-forms in \(a,b\) these have determinant
-\((\theta+3)^2-3\theta=m\), so \(Q_0\) is a smooth conic whenever
-\(\theta m\ne0\) and the characteristic is not \(2\).
-On \(L_z=1\), put \(u=\theta x\); the two residual lines are
-\(z+uy=\pm r\lambda\), with \(r^2=\Phi_s(u^2)\).
-Thus the smooth projective completion
-\(D_s:r^2=\Phi_s(u^2)\) parametrizes these lines when \(\Phi_s\) is
-separable with nonzero constant term. If
-\(\Phi_s(v)=c_3v^3+c_2v^2+c_1v+c_0\), its map to the
-root curve, with the sign convention used for the detector, is
+The planes through \(\ell_0\) are indexed by \([a:b:x]\); in the plane
+over \([a:b:x]\) write \([\lambda:y:z]\) for the point
+\(\lambda(a,b,x)+(y,z)\) in the coordinates \((a,b,x,y,z)\), so that
+\(\lambda=0\) is \(\ell_0\). Such a plane meets \(\mathcal V_s\) in
+\(\ell_0\) and a residual conic, whose discriminant is the product of a
+cubic form and the conic
+\(Q_0:L_yL_z=\theta^2x^2\) \cite[\S2.3]{RuddSelmer}, where \(L_y=\theta a+(\theta+3)b\) and
+\(L_z=-(\theta+3)a-3b\). As linear forms in \(a,b\) these have
+determinant \((\theta+3)^2-3\theta=m\). The point of \(Q_0\) with
+\(L_z=1\) and \(u=\theta x\) has \(L_y=u^2\), \(a=\mathsf A(u^2)\) and
+\(b=\mathsf B(u^2)\); thus \(u\mapsto[\mathsf A(u^2):\mathsf
+B(u^2):u/\theta]\) parametrizes \(Q_0\) minus its one point with
+\(L_z=0\).
+If \(\Phi_s(v)=c_3v^3+c_2v^2+c_1v+c_0\), the incidence data are related
+to the root curve by the map
 \begin{equation}\label{eq:incidence-scale}
  \rho_s(u,r)=\big(k_s^2(c_3u^2+c_2/3),k_s^3c_3r\big),
- \qquad k_s=\frac{18(s^2+3)}{s-1}.
+ \qquad k_s=\frac{18(s^2+3)}{s-1},
 \end{equation}
-For a general line \(\ell\) disjoint from \(\ell_0\), projection from
-\(\ell_0\) meets \(Q_0\) in two distinct points; at each, \(\ell\)
-meets exactly one residual line. Denote the corresponding points of
-\(D_s\) by \(D_1(\ell),D_2(\ell)\). The rational map
-\(\ell\mapsto\rho_s(D_1(\ell))+\rho_s(D_2(\ell))\) extends uniquely to a
-morphism \(f_{45}:S_s\to R_t\). For \(i\ne j\), choose
-\(g\in A_5\) carrying \((4,5)\) to \((i,j)\) and put
-\(f_{ij}=f_{45}\circ g^{-1}\). This is independent of the choice,
-and \(f_{g(i)g(j)}\circ g=f_{ij}\), \(f_{ji}=-f_{ij}\).
-These assertions are \cite[Definition 2.3 and Proposition
-2.4(1)]{RuddSelmer}, whose hypotheses are characteristic zero, smooth
-\(\mathcal V_s\), and nonsingular \(D_s\) and \(R_t\). We add two
-conditions that are not among those hypotheses, so that the displayed
-recipe defines the rational map: the scalars \(\theta\) and \(m\) are
-nonzero, and the incidence open, the set of lines \(\ell\) as just
-described, is nonempty.
+with the sign convention used for the detector.
+
+\begin{lemma}\label{lem:incidence}\coverage{absent}\evidence{incidence}
+Let \(s\) lie in a field of characteristic different from \(2\) and \(3\),
+with \(s\ne1\) and \(s^2\ne-3\). Then
+\(m=9(s^2+3)/(s-1)^2\ne0\), and
+\[
+ c_3=-\Phi_s(0)=-\frac{4s(s-1)^2(s^2-5)}{9(s^2+3)^3},\qquad
+ \operatorname{disc}\Phi_s=\frac{(s-1)^8(s^2-5)^4(s^2+27)^2}{6^8(s^2+3)^6}.
+\]
+Over the point of \(Q_0\) with \(L_z=1\) and \(u=\theta x\), the form
+\(p_3+\theta g_3\) restricted to the plane is
+\(2\lambda\big((z+uy)^2-\Phi_s(u^2)\lambda^2\big)\). If
+\(r^2=\Phi_s(u^2)\), then \(\rho_s(u,r)\) lies on \(R_t\). In
+particular, if moreover \(t(t+27)(t-5)\ne0\), then \(\theta m\ne0\),
+\(Q_0\) is a smooth conic, \(\Phi_s\) is a separable cubic with nonzero
+constant term, and \(D_s:r^2=\Phi_s(u^2)\) is a smooth affine curve.
+\end{lemma}
+\begin{proof}
+These are identities of rational functions in \(s\) with coefficients in
+\(\Z[1/6]\), checked symbolically by expanding both sides over a common
+denominator (Appendix~\ref{app:evidence}); as they hold in
+\(\Q(s)\), they hold over every field of characteristic different from
+\(2\) and \(3\). Under the last hypotheses \(s\), \(s-1\), \(s^2-5\),
+\(s^2+3\) and \(s^2+27\) are nonzero, so \(c_3\), \(\Phi_s(0)\) and
+\(\operatorname{disc}\Phi_s\) are nonzero; then \(\Phi_s(u^2)\) has six
+distinct roots, and \(D_s\) is smooth. The determinant \(m\) of
+\(L_y,L_z\) is nonzero, so \(Q_0\) is smooth.
+\end{proof}
+
+So over the point \(u\) of \(Q_0\) the residual conic is the pair of
+lines \(z+uy=\pm r\lambda\) with \(r^2=\Phi_s(u^2)\), and these lines
+meet only at the point \([0:1:-u]\) of \(\ell_0\). The points of \(D_s\)
+over \(u\) parametrize them.
+
+The \emph{incidence open} is the set of lines \(\ell\) on
+\(\mathcal V_s\) that miss \(\ell_0\), whose projection from \(\ell_0\)
+meets \(Q_0\) in two distinct points, and such that \(L_z\ne0\) at both
+points. For such \(\ell\) and such a point, \(\ell\) meets the plane
+over it in one point \(p\), which lies on the residual conic and not on
+\(\ell_0\); so \(\lambda(p)\ne0\), and \(p\) lies on exactly one of the
+two residual lines when they are distinct. Its point of \(D_s\) is
+\(D(\ell,u)=\big(u,(z+uy)/\lambda\big)\) evaluated at \(p\). Denote the
+points for the two intersection points by \(D_1(\ell),D_2(\ell)\).
+Assume that \(\mathcal V_s\) is smooth, that \(t(t+27)(t-5)\ne0\),
+\(s^2\ne-3\), and that the incidence open is nonempty. Then
+\(\ell\mapsto\rho_s(D_1(\ell))+\rho_s(D_2(\ell))\) is a rational map
+from \(S_s\), and it extends uniquely to a morphism
+\(f_{45}:S_s\to R_t\). For \(i\ne j\), choose \(g\in A_5\) carrying
+\((4,5)\) to \((i,j)\) and put \(f_{ij}=f_{45}\circ g^{-1}\). This is
+independent of the choice, and \(f_{g(i)g(j)}\circ g=f_{ij}\),
+\(f_{ji}=-f_{ij}\). In characteristic zero these assertions are
+\cite[Definition 2.3 and Proposition 2.4(1)]{RuddSelmer}, whose
+hypotheses are smooth \(\mathcal V_s\) and nonsingular \(D_s\) and
+\(R_t\); by Lemma~\ref{lem:incidence} our assumptions imply them, and
+the open set on which we evaluate the recipe lies in the one used
+there, which is normalized by \(L_z=1\).
 We use the based product
 \begin{equation}\label{eq:based-star}
  f_s^\flat=(f_{05},f_{15},f_{25},f_{35},f_{45})
@@ -146,13 +188,10 @@ Inversion acts by \(-1\) on the selected geometric cohomology.
 These are \cite[Definition 2.5 and Proposition 2.6]{RuddSelmer}.
 \begin{definition}\label{def:direct-cycle}
 Let \(k\) be a field of characteristic zero. A parameter \(t\in k\) is
-\emph{admissible} if \(t(t+27)(t-5)\ne0\) and each square root \(s\) of
-\(t\) in \(\overline k\) satisfies: \(s\ne1\), \(s^2\ne-3\) and
-\(a_s^2+3a_s+9\ne0\); the cubic \(\mathcal V_s\) is smooth; \(\Phi_s\)
-is separable with nonzero constant term; and some line on
-\(\mathcal V_s\) lies in the incidence open, that is, misses \(\ell_0\),
-projects to a line meeting \(Q_0\) in two distinct points, and over each
-meets exactly one residual line. For a marking \(s\) of an admissible
+\emph{admissible} if \(t(t+27)(t-5)\ne0\), \(t\ne-3\), and each square
+root \(s\) of \(t\) in \(\overline k\) satisfies \(s\ne1\), the cubic
+\(\mathcal V_s\) is smooth, and the incidence open of \(S_s\) is
+nonempty. For a marking \(s\) of an admissible
 \(t\), defined over \(k(s)\), put
 \[
  Z_s=\Pi\big((f_s^\flat)_*[S_s]-[-1]_*(f_s^\flat)_*[S_s]\big),
@@ -167,8 +206,8 @@ where \(\nu\) is the finite map from \(R_t^5\) over the marking algebra
 then \(X_t=\tfrac12(Z_s+Z_{-s})\).
 \end{definition}
 
-The conditions on \(s\) are the hypotheses under which the edge maps and
-\(Z_s\) are defined and satisfy their relations
+By Lemma~\ref{lem:incidence}, these conditions give the hypotheses under
+which the edge maps and \(Z_s\) are defined and satisfy their relations
 \cite[Definitions 2.3, 2.7 and Proposition 2.4(1)]{RuddSelmer}; those
 statements concern one marked member over a field of characteristic
 zero, which is the setting here. The half trace \(X_t\) is defined in
@@ -245,17 +284,23 @@ and has class in \(H^1(\Q,T_E)\) \cite[Proposition 2.11]{RuddSelmer}.
 The finite smoothness input is the case \(p=23\), \(w\) of
 \cite[Lemma 3.7]{RuddSelmer}: over \(\F_{23}\), at each marking
 \(s=3,-3\) of the reduction \(9\) of \(w\), the cubic \(\mathcal V_s\)
-is smooth, \(D_s\) and \(R_9\) are nonsingular, and the incidence
-recipe is defined on a nonempty open of \(S_s\), where it agrees with
-an independent chord evaluation. That lemma is computer-assisted:
+is smooth and the incidence recipe, normalized by \(L_z=1\), is defined
+on a nonempty open of \(S_s\). That lemma is computer-assisted:
 smoothness of the cubic is certified by a Gr\"obner-basis computation
 showing that its five partial derivatives have no common zero over
 \(\overline\F_{23}\), and the incidence open by evaluating the recipe at
-enumerated lines (Appendix~\ref{app:evidence}).
+enumerated lines. The same lemma asserts that \(D_s\) and \(R_9\) are
+nonsingular; here that follows from Lemma~\ref{lem:incidence} and
+\(9\cdot36\cdot4\not\equiv0\pmod{23}\). Both computer-assisted parts are
+recomputed by the independent implementation of
+Appendix~\ref{app:evidence}, which finds the reduced cubics smooth and
+evaluates the recipe on lines of the incidence open of each reduced Fano
+surface.
 
 The detector is the following. Call an elliptic curve \(R/\F_p\)
 \emph{eligible} if \(p\notin\{2,3,5,7,11\}\),
-\(\#R(\F_p)=7m\) with \(7\nmid m\), and \(p\not\equiv1\pmod7\). Let
+\(\#R(\F_p)=7m'\) with \(7\nmid m'\), and \(p\not\equiv1\pmod7\); then
+\(R(\F_p)[7]\) is cyclic of order seven. Let
 \(\mathrm{Fr}_p\) be the \(p\)-power endomorphism and
 \(\Gamma_{\mathrm{Fr}_p}=\{(P,\mathrm{Fr}_p(P))\}\).
 Intersect a projected cycle \(Y\) on \(R^5\) with the pullbacks of
@@ -319,9 +364,15 @@ identity and enumerated data are
 with raw rows \((3,3,5,5,6)\) and \((0,3,2,2,6)\), respectively
 \cite[Lemma 3.8 and Table 2]{RuddSelmer}. Over \(\Z\) the dot products
 with \((5,5,2,0,1)\) are \(46\) and \(25\), both \(\equiv4\pmod7\), and
-\(8\equiv1\pmod7\). Equivalently, the two raw rows differ by
-\((3,0,3,3,0)\), which is orthogonal to \((5,5,2,0,1)\) modulo seven.
-Both markings give \(4T_1\), so the half trace does too. On
+\(8\equiv1\pmod7\). Both rows satisfy the relation
+\(r_1+3r_2+3r_3+3r_4\equiv0\pmod7\) that \cite[Lemma 3.8]{RuddSelmer}
+states for \(p\equiv2\pmod7\): the sums are \(42\) and \(21\). The second
+row is the image of the first under
+\(r\mapsto(r_2-r_1,r_2,-r_4,-r_3,r_5)\), which changes
+\((5,5,2,0,1)\cdot r\) by \(4(r_1+3r_2+3r_3+3r_4)\); this is the relation
+expected from the isomorphism \(\mathcal V_s\simeq\mathcal V_{-s}\)
+of~\cite[Lemma 2.1]{RuddSelmer}, so the agreement of the two markings is
+a consistency check, not independent evidence. Both markings give \(4T_1\), so the half trace does too. On
 \(E(\F_{23})\) the transport gives \(\overline\kappa(T_1)=(4,12)=2(0,6)\),
 and \eqref{eq:graph-transport-input} with \(\deg\kappa=1\) gives
 \(4\cdot2(0,6)=(0,6)\), since \(4\cdot2\equiv1\pmod7\). This is the

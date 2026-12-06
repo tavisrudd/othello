@@ -1,0 +1,14 @@
+{
+ "Q0_point": true,
+ "inverses": true,
+ "kappa": true,
+ "m": true,
+ "orbit_size": 10,
+ "phi_constant": true,
+ "phi_discriminant": true,
+ "phi_is_cubic": true,
+ "phi_leading": true,
+ "residual_conic": true,
+ "rho_on_root_curve": true,
+ "theta": true
+}

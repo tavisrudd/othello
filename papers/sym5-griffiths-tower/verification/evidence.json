@@ -6,6 +6,20 @@
     ],
     "role": "Finite modular roots, point counts on the root equations, mod-seven eigenvalues, and independent finite-field reconstruction."
   },
+  "detector23": {
+    "checksum_manifest": "verification/detector-23/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh --detector"
+    ],
+    "role": "Independent implementation, from the published formulas, of the computation at p = 23: every hF-fixed line on the reduced Fano surfaces at the markings s = 3, -3 of w (and 9, -9 of the companion's second parameter), counts matching the Lefschetz numbers, Groebner-basis smoothness of the four reduced cubics, edge-map sums by the incidence recipe, Theorem 3.2(3) of the companion over F_7, and transport to E, giving Lambda_23(cl B) = (0,6) and Lambda_23(cl A) = 0. Checks the finite computation, not Theorem 3.2, Lemmas 3.3-3.4 of the companion or the specialization of the edge maps."
+  },
+  "incidence": {
+    "checksum_manifest": "verification/arithmetic/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Symbolic identities over Q(theta), theta = 6/(s-1): m = 9(s^2+3)/(s-1)^2, the leading and constant coefficients and the discriminant of Phi_s, the residual conic (z+uy)^2 = Phi_s(u^2) lambda^2 over Q_0, and that rho_s lands on the root curve R_t."
+  },
   "level": {
     "checksum_manifest": "verification/arithmetic/SHA256SUMS",
     "commands": [

@@ -35,6 +35,19 @@
       "lem:separation"
     ]
   },
+  "cor:plane": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "pair"
+    ],
+    "kind": "corollary",
+    "statement_sha256": "72b5d1ff05e579f2e8b31564d8d2d01832df57ddbe5e5ac62e9a6e728dd93144",
+    "uses": [
+      "thm:tower"
+    ]
+  },
   "cor:shapiro": {
     "coverage": "absent",
     "declarations": [],
@@ -80,6 +93,17 @@
     "statement_sha256": "4a9d93f533432184987a154e91c74e514890445ed586aa809d95830932e8c5d9",
     "uses": []
   },
+  "lem:incidence": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "incidence"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "b01732bffdec606c6e69fc077c8aff09e501d6bd658de10214251ec022d3c84e",
+    "uses": []
+  },
   "lem:local-h1": {
     "coverage": "absent",
     "declarations": [],
@@ -105,8 +129,7 @@
     "declarations": [],
     "evidence": [],
     "imports": [
-      "geometry",
-      "fricke"
+      "geometry"
     ],
     "kind": "lemma",
     "statement_sha256": "27cc7e0de3e156e08cfa04c98e1b253aac9965d32af77a33384e8c5c02ceaf43",
@@ -136,7 +159,10 @@
   "lem:return": {
     "coverage": "absent",
     "declarations": [],
-    "evidence": [],
+    "evidence": [
+      "incidence",
+      "detector23"
+    ],
     "imports": [
       "geometry",
       "smoothness",
@@ -147,6 +173,7 @@
     "statement_sha256": "faa911d80630368232b95b019907185c2dab6fce49c631c06e079075114016e8",
     "uses": [
       "lem:crater",
+      "lem:incidence",
       "prop:specialization",
       "lem:transport"
     ]
@@ -270,7 +297,7 @@
       "geometry"
     ],
     "kind": "proposition",
-    "statement_sha256": "24ee1eea4fa92d2bcd7e656910afade95e672e75d99483adacee648f3bf6976d",
+    "statement_sha256": "69c242d99fd38531d56d439d89eff56b67bd0f3cb55e33e132c918dae452ffa5",
     "uses": []
   },
   "prop:twist-product": {
@@ -295,7 +322,8 @@
     "evidence": [
       "crater",
       "level",
-      "transport"
+      "transport",
+      "detector23"
     ],
     "imports": [
       "geometry",

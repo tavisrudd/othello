@@ -1,0 +1,448 @@
+{
+ "Lambda23_B": {
+  "manuscript": [
+   0,
+   6
+  ],
+  "ours": [
+   0,
+   6
+  ]
+ },
+ "all_match": true,
+ "detector_vector": {
+  "archived": [
+   5,
+   5,
+   2,
+   0,
+   1
+  ],
+  "equal_mod_relation": true,
+  "ours": [
+   4,
+   2,
+   6,
+   4,
+   1
+  ]
+ },
+ "rows": [
+  {
+   "class": "013254",
+   "count_archived": 555,
+   "count_ours": 555,
+   "logs21_archived": [
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "logs21_ours": [
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "marking": "w:s=3",
+   "match": true
+  },
+  {
+   "class": "120534",
+   "count_archived": 588,
+   "count_ours": 588,
+   "logs21_archived": [
+    20,
+    20,
+    20,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    20,
+    20,
+    20,
+    0,
+    0
+   ],
+   "marking": "w:s=3",
+   "match": true
+  },
+  {
+   "class": "024153",
+   "count_archived": 530,
+   "count_ours": 530,
+   "logs21_archived": [
+    19,
+    0,
+    0,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    19,
+    0,
+    0,
+    0,
+    0
+   ],
+   "marking": "w:s=3",
+   "match": true
+  },
+  {
+   "class": "045231",
+   "count_archived": 530,
+   "count_ours": 530,
+   "logs21_archived": [
+    12,
+    0,
+    0,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    12,
+    0,
+    0,
+    0,
+    0
+   ],
+   "marking": "w:s=3",
+   "match": true
+  },
+  {
+   "marking": "w:s=3",
+   "match": true,
+   "raw_row_ours": [
+    3,
+    3,
+    5,
+    5,
+    6
+   ],
+   "raw_row_table2": [
+    3,
+    3,
+    5,
+    5,
+    6
+   ],
+   "value_ours": 4,
+   "value_table2": 4
+  },
+  {
+   "class": "013254",
+   "count_archived": 555,
+   "count_ours": 555,
+   "logs21_archived": [
+    0,
+    0,
+    3,
+    3,
+    0
+   ],
+   "logs21_ours": [
+    0,
+    0,
+    3,
+    3,
+    0
+   ],
+   "marking": "w:s=20",
+   "match": true
+  },
+  {
+   "class": "120534",
+   "count_archived": 588,
+   "count_ours": 588,
+   "logs21_archived": [
+    20,
+    20,
+    20,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    20,
+    20,
+    20,
+    0,
+    0
+   ],
+   "marking": "w:s=20",
+   "match": true
+  },
+  {
+   "class": "024153",
+   "count_archived": 530,
+   "count_ours": 530,
+   "logs21_archived": [
+    9,
+    0,
+    0,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    9,
+    0,
+    0,
+    0,
+    0
+   ],
+   "marking": "w:s=20",
+   "match": true
+  },
+  {
+   "class": "045231",
+   "count_archived": 530,
+   "count_ours": 530,
+   "logs21_archived": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "marking": "w:s=20",
+   "match": true
+  },
+  {
+   "marking": "w:s=20",
+   "match": true,
+   "raw_row_ours": [
+    0,
+    3,
+    2,
+    2,
+    6
+   ],
+   "raw_row_table2": [
+    0,
+    3,
+    2,
+    2,
+    6
+   ],
+   "value_ours": 4,
+   "value_table2": 4
+  },
+  {
+   "class": "013254",
+   "count_archived": 555,
+   "count_ours": 555,
+   "logs21_archived": [
+    3,
+    3,
+    18,
+    18,
+    0
+   ],
+   "logs21_ours": [
+    3,
+    3,
+    18,
+    18,
+    0
+   ],
+   "marking": "z:s=9",
+   "match": true
+  },
+  {
+   "class": "120534",
+   "count_archived": 588,
+   "count_ours": 588,
+   "logs21_archived": [
+    18,
+    18,
+    18,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    18,
+    18,
+    18,
+    0,
+    0
+   ],
+   "marking": "z:s=9",
+   "match": true
+  },
+  {
+   "class": "024153",
+   "count_archived": 530,
+   "count_ours": 530,
+   "logs21_archived": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "marking": "z:s=9",
+   "match": true
+  },
+  {
+   "class": "045231",
+   "count_archived": 530,
+   "count_ours": 530,
+   "logs21_archived": [
+    11,
+    0,
+    0,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    11,
+    0,
+    0,
+    0,
+    0
+   ],
+   "marking": "z:s=9",
+   "match": true
+  },
+  {
+   "marking": "z:s=9",
+   "match": true,
+   "raw_row_ours": [
+    3,
+    4,
+    5,
+    4,
+    4
+   ],
+   "raw_row_table2": [
+    3,
+    4,
+    5,
+    4,
+    4
+   ],
+   "value_ours": 0,
+   "value_table2": 0
+  },
+  {
+   "class": "013254",
+   "count_archived": 555,
+   "count_ours": 555,
+   "logs21_archived": [
+    15,
+    15,
+    18,
+    18,
+    0
+   ],
+   "logs21_ours": [
+    15,
+    15,
+    18,
+    18,
+    0
+   ],
+   "marking": "z:s=14",
+   "match": true
+  },
+  {
+   "class": "120534",
+   "count_archived": 588,
+   "count_ours": 588,
+   "logs21_archived": [
+    18,
+    18,
+    18,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    18,
+    18,
+    18,
+    0,
+    0
+   ],
+   "marking": "z:s=14",
+   "match": true
+  },
+  {
+   "class": "024153",
+   "count_archived": 530,
+   "count_ours": 530,
+   "logs21_archived": [
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   "marking": "z:s=14",
+   "match": true
+  },
+  {
+   "class": "045231",
+   "count_archived": 530,
+   "count_ours": 530,
+   "logs21_archived": [
+    16,
+    0,
+    0,
+    0,
+    0
+   ],
+   "logs21_ours": [
+    16,
+    0,
+    0,
+    0,
+    0
+   ],
+   "marking": "z:s=14",
+   "match": true
+  },
+  {
+   "marking": "z:s=14",
+   "match": true,
+   "raw_row_ours": [
+    1,
+    4,
+    3,
+    2,
+    4
+   ],
+   "raw_row_table2": [
+    1,
+    4,
+    3,
+    2,
+    4
+   ],
+   "value_ours": 0,
+   "value_table2": 0
+  }
+ ]
+}

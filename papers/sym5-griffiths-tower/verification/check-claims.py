@@ -39,7 +39,7 @@ def statements(text):
 
 
 def lede(text):
-    for old, new in [(r"\mathbf Q", r"\Q"), (r"\mathbf C", r"\C"),
+    for old, new in [(r"\mathbf Q", r"\Q"), (r"\mathbf C", r"\C"), (r"\mathbf F", r"\F"),
                      (r"\(", "$"), (r"\)", "$"), ("$`", "$"), ("`$", "$"),
                      ("**", "")]:
         text = text.replace(old, new)
@@ -69,7 +69,9 @@ def main():
             checked(all(convention[key] for key in ("aspect","requirement","matched")), "convention")
     for record in evidence.values():
         checked((ROOT / record["checksum_manifest"]).is_file() and
-                record["commands"] == ["bash verification/replay.sh"], "arithmetic evidence")
+                record["commands"] in (["bash verification/replay.sh"],
+                                       ["bash verification/replay.sh --detector"]),
+                "arithmetic evidence")
     sizes = dict(re.findall(r"^\| [`]([^`]+)[`] \| ([0-9]+) \|$",
                             (HERE / "README.md").read_text(), re.M))
     manifest = (HERE / "arithmetic/SHA256SUMS").read_text().splitlines()
@@ -79,8 +81,12 @@ def main():
                 "artifact size: " + filename)
     readme = (ROOT / "README.md").read_text()
     abstract = paper.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
-    opener = readme.replace("\n**We prove ", "\nWe prove ").split("\nWe prove ", 1)[1].split("\n\n", 1)[0]
-    checked(lede(abstract).startswith(lede("We prove " + opener)), "abstract/README ledes differ")
+    opener = next(part for part in readme.split("\n\n") if part.startswith("**"))
+    checked(lede(abstract).startswith(lede(opener)), "abstract/README ledes differ")
+    for manifest in ("arithmetic/SHA256SUMS", "detector-23/SHA256SUMS"):
+        digest = sha256((HERE / manifest).read_bytes()).hexdigest()
+        printed = r"\allowbreak ".join(digest[i:i + 8] for i in range(0, 64, 8))
+        checked(printed in paper, "manifest digest not printed: " + manifest)
     disclosure = paper.split(r"\section*{AI assistance disclosure}")[1].split(r"\bibliographystyle")[0]
     readme_disclosure = readme.split("## AI assistance")[1].split("## Citation")[0]
     checked(flat(disclosure) == flat(readme_disclosure), "AI disclosure")

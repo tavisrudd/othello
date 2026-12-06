@@ -2,8 +2,9 @@
 
 Write \(E'=E_w\) and \(C_w=\ker\widehat\phi_w\), so
 \(E'/C_w\simeq R_w\simeq E\) over \(\Q\). The curve \(E'\) has
-\(j\)-invariant \(J_1(w)=8192/11\) and is \(176\mathrm{c}1\), with minimal
-model \(y^2=x^3-x^2+3x+1\); it is \(3\)-isogenous to \(E=176\mathrm{c}2\). We shall use the exact depth at
+\(j\)-invariant \(J_1(w)=8192/11\) and is \(176\mathrm{c}1\) (LMFDB label
+\(176.\mathrm{a}2\)), with minimal model \(y^2=x^3-x^2+3x+1\); it is
+\(3\)-isogenous to \(E=176\mathrm{c}2\). We shall use the exact depth at
 which the Galois group can permute the three forward edges independently
 of all preceding edges. For a curve without complex multiplication,
 Serre's theorem bounds the index of the Galois image in
@@ -22,7 +23,8 @@ With \(h=1512/11\), the substitution
 \(y^2=x^3-x^2+3x+1\). At \(7,13\) this curve has good reduction and
 point counts \(10,18\), hence Frobenius traces \(-2,-4\).
 The abscissae of the lines in its \(3\)-torsion are the roots of
-\(3x^4-4x^3+18x^2+12x-13\). Modulo \(13\) they are \(0,5,6,12\).
+\(3x^4-4x^3+18x^2+12x-13\), which has the four roots \(0,5,6,12\) in
+\(\F_{13}\).
 All three finite checks follow by substitution or enumeration.
 
 Write \(G\) for the image. Its reduction \(\bar G\) is upper triangular
@@ -43,10 +45,10 @@ preserves no line and has nonzero trace.
 Let \(W\) be the image of \(G\cap(1+3M_2(\Z_3))\) under
 \(1+3X\mapsto\bar X\). It is an \(\F_3\)-vector space stable under
 conjugation by \(\bar G\). Put \(e=e_{12}\), \(f=e_{21}\),
-\(D_0=\operatorname{diag}(1,-1)\), and \(u=1+e\). The odd part of
+\(D_0=\operatorname{diag}(1,-1)\), and \(\upsilon=1+e\). The odd part of
 \(\bar A\) under conjugation by \(D_0\) is \(Y=be+cf\) with \(c\ne0\).
-Since \(uYu^{-1}-Y=c(D_0-e)\), its even part puts \(D_0\) in \(W\).
-Now \(uD_0u^{-1}-D_0=e\), so \(e,f,D_0\in W\). These span the traceless
+Since \(\upsilon Y\upsilon^{-1}-Y=c(D_0-e)\), its even part puts \(D_0\) in \(W\).
+Now \(\upsilon D_0\upsilon^{-1}-D_0=e\), so \(e,f,D_0\in W\). These span the traceless
 matrices, and \(\operatorname{tr}\bar A\ne0\) gives \(W=M_2(\F_3)\).
 
 For \(n\ge1\),
@@ -56,9 +58,9 @@ and closedness of the Galois image give \(1+3M_2(\Z_3)\subset G\).
 The residual subgroup is proper, giving exactness of the stated level.
 \end{proof}
 
-As a check, the LMFDB records for \(E'\) (label \(176.\mathrm{a}2\)) the
-\(3\)-adic image with label \(3.4.0.1\), of level \(3\) and index
-\(4\)~\cite{LMFDB}, in agreement with Proposition~\ref{prop:level}.
+As a check, the LMFDB records for \(E'\) the
+\(3\)-adic image \(3.4.0.\mathrm{a}.1\), the group of \(X_0(3)\), of
+level \(3\) and index \(4\)~\cite{LMFDB}, in agreement with Proposition~\ref{prop:level}.
 
 Start at \(t_0=w\), \(K_0=\Q\), \(P_0=(23)\).
 Given \((K_{n-1})_{P_{n-1}}=\Q_{23}\) with \(t_{n-1}\) on the cycle of
@@ -70,8 +72,9 @@ parameters repeat \(9,1,13\). In particular the displayed family models
 are nonsingular at the chosen parameters. These residues differ from
 \(0\), \(5\) and \(-27\equiv19\), and \(J_3\) takes the values \(12,21,15\)
 at them, none congruent to \(0\) or to \(1728\equiv3\pmod{23}\). So every
-\(t_n\), and every conjugate of it, satisfies the hypotheses of
-Lemma~\ref{lem:moduli}.
+\(t_n\) satisfies the hypotheses of Lemma~\ref{lem:moduli}, and so does
+every conjugate of it, because these hypotheses are polynomial
+conditions with rational coefficients.
 
 \begin{lemma}\label{lem:transitive}\coverage{absent}\uses{lem:moduli,prop:level}
 For \(n\ge1\) the three roots of \(g_{t_{n-1}}\) are conjugate over the
@@ -138,7 +141,9 @@ gives an isogeny
 \[
  \psi_n=\kappa\circ\widehat r_n\circ\iota_n:R_{t_n}\to E
 \]
-over \(F_n\) of degree \(3^n\). For positive multiples of three define
+over \(F_n\) of degree \(3^n\). For a positive multiple \(n\) of three,
+\(t_n\equiv9\pmod{P_n}\), so \(t_n\) is admissible by
+Lemma~\ref{lem:return}, and we define
 \[
  \beta_n=\Pi(\psi_n^{\times5})_* X_{t_n},\qquad \beta_0=B.
 \]
@@ -335,7 +340,8 @@ the residue field. Since \((K_n)_{P_n}=\Q_{23}\), the decomposition group
 lies in \(\operatorname{Gal}(L_n/K_n)\). The field \(M_n\) is unramified at
 \(23\), because \(E'\) has good reduction there, and \(a_{23}(E')=a_{23}(E)=3\)
 by Lemma~\ref{lem:crater}. So \(\mathrm{Fr}\) acts on \(E'[3]\) with
-characteristic polynomial \(X^2-3X+23\equiv(X-1)(X+1)\pmod 3\), and
+characteristic polynomial \(X^2-3X+23\equiv(X-1)(X+1)\pmod 3\), whose
+roots are distinct; so \(\mathrm{Fr}\) is semisimple modulo three and
 \(\mathrm{Fr}^2\equiv1\pmod 3\) on \(T_3(E')\). Since
 \((1+3^mY)^3\in1+3^{m+1}M_2(\Z_3)\) for \(m\ge1\),
 \(\eta=\mathrm{Fr}^{2\cdot3^n}\) acts trivially on \(E'[3^{n+1}]\), that

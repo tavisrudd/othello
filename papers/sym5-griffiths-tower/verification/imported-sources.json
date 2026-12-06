@@ -37,8 +37,8 @@
         "requirement": "Keep the same Frobenius graph, edge ordering, normalized root scale and reciprocal half trace."
       }
     ],
-    "pinpoint": "Theorem 3.2(1)–(3) (part (3) proved in §3.2, Steps 1–6, Lemmas 3.4–3.5, using the computer-assisted Lemma 3.3), Lemmas 2.2, 3.7–3.8, Propositions 3.9 and 4.1(1), Tables 2–3, at p=23",
-    "used": "Only the nonvanishing of loc_23 cl(B): the geometric graph detector on B is the order-seven point (0,6)."
+    "pinpoint": "Theorem 3.2(1)–(3) (part (3) proved in §3.2, Steps 1–6, Lemmas 3.4–3.5, using the computer-assisted Lemma 3.3), Lemmas 2.1, 2.2, 3.7–3.8, Propositions 3.9 and 4.1(1), Tables 2–3, at p=23",
+    "used": "Only the nonvanishing of loc_23 cl(B): the geometric graph detector on B is the order-seven point (0,6). Corroboration recorded in the text: the raw rows satisfy the relation r1+3r2+3r3+3r4 = 0 of Lemma 3.8, and Lambda_23(cl A) = O; the agreement of the two markings is a consistency check from Lemma 2.1, not independent evidence."
   },
   "fano": {
     "citation": "AltmanKleiman",
@@ -51,18 +51,6 @@
     ],
     "pinpoint": "(1.4), (1.12), (1.16)(i), (4.2)",
     "used": "Smoothness and geometric connectedness of Fano surfaces of smooth cubics."
-  },
-  "fricke": {
-    "citation": "RuddFamily",
-    "conventions": [
-      {
-        "aspect": "Parameter",
-        "matched": "The sibling count evaluates the coefficients of R_t itself.",
-        "requirement": "The direct trace has target R_t, before any reciprocal transport."
-      }
-    ],
-    "pinpoint": "§2 and the section on the Fricke involution",
-    "used": "Direct marking trace and the Fricke coordinate t ↦ 729/t."
   },
   "geometry": {
     "citation": "RuddSelmer",
@@ -156,6 +144,23 @@
     "pinpoint": "Theorem 1",
     "used": "An elliptic curve with good reduction over a finite extension of Q_23 has unramified 7-adic Tate module; hence a quadratic character relating two such curves is unramified and is determined by their Frobenius traces when these are nonzero."
   },
+  "pair": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Coefficients",
+        "matched": "Corollary cor:plane uses exactly that the Abel–Jacobi map is injective on QA + QB.",
+        "requirement": "Proposition 5.3 is stated for rational linear combinations modulo algebraic equivalence over Q-bar and C; its proof shows a cl(A) + b cl(B) ≠ 0 in H^1(L, V) for (a,b) ≠ 0."
+      },
+      {
+        "aspect": "Framing",
+        "matched": "Same curve, lattice and projector Pi as in this paper.",
+        "requirement": "The lattice T = Sym^5 T_7(E)(-2) for the curve E = 176c2 itself."
+      }
+    ],
+    "pinpoint": "Definition 2.10, Proposition 2.11, Proposition 3.9, Corollary 3.10 and the proof of Proposition 5.3",
+    "used": "The second Fano cycle A over Q with Pi A = A, and the independence of the rational Abel–Jacobi classes of A and B in H^1(Q, V_E) shown in the proof of Proposition 5.3 (from Corollary 3.10, which uses the detector rows at 23, 97 and 653)."
+  },
   "seesaw": {
     "citation": "Mumford",
     "conventions": [
@@ -175,9 +180,14 @@
         "aspect": "Residue",
         "matched": "The returning prime has completion Q_23 and t reduces to 9.",
         "requirement": "Both direct markings must have residues 3 and −3."
+      },
+      {
+        "aspect": "Normalization",
+        "matched": "The incidence open of this paper adds exactly the condition L_z ≠ 0 at both points, the companion's normalization, and the variable w of the companion is z here.",
+        "requirement": "The incidence recipe is evaluated on lines missing the base line whose projection meets Q_0 in two distinct points, normalized by L_w = 1 (L_z here)."
       }
     ],
     "pinpoint": "Lemma 3.7 at 23, proof of Theorem 3.2, Steps 1 and 7",
-    "used": "Smooth reductions, nonempty incidence opens and the specialization identity."
+    "used": "Smoothness of the reduced cubics at s = ±3 over F_23 and nonemptiness of the incidence open (normalized by L_z = 1) on the reduced Fano surfaces; nonsingularity of D_s and R_9 is instead deduced from Lemma lem:incidence."
   }
 }

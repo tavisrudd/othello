@@ -84,7 +84,7 @@ Section~\ref{subsec:marked-geometry} has $j(R_t)=J_3(t)$ and
 $j(E_t)=J_1(t)$, with $J_3,J_1$ as in~\eqref{eq:root-quotient-j}
 \cite{RuddSelmer,RuddFamily}.
 
-\begin{lemma}\label{lem:moduli}\coverage{absent}\imports{geometry,fricke}
+\begin{lemma}\label{lem:moduli}\coverage{absent}\imports{geometry}
 On $t(t-5)(t+27)\ne0$, where the models \eqref{eq:root-model}
 and~\eqref{eq:quotient-model} are elliptic, the pair
 $(E_t,\ker\widehat\phi_t)$ defines the coarse-moduli coordinate $t$ on
@@ -182,9 +182,11 @@ eigenvalues on \(R[7]\) are \(5\) and \(6\), and on \(T_R/7T_R\) they are
 Lemma~\ref{lem:local-h1} and the localization at the returning prime
 vanishes. At residue \(1\) the root model has \(21\) points and the local
 group is nonzero, but one marking reduces to \(s=1\), where the
-coefficient \(a_s=6/(s-1)\) has a pole; the cycle has no smooth special
-fibre, and specialization gives no information. This paper does not
-decide whether the classes at these depths are zero. The separation of
+coefficient \(\theta=6/(s-1)\) has a pole; the marked cubic then has no
+model of the form~\eqref{eq:marked-cubic} over the local ring, and
+specialization gives no information. At these depths this paper
+does not show that \(t_n\) is admissible, and \(\beta_n\) is defined only
+for \(n\) divisible by three. The separation of
 transport characters does not use a nonzero class and also holds at
 depths congruent to \(2\) modulo \(3\) (Lemma~\ref{lem:separation}).
 
@@ -193,8 +195,7 @@ Let \(\mathcal O\) be a henselian discrete valuation ring with fraction
 field \(K\) of characteristic zero and finite residue field \(k\) of
 characteristic different from \(7\). Let \(\mathcal R/\mathcal O\) be an
 elliptic curve, and for \(1\le i\le r\) let \(\mathcal S_i\) be a smooth
-projective \(\mathcal O\)-scheme with geometrically connected fibres of
-dimension two, \(f_i:\mathcal S_i\to\mathcal R^5\) an
+projective \(\mathcal O\)-scheme with fibres of dimension two, \(f_i:\mathcal S_i\to\mathcal R^5\) an
 \(\mathcal O\)-morphism, and \(a_i\in\Z_{(7)}\). Put
 \[
  Y=\Pi\sum_ia_i(f_{i,K})_*[\mathcal S_{i,K}],\qquad
@@ -261,7 +262,7 @@ is the restriction from \(X\) to \(X_K\). Applied to \(c\) this gives
 injective by the inflation--restriction sequence.
 \end{proof}
 
-\begin{lemma}\label{lem:return}\coverage{absent}\uses{lem:crater,prop:specialization,lem:transport}\imports{geometry,smoothness,neron,fano}
+\begin{lemma}\label{lem:return}\coverage{absent}\uses{lem:crater,lem:incidence,prop:specialization,lem:transport}\imports{geometry,smoothness,neron,fano}\evidence{incidence,detector23}
 Let $\mathcal K$ be a number field, $v$ a place with
 $\mathcal K_v=\Q_{23}$, and $t\in\mathcal K$ a $v$-adic unit with
 $t\equiv9\pmod v$. Then $t$ is admissible, $R_t$ has good reduction
@@ -275,47 +276,66 @@ reduced marked cubics at $s=\pm3$ over $\F_{23}$. This class is nonzero
 if and only if $\operatorname{loc}_{23}\cl(B)\ne0$.
 \end{lemma}
 \begin{proof}
-Since \(t\equiv9=3^2\), Hensel's lemma gives the two markings in
-$\Z_{23}$, with residues $\pm3$. The parameter \(9\) satisfies
-\(9\cdot36\cdot4\not\equiv0\), so \(R_t\) has good reduction \(R_9\).
-The recipe scalars are units: \(\theta=6/(s-1)\) reduces to \(3,10\),
-\(m=\theta^2+3\theta+9\) to \(4,1\), and
-\(k_s=18(s^2+3)/(s-1)\) of~\eqref{eq:incidence-scale} to \(16,15\), at
-\(s\equiv3,-3\) respectively. The leading coefficient
-\(\theta(\theta^3+3\theta^2-27\theta-54)/m^3\) of \(\Phi_s\) is a unit too,
-since its cubic factor reduces to \(11\) and \(10\). As \(\theta m\) is a
-unit, the conic \(Q_0\) is smooth over \(\Z_{23}\). By the smoothness input of
-Section~\ref{subsec:local-detector-input}, the reduced cubics are
-smooth, the reduced \(\Phi_s\) are separable with nonzero constant
-term, and the special Fano surfaces meet the incidence open. As the
-leading coefficient is a unit, \(\Phi_s\) itself is separable with
-nonzero constant term. The
-singular locus of the cubic over \(\Z_{23}\) is proper and misses the
-special fibre, so it is empty; the relative Fano scheme \(\mathcal S\)
-is smooth and projective \cite[(4.2)]{AltmanKleiman}. Its structure map
-is smooth, hence open, so the incidence open, which meets the special
-fibre, also meets the generic fibre. Thus \(t\) is admissible.
+\emph{Admissibility.} Since \(t\equiv9=3^2\), Hensel's lemma gives the two
+markings in \(\Z_{23}\), with residues \(\pm3\). Lemma~\ref{lem:incidence}
+applies over \(\Z_{23}\), since \(2\), \(3\), \(s\), \(s-1\),
+\(s^2-5\), \(s^2+3\) and \(s^2+27\) reduce to units (\(\pm3\), \(2\) or
+\(-4\), \(4\), \(12\), \(13\)) and \(t(t+27)(t-5)\equiv9\cdot36\cdot4\not\equiv0\).
+So \(R_t\) has good reduction \(R_9\); \(\theta=6/(s-1)\), \(m\),
+\(k_s=18(s^2+3)/(s-1)\) and \(c_3\) are units, reducing to \(3,4,16,21\)
+at \(s\equiv3\) and to \(10,1,15,8\) at \(s\equiv-3\); \(\Phi_s\) has unit
+discriminant and unit constant term; and \(Q_0\) is a smooth conic over
+\(\Z_{23}\). By the smoothness input of
+Section~\ref{subsec:local-detector-input} the reduced cubics are
+smooth. The singular locus of the cubic over \(\Z_{23}\) is proper and
+misses the special fibre, so it is empty, and the relative Fano scheme
+\(\mathcal S\) is smooth and projective \cite[(4.2)]{AltmanKleiman}.
+The incidence conditions define an open subscheme
+\(\mathcal U\subset\mathcal S\): the line misses \(\ell_0\), its
+projection is a line \(\pi(\ell)\) of the plane of \([a:b:x]\), the
+subscheme \(\mathcal Q=\pi(\ell)\cap Q_0\) of the universal family is
+finite and flat of degree two over the first condition because a smooth
+conic contains no line, its étale locus is open, and the locus where
+\(L_z\) vanishes at a point of \(\mathcal Q\) is the image of a closed set
+under a finite map, hence closed. The fibres of \(\mathcal U\) are the
+incidence opens of the two fibres of \(\mathcal S\). The structure map
+of \(\mathcal S\) is smooth, hence open, so \(\mathcal U\), which meets
+the special fibre, meets the generic fibre. Thus \(t\) is admissible.
 
-On the generic Fano surface the edge maps are morphisms. The abelian
-scheme \(\mathcal R\) over \(\Z_{23}\) is the N\'eron model of its
-generic fibre and \(\mathcal S\) is smooth, so each edge map extends
-uniquely to \(\mathcal S\to\mathcal R\) \cite[\S1.2, Proposition~8]{BLR}.
-The incidence conditions of Definition~\ref{def:direct-cycle} (the line
-misses \(\ell_0\), its projection meets \(Q_0\) in two distinct points,
-and over each it meets exactly one residual line) are open, so they
-define an open subscheme \(\mathcal U\subset\mathcal S\) whose fibres are
-the incidence opens of the two fibres. Because \(\theta\), \(m\), \(k_s\)
-and the leading coefficient of \(\Phi_s\) are units and \(Q_0\) is smooth,
-the same formulas define a morphism \(\mathcal U\to\mathcal R\) over
-\(\Z_{23}\), whose fibres are the recipes of the two fibres. The
-extended edge map agrees with it on the generic fibre of \(\mathcal U\),
+\emph{The recipe over \(\Z_{23}\).} Over \(\mathcal U\) the cover
+\(\mathcal Q\to\mathcal U\) is finite étale of degree two. Since
+\(\ell\) misses \(\ell_0\), projection identifies \(\ell\) with
+\(\pi(\ell)\), so each point of \(\mathcal Q\) has a unique point \(p\)
+of \(\ell\) over it; with the normalization \(L_z=1\), the functions
+\(u=\theta x\) and \(r=(z+uy)/\lambda\) at \(p\) are regular on
+\(\mathcal Q\), because \(\lambda(p)\ne0\), and satisfy
+\(r^2=\Phi_s(u^2)\) by Lemma~\ref{lem:incidence}. So
+\(D:\mathcal Q\to D_s\) is a morphism, and so is
+\(\varphi=\rho_s\circ D:\mathcal Q\to\mathcal R\), where \(\mathcal R\)
+is the Weierstrass model of \(R_t\), whose coefficients
+in~\eqref{eq:incidence-scale} are integral. Étale locally on
+\(\mathcal U\) the cover splits, and \(\varphi\circ s_1+\varphi\circ s_2\)
+for its two sections is independent of their order; by étale descent
+for morphisms to \(\mathcal R\), these local sums glue to a morphism
+\(\operatorname{Tr}\varphi:\mathcal U\to\mathcal R\) whose value at a
+geometric point \(\ell\) is \(\rho_s(D_1(\ell))+\rho_s(D_2(\ell))\). Its
+fibres are the recipes of the two fibres.
+
+\emph{Comparison.} On the generic Fano surface the edge maps are
+morphisms. The abelian scheme \(\mathcal R\) over \(\Z_{23}\) is the
+N\'eron model of its generic fibre and \(\mathcal S\) is smooth, so each
+edge map extends uniquely to \(\mathcal S\to\mathcal R\)
+\cite[\S1.2, Proposition~8]{BLR}. The extension of \(f_{45}\) agrees
+with \(\operatorname{Tr}\varphi\) on the generic fibre of \(\mathcal U\),
 which is dense in \(\mathcal U\) since \(\mathcal U\) is smooth over
 \(\Z_{23}\); as \(\mathcal R\) is separated, they agree on \(\mathcal U\).
 The special Fano surface is smooth and geometrically connected, hence
-geometrically integral \cite{AltmanKleiman}. On it the extension therefore
-agrees with the reduced recipe on the dense open \(\mathcal U_{\F_{23}}\),
-and so everywhere, because \(\mathcal R\) is separated. Thus \(f^\flat\) and
-\([-1]\circ f^\flat\) for both markings extend over \(\Z_{23}\) with
+geometrically integral \cite{AltmanKleiman}. On it the extension
+therefore agrees with the reduced recipe on the dense open
+\(\mathcal U_{\F_{23}}\), and so everywhere, because \(\mathcal R\) is
+separated. The same holds for every \(f_{ij}=f_{45}\circ g^{-1}\), since
+\(g\in A_5\) acts on \(\mathcal S\) over \(\Z_{23}\). Thus \(f^\flat\)
+and \([-1]\circ f^\flat\) for both markings extend over \(\Z_{23}\) with
 the reduced maps as special fibres. Proposition~\ref{prop:specialization},
 with these four maps and coefficients \(\pm\tfrac12\), gives
 \(\operatorname{loc}_v\cl(X_t)=\operatorname{inf}\cl(\bar X_9)\).

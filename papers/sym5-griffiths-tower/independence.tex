@@ -37,12 +37,13 @@ multiplication by \([L':L]\), which gives the conclusion over \(L\).
 
 Thus the map \(\AJ\) of the introduction is well defined on
 \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\). The next lemma is the
-representation-theoretic core of the proof. It is a form of Mackey's
-irreducibility criterion and of Clifford's analysis of restriction to a
-normal subgroup \cite[\S7.4, Proposition~23 and \S8.1,
-Proposition~24]{SerreLinear}; we give the short proof because \(k\) need
-not be algebraically closed and only a cyclic complement \(\tau\) is
-available.
+representation-theoretic core of the proof. It is a variant of
+Clifford's analysis of restriction to a normal subgroup
+\cite[\S8.1, Proposition~24]{SerreLinear}, and in the induced case it
+recovers Mackey's irreducibility criterion
+\cite[\S7.4, Proposition~23]{SerreLinear}; we give the short proof
+because \(k\) need not be algebraically closed and only a cyclic family
+\(\tau^a\) of coset representatives is available.
 
 \begin{lemma}\label{lem:amplification}\coverage{absent}
 Let \(k\) be a field, \(G\) a group, \(N\) a normal subgroup, and \(W\) a
@@ -166,8 +167,8 @@ dimension, so \(\AJ\otimes\Q_7\) is injective on the image.
 
 \emph{Base change to \(\C\).} Let \(\gamma\) be a cycle with integer
 coefficients on \(E^5\) over a number field \(k_0\subset\overline\Q\)
-such that some multiple \(N\gamma\), \(N\ge1\), is algebraically trivial
-over \(\C\); replacing \(\gamma\) by \(N\gamma\), we may take \(N=1\).
+such that some multiple \(e\gamma\), \(e\ge1\), is algebraically trivial
+over \(\C\); replacing \(\gamma\) by \(e\gamma\), we may take \(e=1\).
 Such a relation
 consists of finitely many smooth projective curves \(C_i\),
 correspondences \(\Gamma_i\subset C_i\times E^5\), degree-zero divisors on
@@ -200,6 +201,36 @@ particular both groups are infinite-dimensional.
 The classes are nonzero and lie in distinct summands of the direct sum of
 Theorem~\ref{thm:tower}(3), whose composite with base change to \(\C\) is
 injective.
+\end{proof}
+
+The line \(\Q B\) can be enlarged to a plane by the second Fano cycle
+\(A\) of~\cite[Definition 2.10]{RuddSelmer}, which is defined over \(\Q\)
+with \(\Pi A=A\) \cite[Proposition 2.11]{RuddSelmer}. This uses more of
+the companion than Theorem~\ref{thm:tower}: its independence argument
+rests on the detector values at \(23\), \(97\) and \(653\)
+\cite[Proposition 3.9 and Corollary 3.10]{RuddSelmer}.
+
+\begin{corollary}\label{cor:plane}\coverage{absent}\uses{thm:tower}\imports{pair}
+Assume~\eqref{eq:hypothesis}. The plane \(\Q A+\Q B\) and the spans of
+Theorem~\ref{thm:tower}(1) for \(n=3,6,\ldots\) form a direct sum in
+\(\Pi\Griff^3(E^5_{\overline\Q})_\Q\). Thus there is a
+\(G_\Q\)-equivariant linear injection
+\(\Q^2\oplus\bigoplus_{j\ge1}U_{3j}\hookrightarrow
+\Pi\Griff^3(E^5_{\overline\Q})_\Q\), whose composite with base change to
+\(\Pi\Griff^3(E^5_\C)_\Q\) is injective, and \(\AJ\otimes\Q_7\) is
+injective on the \(\Q_7\)-span of its image.
+\end{corollary}
+\begin{proof}
+The proof of~\cite[Proposition 5.3]{RuddSelmer} shows that no nonzero
+rational combination of \(\cl(A)\) and \(\cl(B)\) vanishes in
+\(H^1(\Q,V_E)\); so \(\AJ\) is injective on \(\Q A+\Q B\), which has
+dimension two and on which \(G_\Q\) acts trivially. Each \(U_{3j}\) is
+irreducible of dimension greater than one, so it has no nonzero
+\(G_\Q\)-fixed vector, and neither has a finite direct sum of such spans.
+Hence \(\Q A+\Q B\) meets the direct sum of the spans in zero, and the
+same argument applies to the \(\Q_7\)-spans of the Abel--Jacobi images.
+Base change to \(\C\) is injective by the last step of the proof of
+Theorem~\ref{thm:tower}.
 \end{proof}
 
 \subsection{Lower powers of \texorpdfstring{\(E\)}{E}}\label{subsec:lower-powers}
@@ -241,6 +272,13 @@ Lemma~\ref{lem:lower-power-aj}. By Theorem~\ref{thm:tower}(3), \(\AJ\) is
 injective on the image of the embedding, so \(x=0\) if \(x\) lies there.
 \end{proof}
 
+If the \(7\)-adic Abel--Jacobi map is injective on homologically trivial
+cycles with rational coefficients over number fields, as the conjectures
+of Beilinson and Bloch predict, then Lemma~\ref{lem:lower-power-aj} gives
+\(\Pi\Gamma_*\zeta=0\) in \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\), and the
+subspace of Corollary~\ref{cor:lower-powers} is zero. Nothing in this
+paper uses this.
+
 This concerns the selected summand. The full group
 \(\Griff^3(E^5_{\overline\Q})_\Q\) contains \(\Griff^2(E^3_{\overline\Q})_\Q\)
 through \(\zeta\mapsto\zeta\times O\times E\), which is injective
@@ -250,11 +288,21 @@ of Shnidman and Sweeting. Their theorem \cite[Theorem~13.2]{ShnidmanSweeting}
 concerns \(y^2=x(x-1)(x-1+t)\) with \(t\in\Q^\times\) such that some prime
 \(q>2\) has \(v_q(t)>0\), some prime \(p\equiv\pm5\pmod{12}\) has
 \(v_p(t-1)>0\), and the image of \(G_\Q\) on the \(2\)-adic Tate module is
-\(I+2M_2(\Z_2)\). These curves have full rational \(2\)-torsion. The curve \(176\mathrm{c}2\) has no rational
-\(2\)-torsion point, and since its \(j\)-invariant is not \(0\) or
-\(1728\), a curve over \(\Q\) isomorphic to it over \(\overline\Q\) is a
-quadratic twist with the same \(2\)-division field. So Theorem~13.2,
-which is stated over \(\Q\), does not apply to it. Before that theorem
+\(I+2M_2(\Z_2)\). These curves have full rational \(2\)-torsion. To carry their theorem to
+\(176\mathrm{c}2\) along an isogeny one would need a curve over \(\Q\) of
+this form that is isogenous to \(176\mathrm{c}2\) over \(\overline\Q\).
+None exists. As
+\(176\mathrm{c}2\) has no complex multiplication, \(G_\Q\) acts on the
+rank-one group of geometric homomorphisms to such a curve \(E_2\)
+through a quadratic character, so a quadratic twist of \(E_2\) is
+isogenous to \(176\mathrm{c}2\) over \(\Q\). The isogeny class of
+\(176\mathrm{c}2\) over \(\Q\) consists of \(176\mathrm{c}1\) and
+\(176\mathrm{c}2\), related by a \(3\)-isogeny~\cite{LMFDB}. An isogeny of
+odd degree and a quadratic twist both preserve the \(2\)-division field,
+and \(176\mathrm{c}2\) has no rational \(2\)-torsion point, its
+\(2\)-division polynomial \(x^3-x^2-77x+289\) having no rational root. So
+no such \(E_2\) has rational \(2\)-torsion, and Theorem~13.2, which is
+stated over \(\Q\), does not apply. Before that theorem
 Shnidman and Sweeting remark that ``a similar argument works over any
 number field containing a prime above 3 with odd residue degree''
 \cite[\S13]{ShnidmanSweeting}; they state no theorem in that setting, and
@@ -414,8 +462,8 @@ place of \(B_{\mathrm{cris}}\).
 This remark is conditional and nothing in the paper depends on it. By
 Artin formalism the \(L\)-function of \(\Sym^5E^{\Delta_n}\) over \(K_n\),
 that is, of the representation \(V_E\otimes\varepsilon_n\) of
-\(G_{K_n}\), is \(L(\Sym^5E\otimes U_n,s)\), normalized so that the centre
-of its expected functional equation is \(s=3\). The conjecture of Bloch
+\(G_{K_n}\), is \(L(\Sym^5E\otimes U_n,s)\), normalized so that its expected
+functional equation relates \(s\) and \(6-s\), with centre \(s=3\). The conjecture of Bloch
 and Kato~\cite{BlochKato} predicts that its order of vanishing at \(s=3\)
 equals \(\dim H^1_f(K_n,V_E\otimes\varepsilon_n)\), so by
 Proposition~\ref{prop:selmer} it predicts
@@ -428,12 +476,15 @@ about the \(L\)-function.
 \subsection{Questions}\label{subsec:questions}
 Three questions are left open.
 
-\emph{Other depths.} The local argument reaches only depths divisible by
-three (Section~\ref{sec:local}). The transport characters are separated
-also at depths congruent to \(2\) modulo \(3\)
-(Lemma~\ref{lem:separation}), so a nonzero class at such a depth would
-again span a copy of \(U_n\). Are the classes \(\beta_n\) nonzero for
-\(n\not\equiv0\pmod3\)?
+\emph{Other depths.} The cycles \(\beta_n\) are defined here only for
+\(n\) divisible by three, where \(t_n\) is admissible by
+Lemma~\ref{lem:return}. For \(n\not\equiv0\pmod3\), is \(t_n\)
+admissible, and if so, is the class of
+\(\Pi(\psi_n^{\times5})_*X_{t_n}\) nonzero? The transport characters are
+separated also at depths congruent to \(2\) modulo \(3\)
+(Lemma~\ref{lem:separation}), so at such a depth a nonzero class would
+again span a copy of \(U_n\); its nonvanishing cannot be detected at
+\(23\), where the local group vanishes (Section~\ref{sec:local}).
 
 \emph{Other primes.} The value of the detector on \(B\) is nonzero also
 at \(653\)~\cite[Proposition~3.9]{RuddSelmer}. A tower analysed at

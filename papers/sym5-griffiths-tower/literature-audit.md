@@ -237,6 +237,33 @@ in each item; none was supplied from memory.
     statements newly cited: Proposition 3.9 (value at 653) and §7, controls K1 and K2, read in the
     mirror's `sections/07-computational-checks.tex`.
 
+### Added in the third revision of 6 December 2026
+
+51. **LMFDB labels and isogeny class** (`LMFDB`). Data only: API queries
+    `ec_curvedata/?Clabel=176c1` and `?Clabel=176c2` (fields `lmfdb_label`, `ainvs`,
+    `isogeny_degrees`, `class_size`, `torsion`), 6 December 2026: `176c1` is `176.a2` with
+    `ainvs [0,-1,0,3,1]`, `176c2` is `176.a1` with `ainvs [0,-1,0,-77,289]`; class size 2, isogeny
+    degrees `[1,3]`, trivial torsion. `gps_gl2zhat_fine/?label=3.4.0.a.1`: level 3, index 4, genus 0,
+    name `X0(3)`; `ec_curvedata` for `176c1` lists `modm_images` beginning `3.4.0.a.1` and
+    `elladic_images ['3.4.0.1']` (older label). The manuscript cites the labels, the class size
+    (Section 5.1) and the image `3.4.0.a.1` (after Proposition `prop:level`, as a check only).
+52. **Lilienfeldt** (`Lilienfeldt24`), cached `arXiv:2107.06731`: `partial`, §§1.2–1.3 reread for
+    the descriptions of Besser (Heegner cycles over Shimura curves) and Burungale (generalised
+    Heegner cycles). Besser and Burungale themselves are `secondary only` through these sections;
+    they are named in the manuscript with a pointer to Lilienfeldt and carry no bibliography entry.
+    Harris is described there as studying the Ceresa cycle of the Fermat quartic; not named.
+53. **Shnidman–Sweeting** (`ShnidmanSweeting`), cached `arXiv:2612.00336`: `partial`, §1.3 and the
+    reference list ([21] Scavia, [22] Schreieder, [24] Totaro). Totaro is named with a pointer to
+    that section and no bibliography entry (`secondary only`). Schoen 2002 and Rosenschon–Srinivas
+    (item 32, `abstract/metadata only`) are not cited.
+54. **Buhler–Schoen–Top** (item 33). The figures 76 and 11 come only from the zbMATH review and
+    were not verified against the paper, so the manuscript no longer states them.
+55. **Companion statements newly cited** (`RuddSelmer` v0.6.0, local mirror `sections/`, numbering
+    from its `.aux`): Lemma 2.1 (marking swap, `X_s ≅ X_{-s}`), Corollary 3.10, the statement and
+    proof of Proposition 5.3 (independence of `A`, `B`; the proof shows the rational Abel–Jacobi
+    classes independent), and the row relation in Lemma 3.8. `full text` of these statements and
+    proofs. The companion gives no structural reason for `Λ₂₃(cl A) = O` (its Remark 3.11).
+
 ## Search record
 
 All on 5 December 2026.
