@@ -1,0 +1,216 @@
+#+title: Absolute dyadic frame orders on the supersingular parameter domain
+#+date: 2026-12-05
+
+* Statement and units
+
+Write v(2)=1, also over extensions. Let F be the diagonal rational
+frame of C1354, Stage 2e E4. Its divisor before the height factor 1/24
+is the signed sum of addition images of pairs of BST curves, including
+simultaneous inversion. Clear a fixed tensor denominator e in F when
+taking values of rational functions, and divide all resulting orders
+by e. The arithmetic order on a potentially good elliptic cube means
+the order at the generic point of its good special fibre after extension.
+This is the entire Haar mean at such a place. It is independent of the
+choice of good coordinates.
+
+Delete from the geometric 2-adic parameter line the three CLOSED disks
+of depth four about −1, −2, and infinity, using 1/a at infinity.
+On the remaining domain let r_1,r_2,r_inf be the nonnegative depths
+towards these three ends: for integral a take max(0,v(a+1)),
+max(0,v(a+2)),0; for nonintegral a take 0,0,−v(a). Only one can be
+positive. We prove that the diagonal order at depth two on the −1 arm
+is 1536, and at depth two on the −2 arm it is zero. Both arms have an
+affine order law, determined below. The mixed order at t=4/3 is zero.
+The argument uses the geometry of F and three imported frame values.
+The L-function and the registered rational list have no role here.
+
+* The source has at most one nonidentity coordinate after reduction
+
+On the smooth generic family divide the three abscissae by a²−4, and
+make the same quadratic twist in each slot over a finite extension.
+The normalized cubic and the first two source coordinates are
+\[
+  V^2=U(U^2+gU+1),\qquad g=2a/(a+2),\qquad
+  U_1=(y/z)^2,\quad U_2=(z/x)^2 .
+\]
+The Ciani quartic in squared plane coordinates gives the three cyclic
+biquadratic relations, each given by
+\[
+ W(U,V)=1+U^2V^2+V^2+a(UV+UV^2+V)=0 .
+\]
+Here V in W is a second abscissa. Homogenize separately in both
+variables. The abscissae extend to the whole smooth source as maps to
+the projective lines. These are exactly the cyclic maps in C1354 E3.
+
+The discriminant of the normalized cubic is
+Δ=16(g²−4)=−256(a+1)/(a+2)², and
+j=−16(a²−12a−12)³/((a+1)(a+2)⁴). Everywhere in our open domain v(j)>0.
+For r_1>0 this valuation is 4−r_1. On the −2 arm write a=−2+n;
+a²−12a−12=16−16n+n², giving 4+2r_2 for r_2<2,
+at least 8 for r_2=2, and 16−4r_2 for r_2>2. At infinity it is
+4−r_inf. At integral a off both finite arms it is at least four.
+Also v(Δ)>0 and v(4g)>0 throughout.
+
+Here are good coordinates over a finite extension. For a nonzero
+3-torsion flex (R,S), R is integral and reduces to 1, by
+3R⁴+4gR³+6R²−1=0. Let l be the tangent slope, set u³=2S, and put
+U=R+u²X, V=S+l u²X+u³Y in the elliptic equation. The tangent has
+triple contact, so the new equation is Y²+bXY+Y=X³, b=2l/u.
+Its discriminant is b³−27 and its c4 is b⁴−24b. If v(b)<0, j has
+negative valuation. If b is a unit and v(b³−27)>0, j again has negative
+valuation. Consequently this is a good equation whenever v(j)≥0;
+inside our domain v(b)>0. In particular k=v(u²)=v(Δ)/6>0 and the
+residue of a finite good abscissa gives U≡1. The shift is the same
+in every slot. Each nonzero 3-torsion point of the good generic curve
+specializes to a nonidentity point because 3 is invertible.
+
+For integral a with v(a+1)=0, W at two finite good abscissae reduces
+to 1+ā≠0. For nonintegral a use W/a, which reduces to 1 there.
+For 0<r=v(a+1)<4 the flex equation is
+(R−1)³(3R+1)=−4(g+2)R³ with g+2=4(a+1)/(a+2).
+Its right side has order 4+r<8, forcing z=v(R−1)<2 and 4z=4+r.
+Now k=(8+r)/6. The constant
+\[
+ W(R,R)=(R²+R+1)((R−1)²+(a+1)R)
+\]
+has order r since 2z>r. The two first partials of W at R,R and a=−1
+are R(2R+1)(R−1) and (2R²+1)(R−1). Writing a=−1+(a+1) adds (a+1)R(1+R) and
+(a+1)(1+R+2R²), respectively. The first correction has order
+r+1>z. In the second bracket the expansion at R=1 is
+4+5(R−1)+2(R−1)², of order z<2. Thus both first partials have
+order z. All linear terms in finite good coordinates have order
+at least k+z>r. All nonlinear terms have order at least 2k>r.
+The constant of order r survives after normalization. The strict
+inequalities explain why the depth-four endpoints are treated separately.
+
+On each of the three pairs the closure of the source consequently
+misses the chart where both good abscissae are finite. For instance,
+after substituting and dividing by the smallest coefficient valuation,
+the separately homogenized W gives a closed equation whose special
+restriction on the finite chart is a unit. This works over every
+valuation extension, with arbitrary residue point. The reduction of
+the whole source image in the proper good cube lies in the union of
+the three coordinate axes through the origin. Under signs, coordinate
+permutations and a slotwise isogeny between good models, that property
+persists. A sum of two such images lies, after reduction, in the union
+of the three coordinate planes through the origin. Properness of the
+good cube and its addition morphism justify the assertion for the
+closed sum images: the image of the product of the closures is closed
+and contains the generic sum. An abelian-scheme isogeny on the
+generic fibre extends over a good trait by the Néron mapping property.
+
+At the exceptional parameter a=2 use the proper C1354 good s-cover,
+s²=a−2, in characteristic zero. Its abscissa is (a+2)(y/z)²;
+division by the unit a+2 on the characteristic-zero trait gives the
+same U and the normalized cubic g=1. Its specialized image satisfies
+the same homogenized W by proper specialization. At the subsequent
+dyadic reduction the finite-pair exclusion applies to this image too.
+
+* A scalar rational function detects the arithmetic order
+
+In characteristic zero form the product J(a) of the values of F^e
+over the 8³ ordered triples of nonidentity 3-torsion points, with
+repetition between slots permitted. The set of triples is Galois
+stable, so this norm is a scalar in Q(a). Below we divide v(J) by
+8³e. For any geometric characteristic-zero smooth parameter in the
+open dyadic domain, all these evaluations avoid the signed addition
+divisors: their reductions have all three slots nonidentity, whereas
+the supports above have at least one identity slot. This applies to
+both signs of every term. Consequently no torsion evaluation is
+identically zero or infinite. At the parameter itself the horizontal
+order removed in E4 is zero; the frame is regular and invertible at
+each of the torsion triples on the total space over that base trait.
+Thus J has no horizontal zero or pole anywhere in this domain. At
+a=2 the same disjointness applies to the specialized addition divisors
+on the good s-cover, and F restricts there to the constant one.
+Hence J(2) is a unit of absolute value one. This also proves regular
+specialization at that point despite the singular original quartic.
+
+On a dyadic trait the divisor of F^e on the proper good cube consists
+of those horizontal terms and a multiple of the single special fibre.
+At a torsion section their closures have no support at its specialization.
+After division by a uniformizer to precisely the order at the generic
+special cube, the value there is a unit. This proves
+\[
+             v(J(a))/(8³ e)=v_{\rm good}(F_a) .
+\]
+The same proof over valued function fields applies at the generic
+Gauss valuation of a parameter disk of any interior depth. In
+particular this equality does not require a uniform stable model for
+the original genus-three quartics in mixed characteristic.
+
+Factor the scalar rational function over the algebraic closure. Each
+zero or pole belongs to one of the three deleted closed disks. On
+the central region its valuation is therefore constant c; on each
+open arm j it has the form c+s_j r_j after the normalization above.
+This follows directly from v(a−α) for each root or pole α. For a
+point on a finite arm only roots in the same disk change the valuation.
+For a nonintegral point one also uses the order at infinity. This
+argument uses all geometric roots, including nonrational ones.
+
+* Matching at the two boundary Gauss valuations
+
+We spell out why the limiting order from the interior is the generic
+E7 order at depth four. Take the function field norm of F^e along
+the three abscissae (degree 8), obtaining a rational function
+B(a,U_1,U_2,U_3). Extend the parameter field by the finitely many
+algebraic elements required for the twist and the flex transformation.
+Apply U_i=R+u²X_i to B and take the field norm back to Q(a)(X_1,X_2,X_3),
+keeping the X_i independent. At any parameter Gauss valuation with
+v(j)≥0 every conjugate flex transformation is a good model, as proved
+above. The three good abscissae have independent transcendental residues
+at the generic good cube. Gauss valuation of the substituted B therefore
+equals 8e times the order of F, since all slot inversions preserve
+the good Gauss valuation. Each conjugate gives the same order, by
+uniqueness of the good elliptic model over a common extended DVR,
+so the final norm multiplies by the fixed parameter extension degree.
+
+For the resulting rational function of a and the independent X_i,
+Gauss valuation is the difference of the two minima of its coefficient
+valuations. On either radius segment approaching depth four at
+a_0=−1 or −2, write each rational coefficient as a quotient of
+polynomials in a−a_0. At the generic radius r, valuation is computed
+by minima of v(c_i)+i r. These are continuous up to and including
+r=4. Good reduction still holds generically at both endpoints (E7).
+This proves boundary matching without evaluating J at individual torsion
+points of an ordinary boundary fibre. On E7, b=(a+2)/16 or
+b=−(a+1)/16 is generically a unit of transcendental residue; the
+h-chart dominates that component since its residual b is nonconstant.
+Thus these are exactly the two generic depth-four Gauss valuations.
+
+The imported C1354 Stage 2f absolute order at the −2 boundary is
+−3072, and at the −1 boundary it is zero. The anchor a=2 lies at
+depth two towards −2. It gives the three independent equations
+\[
+ c+2s_2=0,\quad c+4s_2=-3072,\quad c+4s_1=0 .
+\]
+Hence c=3072, s_2=−1536, s_1=−768. At a=11 one has r_1=2,
+giving diagonal order 1536. At a'=−14 one has r_2=2, giving zero.
+
+* The mixed order
+
+Throughout the geometric t-disk v(t)≥2 the functions
+a=−5−7t²/(1−t²) and a'=2+7t²/(1−t²) have depths r_1=2 and
+r_2=2, respectively. For t≠0 both source images therefore have the
+coordinate-axis property just proved over every dyadic trait. Their
+slotwise degree-four isogeny respects the origins over a common good
+reduction extension. Use the mixed normalization of C1354 E5 and
+the identical torsion product on the first elliptic cube. This scalar
+J_m(t) has no zeros or poles on the disk away from zero; by the exact
+deck identity J_m(t)J_m(−t)=1 (after clearing any torsion unit),
+its geometric order at zero is zero too. Factoring the rational
+function shows its dyadic valuation is constant on this disk. The
+deck identity forces that constant to be zero. Torsion avoidance
+identifies it with the arithmetic Gauss order, hence the mixed order
+at t=4/3 is zero.
+
+* Status and audit
+
+Proved relative to the cited C1354 divisor, anchor, good models and
+absolute boundary constants. The algebra and strict endpoint
+inequalities are also checked independently in core-check.py.
+Torsion evaluation is only an argument about a rational function; no
+torsion point was selected by fitting an observed ratio. In particular
+the two signs of the mixed deck do not by themselves prove an order
+at a single rational point. The axis exclusion on the entire disk
+is the additional specialization input.

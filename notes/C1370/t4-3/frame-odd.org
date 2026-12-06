@@ -1,0 +1,154 @@
+#+title: C1370 t=4/3 — odd frame orders and the dyadic mixed gap
+#+date: 2026-12-06
+
+* Scope and normalization
+
+Independent bounded local-frame check only; no ratio or L-value was
+evaluated. Orders refer to the divisor D before division by 24, with
+v_p(p)=1, in C1354 report-stage2e.org E4–E8's fixed rational frames.
+The imported strict-component scalar is m=-3072 (C1354
+report-stage2f.org §§3–4). This note does not determine dyadic
+diagonal orders and does not prove the dyadic mixed target order.
+
+* Exact factors
+
+a=(2t^2+5)/(t^2-1)=11 and a'=-3-a=-14 at t=4/3.
+
+| quantity | value |
+|----------+-------|
+| a-2 | 9 |
+| a+2 | 13 |
+| a+1 | 12 |
+| a'-2 | -16 |
+| a'+2 | -12 |
+| a'+1 | -13 |
+
+* Three: use the reciprocal base coordinate
+
+Put w=1/t; at the target w=3/4. Then
+
+  a-2=7w^2/(1-w^2),
+  T=a+1=(3+4w^2)/(1-w^2)=-(a'+2).
+
+Choose an even unit v(w) with v(w)^2=7/(1-w^2), and s=w v(w).
+The square root exists étale locally (in fact its constant square
+root is already 3-adic), and s is a uniformizer times a unit. Thus
+the double-conic cover s^2=a-2 is unfolded on this w-chart.
+T=s^2+3 is the regular Eisenstein boundary of E6(3). Although
+v_3(a-2)=2, the actual nodal depth is v_3(T)=1.
+
+A is E6(3)'s two-conic source, with nodal charts uv=T times units
+and target Tate width one. B' is E3's four-line K4 source, with
+nodal charts uv=T times units and target width four. These are the
+same boundary up to sign. The E6 normal-model lemma allows tangency
+between 3 and T, so their failure to form regular parameters is not
+an obstruction.
+
+For the isogeny also choose an even s' with
+s'^2=a'-2=-7/(1-w^2), and choose s'=-(i/w)s. Its normalized
+multiplier (s'/s)(-2/t)=2i is a unit. Hence the apparent zero of
+the monic multiplier is removed on the good-cover models. On T!=0
+the elliptic schemes are good; the homomorphism extends over the
+normal base by the extension theorem used in E6, then its nodal
+extension is covered by E6's logarithmic argument.
+
+Deck w->-w negates s and fixes the chosen s' branch. The A
+good-cover abscissa is unchanged and its ordinate may be inverted;
+this preserves the generic target-cube Gauss valuation. Thus E5's
+deck identity still forces ordinary arithmetic mixed order zero.
+The common-boundary neutral horizontal order is zero by E5. E6
+carries these orders to the neutral target point. The A banana
+loop makes the entire mixed profile constant, hence mean zero.
+The diagonal means are zero for A and -576 for B'.
+
+* Seven: smooth points on the already calibrated component
+
+t=4/3=-1 mod 7, while a=4 and a'=0 mod 7. Neither source is at a
+geometric cusp, and both s^2=a-2=9 and s'^2=a'-2=-16 are units.
+On E8's cover X=s(1+t), Y=s(1-t), XY=-7, choose the branches
+compatible with t=i s'/s. Then v_7(X)=1 and v_7(Y)=0 because
+1+t=7/3 and 1-t=-1/3. This is the calibrated X=0 strict component.
+The source models are smooth here, so E8's good-source extension
+applies directly, with mixed order m=-3072. Both diagonal orders
+are zero by E6's smooth arithmetic comparison.
+
+* Thirteen and remaining odd places
+
+At 13, a=-2 and a'=-1 mod 13, both to depth one. The ordinary
+t-chart is valid: t^2-1=7/9 is a unit and
+da/dt=-14t/(t^2-1)^2 is a 13-adic unit. With T=a+2=-(a'+1),
+the K4 and two-conic charts have the same boundary, unit smoothings,
+and widths four and one. E6 gives zero arithmetic and neutral
+horizontal orders. E3 gives the A mean -576 and B' mean zero;
+E5's B' loop symmetry makes the mixed mean zero. There is no
+exceptional seven-component scalar at this prime.
+
+Outside 2,3,7,13 the displayed cusp factors are units and t->a is
+étale at the target; E6's smooth comparison applies. All odd frame
+orders are consequently
+
+| p | AA | B'B' | AB |
+|---+----+------+----|
+| 3 | 0 | -576 | 0 |
+| 7 | 0 | 0 | -3072 |
+| 13 | -576 | 0 | 0 |
+
+At every other odd prime the entries are zero. K4 neutral order
+zero must not be confused with its nonconstant mean -576. The
+banana profile vanishes; constant mixed profiles can nevertheless
+carry the arithmetic scalar m, as they do at seven.
+
+* Two: proved generic statement, unresolved specialization
+
+On t=4h, with h=1/3 at the target,
+
+  a=(32h^2+5)/(16h^2-1),
+  a-2=7/(16h^2-1),
+  a+1=4(12h^2+1)/(16h^2-1),
+  a+2=(64h^2+3)/(16h^2-1),
+  a'-2=-112h^2/(16h^2-1).
+
+For h a dyadic unit these give a=-5 mod 16 and a'=2 mod 16.
+In particular this is NOT E7's b-unit good plane-quartic domain
+a=-2+16b, a'=-1-16b (or its exchanged version). No reciprocal
+transport identity moves this disk into that domain.
+
+The A elliptic j-invariant is
+
+  j=-16(a^2-12a-12)^3/((a+2)^4(a+1)).
+
+On this h-unit domain a^2-12a-12 and a+2 are units, and
+v_2(a+1)=2, so v_2(j)=2. This proves potential good reduction of
+the target elliptic curve at each such trait, but is not a uniform
+proper-source extension theorem over the two-dimensional base.
+
+Deck h->-h preserves the ordinary generic arithmetic valuation on
+Q_2(h) and on the generic abscissa cube, while E5 negates F_AB.
+Therefore that generic arithmetic mixed order is exactly zero.
+This is the only absolute dyadic mixed order proved here.
+
+To infer the target order at h=1/3 one still needs a normal base
+chart (possibly after a controlled finite extension), good target,
+and proper source models with extended maps whose pair images miss
+the generic special target cube there. E7 provides exactly this
+input on its different disk, but does not provide it here. Separate
+potential-good or stable reduction over the generic vertical DVR
+and over the target DVR does not identify their frame scalars:
+an intervening exceptional divisor at their common closed point
+could carry an order. General stable-reduction existence alone
+does not remove that possibility. No justified explicit common
+source/target chart was obtained in this bounded check. Accordingly
+this chart check leaves the dyadic target mixed order open; deck symmetry alone
+must not be recorded as a proof that it is zero.
+
+* Source depth
+
+Used C1354 report-stage2e.org E3 (K4 and loop means), E4 (diagonal
+normalization), E5 (mixed deck identity and loop symmetry), E6
+introductory normal-model lemma and items 1–4 (odd calibration and
+tangency), E7 (the precise dyadic domain and proper smooth models),
+and E8 (seven strict component). Imported m from C1354
+report-stage2f.org §§3–4. No new literature, source computation,
+ratio evaluation, or second-case extension beyond this task was used.
+
+The separate torsion-evaluation argument in dyadic.org supplies the missing specialization and proves the mixed order zero.
