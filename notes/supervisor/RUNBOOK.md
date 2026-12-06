@@ -160,6 +160,14 @@ any decision waiting on Tavis.
   they cannot handle: new proof steps, gate-deciding arguments and
   full-context work stay with the worker (or astra); sol/terra get only
   bounded, checkable work, verified by the worker.
+- 2026-12-05: every cold read follows AGENTS.md "Paper prose" exactly:
+  fresh gpt-6-astra (never a Claude sub-agent), no drafting context or
+  earlier reviews, full journal-style report from the outset (summary and
+  contribution, significance and scope incl. literature positioning,
+  correctness, exposition incl. abstract and README lede, major and minor
+  comments, recommendation). No narrow single-question reads as a
+  substitute. No first release of a new paper without one; the stamp-round
+  exception covers only small revisions of a reviewed paper.
 - 2026-12-05: no process details anywhere in a paper or README (style
   guide "No process details"): no reviewers, drafts, forecasts,
   registration timing, corrected-mistake history. Process records stay in
