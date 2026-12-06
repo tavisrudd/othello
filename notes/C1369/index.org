@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1369
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Free-upgrade pass 2026-12-05; Tavis go
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 21:52]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-05 Sat 21:58]
+  Note: Open to our knowledge (f5b0d6b36): no 7-parity theorem for Sym^5 V_7(E)(-2); closest is Garai-Jha-Shekhar arXiv:2611.08316 (relative, congruent ordinary curves, needs Lambda-torsion mu=0); all fibres are ordinary at 7. Corollary rank >= 3 on sign -1 stays conditional.
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
