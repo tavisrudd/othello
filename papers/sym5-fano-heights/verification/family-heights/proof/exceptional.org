@@ -1,0 +1,213 @@
+#+title: The mixed finite height at eleven for the Fano fibre at 3/2
+#+date: 2026-12-05
+
+At \(u=3/2\), the three finite contributions \(AA,AB,BB\) in the
+normalized family frames are \((0,144,0)\log 11\). The elliptic curve
+has good reduction. The mixed term comes from the positive exceptional
+component of the parameter model. The proof below identifies the good
+Gauss point and excludes a further contribution from the horizontal
+addition divisors at this section.
+
+* 1. Cycles, models and imported orders
+
+Fix \(z=(5u^2-729)/(u^2-5)\), \(w=729/z\), and the original short elliptic
+target \(E_z\). Use the five based edge maps for each marking, the direct
+degree-three transport at \(\pm\sqrt z\), and the reciprocal isomorphism
+of scale \(c=3u/z\) at \(\pm27/\sqrt z\). Let \(V_A,V_B\) be the full
+transported surface traces, with proper pushforward multiplicities. Their
+signed projections are the half-traces of the odd differences. As in the
+height plan use \(T_{ij}=m_{\rm add,*}(V_i\times\mathcal S V_j)\),
+\(D_{ij}=T_{ij}+[-1]^*T_{ij}\), where \(m_{\rm add}\) is addition and
+\(\mathcal S\) is the signed sum of the \(N=2^5 5!=3840\) coordinate
+inversions and permutations. Use \(v_{11}(11)=1\), also on extensions,
+and probability Haar for the product polarization. At good reduction
+the measure is concentrated at the generic point of the special
+fivefold, denoted by \(\eta\). The finite contribution in a frame \(F\)
+of \(D_{ij}\) is \(v_\eta(F)\log(11)/(2N)\).
+[[file:model-and-frames.org][Model and trace conventions]] ·
+[[file:../../../sections/finite.tex][Heights paper, Proposition 2.1]] ·
+[[file:../../../sections/other-fibres.tex][Proposition 9.1]].
+
+The following family inputs are imported from the heights paper.
+
+1. On the blowup at \((11,u^2-5)\) write \(E_+\) and \(E_-\) for the
+   exceptional components above \(u=7,-7\bmod 11\), respectively. On
+   each put \(U=\mathbf P^1\setminus\{0,5,-27,\infty\}\) in coordinate
+   \(z\). Near \(U\) an arithmetic chart is
+   \[
+    u^2=5-\frac{704}{z-5},\qquad u\ne0.
+   \]
+   The four marked cubic pencils are smooth near \(U\), after finite
+   étale marking and twist covers. Their relative Fano surfaces are
+   smooth and proper of relative dimension two, and the based maps to
+   the good elliptic fifth powers extend over this neighbourhood.
+   [[file:../../../sections/mixed-frame-proof.tex][Proposition 5.2, arithmetic chart]] ·
+   [[file:../../../sections/exceptional-open-lengths.tex][Proposition 5.3, smoothness and extension]].
+2. Write \(a:E_z^5\longrightarrow(\mathbf P^1)^5\) for the five
+   short abscissae \(Z_1,\ldots,Z_5\). The primitive ratio
+   \(G=P(u,Z)/P(-u,Z)\) has as its horizontal divisors the signed
+   abscissa images with their multiplicities. The equations have
+   their parameter factors removed. At the generic exceptional point
+   with independent residual abscissae its vertical order on \(E_+\)
+   is \(m=32N c_+=17\,694\,720\). The compact pairing uses \(Q(e,f)=1\)
+   and degree-normalized auxiliary traces, and gives \(c_+=144\).
+   The primitive rational frame \(F_0\) of \(D_{AB}\) has zero orders
+   along smooth characteristic-zero parameter fibres, deck norm one and
+   \(\operatorname{Nm}_a F_0=G^2\).
+   [[file:../../../sections/mixed-frame-proof.tex][Proposition 5.12 and Lemma 5.13]] ·
+   [[file:../../../sections/mixed-frame-content.tex][Proposition 5.15]].
+3. The direct ordinary frame \(F_A(t)\) has zero finite geometric base
+   orders and chordal residue one. Its generic arithmetic component
+   order \(a_p\) is zero for \(p\ge7\). For the one-way three-isogeny
+   \(E_z\simeq R_w\to E_w\), the reciprocal tensor frame \(F_B(u)\)
+   has norm \(F_A(w)\) under its fifth power. Its mean order is the
+   mean for \(F_A(w)\) divided by \(3^5\), with tensor orders computed
+   after clearing a power.
+   [[file:../../../sections/diagonal-good-anchors.tex][Proposition 5.31]] ·
+   [[file:../../../sections/diagonal-frame-proof.tex][Integral normalization after Proposition 5.24]].
+
+* 2. The fixed section and good Gauss probe (proved, exact arithmetic checked)
+
+Set \(u_0=3/2\), \(z_0=261\), \(w_0=81/29\), \(c_0=1/58\), and put
+\(e=(u^2-5)/11\). The relation \(z=5-64/e\) gives
+\[
+ e(u_0)=-1/4,\qquad
+ (\bar u_0,\bar e,\bar z_0,\bar w_0)=(7,8,8,10).
+\]
+The two values of \(t(t-5)(t+27)\) at \(t=z_0,w_0\) reduce to
+\(4,2\). Both points lie in \(U\). Write \(\theta^2=2\) in
+\(\mathbf F_{121}\). In the order \(2\theta,-2\theta,4\theta,-4\theta\)
+the first two markings are the roots of \(z_0\) and the last two the
+roots of \(w_0\) after reduction. At the corresponding pencil parameters
+\(t=6/(s-1)\), the polynomial
+\(t(t+6)(t^2-3t-9)(7t^2+3t+9)\) from Proposition 5.3 takes the
+nonzero values \(6\theta,5\theta,3,3\). Its Jacobian-ideal criterion
+therefore applies to all four geometric cubics. More directly, the
+first recorded \(210\)-row minor of its sextic matrix, evaluated at
+\(x=t-3\), gives \(4+2\theta,4+9\theta,6+7\theta,6+4\theta\) in the
+same order. Each is nonzero. Thus one minor already supplies full rank
+at the four markings of this section.
+Pencil, model and sheet checks.
+
+Locally \(2u\) is a unit, so \(z\) is an étale parameter on the
+arithmetic chart. The section above \(z=z_0\) meets \(E_+\) with
+intersection multiplicity one. For comparison \(u=7\) has \(\bar e=4\)
+and \(\bar z=0\). Its Tate-fibre avoidance lemma concerns a different
+point on this same component.
+
+For the short curve the discriminant is
+\(2^{12}3^{12}z^3(z+27)^2(z-5)^6\), a unit at both residues. At \(u_0\)
+the minimal target is \(E:y^2=x^3-3024x-26136\). The short coordinates
+are \(Z=96^2x,\ Y=96^3y\). The scale and \(c_0\) are units at eleven,
+so the short-to-minimal isomorphism identifies the two good models.
+On each factor the special abscissa is finite of degree two and
+separable. On the product its five coordinate functions are algebraically
+independent at the generic point. Conversely the inverse image of the
+generic point of the special abscissa space has one generic point with
+residue degree \(32\), by finiteness, geometric integrality of the source
+and the product degree. After splitting the ordinates, all point choices
+induce the same normalized Gauss valuation. This proves that the
+independent short-coordinate probe computes the order on the specified
+minimal model.
+[[file:../../../verification/family-transfer/check.py][Coefficient and scaling identities]] ·
+Accepted parameter certificate.
+
+* 3. Specialization on the smooth exceptional open (proved)
+
+Let \(L/\mathbf Q_{11}\) be finite and take any section over
+\(\mathcal O_L\) of the chart in statement 1 whose closed point \(b\)
+lies in \(U\), with smooth characteristic-zero parameter. Write
+\(\epsilon=1\) on \(E_+\) and \(-1\) on \(E_-\). At the good Gauss
+point in the original short model,
+\[
+ v_{11}(G(u,Z))=\epsilon m,\qquad
+ v_\eta(F_0(u))=\epsilon m/16 .
+\]
+The first order is on the five-abscissa space and the second on the
+elliptic fifth power. The uniform statement includes the section of
+statement 2.
+
+Proof. Work near the image of \(b\) on the arithmetic surface, using a
+finite unramified extension to define the residue point if needed.
+The only special-fibre component meeting it is the indicated sheet:
+\(u=7\) and \(u=-7\) are distinct modulo eleven. The coordinate
+\(w=729/z\) also reduces into \(U\), since \(w=3/z\) there interchanges
+the cusps and fixes \(5,-27\). Shrinking around \(b\) gives good
+Weierstrass schemes for both parameters and the four extended stars of
+statement 1. The two direct markings and the two reciprocal markings,
+and the unit twist, can all be taken on a common finite étale cover.
+
+For each choice of markings and each signed permutation the parameter
+space of a summand is a product of two of these proper relative
+surfaces. The map to the target fifth power by the two based maps and
+addition is proper. Its image therefore contains the closure of its
+generic image. Every point of its closed image over \(b\) comes from
+the special product there, which has dimension four. This bound
+survives the finite marking cover, trace, inversion and the finite
+map \(a\) to the short abscissae. There are finitely many summands.
+Their union misses both the generic point of the special fivefold and
+the generic abscissa point above \(b\). Coefficients of coincident
+cycles affect multiplicity only. Properness over a neighbourhood gives
+this exclusion for limits along arbitrary traits through \(b\).
+
+At the generic special abscissa point over \(b\), the local ring of
+\((\mathbf P^1)^5\) over the arithmetic chart is regular of dimension
+two. No horizontal image prime of \(G\) passes through it by the
+preceding argument. No characteristic-zero parameter factor occurs
+by primitivity. The sole remaining prime in its divisor there is
+\((11)\). At the generic point of this prime the five abscissae have
+independent residues over the exceptional function field \(k(z)\).
+Thus its order on the positive sheet is \(m\) by statement 1. Since
+deck \(u\mapsto-u\) fixes \(z,Z\) and inverts \(G\), the order on
+the negative sheet is \(-m\). Factorization in the local ring gives
+\(G=11^{\epsilon m}h\) with \(h\) a unit. A good section maps its
+generic residue abscissa point to this centre, so \(h\) restricts to
+a unit. In integer uniformizer units the vertical order on a section of
+ramification index \(d\) is \(d\epsilon m\). Dividing by \(d\) gives
+the asserted normalization.
+
+The norm identity restricts to the smooth generic parameter of the
+section. The zero base orders permit evaluation of the functions at the
+generic point of that parameter fibre. The flat marked surface products
+and proper addition give the specialized divisor \(D_{AB}(u)\) by
+compatibility of proper pushforward with specialization. The abscissa map
+is finite flat. Pulling the norm back to the point space expresses it as
+the product over all \(32\) coordinate inversions, which commutes with
+restriction at this generic point. Each
+inversion preserves the good Gauss point. Taking orders gives
+\(32v_\eta(F_0(u))=2\epsilon m\). The factor two is the symmetrization
+in \(D_{AB}\), already included in \(G^2\).
+[[file:../../../sections/mixed-frame-content.tex][Abscissa norm and its divisor]].
+
+* 4. Eleven-adic heights in the two frame conventions (proved)
+
+For \(u_0=3/2\) statement 3 gives \(v_\eta(F_0)=1\,105\,920\).
+The raw logarithmic Haar mean is \(-1\,105\,920\log 11\).
+The \(AB\) height contribution in the primitive family frame is therefore
+\(+144\log 11\).
+
+For the direct diagonal, apply the neighbourhood argument of statement 3
+to the products of like marked surfaces in the \(t\)-line for \(F_A(t)\).
+Use the direct chart at \(t=z_0\) and the direct chart at
+\(t=w_0=z(27/u_0)\), so each statement concerns the target of its own
+three-isogeny. At both points the proper images miss the generic point
+of the special target fibre. The finite geometric base orders of \(F_A\) vanish, leaving only
+the arithmetic component in the local factorization. Its order is
+\(a_{11}=0\) by statement 1. Pullback to the exceptional
+chart preserves this generic arithmetic order because its map to
+the \(z\)-line is étale, and \(z\mapsto729/z\) is an isomorphism on
+the unit line. Consequently \(\nu_{11}(F_A(z_0))=0\) and
+\(\nu_{11}(F_A(w_0))=0\), where \(\nu_{11}\) denotes mean order. The
+one-way norm divides the second value by \(243\), giving
+\(\nu_{11}(F_B(u_0))=0\). These calculations also apply at every good
+section of statement 3.
+
+On the minimal model an ordinary rational function of any one of
+\(D_{AA},D_{AB},D_{BB}\) has integral vertical order, since the good
+fibre has multiplicity one. Normalize each ordinary function to order
+zero at eleven by a rational scalar. In the mixed entry one such function
+is \(11^{-1\,105\,920}F_0(u_0)\). With that rescaling the finite
+contribution at eleven becomes zero and the archimedean entry increases
+by \(144\log11\), by the product formula. In the order \(AA,AB,BB\), the
+orders of the family-to-ordinary scalars are thus \((0,1\,105\,920,0)\)
+when all ordinary frames have zero order at eleven.

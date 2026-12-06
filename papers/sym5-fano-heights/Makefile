@@ -33,3 +33,4 @@ release-check: check
 	nix develop "path:$(CURDIR)#family" -c bash verification/family-transfer/replay.sh --root-numbers
 	nix develop "path:$(CURDIR)#family" -c bash verification/cm-anchor/replay.sh
 	bash verification/family-central/replay.sh
+	bash verification/family-heights/replay.sh --check

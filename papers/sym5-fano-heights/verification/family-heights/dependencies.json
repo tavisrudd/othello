@@ -1,0 +1,66 @@
+{
+  "../arithmetic/tate-minors.py": {
+    "bytes": 3460,
+    "sha256": "c08f9577c0d699264bc1aa460e2771b981a845ee3bc7e27a35204da81f7c920f"
+  },
+  "../diagonal-nodes/check.py": {
+    "bytes": 7703,
+    "sha256": "e0d550e20fbcca25002a56da9b094316116c72174f691c13bb066910ba3cd1d3"
+  },
+  "../diagonal-nodes/marked-incidences.txt": {
+    "bytes": 2938,
+    "sha256": "3dc60b6c6dc497793cf4f65cbe2cbd6afbbc22b7b2e68090a7eb3ac9a245829c"
+  },
+  "../diagonal-nodes/squares.awk": {
+    "bytes": 539,
+    "sha256": "0dd1fa72141bed6ab7123245c5ed1ecf2f43ef69c9e1abd4e47087357249a54a"
+  },
+  "../exceptional-open/pencil-certificate.json": {
+    "bytes": 70782,
+    "sha256": "6d70205a9a014a2e15224e301e5ee55ff5abfd50e2fdbf3e60af51bbb0950b68"
+  },
+  "../geometry/eleven_singular.json": {
+    "bytes": 1519,
+    "sha256": "62a7e34f3b7aa9cb3dfebe3fe4e4b1b7eaf2cfbaeced40d97ea271ff72a57377"
+  },
+  "../geometry/eleven_singular.py": {
+    "bytes": 3647,
+    "sha256": "681e82112c83f19e85751abe5429147abfcd0187a1be589fd1e1d8104b9837d4"
+  },
+  "../green/certificates/diagonal.txt": {
+    "bytes": 821,
+    "sha256": "e0c260d9fa1385a6ae4a613558da24cc566e5b81f3ce3a20ef413bd9b426bf70"
+  },
+  "../green/certificates/mixed.txt": {
+    "bytes": 659,
+    "sha256": "4e5324e99650ba93b8804d4e632b665dca6c6716749d807a7e54021486335889"
+  },
+  "../green/chen.py": {
+    "bytes": 9032,
+    "sha256": "08bcef6c728b8ed74e8b6c7c3fe4e7fcec494b40ac18efd8dd1c6b133889fafb"
+  },
+  "../green/cusp.py": {
+    "bytes": 3154,
+    "sha256": "3a0d0e849fc4d3ec0de1c70131f925a7116c0f961f0849aa806f2b303058db3f"
+  },
+  "../green/diagonal.py": {
+    "bytes": 5663,
+    "sha256": "b7cff3e4482317442215ce15d23a621ef80252867430f2d876bc801dd4a5a024"
+  },
+  "../green/infinity.py": {
+    "bytes": 2840,
+    "sha256": "391fcf1eb5cb75fc2b59d36c6ebe066843ce3eed4d6e962d1d836b25cb1700ce"
+  },
+  "../green/mixed.py": {
+    "bytes": 4226,
+    "sha256": "629a059d73a1318f1f34830dcaa2bc0860079fda75cf670b26e8e9cea34cc167"
+  },
+  "../green/periods.py": {
+    "bytes": 8438,
+    "sha256": "5ae6f010668adc03cdf7126f7b1dd1e2df4073dea0bfdda927e0901d23b6881b"
+  },
+  "../green/requirements.txt": {
+    "bytes": 34,
+    "sha256": "fe3c529e0b09ab1426504e95fa612469105f9c745647283a07040775a35dcc87"
+  }
+}

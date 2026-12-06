@@ -218,5 +218,13 @@
       "bash verification/family-central/full-replay.sh check"
     ],
     "replay_scope": "The fast check verifies the binary certificate, its request identity, both trace-coverage records and outward decimal bounds. Full regeneration and independent trace verification require the external FLINT-enabled evaluator. Both historical SYMPOW estimates fall outside the enclosure. Exact vanishing is open."
+  },
+  "family-heights": {
+    "role": "Second-fibre finite heights, real Green transport, integral period, derivative certificate and comparison interval.",
+    "checksum_manifest": "verification/family-heights/SHA256SUMS",
+    "commands": [
+      "bash verification/family-heights/replay.sh --check"
+    ],
+    "replay_scope": "Portable exact checks verify specialized data, the stored enclosures and final divisions. Recomputing complex Green transport and the analytic derivative uses the separate replays described with the bundle."
   }
 }

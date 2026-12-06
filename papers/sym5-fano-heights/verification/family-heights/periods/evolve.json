@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 4,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "cubic_sign",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 1
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 4
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 323,
+      "sha256": "f50148ad1d86397679ad3c032108be492cbbff5149f8b6aa4340147e6fe3d630"
+    },
+    "train": {
+      "bytes": 319,
+      "sha256": "0fca20a64da00719823bb1d1567cece09084ad1e342dd37dc91e93fd7f2caea8"
+    }
+  },
+  "scope": "disjoint integer root-bracket/control samples; positive cubic sign only; no period value"
+}

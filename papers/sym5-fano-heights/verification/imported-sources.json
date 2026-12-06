@@ -237,13 +237,18 @@
   },
   "DW": {
     "citation": "DW",
-    "pinpoint": "§2, Proposition 3.3(2), and §4, Proposition 4.2",
+    "pinpoint": "§3, Proposition 3.3(1) and (2); §4, Proposition 4.2",
     "used": "Primitive quintic period and local multiplicative determinant",
     "conventions": [
       {
         "aspect": "application",
         "requirement": "connected real curve and Néron differential",
         "matched": "Primitive anti-real cycle on the tilted lattice; split Tate reduction at eleven."
+      },
+      {
+        "aspect": "second fibre",
+        "requirement": "Primitive eigencycles on the rectangular lattice of a positive-discriminant minimal model.",
+        "matched": "At 3/2 the real Betti determinant contributes eight to the quintic period. The diagonal split multiplicative comparison has v29(Delta)=3."
       }
     ]
   },
@@ -662,6 +667,18 @@
         "aspect": "count and height",
         "requirement": "Multiplicative height on the affine rational line and a finite splitting group over Q(u).",
         "matched": "Height is max(|a|,b) for a reduced rational a/b. Use a primitive element of the finite arithmetic affine cover."
+      }
+    ]
+  },
+  "SecondDerivative": {
+    "citation": "SecondDerivative",
+    "pinpoint": "Order-two certificate for the fibre at u=3/2, cutoff 10^10, SHA-256 e77f3a224096730591083ef41cb32ca92f99fbf2350453c7fd0d04aeb1754aae; certified ordinary derivatives report, 5 December 2026.",
+    "used": "Interval for the ordinary second derivative with absolute error bounds.",
+    "conventions": [
+      {
+        "aspect": "analytic normalization",
+        "requirement": "Uncompleted derivative in the arithmetic variable at s=3, including the scalar term.",
+        "matched": "The order-two certificate uses the minimal equation, positive sign and six real gamma shifts of the central-value computation with no vanishing assumption."
       }
     ]
   }

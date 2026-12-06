@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 4,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "jacobian_rank",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 210
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 4
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 330,
+      "sha256": "5485873aa5ee1f21fe316c4b4ca87eca99728dbd40ce2e838b7d0bf90396d20d"
+    },
+    "train": {
+      "bytes": 328,
+      "sha256": "8bc87331ea75f34bf0b647f3e04a871b5eeac7f95830e831cfe3053e0191f9e3"
+    }
+  },
+  "scope": "positive markings train, opposite markings holdout; all-zero Jacobian controls; finite characteristic-five check only"
+}

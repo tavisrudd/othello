@@ -49,7 +49,11 @@ The two Fano cycles give independent classes in the rational Bloch–Kato Selmer
 
 At $`u=3/2`$, a different curve $`E_{3/2}:y^2=x^3-3024x-26136`$ of conductor $`150336`$, their Abel–Jacobi classes are independent in the Bloch–Kato Selmer group of $`\mathrm{Sym}^5 V_7(E_{3/2})(-2)`$. The proof is the fixed-line Frobenius-graph method of the companion paper, applied at the primes 167 and 223, where the $`2\times2`$ matrix of the two cycles has determinant $`20\not\equiv0\pmod 7`$. So the Selmer rank is at least two; there is no descent at this fibre, so no upper bound is proved, and the rank could exceed two.
 
-With root number $`+1`$, rank at least two means the Bloch–Kato conjecture predicts $`L(\mathrm{Sym}^5 E_{3/2},3)=0`$. The certified central value lies in $`[-4.251303,4.251293]\times10^{-10}`$: the prediction holds to the nine decimal places this computation reaches. It uses the stated PARI local data and an independent check of every Frobenius trace below $`2\times10^{10}`$. This is numerical confirmation, not a proof of vanishing. A certified value of $`L''(3)`$, which would test for order exactly two, and a height comparison at this fibre remain open.
+At this fibre the global height matrix of the two full traces is negative definite. In the family frames its finite entries, in the order $`AA,AB,BB`$, are $`46656\log 3,\ 144\log 11,\ 384\log 3-(3040/9)\log 29`$. Adding the real heights gives $`R_{3/2}\in[231288910.339036595154,231288910.339036595155]`$. The positive minimal discriminant puts a factor of eight in the integral symmetric-fifth period, giving $`\Omega_{3/2}=2.59451517164063688053\ldots\times10^{-6}`$.
+
+With the stated PARI local data, the direct certificate at cutoff $`10^{10}`$ places the uncompleted second derivative in $`[19.9223413490180512,19.9371769087665243]`$. The central value lies in $`[-4.251303,4.251293]\times10^{-10}`$. Exact central vanishing is open. If it holds, the positive second derivative and root number $`+1`$ give analytic order exactly two.
+
+The quotient $`L''(3)/(2\Omega_{3/2}R_{3/2})`$ lies in **[0.0165996662656953503, 0.0166120275306880102]**. Under the rank-two leading-term hypotheses, its predicted square class is 29 times a divisor of 30. Both 289/17400 and 405/29³ have this shape and fit this direct enclosure. Rationality and the exact value remain open. [Second-fibre verification](verification/family-heights/README.md)
 
 ## Reproducing the results
 

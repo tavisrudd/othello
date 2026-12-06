@@ -1,0 +1,63 @@
+#+title: The height comparison at the reciprocal Fano fibre u = 3/2
+#+date: 2026-12-05
+
+* Model and Frames
+
+** 1. Cycles, height and comparison frames (imported)
+
+At \(u_0=3/2\) use \(z=261,\ w=729/z=81/29,\ s^2=z,\ r=27/s\).
+Both pairs of markings lie over \(\mathbf Q(\sqrt{29})\). Transport the
+first pair by the normalized three-isogeny and the reciprocal pair by
+\((x,y)\mapsto(x/c^2,y/c^3)\), \(c=3u_0/z=1/58\). Divide short
+coordinates by \(96^2,96^3\) to reach \(E:y^2=x^3-3024x-26136\).
+For each marking use the surface with its five based edge maps. In
+each column take the full trace \(V_i\) of the transported surface,
+equivalently the half-trace of the odd difference after projection.
+Proposition 9.1 detects the resulting two classes at this specific fibre.
+Proposition 9.3 spreads the same named classes over the smooth open;
+its density assertion supplies no rank upper bound at this parameter.
+[[file:../../../sections/other-fibres.tex][Family and named-fibre propositions]] ·
+[[file:../../../verification/family-transfer/certificate.txt][Model and transport]].
+
+Use the product polarization and absolute field-degree convention of the
+heights paper. With \(N=2^5 5!\), put \(\mathcal S=\sum_g\chi(g)g_*\),
+\(T_{ij}=m_*(V_i\times\mathcal S V_j)\) and \(D_{ij}=T_{ij}+[-1]^*T_{ij}\).
+The proof of the Gu reduction applies to these projected cycles on \(E^5\).
+For a frame \(F\) of \(D_{ij}\), the finite entry at \(p\) is
+\[
+ h_{ij,p}(F)=\frac{\log p}{2N}\int v_p(F)\,d\mu_p,\qquad v_p(p)=1.
+\]
+The measure is probability Haar on the Tate skeleton and a point mass
+at the good Gauss point after potentially good reduction. Divide orders
+on extensions by their ramification index. The archimedean term is
+\(-(2N)^{-1}\int\log|F|\,d\mu_\infty\).
+[[file:../../../sections/finite.tex::prop:gu-reduction][Principal-divisor height formula]].
+
+Use the same three family frames at all places. They are the direct
+diagonal \(F_A\) with chordal residue one, the primitive mixed \(F_0\)
+with deck norm one and zero orders on the smooth parameter line, and
+the reciprocal \(F_B\) with one-way isogeny norm \(F_A(w)\). The last is
+a rational tensor frame: clear its power before taking orders, then
+divide by that power. Its Haar mean at every place is the mean for
+\(F_A(w)\) divided by \(3^5\), with the full degree also in residue
+characteristic three. If \(F|_{u_0}=\lambda f\) for a separately
+normalized target function, subtract \(v_p(\lambda)\log(p)/(2N)\)
+from the finite entry and add \(\log|\lambda|/(2N)\) at infinity.
+Use the product formula after clearing any tensor power. This allows a
+direct family-frame calculation of the global determinant while preserving
+a comparison with the target-frame finite matrix.
+[[file:../../../sections/diagonal-frame-proof.tex][Diagonal norm and finite orders]] ·
+[[file:../../../sections/mixed-frame-content.tex][Primitive mixed section and abscissa norm]].
+
+** 2. Which geometric inputs transfer?
+
+| Seed input | What carries over to \(u_0\) | Remaining test |
+|------------+-------------------------------+----------------|
+| G1, projected source | The two-marking chordal and five-cusp calculations determine the forcing polynomial on the family. The Betti argument fixes the primitive, and the CM and type-II anchors fix the constants of the continued potentials. | Continue to \(X=u_0^2=9/4\) and the reciprocal \(X=(27/u_0)^2=324\) with new paths, periods, branches and interval bounds. \(z=261\) lies outside the zero arc \(5<z<729/5\). |
+| G2, mixed section | The family norm is \(\operatorname{Nm}_a(F_0)=G^2\) on the five-abscissa quotient. The positive exceptional sheet at 11 already has a proper model, computed cup and signed order. | Establish the actual probe and prime support at this section. The seed's three special unit tests and its global scalar are statements at \(u=7\). |
+| G3, diagonal sections | The geometric cusp slopes, the degree-normalized reciprocal norm, the dyadic disk theorem and the ternary interpolation formula are family statements. | Specialize those formulas with the correct places and units. The arithmetic Tate comparison for 176c2 is proved over \(\mathbf Z_{11}\). The constancy comparison and wall multiplicities at 29 require arithmetic models there. |
+
+[[file:../../../sections/marked-source-proof.tex][G1 marked derivatives]] ·
+[[file:../../../sections/green-continuation.tex][Primitive and continuation]] ·
+[[file:../../../sections/mixed-frame-means.tex][Mixed family potential]] ·
+[[file:../../../sections/diagonal-nodes.tex][Geometric and eleven-adic domains of the Tate boxes]].

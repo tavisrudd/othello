@@ -1,0 +1,180 @@
+#+title: Diagonal finite means at two and three for the Fano fibre at 3/2
+#+date: 2026-12-05
+
+The direct and reciprocal diagonal height contributions in the family frames
+are both zero at two. At three they are respectively \(46656\log 3\)
+and \(384\log 3\). These are individual terms of the height matrix.
+The reciprocal column includes the full degree of the one-way isogeny.
+Statement 4 gives the comparison with ordinary rational target functions.
+
+* 1. Model, cycles and normalization (imported)
+
+Fix \(u_0=3/2,\ z=261,\ w=729/z=81/29\), and the common minimal target
+\(E:y^2=x^3+Ax+B\), \(A=-3024,\ B=-26136\). Use the based five edge maps
+on each marked Fano surface. In column \(A\) use both markings
+\(\pm\sqrt z\) and the normalized three-isogeny from the root curve.
+In column \(B\) use \(\pm27/\sqrt z\) and the reciprocal isomorphism
+with scale \(1/58\). Denote the corresponding full rational surface
+traces on \(E^5\) by \(V_A,V_B\), with proper pushforward multiplicities.
+Their signed projections give the half-traces of the odd differences
+in Proposition 9.1 of the heights paper.
+[[file:../../../sections/other-fibres.tex][Specialized cycles and minimal equation]] ·
+[[file:model-and-frames.org][Transport to the common model]].
+
+For \(i=A,B\), put \(T_{ii}=m_*(V_i\times\mathcal S V_i)\),
+\(D_{ii}=T_{ii}+[-1]^*T_{ii}\), where \(m\) is addition and
+\(\mathcal S=\sum_{g\in\{\pm1\}^5\rtimes S_5}\det(g)g_*\) acts on
+cycles. The divisor is rational and principal by the signed cycle-class
+and inversion argument preceding Proposition 2.1. The direct frame
+\(F_A(t)\) is the rational function of this direct divisor at parameter
+\(t\), with zero finite geometric base orders and chordal residue one.
+Write \(\psi:E\simeq R_w\longrightarrow E_w\) for the one-way
+three-isogeny at the reciprocal parameter, and \(q=\psi^{\times5}\).
+The tensor frame \(F_B=F_B(u_0)\) of \(D_{BB}\) satisfies
+\(\operatorname{Nm}_q(F_B)=F_A(w)\). Its orders are read after
+clearing a power and divided by that power. Its norm lives on
+\(E_w^5\), while its divisor lives on \(E^5\).
+[[file:../../../sections/diagonal-frame-proof.tex][Proposition 5.24 and its integral normalization]].
+
+At each finite place let \(v_p(p)=1\), extend this valuation on every
+coefficient extension, and set \(\nu_p(F)=\int v_p(F)\,d\mu_p\) for
+the probability Haar measure of the product polarization. With
+\(N=2^5 5!=3840\), Proposition 2.1 gives
+\[
+  \int\log|F|_p\,d\mu_p=-\nu_p(F)\log p,\qquad
+  h_{ii,p}(F)=\nu_p(F)\log p/(2N).
+\]
+At potentially good reduction this measure is concentrated at the good
+Gauss point. On a good model over a DVR of ramification index \(e\),
+the value of a rational function there is its vertical order divided
+by \(e\). The characteristic-zero pullback of a norm is the product
+of all kernel translates. Translation invariance and pushforward of Haar
+give \(\nu_p(F_B)=\nu_p(F_A(w))/243\), also when the special isogeny is
+inseparable. Here \(243=3^5\) is the degree of \(q\).
+[[file:../../../sections/finite.tex][Principal-divisor formula and sign]] ·
+[[file:../../../sections/diagonal-frame-proof.tex][Norm and Haar comparison]].
+
+* 2. Two applicable chart formulas (imported formulas, proved applicability)
+
+1. For every smooth parameter \(t\) with \(v_2(t+27)\ge4\),
+   Proposition 5.40 gives \(\nu_2(F_A(t))=0\) in the above chordal
+   normalization. Here \(z+27=288\) and \(w+27=864/29\) both have order
+   five. [[file:../../../sections/dyadic-diagonal.tex][Dyadic Gauss order]].
+2. Put \(C=v_3(F_A(-27))=537477120\) by Proposition 5.24. On every
+   smooth potentially good trait with \(0<v_3(t)<6\), Lemma 5.35 gives
+   a fine lift after finite extension with \(xy=3,\ t=x^6U\), \(U\)
+   a unit. Proposition 5.37 gives \(\nu_3(F_A(t))=2C v_3(t)/6\).
+   Here \((v_3(z),v_3(w))=(2,4)\). The valuations of
+   \((j(E_z),j(E_w))\) are \((14,14)\)
+   at two and \((2,3)\) at three. Thus the potentially good hypothesis
+   holds for both. The characteristic-zero parameters miss the singular
+   values \(0,5,-27,\infty\).
+   [[file:../../../sections/ternary-diagonal.tex][Fine chart and edge order]] ·
+   Exact parameter, discriminant and invariant checks.
+
+* 3. Four diagonal means (proved)
+
+In the model and frames of statement 1 the two columns of each pair
+are ordered \(AA,BB\).
+
+| Place | Direct Gauss order | Reciprocal Gauss order | Direct height divided by log p | Reciprocal height divided by log p |
+|-------+--------------------+------------------------+--------------------------------+------------------------------------|
+|     2 |                  0 |                      0 |                              0 |                                  0 |
+|     3 |          358318080 |                2949120 |                          46656 |                                384 |
+
+Proof. At two both arguments lie in the disk of statement 2. At three
+the direct order at \(z\) is \(2C\cdot2/6=358318080\). The direct order
+at \(w\) is \(2C\cdot4/6=716636160\). Division by 243 gives the
+reciprocal order. Proposition 2.1 divides the orders by \(7680\) for the
+height coefficients. In particular the raw ternary integrals of
+\(\log|F|_3\) are respectively \(-358318080\log 3\) and
+\(-2949120\log 3\). The identity \(243\cdot384=2\cdot46656\) checks the
+direction of the isogeny and the two interpolation parameters.
+Exact orders, coefficients and controls.
+
+* 4. Ordinary rational functions on the target (proved bounds)
+
+For each \(i=A,B\) take any \(f_i\in\mathbf Q(E^5)^\times\) of divisor
+\(D_{ii}\). Its fractional Gauss order modulo \(\mathbf Z\) is
+independent of this choice, since two such functions differ by a rational
+constant. Local normalization means choosing the representative in
+\([0,1)\). Simultaneous normalization at two and three uses powers of
+the two rational primes.
+
+(a) For \(f_A\) the normalized order is zero at both primes.
+Indeed \(F_A(z)\) is ordinary rational and its two orders are integers.
+The function \(3^{-358318080}F_A(z)\) attains zero at both places.
+
+(b) For \(f_B\) the normalized order is zero at two. At three it
+belongs to \(\{0,1/3,2/3\}\). More precisely set
+\[
+ b=\operatorname{Nm}_q(f_B)/F_A(w)\in\mathbf Q^\times .
+\]
+Proper pushforward gives the same divisor on \(E_w^5\) in numerator and
+denominator. The quotient is constant by proper geometric integrality,
+and rational by descent. Consequently
+\[
+   243\nu_p(f_B)=v_p(b)+\nu_p(F_A(w)),\qquad F_B^{243}=f_B^{243}/b
+\]
+in the norm-normalized tensor convention. A rational rescaling of
+\(f_B\) changes \(v_p(b)\) by a multiple of 243.
+
+At two let \(K=\mathbf Q_2(\zeta_3)\) be unramified and adjoin
+\(\xi^6=4B\). Since \(v_2(4B)=5\), the extension has ramification index
+and degree six. It contains all six conjugates. In
+\(x=\xi^2X,\ y=\xi^3(Y+1/2)\) the equation becomes
+\[
+ Y^2+Y=X^3+(A/\xi^4)X,\qquad v_2(A/\xi^4)=4-4(5/6)=2/3 .
+\]
+Its projective Weierstrass model has smooth special fibre
+\(Y^2+Y=X^3\). The inertia involution \(\xi\mapsto-\xi\) acts there by
+\((X,Y)\mapsto(X,-Y-1)\), which is inversion. It fixes the rational
+full trace \(V_B\) on the generic fibre, so specialization of this cycle
+is invariant under simultaneous inversion. Pairing \(g\) with
+\(g[-1]\) in \(\mathcal S\) cancels the special cycles with their
+multiplicities. Specialization commutes with external products and
+proper pushforward on the abelian scheme, hence \(D_{BB}\) specializes
+to zero as a codimension-one cycle with multiplicities. This applies Lemma 2.4’s
+specialization argument on the displayed model.
+[[file:../../../sections/finite.tex][Full-trace specialization in Lemma 2.4]].
+
+Put \(\pi=2/\xi\) and \(k=6\nu_2(f_B)\in\mathbf Z\). The function
+\(\pi^{-k}f_B\) has vertical order zero. Its reduction on the smooth
+proper special fivefold has divisor the specialization of its horizontal
+divisor, hence vanishing divisor, so it is a nonzero residue-field
+constant. The automorphism \(\xi\mapsto\zeta_3\xi\) fixes that field
+and \(f_B\), and sends \(\pi\) to \(\zeta_3^{-1}\pi\).
+Thus \(\bar\zeta_3^k=1\) and \(3\mid k\). This puts \(\nu_2(f_B)\) in
+\(\tfrac12\mathbf Z\). The norm formula puts it in
+\(\tfrac1{243}\mathbf Z\), so it is integral.
+
+At three the discriminant of the cubic \(x^3+Ax+B\) equals
+\(\Delta_E/16\) and has valuation ten. It becomes a square after an
+unramified extension, since the unit has a square root after residue
+extension and two is invertible. The Galois group of the splitting
+field of the cubic there embeds in \(A_3\), so its degree divides three.
+For its roots \(e_1,e_2,e_3\) adjoin \(\sqrt{e_2-e_1}\). Translation by
+\(e_1\) and scaling give the Legendre equation with
+\(\lambda=(e_3-e_1)/(e_2-e_1)\). The formula
+\(j=2^8(1-\lambda+\lambda^2)^3/(\lambda^2(1-\lambda)^2)\) has a pole
+at reduction to zero, one or infinity. Integrality of \(j(E)\) therefore
+makes \(\lambda\) and \(1-\lambda\) units. The resulting model is good
+and the total ramification index divides six. Thus \(\nu_3(f_B)\)
+belongs to \(\tfrac16\mathbf Z\). Intersecting with
+\(\tfrac1{243}\mathbf Z\) gives \(\tfrac13\mathbf Z\).
+Since \(243\mid716636160\), the residual order
+\(\delta_3\in[0,1)\) is \(v_3(b)/243\bmod\mathbf Z\).
+The remaining alternatives for \(v_3(b)\bmod243\) are \(0,81,162\).
+
+The remaining denominator occurs for ordinary functions on this very target.
+For a control, on one factor consider \(x+3\). In the shifted cubic
+\(t=x+3\) the coefficients in increasing degree are
+\(B-3A-27,A+27,-9,1\), with ternary orders \(4,4,2,0\).
+The single lower Newton edge gives \(v_3(e_i+3)=4/3\) for every root.
+Since \(\lambda,1-\lambda\) are units, the three root differences
+have the same valuation, necessarily \(10/6=5/3\) by the discriminant.
+At the Legendre Gauss point the normalized abscissa \(X\) is a unit and
+\(x+3=e_1+3+(e_2-e_1)X\). The two summands have distinct valuations,
+so \(\nu_3(x+3)=4/3\). Its square gives \(8/3\). These controls concern
+their own explicit divisors. Deciding the case for \(D_{BB}\) still
+requires its norm scalar.

@@ -1,0 +1,510 @@
+#+title: Split Tate walls and finite heights at 29 on the Fano fibre at 3/2
+#+date: 2026-12-05
+
+At \(u=3/2\), the \(AA,AB,BB\) height coefficients of \(\log 29\) in
+the family frames are \(0,0,-3040/9\). In ordinary rational frames
+of order zero at the identity vertex they are \(0,0,496/45\). The
+nonzero difference is the vertical scalar in the reciprocal diagonal.
+The calculation identifies the labelled boxes on a common family over
+a two-dimensional base at 29, then uses the exact geometric wall sum.
+
+* 1. Frames and geometric inputs (imported)
+
+Use \(z=(5u^2-729)/(u^2-5)\), \(w=729/z\), \(c=3u/z\).
+On \(E_z^5\) use the two transported full traces \(V_A,V_B\) of the
+based five edge maps, with their surface pushforward multiplicities.
+For the first apply the Vélu three-isogeny at the two direct markings.
+For the second apply \((x,y)\mapsto(x/c^2,y/c^3)\) at the reciprocal
+markings. With \(N=2^5 5!=3840\), define
+\[
+ \mathcal S=\sum_{g\in\{\pm1\}^5\rtimes S_5}\det(g)g_*,
+ \quad T_{ij}=m_*(V_i\times\mathcal S V_j),\qquad
+ D_{ij}=T_{ij}+[-1]^*T_{ij},
+\]
+where \(m\) is addition. Signed projection of a full trace gives the
+specified half-trace of the odd differences. For \(v_{29}(29)=1\) let
+\(\nu(F)\) be the probability Haar mean of \(v_{29}(F)\) on the
+fivefold Tate skeleton, and \(v_0(F)\) its order at the identity
+vertex. The local height is \(\nu(F)\log(29)/(2N)\), by Proposition 2.1.
+[[file:model-and-frames.org][Model and named cycles]] ·
+[[file:../../../sections/finite.tex][Principal-divisor height and local normalization]].
+
+The following inputs are on the characteristic-zero family.
+
+1. \(F_A(t)\) is the ordinary direct frame of divisor \(D_{AA}\) with
+   zero finite geometric base orders and chordal residue one.
+   Proposition 5.31 gives generic arithmetic order \(a_{29}=0\).
+   Proposition 5.33 gives constant geometric cusp profiles of \(0\) in \(v_t(t)=1\) units at zero and \(-2N\cdot82080\) in
+   \(v_{1/t}(1/t)=1\) units at infinity. The reciprocal tensor frame
+   \(F_B\) has norm \(F_A(w)\) under the fifth power of the one-way
+   three-isogeny \(E_z\simeq R_w\to E_w\).
+   [[file:../../../sections/diagonal-good-anchors.tex][Generic arithmetic order]] ·
+   [[file:../../../sections/diagonal-haar.tex][Absolute cusp orders]] ·
+   [[file:../../../sections/diagonal-frame-proof.tex][One-way norm convention]].
+2. The ordinary mixed frame \(F_0\) has zero orders at smooth parameter
+   fibres and satisfies \(\operatorname{Nm}_a F_0=G^2\) for the five
+   short abscissae \(a\). Here \(G=P(u,Z)/P(-u,Z)\) with integral
+   primitive \(P\) free of parameter factors. These are Lemma 5.13
+   and Proposition 5.15 with the full marking multiplicities.
+   [[file:../../../sections/mixed-frame-proof.tex][Primitive horizontal equation]] ·
+   [[file:../../../sections/mixed-frame-content.tex][Mixed frame]].
+3. Propositions 5.25 and 5.26 identify the labelled *geometric*
+   squares, their degrees and their signed pushforwards. Their relative
+   mean for the symmetrized full reciprocal diagonal at the zero cusp
+   is \(253952/3\) in unmarked units. The finite table generating that
+   number is used in statement 5 after the comparison at 29.
+   [[file:../../../sections/diagonal-nodes.tex][Geometric box and wrap theorems]] ·
+   [[file:../../../sections/finite.tex][Signed wall table]].
+
+* 2. The common marked base and elliptic charts (proved)
+
+For the named section \(u_0=3/2\) one has \(z_0=261,\ w_0=81/29\).
+Work at the zero cusp on \(S=\operatorname{Spec}R[[s]]\), where \(R\)
+is the ring of integers of a sufficiently large finite unramified
+extension of \(\mathbf Q_{29}\). Give \(S\) the log structure of
+\(s=0\). Set \(z=s^2\). Choose \(d^2=5\) with \(d\equiv18\bmod29\).
+Lift \(u^2=(5s^2-729)/(s^2-5)\) with \(u(0)=27/d\) by Hensel's lemma, since the derivative
+\(2u\) is a unit. Since \(27/d\equiv16\equiv3/2\bmod29\), the
+arithmetic trait is \(s^2=9\cdot29,\ u=3/2\), by Hensel uniqueness.
+The reciprocal direct chart has \(1/w=(s/27)^2\) and parameter \(27/u\)
+on the \(u\)-line. Both marking parameters have order one in
+\(v_s=2v_{29}\). Over the geometric trait \(v_s(s)=1\) and nonzero
+coefficient constants have order zero. The characteristic-zero branch is
+defined over \(\mathbf Q(d)\). At eleven its embedding \(d\equiv7\)
+gives \(27/d\equiv7\), the branch in Proposition 5.25.
+
+On each parameter \(t\), the root and quotient short discriminants are
+\(2^{12}3^{12}t^j(t+27)^2(t-5)^6\), respectively \(j=1,3\).
+At zero their \(c_4\)'s are units at 29. At infinity divide short
+\(x,y\) by \(t^2,t^3\), respectively. Both scaled coefficient pairs
+specialize to \((-27,54)\) and the scaled discriminants have orders
+\(3,1\) in \(1/t\). Thus the node thicknesses in marking units are
+
+| Curve | \(R_z\) | \(E_z\) | \(R_w\) | \(E_w\) |
+|-------+---------+---------+---------+---------|
+| Period in \(v_s\) units | 2 | 6 | 6 | 2 |
+
+For a short nodal equation on \(S\), the repeated root lifts to a
+critical abscissa by the invertible second derivative. Its critical
+value is a unit times the discriminant because the other critical
+value stays a unit. The split transverse quadratic form, after
+unramified extension, gives the nodal chart \(XY=s^n\) up to a unit,
+for the displayed thickness \(n\). This gives the proper nodal elliptic
+log curve by base change of the nodal chart. On split Tate
+uniformizations the lift of a degree-three isogeny is a torus power
+\(a\), with period exponent \(b\), \(|ab|=3\) and
+\(a n_{\rm source}=b n_{\rm target}\). Thus \(\phi_z\) acts by
+multiplication by three from length two to six, and \(\phi_w\) by
+reduction from length six to two, up to a common choice of character
+orientations. These descriptions include the component maps.
+
+The original reciprocal scale \(c_0=1/58\) has order \(-1\).
+In the scaled \(R_w\) chart the map to \(E_z\) multiplies coordinates
+by \((w/c)^2,(w/c)^3\), where \(w/c=243/u=162\) is a unit on the
+named section. At the reversed parameter \(w\), let \(u'=27/u\) and
+\(c'=3u'/w\). Scaling the quotient at its infinity chart divides the
+coordinates of \(R_z\) by \((c'w)^2,(c'w)^3\), with \(c'w=81/u=54\)
+a unit.
+Consequently the based reciprocal transport extends on these minimal
+models, with the origin fixed. The scale 96 from \(E_z\) to
+\(y^2=x^3-3024x-26136\) is another unit. On this minimal curve the
+double root is \(15\bmod29\) and the distinct slopes are \(\pm4\).
+Root, quotient and reciprocal equations ·
+Exact models, valuations and split test.
+
+* 3. Exhaustion of the source charts at 29 (proved with finite certificate)
+
+For either choice of marking sign, the direct cubic at zero has pencil
+parameter \(t=6/(\pm s-1)\) and the reciprocal has
+\(t=6(\pm s)/(27\mp s)\). They meet \(-6,0\) simply. At the reciprocal
+direct cusp the parameters \(6s'/(1-s')\) and \(6/(27s'-1)\), with
+\(s'=s/27\), exchange the two types, allowing the other marking by
+\(s'\mapsto-s'\). In each case the first derivative is a unit.
+On the six-label sum-zero space let \(p_3+t g_3\) be the homogeneous
+cubic of Proposition 5.25.
+
+At \(t=-6\) the six permutations of \((-5,1,1,1,1,1)\) are singular.
+Eliminate the last label in the order \((\infty,0,1,2,3,4)\). Multiply
+the five partials by all quartic monomials and express them in the 210
+sextic monomials. The recorded \(204\)-row, \(204\)-column submatrix
+has determinant \(27\bmod29\). Thus the degree-six quotient by the
+Jacobian ideal has dimension at most six, also over
+\(\overline{\mathbf F}_{29}\). Seven distinct geometric zeros would
+give seven independent evaluations of sextics, by multiplying six
+hyperplanes for each point to separate it from the others. This rules
+out any seventh node over any extension. At \(t=0\) the gradient on
+the hyperplane forces all squares equal and nonzero at a singular
+point. The six signs must split three against three, giving exactly
+ten projective nodes. At every displayed point the restricted Hessian
+has rank four on the five-dimensional vector space (kernel the radial
+line), and \(g_3\) is a unit. At \(s=0\) all these nodes are the same
+labelled sections over \(R\). They remain distinct and no three are
+collinear, on either geometric fibre. Each pair spans a line since
+the restricted cubic has two double zeros. The based line of the
+involution \(q\mapsto-q\) misses all the nodes. The certificate checks
+the 15 and 45 secants, all triple ranks and the smoothing units.
+Minor indices · Residue checks on both cubics.
+
+Here are the relative charts on the Fano scheme over \(S\). At a line
+with no node the three normal derivatives are quadrics with no common
+zero on the line. Two coprime members times the linear monomials span
+the four binary cubics. The line equations are therefore smooth of
+relative dimension two. At a one-node line the quadrics have one
+simple common factor. Simplicity follows from the nondegenerate
+projective Hessian paired with the tangent direction of the line.
+The remaining linear forms span both linear coordinates on the line.
+Three equations eliminate three normal coordinates. The curve of
+directions through the node is cut out by the quadratic and cubic
+terms of projection at that node. Dependence of their gradients there
+would give a second node on the line. Its one-node open is smooth
+over \(R\), so the line in that stratum lifts along \(s=0\). The
+remaining endpoint equation has nondegenerate binary quadratic part
+on the orthogonal of the line direction modulo that direction, and
+its smoothing coefficient is a unit. This gives \(UV=s\) with one
+additional smooth variable.
+
+At a secant \(PQ\), eliminate the two mixed coefficients of the cubic
+on the universal line, one at each endpoint. In the special family
+\(s=0\), over \(R\) itself, the two remaining equations belong to
+\((x_1,x_2)^2\) and \((y_1,y_2)^2\) in their respective endpoint
+coordinates. Indeed the endpoint can stay at its lifted node when its
+free coordinates vanish, the mixed equations determine the eliminated
+coordinates uniquely, and the endpoint gradient vanishes there.
+The two binary Hessians are nondegenerate on the respective orthogonal
+quotients. Diagonalize the first binary form with the other variables
+as coefficients, then the second. The second equation stays in the
+square of its endpoint ideal under the first change. This procedure is
+étale local. In the henselian chart express each equation as a quadratic
+matrix in its two variables, pivot on units, and take square roots of
+units after splitting the residue forms. The changes have invertible
+Jacobian. Lifting the changes off \(s=0\) gives equations
+\(UV+sA,\ HK+sB\) with \(A,B\) units by the transverse node
+smoothings. Dividing the first and third variables by their respective
+unit factors with a minus sign gives the simultaneous chart
+\(UV=s,\ HK=s\), even when the units involve both pairs of variables.
+The same unit calculation gives the one-node chart above. In particular
+the smoothing parameter is \(s\) over the two-dimensional base, with
+no extra contribution from 29. This is the argument of the paper's
+simultaneous smoothing proof with the verified residue hypotheses.
+
+The proper relative cubic has smooth fibres off \(s=0\) on this local
+base. Indeed at each closed node the critical section is unique by
+the invertible Hessian and its critical value is \(s\) times a unit.
+Properness of the singular locus excludes other singularities specializing
+there or elsewhere. The Fano scheme is therefore proper smooth off
+\(s=0\). The charts just exhibited on its boundary are log smooth
+over \(S\), with exactly one square per
+labelled secant. A product of two such surfaces has at most four
+annular coordinates.
+[[file:../../../sections/wall-detail.tex][Coupled line equations and smooth strata]].
+
+* 4. Based offsets on the arithmetic trait (proved)
+
+Use the same six-label numbering for the stars and matching planes as
+in Lemma 2.6 of the heights paper, namely \((\infty,0,1,4,2,3)\).
+The coordinate permutation used to construct the minor in statement 3
+only tests smoothness of the labelled cubic. Orient the split target
+at the zero cusp by the branch of tangent \(+27d\) in the short
+coordinates. The central short cubic has repeated root 1215 and
+\(3\cdot1215=(27d)^2\). In the seed minimal equation the slope reduces
+to \(27\cdot7/24=+1\bmod11\), the tangent for offset two in Lemma 2.6.
+In the new minimal equation it reduces to \(27\cdot18/96=-4\bmod29\)
+and \(1215/96^2=15\bmod29\). This fixes which of the two tangent
+labels carries the geometric table.
+
+For the section at 29 the direct star has the fifteen full squares
+with vertex zero and columns \(6v_i,6v_j\), \(i<j\), where the six
+\(v_i\)'s are the five unit vectors and minus their sum. The reciprocal
+star has forty-five partial squares on \((\mathbf R/6\mathbf Z)^5\)
+with columns \(\pm2\mathbf1_U,\pm2\mathbf1_V\) for the two distinct
+triples \(U,V\) in the five retained labels. For convenience the
+following are the offsets modulo six of its fifteen plane components.
+Order the matchings recursively by pairing the least unused label
+with each other unused label in increasing order.
+
+| Matching | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|----------+-------+-------+-------+-------+-------+-------+-------+-------|
+| Offset | 00000 | 42000 | 24000 | 44442 | 04242 | 24042 | 22224 | 02244 |
+| Matching | 8 | 9 | 10 | 11 | 12 | 13 | 14 | |
+| Offset | 42204 | 20424 | 40422 | 00420 | 24024 | 42402 | 00240 | |
+
+Here is why the characteristic-zero offsets and signed columns in this
+table specialize at 29. The based maps on the smooth generic family
+extend over all of \(S[1/s]\). This base is regular of dimension at
+most one, so the good elliptic scheme has the Néron mapping property
+there for the smooth Fano source. The generic maps include the basing
+and the two transports of statements 1 and 2. Take the proper split
+nodal elliptic log curve of statement 2. The base with boundary
+\(s=0\) is log regular. Holmes, Molcho, Orecchia and Poiret,
+Theorem 6.11, extends each coordinate on each log-smooth source to the
+logarithmic Jacobian, uniquely. This applies also on products to the
+signed addition maps. The tropicalization of the log Jacobian of a single
+oriented loop of length \(n[s]\) takes values in bounded characteristic
+sections modulo the subgroup generated by \(n[s]\). On a two-node
+strict chart its stalk therefore has a representative
+\[
+     b[s]+a[U]+a'[H]\pmod {n[s]} ,
+\]
+since \([V]=[s]-[U]\) and \([K]=[s]-[H]\). This is the one-loop
+case of Molcho and Wise, Theorem D and §4.14.
+[[https://arxiv.org/html/2007.10792#S6][Logarithmic Néron mapping property, Theorem 6.11]] ·
+[[https://arxiv.org/html/1807.11364v5][The logarithmic Picard group and its tropicalization]].
+
+At each split double-node secant the section \(s=U=V=H=K=0\)
+persists over the coefficient DVR. Its characteristic monoid is the
+same at its geometric characteristic-zero and residue points because the
+displayed chart gives the boundary generators at both. The split
+branches give the same identifications of their stalks under
+generization. Thus the specialization of the extended tropical
+section has the same \(b,a,a'\), up to the displayed period and
+interchanging the branches of a source annulus. Chart units have
+zero valuation on both traits. Evaluation on the unit square
+\(0\le v_s(U),v_s(H)\le1\) specializes both the displacement and the
+constant term of its affine map. This compares the arithmetic trait
+to the *geometric* \(s\)-trait, where extending the constant field of
+\(\mathbf Q(d)((s))\) preserves the marked square calculation.
+The same argument with one or no annular coordinate gives its face
+maps. The target torus and character are split over the unmarked
+base after unramified extension. Hence changing the marking from \(s\)
+to \(-s\) keeps target radii fixed and gives the same weighted image.
+
+One can fix the corner identifications before taking valuations.
+In each reciprocal matching plane write its six coordinates in
+paired order \((X,-X,Y,-Y,Z,-Z)\). The line \(X+2Y+4Z=0\) on it
+misses all sign nodes because every sum \(\pm1\pm2\pm4\) is nonzero in
+characteristic zero or at 29. It lies on just this plane and is a
+smooth line of the central Fano family over \(R\). The characteristic
+of a smooth component at this line is generated by \([s]\). It gives
+one common labelled corner on both traits. The smooth locus of the
+plane of lines is connected, and a characteristic section with values
+in \(\mathbf Z/n\mathbf Z\) is locally constant there. At a secant the
+two planes crossing both partitions intersect in the secant line. Their tangent
+planes parameterize endpoint variations in distinct one-dimensional
+quotients of the two planes by the secant, so they intersect in zero
+in the Grassmann tangent space. They are opposite components of
+\(UV=HK=0\). Starting from their labelled offsets, the two columns
+have unique signs that reach the opposite corner. After division by
+two, uniqueness follows from independence of the distinct triple
+indicators over \(\mathbf F_3\). This also fixes the two other corners.
+The based line goes to the origin on both traits. For the direct full
+squares each edge is a period and all offsets are zero by connectedness
+and basing. At the reciprocal direct parameter \(w\) the ten-node
+direct squares have columns of length two and period two, also full
+through zero. The component map of \(\phi_w\) sends each of the even
+plane offsets above to zero modulo two, as required.
+
+The primitive directions and lengths used here are those of
+Proposition 5.25 on the geometric trait, carried by the same
+characteristic section. The independent scale check is
+\(n^2 d=q^4 D\), where \(d\) is the degree to two target factors,
+\(q\) the length of a column, and \(D\) the sum of squared projected
+primitive two-column minors. For the six- and ten-node directions
+\(D=3,27\). On the two stars at \(z_0\), \(d=108,12\) and \(n=6\).
+This gives \(q=6,2\). Each two-column lattice is saturated before
+scaling, so the local square degrees are \(36,4\). On \(E_w\) the
+direct ten-node case has \(d=108,n=2,q=2\). The check of the
+45 labelled partial squares uses the geometric input and the
+explicit central plane lines.
+[[file:../../../sections/diagonal-nodes.tex][Proposition 5.25, directions and based offsets]] ·
+Corner, orientation and wrapping checks.
+
+* 5. Signed wall comparison and means relative to the vertex (proved)
+
+For every ordered marking pair and signed permutation \(g\), take
+the two corresponding squares \(b_i+C_i[0,1]^2\). Put
+\(b=b_1+gb_2\), \(M=[C_1,gC_2]\). In marking units of period \(n\),
+at a generic point \(x\) of a resulting four-dimensional wall the
+unsigned pushforward weight is
+\[
+ I_M\,\#\{k\in\mathbf Z^5:
+                   x+nk-b\in M(0,1)^4\},\qquad
+ I_M=\gcd\{|\det M_J|:\ |J|=4\}.
+\]
+Use weight zero if the rank drops. Count each image with its
+multiplicity, then sum with \(\det(g)\), over the four ordered marking
+pairs, and add the inverse image under simultaneous inversion for
+\(D_{ij}\).
+
+Indeed the actual horizontal pushforwards restrict to the specialized
+cycles. Localize \(S[1/s]\) along the characteristic-zero arithmetic
+parameter fibre. The proper Fano products there are smooth over the
+coefficient trait. Intersection of a proper pushforward with its
+Cartier parameter fibre is the pushforward of the fibre with its
+degrees. Components whose image drops dimension disappear. For a
+rational frame the zero base order allows restriction of its principal
+divisor. The same comparison applies after clearing a tensor power.
+A chart of the source product with fewer than four annular coordinates
+has tropical rank at most three. Each possible four-dimensional
+piece therefore comes from two pair secants, each with its single
+four-annulus product tube. On a fixed interior radius the initial
+coordinate maps are translated monomials with exponent matrix \(M\).
+In logarithmic coordinates the initial maps are units on the residual
+torus. Each unit of its Laurent ring is a constant times a monomial,
+and the characteristic sections give their exponents. The local degree onto its saturated
+image torus is \(I_M\), including any inseparable degree. This is the
+fixed-radius degree argument of Lemma 2.5. The open-box count then
+adds every overlapping sheet and every period translate. For \(M=nD\)
+the local factor is \(n^4 I_D\), and the number of turns on the real
+tori is \(I_D\), by Smith normal form. For partial boxes the displayed
+translate count applies without this shortcut. All its data agree by
+statement 4.
+
+If affine abscissa equations are used, a coordinate pole contributes
+\(2d_{g,j}\) on the face \(x_j=0\), since the Weierstrass abscissa
+has a double pole at the origin. Its degree \(d_{g,j}\) is the
+four-coordinate projection degree of the effective source summand,
+including its map to abscissae. This intersection of four pulled-back
+point classes is constant on the proper smooth parameter family.
+Changing to minimal coordinates preserves its pole and degree.
+For an explicit folded coordinate on the new minimal curve set
+\(a=-3B/(2A)=-363/28\) for \(A=-3024,B=-26136\) and
+\(W=28(x-a)=28x+363\). The Tate abscissa change is \(x=h^2 X_q+r_0\),
+with \(h\) a unit and \(12r_0=h^2\) by the \(b_2\) transformation.
+Since \(c_4(q)=1+O(q)\), \(c_6(q)=-1+O(q)\),
+\(h^2=-c_6(E)/c_4(E)+O(q)=12a+O(q)\). Thus \(v_s(r_0-a)\ge6\).
+On the skeleton the first two Tate abscissa terms at an interior
+radius \(t\) have orders \(t,6-t\). Distinct initial monomials
+prevent cancellation at the midpoint Gauss valuation. Hence the
+fold is \(\min(t,6-t)\) with poles at the identity as above. In
+particular the slope test uses \(28y/W\) and statement 4's tangent
+orientation. Equivalently work directly with the signed divisor
+\(D_{ij}\) on the proper target, where its pole terms already have
+their negative coefficients.
+
+The slope formula for a principal divisor on a polyannular lift gives
+the jumps of its valuation profile from these signed weights. Locally
+a Laurent valuation minimum changes by its initial hypersurface
+multiplicity in a primitive normal direction. Subtract the jumps for
+the denominator from those for the numerator. Differences of the two profiles with equal walls
+are affine on the universal cover. Periodicity forces this affine
+difference to be constant. Thus each profile minus its identity value,
+and hence its probability mean relative to that value, agrees with
+its geometric counterpart. This uses the intrinsic divisor argument
+of Proposition 5.43 with the charts and characteristic sections
+verified here at 29.
+[[file:../../../sections/affinoid-degree.tex][Fixed-radius degrees]] ·
+[[file:../../../sections/intrinsic-tate-walls.tex][Intrinsic pushforward, slope formula and period comparison]].
+
+For \(AA\) the full direct squares through zero are invariant under
+inversion. The terms indexed by \(g\) and \([-1]g\) cancel with
+opposite characters. For \(AB\) the first square is full. Inverting
+the target interchanges the two terms \(A+gB,A+[-1]gB\) as weighted
+images, since it fixes the full \(A\) square. After symmetrization
+their signed sum cancels. Both profiles are constant. For \(BB\) at
+the zero cusp the marked partial squares have the same relative
+profile as in Proposition 5.26. For example the sheet with columns
+\(6e_0,6e_1,-2\mathbf1_{012},2\mathbf1_{013}\) has primitive normal
+\(e_4\), index 144, and wrapping index 9 for \(M/2\). On
+three-division its jump is \(144\cdot9/3=432\).
+The geometric wall count gives \(\sum_{k=1}^{5}2^k U_k=329121792\).
+Dividing by \(4\cdot243\) gives the one-marking-pair mean in unmarked
+units. Multiplying by \(4\cdot2/32\) counts the four ordered marking
+pairs and the symmetrization, and undoes the five-abscissa norm.
+The result is
+\[
+ (\nu-v_0)_{AA,AB,BB}=(0,0,253952/3)
+ \quad\text{in }v_{29}(29)=1\text{ units}.
+\]
+This reuses the geometric count only after identifying its labelled
+weighted wall and pole data at 29.
+[[file:../../../sections/wall-detail.tex][Worked three-division sheet]] ·
+[[file:../../../sections/finite.tex][Five signed anchor sums and conversion]].
+
+* 6. Absolute identity orders and the family-frame heights (proved)
+
+For the mixed and direct frames one must still rule out a horizontal
+zero or pole through the *generic* identity torus above the closed
+point \((29,s)\) of \(S\). A comparison on just one arithmetic slice
+would leave this order undetermined. We give the trait test explicitly.
+
+On the log-smooth source product of relative dimension four write
+\(Q\) for the characteristic monoid of a strict chart. Each extended
+target characteristic has a lift \(\alpha_i\in Q^{\rm gp}\) bounded
+above and below by multiples of \(n[s]\), by bounded monodromy on a
+single loop. A trait with target radius zero has
+\(v(\alpha_i)=k_i n v(s)\) for five integers \(k_i\) in these fixed
+bounds. For each such tuple adjoin both signs of
+\(\alpha_i-k_i n[s]\) to \(Q\) and saturate in \(Q^{\rm gp}\). The
+trait lifts to this chart because the corresponding ratios have
+valuation zero. There the five tropical classes vanish, so the
+logarithmic map takes values in the ordinary identity Picard group by
+the tropicalization exact sequence. Above the nodal closed point
+this group is the smooth torus of the nodal elliptic curve. The new
+toric monoid has the same group rank. Over the closed residue field
+its monoid algebra is a domain, and the nonunit monomial \(s\) cuts
+its dimension by one (with empty fibre if \(s\) is a unit). Including
+the smooth coordinates gives dimension at most four over the closed
+base point. Thus the resulting image is contained in a proper closed
+subset of the five-dimensional identity torus. There are only finitely
+many charts and tuples, after splitting branches and using
+quasi-compactness. For any putative horizontal image trait, lift its
+generic point to a parametrizing pair after field extension. Properness
+extends the pair to the trait. The log Jacobian mapping theorem on
+that log trait identifies the pulled-back map with its unique log
+extension, so the preceding finite list covers its limit. This proves
+avoidance for all marked sums, including their inverses. It is the
+proof of Lemma 5.42 over the present log regular base. It also applies
+to the direct two-source product on \(E_w^5\).
+
+The local target ring at the generic identity torus over \((29,s)\)
+is regular of dimension two because the smooth locus of the semistable
+elliptic model is smooth over \(S\). By avoidance, only base primes
+can occur in the local divisor of a frame. The smooth horizontal
+parameter primes have zero order by its normalization. Locally the
+frame is therefore \(29^a s^b\) times a unit. Here \(b\) is the
+identity order on the geometric trait in marking units, and the order
+on the arithmetic trait is \(2a+b\) in those units.
+
+For \(F_A(z)\) and \(F_A(w)\) the generic \((29)\) order \(a\) is the
+imported \(a_{29}=0\). Indeed modulo 29 the parameters \(s^2\) and
+\(729/s^2\) remain transcendental at this prime, the short changes of
+chart are units there, and the good generic fivefold is geometrically
+integral. The base extension has multiplicity one along 29. Thus its
+generic order is preserved. By statements 1 and 5 both arithmetic
+direct profiles are constant. In unmarked units their means and identity
+orders are \(0\) for \(F_A(z_0)\) and \(-7680\cdot82080\) for \(F_A(w_0)\).
+
+For \(F_0\) at \(z=0\), determine \(a,b\) by the \(32\)-sheet norm.
+At \((29)\) the residue \(\bar u(s)\) is nonconstant since the determinant
+of the fractional linear function \((5z-729)/(z-5)\) is 704, a unit.
+The five generic abscissae are independent over this parameter field.
+Primitivity over the integers thus makes both \(P(u,Z)\) and \(P(-u,Z)\)
+units there. At \((s)\) in characteristic zero the short abscissa on
+the smooth identity torus of the nodal cubic is nonconstant. Its five
+copies are independent. The finite cusp \(u=27/d\) has minimal
+polynomial proportional to \(5u^2-729\). If \(P(27/d,Z)\) vanished
+identically, this polynomial would divide every coefficient of \(P\)
+as a polynomial in \(Z\), contrary to the removal of base factors. The same applies at
+\(-27/d\). Thus \(G\) has order zero at both height-one points. The
+coordinate inversions preserve each corresponding generic Gauss point,
+so \(32a=32b=0\) for \(F_0\) by \(\operatorname{Nm}_a F_0=G^2\).
+Together with the zero mixed walls this gives \(v_0(F_0)=\nu(F_0)=0\).
+
+For \(F_B(u_0)\), pull the norm back by the fifth power of the
+one-way isogeny to obtain the product over its \(243\) kernel
+translations. The pushforward of probability Haar is probability Haar,
+and translation preserves its mean. Hence
+\(\nu(F_B(u_0))=\nu(F_A(w_0))/243\). This is an equality of means.
+The identity order instead subtracts the relative mean of statement 5.
+All entries below are in \(v_{29}(29)=1\) units except the final column.
+
+| Family frame | \(v_0\) | \(\nu-v_0\) | \(\nu\) | Height divided by \(\log 29\) |
+|-------------+---------+-------------+---------+--------------------------------|
+| \(F_A(z_0)\) | 0 | 0 | 0 | 0 |
+| \(F_0(u_0)\) | 0 | 0 | 0 | 0 |
+| \(F_B(u_0)\) | \(-2678784\) | \(253952/3\) | \(-7782400/3\) | \(-3040/9\) |
+
+In particular the raw Haar log-mean in the reciprocal family frame
+is \(+(7782400/3)\log29\). For each ordinary rational target function
+of divisor \(D_{ij}\), its vertical order on the identity component
+is integral because the component has multiplicity one on the split
+model over \(\mathbf Z_{29}\). Multiplication by the corresponding
+integer power of 29 normalizes that order to zero. Comparing such a function to
+the family frame, after clearing the reciprocal tensor power, leaves
+a scalar by properness and geometric integrality. Its order is the
+family identity order in the table. The ordinary reciprocal height
+coefficient is \((253952/3)/7680=496/45\). Scaling the family frame
+by \(29^{2678784}\) raises its local height coefficient by
+\(2678784/7680\), exactly the difference between \(496/45\) and
+\(-3040/9\). The product formula makes the compensating change at
+the real place.

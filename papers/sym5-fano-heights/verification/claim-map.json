@@ -708,5 +708,15 @@
     "cautions": "The counts order parameters. The conclusion is a rank lower bound; the root numbers and central-value computations for the named examples are separate.",
     "statement_sha256": "f83cfe36dfe1d34ac4662c3fa58fb1c19368581429818ddab3cf6b5c736e032d",
     "terminal_sha256": null
+  },
+  "prop:second-height": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Full projected Fano traces on the minimal fibre y²=x³−3024x−26136 and their family-frame local heights.",
+    "hypotheses": "Probability Haar, primitive Néron periods, split real period lattice, and the local analytic inputs in the preceding central-value proposition.",
+    "conclusion": "Exact finite matrix; negative-definite global form with determinant 231288910.339036595154…; positive ordinary second derivative; quotient between 0.0165996662656953503 and 0.0166120275306880102.",
+    "cautions": "Order two requires exact central vanishing. The local shape is conditional on rank-two leading-term and finiteness hypotheses. Two different rationals of that shape lie in the interval.",
+    "statement_sha256": "c5ce0a54669800f4c49db23b90d8e83813c5b2d889a5f13f78fdc7262539733b",
+    "terminal_sha256": null
   }
 }

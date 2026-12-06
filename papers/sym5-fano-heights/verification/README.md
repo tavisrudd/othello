@@ -116,3 +116,5 @@ The [closed dyadic disk calculation](dyadic-diagonal/README.md) verifies the nor
 ## Statement coverage
 
 The [claim map](claim-map.json) pins the theorem-like statements, including the Green enclosure, the certified analytic comparison and the open problem. Formal coverage is absent throughout. The [dependency graph](dependency-graph.dot) records statement-level dependencies; it does not check every proof step. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies arithmetic checks and their inputs.
+
+For the fibre at 3/2, the portable check combines the finite coefficient matrix with the two-contour Green enclosures, the integral period and the certified ordinary second derivative. The bundle also gives separate commands for the analytic recomputations. [Second-fibre inputs and replay](family-heights/README.md)

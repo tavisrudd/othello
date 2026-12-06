@@ -1,0 +1,294 @@
+#+title: The primitive period and the rational comparison at the Fano fibre 3/2
+#+date: 2026-12-05
+
+The normalized quotient lies in [0.0165996662656953503, 0.0166120275306880102].
+The smallest denominator passing the necessary arithmetic conditions is
+17400, for 289/17400. The next fraction, 405/24389, is the only one in
+the interval whose product with 29³ is an integer. Both survive. A
+derivative interval of full width 0.0001 could distinguish the second
+candidate from all its competitors of height at most one million.
+The present four-digit comparison cannot recognize a rational number.
+Exterior endpoints, ordered candidates and predicted derivatives.
+
+* 1. Primitive real period (proved by interval arithmetic)
+
+Use the minimal model E given by y²=x³−3024x−26136, the Néron
+differential dx/(2y), the monomial quotient and the Serre-dual tangent
+basis of the heights note. Write e₁>e₂>e₃ for the three real roots,
+d=e₁−e₃ and m=(e₂−e₃)/d. The cycles around adjacent cuts of the
+two-sheeted x-line meet once and give a primitive rectangular basis.
+The period on the identity oval is the integral from e₁ to infinity
+and back; the adjacent cut gives the primitive imaginary period.
+Substituting x=e₃+d/t² on the first integral gives 2K(m)/√d;
+the complementary integral gives 2K(1−m)/√d. Thus the positive
+periods U,V are given by U=π/(√d AGM(1,√(1−m))) and V=π/(√d AGM(1,√m)).
+No real component count multiplies either individual period.
+
+The seed has negative discriminant. This curve has positive discriminant.
+Applying the same integral comparison uses part (1) of Dummigan–Watkins,
+Proposition 3.3, with l=2. It gives Ω=8 U⁶V³/(2π)³. To see where
+eight enters, use the primitive elliptic eigencycles as an integral basis.
+The conjugation-even fifth powers have exponents 0,2,4 in the second
+cycle. In the first three de Rham coefficients the successive degrees
+in that exponent are 0,1,2 with quadratic leading coefficient one half
+after extracting the elliptic determinant factors. Their Vandermonde
+factor is (2·4·2)/2=8. The tilted integral eigensublattice in the seed
+requires the other case of the proposition. The archimedean Tamagawa
+factor below is a separate fixed-coset calculation.
+[[https://magma.maths.usyd.edu.au/~watkins/papers/sp1.pdf][Dummigan and Watkins, §3, Proposition 3.3 and the definition before Lemma 3.4]] ·
+[[file:../../../sections/analytic-enclosure.tex][Seed period convention]].
+
+The exact root brackets in the finite certificate isolate all three roots.
+Bisection to 65 fractional places is followed by integer square roots,
+outward arithmetic and nine arithmetic-geometric iterations. At each
+iteration the geometric mean bounds the limiting AGM below and the
+arithmetic mean bounds it above. Monotonicity permits downward rounding
+in the lower run and upward rounding in the upper run. Machin's
+16 atan(1/5)−4 atan(1/239) uses adjacent alternating partial sums.
+Rational period and comparison checker.
+
+| Quantity | Certified interval (shortened outwards) |
+|----------+-----------------------------------------|
+| U | [0.33776782816544684501, 0.33776782816544684502] |
+| V | [0.37838337637886389587, 0.37838337637886389588] |
+| Ω | [0.0000025945151716406368805321653369541662, 0.0000025945151716406368805321653369541663] |
+| L″/(2Ω) | [3839318.72258434, 3842177.74609491] |
+
+* 2. Local factors of the conditional leading-term identity
+
+Use T=Sym⁵ Tℓ(E)(−2), its polarized dual T′, inverse-image integral
+finite conditions and image discrete conditions as in the heights note.
+Volume one is assigned to the three monomial tangent generators there.
+Define k₂,k₃ by vol(exp⁻¹ H¹_f(T)_free)=p^kₚ at p=ℓ=2,3. Both
+Euler polynomials are 1 and Dcris is zero there (potentially good
+reduction with vanishing Weil–Deligne invariants). Here are the product
+factors, with the remaining diagonal exponential volumes explicit.
+
+| Place | Factor | Source of the factor |
+|-------+--------+----------------------|
+| 2 | 2^(3+k₂) | Eight local invariant cosets in residue characteristic two. |
+| 3 | 2·3^k₃ | Two off-diagonal dyadic cosets; no diagonal three-torsion. |
+| 29 | 3240/29³ | Split Tate inertia, Frobenius and the diagonal comparison. |
+| 11 and other good primes | 1 | Good comparison; ordinary filtration at five. |
+| real | 8 | Three negative directions in the split integral real lattice. |
+
+The reduction types and conductors are imported from the family calculation
+and checked with Tate's algorithm. The elliptic component-group orders
+at 2,3,29 are 2,1,3. The table concerns the quintic. The following
+arguments prove its stated factors up to k₂,k₃.
+
+1. At 2 and 3 potential good reduction requires a ramification index
+   divisible by six, since the minimal discriminant has valuation ten
+   at each. For coefficients different from the residue characteristic,
+   finite inertia in SL₂ contains an involution, necessarily −1. On
+   the odd symmetric power this kills all odd-primary invariant cosets.
+   With rational inertia invariants zero the off-diagonal integral
+   unramified group is zero and the finite group consists of the
+   boundaries of invariant cosets. This gives one away from dyadic
+   coefficients at 3 and away from the diagonal at 2.
+
+2. At 2 write E as the twist by 2 of y²=t³−756t−3267. The latter
+   cubic modulo two is (t+1)(t²+t+1) with simple roots. Its splitting
+   field is unramified quadratic and all root differences are units.
+   Over that field the four-division field is obtained by adjoining i
+   and square roots of root differences (the usual halving formulas).
+   Each defining square class is a unit; the quadratic class of 2
+   has odd valuation. Hence an element fixing this four-division field
+   and negating √2 acts on E[4] by −1. Its determinant twist is trivial
+   modulo four. This bounds the fixed torsion on each quintic lattice
+   by its two-torsion. The local mod-two involution swaps a pair of
+   basis vectors, hence exchanges three pairs of quintic monomials.
+   The fixed dimension is three and the diagonal invariant order eight.
+
+3. At 3 the two-division cubic, after x=3t, is t³−336t−968.
+   Translating t by −1 gives an Eisenstein cubic, and the discriminant
+   has square class 29, an unramified nonsquare at three. Thus the
+   local mod-two image is S₃. Inertia contains −1 on T₂ as above,
+   and all local fixed torsion is killed by two. Diagonalizing the
+   cyclic subgroup of order three leaves the two quintic words with
+   exponent pairs (1,4),(4,1); a transposition exchanges them.
+   The resulting fixed space has dimension one and gives c₃,₂=2.
+   For three-adic coefficients the characters on the two elliptic
+   grades are χ₋₆ and χ₂, using the stable lines computed in §3.
+   A Frobenius lift fixing the ramified cube roots of unity negates
+   both grades. All its quintic eigenvalues are −1 modulo three;
+   the diagonal invariant group is zero.
+
+4. At 29 the split Tate period has valuation three. Its unit is a
+   cube by Hensel and gcd(3,28)=1. For ℓ=3 its Kummer extension
+   therefore admits a Frobenius lift with zero translation, by taking
+   compatible radicals of the uniformizer and removing the unit
+   component (the units are uniquely 3-divisible). For ℓ≠3,29 the
+   tame generator changes the translation by three, a unit, so the
+   same diagonal choice is possible. In a Tate basis choose inertia
+   y↦y+3x and Frobenius (x,y)↦(29x,y). On the first five words
+   x^(5−i)y^i the inertia-difference columns are
+   Aᵢⱼ=binom(j,i)3^(j−i) for i<j, 1≤j≤5, zero otherwise.
+   Their determinant has absolute value 29160. For the fixed torsion
+   on inertia coinvariants, the twist and the action on tame
+   cohomology divide Frobenius by 29³. The free quotient has no
+   fixed vector. The gcd of all five-row minors after adjoining
+   diag(29^(5−i)−29³), 0≤i≤4, is 3240=2³·3⁴·5.
+   This gives the off-diagonal factor by equality of kernel and
+   cokernel orders on the finite coinvariant subgroup. The diagonal
+   factor is 29^(v₂₉(3)−3)=29⁻³ by Dummigan–Watkins, Proposition 4.2.
+   At the seed prime 11 the corresponding numerator was 1620;
+   replacing only the prime in the seed denominator would miss a two.
+   Exact use of the seed minor calculation.
+
+5. Good off-diagonal factors are one. At good diagonal primes p>6
+   the integral good-reduction comparison applies. At five the curve
+   is ordinary with a₅=−3. The residual unit root is 2; its odd
+   powers on the six ordinary grades avoid 1. The saturated positive
+   flag argument of the heights note applies in the same Néron
+   coordinates: Euler masses cancel exponential volumes for twists
+   1,2,3 and the factorials through 2! are units. At 11 the finite
+   mixed height has a log 11 term in its family frame, while the
+   good-reduction Tamagawa factor is one. At infinity, in each
+   integral negative eigendirection a fixed rational coset can be a
+   half-integer, while the positive directions lift to fixed rational
+   vectors. There are three independent half-integers. This evaluates
+   the fixed-coset quotient directly.
+
+6. For the two global torsion products only two remains by the inertia
+   at 2. The local four-division check kills higher dyadic torsion.
+   Global mod-two image is S₃ (already at three); the fixed dimension
+   is one on both the quotient and its dual by the order-three and
+   transposition calculation. Thus each global torsion product is two.
+
+Tate algorithm, stable lines, ordinary trace and twist rank ·
+[[file:../../../sections/arithmetic.tex][Local determinant arguments and fixed-coset convention]].
+
+* 3. Index restrictions and rational shape (conditional criterion)
+
+Assume the named traces give a rational basis at every coefficient
+prime, the motivic and rational finite realizations agree in both
+polarized frames, the height pairing is nondegenerate, the finite
+Tate–Shafarevich groups have finite total order s, and the global
+indices are finite products. Use I=[S:〈A,B〉] and J=[S:S′] in
+the notation of the heights note. These hypotheses and exact central
+vanishing are required for the proposed rank-two leading-term identity.
+Seven-adic independence is proved; a rank upper bound is open.
+
+- /At two./ The marking field is K=Q(√29), the discriminant field
+  of the cubic. The full trace is corestriction of the integral
+  marked class, rationally invariant under the marking involution:
+  the based six-label permutation has determinant +1 after the sign
+  on all five coordinates, as in the based-markings lemma. Its triangle constants vanish since
+  the irreducible two-division cubic has no root over K, and its sign
+  test uses the nonzero ordinate 108(z²+22z−7) at both arguments.
+  Over K the dyadic torsion of H¹ is killed by two (the element
+  giving −1 modulo four fixes the two-division field). The cyclic
+  order-three fixed directions form the two-dimensional permutation
+  module for Gal(K/Q), so ker(1+σ)=im(σ−1) on torsion. Correcting
+  the marked lift by torsion makes it invariant. Inflation–restriction
+  descends it because T₂ has zero rational invariants over K (also by
+  the non-CM open image theorem). Its trace is twice the descended
+  class. Hence both classes lie in 2S₂ and 4 divides I.
+- /At three./ The root-star Gram determinant on the smooth marked
+  family gives isogeny degree 192 with three-adic valuation one.
+  Equivalently, degree is constant in this family of isogenies
+  since their integral homology maps are locally constant. The source
+  elliptic partner y²=x³−1584x+24264 has the line at x=24 of ordinate
+  square class 2. Vélu quotient by this line gives E itself, and
+  the dual line at x=−72 has square class −6. The other three source
+  abscissae satisfy an irreducible cubic, so no second line becomes
+  stable over K. The codimension-one image of the root star mod 3 in
+  W⊗E_partner[3], W=F₃⁶/F₃·1, is the kernel of the sum of labels
+  tensored with the elliptic quotient onto the image line L: the
+  A₅-action on its one-dimensional quotient is trivial and the
+  sum spans the invariant linear forms. Uniqueness of the elliptic
+  kernel line fixes the quotient. After the isogeny, the image is
+  ker(sum)⊗L of rank four. The integral exterior fifth pushforward
+  is divisible by three, hence A belongs to 3S₃. The seed proof
+  of a second division used vanishing of the anti-invariant S-units
+  modulo cubes in Q(i). Here L⁵(−2)=μ₃⊗χ₂, and 1+√2 is a
+  fundamental unit of Q(√2) with norm −1. Its anti-invariant
+  class survives modulo cubes. That vanishing argument leaves a
+  possible obstruction to 9-divisibility.
+- /At five./ The dual lattice modulo five is cut out by the pure
+  fifth powers. The cyclic rotation of the five incident labels fixes
+  the unbased tensor-valued class. At 7, split in K, Frobenius has
+  trace −1 and determinant 7. None of its twisted degree-five
+  tensor eigenvalues is one modulo five (cleared quintic determinant
+  4 modulo five, and tensor words repeat these eigenvalues).
+  Thus the based and unbased symmetric classes agree integrally
+  after their rational translation difference vanishes by non-CM
+  equivariance. As in the rotation argument of the seed, normalize
+  the cocycle to vanish at this Frobenius; its values are then fixed
+  under rotation, and every nonconstant word orbit vanishes in the
+  symmetric quotient in characteristic five. Corestriction preserves
+  the pure-power submodule, so both classes lift to S′₅. Hence
+  v₅(I)≥j₅. The quadratic twist by five here has rank two by
+  PARI's descent bounds [2,2]. The seed's one-dimensional
+  elliptic Selmer bound, and its computation j₅=1 at 181, supply
+  neither a further factor five nor a value of j₅ for this fibre.
+- /At seven./ The graph rows (4,3),(0,5) at 167 and 223 are
+  independent modulo seven and global seven-primary invariant
+  torsion vanishes. In rank two they give I₇=1 by reduction of
+  the integral finite lattice. The discrete seven-primary group
+  could still be nonzero. [[file:../../../sections/other-fibres.tex][Named-fibre independence]].
+
+Thus 12 divides I, 7 does not divide I, and J=2^j₂ 5^j₅ with
+0≤j₂,j₅≤2 by the elementary divisors (1,5,10,10,5,1). The lower
+bound 180 from 176c2 has no established analogue here beyond the
+divisibilities above. The integral regulator is R J/I².
+Multiplying §2's factors and dividing by 2·2 gives the exact criterion
+in these frames:
+\[
+ q I^2=\frac{2^8 3^4 5}{29^3}\,2^{k_2+j_2}3^{k_3}5^{j_5}s.
+\]
+The identity is conditional on the normalized leading-term formula.
+At every odd ℓ≠5 the integral cup is perfect and the
+Bloch–Kato finite local conditions on the discrete quotients are
+mutually dual. The Cassels–Tate pairing on the finite quotient is
+then perfect and skew, hence alternating. Its order is a square.
+This gives the necessary shape
+\[
+ q=29\,2^{e_2}3^{e_3}5^{e_5}t^2,\quad
+ e_i\in\{0,1\},\quad t\in\mathbf Q_{>0},\quad v_7(q)\ge0 .
+\]
+In particular v₂₉(q) is odd, v₁₁(q) is even, and v₃(q)≡k₃ mod 2.
+A fixed exponent −3 at 29 would also require the index and finite
+group contributions there to cancel. For the candidate 405/29³
+the additional identity is I²/s=2^(8+k₂+j₂)3^k₃5^j₅.
+Writing aₚ=vₚ(I), bₚ=vₚ(s), this would require
+2a₃−b₃=k₃, 2a₅−b₅=j₅ and 2a₂−b₂=8+k₂+j₂, with
+2aₚ=bₚ at 11, 29 and every other prime. In particular k₃ would
+be even. Neither the measured interval nor the shape proves these
+valuation identities.
+[[file:../../../sections/arithmetic.tex][Saturation and determinant identity]] ·
+[[file:../../../sections/five-index.tex][Duality and the separate seed index]].
+
+* 4. Comparison and derivative precision (proved interval tests)
+
+The derivative input in the derivative summary is the uncompleted ordinary
+second derivative on this minimal equation. Its certificate hash is
+e77f3a224096730591083ef41cb32ca92f99fbf2350453c7fd0d04aeb1754aae.
+Analytic continuation, functional equation and the specified local data
+are imported with the same convention. Multiplying Ω by twice the accepted full-trace
+determinant gives [1200.1651738137228113450,1200.1651738137228113503].
+Positive interval division gives the q enclosure above. If one uses
+the elliptic monomial U⁶V³/(2π)³ alone as a reporting convention,
+the resulting quotient is 8q, in [0.13279733012556280,0.13289622024550409].
+The corresponding candidate in that convention is 3240/29³.
+The integral determinant criterion in §3 uses q.
+
+In the height search fixed in the plan, candidates are positive reduced
+m/n with max(m,n)≤10⁶. Without arithmetic restrictions the three
+smallest denominators give 5/301, 9/542 and 13/783. None meets §3's
+square-class condition. For that condition write m=f i², n=g j² in
+lowest terms, with fg in 29·{1,2,3,5,6,10,15,30}. The replay enumerates
+all coprime partitions and integer square-root ranges, excluding
+denominators divisible by seven. Thirty-one fractions survive.
+
+| Smallest denominators under the shape | Predicted L″, outward bounds |
+|---------------------------------------+-----------------------------|
+| 289/17400 | [19.933777886906, 19.933777886907] |
+| 405/24389 | [19.929759128892, 19.929759128893] |
+| 1849/111360 | [19.927311479719, 19.927311479720] |
+
+Across the original interval, 29³q lies in [404.84926,405.15075].
+The candidate 405/29³ has exactly the 3⁴·5 numerator in the local
+constant after removing its dyadic factor. This is consistency with
+the predicted shape. Four significant digits cannot identify it.

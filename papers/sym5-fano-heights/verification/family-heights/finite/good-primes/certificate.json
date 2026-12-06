@@ -1,0 +1,145 @@
+{
+  "arithmetic_candidate_primes": [
+    2,
+    3,
+    29
+  ],
+  "coordinate_det": -4,
+  "cubic_scalar_factor": 6,
+  "p5_jacobian_ranks": [
+    210,
+    210,
+    210,
+    210
+  ],
+  "p5_marking_chart": "homogeneous; s+=1 is pole of affine t",
+  "r": {
+    "discF": {
+      "denominator_factors": {
+        "29": 4
+      },
+      "norm": "557256278016/707281",
+      "numerator_factors": {
+        "2": 20,
+        "3": 12
+      }
+    },
+    "discK": {
+      "denominator_factors": {
+        "29": 12
+      },
+      "norm": "156853697876420445125738496/353814783205469041",
+      "numerator_factors": {
+        "2": 68,
+        "3": 12
+      }
+    },
+    "resW": {
+      "denominator_factors": {
+        "29": 3
+      },
+      "norm": "-5308416/24389",
+      "numerator_factors": {
+        "2": 16,
+        "3": 4
+      }
+    },
+    "resX": {
+      "denominator_factors": {
+        "29": 3
+      },
+      "norm": "-5308416/24389",
+      "numerator_factors": {
+        "2": 16,
+        "3": 4
+      }
+    },
+    "resY": {
+      "denominator_factors": {
+        "29": 3
+      },
+      "norm": "-5308416/24389",
+      "numerator_factors": {
+        "2": 16,
+        "3": 4
+      }
+    }
+  },
+  "s": {
+    "discF": {
+      "denominator_factors": {},
+      "norm": "6879707136",
+      "numerator_factors": {
+        "2": 20,
+        "3": 8
+      }
+    },
+    "discK": {
+      "denominator_factors": {},
+      "norm": "126908196839865312243955531776",
+      "numerator_factors": {
+        "2": 84,
+        "3": 8
+      }
+    },
+    "resW": {
+      "denominator_factors": {},
+      "norm": "-273678336",
+      "numerator_factors": {
+        "2": 20,
+        "29": 1,
+        "3": 2
+      }
+    },
+    "resX": {
+      "denominator_factors": {},
+      "norm": "-273678336",
+      "numerator_factors": {
+        "2": 20,
+        "29": 1,
+        "3": 2
+      }
+    },
+    "resY": {
+      "denominator_factors": {},
+      "norm": "-273678336",
+      "numerator_factors": {
+        "2": 20,
+        "29": 1,
+        "3": 2
+      }
+    }
+  },
+  "scope": "Binary discriminants and resultants over Z[s], quadratic norms and the four F5 Jacobian ranks",
+  "universal_coefficient_identities": {
+    "K_s": "(5-s^2)F_-s",
+    "discF_coefficients": [
+      729,
+      0,
+      54,
+      0,
+      1
+    ],
+    "linear_resultant_coefficients": [
+      [
+        0,
+        20,
+        0,
+        -4
+      ],
+      [
+        0,
+        20,
+        0,
+        -4
+      ],
+      [
+        0,
+        20,
+        0,
+        -4
+      ]
+    ],
+    "ring": "Z[s]"
+  }
+}

@@ -1,0 +1,326 @@
+#+title: The finite height matrix of the two Fano cycles at u = 3/2
+#+date: 2026-12-05
+
+In the family frames the complete finite height matrix of the full
+traces \(A,B\) is
+\[
+ H_{\rm fin}=
+ \begin{pmatrix}
+  46656\log 3 & 144\log 11\\
+  144\log 11 & 384\log 3-\dfrac{3040}{9}\log 29
+ \end{pmatrix}.
+\]
+The new local calculations are the mixed orders at two and three and
+the simultaneous support calculation at every other good prime.
+
+* 1. Model, frames and local inputs (imported)
+
+Fix \(u_0=3/2,\ z=(5u^2-729)/(u^2-5),\ w=729/z,\ c=3u/z\).
+At \(u_0\) these are \(261,81/29,1/58\). The common elliptic target
+is the quotient \(E_z\), isomorphic over \(\mathbf Q\) to
+\(y^2=x^3-3024x-26136\) by dividing the short coordinates by
+\(96^2,96^3\). Take the based Fano surfaces at the two markings
+\(\pm\sqrt z\) and at \(\pm27/\sqrt z\). For \(V_A\) sum the direct
+surfaces after the normalized Vélu three-isogeny. For \(V_B\) sum
+the reciprocal root surfaces after the based isomorphism
+\(R_w\to E_z\) dividing coordinates by \(c^2,c^3\).
+Both sums are proper pushforwards with multiplicity.
+
+Set \(N=2^5 5!=3840\), \(\mathcal S=\sum_g\det(g)g_*\) over signed
+permutations of the five factors, \(T_{ij}=m_*(V_i\times\mathcal S V_j)\)
+for elliptic addition \(m\), and \(D_{ij}=T_{ij}+[-1]^*T_{ij}\).
+Use the following functions of these divisors at every place.
+
+1. \(F_A(z)\) is the ordinary direct function of zero finite geometric
+   base orders and chordal residue one (heights note, Proposition 5.24).
+2. \(F_0(u)\) is the primitive mixed frame of zero orders on all
+   smooth parameters of its open. Under the five short abscissae its
+   norm is \(G(u,Z)^2\), where \(G=P(u,Z)/P(-u,Z)\). These are
+   Proposition 5.15 and its specified primitive equation.
+3. \(F_B(u)\) is the reciprocal tensor frame with norm \(F_A(w)\) under
+   the fifth power of \(E_z\simeq R_w\to E_w\). Its mean order is the
+   mean order of \(F_A(w)\) divided by \(3^5=243\), including at three.
+   Clear a tensor power before taking valuations and divide afterwards.
+
+Normalize \(v_p(p)=1\) even on finite extensions. The local term of
+Proposition 2.1 is \(\log(p)\int v_p(F)\,d\mu_p/(2N)\) with probability
+Haar measure. At potentially good reduction this is the good Gauss
+order times \(\log(p)/(2N)\). The accepted small-prime calculation
+gives the two diagonal entries at two and three. The smooth positive
+section at eleven and the split Tate calculation at twenty-nine give
+all three entries there.
+[[file:small-primes.org][Diagonal orders and the tensor convention]] ·
+[[file:exceptional.org][Exceptional section at eleven]] ·
+[[file:multiplicative.org][Marked Tate walls and absolute orders at twenty-nine]].
+
+* 2. The mixed order on two parameter circles (proved)
+
+For every algebraic \(u\) over \(\mathbf Q_2\) with \(v_2(u)=-1\),
+and every algebraic \(u\) over \(\mathbf Q_3\) with \(v_3(u)=1\),
+the good Gauss valuation of \(F_0(u)\) on \(E_z^5\) is zero. The
+frame, sign and normalization are those of statement 1. Both
+circles contain \(u_0\) and its deck conjugate.
+
+** The two marked traces on a common good target
+
+With \(T\) a unit write \(u=T/2\) or \(u=3T\), respectively. For
+either \(t=z,w\) and any such unit in a valued extension, one has
+
+| Prime | \(t\) | \(v(t)\) | \(v(t+27)\) | \(v(j(E_t))\) |
+|-------+-------+----------+-------------+---------------|
+| 2 | \(z\) | 0 | 5 | 14 |
+| 2 | \(w\) | 0 | 5 | 14 |
+| 3 | \(z\) | 2 | 2 | 2 |
+| 3 | \(w\) | 4 | 3 | 3 |
+
+Indeed after clearing the common denominator of \(u^2\), write
+\(z=C/D\), \(w=729D/C\) with \(C=5a^2T^2-729b^2,\ D=a^2T^2-5b^2\)
+for \(u=aT/b\). For each fraction \(L/M\), reduce \(L,M,L+27M\)
+and \(L+243M\) after removing their exact coefficient powers of \(p\).
+Each reduces to a single nonzero monomial in \(T\). This proves the
+orders uniformly, including over transcendental residue extensions.
+Use \(j(E_t)=(t+243)^3(t+27)/t^3\). Neither circle meets a puncture of
+the mixed frame. At two, \(u^2\) has order \(-2\), while \(5,27,729/5\)
+are units. At three these four orders are \(2,0,3,6\). The binary
+criterion in statement 3 also gives smooth generic cubics on both
+circles in characteristic zero.
+Initial polynomials and chart orders.
+
+On either circle, for every mixed-characteristic discrete valuation
+trait with smooth generic parameter on it, the reductions of the
+two based stars on a common good \(E_z^5\) belong to finite lists of
+surfaces over the algebraic constant residue field. At two apply
+Lemma 5.38 and Proposition 5.39 to *both* arguments in the closed
+disk. At three use Lemma 5.35 and Proposition 5.36 on each
+supersingular trait after finite extension. These support statements
+treat each marking and its actual base translations. They give the
+transported direct star and the reciprocal root star on their
+respective good models. Alternatively the latter is supported in
+the inverse image of the direct star at \(w\) under the degree-three
+isogeny in each slot. At both primes the geometric good elliptic
+fibres have the fixed supersingular model of the corresponding
+theorem. The reciprocal origin-preserving isomorphism extends to an
+isomorphism of good elliptic models over each trait by the Néron
+property, applied also to its inverse. Between two identifications
+of the special elliptic curve its reduction differs by an
+origin-preserving automorphism of that fixed curve. These belong to a
+finite group defined over the algebraic constant field, even when the
+residue field of the trait is larger. This comparison absorbs the
+possibly nonunit short-coordinate scale \(c\).
+
+Consequently there is one finite union of closed sets over
+\(\overline{\mathbf F}_p\), of dimension at most four, containing
+all reductions of the effective summands of the mixed divisor on
+these traits. Take the proper sums of a direct and a transported
+reciprocal surface from the two lists, for all markings, permutations,
+signs and inversions. Every point of a generic image lifts after field
+extension to its proper parameterizing pair and specializes in that
+sum. The same dimension bound holds after taking five abscissae,
+a finite map. This argument uses the lists for the individual
+surfaces before forming mixed sums.
+[[file:../../../sections/dyadic-diagonal.tex][Dyadic good coordinates and uniform lists]] ·
+[[file:../../../sections/ternary-diagonal.tex][Ternary fine chart and uniform lists]].
+
+** A probe on the whole circle
+
+Let \(K\) be the completion of \(\mathbf Q_p(\xi_1,\dots,\xi_5)\)
+for the coefficient Gauss valuation. The five residues are
+algebraically independent over the algebraic constant residue field
+after extension. Over \(K(u)\) form a rational function \(J_p(u)\)
+by multiplying the evaluated abscissa norm \(G(u,Z)^2\) over the
+following choices.
+
+- At two take each of the six roots \(U^6=\Delta_{\rm short}(E_z)\)
+  and put \(Z_i=U\xi_i\). By Lemma 5.38 the normalized good
+  abscissae are \(Z_i/U\), with closed model \(Y^2+Y=X^3\).
+- At three take each of the six ordered pairs of distinct roots
+  \(e_1,e_2\) of the short cubic of \(E_z\). Put
+  \(Z_i=e_1+(e_2-e_1)\xi_i\). With \(e_3\) the remaining root,
+  the good Legendre coordinate is \(X=(Z-e_1)/(e_2-e_1)\), after
+  adjoining a square root for the ordinate scaling. Indeed
+  \(\lambda=(e_3-e_1)/(e_2-e_1)\) and \(1-\lambda\) are units,
+  since otherwise the odd-prime Legendre \(j\) has a pole. As
+  \(v_3(j)>0\), \(\bar\lambda^2-\bar\lambda+1=0\) and
+  \(\bar\lambda=-1\). The special curve is therefore \(Y^2=X^3-X\).
+
+The products are invariant under permutations of the choices.
+They define rational functions on the parameter line over \(K\).
+For every geometric parameter on the circle in \(\overline K\),
+each term is regular and invertible there. To see this, make the
+finite coefficient extension for the good curves and for points
+over the probe. Every lift of the probe has abscissa residues
+\((\bar\xi_i)\) in the indicated good coordinates. The finite
+abscissa images of dimension at most four just proved over the
+constant field miss that tuple. Hence on this characteristic-zero
+parameter the probe is outside every horizontal summand of the
+divisor. This still holds if the parameter depends on the \(\xi_i\).
+The characteristic-zero parameter is smooth and has zero vertical
+frame order. The same divisor assertion after extending constants
+follows by flat base change, or from the proper relative
+pushforwards on the smooth open. Thus the function is a unit at
+each lift. The covers selecting \(U\) or the ordered roots have
+distinct choices on the circle, and the abscissa norm gives the
+claimed regular, nonzero evaluations. This argument controls
+zeros and poles as functions of \(u\) over \(K\).
+
+The valuation of a rational function with all its zeros and poles
+off a circle \(v(u)=k\) is constant on that circle. In a
+factorization over \(\overline K\), a finite root or pole \(\alpha\)
+gives \(v(u-\alpha)=\min(k,v(\alpha))\) there. The six choices of
+probe depend only on \(u^2\), and
+\(G(-u,Z)^2=G(u,Z)^{-2}\). Therefore \(J_p(-u)J_p(u)=1\).
+The circle contains both points, so its constant valuation is zero.
+
+For every named algebraic coefficient parameter on the circle the
+residues \(\bar\xi_i\) are independent over its algebraic residue
+field. Each of the 32 elliptic lifts of each of the six probes
+reduces to the generic point of the good fivefold because the abscissa
+residues have transcendence degree five and its abscissa map is
+finite. At this point a unit in the local ring has valuation zero
+and the uniformizer has its prescribed order. Thus the valuation
+of each evaluated \(F_0\) is precisely its good Gauss valuation.
+The abscissa norm counts all 32 lifts with their degrees in
+characteristic zero. It follows that
+\(v(J_p(u))=6\cdot32\,v_{\rm G}(F_0(u))\), proving statement 2.
+[[file:../../../sections/mixed-frame-content.tex][Norm of the primitive mixed function]] ·
+Circle and deck controls.
+
+* 3. Support at the remaining good primes (proved with exact certificate)
+
+For every rational prime \(p\notin\{2,3,11,29\}\), all three
+family-frame Gauss orders on the named fibre are zero.
+
+** Smoothness of the four marked cubics
+
+Use the coordinates \((a+x,a-x,b+y,b-y,-a-b+h,-a-b-h)\) on the
+six-label sum-zero space from Paper B, §2. They are invertible when
+two is a unit. For each \(\sigma=\pm3\sqrt{29},\pm9/\sqrt{29}\) the
+homogeneous marked pencil, after removing the unit factor six, is
+\[
+ F_\sigma(a,b)+L_x x^2+L_y y^2+L_h h^2+4xyh=0,
+\quad F_\sigma=2a^3+(3-\sigma)a^2b-(3+\sigma)ab^2-2b^3,
+\]
+where \(L_x=(\sigma-1)a-2b,\ L_y=2a+(\sigma+1)b,\)
+\(L_h=-(\sigma+1)a+(1-\sigma)b\). This is the homogeneous equation
+also at \(\sigma=1\), where the affine pencil coordinate has a pole.
+
+Over an algebraically closed field of characteristic different from
+two and three, smoothness follows when five quantities are units. They are the
+discriminants of \(F_\sigma\) and \(K_\sigma=4F_\sigma+L_xL_yL_h\),
+and \(F_\sigma(-\beta_i,\alpha_i)\) for each
+\(L_i=\alpha_i a+\beta_i b\). In fact a singular point with all
+of \(x,y,h\) zero gives a multiple projective root of \(F_\sigma\).
+If one of \(x,y,h\) vanishes, the derivative with respect to that
+coordinate forces at least two to vanish. If just the \(i\)th
+coordinate is nonzero, its derivative gives \(L_i=0\), while the
+cubic equation then gives \(F_\sigma=0\). The pair \((a,b)\)
+cannot vanish too, since \(L_i\) has a nonzero coefficient and
+its gradient multiplied by the square of that nonzero coordinate
+would survive. Finally, with \(xyh\ne0\), the three derivatives
+give \(4x^2=L_yL_h,\ 4y^2=L_xL_h,\ 4h^2=L_xL_y\).
+In particular \(a,b\) do not both vanish. The two remaining
+derivatives give \(\partial_a K_\sigma=\partial_b K_\sigma=0\),
+contradicting its unit discriminant.
+
+Direct expansion over the integers gives
+\[
+ K_\sigma=(5-\sigma^2)F_{-\sigma},\qquad
+ {\rm disc}(F_\sigma)=(\sigma^2+27)^2,\qquad
+ F_\sigma(-\beta_i,\alpha_i)=-4\sigma(\sigma^2-5)
+ \quad(i=x,y,h).
+\]
+At \(\sigma^2=261\) the two factors \(\sigma^2-5,\sigma^2+27\)
+are \(256,288\). At \(\sigma^2=81/29\) they are
+\(-64/29,864/29\). Consequently the criterion works for every
+\(p\ge5,\ p\ne29\), over every residue extension and for both signs.
+As a separate check at five, the four labelled degree-six Jacobian
+matrices have full rank 210, including the marking on the pencil's
+infinity chart. This check uses the equations in the original
+six-label coordinates.
+Paper B, marked pencil and coordinate transform ·
+Exact specialized norms and independent mod-five ranks.
+
+** Vanishing of the vertical orders
+
+For \(p\notin\{2,3,11,29\}\) the sections \(u=\pm3/2\) stay on the
+smooth parameter open. The three omitted quadratic equations
+\(u^2-5,5u^2-729,u^2-27\) take the values
+\(-11/4,-2871/4,-99/4\). Here \(2871=9\cdot11\cdot29\).
+The parameter and its reciprocal are units, the marking covers are
+étale, the short discriminants are units, and both \(c=1/58\) and
+the scale 96 are units. Thus the probe on the short target is the
+good Gauss point. The same assertions for the two direct stars
+use \(t=z\) or \(w\) and the factors \(t,t-5,t+27\) above.
+At five all signed sums and traces are integral operations on
+cycles, with their multiplicities.
+
+Consider the regular parameter surface near each named section in
+characteristic \(p\), making an étale marking cover. By the pencil
+test and properness, on a neighbourhood of its centre the marked
+cubics are smooth and their Fano schemes are smooth proper relative
+surfaces. For a line the normal bundle is the kernel of
+\(\mathcal O(1)^3\to\mathcal O(3)\) on \(\mathbf P^1\). It has degree
+zero, both summands have degree at most one and \(H^1=0\).
+The based edge maps extend to the good elliptic scheme on these
+smooth sources. For example on the good elliptic curve over the
+regular total source, close the generic point divisor defining a
+coordinate. Its closure is Cartier, of fibre degree one by constancy
+of degree. Its line bundle has one section and zero first cohomology
+on every geometric fibre. Relative evaluation cuts out a finite flat
+divisor of degree one, hence a section extending that coordinate.
+The same construction, or uniqueness over the smooth group, gives
+the based transports. This is the extension argument in the proof of
+Proposition 5.16 of the heights note. The relative Cartier criterion
+identifies the section divisor on this proper smooth relative curve.
+[[https://stacks.math.columbia.edu/tag/0B9D][Stacks Project, Lemma 44.3.1]].
+
+The proper additions of pairs of these surface families cover every
+horizontal summand of the three divisors. Their central images have
+dimension at most four on the smooth fivefold, so its generic point
+avoids every such summand. In the regular local ring there, remaining
+divisor primes come from the base. Characteristic-zero parameters
+through the centre are smooth in this neighbourhood and have zero
+base orders. The generic arithmetic prime for \(F_0\) has zero order
+because the involution \(u\mapsto-u\) preserves that prime, with its
+geometrically integral generic target fibre, and takes \(F_0\) to its
+inverse. For \(F_A(t)\) the generic arithmetic order \(a_p\) is zero
+at \(p\ge7\) by Proposition 5.31. At five the same proposition gives
+\(a_5=v_5(F_A(-27))\), zero by the pure power of three in Proposition
+5.24. Pullback to the \(u\)-line preserves zero generic order at both
+arguments. Modulo \(p\), the fractional linear map of \(u^2\) has
+nonzero determinant \(704\), and \(w=729/z\) is likewise nonconstant.
+Thus the local functions are units at the generic point of the closed
+fivefold. Restriction to the named arithmetic section has zero good
+Gauss order, for both \(F_A\)'s and for \(F_0\). Dividing the reciprocal
+direct mean by 243 gives the assertion for \(F_B\).
+[[file:../../../sections/mixed-frame-content.tex][Relative extension and proper supports]] ·
+[[file:../../../sections/diagonal-good-anchors.tex][Generic arithmetic orders]] ·
+[[file:../../../sections/diagonal-frame-proof.tex][Type-II scalar and the reciprocal norm]].
+
+* 4. Assembly in the family frames (proved)
+
+The entries below multiply the logarithm of the prime in the first
+column. These are heights, with the \(2N\) denominator already applied.
+
+| \(p\) | \(AA\) | \(AB\) | \(BB\) |
+|-------+--------+--------+----------------|
+| 2 | 0 | 0 | 0 |
+| 3 | 46656 | 0 | 384 |
+| 11 | 0 | 144 | 0 |
+| 29 | 0 | 0 | \(-3040/9\) |
+| All other primes | 0 | 0 | 0 |
+
+At three, the direct family Gauss orders at \(z,w\) are
+\(358318080,716636160\). Divide the second by 243 before dividing
+both by 7680. At eleven the chosen positive sheet gives
+\(2\cdot17694720/(32\cdot7680)=144\) for the mixed height.
+At 29 the family reciprocal mean \(-7782400/3\) divided by 7680
+gives \(-3040/9\). The mixed entries at the two additive places use
+statement 2. Statement 3 exhausts the primes in the last row.
+Summing proves the displayed matrix. Its normalization uses the
+same three frames as the forthcoming real Haar integrals. Converting
+its reciprocal entry to a separately normalized ordinary rational
+function at three requires the scalar described in the small-prime
+report.
+Exact matrix and arithmetic controls ·
+Inputs and replay commands.

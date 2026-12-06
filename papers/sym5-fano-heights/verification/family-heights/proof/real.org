@@ -1,0 +1,238 @@
+#+title: Real Fano heights and the determinant at u = 3/2
+#+date: 2026-12-05
+
+At \(u=3/2\) the absolute determinant of the height pairing on the two
+named full traces lies in \([231288910.339036595154,\,
+231288910.339036595155]\). The global height matrix is negative definite
+in the product-polarization convention of the heights note. Each real
+entry has the same outward 18-decimal enclosure on two contours.
+Global certificate · Replay commands.
+
+* Transport conventions
+
+Work in the direct, primitive mixed and norm-compatible reciprocal
+family frames of the [[file:finite.org][finite matrix]].
+At the named fibre \(u_0=3/2\) the two first-star arguments are
+\(u_0\) and \(27/u_0=18\), with \(X=u^2=9/4,324\). Compute the
+determinant of the two full named traces in this basis. The acceptance
+test fixed before evaluating the endpoints is a positive lower bound
+for its absolute value and an interval of width less than \(10^{-6}\).
+
+1. /Imported initial conditions./ Use the paper's Tate-scaled Abel–Jacobi
+   derivatives and elliptic cup 4. The direct diagonal has value zero
+   at the chordal anchor \(s=1/u=0\). The primitive mixed height has
+   value zero at the smooth CM point \(i\sqrt{27}\). The one-way
+   isogeny identifies the reciprocal diagonal at \(u_0\) with the
+   direct value at 18 divided by \(3^5\).
+2. /Direct and reciprocal diagonals./ Start the regular primitive with
+   value zero at the type-II point \(r=(u-\sqrt{27})^{1/6}=0\) in
+   the equianharmonic period basis. Go to \(u=7\), remove the type-II
+   gauge and add the infinity gauge. Continue the period, primitive
+   and subtracted Chen integral from \(s=1/7\) to the chordal
+   anchor. This fixes the absolute constant for both target
+   evaluations. From that same matching point continue to \(s=2/3\)
+   and \(s=1/18\) on polygonal detours at imaginary heights \(1/12\)
+   and \(1/8\). Test both detours and the stored value at 7.
+3. /Mixed entry./ At \(X=0\) initialize the elliptic periods with
+   the ordered real roots. Recover the real primitive from the
+   three integral monodromies with the identified source. Transport
+   to \(u=7\) on the two marked systems using the fixed signed
+   degree-three matrix. Integrate to the CM point to fix the
+   mixed constant. Reach \(3/2\) from 7 once via \(7+3i,3/2+3i\)
+   and once via \(4+4i\). Compare both corrected mixed values and
+   match the independently retained CM-normalized value at 7.
+4. /Interval assembly./ Add the finite entries in the same family frames,
+   then use outward interval arithmetic on
+   \(|H_{AA}H_{BB}-H_{AB}^2|\). Retain rational exterior endpoints
+   and an independent interval calculation of the final assembly. The
+   derivative and the period-normalized recognition test are separate.
+
+All contour subdivisions must pass the local denominator and Cauchy
+tail tests. Both runs use the published recurrences with their incoming
+error propagation, in a single process under the light-run limits. The
+second path changes the integration contour. The two path computations
+share the same differential system, initial conditions and ball library.
+
+* 1. Models, analytic inputs and transported functions (imported)
+
+Fix \(E:y^2=x^3-3024x-26136\) and the two based full Fano traces
+on \(E^5\) at \(u_0=3/2\), as in statement 1 of the finite matrix
+report. For either complex argument use probability Haar measure.
+For a function \(F\) of the corresponding symmetrized divisor its
+real contribution is \(-(2N)^{-1}\int\log|F|\,d\mu_\infty\),
+\(N=2^5 5!\). Proposition 5.33 identifies the chordal-normalized
+diagonal with the Haar height of \(F_A\). The norm under the fifth
+power of the reciprocal three-isogeny sends \(F_B\) to \(F_A(18)\).
+Translation invariance and pushforward of probability Haar therefore
+give \(H_{BB,\infty}=H_{A,\infty}(18)/243\). The primitive mixed
+frame \(F_0\) has its CM-normalized real potential by the archimedean
+identification in the heights note. The finite matrix uses these
+same functions, including the reciprocal rational tensor power.
+[[file:../../../sections/diagonal-haar.tex][Diagonal identification]] ·
+[[file:../../../sections/mixed-frame-means.tex][Mixed identification and additive periods]] ·
+[[file:finite.org][Finite terms and frame definitions]].
+
+Let \(\rho=\sqrt{27}>0,\ X=u^2,\ S=1000,\ T=X-5,\ L=5X-729\) and
+\(M=L+27T\). The source is \(P_*(X)=11664T^5 C(L/T)\), with
+\(C(z)=z^5+287z^4+13810z^3+278550z^2+1792125z+1366875\).
+If \(p,q\) are the holomorphic row of the elliptic period matrix,
+the two primitive derivatives in the common flat basis are
+\[
+ dv_A={uP_*(u^2)\over S^5(2\pi i)^3 M}\,(p^{5-k}q^k)_{k=0}^5\,du,
+ \qquad
+ dv_B={-u^4P_*(729/u^2)\over3^7S^5(2\pi i)^3 M}
+           (p^{5-k}q^k)_{k=0}^5\,du .
+\]
+The based marking, algebraic elliptic cup \(4\), period cup \(8\pi i\)
+and power \((2\pi i)^{-3}\) in these formulas belong to the proved
+source identification. In particular the two new \(X\)-arguments
+specify points on the family. Their relative period bases must still
+be transported. The integral matrix at the matching point is
+\(\left(\begin{smallmatrix}0&-1\\3&-3\end{smallmatrix}\right)\).
+The code checks the period relation there and acts on the reciprocal
+primitive by the fifth symmetric power of its transpose divided by
+\(3^5\), in the conventions of the cited period calculation.
+[[file:../../../sections/green-continuation.tex][Source, orientations and Chen formula]] ·
+[[file:../../../sections/monodromy-proof.tex][Existence and uniqueness in the monodromy calibration]].
+
+* 2. Absolute evaluations on the chosen paths (proved from the imported potentials)
+
+Write \(Q(v,w)=\sum_{k=0}^5(-1)^k {5\choose k}v_kw_{5-k}\).
+For the mixed entry put \(L_{AB}=\tfrac12(Q(v_A,\sigma_B)+
+Q(v_B,\sigma_A))\), where \(\sigma_i\) is real with
+\(v_i-\sigma_i\in F^0\), and put
+\(J_{AB}=\tfrac12(Q(v_A,dv_B)+Q(v_B,dv_A))\). At \(X=0\)
+the ordered elliptic roots and complete elliptic integrals supply
+an oriented base. For the exact source the three certified period
+loops give an 18-by-6 real linear system. Its normal matrix is
+invertible in balls, and the geometric monodromy theorem gives
+the existence of an exact solution. The six enclosed real coordinates
+fix the primitive up to the immaterial real flat shift. Initialize
+both primitives at 7 by the direct and reciprocal period paths of
+the heights note. With \(a=i\rho\), the formula evaluated at \(t=3/2\)
+is
+\[
+ -2\pi\,\Im\left[
+ L_{AB}(t)-L_{AB}(a)+\int_7^tJ_{AB}-\int_7^aJ_{AB}\right]
+ +{4860\over\rho}\log\left|{t-\rho\over t+\rho}\right|.
+\]
+At \(a\) the logarithm is zero. This difference fixes the real
+constant from the CM value. The same expression at 7 compares
+directly with the retained mixed family-frame enclosure.
+
+For the diagonals use \(r=(u-\rho)^{1/6}>0\) from the type-II point
+to 7. The regularized equianharmonic primitive starts with value
+zero after a real flat shift. At 7 subtract the type-II polar
+addition, convert both period rows, and add the infinity polar
+addition in the \(s=1/u\) frame. These gauge additions have values
+in \(F^0\) and use the same flat cycles. Let \(\widehat L\) be the
+regular endpoint pairing there, and \(\widehat J\) the regular Chen
+differential after subtracting the holomorphic part of the gauge
+cup. With \(s_7=1/7\) calculate
+\[
+ D(s)=-2\pi\,\Im\left[\widehat L(s)-\widehat L(0)
+         +\int_{s_7}^s\widehat J-\int_{s_7}^0\widehat J\right]
+       -14580\log|1-27s^2|+82080\log|1-5s^2|.
+\]
+Here both integrals start in the same state. The logarithms account
+for the gauge residue and the divisor of the family frame. They
+vanish at \(s=0\), so \(D(0)=0\) gives the chordal normalization.
+The entries are \(D(2/3)\) and \(D(1/18)/243\), respectively.
+The seed value \(D(1/7)\) checks the gauge transition against the
+published direct enclosure. Real flat shifts cancel between the
+endpoint and the integral for both formulas. The trivial real
+additive periods of the corrected potentials allow the diagonal
+and mixed paths to use different sides of the punctures.
+Numerical evaluations, gauge transition and anchor checks ·
+[[file:../../../verification/green/diagonal.py][Certified diagonal step]] ·
+[[file:../../../verification/green/chen.py][Certified mixed step]].
+
+* 3. Certification of the integrations (imported bounds, checked domains)
+
+The paths in the plan are in the punctured parameter line. In the
+ordinary \(u\)-chart the elliptic poles are
+\(\pm\sqrt5,\ \pm\sqrt{27},\ \pm27/\sqrt5\). The reciprocal source
+also requires \(u\ne0\). In the infinity chart the poles are their
+nonzero reciprocals, with \(s=0\) regular. The exact route certificate
+checks the segment geometry and the reciprocal arguments. The ball
+integrator additionally checks the full complex discs on which its
+Taylor bounds depend.
+Native contour checks.
+
+For every step, use local variable \(\xi\) with endpoint \(\xi=1\).
+On \(|\xi|\le R\) the shifted elliptic denominator has a positive
+lower bound. In the mixed chart this is the product of the six pole
+gaps times the leading coefficient. In the regular chart the constant
+term exceeds the sum of the absolute nonconstant terms weighted by
+\(R^j\). The mixed bound also keeps the reciprocal source away from
+zero. Dividing the row-sum bound for the numerator by the denominator
+bound majorizes the elliptic system. Its exponential bounds period
+growth. Fifth powers of this period bound majorize the source
+monomials. The sum of the absolute binomial cup coefficients is 32.
+These estimates give Cauchy tails for the periods, the primitives
+and the Chen integrals at \(\xi=1\). The primitive estimate includes
+the coefficient lost in truncated integration.
+
+The point evaluations are recentered after each step. The previous
+error is propagated by the elliptic growth bound, by the fifth-power
+bound \(5(P+\delta)^4\delta\) for a period error \(\delta\), and by
+the full product error for the cup. All Hodge solves, logarithms and
+endpoint subtractions use balls. The regularized diagonal uses
+\(R=4\) and the ordinary mixed calculation uses \(R=2\). The recorded
+integer endpoints are obtained by downward and upward rounding
+after transport. Each pair of contour results must overlap before
+taking their intersection. The code checks the two seed heights
+against the original certificates at their printed precision.
+[[file:../../../sections/green-continuation.tex][Taylor and propagation estimates]] ·
+[[https://python-flint.readthedocs.io/en/latest/arb.html][Real ball operations in Python-FLINT]].
+
+The final arithmetic has a second implementation using rational
+endpoints. For each prime write \(p=2^k x,\ 1\le x<2\), and for
+\(x\) and 2 use the positive series with \(r=(x-1)/(x+1)\),
+\[
+ 0\ \le\ \log x-2\sum_{j=0}^{59}{r^{2j+1}\over 2j+1}
+ \ \le\ {2r^{121}\over121(1-r^2)} .
+\]
+It independently adds the finite matrix, multiplies the intervals
+and checks containment in the final reported bounds. Replaying the
+new analytic endpoints themselves uses the original validated
+Taylor recurrences.
+Independent rational check.
+
+* 4. Height matrix and determinant (proved by interval computation)
+
+For \(E\), \(A_{3/2}\) and \(B_{3/2}\) in statement 1, the entries in the
+second and fourth columns lie in the indicated closed intervals. Their
+endpoints in this table are rounded outwards to nine decimal places.
+The finite terms are imported from the proved finite-place calculation.
+
+| Pair | Real contribution | Finite contribution | Global height |
+|------+-------------------+---------------------+---------------|
+| \(AA\) | [−343845.424337204, −343845.424337203] | \(46656\log 3\) | [−292588.569397104, −292588.569397103] |
+| \(AB\) | [−159.444572351, −159.444572350] | \(144\log 11\) | [185.852346932, 185.852346933] |
+| \(BB\) | [−75.079425103, −75.079425102] | \(384\log 3-(3040/9)\log 29\) | [−790.610008828, −790.610008827] |
+
+The diagonal calculation used 205 decimal digits and Taylor order 220.
+It took 138 steps on the type-II cover and 122 on the chordal path.
+In order of increasing detour height, the final legs used 278 and 310
+steps for \(AA\) and 103 and 135 for \(BB\). The mixed calculation used
+185 digits and order 360. Its CM leg took 45 steps, its rectangular
+detour 53 and its triangular detour 60. Each pair agrees to the full
+18 decimal places of the stored exterior endpoints. The high-precision
+seed certificates at \(u=7\) are contained in the outward enclosures
+of the recomputed seed entries.
+Diagonal enclosures · Mixed enclosures.
+
+Adding the finite entries to the 18-decimal real intervals gives
+\[
+231288910.339036595154\ \le\
+R_{3/2}=\left|H_{AA}H_{BB}-H_{AB}^{\,2}\right|
+\ \le\ 231288910.339036595155 .
+\]
+The rational calculation of statement 3 verifies these endpoints
+independently of the ball arithmetic used for the assembly. The
+interval has width \(10^{-12}\). Its signed determinant is positive,
+and \(H_{AA}<0\), so the height pairing on the real span of these two
+classes is negative definite. This conclusion is for the absolute
+field-degree and full-trace conventions of statement 1.
+Global entries and signed determinant.

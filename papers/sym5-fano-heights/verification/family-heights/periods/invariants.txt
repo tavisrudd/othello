@@ -1,0 +1,8 @@
+inertia order 29160 fixed torsion 3240
+kernel on partner and image on target: square classes 2 and -6
+split Frobenius for five: prime, trace, cleared determinant mod 5 7 -1 4
+Velu quotient equals the minimal target; base scalar numerator 103680
+irreducible monic cubic (0, -3024, -26136) no root modulo 5
+irreducible monic cubic (24, -2592, 34848) no root modulo 7
+irreducible monic cubic (-72, -864, -42336) no root modulo 13
+marking sign ordinate nonzero for both stars

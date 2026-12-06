@@ -1,0 +1,74 @@
+#+title: The comparison at the second fibre in the heights manuscript
+#+date: 2026-12-05
+
+* Result and hypotheses
+:PROPERTIES:
+:ID: org:01a248c8-b4e5-7745-a886-a4bbe05e8e86
+:ADDED: [2026-12-05 Sat 17:37]
+:END:
+
+The [[file:../../papers/sym5-fano-heights/sections/second-height.tex][manuscript proposition]] compares the quadratic Taylor coefficient at
+the minimal curve y²=x³−3024x−26136 with the absolute height determinant
+of its two named full Fano traces. It gives the exact finite matrix in
+family frames, the positive determinant of the negative-definite global
+matrix, the integral symmetric-fifth period, and the interval for the
+uncompleted ordinary second derivative. The resulting q lies in
+[0.0165996662656953503, 0.0166120275306880102]. The two analytically
+distinct conclusions are that L″(3)>0 and that central vanishing would
+give order exactly two. The derivative estimate retains the L(3)
+correction in the conversion from the completed second moment.
+
+The geometric proof specializes the family at 2, 3, 11 and 29 and
+checks all remaining good places. The numerical inputs are the
+[[file:finite-matrix/report.org][finite matrix]], [[file:arch-transport/report.org][two-contour Green transport]], [[file:period-comparison/report.org][period and bounded comparison]]
+and the [[file:second-derivative/report.org][second-derivative bundle]], specifically its [[file:second-derivative/value.json][original direct certificate summary]] from the
+[[file:~/src/ergodis-private/notes/C1624/report--certified-derivatives.org][order-two derivative report]]. The
+[[file:../../papers/sym5-fano-heights/verification/family-heights/README.md][paper verification bundle]] archives the second derivative certificate
+with the published local data. The proof uses the positive-discriminant
+case of Dummigan–Watkins, Proposition 3.3(1), for the integral Betti
+determinant; this accounts for the factor eight relative to the plain
+monomial in the primitive elliptic periods.
+
+The [[file:referee--second-height-first.md][first PDF-only referee]] requested explicit interfaces for the
+Tate computation, the real continuation and the derivative estimate.
+Proposition 9.4 now gives the residue minor and smoothing units at
+29, the complete real endpoint intervals, and the truncated derivative
+interval with its separate coefficient-tail bound. Its replay table
+distinguishes retained bounds from regeneration. The direct derivative
+certificate at cutoff 10¹⁰ is byte-identical to =second-derivative/c1349-sym5.cert=.
+
+The [[file:referee--second-height-second.md][second PDF-only referee]] independently reproduced the determinant,
+period, quotient endpoints, de-completion coefficient and both square
+classes. The revision points to Proposition 5.12 for the exceptional
+order and gives shell commands with their spaces preserved. The tail
+calculation now states its contour-shift grid and includes both moments
+of the ordinary derivative. Running the native tail command reproduced
+7.41777149153911766·10⁻³. The dense derivative traversal and trace proof
+are imported from the archived computation. On the height side, the
+native and Evolve checks, both full Green integrations, and the matrix
+assembly reproduced the paper certificates.
+
+The [[file:referee--second-height-final.md][final fresh PDF-only referee report]] is favorable, with minor
+expository suggestions and a recommendation for independent supplement
+review before journal acceptance. It identifies no mathematical gap in
+Proposition 9.4. Its comment at twenty-nine distinguishes the generic
+arithmetic component, where the parameter is transcendental, from the
+fixed section, where its valuation is prescribed. The final manuscript
+build and release gate passed for PDF SHA-256
+=6cdb6cfc9fe108ba3bcce8f8156f041846068d5a6b409ccd1a9c4c1c7477b7ff=.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a248c8-b4e4-74a7-9473-95fd7d346ed5
+:ADDED: [2026-12-05 Sat 17:37]
+:END:
+
+- /Settled in the ej and tt pass./ The two surviving candidates in the
+  proposition have different square classes, 6·29 and 5·29. Both
+  belong to the set predicted by the conditional determinant identity.
+  Their different denominators already show that the derivative
+  precision does not distinguish them.
+- /Open./ Exact central vanishing, the rank upper bound and rational
+  recognition on this fibre remain separate questions. The bounded
+  comparison in the card lists the precision needed to distinguish
+  candidates of height at most one million.

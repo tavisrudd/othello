@@ -1,0 +1,51 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 24,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "order_difference",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "name": "unit",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 1
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "op": "and"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 24
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 1383,
+      "sha256": "53dc588a9477269af949e1d75e91875b078128aff7523047850390467cc4e0fb"
+    },
+    "train": {
+      "bytes": 1381,
+      "sha256": "463c0e21db266ef75df3880a887790361c0d541ecfc382109f260f9ee1d7ee1b"
+    }
+  },
+  "scope": "Two residue fields, both parameter signs, unit and order controls"
+}

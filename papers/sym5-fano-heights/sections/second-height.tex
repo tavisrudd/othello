@@ -1,0 +1,356 @@
+\subsection{The height comparison at \(u=3/2\)}\label{sec:second-height}
+
+\begin{proposition}[Heights and the quadratic coefficient at the second fibre]
+\label{prop:second-height}
+\coverage{absent}\uses{prop:gu-reduction,prop:exceptional-cup-degree,prop:mixed-primitive-frame,prop:dyadic-diagonal-orders,prop:ternary-diagonal-orders,prop:diagonal-box-wraps,prop:diagonal-haar,prop:mixed-primitive-potential,prop:other-fibre-central,prop:other-fibre-selmer}\imports{DW,BlochKato,SecondDerivative}\evidence{family-heights}
+Let \(E=E_{3/2}:y^2=x^3-3024x-26136\), and take the ordered full
+projected traces \((A_{3/2},B_{3/2})\) defined above. Use the product
+polarization and the absolute height. In the chordal-normalized
+direct frame, primitive mixed frame and one-way norm-normalized
+reciprocal frame, the finite height matrix is
+\[
+ H_{\rm fin}=
+ \begin{pmatrix}
+ 46656\log 3 &144\log 11\\
+ 144\log 11 &384\log 3-(3040/9)\log 29
+ \end{pmatrix}.
+\]
+The global pairing on their span is negative definite. For
+\(R_{3/2}=|\det H|\) and the primitive period \(\Omega_{3/2}\)
+in the N\'eron differential \(dx/(2y)\),
+\[
+\begin{aligned}
+ R_{3/2}&\in[231288910.339036595154,\,231288910.339036595155],\\
+ 10^6\Omega_{3/2}&\in[2.59451517164063688053,\,2.59451517164063688054].
+\end{aligned}
+\]
+With the local analytic inputs of Proposition~\ref{prop:other-fibre-central},
+write \(L(s)=L(\Sym^5 E,s)\) for the uncompleted function. Then
+\[
+\begin{aligned}
+ L''(3)&\in[19.9223413490180512,\,19.9371769087665243],\\
+ q_{3/2}=\frac{L''(3)}{2\Omega_{3/2}R_{3/2}}
+       &\in[0.0165996662656953503,\,0.0166120275306880102].
+\end{aligned}
+\]
+If \(L(3)=0\), its order at three is exactly two.
+\end{proposition}
+
+\begin{proof}
+Here \(z=261,\ w=81/29\), and \((z,w)\) is the ordered pair of
+arguments of the direct and reciprocal stars. Write \(\nu_p\) for
+mean order with \(v_p(p)=1\). Proposition~\ref{prop:gu-reduction}
+gives the local height as \(\nu_p\log(p)/7680\). For the reciprocal
+diagonal the norm under the fifth power of the three-isogeny is
+\(F_A(w)\); hence its mean order is the direct mean at \(w\) divided by
+\(243\). This also holds on a potentially good fibre by clearing the
+tensor power and taking the norm with degree.
+
+\paragraph{The additive places.}
+At two, both arguments have \(v_2(t+27)=5\); at three their
+valuations are \(2,4\), respectively. The closed dyadic disk and
+fine ternary chart of Propositions~\ref{prop:dyadic-diagonal-orders}
+and~\ref{prop:ternary-diagonal-orders} give zero for both dyadic
+orders and \(358318080,716636160\) for the two direct ternary orders.
+Dividing the latter pair by \(7680\) and \(243\cdot7680\), respectively,
+gives the two coefficients at three.
+
+For the mixed entry consider the entire circles \(v_2(u)=-1\) and
+\(v_3(u)=1\). Substitution of \(u=T/2\) or \(u=3T\) with \(T\) a unit
+in \(z,w\) shows that the preceding dyadic and ternary domains hold
+on each circle, including over residue-field extensions. Indeed the
+unit parts of the numerators and denominators of \(z,w,t+27,t+243\)
+reduce to monomials in \(T\). The resulting \(j\)-valuations for
+\((z,w)\) are \((14,14)\) at two and \((2,3)\) at three. The finite
+lists of based surfaces in Propositions~\ref{prop:dyadic-diagonal-support}
+and~\ref{prop:ternary-diagonal-support} therefore control both
+markings on every trait through the respective circle. The reciprocal
+root star is contained in the inverse image of its direct support by
+the finite isogeny. Identifying the good targets introduces only the
+finite group of origin-preserving automorphisms of the common
+supersingular curve. Thus a finite union over the constant residue
+field of signed sums of two surfaces, each of dimension at most four,
+contains every reduction of a horizontal image, by properness.
+
+Over the completed Gauss field on five independent variables \(\xi_i\),
+evaluate \(\mathrm{Nm}_a F_0=G(u,Z)^2\) at independent good
+abscissae. At two set \(Z_i=U\xi_i\) and multiply over the six choices
+\(U^6=\Delta_{\rm short}\); at three set \(Z_i=e_1+(e_2-e_1)\xi_i\)
+and multiply over the six ordered pairs of distinct roots of the
+short cubic. These are the good abscissa charts of
+Lemma~\ref{lem:dyadic-diagonal-model} and the Legendre model (at three
+positive \(j\)-valuation gives reduced Legendre parameter \(-1\)).
+The resulting product is rational in \(u\). The independent residues
+miss the finite union just described, even for parameters over the
+Gauss field. The smooth parameters have no vertical divisor in the
+primitive frame. Thus this product has no zeros or poles on the
+circle. Each factor \(u-\alpha\) of its numerator or denominator
+then has constant valuation there. Deck reflection takes the product
+to its inverse while preserving the circle, so the order is zero.
+At the named parameter each of the six abscissa norms counts the
+same good Gauss order with degree 32. This proves the mixed vanishing.
+
+\paragraph{Eleven and the other good places.}
+At eleven the section has \((u^2-5)/11=-1/4\), \(u\equiv7\), and
+\((z,w)\equiv(8,10)\). It lies on the smooth positive exceptional
+sheet away from the cusps. The short and minimal coordinates differ
+by a unit scale. The four smooth marked surfaces extend on this
+open; properness puts each closed addition image in dimension at
+most four, so the generic five-abscissa point avoids their union.
+The only divisor at that point for \(G\) on the arithmetic chart is
+the exceptional prime, of order \(17694720\) by
+Proposition~\ref{prop:exceptional-cup-degree}. Restriction of the residual unit and the norm identity
+of Proposition~\ref{prop:mixed-primitive-frame} give \(32\nu_{11}(F_0)=2\cdot17694720\). The generic arithmetic
+order of \(F_A\) is zero at eleven for both good arguments by
+Proposition~\ref{prop:diagonal-anchor-orders}, with the same proper
+support argument.
+
+For \(p\notin\{2,3,11,29\}\) the parameter avoids the punctures
+and both elliptic models and coordinate scales are good. For clarity,
+the smoothness check on the sources includes five. In the paired
+six-label coordinates the marked cubic of parameter \(a\) has binary
+part \(F_a=2X^3+(3-a)X^2Y-(3+a)XY^2-2Y^3\) and remaining terms
+\(L_1x^2+L_2y^2+L_3h^2+4xyh\), where
+\((L_1,L_2,L_3)=((a-1)X-2Y,2X+(a+1)Y,-(a+1)X+(1-a)Y)\).
+When \(xyh\ne0\) a singular point gives a multiple root of
+\(4F_a+L_1L_2L_3=(5-a^2)F_{-a}\) by the three derivatives in
+\(x,y,h\). When one vanishes at least two do; a singularity then
+requires a multiple root of \(F_a\) or a common root with one of the
+\(L_i\). The binary discriminant is \((a^2+27)^2\) and the evaluation
+on the kernel vector of each \(L_i\) is \(-4a(a^2-5)\). All these
+tests are units at the four markings \(a^2=z,w\). The proper smooth
+Fano surfaces and the extensions of the edge maps therefore give
+the same dimension-four avoidance at the good Gauss point.
+The only remaining order is the generic arithmetic base order,
+zero for the mixed frame by deck symmetry and for each diagonal by
+Proposition~\ref{prop:diagonal-anchor-orders} (at five its type-II
+value is a unit). This exhausts the good places.
+
+\paragraph{The split Tate place.}
+At 29 choose \(d^2=5\), \(d\equiv18\), on the branch with
+\(u(0)=27/d\). Work over the unramified coefficient trait with marked
+parameter \(s^2=z\); the arithmetic section has \(s^2=9\cdot29\).
+The reciprocal cusp parameter is \(s/27\). In the units \(v_s=2v_{29}\)
+the root and quotient periods at the zero cusp have lengths two and six;
+at the reciprocal cusp these lengths interchange. The reduced target
+node has abscissa 15 and the oriented tangent of offset two has slope
+\(27d/96\equiv-4\). The reciprocal transport is integral in its cusp
+chart, since \(w/(3u/z)=162\).
+
+We describe the specialization test needed before using the geometric
+wall sum of Proposition~\ref{prop:diagonal-box-wraps}. The residue
+cubics have respectively six and ten ordinary nodes. For the six-node
+Jacobian test the sextic Jacobian matrix on 210 monomials has a \(204\)-rowed minor of determinant
+\(27\bmod29\), with rows and columns in
+\path{finite/multiplicative/minor-indices.txt}. At every listed node
+the Hessian on the tangent chart has rank four. The smoothing coefficients are all
+9 for the six-node cubic and are 4 or 25 for the ten-node cubic.
+The 15 and 45 secants, respectively, are distinct; no three nodes
+are collinear. The tests are recorded in
+\path{finite/multiplicative/native.txt}, relative to
+\path{verification/family-heights/}. The nodes at \(s=0\) are labelled
+sections over the coefficient ring. As in the proof of
+Proposition~\ref{prop:diagonal-tate-boxes}, the two mixed coefficients
+of a line through two nodes eliminate two coordinates. The two endpoint
+equations at \(s=0\) vanish quadratically in their respective pairs
+of variables with nondegenerate binary Hessians. Splitting these forms
+and absorbing their unit smoothing coefficients gives
+\(UV=s,\ HK=s\) over the coefficient trait. At a one-node line only
+the first equation occurs. Thus the logarithmic Jacobian extension
+used in Lemma~\ref{lem:diagonal-identity-vertex} has the same marked
+characteristic generators at both ends of each coefficient section.
+On the two-node chart a target characteristic is
+\(b[s]+a[U]+a'[H]\) modulo the period. This preserves the based
+offset as well as both columns. For example the based words
+\(00000,42000,24000\) on the period-six circle are three of the 15
+reciprocal plane-component offsets in \path{proof/multiplicative.org}.
+The corner count in \path{finite/multiplicative/corners.json}
+gives the 45 partial squares and the two wrap indices, 144 and 9. The full squares and the 45 partial
+squares consequently have the same saturated-image degrees, signs
+and wraps as on the geometric trait. The full-square cancellation
+and partial-square count give relative mean orders \((0,0,253952/3)\)
+in \(v_{29}\)-units.
+
+For the absolute constant, the identity-torus avoidance argument of
+Lemma~\ref{lem:diagonal-identity-vertex} applies on these charts:
+after imposing each possible period translate of the five zero-radius
+conditions, the saturated charts have unchanged group rank and their
+closed source products have dimension at most four. Properness and
+boundedness of the period translates exclude a horizontal image at the
+generic identity torus. The remaining orders come from the geometric
+cusp and generic arithmetic orders. For the two direct profiles, the absence of signed walls on the
+quotient circles gives constancy. Locally the frame is \(29^a s^b\)
+times a unit at the generic identity torus. Both direct parameters
+remain transcendental modulo 29, so \(a=a_{29}=0\); their geometric
+orders in the unmarked valuation are 0 and \(-7680\cdot82080\) by
+Proposition~\ref{prop:diagonal-haar}. For \(F_A(z)\) both orders are zero;
+for \(F_0\) the geometric cusp order is zero and the primitive
+polynomial has generic arithmetic order zero (the two polynomials in its abscissa norm have nonzero reductions
+at the generic arithmetic point, and at the geometric cusp neither
+has the base factor \(5u^2-729\)). For the
+reciprocal frame the isogeny norm gives the direct geometric slope
+\(-7680\cdot82080\) at infinity divided by 243 on the mean.
+In particular the reciprocal mean is \(-7782400/3\);
+subtracting the relative mean gives identity order \(-2678784\).
+Thus the 29-adic row in height units is
+\((0,0,-3040/9)\log29\). Adding the local rows proves the finite matrix.
+
+\paragraph{Real heights and period.}
+For the direct diagonal use the two regular gauges of
+Section~\ref{sec:green-continuation}, matching at \(u=7\) and
+subtracting the value at the chordal anchor \(1/u=0\).
+In the \(1/u\)-plane start at \(1/7\) and end at \(2/3\)
+or \(1/18\), detouring on three sides of the rectangle at
+imaginary height \(1/12\) and again at \(1/8\). The latter endpoint
+gives the reciprocal entry after division by 243.
+For the mixed entry use its calibrated period bases at 7 and subtract
+the common reference at \(i\sqrt{27}\), where its primitive-frame
+height vanishes. Two paths to \(3/2\) pass through
+\((7+3i,3/2+3i)\) and \(4+4i\), respectively. These are the
+absolute Haar heights by Propositions~\ref{prop:diagonal-haar}
+and~\ref{prop:mixed-primitive-potential}. The validated Taylor
+recurrences of Section~\ref{sec:green-continuation} use
+\((N,\rho)=(220,4),(360,2)\) and working precisions of 205 and 185
+decimal digits, respectively. On each step the Cauchy bound for a
+series through degree \(N-1\) is \(2\rho^{-N}\) times its disc bound;
+the interval propagation includes the incoming state error and
+rounding. Each contour independently gives
+\(10^{18}H_{ij,\infty}\in[k_{ij},k_{ij}+1]\), where
+\[
+\begin{array}{c|r}
+ij&k_{ij}\\\hline
+AA&-343845424337203088210520\\
+AB&-159444572350752842995\\
+BB&-75079425102937412418
+\end{array}
+\]
+Agreement of the two paths checks the continuation and choice of branch.
+Adding the finite terms to the full intervals and evaluating
+\(H_{AA}H_{BB}-H_{AB}^2\) gives the positive determinant in the
+statement. Since \(H_{AA}<0\), the form is negative definite.
+
+The cubic has three real roots \(e_1>e_2>e_3\); put
+\(d=e_1-e_3,\ m=(e_2-e_3)/d\). The two adjacent cuts on the
+double cover give primitive real and imaginary cycles intersecting
+once. Their positive period magnitudes for \(dx/(2y)\) are
+\[
+ U=\frac{\pi}{\sqrt d\,\mathrm{AGM}(1,\sqrt{1-m})},\qquad
+ V=\frac{\pi}{\sqrt d\,\mathrm{AGM}(1,\sqrt m)} .
+\]
+For this positive discriminant the integral Betti determinant gives
+\(\Omega_{3/2}=8U^6V^3/(2\pi)^3\) by \cite[Proposition 3.3(1)]{DW}.
+In the rectangular basis the three even quintic words have indices
+\(0,2,4\); their first three de Rham coefficients give the
+Vandermonde factor \((2\cdot4\cdot2)/2=8\).
+Bisection of the cubic, integer square-root bounds and nine
+arithmetic-geometric iterations enclose the period above.
+
+\paragraph{The uncompleted derivative.}
+We use the ordinary second derivative certificate~\cite{SecondDerivative}
+with the analytic inputs of Proposition~\ref{prop:other-fibre-central}.
+It is archived in the supplement as
+\path{family-heights/derivative/certificate.bin} under \path{verification/}.
+Write \(g(s)=N_L^{s/2}\gamma(s)\), where \(N_L\) is the conductor and
+\(\gamma\) is the product of the six real gamma factors. At the centre
+the two sides of the approximate functional equation at smoothing one
+agree. With
+\[
+ K_j(y)=\frac1{2\pi i}\int_{(\sigma)}
+           \gamma(3+v)y^{-v}\frac{dv}{v^{j+1}},
+ \qquad S_j=\sum_{n\ge1} a_n n^{-3}K_j(n/\sqrt{N_L}),
+\]
+the Taylor coefficient of the completed function gives
+\[
+ L''(3)=4S_2/\gamma(3)
+       +\bigl((\log g)'(3)^2-(\log g)''(3)\bigr)L(3).
+\]
+Indeed, expanding the shifted contour kernel \(1/(v-h)\) gives
+the moments \(K_j\); evenness cancels the odd completed coefficient.
+Division by \(g(3+h)\) and multiplication by \(2!\) give this identity,
+including the scalar term. Explicitly, writing \(b=(\log g)'(3)\)
+and \(b'=(\log g)''(3)\), the gamma shifts give
+\[
+ b=\tfrac12\log N_L-3\log(2\pi)+\tfrac52-3\gamma_E,
+ \qquad b'=\pi^2/2-9/4 .
+\]
+Here \(15<b<15.8\) and \(2<b'<3\). Thus Proposition~\ref{prop:other-fibre-central}
+bounds the absolute scalar correction by \(250(4.252\cdot10^{-10})
+<1.07\cdot10^{-7}\). The derivative computation itself carries both
+moments through the same cutoff \(10^{10}\). It bounds the coefficients
+by \(|a_n|\le n^{5/2}d_6(n)\), where \(d_6\) counts ordered
+factorizations into six positive integers. With eight cells per binade and three logarithmic moments, the
+kernel enclosures and outward rounding give the finite-sum interval
+for the ordinary derivative, including its truncated scalar correction,
+\([19.92975912051557,19.92975913726901]\), of radius below
+\(8.38\cdot10^{-9}\) including kernel and arithmetic errors together.
+For the tail, the inverse Mellin density of \(\gamma\) is positive;
+bounding its logarithmic weight by \((x/y)^\sigma/\sigma^j\) gives
+\(0\le K_j(y)\le y^{-\sigma}\gamma(3+\sigma)/\sigma^j\)
+where the coefficient series converges absolutely. Partial summation uses
+\[
+ \sum_{n\le x}d_6(n)\le x\sum_{k=0}^5 {5\choose k}
+                  \frac{(\log x)^k}{k!}.
+\]
+For each moment the evaluator tests shifts \(\sigma=5/8+j/4\)
+with integers \(0\le j<480\), stopping if the bound grows by a
+factor greater than \(10^{30}\) over the best bound found. It combines
+the outward bounds with the absolute de-completion weights. Thus
+\(0.007417771492\) bounds the entire omitted tail, including the
+scalar correction. The contour identity and the command for this
+bound are in \path{derivative/README.md} in the bundle below. The binary certificate retains
+outward endpoints before and after adding the tail.
+The enclosed derivative is strictly positive. If the central value
+vanishes, evenness of the completed function and \(g(3)\ne0\) give
+\(L'(3)=0\), proving the conditional order assertion. Outward division
+by \(2\Omega_{3/2}R_{3/2}\) gives the displayed comparison.
+\end{proof}
+
+Under the rank-two realization, finite-index and finiteness hypotheses
+of Proposition~\ref{prop:leading-term-criterion} on this fibre,
+the normalized leading-term conjecture predicts the necessary shape
+\[
+ q_{3/2}\in29\cdot\{1,2,3,5,6,10,15,30\}\cdot(\Q^\times)^2 .
+\]
+Indeed the cycle index enters as a square and the index between the
+two integral Selmer lattices has support at two and five. Away from
+these two primes the cup is unimodular, so the finite Bloch--Kato
+quotient has square order by alternating duality. For coefficient
+primes \(\ell>5\) the two additive places contribute units: at each,
+the minimal discriminant has order ten, so inertia on a prime-to-place
+Tate module has order divisible by six and contains the scalar \(-1\).
+At the split Tate place the inertia difference on the five torsion
+coinvariant directions has determinant \(3^5 5!\). The only remaining
+odd valuation outside \(2,3,5\) is the diagonal factor \(29^{-3}\)
+by \cite[Proposition 4.2]{DW}; good diagonal primes above six have
+unit factor. The global torsion away from \(2,3,5\) vanishes by the
+same inertia argument. In particular the good-prime height at eleven
+and its Tamagawa factor enter different parts of the comparison.
+For the direct certificate at cutoff \(10^{10}\), both \(289/17400\) and \(405/29^3\) have the predicted shape and
+lie inside the enclosure (their square classes are \(6\cdot29\) and
+\(5\cdot29\)). This enclosure leaves their exact identification
+open, as well as rationality itself.
+
+\paragraph{Replaying the second-fibre bounds.}
+The following files are relative to \path{verification/family-heights/}.
+Run \verb|bash replay.sh --check| there for the compact checks. The
+native finite-field tests and their controls use \verb|bash replay.sh --native|
+in the toolchain specified in the supplement. For fresh real transport,
+run \verb|bash replay.sh --transport| with argument \texttt{diagonal},
+\texttt{mixed} or \texttt{assemble}.
+\begin{center}\small
+\begin{tabular}{@{}p{0.21\linewidth}p{0.71\linewidth}@{}}
+Finite heights & \path{finite/matrix.json}: local rows and frame scales,
+with the modular witnesses above.\\
+Real heights & \path{real/diagonal.json}, \path{real/mixed.json}:
+independent enclosures along both paths.
+\path{real/regulator.json}: interval determinant after finite addition.\\
+Period and quotient & \path{periods/comparison.json}: primitive AGM
+period and interval division using the archived derivative.\\
+Central value & \path{../family-central/central-value.cert}: separate
+scalar certificate, checked by \verb|bash ../family-central/replay.sh|.\\
+Derivative & \path{derivative/certificate.bin}: ordinary derivatives
+through order two. \path{derivative/check.py} checks the local-data
+fingerprint, binary endpoints and tail margins; the full evaluation
+supplies the kernel and coefficient bounds.
+\end{tabular}
+\end{center}
