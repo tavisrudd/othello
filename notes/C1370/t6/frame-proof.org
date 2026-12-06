@@ -1,0 +1,170 @@
+#+title: C1370 t=6 — independent local-frame extension check
+#+date: 2026-12-05
+
+* Scope and imported normalization
+
+This is an analytic-geometric cross-check of the normalized rational frames,
+not a new computation of a height, L-value, or ratio. All orders below are
+for the divisor D before its factor 1/24, in v_p(p)=1 units. The frames and
+their signs are precisely C1354 report-stage2e.org E4–E8. Their absolute
+constants d_A=-3072, d_B=0, m=-3072 are imported from C1354
+report-stage2f.org §§2–4. The labels d_A,d_B refer to the two *disk types*
+of E7; at the present target their source labels are exchanged.
+
+* Exact parameter identities
+
+a=(2t^2+5)/(t^2-1), a'=-3-a, and t=6 give a=11/5, a'=-26/5.
+
+| quantity | rational value | relevant identity |
+|----------+----------------+-------------------|
+| a-2 | 1/5 | 7/(t^2-1) |
+| a+2 | 21/5 | (4t^2+3)/(t^2-1) |
+| a+1 | 16/5 | (3t^2+4)/(t^2-1) |
+| a'-2 | -36/5 | -7t^2/(t^2-1) |
+| a'+2 | -16/5 | -(a+1) |
+| a'+1 | -21/5 | -(a+2) |
+
+The diagonal K4 cusp at parameter -2 has neutral order zero but mean
+order -576 per unit cusp depth (E3). The two-conic/banana cusp at -1
+has neutral and mean orders zero: its tropical loops are killed by the
+signed projector. The infinity cusp also has constant profile, but its
+normalized horizontal frame has order 2304 (E4); constant profile does
+not imply zero scalar. The mixed profiles are constant when one source
+has the loop symmetry, but that still leaves an arithmetic scalar.
+
+* Three: simultaneous boundary, unfolded branch, and deck
+
+Work over Z_3[[t]], with finite étale coefficient extensions permitted.
+Choose an even unit v(t) with v(t)^2=7/(1-t^2), and put s'=t v(t).
+This is possible by Hensel lifting: 7 is a square modulo 3 and 2 is a
+unit. Then s'^2=a'-2. The change t to s' has unit derivative at the
+closed point. Put
+
+  T=s'^2+3=(4t^2+3)/(1-t^2)=a'+1=-(a+2).
+
+T is a regular boundary divisor: its defining polynomial is Eisenstein
+at 3, equivalently it has nonzero 3-linear term in the regular local
+ring. The pair (3,T) need not be a regular parameter system; E6 expressly
+permits tangency of these distinct prime divisors.
+
+A is the four-line K4 source with nodal charts uv=T times a unit and
+elliptic Tate width four. B' uses E6(3)'s proper double-conic model on
+the s'-cover, with nodal charts uv=T times a unit and elliptic Tate
+width one. The relevant boundaries are the SAME T, not independent
+functions. The order two of a'-2 at the target unfolds the good-cover
+branch; it is not an additional multiplicative cusp depth. At t=6,
+v_3(T)=1, v_3(s')=1.
+
+To check the isogeny at t=0, also choose an even s with
+s^2=a-2=-7/(1-t^2), adjoining i if necessary, and choose s'=-it s.
+The good-cover multiplier is (s'/s)(-2/t)=2i, a unit. Thus the pole
+of the monic-model multiplier is an artifact of that frame. On T!=0
+the good elliptic schemes and the generic isogeny extend over the
+normal base by the abelian-scheme homomorphism extension used in E6.
+The nodal/logarithmic mapping lemma of E6 then applies along T.
+
+The deck involution t->-t fixes the chosen even s branch and negates
+s'. It therefore acts on this same unfolded chart; it does not force
+a comparison of two unrelated arithmetic branches. It fixes the
+ordinary arithmetic Gauss valuation and the A target model and sends
+F_AB to its inverse (E5). Consequently the generic arithmetic order is
+zero. E6's two-source nodal lemma says at the generic neutral target
+cube that the frame is 3^c T^d times a unit. Here c=0 by this deck
+argument and d=0 by E5's horizontal neutral normalization. The B'
+banana loop makes the mixed profile constant, so the mixed mean is
+zero. Separately the A K4 profile has mean -576 and B' has mean zero.
+
+* Seven: the strict component through the simultaneous cusps
+
+Use T=a+2=-(a'+1). On the cover of E8,
+
+  s^2=T-4, s'^2=-T-3, t=i s'/s,
+  X=s(1+t), Y=s(1-t), XY=-7.
+
+Near T=0 both s and s' are units; their root covers are étale because
+2s and 2s' are units. Choose the branch t=-1 modulo 7. Its equation
+is t^2=(T+3)/(T-4), with derivative 2t a unit. Thus it is a regular
+chart over Z_7[[T]] after the indicated unramified coefficient
+extension. Here Y is a unit, X=-7/Y, and (7,T) are regular parameters.
+The map from t to T is NOT étale and is not used as one.
+
+At t=6 one has v_7(T)=1, v_7(X)=1, v_7(Y)=0. This is the same
+irreducible strict component X=0 as in E8, not the opposite component.
+The earlier smooth target had T=16/3, a unit modulo 7; its component
+order m therefore gives the generic vertical order here as well.
+
+At T=0 the A source is K4 and B' is the two-conic source, with unit
+nodal smoothings and widths four and one. All requisite coefficients
+are units in characteristic seven (E3/E6); both boundary functions
+are T up to sign. Apply E6's two-source nodal lemma at the neutral
+target cube: F_AB=7^m T^0 times a unit. E5's loop symmetry makes its
+profile constant. Hence its mean at this target is m=-3072.
+For the diagonals the ordinary arithmetic order is zero by E6; A's
+K4 mean contributes -576 and B' contributes zero. Citing E8's smooth
+source target argument alone would leave precisely this extension gap.
+
+* Two: reciprocal good domain, without a reciprocal frame identity
+
+Write t=2(1+2h), and set
+
+  b=(1+3h+3h^2)/(1-t^2),
+  a'=-2+16b, a=-1-16b.
+
+At t=6, h=1 and b=-1/5. The denominator 1-t^2=-35 and b are dyadic
+units. E7's smooth proper plane quartics and good elliptic models
+therefore apply with the source labels exchanged. Their discriminants
+reduce to b^4 and b; all abscissa maps extend as in E7. The generic
+degree-four isogeny extends over the normal good domain, including
+characteristic two, by the same homomorphism extension theorem.
+
+Deck t->-t sends h->-1-h, fixes b and the A good target model, and
+preserves the generic arithmetic Gauss valuation. E5 sends F_AB to
+its inverse, so that arithmetic order is zero. Smooth proper pair
+images have dimension at most two in the three-dimensional special
+target cube, carrying zero unchanged to h=1. Thus the mixed order
+is zero without asserting an identity of normalized frames under
+t->1/t. The diagonal disk constants are exchanged: A has order zero,
+B' has order -3072.
+
+* Five, other places, and resulting orders
+
+At five, 1/a=5/11 and 1/a'=-5/26 both have valuation one. E6's
+infinity charts have unit nodal smoothings and width one; E4 gives
+2304 for each diagonal and E5/E6 give mixed order zero. Outside
+2,3,5,7 all displayed cusp quantities are units, the smooth models
+apply, and arithmetic orders vanish by E6 (diagonal anchor
+calibration, and mixed deck symmetry).
+
+| p | AA | B'B' | AB |
+|---+----+------+----|
+| 2 | 0 | -3072 | 0 |
+| 3 | -576 | 0 | 0 |
+| 5 | 2304 | 2304 | 0 |
+| 7 | -576 | 0 | -3072 |
+
+Combining mean/24 with minus E4's base logarithm D gives the formal
+corrections to minus the analytic Xi potentials:
+
+  AA: 1536 log 2 - 504 log 3 - 216 log 7;
+  B'B': -512 log 2 + 288 log 7;
+  AB: -128 log 7.
+
+As in C1354, the subsequent B'B' transport factor is 64 and the
+conversion to C divides every entry by four. Neither operation is
+part of this local-frame check.
+
+* Check status and source dependencies
+
+No remaining local extension gap was identified, conditional on the
+proved/imported mapping inputs of C1354 E6. This note applies that
+normal-model lemma rather than reproving its logarithmic Picard
+theorems. The new target needs both its tangency-allowed p=3 version
+and its simultaneous-source p=7 version. No numerical ratio or
+derivative was evaluated in this check.
+
+Sources: C1354 report-stage2e.org E3 (K4 versus loop profile), E4
+(horizontal diagonal normalization and infinity order), E5 (mixed
+deck identity and loop symmetry), E6 introductory normal-model lemma
+and items 1–4 (odd arithmetic charts and calibration), E7 (dyadic
+proper smooth models), E8 (strict components at seven); C1354
+report-stage2f.org §§2–4 (absolute disk and component constants).

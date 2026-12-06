@@ -1,0 +1,657 @@
+{
+  "cases": [
+    {
+      "characteristic": 2,
+      "pairs": [
+        {
+          "lines": [
+            0,
+            1
+          ],
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "lines": [
+            0,
+            2
+          ],
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "lines": [
+            0,
+            3
+          ],
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "lines": [
+            2,
+            3
+          ],
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "projective_point_count": 7,
+      "triples": [
+        {
+          "determinant_Z": -4,
+          "lines": [
+            0,
+            1,
+            2
+          ],
+          "native_smt": "sat",
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "determinant_Z": -4,
+          "lines": [
+            0,
+            1,
+            3
+          ],
+          "native_smt": "sat",
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "determinant_Z": 4,
+          "lines": [
+            0,
+            2,
+            3
+          ],
+          "native_smt": "sat",
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "determinant_Z": 4,
+          "lines": [
+            1,
+            2,
+            3
+          ],
+          "native_smt": "sat",
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "characteristic": 3,
+      "pairs": [
+        {
+          "lines": [
+            0,
+            1
+          ],
+          "points": [
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "lines": [
+            0,
+            2
+          ],
+          "points": [
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "lines": [
+            0,
+            3
+          ],
+          "points": [
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "points": [
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "points": [
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "lines": [
+            2,
+            3
+          ],
+          "points": [
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "projective_point_count": 13,
+      "triples": [
+        {
+          "determinant_Z": -4,
+          "lines": [
+            0,
+            1,
+            2
+          ],
+          "native_smt": "unsat",
+          "points": []
+        },
+        {
+          "determinant_Z": -4,
+          "lines": [
+            0,
+            1,
+            3
+          ],
+          "native_smt": "unsat",
+          "points": []
+        },
+        {
+          "determinant_Z": 4,
+          "lines": [
+            0,
+            2,
+            3
+          ],
+          "native_smt": "unsat",
+          "points": []
+        },
+        {
+          "determinant_Z": 4,
+          "lines": [
+            1,
+            2,
+            3
+          ],
+          "native_smt": "unsat",
+          "points": []
+        }
+      ]
+    },
+    {
+      "characteristic": 7,
+      "pairs": [
+        {
+          "lines": [
+            0,
+            1
+          ],
+          "points": [
+            [
+              1,
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lines": [
+            0,
+            2
+          ],
+          "points": [
+            [
+              1,
+              0,
+              6
+            ]
+          ]
+        },
+        {
+          "lines": [
+            0,
+            3
+          ],
+          "points": [
+            [
+              0,
+              1,
+              6
+            ]
+          ]
+        },
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "points": [
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "points": [
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "lines": [
+            2,
+            3
+          ],
+          "points": [
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "projective_point_count": 57,
+      "triples": [
+        {
+          "determinant_Z": -4,
+          "lines": [
+            0,
+            1,
+            2
+          ],
+          "native_smt": "unsat",
+          "points": []
+        },
+        {
+          "determinant_Z": -4,
+          "lines": [
+            0,
+            1,
+            3
+          ],
+          "native_smt": "unsat",
+          "points": []
+        },
+        {
+          "determinant_Z": 4,
+          "lines": [
+            0,
+            2,
+            3
+          ],
+          "native_smt": "unsat",
+          "points": []
+        },
+        {
+          "determinant_Z": 4,
+          "lines": [
+            1,
+            2,
+            3
+          ],
+          "native_smt": "unsat",
+          "points": []
+        }
+      ]
+    }
+  ],
+  "evolve": {
+    "header": {
+      "fields": [
+        "characteristic"
+      ],
+      "presentation": "c1370-t6-four-sign-lines",
+      "problem": "projective triple intersection absent",
+      "rows": 12,
+      "schema": "ergodis-campaign-data-v0"
+    },
+    "rows": [
+      {
+        "expected": false,
+        "id": 0,
+        "values": [
+          2
+        ],
+        "weight": 1
+      },
+      {
+        "expected": false,
+        "id": 1,
+        "values": [
+          2
+        ],
+        "weight": 1
+      },
+      {
+        "expected": false,
+        "id": 2,
+        "values": [
+          2
+        ],
+        "weight": 1
+      },
+      {
+        "expected": false,
+        "id": 3,
+        "values": [
+          2
+        ],
+        "weight": 1
+      },
+      {
+        "expected": true,
+        "id": 4,
+        "values": [
+          3
+        ],
+        "weight": 1
+      },
+      {
+        "expected": true,
+        "id": 5,
+        "values": [
+          3
+        ],
+        "weight": 1
+      },
+      {
+        "expected": true,
+        "id": 6,
+        "values": [
+          3
+        ],
+        "weight": 1
+      },
+      {
+        "expected": true,
+        "id": 7,
+        "values": [
+          3
+        ],
+        "weight": 1
+      },
+      {
+        "expected": true,
+        "id": 8,
+        "values": [
+          7
+        ],
+        "weight": 1
+      },
+      {
+        "expected": true,
+        "id": 9,
+        "values": [
+          7
+        ],
+        "weight": 1
+      },
+      {
+        "expected": true,
+        "id": 10,
+        "values": [
+          7
+        ],
+        "weight": 1
+      },
+      {
+        "expected": true,
+        "id": 11,
+        "values": [
+          7
+        ],
+        "weight": 1
+      }
+    ],
+    "seed": {
+      "expr": {
+        "left": {
+          "op": "const",
+          "value": 2
+        },
+        "op": "lt",
+        "right": {
+          "name": "characteristic",
+          "op": "field"
+        }
+      },
+      "name": "odd-characteristic-disjoint-sign-line-triples",
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    }
+  },
+  "lines_Z": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      -1
+    ],
+    [
+      1,
+      -1,
+      1
+    ],
+    [
+      1,
+      -1,
+      -1
+    ]
+  ],
+  "native_encoding": "QF_UFLIA finite-domain projective point selector. Direct coordinate/modulus encoding returned unknown, so no claim of native modular-arithmetic solving is made.",
+  "schema": 1,
+  "scope": "Four sign lines over F2,F3,F7; all projective points exhaustively enumerated; native SMT intersects independently expanded per-line incidence sets.",
+  "uniform_odd_characteristic_proof": "Every 3x3 determinant is +4 or -4, hence invertible in every odd characteristic. All pair intersections distinct since a shared pair node would be a triple point."
+}

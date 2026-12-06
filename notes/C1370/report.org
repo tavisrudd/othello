@@ -29,3 +29,59 @@ changes b by multiples of p−1 under basis change, and inertia changes
 the lift by multiples of k (up to a p-unit). The enumeration includes
 every residual shear at every prime away from p. Only the prime-to-6 part
 of the prime-to-p local factors is used in the prospective test.
+
+* t=6 result
+
+Registration dd9506bbd precedes the height determinant and ratio. In the
+projected half-difference frame the certified determinant is
+50878.49126842228773714232526000708349 ± 3.24e-33. The primitive
+Dummigan–Watkins period starts 1.60391680506550129711330200129744.
+The native second derivative lies in
+[12.1435814228860721,12.1435814228879870]. The independent 100-decimal
+PARI calculation gives 12.14358142288703576062462321956816… inside it.
+The kernel checker replayed the certificate and proved 6,932 good traces.
+
+** Registered tests
+
+The certified q enclosure is [7.440476190476e-5 ± 7.74e-18].
+Exactly one registered fraction lies in it: 1/13440. The exact dyadic
+endpoints and continued-fraction result are in t6/comparison.json.
+The interval is narrower than 1/(10^8)^2, the minimum separation
+bound for the registered rationals. The secondary test passes:
+35/13440=1/384 has even valuations outside 2 and 3. Neither test
+failed. Equality to this fraction is numerically supported.
+Using the independent PARI decimal gives an enclosure for its
+substitution of [7.440476190476190476190476190476190476e-5 ± 3.48e-42].
+
+** Evidence and normalization
+
+Imported: C1354 stages 2a–2f give the family source, signed-projector
+normalization, horizontal rational frames, nodal mapping lemma and
+dyadic/7-adic constants. E6 uses arithmetic Gauss orders at the neutral
+cube; E3 gives the Haar mean on the whole skeleton. Proved using those
+inputs: t6/frame-proof.org transports the local models to this trait.
+In particular the direct four-line quartic contributes −576 at each
+of 3 and 7. The reciprocal dyadic chart applies with labels exchanged.
+The resulting mean orders and logarithm coefficients are in t6/frames.json.
+The reciprocal diagonal is multiplied by 64, and conversion to the
+half-difference pair divides all entries by four. The calculation
+uses projected cycles and does not require a Mordell–Weil rank assertion.
+
+Certified computation: two upper-half-plane Green paths enclose the
+same potentials, using the C1354 Cauchy majorants. This is a path
+control with shared integration code. The period uses a normalized
+2-isogeny, rational AGM intervals and a bounded series for pi;
+PARI checks the period independently. Native Ergodis handles the
+derivative and certifies the traces. Native SMT checks the sign-line
+incidences; a main-session Evolve run checks all 12 labels, with
+characteristic two as its degeneracy control. These two tools supply
+neither the nonarchimedean frame-order theorem nor a Green ODE/elliptic
+AGM interval integrator. The archived rational/Arb computations address
+those specific missing operations. Independent PARI is numerical.
+The functional equation and named local data in sym3.local are inputs
+to the analytic certificate. The conditional square-class hypotheses
+are those frozen in the registration. No analytic vanishing is proved.
+
+Full replay from the repository root: =bash notes/C1370/replay.sh t6=.
+The case manifest pins inputs and receipts. Quantities are in the
+minimal Néron differential; no fitted scalar enters the test.
