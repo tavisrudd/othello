@@ -1,0 +1,2 @@
+value exit=0 elapsed_seconds=3235 peak_bytes=57425920 cap_bytes=1073741824 memory_events=0
+check exit=0 elapsed_seconds=7788 peak_bytes=57532416 cap_bytes=1073741824 memory_events=0

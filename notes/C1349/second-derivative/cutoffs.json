@@ -1,0 +1,61 @@
+{
+  "kernel_revision": "54d6aaf3d",
+  "fractional_bits": 90,
+  "tail_samples": 10,
+  "budgets": [
+    {
+      "target": "full width below 1e-4",
+      "absolute_radius_budget": "5e-5",
+      "coefficient_tail_half_budget_exact": "1/40000",
+      "samples": [
+        [
+          14500000000,
+          "2.50938914453530770e-5"
+        ],
+        [
+          14600000000,
+          "2.24120338850351839e-5"
+        ]
+      ],
+      "quantization_radius_strict_lower_bound_exact": "1093253243695777/12089258196146291747061760000",
+      "this_arm_exceeds_total_budget_at_90_fractional_bits": false,
+      "necessary_fractional_bits_for_this_arm_to_fit_half_budget": 62
+    },
+    {
+      "target": "20 significant digits",
+      "absolute_radius_budget": "19e-20",
+      "coefficient_tail_half_budget_exact": "19/200000000000000000000",
+      "samples": [
+        [
+          65000000000,
+          "1.30116252777344618e-19"
+        ],
+        [
+          66000000000,
+          "8.42348091962232087e-20"
+        ]
+      ],
+      "quantization_radius_strict_lower_bound_exact": "494210370437817/1208925819614629174706176000",
+      "this_arm_exceeds_total_budget_at_90_fractional_bits": true,
+      "necessary_fractional_bits_for_this_arm_to_fit_half_budget": 113
+    },
+    {
+      "target": "40 significant digits",
+      "absolute_radius_budget": "19e-40",
+      "coefficient_tail_half_budget_exact": "19/20000000000000000000000000000000000000000",
+      "samples": [
+        [
+          235000000000,
+          "1.00298289136368289e-39"
+        ],
+        [
+          236000000000,
+          "8.29206212337163199e-40"
+        ]
+      ],
+      "quantization_radius_strict_lower_bound_exact": "883588238055491/604462909807314587353088000",
+      "this_arm_exceeds_total_budget_at_90_fractional_bits": true,
+      "necessary_fractional_bits_for_this_arm_to_fit_half_budget": 181
+    }
+  ]
+}

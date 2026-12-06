@@ -1,0 +1,9 @@
+m=5 twice_s=6 cutoff=14600000000 terms=14600000000 small_primes=11371 large_primes=653087933 omega_max=10
+arm 0 twice_s=6 scale=1.7747156157281624e-9 sum=[+/- 4.49e-15] rounding<=4.482e-15 tail<=1.242e-11
+arm 1 twice_s=6 scale=1.7747156157281624e-9 sum=[0.0005524212775 +/- 4.96e-14] rounding<=9.309e-15 tail<=7.182e-13
+arm 2 twice_s=6 scale=1.7747156157281624e-9 sum=[0.0012956354761 +/- 4.03e-14] rounding<=1.902e-14 tail<=4.062e-14
+derivative order=0 t0=1 L=[-9.55610631400364050e-8,9.55610625411393377e-8]
+derivative order=1 t0=1 L=[-1.47205580952064612e-6,1.47205581874626449e-6]
+derivative order=2 t0=1 L=[1.99297367084782699e1,1.99297815493063055e1]
+large_trace_sha256=7157768e37b86abb0ab5d00a7033fdb60f7feec694c38a7e0e1ed06ab3ef64da
+certificate=direct.cert bytes=872 sha256=a1b45329ede79971ecfe687116d214f26038ca04a7f20e7a9b6fd1ea991b8baf

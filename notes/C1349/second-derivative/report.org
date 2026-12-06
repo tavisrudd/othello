@@ -1,0 +1,280 @@
+#+title: The ordinary second derivative of the symmetric fifth at the Fano fibre 3/2
+#+date: 2026-12-05
+
+* The value and the order of vanishing
+:PROPERTIES:
+:ID: org:01a24989-6788-702c-a783-71d4c3b7f3f8
+:ADDED: [2026-12-05 Sat 21:07]
+:END:
+
+/Imported inputs./ E is y²=x³−3024x−26136, the motivic centre is s=3
+and the calculation concerns the ordinary, uncompleted L-function of
+Sym⁵ E. The conductor is N=317499070821433344, the root number is +1
+and the six real gamma shifts are −2,−1,−1,0,0,1. The analytic
+continuation, functional equation and growth for this completion are
+used as in C1621. The good-prime coefficient bound is Deligne's.
+The three bad Euler factors and their provenance are in =sym5.local=.
+
+*L″(3) lies in [19.929758967898122,19.929759289886457]*, of full
+width below 3.22×10⁻⁷, on the imported analytic and local inputs.
+/Proved by enclosure arithmetic./ At M=14600000000, t₀=1, the native
+C1624 calculation directly gives [19.9297367084782699,19.9297815493063055],
+of full width below 4.485×10⁻⁵. This direct enclosure already isolates
+405/29³ in the finite period comparison. Recombining its finite moments
+with the M=20000000000 scalar certificate gives the tighter interval
+above. [[file:direct.json][Direct certificate check]] · [[file:refined.json][Rational refinement]].
+
+/Numerically checked./ The new evaluation covered 14600000000 terms.
+The checker regenerated the certificate byte for byte, confirmed all 210
+sampled mesh values against direct ball evaluations and independently
+proved all 653099301 good-prime traces by point orders. The three bad
+primes use the recorded Euler factors. At eight threads, nice +10, the
+value took 3235 s (peak 57425920 bytes) and the complete check took 7788 s
+(peak 57532416 bytes). Both exited zero under a 1 GiB cap. The 872-byte direct certificate
+has SHA-256 =a1b45329ede79971ecfe687116d214f26038ca04a7f20e7a9b6fd1ea991b8baf=.
+[[file:check_native.txt][Checker receipt]] · [[file:run-stats.txt][Resource record]].
+
+/Proved under those inputs./ Write g(s)=N^{s/2}γ(s) with
+γ(s)=∏Γ_R(s+μ). At 3, g is analytic and nonzero. The completed
+function gL is even about 3. Consequently, if L(3)=0 then L′(3)=0,
+and the positive lower bound on L″(3) gives *order exactly two*.
+If L(3)≠0 the order is zero. The separate scalar certificate gives
+|L(3)|<4.26×10⁻¹⁰ and includes zero. The companion reciprocity proof
+requires crystallinity at 29, where the actual monodromy has rank five.
+See [[file:../report--stage-2a.org][the reciprocity hypothesis check]].
+
+* Recovering the second moment from archived derivative records
+:PROPERTIES:
+:ID: org:01a24989-6788-702c-a783-71d35331ec88
+:ADDED: [2026-12-05 Sat 21:07]
+:END:
+
+/Proved under the same inputs./ The scalar and derivative truncations
+in the C1624 certificate use the same cutoff M and smoothing t₀=1.
+Let L_M,D_M be the certified finite sums for L(3),L″(3), respectively.
+Write S₂ for the one-arm coefficient sum with kernel
+K_{3,2}(n/√N), and R₂ for its tail beyond M. C1624's contour expansion
+gives L″(3)=4S₂/γ(3)+C L(3), with C=((log g)′)²−(log g)″ at 3.
+The same linear identity holds term by term before summing through M.
+Thus
+
+#+begin_example
+L″(3) = D_M + C (L(3) − L_M) + 4R₂/γ(3).
+#+end_example
+
+Both truncated endpoints already include the finite arithmetic and
+mesh errors. Interval subtraction of the certified scalar and its
+truncation is valid regardless of their correlation. The multiplier
+satisfies |C|<330. Indeed, the gamma recurrence and half-integer
+digamma and trigamma values give
+
+#+begin_example
+(log g)′ = ½ log N − 3 log(2π) − 3γ_E + 5/2,
+(log g)″ = π²/2 − 9/4.
+#+end_example
+
+Here N<2⁵⁹, log 2<0.7, log π>1, 0<γ_E<1 and 3.14<π<4 yield
+−7<(log g)′<18.05 and 0<(log g)″<8. Also γ(3)=1/(4π⁶).
+
+For completeness the checker bounds |4R₂/γ(3)| directly. Positivity
+of the gamma kernel and (log r)²/2 ≤ r¹⁶/16² for r≥1 give
+K_{3,2}(y) ≤ y⁻¹⁶γ(19)/16². At every prime, the normalized absolute
+coefficients are bounded by those of ζ(s)⁶, so |a_n|≤n^{5/2}d₆(n).
+Write a=33/2, b=a−1=31/2. Partial summation of d₆(n)n^(−a),
+discarding the nonpositive lower endpoint, gives
+
+#+begin_example
+|4R₂/γ(3)| ≤ (4/16²) [γ(19)/γ(3)] N⁸ a M^(−b)
+                 × Σ_{j=0}^5 binom(5,j) Σ_{i=0}^j (log M)^i / (i! b^(j−i+1)).
+#+end_example
+
+Here the C1621 divisor bound is
+Σ_{n≤x}d₆(n)≤x Σ_{j=0}^5 binom(5,j)(log x)^j/j!.
+Integrate each term against a x^(−a−1) on [M,∞). The gamma ratio is
+16!17!18!/(2⁴⁹π⁴⁸), by shifting the six gamma factors by eight.
+For both cutoffs log M<24 since M<2³⁴. The checker uses π>314/100
+and M^(−b)≤ceil(√M)/M¹⁶, leaving only integer and rational arithmetic.
+
+At the previously archived M=10¹⁰ the original direct enclosure was
+[19.9223413490,19.9371769088]. The propagated second-moment tail is
+at most 0.00000033344141895. Substituting the independent scalar at
+M=2×10¹⁰ already gives [19.929758635410063,19.929759622374516],
+of full width below 10⁻⁶. At M=14600000000 the propagated second-moment
+tail falls below 9.453×10⁻¹⁰. [[file:refined.json][All outward endpoints and error terms]].
+
+* What the precision decides
+:PROPERTIES:
+:ID: org:01a24989-6788-702c-a783-71d2f6bf41d0
+:ADDED: [2026-12-05 Sat 21:07]
+:END:
+
+/Imported finite search and conditional arithmetic normalization./
+The comparison uses q=L″(3)/(2ΩR) with the primitive real period and
+full-trace determinant. The imported comparison at Othello =97cfe2aee=
+encloses 2ΩR in [1200.1651738137228113450,1200.1651738137228113503].
+Its search enumerates positive reduced m/n of height max(m,n)≤10⁶.
+Write m=f i² and n=g j² with f,g squarefree. Impose
+fg∈29·{1,2,3,5,6,10,15,30} and 7∤n. These shape conditions are
+necessary under the hypotheses of that report's leading-term argument.
+[[file:../period-comparison/report.org][Period, regulator and height search]].
+
+/Proved finite exclusion./ Of the 31 candidates left by the archived
+coarse interval, only 405/24389=405/29³ survives. The checker compares
+each candidate times the entire 2ΩR interval against the derivative
+enclosure. In the refined enclosure q is in
+[0.016605846764048340,0.016605847032335024]. For 405/24389 the predicted L″ lies in
+[19.929759128892440,19.929759128892441]. The alternative 289/17400
+predicts [19.933777886906,19.933777886907]. Exact equality with the
+survivor would additionally require rationality and a sufficient
+arithmetic height bound, or a direct identity.
+
+* The frozen Stage 3 forecast
+:PROPERTIES:
+:ID: org:01a24989-6788-702c-a783-71d16ff9da42
+:ADDED: [2026-12-05 Sat 21:07]
+:END:
+
+/Proved pairwise comparison./ Recompute 2ΩR from the certified Ω
+interval at =97cfe2aee= and the separately recorded full-trace determinant
+R∈[231288910.339036595154,231288910.339036595155]. Division with the
+lower and upper positive endpoints in reverse order gives, from the
+*direct* certificate alone,
+
+#+begin_example
+q ∈ [0.016605828217084690, 0.016605865579298671].
+#+end_example
+
+Using Stage 3's frozen interval for 2ΩR gives the same outward endpoints.
+The direct derivative interval contains the frozen target band
+[19.929759128892,19.929759128893] for 405/29³ and is disjoint from
+[19.933777886906,19.933777886907] for 289/17400. The arithmetic
+preference therefore *passes the preregistered pairwise decision rule*.
+Neither the conditional Selmer-lattice identity nor rationality of q
+follows from this test. [[file:refined.json][Exact pairwise and quotient checks]].
+
+/Imported chronology and disclosure./ Stage 2 had published both bands
+and the local numerator agreement at =97cfe2aee=. The Stage 3 memo's
+author had already seen a draft of the refined comparison distinguishing
+the candidates. A fresh reviewer with access only to the three named
+Stage 2 sources independently favored 405/29³ at 01:01:35 UTC on
+6 December. Stage 3 records that the reviewer had seen the coarse interval only. Stage 3
+recorded that 405/29³ equals c₂₉/8 and permits dual saturation at five,
+whereas 289/17400 requires a residual index at five and finite groups
+at both 17 and 29. Both candidates satisfy the known arithmetic
+constraints. The memo assigned no probabilities. Its rule was committed
+at 01:04:36 UTC (=94dd972a1=). The retained production certificate
+has a 01:32:03 UTC file timestamp. Stage 3's disclosure establishes
+the reported review conditions. The later timestamp dates this direct
+output and leaves the memo author's earlier knowledge as disclosed.
+[[file:../stage-3/report.org][Stage 3 forecast, decision rule and original disclosure]].
+
+* Cutoffs for recognition and for high precision
+:PROPERTIES:
+:ID: org:01a24989-6788-702c-a783-71d0615a0976
+:ADDED: [2026-12-05 Sat 21:07]
+:END:
+
+/Numerically checked native upper bounds./ The command =tail= bounds
+the full derivative coefficient tail before a coefficient traversal.
+Each accuracy estimate below reserves half the allowable absolute radius
+for that tail, leaving half for the finite arithmetic. For d significant
+digits we use the conservative convention relative radius ≤10^(−d).
+L″>19 makes absolute radius 19×10^(−d) sufficient.
+
+| Target                 | Tail radius budget | Tested M below budget crossing | Tested M meeting budget |
+|------------------------+--------------------+--------------------------------+-------------------------|
+| full width <10⁻⁴       | 2.5×10⁻⁵           |                    14500000000 |             14600000000 |
+| 20 significant digits  | 9.5×10⁻²⁰          |                    65000000000 |             66000000000 |
+| 40 significant digits  | 9.5×10⁻⁴⁰          |                   235000000000 |            236000000000 |
+
+The sampled cutoffs bracket where the reported tail bound meets this
+allocation. A smaller cutoff could also suffice since the true tail
+can be smaller than its upper bound. Only the tail bounds were evaluated
+at the 20- and 40-digit cutoffs. [[file:tails.txt][Native tail survey]].
+
+/Proved precision limitation./ The current fixed-point accumulator has
+90 fractional bits. The kernel charges each arm M·2⁻⁹¹ in its radius
+budget. At the even centre the second moment has multiplier
+4/γ(3)=16π⁶. This arm alone therefore contributes a radius budget at
+least 16π⁶ M·2⁻⁹¹, before mesh, coefficient and spectral arithmetic.
+That budget increases with M. Binary64 certificate endpoints also limit
+the representable accuracy here. Reaching the high-precision rows
+requires higher-precision summation, kernel arithmetic and enclosure
+serialization as well as a sufficient cutoff. Just fitting the second
+moment's quantization allowance into the half-radius budget requires
+at least 113 and 181 fractional bits, respectively. [[file:cutoffs.json][Budget checks]].
+
+* Reproducibility
+:PROPERTIES:
+:ID: org:01a24989-6788-702c-a783-71cf50f683a1
+:ADDED: [2026-12-05 Sat 21:07]
+:END:
+
+The fast check runs from the Othello repository root, reads only the
+bundle and needs Python 3 standard-library rational arithmetic, Bash
+and coreutils.
+
+#+begin_src sh
+bash notes/C1349/second-derivative/replay.sh --check
+#+end_src
+
+For the native tail survey or full certificate generation and replay,
+use the C1624 FLINT-enabled release. The recorded executable was built
+from ergodis-private =54d6aaf3d= with FLINT 3.6.0 and has SHA-256
+=9f88ee9025baebee1a5285a005ede7abf4c4860658e8715c6e306e66f83148dd=.
+Build details are in its =notes/C1624/build-environment.sh= and
+=report--certified-derivatives.org= at =959b306a5=. On the production host:
+
+#+begin_src sh
+export ERGODIS_TOOLS="$HOME/.cache/ergodis/c1624-production-54d6aaf3d/ergodis-tools"
+export LD_LIBRARY_PATH=/nix/store/163bhc7ifqvqmyc6l7fgn540xv8yz53l-flint-3.6.0/lib
+bash notes/C1349/second-derivative/replay.sh --tails
+nice -n 10 choom -n 1000 -- bash notes/C1349/second-derivative/replay.sh --value
+nice -n 10 choom -n 1000 -- bash notes/C1349/second-derivative/replay.sh --traces
+#+end_src
+
+Run the two long steps one at a time. =--value= regenerates all dense
+bytes. The =--traces= step regenerates them again, samples the meshes against
+direct ball evaluations and proves the prime traces by point orders.
+
+For a guarded production run, use =bash notes/C1349/second-derivative/run-sequence.sh --run NEW_DIR= with a fresh directory name and the same binary environment.
+The process inside the guarded scope writes the final state after both
+receipts pass. It enforces the 1 GiB cap, zero swap, five hours per step,
+eight threads and nice +10. To recover after interruption, run
+=bash notes/C1349/second-derivative/run-sequence.sh --reconcile EXISTING_DIR=.
+This rechecks both resource records, the full certificate and native
+receipts without starting a coefficient traversal. The original launcher's
+state still read “running check” after the successful check. Reconciliation
+verified the retained evidence and changed it to “complete”. The guarded
+sequence was exercised with a fixture executable in a real memory-limited
+scope. The native arithmetic evidence comes from the original full run.
+
+Stable native transcripts omit elapsed times and normalize the output
+filename. The arithmetic checker reads the dense records directly and
+repeats the finite comparisons in exact fractions. The archive at
+ergodis-private =93a7aea2a= supplies =c1349-sym5.cert=, =value.json=
+and =check.json=. Othello =3ed491722= supplies the scalar certificate
+and local input. =comparison-input.json= is byte-identical to the
+named comparison at =97cfe2aee=. That revision also supplies the
+separately enclosed regulator in =regulator-input.json=, originating
+at =4ed2e72e4=. The pairwise targets in =forecast-input.txt= are
+byte-identical to =stage-3/expected.txt= at =94dd972a1=. =SHA256SUMS= and =BYTES= cover the
+scripts, inputs, results and report.
+
+* Mystery ledger (ej and tt)
+:PROPERTIES:
+:ID: org:01a24989-6788-702c-a783-71cec88bb57f
+:ADDED: [2026-12-05 Sat 21:07]
+:END:
+
+- /Settled./ The large original derivative width arose mostly from the
+  scalar tail propagated through its coefficient C. Separating that
+  moment made the recognition comparison possible even at the old cutoff.
+- /Settled on the specified finite set./ Multiplication by the entire
+  period-regulator interval distinguishes 405/29³ from all 30 competitors.
+- /Open./ An exact central zero and an exact leading coefficient are
+  separate arithmetic questions. A proof of even analytic order at
+  least two needs a vanishing argument at this fibre. To deduce the
+  exact quotient from finite recognition would require the arithmetic
+  hypotheses and a proved denominator or height bound. More digits
+  alone supply neither.
