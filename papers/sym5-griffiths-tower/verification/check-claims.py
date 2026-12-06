@@ -69,6 +69,13 @@ def main():
     for record in evidence.values():
         checked((ROOT / record["checksum_manifest"]).is_file() and
                 record["commands"] == ["bash verification/replay.sh"], "arithmetic evidence")
+    sizes = dict(re.findall(r"^\| [`]([^`]+)[`] \| ([0-9]+) \|$",
+                            (HERE / "README.md").read_text(), re.M))
+    manifest = (HERE / "arithmetic/SHA256SUMS").read_text().splitlines()
+    checked(set(sizes) == {line.split("  ")[1] for line in manifest}, "arithmetic inventory")
+    for filename, length in sizes.items():
+        checked((HERE / "arithmetic" / filename).stat().st_size == int(length),
+                "artifact size: " + filename)
     readme = (ROOT / "README.md").read_text()
     abstract = paper.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
     opener = readme.split("\nWe prove ", 1)[1].split("\n\n", 1)[0]

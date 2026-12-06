@@ -60,7 +60,7 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | Artifact | Bytes |
 |---|---:|
 | `independent_replay.out` | 160 |
-| `independent_replay.py` | 2638 |
+| `independent_replay.py` | 2637 |
 | `serre-level.json` | 761 |
 | `serre-level.py` | 1902 |
 | `tower23.json` | 1504 |
