@@ -49,6 +49,16 @@ The computed five-primary index cancels the remaining explicit factor of five. T
 
 From this directory, `make release-check` builds the manuscript, compares its PDF with a fresh pinned build, checks the portable finite certificates and runs the fast Green, analytic endpoint and arithmetic checks. The [verification guide](verification/README.md) covers dependencies, the full Green continuation and the native geometric replays.
 
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, exact computation, verification, and
+manuscript drafting and revision. The author checked the resulting arguments,
+computations, code, and cited sources, reviewed and edited all AI-assisted
+material, and assumes responsibility for all content. Ergodis was used for exact
+finite computations.
+
 ## Citation
 
 Tavis Rudd, *Finite Height Contributions of Two Fano Cycles on the Fifth Power
