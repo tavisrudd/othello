@@ -1,0 +1,66 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1357
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Fable + Tavis 2026-12-05: split the family theorem out of the heights note; stamp first
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a248e5-0b2f-7241-9ac0-2556c3b02ff0
+:ADDED: [2026-12-05 Sat 18:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 18:08]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1357 — Standalone family paper: Selmer rank >= 2 for Sym^5 across the Fano family (progression + density one), fast priority-stamp release
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a248e5-0b2f-7241-9ac0-25553f1c2d40
+:ADDED: [2026-12-05 Sat 18:08]
+:END:
+
+Tavis 2026-12-05: write the family theorem (heights note Prop 9.3,
+prop:family-selmer, C1356) as its own short paper and get it out and
+priority-stamped first. Depends only on Paper B (papers/sym5-fano-selmer),
+not on the heights draft. The heights note is frozen afterwards (176c2 only,
+u = 3/2 as a preliminary final section, k2 an open problem).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a248e5-0b2f-7241-9ac0-255496d3eb16
+:ADDED: [2026-12-05 Sat 18:08]
+:END:
+
+Allowed paths: papers/sym5-fano-family/ (new), notes/C1357/,
+papers/repositories.toml and lean/trust/papers.toml (registry entries for
+the new paper only). Heights note and Paper B read-only. No writes under
+~/src/math-papers (the supervisor materializes the mirror).
+
+Round 1 (priority stamp, fast): short paper with the progression theorem,
+the density-one bound with its error term and proof (self-contained, citing
+Paper B and Zywina), u = 3/2 as the worked example of the lower bound, the
+Bloch-Kato prediction of double central zeros as a remark. No novelty or
+priority claims (no ledger rows yet). Read papers/style-guide.md first;
+reuse the heights note's build/verification layout (Makefile release-check,
+verification bundles, .zenodo.json, README, claim ledger skeleton). Gate:
+release-check passes, export audit findings=0. Cold read may be skipped for
+this stamp round if status language is exact (Tavis rule).
+Round 2 (later): literature comparison with Buhler-Schoen-Top and
+Shnidman-Sweeting (audit, ledger rows), root-number data, cold read.
+
+* TODO Standalone family paper: Selmer rank >= 2 for Sym^5 across the Fano family (progression + density one), fast priority-stamp release
+:PROPERTIES:
+:ID: org:01a248e5-0b2f-7241-9ac0-25531ae3edc0
+:ADDED: [2026-12-05 Sat 18:08]
+:END:
+
+Outcome: papers/sym5-fano-family ready for first export.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
