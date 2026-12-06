@@ -170,15 +170,15 @@ def run_controls():
         if actual != expected:
             raise RuntimeError(f"expected {expected}, got {actual}")
 
-    print("H=10 forecast for R in [1, 2), using the rounded Stage 1 kappa.")
-    forecast = []
+    print("H=10 candidate values for R in [1, 2), using the rounded kappa.")
+    h10_values = []
     for mantissa in keys:
         exponent = octave_floor(KAPPA_REFERENCE / mantissa)
         q = mantissa * power_of_two(exponent)
         regulator = KAPPA_REFERENCE / q
         if 1 <= regulator < 2:
-            forecast.append((regulator, q))
-    for regulator, q in sorted(forecast):
+            h10_values.append((regulator, q))
+    for regulator, q in sorted(h10_values):
         print(f"q={q} R~{rounded_decimal(regulator, 12)}")
 
 
