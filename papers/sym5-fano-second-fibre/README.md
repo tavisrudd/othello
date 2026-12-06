@@ -1,5 +1,7 @@
 # A Second Leading-Term Comparison for a Symmetric Fifth Power
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283)
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_second_fibre.pdf) · [TeX source](sym5_fano_second_fibre.tex) · [Verification guide](verification/README.md)
@@ -38,7 +40,9 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *A Second Leading-Term Comparison for a Symmetric Fifth Power*, December 2026.
+Tavis Rudd, *A Second Leading-Term Comparison for a Symmetric Fifth Power*, draft, December 2026, DOI
+[10.5281/zenodo.24886283](https://doi.org/10.5281/zenodo.24886283). The repository
+is `tavisrudd/sym5-fano-second-fibre` on GitHub.
 
 ## License
 
