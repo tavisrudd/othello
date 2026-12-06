@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1376
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-06, from C1375 trust discussion
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-06 Sun 15:06]
+  Agent: opus-5.5-medium
+  Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+- Card state STARTED → DONE [2026-12-06 Sun 15:17]
+  Note: Report notes/C1376/report.md (bundle 54219e14a): symmetry and row relation forced; value at 23 derived from 97/653 rows via unit rows; no local forcing law; modular-unit conjecture open
   Agent: opus-5.5-medium
   Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
 :END:
@@ -41,10 +45,15 @@ supporting computation in a committed bundle, or records the finite set of
 explanations tested and why each fails. No paper edits; results enter a paper
 only through a later card.
 
-* TODO Explain what forces the detector value at 23 (Lambda_23(cl B) = (0,6) != 0): structural reason beyond computation
+* DONE Explain what forces the detector value at 23 (Lambda_23(cl B) = (0,6) != 0): structural reason beyond computation
 :PROPERTIES:
 :ID: org:01a24d64-a4b4-7118-8666-acafcd6fa914
 :ADDED: [2026-12-06 Sun 15:06]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-06 Sun 15:17] \\
+  Agent: opus-5.5-medium
+  Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
 :END:
 
 Fable sub-agent exploration; budget: two distinct approaches or about two hours.
