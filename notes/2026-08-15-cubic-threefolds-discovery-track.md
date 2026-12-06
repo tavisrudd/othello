@@ -393,3 +393,13 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Observed / musing:** (1) simultaneous Sym^3 rank >= 1 and Sym^5 rank >= 2 over the genus-zero modular curve for Gamma(2) cap Gamma_0(3), the common cover of the Legendre family and X_0(3); (2) a bad-reduction (tropical) detector for Fano cycles via the integral monodromy cokernel, noting no 7-adic leverage at multiplicative primes with component number prime to 7; (3) the scalar -I acting on Sym^5 V(-2) by -1 kills 7-primary global torsion when -I is in the Galois image.
 **Evidence:** OPEN
 **Status:** open lead
+
+### 2026-12-05 — Shnidman–Sweeting report L(Sym³E_u, 2) = 0 for every rational u they checked
+
+**Provenance:** Shnidman–Sweeting arXiv:2612.00332v1, §1, paragraph after Corollary C (cached pdftotext key `arXiv:2612.00332`, text lines 53–56): "Empirically, L(Sym3(Eu), 2) appears to vanish for all values of u ∈ Q that we have checked", for (u+3)y² = x(x−1)(x−u).
+**Was I looking for this?:** no — the C1357 adjacent-crown extraction asked only whether that paper or arXiv:2612.00336 gives Selmer rank two or Sym⁵ classes (`notes/C1357/adjacent-crown-extraction.md`).
+**Observed / musing:** their prediction is vanishing for 100% of u, but the data show it for every u checked. Universal vanishing over Q suggests a forced global sign −1 for Sym³ on that family, the Sym³ analogue of our sign computation for Sym⁵.
+**Gem signal:** a family-wide forced central vanishing would be an unconditional parity input and a natural Sym³ comparison for `prop:root-number`.
+**Cheapest discriminator:** PARI/GP `lfunsympow` root number of Sym³ on a few dozen u = a/b; constant −1 versus mixed signs.
+**Evidence:** OPEN (source's empirical remark, unchecked here)
+**Status:** open lead
