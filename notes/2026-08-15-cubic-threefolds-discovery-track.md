@@ -376,3 +376,12 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Why it may matter / strongest question:** a sign or Euler-factor slip at 7 would change the local factor any reproduction of the t = 6 case uses; confirm against the published erratum list before citing the table.
 **Evidence:** CHECKED (PARI, one computation; not independently replayed by the supervisor)
 **Status:** open lead
+
+### 2026-12-05 — programme-scale directions for the Sym^5 family theorem (Fable review)
+
+**Provenance:** Fable's review of the family paper (papers/sym5-fano-family), relayed by Tavis on 2026-12-05.
+**Was I looking for this?:** no — the reviews assessed the family theorem's standing; these are suggestions beyond it.
+**Observed / musing:** (1) a systematic reciprocity argument over many level-raising primes as a rank-two upper bound; (2) the generic rank of the normal-function group of the Sym^5 variation over the parameter line (Mordell–Weil analogue); (3) p-adic heights and a p-adic L-function for Sym^5; (4) why the construction lands on degree 2d+1 = 5, and Brill–Noether loci in Prym varieties as candidate threefolds for the seventh power; (5) identifying the cycles with diagonal cycles in the arithmetic Gan–Gross–Prasad setting for Sym^2 x Sym^3; (6) other Fano threefolds with surfaces of lines or conics; (7) a structural reason the involution-exchanged pair gives rank two.
+**Why it may matter / strongest question:** (1) would turn the inequality into the rank part of Bloch–Kato; (4)–(5) would free the method from the fifth power.
+**Evidence:** OPEN (suggestions, unverified)
+**Status:** open lead; cheap upgrades graduated -> C1358 (root numbers), C1359 (vanishing via reciprocity), C1360 (Griffiths)
