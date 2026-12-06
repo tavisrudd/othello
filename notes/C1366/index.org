@@ -1,0 +1,66 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1366
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1349 Stage 3 confirmed 2026-12-05; Tavis go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:ID: org:01a2498b-a353-7441-9cc5-41d3a7e6e232
+:ADDED: [2026-12-05 Sat 21:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 21:10]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+:END:
+#+title: C1366 — Short standalone note: a second leading-term comparison for Sym^5 at the fibre u = 3/2 (q = 405/29^3 predicted and matched), fast priority stamp
+#+date: 2026-12-05
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2498b-a353-7441-9cc5-41d24cb5805d
+:ADDED: [2026-12-05 Sat 21:10]
+:END:
+
+C1349 at u = 3/2 (E_{3/2}: y^2 = x^3 - 3024x - 26136): finite height matrix,
+R_{3/2} to ~21 digits, Omega_{3/2}, certified L''(Sym^5 E_{3/2},3) in
+[19.9297367084782699, 19.9297815493063055] (79178ba3e), so q in
+[0.016605828217084690, 0.016605865579298671], containing 405/29^3 and
+excluding 289/17400. The preference for 405/29^3 was recorded before the new
+digits (notes/C1349/stage-3, with its disclosure: the forecast author had seen
+a draft; a blind reviewer isolated to 97cfe2aee independently agreed). The
+material left the heights note at v0.16.0 and lives in notes/C1349.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2498b-a353-7441-9cc5-41d14a05b172
+:ADDED: [2026-12-05 Sat 21:10]
+:END:
+
+Allowed paths: papers/sym5-fano-second-fibre/ (new), notes/C1366/, notes/C1349/
+(read), papers/repositories.toml and lean/trust/papers.toml (registry entries for
+this paper only). Fast priority-stamp round: a short paper modelled on the
+heights note and family paper layouts (Makefile release-check, verification
+bundles with root-relative replay, .zenodo.json, README in house style with
+"We prove" where it proves, claim ledger skeleton, mandatory AI assistance
+disclosure in paper and README). Content: the comparison at u = 3/2 with every
+input labelled proved / imported / computer-assisted; the pre-registration and
+its disclosure stated plainly; what the match shows and does not (about six
+digits, not a proof of equality); the structural parallel with 176c2 (29 in the
+role of 11, 405 = 1620/4) stated as an observation. Cite the heights note and
+the family paper; depend on Paper B and the family paper only. No novelty claim
+without a ledger row. Gate: release-check passes; export audit findings=0.
+
+* TODO Short standalone note: a second leading-term comparison for Sym^5 at the fibre u = 3/2 (q = 405/29^3 predicted and matched), fast priority stamp
+:PROPERTIES:
+:ID: org:01a2498b-a353-7441-9cc5-41d055cdd1de
+:ADDED: [2026-12-05 Sat 21:10]
+:END:
+
+Outcome: papers/sym5-fano-second-fibre ready for first export.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
