@@ -53,3 +53,8 @@ Independence by sibling-prime local annihilation: the descending-point root mode
 have 493 points over F_529, so H^1 of Sym^5 T_7(-2) vanishes there.  Missing input:
 routine number-field form of Paper B's Step 7 (I1), smooth-locus membership of the
 tower parameters (I2), cold read of the Galois bookkeeping.
+
+Stage 2 (2026-12-05): proof written (notes/C1365/proof.md, Theorem thm:tower), cold
+read (notes/C1365/referee-stage2.md: minor revision, about 90% confidence, no fatal or
+serious gap), all referee points addressed.  Report section "Stage 2" in report.org.
+Theorem starts at N_0 >= max(3, l_0), l_0 a Serre level of the 3-adic image of E_w.

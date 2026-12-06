@@ -191,7 +191,9 @@ def main():
                 continue
             if (s + 27) * (s + 243) ** 3 - jt * s ** 3 == F2(0):
                 roots.append(s)
-        # multiplicity check at the backtrack root via derivative
+        # the quartic is monic of degree four: four distinct roots in F_529 means it is
+        # separable and split over F_529
+        assert len(roots) == 4
         return roots, back
 
     t0 = F2(-729) / F2(11)

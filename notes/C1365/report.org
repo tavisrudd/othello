@@ -195,7 +195,7 @@ is therefore bypassed rather than solved.
 
 | File          | sha256                                                           |
 |---------------+------------------------------------------------------------------|
-| tower23.py    | 1a909a1defc0faef275e4dd0aacb779633c35c3e5556d61cbbc6ecc7b05ffa38 |
+| tower23.py    | 322fd71890d941e1abc2aa1e96b4e708a2f09f19a23d9ca4c93bceb55a153693 |
 | tower23.json  | a939f30d410fea3f8573c8df1e9ed3fae2c4dc868179c51eca287a1853a5f5f7 |
 
 Replay: =python3 -I notes/C1365/tower23.py= (pure Python 3, no dependencies; under a
@@ -248,3 +248,100 @@ control are explained by the class group of −83 and the mod-7 image.
 Nothing logged: the incidental twist observation is a deliverable of this task, and the
 lane discovery log is outside the allowed paths.  Recommend the supervisor log the
 "sibling-prime local annihilation" template in the cubic-threefolds discovery track.
+
+* Stage 2 (2026-12-05): proof, cold read, response
+
+Persona routing: notes/2026-07-07-named-expert-personas-context.md has no entry for
+algebraic cycles or Galois cohomology; none loaded.  papers/style-guide.md read in full
+before drafting.  Ergodis: no new finite search arose; the only new computation
+(twist_check.py) is an exact point count, outside Ergodis's scope.
+
+** Status per task
+
+1. Step 7 at a place with completion Q_23: written as Lemma lem:local-23 in proof.md
+   (proved, resting on [B] Step 7, prop:sym5-projector, prop:independence,
+   lem:models and the specialization step of [F, lem:persistence]).
+2. Smooth locus: Lemma lem:smooth-locus, proved directly over the valuation ring O_v
+   (revised after the cold read, see below).
+3. Full proof: notes/C1365/proof.md, Theorem thm:tower, with a trust map, every input
+   labelled proved / imported (by LaTeX label) / computational / background.  The
+   493-point sibling model enters only through Lemma lem:sibling and Proposition
+   prop:nonvanishing(2); the prime bookkeeping is Proposition prop:moving.
+4. Cold read: referee-stage2.md.  Verdict *minor revision*; no fatal or serious gap;
+   about 90% confidence in the theorem as proved, the residual risk located in the
+   imported [B] certificates.  The referee's independent replay (different model of
+   F_529) is kept as independent_replay.py with its output.
+
+One change of statement against Stage 1: the theorem starts at N_0 ≥ max(3, ℓ_0),
+where 3^{ℓ_0} is a Serre level of the 3-adic image of E' = E_w.  Stage 1 overlooked that
+the sibling prime must be conjugate to the crater prime over all earlier fields; this
+needs the forward cubic to stay irreducible over the earlier Galois closures, which
+Lemma lem:transitive proves from Serre's open image theorem for N ≥ ℓ_0.  The
+infinite-dimensionality is unaffected; only the first index is inexplicit.
+
+** Response to the referee
+
+- Major 1 (openness over Z_(23)): accepted.  The Z_(23)-scheme argument is replaced
+  by a direct argument over O_v ≅ Z_23 (smooth special fibre ⇒ smooth model; an open
+  subscheme of a flat O_v-scheme meeting the special fibre meets the generic fibre),
+  as [F] does at u = 7.  No relative Fano scheme over a 2-dimensional base is used.
+- Major 2 (moduli identification): accepted.  §3 now states the degree-one argument
+  for t ↦ (E_t, ker φ̂_t), Galois-equivariance, the Fricke formula, and the non-CM
+  exclusion of j = 0, 1728.
+- Major 3 (single certificate): accepted.  A trust-boundary paragraph follows the
+  theorem statement.
+- Minors: β_N now carries Π explicitly with the ±1 ambiguity of ι noted (1); χ removed
+  from lem:torsion-free (2); lem:local-23 hypothesis is "completion Q_23" (3); t_N is a
+  root of the global irreducible factor containing X − a (4); the replay argument says
+  why 493 or 567 are the only possible orders, with fixed sample points (5);
+  tower23.py asserts four roots and the stale comment is gone (6); E' = E_w named and
+  the level called ℓ_0 (7); finitely many β_n and τβ_n over C (8); Z_(7) coefficients
+  stated (9).  lem:local-h1 is labelled "reproved".  Notation collisions resolved
+  (ℓ_0, H, x, 𝒦, θ, Ā_9), Q_{23^2} replaces Q_529, the [SS] comparison now names
+  Nori's eigenspace lemma and the degree-one-prime norm computation, and a generality
+  remark is added.
+- Declined: none.  Computing ℓ_0 explicitly is left as a queue candidate (below).
+
+** Stage 2 bundle
+
+| File                    | sha256                                                           |
+|-------------------------+------------------------------------------------------------------|
+| proof.md                | 5c0db0ddfc445c243ae7bfa18ccdcf465496b3c64cbbec60686df403ee68a6b5 |
+| tower23.py              | 322fd71890d941e1abc2aa1e96b4e708a2f09f19a23d9ca4c93bceb55a153693 |
+| tower23.json            | a939f30d410fea3f8573c8df1e9ed3fae2c4dc868179c51eca287a1853a5f5f7 |
+| twist_check.py          | bb0bb63738d8f19bf87d1869649396ffec4e5a1e0c949bafe0647b6bf06402c4 |
+| twist_check.json        | 7838a80cc7950e7b9107901749a2df2815cfbf5840bb3c86b3a571d4b788cc9e |
+| independent_replay.py   | 161fe43a178ddf6307065e40b7a7d57e1a0be9168a003c320bb541e3f4cc55a2 |
+| independent_replay.out  | 08f6c26b8e9cec6565d134b4ad1facb8e9ab9911def1baab87119ac039074ac3 |
+
+Replay: python3 -I notes/C1365/tower23.py; python3 -I notes/C1365/twist_check.py;
+python3 -I notes/C1365/independent_replay.py > independent_replay.out.  Pure Python 3,
+each under a few seconds.
+
+** ej + tt closeout (Stage 2)
+
+- ej (done, cheap): twist_check.py locates the 493-point twist.  At both siblings the
+  quotient model E_{t'} also has 493 points (the family isogeny is defined over
+  F_23(t')), while R_13, with the same j-invariant, has 567 points over F_529: the
+  forward-step twist class δ(13, t') between the family models is a nonsquare in F_529.
+- ej (queue candidate): compute ℓ_0 for E_w from its 3-adic image (mod-9 image check
+  or a database lookup), making N_0 explicit, plausibly N_0 = 3.
+- ej (queue candidate): the generality remark is a template for density-one fibres of
+  the family paper; a Stage 3 could state it uniformly over u.
+- tt: whether the span of all Galois conjugates of β_N has dimension growing with the
+  degree (polynomial rather than logarithmic growth) remains open; prop:moving proves
+  only non-invariance.
+- tt: the referee's residual risk sits in the [B] certificate at 23; an independent
+  recomputation of Λ_23(cl B) by a second route would remove it.  [B] lists four
+  controls; whether one of them reaches Λ_23(cl B) by a second route was not checked
+  here.
+
+** Mystery ledger (Stage 2 update)
+
+1. Twist at the siblings: sharpened, not explained.  The 493-point model is forced by
+   δ(13, t') being a nonsquare in F_529 (twist_check.py).  Gap: a closed formula for
+   the forward-step twist class δ(t, t') on the correspondence over X_0(3), comparable
+   to the Fricke twist 9(5z−729)/(z^2(z−5)) of [B, lem:models].  Owner: queue candidate.
+2. The 27-point twist at t̄_2 = 13 on the crater: same gap, same owner.
+3. Growth rate of the conjugate span: open, as above.
+4. The Serre level ℓ_0: not a mystery, an uncomputed constant; queue candidate.
