@@ -1,0 +1,157 @@
+#+title: C1370 t=2 — absolute geometric local frames
+#+date: 2026-12-06
+
+* Scope and normalization
+
+All orders use v_p(p)=1 and the C1354 E4/E5 rational frame for the
+divisor D before its factor 1/24. No analytic run, ratio, period,
+derivative or candidate evaluation enters this file or frames.py.
+The geometric constants imported from C1354 report-stage2f.org are
+the E7 disk orders -3072 and zero. At seven the answer below is
+independent of the value of E8's component constant m.
+
+At t=2, a=13/3 and a'=-22/3. The exact cusp factors are
+
+| quantity | value |
+|----------+-------|
+| a-2 | 7/3 |
+| a+2 | 19/3 |
+| a+1 | 16/3 |
+| a'-2 | -28/3 |
+| a'+2 | -16/3 |
+| a'+1 | -19/3 |
+
+* Two: the reciprocal E7 good disk
+
+Write t=2(1+2h). At the target h=0 and
+
+  b=(1+3h+3h^2)/(1-t^2)=-1/3,
+  a'=-2+16b, a=-1-16b.
+
+Both b and 1-t^2=-3 are dyadic units. Thus the two smooth proper
+source models and good elliptic models of C1354 E7 apply, with
+source labels exchanged. Their discriminants reduce to b^4 and b;
+the abscissa maps extend, and the generic degree-four isogeny
+extends between the good abelian schemes, including characteristic
+two. Pair images miss the generic special target cube, so the
+arithmetic scalar orders specialize unchanged to h=0. The diagonal
+orders are consequently zero for A and -3072 for B'.
+
+Deck t->-t sends h->-1-h and fixes b and the A good model. It
+preserves the generic vertical valuation and negates F_AB by E5;
+hence that valuation is zero. The same absence of horizontal
+support carries zero to the target. This is E7's common-model
+argument, not an inference from deck symmetry at one rational
+point. The core-law argument in t4-3/dyadic.org is not needed:
+these targets are exactly depth-four boundary disk points, where
+the strict interior core inequalities would not suffice.
+
+* Seven: tame ramification through the balanced crossing
+
+Both a and a' reduce to 2. On E8's cover choose
+
+  s^2=a-2=7/3, s'=-2is, i^2=-1.
+
+Then s'^2=-28/3 and t=i s'/s=2. Adjoining i is unramified;
+adjoining s is tame of ramification index two. Extended valuations
+still satisfy v_7(7)=1, so v_7(s)=v_7(s')=1/2. The regular surface
+coordinates of E8 are
+
+  X=s(1+t)=3s, Y=s(1-t)=-s, XY=-7.
+
+Both X and Y have order 1/2: the target trait passes through the
+crossing, rather than selecting either strict component with the
+other coordinate a unit. The E6(1) good double-conic source models
+extend there because seven is tame and their eight branch points
+are simple. The normalized elliptic schemes are good and their
+isogeny multiplier (s'/s)(-2/t)=2i is a unit. At the generic good
+target cube E8 therefore gives
+
+  F_AB=X^m Y^(-m) times a unit.
+
+Its mean order is m/2-m/2=0. This explicitly uses the crossing
+unit statement; an ordinary t-line Gauss calculation would lose
+the component information. Each diagonal has arithmetic order
+zero by E6's good-cover anchor calibration at a=2. Thus all three
+seven-adic orders vanish despite the ramified traits.
+
+* Three, nineteen, and other odd primes
+
+At three, v_3(1/a)=v_3(1/a')=1. The E6 infinity charts have unit
+nodal smoothings and Tate width one; E4's constant horizontal
+order 2304 therefore gives that mean for each diagonal. Both
+source loops are killed by the signed projector in the mixed
+profile, and the arithmetic scalar is zero by E6. The local
+t-line branch is t+1, not t-1. Its map to either infinity
+parameter has unit linear coefficient at this prime.
+
+At nineteen put T=a+2=-(a'+1). Both have depth one. The t-chart
+is étale: da/dt=-14t/(t^2-1)^2=-28/9 is a unit at nineteen.
+The K4 and two-conic source charts have common boundary T up to
+sign, unit smoothings, and elliptic widths four and one. E6 gives
+zero arithmetic and neutral horizontal orders. E3's K4 profile
+has mean -576 for A, while the B' banana profile has mean zero.
+Its loop symmetry also makes the mixed profile zero (E5).
+
+Outside 2,3,7,19 all the displayed cusp factors are units and
+the ordinary smooth comparisons of E6 apply. The complete table
+is therefore
+
+| p | AA | B'B' | AB |
+|---+----+------+----|
+| 2 | 0 | -3072 | 0 |
+| 3 | 2304 | 2304 | 0 |
+| 7 | 0 | 0 | 0 |
+| 19 | -576 | 0 | 0 |
+
+Every other prime contributes zero. At nineteen the K4 neutral
+order zero is distinct from its mean -576; at infinity a constant
+profile retains the nonzero horizontal frame scalar 2304.
+
+* Independent signed E4 correction
+
+E4 gives D(x)=-288 log|(x+1)/3|+192 log|(x+2)/4|.
+The correction to minus the analytic Xi potential is -D plus
+mean/24; the mixed correction is mean/24. Here the exact four
+arguments are
+
+  (a+1)/3=16/9, (a+2)/4=19/12,
+  (a'+1)/3=-19/9, (a'+2)/4=-4/3.
+
+Factoring these directly gives
+
+  AA: 1536 log 2 -288 log 3 -216 log 19;
+  B'B': -512 log 2 -288 log 3 +288 log 19;
+  AB: 0.
+
+frames.py independently assembles the same coefficients by exact
+rational valuations and asserts these three rows. The subsequent
+B'B' transfer factor 64 and the division of all entries by four
+for C are separate conventions, unchanged from C1354.
+The machine artifact records square_class_multiplier=19 and
+excluded_primes=[2,3,7]; this records the registered test's metadata,
+not a numerical or arithmetic conclusion from that test.
+
+* Replay and trusted boundary
+
+From /home/tavis/src/othello run:
+
+  uv run --no-project python notes/C1370/t2/frames.py --check
+
+Regenerate with the same command without --check, redirecting its
+stdout to notes/C1370/t2/frames.json. Only the Python standard
+library is used. The exact arithmetic validates signed assembly
+and JSON consistency, not the imported geometric theorems. The
+manual factorization above is the independent assembly check.
+Script/output SHA-256 hashes and byte counts follow below.
+
+| file | bytes | SHA-256 |
+|------+-------+---------|
+| frames.py | 1754 | f74c0c8e4cb58d762fd1dcd782f63382079b4fa37e8d7316ddb1f0a31323c8ba |
+| frames.json | 531 | 0a71aad02cc893cd190edd38ea770878159b6a4dca45e0862b87a6a9105d975a |
+
+Sources: C1354 report-stage2e.org E3 (Tate profiles), E4 (diagonal
+normalization), E5 (mixed normalization and symmetry), E6
+(arithmetic models and anchor calibration), E7 (dyadic models),
+E8 (seven crossing); report-stage2f.org §§2–4 (absolute disk
+constants); C1370 t4-3/dyadic.org (strict core versus boundary).

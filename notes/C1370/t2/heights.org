@@ -1,0 +1,42 @@
+#+title: BST t=2 local and archimedean height inputs
+#+date: 2026-12-05
+
+The timestamped registration is fb0ae8faa. The direct and reciprocal
+parameters are 13/3 and −22/3. The local orders and the specialization
+arguments at 2,3,7,19 are in frame-proof.org. In particular the mixed
+arithmetic order at 7 is zero because the target has v_7(X)=v_7(Y)=1/2
+on the tame quadratic crossing XY=−7. The order on either strict
+component alone would give an incorrect specialization. Native SMT and
+main-session Evolve verify the valuation labels on the 40 unit residues
+modulo 49 outside the two deeper ±1 disks. The geometric proof uses
+the common good model and C1354 E8.
+
+In the order AA, B'B', AB, the signed corrections to the negatives
+of the Xi potentials are 1536 log 2−288 log 3−216 log 19,
+−512 log 2−288 log 3+288 log 19, and zero. Apply the degree factor
+64 to the second diagonal and divide every entry by four to pass to
+the projected half-difference frame. The two Green routes on each
+pair agree using the same C1354 majorants. Full enclosures, exact
+dyadic endpoints, shared-source hashes and coordinate matrix are in
+green.json. The independent 2-isogeny period calculation uses target
+roots −21,0,112 and the primitive conjugation eigenlattice; the
+resulting Ω starts 0.0499605583350768388858909740320621983.
+The exact AGM certificate is checked against independent PARI periods.
+
+Reproduce from the repository root:
+#+begin_src sh
+python3 -I notes/C1370/t2/frames.py --check
+python3 -I notes/C1370/t2/crossing-control.py | cmp - notes/C1370/t2/crossing.json
+PERIOD_ONLY=1 STACK_BYTES=32000000 nix shell nixpkgs#pari --command gp -fq notes/C1370/t2/pari-check.gp
+python3 -I notes/C1370/t2/period.py --check --pari notes/C1370/t2/period-pari.out
+out=$(mktemp)
+timeout 890s nice -n 10 uv run --offline -q --with python-flint==0.9.0 python notes/C1370/green.py --t 2 --output "$out"
+cmp "$out" notes/C1370/t2/green.json
+rm "$out"
+#+end_src
+
+The canonical rational and interval computations use Python and
+python-flint for the AGM/ODE operations unavailable in the native
+symmetric-power and Evolve tools. Native Ergodis is used for the L-value.
+The frame constants and their archimedean normalization are imported
+from C1354, with the new balanced-trait computation proved here.
