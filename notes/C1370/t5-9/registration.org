@@ -1,0 +1,37 @@
+#+title: Registered symmetric-cube comparison at BST t=5/9
+#+date: 2026-12-06T06:12:07+00:00
+
+The target is the direct a=−65/8 fibre, minimal model [0,1,0,−3232,57620],
+and the reciprocal parameter is a'=41/8. Δ=672959809536>0. Use primitive
+conjugation eigenperiod magnitudes u_+,u_- for the minimal differential
+dx/(2y) and DW Proposition 3.3(1): Ω=2u_+u_-³/(2π).
+Here the primitive imaginary period generates the imaginary sublattice
+of a rectangular period lattice. The degree-four transport goes from
+the reciprocal fibre into the direct one. Use the absolute regulator R
+of the same two projected half-difference cycles as at t=2 and test
+q=L''(2)/(2ΩR).
+
+Register all coprime positive pairs n,d with n,d≤100000000. Report every
+reduced n/d in the closed certified interval and the minimum denominator
+of any fraction there. Separately record sign/singularity or an unresolved
+absolute frame. All matches remain in the primary list regardless of
+the secondary outcome. The independent 100-decimal PARI check is numerical.
+
+Secondary test, conditional on the same global Sha, torsion, index and
+good-prime assumptions as before: 133q has even valuation at each
+prime outside 2 and 3. C1351 gives split I1, I8, I1 at 3,7,19; all
+prime-to-p minors in local-factors.json are supported at 2,3. DW
+Proposition 4.2 gives multiplicative diagonal exponents −1 at 7 and
+19. Although the wild Kodaira symbol at 2 is I3*, the recorded
+j=1823652903746/328593657 has v₂(j)=1, so reduction is potentially
+good. DW Lemma 4.5(3) covers auxiliary primes greater than three here.
+Alternatively, conductor exponent four gives nontrivial wild inertia:
+in the finite 2-subgroup of SL₂ at an odd auxiliary prime, the unique
+involution is −I. Its odd symmetric cube has zero invariants; averaging
+over wild inertia is exact. The dyadic diagonal is unrestricted.
+
+The first three comparison results, BST's rounded derivative, cost,
+reduction data and the forward/reciprocal period conventions were known.
+Neither the regulator nor the ratio at this target has been evaluated.
+Reproduce the local table with python3 -I notes/C1370/t5-9/local-factors.py.
+DW citations refer to the published version and hash in t2/registration.org.

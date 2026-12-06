@@ -1,0 +1,24 @@
+[
+  {
+    "prime": 3,
+    "thickness": 1,
+    "off_diagonal_by_shear": [
+      2
+    ]
+  },
+  {
+    "prime": 7,
+    "thickness": 8,
+    "off_diagonal_by_shear": [
+      192,
+      48
+    ]
+  },
+  {
+    "prime": 19,
+    "thickness": 1,
+    "off_diagonal_by_shear": [
+      6
+    ]
+  }
+]
