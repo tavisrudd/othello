@@ -1,0 +1,3 @@
+PARI/GP 2.17.3 (nix shell nixpkgs#pari) for local.gp; sympy 1.14.0 via uv for tamagawa.py, frames.py (Python 3.14.3)
+Replay: nix shell nixpkgs#pari --command gp -q local.gp </dev/null ; uv run -q --with sympy python tamagawa.py ; uv run -q --with sympy python frames.py
+All run in seconds, under 200 MiB.
