@@ -1,0 +1,16 @@
+[
+  {
+    "case": "t6",
+    "unique": "1/13440",
+    "minimum_denominator": 13440,
+    "scaled": "1/384",
+    "separation_bound": "1/10000000000000000"
+  },
+  {
+    "case": "t4-3",
+    "unique": "1/2496",
+    "minimum_denominator": 2496,
+    "scaled": "1/192",
+    "separation_bound": "1/10000000000000000"
+  }
+]

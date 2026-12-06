@@ -214,3 +214,12 @@ torsion point was selected by fitting an observed ratio. In particular
 the two signs of the mixed deck do not by themselves prove an order
 at a single rational point. The axis exclusion on the entire disk
 is the additional specialization input.
+
+The outgoing slopes of a scalar rational function at the central
+Gauss point sum to zero when its divisor is supported in the three
+deleted disks (degree of a principal divisor). Consequently
+s_inf=2304. The whole open-domain order is
+3072−768 r_1−1536 r_2+2304 r_inf. In particular its limiting generic
+order at the infinity boundary is 12288: the same norm-continuity
+argument applies there, since v(j)=0 at its generic point. This
+consequence uses no third BST case.

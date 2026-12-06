@@ -1,0 +1,8 @@
+m 3
+conductor 3796416
+root_number 1
+gamma -1,0,0,1
+bad 2 1
+bad 3 1,-1
+bad 13 1,-1
+provenance BST t=4/3; PARI lfunsympow, C1351; wild inertia at 2 contains -I on H1, so no Sym3 invariants; split multiplicative at 3,13.

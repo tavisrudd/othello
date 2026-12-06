@@ -1,0 +1,9 @@
+m=3 twice_s=4 cutoff=100000 terms=100000 small_primes=65 large_primes=9527 omega_max=6
+arm 0 twice_s=4 scale=5.13231262195792e-4 sum=[+/- 4.77e-16] rounding<=4.735e-16 tail<=2.615e-32
+arm 1 twice_s=4 scale=5.13231262195792e-4 sum=[0.03921647050625 +/- 4.17e-15] rounding<=8.963e-16 tail<=5.905e-34
+arm 2 twice_s=4 scale=5.13231262195792e-4 sum=[0.10753945887540 +/- 3.44e-15] rounding<=1.452e-15 tail<=1.318e-35
+derivative order=0 t0=1 L=[-5.83734082181063078e-14,5.90755483615963633e-14]
+derivative order=1 t0=1 L=[-2.21214211687538352e-13,2.18584978725555702e-13]
+derivative order=2 t0=1 L=[2.66751857275224538e1,2.66751857275245641e1]
+large_trace_sha256=af35dc336bf4dfc6dfe4e82db5cd47a54820979d1caf6f484c5c858d5778cd02
+certificate=sym3.cert bytes=872 sha256=7813e7b460606c9c5af67d0988e0576d79b3796ea538ed41092d84db011c1d87

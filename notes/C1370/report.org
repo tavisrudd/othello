@@ -1,6 +1,26 @@
 #+title: Two further Buhler–Schoen–Top symmetric-cube comparisons
 #+date: 2026-12-05
 
+* Two-case outcome
+
+Each certified interval isolates one fraction in its timestamped list.
+Both conditional square-class tests pass. Exact equality of the ratios
+to these fractions remains open.
+
+| BST t | registration | unique candidate | conditional test |
+|-------+--------------+------------------+------------------|
+| 6     | dd9506bbd    | 1/13440          | 35q = 1/384     |
+| 4/3   | 52cbdbf1c    | 1/2496           | 13q = 1/192     |
+
+The supersingular dyadic calculation for the second case was committed
+at db88a29e0 before evaluating its ratio. Replay both cases separately
+from the repository root:
+#+begin_src sh
+bash notes/C1370/replay.sh t6
+bash notes/C1370/t4-3/verify.sh
+python3 -I notes/C1370/audit.py | cmp - notes/C1370/audit.json
+#+end_src
+
 * Cost ranking before evaluation
 
 C1351's exact conductor and reduction records give the following order.
@@ -67,6 +87,20 @@ The reciprocal diagonal is multiplied by 64, and conversion to the
 half-difference pair divides all entries by four. The calculation
 uses projected cycles and does not require a Mordell–Weil rank assertion.
 
+For comparison to BST's cycles one can check P_*Ξ=6Π Ce in rational
+Chow for both targets without computing E(Q). In the notation of
+C1354 Stage 2c §2, Q=⊗(π₀+π₁) on the odd class Ξ keeps only (111)
+and permutations of (100). The latter have CH²(h¹(E))=0. On (111)
+the sign-change component of the 48-element projector cancels the
+three slot inversion signs, leaving the alternating projector of S₃.
+The trivial permutation summand vanishes by the odd finite
+dimensionality of h¹ of an elliptic curve (its third geometric
+symmetric power is zero). The other two representations are the sign
+and standard summands. T=1+τ+τ² for a 3-cycle τ acts by 3 on the sign
+summand and by zero on the standard summand. Hence P=TQ gives
+3ΠΞ=6Π Ce; the isogeny in the reciprocal slot commutes with these
+operators. This uses the Chow–Künneth and Kimura inputs of C1354.
+
 Certified computation: two upper-half-plane Green paths enclose the
 same potentials, using the C1354 Cauchy majorants. This is a path
 control with shared integration code. The period uses a normalized
@@ -85,3 +119,102 @@ are those frozen in the registration. No analytic vanishing is proved.
 Full replay from the repository root: =bash notes/C1370/replay.sh t6=.
 The case manifest pins inputs and receipts. Quantities are in the
 minimal Néron differential; no fitted scalar enters the test.
+
+* t=4/3 result
+
+Registration 52cbdbf1c precedes every ratio evaluation. The separate
+commit db88a29e0 fixes the absolute frame computation before the test.
+For the minimal target [0,1,0,8,−448] the native symmetric cube
+certificate gives L''(2) in [26.6751857275224538,26.6751857275245641].
+Its independent checker replays the certificate and proves 9,589 good
+traces; the bad reciprocals at 2,3,13 are 1,1−T,1−T. The 100-decimal
+PARI derivative is 26.67518572752350434850279584322037934691….
+Only the additional numerical functional-equation check was reduced
+to 50 decimal digits after a 100-digit check hit the configured PARI
+stack limit. The final FE residual has binary logarithm −193.
+
+** Registered tests
+
+The primitive period is 0.47638971317066523341097374323617326242….
+The certified height determinant is 69881.088670827493535553657374668919617
+± 5.73e-34. The q enclosure [0.0004006410256410 ± 4.16e-17]
+contains exactly one registered rational, 1/2496. Its denominator is
+also the least possible in the interval. The secondary test passes:
+13/2496=1/192 has even valuations outside 2 and 3. Neither registered
+test failed. Substitution of the numerical PARI derivative gives
+[0.00040064102564102564102564102564102564103 ± 7.25e-42].
+The finite-list statements are proved by outward arithmetic and exact
+continued fractions; equality with the unique candidate is numerical.
+
+** Absolute height at two
+
+The ordinary good charts of C1354 do not contain the supersingular
+target. A direct transfer of the old constants leaves a specialization
+gap, described in t4-3/frame-odd.org. A different argument closes it.
+At dyadic parameters outside the three deleted cusp disks, the cyclic
+biquadratic relations force each reduced source point in the good
+elliptic cube to have at most one nonidentity coordinate. Signed
+pair sums therefore avoid every triple of nonidentity 3-torsion
+points. Their product evaluation of the normalized rational frame
+computes its arithmetic Gauss order throughout this domain. Factoring
+the scalar rational function gives an affine dependence on each cusp
+depth. The unit anchor and two imported depth-four boundary orders fix
+the needed slopes. A finite function-field norm proves continuity at
+those boundaries. The mixed scalar is zero on the t-disk by the same
+avoidance and the deck identity. These arguments give (1536,0,0)
+at 2 in full-divisor units (AA,B'B',AB). See t4-3/dyadic.org.
+
+At 3 the reciprocal source contributes −576 at its four-line cusp;
+at 13 the direct source contributes −576. The mixed order at 7 is
+−3072 on the same strict component. Combining each mean/24 with
+the horizontal frame yields corrections 1024 log 2−216 log 13,
+−504 log 3+288 log 13, and −128 log 7, in that order. The exact pair
+is in the same half-difference frame and orientation used at t=6.
+The two Green routes overlap at every pair. The normalized 2-isogeny
+and bounded rational AGM give the primitive period, checked by PARI.
+
+Status: proved relative to the C1354 geometric and analytic inputs
+identified in the first case. Certified computation gives the
+enclosures; PARI and candidate equality are numerical, and the global
+square-class interpretation is conditional. The full replay is
+=bash notes/C1370/t4-3/verify.sh=. Native Ergodis supplies the derivative,
+trace proof and a finite SMT check of the strict inequality at two;
+main-session Evolve agrees on all 50 bounded control labels. Exact
+rational polynomial identities and the endpoint proof treat the full
+open interval. No large new kernel or symbolic elimination was needed.
+
+* Extra juice and Tao closeout
+
+A torsion test only at the rational target would leave its absolute
+frame undetermined. Using the same Galois-stable set over every
+geometric point in the open domain confines the zeros and poles of
+one scalar rational function to three disks. Its principal divisor
+has degree zero, so the unused third outgoing slope is forced to
+be +2304. The resulting full order law and its infinity-boundary
+prediction are in t4-3/dyadic.org. This is a consequence of the two
+case computations and their proof; no additional case was tested.
+
+** Mystery ledger
+
+| Question | Status and precise remaining evidence |
+|----------+----------------------------------------|
+| Does the same dyadic frame work on an ordinary disk and inside the supersingular region? | Settled: the generic boundary values are the limiting values of a varying affine order, giving 1536 for the direct second target. |
+| Can the dyadic mixed deck symmetry specialize across the second target? | Settled by avoidance for both sources on the whole t-disk and the degree-four isogeny on good reductions. |
+| Are the two observed fractions the exact leading-term ratios? | Open. Intervals isolate them in the frozen list. An arithmetic leading-term theorem with the global index, torsion and Sha factors is missing. |
+| Does the symmetric cube vanish exactly at the center in these two examples? | Open here. The second derivatives are nonzero, and BST classified the order empirically. Small central enclosures and root sign +1 do not settle central vanishing. |
+| What about the other BST rows? | Outside the two-case stop. The cost ranking remains available to the supervisor; none of those ratios was evaluated. |
+
+The two accepted candidates are unit fractions. A second exact check
+takes reciprocals of the dyadic intervals: each contains one integer
+denominator and the upper ratio endpoint is below 1/(d−1). Thus no
+positive fraction can have a smaller denominator, independently of
+the continued-fraction recursion. Replay
+=python3 -I notes/C1370/audit.py | cmp - notes/C1370/audit.json=.
+The native program fingerprints on the build host are in engine.sha256.
+
+Both full replay commands above completed successfully from the repository
+root, including byte comparison of the native certificates, independent
+trace verification, independent PARI output, exact AGM intervals,
+two-route Green outputs and registered-test JSON. Both manifests and
+byte-size inventories check. See comparisons.sha256 for the two bundles
+and this consolidated report.

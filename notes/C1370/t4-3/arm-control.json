@@ -1,0 +1,469 @@
+{
+  "evaluation": {
+    "first_false": 3,
+    "first_mismatch": null,
+    "maximum_score": 1,
+    "minimum_score": 0,
+    "outcome_hash": "754c586cd519cf50d63177b767a41de4523b0833745172b47a4fa5b60eed48ec",
+    "output": "predicate",
+    "rows": 50,
+    "weighted_correct": 50,
+    "weighted_false_negative": 0,
+    "weighted_false_positive": 0,
+    "weighted_rows": 50,
+    "weighted_true": 39
+  },
+  "rows": [
+    {
+      "expected": true,
+      "id": 0,
+      "values": [
+        1,
+        4
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 1,
+      "values": [
+        2,
+        4
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 2,
+      "values": [
+        3,
+        4
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 3,
+      "values": [
+        4,
+        4
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 4,
+      "values": [
+        5,
+        4
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 5,
+      "values": [
+        1,
+        8
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 6,
+      "values": [
+        3,
+        8
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 7,
+      "values": [
+        5,
+        8
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 8,
+      "values": [
+        7,
+        8
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 9,
+      "values": [
+        9,
+        8
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 10,
+      "values": [
+        1,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 11,
+      "values": [
+        2,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 12,
+      "values": [
+        4,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 13,
+      "values": [
+        5,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 14,
+      "values": [
+        7,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 15,
+      "values": [
+        8,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 16,
+      "values": [
+        10,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 17,
+      "values": [
+        11,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 18,
+      "values": [
+        13,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 19,
+      "values": [
+        14,
+        12
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 20,
+      "values": [
+        1,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 21,
+      "values": [
+        3,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 22,
+      "values": [
+        5,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 23,
+      "values": [
+        7,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 24,
+      "values": [
+        9,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 25,
+      "values": [
+        11,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 26,
+      "values": [
+        13,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 27,
+      "values": [
+        15,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 28,
+      "values": [
+        17,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 29,
+      "values": [
+        19,
+        16
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 30,
+      "values": [
+        1,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 31,
+      "values": [
+        2,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 32,
+      "values": [
+        3,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 33,
+      "values": [
+        4,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 34,
+      "values": [
+        6,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 35,
+      "values": [
+        7,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 36,
+      "values": [
+        8,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 37,
+      "values": [
+        9,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 38,
+      "values": [
+        11,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 39,
+      "values": [
+        12,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 40,
+      "values": [
+        13,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 41,
+      "values": [
+        14,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 42,
+      "values": [
+        16,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 43,
+      "values": [
+        17,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 44,
+      "values": [
+        18,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": true,
+      "id": 45,
+      "values": [
+        19,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 46,
+      "values": [
+        21,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 47,
+      "values": [
+        22,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 48,
+      "values": [
+        23,
+        20
+      ],
+      "weight": 1
+    },
+    {
+      "expected": false,
+      "id": 49,
+      "values": [
+        24,
+        20
+      ],
+      "weight": 1
+    }
+  ],
+  "scope": "positive reduced m/n <=5, n<=5; exact full interval proof in dyadic.org"
+}
