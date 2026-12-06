@@ -1,5 +1,7 @@
 # Selmer Rank in a Symmetric Fifth-Power Family
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643)
+
 **Two Fano surface cycles give a seven-adic Bloch–Kato Selmer rank of at least two on a density-one set of rational parameters.** For parameters of height at most $H$, the number of exceptions is $O(H^{3/2}\log H)$. The cycles are also independent at every smooth parameter in the progression $7+11155\mathbb Z$ where the marked construction is defined.
 
 Tavis Rudd, December 2026. [Manuscript (PDF)](sym5_fano_family.pdf) · [TeX source](sym5_fano_family.tex)
@@ -28,3 +30,9 @@ make release-check
 ```
 
 The release check compares a freshly built PDF with the tracked file and replays the finite checks in the pinned development environment. The compact graph check assembles the rows from the retained marked sums. The supplement also supplies commands to regenerate those sums. [Verification guide](verification/README.md)
+
+## Citation
+
+Tavis Rudd, *Selmer Rank in a Symmetric Fifth-Power Family*, draft, December 2026, DOI
+[10.5281/zenodo.24882643](https://doi.org/10.5281/zenodo.24882643). The repository
+is `tavisrudd/sym5-fano-family` on GitHub.
