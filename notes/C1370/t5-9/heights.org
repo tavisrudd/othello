@@ -1,0 +1,38 @@
+#+title: Absolute height and period inputs at BST t=5/9
+#+date: 2026-12-05
+
+The registration at 53b2a38ca specifies the negative-a target itself.
+The direct path in green.py keeps the established upper a-plane
+orientation. Its oriented forward period multiplier encloses −18/5
+on both upper paths. This distinguishes the sign of the mixed term.
+Direct and reciprocal diagonal raw potentials start 36.66434771392419
+and 15.21152276506912; the raw mixed potential starts 117.64938382660253.
+The C1354 Cauchy bounds are imported; two homotopic paths control
+continuation using the same code. Exact balls and residuals are in
+green.json. The reciprocal diagonal is multiplied by 64 and all entries
+are divided by four in the final projected frame.
+
+The geometric argument in dyadic.org proves zero mixed order on the
+whole dyadic punctured +1 disk; its formal-group step includes neutral
+multiplicative 3-torsion. Both diagonal orders are 9984. At seven the
+direct K4 cusp has depth two; its mean is −1152. The mixed arithmetic
+order there is −3072, with horizontal cusp order zero. See frame-odd.org
+for the remaining charts. The output frames.json includes the signed
+E4 corrections with all arithmetic primes accounted for.
+
+For the positive-discriminant minimal target the real roots are 43
+and −22±4√114. The primitive periods are enclosed by rational AGM
+bounds. Independent PARI periods agree to 95 decimals; its rectangular
+basis has Re(ω₂)/ω₁=0. The DW period starts 0.00452729419055148457716
+and includes the registered factor two for positive discriminant.
+
+From the repository root:
+#+begin_src sh
+python3 -I notes/C1370/t5-9/frames.py --check
+python3 -I notes/C1370/t5-9/period.py --check --pari notes/C1370/t5-9/period-pari.out
+nix shell nixpkgs#pari --command gp -fq notes/C1370/t5-9/pari-check.gp
+out=$(mktemp)
+timeout 840s nice -n 10 uv run --offline -q --with python-flint==0.9.0 python notes/C1370/t5-9/green.py --output "$out"
+cmp "$out" notes/C1370/t5-9/green.json
+rm "$out"
+#+end_src

@@ -1,0 +1,173 @@
+#+title: C1370 t=5/9 — odd local frames and signed E4 assembly
+#+date: 2026-12-06
+
+* Scope and conventions
+
+The target was registered at 53b2a38ca. This note checks local
+geometry and exact logarithmic coefficients only. No analytic run,
+ratio, regulator, period or derivative was evaluated. Orders are
+for the C1354 E4/E5 frame of D before division by 24, with v_p(p)=1.
+The common dyadic infinity theorem is imported as proved separately
+in this round; its proof is not replaced by this odd-place note.
+
+* Exact parameters and all relevant factors
+
+At t=5/9, a=-65/8 and a'=41/8. Thus
+
+| quantity | value | odd factorization of numerator |
+|----------+-------+--------------------------------|
+| a-2 | -81/8 | -3^4 |
+| a+2 | -49/8 | -7^2 |
+| a+1 | -57/8 | -3*19 |
+| a'-2 | 25/8 | 5^2 |
+| a'+2 | 57/8 | 3*19 |
+| a'+1 | 49/8 | 7^2 |
+
+* Three: simultaneous double-conic/banana and K4 boundary
+
+Use w=1/t, so w=9/5 has order two at three. Then
+
+  a-2=7w^2/(1-w^2),
+  s=w sqrt(7/(1-w^2)),
+  T=s^2+3=a+1=(3+4w^2)/(1-w^2)=-(a'+2).
+
+The square root is an even unit after an étale coefficient
+extension; s is w times a unit. This unfolds the double-conic
+cover even though v_3(a-2)=4. The actual common multiplicative
+boundary has depth v_3(T)=1. T is a regular Eisenstein divisor
+on the w-chart. E6(3)'s A source is the two-conic/banana source,
+with width-one elliptic target. B' is the four-line K4 source,
+with width-four target. Both have nodal charts uv=T times units.
+E6's normal-model lemma explicitly permits the tangency of 3
+and T; they need not form regular parameters.
+
+Choose even s' with s'^2=a'-2=-7/(1-w^2), compatible with
+s'=-(i/w)s. The normalized isogeny multiplier is
+(s'/s)(-2/t)=2i, a unit. Its extension on T!=0 and the common
+nodal extension are those of E6. Deck w->-w negates s and fixes
+the chosen s' branch; the associated inversion of a good target
+ordinate preserves its Gauss valuation. E5 therefore forces
+generic arithmetic mixed order zero, and E6 carries it to the
+neutral target. The A loop makes the mixed profile constant.
+The mean orders at three are consequently (0,-576,0).
+
+* Five: the tame reciprocal good cover
+
+At five, v_5(t)=1 and v_5(a'-2)=2, while A is smooth. Use
+s'=t sqrt(7/(1-t^2)), so the good double-conic branch of B'
+is unfolded on t. The square root is a unit after an étale
+extension. Five is tame, the eight branch points of E6(1) are
+simple, and both elliptic schemes are good. The source maps and
+isogeny extend; in normalized good-cover frames its multiplier
+is again 2i up to the harmless sign choice. Pair images miss
+the generic special cube. E6's anchor calibration gives zero
+for each diagonal, and E5's deck identity plus this extension
+gives mixed zero. All five-adic means vanish.
+
+* Seven: depth TWO on the K4/banana boundary, not depth one
+
+Here t=-1 mod 7 and v_7(1+t)=1, but
+
+  T=a+2=-49/8=-(a'+1), v_7(T)=2.
+
+It is A, the first source, which has the K4 profile. B' is the
+banana source. Their means must therefore be -576*2=-1152
+and zero, respectively. Exchanging the K4 assignment or using
+v_7(t+1)=1 as the cusp depth would give the wrong answer.
+
+For the arithmetic mixed scalar use the explicit regular chart
+s^2=T-4, s'^2=-T-3 and choose t=i s'/s=-1 mod 7.
+Both roots are units and the covers are étale (2s,2s' units).
+The equation t^2=(T+3)/(T-4) has unit derivative 2t, so this
+branch is regular over Z_7[[T]] after the unramified extensions.
+E8's X=s(1+t), Y=s(1-t) satisfy XY=-7; here Y is a unit and
+X=-7/Y. Thus (7,T) are regular parameters, and the target is
+on the same strict X=0 component calibrated in C1354.
+
+E6 applies to both nodal sources along the SAME boundary T up
+to sign, with widths four and one. At the neutral cube it gives
+F_AB=7^m T^0 times a unit. B' loop symmetry makes the whole
+mixed profile constant, so depth two does not multiply m:
+the mixed mean is m=-3072 (C1354 Stage 2f). The neutral
+horizontal order and the nonconstant K4 mean are different
+quantities. This establishes (-1152,0,-3072) at seven.
+
+* Nineteen and the remaining odd places
+
+At nineteen, T=a+1=-57/8=-(a'+2) has depth one. A is the
+banana source and B' is K4. The t-chart is ordinary étale:
+t, t^2-1 and -14 are units at nineteen. The common nodal
+models have unit smoothings and widths one and four. E6 fixes
+their arithmetic and neutral orders at zero, E3 gives mean
+(0,-576), and E5's A loop gives mixed mean zero.
+
+Outside 2,3,5,7,19 every displayed cusp factor is a unit and
+the smooth models of E6 apply; all orders are zero. This
+exhausts the odd primes, including the potential-good branch
+at five and the simultaneous source degenerations at three,
+seven and nineteen.
+
+* Imported dyadic result and full mean table
+
+Both parameters have v_2(1/a)=v_2(1/a')=3. The accepted
+full core law gives each diagonal
+3072+2304*3=9984. The common infinity-tube formal-identity
+argument gives mixed zero, including the neutral 3-torsion
+triples that require special care in a purely tropical proof.
+These statements are imported from the separately written
+dyadic proof; no strict interior claim is extrapolated here.
+
+| p | AA | B'B' | AB |
+|---+----+------+----|
+| 2 | 9984 | 9984 | 0 |
+| 3 | 0 | -576 | 0 |
+| 5 | 0 | 0 | 0 |
+| 7 | -1152 | 0 | -3072 |
+| 19 | 0 | -576 | 0 |
+
+* Independent signed E4 assembly
+
+E4 has D(x)=-288 log|(x+1)/3|+192 log|(x+2)/4|.
+The corrections to minus the analytic Xi potentials are
+mean/24-D for the two diagonals, and mean/24 for the mixed
+entry. The four exact scalar arguments are
+
+  (a+1)/3=-19/8, (a+2)/4=-49/32,
+  (a'+1)/3=49/24, (a'+2)/4=57/32.
+
+Direct factorization, independently of frames.py, gives
+
+  AA: 512 log 2 -432 log 7 +288 log 19;
+  B'B': 512 log 2 -504 log 3 +576 log 7 -216 log 19;
+  AB: -128 log 7.
+
+The script assembles these same rows by exact rational
+valuations and asserts equality. Transfer of B'B' by 64 and
+division of all three entries by four for C remain separate
+C1354 conventions. frames.json records the registered-test
+metadata square_class_multiplier=133, excluded_primes=[2,3];
+this is not an evaluation or conclusion of that test.
+
+* Replay and evidence boundary
+
+From /home/tavis/src/othello run
+
+  uv run --no-project python notes/C1370/t5-9/frames.py --check
+
+To regenerate, omit --check and redirect stdout to
+notes/C1370/t5-9/frames.json. Only the Python standard library
+is used. The script checks exact signed assembly and canonical
+artifact content, not the imported geometric theorems. The
+manual factorization above supplies an independent assembly
+check. Script/output hashes and byte counts follow below.
+
+| file | bytes | SHA-256 |
+|------+-------+---------|
+| frames.py | 1782 | 8ed157be131c36cc42a7f7402ae968c51172f2f9c9da506d8d97fd238fcd7bce |
+| frames.json | 613 | 9cc404d2c17266ca27896f50d82e00e795ab528e76a1a6bff579517e08b101ea |
+
+Sources: C1354 report-stage2e.org E3 (profiles), E4/E5 (fixed
+frames and signs), E6 (odd models, anchor and nodal lemma),
+E8 (seven component); report-stage2f.org §§2–4 (absolute
+constants). Dyadic diagonal law and mixed formal-identity
+theorem are imported from this round's separate dyadic proof.

@@ -1,0 +1,114 @@
+#+title: The mixed order on the dyadic infinity disk
+#+date: 2026-12-05
+
+For t=5/9 both a=−65/8 and a'=41/8 have r=v₂(1/a)=v₂(1/a')=3.
+The two diagonal orders are 3072+2304·3=9984 by the open-domain
+order law in C1370/t4-3/dyadic.org (proved at db88a29e0 and
+completed on the infinity arm at 0b2156bee). The mixed order is
+zero. Its proof requires following the disk beyond the depth-four
+boundary at which the target starts to have multiplicative reduction.
+
+* A formal-group specialization lemma
+
+Work in the algebraic closure of a finite extension of Q₂ with v(2)=1;
+the calculation applies over every further finite valued extension.
+For any r=v(1/a)>0 use the same quadratic twist of the three slots as
+in the previous dyadic proof. The normalized abscissa U=X/(a²−4)
+then has cubic equation V²=U(U²+gU+1), g=2a/(a+2).
+Its discriminant has valuation 8+r and its j-invariant has valuation
+4−r, from Δ=−256(a+1)/(a+2)² and the j formula in the previous proof.
+On a field giving good or split multiplicative reduction, write
+U=u²x+c in semistable minimal Weierstrass coordinates. The minimal
+discriminant valuation in the original v(2)=1 units is zero for
+r≤4 and r−4 for r>4 (in the Tate case v(q_T)=−v(j)). Thus
+v(u²)=(8+r−max(r−4,0))/6>0.
+
+Let E₁ be the kernel of reduction to the identity point of the Néron
+special fibre. For every point outside E₁ its minimal abscissa x is
+integral: a point on the identity component outside the formal kernel
+has finite reduction on the minimal cubic; a point on a nonidentity
+component maps to the finite node of that cubic. Every nonzero
+3-torsion point T is outside E₁, since multiplication by three is an
+automorphism of the formal group. The 3-division polynomial
+3U⁴+4gU³+6U²−1 shows that U(T) is an integral unit reducing to 1,
+also when r>4. Since v(u²)>0, c≡1. It follows that for EVERY point
+outside E₁ one has U≡1.
+
+At two consecutive source coordinates U,V the squared plane-coordinate
+identity is W=1+U²V²+V²+a(UV+UV²+V)=0 (here V is the next
+abscissa). If both points were outside E₁, W/a would reduce to
+1+1+1=1 in characteristic two. This contradiction works on every
+cyclic pair; one can use the separately homogenized equation at
+infinity, since the two nonformal abscissae in question are finite
+and integral. Therefore any source point has at least two coordinates
+in the formal kernel. The statement holds for both parameters whenever
+both are nonintegral. It survives coordinate permutations, inversions
+and the slotwise isogeny from the reciprocal source (the isogeny
+extends on Néron models and sends the formal kernel into the formal
+kernel). After addition of any pair of such points, at least one slot
+remains in E₁.
+
+* Detecting the order across the change of reduction
+
+Let F be the normalized mixed rational frame of C1354 E5; clear
+any fixed tensor denominator e. Its divisor is supported on the signed
+pair-sum images. On the first cube form the Galois-invariant product
+J(t) of F^e over all 8³ ordered triples of NONZERO 3-torsion points.
+Every triple has all slots outside E₁. In particular the preceding
+lemma excludes even the multiplicative neutral-component roots of
+unity, whose tropical radius is zero. No pair-sum image specializes
+to such a triple on the smooth locus of the product of Néron models.
+Indeed any trait realizing this specialization, after extending to
+lift points of the proper source product, would give three nonformal
+slots and simultaneously a formal slot. The argument survives the
+extension: at smooth points of a semistable model reduction into the
+formal neighbourhood of the origin is unchanged under extension;
+in Tate coordinates the nonidentity component radii remain nonzero.
+Consequently J is a nonzero scalar rational function over Q, with
+no horizontal zero or pole at any finite smooth parameter of the
+disk under consideration. This last assertion also uses E5's removal
+of horizontal base factors. At a fixed fibre the order of each
+torsion value equals the order at the generic point of its arithmetic
+special component: its smooth local ring sees no horizontal divisor
+through the torsion section and only that special-fibre component.
+
+At good reduction there is only one such component order. At split
+multiplicative reduction write l=v(q_T)>0. Each point of E₁ has
+Tate radius zero. Hence the tropical support of the mixed divisor is
+contained in the union of the three coordinate faces r_i=0 mod l.
+On the open cube (0,l)^3 the pullback to the Tate torus has no divisor
+and is an analytic unit. On each smaller polyannulus its Gauss
+valuation is affine: the initial Laurent form and that of its
+inverse multiply to a unit, so each is a monomial, and its exponent
+is locally constant. The open cube is connected. Gauss valuations of
+a rational function on the skeleton are continuous (one can take
+the difference of the minima for a local analytic numerator and
+denominator). Periodicity then makes each coefficient of this affine
+function zero, by comparing its limits at opposite faces. Thus the
+arithmetic profile is constant, including at the component radii of
+the torsion triples. The generic valuation on each Néron special
+component is the skeleton valuation at its radius: a Tate coordinate
+at that radius has independent generic residue in each slot. We
+obtain v(J(t))/(8³e) equal to the Haar mean in BOTH reduction regimes.
+
+* The punctured disk
+
+If ρ=v(t−1)>1 and t≠1, then v(t+1)=1, 2t²+5 is a unit, and
+r=ρ+1 for both a=(2t²+5)/(t²−1) and a'=−3−a. These finite
+parameters are smooth. Both source exclusions apply on the entire
+punctured disk, including r=4 and r>4. Factoring J over the
+algebraic closure shows that its valuation is a single affine
+function of ρ: only a zero or pole at t=1 can vary there. The
+individual-place limit theorem of C1354 Stage 2f §§1,3 gives
+a bounded limiting dyadic Haar mean as t→+1 on this branch. Its
+limit is v₂(c), where c is the rational mixed cusp scalar; §4
+proves v₂(c)=0 by the exact isolation in that report. Boundedness
+forces the affine slope to vanish, and the value of the limit fixes
+the constant at zero. In particular at t=5/9, ρ=2, the mixed
+order is zero. Deck inversion gives the same conclusion at the
+opposite disk. Merely knowing the endpoint scalar and the ordinary
+core law would allow extra zeros and poles on the deleted annulus;
+formal-kernel exclusion over that annulus is the additional step.
+
+Status: proved using C1354 E3,E5, Stage 2f §§1,3,4 and semistable
+minimal and Tate models, with no L-value or candidate input.
