@@ -46,6 +46,16 @@ The first command builds the manuscript, checks its references and replays the s
 - [Verification programs and expected results](verification/)
 - [Pinned build environment](flake.nix) and [Makefile](Makefile)
 
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, exact computation, verification, and
+manuscript drafting and revision. The author checked the resulting arguments,
+computations, code, and cited sources, reviewed and edited all AI-assisted
+material, and assumes responsibility for all content. The accompanying programs
+identify the finite calculations used in the proofs.
+
 ## Citation
 
 Tavis Rudd, *Ramification and Integral Products of Divisors on Abelian Varieties*, v0.3.0, December 2026. DOI [10.5281/zenodo.24785809](https://doi.org/10.5281/zenodo.24785809). Cite the revision used for a computation.
