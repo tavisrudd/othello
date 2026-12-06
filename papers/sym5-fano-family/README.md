@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_family.pdf) · [TeX source](sym5_fano_family.tex) · [Verification and replay](verification/README.md)
 
-**We prove that for almost every elliptic curve in a one-parameter family, the symmetric fifth power has Selmer rank at least two, using two Fano surface cycles.** We also prove that the same cycles are independent in the Griffiths group. "Almost every" means all but $`O(H^{3/2}\log H)`$ parameters of height at most $`H`$, and every smooth parameter in the progression $`7+11155\mathbb Z`$.
+**This paper proves that the symmetric fifth power of almost every elliptic curve in a one-parameter family has Bloch–Kato Selmer rank at least two.** Two Fano surface cycles supply the classes, and they are also independent in the Griffiths group. "Almost every" means all but $`O(H^{3/2}\log H)`$ parameters of height at most $`H`$, and every smooth parameter in the progression $`7+11155\mathbb Z`$.
 
 ## The family and the theorem
 
