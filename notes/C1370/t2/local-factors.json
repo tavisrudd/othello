@@ -1,0 +1,19 @@
+[
+  {
+    "prime": 3,
+    "k": 1,
+    "split": false,
+    "off_diagonal_by_shear": [
+      2
+    ]
+  },
+  {
+    "prime": 19,
+    "k": 4,
+    "split": true,
+    "off_diagonal_by_shear": [
+      96,
+      24
+    ]
+  }
+]

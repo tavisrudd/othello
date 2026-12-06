@@ -1,0 +1,8 @@
+m 3
+conductor 444648393
+root_number 1
+gamma -1,0,0,1
+bad 3 1,1
+bad 7 1
+bad 19 1,-1
+provenance BST t=2, C1351: nonsplit I1 at 3, tame potentially good I0* with inertia {-I,I} at 7, split I4 at 19; PARI lfunsympow.

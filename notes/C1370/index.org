@@ -58,3 +58,11 @@ passed. Exact equality to the analytic ratios is open.
 [[file-rev:52cbdbf1c:notes/C1370/t4-3/registration.org][second registration]].
 [[file-rev:db88a29e0:notes/C1370/t4-3/dyadic.org][Dyadic frame proof committed before the second evaluation]].
 [[file-rev:0b2156bee:notes/C1370/report.org][Results, replay and mystery ledger]].
+
+* TODO Next two BST comparisons, t=2 and t=5/9
+:PROPERTIES:
+:ID: org:01a249ea-d5a6-704a-89f6-8308ee139463
+:ADDED: [2026-12-05 Sat 22:54]
+:END:
+
+Repeat the two-case gate on the next two cost-ranked fibres. Keep both registrations and all outcomes under this card.

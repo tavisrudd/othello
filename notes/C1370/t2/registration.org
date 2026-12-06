@@ -1,0 +1,35 @@
+#+title: Registered symmetric-cube comparison at BST t=2
+#+date: 2026-12-06T05:54:16+00:00
+
+Fix a=13/3 and a'=-22/3. With the minimal target differential and the
+primitive Dummigan–Watkins period Ω=u_+u_-³/(2π), form the absolute
+height determinant R of the direct projected half-difference and the
+degree-four transport of its reciprocal. Test q=L''(2)/(2ΩR) against
+all positive reduced n/d with both n and d at most 100000000. Record
+all matches in the closed certified interval; if empty, give the least
+denominator possible. Report any sign/singularity or missing-frame
+obstruction separately. PARI at 100 decimals supplies an independent
+numerical derivative.
+
+Secondary test under the same global torsion, index and Sha hypotheses:
+19q has even valuations away from {2,3,7}. Also record v_7(19q) mod 2
+for each match as a diagnostic, with both parities allowed beforehand.
+At 3 (nonsplit I1) and 19 (split I4), the signed Tate-minor calculation
+for all shear residues gives prime-to-p factors supported on 2 and 3.
+At 19 Dummigan–Watkins Proposition 4.2 gives diagonal v_19(c_19)=−1.
+At 7, tame potentially good I0* has involution −I in inertia. At all
+auxiliary primes >3 different from 7 the local factor is a unit (DW
+Lemma 4.5(3)). Proposition 4.2 assumes multiplicative reduction; its
+formula gives no diagonal 7-adic exponent here. This accounts for the
+extra unrestricted prime in the secondary test.
+
+Before registration the accepted comparisons, the empirical BST
+order and rounded derivative, C1351 conductor/reduction/cost records,
+the native coefficient-tail bound and good traces were available.
+No t=2 regulator or ratio was computed. The forecast allows a failed
+primary or secondary test. Exact rational equality is a separate issue.
+
+Replay local factors: python3 -I notes/C1370/t2/local-factors.py
+Dummigan–Watkins, Critical values of symmetric power L-functions, §4,
+DOI 10.4310/PAMQ.2009.v5.n1.a4; published PDF SHA-256
+21b3629bafcf1b9814a94126ef563254c7dc9bf3bb07de106f792c07927f490c.
