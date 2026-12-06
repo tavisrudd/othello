@@ -276,6 +276,10 @@ checked the results, reviewed all AI-assisted material, and takes
 responsibility for all content. A paper may add one sentence naming tools
 used for exact computation.
 
+Every paper README carries the same text as an "AI assistance" section
+immediately before its Citation section (or before License if there is no
+Citation section).
+
 ## Literature, novelty, and tone
 
 - Cite the source that proves the statement actually used, preferably at theorem
