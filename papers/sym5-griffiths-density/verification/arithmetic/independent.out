@@ -1,0 +1,6 @@
+nonsingular 506 trace+3 33 trace-3 33 j [12, 15, 21]
+t 9 roots 4 forward_rational [1] sibling_counts [567]
+t 1 roots 4 forward_rational [13] sibling_counts [493]
+t 13 roots 4 forward_rational [9] sibling_counts [493]
+chain [9, 1, 13, 9]
+E points 21

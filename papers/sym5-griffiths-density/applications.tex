@@ -1,0 +1,342 @@
+\section{The certificate at 23 and the explicit theorems}\label{sec:twenty-three}
+
+\begin{proposition}\label{prop:certificate-23}\coverage{absent}\uses{lem:return,lem:transport,prop:tower-at-p}\imports{cert23,selmer-geometry}\evidence{census23}
+Assume the certificate at \(23\). Then \((23,9)\) is a certificate. Its
+cycle is \(9\to1\to13\to9\), of period three, with predecessor \(13\).
+\end{proposition}
+\begin{proof}
+Condition~(1): \(23\equiv11\pmod{12}\). Condition~(2): \(9=3^2\),
+\(9\cdot36\cdot4\not\equiv0\), \(\pm3\ne1\) and \(9\not\equiv-3\); at
+\(\bar s=3,-3\) the scalars \(\theta,m,\theta^3+3\theta^2-27\theta-54\)
+are \(3,4,11\) and \(10,1,10\) (Appendix~\ref{app:evidence}); smoothness
+of the cubics, nonsingularity of \(D_{\bar s}\) (equivalently,
+\(\Phi_{\bar s}\) separable with nonzero constant term), and nonemptiness of
+the incidence opens are the first part of~\eqref{eq:C23}.
+Condition~(3): \(R_9\) has \(21\) points over \(\F_{23}\), so \(a=3\).
+Condition~(4): Lemma~\ref{lem:return} with \(K=\Q\), \(v=23\), \(t=w\)
+gives \(\loc_{23}\cl(X_w)=\operatorname{inf}\cl(\bar X_9)\). The
+isomorphism \(\kappa:R_w\to E_0\) has good reduction at \(23\) and carries
+\(X_w\) to \(B\), so by Lemma~\ref{lem:transport} it carries
+\(\loc_{23}\cl(X_w)\) to \(\loc_{23}\cl(B)\), which is nonzero
+by~\eqref{eq:loc23}. Hence \(\cl(\bar X_9)\ne0\).
+Condition~(5): for \(x=9,1,13\) the quartic \(Q_{J_3(x)}\) has four
+distinct roots in \(\F_{529}\), exactly two of them in \(\F_{23}\): the
+Fricke point \(729/x\equiv12,16,3\) and \(f(x)=1,13,9\), respectively
+(Appendix~\ref{app:evidence}). So \(9,1,13\in D\), the cycle is as stated,
+and \(\bar u=13\). The roots of \(\bar g_{13}\) outside \(\F_{23}\) are
+\(3\pm7i\), where \(i^2=-1\), and \(R_{3\pm7i}\) has
+\(493=529+1+(3^2-46)\) points over \(\F_{529}\).
+\end{proof}
+
+At the step \(9\to1\) the siblings \(1\pm7i\) carry \(567\) points, the
+count of the target, so condition~(5) would fail for the residue \(1\);
+this is why the returns are to \(9\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+By Proposition~\ref{prop:certificate-23}, \((23,9)\) is a certificate with
+cycle \(\{9,1,13\}\), none of whose elements is \(5\). Apply
+Theorem~\ref{thm:certificate}; then \(m_0=0,2,1\) for
+\(\bar t=9,1,13\), and \(r\equiv m_0-c+1\pmod3\). If \(t\in\Q\), then
+\(J_3(t)\) is \(23\)-integral and congruent to \(12,21,15\) modulo \(23\)
+(Appendix~\ref{app:evidence}). An elliptic curve over \(\Q\) with complex
+multiplication has one of thirteen integral \(j\)-invariants
+\cite[Chapter~II and Appendix~A]{SilvermanAdvanced}, none congruent to
+\(12\), \(15\) or \(21\) modulo \(23\) (Appendix~\ref{app:evidence}); so
+\(R_t\) has no complex multiplication.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+Let \(j=j(E)\) and \(P_j(X)=(X+27)(X+3)^3-jX\), so that \(J_3(X)=j\) exactly
+at the roots of \(P_j\). Name the residue \(\bar\tau=9,1,13\) according as
+\(j\bmod v=12,21,15\). Then \(\bar\tau\) is a root of \(\bar P_j\) with
+derivative \(18,7,2\ne0\) (Appendix~\ref{app:evidence}), and Hensel's lemma
+gives \(t\in F_v=\Q_{23}\) with \(t\equiv\bar\tau\) and \(J_3(t)=j\). The
+other root of \(\bar P_j\) in \(\F_{23}\), which is \(16,3,12\)
+respectively, is not used. Let \(K=F(t)\), with the place \(v'\) given by
+\(t\in\Q_{23}\), so that \(K_{v'}=\Q_{23}\). The curves \(R_t\) and \(E\)
+have the same \(j\)-invariant, not \(0\) or \(1728\), so they are
+isomorphic over \(\overline\Q\), and \(R_t\) has no complex
+multiplication. Theorem~\ref{thm:family} and the last assertion of
+Theorem~\ref{thm:certificate} give the conclusion for \(E\). For
+\(F=\Q\) the hypothesis on complex multiplication is automatic, as in the
+proof of Theorem~\ref{thm:family}.
+
+For~(1), let \(y^2=x^3+Ax+B\) be the minimal short Weierstrass model of
+\(E\). If \(23\nmid4A^3+27B^2\), the reduction is a nonsingular pair over
+\(\F_{23}\) with trace \(a_{23}(E)\) and \(j\)-invariant \(j\bmod23\), and
+by the census of Appendix~\ref{app:evidence} a nonsingular pair has trace
+\(\pm3\) exactly when its \(j\)-invariant is \(12\), \(15\) or \(21\).
+Conversely, if \(E\) has good reduction at \(23\), then
+\(23\nmid4A^3+27B^2\): a model with unit discriminant over \(\Z_{23}\) can
+be put in short form \((A_0,B_0)\) over \(\Z_{23}\) since \(23\nmid6\);
+short models of \(E\) over \(\Q_{23}\) differ by
+\((A,B)=(u^4A_0,u^6B_0)\) with \(u\in\Q_{23}^\times\); \(v(u)>0\) would give
+\(23^4\mid A\) and \(23^6\mid B\), and \(v(u)<0\) would make the
+discriminant of \((A_0,B_0)\) divisible by \(23\). So the curves of~(1) are
+those whose minimal model reduces into the set \(S_{23}\) of the \(66\)
+nonsingular pairs with trace \(\pm3\), and Lemma~\ref{lem:sieve}(1) gives
+the density \(66/(23^2(1-23^{-10}))=\delta_{23}\). Part~(2) is
+Lemma~\ref{lem:sieve}(2) with the three residues \(12,15,21\).
+\end{proof}
+
+The densities rest on the following sieve. For a finite set
+\(\mathcal Q\) of primes put \(m=\prod_{q\in\mathcal Q}q\). A pair
+\((A,B)\in\Z^2\) is \emph{minimal} if no prime \(\ell\) has \(\ell^4\mid A\)
+and \(\ell^6\mid B\); minimal pairs with \(4A^3+27B^2\ne0\) are the
+minimal short Weierstrass models of the elliptic curves over \(\Q\), one
+for each curve, and the pairs with \(4A^3+27B^2=0\), of the form
+\((-3e^2,2e^3)\), number \(O(X^{1/6})\) up to height \(X\).
+
+\begin{lemma}\label{lem:sieve}\coverage{absent}
+Let \(\mathcal Q\) be a finite set of primes.
+\begin{enumerate}
+\item For \(q\in\mathcal Q\) let \(S_q\subset\F_q^2\setminus\{(0,0)\}\).
+  Ordered by \(H(A,B)=\max(4|A|^3,27B^2)\), the minimal pairs with
+  \((A,B)\bmod q\in S_q\) for all \(q\in\mathcal Q\) have natural density
+  \(\prod_{q\in\mathcal Q}|S_q|/(q^2(1-q^{-10}))\) among minimal pairs.
+\item For \(q\in\mathcal Q\) let \(\mathcal S_q\subset\F_q\). Ordered by
+  height, the \(j\in\Q\) that are \(q\)-integral with \(j\bmod q\in\mathcal S_q\)
+  for all \(q\in\mathcal Q\) have natural density
+  \(\prod_{q\in\mathcal Q}|\mathcal S_q|/(q+1)\) in \(\Q\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Let \(\alpha=(X/4)^{1/3}\) and \(\beta=(X/27)^{1/2}\), so that
+\(H\le X\) is the box \(|A|\le\alpha\), \(|B|\le\beta\) of area
+\(4\alpha\beta\asymp X^{5/6}\). Pairs with \(AB=0\) number \(O(X^{1/2})\).
+For \(AB\ne0\), minimality is detected by \(\sum\mu(d)\) over \(d\) with
+\(d^4\mid A\) and \(d^6\mid B\), and such \(d\) satisfy \(d\le X^{1/12}\).
+If \(d\) has a prime factor \(q\in\mathcal Q\), then \((A,B)\equiv(0,0)\bmod q\),
+which is excluded. For \(d\) prime to \(m\), the conditions \(d^4\mid A\),
+\(d^6\mid B\) and \((A,B)\bmod q\in S_q\) define, by the Chinese remainder
+theorem, \(\prod_q|S_q|\) cosets of \(md^4\Z\times md^6\Z\), each with
+\(4\alpha\beta/(m^2d^{10})+O(\alpha/d^4+\beta/d^6+1)\) points in the box.
+Summing over \(d\le X^{1/12}\) prime to \(m\), the count is
+\[
+ 4\alpha\beta\prod_{q\in\mathcal Q}\frac{|S_q|}{q^2}\prod_{\ell\notin\mathcal Q}(1-\ell^{-10})
+ +O(X^{1/2}),
+\]
+the tail \(d>X^{1/12}\) of the convergent series contributing
+\(O(X^{5/6-9/12})\). For \(\mathcal Q=\emptyset\) this gives
+\(4\alpha\beta/\zeta(10)+O(X^{1/2})\), and the quotient tends to the stated
+product.
+
+(2) Write \(j=a/b\) in lowest terms with \(b\ge1\); height at most \(X\)
+means \(|a|,b\le X\), a box of area \(2X^2\). The condition at \(q\) says
+\(q\nmid b\) and \(ab^{-1}\bmod q\in\mathcal S_q\), that is,
+\((a,b)\bmod q\) lies in a set of \((q-1)|\mathcal S_q|\) nonzero pairs. The
+coprimality \(\gcd(a,b)=1\) is detected by \(\sum_{d\mid\gcd(a,b)}\mu(d)\),
+and as in~(1) only \(d\) prime to \(m\) contribute. The count is
+\(2X^2\prod_q((q-1)|\mathcal S_q|/q^2)\prod_{\ell\notin\mathcal Q}(1-\ell^{-2})+O(X\log X)\),
+and dividing by \(2X^2/\zeta(2)\) gives
+\(\prod_q(q-1)|\mathcal S_q|/(q^2-1)=\prod_q|\mathcal S_q|/(q+1)\).
+\end{proof}
+
+\section{Density one}\label{sec:chebotarev}
+Put \(T=T_{E_0}\) and \(\mathcal A=T/7T\), and let
+\(c\in H^1(\Q,\mathcal A)\) be the reduction modulo seven of \(\cl(B)\).
+The group \(G_{\Q(\mathcal A)}\) acts trivially on \(\mathcal A\), so the
+restriction of a cocycle representing \(c\) is a homomorphism on it; let
+\(\Q_c\) be the fixed field of its kernel. If \(h\) is in the kernel and
+\(g\in G_\Q\), then \(c(ghg^{-1})=c(g)+gh\,c(g^{-1})=c(g)+g\,c(g^{-1})=0\),
+so the kernel is normal in \(G_\Q\), \(\Q_c\) is a finite Galois
+extension, and \(c\) is inflated from \(\Gal(\Q_c/\Q)\).
+
+\begin{lemma}\label{lem:frobenius-criterion}\coverage{absent}
+Let \(p\ne7\) be a prime unramified in \(\Q_c\), and \(\varphi_p\in\Gal(\Q_c/\Q)\)
+a Frobenius element at \(p\). Then \(\loc_pc\) is unramified, and
+\(\loc_pc\ne0\) if and only if
+\(c(\varphi_p)\notin(\varphi_p-1)\mathcal A\); this condition depends only
+on the conjugacy class of \(\varphi_p\). The field \(\Q_c\) is unramified at
+\(23\), and the condition holds at \(p=23\) under the certificate at
+\(23\).
+\end{lemma}
+\begin{proof}
+The restriction of \(c\) to a decomposition group at \(p\) factors through
+its unramified quotient, generated by \(\varphi_p\), so \(\loc_pc\) is the
+inflation of a class in \(H^1(\F_p,\mathcal A)\simeq\mathcal A/(\varphi_p-1)\mathcal A\),
+the isomorphism being evaluation at \(\varphi_p\); inflation is injective.
+For \(h\in\Gal(\Q_c/\Q)\),
+\(c(h\varphi_ph^{-1})=h\,c(\varphi_p)+(1-h\varphi_ph^{-1})c(h)\) and
+\((h\varphi_ph^{-1}-1)\mathcal A=h(\varphi_p-1)\mathcal A\), which gives the
+invariance. At \(23\), \eqref{eq:loc23} shows that \(\loc_{23}c\) is
+inflated from \(\F_{23}\), so its restriction to inertia, a homomorphism
+on a group acting trivially on \(\mathcal A\), is zero; inertia at \(23\)
+therefore lies in the kernel defining \(\Q_c\), and \(\loc_{23}c\ne0\)
+by~\eqref{eq:loc23}.
+\end{proof}
+
+\paragraph{The predecessor and the sibling character.}
+The curve \(E_w=176\mathrm{c}1\) has good reduction at \(23\) and \(21\)
+points over \(\F_{23}\). By Lemma~\ref{lem:local-tower}, under a fixed
+embedding \(\iota_{23}:\overline\Q\to\overline\Q_{23}\) the quartic
+\(Q_{j(E_w)}\) has exactly two roots in \(\Q_{23}\), namely \(w\) and
+another \(y_0\). Put \(u=729/y_0\). By the Fricke identity
+\(J_3(u)=j(E_w)\), so \(g_u=Q_{j(E_w)}/(X-y_0)\), which has the root \(w\)
+and two roots outside \(\Q_{23}\); let \(t'\) be one of them and
+\(F=\Q(u,t')\). By Lemma~\ref{lem:moduli}, applied over \(F\) to
+\(E_w\), the root \(t'\) corresponds to an \(F\)-rational subgroup
+\(D'\subset E_w[3]\), and \(R_{t'}\), defined because \(t'\notin\Q\), has
+the \(j\)-invariant of \(E_w/D'\). Let
+\(\psi':G_F\to\{\pm1\}\) be the character of an isomorphism
+\(R_{t'}\to E_w/D'\) over \(\overline\Q\), and \(M'\) the normal closure over
+\(\Q\) of its fixed field. Let
+\[
+ M=\Q_c\cdot\Q(E_0[3])\cdot\Q(E_0[7])\cdot\Q(i)\cdot\Q(\sqrt{-11})\cdot M',
+\]
+a finite Galois extension of \(\Q\). Choose the prime \(\mathfrak Q\) of
+\(M\) induced by \(\iota_{23}\) and \(\varphi\) in its decomposition group
+inducing the \(23\)-power map on its residue field. The field \(M'\) may
+ramify at \(23\); only \(\varphi\) is used there.
+
+\begin{lemma}\label{lem:spread}\coverage{absent}\uses{lem:return}\imports{fano,cert23}
+There is a finite set \(S_0\) of primes such that for every prime
+\(p\notin S_0\) at which \(-11\) is a square, \(w\bmod p\) is a good
+residue.
+\end{lemma}
+\begin{proof}
+The markings of \(w=(27/11)^2\cdot(-11)\) lie in \(k=\Q(\sqrt{-11})\), and
+when \(-11\) is a square modulo \(p\) they reduce, at a prime of \(k\) over
+\(p\) of degree one, to markings of \(w\bmod p\). The quantities
+\(w(w+27)(w-5)\), \(s-1\), \(w+3\), \(\theta\), \(m\),
+\(\theta^3+3\theta^2-27\theta-54\), the discriminant and constant term of
+\(\Phi_s\) are elements of \(k\) whose reductions at the prime over \(23\)
+with \(s\equiv3\) are nonzero (Proposition~\ref{prop:certificate-23}); so
+they are nonzero and are units at all but finitely many primes. Over the
+ring \(A\) of \(S\)-integers of \(k\) for a finite set \(S\) containing
+these primes, the singular locus of the cubic is closed and proper over
+\(\operatorname{Spec}A\) and misses the generic fibre, which is smooth by
+Lemma~\ref{lem:return} at \(23\); so it lies over finitely many primes.
+After removing them the relative Fano scheme is smooth and projective
+\cite[(4.2)]{AltmanKleiman}. The incidence open is open in it: the
+conditions exclude the closed locus of lines meeting \(\ell_0\), the
+closed locus where the projected line is tangent to \(Q_0\), and the
+closed locus where the line meets both residual lines over a point of
+\(Q_0\). The structure map is flat of finite presentation, hence open, so
+the image of the incidence open, which contains the generic point, is
+cofinite.
+\end{proof}
+
+\begin{proposition}\label{prop:chebotarev}\coverage{absent}\uses{lem:frobenius-criterion,lem:spread,lem:local-tower,prop:tower-at-p,lem:return,lem:transport,prop:certificate-23}\imports{cert23,chebotarev,nos}\evidence{census23}
+Assume the certificate at \(23\). Let \(S\) be the union of \(S_0\), the
+primes \(2,3,5,7,11\), and the primes ramified in \(M\). For every prime
+\(p\notin S\) whose Frobenius class in \(\Gal(M/\Q)\) contains \(\varphi\),
+the pair \((p,w\bmod p)\) is a certificate. These primes have natural
+density \(|C_\varphi|/[M:\Q]>0\), where \(C_\varphi\) is the conjugacy
+class of \(\varphi\).
+\end{proposition}
+\begin{proof}
+Choose a prime \(\mathfrak P\) of \(M\) over \(p\) with Frobenius
+\(\varphi\), and an embedding \(\iota_p:\overline\Q\to\overline\Q_p\)
+inducing it. Since \(M\) is unramified at \(p\), the elements of \(M\)
+fixed by \(\varphi\) are those with \(\iota_p\)-image in \(\Q_p\).
+
+Condition~(1). On \(\Q(i)\) and on \(\Q(E_0[3])\supset\Q(\zeta_3)\) the
+element \(\varphi\) restricts to Frobenius at \(23\), so \(p\equiv3\pmod4\),
+\(p\equiv2\pmod3\), and \(p\ge23\) as \(p\notin S\). Condition~(2):
+\(-11\) is a square modulo \(23\), hence modulo \(p\), and \(p\notin S_0\).
+Condition~(3): the reduction of \(\kappa\) identifies \(R_{w\bmod p}\) with
+\(E_0\bmod p\). The action of \(\mathrm{Frob}_p\) on \(E_0[3]\) and on
+\(E_0[7]\) is conjugate to that of Frobenius at \(23\), whose
+characteristic polynomial is \(X^2-3X+23\). So
+\(a_p(E_0)\equiv0\pmod3\) and \(a_p(E_0)\equiv3\pmod7\), in particular
+\(a_p(E_0)\ne0\). Condition~(4): by Lemma~\ref{lem:frobenius-criterion}
+at \(23\) and at \(p\), whose Frobenius classes in \(\Gal(\Q_c/\Q)\) agree,
+\(\loc_pc\ne0\); so \(\loc_p\cl(B)\ne0\), hence
+\(\loc_p\cl(X_w)\ne0\) by Lemma~\ref{lem:transport} applied to
+\(\kappa^{-1}\). Lemma~\ref{lem:return} with \(K=\Q\) and \(t=w\) gives
+\(\loc_p\cl(X_w)=\operatorname{inf}\cl(\bar X_{w\bmod p})\), so
+\(\cl(\bar X_{w\bmod p})\ne0\).
+
+Condition~(5). The curve \(E_w\) has good reduction at \(p\) and trace
+\(a=a_p(E_0)\), being \(3\)-isogenous to \(E_0\) over \(\Q\). By
+Lemma~\ref{lem:local-tower}, \(Q_{j(E_w)}\) has exactly two roots in
+\(\Q_p\). The element \(u\) is fixed by \(\varphi\), because
+\(\iota_{23}(u)\in\Q_{23}\), so \(\iota_p(u)\in\Q_p\); hence
+\(\iota_p(y_0)=729/\iota_p(u)\) and \(w\) are those two roots, and the
+residue \(\bar u\) of \(\iota_p(u)\) lies in \(D\) with
+\(f(\bar u)=w\bmod p\). By Proposition~\ref{prop:tower-at-p} and the
+injectivity of \(f\), \(\bar u\) is the predecessor of \(w\bmod p\). The
+element \(t'\) is moved by \(\varphi\) and fixed by \(\varphi^2\), at
+\(\mathfrak Q\) and hence at \(\mathfrak P\); so \(\iota_p(t')\) is a
+root of \(g_{u}\) outside \(\Q_p\), its residue \(\bar s\) is one of the
+two roots of \(\bar g_{\bar u}\) outside \(\F_p\), and the prime
+\(\lambda=\mathfrak P\cap F\) has residue field \(\F_{p^2}\), with Frobenius
+the restriction of \(\varphi^2\). At \(\lambda\) the curve \(R_{t'}\) has
+good reduction \(R_{\bar s}\) and \(E_w/D'\) has good reduction with trace
+\(a^2-2p\) over \(\F_{p^2}\), so, as in the proof of
+Lemma~\ref{lem:separation}, \(\psi'\) is unramified at \(\lambda\) and
+\(\psi'(\varphi^2)\,(a^2-2p)\) is the trace of \(R_{\bar s}\) over
+\(\F_{p^2}\).
+
+The same argument at \(23\), with the prime \(\mathfrak Q\cap F\), shows
+that \(\psi'\) is unramified there and that \(\psi'(\varphi^2)\cdot(-37)\)
+is the trace over \(\F_{529}\) of \(R_{\bar s_{23}}\), where \(\bar s_{23}\)
+is a root of \(\bar g_{13}\) outside \(\F_{23}\): the predecessor of \(9\)
+is \(13\) by Proposition~\ref{prop:certificate-23}. That trace is \(37\),
+so \(\psi'(\varphi^2)=-1\), and at \(p\) the trace of \(R_{\bar s}\) is
+\(-(a^2-2p)\). The other root \(\bar s^p\) gives the conjugate curve, with
+the same count. This is condition~(5).
+
+The density statement is Chebotarev's theorem
+\cite[\S2.1, Th\'eor\`eme~1]{SerreChebotarev}, since \(S\) is finite.
+\end{proof}
+
+\begin{theorem}\label{thm:per-prime}\coverage{absent}\uses{prop:chebotarev,thm:certificate,lem:local-tower}
+Assume the certificate at \(23\), and let \(p\) be as in
+Proposition~\ref{prop:chebotarev}. Let \(F\) be a number field, \(v\) a
+place with \(F_v=\Q_p\), and \(E\) an elliptic curve over \(F\) without
+complex multiplication with \(j(E)\) \(v\)-integral and
+\(j(E)\equiv j(E_0)\pmod v\). Then \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\)
+and \(\Pi\Griff^3(E^5_\C)_\Q\) are infinite-dimensional.
+\end{theorem}
+\begin{proof}
+Let \(\bar w=w\bmod p\) and
+\[
+ P(X)=(X+27)(X+3)^3-j(E)X=3^{-18}X^4Q_{j(E)}(729/X).
+\]
+The reduction of \(P\) is squarefree by
+\eqref{eq:disc-quartic}, as \(j(E_0)\bmod p\ne0,1728\)
+(Lemma~\ref{lem:local-tower}); and \(\bar w\) is a root because
+\(J_3(w)=j(E_0)\). Hensel's lemma gives \(t\in F_v\) with \(t\equiv\bar w\)
+and \(J_3(t)=j(E)\). With \(K=F(t)\) and the place given by \(t\in\Q_p\),
+Theorem~\ref{thm:certificate} applies to the certificate
+\((p,\bar w)\) and to \(t\), as \(\bar w\ne5\) and \(R_t\simeq E\) over
+\(\overline\Q\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density-one}]
+Let \(\mathcal P\) be the set of primes of
+Proposition~\ref{prop:chebotarev}; it has natural density \(\kappa>0\)
+among primes, so partial summation gives
+\(\sum_{p\in\mathcal P,p\le x}1/p\ge\int_3^x\pi_{\mathcal P}(y)y^{-2}\,dy\to\infty\).
+For \(p\in\mathcal P\) let \(S_p\subset\F_p^2\) be the set of nonsingular
+pairs with \(j\)-invariant \(\bar\jmath_p=j(E_0)\bmod p\). As
+\(\bar\jmath_p\ne0,1728\), these are the pairs with \(AB\ne0\) and
+\(B^2=\kappa_pA^3\) for a fixed \(\kappa_p\ne0\); as \(p\equiv2\pmod3\),
+\(A\mapsto A^3\) permutes \(\F_p^\times\), so \(|S_p|=p-1\). A curve
+whose minimal model reduces into \(S_p\) has good reduction at \(p\) and
+\(j(E)\equiv j(E_0)\pmod p\), so it has the property by
+Theorem~\ref{thm:per-prime} unless it has complex multiplication.
+
+Curves with complex multiplication have one of thirteen
+\(j\)-invariants \cite[Appendix~A]{SilvermanAdvanced}; for a fixed
+\(j\ne0,1728\) the ratio \(A^3/B^2\) is fixed, so \(B\) determines \(A\), and
+\(j=0,1728\) force \(A=0\) or \(B=0\); so these curves number \(O(X^{1/2})\)
+up to height \(X\), against \(\asymp X^{5/6}\) curves in all.
+
+For a finite \(\mathcal Q\subset\mathcal P\), inclusion and exclusion with
+Lemma~\ref{lem:sieve}(1) shows that the curves whose minimal model reduces
+into \(S_p\) for some \(p\in\mathcal Q\) have density
+\(1-\prod_{p\in\mathcal Q}(1-\delta_p)\), where
+\(\delta_p=(p-1)/(p^2(1-p^{-10}))\ge1/(2p)\). So the lower density of the
+set of the theorem is at least
+\(1-\prod_{p\in\mathcal Q}(1-\delta_p)\ge1-\exp(-\sum_{p\in\mathcal Q}\delta_p)\),
+which tends to one as \(\mathcal Q\) grows. The statement over \(\C\) is
+part of Theorem~\ref{thm:per-prime}. For \(j\)-invariants, the same
+argument with Lemma~\ref{lem:sieve}(2), \(\mathcal S_p=\{\bar\jmath_p\}\)
+and local densities \(1/(p+1)\) applies; a curve over \(\Q\) whose
+\(j\)-invariant is \(p\)-integral with residue \(\bar\jmath_p\) has the
+property by Theorem~\ref{thm:per-prime}, and the thirteen CM
+\(j\)-invariants form a finite set.
+\end{proof}

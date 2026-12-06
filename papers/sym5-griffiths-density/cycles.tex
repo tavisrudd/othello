@@ -1,0 +1,243 @@
+\section{Cycles, classes and the input at 23}\label{sec:cycles}
+This section fixes notation, recalls the cycles of~\cite{RuddSelmer}, and
+states the imported input. Cycle groups have coefficients in
+\(\Z_{(7)}\), the rationals with denominator prime to \(7\), unless
+rational coefficients are indicated. Tate modules are covariant.
+
+\subsection{The projector and Abel--Jacobi classes}
+For an elliptic curve \(R\) with origin \(O\) over a field \(k\) of
+characteristic different from \(7\), put
+\begin{equation}\label{eq:projector}
+ \pi_1=\Delta_R-O\times R-R\times O,\qquad
+ \Pi=\Bigl(\frac1{120}\sum_{\varpi\in\mathfrak S_5}\operatorname{sgn}(\varpi)\varpi\Bigr)
+     \circ\pi_1^{\otimes5},
+\end{equation}
+a self-transpose idempotent correspondence on \(R^5\) over \(\Z_{(7)}\).
+Write \(T_R=\Sym^5T_7(R)(-2)\) and \(V_R=T_R\otimes\Q_7\). The projector
+kills every geometric cohomological degree except five, where it cuts out
+\(\Sym^5H^1\); for a codimension-three cycle \(Y\) over \(k\) the cycle
+\(\Pi Y\) is homologically trivial and its continuous \(7\)-adic cycle
+class~\cite[(3.23)]{Jannsen} lies in
+\begin{equation}\label{eq:aj}
+ \Pi H^6(R^5,\Z_7(3))=H^1(k,T_R)
+\end{equation}
+\cite[Definition~2.5, Proposition~2.6]{RuddSelmer}. We write \(\cl(Y)\)
+for this class when \(Y=\Pi Y\), and call its image in \(H^1(k,V_R)\) the
+rational class.
+
+\begin{lemma}\label{lem:transport}\coverage{absent}\imports{cycleclass}
+Let \(\psi:R\to R'\) be an isogeny of elliptic curves over a field \(k\)
+of characteristic different from \(7\) and \(Y=\Pi Y\) a codimension-three
+cycle on \(R^5\). Then \(\cl(\Pi(\psi^{\times5})_*Y)=\psi_*\cl(Y)\) in
+\(H^1(k,T_{R'})\), where \(\psi_*\) is \(\Sym^5\) of the map of Tate
+modules; it is an isomorphism of lattices if \(7\nmid\deg\psi\). If
+\(\psi\) is an isomorphism, \(\Pi(\psi^{\times5})_*Y=(\psi^{\times5})_*Y\).
+\end{lemma}
+\begin{proof}
+The cycle class commutes with proper pushforward
+\cite[Cycle, \S2]{SGA4half}, hence with correspondences, and pushforward
+and \(\Pi\) act compatibly on the Hochschild--Serre spectral sequences.
+On geometric cohomology \((\psi^{\times5})_*\) preserves the K\"unneth type
+of each factor and commutes with permutations, hence with \(\Pi\), and it
+acts on \(\Sym^5H^1\) as \(\Sym^5\) of \(\psi_*\) on Tate modules. Since
+\(\psi\widehat\psi=\deg\psi\), the map \(\psi_*\) is invertible on
+\(T_7\) when \(7\nmid\deg\psi\). An isomorphism carries diagonals, zero
+sections and permutations of \(R^5\) to those of \(R'^5\), so it commutes
+with \(\Pi\) as a correspondence.
+\end{proof}
+
+\begin{lemma}\label{lem:sign}\coverage{absent}\imports{seesaw}
+Let \(R\) be an elliptic curve over an algebraically closed field of
+characteristic zero and \(Y=\Pi Y\) a codimension-three cycle on \(R^5\).
+Then \(([-1]^{\times5})_*Y=-Y\) in \(\mathrm{CH}^3(R^5)\otimes\Z_{(7)}\).
+\end{lemma}
+\begin{proof}
+On \(R\times R\) the divisor
+\(\Gamma_{[-1]}+\Delta_R-2(O\times R)-2(R\times O)\) restricts to the
+principal divisor \((-x)+(x)-2(O)\) on each \(R\times\{x\}\) and to zero on
+\(\{O\}\times R\), so it is principal by the seesaw
+theorem~\cite{Mumford}. Hence the correspondence
+\(\Gamma_{[-1]}\circ\pi_1=\Gamma_{[-1]}-O\times R-R\times O\) equals
+\(-\pi_1\). As \([-1]^{\times5}\) commutes with permutations,
+\(\Gamma_{[-1]^{\times5}}\circ\Pi=-\Pi\), so
+\(([-1]^{\times5})_*Y=([-1]^{\times5})_*\Pi Y=-\Pi Y=-Y\).
+\end{proof}
+
+\begin{lemma}\label{lem:local-h1}\coverage{absent}\imports{local}
+Let \(L\) be a finite extension of \(\Q_p\), \(p\ne7\), and \(R/L\) an
+elliptic curve with good reduction. Then \(H^0(L,V_R)=0\), the connecting
+map gives an isomorphism \((V_R/T_R)^{G_L}\simeq H^1(L,T_R)\), and
+restriction from \(H^1(L,T_R)\) to \(H^1(L',T_R)\) is injective for every
+finite extension \(L'/L\).
+\end{lemma}
+\begin{proof}
+The Frobenius eigenvalues on \(V_R\) have absolute value
+\(q^{5/2-2}=q^{1/2}\ne1\), where \(q\) is the order of the residue field,
+so \(H^0(L,V_R)=0\); this is the argument
+of~\cite[Proposition~4.1(1)]{RuddSelmer}. The same holds over \(L'\), so
+the cohomology sequence of \(0\to T_R\to V_R\to V_R/T_R\to0\) gives the
+isomorphisms over \(L\) and \(L'\), and restriction becomes the inclusion
+\((V_R/T_R)^{G_L}\subset(V_R/T_R)^{G_{L'}}\).
+\end{proof}
+
+\begin{lemma}\label{lem:aj}\coverage{absent}\imports{hodge}
+Let \(R\) be an elliptic curve without complex multiplication over a
+number field \(L\subset\overline\Q\), and \(\gamma=\Pi\gamma\) a
+codimension-three cycle on \(R^5_L\). If a positive multiple of \(\gamma\)
+is algebraically trivial over \(\overline\Q\), the rational class of
+\(\gamma\) in \(H^1(L,V_R)\) is zero.
+\end{lemma}
+\begin{proof}
+This is the argument of~\cite[Proposition~5.3]{RuddSelmer}. Over a finite
+extension \(L'\) the multiple is a sum of images of degree-zero divisors
+on curves \(C_i\) under correspondences. After \(\Pi\), each
+correspondence induces a morphism of Hodge structures
+\(H^1(C_i)(-2)\to\Sym^5H^1(R)\); the target is irreducible under the
+Hodge group \(\mathrm{SL}_2\) of the non-CM curve and has a \((5,0)\)
+part, which the source lacks, so the morphism is zero, and by comparison
+also in \(\Q_7\)-adic cohomology. The Abel--Jacobi class of each summand
+is the image of a Kummer class under this map, hence zero over \(L'\),
+and corestriction gives the statement over \(L\).
+\end{proof}
+
+For \(R\) as in Lemma~\ref{lem:aj} and defined over a number field
+\(K\), let \(\mathcal H_R\) be the union of the groups \(H^1(L,V_R)\) over
+number fields \(L\supset K\) in \(\overline\Q\); restriction is injective
+on these groups because its kernel is a \(\Q_7\)-vector space killed by
+the degree. By Lemma~\ref{lem:aj}, rational classes define a
+\(\Gal(\overline\Q/K)\)-equivariant linear map
+\(\AJ:\Pi\Griff^3(R^5_{\overline\Q})_\Q\to\mathcal H_R\).
+
+\begin{lemma}\label{lem:base-change}\coverage{absent}
+Let \(X\) be a smooth projective variety over a number field. Base change
+\(\Griff^3(X_{\overline\Q})_\Q\to\Griff^3(X_\C)_\Q\) is injective.
+\end{lemma}
+\begin{proof}
+An algebraic equivalence over \(\C\) consists of finitely many smooth
+projective curves, correspondences, degree-zero divisors and rational
+functions realizing an identity of cycles; all are defined over a finitely
+generated \(\overline\Q\)-algebra \(A\subset\C\). After shrinking
+\(\operatorname{Spec}A\) the curves form smooth projective families with
+geometrically connected fibres and the remaining data are flat, so the
+identity holds fibrewise. A closed point of \(\operatorname{Spec}A\) has
+residue field \(\overline\Q\), and its fibre is an algebraic equivalence
+over \(\overline\Q\) between the same cycles.
+\end{proof}
+
+\subsection{Marked cubics, root curves and Fano cycles}\label{subsec:fano}
+We use the pencil of \(A_5\)-invariant cubic threefolds of
+\cite[\S2]{RuddSelmer}: for a marking \(s\ne1\) put \(a_s=6/(s-1)\) and
+\(\mathcal V_s=\{p_3+a_sg_3=0\}\subset\mathbf P^4\), with \(t=s^2\); the
+base line \(\ell_0\) lies on every member. Put \(d=t-5\). The root and
+quotient curves are
+\begin{align}
+ R_t:\quad y^2&=x^3-27d^2(t+3)(t+27)x+54d^3(t+27)(t^2+18t-27),\label{eq:root-model}\\
+ E_t:\quad y^2&=x^3-27d^2(t+27)(t+243)x+54d^3(t+27)(t^2-486t-19683),\notag
+\end{align}
+with \(j(R_t)=J_3(t)=(t+27)(t+3)^3/t\) and
+\(j(E_t)=J_1(t)=(t+27)(t+243)^3/t^3\), and there is a degree-three
+isogeny \(\phi_t:R_t\to E_t\) \cite[\S2.2]{RuddSelmer}. The discriminant of
+the cubic in~\eqref{eq:root-model} satisfies
+\begin{equation}\label{eq:disc-model}
+ 4A^3+27B^2=-2^8\cdot3^{12}\,(t-5)^6\,t\,(t+27)^2,
+\end{equation}
+so over a field of characteristic at least \(5\) the model \(R_t\) is
+nonsingular exactly when \(t(t+27)(t-5)\ne0\).
+
+Write \(\theta=a_s\), \(m=\theta^2+3\theta+9\), and let \(\Phi_s\) be the
+incidence cubic of \cite[\S2]{RuddSelmer}, with leading coefficient
+\(\theta(\theta^3+3\theta^2-27\theta-54)/m^3\), and \(D_s\) the smooth
+projective curve \(r^2=\Phi_s(u^2)\) parametrizing residual lines. A parameter \(t\) in a
+field \(k\) of characteristic zero is \emph{admissible} if
+\(t(t+27)(t-5)\ne0\) and each square root \(s\) of \(t\) satisfies
+\(s\ne1\), \(s^2\ne-3\), \(m\ne0\), \(\mathcal V_s\) is smooth, \(\Phi_s\) is
+separable with nonzero constant term, and the \emph{incidence open} of the
+Fano surface \(S_s\) of \(\mathcal V_s\) is nonempty: the lines that miss
+\(\ell_0\), project from \(\ell_0\) to a line meeting the conic \(Q_0\) of
+\cite[\S2]{RuddSelmer} in two distinct points, and over each of them meet
+exactly one of the two residual lines. For such \(s\) the edge maps
+\(f_{ij}:S_s\to R_t\) and the cycle
+\[
+ Z_s=\Pi\bigl((f_s^\flat)_*[S_s]-[-1]_*(f_s^\flat)_*[S_s]\bigr),\qquad
+ f_s^\flat=(f_{05},f_{15},f_{25},f_{35},f_{45})-(f_{05},\ldots,f_{45})(\ell_0),
+\]
+on \(R_t^5\) are defined \cite[Definitions~2.3, 2.7, Proposition~2.4(1)]{RuddSelmer}.
+The \emph{direct cycle} is the half trace \(X_t=\tfrac12\nu_*Z_s\) from
+the marking algebra \(k[s]/(s^2-t)\); if \(t\) is a square in \(k\),
+\(X_t=\tfrac12(Z_s+Z_{-s})\). It is homologically trivial with
+\(\Pi X_t=X_t\) and \(\cl(X_t)\in H^1(k,T_{R_t})\) \cite[Proposition~2.6]{RuddSelmer}.
+The same recipe over a finite field of characteristic at least \(5\),
+different from \(7\), defines \(\bar X_{\bar t}\) whenever the reduced data
+satisfy the conditions of Definition~\ref{def:good-residue}.
+
+Let \(E_0\) be the curve \(176\mathrm{c}2\), \(y^2=x^3-x^2-77x+289\),
+without complex multiplication, and \(w=-729/11\). The maps
+\begin{equation}\label{eq:kappa}
+ \kappa_w:R_w\to E_{-11},\ (x,y)\mapsto(x/c^2,y/c^3),\ c=-\tfrac{21}{11};
+ \qquad
+ \kappa_0:E_{-11}\to E_0,\ (x,y)\mapsto\Bigl(\frac{x+192}{24^2},\frac y{24^3}\Bigr)
+\end{equation}
+are isomorphisms over \(\Q\) \cite[Lemma~2.2]{RuddSelmer}; the polynomial
+identities are rechecked in Appendix~\ref{app:evidence}. With
+\(\kappa=\kappa_0\circ\kappa_w\), the cycle
+\(B=(\kappa^{\times5})_*X_w\) on \(E_0^5\) is defined over \(\Q\) with
+\(\Pi B=B\) \cite[Definition~2.10, Proposition~2.11]{RuddSelmer}. Both
+scales in~\eqref{eq:kappa} are units at every prime \(p\notin\{2,3,7,11\}\),
+so \(\kappa\) has good reduction there. The curve \(E_w\) is
+\(176\mathrm{c}1\), \(3\)-isogenous to \(E_0\) over \(\Q\).
+
+\begin{proposition}\label{prop:specialization}\coverage{absent}\imports{specialization}
+Let \(\mathcal O\) be a henselian discrete valuation ring with fraction
+field \(K\) of characteristic zero and finite residue field \(k\) of
+characteristic different from \(7\). Let \(\mathcal R/\mathcal O\) be an
+elliptic curve, and for \(1\le i\le r\) let \(\mathcal S_i\) be smooth
+projective \(\mathcal O\)-schemes with geometrically connected fibres of
+dimension two, \(f_i:\mathcal S_i\to\mathcal R^5\) morphisms, and
+\(a_i\in\Z_{(7)}\). Put \(Y=\Pi\sum_ia_i(f_{i,K})_*[\mathcal S_{i,K}]\) and
+\(\overline Y=\Pi\sum_ia_i(f_{i,k})_*[\mathcal S_{i,k}]\), and identify
+\(T_{\mathcal R_K}\) with \(T_{\mathcal R_k}\) by smooth proper base
+change. Then \(\cl(Y)=\operatorname{inf}\cl(\overline Y)\) in
+\(H^1(K,T_{\mathcal R_K})\), and inflation is injective on \(H^1\).
+\end{proposition}
+\begin{proof}
+This is \cite[Proposition~3.7]{RuddTower}.
+\end{proof}
+
+\subsection{The certificate at 23}\label{subsec:c23}
+Let \(p\notin\{2,3,5,7,11\}\) be a prime at which \(E_0(\F_p)\) has
+order \(7m\) with \(7\nmid m\) and \(p\not\equiv1\pmod7\). The detector of
+\cite[Theorem~3.2(1)]{RuddSelmer} is a homomorphism
+\(\Lambda_p:H^1(\Q,T_{E_0})\to E_0(\F_p)[7]\), defined
+in~\cite[\S3.2, Step~7]{RuddSelmer} as the composite
+\begin{equation}\label{eq:detector}
+ H^1(\Q,T_{E_0})\xrightarrow{\loc_p}H^1(\Q_p,T_{E_0})
+ \xrightarrow{\operatorname{inf}^{-1}}H^1(\F_p,T_{E_0})
+ \longrightarrow H^1(\F_p,T_{E_0}/7T_{E_0})\xrightarrow{\ \mu_p\ }E_0(\F_p)[7],
+\end{equation}
+where the image of \(\loc_p\) consists of unramified classes and \(\mu_p\)
+is a cup product followed by a trace. The input of this paper is:
+\begin{equation}\label{eq:C23}
+\begin{minipage}{0.86\textwidth}
+\emph{Certificate at \(23\).} Over \(\F_{23}\), at both markings
+\(s=\pm3\) of the residue \(9\) of \(w\), the cubic \(\mathcal V_s\) is
+smooth, \(D_s\) and \(R_9\) are nonsingular, and the incidence open is
+nonempty \cite[Lemma~3.7]{RuddSelmer}; and
+\(\Lambda_{23}(\cl B)=(0,6)\ne O\) \cite[Proposition~3.9]{RuddSelmer}.
+\end{minipage}
+\end{equation}
+Both parts are computer-assisted in~\cite{RuddSelmer}: the first by a
+Gr\"obner-basis computation and an evaluation of the incidence recipe on
+enumerated lines, the second by the enumeration of lines fixed by twisted
+Frobenius maps, an exact linear-algebra identity, and the calibration
+\cite[Lemma~3.3]{RuddSelmer} on which part~(3) of the detector theorem
+rests. Only the nonvanishing of \(\Lambda_{23}(\cl B)\) is used here, so
+normalizations of the detector do not matter.
+
+By~\eqref{eq:detector}, \eqref{eq:C23} gives a nonzero unramified class
+\(\bar y\in H^1(\F_{23},T_{E_0}/7T_{E_0})\) with
+\begin{equation}\label{eq:loc23}
+ \loc_{23}\bigl(\cl(B)\bmod7\bigr)=\operatorname{inf}(\bar y)\ne0
+ \quad\text{in }H^1(\Q_{23},T_{E_0}/7T_{E_0}),
+\end{equation}
+since reduction modulo \(7\) commutes with inflation and inflation is
+injective on \(H^1\). In particular \(\loc_{23}\cl(B)\ne0\).

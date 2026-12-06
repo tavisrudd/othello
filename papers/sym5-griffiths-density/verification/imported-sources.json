@@ -1,0 +1,187 @@
+{
+  "cert23": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Normalization",
+        "matched": "Only nonvanishing is used, so unit scalings and signs do not matter.",
+        "requirement": "The detector is defined with the cited graph, edge ordering and root scale."
+      },
+      {
+        "aspect": "Domain",
+        "matched": "Applied to E_0 = 176c2 at p = 23, where #E_0(F_23) = 21 and 23 ≢ 1 mod 7.",
+        "requirement": "Λ_p is defined on H^1(Q, T') for E' over Q with eligible good reduction at p."
+      }
+    ],
+    "pinpoint": "Lemma 3.7 and Proposition 3.9 at p = 23 (residues r ≡ ±3 of w); Theorem 3.2(1) and §3.2 Step 7 for the definition of the detector; Lemma 3.3 (calibration) underlies Theorem 3.2(3)",
+    "used": "Smoothness and incidence data at the markings ±3 of the residue 9, and the nonvanishing Λ_23(cl B) = (0,6), which by the definition of Λ_23 as a composite through loc_23, inflation and reduction mod 7 gives a nonzero unramified class loc_23(cl(B) mod 7)."
+  },
+  "chebotarev": {
+    "citation": "SerreChebotarev",
+    "conventions": [
+      {
+        "aspect": "Framing",
+        "matched": "Applied to M/Q; the finite set S of excluded primes does not change the density.",
+        "requirement": "Density means π_C(x) ~ (|C|/|G|) x/log x over unramified places."
+      }
+    ],
+    "pinpoint": "§2.1, Théorème 1",
+    "used": "For a finite Galois extension of number fields, the primes with Frobenius in a conjugacy class C have natural density |C|/|G|."
+  },
+  "clifford": {
+    "citation": "SerreLinear",
+    "conventions": [
+      {
+        "aspect": "Field",
+        "matched": "The lemma is proved directly over any field with a cyclic complement.",
+        "requirement": "The cited statements are over C."
+      }
+    ],
+    "pinpoint": "§7.4, Proposition 23 and §8.1, Proposition 24",
+    "used": "Mackey's irreducibility criterion and Clifford's analysis of restriction to a normal subgroup, reproved in the needed form."
+  },
+  "cm-list": {
+    "citation": "SilvermanAdvanced",
+    "conventions": [
+      {
+        "aspect": "Framing",
+        "matched": "Used only for curves over Q: to exclude CM for j ≡ 12, 15, 21 mod 23 and to bound the CM curves by a finite set of j.",
+        "requirement": "The list concerns j-invariants of curves over Q."
+      }
+    ],
+    "pinpoint": "Chapter II and Appendix A",
+    "used": "An elliptic curve over Q with complex multiplication has one of thirteen integral j-invariants (the class-number-one orders)."
+  },
+  "cycleclass": {
+    "citation": "SGA4half",
+    "conventions": [
+      {
+        "aspect": "Coefficients",
+        "matched": "7-adic coefficients in characteristic 0 or p ≠ 7.",
+        "requirement": "Coefficients prime to the characteristic."
+      }
+    ],
+    "pinpoint": "Cycle, §2",
+    "used": "Cycle classes commute with proper pushforward."
+  },
+  "fano": {
+    "citation": "AltmanKleiman",
+    "conventions": [
+      {
+        "aspect": "Fibre",
+        "matched": "Smoothness of the special fibre is a hypothesis of a good residue.",
+        "requirement": "The cubic is smooth over the base."
+      }
+    ],
+    "pinpoint": "(1.4), (1.12), (1.16)(i), (4.2)",
+    "used": "Smoothness, projectivity and geometric connectedness of Fano schemes of smooth cubic threefolds, also over a base."
+  },
+  "hodge": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Every curve to which Lemma aj is applied has no complex multiplication.",
+        "requirement": "The curve has no complex multiplication."
+      }
+    ],
+    "pinpoint": "Proof of Proposition 5.3",
+    "used": "Correspondences from curves cannot reach the irreducible symmetric-fifth Hodge structure of a non-CM curve."
+  },
+  "local": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Tate twist",
+        "matched": "Same convention, Section 2.",
+        "requirement": "Covariant T_7 and the twist (−2)."
+      }
+    ],
+    "pinpoint": "Proposition 4.1(1) and its proof",
+    "used": "Vanishing of H^0 of V_R over a local field of good reduction by weights; the lattice statements follow from the long exact sequence."
+  },
+  "moduli": {
+    "citation": "RuddTower",
+    "conventions": [
+      {
+        "aspect": "Domain",
+        "matched": "Applied over Q_p, number fields and their completions to curves whose j-invariant reduces away from 0 and 1728.",
+        "requirement": "Noncuspidal t with J_3(t) ≠ 0, 1728, in characteristic zero."
+      }
+    ],
+    "pinpoint": "Lemma 3.4 (version at doi:10.5281/zenodo.24886193)",
+    "used": "The coordinate t on Y_0(3), its Fricke involution t ↦ 729/t, and the Galois-equivariant indexing of the non-backtracking subgroups by the roots of g_t."
+  },
+  "neron": {
+    "citation": "BLR",
+    "conventions": [
+      {
+        "aspect": "Source",
+        "matched": "The relative Fano scheme over Z_p is smooth.",
+        "requirement": "The source of the extended maps is smooth over the ring."
+      }
+    ],
+    "pinpoint": "§1.2, Proposition 8",
+    "used": "An abelian scheme over a discrete valuation ring is the Néron model of its generic fibre."
+  },
+  "nos": {
+    "citation": "SerreTate",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "ℓ = 3 and ℓ = 7, with p ≥ 23 or p = 23.",
+        "requirement": "ℓ different from the residue characteristic."
+      }
+    ],
+    "pinpoint": "Theorem 1",
+    "used": "An elliptic curve with good reduction over a finite extension of Q_p has unramified ℓ-adic Tate module for ℓ ≠ p."
+  },
+  "seesaw": {
+    "citation": "Mumford",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "R over the algebraic closure of Q.",
+        "requirement": "Complete varieties over an algebraically closed field."
+      }
+    ],
+    "pinpoint": "The seesaw theorem, cited by name",
+    "used": "A line bundle on R × R trivial on every R × {x} and on {O} × R is trivial."
+  },
+  "selmer-geometry": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Normalization",
+        "matched": "The root model and direct cycle are recalled in Section 2 with the same normalization; the model identities are rechecked here.",
+        "requirement": "Same root model, factor t−5, based product and reciprocal half trace."
+      }
+    ],
+    "pinpoint": "§2: Definitions 2.3, 2.5, 2.7, 2.10; Propositions 2.4(1), 2.6, 2.11; Lemma 2.2",
+    "used": "The pencil of marked cubics, edge maps, projector, Fano cycles Z_s, the direct cycle at w and the cycle B over Q, and the identification of the projected Abel–Jacobi class in H^1(k, T_R)."
+  },
+  "serre-open": {
+    "citation": "Serre",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied to E_t over K, isogenous to R_t, which has no complex multiplication by hypothesis.",
+        "requirement": "E over a number field K, without complex multiplication."
+      }
+    ],
+    "pinpoint": "Introduction, statement (1), p. 259",
+    "used": "For E without complex multiplication over a number field K, the index of the image of G_K in GL_2(Z/n) is bounded independently of n; hence the 3-adic image is open."
+  },
+  "specialization": {
+    "citation": "RuddTower",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "The relative Fano schemes over Z_p are smooth projective with geometrically connected fibres (Altman–Kleiman), and the edge maps extend (Néron property).",
+        "requirement": "Smooth projective surfaces with geometrically connected fibres mapping to the fifth power of an elliptic curve over the DVR."
+      }
+    ],
+    "pinpoint": "Proposition 3.7 (version at doi:10.5281/zenodo.24886193)",
+    "used": "Specialization of projected pushforward classes over a henselian DVR with finite residue field of characteristic ≠ 7, and injectivity of inflation."
+  }
+}

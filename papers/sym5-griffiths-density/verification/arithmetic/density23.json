@@ -1,0 +1,234 @@
+{
+ "census_F23": {
+  "nonsingular_pairs": 506,
+  "pairs_trace_+3": 33,
+  "pairs_trace_-3": 33,
+  "j_counts_trace_+3": {
+   "12": 11,
+   "15": 11,
+   "21": 11
+  },
+  "j_counts_trace_-3": {
+   "12": 11,
+   "15": 11,
+   "21": 11
+  },
+  "traces_for_j_in_12_15_21": {
+   "12": {
+    "-3": 11,
+    "3": 11
+   },
+   "15": {
+    "-3": 11,
+    "3": 11
+   },
+   "21": {
+    "-3": 11,
+    "3": 11
+   }
+  }
+ },
+ "E_176c2_points_F23": 21,
+ "E_176c1_points_F23": 21,
+ "j(E) mod 23": 12,
+ "w = -729/11 mod 23": 9,
+ "root_models_F23": {
+  "9": {
+   "A": 21,
+   "B": 12,
+   "nonsingular": true,
+   "j": 12,
+   "trace": 3,
+   "J_3(t)": 12
+  },
+  "1": {
+   "A": 8,
+   "B": 10,
+   "nonsingular": true,
+   "j": 21,
+   "trace": 3,
+   "J_3(t)": 21
+  },
+  "13": {
+   "A": 12,
+   "B": 19,
+   "nonsingular": true,
+   "j": 15,
+   "trace": -3,
+   "J_3(t)": 15
+  },
+  "16": {
+   "A": 11,
+   "B": 10,
+   "nonsingular": true,
+   "j": 12,
+   "trace": -3,
+   "J_3(t)": 12
+  },
+  "3": {
+   "A": 18,
+   "B": 18,
+   "nonsingular": true,
+   "j": 21,
+   "trace": -3,
+   "J_3(t)": 21
+  },
+  "12": {
+   "A": 18,
+   "B": 13,
+   "nonsingular": true,
+   "j": 15,
+   "trace": 3,
+   "J_3(t)": 15
+  }
+ },
+ "forward_chain": [
+  {
+   "t": 9,
+   "fricke": "12",
+   "forward_F23": [
+    "1"
+   ],
+   "siblings": [
+    {
+     "t": "1+7i",
+     "nonsingular": true,
+     "points_F529": 567,
+     "trace_F529": -37
+    },
+    {
+     "t": "1+16i",
+     "nonsingular": true,
+     "points_F529": 567,
+     "trace_F529": -37
+    }
+   ]
+  },
+  {
+   "t": 1,
+   "fricke": "16",
+   "forward_F23": [
+    "13"
+   ],
+   "siblings": [
+    {
+     "t": "9+6i",
+     "nonsingular": true,
+     "points_F529": 493,
+     "trace_F529": 37
+    },
+    {
+     "t": "9+17i",
+     "nonsingular": true,
+     "points_F529": 493,
+     "trace_F529": 37
+    }
+   ]
+  },
+  {
+   "t": 13,
+   "fricke": "3",
+   "forward_F23": [
+    "9"
+   ],
+   "siblings": [
+    {
+     "t": "3+7i",
+     "nonsingular": true,
+     "points_F529": 493,
+     "trace_F529": 37
+    },
+    {
+     "t": "3+16i",
+     "nonsingular": true,
+     "points_F529": 493,
+     "trace_F529": 37
+    }
+   ]
+  }
+ ],
+ "trace of E over F_529 = 3^2 - 2*23": -37,
+ "hensel_J3_equals_j": {
+  "12": {
+   "F23_roots": [
+    9,
+    16
+   ],
+   "derivative_at_roots": {
+    "9": 18,
+    "16": 10
+   },
+   "cycle_root": 9
+  },
+  "21": {
+   "F23_roots": [
+    1,
+    3
+   ],
+   "derivative_at_roots": {
+    "1": 7,
+    "3": 8
+   },
+   "cycle_root": 1
+  },
+  "15": {
+   "F23_roots": [
+    12,
+    13
+   ],
+   "derivative_at_roots": {
+    "12": 15,
+    "13": 2
+   },
+   "cycle_root": 13
+  }
+ },
+ "marking_scalars": {
+  "3": {
+   "theta": 3,
+   "m": 4,
+   "theta^3+3theta^2-27theta-54": 11
+  },
+  "-3": {
+   "theta": 10,
+   "m": 1,
+   "theta^3+3theta^2-27theta-54": 10
+  }
+ },
+ "frobenius_23": {
+  "-11 is a square mod 23": true,
+  "23 mod 12": 11,
+  "X^2-3X+23 mod 3 (coefficients)": [
+   1,
+   0,
+   2
+  ],
+  "a_23 mod 7": 3
+ },
+ "rational_CM_j_mod_23": [
+  0,
+  3,
+  5,
+  6,
+  7,
+  8,
+  9,
+  11,
+  19
+ ],
+ "CM_meets_12_15_21": [],
+ "density_naive_height": {
+  "fraction": "5168525028546/41426511213648",
+  "decimal_10": "1247637051e-10"
+ },
+ "density_j_height": "3/24 = 1/8",
+ "identities": {
+  "disc_X (X+27)(X+243)^3 - J X^3 = -3^39 J^2 (J-1728)^2": true,
+  "disc_X (X+27)(X+3)^3 - J X = -27 J^2 (J-1728)^2": true,
+  "4A^3+27B^2 of R_t = -2^8 3^12 (t-5)^6 t (t+27)^2": true,
+  "J_1(729/t) = J_3(t)": true,
+  "kappa_w: (A,B)(R_w) = (c^4,c^6)(A,B)(E_-11), c=-21/11": true,
+  "kappa_0: E_-11 -> E, X=(x+192)/24^2, Y=y/24^3 (cubic identity at five x)": true,
+  "evaluation points": "J in -3..3 (degree <= 6); t in -6..6 (degree <= 12); ten t for the rational identity (degree <= 4 after clearing t^4)"
+ }
+}
