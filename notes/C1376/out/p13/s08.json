@@ -1,0 +1,33 @@
+{
+ "admissibility": {
+  "Phi": [
+   5,
+   8,
+   6,
+   8
+  ],
+  "Phi_const": 8,
+  "Phi_disc": 0,
+  "R": [
+   0,
+   0
+  ],
+  "R_disc": 0,
+  "k": 7,
+  "m": 7,
+  "ok": false,
+  "s": 8,
+  "s2_plus_3": 2,
+  "t": 12,
+  "theta": 12
+ },
+ "eligible": false,
+ "order_R": null,
+ "p": 13,
+ "s": 8,
+ "smooth_cubic": false,
+ "status": "not evaluated",
+ "t": 12,
+ "t_bad": true,
+ "trace": null
+}

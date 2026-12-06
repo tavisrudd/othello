@@ -1,0 +1,59 @@
+{
+ "A_from_97_653": [
+  1,
+  5
+ ],
+ "B_from_97_653": [
+  5,
+  3
+ ],
+ "graph_rows": {
+  "23": [
+   0,
+   1
+  ],
+  "97": [
+   3,
+   0
+  ],
+  "653": [
+   5,
+   2
+  ]
+ },
+ "input_sha256": "fb359fdb1d6cfc63801275eff02b6a6f81b4acc4909425dfb9fb5bb8c13afbdd",
+ "nu23_wedge_nu97": 3,
+ "observed_row_23": [
+  0,
+  1
+ ],
+ "predicted_row_23_from_97_653": [
+  0,
+  1
+ ],
+ "predicted_rows_count": 14,
+ "primes_with_A_zero": [
+  23,
+  103,
+  647
+ ],
+ "primes_with_B_zero": [
+  97,
+  103,
+  283
+ ],
+ "unit_rows": {
+  "23": [
+   5,
+   6
+  ],
+  "97": [
+   5,
+   1
+  ],
+  "653": [
+   2,
+   2
+  ]
+ }
+}

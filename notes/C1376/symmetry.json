@@ -1,0 +1,75 @@
+{
+ "marking_swap": {
+  "gamma_det_on_W": -1,
+  "gamma_in_A5": false,
+  "gamma_oneline": "014532",
+  "gamma_sign_on_labels": -1,
+  "pairs": {
+   "s=3": {
+    "both_zero": 64,
+    "eps": [
+     -1
+    ],
+    "evaluations": 1088,
+    "gamma_images_on_V_minus_s": 375,
+    "match_eps_minus": 1024,
+    "match_eps_plus": 0,
+    "rational_lines": 375
+   },
+   "s=9": {
+    "both_zero": 64,
+    "eps": [
+     -1
+    ],
+    "evaluations": 1088,
+    "gamma_images_on_V_minus_s": 375,
+    "match_eps_minus": 1024,
+    "match_eps_plus": 0,
+    "rational_lines": 375
+   }
+  }
+ },
+ "p": 23,
+ "row_relation": {
+  "p=13 (mod 7: 6)": {
+   "dim_L": 3,
+   "dim_admissible_r": 5,
+   "rank_m": 3,
+   "rank_r_to_b": 3,
+   "relations_on_r": [],
+   "shape_conjugation_conflicts": 0
+  },
+  "p=23 (mod 7: 2)": {
+   "dim_L": 3,
+   "dim_admissible_r": 4,
+   "rank_m": 2,
+   "rank_r_to_b": 3,
+   "relations_on_r": [
+    [
+     5,
+     1,
+     1,
+     1,
+     0
+    ]
+   ],
+   "shape_conjugation_conflicts": 0
+  },
+  "p=53 (mod 7: 4)": {
+   "dim_L": 3,
+   "dim_admissible_r": 4,
+   "rank_m": 2,
+   "rank_r_to_b": 3,
+   "relations_on_r": [
+    [
+     5,
+     1,
+     1,
+     1,
+     0
+    ]
+   ],
+   "shape_conjugation_conflicts": 0
+  }
+ }
+}

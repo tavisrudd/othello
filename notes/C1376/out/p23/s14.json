@@ -1,0 +1,122 @@
+{
+ "admissibility": {
+  "Phi": [
+   1,
+   11,
+   8,
+   22
+  ],
+  "Phi_const": 22,
+  "Phi_disc": 2,
+  "R": [
+   18,
+   13
+  ],
+  "R_disc": 13,
+  "k": 19,
+  "m": 14,
+  "ok": true,
+  "s": 14,
+  "s2_plus_3": 15,
+  "t": 12,
+  "theta": 4
+ },
+ "conjugation_conflicts": 0,
+ "counts": {
+  "1": [
+   375,
+   375
+  ],
+  "h2": [
+   555,
+   555
+  ],
+  "h3": [
+   588,
+   588
+  ],
+  "h5": [
+   530,
+   530
+  ],
+  "h5p": [
+   530,
+   530
+  ]
+ },
+ "counts_ok": true,
+ "curve": {
+  "A": 18,
+  "B": 13,
+  "T1": [
+   16,
+   2
+  ],
+  "T1_convention": "papers (G_R of full order)"
+ },
+ "eligible": true,
+ "lS": [
+  2,
+  0,
+  3
+ ],
+ "lS_consistent": true,
+ "log_sigma": {
+  "1": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "h2": [
+   1,
+   1,
+   4,
+   4,
+   0
+  ],
+  "h3": [
+   4,
+   4,
+   4,
+   0,
+   0
+  ],
+  "h5": [
+   3,
+   0,
+   0,
+   0,
+   0
+  ],
+  "h5p": [
+   2,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "order_R": 21,
+ "p": 23,
+ "raw_row": [
+  1,
+  4,
+  3,
+  2,
+  4
+ ],
+ "relation": 0,
+ "s": 14,
+ "shapes_ok": true,
+ "smooth_cubic": true,
+ "status": "evaluated",
+ "t": 12,
+ "t_bad": false,
+ "trace": 3,
+ "value_kappa": 0,
+ "value_lS": 0,
+ "value_point": null,
+ "value_raw_row": 0
+}
