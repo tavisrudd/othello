@@ -1,0 +1,2 @@
+Python 3.14.3, python-flint 0.9.0 (uv run -q --with python-flint==0.9.0); imports ../../stage2a/kernel_certificate.py (initial periods)
+Run times: transport 17 s, mixed 25 s, assemble 25 s, cusp_logs 2 min, mixed_logs 1.5 min; each under 200 MiB.
