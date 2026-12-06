@@ -45,6 +45,7 @@ def statements(text):
 
 def lede(text):
     for old, new in [(r"\overline{\mathbf Q}", r"\overline\Q"), (r"\operatorname{Griff}", r"\Griff"),
+                     (r"\mathrm{Griff}", r"\Griff"), (r"_{\mathbf Q}", r"_\Q"),
                      (r"\mathbf Q", r"\Q"), (r"\mathbf C", r"\C"), (r"\mathbf F", r"\F"),
                      (r"\(", "$"), (r"\)", "$"), ("$`", "$"), ("`$", "$"), ("**", "")]:
         text = text.replace(old, new)

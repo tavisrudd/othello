@@ -187,6 +187,21 @@ mention and cite it thereafter, and refer to the current paper as "this paper".
 Do not use the programme's ordinal numbers as names in running text, tables, or
 bibliography entries.
 
+### README math
+
+A paper README is read on GitHub, so its mathematics must render there and stay
+legible as plain text. Before any export, view the README lede and abstract on
+the rendered page or check them against these rules:
+
+- Do not use `\operatorname`, custom macros, or other commands GitHub's math
+  renderer may reject. Write `\mathrm{Griff}`, `\mathbf Q`, `\overline{\mathbf Q}`.
+- Brace every multi-token subscript and superscript: `E^5_{\overline{\mathbf Q}}`,
+  `(\cdot)_{\mathbf Q}`, never `_\mathbf Q`.
+- Prefer Unicode for short symbols in running text (ℚ, ℂ, 𝔽₂₃, a₂₃, E⁵) and keep
+  inline math to what Unicode cannot express.
+- Keep any README/abstract lede checker's normalization in step with the README
+  spelling, so the checker still compares like with like.
+
 ## Theorem and proof architecture
 
 - Lead with the form of the result that carries the contribution—qualitative
