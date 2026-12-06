@@ -6,11 +6,11 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_second_fibre.pdf) · [TeX source](sym5_fano_second_fibre.tex) · [Verification guide](verification/README.md)
 
-**We prove from certified enclosures and the functional equation that, for the elliptic curve $E:y^2=x^3-3024x-26136$, a second fibre of the Fano family, the normalized ratio of the second derivative at the centre of $L(\mathrm{Sym}^5 E,s)$ to the height determinant of two Fano cycles agrees with $405/29^3$ to relative error below $1.13\times10^{-6}$, and that no other fraction of the shape the Bloch–Kato formula allows, with numerator and denominator at most $10^6$, lies in the certified interval.** The shape parallels the curve 176c2, with $29^3$ in the role of $11^3$. Exact equality and central vanishing remain open.
+**We prove from certified enclosures and the functional equation that, for the elliptic curve $E:y^2=x^3-3024x-26136$, a second fibre of the Fano family, the normalized ratio of the second derivative at the centre of $L(\mathrm{Sym}^5 E,s)$ to the height determinant of two Fano cycles agrees with $405/29^3$ to relative error below $1.13\times10^{-6}$.** The certified inputs are enclosures of the real heights and of the $L$-series sums; the local data and functional equation of the $L$-function are assumed. Under the conditional Bloch–Kato leading-term formula, a rational ratio lies in one of eight square classes, and no other fraction of the shape the formula allows, with numerator and denominator at most $10^6$, lies in the certified interval. Compared with the curve 176c2, the fibre changes the split multiplicative prime from 11 to 29 and the sign of the discriminant. Exact equality and central vanishing remain open.
 
 ## The comparison
 
-The two cycles are the full direct and reciprocal traces on the fibre $u=3/2$. With $R$ their absolute Beilinson–Bloch height determinant and $\Omega$ the primitive period in the Néron differential, the direct enclosures give
+The two cycles are the full direct and reciprocal traces on the fibre $u=3/2$. With $R$ their absolute Beilinson–Bloch height determinant and $\Omega=8U^6V^3/(2\pi)^3$ the Deligne period of the symmetric fifth power, where $U,V$ are the real and imaginary periods of the Néron differential, the direct enclosures give
 
 $$
 \begin{aligned}
@@ -19,15 +19,15 @@ q=\frac{L''(3)}{2\Omega R}&\in[0.016605828217084690,0.016605865579298671].
 \end{aligned}
 $$
 
-The split multiplicative factor at 29 is $3240/29^3$, eight times the candidate. At the comparison fibre 176c2 the corresponding factor is $1620/11^3$. The coarser enclosure comes from the smoothed sums with cutoff $10^{10}$. The square-class search runs over reduced fractions in it with numerator and denominator at most $10^6$ whose shape the conditional leading-term formula allows.
+The nonzero second derivative and even functional equation give order exactly two **if** $L(3)=0$. A separately evaluated enclosure of $L(3)$ sharpens the relative error bound to $8.1\times10^{-9}$.
 
-The nonzero second derivative and even functional equation give order exactly two **if** $L(3)=0$. Substituting a separately evaluated scalar certificate sharpens the relative error bound to $8.1\times10^{-9}$.
+The square-class search runs over reduced fractions with numerator and denominator at most $10^6$, in the coarser enclosure from the smoothed sums with cutoff $10^{10}$, whose shape the conditional leading-term formula allows. It finds 31 fractions, of which only $405/29^3$ lies in the direct interval. The split multiplicative factor at 29 is $3240/29^3$, eight times the candidate. At 176c2 the corresponding factor is $1620/11^3$; there, proved index divisibilities cancel the common odd part $405$, which survives in the candidate on this fibre.
 
-The two companion papers supply the height conventions and the construction and independence of the cycles. [Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24852205) · [Selmer Rank in a Symmetric Fifth-Power Family](https://doi.org/10.5281/zenodo.24882643)
+The manuscript states in one table which inputs are proved, imported, computed or conjectural, and gives the numerical methods and the error budget in an appendix. The two companion papers supply the height conventions and the construction and independence of the cycles. [Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24852205) · [Selmer Rank in a Symmetric Fifth-Power Family](https://doi.org/10.5281/zenodo.24882643)
 
 ## Reproducing the comparison
 
-From the paper root, run `bash verification/replay.sh` for the portable arithmetic checks or `make release-check` for those checks, the claim map, and a byte-for-byte clean build of the PDF. The numerical checker takes the native derivative and prime-trace receipts, local height coefficients and real contour endpoints as inputs. It recomputes the period, height determinant, quotient, refined interval and finite selection. [Numerical evidence and its scope](verification/README.md)
+From the paper root, run `bash verification/replay.sh` for the portable arithmetic checks or `make release-check` for those checks, the claim map, and a byte-for-byte clean build of the PDF. The replay consumes retained outputs of the upstream calculations: the native derivative and scalar certificates with their prime-trace receipts, the finite height coefficients and the real contour endpoints. It checks their identities and mutual consistency and recomputes the period, height determinant, quotient, refined interval and finite selection in exact rational arithmetic. It does not repeat the Green integrations, the finite-place geometry, the $L$-series summation or the trace proofs; a successful replay certifies the arithmetic built on those outputs. [Numerical evidence and its scope](verification/README.md)
 
 ## AI assistance
 

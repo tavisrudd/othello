@@ -10,9 +10,9 @@
       "comparison"
     ],
     "objects": "The ordinary central second derivative and the quotient by the primitive period and the two full-trace heights on the three-halves fibre.",
-    "hypotheses": "Specified geometric finite coefficients and Green enclosures, native analytic computation and its local and analytic inputs.",
+    "hypotheses": "(H1) the finite height coefficients and the real Green enclosures; (H2) the native enclosures of the truncated sums and their coefficient tail; (H3) the local data, analytic continuation, even functional equation and contour decay.",
     "conclusion": "Direct enclosures, relative error below 1.13e-6 and exact order two conditional on central vanishing.",
     "cautions": "Neither an unrestricted rational identification nor central vanishing follows. The native execution and Green transports are imported computational evidence.",
-    "statement_sha256": "1730467341d02e6bcbf3cf164e6b3e2dad8e61fc6913c7fd912f81f04ab01efd"
+    "statement_sha256": "99a1021460c798cb837e5a1a84b822ee57ec45a2d24c0c3008e706fb17889ad3"
   }
 }

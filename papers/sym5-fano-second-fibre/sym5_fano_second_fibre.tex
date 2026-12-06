@@ -1,10 +1,15 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1.03in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
 \newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ShaBK}{\operatorname{Sha}^{\mathrm{BK}}}
 \newcommand{\coverage}[1]{}
 \newcommand{\evidence}[1]{}
 \newcommand{\imports}[1]{}
@@ -20,11 +25,15 @@ for the elliptic curve \(E:y^2=x^3-3024x-26136\), a second fibre of
 the Fano family, the normalized ratio of the second derivative at the
 centre of \(L(\Sym^5 E,s)\) to the height determinant of two Fano
 cycles agrees with \(405/29^3\) to relative error below
-\(1.13\times10^{-6}\), and that no other fraction of the shape the
-Bloch--Kato formula allows, with numerator and denominator at most
-\(10^6\), lies in the certified interval. The shape parallels the curve
-\(176\mathrm{c}2\), with \(29^3\) in the role of \(11^3\). Exact
-equality and central vanishing remain open.
+\(1.13\times10^{-6}\). The certified inputs are enclosures of the real
+heights and of the \(L\)-series sums; the local data and functional
+equation of the \(L\)-function are assumed. Under the conditional
+Bloch--Kato leading-term formula, a rational ratio lies in one of eight
+square classes, and no other fraction of the shape the formula allows,
+with numerator and denominator at most \(10^6\), lies in the certified
+interval. Compared with the curve \(176\mathrm{c}2\), the fibre changes
+the split multiplicative prime from \(11\) to \(29\) and the sign of the
+discriminant. Exact equality and central vanishing remain open.
 \end{abstract}
 
 \section{The quotient on the fibre \(u=3/2\)}
@@ -35,23 +44,25 @@ pairing~\cite{Beilinson,BlochHeights} and the quadratic Taylor
 coefficient of the symmetric-fifth \(L\)-function can be computed
 independently. For the curve \(176\mathrm{c}2\), \emph{Finite Height
 Contributions of Two Fano Cycles on the Fifth Power of an Elliptic
-Curve}~\cite{heights} compares these quantities. On a second fibre of
-the same family, the conditional leading-term formula
-of~\cite[Proposition 7.3]{heights}, which takes the Bloch--Kato
-conjecture in the normalization of Burns and
-Flach~\cite{BlochKato,BurnsFlach}, confines a
-rational value of the corresponding quotient to eight square classes,
-and a sharp derivative interval retains one bounded candidate among
-them.
+Curve}~\cite{heights} compares these quantities. This paper makes the
+same comparison on a second fibre of the family. On this fibre the
+conditional leading-term formula of~\cite[Proposition 7.3]{heights},
+which takes the Bloch--Kato conjecture in the normalization of Burns
+and Flach~\cite{BlochKato,BurnsFlach}, confines a rational value of the
+quotient to eight square classes, and a sharp derivative interval
+retains one bounded candidate among them.
 
 We use the fibre \(u=3/2\) of \emph{Selmer Rank in a Symmetric
 Fifth-Power Family}~\cite{family}. On this fibre \(E\) has minimal
 model \(y^2=x^3-3024x-26136\). Write \(A,B\) for the full projected
 traces of the direct and reciprocal marked Fano surfaces on \(E^5\),
 in that order. Let \(R\) be the absolute determinant of their
-Beilinson--Bloch height pairing and \(\Omega>0\) the primitive period
-in the Néron differential \(dx/(2y)\). With \(L(s)=L(\Sym^5 E,s)\)
-in the ordinary, uncompleted motivic normalization, set
+Beilinson--Bloch height pairing. Let \(\Omega>0\) be the Deligne period
+of the symmetric fifth power in the integral basis of
+Section~\ref{sec:height}; it is \(8/(2\pi)^3\) times a monomial in the
+real and imaginary periods of the Néron differential \(dx/(2y)\). With
+\(L(s)=L(\Sym^5 E,s)\) in the ordinary, uncompleted motivic
+normalization, set
 \begin{equation}\label{eq:quotient}
  q=\frac{L''(3)}{2\Omega R},\qquad q_*=\frac{405}{29^3}.
 \end{equation}
@@ -60,10 +71,18 @@ Taylor coefficient, which is defined even when the central value is nonzero.
 
 \begin{theorem}[Direct comparison]\label{thm:comparison}
 \coverage{absent}\imports{heights,family}\evidence{comparison}
-Take the finite height coefficients and real height enclosures of
-Section~\ref{sec:height} and the validated native sums of
-Section~\ref{sec:analytic} as computational inputs. Assume the local
-data, analytic continuation and functional equation stated there. Then
+Assume the following inputs.
+\begin{enumerate}
+\item[(H1)] The finite height coefficients~\eqref{eq:finite} and the
+  real height enclosures of Table~\ref{tab:heights}.
+\item[(H2)] The enclosures of the truncated smoothed sums through
+  \(M=14600000000\) and of their coefficient tail, listed in
+  Appendix~\ref{app:budget}.
+\item[(H3)] The local data of Section~\ref{sec:analytic}, analytic
+  continuation, the even functional equation of the completed
+  function and the decay used for its contour shift.
+\end{enumerate}
+Then
 \[
 \begin{aligned}
 19.9297367084782699 &\le L''(3)\le 19.9297815493063055,\\
@@ -75,22 +94,68 @@ gives \(\lvert q/q_*-1\rvert<1.13\times10^{-6}\). If \(L(3)=0\),
 the order at \(3\) is exactly two.
 \end{theorem}
 
-The portable verification supplement recomputes the period, the height
-determinant and the interval division in rational arithmetic. It decodes
-the native derivative certificate and checks it against the execution
-records. The Green integrations, finite-place geometry and native
-summation with its trace proofs enter through their retained outputs.
-Run \path{verification/replay.sh} with Bash from the paper directory.
-The supplement \path{verification/height-inputs.md} describes the
-finite-place calculations and Green transports.
+\paragraph{Dependencies.}
+Table~\ref{tab:dependencies} lists what each result uses.
+Theorem~\ref{thm:comparison} uses the first eight rows,
+Corollary~\ref{cor:refined} adds the ninth, and the arithmetic
+criterion of Section~\ref{sec:criterion} adds the tenth. The
+verification supplement recomputes the rational steps and checks the
+identity and mutual consistency of the retained outputs. It does not
+repeat the Green integrations, the finite-place geometry, the
+\(L\)-series summation or the trace proofs. Appendix~\ref{app:budget}
+states the numerical methods and the error budget.
 
-The local factor at the split multiplicative prime is
-\(c_{29}=3240/29^3\), so the surviving candidate is \(c_{29}/8\).
-For \(176\mathrm{c}2\) the corresponding factor is
-\(c_{11}=1620/11^3\) and the candidate for \(q\) is
-\(1/(2^{13}11^3)\)~\cite{heights}. The role of \(11\) passes to \(29\),
-and \(405=1620/4\). These numerical relations suggest a comparison
-of the integral cycle indices at the two primes.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.36\textwidth}l@{}}
+\toprule
+Input & Status & Where\tabularnewline
+\midrule
+Cycles \(A,B\); residual independence at seven & Proved; imported & \cite[Prop.~7.1, Lemma~3.3]{family}\tabularnewline
+Height frames and finite-place method & Proved; imported & \cite[Props.~2.1, 5.15]{heights}\tabularnewline
+Finite coefficients~\eqref{eq:finite} & Computed on this fibre by that method; retained & Sec.~\ref{sec:height}\tabularnewline
+Real entries of Table~\ref{tab:heights} & Validated ball integration; retained endpoints & App.~\ref{app:budget}\tabularnewline
+\(\Omega\), \(R\), interval division, bounded search & Proved here in exact rational arithmetic & Secs.~\ref{sec:height}, \ref{sec:criterion}\tabularnewline
+Conductor, gamma factor, bad Euler factors & Computed by PARI/GP & Sec.~\ref{sec:analytic}\tabularnewline
+Continuation and functional equation & Imported theorem & \cite{NewtonThorne}\tabularnewline
+Finite sums and tail through \(M\); prime traces & Validated computation, retained; traces proved by point orders & App.~\ref{app:budget}\tabularnewline
+Scalar enclosure of \(L(3)\) & Validated computation, retained & App.~\ref{app:budget}\tabularnewline
+Leading-term formula & Conjecture & \cite{BlochKato,BurnsFlach}\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{Inputs to Theorem~\ref{thm:comparison},
+Corollary~\ref{cor:refined} and Proposition~\ref{prop:criterion}.
+``Retained'' means that the supplement contains the output of the
+computation and checks it, but does not repeat it.}\label{tab:dependencies}
+\end{table}
+
+\paragraph{What the second fibre tests.}
+The cycles, the height frames, the analytic method and the
+normalization of the leading-term formula are those
+of~\cite{family,heights}. The finite height coefficients, the real
+transports, the period, the local factors and the \(L\)-function data
+are computed here for this fibre. Relative to \(176\mathrm{c}2\) the
+fibre changes three things. The split multiplicative prime is \(29\)
+instead of \(11\), with Tate parameter of valuation three in both
+cases. The discriminant is positive, which contributes a factor eight
+to \(\Omega\) and a real Tamagawa factor eight. And the candidate is
+not shaped by known divisibilities of the cycle index. At
+\(176\mathrm{c}2\) the local factor at \(11\) is \(1620/11^3\). The
+divisibility \(180\mid I\) of the cycle index and the five-adic dual
+index \(J_5=5\), both proved there, cancel its odd part \(405=3^4\cdot5\),
+and the candidate \(1/(2^{13}11^3)\) is the value at which
+\(s_f/(I/180)^2\) is a power of two~\cite[Proposition 7.3]{heights};
+here \(I\) is the cycle index, \(J_5\) the five-adic dual index and
+\(s_f\) the order of the finite Bloch--Kato quotients, as in
+Section~\ref{sec:criterion}.
+Here the local factor at \(29\) is \(c_{29}=3240/29^3\), whose
+numerator has the same odd part. In both cases the numerator is the
+greatest common divisor of the minors of the same inertia matrix, of
+determinant \(3^5\cdot5!\), augmented by Frobenius columns
+(Section~\ref{sec:criterion}). The
+surviving candidate keeps that odd part: \(q_*=c_{29}/8\). The relation
+\(405=1620/4\) records only this common odd part. No theorem relates
+the cycle indices at the two fibres.
 
 \paragraph{Related work.}
 Beilinson and Bloch conjectured that the central behaviour of the
@@ -134,7 +199,7 @@ heights~\cite{BGK}. This paper repeats the comparison of~\cite{heights}
 on a second fibre of the family of~\cite{family}, with central order
 two for \(176\mathrm{c}2\) established in~\cite{Rudd}.
 
-\section{The height determinant and the primitive period}\label{sec:height}
+\section{The height determinant and the period}\label{sec:height}
 
 At \(u=3/2\) the reciprocal parameters are \(z=261\) and \(729/z=81/29\).
 Each full trace sums the two conjugate surfaces over \(\Q(\sqrt{29})\)
@@ -152,32 +217,33 @@ Use the chordal-normalized direct frame, the primitive mixed frame
 and the norm-normalized reciprocal frame of~\cite[Propositions 2.1 and 5.15]{heights}, with
 absolute heights divided by field degree. In these frames the three
 finite contributions on this fibre, in order \(AA,AB,BB\), are
-\[
+\begin{equation}\label{eq:finite}
  46656\log 3,\qquad 144\log 11,\qquad
  384\log 3-\frac{3040}{9}\log 29 .
-\]
+\end{equation}
 The good prime \(11\) occurs in the mixed frame. A change of rational
 frame shifts the finite and real contributions by opposite amounts.
 For the diagonals the real calculation transports the normal function
 from the same chordal anchor to the direct parameter and its Fricke
 image \(18\), dividing the reciprocal value by \(3^5\). The mixed
 constant is fixed at the complex-multiplication anchor of~\cite{heights}.
-Two contours to each endpoint give overlapping ball enclosures.
-Table~\ref{tab:heights} gives exterior bounds in the common frames.
+Table~\ref{tab:heights} gives the real enclosures to eighteen decimal
+places and the global pairings to twelve.
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{@{}cll@{}}
+\begin{tabular}{@{}crr@{}}
 \toprule
-Pair & Real contribution & Global height\\
+Pair & Real contribution \(a\), with \(a\le r\le a+10^{-18}\) & Global height \(b\), with \(b\le H\le b+10^{-12}\)\\
 \midrule
-\(AA\)&\([-343845.424338,-343845.424337]\)&\([-292588.569398,-292588.569397]\)\\
-\(AB\)&\([-159.444573,-159.444572]\)&\([185.852346,185.852347]\)\\
-\(BB\)&\([-75.079426,-75.079425]\)&\([-790.610009,-790.610008]\)\\
+\(AA\)&\(-343845.424337203088210520\)&\(-292588.569397103763\)\\
+\(AB\)&\(-159.444572350752842995\)&\(185.852346932212\)\\
+\(BB\)&\(-75.079425102937412418\)&\(-790.610008827593\)\\
 \bottomrule
 \end{tabular}
-\caption{Real and global pairings of the full traces, rounded outwards.
-The determinant calculation uses the unabridged intervals.}\label{tab:heights}
+\caption{Lower endpoints of the real and global pairings of the full
+traces in the common frames. The finite terms~\eqref{eq:finite} and the
+real enclosures reproduce~\eqref{eq:det}.}\label{tab:heights}
 \end{table}
 
 Adding the finite terms to the real entries and enclosing
@@ -190,17 +256,21 @@ absolute determinant satisfies
 
 \paragraph{Period convention.}
 The cubic has three real roots \(e_1>e_2>e_3\). Let \(U,V\) be the
-positive magnitudes of its primitive real and imaginary periods.
-In the integral eigencycle basis and the monomial quotient convention
-of~\cite{heights}, the positive-discriminant period is
-\(\Omega=8U^6V^3/(2\pi)^3\). The factor eight can be seen in the
-symmetric fifth: the conjugation-even columns have imaginary exponents
-\(0,2,4\). After the elliptic periods are extracted, the first three
-coefficients are polynomials of degrees \(0,1,2\) with leading
-coefficients \(1,1,1/2\). Their determinant is
-\((2-0)(4-0)(4-2)/2=8\).
-Putting \(d=e_1-e_3\), \(m=(e_2-e_3)/d\), elliptic integration
-along the adjacent cuts gives
+positive magnitudes of the primitive real and imaginary periods of
+\(dx/(2y)\). The Deligne period \(\Omega\) is the absolute determinant,
+divided by \((2\pi)^3\) for the twist, of the three-by-three matrix
+pairing the tangent monomials of~\cite{heights} with the three
+conjugation-even integral classes in the fifth symmetric power of the
+elliptic homology. For positive discriminant this gives
+\(\Omega=8U^6V^3/(2\pi)^3\)~\cite[Proposition 3.3(1)]{DW}. The factor
+eight can be seen directly: the conjugation-even columns have
+imaginary exponents \(0,2,4\). After the elliptic periods are
+extracted, the first three coefficients are polynomials of degrees
+\(0,1,2\) in that exponent, with leading coefficients \(1,1,1/2\). Their
+determinant is \((2-0)(4-0)(4-2)/2=8\). Put \(d=e_1-e_3\) and
+\(m=(e_2-e_3)/d\), and write \(\operatorname{AGM}(a,b)\) for the
+arithmetic--geometric mean. Elliptic integration along the adjacent
+cuts gives
 \[
  U=\frac{\pi}{\sqrt d\,\operatorname{AGM}(1,\sqrt{1-m})},\qquad
  V=\frac{\pi}{\sqrt d\,\operatorname{AGM}(1,\sqrt m)} .
@@ -220,9 +290,12 @@ Write \(g(s)=N^{s/2}\gamma(s)\),
 \(\Gamma_{\mathbf R}(v)=\pi^{-v/2}\Gamma(v/2)\).
 The local data computed by PARI/GP~\cite{PARI} are
 \[
- N=317499070821433344,\qquad (\mu)=(-2,-1,-1,0,0,1).
+ N=2^{18}\,3^{10}\,29^5=317499070821433344,\qquad (\mu)=(-2,-1,-1,0,0,1).
 \]
 The inverse bad Euler factors are \(1,1,1-T\) at \(2,3,29\), respectively (\(T=p^{-s}\)).
+The factor at \(29\) is the one forced by split multiplicative
+reduction: the inertia invariants of the symmetric fifth power form one
+line, on which Frobenius acts trivially.
 Since \(E\) has multiplicative reduction at \(29\), it has no complex
 multiplication. By symmetric power
 functoriality~\cite[Theorem~A]{NewtonThorne}, \(L\) is then the
@@ -260,79 +333,241 @@ combined coefficient-tail radius below \(2.242\times10^{-5}\) in the
 native evaluation. Here one bounds \(\sum_{n\le x}d_6(n)\) by
 \(x\sum_{j=0}^5\binom5j(\log x)^j/j!\), obtained by induction
 using the decreasing harmonic sum at each convolution.
-The resulting full interval has width \(0.0000448408280356\).
-A second traversal regenerates the dense certificate byte for byte.
-Point-order checks independently verified all \(653099301\)
-good-prime traces through \(M\).
+The resulting full interval has width \(0.0000448408280356\);
+Appendix~\ref{app:budget} itemizes it.
 
 Dividing the derivative endpoints by the opposite positive endpoints
 in~\eqref{eq:factor}, with unabridged rational bounds, gives the
-claimed interval and relative error. The scalar certificate gives
-\(\lvert L(3)\rvert<4.26\times10^{-10}\). If \(L(3)=0\), evenness
+claimed interval and relative error. If \(L(3)=0\), evenness
 of \(gL\) and \(g(3)\ne0\) force \(L'(3)=0\), while the lower
 bound for \(L''(3)\) is positive.
 \end{proof}
 
-\paragraph{Scalar-assisted comparison.}
-A separate scalar enclosure of \(L(3)\) gives a sharper estimate. Write \(D_M,L_M\)
-for the truncated second derivative and scalar, \(R_2\) for the tail of
-\(S_2\), and \(C\) for the coefficient of \(L(3)\) in~\eqref{eq:moment}.
-The same identity for the finite sums gives
+Almost all of the width comes from the tail of the central-value sum,
+multiplied by the coefficient of \(L(3)\) in~\eqref{eq:moment}. A
+separate enclosure of \(L(3)\) therefore sharpens the comparison. Write
+\(D_M,L_M\) for the truncated sums for \(L''(3)\) and \(L(3)\) at
+\(M=14600000000\), \(R_2\) for the tail of \(S_2\) beyond \(M\), and
+\(C\) for the coefficient of \(L(3)\) in~\eqref{eq:moment}.
+
+\begin{corollary}[Scalar-assisted comparison]\label{cor:refined}
+Assume, in addition to the hypotheses of Theorem~\ref{thm:comparison},
+the enclosure \(\lvert L(3)\rvert<4.26\times10^{-10}\) given by the
+scalar evaluation at cutoff \(2\times10^{10}\) in
+Appendix~\ref{app:budget}. Then
+\[
+ L''(3)\in[19.929758967898122,19.929759289886457],\qquad
+ |q/q_*-1|<8.1\times10^{-9}.
+\]
+\end{corollary}
+
+\begin{proof}
+The identity~\eqref{eq:moment} holds term by term for the finite sums,
+so
 \[
  L''(3)=D_M+C\bigl(L(3)-L_M\bigr)+4R_2/\gamma(3).
 \]
 The gamma recurrence gives
 \((\log g)'(3)=\tfrac12\log N-3\log(2\pi)-3\gamma_E+5/2\) and
 \((\log g)''(3)=\pi^2/2-9/4\), where \(\gamma_E\) is Euler's constant.
-Thus \(|C|<330\). Use the scalar enclosure from cutoff \(2\times10^{10}\)
-and the preceding divisor bound at \(\sigma=16\). Here
-\(\gamma(19)/\gamma(3)=16!17!18!/(2^{49}\pi^{48})\), giving
+Thus \(|C|<330\). The scalar enclosure and the enclosure of \(L_M\)
+give \(\lvert L(3)-L_M\rvert<4.597\times10^{-10}\). The divisor bound
+of the preceding proof at \(\sigma=16\), with
+\(\gamma(19)/\gamma(3)=16!17!18!/(2^{49}\pi^{48})\), gives
 \(|4R_2/\gamma(3)|<9.453\times10^{-10}\). Interval subtraction is
-valid for the correlated finite sums. The result is
-\[
- L''(3)\in[19.929758967898122,19.929759289886457],\qquad
- |q/q_*-1|<8.1\times10^{-9}.
-\]
+valid for the correlated finite sums, since it uses only the
+enclosures of \(L(3)\) and \(L_M\). Adding these bounds to the
+enclosure of \(D_M\) gives the interval, and division by~\eqref{eq:factor}
+gives the relative error.
+\end{proof}
+
+The scalar evaluation uses the same local data and computes the same
+Dirichlet coefficients with the same routines as the direct one, with
+a larger cutoff, a finer kernel table and its own tail bound. It is
+therefore an independent truncation and kernel evaluation of the same
+series, not an independent determination of its inputs. Its enclosure
+contains zero, so it does not decide central vanishing.
 
 \section{The arithmetic criterion and the bounded search}\label{sec:criterion}
 
-Write \(q_2=289/17400\). The local arithmetic of \(q_*\) and \(q_2\)
-makes different demands on the cycle indices.
-In the rank-two leading-term
-formula of~\cite[Proposition 7.3]{heights}, specialize the integral lattices to this
-fibre. Let \(I\) be the index of the two cycles in the integral finite
-lattice, \(J=2^{j_2}5^{j_5}\) the index of the polarized dual
-lattice in it, and \(s_f\) the product of the orders of the finite
-Bloch--Kato quotients~\cite{BlochKato}. Let \(2^{k_2},3^{k_3}\) be the local exponential
-volumes in the monomial tangent basis. The polarization has elementary
-divisors \((1,5,10,10,5,1)\). Hence the primal lattice times ten
-is contained in its polarized dual. Taking inverse images of the
-rational finite condition and then torsion-free images gives
-\(10S_\ell\subseteq S'_\ell\subseteq S_\ell\) for the corresponding
-lattices in rational finite cohomology with coefficients at \(\ell\).
-Their quotient is killed by ten and generated by at most two
-elements. Thus \(0\le j_2,j_5\le2\). Under rank two, the rational
-realization comparisons for both lattices, nondegeneracy, finiteness
-of the groups and index products, central vanishing and the conjectural
-leading-term equality, the arithmetic test reads
+This section specializes the leading-term formula
+of~\cite[Proposition 7.3]{heights} to the fibre and derives the
+square-class restriction used in the search. For each prime \(\ell\) let
+\(T_\ell=\Sym^5T_\ell(E)(-2)\) be the monomial quotient lattice,
+\(V_\ell=T_\ell[1/\ell]\) and \(D_\ell=V_\ell/T_\ell\). The cup
+polarization identifies the Tate dual \(T_\ell^\vee(1)\) with a
+sublattice \(T'_\ell\subseteq T_\ell\); in the monomial basis it has
+elementary divisors \((1,5,10,10,5,1)\), since the pairing has
+antidiagonal entries \(\pm\binom5i^{-1}\). Use inverse-image finite
+conditions on integral cohomology and image conditions on discrete
+cohomology. Let \(S_\ell\) and \(S'_\ell\) be the images of
+\(H^1_f(\Q,T_\ell)\) and \(H^1_f(\Q,T'_\ell)\) in
+\(H^1_f(\Q,V_\ell)\), and put
+\[
+ \ShaBK_\ell=H^1_f(\Q,D_\ell)/\operatorname{im}H^1_f(\Q,V_\ell),\qquad
+ s_f=\prod_\ell\#\ShaBK_\ell .
+\]
+Let \(I=\prod_\ell I_\ell\) and \(J=\prod_\ell J_\ell\), where
+\(I_\ell\) is the generalized index of
+\(\Z_\ell\operatorname{AJ}_\ell(A)+\Z_\ell\operatorname{AJ}_\ell(B)\)
+in \(S_\ell\) and \(J_\ell=[S_\ell:S'_\ell]\). For \(p=2,3\) let
+\(p^{k_p}\) be the volume of the inverse image under the Bloch--Kato
+exponential of the free local finite lattice at \(p\), with volume one
+for the three tangent monomials of~\cite{heights}.
+
+\begin{proposition}\label{prop:criterion}
+Assume that for every \(\ell\) the rational finite group
+\(H^1_f(\Q,V_\ell)\) is the realization of a rational motivic group of
+rank two with basis \(A,B\), the dual basis being identified by the
+polarization, and that the height pairing on that group is
+nondegenerate. Assume that \(s_f\) is finite, that \(I\) and \(J\) are
+finite products, that \(L(3)=0\), and the leading-term formula
+of~\cite{BlochKato,BurnsFlach} for this motive. Then
+\(J=2^{j_2}5^{j_5}\) with \(0\le j_2,j_5\le2\), and
 \begin{equation}\label{eq:arithmetic}
  q I^2=\frac{2^8\,3^4\,5}{29^3}\,2^{k_2+j_2}3^{k_3}5^{j_5}s_f .
 \end{equation}
-Here the local factors at \(2,3,29,\infty\) are respectively
-\(2^{3+k_2},2\cdot3^{k_3},3240/29^3,8\). Division by the two global
-torsion orders contributes \(1/4\). On the split Tate curve at \(29\)
-the inertia and Frobenius differences give the integral factor \(3240\),
-and the diagonal comparison contributes \(29^{-3}\).
+Moreover \(v_\ell(s_f)\) is even for every odd prime \(\ell\ne5\), and
+\(7\nmid I\).
+\end{proposition}
 
-For \(q_2=17^2/(2^3\cdot3\cdot5^2\cdot29)\), valuations in
-\eqref{eq:arithmetic} require \(v_p(s_f)=2v_p(I)+2\) at each of
-\(p=17,29\). At five they require
-\(2v_5(I)-v_5(s_f)=3+j_5\). Since \(0\le j_5\le2\), this forces
-\(v_5(I)>j_5\). For \(q_*=c_{29}/8\), the corresponding requirements
-at \(17,29\) allow trivial quotients, and the equation at five allows
-\(v_5(I)=j_5\). Both fractions satisfy the known arithmetic
-constraints, but only \(q_2\) requires these extra divisibilities.
+\begin{proof}
+\emph{The formula.} Follow the proof of~\cite[Proposition
+7.3]{heights}, which uses the determinant-line normalization
+of~\cite[\S5]{BlochKato} and~\cite{BurnsFlach}. The Betti-to-tangent
+comparison gives \(\Omega\) as above, and the real trivialization in
+the specified bases is \((\Omega R)^{-1}\). The regulator of the
+integral bases is \(R/(II')\) with \(I'=I/J\). The formula
+multiplies this regulator and \(\Omega\) by the local factors \(c_v\)
+and by \(s_f\) divided by the two global torsion orders. Since the
+leading coefficient is \(L''(3)/2\), it reads
+\(q=(J/I^2)\,s_f\prod_vc_v/4\) once both torsion orders are known to
+be two.
 
+\emph{Local factors.} The table below lists the factors \(c_v\); the
+arguments are those of~\cite[Proposition 7.2]{heights}, with the
+fibre-specific inputs indicated.
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\toprule
+\(v\) & \(c_v\) and reason\\
+\midrule
+\(2\) & \(2^{3+k_2}\). Additive, potentially good reduction: inertia
+contains \(-1\), which kills odd-primary invariants of the odd
+symmetric power; \(P_2=1\) and \(D_{\rm cris}=0\). An element acting by
+\(-1\) on \(E[4]\) kills fixed torsion beyond two-torsion, and a local
+involution exchanging three pairs of monomials leaves fixed dimension
+three, so there are eight invariant cosets.\\
+\(3\) & \(2\cdot3^{k_3}\). As at two, \(P_3=1\). The local mod-two image
+is \(S_3\), with fixed dimension one; a Frobenius lift has all quintic
+eigenvalues \(-1\) modulo three, so there is no diagonal three-torsion.\\
+\(29\) & \(3240/29^3\), derived below.\\
+good \(p\) & \(1\): unramified lattices off the diagonal; the
+good-reduction comparison for \(p>6\)~\cite[Theorem
+4.1(iii)]{BlochKato}; the ordinary flag argument of~\cite{heights} at
+\(p=5\), where \(a_5=-3\).\\
+\(\infty\) & \(8\): the real fixed-coset quotient
+of~\cite[\S3]{DW} has one half-integral coset in each of the three
+integral negative eigendirections of complex conjugation.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both global torsion products equal two: odd-primary torsion is killed
+by inertia at two, higher dyadic torsion by the element above, and the
+global mod-two image \(S_3\) has fixed dimension one on both lattices.
+Thus \(\prod_vc_v/4=2^{8+k_2}3^{4+k_3}5/29^3\), and
+\eqref{eq:arithmetic} follows.
+
+\emph{The factor at \(29\).} The reduction is split multiplicative and
+the Tate parameter has valuation three. Its unit part is a cube, since
+\(\gcd(3,28)=1\), so for \(\ell\ne29\) a split Tate basis \(x,y\) admits
+the tame inertia generator \(y\mapsto y+3x\) and a Frobenius lift
+\((x,y)\mapsto(29x,y)\). The off-diagonal factor is the order of the
+Frobenius-fixed torsion in the inertia coinvariants. In the basis
+\(v_i=x^{5-i}y^i\), inertia minus one has columns
+\((\binom ji3^{j-i})_{i<j}\) for \(1\le j\le5\), of full rank on the
+span of \(v_0,\ldots,v_4\) with determinant \(3^5\cdot5!=29160\). On
+the free quotient Frobenius acts by \(29^{-3}\ne1\). Adjoin the
+Frobenius-minus-one columns \(\operatorname{diag}(29^{5-i}-29^3)\),
+\(0\le i\le4\), after clearing the twist. The kernel and cokernel of
+Frobenius minus one on the finite coinvariants have equal order, which
+is the greatest common divisor of the five-by-five minors:
+\(3240=2^3\cdot3^4\cdot5\). For \(\ell=29\) the split multiplicative
+comparison of Dummigan and Watkins~\cite[Proposition 4.2]{DW},
+applicable since \(29>6\), gives the diagonal factor \(29^{-3}\).
+
+\emph{The dual index.} Since \(10T_\ell\subseteq T'_\ell\subseteq T_\ell\),
+taking inverse images of the rational finite condition and then
+torsion-free images gives \(10S_\ell\subseteq S'_\ell\subseteq S_\ell\).
+In rank two the quotient is killed by ten and generated by two
+elements, so \(J=2^{j_2}5^{j_5}\) with \(0\le j_2,j_5\le2\).
+
+\emph{Parity.} Let \(\ell\) be odd with \(\ell\ne5\). The binomial
+coefficients \(1,5,10\) are units at \(\ell\), so \(T'_\ell=T_\ell\) and
+the cup pairing \(T_\ell\times T_\ell\to\Z_\ell(1)\) is perfect. It is
+skew-symmetric, being the fifth symmetric power of the alternating Weil
+pairing. The finite conditions on \(D_\ell\) and on its dual are exact
+annihilators under local duality~\cite[Proposition 3.8]{BlochKato}. Under
+finiteness, the image of \(H^1_f(\Q,V_\ell)\) is the maximal divisible
+subgroup of \(H^1_f(\Q,D_\ell)\), so Flach's pairing is a nondegenerate
+pairing on \(\ShaBK_\ell\)~\cite[Theorem 1]{FlachCT}, and it is
+skew-symmetric~\cite[Theorem 2]{FlachCT}. On a finite group of odd order
+a skew-symmetric pairing is alternating, and a finite abelian group with
+a nondegenerate alternating pairing has square order. The excluded
+primes are those where this fails: at \(\ell=2\) skew-symmetry does not
+imply alternation, and at \(\ell=5\) the dual lattice differs from
+\(T_5\), so the pairing relates two different groups.
+
+\emph{Saturation at seven.} By~\cite[Proposition 7.1 and Lemma 3.3]{family}
+the Galois module \(T_7/7T_7\) has no global invariants, so
+\(H^1(\Q,T_7)\) is torsion-free, and the two integral classes
+\(\operatorname{AJ}_7(A),\operatorname{AJ}_7(B)\) lie in
+\(S_7=H^1_f(\Q,T_7)\) with independent reductions in
+\(H^1(\Q,T_7/7T_7)\): the two graph rows have determinant
+\(20\equiv6\pmod7\). If \(7\) divided \(I_7\), then since \(S_7\) has rank
+two there would be \(y\in S_7\) and \((a,b)\not\equiv(0,0)\pmod7\) with
+\(7y=a\operatorname{AJ}_7(A)+b\operatorname{AJ}_7(B)\). Reducing modulo
+seven gives a nontrivial relation between the two reductions, a
+contradiction. Hence \(I_7=1\).
+\end{proof}
+
+\begin{corollary}\label{cor:shape}
+Under the hypotheses of Proposition~\ref{prop:criterion}, if \(q\) is
+rational then \(q=29a\,t^2\) with \(a\in\{1,2,3,5,6,10,15,30\}\) and
+\(t\in\Q_{>0}\), and the reduced denominator of \(q\) is prime to seven.
+\end{corollary}
+
+\begin{proof}
+In~\eqref{eq:arithmetic}, \(I^2\) is a square and \(v_\ell(s_f)\) is
+even for odd \(\ell\ne5\). Hence \(v_p(q)\) is even for every prime
+\(p\notin\{2,3,5,29\}\), and \(v_{29}(q)=-3+v_{29}(s_f)-2v_{29}(I)\) is
+odd. At seven, \(v_7(q)=v_7(s_f)\ge0\) since \(7\nmid I\).
+\end{proof}
+
+These conditions are necessary for a rational value of \(q\) under the
+hypotheses; they are not a criterion for a fraction to be the value.
+
+\paragraph{The bounded search.}
+The smoothed sums with cutoff \(10^{10}\) give the coarser enclosure
+\[0.0165996\le q\le0.0166121,\]
+rounded outward here. We enumerate
+the reduced fractions \(m/n\) in this enclosure that
+Corollary~\ref{cor:shape} allows and that satisfy
+\(\max(m,n)\le10^6\). Write \(m=fi^2\) and \(n=gj^2\) with \(f,g\)
+squarefree; then \(fg=29a\) with \(a\) as above. For each \(a\) and each
+factorization \(29a=fg\): for each \(j\ge1\) with \(gj^2\le10^6\) and
+\(7\nmid gj^2\), let \(i\) run over the integers with
+\(fi^2\le10^6\) and
+\(\sqrt{q_{\min}gj^2/f}\le i\le\sqrt{q_{\max}gj^2/f}\), where
+\([q_{\min},q_{\max}]\) is the unrounded coarse enclosure, and keep
+\(fi^2/(gj^2)\) when \(\gcd(fi^2,gj^2)=1\) and it lies in the
+enclosure. Exactly 31 candidates pass, of which only \(q_*\) lies in
+the direct quotient interval of Theorem~\ref{thm:comparison}. The
+candidate of smallest denominator is \(q_2=289/17400\); the next is
+\(q_*\). There is no proved height bound or rationality theorem for
+\(q\).
+
+\paragraph{The two smallest candidates.}
 Substituting \(q=q_*\) and \(q=q_2\) in~\eqref{eq:factor} gives the
 respective intervals for \(L''(3)\)
 \[
@@ -344,24 +579,101 @@ q_2:&[19.933777886906,19.933777886907].
 The direct interval in Theorem~\ref{thm:comparison} contains the first
 and is disjoint from the second.
 
-For the wider search, the alternating pairing gives even valuations
-of \(s_f\) at odd primes other than five under the finite-group
-hypotheses~\cite[Theorems~1--2]{FlachCT}. The two graph rows of~\cite[Proposition 7.1]{family} span modulo
-seven, so the rank-two cycle lattice is saturated at seven and
-\(7\nmid I\).
-Thus~\eqref{eq:arithmetic} restricts a reduced positive candidate
-\(m/n\) to \(7\nmid n\) and to squarefree part of \(mn\) in
-\(29\{1,2,3,5,6,10,15,30\}\). The smoothed sums with cutoff
-\(10^{10}\) give the coarser enclosure
-\(0.0165996\le q\le0.0166121\), rounded outward here. In it, with
-\(\max(m,n)\le 10^6\), write \(m=fi^2\), \(n=gj^2\) and enumerate
-the coprime squarefree factorizations \(fg\) in this list. The height
-bound gives finite ranges for both square roots. Exactly 31 candidates
-pass, of which only \(q_*\) lies in the direct quotient interval.
-There is no proved height bound or rationality theorem for \(q\).
+The two fractions also make different arithmetic demands.
+For \(q_2=17^2/(2^3\cdot3\cdot5^2\cdot29)\), valuations in
+\eqref{eq:arithmetic} require \(v_p(s_f)=2v_p(I)+2\) at each of
+\(p=17,29\). At five they require
+\(2v_5(I)-v_5(s_f)=3+j_5\). Since \(0\le j_5\le2\), this forces
+\(v_5(I)>j_5\). For \(q_*=c_{29}/8\), the corresponding requirements
+at \(17,29\) allow trivial quotients, and the equation at five allows
+\(v_5(I)=j_5\). Both fractions satisfy the known arithmetic
+constraints, but only \(q_2\) requires these extra divisibilities.
 An independent arithmetic way to distinguish the two fractions would
 be to determine whether \(v_5(I)=j_5\), or to prove triviality of
 the finite quotient at \(17\) or \(29\).
+
+\appendix
+\section{Numerical methods and error budget}\label{app:budget}
+
+\paragraph{Real heights.}
+Each real entry is the value of a normal function obtained by
+transporting a solution of its differential system along a contour.
+The integration uses power series in complex ball arithmetic. Every step
+satisfies a denominator bound and a Cauchy bound on the series tail, and
+the incoming radii are propagated through the periods, the fifth powers,
+the primitives, the Hodge solves and the Chen integrals. Two contours to
+each endpoint give overlapping enclosures. They share the differential
+system and the implementation, so their agreement checks path
+independence; the enclosure itself rests on the validated integration.
+The supplement retains the endpoints of Table~\ref{tab:heights} and the
+finite coefficients~\eqref{eq:finite}, and assembles~\eqref{eq:det} in
+directed rational arithmetic with rational enclosures of the logarithms.
+
+\paragraph{The \(L\)-series sums.}
+The kernels \(K_j\) are tabulated on logarithmic cells covering the
+range of \(n/\sqrt N\), eight per binade, by degree-eleven Taylor
+polynomials. Their coefficients are ball enclosures of Mellin--Barnes
+integrals, and each cell carries certified bounds for the Taylor
+remainder and the slope. Kernel values are evaluated in binary
+floating point with an a priori rounding bound; each term is rounded to
+a multiple of \(2^{-90}\) and the terms are summed exactly in integer
+arithmetic, and the enclosure adds the rounding allowance of every
+term. The tail beyond \(M\) is bounded as in the proof of
+Theorem~\ref{thm:comparison}. The good-prime traces are computed during
+the summation. A second run regenerated the certificate byte for byte,
+which shows only that the computation is deterministic. That run also
+proved every one of the \(653099301\) good-prime traces through \(M\)
+by point orders, which determine \(\#E(\mathbf F_p)\) within the Hasse
+interval, and compared the tabulated kernels at \(210\) sample points
+with direct ball evaluations, as a consistency check of the table.
+
+\paragraph{Error budget.}
+Table~\ref{tab:budget} lists the half-widths of the two enclosures of
+\(L''(3)\), rounded upward. In the direct enclosure, \(C\approx234.61\)
+times the half-width \(3.45\times10^{-11}\) of \(L_M\) accounts for
+\(8.09\times10^{-9}\) of the half-width of \(D_M\), and the native record
+attributes the radius of \(L_M\) almost entirely to the rounding
+allowance. The
+second-moment sum contributes the remaining \(2.9\times10^{-10}\),
+from its kernel-cell and rounding errors. Likewise \(C\) times the tail
+\(9.553\times10^{-8}\) of the central-value sum accounts for
+\(2.2411\times10^{-5}\) of the coefficient tail. The scalar evaluation at
+cutoff \(2\times10^{10}\), with its own tail and rounding, gives
+\(\lvert L(3)\rvert\le4.2514\times10^{-10}\); adding the half-width of
+\(L_M\) gives \(\lvert L(3)-L_M\rvert\le4.5961\times10^{-10}\). The
+refinement uses the bound \(|C|<330\) rather than the value of \(C\).
+The coarse interval of Section~\ref{sec:criterion} comes from the same
+direct method at cutoff \(10^{10}\), where
+\(L''(3)\in[19.92234134,19.93717691]\).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Contribution & Theorem~\ref{thm:comparison} & Corollary~\ref{cor:refined}\\
+\midrule
+Finite sum \(D_M\): kernel cells and rounding & \(8.381\times10^{-9}\) & \(8.381\times10^{-9}\)\\
+Coefficient tail beyond \(M\) & \(2.24121\times10^{-5}\) & \\
+\(330\,\lvert L(3)-L_M\rvert\) & & \(1.5167\times10^{-7}\)\\
+Second-moment tail \(\lvert4R_2/\gamma(3)\rvert\) & included above & \(9.453\times10^{-10}\)\\
+\midrule
+Half-width & \(2.24205\times10^{-5}\) & \(1.6100\times10^{-7}\)\\
+\bottomrule
+\end{tabular}
+\caption{Half-widths of the enclosures of \(L''(3)\) at
+\(M=14600000000\).}\label{tab:budget}
+\end{table}
+
+\paragraph{What the supplement checks.}
+Running \path{verification/replay.sh} from the paper directory checks
+the identity of every retained artifact, decodes the derivative and
+scalar certificates, compares their endpoints with the execution
+records, and recomputes in exact rational arithmetic the height
+determinant, the period, the quotient, the refinement and the bounded
+search. It consumes the retained outputs of the Green integrations, the
+finite-place calculations and the native summation, and does not repeat
+them; \path{verification/height-inputs.md} describes the finite-place
+calculations and the Green transports.
 
 \section*{AI assistance disclosure}
 This project was developed with extensive assistance from OpenAI Codex and
