@@ -41,6 +41,7 @@
 - [2026-12-05 Sat 21:02] [[file:../C1364/index.org][C1364]] — Proved and folded into the family paper (1437d7da5): thm:zline (rank >= 2 over Q(sqrt delta) for density one of X_0(3)(Q)), prop:zline-fricke, lem:local-seven.
 - [2026-12-05 Sat 21:52] [[file:../C1367/index.org][C1367]] — Sym^3 note ready and materialized (mirror c905aaa); referee minor revision.
 - [2026-12-05 Sat 21:58] [[file:../C1369/index.org][C1369]] — Open to our knowledge (f5b0d6b36): no 7-parity theorem for Sym^5 V_7(E)(-2); closest is Garai-Jha-Shekhar arXiv:2611.08316 (relative, congruent ordinary curves, needs Lambda-torsion mu=0); all fibres are ordinary at 7. Corollary rank >= 3 on sign -1 stays conditional.
+- [2026-12-05 Sat 22:08] [[file:../C1365/index.org][C1365]] — Theorem proved with N_0 = 3 and written up as papers/sym5-griffiths-tower (mirror 9e29488): the Sym^5 summand of Griff^3(176c2^5) is infinite-dimensional over Q-bar and C. Astra cold read: accept after minor revisions (addressed); Claude cold read minor.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

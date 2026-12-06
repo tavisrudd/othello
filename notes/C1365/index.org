@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1365
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Astra review 2026-12-05 (Shnidman-Sweeting companion, section 13); Tavis go
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 20:50]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-05 Sat 22:08]
+  Note: Theorem proved with N_0 = 3 and written up as papers/sym5-griffiths-tower (mirror 9e29488): the Sym^5 summand of Griff^3(176c2^5) is infinite-dimensional over Q-bar and C. Astra cold read: accept after minor revisions (addressed); Claude cold read minor.
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
