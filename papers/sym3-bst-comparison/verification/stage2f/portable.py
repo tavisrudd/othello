@@ -119,6 +119,9 @@ def check():
     real, imag = (twice_k(Q(i, 16), pi) for i in (3, 13))
     omega = real * imag * imag * imag / (2 * pi)
     assert omega.overlaps(printed(main["Omega"]))
+    # The period enclosure printed in the paper.
+    omega_lo = Q("50.33566216074022234078618286433780697784")
+    assert omega_lo <= omega.lo and omega.hi <= omega_lo + Q(1, 10**38)
     trans = old / "transport"
     a = incoming(trans / "transport.out", "AA at a=10/3, s=2/sqrt3, real path:")
     b = incoming(trans / "transport.out", "A at a'=-19/3, s=5i/sqrt3, via +1.6:")
@@ -128,6 +131,9 @@ def check():
     ab = (-c - 128 * logs[7]) / 4
     det = aa * bb - ab * ab
     assert aa.lo > 0 and det.lo > 0 and det.overlaps(printed(main["R"]))
+    # The determinant bound printed in the paper.
+    centre, radius = Q("28850.69503841322385966038480655407716724"), Q("2.9e-34")
+    assert centre - radius <= det.lo and det.hi <= centre + radius
     cert = (old / "lvalue" / "ergodis-value.out").read_text()
     l, h = re.search(r"derivative order=2 t0=1 L=\[([^,]+),([^\]]+)\]", cert).groups()
     ratio = Bounds(Q(l), Q(h)) / (2 * omega * det)
@@ -135,8 +141,12 @@ def check():
     q = Q(main["match"])
     assert lo <= ratio.lo <= q <= ratio.hi <= hi and hi - lo < Q(1, 10**16)
     assert q == Q(1, 638976) and q / Q(12, 9 * 13) == Q(1, 65536)
+    # Numerical PARI value, treated as exact, against the same enclosures.
+    pari = re.search(r"L''\(2\) = (\S+)", (old / "lvalue" / "lvalue.out").read_text()).group(1)
+    numerical = Bounds(Q(pari), Q(pari)) / (2 * omega * det)
+    assert max(q - numerical.lo, numerical.hi - q) < Q("2.3e-44")
     print(
-        "PASS: three orders, independent periods, definite matrix, unique bounded rational and square-class quotient 2^-16"
+        "PASS: three orders, independent periods, definite matrix, unique bounded rational, square-class quotient 2^-16 and numerical PARI agreement"
     )
 
 

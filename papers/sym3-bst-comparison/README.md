@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym3-bst-comparison.pdf) · [TeX source](sym3-bst-comparison.tex) · [Mathematical supplement](height-calculation.md) · [Verification guide](verification/README.md)
 
-**For the elliptic curve $E=$ 39a1 at the Buhler–Schoen–Top rank-two parameter $t=5/2$, we compare the second derivative at the centre of the symmetric-cube $L$-function with the height determinant $R$ of two explicit cycles on $E^3$.** From certified enclosures of both, we prove that the normalized ratio $L''(2)/(2\Omega R)$, with $\Omega$ the primitive period, agrees with $1/638976=1/(2^{14}\cdot3\cdot13)$ to about thirteen significant digits, and that no other rational of height at most $10^8$ lies in the certified interval. The heights are computed independently of the $L$-value, and the rational is consistent with the square-class condition that the local factors of the Bloch–Kato formula impose away from 2 and 3. Exact equality remains open.
+**We prove that, for the elliptic curve $E=$ 39a1 and the two cycles on $E^3$ that Buhler, Schoen and Top construct at the parameter $t=5/2$, the ratio $L''(2)/(2\Omega R)$ agrees with $1/638976=1/(2^{14}\cdot3\cdot13)$ to about thirteen significant digits, and that no other rational of height at most $10^8$ lies in the certified interval.** Here $L''(2)$ is the central second derivative of the symmetric-cube $L$-function, $\Omega$ the primitive period and $R$ the height determinant of the cycles. The theorem is conditional on two stated inputs: geometric identities expressing the heights through transported complex potentials, derived in the accompanying supplement, and a computer-certified enclosure of $L''(2)$. Limits at degenerating fibres fix the finite-place height corrections independently of the $L$-value. The rational is consistent with the square-class condition that the local factors of the Bloch–Kato formula impose away from 2 and 3. Exact equality remains open.
 
 ## The comparison
 
@@ -19,7 +19,7 @@ $$
 \end{aligned}
 $$
 
-Cusp limits fix the absolute height frames independently of the derivative. The search covered every reduced positive fraction with numerator and denominator at most $10^8$. The certified relative agreement is within $3.3\times10^{-14}$. Substituting the separate numerical PARI derivative while retaining the height and period enclosures gives absolute agreement within $2.3\times10^{-44}$.
+Cusp limits fix the absolute height frames independently of the derivative. Among reduced positive fractions with numerator and denominator at most $10^8$, the interval contains exactly one. The certified relative agreement is within $3.3\times10^{-14}$. Dividing the separate numerical PARI derivative, to forty significant digits $4.545456601049529834269077181221457106880$, by the enclosure $0<\Omega-50.33566216074022234078618286433780697784<10^{-38}$ and the determinant bound $|R-28850.69503841322385966038480655407716724|<2.9\times10^{-34}$ gives an interval within $2.3\times10^{-44}$ of $1/638976$. PARI's value carries no certified error bound.
 
 Under the leading-term formula, the matching rational divided by the local factor has even valuations away from 2 and 3. With the diagonal Tamagawa exponent $v_{13}(c_{13})=-1$ of Dummigan–Watkins, Proposition 4.2, the local factor is $12/(3^2\cdot13)$ and the quotient is $2^{-16}$, so the criterion holds. The arithmetic origin of this remaining power of two is open.
 

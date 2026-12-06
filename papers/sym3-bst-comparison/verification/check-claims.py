@@ -65,10 +65,13 @@ def check():
     # All divisions are monotone since R, Omega and both L'' endpoints are positive.
     llo, lhi = "4.54545660104938243", "4.54545660104967553"
     qlo, qhi = "1.5650040064102056", "1.5650040064103066"
-    rc, omega_lo, omega_hi = "28850.695038413223859660384806554077167", "50.33566216074022234078618", "50.33566216074022234078619"
-    require(all(x in tex for x in (rc, omega_lo, omega_hi)), "period or regulator endpoints")
+    rc = "28850.69503841322385966038480655407716724"
+    omega_lo = "50.33566216074022234078618286433780697784"
+    omega_hi = "50.33566216074022234078618286433780697785"
+    require(all(x in tex for x in (rc, omega_lo + r"<10^{-38}")), "period or regulator endpoints")
     require(all(x in s for x in (llo,lhi,qlo,qhi) for s in (tex,readme)), "derivative or quotient endpoints")
-    rad = Q("5.3e-34")
+    rad = Q("2.9e-34")
+    require(r"<2.9\times10^{-34}" in tex, "regulator radius")
     lower = Q(llo)/(2*(Q(rc)+rad)*Q(omega_hi))
     upper = Q(lhi)/(2*(Q(rc)-rad)*Q(omega_lo))
     qstar = Q(1,638976)
@@ -81,6 +84,17 @@ def check():
     table = load("stage2f/comparison.json")
     require(low <= Q(table["q_lower_dyadic"]) <= qstar <= Q(table["q_upper_dyadic"]) <= high, "full precision division")
     require(table["match"] == str(qstar), "unique bounded match")
+    # stage2f/portable.py checks that the printed period and regulator bounds contain
+    # its independent rational enclosures.
+    # Numerical PARI agreement, recomputed from the printed forty-digit value and bounds.
+    pari = "4.545456601049529834269077181221457106880"
+    pari_out = (HERE / "stage2d/lvalue/lvalue.out").read_text()
+    require(f"L''(2) = {pari}" in pari_out and pari in tex and pari in readme, "PARI digits")
+    plo = Q(pari)/(2*(Q(rc)+rad)*Q(omega_hi))
+    phi = Q(pari)/(2*(Q(rc)-rad)*Q(omega_lo))
+    gap = max(qstar-plo, phi-qstar)
+    require(gap < Q("2.3e-44") and gap/qstar < Q("1.5e-38"), "PARI agreement bound")
+    require(r"\(2.3\times10^{-44}\)" in tex and "$2.3\\times10^{-44}$" in readme, "PARI agreement statement")
     # Square-class criterion with the Dummigan-Watkins exponent v_13(c_13) = -1.
     require(qstar/Q(12,9*13) == Q(1,2**16), "square-class quotient")
     domain = (HERE / "stage2f/candidates.org").read_bytes()
@@ -102,8 +116,10 @@ def check():
         for words in PROCESS_WORDS:
             require(words not in text, f"process narrative in {path.relative_to(ROOT)}: {words}")
     abstract = tex.split(r"\begin{abstract}",1)[1].split(r"\end{abstract}",1)[0]
-    require(flat(abstract).startswith("For the elliptic curve")
-            and readme.split("**",2)[1].startswith("For the elliptic curve"), "opening")
+    require(flat(abstract).startswith("We prove that, for the elliptic curve")
+            and readme.split("**",2)[1].startswith("We prove that, for the elliptic curve")
+            and "conditional on two stated inputs" in flat(abstract)
+            and "conditional on two stated inputs" in front, "opening")
     paper_disclosure = tex.split(r"\section*{AI assistance disclosure}",1)[1].split(r"\bibliographystyle",1)[0]
     readme_disclosure = readme.split("## AI assistance",1)[1].split("## Citation",1)[0]
     require(flat(paper_disclosure) == flat(readme_disclosure) and "assumes responsibility" in paper_disclosure, "AI disclosures")
