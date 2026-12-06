@@ -25,6 +25,15 @@ geometric identifications and polarization argument are proved in the text;
 the scripts check only the explicit algebra, orbit ranks, and subgroup
 enumeration stated in their headers.
 
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, exact computation, verification, and
+manuscript drafting and revision. The author checked the resulting arguments,
+computations, code, and cited sources, reviewed and edited all AI-assisted
+material, and assumes responsibility for all content.
+
 ## License
 
 The contents of this repository are licensed under CC BY 4.0; see `LICENSE`.
