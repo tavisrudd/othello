@@ -1,0 +1,14 @@
+{
+  "family": {
+    "citation": "family",
+    "pinpoint": "Proposition 7.1, A fibre outside the progression",
+    "used": "Definition of the two projected conjugate traces and independence of their seven-adic Abel–Jacobi classes.",
+    "conventions": [{"aspect": "fibre and basis", "requirement": "Use the direct and reciprocal markings on the common elliptic quotient.", "matched": "At z=261 the specialization rows on the two ordered traces are (4,3) and (0,5)."}]
+  },
+  "heights": {
+    "citation": "heights",
+    "pinpoint": "Propositions 2.1, 5.15 and 7.3; sections on Green continuation and analytic enclosure",
+    "used": "Height frames, transport normalizations, integral tangent basis and comparison at the seed.",
+    "conventions": [{"aspect": "normalization", "requirement": "Use full traces, absolute field-degree heights, the product polarization and the monomial de Rham basis.", "matched": "The named full traces give R. The positive-discriminant Betti basis gives the factor eight in the new period."}]
+  }
+}

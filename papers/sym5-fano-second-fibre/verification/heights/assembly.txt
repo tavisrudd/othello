@@ -1,0 +1,1 @@
+PASS: two contours per entry, rational log bounds, negative definiteness and determinant enclosure.

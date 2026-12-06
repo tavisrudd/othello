@@ -1,0 +1,8 @@
+framing=ok source=ok
+replay=identical
+mesh_samples=210 within_bounds=ok
+traces_proved=653099301 bad_primes=3
+derivative order=0 t0=1 L=[-9.55610631400364050e-8,9.55610625411393377e-8]
+derivative order=1 t0=1 L=[-1.47205580952064612e-6,1.47205581874626449e-6]
+derivative order=2 t0=1 L=[1.99297367084782699e1,1.99297815493063055e1]
+check=pass

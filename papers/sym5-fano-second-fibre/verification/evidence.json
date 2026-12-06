@@ -1,0 +1,7 @@
+{
+  "comparison": {
+    "role": "Dense derivative and scalar endpoints, native evaluation and trace-check receipts, finite and real height inputs, the period and regulator, moment refinement, rational enumeration and frozen pairwise decision.",
+    "checksum_manifest": "verification/numeric-manifest.json",
+    "commands": ["bash verification/replay.sh"]
+  }
+}

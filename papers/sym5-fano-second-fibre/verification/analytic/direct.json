@@ -1,0 +1,89 @@
+{
+  "bad_primes": 3,
+  "canonical_request": "ergodis.symmetric-power-l.derivatives.v1\ncurve=[0, 0, 0, -3024, -26136]\nlocal_sha256=4fe7bf705d303fb0784d33762be79b99d26ec7a690d0ca52133b0d110e9dcd10\ncutoff=14600000000\ntwice_s=6\nsmoothings=3ff0000000000000\nbits=3\nd1=12\nderivative_order=2\n",
+  "certificate_bytes": 872,
+  "certificate_sha256": "a1b45329ede79971ecfe687116d214f26038ca04a7f20e7a9b6fd1ea991b8baf",
+  "cutoff": 14600000000,
+  "format": "ergodis.symmetric-power-l.derivatives.v1",
+  "full_width_below_1e_4": true,
+  "good_traces_proved": 653099301,
+  "large_primes": 653087933,
+  "large_trace_sha256": "7157768e37b86abb0ab5d00a7033fdb60f7feec694c38a7e0e1ed06ab3ef64da",
+  "local_sha256": "4fe7bf705d303fb0784d33762be79b99d26ec7a690d0ca52133b0d110e9dcd10",
+  "mesh_samples": 210,
+  "meshes": [
+    {
+      "e0": -30,
+      "e1": 5,
+      "moment": 0,
+      "sha256": "10410425c5d2e4acd885c2348c2515f49c83f9eb75085f07f12dacbfa3364026"
+    },
+    {
+      "e0": -30,
+      "e1": 5,
+      "moment": 1,
+      "sha256": "33c5f86929b8d13cf15cbd63e189638b68aac9a0dfecd15c4561da4e941f0ccd"
+    },
+    {
+      "e0": -30,
+      "e1": 5,
+      "moment": 2,
+      "sha256": "4a4580cfda4c4a4ebac2a04b47b6c5437a19f04c54642cd460c0570b975d178d"
+    }
+  ],
+  "native_mesh_claim": "within_bounds",
+  "native_replay_claim": "identical",
+  "native_trace_claim": "all_good_primes_proved",
+  "nonzero": true,
+  "ordinary_derivatives": {
+    "0": {
+      "dense_full_exact_decimal": [
+        "-9.556106314003639178475900915754603914820108911953866481781005859375E-8",
+        "9.55610625411393244437723991542565915580098589998669922351837158203125E-8"
+      ],
+      "dense_truncated_exact_decimal": [
+        "-3.4472822049759933943691532092328520288371240809510709368623793125152587890625E-11",
+        "3.44722231526937755668635382096348478142555649128553341142833232879638671875E-11"
+      ],
+      "native_outward_full_decimal": [
+        "-9.55610631400364050e-8",
+        "9.55610625411393377e-8"
+      ]
+    },
+    "1": {
+      "dense_full_exact_decimal": [
+        "-0.000001472055809520645905464687232255815985126901068724691867828369140625",
+        "0.00000147205581874626428092074637010711057882872410118579864501953125"
+      ],
+      "dense_truncated_exact_decimal": [
+        "-5.3102210284627807107563644126364300890319469772293814457952976226806640625E-10",
+        "5.31031328464771710564792806387283963243106654772418551146984100341796875E-10"
+      ],
+      "native_outward_full_decimal": [
+        "-1.47205580952064612e-6",
+        "1.47205581874626449e-6"
+      ]
+    },
+    "2": {
+      "dense_full_exact_decimal": [
+        "19.9297367084782734991676989011466503143310546875",
+        "19.929781549306301968726984341628849506378173828125"
+      ],
+      "dense_truncated_exact_decimal": [
+        "19.92975912051219467002738383598625659942626953125",
+        "19.929759137272384350580978207290172576904296875"
+      ],
+      "native_outward_full_decimal": [
+        "1.99297367084782699e1",
+        "1.99297815493063055e1"
+      ]
+    }
+  },
+  "schema": 1,
+  "second_full_width_exact_decimal": "0.0000448408280356",
+  "second_full_width_exact_fraction": "112102070089/2500000000000000",
+  "small_primes": 11371,
+  "source_sha256": "586bf887690d874b378c6d4fbe5b9b5b359ca576941adc97a5fb7539caedb9be",
+  "status": "pass",
+  "terms": 14600000000
+}

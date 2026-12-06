@@ -1,0 +1,92 @@
+{
+  "scalar_L": [
+    "-0.0000000004251302318",
+    "0.0000000004251292561"
+  ],
+  "results": [
+    {
+      "cutoff": 10000000000,
+      "truncated_Lpp": [
+        "19.929759120515576",
+        "19.929759137269003"
+      ],
+      "scalar_difference_abs_upper": "0.00000000045958816515",
+      "second_moment_tail_propagated_upper": "0.00000033344141894997",
+      "refined_Lpp": [
+        "19.929758635410063",
+        "19.929759622374516"
+      ],
+      "refined_width_upper": "0.000000986964452208",
+      "refined_q": [
+        "0.016605846487013089",
+        "0.016605847309370274"
+      ],
+      "predicted_Lpp_405_over_29_cubed": [
+        "19.929759128892440",
+        "19.929759128892441"
+      ],
+      "direct_surviving_candidate_count": 31,
+      "surviving_bounded_shape_candidates": [
+        "405/24389"
+      ]
+    },
+    {
+      "cutoff": 14600000000,
+      "truncated_Lpp": [
+        "19.929759120512194",
+        "19.929759137272385"
+      ],
+      "scalar_difference_abs_upper": "0.00000000045960245488",
+      "second_moment_tail_propagated_upper": "0.00000000094526205051",
+      "refined_Lpp": [
+        "19.929758967898122",
+        "19.929759289886457"
+      ],
+      "refined_width_upper": "0.000000321988333997",
+      "refined_q": [
+        "0.016605846764048340",
+        "0.016605847032335024"
+      ],
+      "predicted_Lpp_405_over_29_cubed": [
+        "19.929759128892440",
+        "19.929759128892441"
+      ],
+      "direct_surviving_candidate_count": 1,
+      "surviving_bounded_shape_candidates": [
+        "405/24389"
+      ]
+    }
+  ],
+  "stage_3": {
+    "targets_fixed_before_direct_run": true,
+    "direct_q": [
+      "0.016605828217084690",
+      "0.016605865579298671"
+    ],
+    "R": [
+      "231288910.339036595154",
+      "231288910.339036595155"
+    ],
+    "recomputed_twice_Omega_R": [
+      "1200.165173813722811345044337527234",
+      "1200.165173813722811350233367870516"
+    ],
+    "bands": {
+      "405/24389": {
+        "frozen_Lpp_band": [
+          "19.929759128892",
+          "19.929759128893"
+        ],
+        "intersects_direct_Lpp": true
+      },
+      "289/17400": {
+        "frozen_Lpp_band": [
+          "19.933777886906",
+          "19.933777886907"
+        ],
+        "intersects_direct_Lpp": false
+      }
+    },
+    "pairwise_arithmetic_preference": "passes"
+  }
+}
