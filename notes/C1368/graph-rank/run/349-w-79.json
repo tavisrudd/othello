@@ -1,0 +1,109 @@
+{
+ "classes": [
+  {
+   "chord_checks": 64221,
+   "closed_points": {
+    "1": 395,
+    "2": 63830
+   },
+   "count": 128055,
+   "logs": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "permutation": [
+    0,
+    1,
+    3,
+    2,
+    5,
+    4
+   ]
+  },
+  {
+   "chord_checks": 24360,
+   "closed_points": {
+    "1": 2,
+    "5": 24360
+   },
+   "count": 121802,
+   "logs": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "permutation": [
+    0,
+    2,
+    4,
+    1,
+    5,
+    3
+   ]
+  },
+  {
+   "chord_checks": 24360,
+   "closed_points": {
+    "1": 2,
+    "5": 24360
+   },
+   "count": 121802,
+   "logs": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "permutation": [
+    0,
+    4,
+    5,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "chord_checks": 38917,
+   "closed_points": {
+    "1": 1,
+    "3": 38916
+   },
+   "count": 116749,
+   "logs": [
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "permutation": [
+    1,
+    2,
+    0,
+    5,
+    3,
+    4
+   ]
+  }
+ ],
+ "order": 364,
+ "p": 349,
+ "parameter": 308,
+ "root_a4_a6": [
+  186,
+  341
+ ],
+ "s": 79,
+ "seven_torsion_generator": [
+  31,
+  95
+ ],
+ "source": "w"
+}

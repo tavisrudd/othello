@@ -1,0 +1,420 @@
+{
+  "determinant_mod_7": 4,
+  "kernel_mod_7": [
+    [
+      0,
+      0
+    ]
+  ],
+  "markings": [
+    {
+      "fixed_lines": 488408,
+      "half_log": 3,
+      "orbits": 151882,
+      "p": 349,
+      "raw": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "root_log": 6,
+      "s": 35,
+      "source": "z",
+      "transverse_chords": 151871
+    },
+    {
+      "fixed_lines": 488408,
+      "half_log": 3,
+      "orbits": 151882,
+      "p": 349,
+      "raw": [
+        0,
+        0,
+        6,
+        6,
+        2
+      ],
+      "root_log": 6,
+      "s": -35,
+      "source": "z",
+      "transverse_chords": 151874
+    },
+    {
+      "fixed_lines": 488408,
+      "half_log": 2,
+      "orbits": 151866,
+      "p": 349,
+      "raw": [
+        0,
+        0,
+        5,
+        5,
+        3
+      ],
+      "root_log": 2,
+      "s": 79,
+      "source": "w",
+      "transverse_chords": 151858
+    },
+    {
+      "fixed_lines": 488408,
+      "half_log": 2,
+      "orbits": 151866,
+      "p": 349,
+      "raw": [
+        0,
+        0,
+        2,
+        2,
+        3
+      ],
+      "root_log": 2,
+      "s": -79,
+      "source": "w",
+      "transverse_chords": 151858
+    },
+    {
+      "fixed_lines": 516955,
+      "half_log": 2,
+      "orbits": 159723,
+      "p": 359,
+      "raw": [
+        1,
+        5,
+        5,
+        6,
+        0
+      ],
+      "root_log": 5,
+      "s": 125,
+      "source": "z",
+      "transverse_chords": 159715
+    },
+    {
+      "fixed_lines": 516955,
+      "half_log": 2,
+      "orbits": 159723,
+      "p": 359,
+      "raw": [
+        4,
+        5,
+        1,
+        2,
+        0
+      ],
+      "root_log": 5,
+      "s": -125,
+      "source": "z",
+      "transverse_chords": 159715
+    },
+    {
+      "fixed_lines": 516955,
+      "half_log": 4,
+      "orbits": 159717,
+      "p": 359,
+      "raw": [
+        2,
+        2,
+        1,
+        1,
+        4
+      ],
+      "root_log": 5,
+      "s": 152,
+      "source": "w",
+      "transverse_chords": 159709
+    },
+    {
+      "fixed_lines": 516955,
+      "half_log": 4,
+      "orbits": 159717,
+      "p": 359,
+      "raw": [
+        0,
+        2,
+        6,
+        6,
+        4
+      ],
+      "root_log": 5,
+      "s": -152,
+      "source": "w",
+      "transverse_chords": 159709
+    }
+  ],
+  "matrix_A_B_mod_7": [
+    [
+      6,
+      4
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "primes": [
+    349,
+    359
+  ],
+  "rank_mod_7": 2,
+  "transports": [
+    {
+      "A": {
+        "log": 6,
+        "point": [
+          29,
+          257
+        ]
+      },
+      "B": {
+        "log": 4,
+        "point": [
+          132,
+          346
+        ]
+      },
+      "markings": [
+        {
+          "fixed_line_counts": [
+            128055,
+            121802,
+            121802,
+            116749
+          ],
+          "quotient_point": [
+            301,
+            297
+          ],
+          "raw": [
+            0,
+            0,
+            1,
+            1,
+            2
+          ],
+          "root_log": 6,
+          "root_point": [
+            201,
+            322
+          ],
+          "s": 35,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            128055,
+            121802,
+            121802,
+            116749
+          ],
+          "quotient_point": [
+            301,
+            297
+          ],
+          "raw": [
+            0,
+            0,
+            6,
+            6,
+            2
+          ],
+          "root_log": 6,
+          "root_point": [
+            201,
+            322
+          ],
+          "s": 314,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            128055,
+            121802,
+            121802,
+            116749
+          ],
+          "quotient_point": [
+            299,
+            59
+          ],
+          "raw": [
+            0,
+            0,
+            5,
+            5,
+            3
+          ],
+          "root_log": 2,
+          "root_point": [
+            54,
+            237
+          ],
+          "s": 79,
+          "source": "w"
+        },
+        {
+          "fixed_line_counts": [
+            128055,
+            121802,
+            121802,
+            116749
+          ],
+          "quotient_point": [
+            299,
+            59
+          ],
+          "raw": [
+            0,
+            0,
+            2,
+            2,
+            3
+          ],
+          "root_log": 2,
+          "root_point": [
+            54,
+            237
+          ],
+          "s": 270,
+          "source": "w"
+        }
+      ],
+      "p": 349,
+      "target_generator": [
+        29,
+        92
+      ],
+      "target_order": 364
+    },
+    {
+      "A": {
+        "log": 4,
+        "point": [
+          59,
+          301
+        ]
+      },
+      "B": {
+        "log": 1,
+        "point": [
+          7,
+          125
+        ]
+      },
+      "markings": [
+        {
+          "fixed_line_counts": [
+            129579,
+            128882,
+            128882,
+            129612
+          ],
+          "quotient_point": [
+            238,
+            214
+          ],
+          "raw": [
+            1,
+            5,
+            5,
+            6,
+            0
+          ],
+          "root_log": 5,
+          "root_point": [
+            214,
+            189
+          ],
+          "s": 125,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            129579,
+            128882,
+            128882,
+            129612
+          ],
+          "quotient_point": [
+            238,
+            214
+          ],
+          "raw": [
+            4,
+            5,
+            1,
+            2,
+            0
+          ],
+          "root_log": 5,
+          "root_point": [
+            214,
+            189
+          ],
+          "s": 234,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            129579,
+            128882,
+            128882,
+            129612
+          ],
+          "quotient_point": [
+            83,
+            133
+          ],
+          "raw": [
+            2,
+            2,
+            1,
+            1,
+            4
+          ],
+          "root_log": 5,
+          "root_point": [
+            221,
+            176
+          ],
+          "s": 152,
+          "source": "w"
+        },
+        {
+          "fixed_line_counts": [
+            129579,
+            128882,
+            128882,
+            129612
+          ],
+          "quotient_point": [
+            83,
+            133
+          ],
+          "raw": [
+            0,
+            2,
+            6,
+            6,
+            4
+          ],
+          "root_log": 5,
+          "root_point": [
+            221,
+            176
+          ],
+          "s": 207,
+          "source": "w"
+        }
+      ],
+      "p": 359,
+      "target_generator": [
+        7,
+        125
+      ],
+      "target_order": 357
+    }
+  ]
+}

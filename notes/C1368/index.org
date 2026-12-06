@@ -43,9 +43,10 @@ Allowed paths: notes/C1368/ only. Stage 1: from the exact criterion (heights not
 
 The [[file-rev:9a76e0b95:~/src/othello/notes/C1368/report.org][registered prediction]] for u=3 is 81/877952, with three fixed controls.
 All eight markings passed the smoothness and incidence-chart checks at
-349 and 359. The graph rank remains open. The [[file:report.org][report]] estimates the
-marked-line workload and records the separate analytic cost. No third-fibre
-height, primitive period or L-value has been computed.
+349 and 359. The [[file:graph-rank/proof.org][two graph specializations]] give rows (6,4) and (4,1),
+with determinant 4 modulo seven. The named classes span a seven-saturated
+rank-two submodule of the Selmer lattice. The full Selmer rank is at least two.
+The third-fibre height, primitive period and derivative remain to be computed.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.

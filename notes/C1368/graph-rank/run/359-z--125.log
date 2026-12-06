@@ -1,0 +1,8 @@
+native: lines=128882 singular_flags=0
+native: lines=129612 singular_flags=0
+native: lines=128882 singular_flags=0
+native: lines=129579 singular_flags=0
+359 234 class 2 {'fast': 386640, 'fallback': 30, 'verified': 0}
+359 234 class 1 {'fast': 386640, 'fallback': 30, 'verified': 0}
+359 234 class 3 {'fast': 648081, 'fallback': 9, 'verified': 0}
+359 234 class 0 {'fast': 968289, 'fallback': 6126, 'verified': 0}
