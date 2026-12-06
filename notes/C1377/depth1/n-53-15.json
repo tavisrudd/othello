@@ -1,0 +1,177 @@
+{
+ "ell": 7,
+ "frobenius_charpoly_mod_7": [
+  1,
+  2,
+  4
+ ],
+ "linear_algebra": {
+  "D_in_span": true,
+  "I0_rank": 45,
+  "dim_L": 3,
+  "rank_m": 2
+ },
+ "markings": {
+  "s=11": {
+   "N": 5,
+   "chi_sigma": {
+    "1": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "h2": [
+     6,
+     6,
+     3,
+     3,
+     0
+    ],
+    "h3": [
+     2,
+     2,
+     2,
+     0,
+     0
+    ],
+    "h5": [
+     5,
+     0,
+     0,
+     0,
+     0
+    ],
+    "h5p": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "conditions": {
+    "Phi": [
+     23,
+     42,
+     26,
+     30
+    ],
+    "Phi_const": 30,
+    "Phi_disc": 52,
+    "R": [
+     42,
+     49
+    ],
+    "R_disc": 44,
+    "k": 43,
+    "m": 26,
+    "ok": true,
+    "s": 11,
+    "s2_plus_3": 18,
+    "t": 15,
+    "theta": 43
+   },
+   "equations": 300,
+   "extension_conflicts": 0,
+   "fixed_lines": {
+    "h2": 3399,
+    "h3": 2352,
+    "h5": 2810,
+    "h5p": 2810
+   },
+   "system_consistent": true
+  },
+  "s=42": {
+   "N": 5,
+   "chi_sigma": {
+    "1": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "h2": [
+     4,
+     4,
+     3,
+     3,
+     0
+    ],
+    "h3": [
+     2,
+     2,
+     2,
+     0,
+     0
+    ],
+    "h5": [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "h5p": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "conditions": {
+    "Phi": [
+     22,
+     12,
+     52,
+     31
+    ],
+    "Phi_const": 31,
+    "Phi_disc": 4,
+    "R": [
+     42,
+     49
+    ],
+    "R_disc": 44,
+    "k": 26,
+    "m": 21,
+    "ok": true,
+    "s": 42,
+    "s2_plus_3": 18,
+    "t": 15,
+    "theta": 26
+   },
+   "equations": 300,
+   "extension_conflicts": 0,
+   "fixed_lines": {
+    "h2": 3399,
+    "h3": 2352,
+    "h5": 2810,
+    "h5p": 2810
+   },
+   "system_consistent": true
+  }
+ },
+ "order_R": 63,
+ "p": 53,
+ "p_mod_12": 5,
+ "residue": 15,
+ "theta": {
+  "all_nonzero": true,
+  "values": {
+   "gamma2=(1,1)": 1,
+   "gamma2=(1,2)": 5,
+   "gamma2=(1,4)": 6,
+   "gamma2=(2,1)": 5,
+   "gamma2=(2,2)": 2,
+   "gamma2=(2,4)": 3,
+   "gamma2=(4,1)": 6,
+   "gamma2=(4,2)": 3,
+   "gamma2=(4,4)": 4
+  }
+ },
+ "trace": -9
+}

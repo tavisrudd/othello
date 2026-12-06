@@ -1,0 +1,14 @@
+D: constant 1 ; squarefree part 25*h^8 + 4320*h^7 + 671436*h^6 + 6135264*h^5 + 36221094*h^4 + 165652128*h^3 + 489476844*h^2 + 85030560*h + 13286025
+D: degree 8 ; branch points 8 ; genus 3
+x*D: constant 1 ; squarefree part 25*h^11 + 4545*h^10 + 710991*h^9 + 12294828*h^8 + 109567242*h^7 + 657294102*h^6 + 2958315534*h^5 + 8962929612*h^4 + 13994435853*h^3 + 2415399345*h^2 + 358722675*h
+x*D: degree 11 ; branch points 12 ; genus 5
+x: constant 1 ; squarefree part h^3 + 9*h^2 + 27*h
+x: degree 3 ; branch points 4 ; genus 1
+J-1728: constant 1 ; squarefree part h^3 + 9*h^2 + 27*h
+J-1728: degree 3 ; branch points 4 ; genus 1
+J: constant 1 ; squarefree part h^7 + 21*h^6 + 189*h^5 + 1134*h^4 + 5103*h^3 + 15309*h^2 + 19683*h
+J: degree 7 ; branch points 8 ; genus 3
+J-J_1(5): constant 5 ; squarefree part 125*h^15 + 5625*h^14 + 118125*h^13 - 486482494*h^12 - 17554831659*h^11 - 289791546561*h^10 - 2845641896883*h^9 - 18141626780676*h^8 - 76832331215841*h^7 - 211258037442969*h^6 - 345531751544097*h^5 - 258536743093854*h^4 + 1694964639375*h^3 + 2179240250625*h^2 + 1307544150375*h
+J-J_1(5): degree 15 ; branch points 16 ; genus 7
+delta(y)*delta(729/x): constant 1 ; squarefree part 5*h^8 - 624*h^7 - 21060*h^6 - 272752*h^5 - 1882578*h^4 - 7364304*h^3 - 15352740*h^2 - 12282192*h + 2657205
+delta(y)*delta(729/x): degree 8 ; branch points 8 ; genus 3
