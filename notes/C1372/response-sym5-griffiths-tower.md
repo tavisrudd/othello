@@ -132,3 +132,22 @@ Gate: `make manuscript` without warnings; `make release-check` exit 0 (15 statem
 Not done in this round (outside the six items): cold-read minors 2, 6-8, 10-23 (section heading,
 notation clashes, Bloch-Kato paragraph, eta-quotient, `psi_n` comments, sigma-action convention,
 `literature-audit.md` public-package question).
+
+# Round 3: second cold read (`notes/C1372/coldread2-sym5-griffiths-tower.md`), majors 1-2 only
+
+1. **Lower-powers hypothesis restored.** Abstract, README lede, Section 1 first paragraph and the
+   related-work sentence now say the correspondence is applied to homologically trivial cycles and
+   that the span of the new classes meets those images only in zero; the phrase "the part of the
+   Griffiths group not reached from lower powers" is gone. Abstract and README lede still match.
+2. **Dependency statement corrected.** The dependency paragraph now cites all of [24, Theorem 3.2],
+   with part (3) (Steps 1-6, Lemmas 3.4-3.5) depending on the computer-assisted calibration
+   Lemma 3.3, plus Lemma 2.2 (computer-verified model identities), Proposition 4.1(1), and Lemmas
+   3.7-3.8/Table 2. It says only the nonvanishing of loc_23 cl(B) is used, so scalings and signs do
+   not matter but the shape of (5,5,2,0,1) does. Table 1 has a new row for Lemmas 3.3 and 2.2
+   (computer-assisted, not replayed here). The appendix sentence "proofs, not computations" is
+   replaced by an accurate one naming `frobenius-intersection` and `reciprocal_pair`. README table
+   and `imported-sources.json` (detector pinpoint and use) are aligned.
+
+Other comments of this cold read were left as instructed (including major 3: conditionality
+sentence, special-data remark, wording "only depths divisible by three occur" as a statement about
+the method).

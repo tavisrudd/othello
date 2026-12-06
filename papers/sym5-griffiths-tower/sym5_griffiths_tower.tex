@@ -37,8 +37,10 @@ and zero integral Abel--Jacobi localization. The nonzero value is
 imported from a companion paper, where it rests on a detector theorem and
 an exact computer enumeration. A Galois element fixing all earlier cycles
 exchanges the primes and moves the new class. Correspondences from
-\(E^m\) with \(m\le4\) have zero Abel--Jacobi image in this summand, so
-the classes do not come from lower powers of the curve.
+\(E^m\) with \(m\le4\) carry homologically trivial cycles to classes with
+zero Abel--Jacobi image in this summand, so the span of the new classes
+meets the images of homologically trivial cycles on lower powers of the
+curve only in zero.
 \end{abstract}
 
 \section{Cycles on one elliptic fivefold}
@@ -52,8 +54,9 @@ group~\cite{Griffiths69}: homologically trivial codimension-three
 cycles modulo algebraic equivalence, with rational coefficients. The
 correspondence \(\Pi\) of~\eqref{eq:tower-projector} selects the
 symmetric fifth power of \(H^1(E)\) in degree five, and this paper
-studies the symmetric-fifth summand \(\Pi\Griff^3(E^5_k)_\Q\), the part
-of the Griffiths group not reached from lower powers of \(E\)
+studies the symmetric-fifth summand \(\Pi\Griff^3(E^5_k)_\Q\). Images
+under correspondences of homologically trivial cycles on \(E^m\),
+\(m\le4\), have zero Abel--Jacobi class there
 (Proposition~\ref{prop:lower-powers}). The surface cycle \(B\) is the reciprocal Fano cycle
 constructed in \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two
 Selmer Group for the Symmetric Fifth Power of an Elliptic
@@ -93,12 +96,22 @@ translate. Global torsion-freeness preserves this distinction rationally.
 Table~\ref{tab:dependencies} separates what is proved here from what is
 imported. The essential imported input is the nonzero value
 \eqref{eq:B-detector-input} of the detector at \(23\) on \(B\). It is
-imported from~\cite{RuddSelmer}: it rests on the detector theorem
-\cite[Theorem 3.2(1)--(2)]{RuddSelmer} and on two exact computations
-there, the enumeration of fixed lines giving the raw rows and the
-smoothness checks at \(23\) \cite[Lemmas 3.7, 3.8, Table 2]{RuddSelmer}.
-Those computations are replayed by the verification package
-of~\cite{RuddSelmer}, not by the package of this paper.
+imported from~\cite{RuddSelmer}. It rests on the whole detector theorem
+\cite[Theorem 3.2]{RuddSelmer}: parts (1)--(2) give the functional and its
+transport, and part (3), whose proof occupies Steps~1--6 and
+Lemmas~3.4--3.5 there, expresses the detector through sums over fixed
+lines. That proof uses the computer-assisted calibration
+\cite[Lemma 3.3]{RuddSelmer}. The value also uses the model identities
+\cite[Lemma 2.2]{RuddSelmer}, verified by computer there, the local
+condition \cite[Proposition 4.1(1)]{RuddSelmer}, and exact computations
+there: the enumeration of fixed lines giving the raw rows, the smoothness
+checks at \(23\), and the solution of the linear system of part (3)
+\cite[Lemmas 3.7, 3.8, Table 2]{RuddSelmer}. Those computations are
+replayed by the verification package of~\cite{RuddSelmer}, not by the
+package of this paper. Only the nonvanishing of
+\(\operatorname{loc}_{23}\cl(B)\) is used, so unit scalings and sign
+conventions of~\cite{RuddSelmer} do not matter; the shape of the
+detector vector \((5,5,2,0,1)\) does.
 Section~\ref{sec:imported-geometry} states these inputs exactly and
 derives the value from the enumerated data by arithmetic that can be
 checked by hand; Appendix~\ref{app:evidence} identifies the
@@ -118,9 +131,12 @@ Direct cycle \(X_z\), transport, specialization
  & Def.~\ref{def:direct-cycle}, Lemma~\ref{lem:transport},
    Prop.~\ref{prop:specialization}
  & defined and proved here\\
-Detector \(\Lambda_p\) and its isogeny transport
- & \cite[Thm.~3.2(1)--(2)]{RuddSelmer}
+Detector \(\Lambda_p\), its transport, and its evaluation by fixed lines
+ & \cite[Thm.~3.2, Prop.~4.1(1)]{RuddSelmer}
  & proved there\\
+Calibration of the detector; model identities
+ & \cite[Lemmas~3.3, 2.2]{RuddSelmer}
+ & computer-assisted there, not replayed here\\
 Smoothness and incidence at the markings \(\pm3\) modulo \(23\)
  & \cite[Lemma~3.7]{RuddSelmer}
  & Gr\"obner-basis and line computations there, not replayed here\\
@@ -206,8 +222,9 @@ codimension three and lie in the symmetric-fifth summand, and the tower
 consists of \(3\)-isogenies, so the comparison of conjugate localizations
 at \(23\) replaces the quadratic characters.
 Proposition~\ref{prop:lower-powers} shows that correspondences from
-\(E^m\), \(m\le4\), have zero Abel--Jacobi image in the symmetric-fifth
-summand, so classes on \(E^3\), such as theirs, cannot be carried to
+\(E^m\), \(m\le4\), applied to homologically trivial cycles have zero
+Abel--Jacobi image in the symmetric-fifth summand. So Griffiths classes
+on \(E^3\) or another lower power, such as theirs, cannot be carried to
 the classes constructed here. The whole group \(\Griff^3(E^5)\) does contain
 \(\Griff^2(E^3)\); Section~\ref{subsec:lower-powers} records why their
 theorem does not apply to \(176\mathrm{c}2\). The
@@ -284,8 +301,11 @@ of~\cite[Lemma~3.8]{RuddSelmer}, which gives the coefficient vector
 linear-algebra computation over \(\F_7\). The package of this paper does
 not replay these computations; the verification package
 of~\cite{RuddSelmer} does. The detector
-theorem~\cite[Theorem~3.2]{RuddSelmer} and the remaining imported
-geometry are proofs, not computations.
+theorem~\cite[Theorem~3.2]{RuddSelmer} is proved there, but its part
+(3) depends on the calibration \cite[Lemma~3.3]{RuddSelmer}, an exact
+computer evaluation (\texttt{frobenius-intersection}); the model
+identities \cite[Lemma~2.2]{RuddSelmer} are checked there by an exact
+verifier (\texttt{reciprocal\_pair}).
 
 \section*{AI assistance disclosure}
 This project was developed with extensive assistance from OpenAI Codex and
