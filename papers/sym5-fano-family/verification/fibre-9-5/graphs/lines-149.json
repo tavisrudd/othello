@@ -1,0 +1,222 @@
+[
+ {
+  "classes": [
+   {
+    "count": 24999,
+    "permutation": [
+     0,
+     1,
+     3,
+     2,
+     5,
+     4
+    ],
+    "rref_sha256": "e20399cb77cec3a2c26fcdc39ad7f93bc1c209fc530bac7b735bf0808794dd6c"
+   },
+   {
+    "count": 22202,
+    "permutation": [
+     0,
+     2,
+     4,
+     1,
+     5,
+     3
+    ],
+    "rref_sha256": "865329a3aa8c376256b4d803ad1a4b11a95af13ac0ab7105fd1c55f92d28d44f"
+   },
+   {
+    "count": 22202,
+    "permutation": [
+     0,
+     4,
+     5,
+     2,
+     3,
+     1
+    ],
+    "rref_sha256": "cdc13cf5755aff25b86a618dec53ad2c77a04b778231f2eb1eb235dd930888b5"
+   },
+   {
+    "count": 19677,
+    "permutation": [
+     1,
+     2,
+     0,
+     5,
+     3,
+     4
+    ],
+    "rref_sha256": "fe8d5c1751df716023e1a4496d7df4ce6b7adbeb3677be41fe452ab4873102b3"
+   }
+  ],
+  "p": 149,
+  "s": 16,
+  "source": "z"
+ },
+ {
+  "classes": [
+   {
+    "count": 24999,
+    "permutation": [
+     0,
+     1,
+     3,
+     2,
+     5,
+     4
+    ],
+    "rref_sha256": "2100ddfb4c95a30945af21e072e8ca127228941379bc3cf930814fca8f9ac2b1"
+   },
+   {
+    "count": 22202,
+    "permutation": [
+     0,
+     2,
+     4,
+     1,
+     5,
+     3
+    ],
+    "rref_sha256": "cdc13cf5755aff25b86a618dec53ad2c77a04b778231f2eb1eb235dd930888b5"
+   },
+   {
+    "count": 22202,
+    "permutation": [
+     0,
+     4,
+     5,
+     2,
+     3,
+     1
+    ],
+    "rref_sha256": "865329a3aa8c376256b4d803ad1a4b11a95af13ac0ab7105fd1c55f92d28d44f"
+   },
+   {
+    "count": 19677,
+    "permutation": [
+     1,
+     2,
+     0,
+     5,
+     3,
+     4
+    ],
+    "rref_sha256": "1ca51ecd29ebab777c7842feeb419a2692946227d84000388c01aa205af37475"
+   }
+  ],
+  "p": 149,
+  "s": -16,
+  "source": "z"
+ },
+ {
+  "classes": [
+   {
+    "count": 24999,
+    "permutation": [
+     0,
+     1,
+     3,
+     2,
+     5,
+     4
+    ],
+    "rref_sha256": "a2d91b922954e698fd767812e99460d5d7cb40a99bccc04978827b2e78c0d9ae"
+   },
+   {
+    "count": 22202,
+    "permutation": [
+     0,
+     2,
+     4,
+     1,
+     5,
+     3
+    ],
+    "rref_sha256": "bb4550ddbdb7f09249cb8ec0eae4b9806523bc84075688dec328c452f9f96fa3"
+   },
+   {
+    "count": 22202,
+    "permutation": [
+     0,
+     4,
+     5,
+     2,
+     3,
+     1
+    ],
+    "rref_sha256": "368c6102d18c28494f89bd92fbb9f98dc31ea1b093f10533b5db4e7293c8b6ca"
+   },
+   {
+    "count": 19677,
+    "permutation": [
+     1,
+     2,
+     0,
+     5,
+     3,
+     4
+    ],
+    "rref_sha256": "da3c7dfda13b6439e0b68323eec32c54e6242f003078526c1245f609ab00ec9d"
+   }
+  ],
+  "p": 149,
+  "s": 11,
+  "source": "w"
+ },
+ {
+  "classes": [
+   {
+    "count": 24999,
+    "permutation": [
+     0,
+     1,
+     3,
+     2,
+     5,
+     4
+    ],
+    "rref_sha256": "60db16c5be820ed13d9d15b2637f8b8c5d047cfeef39e62552622b8174f15ac6"
+   },
+   {
+    "count": 22202,
+    "permutation": [
+     0,
+     2,
+     4,
+     1,
+     5,
+     3
+    ],
+    "rref_sha256": "368c6102d18c28494f89bd92fbb9f98dc31ea1b093f10533b5db4e7293c8b6ca"
+   },
+   {
+    "count": 22202,
+    "permutation": [
+     0,
+     4,
+     5,
+     2,
+     3,
+     1
+    ],
+    "rref_sha256": "bb4550ddbdb7f09249cb8ec0eae4b9806523bc84075688dec328c452f9f96fa3"
+   },
+   {
+    "count": 19677,
+    "permutation": [
+     1,
+     2,
+     0,
+     5,
+     3,
+     4
+    ],
+    "rref_sha256": "7419d65bcee9ebbd571117d3110b461d91791a044b259804e3bc949b61bd4d8a"
+   }
+  ],
+  "p": 149,
+  "s": -11,
+  "source": "w"
+ }
+]

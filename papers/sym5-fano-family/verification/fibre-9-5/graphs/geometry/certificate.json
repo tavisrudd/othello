@@ -1,0 +1,1346 @@
+[
+  {
+    "classes": [
+      {
+        "count": 24999,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 22202,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 22202,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 19677,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 144,
+    "genus_two_f_coefficients_constant_first": [
+      85,
+      143,
+      37,
+      64
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          9,
+          117
+        ],
+        "intersection_discriminant": 28,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          9,
+          32
+        ],
+        "intersection_discriminant": 28,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 168,
+    "p": 149,
+    "parameter": 107,
+    "quotient_a4_a6": [
+      15,
+      73
+    ],
+    "rational_nonzero_two_torsion_x": [
+      73,
+      112,
+      113
+    ],
+    "root_a4_a6": [
+      26,
+      61
+    ],
+    "s": 16,
+    "source": "z",
+    "t": 60,
+    "trace": -18
+  },
+  {
+    "classes": [
+      {
+        "count": 24999,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 22202,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 22202,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 19677,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 76,
+    "genus_two_f_coefficients_constant_first": [
+      63,
+      76,
+      36,
+      86
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          9,
+          117
+        ],
+        "intersection_discriminant": 28,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          9,
+          32
+        ],
+        "intersection_discriminant": 28,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 168,
+    "p": 149,
+    "parameter": 107,
+    "quotient_a4_a6": [
+      15,
+      73
+    ],
+    "rational_nonzero_two_torsion_x": [
+      73,
+      112,
+      113
+    ],
+    "root_a4_a6": [
+      26,
+      61
+    ],
+    "s": -16,
+    "source": "z",
+    "t": 61,
+    "trace": -18
+  },
+  {
+    "classes": [
+      {
+        "count": 24999,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 22202,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 22202,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 19677,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 67,
+    "genus_two_f_coefficients_constant_first": [
+      137,
+      2,
+      38,
+      12
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          79,
+          104
+        ],
+        "intersection_discriminant": 17,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          79,
+          45
+        ],
+        "intersection_discriminant": 17,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 168,
+    "p": 149,
+    "parameter": 121,
+    "quotient_a4_a6": [
+      22,
+      116
+    ],
+    "rational_nonzero_two_torsion_x": [
+      63,
+      103,
+      132
+    ],
+    "root_a4_a6": [
+      91,
+      53
+    ],
+    "s": 11,
+    "source": "w",
+    "t": 90,
+    "trace": -18
+  },
+  {
+    "classes": [
+      {
+        "count": 24999,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 22202,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 22202,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 19677,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 49,
+    "genus_two_f_coefficients_constant_first": [
+      59,
+      13,
+      134,
+      90
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          79,
+          104
+        ],
+        "intersection_discriminant": 17,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          79,
+          45
+        ],
+        "intersection_discriminant": 17,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 168,
+    "p": 149,
+    "parameter": 121,
+    "quotient_a4_a6": [
+      22,
+      116
+    ],
+    "rational_nonzero_two_torsion_x": [
+      63,
+      103,
+      132
+    ],
+    "root_a4_a6": [
+      91,
+      53
+    ],
+    "s": -11,
+    "source": "w",
+    "t": 74,
+    "trace": -18
+  },
+  {
+    "classes": [
+      {
+        "count": 169395,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 160802,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 160802,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 153489,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 2,
+    "genus_two_f_coefficients_constant_first": [
+      126,
+      354,
+      377,
+      275
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          82,
+          50
+        ],
+        "intersection_discriminant": 311,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          82,
+          351
+        ],
+        "intersection_discriminant": 311,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 420,
+    "p": 401,
+    "parameter": 4,
+    "quotient_a4_a6": [
+      177,
+      198
+    ],
+    "rational_nonzero_two_torsion_x": [
+      137,
+      295,
+      370
+    ],
+    "root_a4_a6": [
+      156,
+      141
+    ],
+    "s": 2,
+    "source": "z",
+    "t": 6,
+    "trace": -18
+  },
+  {
+    "classes": [
+      {
+        "count": 169395,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 160802,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 160802,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 153489,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 290,
+    "genus_two_f_coefficients_constant_first": [
+      69,
+      185,
+      379,
+      332
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          82,
+          50
+        ],
+        "intersection_discriminant": 311,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          82,
+          351
+        ],
+        "intersection_discriminant": 311,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 420,
+    "p": 401,
+    "parameter": 4,
+    "quotient_a4_a6": [
+      177,
+      198
+    ],
+    "rational_nonzero_two_torsion_x": [
+      137,
+      295,
+      370
+    ],
+    "root_a4_a6": [
+      156,
+      141
+    ],
+    "s": -2,
+    "source": "z",
+    "t": 399,
+    "trace": -18
+  },
+  {
+    "classes": [
+      {
+        "count": 169395,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 160802,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 160802,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 153489,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 299,
+    "genus_two_f_coefficients_constant_first": [
+      292,
+      298,
+      224,
+      109
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          91,
+          374
+        ],
+        "intersection_discriminant": 45,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          91,
+          27
+        ],
+        "intersection_discriminant": 45,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 420,
+    "p": 401,
+    "parameter": 82,
+    "quotient_a4_a6": [
+      121,
+      236
+    ],
+    "rational_nonzero_two_torsion_x": [
+      163,
+      313,
+      326
+    ],
+    "root_a4_a6": [
+      81,
+      83
+    ],
+    "s": 187,
+    "source": "w",
+    "t": 207,
+    "trace": -18
+  },
+  {
+    "classes": [
+      {
+        "count": 169395,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 160802,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 160802,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 153489,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 225,
+    "genus_two_f_coefficients_constant_first": [
+      369,
+      63,
+      159,
+      32
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          91,
+          374
+        ],
+        "intersection_discriminant": 45,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          91,
+          27
+        ],
+        "intersection_discriminant": 45,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 420,
+    "p": 401,
+    "parameter": 82,
+    "quotient_a4_a6": [
+      121,
+      236
+    ],
+    "rational_nonzero_two_torsion_x": [
+      163,
+      313,
+      326
+    ],
+    "root_a4_a6": [
+      81,
+      83
+    ],
+    "s": -187,
+    "source": "w",
+    "t": 209,
+    "trace": -18
+  },
+  {
+    "classes": [
+      {
+        "count": 177657,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 175562,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 175562,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 175143,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 164,
+    "genus_two_f_coefficients_constant_first": [
+      2,
+      272,
+      266,
+      417
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          254,
+          137
+        ],
+        "intersection_discriminant": 48,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          254,
+          282
+        ],
+        "intersection_discriminant": 48,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 420,
+    "p": 419,
+    "parameter": 405,
+    "quotient_a4_a6": [
+      188,
+      394
+    ],
+    "rational_nonzero_two_torsion_x": [
+      52,
+      152,
+      215
+    ],
+    "root_a4_a6": [
+      227,
+      104
+    ],
+    "s": 50,
+    "source": "z",
+    "t": 231,
+    "trace": 0
+  },
+  {
+    "classes": [
+      {
+        "count": 177657,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 175562,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 175562,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 175143,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 178,
+    "genus_two_f_coefficients_constant_first": [
+      402,
+      166,
+      217,
+      17
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          254,
+          137
+        ],
+        "intersection_discriminant": 48,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          254,
+          282
+        ],
+        "intersection_discriminant": 48,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 420,
+    "p": 419,
+    "parameter": 405,
+    "quotient_a4_a6": [
+      188,
+      394
+    ],
+    "rational_nonzero_two_torsion_x": [
+      52,
+      152,
+      215
+    ],
+    "root_a4_a6": [
+      227,
+      104
+    ],
+    "s": -50,
+    "source": "z",
+    "t": 271,
+    "trace": 0
+  },
+  {
+    "classes": [
+      {
+        "count": 177657,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 175562,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 175562,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 175143,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 188,
+    "genus_two_f_coefficients_constant_first": [
+      407,
+      389,
+      6,
+      12
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          266,
+          150
+        ],
+        "intersection_discriminant": 47,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          266,
+          269
+        ],
+        "intersection_discriminant": 47,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 420,
+    "p": 419,
+    "parameter": 337,
+    "quotient_a4_a6": [
+      181,
+      33
+    ],
+    "rational_nonzero_two_torsion_x": [
+      31,
+      143,
+      245
+    ],
+    "root_a4_a6": [
+      135,
+      382
+    ],
+    "s": 143,
+    "source": "w",
+    "t": 242,
+    "trace": 0
+  },
+  {
+    "classes": [
+      {
+        "count": 177657,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 175562,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 175562,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 175143,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "f_discriminant": 411,
+    "genus_two_f_coefficients_constant_first": [
+      144,
+      72,
+      59,
+      275
+    ],
+    "incidence_test_lines": [
+      {
+        "edge_point": [
+          266,
+          150
+        ],
+        "intersection_discriminant": 47,
+        "permutation": [
+          0,
+          2,
+          1,
+          4,
+          3,
+          5
+        ]
+      },
+      {
+        "edge_point": [
+          266,
+          269
+        ],
+        "intersection_discriminant": 47,
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      }
+    ],
+    "jacobian_bad_locus_cone_dimensions": {
+      "discriminant_cubic": 0,
+      "nontransverse_intersection": 0,
+      "threefold": 0
+    },
+    "order": 420,
+    "p": 419,
+    "parameter": 337,
+    "quotient_a4_a6": [
+      181,
+      33
+    ],
+    "rational_nonzero_two_torsion_x": [
+      31,
+      143,
+      245
+    ],
+    "root_a4_a6": [
+      135,
+      382
+    ],
+    "s": -143,
+    "source": "w",
+    "t": 192,
+    "trace": 0
+  }
+]

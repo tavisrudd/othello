@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_family.pdf) · [TeX source](sym5_fano_family.tex) · [Verification and replay](verification/README.md)
 
-**We prove that the symmetric fifth power of almost every elliptic curve in a one-parameter family has Bloch–Kato Selmer rank at least two.** Two Fano surface cycles supply the classes, and they are also independent in the Griffiths group. "Almost every" means all but $`O(H^{3/2}\log H)`$ parameters of height at most $`H`$, and every smooth parameter in the progression $`7+11155\mathbb Z`$.
+**We prove that the symmetric fifth power of almost every elliptic curve in a one-parameter family has Bloch–Kato Selmer rank at least two.** Two Fano surface cycles supply the classes, and they are also independent in the Griffiths group. "Almost every" means all but $`O(H^{3/2}\log H)`$ parameters of height at most $`H`$, and every smooth parameter in the progression $`7+11155\mathbb Z`$. The Fricke involution of $`X_0(3)`$ lifts to $`u\mapsto 27/u`$ and exchanges the two cycles across a three-isogeny, so every statement passes to the image of the progression.
 
 ## The family and the theorem
 
@@ -24,11 +24,19 @@ The two classes are independent in that Selmer group for density one of the para
 
 On every fibre where the Selmer independence holds and the curve has no complex multiplication, no nontrivial rational combination of the two cycles is algebraically equivalent to zero, over $`\overline{\mathbb Q}`$ or over $`\mathbb C`$. The Griffiths group of codimension-three cycles on $`E_u^5`$ over $`\mathbb C`$ therefore has rank at least two on the smooth locus of the progression $`7+11155\mathbb Z`$, at $`u=3/2`$, and for all but $`O(H^{3/2}\log H)`$ parameters of height at most $`H`$. No fibre of the progression has complex multiplication, and only finitely many fibres do in all. The two cycles are also independent modulo algebraic equivalence on the geometric generic fibre. The proof runs the argument for the fibre at $`u=7`$ (Proposition 5.3 of the companion paper) on each fibre.
 
+## The Fricke involution
+
+The map $`u\mapsto 27/u`$ sends $`z`$ to $`729/z`$. A three-isogeny $`\psi_u\colon E_u\to E_{27/u}`$ carries $`B_u`$ to $`A_{27/u}`$ and $`A_u`$ to $`[3]_*B_{27/u}`$, so independence holds at $`u`$ exactly when it holds at $`27/u`$; the sign change $`u\mapsto -u`$ fixes $`A_u`$ and negates $`B_u`$. The induced operator on the plane of the two classes has characteristic polynomial $`X^2-3^5`$, irreducible over $`\mathbb Q_7`$, so $`A\pm B`$ are not eigen-combinations and $`A,B`$ is the natural basis. The sign in the relation at 653 left open by the companion paper is a choice of labelling; the unsigned relation remains open.
+
 ## A fibre outside the progression
 
 At $`u=3/2`$ the curve has equation $`y^2=x^3-3024x-26136`$. The graph rows at 167 and 223 are $`(4,3)`$ and $`(0,5)`$; their determinant is 6 modulo seven. The two named cycles are therefore independent on this fibre as well. [Graph computations](verification/family-graphs/README.md)
 
-The rank statement is a lower bound. The Bloch–Kato conjecture predicts a central zero of order at least two for the corresponding symmetric fifth-power $`L`$-function on these fibres. Exact rank and exact analytic order remain open in the general family.
+## Root numbers and the predicted order of vanishing
+
+The sign $`w(u)`$ of the functional equation of $`L(\mathrm{Sym}^5E_u,s)`$ has an explicit formula: its factors at primes $`p\ge5`$, $`p\ne11`$, are proved from Rohrlich's local root numbers, and its factors at 2, 3 and 11 are fitted to PARI/GP signs and checked on every parameter of height at most 4000. About half of these parameters have sign $`-1`$. The Bloch–Kato conjecture predicts a central zero of order at least two wherever the theorem applies, and of order at least three, with odd Selmer rank by parity, where the sign is $`-1`$. These are predictions, not theorems.
+
+At the sign $`-1`$ fibre $`u=9/5`$ (curve $`y^2=x^3-72x-36`$, conductor 6480) the two classes are independent in the Selmer group (computer-assisted proof). Numerically, an interval evaluation gives $`|L'(3)|<1.94\cdot10^{-12}`$ and Watkins' sympow gives $`L'''(3)/3!\approx176.10`$ without error control, as expected of a triple zero. [Root-number census and the fibre at 9/5](verification/README.md)
 
 ## Reproducing the results
 

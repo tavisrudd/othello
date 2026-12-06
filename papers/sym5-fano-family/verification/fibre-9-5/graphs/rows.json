@@ -1,0 +1,286 @@
+{
+  "complete_rows": [
+    149
+  ],
+  "fibre_u": "9/5",
+  "fixed_lines_across_measured_markings": 3053144,
+  "graph_values_mod_7": {
+    "149:A": 0,
+    "149:B": 5,
+    "401:A": 0,
+    "419:A": 1
+  },
+  "independent_mod_7": true,
+  "measured_markings": [
+    "149-z-16",
+    "149-z--16",
+    "149-w-11",
+    "149-w--11",
+    "401-z-2",
+    "401-z--2",
+    "419-z-50",
+    "419-z--50"
+  ],
+  "row_pairs": [
+    {
+      "det_mod_7": 0,
+      "rows": [
+        149,
+        401
+      ]
+    },
+    {
+      "det_mod_7": 2,
+      "rows": [
+        149,
+        419
+      ]
+    },
+    {
+      "det_mod_7": null,
+      "rows": [
+        401,
+        419
+      ]
+    }
+  ],
+  "transport_detail": [
+    {
+      "A": {
+        "log": 0,
+        "point": null
+      },
+      "B": {
+        "log": 5,
+        "point": [
+          97,
+          110
+        ]
+      },
+      "markings": [
+        {
+          "fixed_line_counts": [
+            24999,
+            22202,
+            22202,
+            19677
+          ],
+          "quotient_point": null,
+          "raw": [
+            5,
+            3,
+            3,
+            4,
+            3
+          ],
+          "root_log": 0,
+          "root_point": null,
+          "s": 16,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            24999,
+            22202,
+            22202,
+            19677
+          ],
+          "quotient_point": null,
+          "raw": [
+            5,
+            3,
+            3,
+            4,
+            3
+          ],
+          "root_log": 0,
+          "root_point": null,
+          "s": 133,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            24999,
+            22202,
+            22202,
+            19677
+          ],
+          "quotient_point": [
+            70,
+            126
+          ],
+          "raw": [
+            5,
+            3,
+            0,
+            0,
+            6
+          ],
+          "root_log": 4,
+          "root_point": [
+            131,
+            114
+          ],
+          "s": 11,
+          "source": "w"
+        },
+        {
+          "fixed_line_counts": [
+            24999,
+            22202,
+            22202,
+            19677
+          ],
+          "quotient_point": [
+            70,
+            126
+          ],
+          "raw": [
+            5,
+            3,
+            0,
+            0,
+            6
+          ],
+          "root_log": 4,
+          "root_point": [
+            131,
+            114
+          ],
+          "s": 138,
+          "source": "w"
+        }
+      ],
+      "p": 149,
+      "target_generator": [
+        8,
+        7
+      ],
+      "target_order": 168
+    },
+    {
+      "A": {
+        "log": 0,
+        "point": null
+      },
+      "markings": [
+        {
+          "fixed_line_counts": [
+            169395,
+            160802,
+            160802,
+            153489
+          ],
+          "quotient_point": null,
+          "raw": [
+            4,
+            3,
+            2,
+            3,
+            3
+          ],
+          "root_log": 0,
+          "root_point": null,
+          "s": 2,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            169395,
+            160802,
+            160802,
+            153489
+          ],
+          "quotient_point": null,
+          "raw": [
+            6,
+            3,
+            4,
+            5,
+            3
+          ],
+          "root_log": 0,
+          "root_point": null,
+          "s": 399,
+          "source": "z"
+        }
+      ],
+      "p": 401,
+      "target_generator": [
+        9,
+        133
+      ],
+      "target_order": 420
+    },
+    {
+      "A": {
+        "log": 1,
+        "point": [
+          39,
+          76
+        ]
+      },
+      "markings": [
+        {
+          "fixed_line_counts": [
+            177657,
+            175562,
+            175562,
+            175143
+          ],
+          "quotient_point": [
+            3,
+            203
+          ],
+          "raw": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "root_log": 1,
+          "root_point": [
+            164,
+            163
+          ],
+          "s": 50,
+          "source": "z"
+        },
+        {
+          "fixed_line_counts": [
+            177657,
+            175562,
+            175562,
+            175143
+          ],
+          "quotient_point": [
+            3,
+            203
+          ],
+          "raw": [
+            0,
+            0,
+            6,
+            0,
+            1
+          ],
+          "root_log": 1,
+          "root_point": [
+            164,
+            163
+          ],
+          "s": 369,
+          "source": "z"
+        }
+      ],
+      "p": 419,
+      "target_generator": [
+        39,
+        76
+      ],
+      "target_order": 420
+    }
+  ],
+  "transverse_chord_checks": 948248
+}
