@@ -15,29 +15,31 @@
 \maketitle
 
 \begin{abstract}
-We prove from the recorded height and derivative enclosures that, for \(E:y^2=x^3-3024x-26136\), the quotient of the
-quadratic Taylor coefficient of \(L(\Sym^5 E,s)\) at \(s=3\) by the
-primitive period and the height determinant of two Fano cycles agrees
-with \(405/29^3\) to relative error less than \(1.13\times10^{-6}\).
-The shape of \(405/29^3\) is the one the exact leading-term criterion
-predicts at this fibre, with \(29^3\) in the role that \(11^3\) plays
-for \(176\mathrm{c}2\).
-Of the \(31\) fractions of the allowed shape with numerator and
-denominator at most \(10^6\) in a coarser enclosure, among them
-\(289/17400\), the certified derivative interval retains only
-\(405/29^3\).
-Exact equality and central vanishing remain open.
+For the elliptic curve \(E:y^2=x^3-3024x-26136\), a second fibre of
+the Fano family, we compare the second derivative at the centre of
+\(L(\Sym^5 E,s)\) with the height determinant of two Fano cycles.
+From certified enclosures and the functional equation we prove that
+the normalized ratio agrees with \(405/29^3\) to relative error below
+\(1.13\times10^{-6}\), and that no other fraction of the shape the
+Bloch--Kato formula allows, with numerator and denominator at most
+\(10^6\), lies in the certified interval. The shape parallels the curve
+\(176\mathrm{c}2\), with \(29^3\) in the role of \(11^3\). Exact
+equality and central vanishing remain open.
 \end{abstract}
 
 \section{The quotient on the fibre \(u=3/2\)}
 
 Two Fano surfaces give homologically trivial cycles on the fifth power
-of an elliptic curve. Their height pairing and the quadratic Taylor
+of an elliptic curve~\cite{Rudd}. Their Beilinson--Bloch height
+pairing~\cite{Beilinson,BlochHeights} and the quadratic Taylor
 coefficient of the symmetric-fifth \(L\)-function can be computed
 independently. For the curve \(176\mathrm{c}2\), \emph{Finite Height
 Contributions of Two Fano Cycles on the Fifth Power of an Elliptic
 Curve}~\cite{heights} compares these quantities. On a second fibre of
-the same family, the conditional leading-term formula confines a
+the same family, the conditional leading-term formula
+of~\cite[Proposition 7.3]{heights}, which takes the Bloch--Kato
+conjecture in the normalization of Burns and
+Flach~\cite{BlochKato,BurnsFlach}, confines a
 rational value of the corresponding quotient to eight square classes,
 and a sharp derivative interval retains one bounded candidate among
 them.
@@ -89,6 +91,48 @@ For \(176\mathrm{c}2\) the corresponding factor is
 \(1/(2^{13}11^3)\)~\cite{heights}. The role of \(11\) passes to \(29\),
 and \(405=1620/4\). These numerical relations suggest a comparison
 of the integral cycle indices at the two primes.
+
+\paragraph{Related work.}
+Beilinson and Bloch conjectured that the central behaviour of the
+\(L\)-function of a motive is governed by the height pairing on
+homologically trivial cycles~\cite{Beilinson,BlochHeights,BlochCycles},
+and Bloch and Kato formulated the exact leading term with its local
+Tamagawa factors~\cite{BlochKato}. The comparison of a computed height
+with an \(L\)-derivative begins with Gross and Zagier, who relate the
+heights of Heegner divisor classes on modular Jacobians to first
+derivatives of Rankin \(L\)-series~\cite{GrossZagier}. Zhang proved the
+corresponding identity for Heegner cycles on Kuga--Sato
+varieties~\cite{ZhangHeegner}, and Yuan, Zhang and Zhang proved a
+derivative formula for Gross--Kudla--Schoen cycles in the unramified
+case~\cite{YuanZhangZhangTriple}. Golyshev compared first
+derivatives of Calabi--Yau motives numerically with archimedean
+heights of biextensions~\cite{GolyshevBiextensions}. In rank two,
+Golyshev and Kerr~\cite{GolyshevKerrRegulators} and A'Campo, Bekki and
+Horawa~\cite{ACampoBekkiHorawa} compared \(L\)-derivatives at
+non-central points with two-by-two Beilinson regulator determinants of
+explicit higher Chow cycles. A'Campo, Bekki and Horawa find agreement
+up to rational factors of small height to one hundred digits for
+many genus-two curves, and prove the conjecture for five modular
+curves. Bloch, de Jong and Sertöz study heights through limits of
+Hodge structures of nodal hypersurfaces, including a
+ruling-difference cycle on a cubic
+threefold~\cite{BlochDeJongSertoz}. For symmetric powers of elliptic
+curves, Buhler, Schoen and Top constructed cycles on \(E^3\) and
+compared a lower bound for their rank with the numerically observed
+order of vanishing of the symmetric-cube \(L\)-function in eleven
+examples~\cite{BuhlerSchoenTop}. Martin and Watkins studied the
+functional equations, central vanishing and Bloch--Kato quotients of
+symmetric-power \(L\)-functions numerically~\cite{MartinWatkins}, and
+Dummigan and Watkins computed canonical Deligne periods and compared
+critical values with the Bloch--Kato conjecture, including odd powers
+from the fifth to the ninth~\cite{DW}. The finite height contributions
+used below come from~\cite{heights}, which evaluates Gu's adelic
+description of the Beilinson--Bloch height of cycles on abelian
+varieties~\cite[Theorem 1.3]{Gu}; Burgos Gil, Gubler and Künnemann give
+a general tropical formula for non-archimedean local
+heights~\cite{BGK}. This paper repeats the comparison of~\cite{heights}
+on a second fibre of the family of~\cite{family}, with central order
+two for \(176\mathrm{c}2\) established in~\cite{Rudd}.
 
 \section{The height determinant and the primitive period}\label{sec:height}
 
@@ -174,14 +218,22 @@ Using full endpoints, the denominator satisfies
 Write \(g(s)=N^{s/2}\gamma(s)\),
 \(\gamma(s)=\prod_\mu\Gamma_{\mathbf R}(s+\mu)\) and
 \(\Gamma_{\mathbf R}(v)=\pi^{-v/2}\Gamma(v/2)\).
-The PARI/GP local data give
+The local data computed by PARI/GP~\cite{PARI} are
 \[
  N=317499070821433344,\qquad (\mu)=(-2,-1,-1,0,0,1).
 \]
 The inverse bad Euler factors are \(1,1,1-T\) at \(2,3,29\), respectively (\(T=p^{-s}\)).
-We use analytic continuation, the even functional equation for \(gL\),
+Since \(E\) has multiplicative reduction at \(29\), it has no complex
+multiplication. By symmetric power
+functoriality~\cite[Theorem~A]{NewtonThorne}, \(L\) is then the
+standard \(L\)-function of a cuspidal automorphic representation of
+\(\operatorname{GL}_6(\mathbf A_\Q)\). We use analytic continuation,
+the even functional equation for \(gL\) with the local data above,
 the usual decay for its contour shift, and the good-prime coefficient
-bound for the fifth symmetric power.
+bound for the fifth symmetric power. We evaluate \(L\) by
+Dokchitser's method~\cite{Dokchitser}, which expresses values and
+derivatives through rapidly convergent sums weighted by inverse Mellin
+transforms of the gamma factor.
 
 \begin{proof}[Proof of Theorem~\ref{thm:comparison}]
 In the symmetrically smoothed approximate functional equation let
@@ -251,7 +303,7 @@ formula of~\cite[Proposition 7.3]{heights}, specialize the integral lattices to 
 fibre. Let \(I\) be the index of the two cycles in the integral finite
 lattice, \(J=2^{j_2}5^{j_5}\) the index of the polarized dual
 lattice in it, and \(s_f\) the product of the orders of the finite
-Bloch--Kato quotients. Let \(2^{k_2},3^{k_3}\) be the local exponential
+Bloch--Kato quotients~\cite{BlochKato}. Let \(2^{k_2},3^{k_3}\) be the local exponential
 volumes in the monomial tangent basis. The polarization has elementary
 divisors \((1,5,10,10,5,1)\). Hence the primal lattice times ten
 is contained in its polarized dual. Taking inverse images of the
@@ -294,7 +346,7 @@ and is disjoint from the second.
 
 For the wider search, the alternating pairing gives even valuations
 of \(s_f\) at odd primes other than five under the finite-group
-hypotheses. The two graph rows of~\cite[Proposition 7.1]{family} span modulo
+hypotheses~\cite[Theorems~1--2]{FlachCT}. The two graph rows of~\cite[Proposition 7.1]{family} span modulo
 seven, so the rank-two cycle lattice is saturated at seven and
 \(7\nmid I\).
 Thus~\eqref{eq:arithmetic} restricts a reduced positive candidate

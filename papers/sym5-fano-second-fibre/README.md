@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_second_fibre.pdf) · [TeX source](sym5_fano_second_fibre.tex) · [Verification guide](verification/README.md)
 
-**We prove from the recorded height and derivative enclosures that, for $E:y^2=x^3-3024x-26136$, the quadratic Taylor coefficient of $L(\mathrm{Sym}^5 E,s)$ at $s=3$, divided by the primitive period and the height determinant of two Fano cycles, agrees with $405/29^3$ to relative error less than $1.13\times10^{-6}$.** The shape of $405/29^3$ is the one the exact leading-term criterion predicts at this fibre, with $29^3$ in the role that $11^3$ plays for 176c2. Of the 31 fractions of the allowed shape with numerator and denominator at most $10^6$ in a coarser enclosure, among them $289/17400$, the direct derivative interval retains only $405/29^3$. Exact equality and central vanishing remain open.
+**For the elliptic curve $E:y^2=x^3-3024x-26136$, a second fibre of the Fano family, we compare the second derivative at the centre of $L(\mathrm{Sym}^5 E,s)$ with the height determinant of two Fano cycles.** From certified enclosures and the functional equation we prove that the normalized ratio agrees with $405/29^3$ to relative error below $1.13\times10^{-6}$, and that no other fraction of the shape the Bloch–Kato formula allows, with numerator and denominator at most $10^6$, lies in the certified interval. The shape parallels the curve 176c2, with $29^3$ in the role of $11^3$. Exact equality and central vanishing remain open.
 
 ## The comparison
 

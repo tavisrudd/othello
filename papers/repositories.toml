@@ -834,6 +834,10 @@ release_output_policy = "immutable-source"
 path = "claim-proof-novelty-ledger.md"
 reason = "private proof and priority ledger"
 
+[[repository.exclude_path]]
+path = "literature-audit.md"
+reason = "private literature-audit work record; cited public sources remain in the bibliography"
+
 [[repository]]
 name = "sym3-bst-comparison"
 source = "papers/sym3-bst-comparison"
