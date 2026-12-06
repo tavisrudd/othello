@@ -133,7 +133,7 @@ Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano
 
 Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top's own cycles.
 
-> **Abstract.** We prove from certified height and derivative enclosures that 1/638976 is the unique positive rational of height at most 10⁸ consistent with the normalized quadratic Taylor coefficient of the symmetric cube of the elliptic curve 39a1. This coefficient leads the Taylor series if the central value vanishes. The normalization uses the primitive period and the height determinant of two projected Ceresa cycles at the Buhler–Schoen–Top parameter t = 5/2. Cusp limits determine the absolute height frames independently of the L-value. With the Tamagawa exponent at 13 given by Dummigan and Watkins, the rational divided by the local factor 12/(3²·13) is 2⁻¹⁶, so its valuations away from 2 and 3 are even. Exact equality with the rational remains open.
+> **Abstract.** We prove from certified height and derivative enclosures that 1/638976 is the unique positive rational of height at most 10⁸ consistent with the normalized quadratic Taylor coefficient of the symmetric cube of the elliptic curve 39a4. This coefficient leads the Taylor series if the central value vanishes. The normalization uses the primitive period and the height determinant of two projected Ceresa cycles at the Buhler–Schoen–Top parameter t = 5/2. Cusp limits determine the absolute height frames independently of the L-value. With the Tamagawa exponent at 13 given by Dummigan and Watkins, the rational divided by the local factor 12/(3²·13) is 2⁻¹⁶, so its valuations away from 2 and 3 are even. Exact equality with the rational remains open.
 
 ---
 
