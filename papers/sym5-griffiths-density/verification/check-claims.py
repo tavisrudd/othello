@@ -74,16 +74,20 @@ def main():
         checked(record["pinpoint"] and record["used"] and record["conventions"], "import: " + key)
         for convention in record["conventions"]:
             checked(all(convention[k] for k in ("aspect", "requirement", "matched")), "convention: " + key)
-    for record in evidence.values():
-        checked((ROOT / record["checksum_manifest"]).is_file() and
-                record["commands"] == ["bash verification/replay.sh"], "arithmetic evidence")
+    for key, record in evidence.items():
+        checked((ROOT / record["checksum_manifest"]).is_file() and record["commands"] and
+                all(c.startswith("bash verification/replay.sh") for c in record["commands"]),
+                "evidence: " + key)
     sizes = dict(re.findall(r"^\| [`]([^`]+)[`] \| ([0-9]+) \|$",
                             (HERE / "README.md").read_text(), re.M))
-    manifest = (HERE / "arithmetic/SHA256SUMS").read_text().splitlines()
-    checked(set(sizes) == {line.split("  ")[1] for line in manifest}, "arithmetic inventory")
+    inventory = set()
+    for directory, prefix in [("arithmetic", ""), ("detector-23", "detector-23/")]:
+        manifest = (HERE / directory / "SHA256SUMS").read_text().splitlines()
+        inventory |= {prefix + line.split("  ")[1] for line in manifest}
+    checked(set(sizes) == inventory, "artifact inventory")
     for filename, length in sizes.items():
-        checked((HERE / "arithmetic" / filename).stat().st_size == int(length),
-                "artifact size: " + filename)
+        path = HERE / filename if "/" in filename else HERE / "arithmetic" / filename
+        checked(path.stat().st_size == int(length), "artifact size: " + filename)
     readme = (ROOT / "README.md").read_text()
     opener = next(par for par in readme.split("\n\n") if par.startswith("**"))
     abstract = paper.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]

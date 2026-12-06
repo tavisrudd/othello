@@ -1,7 +1,8 @@
 SOURCE := sym5_griffiths_density
 SHELL_ENV ?= nix develop "path:$(CURDIR)\#manuscript" -c
+DETECTOR_ENV ?= nix develop "path:$(CURDIR)\#detector" -c
 
-.PHONY: all manuscript check release-check
+.PHONY: all manuscript check release-check detector-check
 all: manuscript
 manuscript:
 	$(SHELL_ENV) python3 verification/check-manuscript.py --update
@@ -10,3 +11,5 @@ check:
 	$(SHELL_ENV) python3 verification/check-claims.py
 release-check: check
 	$(SHELL_ENV) python3 verification/check-manuscript.py
+detector-check:
+	$(DETECTOR_ENV) bash verification/replay.sh --detector

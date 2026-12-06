@@ -6,6 +6,13 @@
     ],
     "role": "Census of all short Weierstrass pairs over F_23 (traces, j-invariants, the 66 pairs of trace ±3), root-model traces on and off the cycle, the forward chain 9,1,13 with sibling counts over F_529, Hensel derivatives, marking scalars at s=±3, splitting data at 23, rational CM j-invariants mod 23, and the exact density fraction; with an independent second route."
   },
+  "detector23": {
+    "checksum_manifest": "verification/detector-23/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh --detector"
+    ],
+    "role": "Independent evaluation at p = 23 from the published formulas of the cited Selmer and tower papers: every hF-fixed line on the reduced Fano surfaces at the markings s = ±3 (source w) and ±9 (source z), counts matching the Lefschetz numbers, Groebner-basis smoothness at the four markings, edge-map sums, Theorem 3.2(3) of the Selmer paper over F_7, and transport to E, giving Lambda_23(cl B) = (0,6) and Lambda_23(cl A) = 0, with negative and invariance controls. Checks the finite computation, not Theorem 3.2, Lemma 3.4 or the specialization of the edge maps."
+  },
   "identities": {
     "checksum_manifest": "verification/arithmetic/SHA256SUMS",
     "commands": [

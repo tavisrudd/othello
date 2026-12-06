@@ -156,7 +156,9 @@
   "lem:spread": {
     "coverage": "absent",
     "declarations": [],
-    "evidence": [],
+    "evidence": [
+      "detector23"
+    ],
     "imports": [
       "fano",
       "cert23"
@@ -191,7 +193,8 @@
     "coverage": "absent",
     "declarations": [],
     "evidence": [
-      "census23"
+      "census23",
+      "detector23"
     ],
     "imports": [
       "cert23",
@@ -209,7 +212,8 @@
     "coverage": "absent",
     "declarations": [],
     "evidence": [
-      "census23"
+      "census23",
+      "detector23"
     ],
     "imports": [
       "cert23",
@@ -275,7 +279,9 @@
   "thm:density-one": {
     "coverage": "absent",
     "declarations": [],
-    "evidence": [],
+    "evidence": [
+      "detector23"
+    ],
     "imports": [
       "cert23",
       "chebotarev",

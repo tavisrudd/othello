@@ -8,9 +8,11 @@ bash verification/replay.sh
 
 The script works from any directory. It needs Bash and Python 3.9 or later,
 uses only the Python standard library, and needs no network access or external
-checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS`, then
-regenerates both outputs and compares them byte for byte. All arithmetic is
-exact; the replay takes well under a second.
+checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS` and
+`detector-23/SHA256SUMS`, then regenerates both arithmetic outputs and
+compares them byte for byte. All arithmetic is exact; the replay takes well
+under a second. The slow independent evaluation of Λ₂₃(cl B) runs only with
+`--detector` (see below).
 
 ## Certificates and Scope
 
@@ -53,18 +55,44 @@ The trust boundary is Python integer and rational arithmetic, these public
 programs, and the manuscript's deductions from their finite outputs. No Lean
 proof or numerical approximation is claimed.
 
-## Not Replayed Here
+## The Certificate at 23
 
 The certificate at 23 — smoothness of the marked cubics at s = ±3, the
 incidence opens, the enumerated fixed lines, the detector identity, and the
 calibration — consists of computations of the cited Selmer paper, replayed by
 its own verification package (SageMath).
 
-**Reserved: independent implementation of Λ₂₃(cl B).** An implementation of
-the detector value at 23 from the manuscript formulas of the cited paper, with
-negative controls, is being prepared separately (`notes/C1375/detector-23/` in
-the source repository). When it is committed as a reproducibility bundle, this
-section will record its entry point, checksums, and what it certifies.
+**Independent implementation of Λ₂₃(cl B).** `detector-23/` recomputes the
+value Λ₂₃(cl B) = (0,6) from the published formulas of the Selmer paper and
+the tower paper, sharing no code with either package. It enumerates every
+fixed line of hF on the reduced Fano surfaces at the markings s = ±3 (source
+w) and s = ±9 (source z) over the F₂₃-form of the twist, by a search over all
+points of P⁴(F₂₃) and their tangent directions; completeness is the agreement
+of each count with the Lefschetz number 375, 555, 588, 530, 530 for the five
+classes (20 of 20 cases), with smoothness certified by a Gröbner basis. It
+then evaluates the edge maps, the class sums, Theorem 3.2(3) of the Selmer
+paper over F₇ (from the formula and through the printed detector vector), and
+the transport to E. The raw rows (3,3,5,5,6) and (0,3,2,2,6), the value 4 at
+both markings, Λ₂₃(cl B) = (0,6), the fixed-line counts and the full
+discrete logarithms of all class sums equal the published ones. Negative and
+invariance controls (degenerate stars, the [−1] sign flip, changes of class
+representative, line basis, Weierstrass model and generator, triangle routes,
+and Λ₂₃(cl A) = 0 at the z-markings) all give their predicted values. Shared
+with the Selmer paper are the formulas, the label order and basis, and the
+identity B = (κ^{×5})_* X_w. This checks the finite computation, not
+Theorem 3.2 itself, Lemma 3.4, or the specialization of the edge maps.
+`detector-23/README.md` records the search domain, controls and conventions.
+
+The default replay only checks `detector-23/SHA256SUMS`. The full replay
+regenerates all four outputs and compares them byte for byte; it needs the
+`detector` shell of the paper flake (Python 3 with NumPy and SymPy), takes
+about four minutes on one core and under 1 GiB of memory:
+
+```sh
+make detector-check
+# equivalently:
+nix develop "path:$PWD#detector" -c bash verification/replay.sh --detector
+```
 
 ## Manuscript and Claim Checks
 
@@ -81,3 +109,16 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `density23.py` | 11593 |
 | `independent.out` | 249 |
 | `independent.py` | 3310 |
+| `detector-23/a5.py` | 1678 |
+| `detector-23/compare.py` | 4308 |
+| `detector-23/comparison.json` | 5074 |
+| `detector-23/detector_la.py` | 11561 |
+| `detector-23/geometry.py` | 19303 |
+| `detector-23/gf.py` | 6779 |
+| `detector-23/identities.json` | 570 |
+| `detector-23/identities.py` | 2883 |
+| `detector-23/replay.sh` | 1139 |
+| `detector-23/results.json` | 13422 |
+| `detector-23/run.py` | 16744 |
+| `detector-23/smoothness.json` | 279 |
+| `detector-23/smoothness.py` | 1484 |

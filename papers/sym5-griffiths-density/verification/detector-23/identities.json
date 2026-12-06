@@ -1,0 +1,12 @@
+{
+ "I1_cubic_decomposition": true,
+ "I2_Phi_leading_coefficient": true,
+ "I3_rho_lands_on_R_t": true,
+ "I4_conic_discriminant": true,
+ "Phi_coefficients_theta": [
+  "theta*(theta + 6)*(theta**2 - 3*theta - 9)/(theta**2 + 3*theta + 9)**3",
+  "(theta**2 - 3*theta - 9)*(2*theta**4 - 6*theta**3 - 54*theta**2 - 54*theta - 81)/(theta**2*(theta**2 + 3*theta + 9)**3)",
+  "-(theta**2 - 3*theta - 9)*(theta**4 + 24*theta**3 + 54*theta**2 + 54*theta + 81)/(theta**2*(theta**2 + 3*theta + 9)**3)",
+  "-theta*(theta + 6)*(theta**2 - 3*theta - 9)/(theta**2 + 3*theta + 9)**3"
+ ]
+}

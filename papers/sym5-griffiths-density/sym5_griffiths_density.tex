@@ -95,7 +95,7 @@ functional, \(\Lambda_{23}(\cl B)=(0,6)\ne O\) in \(E_0(\F_{23})[7]\);
 together with smoothness of the reduced cubics it is computer-assisted
 in~\cite{RuddSelmer}. We call it the \emph{certificate at \(23\)}.
 
-\begin{theorem}\label{thm:density-one}\coverage{absent}\uses{prop:chebotarev,thm:per-prime,lem:sieve}\imports{cert23,chebotarev,cm-list}
+\begin{theorem}\label{thm:density-one}\coverage{absent}\uses{prop:chebotarev,thm:per-prime,lem:sieve}\imports{cert23,chebotarev,cm-list}\evidence{detector23}
 Assume the certificate at \(23\). The set of elliptic curves \(E\) over
 \(\Q\) for which \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) and
 \(\Pi\Griff^3(E^5_\C)_\Q\) are infinite-dimensional has natural density
@@ -224,7 +224,12 @@ image theorem, whose \(3\)-adic level is not made effective here, and
 Theorem~\ref{thm:density-one} adds Chebotarev's theorem; its excluded set
 of primes and its Chebotarev density are not computed. The finite facts at
 \(23\) used here are recomputed by the verification package of this paper
-(Appendix~\ref{app:evidence}).
+(Appendix~\ref{app:evidence}). The value \(\Lambda_{23}(\cl B)=(0,6)\)
+has also been recomputed from the published formulas of~\cite{RuddSelmer}
+by an independent implementation with negative controls; this checks the
+finite computation, not the detector
+theorem~\cite[Thm.~3.2]{RuddSelmer}, \cite[Lemma~3.4]{RuddSelmer}, or the
+specialization of the edge maps.
 
 \begin{table}[ht]
 \centering
@@ -241,7 +246,7 @@ Detector \(\Lambda_{23}\) and its factorization through \(\loc_{23}\) modulo \(7
  & proved there\\
 Certificate at \(23\): smoothness at \(s=\pm3\) and \(\Lambda_{23}(\cl B)=(0,6)\)
  & \cite[Lemma~3.7, Prop.~3.9]{RuddSelmer}
- & computer-assisted there, not replayed here\\
+ & computer-assisted there; finite computation recomputed independently here\\
 Specialization of Fano cycle classes; modular coordinate on \(Y_0(3)\)
  & \cite[Prop.~3.7, Lemma~3.4]{RuddTower}
  & proved there\\
@@ -400,12 +405,26 @@ in~(iii) were also reproduced with the quadratic-character census of
 the Ergodis library; that replay is archived with the project notes, not
 with the paper, because it needs a compiled library.
 
-The certificate at \(23\) is not replayed by this package: the raw
+The certificate at \(23\) is computed in~\cite[\S7]{RuddSelmer}: the raw
 detector rows, the detector identity, the calibration and the smoothness
-checks are computations of~\cite[\S7]{RuddSelmer}, replayed by that
-paper's verification package. A place for an independent implementation
-of the value \(\Lambda_{23}(\cl B)\) is reserved in the verification
-guide of this paper.
+checks are replayed by that paper's verification package. A third program,
+\texttt{detector-23}, recomputes the value \(\Lambda_{23}(\cl B)=(0,6)\)
+from the published formulas of~\cite{RuddSelmer,RuddTower}, sharing with
+them only the formulas, the labels and basis, and the identity
+\(B=(\kappa^{\times5})_*X_w\). It enumerates every \(hF\)-fixed line on
+the reduced Fano surfaces at the four markings \(\pm3\) and \(\pm9\) by a
+search over all points of \(\mathbf P^4(\F_{23})\) and their tangent
+directions; completeness is the agreement of each count with the Lefschetz
+number (\(375,555,588,530,530\) for the five classes), and smoothness is
+certified by a Gr\"obner basis. The raw rows, the class sums, the value of
+\cite[Thm.~3.2(3)]{RuddSelmer} at both markings of \(w\), and
+\(\Lambda_{23}(\cl B)=(0,6)\) agree with~\cite{RuddSelmer}; negative and
+invariance controls (degenerate stars, the sign flip \([-1]\), changes of
+representative, model and generator, and \(\Lambda_{23}(\cl A)=0\)) give
+their predicted values. This checks the finite computation, not the detector
+theorem~\cite[Thm.~3.2]{RuddSelmer}, \cite[Lemma~3.4]{RuddSelmer}, or the
+specialization of the edge maps. It needs NumPy and SymPy and runs in about
+four minutes, so it is a separate, optional replay step.
 
 \section*{AI assistance disclosure}
 This project was developed with extensive assistance from OpenAI Codex and

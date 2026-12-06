@@ -9,7 +9,7 @@ NOT COVERED, so every novelty sentence keeps "to our knowledge").
 | Row | Label                                | Proved in        | Rests on                                                          |
 |-----|--------------------------------------|------------------|-------------------------------------------------------------------|
 | C1  | `thm:certificate`                    | §4               | machinery of §3; Serre open image; specialization of the tower paper |
-| C2  | `prop:certificate-23`                | §5               | certificate at 23 (imported, computer-assisted); `census23` bundle |
+| C2  | `prop:certificate-23`                | §5               | certificate at 23 (imported, computer-assisted); `census23`, `detector23` bundles |
 | C3  | `thm:family`                         | §5               | C1, C2; CM list for t in Q                                         |
 | C4  | `thm:explicit`                       | §5               | C3; Hensel data; `lem:sieve`                                       |
 | C5  | `prop:chebotarev`, `thm:per-prime`   | §6               | C1, C2; Chebotarev; `lem:spread` (non-effective finite set)        |

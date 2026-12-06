@@ -10,14 +10,14 @@ It is infinite-dimensional for every curve over Q whose j-invariant is 23-integr
 
 ## Verification
 
-| Claim                                                                                   | Status                                                    | How to check                                 |
-|-----------------------------------------------------------------------------------------|-----------------------------------------------------------|----------------------------------------------|
-| Census over the field of 23 elements; cycle 9, 1, 13; sibling counts; Hensel derivatives | exact computation in this package, with a second route    | `bash verification/replay.sh`                |
-| Discriminant, Fricke and model identities                                               | exact computation in this package                         | `bash verification/replay.sh`                |
-| Torsion bound, towers, certificates, Chebotarev step, sieve                             | proved in the manuscript                                  | reading                                      |
-| Certificate at 23 (smoothness at the markings ±3; detector value (0,6))                 | computer-assisted in the cited paper, not replayed here   | that paper's verification package (SageMath) |
-| Statement map, import and evidence registries, abstract and README ledes                | source consistency only, no mathematics                   | `make check`                                 |
-| Committed PDF equals a clean build of the sources                                       | build reproducibility only                                | `make release-check`                         |
+| Claim                                                                                    | Status                                                                   | How to check                                    |
+|------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|-------------------------------------------------|
+| Census over the field of 23 elements; cycle 9, 1, 13; sibling counts; Hensel derivatives | exact computation in this package, with a second route                   | `bash verification/replay.sh`                   |
+| Discriminant, Fricke and model identities                                                | exact computation in this package                                        | `bash verification/replay.sh`                   |
+| Torsion bound, towers, certificates, Chebotarev step, sieve                              | proved in the manuscript                                                 | reading                                         |
+| Certificate at 23 (smoothness at the markings ±3; detector value (0,6))                  | computer-assisted in the cited paper; finite computation recomputed here | cited package (SageMath); `make detector-check` |
+| Statement map, import and evidence registries, abstract and README ledes                 | source consistency only, no mathematics                                  | `make check`                                    |
+| Committed PDF equals a clean build of the sources                                        | build reproducibility only                                               | `make release-check`                            |
 
 ## AI assistance
 
