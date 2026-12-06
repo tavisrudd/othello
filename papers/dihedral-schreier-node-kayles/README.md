@@ -31,3 +31,13 @@ reproducibility, and cold-reader gates are not part of the mathematical claim.
 This paper is distinct from the Nofil finite-geometry outcome programme: its
 headline mechanism is Schreier-residual Node Kayles, not pairing/mirror
 localization.
+
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted throughout
+with proof exploration, literature research, symbolic and finite computation,
+code and formal-proof development, verification, and manuscript drafting and
+revision. The author checked the resulting arguments, computations, code, and
+cited sources, reviewed and edited all AI-assisted material, and assumes
+responsibility for all content.
