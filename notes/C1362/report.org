@@ -1,0 +1,196 @@
+#+title: C1362 report: two-adic divided pushforward through the six-axis kernel K_2
+#+date: 2026-12-05
+
+Labels: [proved] = proved here (finite parts replayed by the bundle in verification/);
+[imported] = stated and proved in the cited source; [conditional] = proved here under the
+named hypotheses. Paths: heights = papers/sym5-fano-heights/sections/ (line numbers at commit d83722639), six-axis =
+papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/sections/.
+Persona routing: notes/2026-07-07-named-expert-personas-context.md has no entry for
+Galois-cohomological index work on Sym^5 or the six-axis gluing; none loaded.
+
+* Result
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96d1cc6ca761
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+Gate met in its first form, with one structural surprise.
+
+1. [proved, on the imports of Lemma 1] The six-axis divided pushforward at two has
+   content exactly 2, and that factor is consumed by the 2 in AJ(S - [-1]_*S) = 2x.
+   So the lattice step alone gives no division beyond corestriction, unlike the
+   three-adic step (which gives 9 | I_3).
+2. [proved, same imports; finiteness of the named classes is now proved in prop:fano-saturation] The residue left by the
+   division lands in N_1 = Q.E[2] ⊂ Sym^5 E[2], Q = X^4+X^2Y^2+Y^4, and N_1 is a Galois
+   complement of T'/2T. Consequence (Theorem): for every Z_2-combination y of the halves
+   y_A = AJ(A)/2, y_B = AJ(B)/2,
+   \[ y \in S'_2 \iff y \in 2S_2 . \]
+3. [conditional on the heights standing hypotheses: rank-two rational basis] Hence
+   \[ v_2(I) \ge 4 - j_2 ,\qquad\text{so } 2^{4-j_2}\cdot 45 \mid I,\ v_2(N)\ge 2-j_2 . \]
+   If j_2 = 0, both AJ(A), AJ(B) lie in 4S_2. If v_2(I) = 3, then j_2 = 1 and some
+   combination of y_A, y_B maps to the class of -θ in H^1(Q,E[2]).
+4. [conditional, at q = q_0] From 2a_2 - b_2 = 14 + k_2 + j_2 (heights arithmetic.tex:601-603):
+   \[ k_2 + 3j_2 + b_2 \ge -6 ,\quad\text{i.e. } k_2 \ge -6-b_2\ (j_2=0),\ k_2 \ge -9-b_2\ (j_2=1), \]
+   improving the previous k_2 + j_2 ≥ -10 - b_2. The minimal scenario I = 180, s = 1
+   (k_2 = -10 - j_2, C1348 report) is excluded.
+
+* Setting
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96d05d2ae91f
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+T = Sym^5 T_2(E)(-2) monomial quotient lattice; T' its cup dual, diagonal (1,5,10,10,5,1)
+in the monomial basis [imported: heights arithmetic.tex:15]. S_2, S'_2 images of the
+finite integral groups; J_2 = [S_2:S'_2] = 2^{j_2} ≤ 2 [imported: arithmetic.tex:348-358, 515-534].
+K = Q(√-11), σ its involution; G_K acts on E[2] through C_3 [imported: arithmetic.tex:103-104].
+x ∈ H^1(K,T) the class of the projected single marked surface, σ-invariant modulo torsion,
+with y ∈ H^1(Q,T), res y ≡ x mod torsion, AJ(A) = cor x = 2y [imported: Prop
+prop:fano-saturation, arithmetic.tex:32-41, proof at two :102-115]. Torsion: (V/T)^{G_K} is killed by 2, has
+dimension two with σ exchanging the two fixed directions; #(V/T)^{G_Q} = #(V/T')^{G_Q} = 2;
+(V/T')^{G_K} has the same dimension as (V/T)^{G_K} [imported: Prop prop:local-leading-factors
+and its proof, arithmetic.tex:348-400].
+
+Λ = Z^6/Z1 (six labels), H̃ ⊂ Λ the sum-even sublattice, H_2 = H̃/2Λ. Six-axis:
+A_5-equivariant f: 𝓔⊗Λ → J with f^*λ_Θ = λ_A, Gram 6I-J, so deg f = 6^4; the 2-primary
+kernel K_2 is an A_5-stable maximal isotropic half of H_2⊗𝓔[2]; the actual J uses an exotic
+(non-rational) half [imported: six-axis 02-six-axis-polarization.tex:103-116 (Prop
+prop:six-axis-polarization), :195-245 (Lemma lem:relative-six-axis), :365-385 (Prop
+prop:principal-gluing-packet); the heights note uses the same packet at this fibre,
+jacobian.tex:116-128, mixed-dyadic-unit.tex:150-190, with K of length 6^4].
+Root star g: J → R^5 with label-equivariant linear part, deg g = 192, and the integral map
+Φ: ∧^5(T_2R⊗W) → Sym^5T_2R, (t_i⊗l_i) ↦ det(l)·∏t_i [imported: arithmetic.tex:117-165].
+
+* Lemma 1 (exotic divided pushforward) [proved, on the imports above]
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96cf62bdb67d
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+Φ∘∧^5g_* = 2Φ' with Φ' integral, and Φ' mod 2 has image exactly N_1 = Q·R[2].
+
+Proof. Put L = T_2𝓔⊗Λ and K̃ = preimage of K_2 in L, so K̃ ⊇ 2L, [L:K̃] = 2^6, and
+f_* identifies T_2J with ½K̃. Write h = g∘f. Both maps are A_5-equivariant and
+Hom_{A_5}(Λ_Q,W_Q), Hom(𝓔,R)_Q are lines (W_5 absolutely irreducible; R non-CM), so
+h = nψ_0⊗η with ψ_0 a generator of Hom(𝓔,R) of degree d (cyclic kernel) and η: Λ_Q → W_Q.
+Degrees: d^5 n^{10} det(η)^2 = 6^4·192 = 2^{10}3^5, so v_2(d) ∈ {0,2}.
+If v_2(d) = 2 then n, det η are 2-adic units and the 2-torsion of ker h is C⊗Λ/2 with C the
+unique order-two subgroup of ker ψ_0; then K_2 ⊂ C⊗H_2, a rational half, contradicting
+prop:principal-gluing-packet. So d is odd and 5v_2(n) + v_2(det η) = 5.
+By multiplicativity of determinants, Φ∘∧^5h = det(η)·n^5·Sym^5ψ_0∘Φ_𝓔, hence
+Φ∘∧^5g_*(∧^5T_2J) = 2^{-5}·det(η)n^5·Sym^5ψ_0(Φ_𝓔(∧^5K̃)), a unit times
+2^{-5+5}·Sym^5ψ_0(Φ_𝓔(∧^5K̃)). [proved, bundle] For either exotic half, Φ_𝓔(∧^5K̃) has
+content exactly 2 and (Φ_𝓔/2) mod 2 spans N_1 (certificate.json: halves_image).
+By hand: the four lifts of K_2 = {h⊗Y + Jh⊗X} contribute ∧^4 (one dimension), the fifth
+vector must carry the sum-odd label, and the expansion gives (X^2+XY+Y^2)^2·t.
+ψ_0 mod 2 is a linear isomorphism and Q is the square of the unique anisotropic quadratic
+form on F_2^2, so Sym^5ψ_0 carries N_1(𝓔) to N_1(R). ∎
+Control [proved, bundle]: for the three rational halves the content is also 2 but the
+residual image is c^4·R[2] ⊂ T'/2T; Φ on ∧^5L has content 1. The exotic halves are the
+only C_3-stable ones (certificate: halves).
+
+The same holds for the reciprocal source B: [inference] deg g is constant on the smooth
+marking curve, since the star is a relative homomorphism there
+(papers/sym5-fano-family/sym5_fano_family.tex:117-125), and the six-axis lemma holds on
+every smooth member.
+
+* Lemma 2 (the factor two is consumed) [proved]
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96ce5965d46f
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+With c_J = AJ(S - [-1]_*S) ∈ H^1(K, ∧^5T_2J(-2)) (integral, zero geometric class since
+[-1] acts trivially on H^6): g commutes with [-1], π_1^{⊗5} commutes with [-1]_*, and
+[-1]_* acts by -1 on H^5. So Φ∘∧^5g_*(c_J) = 2x, i.e. 2Φ'(c_J) = 2x, and
+x ≡ Φ'(c_J) modulo H^1(K,T)[2] ⊂ torsion. Therefore red(x) ∈ ι_*H^1(K,N_1) + red(tors_K).
+At three the cycle could be halved first (heights arithmetic.tex:192); at two it cannot.
+
+* Lemma 3 (splitting) [proved, bundle]
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96cdb8b5c7e3
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+Sym^5R[2] = N_1 ⊕ T'/2T as G_Q-modules, T'/2T = ⟨X^5, X^4Y, XY^4, Y^5⟩ (odd binomials);
+both are GL_2(F_2)-stable; N_1 has no C_3-invariants; the two-dimensional C_3-invariants of
+Sym^5 lie in T'/2T. The projection T/2T → T/T' kills T'/2T and is an isomorphism on N_1.
+
+* Theorem (dyadic dichotomy) [proved, on Lemmas 1-3 and the imports]
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96cc713116e2
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+For y in the Z_2-span of y_A, y_B: y ∈ S'_2 ⟺ y ∈ 2S_2.
+
+Proof. Let P: H^1(F,T) → H^1(F,T/T') and pr_N, pr_{T'} the components of reduction mod 2.
+(i) Torsion dies under P: (V/T')^{G_F} → (V/T)^{G_F} is injective (its kernel is
+(T/T')^{G_F} ≅ N_1^{G_F} = 0) between groups of equal order (F = Q, K), so each torsion
+class δ(v) lifts through V/T' and P(δ(v)) = 0. Hence red(t) = pr_{T'}red(t).
+(ii) red is injective on tors_K: if δ(v) = 2w then w = δ(v'), v = 2v' = 0 since
+(V/T)^{G_K} is killed by 2.
+(iii) By Lemma 2, pr_{T'}red(x) = red(t_1), t_1 ∈ tors_K. With res y = x - t_2,
+res(pr_{T'}red y) = red(t_1 - t_2) is σ-invariant, so lies in red((tors_K)^σ) = res red(tors_Q).
+Restriction is injective on H^1(·,T'/2T): its kernel H^1(Gal(K/Q),(T'/2T)^{G_K}) vanishes
+because σ freely permutes the two invariant directions. So y' = y - t_Q satisfies
+red(y') ∈ H^1(Q,N_1).
+(iv) red(y') = 0 ⟺ pr_N red(y') = 0 ⟺ P(y') = 0. The left side means y ∈ 2S_2, the right
+side y ∈ S'_2 (exactness of H^1(T') → H^1(T) → H^1(T/T'), inverse-image finite conditions,
+and (i)). Everything is linear in y. ∎
+
+Corollary [conditional on the rank-two rational basis]. Let U = span(ȳ_A, ȳ_B) ⊂ S_2/2S_2
+and ℓ = S'_2/2S_2, of dimension 2 - j_2. The theorem says U ∩ ℓ = 0, so dim U ≤ j_2 and
+I_2 = 4[S_2 : ⟨y_A, y_B⟩] ≥ 4·2^{2-dim U} ≥ 2^{4-j_2}. If dim U = 1, then U ⊄ S'_2 forces
+J_2 = 2, and the image of U in S_2/S'_2 ⊂ H^1(Q,E[2]) is the line of -θ
+[imported: arithmetic.tex:519-534].
+
+* Constraint on k_2 + j_2 [conditional: leading-term criterion hypotheses, q = q_0]
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96cb4e631198
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+2a_2 - b_2 = 14 + k_2 + j_2 with a_2 ≥ 4 - j_2 gives k_2 + j_2 ≥ -6 - 2j_2 - b_2.
+Equivalently 2v_2(N) - b_2 = 10 + k_2 + j_2 with v_2(N) ≥ 2 - j_2. C1348's heuristic k_2 ∈ [2,5]
+would still need 2v_2(N) - b_2 ∈ [12,16]; the gap is narrowed by 2 to 4, not closed.
+
+* ej + tt closeout
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96caa8dcd218
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+- ej (done here): the theorem covers every combination of the two classes, not only A
+  and B, which is what yields dim U ≤ j_2 rather than a per-class statement.
+- ej (done here): the rational-kernel control shows the exotic gluing is exactly what
+  makes the residue avoid T'/2T; with a rational kernel the residue would sit inside T'/2T
+  and the dichotomy would fail.
+- tt: "can the 2 in S - [-1]_*S be avoided?" Not by this route: a halving would need an
+  integral cycle Z' with 2Z' ≡ S - [-1]_*S modulo Abel–Jacobi-trivial cycles. None is
+  available, since [-1]S is not a translate of S in general (the Collino–Naranjo–Pirola
+  cycle is non-torsion).
+- tt: the dichotomy turns j_2 and a_2 into one local question: whether ȳ_Z is the -θ class.
+  The heights note records that -θ reduces to the nonsquare 5 at (7, θ-2), so it is locally
+  nonzero at 7 (arithmetic.tex:531-533). A mod-2 Frobenius evaluation of the marked cycle at
+  a good prime where -θ is locally nontrivial would decide dim U, hence either j_2 = 1 or
+  a_2 ≥ 4 exactly. This is the natural successor (not allocated here).
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96c9ac75aa50
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+1. Why the content of Φ∘∧^5g_* is exactly the symmetrization factor 2. Partly settled:
+   the content is v_2(deg g)/2 - 2 by Lemma 1's degree count, so it is 1 because deg g has
+   2-part 2^6. Why the root star has that 2-part is the heights Gram computation
+   (arithmetic.tex:118-122); no conceptual reason is known.
+2. Why N_1 = Q·R[2] is complementary to T'/2T. Settled: T'/2T = R[2]^{(4)}·R[2] (fourth
+   powers times linears), and Q = N^2 with N anisotropic contains the X^2Y^2 term that
+   leaves this space (Lemma 3, bundle).
+3. Whether dim U is 0 or 1. Open; the evidence gap is a mod-2 evaluation of the marked
+   cycle, as in the tt item. Owner: a successor card in this lane.
+4. The rlib at the five-index pin did not build with the available compiler; this bundle
+   pins its own rlib (verification/README.md). Not a mathematical gap.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a24908-7073-704e-ae0f-96c8cbe9a60d
+:ADDED: [2026-12-05 Sat 18:46]
+:END:
+verification/: divided_pushforward.py, rank_native.rs, replay.sh, certificate.json,
+SHA256SUMS. Native Ergodis GF(2) row bases and null spaces, cross-checked against a
+portable eliminator; integer content and indices in exact Python. Commands and the rlib
+SHA-256 are in verification/README.md; each run takes under one second.

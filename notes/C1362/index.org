@@ -35,13 +35,23 @@ From notes/C1361/report.org: feed the six-axis 2-primary gluing kernel K_2 (six-
 
 Allowed paths: notes/C1362/ only; papers read-only. Gate: a proved bound 'both classes lie in 2^a S_2' with the updated constraint on k2 + j2 (and j2 if reached), or a proof that no division beyond the existing corestriction factor is available. Finite F_2 linear algebra Ergodis first, committed bundle with replay and SHA-256. Labels proved/imported/conditional; ej+tt closeout and mystery ledger; about two hours.
 
-* TODO Two-adic divided pushforward: the cycle index at two from the six-axis gluing kernel K_2, and the resulting constraint on k2 + j2 and the 2^13
+* DONE Two-adic divided pushforward: the cycle index at two from the six-axis gluing kernel K_2, and the resulting constraint on k2 + j2 and the 2^13
 :PROPERTIES:
 :ID: org:01a248fb-0e8e-76ba-90f5-2a7550f3af71
 :ADDED: [2026-12-05 Sat 18:32]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 18:47] \\
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a/agent:a884ac2a696e5ac8f
 :END:
 
 Outcome: notes/C1362/report.org.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Report: [[file:report.org][report.org]]; finite checks and replay in verification/.
+Lattice step at two has content exactly 2, consumed by AJ(S - [-1]S) = 2x; the residue
+lies in N_1, a complement of T'/2T, giving y in S'_2 iff y in 2S_2 for the halved classes,
+hence v_2(I) >= 4 - j2 and k2 + 3 j2 + b2 >= -6 at q0.

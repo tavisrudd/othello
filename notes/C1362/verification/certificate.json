@@ -1,0 +1,183 @@
+{
+ "A5_order": 60,
+ "C_invariants_dim": 2,
+ "C_invariants_in_Tprime": true,
+ "J_on_H2": [
+  [
+   0,
+   1,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   1,
+   0
+  ]
+ ],
+ "N1_C_invariants_dim": 0,
+ "N1_GL2_stable": true,
+ "N1_plus_Tprime_rank": 6,
+ "Tprime_GL2_stable": true,
+ "commutant_dim_F2": 2,
+ "control_L": {
+  "content": 1,
+  "span_rank": 6
+ },
+ "f2_backend": "ergodis-native+portable",
+ "f2_calls": 61,
+ "halves": {
+  "exotic_mu": {
+   "A5_stable": true,
+   "C_stable": true
+  },
+  "exotic_mubar": {
+   "A5_stable": true,
+   "C_stable": true
+  },
+  "rational_X": {
+   "A5_stable": true,
+   "C_stable": false
+  },
+  "rational_XY": {
+   "A5_stable": true,
+   "C_stable": false
+  },
+  "rational_Y": {
+   "A5_stable": true,
+   "C_stable": false
+  }
+ },
+ "halves_image": {
+  "exotic_mu": {
+   "content": 2,
+   "index_L_over_M": 64,
+   "span": [
+    [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ]
+   ],
+   "span_equals_N1": true,
+   "span_rank": 2
+  },
+  "exotic_mubar": {
+   "content": 2,
+   "index_L_over_M": 64,
+   "span": [
+    [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ]
+   ],
+   "span_equals_N1": true,
+   "span_rank": 2
+  },
+  "rational_X": {
+   "content": 2,
+   "index_L_over_M": 64,
+   "span": [
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "span_rank": 2
+  },
+  "rational_XY": {
+   "content": 2,
+   "index_L_over_M": 64,
+   "span": [
+    [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "span_rank": 2
+  },
+  "rational_Y": {
+   "content": 2,
+   "index_L_over_M": 64,
+   "span": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "span_rank": 2
+  }
+ }
+}
