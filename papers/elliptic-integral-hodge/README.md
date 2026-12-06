@@ -107,6 +107,19 @@ fails on LaTeX warnings.
 - `flake.nix` and `flake.lock` specify the build environment.
 - `.zenodo.json` contains the deposit metadata.
 
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, exact computation, verification, and
+manuscript drafting and revision. The author's exact-computation system Ergodis
+(<https://github.com/tavisrudd/ergodis>) served as a discovery and validation
+aid, including independent recomputation of ranks in the finite checks of the
+paper's computational-checks section; no proof in the paper depends on it. The
+author checked the resulting arguments, computations, code, and cited sources,
+reviewed and edited all AI-assisted material, and assumes responsibility for all
+content.
+
 ## Citation
 
 DOI [10.5281/zenodo.24770027](https://doi.org/10.5281/zenodo.24770027).
