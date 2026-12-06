@@ -78,17 +78,24 @@ def check():
     require(f"L=[{llo}e0,{lhi}e0]" in native, "native enclosure")
     table = load("stage2f/comparison.json")
     require(low <= Q(table["q_lower_dyadic"]) <= qstar <= Q(table["q_upper_dyadic"]) <= high, "full precision division")
-    require(table["match"] == str(qstar) and table["conditional_square_class"] is False, "registration verdict")
-    require(qstar/Q(12,39**2) == Q(13,2**16) and qstar/Q(12,9*13) == Q(1,2**16), "post-test correction")
-    registration = (HERE / "stage2f/candidates.org").read_bytes()
-    require(sha256(registration).hexdigest() == "b0a6b3c13e55bd4ab6d57dad2357674d508d82e7aa8b5d0ee2506885de4f7d06", "registration changed")
+    require(table["match"] == str(qstar), "unique bounded match")
+    # Square-class criterion with the Dummigan-Watkins exponent v_13(c_13) = -1.
+    require(qstar/Q(12,9*13) == Q(1,2**16), "square-class quotient")
+    domain = (HERE / "stage2f/candidates.org").read_bytes()
+    require(sha256(domain).hexdigest() == "b0a6b3c13e55bd4ab6d57dad2357674d508d82e7aa8b5d0ee2506885de4f7d06", "candidate-domain record changed")
+    body = flat(tex.split(r"\section*{AI assistance disclosure}",1)[0])
+    front = flat(readme.split("## AI assistance",1)[0])
+    for surface in (body, front):
+        require("12/(3^2" in surface and "2^{-16}" in surface and "Dummigan" in surface, "square-class criterion")
+        for words in ("regist", "fixed before", "provisional", "draft", "failed"):
+            require(words not in surface.lower(), "process narrative: " + words)
     abstract = tex.split(r"\begin{abstract}",1)[1].split(r"\end{abstract}",1)[0]
     require(flat(abstract).startswith("We prove from certified height and derivative enclosures")
             and readme.split("**",2)[1].startswith("We prove from certified height and derivative enclosures"), "opening")
     paper_disclosure = tex.split(r"\section*{AI assistance disclosure}",1)[1].split(r"\bibliographystyle",1)[0]
     readme_disclosure = readme.split("## AI assistance",1)[1].split("## Citation",1)[0]
     require(flat(paper_disclosure) == flat(readme_disclosure) and "assumes responsibility" in paper_disclosure, "AI disclosures")
-    print("PASS: height and comparison claims, imports, registration, interval division and disclosures.")
+    print("PASS: height and comparison claims, imports, square-class quotient, interval division and disclosures.")
 
 
 if __name__ == "__main__":

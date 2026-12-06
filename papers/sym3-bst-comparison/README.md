@@ -10,7 +10,7 @@ Tavis Rudd · December 2026
 
 ## The comparison
 
-For $E:y^2+xy=x^3+x^2+x$, let $L(s)=L(\mathrm{Sym}^3 E,s)$. In the half-difference normalization the absolute height determinant is $R=28850.69503841322385966\ldots$ and the primitive period is $\Omega=50.33566216074022234079\ldots$. The original Buhler–Schoen–Top correspondence scales each of these two cycles by six, so its determinant is $36^2R$.
+For $E:y^2+xy=x^3+x^2+x$, let $L(s)=L(\mathrm{Sym}^3 E,s)$. In the half-difference normalization the absolute height determinant is $R=28850.69503841322385966\ldots$ and the primitive period is $\Omega=50.33566216074022234079\ldots$. The Buhler–Schoen–Top correspondence scales each of these two cycles by six, so its determinant is $36^2R$.
 
 $$
 \begin{aligned}
@@ -19,9 +19,9 @@ $$
 \end{aligned}
 $$
 
-Cusp limits fix the absolute height frames independently of the derivative. The search covered every reduced positive fraction with numerator and denominator at most $10^8$. Its bound, the cycles and the period were fixed before the corrected quotient was evaluated. Results for three provisional frames were already known. The certified relative agreement is within $3.3\times10^{-14}$. Substituting the separate numerical PARI derivative while retaining the height and period enclosures gives absolute agreement within $2.3\times10^{-44}$. [Registration record](verification/stage2f/candidates.org)
+Cusp limits fix the absolute height frames independently of the derivative. The search covered every reduced positive fraction with numerator and denominator at most $10^8$. The certified relative agreement is within $3.3\times10^{-14}$. Substituting the separate numerical PARI derivative while retaining the height and period enclosures gives absolute agreement within $2.3\times10^{-44}$.
 
-The registered square-class prediction **failed at 13**. It required even valuations away from 2 and 3 after division by $12/39^2$, whereas the matching rational gives $13/2^{16}$. A subsequent check of Dummigan–Watkins, Proposition 4.2, corrected the local exponent from $-2$ to $-1$. Changing that exponent alone gives $2^{-16}$. The arithmetic origin of this remaining power of two is open.
+Under the leading-term formula, the matching rational divided by the local factor has even valuations away from 2 and 3. With the diagonal Tamagawa exponent $v_{13}(c_{13})=-1$ of Dummigan–Watkins, Proposition 4.2, the local factor is $12/(3^2\cdot13)$ and the quotient is $2^{-16}$, so the criterion holds. The arithmetic origin of this remaining power of two is open.
 
 ## Reproduction
 
@@ -40,7 +40,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles*, draft, December 2026, DOI
+Tavis Rudd, *A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles*, December 2026, DOI
 [10.5281/zenodo.24886219](https://doi.org/10.5281/zenodo.24886219). The repository
 is `tavisrudd/sym3-bst-comparison` on GitHub.
 

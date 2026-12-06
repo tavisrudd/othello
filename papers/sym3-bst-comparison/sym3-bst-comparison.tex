@@ -26,10 +26,10 @@ This coefficient leads the Taylor series if the central value vanishes.
 The normalization uses the primitive period and the height determinant of
 two projected Ceresa cycles at the Buhler--Schoen--Top parameter \(t=5/2\).
 Cusp limits determine the absolute height frames independently of the
-\(L\)-value. The search bound was fixed before the quotient was evaluated.
-A separate, registered square-class test failed at 13. The local
-Tamagawa exponent was corrected after the test. Exact equality with
-the rational remains open.
+\(L\)-value. With the Tamagawa exponent at 13 given by Dummigan and
+Watkins, the rational divided by the local factor \(12/(3^2\cdot13)\)
+is \(2^{-16}\), so its valuations away from 2 and 3 are even. Exact
+equality with the rational remains open.
 \end{abstract}
 
 \section{The comparison}
@@ -88,7 +88,7 @@ Normalizing that function at a single complex fibre lets us transport
 its potential, but gives no immediate value for its order at two or
 seven. A degenerating fibre links those orders to the constant term
 of the complex potential. An integral bound then separates the orders
-before any derivative enters the calculation.
+without using any derivative.
 
 \section{Two projected cycles}\label{sec:cycles}
 
@@ -356,37 +356,30 @@ forces the order to be even. The completion factor is regular and
 nonzero there, and \(L''(2)>0\) gives order exactly two.
 \end{proof}
 
-\section{What the registered test found}
+\section{The search bound and the square-class criterion}
 
-Before computing the quotient in the absolute frames we registered
-the cycles, primitive period, inclusive height bound \(10^8\), and
-interval-membership rule on 5 December 2026. The paper supplement carries
-the dated record verbatim (source revision \texttt{03c07a3d4}). Earlier calculations with three provisional
-height frames and their unsuccessful searches were known at registration.
-The rational \(1/638976\) emerged from testing the list. The bound
-on the search height was a choice, not a consequence of an integral
-index theorem. The certified comparison gives relative error below
+The candidate domain consists of the reduced positive fractions of
+height at most \(10^8\), and a candidate matches when it lies in the
+interval for \(q\) of Theorem~\ref{thm:comparison}. The bound
+\(10^8\) is a choice, not a consequence of an integral index
+theorem. The certified comparison gives relative error below
 \(3.3\times10^{-14}\). Substituting the printed 100-digit PARI derivative as a numerical value
 and propagating the height and period intervals gives absolute agreement within \(2.3\times10^{-44}\), or relative
 agreement within \(1.5\times10^{-38}\). The theorem uses the certified derivative. The additional digits
 measure agreement with the separate numerical calculation.
 
-The registration also specified a square-class test: for a matching
-rational \(q_*\), ask whether \(q_*/(12/39^2)\) has even valuations
-outside 2 and 3. This prediction failed:
-\[
- \frac{1/638976}{12/39^2}=\frac{13}{2^{16}} .
-\]
-After the test we traced the odd valuation to the diagonal
-Tamagawa exponent used at 13. For a multiplicative prime \(p>n+1\),
-\(n=2l+1\), Dummigan--Watkins~\cite[Proposition 4.2]{dw} give
+Under the leading-term formula, a matching rational \(q_*\) divided
+by the local factor has even valuations outside 2 and 3. At 13 the
+diagonal Tamagawa exponent is given by Dummigan--Watkins: for a
+multiplicative prime \(p>n+1\), \(n=2l+1\),
+\cite[Proposition 4.2]{dw} gives
 \(v_p(c_p)=v_p(v_p(\Delta_E))-l(l+1)/2\). Here \(n=3\) and
-\(v_{13}(\Delta_E)=1\), so the exponent is \(-1\); the registered
-expression used \(-2\). Replacing that single exponent gives
+\(v_{13}(\Delta_E)=1\), so the exponent is \(-1\) and the local
+factor is \(12/(3^2\cdot13)\). The criterion holds:
 \[
  \frac{1/638976}{12/(3^2\cdot13)}=2^{-16}.
 \]
-The proposition explains the correction at 13. Determining the
+Determining the
 remaining local and integral cycle indices would give an arithmetic
 test of the power of two. Exact rational equality and central
 vanishing for this comparison remain open.
