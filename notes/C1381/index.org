@@ -58,7 +58,7 @@ each X_H and known rational-point status, as a committed reproducible bundle
 set, cofinite, or blocked (name the obstruction); (4) fresh Fable red team
 with no blocking defect. Paper work is a later card. Queued behind C1379.
 
-* DONE Galois-image route: certificates from the image of Galois for each curve's own parameter; exceptional set as rational points of finitely many modular covers X_H (thin set, possibly cofinite)
+* STARTED Galois-image route: certificates from the image of Galois for each curve's own parameter; exceptional set as rational points of finitely many modular covers X_H (thin set, possibly cofinite)
 :PROPERTIES:
 :ID: org:01a24e6c-78d7-7508-a262-40f72499e1dc
 :ADDED: [2026-12-06 Sun 19:54]
@@ -67,6 +67,9 @@ with no blocking defect. Paper work is a later card. Queued behind C1379.
 - State "DONE"       from "TODO" [2026-12-06 Sun 21:24] \\
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966/agent:ad2033524de82322d
+- State "STARTED"       from "DONE" [2026-12-06 Sun 21:26] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
 
 Refine this headline into a short, concrete outcome or unit of work before
