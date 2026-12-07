@@ -50,10 +50,15 @@ Gate: committed bundle with replay; a table of the eight avoiders with
 verdicts; statement of what this does to Sigma in Theorem 1.1 (explicit
 partial list of exceptions?); fresh Fable red team.
 
-* TODO sym5-griffiths-exceptional open problem 2: test the eight level-3 avoider curves against the Rouse-Sutherland-Zureick-Brown 3-adic image database
+* DONE sym5-griffiths-exceptional open problem 2: test the eight level-3 avoider curves against the Rouse-Sutherland-Zureick-Brown 3-adic image database
 :PROPERTIES:
 :ID: org:01a2520b-4f56-714a-8ff4-6534247e86d8
 :ADDED: [2026-12-07 Mon 12:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 13:14] \\
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b/agent:a75130a5f35310eef
 :END:
 
 Work as defined under Scope and gate; the stopping condition is that gate.
