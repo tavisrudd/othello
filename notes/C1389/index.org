@@ -1,0 +1,72 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1389
+:LANE:     cubic-threefolds
+:TODO_STATE: WAITING
+:MODE:     CONTRACT
+:ORIGIN:   C1388 scouting verdict; Tavis 2026-12-07: open now for priority, draft only after the C1388 red team clears
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:ID: org:01a251f2-eaec-75e8-8de6-18a977588d48
+:ADDED: [2026-12-07 Mon 12:20]
+:END:
+:LOGBOOK:
+- Card state TODO → WAITING [2026-12-07 Mon 12:20]
+  Note: Held until the C1388 Fable red team reports no blocking defect
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:END:
+#+title: C1389 — Ceresa cofinite nonvanishing for the S4 quartic family: new paper (all but finitely many t of bounded degree); optional twisted-Frobenius explicit certificate
+#+date: 2026-12-07
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a251f2-eaec-75e8-8de6-18a866de6f7a
+:ADDED: [2026-12-07 Mon 12:20]
+:END:
+
+Ceresa cofinite nonvanishing for the S4 quartic family: new paper (all but finitely many t of bounded degree); optional twisted-Frobenius explicit certificate
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a251f2-eaec-75e8-8de6-18a72f65ff8c
+:ADDED: [2026-12-07 Mon 12:20]
+:END:
+
+Held until the C1388 Fable red team reports no blocking defect; its repairs
+come first. Input: the C1388 report (notes/C1388/index.org) and bundle.
+
+Stage 1 (paper): a new paper under papers/ (alias to be fixed at start;
+Tavis approves the alias) proving Griffiths nonvanishing of the Ceresa cycle
+of C_t : x^4+y^4+z^4+(t-2)(x^2y^2+x^2z^2+y^2z^2) = 0 for all but finitely
+many t of degree <= delta, by the three adaptations named in C1388 (relative
+class lemma for the curve, Betti/étale comparison giving b_l != 0 for almost
+all l, gonality/Cadoret finiteness), with imports from Shnidman-Sweeting
+arXiv:2612.00332 checked against exact source text. Writer reads
+papers/style-guide.md completely first; AI assistance disclosure copied
+verbatim from sym5-griffiths-density, never edited. Literature audit per
+notes/literature-audit-conventions.md, including forward citations of
+arXiv:2612.00332. Computations Ergodis first, committed bundles.
+Gate: fresh Fable or Astra cold read (full journal-style report) with no
+blocking defect, answered; item-by-item style check recorded here.
+
+Stage 2 (optional, after stage 1): the 3-cycle-twisted Frobenius shadow
+(C/C_3 of genus 1) as an explicit local certificate, giving an explicit
+coefficient prime and explicit exceptions; compatibility proposition proved.
+
+Allowed paths: notes/C1389/, the new paper directory. No mirror writes
+without a separate go-ahead.
+
+* TODO Ceresa cofinite nonvanishing for the S4 quartic family: new paper (all but finitely many t of bounded degree); optional twisted-Frobenius explicit certificate
+:PROPERTIES:
+:ID: org:01a251f2-eaec-75e8-8de6-18a6999c7d98
+:ADDED: [2026-12-07 Mon 12:20]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
