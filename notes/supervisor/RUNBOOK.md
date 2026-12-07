@@ -227,6 +227,7 @@ any decision waiting on Tavis.
   every export. After the mirror commit, the supervisor creates a lightweight
   `vX.Y.Z` tag on it locally, never GPG-signed (same style as existing mirror tags; bump minor
   for content rounds, patch for small fixes), names it in the hand-off, and
-  Tavis pushes commit and tag. Mirrors may lack older tags locally (GitHub
-  release tags are not fetched): check the hand-off or Tavis for the last
-  version. sym5-griffiths-density v0.4.0 = ca6a167.
+  Tavis pushes commit and tag. Tavis's ~/src/math-papers/push-all.sh (his to run,
+  never the supervisor's) fetches remote tags into every mirror, so local
+  `git tag` shows the last release after his next push run; before that, check
+  the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167.
