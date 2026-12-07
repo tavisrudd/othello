@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Qbar}{\overline{\mathbf Q}}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Griff}{Griff}
+\DeclareMathOperator{\AJ}{AJ}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\title{Infinite-Dimensional Griffiths Groups of \(E^3\)\\ for Almost All Rational \(j\)-Invariants Outside a Thin Set}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that there is a finite set \(\Phi\subset\Q\) such that for every
+\(j\in\Q\setminus\Phi\) satisfying one explicit local sign condition, the
+Griffiths group of one-cycles on \(E^3_{\Qbar}\), for any elliptic curve
+\(E\) with \(j(E)=j\), has infinite rank. The sign condition holds for every
+non-CM \(j=a/b\) with \(|a|,b\le 60\), and it holds whenever an explicit
+quadratic class \((4-t_0)(4-3t_0)\) lies outside a rank-two subgroup
+attached to a Legendre parameter \(t_0\) of \(E\). The mechanism combines
+Cadoret's specialisation theorem for \(\ell\)-adic Abel--Jacobi classes with a
+return of the Shnidman--Sweeting \(2\)-isogeny tower to a fixed residue disc,
+forced by a Frobenius element that is diagonal over \(\Z_2\).
+\end{abstract}
+
+\section{Introduction}
+
+For an elliptic curve \(E\) over \(\Qbar\) write
+\(\Griff^1(E^3)=\mathrm{CH}_1(E^3)_{\mathrm{hom}}/\mathrm{CH}_1(E^3)_{\mathrm{alg}}\).
+Nori proved that \(\Griff^1(A)\otimes\Q\) has infinite rank for a very general
+abelian threefold \(A\) \cite{Nori89}; Shnidman and Sweeting gave the first
+examples over \(\Qbar\), proving \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\)
+for \(100\%\) of Legendre parameters \(t\in\Q\) ordered by height
+\cite[Thm.~13.2]{SS-semistable}. Their conditions fail on infinite sets of
+\(t\). We ask for a statement for all but finitely many \(j\in\Q\).
+
+Throughout, for \(t\in\Qbar\setminus\{0,1\}\) let
+\[
+E'_t:\ y^2=x(x-1)(x-1+t),\qquad
+C_t:\ x^4+y^4+z^4+(t-2)(x^2y^2+x^2z^2+y^2z^2)=0,
+\]
+\(J(t)=j(E'_t)\), \(D(t)=(4-t)(4-3t)\), and \(f(s)=4s/(s+1)^2\). For
+\(t\ne 0,1,4\) the Jacobian of \(C_t\) is isogenous to the cube of a quadratic
+twist of \(E'_t\) \cite[Lemma~4.1]{SS-families}. For a prime \(p\ge 5\) the
+\emph{residue graph} \(\Gamma_p\) has vertex set \(\F_p\setminus\{0,1\}\) and
+an edge \(r\to f(s)\) for each \(s\in\F_p\) with \(s^2=r\), \(s\ne-1\); a vertex
+is \emph{periodic} if it lies on a directed cycle.
+
+\begin{theorem}[thm:main]\label{thm:main}
+There is a finite set \(\Phi\subset\Q\) with the following property. Let
+\(j\in\Q\setminus\Phi\), let \(t_0\) be a root of \(J(t)=j\), and put
+\(K_0=\Q(t_0)\). Suppose that
+\begin{itemize}
+\item[\textup{(W)}] some prime \(\mathfrak p'\) of \(K_0\) of degree one over
+\(p'\ge5\) satisfies \(t_0\bmod\mathfrak p'\notin\{0,1,4\}\),
+\(t_0\bmod\mathfrak p'\) is periodic in \(\Gamma_{p'}\), and \(D(t_0)\) is a
+unit and a non-square modulo \(\mathfrak p'\).
+\end{itemize}
+Then \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\) for every elliptic curve
+\(E\) with \(j(E)=j\).
+\end{theorem}
+
+\noindent\emph{Status.} Theorem~\ref{thm:main} is proved conditional on the
+imported results listed in Section~\ref{sec:imports}. The set \(\Phi\) is not
+effective. Whether the set \(\Omega\) of \(j\) for which (W) fails for every
+root is finite is open.
+
+\begin{corollary}[cor:kummer]\label{cor:kummer}
+Let \(W_0=\langle t_0,1-t_0\rangle K_0^{\times2}\subset K_0^\times\). If
+\(-1\notin W_0\) and \(D(t_0)\notin W_0\), then \textup{(W)} holds for \(t_0\).
+If moreover the \(2\)-adic image of \(E'_{t_0}\) over \(K_0\) is
+\(\Gamma(2)=I+2M_2(\Z_2)\), then the condition (S) of
+Proposition~\ref{prop:S} holds if and only if \(D(t_0)\notin W_0\).
+\end{corollary}
+
+\begin{corollary}[cor:box]\label{cor:box}
+Every non-CM \(j=a/b\) with \(|a|\le 60\) and \(1\le b\le 60\) satisfies
+\textup{(W)} for some root \(t_0\). Hence
+\(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\) for each such \(j\notin\Phi\).
+\end{corollary}
+
+\paragraph{Idea.}
+Shnidman and Sweeting obtain infinitely many classes \(\kappa_n\) from the
+curves \(C_{t_n}\) along the tower \(t_{n+1}=f(\sqrt{t_n})\) of \(2\)-isogenous
+Legendre curves, and separate them by Nori's twist-eigenspace lemma. Two inputs
+are not uniform in \(j\): non-vanishing of each \(\kappa_n\), whose
+field of definition has degree growing like \(2^n\), and the sign condition
+that separates eigencharacters. We handle non-vanishing by a residue argument.
+If Frobenius at a degree-one prime \(\mathfrak p_0\) of \(K_0\) is diagonal over
+\(\Z_2\) with eigenlines through the points \((0,0)\) and \((1,0)\), the tower
+can be steered so that \(t_n\bmod\mathfrak p_n\) returns to
+\(t_0\bmod\mathfrak p_0\) periodically. The \(\ell\)-adic Abel--Jacobi class of
+\(C_{t_n}\) then has the same local class at \(\mathfrak p_n\) as that of
+\(C_{t_0}\) at \(\mathfrak p_0\). Cadoret's theorem makes the base class
+non-torsion, and Chebotarev makes its local class non-zero at such a prime.
+The sign condition is reduced in the same way to one residue, which is (W).
+
+\section{The Landen step and periodic residues}
+
+\begin{lemma}[lem:landen]\label{lem:landen}
+Let \(s^2=t\) and \(\lambda=1-t\). The \(2\)-isogeny of
+\(y^2=x(x-1)(x-\lambda)\) with kernel \((1,0)\) has target
+\(y^2=x(x-1)(x-\lambda')\) with \(\lambda'=((1-s)/(1+s))^2\), so
+\(1-\lambda'=f(s)\); the kernel of the dual isogeny is the point at \(x=0\).
+Replacing \(s\) by \(-s\) replaces \(\lambda'\) by \(1/\lambda'\).
+\end{lemma}
+
+\begin{proof}
+Put \(u=x-1\), so the curve is \(y^2=u(u^2+au+b)\) with \(a=1+t\), \(b=t\).
+V\'elu's formula \(X=y^2/u^2\) gives \(Y^2=X(X^2-2aX+a^2-4b)
+=X(X-(1-s)^2)(X-(1+s)^2)\), and every point of order two maps to \(X=0\).
+Rescaling \(X=(1+s)^2x\) multiplies the equation by \((1+s)^6\), a square.
+\end{proof}
+
+Thus in each Legendre parameter the point at \(x=1\) is the kernel of the next
+step and the point at \(x=0\) is the kernel of the dual of the previous one.
+
+\begin{definition}
+Let \(p\) be odd and \(\lambda\in\F_p\setminus\{0,1\}\), and let
+\(P_0=(0,0)\), \(P_1=(1,0)\) on \(y^2=x(x-1)(x-\lambda)\). A matrix
+\(g\in\GL_2(\Z_2)\) in a basis lifting \((P_0,P_1)\) is \emph{admissible} if
+it has eigenvectors \(v_0,v_1\in\Z_2^2\) with \(v_i\equiv P_i\bmod 2\).
+\end{definition}
+
+Distinct eigenlines force distinct eigenvalues for Frobenius, since Frobenius is
+not a scalar in \(\Z_2\).
+
+\begin{lemma}[lem:hensel]\label{lem:hensel}
+If \(g=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}\in I+2M_2(\Z_2)\)
+and \(v(\beta),v(\gamma)>v(\alpha-\delta)\), then \(g\) is admissible. In
+particular the admissible matrices contain a non-empty open subset of every open
+subgroup of \(\Gamma(2)\).
+\end{lemma}
+
+\begin{proof}
+The discriminant is \((\alpha-\delta)^2(1+4\beta\gamma/(\alpha-\delta)^2)\) and
+\(4\beta\gamma/(\alpha-\delta)^2\in 16\Z_2\), so the eigenvalues
+\(\mu_1,\mu_2\) lie in \(\Z_2\), with \(\mu_1-\delta\) and \(\alpha-\mu_2\) of
+valuation \(v(\alpha-\delta)\). The eigenvectors \((\mu_1-\delta,\gamma)\) and
+\((\beta,\mu_2-\alpha)\), divided by these numbers, reduce to \((1,0)\) and
+\((0,1)\). The matrix \(\mathrm{diag}(1+2^k,1)\) satisfies the hypothesis
+robustly modulo \(2^{k+2}\).
+\end{proof}
+
+\begin{proposition}[prop:periodic]\label{prop:periodic}
+If Frobenius on \(T_2\) of \(y^2=x(x-1)(x-\lambda)\) over \(\F_p\) is
+admissible, then \(t=1-\lambda\) is periodic in \(\Gamma_p\).
+\end{proposition}
+
+\begin{proof}
+Let \(S_p\) be the set of \(t\) with admissible Frobenius, with eigenvectors
+\(v_0,v_1\). The quotient by \(\langle P_1\rangle\) has Tate module
+\(\Z_2\tfrac{v_1}{2}\oplus\Z_2v_0\), again split by eigenvectors; its point
+\(v_0/2\) is the dual kernel and \(v_1/4\) generates the eigenline continuation.
+By Lemma~\ref{lem:landen} one sign of \(s\) places these at \(x=0\) and
+\(x=1\), so the step defines a map \(F:S_p\to S_p\) along edges of
+\(\Gamma_p\). The map is injective: the previous curve is the quotient by the
+point at \(x=0\), and its point at \(x=0\) is the reduction of the other
+eigenline. An injective self-map of a finite set is a permutation.
+\end{proof}
+
+\begin{lemma}[lem:kummer]\label{lem:kummer}
+Over a field \(K\) of characteristic \(\ne2\), in a basis of \(T_2E'_t\) lifting
+\((P_0,P_1)\), each \(\sigma\in G_K\) acts by a matrix congruent modulo \(4\) to
+\(\begin{pmatrix}1+2a&2b\\2c&1\end{pmatrix}\) with \((-1)^a=\chi_{-1}(\sigma)\),
+\((-1)^b=\chi_{t}(\sigma)\), \((-1)^c=\chi_{1-t}(\sigma)\).
+\end{lemma}
+
+\begin{proof}
+If \(2Q_i=P_i\) then \(\sigma Q_i-Q_i\in E[2]\), and its Weil pairing with
+\(P_k\) is the action of \(\sigma\) on a square root of the \(k\)-th
+coordinate of the \(2\)-descent image of \(P_i\): these are \(x(P_1)-x(P_0)=1\)
+and \((1-0)(1-\lambda)=t\) for \(P_1\), and \(x(P_0)-x(P_1)=-1\) and
+\((0-1)(0-\lambda)=\lambda\) for \(P_0\).
+\end{proof}
+
+\begin{corollary}[cor:p3]\label{cor:p3}
+If \(p\equiv3\bmod4\), then \(t\in\F_p\setminus\{0,1\}\) is periodic in
+\(\Gamma_p\) whenever \(t\) and \(1-t\) are squares.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:kummer} Frobenius is congruent to \(\mathrm{diag}(3,1)\)
+modulo \(4\), so Lemma~\ref{lem:hensel} applies with
+\(v(\alpha-\delta)=1\). Conclude by Proposition~\ref{prop:periodic}.
+\end{proof}
+
+\begin{proposition}[prop:S]\label{prop:S}
+Suppose \(E'_{t_0}\) has no complex multiplication. Condition \textup{(W)}
+holds if there is \(\sigma\in G_{K_0}\) acting admissibly on \(T_2E'_{t_0}\)
+with \(\sigma(\sqrt{D(t_0)})=-\sqrt{D(t_0)}\) \textup{(condition (S))}.
+\end{proposition}
+
+\begin{proof}
+Admissibility is open (Lemma~\ref{lem:hensel}) and stable under conjugation
+by \(\Gamma(2)\). Chebotarev gives a degree-one prime with Frobenius in a small
+neighbourhood of \(\sigma\); Proposition~\ref{prop:periodic} gives periodicity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:kummer}]
+If \(-1,D(t_0)\notin W_0\), the characters \(\chi_{-1},\chi_{t_0},
+\chi_{1-t_0},\chi_{D(t_0)}\) admit \(\sigma\) with values \(-1,1,1,-1\);
+Lemma~\ref{lem:kummer} and Lemma~\ref{lem:hensel} make \(\sigma\) admissible.
+For the second claim, admissible matrices lie in
+\(\Gamma_{\mathrm{diag}}(4)=\{g\in\Gamma(2):g_{12}\equiv g_{21}\equiv0\bmod4\}\)
+(conjugating a diagonal matrix by \(I+2Y\) changes it by \(2[Y,\cdot]\equiv0\)
+modulo \(4\)) and generate it (diagonal and elementary matrices with
+off-diagonal entry in \(4\Z_2\) are products of admissible ones, and
+\(\Gamma_{\mathrm{diag}}(4)\) has an \(LDU\) decomposition). Its two quadratic
+characters are \(\chi_{t_0}\) and \(\chi_{1-t_0}\) by Lemma~\ref{lem:kummer}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Fix \(\ell=17\). For \(t\in\Qbar\setminus\{0,1,4\}\) and
+\(e_0=\tfrac12(P_1+P_2)\), \(P_{1,2}=[\omega:\omega^{\pm2}:1]\), let \(x_t\) be the
+image of \(\AJ_\ell(4\Delta_{e_0}(C_t))\) in
+\(H^1(\Q(t),\Sym^3T_\ell E_t(-1))\), the \(S_4\)-invariant summand
+\cite[Lemma~5.3]{SS-families}; the projector has denominator dividing \(144\).
+
+\paragraph{Step 1: the base class.}
+Schoen \cite[Prop.~3.1]{Schoen2000}, using the computation of
+\cite[Table~9.2]{BST}, shows that the projected \(17\)-adic Abel--Jacobi class
+of \(\Xi_{47}=g(C)-(-1)_*g(C)\subset E_{47}^3\) is not divisible by \(17\), and
+that the mod-\(17\) image contains \(\SL_2(\F_{17})\); hence it is non-torsion.
+Here \(C=C_{49}\) and \(g\) factors as \(\phi\circ\iota_e\) plus a translation
+for an isogeny \(\phi:\mathrm{Jac}\,C\to E_{47}^3\). Translates differ by
+algebraically trivial cycles, whose projected Abel--Jacobi classes are torsion
+because a Galois map from a representation with Hodge--Tate weights in
+\(\{1,2\}\) to the irreducible \(\Sym^3\), of weights \(\{0,1,2,3\}\), vanishes.
+In Beauville's decomposition only the \(s=1\) piece has non-zero
+Abel--Jacobi class, so \(\AJ(\Sigma_*\Delta_e)=3\,\AJ(C_e-(-1)_*C_e)\)
+rationally, with \(\Sigma:C^3\to\mathrm{Jac}\,C\) the sum map. Hence \(x_{49}\)
+is non-torsion. Since the geometric monodromy of \(E_t\) is Zariski dense in
+\(\SL_2\), the Lie invariants of \(H^3(C_t^3)\) vanish, and
+\cite[Cor.~4.4.2]{Cadoret} gives a finite set of \(t\) of degree at most \(6\)
+outside which \(x_t\) is non-torsion. Their \(j\)-invariants, the CM values, and
+the finitely many non-CM \(j\in\Q\) whose mod-\(17\) image does not contain
+\(\SL_2(\F_{17})\) form \(\Phi\).
+
+\paragraph{Step 2: a prime with non-zero local class.}
+Let \(j\notin\Phi\). Write \(x_{t_0}=17^e y\) with \(y\) not divisible in
+\(H^1(G_{K_0,S},T)\), \(T=\Sym^3T_{17}E_{t_0}(-1)\), which is torsion-free since
+\(H^0(K_0,T/17)=0\). The \(17\)-adic image contains \(\SL_2(\Z_{17})\); as
+\(-I\) acts by \(-1\) on \(T\), Sah's lemma and Nakayama's lemma show that the
+splitting field of \(y\bmod 17^{e+2}\) has group
+\(T/17^{e+2}\rtimes G\). This group is perfect over its determinant, so its
+intersection with \(K_0(E'_{t_0}[2^\infty])\) lies in \(K_0(\mu_{17^\infty})\).
+Chebotarev yields a degree-one prime \(\mathfrak p_0\) whose Frobenius is
+admissible on \(T_2E'_{t_0}\) (Lemma~\ref{lem:hensel}, Serre's open image
+theorem), acts on \(T_{17}\) as \(\mathrm{diag}(1,d)\) modulo \(17^{e+2}\), and
+has translation outside the image of \(g-1\) on the eigenvalue-one line. Then
+\(\loc_{\mathfrak p_0}(x_{t_0})\ne0\) in \(T/(\Frob-1)T\).
+
+\paragraph{Step 3: return of the tower.}
+By Proposition~\ref{prop:periodic}, \(r_0=t_0\bmod\mathfrak p_0\) has a period
+\(m\). Define \(t_{n+1}=f(\sqrt{t_n})\), \(K_{n+1}=K_n(\sqrt{t_n})\), and choose
+the degree-one prime \(\mathfrak p_{n+1}\mid\mathfrak p_n\) on which
+\(\sqrt{t_n}\) reduces to the square root prescribed by the cycle. For
+\(m\mid n\), \(C_{t_n}\) and \(C_{t_0}\) reduce to the same curve \(C_{r_0}\)
+over \(\F_p\) with the same reduced cycle, so specialisation of
+\(\ell\)-adic Abel--Jacobi classes gives
+\(\loc_{\mathfrak p_n}(x_{t_n})=\loc_{\mathfrak p_0}(x_{t_0})\ne0\). As
+\(K_n/K_0\) is a \(2\)-tower and \(\SL_2(\F_{17})\) is perfect,
+\(H^0(K_n,T/17)=0\), so \(x_{t_n}\) is non-torsion. By
+\cite[Lemmas~3.4 and~5.4]{SS-families} the Ceresa class \(\kappa_n\) of
+\(C_{t_n}\), pulled back to \(E^3\) along the isogeny of
+\cite[Lemma~4.1]{SS-families}, is non-zero in
+\(\Griff^1(E^3_{\Qbar})\otimes\Q\).
+
+\paragraph{Step 4: quadratic steps.}
+The chain is non-backtracking (Lemma~\ref{lem:landen}), so \(t_n\) determines
+a cyclic subgroup of order \(2^n\) of \(E'_{t_0}\), and for non-CM curves
+\(E/C\cong E/C'\) forces \(C=C'\). The \(2\)-adic image contains
+\(I+2^kM_2(\Z_2)\), whose orbits on such subgroups have size \(2^{n-k}\). Hence
+\([K_n:K_0]\ge2^{n-k}\), and all but \(k\) of the steps \(K_n/K_{n-1}\) are
+quadratic.
+
+\paragraph{Step 5: independence.}
+Let \(\mathfrak p'\) be the prime of (W), with residue \(r'\) of period \(m'\),
+and follow it up the tower as in Step~3. Let \(N\) run over large multiples of
+\(\mathrm{lcm}(m,m')\) with \(K_N/K_{N-1}\) quadratic, and put
+\(d_N=4-t_N\). One computes
+\[
+N_{K_N/K_{N-1}}(d_N)=\frac{(4-t_N)(3t_N-4)}{t_N-1}
+=\frac{16\,(t_{N-1}^2+t_{N-1}+1)}{(1-t_{N-1})^2},
+\]
+whose residue at \(\mathfrak p'_{N-1}\) is \(D(r')/(1-r')\). Here \(1-r'\) is a
+square because periodic residues lie in the image of \(f\) and
+\(1-f(s)=((1-s)/(1+s))^2\). So the norm is a non-square, and \(d_N\) is not a
+square in \(K_N(\sqrt{d_{N_1}},\dots,\sqrt{d_{N_i}})\) for earlier chosen
+\(N_i\) \cite[proof of Thm.~13.2]{SS-semistable}. By Nori's lemma
+\cite[Lemma~13.3]{SS-semistable}, \cite[Prop.~1]{Nori89}, \(\kappa_N\) lies in
+the non-trivial eigenspace of \(\Gal(K_N(\sqrt{d_N})/K_N)\), while the earlier
+classes are fixed; so \(\kappa_N\) is not in their span. \qed
+
+\section{Imports, evidence and boundaries}\label{sec:imports}
+
+\paragraph{Imported results.}
+Cadoret's specialisation theorem \cite[Cor.~4.4.2]{Cadoret}; Schoen's
+non-vanishing at \((a,\ell)=(47,17)\) \cite[Prop.~3.1]{Schoen2000}, which
+rests on \cite[Table~9.2]{BST}; Shnidman--Sweeting \cite[Lemmas~3.4, 4.1,
+5.3, 5.4]{SS-families} and \cite[Lemma~13.3 and proof of Thm.~13.2]{SS-semistable};
+Nori's twist lemma \cite{Nori89}; Serre's open image theorems; finiteness of
+non-CM \(j\in\Q\) with mod-\(17\) image not containing \(\SL_2(\F_{17})\);
+Sah's lemma; the Chebotarev density theorem; compatibility of \(\ell\)-adic
+Abel--Jacobi maps with specialisation for smooth proper models.
+
+\paragraph{Computations.}
+All computations are exact and are collected in the bundle
+\texttt{notes/C1393/bundle/} (replay: \texttt{bash notes/C1393/bundle/replay.sh}).
+They certify Lemma~\ref{lem:landen} and the norm identity of Step~5 as
+rational-function identities; for \(5\le p<1000\), that the periodic vertices of
+\(\Gamma_p\) are exactly the \(t\) admitting infinite forward paths from both
+\(t\) and \(1-t\), that each has \(t\) and \(1-t\) square, and that for
+\(p\equiv3\bmod4\) they number \((p-3)/4\); that admissible classes generate
+\(\Gamma_{\mathrm{diag}}(4)\) modulo \(8\) and \(16\); and the witnesses of
+Corollary~\ref{cor:box}, found with \(p'<3000\) (largest \(941\)).
+
+\begin{center}\footnotesize
+\begin{tabular}{ll}
+\toprule
+File & SHA-256 \\
+\midrule
+\texttt{c1393\_checks.py} & \texttt{d4289c2ad2defc6c54746a38065d5342b22f9881c05f950b490d925ed7ae80ae}\\
+\texttt{c1393\_checks.json} & \texttt{32abcce71266131a75527694436ac753d491e126f84292bbfa8181e7aee764ec}\\
+\texttt{replay.sh} & \texttt{75dac685896ea283fb389f324be1e8763e79019b76a39e93c8e2ee1722b11455}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Boundaries.}
+The finite set \(\Phi\) is ineffective. Corollary~\ref{cor:kummer} shows that
+(W) can fail only when \(\sqrt{D(t_0)}\in K_0(E'_{t_0}[2^\infty])\) for every
+root \(t_0\); for the generic image this means that \(t_0\) lifts to a
+\(K_0\)-point of one of the curves \(w^2=m(t)D(t)\),
+\(m\in\{1,t,1-t,t(1-t)\}\), of genus \(0,1,1,1\). We do not know whether the
+set of such \(j\in\Q\) is finite. A mod-\(\ell\) version
+(\(\mathrm{CH}^2(E^3_{\Qbar})/\ell\) infinite) would need the \(\ell\)-integral
+normalisation of the cycle of \cite{BST}, which we do not determine.
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{9}
+\bibitem{BST} J.~Buhler, C.~Schoen, J.~Top, Cycles, \(L\)-functions and
+triple products of elliptic curves, J.~Reine Angew. Math. 492 (1997).
+\bibitem{Cadoret} A.~Cadoret, Representations of \'etale fundamental groups
+and specialization of algebraic cycles, Contemp. Math. 767,
+doi:10.1090/conm/767/15406.
+\bibitem{Nori89} M.~V.~Nori, Cycles on the generic abelian threefold,
+Proc. Indian Acad. Sci. Math. Sci. 99 (1989).
+\bibitem{Schoen2000} C.~Schoen, The Chow group modulo \(\ell\) for the triple
+product of a general elliptic curve, Asian J. Math. 4 (2000) 987--996.
+\bibitem{SS-families} A.~Shnidman, N.~Sweeting, Griffiths non-vanishing in
+families of triple products of curves, arXiv:2612.00332v1.
+\bibitem{SS-semistable} A.~Shnidman, N.~Sweeting, Nonvanishing of modified
+diagonal classes via semistable reduction, arXiv:2612.00336v1.
+\end{thebibliography}
+\end{document}
