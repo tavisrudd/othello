@@ -1,0 +1,60 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1387
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1386 red team N1; Tavis 2026-12-06 option (a)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:ID: org:01a24f3d-ea3d-71a6-b0f7-d0b1bef30b40
+:ADDED: [2026-12-06 Sun 23:43]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 23:43]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:END:
+#+title: C1387 — sym5-griffiths-density v0.7.0: certificate machinery stated for a general coefficient prime l ∤ 30 (results at 7 unchanged)
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24f3d-ea3d-71a6-b0f7-d0b0d33fb617
+:ADDED: [2026-12-06 Sun 23:43]
+:END:
+
+sym5-griffiths-density v0.7.0: certificate machinery stated for a general coefficient prime l ∤ 30 (results at 7 unchanged)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24f3d-ea3d-71a6-b0f7-d0af2294f3d9
+:ADDED: [2026-12-06 Sun 23:43]
+:END:
+
+Allowed paths: papers/sym5-griffiths-density/, notes/C1387/. Inputs
+(read-only): notes/C1386/cofinite.md (§3, table 3.6, Theorems 3.2, 3.3),
+notes/C1386/redteam-fable.md (N1, N2: every 7-dependent place incl.
+lem:separation, thm:certificate proof, lem:aj, def:good-residue).
+Gate: state the certificate definition, lem:torsion through thm:certificate,
+lem:frobenius-criterion, the return lemma and specialization for a general
+coefficient prime l ∤ 30 (l ≠ p), with proofs written for general l; the
+results at 7 (certificates at 23 and 47, density one, thin families) stay as
+they are, now as the case l = 7; Appendix C stays 7-adic; labels kept stable
+(add new ones, do not rename) because C1384 cites them; style guide; proof
+map updated; abstract unchanged unless the general-l statement belongs in it
+(ask Tavis); release-check and detector-check pass; fresh Fable cold read with
+no blocking defect; export v0.7.0 as soon as ready (Tavis's standing go for
+this paper's rounds).
+
+* TODO sym5-griffiths-density v0.7.0: certificate machinery stated for a general coefficient prime l ∤ 30 (results at 7 unchanged)
+:PROPERTIES:
+:ID: org:01a24f3d-ea3c-7344-b148-97c61ff7d3f0
+:ADDED: [2026-12-06 Sun 23:43]
+:END:
+
+Work as defined under Scope and gate above; the stopping condition is that gate.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

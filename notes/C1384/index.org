@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1384
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-06: new paper, Fable form (30-40 pp, torsor proved in full, cites sym5-griffiths-density only)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :ID: org:01a24edd-215d-779b-b68d-fa5feadcda87
 :ADDED: [2026-12-06 Sun 21:57]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 23:43]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
 #+title: C1384 — New paper: Theorem C (Galois-image certificates; exceptional set finite outside four genus-0 modular families) importing only sym5-griffiths-density
 #+date: 2026-12-06
@@ -55,7 +60,15 @@ claim ledger, annotation layer and verification bundle per
 formal-annotation and reproducibility conventions; .zenodo.json before first
 export; release gate green; fresh Fable cold read (with read-only access to
 the sym5-griffiths-density mirror) with no blocking defect; first export only
-after Tavis's go-ahead. Start after C1386 (change of prime; Tavis 2026-12-06: change of prime first).
+after Tavis's go-ahead. Decisions (Tavis 2026-12-06, after C1386): title "Infinite-Dimensional
+Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational
+j-Invariants", alias sym5-griffiths-exceptional; headline = the cofinite
+theorem (notes/C1386/cofinite.md Theorem 6.1), with the exceptional-set
+theorem at 7 (C1381/C1383) as a step; the general-l certificate machinery is
+imported from sym5-griffiths-density v0.7.0 (C1387, running in parallel: cite
+by statement, fix labels at the end); carry the C1386 red-team items N2-N12
+(notes/C1386/redteam-fable.md) and the C1383 errata. Inputs: notes/C1377,
+C1381, C1383, C1386 (reports, repairs, red teams, bundles).
 
 * TODO New paper: Theorem C (Galois-image certificates; exceptional set finite outside four genus-0 modular families) importing only sym5-griffiths-density
 :PROPERTIES:
