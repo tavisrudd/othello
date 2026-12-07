@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1393
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1390 target 1-2; C1389 stage 0 settled the nonvanishing input; Tavis 2026-12-07 yes
 :CREATED_BY: opus-5.5-medium
@@ -15,6 +15,9 @@
   Note: Claude sub-agent
   Agent: opus-5.5-medium
   Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+- Card state STARTED → DONE [2026-12-07 Mon 15:23]
+  Note: Refereed (Fable + fresh Astra 96e10f2af) and fixed (64eeb760e); T1/T2 strictly subsumed by C1394 bounded-degree cofinite theorem and explicit t_0=49 theorem folded into papers/sym3-griffiths-cofinite (35de0ddc0, mirror 99d4d8e tag v0.1.0).
+  User: tavis
 :END:
 #+title: C1393 — E^3: infinite-dimensional Griffiths group (and infinite Chow group mod l) for all but finitely many rational j, from S4-quartic Ceresa cycles and 2-isogeny towers
 #+date: 2026-12-07
@@ -53,10 +56,14 @@ proof map of the theorem. Ergodis first; GAP/Sage with recorded reason.
 Allowed paths: notes/C1393/ only. Gate: report + committed bundle; fresh
 Fable red team; any paper waits on Tavis.
 
-* TODO E^3: infinite-dimensional Griffiths group (and infinite Chow group mod l) for all but finitely many rational j, from S4-quartic Ceresa cycles and 2-isogeny towers
+* DONE E^3: infinite-dimensional Griffiths group (and infinite Chow group mod l) for all but finitely many rational j, from S4-quartic Ceresa cycles and 2-isogeny towers
 :PROPERTIES:
 :ID: org:01a2520b-4f88-74ac-b870-35411a80d75a
 :ADDED: [2026-12-07 Mon 12:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 15:23] \\
+  User: tavis
 :END:
 
 Work as defined under Scope and gate; the stopping condition is that gate.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1394
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1393 follow-on (Astra section 1B); Tavis 2026-12-07 yes
 :CREATED_BY: opus-5.5-medium
@@ -22,6 +22,9 @@
 - Card state WAITING → NEXT [2026-12-07 Mon 14:10]
   User: tavis
 - Card state NEXT → STARTED [2026-12-07 Mon 14:10]
+  User: tavis
+- Card state STARTED → DONE [2026-12-07 Mon 15:23]
+  Note: Clean bounded-degree cofinite Griffiths theorem proved (09d9f4afa), passed two fresh Astra cold reads + fixes (833db21e2, be445e963, 29919f5cd), unified with C1393 t_0=49 in papers/sym3-griffiths-cofinite (35de0ddc0), exported to ~/src/math-papers/sym3-griffiths-cofinite (99d4d8e, tag v0.1.0), and added to papers/summary (ab82a2563) / math-papers-summary (c9bf31e).
   User: tavis
 :END:
 #+title: C1394 — E^3 clean cofinite theorem: sibling-comparison cover with two independent residual classes (Cadoret residual theorem 2.6.2.2), removing the sign condition (W)
@@ -64,10 +67,14 @@ Gate: a proof (or an exact obstruction) of the clean cofinite theorem, or a
 budget-spent record; committed bundle for any computation; preliminary-note
 section ready to merge into the C1393 note; fresh Fable red team.
 
-* TODO E^3 clean cofinite theorem: sibling-comparison cover with two independent residual classes (Cadoret residual theorem 2.6.2.2), removing the sign condition (W)
+* DONE E^3 clean cofinite theorem: sibling-comparison cover with two independent residual classes (Cadoret residual theorem 2.6.2.2), removing the sign condition (W)
 :PROPERTIES:
 :ID: org:01a25238-acea-7168-b6ce-2f45aa3ff284
 :ADDED: [2026-12-07 Mon 13:36]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 15:23] \\
+  User: tavis
 :END:
 
 Work as defined under Scope and gate; the stopping condition is that gate.

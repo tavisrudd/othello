@@ -80,6 +80,8 @@
 - [2026-12-07 Mon 14:08] [[file:../C921/index.org][C921]] — CANCELLED: Residual Voisin genus-4 Jacobian gate bypassed by all-degree graph saturation in released companion six-axis-cubic-pencil
 - [2026-12-07 Mon 14:23] [[file:../C1391/index.org][C1391]] — Explicit coefficient primes l=31, 43 certified at p=37 (5487f454c, supervisor replay passed); Fable referee (123b3235d) + round-1 fixes with independent second line enumeration and N-linearity paragraph (839e03e78). Ready to fold into sym5-griffiths-exceptional v0.3.0.
 - [2026-12-07 Mon 14:30] [[file:../C1392/index.org][C1392]] — Promoted to papers/sym5-griffiths-level3 (3f670682d), exported to ~/src/math-papers/sym5-griffiths-level3 (31b3c97ed, tag v0.1.0), and added to papers/summary (176d51d08) / math-papers-summary (0d52d727c). Passed fresh Astra cold read (bff4fc7c5) + minor fixes (72de00cf2).
+- [2026-12-07 Mon 15:23] [[file:../C1393/index.org][C1393]] — Refereed (Fable + fresh Astra 96e10f2af) and fixed (64eeb760e); T1/T2 strictly subsumed by C1394 bounded-degree cofinite theorem and explicit t_0=49 theorem folded into papers/sym3-griffiths-cofinite (35de0ddc0, mirror 99d4d8e tag v0.1.0).
+- [2026-12-07 Mon 15:23] [[file:../C1394/index.org][C1394]] — Clean bounded-degree cofinite Griffiths theorem proved (09d9f4afa), passed two fresh Astra cold reads + fixes (833db21e2, be445e963, 29919f5cd), unified with C1393 t_0=49 in papers/sym3-griffiths-cofinite (35de0ddc0), exported to ~/src/math-papers/sym3-griffiths-cofinite (99d4d8e, tag v0.1.0), and added to papers/summary (ab82a2563) / math-papers-summary (c9bf31e).
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
