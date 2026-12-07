@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1372
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-05
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,9 @@
 - Card state TODO → STARTED [2026-12-05 Sat 23:32]
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-07 Mon 15:27]
+  Note: All five Dec 5 papers revised, verified, exported, tagged, and pushed on Dec 6 (PDFs byte-identical to mirrors): sym3-bst-comparison v0.4.0 (8e8d704), sym5-fano-family v0.9.0 (8edf925), sym5-fano-heights v0.20.0 (2528939), sym5-fano-second-fibre v0.4.0 (ee33560), sym5-griffiths-tower v0.4.0 (0cab4b1).
+  User: tavis
 :END:
 #+title: C1372 — Revision round answering the C1371 protocol cold reads for the five papers of 2026-12-05 (compact dependency statements, appendix for detail)
 #+date: 2026-12-05
@@ -33,17 +36,22 @@ Revision round answering the C1371 protocol cold reads for the five papers of 20
 :ADDED: [2026-12-05 Sat 23:31]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Allowed paths: =notes/C1372/= and the five papers of 2026-12-05 (=sym3-bst-comparison=, =sym5-fano-family=, =sym5-fano-heights=, =sym5-fano-second-fibre=, =sym5-griffiths-tower=).
+Gate: response logs and cold-read-2 reports committed under =notes/C1372/=, all five authorities rebuilt and verified, and all five standalone mirrors synced, tagged, and verified byte-identical to their authorities.
 
-* TODO Revision round answering the C1371 protocol cold reads for the five papers of 2026-12-05 (compact dependency statements, appendix for detail)
+* DONE Revision round answering the C1371 protocol cold reads for the five papers of 2026-12-05 (compact dependency statements, appendix for detail)
 :PROPERTIES:
 :ID: org:01a24a0d-5772-70e3-a298-5be81a0a12a9
 :ADDED: [2026-12-05 Sat 23:31]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 15:27] \\
+  User: tavis
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+All five papers completed their C1371/C1372 revision rounds, response logs (=notes/C1372/response-*.md=), cold-read-2 reports (=notes/C1372/coldread2-*.md=), mirror exports, and tags on 2026-12-06 (PDFs verified byte-identical to authority on 2026-12-07):
+- =sym3-bst-comparison=: authority =1c028bd20=, mirror =8e8d704= (=v0.4.0=, pushed).
+- =sym5-fano-family=: authority =7d307ab87=, mirror =8edf925= (=v0.9.0=, pushed).
+- =sym5-fano-heights=: authority =f977d500d=, mirror =2528939= (=v0.20.0=, pushed).
+- =sym5-fano-second-fibre=: authority =8d26e2932=, mirror =ee33560= (=v0.4.0=, pushed).
+- =sym5-griffiths-tower=: authority =069b9aaa0=, mirror =0cab4b1= (=v0.4.0=, pushed).
