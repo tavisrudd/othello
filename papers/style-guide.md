@@ -150,7 +150,7 @@ In the introduction:
 - present the object and a precise main theorem on page 1 or 2 when the format
   permits, before an extended literature survey;
 - follow the theorem with a plain-language paragraph identifying the key new
-  idea, the obstruction it overcomes, and the honest scope of the result;
+  idea, the obstruction it overcomes, and the exact scope of the result;
 - identify the structural contrast or consequence that makes the result worth
   remembering, without announcing that it is surprising;
 - give an authoritative novelty account proportionate to the theorem structure;
@@ -169,7 +169,7 @@ shape:
 1. Name the object and question with only the notation needed to understand
    them.
 2. State the principal theorem precisely, including the hypotheses and the
-   honest level of generality.
+   true level of generality.
 3. Explain the key idea in plain mathematical terms. A reader who stops here
    should know what is new besides the conclusion.
 4. Give a short strategy of proof: identify the conceptual stages, say where the
@@ -234,7 +234,7 @@ the rendered page or check them against these rules:
 - Before a proof, identify any classical result on which it depends and any
   exhaustive finite step. Inside the proof, say exactly where each enters.
 - For a substantial proof, provide a strategy paragraph or section that gives
-  the honest causal picture rather than a list of lemma numbers. Name the step
+  the actual causal picture rather than a list of lemma numbers. Name the step
   at which a plausible naive argument fails or the genuine bottleneck begins.
 - Separate conceptual reduction from finite exclusion with visible paragraphs,
   lemmas, or proof headings.
@@ -287,7 +287,7 @@ base; the paper must still communicate the idea and justify the correspondence
 between its definitions and the formal ones. When machine or AI assistance was
 used, required disclosures should be factual and brief. Mathematical command
 should be evident in the exposition. Choose the right example, warn the reader
-at the right place, describe the difficulty honestly, and arrange the proof so
+at the right place, describe the difficulty accurately, and arrange the proof so
 that its idea is visible.
 
 ### AI assistance disclosure (mandatory)

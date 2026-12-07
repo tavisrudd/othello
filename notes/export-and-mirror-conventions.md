@@ -202,7 +202,7 @@ directory it does not live in.
 
 Because no tool checks it, the summary is the one surface where a claim can
 drift out of agreement with the paper it describes without anything failing.
-The rule that keeps it honest is in `literature-audit-conventions.md`
+The rule that keeps it accurate is in `literature-audit-conventions.md`
 \S "Novelty text has one home": every novelty or priority sentence here quotes a
 ledger row rather than restating it.
 
