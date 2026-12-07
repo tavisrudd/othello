@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1388
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Astra (notes/C1384/astra-v010.md); Tavis 2026-12-07: open after sym5-griffiths-exceptional v0.2.0
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-07 Mon 11:52]
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+- Card state STARTED → DONE [2026-12-07 Mon 12:21]
+  Note: Gate met: S4 quartic family viable for Griffiths nonvanishing (bounded degree, cofinite); bundle 35f495dbd replays; Fable red team no blocking defect, corrections D1-D11 carried to C1389
   Agent: opus-5.5-medium
   Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
@@ -341,3 +345,23 @@ Mystery ledger:
    SS posted the density-one version a week ago and name the cofinite
    statement as open.
 2. Whether to fund building the C3-twisted Frobenius shadow for an explicit l.
+
+* Red-team result 2026-12-07 (supervisor)
+:PROPERTIES:
+:ID: org:01a251f4-235c-72f7-a4e8-606a34d03484
+:ADDED: [2026-12-07 Mon 12:21]
+:END:
+Fresh Fable red team: notes/C1388/redteam-fable.md. No blocking defect; the
+viable verdict for Griffiths nonvanishing (all but finitely many t of degree
+<= delta) stands. Corrections that supersede the report above:
+- D1: the 2-adic -> Betti -> mod-l bridge is a new section (bridge at l = 2,
+  projector not 2-integral, no [2]^* projector on C^3; or pull back to E_t^3
+  as SS 2612.00336 Thm 13.1).
+- D2, D3: the equivariance argument is ELS Remark 12 / Lemma 4.2 / Cor 4.3,
+  and the C3-twisted shadow is ELS §4.2 (Cor 4.6 is t = 2); a global cubic
+  twist plus ELS Algorithm 3.5 likely gives the explicit certificate; lead:
+  ELS Cor 4.6 M_p = 2^6·37 may give b_37 != 0 at t = 2 (unchecked).
+- D4: novelty: SS §7 has no degree bound; the Chow-level bounded-degree
+  statement likely follows from Gao-Zhang 2407.01304 Thm 9.4 (Northcott, ELS
+  Remark 14). Only the Griffiths-level statement is new.
+- Minor D5-D11 as listed there. All carried into C1389.

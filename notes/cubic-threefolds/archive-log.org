@@ -55,6 +55,7 @@
 - [2026-12-07 Mon 07:26] [[file:../C1387/index.org][C1387]] — sym5-griffiths-density v0.7.0: machinery for any coefficient prime l ∤ 30; cold read accept after minor revision, answered; C14/C17 strengthened (Tavis); exported (mirror deaec21, tag local)
 - [2026-12-07 Mon 10:14] [[file:../C1384/index.org][C1384]] — sym5-griffiths-exceptional released: v0.1.0, v0.2.0 (mirror 59cc3c0, tag local); cofinite theorem for Sym^5 Griffiths groups; cold read 2: accept after minor revision (answered); summary updated (8055f50de / 4fc33fc)
 - [2026-12-07 Mon 11:53] [[file:../C1377/index.org][C1377]] — Gate met (red team, literature audit); depth-1 and conjugate-marking results; all follow-ons closed in C1378, C1379, C1381, C1382, C1383, C1386 (sym5-griffiths-exceptional v0.2.x)
+- [2026-12-07 Mon 12:21] [[file:../C1388/index.org][C1388]] — Gate met: S4 quartic family viable for Griffiths nonvanishing (bounded degree, cofinite); bundle 35f495dbd replays; Fable red team no blocking defect, corrections D1-D11 carried to C1389
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
