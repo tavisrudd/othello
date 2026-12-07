@@ -1,0 +1,45 @@
+ok Gamma model rebuilt: |Gamma| = 165888, kernel of the action on the C_9 = M_sib
+RSZB entries of level <= 27 read: 565; containing -1 with infinitely many points: 22
+ok the fourteen groups of RSZB Corollary 1.3.1 are present, contain -1 and have model P1
+row 1: |H| 648, |P_H| 648, Ht = RSZB 1.1.0.1 (index 1, genus 0 = genus of X_{H.M_sib}; data: genus 0, rank -1, model P1, obstructions [  ], mod-3 image 3G)
+   orbit lengths of P_H on the twelve C_9: [ 12 ]
+   Ht mod 3 fixes a line of E[3]: false; RSZB groups containing -1 with infinitely many points inside a conjugate of Ht: 22 [ "1.1.0.1", "27.36.0.1", "3.12.0.1", "3.3.0.1", "3.4.0.1", "3.6.0.1", "9.12.0.1", "9.12.0.2", "9.18.0.1", "9.18.0.2", "9.27.0.1", "9.27.0.2", "9.36.0.1", "9.36.0.2", "9.36.0.3", "9.36.0.4", "9.36.0.5", "9.36.0.6", "9.36.0.7", "9.36.0.8", "9.36.0.9", "9.9.0.1" ]; of them in Corollary 1.3.1: [ "27.36.0.1", "3.12.0.1", "3.4.0.1", "9.12.0.1", "9.12.0.2", "9.36.0.1", "9.36.0.2", "9.36.0.3", "9.36.0.4", "9.36.0.5", "9.36.0.6", "9.36.0.7", "9.36.0.8", "9.36.0.9" ]
+   |H meet M_sib| = 2^0: over its image on the C_9, H cuts M_sib (dimension 8) to dimension 0; degree of X_H -> X_Ht = [H.M_sib : H] = 256
+   all proper overgroups K of H in Gamma: 0; [genus, index in Gamma, K contains M_sib] [  ]
+   proper intermediate curves X_K, H < K < H.M_sib: 0; [genus, [H.M_sib : K], [K : H]] [  ]
+row 2: |H| 128, |P_H| 8, Ht = RSZB 9.81.1.1 (index 81, genus 1 = genus of X_{H.M_sib}; data: genus 1, rank 0, model -, obstructions [  ], mod-3 image 3Nn)
+   orbit lengths of P_H on the twelve C_9: [ 4, 8 ]
+   Ht mod 3 fixes a line of E[3]: false; RSZB groups containing -1 with infinitely many points inside a conjugate of Ht: 0 [  ]; of them in Corollary 1.3.1: [  ]
+   |H meet M_sib| = 2^4: over its image on the C_9, H cuts M_sib (dimension 8) to dimension 4; degree of X_H -> X_Ht = [H.M_sib : H] = 16
+row 3: |H| 48, |P_H| 12, Ht = RSZB 9.54.1.1 (index 54, genus 1 = genus of X_{H.M_sib}; data: genus 1, rank 0, model -, obstructions [  ], mod-3 image 3Ns)
+   orbit lengths of P_H on the twelve C_9: [ 2, 4, 6 ]
+   Ht mod 3 fixes a line of E[3]: false; RSZB groups containing -1 with infinitely many points inside a conjugate of Ht: 0 [  ]; of them in Corollary 1.3.1: [  ]
+   |H meet M_sib| = 2^2: over its image on the C_9, H cuts M_sib (dimension 8) to dimension 2; degree of X_H -> X_Ht = [H.M_sib : H] = 64
+row 4: |H| 864, |P_H| 54, Ht = RSZB 3.12.0.1 (index 12, genus 0 = genus of X_{H.M_sib}; data: genus 0, rank -1, model P1, obstructions [  ], mod-3 image 3Cs)
+   orbit lengths of P_H on the twelve C_9: [ 3, 3, 6 ]
+   Ht mod 3 fixes a line of E[3]: true; RSZB groups containing -1 with infinitely many points inside a conjugate of Ht: 4 [ "3.12.0.1", "9.36.0.1", "9.36.0.2", "9.36.0.3" ]; of them in Corollary 1.3.1: [ "3.12.0.1", "9.36.0.1", "9.36.0.2", "9.36.0.3" ]
+   |H meet M_sib| = 2^4: over its image on the C_9, H cuts M_sib (dimension 8) to dimension 4; degree of X_H -> X_Ht = [H.M_sib : H] = 16
+   all proper overgroups K of H in Gamma: 10; [genus, index in Gamma, K contains M_sib] [ [ [ 0, 3, true ], 1 ], [ [ 0, 4, true ], 2 ], [ [ 0, 6, true ], 1 ], [ [ 0, 12, true ], 1 ], [ [ 3, 16, false ], 2 ], [ [ 12, 48, false ], 2 ], [ [ 48, 96, false ], 1 ] ]
+   an index-16 genus-3 overgroup is the stabilizer of a letter (oriented sheet triple over a line, curve X_S3 of jline-full.g): true
+   an index-16 genus-3 overgroup is the stabilizer of a letter (oriented sheet triple over a line, curve X_S3 of jline-full.g): true
+   proper intermediate curves X_K, H < K < H.M_sib: 2; [genus, [H.M_sib : K], [K : H]] [ [ 12, 4, 4 ], [ 12, 4, 4 ] ]
+row 5: |H| 576, |P_H| 18, Ht = RSZB 9.36.1.1 (index 36, genus 1 = genus of X_{H.M_sib}; data: genus 1, rank 0, model -, obstructions [  ], mod-3 image 3Cs)
+   orbit lengths of P_H on the twelve C_9: [ 1, 2, 3, 6 ]
+   Ht mod 3 fixes a line of E[3]: true; RSZB groups containing -1 with infinitely many points inside a conjugate of Ht: 0 [  ]; of them in Corollary 1.3.1: [  ]
+   |H meet M_sib| = 2^5: over its image on the C_9, H cuts M_sib (dimension 8) to dimension 5; degree of X_H -> X_Ht = [H.M_sib : H] = 8
+row 6: |H| 384, |P_H| 6, Ht = RSZB 9.108.4.4 (index 108, genus 4 = genus of X_{H.M_sib}; data: genus 4, rank 0, model -, obstructions [  ], mod-3 image 3Cs)
+   orbit lengths of P_H on the twelve C_9: [ 1, 1, 2, 2, 6 ]
+   Ht mod 3 fixes a line of E[3]: true; RSZB groups containing -1 with infinitely many points inside a conjugate of Ht: 0 [  ]; of them in Corollary 1.3.1: [  ]
+   |H meet M_sib| = 2^6: over its image on the C_9, H cuts M_sib (dimension 8) to dimension 6; degree of X_H -> X_Ht = [H.M_sib : H] = 4
+row 7: |H| 108, |P_H| 54, Ht = RSZB 9.12.0.1 (index 12, genus 0 = genus of X_{H.M_sib}; data: genus 0, rank -1, model P1, obstructions [  ], mod-3 image 3B)
+   orbit lengths of P_H on the twelve C_9: [ 1, 2, 9 ]
+   Ht mod 3 fixes a line of E[3]: true; RSZB groups containing -1 with infinitely many points inside a conjugate of Ht: 5 [ "27.36.0.1", "9.12.0.1", "9.36.0.4", "9.36.0.5", "9.36.0.6" ]; of them in Corollary 1.3.1: [ "27.36.0.1", "9.12.0.1", "9.36.0.4", "9.36.0.5", "9.36.0.6" ]
+   |H meet M_sib| = 2^1: over its image on the C_9, H cuts M_sib (dimension 8) to dimension 1; degree of X_H -> X_Ht = [H.M_sib : H] = 128
+   all proper overgroups K of H in Gamma: 5; [genus, index in Gamma, K contains M_sib] [ [ [ 0, 4, true ], 1 ], [ [ 0, 12, true ], 1 ], [ [ 3, 24, false ], 1 ], [ [ 197, 256, false ], 1 ], [ [ 597, 768, false ], 1 ] ]
+   the genus-3 intermediate X_K is Y (K is Gamma-conjugate to the stabilizer of one sheet): true
+   proper intermediate curves X_K, H < K < H.M_sib: 2; [genus, [H.M_sib : K], [K : H]] [ [ 3, 2, 64 ], [ 597, 64, 2 ] ]
+row 8: |H| 48, |P_H| 6, Ht = RSZB 9.108.3.1 (index 108, genus 3 = genus of X_{H.M_sib}; data: genus 3, rank 0, model -, obstructions [  ], mod-3 image 3B)
+   orbit lengths of P_H on the twelve C_9: [ 3, 3, 6 ]
+   Ht mod 3 fixes a line of E[3]: true; RSZB groups containing -1 with infinitely many points inside a conjugate of Ht: 0 [  ]; of them in Corollary 1.3.1: [  ]
+   |H meet M_sib| = 2^3: over its image on the C_9, H cuts M_sib (dimension 8) to dimension 3; degree of X_H -> X_Ht = [H.M_sib : H] = 32
+done

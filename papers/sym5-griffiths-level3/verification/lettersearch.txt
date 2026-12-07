@@ -1,0 +1,3 @@
+search bound B = 2000: values of w tested 4866347; with a rational letter: 1
+  w = -729/35, roots [-3650832/35], j = 71991296/42875
+done

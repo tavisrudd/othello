@@ -1,0 +1,5 @@
+j = 71991296/42875: P_j factors over Q with degrees [1, 1, 2]; rational C_9 (rational roots of J_3(y(h)) = j): 0
+   good primes 5 <= p <= 20000 tested: 2253; with Frobenius in C: 570; first: 47
+j = 1/7: P_j factors over Q with degrees [4]; rational C_9 (rational roots of J_3(y(h)) = j): 0
+   good primes 5 <= p <= 20000 tested: 2255; with Frobenius in C: 427; first: 47
+done

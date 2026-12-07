@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\F}{\mathbf F}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\title{Three-Adic Images and the Level-Three Exceptional Curves\\ of the Symmetric-Fifth Griffiths Problem}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the level-three exceptional locus of the symmetric-fifth Griffiths
+problem for elliptic curves over \(\Q\) from eight modular-sheet curves to
+three, of which two map to explicit curves of genus three. In
+\emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but
+Finitely Many Rational \(j\)-Invariants}, the level-three exceptional set is
+controlled by the rational points of eight curves \(X_H\), where each \(H\) is
+a subgroup of \(\Gamma=M_{\mathrm{sib}}\rtimes\PGL_2(\Z/9)\) maximal among
+those that avoid a certificate set, do not lie in the geometric monodromy
+group, and contain an element in the conjugacy class of complex conjugation. We
+prove that five of these eight curves have no rational point over a non-CM
+\(j\)-invariant by comparing the image of each \(H\) in \(\PGL_2(\Z/9)\) with
+the classification of \(3\)-adic Galois images of Rouse, Sutherland and
+Zureick-Brown and with a curve of Elkies. Of the remaining three curves, one
+imposes no constraint on the projective mod-nine Galois image, and the other
+two map to curves of genus three with explicit models.
+\end{abstract}
+
+\section{Statement}
+We keep the notation of~\cite[Section~7]{Exc}. For an elliptic curve
+\(E/\Q\) with \(j=j(E)\notin\{0,1728\}\), the twelve cyclic subgroups \(C_9\) of
+order nine of \(E\) are the points of \(X_0(9)\) over \(j\), with Hauptmodul
+\(h\); the four lines of \(E[3]\) are the points of \(X_0(3)\) over \(j\), with
+parameter \(w=h^3+9h^2+27h\) and \(j=J_3(w)=(w+27)(w+3)^3/w\). Let
+\(Y\to X_0(9)\) be the normalized double cover defined generically by
+\(z^2=D(h)\), where \(D=P_8\cdot\square\) in \(\Q(h)\) and \(P_8\) is the
+squarefree octic of~\cite[Lemma~6.2]{Exc},
+\[
+P_8(h)=(h^2+27)\bigl(25h^6+4320h^5+670761h^4+6018624h^3+18110547h^2+3149280h+492075\bigr).
+\]
+Thus \(Y\) is a smooth projective hyperelliptic curve of genus three with
+affine model \(z^2=P_8(h)\). The \emph{sheets} over a point of \(X_0(9)\) are
+the points of \(Y\) in its fibre (generically the two square roots of \(D(h)\)).
+The group \(\Gamma=M_{\mathrm{sib}}\rtimes\PGL_2(\Z/9)\)
+of~\cite[Lemma~7.1]{Exc} acts on the \(24\) sheets over a generic \(j\): the
+quotient \(\PGL_2(\Z/9)\) is the action on the twelve \(C_9\), and the kernel
+\(M_{\mathrm{sib}}\cong\F_2^8\) changes the signs of an even number of the
+three sheet pairs over each line.
+
+\begin{definition}\label{def:letters}
+Label the sheets as in~\cite[Lemma~7.1]{Exc}, so that over each line \(L\) the
+product of the three sheets labelled \(0\) is \(+r(w_L)\). A \emph{letter} over
+\(L\) is a choice of one sheet over each of the three \(C_9\) over \(L\) whose
+product is \(+r(w_L)\). There are four letters over each line, and the group
+\(S_4\) of~\cite[Lemma~6.3(2)]{Exc} acts on them as on the four letters named
+there. The \emph{letters curve} \(X_{S_3}\) is the curve \(X_K\) for \(K\) the
+stabilizer in \(\Gamma\) of one letter; \(K\) has index \(16\) in \(\Gamma\),
+and \(X_{S_3}\) is a cover of \(X_0(3)\) of degree four (the subscript \(S_3\)
+refers to the point stabilizer in the local \(S_4\)-action on the four letters
+over a line, not to the order of~\(K\)).
+\end{definition}
+
+\cite[Theorem~7.6]{Exc} lists eight subgroups \(H_1,\dots,H_8\subset\Gamma\). For
+a non-CM \(E/\Q\) whose \(j\) lies outside an explicit finite set, the image of
+\(\Gal(\overline\Q/\Q)\) in \(\Gamma\) avoids the certificate set only if it
+lies in a conjugate of some \(H_r\), that is, only if \(j\) is the image of a
+rational point of \(X_{H_r}\)~\cite[Proposition~7.8]{Exc}. For each \(r\) let
+\(P_r\subset\PGL_2(\Z/9)\) be the image of \(H_r\), and \(\widetilde H_r\subset\GL_2(\Z/9)\)
+its full preimage; it contains the scalars and has surjective determinant.
+Write \(X_{\widetilde H_r}\) for the corresponding modular curve, and label
+groups as in~\cite{RSZB}.
+
+\begin{theorem}\label{thm:five}
+Let \(E/\Q\) be an elliptic curve without complex multiplication. Then the
+image of \(\Gal(\overline\Q/\Q)\) in \(\Gamma\) lies in no conjugate of
+\(H_2,H_3,H_5,H_6,H_8\). For \(r=4\) and \(r=7\), if it lies in a conjugate of
+\(H_r\), then
+\begin{enumerate}
+\item[(4)] \(E\) has two independent rational \(3\)-isogenies, and \(j(E)\) is
+  the image of a rational point of the letters curve \(X_{S_3}\), of genus three,
+  which is birational over \(\Q\) to the curve \(F(w,X)=0\) of
+  Proposition~\ref{prop:model};
+\item[(7)] \(E\) has a rational cyclic subgroup \(C\) of order nine, and a
+  sheet over the point \((E,C)\) of \(X_0(9)\) is a rational point of \(Y\), the
+  smooth projective hyperelliptic curve of genus three with affine model
+  \(z^2=P_8(h)\).
+\end{enumerate}
+The group \(H_1\) maps onto \(\PGL_2(\Z/9)\), meets \(M_{\mathrm{sib}}\)
+trivially, and is maximal in \(\Gamma\).
+\end{theorem}
+
+\begin{corollary}\label{cor:sigma}
+In \cite[Proposition~7.8]{Exc} the set \(\Sigma^{(3)}\) may be taken to be the
+explicit finite part together with the \(j\)-images of the rational points of
+\(X_{H_1}\), \(X_{H_4}\) and \(X_{H_7}\), of genera \(257\), \(99\) and \(1449\). The
+last two \(j\)-images lie in \(j(X_{S_3}(\Q))\) and \(j(Y(\Q))\) respectively.
+\end{corollary}
+
+\begin{proof}
+The proof of \cite[Proposition~7.8]{Exc} uses the eight curves only to place
+the image of \(\Gal(\overline\Q/\Q)\), for a non-CM \(E\) whose \(j\) is not a
+branch value of the Galois closure of \(Y\to\PP^1_j\), in a conjugate of some
+\(H_r\). By \cite[Lemma~6.2(3)]{Exc}, the finite branch values of
+\(Y\to\PP^1_j\) are \(0\), \(1728\), the CM value \(-12288000\), and three
+further values arising from the roots of \(P_8\). Factoring the resultant of
+\(P_8(h)\) with the numerator of \(J_3(h^3+9h^2+27h)-j\) over~\(\Q\) shows that
+those three values are the roots of an irreducible cubic over~\(\Q\)
+(\texttt{lettermodel.txt}), hence irrational. Thus the finite rational branch
+values are \(0\), \(1728\) and \(-12288000\), so the hypothesis holds for every
+non-CM \(E\), and Theorem~\ref{thm:five} leaves only \(r\in\{1,4,7\}\).
+\end{proof}
+
+The classification of \(3\)-adic Galois images and the rational-point results
+used for rows~2, 3 and~8 are imported from~\cite{RSZB} and~\cite{Elkies}. The
+contribution of this note is the interface between those classifications and
+the sibling-sign data of~\cite{Exc}: the exact identification of the eight
+sheet-action avoiders with their level-nine modular images, the reduction from
+eight high-genus obstruction curves to three, the explicit genus-three quartic
+model of the letters curve \(X_{S_3}\), and the structural separation between
+the two surviving quotient targets (\(X_{S_3}\) and \(Y\)) and the complement
+\(H_1\), which is invisible to the projective mod-nine representation. The
+exceptional set of the main theorem of~\cite{Exc} is not made effective by
+this; the level-three part of its non-effective component now comes from three
+curves rather than eight. Table~\ref{tab:rows} summarizes the comparison.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrllll@{}}
+\toprule
+row & \(|H|\) & \(\widetilde H\) & genus & \(X_{\widetilde H}(\Q)\) & conclusion\\
+\midrule
+1 & 648 & 1.1.0.1 & 0 & every \(j\) & no constraint at level \(9\)\\
+2 & 128 & 9.81.1.1 & 1 & \(\emptyset\) & none (Lemma~\ref{lem:elkies}: \(j=0\))\\
+3 & 48 & 9.54.1.1 & 1 & cusp, CM \(8000\), \(-32768\) & CM only\\
+4 & 864 & 3.12.0.1 & 0 & infinite & maps to \(X_{S_3}\), genus 3\\
+5 & 576 & 9.36.1.1 & 1 & finite & none (3-isogeny)\\
+6 & 384 & 9.108.4.4 & 4 & finite & none (3-isogeny)\\
+7 & 108 & 9.12.0.1 & 0 & infinite & maps to \(Y\), genus 3\\
+8 & 48 & 9.108.3.1 & 3 & two CM points, \(j=0\) & none (3-isogeny)\\
+\bottomrule
+\end{tabular}
+\caption{The eight avoiders of \cite[Theorem~7.6]{Exc}, the level-nine
+modular curve \(X_{\widetilde H}\) below each, its genus, and its rational
+points. Rows~2, 3 and~8 record the rational points from \cite[§3]{Elkies}
+(\cite[§4, item~(11)]{RSZB}) and \cite[§8.1, §8.3]{RSZB}; in row~2 the proof of
+Theorem~\ref{thm:five} uses only Lemma~\ref{lem:elkies}, which already forces
+\(j=0\). In row~5, \cite{RSZB} records analytic rank~\(0\) for this genus-one
+curve (so \(X_{9.36.1.1}(\Q)\) is finite); in row~6, finiteness follows from
+Faltings' theorem. Neither finiteness statement is used in the proofs.}
+\label{tab:rows}
+\end{table}
+
+\section{Proof}
+\paragraph{Reduction to level nine.}
+By \cite[Lemma~7.1]{Exc}, an element of the Galois group acts on the twelve
+\(C_9\) through its image under \(\bar\rho_{E,9}\) modulo scalars, acting on
+\(\PP^1(\Z/9)\). So if the image in \(\Gamma\) lies in a conjugate of \(H_r\),
+then \(\rho_{E,3^\infty}(\Gal(\overline\Q/\Q))\) lies in a conjugate of the
+preimage of \(\widetilde H_r\) in \(\GL_2(\Z_3)\). The function field of
+\(X_{H_rM_{\mathrm{sib}}}\) is that of \(X_{\widetilde H_r}\); both genus
+computations below agree. For \(g\in\GL_2\) and
+\(J=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)\) one has
+\(g^{T}=\det(g)\,Jg^{-1}J^{-1}\), the adjugate identity. Since \(\widetilde H_r\)
+contains the scalars, \(\widetilde H_r^{T}=J\widetilde H_rJ^{-1}\), so a subgroup of
+\(\GL_2(\Z/9)\) lies in a conjugate of \(\widetilde H_r\) if and only if its
+transpose does; the comparison does not depend on whether matrices act on
+rows or columns.
+
+\paragraph{Identification.}
+For each \(r\) we compute \(P_r\) and \(\widetilde H_r\) from the generators of
+\(H_r\) in the verification package of~\cite{Exc}, and identify
+\(\widetilde H_r\) up to conjugacy in \(\GL_2(\Z/9)\) with the group of
+\cite{RSZB} listed in Table~\ref{tab:rows}. The genus of \(X_{\widetilde H_r}\)
+is computed from the action of \(\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)\),
+\(\bigl(\begin{smallmatrix}0&-1\\1&1\end{smallmatrix}\bigr)\) and
+\(\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\) on the cosets of
+\(\widetilde H_r\), and independently from the branch data of
+\cite[Proposition~7.4]{Exc} on the cosets of \(H_rM_{\mathrm{sib}}\) in \(\Gamma\);
+the two agree with each other and with the genus recorded in~\cite{RSZB}.
+
+\paragraph{Rows 5, 6, 8.}
+Here the reduction of \(\widetilde H_r\) modulo \(3\) fixes a line of
+\((\Z/3)^2\), so \(E\) has a rational \(3\)-isogeny. By
+\cite[Corollary~1.3.1]{RSZB}, the group generated by
+\(\rho_{E,3^\infty}(\Gal(\overline\Q/\Q))\) and \(-1\) is one of
+\(3.4.0.1\), \(3.12.0.1\), \(9.12.0.1\), \(9.12.0.2\), \(9.36.0.1\)--\(9.36.0.9\),
+\(27.36.0.1\). None of these fourteen groups lies in a conjugate of
+\(\widetilde H_5\), \(\widetilde H_6\) or \(\widetilde H_8\), so no such \(E\) exists.
+
+\paragraph{Row 2.}
+The group \(\widetilde H_2\) lies in conjugates of the groups \(9.27.0.1\) and
+\(3.3.0.1\) of~\cite{RSZB}. The second is the preimage of the normalizer of a
+non-split Cartan subgroup of \(\GL_2(\F_3)\); its curve is the \(t\)-line with
+\(j=t^3\). The first meets \(\SL_2(\Z/9)\) in a group of order \(24\) that
+reduction modulo \(3\) maps isomorphically onto \(\SL_2(\F_3)\). Elkies shows
+that all such lifts are conjugate, that the resulting group \(G'\) with
+surjective determinant is unique, and that its curve \(\mathcal X_9\cong\PP^1_x\)
+has \(j\)-map
+\[
+f(x)=\frac{3^7(x^2-1)^3(x^6+3x^5+6x^4+x^3-3x^2+12x+16)^3(2x^3+3x^2-3x-5)}{(x^3-3x-1)^9}
+\]
+\cite[§§1--2]{Elkies}; this is also the \(j\)-map recorded for \(9.27.0.1\)
+in~\cite{RSZB}. So \(j(E)=f(x)\) with \(x\in\PP^1(\Q)\), and \(j(E)\) is a cube.
+
+\begin{lemma}[{\cite[§3]{Elkies}}]\label{lem:elkies}
+For no \(x\in\PP^1(\Q)\) is \(f(x)\) a nonzero cube in \(\Q\).
+\end{lemma}
+
+\begin{proof}
+At \(x=\infty\), \(f=4374=2\cdot3^7\). For \(x\in\Q\) with \(f(x)\ne0,\infty\), \(f(x)\)
+is \(3q(x)\) times a cube, where \(q(x)=2x^3+3x^2-3x-5=3a^3-b^3\) with
+\(a=x+1\), \(b=x+2\). If \(a=0\) or \(b=0\), then \(3q=-3\) or \(-9\). Otherwise
+\(v_3(3a^3)\equiv1\) and \(v_3(b^3)\equiv0\pmod3\) differ, so
+\(v_3(q)=\min(v_3(3a^3),v_3(b^3))\not\equiv2\pmod3\) and \(v_3(3q)\not\equiv0\pmod3\).
+\end{proof}
+
+So \(f(x)=0\), \(j(E)=0\), and \(E\) has complex multiplication. (Elkies
+also shows that \(9.81.1.1\) has no rational points at all~\cite[§3]{Elkies},
+as recorded in~\cite[§4, item~(11)]{RSZB}; we use only the non-CM statement.)
+
+\paragraph{Rows 3 and 8.}
+The rational points of \(9.54.1.1\) are one cusp and the CM points
+\(j=8000\) and \(j=-32768\) \cite[§8.1]{RSZB}. Row~8 is also covered by
+\cite[§8.3]{RSZB}: the two rational points of \(9.108.3.1\) are CM points with
+\(j=0\).
+
+\paragraph{Rows 4 and 7.}
+The groups \(\widetilde H_4=3.12.0.1\) (split Cartan modulo \(3\)) and
+\(\widetilde H_7=9.12.0.1\) (Borel modulo \(9\)) occur in
+\cite[Corollary~1.3.1]{RSZB}, with \(X_{\widetilde H}\cong\PP^1\); the
+\(3\)-adic image does not exclude them. We list the overgroups of \(H_r\) in
+\(\Gamma\). For \(r=4\) there are two of index \(16\) and genus three, each
+conjugate to the stabilizer of a letter, whose curve is \(X_{S_3}\). For \(r=7\)
+there is one of index \(24\) and genus three, conjugate to the stabilizer of
+one sheet, whose curve is \(Y\colon z^2=D(h)\), birational to \(z^2=P_8(h)\). A
+rational point of \(X_{H_r}\) maps to a rational point of these curves.
+
+\paragraph{Row 1.}
+The image of \(H_1\) on the \(C_9\) has order \(648=|H_1|\), and \(H_1\) has no
+proper overgroup in \(\Gamma\). \qedsymbol
+
+\section{A model of the letters curve}
+Over the function field \(\Q(w)\) of \(X_0(3)\), let \(h_1,h_2,h_3\) be the roots
+of \(h^3+9h^2+27h=w\) and \(u_i=\sqrt{P_8(h_i)}\). Because \(D/P_8\) is a square in
+\(\Q(h)\), \(u_i\) differs from a square root of \(D(h_i)\) by an element of
+\(\Q(h_i)^\times\), so the Galois group permutes the signs of the \(u_i\) exactly
+as it permutes the sheets.
+
+\begin{proposition}\label{prop:model}
+Let \(s_1=\sum_iP_8(h_i)\), \(s_2=\sum_{i<k}P_8(h_i)P_8(h_k)\) and
+\(\rho^2=\prod_iP_8(h_i)\). Then
+\begin{align*}
+s_1&=1761048w^2-107390448w+658986840,\\
+s_2&=-279000w^5+1089126985608w^4+358292111422032w^3\\
+&\quad+23207423299001424w^2+113118677951370120w+425508339662274600,\\
+\rho&=(w+243)(125w^3-488000619w^2-2415399345w-9685512225),
+\end{align*}
+and \(X_{S_3}\) is birational over \(\Q\) to the curve
+\[
+F(w,X)=X^4-2s_1X^2-8\rho X+s_1^2-4s_2=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+For signs \(e_1e_2e_3=1\), the four sums \(\theta_e=\sum_ie_iu_i\) are the roots
+of \(X^4-2p_1X^2-8u_1u_2u_3X+p_1^2-4p_2\), with \(p_1=\sum u_i^2\) and
+\(p_2=\sum_{i<k}u_i^2u_k^2\), a polynomial identity. The elementary symmetric
+expressions \(s_1,s_2\) and the norm are coefficients of the characteristic
+polynomial of \(P_8(h)\) over \(\Q(w)\), computed by a resultant; the norm is
+the square of \(\rho\).
+With \(u_1u_2u_3=\pm\rho\), the four letters over the line \(w\) correspond to
+the four \(\theta_e\) with one sign of the product, and the stabilizer of a
+letter fixes its \(\theta_e\). The polynomial \(F\) is monic in \(X\) and
+\(F(1,X)\) is irreducible over \(\Q\), so \(F\) is irreducible over \(\Q(w)\) and
+\(\theta_e\) generates an extension of degree four, the degree of
+\(X_{S_3}\to X_0(3)\). So the function field of \(X_{S_3}\) is
+\(\Q(w)(\theta_e)\), with \(F(w,\theta_e)=0\) or \(F(w,-\theta_e)=0\) according to the
+sign; \(X\mapsto-X\) identifies the two.
+\end{proof}
+
+\section{Computations and their status}
+\sloppy
+Proved in the text: the reduction to level nine, Lemma~\ref{lem:elkies}, the
+deductions from the imported statements, and Proposition~\ref{prop:model} given
+the listed exact computations. Imported: \cite[Corollary~1.3.1, §8.1,
+§8.3]{RSZB}; \cite[§§1--3]{Elkies} (the conjugacy and uniqueness of the lift
+\(G'\) and the formula for \(f\)); and the group data of the repository
+of~\cite{RSZB} at commit \texttt{66b7084148a4da13b49e0daaa76d88d64d9e085f}.
+
+All computations are exact and are trusted as executions (GAP~4.15.1,
+PARI/GP~2.17.3). They are shipped in the directory \texttt{verification/}
+with this note; \texttt{verification/SHA256SUMS} lists the SHA-256 of every
+script and output, and \texttt{verification/replay.sh} regenerates every
+output from the shipped inputs and compares it byte for byte. The inputs are
+\texttt{verification/level3-inputs/} (the avoider generators, copied from the
+verification package of~\cite{Exc}, with their hashes there) and
+\texttt{verification/rszb-data/gl2\_3adic.txt} (SHA-256
+\texttt{ca4ce2c4\-d4d10e79\-a05db12c\-de5c03d3\-5918d550\-0843136e\-9e7eca78\-0f0ffc0b}),
+each with a provenance file.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+output & certifies & SHA-256, first 16 digits\\
+\midrule
+\texttt{rszb3.txt} & labels, genera, rows 5, 6, 8, overgroups & \texttt{53348e7185f05a3c}\\
+\texttt{row2.txt} & row 2: containments, the lift of order 24 & \texttt{0d8a7fb5042b8ee6}\\
+\texttt{row2-gp.txt} & row 2: the \(j\)-maps and the cube identity & \texttt{ce29479f4c665fdc}\\
+\texttt{lettermodel.txt} & Proposition~\ref{prop:model}, branch-\(j\) cubic & \texttt{94a478c5a099e477}\\
+\texttt{ysearch.txt} & search on \(Y\) & \texttt{0badf2ee93f52716}\\
+\texttt{lettersearch.txt} & search on \(X_{S_3}\) & \texttt{f94f42546f6f2cde}\\
+\texttt{jtest.txt} & Frobenius test & \texttt{af36a9e585a8e0fd}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The full hashes are in \texttt{verification/SHA256SUMS}.
+
+\begin{remark}
+The generators printed in~\cite[§1]{Elkies} generate a group of order \(648\);
+with \(\widetilde T\) transposed they generate a lift of order \(24\)
+(\texttt{row2.txt}). The proof of Theorem~\ref{thm:five} uses only the
+characterization of \(G'\) and the formula for~\(f\), which agrees with the
+data of~\cite{RSZB}.
+\end{remark}
+
+Two bounded searches, not used in the theorem, bear on rows~4 and~7. The
+rational points of \(Y\) with \(h=a/b\), \(|a|,|b|\le10^6\), are the two points at
+infinity and the points over \(h=0\) (cusps), \(h=-3\) (\(j=0\)) and \(h=-9\)
+(\(j=-12288000\)), all cusps or CM points. Over \(w=a/b\), \(|a|,b\le2000\), outside
+cusps, \(j\in\{0,1728\}\) and the zeros of the norm of \(P_8\), the curve
+\(F=0\) has exactly one rational point, \((w,X)=(-729/35,-3650832/35)\), over
+\(j=71991296/42875\). For this \(j\) the Frobenius element at \(p=47\) lies in the
+certificate set, so \(j\) is the image of a rational point of none of the
+\(X_{H_r}\). Whether it belongs to the exceptional set of~\cite{Exc} through
+its other components is not examined here.
+
+\begin{remark}
+If \(Y(\Q)\) consists of the eight points found, row~7 contributes no non-CM
+\(j\). Determining \(Y(\Q)\) is a question about one explicit hyperelliptic curve
+of genus three: if its Jacobian has Mordell--Weil rank at most two, then the
+Chabauty--Coleman method (potentially combined with a Mordell--Weil sieve)
+becomes a plausible approach. Row~1 is of a different nature: \(H_1\) is a
+complement to \(M_{\mathrm{sib}}\), so its rational points are governed
+entirely by the sheet signs, and no curve lies strictly between \(X_{H_1}\) and
+the \(j\)-line.
+\end{remark}
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{9}
+\bibitem{Exc} T.~Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths
+  Groups for All but Finitely Many Rational \(j\)-Invariants}, December 2026,
+  DOI \href{https://doi.org/10.5281/zenodo.24942644}{10.5281/zenodo.24942644}.
+\bibitem{RSZB} J.~Rouse, A.~V.~Sutherland and D.~Zureick-Brown,
+  \emph{\(\ell\)-adic images of Galois for elliptic curves over \(\Q\)},
+  Forum Math. Sigma \textbf{10} (2022), Paper No.~e62; arXiv:2106.11141v6.
+\bibitem{Elkies} N.~D.~Elkies, \emph{Elliptic curves with \(3\)-adic Galois
+  representation surjective mod \(3\) but not mod \(9\)}, arXiv:math/0612734v1, 2006.
+\end{thebibliography}
+\end{document}

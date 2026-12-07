@@ -419,3 +419,9 @@ id = "sym5_griffiths_exceptional"
 dir = "papers/sym5-griffiths-exceptional"
 main = "sym5_griffiths_exceptional.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sym5_griffiths_level3"
+dir = "papers/sym5-griffiths-level3"
+main = "sym5_griffiths_level3.tex"
+lane = "cubic-threefolds"

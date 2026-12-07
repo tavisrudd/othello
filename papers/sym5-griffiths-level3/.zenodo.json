@@ -1,0 +1,20 @@
+{
+  "title": "Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "Reduces the level-three exceptional locus of the symmetric-fifth Griffiths problem for elliptic curves over Q from eight modular-sheet curves to three, eliminating five curves via the classification of 3-adic Galois images of Rouse, Sutherland and Zureick-Brown and a curve of Elkies, and giving explicit genus-three models for the quotient targets of two of the three surviving curves.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Griffiths groups",
+    "elliptic curves",
+    "algebraic cycles",
+    "Galois representations",
+    "3-adic Galois images",
+    "modular curves"
+  ]
+}

@@ -1,0 +1,6 @@
+jline-pruned.txt and jline-full.txt are copied unchanged from the verification package of
+T. Rudd, "Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many
+Rational j-Invariants", December 2026, DOI 10.5281/zenodo.24942644, directory verification/level3/.
+They are the outputs of jline-pruned.g and jline-full.g there and list generators of the eight
+(respectively nine) maximal avoiding subgroups of Theorem 7.6 of that paper as permutations of the
+24 sheets.  SHA256SUMS here repeats the two lines of that package's verification/level3/SHA256SUMS.

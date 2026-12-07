@@ -1,0 +1,9 @@
+ok P8 recomputed and equal to the value printed by sheets.gp; leading coefficient 25 = 5^2, so Y has two rational points at infinity (cusps, j = oo)
+search bound B = 1000000: affine rational points found: 6
+  h = -9, z = 361584, j = -12288000, CM: 1
+  h = -9, z = -361584, j = -12288000, CM: 1
+  h = -3, z = 40176, j = 0, CM: 1
+  h = -3, z = -40176, j = 0, CM: 1
+  h = 0, z = 3645, cusp (y = 0, j = oo)
+  h = 0, z = -3645, cusp (y = 0, j = oo)
+done
