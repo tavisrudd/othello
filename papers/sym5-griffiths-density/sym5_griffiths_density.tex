@@ -1,6 +1,8 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -42,8 +44,9 @@ particular for every curve with good reduction at \(23\) and
 \(a_{23}(E)=\pm3\). It also holds in thin families: if a rational
 function \(f\) takes the value \(12\) modulo \(23\) with multiplicity one at
 a point where it is regular, the conclusion holds for \(j=f(v)\) with
-\(v\in\Q\) in a set of density one. One local input is proved with
-computer assistance.
+\(v\in\Q\) in a set of density one. The proof amplifies one
+computer-assisted local nonvanishing of a \(7\)-adic Abel--Jacobi class
+along towers of \(3\)-isogenies and spreads it by Chebotarev's theorem.
 \end{abstract}
 
 \section{Introduction}
@@ -201,7 +204,12 @@ multiplication has \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) and
 \end{theorem}
 
 The values \(12\) and \(15\) are \(J_3(9)\bmod23\) and \(J_3(40)\bmod47\).
-The families \(j=1728-dv^2\) show what the general statement adds.
+The hypothesis says that the reduction of \(f\) modulo \(p\) is regular at
+a point of \(\F_p\) and takes the value \(c\) there with multiplicity one.
+It forces \(f\) to be nonconstant, so \(f(v)\) is one of the thirteen
+rational CM \(j\)-invariants for only finitely many \(v\); for \(v\) in a
+set of density one, therefore, every elliptic curve over a number field
+with \(j\)-invariant \(f(v)\) has the property. The families \(j=1728-dv^2\) show what the general statement adds.
 
 \begin{theorem}\label{thm:quadratic-family}\coverage{absent}\uses{prop:propagation,thm:per-prime-lift,thm:relative,lem:loc-gal,lem:lift-47,prop:certificate-23}\imports{chebotarev,cm-list}\evidence{propagation47}
 Let \(d\in\Q^\times\) be such that \(-d\) is a square in \(\Q_{23}\) or
@@ -285,39 +293,178 @@ certificate holds for \(\bar w=w\bmod p\), and a curve whose
 property. The local densities are about \(1/p\), and their sum over the
 Chebotarev set diverges.
 
-\paragraph{Strategy and where the difficulty lies.}
-Section~\ref{sec:cycles} recalls the cycles and states the certificate at
-\(23\). Section~\ref{sec:machinery} proves the general machinery: the
-torsion bound and integral amplification, the amplification lemma, the
-structure of \(3\)-isogeny towers over \(\Q_p\) when Frobenius has
-eigenvalues \(\pm1\) on the \(3\)-torsion, the closed form of the sibling
-sign, the regular action of an element of the \(3\)-adic image, the
-Frobenius separation, and the return lemma.
-Section~\ref{sec:certificates} combines them into
-Theorem~\ref{thm:certificate}. Section~\ref{sec:twenty-three} verifies
-the certificates at \(23\) and \(47\) and proves Theorems~\ref{thm:family}
-and~\ref{thm:explicit}; Section~\ref{sec:chebotarev} proves
-Theorem~\ref{thm:density-one}, then propagates a certificate from a
-rational lift of its residue and proves
-Theorems~\ref{thm:relative}, \ref{thm:relative-intro}
-and~\ref{thm:quadratic-family}; Section~\ref{sec:trust} records the
-dependencies and the trust boundary; Appendix~\ref{app:certificate} proves the
-nonvanishing of the local classes at \(23\) and at \(47\). The difficulty is not the amplification, which is
-formal, but the two local inputs at \(p\). The nonvanishing of the local
-class is a finite computation at \(23\); at other primes it comes from the
-global class of \(B\) through Chebotarev, which is not effective. The
-sibling sign is a Legendre symbol; it need not take the separating value
-at a given residue: at \(653\) it fails at the residues of \(w\) and
-\(-11\) and holds at ten of the twenty residues of each of their cycles
-(Proposition~\ref{prop:653}).
+\subsection{Proof map}\label{subsec:proof-map}
+The proof runs from one computer-assisted local nonvanishing, at \(23\),
+to the five theorems above; a second, at \(47\), enters only
+Theorems~\ref{thm:explicit}, \ref{thm:relative-intro}
+and~\ref{thm:quadratic-family}. There are three stages: a certificate gives infinite dimension for
+every curve it reaches (Theorem~\ref{thm:certificate}); the certificates
+at \(23\) and \(47\) give the explicit theorems; and Chebotarev's theorem
+carries them to sets of primes of positive density, which gives the
+density-one theorems. Figure~\ref{fig:proof-map} shows the dependencies.
+The difficulty is not the amplification, which is formal once the tower
+is in place, but the two local inputs at \(p\). The nonvanishing of the
+local class is a finite computation at \(23\); at other primes it comes
+from the global class of \(B\) through Chebotarev's theorem, which is not
+effective. The sibling sign is a Legendre symbol, and it need not take the
+separating value at a given residue: at \(653\) it fails at the residues of
+\(w\) and \(-11\) and holds at ten of the twenty residues of each of their
+cycles (Proposition~\ref{prop:653}).
 
-\paragraph{Trust boundary.}
-The two certificates, at \(23\) and at \(47\), are proved with computer
-assistance in Appendix~\ref{app:certificate}; every other step is proved in
-the text or cited from the classical literature. Section~\ref{sec:trust} lists the
-dependencies and how each finite statement is checked.
+\paragraph{The local input.}
+Section~\ref{sec:cycles}, with Appendix~\ref{app:fano}, constructs the
+Fano cycles \(X_t\) on \(R_t^5\) and \(B\) on \(E_0^5\) and their \(7\)-adic
+Abel--Jacobi classes in \(H^1(k,T_R)\)~\eqref{eq:aj}.
+Theorem~\ref{thm:cert23} states that \(9\) is a good residue at \(23\) and
+that the class of the reduced Fano cycle \(\bar X_9\) is nonzero modulo
+seven, and Corollary~\ref{cor:loc23} transfers this to the global cycle
+\(B\) as~\eqref{eq:loc23}. Its proof (Appendix~\ref{app:certificate}) is
+the one substantial computation of the paper: smoothness of two cubic
+threefolds over \(\F_{23}\) by Gr\"obner bases, and the lines on their
+Fano surfaces fixed by twisted Frobenius maps, enumerated exactly
+(Proposition~\ref{prop:cert-computation}). Theorem~\ref{thm:cert47} is the
+same statement at the residue \(40\) modulo \(47\), whose two markings are
+conjugate; it adds Proposition~\ref{prop:cert-computation-47} and the swap
+relation of Lemma~\ref{lem:cert-swap}. The other finite checks are small exact
+calculations, such as point counts over \(\F_{23}\), \(\F_{47}\) and their
+quadratic extensions, the census of short Weierstrass pairs over these
+fields, and polynomial identities (Appendix~\ref{app:evidence}). Every
+other step is proved in the text or cited from the classical literature.
 
-\paragraph{Related work.}
+\paragraph{From a certificate to infinite dimension.}
+Definition~\ref{def:certificate} collects five local conditions at a prime
+\(p\). Theorem~\ref{thm:certificate} (Section~\ref{sec:certificates})
+combines the following statements of Section~\ref{sec:machinery}.
+\begin{itemize}
+\item Lemmas~\ref{lem:moduli} and~\ref{lem:local-tower} and
+  Proposition~\ref{prop:tower-at-p}: under condition~\((\mathrm T)\) a tower
+  of \(3\)-isogenies over \(\Q_p\) has one \(\Q_p\)-rational branch at each
+  step, and its residues run periodically through a cycle
+  \(\mathcal Z(\bar w)\).
+\item Proposition~\ref{prop:sibling-sign}: the point count of the two
+  non-rational branches, condition~(5), as a product of two Legendre
+  symbols.
+\item Lemma~\ref{lem:return}, through Lemma~\ref{lem:integral-model} and
+  Proposition~\ref{prop:specialization}: at every lift of a good residue the
+  local class of the Fano cycle is the inflation of its class at the
+  residue, so condition~(4) gives a nonzero local class at each return of
+  the tower to \(\bar w\).
+\item Lemma~\ref{lem:regular}: Serre's open image theorem, imported, gives
+  an element of order \(3^n\) of the \(3\)-adic image that permutes the
+  \(3^n\) paths of depth \(n\); the finite extension \(K^+\) enters here.
+\item Lemma~\ref{lem:separation}: by condition~(5), a power of Frobenius at
+  \(p\) fixes every path but separates the quadratic characters of a path
+  and its sibling.
+\item Lemma~\ref{lem:amplification}: by a Clifford--Mackey argument, the
+  conjugates of one nonzero class with pairwise distinct characters span an
+  absolutely irreducible induced representation of dimension \(3^n\).
+\item Lemmas~\ref{lem:torsion} and~\ref{lem:integral-amplification}: the
+  \(7\)-torsion of \(H^1(L,T_R)\) has \(\F_7\)-dimension at most six for
+  every number field \(L\), so the rational class is nonzero once
+  \(3^n>6\); Lemma~\ref{lem:aj} turns a nonzero rational Abel--Jacobi class
+  into a nonzero Griffiths class, and Lemma~\ref{lem:base-change} passes
+  from \(\overline\Q\) to \(\C\).
+\end{itemize}
+
+\paragraph{The explicit theorems.}
+Propositions~\ref{prop:certificate-23} and~\ref{prop:certificate-47}
+(Section~\ref{sec:twenty-three}) verify the five conditions for
+\((23,9)\) and \((47,40)\). Theorem~\ref{thm:family} is
+Theorem~\ref{thm:certificate} for \((23,9)\). Theorem~\ref{thm:explicit},
+also proved in Section~\ref{sec:twenty-three}, moves a \(j\)-invariant with
+one of the listed residues onto the family \(J_3(t)\) by Hensel's lemma;
+the census of Appendix~\ref{app:evidence} translates the condition on
+\(j\) into \(a_{23}(E)=\pm3\) and \(a_{47}(E)=\pm6\), and
+Lemma~\ref{lem:sieve} gives the densities. Its part~(3) uses the
+conjugate markings at \(47\), which escape the obstruction of
+Remark~\ref{rem:square-class}.
+
+\paragraph{Density one.}
+Lemma~\ref{lem:frobenius-criterion} makes the nonvanishing of
+\(\loc_p(\cl(B)\bmod7)\) a Frobenius condition in a finite Galois
+extension \(\Q_b\) of \(\Q\), Lemma~\ref{lem:spread} makes \(w\bmod p\) a
+good residue at almost all primes at which \(-11\) is a square, and the
+two Legendre symbols of the sibling sign are Frobenius conditions as well.
+Proposition~\ref{prop:chebotarev} combines these in one finite Galois
+extension \(M\), and Chebotarev's density theorem, imported, gives a set
+\(\mathcal P\) of primes of positive density at which \((p,w\bmod p)\) is a
+certificate. No computation on cubic threefolds is needed at these primes,
+but neither the excluded finite sets nor \([M:\Q]\) is computed.
+Theorem~\ref{thm:per-prime} applies Theorem~\ref{thm:certificate} at each
+\(p\in\mathcal P\), and Theorem~\ref{thm:density-one} is proved in
+Section~\ref{sec:chebotarev} from it, Lemma~\ref{lem:sieve} and the
+divergence of \(\sum_{p\in\mathcal P}1/p\).
+
+\paragraph{Thin families.}
+Section~\ref{subsec:families} repeats the propagation from a rational
+lift \(t_0\) of the residue of a certificate that satisfies three further
+conditions \((\mathrm G0)\)--\((\mathrm G2)\)
+(Proposition~\ref{prop:propagation}, with Lemma~\ref{lem:spread-lift} in
+place of Lemma~\ref{lem:spread}); Theorem~\ref{thm:per-prime-lift} is the
+analogue of Theorem~\ref{thm:per-prime}. Theorem~\ref{thm:relative} turns
+a root of \(f(v)=J_3(t_0)\) at a propagated prime into a congruence class
+of \(v\), and Lemma~\ref{lem:sieve}, applied to \(v\), gives density one.
+Lemmas~\ref{lem:loc-gal} and~\ref{lem:lift-criterion} reduce its
+hypothesis to a simple root modulo \(p\), which proves
+Theorem~\ref{thm:relative-intro} with the lifts \(w\) of \(9\) and
+\(-1323\) of \(40\). Lemma~\ref{lem:lift-47} shows that \(-1323\) lies in
+the family \(j=1728-3v^2\), and the proof of
+Theorem~\ref{thm:quadratic-family} ends Section~\ref{sec:chebotarev}.
+Section~\ref{sec:trust} lists every imported result and how each finite
+statement is checked.
+
+\begin{figure}[ht]
+\centering
+\small
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,text width=4.1cm,
+    inner sep=3pt,minimum height=1cm},
+  comp/.style={box,double,double distance=1.2pt},
+  arr/.style={-{Latex[length=2mm]},thick},
+  lab/.style={font=\footnotesize,fill=white,inner sep=1pt}]
+\node[comp] (c23) at (0,0) {Theorem~\ref{thm:cert23},
+  Corollary~\ref{cor:loc23}\\ local class at \((23,9)\)};
+\node[box] (mach) at (5,0) {Section~\ref{sec:machinery}\\
+  towers, sibling sign, return,\\ amplification};
+\node[comp] (c47) at (10,0) {Theorem~\ref{thm:cert47}\\ local class at
+  \((47,40)\)};
+\node[box] (p23) at (0,-1.9) {Proposition~\ref{prop:certificate-23}\\
+  \((23,9)\) is a certificate};
+\node[box] (tc) at (5,-1.9) {Theorem~\ref{thm:certificate}\\
+  certificate \(\Rightarrow\)\\ infinite dimension};
+\node[box] (p47) at (10,-1.9) {Proposition~\ref{prop:certificate-47}\\
+  \((47,40)\) is a certificate};
+\node[box] (ch) at (0,-3.8) {Proposition~\ref{prop:chebotarev}\\
+  certificates \((p,w\bmod p)\), \(p\in\mathcal P\)};
+\node[box] (pr) at (10,-3.8) {Proposition~\ref{prop:propagation}\\
+  certificates from a lift \(t_0\), at \(23\) or \(47\)};
+\node[box] (d1) at (0,-5.9) {Theorem~\ref{thm:per-prime}\\
+  \(\Rightarrow\) Theorem~\ref{thm:density-one}};
+\node[box] (ex) at (5,-5.9) {Theorems~\ref{thm:family}
+  and~\ref{thm:explicit}};
+\node[box] (rel) at (10,-5.9) {Theorems~\ref{thm:per-prime-lift},
+  \ref{thm:relative}\\ \(\Rightarrow\) Theorems~\ref{thm:relative-intro},
+  \ref{thm:quadratic-family}};
+\draw[arr] (c23) -- (p23);
+\draw[arr] (c47) -- (p47);
+\draw[arr] (mach) -- (tc);
+\draw[arr] (tc) -- (ex);
+\draw[arr] (p23) -- (ex);
+\draw[arr] (p47) -- (ex);
+\draw[arr] (p23) -- node[lab]{Chebotarev} (ch);
+\draw[arr] (p47) -- node[lab]{Chebotarev} (pr);
+\draw[arr] (ch) -- node[lab]{sieve} (d1);
+\draw[arr] (pr) -- node[lab]{sieve} (rel);
+\end{tikzpicture}
+\caption{Dependencies of the main theorems. Double frames mark the
+computer-assisted statements. Theorem~\ref{thm:certificate} is applied
+in each of the three bottom boxes; the certificate \((23,9)\) also enters
+Proposition~\ref{prop:propagation}, with the lift \(t_0=w\), for
+Theorems~\ref{thm:relative-intro} and~\ref{thm:quadratic-family}.}
+\label{fig:proof-map}
+\end{figure}
+
+\subsection{Related work}\label{subsec:related}
 Griffiths showed that homological and algebraic equivalence differ for
 cycles on a general quintic threefold~\cite{Griffiths69}. Clemens proved
 that the Griffiths group of one-cycles on a generic quintic threefold is
