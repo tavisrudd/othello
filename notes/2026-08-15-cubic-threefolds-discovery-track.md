@@ -432,3 +432,19 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Why it may matter / strongest question:** a uniform recipe for good-reduction Ceresa certificates on curves with many automorphisms (Fermat quotients, Klein quartic, S4 and A5 curves)? Does it recover Bloch's Fermat-quartic argument as the case of a suitable twist?
 **Evidence:** REASONED (short equivariance argument; not computed)
 **Status:** open lead
+
+### 2026-12-07 — Elkies §1 printed generators for 9.81.1.1 generate order 648 instead of 24
+
+**Provenance:** C1392 verification (`papers/sym5-griffiths-level3/verification/row2.g`, `row2.txt`, commit `3f670682d`).
+**Was I looking for this?:** no — the task verified row 2 against Elkies's modular curve `9.81.1.1`; a typo in Elkies's printed matrix generators was incidental.
+**Observed / musing:** the printed generator pair `(S, T)` in Elkies §1 for the order-24 subgroup in `SL_2(Z/9)` generates a subgroup of order 648; transposing `T` yields the intended subgroup of order 24 with trivial intersection with the reduction kernel.
+**Evidence:** computed (`row2.g` / `row2.txt`, GAP 4.15.1)
+**Status:** logged observation (erratum candidate; does not affect our proof, which uses conjugacy/uniqueness)
+
+### 2026-12-07 — Untwisted Legendre Kummer mod-4 constraint excludes -I and full Gamma(2)
+
+**Provenance:** C1393 fresh Astra cold read (`notes/C1393/coldread-astra.md`, commit `96e10f2af`) and round-2 revision (`64eeb760e`).
+**Was I looking for this?:** no — the Kummer lemma was proved to control 2-tower sign extensions, and Astra noticed it conflicts with the full-`\Gamma(2)` hypothesis printed in Shnidman–Sweeting's density-one remark.
+**Observed / musing:** on the untwisted Legendre model with basis lifting `(P_0, P_1)`, every Galois matrix mod 4 has lower-right entry `1 (mod 4)`, excluding `-I` and full `\Gamma(2) = I + 2 M_2(Z_2)`. Any density-one criterion formulated via generic 2-adic image on this family must use the actual mod-4 subgroup rather than full `\Gamma(2)`.
+**Evidence:** proved (Lemma `lem:kummer` in `notes/C1393/prelim/c1393-prelim.tex`)
+**Status:** logged observation (potential note to Shnidman–Sweeting alongside Ellenberg–Logan–Srinivasan Cor 4.6)

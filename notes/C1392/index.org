@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1392
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1390 upgrade 2; Tavis 2026-12-07 yes
 :CREATED_BY: opus-5.5-medium
@@ -15,6 +15,9 @@
   Note: Claude sub-agent
   Agent: opus-5.5-medium
   Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+- Card state STARTED → DONE [2026-12-07 Mon 14:30]
+  Note: Promoted to papers/sym5-griffiths-level3 (3f670682d), exported to ~/src/math-papers/sym5-griffiths-level3 (31b3c97ed, tag v0.1.0), and added to papers/summary (176d51d08) / math-papers-summary (0d52d727c). Passed fresh Astra cold read (bff4fc7c5) + minor fixes (72de00cf2).
+  User: tavis
 :END:
 #+title: C1392 — sym5-griffiths-exceptional open problem 2: test the eight level-3 avoider curves against the Rouse-Sutherland-Zureick-Brown 3-adic image database
 #+date: 2026-12-07
