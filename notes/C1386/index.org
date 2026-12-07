@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1386
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1383 §7.4 assessment + Astra routes; Tavis 2026-12-06: change of prime before the new paper
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-06 Sun 23:08]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+- Card state STARTED → DONE [2026-12-06 Sun 23:42]
+  Note: Cofinite theorem: for a fixed prime l ≡ 3 mod 4, l ≥ 37, l ∉ P_eta (finite, 7 ∉ P_eta), all but finitely many rational j (Σ non-effective, includes CM j) give infinite-dimensional Π Griff³(E'^5) over Q̄ and C for every E' with that j. Red team: no blocking defect; N1-N12 carried to C1384.
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
@@ -57,13 +61,18 @@ bundle (Ergodis first; reasons recorded; every SHA256SUMS entry tracked);
 fresh Fable red team with no blocking defect. Then C1384 (new paper) uses the
 result. Note: cold read 2 of sym5-griffiths-density does not depend on this.
 
-* TODO Change of regulator prime: Abel-Jacobi torsor at a large prime l ≡ 3 mod 4; remove the level-7 exceptional families; cofinite theorem for Sym^5 Griffiths groups (all but finitely many rational j)
+* DONE Change of regulator prime: Abel-Jacobi torsor at a large prime l ≡ 3 mod 4; remove the level-7 exceptional families; cofinite theorem for Sym^5 Griffiths groups (all but finitely many rational j)
 :PROPERTIES:
 :ID: org:01a24f1d-dbf3-7020-b16e-fc543d71ac34
 :ADDED: [2026-12-06 Sun 23:08]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-06 Sun 23:42] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:END:
 
-Work as defined under Scope and gate above; the stopping condition is that gate.
+Result: notes/C1386/cofinite.md (b94e7aca3), bundle notes/C1386/bundle/ (8ef62cdd5), Fable red team notes/C1386/redteam-fable.md: no blocking defect. Non-blocking items N1-N12 are obligations for the paper (C1384), N1 (machinery stated for a general coefficient prime) the largest.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
