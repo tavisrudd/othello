@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1389
 :LANE:     cubic-threefolds
-:TODO_STATE: WAITING
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1388 scouting verdict; Tavis 2026-12-07: open now for priority, draft only after the C1388 red team clears
 :CREATED_BY: opus-5.5-medium
@@ -13,6 +13,14 @@
 :LOGBOOK:
 - Card state TODO → WAITING [2026-12-07 Mon 12:20]
   Note: Held until the C1388 Fable red team reports no blocking defect
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+- Card state WAITING → NEXT [2026-12-07 Mon 12:21]
+  Note: C1388 red team cleared
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+- Card state NEXT → STARTED [2026-12-07 Mon 12:21]
+  Note: Stage 0 first (novelty vs Gao-Zhang, ELS twisted certificate)
   Agent: opus-5.5-medium
   Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
@@ -34,8 +42,19 @@ Ceresa cofinite nonvanishing for the S4 quartic family: new paper (all but finit
 :ADDED: [2026-12-07 Mon 12:20]
 :END:
 
-Held until the C1388 Fable red team reports no blocking defect; its repairs
-come first. Input: the C1388 report (notes/C1388/index.org) and bundle.
+C1388 red team: no blocking defect (notes/C1388/redteam-fable.md); its
+corrections D1-D11 bind this card. Input: the C1388 report
+(notes/C1388/index.org), red team and bundle.
+
+Stage 0 (decides whether stage 1 is a paper): (a) novelty: check Gao-Zhang
+2407.01304 Thms 9.4/9.5 hypotheses on T for the S4 family (does Northcott give
+the Chow-level bounded-degree statement?), ELS 2412.02015 Remark 14, and
+forward citations / web search for SS 2612.00332 and 2612.00336; state exactly
+what is new (expected: Griffiths-level only). (b) explicit certificate: test
+the ELS Cor 4.6 lead (M_p = 2^6·37 for the cubic-twisted Fermat quartic, t =
+2): does it give b_37 != 0 under our normalization? If cheap, run ELS
+Algorithm 3.5 on a global cubic twist of C_t at a few t. Ergodis first.
+Report to the supervisor before starting stage 1.
 
 Stage 1 (paper): a new paper under papers/ (alias to be fixed at start;
 Tavis approves the alias) proving Griffiths nonvanishing of the Ceresa cycle

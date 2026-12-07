@@ -1,0 +1,69 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1390
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-07: look for other targets or upgrades in parallel with C1389
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:ID: org:01a251f4-4854-71db-8505-d3123b28c1d3
+:ADDED: [2026-12-07 Mon 12:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-07 Mon 12:21]
+  Note: Survey, Claude Fable sub-agent
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:END:
+#+title: C1390 — Target and upgrade survey for the arithmetic-amplification method: further motives and families, and upgrades to the released sym5 papers
+#+date: 2026-12-07
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a251f4-4854-71db-8505-d3114c938245
+:ADDED: [2026-12-07 Mon 12:21]
+:END:
+
+Target and upgrade survey for the arithmetic-amplification method: further motives and families, and upgrades to the released sym5 papers
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a251f4-4854-71db-8505-d310aaac5bf0
+:ADDED: [2026-12-07 Mon 12:21]
+:END:
+
+Question: where else does the arithmetic-amplification method (explicit
+geometric class -> mod-l torsor with affine monodromy -> Frobenius
+certificates -> rank amplification -> cofinite/finite exceptions; papers
+sym5-griffiths-density, sym5-griffiths-exceptional, sym5-griffiths-tower;
+scouting C1388 for the genus-3 Ceresa cycle) give new results, and what
+cheap upgrades do the released sym5 papers admit?
+Two strands: (A) targets: other explicit cycle classes and families
+(Gross-Schoen / modified diagonal cycles, generalized Ceresa in genus 3-4,
+other Sym^k E or products of elliptic curves, Fano-surface or cubic-threefold
+cycles, CM or Picard-type families), each rated for an affine-monodromy
+torsor, a Frobenius-computable certificate, an amplification, and novelty
+against the literature cache (exact references, per
+notes/literature-audit-conventions.md); (B) upgrades: effectivity, explicit
+exceptions, other regulator primes, removing imports, statements in the
+released papers' remarks marked open.
+Allowed paths: notes/C1390/ only (no paper edits). Read-only: papers/,
+notes/C1377-C1389.
+Gate: a ranked shortlist (at most five targets, at most five upgrades), each
+with mechanism, first concrete step, cost, novelty status and blocking risk;
+recommendation of the next card. Budget: two hours.
+
+* TODO Target and upgrade survey for the arithmetic-amplification method: further motives and families, and upgrades to the released sym5 papers
+:PROPERTIES:
+:ID: org:01a251f4-4854-71db-8505-d30f286a6d27
+:ADDED: [2026-12-07 Mon 12:21]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
