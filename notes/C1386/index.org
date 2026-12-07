@@ -67,3 +67,9 @@ Work as defined under Scope and gate above; the stopping condition is that gate.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- Report: [[file:cofinite.md][cofinite.md]] (claude-c1386, 2026-12-06); bundle
+  [[file:bundle/][bundle/]] (replay: =nix shell nixpkgs#python3 -c bash notes/C1386/bundle/replay.sh=).
+- Result: cofinite theorem proved modulo imports (§8 of the report); prime condition
+  l ≡ 3 mod 4, l ≥ 37, l outside the finite non-effective set P_η. Gate items 1–6
+  written; the fresh Fable red team is still to run.
