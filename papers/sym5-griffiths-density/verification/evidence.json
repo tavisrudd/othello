@@ -13,6 +13,14 @@
     ],
     "role": "Finite statements of Proposition cert-computation at p = 23, l = 7, s = ±3: Groebner-basis smoothness of the two cubics (smoothness.py); the cubic Phi_s, its discriminant and constant term, and the number of F_23-lines in the incidence open (certificate.py); rank 45 of I_0, dim L = 3, rank 2 of the forms m_{g,i} and membership of D in their span over F_7 (certificate.py); every hF-fixed line by exhaustive search over the F_23-form of the twist, the sums of the edge maps over them with the route used for each value and the agreement of all defined direct routes (run.py, certificate.py); consistency of the 300 equations m_{g,i}(l) = b_{g,i} and N_s = 5 (certificate.py). Does not certify Lemmas cert-edge to cert-value, which turn these numbers into the nonvanishing of the class."
   },
+  "crosscheck23": {
+    "checksum_manifest": "verification/cross-check-23/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh",
+      "bash verification/replay.sh --detector"
+    ],
+    "role": "Second implementations of the remaining finite statements of Proposition cert-computation, sharing no code with detector-23: smoothness of the two reduced cubics by Singular standard bases (smoothness.sing, with the Segre cubic as a singular control; run by --detector); Phi_s and its discriminant at s = 3, -3, rank 45 of I_0, dim L = 3, rank 2 of the forms m_{g,i} and membership of D, solvability of the 300 equations and N_s = 5 from the vectors of part (3) (linalg.py, standard library); and controls recording which errors solvability detects: the admissible shapes of the vectors, the single relation r1 + 3r2 + 3r3 + 3r4 = 0 equivalent to solvability on them, the variants g for g^{-1}, gh for hg, scalar 4 for 2 and zeroed vectors, and all single-entry changes."
+  },
   "detector23": {
     "checksum_manifest": "verification/detector-23/SHA256SUMS",
     "commands": [
@@ -32,7 +40,7 @@
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Polynomial identities checked at more points than their degree: disc of Q_J, disc of (X+27)(X+3)^3-JX, discriminant of the root model, the Fricke identity, and the model identities of kappa_w and kappa_0."
+    "role": "Polynomial identities checked at more points than their degree: disc of Q_J, disc of (X+27)(X+3)^3-JX, discriminant of the root model, the Fricke identity, and the model identities of kappa_w and kappa_0 (density23.py); the family isogeny phi_t: R_t -> E_t given by Velu's formulas, with j(R_t) = J_3(t) and j(E_t) = J_1(t) (velu.py)."
   },
   "sibling": {
     "checksum_manifest": "verification/arithmetic/SHA256SUMS",

@@ -1,21 +1,4 @@
 {
-  "aut-compat": {
-    "citation": "Roulleau",
-    "conventions": [
-      {
-        "aspect": "Framing",
-        "matched": "Lemma fano-h1 converts it to a linear statement with the scalar character c, trivial on the perfect group A_5.",
-        "requirement": "Projective statement: tau-tilde is the projectivization of tau^* on H^0(Omega_S)^*."
-      },
-      {
-        "aspect": "Domain",
-        "matched": "Used only over C, for the subgroup A_5 of automorphisms of V_s.",
-        "requirement": "Smooth complex cubic threefold; the paper's proof of Proposition 12 is omitted as an immediate consequence of the tangent bundle theorem."
-      }
-    ],
-    "pinpoint": "Proposition 12 and Theorem 7 (arXiv:0804.1861v2, Section 2.2-2.4)",
-    "used": "Under the identification of the tangent bundle theorem, an automorphism of the cubic acts on P(H^0(Omega_S)^*) through the projectivized differential of the induced automorphism of Alb(S)."
-  },
   "chebotarev": {
     "citation": "SerreChebotarev",
     "conventions": [
@@ -50,6 +33,7 @@
       }
     ],
     "pinpoint": "Chapter II and Appendix A",
+    "read_depth": "Secondhand: Silverman's Appendix A was not consulted at the source. The manuscript states this boundary in its trust paragraph.",
     "used": "An elliptic curve over Q with complex multiplication has one of thirteen integral j-invariants (the class-number-one orders)."
   },
   "continuous-class": {
@@ -122,10 +106,15 @@
         "aspect": "Normalization",
         "matched": "Used only through the quadrilinear identity (cert-pfaffian), which is insensitive to the sign of the alternating form.",
         "requirement": "θ is the class of the principal polarization."
+      },
+      {
+        "aspect": "Transport",
+        "matched": "Proposition 13.1 is stated on J(V) for the image of S under phi composed with the Albanese map; Lemma cert-degree transports it to Alb(S) through the isomorphism of Theorem 11.19 with the pulled-back polarization.",
+        "requirement": "Proposition 13.1 concerns the class in J(V)."
       }
     ],
-    "pinpoint": "Theorem 11.19 and Proposition 13.1",
-    "used": "For a smooth complex cubic threefold V with Fano surface S: Alb(S) → J(V) is an isomorphism, so Alb(S) is principally polarized of dimension five, and the image of S under the Albanese map has class θ^3/3!."
+    "pinpoint": "(3.7) and Lemma 3.4 (J(V) principally polarized by the intersection form); Section 4 (the Abel-Jacobi map from the family of lines); Theorem 11.19 (Alb(S) -> J(V) is an isomorphism); Proposition 13.1 (the class of S is theta^3/3!)",
+    "used": "For a smooth complex cubic threefold V with Fano surface S: J(V) is principally polarized by the intersection form on H^3(V,Z); the Abel-Jacobi map Alb(S) -> J(V), defined through the family of lines and hence compatible with automorphisms of V, is an isomorphism; transported through it, the class of the Albanese image of S is theta^3/3!. Lemma cert-degree deduces the A_5-invariance of the transported form."
   },
   "fano-h2": {
     "citation": "BeauvillePi1",
@@ -137,7 +126,8 @@
       }
     ],
     "pinpoint": "Section 3, Proposition 2; torsion-freeness of H_1 is Collino's theorem as recalled in Section 3, proof of Corollary 3",
-    "used": "For the Fano surface F of a smooth complex cubic threefold, cup product gives an isomorphism from the exterior square of H^1(F,Q) to H^2(F,Q); H_1(F,Z) is torsion-free (Collino, as recalled there). The index-two statement is recalled in a remark and not used."
+    "read_depth": "Beauville Section 3 read at the source (literature cache web:beauville-Pi1). Collino's theorem is secondhand: used in the form stated by Beauville; Collino's paper was not consulted.",
+    "used": "For the Fano surface F of a smooth complex cubic threefold, pullback along the Albanese map, that is cup product on the exterior square of H^1(F,Z), is injective with image of index two in H^2(F,Z) (Proposition 2); only the resulting rational isomorphism is used. H_1(F,Z) is torsion-free (Collino, as recalled in the proof of Corollary 3)."
   },
   "hodge": {
     "citation": "RuddSelmer",
@@ -172,8 +162,8 @@
         "requirement": "Noncuspidal t with J_3(t) ≠ 0, 1728, in characteristic zero."
       }
     ],
-    "pinpoint": "Lemma 3.4 (version at doi:10.5281/zenodo.24886193)",
-    "used": "The coordinate t on Y_0(3), the pair (E_t, ker of the dual of phi_t) having coordinate t with quotient R_t, its Fricke involution t ↦ 729/t, and the Galois-equivariant indexing of the non-backtracking subgroups by the roots of g_t."
+    "pinpoint": "Lemma 3.4 (version v0.4.0, doi:10.5281/zenodo.24888529)",
+    "used": "The coordinate t on Y_0(3), the pair (E_t, ker of the dual of phi_t) having coordinate t with quotient R_t, its Fricke involution t ↦ 729/t, and the Galois-equivariant indexing of the non-backtracking subgroups by the roots of g_t. Its proof rests on the isogeny phi_t and the formulas for J_3 and J_1, checked here by velu.py."
   },
   "neron": {
     "citation": "BLR",
@@ -212,16 +202,17 @@
     "used": "A rational map from a nonsingular variety to an abelian variety is defined everywhere."
   },
   "seesaw": {
-    "citation": "Mumford",
+    "citation": "MilneAV",
     "conventions": [
       {
         "aspect": "Hypothesis",
-        "matched": "R over the algebraic closure of Q.",
-        "requirement": "Complete varieties over an algebraically closed field."
+        "matched": "Applied with V = R (complete) and T = R over the algebraic closure of Q, to the line bundle of the divisor Gamma_[-1] + Delta - 2(O x R) - 2(R x O), trivial on each R x {x}; the resulting N is its restriction to {O} x R, which is trivial.",
+        "requirement": "V complete, T a variety over an algebraically closed field, L_t trivial for all t in T."
       }
     ],
-    "pinpoint": "The seesaw theorem, cited by name",
-    "used": "A line bundle on R × R trivial on every R × {x} and on {O} × R is trivial."
+    "pinpoint": "Theorem 5.16 (version 2.0, March 2008)",
+    "read_depth": "Read at the source (literature cache author:Milne-AV-2008, Section I.5).",
+    "used": "Seesaw: an invertible sheaf on V x T trivial on every fibre V x {t} is the pullback of an invertible sheaf on T."
   },
   "serre-open": {
     "citation": "Serre",
@@ -244,8 +235,8 @@
         "requirement": "Smooth projective surfaces with geometrically connected fibres mapping to the fifth power of an elliptic curve over the DVR."
       }
     ],
-    "pinpoint": "Proposition 3.7 (version at doi:10.5281/zenodo.24886193)",
-    "used": "Specialization of projected pushforward classes over a henselian DVR with finite residue field of characteristic ≠ 7, and injectivity of inflation."
+    "pinpoint": "Proposition 3.7 (version v0.4.0, doi:10.5281/zenodo.24888529)",
+    "used": "Specialization of projected pushforward classes over a henselian DVR with finite residue field of characteristic ≠ 7, and injectivity of inflation. Its proof uses that Pi kills every row b != 5 of the Hochschild-Serre spectral sequence, which is Lemma fano-projector."
   },
   "tangent-bundle": {
     "citation": "ClemensGriffiths",
@@ -257,11 +248,11 @@
       },
       {
         "aspect": "Framing",
-        "matched": "Only the projective class of the identification is used, together with aut-compat; A_5 is perfect, so the scalar ambiguity is a trivial character.",
+        "matched": "Lemma fano-h1 proves that psi conjugates the differential of the induced automorphism of Alb(S) to g up to a scalar (Pluecker nondegeneracy, Lemma 10.2), and the scalar character of the perfect group A_5 is trivial; Roulleau, Proposition 12, records the same compatibility and is cited only as a pointer.",
         "requirement": "The isomorphism (12.2) is one appropriate choice, determined only up to scalars."
       }
     ],
-    "pinpoint": "(12.2)-(12.4) and Theorem 12.37 (the tangent bundle theorem)",
-    "used": "For a smooth complex cubic threefold with Fano surface S, an isomorphism of T_0 Alb(S) with the ambient vector space V carrying the Gauss map of S to the inclusion of S in the Grassmannian of planes of V; hence H^{1,0}(S) is dual to V."
+    "pinpoint": "(12.2)-(12.4) and Theorem 12.37 (the tangent bundle theorem); Lemma 10.2 (S is nondegenerate in the Pluecker embedding)",
+    "used": "For a smooth complex cubic threefold with Fano surface S, an isomorphism of T_0 Alb(S) with the ambient vector space V carrying the Gauss map of S to the inclusion of S in the Grassmannian of planes of V; and no hyperplane of P(wedge^2 V) contains S. With the equivariance of the Gauss map, proved in Lemma fano-h1, these give that the isomorphism is A_5-equivariant up to a character, hence H^{1,0}(S) is dual to V as an A_5-representation."
   }
 }

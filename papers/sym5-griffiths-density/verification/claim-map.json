@@ -5,7 +5,7 @@
     "evidence": [],
     "imports": [],
     "kind": "corollary",
-    "statement_sha256": "8e0a49c03a5410e7cc1bc600e92f3a59cb686e044797fe260e052568204e8aa7",
+    "statement_sha256": "7c3ba70eff1f12865dfdd5f8223a711d9c2689fa9410dc3feabfa8ddba595be1",
     "uses": [
       "thm:cert23",
       "lem:return",
@@ -69,7 +69,7 @@
       "rational-maps"
     ],
     "kind": "lemma",
-    "statement_sha256": "7bf7a0940b5ee937ae141cd6379ab73a0d5333d0b77ba8d585935ab07e094b53",
+    "statement_sha256": "84190abb626b32a3acb2e59a2570308200606b6fedf51747b60e33fd535a0bd7",
     "uses": [
       "lem:fano-h1",
       "lem:fano-signs"
@@ -98,7 +98,7 @@
       "neron"
     ],
     "kind": "lemma",
-    "statement_sha256": "76e3a68ab6fc363e1d51095941995a0bfea4cb621a9d220c2c5f65718000ad48",
+    "statement_sha256": "3fe1db9cc7d0afe80259f48088366be8ee41decb784cf441d843462cef2f69e9",
     "uses": [
       "lem:cert-degree",
       "prop:fano-edge"
@@ -146,8 +146,7 @@
     "declarations": [],
     "evidence": [],
     "imports": [
-      "tangent-bundle",
-      "aut-compat"
+      "tangent-bundle"
     ],
     "kind": "lemma",
     "statement_sha256": "a9b2b0102b5b9f069cec008b09787bb7c49dc3d8e369c7f848cffbaba86dc2fc",
@@ -201,7 +200,7 @@
     "evidence": [],
     "imports": [],
     "kind": "lemma",
-    "statement_sha256": "a7bbab038b1e9282ef22ae943912990c4e7edc208c9c9aaa7108b3620065ef32",
+    "statement_sha256": "b015ec7ea47c2e77022e75d643090c523ba6b348add7254a9f74b173016db0d2",
     "uses": [
       "lem:torsion"
     ]
@@ -366,6 +365,7 @@
     "evidence": [
       "census23",
       "certificate23",
+      "crosscheck23",
       "detector23",
       "fixedlines23"
     ],
@@ -439,7 +439,7 @@
       "nos"
     ],
     "kind": "proposition",
-    "statement_sha256": "ecb3eecb31a0a85615460e41cc7bd3ddc88c966dd472b12c36d53d8f568fbbc7",
+    "statement_sha256": "ef71fc48813bca5a66738dd3eea2d4a8cc8db6ec9073eea0778865727e5e770b",
     "uses": [
       "lem:moduli"
     ]

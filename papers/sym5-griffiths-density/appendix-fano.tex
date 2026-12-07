@@ -1,8 +1,14 @@
 \section{The Fano cycles}\label{app:fano}
 This appendix constructs the cycles of Section~\ref{subsec:fano} and proves
-the properties of them that the paper uses. The construction and the
-arguments are those of~\cite[\S2]{RuddSelmer} (version v0.6.0), where the
-cycles originate; they are given here so that the paper depends on that
+the properties of them that the paper uses. The construction is that
+of~\cite[\S2]{RuddSelmer} (version v0.6.0), where the cycles originate, and
+most proofs follow it. Two differ. Lemma~\ref{lem:fano-h1} identifies the
+first cohomology of the Fano surface through the tangent bundle theorem
+and a direct equivariance argument, where~\cite[\S2.1]{RuddSelmer} uses the
+Griffiths residue. Lemma~\ref{lem:cert-degree} shows that the edge maps
+are not constant and normalizes the polarization, for every admissible
+marking, where~\cite{RuddSelmer} relies on a computed calibration
+\cite[Lemma~3.3]{RuddSelmer}. With these, the paper depends on that
 section only through the classical results cited below and the identities
 checked in Appendix~\ref{app:evidence}. In the notation
 of~\cite{RuddSelmer}, our \(\theta\), \(t\), \(\mu\) and \(\Phi_s\) are its
@@ -68,12 +74,20 @@ The form \(\gamma^*g_3\) is the sum over the other orbit of triples, so
 \(-s\).
 \end{proof}
 
+Such a \(\gamma\) does not identify the Fano cycles at \(s\) and \(-s\).
+The permutation \(z\mapsto2z\) of \(\mathcal P\) lies outside \(A_5\) and
+preserves \(\ell_0\), but it conjugates \(\jmath\) to \(\iota\jmath\) (with
+\(\iota\), \(\jmath\) as below); so it carries the edge map \(f_{45}\) at
+\(-s\) to a morphism with the signs under \(\iota\) and \(\jmath\) of the
+map \(f'\) of Lemma~\ref{lem:cert-degree}, not to \(f_{45}\) at \(s\). The
+two markings of a parameter are therefore treated separately.
+
 For a smooth \(\mathcal V_s\) the Fano scheme \(S_s\) of its lines is a
 smooth projective geometrically connected
 surface~\cite[(1.4), (1.12), (1.16)(i)]{AltmanKleiman}, on which \(A_5\)
 acts. We let \(g\in A_5\) act on cohomology by \((g^{-1})^*\).
 
-\begin{lemma}\label{lem:fano-h1}\coverage{absent}\imports{tangent-bundle,aut-compat}
+\begin{lemma}\label{lem:fano-h1}\coverage{absent}\imports{tangent-bundle}
 Let \(s\in\C\) with \(\mathcal V_s\) smooth, and
 \(U=\mathrm{Hom}_{A_5}(W,H^1(S_s,\Q))\). Then \(\dim U=2\), and evaluation
 is an isomorphism of representations of \(A_5\)
@@ -84,17 +98,33 @@ with \(A_5\) acting trivially on \(U\).
 \end{lemma}
 \begin{proof}
 Write \(S=S_s\) and \(V=H\otimes\C\), so that \(\mathcal V_s\subset\mathbf
-P(V)\). By the tangent bundle
+P(V)\), and for a line \(L\) on \(\mathcal V_s\) let \(\hat L\subset V\) be
+the plane over it. Let \(a\colon S\to\mathrm{Alb}(S)\) be an Albanese
+map. By the tangent bundle
 theorem~\cite[(12.2)--(12.4) and Theorem~12.37]{ClemensGriffiths} there is
-an isomorphism \(T_0\mathrm{Alb}(S)\simeq V\) under which the Gauss map of
-the Albanese image of \(S\) becomes the inclusion of \(S\) in the
-Grassmannian of planes of \(V\), and it is compatible with automorphisms
-of \(\mathcal V_s\) up to scalars~\cite[Proposition~12]{Roulleau}: for
-\(g\in A_5\), the differential of the automorphism of
-\(\mathrm{Alb}(S)\) induced by \(g\) and the action of \(g\) on \(V\) agree
-up to a scalar \(c(g)\). The map \(c\) is a homomorphism to
-\(\C^\times\), which is trivial as \(A_5\) is perfect. So
-\(T_0\mathrm{Alb}(S)\simeq W\otimes\C\), and
+an isomorphism \(\psi\colon T_0\mathrm{Alb}(S)\to V\) under which the Gauss
+map of \(a(S)\), which sends \(a(L)\) to the translate to \(0\) of the
+tangent plane \(da(T_LS)\), becomes \(L\mapsto\hat L\).
+
+We show that \(\psi\) is \(A_5\)-equivariant up to a character, a fact
+also recorded in~\cite[Proposition~12]{Roulleau}. Let \(g\in A_5\). By
+the universal property of the Albanese map, \(a\circ g=g_\sharp\circ a\)
+for an automorphism \(g_\sharp\) of \(\mathrm{Alb}(S)\) composed with a
+translation; let \(dg_\sharp\) be the differential of its linear part.
+Then \(da(T_{gL}S)=dg_\sharp(da(T_LS))\), so the Gauss map is
+equivariant, and \(A_g=\psi\circ dg_\sharp\circ\psi^{-1}\) satisfies
+\(A_g\hat L=\widehat{gL}=g\hat L\) for every \(L\in S\). Hence
+\(\Sigma_g=g^{-1}A_g\) preserves every plane \(\hat L\), so \(\wedge^2\Sigma_g\) fixes
+every point of the image of \(S\) under the Pl\"ucker embedding
+\(S\subset\mathbf P(\wedge^2V)\). These points are eigenvectors of
+\(\wedge^2\Sigma_g\), and \(S\) is irreducible, so they lie in one eigenspace;
+since no hyperplane of \(\mathbf P(\wedge^2V)\) contains
+\(S\)~\cite[Lemma~10.2]{ClemensGriffiths}, \(\wedge^2\Sigma_g\) is a scalar.
+Then \(\Sigma_g\) preserves every plane of \(V\), hence every line, as a line is
+the intersection of two planes; so \(\Sigma_g=c(g)\) is a scalar. As
+\(g\mapsto A_g\) and \(g\mapsto g\) are homomorphisms and \(c(g)\) is
+central, \(c\) is a homomorphism \(A_5\to\C^\times\), trivial as \(A_5\)
+is perfect. So \(T_0\mathrm{Alb}(S)\simeq W\otimes\C\), and
 \(H^{1,0}(S)=H^0(S,\Omega^1)\), its dual, is isomorphic to \(W\otimes\C\)
 by Lemma~\ref{lem:fano-W}. Complex conjugation carries \(H^{1,0}\) to
 \(H^{0,1}\) and \(W\otimes\C\) to itself, as \(W\) is defined over \(\Q\).
@@ -207,8 +237,8 @@ and \(f'\colon S_s\to R'\) is the morphism extending
 \begin{lemma}\label{lem:cert-degree}\coverage{absent}\uses{lem:fano-h1,lem:fano-signs}\imports{fano-albanese,rational-maps}
 Let \(s\in\C\) be admissible, \(S=S_s\), and let \(\mathcal E\) be the
 unimodular alternating form on \(H^1(S,\Z)\) given by the principal
-polarization of its Albanese
-variety~\cite[Theorem~11.19]{ClemensGriffiths}. Then \(f_{45}\) is not
+polarization of its Albanese variety transported from the intermediate
+Jacobian of \(\mathcal V_s\) (see the proof). Then \(f_{45}\) is not
 constant, and there is an integer \(c_s\in\{\pm1,\pm2,\pm4,\pm8,\pm16\}\)
 with
 \[
@@ -217,17 +247,33 @@ with
 \]
 \end{lemma}
 \begin{proof}
-The Albanese map embeds \(S\) in a principally polarized abelian
-fivefold with class \(\vartheta^3/3!\), \(\vartheta\) the polarization
-\cite[Proposition~13.1]{ClemensGriffiths}, so for
+The intermediate Jacobian \(J(\mathcal V_s)\) is a principally polarized
+abelian variety, its polarization given by the intersection form on
+\(H^3(\mathcal V_s,\Z)\)~\cite[(3.7) and Lemma~3.4]{ClemensGriffiths}.
+The Abel--Jacobi map \(\varphi\colon\mathrm{Alb}(S)\to J(\mathcal V_s)\),
+defined through the family of lines~\cite[\S4]{ClemensGriffiths}, is an
+isomorphism~\cite[Theorem~11.19]{ClemensGriffiths}; we give
+\(\mathrm{Alb}(S)\) the transported principal polarization
+\(\vartheta\), and \(\mathcal E\) is the corresponding form on
+\(H^1(S,\Z)=H^1(\mathrm{Alb}(S),\Z)\). For an Albanese map
+\(\mathrm{alb}\), the class of \((\varphi\circ\mathrm{alb})_*[S]\) is
+Poincar\'e dual to \(\vartheta^3/3!\) on \(J(\mathcal V_s)\)
+\cite[Proposition~13.1]{ClemensGriffiths}, so by transport through
+\(\varphi\) the class of \(\mathrm{alb}_*[S]\) is Poincar\'e dual to
+\(\vartheta^3/3!\) on \(\mathrm{Alb}(S)\), and for
 \(a_1,\dots,a_4\in H^1(S,\Z)\)
 \begin{equation}\label{eq:cert-pfaffian}
  \int_Sa_1a_2a_3a_4=\mathcal E(a_1,a_2)\mathcal E(a_3,a_4)
  -\mathcal E(a_1,a_3)\mathcal E(a_2,a_4)+\mathcal E(a_1,a_4)\mathcal E(a_2,a_3).
 \end{equation}
-By Lemma~\ref{lem:fano-h1}, \(H^1(S,\Q)\simeq W\otimes U\), and
-\(\mathcal E\) is invariant; by Lemma~\ref{lem:fano-W}, \(\mathcal E\) is
-the product of the dot product on \(W\) and an alternating form on \(U\).
+The form \(\mathcal E\) is invariant under \(A_5\): an element \(g\)
+acts on \(\mathcal V_s\) by an automorphism, which preserves the
+intersection form on \(H^3(\mathcal V_s,\Z)\), and \(\varphi\), being
+defined through the family of lines, commutes with the actions of \(g\)
+on \(\mathrm{Alb}(S)\) and on \(J(\mathcal V_s)\). By
+Lemma~\ref{lem:fano-h1}, \(H^1(S,\Q)\simeq W\otimes U\); by
+Lemma~\ref{lem:fano-W}, the invariant form \(\mathcal E\) is the product
+of the dot product on \(W\) and an alternating form on \(U\).
 
 The curve \(D_s\) has genus two and the commuting involutions
 \((u,r)\mapsto(-u,r)\) and \((u,r)\mapsto(-u,-r)\), whose product is the

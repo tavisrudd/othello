@@ -1,0 +1,26 @@
+// Smoothness of the reduced cubics V_s over the algebraic closure of F_23, s = 3, -3,
+// by Singular's standard bases; a second implementation, independent of
+// detector-23/smoothness.py (SymPy).  Run: Singular -q smoothness.sing
+// Coordinates v0..v4 on the hyperplane H = {sum of the six coordinates = 0},
+// v5 = -(v0+...+v4), labels 0..5 = points (inf,0,1,4,2,3) of P^1(F_5).
+// V_s = {p3 + theta*g3 = 0}, p3 = sum v_i^3, g3 = sum over the A_5-orbit O of {0,1,2}
+// of v_i v_j v_k, theta = 6/(s-1): theta = 3 at s = 3 and theta = 10 at s = -3 mod 23.
+// As 23 > 3, Euler's relation puts the cubic in the ideal of its partials, so V_s is
+// smooth iff the partials define only the origin of the affine cone: Krull dimension 0.
+// Control: theta = 0 is the Segre cubic, with ten nodes, so dimension 1.
+// ORBIT 012 013 024 035 045 125 134 145 234 235
+ring r = 23, (v0,v1,v2,v3,v4), dp;
+poly v5 = -(v0+v1+v2+v3+v4);
+poly p3 = v0^3+v1^3+v2^3+v3^3+v4^3+v5^3;
+poly g3 = v0*v1*v2 + v0*v1*v3 + v0*v2*v4 + v0*v3*v5 + v0*v4*v5
+        + v1*v2*v5 + v1*v3*v4 + v1*v4*v5 + v2*v3*v4 + v2*v3*v5;
+proc report(int theta, string name)
+{
+  poly f = p3 + theta*g3;
+  ideal j = std(jacob(f));
+  print(name + " theta=" + string(theta) + " dim=" + string(dim(j)) + " vdim=" + string(vdim(j)));
+}
+report(3, "s=3");
+report(10, "s=-3");
+report(0, "control");
+quit;

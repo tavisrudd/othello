@@ -6,8 +6,8 @@ the novelty audit behind `claim-ledger.md`, following the read-depth vocabulary 
 refer to the author's literature cache, which stores the bytes that were read. The manuscript
 contains no novelty or priority sentence; the ledger rows N1–N4 carry the verdicts.
 
-Of the **37 external works** cited, **one was read at full text**; 27 are `partial`, 4 `review
-only`, 4 `secondary only`, 1 `abstract/metadata only`. The two companion manuscripts are internal.
+Of the **36 external works** cited, **one was read at full text**; 27 are `partial`, 4 `review
+only`, 4 `secondary only`. The two companion manuscripts are internal.
 
 ## Novelty audit (December 2026)
 
@@ -99,19 +99,24 @@ Partial:
   checked against the page image); cache `book:SGA4half-leiden-scan`, SHA-256 `8ce1bc1c2c3532dd37585699abfe1dd7b4df3f3db0b95ce11a54b6f141d38969`.
   No numbered proper-pushforward statement was found in §2.3; the manuscript uses Définition 2.3.2
   with Jannsen (3.25)(b).
-- **Clemens–Griffiths, Ann. of Math. 95 (1972).** Theorem 11.19 and Proposition 13.1; §12 opening,
-  (12.2)–(12.5), and the statement of Theorem 12.37 (the tangent bundle theorem), from the OCR
-  text of the cached scan; cache `10.2307/1970801`, SHA-256
+- **Clemens–Griffiths, Ann. of Math. 95 (1972).** §3 through (3.7) and Lemma 3.4 (the
+  intermediate Jacobian of a threefold with `h^{3,0} = 0` is principally polarized by the
+  intersection form), §4 opening (the Abel–Jacobi map from the family of lines), Lemma 10.2 (the
+  Fano surface lies in no hyperplane of the Plücker space), Theorem 11.19 and Proposition 13.1 (on
+  `J(V)`, transported to `Alb(S)` in the manuscript); §12 opening, (12.2)–(12.5), and the
+  statement of Theorem 12.37 (the tangent bundle theorem), from the OCR text of the cached scan; cache `10.2307/1970801`, SHA-256
   `6cfe96ecb81179ce2756cb114414d3db1eab46274665c96c582d7f42c7a60a60`.
 - **Roulleau, *Elliptic curve configurations on Fano surfaces*, arXiv:0804.1861v2 (2010).**
   Partial: §2.2–2.4 (Theorem 7, Lemma 8, Proposition 12); preprint version only, the published
   version was not read. Proposition 12 (automorphisms of the cubic act on `P(H^0(Ω_S)^*)` through
-  the tangent bundle theorem) is used in Lemma `lem:fano-h1`; its proof is omitted there as an
-  immediate consequence of Clemens–Griffiths 12.37. Cache `arXiv:0804.1861`, SHA-256
+  the tangent bundle theorem; its proof is omitted there) is cited in Lemma `lem:fano-h1` as a
+  pointer only: the manuscript proves the equivariance directly (Gauss map, Clemens–Griffiths
+  Lemma 10.2). Cache `arXiv:0804.1861`, SHA-256
   `afc1e45e608aaad153251dd22f4f19f7d23aa082f0afb35a592d28a8ba2803b3`.
 - **Milne, *Abelian Varieties*, course notes version 2.0 (March 16, 2008).** Partial: Chapter I §3,
   Theorem 3.1, Theorem 3.2 (a rational map from a nonsingular variety to an abelian variety is
-  defined everywhere) and the surrounding proof. Cache `author:Milne-AV-2008`, SHA-256
+  defined everywhere) and the surrounding proof; Chapter I §5, Theorem 5.16 (the seesaw theorem,
+  used in Lemma `lem:sign`) with its proof. Cache `author:Milne-AV-2008`, SHA-256
   `f5ca4e63e5092a4b102daad1470e4cbed5fe8f82115e3a28c8881e3f67f6aaef`.
 - **Beauville, *On the second lower quotient of the fundamental group* (Springer PROMS 71, 2014)**
   (`BeauvillePi1`). §3 complete (Proposition 2; Collino's torsion-freeness in the proof of Corollary 3); cache `web:beauville-Pi1`, SHA-256 `1b1d714c712fc917495fd3ceb568c53c065ccc78936a08d5b1a08f4765c6cbf4`.
@@ -136,18 +141,18 @@ Review only (zbMATH Open):
 
 Secondary only:
 
-- **Collino** (torsion-freeness of `H_1` of the Fano surface): through Beauville §3 (partial).
+- **Collino** (torsion-freeness of `H_1` of the Fano surface): through Beauville §3 (partial). The
+  manuscript's trust paragraph states that this input and the Silverman list below are cited
+  without a pinpoint checked against the original.
 - **Griffiths 1969** and **Schoen 1986**: as in the tower paper's record.
 - **Silverman, *Advanced Topics*:** through *Selmer Rank in a Symmetric Fifth-Power Family*
   (proof of its CM lemma), which cites Chapter II and Appendix A for the thirteen rational CM
   `j`-invariants.
 
-Abstract/metadata only:
-
-- **Mumford, *Abelian Varieties*:** bibliographic record only; cited by name for the seesaw theorem,
-  without a section number.
-
 ## Consulted and not cited
+
+- **Mumford, *Abelian Varieties*:** bibliographic record only; no longer cited, the seesaw theorem
+  being cited from Milne, Theorem 5.16, read at the source.
 
 - **Schoen 2000** (Asian J. Math.) and **Schoen 2002** (J. Algebraic Geom.): metadata and a zbMATH
   review only; a reviewer's attribution of a `Griff^2(E^3_C)` result for transcendental `j` to the

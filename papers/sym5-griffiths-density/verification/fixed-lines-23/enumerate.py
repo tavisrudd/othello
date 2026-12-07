@@ -44,7 +44,9 @@ arithmetic is exact.  Output: canonical JSON (sorted keys, indent 1) on stdout.
 `--check` regenerates in memory and compares byte-for-byte with fixed-lines.json next to this
 script.  Any internal inconsistency raises and exits nonzero.
 
-Ergodis (the project's native finite-field tool) is not used: it has no extension fields above order 256 and no elliptic-curve group law; plain Python is used instead.
+The only randomness is a generator with the fixed seed 20261206, used to choose points for
+spot checks of the coordinate identities and of the evaluation tables; the enumeration itself is
+exhaustive, and the output does not depend on the seed.
 
 Python 3 standard library only.  Run as `python3 -I -B enumerate.py > fixed-lines.json`.
 """

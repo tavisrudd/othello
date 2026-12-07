@@ -9,11 +9,12 @@ bash verification/replay.sh
 The script works from any directory. It needs Bash and Python 3.9 or later,
 uses only the Python standard library, and needs no network access or external
 checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS`,
-`fixed-lines-23/SHA256SUMS` and `detector-23/SHA256SUMS`, then regenerates the
-three arithmetic outputs and the output of `fixed-lines-23/enumerate.py` and
+`fixed-lines-23/SHA256SUMS`, `cross-check-23/SHA256SUMS` and
+`detector-23/SHA256SUMS`, then regenerates the four arithmetic outputs and the
+outputs of `fixed-lines-23/enumerate.py` and `cross-check-23/linalg.py` and
 compares them byte for byte. All arithmetic is exact; the replay takes under a
-minute. The programs of `detector-23/` run only with `--detector`
-(see below).
+minute. The programs of `detector-23/` and the Singular script of
+`cross-check-23/` run only with `--detector` (see below).
 
 ## Certificates and Scope
 
@@ -77,6 +78,19 @@ with the tracked file. It establishes:
   the eigenvalue 1 occurs. Conditions (2) and (4) of a certificate are not
   tested.
 
+`arithmetic/velu.py --check` regenerates `velu.json` and compares it with the
+tracked file. With x₀ = 3d(t+27), v = 6x₀² + 2A and u = 4(x₀³ + Ax₀ + B) for the
+root model R_t: y² = x³ + Ax + B, it checks that the map
+
+  φ_t(x, y) = (x + v/(x−x₀) + u/(x−x₀)², y(1 − v/(x−x₀)² − 2u/(x−x₀)³)),
+
+given by Vélu's formulas for the subgroup {O, (x₀, ±y₀)}, carries R_t to E_t,
+as a polynomial identity in x and t (degree at most 9 in x and 18 in t,
+checked on a 13 × 40 grid of integers), and that j(R_t) = J₃(t),
+j(E_t) = J₁(t) and the discriminant formula of R_t hold (degree at most 16,
+checked at 40 integers). So φ_t is an isogeny of degree three with kernel the
+origin and the points with x = x₀, and it pulls back dx/y to dx/y.
+
 The sibling counts at 23 agree with those of the other two programs.
 Searched domain and stop condition of the closed-form check: all primes
 11 ≤ p ≤ 199 and all J in each prime field; nothing is claimed beyond it
@@ -101,9 +115,42 @@ evaluates the recipe with the same routes as the appendix and compares every
 defined direct route. It reproduces, at s = ±3: the counts 375, 555, 530, 530,
 588 for h = 1, h₂, h₅, h₅′, h₃; the vectors (χ(σ_{h,i}))_i of the
 Proposition on the finite computation; the use of a triangle route in 370 and
-412 pairs; and the counts 328 and 312 of lines in the incidence open. Ergodis
-is not used: it has no extension fields above order 256 and no elliptic-curve
-group law.
+412 pairs; and the counts 328 and 312 of lines in the incidence open. Its only
+randomness is a generator with a fixed seed, used for spot checks of
+identities and tables; the enumeration is exhaustive and the output does not
+depend on the seed.
+
+## Second Implementation of the Remaining Finite Statements at 23
+
+`cross-check-23/linalg.py --check` (standard library, a few seconds) regenerates
+`linalg.json`. It was written from the formulas of the appendix "The
+certificate at 23" and shares no code with `detector-23/` or `fixed-lines-23/`.
+It builds A₅ from PSL₂(F₅) on the labels, the form I₀, the space L of invariant
+forms as the image of the averaging operator, the forms m_{g,i} and D, and the
+cubic Φ_s over F₂₃ from its defining formula. It reproduces: Φ_s =
+21v³ + 6v² + 12v + 2 and 8v³ + 2v² + v + 15 with discriminants 3 and 9 and
+constant term minus the leading coefficient; rank 45 of I₀, dim L = 3, rank 2
+of the forms m_{g,i}, D in their span; and, taking the vectors (χ(σ_{h,i}))_i
+of the Proposition on the finite computation as input, solvability of the 300
+equations and N₃ = N₋₃ = 5.
+
+It also records controls. The extension of σ to all of A₅ is well defined only
+for vectors of the shapes (r₁,r₁,r₂,r₂,0), (r₃,0,0,0,0), (r₄,0,0,0,0),
+(r₅,r₅,r₅,0,0) for h₂, h₅, h₅′, h₃; on these the system is solvable exactly
+when r₁ + 3r₂ + 3r₃ + 3r₄ = 0 in F₇. Every change of a single entry of one of
+the four vectors is detected (through the shapes or the relation), and so is
+replacing the vector of h₂, h₅ or h₅′ by zero. Not detected by solvability:
+replacing the vector of h₃ by zero (then N_s = 1), forming τ_g with g in place
+of g⁻¹ or b_{g,i} with gh in place of hg (N_s = 5), and the scalar 4 in place of
+2 in τ_g (N_s = 6).
+
+`cross-check-23/smoothness.sing` checks the smoothness of the two reduced cubics
+with Singular, independently of `detector-23/smoothness.py` (SymPy): the
+standard basis of the five partial derivatives defines only the origin of the
+affine cone (dimension 0, vector-space dimension 32 of the quotient) at
+θ = 3 and θ = 10; the control θ = 0, the Segre cubic with ten nodes, gives
+dimension 1. It runs with `--detector`, which also checks that the orbit of
+triples written in the script is the one computed by `linalg.py`.
 
 ## The Certificate at 23
 
@@ -154,9 +201,10 @@ nonvanishing from N_s ≠ 0; the programs certify the numbers, not that
 deduction.
 
 The default replay only checks `detector-23/SHA256SUMS`. The full replay
-regenerates all five outputs and compares them byte for byte; it needs the
-`detector` shell of the paper flake (Python 3 with NumPy and SymPy), takes
-about six minutes on one core and under 1 GiB of memory:
+regenerates all five outputs and the Singular output and compares them byte for
+byte; it needs the `detector` shell of the paper flake (Python 3 with NumPy and
+SymPy, and Singular), takes about six minutes on one core and under 1 GiB of
+memory:
 
 ```sh
 make detector-check
@@ -181,8 +229,14 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `independent.py` | 3310 |
 | `sibling.json` | 24392 |
 | `sibling.py` | 15619 |
-| `fixed-lines-23/enumerate.py` | 34762 |
+| `velu.json` | 217 |
+| `velu.py` | 3870 |
+| `fixed-lines-23/enumerate.py` | 34838 |
 | `fixed-lines-23/fixed-lines.json` | 8678 |
+| `cross-check-23/linalg.json` | 4408 |
+| `cross-check-23/linalg.py` | 21380 |
+| `cross-check-23/smoothness.out` | 84 |
+| `cross-check-23/smoothness.sing` | 1345 |
 | `detector-23/a5.py` | 1678 |
 | `detector-23/certificate.json` | 5579 |
 | `detector-23/certificate.py` | 7524 |

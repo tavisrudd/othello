@@ -3,9 +3,10 @@
 This directory recomputes the detector value Λ₂₃(cl B) = (0,6) of the cited
 Selmer paper (Rudd, *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer
 Group*, v0.6.0, doi:10.5281/zenodo.24851864; below "the Selmer paper") from
-its published formulas and those of the tower paper (Rudd, *An
-Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve*,
-doi:10.5281/zenodo.24886193). Theorem, lemma and table numbers below refer to
+its published formulas and those of the tower paper (Rudd, *Induced Galois
+Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve*;
+the formulas of its §2.1 are those of version v0.4.0,
+doi:10.5281/zenodo.24888529). Theorem, lemma and table numbers below refer to
 the Selmer paper.
 
 ## Result

@@ -1,4 +1,4 @@
-# Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q
+# Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over ℚ
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205)
 
@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_griffiths_density.pdf) · [TeX source](sym5_griffiths_density.tex) · [Verification guide](verification/README.md)
 
-**We prove that the symmetric-fifth summand of the rational Griffiths group of codimension-three cycles on $`E^5`$ is infinite-dimensional, both over $`\overline{\mathbf Q}`$ and over $`\mathbf C`$, for almost all elliptic curves $`E/\mathbf Q`$.**
+**We prove that the symmetric-fifth summand of the rational Griffiths group of codimension-three cycles on E⁵ is infinite-dimensional, both over $`\overline{\mathbb Q}`$ and over ℂ, for almost all elliptic curves E/ℚ.**
 
 This holds with natural density one both among elliptic curves ordered by naive height and among rational j-invariants ordered by height. Explicitly, the conclusion holds for every elliptic curve over ℚ whose j-invariant is integral at 23 and reduces to 12, 15 or 21 modulo 23; these j-invariants have density 1/8, and among curves with good reduction at 23 the condition is a₂₃ = ±3.
 
@@ -14,19 +14,20 @@ The proof starts from one local nonvanishing: the integral 7-adic Abel–Jacobi 
 
 ## Verification
 
-| Claim                                                                                    | Status                                                                    | How to check                  |
-|------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|-------------------------------|
-| Census over the field of 23 elements; cycle 9, 1, 13; sibling counts; Hensel derivatives | exact computation in this package, with a second route                    | `bash verification/replay.sh` |
-| Discriminant, Fricke, model and sibling-sign identities                                  | exact computation in this package                                         | `bash verification/replay.sh` |
-| Closed form of the sibling sign                                                          | proved in the manuscript; checked against point counts for 11 ≤ p ≤ 199   | `bash verification/replay.sh` |
-| Sibling condition at 653 around both cycles                                              | exact computation in this package                                         | `bash verification/replay.sh` |
-| Fano cycles, edge maps and projector (construction of the cited Selmer paper)            | proved in the manuscript (Appendix B)                                     | reading                       |
-| Certificate at 23                                                                        | proved in the manuscript (Appendix C); its finite statements checked here | `make detector-check`         |
-| Fixed lines at 23 and the sums over them                                                 | second implementation sharing only the formulas                           | `bash verification/replay.sh` |
-| Value Λ₂₃(cl B) = (0,6) of the cited paper                                               | recomputed here as a corroboration; not used                              | `make detector-check`         |
-| Torsion bound, towers, certificates, Chebotarev step, sieve                              | proved in the manuscript                                                  | reading                       |
-| Statement map, import and evidence registries, abstract and README ledes                 | source consistency only, no mathematics                                   | `make check`                  |
-| Committed PDF equals a clean build of the sources                                        | build reproducibility only                                                | `make release-check`          |
+| Claim                                                                                     | Status                                                                    | How to check                  |
+|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|-------------------------------|
+| Census over the field of 23 elements; cycle 9, 1, 13; sibling counts; Hensel derivatives  | exact computation in this package, with a second route                    | `bash verification/replay.sh` |
+| Discriminant, Fricke, model and sibling-sign identities; the isogeny φₜ (Vélu) and J₃, J₁ | exact computation in this package                                         | `bash verification/replay.sh` |
+| Closed form of the sibling sign                                                           | proved in the manuscript; checked against point counts for 11 ≤ p ≤ 199   | `bash verification/replay.sh` |
+| Sibling condition at 653 around both cycles                                               | exact computation in this package                                         | `bash verification/replay.sh` |
+| Fano cycles, edge maps and projector (construction of the cited Selmer paper)             | proved in the manuscript (Appendix B)                                     | reading                       |
+| Certificate at 23                                                                         | proved in the manuscript (Appendix C); its finite statements checked here | `make detector-check`         |
+| Fixed lines at 23, the sums over them, Φₛ and the linear algebra over 𝔽₇                  | second implementation sharing only the formulas, with controls            | `bash verification/replay.sh` |
+| Smoothness of the reduced cubics at 23                                                    | second implementation (Singular)                                          | `make detector-check`         |
+| Value Λ₂₃(cl B) = (0,6) of the cited paper                                                | recomputed here as a corroboration; not used                              | `make detector-check`         |
+| Torsion bound, towers, certificates, Chebotarev step, sieve                               | proved in the manuscript                                                  | reading                       |
+| Statement map, import and evidence registries, abstract and README ledes                  | source consistency only, no mathematics                                   | `make check`                  |
+| Committed PDF equals a clean build of the sources                                         | build reproducibility only                                                | `make release-check`          |
 
 ## AI assistance
 
@@ -39,7 +40,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q*, December 2026, DOI
+Tavis Rudd, *Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over ℚ*, December 2026, DOI
 [10.5281/zenodo.24909205](https://doi.org/10.5281/zenodo.24909205). The repository
 is `tavisrudd/sym5-griffiths-density` on GitHub.
 

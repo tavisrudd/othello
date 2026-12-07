@@ -47,7 +47,9 @@ def lede(text):
     for old, new in [(r"\overline{\mathbf Q}", r"\overline\Q"), (r"\operatorname{Griff}", r"\Griff"),
                      (r"\mathrm{Griff}", r"\Griff"), (r"_{\mathbf Q}", r"_\Q"),
                      (r"\mathbf Q", r"\Q"), (r"\mathbf C", r"\C"), (r"\mathbf F", r"\F"),
-                     (r"\(", "$"), (r"\)", "$"), ("$`", "$"), ("`$", "$"), ("**", "")]:
+                     (r"\overline{\mathbb Q}", r"\overline\Q"), ("ℚ", r"\Q"), ("ℂ", r"\C"),
+                     ("⁵", "^5"), (r"\(", "$"), (r"\)", "$"), ("$`", "$"), ("`$", "$"), ("**", ""),
+                     ("$", "")]:
         text = text.replace(old, new)
     return flat(text)
 
@@ -83,7 +85,7 @@ def main():
                             (HERE / "README.md").read_text(), re.M))
     inventory = set()
     for directory, prefix in [("arithmetic", ""), ("fixed-lines-23", "fixed-lines-23/"),
-                              ("detector-23", "detector-23/")]:
+                              ("cross-check-23", "cross-check-23/"), ("detector-23", "detector-23/")]:
         manifest = (HERE / directory / "SHA256SUMS").read_text().splitlines()
         inventory |= {prefix + line.split("  ")[1] for line in manifest}
     checked(set(sizes) == inventory, "artifact inventory")

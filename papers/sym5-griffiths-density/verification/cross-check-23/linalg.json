@@ -1,0 +1,285 @@
+{
+ "A5_order": 60,
+ "D_in_span_of_m": true,
+ "D_nonzero_on_L": true,
+ "I0_rank": 45,
+ "dim_L": 3,
+ "m_rank": 2,
+ "markings": {
+  "s=-3": {
+   "Phi_s_mod_23": {
+    "coefficients_high_to_low": [
+     8,
+     2,
+     1,
+     15
+    ],
+    "constant_term_is_minus_leading": true,
+    "discriminant": 9,
+    "mu": 1,
+    "theta": 10
+   },
+   "controls": {
+    "b_with_gh_for_hg": {
+     "N": 5,
+     "sigma_extension_well_defined": true,
+     "solvable": true
+    },
+    "h2_zeroed": {
+     "sigma_extension_well_defined": true,
+     "solvable": false
+    },
+    "h3_zeroed": {
+     "N": 1,
+     "sigma_extension_well_defined": true,
+     "solvable": true
+    },
+    "h5_zeroed": {
+     "sigma_extension_well_defined": true,
+     "solvable": false
+    },
+    "h5p_zeroed": {
+     "sigma_extension_well_defined": true,
+     "solvable": false
+    },
+    "single_entry_changes": {
+     "h2": {
+      "N_when_undetected": [],
+      "changes": 30,
+      "detected_by_extension": 30,
+      "detected_by_solvability": 0,
+      "undetected": 0
+     },
+     "h3": {
+      "N_when_undetected": [],
+      "changes": 30,
+      "detected_by_extension": 30,
+      "detected_by_solvability": 0,
+      "undetected": 0
+     },
+     "h5": {
+      "N_when_undetected": [],
+      "changes": 30,
+      "detected_by_extension": 24,
+      "detected_by_solvability": 6,
+      "undetected": 0
+     },
+     "h5p": {
+      "N_when_undetected": [],
+      "changes": 30,
+      "detected_by_extension": 24,
+      "detected_by_solvability": 6,
+      "undetected": 0
+     }
+    },
+    "tau_g_with_g_for_g_inverse": {
+     "N": 5,
+     "sigma_extension_well_defined": true,
+     "solvable": true
+    },
+    "tau_g_with_scalar_4_for_2": {
+     "N": 6,
+     "sigma_extension_well_defined": true,
+     "solvable": true
+    }
+   },
+   "system": {
+    "N": 5,
+    "sigma_extension_well_defined": true,
+    "solvable": true
+   }
+  },
+  "s=3": {
+   "Phi_s_mod_23": {
+    "coefficients_high_to_low": [
+     21,
+     6,
+     12,
+     2
+    ],
+    "constant_term_is_minus_leading": true,
+    "discriminant": 3,
+    "mu": 4,
+    "theta": 3
+   },
+   "controls": {
+    "b_with_gh_for_hg": {
+     "N": 5,
+     "sigma_extension_well_defined": true,
+     "solvable": true
+    },
+    "h2_zeroed": {
+     "sigma_extension_well_defined": true,
+     "solvable": false
+    },
+    "h3_zeroed": {
+     "N": 1,
+     "sigma_extension_well_defined": true,
+     "solvable": true
+    },
+    "h5_zeroed": {
+     "sigma_extension_well_defined": true,
+     "solvable": false
+    },
+    "h5p_zeroed": {
+     "sigma_extension_well_defined": true,
+     "solvable": false
+    },
+    "single_entry_changes": {
+     "h2": {
+      "N_when_undetected": [],
+      "changes": 30,
+      "detected_by_extension": 30,
+      "detected_by_solvability": 0,
+      "undetected": 0
+     },
+     "h3": {
+      "N_when_undetected": [],
+      "changes": 30,
+      "detected_by_extension": 30,
+      "detected_by_solvability": 0,
+      "undetected": 0
+     },
+     "h5": {
+      "N_when_undetected": [],
+      "changes": 30,
+      "detected_by_extension": 24,
+      "detected_by_solvability": 6,
+      "undetected": 0
+     },
+     "h5p": {
+      "N_when_undetected": [],
+      "changes": 30,
+      "detected_by_extension": 24,
+      "detected_by_solvability": 6,
+      "undetected": 0
+     }
+    },
+    "tau_g_with_g_for_g_inverse": {
+     "N": 5,
+     "sigma_extension_well_defined": true,
+     "solvable": true
+    },
+    "tau_g_with_scalar_4_for_2": {
+     "N": 6,
+     "sigma_extension_well_defined": true,
+     "solvable": true
+    }
+   },
+   "system": {
+    "N": 5,
+    "sigma_extension_well_defined": true,
+    "solvable": true
+   }
+  }
+ },
+ "orbit_O": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   1,
+   3
+  ],
+  [
+   0,
+   2,
+   4
+  ],
+  [
+   0,
+   3,
+   5
+  ],
+  [
+   0,
+   4,
+   5
+  ],
+  [
+   1,
+   2,
+   5
+  ],
+  [
+   1,
+   3,
+   4
+  ],
+  [
+   1,
+   4,
+   5
+  ],
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   2,
+   3,
+   5
+  ]
+ ],
+ "sigma_vectors_admissible_shapes": {
+  "h2": [
+   [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    0
+   ]
+  ],
+  "h3": [
+   [
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  ],
+  "h5": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "h5p": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "solvability_on_admissible_vectors": {
+  "dimension_of_solvable_parameters": 4,
+  "relations": [
+   [
+    1,
+    3,
+    3,
+    3,
+    0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "discriminant_of_R_t": true,
+ "grid_t": [
+  1,
+  40
+ ],
+ "grid_x": [
+  0,
+  12
+ ],
+ "j_E_t_equals_J_1": true,
+ "j_R_t_equals_J_3": true,
+ "kernel_point_not_2_torsion_at_t_1": true,
+ "phi_t_maps_R_t_to_E_t": true
+}

@@ -123,8 +123,9 @@ excluded. For \(d\) prime to \(n_{\mathcal Q}\), the conditions
 the Chinese remainder theorem, \(\prod_q|S_q|\) cosets of
 \(n_{\mathcal Q}d^4\Z\times n_{\mathcal Q}d^6\Z\), each with
 \(4\alpha_4\alpha_6/(n_{\mathcal Q}^2d^{10})+O(\alpha_4/d^4+\alpha_6/d^6+1)\)
-points in the box; the number of cosets is bounded in terms of
-\(\mathcal Q\). Summing over \(d\le X^{1/12}\) prime to \(n_{\mathcal Q}\),
+points in the box, of which \(O(\alpha_4/d^4+\alpha_6/d^6+1)\) lie on the
+axes \(a_4a_6=0\) and are absorbed in the error term; the number of
+cosets is bounded in terms of \(\mathcal Q\). Summing over \(d\le X^{1/12}\) prime to \(n_{\mathcal Q}\),
 the count is
 \[
  4\alpha_4\alpha_6\prod_{q\in\mathcal Q}\frac{|S_q|}{q^2}\prod_{\ell\notin\mathcal Q}(1-\ell^{-10})
@@ -256,8 +257,10 @@ over finitely many primes. After removing them the relative Fano scheme is
 smooth and projective \cite[(3.3), (4.2)]{AltmanKleiman}. The incidence open is
 open in it: the conditions exclude the closed locus of lines meeting
 \(\ell_0\), the closed locus where the projected line is tangent to
-\(Q_0\), and the closed locus where the line meets both residual lines
-over a point of \(Q_0\). It meets the generic fibre, as \(w\) is
+\(Q_0\), the closed locus where \(L_w\) vanishes at a point of the
+projected line on \(Q_0\), and the closed locus where the line meets both
+residual lines over a point of \(Q_0\) (as in the proof of
+Lemma~\ref{lem:return}). It meets the generic fibre, as \(w\) is
 admissible. The structure map is flat of finite presentation, hence open,
 so the image of the incidence open, which contains the generic point, is
 cofinite.
@@ -387,5 +390,8 @@ For \(j\)-invariants, the same argument with Lemma~\ref{lem:sieve}(2),
 \(\mathcal S_p=\{\bar\jmath_p\}\) and local densities \(1/(p+1)\) applies;
 a curve over \(\Q\) whose \(j\)-invariant is \(p\)-integral with residue
 \(\bar\jmath_p\) has the property by Theorem~\ref{thm:per-prime}, and the
-thirteen CM \(j\)-invariants form a finite set.
+thirteen CM \(j\)-invariants form a finite set. For such \(j\), every
+elliptic curve over a number field with \(j\)-invariant \(j\) has the
+property, by the last assertion of Theorem~\ref{thm:certificate}, since a
+curve over \(\Q\) with this \(j\)-invariant has it.
 \end{proof}

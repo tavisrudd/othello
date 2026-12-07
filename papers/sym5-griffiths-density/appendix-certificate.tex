@@ -13,8 +13,8 @@ of~\eqref{eq:C23}, and the nonvanishing~\eqref{eq:loc23}.
 \end{theorem}
 
 \begin{corollary}\label{cor:loc23}\coverage{absent}\uses{thm:cert23,lem:return,lem:transport}
-There is a nonzero class \(\bar y\in H^1(\F_{23},T_{E_0}/7T_{E_0})\) with
-\(\loc_{23}(\cl(B)\bmod7)=\operatorname{inf}(\bar y)\). In particular
+There is a nonzero class \(\bar b_{23}\in H^1(\F_{23},T_{E_0}/7T_{E_0})\) with
+\(\loc_{23}(\cl(B)\bmod7)=\operatorname{inf}(\bar b_{23})\). In particular
 \eqref{eq:loc23} holds, and so does the first part of~\eqref{eq:C23}.
 \end{corollary}
 \begin{proof}
@@ -25,7 +25,7 @@ abelian schemes over \(\Z_{23}\), so the induced map of Tate modules
 commutes with inflation, and \(B=(\kappa^{\times5})_*X_w\). By
 Lemma~\ref{lem:transport},
 \(\loc_{23}\cl(B)=\operatorname{inf}(\bar\kappa_*\cl(\bar X_9))\). Reduce
-modulo \(7\) and put \(\bar y=\bar\kappa_*(\cl(\bar X_9)\bmod7)\), which
+modulo \(7\) and put \(\bar b_{23}=\bar\kappa_*(\cl(\bar X_9)\bmod7)\), which
 is nonzero by Theorem~\ref{thm:cert23}(2). The conditions in the first
 part of~\eqref{eq:C23} are among those of a good residue.
 \end{proof}
@@ -58,11 +58,13 @@ property of abelian schemes~\cite[\S1.2, Proposition~8]{BLR}; the
 Albanese variety and the class of the complex Fano
 surface~\cite[Theorem~11.19, Proposition~13.1]{ClemensGriffiths}; the
 torsion-freeness of its first homology, a theorem of
-Collino~\cite{Collino} recalled in~\cite[\S3, proof of
+Collino~\cite{Collino}, used in the form recalled in~\cite[\S3, proof of
 Corollary~3]{BeauvillePi1}, which is essential, as it makes the
-cohomology modulo seven the reduction of the integral cohomology; the
-rational isomorphism from the exterior square of its first cohomology to
-its second cohomology~\cite[\S3, Proposition~2]{BeauvillePi1}; the
+cohomology modulo seven the reduction of the integral cohomology;
+Beauville's theorem that cup product maps the exterior square of the
+integral first cohomology injectively, with image of index two, into the
+second cohomology~\cite[\S3, Proposition~2]{BeauvillePi1}, of which only
+the resulting rational isomorphism is used; the
 compatibility of cycle classes with
 pullback~\cite[Cycle, Th\'eor\`eme~2.3.8(ii)]{SGA4half}; and the classical
 inputs of Appendix~\ref{app:fano}. \emph{Computer-checked:} the finite
@@ -150,7 +152,7 @@ nonvanishing is all that is needed.
 The labels, the coordinates~\eqref{eq:fano-coordinates}, the conic
 \(Q_0\), the curve \(D_s\), the map \(\rho_s\) and the domain of the recipe
 are those of Appendix~\ref{app:fano}; the formulas there make sense over
-\(\F_{23}\) at \(s=\pm3\) and over \(\Z_{(23)}\) at the lifts of \(\pm3\).
+\(\F_{23}\) at \(s=\pm3\) and over \(\Z_{(23)}\) at the integers \(s=\pm3\).
 For \(i\le4\) the map \(f_{i5}\) on the domain is \(f_{45}\circ g^{-1}\)
 for \(g\in A_5\) with \(g(4)=i\), \(g(5)=5\).
 
@@ -162,7 +164,8 @@ Let \(s\in\{3,-3\}\), and suppose that the reduction of
 \item Over \(\Z_{23}\) the cubic \(\mathcal V_s\) is smooth, its Fano
   scheme \(\mathcal S_s\) is smooth and projective with geometrically
   connected fibres of dimension two, and \(R_9\) is an abelian scheme
-  \(\mathcal R\). The lifts of \(\pm3\) in \(\Z_{23}\) are admissible.
+  \(\mathcal R\). The integer \(s\) is admissible as an element of
+  \(\Q\).
 \item Each edge map of the generic fibre extends uniquely to a morphism
   \(\mathcal S_s\to\mathcal R\). On the special fibre \(S_s\) the
   extension \(f_{45}\) is given by the recipe on its domain, and the
@@ -246,7 +249,11 @@ cohomology classes they name.
 \eqref{eq:cert-additive} gives the formula. The maps \(f_{i5}\) are
 defined over \(k\) and commute with \(F\).
 
-(2), (3) By smooth and proper base change for \(\mathcal S_s\) and the
+(2), (3) As \(s\in\Z\), the Fano surface \(S_{s,\Q}\) of
+\(\mathcal V_s\) over \(\Q\) is the generic fibre of \(\mathcal S_s\)
+up to base change, and \(S_\C\) is its base change to \(\C\). By smooth
+and proper base change for \(\mathcal S_s\), invariance of \'etale
+cohomology under extension of algebraically closed fields, and the
 comparison theorem, \(H^*(S_{\bar k},\Z_7)\) is \(H^*(S_\C,\Z)\otimes\Z_7\),
 compatibly with cup products, traces, the action of \(A_5\) and the maps
 \(f_{ij}^*\). The group \(H_1(S_\C,\Z)\) is torsion-free~\cite{Collino}
@@ -269,8 +276,8 @@ is an isomorphism \(\upsilon\) of \(H^1(R_{\bar k},\Q_7)\) onto
  \mathcal E(f_{i5}^*\tilde y,f_{j5}^*\tilde y)=0,
 \]
 where \(2\gamma_s=c_s\), with \(c_s\) the integer of
-Lemma~\ref{lem:cert-degree} for the complex fibre, which applies as the
-lift of \(s\) is admissible (Lemma~\ref{lem:cert-edge}(1)); so
+Lemma~\ref{lem:cert-degree} for \(s\in\Z\subset\C\), which applies as
+\(s\) is admissible (Lemma~\ref{lem:cert-edge}(1)); so
 \(\gamma_s\) is a unit of \(\Z_7\), and its
 square modulo \(7\), a nonzero square, is \(1\), \(2\) or \(4\); this says
 no more than that \(\gamma_s\) is a unit. The Gram determinant of
@@ -278,8 +285,11 @@ no more than that \(\gamma_s\) is a unit. The Gram determinant of
 \((6\gamma_s^5)^2\), a unit; as \(\mathcal E\) is unimodular, they form a
 basis of \(H^1(S_{\bar k},\Z_7)\). This gives the first assertion of~(2),
 and~\eqref{eq:cert-pfaffian} gives~(3). For the second assertion of~(2):
-cup product is an isomorphism from \(\bigwedge^2H^1(S_\C,\Q)\) to
-\(H^2(S_\C,\Q)\)~\cite[\S3, Proposition~2]{BeauvillePi1}, so the image of
+Beauville proves that pullback along the Albanese map, which on
+\(H^2(\mathrm{Alb}(S_\C),\Z)=\bigwedge^2H^1(S_\C,\Z)\) is cup product, is
+injective with image of index two in
+\(H^2(S_\C,\Z)\)~\cite[\S3, Proposition~2]{BeauvillePi1}; we use only
+that cup product is therefore an isomorphism with rational coefficients. So the image of
 \(\bigwedge^2H^1(S_{\bar k},\Z_7)\) is a lattice of full rank in
 \(H^2(S_{\bar k},\Z_7)\), on which the cup form, perfect on
 \(H^2(S_{\bar k},\Z_7)\), has Gram matrix \(\gamma_s^2I_0\) by~(3). This
@@ -288,12 +298,6 @@ matrix has rank \(45\) modulo seven
 unit, the image has index prime to seven, and the map is an isomorphism
 modulo seven.
 \end{proof}
-
-\begin{remark}\label{rem:cert-index}
-Beauville proves that the image of \(\bigwedge^2H^1(S_\C,\Z)\) in
-\(H^2(S_\C,\Z)\) has index two~\cite[\S3, Proposition~2]{BeauvillePi1}.
-Only the rational isomorphism is used above.
-\end{remark}
 
 By (1) and (2), \(H^1(S_{\bar k},\F_7)\) is a sum of two copies of
 \(W\otimes\F_7\) as a representation of \(A_5\). Let \(\mathsf e_1\) and
@@ -457,14 +461,15 @@ by~\eqref{eq:cert-I0}.
 \subsection{The finite computation and the proof}
 The next statement collects the finite facts. The programs belong to the verification package of
 Appendix~\ref{app:evidence}, most of them to its directory
-\texttt{detector-23}. They are exact; their trust boundary is Python
-integer arithmetic, NumPy integer arrays and the Gr\"obner bases of SymPy
-over \(\F_{23}\). The homomorphism \(\chi\) is fixed by \(\chi(Q)=c\)
+\texttt{detector-23}, and each statement is computed a second time by a
+program sharing no code with the first. They are exact; their trust
+boundary is Python integer arithmetic, NumPy integer arrays, and the
+Gr\"obner and standard bases of SymPy and of Singular over \(\F_{23}\). The homomorphism \(\chi\) is fixed by \(\chi(Q)=c\)
 when \(15Q=c\,(5,14)\) on \(R\). The class representatives
 \(h_2,h_5,h_5',h_3\) are the permutations of the labels with one-line
 forms \(013254\), \(024153\), \(045231\) and \(120534\).
 
-\begin{proposition}\label{prop:cert-computation}\coverage{absent}\evidence{census23,certificate23,detector23,fixedlines23}
+\begin{proposition}\label{prop:cert-computation}\coverage{absent}\evidence{census23,certificate23,crosscheck23,detector23,fixedlines23}
 Let \(s\in\{3,-3\}\), over \(\F_{23}\).
 \begin{enumerate}
 \item \emph{Good residue.} The scalars of
@@ -528,23 +533,38 @@ every such \(v\). The extension of \(\sigma\)
 is Lemma~\ref{lem:cert-edge}(3) applied to \(L\mapsto gL\), which maps
 the fixed lines of \(hF\) to those of \(ghg^{-1}F\).
 
-A second program, \texttt{fixed-lines-23/enumerate.py}, shares only the
-defining formulas with these. It builds the twisted forms from the cycle
-decomposition of \(h\), finds every line through its unique intersection
-point with a fixed hyperplane (or inside that hyperplane), evaluates the
-recipe and the group law in its own arithmetic, and reproduces the counts
-and vectors of~(3), the use of a triangle route in exactly \(370\) and
-\(412\) pairs \((L,i)\), and the counts \(328\) and \(312\) of~(1).
+Second implementations share only the defining formulas with these. In
+\texttt{fixed-lines-23}, the program \texttt{enumerate.py} builds the
+twisted forms from the cycle decomposition of \(h\), finds every line
+through its unique intersection point with a fixed hyperplane (or inside
+that hyperplane), evaluates the recipe and the group law in its own
+arithmetic, and reproduces the counts and vectors of~(3), the use of a
+triangle route in exactly \(370\) and \(412\) pairs \((L,i)\), and the
+counts \(328\) and \(312\) of~(1). In \texttt{cross-check-23}, the
+Singular script \texttt{smoothness.sing} reproduces the smoothness
+in~(1), and \texttt{linalg.py} reproduces \(\Phi_s\) and its discriminant
+in~(1), all of~(2), and, from the vectors of~(3), all of~(4).
 \end{proof}
 
-By~\eqref{eq:cert-system} the solvability in~(4) is forced, and \(N_s\)
-does not depend on \(v\); the computation confirms both. The two markings
-are separate computations. The permutation \(z\mapsto2z\) of
-\(\mathcal P\), which lies outside \(A_5\), maps \(\mathcal V_3\) onto
-\(\mathcal V_{-3}\) (Lemma~\ref{lem:fano-swap}) and preserves \(\ell_0\),
-but it conjugates \(\jmath\) to \(\iota\jmath\); so it carries \(f_{45}\) at
-the marking \(-3\) to a morphism \(S_3\to R_9\) with the signs of \(f'\)
-under \(\iota\) and \(\jmath\), not to \(f_{45}\) at \(3\).
+By~\eqref{eq:cert-system} the system in~(4) must be solvable, and then
+\(N_s\) does not depend on \(v\). Solvability is a weak check. The
+extension of \(\sigma\) in~(4) is well defined only if the vectors
+of~(3) have the shapes \((r_1,r_1,r_2,r_2,0)\), \((r_3,0,0,0,0)\),
+\((r_4,0,0,0,0)\) and \((r_5,r_5,r_5,0,0)\) for \(h_2,h_5,h_5',h_3\), as
+they do; on vectors of these shapes the system is solvable exactly when
+\(r_1+3r_2+3r_3+3r_4=0\) in \(\F_7\). So it does not see \(r_5\): with the
+vector for \(h_3\) replaced by zero the system stays solvable, with
+\(N_s=1\) at both markings. It also stays solvable, with \(N_s=5\), if \(\tau_g\) is
+formed with \(g\) in place of \(g^{-1}\) or if \(b_{g,i}\) is formed with
+\(gh\) in place of \(hg\), and with \(N_s=6\) if the scalar \(2\) in
+\(\tau_g\) is replaced by \(4\). It fails if the vector for \(h_2\),
+\(h_5\) or \(h_5'\) is replaced by zero, and for every change of one
+entry of one vector of~(3), either through the shapes or through the
+relation. These controls are recorded by the program \texttt{linalg.py}
+of Appendix~\ref{app:evidence}.
+The value \(N_s\) itself is checked only by the two implementations. The
+two markings are separate computations (see the paragraph after
+Lemma~\ref{lem:fano-swap}).
 
 \begin{proof}[Proof of Theorem~\ref{thm:cert23}]
 (1) The conditions of Definition~\ref{def:good-residue} are
@@ -576,8 +596,8 @@ property~\cite[\S1.2, Proposition~8]{BLR}, and
 the cup product on \(H^1\) is locally constant; by~\eqref{eq:cert-pfaffian}
 it determines \(\mathcal E\) up to sign. So \(c_s^2\) is constant on a
 connected set, and \(\gamma_s^2=c_s^2/4\) is the same at both markings. The
-permutation \(z\mapsto2z\) above does not give this: it relates \(c_{-3}\)
-to a map of the type of \(f'\) at the marking \(3\).
+permutation \(z\mapsto2z\) of Appendix~\ref{app:fano} does not give this:
+it relates \(c_{-3}\) to a map of the type of \(f'\) at the marking \(3\).
 \end{remark}
 
 \begin{remark}\label{rem:cert-normalization}

@@ -27,19 +27,19 @@ The bound is uniform in \(L\). It replaces any control of the image of
 Galois on \(R[7]\).
 
 \begin{lemma}\label{lem:integral-amplification}\coverage{absent}\uses{lem:torsion}
-Let \(L/B\) be a finite Galois extension of number fields with \(R\)
-defined over \(B\), so that \(G=\Gal(L/B)\) acts on \(H^1(L,T_R)\). Let
-\(N\subset G\) be a subgroup and \(x\in H^1(L,T_R)\) a nonzero class.
+Let \(L/K\) be a finite Galois extension of number fields with \(R\)
+defined over \(K\), so that \(G=\Gal(L/K)\) acts on \(H^1(L,T_R)\). Let
+\(N\subset G\) be a subgroup and \(\zeta\in H^1(L,T_R)\) a nonzero class.
 Suppose that there are \(g_1,\ldots,g_r\in G\), \(r>6\), and pairwise
 distinct characters \(\chi_1,\ldots,\chi_r:N\to\{\pm1\}\) with
-\(\eta(g_ix)=\chi_i(\eta)g_ix\) for all \(\eta\in N\). Then the image of
-\(x\) in \(H^1(L,V_R)\) is nonzero.
+\(\eta(g_i\zeta)=\chi_i(\eta)g_i\zeta\) for all \(\eta\in N\). Then the image of
+\(\zeta\) in \(H^1(L,V_R)\) is nonzero.
 \end{lemma}
 \begin{proof}
-Suppose \(x\in\mathcal K_L\). The group \(\mathcal K_L\) is \(G\)-stable
-and \(7\)-primary, so there is \(e\ge0\) with \(7^ex\ne0\) and
-\(7^{e+1}x=0\); as each \(g_i\) is an automorphism, the same \(e\) works
-for every \(g_ix\). The classes \(7^eg_ix\) are nonzero elements of
+Suppose \(\zeta\in\mathcal K_L\). The group \(\mathcal K_L\) is \(G\)-stable
+and \(7\)-primary, so there is \(e\ge0\) with \(7^e\zeta\ne0\) and
+\(7^{e+1}\zeta=0\); as each \(g_i\) is an automorphism, the same \(e\) works
+for every \(g_i\zeta\). The classes \(7^eg_i\zeta\) are nonzero elements of
 \(\mathcal K_L[7]\) on which \(N\) acts by the characters \(\chi_i\),
 which remain pairwise distinct with values in \(\F_7^\times\). Eigenvectors
 for distinct characters are linearly independent, so
@@ -245,8 +245,12 @@ endomorphism is prime to \(3\), since \(3\mid a\) and \(p\equiv2\pmod3\),
 and \(3\) splits in \(\Q(\sqrt{a^2-4p})\), because the Frobenius
 eigenvalues modulo \(3\) are \(1\) and \(-1\). As \(3\) does not divide
 the index of \(\Z[\pi]\) in the maximal order, every endomorphism ring in
-the isogeny class is maximal at \(3\); we read this, by a theorem of
-Kohel~\cite[Theorem~7(iii)--(iv) and Remark~8]{SutherlandVolcanoes}, as
+the isogeny class is maximal at \(3\). No curve in the isogeny class has
+\(j\)-invariant \(0\) or \(1728\): \(j=0\) forces trace zero as
+\(p\equiv2\pmod3\), and \(j=1728\) is excluded by \((\mathrm T)\). So the
+component of \(R_{\bar w}\) is ordinary and avoids \(j=0,1728\), as
+assumed in~\cite[Theorem~7]{SutherlandVolcanoes}, and we read, by a
+theorem of Kohel~\cite[Theorem~7(iii)--(iv) and Remark~8]{SutherlandVolcanoes}, the above as
 saying that the component of the \(3\)-isogeny graph containing
 \(R_{\bar w}\) has depth zero and is a cycle whose length is the order of
 the class of a prime above \(3\) in the class group of the common
@@ -267,11 +271,12 @@ elliptic curve \(\mathcal C\) over \(\F_q\) write
 \(a_q(\mathcal C)=q+1-\#\mathcal C(\F_q)\), and write
 \(\bigl(\frac{\cdot}{p}\bigr)\) for the Legendre symbol.
 
-This proposition uses only \(p\ge5\), not the standing hypotheses
-\(p\ne7\) and \(p\equiv2\pmod3\).
+This proposition uses only \(p\ge7\), not the standing hypotheses
+\(p\ne7\) and \(p\equiv2\pmod3\); at \(p=5\) the value \(J_1(5)\) is not
+defined modulo \(p\).
 
 \begin{proposition}\label{prop:sibling-sign}\coverage{absent}\uses{lem:moduli}\imports{moduli,nos}\evidence{identities,sibling}
-Let \(p\ge5\) be a prime and \(\mathcal C\) an elliptic curve over
+Let \(p\ge7\) be a prime and \(\mathcal C\) an elliptic curve over
 \(\F_p\) with trace \(a\) and \(J=j(\mathcal C)\notin\{0,1728,J_1(5)\}\).
 Suppose that \(Q_J\) has exactly two roots \(x_1,x_2\) in \(\F_p\), and
 let \(s\) be one of its two other roots. Then \(R_{x_1}\), \(R_{x_2}\) and
@@ -354,7 +359,8 @@ by the product formula.
 
 Condition~(5) of Definition~\ref{def:certificate} below asks that the
 siblings of the step \(\bar u\to\bar w\) carry the quadratic twist of the
-count of the target. By the proposition, applied with
+count of the target. When \(p\ge7\) and \(J_1(\bar w)\ne J_1(5)\), by the
+proposition, applied with
 \(J=J_3(\bar u)=J_1(\bar w)\) and \(\{x_1,x_2\}=\{\bar w,729/\bar u\}\), it
 says \(\varsigma=-1\): a Legendre symbol of the residue of \(J\), times a
 sign of traces. The factor \(J-J_1(5)\) comes from the factor \(t-5\) of
@@ -502,8 +508,8 @@ reduction \(R_{\bar w}\), and
 \]
 \end{lemma}
 \begin{proof}
-The argument is that of~\cite[Lemma~3.8]{RuddTower}, where \(p=23\). We
-work over \(\Z_p\), the ring of integers of \(K_v\); admissibility over
+The argument is that of~\cite[Lemma~3.8]{RuddTower}, where \(p=23\); its
+scheme-theoretic steps are reproduced below. We work over \(\Z_p\), the ring of integers of \(K_v\); admissibility over
 \(K\) may be tested over \(K_v\), as each of its conditions is invariant
 under extension of the base field.
 
@@ -513,15 +519,15 @@ the two markings of \(t\) are \(\pm s\), with residues \(\pm\bar s\). Fix
 one of them. Since \(p\ge5\), the integers \(2\), \(3\), \(6\) and \(18\)
 are units. The residue conditions of Definition~\ref{def:good-residue}
 make the following units: \(s-1\) (from \(\bar s\ne1\)), hence
-\(\theta=6/(s-1)\in\Z_p\) and \(\theta\) itself; \(\mu\); the leading
-coefficient \(\alpha=\theta(\theta^3+3\theta^2-27\theta-54)/\mu^3\) of
-\(\Phi_s\); \(t+3\) (from \(\bar s^2\ne-3\)), hence \(k_s=18(t+3)/(s-1)\);
-and \(t\), \(t+27\), \(t-5\) (from \(\bar w(\bar w+27)(\bar w-5)\ne0\)). So
-\(\theta\mu\ne0\) and \(Q_0\) is smooth over \(\Z_p\); \(\Phi_s\in\Z_p[v]\)
-has unit leading coefficient, and its discriminant and constant term are
-units because those of its reduction \(\Phi_{\bar s}\) are nonzero, so
-\(\Phi_s\) is separable with nonzero constant term and \(D_s\) has good
-reduction \(D_{\bar s}\); and the model \(R_t\) has unit
+\(\theta=6/(s-1)\in\Z_p\) and \(\theta\) itself; \(\mu\); \(t+3\) (from
+\(\bar s^2\ne-3\)), hence \(k_s=18(t+3)/(s-1)\); \(t\), \(t+27\), \(t-5\)
+(from \(\bar w(\bar w+27)(\bar w-5)\ne0\)), and \(s\); and so the leading
+coefficient \(\alpha=54\,\theta s(5-t)/\bigl(\mu^3(s-1)^3\bigr)\) of
+\(\Phi_s\) and its constant term \(-\alpha\). So \(\theta\mu\ne0\) and
+\(Q_0\) is smooth over \(\Z_p\); \(\Phi_s\in\Z_p[v]\) has unit leading
+coefficient and unit constant term, and its discriminant is a unit
+because that of its reduction \(\Phi_{\bar s}\) is nonzero, so \(D_s\)
+has good reduction \(D_{\bar s}\); and the model \(R_t\) has unit
 discriminant~\eqref{eq:disc-model}, so it is an abelian scheme
 \(\mathcal R\) over \(\Z_p\) with special fibre \(R_{\bar w}\). The recipe
 of Section~\ref{subsec:fano-recipe} and the map \(\rho_s\) have
@@ -535,9 +541,44 @@ as \(\mathcal V_{\bar s}\) is smooth, so it is empty, and \(\mathcal V_s\)
 is smooth over \(\Z_p\). Its relative Fano scheme \(\mathcal S\) is smooth
 and projective over \(\Z_p\), with geometrically connected fibres of
 dimension two~\cite[(1.4), (1.12), (1.16)(i), (3.3), (4.2)]{AltmanKleiman}.
-The incidence open over \(\Z_p\), defined by the same conditions, is open
-in \(\mathcal S\) and meets the special fibre, by the last condition of
-Definition~\ref{def:good-residue}. The structure map of \(\mathcal S\) is
+
+\emph{The incidence open over \(\Z_p\).} Let \(\mathcal I\subset\mathcal
+S\times\mathbf P^4\) be the universal line. The lines meeting \(\ell_0\)
+form the image of the closed set \(\mathcal I\cap(\mathcal S\times\ell_0)\)
+under the proper projection to \(\mathcal S\), a closed set; let
+\(\mathcal S^\circ\) be its complement. Over \(\mathcal S^\circ\) the
+projection from \(\ell_0\) maps each line isomorphically onto a line
+\(\pi(L)\) of the plane with coordinates \([a:b:x]\), and
+\(\mathcal Y=\pi(L)\cap Q_0\subset\mathcal S^\circ\times\mathbf P^2\) is
+finite and flat of degree two over \(\mathcal S^\circ\), because the
+smooth conic \(Q_0\) contains no line. The locus where \(\mathcal Y\) is
+\'etale is open; the locus where \(L_w\) vanishes at a point of
+\(\mathcal Y\) is the image of a closed set under the finite map
+\(\mathcal Y\to\mathcal S^\circ\), hence closed. Removing it from the
+\'etale locus leaves the domain of the recipe \(\mathcal U\), an open
+subscheme of \(\mathcal S\) whose fibres are the domains of the two
+fibres. Over \(\mathcal U\) the cover \(\mathcal Y\to\mathcal U\) is
+finite \'etale of degree two. Each point of \(\mathcal Y\) has a unique point
+\(P\) of the line over it, with \(\lambda(P)\) invertible as the line
+misses \(\ell_0\); with the normalization \(L_w=1\), the functions
+\(u=\theta x\) and \(r=(w+uy)/\lambda\) at \(P\) are regular on
+\(\mathcal Y\) and satisfy \(r^2=\Phi_s(u^2)\)
+by~\eqref{eq:fano-lines}. So \(D\colon\mathcal Y\to D_s\), \(P\mapsto(u,r)\),
+is a morphism, and so is \(\varphi=\rho_s\circ D\colon\mathcal Y\to\mathcal
+R\), as \(\rho_s\) has coefficients in \(\Z_p\). The norm of \(r\) from
+\(\mathcal Y\) to \(\mathcal U\) is a regular function whose nonvanishing
+locus is the incidence open over \(\Z_p\), which is therefore open in
+\(\mathcal S\), with fibres the incidence opens of the two fibres. \'Etale
+locally on \(\mathcal U\) the cover has two sections \(\sigma_1,\sigma_2\),
+and \(\varphi\circ\sigma_1+\varphi\circ\sigma_2\) does not depend on their
+order; by \'etale descent for morphisms to the scheme \(\mathcal R\), these
+local sums glue to a morphism \(\operatorname{Tr}\varphi\colon\mathcal
+U\to\mathcal R\), whose value at a geometric point \(L\) is
+\(\rho_s(D_1(L))+\rho_s(D_2(L))\). Its fibres are the recipes of the two
+fibres of \(\mathcal S\).
+
+The incidence open over \(\Z_p\) meets the special fibre, by the last
+condition of Definition~\ref{def:good-residue}. The structure map of \(\mathcal S\) is
 smooth, hence open, so the image of the incidence open is an open subset
 of \(\operatorname{Spec}\Z_p\) containing the closed point, that is,
 everything: the incidence open meets the generic fibre. With the
@@ -546,11 +587,11 @@ conditions above, this shows that \(t\) is admissible.
 \emph{Edge maps.} The abelian scheme \(\mathcal R\) is the N\'eron model
 of its generic fibre~\cite[\S1.2, Proposition~8]{BLR}, and \(\mathcal S\)
 is smooth, so \(f_{45}\) on the generic fibre extends uniquely to a
-morphism \(\mathcal S\to\mathcal R\). The recipe defines a morphism to
-\(\mathcal R\) on the domain of the recipe over \(\Z_p\), an open
-subscheme of \(\mathcal S\); it agrees with the extension on the generic
-fibre, which is dense in \(\mathcal S\) as \(\mathcal S\) is flat, hence
-on the whole domain, as \(\mathcal R\) is separated. The special fibre of
+morphism \(\mathcal S\to\mathcal R\). The morphism
+\(\operatorname{Tr}\varphi\) agrees with the extension on the generic
+fibre of \(\mathcal U\), which is dense in \(\mathcal U\) as \(\mathcal U\)
+is flat over \(\Z_p\), hence on all of \(\mathcal U\), as \(\mathcal R\)
+is separated. The special fibre of
 \(\mathcal S\) is smooth and geometrically connected, hence integral, and
 on it the extension agrees with the reduced recipe on a dense open set;
 so it is the morphism \(f_{45}\) of the good residue, the extension of the
