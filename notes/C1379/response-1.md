@@ -80,7 +80,7 @@ vectors themselves (the enumerations) or the lemmas turning N into nonvanishing.
 | Command               | Result                                                                                                  |
 |-----------------------|---------------------------------------------------------------------------------------------------------|
 | `make release-check`  | pass (51 statements, 19 imports, 10 evidence entries; PDF byte-identical to clean build; no overfull)   |
-| `make detector-check`  | see the final report                                                                                     |
+| `make detector-check` | pass (exit 0, 7 min 6 s, on commit 42e03d7fc)                                                           |
 | `check-claims.py`     | pass                                                                                                    |
 | process-word grep     | clean; only the disclosure's "drafting" and zbMATH "reviewer's" in `literature-audit.md` (pre-existing) |
 
