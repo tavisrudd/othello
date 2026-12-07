@@ -232,6 +232,11 @@ any decision waiting on Tavis.
   `git tag` shows the last release after his next push run; before that, check
   the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167;
   v0.5.0 = 35fed11.
+- 2026-12-06 late (standing, all papers): abstracts and README ledes carry
+  no proof details; the mechanism goes in a proof-map section in the body,
+  and nothing cut from an abstract may be lost from the body. Every paper
+  conforms to papers/style-guide.md; new papers end with an item-by-item
+  style check recorded in the card.
 - 2026-12-06 late: Theorem C (C1381) goes in a new paper (C1384), importing
   only sym5-griffiths-density plus non-author literature; the mod-7 torsor is
   proved in full there (C1383 first). Not folded into sym5-griffiths-density.
