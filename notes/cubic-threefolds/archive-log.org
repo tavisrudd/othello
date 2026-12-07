@@ -78,6 +78,7 @@
 - [2026-12-07 Mon 14:08] [[file:../C1357/index.org][C1357]] — papers/sym5-fano-family written, round-2 revised, and released (DOI 10.5281/zenodo.24882643); follow-on cold-read revisions tracked in C1372
 - [2026-12-07 Mon 14:08] [[file:../C1366/index.org][C1366]] — papers/sym5-fano-second-fibre written, release-checked, and released (DOI 10.5281/zenodo.24886283); follow-on cold-read revisions tracked in C1372
 - [2026-12-07 Mon 14:08] [[file:../C921/index.org][C921]] — CANCELLED: Residual Voisin genus-4 Jacobian gate bypassed by all-degree graph saturation in released companion six-axis-cubic-pencil
+- [2026-12-07 Mon 14:23] [[file:../C1391/index.org][C1391]] — Explicit coefficient primes l=31, 43 certified at p=37 (5487f454c, supervisor replay passed); Fable referee (123b3235d) + round-1 fixes with independent second line enumeration and N-linearity paragraph (839e03e78). Ready to fold into sym5-griffiths-exceptional v0.3.0.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
