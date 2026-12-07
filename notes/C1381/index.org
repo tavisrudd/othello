@@ -1,0 +1,67 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1381
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Supervisor proposal 2026-12-06 after C1379; Tavis approved; absorbs C1377's subgroup-classification step
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:ID: org:01a24e6c-78d8-7141-9a1e-9699ac6a4161
+:ADDED: [2026-12-06 Sun 19:54]
+:END:
+#+title: C1381 — Galois-image route: certificates from the image of Galois for each curve's own parameter; exceptional set as rational points of finitely many modular covers X_H (thin set, possibly cofinite)
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24e6c-78d8-7141-9a1e-969812e290b3
+:ADDED: [2026-12-06 Sun 19:54]
+:END:
+
+Galois-image route: certificates from the image of Galois for each curve's own parameter; exceptional set as rational points of finitely many modular covers X_H (thin set, possibly cofinite)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24e6c-78d8-7141-9a1e-9697dd902c84
+:ADDED: [2026-12-06 Sun 19:54]
+:END:
+
+Mechanism: prop:chebotarev in sym5-griffiths-density uses Frobenius at 23 only
+as a witness that the Galois group of M contains an element meeting the five
+certificate conditions. Run the argument with each curve's own parameter w_E
+(J_3(w_E) = j(E)): if the Galois image contains such an element, Chebotarev
+gives a positive density of primes p with (p, w_E mod p) a certificate for E,
+with no per-prime computation. C1377: geometric monodromy of the mod-7 AJ
+torsor is V ⋊ SL_2(F_7); the 23 certificate is the seed showing the torsor is
+nontrivial. Exceptional curves: image inside an avoiding subgroup H, i.e.
+rational points of finitely many X_H. Conjugate markings (C1379) remove the
+last known genus-0 obstruction (j = 1728 - 3v^2).
+
+Allowed paths: notes/C1381/ only (scouting; no paper edits). Inputs
+(read-only): papers/sym5-griffiths-density/, notes/C1377/, notes/C1378/,
+notes/C1379/report.md.
+
+Gate (scouting task): (1) each certificate condition written as a subset of
+an explicit image group G (levels 2, 3, 7, the affine AJ part, the quadratic
+characters), with a proof or a stated gap that it is a Chebotarev condition
+for w_E at all but finitely many p (cycle condition included); (2) the
+maximal subgroups of G avoiding the certificate subset, with the genus of
+each X_H and known rational-point status, as a committed reproducible bundle
+(Ergodis first; GAP/Sage only with the reason recorded); (3) a verdict: thin
+set, cofinite, or blocked (name the obstruction); (4) fresh Fable red team
+with no blocking defect. Paper work is a later card. Queued behind C1379.
+
+* TODO Galois-image route: certificates from the image of Galois for each curve's own parameter; exceptional set as rational points of finitely many modular covers X_H (thin set, possibly cofinite)
+:PROPERTIES:
+:ID: org:01a24e6c-78d7-7508-a262-40f72499e1dc
+:ADDED: [2026-12-06 Sun 19:54]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
