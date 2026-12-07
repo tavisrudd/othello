@@ -7,7 +7,7 @@
 \\ A rational letter over a rational w gives a rational root of F_w (the theta_e are distinct when
 \\ the u_i are nonzero and pairwise not +-equal).  Changing the sign of rho maps X to -X.
 \\ Searched domain: w = a/b, 1 <= b <= B, |a| <= B, gcd(a, b) = 1, outside the excluded set below.
-\\ Run: gp -q notes/C1392/bundle/lettersearch.gp
+\\ Run (from this directory): gp -q lettersearch.gp
 B = 2000;
 q = h^2+9*h+27; yh = h*q;
 J3(t) = (t+27)*(t+3)^3/t;

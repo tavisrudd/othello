@@ -1,0 +1,12 @@
+Source: GitHub repository AndrewVSutherland/ell-adic-galois-images accompanying
+J. Rouse, A. V. Sutherland, D. Zureick-Brown, "l-adic images of Galois for elliptic curves over Q",
+arXiv:2106.11141 (v6 read), Forum Math. Sigma 10 (2022), Paper No. e62.
+Commit: 66b7084148a4da13b49e0daaa76d88d64d9e085f (committer date 2024-05-15), the head of branch
+main when fetched on 2026-12-07.
+Files (fetched unchanged on 2026-12-07 from
+https://raw.githubusercontent.com/AndrewVSutherland/ell-adic-galois-images/66b7084148a4da13b49e0daaa76d88d64d9e085f/<path>):
+  gl2_3adic.txt     <- groups/gl2_3adic.txt   (open subgroups of GL2(Z_3) with surjective determinant)
+  gl2data.m         <- groups/gl2data.m       (record format of the data files; read for field meanings)
+  groups-README.md  <- groups/README.md
+  repo-README.md    <- README.md
+SHA-256 of each file: SHA256SUMS in this directory.

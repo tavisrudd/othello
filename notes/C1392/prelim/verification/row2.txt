@@ -1,0 +1,6 @@
+ok Gamma model rebuilt: |Gamma| = 165888, kernel of the action on the C_9 = M_sib
+(a) 9.27.0.1: index 27, meet with SL_2(Z/9) of order 24, meeting the kernel of reduction mod 3 in 1 element(s)
+    printed generators of the preprint generate a group of order 648; with T~ transposed: 24
+(b) Ht_2 lies in a conjugate of 9.27.0.1: true
+(c) Ht_2 lies in a conjugate of 3.3.0.1: true
+done

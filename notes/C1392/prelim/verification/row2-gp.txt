@@ -1,0 +1,4 @@
+(1) j-map of 9.27.0.1 equals Elkies' f: 1; f(1/0) = 4374, f(0) = -44789760, f(-2) = 419904
+(2) j-map of 3.3.0.1: t^3
+(3) identity: 1; f / (3(2x^3+3x^2-3x-5)) is a cube in Q(x): 1
+done

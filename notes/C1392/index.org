@@ -86,7 +86,7 @@ the table of thm:avoiders) on the twelve C_9; X_{H_r M_sib} = X_{Ht_r}.
 | Row | abs H | Ht (RSZB label) | genus | X_Ht(Q)                        | verdict, non-CM E/Q                   | input                       |
 |-----+-------+-----------------+-------+--------------------------------+---------------------------------------+-----------------------------|
 |   1 |   648 | 1.1.0.1         |     0 | every j                        | open; invisible at level 9            | none applies                |
-|   2 |   128 | 9.81.1.1        |     1 | empty                          | no rational point                     | Elkies via RSZB §1 item 11  |
+|   2 |   128 | 9.81.1.1        |     1 | j = 0 only (non-CM: none)      | none (CM only)                        | Elkies §§1-3, first-hand    |
 |   3 |    48 | 9.54.1.1        |     1 | cusp, CM 8000, CM -32768       | none                                  | RSZB §8.1                   |
 |   4 |   864 | 3.12.0.1        |     0 | infinite                       | open; through letters curve, genus 3  | Cor 1.3.1 does not exclude  |
 |   5 |   576 | 9.36.1.1        |     1 | finite                         | none                                  | RSZB Cor 1.3.1              |
@@ -99,17 +99,25 @@ comes from X_{H_1}, X_{H_4}, X_{H_7} only; j(X_{H_4}(Q)) lies in
 j(X_S3(Q)), j(X_{H_7}(Q)) in j(Y(Q)). Bounded checks: Y(Q) has only its 8
 cusp/CM points with h-height <= 10^6; the letters curve has one rational
 point for w-height <= 2000 (w = -729/35, j = 71991296/42875, not CM), and
-that j is not exceptional (Frobenius at 47 in C).
-Imports: RSZB arXiv:2106.11141 Cor 1.3.1, §1 item 11 (Elkies
-arXiv:math/0612734, secondary only), §8.1, §8.3 (partial read; cache key
-arXiv:2106.11141, sha256 7b1ada85...927a); data repo commit
+Frobenius at 47 lies in C, so that j is the image of a rational point of
+no X_{H_r}; its membership in Sigma through the explicit part of Sigma^(3)
+or the level-l sets is unchecked.
+Imports: RSZB arXiv:2106.11141v6 (Forum Math. Sigma 10 (2022) e62, per the
+arXiv abstract page) Cor 1.3.1, §4 item 11, §8.1, §8.3 (partial read: §1.1
+Thm 1.1.6, Def 1.1.2, Table 1 label list, §1.3 Cor 1.3.1, §4 items 10-14,
+§8.1-8.3; cache key arXiv:2106.11141, sha256 7b1ada85...927a); Elkies
+arXiv:math/0612734v1, full text (all 8 pages; cache key arXiv:math/0612734,
+sha256 3da8cfeb159ed062856dd1a572a3ea1a7174cb1dc2db415290e752809597924a);
+data repo commit
 66b7084148a4da13b49e0daaa76d88d64d9e085f, groups/gl2_3adic.txt.
 GAP 4.15.1 (Ergodis has no permutation/matrix-group machinery: subgroup
 lattices, subgroup conjugacy, coset actions); PARI/GP 2.17.3 for the point
 searches (hyperellratpoints, factorization over Q), also outside Ergodis.
-Bundle: notes/C1392/bundle/ (SHA256SUMS; replay.sh, about 4 minutes);
-data: notes/C1392/rszb-data/ (SHA256SUMS). Preliminary note:
-notes/C1392/prelim/level3-rszb.tex (4 pages).
+Bundle (self-contained, ships with the note): notes/C1392/prelim/verification/
+(SHA256SUMS; replay.sh, about 4 minutes, runs from that directory alone);
+inputs in verification/rszb-data/ and verification/level3-inputs/, each with
+SHA256SUMS and PROVENANCE.txt. Preliminary note:
+notes/C1392/prelim/level3-rszb.tex (5 pages).
 Mystery ledger: (1) row 1, H_1 a complement to M_sib, maximal in Gamma,
 no intermediate curve: open, needs another method; (2) Y(Q) beyond the 8
 known points: open, needs rank bound + Chabauty (Magma-class); (3) why
@@ -118,3 +126,33 @@ for Sigma; (4) row 4's two genus-3 overgroups are the two letter
 stabilizers: settled; (5) rows 5, 6 fall to Cor 1.3.1 despite genus 1, 4
 targets: settled (Ht mod 3 fixes a line).
 Red team: not run by this worker (supervisor's).
+
+** Review feedback round 1 addressed (claude-c1392, 2026-12-07)
+:PROPERTIES:
+:ID: org:01a2523a-7bb8-76a5-a460-6545ef971226
+:ADDED: [2026-12-07 Mon 13:38]
+:END:
+
+Red team notes/C1392/redteam-fable.md, defects D1-D11:
+- D1: "not exceptional" removed (note and card); Sigma membership via the
+  other components stated as unchecked.
+- D2: bundle moved to notes/C1392/prelim/verification/; note cites
+  verification/<file> with SHA-256; avoider generators copied into
+  verification/level3-inputs/ (hashes match the source package);
+  replay.sh runs from the bundle alone; rszb3.txt, jtest.txt, ysearch.txt,
+  lettersearch.txt byte-identical (inputs.g changed only in its header
+  comment).
+- D3: letter and X_{S_3} defined in the note (Definition, pointing to
+  Lemmas 6.3(2) and 7.1 of the source paper); explicit model F(w, X) with
+  exact check (lettermodel.gp: polynomial identity, exact traces and norm,
+  irreducibility via F(1, X)).
+- D4: Elkies fetched into the lit cache and read in full; row 2 now rests
+  on Elkies first-hand plus row2.g / row2.gp (Ht_2 lies in conjugates of
+  9.27.0.1 and 3.3.0.1; 9.27.0.1 meets SL_2(Z/9) in a lift of SL_2(F_3);
+  the RSZB j-map of 9.27.0.1 equals Elkies' f exactly) and the 3-adic
+  lemma proved in the note. Incidental: the generators printed in Elkies §1
+  generate a group of order 648; with T~ transposed, order 24 (misprint).
+- D5-D11: §4 locator; [Exc] DOI 10.5281/zenodo.24942644, RSZB v6 and journal
+  reference; Corollary proof; abstract wording; caption; adjugate identity
+  g^T = det(g) J g^{-1} J^{-1}; rszb-data/PROVENANCE.txt.
+

@@ -1,9 +1,9 @@
 \\ C1392 ysearch.gp: bounded search for rational points on the sheet curve Y : z^2 = P8(h)
 \\ (genus 3, hyperelliptic; the curve X_K through which row 7 of the avoider table factors).
 \\ P8 is recomputed from the definition of D(h) in
-\\ papers/sym5-griffiths-exceptional/verification/level3/sheets.gp and compared with its printed value.
+\\ sheets.gp of the verification package of the source paper (Lemma 6.2) and compared with its printed value.
 \\ Searched domain: h = a/b with |a|, |b| <= B (hyperellratpoints), plus the two points at infinity.
-\\ Run: gp -q -D parisizemax=2G notes/C1392/bundle/ysearch.gp
+\\ Run (from this directory): gp -q -D parisizemax=2G ysearch.gp
 B = 10^6;
 q = h^2+9*h+27; xh = h^3/q; yh = h*q;
 J1(t) = (t+27)*(t+243)^3/t^3;

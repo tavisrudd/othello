@@ -4,7 +4,7 @@
 \\ (Then Frob_p fixes the line w, fixes exactly one C_9 over it, exchanges its two sheets and swaps the
 \\ other two C_9: an element of C.)  Also prints the factorization pattern of P_j over Q and the
 \\ number of rational cyclic subgroups of order 9 (rational roots of J_3(y(h)) = j).
-\\ Run: gp -q notes/C1392/bundle/jtest.gp
+\\ Run (from this directory): gp -q jtest.gp
 P8 = 25*h^8 + 4320*h^7 + 671436*h^6 + 6135264*h^5 + 36221094*h^4 + 165652128*h^3 + 489476844*h^2 + 85030560*h + 13286025;
 yh = h^3 + 9*h^2 + 27*h;
 J3(t) = (t+27)*(t+3)^3/t;
