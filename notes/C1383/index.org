@@ -55,9 +55,7 @@ Feeds C1384. Start after C1381 closes.
 :ADDED: [2026-12-06 Sun 21:57]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Work as defined under Scope and gate above; the stopping condition is that gate.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
