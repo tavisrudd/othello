@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1381
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Supervisor proposal 2026-12-06 after C1379; Tavis approved; absorbs C1377's subgroup-classification step
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-06 Sun 20:41]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+- Card state STARTED → DONE [2026-12-06 Sun 22:07]
+  Note: Theorem C: own-parameter certificates via Galois image; exceptional set finite outside X_s^+(3), X_0(7), X_s^+(7), X_ns^+(7) (report.md, repairs.md 6ed0073b6); Fable red team + repair check: no blocking defect; conditional on C1377 torsor imports (C1383); paper C1384
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
@@ -75,9 +79,10 @@ with no blocking defect. Paper work is a later card. Queued behind C1379.
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Scouting per Scope and gate. Result: notes/C1381/report.md (beee4d205), Fable
+red team notes/C1381/redteam-fable.md, repairs notes/C1381/repairs.md
+(6ed0073b6), repair check notes/C1381/repaircheck-fable.md (no blocking
+defect), placement notes/C1381/placement-fable.md. Bundle notes/C1381/bundle/.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.

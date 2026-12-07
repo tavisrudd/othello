@@ -48,6 +48,7 @@
 - [2026-12-06 Sun 19:03] [[file:../C1374/index.org][C1374]] — Galois-module revision released as sym5-griffiths-tower v0.4.0 (mirror 0cab4b1, concept DOI 10.5281/zenodo.24886193)
 - [2026-12-06 Sun 19:03] [[file:../C1375/index.org][C1375]] — sym5-griffiths-density written, three cold-read rounds answered, exported and pushed (mirror ca6a167); conjugate markings continue in C1379
 - [2026-12-06 Sun 20:39] [[file:../C1379/index.org][C1379]] — Conjugate markings, certificate (47,40), j = 1728-3v^2 classes; cold read 1 (Fable) minor revision answered (response-1.md); exported as sym5-griffiths-density v0.5.0 (mirror 35fed11, tag local); summary 295dbce
+- [2026-12-06 Sun 22:07] [[file:../C1381/index.org][C1381]] — Theorem C: own-parameter certificates via Galois image; exceptional set finite outside X_s^+(3), X_0(7), X_s^+(7), X_ns^+(7) (report.md, repairs.md 6ed0073b6); Fable red team + repair check: no blocking defect; conditional on C1377 torsor imports (C1383); paper C1384
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
