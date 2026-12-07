@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1383
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1381 Theorem C + Fable placement assessment (Tavis 2026-12-06: new paper importing only sym5-griffiths-density)
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-06 Sun 22:07]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+- Card state STARTED → DONE [2026-12-06 Sun 23:07]
+  Note: Torsor proved (family class, specialization, monodromy V⋊SL2(F7), local classes, genera); gap 1 closed; exceptional-set theorem: surjective mod-7, exceptions finite ∪ j(X0(7)), j(Xs+(7)), j(Xns+(7)); gaps 2-3 open; regulator-prime route viable. Red team + repair check passed.
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
@@ -49,13 +53,18 @@ committed bundle (Ergodis first; GAP/PARI reason recorded; every SHA256SUMS
 entry tracked); (4) fresh Fable red team with no blocking defect.
 Feeds C1384. Start after C1381 closes.
 
-* TODO Mod-7 Abel-Jacobi torsor of the Fano family: referee-ready proofs (construction, specialization, monodromy, local classes, genus); close the three open gaps for the exceptional families of Theorem C
+* DONE Mod-7 Abel-Jacobi torsor of the Fano family: referee-ready proofs (construction, specialization, monodromy, local classes, genus); close the three open gaps for the exceptional families of Theorem C
 :PROPERTIES:
 :ID: org:01a24edd-2123-7245-8f74-48acabe5ac7d
 :ADDED: [2026-12-06 Sun 21:57]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-06 Sun 23:07] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:END:
 
-Work as defined under Scope and gate above; the stopping condition is that gate.
+Result: notes/C1383/torsor.md (f041f2d5d, repairs b01009eba), bundle notes/C1383/bundle/, Fable red team notes/C1383/redteam-fable.md, repair check notes/C1383/repaircheck-fable.md (no blocking defect). Gap 1 closed (two proofs incl. the affine monodromy gonality bound); gaps 2-3 stated exactly; regulator-prime route assessed viable (ℓ ≡ 3 mod 4, six obligations).
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.

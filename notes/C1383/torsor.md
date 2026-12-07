@@ -1022,3 +1022,9 @@ it is fixed:
 Not changed: items 1–5 and Lemmas 7.1–7.2, Prop. 7.3, Cor. 7.4, Prop. 7.5, which the red team found
 correct. Theorem C′ and Consequence (a′) are unchanged in statement; their support now includes the
 §7.1 genus table.
+
+## Errata (repair check, 2026-12-06)
+
+- §7.4, congruence paragraph: D_K has index ≤ 4 in F_ℓ^×, 6-smooth (index 3 occurs for cubic w), not "a power of 2"; the conclusion is unchanged.
+- Fact (C): lem:transport gives compatibility of the cycle class with correspondences, not the composition law; the law is standard (projection formula and base change) and needs a one-line proof or direct reference in the paper.
+- Stichtenoth theorem number (§6) to confirm before print.
