@@ -1,0 +1,73 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1393
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1390 target 1-2; C1389 stage 0 settled the nonvanishing input; Tavis 2026-12-07 yes
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:ID: org:01a2520b-4f88-74ac-b870-3544df942970
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-07 Mon 12:47]
+  Note: Claude sub-agent
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:END:
+#+title: C1393 — E^3: infinite-dimensional Griffiths group (and infinite Chow group mod l) for all but finitely many rational j, from S4-quartic Ceresa cycles and 2-isogeny towers
+#+date: 2026-12-07
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2520b-4f88-74ac-b870-3543a871e48e
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+
+E^3: infinite-dimensional Griffiths group (and infinite Chow group mod l) for all but finitely many rational j, from S4-quartic Ceresa cycles and 2-isogeny towers
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2520b-4f88-74ac-b870-354256cae8e2
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+
+Target theorem: for all but finitely many rational j, the rational
+Griffiths group of curves on E^3 over Qbar is infinite-dimensional (and,
+second, CH^2(E^3_Qbar)/l infinite for ordinary l in 5..17). Inputs:
+notes/C1390/report.md (target rows 1-2), notes/C1389/2026-12-07-c1389-stage0.md
+(nonvanishing input: Cadoret Cor 4.4.2 + SS or BST/Schoen; BST curve
+2-isogenous to E_t; the BST-to-C^3 cycle constant open), notes/C1388/ (S4
+family, torsor Sym^3 E_t[l] ⋊ SL_2(F_l)), SS arXiv:2612.00336 §13 (2-isogeny
+towers, Nori twist lemma).
+Stage 0 (scouting, this card's first gate): (1) the reduction from rational
+j to Legendre parameters of degree <= 6 and what cofinite in j requires;
+(2) the crater-return / sign conditions at 2-power level as subgroups, with
+a small exact search for avoiders and the genus of each cover (decides
+cofinite vs cofinite outside explicit families); (3) the BST normalization
+constant; (4) forward-citation check of both SS preprints (OpenAlex,
+DataCite, Semantic Scholar) and zbMATH if reachable; (5) verdict and the
+proof map of the theorem. Ergodis first; GAP/Sage with recorded reason.
+Allowed paths: notes/C1393/ only. Gate: report + committed bundle; fresh
+Fable red team; any paper waits on Tavis.
+
+* TODO E^3: infinite-dimensional Griffiths group (and infinite Chow group mod l) for all but finitely many rational j, from S4-quartic Ceresa cycles and 2-isogeny towers
+:PROPERTIES:
+:ID: org:01a2520b-4f88-74ac-b870-35411a80d75a
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+
+Work as defined under Scope and gate; the stopping condition is that gate.
+Focus (Tavis 2026-12-07): the mathematics, plus a preliminary note fit to
+stamp a DOI quickly. The note is a short LaTeX manuscript in
+notes/C1393/prelim/ (statement, proof or proof sketch with exact status
+labels, certificates cited by bundle path and SHA-256): written to
+papers/style-guide.md (read completely first), AI assistance disclosure
+copied verbatim from papers/sym5-griffiths-density, never edited; no process
+details. Promotion to papers/ and any mirror/Zenodo step are the
+supervisor's and Tavis's, not this card's.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

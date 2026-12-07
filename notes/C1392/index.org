@@ -1,0 +1,70 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1392
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1390 upgrade 2; Tavis 2026-12-07 yes
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:ID: org:01a2520b-4f56-714a-8ff4-6537ed0e22d3
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-07 Mon 12:47]
+  Note: Claude sub-agent
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:END:
+#+title: C1392 — sym5-griffiths-exceptional open problem 2: test the eight level-3 avoider curves against the Rouse-Sutherland-Zureick-Brown 3-adic image database
+#+date: 2026-12-07
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2520b-4f56-714a-8ff4-6536e5f5049c
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+
+sym5-griffiths-exceptional open problem 2: test the eight level-3 avoider curves against the Rouse-Sutherland-Zureick-Brown 3-adic image database
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2520b-4f56-714a-8ff4-65354e2d38d0
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+
+Target: sym5-griffiths-exceptional open problem 2. Project each of the
+eight level-3 avoider subgroups (committed generators in the paper's
+verification bundle) to the 3-adic image at level 9 or 27 and compare with
+the images that occur for non-CM elliptic curves over Q in the
+Rouse-Sutherland-Zureick-Brown classification (exact reference and data
+version pinned; cite the LMFDB/GitHub data by commit or DOI). For each
+avoider: which rational-point images it contains, hence whether its
+exceptional j are finitely many known points, empty, or open; note the
+sibling-sign coordinates the 3-adic image cannot see.
+GAP for group theory (Ergodis cannot express it; record the reason); data
+fetched once into the literature cache or notes/C1392/ with SHA-256.
+Allowed paths: notes/C1392/ only.
+Gate: committed bundle with replay; a table of the eight avoiders with
+verdicts; statement of what this does to Sigma in Theorem 1.1 (explicit
+partial list of exceptions?); fresh Fable red team.
+
+* TODO sym5-griffiths-exceptional open problem 2: test the eight level-3 avoider curves against the Rouse-Sutherland-Zureick-Brown 3-adic image database
+:PROPERTIES:
+:ID: org:01a2520b-4f56-714a-8ff4-6534247e86d8
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+
+Work as defined under Scope and gate; the stopping condition is that gate.
+Focus (Tavis 2026-12-07): the mathematics, plus a preliminary note fit to
+stamp a DOI quickly. The note is a short LaTeX manuscript in
+notes/C1392/prelim/ (statement, proof or proof sketch with exact status
+labels, certificates cited by bundle path and SHA-256): written to
+papers/style-guide.md (read completely first), AI assistance disclosure
+copied verbatim from papers/sym5-griffiths-density, never edited; no process
+details. Promotion to papers/ and any mirror/Zenodo step are the
+supervisor's and Tavis's, not this card's.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

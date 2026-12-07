@@ -1,0 +1,72 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1391
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1390 upgrade 1; Tavis 2026-12-07 yes
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:ID: org:01a2520b-4f29-764a-95e8-db715551f47a
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-07 Mon 12:47]
+  Note: Claude sub-agent
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:END:
+#+title: C1391 — sym5-griffiths-exceptional open problem 1: explicit coefficient prime for Theorem 1.1 (nonzero local class mod l = 23 or 31)
+#+date: 2026-12-07
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2520b-4f29-764a-95e8-db7070b128e9
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+
+sym5-griffiths-exceptional open problem 1: explicit coefficient prime for Theorem 1.1 (nonzero local class mod l = 23 or 31)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2520b-4f29-764a-95e8-db6fa3c088d7
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+
+Target: sym5-griffiths-exceptional open problem 1 (explicit coefficient
+prime). Theorem 1.1 needs b_l != 0 at one prime l = 3 mod 4, l >= 23, outside
+P_eta; a single nonzero local class mod l suffices. Existing certificates
+(23,9), (47,40) cannot serve (eligible l: 7, 11, 61 and 7, 13, 37, 4597).
+Step 1 (cheap): search good (p, residue) pairs with l | N (N as in
+rem:coefficient-primes of sym5-griffiths-density) for l in {23, 31, 43, ...},
+respecting the appendix assumption p != 1 mod l; rank candidates by cost.
+Step 2: the fixed-line local-class computation over F_l for the best
+candidate, on the scale of the (47,40) certificate; estimate its cost and
+report it to the supervisor BEFORE running anything over ~30 minutes.
+Also check what Theorem 1.1 then needs beyond b_l != 0 (P_eta, image
+conditions) to name l explicitly, and state the resulting theorem.
+Ergodis first (native, Ergodis-Evolve); PARI/Sage only with recorded reason.
+Allowed paths: notes/C1391/ only (no paper edits; a revision card follows).
+Gate: a committed certificate bundle (script, output, replay, SHA256SUMS)
+proving b_l != 0 at an explicit admissible l, or a budget-spent record with
+the searched domain; fresh Fable red team of the certificate argument.
+
+* TODO sym5-griffiths-exceptional open problem 1: explicit coefficient prime for Theorem 1.1 (nonzero local class mod l = 23 or 31)
+:PROPERTIES:
+:ID: org:01a2520b-4f29-764a-95e8-db6e36b936b6
+:ADDED: [2026-12-07 Mon 12:46]
+:END:
+
+Work as defined under Scope and gate; the stopping condition is that gate.
+Focus (Tavis 2026-12-07): the mathematics, plus a preliminary note fit to
+stamp a DOI quickly. The note is a short LaTeX manuscript in
+notes/C1391/prelim/ (statement, proof or proof sketch with exact status
+labels, certificates cited by bundle path and SHA-256): written to
+papers/style-guide.md (read completely first), AI assistance disclosure
+copied verbatim from papers/sym5-griffiths-density, never edited; no process
+details. Promotion to papers/ and any mirror/Zenodo step are the
+supervisor's and Tavis's, not this card's.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
