@@ -128,7 +128,9 @@ As a diagnostic, the abstract should answer:
 
 1. What object or problem is studied?
 2. What is the principal theorem?
-3. What is the mechanism or conceptual advance?
+3. What is the mechanism or conceptual advance? Give it as a short summary,
+   one sentence at most, without proof details; the full mechanism belongs in
+   a proof-map section of the body.
 4. What are the most important consequences or boundaries?
 
 Use exact counts only when they help distinguish the result. Avoid turning the
