@@ -36,13 +36,25 @@
   "pro17_scalar": {
     "scalar_action_on_Sym3_minus1_ok": true
   },
+  "projector_comparison": {
+    "P_comp_sigma23_is_minus_P_ok": true,
+    "P_equals_P_sch_on_H1_tensor3_ok": true,
+    "P_idempotent_ok": true,
+    "P_rank": 4,
+    "P_rank_is_4_ok": true
+  },
   "quartic_and_schoen_maps": {
+    "bst_5_5_formula_match_ok": true,
+    "delta_conjugates_sigma_ok": true,
+    "delta_preserves_F_ok": true,
     "det_x0": "-t*(t - 4)",
     "det_x0_ok": true,
     "det_xyz": "2*(t - 4)**2*(t - 1)",
     "det_xyz_ok": true,
-    "eta_t_2isogeny_ok": true,
+    "eta_t_target_equation_ok": true,
     "grad_matrix_ok": true,
+    "p_bst_homogeneous_ok": true,
+    "pi_t_equals_p_comp_delta_ok": true,
     "pi_t_homogeneous_ok": true,
     "schoen_curve_disc": "-16*t**2*(t - 4)**4*(t - 1)",
     "schoen_curve_disc_ok": true,
@@ -50,7 +62,8 @@
       0,
       1,
       4
-    ]
+    ],
+    "varrho_t_equals_sigma23_varrho_bst_delta_ok": true
   },
   "sibling_cover": {
     "disc_s2_minus_s_plus_1": -3,
@@ -64,5 +77,6 @@
     "seed_u49_survives_Us": true,
     "seed_u49_uprime": "49/48",
     "sibling_rel_ok": true
-  }
+  },
+  "verification_boundary": "Symbolic checks verify algebraic identities (polynomial equations, coordinate compositions, discriminants, resultants, and projector matrices); geometric conclusions (basepoint-freeness, smoothness, isogeny degree, pushforward-cycle multiplicity) and imported arithmetic results are established in the manuscript text."
 }
