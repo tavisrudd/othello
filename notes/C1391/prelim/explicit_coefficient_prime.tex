@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\cA}{\mathcal A}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Griff}{Griff}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\title{An Explicit Coefficient Prime for the Cofinite\\ Symmetric-Fifth Griffiths Theorem}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the Abel--Jacobi class modulo \(31\) of the Fano-surface cycle
+attached to the parameter \(t=3\) on \(X_0(3)\) has nonzero localization at the
+prime \(37\). Consequently the prime \(31\) does not divide the integral Betti
+class of the family of Fano-surface cycles, and the cofinite theorem for the
+symmetric-fifth Griffiths groups of \(E^5\) holds with the explicit coefficient
+prime \(31\). The proof extends the fixed-line computation of the local class
+from coefficients \(\F_7\) to \(\F_\ell\), and checks the resulting finite statement
+by an exact computation over \(\F_{37}\). The same computation gives nonvanishing
+modulo \(43\) at the parameter \(30\). The exceptional set of the cofinite theorem
+remains ineffective, now only through Faltings' theorem.
+\end{abstract}
+
+\section{Introduction}
+Let \(E\) be an elliptic curve over a number field and \(\Pi\) the idempotent
+correspondence selecting \(\Sym^5H^1(E)\) in \(H^5(E^5)\). In
+\emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely
+Many Rational \(j\)-Invariants}~\cite{Exc} it is shown that
+\(\Pi\Griff^3(E^5_k)_\Q\) is infinite-dimensional for \(k=\overline\Q\) and
+\(k=\C\) whenever \(j(E)\in\Q\) lies outside a finite set \(\Sigma\)
+\cite[Theorem~1.1]{Exc}. The proof runs at one coefficient prime
+\(\ell\equiv3\pmod4\), \(\ell\ge23\), outside a finite set \(P_\eta\) of primes
+dividing an integral Betti class \(\eta\); since \(P_\eta\) is not computed, no
+such \(\ell\) was named \cite[Section~13, problem~1]{Exc}. We name one.
+
+Write \(R_t\) for the elliptic curve over \(\Q(t)\) of~\cite[Section~2.1]{Exc},
+with \(j(R_t)=(t+27)(t+3)^3/t\), \(X_t\) for the direct Fano-surface cycle on
+\(R_t^5\), and \(b_{\ell,t}\in H^1(\Q,\cA_\ell(R_t))\) for its \(\ell\)-adic
+Abel--Jacobi class reduced modulo \(\ell\), where
+\(\cA_\ell(R)=\Sym^5R[\ell]\otimes\mu_\ell^{\otimes-2}\). The parameter \(t=3\) is
+admissible, with \(j(R_3)=2160\).
+
+\begin{theorem}\label{thm:local}
+The localization \(\loc_{37}b_{31,3}\in H^1(\Q_{37},\cA_{31}(R_3))\) is nonzero.
+Likewise \(\loc_{37}b_{43,30}\ne0\).
+\end{theorem}
+
+\begin{theorem}\label{thm:explicit}
+The conclusion of~\cite[Theorem~1.1]{Exc} holds with the coefficient prime
+\(\ell=31\): with the finite set
+\(\Sigma_{31}=\Sigma_{\mathrm{CM}}\cup\Sigma^{(3)}\cup N_{31}\cup\bigl(J_3(W_{31})\cap\Q\bigr)\)
+of~\cite[Theorem~10.1]{Exc}, for every \(j\in\Q\setminus\Sigma_{31}\) and every
+\(E/\Q\) with \(j(E)=j\) there are a root \(w\) of \((X+27)(X+3)^3-jX\) and a set
+of primes of positive lower density, each carrying a \(31\)-certificate at a place
+of \(\Q(w)\) of degree one. In particular
+\(\Pi\Griff^3(E'^5_{\overline\Q})_\Q\) and \(\Pi\Griff^3(E'^5_{\C})_\Q\) are
+infinite-dimensional for every elliptic curve \(E'\) over a number field with
+\(j(E')\in\Q\setminus\Sigma_{31}\). The same holds with \(43\) in place of \(31\).
+Moreover \(31,43\notin P_\eta\).
+\end{theorem}
+
+The set \(\Sigma_{31}\) is still not effective: \(\Sigma^{(3)}\), \(N_{31}\) and
+\(W_{31}\) come from rational points, or points of degree at most four, on curves of
+genus at least two, bounded only by Faltings' theorem. What changes is that the
+coefficient prime is explicit, so the second source of ineffectivity named
+in~\cite{Exc}, the uncomputed set \(P_\eta\), no longer enters the theorem. By
+\cite[Remark~10.2]{Exc} the exceptional set may be taken to be
+\(\Sigma_{31}\cap\Sigma_{43}\).
+
+\paragraph{The idea.}
+By~\cite[Theorem~4.6]{Exc} the classes \(b_{\ell,t}\) are the specializations of
+one class \(c_\ell\) on the parameter curve, and by~\cite[Theorem~4.10]{Exc}
+\(c_\ell\ne0\) as soon as one specialization is nonzero. A nonzero
+localization at a single prime of good reduction is therefore enough, and at such a
+prime the local class is the inflation of the class of the reduced cycle over
+\(\F_p\). In \emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost
+All Elliptic Curves over \(\Q\)}~\cite{Den}, Appendix~C, that class is evaluated
+modulo \(7\) against an explicit test class by counting, on the Fano surfaces of
+the reduced cubic threefolds, the lines fixed by Frobenius twisted by the
+\(A_5\)-symmetries of the cubic. Nothing in that argument uses the coefficient prime
+\(7\) beyond three conditions: \(\ell\nmid30\), \(\ell\mid\#R_{\bar t}(\F_p)\) and
+\(p\not\equiv0,1\pmod\ell\). The residues at which the earlier certificates were computed, \(9\) at \(23\)
+and \(40\) at \(47\), can serve only for \(\ell\in\{7,11,61\}\) and
+\(\ell\in\{7,13,37,4597\}\) \cite[Remark~5.3]{Den}, none of them both
+\(\equiv3\pmod4\) and at least \(23\); so a new residue is needed.
+The smallest prime \(p\) at which a residue with rational markings meets the
+conditions for some \(\ell\equiv3\pmod4\), \(\ell\ge23\), is \(p=37\), with
+\(\#R_3(\F_{37})=31\) and \(\#R_{30}(\F_{37})=43\).
+
+\paragraph{Status of the statements.}
+Theorem~\ref{thm:local} is proved below from Proposition~\ref{prop:general}, which
+is the argument of~\cite[Appendix~C]{Den} with \(\F_\ell\) coefficients, and from
+the finite statement Proposition~\ref{prop:finite}, which is certified by an exact
+computation (Section~\ref{sec:evidence}). Theorem~\ref{thm:explicit} then follows
+from results of~\cite{Exc} without further computation.
+
+\section{The local class modulo \texorpdfstring{\(\ell\)}{l}}
+Fix a prime \(p\ge5\), a good residue \(\bar w\in\F_p\) in the sense
+of~\cite[Definition~2.6]{Den} with rational markings \(\pm\bar s\in\F_p\), and put
+\(R=R_{\bar w}\) over \(k=\F_p\). Let \(\ell\) be a prime with
+\begin{equation}\label{eq:conditions}
+ \ell\ge7,\qquad p\ne\ell,\qquad p\not\equiv1\pmod\ell,\qquad \ell\mid\#R(k).
+\end{equation}
+Then Frobenius acts on \(R[\ell]\) with the distinct eigenvalues \(1\) and \(p\), and
+on \(\cA_\ell(R)\) with the eigenvalues \(p^{i-2}\), \(0\le i\le5\), so
+\(H^1(k,\cA_\ell(R))\) contains the coordinate \(i=2\), of type
+\(\bar x^3\bar y^2\) in the notation of~\cite[Section~C.1]{Den}. When the order of
+\(p\) modulo \(\ell\) exceeds three, as for \((p,\ell)=(37,31)\) (order six) and
+\((37,43)\) (also order six), this group is a line.
+
+The data of~\cite[Appendix~C]{Den} are defined verbatim over \(\F_\ell\): the
+homomorphism \(\chi\colon R(k)\to\F_\ell\), the classes \(x,y\), the test class
+\(\vartheta\) and the functional \(\Theta\), the form \(I_0\), the idempotent
+\(\mathsf c\) of \(\F_\ell[A_5]\), the space \(\mathcal L\) of invariant forms, the
+forms \(\mathsf m_{g,i}\) and \(\mathsf D\), and, for the class representatives
+\(h\in\{1,h_2,h_5,h_5',h_3\}\) of~\cite[Proposition~C.9]{Den}, the sums
+\(\sigma_{h,i}\) of the edge values over the lines fixed by \(hF\) and the numbers
+\(b_{g,i}\).
+
+\begin{proposition}\label{prop:general}
+Assume~\eqref{eq:conditions}. Suppose that \(I_0\) is nondegenerate over \(\F_\ell\),
+that \(\dim\mathcal L=3\), that \(\mathsf D\) lies in the span of the forms
+\(\mathsf m_{g,i}\) on \(\mathcal L\), and choose \(v\) with
+\(\sum v_{g,i}\mathsf m_{g,i}=\mathsf D\). Put \(N_{\pm\bar s}=\sum v_{g,i}b_{g,i}\)
+at the two markings. Then
+\[
+ \Theta\bigl([\bar X_{\bar w}]\bigr)=\frac{\gamma^2}{10}\bigl(N_{\bar s}+N_{-\bar s}\bigr)
+\]
+for a nonzero \(\gamma^2\in\F_\ell\). If \(N_{\bar s}+N_{-\bar s}\ne0\), then the
+reduction modulo \(\ell\) of \(\cl_\ell(\bar X_{\bar w})\) is nonzero in
+\(H^1(k,\cA_\ell(R))\).
+\end{proposition}
+
+\begin{proof}
+We follow~\cite[Section~C.1 to the proof of Theorem~C.1]{Den} with \(7\) replaced
+by \(\ell\), and list the steps where the coefficient prime enters.
+
+\emph{The classes \(x\) and \(y\).} The class \(y\) is the unique lift of an
+invariant geometric class because \(H^1(k,\F_\ell(1))=0\), which holds as
+\(p\not\equiv1\pmod\ell\); the same vanishing gives \(F^*y=py\). The class \(x\)
+exists as \(\ell\mid\#R(k)\).
+
+\emph{Cohomology of the Fano surface} \cite[Lemma~C.5]{Den}. The integral
+cohomology of the complex Fano surface is torsion-free for every prime, so its
+reduction modulo \(\ell\) is the cohomology with \(\F_\ell\) coefficients. The
+constant \(\gamma_s=c_s/2\) is a unit of \(\Z_\ell\), as
+\(c_s\in\{\pm1,\pm2,\pm4,\pm8,\pm16\}\) \cite[Lemma~B.5]{Den}, and the Gram
+determinant \((6\gamma_s^5)^2\) of the ten edge classes is a unit for \(\ell\ge5\).
+The isomorphism \(\bigwedge^2H^1\simeq H^2\) modulo \(\ell\) needs the
+nondegeneracy of \(I_0\) over \(\F_\ell\), which is assumed.
+
+\emph{The arithmetic diagonal} \cite[Lemma~C.6]{Den}. The idempotent \(\mathsf c\)
+has denominator \(60\), prime to \(\ell\). As \(\ell\nmid|A_5|\), the group algebra
+\(\F_\ell[A_5]\) is semisimple and the multiplicities of its irreducible modules in
+\(H^j\) are read from Brauer characters, which are the ordinary characters; so
+\(\mathsf c\) kills \(H^0,H^1,H^3,H^4\), \(\mathsf c^*H^2\) contains no copy of
+\(W\), and the vanishing of invariants in the proof holds over \(\F_\ell\).
+
+\emph{Fixed lines and the value} \cite[Lemmas~C.7 and~C.8]{Den}. These do not
+involve \(\ell\) beyond the denominators \(120\) and \(5\), units modulo \(\ell\).
+They give \(\mathsf m_{g,i}(\ell_S)=\gamma_s^2b_{g,i}\) and
+\(\Theta([\bar Z_s])=\tfrac15\mathsf D(\ell_S)=\tfrac15\gamma_s^2N_s\), and
+\(\Theta([\bar X_{\bar w}])=\tfrac12(\Theta([\bar Z_{\bar s}])+\Theta([\bar Z_{-\bar s}]))\).
+
+\emph{The constant.} By~\cite[Lemma~C.11(3)]{Den}, \(c_s^2\) does not depend on
+\(s\), so \(\gamma_{\bar s}^2=\gamma_{-\bar s}^2=:\gamma^2\), a nonzero element of
+\(\F_\ell\). Finally \(\Theta\) factors through the injection
+\(H^1(k,\cA_\ell(R))\hookrightarrow H^6(R^5,\F_\ell(3))\) of~\cite[Section~C.1]{Den},
+so \(\Theta([\bar X_{\bar w}])\ne0\) forces the class to be nonzero.
+\end{proof}
+
+\begin{remark}\label{rem:without-constant}
+Without~\cite[Lemma~C.11]{Den} one knows only that
+\(\gamma_{\pm\bar s}^2\in\{4^{k}:-1\le k\le3\}\). In the two cases below
+\((c\,N_{\bar s}+c'N_{-\bar s})/10\) is nonzero for every pair \(c,c'\) in this set,
+so the conclusion does not depend on that lemma.
+\end{remark}
+
+\begin{proposition}[finite computation]\label{prop:finite}
+Let \((p,\ell,\bar w)\) be \((37,31,3)\) or \((37,43,30)\).
+\begin{enumerate}
+\item \(\bar w\) is a good residue with rational markings, \(\#R_{\bar w}(\F_{37})\)
+  is \(31\), respectively \(43\), and~\eqref{eq:conditions} holds.
+\item Over \(\F_\ell\), \(I_0\) has rank \(45\), \(\dim\mathcal L=3\), the forms
+  \(\mathsf m_{g,i}\) span the dual of \(\mathcal L\), and in particular contain
+  \(\mathsf D\).
+\item On each of the two Fano surfaces the numbers of lines fixed by \(hF\) are
+  \(715,1191,1370,1370,1648\) for \((37,31,3)\) and \(2755,1695,1370,1370,1168\)
+  for \((37,43,30)\), for \(h=1,h_2,h_5,h_5',h_3\), equal to the Lefschetz numbers, and the vectors \((\chi(\sigma_{h,i}))_{0\le i\le4}\) are those of
+  Table~\ref{tab:rows}.
+\item The \(300\) equations \(\mathsf m_{g,i}(\ell)=b_{g,i}\) are solvable at each
+  marking, and \(N_{\bar s}=N_{-\bar s}=N\) with \(N\) as in Table~\ref{tab:rows};
+  in particular \(N_{\bar s}+N_{-\bar s}\ne0\) in \(\F_\ell\).
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\((p,\ell,\bar w)\), \(\bar s\) & \(h_2\) & \(h_5\) & \(h_5'\) & \(h_3\) & \(N\) \\
+\midrule
+\((37,31,3)\), \(15\) & \((7,7,10,10,0)\) & \((12,0,0,0,0)\) & \((28,0,0,0,0)\) & \((27,27,27,0,0)\) & \(24\)\\
+\((37,31,3)\), \(22\) & \((3,3,10,10,0)\) & \((3,0,0,0,0)\) & \((19,0,0,0,0)\) & \((27,27,27,0,0)\) & \(24\)\\
+\((37,43,30)\), \(17\) & \((26,26,28,28,0)\) & \((0,0,0,0,0)\) & \((35,0,0,0,0)\) & \((20,20,20,0,0)\) & \(1\)\\
+\((37,43,30)\), \(20\) & \((2,2,28,28,0)\) & \((8,0,0,0,0)\) & \((0,0,0,0,0)\) & \((20,20,20,0,0)\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\caption{The vectors \((\chi(\sigma_{h,i}))_{0\le i\le4}\in\F_\ell^5\) at the two
+markings \(\bar s\) of \(\bar w\) and the value \(N\) of
+Proposition~\ref{prop:general}. The vector for \(h=1\) is zero. The homomorphism
+\(\chi\) sends \(Q\) to \(c\) when \(eQ=cT\), where \(e\equiv1\pmod\ell\),
+\(e\equiv0\pmod{\#R(\F_p)/\ell}\), and \(T\) is \(e\) times the lexicographically
+first affine point \(G\) with \(eG\ne O\).}
+\label{tab:rows}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Let \((p,\ell,t)=(37,31,3)\) or \((37,43,30)\). By Propositions~\ref{prop:finite}
+and~\ref{prop:general}, the reduction modulo \(\ell\) of
+\(\cl_\ell(\bar X_{\bar t})\) is nonzero. The integer \(t\) is admissible
+\cite[Lemma~2.1]{Exc} and its residue at \(37\) is the good residue \(\bar t\), so
+by~\cite[Lemma~3.4]{Exc} (that is,~\cite[Lemmas~6.1 and~6.2]{Den}) \(\loc_{37}b_{\ell,t}\)
+is the inflation of that reduction, and inflation is injective on \(H^1\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+Let \(\ell\in\{31,43\}\) and \(t\) as above. By~\cite[Theorem~4.6]{Exc},
+\(t^*c_\ell=b_{\ell,t}\), which is nonzero by Theorem~\ref{thm:local}; so
+\(c_\ell\ne0\), and \(b_\ell\ne0\) by~\cite[Theorem~4.10]{Exc}. If \(\ell\) divided
+\(\eta\), then \(\eta\bmod\ell=0\), and by~\cite[Proposition~5.4(3)]{Exc} and the
+bijection \(H^1(U_{\overline\Q},\cA_\ell)\to H^1(U_\C,\cA_\ell)\) used in the proof
+of~\cite[Theorem~5.5]{Exc}, \(b_\ell=0\); so \(\ell\notin P_\eta\). Both primes are
+\(\equiv3\pmod4\) and at least \(23\), so~\cite[Theorem~10.1]{Exc} applies to them.
+Its proof uses \(\ell\notin P_\eta\) only to obtain \(b_\ell\ne0\), and gives the
+stated conclusion with \(\Sigma=\Sigma_\ell\).
+\end{proof}
+
+\section{Evidence and trust boundary}\label{sec:evidence}
+Proposition~\ref{prop:finite} is the output of an exact computation in Python
+integer arithmetic, NumPy integer arrays and SymPy Gr\"obner bases over \(\F_{37}\).
+The program extends the verification package of~\cite[Appendix~C]{Den}
+(directory \texttt{detector-23}) from \((p,\ell)=(23,7)\) to general \((p,\ell)\)
+and reproduces the published vectors and the value \(N=5\) at \((23,7,9)\). The
+line lists are complete: for each \(h\) the search runs over every
+\(\F_{37}\)-point of the twisted form of the cubic threefold and every direction in
+its tangent hyperplane, and the counts equal the Lefschetz numbers of \(hF\). At
+every fixed line all defined expressions for an edge value agree. The value \(N\)
+is recomputed from the printed vectors alone by a second program sharing no code
+with the first, in a different basis of \(\mathcal L\), and the rows at \(\bar s\)
+and \(-\bar s\), which are separate computations, satisfy the swap relation
+of~\cite[Lemma~C.12]{Den} with the sign \(\varepsilon=-1\)
+of~\cite[Corollary~C.13]{Den} and fail it with \(\varepsilon=1\). Under each change of
+the conventions that an implementation could get wrong (\(g\) or \(g^{-1}\) in
+\(\tau_g\), \(p\) or \(p^{-1}\) as the Frobenius scalar on \(y\), \(hg\) or \(gh\) in
+\(b_{g,i}\)) the value stays nonzero. The computation certifies the finite
+statements of Proposition~\ref{prop:finite} and nothing else; the passage from
+them to Theorem~\ref{thm:local} is Proposition~\ref{prop:general} and the cited
+results of~\cite{Den,Exc}.
+
+The certificates, the program that produces them and the independent replay lie in
+the evidence bundle \texttt{notes/C1391/bundle} of the source repository, with
+SHA-256 digests
+\begin{center}\scriptsize
+\begin{tabular}{@{}ll@{}}
+\texttt{cert-37-31-3.json} & \texttt{0f4355c1b26d7da19e8c348a862192cc4c28cda9d26dbdac7921a06107ea1f41}\\
+\texttt{cert-37-43-30.json} & \texttt{d115f81448ad3a3aef68a9508d38ed6c8950d0f792b62746a8b7eb3ecd71fb38}\\
+\texttt{cert.py} & \texttt{f588f75f91782a0e36991131b2c8a72b85219468993fdaae29dd3805b140bb93}
+\end{tabular}
+\end{center}
+and a manifest \texttt{SHA256SUMS} covering every file of the bundle. Each run takes
+about ten minutes on one core.
+
+\section{Remarks}
+The search for residues was restricted to rational markings and to
+\(\ell\mid\#R_{\bar w}(\F_p)\), the case in which the test class of~\cite[Appendix~C]{Den}
+reads a coordinate of the local group. For \(\ell=23\) the smallest admissible
+primes are \(p=37\) and \(p=43\) with conjugate markings and \(p=59\) with rational
+markings. Whether \(P_\eta\) is empty remains open~\cite[Section~13]{Exc}, and so
+does whether the exceptional set of Theorem~\ref{thm:explicit} can be computed.
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{9}
+\bibitem{Den} T.~Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths
+  Groups for Almost All Elliptic Curves over \(\Q\)}, version~0.7.0, 2026,
+  \href{https://doi.org/10.5281/zenodo.24909205}{doi:10.5281/zenodo.24909205}.
+\bibitem{Exc} T.~Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths
+  Groups for All but Finitely Many Rational \(j\)-Invariants}, 2026,
+  \href{https://doi.org/10.5281/zenodo.24942644}{doi:10.5281/zenodo.24942644}.
+\end{thebibliography}
+\end{document}

@@ -52,10 +52,15 @@ Gate: a committed certificate bundle (script, output, replay, SHA256SUMS)
 proving b_l != 0 at an explicit admissible l, or a budget-spent record with
 the searched domain; fresh Fable red team of the certificate argument.
 
-* TODO sym5-griffiths-exceptional open problem 1: explicit coefficient prime for Theorem 1.1 (nonzero local class mod l = 23 or 31)
+* DONE sym5-griffiths-exceptional open problem 1: explicit coefficient prime for Theorem 1.1 (nonzero local class mod l = 23 or 31)
 :PROPERTIES:
 :ID: org:01a2520b-4f29-764a-95e8-db6e36b936b6
 :ADDED: [2026-12-07 Mon 12:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 13:36] \\
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b/agent:a8cad7a95567e9786
 :END:
 
 Work as defined under Scope and gate; the stopping condition is that gate.
@@ -70,3 +75,85 @@ supervisor's and Tavis's, not this card's.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+** Result 2026-12-07 (claude-c1391)
+:PROPERTIES:
+:ID: org:01a25226-eff1-764f-afa9-6c5987004f23
+:ADDED: [2026-12-07 Mon 13:16]
+:END:
+Proved (relative to sym5-griffiths-density App. C generalized to F_l and
+sym5-griffiths-exceptional; finite input certificate-checked):
+loc_37 b_{31,3} != 0 and loc_37 b_{43,30} != 0 (t = 3, j = 2160; t = 30).
+Hence c_31, b_31 != 0, 31 notin P_eta (same for 43), and Theorem 1.1 of
+sym5-griffiths-exceptional holds with explicit l = 31, Sigma = Sigma_31
+(Thm 10.1; Remark 10.2 allows Sigma_31 cap Sigma_43). Remaining
+ineffectivity: Faltings only (Sigma^(3), N_31, W_31). l = 23 not reached:
+no rational-marking residue with 23 | #R for p < 59; conjugate-marking
+candidates (37, 8), (43, {3, 28, 33}).
+
+Method: App. C uses l only via l !| 60, p !== 1 mod l, l | #R(F_p),
+I_0 nondegenerate mod l; Theta([X_bar]) = gamma^2 (N_s + N_-s)/10.
+Search restricted to l | #R (the test class reads only the x^3y^2
+coordinate), not all of l | N. Step-1 candidates (p <= 60, rational
+markings): (31, 37, {3,4,11,36}), (43, 37, 30), (23, 59, six residues).
+
+Bundle notes/C1391/bundle/ (SHA256SUMS covers all files):
+- cert.py driver; a5.py, gf.py byte copies; geometry.py, detector_la.py
+  copies of detector-23 with p, l from the environment (only diff);
+  upstream hashes in upstream-detector-23.sha256.
+- value_replay.py: independent N from printed rows (value_table.py copy),
+  swap check, convention variants.
+- Runs: (37,31,3) N = 24, 24, value 11; (37,43,30) N = 1, 1, value 26;
+  regression (23,7,9) reproduces Prop. C.9 vectors and N = 5. Fixed-line
+  counts = Lefschetz numbers; 0 route mismatches; 0 conjugation
+  conflicts; swap relation eps = -1 only; every gamma^2 pair nonzero;
+  convention variants nonzero (31: 24/27; 43: 1/36).
+- Replay: nix develop "path:$PWD/papers/sym5-griffiths-density#detector"
+  -c bash notes/C1391/bundle/replay.sh   (~25 min, one core; --quick).
+- Tool choice: Ergodis has no finite-field geometry / EC / F_l exterior
+  algebra; paper's Python pipeline generalized. No PARI/Sage.
+- Trust gap: no second independent line enumeration at p = 37
+  (fixed-lines-23/enumerate.py not generalized); Lefschetz counts and
+  multi-route/swap checks stand in.
+
+Preliminary note: notes/C1391/prelim/explicit_coefficient_prime.tex (+pdf);
+disclosure diffed identical to sym5-griffiths-density.
+
+ej+tt / mystery ledger:
+- N_s = N_-s: settled (odd permutation exchanges markings).
+- swap eps = -1 everywhere: settled (density Cor. C.13, geometric sign).
+- m_{g,i} rank 3 on L at l = 31, 43 vs 2 at l = 7: open, minor, not
+  load-bearing (p = 2 mod 7 has order 3; more tau_g coincidences).
+- no #R = 23 residue for p < 37: open, minor, small-sample coincidence.
+- Cheap follow-ups not taken: residues 4, 11, 36 at (37,31) (~9 min
+  each); generalize fixed-lines-23/enumerate.py for an independent line
+  list; l = 23 via conjugate markings (37, 8) after porting conjugate-47/
+  to F_l; (59, rational) l = 23 run ~1.5 h, over the 30-min rule, not run.
+
+** Assessment: integral-cocycle route (Astra, C1393 input section 6)
+:PROPERTIES:
+:ID: org:01a2522f-214f-75ba-ab92-d328e9d28022
+:ADDED: [2026-12-07 Mon 13:25]
+:END:
+Algebra is right: H^1 of the free group pi_1(U(C)) with M_5 = -1 gives
+eta mod l = 0 iff D_i = 2c_i + (M_i - 1)c_5 = 0 mod l for all i (odd l),
+so P_eta = primes dividing the content of the D_i, outside 2, 3, 5 (T is a
+Z[1/30]-lattice) and the comparison unit u (a unit, harmless).
+What integral.tex already gives: eta as a class (Leray image of the Betti
+class of Z = 1/2 h_1*[S] - 1/2 h_2*[S]), torsion-freeness, T = P R^5g_* as
+an explicit summand, and the monodromy M_i (Lemma 4.7: unipotent
+(1 1;0 1), (1 3;0 1), -1, order 6 on H_1, so Sym^5 integrally explicit).
+It gives no cocycle values c_i: these are the monodromy of a lift of the
+normal function, c_i = gamma_i.nu~ - nu~ in T_Z, i.e. the integral periods of
+a bounding 7-chain of the Fano-surface cycle transported around each loop.
+A computation needs: an integral basis of Sym^5 H^1(R_b) at a base point;
+the Abel-Jacobi value of X_t along paths to each puncture (iterated period
+integrals of the edge maps S_s -> R_t, with S_s a surface of general type);
+and rigorous (interval) arithmetic, since numerical integers are not
+evidence. Estimated cost: weeks; high risk (no existing code for AJ of the
+Fano cycles). Cheaper partial version: open problem 1's cusp route
+(restriction to gamma_0, a single rank-one coefficient m_0 from the
+degeneration at s = 0), which bounds P_eta by primes dividing m_0 if
+m_0 != 0. Recommendation: the finite-field route already names 31 and 43;
+a follow-on card for the full P_eta is worthwhile only if "P_eta is empty"
+is wanted as a theorem; start with the cusp coefficient m_0, not all D_i.

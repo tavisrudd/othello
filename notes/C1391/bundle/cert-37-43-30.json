@@ -1,0 +1,391 @@
+{
+ "linear_algebra": {
+  "D_in_span": true,
+  "I0_rank": 45,
+  "dim_L": 3,
+  "rank_m": 3
+ },
+ "markings": {
+  "s=17": {
+   "N": 1,
+   "classes": {
+    "1": {
+     "direct_route_agreement": {
+      "comparisons": 43806,
+      "mismatches": 0
+     },
+     "fixed_lines": 2755,
+     "lefschetz": 2755,
+     "log_sigma": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "routes": {
+      "direct_1": 13000,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 775
+     },
+     "undefined": {
+      "Lw_zero": 0,
+      "meets_l0": 2204,
+      "tangent_to_Q0": 1120
+     }
+    },
+    "h2": {
+     "direct_route_agreement": {
+      "comparisons": 26148,
+      "mismatches": 0
+     },
+     "fixed_lines": 1695,
+     "lefschetz": 1695,
+     "log_sigma": [
+      26,
+      26,
+      28,
+      28,
+      0
+     ],
+     "routes": {
+      "direct_1": 8234,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 241
+     },
+     "undefined": {
+      "Lw_zero": 352,
+      "meets_l0": 372,
+      "tangent_to_Q0": 248
+     }
+    },
+    "h3": {
+     "direct_route_agreement": {
+      "comparisons": 17520,
+      "mismatches": 0
+     },
+     "fixed_lines": 1168,
+     "lefschetz": 1168,
+     "log_sigma": [
+      20,
+      20,
+      20,
+      0,
+      0
+     ],
+     "routes": {
+      "direct_1": 5840,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 0
+     },
+     "undefined": {
+      "Lw_zero": 0,
+      "meets_l0": 0,
+      "tangent_to_Q0": 0
+     }
+    },
+    "h5": {
+     "direct_route_agreement": {
+      "comparisons": 20550,
+      "mismatches": 0
+     },
+     "fixed_lines": 1370,
+     "lefschetz": 1370,
+     "log_sigma": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "routes": {
+      "direct_1": 6850,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 0
+     },
+     "undefined": {
+      "Lw_zero": 0,
+      "meets_l0": 0,
+      "tangent_to_Q0": 0
+     }
+    },
+    "h5p": {
+     "direct_route_agreement": {
+      "comparisons": 20550,
+      "mismatches": 0
+     },
+     "fixed_lines": 1370,
+     "lefschetz": 1370,
+     "log_sigma": [
+      35,
+      0,
+      0,
+      0,
+      0
+     ],
+     "routes": {
+      "direct_1": 6850,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 0
+     },
+     "undefined": {
+      "Lw_zero": 0,
+      "meets_l0": 0,
+      "tangent_to_Q0": 0
+     }
+    }
+   },
+   "conditions": {
+    "Phi": [
+     32,
+     8,
+     23,
+     5
+    ],
+    "Phi_const": 5,
+    "Phi_disc": 4,
+    "R": [
+     18,
+     21
+    ],
+    "R_disc": 9,
+    "k": 14,
+    "m": 12,
+    "ok": true,
+    "s": 17,
+    "s2_plus_3": 33,
+    "t": 30,
+    "theta": 5
+   },
+   "conjugation_conflicts": 0,
+   "equations": 300,
+   "incidence_open_Fp_lines": 2600,
+   "smooth": true,
+   "system_consistent": true
+  },
+  "s=20": {
+   "N": 1,
+   "classes": {
+    "1": {
+     "direct_route_agreement": {
+      "comparisons": 43770,
+      "mismatches": 0
+     },
+     "fixed_lines": 2755,
+     "lefschetz": 2755,
+     "log_sigma": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "routes": {
+      "direct_1": 13000,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 775
+     },
+     "undefined": {
+      "Lw_zero": 0,
+      "meets_l0": 2180,
+      "tangent_to_Q0": 1096
+     }
+    },
+    "h2": {
+     "direct_route_agreement": {
+      "comparisons": 26100,
+      "mismatches": 0
+     },
+     "fixed_lines": 1695,
+     "lefschetz": 1695,
+     "log_sigma": [
+      2,
+      2,
+      28,
+      28,
+      0
+     ],
+     "routes": {
+      "direct_1": 8250,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 225
+     },
+     "undefined": {
+      "Lw_zero": 288,
+      "meets_l0": 372,
+      "tangent_to_Q0": 248
+     }
+    },
+    "h3": {
+     "direct_route_agreement": {
+      "comparisons": 17520,
+      "mismatches": 0
+     },
+     "fixed_lines": 1168,
+     "lefschetz": 1168,
+     "log_sigma": [
+      20,
+      20,
+      20,
+      0,
+      0
+     ],
+     "routes": {
+      "direct_1": 5840,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 0
+     },
+     "undefined": {
+      "Lw_zero": 0,
+      "meets_l0": 0,
+      "tangent_to_Q0": 0
+     }
+    },
+    "h5": {
+     "direct_route_agreement": {
+      "comparisons": 20550,
+      "mismatches": 0
+     },
+     "fixed_lines": 1370,
+     "lefschetz": 1370,
+     "log_sigma": [
+      8,
+      0,
+      0,
+      0,
+      0
+     ],
+     "routes": {
+      "direct_1": 6850,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 0
+     },
+     "undefined": {
+      "Lw_zero": 0,
+      "meets_l0": 0,
+      "tangent_to_Q0": 0
+     }
+    },
+    "h5p": {
+     "direct_route_agreement": {
+      "comparisons": 20550,
+      "mismatches": 0
+     },
+     "fixed_lines": 1370,
+     "lefschetz": 1370,
+     "log_sigma": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "routes": {
+      "direct_1": 6850,
+      "direct_2": 0,
+      "reversed_1": 0,
+      "reversed_2": 0,
+      "triangle": 0
+     },
+     "undefined": {
+      "Lw_zero": 0,
+      "meets_l0": 0,
+      "tangent_to_Q0": 0
+     }
+    }
+   },
+   "conditions": {
+    "Phi": [
+     15,
+     32,
+     24,
+     22
+    ],
+    "Phi_const": 22,
+    "Phi_disc": 28,
+    "R": [
+     18,
+     21
+    ],
+    "R_disc": 9,
+    "k": 4,
+    "m": 4,
+    "ok": true,
+    "s": 20,
+    "s2_plus_3": 33,
+    "t": 30,
+    "theta": 12
+   },
+   "conjugation_conflicts": 0,
+   "equations": 300,
+   "incidence_open_Fp_lines": 2600,
+   "smooth": true,
+   "system_consistent": true
+  }
+ },
+ "setting": {
+  "ell": 43,
+  "ok": true,
+  "ord_p_mod_ell": 6,
+  "order_R": 43,
+  "p": 37,
+  "trace": -5,
+  "w": 30
+ },
+ "theta": {
+  "all_nonzero": true,
+  "equal_gamma_value_over_gamma2": 26,
+  "gamma2_candidates": [
+   1,
+   4,
+   11,
+   16,
+   21
+  ],
+  "values": {
+   "(1,1)": 26,
+   "(1,11)": 27,
+   "(1,16)": 6,
+   "(1,21)": 28,
+   "(1,4)": 22,
+   "(11,1)": 27,
+   "(11,11)": 28,
+   "(11,16)": 7,
+   "(11,21)": 29,
+   "(11,4)": 23,
+   "(16,1)": 6,
+   "(16,11)": 7,
+   "(16,16)": 29,
+   "(16,21)": 8,
+   "(16,4)": 2,
+   "(21,1)": 28,
+   "(21,11)": 29,
+   "(21,16)": 8,
+   "(21,21)": 30,
+   "(21,4)": 24,
+   "(4,1)": 22,
+   "(4,11)": 23,
+   "(4,16)": 2,
+   "(4,21)": 24,
+   "(4,4)": 18
+  }
+ }
+}

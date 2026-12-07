@@ -1,0 +1,126 @@
+{
+ "D_on_basis": [
+  10,
+  0,
+  25
+ ],
+ "N_agrees_with_cert": true,
+ "ell": 31,
+ "p": 37,
+ "rank_basis": 3,
+ "s=15": {
+  "N": 24,
+  "conventions": {
+   "tau:g scalar:p b:gh": 24,
+   "tau:g scalar:p b:hg": 24,
+   "tau:g scalar:p^-1 b:gh": 27,
+   "tau:g scalar:p^-1 b:hg": 27,
+   "tau:g^-1 scalar:p b:gh": 24,
+   "tau:g^-1 scalar:p b:hg": 24,
+   "tau:g^-1 scalar:p^-1 b:gh": 27,
+   "tau:g^-1 scalar:p^-1 b:hg": 27
+  },
+  "kernel": [],
+  "m_rank": 3,
+  "solution_l": [
+   18,
+   14,
+   26
+  ],
+  "v": [
+   {
+    "b": 19,
+    "g": "013254",
+    "i": 0,
+    "m_on_basis": [
+     0,
+     20,
+     15
+    ],
+    "v": 19
+   },
+   {
+    "b": 25,
+    "g": "013254",
+    "i": 2,
+    "m_on_basis": [
+     0,
+     6,
+     18
+    ],
+    "v": 1
+   },
+   {
+    "b": 25,
+    "g": "024153",
+    "i": 0,
+    "m_on_basis": [
+     25,
+     27,
+     18
+    ],
+    "v": 19
+   }
+  ]
+ },
+ "s=22": {
+  "N": 24,
+  "conventions": {
+   "tau:g scalar:p b:gh": 24,
+   "tau:g scalar:p b:hg": 24,
+   "tau:g scalar:p^-1 b:gh": 27,
+   "tau:g scalar:p^-1 b:hg": 27,
+   "tau:g^-1 scalar:p b:gh": 24,
+   "tau:g^-1 scalar:p b:hg": 24,
+   "tau:g^-1 scalar:p^-1 b:gh": 27,
+   "tau:g^-1 scalar:p^-1 b:hg": 27
+  },
+  "kernel": [],
+  "m_rank": 3,
+  "solution_l": [
+   19,
+   9,
+   7
+  ],
+  "v": [
+   {
+    "b": 6,
+    "g": "013254",
+    "i": 0,
+    "m_on_basis": [
+     0,
+     20,
+     15
+    ],
+    "v": 19
+   },
+   {
+    "b": 25,
+    "g": "013254",
+    "i": 2,
+    "m_on_basis": [
+     0,
+     6,
+     18
+    ],
+    "v": 1
+   },
+   {
+    "b": 7,
+    "g": "024153",
+    "i": 0,
+    "m_on_basis": [
+     25,
+     27,
+     18
+    ],
+    "v": 19
+   }
+  ]
+ },
+ "swap": {
+  "-1": true,
+  "1": false
+ },
+ "w": 3
+}
