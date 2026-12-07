@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1385
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Cold read 2 major comment 1 (notes/C1382/coldread-2.md); Tavis 2026-12-06: after the v0.6.0 export
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:ID: org:01a24f1a-a723-7328-85f3-edfc278bab75
+:ADDED: [2026-12-06 Sun 23:04]
+:END:
+#+title: C1385 — sym5-griffiths-density: independent recomputation of the fixed-line vectors (Prop. C.9(3), C.15(3)) in Sage, from the published fixed-line data and from scratch
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24f1a-a723-7328-85f3-edfb39e8fb19
+:ADDED: [2026-12-06 Sun 23:04]
+:END:
+
+sym5-griffiths-density: independent recomputation of the fixed-line vectors (Prop. C.9(3), C.15(3)) in Sage, from the published fixed-line data and from scratch
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24f1a-a723-7328-85f3-edfa2c6ac57a
+:ADDED: [2026-12-06 Sun 23:04]
+:END:
+
+Allowed paths: papers/sym5-griffiths-density/verification/ (new
+independent-recomputation directory, wired into the verification README and
+Appendix A only after Tavis's go-ahead for a paper revision), notes/C1385/.
+Gate: a Sage (nix-provided) program written from the manuscript's
+definitions only, without reading or importing the existing implementations,
+that (1) enumerates the lines fixed by the twisted Frobenius maps at 23 (both
+markings) and 47, (2) computes the edge values and the vectors χ(σ_{h,i}),
+and (3) recomputes N; agreement with Propositions C.9(3), C.15(3) and the
+published fixed-line data, or an exact account of any disagreement. Ergodis
+first for whatever it can express (reason recorded otherwise). Committed
+bundle with replay and SHA256SUMS (every entry tracked). Starts after the
+sym5-griffiths-density v0.6.0 export (Tavis 2026-12-06).
+
+* TODO sym5-griffiths-density: independent recomputation of the fixed-line vectors (Prop. C.9(3), C.15(3)) in Sage, from the published fixed-line data and from scratch
+:PROPERTIES:
+:ID: org:01a24f1a-a723-7328-85f3-edf9922aa710
+:ADDED: [2026-12-06 Sun 23:04]
+:END:
+
+Work as defined under Scope and gate above; the stopping condition is that gate.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
