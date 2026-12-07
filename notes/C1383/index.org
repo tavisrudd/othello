@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1383
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1381 Theorem C + Fable placement assessment (Tavis 2026-12-06: new paper importing only sym5-griffiths-density)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:ID: org:01a24edd-2123-7245-8f74-48af5c35e2c6
+:ADDED: [2026-12-06 Sun 21:57]
+:END:
+#+title: C1383 — Mod-7 Abel-Jacobi torsor of the Fano family: referee-ready proofs (construction, specialization, monodromy, local classes, genus); close the three open gaps for the exceptional families of Theorem C
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24edd-2123-7245-8f74-48ae28b49901
+:ADDED: [2026-12-06 Sun 21:57]
+:END:
+
+Mod-7 Abel-Jacobi torsor of the Fano family: referee-ready proofs (construction, specialization, monodromy, local classes, genus); close the three open gaps for the exceptional families of Theorem C
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24edd-2123-7245-8f74-48ad0696a3ba
+:ADDED: [2026-12-06 Sun 21:57]
+:END:
+
+Inputs (read-only): notes/C1377/ (torsor notes, redteam.md, astra-claims.md,
+compute/), notes/C1381/ (report.md, redteam-fable.md, repairs.md when
+landed, placement-fable.md, bundle/). Allowed paths: notes/C1383/.
+Gate: (1) referee-ready proofs, in notes/C1383/torsor.md, of the family class
+in H^1(U, V) over P^1 - {0, oo, 5, -27} (relative correspondence argument;
+the generic-point edge maps proved here, not imported), specialization at
+admissible points of number fields, geometric monodromy V ⋊ SL_2(F_7), the
+local classes at t = 0, 5, -27, and the genus of the curve of sections, each
+marked proved / imported (non-author literature only) / computed; (2) the
+three open gaps of Theorem C closed or stated exactly as remaining: torsor
+vanishing on quadratic orbits over X_s^+(3), the Borel case at 7, couplings
+of the {2,3}-part with the Cartan character at 7; (3) computations as one
+committed bundle (Ergodis first; GAP/PARI reason recorded; every SHA256SUMS
+entry tracked); (4) fresh Fable red team with no blocking defect.
+Feeds C1384. Start after C1381 closes.
+
+* TODO Mod-7 Abel-Jacobi torsor of the Fano family: referee-ready proofs (construction, specialization, monodromy, local classes, genus); close the three open gaps for the exceptional families of Theorem C
+:PROPERTIES:
+:ID: org:01a24edd-2123-7245-8f74-48acabe5ac7d
+:ADDED: [2026-12-06 Sun 21:57]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
