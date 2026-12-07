@@ -307,6 +307,14 @@ certificate holds for \(\bar w=w\bmod p\), and a curve whose
 property. The local densities are about \(1/p\), and their sum over the
 Chebotarev set diverges.
 
+The prime \(7\) plays no role in the passage from a certificate to infinite
+dimension. Sections~\ref{sec:cycles}--\ref{sec:certificates} work with the
+Abel--Jacobi class in \(H^1(k,\Sym^5T_\ell(-2))\) for any prime
+\(\ell\nmid30\), at primes \(p\ne\ell\), and Theorem~\ref{thm:certificate}
+holds for every such \(\ell\), with the same bound six on the
+\(\ell\)-torsion. The results of this paper use \(\ell=7\), the coefficient
+prime of the two local computations.
+
 \subsection{Proof map}\label{subsec:proof-map}
 The proof runs from one computer-assisted local nonvanishing, at \(23\),
 to the five theorems above; a second, at \(47\), enters only
@@ -327,8 +335,8 @@ cycles (Proposition~\ref{prop:653}).
 
 \paragraph{The local input.}
 Section~\ref{sec:cycles}, with Appendix~\ref{app:fano}, constructs the
-Fano cycles \(X_t\) on \(R_t^5\) and \(B\) on \(E_0^5\) and their \(7\)-adic
-Abel--Jacobi classes in \(H^1(k,T_R)\)~\eqref{eq:aj}.
+Fano cycles \(X_t\) on \(R_t^5\) and \(B\) on \(E_0^5\) and their \(\ell\)-adic
+Abel--Jacobi classes in \(H^1(k,T_R)\)~\eqref{eq:aj}, here with \(\ell=7\).
 Theorem~\ref{thm:cert23} states that \(9\) is a good residue at \(23\) and
 that the class of the reduced Fano cycle \(\bar X_9\) is nonzero modulo
 seven, and Corollary~\ref{cor:loc23} transfers this to the global cycle
@@ -351,9 +359,10 @@ other step is proved in the text or cited from the classical literature.
 
 \paragraph{From a certificate to infinite dimension.}
 Definition~\ref{def:certificate} collects five local conditions at a prime
-\(p\). Theorem~\ref{thm:certificate} (Section~\ref{sec:certificates})
+\(p\), for a coefficient prime \(\ell\nmid30\) with \(p\ne\ell\).
+Theorem~\ref{thm:certificate} (Section~\ref{sec:certificates})
 combines the following statements of Sections~\ref{sec:cycles}
-and~\ref{sec:machinery}.
+and~\ref{sec:machinery}, all proved for every such \(\ell\).
 \begin{itemize}
 \item Lemmas~\ref{lem:transport}, \ref{lem:sign} and~\ref{lem:local-h1}:
   classes move along isogenies; \([-1]\) acts by \(-1\) on a cycle
@@ -364,7 +373,10 @@ and~\ref{sec:machinery}.
   Proposition~\ref{prop:tower-at-p}: under condition~\((\mathrm T)\) a tower
   of \(3\)-isogenies over \(\Q_p\) has one \(\Q_p\)-rational branch at each
   step, and its residues run periodically through a cycle
-  \(\mathcal Z(\bar w)\).
+  \(\mathcal Z(\bar w)\). Condition~\((\mathrm T)\) does not involve
+  \(\ell\); Lemma~\ref{lem:T-at-ell} derives its clause on \(j=1728\) from
+  the Frobenius eigenvalues on the \(\ell\)-torsion when
+  \(\ell\equiv3\pmod4\).
 \item Lemma~\ref{lem:return}, through Lemma~\ref{lem:integral-model} and
   Proposition~\ref{prop:specialization}: at every lift of a good residue the
   local class of the Fano cycle is the inflation of its class at the
@@ -380,7 +392,7 @@ and~\ref{sec:machinery}.
   conjugates of one nonzero class with pairwise distinct characters span an
   absolutely irreducible induced representation of dimension \(3^n\).
 \item Lemmas~\ref{lem:torsion} and~\ref{lem:integral-amplification}: the
-  \(7\)-torsion of \(H^1(L,T_R)\) has \(\F_7\)-dimension at most six for
+  \(\ell\)-torsion of \(H^1(L,T_R)\) has \(\F_\ell\)-dimension at most six for
   every number field \(L\), so the rational class is nonzero once
   \(3^n>6\); Lemma~\ref{lem:aj} turns a nonzero rational Abel--Jacobi class
   into a nonzero Griffiths class, and Lemma~\ref{lem:base-change} passes
@@ -403,8 +415,9 @@ conjugate markings at \(47\), which escape the obstruction of
 Remark~\ref{rem:square-class}.
 
 \paragraph{Density one.}
-What propagates is the class modulo seven, not the certificate:
-Lemma~\ref{lem:frobenius-criterion} makes the nonvanishing of
+From here on \(\ell=7\). What propagates is the class modulo seven, not the
+certificate: Lemma~\ref{lem:frobenius-criterion}, proved for every \(\ell\)
+with Lemma~\ref{lem:frobenius-return}, makes the nonvanishing of
 \(\loc_p(\cl(B)\bmod7)\) a Frobenius condition in a finite Galois
 extension \(\Q_b\) of \(\Q\), and its input at \(23\) is
 Corollary~\ref{cor:loc23}, nonvanishing modulo seven, which is more than
@@ -798,8 +811,8 @@ derivatives; the same data at \(47\); identities, including the isogeny
 residues for \(j=1728-dv^2\)
  & Appendix~\ref{app:evidence}
  & exact computation here, partly with a second route\\
-Torsion bound, towers, sibling sign, separation, certificates, Chebotarev
-step and propagation, sieve
+Torsion bound, towers, sibling sign, separation, certificates (for every
+coefficient prime \(\ell\nmid30\)), Chebotarev step and propagation, sieve
  & Sections~\ref{sec:machinery}--\ref{sec:chebotarev}
  & proved here\\
 \bottomrule
@@ -875,7 +888,8 @@ Propositions~\ref{prop:chebotarev} and~\ref{prop:propagation}, and the
 Chebotarev densities of the sets of good primes are not computed. The
 certificates exhibited are \((23,9)\) and \((47,40)\); every other
 certificate used is obtained from one of them by
-Proposition~\ref{prop:chebotarev} or~\ref{prop:propagation}. Density one is
+Proposition~\ref{prop:chebotarev} or~\ref{prop:propagation}. All of them are
+\(7\)-certificates; no \(\ell\)-certificate with \(\ell\ne7\) is exhibited. Density one is
 proved for the naive height, for the height of \(j\), and in
 Theorems~\ref{thm:relative}, \ref{thm:relative-intro}
 and~\ref{thm:quadratic-family} for the height of \(v\); nothing is

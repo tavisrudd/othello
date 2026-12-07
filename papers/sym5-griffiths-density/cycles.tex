@@ -2,9 +2,17 @@
 This section fixes notation, recalls the cycles of~\cite{RuddSelmer},
 whose construction Appendix~\ref{app:fano} reproduces with proofs, and
 states the certificate at \(23\), which Appendix~\ref{app:certificate}
-proves. Table~\ref{tab:notation} lists the principal symbols. Cycle groups have coefficients in
-\(\Z_{(7)}\), the rationals with denominator prime to \(7\), unless
-rational coefficients are indicated. Tate modules are covariant.
+proves. Table~\ref{tab:notation} lists the principal symbols. Fix a prime
+\(\ell\nmid30\), the \emph{coefficient prime}. The statements of this
+section outside Section~\ref{subsec:c23}, of Sections~\ref{sec:machinery}
+and~\ref{sec:certificates}, Lemma~\ref{lem:fano-projector}, and
+Lemmas~\ref{lem:frobenius-criterion} and~\ref{lem:frobenius-return} hold for
+every such \(\ell\). Section~\ref{subsec:c23}, the rest of
+Sections~\ref{sec:twenty-three}--\ref{sec:653}, and
+Appendix~\ref{app:certificate} take \(\ell=7\). Cycle groups have
+coefficients in \(\Z_{(\ell)}\), the rationals with denominator prime to
+\(\ell\), unless rational coefficients are indicated. Tate modules are
+covariant.
 
 \begin{table}[ht]
 \centering
@@ -13,8 +21,9 @@ rational coefficients are indicated. Tate modules are covariant.
 \toprule
 Symbol & Meaning & Where\\
 \midrule
-\(\Pi\), \(T_R\), \(V_R\) & projector to \(\Sym^5H^1\); \(\Sym^5T_7(R)(-2)\) and \(T_R\otimes\Q_7\) & \S\ref{sec:cycles}\\
-\(\cl(Y)\) & \(7\)-adic Abel--Jacobi class in \(H^1(k,T_R)\) & \eqref{eq:aj}\\
+\(\ell\) & coefficient prime, \(\ell\nmid30\); \(\ell=7\) from Section~\ref{sec:twenty-three} on & \S\ref{sec:cycles}\\
+\(\Pi\), \(T_R\), \(V_R\) & projector to \(\Sym^5H^1\); \(\Sym^5T_\ell(R)(-2)\) and \(T_R\otimes\Q_\ell\) & \S\ref{sec:cycles}\\
+\(\cl(Y)\) & \(\ell\)-adic Abel--Jacobi class in \(H^1(k,T_R)\) & \eqref{eq:aj}\\
 \(R_t,E_t,\phi_t\) & root and quotient models, \(3\)-isogeny \(R_t\to E_t\) & \eqref{eq:root-model}\\
 \(J_3,J_1\) & \(j(R_t)\), \(j(E_t)\) & \S\ref{subsec:fano}\\
 \(s,\theta,\mu\) & marking, \(s^2=t\); \(\theta=6/(s-1)\); \(\mu=\theta^2+3\theta+9\) & \S\ref{subsec:fano}\\
@@ -28,26 +37,26 @@ Symbol & Meaning & Where\\
 \(b,\Q_b\) & \(\cl(B)\bmod7\) and the field cut out by it & \S\ref{sec:chebotarev}\\
 \bottomrule
 \end{tabular}
-\caption{Principal notation. In Appendix~\ref{app:certificate}, \(k=\F_p\), \(F\) is the \(p\)-power map on coordinates, which is the Frobenius endomorphism of \(R=R_{\bar w}\), and \(x,y\) are classes on \(R\). Some letters also have a local meaning: \(s\) is a root of \(Q_J\) outside \(\F_p\) in Proposition~\ref{prop:sibling-sign}; \(\mu\) is the scaling \((X,Y)\mapsto(\mu^2X,\mu^3Y)\) in its proof and the group law in Appendix~\ref{app:certificate}; \(\iota\) is an isomorphism of curves in that proof and an involution of the labels in Appendix~\ref{app:fano}; \(\delta\) is the arithmetic diagonal class in Appendix~\ref{app:certificate}, and \(\delta_{ij}\) the Kronecker symbol; \(\sigma\) is the element of Lemma~\ref{lem:regular}, \(\sigma_1,\sigma_2\) are local sections in the proof of Lemma~\ref{lem:integral-model}, and \(\sigma_{h,i}\) are the fixed-line sums of Appendix~\ref{app:certificate}. The letter \(\ell_0\) is always the base line; the auxiliary prime of Setup~\ref{setup:propagation} is \(\ell'\), and the basis of invariant forms in Appendix~\ref{app:certificate} is \(\mathsf l_0,\mathsf l_1,\mathsf l_2\). Besides the transport characters \(\varepsilon_m\), \(\varepsilon\) denotes the sign of the swap relation in Appendix~\ref{app:certificate}. Further local meanings, each confined to the place named: \(F\) is a number field in the theorems and the \(p\)-power map in Appendix~\ref{app:certificate}; \(f\) is the forward map of Section~\ref{subsec:towers}, a rational function in Section~\ref{subsec:families} and Theorem~\ref{thm:relative-intro}, and \(f_{ij}\) are the edge maps; \(G,H\) are the groups of Setup~\ref{setup:global} and the numerator and denominator of \(f\) in Theorem~\ref{thm:relative-intro}; \(v\) is a place in the theorems on curves over number fields and the parameter in the theorems on families \(j=f(v)\); \(w\) is the parameter \(-729/11\) and also a coordinate in Appendix~\ref{app:fano}; \(S\) is a Fano surface and, in Section~\ref{sec:chebotarev}, a finite set of primes; \(c\) is the level of Setup~\ref{setup:global}, and \(c_s\) the integer of Lemma~\ref{lem:cert-degree}; \(P\) is a point, \(P_j\) a polynomial in Section~\ref{sec:twenty-three}, and \(P(E)\) a \(4\)-form in Appendix~\ref{app:certificate}.}
+\caption{Principal notation. In Appendix~\ref{app:certificate}, \(k=\F_p\), \(F\) is the \(p\)-power map on coordinates, which is the Frobenius endomorphism of \(R=R_{\bar w}\), and \(x,y\) are classes on \(R\). Some letters also have a local meaning: \(s\) is a root of \(Q_J\) outside \(\F_p\) in Proposition~\ref{prop:sibling-sign}; \(\mu\) is the scaling \((X,Y)\mapsto(\mu^2X,\mu^3Y)\) in its proof and the group law in Appendix~\ref{app:certificate}; \(\iota\) is an isomorphism of curves in that proof and an involution of the labels in Appendix~\ref{app:fano}; \(\delta\) is the arithmetic diagonal class in Appendix~\ref{app:certificate}, and \(\delta_{ij}\) the Kronecker symbol; \(\sigma\) is the element of Lemma~\ref{lem:regular}, \(\sigma_1,\sigma_2\) are local sections in the proof of Lemma~\ref{lem:integral-model}, and \(\sigma_{h,i}\) are the fixed-line sums of Appendix~\ref{app:certificate}. The letter \(\ell_0\) is always the base line; the auxiliary prime of Setup~\ref{setup:propagation} is \(\ell'\), and the basis of invariant forms in Appendix~\ref{app:certificate} is \(\mathsf l_0,\mathsf l_1,\mathsf l_2\). Besides the coefficient prime, \(\ell\) denotes a summation prime in the proof of Lemma~\ref{lem:sieve}, an arbitrary prime in Appendix~\ref{app:fano}, and an element of \(\mathcal L\) in Appendix~\ref{app:certificate}. Besides the transport characters \(\varepsilon_m\), \(\varepsilon\) denotes the sign of the swap relation in Appendix~\ref{app:certificate}. Further local meanings, each confined to the place named: \(F\) is a number field in the theorems and the \(p\)-power map in Appendix~\ref{app:certificate}; \(f\) is the forward map of Section~\ref{subsec:towers}, a rational function in Section~\ref{subsec:families} and Theorem~\ref{thm:relative-intro}, and \(f_{ij}\) are the edge maps; \(G,H\) are the groups of Setup~\ref{setup:global} and the numerator and denominator of \(f\) in Theorem~\ref{thm:relative-intro}; \(v\) is a place in the theorems on curves over number fields and the parameter in the theorems on families \(j=f(v)\); \(w\) is the parameter \(-729/11\) and also a coordinate in Appendix~\ref{app:fano}; \(S\) is a Fano surface and, in Section~\ref{sec:chebotarev}, a finite set of primes; \(c\) is the level of Setup~\ref{setup:global}, and \(c_s\) the integer of Lemma~\ref{lem:cert-degree}; \(P\) is a point, \(P_j\) a polynomial in Section~\ref{sec:twenty-three}, and \(P(E)\) a \(4\)-form in Appendix~\ref{app:certificate}.}
 \label{tab:notation}
 \end{table}
 
 \subsection{The projector and Abel--Jacobi classes}
 For an elliptic curve \(R\) with origin \(O\) over a field \(k\) of
-characteristic different from \(7\), put
+characteristic different from \(\ell\), put
 \begin{equation}\label{eq:projector}
  \pi_1=\Delta_R-O\times R-R\times O,\qquad
  \Pi=\Bigl(\frac1{120}\sum_{\varpi\in\mathfrak S_5}\operatorname{sgn}(\varpi)\varpi\Bigr)
      \circ\pi_1^{\otimes5},
 \end{equation}
-a self-transpose idempotent correspondence on \(R^5\) over \(\Z_{(7)}\).
-Write \(T_R=\Sym^5T_7(R)(-2)\) and \(V_R=T_R\otimes\Q_7\). The projector
+a self-transpose idempotent correspondence on \(R^5\) over \(\Z_{(\ell)}\).
+Write \(T_R=\Sym^5T_\ell(R)(-2)\) and \(V_R=T_R\otimes\Q_\ell\). The projector
 kills every geometric cohomological degree except five, where it cuts out
 \(\Sym^5H^1\); for a codimension-three cycle \(Y\) over \(k\) the cycle
-\(\Pi Y\) is homologically trivial and its continuous \(7\)-adic cycle
+\(\Pi Y\) is homologically trivial and its continuous \(\ell\)-adic cycle
 class~\cite[(3.23) and Remark~(6.15)(c)]{Jannsen} lies in
 \begin{equation}\label{eq:aj}
- \Pi H^6(R^5,\Z_7(3))=H^1(k,T_R)
+ \Pi H^6(R^5,\Z_\ell(3))=H^1(k,T_R)
 \end{equation}
 (Lemma~\ref{lem:fano-projector}). We write \(\cl(Y)\)
 for this class when \(Y=\Pi Y\), and call its image in \(H^1(k,V_R)\) the
@@ -55,10 +64,10 @@ rational class.
 
 \begin{lemma}\label{lem:transport}\coverage{absent}\imports{cycleclass}
 Let \(\psi:R\to R'\) be an isogeny of elliptic curves over a field \(k\)
-of characteristic different from \(7\) and \(Y=\Pi Y\) a codimension-three
+of characteristic different from \(\ell\) and \(Y=\Pi Y\) a codimension-three
 cycle on \(R^5\). Then \(\cl(\Pi(\psi^{\times5})_*Y)=\psi_*\cl(Y)\) in
 \(H^1(k,T_{R'})\), where \(\psi_*\) is \(\Sym^5\) of the map of Tate
-modules; it is an isomorphism of lattices if \(7\nmid\deg\psi\). If
+modules; it is an isomorphism of lattices if \(\ell\nmid\deg\psi\). If
 \(\psi\) is an isomorphism, \(\Pi(\psi^{\times5})_*Y=(\psi^{\times5})_*Y\).
 \end{lemma}
 \begin{proof}
@@ -73,7 +82,7 @@ On geometric cohomology \((\psi^{\times5})_*\) preserves the K\"unneth type
 of each factor and commutes with permutations, hence with \(\Pi\), and it
 acts on \(\Sym^5H^1\) as \(\Sym^5\) of \(\psi_*\) on Tate modules. Since
 \(\psi\widehat\psi=\deg\psi\), the map \(\psi_*\) is invertible on
-\(T_7\) when \(7\nmid\deg\psi\). An isomorphism carries diagonals, zero
+\(T_\ell\) when \(\ell\nmid\deg\psi\). An isomorphism carries diagonals, zero
 sections and permutations of \(R^5\) to those of \(R'^5\), so it commutes
 with \(\Pi\) as a correspondence. For an isogeny of degree greater than
 one the commutation with \(\Pi\) is used only on cohomology, which is why
@@ -83,7 +92,7 @@ one the commutation with \(\Pi\) is used only on cohomology, which is why
 \begin{lemma}\label{lem:sign}\coverage{absent}\imports{seesaw}
 Let \(R\) be an elliptic curve over an algebraically closed field of
 characteristic zero and \(Y=\Pi Y\) a codimension-three cycle on \(R^5\).
-Then \(([-1]^{\times5})_*Y=-Y\) in \(\mathrm{CH}^3(R^5)\otimes\Z_{(7)}\).
+Then \(([-1]^{\times5})_*Y=-Y\) in \(\mathrm{CH}^3(R^5)\otimes\Z_{(\ell)}\).
 \end{lemma}
 \begin{proof}
 On \(R\times R\) let \(\mathcal M\) be the line bundle of the divisor
@@ -104,7 +113,7 @@ theorem~\cite[Theorem~5.16]{MilneAV}, applied over the second factor,
 \end{proof}
 
 \begin{lemma}\label{lem:local-h1}\coverage{absent}\imports{local,nos}
-Let \(L\) be a finite extension of \(\Q_p\), \(p\ne7\), and \(R/L\) an
+Let \(L\) be a finite extension of \(\Q_p\), \(p\ne\ell\), and \(R/L\) an
 elliptic curve with good reduction. Then \(H^0(L,V_R)=H^1(L,V_R)=0\), the
 connecting map gives an isomorphism \((V_R/T_R)^{G_L}\simeq H^1(L,T_R)\),
 and restriction from \(H^1(L,T_R)\) to \(H^1(L',T_R)\) is injective for
@@ -119,9 +128,9 @@ of~\cite[Proposition~4.1(1)]{RuddSelmer}. Let \(I\) be the inertia group.
 In the inflation--restriction sequence
 \(0\to H^1(\F_q,V_R)\to H^1(L,V_R)\to H^1(I,V_R)^{\mathrm{Fr}}\), the first
 term is \(V_R/(\mathrm{Fr}-1)V_R=0\), as \(1\) is not an eigenvalue. A
-continuous homomorphism from \(I\) to a \(\Q_7\)-vector space factors
-through the maximal pro-\(7\) quotient of \(I\), which is \(\Z_7(1)\) as
-\(p\ne7\); so the last term is \(\bigl(V_R(-1)\bigr)^{\mathrm{Fr}}=0\), as
+continuous homomorphism from \(I\) to a \(\Q_\ell\)-vector space factors
+through the maximal pro-\(\ell\) quotient of \(I\), which is \(\Z_\ell(1)\) as
+\(p\ne\ell\); so the last term is \(\bigl(V_R(-1)\bigr)^{\mathrm{Fr}}=0\), as
 \(q\) is not an eigenvalue. Hence \(H^1(L,V_R)=0\). The same holds over
 \(L'\), so the cohomology sequence of \(0\to T_R\to V_R\to V_R/T_R\to0\)
 gives the isomorphisms over \(L\) and \(L'\), and restriction becomes the
@@ -143,8 +152,8 @@ correspondence induces a morphism of Hodge structures
 \(H^1(C_i)(-2)\to\Sym^5H^1(R)\); the target is irreducible under the
 Hodge group \(\mathrm{SL}_2\) of the non-CM curve and has a \((5,0)\)
 part, which the source lacks, so the morphism is zero. By the comparison
-theorem the induced map of \(\Q_7\)-adic cohomology,
-\(H^1(C_{i,\overline\Q},\Q_7)(-2)\to V_R\), is zero; it is a map of
+theorem the induced map of \(\ell\)-adic cohomology,
+\(H^1(C_{i,\overline\Q},\Q_\ell)(-2)\to V_R\), is zero; it is a map of
 \(G_{L'}\)-modules. The rational Abel--Jacobi class of each summand is the
 image under this map of the Kummer class of a degree-zero divisor on
 \(C_i\), so it is zero over \(L'\), and corestriction gives the statement
@@ -155,7 +164,7 @@ is multiplication by \([L':L]\).
 For \(R\) as in Lemma~\ref{lem:aj} and defined over a number field
 \(K\), let \(\mathcal H_R\) be the union of the groups \(H^1(L,V_R)\) over
 number fields \(L\supset K\) in \(\overline\Q\); restriction is injective
-on these groups because its kernel is a \(\Q_7\)-vector space killed by
+on these groups because its kernel is a \(\Q_\ell\)-vector space killed by
 the degree. By Lemma~\ref{lem:aj}, rational classes define a
 \(\Gal(\overline\Q/K)\)-equivariant linear map
 \(\AJ:\Pi\Griff^3(R^5_{\overline\Q})_\Q\to\mathcal H_R\).
@@ -295,11 +304,11 @@ over \(\Q\); these two curves form the isogeny class.
 \begin{proposition}\label{prop:specialization}\coverage{absent}\uses{lem:fano-projector}\imports{basechange,cycleclass}
 Let \(\mathcal O\) be a henselian discrete valuation ring with fraction
 field \(K\) of characteristic zero and finite residue field \(k\) of
-characteristic different from \(7\). Let \(\mathcal R/\mathcal O\) be an
+characteristic different from \(\ell\). Let \(\mathcal R/\mathcal O\) be an
 elliptic curve, and for \(1\le i\le r\) let \(\mathcal S_i\) be smooth
 projective \(\mathcal O\)-schemes with geometrically connected fibres of
 dimension two, \(f_i:\mathcal S_i\to\mathcal R^5\) morphisms, and
-\(\alpha_i\in\Z_{(7)}\). Put \(Y=\Pi\sum_i\alpha_i(f_{i,K})_*[\mathcal S_{i,K}]\) and
+\(\alpha_i\in\Z_{(\ell)}\). Put \(Y=\Pi\sum_i\alpha_i(f_{i,K})_*[\mathcal S_{i,K}]\) and
 \(\overline Y=\Pi\sum_i\alpha_i(f_{i,k})_*[\mathcal S_{i,k}]\), and identify
 \(T_{\mathcal R_K}\) with \(T_{\mathcal R_k}\) by smooth proper base
 change. Then \(\cl(Y)=\operatorname{inf}\cl(\overline Y)\) in
@@ -307,8 +316,8 @@ change. Then \(\cl(Y)=\operatorname{inf}\cl(\overline Y)\) in
 \end{proposition}
 \begin{proof}
 The statement and its proof are those of~\cite[Proposition~3.7]{RuddTower}.
-Fix \(\Lambda=\Z/7^\mu\); all groups below are finite, so the statement
-for \(\Z_7\)-coefficients follows by passing to the limit over \(\mu\).
+Fix \(\Lambda=\Z/\ell^\mu\); all groups below are finite, so the statement
+for \(\Z_\ell\)-coefficients follows by passing to the limit over \(\mu\).
 Put \(X=\mathcal R^5\), smooth and projective over
 \(S=\operatorname{Spec}\mathcal O\) of relative dimension five, and write
 \(X_K,X_k\) for its fibres.
@@ -363,8 +372,8 @@ injective by the inflation--restriction sequence.
 \end{proof}
 
 \subsection{The certificate at 23}\label{subsec:c23}
-The local input at \(23\) is the following statement about the cycle
-\(B\) on \(E_0^5\).
+In this subsection \(\ell=7\). The local input at \(23\) is the following
+statement about the cycle \(B\) on \(E_0^5\).
 \begin{equation}\label{eq:C23}
 \begin{minipage}{0.86\textwidth}
 \emph{Certificate at \(23\).} Over \(\F_{23}\), at both markings

@@ -1,23 +1,31 @@
 \section{Certificates}\label{sec:certificates}
 A certificate collects the local facts at one prime that drive the
-argument.
+argument. It is defined for the coefficient prime \(\ell\nmid30\) of
+Section~\ref{sec:cycles}.
 
 \begin{definition}\label{def:certificate}
-A \emph{certificate} is a pair \((p,\bar w)\) of a prime \(p\) and a
+An \emph{\(\ell\)-certificate} is a pair \((p,\bar w)\) of a prime \(p\) and a
 residue \(\bar w\in\F_p\) such that
 \begin{enumerate}
-\item \(p\ge5\), \(p\ne7\) and \(p\equiv2\pmod3\);
+\item \(p\ge5\), \(p\ne\ell\) and \(p\equiv2\pmod3\);
 \item \(\bar w\) is a good residue (Definition~\ref{def:good-residue});
 \item the trace \(a\) of \(R_{\bar w}\) over \(\F_p\) satisfies
   condition~\((\mathrm T)\) of Section~\ref{subsec:towers};
-\item \(\cl(\bar X_{\bar w})\ne0\) in \(H^1(\F_p,T_{R_{\bar w}})\);
+\item \(\cl(\bar X_{\bar w})\ne0\) in
+  \(H^1(\F_p,T_{R_{\bar w}})\), where \(T_{R_{\bar w}}=\Sym^5T_\ell(R_{\bar w})(-2)\);
 \item if \(\bar u\) is the predecessor of \(\bar w\) on its cycle
   \(\mathcal Z(\bar w)\) under \(f\), which exists by~(2), (3) and
   Proposition~\ref{prop:tower-at-p},
   the two roots \(\bar s\) of \(\bar g_{\bar u}\) outside \(\F_p\) satisfy
   \(\#R_{\bar s}(\F_{p^2})=p^2+1+(a^2-2p)\).
 \end{enumerate}
+A \emph{certificate} is a \(7\)-certificate.
 \end{definition}
+
+Only conditions~(1) and~(4) involve \(\ell\). Condition~(1) implies
+\(p\ne7\), as \(7\equiv1\pmod3\), so Definition~\ref{def:good-residue}
+applies at \(p\); for \(\ell=7\) it reads \(p\ge5\), \(p\ne7\),
+\(p\equiv2\pmod3\).
 
 Condition~(5) says that at the last step before a return to \(\bar w\) the
 sibling branches carry the quadratic twist of the point count of the
@@ -33,7 +41,7 @@ reduction \(\F_p\)-isogenous to \(R_{\bar w}\) and \(j\)-invariant
 \(R_{\bar w}\) or to its quadratic twist, and has trace \(\pm a\).
 
 \begin{theorem}\label{thm:certificate}\coverage{absent}\uses{lem:return,prop:tower-at-p,lem:regular,lem:sign,lem:separation,lem:amplification,lem:integral-amplification,lem:transport,lem:local-h1,lem:aj,lem:base-change}
-Let \((p,\bar w)\) be a certificate with cycle \(\mathcal Z(\bar w)\) of
+Let \((p,\bar w)\) be an \(\ell\)-certificate with cycle \(\mathcal Z(\bar w)\) of
 period \(\nu\). Let \(K\) be a number field, \(v\) a place with \(K_v=\Q_p\),
 and \(t\in K\) a \(v\)-integral parameter whose residue \(\bar t\) lies in
 \(\mathcal Z(\bar w)\) and is not \(5\), such that \(R_t\) has no complex
@@ -44,7 +52,7 @@ the \(3\)-adic image, and \(K^+=K_{c-1}\supset K\). Then for every \(n\ge2\) wit
 \(c-1+n\equiv m_0\pmod\nu\) there are a field \(K'\supset K^+\) of degree
 \(3^n\), a quadratic extension \(\widetilde K'/K'\), and a homologically
 trivial cycle \(\beta=\Pi\beta\) on \(R_t^5\) over \(\widetilde K'\) with
-coefficients in \(\Z_{(7)}\), with the following properties. Let
+coefficients in \(\Z_{(\ell)}\), with the following properties. Let
 \(\varepsilon:G_{K'}\to\{\pm1\}\) have kernel \(G_{\widetilde K'}\) and
 \(U=\Ind_{G_{K'}}^{G_{K^+}}\varepsilon\).
 \begin{enumerate}
@@ -87,7 +95,7 @@ with \(R_t\) through \(\widehat\phi_t\), over \(K\). Put
 \]
 an isogeny of degree \(3^m\) defined over \(\widetilde K'\), and a cycle
 on \(R_t^5\) over \(\widetilde K'\). By Lemma~\ref{lem:return}, applied over \(K_m\)
-at \(P_m\), \(t_m\) is admissible, so \(X_{t_m}\) is defined, and
+at \(P_m\) (\(p\ne\ell\) by condition~(1)), \(t_m\) is admissible, so \(X_{t_m}\) is defined, and
 \(\loc_{P_m}\cl(X_{t_m})=\operatorname{inf}\cl(\bar X_{\bar w})\ne0\) by
 condition~(4) and injectivity of inflation.
 
@@ -96,10 +104,10 @@ defined over \(K_m\), and \(g\iota_m=\iota_m\circ[\varepsilon(g)]\) for
 \(g\in G_{K_m}\), since \([-1]\) commutes with every isomorphism. So
 \(g\beta=\Pi(\psi^{\times5})_*([\varepsilon(g)]^{\times5})_*X_{t_m}
 =\varepsilon(g)\beta\) by Lemma~\ref{lem:sign}, in
-\(\mathrm{CH}^3(R^5_{t,\overline\Q})\otimes\Z_{(7)}\). For the class,
+\(\mathrm{CH}^3(R^5_{t,\overline\Q})\otimes\Z_{(\ell)}\). For the class,
 \(g\cl(\beta)=\cl(\Pi((\psi\circ[\varepsilon(g)])^{\times5})_*X_{t_m})
 =\varepsilon(g)^5\cl(\beta)=\varepsilon(g)\cl(\beta)\) by
-Lemma~\ref{lem:transport}, since \([-1]\) acts on \(\Sym^5T_7\) by
+Lemma~\ref{lem:transport}, since \([-1]\) acts on \(\Sym^5T_\ell\) by
 \((-1)^5\).
 
 \emph{Distinct characters.} By the action of \(H\), the subgroup \(N\)
@@ -115,7 +123,7 @@ Lemma~\ref{lem:amplification} shows that the \(3^n\) characters
 \(\mathfrak P\) be a prime of \(L\) over \(P_m\). Restriction from
 \(\Q_p\) to \(L_{\mathfrak P}\) is injective on \(H^1(-,T_{R_{t_m}})\) by
 Lemma~\ref{lem:local-h1}, and \(\psi_*\) is an isomorphism of lattices as
-\(7\nmid3^m\), so \(\loc_{\mathfrak P}\zeta\ne0\) and \(\zeta\ne0\). The classes
+\(\ell\nmid3^m\), so \(\loc_{\mathfrak P}\zeta\ne0\) and \(\zeta\ne0\). The classes
 \(\tau^i\zeta\) are eigenvectors of \(N\) for the distinct characters
 \(\varepsilon^{\tau^i}\), and \(3^n>6\), so
 Lemma~\ref{lem:integral-amplification} shows that the rational class
@@ -125,7 +133,7 @@ Lemma~\ref{lem:integral-amplification} shows that the rational class
 \emph{The span.} The groups \(G_{K^+}\) and \(G_{K_m}\) act on the
 conjugates of \(\beta\) and of \(\zeta_V\) through \(G\) and \(H\).
 Lemma~\ref{lem:amplification}, applied to \(v=\beta\) over \(\Q\) and to
-\(v=\zeta_V\) over \(\Q_7\), shows that the spans are absolutely irreducible of
+\(v=\zeta_V\) over \(\Q_\ell\), shows that the spans are absolutely irreducible of
 dimension \(3^n\) and isomorphic to \(\Ind_H^G\varepsilon\), whose
 inflation to \(G_{K^+}\) is \(U\). The map \(\AJ\) is
 \(G_{K^+}\)-equivariant and nonzero on the first span, which is

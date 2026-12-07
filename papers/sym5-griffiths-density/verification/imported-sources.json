@@ -4,12 +4,12 @@
     "conventions": [
       {
         "aspect": "Hypothesis",
-        "matched": "The model is a power of an elliptic curve over a henselian discrete valuation ring with residue characteristic different from seven, and the surfaces S_i are smooth and projective over it.",
+        "matched": "The model is a power of an elliptic curve over a henselian discrete valuation ring with residue characteristic different from the coefficient prime ℓ, and the surfaces S_i are smooth and projective over it.",
         "requirement": "Proper base change needs a proper morphism over a henselian base; the trace morphism needs a smooth morphism; local constancy of higher direct images needs smooth and proper."
       },
       {
         "aspect": "Coefficients",
-        "matched": "Λ = Z/7^μ, with 7 invertible on the base.",
+        "matched": "Λ = Z/ℓ^μ for the coefficient prime ℓ, with ℓ invertible on the base.",
         "requirement": "Poincaré duality (Exposé XVIII, Théorème 3.2.5) is stated for a smooth compactifiable morphism and torsion coefficients with n invertible on the base; the trace (Théorème 2.9) for torsion coefficients prime to the residue characteristics."
       }
     ],
@@ -58,12 +58,12 @@
     "conventions": [
       {
         "aspect": "Coordinates",
-        "matched": "Lemma fano-projector and equation aj use H^6(R^5, Z_7(3)) and its Pi-part.",
-        "requirement": "Continuous etale cohomology with Z_7(3) coefficients."
+        "matched": "Lemma fano-projector and equation aj use H^6(R^5, Z_ℓ(3)) and its Pi-part, for the coefficient prime ℓ, ℓ ∤ 30, different from the characteristic of k.",
+        "requirement": "Continuous etale cohomology with Z_ℓ(3) coefficients, ℓ invertible on the base."
       }
     ],
     "pinpoint": "(3.23) and Remark (6.15)(c)",
-    "used": "The continuous 7-adic cycle class of a codimension-three cycle and the Abel-Jacobi image of a homologically trivial one in H^1(k, H^5)."
+    "used": "The continuous ℓ-adic cycle class of a codimension-three cycle and the Abel-Jacobi image of a homologically trivial one in H^1(k, H^5)."
   },
   "cycle-pullback": {
     "citation": "SGA4half",
@@ -87,7 +87,7 @@
     "conventions": [
       {
         "aspect": "Coefficients",
-        "matched": "7-adic coefficients in characteristic 0 or p ≠ 7.",
+        "matched": "ℓ-adic coefficients, for the coefficient prime ℓ, in characteristic 0 or p ≠ ℓ.",
         "requirement": "Coefficients prime to the characteristic, continuous étale cohomology."
       },
       {
@@ -173,7 +173,7 @@
     "conventions": [
       {
         "aspect": "Tate twist",
-        "matched": "Same convention, Section 2.",
+        "matched": "Same convention, Section 2, with T_ℓ for the coefficient prime ℓ in place of T_7; the weight argument does not depend on the prime.",
         "requirement": "Covariant T_7 and the twist (−2)."
       }
     ],
@@ -224,7 +224,7 @@
     "conventions": [
       {
         "aspect": "Hypothesis",
-        "matched": "ℓ = 3 and ℓ = 7 at primes p ≠ 3, 7 of good reduction; in Proposition sibling-sign any ℓ ≠ p.",
+        "matched": "ℓ = 3 at primes p ≥ 5 of good reduction (Lemmas local-tower and separation, Proposition sibling-sign); the coefficient prime ℓ at primes p ≠ ℓ (Lemmas local-h1 and frobenius-criterion).",
         "requirement": "ℓ different from the residue characteristic."
       }
     ],

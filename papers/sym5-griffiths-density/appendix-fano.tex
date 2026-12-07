@@ -428,16 +428,17 @@ Lemma~\ref{lem:integral-model}(3) carries it to the special fibre.
 
 \subsection{The projector and the cycles}
 \begin{lemma}\label{lem:fano-projector}\coverage{absent}\imports{continuous-class}
-Let \(R\) be an elliptic curve over a field \(k\) of characteristic
-different from \(7\), and \(\Pi\) as in~\eqref{eq:projector}.
+Let \(\ell\nmid30\) be a prime, \(R\) an elliptic curve over a field \(k\)
+of characteristic different from \(\ell\), and \(\Pi\) as
+in~\eqref{eq:projector}.
 \begin{enumerate}
 \item \(\Pi\) is an idempotent correspondence with coefficients in
-  \(\Z_{(7)}\), equal to its transpose. It annihilates
-  \(H^j(R^5_{\bar k},\Z_7)\) for \(j\ne5\), and
-  \(\Pi H^5(R^5_{\bar k},\Z_7(3))=T_R\).
+  \(\Z_{(\ell)}\), equal to its transpose. It annihilates
+  \(H^j(R^5_{\bar k},\Z_\ell)\) for \(j\ne5\), and
+  \(\Pi H^5(R^5_{\bar k},\Z_\ell(3))=T_R\).
 \item For a cycle \(Y\) of codimension three on \(R^5\) with coefficients
-  in \(\Z_{(7)}\), \(\Pi Y\) is homologically trivial, and its continuous
-  \(7\)-adic class lies in \(\Pi H^6(R^5,\Z_7(3))=H^1(k,T_R)\).
+  in \(\Z_{(\ell)}\), \(\Pi Y\) is homologically trivial, and its continuous
+  \(\ell\)-adic class lies in \(\Pi H^6(R^5,\Z_\ell(3))=H^1(k,T_R)\).
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -453,16 +454,16 @@ H^5\). A permutation \(\varpi\) of the factors acts on a product of five
 classes of degree one by the permutation of the tensor factors times
 \(\operatorname{sgn}(\varpi)\), so the signed average in~\eqref{eq:projector}
 is the symmetrizer of \(H^1(R_{\bar k})^{\otimes5}\); it commutes with
-\(\pi_1^{\otimes5}\), and its image with \(\Z_7\)-coefficients is the fifth
-symmetric power of the lattice, as \(5!\) is a unit. Finally
-\(H^1(R_{\bar k},\Z_7)=T_7(R)(-1)\) and
-\(\Sym^5(T_7(R)(-1))(3)=T_R\).
+\(\pi_1^{\otimes5}\), and its image with \(\Z_\ell\)-coefficients is the fifth
+symmetric power of the lattice, as \(5!\) is a unit in \(\Z_\ell\) for
+\(\ell\nmid30\). Finally \(H^1(R_{\bar k},\Z_\ell)=T_\ell(R)(-1)\) and
+\(\Sym^5(T_\ell(R)(-1))(3)=T_R\).
 
 (2) The geometric class of \(\Pi Y\) lies in \(\Pi H^6(R^5_{\bar k})=0\).
 The continuous class~\cite[(3.23) and Remark~(6.15)(c)]{Jannsen} lies in
-\(H^6(R^5,\Z_7(3))\), and in its Hochschild--Serre spectral sequence,
+\(H^6(R^5,\Z_\ell(3))\), and in its Hochschild--Serre spectral sequence,
 which is compatible with correspondences, \(\Pi\) kills every row except
-\(b=5\); so \(\Pi H^6(R^5,\Z_7(3))\) is the single term
+\(b=5\); so \(\Pi H^6(R^5,\Z_\ell(3))\) is the single term
 \(H^1(k,\Pi H^5)\).
 \end{proof}
 
@@ -472,7 +473,7 @@ For admissible \(s\) the Fano cycle is
  f_s^\flat=(f_{05},\dots,f_{45})-(f_{05},\dots,f_{45})(\ell_0),
 \]
 a cycle of codimension three on \(R_t^5\) over \(k\) with coefficients in
-\(\Z_{(7)}\). The construction is defined over \(\Q(s)\); so if \(t\) is
+\(\Z[\tfrac1{30}]\subset\Z_{(\ell)}\). The construction is defined over \(\Q(s)\); so if \(t\) is
 not a square in \(k\), the nontrivial automorphism of \(k(s)/k\) carries
 \(Z_s\) to \(Z_{-s}\), and the direct cycle
 \(X_t=\tfrac12\tr_*Z_s\) is defined over \(k\). As \(\Pi\) is an
