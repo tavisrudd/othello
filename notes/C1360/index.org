@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1360
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Fable review 2026-12-05 of the family theorem; Tavis go
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-05 Sat 18:18]
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-07 Mon 13:40]
+  Note: Stage 1 GO (report.org); the Griffiths write-up landed in sym5-griffiths-density and sym5-griffiths-exceptional rather than the family paper; nothing open here (supervisor 2026-12-07)
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
 #+title: C1360 — Griffiths-group independence of the two Fano cycles across the family: does the 176c2 argument modulo algebraic equivalence spread by specialization; feasibility
 #+date: 2026-12-05

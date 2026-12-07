@@ -58,6 +58,7 @@
 - [2026-12-07 Mon 12:21] [[file:../C1388/index.org][C1388]] — Gate met: S4 quartic family viable for Griffiths nonvanishing (bounded degree, cofinite); bundle 35f495dbd replays; Fable red team no blocking defect, corrections D1-D11 carried to C1389
 - [2026-12-07 Mon 12:34] [[file:../C1390/index.org][C1390]] — Survey: notes/C1390/report.md; top target E^3 cofinite Griffiths/Chow mod l; upgrades: explicit coefficient prime, level-3 avoiders vs 3-adic images; prior work Cadoret, BST, Schoen relayed to C1389
 - [2026-12-07 Mon 12:49] [[file:../C1389/index.org][C1389]] — Stage 0: candidate theorem is a corollary (Cadoret 4.4.2 + SS/BST non-torsion + SS Lemma 5.4; Chow level Gao-Zhang 9.4); no paper; remark feeds C1393
+- [2026-12-07 Mon 13:40] [[file:../C1360/index.org][C1360]] — Stage 1 GO (report.org); the Griffiths write-up landed in sym5-griffiths-density and sym5-griffiths-exceptional rather than the family paper; nothing open here (supervisor 2026-12-07)
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
