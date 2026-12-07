@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1388
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Astra (notes/C1384/astra-v010.md); Tavis 2026-12-07: open after sym5-griffiths-exceptional v0.2.0
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :ID: org:01a2517f-97de-704c-a558-054b9bb1b8f9
 :ADDED: [2026-12-07 Mon 10:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-07 Mon 11:52]
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
 #+title: C1388 — Scouting: arithmetic amplification for the genus-three Ceresa cycle (torsor with affine monodromy, local certificate, level-3-style obstructions)
 #+date: 2026-12-07
