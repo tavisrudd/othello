@@ -70,3 +70,7 @@ directed weakening and adds an import.
 - `make detector-check`: exit 0 (about 7 min); all replays reproduced, the paper directory unchanged afterwards.
 - Every `SHA256SUMS` entry under `verification/` is git-tracked.
 - Process-word grep on the .tex files and README: only "drafting" in the AI disclosure.
+
+## Decision (Tavis, 2026-12-07)
+
+- Ledger rows C14 (weakened (G1)) and C17 (lem:T-at-ell used at 7) approved. Removing (G1) entirely: deferred.
