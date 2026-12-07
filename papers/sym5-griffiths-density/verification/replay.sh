@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 here = Path(sys.argv[1])
-for root in (here / 'arithmetic', here / 'detector-23'):
+for root in (here / 'arithmetic', here / 'fixed-lines-23', here / 'detector-23'):
     for line in (root / 'SHA256SUMS').read_text().splitlines():
         digest, name = line.split('  ', 1)
         if Path(name).name != name:
@@ -29,7 +29,9 @@ subprocess.run([sys.executable, '-I', '-B', str(root / 'sibling.py'), '--check']
 output = subprocess.check_output([sys.executable, '-I', '-B', str(root / 'independent.py')])
 if output != (root / 'independent.out').read_bytes():
     raise SystemExit('Independent replay mismatch')
-print('Exact certificate at 23 and independent finite-field replay verified')
+subprocess.run([sys.executable, '-I', '-B', str(here / 'fixed-lines-23' / 'enumerate.py'), '--check'],
+               check=True)
+print('Exact certificate at 23, independent finite-field replay and second fixed-line enumeration verified')
 PY
 if [[ $detector == 1 ]]; then
   bash "$here/detector-23/replay.sh"

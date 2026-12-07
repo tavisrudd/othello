@@ -1,5 +1,6 @@
 \section{Cycles, classes and the input at 23}\label{sec:cycles}
-This section fixes notation, recalls the cycles of~\cite{RuddSelmer}, and
+This section fixes notation, recalls the cycles of~\cite{RuddSelmer},
+whose construction Appendix~\ref{app:fano} reproduces with proofs, and
 states the certificate at \(23\), which Appendix~\ref{app:certificate}
 proves. Table~\ref{tab:notation} lists the principal symbols. Cycle groups have coefficients in
 \(\Z_{(7)}\), the rationals with denominator prime to \(7\), unless
@@ -48,7 +49,7 @@ class~\cite[(3.23) and Remark~(6.15)(c)]{Jannsen} lies in
 \begin{equation}\label{eq:aj}
  \Pi H^6(R^5,\Z_7(3))=H^1(k,T_R)
 \end{equation}
-\cite[Definition~2.5, Proposition~2.6]{RuddSelmer}. We write \(\cl(Y)\)
+(Lemma~\ref{lem:fano-projector}). We write \(\cl(Y)\)
 for this class when \(Y=\Pi Y\), and call its image in \(H^1(k,V_R)\) the
 rational class.
 
@@ -74,7 +75,9 @@ acts on \(\Sym^5H^1\) as \(\Sym^5\) of \(\psi_*\) on Tate modules. Since
 \(\psi\widehat\psi=\deg\psi\), the map \(\psi_*\) is invertible on
 \(T_7\) when \(7\nmid\deg\psi\). An isomorphism carries diagonals, zero
 sections and permutations of \(R^5\) to those of \(R'^5\), so it commutes
-with \(\Pi\) as a correspondence.
+with \(\Pi\) as a correspondence. For an isogeny of degree greater than
+one the commutation with \(\Pi\) is used only on cohomology, which is why
+\(\Pi\) is applied after the pushforward.
 \end{proof}
 
 \begin{lemma}\label{lem:sign}\coverage{absent}\imports{seesaw}
@@ -165,8 +168,9 @@ over \(\overline\Q\) between the same cycles.
 \end{proof}
 
 \subsection{Marked cubics, root curves and Fano cycles}\label{subsec:fano}
-We use the pencil of \(A_5\)-invariant cubic threefolds of
-\cite[\S2]{RuddSelmer}: for a marking \(s\ne1\) put \(\theta=6/(s-1)\) and
+We use the pencil of \(A_5\)-invariant cubic threefolds
+of~\cite[\S2]{RuddSelmer}, constructed in Appendix~\ref{app:fano}: for a
+marking \(s\ne1\) put \(\theta=6/(s-1)\) and
 \(\mathcal V_s=\{p_3+\theta g_3=0\}\subset\mathbf P^4\), with \(t=s^2\); the
 base line \(\ell_0\) lies on every member. Put \(d=t-5\). The root and
 quotient curves are
@@ -176,7 +180,8 @@ quotient curves are
 \end{align}
 with \(j(R_t)=J_3(t)=(t+27)(t+3)^3/t\) and
 \(j(E_t)=J_1(t)=(t+27)(t+243)^3/t^3\), and there is a degree-three
-isogeny \(\phi_t:R_t\to E_t\) \cite[\S2.2]{RuddSelmer}. The discriminant of
+isogeny \(\phi_t:R_t\to E_t\), with kernel the points with
+\(x=3d(t+27)\) and the origin~\cite[\S2.2]{RuddSelmer}. The discriminant of
 the cubic in~\eqref{eq:root-model} satisfies
 \begin{equation}\label{eq:disc-model}
  4A^3+27B^2=-2^8\cdot3^{12}\,(t-5)^6\,t\,(t+27)^2,
@@ -185,31 +190,48 @@ so over a field of characteristic at least \(5\) the model \(R_t\) is
 nonsingular exactly when \(t(t+27)(t-5)\ne0\).
 
 Write \(\mu=\theta^2+3\theta+9\), and let \(\Phi_s\) be the
-incidence cubic of \cite[\S2]{RuddSelmer}, with leading coefficient
-\(\theta(\theta^3+3\theta^2-27\theta-54)/\mu^3\) (checked symbolically in
-Appendix~\ref{app:evidence}), and \(D_s\) the smooth projective curve
-\(r^2=\Phi_s(u^2)\) parametrizing residual lines. A parameter \(t\) in a
-field \(k\) of characteristic zero is \emph{admissible} if
-\(t(t+27)(t-5)\ne0\) and each square root \(s\) of \(t\) in \(\bar k\)
-satisfies \(s\ne1\), \(s^2\ne-3\), \(\mu\ne0\), \(\mathcal V_s\) is smooth, \(\Phi_s\) is
-separable with nonzero constant term, and the \emph{incidence open} of the
-Fano surface \(S_s\) of \(\mathcal V_s\) is nonempty: the lines that miss
-\(\ell_0\), project from \(\ell_0\) to a line meeting the conic \(Q_0\) of
-\cite[\S2]{RuddSelmer} in two distinct points, and over each of them meet
-exactly one of the two residual lines. For such \(s\) the edge maps
+incidence cubic~\eqref{eq:fano-lines}, with leading coefficient
+\(\theta(\theta^3+3\theta^2-27\theta-54)/\mu^3\), and \(D_s\) the smooth
+projective curve \(r^2=\Phi_s(u^2)\) parametrizing residual lines. Over a
+field of characteristic not \(2\) or \(3\), the \emph{incidence open} of
+the Fano surface \(S_s\) of \(\mathcal V_s\) is the open set of lines that
+miss \(\ell_0\), project from \(\ell_0\) to a line meeting the conic
+\(Q_0\) in two distinct points with \(L_w\ne0\), and over each of them meet
+exactly one of the two residual lines (Section~\ref{subsec:fano-recipe}).
+A parameter \(t\) in a field \(k\) of characteristic zero is
+\emph{admissible} if \(t(t+27)(t-5)\ne0\) and each square root \(s\) of
+\(t\) in \(\bar k\) satisfies \(s\ne1\), \(s^2\ne-3\), \(\mu\ne0\),
+\(\mathcal V_s\) is smooth, \(\Phi_s\) is separable with nonzero constant
+term, and the incidence open is nonempty. For such \(s\) the edge maps
 \(f_{ij}:S_s\to R_t\) and the cycle
 \[
  Z_s=\Pi\bigl((f_s^\flat)_*[S_s]-[-1]_*(f_s^\flat)_*[S_s]\bigr),\qquad
  f_s^\flat=(f_{05},f_{15},f_{25},f_{35},f_{45})-(f_{05},\ldots,f_{45})(\ell_0),
 \]
-on \(R_t^5\) are defined \cite[Definitions~2.3, 2.7, Proposition~2.4(1)]{RuddSelmer}.
-The \emph{direct cycle} is the half trace \(X_t=\tfrac12\tr_*Z_s\) from
-the marking algebra \(k[s]/(s^2-t)\); if \(t\) is a square in \(k\),
+on \(R_t^5\) are defined (Appendix~\ref{app:fano}). The \emph{direct cycle}
+is the half trace \(X_t=\tfrac12\tr_*Z_s\) from the marking algebra
+\(k[s]/(s^2-t)\); if \(t\) is a square in \(k\),
 \(X_t=\tfrac12(Z_s+Z_{-s})\). It is homologically trivial with
-\(\Pi X_t=X_t\) and \(\cl(X_t)\in H^1(k,T_{R_t})\) \cite[Proposition~2.6]{RuddSelmer}.
-The same recipe over a finite field of characteristic at least \(5\),
-different from \(7\), defines \(\bar X_{\bar t}\) whenever the reduced data
-satisfy the conditions of Definition~\ref{def:good-residue}.
+\(\Pi X_t=X_t\) and \(\cl(X_t)\in H^1(k,T_{R_t})\)
+(Lemma~\ref{lem:fano-projector}). The same recipe over a finite field
+defines \(\bar X_{\bar t}\) at a good residue:
+
+\begin{definition}\label{def:good-residue}
+Let \(p\ge5\), \(p\ne7\). A residue \(\bar w\in\F_p\) is \emph{good} if
+\(\bar w(\bar w+27)(\bar w-5)\ne0\), \(\bar w=\bar s^2\) for some
+\(\bar s\in\F_p\), and for both markings \(\pm\bar s\): \(\bar s\ne1\),
+\(\bar s^2\ne-3\), the scalars \(\theta=6/(\bar s-1)\),
+\(\mu=\theta^2+3\theta+9\) and \(\theta^3+3\theta^2-27\theta-54\) are
+nonzero, the cubic \(\mathcal V_{\bar s}\) over \(\F_p\) is smooth,
+\(\Phi_{\bar s}\) is separable with nonzero constant term, and the
+incidence open of the Fano surface of \(\mathcal V_{\bar s}\) over \(\F_p\)
+is nonempty. For a good residue, \(f_{45}\) on the Fano surface over
+\(\F_p\) is the morphism extending the recipe of
+Section~\ref{subsec:fano-recipe}, \(f_{ij}=f_{45}\circ g^{-1}\) as in
+characteristic zero, and
+\(\bar X_{\bar w}=\tfrac12(\bar Z_{\bar s}+\bar Z_{-\bar s})\) on
+\(R_{\bar w}^5\).
+\end{definition}
 
 Let \(E_0\) be the curve \(176\mathrm{c}2\) (LMFDB label
 \(176.\mathrm a1\)), \(y^2=x^3-x^2-77x+289\), without complex
@@ -220,10 +242,10 @@ multiplication, and \(w=-729/11\). The maps
  \kappa_0:E_{-11}\to E_0,\ (x,y)\mapsto\Bigl(\frac{x+192}{24^2},\frac y{24^3}\Bigr)
 \end{equation}
 are isomorphisms over \(\Q\) \cite[Lemma~2.2]{RuddSelmer}; the polynomial
-identities are rechecked in Appendix~\ref{app:evidence}. With
+identities are checked in Appendix~\ref{app:evidence}. With
 \(\kappa=\kappa_0\circ\kappa_w\), the cycle
 \(B=(\kappa^{\times5})_*X_w\) on \(E_0^5\) is defined over \(\Q\) with
-\(\Pi B=B\) \cite[Definition~2.10, Proposition~2.11]{RuddSelmer}. Both
+\(\Pi B=B\) (Appendix~\ref{app:fano}; \cite[Definition~2.10]{RuddSelmer}). Both
 scales in~\eqref{eq:kappa} are units at every prime \(p\notin\{2,3,7,11\}\),
 so \(\kappa\) has good reduction there. The curve \(E_w\) is
 \(176\mathrm{c}1\) (LMFDB \(176.\mathrm a2\)), \(3\)-isogenous to \(E_0\)
@@ -279,7 +301,12 @@ with characteristic polynomial \(X^2-3X+23\equiv(X-1)(X-2)\pmod7\), and
 the cyclotomic character takes the value \(23\equiv2\); so on
 \(\Sym^5T_7(E_0)(-2)/7\) its eigenvalues are \(2^{i+1}\),
 \(0\le i\le5\), that is \(2,4,1,2,4,1\), and
-\(H^1(\F_{23},T_{E_0}/7T_{E_0})\), the coinvariants, has dimension two.
+\(H^1(\F_{23},T_{E_0}/7T_{E_0})\), the coinvariants, has dimension two,
+spanned by the coordinates \(i=2\) and \(i=5\). These are the indices
+of~\cite[Remark~3.6]{RuddSelmer}, for the monomials \(e_1^{5-i}e_2^i\) in
+eigenvectors of Frobenius on \(E_0[7]\) with eigenvalues \(1\) and \(23\);
+in Appendix~\ref{app:certificate} they are the coordinates of types
+\(\bar x^2\bar y^3\) and \(\bar x^5\), \(i\) counting the factors \(\bar x\).
 The functional of Appendix~\ref{app:certificate}, like the detector
 \(\Lambda_{23}\) of~\cite{RuddSelmer}, reads one of the two
 coordinates~\cite[Remark~3.6]{RuddSelmer}. Nonvanishing of that

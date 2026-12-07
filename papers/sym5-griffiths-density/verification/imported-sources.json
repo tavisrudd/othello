@@ -1,4 +1,21 @@
 {
+  "aut-compat": {
+    "citation": "Roulleau",
+    "conventions": [
+      {
+        "aspect": "Framing",
+        "matched": "Lemma fano-h1 converts it to a linear statement with the scalar character c, trivial on the perfect group A_5.",
+        "requirement": "Projective statement: tau-tilde is the projectivization of tau^* on H^0(Omega_S)^*."
+      },
+      {
+        "aspect": "Domain",
+        "matched": "Used only over C, for the subgroup A_5 of automorphisms of V_s.",
+        "requirement": "Smooth complex cubic threefold; the paper's proof of Proposition 12 is omitted as an immediate consequence of the tangent bundle theorem."
+      }
+    ],
+    "pinpoint": "Proposition 12 and Theorem 7 (arXiv:0804.1861v2, Section 2.2-2.4)",
+    "used": "Under the identification of the tangent bundle theorem, an automorphism of the cubic acts on P(H^0(Omega_S)^*) through the projectivized differential of the induced automorphism of Alb(S)."
+  },
   "chebotarev": {
     "citation": "SerreChebotarev",
     "conventions": [
@@ -34,6 +51,18 @@
     ],
     "pinpoint": "Chapter II and Appendix A",
     "used": "An elliptic curve over Q with complex multiplication has one of thirteen integral j-invariants (the class-number-one orders)."
+  },
+  "continuous-class": {
+    "citation": "Jannsen",
+    "conventions": [
+      {
+        "aspect": "Coordinates",
+        "matched": "Lemma fano-projector and equation aj use H^6(R^5, Z_7(3)) and its Pi-part.",
+        "requirement": "Continuous etale cohomology with Z_7(3) coefficients."
+      }
+    ],
+    "pinpoint": "(3.23) and Remark (6.15)(c)",
+    "used": "The continuous 7-adic cycle class of a codimension-three cycle and the Abel-Jacobi image of a homologically trivial one in H^1(k, H^5)."
   },
   "cycle-pullback": {
     "citation": "SGA4half",
@@ -107,7 +136,7 @@
         "requirement": "Smooth cubic threefold over C; the index statement uses torsion-freeness of H_1 (Collino, LNM 947), which was read only as recalled by Beauville."
       }
     ],
-    "pinpoint": "§3, Proposition 2; torsion-freeness of H_1 is Collino's theorem as recalled there",
+    "pinpoint": "Section 3, Proposition 2; torsion-freeness of H_1 is Collino's theorem as recalled in Section 3, proof of Corollary 3",
     "used": "For the Fano surface F of a smooth complex cubic threefold, cup product gives an isomorphism from the exterior square of H^1(F,Q) to H^2(F,Q); H_1(F,Z) is torsion-free (Collino, as recalled there). The index-two statement is recalled in a remark and not used."
   },
   "hodge": {
@@ -170,6 +199,18 @@
     "pinpoint": "Theorem 1",
     "used": "An elliptic curve with good reduction over a finite extension of Q_p has unramified ℓ-adic Tate module for ℓ ≠ p."
   },
+  "rational-maps": {
+    "citation": "MilneAV",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied to the smooth Fano surface S_s over a field of characteristic zero or over F_p (perfect), with target R_t or R'.",
+        "requirement": "Nonsingular variety over a field; abelian variety target."
+      }
+    ],
+    "pinpoint": "Theorem 3.2 (version 2.0, March 2008)",
+    "used": "A rational map from a nonsingular variety to an abelian variety is defined everywhere."
+  },
   "seesaw": {
     "citation": "Mumford",
     "conventions": [
@@ -181,40 +222,6 @@
     ],
     "pinpoint": "The seesaw theorem, cited by name",
     "used": "A line bundle on R × R trivial on every R × {x} and on {O} × R is trivial."
-  },
-  "selmer-edge": {
-    "citation": "RuddSelmer",
-    "conventions": [
-      {
-        "aspect": "Hypothesis",
-        "matched": "Nonconstancy at s = ±3 is proved in Lemma cert-degree without Lemma 3.3.",
-        "requirement": "Proposition 2.4(2) assumes that f_45 is not constant; the cited paper derives this from its Lemma 3.3."
-      },
-      {
-        "aspect": "Coordinates",
-        "matched": "Same labels, action and basis in the appendix and in verification/detector-23.",
-        "requirement": "Labels 0..5 for the points (∞,0,1,4,2,3); g e_i = e_{g(i)}; basis e_i − e_5 of W."
-      },
-      {
-        "aspect": "Domain",
-        "matched": "Applied over Q at s = ±3 and transferred to F_23 through the smooth model over Z_23 (Lemma cert-edge).",
-        "requirement": "Characteristic zero."
-      }
-    ],
-    "pinpoint": "§2: equation (2.1), Definition 2.3, Proposition 2.4(1) and (2), Lemma 2.1; none of §3",
-    "used": "For a smooth member in characteristic zero with D and R nonsingular: H^1 of the Fano surface is W ⊗ U as a representation of A_5; the edge maps satisfy f_{g(i)g(j)}∘g = f_ij and f_ji = −f_ij; if f_45 is not constant, f_ij^* ξ = (e_i − e_j) ⊗ υ(ξ) and f_ij + f_jk + f_ki is a constant of order at most two."
-  },
-  "selmer-geometry": {
-    "citation": "RuddSelmer",
-    "conventions": [
-      {
-        "aspect": "Normalization",
-        "matched": "The root model and direct cycle are recalled in Section 2 with the same normalization; the model identities are rechecked here.",
-        "requirement": "Same root model, factor t−5, based product and reciprocal half trace."
-      }
-    ],
-    "pinpoint": "§2: Definitions 2.3, 2.5, 2.7, 2.10; Propositions 2.4(1), 2.6, 2.11; Lemma 2.2",
-    "used": "The pencil of marked cubics, edge maps, projector, Fano cycles Z_s, the direct cycle at w and the cycle B over Q, and the identification of the projected Abel–Jacobi class in H^1(k, T_R)."
   },
   "serre-open": {
     "citation": "Serre",
@@ -239,5 +246,22 @@
     ],
     "pinpoint": "Proposition 3.7 (version at doi:10.5281/zenodo.24886193)",
     "used": "Specialization of projected pushforward classes over a henselian DVR with finite residue field of characteristic ≠ 7, and injectivity of inflation."
+  },
+  "tangent-bundle": {
+    "citation": "ClemensGriffiths",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Lemma fano-h1 assumes V_s smooth and s in C; other fields are reached by comparison and smooth proper base change.",
+        "requirement": "Smooth cubic threefold over C."
+      },
+      {
+        "aspect": "Framing",
+        "matched": "Only the projective class of the identification is used, together with aut-compat; A_5 is perfect, so the scalar ambiguity is a trivial character.",
+        "requirement": "The isomorphism (12.2) is one appropriate choice, determined only up to scalars."
+      }
+    ],
+    "pinpoint": "(12.2)-(12.4) and Theorem 12.37 (the tangent bundle theorem)",
+    "used": "For a smooth complex cubic threefold with Fano surface S, an isomorphism of T_0 Alb(S) with the ambient vector space V carrying the Gauss map of S to the inclusion of S in the Grassmannian of planes of V; hence H^{1,0}(S) is dual to V."
   }
 }

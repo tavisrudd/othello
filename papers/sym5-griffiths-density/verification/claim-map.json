@@ -49,14 +49,14 @@
     "evidence": [],
     "imports": [
       "fano-albanese",
-      "fano-h2",
-      "selmer-edge"
+      "fano-h2"
     ],
     "kind": "lemma",
     "statement_sha256": "4ab0f9f580a64ee6dc29c277210e3f462e2c5660d7d8a9ec17c4d354f69c9795",
     "uses": [
       "lem:cert-edge",
       "lem:cert-degree",
+      "prop:fano-edge",
       "prop:cert-computation"
     ]
   },
@@ -66,11 +66,14 @@
     "evidence": [],
     "imports": [
       "fano-albanese",
-      "selmer-edge"
+      "rational-maps"
     ],
     "kind": "lemma",
-    "statement_sha256": "68d09c8b791122fc5154b0ba18a8a52e4b6dfe54c335690f55a2695323600afc",
-    "uses": []
+    "statement_sha256": "7bf7a0940b5ee937ae141cd6379ab73a0d5333d0b77ba8d585935ab07e094b53",
+    "uses": [
+      "lem:fano-h1",
+      "lem:fano-signs"
+    ]
   },
   "lem:cert-diagonal": {
     "coverage": "absent",
@@ -92,13 +95,13 @@
     ],
     "imports": [
       "fano",
-      "neron",
-      "selmer-edge"
+      "neron"
     ],
     "kind": "lemma",
-    "statement_sha256": "158e55d589406bc303b243e858dc96c659dc19625da9b1995c0712b3c625d57c",
+    "statement_sha256": "76e3a68ab6fc363e1d51095941995a0bfea4cb621a9d220c2c5f65718000ad48",
     "uses": [
-      "lem:cert-degree"
+      "lem:cert-degree",
+      "prop:fano-edge"
     ]
   },
   "lem:cert-fixed": {
@@ -128,6 +131,58 @@
       "lem:cert-edge",
       "lem:cert-cohomology"
     ]
+  },
+  "lem:fano-W": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "c7c6baf2c7ad948e1cd8d11d0b88f2ddd0e1b3ab998db01224cd6c1b180f5a20",
+    "uses": []
+  },
+  "lem:fano-h1": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "tangent-bundle",
+      "aut-compat"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "a9b2b0102b5b9f069cec008b09787bb7c49dc3d8e369c7f848cffbaba86dc2fc",
+    "uses": []
+  },
+  "lem:fano-projector": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "continuous-class"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "1cc4f31c9881584053a81b73e01dca40794efdcdaac68b636cc248f72a8d383c",
+    "uses": []
+  },
+  "lem:fano-signs": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "rational-maps"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "d32ae9c9a16aaf8e6b55cfc4ef884066b768ba8e9877e23918a6fec3d2f97798",
+    "uses": []
+  },
+  "lem:fano-swap": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "baf6d1caa251b6a21236b16750816537fbd4b69b7e7db199605a8583c87dc71a",
+    "uses": []
   },
   "lem:frobenius-criterion": {
     "coverage": "absent",
@@ -211,14 +266,15 @@
     "imports": [
       "fano",
       "neron",
-      "selmer-geometry"
+      "rational-maps"
     ],
     "kind": "lemma",
     "statement_sha256": "082b8f48bca7da714f612f68ef5efc9ab4e64a9f826f5e57eaab1580fbf185ff",
     "uses": [
       "prop:specialization",
       "lem:transport",
-      "lem:local-h1"
+      "lem:local-h1",
+      "prop:fano-edge"
     ]
   },
   "lem:separation": {
@@ -297,10 +353,11 @@
     ],
     "imports": [],
     "kind": "proposition",
-    "statement_sha256": "842920d978dbb722d2857853ae274414a757a2136f2ccdf95c37b5dde1d62e95",
+    "statement_sha256": "e845ed8d512219c9bd1248e98a1a3103c91988f93419cd58cc8a674b630c87f2",
     "uses": [
       "prop:sibling-sign",
-      "prop:tower-at-p"
+      "prop:tower-at-p",
+      "lem:local-h1"
     ]
   },
   "prop:cert-computation": {
@@ -309,7 +366,8 @@
     "evidence": [
       "census23",
       "certificate23",
-      "detector23"
+      "detector23",
+      "fixedlines23"
     ],
     "imports": [],
     "kind": "proposition",
@@ -354,6 +412,19 @@
       "lem:return",
       "lem:transport",
       "prop:certificate-23"
+    ]
+  },
+  "prop:fano-edge": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "0a523ed63974ea1522bcb09abc808c0e42d8fcd53437565b5e38582186c8a47e",
+    "uses": [
+      "lem:fano-h1",
+      "lem:fano-signs",
+      "lem:cert-degree"
     ]
   },
   "prop:sibling-sign": {
@@ -443,7 +514,7 @@
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "985d3ab4a2a738b1b66d9d5d3feca30847977d94781515041e88ee86b08294f5",
+    "statement_sha256": "809c9fc7936c8dd0e0ce9e17259c5fd75c096a325ee4bac3eaf7371ec76b1286",
     "uses": [
       "prop:chebotarev",
       "thm:per-prime",

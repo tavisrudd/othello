@@ -1,0 +1,549 @@
+{
+ "A5_order": 60,
+ "R9_points_over_F23": 21,
+ "markings": [
+  {
+   "D_s_F23_points_checked_under_rho": 18,
+   "Phi_low_to_high": [
+    2,
+    12,
+    6,
+    21
+   ],
+   "Phi_matches_expected": true,
+   "R_t": {
+    "A": 21,
+    "B": 12
+   },
+   "cases": [
+    {
+     "chi": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "comparisons": 4920,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 375,
+     "field_modulus_low_to_high": [
+      18,
+      1
+     ],
+     "fixed_lines": 375,
+     "h": "identity",
+     "h_one_line": "012345",
+     "hyperplane_section_points": 645,
+     "lines_in_hyperplane": 15,
+     "lines_meeting_hyperplane_in_a_point": 360,
+     "mismatches": 0,
+     "order": 1,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 235,
+      "direct_f_i5": 1640,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "twisted_cubic_monomials": 30
+    },
+    {
+     "chi": [
+      3,
+      3,
+      3,
+      3,
+      0
+     ],
+     "comparisons": 7920,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 555,
+     "field_modulus_low_to_high": [
+      5,
+      2,
+      1
+     ],
+     "fixed_lines": 555,
+     "h": "h2",
+     "h_one_line": "013254",
+     "hyperplane_section_points": 553,
+     "lines_in_hyperplane": 3,
+     "lines_meeting_hyperplane_in_a_point": 552,
+     "mismatches": 0,
+     "order": 2,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 135,
+      "direct_f_i5": 2640,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      [
+       10,
+       16
+      ],
+      [
+       10,
+       16
+      ],
+      [
+       10,
+       16
+      ],
+      [
+       10,
+       16
+      ],
+      null
+     ],
+     "twisted_cubic_monomials": 34
+    },
+    {
+     "chi": [
+      5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "comparisons": 7950,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 530,
+     "field_modulus_low_to_high": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      1
+     ],
+     "fixed_lines": 530,
+     "h": "h5",
+     "h_one_line": "024153",
+     "hyperplane_section_points": 576,
+     "lines_in_hyperplane": 2,
+     "lines_meeting_hyperplane_in_a_point": 528,
+     "mismatches": 0,
+     "order": 5,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 0,
+      "direct_f_i5": 2650,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      [
+       2,
+       19
+      ],
+      null,
+      null,
+      null,
+      null
+     ],
+     "twisted_cubic_monomials": 32
+    },
+    {
+     "chi": [
+      5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "comparisons": 7950,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 530,
+     "field_modulus_low_to_high": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      1
+     ],
+     "fixed_lines": 530,
+     "h": "h5p",
+     "h_one_line": "045231",
+     "hyperplane_section_points": 599,
+     "lines_in_hyperplane": 7,
+     "lines_meeting_hyperplane_in_a_point": 523,
+     "mismatches": 0,
+     "order": 5,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 0,
+      "direct_f_i5": 2650,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      [
+       21,
+       13
+      ],
+      null,
+      null,
+      null,
+      null
+     ],
+     "twisted_cubic_monomials": 31
+    },
+    {
+     "chi": [
+      6,
+      6,
+      6,
+      0,
+      0
+     ],
+     "comparisons": 8820,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 588,
+     "field_modulus_low_to_high": [
+      2,
+      4,
+      0,
+      1
+     ],
+     "fixed_lines": 588,
+     "h": "h3",
+     "h_one_line": "120534",
+     "hyperplane_section_points": 576,
+     "lines_in_hyperplane": 2,
+     "lines_meeting_hyperplane_in_a_point": 586,
+     "mismatches": 0,
+     "order": 3,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 0,
+      "direct_f_i5": 2940,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      [
+       0,
+       14
+      ],
+      [
+       0,
+       14
+      ],
+      [
+       0,
+       14
+      ],
+      null,
+      null
+     ],
+     "twisted_cubic_monomials": 32
+    }
+   ],
+   "identity_self_checks": 400,
+   "incidence_open_lines_identity": 328,
+   "k": 16,
+   "mu": 4,
+   "s": 3,
+   "t": 9,
+   "theta": 3,
+   "theta_matches_expected": true
+  },
+  {
+   "D_s_F23_points_checked_under_rho": 16,
+   "Phi_low_to_high": [
+    15,
+    1,
+    2,
+    8
+   ],
+   "Phi_matches_expected": true,
+   "R_t": {
+    "A": 21,
+    "B": 12
+   },
+   "cases": [
+    {
+     "chi": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "comparisons": 4680,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 375,
+     "field_modulus_low_to_high": [
+      18,
+      1
+     ],
+     "fixed_lines": 375,
+     "h": "identity",
+     "h_one_line": "012345",
+     "hyperplane_section_points": 645,
+     "lines_in_hyperplane": 15,
+     "lines_meeting_hyperplane_in_a_point": 360,
+     "mismatches": 0,
+     "order": 1,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 315,
+      "direct_f_i5": 1560,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "twisted_cubic_monomials": 30
+    },
+    {
+     "chi": [
+      0,
+      0,
+      3,
+      3,
+      0
+     ],
+     "comparisons": 8034,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 555,
+     "field_modulus_low_to_high": [
+      5,
+      2,
+      1
+     ],
+     "fixed_lines": 555,
+     "h": "h2",
+     "h_one_line": "013254",
+     "hyperplane_section_points": 553,
+     "lines_in_hyperplane": 3,
+     "lines_meeting_hyperplane_in_a_point": 552,
+     "mismatches": 0,
+     "order": 2,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 97,
+      "direct_f_i5": 2678,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      null,
+      null,
+      [
+       10,
+       16
+      ],
+      [
+       10,
+       16
+      ],
+      null
+     ],
+     "twisted_cubic_monomials": 34
+    },
+    {
+     "chi": [
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "comparisons": 7950,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 530,
+     "field_modulus_low_to_high": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      1
+     ],
+     "fixed_lines": 530,
+     "h": "h5",
+     "h_one_line": "024153",
+     "hyperplane_section_points": 599,
+     "lines_in_hyperplane": 7,
+     "lines_meeting_hyperplane_in_a_point": 523,
+     "mismatches": 0,
+     "order": 5,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 0,
+      "direct_f_i5": 2650,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      [
+       21,
+       10
+      ],
+      null,
+      null,
+      null,
+      null
+     ],
+     "twisted_cubic_monomials": 31
+    },
+    {
+     "chi": [
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "comparisons": 7950,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 530,
+     "field_modulus_low_to_high": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      1
+     ],
+     "fixed_lines": 530,
+     "h": "h5p",
+     "h_one_line": "045231",
+     "hyperplane_section_points": 576,
+     "lines_in_hyperplane": 2,
+     "lines_meeting_hyperplane_in_a_point": 528,
+     "mismatches": 0,
+     "order": 5,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 0,
+      "direct_f_i5": 2650,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      [
+       2,
+       4
+      ],
+      null,
+      null,
+      null,
+      null
+     ],
+     "twisted_cubic_monomials": 32
+    },
+    {
+     "chi": [
+      6,
+      6,
+      6,
+      0,
+      0
+     ],
+     "comparisons": 8820,
+     "count_matches_expected": true,
+     "expected_fixed_lines": 588,
+     "field_modulus_low_to_high": [
+      2,
+      4,
+      0,
+      1
+     ],
+     "fixed_lines": 588,
+     "h": "h3",
+     "h_one_line": "120534",
+     "hyperplane_section_points": 553,
+     "lines_in_hyperplane": 0,
+     "lines_meeting_hyperplane_in_a_point": 588,
+     "mismatches": 0,
+     "order": 3,
+     "routes": {
+      "chain_f_ij_plus_f_j5": 0,
+      "direct_f_i5": 2940,
+      "negated_f_5i": 0
+     },
+     "sigma": [
+      [
+       0,
+       14
+      ],
+      [
+       0,
+       14
+      ],
+      [
+       0,
+       14
+      ],
+      null,
+      null
+     ],
+     "twisted_cubic_monomials": 32
+    }
+   ],
+   "identity_self_checks": 400,
+   "incidence_open_lines_identity": 312,
+   "k": 15,
+   "mu": 1,
+   "s": -3,
+   "t": 9,
+   "theta": 10,
+   "theta_matches_expected": true
+  }
+ ],
+ "orbit_O": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   1,
+   3
+  ],
+  [
+   0,
+   2,
+   4
+  ],
+  [
+   0,
+   3,
+   5
+  ],
+  [
+   0,
+   4,
+   5
+  ],
+  [
+   1,
+   2,
+   5
+  ],
+  [
+   1,
+   3,
+   4
+  ],
+  [
+   1,
+   4,
+   5
+  ],
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   2,
+   3,
+   5
+  ]
+ ],
+ "p": 23,
+ "q": 23,
+ "warnings": []
+}

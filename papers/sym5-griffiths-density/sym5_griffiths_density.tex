@@ -85,7 +85,8 @@ below depends only on \(j(E)\), since an isomorphism over
 The cycles come from Fano surfaces of cubic threefolds and are
 constructed in \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two
 Selmer Group for the Symmetric Fifth Power of an Elliptic
-Curve}~\cite{RuddSelmer}; this paper uses only that construction. On the
+Curve}~\cite{RuddSelmer}; this paper uses only that construction, which
+Appendix~\ref{app:fano} reproduces with proofs. On the
 fifth power of \(E_0=176\mathrm{c}2\) there is a cycle \(B\) over \(\Q\)
 whose \(7\)-adic Abel--Jacobi class has nonzero localization at \(23\)
 modulo seven. Together with smoothness of the reduced cubics this is the
@@ -99,8 +100,8 @@ The set of elliptic curves \(E\) over
 \(\Q\) for which \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) and
 \(\Pi\Griff^3(E^5_\C)_\Q\) are infinite-dimensional has natural density
 one, ordered by naive height. The set of \(j\in\Q\) such that every
-elliptic curve with \(j\)-invariant \(j\) has this property has natural
-density one in \(\Q\), ordered by height.
+elliptic curve over a number field with \(j\)-invariant \(j\) has this
+property has natural density one in \(\Q\), ordered by height.
 \end{theorem}
 
 The certificate at \(23\) alone covers an explicit set of positive density.
@@ -153,8 +154,11 @@ automatic.
 
 For \(t\) the parameter \(w=-729/11\), with \(R_w\simeq176\mathrm{c}2\),
 this recovers the infinite dimension proved in~\cite{RuddTower} by a
-different path, without the explicit level or the trivial summand
-established there. The theorems concern curves defined over number
+different path: that paper works over \(\Q\) with an explicit \(3\)-adic
+level of \(176\mathrm{c}2\) and controls torsion through its mod-\(7\)
+image, while here Serre's open image theorem and a uniform torsion bound
+take their place, so neither the explicit level nor the trivial summand
+established there is obtained. The theorems concern curves defined over number
 fields, and their content is arithmetic: for a complex curve with
 transcendental \(j\)-invariant, infinite dimensionality would follow from
 that of a single member of the family \(R_t\) by specializing the cycles
@@ -219,35 +223,51 @@ formal, but the two local inputs at \(p\). The nonvanishing of the local
 class is a finite computation at \(23\); at other primes it comes from the
 global class of \(B\) through Chebotarev, which is not effective. The
 sibling sign is a Legendre symbol; it need not take the separating value
-at a given prime, and at \(653\) it does not
+at a given residue: at \(653\) it fails at the residues of \(w\) and
+\(-11\) and holds at half of the other residues of their cycles
 (Proposition~\ref{prop:653}).
 
 \paragraph{Dependencies and trust boundary.}
 Table~\ref{tab:dependencies} separates what is proved here from what is
-imported. From~\cite{RuddSelmer} the paper uses only the construction of
-the cycles in its Section~2: the pencil of cubics, the edge maps and their
-behaviour under \(A_5\), the projector, the Fano cycles, the cycle \(B\),
-and the model identities. It reproduces the arguments of its
-Propositions~4.1(1) and~5.3, and it uses neither the detector theorem nor
-the computed values of that paper. From~\cite{RuddTower} it uses the
-modular coordinate on \(Y_0(3)\), the specialization of Fano cycle classes,
-and the argument of its return lemma. The certificate at \(23\) is proved
-in Appendix~\ref{app:certificate}. That proof is computer-assisted
-through Proposition~\ref{prop:cert-computation}, whose finite statements
-are certified by programs of the verification package
-(Appendix~\ref{app:evidence}), and it cites results on Fano surfaces of
-cubic threefolds, the N\'eron property of abelian schemes, the
-compatibility of cycle classes with transversal pullback, and Bertini's
-theorem. Theorems~\ref{thm:family} and~\ref{thm:explicit} use Serre's open
-image theorem, whose \(3\)-adic level is not made effective here, and
-Theorem~\ref{thm:density-one} adds Chebotarev's theorem; its excluded set
-of primes and its Chebotarev density are not computed. The other finite
-facts used here, and the checks of Proposition~\ref{prop:sibling-sign},
-are exact computations in the same package. The value
-\(\Lambda_{23}(\cl B)=(0,6)\) of~\cite[Proposition~3.9]{RuddSelmer} has
-been recomputed by the same code base as
-Proposition~\ref{prop:cert-computation}, with negative controls; this
-corroborates the enumeration and is not an input.
+imported. The cycles come from~\cite[\S2]{RuddSelmer} (version v0.6.0);
+Appendix~\ref{app:fano} reproduces that construction with proofs, so
+the paper depends on it only through the classical results cited there
+and identities checked in Appendix~\ref{app:evidence}. The arguments of
+\cite[Propositions~4.1(1) and~5.3]{RuddSelmer} are reproduced in
+Section~\ref{sec:cycles}. From~\cite{RuddTower} the paper imports two
+statements, the modular coordinate on \(Y_0(3)\)
+\cite[Lemma~3.4]{RuddTower} and the specialization of Fano cycle classes
+\cite[Proposition~3.7]{RuddTower}; its return lemma is proved here in
+general (Lemma~\ref{lem:return}), following the argument
+of~\cite[Lemma~3.8]{RuddTower}. Remarks that cite other results of these
+two papers are not used. The certificate at \(23\) is proved in
+Appendix~\ref{app:certificate}, with computer assistance through
+Proposition~\ref{prop:cert-computation}. That proof re-derives, with the
+same objects, the steps of the proof of the detector theorem
+of~\cite[Theorem~3.2]{RuddSelmer} that it needs (the arithmetic diagonal,
+the identity between fixed-line sums and quintuple products, and the
+linear algebra over \(\F_7\)); it is the same method, so an error in that
+common skeleton would affect both. It differs in that the test class is
+written down directly, with no graph functional, and in that the cup
+form is normalized up to a nonzero square by
+Lemma~\ref{lem:cert-degree} rather than by a computed witness. Neither
+the detector theorem nor any value computed in~\cite{RuddSelmer} is used.
+The finite statements of Proposition~\ref{prop:cert-computation} are
+certified by the programs of Appendix~\ref{app:evidence}; the
+enumeration of fixed lines and the sums over them are computed by two
+programs that share only the defining formulas. The proof also cites
+results on Fano surfaces of cubic threefolds, the N\'eron property of
+abelian schemes, the compatibility of cycle classes with transversal
+pullback, and Bertini's theorem. Theorems~\ref{thm:family}
+and~\ref{thm:explicit} use Serre's open image theorem, whose \(3\)-adic
+level is not made effective here, and Theorem~\ref{thm:density-one} adds
+Chebotarev's theorem; its excluded set of primes and its Chebotarev
+density are not computed. The other finite facts used here, and the
+checks of Proposition~\ref{prop:sibling-sign}, are exact computations in
+the same package. The value \(\Lambda_{23}(\cl B)=(0,6)\)
+of~\cite[Proposition~3.9]{RuddSelmer} has been recomputed by the code
+base of Proposition~\ref{prop:cert-computation}, with negative controls;
+this corroborates the enumeration and is not an input.
 
 \begin{table}[ht]
 \centering
@@ -256,28 +276,32 @@ corroborates the enumeration and is not an input.
 \toprule
 Input & Source & Status\\
 \midrule
-Pencil of cubics, edge maps, projector, Fano cycles \(Z_s\), the cycle
-\(B\), model identities
- & \cite[\S2: (2.1), Lemmas~2.1--2.2, Defs.~2.3, 2.5, 2.7, 2.10, Props.~2.4, 2.6, 2.11]{RuddSelmer}
- & proved there\\
+Pencil of cubics, \(H^1\) of the Fano surface, edge maps, projector,
+Fano cycles \(Z_s\), the cycle \(B\)
+ & Appendix~\ref{app:fano}, after~\cite[\S2]{RuddSelmer}
+ & proved here\\
 Weight argument for \(H^0\); Hodge argument for curves
  & arguments of \cite[Props.~4.1(1), 5.3]{RuddSelmer}
  & reproduced here\\
-Modular coordinate on \(Y_0(3)\); specialization of Fano cycle classes;
-return lemma
- & \cite[Lemma~3.4, Prop.~3.7, Lemma~3.8]{RuddTower}
+Modular coordinate on \(Y_0(3)\); specialization of Fano cycle classes
+ & \cite[Lemma~3.4, Prop.~3.7]{RuddTower}
  & proved there\\
+Return lemma at a good residue
+ & Lemma~\ref{lem:return}, after~\cite[Lemma~3.8]{RuddTower}
+ & proved here\\
 Certificate at \(23\)
- & Appendix~\ref{app:certificate}; method of \cite[Thm.~3.2]{RuddSelmer}
- & proved here, computer-assisted\\
-Fano schemes and Fano surfaces, N\'eron property, cycle classes, Bertini
- & \cite{AltmanKleiman,ClemensGriffiths,Collino,BeauvillePi1,BLR,SGA4half}
+ & Appendix~\ref{app:certificate}; same method as \cite[Thm.~3.2]{RuddSelmer}
+ & proved here, computer-assisted; fixed lines by two programs\\
+Fano schemes and Fano surfaces, tangent bundle theorem, rational maps to
+abelian varieties, N\'eron property, cycle classes, Bertini
+ & \cite{AltmanKleiman,ClemensGriffiths,Roulleau,Collino,BeauvillePi1,MilneAV,BLR,SGA4half}
  & classical\\
 Open image, Chebotarev density, rational CM \(j\)-invariants
  & \cite{Serre,SerreChebotarev,SilvermanAdvanced}
  & classical\\
 Census over \(\F_{23}\), cycle \(9,1,13\), sibling counts, Hensel
-derivatives, identities; checks of the sibling sign; data at \(653\)
+derivatives, identities; checks of the sibling sign; data at \(653\),
+including both cycles
  & Appendix~\ref{app:evidence}
  & exact computation here, partly with a second route\\
 Torsion bound, towers, sibling sign, separation, certificates, Chebotarev
@@ -385,6 +409,16 @@ of good primes are not computed, and no certificate at a prime other than
 the height of \(j\); nothing is claimed for orderings by conductor or
 discriminant. The theorems concern the symmetric fifth power only.
 
+Over a number field \(F\), Theorems~\ref{thm:explicit}
+and~\ref{thm:per-prime} apply at every place \(v\) of degree one over a
+prime of \(\mathcal P\) (or over \(23\)), but no density statement over
+\(F\) is claimed. It would need a version of Lemma~\ref{lem:sieve} for
+Weierstrass models over \(F\) ordered by height, which is not proved here,
+and the primes of \(\mathcal P\) with a place of degree one in \(F\) need
+not have a divergent sum of reciprocals: if \(F\) contains
+\(\Q(\sqrt{-3})\), no prime \(p\equiv2\pmod3\) has a place of degree one
+in \(F\), and the method gives nothing over \(F\).
+
 \paragraph{The sibling sign.}
 By Proposition~\ref{prop:sibling-sign}, condition~(5) of a certificate is
 a Legendre symbol of the residue of \(J_1(\bar w)\) times the sign of the
@@ -392,43 +426,62 @@ traces at the two rational roots. At \(23\) it holds at the step into
 \(9\) and fails at the step into \(1\)
 (Section~\ref{sec:twenty-three}); at the primes of
 Proposition~\ref{prop:chebotarev} it holds because their Frobenius agrees
-with that of \(23\) on the fields that compute both factors. At a given
-prime it may fail, and at the second prime where the detector
-of~\cite{RuddSelmer} sees the cycle \(B\) it does.
+with that of \(23\) on the fields that compute both factors. At
+\(653\), the second prime where the detector of~\cite{RuddSelmer} sees
+the cycle \(B\), it fails at the steps into the residues of \(w\) and
+\(-11\), and holds at half of the other residues of their cycles.
 
-\begin{proposition}\label{prop:653}\coverage{absent}\uses{prop:sibling-sign,prop:tower-at-p}\evidence{sibling}
+\begin{proposition}\label{prop:653}\coverage{absent}\uses{prop:sibling-sign,prop:tower-at-p,lem:local-h1}\evidence{sibling}
 Let \(p=653\). Then \(p\equiv2\pmod3\), \(a_p(E_0)=3\) satisfies
 \((\mathrm T)\), \(w\equiv468\) and \(-11\equiv642\pmod p\), and the cycles
-of \(f\) through \(468\) and through \(642\) both have period \(20\), with
-predecessors \(204\) and \(590\). For both residues the siblings of the
-step into the residue have
-\(427707=p^2+1-(a^2-2p)\) points over \(\F_{p^2}\), the count of the
-target. So condition~(5) fails, and neither \((653,468)\) nor
-\((653,642)\) is a certificate.
+of \(f\) through \(468\) and through \(642\) are distinct, both of period
+\(20\), with predecessors \(204\) and \(590\).
+\begin{enumerate}
+\item For both residues the siblings of the step into the residue have
+  \(427707=p^2+1-(a^2-2p)\) points over \(\F_{p^2}\), the count of the
+  target. So condition~(5) fails, and neither \((653,468)\) nor
+  \((653,642)\) is a certificate.
+\item On each cycle condition~(5) holds at exactly ten residues
+  \(\bar x\). At five of them on the first cycle, \(165\), \(296\),
+  \(508\), \(539\), \(647\), and three on the second, \(207\), \(230\),
+  \(361\), the curve \(R_{\bar x}\) has trace \(3\) and Frobenius has the
+  eigenvalue \(1\) on \(T_{R_{\bar x}}/7\); at the other twelve the trace is
+  \(-3\), \(H^1(\F_p,T_{R_{\bar x}})=0\), and condition~(4) fails. Every
+  residue on the two cycles is a square.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-Exact enumeration (Appendix~\ref{app:evidence}). In agreement with
-Proposition~\ref{prop:sibling-sign}, \(\varsigma=1\) in both cases: the
-Legendre symbol and the sign of traces are \(1,1\) for \(468\) and
-\(-1,-1\) for \(642\).
+Exact enumeration (Appendix~\ref{app:evidence}), with the point counts
+over \(\F_{p^2}\) at every step of both cycles. In agreement with
+Proposition~\ref{prop:sibling-sign}, \(\varsigma=1\) at \(468\) and
+\(642\), the Legendre symbol and the sign of traces being \(1,1\) and
+\(-1,-1\), and at every step the count equals the closed form. If the
+trace is \(\pm3\), the characteristic polynomial of Frobenius is
+\(X^2\mp3X+2\) modulo \(7\), with roots \(\pm1,\pm2\), so its eigenvalues
+on \(T_{R_{\bar x}}/7\) are \(\pm2^{i+1}\), \(0\le i\le5\), as in
+Remark~\ref{rem:local-group}. For the sign \(-\) none is \(1\), so
+Frobenius minus one is invertible on \(T_{R_{\bar x}}\) and
+\(H^1(\F_p,T_{R_{\bar x}})=0\).
 \end{proof}
 
-The residue \(642\) is that of the parameter \(-11\) of the second
-cycle \(A\) of~\cite[Definition~2.10]{RuddSelmer}. The class number of
-discriminant \(a^2-4p=-2603\) is \(20\), the period of both cycles, in
-agreement with Remark~\ref{rem:crater}.
+So conditions~(1), (3) and~(5) hold at the eight residues of~(2), and
+condition~(4) is not excluded by the action of Frobenius. Whether one of
+them is a certificate depends on conditions~(2) and~(4), which are not
+computed here. The residue \(642\) is that of the parameter \(-11\) of the
+second cycle \(A\) of~\cite[Definition~2.10]{RuddSelmer}. The class number
+of the fundamental discriminant \(a^2-4p=-2603\) is \(20\), the period of
+both cycles, in agreement with Remark~\ref{rem:crater}.
 
 \paragraph{Open problems.}
 \begin{enumerate}
 \item The density-one theorem rests on one computation at \(23\). A
-  second certificate \((p,\bar w)\) would give its own Chebotarev set. The
-  detector of~\cite{RuddSelmer} gives nonzero values on \(B\) at \(23\)
-  and \(653\) and the value zero at \(97\)
-  \cite[Proposition~3.9]{RuddSelmer}, where moreover
-  \(97\equiv1\pmod3\); at \(653\) condition~(5) fails
-  (Proposition~\ref{prop:653}). Find a prime outside \(\{23,97,653\}\)
-  and a residue on a cycle satisfying condition~(5) at which the local
-  class is nonzero.
+  second certificate \((p,\bar w)\) would give its own Chebotarev set.
+  Decide whether one of the eight residues of
+  Proposition~\ref{prop:653}(2) is a certificate, which requires
+  conditions~(2) and~(4) there, or find one at a prime outside
+  \(\{23,97,653\}\). The detector of~\cite{RuddSelmer} gives the value
+  zero on \(B\) at \(97\) \cite[Proposition~3.9]{RuddSelmer}, where
+  moreover \(97\equiv1\pmod3\).
 \item Give an effective version: an explicit \(3\)-adic level for the
   family, an explicit excluded set, and a lower bound for the density of
   good primes.
@@ -444,9 +497,10 @@ The computations of this paper are Python programs in the
 \texttt{verification} directory of the paper's repository.
 \texttt{bash verification/replay.sh} checks the SHA-256 identities of all
 programs and outputs and regenerates the outputs of the three programs in
-\texttt{verification/arithmetic} byte for byte. These use exact integer
-and rational arithmetic and only the standard library, and together run
-in about fifteen seconds. The programs in \texttt{verification/detector-23}
+\texttt{verification/arithmetic} and of
+\texttt{verification/fixed-lines-23/enumerate.py} byte for byte. These use
+exact integer and rational arithmetic and only the standard library, and
+together run in under a minute. The programs in \texttt{verification/detector-23}
 need NumPy and SymPy and run in about six minutes with
 \texttt{bash verification/replay.sh --detector}.
 
@@ -504,7 +558,11 @@ two factors of \(\varsigma\) at each step, the residue
 \(642\), both cycles with their traces and predecessors, the sibling
 counts \(427707\) against the twisted count \(425113\), the two factors
 of \(\varsigma\), and \(h(-2603)=20\), the class numbers by counting
-reduced forms. (v)~It finds that the cubic \(Q_{J}/(X-w)\), with
+reduced forms; and, at every residue of both cycles, the predecessor, the
+trace, the two factors of \(\varsigma\), the sibling count over
+\(\F_{p^2}\) compared with~\eqref{eq:sibling-closed}, whether
+condition~(5) holds, whether the residue is a square, and whether
+Frobenius has the eigenvalue \(1\) on \(T_R/7\) (Proposition~\ref{prop:653}). (v)~It finds that the cubic \(Q_{J}/(X-w)\), with
 \(J=J_1(w)\), has no root modulo \(19\). The sibling counts at \(23\)
 agree with those of the first two programs.
 
@@ -516,8 +574,9 @@ coefficient of \(\Phi_s\), and that the recipe lands on \(R_t\). It
 enumerates every \(hF\)-fixed line on the reduced Fano surfaces at the
 markings \(\pm3\) by a search over all points of \(\mathbf P^4(\F_{23})\)
 and their tangent directions; completeness is the agreement of each count
-with the Lefschetz number (\(375,555,588,530,530\) for the five classes),
-and smoothness is certified by a Gr\"obner basis. The same code, with
+with the Lefschetz number (\(375,555,530,530,588\) for
+\(h=1,h_2,h_5,h_5',h_3\)), and smoothness is certified by a Gr\"obner
+basis. The same code, with
 \texttt{compare.py}, recomputes the value \(\Lambda_{23}(\cl B)=(0,6)\)
 of~\cite[Proposition~3.9]{RuddSelmer} from the published formulas
 of~\cite{RuddSelmer,RuddTower}, with negative and invariance controls
@@ -526,6 +585,22 @@ model and generator, and \(\Lambda_{23}(\cl A)=0\) at the markings
 \(\pm9\)). That recomputation corroborates the enumeration and is not used
 in any proof.
 
+The program \texttt{fixed-lines-23/enumerate.py} is a second
+implementation of Proposition~\ref{prop:cert-computation}(3) and of the
+count of lines in the incidence open in~(1), written from the formulas of
+Appendices~\ref{app:fano} and~\ref{app:certificate} alone and sharing no
+code with \texttt{detector-23}. It represents \(\F_{23^n}\) by logarithm
+tables over a primitive trinomial, builds the twisted form of each cubic
+from the cycle decomposition of \(h\), and finds each fixed line through
+its intersection point with the hyperplane \(y_0=0\) of the twisted
+coordinates, or inside that hyperplane, so that completeness rests on
+this incidence and not on the Lefschetz numbers, which it reproduces. It
+evaluates the recipe with the routes of Proposition~\ref{prop:cert-computation}
+and compares every defined direct route. Its outputs, the counts, the
+vectors \((\chi(\sigma_{h,i}))_i\) and the counts \(328\) and \(312\),
+agree with the first implementation.
+
+\input{appendix-fano}
 \input{appendix-certificate}
 
 \section*{AI assistance disclosure}

@@ -22,7 +22,13 @@ at a root s of Q_J outside F_p:
 where a^2 = a(R_x1)^2 = a(R_x2)^2, and chi_p(delta(x1) delta(x2)) equals the
 sign of a(R_x1) a(R_x2) whenever a != 0.
 Part 3 records the cycle data at 23 and the failure of the sibling condition
-at 653 for the residues of w = -729/11 and of -11.
+at 653 for the residues of w = -729/11 and of -11, and tabulates around both
+cycles of period 20 at 653, for every residue x with predecessor u: the two
+factors of the sibling sign, the direct sibling count over F_{p^2} (checked
+against the closed form), whether condition (5) holds, whether x is a square,
+and whether Frobenius on Sym^5 T_7(-2) mod 7 has eigenvalue 1 (a necessary
+condition for a nonzero class in H^1(F_p, T_7) mod 7). Conditions (2) and (4)
+of a certificate are not tested.
 """
 from fractions import Fraction
 import json
@@ -269,6 +275,83 @@ def cycle_data(p, start, sibling_count=True):
     return out
 
 
+def trace2_fast(K, ab):
+    """trace2 with the arithmetic of F_{p^2} written out (same convention)."""
+    (a0, a1), (b0, b1) = ab
+    p, n, leg = K.p, K.n, K.leg
+    total = 0
+    for x0 in range(p):
+        for x1 in range(p):
+            s0 = (x0 * x0 + n * x1 * x1) % p  # x^2
+            s1 = 2 * x0 * x1 % p
+            c0 = s0 * x0 + n * s1 * x1  # x^3
+            c1 = s0 * x1 + s1 * x0
+            f0 = (c0 + a0 * x0 + n * a1 * x1 + b0) % p
+            f1 = (c1 + a0 * x1 + a1 * x0 + b1) % p
+            total += leg[(f0 * f0 - n * f1 * f1) % p]
+    return -total
+
+
+def eigenvalue_one(p, a):
+    """Whether Frobenius (char. poly X^2 - aX + p) has eigenvalue 1 on Sym^5 T_7(-2) mod 7.
+
+    The roots of X^2 - aX + p are sought in F_7; returns None if they lie outside F_7.
+    """
+    roots = [z for z in range(7) if (z * z - a * z + p) % 7 == 0]
+    if len(roots) == 1:
+        roots = roots * 2
+    if len(roots) != 2:
+        return None
+    al, be = roots
+    pinv2 = pow(p % 7, 10, 7)  # p^{-2} mod 7, p^6 = 1
+    return any(pow(al, 5 - i, 7) * pow(be, i, 7) * pinv2 % 7 == 1 for i in range(6))
+
+
+def around_cycle(p, start):
+    """Condition (5), its two factors, and the mod-7 test of condition (4) at every residue
+    of the cycle of f through start: for the residue x with predecessor u, the siblings are
+    the roots of Q_{J_3(u)} outside F_p, and (5) asks a_{p^2}(R_sibling) = -(a^2 - 2p)."""
+    K = Fp2(p)
+    seq = [start]
+    while True:
+        nxt = forward(K, seq[-1])
+        assert nxt is not None
+        if nxt == start:
+            break
+        seq.append(nxt)
+    j15 = J15.numerator * K.inv(J15.denominator) % p
+    rows = []
+    for idx, x in enumerate(seq):
+        u = seq[idx - 1]
+        j = j3(K, u)
+        rts = roots_fp(K, j)
+        assert len(rts) == 2 and x in rts and 729 * K.inv(u) % p in rts
+        sib = conj_root(K, j, rts[0], rts[1])
+        a = trace1(K, models(K, x, "R"))
+        sib_trace = trace2_fast(K, models(K, sib, "R"))
+        legendre = K.chi(5 * j * (j - j15))
+        c12 = K.chi(delta(K, rts[0]) * delta(K, rts[1]))
+        assert sib_trace == legendre * c12 * (a * a - 2 * p)
+        square = K.chi(x) == 1
+        rows.append({
+            "residue": x, "predecessor": u, "trace of R at residue": a,
+            "Legendre (5J(J-J_1(5))/p)": legendre, "chi(delta(x1) delta(x2))": c12,
+            "sibling sign": legendre * c12, "sibling trace over F_p^2": sib_trace,
+            "sibling condition (5) holds": sib_trace == -(a * a - 2 * p),
+            "residue is a square": square,
+            "Frobenius has eigenvalue 1 on Sym^5 T_7(-2) mod 7": eigenvalue_one(p, a),
+        })
+    summary = {
+        "cycle": seq, "period": len(seq),
+        "residues satisfying (5)": [r["residue"] for r in rows if r["sibling condition (5) holds"]],
+        "residues satisfying (5) with eigenvalue 1 and square residue": [
+            r["residue"] for r in rows if r["sibling condition (5) holds"]
+            and r["Frobenius has eigenvalue 1 on Sym^5 T_7(-2) mod 7"] and r["residue is a square"]],
+        "rows": rows,
+    }
+    return summary
+
+
 def e0_trace(p):
     K = Fp2(p)
     return -sum(K.leg[(x ** 3 - x * x - 77 * x + 289) % p] for x in range(p))
@@ -304,6 +387,12 @@ def special():
         rec["cycle of w"] = cycle_data(p, w)
         if p == 653:
             rec["cycle of -11"] = cycle_data(p, (-11) % p)
+            rec["around the cycle of w"] = around_cycle(p, w)
+            rec["around the cycle of -11"] = around_cycle(p, (-11) % p)
+            # the fast count agrees with the plain one at the two recorded siblings
+            for key in ("cycle of w", "cycle of -11"):
+                sroot = tuple(rec[key]["sibling root"])
+                assert trace2_fast(K, models(K, sroot, "R")) == trace2(K, models(K, sroot, "R"))
         else:
             rec["steps"] = [cycle_data(p, x) for x in (1, 13)]
         out[str(p)] = rec

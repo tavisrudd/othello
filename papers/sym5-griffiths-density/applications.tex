@@ -115,7 +115,8 @@ Implied constants below depend on \(\mathcal Q\) and the sets \(S_q\),
 \(4\alpha_4\alpha_6\asymp X^{5/6}\). Pairs with \(a_4a_6=0\) number
 \(O(X^{1/2})\). For \(a_4a_6\ne0\), minimality is detected by
 \(\sum\mu(d)\) over \(d\) with \(d^4\mid a_4\) and \(d^6\mid a_6\), and
-such \(d\) satisfy \(d\le X^{1/12}\). If \(d\) has a prime factor
+such \(d\) satisfy \(d\le\min\bigl((X/4)^{1/12},(X/27)^{1/12}\bigr)\le
+X^{1/12}\), as \(d^4\le|a_4|\le\alpha_4\) and \(d^6\le|a_6|\le\alpha_6\). If \(d\) has a prime factor
 \(q\in\mathcal Q\), then \((a_4,a_6)\equiv(0,0)\bmod q\), which is
 excluded. For \(d\) prime to \(n_{\mathcal Q}\), the conditions
 \(d^4\mid a_4\), \(d^6\mid a_6\) and \((a_4,a_6)\bmod q\in S_q\) define, by
@@ -180,7 +181,8 @@ inertia at \(23\) therefore lies in the kernel defining \(\Q_b\), and
 \end{proof}
 
 \begin{remark}\label{rem:equidistribution}
-The condition of the lemma is equidistributed. The image of \(G_\Q\) in
+The condition of the lemma is equidistributed. This remark is not used
+below. The image of \(G_\Q\) in
 \(\mathrm{Aut}\,E_0[7]\) is \(\mathrm{GL}_2(\F_7)\)
 \cite[Lemma~3.2]{RuddTower}, and \(\mathcal A=\Sym^5E_0[7]\otimes\det^{-2}\)
 is an absolutely irreducible representation of it, since \(5<7\), on
@@ -190,7 +192,11 @@ for a cocycle \(\xi\), comparing \(\xi(zg)\) and \(\xi(gz)\) gives
 \(-\xi(z)/2\). By inflation and restriction, \(b\) restricts to a nonzero
 equivariant homomorphism \(G_{\Q(E_0[7])}\to\mathcal A\), whose image is
 all of \(\mathcal A\); thus \(\Gal(\Q_b/\Q(E_0[7]))\simeq\mathcal A\) has
-order \(7^6\). Above a given \(g\in\mathrm{GL}_2(\F_7)\) the values
+order \(7^6\), and \([\Q_b:\Q]=7^6\,|\mathrm{GL}_2(\F_7)|=7^6\cdot2016\),
+as \(\Q(\mathcal A)=\Q(E_0[7])\): no element of \(\mathrm{GL}_2(\F_7)\) other
+than \(1\) acts trivially on \(\mathcal A\). This is the contribution of
+\(\Q_b\) to the degree \([M:\Q]\) in Proposition~\ref{prop:chebotarev};
+the other factors of \(M\) are not computed here. Above a given \(g\in\mathrm{GL}_2(\F_7)\) the values
 \(b(\varphi)\) run once through \(\mathcal A\), so by Chebotarev's theorem,
 among the primes whose Frobenius on \(E_0[7]\) is conjugate to \(g\), those
 with \(\loc_pb=0\) have relative density \(7^{-d(g)}\), where \(d(g)\) is

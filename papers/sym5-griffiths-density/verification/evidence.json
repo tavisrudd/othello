@@ -20,6 +20,13 @@
     ],
     "role": "Corroboration, not used in any proof: the code base of Proposition cert-computation, with compare.py, recomputes from the published formulas of the cited Selmer and tower papers the value Lambda_23(cl B) = (0,6) of the Selmer paper's Proposition 3.9 at the markings s = ±3 (source w) and Lambda_23(cl A) = 0 at ±9 (source z), with negative and invariance controls."
   },
+  "fixedlines23": {
+    "checksum_manifest": "verification/fixed-lines-23/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Second implementation, sharing only the defining formulas with detector-23, of Proposition cert-computation(3) and of the incidence-open counts in (1): twisted forms built from the cycle decomposition of h, every hF-fixed line found through its unique point on a fixed hyperplane of the twisted P^4(F_23) (or inside it), the recipe and the group law in independent arithmetic of F_{23^n}; reproduces the counts 375, 555, 530, 530, 588, the vectors (chi(sigma_{h,i}))_i at s = 3 and s = -3, the 370 and 412 triangle routes, and the counts 328 and 312."
+  },
   "identities": {
     "checksum_manifest": "verification/arithmetic/SHA256SUMS",
     "commands": [
@@ -32,6 +39,6 @@
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Identities behind Proposition sibling-sign; the closed form checked against direct point counts over F_{p^2} for every admissible J at every prime 11 <= p <= 199 (1019 cases); the factors of the sibling sign along the cycle 9, 1, 13 at 23; at 653 the residues 468 and 642, their cycles of period 20, predecessors 204 and 590, sibling counts 427707 against the twisted count 425113 (Proposition 653); class numbers h(-83) = 3 and h(-2603) = 20; the cubic Q_J/(X-w) has no root modulo 19."
+    "role": "Identities behind Proposition sibling-sign; the closed form checked against direct point counts over F_{p^2} for every admissible J at every prime 11 <= p <= 199 (1019 cases); the factors of the sibling sign along the cycle 9, 1, 13 at 23; at 653 the residues 468 and 642, their cycles of period 20, predecessors 204 and 590, sibling counts 427707 against the twisted count 425113, and around both cycles at every residue the predecessor, trace, factors of the sibling sign, direct sibling count, condition (5), squareness and the mod-7 eigenvalue test (Proposition 653); class numbers h(-83) = 3 and h(-2603) = 20; the cubic Q_J/(X-w) has no root modulo 19."
   }
 }

@@ -6,20 +6,24 @@ points to them. Evidence for rows N1–N4 is `literature-audit.md` in this direc
 which a novelty verdict rests was read at full text except one Shnidman–Sweeting preprint;
 MathSciNet NOT COVERED, so every novelty sentence keeps "to our knowledge").
 
-| Row | Label                                | Proved in  | Rests on                                                                                      |
-|-----|--------------------------------------|------------|-----------------------------------------------------------------------------------------------|
-| C1  | `thm:certificate`                    | §4         | machinery of §3; Serre open image; specialization and return lemma of the tower paper         |
-| C2  | `thm:cert23`, `cor:loc23`            | App. B     | construction of the Selmer paper §2; `prop:cert-computation` (`certificate23` bundle)         |
-| C3  | `prop:certificate-23`                | §5         | C2; `prop:sibling-sign`; `census23`, `sibling` bundles                                        |
-| C4  | `thm:family`                         | §5         | C1, C3; CM list for t in Q                                                                    |
-| C5  | `thm:explicit`                       | §5         | C4; Hensel data; `lem:sieve`                                                                  |
-| C6  | `prop:chebotarev`, `thm:per-prime`   | §6         | C1, C3; `prop:sibling-sign`; Chebotarev; `lem:spread` (non-effective finite set)              |
-| C7  | `thm:density-one`                    | §6         | C6; `lem:sieve`; CM list                                                                      |
-| C8  | `prop:sibling-sign`                  | §3.3       | tower paper Lemma 3.4; Néron–Ogg–Shafarevich; identities and checks in the `sibling` bundle   |
-| C9  | `prop:653`                           | §7         | exact computation (`sibling` bundle)                                                          |
+| Row | Label                                                                    | Proved in | Rests on                                                                                                                                                      |
+|-----|--------------------------------------------------------------------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| C1  | `thm:certificate`                                                        | §4        | machinery of §3; Serre open image; return lemma `lem:return` (proved here); specialization Prop. 3.7 of the tower paper                                       |
+| C2  | `thm:cert23`, `cor:loc23`                                                | App. C    | App. B (construction after the Selmer paper §2, proved here); `prop:cert-computation` (`certificate23`, `fixedlines23` bundles)                               |
+| C3  | `prop:certificate-23`                                                    | §5        | C2; `prop:sibling-sign`; `census23`, `sibling` bundles                                                                                                        |
+| C4  | `thm:family`                                                             | §5        | C1, C3; CM list for t in Q                                                                                                                                    |
+| C5  | `thm:explicit`                                                           | §5        | C4; Hensel data; `lem:sieve`                                                                                                                                  |
+| C6  | `prop:chebotarev`, `thm:per-prime`                                       | §6        | C1, C3; `prop:sibling-sign`; Chebotarev; `lem:spread` (non-effective finite set)                                                                              |
+| C7  | `thm:density-one`                                                        | §6        | C6; `lem:sieve`; CM list                                                                                                                                      |
+| C8  | `prop:sibling-sign`                                                      | §3.3      | tower paper Lemma 3.4; Néron–Ogg–Shafarevich; identities and checks in the `sibling` bundle                                                                   |
+| C9  | `prop:653`                                                               | §7        | exact computation (`sibling` bundle), including both cycles; no certificate at 653 is claimed                                                                 |
+| C10 | `lem:fano-h1`, `prop:fano-edge`, `lem:cert-degree`, `lem:fano-projector` | App. B    | tangent bundle theorem (Clemens–Griffiths 12.37, Roulleau Prop. 12); Milne Thm. 3.2; Clemens–Griffiths 11.19, 13.1; identities in `detector-23/identities.py` |
 
 Method attributions (no novelty claim): the appendix proving the certificate at 23 follows the
-method of the detector theorem of the Selmer paper (Theorem 3.2). `prop:sibling-sign` plays the
+method of the detector theorem of the Selmer paper (Theorem 3.2), re-deriving its arithmetic
+diagonal, fixed-line identity and linear algebra with the same objects (same method, not an
+independent one). Appendix B reproduces the construction of the Selmer paper §2 (v0.6.0) with
+proofs; the construction originates there. `prop:sibling-sign` plays the
 role, for 3-isogenies and the root model, of Shnidman–Sweeting Lemmas 13.4–13.5 [arXiv:2612.00336];
 no priority is claimed for it.
 

@@ -8,10 +8,11 @@ bash verification/replay.sh
 
 The script works from any directory. It needs Bash and Python 3.9 or later,
 uses only the Python standard library, and needs no network access or external
-checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS` and
-`detector-23/SHA256SUMS`, then regenerates the three arithmetic outputs and
-compares them byte for byte. All arithmetic is exact; the replay takes about
-fifteen seconds. The programs of `detector-23/` run only with `--detector`
+checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS`,
+`fixed-lines-23/SHA256SUMS` and `detector-23/SHA256SUMS`, then regenerates the
+three arithmetic outputs and the output of `fixed-lines-23/enumerate.py` and
+compares them byte for byte. All arithmetic is exact; the replay takes under a
+minute. The programs of `detector-23/` run only with `--detector`
 (see below).
 
 ## Certificates and Scope
@@ -65,7 +66,16 @@ with the tracked file. It establishes:
   of period 20 with predecessors 204 and 590, sibling counts 427707 (the count
   of the target) against the twisted count 425113, so the sibling condition
   fails for both, and h(−2603) = 20;
-- that the cubic Q_J/(X − w), J = J₁(w), has no root modulo 19.
+- that the cubic Q_J/(X − w), J = J₁(w), has no root modulo 19;
+- around both cycles of period 20 at 653, at every residue x with predecessor
+  u: the trace of R_x, the two factors of the sibling sign, the sibling count
+  over the field of p² elements (a faster count, checked against the plain one
+  at the two recorded siblings, and against the closed form at every step),
+  whether condition (5) holds, whether x is a square, and whether Frobenius has
+  the eigenvalue 1 on Sym⁵T₇(−2) mod 7. Condition (5) holds at ten residues of
+  each cycle; at 165, 296, 508, 539, 647 and 207, 230, 361 the trace is 3 and
+  the eigenvalue 1 occurs. Conditions (2) and (4) of a certificate are not
+  tested.
 
 The sibling counts at 23 agree with those of the other two programs.
 Searched domain and stop condition of the closed-form check: all primes
@@ -75,6 +85,25 @@ computationally, since the closed form is proved in the manuscript.
 The trust boundary is Python integer and rational arithmetic, these public
 programs, and the manuscript's deductions from their finite outputs. No Lean
 proof or numerical approximation is claimed.
+
+## Second Enumeration of the Fixed Lines at 23
+
+`fixed-lines-23/enumerate.py --check` regenerates `fixed-lines.json` and
+compares it with the tracked file (standard library only, about 25 seconds).
+It was written from the manuscript's formulas alone and shares no code with
+`detector-23/`. It represents F_{23^n} (n = 1, 2, 3, 5) by discrete-logarithm
+tables over a primitive trinomial (irreducibility and primitivity tested), builds
+the F₂₃-form of each twisted cubic from the cycle decomposition of h, and finds
+every hF-fixed line through its unique point on the hyperplane y₀ = 0 of the
+twisted coordinates, or inside that hyperplane (deduplicated by reduced row
+echelon form); every line found is checked at all 24 of its points. It
+evaluates the recipe with the same routes as the appendix and compares every
+defined direct route. It reproduces, at s = ±3: the counts 375, 555, 530, 530,
+588 for h = 1, h₂, h₅, h₅′, h₃; the vectors (χ(σ_{h,i}))_i of the
+Proposition on the finite computation; the use of a triangle route in 370 and
+412 pairs; and the counts 328 and 312 of lines in the incidence open. Ergodis
+is not used: it has no extension fields above order 256 and no elliptic-curve
+group law.
 
 ## The Certificate at 23
 
@@ -150,8 +179,10 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `density23.py` | 11593 |
 | `independent.out` | 249 |
 | `independent.py` | 3310 |
-| `sibling.json` | 8011 |
-| `sibling.py` | 11638 |
+| `sibling.json` | 24392 |
+| `sibling.py` | 15619 |
+| `fixed-lines-23/enumerate.py` | 34762 |
+| `fixed-lines-23/fixed-lines.json` | 8678 |
 | `detector-23/a5.py` | 1678 |
 | `detector-23/certificate.json` | 5579 |
 | `detector-23/certificate.py` | 7524 |

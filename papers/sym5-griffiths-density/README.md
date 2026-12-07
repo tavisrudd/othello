@@ -14,17 +14,19 @@ The proof starts from one local nonvanishing: the integral 7-adic Abel–Jacobi 
 
 ## Verification
 
-| Claim                                                                                    | Status                                                                        | How to check                                    |
-|------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|-------------------------------------------------|
-| Census over the field of 23 elements; cycle 9, 1, 13; sibling counts; Hensel derivatives | exact computation in this package, with a second route                        | `bash verification/replay.sh`                   |
-| Discriminant, Fricke, model and sibling-sign identities                                  | exact computation in this package                                             | `bash verification/replay.sh`                   |
-| Closed form of the sibling sign                                                          | proved in the manuscript; checked against point counts for all p ≤ 199        | `bash verification/replay.sh`                   |
-| Sibling condition fails at 653                                                           | exact computation in this package                                             | `bash verification/replay.sh`                   |
-| Certificate at 23                                                                        | proved in the manuscript (Appendix B); its finite statements checked here     | `make detector-check`                           |
-| Value Λ₂₃(cl B) = (0,6) of the cited paper                                               | recomputed here as a corroboration; not used                                  | `make detector-check`                           |
-| Torsion bound, towers, certificates, Chebotarev step, sieve                              | proved in the manuscript                                                      | reading                                         |
-| Statement map, import and evidence registries, abstract and README ledes                 | source consistency only, no mathematics                                       | `make check`                                    |
-| Committed PDF equals a clean build of the sources                                        | build reproducibility only                                                    | `make release-check`                            |
+| Claim                                                                                    | Status                                                                    | How to check                  |
+|------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|-------------------------------|
+| Census over the field of 23 elements; cycle 9, 1, 13; sibling counts; Hensel derivatives | exact computation in this package, with a second route                    | `bash verification/replay.sh` |
+| Discriminant, Fricke, model and sibling-sign identities                                  | exact computation in this package                                         | `bash verification/replay.sh` |
+| Closed form of the sibling sign                                                          | proved in the manuscript; checked against point counts for 11 ≤ p ≤ 199   | `bash verification/replay.sh` |
+| Sibling condition at 653 around both cycles                                              | exact computation in this package                                         | `bash verification/replay.sh` |
+| Fano cycles, edge maps and projector (construction of the cited Selmer paper)            | proved in the manuscript (Appendix B)                                     | reading                       |
+| Certificate at 23                                                                        | proved in the manuscript (Appendix C); its finite statements checked here | `make detector-check`         |
+| Fixed lines at 23 and the sums over them                                                 | second implementation sharing only the formulas                           | `bash verification/replay.sh` |
+| Value Λ₂₃(cl B) = (0,6) of the cited paper                                               | recomputed here as a corroboration; not used                              | `make detector-check`         |
+| Torsion bound, towers, certificates, Chebotarev step, sieve                              | proved in the manuscript                                                  | reading                       |
+| Statement map, import and evidence registries, abstract and README ledes                 | source consistency only, no mathematics                                   | `make check`                  |
+| Committed PDF equals a clean build of the sources                                        | build reproducibility only                                                | `make release-check`          |
 
 ## AI assistance
 
