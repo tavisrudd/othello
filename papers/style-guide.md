@@ -309,6 +309,10 @@ card, or session history. State a candidate set by its mathematical
 definition, a test by its criterion and outcome, and a computation by what it
 certifies. Process records live in the repository notes, not in the paper.
 The AI assistance disclosure is the one exception and keeps its standard form.
+Its wording is fixed: copy it verbatim from an existing paper. No worker or
+agent may reword, qualify, extend or weaken it, and it never refers to private
+material (claim ledgers, notes, audits, reviews) or to how sources were
+checked.
 
 ## Literature, novelty, and tone
 

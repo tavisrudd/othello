@@ -241,6 +241,11 @@ any decision waiting on Tavis.
   side commit with a temporary GIT_INDEX_FILE + commit-tree + update-ref, and
   export with --source-ref that commit; the worker carries the change to main.
   Concept DOI 10.5281/zenodo.24942644 (summary updated; README badge comes with v0.2.0).
+- 2026-12-07 (standing, Tavis, emphatic): the AI assistance disclosure is
+  verbatim standard text; never reword, qualify or extend it, never refer to
+  the claim ledger or any private material in a public paper or README. Put
+  this in every paper brief, and grep for disclosure changes in every review
+  before export (diff the disclosure against sym5-griffiths-density's).
 - 2026-12-07 (pending): after sym5-griffiths-exceptional v0.2.0 is out, open a
   scouting card (lane cubic-threefolds unless Tavis says otherwise) testing the
   method on the genus-three Ceresa cycle: torsor with affine monodromy, local
