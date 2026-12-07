@@ -1,4 +1,24 @@
 {
+  "cor:cert-swap-sign": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "certificate23",
+      "crosscheck23",
+      "valuetable"
+    ],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "da150dc955075e06c7808478c6dfc18605502d7ee7c19139eb46067bef7391dd",
+    "uses": [
+      "lem:cert-swap",
+      "lem:cert-edge",
+      "lem:cert-value",
+      "lem:cert-fixed",
+      "prop:cert-computation",
+      "thm:cert23"
+    ]
+  },
   "cor:loc23": {
     "coverage": "absent",
     "declarations": [],
@@ -42,6 +62,24 @@
     "kind": "lemma",
     "statement_sha256": "644eaa527336a815ad9919b4689175fa74d2876d1ee961232456396c215e6cec",
     "uses": []
+  },
+  "lem:cert-c-constant": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "fano",
+      "neron"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "af89c9b9a3b9a745881175256b0262f7dff2e534e1ebd3f5baff83e2ee8c3404",
+    "uses": [
+      "lem:cert-degree",
+      "lem:cert-cohomology",
+      "lem:integral-model",
+      "lem:fano-triangle",
+      "lem:return"
+    ]
   },
   "lem:cert-cohomology": {
     "coverage": "absent",
@@ -124,7 +162,7 @@
       "cycle-pullback"
     ],
     "kind": "lemma",
-    "statement_sha256": "46df3c01114093b2e52c8778dd9d620985cd264a19bd008d07bc0766b5b33da8",
+    "statement_sha256": "5da5952d9e292e8fe067e6f39ea633f3b19d8dfaca4358fb209a6acf3be4cb01",
     "uses": [
       "lem:cert-swap",
       "lem:cert-edge",
@@ -140,15 +178,14 @@
       "fano-albanese"
     ],
     "kind": "lemma",
-    "statement_sha256": "c9954092355a41684011a70fcd3e92296a0f3d900c86e34d11c45823ec8a061a",
+    "statement_sha256": "e824b2afa32bac777b032ea94975fe0fcf95b671883c1bc91b66a0f062c2a558",
     "uses": [
       "prop:fano-edge",
       "lem:fano-h1",
       "lem:cert-degree",
+      "lem:cert-c-constant",
       "lem:fano-triangle",
-      "lem:integral-model",
-      "lem:cert-value",
-      "prop:cert-computation"
+      "lem:integral-model"
     ]
   },
   "lem:cert-value": {
@@ -429,7 +466,8 @@
       "certificate23",
       "crosscheck23",
       "detector23",
-      "fixedlines23"
+      "fixedlines23",
+      "valuetable"
     ],
     "imports": [],
     "kind": "proposition",
@@ -441,7 +479,8 @@
     "declarations": [],
     "evidence": [
       "arith47",
-      "certificate47"
+      "certificate47",
+      "valuetable"
     ],
     "imports": [],
     "kind": "proposition",
@@ -639,7 +678,7 @@
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "9eed74196ebd7d56d3041b81a9041111e514879aab67a1b35e9ae6069fc1f97e",
+    "statement_sha256": "08ef4167da239b864af97886e7222514ede5d7ef594de2817709eea8304ca225",
     "uses": [
       "thm:family",
       "prop:certificate-47",
@@ -658,7 +697,7 @@
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "02fe785f4ef96acbb332a8af129132d9f6d4e753d02638dd40e9c988021383f2",
+    "statement_sha256": "d4db5ea090fd5535e284aa3c131a01e07c5c213d3237fe744f9e9a986c5952cd",
     "uses": [
       "prop:certificate-23",
       "thm:certificate"

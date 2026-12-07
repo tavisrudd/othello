@@ -32,7 +32,8 @@ carry \(493\) points, so condition~(5) holds for the residue \(13\), but
 condition~(4) cannot: \(R_{13}\) has trace \(-3\), so Frobenius acts on
 \(T_{R_{13}}/7T_{R_{13}}\) with eigenvalues \(-2^{i+1}\), none equal to
 \(1\) modulo seven, and \(H^1(\Q_{23},T_{R_{13}})=0\) by
-Lemma~\ref{lem:local-h1}. So the returns are to \(9\).
+Lemma~\ref{lem:local-h1}, as \((V_R/T_R)^{G_{\Q_{23}}}=0\) when
+\(\mathrm{Fr}-1\) is injective on \((V_R/T_R)[7]\simeq T_R/7T_R\). So the returns are to \(9\).
 
 The second certificate has conjugate markings.
 
@@ -129,8 +130,14 @@ six residues (Appendix~\ref{app:evidence}).
 \end{proof}
 
 \begin{remark}\label{rem:square-class}
-A certificate \((p,\bar w)\) with \(\bar w\) a square reaches no curve
-with \(j\)-invariant \(1728-3v^2\), \(v\in\Q^\times\). The identities
+Say that a certificate \((p,\bar w)\) \emph{reaches} an elliptic curve \(E\)
+if Theorem~\ref{thm:certificate} applies to a parameter \(t\), in a number
+field \(K\) with a place \(v\) such that \(K_v=\Q_p\), with
+\(j(R_t)=j(E)\). A certificate \((p,\bar w)\) with \(\bar w\) a square, for
+any \(p\) allowed in Definition~\ref{def:certificate}, including \(p=5\),
+reaches no curve with \(j\)-invariant \(1728-3v^2\), \(v\in\Q^\times\). This
+is a statement about the method, not about the Griffiths groups of these
+curves. The identities
 \(J_3(x)-1728=(x^2+18x-27)^2/x\) and
 \(J_1(y)-1728=(y^2-486y-19683)^2/y^3\) (Appendix~\ref{app:evidence}) and
 \(J_3(x)=J_1(f(x))\ne1728\) on \(\mathcal T_p\) show that \(x\) and \(f(x)\)
@@ -274,9 +281,8 @@ points over \(\F_{23}\). Put \(J=j(E_w)=J_1(w)\), which is
 \(23\)-integral with \(J\equiv15\pmod{23}\). By
 Lemma~\ref{lem:local-tower}, under a fixed embedding
 \(\iota_{23}:\overline\Q\to\overline\Q_{23}\) the quartic \(Q_J\) has
-exactly two roots in \(\Q_{23}\), namely \(w\) and another \(y_0\). The
-cubic \(Q_J/(X-w)\) has no root modulo \(19\) (Appendix~\ref{app:evidence}),
-so it is irreducible over \(\Q\) and \(\Q(y_0)\) is a cubic field. Put
+exactly two roots in \(\Q_{23}\), namely \(w\) and another root
+\(y_0\in\overline\Q\). Put
 \(u=729/y_0\); by the Fricke identity \(J_3(u)=J\), so
 \(g_u=Q_J/(X-y_0)\), which has the root \(w\). Let
 \[
@@ -323,7 +329,7 @@ open in it: the conditions exclude the closed locus of lines meeting
 \(Q_0\), the closed locus where \(L_w\) vanishes at a point of the
 projected line on \(Q_0\), and the closed locus where the line meets both
 residual lines over a point of \(Q_0\) (as in the proof of
-Lemma~\ref{lem:return}). It meets the generic fibre, as \(w\) is
+Lemma~\ref{lem:integral-model}). It meets the generic fibre, as \(w\) is
 admissible. The structure map is flat of finite presentation, hence open,
 so the image of the incidence open, which contains the generic point, is
 cofinite.

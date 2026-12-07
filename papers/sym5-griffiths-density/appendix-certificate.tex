@@ -70,11 +70,14 @@ so no graph of Frobenius enters. The normalization of the cup form on the
 second cohomology of the Fano surface, which
 in~\cite[Lemma~3.3]{RuddSelmer} rests on a computed witness, is replaced
 by Lemma~\ref{lem:cert-degree}, which fixes it up to the square of a unit
-of \(\F_7\); this suffices for nonvanishing.
+of \(\F_7\); this suffices for nonvanishing. Only the square of the integer
+\(c_s\) of that lemma enters, so its sign, which depends on orientations,
+plays no role.
 
 Three kinds of input are used. \emph{Proved here:}
 Lemmas~\ref{lem:cert-edge} to~\ref{lem:cert-fixed-odd}, the deduction of
-Theorems~\ref{thm:cert23} and~\ref{thm:cert47}, and the construction of the edge maps and
+Theorems~\ref{thm:cert23} and~\ref{thm:cert47} and of
+Corollary~\ref{cor:cert-swap-sign}, and the construction of the edge maps and
 their behaviour under \(A_5\) (Appendix~\ref{app:fano}). \emph{Cited:} the
 Fano scheme of a smooth cubic threefold over a
 base~\cite[(1.4), (1.12), (1.16)(i), (3.3), (4.2)]{AltmanKleiman}; the N\'eron
@@ -112,7 +115,13 @@ rational and \(k_2=\F_{p^2}\) for conjugate markings. At \(23\) with
 
 Let \(\bar k\) be an algebraic closure of \(k\) with arithmetic Frobenius
 \(\varphi\); cohomology is \'etale cohomology with coefficients in the
-twists \(\F_7(r)\). As \(p\not\equiv1\pmod7\), \(H^1(k,\F_7(1))=0\). For a
+twists \(\F_7(r)\). As \(p\not\equiv1\pmod7\), \(H^1(k,\F_7(1))=0\). Over
+\(k_2=\F_{p^2}\) the analogous group vanishes only if
+\(p^2\not\equiv1\pmod7\), as at \(47\), where \(p^2\equiv4\); nothing below
+uses its vanishing: for conjugate markings the class \(y\) is defined over
+\(k\) and restricted to \(k_2\), and the classes \(\epsilon'_i\) in the proof
+of Lemma~\ref{lem:cert-value} are killed by the vanishing of geometric
+integrals. For a
 finite extension \(k'\) of \(k\), evaluation at \(\varphi^{[k':k]}\)
 identifies \(H^1(k',\F_7)\) with \(\F_7\); under these identifications
 corestriction to a subfield is the identity, as the transfer carries the
@@ -510,7 +519,7 @@ when \(15Q=c\,(5,14)\) on \(R\). The class representatives
 \(h_2,h_5,h_5',h_3\) are the permutations of the labels with one-line
 forms \(013254\), \(024153\), \(045231\) and \(120534\).
 
-\begin{proposition}\label{prop:cert-computation}\coverage{absent}\evidence{census23,certificate23,crosscheck23,detector23,fixedlines23}
+\begin{proposition}\label{prop:cert-computation}\coverage{absent}\evidence{census23,certificate23,crosscheck23,detector23,fixedlines23,valuetable}
 Let \(s\in\{3,-3\}\), over \(\F_{23}\).
 \begin{enumerate}
 \item \emph{Good residue.} The scalars of
@@ -565,7 +574,9 @@ defined for the first choice of \(g\) in all but \(370\) at \(s=3\) and
 \(412\) at \(s=-3\); in these it is undefined for both choices of \(g\)
 and for \(f_{5i}\), and
 \(f_{i5}(L)=f_{ij}(L)+f_{j5}(L)\) is used for a label \(j\) at which
-both are defined, by Lemma~\ref{lem:cert-edge}(3). Wherever several of
+both are defined, by Lemma~\ref{lem:cert-edge}(3). That relation is
+Lemma~\ref{lem:fano-triangle}, whose proof uses only part~(1) of this
+proposition. Wherever several of
 the four expressions \(f_{45}(g^{-1}L)\), \(-f_{45}(g'^{-1}L)\) for
 \(f_{i5}(L)\) are defined they agree (\(39{,}921\) and \(39{,}924\)
 comparisons). (4): \texttt{certificate.py}, for one vector \(v\); if
@@ -603,9 +614,70 @@ formed with \(g\) in place of \(g^{-1}\) or if \(b_{g,i}\) is formed with
 entry of one vector of~(3), either through the shapes or through the
 relation. These controls are recorded by the program \texttt{linalg.py}
 of Appendix~\ref{app:evidence}.
-The value \(N_s\) itself is checked only by the two implementations. The
-two markings are separate computations (see the paragraph after
-Lemma~\ref{lem:fano-swap}).
+The value \(N_s\) is computed by three implementations, the third
+starting from the printed vectors of~(3) alone, and the two markings, which
+are separate computations (see the paragraph after
+Lemma~\ref{lem:fano-swap}), are related as the swap relation predicts
+(Remark~\ref{rem:cert-table}).
+
+\begin{remark}\label{rem:cert-table}
+\emph{The value in a basis.} Identify \(W_x\) and \(W_y\) with
+\(W_\Z\otimes\F_7\) through \(x_i,y_i\mapsto e_i-e_5\), let \(\det\) be the
+coordinate of \(\bigwedge^5\) in the basis \(e_0-e_5,\dots,e_4-e_5\), and
+let \(C\) act on \(\bigwedge^2W\) as the sum of the twelve elements of \(A_5\)
+conjugate to \(z\mapsto z+1\). The forms
+\(\ell_k(x_I\wedge y_J)=\det(x_I\wedge C^ky_J)\), \(k=0,1,2\), are invariant
+and form a basis of \(\mathcal L\); in it \(\mathsf D=(3,0,5)\).
+Table~\ref{tab:cert-value} gives, for each certificate, a vector \(v\) with
+\(\sum v_{g,i}\mathsf m_{g,i}=\mathsf D\), the forms \(\mathsf m_{g,i}\) and the
+values \(b_{g,i}\) at its support, the value \(N\), and a solution \(\ell\) of the
+\(300\) equations. At \(23\) the solutions are \(\ell+\lambda(3,4,1)\),
+\(\lambda\in\F_7\), and \(\mathsf D(3,4,1)=0\); at \(47\) the solution is
+unique. By Lemmas~\ref{lem:cert-fixed} and~\ref{lem:cert-fixed-odd},
+\(\gamma_{\bar s}^{-2}\ell_S\) is a solution. The values \(b_{g,i}\) follow
+from the vectors of Proposition~\ref{prop:cert-computation}(3), or
+of Proposition~\ref{prop:cert-computation-47}(3), with the extension of
+\(\sigma\) and~\eqref{eq:cert-sums} or~\eqref{eq:cert-sums-odd}; they are
+the same at \(s=3\) and \(s=-3\).
+
+\emph{The two rows at \(23\).} Let \(\gamma\) be odd and \(h\in A_5\), and put
+\(h'=\gamma^{-1}h\gamma\). The isomorphism \(\gamma^{-1}\colon S_3\to S_{-3}\)
+commutes with \(F\) and carries the lines fixed by \(hF\) to those fixed by
+\(h'F\), so Lemmas~\ref{lem:cert-swap} and~\ref{lem:cert-edge}(3) give
+\[
+ \sigma^{(3)}_{h,i}=\varepsilon\bigl(\sigma^{(-3)}_{h',\gamma^{-1}(i)}
+ -\sigma^{(-3)}_{h',\gamma^{-1}(5)}\bigr).
+\]
+Conjugation by \(\gamma\) exchanges the classes of \(h_5\) and \(h_5'\), so
+this relates rows of~(3) that look different. With the vectors of~(3),
+extended to \(A_5\) as in~(4), the relation holds for every odd \(\gamma\)
+and every \(h\) with \(\varepsilon=-1\), and fails with \(\varepsilon=1\). It
+determines the sign from the fixed lines alone, in agreement with
+Corollary~\ref{cor:cert-swap-sign}.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Certificate & \((g,i)\colon v_{g,i};\ \mathsf m_{g,i};\ b_{g,i}\) & \(N\) & \(\ell\)\\
+\midrule
+\((23,9)\), \(s=\pm3\) & \((h_2,0)\colon 6;\ (0,1,3);\ 4\qquad(h_5,0)\colon 3;\ (1,5,5);\ 3\) & \(5\) & \((4,4,0)\)\\
+\((47,40)\) & \((g_4,0)\colon 2;\ (0,2,0);\ 2\qquad(g_4,1)\colon 2;\ (0,0,6);\ 2\) & \(1\) & \((6,1,5)\)\\
+ & \((g_6,0)\colon 5;\ (2,2,0);\ 0\) & & \\
+\bottomrule
+\end{tabular}
+\caption{The value \(N=\sum v_{g,i}b_{g,i}\) of Propositions~\ref{prop:cert-computation}(4)
+and~\ref{prop:cert-computation-47}(4), with all forms in the basis
+\(\ell_0,\ell_1,\ell_2\) of \(\mathcal L\) (Remark~\ref{rem:cert-table}), in
+which \(\mathsf D=(3,0,5)\). The entries are in \(\F_7\); \(v\) vanishes
+outside the listed pairs, and \(\ell\) is a solution of the \(300\)
+equations \(\mathsf m_{g,i}(\ell)=b_{g,i}\). The elements \(h_2,h_5\) are those
+of Proposition~\ref{prop:cert-computation} and \(g_4,g_6\) those of
+Proposition~\ref{prop:cert-computation-47}.}
+\label{tab:cert-value}
+\end{table}
 
 \begin{proof}[Proof of Theorem~\ref{thm:cert23}]
 (1) The conditions of Definition~\ref{def:good-residue} are
@@ -636,14 +708,126 @@ For conjugate markings the computation runs over the maps \(gF\) with
 inputs replace the relation \(F^*x_i=x_i\), \(F^*y_i=py_i\) used above: the
 swap relation, which says what an odd \(g\) does to the edge maps, and the
 fact that \(F\) carries the edge maps of \(\bar s\) to those of \(-\bar s\).
-The sign in the swap relation is fixed by the certificate at \(23\).
+The swap relation holds up to one sign \(\varepsilon\), and the computation
+at \(47\) uses it only through \(\varepsilon^2=1\). Its proof compares the
+polarizations at \(s\) and \(-s\), for which we first show that \(c_s^2\)
+does not depend on \(s\).
 
-\begin{lemma}\label{lem:cert-swap}\coverage{absent}\uses{prop:fano-edge,lem:fano-h1,lem:cert-degree,lem:fano-triangle,lem:integral-model,lem:cert-value,prop:cert-computation}\imports{fano-albanese}
-Let \(\gamma\in\mathrm{PGL}_2(\F_5)\smallsetminus A_5\), write \(\gamma\)
+For an alternating form \(E\) on a vector space write
+\(P(E)\) for the alternating \(4\)-form
+\[
+ P(E)(a_1,a_2,a_3,a_4)=E(a_1,a_2)E(a_3,a_4)-E(a_1,a_3)E(a_2,a_4)
+ +E(a_1,a_4)E(a_2,a_3),
+\]
+so that~\eqref{eq:cert-pfaffian} says that the fourfold cup product on
+\(H^1(S_s,\Z)\) is \(P(\mathcal E)\), and write \(P(E,E')\) for the
+symmetric bilinear form in \((E,E')\) with \(P(E,E)=P(E)\).
+
+\begin{lemma}\label{lem:cert-c-constant}\coverage{absent}\uses{lem:cert-degree,lem:cert-cohomology,lem:integral-model,lem:fano-triangle,lem:return}\imports{fano,neron}
+Let \(\mathcal U\subset\C\) be the set of markings \(s\) such that \(s^2\) is
+admissible.
+\begin{enumerate}
+\item The set \(\mathcal U\) is the complement of a finite set.
+\item Over \(\mathcal U\) the cubics \(\mathcal V_s\) form a smooth family,
+  whose relative Fano scheme \(\mathcal S_{\mathcal U}\) is smooth and
+  projective over \(\mathcal U\); the curves \(R_{s^2}\) form an abelian
+  scheme \(\mathcal R_{\mathcal U}\); and there is a morphism
+  \(f\colon\mathcal S_{\mathcal U}\to\mathcal R_{\mathcal U}\) over
+  \(\mathcal U\) whose fibre at every \(s\in\mathcal U\) is the edge map
+  \(f_{45}\) of \(S_s\).
+\item The square \(c_s^2\) of the integer of Lemma~\ref{lem:cert-degree}
+  does not depend on \(s\in\mathcal U\). In particular
+  \(c_s^2=c_{-s}^2\), and the square \(\gamma_{\bar s}^2\in\F_7\) of
+  Lemma~\ref{lem:cert-cohomology} is the same at every marking of every good
+  residue.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The set \(\mathcal U\) is stable under \(s\mapsto-s\), and \(s\in\mathcal U\)
+when both \(s\) and \(-s\) satisfy the conditions in the definition of
+admissibility (Section~\ref{subsec:fano}). The indeterminate \(s\) is
+admissible in \(\Q(s)\) (proof of Lemma~\ref{lem:fano-triangle}), hence in
+\(\C(s)\), as admissibility is invariant under extension of the base field
+(proof of Lemma~\ref{lem:return}): the generic point of the \(s\)-line over
+\(\C\) satisfies every condition. The conditions \(s\ne1\),
+\(t(t+27)(t-5)\ne0\), \(s^2\ne-3\), \(\mu\ne0\) and the nonvanishing of the
+discriminant of \(\Phi_s\) are the nonvanishing of rational functions of
+\(s\) that are not identically zero, so they exclude finitely many \(s\); let
+\(\mathcal U_0\) be the open set where they hold. The singular locus of the
+family of cubics over \(\mathcal U_0\) is closed in
+\(\mathbf P^4_{\mathcal U_0}\), so its image in \(\mathcal U_0\) is closed;
+it misses the generic point, so it is finite. On the complement
+\(\mathcal U_1\) the cubic is smooth, and its relative Fano scheme is smooth
+and projective over \(\mathcal U_1\)~\cite[(3.3), (4.2)]{AltmanKleiman}. The
+incidence open is open in it, by the argument of the proof of
+Lemma~\ref{lem:integral-model}, which uses only that \(\theta\) and \(\mu\) are
+units on the base; the structure map, being smooth, is open; so the image of
+the incidence open is an open subset of \(\mathcal U_1\) containing the
+generic point, and its complement is finite. Intersecting the resulting
+cofinite set with its image under \(s\mapsto-s\) gives \(\mathcal U\).
+
+(2) On \(\mathcal U\) the functions \(t\), \(t+27\) and \(t-5\) are units, so
+\(R_{s^2}\) is an abelian scheme \(\mathcal R_{\mathcal U}\)
+by~\eqref{eq:disc-model}, and the relative Fano scheme is as stated by~(1)
+and~\cite[(1.4), (1.12), (1.16)(i), (3.3), (4.2)]{AltmanKleiman}. The curve
+\(\mathcal U\) is a Dedekind scheme and \(\mathcal R_{\mathcal U}\) is the
+N\'eron model of its generic fibre~\cite[\S1.2, Proposition~8]{BLR}; as
+\(\mathcal S_{\mathcal U}\) is smooth over \(\mathcal U\), the edge map
+\(f_{45}\) of the generic fibre extends to a morphism \(f\). For
+\(s_0\in\mathcal U\), the restriction of \(f\) to the discrete valuation ring
+\(\C[s]_{(s-s_0)}\), whose residue field is \(\C\), is the unique extension
+of Lemma~\ref{lem:integral-model}(2), so its fibre at \(s_0\) is the morphism
+extending the recipe, which is \(f_{45}\) of \(S_{s_0}\).
+
+(3) Fix a prime \(\ell\). For \(s\in\mathcal U\) let \(H_s\) and \(H'_s\) be
+the first cohomology with coefficients \(\Q_\ell\) of \(S_s\) and of
+\(R_{s^2}\), let \(q_s\) be the fourfold cup product on \(H_s\), an
+alternating \(4\)-form with values in \(\Q_\ell\) through the trace, and let
+\(\mathcal E_s\) be the form of Lemma~\ref{lem:cert-degree}, extended to
+\(H_s\) through the comparison isomorphism; then
+\(q_s=P(\mathcal E_s)\) by~\eqref{eq:cert-pfaffian}. By smooth and proper
+base change the first cohomology of the fibres of
+\(\mathcal S_{\mathcal U}\) and of \(\mathcal R_{\mathcal U}\) forms lisse
+sheaves on the connected curve \(\mathcal U\), and cup product, the traces
+and \(f^*\) are morphisms of sheaves. So for \(s,s'\in\mathcal U\) there are
+isomorphisms \(H_s\simeq H_{s'}\) and \(H'_s\simeq H'_{s'}\) carrying
+\(q_s\) to \(q_{s'}\), the cup product pairing on \(H'_s\) to that on
+\(H'_{s'}\), and \(f_{45}^*\) at \(s\) to \(f_{45}^*\) at \(s'\). Let \(E\) be
+the form on \(H_{s'}\) obtained from \(\mathcal E_s\). Then
+\(P(E)=q_{s'}=P(\mathcal E_{s'})\), and \(\mathcal E_{s'}\) is nondegenerate;
+by the claim below, \(E=\pm\mathcal E_{s'}\). Evaluating on
+\(f_{45}^*\xi,f_{45}^*\eta\), Lemma~\ref{lem:cert-degree} gives
+\(c_s=\pm c_{s'}\). For a good residue, \(\gamma_{\bar s}^2\) is the residue
+modulo \(7\) of \(c_s^2/4\) for an admissible lift \(s\in\mathcal O\subset\C\)
+of the marking (proof of Lemma~\ref{lem:cert-cohomology}).
+
+\emph{Claim.} Let \(E,E'\) be alternating forms on a vector space of
+dimension ten over a field of characteristic zero, with \(E\) nondegenerate
+and \(P(E)=P(E')\). Then \(E'=\pm E\). First, if \(A\) is an alternating form
+of rank at least six and \(P(A,B)=0\), then \(B=0\). Indeed, take a basis
+\(a_1,\dots,a_n\) with \(A(a_{2i-1},a_{2i})=1\) for \(1\le i\le r\), where
+\(r\ge3\), and \(A\) zero on all other pairs of basis vectors. For
+\(i\le r\) and indices \(j,k\notin\{2i-1,2i\}\), the definition gives
+\(2P(A,B)(a_{2i-1},a_{2i},a_j,a_k)=B(a_j,a_k)+B(a_{2i-1},a_{2i})A(a_j,a_k)\),
+the other four terms containing a value of \(A\) at \(a_{2i-1}\) or
+\(a_{2i}\) and a vector other than its partner. If \(\{j,k\}\) is not one of
+the pairs \(\{2l-1,2l\}\) with \(l\le r\), choose \(i\le r\) with
+\(\{2i-1,2i\}\) disjoint from \(\{j,k\}\), possible as \(r\ge3\); then
+\(B(a_j,a_k)=0\). If \(\{j,k\}=\{2l-1,2l\}\), we get
+\(b_l+b_i=0\) for all \(i\ne l\), where \(b_i=B(a_{2i-1},a_{2i})\); as
+\(r\ge3\), \(b_1=-b_2=b_3=-b_1\), so all \(b_i\) vanish, and \(B=0\). Now
+\(P(E)-P(E')=P(E+E',E-E')\). If \(E+E'\) and \(E-E'\) were both nonzero, both
+would have rank at most four, and \(2E\) would have rank at most eight,
+which is not the case.
+\end{proof}
+
+\begin{lemma}\label{lem:cert-swap}\coverage{absent}\uses{prop:fano-edge,lem:fano-h1,lem:cert-degree,lem:cert-c-constant,lem:fano-triangle,lem:integral-model}\imports{fano-albanese}
+There is a sign \(\varepsilon\in\{\pm1\}\) with the following property. Let
+\(\gamma\in\mathrm{PGL}_2(\F_5)\smallsetminus A_5\), write \(\gamma\)
 also for the isomorphism \(S_{-s}\to S_s\) of Fano surfaces it induces
 (Lemma~\ref{lem:fano-swap}), and let \(a\ne b\) be labels. Then
 \[
- f^{(s)}_{ab}\circ\gamma=-f^{(-s)}_{\gamma^{-1}(a)\gamma^{-1}(b)}\quad\text{on }S_{-s},
+ f^{(s)}_{ab}\circ\gamma=\varepsilon f^{(-s)}_{\gamma^{-1}(a)\gamma^{-1}(b)}\quad\text{on }S_{-s},
 \]
 where \(f^{(\pm s)}\) are the edge maps of the markings \(\pm s\), for
 every admissible \(s\) in a field of characteristic zero and for the two
@@ -684,9 +868,8 @@ Abel--Jacobi maps, so \(\gamma^*\) carries the form \(\mathcal E\) of
 \(f_{ab}=f_{45}\circ g^{-1}\), Lemma~\ref{lem:cert-degree} gives
 \(\mathcal E(\phi^*\xi,\phi^*\eta)=c_s\int\xi\eta\) and
 \(\mathcal E(\psi^*\xi,\psi^*\eta)=c_{-s}\int\xi\eta\), so
-\(\alpha^2c_{-s}=c_s\). By the argument of Remark~\ref{rem:cert-gamma},
-\(c_s^2\) is constant on the admissible locus of the \(s\)-line over
-\(\C\), so \(c_s^2=c_{-s}^2\), \(\alpha^2=\pm1\), and \(\alpha=\pm1\).
+\(\alpha^2c_{-s}=c_s\). By Lemma~\ref{lem:cert-c-constant}(3),
+\(c_s^2=c_{-s}^2\), so \(\alpha^4=1\) and \(\alpha=\pm1\).
 
 The morphism \(\phi-\alpha\psi\) induces zero on \(H^1\), so it is constant
 (argument of Proposition~\ref{prop:fano-edge}(3)), with value \(c\) at the
@@ -709,15 +892,22 @@ characteristic zero, apply Lemma~\ref{lem:integral-model}(3) over
 \(k_0[s]_{(s-s_0)}\) to the surface \(\mathcal S_{-s}\) and the morphisms
 \(\phi\) and \(\varepsilon\psi\), which are defined over this ring, as
 \(\gamma\) is a coordinate permutation; as in the proof of
-Lemma~\ref{lem:fano-triangle}, the identity holds at \(s_0\). For a good
-residue, apply it to the lift \(s\in\mathcal O\) of a marking and then
+Lemma~\ref{lem:fano-triangle}, the identity holds at \(s_0\), with the sign
+\(\varepsilon\) of the generic member. For a good residue, apply it to the
+lift \(s\in\mathcal O\) of a marking and then
 Lemma~\ref{lem:integral-model}(3) over \(\mathcal O\).
+\end{proof}
 
-\emph{The sign.} At the good residue \(9\) of \(23\), let
+\begin{corollary}\label{cor:cert-swap-sign}\coverage{absent}\uses{lem:cert-swap,lem:cert-edge,lem:cert-value,lem:cert-fixed,prop:cert-computation,thm:cert23}\evidence{certificate23,crosscheck23,valuetable}
+The sign of Lemma~\ref{lem:cert-swap} is \(\varepsilon=-1\).
+\end{corollary}
+\begin{proof}
+At the good residue \(9\) of \(23\), let
 \(x^{(\pm3)}_i,y^{(\pm3)}_i\) be the classes of
-Section~\ref{subsec:cert-setting} on \(S_{\pm3}\). The identity for the
-pairs \((i,5)\), Lemma~\ref{lem:cert-edge}(3) and~\eqref{eq:cert-additive}
-give \(\gamma^*x^{(3)}_i=\varepsilon\bigl(x^{(-3)}_{\gamma^{-1}(i)}-x^{(-3)}_{\gamma^{-1}(5)}\bigr)\)
+Section~\ref{subsec:cert-setting} on \(S_{\pm3}\). The identity of
+Lemma~\ref{lem:cert-swap} for the pairs \((i,5)\),
+Lemma~\ref{lem:cert-edge}(3) and~\eqref{eq:cert-additive} give
+\(\gamma^*x^{(3)}_i=\varepsilon\bigl(x^{(-3)}_{\gamma^{-1}(i)}-x^{(-3)}_{\gamma^{-1}(5)}\bigr)\)
 and the same for \(y\), with \(x_5=y_5=0\). So \(\gamma^*\) acts on both
 \(W_x\) and \(W_y\) by \(\varepsilon A\), where \(A\) is the matrix of
 \(\gamma^{-1}\) on \(W\) in the basis \(e_i-e_5\), of determinant \(-1\) as
@@ -734,9 +924,17 @@ both nonzero squares times \(5\); as \(-1\) is not a square modulo \(7\),
 \(\varepsilon=-1\).
 \end{proof}
 
-The sign is confirmed at every fixed line of the computation at \(47\)
-(Proposition~\ref{prop:cert-computation-47}) and, as a Lefschetz number,
-by the fixed-line counts there.
+The corollary is not used in the proof of the certificate at \(47\): there
+the swap relation enters only through Lemma~\ref{lem:cert-fixed-odd}(2), in
+which \(\varepsilon\) occurs squared. That certificate therefore uses the
+computation at \(23\) only through Proposition~\ref{prop:cert-computation}(1)
+and \(\#R_9(\F_{23})=21\), which give the admissibility of the generic member
+and \(R_t(\Q(s))[2]=0\) (Lemma~\ref{lem:fano-triangle}), and not through the
+enumeration of fixed lines at \(23\). The sign enters the Lefschetz numbers
+at \(47\), which confirm it (proof of
+Proposition~\ref{prop:cert-computation-47}), and it relates the two rows of
+the table in Proposition~\ref{prop:cert-computation}(3)
+(Remark~\ref{rem:cert-table}).
 
 Suppose now that the markings are conjugate, so \(k_s=k_2\) and
 \(\bar s^p=-\bar s\). The \(p\)-power map is a morphism
@@ -756,8 +954,9 @@ for \(g\) odd and \(0\le i\le4\).
 Suppose that the markings are conjugate, and let
 \(g\in\mathrm{PGL}_2(\F_5)\smallsetminus A_5\).
 \begin{enumerate}
-\item \((gF)^*x_i=-(x_{g^{-1}(i)}-x_{g^{-1}(5)})\) and
-  \((gF)^*y_i=-p\,(y_{g^{-1}(i)}-y_{g^{-1}(5)})\), with \(x_5=y_5=0\).
+\item \((gF)^*x_i=\varepsilon(x_{g^{-1}(i)}-x_{g^{-1}(5)})\) and
+  \((gF)^*y_i=\varepsilon p\,(y_{g^{-1}(i)}-y_{g^{-1}(5)})\), with \(x_5=y_5=0\)
+  and \(\varepsilon\) the sign of Lemma~\ref{lem:cert-swap}.
 \item For \(0\le i\le4\), \(\mathsf m_{g,i}(\ell_S)=\gamma_s^2\,b_{g,i}\).
 \end{enumerate}
 \end{lemma}
@@ -770,8 +969,8 @@ recipe, hence on \(S\), and likewise for every \(f_{ij}\), as the elements of
 \(A_5\) commute with \(F\). By Lemma~\ref{lem:cert-swap} and
 Lemma~\ref{lem:cert-edge}(3),
 \[
- f_{i5}\circ gF=-f^{(-\bar s)}_{g^{-1}(i)g^{-1}(5)}\circ F
- =-F\circ\bigl(f_{g^{-1}(i)5}-f_{g^{-1}(5)5}\bigr),
+ f_{i5}\circ gF=\varepsilon f^{(-\bar s)}_{g^{-1}(i)g^{-1}(5)}\circ F
+ =\varepsilon F\circ\bigl(f_{g^{-1}(i)5}-f_{g^{-1}(5)5}\bigr),
 \]
 with \(f_{55}=O\). Pull back \(x\) and \(y\) with~\eqref{eq:cert-additive},
 \(F^*x=x\), \(F^*y=py\) and \([-1]^*=-1\).
@@ -791,8 +990,8 @@ geometric points over \(P\), summing over the closed points of
 \(\mathrm{Fix}(hgF)\) gives \(\chi(\operatorname{Tr}_{k_2/k}\sigma_{hg,i})\),
 and \(\int_Sx_i\cup(1,gF)^*\delta=b_{g,i}\). On the other side, by~(1),
 \((gF)^*\) acts on the classes \(\xi_\beta\) as \(\tau_g\) acts on
-\(\bigwedge^2\mathbf V\), the two signs cancelling in each product of two
-classes, and \(\int_Sx_i\cup(1,gF)^*\delta'=\gamma_s^{-2}\,\mathsf m_{g,i}(\ell_S)\)
+\(\bigwedge^2\mathbf V\), the sign \(\varepsilon\) occurring twice in each
+product of two classes, and \(\int_Sx_i\cup(1,gF)^*\delta'=\gamma_s^{-2}\,\mathsf m_{g,i}(\ell_S)\)
 as in the proof of Lemma~\ref{lem:cert-fixed}.
 \end{proof}
 
@@ -810,7 +1009,7 @@ one-line forms \(014532\), \(104523\) and \(123450\), of cycle types
 conjugacy classes of \(A_5\) on the odd coset. The homomorphism \(\chi\) is
 fixed by \(\chi(Q)=c\) when \(36Q=c\,(10,4)\) on \(R\).
 
-\begin{proposition}\label{prop:cert-computation-47}\coverage{absent}\evidence{arith47,certificate47}
+\begin{proposition}\label{prop:cert-computation-47}\coverage{absent}\evidence{arith47,certificate47,valuetable}
 Over \(\F_{47^2}\), with \(\bar s\) as above:
 \begin{enumerate}
 \item \emph{Good residue.} The scalars of
@@ -855,14 +1054,17 @@ list is complete. It evaluates \(f_{i5}(L)\) by every defined expression
 a triangle route \(f_{ij}+f_{j5}\) where none is defined (in \(450\) cases);
 it also checks, at every fixed line and for every \(i\), the relation
 \(F(f_{i5}(L))=-f_{g(i)g(5)}(L)\) that Lemma~\ref{lem:cert-swap} predicts
-(\(32{,}657\) instances, no failure), and the triangle relation on two
-triples of each orbit. The counts equal the Lefschetz numbers
+with \(\varepsilon=-1\) (Corollary~\ref{cor:cert-swap-sign}) (\(32{,}657\)
+instances, no failure), and the triangle
+relation on two triples of each orbit. The counts equal the Lefschetz numbers
 \(1+ca+\tfrac12\bigl(c^2a^2-c_2(a^2-2p)\bigr)+pca+p^2\), \(a=6\),
 \(c=\#\mathrm{Fix}(g)-1\), \(c_2=\#\mathrm{Fix}(g^2)-1\), of a map acting on
 \(H^1(S_{\bar k},\Q_\ell)=W\otimes H^1(R_{\bar k},\Q_\ell)\) as
-\(-g^{-1}\otimes F^*\), which is the \(\ell\)-adic form of
-Lemma~\ref{lem:cert-fixed-odd}(1); with the opposite sign the number for
-\(g_4\) would be \(1969\). The
+\(\varepsilon g^{-1}\otimes F^*\) with \(\varepsilon=-1\), which is the
+\(\ell\)-adic form of Lemma~\ref{lem:cert-fixed-odd}(1) and
+Corollary~\ref{cor:cert-swap-sign}; with \(\varepsilon=1\) the number for
+\(g_4\) would be \(1969\). Neither check is used in the proof of
+Theorem~\ref{thm:cert47}. The
 extension of \(\sigma\) in~(4) is Lemma~\ref{lem:cert-edge}(3) applied to
 \(L\mapsto hL\), which maps the fixed lines of \(gF\) to those of
 \(hgh^{-1}F\), and commutes with the trace.
@@ -896,19 +1098,6 @@ Lemma~\ref{lem:cert-value} and Lemma~\ref{lem:cert-fixed-odd}(2),
 in \(\F_7\), as \(N=1\). As shown after~\eqref{eq:cert-theta}, this
 proves~(2).
 \end{proof}
-
-\begin{remark}\label{rem:cert-gamma}
-In fact \(\gamma_3^2=\gamma_{-3}^2\), although the proof does not use it.
-The admissible \(s\in\C\) form the complement of finitely many points.
-Over this set the Fano surfaces form a smooth projective family, the
-maps \(f_{45}\) form a morphism of families by the N\'eron
-property~\cite[\S1.2, Proposition~8]{BLR}, and
-the cup product on \(H^1\) is locally constant; by~\eqref{eq:cert-pfaffian}
-it determines \(\mathcal E\) up to sign. So \(c_s^2\) is constant on a
-connected set, and \(\gamma_s^2=c_s^2/4\) is the same at both markings. The
-permutation \(z\mapsto2z\) of Appendix~\ref{app:fano} does not give this:
-it relates \(c_{-3}\) to a map of the type of \(f'\) at the marking \(3\).
-\end{remark}
 
 \begin{remark}\label{rem:cert-normalization}
 The functional \(\Theta\) agrees on these cycles with the logarithm of

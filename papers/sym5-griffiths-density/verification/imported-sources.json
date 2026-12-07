@@ -89,6 +89,11 @@
         "aspect": "Fibre",
         "matched": "Smoothness of the special fibre is a hypothesis of a good residue.",
         "requirement": "The cubic is smooth over the base."
+      },
+      {
+        "aspect": "Base",
+        "matched": "Applied over discrete valuation rings (residue characteristic 0, 23 or 47) and over the curve U of admissible markings; geometric connectedness comes from (1.16)(i), applied fibrewise.",
+        "requirement": "(3.3) and (4.2) are stated over an arbitrary locally noetherian base; (1.4), (1.12) and (1.16)(i) over a field, (1.16)(i) for cubic threefolds in every characteristic."
       }
     ],
     "pinpoint": "(1.4), (1.12), (1.16)(i), (3.3), (4.2)",
@@ -172,10 +177,15 @@
         "aspect": "Source",
         "matched": "The relative Fano scheme over Z_p is smooth.",
         "requirement": "The source of the extended maps is smooth over the ring."
+      },
+      {
+        "aspect": "Base",
+        "matched": "Applied over Z_p, Z_{p^2}, local rings of the s-line, and the open curve U of admissible markings in the complex s-line, all Dedekind schemes.",
+        "requirement": "§1.2 works over a Dedekind scheme S (a noetherian normal scheme of dimension at most one), local or global."
       }
     ],
     "pinpoint": "§1.2, Proposition 8",
-    "used": "An abelian scheme over a discrete valuation ring is the Néron model of its generic fibre."
+    "used": "An abelian scheme over a Dedekind scheme (a discrete valuation ring, or the curve of admissible markings over C in Lemma cert-c-constant) is the Néron model of its generic fibre."
   },
   "nos": {
     "citation": "SerreTate",

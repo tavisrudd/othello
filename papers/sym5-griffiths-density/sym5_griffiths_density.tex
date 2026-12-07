@@ -43,11 +43,12 @@ Explicitly, the conclusion holds for every elliptic curve over \(\Q\) whose
 \(21\) modulo \(23\); these \(j\)-invariants have density \(1/8\), and
 among curves with good reduction at \(23\) the condition is
 \(a_{23}=\pm3\). The same holds for six residues modulo \(47\), through a
-second certificate whose Fano cycle is built from a pair of cubic
-threefolds conjugate over \(\F_{47^2}\). This second certificate reaches
-the curves with \(j=1728-3v^2\) for \(v\) in twelve classes modulo \(47\);
-no certificate whose residue is a square reaches any curve of that
-family.
+second certificate, also proved with computer assistance, whose Fano cycle
+is built from a pair of cubic threefolds conjugate over \(\F_{47^2}\). This
+second certificate reaches the curves with \(j=1728-3v^2\) for rational
+\(v\), integral at \(47\), in twelve classes modulo \(47\); with a
+certificate whose residue is a square, the method cannot reach any curve
+of that family.
 
 The proof starts from one local nonvanishing: the integral \(7\)-adic
 Abel--Jacobi class of a Fano-surface cycle on the fifth power of the curve
@@ -127,12 +128,15 @@ infinite-dimensional. No condition is imposed on the reduction of \(E\) at
 \item an elliptic curve over \(\Q\) with good reduction at \(23\) satisfies
   the hypothesis at \(23\) exactly when \(a_{23}(E)=\pm3\), and one with
   good reduction at \(47\) satisfies it at \(47\) exactly when
-  \(a_{47}(E)=\pm6\); these two sets of curves have natural densities
+  \(a_{47}(E)=\pm6\); the set of curves with good reduction at \(23\) and
+  \(a_{23}(E)=\pm3\), and the set with good reduction at \(47\) and
+  \(a_{47}(E)=\pm6\), have natural densities
   \[
    \delta_{23}=\frac{66\cdot23^8}{23^{10}-1}=0.12476\ldots,\qquad
    \delta_{47}=\frac{276\cdot47^8}{47^{10}-1}=0.12494\ldots,
   \]
-  ordered by naive height;
+  ordered by naive height (the sets defined by the condition on \(j(E)\)
+  alone also contain curves with additive reduction);
 \item the \(j\in\Q\) that are \(23\)-integral with \(j\bmod23\in\{12,15,21\}\)
   have natural density \(3/24=1/8\) in \(\Q\), ordered by height; those
   that are \(47\)-integral with \(j\bmod47\) among the six residues also
@@ -162,7 +166,8 @@ Let \(K\) be a number field, \(v\) a place of \(K\) with
 \(K_v=\Q_{23}\), and \(t\in K\) a \(v\)-integral parameter with
 \(t\bmod v\in\{9,1,13\}\) such that \(R_t\) has no complex
 multiplication. Then there are a finite extension \(K^+\) of \(K\), an
-integer \(r\in\{0,1,2\}\), and for every integer \(n\ge2\) with
+integer \(r\in\{0,1,2\}\), both depending on the \(3\)-adic image of \(R_t\)
+and not only on \(t\bmod v\), and for every integer \(n\ge2\) with
 \(n\equiv r\pmod3\) an absolutely irreducible \(\Q\)-linear representation
 \(U_n\) of \(\Gal(\overline\Q/K^+)\) of dimension \(3^n\), induced from a
 quadratic character of an extension of \(K^+\) of degree \(3^n\), with a
@@ -183,11 +188,8 @@ different path: that paper works over \(\Q\) with an explicit \(3\)-adic
 level of \(176\mathrm{c}2\) and controls torsion through its mod-\(7\)
 image, while here Serre's open image theorem and a uniform torsion bound
 take their place, so neither the explicit level nor the trivial summand
-established there is obtained. The theorems concern curves defined over number
-fields, and their content is arithmetic: for a complex curve with
-transcendental \(j\)-invariant, infinite dimensionality would follow from
-that of a single member of the family \(R_t\) by specializing the cycles
-of the family, and we do not consider that case.
+established there is obtained. The theorems concern curves defined over
+number fields.
 
 \paragraph{The key idea.}
 Fix a prime \(p\equiv2\pmod3\) and a residue \(\bar w\in\F_p\). Three local facts at
@@ -212,7 +214,7 @@ image of order \(3^n\); a power of Frobenius at \(p\) fixes every path
 but separates the quadratic characters of a path and its sibling; and a
 Clifford--Mackey argument turns one nonzero class into an absolutely
 irreducible induced representation of dimension \(3^n\). The \(7\)-torsion
-of \(H^1(L,\Sym^5T_7(-2))\) has dimension at most six over \(\F_7\) for
+subgroup of \(H^1(L,\Sym^5T_7(-2))\) has \(\F_7\)-dimension at most six for
 every number field \(L\); this uniform bound shows that the rational
 classes are nonzero once \(3^n>6\), and it removes every hypothesis on the
 mod-\(7\) image of the curve.
@@ -303,15 +305,26 @@ computed by two programs that share only the defining formulas:
 smoothness by Gr\"obner bases in SymPy and in Singular, and the cubic
 \(\Phi_s\), the lines, the sums over them and the linear algebra over
 \(\F_7\) by two independent Python implementations
-(Appendix~\ref{app:evidence}). The certificate at \(47\) uses the same
-method with the maps \(gF\) above; its additional inputs are the swap
-relation between the edge maps of conjugate markings
-(Lemma~\ref{lem:cert-swap}), proved here, whose sign is fixed by the
-certificate at \(23\), and the finite statements of
-Proposition~\ref{prop:cert-computation-47}, each computed by two programs
-sharing only the defining formulas (PARI/GP and Python for the lines and
-the linear algebra, Singular and SymPy for smoothness). It is used only
-for Theorem~\ref{thm:explicit}. The proof also cites results on Fano
+(Appendix~\ref{app:evidence}). The value \(N_s\) is computed a third time,
+by a program that starts from the printed table of fixed-line sums
+(Remark~\ref{rem:cert-table}, Table~\ref{tab:cert-value}), and the tables
+at the two markings are related as the swap relation predicts. The
+certificate at \(47\) uses the same method with the maps \(gF\) above; its
+additional inputs are the swap relation between the edge maps of
+conjugate markings (Lemma~\ref{lem:cert-swap}), proved here up to one sign
+\(\varepsilon\), which the proof uses only through \(\varepsilon^2=1\), and
+the finite statements of Proposition~\ref{prop:cert-computation-47}, each
+computed by two programs that share no code with each other (PARI/GP and
+Python for the lines and the linear algebra, Singular and SymPy for
+smoothness); the second of these programs reuses modules of the first
+implementation at \(23\). The certificate at \(47\) therefore depends on
+the computation at \(23\) only through
+Proposition~\ref{prop:cert-computation}(1) and \(\#R_9(\F_{23})=21\), which
+enter the triangle relation (Lemma~\ref{lem:fano-triangle}), and not
+through the enumeration of fixed lines at \(23\); the value
+\(\varepsilon=-1\) (Corollary~\ref{cor:cert-swap-sign}) follows from the
+certificate at \(23\) and enters only a Lefschetz check at \(47\). This
+certificate is used only for Theorem~\ref{thm:explicit}. The proof also cites results on Fano
 surfaces of cubic threefolds, the N\'eron property of abelian schemes,
 the compatibility of cycle classes with transversal pullback, and
 Bertini's theorem. Two classical inputs are cited without a pinpoint
@@ -353,7 +366,7 @@ Return lemma at a good residue
  & proved here, including the scheme-theoretic steps\\
 Certificates at \(23\) and \(47\)
  & Appendix~\ref{app:certificate}; same method as \cite[Thm.~3.2]{RuddSelmer}
- & proved here, computer-assisted; each finite statement by two programs\\
+ & proved here, computer-assisted; each finite statement by two programs, the value \(N\) by three\\
 Fano schemes and Fano surfaces, tangent bundle theorem, rational maps to
 abelian varieties, N\'eron property, cycle classes, Bertini
  & \cite{AltmanKleiman,ClemensGriffiths,Collino,BeauvillePi1,MilneAV,BLR,SGA4half}
@@ -387,10 +400,18 @@ infinite-dimensional after tensoring with \(\Q\)~\cite[Theorem~(0.2),
 Corollary~(0.3)]{Clemens83}, and Voisin extended this to general
 Calabi--Yau threefolds~\cite{Voisin00}; Nori showed that the rational
 Griffiths group of the generic abelian threefold is
-infinite-dimensional~\cite{Nori89}. These arguments use transcendental
+infinite-dimensional~\cite{Nori89}, and Bardelli that the Griffiths group
+of a general principally polarized abelian threefold \(A\) is not finitely
+generated, through the cycles \(C-[-1]_*C\) of curves \(C\) of genus three
+on \(A\) obtained from isogenies~\cite{Bardelli89}; Fakhruddin studied
+cycles, and Griffiths groups in particular, on generic abelian varieties
+of higher dimension~\cite{Fakhruddin96}. These arguments use transcendental
 parameters. For curves, Ceresa showed that \(C-C^-\) is not algebraically
 equivalent to zero in the Jacobian of a very general curve of genus
-\(g\ge3\)~\cite{Ceresa83}, and Gross and Schoen introduced the modified
+\(g\ge3\)~\cite{Ceresa83}; Collino and Pirola computed the infinitesimal
+invariant of the normal function of \(C-C^-\) and recovered Ceresa's
+theorem from it~\cite{CollinoPirola95}. Gross and Schoen introduced the
+modified
 diagonal cycle on the triple product of a pointed
 curve~\cite{GrossSchoen95}; Hain, Kerr and Tayou, and Gao and Zhang study
 these cycles in families through their normal functions and
@@ -415,17 +436,19 @@ large Galois image and non-torsion
 class~\cite[Theorem~3.7]{EllenbergLoganSrinivasan}. The detection of
 cycle classes through Frobenius at a prime of good reduction thus goes
 back to Bloch and to Buhler, Schoen and Top; Appendix~\ref{app:certificate}
-uses such a detector at \(23\). Schoen proved that Heegner cycles span an
-infinite-dimensional subspace of the rational Griffiths group of the
-elliptic modular threefold~\cite{Schoen86}; Bertolini, Darmon and
+uses such a detector at \(23\). Schoen proved that cycles supported on
+fibres with complex multiplication span an infinite-dimensional subspace
+of the rational Griffiths group of the elliptic modular threefold of level
+\(N\ge3\) over \(\overline\Q\)~\cite{Schoen86}; Bertolini, Darmon and
 Prasanna produce generalized Heegner cycles over number fields that are
 non-torsion in the Griffiths group of a product of a Kuga--Sato variety
 with a curve with complex multiplication~\cite[Theorem~1]{BDP17}; and
 Lilienfeldt proved infinite rank for products of Kuga--Sato varieties with
 powers of a curve with complex multiplication~\cite{Lilienfeldt24}.
 
-Isogeny towers separated by Galois characters go back to Nori and were
-used over \(\overline\Q\) by Shnidman and Sweeting. They prove that the
+Moving one cycle along isogenies goes back to Bardelli's abelian
+threefolds, and isogeny towers separated by Galois characters go back to
+Nori; both were used over \(\overline\Q\) by Shnidman and Sweeting. They prove that the
 rational Griffiths group of curves on \(E^3_{\overline\Q}\) is
 infinite-dimensional for the curves \(E:y^2=x(x-1)(x-1+t)\), \(t\in\Q^\times\),
 satisfying three explicit conditions, by pulling back Ceresa classes along
@@ -452,6 +475,33 @@ conditions at finitely many primes are computed by Cremona and Sadek for
 long Weierstrass models~\cite{CremonaSadek} and by Cho and Jeong for short
 models~\cite{ChoJeong}; we prove the case we need in
 Lemma~\ref{lem:sieve}.
+
+\paragraph{The conjectures of Beilinson and Bloch.}
+For a smooth projective variety \(X\) over a number field, Bloch and
+Beilinson predicted that the rank of the group of homologically trivial
+cycles of codimension \(i\) modulo rational equivalence equals the order of
+vanishing of \(L(H^{2i-1}(X),s)\) at \(s=i\)~\cite[p.~94]{Bloch84},
+\cite{Beilinson87}. Schoen compared the rank of a group of cycles with
+complex multiplication over quadratic fields with such an order of
+vanishing~\cite{Schoen93}, and Buhler, Schoen and Top studied the
+conjecture for triple products of elliptic
+curves~\cite{BuhlerSchoenTop}. For the summand cut out by \(\Pi\) on
+\(E^5\) over a number field \(K\), it predicts that
+\(\Pi\mathrm{CH}^3(E^5_K)_{\mathrm{hom}}\otimes\Q\) has dimension
+\(\operatorname{ord}_{s=3}L(\Sym^5H^1(E),s)\), the \(L\)-function being taken
+over \(K\). For \(E\) without complex multiplication, Lemma~\ref{lem:aj}
+shows that algebraically trivial cycles \(Y=\Pi Y\) have zero rational
+Abel--Jacobi class; so if the \(7\)-adic Abel--Jacobi map is injective on
+\(\Pi\mathrm{CH}^3(E^5_L)_{\mathrm{hom}}\otimes\Q\) for number fields \(L\), as is
+expected, the Griffiths summand \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) is all
+of \(\Pi\mathrm{CH}^3(E^5_{\overline\Q})_{\mathrm{hom}}\otimes\Q\). The cycle
+\(\beta\) of Theorem~\ref{thm:certificate} is a nonzero element of this
+group, defined over the quadratic extension \(\widetilde K'\) of \(K'\), on
+which \(\Gal(\widetilde K'/K')\) acts through the character
+\(\varepsilon\); the conjecture therefore predicts that
+\(L(\Sym^5H^1(R_t)\otimes\varepsilon,s)\), over \(K'\), vanishes at \(s=3\)
+for every depth \(n\) of that theorem. Nothing is proved here about these
+\(L\)-functions (Section~\ref{sec:limits}).
 
 \input{cycles}
 \input{machinery}
@@ -554,6 +604,13 @@ both cycles, in agreement with Remark~\ref{rem:crater}.
   conjugate markings, and Theorem~\ref{thm:explicit}(3) covers those with
   \(v\) in twelve classes modulo \(47\). Decide whether every such curve
   without complex multiplication is reached by some certificate.
+\item At the depths \(m\) of Theorem~\ref{thm:certificate}, the
+  conjecture of Beilinson and Bloch, as recalled in the introduction,
+  predicts the vanishing at \(s=3\) of the \(L\)-function of
+  \(\Sym^5H^1(R_t)\otimes\varepsilon_m\) over \(K_m\). Relate the root numbers
+  of these \(L\)-functions to the sibling sign of
+  Proposition~\ref{prop:sibling-sign}, which is what separates the
+  characters \(\varepsilon_m^{\tau^i}\).
 \item Give an effective version: an explicit \(3\)-adic level for the
   family, an explicit excluded set, and a lower bound for the density of
   good primes.
@@ -574,14 +631,15 @@ paper root.
 programs and outputs and regenerates byte for byte the outputs of the four
 programs in \texttt{arithmetic}, of the program
 \texttt{enumerate.py} in \texttt{fixed-lines-23} and of the program
-\texttt{linalg.py} in \texttt{cross-check-23}, and of the three
-standard-library programs in \texttt{conjugate-47}. These use exact integer
+\texttt{linalg.py} in \texttt{cross-check-23}, of the three
+standard-library programs in \texttt{conjugate-47}, and of the program
+\texttt{value\_table.py} in \texttt{value-table}. These use exact integer
 and rational arithmetic and only the standard library, and together run
 in under a minute. The programs in \texttt{detector-23} need NumPy and
 SymPy, the smoothness check in \texttt{cross-check-23} needs Singular, and
 the remaining programs in \texttt{conjugate-47} need PARI/GP, Singular,
-NumPy and SymPy; they run in about six minutes with
-\texttt{bash verification/replay.sh --detector}.
+NumPy and SymPy; \texttt{bash verification/replay.sh --detector} runs them
+all, in about eight minutes on a machine with \(24\) threads.
 
 The first program, \texttt{density23.py}, establishes the following.
 (i)~Over \(\F_{23}\) it counts the points of all \(529\) short
@@ -641,8 +699,7 @@ reduced forms; and, at every residue of both cycles, the predecessor, the
 trace, the two factors of \(\varsigma\), the sibling count over
 \(\F_{p^2}\) compared with~\eqref{eq:sibling-closed}, whether
 condition~(5) holds, whether the residue is a square, and whether
-Frobenius has the eigenvalue \(1\) on \(T_R/7\) (Proposition~\ref{prop:653}). (v)~It finds that the cubic \(Q_{J}/(X-w)\), with
-\(J=J_1(w)\), has no root modulo \(19\). The sibling counts at \(23\)
+Frobenius has the eigenvalue \(1\) on \(T_R/7\) (Proposition~\ref{prop:653}). The sibling counts at \(23\)
 agree with those of the first two programs.
 
 The fourth program, \texttt{velu.py}, concerns the isogeny \(\phi_t\).
@@ -743,7 +800,24 @@ modules \texttt{gf.py}, \texttt{a5.py}, \texttt{detector\_la.py} and
 \texttt{conjcert.gp} or \texttt{la.py}; \texttt{compare47.py} compares the
 two. \texttt{bash verification/replay.sh} checks the stored outputs of the
 standard-library programs; with \texttt{--detector} every output is
-regenerated and compared byte for byte, in about four minutes.
+regenerated and compared byte for byte, in parallel with the programs of
+\texttt{detector-23}.
+
+The program \texttt{value-table/value\_table.py} (standard library) is a
+third implementation of the linear algebra of both certificates, written
+from the formulas of Appendix~\ref{app:certificate} and sharing no code
+with the other directories. Its only inputs are the vectors printed in
+Propositions~\ref{prop:cert-computation}(3)
+and~\ref{prop:cert-computation-47}(3). It builds \(A_5\) and its odd coset,
+\(I_0\), \(\mathsf c\), \(\tau_g\), the basis \(\ell_0,\ell_1,\ell_2\) of
+\(\mathcal L\) of Remark~\ref{rem:cert-table}, with a check of invariance and
+independence, and the forms \(\mathsf m_{g,i}\) and \(\mathsf D\) in that basis;
+it extends the vectors, forms the values \(b_{g,i}\), solves the \(300\)
+equations, and finds the entries of Table~\ref{tab:cert-value}: \(N=5\) at
+both markings at \(23\), with equal values \(b_{g,i}\), and \(N=1\) at
+\(47\). It also tests the relation of Remark~\ref{rem:cert-table} between the
+two markings at \(23\) for every odd \(\gamma\) and every \(h\in A_5\): it
+holds with \(\varepsilon=-1\) and fails with \(\varepsilon=1\).
 
 \input{appendix-fano}
 \input{appendix-certificate}

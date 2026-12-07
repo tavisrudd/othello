@@ -18,7 +18,7 @@ import sys
 
 here = Path(sys.argv[1])
 for root in (here / 'arithmetic', here / 'fixed-lines-23', here / 'cross-check-23', here / 'detector-23',
-             here / 'conjugate-47'):
+             here / 'conjugate-47', here / 'value-table'):
     for line in (root / 'SHA256SUMS').read_text().splitlines():
         digest, name = line.split('  ', 1)
         if Path(name).name != name:
@@ -38,8 +38,11 @@ subprocess.run([sys.executable, '-I', '-B', str(here / 'cross-check-23' / 'linal
                check=True)
 for name in ('arith47.py', 'solve47.py', 'compare47.py'):
     subprocess.run([sys.executable, '-I', '-B', str(here / 'conjugate-47' / name), '--check'], check=True)
+subprocess.run([sys.executable, '-I', '-B', str(here / 'value-table' / 'value_table.py'), '--check'],
+               check=True)
 print('Exact certificate at 23, independent finite-field replay, second fixed-line enumeration '
-      'and second linear algebra verified; arithmetic and linear algebra at 47 verified')
+      'and second linear algebra verified; arithmetic and linear algebra at 47 verified; '
+      'value table and swap check verified')
 PY
 if [[ $detector == 1 ]]; then
   bash "$here/conjugate-47/replay47.sh" &

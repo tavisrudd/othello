@@ -10,10 +10,11 @@ The script works from any directory. It needs Bash and Python 3.9 or later,
 uses only the Python standard library, and needs no network access or external
 checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS`,
 `fixed-lines-23/SHA256SUMS`, `cross-check-23/SHA256SUMS`,
-`detector-23/SHA256SUMS` and `conjugate-47/SHA256SUMS`, then regenerates the
-four arithmetic outputs, the outputs of `fixed-lines-23/enumerate.py` and
-`cross-check-23/linalg.py`, and the outputs of the three standard-library
-programs of `conjugate-47/`, and compares them byte for byte. All arithmetic is
+`detector-23/SHA256SUMS`, `conjugate-47/SHA256SUMS` and
+`value-table/SHA256SUMS`, then regenerates the four arithmetic outputs, the
+outputs of `fixed-lines-23/enumerate.py` and `cross-check-23/linalg.py`, the
+outputs of the three standard-library programs of `conjugate-47/`, and the
+output of `value-table/value_table.py`, and compares them byte for byte. All arithmetic is
 exact; the replay takes under a minute. The programs of `detector-23/`, the
 Singular script of `cross-check-23/` and the remaining programs of
 `conjugate-47/` run only with `--detector` (see below).
@@ -206,7 +207,7 @@ The default replay only checks `detector-23/SHA256SUMS`. The full replay
 regenerates all five outputs and the Singular output and compares them byte for
 byte, and also replays `conjugate-47/` (previous section); it needs the
 `detector` shell of the paper flake (Python 3 with NumPy and SymPy, Singular
-and PARI/GP), takes about six minutes and under 1 GiB of memory per process:
+and PARI/GP), takes about eight minutes on a machine with 24 threads and under 1 GiB of memory per process:
 
 ```sh
 make detector-check
@@ -268,6 +269,37 @@ byte; it runs with `--detector` (it needs PARI/GP, Singular, NumPy and SymPy, al
 in the `detector` shell), in about four minutes of wall time, concurrently with
 the programs of `detector-23/`. The programs certify the numbers, not the
 lemmas of the appendix that turn them into the nonvanishing of the class.
+
+## Third Implementation of the Value N, and the Two Markings at 23
+
+`value-table/value_table.py --check` (standard library, about two seconds)
+regenerates `value-table.json`. It was written from the formulas of the appendix
+"Local classes at good residues" and shares no code with `detector-23/`,
+`fixed-lines-23/`, `cross-check-23/` or `conjugate-47/`. Its only inputs are the
+vectors (χ(σ_{h,i}))_i printed in the propositions on the finite computations at
+23 and at 47. It builds A₅ = PSL₂(F₅) and its odd coset in PGL₂(F₅) on the
+labels, the form I₀ (rank 45), the idempotent c, the maps τ_g, and the basis
+l_k(x_I ∧ y_J) = det(x_I ∧ C^k y_J), k = 0, 1, 2, of the space L of invariant
+forms, where C is the sum of the twelve elements of A₅ conjugate to z ↦ z + 1
+acting on the second exterior power of W; it checks that the three forms are
+invariant and independent. In this basis it computes D = (3, 0, 5) and the forms
+m_{g,i}, extends the printed vectors to all of A₅ (respectively the odd coset),
+checking that the extension is well defined, forms b_{g,i}, solves the 300
+equations, and chooses a vector v with few nonzero entries and Σ v_{g,i} m_{g,i}
+= D. It reproduces N = 5 at s = 3 and s = −3 (p = 23, where the forms m_{g,i}
+have rank 2, the solutions form a line with direction (3, 4, 1), and the values
+b_{g,i} are the same at both markings) and N = 1 (p = 47, rank 3, unique
+solution); these are the entries of the manuscript's table of the value. It
+also tests the relation that the swap relation predicts between the tables at
+s = 3 and s = −3: for every odd γ and every h in A₅,
+χ(σ⁽³⁾_{h,i}) = ε(χ(σ⁽⁻³⁾_{h′,γ⁻¹(i)}) − χ(σ⁽⁻³⁾_{h′,γ⁻¹(5)})) with
+h′ = γ⁻¹hγ. The relation holds for ε = −1 and fails for ε = +1. This checks the
+two enumerations at 23 against each other and determines the sign of the swap
+relation from the fixed lines alone.
+
+Ergodis (native and Evolve) was not used: it is a solver for discrete
+optimization, relational queries and SAT, with no permutation-group or
+exterior-algebra arithmetic over F₇, which is all this program does.
 
 ## Manuscript and Claim Checks
 
@@ -333,3 +365,5 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `conjugate-47/smooth47.sing` | 1450 |
 | `conjugate-47/solve47.json` | 4932 |
 | `conjugate-47/solve47.py` | 3081 |
+| `value-table/value-table.json` | 1572 |
+| `value-table/value_table.py` | 16587 |

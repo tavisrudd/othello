@@ -86,7 +86,7 @@ def main():
     inventory = set()
     for directory, prefix in [("arithmetic", ""), ("fixed-lines-23", "fixed-lines-23/"),
                               ("cross-check-23", "cross-check-23/"), ("detector-23", "detector-23/"),
-                              ("conjugate-47", "conjugate-47/")]:
+                              ("conjugate-47", "conjugate-47/"), ("value-table", "value-table/")]:
         manifest = (HERE / directory / "SHA256SUMS").read_text().splitlines()
         inventory |= {prefix + line.split("  ")[1] for line in manifest}
     checked(set(sizes) == inventory, "artifact inventory")

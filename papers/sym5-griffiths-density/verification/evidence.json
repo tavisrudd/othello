@@ -64,5 +64,12 @@
       "bash verification/replay.sh"
     ],
     "role": "Identities behind Proposition sibling-sign; the closed form checked against direct point counts over F_{p^2} for every admissible J at every prime 11 <= p <= 199 (1019 cases); the factors of the sibling sign along the cycle 9, 1, 13 at 23; at 653 the residues 468 and 642, their cycles of period 20, predecessors 204 and 590, sibling counts 427707 against the twisted count 425113, and around both cycles at every residue the predecessor, trace, factors of the sibling sign, direct sibling count, condition (5), squareness and the mod-7 eigenvalue test (Proposition 653); class numbers h(-83) = 3 and h(-2603) = 20; the cubic Q_J/(X-w) has no root modulo 19."
+  },
+  "valuetable": {
+    "checksum_manifest": "verification/value-table/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Third implementation (standard library, sharing no code with detector-23, fixed-lines-23, cross-check-23 or conjugate-47) of the linear algebra of the certificates, from the printed tables of Propositions cert-computation(3) and cert-computation-47(3) alone: the forms m_{g,i} and D on the basis l_0, l_1, l_2 of L, a solution of the 300 equations with the kernel at 23, a vector v with two (p = 23) or three (p = 47) nonzero entries and sum v m = D, and N = 5 at s = 3 and s = -3 (p = 23) and N = 1 (p = 47); and the relation between the tables at s = 3 and s = -3 that Lemma cert-swap predicts, which holds for the sign -1 and fails for +1 (value_table.py)."
   }
 }
