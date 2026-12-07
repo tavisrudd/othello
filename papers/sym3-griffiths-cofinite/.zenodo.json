@@ -5,7 +5,7 @@
       "name": "Rudd, Tavis"
     }
   ],
-  "description": "Proves that for every integer d >= 1, the rational Griffiths group of one-cycles on E^3 over Qbar is infinite-dimensional for all but finitely many elliptic curves E with [Q(j(E)):Q] <= d, without local valuation, sign, or Galois-image hypotheses, and gives an unconditional explicit rational example at j = 13027640977/21609 = 2353^3/(3^2 * 7^4) proved using neither Cadoret's specialisation theorem nor Serre's open image theorem.",
+  "description": "We prove that for every integer d >= 1, and for all but finitely many j-invariants of degree at most d over Q, every elliptic curve E with that invariant has an infinite-dimensional rational Griffiths group of one-cycles on E^3 over Qbar. We also prove this for j = 13027640977/21609 = 2353^3/(3^2 * 7^4), without Cadoret’s specialisation theorem or Serre’s open image theorem.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "license": "cc-by-4.0",

@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym3_griffiths_cofinite.pdf) · [TeX source](sym3_griffiths_cofinite.tex) · [Verification guide](verification/README.md)
 
-**We prove that for every integer $`d \ge 1`$, the rational Griffiths group of one-cycles $`\mathrm{Griff}^1(E^3_{\overline{\mathbf Q}}) \otimes \mathbf Q`$ is infinite-dimensional for all but finitely many elliptic curves $`E`$ over $`\overline{\mathbf Q}`$ with $`[\mathbf Q(j(E)) : \mathbf Q] \le d`$, and unconditionally for the explicit rational invariant $`j = 13027640977/21609 = 2353^3/(3^2 \cdot 7^4)`$.**
+**We prove that for every integer $`d \ge 1`$, and for all but finitely many $`j`$-invariants of degree at most $`d`$ over ℚ, every elliptic curve $`E`$ with that invariant has an infinite-dimensional rational Griffiths group of one-cycles $`\mathrm{Griff}^1(E^3_{\overline{\mathbf Q}})\otimes\mathbf Q`$. We also prove this for the explicit rational invariant $`j=13027640977/21609=2353^3/(3^2\cdot 7^4)`$.**
 
 In particular, $`\dim_{\mathbf Q} \mathrm{Griff}^1(E^3_{\overline{\mathbf Q}}) \otimes \mathbf Q = \infty`$ holds for all but finitely many rational $`j`$-invariants $`j \in \mathbf Q`$, without local valuation, sign, or Galois-image hypotheses. The explicit curve at $`j = 13027640977/21609`$ is proved using neither Cadoret's specialisation theorem nor Serre's open image theorem. The general theorem compares the two sibling branches of a Landen 2-isogeny step on a finite cover, specialises the resulting generic independence via Cadoret's theorem, and separates arbitrarily many classes along a periodic 2-isogeny tower using independent 17-adic and 2-adic Frobenius conditions, while the explicit example aligns periodicity and norm separation at a single Chebotarev prime.
 
@@ -19,7 +19,7 @@ In particular, $`\dim_{\mathbf Q} \mathrm{Griff}^1(E^3_{\overline{\mathbf Q}}) \
 
 | Claim | Status | How to check |
 | --- | --- | --- |
-| Theorems 1 and 2, Lemmas 2.1–2.4, 3.1, 3.3, 3.4, 5.1 (geometric conclusions and arithmetic deductions) | proved in the manuscript | reading |
+| Theorems 1.1 and 1.2, Lemmas 2.1–2.4, 3.1, 3.3, 3.4, 5.1 (geometric conclusions and arithmetic deductions) | proved in the manuscript | reading |
 | Cadoret's specialisation theorem, Schoen Prop. 3.1 / BST Table 9.2, Lemma 2.2, Prop. 3.1, Serre open image / Tate uniformisation / Dickson classification, Heilbronn, Chebotarev | imported by citation | cited papers |
 | Algebraic identities for the sibling cover, `C_t`, `E^{Sch}_{t-2}`, `π_t = p ∘ δ`, `P_* = P^{Sch}_*`, Landen 2-isogeny and 4-torsion points `Q_0, Q_1`, scalar action, and `t_0 = 49` arithmetic | exact symbolic computation (Python 3.12, SymPy 1.13.3) | `make check` |
 | Illustrative finite-field Landen graph witness at `j = 1727` (`p_0 = 673`, not used in the proofs) | exact computation (Python 3.12, SymPy 1.13.3) | `make check` |

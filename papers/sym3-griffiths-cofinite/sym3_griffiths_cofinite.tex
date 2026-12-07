@@ -203,6 +203,10 @@ Define the finite \'etale cover \(B\to U_s\) of degree \(4\) by
 \[
 B=\mathrm{Spec}\,\mathcal O_{U_s}[\alpha,\beta]/(\alpha^2-(4-u),\,\beta^2-(4-u')).
 \]
+Write \(B_{\Z[1/6]}\) for the cover defined by the same two equations over
+the affine \(s\)-line over \(\Z[1/6]\) with
+\(s(s^2-1)(s^2+s+1)(s^2-s+1)\) inverted.
+Write \(B_{\Z[1/102]}\) for its base change to \(\Z[1/102]\).
 Then \(B\) is smooth, separated, and geometrically connected over \(\Q\), the
 morphism \(B\to U_s\) is Galois with group
 \(H=\langle\tau_1,\tau_2\rangle\cong(\Z/2\Z)^2\) given by
@@ -334,9 +338,11 @@ cycle.
 
 (ii) In \cite[(4.2)--(4.4)]{BST}, the coordinate labels \(v,w\) of the
 intermediate curve \cite[(4.3)]{BST} are interchanged relative to the quotient
-formulas \cite[(4.4)]{BST}, and \cite[(1.4)]{Schoen2000} contains a misprint in
-its first coordinate; the explicit triple morphism used in the intersection
-computations of \cite[\S 5, (5.5)]{BST} (which underlie \cite[Table~9.2]{BST}
+formulas \cite[(4.4)]{BST}. Put \(\xi=x/z\) and \(\nu=y/z\).
+In \cite[(1.4)]{Schoen2000} the printed first coordinate is
+\((2\xi^2+\nu^2+a)^2\) in place of \(\nu^2\), and the second is
+\(\nu(2\xi^2+\nu^2+a)\) in place of \(\nu(2\xi^2+a\nu^2+a)\).
+The explicit triple morphism used in the intersection computations of \cite[\S 5, (5.5)]{BST} (which underlie \cite[Table~9.2]{BST}
 and \cite[Prop.~3.1]{Schoen2000}) is \(\varrho^{\mathrm{BST}}_t=(p,p\circ\sigma,p\circ\sigma^2)\)
 with \(p([x:y:z])=[y^2z:y(2x^2+ay^2+az^2):z^3]\). Since \(F_t\) is symmetric
 in \(x,y,z\), the involution \(\delta([x:y:z])=[y:x:z]\) lies in \(\Aut(C_t)\)
@@ -462,10 +468,22 @@ and \(\tau_1(\mathcal Z_2)=\mathcal Z_2\); similarly for \(\tau_2\). If
 \(\gamma(\mathcal Z_1)=(\psi_2^\vee\circ\iota_2\circ\eta_{u'})^3_*([\epsilon]^3_*\Xi_{u'})=\epsilon\mathcal Z_2\)
 as a cycle.
 
-(iii) Functoriality of \(\AJ_{17}\) under correspondences and morphisms gives
-\(b_1,b_2\in H^1(B,T)\), compatibility with specialisation over
-\(B_{\Z[1/102]}\) (\cite[Prop.~3.1]{BST}, \cite[\S 4.2]{Cadoret}), and
-\(\tau_1^*(b_1)=-b_1\), \(\tau_1^*(b_2)=b_2\).
+(iii) Set \(S=B_{\Z[1/102]}\) and let \(f:X=(E'_t)^3\to S\) be the
+structure map. In the relative K\"unneth decomposition, the sign changes in
+\(P\) select degree one on each elliptic factor. Thus \(P R^q f_*\Z_{17}(2)\)
+vanishes for \(q\ne3\), and its degree-three term is \(T\) by
+Lemma~\ref{lem:seed-comparison}(iii). The projected Leray spectral sequence
+therefore gives a canonical isomorphism
+\[
+ P H^4(X,\Z_{17}(2))\ \simeq\ H^1(S,T).
+\]
+The image of \(P\,\mathrm{cl}(\mathcal Z_i)\) restricts on \(B\) to the
+projected integral Abel--Jacobi class \(b_i\) of the fibrewise homologically
+trivial cycle. The same construction with \(\Z/17^m\) coefficients commutes
+with reduction and pullback to fibres by functoriality of cycle classes and
+smooth proper base change \cite[Prop.~3.1]{BST}\cite[\S 4.2]{Cadoret}.
+It also commutes with the deck action, so (ii) gives
+\(\tau_1^*b_1=-b_1\) and \(\tau_1^*b_2=b_2\).
 
 To prove \(b_1\ne 0\) in \(H^1(B,V)\), specialise to \(u=49\) (\(a=47\)).
 Here \(u'=49/48\notin\{0,1,4,\infty\}\), and the roots of \(f(s)=49\), i.e.\
@@ -500,11 +518,14 @@ specialised classes \(b_1(P),b_2(P)\in H^1(G_{k(P)},V_P)\) fail to be
 \begin{proof}
 Write \(\Pi=\pi_1(B)\) and \(\overline\Pi=\pi_1(B_{\Qbar})\). By
 Lemma~\ref{lem:cover-connected}, \(B\to U_t^\circ\) is finite \'etale of
-degree \(8\), and \(U_t^\circ\subset U_t\) is a non-empty open subset. The
-topological monodromy of the Legendre family \(E'_t(\C)\to U_t(\C)\) is the
-principal congruence subgroup \(\Gamma(2)\subset\SL_2(\Z)\), whose \(17\)-adic
-closure is \(\SL_2(\Z_{17})\); by comparison of topological and \'etale
-fundamental groups, the image of \(\pi_1(U_{t,\Qbar})\) in
+degree \(8\), and \(U_t^\circ\subset U_t\) is a non-empty open subset. In a symplectic basis the local monodromies about the two finite
+Legendre cusps are the elementary unipotents
+\(\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)\) and
+\(\left(\begin{smallmatrix}1&0\\-2&1\end{smallmatrix}\right)\), up to
+the choice of loop orientations. Their powers are dense in the upper
+and lower unipotent subgroups over \(\Z_{17}\), since \(2\) is a unit.
+These subgroups generate \(\SL_2(\Z_{17})\) by elementary row operations.
+By comparison of topological and \'etale fundamental groups, the image of \(\pi_1(U_{t,\Qbar})\) in
 \(\Aut(T_{17}E'_{t,\bar\eta})\cong\GL_2(\Z_{17})\) is \(\SL_2(\Z_{17})\).
 Passing to the non-empty open \(U_t^\circ\subset U_t\) and the finite \'etale
 cover \(B\to U_t^\circ\) yields an open subgroup of \(\SL_2(\Z_{17})\), whose
@@ -1240,8 +1261,10 @@ AI-assisted material, and assumes responsibility for all content.
 triple products of elliptic curves, J.~Reine Angew. Math. 492 (1997),
 93--133.
 \bibitem{Cadoret} A.~Cadoret, Representations of \'etale fundamental groups
-and specialization of algebraic cycles, Contemp. Math. 767,
-doi:10.1090/conm/767/15406 (preprint, 2017).
+and specialization of algebraic cycles, in \emph{Abelian Varieties and Number
+Theory}, Contemp. Math. 767 (2021), 181--200,
+\href{https://doi.org/10.1090/conm/767/15406}{doi:10.1090/conm/767/15406}.
+Theorem and section numbers refer to the 2017 preprint.
 \bibitem{Cox} D.~A.~Cox, Primes of the Form \(x^2+ny^2\): Fermat, Class Field
 Theory, and Complex Multiplication, Wiley, New York, 1989.
 \bibitem{Heilbronn34} H.~Heilbronn, On the class-number in imaginary quadratic
@@ -1256,9 +1279,9 @@ elliptic curves, Benjamin, New York, 1968.
 \bibitem{Serre72} J.-P.~Serre, Propri\'et\'es galoisiennes des points d'ordre
 fini des courbes elliptiques, Invent. Math. 15 (1972), 259--331.
 \bibitem{SS-families} A.~Shnidman, N.~Sweeting, Griffiths non-vanishing in
-families of triple products of curves, arXiv:2612.00332v1.
+families of triple products of curves, \href{https://arxiv.org/abs/2612.00332v1}{arXiv:2612.00332v1} (2026).
 \bibitem{SS-semistable} A.~Shnidman, N.~Sweeting, Nonvanishing of modified
-diagonal classes via semistable reduction, arXiv:2612.00336v1.
+diagonal classes via semistable reduction, \href{https://arxiv.org/abs/2612.00336v1}{arXiv:2612.00336v1} (2026).
 \bibitem{SilvermanAdvanced} J.~H.~Silverman, Advanced Topics in the Arithmetic
 of Elliptic Curves, Graduate Texts in Mathematics, vol.~151, Springer-Verlag,
 New York, 1994.

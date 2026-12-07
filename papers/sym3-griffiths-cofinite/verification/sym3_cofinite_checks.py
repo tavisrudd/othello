@@ -62,7 +62,7 @@ def check_sibling_cover():
     fmup_ok = sp.simplify(four_minus_up - 4 * (s**2 - s + 1) / (1 - s) ** 2) == 0
     assert fmu_ok and fmup_ok
 
-    # 3. Resultant of s^2+s+1 and s^2-s+1 (disjoint simple zeros in char != 2)
+    # 3. Resultant of s^2+s+1 and s^2-s+1 (simple, disjoint zeros outside characteristics 2 and 3)
     p1 = sp.Poly(s**2 + s + 1, s)
     p2 = sp.Poly(s**2 - s + 1, s)
     res_12 = int(sp.resultant(p1, p2, s))
