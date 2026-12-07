@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1378
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1377 conjugate-marking result (8ed7b1472); Tavis 2026-12-06
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:ID: org:01a24dd8-4fc9-762a-a053-165e49e77260
+:ADDED: [2026-12-06 Sun 17:12]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 17:12]
+  Agent: opus-5.5-medium
+  Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+:END:
+#+title: C1378 — Audit conjugate-marking certificates: F_{p^2} transposition of the certificate appendix, swap-relation sign, conjugate return lemma
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24dd8-4fc9-762a-a053-165d4a7e39b7
+:ADDED: [2026-12-06 Sun 17:12]
+:END:
+
+Audit conjugate-marking certificates: F_{p^2} transposition of the certificate appendix, swap-relation sign, conjugate return lemma
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24dd8-4fc9-762a-a053-165ca5b0d959
+:ADDED: [2026-12-06 Sun 17:12]
+:END:
+
+Allowed paths: notes/C1378/ only. Read-only elsewhere (sym5-griffiths-density
+is under revision by another agent; C1377 bundle is input).
+
+Gate: notes/C1378/audit.md giving, for the conjugate-marking route of
+notes/C1377/conjugate.md: (1) a line-by-line audit of each Appendix B lemma
+(sym5-griffiths-density appendix-certificate.tex) transposed to F_{p^2}
+markings — holds / repair / gap; (2) a symbolic proof (or precise failure) of
+the swap relation f_ab∘gF = -F_R∘f_{g^{-1}a,g^{-1}b} in the generic family,
+with an exact committed check; (3) a written return lemma for conjugate
+markings (specialization over the unramified quadratic extension plus
+corestriction), with every unit condition; (4) re-verification of the
+certificate (47, 40) under the audited definition, independent of the C1377
+code where feasible. Ergodis first for computations, reason recorded otherwise.
+
+* TODO Audit conjugate-marking certificates: F_{p^2} transposition of the certificate appendix, swap-relation sign, conjugate return lemma
+:PROPERTIES:
+:ID: org:01a24dd8-4fc9-762a-a053-165b51dda3c1
+:ADDED: [2026-12-06 Sun 17:12]
+:END:
+
+Fable sub-agent; budget: about three hours or two distinct approaches per open item.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
