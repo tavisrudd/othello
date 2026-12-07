@@ -8,7 +8,7 @@ Tavis Rudd · December 2026
 
 **We prove that the symmetric-fifth summand of the rational Griffiths group of codimension-three cycles on E⁵ is infinite-dimensional, both over $`\overline{\mathbb Q}`$ and over ℂ, for almost all elliptic curves E/ℚ.**
 
-This holds with natural density one both among elliptic curves ordered by naive height and among rational j-invariants ordered by height, and in particular for every curve with good reduction at 23 and a₂₃(E) = ±3. The proof turns one local nonvanishing of a 7-adic Abel–Jacobi class of a Fano-surface cycle, proved with computer assistance, into absolutely irreducible induced Galois representations of unbounded dimension along towers of 3-isogenies, and carries it by Chebotarev's theorem to a set of primes of positive density. The method also reaches thin families: if a rational function f takes the value 12 modulo 23 with multiplicity one at a point where it is regular, the conclusion holds for j = f(v) with v ∈ ℚ in a set of density one.
+This holds with natural density one both among elliptic curves ordered by naive height and among rational j-invariants ordered by height, and in particular for every curve with good reduction at 23 and a₂₃(E) = ±3. It also holds in thin families: if a rational function f takes the value 12 modulo 23 with multiplicity one at a point where it is regular, the conclusion holds for j = f(v) with v ∈ ℚ in a set of density one. One local input is proved with computer assistance.
 
 ## Verification
 
