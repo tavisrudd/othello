@@ -1,0 +1,9 @@
+I0 Phi is a polynomial of degree 3 in v over Q(s): 1
+I1 alpha = theta(theta^3+3theta^2-27theta-54)/mu^3: 1
+I2 alpha = 54 theta s (5-t)/(mu^3 (s-1)^3): 1
+I3 constant term of Phi = -alpha: 1
+I4 rho_s identity k^6 alpha^2 Phi(v) = F_t(k^2(alpha v + beta/3)): 1
+I5 mu = 9(s^2+3)/(s-1)^2: 1
+I6 4A^3+27B^2 = -2^8 3^12 (t-5)^6 t (t+27)^2: 1
+I7 j(R_t) = J_3(t): 1
+I8 J_3(1), J_3(-3), J_3(5): [1792, 0, 16384/5]

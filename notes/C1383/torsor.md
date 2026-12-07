@@ -25,20 +25,24 @@ Status labels used for every statement:
 | 3'. arithmetic monodromy `A ⋊ GL_2(F_7)` over `Q`      | proved                                                                     | §3    |
 | 4. local classes at `t = 0, ∞, 5, −27`, orbit data     | proved (Kodaira types computed; monodromy classes imported, Herfurtner)    | §4    |
 | 5. genus of the torsor `T` and of the curve of sections | proved: `g(T) = 61612 + 3k`, `k ∈ {0,1,2}`; each component of `Sec` has `g ≥ 11182` | §5 |
-| Gap 1: quadratic orbits over `X_s^+(3)`                | **closed** (proved; computed RH sum)                                       | §7.1  |
+| Gap 1: quadratic orbits over `X_s^+(3)`                | **closed** (proved; computed RH sum; avoider genera from C1381 `jline2.out`) | §7.1  |
+| affine monodromy gonality bound: `gon(T) ≥ 6`          | proved (second route to gap 1; `b_w ≠ 0` for all but finitely many quadratic `w`) | §7.1 |
 | Gap 2: Borel case at 7                                 | remaining, reduced to an explicit character condition (§7.2)               | §7.2  |
-| Gap 3: Cartan couplings at 7                           | remaining, reduced to an explicit joint-image condition (§7.3)             | §7.3  |
+| Gap 3: Cartan couplings at 7                           | remaining; Prop. 7.6 proved only when `H ∩ C` separates the six weights    | §7.3  |
 
 Consequence for Theorem C (§8): the hypothesis on the mod-3 image is dropped. Consequence (a) becomes:
 the non-CM rational `j` not reached by the own-parameter, depth-0 route lie in a finite set together
 with the `j`-images of `X_0(7)(Q)`, `X_s^+(7)(Q)` and `X_ns^+(7)(Q)`.
 
+Revised after the Fable red team (`redteam-fable.md`); §11 lists each item and where it is fixed.
+
 Two simplifications found on the way (proved, §1.2): in characteristic 0, a parameter `t` is
 admissible exactly when `t ∉ {0, ∞, 5, −27, 1, −3}` (given the pencil computation of C1377); the
 separability of `Φ_s` and the nonemptiness of the incidence open are automatic.
 
-Literature read for this card: 4 sources at full text or partial (Herfurtner, SGA 4 XVIII,
-Bosch–Lütkebohmert–Raynaud §1.4, astra-routes as an input); the list with read depths is in §6.
+Literature read for this card (Herfurtner, SGA 4 XVIII, Bosch–Lütkebohmert–Raynaud §§1.2, 1.4,
+Ellenberg–Hall–Kowalski for the Faltings–Frey theorem, astra-routes as an input): the list with read
+depths is in §6.
 
 Named-expert routing: no entry of `notes/2026-07-07-named-expert-personas-context.md` applies to
 sym5-griffiths-density or to this torsor; no dossier was loaded.
@@ -74,7 +78,8 @@ and `Φ_s` is separable.
 (eq:fano-rho; the paper checks it as a polynomial identity) says that
 `(k_s^3 α r)^2 = F_t(k_s^2(αv + β/3))` on `r^2 = Φ_s(v)`, with `F_t(x) = x^3 + A x + B`. Since `v` is
 transcendental over `k` in the function field of that curve, this is the polynomial identity
-`k_s^6 α^2 Φ_s(v) = F_t(k_s^2(αv + β/3))` (re-checked at 40 rational `s`, `model.json` C1). The
+`k_s^6 α^2 Φ_s(v) = F_t(k_s^2(αv + β/3))` (computed as an identity in `Q(s)[v]`, `identities.out`
+I4; it specializes to every `s` at which the denominators `s − 1`, `μ` are units). The
 substitution `v ↦ k_s^2(αv + β/3)` is affine and invertible, so `Φ_s` is separable iff `F_t` is,
 iff `4A^3 + 27B^2 ≠ 0`, iff `t(t−5)(t+27) ≠ 0` (K1). ∎
 
@@ -82,7 +87,8 @@ iff `4A^3 + 27B^2 ≠ 0`, iff `t(t−5)(t+27) ≠ 0` (K1). ∎
 algebraically closed of characteristic 0 and `s` as in Lemma 1.1 with `𝒱_s` smooth. Then the
 incidence open of the Fano surface `S_s` is nonempty.
 
-*Proof.* `D_s: r^2 = Φ_s(u^2)` is a smooth curve (Lemma 1.1, constant term `−α ≠ 0`). Choose two
+*Proof.* `D_s: r^2 = Φ_s(u^2)` is a smooth curve (Lemma 1.1; the constant term of `Φ_s` is `−α ≠ 0`,
+computed as an identity in `Q(s)`, `identities.out` I3). Choose two
 points `(u_1, r_1)`, `(u_2, r_2)` of `D_s` with `u_i ≠ ∞`, `r_i ≠ 0`, lying over distinct points
 `q_1 ≠ q_2` of `Q_0` at which `L_w ≠ 0`, general in the sense below; let `M_1, M_2` be the
 corresponding residual lines. They meet `ℓ_0` at the distinct points `[y:w] = [1:−u_i]`, so they are
@@ -139,10 +145,13 @@ is a section.
 
 (1) In `Q(s)`, `t(t−5)(t+27)(t+3)(t−1) ≠ 0` and `𝒱_{±s}` is smooth by (2); apply Corollary 1.3.
 
-(3) `W` is a connected Dedekind scheme with function field `Q(s)`, and `R_W` is smooth and proper
-over `W` with generic fibre the abelian variety `R_η`; by Bosch–Lütkebohmert–Raynaud, *Néron
-Models*, §1.4, Proposition 2 (imported; read at the published page), `R_W` is an abelian scheme and
-a Néron model of `R_η`. `S` is smooth over `W`, so by the Néron mapping property each
+(3) `W` is a connected Dedekind scheme with function field `Q(s)`, and `R_W` is an abelian scheme
+over `W` (an elliptic curve whose discriminant is a unit, §1.1). By Bosch–Lütkebohmert–Raynaud,
+*Néron Models*, §1.2, Proposition 8 (p. 15; imported; read on the page image), an abelian scheme
+over a Dedekind scheme is a Néron model of its generic fibre; this is the citation the paper uses
+for the same step. (§1.4, Proposition 2 there, cited in the first version, also gives it: a smooth
+proper model of an abelian variety is an abelian scheme and a Néron model.) `S` is smooth over `W`,
+so by the Néron mapping property each
 `f_ij: S_η → R_η` extends uniquely to `S → R_W`. `A_5` acts on `S` over `W`, so the extension of
 `f_45 ∘ g^{−1}` is `f_45 ∘ g^{−1}`.
 
@@ -173,8 +182,16 @@ smooth and projective of relative dimension 2, and `h_1, h_2: S → X := R^5_U` 
     x^* c_B = cl(Π Σ_i a_i (h_{i,x})_*[S_x]) mod 7   in H^1(k, V_x),
 
 where the right side is the mod-7 class of eq:aj (the image of the 7-adic class in
-`H^1(k, T/7T) = H^1(k, V_x)`, for any lift of the `a_i` to `Z_(7)`). The construction commutes with
-base change: for `φ: B' → B`, `c_{B'} = φ^* c_B`.
+`H^1(k, T/7T) = H^1(k, V_x)`, for any lift of the `a_i` to `Z_(7)`). The construction (2.1 below)
+commutes with base change: for `φ: B' → B`, `c_{B'} = φ^* c_B`.
+
+Fact (C), composition of correspondences (self-import of the citation; standard). For smooth
+projective varieties `X, Y, Z` over a field `k` and correspondences `α` on `X × Y`, `β` on `Y × Z` with
+`Z_(7)` coefficients, `β ∘ α = p_{13*}(p_{12}^*α · p_{23}^*β)` acts on `H^*(X, Λ(∗))`, on
+`H^*(X_k̄, Λ(∗))` and on continuous cohomology `H^*_cont(X, Z_7(∗))` as `cl(β)_* ∘ cl(α)_*`. This
+follows from the compatibility of the cycle class with pullback, proper pushforward and intersection
+product; it is the sentence "Hence the cycle class commutes with correspondences" of the paper's proof
+of lem:transport, with the citations made there. It is used only over fields.
 
 *Proof.* This is the argument of the proof of prop:specialization (self-import; written there over a
 henselian DVR), carried out over an arbitrary base and only with `Λ` coefficients.
@@ -188,30 +205,61 @@ with composition ((Var 3)), so `h_{i*}` commutes with base change. Over a field,
 class of `h_*[S]`, multiplicity included (compatibility of the cycle class with proper pushforward,
 as in the proof of lem:transport; self-import of the citation).
 
-*The projector.* `Π` is a `Z_(7)`-combination of relative correspondences on `X ×_B X` whose
-components are smooth closed `B`-subschemes (products of diagonals, zero sections and graphs of
-permutations of the factors). Each acts on `Rg_*Λ` by `pr_{2*}(pr_1^*(−) ∪ γ_*(1))`, `γ` the
-inclusion, a morphism of `D(B, Λ)` compatible with base change by the same two citations. On a
-fibre over a field this is the usual action, which commutes with the cycle class (proof of
-lem:transport). On geometric fibres `Π` kills `H^b` for `b ≠ 5` and projects `H^5(X_x̄, Λ(3))` onto
-`Sym^5 H^1(R_x̄, Λ)(3) = V_x̄` (lem:fano-projector (1); its proof uses only that `5!` is a unit, so it
-holds with `Λ` coefficients). Since `R^b g_* Λ(3)` is lisse with stalks the cohomology of the
-geometric fibres (smooth and proper base change, SGA 4 Exp. XVI and XII; imported, numbering not
-verified, source not cached), `Π R^b g_* Λ(3) = 0` for `b ≠ 5` and `Π R^5 g_* Λ(3) = V_B`, using
-`H^1(R_x̄, Λ) = R[7](−1)` (Weil pairing).
+*The operator `Π_B`.* Write `K = Rg_*Λ(3)` and `Π = A ∘ π_1^{⊗5}` (eq:projector), with
+`A = (1/120) Σ_ϖ sgn(ϖ) ϖ` and `π_1^{⊗5} = π_1^{(1)} ∘ ⋯ ∘ π_1^{(5)}`, where `π_1^{(i)} = Δ − e_0^{(i)} −
+e_2^{(i)}` is `π_1` on the `i`-th factor and the diagonal on the others. Each of `Δ_X`, `e_0^{(i)}`,
+`e_2^{(i)}` and the graphs of the permutations is a closed `B`-subscheme `Γ ⊂ X ×_B X`, smooth over
+`B` of relative dimension 5, and acts on `K` by `pr_{2*}(pr_1^*(−) ∪ γ_*(1))`, `γ: Γ → X ×_B X` the
+inclusion, a morphism of `D(B, Λ)` compatible with base change by the same two citations. Define
+`Π_B ∈ End_{D(B)}(K)` as the corresponding `Λ`-linear combination of composites of these operators
+(composites of operators, not operators of composite cycles). No idempotency of `Π_B` is claimed or
+used: relatively, `π_1 ∘ π_1 = π_1 − p^*c_1(ω)·[R ×_B R]`, so `Π_B` need not be idempotent when
+`c_1(ω) ≠ 0` in `H^2(B, μ_7)`.
 
-*Leray.* The Leray spectral sequence `E_2^{a,b} = H^a(B, R^b g_*Λ(3)) ⇒ H^{a+b}(X, Λ(3))` is the
-hypercohomology spectral sequence of the canonical filtration of `Rg_*Λ(3)`, so every endomorphism
-of `Rg_*Λ(3)` in `D(B)` acts on it. For an idempotent, `M ↦ ΠM` is exact (`M = ΠM ⊕ (1−Π)M`), so the
-`Π`-parts form a spectral sequence converging to `ΠH^n`, with `ΠE_2^{a,b} = H^a(B, ΠR^b) = 0` for
-`b ≠ 5`. It degenerates: `ΠH^6(X, Λ(3)) = H^1(B, V_B)`. Put `c_B = Π Σ a_i h_{i*}(1)`.
+*Stalks.* At a geometric point `x̄`, the stalk of `e_b := H^b(Π_B)` on `R^b g_*Λ(3)_x̄ = H^b(X_x̄, Λ(3))`
+(smooth and proper base change, SGA 4 Exp. XVI and XII; imported, numbering not verified, source not
+cached) is the composite of the fibre operators, which by Fact (C) is the action of the correspondence
+`Π` over `k(x̄)`. By lem:fano-projector (1) (its proof uses only that `5!` is a unit, so it holds with
+`Λ` coefficients) this is 0 for `b ≠ 5` and, for `b = 5`, an idempotent with image
+`Sym^5 H^1(R_x̄, Λ)(3)`. A morphism of sheaves that vanishes on every geometric stalk is zero, so
+`e_b = 0` for `b ≠ 5` and `e_5^2 = e_5`; hence `R^5 g_*Λ(3) = e_5 R^5 ⊕ (1 − e_5)R^5`. The cup-product map
+`(R^1 f_*Λ)^{⊗5}(3) → R^5 g_*Λ(3)`, `x_1 ⊗ ⋯ ⊗ x_5 ↦ pr_1^*x_1 ∪ ⋯ ∪ pr_5^*x_5` (`f: R → B`), followed by
+`e_5`, induces on stalks the identification of lem:fano-projector (1), so it induces an isomorphism
+of lisse sheaves `Sym^5 R^1f_*Λ(3) ≅ e_5 R^5 g_*Λ(3)`. With `R^1 f_*Λ ≅ R[7](−1)` (Weil pairing) this is
+`e_5 R^5 g_*Λ(3) ≅ V_B`.
 
-*Base change.* For `φ: B' → B` the pullback `X' → X` induces a morphism of Leray spectral sequences
-compatible with `Π` (base-change maps), and `φ^* h_{i*}(1) = h'_{i*}(1)`. For `B' = Spec k`, Leray is
-the Hochschild–Serre spectral sequence of `X_k`, and its `Π`-part identifies `ΠH^6(X_k, Λ(3))` with
-`H^1(k, V_x)` exactly as in lem:fano-projector (2); the class `Π Σ a_i h_{i*}(1)` there is
-`cl(Π Σ a_i h_{i*}[S_x])` reduced mod 7 (the continuous class of Jannsen maps to the finite-level
-class; self-import of the paper's convention eq:aj). ∎
+*Leray, and the definition of `c_B`.* The Leray spectral sequence `E_2^{a,b} = H^a(B, R^b g_*Λ(3)) ⇒
+H^{a+b}(X, Λ(3))` is the hypercohomology spectral sequence of the canonical filtration `τ_{≤b}K`; its
+filtration is `F^a H^n = im(H^n(B, τ_{≤n−a}K) → H^n(B, K))` with `F^a/F^{a+1} = E_∞^{a,n−a}`. An
+endomorphism of `K` acts on each `τ_{≤b}K` (functoriality of truncation), hence on the spectral
+sequence, preserving `F`, and on `E_2^{a,b}` by `H^a(B, e_b)`. Put `x = Σ a_i h_{i*}(1)` and
+`y = Π_B x` in `H^6(X, Λ(3))`. The image of `y` in `F^0/F^1 = E_∞^{0,6}` is `Π_B` applied to the image of
+`x`, and `Π_B` acts on this subquotient of `E_2^{0,6} = H^0(B, R^6)` through `e_6 = 0`; so `y ∈ F^1H^6`.
+No differential enters `E_r^{1,5}` (the source would have `a < 0`), so
+`F^1/F^2 = E_∞^{1,5} ⊂ E_2^{1,5} = H^1(B, R^5 g_*Λ(3))`. Let `ȳ` be the image of `y` there and define
+
+    c_B = e_5(ȳ) ∈ H^1(B, e_5 R^5 g_*Λ(3)) = H^1(B, V_B).                    (2.1)
+
+This uses only `e_6 = 0` and the idempotency of `e_5` on the sheaf `R^5`, both checked on stalks; no
+hypothesis on `B` beyond the lemma's and no exactness of a `Π`-part is needed.
+
+*Base change.* For `φ: B' → B` and `X' = X ×_B B'`, the base-change morphism `φ^*K → K'` commutes with
+the operators of the correspondences and with the Gysin maps ((Var 2)), and `φ^*` is exact on
+sheaves, so `φ^*τ_{≤b} = τ_{≤b}φ^*`. Hence pullback `H^6(X) → H^6(X')` maps `F^a` into `F'^a`, sends
+`x` to `x' = Σ a_i h'_{i*}(1)` and `y` to `y'`, and on `F^1/F^2` it is the composite
+`H^1(B, R^5) → H^1(B', φ^*R^5) → H^1(B', R'^5)` of pullback and the base-change isomorphism, which
+carries `e_5` to `e'_5`. So `c_{B'} = φ^*c_B`.
+
+*Fields.* For `B = Spec k`, `K` is the complex of `G_k`-modules of `X_k̄` and Leray is the
+Hochschild–Serre spectral sequence. Over `k`, `Π` is an idempotent correspondence
+(lem:fano-projector (1)), and by Fact (C) `Π_k` acts on `H^6(X_k, Λ(3))` as the correspondence `Π`, so
+`Π_k y = Π_k Π_k x = Π_k x = y` and therefore `e_5 ȳ = ȳ`: `c_k = ȳ` is the image of `Πx` under the
+identification `ΠH^6(X_k, Λ(3)) = H^1(k, ΠH^5) = H^1(k, V_x)` of lem:fano-projector (2) (whose argument
+holds with `Λ` coefficients). By Fact (C) and the compatibility of the cycle class with proper
+pushforward (Gysin classes above), `Πx = cl(Π Σ a_i (h_{i,x})_*[S_x])` with `Λ` coefficients, and
+this is the reduction mod 7 of the continuous class of eq:aj (the continuous Hochschild–Serre
+spectral sequence of Jannsen maps to the finite-level one compatibly with `Π`; self-import of the
+paper's convention eq:aj). ∎
 
 ### 2.2 The family class
 
@@ -283,7 +331,11 @@ is `SL_2(F_7)`.
 Computed cross-check (`tuples.out`, two independent routes: `tuples.py`, and `tuples.rs` through the
 Ergodis orbit compiler): of the 48·48·2 candidate tuples `(u, u', −1, h)` with `u, u'` nontrivial
 unipotent, `h = (uu'(−1))^{−1}` or `(u'u(−1))^{−1}` of trace 1, there are 672; none has `u, u'` with
-a common fixed line, and all 672 generate `SL_2(F_7)`.
+a common fixed line, and all 672 generate `SL_2(F_7)`. This is a superset: `u` and `u'` range over all
+48 nontrivial unipotents, not only the two classes that occur. With the true classes (`u` conjugate
+in `SL_2(F_7)` to `[[1,1],[0,1]]`, `u'` to `[[1,3],[0,1]]`, two distinct classes of 24) there are 336
+tuples, all generating (`checks.json` T, Python only). The hand proof above is complete without
+either check.
 
 **Lemma 3.3 (proved).** `V = Sym^5 F_7^2` is an absolutely irreducible `SL_2(F_7)`-module with
 `V^{SL_2(F_7)} = 0`, and `H^1(H, M) = 0` for any group `H` with a central element `z` acting on the
@@ -401,8 +453,12 @@ Lemma 1.3 part 1 uses only that the geometric monodromy of each `R_{w_i}[7]` lie
 | cycle class with proper pushforward, `Π` on cohomology  | self-import   | proofs of lem:transport, lem:fano-projector                                    |
 | nonvanishing `cl(B) mod 7 ≠ 0` at 23                     | self-import   | cor:loc23 (thm:cert23, Appendix C)                                             |
 | singular members of the pencil                          | computed      | C1377 `compute/pencil.out` (Singular 4.4.1), replayed here                     |
-| Néron property of abelian schemes over Dedekind bases   | imported      | BLR, *Néron Models* (1990), §1.4 Prop. 2; verified on the page image           |
+| Néron property of abelian schemes over Dedekind bases   | imported      | BLR, *Néron Models* (1990), §1.2 Prop. 8 (p. 15), as in the paper; verified on the page image |
+| composition of correspondences and the cycle class (Fact (C)) | self-import of citation | proof of lem:transport; standard                          |
 | trace morphism, base change, composition                | imported      | SGA 4 Exp. XVIII Thm 2.9 (Var 2), (Var 3); verified in cached text             |
+| Castelnuovo–Severi inequality                           | imported      | standard (e.g. Stichtenoth, *Algebraic Function Fields and Codes*, Thm. 3.11.3); location not verified |
+| Hurwitz bound `|Aut| ≤ 84(g−1)`, Riemann's existence for `G`-covers of `P^1` | imported | standard; not verified against a source                 |
+| points of bounded degree (Faltings, Frey)               | imported      | Frey, Israel J. Math. 85 (1994), Prop. 2, as stated in Ellenberg–Hall–Kowalski, arXiv:1008.3675, Theorem 9; Frey not read |
 | Poincaré duality for smooth morphisms                   | imported      | SGA 4 Exp. XVIII Thm 3.2.5; verified in cached text                            |
 | smooth and proper base change                           | imported      | SGA 4 Exp. XVI, XII; numbering not verified (not cached)                       |
 | Kodaira monodromy classes; product relation             | imported      | Herfurtner 1990/91, Table I (p. 6) and §7 (1); verified                        |
@@ -416,8 +472,14 @@ this records sources only):
   version (Math. Ann. 1991) was not read.
 - SGA 4 Exp. XVIII (Deligne): partial (Thm 2.9, Thm 3.2.5), cache key
   `url:www.normalesup.org/~forgogozo/SGA4/18/18.pdf` (re-typeset edition).
-- Bosch–Lütkebohmert–Raynaud, *Néron Models*: partial (§1.4, Prop. 2, read on the rendered page image
-  of the 1990 scan; cache key `10.1007/978-3-642-51438-8`).
+- Bosch–Lütkebohmert–Raynaud, *Néron Models*: partial (§1.2 Def. 1 and Prop. 8 with its proof, pp. 12–15;
+  §1.4 Props. 1–2, pp. 18–19; read on an OCR of the page images of the 1990 scan, cache key
+  `10.1007/978-3-642-51438-8`, sha256 `32baed54…7149b6`). Both propositions are correct for the use;
+  §1.2 Prop. 8 is the paper's citation and the one used.
+- Ellenberg–Hall–Kowalski, *Expander graphs, gonality and variation of Galois representations*:
+  partial (Theorem 9 and its sentence on Frey, and the definition of gonality as the geometric
+  gonality over `C`), cache key `arXiv:1008.3675`, sha256 `0b752f0f…bd16bf`. Frey's paper itself is
+  not cached and was not read.
 - `notes/C1383/astra-routes.md`: full text (unverified chat input).
 
 ## 7. The three open gaps of Theorem C
@@ -454,7 +516,7 @@ geometrically irreducible component of `Sec_Y` defined over `Q`.
    projects onto each `A_i`; every orbit has size `D` divisible by `7^6`, and meets each
    `p_i^{−1}(τ)` in `D/7^6` points.
 3. (Commutator route, Astra's §2, verified.) `W = A_1 ⊕ A_2`; so `Sec_Y` is geometrically irreducible
-   and `D = 7^12` (times the linear part).
+   of degree `D = 7^12` over `X_s^+(3)` (its fibre `T_{w_1} × T_{w_2}` has `7^12` points).
 
 *Proof.* (1) The stabilizer is the image of `π_1` of an open of `Y`; its action on `T_{w_1}` is the
 monodromy of `T` pulled back along `Y → P^1_t`, of degree 3, whose image has index `≤ 3` in `G_7`.
@@ -492,15 +554,46 @@ points carry `u_5` (order 2, one short point). Summing with `−2D`:
 `−2 + 2·(6/7)(1 − 7^{−5}) + 4·(1/2)(1 − 7^{−6}) = 12/7 − 2/7^5` (exact, `gap1.json` G3, both covers).
 With `D ≥ 7^6`, `2g − 2 ≥ 12·7^5 − 14 = 201670`. ∎
 
+The sum discards some ramification: at points over which `Y` is ramified (the swap points, e.g. over
+`j = 1728`) no coordinate is used and the point contributes 0. Every discarded term is `≥ 0`, so the
+bound stays a lower bound. The three points over
+`j_5` and their coordinate `t = 5` are derived in `gap1.json` G4 (the four roots of
+`(X+27)(X+3)^3 − j_5X` are distinct, one is 5, the other three lie in `U`).
+
 **Corollary 7.4 (proved).** Only finitely many `x ∈ X_s^+(3)(Q)` have a root `w` in either pair with
 `b_w = cl(X_w) mod 7 = 0` (`w` admissible). Not effective.
 
 *Proof.* Lemma 7.1, Proposition 7.3, Faltings for the finitely many `Q`-rational geometric
 components, for each of the two pair covers. ∎
 
+**The eight avoider curves (B1).** C1381 `bundle/jline2.out` (GAP 4.15.1; tracked, sha256
+`21c2745c…353a74`, pinned in this card's `replay.sh` and replayed byte for byte on 2026-12-06 with the
+optional `GAP` route, 2m10s) gives the genus of every maximal avoider `X_H`:
+
+| `|H|` | index | genus | image on the twelve `C_9` | orbits on lines | usable in the split-Cartan case |
+|-------|-------|-------|---------------------------|-----------------|---------------------------------|
+| 648   | 256   | 257   | order 648                 | [4]             | yes                             |
+| 128   | 1296  | 892   | `D8`                      | [4]             | yes                             |
+| 48    | 3456  | 2965  | `D12`                     | [2,2]           | yes                             |
+| 864   | 192   | 99    | order 54                  | [1,2,1]         | no                              |
+| 576   | 288   | 127   | `C3 × S3`                 | [1,2,1]         | no                              |
+| 384   | 432   | 157   | `C6`                      | [1,2,1]         | no                              |
+| 108   | 1536  | 1449  | `C9 : C6`                 | [1,3]           | no                              |
+| 48    | 3456  | 2687  | `S3`                      | [1,3]           | no                              |
+
+What the genus is (read from `jline2.g`, function `genus`): the genus, by Riemann–Hurwitz from the
+branch data on the `j`-line, of the cover of `P^1_j` given by the action of `Geo = Γ_geom` on the
+cosets of `H ∩ Geo`, with transitivity asserted. Each `H` contains a complex-conjugation-type element,
+so `H ⊄ Geo` and `H·Geo = Γ`; hence `X_H` is geometrically connected over `Q` and the genus is that of
+`X_H ⊗ Q̄`. Every row has genus `≥ 99 ≥ 2`, so `X_H(Q)` is finite for all eight (Faltings), not only
+for the two transitive rows used in C1381. In the split-Cartan case the image of `G_Q` has line orbits
+`[2,2]`, so a maximal avoider containing it has orbits `[2,2]` or `[4]`: the three rows marked "yes"
+(genera 2965, 257, 892). No row has genus `≤ 1`; gap 1 and Theorem C′ stand as stated.
+
 **Closing the case in Theorem C (proved, given Theorem C's other inputs).** Let `j ∈ j(X_s^+(3)(Q))`
 avoid the finite set of `j`-images of rational points of all eight maximal avoiders of C1381 §6 (not
-only the two transitive rows), of the curves of Corollary 7.4, and `Σ` of C1381. The `{2,3}`-image of
+only the two transitive rows; finite by the table above), of the curves of Corollary 7.4, and `Σ` of
+C1381. The `{2,3}`-image of
 `G_Q` lies in `Γ`, contains a complex-conjugation-type involution and is not inside `Γ_geom`; the
 search of `jline2.g` is over all subgroups with these properties, whatever their orbits on lines
 (the row of order 48 with orbits `[2,2]` is the split-Cartan type), so the image meets `C`, at an
@@ -510,19 +603,95 @@ element fixing some line `L_w`. That element lies in the image of `G_K`, `K = Q(
 Theorem B and Chebotarev over `K` give a positive density of degree-one places. Answer to the
 supervisor's question: **yes**, the eight-subgroup classification covers every level-3 orbit
 structure, including both quadratic orbits in the split-Cartan case; what was missing was only
-`b_w ≠ 0` for quadratic `w`, which Corollary 7.4 supplies for both pairs.
+`b_w ≠ 0` for quadratic `w`, which Corollary 7.4 supplies for both pairs (and Corollary 7.8 below,
+independently, for every quadratic `w`).
 
-**Astra's route (b), the affine gonality lemma: not adopted.** Checked step by step:
-- "The stabilizer of `f` is exactly `H`": true, except that the stabilizer can be all of `G` when `f`
-  is pulled back from the base; then `deg f ≥ |V|`, larger than the claimed bound. Repairable.
-- Iterated Castelnuovo–Severi: **gap.** Castelnuovo–Severi bounds the genus of the field
-  `k(f, f∘g)` generated by two functions, by `(m−1)^2`. The field `F` generated by all `|V|`
-  translates is the one with a `G`-action needed for Hurwitz, but nothing shows `F = k(f, f∘g)`; for a
-  field generated by `r` functions of degree `m` the available bound grows with `r`. The `G`-stable
-  field is not controlled, so Hurwitz's `84(g−1)` bound cannot be applied as written.
-- The signature analysis behind the constant 12 was not checked, since the step before it fails.
-Route (a) (the ordered-pair cover `Z/ι`) is correct in its commutator step (Lemma 7.2(3) above); its
-genus inequality `2g_Z − 2 ≥ 3N(2g_Y − 2)` was not needed: Proposition 7.3 gives the bound directly.
+**Second route: the affine monodromy gonality bound (Astra's route (b), as corrected by the red
+team).** The first version of this card rejected this route, claiming that the Castelnuovo–Severi
+bound grows with the number of generating translates. That was wrong: the induction below keeps the
+bound at `([F:k(f)] − 1)^2`. The route gives more than Corollary 7.4 (all quadratic `w`, not only
+those over `X_s^+(3)`); the Riemann–Hurwitz route above is kept as the first proof.
+
+**Lemma 7.7 (affine monodromy gonality bound; proved, with Castelnuovo–Severi, Hurwitz and Riemann's
+existence theorem imported).** Let `k` be an algebraically closed field of characteristic 0 and
+`Y → P^1_k` a finite cover by a smooth projective connected curve, with Galois closure `Ỹ` and group
+`G = Gal(k(Ỹ)/k(P^1))`. Suppose `G = V ⋊ H` with `V ≅ F_p^r` elementary abelian, `p` odd, `H` acting
+faithfully and irreducibly on `V`, `k(Y) = k(Ỹ)^H`, and `r ≥ 3`, with `r ≥ 4` if `p = 3`. Let
+`f ∈ k(Y)` be nonconstant of degree `d = [k(Y) : k(f)]`. Then
+1. either `d ≥ |V|`, or `|G| ≤ 84((d|H| − 1)^2 − 1) < 84 (d|H|)^2`;
+2. if no generating triple of `G` with product 1 has orders `(a, b, c)` with `1/a + 1/b + 1/c > 5/6`
+   (and `< 1`), then 84 may be replaced by 12;
+3. for `G = F_7^6 ⋊ SL_2(F_7)` (action on `Sym^5`), the hypothesis of (2) holds, and `d ≥ 6`.
+   In particular `gon_C(T̄) ≥ 6` for the smooth completion `T̄` of the torsor `T` of §3.3.
+
+*Proof.* Put `m = [k(Ỹ) : k(f)] = d|H|`. For `g ∈ G`, `g·f` also has degree `m` on `Ỹ`. Let
+`f_1 = f, f_2, …, f_s` be the distinct translates `g·f` and `F = k(f_1, …, f_s) ⊂ k(Ỹ)`. `F` is
+`G`-stable; let `N ⊲ G` be the kernel of `G → Aut(F)`.
+
+*Normal subgroups.* `N ∩ V` is normal in `G`, so `H`-stable: `0` or `V`. If `N ∩ V = 0`, then
+`[N, V] ⊂ N ∩ V = 0`, so `N` centralizes `V`; an element `(v, h)` centralizing `V` has `h` acting
+trivially on `V`, so `h = 1` (faithfulness), and `N ⊂ V`, `N = 1`. So `N = 1` or `N ⊇ V`.
+
+*Case `N ⊇ V`.* `f ∈ F` is fixed by `V` and (as `f ∈ k(Y)`) by `H`, so by `G`: `f ∈ k(P^1)`, and
+`d = [k(Y) : k(P^1)][k(P^1) : k(f)] ≥ |G/H| = |V|`.
+
+*Case `N = 1`.* `G` acts faithfully on `F`, the function field of a smooth projective curve `C_F`
+(`k ⊊ F ⊂ k(Ỹ)`). Genus bound: put `F_i = k(f_1, …, f_i)`, `N_i = [F_i : k(f_1)]`, `g_i = g(F_i)`,
+`n = [F_{i+1} : F_i]`. Since `[k(Ỹ) : k(f_j)] = m` for every `j`, `[F_{i+1} : k(f_{i+1})] =
+m/[k(Ỹ) : F_{i+1}] = [F_{i+1} : k(f_1)] = nN_i`. `F_{i+1}` is the compositum of `F_i` and `k(f_{i+1})`,
+so Castelnuovo–Severi (`g(F) ≤ n_1 g(F_1) + n_2 g(F_2) + (n_1 − 1)(n_2 − 1)` for `F = F_1F_2`,
+`n_i = [F : F_i]`) gives `g_{i+1} ≤ n g_i + (n − 1)(nN_i − 1)`. By induction `g_i ≤ (N_i − 1)^2`: true for
+`i = 1` (`g_1 = 0`, `N_1 = 1`), and if `g_i ≤ (N − 1)^2` with `N = N_i`, then
+`(nN − 1)^2 − (n − 1)(nN − 1) = n(nN − 1)(N − 1) ≥ n(N − 1)^2 ≥ n g_i`, so `g_{i+1} ≤ (nN − 1)^2`. Hence
+`g(F) ≤ ([F : k(f)] − 1)^2 ≤ (m − 1)^2`. Next, `g(F) ≥ 2`: a finite subgroup of `Aut(P^1_k) = PGL_2(k)` is
+cyclic, dihedral, `A_4`, `S_4` or `A_5`, and none contains `F_p^2` for odd `p`; for `g = 1`, `Aut(C_F)` is
+an extension of a cyclic group of order 2, 4 or 6 by the translations, so an elementary abelian
+`p`-subgroup has rank `≤ 2` (`p ≥ 5`) or `≤ 3` (`p = 3`); both are excluded by the hypothesis on `r`.
+Hurwitz: `|G| ≤ 84(g(F) − 1) ≤ 84((m − 1)^2 − 1) < 84m^2`. This is (1).
+
+(2) Write `C_F → C_F/G` with signature `(h; m_1, …, m_s)`, so `2g(F) − 2 = |G|·μ`,
+`μ = 2h − 2 + Σ(1 − 1/m_i) > 0`. If `h ≥ 1`, then `μ ≥ 1/2` (for `h = 1` some `m_i` exists, else
+`g(F) = 1`). If `h = 0`: with `s ≥ 5`, `μ ≥ 1/2`; with `s = 4`, `μ ≥ 1/6` (the minimum positive value,
+at `(2,2,2,3)`); with `s = 3`, `μ < 1/6` iff `1/a + 1/b + 1/c > 5/6`. So outside the excluded triangle
+case `μ ≥ 1/6` and `|G| = (2g(F) − 2)/μ ≤ 12(g(F) − 1)`. In the triangle case, Riemann's existence
+theorem gives generators of `G` of orders exactly `a, b, c` with product 1, which the hypothesis
+excludes.
+
+(3) The triangle signatures with `1/a + 1/b + 1/c ∈ (5/6, 1)`, `a ≤ b ≤ c`: if `a ≥ 4` the sum is
+`≤ 3/4`; if `a = 3`, then `b = 3` and `c ∈ {4, 5}` (`b ≥ 4` forces `1/c > 1/4`, impossible for `c ≥ b`);
+if `a = 2`, any `(2, b, c)` (`checks.json` H lists them to period 100: `(2,3,c ≥ 7)`, `(2,4,5..11)`,
+`(2,5,5..7)`). For `G = V ⋊ SL_2(F_7)`:
+- Periods 2 are impossible. An involution `(v, h)` has `h^2 = 1`; `h = 1` gives `2v = 0`, the identity,
+  so `h = −1`, the only involution of `SL_2(F_7)` (`checks.json` H). If `x y z = 1` generate `G` and `x`
+  is an involution, the images in `SL_2(F_7)` satisfy `x̄ = −1` (central) and `z̄ = −ȳ^{−1}`, so
+  `SL_2(F_7) = ⟨−1, ȳ⟩` would be abelian. Contradiction.
+- `(3, 3, 5)`: `5 ∤ |G| = 7^7·48`.
+- `(3, 3, 4)`: an element of order 3 maps to an element of order 3 of `SL_2(F_7)` (an element with
+  trivial linear part has order 1 or 7); an element of order 4 maps to `h` with `h^4 = 1`, `h ≠ ±1` (`h = 1`
+  gives order 7 or 1, `h = −1` gives an involution), so `h` has order 4 and image of order 2 in
+  `PSL_2(F_7)`. Then `PSL_2(F_7)` (order 168) would be generated by `x, y` with `x^3 = y^3 = (xy)^2 = 1`,
+  a quotient of the triangle group `Δ(3,3,2) ≅ A_4` of order 12. Contradiction.
+So (2) applies with 12. With `|G| = 7^6·336`, `|H| = 336`: `|G| < 12(336d)^2` gives
+`d^2 > 7^6/(12·336) = 16807/576 ≈ 29.2`, so `d ≥ 6`; the other case gives `d ≥ 7^6`. With 84 one only
+gets `d ≥ 3` (`checks.json` H). The torsor satisfies the hypotheses with `k = C`: `T̄ → P^1` has
+geometric monodromy `V ⋊ SL_2(F_7)` with `T` the quotient by a point stabilizer (Theorem 3.4(2)), `V` is
+faithful and irreducible (Lemma 3.3; `−1` acts by `−1`), `p = 7`, `r = 6`. ∎
+
+**Corollary 7.8 (proved; Faltings–Frey imported).** Only finitely many `w ∈ Q̄` with `[Q(w) : Q] ≤ 2`,
+`w ∈ U` admissible, have `b_w = cl(X_w) mod 7 = 0`. Consequently:
+1. for all but finitely many `x ∈ X_s^+(3)(Q)`, `b_w ≠ 0` for every `w` in either pair (a second proof
+   of Corollary 7.4);
+2. the rational `w` with `b_w = 0` form a finite set (the `T`-part of `Σ_8` of C1381).
+
+*Proof.* `T̄` is a smooth projective curve over `Q`, geometrically irreducible (Theorem 3.4(2)), with
+`gon_C(T̄) ≥ 6 > 2·2` (Lemma 7.7(3)). By Faltings–Frey (Ellenberg–Hall–Kowalski, Theorem 9, citing
+Frey, Prop. 2), `T̄` has only finitely many points of degree `≤ 2` over `Q`. If `b_w = 0`, the torsor
+`T_w` has a `Q(w)`-point (proof of Theorem 5.1), which is a point of `T̄` of degree `≤ 2` lying over
+`w`; distinct `w` give distinct points. ∎
+
+Not reached: quartic `w` (it would need `gon ≥ 9`). Route (a) of Astra (the ordered-pair cover `Z/ι`)
+is correct in its commutator step (Lemma 7.2(3)); its genus inequality `2g_Z − 2 ≥ 3N(2g_Y − 2)` is
+not needed, since Proposition 7.3 gives the bound directly.
 
 ### 7.2 Gap 2, the Borel case at 7: remaining (reduced)
 
@@ -551,10 +720,18 @@ Exceptions to (i)–(iii), proved finite or not:
 - (iii) fails for finitely many `j` once `T`-points of bounded degree are controlled: on `X_0(7)`,
   the pairs `(E, w)` are points of `X_0(21)` of degree `≤ 4` over `X_0(7)(Q)`; the curve-of-sections
   argument of §7.1 over the base `X_0(7)` (fibre: the four points of `X_0(21)`) applies verbatim, with
-  the linear monodromy now `V ⋊ B_1`, `B_1 = B ∩ SL_2`. **Not written out**: it needs the
-  equidistribution step for `B_1` (the 7-part of `B_1` is 7, not 1, so the crude bound of
-  Lemma 7.2(2) becomes `7^4` for four coordinates against `7^7`, still sufficient) and the local data of `X_0(21)` at
-  the cusps. Expected to close by the same method; this is a follow-on item, not done.
+  the linear monodromy now `V ⋊ B_1`, `B_1 = B ∩ SL_2`. The translation part is not obtained by
+  counting (the `B_1`-stable subspaces of `V` form a chain, so a count gives only `|p_1(W)| ≥ 7^3`), but
+  by the commutator at `j_5` as in Lemma 7.2(3). Sketch: the stabilizer of a sheet acts on its torsor
+  through the pullback of `T` along a map of degree 8 to `P^1_t` (`X_0(21) → X_0(3)`), so with image of
+  index `≤ 8` in `V ⋊ SL_2(F_7)` and linear part in `B_1` (order 42); its order is then `≥ 7^6·42`, so it
+  contains all of `V`. At a point over `j_5` one sheet is `t = 5` and the other three lie in `U`
+  (`gap1.json` G4), so the commutator of the local element `((a, −1), 1, 1, 1)` with `((v, 1), ∗, ∗, ∗)`
+  is `((−2v, 1), 1, 1, 1)`; transitivity on the four sheets (`X_0(21)` is irreducible) moves `V` to
+  every coordinate, so `W = A^4` (`X_0(7) → X(1)` is unramified over `j_5 ∉ {0, 1728, ∞}`).
+  **Not written out**: the local data of `X_0(21)` at the cusps for the genus bound. Expected
+  to close by the same method; this is a follow-on item, not done. The gonality route (Corollary 7.8)
+  covers `w` of degree `≤ 2` only; the Borel case also needs quartic `w`.
 - (ii) fails when the diagonal image contains no nontrivial scalar, e.g. when a twist of `E` has a
   rational 7-torsion point (`X_1(7)`, genus 0, infinitely many `j`). Then `H^1(H, A)` may be nonzero
   and (iii) does not give `N ≠ 0`. **Remaining.**
@@ -571,27 +748,53 @@ If closed: Consequence (a) loses `X_0(7)`.
 ### 7.3 Gap 3, couplings with the Cartan character at 7: remaining (reduced)
 
 Setting: mod-7 image of `E/Q` the full normalizer `N_C` of a split or non-split Cartan `C` (C1381 §3.7
-scope); `H` the image of `G_K` on `R_w[7]`.
+scope); `H ⊂ N_C` the image of `G_K` on `R_w[7]`, `K = Q(w)`, `[K:Q] ≤ 4`. Even with the image of `G_Q`
+equal to `N_C`, `H` can be a proper subgroup (index up to 4). The six weights of `C` on `A` are
+`a^{3−k}b^{k−2}` on `m_k = e_1^{5−k}e_2^k` for `diag(a, b)` (split), and `z^{6k−11}` for `z ∈ F_49^×`
+(non-split); they are pairwise distinct on the full Cartan (`checks.json` C). On a subgroup `H ∩ C`
+they are pairwise distinct iff `diag(a,b) ↦ a/b` maps `H ∩ C` onto `F_7^×` (split; the ratios are
+`(b/a)^δ`, `1 ≤ δ ≤ 5`), resp. `z ↦ z^6` maps `H ∩ C` onto `μ_8` (non-split; ratios `z^{6δ}`).
 
-**Proposition 7.6 (proved).**
-1. `|N_C| ∈ {72, 96}` is prime to 7, so `H^1(H, A) = 0` and `b_w ≠ 0` gives `N ≠ 0`; `N` is a sum of
-   some of the summands `M_k = ⟨e_1^{5−k}e_2^k, e_1^k e_2^{5−k}⟩` (split case; analogous in the
-   non-split case).
+**Proposition 7.6 (proved; restated after the red team).** Let `N ⊂ A` be the translation part of the
+7-part of the image of `G_K`.
+1. `|N_C| ∈ {72, 96}` is prime to 7, so `H^1(H, A) = 0` and `b_w ≠ 0` gives `N ≠ 0`. If `H ∩ C` separates
+   the six weights, `N` is a sum of weight lines; if moreover `H ⊄ C`, `N` is a sum of some of the
+   `M_k = ⟨m_k, m_{5−k}⟩` (split case; in the non-split case the analogous 2-dimensional summands).
+   Both hold for `H = N_C`.
 2. An element `ρ ∈ N_C − C` lies in `C7` iff it is a reflection (eigenvalues `1, −1`); then it has
    a fixed vector in every `M_k`. (Split case: `ρ = [[0,a],[b,0]]` acts on each `M_k` as a swap with
    `ρ^2 = ab`, eigenvalues `±√(ab)`; eigenvalue 1 iff `ab = 1`. Non-split: `ρ^2` is the scalar
    `−det ρ`; same conclusion.)
-3. Hence the image of `G_K` meets `C` if some `g ∈ G_K` has `{2,3}`-part in the certificate set and
-   `ρ(g)` a reflection outside `C` (or `ρ(g) ∈ C ∩ C7` with a weight-1 eigenvector in `N`).
+3. The image of `G_K` meets `C` if some `g ∈ G_K` has `{2,3}`-part in the certificate set, `ρ(g)` a
+   reflection outside `C` or an element of `C ∩ C7`, and `N ∩ ker(ρ(g) − 1) ≠ 0`. Under the hypotheses of
+   (1) with `H ⊄ C`, the last condition holds for every reflection, by (2).
+
+*Proof of (3).* `ρ(g)` has order prime to 7, so `A = ker(ρ(g) − 1) ⊕ (ρ(g) − 1)A` and, `N` being
+`ρ(g)`-stable, `N = (N ∩ ker) ⊕ (N ∩ (ρ(g) − 1)A)`. So `N ⊄ (ρ(g) − 1)A` iff `N ∩ ker(ρ(g) − 1) ≠ 0`, and
+then the coset `v_g + N` is not contained in `(ρ(g) − 1)A`. The pure translations `N × 1` lie in the
+full image (Goursat, as in Prop. 7.5), so `g` can be corrected to an element of `C`. ∎
+
+**Remark (the red team's counterexample; computed, `checks.json` C).** In the split normalizer `N_s(7)`
+(order 72) let `H = ⟨diag(a, b) with (a/b)^3 = 1, [[0,1],[1,0]]⟩`, of order 36 (index 2) with
+surjective determinant. On `H ∩ C` the weights of `m_1` and `m_4` coincide (`a^2b^{−1}` and `a^{−1}b^2`
+differ by `(a/b)^3 = 1`), and the line `N = ⟨m_1 − m_4⟩` is `H`-stable, not a sum of `M_k`. The six
+reflections of `H` are `[[0,b],[b^{−1},0]]`; for `b ∈ {1, 2, 4}` (`b^3 = 1`) they act on `N` by `−1`, so
+`N ∩ ker(ρ − 1) = 0` and (3) does not apply to them; for `b ∈ {3, 5, 6}` (`b^3 = −1`) they fix `N`. So the
+first version of (1) and (3), stated for every `H`, was false.
 
 In the non-split case complex conjugation is a reflection outside `C` (elements of `C_ns` with
 eigenvalues in `F_7` are scalars), but its `{2,3}`-part is an involution, never a 4-cycle; so a
 coupling can obstruct. Here `H` is itself a `{2,3}`-group, and the Goursat common quotient of the
-7-part and the `{2,3}`-part can be nonabelian. **Remaining**: the `j ∈ X_s^+(7)(Q) ∪ X_ns^+(7)(Q)`
-for which the joint image of `G_Q` in `N_C(7) × Γ` (a group of order `72·165888` or `96·165888`)
-avoids `{reflections outside C, C ∩ C7 with weight condition} × C`. Deciding it is a subgroup search
-of the `jline2.g` type in the product, with genera; not run (estimated well beyond this card's
-budget). Proper subgroups of `N_C` with surjective determinant are outside this scope as in C1381.
+7-part and the `{2,3}`-part can be nonabelian. **Remaining** (gap 3, now with the weight condition):
+the `j ∈ X_s^+(7)(Q) ∪ X_ns^+(7)(Q)` for which some root `w` passes the `{2,3}`-test but no element of
+the joint image of `G_K` in `N_C(7) × Γ` (a group of order `72·165888` or `96·165888`) lies in
+`{ρ ∈ C7 (a reflection outside C, or in C ∩ C7) with N ∩ ker(ρ − 1) ≠ 0} × C`. Proposition 7.6 reduces
+this to the couplings only when `H ∩ C` separates the weights and `H ⊄ C` (in particular `H = N_C`,
+`w` rational); for the proper subgroups `H` of index 2 or 4 the translation part `N` is one more
+unknown and the condition depends on it. Deciding it is a subgroup search of the `jline2.g` type in
+the product, with the subgroups `H` of index `≤ 4` and their stable subspaces `N`, and genera; not run
+(estimated well beyond this card's budget). Proper subgroups of `N_C` as mod-7 images over `Q` remain
+outside this scope as in C1381.
 
 If closed: Consequence (a) loses `X_s^+(7)` and `X_ns^+(7)`.
 
@@ -601,13 +804,18 @@ Idea: replace the coefficient prime 7 by a large prime `ℓ`, where the mod-`ℓ
 `E/Q` is surjective outside finitely many `j` for each fixed large `ℓ` (all maximal nonsurjective
 level-`ℓ` curves then have genus `≥ 2`), so gaps 2 and 3 disappear.
 
-Step 1 (nonvanishing for `ℓ ≫ 0`). Let `η ∈ H^1(U(C), T_Z)` be the integral Betti class of the normal
-function. `H^1(U(C), T_Z)` is finitely generated with no 7-torsion (`H^0(U(C), T/7) = 0`, Lemma 3.3).
-If `η` were torsion of order prime to 7 it would be divisible by 7, hence zero mod 7, contradicting
-`c_geom ≠ 0`; so `η` has infinite order, and its reduction mod `ℓ` is nonzero for all but finitely
-many `ℓ`. The supervisor's check is correct. Missing: the integral comparison "étale class mod `ℓ` =
-`η` mod `ℓ`" (the relative cycle class of Lemma 2.1 with `Z_ℓ` coefficients against the Betti class
-of the same relative cycle; standard comparison, but not written).
+Step 1 (nonvanishing for `ℓ ≫ 0`). The relative cycle `Π Σ a_i h_{i*}[S]` has coefficients in
+`Z[1/30]`, not `Z`: `Π` carries `1/120 = 1/(2^3·3·5)` and `a_i = ±1/2`. Let
+`η ∈ H^1(U(C), T_{Z[1/30]})` be its Betti class (the integral class of the normal function, with
+`T_{Z[1/30]}` the `Z[1/30]`-local system `Π R^5 g_*Z[1/30](3)`). `H^1(U(C), T_{Z[1/30]})` is a finitely
+generated `Z[1/30]`-module with no 7-torsion (`H^0(U(C), T/7) = 0`, Lemma 3.3). Given the comparison
+`η mod 7 = c_geom` (obligation (1) below, needed at 7 as well as at `ℓ`), if `η` were torsion, of
+order prime to 7, it would be divisible by 7, hence zero mod 7, contradicting `c_geom ≠ 0`; so `η` has
+infinite order, and its reduction mod `ℓ` is nonzero for all but finitely many `ℓ ∤ 30`. The
+supervisor's check is correct modulo that comparison. Missing: the comparison "étale class mod `ℓ` =
+`η` mod `ℓ`" for every `ℓ ∤ 30`, including `ℓ = 7` (the relative cycle class of Lemma 2.1 with
+`Z_ℓ` or `Λ` coefficients against the Betti class of the same relative cycle; standard, but not
+written).
 
 Where the certificate machinery uses the prime 7:
 
@@ -618,26 +826,60 @@ Where the certificate machinery uses the prime 7:
 | lem:integral-amplification (`r > 6` characters `±1`)      | `±1` distinct mod 7                        | any odd `ℓ`                                           |
 | lem:local-h1, lem:frobenius-criterion, lem:return        | `p ≠ 7`                                    | `p ≠ ℓ`                                               |
 | condition (T), `j = 1728` clause (C1381 Theorem A)       | `−1` a non-square mod 7                    | needs `ℓ ≡ 3 mod 4`, else keep (T) as a separate condition |
-| `C7` meets every determinant class (Theorem B)            | primitive cube roots in `F_7`              | needs `ℓ ≡ 1 mod 3` (or `ℓ ≡ 1 mod 5`)                |
+| `C7` meets every determinant class (Theorem B)            | primitive cube roots in `F_7`              | verbatim: `ℓ ≡ 1 mod 3` (or `ℓ ≡ 1 mod 5`); coset form below: `ℓ − 1` not 6-smooth suffices |
 | `V` irreducible, Sah, perfectness (Theorems B, 3.4)       | `5 < 7`                                    | `ℓ > 5`                                               |
 | lem:fano-W over `F_7`                                     | `|A_5|` a unit                             | `ℓ ∤ 60`                                              |
 | Appendix C (certificates at 23, 47; `c ≠ 0`)              | computed mod 7 only                        | replaced by Step 1; no explicit certificate at `ℓ`    |
 | def:certificate (4), thm:certificate                      | stated mod 7                               | must be restated and re-proved mod `ℓ`                |
 | genus bounds of §5, §7.1                                  | `7^6`, local fractions                     | improve with `ℓ`                                      |
 
-So `ℓ ≡ 7 mod 12` keeps every argument in the same shape (infinitely many such `ℓ`; choose one beyond
-the finitely many where `η` is divisible and beyond the genus thresholds). Verdict: **viable**, with
-three real obligations and one loss. Obligations for a follow-on card: (1) the integral Betti–étale
-comparison for the relative class; (2) restating def:certificate and re-proving thm:certificate at `ℓ`
-(the paper proves it at 7 only); (3) the level-`ℓ` input that nonsurjective mod-`ℓ` images occur for
-finitely many `j` at the chosen `ℓ` (genus of `X_0(ℓ)`, `X_s^+(ℓ)`, `X_ns^+(ℓ)`, exceptional curves
-`≥ 2`; standard but to be cited exactly). Loss: `ℓ` is not effective (it depends on the divisibility
-of `η`), so no explicit certificate prime is produced, unlike the 7-adic route with 23. With gap 1
-closed here, the route would give the cofinite statement: all but finitely many rational `j`.
+The congruence (red-team item N4, checked against C1381 Theorem B as stated in report §4 and used
+in repairs §4). Theorem B's proof: by Goursat the image of `G_K` is a fibre product of its `ℓ`-part
+and its `{2,3}`-part over a common quotient `Q`; `A ⋊ SL_2` is perfect, so it lies in the kernel of the
+`ℓ`-part's map to `Q`, and over each element `γ` of the `{2,3}`-part the `ℓ`-part contains every affine
+element whose determinant lies in a coset `d D_0` of the determinant image `D_0` of that kernel; step 4
+then needs an element of `C_ℓ` with determinant in `d D_0`. The table's row asks for every single
+determinant, which needs a primitive cube or fifth root of unity for determinant 1 (eigenvalues
+`α, α^{−1}` with some `α^{5−2i} = 1`). The coset form needs less: `Q` is a quotient of the `{2,3}`-group
+`Γ` and of the cyclic determinant image `D_K` (index `≤ 4` in `F_ℓ^×`, a power of 2), so `D_0` contains
+the prime-to-6 part of `D_K`, which is that of `F_ℓ^×`. If `ℓ − 1` is not 6-smooth, `D_0 ≠ 1` and every
+coset `d D_0` contains some `d' ≠ 1`; the element `diag(1, d')` (eigenvalues `1 ≠ d'`, weight
+`α^{3−i}β^{i−2} = α = 1` at `i = 2`) with a translation outside `(ρ − 1)A` is in `C_ℓ` (`N = A` by step 1
+of Theorem B). For `ℓ ≡ 3 mod 4`: if `ℓ ≡ 1 mod 3` a primitive cube root exists and the row holds as
+stated; if `ℓ ≡ 2 mod 3`, then `ℓ − 1 = 2m` with `m` odd and prime to 3, so `ℓ − 1` is 6-smooth only for
+`ℓ = 3`. Conclusion: **`ℓ ≡ 3 mod 4`, `ℓ ≥ 7` suffices** for Theorem B's step 4 and for the `j = 1728`
+clause of (T); the red team's claim is confirmed, with the proviso that step 4 of Theorem B is used
+in its coset form (the statement of Theorem B is unchanged, its proof uses one more line).
+`ℓ ≡ 7 mod 12` is the sub-case in which the table's row holds verbatim. Infinitely many such `ℓ`
+exist; choose one beyond the finitely many where `η` is divisible and beyond the genus thresholds.
+
+Verdict: **viable**, with the obligations below and one loss. Obligations for a follow-on card:
+1. the Betti–étale comparison for the relative class, with `Z[1/30]` coefficients, at 7 (to identify
+   `η mod 7` with `c_geom`) and at `ℓ`;
+2. restating def:certificate and re-proving thm:certificate at `ℓ` (the paper proves it at 7 only),
+   with Theorem A and condition (T) at `ℓ`;
+3. Theorem B at `ℓ` in the coset form above, and the monodromy of §3 at `ℓ` (Lemma 3.2's proof is
+   independent of the prime; Lemma 3.3 needs `ℓ > 5`; Theorem 3.4 needs `c_ℓ ≠ 0`, which is Step 1);
+4. the curve-of-sections bounds at `ℓ` (Theorem 5.2 and C1381 repairs §1 for the transitive case) and
+   gap 1 at `ℓ` (Proposition 7.3 or Lemma 7.7 with `V = Sym^5 F_ℓ^2`), and the local data of `T_ℓ`;
+5. the level-`ℓ` input that nonsurjective mod-`ℓ` images occur for finitely many `j` at the chosen `ℓ`:
+   every maximal proper subgroup with surjective determinant (Borel, normalizers of split and
+   non-split Cartans, exceptional) must give a curve of genus `≥ 2`, or one with finitely many
+   rational points by another argument. Small primes fail this: for instance `X_ns^+(11)` is an
+   elliptic curve of positive rank (standard; not verified here), so `ℓ = 11` is excluded even though
+   `11 ≡ 3 mod 4`. The threshold and the genus formulas must be cited exactly;
+6. the level-3 inputs (`jline2.g` avoider classification, the `{2,3}`-part `Γ`) do not change with `ℓ`;
+   only the coupling statements of Goursat must be rechecked with `F_ℓ^×` in place of `F_7^×`.
+A targeted search of the paper for further mod-7 dependence (red team, cycles, machinery,
+certificates) found no missing row; it was not a full read. Loss: `ℓ` is not effective (it depends on
+the divisibility of `η`), so no explicit certificate prime is produced, unlike the 7-adic route with
+23. With gap 1 closed here, the route would give the cofinite statement: all but finitely many
+rational `j`.
 
 ## 8. What Theorem C becomes
 
-**Theorem C' (proved, modulo the imports of §6 and C1381's computed `j`-line classification).**
+**Theorem C' (proved, modulo the imports of §6 and C1381's computed `j`-line classification, whose
+avoider genera are tabulated in §7.1).**
 There is a finite set `Σ' ⊂ Q`, not effective, such that every `E/Q` without complex multiplication,
 with `j(E) ∉ Σ'` and surjective mod-7 representation, is reached by the own-parameter, depth-0 route:
 some root `w` of `(X+27)(X+3)^3 − jX` and a positive density of primes `p` with a degree-one place
@@ -645,8 +887,9 @@ some root `w` of `(X+27)(X+3)^3 − jX` and a positive density of primes `p` wit
 infinite-dimensional for `k = Q̄, C` and every `E'` with `j(E') = j(E)`.
 
 `Σ'` is `Σ` of C1381 repairs §3.1, with `Σ_3 = {1792}` (Corollary 1.3) and `Σ_7` enlarged by the
-`j`-images of rational points of all eight avoider curves and of the `Q`-rational components of
-`Sec_Y` for both pair covers (§7.1).
+`j`-images of rational points of all eight avoider curves (genera 99 to 2965, §7.1 table) and of the
+`Q`-rational components of `Sec_Y` for both pair covers (§7.1). By Corollary 7.8 the last part can
+be replaced by the finite set `J_3({w : [Q(w):Q] ≤ 2, b_w = 0})`; either choice gives a finite `Σ'`.
 
 **Consequence (a') (proved).** The non-CM rational `j` not reached lie in a finite set together with
 `j(X_0(7)(Q)) ∪ j(X_s^+(7)(Q)) ∪ j(X_ns^+(7)(Q))`. Gaps 2 and 3 would remove the last three; the
@@ -660,34 +903,49 @@ lem:fano-projector, cor:loc23; no companion import remains.
 ## 9. Bundle
 
 Directory `notes/C1383/bundle/`. Replay from the repository root:
-`nix shell nixpkgs#python3 -c bash notes/C1383/bundle/replay.sh` (about one second). Optional routes:
-`ERGODIS_RLIB=<libergodis.rlib>` inside `nix develop ~/src/ergodis/nix` rebuilds `tuples.rs` against
-Ergodis; `SINGULAR=<Singular 4.4.1>` replays C1377's `pencil.py | Singular` against `pencil.out`
-(read only). Full replay with both routes passed on 2026-12-06 (Python 3 standard library, rustc
-1.95.0, Ergodis at `471fbc20`, release build in a scratch target directory; Singular 4.4.1 from
-nixpkgs). `SHA256SUMS` lists every bundle file; all are git-tracked and none is ignored.
+`nix shell nixpkgs#python3 nixpkgs#pari -c bash notes/C1383/bundle/replay.sh` (about ten seconds;
+PARI/GP 2.17.3). The default run also checks the pinned sha256 of C1381's `jline2.out`. Optional
+routes: `ERGODIS_RLIB=<libergodis.rlib>` inside `nix develop ~/src/ergodis/nix` rebuilds `tuples.rs`
+against Ergodis; `SINGULAR=<Singular 4.4.1>` replays C1377's `pencil.py | Singular` against
+`pencil.out` (read only); `GAP=<gap>` replays C1381's `jline2.g` against `jline2.out` (read only,
+about 2 minutes). The first version's full replay with the Ergodis and Singular routes passed on
+2026-12-06 (Python 3 standard library, rustc 1.95.0, Ergodis at `471fbc20`; Singular 4.4.1 from
+nixpkgs); `tuples.rs` and `tuples.out` are unchanged since. After the red-team repairs the default run
+and the `GAP` route (GAP 4.15.1 from nixpkgs, about 2m15s in total) passed on 2026-12-06. `SHA256SUMS` lists every bundle
+file; all are git-tracked and none is ignored.
 
 | File          | Role                                                                                       |
 |---------------|--------------------------------------------------------------------------------------------|
-| `model.py`    | K1 discriminant identity, K2 vanishing orders and Kodaira types, K3 untwisted model at 5, K4 `J_3` facts, K5 `μ` and cubic identities (computed); C1 the `ρ_s` identity at 40 points (checked) |
+| `model.py`    | K1 discriminant identity, K2 vanishing orders and Kodaira types, K3 untwisted model at 5, K4 `J_3` facts, K5 `μ` and cubic identities (computed); C1 the `ρ_s` identity at 40 points (checked; superseded by `identities.gp` I4) |
 | `model.json`  | its output                                                                                 |
 | `tuples.py`   | enumeration of monodromy tuples in `SL_2(F_7)`; generation check                           |
 | `tuples.rs`   | Ergodis route to the same output (orbit compiler on `SL_2(F_7)`)                            |
 | `tuples.out`  | common output of both routes                                                               |
-| `gap1.py`     | level-3 permutation data, genera, kernels on `Sym^5`, the RH sum of Prop. 7.3              |
+| `gap1.py`     | level-3 permutation data, genera, kernels on `Sym^5`, the RH sum of Prop. 7.3; G4 the fibre over `j_5` |
 | `gap1.json`   | its output                                                                                 |
+| `identities.gp` | PARI: I0–I8, the `ρ_s` identity, `α`, constant term `−α`, K1, `μ`, `j(R_t) = J_3(t)` as identities in `Q(s)[v]` (computed) |
+| `identities.out` | its output                                                                              |
+| `checks.py`   | T: Lemma 3.2 with the true classes (336 tuples); H: group facts and arithmetic of Lemma 7.7; C: the Prop. 7.6 counterexample and weight separation |
+| `checks.json` | its output                                                                                 |
 | `replay.sh`   | replay script                                                                              |
 
 Tool choice. Ergodis first: the generation check of Lemma 3.2 runs through
 `group_action::compile_permutation_orbits` (orbit of the identity under left multiplication).
 Native Ergodis expresses permutation orbits but not polynomial identities over `Q(s)` or valuations
 of polynomials, so `model.py` is plain Python with exact rationals; Ergodis-Evolve was not tried for
-these (they are a few lines of exact arithmetic with no search). No GAP or PARI was needed. Singular
-appears only through the read-only replay of C1377's committed computation.
+these (they are a few lines of exact arithmetic with no search). The symbolic identities of
+`identities.gp` need rational-function arithmetic in two variables, which Ergodis does not provide,
+so they use PARI/GP. `checks.py` is plain Python: its group computations are small enumerations in
+`GL_2(F_7)` and 6×6 matrices over `F_7`, whose orbit part Ergodis could express but whose linear
+algebra it could not; one script keeps them together. GAP and Singular appear only through the
+read-only replays of C1381's and C1377's committed computations.
 
-Trust boundary. Computed: K1–K5, the tuple count and generation, the level-3 data and the exact RH
-sum. Checked only: C1. Proved by hand: everything labelled proved. Imported: §6. Not done: the
-follow-on items named in §7.2–7.4.
+Trust boundary. Computed: K1–K5, I0–I8, the tuple counts and generation, the level-3 data, the
+points over `j_5` and the exact RH sum, the finite group facts of `checks.json` H and C. Checked only:
+C1 (superseded by I4), the triangle-signature list to period 100 and the Castelnuovo–Severi grid (both
+proved by hand). Proved by hand: everything labelled proved. Imported: §6. From C1381 (computed
+there, pinned and replayed here): the avoider genera of `jline2.out`. Not done: the follow-on items
+named in §7.2–7.4.
 
 ## 10. ej + tt closeout and mystery ledger
 
@@ -700,7 +958,7 @@ ej (cheap upgrades taken):
 - The commutator route gives geometric irreducibility of `Sec_Y` (Lemma 7.2(3)); the same commutator
   at `j_5` applies to the four-coordinate `Sec` of Theorem 5.2 (three of its four coordinates are in
   `U` at a point of `J_3^{−1}(j_5)` other than 5), giving `W = A^4` and `Sec` geometrically
-  irreducible of degree `7^24`/(linear part), which answers C1377's open question on the relations
+  irreducible of degree `7^24`, which answers C1377's open question on the relations
   among the four classes over one `j`: there are none geometrically. (Proved by the same two-line
   computation; recorded here, not used.)
 
@@ -708,7 +966,8 @@ tt (what Terence Tao would ask):
 - Effectivity: every finiteness here is Faltings, ineffective. The genera (`≥ 11182`, `≥ 100836`)
   are huge; Chabauty is hopeless at this size, so an effective version must come from elsewhere
   (e.g. local obstructions at a fixed prime).
-- Uniformity in `K`: Theorem 5.1 is per number field. Gap 1's method generalizes to any fixed degree
+- Uniformity in `K`: Theorem 5.1 is per number field, but Corollary 7.8 is uniform over all
+  quadratic fields at once (gonality, not genus). Gap 1's method generalizes to any fixed degree
   of `w` over a genus-0 or genus-1 base, which is the mechanism behind every case here.
 - The regulator-prime route converts three open modular families into a finite set at the cost of
   effectivity; it is the natural path to a cofinite theorem.
@@ -725,7 +984,41 @@ Mystery ledger:
 - **Open:** gap 2, the cases where the Borel image has no scalar (twists with a rational 7-torsion
   point), and the abelian coupling condition; owner: a follow-on card (curve of sections over
   `X_0(7)` plus a level-63 character analysis).
-- **Open:** gap 3, the nonabelian Goursat couplings with `N_C(7)`; owner: a follow-on GAP search in
-  `N_C(7) × Γ`, or the regulator-prime route.
-- **Open:** Astra's gonality lemma: the iterated Castelnuovo–Severi step does not bound the genus of
-  the `G`-stable field. Not needed here.
+- **Open:** gap 3, the nonabelian Goursat couplings with `N_C(7)`, and (after the red team) the
+  proper subgroups `H` of `N_C` of index 2 or 4 whose Cartan part does not separate the six weights,
+  where the translation part `N` can be a line on which some reflections act by `−1`; owner: a
+  follow-on GAP search in `N_C(7) × Γ` including the stable subspaces `N`, or the regulator-prime
+  route.
+- **Settled (after the red team):** Astra's gonality lemma holds (Lemma 7.7): the iterated
+  Castelnuovo–Severi bound stays at `([F:k(f)] − 1)^2`, and the constant 12 holds for
+  `F_7^6 ⋊ SL_2(F_7)`. It gives `gon(T) ≥ 6` and finiteness of `b_w = 0` over all quadratic `w`
+  (Corollary 7.8), but not quartic `w`.
+- **Open:** whether `gon(T)` reaches 9 (enough for quartic `w`, hence for the transitive and Borel
+  cases without the curve of sections). Gate: a better constant than 12 or a direct lower bound for
+  the gonality of `T`; not attempted.
+
+## 11. Changes after red team
+
+Red team: `notes/C1383/redteam-fable.md` (fresh Fable sub-agent, on `cd99ec07f`). Each item and where
+it is fixed:
+
+| Item | Resolution                                                                                                   | Where                    |
+|------|--------------------------------------------------------------------------------------------------------------|--------------------------|
+| B1   | genera of all eight avoiders from C1381 `jline2.out` (99 to 2965; split-Cartan rows 2965, 257, 892), what the genus measures, geometric connectedness; `jline2.out` hash pinned and `jline2.g` replayed (`GAP` route) | §7.1 table, §9           |
+| B2   | Lemma 2.1 repaired by the red team's second route: `c_B` is `e_5` of the `gr^1` image of `Π_B x` (2.1); only `e_6 = 0` and `e_5^2 = e_5` on stalks are used, no idempotency of `Π_B` on `Rg_*Λ`, no condition on `B`; Fact (C) on composition of correspondences stated and used only over fields | §2.1                     |
+| B3   | rejection withdrawn; Lemma 7.7 (affine monodromy gonality bound) with the iterated Castelnuovo–Severi bound, the `N = 1` or `N ⊇ V` dichotomy, rank `≥ 3` (`≥ 4` if `p = 3`), the signature analysis giving 12, `gon(T) ≥ 6`; Corollary 7.8 (Faltings–Frey): `b_w ≠ 0` for all but finitely many `w` of degree `≤ 2`; kept as the second route after Prop. 7.3 | §7.1, §6, §10            |
+| B4   | Prop. 7.6 restated: (1) needs `H ∩ C` to separate the weights (and `H ⊄ C` for the `M_k` form), (3) needs `N ∩ ker(ρ(g) − 1) ≠ 0`, with proof; counterexample as a remark (`checks.json` C); gap 3 restated with the weight condition | §7.3, §0, §10            |
+| N1   | §7.2 (iii): counting replaced by the commutator at `j_5` and transitivity on the sheets                     | §7.2                     |
+| N2   | degrees stated exactly: `7^12` (Lemma 7.2(3)), `7^24` (§10)                                                   | §7.1, §10                |
+| N3   | coefficients `Z[1/30]`; the comparison is needed at 7 as well as at `ℓ`                                      | §7.4 Step 1, obligation 1 |
+| N4   | checked against C1381 Theorem B (report §4, repairs §4): `ℓ ≡ 3 mod 4`, `ℓ ≥ 7` suffices, using step 4 of Theorem B's proof in coset form; `ℓ ≡ 7 mod 12` is the verbatim sub-case | §7.4                     |
+| N5   | obligations completed (six items), including Theorem B, curve-of-sections bounds and gap 1 at `ℓ`, and the low-genus exclusions such as `X_ns^+(11)` | §7.4                     |
+| N6   | `identities.gp` (PARI): the `ρ_s` identity and constant term `−α` as identities in `Q(s)[v]`; Lemmas 1.1, 1.2 cite it | §1.2, §9                 |
+| N7   | `tuples.py` superset documented; true classes give 336 tuples, all generating (`checks.json` T)              | §3.2                     |
+| N8   | `gap1.py` cites Lemma 4.2; the three points over `j_5` derived in code (`gap1.json` G4)                       | §7.1, bundle             |
+| N9   | BLR unified to §1.2 Prop. 8 (p. 15), the paper's citation; both it and §1.4 Prop. 2 read on the page image and correct for the use | §1.3, §6                 |
+| N10  | note that the discarded swap points only weaken the lower bound                                              | §7.1 after Prop. 7.3     |
+
+Not changed: items 1–5 and Lemmas 7.1–7.2, Prop. 7.3, Cor. 7.4, Prop. 7.5, which the red team found
+correct. Theorem C′ and Consequence (a′) are unchanged in statement; their support now includes the
+§7.1 genus table.

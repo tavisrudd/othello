@@ -1,0 +1,134 @@
+{
+ "C_H_closed": true,
+ "C_H_determinants": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "C_H_index_in_N_s": 2,
+ "C_H_order": 36,
+ "C_N_is_not_a_sum_of_M_k": true,
+ "C_N_stable_under_H": true,
+ "C_reflection_eigenvalue_on_N": {
+  "[[0,1],[1,0]]": 6,
+  "[[0,2],[4,0]]": 6,
+  "[[0,3],[5,0]]": 1,
+  "[[0,4],[2,0]]": 6,
+  "[[0,5],[3,0]]": 1,
+  "[[0,6],[6,0]]": 1
+ },
+ "C_reflections_in_H_count": 6,
+ "C_weights_distinct_full_nonsplit_Cartan": true,
+ "C_weights_distinct_full_split_Cartan": true,
+ "C_weights_distinct_on_H_cap_C": false,
+ "H_5_divides_G": false,
+ "H_7^6/(12*336)": "16807/576",
+ "H_CS_induction_grid_N<40_n<40": true,
+ "H_element_orders_G": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  7,
+  8,
+  14,
+  21
+ ],
+ "H_element_orders_SL2F7": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  7,
+  8,
+  14
+ ],
+ "H_gonality_bound_12": 6,
+ "H_gonality_bound_84": 3,
+ "H_involutions_of_SL2F7": [
+  [
+   6,
+   0,
+   0,
+   6
+  ]
+ ],
+ "H_min_positive_-chi_four_periods": "1/6",
+ "H_triangle_sigs_(2,3,c)_are_c>=7": true,
+ "H_triangle_sigs_chi_lt_1/6_with_2_not_(2,3,c)": [
+  [
+   2,
+   4,
+   5
+  ],
+  [
+   2,
+   4,
+   6
+  ],
+  [
+   2,
+   4,
+   7
+  ],
+  [
+   2,
+   4,
+   8
+  ],
+  [
+   2,
+   4,
+   9
+  ],
+  [
+   2,
+   4,
+   10
+  ],
+  [
+   2,
+   4,
+   11
+  ],
+  [
+   2,
+   5,
+   5
+  ],
+  [
+   2,
+   5,
+   6
+  ],
+  [
+   2,
+   5,
+   7
+  ]
+ ],
+ "H_triangle_sigs_chi_lt_1/6_without_2": [
+  [
+   3,
+   3,
+   4
+  ],
+  [
+   3,
+   3,
+   5
+  ]
+ ],
+ "T_class_sizes": [
+  24,
+  24
+ ],
+ "T_classes_distinct": true,
+ "T_true_class_tuples": 336,
+ "T_true_class_tuples_not_generating": 0
+}

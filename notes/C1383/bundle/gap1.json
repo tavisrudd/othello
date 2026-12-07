@@ -141,7 +141,7 @@
     ],
     [
      "16384/5",
-     "three points with coordinate t=5",
+     "3 points with coordinate t=5",
      1,
      "58824/117649"
     ]
@@ -226,11 +226,21 @@
     ],
     [
      "16384/5",
-     "three points with coordinate t=5",
+     "3 points with coordinate t=5",
      1,
      "58824/117649"
     ]
    ]
   }
+ },
+ "G4": {
+  "five_is_root": true,
+  "j5_is_J3(5)": true,
+  "other_roots_avoid_0_5_-27": true,
+  "points_with_coordinate_t=5": {
+   "complement": 3,
+   "pair": 3
+  },
+  "roots_distinct": true
  }
 }

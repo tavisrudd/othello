@@ -17,9 +17,12 @@ Conventions: a line of E[3] is fixed by the local generator at a cusp of width
 1 exactly when it maps to t = 0 (J_3 ~ 729/t, e = 1), and lies in a 3-cycle
 when it maps to t = oo (e = 3); at j = 0 the fixed line maps to t = -27 (e = 1)
 and the 3-cycle to t = -3 (e = 3, a point of U, trivial monodromy); at
-j = 1728 both points of X_0(3) lie in U.  Over j_5 = 16384/5 nothing is
-ramified and exactly three of the six 2-subsets (resp. complements) contain the
-line of t = 5; this count is by hand and entered below.
+j = 1728 both points of X_0(3) lie in U.
+  G4  the points over j_5 = 16384/5: the four roots of (X+27)(X+3)^3 - j_5 X are
+      distinct (so X_0(3), X_s^+(3), X_s(3) are unramified over j_5), exactly one is
+      t = 5 and the other three lie in U; the number of the six 2-subsets of lines whose
+      fibre in each pair cover contains the line of t = 5 (three for both covers) is
+      counted by enumeration and used in G3.
 """
 import json
 from fractions import Fraction as Fr
@@ -101,7 +104,7 @@ for name, g in lin.items():
 
 # ----- local data: (order n, number of points of the 7^6-point torsor fibre
 # not in an orbit of length n) for the k-th power of the local monodromy at a
-# point of P^1_t; Lemma 4.3 of torsor.md
+# point of P^1_t; Lemma 4.2 of torsor.md
 N = 7 ** 6
 def local(tval, k):
     if tval in ("0", "oo"):
@@ -113,6 +116,43 @@ def local(tval, k):
     return (1, 0)                                        # a point of U
 def contrib(n, short):
     return Fr(0) if n == 1 else (1 - Fr(1, n)) * (1 - Fr(short, N))
+
+# ----- G4: the fibre over j_5 = 16384/5
+def pmulq(a, b):
+    r = [Fr(0)] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b): r[i+j] += x * y
+    return r
+def pevalq(a, x):
+    r = Fr(0)
+    for c in reversed(a): r = r * x + c
+    return r
+def pderiv(a): return [i * a[i] for i in range(1, len(a))]
+def pdivmod(a, b):
+    a = list(a); q = [Fr(0)] * max(1, len(a) - len(b) + 1)
+    while len(a) >= len(b) and any(a):
+        c = a[-1] / b[-1]; k = len(a) - len(b); q[k] = c
+        for i, y in enumerate(b): a[i + k] -= c * y
+        a.pop()
+    while len(a) > 1 and a[-1] == 0: a.pop()
+    return q, a
+def pgcd(a, b):
+    while any(b): a, b = b, pdivmod(a, b)[1]
+    return [c / a[-1] for c in a]
+j5 = Fr(16384, 5)
+Pj = pmulq([Fr(27), Fr(1)], pmulq(pmulq([Fr(3), Fr(1)], [Fr(3), Fr(1)]), [Fr(3), Fr(1)]))
+Pj[1] -= j5                                       # (X+27)(X+3)^3 - j_5 X
+cub, r5 = pdivmod(Pj, [Fr(-5), Fr(1)])
+L5 = 0                                            # label of the line of t = 5 (any label, by symmetry)
+res["G4"] = {
+    "j5_is_J3(5)": Fr(32 * 8 ** 3, 5) == j5,
+    "five_is_root": not any(r5),
+    "roots_distinct": len(pgcd(Pj, pderiv(Pj))) == 1,
+    "other_roots_avoid_0_5_-27": all(pevalq(cub, Fr(x)) != 0 for x in (0, 5, -27)),
+    "points_with_coordinate_t=5": {
+        "pair": sum(1 for X in pairs2 if L5 in X),
+        "complement": sum(1 for X in pairs2 if L5 not in X)},
+}
 
 res["G3"] = {}
 lineval = {"oo": {"fixed": "0", "moved": "oo"}, "0": {"fixed": "-27", "moved": "-3"},
@@ -141,9 +181,10 @@ for cover in ("pair", "complement"):
                 best = max(best, contrib(n, sh))
             rows.append([j, sorted(X), eP, str(best)])
             total += best
-    # j_5 = 16384/5: three points carry the coordinate t = 5 (local element u_5)
-    total += 3 * contrib(*local("5", 1))
-    rows.append(["16384/5", "three points with coordinate t=5", 1, str(contrib(*local("5", 1)))])
+    # j_5 = 16384/5: the points whose fibre contains the line of t = 5 carry u_5
+    n5 = res["G4"]["points_with_coordinate_t=5"][cover]
+    total += n5 * contrib(*local("5", 1))
+    rows.append(["16384/5", "%d points with coordinate t=5" % n5, 1, str(contrib(*local("5", 1)))])
     res["G3"][cover] = {"rows": rows, "beta": str(total), "beta_float": float(total),
                         "beta_equals_12/7-2/7^5": total == Fr(12, 7) - Fr(2, 7 ** 5)}
 print(json.dumps(res, sort_keys=True, indent=1))
