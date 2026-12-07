@@ -232,6 +232,15 @@ any decision waiting on Tavis.
   `git tag` shows the last release after his next push run; before that, check
   the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167;
   v0.5.0 = 35fed11; v0.6.0 = 40ab6a8; v0.6.1 = 777b4aa; v0.7.0 = deaec21.
+- 2026-12-07: sym5-griffiths-exceptional v0.1.0 = mirror 934afbc (new repo,
+  no remote; Tavis creates the GitHub repo and Zenodo deposit). Exported from
+  side ref refs/heads/release/sym5-griffiths-exceptional-v0.1.0 (742a3f49b,
+  pre-revision paper + Shnidman-Sweeting) because a revision worker was
+  editing main. Procedure for a release while main is mid-edit: build the
+  change in a scratch git-archive copy, run its release-check there, write a
+  side commit with a temporary GIT_INDEX_FILE + commit-tree + update-ref, and
+  export with --source-ref that commit; the worker carries the change to main.
+  Summary row has no DOI yet: add it once Tavis has the Zenodo concept DOI.
 - 2026-12-06 late: while no Codex pane is working, do not arm the mailbox
   Monitor; Claude sub-agents report through their completion notifications
   (Tavis). Re-arm only when a Codex worker is assigned again.
