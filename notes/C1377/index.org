@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1377
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Astra brainstorm 2026-12-06 (monodromy/Faltings route); Tavis approved opening and red team
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-06 Sun 15:57]
   Agent: opus-5.5-medium
   Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+- Card state STARTED → DONE [2026-12-07 Mon 11:53]
+  Note: Gate met (red team, literature audit); depth-1 and conjugate-marking results; all follow-ons closed in C1378, C1379, C1381, C1382, C1383, C1386 (sym5-griffiths-exceptional v0.2.x)
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
 #+title: C1377 — Residual normal function of the Fano family: mod-7 Abel-Jacobi torsor over the modular curve, monodromy, genus, finiteness and thin exceptional set
 #+date: 2026-12-06
@@ -44,10 +48,15 @@ Faltings/Hilbert-irreducibility finiteness for cycle classes). Later tasks
 (a theorem of finiteness of vanishing parameters; thin exceptional set; cofinite
 classification) are allocated only after this gate, on Tavis's word.
 
-* TODO Residual normal function of the Fano family: mod-7 Abel-Jacobi torsor over the modular curve, monodromy, genus, finiteness and thin exceptional set
+* DONE Residual normal function of the Fano family: mod-7 Abel-Jacobi torsor over the modular curve, monodromy, genus, finiteness and thin exceptional set
 :PROPERTIES:
 :ID: org:01a24d93-0e8b-73fa-b03d-7a30e3c29294
 :ADDED: [2026-12-06 Sun 15:56]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 11:53] \\
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
 
 Two Fable sub-agents in parallel: mathematical red team + recomputation; literature audit.
@@ -69,10 +78,15 @@ repair; cofinite route has a genus-0 obstruction t = -u^2 at depth 0. Prior
 art: Cadoret 2021 (ℓ >> 0), Kerr–Tayou, Hain–Matsumoto; only the explicit ℓ = 7
 instance may be new. Next tasks await Tavis.
 
-* STARTED Depth-1 test of the t = -u^2 obstruction (Tavis 2026-12-06, option c)
+* DONE Depth-1 test of the t = -u^2 obstruction (Tavis 2026-12-06, option c)
 :PROPERTIES:
 :ID: org:01a24da5-9422-73a0-b47c-958d1be7fffa
 :ADDED: [2026-12-06 Sun 16:17]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 11:53] \\
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
 Question: at the first tower level, does the genus-0 family t = -u^2 (t never
 a square mod p ≡ 3 mod 4) still avoid every certificate class, or do deeper
@@ -99,10 +113,15 @@ imported); S_4 classes genus 2; mixed subgroups not enumerated. Ergodis not used
 (reason in report). Next options: restate target excluding 1728 - 3Q^2, or extend
 certificates to conjugate markings (test at 11, 17 or 23 on a t = -3u^2 residue).
 
-* STARTED Conjugate-marking certificates (Tavis 2026-12-06, option b)
+* DONE Conjugate-marking certificates (Tavis 2026-12-06, option b)
 :PROPERTIES:
 :ID: org:01a24db6-a494-7122-9abc-f11e5a3380fe
 :ADDED: [2026-12-06 Sun 16:35]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 11:53] \\
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
 Test whether certificates extend to residues with non-square marking (√t ∉ F_p):
 the two cubic threefolds V_s, V_{-s} are Frobenius-conjugate; does
@@ -136,3 +155,16 @@ Next gate: audit the F_{p^2} transposition and write the conjugate return lemma.
 :END:
 The subgroup-classification step (avoiding subgroups, genus of X_H, mixed
 subgroups) moves to C1381, the Galois-image route; do not duplicate it here.
+
+* Closing note 2026-12-07 (supervisor)
+:PROPERTIES:
+:ID: org:01a251da-bb69-7080-8d95-06e5af3c3e20
+:ADDED: [2026-12-07 Mon 11:53]
+:END:
+Every open thread of this card was carried to completion by successor cards:
+the conjugate-marking gaps (F_{p^2} transposition, swap-relation sign, return
+lemma) by C1378; the conjugate certificates into sym5-griffiths-density by
+C1379 and C1382; the subgroup classification by C1381; the referee-ready
+torsor proofs by C1383; the cofinite theorem (regulator prime l = 3 mod 4,
+removing the level-7 families) by C1386, released in sym5-griffiths-exceptional
+v0.2.0/v0.2.1. Nothing remains open here.

@@ -54,6 +54,7 @@
 - [2026-12-06 Sun 23:42] [[file:../C1386/index.org][C1386]] — Cofinite theorem: for a fixed prime l ≡ 3 mod 4, l ≥ 37, l ∉ P_eta (finite, 7 ∉ P_eta), all but finitely many rational j (Σ non-effective, includes CM j) give infinite-dimensional Π Griff³(E'^5) over Q̄ and C for every E' with that j. Red team: no blocking defect; N1-N12 carried to C1384.
 - [2026-12-07 Mon 07:26] [[file:../C1387/index.org][C1387]] — sym5-griffiths-density v0.7.0: machinery for any coefficient prime l ∤ 30; cold read accept after minor revision, answered; C14/C17 strengthened (Tavis); exported (mirror deaec21, tag local)
 - [2026-12-07 Mon 10:14] [[file:../C1384/index.org][C1384]] — sym5-griffiths-exceptional released: v0.1.0, v0.2.0 (mirror 59cc3c0, tag local); cofinite theorem for Sym^5 Griffiths groups; cold read 2: accept after minor revision (answered); summary updated (8055f50de / 4fc33fc)
+- [2026-12-07 Mon 11:53] [[file:../C1377/index.org][C1377]] — Gate met (red team, literature audit); depth-1 and conjugate-marking results; all follow-ons closed in C1378, C1379, C1381, C1382, C1383, C1386 (sym5-griffiths-exceptional v0.2.x)
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
