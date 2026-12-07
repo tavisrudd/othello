@@ -41,9 +41,8 @@ This project was developed with extensive assistance from OpenAI Codex and
 Anthropic Claude. Under the author's direction, the systems assisted with
 proof exploration, literature research, exact computation, verification,
 and manuscript drafting and revision. The author checked the resulting
-arguments, computations and code, checked the cited sources to the depth
-recorded in the claim ledger of the source distribution, reviewed and edited
-all AI-assisted material, and assumes responsibility for all content. Exact
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content. Exact
 computations used Python, PARI/GP, GAP and Singular.
 
 ## Citation
