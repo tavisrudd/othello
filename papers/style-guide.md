@@ -130,7 +130,9 @@ As a diagnostic, the abstract should answer:
 2. What is the principal theorem?
 3. What is the mechanism or conceptual advance? Give it as a short summary,
    one sentence at most, without proof details; the full mechanism belongs in
-   a proof-map section of the body.
+   a proof-map section of the body. When the mechanism is itself the
+   headline advance, highlight it: state it prominently, still in conceptual
+   terms and without proof details.
 4. What are the most important consequences or boundaries?
 
 Use exact counts only when they help distinguish the result. Avoid turning the

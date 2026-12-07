@@ -233,7 +233,8 @@ any decision waiting on Tavis.
   the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167;
   v0.5.0 = 35fed11.
 - 2026-12-06 late (standing, all papers): abstracts and README ledes carry
-  no proof details, only a short (one-sentence) mechanism summary; the full
+  no proof details, only a short (one-sentence) mechanism summary, highlighted
+  when the mechanism is itself the headline advance; the full
   mechanism goes in a proof-map section in the body,
   and nothing cut from an abstract may be lost from the body. Every paper
   conforms to papers/style-guide.md; new papers end with an item-by-item
