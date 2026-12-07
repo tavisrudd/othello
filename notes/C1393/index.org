@@ -116,6 +116,29 @@ message (sub-agents may not write report .md files). Summary:
   Cadoret 2.6.2.2 (Astra 1B): not attempted in this budget; proposed as a
   follow-on card.
 
+** Round-1 fix pass 2026-12-07
+:PROPERTIES:
+:ID: org:01a25256-dc02-7584-a061-5add2418b1b2
+:ADDED: [2026-12-07 Mon 14:09]
+:END:
+- Addressed all major (M1-M3) and minor (m1-m11) items from
+  notes/C1393/referee-fable.md, notes/C1393/imports-fullread.md, and
+  notes/C1393/astra-input-2-2026-12-07.md in notes/C1393/prelim/c1393-prelim.tex.
+- M1: unified global tower along p' with finite-precision 2-adic eigenline
+  alignment (g_* = diag(1, 1+2^k) mod 2^{2k+1}) and 17^{e+1} local-class
+  detection; standalone explicit theorem for j(E'_49) = 13027640977/21609
+  via one-prime Chebotarev and v_7(t_n) = 2^{1-n} (no Cadoret, no Serre open image).
+- M2: proved thinness of Omega via Hilbert irreducibility (degree-16
+  multiquadratic extension); added J(t)-1728 square identity remark (j = 1728-v^2);
+  updated title and fixed Boundaries citation.
+- M3/imports: fixed SS-families Lemma 4.1 -> 5.1 (x3), P_{1,2} sign typo,
+  E_t twist 4-t, E_47 2-isogenous to E_49, Step 2 prime exclusions, and
+  added cache-verified citations (Cadoret 2017 preprint note, Serre McGill/72/81,
+  Mazur 78, Beauville 86, Zhang 2010).
+- Extended notes/C1393/bundle/c1393_checks.py (j_minus_1728, base_point_t49
+  arithmetic), regenerated JSON/SHA256SUMS, replayed cleanly.
+- Item-by-item log: notes/C1393/response-round1.md. Card left STARTED.
+
 * Supervisor note 2026-12-07 (Tavis decisions)
 :PROPERTIES:
 :ID: org:01a25238-d87b-761a-8430-ed1c55402c70

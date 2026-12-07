@@ -18,8 +18,14 @@
   "|Gamma(2)/Gamma(2^k)|": 4096
  },
  "base_point_t49": {
+  "D(49)": 6435,
+  "E47_2isogenous_to_E49": true,
+  "M_unramified_at_17": true,
   "is_CM": false,
   "j(E'_49)": "13027640977/21609",
+  "j_equals_2353^3_over_3^2_7^4": true,
+  "square_classes_-1_-3_715_independent": true,
+  "t1_from_pm7_v7_equals_1": true,
   "witness_primes_below_200": [
    19,
    43,
@@ -32,6 +38,9 @@
  },
  "isogeny_degree_on_W": {
   "(3+sum double transpositions)|_W == 2": true
+ },
+ "j_minus_1728": {
+  "J(t)-1728_identity": true
  },
  "landen_step": {
   "f(-s)=f(s)/(f(s)-1)": true,

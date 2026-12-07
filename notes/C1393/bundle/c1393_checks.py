@@ -10,7 +10,7 @@ matrices mod 2^k). No randomness. Output is canonical JSON (sorted keys).
 
 import json
 import sys
-from math import gcd
+from math import gcd, isqrt
 
 import sympy as sp
 
@@ -426,11 +426,56 @@ def witness_search(H, pmax):
     }
 
 
+def check_j_minus_1728():
+    """Verify J(t) - 1728 is a square in Q(t)."""
+    t = sp.symbols("t")
+    lam = 1 - t
+    J = 256 * (lam**2 - lam + 1) ** 3 / (lam**2 * (lam - 1) ** 2)
+    rhs = 64 * (t + 1) ** 2 * (2 * t - 1) ** 2 * (t - 2) ** 2 / (t**2 * (1 - t) ** 2)
+    return {
+        "J(t)-1728_identity": sp.simplify(J - 1728 - rhs) == 0,
+    }
+
+
 def check_t49(pmax=200):
-    """Condition (W) at the Schoen/BST base point t0 = 49 (a = 47)."""
+    """Condition (W) and explicit arithmetic at the Schoen/BST base point t0 = 49 (a = 47)."""
     t = 49
+    a = t - 2
     lam = 1 - t
     j = sp.Rational(256 * (lam**2 - lam + 1) ** 3, lam**2 * (lam - 1) ** 2)
+    # Verify j = 2353^3 / (3^2 * 7^4)
+    j_factored_ok = j == sp.Rational(2353**3, 3**2 * 7**4) and 2353 % 7 != 0
+    # Verify Schoen's E_47 is 2-isogenous over Q to E_49 (twist of E'_49 by 4-49 = -45 = -5*3^2).
+    # E_47 : y^2 = (a^2-4)x^3 + (2a^2-4a)x^2 + (a^2-4)x, divide by (a^2-4) = 2205 = 5*21^2:
+    # twist by 5 of y^2 = x(x^2 + (94/49)x + 1), which after x -> x/49 is y^2 = x(x^2 + 94x + 2401).
+    # Velu 2-isogeny with kernel (0,0) sends y^2 = x(x^2 + Ax + B) to Y^2 = X(X^2 - 2AX + A^2 - 4B).
+    A, B = 94, 2401
+    X = sp.Symbol("X")
+    velu_poly = sp.expand(X * (X**2 - 2 * A * X + A**2 - 4 * B))
+    # Substitute X = -4*x: (-4)^3 * x*(x-1)*(x+48) = -64 * x*(x-1)*(x+48), so Y^2 = -64*x(x-1)(x+48),
+    # i.e. (-1)*y1^2 = x(x-1)(x+48), twist by -1 of E'_49. Including the factor 5 gives twist by -5,
+    # which is 4 - 49 = -45 = -5*3^2 up to squares.
+    x = sp.Symbol("x")
+    iso_ok = sp.expand(velu_poly.subs(X, -4 * x) + 64 * x * (x - 1) * (x - lam)) == 0
+    a2_minus_4_ok = (a**2 - 4) == 5 * 21**2 and (2 * a**2 - 4 * a) * 49 == 94 * (a**2 - 4)
+    twist_match_ok = (4 - t) == -5 * 3**2
+    # Square classes at t = 49: -1, 1-t = -48 = -3*4^2, D(49) = 6435 = 3^2*715.
+    D49 = (4 - t) * (4 - 3 * t)
+    sqfree_gens = [-1, -3, 715]
+    non_empty_prods = []
+    for mask in range(1, 8):
+        p = 1
+        for i in range(3):
+            if (mask >> i) & 1:
+                p *= sqfree_gens[i]
+        non_empty_prods.append(p)
+    # Check none of the 7 products is a rational square
+    indep_ok = all(not (p > 0 and isqrt(p) ** 2 == p) for p in non_empty_prods)
+    unram17_ok = all(g % 17 != 0 for g in sqfree_gens)
+    # First tower steps t1 = f(+-7): both have v_7(t1) = 1
+    t1_plus = sp.Rational(4 * 7, (7 + 1) ** 2)
+    t1_minus = sp.Rational(-4 * 7, (-7 + 1) ** 2)
+    v7_t1_ok = (t1_plus == sp.Rational(7, 16)) and (t1_minus == sp.Rational(-7, 9))
     wit = []
     for p in primes_upto(pmax):
         if p < 5 or t % p in (0, 1, 4):
@@ -439,12 +484,23 @@ def check_t49(pmax=200):
         r = t % p
         if r in per and legendre((4 - r) * (4 - 3 * r), p) == -1:
             wit.append(p)
-    return {"j(E'_49)": str(j), "is_CM": j in CM_J, "witness_primes_below_200": wit}
+    return {
+        "j(E'_49)": str(j),
+        "j_equals_2353^3_over_3^2_7^4": bool(j_factored_ok),
+        "is_CM": j in CM_J,
+        "E47_2isogenous_to_E49": bool(iso_ok and a2_minus_4_ok and twist_match_ok),
+        "D(49)": D49,
+        "square_classes_-1_-3_715_independent": bool(indep_ok),
+        "M_unramified_at_17": bool(unram17_ok),
+        "t1_from_pm7_v7_equals_1": bool(v7_t1_ok),
+        "witness_primes_below_200": wit,
+    }
 
 
 def main():
     out = {
         "base_point_t49": check_t49(),
+        "j_minus_1728": check_j_minus_1728(),
         "landen_step": check_landen(),
         "norm_identity": check_norm(),
         "isogeny_degree_on_W": check_isogeny_degree(),
