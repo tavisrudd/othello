@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1389
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1388 scouting verdict; Tavis 2026-12-07: open now for priority, draft only after the C1388 red team clears
 :CREATED_BY: opus-5.5-medium
@@ -21,6 +21,10 @@
   Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 - Card state NEXT → STARTED [2026-12-07 Mon 12:21]
   Note: Stage 0 first (novelty vs Gao-Zhang, ELS twisted certificate)
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+- Card state STARTED → DONE [2026-12-07 Mon 12:49]
+  Note: Stage 0: candidate theorem is a corollary (Cadoret 4.4.2 + SS/BST non-torsion + SS Lemma 5.4; Chow level Gao-Zhang 9.4); no paper; remark feeds C1393
   Agent: opus-5.5-medium
   Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
@@ -77,15 +81,18 @@ coefficient prime and explicit exceptions; compatibility proposition proved.
 Allowed paths: notes/C1389/, the new paper directory. No mirror writes
 without a separate go-ahead.
 
-* TODO Ceresa cofinite nonvanishing for the S4 quartic family: new paper (all but finitely many t of bounded degree); optional twisted-Frobenius explicit certificate
+* DONE Ceresa cofinite nonvanishing for the S4 quartic family: new paper (all but finitely many t of bounded degree); optional twisted-Frobenius explicit certificate
 :PROPERTIES:
 :ID: org:01a251f2-eaec-75e8-8de6-18a6999c7d98
 :ADDED: [2026-12-07 Mon 12:20]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 12:49] \\
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Stage 0 as defined under Scope and gate; stage 1 not undertaken (see closing note).
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
@@ -106,3 +113,19 @@ Report: =notes/C1389/2026-12-07-c1389-stage0.md=; bundle =notes/C1389/bundle/=
   BST Table 9.2 (via Schoen) gives l = 5..17 at explicit t, normalization
   constant unverified.
 - Recommendation: stage 1 not as a paper; decision for Tavis (options in report).
+
+* Closing note 2026-12-07 (supervisor; Tavis approved)
+:PROPERTIES:
+:ID: org:01a2520e-2794-703f-b45b-32fd74db9f0d
+:ADDED: [2026-12-07 Mon 12:49]
+:END:
+Stage 0 (notes/C1389/2026-12-07-c1389-stage0.md, bundle notes/C1389/bundle/,
+3c12405ca; replay OK) shows the planned stage-1 theorem is a corollary:
+Cadoret Cor (4.4.2) + non-torsion at one t (SS 2612.00332 at l = 2, or
+BST/Schoen at l = 5) + SS Lemma 5.4 give Griffiths nonvanishing for all but
+finitely many t of degree <= delta; Chow level via Gao-Zhang Thm 9.4. No
+paper. Recorded as a remark; it is the nonvanishing input of C1393's
+preliminary note. ELS Cor 4.6 value 2368 does not reproduce (orders 1 and 3
+at p = 5, 11; #J has 2-part 4); twisted shadow gives b_5 != 0 at t = 2 by the
+worker's own argument (not red-teamed; C1393 to re-derive or cite BST).
+Stage 2 (twisted certificate) superseded by BST Table 9.2 via C1393.
