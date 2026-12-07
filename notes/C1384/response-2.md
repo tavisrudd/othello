@@ -79,3 +79,8 @@ abstract and README lede are unchanged; the proposed abstract edits are in
 
 Cadoret (2.1.3.2), Fact 2.5.2, (2.6.2.2), 2.8.1 (page images); Clemens (0.2), (0.3); Voisin 2000
 introduction; Lilienfeldt abstract; EHK Theorem 8; CT II §1; companion Definition 4.1 (for m12).
+
+## Decisions (Tavis, 2026-12-07)
+
+- Approved: wording of thm:galois-image, prop:complex-conjugation, prop:serre-classification.
+- Abstract unchanged (see abstract-proposal.md).
