@@ -30,8 +30,6 @@
 \DeclareMathOperator{\Fix}{Fix}
 \DeclareMathOperator{\Spec}{Spec}
 \DeclareMathOperator{\Aut}{Aut}
-% Labels of the cited companion paper, typeset until its numbering is fixed.
-\newcommand{\Dens}[1]{\textsf{#1}}
 \newcommand{\uses}[1]{}
 \newcommand{\coverage}[1]{}
 \newcommand{\imports}[1]{}
@@ -50,16 +48,18 @@ codimension-three cycles on \(E^5\) is infinite-dimensional, both over
 effective. The mechanism is a family of Abel--Jacobi classes: over the
 modular curve \(X_0(3)\), the classes of Fano-surface cycles reduced
 modulo a prime \(\ell\) form a torsor under the symmetric fifth power of
-the \(\ell\)-torsion, with the full affine group as monodromy, and a
-Galois-image criterion converts a nonzero fibre of this torsor into local
-certificates for every curve whose mod-\(\ell\) image is surjective. A
-gonality bound for curves with affine monodromy shows that only finitely
-many fibres of degree at most four vanish, and a large prime \(\ell\)
-leaves only finitely many non-surjective images. At the prime \(7\) the
-same method reaches every rational \(j\) outside a finite set and three
-modular curves of level \(7\). The proof rests on a computer-assisted
-local certificate from earlier work, on exact finite group computations,
-and on Faltings' theorem.
+the \(\ell\)-torsion, whose monodromy is the full affine group whenever the
+torsor is nontrivial, and a Galois-image criterion converts a nonzero fibre
+of this torsor into local certificates for every curve whose mod-\(\ell\)
+image is surjective. An integral Betti class shows that the torsor is
+nontrivial for all \(\ell\) outside a finite set that is not computed. For
+such \(\ell\), a gonality bound for curves with affine monodromy shows that
+only finitely many fibres of degree at most four vanish, and for large
+such \(\ell\) only finitely many rational \(j\) have non-surjective image. At
+the prime \(7\) the same method reaches every rational \(j\) outside a finite
+set and three modular curves of level \(7\). The proof rests on a
+computer-assisted local certificate from earlier work, on exact finite
+group computations, and on Faltings' theorem.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -87,7 +87,7 @@ The theorem says nothing about the thirteen CM values; the method needs
 an open image. Theorem~\ref{thm:cofinite-ell} gives the precise form: for
 every \(j\) outside \(\Sigma\), a root \(w\) of
 \((X+27)(X+3)^3-jX\) carries local certificates, in the sense of
-\cite{Density}, at a set of primes of positive density.
+\cite{Density}, at a set of primes of positive lower density.
 
 The same construction at the prime \(7\), where the local input of
 \cite{Density} lives, gives a statement with an explicit coefficient
@@ -131,9 +131,11 @@ then decouples the coefficient prime from the level-\(3\) conditions of a
 certificate. Second, an \emph{affine monodromy gonality bound}
 (Theorem~\ref{thm:gonality}): a curve whose Galois closure over \(\PP^1\)
 has group \(V\rtimes H\), with \(V\) a faithful irreducible
-\(\F_p[H]\)-module of rank at least three, has gonality of order
-\(\sqrt{|V|/(84|H|)}\). For \(\cT_\ell\) this exceeds \(8\) once
-\(\ell\ge19\), so by Faltings' theorem in the form of Frey only finitely
+\(\F_p[H]\)-module of rank at least three, has gonality at least of order
+\(\sqrt{|V|/|H|}\), with a constant given by the branch datum of the cover or,
+failing that, by the signatures of actions of the group on curves. For
+\(\cT_\ell\) the branch datum is known, and the gonality is at least \(10\) for
+every \(\ell\), so by Faltings' theorem in the form of Frey only finitely
 many parameters of degree at most four have vanishing fibre. Every rational
 \(j\) has a root \(w\) of degree at most four whose level-\(3\) Galois data
 permit a certificate, outside a finite set; this is a statement about one
@@ -142,8 +144,8 @@ group of order \(165888\), proved by an exact subgroup search.
 The remaining obstruction is the mod-\(\ell\) image. At \(\ell=7\) the
 maximal non-surjective images are parametrized by curves of genus zero,
 which is the boundary in Theorem~\ref{thm:main-seven}. At a prime
-\(\ell\ge37\) every such curve has genus at least two, so only finitely
-many rational \(j\) have non-surjective image. Changing the coefficient
+\(\ell\equiv3\pmod4\) with \(\ell\ge23\) every such curve has genus at least two,
+so only finitely many rational \(j\) have non-surjective image. Changing the coefficient
 prime costs one thing: that \(c_\ell\ne0\). This is the role of an integral
 Betti class \(\eta\) of the family (Section~\ref{sec:integral}): it has
 infinite order because its reduction modulo \(7\) is the nonzero class
@@ -184,36 +186,74 @@ and the singular members of a pencil of cubic threefolds
 assistant.
 
 \subsection{Related work}
+Griffiths showed that homological and algebraic equivalence differ for
+cycles on a general quintic threefold~\cite{Griffiths69}, and Clemens and
+Nori found Griffiths groups that are infinite-dimensional over \(\Q\) for
+varieties with transcendental moduli~\cite{Clemens83,Nori89};
+\cite[Section 1.2]{Density} surveys these and the later arithmetic results.
 The certificates, the towers of \(3\)-isogenies that amplify one nonzero
 class into infinitely many independent ones, and the density-one theorem
-are those of~\cite{Density}. The finiteness of exceptional specializations
-of a representation of the fundamental group of a curve, via genus or
-gonality of the covers cut out by smaller images, is the method of
-Cadoret and Tamagawa~\cite{CadoretTamagawa1,CadoretTamagawa2} for
-\(\ell\)-adic representations, and the use of gonality with the theorem of
-Faltings and Frey to control points of bounded degree follows Ellenberg,
-Hall and Kowalski~\cite{EHK}. Cadoret~\cite[Theorem~2.6]{Cadoret} applies these
-results to the locus where classes in \(H^1\) of an \'etale fundamental
-group stay independent under specialization, with applications to
-\(\ell\)-adic Abel--Jacobi maps; Corollary~\ref{cor:bounded-degree} is a
-statement of this kind for one class modulo \(\ell\), made explicit by the
-bound of Theorem~\ref{thm:gonality}, which uses only the affine structure of
-the monodromy. Dvornicich and Zannier~\cite[\S2]{DvornicichZannier} introduce the
-subgroup \(H^1_{\mathrm{loc}}\) of classes whose restriction to every cyclic
-subgroup vanishes; for a class with values in \(\cA_\ell\) this says that
-every element of the affine image has a fixed point. The Galois-image
-criterion is a constrained form of its vanishing, in which the element without a
-fixed point must also satisfy the level-\(3\) and eigenvalue conditions of
-a certificate. Families of cycle classes and their normal functions have been studied
-most closely for the Ceresa cycle: Hain and Matsumoto~\cite{HainMatsumoto}
-relate the Galois action on the fundamental group of a curve to the
-\(\ell\)-adic class of \(C-C^-\), and Kerr and Tayou~\cite{KerrTayou} describe
-the locus where the Ceresa normal function is torsion. The set \(W_\ell\) of
-Corollary~\ref{cor:bounded-degree} is the analogous vanishing locus, modulo
-\(\ell\), for the normal function of the Fano-surface cycles. For the finiteness of non-surjective
-mod-\(\ell\) images we use Serre's classification of subgroups of
-\(\GL_2(\F_\ell)\)~\cite{Serre72} and genus formulas for modular curves
-of prime level~\cite{RebolledoWuthrich}.
+are those of~\cite{Density}. Amplifying one class along an isogeny tower and
+separating the pullbacks by quadratic characters is the method of Shnidman
+and Sweeting, who pull back Ceresa classes along a \(2\)-isogeny tower and
+separate them by Nori's eigenspace lemma for quadratic twists to show that
+the rational Griffiths group of curves on \(E^3_{\overline\Q}\) is
+infinite-dimensional for the curves \(y^2=x(x-1)(x-1+t)\) satisfying three
+explicit conditions~\cite[Theorem~13.2]{ShnidmanSweeting}, which hold for
+\(100\%\) of \(t\in\Q^\times\) ordered by height~\cite[Remark~13.6]{ShnidmanSweeting};
+for another one-parameter family they prove rank at least one for \(100\%\)
+of the members~\cite[Corollary~C]{ShnidmanSweetingFamilies}. Their curves
+have all their \(2\)-torsion rational and form a thin set of
+\(j\)-invariants, and the symmetric-fifth projector on \(E^5\) kills the
+classes coming from \(E^3\)~\cite{Density}; the theorems here concern that
+summand for all but finitely many rational \(j\).
+
+The finiteness of exceptional specializations of a representation of the
+fundamental group of a curve, via genus or gonality of the covers cut out by
+smaller images, is the method of Cadoret and
+Tamagawa~\cite{CadoretTamagawa1,CadoretTamagawa2} for \(\ell\)-adic
+representations, and the use of gonality with the theorem of Faltings and
+Frey to control points of bounded degree follows Ellenberg, Hall and
+Kowalski~\cite{EHK}. Cadoret~\cite[Theorem~2.6]{Cadoret} applies these
+results to the locus where classes in \(H^1\) of an \'etale fundamental group
+stay independent under specialization, with applications to \(\ell\)-adic
+Abel--Jacobi maps; in particular, for a family of modules over \(\F_\ell\) under
+quasi-perfectness hypotheses, the closed points of degree at most \(d\) at which
+specialization of given classes fails to be injective form a finite set for
+all \(\ell\gg0\)~\cite[(2.6.2.2)]{Cadoret}. Corollary~\ref{cor:bounded-degree}
+is an instance of this for one class, with no largeness condition on \(\ell\):
+it holds at \(\ell=7\) and at every coefficient prime where the class is
+nonzero, with the explicit gonality bound \(10\). The gonality bound of
+Theorem~\ref{thm:gonality} bounds the genus of the field generated by the
+translates of a function under the monodromy group by the Castelnuovo--Severi
+argument that Poonen uses for Galois conjugates~\cite[Section~2]{Poonen},
+and then bounds the genus from below by the branch datum or by Hurwitz's
+theorem.
+
+The class \(\eta\) of Section~\ref{sec:integral} is the cohomology class of the
+normal function of the family \(\{X_t\}\), and its restriction to a small loop
+around a puncture of \(U\) corresponds to the singularity of that normal
+function at the puncture, in the sense of Brosnan and
+Pearlstein~\cite{BrosnanPearlstein}. Families of cycle classes and their
+normal functions have been studied most closely for the Ceresa cycle: Hain
+and Matsumoto~\cite{HainMatsumoto} relate the Galois action on the
+fundamental group of a curve to the \(\ell\)-adic class of \(C-C^-\), and Kerr and
+Tayou~\cite{KerrTayou} describe the locus where the Ceresa normal function is
+torsion. Charles~\cite{Charles} compares zero loci of normal functions with
+the \'etale Abel--Jacobi map over number fields. The set \(W_\ell\) of
+Corollary~\ref{cor:bounded-degree} is the analogue, modulo \(\ell\) and in bounded
+degree, of the zero locus of the normal function of the Fano-surface cycles.
+
+Dvornicich and Zannier~\cite[\S2]{DvornicichZannier} introduce the subgroup
+\(H^1_{\mathrm{loc}}\) of classes whose restriction to every cyclic subgroup
+vanishes; for a class with values in \(\cA_\ell\) this says that every element of
+the affine image has a fixed point. The Galois-image criterion is a
+constrained form of its vanishing, in which the element without a fixed point
+must also satisfy the level-\(3\) and eigenvalue conditions of a certificate.
+For the finiteness of non-surjective mod-\(\ell\) images we use Serre's
+classification of subgroups of \(\GL_2(\F_\ell)\)~\cite{Serre72} and genus formulas
+for modular curves of prime level~\cite{RebolledoWuthrich}; much sharper
+results are known~\cite[\S4]{RSZB} (Section~\ref{sec:large-primes}).
 
 \input{proofmap}
 \input{setting}
@@ -228,22 +268,26 @@ of prime level~\cite{RebolledoWuthrich}.
 \input{trust}
 
 \section{Open problems}\label{sec:open}
-The cofinite theorem is ineffective in two independent ways.
+The cofinite theorem is not effective, for two reasons: the set \(P_\eta\) is
+not computed, and the exceptional set comes from Faltings' theorem. The first
+two problems address these; the last two concern the scope of the method.
 
 \begin{enumerate}
 \item \emph{The bad coefficient primes.} The set \(P_\eta\) of primes
   dividing the integral class \(\eta\) is finite and does not contain
-  \(7\). One explicit prime \(\ell\equiv3\pmod4\), \(\ell\ge37\), outside
+  \(7\). One explicit prime \(\ell\equiv3\pmod4\), \(\ell\ge23\), outside
   \(P_\eta\) would make the coefficient prime explicit. A nonzero
   localization of \(b_{\ell,w}\) at one place, found by a Frobenius
   computation of the kind made at \(23\) in~\cite{Density}, would supply
-  it, and so would a primitive local invariant of \(\eta\) at a cusp. Is
-  \(P_\eta\) empty?
+  it, and so would a primitive local invariant of \(\eta\) at a cusp, that is,
+  a primitive singularity class of its normal function. Is \(P_\eta\) empty?
 \item \emph{Rational points.} The curves whose rational points form the
-  exceptional set have genus at least \(99\) at level \(3\) and large
-  gonality at level \(\ell\); Faltings' theorem gives no bound on their
-  points. Which rational \(j\) outside the CM values are exceptional, if
-  any?
+  exceptional set have genus at least \(99\) at level \(3\) and gonality at
+  least \(10\) at level \(\ell\); Faltings' theorem gives no bound on their
+  points. Which rational \(j\) outside the CM values are exceptional, if any?
+  Whether the classification of \(3\)-adic images of
+  Rouse, Sutherland and Zureick-Brown~\cite{RSZB} excludes some rows of
+  Theorem~\ref{thm:avoiders} is not examined here.
 \item \emph{Uniformity in \(\ell\).} For a fixed parameter \(w\), is
   \(b_{\ell,w}\ne0\) for all but finitely many \(\ell\)? This is an
   \(\ell\)-independence question for the Abel--Jacobi class of one cycle,
@@ -260,8 +304,9 @@ This project was developed with extensive assistance from OpenAI Codex and
 Anthropic Claude. Under the author's direction, the systems assisted with
 proof exploration, literature research, exact computation, verification,
 and manuscript drafting and revision. The author checked the resulting
-arguments, computations, code, and cited sources, reviewed and edited all
-AI-assisted material, and assumes responsibility for all content. Exact
+arguments, computations and code, checked the cited sources to the depth
+recorded in the claim ledger of the source distribution, reviewed and edited
+all AI-assisted material, and assumes responsibility for all content. Exact
 computations used Python, PARI/GP, GAP and Singular.
 
 \bibliographystyle{plain}

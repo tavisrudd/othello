@@ -134,6 +134,8 @@ for H in maxfound do
         " orbits on lines ", List(Orbits(H, Concatenation(List(lines, L -> [Set(Concatenation(List(L, k -> [pt(k,0),pt(k,1)])))])), OnSets), Length),
         " | complex-conjugation type ", hasc(H),
         " | Id-structure ", StructureDescription(Image(bhom, H)), "\n");
+  # generators on the 24 sheets, pt(k, s) = 2(k-1) + s + 1 with the C_9 numbered as in reps
+  Print("gens ", List(SmallGeneratingSet(H), g -> ListPerm(g, 24)), "\n");
 od;
 Print("done\n");
 QUIT;

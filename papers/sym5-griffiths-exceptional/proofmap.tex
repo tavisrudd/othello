@@ -1,7 +1,8 @@
 \section{Proof map}\label{sec:proof-map}
 This section names the statement that carries each step and the place
-where a naive argument would fail. Symbols are defined where the
-statements are made; the table needs only the following. For a prime
+where a naive argument would fail. Symbols are defined in
+Sections~\ref{sec:setting}--\ref{sec:torsor}; the table needs only the
+following. For a prime
 \(\ell\nmid30\) (the \emph{coefficient prime}), \(\cA_\ell\) is the rank-six
 \(\F_\ell\)-module \(\Sym^5\F_\ell^2\otimes\det^{-2}\);
 \(b_{\ell,w}\in H^1(\Q(w),\cA_\ell)\) is the reduction modulo \(\ell\) of the
@@ -23,16 +24,19 @@ Monodromy & torsor could be disconnected & Kodaira types force \(\SL_2(\F_\ell)\
 Other primes & \(c_\ell\) could vanish & integral Betti class \(\eta\) of infinite order; comparison with \'etale classes & Thm.~\ref{thm:almost-all-primes}\\
 Criterion & level-\(3\) and level-\(\ell\) conditions could be coupled & Goursat; generation by elements of order \(\ell\); determinant cosets & Thm.~\ref{thm:galois-image}\\
 Level three & the \(\{2,3\}\)-image could avoid the certificate set & exact search in a group of order \(165888\) & Thm.~\ref{thm:avoiders}\\
-Vanishing fibres & \(b_{\ell,w}=0\) for infinitely many \(w\) & gonality of \(\cT_\ell\) exceeds \(8\); Faltings--Frey & Cor.~\ref{cor:bounded-degree}\\
-Non-surjective images & infinite families at small \(\ell\) & Serre's classification; genus \(\ge2\) for \(\ell\ge37\); Faltings & Cor.~\ref{cor:surjective}\\
+Vanishing fibres & \(b_{\ell,w}=0\) for infinitely many \(w\) & branch datum \((\ell,\ell,6,2)\) of \(\cT_\ell\) and translates of a function: gonality \(\ge10\); Faltings--Frey & Cor.~\ref{cor:bounded-degree}\\
+Non-surjective images & infinite families at small \(\ell\) & Serre's classification; genus \(\ge2\) for \(\ell\equiv3\ (4)\), \(\ell\ge23\); Faltings & Cor.~\ref{cor:surjective}\\
+\midrule
+Prime \(7\) & \(b_7\) known, \(\bar\rho_{E,7}\) not always surjective & same chain at \(\ell=7\), surjectivity as hypothesis & Thm.~\ref{thm:seven}\\
+Boundary at \(7\) & non-surjective images at \(7\) & Serre's classification at \(7\); exceptional images excluded by the determinant & Cor.~\ref{cor:seven-families}\\
 \bottomrule
 \end{tabular}
-\caption{The steps of the proof of Theorem~\ref{thm:main}. Each row removes one obstruction; the last column names the statement that does so.}
+\caption{The steps of the proofs of Theorem~\ref{thm:main} (above the rule) and Theorem~\ref{thm:main-seven} (below it, together with the rows above it except ``Other primes'' and ``Non-surjective images''). Each row removes one obstruction; the last column names the statement that does so.}
 \label{tab:proof-map}
 \end{table}
 
 \paragraph{The chain.}
-Fix a prime \(\ell\equiv3\pmod4\) with \(\ell\ge37\) and \(b_\ell\ne0\),
+Fix a prime \(\ell\equiv3\pmod4\) with \(\ell\ge23\) and \(b_\ell\ne0\),
 where \(b_\ell\) is the restriction of \(c_\ell\) to \(U_{\overline\Q}\)
 (Theorem~\ref{thm:almost-all-primes} supplies such \(\ell\)). Let \(E/\Q\)
 be a curve without complex multiplication, with \(j=j(E)\) outside the
@@ -55,7 +59,7 @@ Corollary~\ref{cor:bounded-degree} and Corollary~\ref{cor:surjective}.
   an element of the image of \(\Gal(\overline\Q/\Q(w))\) satisfying every
   Frobenius condition of Theorem~\ref{thm:frobenius-conditions}, and
   Chebotarev's theorem gives \(\ell\)-certificates at a set of primes of
-  positive density.
+  positive lower density.
 \item The certificate theorem of~\cite{Density}
   (Theorem~\ref{thm:certificate-import}) turns one certificate into an
   infinite-dimensional summand.
@@ -70,6 +74,8 @@ the Galois image; the criterion shows that they are not, because the affine
 part of the image is perfect modulo its determinant. And for a given curve
 the class \(b_{7,w}\) could vanish; the torsor converts ``vanishes'' into
 ``is a point of bounded degree on a fixed curve'', which is where gonality
-enters. At \(\ell=7\) the gonality bound reaches only quadratic parameters,
-and Section~\ref{sec:seven} closes the quartic case with a separate
-Riemann--Hurwitz bound; at large \(\ell\) the gonality alone suffices.
+enters. The gonality bound uses the known branch datum of the torsor; a bound
+from Hurwitz's theorem alone, without the branch datum, would reach quartic
+parameters only for \(\ell\ge19\). Theorem~\ref{thm:main-seven} is the same
+chain at \(\ell=7\), where \(b_7\ne0\) is known directly and the surjectivity of
+\(\bar\rho_{E,7}\) is assumed; its boundary is Serre's classification at \(7\).

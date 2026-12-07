@@ -1,7 +1,9 @@
 \section{Setting and the certificate machinery}\label{sec:setting}
 Fields have characteristic zero unless they are finite; \(\overline\Q\) is
 the algebraic closure of \(\Q\) in \(\C\), and \(G_K=\Gal(\overline\Q/K)\)
-for a number field \(K\subset\overline\Q\). A \emph{coefficient prime} is a
+for a number field \(K\subset\overline\Q\). A place \(v\) of \(K\) over a prime
+\(p\) has \emph{degree one} if \(K_v=\Q_p\), that is, if \(v\) is unramified
+over \(p\) with residue field \(\F_p\). A \emph{coefficient prime} is a
 prime \(\ell\nmid30\). Cycle groups have coefficients in \(\Z_{(\ell)}\)
 unless rational coefficients are indicated, and Tate modules are
 covariant. Throughout, \cite{Density} is cited by the labels of its
@@ -50,6 +52,9 @@ exclusions in the statement; we show that they imply the others. Let
 \(\mu=9(t+3)/(s-1)^2\ne0\). The cubic \(\mathcal V_s\) is smooth: the singular
 members of the pencil \(\{(s-1)p_3+6g_3=0\}\) are those with
 \(s^2\in\{0,5,-27\}\) and \(s=\infty\) (exact elimination, Section~\ref{sec:trust}).
+The elimination is done in the chart where the first coordinate is \(1\);
+this loses no singular point, since \(A_5\) permutes the six coordinates
+transitively and preserves every member of the pencil.
 
 \emph{Separability.} Let \(\alpha\) and \(\beta\) be the leading and
 \(v^2\)-coefficients of \(\Phi_s\), and \(k_s=18(t+3)/(s-1)\ne0\). The
@@ -84,7 +89,9 @@ is therefore a general hyperplane through \(\ell_0\). By Bertini's theorem
 \(P\), a one-parameter family; so it is a smooth cubic surface. On it the
 skew lines \(M_1,M_2\) have five common transversals, one of which is
 \(\ell_0\). Let \(L\) be another. If \(L\) met \(\ell_0\), the pairwise
-meeting lines \(\ell_0,M_i,L\) would be coplanar, so \(L\) would be the
+meeting lines \(\ell_0,M_i,L\) would be coplanar: three pairwise meeting
+lines are coplanar or concurrent, and lines of a smooth surface through one
+of its points lie in its tangent plane there. So \(L\) would be the
 other residual line over \(q_i\) for \(i=1\) and \(i=2\), which differ. So
 \(L\) misses \(\ell_0\) and projects onto the line \(q_1q_2\), which meets
 \(Q_0\) in two distinct points with \(L_w\ne0\), and \(L\) meets exactly one
@@ -159,19 +166,19 @@ the homomorphism to which \(b\) restricts on \(G_{K(R[\ell])}\); it is a
 finite Galois extension of \(K\), and \(b\) is inflated from
 \(\Gal(K_b/K)\).
 
-\begin{lemma}[{\cite[Lemma 3.14, Lemma 6.1]{Density}}]\label{lem:return-import}\coverage{absent}\imports{density-return}
-Let \(K\) be a number field, \(w\in K\) admissible, \(\ell\) a coefficient
-prime, and \(v\) a place of \(K\) of degree one over a prime
-\(p\notin\{2,3,7,\ell\}\) at which \(w\) is integral with good residue
-\(\bar w\) and at which \(K_b\) is unramified, for \(b=b_{\ell,w}\). Then
-\(\loc_v\cl_\ell(X_w)\) is the inflation of \(\cl_\ell(\bar X_{\bar w})\), and
+\begin{lemma}[{\cite[Lemmas 6.1 and 6.2]{Density}}]\label{lem:return-import}\coverage{absent}\imports{density-return}
+Let \(K\) be a number field, \(\ell\) a coefficient prime, \(v\) a place of
+\(K\) of degree one over a prime \(p\ne\ell\), and \(w\in K\) a \(v\)-integral
+parameter whose residue \(\bar w\) is a good residue. Put \(b=b_{\ell,w}\).
+Then \(K_b\) is unramified at \(v\), \(\loc_vb\) is the inflation of the
+reduction modulo \(\ell\) of \(\cl_\ell(\bar X_{\bar w})\), and
 \(\loc_vb\ne0\) if and only if \(b(\varphi_v)\notin(\varphi_v-1)\cA_\ell\)
-for a Frobenius element \(\varphi_v\in\Gal(K_b/K)\) at \(v\). In particular
-\(\loc_vb\ne0\) implies condition~(4) of Definition~\ref{def:certificate}
+for a Frobenius element \(\varphi_v\in\Gal(K_b/K)\) at \(v\). If
+\(\loc_vb\ne0\), condition~(4) of Definition~\ref{def:certificate} holds
 for \((p,\bar w)\).
 \end{lemma}
 
-The last sentence holds because inflation is injective and reduction
-modulo \(\ell\) commutes with it. Equivalently, \(\loc_vb\ne0\) says that
+Here \(w\) is admissible by~\cite[Lemma 3.14]{Density}, so \(b\) is
+defined. Equivalently, \(\loc_vb\ne0\) says that
 the affine transformation \(x\mapsto\varphi_vx+b(\varphi_v)\) of \(\cA_\ell\)
 has no fixed point.

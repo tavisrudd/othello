@@ -6,20 +6,83 @@ Fix a coefficient prime \(\ell\), a number field \(K\), and an admissible
 condition coming from the coefficient prime never obstructs the others.
 
 \subsection{Level nine and the sibling sign}
-Let \(h\) be a Hauptmodul on \(X_0(9)\) with
+Let \(h\) be a coordinate on \(\PP^1\) and put
 \[
  q=h^2+9h+27,\qquad x(h)=h^3/q,\qquad y(h)=hq,
 \]
-so that \(J_3(x)=J_1(y)\), where \(J_1(t)=(t+27)(t+243)^3/t^3\) is the
-\(j\)-invariant of the quotient model \(E_t\)
-of~\cite[Section 2.2]{Density}. The maps \(x\) and \(y\) are the two
-forgetful maps from cyclic subgroups of order nine to the two steps of
-order three, in the coordinate of~\cite[Lemma 3.4]{Density}; so for
-\(w\) with \(J_1(w)\ne0,1728\), \(G_K\) permutes the three roots of
-\(y(h)=w\) as it permutes the three cyclic subgroups of order nine of
-\(R_w\) that contain \(\ker\phi_w\), and the values \(x(h)\) at these roots are
-the three candidate predecessors of \(w\) in the sense
-of~\cite[Section 3.2]{Density}. Put
+and \(J_1(t)=(t+27)(t+243)^3/t^3\), the \(j\)-invariant of the quotient model
+\(E_t\) of~\cite[Section 2.2]{Density}, with the \(3\)-isogeny
+\(\phi_t\colon R_t\to E_t\). For \(J\ne0\) let
+\(Q_J(X)=(X+27)(X+243)^3-JX^3\), whose roots are the \(X\) with \(J_1(X)=J\). The
+next lemma identifies the line \(\PP^1_h\) with \(X_0(9)\), so that its points
+over a parameter \(w\) are the cyclic subgroups of order nine through which the
+\(3\)-isogeny towers of~\cite[Section 3.2]{Density} pass.
+
+\begin{lemma}\label{lem:level-nine}\coverage{absent}\imports{density-sibling}\evidence{sheets}
+\begin{enumerate}
+\item In \(\Q(h)\), \(x+27=(h+9)^3/q\), \(x+3=(h+3)(h^2+27)/q\), \(y+27=(h+3)^3\),
+  \(y+243=(h+9)(h^2+27)\) and \(xy=h^4\); hence
+  \(J_3(x)=J_1(y)=(h+3)^3(h+9)^3(h^2+27)^3/(h^3q^3)\), and the numerator of
+  \(J_1(y)-1728\) is \((h^2-27)^2(h^4+18h^3+162h^2+486h+729)^2\).
+\item Over any field, for \(w\ne0\),
+  \(\prod_{y(h)=w}\bigl(X-729/x(h)\bigr)=Q_{J_1(w)}(X)/(X-w)\), the product over
+  the roots of \(y(h)=w\) with multiplicity.
+\item Let \(K\) be a field of characteristic zero and \(w\in K\) with
+  \(w(w+27)(w-5)\ne0\) and \(J_1(w)\notin\{0,1728\}\). The three roots
+  \(h_1,h_2,h_3\) of \(y(h)=w\) are distinct, and
+  \(h_i\mapsto729/x(h_i)\) is a \(G_K\)-equivariant bijection onto the roots of
+  \(Q_{J_1(w)}\) other than \(w\). Through the coordinate
+  of~\cite[Lemma 3.4]{Density} on \(E_w\), \(h_i\) corresponds to a subgroup
+  \(D_i\ne\ker\hat\phi_w\) of order three of \(E_w\), and through
+  \(C\mapsto\phi_w(C)\) to the cyclic subgroup \(C_i=\phi_w^{-1}(D_i)\) of order nine
+  of \(R_w\) containing \(\ker\phi_w\); every such subgroup arises once. Moreover
+  \(J_3(x(h_i))=J_1(w)\) and \(w\ne729/x(h_i)\).
+\item The morphism \(\PP^1_h\to\PP^1_j\), \(h\mapsto J_3(y(h))\), of degree
+  twelve, is the cover \(X_0(9)\to X(1)\): for an elliptic curve \(E\) over
+  \(\Q(j)\) with transcendental \(j\)-invariant \(j\), its geometric generic fibre
+  is in \(G_{\Q(j)}\)-equivariant bijection with the cyclic subgroups of order
+  nine of \(E\), the point \(h\) corresponding to a subgroup over the line
+  of \(E[3]\) attached to the root \(w=y(h)\) of \(P_j\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) and (2) are identities of rational functions and polynomials over \(\Z\)
+(exact computation, Section~\ref{sec:trust}): (2) is the resultant identity
+\(\operatorname{Res}_h\bigl(y(h)-w,\,Xh^4-729w\bigr)=w^4\prod(X-729w/h_i^4)
+=w\cdot w^3Q_{J_1(w)}(X)/(X-w)\), with \(x(h_i)=h_i^4/w\) by \(xy=h^4\).
+
+(3) As \(y+27=(h+3)^3\), the roots are \(h=-3+c\) with \(c^3=w+27\ne0\), so they are
+distinct. By \cite[Lemma 3.4]{Density}, as \(J=J_1(w)\ne0,1728\), the four roots of
+\(Q_J\) are distinct, so by (2) the three values \(729/x(h_i)\) are distinct and
+different from \(w\). As \(x\) and \(y\) are defined over \(\Q\), the bijection is
+\(G_K\)-equivariant. By~\cite[Lemma 3.4]{Density} the pair
+\((E_w,\ker\hat\phi_w)\) has coordinate \(w\), and the coordinate is a
+\(G_K\)-equivariant bijection from the subgroups of order three of \(E_w\) to
+the roots of \(Q_J\); so the roots \(729/x(h_i)\) correspond to the three subgroups
+\(D\ne\ker\hat\phi_w\). As \(\phi_w(R_w[3])=\ker\hat\phi_w\), the map
+\(C\mapsto\phi_w(C)\) is a bijection from the cyclic subgroups of order nine
+containing \(\ker\phi_w\) to these \(D\), with inverse \(D\mapsto\phi_w^{-1}(D)\),
+which is cyclic because it is not \(R_w[3]\). By (1), \(J_3(x)=J_1(y)\), and
+\(729/x(h)=y(h)\) forces \(h^4=729\), where \(J_1(y)\in\{0,1728\}\) by (1).
+
+(4) The degree is \(3\cdot4=12\). Over \(\Q(j)\) the roots \(w\) of \(P_j\) satisfy the
+hypotheses of (3). By~\cite[Lemma 3.4]{Density} the lines \(L\) of \(E[3]\)
+correspond \(G_{\Q(j)}\)-equivariantly to the roots of \(Q_j\), and the root
+\(729/w\) to the line \(L_w\) for which \((E,L_w)\) is isomorphic over
+\(\overline{\Q(j)}\) to \((R_w,\ker\phi_w)\); since the automorphisms of \(E\) are
+\(\pm1\), the twist isomorphism \(E\simeq R_w\) carries \(L_w\) to \(\ker\phi_w\) and
+the cyclic subgroups of order nine over \(L_w\) to those of \(R_w\) over
+\(\ker\phi_w\), compatibly with the Galois action on subgroups. With (3), the
+twelve points over \(j\) correspond to the twelve cyclic subgroups of order
+nine. Two connected covers of \(\PP^1_\Q\) whose geometric generic fibres are
+isomorphic \(G_{\Q(j)}\)-sets are isomorphic, and \(X_0(9)\) is the cover whose
+geometric generic fibre is the set of cyclic subgroups of order nine of \(E\).
+\end{proof}
+
+So for \(w\) as in (3) the values \(x(h_i)\) are the three candidate predecessors
+of \(w\): each \((x(h_i),w)\) is a step of~\cite[Section 3.2]{Density}, with \(w\) a
+root of \(g_{x(h_i)}\). Put
 \[
  D(h)=5J(J-J_1(5))\,\delta(y)\,\delta(729/x),\qquad J=J_1(y),
 \]
@@ -56,7 +119,7 @@ cut out by \(b=b_{\ell,w}\) (Section~\ref{sec:setting}), and
 Each of (b)--(d) excludes finitely many \(w\), and (a) holds whenever \(j\) is
 not a CM value.
 
-\begin{lemma}\label{lem:s4}\coverage{absent}\uses{lem:sheets}\evidence{groups}
+\begin{lemma}\label{lem:s4}\coverage{absent}\uses{lem:sheets,lem:level-nine}\evidence{groups}
 Assume (b)--(d). Choose a basis \(e_1,e_2\) of \(R_w[9]\) with
 \(\langle3e_1\rangle=\ker\phi_w\). Then:
 \begin{enumerate}
@@ -82,7 +145,10 @@ The kernel of \(\phi_w\) is defined over \(K\), which gives (1) apart from the
 formula for the action, an exact computation in \(B_0(9)\); the sign and
 trace statements follow from it, since
 \(\bigl(\begin{smallmatrix}a&b\\0&d\end{smallmatrix}\bigr)\bmod3\) with \(ad\equiv-1\)
-has \(\{a,d\}=\{1,-1\}\). For (2), the product
+has \(\{a,d\}=\{1,-1\}\). The subgroups \(\langle e_1+3ke_2\rangle\) are the cyclic
+subgroups of order nine containing \(\ker\phi_w\), so by
+Lemma~\ref{lem:level-nine}(3) the roots \(h_i\) are permuted in the same way.
+For (2), the product
 \(\sqrt{D(h_1)}\sqrt{D(h_2)}\sqrt{D(h_3)}\) squares to the norm of
 Lemma~\ref{lem:sheets}(2), a square in \(K\); so every element of \(G_K\)
 changes the signs of an even number of the roots, and the group of such
@@ -109,7 +175,7 @@ last condition says that this has no fixed point; it can hold only because
 cocycle \(b\) representing \(b_{\ell,w}\); whether it lies in \(C_\ell\) does not
 depend on the cocycle.
 
-\begin{theorem}\label{thm:frobenius-conditions}\coverage{absent}\uses{lem:s4,lem:return-import,thm:certificate-import}\imports{density-sibling,density-return,density-spread}
+\begin{theorem}\label{thm:frobenius-conditions}\coverage{absent}\uses{lem:s4,lem:level-nine,lem:return-import,lem:good-residues,thm:certificate-import}\imports{density-sibling,density-return}
 Let \(\ell\equiv3\pmod4\) be a coefficient prime and \(w\in K\) admissible
 with (a)--(d). There is a finite set \(S\) of places of \(K\) such that for
 every place \(v\notin S\) of degree one, over a prime \(p\), with Frobenius
@@ -123,46 +189,43 @@ whenever
 \end{theorem}
 
 \begin{proof}
-Let \(S\) consist of the places over \(2,3,5,7,\ell\), the places where \(w\)
-is not integral or \(R_w\) has bad reduction, the places ramified in
-\(M_w\), the places at which some \(D(h_i)\) or \(J_1(w)-J_1(5)\) is not a
-unit, and the places at which \(w\bmod v\) is not a good residue; the last
-set is finite by the proof of~\cite[Lemma 6.4]{Density}, which uses
-only that \(w\) is admissible. Let \(v\notin S\) satisfy (i)--(iii); write
-\(\bar w=w\bmod v\) and \(a=a_v(R_w)\), the trace of \(R_{\bar w}\).
+Let \(S\) consist of the places over \(2,3,5,\ell\), the places ramified over
+\(\Q\), the places where \(w\) is not integral or \(R_w\) has bad reduction, the
+places ramified in \(M_w\), the places at which \(w+27\), some \(D(h_i)\) or
+\(J_1(w)-J_1(5)\) is not a unit, and the places at which \(w\bmod v\) is not a
+good residue; the last set is finite by Lemma~\ref{lem:good-residues}. Let
+\(v\notin S\) be a place of degree one satisfying (i)--(iii); write \(\bar w=w\bmod
+v\) and \(a=a_v(R_w)\), the trace of \(R_{\bar w}\).
 
 \emph{Condition~(1).} A \(4\)-cycle is odd, so \(\chi_3(g)=-1\) by
-Lemma~\ref{lem:s4}(1), that is \(p\equiv2\pmod3\); and \(p\notin\{2,3,5,7,\ell\}\).
+Lemma~\ref{lem:s4}(1), that is \(p\equiv2\pmod3\); and \(p\notin\{2,3,5,\ell\}\).
 
 \emph{Condition~(2)} holds as \(v\notin S\).
 
-\emph{Condition~(3).} By Lemma~\ref{lem:s4}(1), \(3\mid a\); \(a\ne0\) is (iii).
-For the clause on \(j=1728\): by (ii), Frobenius has distinct eigenvalues
-\(\alpha\ne\beta\) in \(\F_\ell\) on \(R_w[\ell]\), with \(\alpha\beta\equiv p\) and
-\(\alpha+\beta\equiv a\), so \(a^2-4p\equiv(\alpha-\beta)^2\) is a nonzero square
-modulo \(\ell\). Suppose a curve over \(\F_p\) with \(j=1728\) had trace \(a\).
-As \(a\ne0\), \(p\equiv1\pmod4\) (for \(p\equiv3\pmod4\) such curves have
-trace zero~\cite[Section 3.2]{Density}); then its automorphism of
-order four is defined over \(\F_p\) and commutes with Frobenius, so the
-Frobenius endomorphism lies in \(\Z[i]\), and
-\(a^2-4p=(\pi-\bar\pi)^2=-4y^2\) with \(y\in\Z\). As \(-1\) is not a square
-modulo \(\ell\equiv3\pmod4\), \(-4y^2\) is zero or a non-square modulo
-\(\ell\), a contradiction. So \((\mathrm T)\) holds.
+\emph{Condition~(3).} By Lemma~\ref{lem:s4}(1), \(3\mid a\); \(a\ne0\) is (iii). By
+(ii), Frobenius has two distinct eigenvalues in \(\F_\ell\) on \(R_w[\ell]\), so
+the clause on \(j=1728\) holds by~\cite[Lemma 3.5]{Density}, as
+\(\ell\equiv3\pmod4\).
 
 \emph{Condition~(4)}: by (ii) the affine component of \(g\) has no fixed
 point, so \(\loc_vb_{\ell,w}\ne0\) by Lemma~\ref{lem:return-import}, which
 then gives condition~(4).
 
 \emph{Condition~(5).} By Lemma~\ref{lem:s4}(1) and (i), \(g\) fixes exactly
-one root \(h_0\) of \(y(h)=w\), so the residue \(\bar h_0\) lies in \(\F_p\)
-and the other two residues do not. The roots of
-\(Q_{J_1(\bar w)}\) other than \(\bar w\) are the \(729/x(\bar h_i)\), by the
-Fricke identity \(J_1(729/x)=J_3(x)=J_1(y)\)~\cite[Lemma 3.4]{Density};
-by~\cite[Lemma 3.6]{Density}, applied to the reduction of
-\(E_w\), whose trace is \(\pm a\), exactly two roots lie in \(\F_p\), namely
-\(\bar w\) and \(\bar y_0=729/x(\bar h_0)\). As in the proof
-of~\cite[Proposition 6.5]{Density}, \(\bar u=729/\bar y_0=x(\bar h_0)\)
-is the predecessor of \(\bar w\), and
+one root \(h_0\) of \(y(h)=w\). The roots \(h_i=-3+c_i\), \(c_i^3=w+27\), have
+distinct residues, as \(w+27\) is a unit and \(p\ne3\); so the residue \(\bar h_0\)
+lies in \(\F_p\) and the other two do not. By Lemma~\ref{lem:level-nine}(2) over
+\(\F_p\), the roots of \(Q_{J_1(\bar w)}\) other than \(\bar w\) are the
+\(729/x(\bar h_i)\); exactly two roots lie in \(\F_p\), namely \(\bar w\) and
+\(\bar y_0=729/x(\bar h_0)\), and they are distinct, by~\cite[Lemma 3.6]{Density}
+applied to the reduction of \(E_w\), whose trace is \(\pm a\). Put
+\(\bar u=x(\bar h_0)\). Then \(J_3(\bar u)=J_1(\bar w)\), so \(Q_{J_3(\bar u)}\) has
+exactly the two roots \(729/\bar u\) and \(\bar w\) in \(\F_p\), and it is
+squarefree, as \(J_1(\bar w)\ne0,1728\)~\cite[Lemma 3.6 and equation~(10)]{Density};
+and \(\bar u\notin\{0,-27\}\), as \(J_3(\bar u)\) is finite and nonzero. So
+\(\bar u\in T_p\) and \(f(\bar u)=\bar w\), and \(\bar u\) is the predecessor of
+\(\bar w\), \(f\) being injective~\cite[Proposition 3.7]{Density}; its siblings
+are the two roots \(729/x(\bar h_i)\) outside \(\F_p\).
 \cite[Proposition 3.9]{Density} with \(\{x_1,x_2\}=\{\bar w,\bar y_0\}\)
 and \(J=J_1(\bar w)\notin\{0,1728,J_1(5)\}\) gives the sibling trace
 \(\varsigma(a^2-2p)\) with \(\varsigma=\bigl(D(\bar h_0)/p\bigr)\). As
@@ -267,7 +330,7 @@ of \(K\) with Frobenius conjugate to \((x,y)\) have positive density; those of
 degree greater than one have density zero, and so do those with
 \(a_v(R_w)=0\): for every \(n\), such a \(v\) has Frobenius of trace
 \(\equiv0\pmod{3^n}\) on \(R_w[3^n]\), and since the \(3\)-adic image of the
-non-CM curve \(R_w\) is open~\cite[Setup 3.10]{Density}, the Haar
+non-CM curve \(R_w\) over \(K\) is open~\cite[\S4.4, Th\'eor\`eme~3]{Serre72}, the Haar
 measure of that set tends to \(0\) with \(n\). Removing these and the finite
 \(S\), Theorem~\ref{thm:frobenius-conditions} gives \(\ell\)-certificates at a set
 of places of positive lower density, which lie over a set of primes of

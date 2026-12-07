@@ -1,0 +1,44 @@
+// identities.sing: second route, in Singular, for the identities of identities.gp and for the
+// level-nine identities of Lemma lem:level-nine (1)-(2) (checked in PARI/GP in sheets.gp).
+// Arithmetic in Q(s)[v] and Q(w)[X,h]; prints 1 for each identity that holds.
+// Run: Singular -q identities.sing
+ring r = (0,s),(v),dp;
+number th = 6/(s-1); number t = s^2; number mu = th^2+3*th+9;
+poly a = (-3*v-th-3)/mu; poly b = ((th+3)*v+th)/mu;
+poly P = th*(a^3+a^2*b-2*a*b^2-b^3) - 3*a*b*(a+b);
+poly Phi = -P - (3*a-th*b)*v/th^2;
+print("S0 deg Phi = 3: " + string(deg(Phi) == 3));
+number al = number(coeffs(Phi,v)[4,1]); number be = number(coeffs(Phi,v)[3,1]); number de = number(coeffs(Phi,v)[1,1]);
+print("S1 alpha = theta(theta^3+3theta^2-27theta-54)/mu^3: " + string(al == th*(th^3+3*th^2-27*th-54)/mu^3));
+print("S2 alpha = 54 theta s (5-t)/(mu^3 (s-1)^3): " + string(al == 54*th*s*(5-t)/(mu^3*(s-1)^3)));
+print("S3 constant term = -alpha: " + string(de == -al));
+number d = t-5; number A = -27*d^2*(t+3)*(t+27); number B = 54*d^3*(t+27)*(t^2+18*t-27);
+number k = 18*(t+3)/(s-1); poly x = k^2*(al*v+be/3);
+print("S4 k^6 alpha^2 Phi(v) = F_t(k^2(alpha v + beta/3)): " + string(k^6*al^2*Phi == x^3+A*x+B));
+print("S5 mu = 9(t+3)/(s-1)^2: " + string(mu == 9*(t+3)/(s-1)^2));
+print("S6 4A^3+27B^2 = -2^8 3^12 (t-5)^6 t (t+27)^2: " + string(4*A^3+27*B^2 == -2^8*3^12*(t-5)^6*t*(t+27)^2));
+kill r;
+ring r9 = 0,(h,X,w),dp;
+poly q = h^2+9*h+27;
+// x = h^3/q, y = h q
+print("N1 q(x+27) = (h+9)^3: " + string(h^3+27*q == (h+9)^3));
+print("N2 q(x+3) = (h+3)(h^2+27): " + string(h^3+3*q == (h+3)*(h^2+27)));
+print("N3 y+27 = (h+3)^3: " + string(h*q+27 == (h+3)^3));
+print("N4 y+243 = (h+9)(h^2+27): " + string(h*q+243 == (h+9)*(h^2+27)));
+// J_3(x) = (x+27)(x+3)^3/x and J_1(y) = (y+27)(y+243)^3/y^3 computed in Q(h)
+ring rh = (0,h),(z),dp;
+number qh = h^2+9*h+27; number xx = h^3/qh; number yy = h*qh;
+number Nh = (h+3)^3*(h+9)^3*(h^2+27)^3/(h^3*qh^3);
+print("N5 J_3(x) = (h+3)^3(h+9)^3(h^2+27)^3/(h^3 q^3): " + string((xx+27)*(xx+3)^3/xx == Nh));
+print("N6 J_1(y) = the same: " + string((yy+27)*(yy+243)^3/yy^3 == Nh));
+print("N6' x y = h^4: " + string(xx*yy == h^4));
+setring r9;
+poly N = (h+3)^3*(h+9)^3*(h^2+27)^3;
+print("N7 N - 1728 h^3 q^3 = (h^2-27)^2 (h^4+18h^3+162h^2+486h+729)^2: " + string(N - 1728*h^3*q^3 == (h^2-27)^2*(h^4+18*h^3+162*h^2+486*h+729)^2));
+poly R = resultant(h*q - w, X*h^4 - 729*w, h);
+poly Q = w^3*(X+27)*(X+243)^3 - (w+27)*(w+243)^3*X^3;
+poly g = Q / (X - w);
+print("N8 (X-w) divides w^3 Q_{J_1(w)}(X): " + string(g*(X-w) == Q));
+print("N9 Res_h(y(h)-w, X h^4 - 729 w) = w g: " + string(R == w*g || R == -w*g));
+print("N9 sign: " + string(R == w*g));
+quit;

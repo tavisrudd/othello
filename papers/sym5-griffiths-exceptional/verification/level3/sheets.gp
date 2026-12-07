@@ -90,5 +90,14 @@ chk("J_3(-729/11) = j(176c2)", j0 == ellinit([0,-1,0,-77,289]).j);
 chk("j0 not in {0, 1728, J_3(5)} and not a root of F4", j0 != 0 && j0 != 1728 && j0 != J3(5) && subst(F4, j, j0) != 0);
 chk("w0 not a root of Q4 and not in {0, 5, -27}", subst(Q4, w, w0) != 0 && w0 != 5 && w0 != -27);
 \\ constant factor of D: c = D/P8 is a rational square times a square in Q(h); sign check on a sample
+\\ Lemma lem:level-nine (1)-(2): factorizations, x y = h^4, J_1(y) - 1728, the resultant identity
+chk("x+27 = (h+9)^3/q", xh+27 == (h+9)^3/q);
+chk("x+3 = (h+3)(h^2+27)/q", xh+3 == (h+3)*(h^2+27)/q);
+chk("y+27 = (h+3)^3 and y+243 = (h+9)(h^2+27)", yh+27 == (h+3)^3 && yh+243 == (h+9)*(h^2+27));
+chk("x y = h^4", xh*yh == h^4);
+chk("J_3(x) = J_1(y) = (h+3)^3(h+9)^3(h^2+27)^3/(h^3 q^3)", J3(xh) == J1(yh) && J1(yh) == (h+3)^3*(h+9)^3*(h^2+27)^3/(h^3*q^3));
+chk("numerator of J_1(y)-1728 = (h^2-27)^2 (h^4+18h^3+162h^2+486h+729)^2", numerator(J1(yh)-1728) == (h^2-27)^2*(h^4+18*h^3+162*h^2+486*h+729)^2);
+QW = w^3*(X+27)*(X+243)^3 - (w+27)*(w+243)^3*X^3;
+chk("Res_h(y(h)-w, X h^4-729 w) = w * w^3 Q_{J_1(w)}(X)/(X-w)", polresultant(h^3+9*h^2+27*h-w, X*h^4-729*w, h) == w*(QW/(X-w)));
 print("done");
 quit;

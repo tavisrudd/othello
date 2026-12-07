@@ -161,3 +161,15 @@ the gap), **open** (not yet done; owner named).
 | Cold reader (fresh Fable, companion mirror read-only) | open | gate item of the card; supervisor step                                                                    |
 | Blind before/after comparison                     | n/a      | first version                                                                                             |
 | Red-team overview and tables against the spine    | open     | with the cold read                                                                                        |
+
+## Revision 1 (answer to cold read 1)
+
+| Item                                              | Verdict  | Evidence                                                                                                  |
+|---------------------------------------------------|----------|-----------------------------------------------------------------------------------------------------------|
+| Abstract item 3 (mechanism, conceptual)           | conforms | conditional monodromy wording, P_η clause, "for such ℓ"; no proof details; README lede in step (gate)     |
+| Proof map covers both main theorems               | conforms | rows "Prime 7" and "Boundary at 7" added below a rule; caption says which rows each theorem uses         |
+| Cite the source at theorem/page level             | partly   | Sutherland–Zywina, Poonen, SGA 4 XVIII (3.2.6.2), Serre §4.4 closed; Frey, Faltings 1991, Brosnan–Pearlstein, Griffiths/Clemens/Nori below pinpoint (literature addendum) |
+| AI disclosure matches what was checked            | conforms | sentence now refers to the depth recorded in the claim ledger                                            |
+| No process details                                | conforms | `check-claims.py` vocabulary scan passes                                                                  |
+| Notation overload (referee §4)                    | partly   | "eligible" primes instead of a second "admissible"; Π, P, W, D, S, B, Y overloads not renamed            |
+| Conceptual diagram                                | open     | unchanged                                                                                                 |

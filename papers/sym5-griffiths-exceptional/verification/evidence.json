@@ -18,14 +18,14 @@
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Finite group facts at 7: the only involution of SL_2(F_7) is -1, element orders in F_7^6 x| SL_2(F_7), the triangle signatures with 5/6 < 1/a+1/b+1/c < 1, the gonality thresholds with constants 84 and 12, and the 336 monodromy tuples in the true classes (groups7.py)."
+    "role": "Finite group facts at 7, a check of Lemma lem:signatures there: the only involution of SL_2(F_7) is -1, element orders in F_7^6 x| SL_2(F_7), the triangle signatures with 5/6 < 1/a+1/b+1/c < 1, and the 336 monodromy tuples in the true classes (groups7.py)."
   },
   "identities": {
     "checksum_manifest": "verification/torsor/SHA256SUMS",
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Identities in Q(s)[v]: the map D_s -> R_t (k_s^6 alpha^2 Phi_s(v) = F_t(k_s^2(alpha v + beta/3))), the leading coefficient alpha, the constant term -alpha, the discriminant of R_t, mu, and j(R_t) = J_3(t) (identities.gp, PARI/GP)."
+    "role": "Identities in Q(s)[v]: the map D_s -> R_t (k_s^6 alpha^2 Phi_s(v) = F_t(k_s^2(alpha v + beta/3))), the leading coefficient alpha, the constant term -alpha, the discriminant of R_t, mu, and j(R_t) = J_3(t) (identities.gp, PARI/GP); the same identities and those of Lemma lem:level-nine (1)-(2) in Singular (identities.sing)."
   },
   "jline": {
     "checksum_manifest": "verification/level3/SHA256SUMS",
@@ -33,7 +33,7 @@
       "bash verification/replay.sh",
       "bash verification/replay.sh --full"
     ],
-    "role": "The maximal subgroups of Gamma avoiding the certificate set, not inside Geo, containing an involution of complex-conjugation type: exactly eight, with orders, indices, genera, images on the C_9 and line orbits (jline-pruned.g); the unpruned search finds the same eight and a ninth without such an involution (jline-full.g)."
+    "role": "The maximal subgroups of Gamma avoiding the certificate set, not inside Geo, containing an involution of complex-conjugation type: exactly eight, with orders, indices, genera, images on the C_9 and line orbits (jline-pruned.g); the unpruned search finds the same eight and a ninth without such an involution (jline-full.g). From the generators printed by both searches, avoiders.py rebuilds Gamma without GAP and checks for each of the nine groups avoidance of C (in the form of its definition), maximality, the conditions on Geo and complex conjugation, index, image and genus, and that the membership test of the GAP programs defines C."
   },
   "level7": {
     "checksum_manifest": "verification/level3/SHA256SUMS",
@@ -41,13 +41,6 @@
       "bash verification/replay.sh"
     ],
     "role": "Index, genus and structure of the maximal non-surjective subgroups of GL_2(F_7) with surjective determinant (Borel, split and non-split Cartan normalizers; genus 0), and N_s(3) at level 3 (level7.g, GAP)."
-  },
-  "local": {
-    "checksum_manifest": "verification/torsor/SHA256SUMS",
-    "commands": [
-      "bash verification/replay.sh"
-    ],
-    "role": "Fixed points and orbit lengths of the local monodromy of the mod-7 torsor at t = 0, oo, -27, 5 by enumeration of all 7^6 points (both translation classes at the cusps), the Burnside orbit counts, and the exact constant 22362/117649 (local.py)."
   },
   "localclasses": {
     "checksum_manifest": "verification/level3/SHA256SUMS",
@@ -75,14 +68,14 @@
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Gonality threshold (least d at l = 7, 11, 13, 17, 19), the genus bounds of Proposition prop:genus-bounds for primes up to 997, the congruence statement for primes 3 mod 4, and the enumeration of step 4 of the Galois-image criterion for l in {7, 11, 19, 23, 31, 43, 47} and its failure at l = 17 (checks.py)."
+    "role": "Gonality of the mod-l torsor for primes 7 <= l <= 997 from the branch datum (l, l, 6, 2) and the signature bound 2/15 (least value 10, at l = 7), the local orders of Lemma lem:local-monodromy for 7 <= l <= 61, the triples with 0 < mu < 2/15, the genus bounds of Proposition prop:genus-bounds up to 997 and at l = 23, 31, the congruence statement for primes 3 mod 4, and the enumeration of step 4 of the Galois-image criterion and its failure at l = 17 (checks.py)."
   },
   "sheets": {
     "checksum_manifest": "verification/level3/SHA256SUMS",
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "The polynomial P_8 with D = P_8 * square in Q(h), the norm of D to Q(w) a square, branch data over the w-line and the j-line (Q_4, F4, the CM value -12288000), coprimality with 0, 1728 and the cusps, and the sibling signs of the certificates at 23 and 47 (sheets.gp, PARI/GP)."
+    "role": "The polynomial P_8 with D = P_8 * square in Q(h), the norm of D to Q(w) a square, branch data over the w-line and the j-line (Q_4, F4, the CM value -12288000), coprimality with 0, 1728 and the cusps, and the sibling signs of the certificates at 23 and 47 (sheets.gp, PARI/GP); the identities of Lemma lem:level-nine (1)-(2) (sheets.gp)."
   },
   "tuples": {
     "checksum_manifest": "verification/torsor/SHA256SUMS",

@@ -1,4 +1,4 @@
-# jline-full.g: the {2,3}-part of the Galois image on the j-line and its certificate-avoiding subgroups.
+# jline-full.g (unpruned; second route to jline-pruned.g): the {2,3}-part of the Galois image on the j-line and its certificate-avoiding subgroups.
 #
 # Model: Gamma = M_sib x| PGL_2(Z/9) acting on 24 points = (cyclic subgroup
 # C_9 of order 9 of E) x (sheet of z^2 = D(h) over it).  PGL_2(Z/9) permutes the twelve C_9 and keeps
@@ -68,6 +68,7 @@ Print("ok Gamma meets C\n");
 
 # maximal C-avoiding subgroups not contained in the geometric group (others have no rational points)
 found := [];;
+H := fail;; M := fail;;
 seen := [];;
 queue := [Gam];;
 while Length(queue) > 0 do
@@ -124,6 +125,8 @@ for H in maxfound do
         " orbits on lines ", List(Orbits(H, Concatenation(List(lines, L -> [Set(Concatenation(List(L, k -> [pt(k,0),pt(k,1)])))])), OnSets), Length),
         " | complex-conjugation type ", hasc(H),
         " | Id-structure ", StructureDescription(Image(bhom, H)), "\n");
+  # generators on the 24 sheets, pt(k, s) = 2(k-1) + s + 1 with the C_9 numbered as in reps
+  Print("gens ", List(SmallGeneratingSet(H), g -> ListPerm(g, 24)), "\n");
 od;
 Print("done\n");
 QUIT;

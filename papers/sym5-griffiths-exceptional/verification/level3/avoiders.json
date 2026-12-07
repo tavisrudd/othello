@@ -1,0 +1,288 @@
+{
+ "C_size": 31104,
+ "C_text_definition_equals_program_test": true,
+ "Gamma_order": 165888,
+ "Geo_order": 82944,
+ "complex_conjugation_class_size": 864,
+ "jline-full.txt": [
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 257,
+   "image_on_C9_order": 648,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 24,
+   "index": 256,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    4
+   ],
+   "order": 648
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 2687,
+   "image_on_C9_order": 6,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 6,
+   "index": 3456,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    3
+   ],
+   "order": 48
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 892,
+   "image_on_C9_order": 8,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 8,
+   "index": 1296,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    4
+   ],
+   "order": 128
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 1449,
+   "image_on_C9_order": 54,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 6,
+   "index": 1536,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    3
+   ],
+   "order": 108
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 99,
+   "image_on_C9_order": 54,
+   "image_on_lines_cyclic": true,
+   "image_on_lines_order": 2,
+   "index": 192,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    1,
+    2
+   ],
+   "order": 864
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 127,
+   "image_on_C9_order": 18,
+   "image_on_lines_cyclic": true,
+   "image_on_lines_order": 2,
+   "index": 288,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    1,
+    2
+   ],
+   "order": 576
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 157,
+   "image_on_C9_order": 6,
+   "image_on_lines_cyclic": true,
+   "image_on_lines_order": 2,
+   "index": 432,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    1,
+    2
+   ],
+   "order": 384
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 2965,
+   "image_on_C9_order": 12,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 4,
+   "index": 3456,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    2,
+    2
+   ],
+   "order": 48
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": false,
+   "genus": 0,
+   "image_on_C9_order": 108,
+   "image_on_lines_cyclic": true,
+   "image_on_lines_order": 4,
+   "index": 6,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    4
+   ],
+   "order": 27648
+  }
+ ],
+ "jline-pruned.txt": [
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 257,
+   "image_on_C9_order": 648,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 24,
+   "index": 256,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    4
+   ],
+   "order": 648
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 2687,
+   "image_on_C9_order": 6,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 6,
+   "index": 3456,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    3
+   ],
+   "order": 48
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 892,
+   "image_on_C9_order": 8,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 8,
+   "index": 1296,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    4
+   ],
+   "order": 128
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 1449,
+   "image_on_C9_order": 54,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 6,
+   "index": 1536,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    3
+   ],
+   "order": 108
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 99,
+   "image_on_C9_order": 54,
+   "image_on_lines_cyclic": true,
+   "image_on_lines_order": 2,
+   "index": 192,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    1,
+    2
+   ],
+   "order": 864
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 127,
+   "image_on_C9_order": 18,
+   "image_on_lines_cyclic": true,
+   "image_on_lines_order": 2,
+   "index": 288,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    1,
+    2
+   ],
+   "order": 576
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 157,
+   "image_on_C9_order": 6,
+   "image_on_lines_cyclic": true,
+   "image_on_lines_order": 2,
+   "index": 432,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    1,
+    1,
+    2
+   ],
+   "order": 384
+  },
+  {
+   "avoids_C": true,
+   "contains_complex_conjugation_class": true,
+   "genus": 2965,
+   "image_on_C9_order": 12,
+   "image_on_lines_cyclic": false,
+   "image_on_lines_order": 4,
+   "index": 3456,
+   "inside_Geo": false,
+   "maximal": true,
+   "orbits_on_lines": [
+    2,
+    2
+   ],
+   "order": 48
+  }
+ ],
+ "sanity_genera": {
+  "X_0(9)": 0,
+  "Y": 3
+ }
+}

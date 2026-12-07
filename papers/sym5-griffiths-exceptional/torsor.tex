@@ -8,13 +8,89 @@ henselian trait; the only new point is that the projector \(\Pi\) need not
 be idempotent as an operator on the relative cohomology complex, and the
 argument uses only its action on stalks.
 
+\subsection{The edge maps over a base}
+The edge map \(f_{45}\) of~\cite[Appendix B]{Density} is defined on a field as
+the morphism extending an explicit map, the \emph{recipe}, on an open subset
+of the Fano surface. We first show that the recipe is defined over any base
+on which a few scalars are units. Recall from~\cite[Section B.2]{Density}
+that a line \(L\subset\mathcal V_s\) is in the \emph{domain of the recipe} if
+it misses \(\ell_0\), its projection from \(\ell_0\) meets the conic \(Q_0\) in
+two distinct points, and \(L_w\ne0\) at both; over each of them \(L\) gives a
+point \(D_k(L)=(u_k,r_k)\) of the curve \(D_s\colon r^2=\Phi_s(u^2)\),
+\(k=1,2\), and the recipe is \(L\mapsto\rho_s(D_1(L))+\rho_s(D_2(L))\), with
+\(\rho_s(u,r)=\bigl(k_s^2(\alpha u^2+\beta/3),k_s^3\alpha r\bigr)\). The
+\emph{incidence open} is the part of the domain where \(r_1r_2\ne0\).
+
+\begin{lemma}\label{lem:recipe-family}\coverage{absent}\uses{lem:admissible}\imports{density-fano,fano-scheme}\evidence{identities}
+Let \(B\) be a scheme over \(\Z[1/6]\) and \(s\in\mathcal O(B)\), \(t=s^2\), such
+that \(s\), \(s-1\), \(t\), \(t+3\), \(t+27\) and \(t-5\) are units on \(B\) and the
+cubic \(\mathcal V_s\subset\PP^4_B\) is smooth over \(B\). Let
+\(\mathcal S_B\to B\) be its relative Fano scheme. Then \(\theta\), \(\mu\),
+\(k_s\) and \(\alpha\) are units, \(R_t\) is an elliptic curve over \(B\), and
+there are an open subscheme \(\mathcal U_B\subset\mathcal S_B\) and a
+\(B\)-morphism \(\operatorname{Tr}\varphi\colon\mathcal U_B\to R_{t,B}\) such
+that for every point \(x\colon\Spec k\to B\) the fibre of \(\mathcal U_B\) is
+the domain of the recipe on \(\mathcal S_x\) and the fibre of
+\(\operatorname{Tr}\varphi\) is the recipe. The incidence open is an open
+subscheme of \(\mathcal S_B\) whose fibres are the incidence opens of the
+\(\mathcal S_x\).
+\end{lemma}
+
+\begin{proof}
+\emph{Scalars.} \(\theta=6/(s-1)\) is a unit, and so are
+\(\mu=9(t+3)/(s-1)^2\), \(k_s=18(t+3)/(s-1)\) and
+\(\alpha=54\theta s(5-t)/(\mu^3(s-1)^3)\) (exact identities,
+Section~\ref{sec:trust}). The model \(R_t\) has discriminant
+\(-2^8\cdot3^{12}(t-5)^6t(t+27)^2\), a unit. The linear forms
+\(L_y,L_w\) in \((a,b)\) have determinant \(\mu\), so after a linear change of
+coordinates \(Q_0\) is the conic \(XY=\theta^2x^2\), smooth over \(B\). The
+coefficients of \(\Phi_s\), \(\beta\) and \(\rho_s\) are polynomials in
+\(\theta,\theta^{-1},\mu^{-1},k_s,\alpha\). The identity
+\(k_s^6\alpha^2\Phi_s(v)=F_t\bigl(k_s^2(\alpha v+\beta/3)\bigr)\) of the proof of
+Lemma~\ref{lem:admissible} holds in \(\Q(s)[v]\) between polynomials with
+coefficients in the domain \(A_0=\Z[1/6][s,(s(s-1)(t+3)(t+27)(t-5))^{-1}]\subset\Q(s)\),
+hence in \(A_0[v]\) and, through \(A_0\to\mathcal O(B)\), over \(B\); so \(\rho_s\)
+maps the curve \(r^2=\Phi_s(u^2)\) over \(B\) into \(R_t\).
+
+\emph{The domain.} Let \(\mathcal I\subset\mathcal S_B\times_B\PP^4_B\) be the
+universal line. The lines meeting \(\ell_0\) form the image of the closed set
+\(\mathcal I\cap(\mathcal S_B\times\ell_0)\) under the proper projection, a closed
+set; let \(\mathcal S^\circ\) be its complement. Over \(\mathcal S^\circ\) the
+projection from \(\ell_0\) maps each line isomorphically onto a line
+\(\pi(L)\) of \(\PP^2_B\), and \(\mathcal Y=\pi(L)\cap Q_0\subset\mathcal S^\circ\times_B\PP^2\)
+is finite and flat of degree two over \(\mathcal S^\circ\), because the smooth
+conic \(Q_0\) contains no line. The locus where \(\mathcal Y\) is \'etale is
+open, and the locus where \(L_w\) vanishes at a point of \(\mathcal Y\) is the
+image of a closed set under the finite map \(\mathcal Y\to\mathcal S^\circ\),
+hence closed. Removing it from the \'etale locus leaves an open
+\(\mathcal U_B\), over which \(\mathcal Y\) is finite \'etale of degree two. All
+these constructions commute with base change to a point of \(B\), so the
+fibres of \(\mathcal U_B\) are the domains of the recipe.
+
+\emph{The recipe.} Each point of \(\mathcal Y\) lifts to a unique point \(P\) of
+its line, at which the coordinate \(\lambda\) is invertible since the line
+misses \(\ell_0\). With the normalization \(L_w=1\), the functions \(u=\theta x\)
+and \(r=(w+uy)/\lambda\) at \(P\) are regular on \(\mathcal Y\) and satisfy
+\(r^2=\Phi_s(u^2)\)~\cite[equation~(16)]{Density}, so
+\(\varphi=\rho_s\circ(u,r)\colon\mathcal Y\to R_{t,B}\) is a morphism. \'Etale
+locally on \(\mathcal U_B\) the cover \(\mathcal Y\) has two sections
+\(\sigma_1,\sigma_2\), and \(\varphi\circ\sigma_1+\varphi\circ\sigma_2\) does not
+depend on their order; by \'etale descent for morphisms to \(R_{t,B}\) these
+local sums glue to \(\operatorname{Tr}\varphi\), whose fibres are the recipes.
+The norm of \(r\) from \(\mathcal Y\) to \(\mathcal U_B\) is a regular function,
+and its nonvanishing locus is the incidence open, with the stated fibres.
+\end{proof}
+
+This is the construction of the proof of~\cite[Lemma 3.13]{Density}, there over
+a discrete valuation ring, written for a general base.
+
 \subsection{The edge maps over the marking curve}
 Put \(W=\Spec\Q[s,1/(s(s^2-5)(s^2+27))]\) and \(q\colon W\to U\),
 \(s\mapsto s^2\), finite \'etale of degree two. Let \(\mathcal V\subset\PP^4\times W\)
 be the pencil \((s-1)p_3+6g_3=0\), whose fibre at \(s\ne1\) is
 \(\mathcal V_s\), and \(W''=W\setminus\{s=\pm1,\ s^2=-3\}\).
 
-\begin{proposition}\label{prop:edge-family}\coverage{absent}\uses{lem:admissible}\imports{density-fano,neron}\evidence{pencil}
+\begin{proposition}\label{prop:edge-family}\coverage{absent}\uses{lem:admissible,lem:recipe-family}\imports{density-fano,neron,fano-scheme}\evidence{pencil}
 \begin{enumerate}
 \item The morphism \(\mathcal V\to W\) is smooth, and its relative Fano
   scheme \(\sigma\colon\mathcal S\to W\) is smooth and projective of relative
@@ -33,9 +109,12 @@ be the pencil \((s-1)p_3+6g_3=0\), whose fibre at \(s\ne1\) is
 (1) No member \(\mathcal V_s\) with \(s\in W\) is singular
 (Lemma~\ref{lem:admissible} and its elimination; the member \(s=1\) is
 \(\{g_3=0\}\), which is smooth), so \(\mathcal V\to W\) is smooth. The relative
-Fano scheme of a smooth family of cubic threefolds is smooth and projective
-of relative dimension two with geometrically connected fibres, as used in
-the proof of~\cite[Lemma 3.13]{Density}, and \(\ell_0\) lies on
+Fano scheme of lines of a family of cubic hypersurfaces in \(\PP^4\) is a closed
+subscheme of the relative Grassmannian, whose formation commutes with base
+change~\cite[(3.3)]{AltmanKleiman}; it is smooth of relative dimension two
+along the lines of smooth fibres~\cite[(4.2)]{AltmanKleiman}, and its fibres
+over a smooth cubic threefold are geometrically
+connected~\cite[(1.16)(i)]{AltmanKleiman}. The base line \(\ell_0\) lies on
 every member.
 
 (2) Admissibility of \(s\) over \(\Q(s)\) is Lemma~\ref{lem:admissible}. The
@@ -46,20 +125,22 @@ mapping property extends each \(f_{ij}\) uniquely; \(A_5\) acts on
 \(\mathcal S\) over \(W\), so the relation \(f_{ij}=f_{45}\circ g^{-1}\)
 extends.
 
-(3) Over \(W''\) the scalars \(2,3,s-1,\theta,\mu,t,t+27,t-5,t+3,s\),
-\(k_s\) and \(\alpha\) are units. The construction of the relative domain of
-the recipe in the proof of~\cite[Lemma 3.13]{Density} uses
-only these units and the smoothness of \(Q_0\), so it applies over the
-coordinate ring of \(W''\) and gives an open \(\mathcal U\subset\mathcal S_{W''}\)
-and a morphism \(\mathcal U\to R_{W''}\) whose base change to every point
-\(x\) is the recipe on \(\mathcal S_x\). It agrees with \(f_{45}\) on the
-generic fibre of \(\mathcal U\), which is schematically dense because
-\(\mathcal U\) is flat over \(W''\) and reduced; \(R\) is separated, so they
-agree on \(\mathcal U\). For \(x\) as stated, \(s(x)\) is admissible
+(3) Over \(W''\) the functions \(s\), \(s-1\), \(t\), \(t+3\), \(t+27\) and \(t-5\)
+are units, so Lemma~\ref{lem:recipe-family} with \(B=W''\) gives an open
+\(\mathcal U\subset\mathcal S_{W''}\) and a morphism
+\(\operatorname{Tr}\varphi\colon\mathcal U\to R_{W''}\) whose fibre at every
+point \(x\) is the recipe on \(\mathcal S_x\). Over \(\Q(s)\) the edge map
+\(f_{45}\) is, by definition~\cite[Appendix B]{Density}, the morphism extending
+the recipe, so \(\operatorname{Tr}\varphi\) and \(f_{45}\) agree on the generic
+fibre of \(\mathcal U\). That fibre is schematically dense in \(\mathcal U\),
+which is flat over the integral scheme \(W''\), and \(R\) is separated, so
+they agree on \(\mathcal U\). For \(x\) as stated, \(s(x)\) is admissible
 (Lemma~\ref{lem:admissible}), \(\mathcal S_x\) is integral, and
-\(f_{45}|_{\mathcal S_x}\) agrees with the recipe on the nonempty incidence
-open; a rational map from a smooth variety to an abelian variety extends in
-at most one way, so it is the edge map at \(s(x)\).
+\(f_{45}|_{\mathcal S_x}\) agrees with the recipe on the domain of the recipe,
+which contains the nonempty incidence open; the edge map at \(s(x)\) is the
+morphism extending the recipe, and two morphisms from the integral scheme
+\(\mathcal S_x\) to the separated scheme \(R_{s(x)^2}\) that agree on a dense open
+subset are equal.
 \end{proof}
 
 Put \(f^\flat=(f_{05},\ldots,f_{45})-(f_{05},\ldots,f_{45})\circ\ell_0\colon\mathcal S\to R^5_W\),
@@ -68,13 +149,55 @@ let \(h_1\colon\mathcal S\to X:=R^5_U\) be its composite with the projection
 \(\mathcal S\to U\) is smooth and projective of relative dimension two, and
 \(h_1,h_2\) are \(U\)-morphisms.
 
+The same lemma shows that an admissible parameter of a number field has good
+residues at almost all places; this is used in Section~\ref{sec:criterion}.
+
+\begin{lemma}\label{lem:good-residues}\coverage{absent}\uses{lem:admissible,lem:recipe-family}\imports{density-fano,fano-scheme}
+Let \(K\) be a number field and \(w\in K\) admissible. For all but finitely many
+places \(v\) of \(K\) of degree one, \(w\) is \(v\)-integral and its residue is a
+good residue in the sense of~\cite[Definition 2.6]{Density}.
+\end{lemma}
+
+\begin{proof}
+Let \(k=K[X]/(X^2-w)\), a field or \(K\times K\), and \(s\) the class of \(X\);
+the markings of \(w\) are \(\pm s\). By Lemma~\ref{lem:admissible},
+\(w\notin\{0,5,-27,-3,1\}\), so \(w\), \(w+3\), \(w+27\), \(w-5\), \(s\), \(s-1\) and
+\(-s-1\) are units of \(k\). Let \(T\) be a finite set of places of \(K\)
+containing those over \(2\) and \(3\), those at which \(w\) is not integral, and
+those below a place of \(k\) at which one of these elements is not a unit, and
+let \(A\) be the integral closure in \(k\) of the ring of \(T\)-integers of \(K\).
+For each marking \(\sigma\in\{s,-s\}\) the singular locus of the cubic
+\(\mathcal V_\sigma\subset\PP^4_A\) is closed, and its image in \(\Spec A\) is
+closed and misses the generic points, since \(\mathcal V_\sigma\) is smooth over
+\(k\) as \(w\) is admissible; so it is a finite set of closed points. After
+adding the places below them to \(T\), \(\mathcal V_\sigma\) is smooth over \(A\),
+and Lemma~\ref{lem:recipe-family} gives the incidence open of the relative Fano
+scheme, open with the incidence opens as fibres. It meets the generic fibres,
+as \(w\) is admissible, and the relative Fano scheme is smooth over \(A\), hence
+its structure map is open; so the image of the incidence open is an open
+subset of \(\Spec A\) containing the generic points, the complement of finitely
+many closed points. Add the places below these to \(T\).
+
+Let \(v\notin T\) be a place of degree one over \(p\), so \(p\ge5\), and \(v'\) a
+place of \(k\) over \(v\). The residues of \(\pm s\) at \(v'\) are the two roots
+\(\pm\bar s\) of \(X^2-\bar w\), and the units above reduce to nonzero elements.
+So \(\bar w(\bar w+27)(\bar w-5)(\bar w+3)\ne0\) and \(\pm\bar s\ne1\); \(\mu\) at
+\(\pm\bar s\) is nonzero, being the reduction of a unit; \(\mathcal V_{\pm\bar s}\)
+is smooth; \(\Phi_{\pm\bar s}\) is separable, since by the identity of
+Lemma~\ref{lem:recipe-family} an invertible affine substitution carries it to a
+multiple of the separable cubic \(F_{\bar w}\); and the incidence open of the
+Fano surface of \(\mathcal V_{\pm\bar s}\) is nonempty. Each of these properties
+is unchanged by extension of the residue field \(\F_p(\bar s)\) to that of \(v'\),
+so \(\bar w\) is a good residue.
+\end{proof}
+
 \subsection{The relative cycle class}
 We use the following standard compatibility over a field.
 
 \begin{lemma}\label{lem:correspondences}\coverage{absent}\imports{cycle-class}
 Let \(X,Y,Z\) be smooth projective varieties over a field \(k\) and
 \(\alpha\), \(\beta\) correspondences on \(X\times Y\), \(Y\times Z\) with
-\(\Z_{(\ell)}\) coefficients. On \(H^*(X_{\bar k},\Lambda(*))\) and on continuous
+\(\Z_{(\ell)}\) coefficients. On \(H^*(X_{\bar k},\Lambda(*))\), on \(H^*(X,\Lambda(*))\) and on continuous
 \(\ell\)-adic cohomology of \(X\), the correspondence
 \(\beta\circ\alpha=p_{13*}(p_{12}^*\alpha\cdot p_{23}^*\beta)\) acts as
 \(\cl(\beta)_*\circ\cl(\alpha)_*\), where \(\gamma_*x=\mathrm{pr}_{2*}(\mathrm{pr}_1^*x\cup\cl(\gamma))\).
@@ -278,10 +401,12 @@ some central element of \(H\) acts by a scalar other than \(1\).
 The element \(u=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\) acts on
 the monomials \(x^{5-i}y^i\) by one Jordan block, as \(5<\ell\); so
 \(\ker(u-1)=\langle x^5\rangle\), and a nonzero invariant subspace over
-\(\overline\F_\ell\) contains \(x^5\). Applying \(x\mapsto x+cy\) for
-\(\ell\ge6\) values of \(c\) and a Vandermonde argument
-(\(\binom5i\not\equiv0\)) gives every monomial. The kernel of the action
-consists of scalars \(\lambda=\pm1\) with \(\lambda^5=1\), so it is trivial.
+\(\overline\F_\ell\) contains \(x^5\). Applying \(x\mapsto x+cy\) for six
+distinct values of \(c\in\F_\ell\), possible as \(\ell\ge7\), and a Vandermonde
+argument (\(\binom5i\not\equiv0\)) gives every monomial. The kernel of the
+action is a normal subgroup of \(\SL_2(\F_\ell)\) not containing \(u\), hence
+proper; a proper normal subgroup of \(\SL_2(\F_\ell)\) is central, so the
+kernel lies in \(\{\pm1\}\), and \(-1\) acts by \((-1)^5=-1\). So it is trivial.
 For the last claim (Sah's lemma), let \(z\) be the central element and
 \(\xi\) a cocycle; comparing \(\xi(zh)\) with \(\xi(hz)\) gives
 \((z-1)\xi(h)=(h-1)\xi(z)\), so \(\xi\) is the coboundary of
@@ -331,40 +456,35 @@ be the isomorphism over \(\Q\) to the curve \(176\mathrm c2\) of
 Any single admissible point with nonzero class would serve here; the
 certificate at \(23\) is the one available.
 
-\subsection{Local data at the prime seven}\label{subsec:local-seven}
-For Section~\ref{sec:seven} we record the local monodromy of \(\cT_7\). Let
-\(u_x=(v_x,g_x)\in\cA_7\rtimes\SL_2(\F_7)\) be the image of \(\gamma_x\), and
-call the image of \(b_7\) in \(H^1(\langle\gamma_x\rangle,\cA_7)=\cA_7/(g_x-1)\cA_7\)
-its local class at \(x\).
+\subsection{Local monodromy}\label{subsec:local-monodromy}
+Let \(\ell\) be a coefficient prime and \(u_x=(v_x,g_x)\in\cA_\ell\rtimes\SL_2(\F_\ell)\)
+the image of \(\gamma_x\) in the geometric affine monodromy group of \(\cT_\ell\).
 
-\begin{proposition}\label{prop:local-seven}\coverage{absent}\uses{lem:kodaira,lem:sym5}\evidence{local}
-Let \(n\) be the order of \(u_x\) and \(f_x\) the proportion of points of a
-fibre of \(\cT_7\) (an \(\cA_7\)-torsor with \(7^6\) points) not lying in an
-orbit of \(\langle u_x\rangle\) of length \(n\). Then:
-\begin{center}
-\begin{tabular}{@{}lllll@{}}
-\toprule
-Point & \(\Sym^5g_x\) on \(\cA_7\) & \(n\) & points not in an \(n\)-orbit & \(f_x\)\\
-\midrule
-\(t=0\), \(t=\infty\) & one Jordan block, eigenvalue \(1\) & \(7\) & \(\Fix(u_x)\): \(7\) or \(0\) & \(\le7^{-5}\)\\
-\(t=-27\) & eigenvalues \(3,5,6\), each twice & \(6\) & \(\Fix(u_x^2)\): \(49\) & \(7^{-4}\)\\
-\(t=5\) & \(-1\) & \(2\) & \(\Fix(u_x)\): \(1\) & \(7^{-6}\)\\
-\bottomrule
-\end{tabular}
-\end{center}
-The local classes at \(t=5\) and \(t=-27\) vanish.
-\end{proposition}
+\begin{lemma}\label{lem:local-monodromy}\coverage{absent}\uses{lem:kodaira,lem:sym5,thm:affine-monodromy}\imports{sga4-comparison,riemann-hurwitz}\evidence{prime-checks}
+The elements \(u_0\) and \(u_\infty\) have order \(\ell\), \(u_{-27}\) has order
+\(6\) and \(u_5\) has order \(2\). If \(b_\ell\ne0\), the Galois closure of
+\(\bar\cT_\ell\otimes\C\to\PP^1_\C\) has group \(G_\ell=\cA_\ell\rtimes\SL_2(\F_\ell)\),
+is branched exactly over \(0,\infty,-27,5\), with ramification indices
+\(\ell,\ell,6,2\), and has genus \(1+|G_\ell|(2/3-1/\ell)\).
+\end{lemma}
 
 \begin{proof}
-At \(t=0,\infty\), \(g\) is a nontrivial unipotent, so \(\Sym^5g\) is one
-Jordan block of size six (proof of Lemma~\ref{lem:sym5}); \(u^7\) is the
-translation by \((g-1)^6v=0\), so \(u\) has order \(7\), and \(\Fix(u)\) is
-empty or a coset of the line \(\ker(g-1)\). At \(t=-27\), \(g\) has
-eigenvalues the roots \(3,5\) of \(x^2-x+1\) in \(\F_7\), so \(\Sym^5g\) has
-eigenvalues \(3^{5-2i}\), \(0\le i\le5\), that is \(5,6,3,5,6,3\); none is
-\(1\), so \(u\) is conjugate by a translation to \(g\), with one fixed point
-\(P\), and \(\Fix(u^m)=P+\ker(g^m-1)\): \(g^2\) has the eigenvalue \(1\)
-twice and \(g^3=-1\), so the points outside orbits of length six are the
-\(49\) points of \(\Fix(u^2)\). At \(t=5\), \(\Sym^5(-1)=-1\). Where \(g-1\) is
-invertible the local class group \(\cA_7/(g-1)\cA_7\) is zero.
+At \(t=0,\infty\), \(g\) is a nontrivial unipotent (Lemma~\ref{lem:kodaira};
+\(3\not\equiv0\)), so \(\Sym^5g\) is one Jordan block of size six (proof of
+Lemma~\ref{lem:sym5}). In characteristic \(\ell\),
+\(1+g+\cdots+g^{\ell-1}=(g-1)^{\ell-1}\), which vanishes on \(\cA_\ell\) as
+\(\ell-1\ge6\); so \(u^\ell=((g-1)^{\ell-1}v,g^\ell)=1\), and \(u\ne1\). At
+\(t=-27\), \(g\) has characteristic polynomial \(x^2-x+1\), with roots
+\(\zeta^{\pm1}\) of order six, distinct as \(\ell\ne3\); \(\Sym^5g\) has the
+eigenvalues \(\zeta^{5-2i}\), \(0\le i\le5\), odd powers of \(\zeta\), none equal to
+\(1\). So \(g-1\) is invertible on \(\cA_\ell\), \(u\) is conjugate by a
+translation to \((0,g)\), and its order is that of \(g\), six. At \(t=5\),
+\(g=-1\) acts on \(\cA_\ell\) by \(-1\), so \(u^2=(v-v,1)=1\) and \(u\ne1\).
+
+If \(b_\ell\ne0\), the geometric monodromy group is \(G_\ell\)
+(Theorem~\ref{thm:affine-monodromy}), the group of the Galois closure, which
+is \'etale over \(U_\C\); by the comparison of~\cite[Exp.~XVI,
+Th\'eor\`eme~4.1]{SGA4} its ramification index over \(x\) is the order of
+\(u_x\). The Riemann--Hurwitz formula gives
+\(2g-2=|G_\ell|\bigl(-2+2(1-1/\ell)+(1-1/6)+(1-1/2)\bigr)=|G_\ell|(4/3-2/\ell)\).
 \end{proof}

@@ -5,14 +5,20 @@ reductions of one integral Betti class. Work over \(\C\): put
 \(X=R^5_U\), \(g\colon X\to U\), and let
 \(\mathsf Z=\tfrac12h_{1*}[\mathcal S]-\tfrac12h_{2*}[\mathcal S]\) be the
 codimension-three cycle on \(X\) with \(\Z[1/2]\) coefficients behind
-Theorem~\ref{thm:family-class}.
+Theorem~\ref{thm:family-class}. Its \emph{Betti class} is
+\(\tfrac12h_{1*}(1)-\tfrac12h_{2*}(1)\in H^6(X(\C),\Z[1/2])\), where \(h_{i*}\) is the
+Gysin map of the proper map \(h_i\) of oriented manifolds: \(h_{i*}(1)\) is the
+class whose cup product with every \(b\in H^6_c(X(\C))\), followed by
+integration over \(X(\C)\), equals the integral of \(h_i^*b\) over \(\mathcal S(\C)\).
+Its \emph{\'etale class} is the class \(\sum a_ih_{i*}(1)\) of
+Lemma~\ref{lem:relative-class}.
 
 \subsection{Torsion-freeness}
 \begin{lemma}\label{lem:torsion-free}\coverage{absent}\uses{lem:kodaira}
-For every odd prime \(\ell\), the group \(H^6(X(\C),\Z)\) has no
-\(\ell\)-torsion, and \(H^1(U(\C),\mathbb M)\) has no \(\ell\)-torsion for every
-local system \(\mathbb M\) of free \(\Z_{(\ell)}\)-modules of finite rank on
-which the local monodromy \(\gamma_5\) acts by \(-1\).
+For every odd prime \(\ell\), \(H^1(U(\C),\mathbb M)\) has no \(\ell\)-torsion for
+every local system \(\mathbb M\) of free \(\Z_{(\ell)}\)-modules of finite rank on
+which the local monodromy \(\gamma_5\) acts by \(-1\); this applies to
+\(\mathbb M=R^5g_*\Z_{(\ell)}\).
 \end{lemma}
 
 \begin{proof}
@@ -22,14 +28,10 @@ a wedge of three circles, so \(H^a(U(\C),-)=0\) for \(a\ge2\) and
 \(\pi_1\). From \(0\to\mathbb M\to\mathbb M\to\mathbb M/\ell\to0\), the
 \(\ell\)-torsion of \(H^1(\mathbb M)\) is a quotient of
 \(H^0(U,\mathbb M/\ell)\), which is zero because \(\gamma_5\) acts on
-\(M/\ell\) by \(-1\ne1\). The Leray spectral sequence of \(g\) has two columns,
-so
-\(0\to H^1(U,R^5g_*\Z)\to H^6(X(\C),\Z)\to H^0(U,R^6g_*\Z)\), and the last
-group is a subgroup of a free stalk. Since \(R^bg_*\Z=\Lambda^b(R^1f_*\Z)^{\oplus5}\),
+\(M/\ell\) by \(-1\ne1\). Since \(R^bg_*\Z=\Lambda^b(R^1f_*\Z)^{\oplus5}\),
 the sheaf \(R^5g_*\Z\) is a sum of tensor products of an odd number of copies
 of \(R^1f_*\Z\), on which \(\gamma_5\) acts by \(-1\) (type \(I_0^*\),
-Lemma~\ref{lem:kodaira}); so \(\gamma_5\) acts on \(R^5g_*\Z\) by \(-1\), and the
-first part applies to \(\mathbb M=R^5g_*\Z_{(\ell)}\).
+Lemma~\ref{lem:kodaira}), \(\gamma_5\) acts on \(R^5g_*\Z\) by \(-1\).
 \end{proof}
 
 \subsection{The projector as pullbacks}
@@ -48,13 +50,16 @@ units in \(\Lambda\), on every stalk \(H^b(X_t,\Lambda)\) the product of the
 projection \(e_b\) of the proof of Lemma~\ref{lem:relative-class}: zero for
 \(b\ne5\), and for \(b=5\) the idempotent with image \(\Sym^5H^1(3)\). (A
 correspondence acts by \(\varpi_*=(\varpi^{-1})^*\), and the signed sum is
-over the whole group.) Put \(\mathbb T=P\,R^5g_*\Z[1/30](3)\), a direct
+over the whole group.) The operator \(P\) is used alongside \(\Pi_B\) because it is built from
+pullbacks by \(U\)-morphisms only, so it is defined verbatim in Betti and in
+\'etale cohomology and commutes with the comparison maps. Put
+\(\mathbb T=P\,R^5g_*\Z[1/30](3)\), a direct
 summand of a local system, hence a local system of free
 \(\Z[1/30]\)-modules of rank six.
 
 \begin{lemma}\label{lem:betti-class}\coverage{absent}\uses{lem:relative-class}
-Let \(x\in H^6(X,\Lambda(3))\) be the class of \(\mathsf Z\), Betti for
-\(\Lambda=\Z[1/30]\) and \'etale for \(\Lambda=\Z/\ell^n\). Then \(x\) lies in the
+Let \(x\in H^6(X,\Lambda(3))\) be the Betti class of \(\mathsf Z\) for
+\(\Lambda=\Z[1/30]\), or its \'etale class for \(\Lambda=\Z/\ell^n\). Then \(x\) lies in the
 first step \(F^1\) of the Leray filtration, and \(c_\ell|_{U_\C}=H^1(U,e_5)(\bar x)\)
 for \(\bar x\) the image of \(x\) in \(F^1/F^2\subset H^1(U,R^5g_*\Lambda(3))\)
 and \(\Lambda=\Z/\ell\).
@@ -66,8 +71,7 @@ of \(x\) to \(X_t\) (proper base change in the \'etale case; directly in the
 Betti case), which is \(\tfrac12(h_{1,t})_*(1)-\tfrac12(h_{2,t})_*(1)\). The
 automorphism \([-1]^{\times5}\) acts on \(H^6(X_t)\) by \((-1)^6=1\), and
 \(h_2=[-1]\circ h_1\), so \((h_{2,t})_*(1)=(h_{1,t})_*(1)\) and the stalk is
-zero: \(x\in F^1\). Over \(\C\) the class \(\sum a_ih_{i*}(1)\) of
-Lemma~\ref{lem:relative-class} is the cycle class of \(\mathsf Z\). An
+zero: \(x\in F^1\). An
 endomorphism \(\Phi\) of \(Rg_*\Lambda(3)\) preserves the filtration and acts on
 \(F^1/F^2=E_\infty^{1,5}\subset E_2^{1,5}\) through \(H^1(U,H^5(\Phi))\); with
 \(\Phi=\Pi_B\), \eqref{eq:family-class} gives \(c=e_5(e_5\bar x)=e_5\bar x\).
@@ -75,20 +79,23 @@ endomorphism \(\Phi\) of \(Rg_*\Lambda(3)\) preserves the filtration and acts on
 
 \begin{definition}\label{def:eta}
 \(\eta=H^1(U,P)(\bar x)\in H^1(U(\C),\mathbb T)\), with \(x\) the Betti class of
-\(\mathsf Z\).
+\(\mathsf Z\) and \(\bar x\) its image in \(F^1/F^2\subset H^1(U,R^5g_*\Z[1/30](3))\).
 \end{definition}
 
 \subsection{The comparison}
-\begin{proposition}\label{prop:comparison}\coverage{absent}\uses{lem:betti-class,lem:torsion-free}\imports{sga4-comparison,betti-etale-cycle-class}
-Let \(\ell\nmid30\).
+\begin{proposition}\label{prop:comparison}\coverage{absent}\uses{lem:betti-class,lem:relative-class}\imports{sga4-comparison,sga4-duality}
+Let \(\ell\nmid30\), and identify \(\mu_{\ell^n}\) with \(\Z/\ell^n\) through
+\(e^{2\pi i/\ell^n}\).
 \begin{enumerate}
 \item Under Artin's comparison isomorphisms, the Leray spectral sequences of
   \(g\) in \'etale cohomology with \(\Z/\ell^n\) coefficients and in Betti
   cohomology correspond, compatibly with \(P\), the truncations, and
   reduction of coefficients.
-\item Under \(H^6(X(\C),\Z_\ell(3))\simeq H^6_{\mathrm{et}}(X,\Z_\ell(3))\) the Betti
-  class of \(\mathsf Z\) maps to its \(\ell\)-adic class.
-\item Hence \(\eta\bmod\ell\) maps to \(c_\ell|_{U_\C}\) under
+\item There is \(u\in\Z_\ell^\times\) such that for every \(n\) the comparison
+  isomorphism \(H^6_{\mathrm{et}}(X,\Z/\ell^n(3))\simeq H^6(X(\C),\Z/\ell^n)\) carries
+  the \'etale class of \(\mathsf Z\) to \(u\) times the reduction of its Betti
+  class.
+\item Hence \(\eta\bmod\ell\) maps to \(u^{-1}c_\ell|_{U_\C}\) under
   \(H^1(U(\C),\mathbb T/\ell)\simeq H^1(U_\C,\cA_\ell(R))\).
 \end{enumerate}
 \end{proposition}
@@ -104,21 +111,35 @@ complexes, \(\varepsilon^*\) is exact and so commutes with truncation, and they
 are natural, so they commute with pullback by the \(U\)-morphisms defining
 \(P\) and with change of coefficients.
 
-(2) Choose a smooth projective compactification \(X\subset\bar X\) and let
-\(\bar{\mathsf Z}\) be the closure of \(\mathsf Z\). The Betti and \(\ell\)-adic
-cycle class maps of a smooth projective complex variety are compatible with
-the comparison isomorphism with \(\Q_\ell\) coefficients~\cite[\S1.1]{CTS}.
-Restriction to \(X\) commutes with both, so the two classes of \(\mathsf Z\)
-agree in \(H^6(X,\Q_\ell(3))\), and their difference lies in the torsion of
-\(H^6_{\mathrm{et}}(X,\Z_\ell(3))\simeq H^6(X(\C),\Z)\otimes\Z_\ell\), which is
-zero by Lemma~\ref{lem:torsion-free}.
+(2) Write \(\phi\) for the comparison maps and \(\Lambda=\Z/\ell^n\). They commute
+with pullback by morphisms, with cup products, and, by (1) applied to a
+compactification \(j\colon Y\hookrightarrow\bar Y\) and the sheaf \(j_!\Lambda\), with
+cohomology with compact support. For a connected smooth complex variety \(Y\) of
+dimension \(d\), the trace maps identify \(H^{2d}_c(Y,\Lambda(d))\) and
+\(H^{2d}_c(Y(\C),\Lambda)\) with \(\Lambda\)~\cite[Exp.~XVIII,
+(3.2.6.2)]{SGA4}, so \(\operatorname{Tr}\circ\phi=u_{Y,n}\operatorname{Tr}\) for a
+unit \(u_{Y,n}\) of \(\Lambda\); traces and \(\phi\) commute with reduction of
+coefficients, so the \(u_{Y,n}\) define \(u_Y\in\Z_\ell^\times\). In both theories
+the pairing \((a,b)\mapsto\operatorname{Tr}(a\cup b)\) between \(H^6(X,\Lambda(3))\)
+and \(H^6_c(X,\Lambda(3))\) is perfect~\cite[Exp.~XVIII, (3.2.6.2)]{SGA4}, and
+\(\operatorname{Tr}_X(h_{i*}(1)\cup b)=\operatorname{Tr}_{\mathcal S}(h_i^*b)\): in
+Betti cohomology this is the definition, and in \'etale cohomology it is the
+adjunction defining \(h_{i*}\) in the proof of Lemma~\ref{lem:relative-class},
+together with the compatibility of traces with composition~\cite[Exp.~XVIII,
+Th\'eor\`eme~2.9 (Var~3) and Th\'eor\`eme~3.2.5]{SGA4}. The varieties
+\(\mathcal S\) and \(X\) are connected, and for every \(b\),
+\[
+ \operatorname{Tr}_X\bigl(\phi(h_{i*}1)\cup\phi b\bigr)
+ =u_X\operatorname{Tr}_{\mathcal S}(h_i^*b)
+ =u_Xu_{\mathcal S}^{-1}\operatorname{Tr}_{\mathcal S}(h_i^*\phi b)
+ =u_Xu_{\mathcal S}^{-1}\operatorname{Tr}_X\bigl(h^{\mathrm{Betti}}_{i*}(1)\cup\phi b\bigr),
+\]
+so \(\phi(h_{i*}1)=u\,h^{\mathrm{Betti}}_{i*}(1)\) with \(u=u_X/u_{\mathcal S}\), the
+same for \(h_1\) and \(h_2\). Take the combination with coefficients
+\(\pm\tfrac12\).
 
 (3) Combine (1), (2) and Lemma~\ref{lem:betti-class}.
 \end{proof}
-
-If the compatibility in (2) held only up to a unit of \(\Z_\ell\), nothing
-below would change: only the equivalence \(\eta\bmod\ell\ne0\iff b_\ell\ne0\)
-is used.
 
 \begin{theorem}\label{thm:almost-all-primes}\coverage{absent}\uses{prop:comparison,lem:torsion-free,prop:c7}\imports{sga4-comparison}
 The group \(H^1(U(\C),\mathbb T)\) is a free \(\Z[1/30]\)-module of finite rank

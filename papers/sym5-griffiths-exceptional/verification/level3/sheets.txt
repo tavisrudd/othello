@@ -37,4 +37,11 @@ ok (47,40): u = 23, sign -1
 ok J_3(-729/11) = j(176c2)
 ok j0 not in {0, 1728, J_3(5)} and not a root of F4
 ok w0 not a root of Q4 and not in {0, 5, -27}
+ok x+27 = (h+9)^3/q
+ok x+3 = (h+3)(h^2+27)/q
+ok y+27 = (h+3)^3 and y+243 = (h+9)(h^2+27)
+ok x y = h^4
+ok J_3(x) = J_1(y) = (h+3)^3(h+9)^3(h^2+27)^3/(h^3 q^3)
+ok numerator of J_1(y)-1728 = (h^2-27)^2 (h^4+18h^3+162h^2+486h+729)^2
+ok Res_h(y(h)-w, X h^4-729 w) = w * w^3 Q_{J_1(w)}(X)/(X-w)
 done

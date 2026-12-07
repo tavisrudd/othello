@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
 """checks.py: exact arithmetic for a general coefficient prime l (standard library only).
 
-G  gonality threshold for the curve of sections at l: d_min(l) = least d with
-   d^2 > l^5/(84(l^2-1)), primes 7..199; the first prime with d_min >= 9.
+G  gonality of the mod-l torsor (Corollary cor:gonality-torsor), primes 7 <= l <= 997:
+   d_Y(l) = least d with (d|H|)^2 > 1 + |G| mu_Y/2, mu_Y = 4/3 - 2/l (branch datum (l, l, 6, 2));
+   d_G(l) = least d with (d|H|)^2 > 4 + 2|G| (2/15) (signature bound of Lemma lem:signatures);
+   |H| = l(l^2-1), |G| = l^6 |H|; the least value of min(d_Y, d_G) (claimed: 10, at l = 7), the genus
+   1 + |G|(2/3 - 1/l) of the Galois closure at 7, and the Hurwitz-form threshold (least d with
+   d^2 > l^5/(84(l^2-1))) for comparison.
+L  local monodromy (Lemma lem:local-monodromy), primes 7 <= l <= 61: with g_0 = [[1,1],[0,1]],
+   g_oo = [[1,3],[0,1]], g_-27 = [[1,1],[-1,0]], g_5 = -1 acting on Sym^5 F_l^2 (monomial basis):
+   (Sym^5 g - 1)^5 != 0 and (Sym^5 g - 1)^6 = 0 for g_0, g_oo; g_-27 has order 6 and
+   det(Sym^5 g_-27 - 1) != 0; Sym^5 g_5 = -1.
+S  signatures (Lemma lem:signatures): all triples 3 <= a <= b <= c <= 60 with 0 < 1 - 1/a - 1/b - 1/c < 2/15.
 X  genus >= 2 for the modular curves of the non-surjective mod-l images: Baran's formulas for
    X_0, X_sp^+, X_ns^+ and the bound 1 + (l^2-1)(l-6)/1440 - 7(l+1)/12 for exceptional images;
    the first prime from which all four are >= 2 up to 997 (the inequalities for all larger l
-   are proved by hand).
+   are proved by hand); at l = 23, 31 the three Cartan/Borel genera are >= 2 and l = 7 mod 8.
 Q  the congruence used in the certificate theorem at l (coset form): for primes l = 3 mod 4,
    7 <= l < 100000, either l = 1 mod 3 or l - 1 has a prime factor >= 5.  (Proved by hand;
    checked here.)
@@ -30,18 +39,113 @@ def legendre(a, p):
 
 
 def gonality():
-    rows, first = [], None
-    for l in range(7, 200):
+    rows, least = [], None
+    for l in range(7, 998):
         if not is_prime(l):
             continue
+        H = l * (l * l - 1)
+        G = l ** 6 * H
+        boundY = 1 + G * (Fraction(4, 3) - Fraction(2, l)) / 2
+        boundG = 4 + 2 * G * Fraction(2, 15)
+
+        def least_d(bound):
+            d = 1
+            while (d * H) ** 2 <= bound:
+                d += 1
+            return d
+        dY, dG = least_d(boundY), least_d(boundG)
         q = Fraction(l ** 5, 84 * (l * l - 1))
-        d = 1
-        while d * d <= q:
-            d += 1
-        rows.append([l, d])
-        if first is None and d >= 9:
-            first = l
-    return {"first_prime_with_dmin_ge_9": first, "dmin": rows}
+        dh = 1
+        while dh * dh <= q:
+            dh += 1
+        if l <= 61:
+            rows.append([l, dY, dG, dh])
+        least = min(dY, dG) if least is None else min(least, dY, dG)
+    G7 = 7 ** 6 * 7 * 48
+    return {"least_min_dY_dG_7_to_997": least, "rows_l_le_61_[l,dY,dG,dHurwitz]": rows,
+            "genus_galois_closure_7": str(1 + G7 * (Fraction(2, 3) - Fraction(1, 7)))}
+
+
+def sym5(g, l):
+    """Matrix of Sym^5 g on x^(5-i) y^i, g = [[a,b],[c,d]] acting by x -> a x + c y, y -> b x + d y."""
+    a, b, c, d = g[0][0], g[0][1], g[1][0], g[1][1]
+    def mul(p, r):
+        out = [0] * (len(p) + len(r) - 1)
+        for i, u in enumerate(p):
+            for j, v in enumerate(r):
+                out[i + j] = (out[i + j] + u * v) % l
+        return out
+    cols = []
+    for i in range(6):
+        poly = [1]
+        for _ in range(5 - i):
+            poly = mul(poly, [a, c])
+        for _ in range(i):
+            poly = mul(poly, [b, d])
+        cols.append(poly)
+    return [[cols[j][i] for j in range(6)] for i in range(6)]
+
+
+def matmul(A, B, l):
+    return [[sum(A[i][k] * B[k][j] for k in range(len(B))) % l for j in range(len(B[0]))]
+            for i in range(len(A))]
+
+
+def det(A, l):
+    A = [row[:] for row in A]
+    n, r = len(A), 1
+    for c in range(n):
+        p = next((i for i in range(c, n) if A[i][c] % l), None)
+        if p is None:
+            return 0
+        if p != c:
+            A[c], A[p] = A[p], A[c]
+            r = -r
+        r = r * A[c][c] % l
+        inv = pow(A[c][c], -1, l)
+        for i in range(c + 1, n):
+            f = A[i][c] * inv % l
+            A[i] = [(x - f * y) % l for x, y in zip(A[i], A[c])]
+    return r % l
+
+
+def local_orders():
+    bad = []
+    I6 = [[int(i == j) for j in range(6)] for i in range(6)]
+    for l in range(7, 62):
+        if not is_prime(l):
+            continue
+        minus = lambda M: [[(M[i][j] - I6[i][j]) % l for j in range(6)] for i in range(6)]
+        for g in ([[1, 1], [0, 1]], [[1, 3], [0, 1]]):
+            N = minus(sym5(g, l))
+            P = I6
+            powers = []
+            for _ in range(6):
+                P = matmul(P, N, l)
+                powers.append(any(any(row) for row in P))
+            if not (powers[4] and not powers[5]):
+                bad.append([l, "unipotent", g])
+        g = [[1, 1], [l - 1, 0]]
+        P, order = g, 1
+        while P != [[1, 0], [0, 1]]:
+            P = [[sum(P[i][k] * g[k][j] for k in range(2)) % l for j in range(2)] for i in range(2)]
+            order += 1
+        if order != 6 or det(minus(sym5(g, l)), l) == 0:
+            bad.append([l, "order six", order])
+        if sym5([[l - 1, 0], [0, l - 1]], l) != [[(l - 1) * I6[i][j] % l for j in range(6)] for i in range(6)]:
+            bad.append([l, "minus one"])
+    return {"failures": bad}
+
+
+def signatures():
+    out = []
+    for a in range(3, 61):
+        for b in range(a, 61):
+            for c in range(b, 61):
+                mu = 1 - Fraction(1, a) - Fraction(1, b) - Fraction(1, c)
+                if 0 < mu < Fraction(2, 15):
+                    out.append([a, b, c, str(mu)])
+    return {"triples": out}
 
 
 def genus_bounds():
@@ -60,7 +164,10 @@ def genus_bounds():
             ok_from = l
         if not good:
             ok_from = None
-    return {"all_ge_2_from_prime": ok_from, "rows_l_le_61": [r for r in rows if r[0] <= 61]}
+    small = [[r[0], min(Fraction(r[1]), Fraction(r[2]), Fraction(r[3])) >= 2, r[0] % 8 == 7]
+             for r in rows if r[0] in (23, 31)]
+    return {"all_ge_2_from_prime": ok_from, "rows_l_le_61": [r for r in rows if r[0] <= 61],
+            "l_23_31_[l,X0_Xsp_Xns_ge_2,l=7_mod_8]": small}
 
 
 def congruence():
@@ -117,7 +224,8 @@ def theorem_b():
 
 
 def main():
-    print(json.dumps({"G": gonality(), "X": genus_bounds(), "Q": congruence(), "B": theorem_b()},
+    print(json.dumps({"G": gonality(), "L": local_orders(), "S": signatures(), "X": genus_bounds(),
+                      "Q": congruence(), "B": theorem_b()},
                      sort_keys=True, separators=(",", ":")))
 
 

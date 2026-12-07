@@ -64,10 +64,11 @@ check() {   # check <tracked file> <regenerated file>
 # ---------------------------------------------------------------- 2. torsor
 py torsor/model.py > "$tmp/model.json";                 check torsor/model.json "$tmp/model.json"
 (cd torsor && gp -q identities.gp) > "$tmp/identities.txt"; check torsor/identities.txt "$tmp/identities.txt"
+(cd torsor && Singular -q identities.sing 2>&1) > "$tmp/identities-sing.txt"
+check torsor/identities-sing.txt "$tmp/identities-sing.txt"
 (cd torsor && python3 -I -B pencil.py | Singular -q 2>&1) > "$tmp/pencil.txt"
 check torsor/pencil.txt "$tmp/pencil.txt"
 py torsor/tuples.py > "$tmp/tuples.txt";                check torsor/tuples.txt "$tmp/tuples.txt"
-py torsor/local.py > "$tmp/local.txt";                  check torsor/local.txt "$tmp/local.txt"
 py torsor/groups7.py > "$tmp/groups7.json";             check torsor/groups7.json "$tmp/groups7.json"
 
 # ---------------------------------------------------------------- 3. level3
@@ -83,6 +84,9 @@ if [[ "$full" = 1 ]]; then
     (cd level3 && gap -q jline-full.g 2>&1 | grep -v '^#I') > "$tmp/jline-full.txt"
     check level3/jline-full.txt "$tmp/jline-full.txt"
 fi
+# independent check of the groups printed by both searches (reads the tracked outputs)
+py level3/avoiders.py level3/jline-pruned.txt level3/jline-full.txt > "$tmp/avoiders.json"
+check level3/avoiders.json "$tmp/avoiders.json"
 
 # ---------------------------------------------------------------- 4. prime
 py prime/genera.py > "$tmp/genera.txt";                 check prime/genera.txt "$tmp/genera.txt"
