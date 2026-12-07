@@ -241,6 +241,12 @@ any decision waiting on Tavis.
   side commit with a temporary GIT_INDEX_FILE + commit-tree + update-ref, and
   export with --source-ref that commit; the worker carries the change to main.
   Concept DOI 10.5281/zenodo.24942644 (summary updated; README badge comes with v0.2.0).
+- 2026-12-07 (standing, Tavis): no edit of any mandatory block (AI
+  disclosure, license, citation, author line) without Tavis's explicit
+  authorization; see AGENTS.md "Paper prose". Group-1 papers (attestation
+  removed) restored with his authorization: continuation-graph-rigidity
+  (mirror v0.5.0 = cd51773), m0n-forgetful-rigidity (mirror v0.4.0 = e480760),
+  higher-dim-projective-rigidity and transformation-group-rigidity (no mirror).
 - 2026-12-07 (standing, Tavis, emphatic): the AI assistance disclosure is
   the author's personal attestation, verbatim standard text. No agent
   (supervisor included) rewords, qualifies, hedges or weakens it, or tells a
