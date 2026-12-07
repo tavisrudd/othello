@@ -32,8 +32,15 @@ Decision (Tavis 2026-12-06, from notes/C1381/placement-fable.md): a new
 paper, 30-40 pp, proving the torsor in full and citing only
 sym5-griffiths-density (def:certificate, thm:certificate, lem:return,
 prop:sibling-sign, certificate at 23) plus non-author literature (Faltings,
-Chebotarev, Serre). No other self-imports. Alias and title chosen at start
-(propose; Tavis confirms). Allowed paths: papers/<alias>/ (new), notes/C1384/.
+Chebotarev, Serre). No other self-imports. Working names (supervisor + Astra, 2026-12-06; Tavis confirms
+the title at start): alias sym5-griffiths-exceptional; main result
+"exceptional-set theorem" (was Theorem C); group-theoretic core "Galois-image
+criterion" (was Theorem B); gonality result "affine monodromy gonality bound";
+programme "arithmetic amplification via Abel-Jacobi torsors". Title:
+"Abel-Jacobi Torsors and Exceptional Sets for Symmetric-Fifth Griffiths
+Groups"; if the cofinite theorem succeeds (C1383 change-of-prime route),
+"Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely
+Many Rational j-Invariants". Allowed paths: papers/<alias>/ (new), notes/C1384/.
 Gate: read papers/style-guide.md completely first; Theorems A, B, C and
 Consequence (a) with the C1381 repairs and the C1383 torsor proofs;
 claim ledger, annotation layer and verification bundle per
