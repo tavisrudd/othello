@@ -1,0 +1,20 @@
+{
+  "title": "Infinite-Dimensional Griffiths Groups of E^3 for Cofinitely Many Bounded-Degree j-Invariants",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "Proves that for every integer d >= 1, the rational Griffiths group of one-cycles on E^3 over Qbar is infinite-dimensional for all but finitely many elliptic curves E with [Q(j(E)):Q] <= d, without local valuation, sign, or Galois-image hypotheses, and gives an unconditional explicit rational example at j = 13027640977/21609 = 2353^3/(3^2 * 7^4) proved using neither Cadoret's specialisation theorem nor Serre's open image theorem.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Griffiths groups",
+    "elliptic curves",
+    "algebraic cycles",
+    "Abel-Jacobi map",
+    "Galois representations",
+    "Landen 2-isogeny"
+  ]
+}

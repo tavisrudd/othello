@@ -905,3 +905,11 @@ paper_ids = ["sym5_griffiths_level3"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "sym3-griffiths-cofinite"
+source = "papers/sym3-griffiths-cofinite"
+paper_ids = ["sym3_griffiths_cofinite"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"

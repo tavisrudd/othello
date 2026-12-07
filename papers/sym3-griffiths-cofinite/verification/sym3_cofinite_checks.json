@@ -1,0 +1,96 @@
+{
+  "explicit_t49": {
+    "D49": 6435,
+    "D49_and_1_minus_t0_ok": true,
+    "M_unramified_at_17": true,
+    "good_reduction_product_ok": true,
+    "j49": "13027640977/21609",
+    "j49_factored_ok": true,
+    "norm_identity_ok": true,
+    "square_classes_minus1_minus3_715_independent": true,
+    "t1_from_pm7_v7_equals_1": true
+  },
+  "four_torsion_and_landen": {
+    "Q0_on_curve": true,
+    "Q0_plus_T1_chord_ok": true,
+    "Q1_on_curve": true,
+    "Q1_plus_T0_chord_ok": true,
+    "Q1_plus_T0_on_curve": true,
+    "double_Q0_is_T0": true,
+    "double_Q1_is_T1": true,
+    "double_Q1_plus_T0_is_T1": true,
+    "psi_minus_s_Q1T0_is_T1": true,
+    "psi_minus_s_Q1_is_T2": true,
+    "psi_minus_s_full_curve_ok": true,
+    "psi_s_Q1T0_is_T2": true,
+    "psi_s_Q1_is_T1": true,
+    "psi_s_T0_is_T0": true,
+    "psi_s_full_curve_ok": true
+  },
+  "j1727_landen_graph_witness": {
+    "a_p": -14,
+    "cycle_length": 4,
+    "cycle_vertices": [
+      468,
+      454,
+      166,
+      242,
+      468
+    ],
+    "frob_disc": -2496,
+    "j": 1727,
+    "p0": 673,
+    "p0_mod_4": 1,
+    "r0": 468,
+    "s0": 567,
+    "scope": "illustrative finite-field Landen graph witness only; not used in proofs",
+    "u0": 454,
+    "u0_prime": 53
+  },
+  "pro17_scalar": {
+    "scalar_action_on_Sym3_minus1_ok": true
+  },
+  "projector_comparison": {
+    "P_comp_sigma23_is_minus_P_ok": true,
+    "P_equals_P_sch_on_H1_tensor3_ok": true,
+    "P_idempotent_ok": true,
+    "P_rank": 4,
+    "P_rank_is_4_ok": true
+  },
+  "quartic_and_schoen_maps": {
+    "bst_5_5_formula_match_ok": true,
+    "delta_conjugates_sigma_ok": true,
+    "delta_preserves_F_ok": true,
+    "det_x0": "-t*(t - 4)",
+    "det_x0_ok": true,
+    "det_xyz": "2*(t - 4)**2*(t - 1)",
+    "det_xyz_ok": true,
+    "eta_t_target_equation_ok": true,
+    "grad_matrix_ok": true,
+    "p_bst_homogeneous_ok": true,
+    "pi_t_equals_p_comp_delta_ok": true,
+    "pi_t_homogeneous_ok": true,
+    "schoen_curve_disc": "-16*t**2*(t - 4)**4*(t - 1)",
+    "schoen_curve_disc_ok": true,
+    "singular_t_values": [
+      0,
+      1,
+      4
+    ],
+    "varrho_t_equals_sigma23_varrho_bst_delta_ok": true
+  },
+  "sibling_cover": {
+    "disc_s2_minus_s_plus_1": -3,
+    "disc_s2_plus_s_plus_1": -3,
+    "excluded_j_ok": true,
+    "excluded_j_value": "2048/3",
+    "four_minus_u_ok": true,
+    "four_minus_up_ok": true,
+    "resultant_s2_plus_s_plus_1_and_s2_minus_s_plus_1": 4,
+    "s4_factor_ok": true,
+    "seed_u49_survives_Us": true,
+    "seed_u49_uprime": "49/48",
+    "sibling_rel_ok": true
+  },
+  "verification_boundary": "Symbolic checks verify algebraic identities (polynomial equations, coordinate compositions, discriminants, resultants, and projector matrices); geometric conclusions (basepoint-freeness, smoothness, isogeny degree, pushforward-cycle multiplicity) and imported arithmetic results are established in the manuscript text."
+}

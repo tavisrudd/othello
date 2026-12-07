@@ -425,3 +425,9 @@ id = "sym5_griffiths_level3"
 dir = "papers/sym5-griffiths-level3"
 main = "sym5_griffiths_level3.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sym3_griffiths_cofinite"
+dir = "papers/sym3-griffiths-cofinite"
+main = "sym3_griffiths_cofinite.tex"
+lane = "cubic-threefolds"
