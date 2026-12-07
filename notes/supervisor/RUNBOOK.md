@@ -232,6 +232,9 @@ any decision waiting on Tavis.
   `git tag` shows the last release after his next push run; before that, check
   the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167;
   v0.5.0 = 35fed11.
+- 2026-12-06 late: Theorem C (C1381) goes in a new paper (C1384), importing
+  only sym5-griffiths-density plus non-author literature; the mod-7 torsor is
+  proved in full there (C1383 first). Not folded into sym5-griffiths-density.
 - 2026-12-06 late: before each export, check every SHA256SUMS-listed file
   is tracked in the authority (see export-and-mirror-conventions.md); a
   worker's `.out` evidence passed the authority gate untracked (C1379).
