@@ -101,22 +101,24 @@ A \emph{modular pair} is an elliptic curve with a subgroup of order three.
 There is a coordinate \(x\) on the modular curve \(X_0(3)\), defined over
 \(\Q\), such that for \(x\) in a field \(k\) of characteristic zero with
 \(x(x-5)(x+27)\ne0\) the modular pair \((E_x,\ker\widehat\phi_x)\) has
-coordinate \(x\), its quotient being \(R_x\); in it the cusps are
-\(x=0,\infty\), the \(j\)-invariants of a pair and of its quotient are
-\(J_1(x)\) and \(J_3(x)\), and the pair \((R_x,\ker\phi_x)\) has coordinate
+coordinate \(x\), its quotient being \(R_x\), and the pair
+\((R_x,\ker\phi_x)\) has coordinate \(729/x\). In it the cusps are
+\(x=0,\infty\), and at every non-cuspidal \(x\) the \(j\)-invariants of the
+pair with coordinate \(x\) and of its quotient are \(J_1(x)\) and \(J_3(x)\),
+and the quotient with the kernel of the dual isogeny has coordinate
 \(729/x\).
 Let \(\mathcal C/k\) be an elliptic curve with
 \(J=j(\mathcal C)\ne0,1728\). Then \(x\) gives a bijection, equivariant
 under \(\Gal(\overline k/k)\), between the four subgroups of order three of
 \(\mathcal C_{\overline k}\) and the four roots of \(Q_J\), which are
-distinct. If \(J=J_3(t)\) and \(\mathcal C\) is the quotient of the
-modular pair with coordinate \(t\), the root \(729/t\) corresponds to the
-kernel of the dual isogeny, and the roots of \(g_t\) to the other three
-subgroups.
+distinct. If \(J=J_3(t)\) for a non-cuspidal \(t\) and \(\mathcal C\) is
+the quotient of the modular pair with coordinate \(t\), the root \(729/t\)
+corresponds to the kernel of the dual isogeny, and the roots of \(g_t\) to
+the other three subgroups.
 \end{lemma}
 \begin{proof}
-\emph{The coordinate.} This part is~\cite[Lemma~3.4]{RuddTower}, with its
-proof. The modular curve \(X_0(3)\) is a complete nonsingular curve over
+\emph{The coordinate.} This part follows~\cite[Lemma~3.4]{RuddTower}; the
+Fricke step is argued here by pole orders. The modular curve \(X_0(3)\) is a complete nonsingular curve over
 \(\Q\)~\cite[\S7, p.~95]{MilneMF}, and its open part \(Y_0(3)\) solves the
 moduli problem of modular pairs as a coarse moduli variety: a family of
 pairs over a \(\Q\)-scheme defines a morphism to it, and its points over an
@@ -140,17 +142,30 @@ cusps, and only the displayed models degenerate there. The quotient of the
 pair with coordinate \(x\) is \(R_x\), with \(j\)-invariant \(J_3(x)\).
 
 The family of pairs \((R_x,\ker\phi_x)\) over \(U\) likewise defines a
-morphism \(w:\mathbf P^1\to\mathbf P^1\), in the coordinate \(x\), with
-\(J_1\circ w=j(R_x)=J_3\) and \(J_3\circ w=j(R_x/\ker\phi_x)=J_1\). As
-\(J_1\) and \(J_3\) have degree four, \(w\) has degree one. It carries the
+morphism \(w_3:\mathbf P^1\to\mathbf P^1\), in the coordinate \(x\), with
+\(J_1\circ w_3=j(R_x)=J_3\) and \(J_3\circ w_3=j(R_x/\ker\phi_x)=J_1\). As
+\(J_1\) and \(J_3\) have degree four, \(w_3\) has degree one. It carries the
 poles of \(J_3\) to poles of \(J_1\) with the same order, as it is an
 automorphism; \(J_3\) has a pole of order three at \(\infty\) and a simple
 pole at \(0\), and \(J_1\) a pole of order three at \(0\) and a simple pole
-at \(\infty\); so \(w(\infty)=0\) and \(w(0)=\infty\), and \(w(x)=c/x\) with
+at \(\infty\); so \(w_3(\infty)=0\) and \(w_3(0)=\infty\), and \(w_3(x)=c/x\) with
 \(c\in\Q^\times\). The zeros of \(J_1(c/x)\) are \(-c/27\) and the triple
 zero \(-c/243\), and those of \(J_3(x)\) are \(-27\) and the triple zero
 \(-3\); so \(c=729\), in agreement with the Fricke identity
 \(J_1(729/x)=J_3(x)\).
+
+\emph{All non-cuspidal points.} The map \((\mathcal C_0,C)\mapsto
+(\mathcal C_0/C,\mathcal C_0[3]/C)\) is a natural transformation of the moduli
+problem of modular pairs, so by the coarse moduli property it induces a
+morphism \(Y_0(3)\to Y_0(3)\) over \(\Q\). On the dense open set \(U\) it
+agrees with \(x\mapsto729/x\), as \(\widehat\phi_x\) identifies
+\((E_x/\ker\widehat\phi_x,E_x[3]/\ker\widehat\phi_x)\) with
+\((R_x,\ker\phi_x)\); as \(Y_0(3)\) is separated and reduced, it equals
+\(x\mapsto729/x\) everywhere, including at \(x=5\) and \(x=-27\). So the
+quotient of the pair with coordinate \(x\), together with the kernel of the
+dual isogeny, has coordinate \(729/x\), and the \(j\)-invariant of the
+quotient is \(J_1(729/x)=J_3(x)\), at every non-cuspidal \(x\). The
+\(j\)-invariant of the pair itself is \(J_1(x)\), as \(j\circ\mu=J_1\).
 
 \emph{The subgroups.} Let \(\mathcal C/k\) have \(J\ne0,1728\). The pairs
 \((\mathcal C,C)\) for the four subgroups \(C\) of order three are not
@@ -162,12 +177,11 @@ and \(Q_J(0)=3^{18}\ne0\); so they are its four roots, distinct, in
 agreement with~\eqref{eq:disc-quartic}. As the coordinate is defined over
 \(\Q\), \(\sigma\in\Gal(\overline k/k)\) carries the coordinate of
 \((\mathcal C,C)\) to that of \((\mathcal C,\sigma C)\). If \(\mathcal C\)
-is the quotient \(E_t/\ker\widehat\phi_t\) of the pair with coordinate
-\(t\), the kernel of the dual isogeny is \(E_t[3]/\ker\widehat\phi_t\), and
-\(\widehat\phi_t\) identifies \((\mathcal C,E_t[3]/\ker\widehat\phi_t)\)
-with \((R_t,\ker\phi_t)\), which has coordinate \(729/t\); the other three
-roots of
-\(Q_{J_3(t)}\) are the roots of \(g_t\).
+is the quotient \(\mathcal C_0/C_0\) of the pair \((\mathcal C_0,C_0)\)
+with coordinate \(t\), the kernel of the dual isogeny is
+\(\mathcal C_0[3]/C_0\), and the pair \((\mathcal C,\mathcal C_0[3]/C_0)\)
+has coordinate \(729/t\) by the previous paragraph; the other three roots
+of \(Q_{J_3(t)}\) are the roots of \(g_t\).
 \end{proof}
 
 In the rest of this section \(p\) is a prime with \(p\ge5\), \(p\ne7\)
@@ -231,8 +245,11 @@ Let \(\mathcal T_p\) be the set of \(x\in\F_p\setminus\{0,-27\}\) such
 that \(\overline Q_{J_3(x)}\) is squarefree with exactly two roots in
 \(\F_p\), and for \(x\in\mathcal T_p\) let \(f(x)\) be the root other than
 \(729/x\). The set \(\mathcal T_p\) may contain \(5\), where the model
-\(R_5\) is singular; the statements that use a residue of
-\(\mathcal T_p\) as the residue of a parameter exclude \(5\) explicitly.
+\(R_5\) is singular; this is not excluded in general. The cycles of the two
+certificates exhibited below, \(\{9,1,13\}\) at \(23\) and
+\(\{40,33,43,29,31,23\}\) at \(47\), do not contain \(5\), and the
+statements that use a residue of \(\mathcal T_p\) as the residue of a
+parameter exclude \(5\) explicitly.
 
 \begin{proposition}\label{prop:tower-at-p}\coverage{absent}\uses{lem:local-tower,lem:moduli}
 Suppose that \(R_{\bar t}\) has trace \(a\) satisfying \((\mathrm T)\).
@@ -498,11 +515,7 @@ outside \(\F_p\) satisfy
  \#R_{\bar s}(\F_{p^2})=p^2+1+(a^2-2p).
 \end{equation}
 Then there is \(\eta\in N\) with \(\varepsilon_m(\eta)=1\) and
-\(\varepsilon_m^\sigma(\eta)=-1\). The trace \(a^2-2p\) is nonzero, as
-\(2p\) is not a square, and this is what makes the local character at the
-siblings nontrivial. Only \(a^2\) enters, so \(a\) may be
-replaced by the trace of any curve \(\F_p\)-isogenous to a quadratic twist
-of \(R_{\bar t}\).
+\(\varepsilon_m^\sigma(\eta)=-1\).
 \end{lemma}
 \begin{proof}
 Let \(L_1\) be a finite extension of \(\Q_p\) with residue field \(\F_q\),
@@ -546,6 +559,11 @@ local character is the nontrivial unramified character of \(\Q_{p^2}\),
 and \(\mathrm{Fr}^2\) induces its Frobenius, so
 \(\varepsilon_m^\sigma(\eta)=(-1)^{3^{c+n-1}}=-1\).
 \end{proof}
+
+The trace \(a^2-2p\) is nonzero because \(2p\) is not a square, and this is
+what makes the local character at the siblings nontrivial. Only \(a^2\)
+enters, so \(a\) may be replaced by the trace of any curve
+\(\F_p\)-isogenous to a quadratic twist of \(R_{\bar t}\).
 
 \subsection{The return lemma}
 

@@ -5,7 +5,10 @@ rational, and the residue \(40\) at \(47\), whose markings are conjugate.
 With the geometric conditions this gives the certificate at \(23\) in the
 form in which the paper uses it, the first part of~\eqref{eq:C23} and the
 nonvanishing~\eqref{eq:loc23}, and the certificate \((47,40)\) of
-Proposition~\ref{prop:certificate-47}.
+Proposition~\ref{prop:certificate-47}. A first reading may retain the
+functional~\eqref{eq:cert-theta}, the identity~\eqref{eq:cert-system}
+between fixed-line sums and quintuple products, and
+formula~\eqref{eq:cert-value}.
 
 \begin{theorem}\label{thm:cert23}\coverage{absent}\uses{prop:cert-computation,lem:cert-value,lem:cert-fixed,lem:cert-edge}\evidence{census23,certificate23}
 \begin{enumerate}
@@ -99,9 +102,6 @@ statements of Propositions~\ref{prop:cert-computation}
 and~\ref{prop:cert-computation-47}, each with the program that certifies
 it.
 
-A first reading may retain the functional~\eqref{eq:cert-theta}, the
-identity~\eqref{eq:cert-system} between fixed-line sums and quintuple
-products, and formula~\eqref{eq:cert-value}.
 
 \subsection{Setting and the test class}\label{subsec:cert-setting}
 Throughout, \(p\ge5\) is a prime with \(p\ne7\) and \(p\not\equiv1\pmod7\),
@@ -286,10 +286,14 @@ cohomology under extension of algebraically closed fields, and the
 comparison theorem, \(H^*(S_{\bar k},\Z_7)\) is \(H^*(S_\C,\Z)\otimes\Z_7\),
 compatibly with cup products, traces, the action of \(A_5\) and the maps
 \(f_{ij}^*\). The group \(H_1(S_\C,\Z)\) is torsion-free~\cite{Collino}
-(see~\cite[\S3, proof of Corollary~3]{BeauvillePi1}),
-so \(H^2\) and \(H^3\) are, and the cohomology with coefficients \(\F_7\)
-is the reduction of the integral one; this is where torsion-freeness is
-essential.
+(see~\cite[\S3, proof of Corollary~3]{BeauvillePi1}). By the universal
+coefficient theorem the torsion of \(H^2(S_\C,\Z)\) is that of
+\(H_1(S_\C,\Z)\), and by Poincar\'e duality on the compact oriented real
+fourfold \(S_\C\), \(H^3(S_\C,\Z)\simeq H_1(S_\C,\Z)\); the groups
+\(H^0\), \(H^1\) and \(H^4\simeq H_0\) are torsion-free in any case. So the
+integral cohomology of \(S_\C\) is torsion-free, and by the universal
+coefficient theorem again the cohomology with coefficients \(\F_7\) is its
+reduction modulo seven; this is where torsion-freeness is essential.
 
 Trivialize \(\mu_7\) over \(\bar k\) and lift \(\bar x,\bar y\) to a basis
 \(\tilde x,\tilde y\) of \(H^1(R_{\bar k},\Z_7)\) with
@@ -637,7 +641,55 @@ at \(23\) and three at \(47\). With the cubics, the maps \(hF\) and
 \(gF\), the class representatives and the homomorphism \(\chi\) fixed
 above, these vectors are determined, so their recomputation by an
 enumeration independent of both programs is a well-posed finite task, and
-the printed tables are what it would be compared with.
+the printed tables are what it would be compared with. The fixed lines
+themselves, with their edge values, are published with the verification
+package (Appendix~\ref{app:evidence}), so that membership, fixedness and the
+values can be checked line by line without an enumeration.
+
+\paragraph{Errors common to the implementations.}
+The implementations share the defining formulas: the cubics, the recipe for
+\(f_{45}\), the map \(\rho_s\), the labels and the action of \(A_5\), the
+class representatives and \(\chi\). An error in these would be common to
+all of them and invisible to their agreement. The following checks test the
+formulas themselves.
+\begin{enumerate}
+\item[(i)] Wherever several expressions \(f_{45}(g^{-1}L)\),
+  \(-f_{45}(g'^{-1}L)\) of \(f_{i5}(L)\) are defined they agree
+  (\(39{,}921\) and \(39{,}924\) comparisons at \(23\), and every defined
+  pair at \(47\)). The expressions evaluate the recipe at different lines and
+  with both orientations, so this excludes errors in the recipe or in
+  \(\rho_s\) that break the equivariance or the antisymmetry of
+  Lemma~\ref{lem:cert-edge}(3).
+\item[(ii)] At \(23\) the rows at \(s=3\) and \(s=-3\) are computed
+  separately and satisfy the swap relation with \(\varepsilon=-1\) for every
+  odd \(\gamma\) and every \(h\) (Remark~\ref{rem:cert-table}). It relates
+  rows that look different, and excludes errors in the dependence of the
+  cubic, the recipe or \(\rho_s\) on the marking that are incompatible with
+  the isomorphisms \(S_{-3}\to S_3\).
+\item[(iii)] At \(47\) the relation \(F(f_{i5}(L))=-f_{g(i)g(5)}(L)\) holds at
+  every fixed line and every \(i\) (\(32{,}657\) instances). It compares the
+  recipe at \(\bar s\) with the recipe at \(\bar s^p=-\bar s\) and excludes the
+  same kind of error for conjugate markings.
+\item[(iv)] At \(23\) the vectors have the shapes that the extension of
+  \(\sigma\) requires and satisfy \(r_1+3r_2+3r_3+3r_4=0\), which solvability
+  requires; a change of one entry of the vector of \(h_2\), \(h_5\) or
+  \(h_5'\) violates one of these.
+\item[(v)] The identities checked in Appendix~\ref{app:evidence} show
+  symbolically that the recipe lands on \(R_t\) and that \(\Phi_s\) has the
+  stated leading coefficient; this excludes errors in \(\rho_s\) and in the
+  model.
+\end{enumerate}
+The Lefschetz numbers confirm the lists of lines, and so the cubics and their
+twisted forms, but not the edge values. An error that composes every edge map
+with one endomorphism \(\alpha\) of \(R\) over \(k\) passes all five checks;
+it multiplies every \(\chi(\sigma_{h,i})\), and \(N\), by the scalar by
+which \(\alpha\) acts on the line \(R(k)/7R(k)\), so it cannot turn
+\(N=0\) into \(N\ne0\). At \(23\) neither solvability nor~(iv) sees the
+entry \(r_5\) of the vector \((r_5,r_5,r_5,0,0)\) of \(h_3\). The value
+depends on it: \(N_s=1+3r_5\) at both markings (Appendix~\ref{app:evidence}),
+so \(N_s\ne0\) for the printed \(r_5=6\) and also for \(r_5=0\), and
+\(N_s=0\) only for \(r_5=2\). The entry \(r_5\) is tested by the agreement
+of the two enumerations and, between the two markings, by~(ii).
 
 \begin{remark}\label{rem:cert-table}
 \emph{The value in a basis.} Identify \(W_x\) and \(W_y\) with

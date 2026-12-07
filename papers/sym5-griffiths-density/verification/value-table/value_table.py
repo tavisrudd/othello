@@ -22,6 +22,8 @@ Input: only the printed tables of the propositions on the finite computations at
    implementation could plausibly get wrong: g or g^-1 in tau_g, p or p^-1 as the scalar on
    W_y (the Frobenius eigenvalue on y), and hg or gh in b_{g,i}; it records N, or that the
    300 equations become unsolvable.  Reversing the sign of D multiplies N by -1.
+5. at 23, recomputes N with the entry r of the h3 vector (r, r, r, 0, 0) replaced by each
+   r in F_7 (solvability does not depend on r): N = 1 + 3r at both markings, zero only for r = 2.
 
 Run with --check to compare with value-table.json.
 
@@ -516,6 +518,10 @@ def main():
     out["p23_b_equal_at_both_markings"] = bs[3] == bs[-3]
     out["p47"], _, _ = certificate(47, table47, ODD, ODD)
     out["swap_23"] = swap_check(fulls[3], fulls[-3])
+    # solvability does not see the entry r of the h3 vector (r, r, r, 0, 0): N as a function of r
+    out["p23_N_by_h3_entry"] = {
+        "s%+d" % s: [certificate(23, {**table23[s], h3: (r, r, r, 0, 0)}, A5, A5)[0]["N"]
+                      for r in range(P7)] for s in (3, -3)}
     out["conventions"] = {"p23_s+3": variants(23, table23[3], A5, A5),
                           "p23_s-3": variants(23, table23[-3], A5, A5),
                           "p47": variants(47, table47, ODD, ODD)}

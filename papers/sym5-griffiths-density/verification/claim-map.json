@@ -378,7 +378,7 @@
       "moduli"
     ],
     "kind": "lemma",
-    "statement_sha256": "ac32b2615f14ef1bef29a39be4e874b8ea24e1c762da099f765f92bb4e0c778d",
+    "statement_sha256": "e0b3e9149e2ce0aa9865ab2467e4d0611595b3cf9048d243c4cdf69265c39854",
     "uses": []
   },
   "lem:regular": {
@@ -421,7 +421,7 @@
       "nos"
     ],
     "kind": "lemma",
-    "statement_sha256": "f72b7601d0a0535d3cd0c8cb40ff820fac987fd51eafa39c029da73db6e6a0ed",
+    "statement_sha256": "5bdac018961b2b8390ba2414d78e4e788e43c7b80c64f3e3f26fe6e40172d294",
     "uses": [
       "lem:regular",
       "prop:tower-at-p"
@@ -752,7 +752,7 @@
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "feb92d7a0cbc30a63db955f201f5b9928a525940651e144f07c4fa8e278d77a8",
+    "statement_sha256": "6cc22184802b9c49f99736232f1e9eab7c6078722aa53b2a65da1b845ca277dc",
     "uses": [
       "thm:family",
       "prop:certificate-47",
@@ -771,7 +771,7 @@
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "d4db5ea090fd5535e284aa3c131a01e07c5c213d3237fe744f9e9a986c5952cd",
+    "statement_sha256": "02fe785f4ef96acbb332a8af129132d9f6d4e753d02638dd40e9c988021383f2",
     "uses": [
       "prop:certificate-23",
       "thm:certificate"
@@ -850,7 +850,7 @@
       "chebotarev"
     ],
     "kind": "theorem",
-    "statement_sha256": "dffe0628ed204ff96f0b70fad7828e279f2d7d1dbf47445b422f5ba41ebbea3e",
+    "statement_sha256": "761b95b5a66662c423a62e62597440e564d446622644e400bc402fe6daca2cef",
     "uses": [
       "thm:relative",
       "lem:loc-gal",

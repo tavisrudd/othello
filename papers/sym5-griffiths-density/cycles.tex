@@ -28,7 +28,7 @@ Symbol & Meaning & Where\\
 \(b,\Q_b\) & \(\cl(B)\bmod7\) and the field cut out by it & \S\ref{sec:chebotarev}\\
 \bottomrule
 \end{tabular}
-\caption{Principal notation. In Appendix~\ref{app:certificate}, \(k=\F_p\), \(F\) is the \(p\)-power map on coordinates, which is the Frobenius endomorphism of \(R=R_{\bar w}\), and \(x,y\) are classes on \(R\). Some letters also have a local meaning: \(s\) is a root of \(Q_J\) outside \(\F_p\) in Proposition~\ref{prop:sibling-sign}; \(\mu\) is the scaling \((X,Y)\mapsto(\mu^2X,\mu^3Y)\) in its proof and the group law in Appendix~\ref{app:certificate}; \(\iota\) is an isomorphism of curves in that proof and an involution of the labels in Appendix~\ref{app:fano}; \(\delta\) is the arithmetic diagonal class in Appendix~\ref{app:certificate}, and \(\delta_{ij}\) the Kronecker symbol; \(\sigma\) is the element of Lemma~\ref{lem:regular}, \(\sigma_1,\sigma_2\) are local sections in the proof of Lemma~\ref{lem:integral-model}, and \(\sigma_{h,i}\) are the fixed-line sums of Appendix~\ref{app:certificate}. The letter \(\ell_0\) is always the base line; the auxiliary prime of Setup~\ref{setup:propagation} is \(\ell'\), and the basis of invariant forms in Appendix~\ref{app:certificate} is \(\mathsf l_0,\mathsf l_1,\mathsf l_2\). Besides the transport characters \(\varepsilon_m\), \(\varepsilon\) denotes the sign of the swap relation in Appendix~\ref{app:certificate}.}
+\caption{Principal notation. In Appendix~\ref{app:certificate}, \(k=\F_p\), \(F\) is the \(p\)-power map on coordinates, which is the Frobenius endomorphism of \(R=R_{\bar w}\), and \(x,y\) are classes on \(R\). Some letters also have a local meaning: \(s\) is a root of \(Q_J\) outside \(\F_p\) in Proposition~\ref{prop:sibling-sign}; \(\mu\) is the scaling \((X,Y)\mapsto(\mu^2X,\mu^3Y)\) in its proof and the group law in Appendix~\ref{app:certificate}; \(\iota\) is an isomorphism of curves in that proof and an involution of the labels in Appendix~\ref{app:fano}; \(\delta\) is the arithmetic diagonal class in Appendix~\ref{app:certificate}, and \(\delta_{ij}\) the Kronecker symbol; \(\sigma\) is the element of Lemma~\ref{lem:regular}, \(\sigma_1,\sigma_2\) are local sections in the proof of Lemma~\ref{lem:integral-model}, and \(\sigma_{h,i}\) are the fixed-line sums of Appendix~\ref{app:certificate}. The letter \(\ell_0\) is always the base line; the auxiliary prime of Setup~\ref{setup:propagation} is \(\ell'\), and the basis of invariant forms in Appendix~\ref{app:certificate} is \(\mathsf l_0,\mathsf l_1,\mathsf l_2\). Besides the transport characters \(\varepsilon_m\), \(\varepsilon\) denotes the sign of the swap relation in Appendix~\ref{app:certificate}. Further local meanings, each confined to the place named: \(F\) is a number field in the theorems and the \(p\)-power map in Appendix~\ref{app:certificate}; \(f\) is the forward map of Section~\ref{subsec:towers}, a rational function in Section~\ref{subsec:families} and Theorem~\ref{thm:relative-intro}, and \(f_{ij}\) are the edge maps; \(G,H\) are the groups of Setup~\ref{setup:global} and the numerator and denominator of \(f\) in Theorem~\ref{thm:relative-intro}; \(v\) is a place in the theorems on curves over number fields and the parameter in the theorems on families \(j=f(v)\); \(w\) is the parameter \(-729/11\) and also a coordinate in Appendix~\ref{app:fano}; \(S\) is a Fano surface and, in Section~\ref{sec:chebotarev}, a finite set of primes; \(c\) is the level of Setup~\ref{setup:global}, and \(c_s\) the integer of Lemma~\ref{lem:cert-degree}; \(P\) is a point, \(P_j\) a polynomial in Section~\ref{sec:twenty-three}, and \(P(E)\) a \(4\)-form in Appendix~\ref{app:certificate}.}
 \label{tab:notation}
 \end{table}
 
@@ -86,11 +86,17 @@ characteristic zero and \(Y=\Pi Y\) a codimension-three cycle on \(R^5\).
 Then \(([-1]^{\times5})_*Y=-Y\) in \(\mathrm{CH}^3(R^5)\otimes\Z_{(7)}\).
 \end{lemma}
 \begin{proof}
-On \(R\times R\) the divisor
-\(\Gamma_{[-1]}+\Delta_R-2(O\times R)-2(R\times O)\) restricts to the
-principal divisor \((-x)+(x)-2(O)\) on each \(R\times\{x\}\) and to zero on
-\(\{O\}\times R\), so it is principal by the seesaw
-theorem~\cite[Theorem~5.16]{MilneAV}, applied over the second factor. Hence the correspondence
+On \(R\times R\) let \(\mathcal M\) be the line bundle of the divisor
+\(\Gamma_{[-1]}+\Delta_R-2(O\times R)-2(R\times O)\). Its restriction to
+\(R\times\{x\}\) is the bundle of the principal divisor \((-x)+(x)-2(O)\)
+(for \(x=O\) the bundle of \(R\times O\) restricts to its normal bundle,
+which is trivial). Its restriction to \(\{O\}\times R\) is trivial:
+\(\Gamma_{[-1]}\), \(\Delta_R\) and \(R\times O\) meet \(\{O\}\times R\)
+transversally in \((O,O)\), and the bundle of \(O\times R\) restricts to the
+normal bundle of \(\{O\}\times R\), which is trivial; so the restriction is
+the bundle of \((O)+(O)-2(O)=0\). By the seesaw
+theorem~\cite[Theorem~5.16]{MilneAV}, applied over the second factor,
+\(\mathcal M\) is trivial, and the divisor is principal. Hence the correspondence
 \(\Gamma_{[-1]}\circ\pi_1=\Gamma_{[-1]}-O\times R-R\times O\) equals
 \(-\pi_1\). As \([-1]^{\times5}\) commutes with permutations,
 \(\Gamma_{[-1]^{\times5}}\circ\Pi=-\Pi\), so
@@ -226,10 +232,16 @@ vanishes only at \(t=0\) and \(t=5\). For such \(s\) the edge maps
  Z_s=\Pi\bigl((f_s^\flat)_*[S_s]-[-1]_*(f_s^\flat)_*[S_s]\bigr),\qquad
  f_s^\flat=(f_{05},f_{15},f_{25},f_{35},f_{45})-(f_{05},\ldots,f_{45})(\ell_0),
 \]
-on \(R_t^5\) are defined (Appendix~\ref{app:fano}). The \emph{direct cycle}
-is the half trace \(X_t=\tfrac12\tr_*Z_s\) from the marking algebra
-\(k[s]/(s^2-t)\); if \(t\) is a square in \(k\),
-\(X_t=\tfrac12(Z_s+Z_{-s})\). It is homologically trivial with
+on \(R_t^5\) are defined (Appendix~\ref{app:fano}). The construction is
+polynomial in \(s\), so it defines \(Z_s\) on \(R^5_t\) over the
+\emph{marking algebra} \(k[s]/(s^2-t)\), which is \(k\times k\) or a
+quadratic field. The \emph{half trace} \(\tfrac12\tr_*\) is half the
+pushforward of cycles along the finite morphism
+\(R^5_t\times_k\operatorname{Spec}k[s]/(s^2-t)\to R^5_t\) of degree two,
+and the \emph{direct cycle} of \(t\) is \(X_t=\tfrac12\tr_*Z_s\); if \(t\) is
+a square in \(k\), \(X_t=\tfrac12(Z_s+Z_{-s})\). It is attached to \(t\)
+itself, and the cycles of Theorem~\ref{thm:certificate} are its transports
+along isogenies. It is homologically trivial with
 \(\Pi X_t=X_t\) and \(\cl(X_t)\in H^1(k,T_{R_t})\)
 (Lemma~\ref{lem:fano-projector}). The same recipe over a finite field
 defines \(\bar X_{\bar t}\) at a good residue:
@@ -246,7 +258,9 @@ of \(\mathcal V_{\bar s}\) over \(k_{\bar w}\) is nonempty. The markings
 \emph{conjugate} otherwise, when \(k_{\bar w}=\F_{p^2}\) and the Frobenius
 of \(\F_{p^2}\) exchanges them. For a good residue, \(f_{45}\) on the
 Fano surface over \(k_{\bar w}\) is the morphism extending the recipe of
-Section~\ref{subsec:fano-recipe}, \(f_{ij}=f_{45}\circ g^{-1}\) as in
+Section~\ref{subsec:fano-recipe}, which exists
+by~\cite[Theorem~3.2]{MilneAV} because the Fano surface of a smooth cubic
+threefold is smooth~\cite[(1.12)]{AltmanKleiman}; \(f_{ij}=f_{45}\circ g^{-1}\) as in
 characteristic zero, and \(\bar X_{\bar w}=\tfrac12\tr_*\bar Z_{\bar s}\) on
 \(R_{\bar w}^5\) is the half trace from the marking algebra
 \(\F_p[X]/(X^2-\bar w)\).
@@ -257,8 +271,8 @@ for rational markings, and \(\tfrac12\pi_*\bar Z_{\bar s}\) for conjugate
 ones, where \(\pi\colon R^5_{\bar w,\F_{p^2}}\to R^5_{\bar w}\) is the
 projection. As in characteristic zero, \(\bar w(\bar w-5)\ne0\) makes the
 leading coefficient and the constant term of \(\Phi_{\bar s}\) nonzero.
-That \(f_{45}\) extends to a morphism is part of
-Lemma~\ref{lem:integral-model}.
+Lemma~\ref{lem:integral-model} identifies \(f_{45}\) with the reduction of
+the edge map of a lift.
 
 Let \(E_0\) be the curve \(176\mathrm{c}2\) (LMFDB label
 \(176.\mathrm a1\)), \(y^2=x^3-x^2-77x+289\), without complex
@@ -325,14 +339,14 @@ its usual action, which commutes with the cycle class. Hence
 \(\cl(Y)\) on \(X_K\) and to \(\cl(\overline Y)\) on \(X_k\).
 
 \emph{Comparison of the spectral sequences.} The sheaves
-\(R^bg_*\Lambda(3)\) are locally constant \cite[Exp.~XVI]{SGA4}, so they
+\(R^bg_*\Lambda(3)\) are locally constant \cite[Exp.~XVI, Corollaire~2.2]{SGA4}, so they
 are \(G_k\)-modules \(M_b=H^b(X_{\overline k},\Lambda(3))\), and their
 restriction to \(\operatorname{Spec}K\) is \(M_b\) with \(G_K\) acting
 through \(G_K\to G_k\); this identifies \(M_b\) with
 \(H^b(X_{\overline K},\Lambda(3))\). Since \(\mathcal O\) is henselian,
 \(H^a(S,R^bg_*\Lambda(3))=H^a(k,M_b)\) and
 \(H^n(X,\Lambda(3))=H^n(X_k,\Lambda(3))\) by proper base change
-\cite[Exp.~XII, \S5]{SGA4}. The Leray spectral sequence of \(g\) thus maps
+\cite[Exp.~XII, Corollaire~5.5(iii)]{SGA4}. The Leray spectral sequence of \(g\) thus maps
 isomorphically to the Hochschild--Serre spectral sequence of \(X_k\), and
 maps to that of \(X_K\) by inflation \(H^a(k,M_b)\to H^a(K,M_b)\) on
 \(E_2\)-terms. The projector acts on all three spectral sequences

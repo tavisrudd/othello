@@ -41,8 +41,11 @@ logarithm tables (the table construction also checks that X visits every nonzero
 once).  F_{q^{2n}} = F_{q^n}[z]/(z^2 - X), X being a nonsquare; square roots of elements of
 F_{q^n} are read from the parity of the logarithm and lie in F_{q^n} or F_{q^n} z.  All
 arithmetic is exact.  Output: canonical JSON (sorted keys, indent 1) on stdout.
-`--check` regenerates in memory and compares byte-for-byte with fixed-lines.json next to this
-script.  Any internal inconsistency raises and exits nonzero.
+`--lines` writes instead the list of every fixed line with its five edge values f_i5(L) (format
+in DATA_HEADER below), stored gzip-compressed as fixed-lines-data.txt.gz.
+`--check` regenerates both in memory and compares byte-for-byte with fixed-lines.json and with
+the decompressed fixed-lines-data.txt.gz next to this script.  Any internal inconsistency raises
+and exits nonzero.
 
 The only randomness is a generator with the fixed seed 20261206, used to choose points for
 spot checks of the coordinate identities and of the evaluation tables; the enumeration itself is
@@ -51,6 +54,7 @@ exhaustive, and the output does not depend on the seed.
 Python 3 standard library only.  Run as `python3 -I -B enumerate.py > fixed-lines.json`.
 """
 
+import gzip
 import json
 import os
 import random
@@ -861,6 +865,17 @@ def run_case(md, hname, h, A5, O, rng, incidence=False):
     for key, gl in gpairs.items():
         require(len(gl) == 2, "two g per ordered pair")
     sigma = [None] * 5
+    records = []
+
+    def enc_elt(a):
+        return 0 if a == F.Z else F.exp[a]
+
+    def enc_pt(P):
+        if P is None:
+            return "O"
+        require(P[0][1] == F.Z and P[1][1] == F.Z, "edge value not over F_{q^n}")
+        return "%d,%d" % (enc_elt(P[0][0]), enc_elt(P[1][0]))
+
     routes = {"direct_f_i5": 0, "negated_f_5i": 0, "chain_f_ij_plus_f_j5": 0}
     comparisons = 0
     mismatches = 0
@@ -893,6 +908,7 @@ def run_case(md, hname, h, A5, O, rng, incidence=False):
             ng = [E.neg(f45g(g)[0]) for g in gpairs[(j, i)] if f45g(g) is not None]
             return pos, ng
 
+        line_vals, line_routes = [], ""
         for i in range(5):
             pos, ng = direct(i, 5)
             vals = pos + ng
@@ -902,9 +918,11 @@ def run_case(md, hname, h, A5, O, rng, incidence=False):
             if pos:
                 val = pos[0]
                 routes["direct_f_i5"] += 1
+                line_routes += "d"
             elif ng:
                 val = ng[0]
                 routes["negated_f_5i"] += 1
+                line_routes += "n"
             else:
                 val = "undef"
                 for j in range(6):
@@ -919,7 +937,11 @@ def run_case(md, hname, h, A5, O, rng, incidence=False):
                         break
                 require(val != "undef", "f_i5 undefined by every route")
                 routes["chain_f_ij_plus_f_j5"] += 1
+                line_routes += "c"
             sigma[i] = E.add(sigma[i], val)
+            line_vals.append(enc_pt(val))
+        records.append("%s %s %s %s" % (",".join(map(str, P)), ",".join(map(str, Q)),
+                                        " ".join(line_vals), line_routes))
     # rationality and chi
     A = md['A']
     G7 = (5, 14)
@@ -948,7 +970,14 @@ def run_case(md, hname, h, A5, O, rng, incidence=False):
         "twisted_cubic_monomials": len(G),
     }
     require(mismatches == 0, "direct expressions for f_i5 disagree (%d mismatches)" % mismatches)
-    return out, inc_open
+    block = ["case s=%d h=%s n=%d modulus=%s lines=%d" % (
+        md['s'], out["h_one_line"], n, ",".join(map(str, F.modulus)), len(lines))]
+    for k in range(5):
+        block.append("basis " + ",".join(str(enc_elt(x)) for x in b[k]))
+    block.extend(records)
+    block.append("sigma " + " ".join("O" if S is None else "%d,%d" % tuple(S) for S in sig_out)
+                 + " chi " + ",".join(map(str, chis)))
+    return out, inc_open, "\n".join(block) + "\n"
 
 
 EXPECTED_COUNTS = {"identity": 375, "h2": 555, "h5": 530, "h5p": 530, "h3": 588}
@@ -972,6 +1001,7 @@ def compute():
     require(ec_mul_p(7, (5, 14), 21) is None and ec_mul_p(1, (5, 14), 21) is not None,
             "(5,14) does not have order 7")
     result["R9_points_over_F23"] = npts
+    data = [DATA_HEADER]
     expected_phi = {3: [2, 12, 6, 21], -3: [15, 1, 2, 8]}
     expected_theta = {3: 3, -3: 10}
     for s in (3, -3):
@@ -993,7 +1023,8 @@ def compute():
         for hname, ol in CLASSES:
             h = tuple(int(ch) for ch in ol)
             require(h in A5set, "h not in A5: " + ol)
-            case, inc = run_case(md, hname, h, A5, O, rng, incidence=(hname == "identity"))
+            case, inc, block = run_case(md, hname, h, A5, O, rng, incidence=(hname == "identity"))
+            data.append(block)
             case["expected_fixed_lines"] = EXPECTED_COUNTS[hname]
             case["count_matches_expected"] = case["fixed_lines"] == EXPECTED_COUNTS[hname]
             if not case["count_matches_expected"]:
@@ -1007,26 +1038,59 @@ def compute():
     result["warnings"] = warnings
     for wmsg in warnings:
         print("WARNING: " + wmsg, file=sys.stderr)
-    return json.dumps(result, sort_keys=True, indent=1) + "\n"
+    return json.dumps(result, sort_keys=True, indent=1) + "\n", "".join(data)
+
+
+DATA_HEADER = """\
+# Fixed lines of hF on the Fano surfaces S_s over F_23 (s = 3, -3, t = 9) with their edge values.
+# Generated by enumerate.py (python3 -I -B enumerate.py --lines | gzip -n -9); checked by
+# enumerate.py --check, which regenerates this text and compares it with the decompressed file.
+# Conventions are those of enumerate.py and of the appendix on local classes.
+#
+# Field elements.  F_{23^n} = F_23[X]/(modulus), modulus listed low to high; an element
+# c_0 + c_1 X + ... + c_{n-1} X^{n-1} is written as the integer c_0 + 23 c_1 + ... + 23^{n-1} c_{n-1}.
+#
+# Blocks.  "case s=S h=H n=N modulus=M lines=K" opens the block of the class representative h
+# (one-line form: images of the labels 0..5; labels = points inf,0,1,4,2,3 of P^1(F_5)), of
+# order n.  The next five lines "basis ..." give b_0..b_4, each a vector of six elements of
+# F_{23^n} (coordinates v_0..v_5 of F^6): an F_23-basis of {v : sum v_i = 0, v_{h(i)} = v_i^23}.
+# A point y in F_23^5 stands for sum_k y_k b_k, and the F_23-lines of the twisted cubic in these
+# coordinates are exactly the lines of V_s = {p3 + theta g3 = 0} fixed by hF (Galois descent).
+# Then K records, one per fixed line L:
+#     P Q  f_05 f_15 f_25 f_35 f_45  routes
+# P, Q in F_23^5 (comma separated) span L in the twisted coordinates; f_i5 = f_i5(L) in R_9 is
+# "x,y" (elements of F_{23^n}) or "O"; routes has one letter per i: d = f_45(g^{-1}L) with
+# g in A5, g(4) = i, g(5) = 5 (the first g for which the recipe is defined); n = -f_45(g^{-1}L)
+# with g(4) = 5, g(5) = i; c = f_ij(L) + f_j5(L) for the first label j with both defined.
+# R_9 : y^2 = x^3 + 21x + 12 over F_23.  The block ends with "sigma" (the five sums over the
+# lines, points of R_9(F_23)) and "chi" (chi(sigma_{h,i}), with chi(Q) = c when 15Q = c(5,14)).
+"""
 
 
 def main():
-    check = "--check" in sys.argv[1:]
+    args = sys.argv[1:]
+    check = "--check" in args
     try:
-        text = compute()
+        text, data = compute()
     except Inconsistency as exc:
         print("INCONSISTENCY: %s" % exc, file=sys.stderr)
         sys.exit(2)
     if check:
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixed-lines.json")
-        with open(path, "rb") as fh:
+        here = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(here, "fixed-lines.json"), "rb") as fh:
             tracked = fh.read()
         if tracked != text.encode():
-            print("CHECK FAILED: regenerated output differs from %s" % os.path.basename(path), file=sys.stderr)
+            print("CHECK FAILED: regenerated output differs from fixed-lines.json", file=sys.stderr)
+            sys.exit(1)
+        with gzip.open(os.path.join(here, "fixed-lines-data.txt.gz"), "rb") as fh:
+            tracked = fh.read()
+        if tracked != data.encode():
+            print("CHECK FAILED: regenerated line data differ from fixed-lines-data.txt.gz",
+                  file=sys.stderr)
             sys.exit(1)
         print("CHECK OK", file=sys.stderr)
         return
-    sys.stdout.write(text)
+    sys.stdout.write(data if "--lines" in args else text)
 
 
 if __name__ == "__main__":

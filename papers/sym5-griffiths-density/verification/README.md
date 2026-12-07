@@ -121,7 +121,9 @@ evaluates the recipe with the same routes as the appendix and compares every
 defined direct route. It reproduces, at s = ±3: the counts 375, 555, 530, 530,
 588 for h = 1, h₂, h₅, h₅′, h₃; the vectors (χ(σ_{h,i}))_i of the
 Proposition on the finite computation; the use of a triangle route in 370 and
-412 pairs; and the counts 328 and 312 of lines in the incidence open. Its only
+412 pairs; and the counts 328 and 312 of lines in the incidence open. With
+`--lines` it writes the list of fixed lines with their edge values (section
+"Published Fixed-Line Data"), which `--check` also regenerates. Its only
 randomness is a generator with a fixed seed, used for spot checks of
 identities and tables; the enumeration is exhaustive and the output does not
 depend on the seed.
@@ -251,7 +253,9 @@ in `conjugate-47/`:
   P = (44, 17), Q = (10, 4), and their values under χ (χ(Q′) = c when
   36Q′ = cQ); the swap relation F(f_{i5}(L)) = −f_{g(i)g(5)}(L) at every fixed
   line (32,657 instances, no failure) and the triangle relation on two triples
-  of each orbit; outputs `fixed-47-40-<0|1>-<class>.json`.
+  of each orbit; outputs `fixed-47-40-<0|1>-<class>.json` and, with `LOUT` set,
+  the list of fixed lines with their edge values (section "Published Fixed-Line
+  Data").
 - `la.py`, `solve47.py` (standard library; `--check` compares with
   `solve47.json`): rank 45 of I₀, dim L = 3, the forms m_{g,i} for g odd span
   the dual of L at p = 47, the 300 equations are consistent, N = 1, at both
@@ -272,6 +276,64 @@ byte; it runs with `--detector` (it needs PARI/GP, Singular, NumPy and SymPy, al
 in the `detector` shell), in about four minutes of wall time, concurrently with
 the programs of `detector-23/`. The programs certify the numbers, not the
 lemmas of the appendix that turn them into the nonvanishing of the class.
+
+## Published Fixed-Line Data
+
+The vectors (χ(σ_{h,i}))_i at 23 and the traced points at 47 are sums over fixed
+lines. The lines themselves, with their five edge values, are published so that a
+checker can verify membership, fixedness and the values line by line without
+enumerating anything:
+
+| File                                         | Content                                                                                                                         | Generated and checked by                                                                                                        |
+|----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| `fixed-lines-23/fixed-lines-data.txt.gz`     | the 2578 lines fixed by hF (h = 1, h₂, h₅, h₅′, h₃) at each marking s = 3, −3 over F₂₃, with f_{i5}(L), 0 ≤ i ≤ 4               | `enumerate.py --lines`; `enumerate.py --check` (default replay) regenerates the text and compares it with the decompressed file |
+| `conjugate-47/fixed-lines-47-40-data.txt.gz` | the 6541 lines fixed by gF (g = g₄, g₂, g₆) on S_s, s² = 40 in F_{47²} (the root of `conjcert.gp` with `NEG=0`), with f_{i5}(L) | `conjcert.gp` with `LOUT` set; `replay47.sh` (`--detector`) regenerates the text and compares it with the decompressed file     |
+
+Both are plain text, compressed with gzip (`gzip -dc` to read; about 0.44 MB and
+1.1 MB uncompressed); the replays compare the decompressed text, so the check
+does not depend on the compressor's version. Lines starting with `#` are comments.
+
+*Field elements.* A block names the field F_{p^m} = F_p[X]/(modulus), modulus
+coefficients low to high, and an element c₀ + c₁X + … + c_{m−1}X^{m−1} is the
+integer c₀ + c₁p + … + c_{m−1}p^{m−1}. At 23, m = n is the order of h and X is
+primitive; at 47, m = 2n (`field_degree`) is twice the order of g, the modulus
+is the one PARI/GP chose, and `s` is the marking in this field.
+
+*Blocks.* A line `case …` opens the block of one class representative, given in
+one-line form (images of the labels 0, …, 5; the labels are the points ∞, 0, 1, 4,
+2, 3 of P¹(F₅)). The next five lines `basis …` give vectors b₀, …, b₄ of the
+field to the sixth power (coordinates v₀, …, v₅): an F_p-basis of
+{v : Σ v_i = 0, v_{h(i)} = v_i^p}. A point y of F_p⁵ stands for Σ y_k b_k, and the
+F_p-lines of the cubic in these coordinates are exactly the lines of
+V_s = {p₃ + θg₃ = 0} fixed by hF (or gF), by Galois descent. Each further line
+of the block is one fixed line:
+
+```text
+P Q  f_05 f_15 f_25 f_35 f_45  routes
+```
+
+P and Q (comma-separated points of F_p⁵) span the line; each f_{i5} is `x,y`, a
+point of the root curve (R₉: y² = x³ + 21x + 12 over F₂₃; R₄₀: y² = x³ + 41x + 16
+over F₄₇) with coordinates in the field of the block, or `O`; `routes` has one
+letter per i. At 23: `d` is f₄₅(g⁻¹L) for the first g ∈ A₅ with g(4) = i,
+g(5) = 5 at which the recipe is defined, `n` is −f₄₅(g⁻¹L) with g(4) = 5,
+g(5) = i, and `c` is f_{ij}(L) + f_{j5}(L) for the first label j at which both
+are defined. At 47: `d` is any defined expression of either kind (all defined
+expressions agree, which the program asserts), and `c` the triangle route. At
+23 each block ends with `sigma`, the five sums in R₉(F₂₃), and `chi`, their
+values under χ (χ(Q) = c when 15Q = c·(5,14)); these are the vectors of the
+proposition on the finite computation at 23. At 47 the traces of the sums to
+F₄₇ are those of that proposition at 47 and are recorded in
+`fixed-47-40-0-<class>.json`.
+
+A checker needs the cubic, the recipe for f₄₅ and the map ρ_s of the
+appendix on the Fano cycles. With them it can verify, for every record, that
+the points lie on V_s, that the basis satisfies the descent condition (so the
+line is fixed), that the records of a block are distinct, that their number is
+the Lefschetz number of the proposition (which, with distinctness, gives
+completeness), and that the values and their sums are as listed. These files
+are outputs of the two first implementations; the second implementations
+(`detector-23/`, `conj.py`) reproduce the counts and sums, not this listing.
 
 ## Third Implementation of the Value N, and the Two Markings at 23
 
@@ -307,6 +369,11 @@ The system stays solvable in every case; N is 5 (with p) or 6 (with p⁻¹) at b
 markings at 23, and 1 or 4 at 47; the other two choices do not change it.
 Reversing the sign of D multiplies N by −1. So none of these errors turns a
 nonzero N into zero. This is a statement about these eight variants only.
+
+At 23 solvability does not see the entry r of the vector (r, r, r, 0, 0) of h₃.
+The program recomputes N with r replaced by each element of F₇: N = 1 + 3r at
+both markings, so N is nonzero for the printed r = 6 and for r = 0, and zero
+only for r = 2.
 
 Ergodis (native and Evolve) was not used: it is a solver for discrete
 optimization, relational queries and SAT, with no permutation-group or
@@ -372,7 +439,8 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `sibling.py` | 15619 |
 | `velu.json` | 247 |
 | `velu.py` | 4197 |
-| `fixed-lines-23/enumerate.py` | 34838 |
+| `fixed-lines-23/enumerate.py` | 38372 |
+| `fixed-lines-23/fixed-lines-data.txt.gz` | 160916 |
 | `fixed-lines-23/fixed-lines.json` | 8678 |
 | `cross-check-23/linalg.json` | 4408 |
 | `cross-check-23/linalg.py` | 21380 |
@@ -401,24 +469,25 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `conjugate-47/conditions.gp` | 2063 |
 | `conjugate-47/conj-47-40.json` | 2863 |
 | `conjugate-47/conj.py` | 23558 |
-| `conjugate-47/conjcert.gp` | 11499 |
+| `conjugate-47/conjcert.gp` | 12844 |
 | `conjugate-47/fixed-47-40-0-014532.json` | 483 |
 | `conjugate-47/fixed-47-40-0-104523.json` | 480 |
 | `conjugate-47/fixed-47-40-0-123450.json` | 460 |
 | `conjugate-47/fixed-47-40-1-014532.json` | 483 |
 | `conjugate-47/fixed-47-40-1-104523.json` | 480 |
 | `conjugate-47/fixed-47-40-1-123450.json` | 460 |
+| `conjugate-47/fixed-lines-47-40-data.txt.gz` | 458709 |
 | `conjugate-47/la.py` | 16847 |
 | `conjugate-47/la_odd.py` | 3709 |
-| `conjugate-47/replay47.sh` | 1931 |
+| `conjugate-47/replay47.sh` | 2231 |
 | `conjugate-47/smooth47.json` | 424 |
 | `conjugate-47/smooth47.out` | 121 |
 | `conjugate-47/smooth47.py` | 2230 |
 | `conjugate-47/smooth47.sing` | 1450 |
 | `conjugate-47/solve47.json` | 4932 |
 | `conjugate-47/solve47.py` | 3081 |
-| `value-table/value-table.json` | 2414 |
-| `value-table/value_table.py` | 18663 |
+| `value-table/value-table.json` | 2555 |
+| `value-table/value_table.py` | 19132 |
 | `propagation-47/propagation47-gp.txt` | 1315 |
 | `propagation-47/propagation47.gp` | 3946 |
 | `propagation-47/propagation47.json` | 2808 |

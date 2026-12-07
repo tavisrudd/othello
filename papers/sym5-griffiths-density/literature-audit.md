@@ -6,7 +6,7 @@ the novelty audit behind `claim-ledger.md`, following the read-depth vocabulary 
 refer to the author's literature cache, which stores the bytes that were read. The manuscript
 contains no novelty or priority sentence; the ledger rows N1–N4 carry the verdicts.
 
-Of the **56 external works** cited, **two were read at full text**; 39 are `partial`, 8 `review
+Of the **56 external works** cited, **three were read at full text**; 38 are `partial`, 8 `review
 only`, 4 `secondary only`, 3 `abstract/metadata only`. The two companion manuscripts are internal;
 the tower paper's Lemma 3.4 and Proposition 3.7 are proved in the manuscript with their proofs,
 so the companions are cited for attribution and in remarks only. The
@@ -127,7 +127,7 @@ Partial:
   used in Lemma `lem:sign`) with its proof. Cache `author:Milne-AV-2008`, SHA-256
   `f5ca4e63e5092a4b102daad1470e4cbed5fe8f82115e3a28c8881e3f67f6aaef`.
 - **Beauville, *On the second lower quotient of the fundamental group* (Springer PROMS 71, 2014)**
-  (`BeauvillePi1`). §3 complete (Proposition 2; Collino's torsion-freeness in the proof of Corollary 3); cache `web:beauville-Pi1`, SHA-256 `1b1d714c712fc917495fd3ceb568c53c065ccc78936a08d5b1a08f4765c6cbf4`.
+  (`BeauvillePi1`). Full text, pp. 41–45 of the PROMS 71 version (Proposition 2 in §3; Collino's torsion-freeness in the proof of Corollary 3); cache `web:beauville-Pi1`, SHA-256 `1b1d714c712fc917495fd3ceb568c53c065ccc78936a08d5b1a08f4765c6cbf4`.
 - **Serre, Invent. Math. 15 (1972).** p. 259, statement (1), from the page image; cache
   `10.1007/BF01405076`, SHA-256 `93970ed93730194af8bed0f1f59d29cbed061d20f34f4bcffc079ad8aedf01d5` (the cache key's DOI is mis-keyed; the BibTeX
   DOI is `10.1007/BF01405086`).
@@ -263,8 +263,8 @@ non-torsion wording stands.
 
 Not covered among these (could not access, licenses nothing): Collino LNM 947; Silverman
 *Advanced Topics* Appendix A; Nori 1989; Ceresa 1983; Bardelli 1989; Collino–Pirola 1995; Schoen 1986;
-Schoen 1993; Beilinson 1987; the Harris PDF; SGA 4 Exposés XII and XVI (the pinpoints XII §5 and XVI
-are those of the tower paper's proof of its Proposition 3.7, not checked here); a moduli-form
+Schoen 1993; Beilinson 1987; the Harris PDF; SGA 4 Exposés XII and XVI in the 1973 print (the
+retyped edition was read in the second pass below); a moduli-form
 statement of the Fricke involution (not needed: the manuscript derives the formula for
 `(R_x, ker φ_x)` from the pole orders of `J_1`, `J_3`). MathSciNet and Google Scholar: NOT COVERED.
 
@@ -338,6 +338,82 @@ Status: VERIFIED (statement found and it supports the use), or the qualification
 | Sutherland Theorem 7(iii)–(iv), Remark 8                         | §2.12                            | VERIFIED: Theorem 7 is attributed to Kohel there                                                                                                                                                                                     |
 
 Not verified against an original: Collino's theorem (through Beauville only), Silverman's
-Appendix A (the list itself checked against the LMFDB), SGA 4 Exposés XII and XVI, the section of
+Appendix A (the list itself checked against the LMFDB), SGA 4 Exposés XII and XVI in the 1973
+print (the retyped edition is checked in the second pass below), the section of
 Serre's *Topics* defining thin sets (chapter only), and a theorem number for Schoen 1986 (review and
 Lilienfeldt only; the manuscript gives none).
+
+## Pinpoint check at source, second pass (6 December 2026)
+
+Requested for the imports of Appendices B and C: each pinpoint was reopened in the cached source and
+the operative statement read again; quotations below are from the page image where marked, else
+from the text layer or an OCR of the scan. Cache keys and SHA-256 as in § "Sources cited, with read
+depth" unless given here.
+
+| Pinpoint                                         | Where in source                                  | Status                                                                                                                                                                                                                                                            |
+|--------------------------------------------------|--------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Clemens–Griffiths (3.7), Lemma 3.4               | pp. 292–293; notation p. 288 (image)             | VERIFIED WITH QUALIFICATION: "(3.7) If h^{3,0}(V) = h^{1,0}(V) = 0, then by Lemma 3.4, C_V is positive definite so that J(V) becomes a principally polarized abelian variety" (OCR). Their H^q is integral cohomology modulo torsion (p. 288); see the note below |
+| Clemens–Griffiths §4                             | opening p. 298; used in §11, p. 329              | VERIFIED WITH QUALIFICATION: §4 builds the Abel–Jacobi map for any covering family of curves; the family of lines enters in §11: "From § 4, we have a homomorphism φ: Alb(S) → J(V) (11.1)" (OCR)                                                                 |
+| Clemens–Griffiths Lemma 10.2                     | p. 324                                           | VERIFIED: "Under the Plücker embedding S ⊂ Gr(2,5) ⊂ P^9, no hyperplane of P^9 contains S." (OCR)                                                                                                                                                                 |
+| Clemens–Griffiths Theorem 11.19                  | p. 334                                           | VERIFIED: "φ: Alb(S) → J(V) is an isomorphism." (OCR)                                                                                                                                                                                                             |
+| Clemens–Griffiths Theorem 12.37                  | p. 346                                           | VERIFIED, statement text only (OCR; the diagram was not checked on the page image)                                                                                                                                                                                |
+| Clemens–Griffiths Proposition 13.1               | p. 347 (image)                                   | VERIFIED: "(φ∘α_s)_*({S}) has as its Poincaré dual on J(V) the class (Ω_V^3/3!)."                                                                                                                                                                                 |
+| Beauville §3, Proposition 2                      | p. 44 (image)                                    | VERIFIED: "The maps a^*: H^2(A,Z) → H^2(F,Z) and a_*: H_2(F,Z) → H_2(A,Z) are injective and their images have index 2."                                                                                                                                           |
+| Beauville, proof of Corollary 3 (Collino)        | p. 45                                            | VERIFIED: "Indeed H_1(F,Z) is torsion free [3], hence the result follows from Corollary 2"; [3] is Collino, LNM 947 (1982), 209–220                                                                                                                               |
+| Collino, torsion-freeness of H_1(F,Z)            | LNM 947, Part I pp. 209–218, Part II pp. 219–220 | NOT COVERED: see below                                                                                                                                                                                                                                            |
+| Altman–Kleiman (1.4), (1.12), (1.16)(i)          | pp. 6, 11, 12 (images of pp. 6, 12)              | VERIFIED, over a field of any characteristic ((1.0): "S = Spec(k) where k is a field"); only (1.16)(iii) excludes characteristic 3. Applied fibrewise                                                                                                             |
+| Altman–Kleiman (3.3)                             | pp. 29–30                                        | VERIFIED: over an arbitrary locally noetherian base; (i) gives the pairs (hypersurface, line in it) as a closed subscheme of H × G, G the Grassmannian                                                                                                            |
+| Altman–Kleiman (4.2)                             | p. 32 (image)                                    | VERIFIED: relative smoothness at ℓ of relative dimension (r+1)(m−1) − C(d+r, r), which is 2 for d = 3, r = 1, m = 4, when the fibre is smooth along the line; no characteristic hypothesis                                                                        |
+| BLR §1.2 Proposition 8                           | p. 15; standing hypothesis p. 12; §1.1 p. 6      | VERIFIED: "Let X be an abelian scheme over S. Then X is a Néron model of its generic fibre X_K", S any Dedekind scheme, local or global; the proof has no characteristic hypothesis                                                                               |
+| SGA 4 Exposé XII, Corollaire 5.5(iii)            | retyped edition                                  | VERIFIED: for S the spectrum of a henselian ring and f proper, H^q(X,F) ≅ H^q(X_∘,F_∘) for every torsion abelian sheaf F; the manuscript's pinpoint is sharpened from "§5" to this corollary                                                                      |
+| SGA 4 Exposé XVI, Corollaire 2.2                 | retyped edition                                  | VERIFIED: for f proper and smooth and torsion coefficients prime to the residue characteristics, the R^q f_* F are constructible and locally constant; pinpoint sharpened from "Exposé XVI"; the manuscript applies it with coefficients Z/7^μ                    |
+| SGA 4 Exposé XVIII, Théorèmes 2.9 (Var 2), 3.2.5 | retyped edition                                  | VERIFIED (statements)                                                                                                                                                                                                                                             |
+| Milne, *Abelian Varieties*, Theorem 3.2          | Chapter I §3, p. 17                              | VERIFIED: "A rational map α: V ⇢ A from a nonsingular variety to an abelian variety is defined on the whole of V."                                                                                                                                                |
+
+SGA 4 retyped edition (version 71766d9, 2024), read for the statements only; the 1973 Springer print
+was not consulted, so the numbering is that of the re-edition: Exposé XII cache
+`url:www.normalesup.org/~forgogozo/SGA4/12/12.pdf`, SHA-256
+`4a77ca1fd46f294ff511907f27c6728833718f8305b64b0861c4fdb41dcf6f4d`; Exposé XVI cache
+`url:www.normalesup.org/~forgogozo/SGA4/16/16.pdf`, SHA-256
+`d93c3cee9212b35a031559fdf2b9556f96678522791fa7ca836710fc921af96a`; Exposé XVIII as in § "Further
+sources". Read depth: partial (statements of XII §5, XVI §§1–2, XVIII 2.9 and 3.2.5).
+
+**Altman–Kleiman over a mixed-characteristic base.** §1 is over a field of arbitrary characteristic
+(the introduction, p. 5: "in arbitrary characteristic (except for one minor failure (1.16, (iii)) in
+characteristic 3)"); it gives (1.4) pure dimension 2(m − 3), two for a cubic threefold, (1.12)
+smoothness of the Fano scheme of a smooth hypersurface, and (1.16)(i) geometric connectedness when
+dim X ≥ 3. §§3–4 are "set over an arbitrary locally noetherian base" (p. 5): (3.3)(i) describes the
+T-points of the scheme of pairs for every S-scheme T, so the relative Fano scheme of a family of
+cubics over a noetherian base B (Z_p, the ring of integers of an unramified extension, or a smooth
+curve over C) is its pullback along the classifying map, a closed subscheme of the Grassmannian over
+B, hence projective; (4.2) gives smoothness of relative dimension two at every line of a fibre
+along which the fibre cubic is smooth. Its fibres are the Fano schemes of the fibre cubics (proof of
+(1.3): "F is equal to the fiber of Z/H over the point x of H"), to which (1.4) and (1.16)(i) apply in
+characteristic 0 and in characteristic p ≥ 5. So the citation "(1.4), (1.12), (1.16)(i), (3.3), (4.2)"
+supports "smooth and projective over the base with geometrically connected fibres of dimension two"
+over these bases; the assembly by base change is the auditor's reading, and (1.12) is implied by
+(4.2). The blanket condition on m on p. 5 was read from the text layer only; m = 4 meets it.
+
+**Clemens–Griffiths coefficients.** Their H_q(X) is H_q(X;Z) modulo torsion and H^q(X) the image of
+H^q(X;Z) in de Rham cohomology (p. 288, item 4, image). For a smooth cubic threefold V this loses
+nothing in degree three: by the Lefschetz hyperplane theorem H_2(V,Z) ≅ Z, so H^3(V,Z) is
+torsion-free by universal coefficients (auditor's inference, standard). The same convention means
+that their Corollary 9.5, "H^1(S) ≅ Z^10" (p. 321, OCR), does not give torsion-freeness of H_1 of the
+Fano surface; Collino's later preprint arXiv:1211.2621 §4.1 cites that corollary for
+"H_1(F,Z) = H_1(A,Z) ≃ Z^10" and gives no proof of its own (auditor's reading of the two texts). The
+manuscript therefore keeps Collino's theorem as cited through Beauville. The import registry records
+this convention (entry `fano-albanese`).
+
+**Collino, LNM 947: attempts.** Crossref resolves the two parts to 10.1007/BFb0093589 (pp. 209–218)
+and 10.1007/BFb0093590 (pp. 219–220). The Springer chapter pages and PDF links returned a bot
+challenge; the zbMATH web page returned 403, and the zbMATH API records Zbl 0492.14031 and
+Zbl 0492.14032 carry metadata only; the University of Turin repository record 2318/105399 has no
+attached file (search snippet); the Google Books API returned 429; a web search found no open copy.
+Outcome: could not access; licenses nothing; carried forward as an open gap, and the manuscript
+says the theorem is cited without a pinpoint checked against the original.
+
+Still unchecked after this pass: Collino's original; Clemens–Griffiths Theorem 12.37's diagram on
+the page image, and Lemma 3.4, (3.7), Lemma 10.2 and Theorem 11.19 on page images (OCR text only);
+the Altman–Kleiman blanket hypotheses on the page image and the proofs of (3.3) and (4.2) beyond
+their openings; SGA 4 in the 1973 print.
+

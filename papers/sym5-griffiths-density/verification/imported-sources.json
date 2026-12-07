@@ -13,7 +13,7 @@
         "requirement": "Poincaré duality (Exposé XVIII, Théorème 3.2.5) is stated for a smooth compactifiable morphism and torsion coefficients with n invertible on the base; the trace (Théorème 2.9) for torsion coefficients prime to the residue characteristics."
       }
     ],
-    "pinpoint": "Exposé XII, §5; Exposé XVI; Exposé XVIII, Théorème 2.9 (Var 2) and Théorème 3.2.5",
+    "pinpoint": "Exposé XII, Corollaire 5.5(iii); Exposé XVI, Corollaire 2.2; Exposé XVIII, Théorème 2.9 (Var 2) and Théorème 3.2.5",
     "used": "Proper base change, local constancy of higher direct images, Poincaré duality g^!Λ = Λ(d)[2d] for smooth structure maps (giving f^!Λ = Λ(−3)[−6] for a morphism from a relative surface to the relative fivefold), the resulting Gysin map of a proper morphism, and base-change compatibility of the trace morphisms from which it is built (proof of Proposition specialization, after the tower paper Proposition 3.7)."
   },
   "chebotarev": {
@@ -133,6 +133,11 @@
         "aspect": "Transport",
         "matched": "Proposition 13.1 is stated on J(V) for the image of S under phi composed with the Albanese map; Lemma cert-degree transports it to Alb(S) through the isomorphism of Theorem 11.19 with the pulled-back polarization.",
         "requirement": "Proposition 13.1 concerns the class in J(V)."
+      },
+      {
+        "aspect": "Coefficients",
+        "matched": "H^3(V,Z) of a smooth cubic threefold is torsion-free (Lefschetz hyperplane theorem and universal coefficients), so their J(V) and its polarization are those of the integral lattice; H_1 of the Fano surface is torsion-free by Collino's theorem (registry entry fano-h2), so its integral cohomology is used without loss.",
+        "requirement": "Clemens and Griffiths take homology and cohomology modulo torsion (notation, p. 288)."
       }
     ],
     "pinpoint": "(3.7) and Lemma 3.4 (J(V) principally polarized by the intersection form); Section 4 (the Abel-Jacobi map from the family of lines); Theorem 11.19 (Alb(S) -> J(V) is an isomorphism); Proposition 13.1 (the class of S is theta^3/3!)",

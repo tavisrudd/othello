@@ -159,13 +159,25 @@ fab(a,b,L) = { my(val=0,got=0,r);
   for(k=1,#HAB[b,a], r=f45([pull(HAB[b,a][k],L[1]),pull(HAB[b,a][k],L[2])]);
     if(r[1], r=ellneg(E,r[2]); if(got&&val!=r, error("two expressions of f_ab disagree")); val=r; got=1; ncmp++));
   if(got,[1,val],[0]) };
-ncmp=0; ntri=0;
+ncmp=0; ntri=0; route="";
 fi5(i,L) = { my(r=fab(i,6,L),r1,r2);
-  if(r[1], return(r[2]));
+  if(r[1], route=concat(route,"d"); return(r[2]));
   for(j=1,5, if(j!=i, r1=fab(i,j,L); r2=fab(j,6,L);
-    if(r1[1]&&r2[1], ntri++; return(elladd(E,r1[2],r2[2])))));
+    if(r1[1]&&r2[1], ntri++; route=concat(route,"c"); return(elladd(E,r1[2],r2[2])))));
   error("f_i5 not computable") };
 frobpt(Q) = if(#Q==1,Q,[frob(Q[1]),frob(Q[2])]);
+
+\\ ---- optional line data (LOUT a path): every fixed line with its five edge values
+\\ an element sum c_i zK^i of F_{P^N2} = F_P[zK]/(modulus) is written as the integer sum c_i P^i
+encff(e) = { my(q=e.pol); if(type(q)=="t_POL", sum(i=0,poldegree(q),(polcoef(q,i)%p)*p^i), q%p) };
+encpt(Q) = if(#Q==1, "O", Str(encff(Q[1]),",",encff(Q[2])));
+encvec(v) = { my(s=Str(v[1])); for(i=2,#v, s=Str(s,",",v[i])); s };
+LDATA = type(LOUT)=="t_STR";
+{ if(LDATA,
+  if(REP=="014532", write(LOUT, "# Fixed lines of gF on the Fano surface S_s, s^2 = 40 in F_{47^2} (the root\n# with NEG=0 of conjcert.gp), with their edge values f_i5(L); written by conjcert.gp and\n# checked by replay47.sh, which regenerates this text and compares it with the decompressed file.\n# Format: see verification/README.md, section on the published fixed-line data."));
+  write(LOUT, "case p=", p, " t=", T, " g=", REP, " n=", n, " field_degree=", N2,
+    " modulus=", encvec(Vecrev(lift(zK.mod))), " s=", encff(s), " lines=", nlines);
+  for(j=1,5, write(LOUT, "basis ", encvec(apply(encff,Bp[j]))))); }
 
 \\ ---- sums, swap relation, triangle relation, incidence open
 { my(sig=vector(5,i,[0]),nopen=0,sw_t=0,sw_minus=0,sw_plus=0,sep=0,tri_t=0,tri_bad=0,firstval=0);
@@ -173,7 +185,10 @@ frobpt(Q) = if(#Q==1,Q,[frob(Q[1]),frob(Q[2])]);
     for(k=1,2, if(act(g,apply(frob,L[k]))!=L[k], error("line not fixed by gF")));
     if(cubicK(L[1])!=0||cubicK(L[2])!=0||cubicK(L[1]+L[2])!=0||cubicK(L[1]+2*L[2])!=0, error("line not on V_s"));
     r=f45(L); if(r[1]&&r[3], nopen++);
-    for(i=1,5, vals[i]=fi5(i,L); sig[i]=elladd(E,sig[i],vals[i]));
+    route=""; for(i=1,5, vals[i]=fi5(i,L); sig[i]=elladd(E,sig[i],vals[i]));
+    if(LDATA, write(LOUT, encvec(LINES[il][1]), " ", encvec(LINES[il][2]), " ",
+      encpt(vals[1]), " ", encpt(vals[2]), " ", encpt(vals[3]), " ", encpt(vals[4]), " ",
+      encpt(vals[5]), " ", route));
     \\ swap relation at a fixed line: F_R f_{i5}(L) = - f_{g(i),g(5)}(L), right side by the recipe
     for(i=1,5, r=fab(g[i],g[6],L);
       if(r[1], sw_t++;
