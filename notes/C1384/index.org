@@ -41,7 +41,13 @@ programme "arithmetic amplification via Abel-Jacobi torsors". Title:
 Groups"; if the cofinite theorem succeeds (C1383 change-of-prime route),
 "Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely
 Many Rational j-Invariants". Allowed paths: papers/<alias>/ (new), notes/C1384/.
-Gate: read papers/style-guide.md completely first; Theorems A, B, C and
+Gate: read papers/style-guide.md completely first and conform to it
+throughout (Tavis 2026-12-06): a final pass checks the manuscript and README
+against every section of the style guide, recorded item by item in
+notes/C1384/style-check.md; abstract and README lede without proof details
+(result, scope, boundaries; one clause on computer assistance if any), the
+mechanism in a proof-map section in the body; no process details; AI
+disclosure; README math renders on GitHub; Theorems A, B, C and
 Consequence (a) with the C1381 repairs and the C1383 torsor proofs;
 claim ledger, annotation layer and verification bundle per
 formal-annotation and reproducibility conventions; .zenodo.json before first
