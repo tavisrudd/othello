@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1390
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-07: look for other targets or upgrades in parallel with C1389
 :CREATED_BY: opus-5.5-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-07 Mon 12:21]
   Note: Survey, Claude Fable sub-agent
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+- Card state STARTED → DONE [2026-12-07 Mon 12:34]
+  Note: Survey: notes/C1390/report.md; top target E^3 cofinite Griffiths/Chow mod l; upgrades: explicit coefficient prime, level-3 avoiders vs 3-adic images; prior work Cadoret, BST, Schoen relayed to C1389
   Agent: opus-5.5-medium
   Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
@@ -66,9 +70,9 @@ recommendation of the next card. Budget: two hours.
   Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Work as defined under Scope and gate; stopping condition is that gate.
+Evidence: notes/C1390/report.md, notes/C1390/bst-local-group-check.gp/.out
+(a2477ab55).
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
