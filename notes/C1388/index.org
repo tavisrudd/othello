@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1388
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Astra (notes/C1384/astra-v010.md); Tavis 2026-12-07: open after sym5-griffiths-exceptional v0.2.0
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:ID: org:01a2517f-97de-704c-a558-054b9bb1b8f9
+:ADDED: [2026-12-07 Mon 10:14]
+:END:
+#+title: C1388 — Scouting: arithmetic amplification for the genus-three Ceresa cycle (torsor with affine monodromy, local certificate, level-3-style obstructions)
+#+date: 2026-12-07
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2517f-97de-704c-a558-054aa27cbe78
+:ADDED: [2026-12-07 Mon 10:14]
+:END:
+
+Scouting: arithmetic amplification for the genus-three Ceresa cycle (torsor with affine monodromy, local certificate, level-3-style obstructions)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2517f-97de-704c-a558-0549e59fe00e
+:ADDED: [2026-12-07 Mon 10:14]
+:END:
+
+Question: does the method of sym5-griffiths-density / sym5-griffiths-exceptional
+(explicit geometric class -> mod-l torsor with affine monodromy -> Frobenius
+certificates -> rank amplification -> finiteness of exceptions) work for the
+genus-three Ceresa cycle (a genuinely different motive)? Inputs: notes/C1384/
+astra-v010.md, notes/C1381, C1383, C1386 (method), both papers (read-only),
+non-author literature on Ceresa cycles and normal functions (cache first).
+Allowed paths: notes/C1388/ only (scouting; no paper).
+Gate: for a chosen explicit genus-3 family (justify the choice): (1) the
+residual Ceresa normal function as a class in H^1 of the base with an affine
+monodromy group computed or bounded; (2) whether a local certificate analogue
+exists (Frobenius-computable nonvanishing at one prime, Ergodis first) and its
+cost; (3) the analogue of the amplification (isogeny or correspondence towers)
+and of the level-3 obstruction; (4) a verdict: viable / blocked (exact
+obstruction) / needs X; computations as a committed bundle (every SHA256SUMS
+entry tracked); literature audit per conventions (prior work on Ceresa
+nonvanishing: Hain-Matsumoto, Kerr-Tayou, Laga-Shnidman, Qiu-Zhang, Gao-Zhang,
+Bisogno-Li-Litt-Srinivasan, etc., exact references only); fresh Fable or Astra
+red team with no blocking defect.
+
+* TODO Scouting: arithmetic amplification for the genus-three Ceresa cycle (torsor with affine monodromy, local certificate, level-3-style obstructions)
+:PROPERTIES:
+:ID: org:01a2517f-97de-704c-a558-054870b7859b
+:ADDED: [2026-12-07 Mon 10:14]
+:END:
+
+Work as defined under Scope and gate above; the stopping condition is that gate.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

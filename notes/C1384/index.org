@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1384
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-06: new paper, Fable form (30-40 pp, torsor proved in full, cites sym5-griffiths-density only)
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-06 Sun 23:43]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+- Card state STARTED → DONE [2026-12-07 Mon 10:14]
+  Note: sym5-griffiths-exceptional released: v0.1.0, v0.2.0 (mirror 59cc3c0, tag local); cofinite theorem for Sym^5 Griffiths groups; cold read 2: accept after minor revision (answered); summary updated (8055f50de / 4fc33fc)
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
@@ -70,13 +74,18 @@ by statement, fix labels at the end); carry the C1386 red-team items N2-N12
 (notes/C1386/redteam-fable.md) and the C1383 errata. Inputs: notes/C1377,
 C1381, C1383, C1386 (reports, repairs, red teams, bundles).
 
-* TODO New paper: Theorem C (Galois-image certificates; exceptional set finite outside four genus-0 modular families) importing only sym5-griffiths-density
+* DONE New paper: Theorem C (Galois-image certificates; exceptional set finite outside four genus-0 modular families) importing only sym5-griffiths-density
 :PROPERTIES:
 :ID: org:01a24edd-215d-779b-b68d-fa5c6c8e2907
 :ADDED: [2026-12-06 Sun 21:57]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 10:14] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:END:
 
-Work as defined under Scope and gate above; the stopping condition is that gate.
+Result: papers/sym5-griffiths-exceptional; v0.1.0 (mirror 934afbc, from side ref 742a3f49b), v0.2.0 (mirror 59cc3c0); concept DOI 10.5281/zenodo.24942644; cold reads 1 (major, no error) and 2 (accept after minor) answered; report.md, response-1.md, response-2.md, style-check.md, literature.md.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
