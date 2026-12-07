@@ -231,7 +231,7 @@ any decision waiting on Tavis.
   never the supervisor's) fetches remote tags into every mirror, so local
   `git tag` shows the last release after his next push run; before that, check
   the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167;
-  v0.5.0 = 35fed11; v0.6.0 = 40ab6a8; v0.6.1 = 777b4aa.
+  v0.5.0 = 35fed11; v0.6.0 = 40ab6a8; v0.6.1 = 777b4aa; v0.7.0 = deaec21.
 - 2026-12-06 late: while no Codex pane is working, do not arm the mailbox
   Monitor; Claude sub-agents report through their completion notifications
   (Tavis). Re-arm only when a Codex worker is assigned again.

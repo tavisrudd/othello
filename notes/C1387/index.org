@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1387
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1386 red team N1; Tavis 2026-12-06 option (a)
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-06 Sun 23:43]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+- Card state STARTED → DONE [2026-12-07 Mon 07:26]
+  Note: sym5-griffiths-density v0.7.0: machinery for any coefficient prime l ∤ 30; cold read accept after minor revision, answered; C14/C17 strengthened (Tavis); exported (mirror deaec21, tag local)
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
@@ -48,13 +52,18 @@ map updated; abstract unchanged unless the general-l statement belongs in it
 no blocking defect; export v0.7.0 as soon as ready (Tavis's standing go for
 this paper's rounds).
 
-* TODO sym5-griffiths-density v0.7.0: certificate machinery stated for a general coefficient prime l ∤ 30 (results at 7 unchanged)
+* DONE sym5-griffiths-density v0.7.0: certificate machinery stated for a general coefficient prime l ∤ 30 (results at 7 unchanged)
 :PROPERTIES:
 :ID: org:01a24f3d-ea3c-7344-b148-97c61ff7d3f0
 :ADDED: [2026-12-06 Sun 23:43]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 07:26] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:END:
 
-Work as defined under Scope and gate above; the stopping condition is that gate.
+Result: f1f5f78a9 (general l), abe536e9f (cold-read response); report.md, coldread-1.md (accept after minor revision), response-1.md; exported v0.7.0 (mirror deaec21).
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
