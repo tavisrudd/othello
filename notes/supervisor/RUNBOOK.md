@@ -275,6 +275,11 @@ any decision waiting on Tavis.
   preliminary note under notes/C<id>/prelim/ fit to stamp a DOI quickly;
   stamping waits for a fresh Fable red team/referee and a full-text read of
   the imports the note relies on (the disclosure attests sources checked).
+- 2026-12-07 (Tavis): red teams and cold reads go to Codex again, run as a
+  fresh gpt-6-astra sub-agent launched by a Codex pane worker (no drafting
+  context, full journal-style brief); no new Fable red teams or cold reads.
+  Claude sub-agents still do the drafting and math work. Arm the mailbox
+  Monitor while any Codex pane has an assignment.
 - 2026-12-06 late: before each export, check every SHA256SUMS-listed file
   is tracked in the authority (see export-and-mirror-conventions.md); a
   worker's `.out` evidence passed the authority gate untracked (C1379).
