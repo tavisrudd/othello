@@ -109,3 +109,22 @@ the two cubic threefolds V_s, V_{-s} are Frobenius-conjugate; does
 X_t = ½(Z_s + Z_{-s}) descend to F_p with a computable local class, and is it
 nonzero at one small prime (11, 17 or 23) on a t = -3u^2 residue? Budget: two
 approaches or about two hours. Deliverable notes/C1377/conjugate.md + bundle.
+
+** Result 2026-12-06: conjugate markings (notes/C1377/conjugate.md, bundle conjugate/, 8ed7b1472)
+:PROPERTIES:
+:ID: org:01a24dd3-bdab-70ca-8b1d-a71f17a744d0
+:ADDED: [2026-12-06 Sun 17:07]
+:END:
+Yes: with markings in F_{p^2} (X̄ = ½ tr Z̄_s) the local class is computable from
+lines fixed by gF (g ∈ PGL_2(F_5) \ A_5); reads the same x^2y^3 coordinate, same
+γ_s^2, Θ = γ_s^2 N/10; odd-coset forms rank 3 and contain D for p mod 7 in
+{2,3,4,5}. Certificate (47, 40) on a t = -3u^2 cycle (N = 6), also (53, 2), (53,
+35); smallest rational member t = -108, j = -3472875/4. j = 1728 - 3v^2
+obstruction is an artefact of rational markings. Controls pass (23 rows
+reproduced; Lefschetz with a -> -a; predicted zeros). Gaps: Appendix B lemmas
+transposed to F_{p^2} by reading, not audited; swap-relation sign computed per
+prime, not proved symbolically; return lemma for conjugate markings a sketch;
+p ≡ -1 mod 7 open; N = 0 at (47, 29) on the same cycle unexplained. Incidental:
+for p ≡ 3, 5 mod 7 the A_5 forms do not contain D (rational-marking route cannot
+decide condition (4) at 17, 47, 59) — for the discovery track.
+Next gate: audit the F_{p^2} transposition and write the conjugate return lemma.
