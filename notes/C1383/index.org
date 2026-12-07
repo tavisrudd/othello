@@ -61,6 +61,10 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
 
 ** Result 2026-12-06: torsor proofs and gaps (notes/C1383/torsor.md, bundle bundle/, f041f2d5d)
+:PROPERTIES:
+:ID: org:01a24efd-533b-743e-a933-85a8cc54dfdb
+:ADDED: [2026-12-06 Sun 22:32]
+:END:
 Items 1–5 proved (family class via a relative cycle-class lemma over U; generic
 edge maps via Néron property, BLR 1.4/2; specialization at admissible points;
 geometric monodromy V ⋊ SL_2(F_7) from Herfurtner Table I + a Borel argument;
