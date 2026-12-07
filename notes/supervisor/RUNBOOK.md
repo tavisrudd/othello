@@ -241,6 +241,11 @@ any decision waiting on Tavis.
   side commit with a temporary GIT_INDEX_FILE + commit-tree + update-ref, and
   export with --source-ref that commit; the worker carries the change to main.
   Concept DOI 10.5281/zenodo.24942644 (summary updated; README badge comes with v0.2.0).
+- 2026-12-07 (pending): after sym5-griffiths-exceptional v0.2.0 is out, open a
+  scouting card (lane cubic-threefolds unless Tavis says otherwise) testing the
+  method on the genus-three Ceresa cycle: torsor with affine monodromy, local
+  certificate, level-3-style obstructions; red team. Input
+  notes/C1384/astra-v010.md (Tavis approved 2026-12-07).
 - 2026-12-06 late: while no Codex pane is working, do not arm the mailbox
   Monitor; Claude sub-agents report through their completion notifications
   (Tavis). Re-arm only when a Codex worker is assigned again.
