@@ -55,7 +55,7 @@ claim ledger, annotation layer and verification bundle per
 formal-annotation and reproducibility conventions; .zenodo.json before first
 export; release gate green; fresh Fable cold read (with read-only access to
 the sym5-griffiths-density mirror) with no blocking defect; first export only
-after Tavis's go-ahead. Start after C1383's gate.
+after Tavis's go-ahead. Start after C1386 (change of prime; Tavis 2026-12-06: change of prime first).
 
 * TODO New paper: Theorem C (Galois-image certificates; exceptional set finite outside four genus-0 modular families) importing only sym5-griffiths-density
 :PROPERTIES:

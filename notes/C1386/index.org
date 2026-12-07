@@ -1,0 +1,69 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1386
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1383 §7.4 assessment + Astra routes; Tavis 2026-12-06: change of prime before the new paper
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:ID: org:01a24f1d-dbf3-7020-b16e-fc5728acb907
+:ADDED: [2026-12-06 Sun 23:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 23:08]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+:END:
+#+title: C1386 — Change of regulator prime: Abel-Jacobi torsor at a large prime l ≡ 3 mod 4; remove the level-7 exceptional families; cofinite theorem for Sym^5 Griffiths groups (all but finitely many rational j)
+#+date: 2026-12-06
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24f1d-dbf3-7020-b16e-fc56bc8aa43b
+:ADDED: [2026-12-06 Sun 23:08]
+:END:
+
+Change of regulator prime: Abel-Jacobi torsor at a large prime l ≡ 3 mod 4; remove the level-7 exceptional families; cofinite theorem for Sym^5 Griffiths groups (all but finitely many rational j)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24f1d-dbf3-7020-b16e-fc55a59cf871
+:ADDED: [2026-12-06 Sun 23:08]
+:END:
+
+Inputs (read-only): notes/C1383/torsor.md (§7.4: the table of
+7-dependent steps and the six obligations; Lemma 7.7 gonality bound),
+notes/C1383/redteam-fable.md, repaircheck-fable.md, astra-routes.md,
+notes/C1381/ (Theorems A, B, C; repairs; jline2 classification),
+papers/sym5-griffiths-density/ (certificate machinery at 7). Allowed paths:
+notes/C1386/.
+Gate: (1) integral Betti-étale comparison: the topological class η of the
+relative Abel-Jacobi extension (coefficients Z[1/30]) reduces to the
+geometric mod-7 torsor class; η has infinite order; b_l ≠ 0 for l ≫ 0;
+(2) full affine monodromy V_l ⋊ SL_2(F_l) for l ≫ 0; (3) the certificate
+theorem (towers, amplification, torsion bound, (T), determinant classes,
+Theorem B in its coset form) re-proved at a fixed prime l ≡ 3 mod 4 with
+every 7-dependent step of torsor.md §7.4 accounted for; (4) the curve-of-
+sections / gonality bounds at l covering all parameters of degree ≤ 4
+(gonality > 8); (5) finiteness of rational j with non-surjective mod-l image
+for the chosen l, with exact non-author references (low-genus exclusions such
+as X_ns^+(11) handled by the choice of l); (6) the resulting theorem: for all
+but finitely many rational j (non-effective), Π Griff³(E⁵) is
+infinite-dimensional, with any residual hypothesis stated exactly; each
+statement marked proved / imported / computed; computations as a committed
+bundle (Ergodis first; reasons recorded; every SHA256SUMS entry tracked);
+fresh Fable red team with no blocking defect. Then C1384 (new paper) uses the
+result. Note: cold read 2 of sym5-griffiths-density does not depend on this.
+
+* TODO Change of regulator prime: Abel-Jacobi torsor at a large prime l ≡ 3 mod 4; remove the level-7 exceptional families; cofinite theorem for Sym^5 Griffiths groups (all but finitely many rational j)
+:PROPERTIES:
+:ID: org:01a24f1d-dbf3-7020-b16e-fc543d71ac34
+:ADDED: [2026-12-06 Sun 23:08]
+:END:
+
+Work as defined under Scope and gate above; the stopping condition is that gate.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
