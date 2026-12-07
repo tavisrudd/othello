@@ -578,3 +578,9 @@ Trust boundary. Computed: the fixed-point data and `β` (`rh.py`); the class cou
 Theorem 1.6, Lemmas 2.1–2.3, Props. 2.4–2.6. Imported: §3.2. Not done: the explicit rational points
 of any of the curves in Σ; the branch set `B` of `Sec` beyond `0, 1728, ∞, 16384/5` is not computed
 (only its finiteness is used).
+
+## Errata (repair check, 2026-12-06)
+
+- §3.9 induction: the visited group is a Γ-conjugate of H_{i+1}, either the enqueued representative or the earlier group it was deduplicated against.
+- §4, transitive case: read "the cyclotomic character mod 3 is surjective" for "its determinant mod 9 is surjective".
+- §4, Chebotarev step: M_w is already Galois over K; "Galois closure" is redundant.
