@@ -413,3 +413,13 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Cheapest discriminator:** run the conjugate-route evaluator on a rational-marking residue at 47 or 59 and compare with the A₅ route's undetermined status.
 **Evidence:** computed (rank and span over F_7), not audited
 **Status:** open lead
+
+### 2026-12-06 — The 222 and 411 class sums look proportional with a constant depending only on p mod 7
+
+**Provenance:** C1378 audit, `notes/C1378/audit.md` closing pass (bundle `notes/C1378/bundle/`, commit 62886ef2a).
+**Was I looking for this?:** no — the audit targeted the F_{p²} transposition, the swap relation and the conjugate return lemma.
+**Observed / musing:** in 40 of 40 cases the class sums of types 222 and 411 are proportional with a constant depending only on p mod 7, so N = u_p·(r4 − r6). Unexplained; if structural it would shorten the certificate computation to two sums.
+**Gem signal:** a closed form for N would make condition (4) a cheap test and might explain the zeros (e.g. (47, 29)) as a vanishing of r4 − r6.
+**Cheapest discriminator:** test proportionality at more primes and markings with the C1378 PARI enumerator, then look for a correspondence between the two conjugacy classes in PGL₂(F₅).
+**Evidence:** computed, 40 cases
+**Status:** open lead

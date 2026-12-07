@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1378
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1377 conjugate-marking result (8ed7b1472); Tavis 2026-12-06
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-06 Sun 17:12]
+  Agent: opus-5.5-medium
+  Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+- Card state STARTED → DONE [2026-12-06 Sun 18:09]
+  Note: notes/C1378/audit.md (62886ef2a): F_{p^2} transposition holds with repairs; swap relation proved (sign -1); conjugate return lemma proved; (47,40), (53,2), (53,35) re-verified independently; p ≢ -1 mod 7 hypothesis removed; N=0 at (47,29) is a true zero
   Agent: opus-5.5-medium
   Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
 :END:
@@ -47,10 +51,15 @@ corestriction), with every unit condition; (4) re-verification of the
 certificate (47, 40) under the audited definition, independent of the C1377
 code where feasible. Ergodis first for computations, reason recorded otherwise.
 
-* TODO Audit conjugate-marking certificates: F_{p^2} transposition of the certificate appendix, swap-relation sign, conjugate return lemma
+* DONE Audit conjugate-marking certificates: F_{p^2} transposition of the certificate appendix, swap-relation sign, conjugate return lemma
 :PROPERTIES:
 :ID: org:01a24dd8-4fc9-762a-a053-165b51dda3c1
 :ADDED: [2026-12-06 Sun 17:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-06 Sun 18:09] \\
+  Agent: opus-5.5-medium
+  Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
 :END:
 
 Fable sub-agent; budget: about three hours or two distinct approaches per open item.

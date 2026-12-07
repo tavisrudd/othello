@@ -44,6 +44,7 @@
 - [2026-12-05 Sat 22:08] [[file:../C1365/index.org][C1365]] — Theorem proved with N_0 = 3 and written up as papers/sym5-griffiths-tower (mirror 9e29488): the Sym^5 summand of Griff^3(176c2^5) is infinite-dimensional over Q-bar and C. Astra cold read: accept after minor revisions (addressed); Claude cold read minor.
 - [2026-12-05 Sat 23:32] [[file:../C1371/index.org][C1371]] — Five protocol cold reads (gpt-6-astra, fresh, full journal-style) saved verbatim with input hashes (335bd8d3c); revisions under C1372.
 - [2026-12-06 Sun 15:17] [[file:../C1376/index.org][C1376]] — Report notes/C1376/report.md (bundle 54219e14a): symmetry and row relation forced; value at 23 derived from 97/653 rows via unit rows; no local forcing law; modular-unit conjecture open
+- [2026-12-06 Sun 18:09] [[file:../C1378/index.org][C1378]] — notes/C1378/audit.md (62886ef2a): F_{p^2} transposition holds with repairs; swap relation proved (sign -1); conjugate return lemma proved; (47,40), (53,2), (53,35) re-verified independently; p ≢ -1 mod 7 hypothesis removed; N=0 at (47,29) is a true zero
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
