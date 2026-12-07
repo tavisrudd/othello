@@ -56,7 +56,7 @@
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Polynomial identities checked at more points than their degree: disc of Q_J, disc of (X+27)(X+3)^3-JX, discriminant of the root model, the Fricke identity, and the model identities of kappa_w and kappa_0 (density23.py); the family isogeny phi_t: R_t -> E_t given by Velu's formulas, with j(R_t) = J_3(t) and j(E_t) = J_1(t) (velu.py)."
+    "role": "Polynomial identities checked at more points than their degree: disc of Q_J, disc of (X+27)(X+3)^3-JX, discriminant of the root model, the Fricke identity, and the model identities of kappa_w and kappa_0 (density23.py); the family isogeny phi_t: R_t -> E_t given by Velu's formulas, with j(R_t) = J_3(t), j(E_t) = J_1(t) and the discriminant of the model E_t (velu.py)."
   },
   "propagation47": {
     "checksum_manifest": "verification/propagation-47/SHA256SUMS",
@@ -78,6 +78,6 @@
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Third implementation (standard library, sharing no code with detector-23, fixed-lines-23, cross-check-23 or conjugate-47) of the linear algebra of the certificates, from the printed tables of Propositions cert-computation(3) and cert-computation-47(3) alone: the forms m_{g,i} and D on the basis l_0, l_1, l_2 of L, a solution of the 300 equations with the kernel at 23, a vector v with two (p = 23) or three (p = 47) nonzero entries and sum v m = D, and N = 5 at s = 3 and s = -3 (p = 23) and N = 1 (p = 47); and the relation between the tables at s = 3 and s = -3 that Lemma cert-swap predicts, which holds for the sign -1 and fails for +1 (value_table.py)."
+    "role": "Third implementation (standard library, sharing no code with detector-23, fixed-lines-23, cross-check-23 or conjugate-47) of the linear algebra of the certificates, from the printed tables of Propositions cert-computation(3) and cert-computation-47(3) alone: the forms m_{g,i} and D on the basis l_0, l_1, l_2 of L, a solution of the 300 equations with the kernel at 23, a vector v with two (p = 23) or three (p = 47) nonzero entries and sum v m = D, and N = 5 at s = 3 and s = -3 (p = 23) and N = 1 (p = 47); and the relation between the tables at s = 3 and s = -3 that Lemma cert-swap predicts, which holds for the sign -1 and fails for +1 (value_table.py); N recomputed under the eight combinations of g or g^-1 in tau_g, p or p^-1 as the scalar on y, and hg or gh in b_{g,i}: always solvable, N in {5, 6} at 23 and {1, 4} at 47."
   }
 }

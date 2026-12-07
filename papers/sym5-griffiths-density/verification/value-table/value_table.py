@@ -18,6 +18,10 @@ Input: only the printed tables of the propositions on the finite computations at
 3. at 23, tests the relation that the swap relation predicts between the tables at s = 3
    and s = -3: for odd gamma, chi(sigma^(3)_{h,i}) = eps (chi(sigma^(-3)_{h',gamma^-1 i})
    - chi(sigma^(-3)_{h',gamma^-1 5})), h' = gamma^-1 h gamma, for one sign eps.
+4. for both certificates, recomputes N under every combination of the conventions that an
+   implementation could plausibly get wrong: g or g^-1 in tau_g, p or p^-1 as the scalar on
+   W_y (the Frobenius eigenvalue on y), and hg or gh in b_{g,i}; it records N, or that the
+   300 equations become unsolvable.  Reversing the sign of D multiplies N by -1.
 
 Run with --check to compare with value-table.json.
 
@@ -305,11 +309,15 @@ for I, J in QUINT:
 D_ROW = on_basis(D_ELEM)
 
 
-def m_rows(p, gs):
-    """m_{g,i} on the basis l_0, l_1, l_2 for g in gs and 0 <= i <= 4."""
+def m_rows(p, gs, g_inverse=True, ybar=None):
+    """m_{g,i} on the basis l_0, l_1, l_2 for g in gs and 0 <= i <= 4.
+
+    The convention of the appendix is tau_g = g^-1 on W_x plus p g^-1 on W_y; g_inverse=False
+    uses g in place of g^-1, and ybar replaces the scalar p mod 7."""
     rows = {}
+    ybar = p % P7 if ybar is None else ybar
     for g in gs:
-        tau = v_matrix(inv(g), p % P7)
+        tau = v_matrix(inv(g) if g_inverse else g, ybar)
         eta = [wedge2_apply(tau, C_ON_XI[b]) for b in range(45)]
         zeta = []
         for a in range(45):
@@ -343,8 +351,10 @@ def extend(reps, grp):
     return full
 
 
-def b_values(full, gs):
-    return {(g, i): sum(C_COEF[h] * full[mul(h, g)][i] for h in A5) % P7
+def b_values(full, gs, right=True):
+    """b_{g,i} = sum_h c_h chi(sigma_{hg,i}); right=False uses gh in place of hg."""
+    return {(g, i): sum(C_COEF[h] * full[mul(h, g) if right else mul(g, h)][i]
+                        for h in A5) % P7
             for g in gs for i in range(5)}
 
 
@@ -442,6 +452,30 @@ def certificate(p, reps, grp, gs):
     }, full, b
 
 
+def variants(p, reps, grp, gs):
+    """N under each combination of the conventions g or g^-1 in tau_g, p or p^-1 as the
+    scalar on W_y, and hg or gh in b_{g,i}; "unsolvable" when the 300 equations have no
+    solution.  Reversing the sign of D multiplies N by -1 and is not listed."""
+    full = extend(reps, grp)
+    out = {}
+    for g_inverse in (True, False):
+        for scalar in ("p", "p^-1"):
+            ybar = p % P7 if scalar == "p" else pow(p, -1, P7)
+            rows = m_rows(p, gs, g_inverse, ybar)
+            for right in (True, False):
+                b = b_values(full, gs, right)
+                part, kernel = solve(rows, b)
+                key = "tau:%s scalar:%s b:%s" % ("g^-1" if g_inverse else "g", scalar,
+                                                 "hg" if right else "gh")
+                if part is None:
+                    out[key] = "unsolvable"
+                    continue
+                for kv in kernel:
+                    assert sum(D_ROW[e] * kv[e] for e in range(3)) % P7 == 0
+                out[key] = sum(D_ROW[e] * part[e] for e in range(3)) % P7
+    return out
+
+
 def swap_check(full_plus, full_minus):
     """Signs eps for which the table at s = 3 is eps times the transform of the table at -3."""
     result = {}
@@ -482,6 +516,9 @@ def main():
     out["p23_b_equal_at_both_markings"] = bs[3] == bs[-3]
     out["p47"], _, _ = certificate(47, table47, ODD, ODD)
     out["swap_23"] = swap_check(fulls[3], fulls[-3])
+    out["conventions"] = {"p23_s+3": variants(23, table23[3], A5, A5),
+                          "p23_s-3": variants(23, table23[-3], A5, A5),
+                          "p47": variants(47, table47, ODD, ODD)}
     text = json.dumps(out, indent=1, sort_keys=True) + "\n"
     if "--check" in sys.argv:
         if OUT.read_text() != text:

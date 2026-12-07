@@ -119,7 +119,7 @@ twists \(\F_7(r)\). As \(p\not\equiv1\pmod7\), \(H^1(k,\F_7(1))=0\). Over
 \(k_2=\F_{p^2}\) the analogous group vanishes only if
 \(p^2\not\equiv1\pmod7\), as at \(47\), where \(p^2\equiv4\); nothing below
 uses its vanishing: for conjugate markings the class \(y\) is defined over
-\(k\) and restricted to \(k_2\), and the classes \(\epsilon'_i\) in the proof
+\(k\) and restricted to \(k_2\), and the classes \(\mathsf f'_i\) in the proof
 of Lemma~\ref{lem:cert-value} are killed by the vanishing of geometric
 integrals. For a
 finite extension \(k'\) of \(k\), evaluation at \(\varphi^{[k':k]}\)
@@ -304,10 +304,10 @@ is an isomorphism \(\upsilon\) of \(H^1(R_{\bar k},\Q_7)\) onto
  \mathcal E(f_{i5}^*\tilde x,f_{j5}^*\tilde x)=
  \mathcal E(f_{i5}^*\tilde y,f_{j5}^*\tilde y)=0,
 \]
-where \(2\gamma_s=c_s\), with \(c_s\) the integer of
+where \(\gamma_s=c_s/2\), viewed in \(\Z_7\), with \(c_s\) the integer of
 Lemma~\ref{lem:cert-degree} for \(s\in\mathcal O\subset\C\), which applies as
-\(s\) is admissible (Lemma~\ref{lem:cert-edge}(1)); so
-\(\gamma_s\) is a unit of \(\Z_7\), and its
+\(s\) is admissible (Lemma~\ref{lem:cert-edge}(1)). By that lemma
+\(c_s\) is \(\pm\) a power of two, hence prime to seven, so \(\gamma_s\) is a unit of \(\Z_7\), and its
 square modulo \(7\), a nonzero square, is \(1\), \(2\) or \(4\); this says
 no more than that \(\gamma_s\) is a unit. The Gram determinant of
 \(\mathcal E\) on the ten classes \(f_{i5}^*\tilde x,f_{i5}^*\tilde y\) is
@@ -489,11 +489,11 @@ the signed sum is \(3!\,2!\,\mathsf D(\ell_S)\) and the total is
 \(2\cdot\tfrac{12}{120}\mathsf D(\ell_S)\).
 
 By~\eqref{eq:cert-additive}, replacing \(f\) by \(f^\flat=f-f(\ell_0)\)
-replaces \(x_i\) by \(x_i-\epsilon_i\) and \(y_i\) by \(y_i-\epsilon'_i\),
-with \(\epsilon_i\in H^1(k_s,\F_7)\) and \(\epsilon'_i\in H^1(k_s,\F_7(1))\).
+replaces \(x_i\) by \(x_i-\mathsf f_i\) and \(y_i\) by \(y_i-\mathsf f'_i\),
+with \(\mathsf f_i\in H^1(k_s,\F_7)\) and \(\mathsf f'_i\in H^1(k_s,\F_7(1))\).
 Products of two such classes vanish, as \(k_s\) has cohomological
-dimension one. A term with one of them is \(\epsilon_i\) or
-\(\epsilon'_i\) times a geometric integral of four of the classes with
+dimension one. A term with one of them is \(\mathsf f_i\) or
+\(\mathsf f'_i\) times a geometric integral of four of the classes with
 distinct indices: \(\int_{S_{\bar k}}x_ax_by_cy_d=\gamma_s^2I_0(x_a\wedge
 x_b,y_c\wedge y_d)=\gamma_s^2(-1+1)=0\), and
 \(\int_{S_{\bar k}}x_ax_bx_cy_d=\gamma_s^2I_0(x_a\wedge x_b,x_c\wedge
@@ -620,13 +620,32 @@ are separate computations (see the paragraph after
 Lemma~\ref{lem:fano-swap}), are related as the swap relation predicts
 (Remark~\ref{rem:cert-table}).
 
+The value \(N\) also depends on conventions that an implementation could
+get wrong: whether \(\tau_g\) is formed with \(g\) or \(g^{-1}\), whether
+Frobenius acts on \(y\) by \(p\) or by \(p^{-1}\), whether \(b_{g,i}\) is
+formed with \(hg\) or \(gh\), and the sign of \(\mathsf D\). Reversing the
+sign of \(\mathsf D\) multiplies \(N\) by \(-1\). Under each of the eight
+combinations of the other three choices the system of~(4) stays solvable,
+and \(N\) is \(5\) with \(p\) and \(6\) with \(p^{-1}\) at both markings at
+\(23\), and \(1\) with \(p\) and \(4\) with \(p^{-1}\) at \(47\); the side
+on which \(g\) acts and the order of \(h\) and \(g\) do not change it. So
+none of these convention errors turns a nonzero \(N\) into zero. The third
+implementation of Appendix~\ref{app:evidence} records these values. The
+finite input that remains is the list of vectors of~(3) and of
+Proposition~\ref{prop:cert-computation-47}(3): four vectors at each marking
+at \(23\) and three at \(47\). With the cubics, the maps \(hF\) and
+\(gF\), the class representatives and the homomorphism \(\chi\) fixed
+above, these vectors are determined, so their recomputation by an
+enumeration independent of both programs is a well-posed finite task, and
+the printed tables are what it would be compared with.
+
 \begin{remark}\label{rem:cert-table}
 \emph{The value in a basis.} Identify \(W_x\) and \(W_y\) with
 \(W_\Z\otimes\F_7\) through \(x_i,y_i\mapsto e_i-e_5\), let \(\det\) be the
 coordinate of \(\bigwedge^5\) in the basis \(e_0-e_5,\dots,e_4-e_5\), and
 let \(C\) act on \(\bigwedge^2W\) as the sum of the twelve elements of \(A_5\)
 conjugate to \(z\mapsto z+1\). The forms
-\(\ell_k(x_I\wedge y_J)=\det(x_I\wedge C^ky_J)\), \(k=0,1,2\), are invariant
+\(\mathsf l_k(x_I\wedge y_J)=\det(x_I\wedge C^ky_J)\), \(k=0,1,2\), are invariant
 and form a basis of \(\mathcal L\); in it \(\mathsf D=(3,0,5)\).
 Table~\ref{tab:cert-value} gives, for each certificate, a vector \(v\) with
 \(\sum v_{g,i}\mathsf m_{g,i}=\mathsf D\), the forms \(\mathsf m_{g,i}\) and the
@@ -659,7 +678,7 @@ Corollary~\ref{cor:cert-swap-sign}.
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{@{}lllll@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
 Certificate & \((g,i)\colon v_{g,i};\ \mathsf m_{g,i};\ b_{g,i}\) & \(N\) & \(\ell\)\\
 \midrule
@@ -670,7 +689,7 @@ Certificate & \((g,i)\colon v_{g,i};\ \mathsf m_{g,i};\ b_{g,i}\) & \(N\) & \(\e
 \end{tabular}
 \caption{The value \(N=\sum v_{g,i}b_{g,i}\) of Propositions~\ref{prop:cert-computation}(4)
 and~\ref{prop:cert-computation-47}(4), with all forms in the basis
-\(\ell_0,\ell_1,\ell_2\) of \(\mathcal L\) (Remark~\ref{rem:cert-table}), in
+\(\mathsf l_0,\mathsf l_1,\mathsf l_2\) of \(\mathcal L\) (Remark~\ref{rem:cert-table}), in
 which \(\mathsf D=(3,0,5)\). The entries are in \(\F_7\); \(v\) vanishes
 outside the listed pairs, and \(\ell\) is a solution of the \(300\)
 equations \(\mathsf m_{g,i}(\ell)=b_{g,i}\). The elements \(h_2,h_5\) are those
@@ -696,9 +715,11 @@ Let \(s=\pm3\). Choose \(v\) with
 \]
 as \(N_s=5\). Therefore
 \(\Theta([\bar X_9])=\tfrac12(\gamma_3^2+\gamma_{-3}^2)\) by
-Lemma~\ref{lem:cert-value}(2). Both terms are
-nonzero squares in \(\F_7\), and \(-1\) is not a square modulo \(7\), so
-the sum is nonzero. As shown after~\eqref{eq:cert-theta}, this
+Lemma~\ref{lem:cert-value}(2). By
+Lemma~\ref{lem:cert-c-constant}(3), \(\gamma_3^2=\gamma_{-3}^2\), so
+\(\Theta([\bar X_9])=\gamma_3^2\ne0\). Without that lemma the conclusion
+also holds: both terms are nonzero squares in \(\F_7\), and \(-1\) is not a
+square modulo \(7\), so their sum is nonzero. As shown after~\eqref{eq:cert-theta}, this
 proves~(2).
 \end{proof}
 

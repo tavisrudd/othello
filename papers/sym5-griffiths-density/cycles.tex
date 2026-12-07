@@ -28,7 +28,7 @@ Symbol & Meaning & Where\\
 \(b,\Q_b\) & \(\cl(B)\bmod7\) and the field cut out by it & \S\ref{sec:chebotarev}\\
 \bottomrule
 \end{tabular}
-\caption{Principal notation. In Appendix~\ref{app:certificate}, \(k=\F_p\), \(F\) is the \(p\)-power map on coordinates, which is the Frobenius endomorphism of \(R=R_{\bar w}\), and \(x,y\) are classes on \(R\). Some letters also have a local meaning: \(s\) is a root of \(Q_J\) outside \(\F_p\) in Proposition~\ref{prop:sibling-sign}; \(\mu\) is the scaling \((X,Y)\mapsto(\mu^2X,\mu^3Y)\) in its proof and the group law in Appendix~\ref{app:certificate}; \(\iota\) is an isomorphism of curves in that proof and an involution of the labels in Appendix~\ref{app:fano}; \(\delta\) is the arithmetic diagonal class in Appendix~\ref{app:certificate}, and \(\delta_{ij}\) the Kronecker symbol; \(\sigma\) is the element of Lemma~\ref{lem:regular}, \(\sigma_1,\sigma_2\) are local sections in the proof of Lemma~\ref{lem:integral-model}, and \(\sigma_{h,i}\) are the fixed-line sums of Appendix~\ref{app:certificate}.}
+\caption{Principal notation. In Appendix~\ref{app:certificate}, \(k=\F_p\), \(F\) is the \(p\)-power map on coordinates, which is the Frobenius endomorphism of \(R=R_{\bar w}\), and \(x,y\) are classes on \(R\). Some letters also have a local meaning: \(s\) is a root of \(Q_J\) outside \(\F_p\) in Proposition~\ref{prop:sibling-sign}; \(\mu\) is the scaling \((X,Y)\mapsto(\mu^2X,\mu^3Y)\) in its proof and the group law in Appendix~\ref{app:certificate}; \(\iota\) is an isomorphism of curves in that proof and an involution of the labels in Appendix~\ref{app:fano}; \(\delta\) is the arithmetic diagonal class in Appendix~\ref{app:certificate}, and \(\delta_{ij}\) the Kronecker symbol; \(\sigma\) is the element of Lemma~\ref{lem:regular}, \(\sigma_1,\sigma_2\) are local sections in the proof of Lemma~\ref{lem:integral-model}, and \(\sigma_{h,i}\) are the fixed-line sums of Appendix~\ref{app:certificate}. The letter \(\ell_0\) is always the base line; the auxiliary prime of Setup~\ref{setup:propagation} is \(\ell'\), and the basis of invariant forms in Appendix~\ref{app:certificate} is \(\mathsf l_0,\mathsf l_1,\mathsf l_2\). Besides the transport characters \(\varepsilon_m\), \(\varepsilon\) denotes the sign of the swap relation in Appendix~\ref{app:certificate}.}
 \label{tab:notation}
 \end{table}
 
@@ -136,10 +136,14 @@ on curves \(C_i\) under correspondences. After \(\Pi\), each
 correspondence induces a morphism of Hodge structures
 \(H^1(C_i)(-2)\to\Sym^5H^1(R)\); the target is irreducible under the
 Hodge group \(\mathrm{SL}_2\) of the non-CM curve and has a \((5,0)\)
-part, which the source lacks, so the morphism is zero, and by comparison
-also in \(\Q_7\)-adic cohomology. The Abel--Jacobi class of each summand
-is the image of a Kummer class under this map, hence zero over \(L'\),
-and corestriction gives the statement over \(L\).
+part, which the source lacks, so the morphism is zero. By the comparison
+theorem the induced map of \(\Q_7\)-adic cohomology,
+\(H^1(C_{i,\overline\Q},\Q_7)(-2)\to V_R\), is zero; it is a map of
+\(G_{L'}\)-modules. The rational Abel--Jacobi class of each summand is the
+image under this map of the Kummer class of a degree-zero divisor on
+\(C_i\), so it is zero over \(L'\), and corestriction gives the statement
+over \(L\), as restriction from \(L\) to \(L'\) followed by corestriction
+is multiplication by \([L':L]\).
 \end{proof}
 
 For \(R\) as in Lemma~\ref{lem:aj} and defined over a number field
@@ -156,7 +160,11 @@ Let \(X\) be a smooth projective variety over a number field. Base change
 \end{lemma}
 \begin{proof}
 Base change preserves homological triviality, by the comparison theorem,
-and algebraic equivalence. An algebraic equivalence over \(\C\) consists of finitely many smooth
+and algebraic equivalence. An element of the kernel is represented by a
+cycle \(Z\) with integer coefficients, after clearing denominators, of
+which a positive multiple \(mZ\) is algebraically equivalent to zero over
+\(\C\); it suffices to show that \(mZ\) is algebraically equivalent to zero
+over \(\overline\Q\). An algebraic equivalence over \(\C\) consists of finitely many smooth
 projective curves, correspondences, degree-zero divisors and rational
 functions realizing an identity of cycles; all are defined over a finitely
 generated \(\overline\Q\)-algebra \(A\subset\C\). After shrinking
@@ -236,18 +244,21 @@ Let \(p\ge5\), \(p\ne7\). A residue \(\bar w\in\F_p\) is \emph{good} if
 of \(\mathcal V_{\bar s}\) over \(k_{\bar w}\) is nonempty. The markings
 \(\pm\bar s\) are \emph{rational} if \(\bar w\) is a square in \(\F_p\) and
 \emph{conjugate} otherwise, when \(k_{\bar w}=\F_{p^2}\) and the Frobenius
-of \(\F_{p^2}\) exchanges them. As in characteristic zero,
-\(\bar w(\bar w-5)\ne0\) makes the leading coefficient and the constant
-term of \(\Phi_{\bar s}\) nonzero. For a good residue, \(f_{45}\) on the
+of \(\F_{p^2}\) exchanges them. For a good residue, \(f_{45}\) on the
 Fano surface over \(k_{\bar w}\) is the morphism extending the recipe of
 Section~\ref{subsec:fano-recipe}, \(f_{ij}=f_{45}\circ g^{-1}\) as in
 characteristic zero, and \(\bar X_{\bar w}=\tfrac12\tr_*\bar Z_{\bar s}\) on
-\(R_{\bar w}^5\), the half trace from the marking algebra
-\(\F_p[X]/(X^2-\bar w)\): it is \(\tfrac12(\bar Z_{\bar s}+\bar Z_{-\bar s})\)
+\(R_{\bar w}^5\) is the half trace from the marking algebra
+\(\F_p[X]/(X^2-\bar w)\).
+\end{definition}
+
+So \(\bar X_{\bar w}\) is \(\tfrac12(\bar Z_{\bar s}+\bar Z_{-\bar s})\)
 for rational markings, and \(\tfrac12\pi_*\bar Z_{\bar s}\) for conjugate
 ones, where \(\pi\colon R^5_{\bar w,\F_{p^2}}\to R^5_{\bar w}\) is the
-projection.
-\end{definition}
+projection. As in characteristic zero, \(\bar w(\bar w-5)\ne0\) makes the
+leading coefficient and the constant term of \(\Phi_{\bar s}\) nonzero.
+That \(f_{45}\) extends to a morphism is part of
+Lemma~\ref{lem:integral-model}.
 
 Let \(E_0\) be the curve \(176\mathrm{c}2\) (LMFDB label
 \(176.\mathrm a1\)), \(y^2=x^3-x^2-77x+289\), without complex
@@ -267,7 +278,7 @@ so \(\kappa\) has good reduction there. The curve \(E_w\) is
 \(176\mathrm{c}1\) (LMFDB \(176.\mathrm a2\)), \(3\)-isogenous to \(E_0\)
 over \(\Q\); these two curves form the isogeny class.
 
-\begin{proposition}\label{prop:specialization}\coverage{absent}\imports{specialization}
+\begin{proposition}\label{prop:specialization}\coverage{absent}\uses{lem:fano-projector}\imports{basechange,cycleclass}
 Let \(\mathcal O\) be a henselian discrete valuation ring with fraction
 field \(K\) of characteristic zero and finite residue field \(k\) of
 characteristic different from \(7\). Let \(\mathcal R/\mathcal O\) be an
@@ -281,10 +292,60 @@ change. Then \(\cl(Y)=\operatorname{inf}\cl(\overline Y)\) in
 \(H^1(K,T_{\mathcal R_K})\), and inflation is injective on \(H^1\).
 \end{proposition}
 \begin{proof}
-This is \cite[Proposition~3.7]{RuddTower}. Its proof there uses, besides
-smooth and proper base change and the trace morphism, the statement that
-\(\Pi\) kills every row \(b\ne5\) of the Hochschild--Serre spectral
-sequence, which is Lemma~\ref{lem:fano-projector}.
+The statement and its proof are those of~\cite[Proposition~3.7]{RuddTower}.
+Fix \(\Lambda=\Z/7^\mu\); all groups below are finite, so the statement
+for \(\Z_7\)-coefficients follows by passing to the limit over \(\mu\).
+Put \(X=\mathcal R^5\), smooth and projective over
+\(S=\operatorname{Spec}\mathcal O\) of relative dimension five, and write
+\(X_K,X_k\) for its fibres.
+
+\emph{A class on the model.} Write \(g_i:\mathcal S_i\to S\) and
+\(g:X\to S\) for the structure maps, smooth and projective of relative
+dimensions two and five, so that \(g_i=g\circ f_i\). Poincar\'e duality
+for smooth morphisms \cite[Exp.~XVIII, Th\'eor\`eme~3.2.5]{SGA4} gives
+\(g_i^!\Lambda=\Lambda(2)[4]\) and \(g^!\Lambda=\Lambda(5)[10]\), hence
+\(f_i^!\Lambda=\Lambda(-3)[-6]\). As \(f_i\) is proper, adjunction gives
+the Gysin map
+\[
+ f_{i*}:H^0(\mathcal S_i,\Lambda)=H^6(\mathcal S_i,f_i^!\Lambda(3))
+ \longrightarrow H^6(X,\Lambda(3)).
+\]
+These identifications are built from the trace morphisms of \(g_i\) and
+\(g\), which commute with base change
+\cite[Exp.~XVIII, Th\'eor\`eme~2.9, (Var~2)]{SGA4}, so \(f_{i*}\) is
+compatible with base change to \(K\) and to \(k\). On each fibre,
+\(f_*(1)\) is the cycle class of the proper pushforward of the fundamental
+class, multiplicity included, by the compatibility of the cycle class with
+proper pushforward (proof of Lemma~\ref{lem:transport}). The
+correspondence \(\Pi\) is built from diagonals, zero sections and
+permutations of the factors, so it acts on \(H^*(X_T,\Lambda)\) for every
+\(S\)-scheme \(T\), compatibly with base change, and on a fibre this is
+its usual action, which commutes with the cycle class. Hence
+\(c=\Pi\sum_i\alpha_if_{i*}(1)\in H^6(X,\Lambda(3))\) restricts to
+\(\cl(Y)\) on \(X_K\) and to \(\cl(\overline Y)\) on \(X_k\).
+
+\emph{Comparison of the spectral sequences.} The sheaves
+\(R^bg_*\Lambda(3)\) are locally constant \cite[Exp.~XVI]{SGA4}, so they
+are \(G_k\)-modules \(M_b=H^b(X_{\overline k},\Lambda(3))\), and their
+restriction to \(\operatorname{Spec}K\) is \(M_b\) with \(G_K\) acting
+through \(G_K\to G_k\); this identifies \(M_b\) with
+\(H^b(X_{\overline K},\Lambda(3))\). Since \(\mathcal O\) is henselian,
+\(H^a(S,R^bg_*\Lambda(3))=H^a(k,M_b)\) and
+\(H^n(X,\Lambda(3))=H^n(X_k,\Lambda(3))\) by proper base change
+\cite[Exp.~XII, \S5]{SGA4}. The Leray spectral sequence of \(g\) thus maps
+isomorphically to the Hochschild--Serre spectral sequence of \(X_k\), and
+maps to that of \(X_K\) by inflation \(H^a(k,M_b)\to H^a(K,M_b)\) on
+\(E_2\)-terms. The projector acts on all three spectral sequences
+compatibly and kills every row \(b\ne5\)
+(Lemma~\ref{lem:fano-projector}), so
+\[
+ \Pi H^6(X_k,\Lambda(3))=H^1(k,\Pi M_5)
+ \xrightarrow{\ \operatorname{inf}\ }
+ H^1(K,\Pi M_5)=\Pi H^6(X_K,\Lambda(3))
+\]
+is the restriction from \(X\) to \(X_K\). Applied to \(c\) this gives
+\(\cl(Y)=\operatorname{inf}\cl(\overline Y)\). Inflation on \(H^1\) is
+injective by the inflation--restriction sequence.
 \end{proof}
 
 \subsection{The certificate at 23}\label{subsec:c23}

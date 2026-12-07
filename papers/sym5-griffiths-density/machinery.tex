@@ -98,33 +98,76 @@ Both are monic, and \(Q_J(0)=3^{18}\). The Fricke identity
 A \emph{modular pair} is an elliptic curve with a subgroup of order three.
 
 \begin{lemma}\label{lem:moduli}\coverage{absent}\imports{moduli}\evidence{identities}
-Let \(k\) be a field of characteristic zero and \(\mathcal C/k\) an
-elliptic curve with \(J=j(\mathcal C)\ne0,1728\). The coarse coordinate
-\(x\) of~\cite[Lemma~3.4]{RuddTower} on \(Y_0(3)\), for which
-\(j\) of the first curve is \(J_1(x)\) and \(j\) of the quotient is
-\(J_3(x)\), gives a bijection, equivariant under \(\Gal(\overline k/k)\),
-between the four subgroups of order three of \(\mathcal C_{\overline k}\)
-and the four roots of \(Q_J\), which are distinct. If \(J=J_3(t)\) and
-\(\mathcal C\) is the quotient of the modular pair with coordinate \(t\),
-the root \(729/t\) corresponds to the kernel of the dual isogeny, and the
-roots of \(g_t\) to the other three subgroups. For \(x\in k\) with
-\(x(x-5)(x+27)\ne0\) the pair \((E_x,\ker\widehat\phi_x)\) has coordinate
-\(x\), and its quotient is \(R_x\).
+There is a coordinate \(x\) on the modular curve \(X_0(3)\), defined over
+\(\Q\), such that for \(x\) in a field \(k\) of characteristic zero with
+\(x(x-5)(x+27)\ne0\) the modular pair \((E_x,\ker\widehat\phi_x)\) has
+coordinate \(x\), its quotient being \(R_x\); in it the cusps are
+\(x=0,\infty\), the \(j\)-invariants of a pair and of its quotient are
+\(J_1(x)\) and \(J_3(x)\), and the pair \((R_x,\ker\phi_x)\) has coordinate
+\(729/x\).
+Let \(\mathcal C/k\) be an elliptic curve with
+\(J=j(\mathcal C)\ne0,1728\). Then \(x\) gives a bijection, equivariant
+under \(\Gal(\overline k/k)\), between the four subgroups of order three of
+\(\mathcal C_{\overline k}\) and the four roots of \(Q_J\), which are
+distinct. If \(J=J_3(t)\) and \(\mathcal C\) is the quotient of the
+modular pair with coordinate \(t\), the root \(729/t\) corresponds to the
+kernel of the dual isogeny, and the roots of \(g_t\) to the other three
+subgroups.
 \end{lemma}
 \begin{proof}
-By~\cite[Lemma~3.4]{RuddTower}, \(x\) identifies the projective line with
-\(X_0(3)\), the pair \((E_x,\ker\widehat\phi_x)\) has coordinate \(x\)
-with quotient \(R_x\), the Fricke involution is \(x\mapsto729/x\), and for
-noncuspidal \(t\) with \(J_3(t)\ne0,1728\) the three non-backtracking
-subgroups on the quotient are indexed by the roots of \(g_t\),
-equivariantly under every Galois group fixing \(t\). The pairs
-\((\mathcal C,C)\) for the four subgroups \(C\) are pairwise
-non-isomorphic, since the only automorphisms of \(\mathcal C\) are
-\(\pm1\), and their coordinates are roots of \(J_1(X)=J\), that is, of
-\(Q_J\); so they are its four roots, distinct, in agreement
-with~\eqref{eq:disc-quartic}. The coordinate is defined over \(\Q\), so
-\(\sigma\in\Gal(\overline k/k)\) carries the coordinate of
-\((\mathcal C,C)\) to that of \((\mathcal C,\sigma C)\).
+\emph{The coordinate.} This part is~\cite[Lemma~3.4]{RuddTower}, with its
+proof. The modular curve \(X_0(3)\) is a complete nonsingular curve over
+\(\Q\)~\cite[\S7, p.~95]{MilneMF}, and its open part \(Y_0(3)\) solves the
+moduli problem of modular pairs as a coarse moduli variety: a family of
+pairs over a \(\Q\)-scheme defines a morphism to it, and its points over an
+algebraically closed field of characteristic zero are the isomorphism
+classes of pairs~\cite[\S8, Lemma~8.5 and Theorem~8.6]{MilneMF}. The map
+\(j\) forgetting the subgroup has degree
+\([\mathrm{PSL}_2(\Z):\overline\Gamma_0(3)]=4\)~\cite[\S6, p.~88]{MilneMF},
+and its poles are the cusps. On \(U=\{x(x-5)(x+27)\ne0\}\) the models
+\(R_x\) and \(E_x\) are elliptic curves, by~\eqref{eq:disc-model} and the
+identity \(4A'^3+27B'^2=-2^8\cdot3^{12}(x-5)^6x^3(x+27)^2\) for the
+coefficients of \(E_x\) (Appendix~\ref{app:evidence}); the kernel of the
+dual isogeny \(\widehat\phi_x\) is a subgroup of order three of \(E_x\),
+and \(E_x/\ker\widehat\phi_x\simeq R_x\). This family of pairs defines a
+morphism \(U\to Y_0(3)\) over \(\Q\), which extends to a morphism
+\(\mu:\mathbf P^1\to X_0(3)\) as \(\mathbf P^1\) is a smooth curve and
+\(X_0(3)\) is complete. Both \(j\circ\mu=J_1\) and \(j\) have degree four,
+so \(\mu\) has degree one and is an isomorphism; let \(x\) be the inverse
+coordinate. The cusps are the poles of \(J_1\), which are \(x=0\), of order
+three, and \(x=\infty\), simple; the points \(x=5\) and \(x=-27\) are not
+cusps, and only the displayed models degenerate there. The quotient of the
+pair with coordinate \(x\) is \(R_x\), with \(j\)-invariant \(J_3(x)\).
+
+The family of pairs \((R_x,\ker\phi_x)\) over \(U\) likewise defines a
+morphism \(w:\mathbf P^1\to\mathbf P^1\), in the coordinate \(x\), with
+\(J_1\circ w=j(R_x)=J_3\) and \(J_3\circ w=j(R_x/\ker\phi_x)=J_1\). As
+\(J_1\) and \(J_3\) have degree four, \(w\) has degree one. It carries the
+poles of \(J_3\) to poles of \(J_1\) with the same order, as it is an
+automorphism; \(J_3\) has a pole of order three at \(\infty\) and a simple
+pole at \(0\), and \(J_1\) a pole of order three at \(0\) and a simple pole
+at \(\infty\); so \(w(\infty)=0\) and \(w(0)=\infty\), and \(w(x)=c/x\) with
+\(c\in\Q^\times\). The zeros of \(J_1(c/x)\) are \(-c/27\) and the triple
+zero \(-c/243\), and those of \(J_3(x)\) are \(-27\) and the triple zero
+\(-3\); so \(c=729\), in agreement with the Fricke identity
+\(J_1(729/x)=J_3(x)\).
+
+\emph{The subgroups.} Let \(\mathcal C/k\) have \(J\ne0,1728\). The pairs
+\((\mathcal C,C)\) for the four subgroups \(C\) of order three are not
+cusps, and they are pairwise non-isomorphic, since the only automorphisms
+of \(\mathcal C_{\overline k}\) are \(\pm1\), which preserve every
+subgroup. So their coordinates are distinct, and they are roots of
+\(J_1(X)=J\), that is, of \(Q_J(X)=X^3(J_1(X)-J)\), which has degree four
+and \(Q_J(0)=3^{18}\ne0\); so they are its four roots, distinct, in
+agreement with~\eqref{eq:disc-quartic}. As the coordinate is defined over
+\(\Q\), \(\sigma\in\Gal(\overline k/k)\) carries the coordinate of
+\((\mathcal C,C)\) to that of \((\mathcal C,\sigma C)\). If \(\mathcal C\)
+is the quotient \(E_t/\ker\widehat\phi_t\) of the pair with coordinate
+\(t\), the kernel of the dual isogeny is \(E_t[3]/\ker\widehat\phi_t\), and
+\(\widehat\phi_t\) identifies \((\mathcal C,E_t[3]/\ker\widehat\phi_t)\)
+with \((R_t,\ker\phi_t)\), which has coordinate \(729/t\); the other three
+roots of
+\(Q_{J_3(t)}\) are the roots of \(g_t\).
 \end{proof}
 
 In the rest of this section \(p\) is a prime with \(p\ge5\), \(p\ne7\)
@@ -187,7 +230,9 @@ a path if and only if it fixes its parameters.
 Let \(\mathcal T_p\) be the set of \(x\in\F_p\setminus\{0,-27\}\) such
 that \(\overline Q_{J_3(x)}\) is squarefree with exactly two roots in
 \(\F_p\), and for \(x\in\mathcal T_p\) let \(f(x)\) be the root other than
-\(729/x\).
+\(729/x\). The set \(\mathcal T_p\) may contain \(5\), where the model
+\(R_5\) is singular; the statements that use a residue of
+\(\mathcal T_p\) as the residue of a parameter exclude \(5\) explicitly.
 
 \begin{proposition}\label{prop:tower-at-p}\coverage{absent}\uses{lem:local-tower,lem:moduli}
 Suppose that \(R_{\bar t}\) has trace \(a\) satisfying \((\mathrm T)\).
@@ -272,12 +317,9 @@ elliptic curve \(\mathcal C\) over \(\F_q\) write
 \(a_q(\mathcal C)=q+1-\#\mathcal C(\F_q)\), and write
 \(\bigl(\frac{\cdot}{p}\bigr)\) for the Legendre symbol.
 
-This proposition uses only \(p\ge7\), not the standing hypotheses
-\(p\ne7\) and \(p\equiv2\pmod3\); at \(p=5\) the value \(J_1(5)\) is not
-defined modulo \(p\).
-
 \begin{proposition}\label{prop:sibling-sign}\coverage{absent}\uses{lem:moduli}\imports{moduli,nos}\evidence{identities,sibling}
-Let \(p\ge7\) be a prime and \(\mathcal C\) an elliptic curve over
+Let \(p\ge7\) be a prime, not necessarily satisfying the standing
+hypotheses \(p\ne7\) and \(p\equiv2\pmod3\), and \(\mathcal C\) an elliptic curve over
 \(\F_p\) with trace \(a\) and \(J=j(\mathcal C)\notin\{0,1728,J_1(5)\}\).
 Suppose that \(Q_J\) has exactly two roots \(x_1,x_2\) in \(\F_p\), and
 let \(s\) be one of its two other roots. Then \(R_{x_1}\), \(R_{x_2}\) and
@@ -385,9 +427,13 @@ multiplication.
   algebraic. Let \(K_m=K(t_1,\ldots,t_m)\), with the place \(P_m\) induced
   by \(v\), so that \((K_m)_{P_m}=\Q_p\). The subgroup \(C_{m+1}\) is
   \(K_m\)-rational, and \(G_{K_m}\) is the stabilizer of \(C_{m+1}\) in
-  \(G_K\): by Lemma~\ref{lem:moduli}, which applies because
-  \(J_3(t_j)\ne0,1728\) (Lemma~\ref{lem:local-tower}), an element of
-  \(G_K\) fixes \(C_{m+1}\) exactly when it fixes \(t_1,\dots,t_m\).
+  \(G_K\): an element of \(G_K\) fixes \(C_{m+1}\) exactly when it fixes
+  \(t_1,\dots,t_m\). By induction on \(m\): \(C_1=\ker\widehat\phi_t\) is
+  \(K\)-rational; an element fixing \(C_{m+1}\) fixes its subgroup
+  \(C_m\) of order \(3^m\); and if \(g\in G_K\) fixes \(C_m\), it acts on
+  \(E_t/C_m\), and by Lemma~\ref{lem:moduli}, which applies because
+  \(J_3(t_{m-1})\ne0,1728\) (Lemma~\ref{lem:local-tower}), it fixes the
+  subgroup \(C_{m+1}/C_m\) exactly when it fixes its coordinate \(t_m\).
 \item Choose a basis \(e_1,e_2\) of \(T_3(E_t)\) with
   \(C_{m+1}=\langle e_1\bmod3^{m+1}\rangle\) for every \(m\); this is
   possible because the \(C_{m+1}\) form a compatible chain of cyclic
@@ -452,7 +498,9 @@ outside \(\F_p\) satisfy
  \#R_{\bar s}(\F_{p^2})=p^2+1+(a^2-2p).
 \end{equation}
 Then there is \(\eta\in N\) with \(\varepsilon_m(\eta)=1\) and
-\(\varepsilon_m^\sigma(\eta)=-1\). Only \(a^2\) enters, so \(a\) may be
+\(\varepsilon_m^\sigma(\eta)=-1\). The trace \(a^2-2p\) is nonzero, as
+\(2p\) is not a square, and this is what makes the local character at the
+siblings nontrivial. Only \(a^2\) enters, so \(a\) may be
 replaced by the trace of any curve \(\F_p\)-isogenous to a quadratic twist
 of \(R_{\bar t}\).
 \end{lemma}
@@ -507,7 +555,7 @@ ring, and we state it in that form, since Appendix~\ref{app:certificate}
 also uses it with residue field of characteristic zero.
 
 \begin{lemma}\label{lem:integral-model}\coverage{absent}\uses{prop:fano-edge}\imports{fano,neron,rational-maps}
-Let \(\mathcal O\) be a discrete valuation ring with fraction field \(K'\)
+Let \(\mathcal O\) be a discrete valuation ring with fraction field \(L'\)
 of characteristic zero and residue field \(\kappa\) of characteristic zero
 or at least five, \(s\in\mathcal O\), \(t=s^2\), and \(\bar s,\bar t\) the
 residues. Suppose that \(\bar t(\bar t+27)(\bar t-5)(\bar t+3)\ne0\),
@@ -515,7 +563,7 @@ residues. Suppose that \(\bar t(\bar t+27)(\bar t-5)(\bar t+3)\ne0\),
 \(\mathcal V_{\bar s}\) over \(\kappa\) is smooth, \(\Phi_{\bar s}\) is
 separable, and the incidence open of its Fano surface is nonempty.
 \begin{enumerate}
-\item The marking \(s\) is admissible in \(K'\). The cubic \(\mathcal V_s\)
+\item The marking \(s\) is admissible in \(L'\). The cubic \(\mathcal V_s\)
   is smooth over \(\mathcal O\), its relative Fano scheme \(\mathcal S\) is
   smooth and projective over \(\mathcal O\) with geometrically connected
   fibres of dimension two, and \(R_t\) is an abelian scheme \(\mathcal R\)
@@ -632,11 +680,11 @@ of its conditions is invariant under extension of the base field.
 
 \emph{Markings.} Let \(\pm\bar s\) be the roots of \(X^2-\bar w\) in
 \(\F_{p^2}\), \(k_{\bar w}=\F_p(\bar s)\), and \(\mathcal O\) the ring of
-integers of the unramified extension \(K'\) of \(\Q_p\) with residue field
+integers of the unramified extension \(L'\) of \(\Q_p\) with residue field
 \(k_{\bar w}\): \(\mathcal O=\Z_p\) if \(\bar w\) is a square and
 \(\mathcal O=\Z_{p^2}\) otherwise. As \(\bar w\ne0\) and \(p\) is odd,
 Hensel's lemma gives \(s\in\mathcal O\) with \(s^2=t\) and \(s\equiv\bar s\);
-the markings of \(t\) over \(K'\) are \(\pm s\), with residues \(\pm\bar s\).
+the markings of \(t\) over \(L'\) are \(\pm s\), with residues \(\pm\bar s\).
 The conditions of Definition~\ref{def:good-residue} are the hypotheses of
 Lemma~\ref{lem:integral-model} for \(\mathcal O\) and \(\pm s\). So \(t\) is
 admissible, \(R_t\) is an abelian scheme \(\mathcal R\) over \(\Z_p\) with
@@ -649,7 +697,7 @@ extending those of the generic fibre reduce to \(f_{\pm\bar s}^\flat\).
 \(f_{\pm s}^\flat\) and \([-1]\circ f_{\pm s}^\flat\), and coefficients
 \(\pm\tfrac12\in\Z_{(7)}\); the residue characteristic \(p\) is not \(7\).
 The generic cycle is \(\tfrac12(Z_s+Z_{-s})\), which is the base change of
-\(X_t\) to \(K'\), as the marking algebra splits over \(K'\); the special
+\(X_t\) to \(L'\), as the marking algebra splits over \(L'\); the special
 cycle is \(\tfrac12(\bar Z_{\bar s}+\bar Z_{-\bar s})\), the base change of
 \(\bar X_{\bar w}\) to \(k_{\bar w}\). For rational markings this is the
 definition of \(\bar X_{\bar w}\). For conjugate ones, with
@@ -658,13 +706,13 @@ definition of \(\bar X_{\bar w}\). For conjugate ones, with
 where \(\mathrm{Fr}\) is the Frobenius of \(k_{\bar w}/\F_p\); the
 construction of \(\bar Z_{\bar s}\) has coefficients in \(\F_p[\bar s]\), so
 \(\bar Z_{\bar s}^{\mathrm{Fr}}=\bar Z_{\bar s^p}=\bar Z_{-\bar s}\). So
-\(\cl\bigl((X_t)_{K'}\bigr)=\operatorname{inf}\cl\bigl((\bar X_{\bar w})_{k_{\bar w}}\bigr)\)
-in \(H^1(K',T_{R_t})\).
+\(\cl\bigl((X_t)_{L'}\bigr)=\operatorname{inf}\cl\bigl((\bar X_{\bar w})_{k_{\bar w}}\bigr)\)
+in \(H^1(L',T_{R_t})\).
 
-\emph{Descent.} If \(\bar w\) is a square, \(K'=\Q_p\), and the cycle class
+\emph{Descent.} If \(\bar w\) is a square, \(L'=\Q_p\), and the cycle class
 commutes with the base change from \(K\) to \(K_v\), which gives the
-identity. Otherwise \(K'=\Q_{p^2}\), and restriction from \(\Q_p\) to
-\(\Q_{p^2}\) carries \(\loc_v\cl(X_t)\) to \(\cl((X_t)_{K'})\) and
+identity. Otherwise \(L'=\Q_{p^2}\), and restriction from \(\Q_p\) to
+\(\Q_{p^2}\) carries \(\loc_v\cl(X_t)\) to \(\cl((X_t)_{L'})\) and
 \(\operatorname{inf}\cl(\bar X_{\bar w})\) to
 \(\operatorname{inf}\cl((\bar X_{\bar w})_{k_{\bar w}})\), as cycle classes
 commute with extension of the base field and inflation commutes with

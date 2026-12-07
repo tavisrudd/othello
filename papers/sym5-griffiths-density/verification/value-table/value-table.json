@@ -19,6 +19,38 @@
   "504312",
   "530241"
  ],
+ "conventions": {
+  "p23_s+3": {
+   "tau:g scalar:p b:gh": 5,
+   "tau:g scalar:p b:hg": 5,
+   "tau:g scalar:p^-1 b:gh": 6,
+   "tau:g scalar:p^-1 b:hg": 6,
+   "tau:g^-1 scalar:p b:gh": 5,
+   "tau:g^-1 scalar:p b:hg": 5,
+   "tau:g^-1 scalar:p^-1 b:gh": 6,
+   "tau:g^-1 scalar:p^-1 b:hg": 6
+  },
+  "p23_s-3": {
+   "tau:g scalar:p b:gh": 5,
+   "tau:g scalar:p b:hg": 5,
+   "tau:g scalar:p^-1 b:gh": 6,
+   "tau:g scalar:p^-1 b:hg": 6,
+   "tau:g^-1 scalar:p b:gh": 5,
+   "tau:g^-1 scalar:p b:hg": 5,
+   "tau:g^-1 scalar:p^-1 b:gh": 6,
+   "tau:g^-1 scalar:p^-1 b:hg": 6
+  },
+  "p47": {
+   "tau:g scalar:p b:gh": 1,
+   "tau:g scalar:p b:hg": 1,
+   "tau:g scalar:p^-1 b:gh": 4,
+   "tau:g scalar:p^-1 b:hg": 4,
+   "tau:g^-1 scalar:p b:gh": 1,
+   "tau:g^-1 scalar:p b:hg": 1,
+   "tau:g^-1 scalar:p^-1 b:gh": 4,
+   "tau:g^-1 scalar:p^-1 b:hg": 4
+  }
+ },
  "dim_L": 3,
  "p23_b_equal_at_both_markings": true,
  "p23_s+3": {

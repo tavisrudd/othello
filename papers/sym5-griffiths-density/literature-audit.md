@@ -6,9 +6,12 @@ the novelty audit behind `claim-ledger.md`, following the read-depth vocabulary 
 refer to the author's literature cache, which stores the bytes that were read. The manuscript
 contains no novelty or priority sentence; the ledger rows N1–N4 carry the verdicts.
 
-Of the **41 external works** cited, **one was read at full text**; 27 are `partial`, 10 `review
-only`, 3 `secondary only`. The two companion manuscripts are internal. The load-bearing pinpoints
-were checked against the cached sources on 6 December 2026; the results are in § "Pinpoint check".
+Of the **56 external works** cited, **two were read at full text**; 39 are `partial`, 8 `review
+only`, 4 `secondary only`, 3 `abstract/metadata only`. The two companion manuscripts are internal;
+the tower paper's Lemma 3.4 and Proposition 3.7 are proved in the manuscript with their proofs,
+so the companions are cited for attribution and in remarks only. The
+load-bearing pinpoints were checked against the cached sources on 6 December 2026; the results are
+in § "Pinpoint check" and § "Further sources (December 2026)".
 
 ## Novelty audit (December 2026)
 
@@ -156,12 +159,6 @@ Review only (zbMATH Open):
   are no relations of algebraic equivalence among these 1-cycles". Whether the independence is
   integral or rational was not checked against the paper; the manuscript says only "not finitely
   generated", which is the title's claim.
-- **Fakhruddin, *Algebraic cycles on generic abelian varieties*, Compositio Math. 100 (1996),
-  101–119** (`Fakhruddin96`), Zbl 0871.14005. The review describes conjectures on the Chow groups
-  of generic abelian varieties, proofs of part of them in two cases, and "interesting results about
-  Griffiths groups" without stating them. The manuscript says only that Fakhruddin studied cycles,
-  and Griffiths groups in particular, on generic abelian varieties; it does not attribute an
-  isogeny construction to him.
 - **Collino–Pirola, *The Griffiths infinitesimal invariant for a curve in its Jacobian*, Duke
   Math. J. 78 (1995), 59–88** (`CollinoPirola95`), Zbl 0846.14016, DOI
   10.1215/S0012-7094-95-07804-1. The review: the infinitesimal invariant of the normal function of
@@ -187,18 +184,89 @@ Review only (zbMATH Open):
   Lilienfeldt arXiv:2107.06731v3 §1 (partial; cache SHA-256
   `4ca132e983f26d261da63f2601093fe2d99b0ee69c6f3846f17a98661fb1c306`). The full text is behind
   Project Euclid's bot wall; no theorem number was verified, so the manuscript gives none.
-- **Voisin, Duke Math. J. 102 (2000)**, Zbl 0995.14013 (reviewer's summary of the main result).
-- **Nori 1989** and **Zelinsky 1991**, as in the tower paper's record.
+- **Eskandari–Murty, *On the harmonic volume of Fermat curves*, Proc. Amer. Math. Soc. 149
+  (2021), 1919–1928** (`EskandariMurty`), Zbl 1471.14019. The review: the harmonic volume of the
+  Fermat curve F(n) has infinite order when n is divisible by a prime greater than 7. The
+  manuscript states exactly this, attributed to the paper; unverified against the paper.
+- **Rosenschon–Srinivas, *The Griffiths group of the generic abelian 3-fold*, Tata Inst. Fund.
+  Res. Stud. Math. 21 (2010), 449–467** (`RosenschonSrinivas`), Zbl 1222.14010. The review:
+  `Griff^2(A) ⊗ Z/l` is infinite for the generic principally polarized complex abelian threefold
+  and all but finitely many primes l. The manuscript states this without a theorem number.
 
 Secondary only:
 
 - **Collino** (torsion-freeness of `H_1` of the Fano surface): through Beauville §3 (partial). The
-  manuscript's trust paragraph states that this input and the Silverman list below are cited
-  without a pinpoint checked against the original.
+  original (LNM 947, 1982, Parts I and II) is behind a publisher bot wall and has no zbMATH review
+  (records Zbl 0492.14031, Zbl 0492.14032: metadata only). Collino's later preprint
+  arXiv:1211.2621v2 §4.1 (partial; cache `arXiv:1211.2621`, SHA-256
+  `590556dafd64ea8029403987294ac28cf27c38f52cdb551365dec73baacef450`) restates
+  `H_1(F,Z) = H_1(A,Z) ≅ Z^10` citing Clemens–Griffiths Corollary 9.5, which as printed (p. 321,
+  page image) states `H^1(S) ≅ Z^10`; that does not by itself give torsion-freeness of `H_1`
+  (auditor's inference), so it is not cited. The manuscript says this input is cited without a
+  pinpoint checked against the original.
+- **Nori 1989:** not reached (publisher 403 and bot wall); through Voisin 2000 §1 (partial, p. 152),
+  which describes Clemens's theorem extended to abelian threefolds by Nori, with the Abel–Jacobi map
+  into the transcendental part of the intermediate Jacobian. Consistent with the manuscript.
 - **Griffiths 1969**: as in the tower paper's record.
 - **Silverman, *Advanced Topics*:** through *Selmer Rank in a Symmetric Fifth-Power Family*
   (proof of its CM lemma), which cites Chapter II and Appendix A for the thirteen rational CM
-  `j`-invariants.
+  `j`-invariants. The original was not reached. The list itself is checked at full text against
+  the LMFDB (below).
+
+Abstract/metadata only:
+
+- **Harris, *Homological versus algebraic equivalence in a Jacobian*, Proc. Natl. Acad. Sci. USA
+  80 (1983), 1157–1158** (`Harris83`): PubMed Central abstract page (Zbl 0523.14006); the PDF was
+  not obtained. Also secondary through Otsubo arXiv:1003.0357v1 §1 (partial). Used: the numerical
+  conclusion that `C − C^-` on the Fermat quartic is not algebraically equivalent to zero.
+- **Serre, *Topics in Galois Theory*, 2nd ed., A K Peters 2007** (`SerreTopicsGalois`): table of
+  contents and publisher record only; cited at chapter level (Chapter 3, Hilbert's irreducibility
+  theorem) for the notion of a thin set. No section number is given, as none was verified.
+- **Smith, arXiv:1702.02325v2** (`Smith17`): arXiv abstract page. Used: the 2^∞-Selmer
+  distribution in quadratic-twist families, as an example of a 100% statement ordered by the
+  parameter.
+
+## Further sources (December 2026)
+
+Full text:
+
+- **LMFDB, knowledge page `ec.complex_multiplication`** (`LMFDB`), read in full on 6 December
+  2026 (web page; the cache stores PDFs only, so the bytes are not cached). It states "There are
+  precisely 13 CM j-invariants in Q (all integers)": −12288000, 54000, 0, 287496, 1728, 16581375,
+  −3375, 8000, −32768, −884736, −884736000, −147197952000, −262537412640768000. None is 12, 15 or
+  21 modulo 23 (auditor's arithmetic), as the manuscript states.
+
+Partial:
+
+| Work                                                    | Cache key and SHA-256                                                                                         | Sections read; supports                                                                                         |
+|---------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| Fakhruddin, Compositio 100 (1996)                       | `numdam:CM_1996__100_1_101_0`, `0c0d3b9efbee7002cb641a59a8e4d708bacbc8a20fdb491ccd97d747007b96ff`            | abstract, §1, §2.2 opening, Thm 4.4; Theorem 1.2 (p. 102), cited                                                 |
+| Zelinsky, Compositio 78 (1991)                          | `numdam:CM_1991__78_3_315_0`, `052324c0aa9cfd908f0b81d04e97297bd0a240dde8f560647c9e184fba968594`             | §0, Theorems 1–2 (pp. 315–317); number-field case assumes purity, stated in the manuscript                       |
+| Voisin, Duke 102 (2000)                                 | `10.1215/s0012-7094-00-10216-5`, `f67c2371897d7b7ab5b805148f0d415ccac32c0825729944f94c7a049f052eed`          | §1 (pp. 151–153); Theorem 4 needs `h^1(T_X) ≠ 0`, stated in the manuscript                                       |
+| SGA 4, Exposé XVIII (retyped edition)                   | `url:www.normalesup.org/~forgogozo/SGA4/18/18.pdf`, `458851856ba253e0a6047adb15da13a9124c9fe2ac922b214f2ac8c27b7abbc5` | Théorème 2.9 with (Var 2) (orig. pp. 553–554), Théorème 3.2.5 (orig. p. 585)                          |
+| Milne, *Modular Functions and Modular Forms*, v1.31     | `milne:MF-v1.31`, `977f06a4e838c43c77a7c9398c090789e60d67f64e013e1dcd9bcce0e0c27b8d`                         | §6 pp. 87–88 (index, degree of X_0(N) → X(1)), §7 p. 95, §8 Lemma 8.5, Theorem 8.6 (proof sketched there)        |
+| Otsubo, Math. Z. 270 (2012)                             | `arXiv:1003.0357`, `45fbf3a73a7bf021476fe4e343627b2b30afcc0a921335bf8d707ed97426de90`                        | abstract, §1, Theorem 1.1                                                                                       |
+| Laga–Shnidman, J. Reine Angew. Math. 821 (2025)         | `arXiv:2312.12965`, `b35be2eebd1a1ab99880483ce0f1c2d739b0b85c6a020584894e2cd7b11a9b91`                       | v2: abstract, §1, Theorems 1.1, 1.5; published version not read                                                  |
+| Qiu–Zhang, Tunis. J. Math. 6 (2024)                     | `arXiv:2209.09736`, `b9af15c7ffa231db4a92eecbd8bf2703d3e77a84dd1738b5bcacff7084f2d945`                       | v3: abstract, §1, Theorems 1.2.1, 1.3.1; published version not read                                              |
+| Albano–Collino, Math. Ann. 299 (1994)                   | `arXiv:alg-geom/9308001`, `8bf44a2bc8c1de35e95580dbda764ca737ce13e4b51042a00d8329ee035364fe`                 | abstract, introduction, Theorem 1                                                                               |
+| Totaro, Ann. of Math. 183 (2016)                        | `arXiv:1502.02071`, `0616b83fa519c7099a475e8d8f55596f015cd8a6cbfa2faaea0b6adbbc12db07`                       | v1: introduction, Theorem 3.1; published version not read                                                       |
+| Schreieder, J. Eur. Math. Soc. 27 (2025)                | `arXiv:2011.15047`, `d550b5209873c2176b392b87d56e340fb0698bed7434e2c4ebfd17b935e28372`                       | v4: abstract, §1, Theorem 1.1; published version not read                                                       |
+| Dummigan–Martin–Watkins, Pure Appl. Math. Q. 5 (2009)   | `10.4310/PAMQ.2009.v5.n4.a5`, `2117e594cb278522034646bcde9eb533139eac3ba08e23d2fc40c6f40f059d13`             | introduction, Propositions 7.1, 9.2 (local root numbers of symmetric powers)                                     |
+
+Re-confirmed in the cached copies: Clemens–Griffiths Theorem 11.19 (p. 334), Theorem 12.37
+(p. 346), Proposition 13.1 (p. 347, page image); Beauville Proposition 2 (p. 44) and the sentence
+"H1(F, Z) is torsion free [3]" in the proof of Corollary 3 (p. 45).
+
+Bertolini–Darmon–Prasanna (partial, whole-text search of the cached copy): no infinite-rank or
+infinite-dimension statement; rank statements are lower bounds of one (p. 48). The manuscript's
+non-torsion wording stands.
+
+Not covered among these (could not access, licenses nothing): Collino LNM 947; Silverman
+*Advanced Topics* Appendix A; Nori 1989; Ceresa 1983; Bardelli 1989; Collino–Pirola 1995; Schoen 1986;
+Schoen 1993; Beilinson 1987; the Harris PDF; SGA 4 Exposés XII and XVI (the pinpoints XII §5 and XVI
+are those of the tower paper's proof of its Proposition 3.7, not checked here); a moduli-form
+statement of the Fricke involution (not needed: the manuscript derives the formula for
+`(R_x, ker φ_x)` from the pole orders of `J_1`, `J_3`). MathSciNet and Google Scholar: NOT COVERED.
 
 ## Consulted and not cited
 
@@ -269,6 +337,7 @@ Status: VERIFIED (statement found and it supports the use), or the qualification
 | Serre 1972, p. 259, statement (1)                                | p. 259 (OCR)                     | VERIFIED: bounded index for curves without complex multiplication, as used in Setup `setup:global`                                                                                                                                   |
 | Sutherland Theorem 7(iii)–(iv), Remark 8                         | §2.12                            | VERIFIED: Theorem 7 is attributed to Kohel there                                                                                                                                                                                     |
 
-Not verified against an original: Collino's theorem (through Beauville only), the list of rational
-CM j-invariants (Silverman, through the Selmer paper's CM lemma), and a theorem number for Schoen
-1986 (review and Lilienfeldt only; the manuscript gives none).
+Not verified against an original: Collino's theorem (through Beauville only), Silverman's
+Appendix A (the list itself checked against the LMFDB), SGA 4 Exposés XII and XVI, the section of
+Serre's *Topics* defining thin sets (chapter only), and a theorem number for Schoen 1986 (review and
+Lilienfeldt only; the manuscript gives none).

@@ -92,8 +92,9 @@ root model R_t: y² = x³ + Ax + B, it checks that the map
 given by Vélu's formulas for the subgroup {O, (x₀, ±y₀)}, carries R_t to E_t,
 as a polynomial identity in x and t (degree at most 9 in x and 18 in t,
 checked on a 13 × 40 grid of integers), and that j(R_t) = J₃(t),
-j(E_t) = J₁(t) and the discriminant formula of R_t hold (degree at most 16,
-checked at 40 integers). So φ_t is an isogeny of degree three with kernel the
+j(E_t) = J₁(t) and the discriminant formulas of R_t and of E_t,
+4A′³ + 27B′² = −2⁸3¹²(t−5)⁶t³(t+27)², hold (degree at most 16, checked at 40
+integers). So φ_t is an isogeny of degree three with kernel the
 origin and the points with x = x₀, and it pulls back dx/y to dx/y.
 
 The sibling counts at 23 agree with those of the other two programs.
@@ -299,6 +300,14 @@ h′ = γ⁻¹hγ. The relation holds for ε = −1 and fails for ε = +1. This 
 two enumerations at 23 against each other and determines the sign of the swap
 relation from the fixed lines alone.
 
+Finally it recomputes N for both certificates under each of the eight
+combinations of three conventions an implementation could get wrong: g or g⁻¹
+in τ_g, p or p⁻¹ as the eigenvalue of Frobenius on y, and hg or gh in b_{g,i}.
+The system stays solvable in every case; N is 5 (with p) or 6 (with p⁻¹) at both
+markings at 23, and 1 or 4 at 47; the other two choices do not change it.
+Reversing the sign of D multiplies N by −1. So none of these errors turns a
+nonzero N into zero. This is a statement about these eight variants only.
+
 Ergodis (native and Evolve) was not used: it is a solver for discrete
 optimization, relational queries and SAT, with no permutation-group or
 exterior-algebra arithmetic over F₇, which is all this program does.
@@ -361,8 +370,8 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `independent.py` | 3310 |
 | `sibling.json` | 24392 |
 | `sibling.py` | 15619 |
-| `velu.json` | 217 |
-| `velu.py` | 3870 |
+| `velu.json` | 247 |
+| `velu.py` | 4197 |
 | `fixed-lines-23/enumerate.py` | 34838 |
 | `fixed-lines-23/fixed-lines.json` | 8678 |
 | `cross-check-23/linalg.json` | 4408 |
@@ -408,8 +417,8 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `conjugate-47/smooth47.sing` | 1450 |
 | `conjugate-47/solve47.json` | 4932 |
 | `conjugate-47/solve47.py` | 3081 |
-| `value-table/value-table.json` | 1572 |
-| `value-table/value_table.py` | 16587 |
+| `value-table/value-table.json` | 2414 |
+| `value-table/value_table.py` | 18663 |
 | `propagation-47/propagation47-gp.txt` | 1315 |
 | `propagation-47/propagation47.gp` | 3946 |
 | `propagation-47/propagation47.json` | 2808 |
