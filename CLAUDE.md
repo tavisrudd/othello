@@ -125,12 +125,15 @@ when supervising or supervised.
 Before any task that works directly on a manuscript under `papers/`, read
 `papers/style-guide.md` completely. This is a routed read, not startup context.
 
-Use `gpt-6-astra` for all cold-read sub-agents, including referee reads. Give
+Use a fresh Fable or `gpt-6-astra` sub-agent for all cold reads, including referee reads. Give
 them a fresh context without the drafting conversation or earlier reviews.
 Cold referee reads must request a journal-style report from the outset:
 summary and contribution, significance and scope, correctness, exposition and
 organization, major and minor comments, and a reasoned editorial recommendation.
 A defect checklist alone is not a complete referee report.
+A narrow single-question read never substitutes for a cold read, and no new
+paper is released for the first time without one. A referee re-reading its own
+report after the author's replies is not a cold read.
 
 **Mandatory blocks are Tavis's words: NEVER edit them without his explicit
 authorization.** This covers the "AI assistance disclosure" section of every
@@ -273,6 +276,10 @@ Ordinary forward commits and local fast-forward-only updates are allowed.
 Still ask before architecture choices, validation-gate changes, scope pivots, destructive git,
 history rewrites, non-fast-forward changes, `git push`, or a real n=16 run.
 
+Never use ssh, and never `git push` to any remote, even when asked to "push to
+mirror" (that means a local mirror sync). Mirror pushes, GitHub repositories,
+releases and DOIs are Tavis's.
+
 ## Command-output and source hygiene
 
 Token waste is a correctness failure. Tool output caps only truncate
@@ -356,8 +363,15 @@ rg -n 'C210|210' ..
   `git add -p` or `git add -A`.
 
 ## Build, test, and dependencies
-- Before using SageMath for a calculation, try both native Ergodis and
-  Ergodis-Evolve on that calculation.
+- Every computation uses native Ergodis first, then Ergodis-Evolve. PARI/GP,
+  SYMPOW, Sage or ad hoc C are used only for what Ergodis cannot express, with
+  the reason recorded in the card or report.
+- When Ergodis lacks a needed kernel, build a custom one: in othello under the
+  card, or, if reusable, in ergodis-private on a dedicated branch (never its
+  main, never ergodis core; the one exception is the certificate-format
+  converter, see the supervisor runbook). Read `~/src/ergodis-dev/PERFORMANCE.md`
+  completely first. Kernels take no external GPL code (no msolve, no Singular);
+  LGPL FLINT is allowed.
 - Evolve rules may apply to a subregion. Record the conditions that select it,
   check the rule within that region, and use those conditions when applying it.
 - We are on NixOS. Use `nix shell`/`nix develop` or `uv` for Python dependencies
@@ -393,6 +407,10 @@ local lifecycle details: `notes/task-lifecycle-conventions.md`):
   handoffs under `notes/handoffs/done/` only after the user answers the lane-finish questions.
 
 ## Chat session reports
+
+Refer to papers by their full directory alias under `papers/` (for example
+`sym5-griffiths-density`) in chat, reports, handoffs and briefs; never by a
+nickname such as "paper B" or "the tower paper".
 
 Keep your chat session reports to the user brief, organized and to the
 point. User is busy and does not want to parse a wall of text. Use

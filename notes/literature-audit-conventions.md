@@ -126,6 +126,11 @@ other surface — the manuscript, a portfolio summary, a results snapshot, a
 handoff, a README — quotes that row or paraphrases it with an explicit pointer
 back. No surface may state such a claim independently.
 
+Changing the substance of a quoted ledger row is Tavis's decision. The
+supervisor may make a well-argued call on such a change during a release
+round, provided it records the judgment and its reasons in the card and asks
+Tavis to confirm it afterwards.
+
 The reason is a failure this rule is named after. A novelty sentence was copied
 by hand into a public summary, the owning paper's ledger row was later corrected
 by an audit, and the copy was not. The paper and its own evidence map then

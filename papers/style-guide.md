@@ -138,6 +138,12 @@ As a diagnostic, the abstract should answer:
 Use exact counts only when they help distinguish the result. Avoid turning the
 abstract into a table of contents.
 
+Abstracts and README ledes say "We prove", not "This paper proves", and the
+README lede stays identical in substance to the abstract. Nothing cut from an
+abstract may be lost: every statement it ever carried must remain clear in the
+body. A new paper ends its first release round with an item-by-item check
+against every section of this guide, recorded in its card.
+
 In the introduction:
 
 - establish notation only as needed to state the problem;
@@ -308,6 +314,9 @@ tests were obtained, corrected mistakes, failed intermediate tests, or agent,
 card, or session history. State a candidate set by its mathematical
 definition, a test by its criterion and outcome, and a computation by what it
 certifies. Process records live in the repository notes, not in the paper.
+Before a first export and every release, grep the paper and README for process
+words (reviewer, referee, red team, forecast, registered, fixed before, draft).
+Checkers never pin process phrases.
 The AI assistance disclosure is the one exception and keeps its standard form.
 It is the author's personal attestation. Its wording is fixed: copy it
 verbatim from an existing paper. No worker or agent may reword, qualify,

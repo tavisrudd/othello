@@ -144,7 +144,9 @@ verification README gives the command; supply the pinned Lean package
 checkout where required) and require agreement with the authority's release
 identity before the result is called synchronized. Agreement means the
 recorded hashes match, including the canonical release-surface hash, not
-merely that the mirror's gate passes.
+merely that the mirror's gate passes. Run that gate on a clean tree, confirm
+the tree is still clean afterwards, and confirm the mirror's tracked PDF equals
+the authority's byte for byte.
 
 Two refusals have no tool-side workaround and must be resolved deliberately:
 
@@ -166,8 +168,8 @@ Two refusals have no tool-side workaround and must be resolved deliberately:
 
 The author publishes each mirror revision as a GitHub release, and Zenodo's
 GitHub integration stamps the DOI version from that release. Tags increment
-the minor number: `v0.2.0` for the first DOI release, `v0.3.0` for the next
-(Paper A's v1.1 revision, December 2026), and so on. README badges, citation
+the minor number for content rounds (`v0.2.0`, `v0.3.0`, ...) and the patch
+number for small fixes such as an abstract revision (`v0.6.1`). README badges, citation
 lines, the papers index and the portfolio summary always use the
 all-versions (concept) DOI, which resolves to the latest release; never a
 version DOI. Check with `curl -sL https://zenodo.org/api/records/<id>` and
@@ -185,7 +187,9 @@ the mirror. Force-add it in the authority first.
 
 `papers/summary/` is the authority for the public portfolio summary published at
 `~/src/math-papers/math-papers-summary`. Edit it there and nowhere else; the
-mirror is downstream like any other.
+mirror is downstream like any other. Every paper export updates the summary
+authority (the paper's row and abstract) when the abstract or status changed,
+commits it, then copies it over the mirror and commits there.
 
 It is **not** carried by `export-paper-repos.py`. The registry requires every
 repository to claim at least one paper id from `lean/trust/papers.toml`, with

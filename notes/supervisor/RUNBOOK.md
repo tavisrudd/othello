@@ -221,9 +221,7 @@ any decision waiting on Tavis.
 - 2026-12-06: exporter gap — a fresh or synced mirror whose .gitignore has
   `*.out` drops tracked `*.out` files; after `materialize`/`sync`, force-add
   every `*.out` that `git ls-files` lists in the authority, then verify.
-- 2026-12-06: version tags are Tavis's; check the mirror's last tag before
-  naming the next release (sym5-griffiths-density v0.3.0 = 509f46a; next v0.4.0).
-- 2026-12-06 late (supersedes the line above): the version tag bump is part of
+- 2026-12-06 late: the version tag bump is part of
   every export. After the mirror commit, the supervisor creates a lightweight
   `vX.Y.Z` tag on it locally, never GPG-signed (same style as existing mirror tags; bump minor
   for content rounds, patch for small fixes), names it in the hand-off, and
