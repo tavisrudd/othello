@@ -55,10 +55,15 @@ Gate: a ranked shortlist (at most five targets, at most five upgrades), each
 with mechanism, first concrete step, cost, novelty status and blocking risk;
 recommendation of the next card. Budget: two hours.
 
-* TODO Target and upgrade survey for the arithmetic-amplification method: further motives and families, and upgrades to the released sym5 papers
+* DONE Target and upgrade survey for the arithmetic-amplification method: further motives and families, and upgrades to the released sym5 papers
 :PROPERTIES:
 :ID: org:01a251f4-4854-71db-8505-d30f286a6d27
 :ADDED: [2026-12-07 Mon 12:21]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 12:34] \\
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
 
 Refine this headline into a short, concrete outcome or unit of work before
@@ -67,3 +72,16 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+* Result 2026-12-07 (supervisor)
+:PROPERTIES:
+:ID: org:01a251ff-c1f8-75f8-8e4b-173e14bdba71
+:ADDED: [2026-12-07 Mon 12:34]
+:END:
+Report: notes/C1390/report.md (Fable sub-agent; check script a2477ab55).
+Gate met: ranked shortlists (five targets, five upgrades) and a next-card
+recommendation. Prior-work findings (Cadoret Cor 4.4.2; Buhler-Schoen-Top on
+the same S4 family; Schoen 2000) relayed to the running C1389 stage 0.
+Next card awaits Tavis: E^3 cofinite Griffiths / Chow-mod-l (targets 1-2);
+cheap upgrades 1 (explicit coefficient prime for sym5-griffiths-exceptional)
+and 2 (level-3 avoiders vs 3-adic image database).
