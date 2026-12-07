@@ -229,7 +229,7 @@ any decision waiting on Tavis.
   never the supervisor's) fetches remote tags into every mirror, so local
   `git tag` shows the last release after his next push run; before that, check
   the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167;
-  v0.5.0 = 35fed11; v0.6.0 = 40ab6a8; v0.6.1 = 777b4aa; v0.7.0 = deaec21. sym5-griffiths-exceptional v0.2.0 = 59cc3c0.
+  v0.5.0 = 35fed11; v0.6.0 = 40ab6a8; v0.6.1 = 777b4aa; v0.7.0 = deaec21. sym5-griffiths-exceptional v0.2.0 = 59cc3c0; v0.2.1 = d3036ed.
 - 2026-12-07: sym5-griffiths-exceptional v0.1.0 = mirror 934afbc (new repo,
   no remote; Tavis creates the GitHub repo and Zenodo deposit). Exported from
   side ref refs/heads/release/sym5-griffiths-exceptional-v0.1.0 (742a3f49b,
