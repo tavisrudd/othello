@@ -116,3 +116,8 @@ identities are rational-function identities. `avoiders.py` runs in about 30 s.
 
 Process note: the supervisor commit 43117fa1f (Astra review) swept in my staged deletion of
 `verification/torsor/local.py` and `local.txt`; the deletions are intended, so nothing to undo.
+
+## Decisions (Tavis, 2026-12-07)
+
+- Approved: precise form of Theorem 1.1 with ℓ ≥ 23 (was ℓ ≥ 37); stronger bounded-degree corollary (δ = 4 at every coefficient prime with b_ℓ ≠ 0) and gonality ≥ 10.
+- The AI-disclosure rewording in this round was reverted (c8096e665); disclosures are never edited without Tavis.
