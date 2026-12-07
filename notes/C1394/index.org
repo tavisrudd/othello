@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1394
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   C1393 follow-on (Astra section 1B); Tavis 2026-12-07 yes
 :CREATED_BY: opus-5.5-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-07 Mon 13:36]
   Note: Claude sub-agent
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+- Card state STARTED → WAITING [2026-12-07 Mon 13:40]
+  Note: Paused (Claude quota); resume after the C1393 M1 repair
   Agent: opus-5.5-medium
   Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
 :END:
