@@ -128,3 +128,11 @@ p ≡ -1 mod 7 open; N = 0 at (47, 29) on the same cycle unexplained. Incidental
 for p ≡ 3, 5 mod 7 the A_5 forms do not contain D (rational-marking route cannot
 decide condition (4) at 17, 47, 59) — for the discovery track.
 Next gate: audit the F_{p^2} transposition and write the conjugate return lemma.
+
+* Note 2026-12-06 (supervisor)
+:PROPERTIES:
+:ID: org:01a24e6c-acc8-7452-b7eb-e9e39e109162
+:ADDED: [2026-12-06 Sun 19:54]
+:END:
+The subgroup-classification step (avoiding subgroups, genus of X_H, mixed
+subgroups) moves to C1381, the Galois-image route; do not duplicate it here.
