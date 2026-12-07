@@ -209,3 +209,17 @@ any decision waiting on Tavis.
   (paper rows) and ABSTRACTS.md in step with every paper's abstract and
   status, as part of each export: update the summary authority, commit,
   then copy it over ~/src/math-papers/math-papers-summary and commit there.
+- 2026-12-06: Codex quota out; supervised work runs on Claude sub-agents
+  (drafting/response rounds on the default model; red teams, audits and cold
+  reads on Fable). Same briefs and rules as for Codex workers; sub-agents may be
+  refused report files under notes/ — the supervisor records their reports.
+- 2026-12-06: refer to papers by their full alias (sym5-griffiths-tower,
+  sym5-griffiths-density), never "tower paper" / "paper B" (Tavis).
+- 2026-12-06: README math must render on GitHub (style guide "README math": no
+  \operatorname or custom macros, braced subscripts, Unicode for short
+  symbols); check before every export.
+- 2026-12-06: exporter gap — a fresh or synced mirror whose .gitignore has
+  `*.out` drops tracked `*.out` files; after `materialize`/`sync`, force-add
+  every `*.out` that `git ls-files` lists in the authority, then verify.
+- 2026-12-06: version tags are Tavis's; check the mirror's last tag before
+  naming the next release (sym5-griffiths-density v0.3.0 = 509f46a; next v0.4.0).
