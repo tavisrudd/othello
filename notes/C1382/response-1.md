@@ -142,3 +142,8 @@ second reader); MathSciNet NOT COVERED.
   over the paper tree: only the AI disclosure's "drafting" and an existing zbMATH "reviewer's"
   quotation in `literature-audit.md`.
 - Every SHA256SUMS entry tracked (`git ls-files --error-unmatch`).
+
+## Decisions (Tavis, 2026-12-06)
+
+- Abstract and README lede: no proof details (af820ea62); the body must keep everything, with a proof-map section.
+- Approved: Theorem 1.5 wording (−d ∈ Q₂₃^{×2} or d ∈ Q₄₇^{×2}), new Theorem 1.4, claim-ledger rows C1, C8, C15, C16 as changed.
