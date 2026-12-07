@@ -125,7 +125,7 @@ when supervising or supervised.
 Before any task that works directly on a manuscript under `papers/`, read
 `papers/style-guide.md` completely. This is a routed read, not startup context.
 
-Use a fresh Fable or `gpt-6-astra` sub-agent for all cold reads, including referee reads. Give
+Use a fresh Fable or Astra sub-agent for all cold reads, including referee reads. Give
 them a fresh context without the drafting conversation or earlier reviews.
 Cold referee reads must request a journal-style report from the outset:
 summary and contribution, significance and scope, correctness, exposition and
