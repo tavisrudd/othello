@@ -423,3 +423,12 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Cheapest discriminator:** test proportionality at more primes and markings with the C1378 PARI enumerator, then look for a correspondence between the two conjugacy classes in PGL₂(F₅).
 **Evidence:** computed, 40 cases
 **Status:** open lead
+
+### 2026-12-07 — Equivariance kills correspondence shadows on curves with large automorphism groups
+
+**Provenance:** C1388 scouting, `notes/C1388/index.org` (Report 2026-12-07, gate (2)).
+**Was I looking for this?:** no — the task asked whether a local certificate exists for the S4 family; the general pattern beyond that family was not sought.
+**Observed / musing:** for a curve C with automorphism group G, any correspondence commuting with G contracts a G-invariant Abel–Jacobi class into H¹(C)^G; the graph of g∘Frob contracts it into H¹(C/Z_G(g)). This explains why the Ellenberg–Logan–Srinivasan Frobenius shadow is bounded on semidiagonal quartics (their Cor. 4.4) and predicts the same blindness wherever C/G has genus 0, with a fix by twisting by g whose centralizer quotient has positive genus.
+**Why it may matter / strongest question:** a uniform recipe for good-reduction Ceresa certificates on curves with many automorphisms (Fermat quotients, Klein quartic, S4 and A5 curves)? Does it recover Bloch's Fermat-quartic argument as the case of a suitable twist?
+**Evidence:** REASONED (short equivariance argument; not computed)
+**Status:** open lead

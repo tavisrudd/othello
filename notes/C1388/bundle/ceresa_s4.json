@@ -1,0 +1,472 @@
+{
+ "A_singular_members": {
+  "(1:0:0) on curve": "1",
+  "finite singular t": [
+   "0",
+   "1",
+   "4"
+  ],
+  "t=inf member": "x**2*y**2 + x**2*z**2 + y**2*z**2",
+  "z=0,y=1": "t*(t - 4)",
+  "z=1": "t*(t - 4)*(t - 1)"
+ },
+ "B_kodaira_E_t": {
+  "Delta": "16*t**2*(t - 4)**6*(t - 1)**2",
+  "c4": "16*(t - 4)**2*(t**2 - t + 1)",
+  "c6": "32*(t - 4)**3*(t - 2)*(t + 1)*(2*t - 1)",
+  "euler sum": 12,
+  "fibres": {
+   "0": {
+    "nonminimal": false,
+    "type": "I2",
+    "v(c4,c6,D)": [
+     0,
+     0,
+     2
+    ]
+   },
+   "1": {
+    "nonminimal": false,
+    "type": "I2",
+    "v(c4,c6,D)": [
+     0,
+     0,
+     2
+    ]
+   },
+   "4": {
+    "nonminimal": false,
+    "type": "I0*",
+    "v(c4,c6,D)": [
+     2,
+     3,
+     6
+    ]
+   },
+   "inf": {
+    "nonminimal": false,
+    "type": "I2",
+    "v(c4,c6,D)": [
+     0,
+     0,
+     2
+    ]
+   }
+  },
+  "j": "256*(t**2 - t + 1)**3/(t**2*(t - 1)**2)",
+  "other bad fibres": []
+ },
+ "C_quotient_by_x_sign": {
+  "comparison": {
+   "E_t": {
+    "same_j": true,
+    "twist ratio": "36",
+    "untwisted": true
+   },
+   "E_t/<((t - 4)*(t - 1),0)>": {
+    "same_j": false
+   },
+   "E_t/<(0,0)>": {
+    "same_j": false
+   },
+   "E_t/<(4 - t,0)>": {
+    "same_j": false
+   }
+  },
+  "j(quotient)": "256*(t**2 - t + 1)**3/(t**2*(t - 1)**2)",
+  "quotient quartic D(s)": "(t - 4)*(s**4*t + 2*s**2*t - 4*s**2 + t)"
+ },
+ "D_s4_characters": {
+  "dim (S_(2,1) W)^S4": "0",
+  "dim (wedge^3 W)^S4": "1",
+  "dim W^S4": "0",
+  "traces of involutions on W": [
+   -1
+  ]
+ },
+ "E_local_orders": {
+  "11": {
+   "(-1) affine orders": [
+    2
+   ],
+   "single Jordan block": true,
+   "unipotent affine orders": [
+    11
+   ]
+  },
+  "13": {
+   "(-1) affine orders": [
+    2
+   ],
+   "single Jordan block": true,
+   "unipotent affine orders": [
+    13
+   ]
+  },
+  "17": {
+   "(-1) affine orders": [
+    2
+   ],
+   "single Jordan block": true,
+   "unipotent affine orders": [
+    17
+   ]
+  },
+  "19": {
+   "(-1) affine orders": [
+    2
+   ],
+   "single Jordan block": true,
+   "unipotent affine orders": [
+    19
+   ]
+  },
+  "23": {
+   "(-1) affine orders": [
+    2
+   ],
+   "single Jordan block": true,
+   "unipotent affine orders": [
+    23
+   ]
+  },
+  "5": {
+   "(-1) affine orders": [
+    2
+   ],
+   "single Jordan block": true,
+   "unipotent affine orders": [
+    5
+   ]
+  },
+  "7": {
+   "(-1) affine orders": [
+    2
+   ],
+   "single Jordan block": true,
+   "unipotent affine orders": [
+    7
+   ]
+  }
+ },
+ "F_gonality": {
+  "least prime with gonality > 2*delta": {
+   "1": 17,
+   "2": 61,
+   "3": 137,
+   "4": 241
+  },
+  "monotone on tested range": true,
+  "per prime": {
+   "101": {
+    "genus of Galois closure": "78810144697351",
+    "gonality >=": 6
+   },
+   "103": {
+    "genus of Galois closure": "90440935732837",
+    "gonality >=": 6
+   },
+   "107": {
+    "genus of Galois closure": "118172192689531",
+    "gonality >=": 6
+   },
+   "109": {
+    "genus of Galois closure": "134575955952571",
+    "gonality >=": 6
+   },
+   "11": {
+    "genus of Galois closure": "11859211",
+    "gonality >=": 2
+   },
+   "113": {
+    "genus of Galois closure": "173308909711897",
+    "gonality >=": 6
+   },
+   "127": {
+    "genus of Galois closure": "393338697192001",
+    "gonality >=": 6
+   },
+   "13": {
+    "genus of Galois closure": "39585547",
+    "gonality >=": 2
+   },
+   "131": {
+    "genus of Galois closure": "488937603841831",
+    "gonality >=": 6
+   },
+   "137": {
+    "genus of Galois closure": "669414777493861",
+    "gonality >=": 7
+   },
+   "139": {
+    "genus of Galois closure": "741051095520331",
+    "gonality >=": 7
+   },
+   "149": {
+    "genus of Galois closure": "1206359215667551",
+    "gonality >=": 7
+   },
+   "151": {
+    "genus of Galois closure": "1324616522787901",
+    "gonality >=": 7
+   },
+   "157": {
+    "genus of Galois closure": "1740897720021331",
+    "gonality >=": 7
+   },
+   "163": {
+    "genus of Galois closure": "2264625637699447",
+    "gonality >=": 7
+   },
+   "167": {
+    "genus of Galois closure": "2684283995255941",
+    "gonality >=": 7
+   },
+   "17": {
+    "genus of Galois closure": "270608041",
+    "gonality >=": 3
+   },
+   "173": {
+    "genus of Galois closure": "3438107735538907",
+    "gonality >=": 7
+   },
+   "179": {
+    "genus of Galois closure": "4366557275254111",
+    "gonality >=": 7
+   },
+   "181": {
+    "genus of Galois closure": "4720331364651631",
+    "gonality >=": 7
+   },
+   "19": {
+    "genus of Galois closure": "598173391",
+    "gonality >=": 3
+   },
+   "191": {
+    "genus of Galois closure": "6881947674265441",
+    "gonality >=": 8
+   },
+   "193": {
+    "genus of Galois closure": "7403325176023777",
+    "gonality >=": 8
+   },
+   "197": {
+    "genus of Galois closure": "8548344992457271",
+    "gonality >=": 8
+   },
+   "199": {
+    "genus of Galois closure": "9175610741130901",
+    "gonality >=": 8
+   },
+   "211": {
+    "genus of Galois closure": "13832240340212911",
+    "gonality >=": 8
+   },
+   "223": {
+    "genus of Galois closure": "20383275857673457",
+    "gonality >=": 8
+   },
+   "227": {
+    "genus of Galois closure": "23088222360739351",
+    "gonality >=": 8
+   },
+   "229": {
+    "genus of Galois closure": "24552274613104711",
+    "gonality >=": 8
+   },
+   "23": {
+    "genus of Galois closure": "2327157757",
+    "gonality >=": 3
+   },
+   "233": {
+    "genus of Galois closure": "27720481504031317",
+    "gonality >=": 8
+   },
+   "239": {
+    "genus of Galois closure": "33127557156764281",
+    "gonality >=": 8
+   },
+   "241": {
+    "genus of Galois closure": "35119954318161241",
+    "gonality >=": 9
+   },
+   "251": {
+    "genus of Galois closure": "46697759683265251",
+    "gonality >=": 9
+   },
+   "257": {
+    "genus of Galois closure": "55105330114903681",
+    "gonality >=": 9
+   },
+   "263": {
+    "genus of Galois closure": "64778365092335797",
+    "gonality >=": 9
+   },
+   "269": {
+    "genus of Galois closure": "75871767761578891",
+    "gonality >=": 9
+   },
+   "271": {
+    "genus of Galois closure": "79914093068346121",
+    "gonality >=": 9
+   },
+   "277": {
+    "genus of Galois closure": "93168029754741151",
+    "gonality >=": 9
+   },
+   "281": {
+    "genus of Galois closure": "103014387804979981",
+    "gonality >=": 9
+   },
+   "283": {
+    "genus of Galois closure": "108263178590002867",
+    "gonality >=": 9
+   },
+   "29": {
+    "genus of Galois closure": "12030849811",
+    "gonality >=": 3
+   },
+   "293": {
+    "genus of Galois closure": "138087674444097127",
+    "gonality >=": 9
+   },
+   "307": {
+    "genus of Galois closure": "191507923648579231",
+    "gonality >=": 10
+   },
+   "31": {
+    "genus of Galois closure": "19283118481",
+    "gonality >=": 3
+   },
+   "311": {
+    "genus of Galois closure": "209689935822757261",
+    "gonality >=": 10
+   },
+   "313": {
+    "genus of Galois closure": "219322528809109597",
+    "gonality >=": 10
+   },
+   "317": {
+    "genus of Galois closure": "239730377163885091",
+    "gonality >=": 10
+   },
+   "331": {
+    "genus of Galois closure": "324504826046623531",
+    "gonality >=": 10
+   },
+   "337": {
+    "genus of Galois closure": "368028669475663561",
+    "gonality >=": 10
+   },
+   "347": {
+    "genus of Galois closure": "451703650486105171",
+    "gonality >=": 10
+   },
+   "349": {
+    "genus of Galois closure": "470261835152118451",
+    "gonality >=": 10
+   },
+   "353": {
+    "genus of Galois closure": "509346266240004337",
+    "gonality >=": 10
+   },
+   "359": {
+    "genus of Galois closure": "573182340133166821",
+    "gonality >=": 10
+   },
+   "367": {
+    "genus of Galois closure": "668878580749715641",
+    "gonality >=": 10
+   },
+   "37": {
+    "genus of Galois closure": "67301121511",
+    "gonality >=": 4
+   },
+   "373": {
+    "genus of Galois closure": "749350570567974607",
+    "gonality >=": 10
+   },
+   "379": {
+    "genus of Galois closure": "837982308559679011",
+    "gonality >=": 11
+   },
+   "383": {
+    "genus of Galois closure": "901936416309057217",
+    "gonality >=": 11
+   },
+   "389": {
+    "genus of Galois closure": "1005696563969095831",
+    "gonality >=": 11
+   },
+   "397": {
+    "genus of Galois closure": "1159841499991616971",
+    "gonality >=": 11
+   },
+   "41": {
+    "genus of Galois closure": "138857895541",
+    "gonality >=": 4
+   },
+   "43": {
+    "genus of Galois closure": "194276785627",
+    "gonality >=": 4
+   },
+   "47": {
+    "genus of Galois closure": "363633828121",
+    "gonality >=": 4
+   },
+   "5": {
+    "genus of Galois closure": "33751",
+    "gonality >=": 2
+   },
+   "53": {
+    "genus of Galois closure": "847485002287",
+    "gonality >=": 4
+   },
+   "59": {
+    "genus of Galois closure": "1802699795971",
+    "gonality >=": 4
+   },
+   "61": {
+    "genus of Galois closure": "2279163887011",
+    "gonality >=": 5
+   },
+   "67": {
+    "genus of Galois closure": "4408863763591",
+    "gonality >=": 5
+   },
+   "7": {
+    "genus of Galois closure": "432181",
+    "gonality >=": 2
+   },
+   "71": {
+    "genus of Galois closure": "6627874638421",
+    "gonality >=": 5
+   },
+   "73": {
+    "genus of Galois closure": "8057035343557",
+    "gonality >=": 5
+   },
+   "79": {
+    "genus of Galois closure": "14036051189161",
+    "gonality >=": 5
+   },
+   "83": {
+    "genus of Galois closure": "19858744589167",
+    "gonality >=": 5
+   },
+   "89": {
+    "genus of Galois closure": "32423935303981",
+    "gonality >=": 5
+   },
+   "97": {
+    "genus of Galois closure": "59342947639921",
+    "gonality >=": 6
+   }
+  }
+ },
+ "schema": "c1388-ceresa-s4-v1",
+ "versions": {
+  "python": "3.14.3",
+  "sympy": "1.13.3"
+ }
+}

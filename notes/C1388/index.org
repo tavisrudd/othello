@@ -52,13 +52,292 @@ nonvanishing: Hain-Matsumoto, Kerr-Tayou, Laga-Shnidman, Qiu-Zhang, Gao-Zhang,
 Bisogno-Li-Litt-Srinivasan, etc., exact references only); fresh Fable or Astra
 red team with no blocking defect.
 
-* TODO Scouting: arithmetic amplification for the genus-three Ceresa cycle (torsor with affine monodromy, local certificate, level-3-style obstructions)
+* DONE Scouting: arithmetic amplification for the genus-three Ceresa cycle (torsor with affine monodromy, local certificate, level-3-style obstructions)
 :PROPERTIES:
 :ID: org:01a2517f-97de-704c-a558-054870b7859b
 :ADDED: [2026-12-07 Mon 10:14]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 12:08] \\
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b/agent:a5f0ed9537ee32b6d
 :END:
 
 Work as defined under Scope and gate above; the stopping condition is that gate.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+** Report 2026-12-07 (claude-c1388)
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c954708a06
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+
+The harness refused a sub-agent write of =notes/C1388/report.md=, so the
+dated report lives here. The bundle is =notes/C1388/bundle/=.
+
+*** Verdict
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c813dcac3a
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+*Viable* for cofinite Griffiths nonvanishing on the S4 family of genus-three
+quartics. The torsor, affine monodromy and gonality steps of
+sym5-griffiths-exceptional transfer with rank 4 (Sym^3) in place of rank 6
+(Sym^5). The certificate, amplification and level-3 steps are not needed for
+nonvanishing. *Needs X* for the full analogue (dim Gr^1(E_t^3) (x) Q = infinity
+for all but finitely many t): X = an odd-l local certificate that is stable
+along 2-isogeny towers, with a return lemma, plus a 2-power-level Galois-image
+search that replaces the level-9 search. The good-reduction certificate of
+Ellenberg-Logan-Srinivasan (ELS) is blind on this family.
+
+Candidate theorem (not proved here): fix delta >= 1. For all but finitely many
+t in T(Qbar) = P^1 minus {0,1,4,oo} with [Q(t):Q] <= delta, [Delta_{C_t}] != 0
+in Gr^1(C_t^3) (x) Q, where C_t: x^4+y^4+z^4+(t-2)(x^2y^2+x^2z^2+y^2z^2)=0.
+Shnidman-Sweeting (arXiv:2612.00332 v1, 30 Nov 2026, Thm B) prove this for
+100% of t by height. At the end of their Section 7 they write that all but
+finitely many specializations are suspected nonzero but that this "is not clear
+a priori ... even conjecturally".
+
+*** Family choice
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c7fab56fb5
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+The S4 family over T, for four reasons.
+1. The base is a curve with four punctures, as in sym5-griffiths-exceptional.
+2. The residual motive is (wedge^3 H^1)^{S4} = Sym^3 H^1(E_t) (SS Lemma 5.3),
+   with E_t: y^2 = x(x+t-4)(x-t^2+5t-4). This is a rank-4 system with SL_2
+   monodromy.
+3. The density-one analogue is already proved, so the open content is the
+   cofinite upgrade.
+4. An amplification analogue exists: arXiv:2612.00336 Section 13, Thm 13.2,
+   uses 2-isogeny Legendre towers and Nori's twist-eigenspace lemma.
+
+Other families were rejected:
+- Bielliptic Picard curves (arXiv:2312.12965) and Picard curves
+  (arXiv:2406.03891) are torsion in the Griffiths group.
+- For Hodge-generic quartic pencils (rank 14, Sp_6), the explicit gonality
+  template needs r > s, but r = 14 < s = 21. The finiteness step would then
+  have to come from Cadoret's theorem or from expansion.
+
+*** Gate (1): class on the base
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c6ceb14eef
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+- *Gap (mechanical write-up):* the class c_l in H^1(T, M_l), with
+  M_l = Pi R^3 g_* Lambda(2) = Sym^3 E_t[l](-1), for l >= 5. It comes from
+  lem:relative-class of sym5-griffiths-exceptional rerun with S = C (relative
+  dimension 1), X = C^3_T, the cycle Delta_{e0}, and e0 = (P1+P2)/2. The base
+  point e0 is a canonical base point with 4 e0 = K exactly, and P1, P2 =
+  [w:w^2:1], [w^2:w:1] are constant sections. Pi = S4-average o alternating o
+  Kunneth projector, with coefficients in Z[1/144].
+- *Proved (bundle check C):* C_t/<x -> -x> has Jacobian isomorphic to E_t over
+  Q(t), with no twist (ratio 36). Hence N = Hom_S4(W, H^1(C)) = H^1(E_t), with
+  Galois action.
+- *Proved (bundle checks A, B, plus a hand proof):* the pencil is singular
+  exactly at t = 0, 1, 4, and t = oo is the trinodal quartic. E_t has types
+  I2, I2, I0*, I2 at 0, 1, 4, oo, minimal, with Euler sum 12. The geometric
+  monodromy of E_t[l] is SL_2(F_l) for l >= 3, by the Borel-character argument
+  with g_4 = -1.
+- *Proved (transfer of thm:affine-monodromy):* for l >= 5, Sym^3 is absolutely
+  irreducible and faithful, and -1 acts by -1, so Sah's lemma applies. If
+  b_l != 0, the geometric affine monodromy is Sym^3 F_l^2 x| SL_2(F_l), of
+  order l^5 (l^2-1). Local orders are l, l, l, 2 (check E).
+- *Imported + gap:* b_l != 0 for all but finitely many l. SS Prop 5.5, Lemma
+  5.6 and the proof of Lemma 5.4 give an infinite-order 2-adic AJ class at
+  some t. So the integral Betti class of the normal function is non-torsion
+  (inflation-restriction, no invariants), and pi_1(T) is free of rank 3.
+  Gap: the integral comparison, as in integral.tex. No explicit l is known.
+
+*** Gate (2): local certificate
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c5fb017e28
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+- *Proved (elementary):* the local group M_l/(Frob-1) is zero unless
+  alpha = 1, beta = 1, alpha^2 = beta or beta^2 = alpha mod l.
+- *Proved (short argument; recorded as the author's own inference):* any
+  correspondence commuting with S4 contracts the S4-invariant residual class
+  into (W (x) N)^{S4} = 0. For the graph of g o Frob, the image lands in
+  H^1(C / centralizer(g)). This explains ELS Cor 4.4 (the Frobenius shadow of
+  every semidiagonal quartic is 4-torsion) for all l not dividing 24. For a
+  3-cycle g, C/C3 has genus 1, so the C3-twisted Frobenius shadow can see the
+  class.
+- *Cost estimate (not run):* the fixed points of sigma o Frob are
+  [a : a^{p^2} : a^p], a in F_{p^3}^x / F_p^x. That is p^2+p+1 candidates,
+  O(p^2) per (p, t) plus elliptic arithmetic, seconds for p < 10^3. Ergodis
+  cannot express this (no finite-field polynomial or Jacobian arithmetic), so
+  it would be PARI/GP or Sage. Two gaps: a model of C/C3 with the
+  pushforward, and the analogue of ELS Prop 2.10 for the projected class.
+- *Imported:* the tropical certificate of SS has order 16, so it is 2-adic
+  only and cannot give an odd l.
+- The nonvanishing theorem needs no certificate.
+
+*** Gate (3): amplification and the level-3 analogue
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c43fe3d6e4
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+- *Proved by transfer, with exact numbers (check F):* thm:gonality with
+  V = Sym^3 (r = 4), H = SL_2, mu_Y = 3/2 - 3/l, and mu(G) >= 2/15 (the proof
+  of lem:signatures transfers verbatim) gives
+  d^2 > min{3l^2(l-2)/(4(l^2-1)), 4l^3/(15(l^2-1))} + O(l^-4),
+  so the gonality grows like l^{1/2}. The least prime with gonality
+  > 2 delta is 17, 61, 137, 241 for delta = 1, 2, 3, 4. With Frey (EHK Thm 9)
+  this leaves finitely many zero fibres of degree <= delta. Cadoret's theorem
+  gives the same for l >> 0 (secondary, via rem:cadoret).
+- *Proved (transfer of lem:torsion) + imported (SS Lemma 5.4):* suppose
+  b_{l,t} != 0, H^0(K, Sym^3 E_t[l](-1)) = 0 and E_t is non-CM. Then AJ_l is
+  non-torsion, so [Delta] != 0 in Gr (x) Q. The non-surjective images are
+  finite for delta = 1, l = 3 mod 4, l >= 23 (largeprimes.tex). Gap: delta > 1,
+  using a gonality bound for modular curves (Abramovich, not consulted).
+- *There is no level-3 analogue for nonvanishing.* Only the mod-l image
+  matters.
+- *Amplification analysis:* the torsion bound becomes dim K_L[l] <= 4, so more
+  than 4 characters are needed. SS's 2-isogeny towers have nodes of degree
+  2^n, which the gonality step cannot reach. The full analogue therefore needs
+  a certificate at a place, plus a return lemma along 2-isogeny towers over
+  Q_p. The level obstruction reappears at 2-power level: the image is already
+  inside Gamma(2), SS conditions (b) and (c) fail on infinite thin sets, and
+  the finiteness of the replacement obstruction curves is open. *Gap.*
+
+*** Gate (4): verdict table
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c30d512e6f
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+| Target                                             | Verdict                           | Missing                                                                    |
+|----------------------------------------------------+-----------------------------------+----------------------------------------------------------------------------|
+| Gr (x) Q nonzero, all but finitely many, deg <= d  | viable                            | relative class for curves; Betti comparison; delta > 1 image step           |
+| same, explicit l and exceptions                    | needs odd-l certificate           | C3-twisted Frobenius shadow (designed)                                     |
+| dim Gr^1(E_t^3) = oo, all but finitely many        | needs X                           | tower-stable certificate + return lemma; 2-power-level image search        |
+| Hodge-generic quartic pencils                      | explicit bound blocked (r < s)    | Cadoret/expansion; Betti nonvanishing; uniform GSp_6 image at bounded deg  |
+
+There is no pre-emption in the cached corpus. Forward citations of
+arXiv:2612.00332 were not searched. Web, zbMATH and MathSciNet were NOT
+COVERED.
+
+*** Literature audit
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c24b14b692
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+Search: a cache manifest title/author regex
+=ceresa|johnson homom|torelli group|hain|matsumoto|fakhruddin|gross.schoen|modified diagonal|bisogno|srinivasan|nori|laga|shnidman|qiu|kerr|tayou|gao=
+gave 31 hits, which were screened by title. 0 sources were read at full text.
+Read depth (cache key, SHA-256 prefix):
+- Shnidman-Sweeting, Griffiths non-vanishing in families of triple products of
+  curves, arXiv:2612.00332v1 (38ce5dd7ca02d87b). Partial: abstract, Section 1,
+  Section 5 in full, 6.1, 7.
+- Shnidman-Sweeting, Nonvanishing of modified diagonal classes via semistable
+  reduction, arXiv:2612.00336v1 (422184f994994963). Partial: abstract,
+  Section 1 Thm A, Section 13 through Lemma 13.4.
+- Ellenberg-Logan-Srinivasan, Certifying nontriviality of Ceresa classes of
+  curves, arXiv:2412.02015v1 (7e78879685aa8e02). Partial: abstract,
+  Section 1, Defs 2.1-2.8, Prop 2.7, 4.1-4.2.
+- Laga-Shnidman, arXiv:2312.12965v2 (b35be2eebd1a1ab9). Partial: abstract and
+  the first page of Section 1.
+- Laga-Shnidman, Vanishing criteria for Ceresa cycles, arXiv:2406.03891v2
+  (07ce53369c2bb9af). Abstract only.
+- Kerr-Tayou, arXiv:2406.19366v2 (d667b8eae40709df). Partial: abstract, the
+  opening of Section 1, grep hits near Remark 3.6.
+- Gao-Zhang, Heights of Ceresa and Gross-Schoen cycles, arXiv:2407.01304v4
+  (520f869f4125bf21). Abstract only.
+- Gao-Zhang, Rank of normal functions and Betti strata, arXiv:2601.11805v2
+  (6d04f7282a33cb0d). Abstract only.
+- Hain, The rank of the normal functions of the Ceresa and Gross-Schoen
+  cycles, arXiv:2408.07809v4 (54272438ee7860f9). Metadata and contents only.
+- Hain-Matsumoto, Galois actions on fundamental groups of curves and the cycle
+  C - C^-, arXiv:math/0306037v1 (590d6fddaf48b9b6). Partial: the first two
+  pages of Section 1.
+- Qiu-Zhang, arXiv:2209.09736v3 (b9af15c7ffa231db). Partial: abstract,
+  1.1-1.3, the statement of Thm 3.3.1.
+- Fakhruddin, Algebraic cycles on generic abelian varieties, Compositio Math.
+  100 (1996) 101-119 (numdam:CM_1996__100_1_101_0, 0c0d3b9efbee7002).
+  Partial: abstract and first paragraph only.
+- Bisogno-Li-Litt-Srinivasan, arXiv:2004.06146; Epijournal Geom. Algebrique 7
+  (2023) 1-19 (citation per the ELS reference list). Secondary only, via
+  Qiu-Zhang [4] and Thm 3.3.1.
+- Cadoret Thm 2.6; EHK Thm 9: secondary only, via sym5-griffiths-exceptional
+  rem:cadoret and cor:bounded-degree.
+- Howe-Leprevost-Poonen Prop 15: secondary only, via SS Lemma 5.1.
+- Baldi-Urbanik arXiv:2406.16628: secondary only, via SS Section 7.
+
+*** Bundle
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c1f6fff48b
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+Files are in =notes/C1388/bundle/=: ceresa_s4.py (13151 B, eee9139e...50d2),
+ceresa_s4.json (9459 B, 68a73c70...b033) and replay.sh (479 B, a54f95c4...e91c).
+Full hashes are in SHA256SUMS.
+
+Replay from =~/src/othello=: =bash notes/C1388/bundle/replay.sh=. It
+regenerates the JSON in a temporary directory, compares it byte for byte, and
+checks SHA256SUMS. Computation is SymPy 1.13.3 pinned through uv. Ergodis
+cannot express polynomial algebra over Q(t), elimination or elliptic
+invariants.
+
+What the bundle certifies:
+- A: the singular members, in the charts z = 1, (z = 0, y = 1) and the point
+  (1:0:0). This is not a full projective discriminant.
+- B: Kodaira data of E_t.
+- C: C_t/<x -> -x> is isomorphic to E_t, and its three 2-isogenous curves
+  have different j.
+- D: the S4 character dimensions behind SS Lemma 5.3. This recomputes their
+  Magma result independently.
+- E: affine local orders for l = 5..23, with sampled translation vectors.
+- F: gonality thresholds for primes 5 <= l < 400, with the bound monotone on
+  that range.
+
+Nothing in the bundle bears on b_l != 0, on the family class, or on the
+imported theorems.
+
+*** ej+tt and mystery ledger
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07c0eff9e465
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+ej:
+1. The cofinite theorem looks close to a short paper. It upgrades SS Thm B
+   and Cor C, and the remaining gaps are three adaptations.
+2. The C3-twisted shadow is cheap and would give an explicit l and explicit
+   exceptions.
+3. The rule "twist by an element whose centralizer quotient has positive
+   genus" generalizes ELS to curves with large automorphism groups.
+
+tt:
+1. Not all of T(Q): l is not explicit, so the exceptional set is not
+   effective.
+2. Gonality is optional: Cadoret suffices for l >> 0, which also removes the
+   r < s block.
+3. The arithmetic input is the Betti/etale comparison plus SS's 2-adic
+   nontorsion.
+
+Mystery ledger:
+- C_t/<x -> -x> is isomorphic to E_t (not merely isogenous): settled by
+  check C.
+- The only proved nonvanishing is 2-adic, while every torsor step needs
+  l >= 5: open. The Betti class bridges it non-effectively; an effective
+  version needs the twisted shadow.
+- ELS shadows are 4-torsion here: settled by S4-equivariance. The C3 twist
+  escapes it.
+- At t = 4 the member is the double conic (x^2+y^2+z^2)^2, with order-2
+  monodromy. The stable limit is hyperelliptic, where Ceresa vanishes.
+  Whether the normal function has a zero there is unchecked.
+- The l^{1/2} gonality growth is explained by r - s = 1, and Cadoret makes it
+  moot.
+- SS's observed vanishing of L(Sym^3 E_u, 2): out of scope.
+
+*** Decisions for Tavis
+:PROPERTIES:
+:ID: org:01a251e8-c66f-767e-b0c1-07bf4c4285de
+:ADDED: [2026-12-07 Mon 12:08]
+:END:
+1. Whether to open a card for the cofinite S4-family nonvanishing write-up.
+   SS posted the density-one version a week ago and name the cofinite
+   statement as open.
+2. Whether to fund building the C3-twisted Frobenius shadow for an explicit l.
