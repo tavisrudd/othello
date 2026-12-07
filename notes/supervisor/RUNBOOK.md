@@ -267,6 +267,14 @@ any decision waiting on Tavis.
 - 2026-12-06 late: Theorem C (C1381) goes in a new paper (C1384), importing
   only sym5-griffiths-density plus non-author literature; the mod-7 torsor is
   proved in full there (C1383 first). Not folded into sym5-griffiths-density.
+- 2026-12-07: parallel workers share one git index. Every brief says: commit
+  only with a pathspec on the commit itself (`git commit -m ... -- <paths>`),
+  staging immediately before. (C1392's staged renames were swept into
+  C1391's commit 5487f454c; content unchanged.)
+- 2026-12-07 (Tavis): new results get the mathematics plus a short
+  preliminary note under notes/C<id>/prelim/ fit to stamp a DOI quickly;
+  stamping waits for a fresh Fable red team/referee and a full-text read of
+  the imports the note relies on (the disclosure attests sources checked).
 - 2026-12-06 late: before each export, check every SHA256SUMS-listed file
   is tracked in the authority (see export-and-mirror-conventions.md); a
   worker's `.out` evidence passed the authority gate untracked (C1379).
