@@ -1,6 +1,6 @@
 # Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21783970-blue.svg)](https://doi.org/10.5281/zenodo.21783970)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21783970-blue.svg)](https://doi.org/10.5281/zenodo.21783970) · Originally published 2026-11-27 ([10.5281/zenodo.24599819](https://doi.org/10.5281/zenodo.24599819))
 
 [Read the paper (PDF).](passant_code_q13.pdf)
 
@@ -25,7 +25,7 @@ eight and ten, replacing the corresponding subset and syndrome searches.
 The theorem is a standalone coding result, developed from the computational
 companion of *Reconstructing the Clebsch Code from Its Deep-Hole Syndrome
 Locus* (concept DOI
-[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878)).  Reading
+[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878)).  Reading · Originally published 2026-11-27 ([10.5281/zenodo.24599819](https://doi.org/10.5281/zenodo.24599819))
 that paper is not needed here. This paper belongs to the five-paper *Clebsch:
 Rigidity from Sparse Shadows* series. The MDS--CSS transversal-groups paper and
 *Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian

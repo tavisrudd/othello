@@ -1,6 +1,6 @@
 # Strength-Two Trades and Transversal Cubic Gates
 
-[![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172)
+[![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172) · Originally published 2026-12-06 ([10.5281/zenodo.24884882](https://doi.org/10.5281/zenodo.24884882))
 
 ## Read the paper
 
@@ -113,7 +113,7 @@ private checkout or account-specific file path.
   chordal restriction calculation.
 - `supplement/factory/` contains exact preparation enumerators and interval data.
 - `flake.nix` and `flake.lock` pin the build and replay toolchains.
-- `.zenodo.json` and `CITATION.cff` contain citation metadata.
+- `.zenodo.json` and `CITATION.cff` contain citation metadata. · Originally published 2026-12-06 ([10.5281/zenodo.24884882](https://doi.org/10.5281/zenodo.24884882))
 
 ## Scope and questions
 
@@ -135,9 +135,9 @@ material, and assumes responsibility for all content.
 ## Citation
 
 The concept DOI for all versions is
-[10.5281/zenodo.22666172](https://doi.org/10.5281/zenodo.22666172).
+[10.5281/zenodo.22666172](https://doi.org/10.5281/zenodo.22666172). · Originally published 2026-12-06 ([10.5281/zenodo.24884882](https://doi.org/10.5281/zenodo.24884882))
 The archived first draft, version `0.1.0`, has version DOI
-[10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173).
+[10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173). · Originally published 2026-12-06 ([10.5281/zenodo.24884882](https://doi.org/10.5281/zenodo.24884882))
 Citation metadata is provided in [`CITATION.cff`](CITATION.cff).
 The repository is `tavisrudd/clebsch-cubic-phase` on GitHub.
 

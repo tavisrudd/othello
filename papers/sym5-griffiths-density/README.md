@@ -1,6 +1,6 @@
 # Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over ℚ
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205) · Originally published 2026-12-07 ([10.5281/zenodo.24940163](https://doi.org/10.5281/zenodo.24940163))
 
 Tavis Rudd · December 2026
 
@@ -55,7 +55,7 @@ AI-assisted material, and assumes responsibility for all content.
 ## Citation
 
 Tavis Rudd, *Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over ℚ*, December 2026, DOI
-[10.5281/zenodo.24909205](https://doi.org/10.5281/zenodo.24909205). The repository
+[10.5281/zenodo.24909205](https://doi.org/10.5281/zenodo.24909205). The repository · Originally published 2026-12-07 ([10.5281/zenodo.24940163](https://doi.org/10.5281/zenodo.24940163))
 is `tavisrudd/sym5-griffiths-density` on GitHub.
 
 ## License

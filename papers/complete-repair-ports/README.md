@@ -1,6 +1,6 @@
 # Exact Compositional Transfer of Bounded Linear Recovery
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903) · Originally published 2026-11-27 ([10.5281/zenodo.24599929](https://doi.org/10.5281/zenodo.24599929))
 
 ## Read the paper
 
@@ -173,7 +173,7 @@ axiom-audit instructions in [`lean/README.md`](lean/README.md).
   revision.
 - `verification/` contains release and evidence checks.
 - `refs.bib` contains the bibliography.
-- `.zenodo.json` contains deposit metadata; it creates no deposit or DOI.
+- `.zenodo.json` contains deposit metadata; it creates no deposit or DOI. · Originally published 2026-11-27 ([10.5281/zenodo.24599929](https://doi.org/10.5281/zenodo.24599929))
 
 ## AI assistance
 
@@ -188,7 +188,7 @@ responsibility for all content.
 ## Citation
 
 The existing Zenodo record is
-[`10.5281/zenodo.22051903`](https://doi.org/10.5281/zenodo.22051903). A new
+[`10.5281/zenodo.22051903`](https://doi.org/10.5281/zenodo.22051903). A new · Originally published 2026-11-27 ([10.5281/zenodo.24599929](https://doi.org/10.5281/zenodo.24599929))
 record version must be deposited before that record can be cited as the
 archive of this rewrite.
 

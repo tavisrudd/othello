@@ -1,6 +1,6 @@
 # Cubic stabilization at m = 1
 
-<a href="https://doi.org/10.5281/zenodo.21909943"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg?cacheSeconds=3600&amp;v=21909943" alt="DOI: 10.5281/zenodo.21909943"></a>
+<a href="https://doi.org/10.5281/zenodo.21909943"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg?cacheSeconds=3600&amp;v=21909943" alt="DOI: 10.5281/zenodo.21909943"></a> · Originally published 2026-09-11 ([10.5281/zenodo.22702749](https://doi.org/10.5281/zenodo.22702749))
 
 ## Primary paper
 
@@ -116,11 +116,11 @@ normalization and geometric-realization boundaries.
 - [`lean/`](lean/): Lean 4 companion built against pinned Mathlib, with its
   reviewer interface.
 - [`verification/`](verification/): claim coverage and computational evidence.
-- [`.zenodo.json`](.zenodo.json): archival deposit metadata.
+- [`.zenodo.json`](.zenodo.json): archival deposit metadata. · Originally published 2026-09-11 ([10.5281/zenodo.22702749](https://doi.org/10.5281/zenodo.22702749))
 
 ## Release history
 
-This paper was released and circulated in August 2026; the version of 25 August 2026 is archived at [10.5281/zenodo.22088961](https://doi.org/10.5281/zenodo.22088961). This predates the independent work of Gong and Xu, *Irrationality of the first stabilization of a complex smooth cubic threefold*, [arXiv:2609.21642](https://arxiv.org/abs/2609.21642), submitted 18 September 2026.
+This paper was released and circulated in August 2026; the version of 25 August 2026 is archived at [10.5281/zenodo.22088961](https://doi.org/10.5281/zenodo.22088961). This predates the independent work of Gong and Xu, *Irrationality of the first stabilization of a complex smooth cubic threefold*, [arXiv:2609.21642](https://arxiv.org/abs/2609.21642), submitted 18 September 2026. · Originally published 2026-09-11 ([10.5281/zenodo.22702749](https://doi.org/10.5281/zenodo.22702749))
 
 ## AI assistance
 
@@ -136,5 +136,5 @@ responsibility for all content.
 ## Citation and license
 
 The archival DOI is
-[`10.5281/zenodo.21909943`](https://doi.org/10.5281/zenodo.21909943).
+[`10.5281/zenodo.21909943`](https://doi.org/10.5281/zenodo.21909943). · Originally published 2026-09-11 ([10.5281/zenodo.22702749](https://doi.org/10.5281/zenodo.22702749))
 The repository is licensed under CC BY 4.0; see [`LICENSE`](LICENSE).

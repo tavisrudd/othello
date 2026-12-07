@@ -1,7 +1,7 @@
 # Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs
 
-[![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22051735-blue.svg)](https://doi.org/10.5281/zenodo.22051735)
-[![Version DOI](https://img.shields.io/badge/Version_DOI-10.5281%2Fzenodo.22051736-blue.svg)](https://doi.org/10.5281/zenodo.22051736)
+[![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22051735-blue.svg)](https://doi.org/10.5281/zenodo.22051735) · Originally published 2026-08-22 ([10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736))
+[![Version DOI](https://img.shields.io/badge/Version_DOI-10.5281%2Fzenodo.22051736-blue.svg)](https://doi.org/10.5281/zenodo.22051736) · Originally published 2026-08-22 ([10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736))
 
 **Title:** *Frobenius-Equivariant Pair Extension and Robust Repair of
 Eight-Arcs.*
@@ -78,9 +78,9 @@ responsibility for all content.
 ## Citation
 
 The concept DOI for all versions is
-[10.5281/zenodo.22051735](https://doi.org/10.5281/zenodo.22051735), and the
+[10.5281/zenodo.22051735](https://doi.org/10.5281/zenodo.22051735), and the · Originally published 2026-08-22 ([10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736))
 archived version has version DOI
-[10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736).
+[10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736). · Originally published 2026-08-22 ([10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736))
 
 ## License
 

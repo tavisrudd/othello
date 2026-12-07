@@ -1,6 +1,6 @@
 # The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515) · Originally published 2026-11-27 ([10.5281/zenodo.24599941](https://doi.org/10.5281/zenodo.24599941))
 
 **Clebsch portfolio:** part of the five-paper *Clebsch: Rigidity from
 Sparse Shadows* series. Related companions include *Exact Transversal Logical

@@ -1,6 +1,6 @@
 # Reconstructing Projective Frames from Their Continuation Graphs
 
-[![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22651105-blue.svg)](https://doi.org/10.5281/zenodo.22651105)
+[![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22651105-blue.svg)](https://doi.org/10.5281/zenodo.22651105) · Originally published 2026-12-07 ([10.5281/zenodo.24944641](https://doi.org/10.5281/zenodo.24944641))
 
 Tavis Rudd — November 2026.
 
@@ -104,7 +104,7 @@ from incidence; a separate Python implementation constructs them from
 coordinate equality and uses nauty to check full automorphism-group orders.
 Both enumerate the resolutions to exhaustion. The census certificate is
 byte-identical to the archived v0.1.0 artifact (DOI
-[10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106), Git revision
+[10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106), Git revision · Originally published 2026-12-07 ([10.5281/zenodo.24944641](https://doi.org/10.5281/zenodo.24944641))
 `31eff40f6cfd61dd1996e4199da2e22f3522c21c`); this revised manuscript and
 recognizer are later changes. The two routes share the
 exact-cover recursion. The certificate records the resolutions, group
@@ -153,7 +153,7 @@ benchmark instructions are in the [verification guide](verification/README.md).
 - [`verification/`](verification/) contains the recognizer, exact census,
   independent replay, tests, benchmarks, and claim/evidence maps.
 - `flake.nix` and `flake.lock` specify the reproducible development environment.
-- [`CITATION.cff`](CITATION.cff) and `.zenodo.json` contain citation and deposit
+- [`CITATION.cff`](CITATION.cff) and `.zenodo.json` contain citation and deposit · Originally published 2026-12-07 ([10.5281/zenodo.24944641](https://doi.org/10.5281/zenodo.24944641))
   metadata.
 
 ## Scope and citation
@@ -164,9 +164,9 @@ its scope. The graph records pairwise incompatibility; it does not by itself
 assert that every independent set can be adjoined simultaneously.
 
 The concept DOI for all versions is
-[10.5281/zenodo.22651105](https://doi.org/10.5281/zenodo.22651105).
+[10.5281/zenodo.22651105](https://doi.org/10.5281/zenodo.22651105). · Originally published 2026-12-07 ([10.5281/zenodo.24944641](https://doi.org/10.5281/zenodo.24944641))
 The archived first draft, version `0.1.0`, has version DOI
-[10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106).
+[10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106). · Originally published 2026-12-07 ([10.5281/zenodo.24944641](https://doi.org/10.5281/zenodo.24944641))
 Citation metadata is provided in [`CITATION.cff`](CITATION.cff).
 The repository is `tavisrudd/continuation-graph-rigidity` on GitHub.
 

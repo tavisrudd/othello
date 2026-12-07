@@ -1,6 +1,6 @@
 # Robust Local-Unitary Rigidity of Stabilizer AME States
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21681856-blue.svg)](https://doi.org/10.5281/zenodo.21681856)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21681856-blue.svg)](https://doi.org/10.5281/zenodo.21681856) · Originally published 2026-12-04 ([10.5281/zenodo.24809915](https://doi.org/10.5281/zenodo.24809915))
 
 ## Read the paper
 
@@ -222,7 +222,7 @@ commands, test domains and evidence boundary.
 - `figures/` contains the source diagrams.
 - `refs.bib` contains the bibliography, including version-pinned arXiv links.
 - `release/` contains the artifact manifest and its verifier.
-- `.zenodo.json` contains deposit metadata.
+- `.zenodo.json` contains deposit metadata. · Originally published 2026-12-04 ([10.5281/zenodo.24809915](https://doi.org/10.5281/zenodo.24809915))
 
 ## AI assistance
 
@@ -236,7 +236,7 @@ responsibility for all content.
 
 ## Citation and license
 
-The DOI link is [10.5281/zenodo.21681856](https://doi.org/10.5281/zenodo.21681856).
+The DOI link is [10.5281/zenodo.21681856](https://doi.org/10.5281/zenodo.21681856). · Originally published 2026-12-04 ([10.5281/zenodo.24809915](https://doi.org/10.5281/zenodo.24809915))
 The current source revision may be newer than the deposited version.
 The manuscript is licensed under Creative Commons Attribution 4.0
 International; see [LICENSE](LICENSE).

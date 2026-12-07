@@ -2,7 +2,7 @@
 
 Tavis Rudd · December 2026
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24955034-blue.svg)](https://doi.org/10.5281/zenodo.24955034)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24955034-blue.svg)](https://doi.org/10.5281/zenodo.24955034) · Originally published 2026-12-07 ([10.5281/zenodo.24955035](https://doi.org/10.5281/zenodo.24955035))
 
 [Manuscript (PDF)](sym5_griffiths_level3.pdf) · [TeX source](sym5_griffiths_level3.tex) · [Verification guide](verification/README.md)
 
@@ -43,7 +43,7 @@ computations used Python, PARI/GP and GAP.
 ## Citation
 
 Tavis Rudd, *Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem*, December 2026, DOI
-[10.5281/zenodo.24955034](https://doi.org/10.5281/zenodo.24955034).
+[10.5281/zenodo.24955034](https://doi.org/10.5281/zenodo.24955034). · Originally published 2026-12-07 ([10.5281/zenodo.24955035](https://doi.org/10.5281/zenodo.24955035))
 
 ## License
 

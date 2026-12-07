@@ -1,6 +1,6 @@
 # Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-08-20 ([10.5281/zenodo.22035746](https://doi.org/10.5281/zenodo.22035746))
 
 **Clebsch portfolio:** part of the five-paper *Clebsch: Rigidity from Sparse
 Shadows* series. Related companions include *Exact Transversal Logical Groups
@@ -63,7 +63,7 @@ small compatibility proof is in
 `https://github.com/tavisrudd/finitegeom-clebsch-rigidity-bridge`. Exact
 revisions are recorded in `FORMAL_COMPANION.json`. The version-independent
 archival locator of `finitegeom` is the Zenodo concept DOI
-[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878).
+[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878). · Originally published 2026-08-20 ([10.5281/zenodo.22035746](https://doi.org/10.5281/zenodo.22035746))
 From this directory, supply clean checkouts at those revisions, the sealed q11
 Lake pack, and the finitegeom human-gate receipt:
 

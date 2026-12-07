@@ -1,6 +1,6 @@
 # The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24770027-blue.svg)](https://doi.org/10.5281/zenodo.24770027)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24770027-blue.svg)](https://doi.org/10.5281/zenodo.24770027) · Originally published 2026-12-03 ([10.5281/zenodo.24801002](https://doi.org/10.5281/zenodo.24801002))
 
 Tavis Rudd — December 2026.
 
@@ -105,7 +105,7 @@ fails on LaTeX warnings.
 - [`verification/`](verification/) contains the appendix certificate and the
   supplementary checks with their SHA-256 manifests.
 - `flake.nix` and `flake.lock` specify the build environment.
-- `.zenodo.json` contains the deposit metadata.
+- `.zenodo.json` contains the deposit metadata. · Originally published 2026-12-03 ([10.5281/zenodo.24801002](https://doi.org/10.5281/zenodo.24801002))
 
 ## AI assistance
 
@@ -122,7 +122,7 @@ content.
 
 ## Citation
 
-DOI [10.5281/zenodo.24770027](https://doi.org/10.5281/zenodo.24770027).
+DOI [10.5281/zenodo.24770027](https://doi.org/10.5281/zenodo.24770027). · Originally published 2026-12-03 ([10.5281/zenodo.24801002](https://doi.org/10.5281/zenodo.24801002))
 The repository is `tavisrudd/elliptic-integral-hodge` on GitHub.
 
 ## License

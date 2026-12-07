@@ -1,6 +1,6 @@
 # Selmer Rank in a Symmetric Fifth-Power Family
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643) · Originally published 2026-12-06 ([10.5281/zenodo.24888660](https://doi.org/10.5281/zenodo.24888660))
 
 Tavis Rudd · December 2026
 
@@ -18,7 +18,7 @@ y^2=x^3-27d^2(z+27)(z+243)x+54d^3(z+27)(z^2-486z-19683)
 
 over the rational parameter line. The reciprocal parameters $`z`$ and $`729/z`$ supply two Fano surface cycles $`A_u,B_u`$ on $`E_u^5`$, whose Abel–Jacobi classes lie in the seven-adic Bloch–Kato Selmer group of $`\mathrm{Sym}^5 T_7(E_u)(-2)\otimes\mathbb Q_7`$. For a reduced parameter $`u=a/b`$ with $`b>0`$ the height is $`\max(|a|,b)`$; the exceptional set includes the finitely many parameters outside the open of the construction.
 
-The two classes are independent in that Selmer group for density one of the parameters. Two graph evaluations on the fibre $`u=7`$ detect the cycles after reduction modulo seven. They persist in congruence disks at 23 and 97 because the graph evaluation is a formula in the reduced marked cubics, which are constant on each disk; a third disk at five lifts residual independence to rational independence. Quantitative Hilbert irreducibility then applies to a finite cover recording the elliptic representation and both residual cycle classes. The parameter $`z`$ is the Hauptmodul of $`X_0(3)`$, the reciprocal parameter $`729/z`$ is its Fricke image, and the parameter line is the double cover of $`X_0(3)`$ branched over the Fricke pair $`z=5,729/5`$. The cycles and the graph theorem come from [Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24802771).
+The two classes are independent in that Selmer group for density one of the parameters. Two graph evaluations on the fibre $`u=7`$ detect the cycles after reduction modulo seven. They persist in congruence disks at 23 and 97 because the graph evaluation is a formula in the reduced marked cubics, which are constant on each disk; a third disk at five lifts residual independence to rational independence. Quantitative Hilbert irreducibility then applies to a finite cover recording the elliptic representation and both residual cycle classes. The parameter $`z`$ is the Hauptmodul of $`X_0(3)`$, the reciprocal parameter $`729/z`$ is its Fricke image, and the parameter line is the double cover of $`X_0(3)`$ branched over the Fricke pair $`z=5,729/5`$. The cycles and the graph theorem come from [Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24802771). · Originally published 2026-12-06 ([10.5281/zenodo.24888660](https://doi.org/10.5281/zenodo.24888660))
 
 ## Independence modulo algebraic equivalence
 
@@ -60,7 +60,7 @@ This project was developed with extensive assistance from OpenAI Codex and Anthr
 ## Citation
 
 Tavis Rudd, *Selmer Rank in a Symmetric Fifth-Power Family*, December 2026, DOI
-[10.5281/zenodo.24882643](https://doi.org/10.5281/zenodo.24882643). The repository
+[10.5281/zenodo.24882643](https://doi.org/10.5281/zenodo.24882643). The repository · Originally published 2026-12-06 ([10.5281/zenodo.24888660](https://doi.org/10.5281/zenodo.24888660))
 is `tavisrudd/sym5-fano-family` on GitHub.
 
 ## License

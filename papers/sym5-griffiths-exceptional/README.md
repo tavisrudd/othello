@@ -2,7 +2,7 @@
 
 Tavis Rudd · December 2026
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24942644-blue.svg)](https://doi.org/10.5281/zenodo.24942644)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24942644-blue.svg)](https://doi.org/10.5281/zenodo.24942644) · Originally published 2026-12-07 ([10.5281/zenodo.24942645](https://doi.org/10.5281/zenodo.24942645))
 
 [Manuscript (PDF)](sym5_griffiths_exceptional.pdf) · [TeX source](sym5_griffiths_exceptional.tex) · [Verification guide](verification/README.md)
 

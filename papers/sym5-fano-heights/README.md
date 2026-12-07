@@ -1,6 +1,6 @@
 # Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205) · Originally published 2026-12-06 ([10.5281/zenodo.24888501](https://doi.org/10.5281/zenodo.24888501))
 
 Tavis Rudd · December 2026
 
@@ -18,7 +18,7 @@ The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator; th
 >
 > To our knowledge, no earlier numerical comparison of a central second derivative with a 2×2 Beilinson–Bloch height determinant of algebraic cycles has been published.
 
-The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://doi.org/10.5281/zenodo.24887030) extends the independence of the two classes to an arithmetic progression and a density-one set of rational parameters. The marked maps and the Selmer basis on 176c2 come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, v0.6.0](https://doi.org/10.5281/zenodo.24851864).
+The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://doi.org/10.5281/zenodo.24887030) extends the independence of the two classes to an arithmetic progression and a density-one set of rational parameters. The marked maps and the Selmer basis on 176c2 come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, v0.6.0](https://doi.org/10.5281/zenodo.24851864). · Originally published 2026-12-06 ([10.5281/zenodo.24888501](https://doi.org/10.5281/zenodo.24888501))
 
 ## What is proved, assumed and open
 
@@ -63,7 +63,7 @@ finite computations.
 
 Tavis Rudd, *Finite Height Contributions of Two Fano Cycles on the Fifth Power
 of an Elliptic Curve*, December 2026, DOI
-[10.5281/zenodo.24852205](https://doi.org/10.5281/zenodo.24852205). The repository
+[10.5281/zenodo.24852205](https://doi.org/10.5281/zenodo.24852205). The repository · Originally published 2026-12-06 ([10.5281/zenodo.24888501](https://doi.org/10.5281/zenodo.24888501))
 is `tavisrudd/sym5-fano-heights` on GitHub.
 
 ## License
