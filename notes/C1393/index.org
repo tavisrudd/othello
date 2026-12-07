@@ -71,3 +71,26 @@ supervisor's and Tavis's, not this card's.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+** Stage 0 report 2026-12-07 (claude-c1393)
+:PROPERTIES:
+:ID: org:01a2522b-48a1-757d-857e-b203a0186fcf
+:ADDED: [2026-12-07 Mon 13:21]
+:END:
+The full report was returned to the supervisor as the worker's final
+message (sub-agents may not write report .md files). Summary:
+- Proved, conditional on named imports (Cadoret Cor 4.4.2; Schoen 2000
+  Prop 3.1 = BST Table 9.2 at (a,l,p) = (47,17,73); SS 2612.00332 Lemmas
+  3.4, 4.1, 5.4; SS 2612.00336 Lemma 13.3; open image; finiteness of
+  exceptional mod-17 images; Chebotarev): there is a finite set Phi such
+  that dim Griff^1(E^3_Qbar) (x) Q = oo for every j in Q \ Phi satisfying
+  the local sign condition (W) for some Legendre root t_0.
+- (W) holds for all 4406 non-CM j = a/b with |a|, b <= 60 (exact witness
+  search); (W) follows from -1, D(t_0) not in <t_0, 1-t_0> K_0^x2, with
+  D(t) = (4-t)(4-3t). Finiteness of the failure set Omega: open.
+- C1389's twisted-shadow claim is not used (supervisor instruction).
+- Bundle: notes/C1393/bundle/ (replay.sh, SHA256SUMS), commit 5f366c023.
+- Preliminary note: notes/C1393/prelim/c1393-prelim.tex, commit 09c845794.
+- Gate status: report + committed bundle done; item 2 leaves the genus of
+  the j-line avoider covers and non-generic 2-adic images open, so the
+  heading is left open for the supervisor; red team pending.
