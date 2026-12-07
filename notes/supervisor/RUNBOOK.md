@@ -242,10 +242,13 @@ any decision waiting on Tavis.
   export with --source-ref that commit; the worker carries the change to main.
   Concept DOI 10.5281/zenodo.24942644 (summary updated; README badge comes with v0.2.0).
 - 2026-12-07 (standing, Tavis, emphatic): the AI assistance disclosure is
-  verbatim standard text; never reword, qualify or extend it, never refer to
-  the claim ledger or any private material in a public paper or README. Put
-  this in every paper brief, and grep for disclosure changes in every review
-  before export (diff the disclosure against sym5-griffiths-density's).
+  the author's personal attestation, verbatim standard text. No agent
+  (supervisor included) rewords, qualifies, hedges or weakens it, or tells a
+  worker to. Unchecked sources are fixed by checking them or by reporting the
+  gap to Tavis, never by editing what he attests. (The 2026-12-07 incident was
+  caused by a supervisor brief telling a worker to weaken it.) Put this in every
+  paper brief, and diff the disclosure against sym5-griffiths-density's in
+  every review before export.
 - 2026-12-07 (pending): after sym5-griffiths-exceptional v0.2.0 is out, open a
   scouting card (lane cubic-threefolds unless Tavis says otherwise) testing the
   method on the genus-three Ceresa cycle: torsor with affine monodromy, local
