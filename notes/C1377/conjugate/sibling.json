@@ -1,0 +1,192 @@
+{
+ "47,29": {
+  "#R": 42,
+  "-3w square": true,
+  "T": true,
+  "cycle": [
+   29,
+   31,
+   23,
+   40,
+   33,
+   43
+  ],
+  "cycle residues all non-square": true,
+  "direct": {
+   "condition_5": true,
+   "counts": [
+    2152,
+    2152
+   ],
+   "nonresidue": 5,
+   "siblings": [
+    [
+     7,
+     12
+    ],
+    [
+     7,
+     35
+    ]
+   ],
+   "twisted_count_p^2+1+(a^2-2p)": 2152
+  },
+  "p mod 12": 11,
+  "p mod 3": 2,
+  "p mod 7": 5,
+  "predecessor": 43,
+  "sibling_sign_closed_form": -1,
+  "trace": 6,
+  "traces with j=1728": [
+   0
+  ],
+  "u with w = -3u^2": [
+   10,
+   37
+  ],
+  "w non-square": true
+ },
+ "47,40": {
+  "#R": 42,
+  "-3w square": true,
+  "T": true,
+  "cycle": [
+   40,
+   33,
+   43,
+   29,
+   31,
+   23
+  ],
+  "cycle residues all non-square": true,
+  "direct": {
+   "condition_5": true,
+   "counts": [
+    2152,
+    2152
+   ],
+   "nonresidue": 5,
+   "siblings": [
+    [
+     8,
+     21
+    ],
+    [
+     8,
+     26
+    ]
+   ],
+   "twisted_count_p^2+1+(a^2-2p)": 2152
+  },
+  "p mod 12": 11,
+  "p mod 3": 2,
+  "p mod 7": 5,
+  "predecessor": 23,
+  "sibling_sign_closed_form": -1,
+  "trace": 6,
+  "traces with j=1728": [
+   0
+  ],
+  "u with w = -3u^2": [
+   21,
+   26
+  ],
+  "w non-square": true
+ },
+ "53,2": {
+  "#R": 42,
+  "-3w square": true,
+  "T": true,
+  "cycle": [
+   2,
+   23,
+   35,
+   14
+  ],
+  "cycle residues all non-square": true,
+  "direct": {
+   "condition_5": true,
+   "counts": [
+    2848,
+    2848
+   ],
+   "nonresidue": 2,
+   "siblings": [
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     51
+    ]
+   ],
+   "twisted_count_p^2+1+(a^2-2p)": 2848
+  },
+  "p mod 12": 5,
+  "p mod 3": 2,
+  "p mod 7": 4,
+  "predecessor": 14,
+  "sibling_sign_closed_form": -1,
+  "trace": 12,
+  "traces with j=1728": [
+   -14,
+   -4,
+   4,
+   14
+  ],
+  "u with w = -3u^2": [
+   21,
+   32
+  ],
+  "w non-square": true
+ },
+ "53,35": {
+  "#R": 42,
+  "-3w square": true,
+  "T": true,
+  "cycle": [
+   35,
+   14,
+   2,
+   23
+  ],
+  "cycle residues all non-square": true,
+  "direct": {
+   "condition_5": true,
+   "counts": [
+    2848,
+    2848
+   ],
+   "nonresidue": 2,
+   "siblings": [
+    [
+     37,
+     7
+    ],
+    [
+     37,
+     46
+    ]
+   ],
+   "twisted_count_p^2+1+(a^2-2p)": 2848
+  },
+  "p mod 12": 5,
+  "p mod 3": 2,
+  "p mod 7": 4,
+  "predecessor": 23,
+  "sibling_sign_closed_form": -1,
+  "trace": 12,
+  "traces with j=1728": [
+   -14,
+   -4,
+   4,
+   14
+  ],
+  "u with w = -3u^2": [
+   18,
+   35
+  ],
+  "w non-square": true
+ }
+}

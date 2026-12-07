@@ -1,0 +1,510 @@
+{
+ "bound": 60,
+ "primes": {
+  "11": {
+   "candidates": [],
+   "p != +-1 mod 7": true,
+   "p mod 7": 4,
+   "rows": []
+  },
+  "17": {
+   "candidates": [],
+   "p != +-1 mod 7": true,
+   "p mod 7": 3,
+   "rows": []
+  },
+  "23": {
+   "candidates": [],
+   "p != +-1 mod 7": true,
+   "p mod 7": 2,
+   "rows": []
+  },
+  "29": {
+   "candidates": [],
+   "p != +-1 mod 7": false,
+   "p mod 7": 1,
+   "rows": []
+  },
+  "41": {
+   "candidates": [],
+   "p != +-1 mod 7": false,
+   "p mod 7": 6,
+   "rows": [
+    {
+     "7|#R": true,
+     "7|#R_twist": true,
+     "T": false,
+     "a": 0,
+     "candidate": false,
+     "cycle": null,
+     "on_cycle": false,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": null,
+     "w": 3
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": true,
+     "T": false,
+     "a": 0,
+     "candidate": false,
+     "cycle": null,
+     "on_cycle": false,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": null,
+     "w": 12
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": true,
+     "T": false,
+     "a": 0,
+     "candidate": false,
+     "cycle": null,
+     "on_cycle": false,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": null,
+     "w": 15
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": true,
+     "T": false,
+     "a": 0,
+     "candidate": false,
+     "cycle": null,
+     "on_cycle": false,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": null,
+     "w": 24
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": true,
+     "T": false,
+     "a": 0,
+     "candidate": false,
+     "cycle": null,
+     "on_cycle": false,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": null,
+     "w": 27
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": true,
+     "T": false,
+     "a": 0,
+     "candidate": false,
+     "cycle": null,
+     "on_cycle": false,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": null,
+     "w": 30
+    }
+   ]
+  },
+  "47": {
+   "candidates": [
+    29,
+    40
+   ],
+   "p != +-1 mod 7": true,
+   "p mod 7": 5,
+   "rows": [
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 6,
+     "candidate": false,
+     "cycle": [
+      10,
+      46,
+      22,
+      30,
+      41,
+      5
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 10
+    },
+    {
+     "7|#R": false,
+     "7|#R_twist": true,
+     "T": true,
+     "a": -6,
+     "candidate": false,
+     "cycle": [
+      22,
+      30,
+      41,
+      5,
+      10,
+      46
+     ],
+     "on_cycle": true,
+     "order": 54,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 22
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 6,
+     "candidate": false,
+     "cycle": [
+      23,
+      40,
+      33,
+      43,
+      29,
+      31
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 23
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 6,
+     "candidate": true,
+     "cycle": [
+      29,
+      31,
+      23,
+      40,
+      33,
+      43
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": -1,
+     "w": 29
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 6,
+     "candidate": false,
+     "cycle": [
+      30,
+      41,
+      5,
+      10,
+      46,
+      22
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 30
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 6,
+     "candidate": false,
+     "cycle": [
+      31,
+      23,
+      40,
+      33,
+      43,
+      29
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 31
+    },
+    {
+     "7|#R": false,
+     "7|#R_twist": true,
+     "T": true,
+     "a": -6,
+     "candidate": false,
+     "cycle": [
+      33,
+      43,
+      29,
+      31,
+      23,
+      40
+     ],
+     "on_cycle": true,
+     "order": 54,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 33
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 6,
+     "candidate": true,
+     "cycle": [
+      40,
+      33,
+      43,
+      29,
+      31,
+      23
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": -1,
+     "w": 40
+    },
+    {
+     "7|#R": false,
+     "7|#R_twist": true,
+     "T": true,
+     "a": -6,
+     "candidate": false,
+     "cycle": [
+      41,
+      5,
+      10,
+      46,
+      22,
+      30
+     ],
+     "on_cycle": true,
+     "order": 54,
+     "scalars": true,
+     "sibling_sign": -1,
+     "w": 41
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 6,
+     "candidate": false,
+     "cycle": [
+      43,
+      29,
+      31,
+      23,
+      40,
+      33
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": null,
+     "w": 43
+    },
+    {
+     "7|#R": false,
+     "7|#R_twist": true,
+     "T": true,
+     "a": -6,
+     "candidate": false,
+     "cycle": [
+      46,
+      22,
+      30,
+      41,
+      5,
+      10
+     ],
+     "on_cycle": true,
+     "order": 54,
+     "scalars": true,
+     "sibling_sign": -1,
+     "w": 46
+    }
+   ]
+  },
+  "5": {
+   "candidates": [],
+   "p != +-1 mod 7": true,
+   "p mod 7": 5,
+   "rows": []
+  },
+  "53": {
+   "candidates": [
+    2,
+    35
+   ],
+   "p != +-1 mod 7": true,
+   "p mod 7": 4,
+   "rows": [
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 12,
+     "candidate": true,
+     "cycle": [
+      2,
+      23,
+      35,
+      14
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": -1,
+     "w": 2
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 12,
+     "candidate": false,
+     "cycle": [
+      14,
+      2,
+      23,
+      35
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 14
+    },
+    {
+     "7|#R": false,
+     "7|#R_twist": true,
+     "T": true,
+     "a": -12,
+     "candidate": false,
+     "cycle": [
+      18,
+      39,
+      34,
+      20
+     ],
+     "on_cycle": true,
+     "order": 66,
+     "scalars": true,
+     "sibling_sign": -1,
+     "w": 18
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 12,
+     "candidate": false,
+     "cycle": [
+      20,
+      18,
+      39,
+      34
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 20
+    },
+    {
+     "7|#R": false,
+     "7|#R_twist": true,
+     "T": true,
+     "a": -12,
+     "candidate": false,
+     "cycle": [
+      23,
+      35,
+      14,
+      2
+     ],
+     "on_cycle": true,
+     "order": 66,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 23
+    },
+    {
+     "7|#R": false,
+     "7|#R_twist": true,
+     "T": true,
+     "a": -12,
+     "candidate": false,
+     "cycle": [
+      34,
+      20,
+      18,
+      39
+     ],
+     "on_cycle": true,
+     "order": 66,
+     "scalars": true,
+     "sibling_sign": -1,
+     "w": 34
+    },
+    {
+     "7|#R": true,
+     "7|#R_twist": false,
+     "T": true,
+     "a": 12,
+     "candidate": true,
+     "cycle": [
+      35,
+      14,
+      2,
+      23
+     ],
+     "on_cycle": true,
+     "order": 42,
+     "scalars": true,
+     "sibling_sign": -1,
+     "w": 35
+    },
+    {
+     "7|#R": false,
+     "7|#R_twist": true,
+     "T": true,
+     "a": -12,
+     "candidate": false,
+     "cycle": [
+      39,
+      34,
+      20,
+      18
+     ],
+     "on_cycle": true,
+     "order": 66,
+     "scalars": true,
+     "sibling_sign": 1,
+     "w": 39
+    }
+   ]
+  },
+  "59": {
+   "candidates": [],
+   "p != +-1 mod 7": true,
+   "p mod 7": 3,
+   "rows": []
+  }
+ }
+}

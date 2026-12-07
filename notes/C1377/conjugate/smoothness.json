@@ -1,0 +1,101 @@
+{
+ "control p=23,s=20": {
+  "groebner_size": 21,
+  "smooth": true,
+  "theta": 10
+ },
+ "control p=23,s=3": {
+  "groebner_size": 22,
+  "smooth": true,
+  "theta": 3
+ },
+ "negative control p=23,theta=-6": {
+  "groebner_size": 16,
+  "smooth": false
+ },
+ "negative control p=23,theta=0": {
+  "groebner_size": 8,
+  "smooth": false
+ },
+ "p=11,t=2": {
+  "groebner_size": 50,
+  "mu": [
+   1,
+   10,
+   8
+  ],
+  "smooth": true
+ },
+ "p=17,t=3": {
+  "groebner_size": 54,
+  "mu": [
+   2,
+   5,
+   15
+  ],
+  "smooth": true
+ },
+ "p=23,t=7": {
+  "groebner_size": 55,
+  "mu": [
+   6,
+   11,
+   10
+  ],
+  "smooth": true
+ },
+ "p=47,t=22": {
+  "groebner_size": 55,
+  "mu": [
+   21,
+   35,
+   11
+  ],
+  "smooth": true
+ },
+ "p=47,t=29": {
+  "groebner_size": 55,
+  "mu": [
+   28,
+   35,
+   11
+  ],
+  "smooth": true
+ },
+ "p=47,t=40": {
+  "groebner_size": 55,
+  "mu": [
+   39,
+   35,
+   11
+  ],
+  "smooth": true
+ },
+ "p=53,t=18": {
+  "groebner_size": 55,
+  "mu": [
+   17,
+   41,
+   17
+  ],
+  "smooth": true
+ },
+ "p=53,t=2": {
+  "groebner_size": 55,
+  "mu": [
+   1,
+   41,
+   17
+  ],
+  "smooth": true
+ },
+ "p=53,t=35": {
+  "groebner_size": 55,
+  "mu": [
+   34,
+   41,
+   17
+  ],
+  "smooth": true
+ }
+}

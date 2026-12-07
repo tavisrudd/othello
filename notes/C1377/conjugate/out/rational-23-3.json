@@ -1,0 +1,242 @@
+{
+ "D(l_S)": 5,
+ "N": 5,
+ "chi": {
+  "T1": [
+   5,
+   14
+  ],
+  "curve": [
+   21,
+   12
+  ],
+  "e": 15,
+  "group": "R(F_p)",
+  "order": 21
+ },
+ "classes": {
+  "012345": {
+   "cycle_type": "111111",
+   "edge_eval_stats": {
+    "degenerate": 1160,
+    "direct": 2132
+   },
+   "field_degree": 2,
+   "fixed_lines": 375,
+   "incidence_open_lines": 328,
+   "lefschetz": 375,
+   "log": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "order": 1,
+   "points": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "triangle_relation": {
+    "failures": 0,
+    "tested": 15
+   },
+   "twist_points": 12375
+  },
+  "013254": {
+   "cycle_type": "2211",
+   "edge_eval_stats": {
+    "degenerate": 548,
+    "direct": 2910
+   },
+   "field_degree": 4,
+   "fixed_lines": 555,
+   "incidence_open_lines": 440,
+   "lefschetz": 555,
+   "log": [
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "order": 2,
+   "points": [
+    [
+     10,
+     16
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     10,
+     16
+    ],
+    null
+   ],
+   "triangle_relation": {
+    "failures": 0,
+    "tested": 12
+   },
+   "twist_points": 12651
+  },
+  "024153": {
+   "cycle_type": "51",
+   "edge_eval_stats": {
+    "degenerate": 0,
+    "direct": 2650
+   },
+   "field_degree": 10,
+   "fixed_lines": 530,
+   "incidence_open_lines": 530,
+   "lefschetz": 530,
+   "log": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "order": 5,
+   "points": [
+    [
+     2,
+     19
+    ],
+    null,
+    null,
+    null,
+    null
+   ],
+   "triangle_relation": {
+    "failures": 0,
+    "tested": 36
+   },
+   "twist_points": 12720
+  },
+  "045231": {
+   "cycle_type": "51",
+   "edge_eval_stats": {
+    "degenerate": 0,
+    "direct": 2650
+   },
+   "field_degree": 10,
+   "fixed_lines": 530,
+   "incidence_open_lines": 530,
+   "lefschetz": 530,
+   "log": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "order": 5,
+   "points": [
+    [
+     21,
+     13
+    ],
+    null,
+    null,
+    null,
+    null
+   ],
+   "triangle_relation": {
+    "failures": 0,
+    "tested": 36
+   },
+   "twist_points": 12720
+  },
+  "120534": {
+   "cycle_type": "33",
+   "edge_eval_stats": {
+    "degenerate": 0,
+    "direct": 2940
+   },
+   "field_degree": 6,
+   "fixed_lines": 588,
+   "incidence_open_lines": 588,
+   "lefschetz": 588,
+   "log": [
+    6,
+    6,
+    6,
+    0,
+    0
+   ],
+   "order": 3,
+   "points": [
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     14
+    ],
+    null,
+    null
+   ],
+   "triangle_relation": {
+    "failures": 0,
+    "tested": 36
+   },
+   "twist_points": 12789
+  }
+ },
+ "conditions": {
+  "nonzero": {
+   "Phi_const": true,
+   "Phi_disc": true,
+   "Phi_leading": true,
+   "mu": true,
+   "s^2+3": true,
+   "t(t+27)(t-5)": true,
+   "theta": true,
+   "theta^3+3theta^2-27theta-54": true
+  },
+  "ok": true
+ },
+ "ell": 7,
+ "mode": "rational",
+ "order_R": 21,
+ "order_twist": 27,
+ "p": 23,
+ "s": 3,
+ "system": {
+  "D": [
+   3,
+   3,
+   5
+  ],
+  "D_in_span": true,
+  "b_nonzero": 160,
+  "conjugation_conflicts": 0,
+  "consistent": true,
+  "dim_L": 3,
+  "equations": 300,
+  "l_S": [
+   0,
+   0,
+   1
+  ],
+  "rank_m": 2
+ },
+ "t": 9,
+ "theta_over_gamma2": 4,
+ "trace": 3
+}

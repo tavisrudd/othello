@@ -1,0 +1,117 @@
+{
+ "classes": {
+  "014532": {
+   "cycle_type": "411",
+   "edge_eval_stats": {
+    "degenerate": 96,
+    "direct": 328
+   },
+   "field_degree": 8,
+   "fixed_lines": 61,
+   "incidence_open_lines": 36,
+   "lefschetz": 61,
+   "order": 4,
+   "sigma_in_R(F_p)": [
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "swap_relation": {
+    "element": "023541",
+    "minus": 162,
+    "plus": 2,
+    "separating_pairs": 76,
+    "tested": 162
+   },
+   "triangle_relation": {
+    "failures": 0,
+    "tested": 29
+   },
+   "twist_points": 1398
+  },
+  "104523": {
+   "cycle_type": "222",
+   "edge_eval_stats": {
+    "degenerate": 464,
+    "direct": 995
+   },
+   "field_degree": 4,
+   "fixed_lines": 177,
+   "incidence_open_lines": 132,
+   "lefschetz": 177,
+   "order": 2,
+   "sigma_in_R(F_p)": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "swap_relation": {
+    "element": "014532",
+    "minus": 152,
+    "plus": 4,
+    "separating_pairs": 92,
+    "tested": 152
+   },
+   "triangle_relation": {
+    "failures": 0,
+    "tested": 19
+   },
+   "twist_points": 1530
+  },
+  "123450": {
+   "cycle_type": "6",
+   "edge_eval_stats": {
+    "degenerate": 0,
+    "direct": 1095
+   },
+   "field_degree": 12,
+   "fixed_lines": 219,
+   "incidence_open_lines": 219,
+   "lefschetz": 219,
+   "order": 6,
+   "sigma_in_R(F_p)": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "swap_relation": {
+    "element": "014532",
+    "minus": 180,
+    "plus": 0,
+    "separating_pairs": 150,
+    "tested": 180
+   },
+   "triangle_relation": {
+    "failures": 0,
+    "tested": 36
+   },
+   "twist_points": 1530
+  }
+ },
+ "conditions": {
+  "nonzero": {
+   "Phi_const": true,
+   "Phi_disc": true,
+   "Phi_leading": true,
+   "mu": true,
+   "s^2+3": true,
+   "t(t+27)(t-5)": true,
+   "theta": true,
+   "theta^3+3theta^2-27theta-54": true
+  },
+  "ok": true
+ },
+ "ell": 7,
+ "mode": "geometry",
+ "order_R": 18,
+ "order_twist": 6,
+ "p": 11,
+ "t": 2,
+ "trace": -6
+}

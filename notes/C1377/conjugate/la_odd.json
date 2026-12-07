@@ -1,0 +1,62 @@
+{
+ "p mod 7 = 2": {
+  "A5": {
+   "D_in_span": true,
+   "rank_m": 2
+  },
+  "PGL2": {
+   "D_in_span": true,
+   "rank_m": 3
+  },
+  "dim_L": 3,
+  "odd": {
+   "D_in_span": true,
+   "rank_m": 3
+  }
+ },
+ "p mod 7 = 3": {
+  "A5": {
+   "D_in_span": false,
+   "rank_m": 2
+  },
+  "PGL2": {
+   "D_in_span": true,
+   "rank_m": 3
+  },
+  "dim_L": 3,
+  "odd": {
+   "D_in_span": true,
+   "rank_m": 3
+  }
+ },
+ "p mod 7 = 4": {
+  "A5": {
+   "D_in_span": true,
+   "rank_m": 2
+  },
+  "PGL2": {
+   "D_in_span": true,
+   "rank_m": 3
+  },
+  "dim_L": 3,
+  "odd": {
+   "D_in_span": true,
+   "rank_m": 3
+  }
+ },
+ "p mod 7 = 5": {
+  "A5": {
+   "D_in_span": false,
+   "rank_m": 2
+  },
+  "PGL2": {
+   "D_in_span": true,
+   "rank_m": 3
+  },
+  "dim_L": 3,
+  "odd": {
+   "D_in_span": true,
+   "rank_m": 3
+  }
+ }
+}
