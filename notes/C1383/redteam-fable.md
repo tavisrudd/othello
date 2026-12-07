@@ -1,0 +1,93 @@
+<!-- C1383 red team: fresh Fable sub-agent, 2026-12-06; torsor.md at cd99ec07f; verbatim -->
+# Red-team report: C1383 torsor (`notes/C1383/torsor.md` and bundle)
+
+The torsor itself (items 1–5) and the Riemann–Hurwitz closure of gap 1 hold up. Three things do not survive as written: the proof of Lemma 2.1 in the generality stated, the rejection of Astra's gonality lemma, and Proposition 7.6 for proper subgroups of the Cartan normalizer. Theorem C′ additionally rests on avoider-curve genera that are not in the material I was allowed to read.
+
+## Verdict per claim
+
+| #  | Claim                                                   | Verdict                                                                                           |
+|----|---------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| 1  | family class `c ∈ H¹(U,V)`, generic edge maps           | correct with repair (B2: `Π` is not an idempotent on `Rg_*Λ` for general `B`)                      |
+| 2  | specialization; admissible ⇔ `t ∉ {0,∞,5,−27,1,−3}`     | correct, given B2 repaired; `Σ₃ = {1792}` correct                                                  |
+| 3  | monodromy `V ⋊ SL₂(F₇)`, `A ⋊ GL₂(F₇)`                  | correct; rests on self-import cor:loc23                                                            |
+| 4  | local classes and orbit data                            | correct (re-enumerated on all 7⁶ points)                                                           |
+| 5  | `g(T) = 61612 + 3k`; components of `Sec` have `g ≥ 11182` | correct                                                                                          |
+| 6  | gap 1 closed; eight-avoider coverage                    | Lemmas 7.1–7.2, Prop. 7.3, Cor. 7.4 correct; "closing the case" unverifiable from the material (B1) |
+| 7  | no geometric relations among the four classes           | correct (translation part is `A⁴`); wording slip N2                                                |
+| 8  | rejection of Astra's gonality lemma                     | wrong: the iterated Castelnuovo–Severi step is valid and the lemma is repairable (B3)              |
+| 9  | gaps 2, 3 and the regulator-prime route                 | Prop. 7.5 correct; Prop. 7.6 wrong for `H ≠ N_C` (B4); `ℓ ≡ 7 mod 12` sufficient, not necessary     |
+| 10 | restated exceptional-set theorem                        | correct conditional on B1 and on C1381 Theorem B / `jline2` (outside the material)                 |
+
+## Blocking defects
+
+**B1. §7.1 "Closing the case" and §8 (`Σ'`): finiteness on the six non-transitive avoider curves is asserted without genera.**
+- `repairs.md` §3.1/§3.5 gives genera only for the two transitive rows (257 and 892) and says the other six "are not used by Theorem C".
+- `torsor.md` now uses all eight rows and calls the `j`-images of their rational points finite. In the split-Cartan case the image can lie in any row whose line-orbits are `[2,2]` or `[4]`, so every such row needs genus ≥ 2 (or a finite Mordell–Weil group).
+- I could not check this: `jline2.out` and report §6 are outside the allowed reading.
+- Repair: cite the genus of each `[2,2]` row (the order-48 row at least) from `jline2.out`. Until then "Gap 1: closed" and "Theorem C′ (proved)" are not supported by the cited record.
+- The search-scope claim itself (the descent runs over all subgroups with a conjugation-type involution not inside `Geo`, whatever their line orbits) is consistent with `repairs.md` §3.5 and §3.9 but could not be checked directly either.
+
+**B2. Lemma 2.1, "The projector" and "Leray": `Π` is not an idempotent endomorphism of `Rg_*Λ` over an arbitrary noetherian `Z[1/7]`-scheme `B`.**
+- Relatively, `π₁∘π₁ = π₁ − p^*c₁(ω)·[R×_B R]`: the composition `(O×R)∘(R×O)` is the self-intersection of the zero section, `−c₁(ω)`, pulled back from `B`.
+- The paper's idempotency proof (lem:fano-projector) is over a field, and the appeal to prop:specialization is over a henselian DVR, where the term vanishes. So "`M ↦ ΠM` is exact" and "`ΠH⁶ = H¹(B,V_B)`" are unproved as stated, and false when `c₁(ω) ≢ 0` in `H²(B,μ₇)`.
+- For `B = U` and `B = W` the conclusion holds because `Pic = 0`, but that argument is not in the text. It also needs the unstated fact that the cycle class takes composition of relative correspondences to composition of operators.
+- Repair, either of:
+  - State the lemma for `B` regular with `c₁(ω) = 0` (enough for `U`, `W`, `Spec k`) and add the two missing sentences.
+  - Avoid idempotency: `Πx ∈ F¹H⁶` because `Π` kills `gr⁰`; define `c_B` as `Π` applied to the image of `Πx` in `gr¹ ⊂ H¹(B, R⁵g_*Λ(3))`. This is functorial and agrees with the paper's class over a field.
+- Theorem 2.2 survives with either repair.
+
+**B3. §7.1 "Astra's route (b)" and the last mystery-ledger line: the rejection is wrong.**
+- The text says the bound "grows with r" for a field generated by `r` translates. It does not.
+- Let `F_i = k(f₁,…,f_i)` with all `f_j` of the same degree `m` on the Galois closure, `N_i = [F_i : k(f₁)]`, `n = [F_{i+1} : F_i]`. Then `[F_{i+1} : k(f_{i+1})] = N_{i+1} = nN_i`, and Castelnuovo–Severi gives `g_{i+1} ≤ n·g_i + (n−1)(nN_i − 1)`.
+- If `g_i ≤ (N_i−1)²`, then `g_{i+1} ≤ (nN_i−1)²`, since `(nN−1)² − (n−1)(nN−1) = n(nN−1)(N−1) ≥ n(N−1)²`. So `g(F) ≤ ([F:k(f)]−1)² ≤ (m−1)²`.
+- Rest of the lemma: `N = Gal(k(Ỹ)/F)` is normal in `G = V ⋊ H`, so `N = 1` or `N ⊇ V`.
+  - If `N ⊇ V`, `f` is pulled back from the base and `deg f ≥ |V|`.
+  - If `N = 1`, `G` acts faithfully on `Ỹ`, whose genus is ≥ 2 (rank-6 elementary abelian 7-group), and Hurwitz applies.
+- Constant 12 for `G = F₇⁶ ⋊ SL₂(F₇)`: every involution maps to `−1`, so no triangle generation contains one; `(3,3,4)` and `(3,3,5)` are excluded (image `(3,3,2)` in `PSL₂(7)`; no elements of order 5); all remaining signatures give `|G| ≤ 12(g−1)`.
+- Result: `d² > 7⁶/(12·336) ≈ 29.2`, so `gon_C(T) ≥ 6`, and Frey gives finitely many points of degree ≤ 2 on `T`. That is `b_w ≠ 0` for all but finitely many quadratic `w` whatsoever, stronger than Corollary 7.4.
+- Details to write: the `N ⊇ V` case; "rank ≥ 3" must be "rank ≥ 4 if `p = 3`"; the signature list. It does not reach quartic points at 7 (that needs gonality ≥ 9).
+
+**B4. Proposition 7.6(1) and (3), labelled "proved": false when `H` is a proper subgroup of `N_C`.**
+- `H` is the image of `G_K` with `[K:Q] ≤ 4`, so it can have index 2 or 4.
+- Counterexample: `H = ⟨{diag(a,b): (a/b)³ = 1}, antidiag(a, a⁻¹)⟩`, of order 36 in `N_s(7)`. On `M₁` the two weights coincide on `H ∩ C`, so `N = ⟨e₁⁴e₂ − e₁e₂⁴⟩` is an `H`-stable line that is not a sum of `M_k`. The reflections `antidiag(a, a⁻¹)` with `a ∈ {1,2,4}` act on it by `−1`, so they have no fixed vector in `N`.
+- (1) holds when `H ∩ C` separates the six weights, in particular for `H = N_C`. (3) needs the extra hypothesis `N ∩ ker(ρ(g)−1) ≠ 0`.
+- This does not touch Theorem C′; it blocks using Prop. 7.6 as a reduction of gap 3.
+
+## Non-blocking defects
+
+- **N1. §7.2, exception (iii).** "The crude bound becomes 7⁴ against 7⁷, still sufficient" is unjustified. `B₁`-stable subspaces of `V` form a chain, so the count gives only `|p₁(W)| ≥ 7³`, not `p₁(W) = A`. Use the commutator at `j₅` (Lemma 7.2(3)), which gives `V × 0` directly.
+- **N2. Wording.** Lemma 7.2(3) "`D = 7¹²` (times the linear part)" and §10 "degree `7²⁴`/(linear part)": the degrees are exactly `7¹²` and `7²⁴`.
+- **N3. §7.4 Step 1, coefficients.** `Π` and the ½ force coefficients `Z[1/30]`, not `Z`. The Betti–étale comparison is needed at 7 too (to identify `η mod 7` with `c_geom`), not only at `ℓ`.
+- **N4. §7.4 congruence.** The table's own conditions give `ℓ ≡ 7 mod 12` as sufficient. The condition `ℓ ≡ 1 mod 3` is an artefact of `F₇^×` being a `{2,3}`-group: the Goursat quotient is a `{2,3}`-quotient of `F_ℓ^×`, so when `ℓ−1` is not 6-smooth every coset contains a determinant `d ≠ 1` and eigenvalues `(1,d)` work. For `ℓ ≡ 3 mod 4`, `ℓ ≡ 2 mod 3`, `ℓ−1` is never 6-smooth. So `ℓ ≡ 3 mod 4`, `ℓ ≥ 7` should suffice, subject to Theorem B's exact form, which I did not read.
+- **N5. §7.4 obligations.** The list of three omits redoing Theorem B, the curve-of-sections bounds and gap 1 at `ℓ` (they appear in the table only). The level-`ℓ` input must also exclude low-genus cases such as `X_ns^+(11)`. I found no missing 7-dependent row in a targeted search of the paper for mod-7 dependence (cycles, machinery, certificates; not a full read).
+- **N6. Lemma 1.1 and Lemma 1.2** use the `ρ_s` identity and "constant term `−α`", which the bundle only samples (C1, 40 points). Both are true: I verified them as identities in `Q(s)[v]`. Put the symbolic check in the bundle.
+- **N7. `tuples.py`** enumerates all 48 unipotents rather than the two actual classes, which gives 672 tuples; the actual classes give 336, all generating. Harmless superset; the hand proof of Lemma 3.2 is complete on its own.
+- **N8. `gap1.py`** cites "Lemma 4.3" (it is 4.2), and the count of three points over `j₅` is hand-entered.
+- **N9. BLR citation.** `torsor.md` cites §1.4 Prop. 2; the paper cites §1.2 Prop. 8 for the same use. Unify; I verified neither page. Herfurtner and SGA locations were also not re-checked; the facts used are standard.
+- **N10. Prop. 7.3** discards the swap points over `j = 1728`. Fine as a lower bound.
+
+## What I ran
+
+All scratch files are in `/tmp/claude-1000/s/870373334841/scratchpad/rt1383/`; nothing in the repository was modified.
+
+- **Bundle replay**: `replay.sh` with `SINGULAR` set (Singular 4.4.1, Python 3) passed, including SHA256SUMS and the C1377 pencil replay. The Ergodis route (`tuples.rs`) was not replayed. Log: `/tmp/claude-1000/s/870373334841/scratchpad/rt1383/replay.log`.
+- **`/tmp/claude-1000/s/870373334841/scratchpad/rt1383/id.gp`** (PARI): symbolic identities in `Q(s)[v]` — `ρ_s` lands on `R_t`, the `α` formula, constant term `−α`, K1, `μ`, `j(R_t) = J₃`, `J₃(1) = 1792`, `J₃(5) = 16384/5`. All true.
+- **`/tmp/claude-1000/s/870373334841/scratchpad/rt1383/chk.py`**:
+  - tuples in the true conjugacy classes: 336, all generate `SL₂(F₇)`;
+  - orbit counts on all 7⁶ points: 16813 / 16807 / 58825 / 19625, with the 1, 24, 19600 split at `−27`;
+  - `2g−2 = 123222`; `β = 22362/117649`; `β = 12/7 − 2/7⁵`;
+  - the Castelnuovo–Severi induction inequality on a grid; Hurwitz arithmetic (`d ≥ 3` with 84, `d ≥ 6` with 12).
+- **`/tmp/claude-1000/s/870373334841/scratchpad/rt1383/p76.py`**: the Prop. 7.6 counterexample, and distinctness of the six weights on the full Cartan.
+- **By hand**: Lemmas 1.2, 3.2, 3.3; Theorem 3.4; Lemma 7.2 and the four-coordinate commutator; the level-3 cycle types; Prop. 7.5; the signature analysis.
+
+## Overall
+
+**What survives:**
+- Over `U = P¹_Q − {0,∞,5,−27}` there is a class `c ∈ H¹(U,V)` with `t*c = cl(X_t) mod 7` at every `t ∉ {0,∞,5,−27,1,−3}` of every characteristic-0 field, once Lemma 2.1 is repaired per B2.
+- Its geometric and arithmetic affine monodromy are `V ⋊ SL₂(F₇)` and `A ⋊ GL₂(F₇)`, given cor:loc23.
+- `g(T) = 61612 + 3k`, `k ∈ {0,1,2}`.
+- `Sec` and `Sec_Y` are geometrically irreducible of degrees `7²⁴` and `7¹²`, with the stated genus bounds.
+- For all but finitely many `x ∈ X_s^+(3)(Q)`, `b_w ≠ 0` for both quadratic pairs. By B3 this extends to all but finitely many quadratic `w`.
+- Theorem C′ and Consequence (a′) — exceptions in a finite set ∪ `j(X₀(7)(Q))` ∪ `j(X_s^+(7)(Q))` ∪ `j(X_ns^+(7)(Q))` — follow once B1 is discharged, modulo C1381's Theorem B and `jline2` classification.
+
+**Readiness:** §§1–5 are ready for a paper after the B2 repair. §7.1 is ready after B1, and should replace the rejection paragraph with the gonality lemma as a second route. Proposition 7.6 and the §7.2(iii) sketch are not ready. §7.4 is a sound assessment once N3–N5 are applied.
