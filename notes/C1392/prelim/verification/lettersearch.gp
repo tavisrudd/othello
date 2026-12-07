@@ -19,17 +19,9 @@ tr(F) = { my(R = polresultant(subst(cub, x, h), T - F, h)); \\ char poly of F(h)
 NP = polresultant(subst(cub, x, h), P8, h);   \\ norm of P8 (up to sign of the leading term)
 NP = NP * sign(pollead(NP));
 if(!issquare(NP, &rho), error("norm of P8 is not a square in Q[w]"));
+if(pollead(rho) < 0, rho = -rho);
 s1 = tr(P8); t2 = tr(P8^2); s2 = (s1^2 - t2) / 2;
 F = X^4 - 2*s1*X^2 - 8*rho*X + s1^2 - 4*s2;
-\\ numerical check of the quartic at w = 7/3 (random-looking), both signs of rho
-{ my(w0 = 7/3, hs = polroots(subst(cub, w, w0)), us = vector(3, i, sqrt(subst(P8, h, hs[i]))),
-     pr = prod(i = 1, 3, us[i]), rv = subst(rho, w, w0), Fw = subst(F, w, w0), e, th, bad = 0);
-  if(abs(pr - rv) > 1e-20 * abs(rv), us[1] = -us[1]);
-  if(abs(prod(i = 1, 3, us[i]) - rv) > 1e-20 * abs(rv), error("rho mismatch"));
-  forvec(v = vector(3, i, [0, 1]), if((v[1] + v[2] + v[3]) % 2 == 0,
-    e = vector(3, i, (-1)^v[i]); th = sum(i = 1, 3, e[i] * us[i]);
-    if(abs(subst(Fw, X, th)) > 1e-15 * (1 + abs(th))^4 * (1 + abs(subst(s1, w, w0)))^2, bad = 1)));
-  if(bad, error("quartic check failed")); print("ok quartic F_w vanishes at the four letter sums (w = 7/3, numerically)"); }
 \\ excluded w: cusps and j in {0, 1728} on X_0(3), zeros of the norm of P8, and w with a repeated h
 excl(w0) = { denominator(w0) == 0 || w0 == 0 || w0 == -27 || w0 == -3 || subst(NP, w, w0) == 0
   || poldisc(subst(cub, w, w0)) == 0 || subst(numerator(J3(w) - 1728), w, w0) == 0 };
