@@ -89,3 +89,20 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+** Stage 0 report 2026-12-07 (claude-c1389-s0)
+:PROPERTIES:
+:ID: org:01a25203-d738-70cf-ba5a-f4d1c150d9ff
+:ADDED: [2026-12-07 Mon 12:38]
+:END:
+Report: =notes/C1389/2026-12-07-c1389-stage0.md=; bundle =notes/C1389/bundle/=
+(replay: =bash notes/C1389/bundle/replay.sh=).
+- (a) The candidate theorem (Griffiths nonvanishing, all but finitely many t
+  of degree <= delta) is a corollary of Cadoret Cor. (4.4.2) + one non-torsion
+  l-adic point (SS 2612.00332 or BST/Schoen 2000) + SS Lemma 5.4. Chow-level
+  version also follows from Gao-Zhang Thm 9.4. Not stated in any source found.
+- (b) ELS Cor 4.6 M_p = 2368 not reproduced (shadow orders 1, 3 at p = 5, 11;
+  #J = 148, 1332). Twisted shadow certifies b_5 != 0 at t = 2 (p = 19).
+  BST Table 9.2 (via Schoen) gives l = 5..17 at explicit t, normalization
+  constant unverified.
+- Recommendation: stage 1 not as a paper; decision for Tavis (options in report).
