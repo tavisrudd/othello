@@ -1,0 +1,68 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1394
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1393 follow-on (Astra section 1B); Tavis 2026-12-07 yes
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:ID: org:01a25238-acea-7168-b6ce-2f4817a55dd7
+:ADDED: [2026-12-07 Mon 13:36]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-07 Mon 13:36]
+  Note: Claude sub-agent
+  Agent: opus-5.5-medium
+  Session-ID: 39c31bef-58bd-46c0-ba8e-62033e2ee73b
+:END:
+#+title: C1394 — E^3 clean cofinite theorem: sibling-comparison cover with two independent residual classes (Cadoret residual theorem 2.6.2.2), removing the sign condition (W)
+#+date: 2026-12-07
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25238-acea-7168-b6ce-2f47a6b373be
+:ADDED: [2026-12-07 Mon 13:36]
+:END:
+
+E^3 clean cofinite theorem: sibling-comparison cover with two independent residual classes (Cadoret residual theorem 2.6.2.2), removing the sign condition (W)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25238-acea-7168-b6ce-2f4657a123f6
+:ADDED: [2026-12-07 Mon 13:36]
+:END:
+
+Goal: upgrade C1393's theorem to: for all but finitely many rational j,
+the rational Griffiths group of curves on E^3 over Qbar is
+infinite-dimensional, with no local sign condition (W). Route (Astra,
+notes/C1393/astra-input-2026-12-07.md section 1B): on a finite cover B where
+two terminal branches of an isogeny path are transported to the same Sym^3
+local system, take residual classes b_1, b_2 in H^1(B, V_l); prove generic
+independence (the isolated twist ramification at t = 4 is the suggested
+lever); apply Cadoret's residual specialization theorem (2.6.2.2, bounded
+rank mod-l families) for finiteness of exceptions; when the specialized
+linear image contains SL_2, independence gives joint translation group
+V_l + V_l (irreducibility, inflation-restriction, Sah), and Chebotarev gives
+primes with loc(b_1) != 0, loc(b_2) = 0: a character-free amplification
+criterion. Key issue: uniformity along the whole tower (C1393 T2 already
+gives each finite rank; the union over levels is the point). Heed Astra's
+section 10 warning on division fields.
+Inputs: notes/C1393/ (prelim note, report, bundle, red-team when recorded),
+notes/C1388/, Cadoret (cache 10.1090/conm/767/15406), SS 2612.00336 §13.
+Allowed paths: notes/C1394/ only. Ergodis first; GAP/Sage/PARI with reason.
+Gate: a proof (or an exact obstruction) of the clean cofinite theorem, or a
+budget-spent record; committed bundle for any computation; preliminary-note
+section ready to merge into the C1393 note; fresh Fable red team.
+
+* TODO E^3 clean cofinite theorem: sibling-comparison cover with two independent residual classes (Cadoret residual theorem 2.6.2.2), removing the sign condition (W)
+:PROPERTIES:
+:ID: org:01a25238-acea-7168-b6ce-2f45aa3ff284
+:ADDED: [2026-12-07 Mon 13:36]
+:END:
+
+Work as defined under Scope and gate; the stopping condition is that gate.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

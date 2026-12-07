@@ -115,3 +115,15 @@ message (sub-agents may not write report .md files). Summary:
 - Odd-degree (3-isogeny) tower (Astra 2) and sibling-comparison cover with
   Cadoret 2.6.2.2 (Astra 1B): not attempted in this budget; proposed as a
   follow-on card.
+
+* Supervisor note 2026-12-07 (Tavis decisions)
+:PROPERTIES:
+:ID: org:01a25238-d87b-761a-8430-ed1c55402c70
+:ADDED: [2026-12-07 Mon 13:36]
+:END:
+Tavis: (1) stamp the C1393 preliminary note with T1 (infinite rank under
+(W)) and T2 (every finite rank, cofinite) once the Fable referee finds no
+blocking defect and the key imports are verified by full read; (2) follow-on
+C1394 (sibling-comparison cover, Cadoret 2.6.2.2) opened; (3) full-text read
+of the imports commissioned (Cadoret §2 and §4, Schoen 2000, BST OCR) —
+record: notes/C1393/imports-fullread.md.
