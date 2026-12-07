@@ -232,6 +232,9 @@ any decision waiting on Tavis.
   `git tag` shows the last release after his next push run; before that, check
   the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167;
   v0.5.0 = 35fed11.
+- 2026-12-06 late: while no Codex pane is working, do not arm the mailbox
+  Monitor; Claude sub-agents report through their completion notifications
+  (Tavis). Re-arm only when a Codex worker is assigned again.
 - 2026-12-06 late (standing, all papers): abstracts and README ledes carry
   no proof details, only a short (one-sentence) mechanism summary, highlighted
   when the mechanism is itself the headline advance; the full
