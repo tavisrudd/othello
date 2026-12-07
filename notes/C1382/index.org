@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1382
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Astra review of v0.4.0/v0.5.0 (pasted by Tavis 2026-12-06); paper open problem 1
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :ID: org:01a24e9c-b408-735e-8fdf-383055a1458c
 :ADDED: [2026-12-06 Sun 20:47]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 20:51]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
 #+title: C1382 — sym5-griffiths-density: Chebotarev propagation of the certificate (47,40); density one inside j = 1728 - 3v^2; relative amplification for rational families j = f(v)
 #+date: 2026-12-06
