@@ -132,6 +132,17 @@ summary and contribution, significance and scope, correctness, exposition and
 organization, major and minor comments, and a reasoned editorial recommendation.
 A defect checklist alone is not a complete referee report.
 
+**Mandatory blocks are Tavis's words: NEVER edit them without his explicit
+authorization.** This covers the "AI assistance disclosure" section of every
+paper and its README copy, and every other mandatory block (license, citation,
+author line). The disclosure is Tavis's personal attestation of what he checked
+and what he takes responsibility for: copy it verbatim from an existing paper.
+No agent, worker or supervisor may reword, qualify, hedge, weaken, extend or
+"correct" it, or instruct or suggest that anyone do so. If a source is unchecked
+or a claim in it seems inaccurate, check the source or report the gap to Tavis;
+never change what he attests. Diff the disclosure against the standard text
+before every export and stop on any difference.
+
 ## Standalone paper mirrors
 
 ### Related repositories
