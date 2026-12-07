@@ -270,9 +270,11 @@
     "coverage": "absent",
     "declarations": [],
     "evidence": [],
-    "imports": [],
+    "imports": [
+      "nos"
+    ],
     "kind": "lemma",
-    "statement_sha256": "774ffcdeced1b7fb1361083267463f681eddd36e6f578e946a7cf49ae72394ea",
+    "statement_sha256": "5f736bf432b3449e9648ebf29711188a14aea528c2a7fd6bb977c24bf01acca9",
     "uses": [
       "cor:loc23"
     ]
@@ -301,6 +303,32 @@
     "statement_sha256": "108ee962dccb826b65adcfac00071223151a1686b331c6cb2abee9ae01336eea",
     "uses": [
       "prop:fano-edge"
+    ]
+  },
+  "lem:lift-47": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "propagation47"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "94f7252d3e11fd1fdf588ff40601d371856d5c02cb340e1f88e47c1d844c5d3e",
+    "uses": [
+      "prop:certificate-47",
+      "thm:cert47",
+      "prop:propagation"
+    ]
+  },
+  "lem:lift-criterion": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "b52ad3c7f7fcd814b9ab06da072b64f1170034c475792cc871fdfc75d5863697",
+    "uses": [
+      "thm:relative"
     ]
   },
   "lem:local-h1": {
@@ -421,6 +449,20 @@
     "uses": [
       "lem:return",
       "thm:cert23"
+    ]
+  },
+  "lem:spread-lift": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "fano"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "3923296228ba8945144aa4843c2b009545c4270557e185dbf53a34b1f57da73b",
+    "uses": [
+      "lem:spread",
+      "lem:return"
     ]
   },
   "lem:torsion": {
@@ -553,6 +595,25 @@
       "lem:fano-h1",
       "lem:fano-signs",
       "lem:cert-degree"
+    ]
+  },
+  "prop:propagation": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "chebotarev",
+      "nos"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "d1068d420512ec7a93d51cdf60b58eda0dd256269f0c90e1ad4f0d3fd675f5b6",
+    "uses": [
+      "lem:frobenius-criterion",
+      "lem:spread-lift",
+      "lem:local-tower",
+      "prop:tower-at-p",
+      "prop:sibling-sign",
+      "lem:return"
     ]
   },
   "prop:sibling-sign": {
@@ -714,6 +775,57 @@
       "prop:chebotarev",
       "thm:certificate",
       "lem:local-tower"
+    ]
+  },
+  "thm:per-prime-lift": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "3dfd1f44580463ce891785d822a6236c14078072239644ebd347aeba133ccb5e",
+    "uses": [
+      "prop:propagation",
+      "thm:per-prime",
+      "thm:certificate",
+      "lem:local-tower"
+    ]
+  },
+  "thm:quadratic-family": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "propagation47"
+    ],
+    "imports": [
+      "chebotarev",
+      "cm-list"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "4fee8104ddadc68fb7e1d82dbd7aa82db79b097a565837be2dc6287e31beca87",
+    "uses": [
+      "prop:propagation",
+      "thm:per-prime-lift",
+      "thm:relative",
+      "lem:lift-criterion",
+      "lem:lift-47",
+      "lem:sieve",
+      "prop:certificate-23"
+    ]
+  },
+  "thm:relative": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "chebotarev"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "a92c96dfb8f1e30cba88fe205830dff74394d324e6695653e3b5a01f8d573756",
+    "uses": [
+      "prop:propagation",
+      "thm:per-prime-lift",
+      "lem:sieve"
     ]
   }
 }

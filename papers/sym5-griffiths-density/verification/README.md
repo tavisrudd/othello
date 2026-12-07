@@ -10,14 +10,16 @@ The script works from any directory. It needs Bash and Python 3.9 or later,
 uses only the Python standard library, and needs no network access or external
 checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS`,
 `fixed-lines-23/SHA256SUMS`, `cross-check-23/SHA256SUMS`,
-`detector-23/SHA256SUMS`, `conjugate-47/SHA256SUMS` and
-`value-table/SHA256SUMS`, then regenerates the four arithmetic outputs, the
-outputs of `fixed-lines-23/enumerate.py` and `cross-check-23/linalg.py`, the
-outputs of the three standard-library programs of `conjugate-47/`, and the
-output of `value-table/value_table.py`, and compares them byte for byte. All arithmetic is
-exact; the replay takes under a minute. The programs of `detector-23/`, the
-Singular script of `cross-check-23/` and the remaining programs of
-`conjugate-47/` run only with `--detector` (see below).
+`detector-23/SHA256SUMS`, `conjugate-47/SHA256SUMS`,
+`value-table/SHA256SUMS` and `propagation-47/SHA256SUMS`, then regenerates the
+four arithmetic outputs, the outputs of `fixed-lines-23/enumerate.py` and
+`cross-check-23/linalg.py`, the outputs of the three standard-library programs
+of `conjugate-47/`, the output of `value-table/value_table.py` and the output of
+`propagation-47/propagation47.py`, and compares them byte for byte. All
+arithmetic is exact; the replay takes under a minute. The programs of
+`detector-23/`, the Singular script of `cross-check-23/`, the remaining programs
+of `conjugate-47/` and the PARI/GP script of `propagation-47/` run only with
+`--detector` (see below).
 
 ## Certificates and Scope
 
@@ -301,6 +303,47 @@ Ergodis (native and Evolve) was not used: it is a solver for discrete
 optimization, relational queries and SAT, with no permutation-group or
 exterior-algebra arithmetic over F₇, which is all this program does.
 
+## The Lift of 40 and the Families j = 1728 − dv²
+
+`propagation-47/propagation47.py --check` (standard library, under a second)
+regenerates `propagation47.json` and compares it byte for byte. It supports the
+propagation of the certificate (47, 40) from the lift t₀ = −1323 = −3·21² and the
+theorem on the families j = 1728 − dv². It establishes:
+
+- the identities t(J₃(t) − 1728) = (t² + 18t − 27)², y³(J₁(y) − 1728) =
+  (y² − 486y − 19683)², and, at t = −3c², 9c²(1728 − J₃(t)) = 3(t² + 18t − 27)²,
+  as identities of integer polynomials (compared coefficient by coefficient);
+- t₀ = −1323, v₀ = 191832/7, J₃(t₀) = 1728 − 3v₀² = −2¹³3⁴5³11³/7²,
+  J₁(t₀) = −2¹³3⁴5³/7⁶, the factorizations t₀ = −3³7², t₀ + 27 = −2⁴3⁴,
+  t₀ − 5 = −2⁴·83, t₀ + 3 = −2³·3·5·11, the numerator −2¹³·11²·83·499·1399 of
+  J₁(t₀) − J₁(5), and the discriminant ±2⁴⁰3²³7²83⁶ of the model R_{t₀};
+- at 47: t₀ ≡ 40, v₀ ≡ 17, J₁(40) ≡ 12, J₁(5) ≡ 24, 1728 ≡ 36, the roots 40 and
+  46 = 729/23 of Q_{J₁(40)}, trace 6 of R₄₀ with one root of its cubic, 40 and −3
+  non-squares, 1728 − 3v² ≡ J₃(40) = 15 exactly for v ≡ 17, 30, the two factors
+  (+1, −1) of the sibling sign and the sibling count (a₄₇² = 58);
+- at 23: J₁(9) ≡ 15, J₁(5) ≡ 14, J₃(9) ≡ 12, trace 3 of R₉;
+- for every unit d modulo 23 (with w̄ = 9) and modulo 47 (with w̄ = 40), whether
+  1728 − dv² = J₃(w̄) has a simple root, and that this happens exactly when −d is
+  a square modulo 23, respectively a non-square modulo 47 (11 and 23 values of d);
+- the rational CM j-invariants of the form 1728 − 3v², v ∈ ℚ: 1728, 0 and
+  −12288000, at v = 0, ±24, ±2024 (exact integer square roots);
+- the discriminant −2⁴·11³ of the cubic of 176c2, with squarefree part −11.
+
+`propagation-47/propagation47.gp` (PARI/GP, run by `--detector`, a few seconds)
+shares no code with the Python program and recomputes the same facts with PARI's
+polynomial algebra, `factor`, `ellap`, `ellcard`, `polrootsmod` and `kronecker`,
+together with the bad primes 2, 3, 7, 83 and conductor 187491024 of R_{t₀}
+(`ellglobalred`) and the squarefree parts of the discriminants of R_{t₀} (−3) and
+of 176c2 (−11); its output must equal `propagation-47/propagation47-gp.txt`.
+
+The programs certify these finite facts only. They do not certify any
+Chebotarev class, any property of the field cut out by the reduced cycle class,
+or condition (4) of a certificate at any prime other than 47; those are proved in
+the manuscript. Ergodis (native and Evolve) was not used: it is a solver for
+discrete optimization, relational queries and SAT, and these checks are rational
+function identities, exact rational arithmetic, factorization and point counts
+over finite fields.
+
 ## Manuscript and Claim Checks
 
 `make check` runs the arithmetic replay and `verification/check-claims.py` in
@@ -367,3 +410,7 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `conjugate-47/solve47.py` | 3081 |
 | `value-table/value-table.json` | 1572 |
 | `value-table/value_table.py` | 16587 |
+| `propagation-47/propagation47-gp.txt` | 1315 |
+| `propagation-47/propagation47.gp` | 3946 |
+| `propagation-47/propagation47.json` | 2808 |
+| `propagation-47/propagation47.py` | 10802 |

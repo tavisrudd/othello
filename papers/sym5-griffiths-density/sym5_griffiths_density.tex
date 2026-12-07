@@ -48,7 +48,11 @@ is built from a pair of cubic threefolds conjugate over \(\F_{47^2}\). This
 second certificate reaches the curves with \(j=1728-3v^2\) for rational
 \(v\), integral at \(47\), in twelve classes modulo \(47\); with a
 certificate whose residue is a square, the method cannot reach any curve
-of that family.
+of that family. Chebotarev's theorem carries this certificate to a set of
+primes of positive density, and the conclusion follows for
+\(j=1728-3v^2\) with \(v\) in a set of natural density one in \(\Q\), and
+likewise for \(j=1728-dv^2\) whenever \(-d\) is a nonzero square modulo
+\(23\) or a non-square modulo \(47\).
 
 The proof starts from one local nonvanishing: the integral \(7\)-adic
 Abel--Jacobi class of a Fano-surface cycle on the fifth power of the curve
@@ -191,6 +195,45 @@ take their place, so neither the explicit level nor the trivial summand
 established there is obtained. The theorems concern curves defined over
 number fields.
 
+Chebotarev's theorem also propagates the certificate at \(47\), and the
+propagated certificates reach almost all of the family of
+Theorem~\ref{thm:explicit}(3). The same argument covers other quadratic
+families.
+
+\begin{theorem}\label{thm:quadratic-family}\coverage{absent}\uses{prop:propagation,thm:per-prime-lift,thm:relative,lem:lift-criterion,lem:lift-47,lem:sieve,prop:certificate-23}\imports{chebotarev,cm-list}\evidence{propagation47}
+Let \(d\in\Q^\times\) be such that either \(d\) is a unit at \(23\) and
+\(-d\) is a square modulo \(23\), or \(d\) is a unit at \(47\) and \(-d\)
+is not a square modulo \(47\). Then the set of \(v\in\Q\) such that every
+elliptic curve \(E\) over a number field with \(j(E)=1728-dv^2\) and
+without complex multiplication has
+\(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) and \(\Pi\Griff^3(E^5_\C)_\Q\)
+infinite-dimensional has natural density one in \(\Q\), ordered by
+height. For \(d=3\) this set contains every \(v\in\Q\) that is
+\(q\)-integral with \(v\equiv\pm191832/7\pmod q\) for some prime \(q\) of
+a set of primes of positive natural density containing \(47\); and
+\(1728-3v^2\) is the \(j\)-invariant of a curve with complex
+multiplication only for \(v=0,\pm24,\pm2024\).
+\end{theorem}
+
+For \(d=3\) and \(v\ne0\) these are the curves with
+\(\Q(\sqrt{-3})\subset\Q(E[2])\), which no certificate with a square
+residue reaches (Remark~\ref{rem:square-class}). The proof starts from the lift \(t_0=-1323=-3\cdot21^2\)
+of the residue \(40\). Since \(J_3(t)-1728=(t^2+18t-27)^2/t\), the
+parameter \(t_0\) lies in the family itself,
+\(J_3(t_0)=1728-3(191832/7)^2\), and the certificates \((q,t_0\bmod q)\)
+obtained from \((47,40)\) by Chebotarev's theorem have conjugate markings
+and reach the family at the two residues \(\pm191832/7\) modulo \(q\).
+Theorem~\ref{thm:quadratic-family} is an instance of a statement about any
+family \(j=f(v)\) with \(f\in\Q(v)\) (Theorem~\ref{thm:relative}). A
+certificate \((p,\bar w)\) that satisfies three further local conditions
+propagates from any rational lift \(t_0\) of \(\bar w\) to a set of primes
+of positive density, and density one follows whenever \(f(v)=J_3(t_0)\)
+has a solution \(v\in\Q_p\). The families \(j=1728-dv^2\) have density
+zero among rational \(j\), so the theorem is a statement about \(v\)
+ordered by height. It says nothing for the \(d\) that satisfy neither
+hypothesis, for instance the units at \(23\) and \(47\) such that \(-d\) is
+a non-square modulo \(23\) and a square modulo \(47\).
+
 \paragraph{The key idea.}
 Fix a prime \(p\equiv2\pmod3\) and a residue \(\bar w\in\F_p\). Three local facts at
 \(p\) suffice to make the summand infinite-dimensional for every non-CM
@@ -250,7 +293,9 @@ Section~\ref{sec:certificates} combines them into
 Theorem~\ref{thm:certificate}. Section~\ref{sec:twenty-three} verifies
 the certificates at \(23\) and \(47\) and proves Theorems~\ref{thm:family}
 and~\ref{thm:explicit}; Section~\ref{sec:chebotarev} proves
-Theorem~\ref{thm:density-one}; Appendix~\ref{app:certificate} proves the
+Theorem~\ref{thm:density-one}, then propagates a certificate from a
+rational lift of its residue and proves
+Theorems~\ref{thm:relative} and~\ref{thm:quadratic-family}; Appendix~\ref{app:certificate} proves the
 nonvanishing of the local classes at \(23\) and at \(47\). The difficulty is not the amplification, which is
 formal, but the two local inputs at \(p\). The nonvanishing of the local
 class is a finite computation at \(23\); at other primes it comes from the
@@ -324,7 +369,8 @@ enter the triangle relation (Lemma~\ref{lem:fano-triangle}), and not
 through the enumeration of fixed lines at \(23\); the value
 \(\varepsilon=-1\) (Corollary~\ref{cor:cert-swap-sign}) follows from the
 certificate at \(23\) and enters only a Lefschetz check at \(47\). This
-certificate is used only for Theorem~\ref{thm:explicit}. The proof also cites results on Fano
+certificate is used for Theorems~\ref{thm:explicit}
+and~\ref{thm:quadratic-family}. The proof also cites results on Fano
 surfaces of cubic threefolds, the N\'eron property of abelian schemes,
 the compatibility of cycle classes with transversal pullback, and
 Bertini's theorem. Two classical inputs are cited without a pinpoint
@@ -334,10 +380,12 @@ in~\cite[\S3]{BeauvillePi1}, and the list of rational CM
 \(j\)-invariants~\cite[Appendix~A]{SilvermanAdvanced}.
 Theorems~\ref{thm:family} and~\ref{thm:explicit} use Serre's open image
 theorem, whose \(3\)-adic level is not made effective here, and
-Theorem~\ref{thm:density-one} adds Chebotarev's theorem; its excluded set
-of primes and its Chebotarev density are not computed. The census, the
+Theorems~\ref{thm:density-one} and~\ref{thm:quadratic-family} add
+Chebotarev's theorem; their excluded sets of primes and Chebotarev
+densities are not computed. The census, the
 cycle and the sibling counts at \(23\) are also computed by a second
-program; the polynomial identities, the checks of
+program, and so are the invariants of the lift \(-1323\) and the
+residue criteria for \(j=1728-dv^2\); the polynomial identities, the checks of
 Proposition~\ref{prop:sibling-sign} and the data at \(653\) have one
 implementation each. The value \(\Lambda_{23}(\cl B)=(0,6)\)
 of~\cite[Proposition~3.9]{RuddSelmer} has been recomputed by the first
@@ -377,17 +425,18 @@ Open image, Chebotarev density, rational CM \(j\)-invariants
 Census over \(\F_{23}\), cycle \(9,1,13\), sibling counts, Hensel
 derivatives; the same data at \(47\); identities, including the isogeny
 \(\phi_t\) and \(J_3\), \(J_1\); checks of the sibling sign; data at
-\(653\), including both cycles
+\(653\), including both cycles; the lift \(-1323\) of \(40\) and the
+residues for \(j=1728-dv^2\)
  & Appendix~\ref{app:evidence}
  & exact computation here, partly with a second route\\
 Torsion bound, towers, sibling sign, separation, certificates, Chebotarev
-step, sieve
+step and propagation, sieve
  & Sections~\ref{sec:machinery}--\ref{sec:chebotarev}
  & proved here\\
 \bottomrule
 \end{tabular}
-\caption{Dependencies of Theorems~\ref{thm:density-one}, \ref{thm:explicit}
-and~\ref{thm:family}.}
+\caption{Dependencies of Theorems~\ref{thm:density-one}, \ref{thm:explicit},
+\ref{thm:family} and~\ref{thm:quadratic-family}.}
 \label{tab:dependencies}
 \end{table}
 
@@ -514,19 +563,22 @@ For a general curve the paper gives no Galois-module structure over
 \(\Gal(\overline\Q/K^+)\) for a field \(K^+\) that depends on the curve
 through the level of its \(3\)-adic image, and only for depths in one
 class modulo the period. No trivial summand is produced, since one class
-alone does not escape the torsion bound. The density-one theorem is not
-effective: the \(3\)-adic level, the finite set of excluded primes in
-Proposition~\ref{prop:chebotarev}, and the Chebotarev density of the set
-of good primes are not computed, and the certificates exhibited are
-\((23,9)\) and \((47,40)\), the second used only for
-Theorem~\ref{thm:explicit}. Density one is proved for the naive height and for
-the height of \(j\); nothing is claimed for orderings by conductor or
-discriminant. The theorems concern the symmetric fifth power only.
+alone does not escape the torsion bound. The density-one theorems are not
+effective: the \(3\)-adic level, the finite sets of excluded primes in
+Propositions~\ref{prop:chebotarev} and~\ref{prop:propagation}, and the
+Chebotarev densities of the sets of good primes are not computed. The
+certificates exhibited are \((23,9)\) and \((47,40)\); every other
+certificate used is obtained from one of them by
+Proposition~\ref{prop:chebotarev} or~\ref{prop:propagation}. Density one is
+proved for the naive height, for the height of \(j\), and in
+Theorem~\ref{thm:quadratic-family} for the height of \(v\); nothing is
+claimed for orderings by conductor or discriminant. The theorems concern the symmetric fifth power only.
 
-Over a number field \(F\), Theorems~\ref{thm:explicit}
-and~\ref{thm:per-prime} apply at every place \(v\) of degree one over a
-prime of \(\mathcal P\) (or over \(23\)), but no density statement over
-\(F\) is claimed. It would need a version of Lemma~\ref{lem:sieve} for
+Over a number field \(F\), Theorems~\ref{thm:explicit},
+\ref{thm:per-prime} and~\ref{thm:per-prime-lift} apply at every place
+\(v\) of degree one over a prime of \(\mathcal P\) or of
+\(\mathcal P_{t_0}\) (or over \(23\) or \(47\)), but no density statement
+over \(F\) is claimed. It would need a version of Lemma~\ref{lem:sieve} for
 Weierstrass models over \(F\) ordered by height, which is not proved here,
 and the primes of \(\mathcal P\) with a place of degree one in \(F\) need
 not have a divergent sum of reciprocals: if \(F\) contains
@@ -588,21 +640,27 @@ both cycles, in agreement with Remark~\ref{rem:crater}.
 
 \paragraph{Open problems.}
 \begin{enumerate}
-\item The density-one theorem rests on one computation at \(23\). By
-  Lemma~\ref{lem:return}, for \(t\in\Q\) with \(t\equiv40\pmod{47}\) the
-  class \(\cl(X_t)\) is a global class with nonzero localization at
-  \(47\). Decide whether the argument of Section~\ref{sec:chebotarev} runs
-  with it in place of \(\cl(B)\), which would give a second Chebotarev set
-  of certificates, now with conjugate markings. Decide also whether one of the
-  eight residues of Proposition~\ref{prop:653}(2) is a certificate, which
-  requires conditions~(2) and~(4) there. The detector
+\item The density-one theorems rest on two local computations, at \(23\)
+  and at \(47\), each propagated by Chebotarev's theorem. Decide whether
+  one of the eight residues of Proposition~\ref{prop:653}(2) is a
+  certificate, which requires conditions~(2) and~(4) there. The detector
   of~\cite{RuddSelmer} gives the value zero on \(B\) at \(97\)
   \cite[Proposition~3.9]{RuddSelmer}, where moreover \(97\equiv1\pmod3\).
 \item By Remark~\ref{rem:square-class} the curves with
   \(j-1728\in-3\,\Q^{\times2}\) are reached only by certificates with
-  conjugate markings, and Theorem~\ref{thm:explicit}(3) covers those with
-  \(v\) in twelve classes modulo \(47\). Decide whether every such curve
-  without complex multiplication is reached by some certificate.
+  conjugate markings, and Theorem~\ref{thm:quadratic-family} reaches those
+  with \(v\) in a set of density one. Decide whether every such curve
+  without complex multiplication is reached by some certificate. For the
+  \(d\) that satisfy neither hypothesis of
+  Theorem~\ref{thm:quadratic-family} nothing is claimed, even when
+  \(de^2\) satisfies one for some \(e\in\Q^\times\), since rescaling \(v\)
+  is not shown to preserve density one. A certificate satisfying
+  \((\mathrm G0)\)--\((\mathrm G2)\) at which \(1728-dv^2=J_3(\bar w)\) has
+  a simple root modulo \(p\) would cover \(d\)
+  (Lemma~\ref{lem:lift-criterion}). Extend
+  Proposition~\ref{prop:propagation} to certificates with
+  \(p\equiv1\pmod4\) and even trace, which include every certificate with
+  conjugate markings and \(p\equiv5\pmod{12}\).
 \item At the depths \(m\) of Theorem~\ref{thm:certificate}, the
   conjecture of Beilinson and Bloch, as recalled in the introduction,
   predicts the vanishing at \(s=3\) of the \(L\)-function of
@@ -611,8 +669,10 @@ both cycles, in agreement with Remark~\ref{rem:crater}.
   Proposition~\ref{prop:sibling-sign}, which is what separates the
   characters \(\varepsilon_m^{\tau^i}\).
 \item Give an effective version: an explicit \(3\)-adic level for the
-  family, an explicit excluded set, and a lower bound for the density of
-  good primes.
+  family, explicit excluded sets, and lower bounds for the densities of
+  good primes; for Theorem~\ref{thm:quadratic-family}, a lower bound for
+  the proportion of \(v\) of height at most \(X\) in the set of the
+  theorem.
 \item The method needs a cycle family with a computable local class, an
   isogeny prime, and a sibling sign. Extend it to other odd symmetric
   powers, where a family of cycles playing the role of the Fano cycles is
@@ -622,7 +682,8 @@ both cycles, in agreement with Remark~\ref{rem:crater}.
 \appendix
 \section{Computational evidence}\label{app:evidence}
 The computations of this paper are Python programs, with PARI/GP and
-Singular scripts for the certificate at \(47\), in the
+Singular scripts for the certificate at \(47\) and a PARI/GP script for
+the lift of \(40\), in the
 \texttt{verification} directory of the paper's repository.
 Directory names below are relative to it, and commands run from the
 paper root.
@@ -631,14 +692,16 @@ programs and outputs and regenerates byte for byte the outputs of the four
 programs in \texttt{arithmetic}, of the program
 \texttt{enumerate.py} in \texttt{fixed-lines-23} and of the program
 \texttt{linalg.py} in \texttt{cross-check-23}, of the three
-standard-library programs in \texttt{conjugate-47}, and of the program
-\texttt{value\_table.py} in \texttt{value-table}. These use exact integer
-and rational arithmetic and only the standard library, and together run
-in under a minute. The programs in \texttt{detector-23} need NumPy and
-SymPy, the smoothness check in \texttt{cross-check-23} needs Singular, and
-the remaining programs in \texttt{conjugate-47} need PARI/GP, Singular,
-NumPy and SymPy; \texttt{bash verification/replay.sh --detector} runs them
-all, in about eight minutes on a machine with \(24\) threads.
+standard-library programs in \texttt{conjugate-47}, of the program
+\texttt{value\_table.py} in \texttt{value-table}, and of the program
+in \texttt{propagation-47}. These use exact integer and rational
+arithmetic and only the standard library, and together run in under a
+minute. The programs in \texttt{detector-23} need NumPy and SymPy, the
+smoothness check in \texttt{cross-check-23} needs Singular, the
+remaining programs in \texttt{conjugate-47} need PARI/GP, Singular, NumPy
+and SymPy, and the script in \texttt{propagation-47} needs PARI/GP;
+\texttt{bash verification/replay.sh --detector} runs them all, in about
+eight minutes on a machine with \(24\) threads.
 
 The first program, \texttt{density23.py}, establishes the following.
 (i)~Over \(\F_{23}\) it counts the points of all \(529\) short
@@ -817,6 +880,36 @@ both markings at \(23\), with equal values \(b_{g,i}\), and \(N=1\) at
 \(47\). It also tests the relation of Remark~\ref{rem:cert-table} between the
 two markings at \(23\) for every odd \(\gamma\) and every \(h\in A_5\): it
 holds with \(\varepsilon=-1\) and fails with \(\varepsilon=1\).
+
+The directory \texttt{propagation-47} concerns the lift of \(40\) and the
+families \(j=1728-dv^2\). The program \texttt{propagation47.py} (standard
+library) checks the identities \(t(J_3(t)-1728)=(t^2+18t-27)^2\),
+\(y^3(J_1(y)-1728)=(y^2-486y-19683)^2\) and, at \(t=-3c^2\),
+\(9c^2(1728-J_3(t))=3(t^2+18t-27)^2\), as identities of integer
+polynomials. It computes \(t_0=-1323\), \(v_0=191832/7\),
+\(J_3(t_0)=1728-3v_0^2=-2^{13}3^45^311^3/7^2\),
+\(J_1(t_0)=-2^{13}3^45^3/7^6\), the factorizations
+\(t_0=-3^37^2\), \(t_0+27=-2^43^4\), \(t_0-5=-2^4\cdot83\),
+\(t_0+3=-2^3\cdot3\cdot5\cdot11\), and the numerator
+\(-2^{13}\cdot11^2\cdot83\cdot499\cdot1399\) of \(J_1(t_0)-J_1(5)\). At
+\(47\) it finds \(t_0\equiv40\), \(v_0\equiv17\), \(J_1(40)\equiv12\),
+\(J_1(5)\equiv24\), \(1728\equiv36\), the roots \(40\) and
+\(46=729/23\) of \(\overline Q_{J_1(40)}\), trace \(6\) for \(R_{40}\)
+with one root of its cubic, that \(40\) and \(-3\) are non-squares, and
+that \(1728-3v^2\equiv J_3(40)=15\) exactly for \(v\equiv17,30\); at
+\(23\), \(J_1(9)\equiv15\), \(J_1(5)\equiv14\), \(J_3(9)\equiv12\) and
+trace \(3\) for \(R_9\). For every unit \(\bar d\) modulo \(23\) and
+modulo \(47\) it decides whether \(1728-\bar dv^2=J_3(\bar w)\), with
+\(\bar w=9\) and \(40\), has a simple root, and finds that this happens
+exactly when \(-\bar d\) is a square modulo \(23\), respectively a
+non-square modulo \(47\). It lists the rational CM \(j\)-invariants of the
+form \(1728-3v^2\), namely \(0\), \(1728\) and \(-12288000\), and
+computes the discriminant \(-2^4\cdot11^3\) of the cubic of \(E_0\). The
+PARI/GP script \texttt{propagation47.gp} shares no code with it and
+recomputes all of these with PARI's own arithmetic (for \(E_0\), the
+squarefree part \(-11\) of its discriminant), together with the bad
+primes \(2,3,7,83\) of \(R_{t_0}\) and the sibling count \(2152\) at
+\(47\).
 
 \input{appendix-fano}
 \input{appendix-certificate}

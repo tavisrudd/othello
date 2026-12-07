@@ -1,0 +1,253 @@
+{
+ "at_23": {
+  "J1_5": 14,
+  "J1_9": 15,
+  "J3_9": 12,
+  "p_mod_4": 3,
+  "trace_R9": 3
+ },
+ "at_47": {
+  "1728_mod_47": 36,
+  "40_is_square": false,
+  "J1_40": 12,
+  "J1_5": 24,
+  "J3_40": 15,
+  "QJ_roots": [
+   40,
+   46
+  ],
+  "a_q2_sibling": 58,
+  "a_squared_minus_2p": -58,
+  "minus3_is_square": false,
+  "p_mod_4": 3,
+  "roots_of_cubic_of_R40": 1,
+  "sibling_sign_factors": [
+   1,
+   -1
+  ],
+  "trace_R40": 6,
+  "v0_mod_47": 17,
+  "v_with_1728_minus_3v2_equal_J3_40": [
+   17,
+   30
+  ],
+  "y0_residue_729_over_23": 46
+ },
+ "cm_members_of_j_1728_minus_3v2": [
+  {
+   "j": 0,
+   "v": 24
+  },
+  {
+   "j": 1728,
+   "v": 0
+  },
+  {
+   "j": -12288000,
+   "v": 2024
+  }
+ ],
+ "e0_two_division_field": {
+  "cubic_discriminant": -21296,
+  "squarefree_part": -11
+ },
+ "exact": {
+  "J1_5": "488095744/125",
+  "J_equals_J1_t0": "-82944000/117649",
+  "J_factor_den": [
+   [
+    7,
+    6
+   ]
+  ],
+  "J_factor_num": [
+   [
+    2,
+    13
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    3
+   ]
+  ],
+  "J_minus_J1_5_factor_num": [
+   [
+    2,
+    13
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    83,
+    1
+   ],
+   [
+    499,
+    1
+   ],
+   [
+    1399,
+    1
+   ]
+  ],
+  "c": "21",
+  "j0_equals_1728_minus_3_v0_squared": true,
+  "j0_equals_J3_t0": "-110398464000/49",
+  "j0_factor_den": [
+   [
+    7,
+    2
+   ]
+  ],
+  "j0_factor_num": [
+   [
+    2,
+    13
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    11,
+    3
+   ]
+  ],
+  "model_discriminant_factor": [
+   [
+    2,
+    40
+   ],
+   [
+    3,
+    23
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    83,
+    6
+   ]
+  ],
+  "model_discriminant_sign": 1,
+  "t0": "-1323",
+  "t0_factor": [
+   [
+    3,
+    3
+   ],
+   [
+    7,
+    2
+   ]
+  ],
+  "t0_minus_5_factor": [
+   [
+    2,
+    4
+   ],
+   [
+    83,
+    1
+   ]
+  ],
+  "t0_mod_47": 40,
+  "t0_plus_27_factor": [
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "t0_plus_3_factor": [
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    11,
+    1
+   ]
+  ],
+  "v0": "191832/7"
+ },
+ "identities": {
+  "J1_minus_1728_equals_square_over_y3": true,
+  "J3_minus_1728_equals_square_over_t": true,
+  "t_minus3c2_gives_1728_minus_3v2": true
+ },
+ "residue_criteria": {
+  "23": {
+   "1728_minus_J3_w": 14,
+   "criterion_agrees_for_every_unit_d": true,
+   "d_with_simple_root": [
+    5,
+    7,
+    10,
+    11,
+    14,
+    15,
+    17,
+    19,
+    20,
+    21,
+    22
+   ],
+   "legendre_of_1728_minus_J3_w": -1
+  },
+  "47": {
+   "1728_minus_J3_w": 21,
+   "criterion_agrees_for_every_unit_d": true,
+   "d_with_simple_root": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    12,
+    14,
+    16,
+    17,
+    18,
+    21,
+    24,
+    25,
+    27,
+    28,
+    32,
+    34,
+    36,
+    37,
+    42
+   ],
+   "legendre_of_1728_minus_J3_w": 1
+  }
+ },
+ "schema": "sym5-griffiths-density/propagation47/v1"
+}
