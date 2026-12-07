@@ -403,3 +403,13 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Cheapest discriminator:** PARI/GP `lfunsympow` root number of Sym³ on a few dozen u = a/b; constant −1 versus mixed signs.
 **Evidence:** OPEN (source's empirical remark, unchecked here)
 **Status:** open lead
+
+### 2026-12-06 — The A₅ detector forms miss D for p ≡ 3, 5 mod 7, even with rational markings
+
+**Provenance:** C1377 conjugate-marking test, `notes/C1377/conjugate.md` (bundle `notes/C1377/conjugate/`, commit 8ed7b1472), incidental item 9.
+**Was I looking for this?:** no — the task asked whether non-square markings give certificates.
+**Observed / musing:** for p ≡ 3, 5 mod 7 the A₅-coset forms of sym5-griffiths-density Appendix B do not contain D, so the printed route cannot decide condition (4) for rational markings at primes such as 17, 47, 59; the odd-coset (PGL₂(F₅) \ A₅) forms of the conjugate route have rank 3 and contain D for p mod 7 in {2,3,4,5}. The conjugate route may therefore also decide rational-marking residues at those primes.
+**Gem signal:** widens the set of primes where condition (4) is computable, which bears on second certificates and on sym5-fano-selmer's "no value at p ≡ 3, 5" remark.
+**Cheapest discriminator:** run the conjugate-route evaluator on a rational-marking residue at 47 or 59 and compare with the A₅ route's undetermined status.
+**Evidence:** computed (rank and span over F_7), not audited
+**Status:** open lead
