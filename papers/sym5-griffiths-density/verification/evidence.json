@@ -29,6 +29,13 @@
     ],
     "role": "Finite statements of Proposition cert-computation-47 at p = 47, l = 7, s^2 = 40: smoothness of V_s by Singular (smooth47.sing) and SymPy (smooth47.py) with positive and negative controls; Phi_s, every gF-fixed line for the three classes of the odd coset at both roots +-s (conjcert.gp, PARI/GP), the incidence-open counts, the traced points Tr sigma_{g,i} in R_40(F_47) and their values under chi, the swap and triangle relations at every fixed line; rank 45 of I_0, dim L = 3, rank 3 of the odd-coset forms, solvability of the 300 equations and N = 1 (la.py, solve47.py, standard library); a second implementation (conj.py with la_odd.py and the detector-23 modules, NumPy) reproducing counts, traced points, and the values and N up to the unit 6 (compare47.py). The default replay checks the stored outputs of solve47.py, compare47.py and arith47.py; --detector regenerates all outputs. Does not certify the lemmas that turn these numbers into the nonvanishing of the class. The fixed lines at the root with NEG=0, with their edge values, are published as fixed-lines-47-40-data.txt.gz, regenerated and compared by replay47.sh."
   },
+  "coefficient": {
+    "checksum_manifest": "verification/arithmetic/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Frobenius on Sym^5 T_l(-2) (coefficient.py, standard library): for all 42 pairs (a, p) mod 7 with p a unit, the cokernel of F - 1 on Sym^5 F_7^2 twisted by p^-2, for the companion matrix and, at a double root, the scalar matrix: zero for every irreducible X^2 - aX + p, and at a double root nonzero only for (a, p) = (2, 1) (Lemma seven-split); point counts giving the traces 3 of R_9 over F_23 and 6 of R_40 over F_47, and the integers N = prod (alpha^{5-i} beta^i - p^2) at (23,9) and (47,40) by two routes (quadratic ring and determinant), with their factorizations 2^2 3^4 7^2 11^2 23^9 61 and 2^3 3^4 7 13 37 47^9 4597 (Remark coefficient-primes). Does not compute any l-adic class for l != 7."
+  },
   "crosscheck23": {
     "checksum_manifest": "verification/cross-check-23/SHA256SUMS",
     "commands": [
@@ -71,7 +78,7 @@
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Identities behind Proposition sibling-sign; the closed form checked against direct point counts over F_{p^2} for every admissible J at every prime 11 <= p <= 199 (1019 cases); the factors of the sibling sign along the cycle 9, 1, 13 at 23; at 653 the residues 468 and 642, their cycles of period 20, predecessors 204 and 590, sibling counts 427707 against the twisted count 425113, and around both cycles at every residue the predecessor, trace, factors of the sibling sign, direct sibling count, condition (5), squareness and the mod-7 eigenvalue test (Proposition 653); class numbers h(-83) = 3 and h(-2603) = 20; the cubic Q_J/(X-w) has no root modulo 19."
+    "role": "Identities behind Proposition sibling-sign; the closed form checked against direct point counts over F_{p^2} for every admissible J at every prime 7 <= p <= 199 (1019 cases, all at primes p = 2 mod 3); the factors of the sibling sign along the cycle 9, 1, 13 at 23; at 653 the residues 468 and 642, their cycles of period 20, predecessors 204 and 590, sibling counts 427707 against the twisted count 425113, and around both cycles at every residue the predecessor, trace, factors of the sibling sign, direct sibling count, condition (5), squareness and the mod-7 eigenvalue test (Proposition 653); class numbers h(-83) = 3 and h(-2603) = 20; the cubic Q_J/(X-w) has no root modulo 19."
   },
   "valuetable": {
     "checksum_manifest": "verification/value-table/SHA256SUMS",

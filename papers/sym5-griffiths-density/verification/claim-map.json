@@ -440,11 +440,22 @@
       "nos"
     ],
     "kind": "lemma",
-    "statement_sha256": "5bdac018961b2b8390ba2414d78e4e788e43c7b80c64f3e3f26fe6e40172d294",
+    "statement_sha256": "788b3f56e722788c6d6dfdcbdf9481dd0d7eb085e3edb2964ba1f1e6c66c9268",
     "uses": [
       "lem:regular",
       "prop:tower-at-p"
     ]
+  },
+  "lem:seven-split": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "coefficient"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "76f3f5669797c08b4ba092f388e4d970cae7f1074761122195536660e0ed094d",
+    "uses": []
   },
   "lem:sieve": {
     "coverage": "absent",
@@ -500,7 +511,7 @@
     "evidence": [],
     "imports": [],
     "kind": "lemma",
-    "statement_sha256": "e4bfe2f7bef2079c7359e331d28251dcc7e1b90320607f5f86e810b533bafffc",
+    "statement_sha256": "aea39c010a1633ca887f6f0af10b4f5887b6214ebfcd16afca8c1536d447b002",
     "uses": []
   },
   "lem:transport": {
@@ -604,6 +615,7 @@
     "statement_sha256": "1a44aa8b5a47f1a1142c986bdadc764aedca1c9e22c677ab5596ab29e41996d5",
     "uses": [
       "lem:frobenius-criterion",
+      "lem:frobenius-return",
       "lem:spread",
       "lem:local-tower",
       "prop:tower-at-p",
@@ -638,6 +650,9 @@
     "statement_sha256": "bc93a711e8c53c8868620fdf105c494521d203020ea099ed5b406189f017d2fc",
     "uses": [
       "lem:frobenius-criterion",
+      "lem:frobenius-return",
+      "lem:seven-split",
+      "lem:T-at-ell",
       "lem:spread-lift",
       "lem:local-tower",
       "prop:tower-at-p",
@@ -657,7 +672,7 @@
       "nos"
     ],
     "kind": "proposition",
-    "statement_sha256": "06e77f8bba919a17e3525a8206cd7dc82aa622a2f018150e800a22016443ad53",
+    "statement_sha256": "ef71fc48813bca5a66738dd3eea2d4a8cc8db6ec9073eea0778865727e5e770b",
     "uses": [
       "lem:moduli"
     ]

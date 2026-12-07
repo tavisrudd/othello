@@ -12,7 +12,7 @@ checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS`,
 `fixed-lines-23/SHA256SUMS`, `cross-check-23/SHA256SUMS`,
 `detector-23/SHA256SUMS`, `conjugate-47/SHA256SUMS`,
 `value-table/SHA256SUMS` and `propagation-47/SHA256SUMS`, then regenerates the
-four arithmetic outputs, the outputs of `fixed-lines-23/enumerate.py` and
+five arithmetic outputs, the outputs of `fixed-lines-23/enumerate.py` and
 `cross-check-23/linalg.py`, the outputs of the three standard-library programs
 of `conjugate-47/`, the output of `value-table/value_table.py` and the output of
 `propagation-47/propagation47.py`, and compares them byte for byte. All
@@ -63,9 +63,10 @@ with the tracked file. It establishes:
   of the model E_x;
 - the closed form a_{p²}(R_s) = (5J(J − J₁(5))/p)(δ(x₁)δ(x₂)/p)(a² − 2p) and the
   sign identity, against direct point counts of R_s over the field of p²
-  elements, for every prime 11 ≤ p ≤ 199 and every J ∉ {0, 1728, J₁(5)} for
-  which Q_J has exactly two roots in the prime field: 1019 cases at 42
-  primes, all in agreement;
+  elements, for every prime 7 ≤ p ≤ 199 and every J ∉ {0, 1728, J₁(5)} for
+  which Q_J has exactly two roots in the prime field: 1019 cases, all in
+  agreement, at the 22 primes p ≡ 2 (mod 3) of the range (at the other 21,
+  p = 7 included, no J qualifies, as the hypothesis forces p ≡ 2 (mod 3));
 - at 23, the factors of the sibling sign along the cycle 9, 1, 13 and
   h(−83) = 3;
 - at 653, a₆₅₃(176c2) = 3, the residues 468 of w and 642 of −11, their cycles
@@ -97,9 +98,32 @@ j(E_t) = J₁(t) and the discriminant formulas of R_t and of E_t,
 integers). So φ_t is an isogeny of degree three with kernel the
 origin and the points with x = x₀, and it pulls back dx/y to dx/y.
 
+`arithmetic/coefficient.py --check` regenerates `coefficient.json` and compares
+it with the tracked file. Frobenius acts on T_ℓ(R) with characteristic
+polynomial X² − aX + p and on T_R = Sym⁵T_ℓ(R)(−2) with the eigenvalues
+α³⁻ⁱβⁱ⁻², 0 ≤ i ≤ 5. It establishes:
+
+- for each of the 42 pairs (a, p) modulo 7 with p ≢ 0, the dimension over the
+  field of 7 elements of the cokernel of F − 1 on Sym⁵ ⊗ p⁻², for the companion
+  matrix of X² − aX + p and, when the root is double, for the scalar matrix:
+  zero for the 21 irreducible polynomials, and, among the 6 with a double
+  root, nonzero only at (a, p) = (2, 1) (Lemma `lem:seven-split`); every
+  matrix with that characteristic polynomial is conjugate to one of the two;
+- the traces 3 of R₉ over 𝔽₂₃ and 6 of R₄₀ over 𝔽₄₇, by point counts, and the
+  integers N = ∏ᵢ(α⁵⁻ⁱβⁱ − p²), computed in ℤ[X]/(X² − aX + p) and again as
+  det(p²I − Sym⁵C) for the companion matrix C (fraction-free elimination):
+  N = 2²·3⁴·7²·11²·23⁹·61 at (23, 9) and N = 2³·3⁴·7·13·37·47⁹·4597 at
+  (47, 40), by trial division. The order of H¹(𝔽_p, T_R) is the ℓ-part of N
+  for ℓ ≠ p (Remark `rem:coefficient-primes`).
+
+The two routes for N share only the trace and the definition of Sym⁵; the
+classification modulo 7 is an exhaustive enumeration of a finite domain and
+is also proved in the manuscript. Nothing is computed about the ℓ-adic class
+of any cycle for ℓ ≠ 7.
+
 The sibling counts at 23 agree with those of the other two programs.
 Searched domain and stop condition of the closed-form check: all primes
-11 ≤ p ≤ 199 and all J in each prime field; nothing is claimed beyond it
+7 ≤ p ≤ 199 and all J in each prime field; nothing is claimed beyond it
 computationally, since the closed form is proved in the manuscript.
 
 The trust boundary is Python integer and rational arithmetic, these public
@@ -431,12 +455,14 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 
 | Artifact | Bytes |
 |---|---:|
+| `coefficient.json` | 5240 |
+| `coefficient.py` | 8437 |
 | `density23.json` | 3672 |
 | `density23.py` | 11593 |
 | `independent.out` | 249 |
 | `independent.py` | 3310 |
-| `sibling.json` | 24392 |
-| `sibling.py` | 15619 |
+| `sibling.json` | 24482 |
+| `sibling.py` | 15691 |
 | `velu.json` | 247 |
 | `velu.py` | 4197 |
 | `fixed-lines-23/enumerate.py` | 38372 |

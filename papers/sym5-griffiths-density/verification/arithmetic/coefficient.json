@@ -1,0 +1,471 @@
+{
+ "part 1 (l = 7)": {
+  "double root: nonzero exactly at (a,p)=(2,1)": true,
+  "irreducible implies zero": true,
+  "rows": [
+   {
+    "a": 0,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 1
+   },
+   {
+    "a": 0,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 2
+   },
+   {
+    "a": 0,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "split",
+    "p": 3
+   },
+   {
+    "a": 0,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 4
+   },
+   {
+    "a": 0,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "split",
+    "p": 5
+   },
+   {
+    "a": 0,
+    "cokernel dims": [
+     3
+    ],
+    "kind": "split",
+    "p": 6
+   },
+   {
+    "a": 1,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "split",
+    "p": 1
+   },
+   {
+    "a": 1,
+    "cokernel dims": [
+     0,
+     0
+    ],
+    "kind": "double",
+    "p": 2
+   },
+   {
+    "a": 1,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 3
+   },
+   {
+    "a": 1,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 4
+   },
+   {
+    "a": 1,
+    "cokernel dims": [
+     1
+    ],
+    "kind": "split",
+    "p": 5
+   },
+   {
+    "a": 1,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 6
+   },
+   {
+    "a": 2,
+    "cokernel dims": [
+     1,
+     6
+    ],
+    "kind": "double",
+    "p": 1
+   },
+   {
+    "a": 2,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 2
+   },
+   {
+    "a": 2,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 3
+   },
+   {
+    "a": 2,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "split",
+    "p": 4
+   },
+   {
+    "a": 2,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 5
+   },
+   {
+    "a": 2,
+    "cokernel dims": [
+     1
+    ],
+    "kind": "split",
+    "p": 6
+   },
+   {
+    "a": 3,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 1
+   },
+   {
+    "a": 3,
+    "cokernel dims": [
+     2
+    ],
+    "kind": "split",
+    "p": 2
+   },
+   {
+    "a": 3,
+    "cokernel dims": [
+     1
+    ],
+    "kind": "split",
+    "p": 3
+   },
+   {
+    "a": 3,
+    "cokernel dims": [
+     0,
+     0
+    ],
+    "kind": "double",
+    "p": 4
+   },
+   {
+    "a": 3,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 5
+   },
+   {
+    "a": 3,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 6
+   },
+   {
+    "a": 4,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 1
+   },
+   {
+    "a": 4,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "split",
+    "p": 2
+   },
+   {
+    "a": 4,
+    "cokernel dims": [
+     1
+    ],
+    "kind": "split",
+    "p": 3
+   },
+   {
+    "a": 4,
+    "cokernel dims": [
+     0,
+     0
+    ],
+    "kind": "double",
+    "p": 4
+   },
+   {
+    "a": 4,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 5
+   },
+   {
+    "a": 4,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 6
+   },
+   {
+    "a": 5,
+    "cokernel dims": [
+     0,
+     0
+    ],
+    "kind": "double",
+    "p": 1
+   },
+   {
+    "a": 5,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 2
+   },
+   {
+    "a": 5,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 3
+   },
+   {
+    "a": 5,
+    "cokernel dims": [
+     2
+    ],
+    "kind": "split",
+    "p": 4
+   },
+   {
+    "a": 5,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 5
+   },
+   {
+    "a": 5,
+    "cokernel dims": [
+     1
+    ],
+    "kind": "split",
+    "p": 6
+   },
+   {
+    "a": 6,
+    "cokernel dims": [
+     2
+    ],
+    "kind": "split",
+    "p": 1
+   },
+   {
+    "a": 6,
+    "cokernel dims": [
+     0,
+     0
+    ],
+    "kind": "double",
+    "p": 2
+   },
+   {
+    "a": 6,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 3
+   },
+   {
+    "a": 6,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 4
+   },
+   {
+    "a": 6,
+    "cokernel dims": [
+     1
+    ],
+    "kind": "split",
+    "p": 5
+   },
+   {
+    "a": 6,
+    "cokernel dims": [
+     0
+    ],
+    "kind": "irreducible",
+    "p": 6
+   }
+  ],
+  "split pairs with nonzero cokernel": [
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    5
+   ]
+  ]
+ },
+ "part 2": {
+  "23,9": {
+   "N": 211060430541646406028,
+   "factorization": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     23,
+     9
+    ],
+    [
+     61,
+     1
+    ]
+   ],
+   "primes l not dividing 30, l != p, dividing N": [
+    7,
+    11,
+    61
+   ],
+   "trace": 3,
+   "v_7(N)": 2
+  },
+  "47,40": {
+   "N": 11224663942277749190356584,
+   "factorization": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     37,
+     1
+    ],
+    [
+     47,
+     9
+    ],
+    [
+     4597,
+     1
+    ]
+   ],
+   "primes l not dividing 30, l != p, dividing N": [
+    7,
+    13,
+    37,
+    4597
+   ],
+   "trace": 6,
+   "v_7(N)": 1
+  }
+ }
+}

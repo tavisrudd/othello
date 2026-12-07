@@ -62,6 +62,28 @@ the cycle (Appendix~\ref{app:evidence}); so the cycle is as stated and
 All six residues of the cycle are non-squares modulo \(47\), and the
 traces of \(R_x\) along it are \(6,-6,6,6,6,6\).
 
+\begin{remark}\label{rem:coefficient-primes}
+At a residue \(\bar w\) with trace \(a\), condition~(4) of an
+\(\ell\)-certificate needs \(H^1(\F_p,T_{R_{\bar w}})\ne0\), that is,
+\(\ell\mid N\) for the integer \(N=\prod_{i=0}^5(\alpha^{5-i}\beta^i-p^2)\)
+of the paragraph after Lemma~\ref{lem:local-h1}. At the two exhibited
+residues (Appendix~\ref{app:evidence})
+\[
+ N_{(23,9)}=2^2\cdot3^4\cdot7^2\cdot11^2\cdot23^9\cdot61,\qquad
+ N_{(47,40)}=2^3\cdot3^4\cdot7\cdot13\cdot37\cdot47^9\cdot4597 .
+\]
+The factor \(7^2\) at \(23\) is the plane of Remark~\ref{rem:local-group};
+at \(47\) the local group modulo seven is a line. Conditions~(2), (3)
+and~(5) do not involve \(\ell\), and condition~(1) holds for every
+\(\ell\ne p\). So \((23,9)\) can be an \(\ell\)-certificate only for
+\(\ell\in\{7,11,61\}\), and \((47,40)\) only for
+\(\ell\in\{7,13,37,4597\}\); for each of these \(\ell\) it is one exactly
+when the \(\ell\)-adic class of \(\bar X_{\bar w}\) is nonzero. That is not
+decided here for \(\ell\ne7\). It would need a computation like that of
+Appendix~\ref{app:certificate} with coefficients \(\F_\ell\), whose setting
+assumes \(p\not\equiv1\pmod\ell\), which fails for \(\ell=11\) at \(23\).
+\end{remark}
+
 \begin{proof}[Proof of Theorem~\ref{thm:family}]
 By Proposition~\ref{prop:certificate-23}, \((23,9)\) is a certificate with
 cycle \(\{9,1,13\}\), none of whose elements is \(5\). Apply
@@ -159,6 +181,8 @@ Theorem~\ref{thm:explicit}(3) is the part of the family
 \((q,-1323\bmod q)\) obtained from it in Section~\ref{subsec:families}
 have non-square residues as well, and each reaches the family at two
 classes of \(v\) modulo \(q\) (Theorem~\ref{thm:quadratic-family}).
+The argument does not use the coefficient prime, so it applies to
+\(\ell\)-certificates for every \(\ell\nmid30\).
 \end{remark}
 
 The densities rest on the following sieve. For a finite set
@@ -227,8 +251,9 @@ and dividing by \(2X^2/\zeta(2)\) gives
 \end{proof}
 
 \section{Density one}\label{sec:chebotarev}
-The first two statements of this section hold for every coefficient
-prime \(\ell\nmid30\). Let \(K\) be a number field, \(R\) an elliptic curve
+The construction of \(K_b\) below and
+Lemmas~\ref{lem:frobenius-criterion} and~\ref{lem:frobenius-return} hold
+for every coefficient prime \(\ell\nmid30\). Let \(K\) be a number field, \(R\) an elliptic curve
 over \(K\), put \(T=T_R\) and \(\mathcal A=T/\ell T\), and let
 \(b\in H^1(K,\mathcal A)\). The group \(G_{K(\mathcal A)}\) acts trivially on \(\mathcal A\), so the
 restriction of a cocycle representing \(b\) is a homomorphism on it; let
@@ -380,7 +405,7 @@ so the image of the incidence open, which contains the generic point, is
 cofinite.
 \end{proof}
 
-\begin{proposition}\label{prop:chebotarev}\coverage{absent}\uses{lem:frobenius-criterion,lem:spread,lem:local-tower,prop:tower-at-p,prop:sibling-sign,lem:return,lem:transport,prop:certificate-23}\imports{chebotarev,nos}\evidence{census23,sibling}
+\begin{proposition}\label{prop:chebotarev}\coverage{absent}\uses{lem:frobenius-criterion,lem:frobenius-return,lem:spread,lem:local-tower,prop:tower-at-p,prop:sibling-sign,lem:return,lem:transport,prop:certificate-23}\imports{chebotarev,nos}\evidence{census23,sibling}
 Let \(S\) be the union of \(S_0\), the primes \(2,3,5,7,11\), the primes
 ramified in \(M\), and the primes dividing the numerator of
 \(J-J_1(5)\). For every prime \(p\notin S\) whose Frobenius class in
@@ -398,7 +423,7 @@ elements of \(M\) fixed by \(\varphi\) are those with \(\iota_p\)-image in
 
 Condition~(1). On \(\Q(E_0[3])\supset\Q(\zeta_3)\) the element
 \(\varphi\) restricts to Frobenius at \(23\), so \(p\equiv2\pmod3\), and
-\(p\ge17\) as \(p\notin S\). Condition~(2): \(-11\) is a square modulo
+\(p\ge17\), as \(p\notin S\) and \(13\equiv1\pmod3\). Condition~(2): \(-11\) is a square modulo
 \(23\), hence modulo \(p\), and \(p\notin S_0\). Condition~(3): the
 reduction of \(\kappa\) identifies \(R_{w\bmod p}\) with \(E_0\bmod p\).
 The action of \(\mathrm{Frob}_p\) on \(E_0[2]\), \(E_0[3]\) and \(E_0[7]\)
@@ -409,12 +434,12 @@ polynomial is \(X^2-3X+23\) and which fixes no point of order two, as
 \(E_0(\F_p)\) has no point of order two, so \(a_p(E_0)\) is odd and
 \((\mathrm T)\) holds. Condition~(4): by
 Lemma~\ref{lem:frobenius-criterion} at \(23\) and at \(p\), whose Frobenius
-classes in \(\Gal(\Q_b/\Q)\) agree, \(\loc_pb\ne0\); so
-\(\loc_p\cl(B)\ne0\), hence \(\loc_p\cl(X_w)\ne0\) by
-Lemma~\ref{lem:transport} applied to \(\kappa^{-1}\).
-Lemma~\ref{lem:return} with \(K=\Q\) and \(t=w\) gives
-\(\loc_p\cl(X_w)=\operatorname{inf}\cl(\bar X_{w\bmod p})\), so
-\(\cl(\bar X_{w\bmod p})\ne0\).
+classes in \(\Gal(\Q_b/\Q)\) agree, \(\loc_pb\ne0\). By
+Lemma~\ref{lem:transport}, the isomorphism \(\kappa^{-1}\) over \(\Q\)
+carries \(b\) to the reduction modulo seven of \(\cl(X_w)\), whose
+localization at \(p\) is therefore nonzero; so
+Lemma~\ref{lem:frobenius-return} with \(K=\Q\) and \(t=w\) gives
+condition~(4).
 
 Condition~(5). The curve \(E_w\) has good reduction at \(p\) and trace
 \(a=a_p(E_0)\), being \(3\)-isogenous to \(E_0\) over \(\Q\). By
@@ -536,7 +561,8 @@ be the trace of \(R_{\bar w}\), and consider the conditions
 \begin{itemize}
 \item[\((\mathrm G0)\)] the image of \(\cl(\bar X_{\bar w})\) in
   \(H^1(\F_p,T_{R_{\bar w}}/7T_{R_{\bar w}})\) is nonzero;
-\item[\((\mathrm G1)\)] \(a\) is odd, or \(p\equiv3\pmod4\);
+\item[\((\mathrm G1)\)] \(a\) is odd, or \(p\equiv3\pmod4\), or
+  \(a^2-4p\not\equiv0\pmod7\);
 \item[\((\mathrm G2)\)] \(J_1(\bar w)\ne J_1(5)\) in \(\F_p\).
 \end{itemize}
 They depend only on \((p,\bar w)\). Condition~(4) of a certificate asks
@@ -548,7 +574,37 @@ modulo seven. By the discriminant formula~\eqref{eq:disc-model} the cubic of
 conjugate, Frobenius at \(p\) moves \(\sqrt{t_0}\), so it acts on the three
 points of order two by a transposition, \(R_{\bar w}(\F_p)\) has a point
 of order two, and \(a\) is even. For such certificates \((\mathrm G1)\)
-says \(p\equiv3\pmod4\), and with condition~(1), \(p\equiv11\pmod{12}\).
+says that \(p\equiv3\pmod4\), which with condition~(1) means
+\(p\equiv11\pmod{12}\), or that \(a^2\not\equiv4p\pmod7\).
+
+Condition \((\mathrm G0)\) restricts the eigenvalues of Frobenius on
+\(R_{\bar w}[7]\): the local group modulo seven vanishes unless they lie
+in \(\F_7\).
+
+\begin{lemma}\label{lem:seven-split}\coverage{absent}\evidence{coefficient}
+Let \(p\ne7\) be a prime and \(\mathcal C\) an elliptic curve over
+\(\F_p\) with trace \(a\); put \(T=\Sym^5T_7(\mathcal C)(-2)\). Suppose
+that \(H^1(\F_p,T/7T)\ne0\). Then the roots of \(X^2-aX+p\) modulo seven
+lie in \(\F_7\), and they are distinct unless \(a\equiv2\) and
+\(p\equiv1\pmod7\).
+\end{lemma}
+\begin{proof}
+The group \(H^1(\F_p,T/7T)=(T/7T)/(\mathrm{Fr}-1)(T/7T)\) is nonzero exactly
+when Frobenius has the eigenvalue \(1\) on \(T/7T\). Frobenius acts on
+\(\mathcal C[7]\) with characteristic polynomial \(X^2-aX+p\bmod7\); let
+\(\alpha,\beta\in\F_{49}\) be its roots, so that \(\alpha\beta=p\). On
+\(T/7T=\Sym^5\mathcal C[7]\otimes\mu_7^{\otimes-2}\) the eigenvalues are
+\(\alpha^{5-i}\beta^ip^{-2}=\alpha^{3-i}\beta^{i-2}\), \(0\le i\le5\), as
+in~\eqref{eq:frob-eigen}. If the polynomial is irreducible over \(\F_7\),
+then \(\beta=\alpha^7\), and the eigenvalues are \(\alpha^{6i-11}\). The
+exponents \(-11,-5,1,7,13,19\) are prime to \(48=|\F_{49}^\times|\), so
+\(\alpha^{6i-11}=1\) would force \(\alpha=1\in\F_7\), a contradiction. If
+\(\alpha=\beta\), every eigenvalue is \(\alpha\), and \(\alpha=1\) means
+\(a\equiv2\) and \(p\equiv1\pmod7\).
+\end{proof}
+
+So a certificate satisfying \((\mathrm G0)\) fails \((\mathrm G1)\) only if
+\(p\equiv1\pmod4\), \(a\) is even, \(a\equiv2\) and \(p\equiv1\pmod7\).
 
 \begin{lemma}\label{lem:spread-lift}\coverage{absent}\uses{lem:spread,lem:return}\imports{fano}
 Let \(t_0\in\Q\), and suppose that for some prime \(p\) the number \(t_0\)
@@ -627,8 +683,7 @@ Let \((p,\bar w)\) be a certificate with \(p\ne5\) satisfying
 \end{setup}
 
 The field \(M\) is finite and Galois over \(\Q\), and it is unramified at
-\(p\): for \(\Q_b\) by Lemma~\ref{lem:frobenius-criterion}, since
-\(\loc_pb\) is the reduction of \(\operatorname{inf}\cl(\bar X_{\bar w})\);
+\(p\): for \(\Q_b\) by Lemma~\ref{lem:frobenius-return};
 for the division fields by good reduction, as
 \(p\notin\{2,3,7,\ell'\}\); for \(\Q(\sqrt{-1})\) as \(p\) is odd; and for
 \(M'\) as for the field \(M\) of Proposition~\ref{prop:chebotarev}: \(Q_J\)
@@ -643,7 +698,7 @@ Proposition~\ref{prop:propagation} below, depends on the choice of
 \(\ell'\) but not on that of \(\iota_p\), which changes \(\varphi\) only
 within \(C_\varphi\).
 
-\begin{proposition}\label{prop:propagation}\coverage{absent}\uses{lem:frobenius-criterion,lem:spread-lift,lem:local-tower,prop:tower-at-p,prop:sibling-sign,lem:return}\imports{chebotarev,nos}
+\begin{proposition}\label{prop:propagation}\coverage{absent}\uses{lem:frobenius-criterion,lem:frobenius-return,lem:seven-split,lem:T-at-ell,lem:spread-lift,lem:local-tower,prop:tower-at-p,prop:sibling-sign,lem:return}\imports{chebotarev,nos}
 Let \((p,\bar w)\) be a certificate with \(p\ne5\) satisfying
 \((\mathrm G0)\), \((\mathrm G1)\) and \((\mathrm G2)\), and \(t_0\in\Q\) a
 \(p\)-integral lift of \(\bar w\), with \(M\), \(\varphi\) and \(S\) as
@@ -667,7 +722,7 @@ with \(\iota_p\)-image in \(\Q_p\). Put \(\bar t=t_0\bmod q\).
 
 Conditions~(1) and~(2). On \(\Q(\zeta_3)\subset\Q(R[3])\) the element
 \(\varphi\) acts as Frobenius at \(p\), nontrivially, so
-\(q\equiv2\pmod3\), and \(q\ge11\) as \(q\notin S\). As \(q\notin S\),
+\(q\equiv2\pmod3\), and \(q\ge11\), as \(q\notin\{2,3,5,7\}\subset S\). As \(q\notin S\),
 \(\bar t\) is a good residue. As \(\sqrt{t_0}\in\Q(R[2])\subset M\),
 \(\bar t\) is a square modulo \(q\) exactly when \(\varphi\) fixes
 \(\sqrt{t_0}\), that is, exactly when \(\bar w\) is a square modulo \(p\).
@@ -681,17 +736,24 @@ let \(a_q\) be its trace. Frobenius at \(q\) on \(R[2]\), \(R[3]\) and
 and \(a_q\ne0\). If \(a\) is odd, \(R_{\bar w}(\F_p)\) has odd order
 \(p+1-a\), so Frobenius at \(p\) fixes no point of order two; nor does
 Frobenius at \(q\), and \(a_q\) is odd. If \(p\equiv3\pmod4\), then
-\(\varphi\) is nontrivial on \(\Q(\sqrt{-1})\), and \(q\equiv3\pmod4\). By
-\((\mathrm G1)\) one of the two cases occurs, and in either \((\mathrm T)\)
-holds for \(a_q\) (Section~\ref{subsec:towers}).
+\(\varphi\) is nontrivial on \(\Q(\sqrt{-1})\), and \(q\equiv3\pmod4\). In
+these two cases \((\mathrm T)\) holds for \(a_q\)
+(Section~\ref{subsec:towers}). If \(a^2\not\equiv4p\pmod7\), then by
+\((\mathrm G0)\) and Lemma~\ref{lem:seven-split} the roots of
+\(X^2-aX+p\bmod7\) are distinct elements of \(\F_7\). As
+\(\Q(R[7])\subset M\), Frobenius at \(q\) on \(R[7]\), which is the Frobenius
+of \(R_{\bar t}\) on its \(7\)-torsion, is conjugate to Frobenius at \(p\), so
+it has these two eigenvalues; as \(a_q\ne0\) and \(7\equiv3\pmod4\),
+Lemma~\ref{lem:T-at-ell} gives \((\mathrm T)\) for \(a_q\). By
+\((\mathrm G1)\) one of the three cases occurs.
 
-Condition~(4). By \((\mathrm G0)\), \(\loc_pb\), the reduction modulo
-seven of \(\operatorname{inf}\cl(\bar X_{\bar w})\), is the inflation of a
-nonzero class, hence nonzero. Lemma~\ref{lem:frobenius-criterion} at \(p\)
-and at \(q\), whose Frobenius classes in \(\Gal(\Q_b/\Q)\) agree, gives
-\(\loc_qb\ne0\), so \(\loc_q\cl(X_{t_0})\ne0\). Lemma~\ref{lem:return} at
-\(q\) gives \(\loc_q\cl(X_{t_0})=\operatorname{inf}\cl(\bar X_{\bar t})\),
-so \(\cl(\bar X_{\bar t})\ne0\).
+Condition~(4). By Lemma~\ref{lem:frobenius-return} at \(p\), \(\loc_pb\) is
+the inflation of the reduction modulo seven of \(\cl(\bar X_{\bar w})\),
+which is nonzero by \((\mathrm G0)\); inflation is injective, so
+\(\loc_pb\ne0\). Lemma~\ref{lem:frobenius-criterion} at \(p\) and at \(q\),
+whose Frobenius classes in \(\Gal(\Q_b/\Q)\) agree, gives \(\loc_qb\ne0\),
+and Lemma~\ref{lem:frobenius-return} at \(q\) gives condition~(4) for
+\((q,\bar t)\).
 
 Condition~(5). The curve \(E_{t_0}\) has good reduction at \(q\) with
 trace \(a_q\). By Lemma~\ref{lem:local-tower}, \(Q_J\) has exactly two
@@ -734,10 +796,13 @@ Theorems~\ref{thm:cert23}(2) and~\ref{thm:cert47}(2); the trace \(3\) at
 \(J_1(5)\equiv24\pmod{47}\) (Appendix~\ref{app:evidence}). For \((23,9)\)
 and \(t_0=w\), the argument is that of Proposition~\ref{prop:chebotarev},
 written there with \(E_0\) and \(B\) in place of \(R_w\) and \(X_w\).
-Condition \((\mathrm G1)\) excludes the certificates with
-\(p\equiv1\pmod4\) and even trace, among them all those with conjugate
-markings and \(p\equiv5\pmod{12}\): for them the clause of \((\mathrm T)\)
-on \(j=1728\) is carried by none of the fields used here.
+Both also satisfy the last alternative of \((\mathrm G1)\), as
+\(3^2-4\cdot23\equiv1\) and \(6^2-4\cdot47\equiv2\pmod7\). Under
+\((\mathrm G0)\), condition \((\mathrm G1)\) excludes only the certificates
+with \(p\equiv1\pmod4\), even trace \(a\), \(a\equiv2\) and
+\(p\equiv1\pmod7\); for them the parity of \(a_q\), the class of \(q\)
+modulo \(4\) and the eigenvalues of Frobenius on \(R[7]\) do not decide the
+clause of \((\mathrm T)\) on \(j=1728\).
 
 \begin{theorem}\label{thm:per-prime-lift}\coverage{absent}\uses{prop:propagation,thm:per-prime,thm:certificate,lem:local-tower}
 Let \((p,\bar w)\) and \(t_0\) be as in Proposition~\ref{prop:propagation},

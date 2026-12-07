@@ -15,12 +15,13 @@ Q_J(X) = (X+27)(X+243)^3 - J X^3, delta(x) = -2(x-5)(x^2-486x-19683)/(x+243)
 (the ratio B/A of E_x), J_1(5) = 2^14 31^3 / 5^3.
 
 Part 1 checks the polynomial identities behind the closed form.
-Part 2 checks, for every prime 11 <= p <= BOUND and every J in F_p with
+Part 2 checks, for every prime 7 <= p <= BOUND and every J in F_p with
 J not in {0, 1728, J_1(5)} for which Q_J has exactly two roots x1, x2 in F_p,
 at a root s of Q_J outside F_p:
   a_{p^2}(R_s) = (5 J (J - J_1(5)) / p) * chi_p(delta(x1) delta(x2)) * (a^2 - 2p),
 where a^2 = a(R_x1)^2 = a(R_x2)^2, and chi_p(delta(x1) delta(x2)) equals the
 sign of a(R_x1) a(R_x2) whenever a != 0.
+At p = 7 no J satisfies these conditions, so that row records zero cases.
 Part 3 records the cycle data at 23 and the failure of the sibling condition
 at 653 for the residues of w = -729/11 and of -11, and tabulates around both
 cycles of period 20 at 653, for every residue x with predecessor u: the two
@@ -195,7 +196,7 @@ def primes(lo, hi):
 
 def closed_form(bound):
     rows = []
-    for p in primes(11, bound):
+    for p in primes(7, bound):
         K = Fp2(p)
         j15 = J15.numerator * K.inv(J15.denominator) % p
         cases = agree = signs = 0

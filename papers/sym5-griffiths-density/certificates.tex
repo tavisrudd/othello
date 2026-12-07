@@ -19,13 +19,12 @@ residue \(\bar w\in\F_p\) such that
   the two roots \(\bar s\) of \(\bar g_{\bar u}\) outside \(\F_p\) satisfy
   \(\#R_{\bar s}(\F_{p^2})=p^2+1+(a^2-2p)\).
 \end{enumerate}
-A \emph{certificate} is a \(7\)-certificate.
+From Section~\ref{sec:twenty-three} on, where \(\ell=7\), a
+\emph{certificate} is a \(7\)-certificate.
 \end{definition}
 
-Only conditions~(1) and~(4) involve \(\ell\). Condition~(1) implies
-\(p\ne7\), as \(7\equiv1\pmod3\), so Definition~\ref{def:good-residue}
-applies at \(p\); for \(\ell=7\) it reads \(p\ge5\), \(p\ne7\),
-\(p\equiv2\pmod3\).
+Only conditions~(1) and~(4) involve \(\ell\). For \(\ell=7\), condition~(1)
+reads \(p\ge5\) and \(p\equiv2\pmod3\), as \(7\equiv1\pmod3\).
 
 Condition~(5) says that at the last step before a return to \(\bar w\) the
 sibling branches carry the quadratic twist of the point count of the
@@ -113,7 +112,8 @@ Lemma~\ref{lem:transport}, since \([-1]\) acts on \(\Sym^5T_\ell\) by
 \emph{Distinct characters.} By the action of \(H\), the subgroup \(N\)
 acts on \(\tau^i\beta\) and on \(\tau^i\cl(\beta)\) through the character
 \(\varepsilon^{\tau^i}\). By Lemma~\ref{lem:separation}, whose hypothesis
-is condition~(5) at \(\bar t_{m-1}=\bar u\),
+is condition~(5) at \(\bar t_{m-1}=\bar u\), as the traces of \(R_{\bar t}\)
+and \(R_{\bar w}\) agree up to sign,
 \(\varepsilon^\sigma\ne\varepsilon\) on \(N\), so
 Lemma~\ref{lem:amplification} shows that the \(3^n\) characters
 \(\varepsilon^{\tau^i}\), \(0\le i<3^n\), are pairwise distinct.
@@ -130,10 +130,13 @@ Lemma~\ref{lem:integral-amplification} shows that the rational class
 \(\zeta_V\) of \(\zeta\) is nonzero. Hence \(\beta\ne0\) in
 \(\Pi\Griff^3(R^5_{t,\overline\Q})_\Q\) by Lemma~\ref{lem:aj}.
 
-\emph{The span.} The groups \(G_{K^+}\) and \(G_{K_m}\) act on the
-conjugates of \(\beta\) and of \(\zeta_V\) through \(G\) and \(H\).
-Lemma~\ref{lem:amplification}, applied to \(v=\beta\) over \(\Q\) and to
-\(v=\zeta_V\) over \(\Q_\ell\), shows that the spans are absolutely irreducible of
+\emph{The span.} Let \(W\) be the \(\Q\)-span of the \(G_{K^+}\)-conjugates
+of \(\beta\), and \(W_V\) the \(\Q_\ell\)-span of those of \(\zeta_V\). The
+cycle \(\beta\) is defined over \(\widetilde K'\subset L\), and \(L/K^+\) is
+Galois, so \(G_{K^+}\) acts on \(W\) and on \(W_V\) through
+\(G=\Gal(L/K^+)\), and \(G_{K_m}\) through \(H\); and \(N\) is normal in \(G\)
+(Lemma~\ref{lem:regular}). Lemma~\ref{lem:amplification}, applied in \(W\) to
+\(v=\beta\) over \(\Q\) and in \(W_V\) to \(v=\zeta_V\) over \(\Q_\ell\), shows that the spans are absolutely irreducible of
 dimension \(3^n\) and isomorphic to \(\Ind_H^G\varepsilon\), whose
 inflation to \(G_{K^+}\) is \(U\). The map \(\AJ\) is
 \(G_{K^+}\)-equivariant and nonzero on the first span, which is

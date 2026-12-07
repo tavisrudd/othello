@@ -254,15 +254,15 @@ nothing for the \(d\) that satisfy neither hypothesis, such as
 \(d=-7\).
 
 \paragraph{The key idea.}
-Fix a prime \(p\equiv2\pmod3\), \(p\ge5\), \(p\ne7\), and a good residue
-\(\bar w\in\F_p\) (Definition~\ref{def:good-residue}), at which the reduced
+Fix a coefficient prime \(\ell\nmid30\), a prime \(p\equiv2\pmod3\) with
+\(p\ge5\) and \(p\ne\ell\), and a good residue \(\bar w\in\F_p\) (Definition~\ref{def:good-residue}), at which the reduced
 cubic threefolds are smooth; these are the standing conditions~(1)
 and~(2) of a certificate (Definition~\ref{def:certificate}). Three local
 facts at \(p\), its conditions~(4), (3) and~(5), then suffice to make the
 summand infinite-dimensional for every non-CM curve whose \(j\)-invariant
 reduces to \(J_3(\bar w)\) (Theorem~\ref{thm:certificate}).
 First, the Fano cycle \(X_{\bar w}\) on the fifth power of the root curve
-over \(\F_p\) has a nonzero class in \(H^1(\F_p,\Sym^5T_7(-2))\). Second,
+over \(\F_p\) has a nonzero class in \(H^1(\F_p,\Sym^5T_\ell(-2))\). Second,
 the Frobenius trace \(a\) is divisible by three and nonzero, and no curve
 over \(\F_p\) with trace \(a\) has \(j\)-invariant \(1728\); then the
 Frobenius eigenvalues on the \(3\)-torsion are \(1\) and \(-1\), no curve in
@@ -281,11 +281,17 @@ the \(3^n\) paths of depth \(n\) through an element of the \(3\)-adic
 image of order \(3^n\); a power of Frobenius at \(p\) fixes every path
 but separates the quadratic characters of a path and its sibling; and a
 Clifford--Mackey argument turns one nonzero class into an absolutely
-irreducible induced representation of dimension \(3^n\). The \(7\)-torsion
-subgroup of \(H^1(L,\Sym^5T_7(-2))\) has \(\F_7\)-dimension at most six for
-every number field \(L\); this uniform bound shows that the rational
-classes are nonzero once \(3^n>6\), and it removes every hypothesis on the
-mod-\(7\) image of the curve.
+irreducible induced representation of dimension \(3^n\). The
+\(\ell\)-torsion subgroup of \(H^1(L,\Sym^5T_\ell(-2))\) has
+\(\F_\ell\)-dimension at most six for every number field \(L\); this uniform
+bound shows that the rational classes are nonzero once \(3^n>6\), and it
+removes every hypothesis on the mod-\(\ell\) image of the curve.
+
+Sections~\ref{sec:cycles}--\ref{sec:certificates} prove this passage for
+every \(\ell\nmid30\). The results of this paper take \(\ell=7\), the
+coefficient prime of the two local computations, and from here on
+\(\ell=7\) in this introduction. Remark~\ref{rem:coefficient-primes} lists
+the other \(\ell\) for which the two exhibited residues could serve.
 
 The certificate at \(23\) is exact: \(\bar w=9\), the cycle of residues is
 \(9\to1\to13\to9\), the Frobenius trace is \(3\), and the siblings
@@ -306,14 +312,6 @@ certificate holds for \(\bar w=w\bmod p\), and a curve whose
 \(j\)-invariant reduces to \(j(E_0)\) at one of these primes has the
 property. The local densities are about \(1/p\), and their sum over the
 Chebotarev set diverges.
-
-The prime \(7\) plays no role in the passage from a certificate to infinite
-dimension. Sections~\ref{sec:cycles}--\ref{sec:certificates} work with the
-Abel--Jacobi class in \(H^1(k,\Sym^5T_\ell(-2))\) for any prime
-\(\ell\nmid30\), at primes \(p\ne\ell\), and Theorem~\ref{thm:certificate}
-holds for every such \(\ell\), with the same bound six on the
-\(\ell\)-torsion. The results of this paper use \(\ell=7\), the coefficient
-prime of the two local computations.
 
 \subsection{Proof map}\label{subsec:proof-map}
 The proof runs from one computer-assisted local nonvanishing, at \(23\),
@@ -376,7 +374,8 @@ and~\ref{sec:machinery}, all proved for every such \(\ell\).
   \(\mathcal Z(\bar w)\). Condition~\((\mathrm T)\) does not involve
   \(\ell\); Lemma~\ref{lem:T-at-ell} derives its clause on \(j=1728\) from
   the Frobenius eigenvalues on the \(\ell\)-torsion when
-  \(\ell\equiv3\pmod4\).
+  \(\ell\equiv3\pmod4\), and Proposition~\ref{prop:propagation} uses it with
+  \(\ell=7\).
 \item Lemma~\ref{lem:return}, through Lemma~\ref{lem:integral-model} and
   Proposition~\ref{prop:specialization}: at every lift of a good residue the
   local class of the Fano cycle is the inflation of its class at the
@@ -416,9 +415,9 @@ Remark~\ref{rem:square-class}.
 
 \paragraph{Density one.}
 From here on \(\ell=7\). What propagates is the class modulo seven, not the
-certificate: Lemma~\ref{lem:frobenius-criterion}, proved for every \(\ell\)
-with Lemma~\ref{lem:frobenius-return}, makes the nonvanishing of
-\(\loc_p(\cl(B)\bmod7)\) a Frobenius condition in a finite Galois
+certificate: Lemmas~\ref{lem:frobenius-criterion}
+and~\ref{lem:frobenius-return}, proved for every \(\ell\), make the
+nonvanishing of \(\loc_p(\cl(B)\bmod7)\) a Frobenius condition in a finite Galois
 extension \(\Q_b\) of \(\Q\), and its input at \(23\) is
 Corollary~\ref{cor:loc23}, nonvanishing modulo seven, which is more than
 condition~(4). Lemma~\ref{lem:spread} makes \(w\bmod p\) a good residue at
@@ -445,7 +444,9 @@ conditions \((\mathrm G0)\)--\((\mathrm G2)\), among them \((\mathrm G0)\),
 nonvanishing modulo seven, which Theorems~\ref{thm:cert23}(2)
 and~\ref{thm:cert47}(2) supply
 (Proposition~\ref{prop:propagation}, with Lemma~\ref{lem:spread-lift} in
-place of Lemma~\ref{lem:spread}); Theorem~\ref{thm:per-prime-lift} is the
+place of Lemma~\ref{lem:spread}; Lemmas~\ref{lem:seven-split}
+and~\ref{lem:T-at-ell} carry the clause of \((\mathrm T)\) on \(j=1728\) when
+the trace is even); Theorem~\ref{thm:per-prime-lift} is the
 analogue of Theorem~\ref{thm:per-prime}. Theorem~\ref{thm:relative} turns
 a root of \(f(v)=J_3(t_0)\) at a propagated prime into a congruence class
 of \(v\), and Lemma~\ref{lem:sieve}, applied to \(v\), gives density one.
@@ -472,7 +473,7 @@ statement is checked.
 \node[comp] (c23) at (0,0) {Theorem~\ref{thm:cert23},
   Corollary~\ref{cor:loc23}\\ local class at \((23,9)\), nonzero mod \(7\)};
 \node[box] (mach) at (4.6,0) {Sections~\ref{sec:cycles}
-  and~\ref{sec:machinery}\\ transport, towers, sibling sign,\\ return,
+  and~\ref{sec:machinery} (any \(\ell\nmid30\))\\ transport, towers, sibling sign,\\ return,
   amplification};
 \node[comp] (c47) at (9.2,0) {Theorem~\ref{thm:cert47}\\ local class at
   \((47,40)\), nonzero mod \(7\)};
@@ -753,7 +754,13 @@ imported. The inputs fall into five groups.
   compatibility of cycle classes with transversal pullback, and Bertini's
   theorem. Collino's theorem that the first homology of a Fano surface is
   torsion-free is cited in the form recalled in~\cite[\S3]{BeauvillePi1},
-  without a pinpoint checked against the original. The thirteen rational CM
+  without a pinpoint checked against the original. The pinpoints of the
+  other classical citations, among them those of Altman--Kleiman,
+  Clemens--Griffiths, Beauville and SGA~4, were checked against the
+  sources. Each is listed with its location in the source and the outcome
+  in the sections ``Pinpoint check'' and ``Pinpoint check at source, second
+  pass'' of the file \texttt{literature-audit.md} in the paper's
+  repository. The thirteen rational CM
   \(j\)-invariants~\cite[Appendix~A]{SilvermanAdvanced} are the values
   listed in~\cite{LMFDB}. Theorems~\ref{thm:family} and~\ref{thm:explicit}
   use Serre's open image theorem, whose \(3\)-adic level is not made
@@ -889,7 +896,10 @@ Chebotarev densities of the sets of good primes are not computed. The
 certificates exhibited are \((23,9)\) and \((47,40)\); every other
 certificate used is obtained from one of them by
 Proposition~\ref{prop:chebotarev} or~\ref{prop:propagation}. All of them are
-\(7\)-certificates; no \(\ell\)-certificate with \(\ell\ne7\) is exhibited. Density one is
+\(7\)-certificates; no \(\ell\)-certificate with \(\ell\ne7\) is exhibited, and
+Remark~\ref{rem:coefficient-primes} shows that the two exhibited residues
+can be \(\ell\)-certificates only for the primes \(\ell\nmid30\) listed
+there. Density one is
 proved for the naive height, for the height of \(j\), and in
 Theorems~\ref{thm:relative}, \ref{thm:relative-intro}
 and~\ref{thm:quadratic-family} for the height of \(v\); nothing is
@@ -924,9 +934,9 @@ in \(F\), and the method gives nothing over \(F\).
   satisfying \((\mathrm G0)\)--\((\mathrm G2)\) with a rational lift
   \(t_0\) of its residue such that \(-t_0d\) is a square in \(\Q_p\) would
   give the same conclusion (Theorem~\ref{thm:relative}). Extend
-  Proposition~\ref{prop:propagation} to certificates with
-  \(p\equiv1\pmod4\) and even trace, which include every certificate with
-  conjugate markings and \(p\equiv5\pmod{12}\).
+  Proposition~\ref{prop:propagation} to the certificates that
+  \((\mathrm G1)\) excludes under \((\mathrm G0)\): those with
+  \(p\equiv1\pmod4\), even trace \(a\), \(a\equiv2\) and \(p\equiv1\pmod7\).
 \item At the depths \(m\) of Theorem~\ref{thm:certificate}, the
   conjecture of Beilinson and Bloch, as recalled in the introduction,
   predicts the vanishing at \(s=3\) of the \(L\)-function of
@@ -956,7 +966,7 @@ the lift of \(40\), in the
 Directory names below are relative to it, and commands run from the
 paper root.
 \texttt{bash verification/replay.sh} checks the SHA-256 identities of all
-programs and outputs and regenerates byte for byte the outputs of the four
+programs and outputs and regenerates byte for byte the outputs of the five
 programs in \texttt{arithmetic}, of the program
 \texttt{enumerate.py} in \texttt{fixed-lines-23} and of the program
 \texttt{linalg.py} in \texttt{cross-check-23}, of the three
@@ -978,7 +988,7 @@ eight minutes on a machine with \(24\) threads.
 \toprule
 Directory & Statements & Tools\\
 \midrule
-\texttt{arithmetic} & census, cycle and sibling data at \(23\); identities; sibling sign; data at \(653\); the isogeny \(\phi_t\) & standard library, two programs for the census\\
+\texttt{arithmetic} & census, cycle and sibling data at \(23\); identities; sibling sign; data at \(653\); the isogeny \(\phi_t\); Lemma~\ref{lem:seven-split} and the integers \(N\) of Remark~\ref{rem:coefficient-primes} & standard library, two programs for the census\\
 \texttt{detector-23} & Proposition~\ref{prop:cert-computation}; recomputation of \(\Lambda_{23}(\cl B)\) & NumPy, SymPy\\
 \texttt{fixed-lines-23} & Proposition~\ref{prop:cert-computation}(1), (3), second implementation; the fixed lines with their edge values & standard library\\
 \texttt{cross-check-23} & Proposition~\ref{prop:cert-computation}(1), (2), (4), second implementation, with controls & standard library, Singular\\
@@ -1043,13 +1053,15 @@ The third program, \texttt{sibling.py}, concerns the sibling sign.
 rational functions checked at more points than their degrees, the third
 identity of~\eqref{eq:sibling-identities} in
 \(\Q(\sqrt3)\ni243\pm162\sqrt3\).
-\item[(ii)] For every prime \(11\le p\le199\)
+\item[(ii)] For every prime \(7\le p\le199\)
 and every \(J\in\F_p\setminus\{0,1728,J_1(5)\}\) for which \(Q_J\) has
 exactly two roots in \(\F_p\), it counts the points of \(R_s\) over
 \(\F_{p^2}\) at a root \(s\) outside \(\F_p\) and confirms
 \eqref{eq:sibling-closed} and the sign identity of
-Proposition~\ref{prop:sibling-sign}: \(1019\) cases at \(42\) primes, all
-in agreement.
+Proposition~\ref{prop:sibling-sign}: \(1019\) cases, all in agreement. They
+lie at the \(22\) primes \(p\equiv2\pmod3\) of the range; at the others,
+\(p=7\) included, no \(J\) satisfies the hypothesis, as the paragraph after
+Proposition~\ref{prop:sibling-sign} predicts.
 \item[(iii)] At \(23\) it recomputes the cycle \(9,1,13\) with the
 two factors of \(\varsigma\) at each step, the residue
 \(J_1(w)\equiv15\), which is not \(J_1(5)\bmod23\), and \(h(-83)=3\).
@@ -1082,6 +1094,19 @@ the origin, of degree three since its \(x\)-coordinate has degree three,
 with kernel the origin and the two points with \(x=x_0\); and it pulls
 back \(dx/y\) to \(dx/y\), as \(\frac d{dx}\) of its \(x\)-coordinate is
 its \(y\)-coordinate divided by \(y\).
+
+The fifth program, \texttt{coefficient.py}, concerns the action of
+Frobenius on \(T_R\). For each of the \(42\) pairs \((a,p)\) modulo \(7\)
+with \(p\not\equiv0\) it computes the dimension of the cokernel of
+\(\mathrm{Fr}-1\) on \(\Sym^5\F_7^2\otimes p^{-2}\) for the companion matrix
+of \(X^2-aX+p\), and for the scalar matrix when the root is double, and
+confirms Lemma~\ref{lem:seven-split}: the cokernel vanishes for the \(21\)
+irreducible pairs, and among the six with a double root it is nonzero only
+at \((2,1)\). At \(23\) and \(47\) it counts the points of \(R_9\) and
+\(R_{40}\), finds the traces \(3\) and \(6\), and computes the integers
+\(N\) of Remark~\ref{rem:coefficient-primes} twice, in
+\(\Z[X]/(X^2-aX+p)\) and as \(\det(p^2-\Sym^5C)\) for the companion matrix
+\(C\), with their factorizations.
 
 The directory \texttt{detector-23} holds the programs of
 Proposition~\ref{prop:cert-computation}: \texttt{smoothness.py},
@@ -1227,8 +1252,9 @@ that \(1728-3v^2\equiv J_3(40)=15\) exactly for \(v\equiv17,30\); at
 trace \(3\) for \(R_9\). For every unit \(\bar d\) modulo \(23\) and
 modulo \(47\) it decides whether \(1728-\bar dv^2=J_3(\bar w)\), with
 \(\bar w=9\) and \(40\), has a simple root, and finds that this happens
-exactly when \(-\bar d\) is a square modulo \(23\), respectively a
-non-square modulo \(47\). It lists the rational CM \(j\)-invariants of the
+exactly when \(-\bar d\) is a square modulo \(23\), respectively when
+\(\bar d\) is a square modulo \(47\), equivalently \(-\bar d\) a non-square,
+as \(-1\) is not a square modulo \(47\). It lists the rational CM \(j\)-invariants of the
 form \(1728-3v^2\), namely \(0\), \(1728\) and \(-12288000\), and
 computes the discriminant \(-2^4\cdot11^3\) of the cubic of \(E_0\). The
 PARI/GP script \texttt{propagation47.gp} shares no code with it and

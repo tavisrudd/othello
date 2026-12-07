@@ -30,6 +30,7 @@ root = here / 'arithmetic'
 subprocess.run([sys.executable, '-I', '-B', str(root / 'density23.py'), '--check'], check=True)
 subprocess.run([sys.executable, '-I', '-B', str(root / 'sibling.py'), '--check'], check=True)
 subprocess.run([sys.executable, '-I', '-B', str(root / 'velu.py'), '--check'], check=True)
+subprocess.run([sys.executable, '-I', '-B', str(root / 'coefficient.py'), '--check'], check=True)
 output = subprocess.check_output([sys.executable, '-I', '-B', str(root / 'independent.py')])
 if output != (root / 'independent.out').read_bytes():
     raise SystemExit('Independent replay mismatch')

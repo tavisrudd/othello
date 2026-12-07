@@ -34,7 +34,7 @@ Symbol & Meaning & Where\\
 \(\mathcal T_p\), \(f\), \(\mathcal Z(\bar w)\), \(\nu\), \(\bar u\) & residues with two rational roots; forward map; its cycle, period, predecessor & \S\ref{subsec:towers}\\
 \(\delta,\varsigma\) & twist class of \(E_x\); sibling sign & \S\ref{subsec:sibling-sign}\\
 \(K_m\), \(K^+\), \(c\), \(\varepsilon_m\), \(L_0\), \(L\), \(G\), \(H\), \(N\) & fields and groups of the tower & Setup~\ref{setup:global}\\
-\(b,\Q_b\) & \(\cl(B)\bmod7\) and the field cut out by it & \S\ref{sec:chebotarev}\\
+\(b\), \(K_b\), \(\Q_b\) & a class in \(H^1(K,T_R/\ell T_R)\) and the field cut out by it; after Lemma~\ref{lem:frobenius-return}, \(K=\Q\) and \(b=\cl(B)\bmod7\), until Section~\ref{subsec:families} & \S\ref{sec:chebotarev}\\
 \bottomrule
 \end{tabular}
 \caption{Principal notation. In Appendix~\ref{app:certificate}, \(k=\F_p\), \(F\) is the \(p\)-power map on coordinates, which is the Frobenius endomorphism of \(R=R_{\bar w}\), and \(x,y\) are classes on \(R\). Some letters also have a local meaning: \(s\) is a root of \(Q_J\) outside \(\F_p\) in Proposition~\ref{prop:sibling-sign}; \(\mu\) is the scaling \((X,Y)\mapsto(\mu^2X,\mu^3Y)\) in its proof and the group law in Appendix~\ref{app:certificate}; \(\iota\) is an isomorphism of curves in that proof and an involution of the labels in Appendix~\ref{app:fano}; \(\delta\) is the arithmetic diagonal class in Appendix~\ref{app:certificate}, and \(\delta_{ij}\) the Kronecker symbol; \(\sigma\) is the element of Lemma~\ref{lem:regular}, \(\sigma_1,\sigma_2\) are local sections in the proof of Lemma~\ref{lem:integral-model}, and \(\sigma_{h,i}\) are the fixed-line sums of Appendix~\ref{app:certificate}. The letter \(\ell_0\) is always the base line; the auxiliary prime of Setup~\ref{setup:propagation} is \(\ell'\), and the basis of invariant forms in Appendix~\ref{app:certificate} is \(\mathsf l_0,\mathsf l_1,\mathsf l_2\). Besides the coefficient prime, \(\ell\) denotes a summation prime in the proof of Lemma~\ref{lem:sieve}, an arbitrary prime in Appendix~\ref{app:fano}, and an element of \(\mathcal L\) in Appendix~\ref{app:certificate}. Besides the transport characters \(\varepsilon_m\), \(\varepsilon\) denotes the sign of the swap relation in Appendix~\ref{app:certificate}. Further local meanings, each confined to the place named: \(F\) is a number field in the theorems and the \(p\)-power map in Appendix~\ref{app:certificate}; \(f\) is the forward map of Section~\ref{subsec:towers}, a rational function in Section~\ref{subsec:families} and Theorem~\ref{thm:relative-intro}, and \(f_{ij}\) are the edge maps; \(G,H\) are the groups of Setup~\ref{setup:global} and the numerator and denominator of \(f\) in Theorem~\ref{thm:relative-intro}; \(v\) is a place in the theorems on curves over number fields and the parameter in the theorems on families \(j=f(v)\); \(w\) is the parameter \(-729/11\) and also a coordinate in Appendix~\ref{app:fano}; \(S\) is a Fano surface and, in Section~\ref{sec:chebotarev}, a finite set of primes; \(c\) is the level of Setup~\ref{setup:global}, and \(c_s\) the integer of Lemma~\ref{lem:cert-degree}; \(P\) is a point, \(P_j\) a polynomial in Section~\ref{sec:twenty-three}, and \(P(E)\) a \(4\)-form in Appendix~\ref{app:certificate}.}
@@ -136,6 +136,17 @@ through the maximal pro-\(\ell\) quotient of \(I\), which is \(\Z_\ell(1)\) as
 gives the isomorphisms over \(L\) and \(L'\), and restriction becomes the
 inclusion \((V_R/T_R)^{G_L}\subset(V_R/T_R)^{G_{L'}}\).
 \end{proof}
+
+If a Frobenius element acts on \(T_\ell(R)\) with eigenvalues \(\alpha\),
+\(\beta\), so that \(\alpha\beta=q\), its eigenvalues on \(T_R\) are
+\begin{equation}\label{eq:frob-eigen}
+ \alpha^{5-i}\beta^iq^{-2}=\alpha^{3-i}\beta^{i-2},\qquad 0\le i\le5 .
+\end{equation}
+By the lemma, \(1\) is not among them, so \(\mathrm{Fr}-1\) is injective on
+\(T_R\), and \(H^1(\F_q,T_R)=T_R/(\mathrm{Fr}-1)T_R\) is finite, of order the
+\(\ell\)-part of \(\det(\mathrm{Fr}-1)=q^{-12}N\), where
+\(N=\prod_{i=0}^5(\alpha^{5-i}\beta^i-q^2)\) is an integer. In particular
+\(H^1(\F_q,T_R)\ne0\) exactly when \(\ell\mid N\).
 
 \begin{lemma}\label{lem:aj}\coverage{absent}\imports{hodge}
 Let \(R\) be an elliptic curve without complex multiplication over a
@@ -256,13 +267,14 @@ along isogenies. It is homologically trivial with
 defines \(\bar X_{\bar t}\) at a good residue:
 
 \begin{definition}\label{def:good-residue}
-Let \(p\ge5\), \(p\ne7\). A residue \(\bar w\in\F_p\) is \emph{good} if
+Let \(p\ge5\) be a prime. A residue \(\bar w\in\F_p\) is \emph{good} if
 \(\bar w(\bar w+27)(\bar w-5)(\bar w+3)\ne0\) and, for both roots
 \(\pm\bar s\) of \(X^2-\bar w\) in \(\F_{p^2}\): \(\bar s\ne1\),
 \(\mu=\theta^2+3\theta+9\ne0\) for \(\theta=6/(\bar s-1)\), the cubic
 \(\mathcal V_{\bar s}\) over \(k_{\bar w}=\F_p(\bar s)\) is smooth,
 \(\Phi_{\bar s}\) is separable, and the incidence open of the Fano surface
-of \(\mathcal V_{\bar s}\) over \(k_{\bar w}\) is nonempty. The markings
+of \(\mathcal V_{\bar s}\) over \(k_{\bar w}\) is nonempty, as a scheme; it
+need not have a \(k_{\bar w}\)-rational point. The markings
 \(\pm\bar s\) are \emph{rational} if \(\bar w\) is a square in \(\F_p\) and
 \emph{conjugate} otherwise, when \(k_{\bar w}=\F_{p^2}\) and the Frobenius
 of \(\F_{p^2}\) exchanges them. For a good residue, \(f_{45}\) on the
@@ -316,8 +328,8 @@ change. Then \(\cl(Y)=\operatorname{inf}\cl(\overline Y)\) in
 \end{proposition}
 \begin{proof}
 The statement and its proof are those of~\cite[Proposition~3.7]{RuddTower}.
-Fix \(\Lambda=\Z/\ell^\mu\); all groups below are finite, so the statement
-for \(\Z_\ell\)-coefficients follows by passing to the limit over \(\mu\).
+Fix \(\Lambda=\Z/\ell^e\); all groups below are finite, so the statement
+for \(\Z_\ell\)-coefficients follows by passing to the limit over \(e\).
 Put \(X=\mathcal R^5\), smooth and projective over
 \(S=\operatorname{Spec}\mathcal O\) of relative dimension five, and write
 \(X_K,X_k\) for its fibres.
@@ -402,8 +414,9 @@ In particular \(\loc_{23}\cl(B)\ne0\).
 The local group is a plane. Frobenius at \(23\) acts on \(T_7(E_0)/7\)
 with characteristic polynomial \(X^2-3X+23\equiv(X-1)(X-2)\pmod7\), and
 the cyclotomic character takes the value \(23\equiv2\); so on
-\(\Sym^5T_7(E_0)(-2)/7\) its eigenvalues are \(2^{i+1}\),
-\(0\le i\le5\), that is \(2,4,1,2,4,1\), and
+\(\Sym^5T_7(E_0)(-2)/7\) its eigenvalues are
+\(\alpha^{3-i}\beta^{i-2}=2^{i-2}=2^{i+1}\), \(0\le i\le5\), by~\eqref{eq:frob-eigen}
+with \(\alpha=1\), \(\beta=2\), that is \(2,4,1,2,4,1\), and
 \(H^1(\F_{23},T_{E_0}/7T_{E_0})\), the coinvariants, has dimension two,
 spanned by the coordinates \(i=2\) and \(i=5\). These are the indices
 of~\cite[Remark~3.6]{RuddSelmer}, for the monomials \(e_1^{5-i}e_2^i\) in

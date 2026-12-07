@@ -412,6 +412,14 @@ attached file (search snippet); the Google Books API returned 429; a web search 
 Outcome: could not access; licenses nothing; carried forward as an open gap, and the manuscript
 says the theorem is cited without a pinpoint checked against the original.
 
+**Collino, LNM 947: further attempt (7 December 2026).** The shared literature cache holds no copy
+(`litcache.py list`: no Collino key; the Beauville entry `web:beauville-Pi1` is the only route).
+`https://link.springer.com/content/pdf/10.1007/BFb0093589.pdf` and the chapter page returned an
+HTML "Client Challenge" page, not a PDF; OpenAlex (`doi:10.1007/BFb0093589`) records the work as
+closed access (`oa_status: closed`, no repository full text, no PDF location); the zbMATH API record
+Zbl 0492.14031 carries the title only, with no review text. Outcome unchanged: could not access;
+read depth of Collino's paper remains none, and Beauville §3 (full text, p. 45) is the only route.
+
 Still unchecked after this pass: Collino's original; Clemens–Griffiths Theorem 12.37's diagram on
 the page image, and Lemma 3.4, (3.7), Lemma 10.2 and Theorem 11.19 on page images (OCR text only);
 the Altman–Kleiman blanket hypotheses on the page image and the proofs of (3.3) and (4.2) beyond
