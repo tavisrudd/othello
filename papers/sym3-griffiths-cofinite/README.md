@@ -2,6 +2,8 @@
 
 Tavis Rudd · December 2026
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24956772-blue.svg)](https://doi.org/10.5281/zenodo.24956772)
+
 [Manuscript (PDF)](sym3_griffiths_cofinite.pdf) · [TeX source](sym3_griffiths_cofinite.tex) · [Verification guide](verification/README.md)
 
 **We prove that for every integer $`d \ge 1`$, and for all but finitely many $`j`$-invariants of degree at most $`d`$ over ℚ, every elliptic curve $`E`$ with that invariant has an infinite-dimensional rational Griffiths group of one-cycles $`\mathrm{Griff}^1(E^3_{\overline{\mathbf Q}})\otimes\mathbf Q`$. We also prove this for the explicit rational invariant $`j=13027640977/21609=2353^3/(3^2\cdot 7^4)`$.**
@@ -35,7 +37,8 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants*, December 2026.
+Tavis Rudd, *Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants*, December 2026, DOI
+[10.5281/zenodo.24956772](https://doi.org/10.5281/zenodo.24956772).
 
 ## License
 
