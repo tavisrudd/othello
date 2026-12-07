@@ -1,0 +1,8 @@
+H order 252 index 8 genus 
+0 meets C7 true contains diag(1,-1)-class true structure C6 x (C7 : C6)
+H order 96 index 21 genus 
+0 meets C7 true contains diag(1,-1)-class true structure C3 x QD32
+H order 72 index 28 genus 
+0 meets C7 true contains diag(1,-1)-class true structure C3 x ((C6 x C2) : C2)
+level 3: N_s(3) order 8 index 6 genus 0 orbits on P^1(F_3) [ 2, 2 ]
+done
