@@ -50,6 +50,7 @@
 - [2026-12-06 Sun 20:39] [[file:../C1379/index.org][C1379]] — Conjugate markings, certificate (47,40), j = 1728-3v^2 classes; cold read 1 (Fable) minor revision answered (response-1.md); exported as sym5-griffiths-density v0.5.0 (mirror 35fed11, tag local); summary 295dbce
 - [2026-12-06 Sun 22:07] [[file:../C1381/index.org][C1381]] — Theorem C: own-parameter certificates via Galois image; exceptional set finite outside X_s^+(3), X_0(7), X_s^+(7), X_ns^+(7) (report.md, repairs.md 6ed0073b6); Fable red team + repair check: no blocking defect; conditional on C1377 torsor imports (C1383); paper C1384
 - [2026-12-06 Sun 23:07] [[file:../C1383/index.org][C1383]] — Torsor proved (family class, specialization, monodromy V⋊SL2(F7), local classes, genera); gap 1 closed; exceptional-set theorem: surjective mod-7, exceptions finite ∪ j(X0(7)), j(Xs+(7)), j(Xns+(7)); gaps 2-3 open; regulator-prime route viable. Red team + repair check passed.
+- [2026-12-06 Sun 23:34] [[file:../C1382/index.org][C1382]] — Propagation of (47,40), relative density one for j=f(v), j=1728-dv^2 (local-square conditions), proof map, shorter abstract, tower imports reproduced, fixed-line data published; red team + cold reads 1-2 (minor revision) answered; exported sym5-griffiths-density v0.6.0 (mirror 40ab6a8, tag local), summary 72003b8. Sage recomputation: C1385.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1382
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Astra review of v0.4.0/v0.5.0 (pasted by Tavis 2026-12-06); paper open problem 1
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-06 Sun 20:51]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+- Card state STARTED → DONE [2026-12-06 Sun 23:34]
+  Note: Propagation of (47,40), relative density one for j=f(v), j=1728-dv^2 (local-square conditions), proof map, shorter abstract, tower imports reproduced, fixed-line data published; red team + cold reads 1-2 (minor revision) answered; exported sym5-griffiths-density v0.6.0 (mirror 40ab6a8, tag local), summary 72003b8. Sage recomputation: C1385.
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
@@ -47,10 +51,15 @@ relative amplification statement for j = f(v) only as far as proved;
 blocking defect, export v0.6.0 after Tavis's go-ahead. Paper edits conflict
 with C1380 (same paper): run one at a time.
 
-* TODO sym5-griffiths-density: Chebotarev propagation of the certificate (47,40); density one inside j = 1728 - 3v^2; relative amplification for rational families j = f(v)
+* DONE sym5-griffiths-density: Chebotarev propagation of the certificate (47,40); density one inside j = 1728 - 3v^2; relative amplification for rational families j = f(v)
 :PROPERTIES:
 :ID: org:01a24e9c-b408-735e-8fdf-382d64cd375e
 :ADDED: [2026-12-06 Sun 20:47]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-06 Sun 23:34] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
 
 Work as defined under Scope and gate above; the stopping condition is that gate.
