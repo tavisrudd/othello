@@ -41,7 +41,7 @@ coset, proposition + registered evidence for (47,40)); explicit theorem extended
 to the j = 1728 - 3v^2 family as far as proved; gates pass; fresh Fable cold read
 with no blocking defect; export after Tavis's go-ahead.
 
-* DONE sym5-griffiths-density: add conjugate-marking certificates (extended good residue, conjugate return lemma, Appendix C for general p, certificate (47,40)); then cold read
+* STARTED sym5-griffiths-density: add conjugate-marking certificates (extended good residue, conjugate return lemma, Appendix C for general p, certificate (47,40)); then cold read
 :PROPERTIES:
 :ID: org:01a24e21-38ff-7524-bcb9-60c18f91da1c
 :ADDED: [2026-12-06 Sun 18:32]
@@ -50,6 +50,9 @@ with no blocking defect; export after Tavis's go-ahead.
 - State "DONE"       from "TODO" [2026-12-06 Sun 19:42] \\
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966/agent:a4564756048a3fd23
+- State "STARTED"       from "DONE" [2026-12-06 Sun 19:44] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
 
 Start in a new supervisor session (Tavis 2026-12-06).
