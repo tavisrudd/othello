@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1379
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1378 audit (62886ef2a); Tavis 2026-12-06: next session, after v0.4.0 release
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-06 Sun 19:03]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+- Card state STARTED → DONE [2026-12-06 Sun 20:39]
+  Note: Conjugate markings, certificate (47,40), j = 1728-3v^2 classes; cold read 1 (Fable) minor revision answered (response-1.md); exported as sym5-griffiths-density v0.5.0 (mirror 35fed11, tag local); summary 295dbce
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
@@ -41,7 +45,7 @@ coset, proposition + registered evidence for (47,40)); explicit theorem extended
 to the j = 1728 - 3v^2 family as far as proved; gates pass; fresh Fable cold read
 with no blocking defect; export after Tavis's go-ahead.
 
-* STARTED sym5-griffiths-density: add conjugate-marking certificates (extended good residue, conjugate return lemma, Appendix C for general p, certificate (47,40)); then cold read
+* DONE sym5-griffiths-density: add conjugate-marking certificates (extended good residue, conjugate return lemma, Appendix C for general p, certificate (47,40)); then cold read
 :PROPERTIES:
 :ID: org:01a24e21-38ff-7524-bcb9-60c18f91da1c
 :ADDED: [2026-12-06 Sun 18:32]
@@ -51,6 +55,9 @@ with no blocking defect; export after Tavis's go-ahead.
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966/agent:a4564756048a3fd23
 - State "STARTED"       from "DONE" [2026-12-06 Sun 19:44] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
+- State "DONE"       from "STARTED" [2026-12-06 Sun 20:39] \\
   Agent: opus-5.5-medium
   Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:

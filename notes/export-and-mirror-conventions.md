@@ -171,7 +171,15 @@ the minor number: `v0.2.0` for the first DOI release, `v0.3.0` for the next
 lines, the papers index and the portfolio summary always use the
 all-versions (concept) DOI, which resolves to the latest release; never a
 version DOI. Check with `curl -sL https://zenodo.org/api/records/<id>` and
-compare `conceptdoi`. Agents never create tags, releases or deposits.
+compare `conceptdoi`. Since 2026-12-06 (Tavis) the supervisor creates the
+lightweight, unsigned `vX.Y.Z` tag on the mirror commit as part of each export;
+pushing tags, GitHub releases and Zenodo deposits remain the author's.
+
+Before every sync, check that each file listed in a verification
+`SHA256SUMS` is tracked in the authority (`git ls-files --error-unmatch`): the
+repository `.gitignore` drops `papers/**/*.out`, so a manifest-listed `.out`
+can pass the authority's gate from an untracked local copy and then fail in
+the mirror. Force-add it in the authority first.
 
 ## The portfolio summary
 
