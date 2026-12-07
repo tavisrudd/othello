@@ -102,3 +102,17 @@ New checks are Python stdlib (`checks.py` sections G/L/S, `avoiders.py`) and Sin
 (`identities.sing`). Ergodis was not used: the second route must run in the default replay, whose
 pinned toolchain has no Ergodis library (its routes are optional behind `ERGODIS_RLIB`), and the
 identities are rational-function identities. `avoiders.py` runs in about 30 s.
+
+## Supervisor additions (from `astra-v010.md`)
+
+1. Introduction, key-idea paragraph: three sentences on the integral comparison (local monodromy −1 at
+   t = 5 ⇒ torsion-free group containing η; one nonvanishing at 7 gives c_ℓ ≠ 0 for all large ℓ; why the
+   method escapes the level-7 obstructions by changing ℓ).
+2. `rem:gonality-growth` after `cor:hurwitz-form`: |V_ℓ| ≥ cℓ^r, |H_ℓ| ≤ Cℓ^s, r > s ⇒ gonality ≥
+   const·ℓ^{(r−s)/2} (from the Hurwitz form; a lower bound only); for 𝒯_ℓ, r = 6, s = 3, growth at least
+   ℓ^{3/2}.
+3. Open problem 2: exceptional set ⊂ ⋂ Σ_ℓ over eligible ℓ; joint use of several primes may eliminate
+   rational points without determining each curve's points.
+
+Process note: the supervisor commit 43117fa1f (Astra review) swept in my staged deletion of
+`verification/torsor/local.py` and `local.txt`; the deletions are intended, so nothing to undo.

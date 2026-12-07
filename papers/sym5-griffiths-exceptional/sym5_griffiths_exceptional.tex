@@ -150,7 +150,13 @@ prime costs one thing: that \(c_\ell\ne0\). This is the role of an integral
 Betti class \(\eta\) of the family (Section~\ref{sec:integral}): it has
 infinite order because its reduction modulo \(7\) is the nonzero class
 \(c_7\), so its reduction modulo \(\ell\) is nonzero for all but finitely
-many \(\ell\). The finitely many bad primes are not computed, which is
+many \(\ell\). The step from \(7\) to all large \(\ell\) costs no further
+computation: the local monodromy at \(t=5\) acts by \(-1\), so the group
+containing \(\eta\) is torsion-free, and the single nonvanishing at \(7\)
+gives \(c_\ell\ne0\) for every \(\ell\) outside a finite set. This is why the
+method escapes the level-\(7\) obstructions of Theorem~\ref{thm:main-seven} by
+changing the coefficient prime, rather than classifying their rational points.
+The finitely many bad primes are not computed, which is
 the second source of ineffectivity besides Faltings' theorem.
 
 \subsection{Strategy and trust boundary}
@@ -285,6 +291,10 @@ two problems address these; the last two concern the scope of the method.
   exceptional set have genus at least \(99\) at level \(3\) and gonality at
   least \(10\) at level \(\ell\); Faltings' theorem gives no bound on their
   points. Which rational \(j\) outside the CM values are exceptional, if any?
+  The exceptional set lies in the intersection of the sets \(\Sigma_\ell\) over all
+  eligible \(\ell\) (Remark~\ref{rem:ell-independence}); using several coefficient
+  primes jointly may eliminate rational points without determining the points
+  of each covering curve.
   Whether the classification of \(3\)-adic images of
   Rouse, Sutherland and Zureick-Brown~\cite{RSZB} excludes some rows of
   Theorem~\ref{thm:avoiders} is not examined here.
