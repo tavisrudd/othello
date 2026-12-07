@@ -30,7 +30,7 @@
 \title{Balanced Cuts of Conference Matrices:\\
 Squared-Spectrum Rigidity and Hermitian Holonomy}
 \author{Tavis Rudd}
-\date{August 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -65,13 +65,20 @@ minimal-degree orientation-covariant polynomial.
 
 \section{Introduction}
 
-Let \(K\) be a real input--output block of a linear one-particle transfer.
-Without port frames, its singular values are intrinsic.  Orienting the two
-port spaces turns the top exterior map into the signed determinant.  Fixing
-ordered phase-calibrated frames then exposes matrix-dependent amplitudes,
-including bosonic collision-free permanents.  These are different levels of
-information, not three notations for the same observable;
-Figure~\ref{fig:observable-hierarchy} records the hierarchy.
+Every three-against-three cut of a real symmetric \(6\times6\) conference
+matrix \(C\) has the same normalized squared singular spectrum:
+for \(R=C[Y,Y^c]\), the eigenvalues of \(RR^{\mathsf T}/5\) are
+\(1/5,4/5,4/5\).  Order six is the unique nontrivial symmetric conference
+order with cut-independent spectrum.  In the Hermitian case of order six,
+the squared real part of the phase product around a triangle parametrizes
+the Pareto frontier of the three degree-three exchange sectors.  Its average
+deficit from one controls the Frobenius distance to the real switching class.
+
+What can a six-mode interferometer distinguish when all balanced cuts have
+the same spectrum?  An unframed transfer \(K\) retains its singular values.
+Orienting the ports also determines the sign of a nonzero determinant;
+ordered phase-calibrated frames expose amplitudes such as the bosonic
+collision-free permanent (Figure~\ref{fig:observable-hierarchy}).
 
 \begin{figure}[t]
 \centering
@@ -111,34 +118,21 @@ as the permanent.}
 \label{fig:observable-hierarchy}
 \end{figure}
 
-We study a six-mode transfer obtained from a real symmetric conference
-matrix \(C\) of order six, so that
-\[
- C^{\mathsf T}=C,\qquad C_{ii}=0,\qquad C_{ij}\in\{\pm1\},
- \qquad C^2=5I.
-\]
-The two eigenspaces of \(C\), with eigenvalues \(\pm\sqrt5\), both have
-dimension three.  A diagonal path control couples them through a
-three-by-three block \(K\).  Six coherently marked conference matrices produce
-six such blocks.  The Clebsch source papers construct this conference family from
-the regular six-point two-graph and identify its determinants with the six
-classical Joubert coordinates on the Segre cubic
-\cite{ClebschI,ClebschIII}.  We ask what this transfer retains under
-symmetric and antisymmetric exchange, how a calibrated apparatus reads its
-marked determinant signs, and where a photonic realization stops.  We use
-\emph{conference interferometer} for the operational realization.
+In the real six-mode conference interferometer, \(C\) has zero diagonal,
+off-diagonal entries \(\pm1\), and \(C^2=5I\).  Diagonal path control
+couples its two three-dimensional eigenspaces through \(K\).  The six
+coherently marked conference matrices of the regular six-point two-graph
+give six such blocks, whose determinants are the classical Joubert
+coordinates on the Segre cubic \cite{ClebschI,ClebschIII}.
 
-Three reductions organize the argument.  First, the left--right orbit theorem
-identifies what survives unframed and oriented port gauges and forces the
-determinant as the minimal orientation carrier.  Second, a conference block
-identity turns balanced exchange spectra into cross-Gram spectra; it yields
-the all-order classification and supplies the endpoint data for the
-continuous-control optimum.  Third, triangle holonomy becomes the sole moving
-coordinate in the Hermitian
-order-six problem.  A pentagon parity obstruction and a Pfaffian-square
-obstruction force the rigid endpoint, while sign rounding turns the same
-holonomy defect into a local metric estimate.  These arguments use neither a
-classification of the Hermitian family nor a finite census.
+The left--right orbit theorem identifies the determinant as the
+minimal-degree orientation carrier.  A conference block identity reduces
+balanced exchange spectra to cross-Gram spectra, giving the all-order
+classification and the endpoint data for continuous-control optimization.
+In the Hermitian case, pentagon parity and a Pfaffian-square obstruction
+force the rigid endpoint; rounding phases to signs gives a local distance
+bound.  These arguments use neither a classification of the Hermitian
+family nor a finite census.
 
 The mechanism is the determinant line.  The conference data determine the two
 three-dimensional port spaces but not ordered orthonormal frames inside them.

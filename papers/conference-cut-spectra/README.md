@@ -1,45 +1,34 @@
 # Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
 
-**Paper alias:** `conference-cut-spectra`
+Tavis Rudd · December 2026
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747)
 
-[Read the paper (PDF).](conference_cut_spectra.pdf)
+[Manuscript (PDF)](conference_cut_spectra.pdf) · [TeX source](conference_cut_spectra.tex) · [Verification guide](verification/README.md)
 
-This paper studies the complementary cross-block spectra of balanced cuts in
-symmetric and Hermitian conference matrices. Order six is the unique
-nontrivial symmetric conference order for which the normalized squared
-singular spectrum is independent of the cut. In that order, the twenty
-balanced sign vectors are also the unique maximizers of each degree-three
-Schur sector over the full cube.
+**We prove that every balanced cut of a real symmetric 6 × 6 conference matrix has the same normalized squared singular spectrum {1/5, 4/5, 4/5}, and that order six is the unique nontrivial symmetric conference order with this property.** For the associated transfer, the twenty balanced sign vectors are exactly the maximizers of each degree-three Schur sector over the full control cube.
 
-For Hermitian conference matrices of order six, the conference identities fix
-the first two exchange moments, while squared real triangle holonomy
-parametrizes the complete Pareto frontier of the three degree-three sectors.
-Constancy on balanced cuts characterizes the real switching class, and an
-averaged squared-holonomy defect gives quantitative stability.
+For Hermitian matrices of order six, the first two exchange moments are fixed. The squared real part of the triangle phase product parametrizes the complete Pareto frontier of the three sectors. Constancy of any one sector across balanced cuts characterizes the real symmetric matrices up to diagonal unitary switching and permutation. The average deficit of the squared real triangle holonomy from one bounds the squared Frobenius distance to this class from below globally and from above for small deficits.
 
-The paper also develops a six-mode conference interferometer as an application.
-This is a mathematical and design-limit analysis, not a report of a built
-device.
+The six-mode conference interferometer design illustrates what port calibration can reveal. In any real dimension, singular values classify transfers with unframed ports. For invertible transfers, orienting the ports also determines the determinant sign. Up to scale, the determinant is the unique polynomial of least degree that transforms by the orientation character. Ordered phase-calibrated frames expose amplitudes such as the permanent. Direct three-fermion emulation requires three identical transfer copies and an external totally antisymmetric three-qutrit state.
 
-## Reproducing the results
+## Verification
 
-The repository includes the manuscript, verification programs, and compact
-certificates for its computational claims. Run the full check with:
-
-```sh
-make check
-```
-
-See `verification/README.md` for the verification map and the scope of each
-check.
+Run `make check` to rebuild the PDF, check the finite and symbolic certificates, and replay the exchange-sector and optical calculations. The general rigidity and stability results are proved in the manuscript.
 
 ## AI assistance
 
 This project was developed with extensive assistance from OpenAI Codex and
-Anthropic Claude. Under the author's direction, the systems assisted with proof
-exploration, literature research, exact computation, verification, and
-manuscript drafting and revision. The author checked the resulting arguments,
-computations, code, and cited sources, reviewed and edited all AI-assisted
-material, and assumes responsibility for all content.
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+## Citation
+
+Tavis Rudd, *Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*, December 2026. [DOI: 10.5281/zenodo.21766747](https://doi.org/10.5281/zenodo.21766747).
+
+## License
+
+Creative Commons Attribution 4.0 International. [License text](LICENSE)
