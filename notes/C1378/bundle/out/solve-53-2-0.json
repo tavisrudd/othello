@@ -1,0 +1,24 @@
+{
+ "D": [
+  5,
+  3,
+  3
+ ],
+ "D_in_span": true,
+ "N": 6,
+ "b_nonzero": 210,
+ "conjugation_conflicts": 0,
+ "consistent": true,
+ "dim_L": 3,
+ "equations": 300,
+ "l_S": [
+  3,
+  2,
+  2
+ ],
+ "neg": 0,
+ "p": 53,
+ "rank_m": 3,
+ "t": 2,
+ "theta_over_gamma2": 2
+}

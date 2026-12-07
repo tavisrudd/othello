@@ -1,0 +1,65 @@
+// C1378: smoothness of the cubic threefold V_s over the algebraic closure, by a standard
+// basis of the five partial derivatives (smooth iff the affine cone of the singular locus
+// is the origin, i.e. dim = 0).  Independent of the SymPy route of notes/C1377/conjugate.
+// Orbit O of triples of labels: computed in la.py / conjcert.gp (A_5-orbit of {0,1,2}).
+proc cubic(number th)
+{
+  poly x5 = -(x(0)+x(1)+x(2)+x(3)+x(4));
+  list v = x(0),x(1),x(2),x(3),x(4),x5;
+  intmat O[10][3] = 0,1,2, 0,1,3, 0,2,4, 0,3,5, 0,4,5, 1,2,5, 1,3,4, 1,4,5, 2,3,4, 2,3,5;
+  poly F = 0; int i;
+  for (i=1; i<=6; i++) { F = F + v[i]^3; }
+  for (i=1; i<=10; i++) { F = F + th*v[O[i,1]+1]*v[O[i,2]+1]*v[O[i,3]+1]; }
+  return(F);
+}
+proc conj_smooth(int p, int t)
+{
+  ring r = (p,a),(x(0..4)),dp; minpoly = a2-t;
+  number th = 6/(a-1);
+  ideal G = std(jacob(cubic(th)));
+  return(dim(G)==0);
+}
+proc rat_smooth(int p, int s)
+{
+  ring r = p,(x(0..4)),dp;
+  number th = number(6)/number(s-1);
+  ideal G = std(jacob(cubic(th)));
+  return(dim(G)==0);
+}
+proc nonsq(int t, int p)
+{
+  int c;
+  for (c=1; c<p; c++) { if ((c*c-t) mod p == 0) { return(0); } }
+  return(1);
+}
+// conjugate residues of the audit, and every candidate of candidates.txt
+intmat C[40][2] = 41,3, 41,12, 41,15, 41,24, 41,27, 41,30, 47,10, 47,23, 47,29, 47,30, 47,31, 47,40, 47,43,
+  53,2, 53,14, 53,20, 53,35, 83,2, 83,6, 83,20, 83,24, 83,46, 83,74, 83,79, 89,6, 89,19, 89,37, 89,56,
+  89,61, 89,63, 89,74, 101,7, 101,50, 101,90, 101,99, 107,6, 107,21, 107,32, 107,59, 107,63;
+int i;
+for (i=1; i<=40; i++) { print("conjugate " + string(C[i,1]) + " " + string(C[i,2]) + " smooth=" + string(conj_smooth(C[i,1],C[i,2]))); }
+// controls: the certified markings at 23, and for small primes the list of all singular members
+print("rational 23 3 smooth=" + string(rat_smooth(23,3)));
+print("rational 23 20 smooth=" + string(rat_smooth(23,20)));
+intvec PR = 11,13,17,19,23,29,31,37,41,43,47;
+int j; int s; int t; string bad;
+for (j=1; j<=size(PR); j++)
+{
+  bad = "";
+  for (s=0; s<PR[j]; s++)
+  {
+    if (s != 1) { if (rat_smooth(PR[j],s)==0) { t = (s*s) mod PR[j]; bad = bad + " s=" + string(s) + "(t=" + string(t) + ")"; } }
+  }
+  print("singular members with s in F_" + string(PR[j]) + ":" + bad);
+}
+// all non-square t: conjugate markings
+for (j=1; j<=size(PR); j++)
+{
+  bad = "";
+  for (t=2; t<PR[j]; t++)
+  {
+    if (nonsq(t,PR[j])) { if (conj_smooth(PR[j],t)==0) { bad = bad + " t=" + string(t); } }
+  }
+  print("singular members with t a non-square of F_" + string(PR[j]) + ":" + bad);
+}
+quit;

@@ -1,0 +1,532 @@
+{
+ "all_ok": true,
+ "certificate_condition_4": {
+  "47-29": false,
+  "47-40": true,
+  "53-2": true,
+  "53-35": true
+ },
+ "certificates": [
+  "47-40",
+  "53-2",
+  "53-35"
+ ],
+ "checks": {
+  "C1377_counts_geometry-11-2": true,
+  "C1377_counts_geometry-17-3": true,
+  "C1377_counts_geometry-23-7": true,
+  "C1377_rows_and_N_reproduced_up_to_chi": true,
+  "L_minus_has_dimension_2_and_D_kills_L_plus": true,
+  "N_is_n1(a-2c)+n2c'": true,
+  "conditions_1_3_5": true,
+  "empirical_N_equals_u(a-c')": true,
+  "empirical_c_equals_kappa_a": true,
+  "fixed_line_counts_equal_lefschetz_numbers": true,
+  "identities": true,
+  "incidence_open_nonempty": true,
+  "l_S_in_L_minus": true,
+  "other_root_same_47_40": true,
+  "row_shapes_forced_by_centralizer_and_swap": true,
+  "rows_have_the_forced_shapes": true,
+  "scalars": true,
+  "sigma_defined_over_k2": true,
+  "smooth_all_candidates": true,
+  "spans": true,
+  "swap_rational_markings": true,
+  "swap_relation_no_failure_on_fixed_lines": true,
+  "swap_separating_pair_in_every_run": true,
+  "systems_consistent_no_conjugation_conflict": true,
+  "triangle_relation_no_failure": true
+ },
+ "comparison_with_C1377": {
+  "47,29,0": {
+   "N_C1377": 0,
+   "N_agrees": true,
+   "N_here": 0,
+   "counts_equal": true,
+   "unit": [
+    5
+   ]
+  },
+  "47,40,0": {
+   "N_C1377": 6,
+   "N_agrees": true,
+   "N_here": 1,
+   "counts_equal": true,
+   "unit": [
+    6
+   ]
+  },
+  "53,2,0": {
+   "N_C1377": 6,
+   "N_agrees": true,
+   "N_here": 6,
+   "counts_equal": true,
+   "unit": [
+    1
+   ]
+  },
+  "53,35,0": {
+   "N_C1377": 2,
+   "N_agrees": true,
+   "N_here": 5,
+   "counts_equal": true,
+   "unit": [
+    6
+   ]
+  }
+ },
+ "row_parameters": [
+  {
+   "N": 1,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 4,
+   "c": 4,
+   "c'": 0,
+   "c_equals_kappa_a": true,
+   "p": 47,
+   "t": 40
+  },
+  {
+   "N": 0,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 0,
+   "c": 0,
+   "c'": 0,
+   "c_equals_kappa_a": true,
+   "p": 41,
+   "t": 3
+  },
+  {
+   "N": 3,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 1,
+   "c": 0,
+   "c'": 5,
+   "c_equals_kappa_a": true,
+   "p": 41,
+   "t": 12
+  },
+  {
+   "N": 5,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 2,
+   "c": 0,
+   "c'": 4,
+   "c_equals_kappa_a": true,
+   "p": 41,
+   "t": 15
+  },
+  {
+   "N": 3,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 5,
+   "c": 0,
+   "c'": 2,
+   "c_equals_kappa_a": true,
+   "p": 41,
+   "t": 24
+  },
+  {
+   "N": 1,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 4,
+   "c": 0,
+   "c'": 3,
+   "c_equals_kappa_a": true,
+   "p": 41,
+   "t": 27
+  },
+  {
+   "N": 4,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 3,
+   "c": 0,
+   "c'": 6,
+   "c_equals_kappa_a": true,
+   "p": 41,
+   "t": 30
+  },
+  {
+   "N": 6,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 0,
+   "c": 0,
+   "c'": 4,
+   "c_equals_kappa_a": true,
+   "p": 47,
+   "t": 10
+  },
+  {
+   "N": 3,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 1,
+   "c": 1,
+   "c'": 3,
+   "c_equals_kappa_a": true,
+   "p": 47,
+   "t": 23
+  },
+  {
+   "N": 0,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 2,
+   "c": 2,
+   "c'": 2,
+   "c_equals_kappa_a": true,
+   "p": 47,
+   "t": 29
+  },
+  {
+   "N": 5,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 3,
+   "c": 3,
+   "c'": 4,
+   "c_equals_kappa_a": true,
+   "p": 47,
+   "t": 30
+  },
+  {
+   "N": 5,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 6,
+   "c": 6,
+   "c'": 0,
+   "c_equals_kappa_a": true,
+   "p": 47,
+   "t": 31
+  },
+  {
+   "N": 1,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 4,
+   "c": 4,
+   "c'": 0,
+   "c_equals_kappa_a": true,
+   "p": 47,
+   "t": 40
+  },
+  {
+   "N": 4,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 6,
+   "c": 6,
+   "c'": 4,
+   "c_equals_kappa_a": true,
+   "p": 47,
+   "t": 43
+  },
+  {
+   "N": 6,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 6,
+   "c": 5,
+   "c'": 3,
+   "c_equals_kappa_a": true,
+   "p": 53,
+   "t": 2
+  },
+  {
+   "N": 0,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 5,
+   "c": 3,
+   "c'": 5,
+   "c_equals_kappa_a": true,
+   "p": 53,
+   "t": 14
+  },
+  {
+   "N": 5,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 4,
+   "c": 1,
+   "c'": 5,
+   "c_equals_kappa_a": true,
+   "p": 53,
+   "t": 20
+  },
+  {
+   "N": 5,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 6,
+   "c": 5,
+   "c'": 0,
+   "c_equals_kappa_a": true,
+   "p": 53,
+   "t": 35
+  },
+  {
+   "N": 2,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 0,
+   "c": 0,
+   "c'": 5,
+   "c_equals_kappa_a": true,
+   "p": 83,
+   "t": 2
+  },
+  {
+   "N": 5,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 4,
+   "c": 0,
+   "c'": 6,
+   "c_equals_kappa_a": true,
+   "p": 83,
+   "t": 6
+  },
+  {
+   "N": 5,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 3,
+   "c": 0,
+   "c'": 5,
+   "c_equals_kappa_a": true,
+   "p": 83,
+   "t": 20
+  },
+  {
+   "N": 0,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 4,
+   "c": 0,
+   "c'": 4,
+   "c_equals_kappa_a": true,
+   "p": 83,
+   "t": 24
+  },
+  {
+   "N": 3,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 5,
+   "c": 0,
+   "c'": 2,
+   "c_equals_kappa_a": true,
+   "p": 83,
+   "t": 46
+  },
+  {
+   "N": 0,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 1,
+   "c": 0,
+   "c'": 1,
+   "c_equals_kappa_a": true,
+   "p": 83,
+   "t": 74
+  },
+  {
+   "N": 1,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 2,
+   "c": 0,
+   "c'": 1,
+   "c_equals_kappa_a": true,
+   "p": 83,
+   "t": 79
+  },
+  {
+   "N": 3,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 3,
+   "c": 3,
+   "c'": 5,
+   "c_equals_kappa_a": true,
+   "p": 89,
+   "t": 6
+  },
+  {
+   "N": 4,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 1,
+   "c": 1,
+   "c'": 6,
+   "c_equals_kappa_a": true,
+   "p": 89,
+   "t": 19
+  },
+  {
+   "N": 2,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 4,
+   "c": 4,
+   "c'": 3,
+   "c_equals_kappa_a": true,
+   "p": 89,
+   "t": 37
+  },
+  {
+   "N": 4,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 0,
+   "c": 0,
+   "c'": 5,
+   "c_equals_kappa_a": true,
+   "p": 89,
+   "t": 56
+  },
+  {
+   "N": 6,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 3,
+   "c": 3,
+   "c'": 0,
+   "c_equals_kappa_a": true,
+   "p": 89,
+   "t": 61
+  },
+  {
+   "N": 1,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 0,
+   "c": 0,
+   "c'": 3,
+   "c_equals_kappa_a": true,
+   "p": 89,
+   "t": 63
+  },
+  {
+   "N": 4,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 5,
+   "c": 5,
+   "c'": 3,
+   "c_equals_kappa_a": true,
+   "p": 89,
+   "t": 74
+  },
+  {
+   "N": 5,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 1,
+   "c": 1,
+   "c'": 3,
+   "c_equals_kappa_a": true,
+   "p": 101,
+   "t": 7
+  },
+  {
+   "N": 0,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 2,
+   "c": 2,
+   "c'": 2,
+   "c_equals_kappa_a": true,
+   "p": 101,
+   "t": 50
+  },
+  {
+   "N": 4,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 1,
+   "c": 1,
+   "c'": 4,
+   "c_equals_kappa_a": true,
+   "p": 101,
+   "t": 90
+  },
+  {
+   "N": 5,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 3,
+   "c": 3,
+   "c'": 5,
+   "c_equals_kappa_a": true,
+   "p": 101,
+   "t": 99
+  },
+  {
+   "N": 4,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 6,
+   "c": 5,
+   "c'": 5,
+   "c_equals_kappa_a": true,
+   "p": 107,
+   "t": 6
+  },
+  {
+   "N": 4,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 3,
+   "c": 6,
+   "c'": 2,
+   "c_equals_kappa_a": true,
+   "p": 107,
+   "t": 21
+  },
+  {
+   "N": 0,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 3,
+   "c": 6,
+   "c'": 3,
+   "c_equals_kappa_a": true,
+   "p": 107,
+   "t": 32
+  },
+  {
+   "N": 0,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 1,
+   "c": 2,
+   "c'": 1,
+   "c_equals_kappa_a": true,
+   "p": 107,
+   "t": 59
+  },
+  {
+   "N": 4,
+   "N_equals_u(a-c')": true,
+   "N_formula_ok": true,
+   "a": 3,
+   "c": 6,
+   "c'": 2,
+   "c_equals_kappa_a": true,
+   "p": 107,
+   "t": 63
+  }
+ ]
+}

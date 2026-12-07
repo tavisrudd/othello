@@ -1,0 +1,285 @@
+{
+ "by_p_mod_7": {
+  "2": {
+   "N_coefficients_(a,c,c')": [
+    1,
+    5,
+    3
+   ],
+   "N_coefficients_note": "valid on the span of parameters_spanned; coefficients of non-pivot parameters are set to 0",
+   "N_is_function_of_(a,c,c')": true,
+   "dim_solutions": 3,
+   "every_solution_has_l_in_L_minus_plus_kernel_of_forms": true,
+   "kernel_of_(a,c,c')_to_b": [
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "parameters_spanned": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "rank_of_(a,c,c')_to_b": 2,
+   "rank_of_forms_on_L_minus": 2
+  },
+  "3": {
+   "N_coefficients_(a,c,c')": [
+    6,
+    2,
+    6
+   ],
+   "N_coefficients_note": "valid on the span of parameters_spanned; coefficients of non-pivot parameters are set to 0",
+   "N_is_function_of_(a,c,c')": true,
+   "dim_solutions": 3,
+   "every_solution_has_l_in_L_minus_plus_kernel_of_forms": true,
+   "kernel_of_(a,c,c')_to_b": [
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "parameters_spanned": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "rank_of_(a,c,c')_to_b": 2,
+   "rank_of_forms_on_L_minus": 2
+  },
+  "4": {
+   "N_coefficients_(a,c,c')": [
+    4,
+    6,
+    5
+   ],
+   "N_coefficients_note": "valid on the span of parameters_spanned; coefficients of non-pivot parameters are set to 0",
+   "N_is_function_of_(a,c,c')": true,
+   "dim_solutions": 3,
+   "every_solution_has_l_in_L_minus_plus_kernel_of_forms": true,
+   "kernel_of_(a,c,c')_to_b": [
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "parameters_spanned": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "rank_of_(a,c,c')_to_b": 2,
+   "rank_of_forms_on_L_minus": 2
+  },
+  "5": {
+   "N_coefficients_(a,c,c')": [
+    5,
+    4,
+    5
+   ],
+   "N_coefficients_note": "valid on the span of parameters_spanned; coefficients of non-pivot parameters are set to 0",
+   "N_is_function_of_(a,c,c')": true,
+   "dim_solutions": 3,
+   "every_solution_has_l_in_L_minus_plus_kernel_of_forms": true,
+   "kernel_of_(a,c,c')_to_b": [
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "parameters_spanned": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "rank_of_(a,c,c')_to_b": 2,
+   "rank_of_forms_on_L_minus": 2
+  },
+  "6": {
+   "N_coefficients_(a,c,c')": [
+    1,
+    5,
+    6
+   ],
+   "N_coefficients_note": "valid on the span of parameters_spanned; coefficients of non-pivot parameters are set to 0",
+   "N_is_function_of_(a,c,c')": true,
+   "dim_solutions": 4,
+   "every_solution_has_l_in_L_minus_plus_kernel_of_forms": false,
+   "kernel_of_(a,c,c')_to_b": [
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "parameters_spanned": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "rank_of_(a,c,c')_to_b": 2,
+   "rank_of_forms_on_L_minus": 2
+  },
+  "D_form_on_L_plus_vanishes": true,
+  "L_minus": [
+   [
+    5,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ],
+  "L_plus": [
+   [
+    0,
+    6,
+    1
+   ]
+  ],
+  "odd_action_on_L": [
+   [
+    6,
+    1,
+    6
+   ],
+   [
+    0,
+    1,
+    5
+   ],
+   [
+    0,
+    0,
+    6
+   ]
+  ]
+ },
+ "row_shapes": {
+  "014532": {
+   "centralizer_solutions": 3,
+   "shape_used": [
+    1,
+    1,
+    2,
+    2,
+    0
+   ],
+   "trace_rows": [
+    [
+     1,
+     1,
+     2,
+     2,
+     0
+    ]
+   ]
+  },
+  "104523": {
+   "centralizer_solutions": 1,
+   "shape_used": [
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   "trace_rows": [
+    [
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "123450": {
+   "centralizer_solutions": 1,
+   "shape_used": [
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "trace_rows": [
+    [
+     1,
+     0,
+     1,
+     0,
+     1
+    ]
+   ]
+  }
+ }
+}

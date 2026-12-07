@@ -1,0 +1,64 @@
+conjugate 41 3 smooth=1
+conjugate 41 12 smooth=1
+conjugate 41 15 smooth=1
+conjugate 41 24 smooth=1
+conjugate 41 27 smooth=1
+conjugate 41 30 smooth=1
+conjugate 47 10 smooth=1
+conjugate 47 23 smooth=1
+conjugate 47 29 smooth=1
+conjugate 47 30 smooth=1
+conjugate 47 31 smooth=1
+conjugate 47 40 smooth=1
+conjugate 47 43 smooth=1
+conjugate 53 2 smooth=1
+conjugate 53 14 smooth=1
+conjugate 53 20 smooth=1
+conjugate 53 35 smooth=1
+conjugate 83 2 smooth=1
+conjugate 83 6 smooth=1
+conjugate 83 20 smooth=1
+conjugate 83 24 smooth=1
+conjugate 83 46 smooth=1
+conjugate 83 74 smooth=1
+conjugate 83 79 smooth=1
+conjugate 89 6 smooth=1
+conjugate 89 19 smooth=1
+conjugate 89 37 smooth=1
+conjugate 89 56 smooth=1
+conjugate 89 61 smooth=1
+conjugate 89 63 smooth=1
+conjugate 89 74 smooth=1
+conjugate 101 7 smooth=1
+conjugate 101 50 smooth=1
+conjugate 101 90 smooth=1
+conjugate 101 99 smooth=1
+conjugate 107 6 smooth=1
+conjugate 107 21 smooth=1
+conjugate 107 32 smooth=1
+conjugate 107 59 smooth=1
+conjugate 107 63 smooth=1
+rational 23 3 smooth=1
+rational 23 20 smooth=1
+singular members with s in F_11: s=0(t=0) s=4(t=5) s=7(t=5)
+singular members with s in F_13: s=0(t=0) s=5(t=12) s=8(t=12)
+singular members with s in F_17: s=0(t=0)
+singular members with s in F_19: s=0(t=0) s=7(t=11) s=9(t=5) s=10(t=5) s=12(t=11)
+singular members with s in F_23: s=0(t=0)
+singular members with s in F_29: s=0(t=0) s=11(t=5) s=18(t=5)
+singular members with s in F_31: s=0(t=0) s=2(t=4) s=6(t=5) s=25(t=5) s=29(t=4)
+singular members with s in F_37: s=0(t=0) s=11(t=10) s=26(t=10)
+singular members with s in F_41: s=0(t=0) s=13(t=5) s=28(t=5)
+singular members with s in F_43: s=0(t=0) s=4(t=16) s=39(t=16)
+singular members with s in F_47: s=0(t=0)
+singular members with t a non-square of F_11: t=6
+singular members with t a non-square of F_13: t=5
+singular members with t a non-square of F_17: t=5 t=7
+singular members with t a non-square of F_19:
+singular members with t a non-square of F_23: t=5 t=19
+singular members with t a non-square of F_29: t=2
+singular members with t a non-square of F_31:
+singular members with t a non-square of F_37: t=5
+singular members with t a non-square of F_41: t=14
+singular members with t a non-square of F_43: t=5
+singular members with t a non-square of F_47: t=5 t=20

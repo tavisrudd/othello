@@ -1,0 +1,61 @@
+{
+ "D": [
+  5,
+  3,
+  3
+ ],
+ "by_p_mod_7": {
+  "2": {
+   "A5": {
+    "D_in_span": true,
+    "rank": 2
+   },
+   "odd_coset": {
+    "D_in_span": true,
+    "rank": 3
+   }
+  },
+  "3": {
+   "A5": {
+    "D_in_span": false,
+    "rank": 2
+   },
+   "odd_coset": {
+    "D_in_span": true,
+    "rank": 3
+   }
+  },
+  "4": {
+   "A5": {
+    "D_in_span": true,
+    "rank": 2
+   },
+   "odd_coset": {
+    "D_in_span": true,
+    "rank": 3
+   }
+  },
+  "5": {
+   "A5": {
+    "D_in_span": false,
+    "rank": 2
+   },
+   "odd_coset": {
+    "D_in_span": true,
+    "rank": 3
+   }
+  },
+  "6": {
+   "A5": {
+    "D_in_span": true,
+    "rank": 3
+   },
+   "odd_coset": {
+    "D_in_span": true,
+    "rank": 2
+   }
+  }
+ },
+ "dim_L": 3,
+ "rank_I0": 45
+}
