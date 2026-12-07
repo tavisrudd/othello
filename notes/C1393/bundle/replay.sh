@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# C1393 replay. Run from ~/src/othello: bash notes/C1393/bundle/replay.sh
+# C1393 replay. Run from any directory: bash replay.sh (or bash notes/C1393/bundle/replay.sh)
 # Regenerates the JSON in a temporary directory, compares it byte for byte
 # with the tracked file, and checks SHA256SUMS.
 set -euo pipefail
-B=notes/C1393/bundle
+B="$(cd "$(dirname "$0")" && pwd)"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 (cd "$B" && sha256sum -c SHA256SUMS)

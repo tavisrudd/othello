@@ -58,6 +58,12 @@ def check_landen():
     conj_ok = sp.simplify(f_sym(-s) - f_sym(s) / (f_sym(s) - 1)) == 0
     # 2-torsion points u = -1 (x = 0) and u = -lam+... (x = lam) map to X = 0:
     # y = 0 there and X = y^2/u^2 = 0, i.e. both go to (0,0) = dual kernel.
+    assert lhs == 0, "shift identity failed"
+    assert velu_ok, "Velu image not on target curve"
+    assert roots_ok, "target quadratic roots mismatch"
+    assert t_new_ok, "new t != f(s)"
+    assert other_ok, "minus s does not invert lambda"
+    assert conj_ok, "f(-s) != f(s)/(f(s)-1)"
     return {
         "shift_identity": lhs == 0,
         "velu_image_on_target": bool(velu_ok),
@@ -80,10 +86,18 @@ def check_norm():
     q_factor = sp.expand((s**2 + s + 1) * (s**2 - s + 1) - (s**4 + s**2 + 1))
     # q(u) with u = s^2 equals s^4+s^2+1; and (4-r)(4-3r)/(1-r) is the norm.
     via_D = sp.simplify((4 - r) * (4 - 3 * r) / (1 - r))
+    norm_ok = sp.simplify(norm - target) == 0
+    via_r_ok = sp.simplify(via_r - target) == 0
+    via_D_ok = sp.simplify(via_D - target) == 0
+    assert norm_ok, "norm identity N(4-t') failed"
+    assert via_r_ok, "norm via r identity failed"
+    assert via_D_ok, "norm via D(r)/(1-r) identity failed"
+    assert one_minus_r == 0, "1-f(s) square identity failed"
+    assert q_factor == 0, "s^4+s^2+1 factorization failed"
     return {
-        "norm_N(4-t')=16(s^4+s^2+1)/(1-s^2)^2": sp.simplify(norm - target) == 0,
-        "norm_equals_(4-r)(3r-4)/(r-1)": sp.simplify(via_r - target) == 0,
-        "norm_equals_D(r)/(1-r)": sp.simplify(via_D - target) == 0,
+        "norm_N(4-t')=16(s^4+s^2+1)/(1-s^2)^2": norm_ok,
+        "norm_equals_(4-r)(3r-4)/(r-1)": via_r_ok,
+        "norm_equals_D(r)/(1-r)": via_D_ok,
         "1-f(s)=((1-s)/(1+s))^2": one_minus_r == 0,
         "s^4+s^2+1=(s^2+s+1)(s^2-s+1)": q_factor == 0,
     }
@@ -109,6 +123,7 @@ def check_isogeny_degree():
     img = S * B
     sol = B.solve_least_squares(img)
     on_W_is_2 = sp.simplify(sol - 2 * sp.eye(3)) == sp.zeros(3, 3)
+    assert on_W_is_2, "(3 + sum double transpositions)|_W != 2"
     return {"(3+sum double transpositions)|_W == 2": bool(on_W_is_2)}
 
 
@@ -248,6 +263,11 @@ def check_residue_graphs(pmax):
             if sq != per or len(per) != (p - 3) // 4:
                 p3_criterion = False
         rows.append([p, len(inf), len(per), len(S), len(per - S)])
+    per_equals_S_all = all(r[4] == 0 for r in rows)
+    assert all_S_in_Per, "S_p not subset of Per_p"
+    assert all_per_squares, "periodic vertex with non-square t or 1-t"
+    assert p3_criterion, "p=3 mod 4 periodic characterization failed"
+    assert per_equals_S_all, "Per_p != S_p for some p"
     return {
         "pmax": pmax,
         "S_p subset Per_p for all p": all_S_in_Per,
@@ -255,7 +275,7 @@ def check_residue_graphs(pmax):
         "p=3 mod 4: Per_p = {t: t,1-t nonzero squares}, size (p-3)/4": p3_criterion,
         "rows[p, #inf, #per, #S, #(per-S)] (first 40)": rows[:40],
         "primes_checked": len(rows),
-        "per_equals_S_all": all(r[4] == 0 for r in rows),
+        "per_equals_S_all": per_equals_S_all,
     }
 
 
@@ -303,6 +323,9 @@ def check_admissible(k):
                     new.append(x)
         frontier = new
     diag4 = {g for g in gamma2 if g[1] % 4 == 0 and g[2] % 4 == 0}
+    assert adm <= diag4, f"admissible not subset of Gamma_diag(4) at k={k}"
+    assert gen == diag4, f"<admissible> != Gamma_diag(4) at k={k}"
+    assert len(gamma2) // len(gen) == 4, f"index of Gamma_diag(4) != 4 at k={k}"
     return {
         "k": k,
         "|Gamma(2)/Gamma(2^k)|": len(gamma2),
@@ -410,6 +433,9 @@ def witness_search(H, pmax):
             w = find_witness(int(jj.p), int(jj.q), tables)
             fam.append([str(t), str(jj), w])
     fam.sort(key=lambda r: (r[0], r[1]))
+    fam_missing = [r for r in fam if r[2] is None]
+    assert found == tested and not missing, f"missing witnesses in box H={H}: {missing[:5]}"
+    assert not fam_missing, f"missing witnesses in conic family: {fam_missing[:5]}"
     return {
         "height_bound_H": H,
         "prime_bound": pmax,
@@ -420,7 +446,7 @@ def witness_search(H, pmax):
         "least_witness_prime_histogram_top": sorted(hist.items())[:15],
         "conic_family_t_on_w^2=D(t)": {
             "count": len(fam),
-            "without_witness": [r for r in fam if r[2] is None],
+            "without_witness": fam_missing,
             "max_witness_prime": max((r[2][0] for r in fam if r[2]), default=0),
         },
     }
@@ -432,8 +458,10 @@ def check_j_minus_1728():
     lam = 1 - t
     J = 256 * (lam**2 - lam + 1) ** 3 / (lam**2 * (lam - 1) ** 2)
     rhs = 64 * (t + 1) ** 2 * (2 * t - 1) ** 2 * (t - 2) ** 2 / (t**2 * (1 - t) ** 2)
+    ok = sp.simplify(J - 1728 - rhs) == 0
+    assert ok, "J(t)-1728 square identity failed"
     return {
-        "J(t)-1728_identity": sp.simplify(J - 1728 - rhs) == 0,
+        "J(t)-1728_identity": ok,
     }
 
 
@@ -484,6 +512,13 @@ def check_t49(pmax=200):
         r = t % p
         if r in per and legendre((4 - r) * (4 - 3 * r), p) == -1:
             wit.append(p)
+    assert j_factored_ok, "j(E'_49) factorization failed"
+    assert j not in CM_J, "j(E'_49) unexpectedly CM"
+    assert iso_ok and a2_minus_4_ok and twist_match_ok, "E47 2-isogeny to E49 failed"
+    assert indep_ok, "square classes -1, -3, 715 not independent"
+    assert unram17_ok, "M ramified at 17"
+    assert v7_t1_ok, "v_7(t1) != 1"
+    assert wit and wit[0] == 19, f"unexpected t49 witness primes: {wit[:5]}"
     return {
         "j(E'_49)": str(j),
         "j_equals_2353^3_over_3^2_7^4": bool(j_factored_ok),

@@ -36,11 +36,8 @@ rational \(j\)-invariants \(j(E)\in\Q\). We further prove that there is a
 finite set \(\Phi\subset\Q\) such that
 \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\) for every
 \(j\in\Q\setminus\Phi\) satisfying one explicit local sign condition, and that
-the set \(\Omega\subset\Q\) where this condition fails is thin; in particular,
-the condition holds whenever neither \(-1\) nor \((4-t_0)(4-3t_0)\) lies in
-\(\langle t_0,1-t_0\rangle K_0^{\times2}\) for a Legendre parameter \(t_0\) of
-\(E\) with \(K_0=\Q(t_0)\), and it holds for every non-CM \(j=a/b\) with
-\(|a|,b\le 60\). For the explicit curve with \(j=13027640977/21609\), we obtain
+the set \(\Omega\subset\Q\) where this condition fails is thin. For the explicit
+curve with \(j=13027640977/21609\), we obtain
 \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\) without ineffective
 specialisation or Serre's open image theorem. The mechanism aligns a periodic
 residue cycle of the Shnidman--Sweeting \(2\)-isogeny tower with a
@@ -59,12 +56,14 @@ suitable primes \(\ell\) \cite[Thm.~0.1]{Schoen2000}. Shnidman and Sweeting
 gave the first examples over \(\Qbar\): they prove
 \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\) for rational Legendre
 parameters \(t\in\Q^\times\) satisfying three arithmetic hypotheses
-\cite[Thm.~13.2]{SS-semistable}, which hold for a density-one set of
+\cite[Thm.~13.2]{SS-semistable}, which they remark hold for a density-one set of
 \(t\in\Q\) ordered by height \cite[Rem.~13.6]{SS-semistable}. Their hypotheses
-require the \(2\)-adic Galois image over \(\Q\) to equal \(\Gamma(2)\) and
-apply to rational Legendre parameters, whose \(j\)-invariants form a thin
-subset of \(\Q\); thus density one in \(t\) gives no density statement on the
-\(j\)-line. We study \(\Griff^1(E^3_{\Qbar})\otimes\Q\) as a function of
+are stated in terms of full \(2\)-adic Galois image \(\Gamma(2)\) over \(\Q\)
+(for the untwisted Legendre model \(E'_t\), Lemma~\ref{lem:kummer} constrains
+the lower-right entry modulo \(4\) to be \(1\), excluding \(-I\) and full
+\(\Gamma(2)\)) and apply to rational Legendre parameters, whose \(j\)-invariants
+form a thin subset of \(\Q\); thus density in \(t\) gives no density statement
+on the \(j\)-line. We study \(\Griff^1(E^3_{\Qbar})\otimes\Q\) as a function of
 \(j\in\Q\).
 
 Throughout, for \(t\in\Qbar\setminus\{0,1\}\) let
@@ -90,10 +89,6 @@ that \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q\ge R\) for every elliptic curve
 \(E\) with \(j(E)\in\Q\setminus\Phi_R\).
 \end{theorem}
 
-\noindent\emph{Status.} Conditional on the imported results listed in
-Section~\ref{sec:imports}. The sets \(\Phi_R\) are ineffective and may grow
-with \(R\); their union is not claimed to be finite.
-
 Under one local sign condition we obtain infinite rank, outside a thin set of
 \(j\in\Q\).
 
@@ -112,10 +107,6 @@ Then \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\) for every elliptic curve
 \textup{(W)} fails for every root \(t_0\) of \(J(t)=j\) is thin.
 \end{theorem}
 
-\noindent\emph{Status.} Conditional on the imported results listed in
-Section~\ref{sec:imports}. The set \(\Phi\) is ineffective. Whether \(\Omega\)
-is finite is open.
-
 At the Schoen--Buhler--Top base point \(t_0=49\) (\(a=t_0-2=47\)), neither
 Cadoret's specialisation theorem nor Serre's open image theorem is needed,
 yielding an explicit rational \(j\)-invariant where hypothesis~(b) of
@@ -127,17 +118,13 @@ Let \(E\) be an elliptic curve over \(\Qbar\) with
 \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\).
 \end{theorem}
 
-\noindent\emph{Status.} Conditional on \cite[Prop.~3.1]{Schoen2000} (and
-\cite[Table~9.2]{BST}), \cite{SS-families,SS-semistable}, \cite{Nori89},
-\cite{Zhang2010}, \cite{Beauville86}, and \cite[IV-23, Lemma~3]{SerreMcGill};
-independent of Cadoret's theorem and of Serre's open image theorem.
+The following consequences give an explicit square-class criterion for
+\textup{(W)} and verify \textup{(W)} on a finite box of rational
+\(j\)-invariants.
 
 \begin{corollary}\label{cor:kummer}
 Let \(W_0=\langle t_0,1-t_0\rangle K_0^{\times2}\subset K_0^\times\). If
 \(-1\notin W_0\) and \(D(t_0)\notin W_0\), then \textup{(W)} holds for \(t_0\).
-If moreover the \(2\)-adic image of \(E'_{t_0}\) over \(K_0\) is
-\(\Gamma(2)=I+2M_2(\Z_2)\), then condition \textup{(S)} of
-Proposition~\ref{prop:S} holds if and only if \(D(t_0)\notin W_0\).
 \end{corollary}
 
 \begin{corollary}\label{cor:box}
@@ -146,19 +133,39 @@ Every non-CM \(j=a/b\in\Q\) with \(|a|\le 60\) and \(1\le b\le 60\) satisfies
 \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\) for each such \(j\notin\Phi\).
 \end{corollary}
 
-Because \(\Phi\) is ineffective, Corollary~\ref{cor:box} certifies no
-individual named \(j\) for infinite rank; it verifies \textup{(W)} on all
-\(4406\) non-CM values in the box.
+\paragraph{Dependencies and effectivity.}
+Theorems~\ref{thm:bounded-rank}, \ref{thm:main}, and~\ref{thm:t49} rely on
+established theorems (Section~\ref{sec:imports}: Schoen \cite[Prop.~3.1]{Schoen2000}
+and Buhler--Schoen--Top \cite[Table~9.2]{BST}, Nori \cite{Nori89}, Beauville
+\cite{Beauville86}, Zhang \cite{Zhang2010}, Serre \cite{SerreMcGill,Serre72,Serre81},
+Mazur \cite{Mazur78}, Faltings, Hilbert, Chebotarev, and Cadoret's
+specialisation theorem \cite[Cor.~4.4.2]{Cadoret}) together with the
+\(S_4\)-quartic Jacobian isogeny, projector, and twist-eigenspace framework of
+the recent preprints \cite{SS-families,SS-semistable}.
+Theorem~\ref{thm:t49} is independent of Cadoret's theorem and of Serre's open
+image theorem. The sets \(\Phi\) and \(\Phi_R\) are ineffective; \(\Phi_R\) may
+grow with \(R\) (their union is not claimed to be finite), whether \(\Omega\) is
+finite is open, and Corollary~\ref{cor:box} certifies no individual named \(j\)
+for infinite rank—it verifies \textup{(W)} on all \(4406\) non-CM values in the
+box.
 
 \begin{remark}\label{rem:extensions}
-Two extensions follow from the same arguments. First, Step~1 of the proof of
-Theorem~\ref{thm:main} shows directly that for every \(d\ge 1\), the class
-\(x_t\) is non-torsion—and hence \(\Griff^1(E'^3_{t,\Qbar})\otimes\Q\ne 0\)—for
-all but finitely many \(t\in\Qbar\) of degree at most \(d\); this settles the
-bounded-degree case of \cite[Conj.~7.1]{SS-families}. Second,
-Theorems~\ref{thm:bounded-rank} and~\ref{thm:main} hold verbatim for algebraic
-\(j\in\Qbar\) of bounded degree \([\Q(j):\Q]\le d\), with \(\Phi\) and
-\(\Phi_R\) depending on \(d\).
+Two bounded-degree extensions follow from the same arguments. First, Step~1 of
+the proof of Theorem~\ref{thm:main} shows directly that for every \(d\ge 1\),
+the class \(x_t\) is non-torsion for all but finitely many \(t\in\Qbar\) of
+degree at most \(d\); excluding also the finitely many CM parameters \(t\) of
+degree at most \(d\), this gives \(\Griff^1(E'^3_{t,\Qbar})\otimes\Q\ne 0\) for
+all but finitely many \(t\in\Qbar\) of degree at most \(d\). This establishes
+the bounded-degree non-vanishing analogue for the \(S_4\)-family \(C_t\)
+(compare \cite[Conj.~7.1]{SS-families}, which is formulated for Hodge-generic
+families; the \(S_4\)-family is not Hodge generic). Second,
+Theorem~\ref{thm:bounded-rank} extends to algebraic \(j\in\Qbar\) of bounded
+degree \([\Q(j):\Q]\le d\), with \(\Phi_R\) depending on \(d\), by replacing the
+degree bound \(6\deg(B^\circ/U)\) in its proof with \(6d\deg(B^\circ/U)\) and
+excluding the finitely many CM \(j\)-invariants of degree at most \(d\). By
+contrast, Theorem~\ref{thm:main} does not extend verbatim to arbitrary bounded
+degree \(d\), since controlling the mod-\(17\) Galois image over fields of
+arbitrary fixed degree is not supplied by Faltings's theorem.
 \end{remark}
 
 \paragraph{Idea.}
@@ -196,7 +203,8 @@ Replacing \(s\) by \(-s\) replaces \(\lambda'\) by \(1/\lambda'\).
 \begin{proof}
 Put \(u=x-1\), so the curve is \(y^2=u(u^2+au+b)\) with \(a=1+t\), \(b=t\).
 V\'elu's formula \(X=y^2/u^2\) gives \(Y^2=X(X^2-2aX+a^2-4b)
-=X(X-(1-s)^2)(X-(1+s)^2)\), and every point of order two maps to \(X=0\).
+=X(X-(1-s)^2)(X-(1+s)^2)\), and both non-kernel points of order two map to
+\(X=0\) (while the kernel point \((1,0)\) maps to the identity).
 Rescaling \(X=(1+s)^2x\) multiplies the equation by \((1+s)^6\), a square.
 \end{proof}
 
@@ -257,10 +265,25 @@ Frobenius, with eigenvectors \(v_0,v_1\) lifting \((P_0,P_1)\). The quotient by
 again split by eigenvectors with distinct eigenvalues; its point \(v_0/2\) is
 the dual kernel and \(v_1/4\) generates the eigenline continuation. By
 Lemma~\ref{lem:landen} one sign of \(s\) places these at \(x=0\) and \(x=1\),
-so the step defines a map \(F:S_p\to S_p\) along edges of \(\Gamma_p\). The map
-\(F\) is injective: the previous curve is the quotient by the point at \(x=0\),
-and its point at \(x=0\) is the reduction of the other eigenline. An injective
-self-map of a finite set is a permutation.
+so the step defines a map \(F:S_p\to S_p\) along edges of \(\Gamma_p\).
+
+To see that \(F\) is injective, let \(t'=F(t)\in S_p\), with labeled
+\(2\)-torsion points \(P'_0=(0,0)\), \(P'_1=(1,0)\) on \(E'_{t'}\). Because
+Frobenius on \(T_2E'_{t'}\) is admissible, it has unique eigenlines
+\(\Z_2w_0,\Z_2w_1\subset T_2E'_{t'}\) reducing to \(\langle P'_0\rangle\) and
+\(\langle P'_1\rangle\) modulo \(2\) (namely \(w_0=v_0\) and \(w_1=v_1/2\)).
+The dual isogeny \(\widehat\phi:E'_{t'}\to E'_t\) has kernel
+\(\langle P'_0\rangle\), so \(E'_t\) is canonically identified with
+\(E'_{t'}/\langle P'_0\rangle\), whose Tate module is
+\(\Z_2\tfrac{w_0}{2}\oplus\Z_2w_1=\tfrac12 T_2E'_t\). Under this
+identification, the two original labeled \(2\)-torsion points of \(E'_t\) are
+uniquely recovered from \(t'\): \(P_1\) is the kernel of the dual of
+\(\widehat\phi\) (the reduction of \(\Z_2w_1\)), while \(P_0\) is the reduction
+modulo \(2\) of the unique complementary eigenline \(\Z_2\tfrac{w_0}{2}\). Since
+the unique automorphism of \(\Pone\) sending the \(x\)-coordinates of
+\((P_0,P_1,\infty)\) to \((0,1,\infty)\) determines the Legendre parameter
+\(\lambda=x(P_0+P_1)\), hence \(t=1-\lambda\), the map \(F\) is injective. An
+injective self-map of a finite set is a permutation.
 \end{proof}
 
 \begin{lemma}\label{lem:kummer}
@@ -316,15 +339,7 @@ neighbourhood of \(\sigma\) in \(\Gamma(2)\) and acts as \(-1\) on
 If \(-1,D(t_0)\notin W_0\), the characters \(\chi_{-1},\chi_{t_0},
 \chi_{1-t_0},\chi_{D(t_0)}\) admit \(\sigma\in G_{K_0}\) with values
 \(-1,1,1,-1\); Lemmas~\ref{lem:kummer} and~\ref{lem:hensel}(i) make \(\sigma\)
-admissible, and Proposition~\ref{prop:S} gives \textup{(W)}. For the second
-claim of Corollary~\ref{cor:kummer}, admissible matrices lie in
-\(\Gamma_{\mathrm{diag}}(4)=\{g\in\Gamma(2):g_{12}\equiv g_{21}\equiv0\bmod4\}\)
-(conjugating a diagonal matrix by \(I+2Y\) changes it by \(2[Y,\cdot]\equiv0\)
-modulo \(4\)) and generate it (diagonal matrices with distinct eigenvalues and
-elementary matrices with off-diagonal entry in \(4\Z_2\) are products of
-admissible ones, and \(\Gamma_{\mathrm{diag}}(4)\) has an \(LDU\)
-decomposition). Its two quadratic characters in \(\Gamma(2)\) are
-\(\chi_{t_0}\) and \(\chi_{1-t_0}\) by Lemma~\ref{lem:kummer}.
+admissible, and Proposition~\ref{prop:S} gives \textup{(W)}.
 
 For the thinness of \(\Omega\) in Theorem~\ref{thm:main}, observe that over
 \(\Q(t)\) the four classes \(-1,t,1-t,D(t)=(4-t)(4-3t)\) are independent in
@@ -334,13 +349,27 @@ valuations at \(t=0,1,4\) force \(b=c=d=0\), and \(-1\notin\Q^{\times2}\)
 forces \(a=0\). Thus \(M=\Q(t)(\sqrt{-1},\sqrt{t},\sqrt{1-t},\sqrt{D(t)})\)
 has degree \(16\) over \(\Q(t)\). Let \(\widetilde M/\Q(j)\) be the Galois
 closure of \(M/\Q(j)\), where \(j=J(t)\). By Hilbert's irreducibility theorem,
-outside a thin set \(\Sigma\subset\Q\) the specialisation of \(\widetilde M\)
-at \(j\in\Q\setminus\Sigma\) remains a field with the same Galois group, so for
-any root \(t_0\) of \(J(t)=j\) the four classes \(-1,t_0,1-t_0,D(t_0)\) remain
-independent in \(K_0^\times/K_0^{\times2}\). By the first part of
-Corollary~\ref{cor:kummer}, \textup{(W)} holds for \(t_0\); hence
-\(\Omega\subset\Sigma\) is thin.
+there is a thin set \(\Sigma\subset\Q\)—which we enlarge to include the finite
+set of branch and bad-specialisation values of \(\widetilde M/\Q(j)\), in
+particular \(0\), \(1728\), and \(J(4),J(4/3)\)—such that for every
+\(j\in\Q\setminus\Sigma\), the specialisation of \(\widetilde M\) at \(j\)
+remains a field with the same Galois group and every root \(t_0\) of \(J(t)=j\)
+satisfies \(t_0\notin\{0,1,4,4/3\}\). For such \(j\) and any root \(t_0\) of
+\(J(t)=j\), the four classes \(-1,t_0,1-t_0,D(t_0)\) remain independent in
+\(K_0^\times/K_0^{\times2}\). By Corollary~\ref{cor:kummer}, \textup{(W)} holds
+for \(t_0\); hence \(\Omega\subset\Sigma\) is thin.
 \end{proof}
+
+\begin{remark}\label{rem:gamma-diag}
+In \(\Gamma(2)\), every admissible matrix lies in the index-\(4\) subgroup
+\(\Gamma_{\mathrm{diag}}(4)=\{g\in\Gamma(2):g_{12}\equiv g_{21}\equiv0\bmod4\}\)
+(conjugating a diagonal matrix by \(I+2Y\) changes it by \(2[Y,\cdot]\equiv0\)
+modulo \(4\)), and admissible matrices generate \(\Gamma_{\mathrm{diag}}(4)\)
+(via its \(LDU\) decomposition). The quotient
+\(\Gamma(2)/\Gamma_{\mathrm{diag}}(4)\cong(\Z/2\Z)^2\) has two independent
+quadratic characters (and three non-trivial ones), realised on the Galois image
+by \(\chi_{t_0}\) and \(\chi_{1-t_0}\) via Lemma~\ref{lem:kummer}.
+\end{remark}
 
 \begin{remark}\label{rem:1728-family}
 The identity
@@ -355,13 +384,15 @@ infinite family \(j=1728-v^2\) (\(v\in\Q^\times\)), every root \(t_0\) of
 
 Fix \(\ell=17\). For a field \(K\subset\Qbar\) and \(t\in K\setminus\{0,1,4\}\),
 let \(\omega\in\Qbar\) be a primitive cube root of unity, let
-\(P_1=[\omega:\omega^2:1]\) and \(P_2=[\omega^2:\omega:1]\) on \(C_t\), and put
-\(e_0=\tfrac12(P_1+P_2)\). Let \(\Delta_{e_0}(C_t)\subset C_t^3\) be the
-Gross--Kudla--Schoen modified diagonal cycle based at \(e_0\), and let \(x_t\)
-be the image of \(\AJ_\ell(4\Delta_{e_0}(C_t))\) in
-\(H^1(K,\Sym^3T_\ell E_t(-1))\), the \(S_4\)-invariant summand
-\cite[Lemma~5.3]{SS-families}; the projector onto this summand has denominator
-dividing \(144\).
+\(Q_1=[\omega:\omega^2:1]\) and \(Q_2=[\omega^2:\omega:1]\) on \(C_t\), and put
+\(e_0=\tfrac12(Q_1+Q_2)\in\mathrm{Pic}^1(C_t)\otimes\Q\), a \(G_K\)-invariant
+rational divisor class of degree \(1\). Let
+\(\Delta_{e_0}(C_t)\in\mathrm{CH}_1(C_t^3)\otimes\Q\) be the
+Gross--Kudla--Schoen modified diagonal cycle based at \(e_0\) (with denominator
+dividing \(4\), so \(4\Delta_{e_0}(C_t)\) is integral), and let \(x_t\) be the
+image of \(\AJ_\ell(4\Delta_{e_0}(C_t))\) in \(H^1(K,\Sym^3T_\ell E_t(-1))\),
+the \(S_4\)-invariant summand \cite[Lemma~5.3]{SS-families}; the projector onto
+this summand has denominator dividing \(144\).
 
 \paragraph{Step 1: the base class and \(\Phi\).}
 For \(a=47\) (so \(t=a+2=49\) and Schoen's quartic \(C_{47}\) is \(C_{49}\)),
@@ -374,11 +405,14 @@ particular the class is non-torsion. Direct V\'elu elimination
 (Section~\ref{sec:imports}) shows that Schoen's curve \(E_{47}\) is
 \(2\)-isogenous over \(\Q\) to \(E_{49}\) (the twist of \(E'_{49}\) by
 \(4-49=-45\)), so \(E_{49}\) and \(E'_{49}\) likewise have mod-\(17\) image
-containing \(\SL_2(\F_{17})\). Write \(\iota_e:C_{49}\to\Jac(C_{49})\) for the
-Abel--Jacobi embedding based at \(e=e_0\) and \(\Sigma:C_{49}^3\to\Jac(C_{49})\)
-for the sum map \((x,y,z)\mapsto\iota_e(x)+\iota_e(y)+\iota_e(z)\). The map
+containing \(\SL_2(\F_{17})\). Over \(\Q(\omega)\), choose the genuine base
+point \(e=Q_1\in C_{49}(\Q(\omega))\), write \(\iota_e:C_{49}\to\Jac(C_{49})\)
+for the Abel--Jacobi morphism \(x\mapsto[x-e]\), and
+\(\Sigma:C_{49}^3\to\Jac(C_{49})\) for the sum map
+\((x,y,z)\mapsto\iota_e(x)+\iota_e(y)+\iota_e(z)\). The map
 \(\rho:C_{49}\to E_{47}^3\) factors as \(\phi\circ\iota_e\) plus a translation
-for an isogeny \(\phi:\Jac(C_{49})\to E_{47}^3\). Translates differ by
+for an isogeny \(\phi:\Jac(C_{49})\to E_{47}^3\). Changing the base point from
+\(e_0\) to \(e\) (or translating in \(E_{47}^3\)) alters the cycles by
 algebraically trivial cycles, whose projected \(17\)-adic Abel--Jacobi classes
 are torsion because any Galois-equivariant map from a representation with
 Hodge--Tate weights in \(\{1,2\}\) to the irreducible representation
@@ -387,7 +421,9 @@ Beauville's decomposition \cite{Beauville86} and Zhang's formula
 \cite[Thm.~1.5.5]{Zhang2010}, only the \(s=1\) component contributes to the
 Abel--Jacobi map, giving
 \(\AJ_{17}(\Sigma_*\Delta_e)=3\,\AJ_{17}(C_e-(-1)_*C_e)\) rationally, where
-\(C_e=\iota_e(C_{49})\). Hence \(x_{49}\) is non-torsion.
+\(C_e=\iota_e(C_{49})\). Since restriction from \(\Q\) to \(\Q(\omega)\) is
+injective on \(H^1(\cdot,\Sym^3T_{17}E_{47}(-1)\otimes\Q_{17})\), it follows
+that \(x_{49}\) is non-torsion.
 
 Since the geometric monodromy of \(E_t\) over \(U=\Pone\setminus\{0,1,4,\infty\}\)
 is Zariski dense in \(\SL_2\), the Lie invariants of \(H^3(C_t^3,\Q_{17}(2))\)
@@ -439,18 +475,23 @@ the \(17\)-adic image of \(E_{t_0}\) over \(K_0\) contains \(\SL_2(\Z_{17})\).
 Because \(-I\in\SL_2(\Z_{17})\) acts as \(-1\) on \(T\), we have
 \(H^0(K_0,T/17)=0\), so \(H^1(G_{K_0,S},T)\) is torsion-free (for \(S\) a
 finite set of places containing those of bad reduction and those dividing
-\(17\)). Write \(x_{t_0}=17^e y\) with \(e\ge 0\) and
-\(y\in H^1(G_{K_0,S},T)\setminus 17H^1(G_{K_0,S},T)\), so
-\(y\bmod 17\ne 0\). Put \(M_{e+1}=K_0(E_{t_0}[17^{e+1}])\) and
+\(17\)). Since \(H^1(G_{K_0,S},T)\) is a finitely generated \(\Z_{17}\)-module
+(hence \(17\)-adically separated) and \(x_{t_0}\) is non-torsion, we may write
+\(x_{t_0}=17^e y\) with \(e\ge 0\) and
+\(y\in H^1(G_{K_0,S},T)\setminus 17H^1(G_{K_0,S},T)\), so \(y\bmod 17\ne 0\).
+Put \(M_{e+1}=K_0(E_{t_0}[17^{e+1}])\) and
 \(G_{17}=\Gal(M_{e+1}/K_0)\supseteq\SL_2(\Z/17^{e+1}\Z)\). Since the central
-element \(z=-I\in G_{17}\) acts by \(-1\) on \(T/17^{e+1}\), Sah's lemma
-gives \(H^1(G_{17},T/17^{e+1})=0\) (for any \(1\)-cocycle \(c\),
-\(c(zg)=c(gz)\) yields \((z-1)c(g)=(g-1)c(z)\), and \(z-1=-2\) is invertible).
-Inflation--restriction therefore makes
+element \(z=-I\in G_{17}\) acts by \(-1\) on both \(T/17\) and \(T/17^{e+1}\),
+Sah's lemma gives \(H^1(G_{17},T/17)=0\) and \(H^1(G_{17},T/17^{e+1})=0\) (for
+any \(1\)-cocycle \(c\), \(c(zg)=c(gz)\) yields \((z-1)c(g)=(g-1)c(z)\), and
+\(z-1=-2\) is invertible). Applying inflation--restriction directly to \(T/17\)
+(with \(G_{17}\) acting through its mod-\(17\) reduction) shows that
+\(\mathrm{res}_{M_{e+1}}(y\bmod 17)\in\mathrm{Hom}_{G_{17}}(G_{M_{e+1}},T/17)\)
+is non-zero, and hence
 \(\mathrm{res}_{M_{e+1}}(y\bmod 17^{e+1})\in\mathrm{Hom}_{G_{17}}(G_{M_{e+1}},T/17^{e+1})\)
-non-zero modulo \(17\); since \(T/17\) is irreducible under \(\SL_2(\F_{17})\),
-Nakayama's lemma implies surjectivity onto \(T/17^{e+1}\). Choosing a cocycle
-\(c\) representing \(y\bmod 17^{e+1}\), the homomorphism
+is non-zero modulo \(17\); since \(T/17\) is irreducible under
+\(\SL_2(\F_{17})\), Nakayama's lemma implies surjectivity onto \(T/17^{e+1}\).
+Choosing a cocycle \(c\) representing \(y\bmod 17^{e+1}\), the homomorphism
 \(\sigma\mapsto(c(\sigma),\bar\rho_{17^{e+1}}(\sigma))\) identifies
 \(\Gal(L_{17}/K_0)\cong(T/17^{e+1})\rtimes G_{17}\), where \(L_{17}\) is the
 splitting field of \(y\bmod 17^{e+1}\) over \(M_{e+1}\).
@@ -461,10 +502,16 @@ The normal subgroup \(P=(T/17^{e+1})\rtimes\SL_2(\Z/17^{e+1}\Z)\) is perfect:
 \(2\)-group, \(P\) acts trivially on \(L_{17}\cap M_2\), so
 \(L_{17}\cap M_2\subset L_{17}^P=K_0(\mu_{17^{e+1}})\). Pick
 \(d\in\det(G_{17})\subset(\Z/17^{e+1}\Z)^\times\) whose action on
-\(K_0(\mu_{17^{e+1}})\) agrees with \(g_*\) on \(L_{17}\cap M_2\). Then
-\(\mathrm{diag}(1,d)\in G_{17}\), and its eigenvalues on \(T/17^{e+1}\) are
-\(d^{-1},1,d,d^2\). Choose \(v\in T/17^{e+1}\) whose projection \(\pi_1(v)\)
-onto the eigenvalue-\(1\) direct summand \(\Z/17^{e+1}\Z\) equals \(1\). Since
+\(K_0(\mu_{17^{e+1}})\) agrees with \(g_*\) on \(L_{17}\cap M_2\). Let
+\((u_1,u_2)\) be the basis of \(E_{t_0}[17^{e+1}]\) in which
+\(\mathrm{diag}(1,d)\in G_{17}\) is diagonal. On
+\(T/17^{e+1}=\Sym^3(E_{t_0}[17^{e+1}])(-1)\), the monomial basis elements
+\(u_1^3,u_1^2u_2,u_1u_2^2,u_2^3\) (twisted by \((-1)\)) are eigenvectors of
+\(\mathrm{diag}(1,d)\) with eigenvalues \(d^{-1},1,d,d^2\), respectively. Write
+\(\pi_1:T/17^{e+1}\to\Z/17^{e+1}\Z\) for projection onto the explicitly chosen
+\(u_1^2u_2\)-coordinate (which is \(\mathrm{diag}(1,d)\)-equivariant with
+trivial action even when \(d=1\) or eigenvalues coincide modulo \(17\)), and
+choose \(v\in T/17^{e+1}\) with \(\pi_1(v)=1\). Since
 \((v,\mathrm{diag}(1,d))\) and \(g_*\) agree on \(L_{17}\cap M_2\),
 Chebotarev's density theorem for \(L_{17}M_2/K_0\) produces a degree-one prime
 \(\mathfrak p_0\) of \(K_0\) not dividing \(2,3,17\), of good reduction for
@@ -487,7 +534,11 @@ Choose \(\tau\in G_{K_0}\) with \(\rho_{2^\infty}(\tau)=h\), and put
 \(\sigma_0=\Frob_{\tau(\tilde{\mathfrak p}_0)}=
 \tau\Frob_{\tilde{\mathfrak p}_0}\tau^{-1}\). Then \(\sigma_0\) still lies
 over \(\mathfrak p_0\), and \(\rho_{2^\infty}(\sigma_0)\) is admissible with
-\(L'\) as its exact \(P_1\)-eigenline.
+\(L'\) as its exact \(P_1\)-eigenline. Replacing \(\tilde{\mathfrak p}_0\) by
+\(\tau(\tilde{\mathfrak p}_0)\) conjugates the decomposition group by
+\(\tau\) and transports the coefficient module \(T\) by
+\(\rho_{17^\infty}(\tau)\), which induces an isomorphism on local cohomology
+and therefore preserves the non-vanishing \(\loc_{\mathfrak p_0}(x_{t_0})\ne 0\).
 
 Set \(\mathfrak p_n=\tau(\tilde{\mathfrak p}_0)\cap K_n\) for \(n\ge 0\). We
 claim \(\sigma_0\in G_{K_n}\) for all \(n\ge 0\): assuming
@@ -567,9 +618,11 @@ Let \(t^*=49\), so \(a=t^*-2=47\) and
 \(j(E'_{49})=13027640977/21609=2353^3/(3^2\cdot 7^4)\). Step~1 shows directly
 from \cite[Prop.~3.1]{Schoen2000} (without Cadoret's theorem) that \(x_{49}\)
 is non-torsion and that \(\rho_{E_{49},17}(G_\Q)\supseteq\SL_2(\F_{17})\)
-(alternatively, \(v_7(j(E'_{49}))=-4\) with \(17\nmid 4\) gives a transvection
-in the mod-\(17\) inertia at \(7\), which together with irreducibility in
-\cite[Prop.~3.1(i)]{Schoen2000} generates \(\SL_2(\F_{17})\)).
+(alternatively, \(v_7(j(E'_{49}))=-4\) with \(17\nmid 4\) gives potentially
+multiplicative reduction at \(7\) and hence a non-trivial transvection in the
+mod-\(17\) inertia via Tate's uniformisation \cite[\S 1.12]{Serre72}, which
+together with irreducibility in \cite[Prop.~3.1(i)]{Schoen2000} generates
+\(\SL_2(\F_{17})\)).
 
 Write \(x_{49}=17^ey\) as in Step~2 and form the splitting field \(L_{17}/\Q\)
 with \(\Gal(L_{17}/\Q)\cong(T/17^{e+1})\rtimes G_{17}\). For the square-class
@@ -590,13 +643,19 @@ of some period \(m\). Build the tower \((K_n,t_n)\) and degree-one primes
 \(\mathfrak p_n\mid p_0\) along this single periodic cycle, as in Step~2. Then
 \(t_n\bmod\mathfrak p_n=r_0\) for all \(m\mid n\), so both the non-vanishing
 of Step~3 and the norm condition of Step~5 hold at the \emph{same} prime
-\(\mathfrak p_n\) (with no two-prime alignment needed). Finally, for either
-choice of \(\sqrt{49}=\pm 7\), \(t_1=f(\pm 7)\in\{7/16,-7/9\}\) has
-\(v_7(t_1)=1\); by induction on \(n\ge 1\), \(K_n\) has a prime \(v_n\mid 7\)
-at which \(t_n\) is a uniformiser (since \(v_{n+1}(\sqrt{t_n})=1>0\) makes
-\(4\) and \(\sqrt{t_n}+1\) units in \(t_{n+1}=4\sqrt{t_n}/(\sqrt{t_n}+1)^2\)),
-so \([K_{n+1}:K_n]=2\) for every \(n\ge 1\). Step~5 then yields infinitely many
-independent classes in \(\Griff^1(E'^3_{49,\Qbar})\otimes\Q\).
+\(\mathfrak p_n\) (with no two-prime alignment needed). Finally, fix an
+extension of the \(7\)-adic valuation \(v_7\) (normalised by \(v_7(7)=1\)) to
+\(\Qbar\), and write \(w_n\) for the corresponding normalised discrete valuation
+on \(K_n\) (with value group \(\Z\)). For either choice of \(\sqrt{49}=\pm 7\),
+\(t_1=f(\pm 7)\in\{7/16,-7/9\}\) has \(v_7(t_1)=w_1(t_1)=1\). By induction on
+\(n\ge 1\), if \(w_n(t_n)=1\) and \(v_7(t_n)=2^{1-n}\), then \(t_n\) is a
+uniformiser for \(w_n\), so \(K_{n+1}=K_n(\sqrt{t_n})\) is ramified of degree
+\(2\) at \(w_n\), giving \(w_{n+1}(\sqrt{t_n})=1\) and
+\(v_7(\sqrt{t_n})=2^{-n}>0\); hence \(4\) and \(\sqrt{t_n}+1\) are
+\(w_{n+1}\)-units in \(t_{n+1}=4\sqrt{t_n}/(\sqrt{t_n}+1)^2\), whence
+\(w_{n+1}(t_{n+1})=1\) and \(v_7(t_{n+1})=2^{-n}\). Thus \([K_{n+1}:K_n]=2\)
+for every \(n\ge 1\). Step~5 then yields infinitely many independent classes in
+\(\Griff^1(E'^3_{49,\Qbar})\otimes\Q\).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bounded-rank}]
@@ -606,30 +665,39 @@ For any \(R\ge 1\), the proof of Theorem~\ref{thm:t49} provides levels
 are linearly independent (Remark~\ref{rem:eigen-aj}), where \(P\) is the
 projector onto \(\Sym^3\).
 
-Let \(U=\Pone\setminus\{0,1,4,\infty\}\), and let \(B\) be the irreducible
+Let \(U=\Pone\setminus\{0,1,4,\infty\}\), let \(B\) be the irreducible
 component, through this point, of the curve over \(U\) parametrising
 \((t_0,\dots,t_{N_R})\) with \(t_{k+1}=f(\sqrt{t_k})\) together with square
-roots of \(d_{N_1},\dots,d_{N_R}\). Replace \(B\) by a smooth open subset
-\(B^\circ\) containing the chosen point over \(t^*\) over which the family
-\(E'^3_{t_0}\to B^\circ\) is smooth and the cycles \(P_*\kappa_{N_i}\) are
-defined, and let \(k'\) be the field of constants of \(B^\circ\) (finite over
-\(\Q\)), so that \(B^\circ\) is smooth, separated, and geometrically connected
-over \(k'\). The generic classes of \(P_*\kappa_{N_1},\dots,P_*\kappa_{N_R}\)
-over \(k'(B^\circ)\) are linearly independent because a relation would
-specialise to a relation at the point over \(t^*\). Since \(H^3(E'^3_{t_0})\)
-has no Lie invariants, Cadoret's specialisation theorem
-\cite[Cor.~4.4.2]{Cadoret} applied over \(k'\) to the span of these classes
-with \(d=6\deg(B^\circ/U)\) gives independence at every point of \(B^\circ\) of
-degree at most \(d\) over \(k'\) outside a finite set. Every root \(t_0\) of
-\(J(t)=j\) with \(j\in\Q\) has degree at most \(6\) over \(\Q\), so every point
-of \(B^\circ\) above it has degree at most \(d\) over \(\Q\), hence at most
-\(d\) over \(k'\). If a rational combination of the specialised \(\kappa_{N_i}\)
-vanished in \(\Griff^1\otimes\Q\) for a non-CM \(j\), then the same combination
-of the \(P_*\kappa_{N_i}\) would be algebraically trivial, so its projected
-Abel--Jacobi class would be torsion (Step~1). Let \(\Phi_R\subset\Q\) consist
-of the \(j\)-invariants below the exceptional points of \(B^\circ\), the
-boundary points \(B\setminus B^\circ\) and \(\{0,1,4,\infty\}\), and the \(13\)
-rational CM \(j\)-invariants.
+roots of \(d_{N_1},\dots,d_{N_R}\), and let \(\widetilde B\to U\) be its
+normalisation over \(U\), which is finite and surjective. Removing the finite
+set of points where the family \(E'^3_{t_0}\) or the cycles \(P_*\kappa_{N_i}\)
+fail to extend smoothly yields a smooth open subset \(B^\circ\subset\widetilde B\)
+containing the chosen point over \(t^*\); every \(t_0\in U(\Qbar)\) outside the
+finite image of \(\widetilde B\setminus B^\circ\) lifts to a point of
+\(B^\circ(\Qbar)\). Let \(k'\) be the field of constants of \(B^\circ\) (finite
+over \(\Q\)), so that \(B^\circ\) is smooth, separated, and geometrically
+connected over \(k'\), and write
+\(\deg(B^\circ/U)=[k'(B^\circ):\Q(t)]\) for the degree over \(\Q(t)\), including
+the constant-field extension \(k'/\Q\). The generic classes of
+\(P_*\kappa_{N_1},\dots,P_*\kappa_{N_R}\) over \(k'(B^\circ)\) are linearly
+independent because a relation would specialise to a relation at the point over
+\(t^*\). Since \(H^3(E'^3_{t_0})\) has no Lie invariants, Cadoret's
+specialisation theorem \cite[Cor.~4.4.2]{Cadoret} applied over \(k'\) to the
+span of these classes with \(d=6\deg(B^\circ/U)\) gives independence at every
+point of \(B^\circ\) of degree at most \(d\) over \(k'\) outside a finite set.
+Every root \(t_0\) of \(J(t)=j\) with \(j\in\Q\) has degree at most \(6\) over
+\(\Q\), so every point of \(B^\circ\) above it has degree at most \(d\) over
+\(\Q\), hence at most \(d\) over \(k'\). If a rational combination of the
+specialised \(\kappa_{N_i}\) vanished in \(\Griff^1\otimes\Q\) for a non-CM
+\(j\), then the same combination of the \(P_*\kappa_{N_i}\) would be
+algebraically trivial, so its projected Abel--Jacobi class would be torsion
+(Step~1). Let \(\Phi_R\subset\Q\) consist of the \(j\)-invariants below the
+exceptional points of \(B^\circ\), the boundary \(\widetilde B\setminus B^\circ\)
+and \(\{0,1,4,\infty\}\), and the \(13\) rational CM \(j\)-invariants. Then
+\(\Phi_R\) is finite, and for every \(j\in\Q\setminus\Phi_R\) the specialised
+classes \(\kappa_{N_1},\dots,\kappa_{N_R}\) are \(\Q\)-linearly independent in
+\(\Griff^1(E^3_{\Qbar})\otimes\Q\), whence
+\(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q\ge R\).
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:box}]
@@ -664,29 +732,30 @@ compatibility of \(\ell\)-adic Abel--Jacobi maps with specialisation for smooth
 proper models \cite[Prop.~3.1]{BST}, \cite[\S 4.2]{Cadoret}.
 
 \paragraph{Computations.}
-All computations are exact and are collected in the bundle
-\texttt{notes/C1393/bundle/} (replay: \texttt{bash notes/C1393/bundle/replay.sh}).
-They certify Lemma~\ref{lem:landen}, the norm identity of Step~5, and the
-\(J(t)-1728\) identity of Remark~\ref{rem:1728-family} as rational-function
-identities; the \(t_0=49\) arithmetic of Theorem~\ref{thm:t49} (the
-\(2\)-isogeny between \(E_{47}\) and \(E_{49}\), \(j(E'_{49})=2353^3/(3^2\cdot 7^4)\),
-square-class independence of \(-1,-3,715\), \(v_7(t_1)=1\), and \textup{(W)}
-witness primes below \(200\), smallest \(19\)); for \(5\le p<1000\), that the
-periodic vertices of \(\Gamma_p\) are exactly the \(t\) admitting infinite
-forward paths from both \(t\) and \(1-t\), that each has \(t\) and \(1-t\)
-square, and that for \(p\equiv3\bmod4\) they number \((p-3)/4\); that
-admissible classes generate \(\Gamma_{\mathrm{diag}}(4)\) modulo \(8\) and
-\(16\); and the witnesses of Corollary~\ref{cor:box}, found with \(p'<3000\)
-(largest \(941\)).
+All computations are exact and are provided in the accompanying verification
+bundle (\texttt{c1393\_checks.py}, \texttt{c1393\_checks.json}, and
+\texttt{replay.sh}; replay by running \texttt{bash replay.sh} in the bundle
+directory). They certify Lemma~\ref{lem:landen}, the norm identity of Step~5,
+and the \(J(t)-1728\) identity of Remark~\ref{rem:1728-family} as
+rational-function identities; the \(t_0=49\) arithmetic of Theorem~\ref{thm:t49}
+(the \(2\)-isogeny between \(E_{47}\) and \(E_{49}\),
+\(j(E'_{49})=2353^3/(3^2\cdot 7^4)\), square-class independence of
+\(-1,-3,715\), \(v_7(t_1)=1\), and \textup{(W)} witness primes below \(200\),
+smallest \(19\)); for \(5\le p<1000\), that the periodic vertices of
+\(\Gamma_p\) are exactly the \(t\) admitting infinite forward paths from both
+\(t\) and \(1-t\), that each has \(t\) and \(1-t\) square, and that for
+\(p\equiv3\bmod4\) they number \((p-3)/4\); that admissible classes generate
+\(\Gamma_{\mathrm{diag}}(4)\) modulo \(8\) and \(16\); and the witnesses of
+Corollary~\ref{cor:box}, found with \(p'<3000\) (largest \(941\)).
 
 \begin{center}\footnotesize
 \begin{tabular}{ll}
 \toprule
 File & SHA-256 \\
 \midrule
-\texttt{c1393\_checks.py} & \texttt{c474981c6064d8aa8d555d270a7aa6f39db97daa254305e20e2c9352ed0ccada}\\
+\texttt{c1393\_checks.py} & \texttt{c1f7ea0bf0425884b113110b5a41601a6c3f3bdffbb88871c961286c415903d1}\\
 \texttt{c1393\_checks.json} & \texttt{cb9f3fa187af98bb76e331c841097e40ee018f5580c4a7c0f44b78eca2f068c4}\\
-\texttt{replay.sh} & \texttt{75dac685896ea283fb389f324be1e8763e79019b76a39e93c8e2ee1722b11455}\\
+\texttt{replay.sh} & \texttt{48e4383eaa579d964623c2f9634e34222ffc92a1b2cd008b2c57b2cdbe26c233}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -695,12 +764,10 @@ File & SHA-256 \\
 The finite sets \(\Phi\) and \(\Phi_R\) are ineffective. By
 Proposition~\ref{prop:S}, Lemma~\ref{lem:hensel}(ii), and Serre's open image
 theorem, \textup{(W)} can fail for a non-CM root \(t_0\) only when
-\(\sqrt{D(t_0)}\in K_0(E'_{t_0}[2^\infty])\); for the generic \(2\)-adic image
-\(\Gamma(2)\) this means that \(t_0\) lifts to a \(K_0\)-point of one of the
-curves \(w^2=m(t)D(t)\), \(m\in\{1,t,1-t,t(1-t)\}\), of genus \(0,1,1,1\).
-We do not know whether \(\Omega\) is finite. A mod-\(\ell\) version
-(\(\mathrm{CH}^2(E^3_{\Qbar})/\ell\) infinite) would need the \(\ell\)-integral
-normalisation of the cycle of \cite{BST}, which we do not determine.
+\(\sqrt{D(t_0)}\in K_0(E'_{t_0}[2^\infty])\). We do not know whether \(\Omega\)
+is finite. A mod-\(\ell\) version (\(\mathrm{CH}^2(E^3_{\Qbar})/\ell\) infinite)
+would need the \(\ell\)-integral normalisation of the cycle of \cite{BST}, which
+we do not determine.
 
 \section*{AI assistance disclosure}
 This project was developed with extensive assistance from OpenAI Codex and

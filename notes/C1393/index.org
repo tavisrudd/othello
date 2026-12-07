@@ -139,6 +139,38 @@ message (sub-agents may not write report .md files). Summary:
   arithmetic), regenerated JSON/SHA256SUMS, replayed cleanly.
 - Item-by-item log: notes/C1393/response-round1.md. Card left STARTED.
 
+** Round-2 fix pass 2026-12-07
+:PROPERTIES:
+:ID: org:01a25262-0747-7751-9bb1-7e18930aeedd
+:ADDED: [2026-12-07 Mon 14:21]
+:END:
+- Addressed every major comment (1-3), proof clarification, bundle improvement,
+  and minor comment from notes/C1393/coldread-astra.md in
+  notes/C1393/prelim/c1393-prelim.tex and notes/C1393/bundle/.
+- Major 1: deleted full-Gamma(2) assertion in cor:kummer and generic-Gamma(2)
+  curve-lifting clause in Boundaries; qualified SS Rem 13.6 comparison with
+  Lemma lem:kummer's mod-4 lower-right constraint; moved Gamma_diag(4) note
+  to rem:gamma-diag with "two independent quadratic characters (and three
+  non-trivial ones)".
+- Major 2-3: replaced Conj 7.1 claim in rem:extensions with accurately scoped
+  S4-family bounded-degree non-vanishing (with explicit CM exclusion);
+  withdrew verbatim bounded-degree extension of thm:main and separated
+  thm:bounded-rank's bounded-degree extension cleanly.
+- Proof clarifications: Step 2 (finite generation/separatedness, Sah's lemma
+  on T/17, explicit u_1^2 u_2 monomial coordinate); Step 3 (Frobenius
+  conjugation preserving loc != 0, expanded injectivity of F tracking labeled
+  2-torsion and eigenline continuation); thm:t49 (Serre72 §1.12 Tate-curve
+  citation, distinguished v_7(7)=1 vs normalized w_n); thm:bounded-rank
+  (finite normalization before removing boundary, deg(B^o/U) over Q(t),
+  explicit final rank inequality); thinness (explicit finite branch/bad set).
+- Exposition & bundle: tightened abstract; consolidated Status paragraphs into
+  one Dependencies and effectivity paragraph; renamed quartic points P_1,P_2
+  -> Q_1,Q_2; excluded kernel in Landen proof; clarified iota_e base-point
+  convention; replaced repo-specific bundle paths with portable phrasing;
+  added explicit asserts in c1393_checks.py and made replay.sh directory-
+  independent; regenerated SHA256SUMS and PDF (10 pages, 0 warnings/errors).
+- Item-by-item log: notes/C1393/response-round2.md. Card left STARTED.
+
 * Supervisor note 2026-12-07 (Tavis decisions)
 :PROPERTIES:
 :ID: org:01a25238-d87b-761a-8430-ed1c55402c70
