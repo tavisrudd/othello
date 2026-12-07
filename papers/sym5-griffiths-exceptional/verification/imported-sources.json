@@ -1,0 +1,296 @@
+{
+  "betti-etale-cycle-class": {
+    "citation": "CTS",
+    "conventions": [
+      {
+        "aspect": "Coefficients",
+        "matched": "Used only rationally; the integral statement is deduced from torsion-freeness (Lemma lem:torsion-free).",
+        "requirement": "Rational (Q_l) coefficients; the source gives a sketch reference (Deligne, LNM 900, p. 21) and attributes a formal proof to Riou."
+      },
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied to a smooth projective compactification of R^5_U and restricted to the open part.",
+        "requirement": "Smooth projective variety over C."
+      }
+    ],
+    "pinpoint": "Section 1.1 'Cycles algebriques', pp. 6-7 of arXiv:1106.6312v2",
+    "used": "For a smooth projective complex variety the Betti and l-adic cycle class maps are compatible with the comparison isomorphism with Q_l coefficients."
+  },
+  "castelnuovo-severi": {
+    "citation": "Stichtenoth",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "All fields are subfields of C(Ytilde) containing C.",
+        "requirement": "Function fields of one variable over a common algebraically closed constant field."
+      }
+    ],
+    "pinpoint": "Theorem 3.11.3 (secondary: number and statement as quoted by two citing works)",
+    "used": "g(F) <= n_1 g(F_1) + n_2 g(F_2) + (n_1 - 1)(n_2 - 1) for F the compositum of F_1, F_2 with n_i = [F:F_i]."
+  },
+  "chebotarev": {
+    "citation": "SerreChebotarev",
+    "conventions": [
+      {
+        "aspect": "Framing",
+        "matched": "Applied to M_w/K with K = Q(w); degree-one places then give primes of positive lower density.",
+        "requirement": "Density of places of the base field K."
+      }
+    ],
+    "pinpoint": "Section 2.1, Theoreme 1, p. 131",
+    "used": "For a finite Galois extension of number fields, the unramified places with Frobenius in a conjugacy-stable set C have density |C|/|G|."
+  },
+  "cycle-class": {
+    "citation": "Jannsen",
+    "conventions": [
+      {
+        "aspect": "Coefficients",
+        "matched": "Z_(l) cycles and Z/l or continuous Z_l coefficients, l a coefficient prime.",
+        "requirement": "Continuous l-adic or finite coefficients prime to the characteristic."
+      }
+    ],
+    "pinpoint": "(3.25); with SGA 4 1/2, Cycle, Section 2.3",
+    "used": "The cycle class commutes with flat pullback, intersection product and proper pushforward, so composition of correspondences acts as composition on cohomology (Lemma lem:correspondences)."
+  },
+  "density-certificate": {
+    "citation": "Density",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied with t = w and the residue w mod v itself at a place of degree one; R_w is a twist of a non-CM curve.",
+        "requirement": "K_v = Q_p for the place v; the residue of t lies on the cycle of the certificate and is not 5; R_t has no complex multiplication."
+      },
+      {
+        "aspect": "Coefficients",
+        "matched": "Every coefficient prime here satisfies l not dividing 30; the excluded set S of places contains the places over 2, 3, 5, 7 and l.",
+        "requirement": "The coefficient prime l does not divide 30 and differs from p; condition (1) excludes p in {7, l}."
+      }
+    ],
+    "pinpoint": "Definition def:certificate and Theorem thm:certificate, stated there for a general coefficient prime l not dividing 30",
+    "used": "An l-certificate (p, w) and a v-integral parameter t on its cycle, not 5, with R_t without complex multiplication, give an infinite-dimensional symmetric-fifth summand for every curve with j-invariant j(R_t), over Qbar and C."
+  },
+  "density-fano": {
+    "citation": "Density",
+    "conventions": [
+      {
+        "aspect": "Normalization",
+        "matched": "Used verbatim; the family over W is the same pencil (s-1)p_3 + 6 g_3 = 0.",
+        "requirement": "theta = 6/(s-1), t = s^2, X_t = (1/2) tr_* Z_s with the trace from k[s]/(s^2 - t)."
+      },
+      {
+        "aspect": "Coefficients",
+        "matched": "Coefficients Z_(l) or Z/l with l not dividing 30.",
+        "requirement": "The projector has denominator 120."
+      }
+    ],
+    "pinpoint": "Appendix app:fano (eq:fano-rho, subsec:fano-recipe, lem:fano-projector), subsec:fano (admissibility, direct cycle X_t), proof of lem:integral-model (relative domain of the recipe; Altman-Kleiman over a base)",
+    "used": "The pencil of A_5-invariant cubic threefolds, the edge maps, the cycles Z_s and X_t, the projector and its action on cohomology with coefficients in which 5! is a unit, and the relative construction of the recipe over a base on which the listed scalars are units."
+  },
+  "density-loc23": {
+    "citation": "Density",
+    "conventions": [
+      {
+        "aspect": "Coordinates",
+        "matched": "Used for w = -729/11, admissible by Lemma lem:admissible.",
+        "requirement": "kappa: R_w -> E_0 = 176c2 is an isomorphism over Q and B is defined over Q."
+      },
+      {
+        "aspect": "Coefficients",
+        "matched": "b_{7,w} is the reduction modulo 7 of cl_7(X_w).",
+        "requirement": "The class is the 7-adic Abel-Jacobi class reduced modulo 7."
+      }
+    ],
+    "pinpoint": "Corollary cor:loc23 (with eq:kappa and lem:transport)",
+    "used": "The class of B = (kappa^5)_* X_w modulo 7, w = -729/11, has nonzero localization at 23; with lem:transport this gives b_{7,w} nonzero."
+  },
+  "density-return": {
+    "citation": "Density",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "The finite set S excludes the places over 2, 3, 5, 7, l, places with non-good residue and places ramified in M_w.",
+        "requirement": "p differs from 7 and from l; the residue is good (rational or conjugate markings); K_b is unramified at v."
+      }
+    ],
+    "pinpoint": "Lemma lem:return and Lemma lem:frobenius-criterion, stated for a general coefficient prime",
+    "used": "At a degree-one place v over p not in {2,3,7,l} where w is integral with good residue, loc_v cl_l(X_w) is the inflation of cl_l of the reduced cycle; loc_v b is nonzero iff b(Frob) is not in (Frob - 1)A."
+  },
+  "density-sibling": {
+    "citation": "Density",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "J = J_1(w mod v) is excluded from {0,1728,J_1(5)} by hypothesis (b) and the set S; lem:local-tower gives the two roots.",
+        "requirement": "p >= 7 and J not in {0, 1728, J_1(5)}; Q_J has exactly two roots in F_p."
+      },
+      {
+        "aspect": "Normalization",
+        "matched": "D(h) = 5J(J-J_1(5)) delta(y) delta(729/x) with J = J_1(y), so the sign is (D(h_0)/p).",
+        "requirement": "delta(x) = -2(x-5)(x^2-486x-19683)/(x+243); the sign is (5J(J-J_1(5))/p)(delta(x_1)delta(x_2)/p)."
+      }
+    ],
+    "pinpoint": "Proposition prop:sibling-sign, Lemma lem:local-tower, Lemma lem:moduli, Proposition prop:tower-at-p, condition (T) in subsec:towers, and the proof of prop:chebotarev",
+    "used": "The closed form of the sibling sign as a product of two Legendre symbols, the identification of the predecessor 729/y_0 at a place where Q_J has two rational roots, and the clause of (T) on j = 1728 for p = 3 mod 4."
+  },
+  "density-spread": {
+    "citation": "Density",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied to admissible w in a number field K.",
+        "requirement": "The argument uses only admissibility of the parameter and a model over a ring of S-integers."
+      }
+    ],
+    "pinpoint": "Proof of Lemma lem:spread",
+    "used": "For an admissible parameter, the residue at all but finitely many places is good."
+  },
+  "faltings": {
+    "citation": "Faltings",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied to geometrically connected curves of genus at least two over Q.",
+        "requirement": "Geometrically connected smooth projective curve of genus at least two over a number field."
+      }
+    ],
+    "pinpoint": "Main theorem (Mordell conjecture)",
+    "used": "A curve of genus at least two over a number field has finitely many rational points."
+  },
+  "faltings-frey": {
+    "citation": "EHK",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "The gonality bound is over C; the completed torsor has a rational point over t = 5.",
+        "requirement": "Gonality is geometric (over C); Frey's original statement assumes a rational point."
+      }
+    ],
+    "pinpoint": "Theorem 9 (attributed there to Frey, Proposition 2)",
+    "used": "A smooth geometrically connected curve over a number field with geometric gonality > 2d has finitely many points of degree at most d."
+  },
+  "herfurtner": {
+    "citation": "Herfurtner",
+    "conventions": [
+      {
+        "aspect": "Normalization",
+        "matched": "Vanishing orders of (A, B, Delta) as sections of O(4), O(6), O(12) on P^1 for a minimal model.",
+        "requirement": "Monodromy normal forms up to conjugacy in SL_2(Z): P^n for I_n, -Id for I_0^*, S for II."
+      }
+    ],
+    "pinpoint": "Table 1, p. 322",
+    "used": "Kodaira type and monodromy normal form from the vanishing orders of g_2, g_3 and the discriminant."
+  },
+  "hurwitz": {
+    "citation": "Hurwitz",
+    "conventions": [
+      {
+        "aspect": "Domain",
+        "matched": "Applied over C to a curve of genus at least two.",
+        "requirement": "Complex curves of genus at least two."
+      }
+    ],
+    "pinpoint": "p. 404",
+    "used": "A compact Riemann surface of genus p > 1 has at most 84(p - 1) automorphisms."
+  },
+  "modular-genus": {
+    "citation": "RebolledoWuthrich",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied for primes l >= 5 and groups containing the scalars; at level 9 only the local generators S, ST, T are used.",
+        "requirement": "l an odd prime, l > 3 for the elliptic counts; the group contains -1."
+      }
+    ],
+    "pinpoint": "Section 3, genus formula g = 1 + d/12 - e_2/4 - e_3/3 - e_inf/2 and Proposition 13, p. 10 of arXiv:1402.3498v2",
+    "used": "The genus of a modular curve of prime level from the index and the fixed points of the elliptic elements of orders 2 and 3 and the orbits of T; the local monodromy of the j-line covers is generated by these elements."
+  },
+  "modular-moduli": {
+    "citation": "SutherlandZywina",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Each maximal M contains -1 (after adding scalars); non-CM j.",
+        "requirement": "-I in G and det G surjective; j not 0 or 1728."
+      }
+    ],
+    "pinpoint": "Introduction (moduli interpretation of X_G for G containing -I with full determinant); pinpoint not verified, abstract read only",
+    "used": "For E/Q with j not 0, 1728 and mod-l image in M (containing -1, full determinant), j is the image of a rational point of X_M."
+  },
+  "neron": {
+    "citation": "BLR",
+    "conventions": [
+      {
+        "aspect": "Base",
+        "matched": "W = Spec Q[s, 1/(s(s^2-5)(s^2+27))], a connected Dedekind scheme over which R is an abelian scheme.",
+        "requirement": "S a Dedekind scheme."
+      }
+    ],
+    "pinpoint": "Section 1.2, Proposition 8, p. 15",
+    "used": "An abelian scheme over a Dedekind scheme is the Neron model of its generic fibre, so rational maps from smooth schemes extend."
+  },
+  "riemann-hurwitz": {
+    "citation": "Hurwitz",
+    "conventions": [
+      {
+        "aspect": "Domain",
+        "matched": "Covers of the complex projective line.",
+        "requirement": "Tame ramification (characteristic zero)."
+      }
+    ],
+    "pinpoint": "p. 404 (the relation 2p - 2 = W + r(2pi - 2))",
+    "used": "The Riemann-Hurwitz formula for finite covers of complex curves."
+  },
+  "serre-open": {
+    "citation": "Density",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Hypothesis (a).",
+        "requirement": "No complex multiplication."
+      }
+    ],
+    "pinpoint": "Setup setup:global (Serre's open image theorem, as imported there)",
+    "used": "For R_w without complex multiplication over a number field, the 3-adic image is open; hence the places with a_v = 0 have density zero."
+  },
+  "serre-subgroups": {
+    "citation": "Serre72",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Mod-l images of elliptic curves over Q, l >= 5.",
+        "requirement": "V of dimension 2 over F_l."
+      }
+    ],
+    "pinpoint": "Section 2.4, Proposition 15 (p. 280); Section 2.5, Proposition 16 (p. 281); Section 2.6 (p. 282)",
+    "used": "Subgroups of GL_2(F_l): order divisible by l gives SL_2 or a Borel; otherwise Cartan, normalizer of Cartan, or projective image A_4, S_4, A_5."
+  },
+  "sga4-comparison": {
+    "citation": "SGA4",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Applied to g (proper) and to U -> Spec C with constructible R^b g_* Z/l^n; for Qbar in C to finite etale covers and to H^1 with finite coefficients.",
+        "requirement": "f of finite type between C-schemes locally of finite type; F abelian torsion, constructible or f proper."
+      }
+    ],
+    "pinpoint": "Exp. XVI, Theoreme 4.1 and Corollaire 1.6",
+    "used": "Artin's comparison of etale and classical higher direct images over C (f proper or the sheaf constructible), and invariance of etale cohomology of torsion sheaves (all degrees) and of H^1 with ind-finite coefficients under extension of separably closed fields."
+  },
+  "sga4-duality": {
+    "citation": "SGA4",
+    "conventions": [
+      {
+        "aspect": "Coefficients",
+        "matched": "Lambda = Z/l on a Z[1/l]-scheme B.",
+        "requirement": "Torsion coefficients killed by n invertible on the base."
+      },
+      {
+        "aspect": "Hypothesis",
+        "matched": "sigma and g are smooth and projective.",
+        "requirement": "f smooth and compactifiable for duality."
+      }
+    ],
+    "pinpoint": "Exp. XVIII, Theoreme 2.9 (Var 2), (Var 3) and Theoreme 3.2.5",
+    "used": "Trace morphisms for smooth compactifiable morphisms, compatible with base change and composition, and Poincare duality f^! = f^*(d)[2d] for smooth f, giving Gysin maps h_* for proper h between smooth B-schemes."
+  }
+}

@@ -1,0 +1,58 @@
+\section{Proof of the cofinite theorem}\label{sec:proof-main}
+\begin{theorem}\label{thm:cofinite-ell}\coverage{absent}\uses{prop:level-three,cor:route,cor:bounded-degree,cor:surjective,thm:almost-all-primes,thm:affine-monodromy}\imports{faltings}
+Let \(\ell\) be a prime with \(\ell\equiv3\pmod4\), \(\ell\ge37\) and
+\(\ell\notin P_\eta\). Put
+\[
+ \Sigma_\ell=\Sigma_{\mathrm{CM}}\cup\Sigma^{(3)}\cup N_\ell\cup\bigl(J_3(W_\ell)\cap\Q\bigr),
+\]
+with \(\Sigma_{\mathrm{CM}}\) the thirteen rational CM \(j\)-invariants,
+\(\Sigma^{(3)}\) of Proposition~\ref{prop:level-three}, \(N_\ell\) of
+Corollary~\ref{cor:surjective} and \(W_\ell\) of Corollary~\ref{cor:bounded-degree}.
+Then \(\Sigma_\ell\) is finite, and for every \(j\in\Q\setminus\Sigma_\ell\) and every
+\(E/\Q\) with \(j(E)=j\) there are a root \(w\) of \(P_j\) and a set of primes of
+positive lower density, each with a place \(v\mid p\) of \(\Q(w)\) of degree one such
+that \((p,w\bmod v)\) is an \(\ell\)-certificate. In particular the conclusion of
+Theorem~\ref{thm:main} holds for \(j\).
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:almost-all-primes}, \(b_\ell\ne0\), so
+Theorem~\ref{thm:affine-monodromy} and Corollary~\ref{cor:bounded-degree} apply,
+and \(W_\ell\) is finite; \(\Sigma^{(3)}\) and \(N_\ell\) are finite by
+Proposition~\ref{prop:level-three} and Corollary~\ref{cor:surjective}. Let
+\(j\notin\Sigma_\ell\) and \(j(E)=j\). The curve \(E\) has no complex multiplication,
+and \(\bar\rho_{E,\ell}\) is surjective as \(j\notin N_\ell\).
+Proposition~\ref{prop:level-three} gives an admissible root \(w\), of degree at most
+four, with (a)--(d) and a \(4\)-cycle in the image of \(G_{\Q(w)}\) in \(S_4\); and
+\(b_{\ell,w}\ne0\) as \(j\notin J_3(W_\ell)\). Corollary~\ref{cor:route} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+There are infinitely many primes \(\ell\equiv3\pmod4\), and \(P_\eta\) is finite
+(Theorem~\ref{thm:almost-all-primes}); fix one with \(\ell\ge37\) and
+\(\ell\notin P_\eta\), and put \(\Sigma=\Sigma_\ell\).
+Theorem~\ref{thm:cofinite-ell} gives the conclusion outside \(\Sigma\). The
+non-CM part of \(\Sigma\) is not effective: it contains the \(j\)-images of
+rational points of curves of genus at least two and depends on the
+uncomputed set \(P_\eta\).
+\end{proof}
+
+The conditions on \(\ell\) are each used once: \(\ell\nmid30\) for the
+coefficients, \(\ell\equiv3\pmod4\) for the clause on \(j=1728\) and the
+determinant cosets of Theorem~\ref{thm:galois-image}, \(\ell\ge19\) for the
+gonality, \(\ell\ge37\) for the genera of Proposition~\ref{prop:genus-bounds}, and
+\(\ell\notin P_\eta\) for \(b_\ell\ne0\). The thresholds \(19\) and \(37\) reflect the
+constants \(84\) and \(|C(x)|\le\ell+1\), not the problem; nothing depends on
+them beyond the existence of \(\ell\).
+
+\begin{remark}\label{rem:ell-independence}
+For a fixed \(j\notin\Sigma_{\mathrm{CM}}\cup\Sigma^{(3)}\), the argument succeeds at
+every prime \(\ell\) as in Theorem~\ref{thm:cofinite-ell} for which \(j\notin N_\ell\) and the root \(w\) supplied by
+Proposition~\ref{prop:level-three} has \(b_{\ell,w}\ne0\). By Serre's open image
+theorem a non-CM \(j\) lies in \(N_\ell\) for only finitely many \(\ell\). So every
+\(j\) outside \(\Sigma_{\mathrm{CM}}\cup\Sigma^{(3)}\) that lies in \(\Sigma_\ell\) for every
+such \(\ell\) has the property that, for each root \(w\) supplied by Proposition~\ref{prop:level-three},
+\(b_{\ell,w}=0\) for all but finitely many primes \(\ell\equiv3\pmod4\),
+\(\ell\notin P_\eta\). This gives an upper bound for the exceptional set that does
+not depend on a choice of \(\ell\).
+\end{remark}

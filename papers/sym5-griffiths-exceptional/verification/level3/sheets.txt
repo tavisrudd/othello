@@ -1,0 +1,40 @@
+ok J_3(x) = J_1(y)
+ok y != 729/x
+ok D / P8 is a square in Q(h)
+P8 = 25*h^8 + 4320*h^7 + 671436*h^6 + 6135264*h^5 + 36221094*h^4 + 165652128*h^3 + 489476844*h^2 + 85030560*h + 13286025
+ok P8 squarefree of degree 8
+P8 factors over Q: [h^2 + 27, 1; 25*h^6 + 4320*h^5 + 670761*h^4 + 6018624*h^3 + 18110547*h^2 + 3149280*h + 492075, 1]
+ok P8 = quadratic times sextic
+ok norm of P8 to Q(w) has degree 8
+norm of P8 factors: [w + 243, 2; 125*w^3 - 488000619*w^2 - 2415399345*w - 9685512225, 2]
+ok norm of P8 is (const) times a square in Q[w]
+ok norm of D to Q(w) is a square in Q(w)
+Q4 (w-values of the branch pairs) = 125*w^4 - 487970244*w^3 - 120999549762*w^2 - 596627553060*w - 2353579470675
+ok Q4 squarefree quartic
+ok P8 prime to the cusps (j = oo)
+ok P8 prime to j = 0
+ok P8 prime to j = 1728
+ok P8 prime to the h-ramification of y (h = -3)
+ok P8 has even degree (no branch at h = oo)
+j-resultant factors: [j + 12288000, 2; 48828125*j^3 - 2905405697713962414326169600*j^2 - 1103478004447658994263213998080*j - 247046233292997838215327351046144, 2]
+ok each j_e carries exactly two P8-roots, four distinct j_e
+F4 (j-values of the branch points) = 48828125*j^4 - 2905405697713362414326169600*j^3 - 35702728691513617806234235258798080*j^2 - 13559784764886126719344588935758086144*j - 3035704114704357435989942489655017472000
+ok j_e not in {0, 1728, J_3(5)}
+ok the four w_e map to the four j_e
+ok dy/dh = 3 (h+3)^2
+ok y + 27 = (h+3)^3
+ok w_e not -27
+ok one branch pair over w = -243, j = J_3(-243) = -12288000 (complex multiplication)
+ok the other three w_e: an irreducible cubic
+(23,9) fixed h, u, sign: [[15, 13, -1]]
+(23,1) fixed h, u, sign: [[16, 9, 1]]
+(23,13) fixed h, u, sign: [[12, 1, -1]]
+(47,40) fixed h, u, sign: [[41, 23, -1]]
+ok (23,9): one fixed h, u = 13, sign -1
+ok (23,1): u = 9, sign +1
+ok (23,13): u = 1, sign -1
+ok (47,40): u = 23, sign -1
+ok J_3(-729/11) = j(176c2)
+ok j0 not in {0, 1728, J_3(5)} and not a root of F4
+ok w0 not a root of Q4 and not in {0, 5, -27}
+done

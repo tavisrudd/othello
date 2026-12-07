@@ -1,0 +1,130 @@
+\section{The affine monodromy gonality bound}\label{sec:gonality}
+A parameter \(w\) of degree \(\delta\) with \(b_{\ell,w}=0\) gives a point of degree
+at most \(\delta\) on the smooth completion \(\bar\cT_\ell\) of the torsor. If the
+gonality of \(\bar\cT_\ell\) over \(\C\) exceeds \(2\delta\), the theorem of
+Faltings in the form of Frey leaves finitely many such points. The bound on
+gonality uses only the shape of the monodromy group.
+
+\begin{theorem}[affine monodromy gonality bound]\label{thm:gonality}\coverage{absent}\imports{castelnuovo-severi,hurwitz}
+Let \(k=\C\) and \(Y\to\PP^1_k\) a finite cover by a smooth projective connected curve, with
+Galois closure \(\widetilde Y\) and group \(G\). Suppose \(G=V\rtimes H\) with
+\(V\simeq\F_p^r\), \(p\) odd, \(H\) acting faithfully and irreducibly on \(V\),
+\(k(Y)=k(\widetilde Y)^H\), and \(r\ge3\), with \(r\ge4\) if \(p=3\). Let \(f\in k(Y)\)
+be nonconstant of degree \(d=[k(Y):k(f)]\).
+\begin{enumerate}
+\item Either \(d\ge|V|\), or \(|G|<84\,(d|H|)^2\).
+\item If no generating triple of \(G\) with product one has orders
+  \((a,b,c)\) with \(5/6<1/a+1/b+1/c<1\), then \(84\) may be replaced by \(12\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put \(m=[k(\widetilde Y):k(f)]=d|H|\). For \(g\in G\), \(g\cdot f\) also has degree
+\(m\) on \(\widetilde Y\). Let \(f_1=f,f_2,\ldots,f_s\) be the distinct
+translates, \(F=k(f_1,\ldots,f_s)\subset k(\widetilde Y)\), which is
+\(G\)-stable, and \(N\) the kernel of \(G\to\Aut(F)\).
+
+\emph{Normal subgroups.} \(N\cap V\) is normal in \(G\), hence \(H\)-stable, so
+\(0\) or \(V\). If \(N\cap V=0\), then \([N,V]\subset N\cap V=0\), so \(N\)
+centralizes \(V\); an element \((v,h)\) centralizing \(V\) has \(h\) acting
+trivially on \(V\), so \(h=1\) by faithfulness, \(N\subset V\) and \(N=1\). So
+\(N=1\) or \(N\supset V\).
+
+\emph{Case \(N\supset V\).} Then \(f\in F\) is fixed by \(V\), and by \(H\) as
+\(f\in k(Y)\); so \(f\in k(\PP^1)\), and
+\(d=[k(Y):k(\PP^1)][k(\PP^1):k(f)]\ge|V|\).
+
+\emph{Case \(N=1\).} \(G\) acts faithfully on \(F\), the function field of a
+smooth projective curve \(C_F\). Put \(F_i=k(f_1,\ldots,f_i)\),
+\(N_i=[F_i:k(f_1)]\), \(g_i=g(F_i)\) and \(n=[F_{i+1}:F_i]\). As
+\([k(\widetilde Y):k(f_j)]=m\) for every \(j\),
+\([F_{i+1}:k(f_{i+1})]=m/[k(\widetilde Y):F_{i+1}]=[F_{i+1}:k(f_1)]=nN_i\). As
+\(F_{i+1}\) is the compositum of \(F_i\) and \(k(f_{i+1})\), the
+Castelnuovo--Severi inequality~\cite[Theorem~3.11.3]{Stichtenoth} gives
+\(g_{i+1}\le ng_i+(n-1)(nN_i-1)\). By induction \(g_i\le(N_i-1)^2\): this holds
+for \(i=1\), and if \(g_i\le(N-1)^2\) with \(N=N_i\), then
+\((nN-1)^2-(n-1)(nN-1)=n(nN-1)(N-1)\ge n(N-1)^2\ge ng_i\). Hence
+\(g(F)\le([F:k(f)]-1)^2\le(m-1)^2\). Next, \(g(F)\ge2\): a finite subgroup of
+\(\PGL_2(k)\) is cyclic, dihedral, \(A_4\), \(S_4\) or \(A_5\), none containing
+\(\F_p^2\) for odd \(p\); and the automorphism group of a curve of genus one is an
+extension of a cyclic group of order \(2\), \(4\) or \(6\) by the translations, so
+its elementary abelian \(p\)-subgroups have rank at most \(2\) for \(p\ge5\) and at
+most \(3\) for \(p=3\). Both are excluded by the hypothesis on \(r\). By Hurwitz's
+bound~\cite[p.~404]{Hurwitz}, \(|G|\le84(g(F)-1)\le84((m-1)^2-1)<84m^2\).
+
+(2) Let \((h;m_1,\ldots,m_s)\) be the signature of \(C_F\to C_F/G\), so
+\(2g(F)-2=|G|\mu\) with \(\mu=2h-2+\sum(1-1/m_i)>0\). If \(h\ge1\), then \(\mu\ge1/2\)
+(for \(h=1\) some \(m_i\) exists, as \(g(F)\ge2\)). If \(h=0\) and \(s\ge5\), then
+\(\mu\ge1/2\); if \(s=4\), then \(\mu\ge1/6\), the least positive value, at
+\((2,2,2,3)\); if \(s=3\), then \(\mu<1/6\) exactly when \(1/a+1/b+1/c>5/6\).
+Outside that triangle case \(|G|\le12(g(F)-1)\). In the triangle case
+\(C_F\to\PP^1\) is a Galois covering branched over three points, so the images
+of the three standard loops of \(\PP^1(\C)\) minus three points generate \(G\),
+have product one, and have orders exactly \(a,b,c\), which the hypothesis
+excludes.
+\end{proof}
+
+\begin{proposition}\label{prop:triangles-seven}\coverage{absent}\evidence{groups7}
+The group \(G=\cA_7\rtimes\SL_2(\F_7)\), acting on \(\Sym^5\F_7^2\), satisfies the
+hypothesis of Theorem~\ref{thm:gonality}(2).
+\end{proposition}
+
+\begin{proof}
+With \(a\le b\le c\), the triples with \(5/6<1/a+1/b+1/c<1\) are \((2,b,c)\),
+\((3,3,4)\) and \((3,3,5)\), since \(a\ge4\) gives a sum at most \(3/4\), and
+\(a=3\) forces \(b=3\) and \(c\le5\). An involution \((v,h)\) of \(G\) has
+\(h^2=1\); \(h=1\) gives \(2v=0\), so \(h=-1\), the only involution of
+\(\SL_2(\F_7)\). If \(xyz=1\) generate \(G\) with \(x\) an involution, the images
+in \(\SL_2(\F_7)\) would satisfy \(\bar x=-1\), central, and
+\(\SL_2(\F_7)=\langle-1,\bar y\rangle\) would be abelian. The order \(5\) does not
+divide \(|G|=7^7\cdot48\). For \((3,3,4)\): an element of order \(3\) maps to an
+element of order \(3\) of \(\SL_2(\F_7)\), since an element with trivial linear
+part has order \(1\) or \(7\); an element of order \(4\) maps to \(h\) with
+\(h^4=1\) and \(h\ne\pm1\), so of order \(4\), with image of order \(2\) in
+\(\PSL_2(\F_7)\). Then \(\PSL_2(\F_7)\), of order \(168\), would be a quotient of the
+triangle group \(\Delta(3,3,2)\simeq A_4\), of order \(12\).
+\end{proof}
+
+Let \(\ell\) be a coefficient prime with \(b_\ell\ne0\), and \(\bar\cT_\ell\) the smooth
+projective completion of \(\cT_\ell\), a curve over \(\Q\), geometrically
+irreducible by Theorem~\ref{thm:affine-monodromy}.
+
+\begin{corollary}\label{cor:gonality-torsor}\coverage{absent}\uses{thm:gonality,prop:triangles-seven,thm:affine-monodromy,lem:sym5}\evidence{prime-checks}
+The gonality of \(\bar\cT_\ell\otimes\C\) is at least \(10\) if \(\ell\ge19\), and at
+least \(6\) if \(\ell=7\).
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:gonality} over \(\C\) with \(G=\cA_\ell\rtimes\SL_2(\F_\ell)\),
+the geometric monodromy group, \(V=\cA_\ell\), \(p=\ell\), \(r=6\), \(H\) the
+stabilizer of a point of a fibre, a complement conjugate to \(\SL_2(\F_\ell)\),
+faithful and irreducible by Lemma~\ref{lem:sym5}. A function of degree \(d\) has
+\(d\ge\ell^6\) or \(d^2>|V|/(84|H|)=\ell^5/(84(\ell^2-1))\). At \(\ell=19\) the
+right side is \(2476099/30240>81\), so \(d\ge10\), and \(\ell^5/(\ell^2-1)\) increases
+with \(\ell\). At \(\ell=7\), Proposition~\ref{prop:triangles-seven} allows \(12\):
+\(d^2>7^6/(12\cdot336)=16807/576>25\), so \(d\ge6\).
+\end{proof}
+
+\begin{corollary}\label{cor:bounded-degree}\coverage{absent}\uses{cor:gonality-torsor,thm:family-class,prop:local-seven}\imports{faltings-frey}
+Let \(\ell\) be a coefficient prime with \(b_\ell\ne0\), and \(\delta=4\) if
+\(\ell\ge19\), \(\delta=2\) if \(\ell=7\). The set \(W_\ell\) of admissible
+\(w\in U(\overline\Q)\) with \([\Q(w):\Q]\le\delta\) and \(b_{\ell,w}=0\) is finite.
+\end{corollary}
+
+\begin{proof}
+The local monodromy of \(\cT_\ell\) at \(t=5\) is an affine map with linear part
+\(\Sym^5(-1)=-1\) (Lemma~\ref{lem:kodaira}), so it has exactly one fixed point
+on the fibre; hence exactly one point of \(\bar\cT_\ell\otimes\overline\Q\) over
+\(t=5\) is unramified. \(G_\Q\) permutes the points over the rational point
+\(t=5\) and preserves ramification indices, so this point is rational, as the form of the theorem of Frey that we use
+requires. By
+Corollary~\ref{cor:gonality-torsor} the gonality over \(\C\) exceeds
+\(2\delta\), so \(\bar\cT_\ell\) has finitely many points of degree at most
+\(\delta\) over \(\Q\)~\cite[Theorem~9]{EHK}, \cite[Proposition~2]{Frey}. If
+\(b_{\ell,w}=0\), the fibre \(\cT_{\ell,w}\) has a \(\Q(w)\)-point
+(Theorem~\ref{thm:family-class}), a point of degree at most \(\delta\) over
+\(w\); distinct \(w\) give distinct points.
+\end{proof}
+
+At \(\ell=7\) the bound reaches only quadratic parameters; quartic parameters
+at \(7\) need the separate argument of Section~\ref{sec:seven}.

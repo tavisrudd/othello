@@ -1,0 +1,79 @@
+\section{Verification and trust boundary}\label{sec:trust}
+\paragraph{Categories.} The statements of this paper are proved in the text.
+They rest on three kinds of input.
+\begin{enumerate}
+\item \emph{Non-author literature}, cited at the statement used: Artin's
+  comparison theorem and the invariance of \'etale cohomology under extension
+  of algebraically closed fields~\cite[Exp.~XVI]{SGA4}; the trace morphism and
+  Poincar\'e duality for smooth morphisms~\cite[Exp.~XVIII]{SGA4}; the
+  compatibility of Betti and \(\ell\)-adic cycle classes~\cite{CTS}; continuous
+  \'etale cohomology and its cycle class~\cite{Jannsen,SGA4half}; N\'eron
+  models~\cite{BLR}; Herfurtner's table of elliptic surfaces with four singular
+  fibres~\cite{Herfurtner}; the Castelnuovo--Severi inequality~\cite{Stichtenoth},
+  Hurwitz's bound~\cite{Hurwitz}; Faltings'
+  theorem~\cite{Faltings} and its consequence for points of bounded degree due to
+  Frey~\cite{Frey,EHK}; Serre's classification of subgroups of
+  \(\GL_2(\F_\ell)\)~\cite{Serre72}; the genus formula for modular curves of
+  prime level~\cite{RebolledoWuthrich}; the moduli interpretation of modular
+  curves~\cite{SutherlandZywina}; Chebotarev's density theorem~\cite{SerreChebotarev}.
+\item \emph{The companion paper}~\cite{Density}: the definition of a certificate
+  and the certificate theorem for a general coefficient prime, the return
+  lemma and Frobenius criterion, the sibling sign, the Fano-surface
+  construction with its edge maps and projector, and the nonvanishing at
+  \(23\) (\cite[\Dens{cor:loc23}]{Density}), which is proved there with
+  computer assistance. The last enters only Proposition~\ref{prop:c7}.
+\item \emph{Exact computations} in this paper's verification package, listed
+  below. Each is a finite computation in exact arithmetic with a stated
+  acceptance criterion; none is a numerical approximation.
+\end{enumerate}
+Nothing in this paper is formalized in a proof assistant.
+
+\paragraph{Computations.}
+The package is the directory \texttt{verification} of the source distribution,
+in three parts. Each part has a checksum manifest, and one script regenerates
+every output in a temporary directory and compares it byte for byte with the
+tracked file.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+Claim & Computation & Second route\\
+\midrule
+Singular members of the pencil (Lemma~\ref{lem:admissible}) & Gr\"obner elimination of the singular locus over \(\Q(\theta)\) (Singular) & none\\
+Identities of Lemma~\ref{lem:admissible}: the map \(D_s\to R_t\), \(\alpha\), constant term \(-\alpha\) & identities in \(\Q(s)[v]\) (PARI/GP) & none\\
+Discriminant, vanishing orders and Kodaira types (Lemma~\ref{lem:kodaira}); ramification of \(J_3\) & exact rational arithmetic (Python) & none\\
+Generation of \(\SL_2(\F_7)\) by monodromy tuples (Lemma~\ref{lem:linear-monodromy} at \(7\)) & enumeration of all candidate tuples & second program\\
+Local data at \(7\) (Proposition~\ref{prop:local-seven}); the constant \(22362/117649\) (Theorem~\ref{thm:sections-genus}) & enumeration of all \(7^6\) points of a fibre for each local element & Burnside count\\
+Group facts of Proposition~\ref{prop:triangles-seven} & enumeration in \(\SL_2(\F_7)\) & none\\
+Lemmas~\ref{lem:sheets}, \ref{lem:oriented}, \ref{lem:even-order}: \(P_8\), norms, branch data & resultants and factorizations over \(\Q\) (PARI/GP) & none\\
+Lemma~\ref{lem:s4}, the \(S_4\) criterion, the genera of Lemma~\ref{lem:w-line} & enumeration in \(B_0(9)\) and \(S_4\) (Python) & genera also in GAP\\
+Lemma~\ref{lem:lifts}, Propositions~\ref{prop:local-classes}, \ref{prop:complex-conjugation} & lifts, classes and cohomology in \(\Gamma\) (GAP) & proofs by hand\\
+The eight avoiders (Theorem~\ref{thm:avoiders}) & pruned descent through maximal subgroups of \(\Gamma\) (GAP) & unpruned descent\\
+Level-\(7\) curves (Corollary~\ref{cor:seven-families}) & indices and genera of the maximal subgroups (GAP) & none\\
+Genera of \(X_0(\ell)\), \(X_{sp}^+(\ell)\), \(X_{ns}^+(\ell)\), \(5\le\ell\le61\) & coset actions & second program\\
+Thresholds of Corollary~\ref{cor:gonality-torsor} and Proposition~\ref{prop:genus-bounds}; the example \(\ell=17\) after Theorem~\ref{thm:galois-image} & exact rational arithmetic and enumeration in \(\F_\ell^\times\) & proofs by hand\\
+\bottomrule
+\end{tabular}
+\caption{Exact computations and the statements they support. Where a statement is also proved by hand, the computation is a check.}
+\label{tab:computations}
+\end{table}
+
+\paragraph{Search domains and completeness.} The subgroup search of
+Theorem~\ref{thm:avoiders} runs over the conjugacy classes of subgroups of
+\(\Gamma\) reached by descent through maximal subgroups; its completeness is
+proved in the text, and its trust base is GAP's computation of maximal subgroup
+classes, conjugacy tests and conjugacy classes. The unpruned descent, which
+does not use complex conjugation, finds the same eight subgroups and the ninth of
+Remark~\ref{rem:ninth}. The tuple enumeration at \(7\) runs over all pairs of
+nontrivial unipotent elements with a product of trace one; it covers more than the
+monodromy classes and is a check on a hand proof. The genus tables at prime
+level cover every prime from \(5\) to \(61\); larger primes rest on the proof of
+Proposition~\ref{prop:genus-bounds}.
+
+\paragraph{Replay.} The pinned toolchain (Python~3 standard library, PARI/GP,
+GAP and Singular from a fixed Nixpkgs revision) is described in the package. The
+default replay checks every manifest and regenerates every output in a few
+minutes; a second mode adds the unpruned search, about fifteen minutes. No
+randomness enters any computation.

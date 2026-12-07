@@ -1,0 +1,75 @@
+\section{Proof map}\label{sec:proof-map}
+This section names the statement that carries each step and the place
+where a naive argument would fail. Symbols are defined where the
+statements are made; the table needs only the following. For a prime
+\(\ell\nmid30\) (the \emph{coefficient prime}), \(\cA_\ell\) is the rank-six
+\(\F_\ell\)-module \(\Sym^5\F_\ell^2\otimes\det^{-2}\);
+\(b_{\ell,w}\in H^1(\Q(w),\cA_\ell)\) is the reduction modulo \(\ell\) of the
+Abel--Jacobi class of the cycle \(X_w\); \(\cT_\ell\to U\) is the torsor of
+the family class \(c_\ell\); an \emph{\(\ell\)-certificate} is a prime with
+a residue satisfying the five local conditions of
+Definition~\ref{def:certificate}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+Step & Obstruction & Mechanism & Statement\\
+\midrule
+Family class & classes of \(X_t\) defined one field at a time & relative cycle class over \(U\); Leray filtration; specialization & Thm.~\ref{thm:family-class}\\
+Nonvanishing at \(7\) & a family class could be zero & one local nonvanishing at \(23\) from~\cite{Density} & Prop.~\ref{prop:c7}\\
+Monodromy & torsor could be disconnected & Kodaira types force \(\SL_2(\F_\ell)\); Sah's lemma forces all translations & Thm.~\ref{thm:affine-monodromy}\\
+Other primes & \(c_\ell\) could vanish & integral Betti class \(\eta\) of infinite order; comparison with \'etale classes & Thm.~\ref{thm:almost-all-primes}\\
+Criterion & level-\(3\) and level-\(\ell\) conditions could be coupled & Goursat; generation by elements of order \(\ell\); determinant cosets & Thm.~\ref{thm:galois-image}\\
+Level three & the \(\{2,3\}\)-image could avoid the certificate set & exact search in a group of order \(165888\) & Thm.~\ref{thm:avoiders}\\
+Vanishing fibres & \(b_{\ell,w}=0\) for infinitely many \(w\) & gonality of \(\cT_\ell\) exceeds \(8\); Faltings--Frey & Cor.~\ref{cor:bounded-degree}\\
+Non-surjective images & infinite families at small \(\ell\) & Serre's classification; genus \(\ge2\) for \(\ell\ge37\); Faltings & Cor.~\ref{cor:surjective}\\
+\bottomrule
+\end{tabular}
+\caption{The steps of the proof of Theorem~\ref{thm:main}. Each row removes one obstruction; the last column names the statement that does so.}
+\label{tab:proof-map}
+\end{table}
+
+\paragraph{The chain.}
+Fix a prime \(\ell\equiv3\pmod4\) with \(\ell\ge37\) and \(b_\ell\ne0\),
+where \(b_\ell\) is the restriction of \(c_\ell\) to \(U_{\overline\Q}\)
+(Theorem~\ref{thm:almost-all-primes} supplies such \(\ell\)). Let \(E/\Q\)
+be a curve without complex multiplication, with \(j=j(E)\) outside the
+finite sets of Proposition~\ref{prop:level-three},
+Corollary~\ref{cor:bounded-degree} and Corollary~\ref{cor:surjective}.
+\begin{enumerate}
+\item Proposition~\ref{prop:level-three} gives a root \(w\) of
+  \((X+27)(X+3)^3-jX\), of degree at most four, at which the level-\(3\)
+  image of \(\Gal(\overline\Q/\Q(w))\) contains an element of the
+  certificate set. Its proof is the exact subgroup search of
+  Theorem~\ref{thm:avoiders}, made complete by the local classes and complex
+  conjugation (Propositions~\ref{prop:local-classes}
+  and~\ref{prop:complex-conjugation}).
+\item The mod-\(\ell\) image of \(E\) is surjective
+  (Corollary~\ref{cor:surjective}), so that of the twist \(R_w\) over
+  \(\Q(w)\) contains \(\SL_2(\F_\ell)\).
+\item \(b_{\ell,w}\ne0\) (Corollary~\ref{cor:bounded-degree}: the fibre
+  of \(\cT_\ell\) over \(w\) has no \(\Q(w)\)-point).
+\item The Galois-image criterion (Theorem~\ref{thm:galois-image}) gives
+  an element of the image of \(\Gal(\overline\Q/\Q(w))\) satisfying every
+  Frobenius condition of Theorem~\ref{thm:frobenius-conditions}, and
+  Chebotarev's theorem gives \(\ell\)-certificates at a set of primes of
+  positive density.
+\item The certificate theorem of~\cite{Density}
+  (Theorem~\ref{thm:certificate-import}) turns one certificate into an
+  infinite-dimensional summand.
+\end{enumerate}
+
+\paragraph{Where the difficulty lies.}
+The naive route chooses the coefficient prime \(7\) and asks Chebotarev's
+theorem for certificates curve by curve. It fails at two points. The
+Frobenius conditions of a certificate at level \(3\) (through the
+sibling sign) and at level \(7\) (through the class) could be correlated in
+the Galois image; the criterion shows that they are not, because the affine
+part of the image is perfect modulo its determinant. And for a given curve
+the class \(b_{7,w}\) could vanish; the torsor converts ``vanishes'' into
+``is a point of bounded degree on a fixed curve'', which is where gonality
+enters. At \(\ell=7\) the gonality bound reaches only quadratic parameters,
+and Section~\ref{sec:seven} closes the quartic case with a separate
+Riemann--Hurwitz bound; at large \(\ell\) the gonality alone suffices.

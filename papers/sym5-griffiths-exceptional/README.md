@@ -1,0 +1,52 @@
+# Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants
+
+Tavis Rudd · December 2026
+
+[Manuscript (PDF)](sym5_griffiths_exceptional.pdf) · [TeX source](sym5_griffiths_exceptional.tex) · [Verification guide](verification/README.md)
+
+**We prove that for all but finitely many rational numbers j, and for every elliptic curve E over a number field with j-invariant j, the symmetric-fifth summand of the rational Griffiths group of codimension-three cycles on E⁵ is infinite-dimensional, both over $`\overline{\mathbb Q}`$ and over ℂ.**
+
+The finite exceptional set is not effective. The mechanism is a family of Abel–Jacobi classes: over the modular curve X₀(3), the classes of Fano-surface cycles reduced modulo a prime ℓ form a torsor under the symmetric fifth power of the ℓ-torsion, with the full affine group as monodromy, and a Galois-image criterion converts a nonzero fibre of this torsor into local certificates for every curve whose mod-ℓ image is surjective. A gonality bound for curves with affine monodromy shows that only finitely many fibres of degree at most four vanish, and a large prime ℓ leaves only finitely many non-surjective images. At the prime 7 the same method reaches every rational j outside a finite set and three modular curves of level 7. The proof rests on a computer-assisted local certificate from earlier work, on exact finite group computations, and on Faltings' theorem.
+
+## Method
+
+The cycles are the Fano-surface cycles Xₜ of *Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over ℚ* (the companion paper), attached to a parameter t on X₀(3) with j = J₃(t). That paper shows that one local certificate, a prime p with a residue satisfying five local conditions, makes the symmetric-fifth summand infinite-dimensional for every curve whose j-invariant reduces into the certificate's cycle.
+
+1. **The torsor.** For every prime ℓ not dividing 30, the mod-ℓ Abel–Jacobi classes of all Xₜ are the specializations of one class on the open curve U = ℙ¹ ∖ {0, ∞, 5, −27}, constructed from a relative cycle class and the Leray filtration. Its torsor has affine monodromy 𝒜 ⋊ SL₂(𝔽ℓ) as soon as the class is nonzero. The class is nonzero at ℓ = 7 because of the certificate at 23 of the companion paper, and an integral Betti class of the family transports this to all but finitely many ℓ.
+2. **The Galois-image criterion.** Every condition of a certificate at a place of ℚ(w), for a root w of (X+27)(X+3)³ − jX, is a Frobenius condition in one finite Galois extension. When the mod-ℓ image contains SL₂(𝔽ℓ) and the torsor fibre over w is nonzero, Goursat's lemma decouples the coefficient prime from the level-3 conditions (for ℓ ≡ 3 mod 4).
+3. **Level three.** An exact subgroup search in a group of order 165888 shows that the level-9 and sibling-sign image of the Galois group of every rational j outside a finite set meets the certificate set; the obstructions are eight curves of genus 99 to 2965.
+4. **Finiteness.** The torsor has gonality at least 10 for ℓ ≥ 19, so only finitely many parameters of degree at most four have vanishing fibre (Faltings–Frey). For ℓ ≥ 37 every modular curve of a maximal non-surjective mod-ℓ image has genus at least two (Serre's classification and Riemann–Hurwitz), so only finitely many rational j have non-surjective image.
+
+Section 2 of the manuscript, the proof map, names the statement that carries each step.
+
+## Verification
+
+| Claim                                                                                         | Status                                                          | How to check                       |
+|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------------------|
+| Family class, specialization, monodromy, integral class, criterion, gonality, genus bounds   | proved in the manuscript                                        | reading                            |
+| Certificate machinery for a general coefficient prime; certificate at 23                      | imported from the companion paper (the latter computer-assisted) | the companion paper                |
+| Singular members of the pencil; identities in ℚ(s)[v]; Kodaira types                          | exact computation (Singular, PARI/GP, Python)                   | `make check`                       |
+| Monodromy tuples and local data at 7; the constant 22362/117649                               | exact enumeration, with a second route                          | `make check`                       |
+| P₈, sheets and branch data; level-9 and S₄ facts; local classes in Γ                          | exact computation (PARI/GP, Python, GAP)                        | `make check`                       |
+| The eight maximal avoiding subgroups and their genera                                         | exact subgroup search (GAP), with an unpruned second search     | `make check`, `make full-check`    |
+| Genera of X₀(ℓ), X_sp⁺(ℓ), X_ns⁺(ℓ) for 5 ≤ ℓ ≤ 61; thresholds; the example ℓ = 17            | exact computation, with a second route for the genera           | `make check`                       |
+| Statement map, import and evidence registries, ledes, disclosures, vocabulary                 | source consistency only, no mathematics                         | `make check`                       |
+| Committed PDF equals a clean build of the sources                                             | build reproducibility only                                      | `make release-check`               |
+
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content. Exact
+computations used Python, PARI/GP, GAP and Singular.
+
+## Citation
+
+Tavis Rudd, *Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants*, December 2026.
+
+## License
+
+Creative Commons Attribution 4.0 International. [License text](LICENSE)

@@ -1,0 +1,225 @@
+\section{Level three: the image on the \(j\)-line}\label{sec:level-three}
+Condition~(i) of Theorem~\ref{thm:frobenius-conditions} involves only level
+\(9\) and the sibling-sign square roots. This section shows that for all but
+finitely many rational \(j\) some root \(w\) of \(P_j\) satisfies it, by
+determining the subgroups of one finite group that could contain the image
+of \(G_\Q\) and avoid the condition. The coefficient prime plays no role here.
+
+\subsection{The group}
+Let \(E/\Q\) have \(j=j(E)\notin\{0,1728\}\). Its twelve cyclic subgroups of order
+nine are the points over \(j\) of \(X_0(9)\to\PP^1_j\); over each lies a pair of
+\emph{sheets}, the two square roots of \(D(h)\), so the double cover
+\(Y\colon z^2=D(h)\) of \(X_0(9)\) has \(24\) points over \(j\). The four lines
+\(L\subset E[3]\) correspond to the four roots \(w\) of \(P_j\), and over \(L\)
+lie the three \(C_9\) with \(y(h)=w\). Let \(M_L\subset\F_2^3\) be the plane of
+sign changes of an even number of the three sheets pairs over \(L\), and
+\(M_{\mathrm{sib}}=\bigoplus_LM_L\), of dimension eight, spanned by the twelve
+\emph{sibling flips} (sign changes over two \(C_9\) over one line).
+
+\begin{lemma}\label{lem:oriented}\coverage{absent}\uses{lem:sheets}\evidence{sheets}
+Label the two sheets over each \(C_9\) by \(0,1\) so that over each line the
+product of the three sheets labelled \(0\) is \(+r(w_L)\), where
+\(r(w)^2\) is the norm of \(D\) to \(\Q(w)\) (Lemma~\ref{lem:sheets}(2)). Then
+the Galois group of \(Y\) over \(\Q(j)\) lies in
+\(\Gamma=M_{\mathrm{sib}}\rtimes\PGL_2(\Z/9)\), of order \(2^8\cdot648=165888\),
+where \(\PGL_2(\Z/9)\) moves the \(C_9\) and keeps the labels; and the kernel of
+the action on the twelve \(C_9\) lies in \(M_{\mathrm{sib}}\).
+\end{lemma}
+
+\begin{proof}
+An element \(\rho\) maps \((C_9,z)\) to \((gC_9,\rho z)\) with \(g\) its image
+in \(\PGL_2(\Z/9)\). Applied to the sheets labelled \(0\) over \(L\), the product
+\(r(w_L)\) becomes \(\rho(r(w_L))=r(w_{gL})\), so the image triple over \(gL\)
+contains an even number of sheets labelled \(1\). Hence \(\rho=m\cdot g\) with
+\(m\in M_{\mathrm{sib}}\); the permutation action of \(\PGL_2(\Z/9)\) normalizes
+\(M_{\mathrm{sib}}\). An element acting trivially on the \(C_9\) fixes each
+\(w_L\), hence \(r(w_L)\), and changes an even number of signs over each line.
+\end{proof}
+
+Let \(\mathrm{Geo}\subset\Gamma\) be the preimage of the image of \(\SL_2(\Z/9)\),
+of index two; the quotient \(\Gamma/\mathrm{Geo}\) is the determinant modulo
+squares, which on Galois groups is the cyclotomic character \(\chi_3\).
+
+\begin{lemma}\label{lem:even-order}\coverage{absent}\uses{lem:sheets}\evidence{sheets}
+The function \(D\) has even order at every point of \(X_0(9)\) over
+\(j\in\{0,1728,\infty\}\), so \(Y\to X_0(9)\) is unramified there.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:sheets}(1), \(\operatorname{div}D\equiv\operatorname{div}P_8\pmod2\).
+As \(P_8\) is squarefree of even degree, \(\operatorname{div}P_8\) is the sum of
+its eight simple roots minus \(8(h=\infty)\), and no root lies over
+\(\{0,1728,\infty\}\) by Lemma~\ref{lem:sheets}(3). In characteristic zero,
+\(z^2=u\pi^{2k}\) with \(u\) a unit is unramified.
+\end{proof}
+
+\begin{lemma}\label{lem:lifts}\coverage{absent}\evidence{localclasses}
+Let \(x\in\Gamma\) have image \(\bar x\) of order \(n\) in \(\PGL_2(\Z/9)\) and
+order \(n\) itself. The elements of order \(n\) in \(M_{\mathrm{sib}}x\) form one
+\(M_{\mathrm{sib}}\)-conjugacy class if and only if
+\(H^1(\langle\bar x\rangle,M_{\mathrm{sib}})=0\). This holds for \(\bar x\) the
+images of \(S=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)\), \(ST\),
+\(T=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\) and
+\(\operatorname{diag}(1,-1)\).
+\end{lemma}
+
+\begin{proof}
+For \(m\in M_{\mathrm{sib}}\), \((mx)^n=N(m)\) with \(N=1+x+\cdots+x^{n-1}\), and
+conjugation by \(a\) sends \(mx\) to \((m+a-xa)x\); so the order-\(n\) lifts up to
+conjugacy form \(\ker N/(1-x)M_{\mathrm{sib}}=H^1(\langle\bar x\rangle,M_{\mathrm{sib}})\).
+For \(ST\) and \(T\), of orders \(3\) and \(9\), it vanishes as \(M_{\mathrm{sib}}\)
+is a \(2\)-group. The element \(S\) has no fixed point on \(\PP^1(\F_3)\), so the
+lines form two orbits \(\{L,SL\}\) and \(M_{\mathrm{sib}}\) is free over
+\(\F_2[C_2]\). The element \(\operatorname{diag}(1,-1)\) fixes two lines and
+swaps two; over a fixed line it acts on the three \(C_9\) by a transposition,
+and the sum-zero plane of \(\F_2^3\) under a transposition is the regular
+representation; again \(M_{\mathrm{sib}}\) is free. Free modules have vanishing
+cohomology.
+\end{proof}
+
+\begin{proposition}\label{prop:local-classes}\coverage{absent}\uses{lem:even-order,lem:lifts}\imports{modular-genus}\evidence{localclasses}
+A local generator of the geometric monodromy of \(Y\to\PP^1_j\) at
+\(j=1728\), \(0\), \(\infty\) is conjugate in \(\mathrm{Geo}\) to the model
+element \(S\), \(ST\), \(T\) of \(\Gamma\) (acting on \(C_9\) and keeping
+labels), or to its inverse. At each root \(j_e\) of Lemma~\ref{lem:sheets}(3)
+it is a single sibling flip. The geometric monodromy group is
+\(\mathrm{Geo}\), of order \(2^8\cdot324\), and the arithmetic one is \(\Gamma\).
+\end{proposition}
+
+\begin{proof}
+The image of a local generator at \(j_*\in\{1728,0,\infty\}\) in \(\PGL_2(\Z/9)\) is
+the local monodromy of \(X_0(9)\to X(1)\), generated up to conjugacy and
+inversion by \(S\), \(ST\), \(T\), of orders \(n=2,3,9\). By
+Lemma~\ref{lem:even-order}, both sheets over a point of \(X_0(9)\) with
+ramification \(e\) over \(j_*\) have ramification \(e\), so the local generator
+has order \(n\) on all \(24\) sheets; conjugating by \(\mathrm{Geo}\) into the coset of
+the model element, Lemma~\ref{lem:lifts} makes it conjugate to the model
+element. At \(j_e\), \(X_0(9)\) is unramified, so the local generator fixes every
+\(C_9\) and changes the signs exactly over the \(C_9\) at which \(D\) has odd
+order, the two roots of \(P_8\) over \(j_e\): a single sibling flip. The image
+of the geometric monodromy on the \(C_9\) is the image of \(\SL_2(\Z/9)\), of
+order \(324\), and its kernel lies in \(M_{\mathrm{sib}}\)
+(Lemma~\ref{lem:oriented}) and contains a sibling flip; the image of
+\(\SL_2(\Z/9)\) is transitive on the twelve sibling pairs (\(\PSL_2(\F_3)\) is
+transitive on lines, and \(\bigl(\begin{smallmatrix}1&0\\3&1\end{smallmatrix}\bigr)\)
+permutes the three \(C_9\) over a line cyclically), so the kernel contains
+all twelve flips, which span \(M_{\mathrm{sib}}\). The arithmetic group contains
+\(\mathrm{Geo}\) and maps onto \(\chi_3\), so it is \(\Gamma\).
+\end{proof}
+
+\begin{proposition}\label{prop:complex-conjugation}\coverage{absent}\uses{lem:lifts}\evidence{localclasses}
+The image in \(\Gamma\) of complex conjugation is \(\Gamma\)-conjugate to the model
+element of \(\operatorname{diag}(1,-1)\). Its class has \(864\) elements.
+\end{proposition}
+
+\begin{proof}
+On \(E[9]\) complex conjugation is an involution of determinant \(-1\), and
+\(E[9]=E[9]^+\oplus E[9]^-\) with both summands free of rank one, as \(9\) is odd;
+so its image in \(\GL_2(\Z/9)\) is conjugate to \(\operatorname{diag}(1,-1)\), and its
+image in \(\Gamma\) has order two. Lemma~\ref{lem:lifts} gives the conjugacy.
+The class of \(\operatorname{diag}(1,-1)\) in \(\PGL_2(\Z/9)\) has \(648/12=54\)
+elements, each with \(16\) lifts of order two, all conjugate.
+\end{proof}
+
+\subsection{The avoiding subgroups}
+Let \(\mathcal C\subset\Gamma\) be the set of elements that fix a line \(L\) and
+act on the six sheets over \(L\) as a \(4\)-cycle of the \(S_4\) of
+Lemma~\ref{lem:s4}: they fix exactly one \(C_9\) over \(L\), exchange its two
+sheets, and swap the other two \(C_9\). A subgroup \emph{avoids} \(\mathcal C\)
+if it meets it in the empty set. For a subgroup \(H\subset\Gamma\) let \(X_H\)
+be the quotient by \(H\) of the Galois closure of \(Y\to\PP^1_j\), a curve over
+\(\Q\).
+
+\begin{theorem}\label{thm:avoiders}\coverage{absent}\uses{prop:local-classes,prop:complex-conjugation}\evidence{jline}
+Up to conjugacy, the maximal subgroups \(H\subset\Gamma\) that avoid \(\mathcal C\),
+are not contained in \(\mathrm{Geo}\), and contain an involution of the class of
+complex conjugation are the eight groups of the following table. Each \(X_H\)
+is geometrically connected, of the genus listed.
+\begin{center}
+\begin{tabular}{@{}rrrll@{}}
+\toprule
+\(|H|\) & index & genus & image on the twelve \(C_9\) & orbits on lines\\
+\midrule
+648 & 256 & 257 & \(\PGL_2(\Z/9)\) & \([4]\)\\
+128 & 1296 & 892 & \(D_8\) & \([4]\)\\
+48 & 3456 & 2965 & \(D_{12}\) & \([2,2]\)\\
+864 & 192 & 99 & order \(54\) & \([1,2,1]\)\\
+576 & 288 & 127 & \(C_3\times S_3\) & \([1,2,1]\)\\
+384 & 432 & 157 & \(C_6\) & \([1,2,1]\)\\
+108 & 1536 & 1449 & \(C_9\rtimes C_6\) & \([1,3]\)\\
+48 & 3456 & 2687 & \(S_3\) & \([1,3]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+The search descends from \(\Gamma\) through representatives of the conjugacy
+classes of maximal subgroups, identifies subgroups up to
+\(\Gamma\)-conjugacy, and stops at avoiders and at subgroups that are contained
+in \(\mathrm{Geo}\) or contain no involution of the class of complex conjugation
+(both properties pass to subgroups). It is complete: let \(K\) be an avoider
+as in the statement, maximal among them, and
+\(\Gamma=H_0>H_1>\cdots>H_r=K\) a chain with each step maximal. Every \(H_i\)
+with \(i<r\) contains \(K\), so it is not in \(\mathrm{Geo}\), contains the
+involution, and is not an avoider. By induction a \(\Gamma\)-conjugate of each
+\(H_i\) is visited: if \(\gamma H_i\gamma^{-1}\) is visited, \(\gamma H_{i+1}\gamma^{-1}\)
+is maximal in it, hence conjugate in it to a class representative, which
+is visited or identified with a visited conjugate. So a conjugate of \(K\) is
+found, and the final filter by conjugate containment keeps it. The search
+visits \(1192\) classes and finds \(165\) avoiders, eight of them maximal.
+
+Each \(H\) contains an element outside \(\mathrm{Geo}\), so \(H\cdot\mathrm{Geo}=\Gamma\)
+and \(\mathrm{Geo}\) is transitive on \(\Gamma/H\); by
+Proposition~\ref{prop:local-classes}, \(X_H\) is geometrically connected, and its
+genus is given by the Riemann--Hurwitz formula from the cycle types of the
+local generators of Proposition~\ref{prop:local-classes} on \(\Gamma/H\), which are
+the same for an element and its inverse. These cycle types and genera are
+exact computations (Section~\ref{sec:trust}); the same computation gives
+genus \(0\) for \(X_0(9)\) and \(X_0(3)\) and genus \(3\) for \(Y\), as it must.
+\end{proof}
+
+\begin{remark}\label{rem:ninth}
+Without the condition on complex conjugation the same search finds a ninth
+maximal avoider, of index \(6\) and genus \(0\), whose image modulo \(3\) is the
+non-split Cartan subgroup. It contains no involution of the class of complex
+conjugation, so it is never the image of \(G_\Q\); over a number field without
+a real place it can be.
+\end{remark}
+
+\subsection{The level-three set}
+\begin{proposition}\label{prop:level-three}\coverage{absent}\uses{thm:avoiders,prop:complex-conjugation,prop:local-classes,lem:admissible,lem:s4}\imports{faltings}
+There is a finite set \(\Sigma^{(3)}\subset\Q\), not effective, such that for every
+\(E/\Q\) without complex multiplication and with \(j=j(E)\notin\Sigma^{(3)}\), every
+root \(w\) of \(P_j\) is admissible and satisfies (a)--(d), and for some root \(w\)
+the image of \(G_{\Q(w)}\) in the \(S_4\) of Lemma~\ref{lem:s4} contains a
+\(4\)-cycle.
+\end{proposition}
+
+\begin{proof}
+Let \(\Sigma^{(3)}\) be the union of \(\{0,1728\}\); the values
+\(J_3(5)=16384/5\) and \(J_3(1)=1792\) at inadmissible parameters
+(Lemma~\ref{lem:admissible}; the other inadmissible values \(-3\) and \(-27\)
+map to \(0\)); the rational \(J_3(w)\)
+with \(J_1(w)\in\{0,1728,J_1(5)\}\); the rational \(j(h)\) with
+\(D(h)\in\{0,\infty\}\); the rational roots of the quartic of
+Lemma~\ref{lem:sheets}(3); and the \(j\)-images of the rational points of the
+eight curves \(X_H\) of Theorem~\ref{thm:avoiders}. The third and fourth pieces
+are finite because \(J_1\), \(D\) and \(j\) are nonconstant, and the last because
+each \(X_H\) has genus at least \(99\)~\cite{Faltings}.
+
+Let \(j\notin\Sigma^{(3)}\). Every root \(w\) is admissible and satisfies
+(b)--(d), and (a) holds because \(R_w\) is a twist of \(E\). As \(j\) is not a
+branch value of the Galois closure of \(Y\), the image of \(G_\Q\) on the
+\(24\) sheets over \(j\) is a decomposition group, a subgroup of \(\Gamma\) well
+defined up to conjugacy, and it lies in a conjugate of \(H\) if and only if \(j\)
+lifts to a rational point of \(X_H\). The image is not contained in
+\(\mathrm{Geo}\), as \(\chi_3\) is surjective on \(G_\Q\), and it contains the
+image of complex conjugation (Proposition~\ref{prop:complex-conjugation}). If it
+avoided \(\mathcal C\), it would lie in a maximal subgroup with the three
+properties of Theorem~\ref{thm:avoiders}, hence in a conjugate of one of the eight,
+and \(j\) would be the image of a rational point of \(X_H\). So the image meets
+\(\mathcal C\) at an element fixing some line \(L\), with root \(w\); this element
+lies in the image of the stabilizer \(G_{\Q(w)}\) of \(L\), and acts on the
+\(S_4\) at \(w\) as a \(4\)-cycle.
+\end{proof}

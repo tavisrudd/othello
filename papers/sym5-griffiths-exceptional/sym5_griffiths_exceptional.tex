@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Griff}{Griff}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\gon}{gon}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Aut}{Aut}
+% Labels of the cited companion paper, typeset until its numbering is fixed.
+\newcommand{\Dens}[1]{\textsf{#1}}
+\newcommand{\uses}[1]{}
+\newcommand{\coverage}[1]{}
+\newcommand{\imports}[1]{}
+\newcommand{\evidence}[1]{}
+\title{Infinite-Dimensional Symmetric-Fifth Griffiths Groups\\ for All but Finitely Many Rational \(j\)-Invariants}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that for all but finitely many rational numbers \(j\), and for
+every elliptic curve \(E\) over a number field with \(j\)-invariant \(j\),
+the symmetric-fifth summand of the rational Griffiths group of
+codimension-three cycles on \(E^5\) is infinite-dimensional, both over
+\(\overline\Q\) and over \(\C\). The finite exceptional set is not
+effective. The mechanism is a family of Abel--Jacobi classes: over the
+modular curve \(X_0(3)\), the classes of Fano-surface cycles reduced
+modulo a prime \(\ell\) form a torsor under the symmetric fifth power of
+the \(\ell\)-torsion, with the full affine group as monodromy, and a
+Galois-image criterion converts a nonzero fibre of this torsor into local
+certificates for every curve whose mod-\(\ell\) image is surjective. A
+gonality bound for curves with affine monodromy shows that only finitely
+many fibres of degree at most four vanish, and a large prime \(\ell\)
+leaves only finitely many non-surjective images. At the prime \(7\) the
+same method reaches every rational \(j\) outside a finite set and three
+modular curves of level \(7\). The proof rests on a computer-assisted
+local certificate from earlier work, on exact finite group computations,
+and on Faltings' theorem.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+For an elliptic curve \(E\) over a field \(k\) of characteristic zero,
+write \(\Griff^3(E^5_k)_\Q\) for the group of homologically trivial
+codimension-three cycles on \(E^5\) modulo algebraic equivalence, with
+rational coefficients, and \(\Pi\) for the idempotent correspondence
+selecting the symmetric fifth power of \(H^1(E)\) in degree five. In
+\emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All
+Elliptic Curves over \(\Q\)}~\cite{Density} the summand
+\(\Pi\Griff^3(E^5_k)_\Q\), for \(k=\overline\Q\) and \(k=\C\), is shown to
+be infinite-dimensional for a density-one set of rational
+\(j\)-invariants. This paper replaces ``density one'' by ``cofinite''.
+
+\begin{theorem}\label{thm:main}\coverage{absent}\uses{thm:cofinite-ell,thm:almost-all-primes}
+There is a finite set \(\Sigma\subset\Q\) such that for every
+\(j\in\Q\setminus\Sigma\) and every elliptic curve \(E'\) over a number
+field with \(j(E')=j\), the groups \(\Pi\Griff^3(E'^5_{\overline\Q})_\Q\)
+and \(\Pi\Griff^3(E'^5_\C)_\Q\) are infinite-dimensional. The set
+\(\Sigma\) consists of the thirteen rational \(j\)-invariants with complex
+multiplication together with a finite set that is not effective.
+\end{theorem}
+
+The theorem says nothing about the thirteen CM values; the method needs
+an open image. Theorem~\ref{thm:cofinite-ell} gives the precise form: for
+every \(j\) outside \(\Sigma\), a root \(w\) of
+\((X+27)(X+3)^3-jX\) carries local certificates, in the sense of
+\cite{Density}, at a set of primes of positive density.
+
+The same construction at the prime \(7\), where the local input of
+\cite{Density} lives, gives a statement with an explicit coefficient
+prime and a visible boundary. Write \(\bar\rho_{E,\ell}\) for the
+representation of \(\Gal(\overline\Q/\Q)\) on \(E[\ell]\).
+
+\begin{theorem}\label{thm:main-seven}\coverage{absent}\uses{thm:seven}
+There is a finite set \(\Sigma_7\subset\Q\), not effective, such that the
+conclusion of Theorem~\ref{thm:main} holds for every \(j\in\Q\setminus\Sigma_7\)
+without complex multiplication for which \(\bar\rho_{E,7}\) is surjective
+for an elliptic curve \(E/\Q\) with \(j(E)=j\). Consequently every
+\(j\in\Q\) not covered at the prime \(7\) lies in \(\Sigma_7\), in the
+set of CM \(j\)-invariants, or in
+\(j(X_0(7)(\Q))\cup j(X_s^+(7)(\Q))\cup j(X_{ns}^+(7)(\Q))\).
+\end{theorem}
+
+Each of the three level-\(7\) curves has genus zero and a rational point,
+so this boundary is a union of three infinite families; changing the
+coefficient prime removes it.
+
+\subsection{The key idea}
+The cycles are the Fano-surface cycles \(X_t\) of~\cite{Density}, attached
+to a parameter \(t\) on \(X_0(3)\cong\PP^1\) with \(j(R_t)=J_3(t)=(t+27)(t+3)^3/t\).
+In~\cite{Density} one cycle class is shown to be nonzero locally at one
+prime, and the conclusion is spread by Chebotarev's theorem to curves
+whose reduction at some prime resembles that of the original. Here the
+class of \(X_t\) is studied as a function of \(t\). Reduced modulo a prime
+\(\ell\), the Abel--Jacobi classes of all \(X_t\) are the specializations
+of one class \(c_\ell\) on the open curve
+\(U=\PP^1\setminus\{0,\infty,5,-27\}\), with values in
+\(\cA_\ell=\Sym^5R[\ell]\otimes\mu_\ell^{\otimes-2}\); so they are the fibres
+of a torsor \(\cT_\ell\to U\) under \(\cA_\ell\). The torsor is defined over
+\(\Q\) and its affine monodromy is the full group
+\(\cA_\ell\rtimes\SL_2(\F_\ell)\) as soon as \(c_\ell\ne0\).
+
+Two consequences carry the proof. First, a \emph{Galois-image criterion}
+(Theorem~\ref{thm:galois-image}): if the mod-\(\ell\) image of a curve
+contains \(\SL_2(\F_\ell)\) and its torsor fibre is nonzero, the
+translation part of its affine image is everything, and Goursat's lemma
+then decouples the coefficient prime from the level-\(3\) conditions of a
+certificate. Second, an \emph{affine monodromy gonality bound}
+(Theorem~\ref{thm:gonality}): a curve whose Galois closure over \(\PP^1\)
+has group \(V\rtimes H\), with \(V\) a faithful irreducible
+\(\F_p[H]\)-module of rank at least three, has gonality of order
+\(\sqrt{|V|/(84|H|)}\). For \(\cT_\ell\) this exceeds \(8\) once
+\(\ell\ge19\), so by Faltings' theorem in the form of Frey only finitely
+many parameters of degree at most four have vanishing fibre. Every rational
+\(j\) has a root \(w\) of degree at most four whose level-\(3\) Galois data
+permit a certificate, outside a finite set; this is a statement about one
+group of order \(165888\), proved by an exact subgroup search.
+
+The remaining obstruction is the mod-\(\ell\) image. At \(\ell=7\) the
+maximal non-surjective images are parametrized by curves of genus zero,
+which is the boundary in Theorem~\ref{thm:main-seven}. At a prime
+\(\ell\ge37\) every such curve has genus at least two, so only finitely
+many rational \(j\) have non-surjective image. Changing the coefficient
+prime costs one thing: that \(c_\ell\ne0\). This is the role of an integral
+Betti class \(\eta\) of the family (Section~\ref{sec:integral}): it has
+infinite order because its reduction modulo \(7\) is the nonzero class
+\(c_7\), so its reduction modulo \(\ell\) is nonzero for all but finitely
+many \(\ell\). The finitely many bad primes are not computed, which is
+the second source of ineffectivity besides Faltings' theorem.
+
+\subsection{Strategy and trust boundary}
+The proof has four stages, in this order of difficulty.
+\begin{enumerate}
+\item \emph{The torsor} (Sections~\ref{sec:torsor}--\ref{sec:integral}):
+  a relative cycle class over \(U\), its specialization at every admissible
+  parameter of every field of characteristic zero, its monodromy, and the
+  Betti--\'etale comparison that moves nonvanishing from \(\ell=7\) to
+  almost all \(\ell\). This is the bottleneck: no earlier construction
+  of the family class exists, and every later step uses it.
+\item \emph{The criterion} (Section~\ref{sec:criterion}): each condition
+  of a certificate is a Frobenius condition in one finite Galois extension
+  of \(\Q(w)\), and the affine part decouples.
+\item \emph{Level three} (Section~\ref{sec:level-three}): the image of
+  \(\Gal(\overline\Q/\Q)\) on level-\(9\) and sibling-sign data meets the
+  certificate set outside eight curves of genus at least \(99\).
+\item \emph{Finiteness} (Sections~\ref{sec:gonality}--\ref{sec:proof-main}):
+  gonality, genera of modular curves of prime level, Faltings' theorem.
+\end{enumerate}
+Section~\ref{sec:proof-map} gives the full chain with its inputs.
+The statements proved here are proved in the text. Imported from
+\cite{Density} are the certificate machinery stated for a general
+coefficient prime, the Fano-surface construction, and the nonvanishing of
+one class at the prime \(23\), which is proved there with computer
+assistance; that single nonvanishing is the only input of the cofinite
+theorem that depends on a computation over a finite field. Exact
+computations in this paper's verification package certify finite group
+facts at levels \(3\), \(7\) and \(9\), identities of rational functions,
+and the singular members of a pencil of cubic threefolds
+(Section~\ref{sec:trust}). Nothing here is formalized in a proof
+assistant.
+
+\subsection{Related work}
+The certificates, the towers of \(3\)-isogenies that amplify one nonzero
+class into infinitely many independent ones, and the density-one theorem
+are those of~\cite{Density}. The finiteness of exceptional specializations
+of a representation of the fundamental group of a curve, via genus or
+gonality of the covers cut out by smaller images, is the method of
+Cadoret and Tamagawa~\cite{CadoretTamagawa1,CadoretTamagawa2} for
+\(\ell\)-adic representations, and the use of gonality with the theorem of
+Faltings and Frey to control points of bounded degree follows Ellenberg,
+Hall and Kowalski~\cite{EHK}. Cadoret~\cite[Theorem~2.6]{Cadoret} applies these
+results to the locus where classes in \(H^1\) of an \'etale fundamental
+group stay independent under specialization, with applications to
+\(\ell\)-adic Abel--Jacobi maps; Corollary~\ref{cor:bounded-degree} is a
+statement of this kind for one class modulo \(\ell\), made explicit by the
+bound of Theorem~\ref{thm:gonality}, which uses only the affine structure of
+the monodromy. Dvornicich and Zannier~\cite[\S2]{DvornicichZannier} introduce the
+subgroup \(H^1_{\mathrm{loc}}\) of classes whose restriction to every cyclic
+subgroup vanishes; for a class with values in \(\cA_\ell\) this says that
+every element of the affine image has a fixed point. The Galois-image
+criterion is a constrained form of its vanishing, in which the element without a
+fixed point must also satisfy the level-\(3\) and eigenvalue conditions of
+a certificate. Families of cycle classes and their normal functions have been studied
+most closely for the Ceresa cycle: Hain and Matsumoto~\cite{HainMatsumoto}
+relate the Galois action on the fundamental group of a curve to the
+\(\ell\)-adic class of \(C-C^-\), and Kerr and Tayou~\cite{KerrTayou} describe
+the locus where the Ceresa normal function is torsion. The set \(W_\ell\) of
+Corollary~\ref{cor:bounded-degree} is the analogous vanishing locus, modulo
+\(\ell\), for the normal function of the Fano-surface cycles. For the finiteness of non-surjective
+mod-\(\ell\) images we use Serre's classification of subgroups of
+\(\GL_2(\F_\ell)\)~\cite{Serre72} and genus formulas for modular curves
+of prime level~\cite{RebolledoWuthrich}.
+
+\input{proofmap}
+\input{setting}
+\input{torsor}
+\input{integral}
+\input{criterion}
+\input{levelthree}
+\input{gonality}
+\input{largeprimes}
+\input{cofinite}
+\input{seven}
+\input{trust}
+
+\section{Open problems}\label{sec:open}
+The cofinite theorem is ineffective in two independent ways.
+
+\begin{enumerate}
+\item \emph{The bad coefficient primes.} The set \(P_\eta\) of primes
+  dividing the integral class \(\eta\) is finite and does not contain
+  \(7\). One explicit prime \(\ell\equiv3\pmod4\), \(\ell\ge37\), outside
+  \(P_\eta\) would make the coefficient prime explicit. A nonzero
+  localization of \(b_{\ell,w}\) at one place, found by a Frobenius
+  computation of the kind made at \(23\) in~\cite{Density}, would supply
+  it, and so would a primitive local invariant of \(\eta\) at a cusp. Is
+  \(P_\eta\) empty?
+\item \emph{Rational points.} The curves whose rational points form the
+  exceptional set have genus at least \(99\) at level \(3\) and large
+  gonality at level \(\ell\); Faltings' theorem gives no bound on their
+  points. Which rational \(j\) outside the CM values are exceptional, if
+  any?
+\item \emph{Uniformity in \(\ell\).} For a fixed parameter \(w\), is
+  \(b_{\ell,w}\ne0\) for all but finitely many \(\ell\)? This is an
+  \(\ell\)-independence question for the Abel--Jacobi class of one cycle,
+  and an affirmative answer would describe the exceptional set without
+  reference to a chosen \(\ell\) (Remark~\ref{rem:ell-independence}).
+\item \emph{Number fields.} Over a number field without a real place,
+  complex conjugation no longer constrains the level-\(3\) image, and a
+  ninth subgroup of genus zero avoids the certificate set
+  (Remark~\ref{rem:ninth}). What replaces the cofinite statement there?
+\end{enumerate}
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content. Exact
+computations used Python, PARI/GP, GAP and Singular.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

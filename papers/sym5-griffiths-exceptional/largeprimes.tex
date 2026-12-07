@@ -1,0 +1,90 @@
+\section{Non-surjective images at large primes}\label{sec:large-primes}
+\begin{proposition}\label{prop:serre-classification}\coverage{absent}\imports{serre-subgroups}
+Let \(\ell\ge5\) and \(G\subset\GL_2(\F_\ell)\) with \(\det G=\F_\ell^\times\) and
+\(G\ne\GL_2(\F_\ell)\). Then \(G\) lies in a Borel subgroup, in the normalizer of a
+split or non-split Cartan subgroup, or its image in \(\PGL_2(\F_\ell)\) is
+\(A_4\), \(S_4\) or \(A_5\).
+\end{proposition}
+
+\begin{proof}
+If \(\ell\) divides \(|G|\), then \(G\) contains \(\SL_2(\F_\ell)\), hence equals
+\(\GL_2(\F_\ell)\), or lies in a Borel subgroup~\cite[\S2.4, Proposition~15]{Serre72}.
+Otherwise \cite[\S2.5, Proposition~16 and \S2.6]{Serre72} gives a Cartan
+subgroup, the normalizer of one, or the three exceptional images.
+\end{proof}
+
+For a subgroup \(M\subset\GL_2(\F_\ell)\) with \(\det M=\F_\ell^\times\) and \(-1\in M\), let
+\(X_M\) be the modular curve over \(\Q\), geometrically connected, of degree
+\(d_M=[\PSL_2(\F_\ell):\Gamma'_M]\) over \(X(1)\), where \(\Gamma'_M\) is the image of
+\(M\cap\SL_2(\F_\ell)\) in \(\PSL_2(\F_\ell)\). Its genus is
+\[
+ g(X_M)=1+\frac{d_M}{12}-\frac{e_2}4-\frac{e_3}3-\frac{e_\infty}2,
+\]
+where \(e_2\), \(e_3\) are the numbers of cosets of \(\Gamma'_M\) fixed by the
+elliptic elements of orders \(2\) and \(3\), and \(e_\infty\) the number of orbits
+of \(T=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\)~\cite[\S3, genus formula before Proposition~13]{RebolledoWuthrich}.
+
+\begin{proposition}\label{prop:genus-bounds}\coverage{absent}\imports{modular-genus}\evidence{genera,prime-checks}
+For every prime \(\ell\ge37\) and every maximal subgroup \(M\) of the types of
+Proposition~\ref{prop:serre-classification} with \(\det M=\F_\ell^\times\), enlarged by
+the scalars in the exceptional case, the curve \(X_M\) has genus at least two.
+\end{proposition}
+
+\begin{proof}
+\emph{Fixed points.} For \(x\) the image of a semisimple non-central
+\(X\in\SL_2(\F_\ell)\), the number of cosets of \(\Gamma'\) fixed by \(x\) is
+\(|C(x)|\,|x^{\PSL_2}\cap\Gamma'|/|\Gamma'|\le|C(x)|\), where \(C(x)\) is the
+centralizer in \(\PSL_2(\F_\ell)\). The elements \(g\in\SL_2(\F_\ell)\) with
+\(gXg^{-1}=\pm X\) form \(\F_\ell[X]^\times\cap\SL_2(\F_\ell)\), of order \(\ell\pm1\),
+together with at most one further coset of it; so \(|C(x)|\le\ell+1\), and
+\(e_2,e_3\le\ell+1\), the elliptic elements having orders prime to \(\ell\). The
+centralizer of \(T\) has order \(\ell\), so \(T\) fixes at most \(\ell\) cosets, and
+its other orbits have length \(\ell\): \(e_\infty\le\ell+d_M/\ell\), with
+\(e_\infty=d_M/\ell\) when \(\ell\nmid|\Gamma'|\). Hence
+\[
+ g(X_M)\ge1+\frac{d_M(\ell-6)}{12\ell}-\frac{7(\ell+1)}{12}-\frac\ell2,
+\]
+without the last term when \(\ell\nmid|\Gamma'|\).
+
+\emph{Borel.} Here \(d_M=\ell+1\) and the count is exact: \(e_2=1+(\frac{-1}\ell)\),
+\(e_3=1+(\frac{-3}\ell)\), \(e_\infty=2\), so
+\(g(X_0(\ell))\ge(\ell+1)/12-1/2-2/3=(\ell-13)/12\ge2\).
+
+\emph{Cartan normalizers.} For the non-split Cartan normalizer
+\(d_M=\ell(\ell-1)/2\), and the bound is \(1+(\ell^2-33\ell-8)/24\), which is at least
+\(2\) for \(\ell\ge34\). For the split one \(d_M=\ell(\ell+1)/2\), and the bound is
+\(1+(\ell^2-31\ell-20)/24\ge2\) for \(\ell\ge33\).
+
+\emph{Exceptional images.} Here \(|\Gamma'|\le60\) is prime to \(\ell\), so
+\(d_M\ge\ell(\ell^2-1)/120\) and
+\(g\ge1+(\ell^2-1)(\ell-6)/1440-7(\ell+1)/12\), which is \(497/60\) at \(\ell=37\) and
+increases for \(\ell\ge19\).
+\end{proof}
+
+The exact genera of \(X_0(\ell)\), \(X_{sp}^+(\ell)\) and \(X_{ns}^+(\ell)\), computed
+from the coset actions for every prime \(5\le\ell\le61\) by two independent
+programs (Section~\ref{sec:trust}), agree with the closed formulas
+of~\cite[Proposition~13 and the formulas following it]{RebolledoWuthrich}, where those for \(X_0\) and \(X_{sp}^+\) are quoted from earlier work and show why small
+\(\ell\) are excluded: \(X_{ns}^+(11)\) has genus one and \(X_0(13)\) genus zero.
+With scalars in \(M\) and surjective determinant, the projective image is not
+inside \(\PSL_2(\F_\ell)\), so of the exceptional types only \(S_4\) occurs, for
+\(\ell\equiv\pm3\pmod8\); the bound above does not need this.
+
+\begin{corollary}\label{cor:surjective}\coverage{absent}\uses{prop:serre-classification,prop:genus-bounds}\imports{faltings,modular-moduli}
+For every prime \(\ell\ge37\), the set \(N_\ell\) of \(j\in\Q\) without complex
+multiplication for which \(\bar\rho_{E,\ell}\) is not surjective, for some
+(equivalently every) \(E/\Q\) with \(j(E)=j\), is finite.
+\end{corollary}
+
+\begin{proof}
+The determinant of \(\bar\rho_{E,\ell}\) is the cyclotomic character, onto
+\(\F_\ell^\times\). By Proposition~\ref{prop:serre-classification} a non-surjective image
+lies in one of finitely many maximal groups \(M\) up to conjugacy, each
+containing \(-1\) (in the exceptional case after multiplying by the scalars), so
+\(j\in j(X_M(\Q))\)~\cite{SutherlandZywina}, as \(j\ne0,1728\). Each \(X_M\) has genus at least two
+(Proposition~\ref{prop:genus-bounds}), hence finitely many rational
+points~\cite{Faltings}. Surjectivity does not depend on the twist: quadratic
+twists change the image by the scalars \(\pm1\), and with surjective determinant
+the image is surjective if and only if it contains \(\SL_2(\F_\ell)\), a condition
+on the commutator subgroup.
+\end{proof}

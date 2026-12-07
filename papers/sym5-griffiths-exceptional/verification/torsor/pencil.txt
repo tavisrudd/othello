@@ -1,0 +1,29 @@
+discriminant locus in theta (chart x0=1):
+[1]:
+   _[1]=1
+   _[2]=th
+   _[3]=th+6
+   _[4]=th^2-3*th-9
+   _[5]=7*th^2+3*th+9
+[2]:
+   1,1,1,1,1
+theta=inf: affine dimension of the singular cone (0 = smooth):
+0
+minpoly th: projective dimension and degree of the singular locus:
+0
+10
+minpoly th+6: projective dimension and degree of the singular locus:
+0
+6
+minpoly th^2-3*th-9: projective dimension and degree of the singular locus:
+1
+4
+minpoly 7*th^2+3*th+9: projective dimension and degree of the singular locus:
+0
+10
+minpoly th+3: projective dimension and degree of the singular locus:
+-1
+32
+minpoly th^2+3*th+9: projective dimension and degree of the singular locus:
+-1
+32

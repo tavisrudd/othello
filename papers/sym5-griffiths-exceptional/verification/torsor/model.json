@@ -1,0 +1,45 @@
+{
+ "K1_disc_identity": true,
+ "K2_euler_sum": 12,
+ "K2_kodaira": {
+  "-27": "II",
+  "0": "I1",
+  "5": "I0*",
+  "inf": "I3"
+ },
+ "K2_orders_A_B_Delta": {
+  "-27": [
+   1,
+   1,
+   2
+  ],
+  "0": [
+   0,
+   0,
+   1
+  ],
+  "5": [
+   2,
+   3,
+   6
+  ],
+  "inf": [
+   0,
+   0,
+   3
+  ]
+ },
+ "K3_untwisted_disc_at_5": -696570347520,
+ "K4_5_is_root": true,
+ "K4_5_simple_root": true,
+ "K4_J3_at_5": "16384/5",
+ "K4_J3_minus_1728": true,
+ "K4_cofactor_cubic_times_5": [
+  "-729",
+  "2375",
+  "205",
+  "5"
+ ],
+ "K5_cubic": true,
+ "K5_mu": true
+}

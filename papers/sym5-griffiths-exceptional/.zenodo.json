@@ -1,0 +1,21 @@
+{
+  "title": "Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "For all but finitely many rational j, the symmetric-fifth summand of the Griffiths group of the fifth power of every elliptic curve with j-invariant j is infinite-dimensional, via the affine monodromy of a torsor of Abel-Jacobi classes of Fano-surface cycles, a Galois-image criterion, a gonality bound, and a change of coefficient prime, with exact finite group computations.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Griffiths groups",
+    "elliptic curves",
+    "algebraic cycles",
+    "Abel-Jacobi map",
+    "Galois representations",
+    "gonality",
+    "modular curves"
+  ]
+}

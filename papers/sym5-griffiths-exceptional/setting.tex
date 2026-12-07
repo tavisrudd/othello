@@ -1,0 +1,177 @@
+\section{Setting and the certificate machinery}\label{sec:setting}
+Fields have characteristic zero unless they are finite; \(\overline\Q\) is
+the algebraic closure of \(\Q\) in \(\C\), and \(G_K=\Gal(\overline\Q/K)\)
+for a number field \(K\subset\overline\Q\). A \emph{coefficient prime} is a
+prime \(\ell\nmid30\). Cycle groups have coefficients in \(\Z_{(\ell)}\)
+unless rational coefficients are indicated, and Tate modules are
+covariant. Throughout, \cite{Density} is cited by the labels of its
+statements.
+
+\subsection{The family}
+For \(t\) in a field put \(d=t-5\) and let
+\[
+ R_t:\quad y^2=x^3-27d^2(t+3)(t+27)\,x+54d^3(t+27)(t^2+18t-27)
+\]
+be the root model of~\cite[\Dens{eq:root-model}]{Density}, with
+\(j(R_t)=J_3(t)=(t+27)(t+3)^3/t\). Its discriminant is
+\(-2^8\cdot3^{12}(t-5)^6t(t+27)^2\), so \(R\) is an elliptic curve over
+\[
+ U=\PP^1_\Q\setminus\{0,\infty,5,-27\}=\Spec\Q[t,1/(t(t-5)(t+27))].
+\]
+The coordinate \(t\) is the coordinate of~\cite[\Dens{lem:moduli}]{Density}
+on \(X_0(3)\): for \(J\ne0,1728\) the four roots of
+\(P_J(X)=(X+27)(X+3)^3-JX\) are the parameters \(t\) with \(J_3(t)=J\), and
+\(R_t\) is then a quadratic twist of any curve with \(j\)-invariant \(J\).
+
+For a \emph{marking} \(s\) with \(s^2=t\), \(s\ne1\), put \(\theta=6/(s-1)\),
+\(\mu=\theta^2+3\theta+9\), and let \(\mathcal V_s\subset\PP^4\) be the
+\(A_5\)-invariant cubic threefold \(\{p_3+\theta g_3=0\}\) of
+\cite[\Dens{app:fano}]{Density}, which contains the base line \(\ell_0\).
+For an \emph{admissible} \(t\)~\cite[\Dens{subsec:fano}]{Density} the
+edge maps \(f_{ij}\) from the Fano surface \(S_s\) of \(\mathcal V_s\) to
+\(R_t\) are defined, and so is the \emph{direct cycle}
+\(X_t=\tfrac12\tr_*Z_s\) on \(R_t^5\), a homologically trivial
+codimension-three cycle with \(\Pi X_t=X_t\), where
+\(Z_s=\Pi\bigl((f_s^\flat)_*[S_s]-[-1]_*(f_s^\flat)_*[S_s]\bigr)\) and
+\(\tr\) is the trace from the marking algebra \(k[s]/(s^2-t)\). The
+definition of admissibility asks that \(t(t+27)(t-5)\ne0\) and that each
+square root \(s\) of \(t\) satisfy \(s\ne1\), \(s^2\ne-3\), \(\mu\ne0\),
+\(\mathcal V_s\) smooth, the incidence cubic \(\Phi_s\) separable, and the
+incidence open of \(S_s\) nonempty. In characteristic zero this collapses.
+
+\begin{lemma}\label{lem:admissible}\coverage{absent}\imports{density-fano}\evidence{pencil,identities}
+A parameter \(t\) in a field of characteristic zero is admissible if and
+only if \(t\notin\{0,5,-27,-3,1\}\).
+\end{lemma}
+\begin{proof}
+The conditions \(t(t+27)(t-5)\ne0\), \(s\ne\pm1\) and \(s^2\ne-3\) are the
+exclusions in the statement; we show that they imply the others. Let
+\(s\) be a square root of \(t\). Then \(\theta=6/(s-1)\ne0\) and
+\(\mu=9(t+3)/(s-1)^2\ne0\). The cubic \(\mathcal V_s\) is smooth: the singular
+members of the pencil \(\{(s-1)p_3+6g_3=0\}\) are those with
+\(s^2\in\{0,5,-27\}\) and \(s=\infty\) (exact elimination, Section~\ref{sec:trust}).
+
+\emph{Separability.} Let \(\alpha\) and \(\beta\) be the leading and
+\(v^2\)-coefficients of \(\Phi_s\), and \(k_s=18(t+3)/(s-1)\ne0\). The
+curve \(D_s:r^2=\Phi_s(u^2)\) maps to \(R_t\)~\cite[\Dens{eq:fano-rho}]{Density},
+and this is the identity of polynomials
+\[
+ k_s^6\alpha^2\,\Phi_s(v)=F_t\bigl(k_s^2(\alpha v+\beta/3)\bigr),\qquad
+ F_t(x)=x^3-27d^2(t+3)(t+27)x+54d^3(t+27)(t^2+18t-27),
+\]
+in \(\Q(s)[v]\) (exact identity, Section~\ref{sec:trust}); it specializes
+to every \(s\) at which \(s-1\) and \(\mu\) are nonzero. Also
+\(\alpha=\theta(\theta+6)(\theta^2-3\theta-9)/\mu^3=54\theta s(5-t)/(\mu^3(s-1)^3)\ne0\).
+The substitution \(v\mapsto k_s^2(\alpha v+\beta/3)\) is affine and
+invertible, so \(\Phi_s\) is separable if and only if \(F_t\) is, that is,
+if and only if \(t(t-5)(t+27)\ne0\).
+
+\emph{The incidence open.} It suffices to work over an algebraic closure,
+since an open subscheme is empty if and only if its base change is. We
+use the notation of~\cite[\Dens{subsec:fano-recipe}]{Density}: lines of
+\(\mathcal V_s\) missing \(\ell_0\) project from \(\ell_0\) to lines of
+the plane \(\PP^2_{[a:b:x]}\), the conic \(Q_0\) parametrizes the planes
+through \(\ell_0\) meeting \(\mathcal V_s\) in \(\ell_0\) and two residual
+lines, and \(D_s\) parametrizes residual lines. The constant term of
+\(\Phi_s\) is \(-\alpha\ne0\) (exact identity), so \(D_s\) is smooth. Choose
+residual lines \(M_1,M_2\), with \(u_i\ne\infty\), \(r_i\ne0\), over distinct
+general points \(q_1,q_2\in Q_0\) with \(L_w(q_i)\ne0\). They meet \(\ell_0\)
+at the distinct points \([y:w]=[1:-u_i]\), so they are skew and span a
+hyperplane \(H'\supset\ell_0\), which corresponds to the line \(q_1q_2\) and
+is therefore a general hyperplane through \(\ell_0\). By Bertini's theorem
+\(H'\cap\mathcal V_s\) is smooth away from \(\ell_0\), and at a point
+\(P\in\ell_0\) it is singular only if \(H'\) is the tangent hyperplane at
+\(P\), a one-parameter family; so it is a smooth cubic surface. On it the
+skew lines \(M_1,M_2\) have five common transversals, one of which is
+\(\ell_0\). Let \(L\) be another. If \(L\) met \(\ell_0\), the pairwise
+meeting lines \(\ell_0,M_i,L\) would be coplanar, so \(L\) would be the
+other residual line over \(q_i\) for \(i=1\) and \(i=2\), which differ. So
+\(L\) misses \(\ell_0\) and projects onto the line \(q_1q_2\), which meets
+\(Q_0\) in two distinct points with \(L_w\ne0\), and \(L\) meets exactly one
+residual line over each of them, namely \(M_i\). Hence \(L\) lies in the
+incidence open.
+\end{proof}
+
+So the admissible parameters of \(U(k)\) are those other than \(1\) and
+\(-3\), and \(J_3(1)=1792\), \(J_3(-3)=0\).
+
+\subsection{Abel--Jacobi classes at a coefficient prime}
+Let \(\ell\) be a coefficient prime and \(R\) an elliptic curve over a field
+\(k\) of characteristic different from \(\ell\). The projector
+\(\Pi\)~\cite[\Dens{eq:projector}]{Density} has denominator \(120\), so it
+is an idempotent correspondence over \(\Z_{(\ell)}\). Put
+\[
+ \cT^{(\ell)}_R=\Sym^5T_\ell(R)(-2),\qquad
+ \cA_\ell(R)=\cT^{(\ell)}_R/\ell=\Sym^5R[\ell]\otimes\mu_\ell^{\otimes-2}.
+\]
+For a codimension-three cycle \(Y=\Pi Y\) on \(R^5\) over \(k\), its
+continuous \(\ell\)-adic class lies in
+\[
+ \Pi H^6(R^5,\Z_\ell(3))=H^1(k,\cT^{(\ell)}_R)
+\]
+by~\cite[\Dens{eq:aj}]{Density}; write \(\cl_\ell(Y)\) for it. For an admissible parameter \(t\in k\) put
+\[
+ b_{\ell,t}=\cl_\ell(X_t)\bmod\ell\in H^1(k,\cA_\ell(R_t)).
+\]
+On \(\GL_2(\F_\ell)\) the module \(\cA_\ell(R)\) is
+\(\cA_\ell=\Sym^5\F_\ell^2\otimes\det^{-2}\); on \(\SL_2(\F_\ell)\) the twist is
+invisible.
+
+\subsection{Certificates}
+The definitions and the theorem in this subsection are those
+of~\cite{Density}, which states them for every coefficient prime; we recall
+what is used. For a prime \(p\ge5\), \(p\equiv2\pmod3\), condition
+\((\mathrm T)\) on an integer \(a\) asks that \(3\mid a\), \(a\ne0\), and no
+elliptic curve over \(\F_p\) with trace \(a\) has \(j\)-invariant \(1728\)
+\cite[\Dens{subsec:towers}]{Density}. For \(\bar w\in\F_p\) satisfying
+\((\mathrm T)\) for the trace of \(R_{\bar w}\), the forward map \(f\) on
+residues has a cycle through \(\bar w\), and its \emph{predecessor}
+\(\bar u\) and \emph{siblings} are defined there.
+
+\begin{definition}[{\cite[\Dens{def:certificate}]{Density}}]\label{def:certificate}
+Let \(\ell\) be a coefficient prime. An \emph{\(\ell\)-certificate} is a pair
+\((p,\bar w)\) of a prime \(p\) and a residue \(\bar w\in\F_p\) such that
+\begin{enumerate}
+\item \(p\ge5\), \(p\notin\{7,\ell\}\) and \(p\equiv2\pmod3\);
+\item \(\bar w\) is a good residue~\cite[\Dens{def:good-residue}]{Density};
+\item the trace \(a\) of \(R_{\bar w}\) over \(\F_p\) satisfies \((\mathrm T)\);
+\item \(\cl_\ell(\bar X_{\bar w})\ne0\) in \(H^1(\F_p,\cT^{(\ell)}_{R_{\bar w}})\);
+\item the two siblings \(\bar s\) of the step from the predecessor \(\bar u\)
+  to \(\bar w\) satisfy \(\#R_{\bar s}(\F_{p^2})=p^2+1+(a^2-2p)\).
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[{\cite[\Dens{thm:certificate}]{Density}}]\label{thm:certificate-import}\coverage{absent}\imports{density-certificate}
+Let \((p,\bar w)\) be an \(\ell\)-certificate, \(K\) a number field, \(v\) a
+place of \(K\) with \(K_v=\Q_p\), and \(t\in K\) a \(v\)-integral parameter
+whose residue lies on the cycle of \(\bar w\) and is not \(5\), such that
+\(R_t\) has no complex multiplication. Then
+\(\Pi\Griff^3(E'^5_k)_\Q\) is infinite-dimensional for \(k=\overline\Q\) and
+\(k=\C\) and every elliptic curve \(E'\) over a number field with
+\(j(E')=j(R_t)\).
+\end{theorem}
+
+We use the theorem only with \(t=w\) and the residue \(\bar w\) itself.
+Condition~(4) is reached through two further results of~\cite{Density}.
+For an elliptic curve \(R\) over a number field \(K\) and
+\(b\in H^1(K,\cA_\ell(R))\), let \(K_b\) be the fixed field of the kernel of
+the homomorphism to which \(b\) restricts on \(G_{K(R[\ell])}\); it is a
+finite Galois extension of \(K\), and \(b\) is inflated from
+\(\Gal(K_b/K)\).
+
+\begin{lemma}[{\cite[\Dens{lem:return}, \Dens{lem:frobenius-criterion}]{Density}}]\label{lem:return-import}\coverage{absent}\imports{density-return}
+Let \(K\) be a number field, \(w\in K\) admissible, \(\ell\) a coefficient
+prime, and \(v\) a place of \(K\) of degree one over a prime
+\(p\notin\{2,3,7,\ell\}\) at which \(w\) is integral with good residue
+\(\bar w\) and at which \(K_b\) is unramified, for \(b=b_{\ell,w}\). Then
+\(\loc_v\cl_\ell(X_w)\) is the inflation of \(\cl_\ell(\bar X_{\bar w})\), and
+\(\loc_vb\ne0\) if and only if \(b(\varphi_v)\notin(\varphi_v-1)\cA_\ell\)
+for a Frobenius element \(\varphi_v\in\Gal(K_b/K)\) at \(v\). In particular
+\(\loc_vb\ne0\) implies condition~(4) of Definition~\ref{def:certificate}
+for \((p,\bar w)\).
+\end{lemma}
+
+The last sentence holds because inflation is injective and reduction
+modulo \(\ell\) commutes with it. Equivalently, \(\loc_vb\ne0\) says that
+the affine transformation \(x\mapsto\varphi_vx+b(\varphi_v)\) of \(\cA_\ell\)
+has no fixed point.

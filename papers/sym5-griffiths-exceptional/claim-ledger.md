@@ -1,0 +1,29 @@
+# Claim–proof–novelty ledger
+
+Each row names a manuscript statement by its stable label, where it is proved, and what it rests on.
+Novelty text lives only here; every other surface quotes these rows or points to them. The manuscript
+and README make no novelty or priority claim.
+
+| Row | Label                                                                                    | Proved in | Rests on                                                                                                                                                                                                                                       |
+|-----|------------------------------------------------------------------------------------------|-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| C1  | `lem:admissible`                                                                         | §3        | `pencil` and `identities` evidence; the companion's definition of admissibility and the recipe (`density-fano`)                                                                                                                                |
+| C2  | `prop:edge-family`, `lem:correspondences`, `lem:relative-class`, `thm:family-class`      | §4        | SGA 4 XVIII 2.9, 3.2.5 (`sga4-duality`); Jannsen and SGA 4½ for the cycle class (`cycle-class`); BLR §1.2 Prop. 8 (`neron`); the companion's Fano construction and the proof of its integral-model lemma (`density-fano`)                       |
+| C3  | `lem:kodaira`, `lem:linear-monodromy`, `lem:sym5`, `thm:affine-monodromy`                | §4        | Herfurtner Table 1 (`herfurtner`); `model`, `tuples` evidence; SGA 4 XVI 1.6, 4.1                                                                                                                                                              |
+| C4  | `prop:c7`                                                                                | §4        | the companion's certificate at 23 (`density-loc23`), computer-assisted there                                                                                                                                                                   |
+| C5  | `prop:local-seven`                                                                       | §4        | `local` evidence (hand proof and enumeration)                                                                                                                                                                                                  |
+| C6  | `lem:torsion-free`, `lem:betti-class`, `prop:comparison`, `thm:almost-all-primes`        | §5        | SGA 4 XVI 4.1, 1.6 (`sga4-comparison`); rational compatibility of Betti and ℓ-adic cycle classes (`betti-etale-cycle-class`; Colliot-Thélène–Skorobogatov §1.1, which gives a sketch reference; primary source not read); C4                    |
+| C7  | `lem:sheets`, `lem:s4`, `thm:frobenius-conditions`, `thm:galois-image`, `cor:route`      | §6        | `sheets`, `groups`, `prime-checks` evidence; the companion's certificate theorem, return lemma, Frobenius criterion, sibling sign, spread lemma (`density-*`); Chebotarev; Serre's open image (through the companion)                            |
+| C8  | `lem:oriented`, `lem:even-order`, `lem:lifts`, `prop:local-classes`, `prop:complex-conjugation`, `thm:avoiders`, `prop:level-three` | §7 | `sheets`, `localclasses`, `jline` evidence (GAP search; completeness proved in the text; trust base GAP's maximal-subgroup and conjugacy routines); Rebolledo–Wuthrich for the genus formula (`modular-genus`); Faltings |
+| C9  | `thm:gonality`, `prop:triangles-seven`, `cor:gonality-torsor`, `cor:bounded-degree`      | §8        | Castelnuovo–Severi (Stichtenoth Thm 3.11.3, number confirmed only secondarily); Hurwitz 1893 p. 404; EHK Theorem 9 (Frey Prop. 2, read only through reviews; rational point supplied); `groups7`, `prime-checks` evidence                       |
+| C10 | `prop:serre-classification`, `prop:genus-bounds`, `cor:surjective`                       | §9        | Serre 1972 §§2.4–2.6; Rebolledo–Wuthrich genus formula; Sutherland–Zywina for the moduli interpretation (abstract read only; pinpoint open); Faltings; `genera`, `prime-checks` evidence                                                        |
+| C11 | `thm:cofinite-ell`, `thm:main`                                                           | §10, §1   | C6–C10                                                                                                                                                                                                                                         |
+| C12 | `lem:mod3-cases`, `lem:sections`, `lem:equidistribution`, `thm:sections-genus`, `lem:w-line`, `thm:seven`, `cor:seven-families`, `thm:main-seven` | §11, §1 | C3–C5, C7–C10; `local`, `model`, `groups`, `sheets`, `level7` evidence                                               |
+
+Positioning (no priority claim). The related-work paragraph of the introduction characterizes
+Cadoret–Tamagawa I and II, Cadoret 2021, Ellenberg–Hall–Kowalski, Dvornicich–Zannier,
+Hain–Matsumoto and Kerr–Tayou from partial reads of the cited sections (preprint versions for the
+arXiv items); the fixed-point reading of the Dvornicich–Zannier group H¹_loc is a direct reformulation
+of their definition by restriction to cyclic subgroups, not a statement made in their paper.
+
+Novelty rows: none. No sentence of the form "to our knowledge" or "first" appears in the manuscript or
+README; a novelty claim would need a literature audit and a row here first.

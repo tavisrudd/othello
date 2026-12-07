@@ -1,0 +1,89 @@
+{
+ "G1_G2_level7": {
+  "A_coinvariants_under_SL2_zero": true,
+  "C7_per_det": {
+   "1": 56,
+   "2": 56,
+   "3": 112,
+   "4": 56,
+   "5": 112,
+   "6": 168
+  },
+  "C7_size": 560,
+  "C7_trace0_eigenvalues": [
+   [
+    1,
+    6
+   ]
+  ],
+  "C7_trace_nonzero_per_det": {
+   "1": 56,
+   "2": 56,
+   "3": 112,
+   "4": 56,
+   "5": 112,
+   "6": 112
+  },
+  "SL2_F7_perfect": true,
+  "order_GL2_F7": 2016
+ },
+ "G3_level3": {
+  "GL2_F3_subgroups_from_two_generators": 55,
+  "avoiding_det_surjective_subgroups": 3,
+  "avoiding_shapes_order_exponent": [
+   [
+    8,
+    8
+   ]
+  ],
+  "det_minus1_involutions_in_class": true,
+  "level3_class_size": 12
+ },
+ "G4_level9": {
+  "B0_9_order": 972,
+  "affine_action_checked": true
+ },
+ "G5_S4": {
+  "criterion_4cycle_iff_odd_and_sheet_swap": true,
+  "maximal_4cycle_free": [
+   {
+    "order": 4,
+    "transpositions": 2
+   },
+   {
+    "order": 4,
+    "transpositions": 2
+   },
+   {
+    "order": 4,
+    "transpositions": 2
+   },
+   {
+    "order": 6,
+    "transpositions": 3
+   },
+   {
+    "order": 6,
+    "transpositions": 3
+   },
+   {
+    "order": 6,
+    "transpositions": 3
+   },
+   {
+    "order": 6,
+    "transpositions": 3
+   },
+   {
+    "order": 12,
+    "transpositions": 0
+   }
+  ]
+ },
+ "G6_wline": {
+  "A4_closure_genus": 9,
+  "X0_9_over_X0_3_genus": 0,
+  "X_S3_letters_genus": 3,
+  "Z3_sheets_genus": 3
+ }
+}

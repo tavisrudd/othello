@@ -1,0 +1,370 @@
+\section{The Abel--Jacobi torsor}\label{sec:torsor}
+This section constructs, for every coefficient prime \(\ell\), a class
+\(c_\ell\in H^1(U,\cA_\ell(R))\) whose specialization at every admissible
+parameter \(t\) of every field of characteristic zero is \(b_{\ell,t}\), and
+computes its monodromy. The construction runs the specialization argument
+of~\cite[\Dens{prop:specialization}]{Density} over the base \(U\) instead of a
+henselian trait; the only new point is that the projector \(\Pi\) need not
+be idempotent as an operator on the relative cohomology complex, and the
+argument uses only its action on stalks.
+
+\subsection{The edge maps over the marking curve}
+Put \(W=\Spec\Q[s,1/(s(s^2-5)(s^2+27))]\) and \(q\colon W\to U\),
+\(s\mapsto s^2\), finite \'etale of degree two. Let \(\mathcal V\subset\PP^4\times W\)
+be the pencil \((s-1)p_3+6g_3=0\), whose fibre at \(s\ne1\) is
+\(\mathcal V_s\), and \(W''=W\setminus\{s=\pm1,\ s^2=-3\}\).
+
+\begin{proposition}\label{prop:edge-family}\coverage{absent}\uses{lem:admissible}\imports{density-fano,neron}\evidence{pencil}
+\begin{enumerate}
+\item The morphism \(\mathcal V\to W\) is smooth, and its relative Fano
+  scheme \(\sigma\colon\mathcal S\to W\) is smooth and projective of relative
+  dimension two with geometrically connected fibres; \(\ell_0\) is a section.
+\item The indeterminate \(s\) is an admissible marking over \(\Q(s)\), and each
+  edge map \(f_{ij}\colon\mathcal S_{\Q(s)}\to R_{\Q(s)}\) extends uniquely
+  to a \(W\)-morphism \(f_{ij}\colon\mathcal S\to R_W\), with
+  \(f_{ij}=f_{45}\circ g^{-1}\) for \(g\in A_5\) with \(g(4)=i\), \(g(5)=j\).
+\item For every point \(x\colon\Spec k\to W''\), the marking \(s(x)\) is
+  admissible and the restriction of \(f_{45}\) to \(\mathcal S_x\) is the edge
+  map \(f_{45}\) of~\cite[\Dens{app:fano}]{Density} at the marking \(s(x)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) No member \(\mathcal V_s\) with \(s\in W\) is singular
+(Lemma~\ref{lem:admissible} and its elimination; the member \(s=1\) is
+\(\{g_3=0\}\), which is smooth), so \(\mathcal V\to W\) is smooth. The relative
+Fano scheme of a smooth family of cubic threefolds is smooth and projective
+of relative dimension two with geometrically connected fibres, as used in
+the proof of~\cite[\Dens{lem:integral-model}]{Density}, and \(\ell_0\) lies on
+every member.
+
+(2) Admissibility of \(s\) over \(\Q(s)\) is Lemma~\ref{lem:admissible}. The
+curve \(R_W\) is an abelian scheme over the connected Dedekind scheme \(W\),
+hence the N\'eron model of its generic fibre~\cite[\S1.2,
+Proposition~8]{BLR}. As \(\mathcal S\) is smooth over \(W\), the N\'eron
+mapping property extends each \(f_{ij}\) uniquely; \(A_5\) acts on
+\(\mathcal S\) over \(W\), so the relation \(f_{ij}=f_{45}\circ g^{-1}\)
+extends.
+
+(3) Over \(W''\) the scalars \(2,3,s-1,\theta,\mu,t,t+27,t-5,t+3,s\),
+\(k_s\) and \(\alpha\) are units. The construction of the relative domain of
+the recipe in the proof of~\cite[\Dens{lem:integral-model}]{Density} uses
+only these units and the smoothness of \(Q_0\), so it applies over the
+coordinate ring of \(W''\) and gives an open \(\mathcal U\subset\mathcal S_{W''}\)
+and a morphism \(\mathcal U\to R_{W''}\) whose base change to every point
+\(x\) is the recipe on \(\mathcal S_x\). It agrees with \(f_{45}\) on the
+generic fibre of \(\mathcal U\), which is schematically dense because
+\(\mathcal U\) is flat over \(W''\) and reduced; \(R\) is separated, so they
+agree on \(\mathcal U\). For \(x\) as stated, \(s(x)\) is admissible
+(Lemma~\ref{lem:admissible}), \(\mathcal S_x\) is integral, and
+\(f_{45}|_{\mathcal S_x}\) agrees with the recipe on the nonempty incidence
+open; a rational map from a smooth variety to an abelian variety extends in
+at most one way, so it is the edge map at \(s(x)\).
+\end{proof}
+
+Put \(f^\flat=(f_{05},\ldots,f_{45})-(f_{05},\ldots,f_{45})\circ\ell_0\colon\mathcal S\to R^5_W\),
+let \(h_1\colon\mathcal S\to X:=R^5_U\) be its composite with the projection
+\(R^5_W\to R^5_U\), and \(h_2=[-1]\circ h_1\). Since \(q\) is finite \'etale,
+\(\mathcal S\to U\) is smooth and projective of relative dimension two, and
+\(h_1,h_2\) are \(U\)-morphisms.
+
+\subsection{The relative cycle class}
+We use the following standard compatibility over a field.
+
+\begin{lemma}\label{lem:correspondences}\coverage{absent}\imports{cycle-class}
+Let \(X,Y,Z\) be smooth projective varieties over a field \(k\) and
+\(\alpha\), \(\beta\) correspondences on \(X\times Y\), \(Y\times Z\) with
+\(\Z_{(\ell)}\) coefficients. On \(H^*(X_{\bar k},\Lambda(*))\) and on continuous
+\(\ell\)-adic cohomology of \(X\), the correspondence
+\(\beta\circ\alpha=p_{13*}(p_{12}^*\alpha\cdot p_{23}^*\beta)\) acts as
+\(\cl(\beta)_*\circ\cl(\alpha)_*\), where \(\gamma_*x=\mathrm{pr}_{2*}(\mathrm{pr}_1^*x\cup\cl(\gamma))\).
+\end{lemma}
+
+\begin{proof}
+Write \(a=\cl(\alpha)\), \(b=\cl(\beta)\), and let \(p_X,p_Y\) and \(q_Y,q_Z\)
+be the projections of \(X\times Y\) and \(Y\times Z\), and
+\(s_X,s_Z\) those of \(X\times Z\). Base change in the cartesian square
+formed by \(p_{12}\), \(p_{23}\), \(p_Y\), \(q_Y\) gives
+\(q_Y^*p_{Y*}=p_{23*}p_{12}^*\), and the projection formula for \(p_{23}\)
+and then for \(p_{13}\) gives
+\[
+ b_*a_*x=q_{Z*}\bigl(p_{23*}p_{12}^*(p_X^*x\cup a)\cup b\bigr)
+ =s_{Z*}\bigl(s_X^*x\cup p_{13*}(p_{12}^*a\cup p_{23}^*b)\bigr),
+\]
+using \(p_X\circ p_{12}=s_X\circ p_{13}\) and \(q_Z\circ p_{23}=s_Z\circ p_{13}\).
+The cycle class commutes with flat pullback, intersection product and proper
+pushforward~\cite[(3.25)]{Jannsen}, \cite[Cycle, \S2.3]{SGA4half}, so
+\(p_{13*}(p_{12}^*a\cup p_{23}^*b)=\cl(\beta\circ\alpha)\).
+\end{proof}
+
+\begin{lemma}\label{lem:relative-class}\coverage{absent}\uses{lem:correspondences}\imports{sga4-duality,density-fano}
+Let \(\ell\) be a coefficient prime, \(\Lambda=\Z/\ell\), \(B\) a noetherian
+\(\Z[1/\ell]\)-scheme, \(R\to B\) an elliptic curve, \(g\colon X=R^5\to B\),
+\(\sigma\colon S\to B\) smooth and projective of relative dimension two,
+\(h_1,\ldots,h_r\colon S\to X\) morphisms over \(B\), and \(a_i\in\Lambda\).
+There is a class \(c_B\in H^1(B,\cA_\ell(R))\) such that for every field \(k\)
+and point \(x\colon\Spec k\to B\),
+\[
+ x^*c_B=\cl_\ell\Bigl(\Pi\sum_ia_i(h_{i,x})_*[S_x]\Bigr)\bmod\ell
+ \quad\text{in }H^1(k,\cA_\ell(R_x)),
+\]
+for any lift of the \(a_i\) to \(\Z_{(\ell)}\). For \(\varphi\colon B'\to B\),
+\(c_{B'}=\varphi^*c_B\).
+\end{lemma}
+
+\begin{proof}
+\emph{Gysin classes.} As \(\sigma\) and \(g\) are smooth of relative
+dimensions \(2\) and \(5\), \(\sigma^!\Lambda=\Lambda(2)[4]\) and
+\(g^!\Lambda=\Lambda(5)[10]\) with the trace maps as counits~\cite[Exp.~XVIII,
+Th\'eor\`eme~3.2.5]{SGA4}. From \(\sigma=g\circ h_i\) we get
+\(h_i^!\Lambda_X(5)[10]=\Lambda_S(2)[4]\), and adjunction for the proper
+\(h_i\) gives \(h_{i*}\colon H^0(S,\Lambda)\to H^6(X,\Lambda(3))\). These maps
+are built from trace morphisms, which commute with base change and
+composition~\cite[Exp.~XVIII, Th\'eor\`eme~2.9, (Var~2), (Var~3)]{SGA4}; so
+\(h_{i*}\) commutes with base change, and over a field \(h_*(1)\) is the cycle
+class of \(h_*[S]\), with multiplicity.
+
+\emph{The operator.} Put \(K=Rg_*\Lambda(3)\). Each of the diagonal, the
+correspondences \(O\times R\) and \(R\times O\) on the \(i\)-th factor, and the
+graphs of the permutations of the factors is a closed subscheme
+\(\Gamma\subset X\times_BX\), smooth over \(B\) of relative dimension five, and
+acts on \(K\) by \(\mathrm{pr}_{2*}(\mathrm{pr}_1^*(-)\cup\gamma_*(1))\), a
+morphism in \(D(B,\Lambda)\) compatible with base change by the same two
+citations. Let \(\Pi_B\in\operatorname{End}(K)\) be the \(\Lambda\)-linear
+combination of composites of these operators that mirrors the formula for
+\(\Pi\)~\cite[\Dens{eq:projector}]{Density}; its coefficients lie in
+\(\Z[1/120]\). No idempotency of \(\Pi_B\) on \(K\) is used.
+
+\emph{Stalks.} At a geometric point \(\bar x\), the stalk of
+\(e_b:=H^b(\Pi_B)\) on \(H^b(X_{\bar x},\Lambda(3))\) (proper base change) is
+the composite of the fibre operators, which by Lemma~\ref{lem:correspondences}
+is the action of the correspondence \(\Pi\); by
+\cite[\Dens{lem:fano-projector}]{Density}, whose proof uses only that \(5!\)
+is a unit, it is \(0\) for \(b\ne5\) and an idempotent with image
+\(\Sym^5H^1(R_{\bar x},\Lambda)(3)\) for \(b=5\). A morphism of sheaves that
+vanishes on every geometric stalk is zero, so \(e_b=0\) for \(b\ne5\) and
+\(e_5^2=e_5\). Cup product of the five pullbacks of \(R^1f_*\Lambda\), followed
+by \(e_5\), induces on stalks the isomorphism of
+\cite[\Dens{lem:fano-projector}]{Density}, hence an isomorphism of lisse sheaves
+\(e_5R^5g_*\Lambda(3)\simeq\Sym^5R^1f_*\Lambda(3)\simeq\cA_\ell(R)\), using
+\(R^1f_*\Lambda\simeq R[\ell](-1)\).
+
+\emph{The class.} The Leray spectral sequence
+\(E_2^{a,b}=H^a(B,R^bg_*\Lambda(3))\Rightarrow H^{a+b}(X,\Lambda(3))\) is the
+hypercohomology spectral sequence of the canonical filtration of \(K\), with
+filtration \(F^aH^n\) the image of \(H^n(B,\tau_{\le n-a}K)\). An endomorphism
+of \(K\) acts on every \(\tau_{\le b}K\), hence on the spectral sequence,
+preserving \(F\), and on \(E_2^{a,b}\) through \(H^a(B,e_b)\). Put
+\(x=\sum a_ih_{i*}(1)\) and \(y=\Pi_Bx\). The image of \(y\) in
+\(F^0/F^1=E_\infty^{0,6}\subset E_2^{0,6}\) is \(e_6\) of the image of \(x\),
+which is zero; so \(y\in F^1\). No differential enters \(E_r^{1,5}\), so
+\(F^1/F^2=E_\infty^{1,5}\subset H^1(B,R^5g_*\Lambda(3))\). With \(\bar y\) the
+image of \(y\) there, put
+\begin{equation}\label{eq:family-class}
+ c_B=e_5(\bar y)\in H^1(B,e_5R^5g_*\Lambda(3))=H^1(B,\cA_\ell(R)).
+\end{equation}
+
+\emph{Base change.} The base-change morphism \(\varphi^*K\to K'\) commutes
+with the operators and the Gysin maps, and \(\varphi^*\) is exact on sheaves,
+so it commutes with truncation. Hence pullback maps \(F^a\) to \(F'^a\),
+\(x\) to \(x'\) and \(y\) to \(y'\), and on \(F^1/F^2\) it carries \(e_5\) to
+\(e_5'\).
+
+\emph{Fields.} For \(B=\Spec k\) the Leray spectral sequence is the
+Hochschild--Serre spectral sequence. Over \(k\) the operator \(\Pi_k\) acts on
+\(H^6(X,\Lambda(3))\) as the idempotent correspondence \(\Pi\)
+(Lemma~\ref{lem:correspondences}), so \(\Pi_ky=y\) and \(e_5\bar y=\bar y\):
+the class \(c_k\) is the image of \(\Pi x\) under
+\(\Pi H^6(X,\Lambda(3))=H^1(k,\cA_\ell(R))\). By the Gysin step and
+Lemma~\ref{lem:correspondences}, \(\Pi x\) is the class of
+\(\Pi\sum a_i(h_{i,x})_*[S_x]\), which is the reduction of the continuous
+class, as the continuous Hochschild--Serre spectral sequence~\cite{Jannsen}
+maps to the finite-level one compatibly with \(\Pi\).
+\end{proof}
+
+\begin{theorem}\label{thm:family-class}\coverage{absent}\uses{lem:relative-class,prop:edge-family,lem:admissible}\imports{density-fano}
+Let \(\ell\) be a coefficient prime and \(c_\ell\in H^1(U,\cA_\ell(R))\) the
+class of Lemma~\ref{lem:relative-class} for \(B=U\), \(\mathcal S\to U\),
+\(h_1,h_2\) and \(a_1=1/2\), \(a_2=-1/2\). For every field \(k\) of
+characteristic zero and every admissible \(t_0\in U(k)\),
+\[
+ t_0^*c_\ell=b_{\ell,t_0}\quad\text{in }H^1(k,\cA_\ell(R_{t_0})).
+\]
+The class \(c_\ell\) is defined over \(\Q\), and its restriction
+\(b_\ell\) to \(U_{\overline\Q}\) is the class of the same construction
+over \(\overline\Q\).
+\end{theorem}
+
+\begin{proof}
+The fibre of \(\mathcal S\to U\) over \(t_0\) is \(\mathcal S\times_WW_{t_0}\),
+with \(W_{t_0}=\Spec k[s]/(s^2-t_0)\). If \(t_0\) is not a square it is the
+Fano surface \(S_s\) over \(k(s)\), and \((h_{1,t_0})_*[\mathcal S_{t_0}]\) is the
+pushforward of \((f_s^\flat)_*[S_s]\) along \(R^5_{k(s)}\to R^5_k\); if
+\(t_0=s_0^2\) it is \(S_{s_0}\sqcup S_{-s_0}\) and the pushforward is the
+sum. By Proposition~\ref{prop:edge-family}(3) the maps on the fibres are the
+edge maps of~\cite[\Dens{app:fano}]{Density}, so
+\(\Pi\sum_ia_i(h_{i,t_0})_*[\mathcal S_{t_0}]=\tfrac12\tr_*Z_s=X_{t_0}\), as
+\(\Pi\) is defined over \(k\) and commutes with \(\tr_*\). Apply
+Lemma~\ref{lem:relative-class}; the last sentence is its base-change clause.
+\end{proof}
+
+The trace from \(W\) to \(U\) is built into the fibres of \(\mathcal S\to U\),
+so no corestriction is needed. The class \(c_\ell\) defines an
+\(\cA_\ell(R)\)-torsor \(\cT_\ell\to U\), finite \'etale of degree \(\ell^6\)
+and defined over \(\Q\); for an admissible \(t\in U(k)\), the fibre
+\(\cT_{\ell,t}\) has a \(k\)-point if and only if \(b_{\ell,t}=0\).
+
+\subsection{Monodromy}
+\begin{lemma}\label{lem:kodaira}\coverage{absent}\imports{herfurtner}\evidence{model}
+The minimal model \(R\to\PP^1\) has Kodaira fibres \(I_1\) at \(t=0\),
+\(I_3\) at \(t=\infty\), \(I_0^*\) at \(t=5\) and \(\mathrm{II}\) at
+\(t=-27\), and good reduction elsewhere. For generators
+\(\gamma_0,\gamma_\infty,\gamma_5,\gamma_{-27}\) of \(\pi_1(U(\C),b)\) with
+product one in a suitable order, the monodromy on \(H_1(R_b,\Z)\) sends them
+to conjugates in \(\SL_2(\Z)\) of \(\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\),
+\(\bigl(\begin{smallmatrix}1&3\\0&1\end{smallmatrix}\bigr)\), \(-1\) and
+\(\bigl(\begin{smallmatrix}1&1\\-1&0\end{smallmatrix}\bigr)\), with product one
+in the same order.
+\end{lemma}
+
+\begin{proof}
+The vanishing orders of \((A,B,\Delta)\), as sections of
+\(\mathcal O(4),\mathcal O(6),\mathcal O(12)\), are \((0,0,1)\) at \(0\),
+\((0,0,3)\) at \(\infty\), \((2,3,6)\) at \(5\) and \((1,1,2)\) at \(-27\), and
+\(\min(3v(A),2v(B))<12\) everywhere, so the model is minimal (exact
+computation; the Euler numbers sum to \(12\)). Herfurtner's
+table~\cite[Table~1, p.~322]{Herfurtner} reads the types off these orders and
+gives the monodromy normal forms \(\bigl(\begin{smallmatrix}1&n\\0&1\end{smallmatrix}\bigr)\)
+for \(I_n\), \(-1\) for \(I_0^*\) and
+\(\bigl(\begin{smallmatrix}1&1\\-1&0\end{smallmatrix}\bigr)\) for
+\(\mathrm{II}\), up to conjugacy. The images of generators with product one
+have product one.
+\end{proof}
+
+The cover \(R[\ell]\to U\) is finite \'etale; its geometric monodromy group
+is the same over \(\overline\Q\) and over \(\C\)~\cite[Exp.~XVI,
+Corollaire~1.6]{SGA4} and, by the comparison theorem for \(H^1\) with finite
+coefficients~\cite[Exp.~XVI, Th\'eor\`eme~4.1]{SGA4}, is the image of
+\(\pi_1^{\mathrm{top}}(U(\C))\),
+acting on \(R_b[\ell]=H_1(R_b,\Z)/\ell\) through the reduction of the action
+above. Write \(g_x\in\SL_2(\F_\ell)\) for the image of \(\gamma_x\).
+
+\begin{lemma}\label{lem:linear-monodromy}\coverage{absent}\uses{lem:kodaira}\evidence{tuples}
+For every prime \(\ell\ge5\), the geometric monodromy group of \(R[\ell]\)
+over \(U_{\overline\Q}\) is \(\SL_2(\F_\ell)\).
+\end{lemma}
+
+\begin{proof}
+The elements \(g_0\), \(g_\infty\) are nontrivial unipotent (\(3\not\equiv0\)),
+\(g_5=-1\), and \(g_{-27}\) has characteristic polynomial \(x^2-x+1\). If
+the fixed lines of \(g_0\) and \(g_\infty\) differ, in a basis of the two
+lines \(g_0=\bigl(\begin{smallmatrix}1&a\\0&1\end{smallmatrix}\bigr)\) and
+\(g_\infty=\bigl(\begin{smallmatrix}1&0\\b&1\end{smallmatrix}\bigr)\) with
+\(ab\ne0\); they generate the two root groups, which generate
+\(\SL_2(\F_\ell)\). If the fixed lines agree, all four elements preserve that
+line, and the eigenvalues on it form a character of the Borel subgroup; the
+relation gives eigenvalue \(-1\) for \(g_{-27}\), but
+\((-1)^2-(-1)+1=3\not\equiv0\pmod\ell\).
+\end{proof}
+
+\begin{lemma}\label{lem:sym5}\coverage{absent}
+Let \(\ell\ge7\). The \(\SL_2(\F_\ell)\)-module \(\Sym^5\F_\ell^2\) is absolutely
+irreducible and faithful, has no nonzero invariants, and
+\(H^1(H,M)=0\) for every group \(H\) and \(\F_\ell[H]\)-module \(M\) on which
+some central element of \(H\) acts by a scalar other than \(1\).
+\end{lemma}
+
+\begin{proof}
+The element \(u=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\) acts on
+the monomials \(x^{5-i}y^i\) by one Jordan block, as \(5<\ell\); so
+\(\ker(u-1)=\langle x^5\rangle\), and a nonzero invariant subspace over
+\(\overline\F_\ell\) contains \(x^5\). Applying \(x\mapsto x+cy\) for
+\(\ell\ge6\) values of \(c\) and a Vandermonde argument
+(\(\binom5i\not\equiv0\)) gives every monomial. The kernel of the action
+consists of scalars \(\lambda=\pm1\) with \(\lambda^5=1\), so it is trivial.
+For the last claim (Sah's lemma), let \(z\) be the central element and
+\(\xi\) a cocycle; comparing \(\xi(zh)\) with \(\xi(hz)\) gives
+\((z-1)\xi(h)=(h-1)\xi(z)\), so \(\xi\) is the coboundary of
+\((z-1)^{-1}\xi(z)\). Here \(z=-1\) acts on \(\Sym^5\) by \(-1\).
+\end{proof}
+
+\begin{theorem}\label{thm:affine-monodromy}\coverage{absent}\uses{lem:linear-monodromy,lem:sym5,thm:family-class}
+Let \(\ell\) be a coefficient prime. Then \(c_\ell\ne0\) if and only if
+\(b_\ell\ne0\). If \(b_\ell\ne0\), the geometric affine monodromy group of
+\(\cT_\ell\) is \(\cA_\ell\rtimes\SL_2(\F_\ell)\), so \(\cT_\ell\) is
+geometrically connected, and the arithmetic one is
+\(\cA_\ell\rtimes\GL_2(\F_\ell)\).
+\end{theorem}
+
+\begin{proof}
+Inflation--restriction for \(1\to\pi_1(U_{\overline\Q})\to\pi_1(U)\to G_\Q\to1\)
+gives
+\[
+ \ker\bigl(H^1(U,\cA_\ell)\to H^1(U_{\overline\Q},\cA_\ell)\bigr)
+ =H^1\bigl(G_\Q,\cA_\ell^{\pi_1(U_{\overline\Q})}\bigr)=0
+\]
+by Lemmas~\ref{lem:linear-monodromy} and~\ref{lem:sym5}. Let \(\widehat G\) be the
+geometric affine image; it maps onto \(\SL_2(\F_\ell)\). Its translation
+subgroup is normal, hence \(\SL_2(\F_\ell)\)-stable, so it is \(0\) or
+\(\cA_\ell\) (Lemma~\ref{lem:sym5}). If it were \(0\), \(\widehat G\) would
+be a complement to \(\cA_\ell\), and complements are conjugate by
+translations because \(H^1(\SL_2(\F_\ell),\cA_\ell)=0\); then \(b_\ell=0\). The
+arithmetic linear image contains \(\SL_2(\F_\ell)\) and has determinant the
+cyclotomic character modulo \(\ell\), which is surjective.
+\end{proof}
+
+\begin{proposition}\label{prop:c7}\coverage{absent}\uses{thm:family-class,thm:affine-monodromy,lem:admissible}\imports{density-loc23}
+\(c_7\ne0\) and \(b_7\ne0\).
+\end{proposition}
+
+\begin{proof}
+Let \(w=-729/11\), admissible by Lemma~\ref{lem:admissible}. By
+Theorem~\ref{thm:family-class}, \(w^*c_7=b_{7,w}\). Let \(\kappa\colon R_w\to E_0\)
+be the isomorphism over \(\Q\) to the curve \(176\mathrm c2\) of
+\cite[\Dens{eq:kappa}]{Density} and \(B=(\kappa^{\times5})_*X_w\). The class of
+\(B\) modulo \(7\) has nonzero localization at
+\(23\)~\cite[\Dens{cor:loc23}]{Density}, and \(\cl_7(B)=\kappa_*\cl_7(X_w)\)
+\cite[\Dens{lem:transport}]{Density}; so \(b_{7,w}\ne0\) and \(c_7\ne0\), and
+\(b_7\ne0\) by Theorem~\ref{thm:affine-monodromy}.
+\end{proof}
+
+Any single admissible point with nonzero class would serve here; the
+certificate at \(23\) is the one available.
+
+\subsection{Local data at the prime seven}\label{subsec:local-seven}
+For Section~\ref{sec:seven} we record the local monodromy of \(\cT_7\). Let
+\(u_x=(v_x,g_x)\in\cA_7\rtimes\SL_2(\F_7)\) be the image of \(\gamma_x\), and
+call the image of \(b_7\) in \(H^1(\langle\gamma_x\rangle,\cA_7)=\cA_7/(g_x-1)\cA_7\)
+its local class at \(x\).
+
+\begin{proposition}\label{prop:local-seven}\coverage{absent}\uses{lem:kodaira,lem:sym5}\evidence{local}
+Let \(n\) be the order of \(u_x\) and \(f_x\) the proportion of points of a
+fibre of \(\cT_7\) (an \(\cA_7\)-torsor with \(7^6\) points) not lying in an
+orbit of \(\langle u_x\rangle\) of length \(n\). Then:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Point & \(\Sym^5g_x\) on \(\cA_7\) & \(n\) & points not in an \(n\)-orbit & \(f_x\)\\
+\midrule
+\(t=0\), \(t=\infty\) & one Jordan block, eigenvalue \(1\) & \(7\) & \(\Fix(u_x)\): \(7\) or \(0\) & \(\le7^{-5}\)\\
+\(t=-27\) & eigenvalues \(3,5,6\), each twice & \(6\) & \(\Fix(u_x^2)\): \(49\) & \(7^{-4}\)\\
+\(t=5\) & \(-1\) & \(2\) & \(\Fix(u_x)\): \(1\) & \(7^{-6}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The local classes at \(t=5\) and \(t=-27\) vanish.
+\end{proposition}
+
+\begin{proof}
+At \(t=0,\infty\), \(g\) is a nontrivial unipotent, so \(\Sym^5g\) is one
+Jordan block of size six (proof of Lemma~\ref{lem:sym5}); \(u^7\) is the
+translation by \((g-1)^6v=0\), so \(u\) has order \(7\), and \(\Fix(u)\) is
+empty or a coset of the line \(\ker(g-1)\). At \(t=-27\), \(g\) has
+eigenvalues the roots \(3,5\) of \(x^2-x+1\) in \(\F_7\), so \(\Sym^5g\) has
+eigenvalues \(3^{5-2i}\), \(0\le i\le5\), that is \(5,6,3,5,6,3\); none is
+\(1\), so \(u\) is conjugate by a translation to \(g\), with one fixed point
+\(P\), and \(\Fix(u^m)=P+\ker(g^m-1)\): \(g^2\) has the eigenvalue \(1\)
+twice and \(g^3=-1\), so the points outside orbits of length six are the
+\(49\) points of \(\Fix(u^2)\). At \(t=5\), \(\Sym^5(-1)=-1\). Where \(g-1\) is
+invertible the local class group \(\cA_7/(g-1)\cA_7\) is zero.
+\end{proof}

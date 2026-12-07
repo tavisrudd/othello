@@ -1,0 +1,109 @@
+{
+ "H_5_divides_G": false,
+ "H_7^6/(12*336)": "16807/576",
+ "H_CS_induction_grid_N<40_n<40": true,
+ "H_element_orders_G": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  7,
+  8,
+  14,
+  21
+ ],
+ "H_element_orders_SL2F7": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  7,
+  8,
+  14
+ ],
+ "H_gonality_bound_12": 6,
+ "H_gonality_bound_84": 3,
+ "H_involutions_of_SL2F7": [
+  [
+   6,
+   0,
+   0,
+   6
+  ]
+ ],
+ "H_min_positive_-chi_four_periods": "1/6",
+ "H_triangle_sigs_(2,3,c)_are_c>=7": true,
+ "H_triangle_sigs_chi_lt_1/6_with_2_not_(2,3,c)": [
+  [
+   2,
+   4,
+   5
+  ],
+  [
+   2,
+   4,
+   6
+  ],
+  [
+   2,
+   4,
+   7
+  ],
+  [
+   2,
+   4,
+   8
+  ],
+  [
+   2,
+   4,
+   9
+  ],
+  [
+   2,
+   4,
+   10
+  ],
+  [
+   2,
+   4,
+   11
+  ],
+  [
+   2,
+   5,
+   5
+  ],
+  [
+   2,
+   5,
+   6
+  ],
+  [
+   2,
+   5,
+   7
+  ]
+ ],
+ "H_triangle_sigs_chi_lt_1/6_without_2": [
+  [
+   3,
+   3,
+   4
+  ],
+  [
+   3,
+   3,
+   5
+  ]
+ ],
+ "T_class_sizes": [
+  24,
+  24
+ ],
+ "T_classes_distinct": true,
+ "T_true_class_tuples": 336,
+ "T_true_class_tuples_not_generating": 0
+}

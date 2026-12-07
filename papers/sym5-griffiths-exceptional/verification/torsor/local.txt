@@ -1,0 +1,13 @@
+R1 ok t=0: order 7, dim ker(g^k - 1) for k = 1..7: [1, 1, 1, 1, 1, 1, 6]; translation 0: orbit lengths {1: 7, 7: 16806}, 16813 orbits (Burnside count)
+R1 ok t=0: order 7, dim ker(g^k - 1) for k = 1..7: [1, 1, 1, 1, 1, 1, 6]; translation outside (g-1)V: orbit lengths {7: 16807}, 16807 orbits (Burnside count)
+R2 ok t=0: fraction of points outside orbits of length 7 at most 1/16807
+R1 ok t=oo: order 7, dim ker(g^k - 1) for k = 1..7: [1, 1, 1, 1, 1, 1, 6]; translation 0: orbit lengths {1: 7, 7: 16806}, 16813 orbits (Burnside count)
+R1 ok t=oo: order 7, dim ker(g^k - 1) for k = 1..7: [1, 1, 1, 1, 1, 1, 6]; translation outside (g-1)V: orbit lengths {7: 16807}, 16807 orbits (Burnside count)
+R2 ok t=oo: fraction of points outside orbits of length 7 at most 1/16807
+R1 ok t=-27: order 6, dim ker(g^k - 1) for k = 1..6: [0, 2, 0, 2, 0, 6]; translation 0: orbit lengths {1: 1, 2: 24, 6: 19600}, 19625 orbits (Burnside count)
+R2 ok t=-27: fraction of points outside orbits of length 6 at most 1/2401
+R1 ok t=5: order 2, dim ker(g^k - 1) for k = 1..2: [0, 6]; translation 0: orbit lengths {1: 1, 2: 58824}, 58825 orbits (Burnside count)
+R2 ok t=5: fraction of points outside orbits of length 2 at most 1/117649
+R2 ok fractions 7^-5 (t = 0, oo), 7^-4 (t = -27), 7^-6 (t = 5); 19625 = (7^6 + 1 + 49 + 1 + 49 + 1)/6
+R3 ok beta = 22362/117649 = 0.190074 > 0.190; with D >= 7^6: 2g - 2 >= 22362.0, g >= 11182
+done

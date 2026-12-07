@@ -1,0 +1,149 @@
+\section{The integral class and the change of coefficient prime}\label{sec:integral}
+The class \(c_7\) is nonzero because of one computation at \(23\). To move
+nonvanishing to other primes we realize all the classes \(c_\ell\) as
+reductions of one integral Betti class. Work over \(\C\): put
+\(X=R^5_U\), \(g\colon X\to U\), and let
+\(\mathsf Z=\tfrac12h_{1*}[\mathcal S]-\tfrac12h_{2*}[\mathcal S]\) be the
+codimension-three cycle on \(X\) with \(\Z[1/2]\) coefficients behind
+Theorem~\ref{thm:family-class}.
+
+\subsection{Torsion-freeness}
+\begin{lemma}\label{lem:torsion-free}\coverage{absent}\uses{lem:kodaira}
+For every odd prime \(\ell\), the group \(H^6(X(\C),\Z)\) has no
+\(\ell\)-torsion, and \(H^1(U(\C),\mathbb M)\) has no \(\ell\)-torsion for every
+local system \(\mathbb M\) of free \(\Z_{(\ell)}\)-modules of finite rank on
+which the local monodromy \(\gamma_5\) acts by \(-1\).
+\end{lemma}
+
+\begin{proof}
+The surface \(U(\C)\) is \(\PP^1\) minus four points, homotopy equivalent to
+a wedge of three circles, so \(H^a(U(\C),-)=0\) for \(a\ge2\) and
+\(H^1(U(\C),\mathbb M)\) is group cohomology of the free group
+\(\pi_1\). From \(0\to\mathbb M\to\mathbb M\to\mathbb M/\ell\to0\), the
+\(\ell\)-torsion of \(H^1(\mathbb M)\) is a quotient of
+\(H^0(U,\mathbb M/\ell)\), which is zero because \(\gamma_5\) acts on
+\(M/\ell\) by \(-1\ne1\). The Leray spectral sequence of \(g\) has two columns,
+so
+\(0\to H^1(U,R^5g_*\Z)\to H^6(X(\C),\Z)\to H^0(U,R^6g_*\Z)\), and the last
+group is a subgroup of a free stalk. Since \(R^bg_*\Z=\Lambda^b(R^1f_*\Z)^{\oplus5}\),
+the sheaf \(R^5g_*\Z\) is a sum of tensor products of an odd number of copies
+of \(R^1f_*\Z\), on which \(\gamma_5\) acts by \(-1\) (type \(I_0^*\),
+Lemma~\ref{lem:kodaira}); so \(\gamma_5\) acts on \(R^5g_*\Z\) by \(-1\), and the
+first part applies to \(\mathbb M=R^5g_*\Z_{(\ell)}\).
+\end{proof}
+
+\subsection{The projector as pullbacks}
+On each factor of \(X\) let \(F_i=[2]_i^*\), pullback by multiplication by
+\(2\) on the \(i\)-th factor, a \(U\)-endomorphism. On \(H^0,H^1,H^2\) of a
+fibre of that factor it acts by \(1,2,4\); put \(p_i=-(F_i-1)(F_i-4)/2\) and
+\[
+ P=\frac1{120}\sum_{\varpi\in\mathfrak S_5}\operatorname{sgn}(\varpi)\varpi^*
+ \circ p_1\circ\cdots\circ p_5,
+\]
+an endomorphism of \(Rg_*\Lambda(3)\) built from pullbacks by
+\(U\)-morphisms, for \(\Lambda=\Z[1/30]\) (Betti) and \(\Lambda=\Z/\ell^n\),
+\(\ell\nmid30\) (\'etale). As \(1,2,4\) are distinct and \(2-1\), \(2-4\) are
+units in \(\Lambda\), on every stalk \(H^b(X_t,\Lambda)\) the product of the
+\(p_i\) is the projection onto multidegree \((1,\ldots,1)\), and \(P\) is the
+projection \(e_b\) of the proof of Lemma~\ref{lem:relative-class}: zero for
+\(b\ne5\), and for \(b=5\) the idempotent with image \(\Sym^5H^1(3)\). (A
+correspondence acts by \(\varpi_*=(\varpi^{-1})^*\), and the signed sum is
+over the whole group.) Put \(\mathbb T=P\,R^5g_*\Z[1/30](3)\), a direct
+summand of a local system, hence a local system of free
+\(\Z[1/30]\)-modules of rank six.
+
+\begin{lemma}\label{lem:betti-class}\coverage{absent}\uses{lem:relative-class}
+Let \(x\in H^6(X,\Lambda(3))\) be the class of \(\mathsf Z\), Betti for
+\(\Lambda=\Z[1/30]\) and \'etale for \(\Lambda=\Z/\ell^n\). Then \(x\) lies in the
+first step \(F^1\) of the Leray filtration, and \(c_\ell|_{U_\C}=H^1(U,e_5)(\bar x)\)
+for \(\bar x\) the image of \(x\) in \(F^1/F^2\subset H^1(U,R^5g_*\Lambda(3))\)
+and \(\Lambda=\Z/\ell\).
+\end{lemma}
+
+\begin{proof}
+The image of \(x\) in \(H^0(U,R^6g_*)\) has as stalk at \(t\) the restriction
+of \(x\) to \(X_t\) (proper base change in the \'etale case; directly in the
+Betti case), which is \(\tfrac12(h_{1,t})_*(1)-\tfrac12(h_{2,t})_*(1)\). The
+automorphism \([-1]^{\times5}\) acts on \(H^6(X_t)\) by \((-1)^6=1\), and
+\(h_2=[-1]\circ h_1\), so \((h_{2,t})_*(1)=(h_{1,t})_*(1)\) and the stalk is
+zero: \(x\in F^1\). Over \(\C\) the class \(\sum a_ih_{i*}(1)\) of
+Lemma~\ref{lem:relative-class} is the cycle class of \(\mathsf Z\). An
+endomorphism \(\Phi\) of \(Rg_*\Lambda(3)\) preserves the filtration and acts on
+\(F^1/F^2=E_\infty^{1,5}\subset E_2^{1,5}\) through \(H^1(U,H^5(\Phi))\); with
+\(\Phi=\Pi_B\), \eqref{eq:family-class} gives \(c=e_5(e_5\bar x)=e_5\bar x\).
+\end{proof}
+
+\begin{definition}\label{def:eta}
+\(\eta=H^1(U,P)(\bar x)\in H^1(U(\C),\mathbb T)\), with \(x\) the Betti class of
+\(\mathsf Z\).
+\end{definition}
+
+\subsection{The comparison}
+\begin{proposition}\label{prop:comparison}\coverage{absent}\uses{lem:betti-class,lem:torsion-free}\imports{sga4-comparison,betti-etale-cycle-class}
+Let \(\ell\nmid30\).
+\begin{enumerate}
+\item Under Artin's comparison isomorphisms, the Leray spectral sequences of
+  \(g\) in \'etale cohomology with \(\Z/\ell^n\) coefficients and in Betti
+  cohomology correspond, compatibly with \(P\), the truncations, and
+  reduction of coefficients.
+\item Under \(H^6(X(\C),\Z_\ell(3))\simeq H^6_{\mathrm{et}}(X,\Z_\ell(3))\) the Betti
+  class of \(\mathsf Z\) maps to its \(\ell\)-adic class.
+\item Hence \(\eta\bmod\ell\) maps to \(c_\ell|_{U_\C}\) under
+  \(H^1(U(\C),\mathbb T/\ell)\simeq H^1(U_\C,\cA_\ell(R))\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For a morphism \(f\) of \(\C\)-schemes of finite type and an abelian torsion
+sheaf \(F\), the comparison map
+\(\varepsilon^*R^qf_{\mathrm{et}*}F\to R^qf_{\mathrm{cl}*}\varepsilon^*F\) is bijective
+when \(f\) is proper or \(F\) is constructible~\cite[Exp.~XVI,
+Th\'eor\`eme~4.1]{SGA4}. Apply this to \(g\) and to \(U\to\Spec\C\) with the
+constructible sheaves \(R^bg_*\Z/\ell^n\). The comparison maps are maps of
+complexes, \(\varepsilon^*\) is exact and so commutes with truncation, and they
+are natural, so they commute with pullback by the \(U\)-morphisms defining
+\(P\) and with change of coefficients.
+
+(2) Choose a smooth projective compactification \(X\subset\bar X\) and let
+\(\bar{\mathsf Z}\) be the closure of \(\mathsf Z\). The Betti and \(\ell\)-adic
+cycle class maps of a smooth projective complex variety are compatible with
+the comparison isomorphism with \(\Q_\ell\) coefficients~\cite[\S1.1]{CTS}.
+Restriction to \(X\) commutes with both, so the two classes of \(\mathsf Z\)
+agree in \(H^6(X,\Q_\ell(3))\), and their difference lies in the torsion of
+\(H^6_{\mathrm{et}}(X,\Z_\ell(3))\simeq H^6(X(\C),\Z)\otimes\Z_\ell\), which is
+zero by Lemma~\ref{lem:torsion-free}.
+
+(3) Combine (1), (2) and Lemma~\ref{lem:betti-class}.
+\end{proof}
+
+If the compatibility in (2) held only up to a unit of \(\Z_\ell\), nothing
+below would change: only the equivalence \(\eta\bmod\ell\ne0\iff b_\ell\ne0\)
+is used.
+
+\begin{theorem}\label{thm:almost-all-primes}\coverage{absent}\uses{prop:comparison,lem:torsion-free,prop:c7}\imports{sga4-comparison}
+The group \(H^1(U(\C),\mathbb T)\) is a free \(\Z[1/30]\)-module of finite rank
+and \(\eta\) is nonzero. Let \(P_\eta\) be the set of primes dividing \(\eta\)
+in it. Then \(P_\eta\) is finite, \(7\notin P_\eta\), and \(b_\ell\ne0\) for every
+coefficient prime \(\ell\notin P_\eta\).
+\end{theorem}
+
+\begin{proof}
+The group \(\pi_1(U(\C))\) is free of rank three, so \(H^1(\pi_1,\mathbb T)\) is a
+quotient of \(\mathbb T_b^3\), finitely generated. It is torsion-free by
+Lemma~\ref{lem:torsion-free}, as \(\gamma_5\) acts on \(\mathbb T\) by \(-1\);
+so it is free. Write \(\eta=m\eta_0\) with \(\eta_0\) primitive and
+\(m\in\Z[1/30]\); then \(P_\eta\) is the set of primes dividing \(m\). For
+\(\ell\nmid30m\), \(\eta\notin\ell H^1(\mathbb T)\), and
+\(H^1(\mathbb T)/\ell\hookrightarrow H^1(\mathbb T/\ell)\) by the Bockstein
+sequence, so \(\eta\bmod\ell\ne0\); by Proposition~\ref{prop:comparison}(3) the
+restriction of \(c_\ell\) to \(U_\C\) is nonzero, and so is \(b_\ell\), since
+\(H^1(U_{\overline\Q},\cA_\ell)\to H^1(U_\C,\cA_\ell)\) is
+bijective~\cite[Exp.~XVI, Corollaire~1.6]{SGA4}. At \(\ell=7\) the same
+maps carry \(\eta\bmod7\) to \(b_7\ne0\) (Proposition~\ref{prop:c7}), so
+\(\eta\ne0\), \(m\ne0\), and \(7\nmid m\).
+\end{proof}
+
+The integer \(m\) is not computed, so \(P_\eta\) is not known; this is the
+second source of ineffectivity. A nonzero localization of \(b_{\ell,w}\) at
+one place, for one admissible \(w\) and an explicit \(\ell\), would prove
+\(\ell\notin P_\eta\), by Theorem~\ref{thm:family-class}.

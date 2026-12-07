@@ -1,0 +1,623 @@
+{
+  "cor:bounded-degree": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "faltings-frey"
+    ],
+    "kind": "corollary",
+    "statement_sha256": "6137d3315c18b67ccdde32cf8266105c1590973df80459d55be5c46932e76805",
+    "uses": [
+      "cor:gonality-torsor",
+      "thm:family-class",
+      "prop:local-seven"
+    ]
+  },
+  "cor:gonality-torsor": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "prime-checks"
+    ],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "91fa5f6b2092db14074d797a63adbabdc747fa202f088ad2f9b0c97b147859b5",
+    "uses": [
+      "thm:gonality",
+      "prop:triangles-seven",
+      "thm:affine-monodromy",
+      "lem:sym5"
+    ]
+  },
+  "cor:route": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "chebotarev",
+      "serre-open",
+      "density-certificate"
+    ],
+    "kind": "corollary",
+    "statement_sha256": "175840ea7ea622e28368813d987ac74ce15671e57389278da59359ffdd4b9787",
+    "uses": [
+      "thm:galois-image",
+      "thm:frobenius-conditions",
+      "thm:certificate-import"
+    ]
+  },
+  "cor:seven-families": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "level7"
+    ],
+    "imports": [
+      "modular-moduli"
+    ],
+    "kind": "corollary",
+    "statement_sha256": "f0555e085f17bb92f5d0f54f269ca75f14fd7303a2296c3e625117ef78382dcb",
+    "uses": [
+      "thm:seven",
+      "prop:serre-classification"
+    ]
+  },
+  "cor:surjective": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "faltings",
+      "modular-moduli"
+    ],
+    "kind": "corollary",
+    "statement_sha256": "ec61bba16f1e399bc1d0c4298b959520766e42d84bd1dc95dd1db75427faaf4b",
+    "uses": [
+      "prop:serre-classification",
+      "prop:genus-bounds"
+    ]
+  },
+  "lem:admissible": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "pencil",
+      "identities"
+    ],
+    "imports": [
+      "density-fano"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "e3d6659b90479fb0977b3a0bce515a70b89cdf7da963ab4b1c874fe07cba3f41",
+    "uses": []
+  },
+  "lem:betti-class": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "298c4c4c72868b75c9ff72e7f488638c99060339248392977c616d4fbeb756a2",
+    "uses": [
+      "lem:relative-class"
+    ]
+  },
+  "lem:correspondences": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "cycle-class"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "4d53e6d3d923c3a30d9164ffe928058dc42de2187b7b898024470fe6b2ab8321",
+    "uses": []
+  },
+  "lem:equidistribution": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "37b5e58236638bc17f41f34f87aebf8a6fa4389958b00c522eacf3f6342bd51d",
+    "uses": [
+      "thm:affine-monodromy"
+    ]
+  },
+  "lem:even-order": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "sheets"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "7c241b10e3a78be233e791fcb385179978c36a2a807758bcfeec755d93ad3836",
+    "uses": [
+      "lem:sheets"
+    ]
+  },
+  "lem:kodaira": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "model"
+    ],
+    "imports": [
+      "herfurtner"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "ef196dddd29bacff4360bc57bbd44369c19178629caa14ffdf0e1a067e1786d0",
+    "uses": []
+  },
+  "lem:lifts": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "localclasses"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "a22531114da978a807de3e5ccd36f8106aff14006d88ed3c6b3e2247dfee354c",
+    "uses": []
+  },
+  "lem:linear-monodromy": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "tuples"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "7a664fb869fe1f85da8eb949c2f00ce2c1766448ba3576bb2e8b12b6e6b39bc8",
+    "uses": [
+      "lem:kodaira"
+    ]
+  },
+  "lem:mod3-cases": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "916b4c64b135c8e74d0fdd5c6d56d0db9e555b665d7119533c038c8ce235ed56",
+    "uses": []
+  },
+  "lem:oriented": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "sheets"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "7256361c5594aa31d665d603a5297867d69caebbcd89f5ab95afe95d6e5e49a4",
+    "uses": [
+      "lem:sheets"
+    ]
+  },
+  "lem:relative-class": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "sga4-duality",
+      "density-fano"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "fa0098fcf21cf77ec1787c091609dd09c7a4171a23aec4efc687ff6085803cd4",
+    "uses": [
+      "lem:correspondences"
+    ]
+  },
+  "lem:return-import": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "density-return"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "c9d80eea031172ad4d6390b957ef2e8ff5ce44266126eee67b815ec4c3e129f7",
+    "uses": []
+  },
+  "lem:s4": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "groups"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "fa6dae743ba2e44ed3043c7ab8a267e9715c38c0c051d71a912ada4c8ec94e9c",
+    "uses": [
+      "lem:sheets"
+    ]
+  },
+  "lem:sections": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "e83f44618e89cd8fcfcb54c93388c381e60d3dbf1576861979d93c9c7943d396",
+    "uses": []
+  },
+  "lem:sheets": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "sheets"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "cf76c940b87e7cfebb309fc041c8f623e04a056af4a7ddfbb30be03f47ae45b5",
+    "uses": []
+  },
+  "lem:sym5": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "2a16fc3ca0a4b8cf9720aacb2a17757df3c10e9127f930ae0d9758a22a6307c4",
+    "uses": []
+  },
+  "lem:torsion-free": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "0354be27f07ca80dd9ae322432a9dbf09b36cef67d3d3ac48b489929a145c040",
+    "uses": [
+      "lem:kodaira"
+    ]
+  },
+  "lem:w-line": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "groups",
+      "sheets"
+    ],
+    "imports": [
+      "faltings"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "d67b1af4f62521443749ea904b4c2406fdd3590a75f5c2e817f2df7e197e98e5",
+    "uses": [
+      "lem:s4",
+      "lem:sheets"
+    ]
+  },
+  "prop:c7": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "density-loc23"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "2c3af4a68fa55b38e930fefd7f52671c7cc0f6c84cb4f168c5ac25acba75f446",
+    "uses": [
+      "thm:family-class",
+      "thm:affine-monodromy",
+      "lem:admissible"
+    ]
+  },
+  "prop:comparison": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "sga4-comparison",
+      "betti-etale-cycle-class"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "063a5e397cf9222118a4d53b63fd691a685ac68c1143fdc55bf7bc499a303d44",
+    "uses": [
+      "lem:betti-class",
+      "lem:torsion-free"
+    ]
+  },
+  "prop:complex-conjugation": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "localclasses"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "b8c0e8724f98992090058eecea13517e8d5b58b0ca8d333f54edebd4c55f2c74",
+    "uses": [
+      "lem:lifts"
+    ]
+  },
+  "prop:edge-family": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "pencil"
+    ],
+    "imports": [
+      "density-fano",
+      "neron"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "b44d73ce9e99afd5531f20f3bbb4808adf10e8fac177420ada036028477d2e83",
+    "uses": [
+      "lem:admissible"
+    ]
+  },
+  "prop:genus-bounds": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "genera",
+      "prime-checks"
+    ],
+    "imports": [
+      "modular-genus"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "41ee002c0ed78ebfc96f3b397daf478098daa69cc0da5574a7e7ee0c322ce25d",
+    "uses": []
+  },
+  "prop:level-three": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "faltings"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "d7f27d50b02856fcaa595c544a5761713e75593095f4fd8eb2b1d17649ad358e",
+    "uses": [
+      "thm:avoiders",
+      "prop:complex-conjugation",
+      "prop:local-classes",
+      "lem:admissible",
+      "lem:s4"
+    ]
+  },
+  "prop:local-classes": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "localclasses"
+    ],
+    "imports": [
+      "modular-genus"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "11826840d92b4d7b659d76b5ae03f43985e7d96f6538b2c3e9b7d1845d5f0a08",
+    "uses": [
+      "lem:even-order",
+      "lem:lifts"
+    ]
+  },
+  "prop:local-seven": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "local"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "ad5de9de7317d69e2bc066574513b90760a8f3abbbd8c176becb98edddda71f0",
+    "uses": [
+      "lem:kodaira",
+      "lem:sym5"
+    ]
+  },
+  "prop:serre-classification": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "serre-subgroups"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "be29034242afe3fcfcf3eb10367656e2813c9234de317c1a713e9265f530aa37",
+    "uses": []
+  },
+  "prop:triangles-seven": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "groups7"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "8cf491591a55727fd18d6f066483366c918eaedc3ac668763a908d6ec698b336",
+    "uses": []
+  },
+  "thm:affine-monodromy": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "1a55745697e23b84869137387ec3553613ea90a32a41ddafd9eab3fbdf0b7f73",
+    "uses": [
+      "lem:linear-monodromy",
+      "lem:sym5",
+      "thm:family-class"
+    ]
+  },
+  "thm:almost-all-primes": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "sga4-comparison"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "08efe23be22a11777a4fb6ff63000294186fd74196a584f82213846f3d663d01",
+    "uses": [
+      "prop:comparison",
+      "lem:torsion-free",
+      "prop:c7"
+    ]
+  },
+  "thm:avoiders": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "jline"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "df45f9e523af223c087a085571bf5a2326e37a65a772cfaf5622a452b56a06fe",
+    "uses": [
+      "prop:local-classes",
+      "prop:complex-conjugation"
+    ]
+  },
+  "thm:certificate-import": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "density-certificate"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "ec8a9a6852eddf41678724f69b2e41854ace5ed4b4c94b66d5cbed909198ca2b",
+    "uses": []
+  },
+  "thm:cofinite-ell": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "faltings"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "f1aa2d18bb80137c335049cb0e1ca61f6b9f2ea0554aa5854d8541841bc1a60d",
+    "uses": [
+      "prop:level-three",
+      "cor:route",
+      "cor:bounded-degree",
+      "cor:surjective",
+      "thm:almost-all-primes",
+      "thm:affine-monodromy"
+    ]
+  },
+  "thm:family-class": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "density-fano"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "f5d2752759b020ad29b89c712ad4c72a1e5793297abc3eb843707eee59e0554f",
+    "uses": [
+      "lem:relative-class",
+      "prop:edge-family",
+      "lem:admissible"
+    ]
+  },
+  "thm:frobenius-conditions": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "density-sibling",
+      "density-return",
+      "density-spread"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "d38eb0ea83e106d4cb1e67f6a39c2481d6cfb2ccdf02c604f02c5dc831952486",
+    "uses": [
+      "lem:s4",
+      "lem:return-import",
+      "thm:certificate-import"
+    ]
+  },
+  "thm:galois-image": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "ad2735713059cd199c06e60f79748d0bd4ae61227ea1c827b3bbeea5ae687b4d",
+    "uses": [
+      "lem:sym5"
+    ]
+  },
+  "thm:gonality": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "castelnuovo-severi",
+      "hurwitz"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "8b52b84dacef51e421cd04110e5b8e39f9d6c01d8bea78d49e1e0d44b4cffa41",
+    "uses": []
+  },
+  "thm:main": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "e2f469d634517f2f691b92e68cf68b57c7fddece695af12d4ef95986fad243e1",
+    "uses": [
+      "thm:cofinite-ell",
+      "thm:almost-all-primes"
+    ]
+  },
+  "thm:main-seven": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "8caad9ce4e11b78e18053363f146c5897f13ce0bd76f379fbacd2653129ddad0",
+    "uses": [
+      "thm:seven"
+    ]
+  },
+  "thm:sections-genus": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "local",
+      "model"
+    ],
+    "imports": [
+      "riemann-hurwitz"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "7014232beab347d2c493417fd9b93ac6d6856cdc543b0e181321a2a9ce0fa5ac",
+    "uses": [
+      "lem:equidistribution",
+      "prop:local-seven"
+    ]
+  },
+  "thm:seven": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "faltings"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "8aa2fabbdce56d200172cfaf1b950eb14b5598aebaca60ee4715ee04b3613cd5",
+    "uses": [
+      "lem:mod3-cases",
+      "prop:level-three",
+      "lem:sections",
+      "thm:sections-genus",
+      "lem:w-line",
+      "cor:bounded-degree",
+      "cor:route",
+      "prop:c7"
+    ]
+  }
+}
