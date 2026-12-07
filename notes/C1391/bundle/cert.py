@@ -295,6 +295,7 @@ def main():
     ok = (setting["ok"] and la == {"I0_rank": 45, "dim_L": 3, "rank_m": la["rank_m"],
                                    "D_in_span": True}
           and out["theta"]["equal_gamma_value_over_gamma2"]
+          and out["theta"]["all_nonzero"]
           and all(m["system_consistent"] and m["conditions"]["ok"] and m["smooth"]
                   and m["incidence_open_Fp_lines"] and m["conjugation_conflicts"] == 0
                   and all(c["fixed_lines"] == c["lefschetz"]

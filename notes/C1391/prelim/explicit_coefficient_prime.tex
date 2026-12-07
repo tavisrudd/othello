@@ -49,7 +49,7 @@ Many Rational \(j\)-Invariants}~\cite{Exc} it is shown that
 dividing an integral Betti class \(\eta\); since \(P_\eta\) is not computed, no
 such \(\ell\) was named \cite[Section~13, problem~1]{Exc}. We name one.
 
-Write \(R_t\) for the elliptic curve over \(\Q(t)\) of~\cite[Section~2.1]{Exc},
+Write \(R_t\) for the elliptic curve over \(\Q(t)\) of~\cite[Section~3.1]{Exc},
 with \(j(R_t)=(t+27)(t+3)^3/t\), \(X_t\) for the direct Fano-surface cycle on
 \(R_t^5\), and \(b_{\ell,t}\in H^1(\Q,\cA_\ell(R_t))\) for its \(\ell\)-adic
 Abel--Jacobi class reduced modulo \(\ell\), where
@@ -79,9 +79,10 @@ The set \(\Sigma_{31}\) is still not effective: \(\Sigma^{(3)}\), \(N_{31}\) and
 \(W_{31}\) come from rational points, or points of degree at most four, on curves of
 genus at least two, bounded only by Faltings' theorem. What changes is that the
 coefficient prime is explicit, so the second source of ineffectivity named
-in~\cite{Exc}, the uncomputed set \(P_\eta\), no longer enters the theorem. By
-\cite[Remark~10.2]{Exc} the exceptional set may be taken to be
-\(\Sigma_{31}\cap\Sigma_{43}\).
+in~\cite{Exc}, the uncomputed set \(P_\eta\), no longer enters the theorem.
+Applying~\cite[Theorem~10.1]{Exc} separately to \(\ell=31\) and to \(\ell=43\)
+gives the infinite-dimensionality of the symmetric-fifth Griffiths groups outside
+\(\Sigma_{31}\cap\Sigma_{43}\), with the certificate prime depending on \(j\).
 
 \paragraph{The idea.}
 By~\cite[Theorem~4.6]{Exc} the classes \(b_{\ell,t}\) are the specializations of
@@ -93,15 +94,19 @@ prime the local class is the inflation of the class of the reduced cycle over
 All Elliptic Curves over \(\Q\)}~\cite{Den}, Appendix~C, that class is evaluated
 modulo \(7\) against an explicit test class by counting, on the Fano surfaces of
 the reduced cubic threefolds, the lines fixed by Frobenius twisted by the
-\(A_5\)-symmetries of the cubic. Nothing in that argument uses the coefficient prime
-\(7\) beyond three conditions: \(\ell\nmid30\), \(\ell\mid\#R_{\bar t}(\F_p)\) and
-\(p\not\equiv0,1\pmod\ell\). The residues at which the earlier certificates were computed, \(9\) at \(23\)
+\(A_5\)-symmetries of the cubic. The argument extends from \(7\) to any prime
+\(\ell\nmid30\) with \(\ell\mid\#R_{\bar t}(\F_p)\) and
+\(p\not\equiv0,1\pmod\ell\), provided the linear-algebra hypotheses of
+Proposition~\ref{prop:general} hold over \(\F_\ell\). The residues at which the earlier certificates were computed, \(9\) at \(23\)
 and \(40\) at \(47\), can serve only for \(\ell\in\{7,11,61\}\) and
 \(\ell\in\{7,13,37,4597\}\) \cite[Remark~5.3]{Den}, none of them both
 \(\equiv3\pmod4\) and at least \(23\); so a new residue is needed.
 The smallest prime \(p\) at which a residue with rational markings meets the
 conditions for some \(\ell\equiv3\pmod4\), \(\ell\ge23\), is \(p=37\), with
-\(\#R_3(\F_{37})=31\) and \(\#R_{30}(\F_{37})=43\).
+\(\#R_3(\F_{37})=31\) and \(\#R_{30}(\F_{37})=43\). Neither \((37,3)\) nor
+\((37,30)\) is an \(\ell\)-certificate in the sense of~\cite[Definition~3.2]{Exc}
+(since \(37\equiv1\pmod3\)), and none is needed: a single nonzero localization
+suffices to show \(c_\ell\ne0\).
 
 \paragraph{Status of the statements.}
 Theorem~\ref{thm:local} is proved below from Proposition~\ref{prop:general}, which
@@ -120,7 +125,8 @@ of~\cite[Definition~2.6]{Den} with rational markings \(\pm\bar s\in\F_p\), and p
 Then Frobenius acts on \(R[\ell]\) with the distinct eigenvalues \(1\) and \(p\), and
 on \(\cA_\ell(R)\) with the eigenvalues \(p^{i-2}\), \(0\le i\le5\), so
 \(H^1(k,\cA_\ell(R))\) contains the coordinate \(i=2\), of type
-\(\bar x^3\bar y^2\) in the notation of~\cite[Section~C.1]{Den}. When the order of
+\(\bar x^2\bar y^3\) in the notation of~\cite[Section~C.1]{Den} (paired by cup
+product with the test class of type \(x^3y^2\)). When the order of
 \(p\) modulo \(\ell\) exceeds three, as for \((p,\ell)=(37,31)\) (order six) and
 \((37,43)\) (also order six), this group is a line.
 
@@ -174,8 +180,8 @@ has denominator \(60\), prime to \(\ell\). As \(\ell\nmid|A_5|\), the group alge
 
 \emph{Fixed lines and the value} \cite[Lemmas~C.7 and~C.8]{Den}. These do not
 involve \(\ell\) beyond the denominators \(120\) and \(5\), units modulo \(\ell\).
-They give \(\mathsf m_{g,i}(\ell_S)=\gamma_s^2b_{g,i}\) and
-\(\Theta([\bar Z_s])=\tfrac15\mathsf D(\ell_S)=\tfrac15\gamma_s^2N_s\), and
+They give \(\mathsf m_{g,i}(\lambda_S)=\gamma_s^2b_{g,i}\) and
+\(\Theta([\bar Z_s])=\tfrac15\mathsf D(\lambda_S)=\tfrac15\gamma_s^2N_s\), and
 \(\Theta([\bar X_{\bar w}])=\tfrac12(\Theta([\bar Z_{\bar s}])+\Theta([\bar Z_{-\bar s}]))\).
 
 \emph{The constant.} By~\cite[Lemma~C.11(3)]{Den}, \(c_s^2\) does not depend on
@@ -186,10 +192,13 @@ so \(\Theta([\bar X_{\bar w}])\ne0\) forces the class to be nonzero.
 \end{proof}
 
 \begin{remark}\label{rem:without-constant}
-Without~\cite[Lemma~C.11]{Den} one knows only that
-\(\gamma_{\pm\bar s}^2\in\{4^{k}:-1\le k\le3\}\). In the two cases below
-\((c\,N_{\bar s}+c'N_{-\bar s})/10\) is nonzero for every pair \(c,c'\) in this set,
-so the conclusion does not depend on that lemma.
+Without~\cite[Lemma~C.11]{Den} one knows only that \(\gamma_{\pm\bar s}^2\) are
+nonzero squares in \(\F_\ell\) (in fact in \(\{4^{k}:-1\le k\le3\}\)). In the two
+cases below, \(N_{\bar s}=N_{-\bar s}\ne0\) and \(\ell\equiv3\pmod4\), so \(-1\) is
+a nonsquare modulo \(\ell\); hence
+\(c\,N_{\bar s}+c'N_{-\bar s}=(c+c')N_{\bar s}\ne0\) for every pair of nonzero
+squares \(c,c'\in\F_\ell^\times\), and the conclusion does not depend on that
+lemma.
 \end{remark}
 
 \begin{proposition}[finite computation]\label{prop:finite}
@@ -204,8 +213,10 @@ Let \((p,\ell,\bar w)\) be \((37,31,3)\) or \((37,43,30)\).
   \(715,1191,1370,1370,1648\) for \((37,31,3)\) and \(2755,1695,1370,1370,1168\)
   for \((37,43,30)\), for \(h=1,h_2,h_5,h_5',h_3\), equal to the Lefschetz numbers, and the vectors \((\chi(\sigma_{h,i}))_{0\le i\le4}\) are those of
   Table~\ref{tab:rows}.
-\item The \(300\) equations \(\mathsf m_{g,i}(\ell)=b_{g,i}\) are solvable at each
-  marking, and \(N_{\bar s}=N_{-\bar s}=N\) with \(N\) as in Table~\ref{tab:rows};
+\item The vectors of~(3) extend consistently by conjugation to all of \(A_5\),
+  defining \(b_{g,i}\) for every \(g\in A_5\); the \(300\) equations
+  \(\mathsf m_{g,i}(\lambda)=b_{g,i}\) are solvable at each marking, and
+  \(N_{\bar s}=N_{-\bar s}=N\) with \(N\) as in Table~\ref{tab:rows};
   in particular \(N_{\bar s}+N_{-\bar s}\ne0\) in \(\F_\ell\).
 \end{enumerate}
 \end{proposition}
@@ -227,15 +238,34 @@ markings \(\bar s\) of \(\bar w\) and the value \(N\) of
 Proposition~\ref{prop:general}. The vector for \(h=1\) is zero. The homomorphism
 \(\chi\) sends \(Q\) to \(c\) when \(eQ=cT\), where \(e\equiv1\pmod\ell\),
 \(e\equiv0\pmod{\#R(\F_p)/\ell}\), and \(T\) is \(e\) times the lexicographically
-first affine point \(G\) with \(eG\ne O\).}
+first affine point \(G\) with \(eG\ne O\). For \((37,31,3)\) the curve is
+\(R_3\colon y^2=x^3+22x+10\) with \(e=1\) and \(T=(0,11)\); for \((37,43,30)\) it is
+\(R_{30}\colon y^2=x^3+18x+21\) with \(e=1\) and \(T=(0,13)\).}
 \label{tab:rows}
 \end{table}
+
+Unlike at \((p,\ell)=(23,7)\), where the forms \(\mathsf m_{g,i}\) have rank \(2\)
+on \(\mathcal L\) and solvability of the \(300\) equations imposes one linear
+constraint on the rows of \(h_2,h_5,h_5'\)~\cite[Appendix~C]{Den}, here
+\(\operatorname{rank}\mathsf m=3=\dim\mathcal L\), so solvability is automatic
+for every tuple of vectors of the conjugation-compatible shapes
+\((r_1,r_1,r_2,r_2,0)\), \((r_3,0,0,0,0)\), \((r_4,0,0,0,0)\) and
+\((r_5,r_5,r_5,0,0)\) (with zero for \(1\)). On such tuples,
+\[
+ N = 29r_2+22r_3+9r_4+25r_5 \pmod{31}, \qquad
+ N = 12r_2+40r_3+3r_4+21r_5 \pmod{43}.
+\]
+At \((37,31,3)\) the first three terms cancel at both markings, leaving
+\(N=25r_5\pmod{31}\); nonvanishing rests entirely on the \(h_3\) entry \(r_5=27\),
+and \(N=0\) if and only if \(r_5=0\). At \((37,43,30)\) the first three terms sum
+to \(11\) at both markings, leaving \(N=11+21r_5\pmod{43}\), which vanishes if and
+only if \(r_5=22\) (whereas the computed entry is \(r_5=20\)).
 
 \begin{proof}[Proof of Theorem~\ref{thm:local}]
 Let \((p,\ell,t)=(37,31,3)\) or \((37,43,30)\). By Propositions~\ref{prop:finite}
 and~\ref{prop:general}, the reduction modulo \(\ell\) of
 \(\cl_\ell(\bar X_{\bar t})\) is nonzero. The integer \(t\) is admissible
-\cite[Lemma~2.1]{Exc} and its residue at \(37\) is the good residue \(\bar t\), so
+\cite[Lemma~3.1]{Exc} and its residue at \(37\) is the good residue \(\bar t\), so
 by~\cite[Lemma~3.4]{Exc} (that is,~\cite[Lemmas~6.1 and~6.2]{Den}) \(\loc_{37}b_{\ell,t}\)
 is the inflation of that reduction, and inflation is injective on \(H^1\).
 \end{proof}
@@ -255,45 +285,61 @@ stated conclusion with \(\Sigma=\Sigma_\ell\).
 \section{Evidence and trust boundary}\label{sec:evidence}
 Proposition~\ref{prop:finite} is the output of an exact computation in Python
 integer arithmetic, NumPy integer arrays and SymPy Gr\"obner bases over \(\F_{37}\).
-The program extends the verification package of~\cite[Appendix~C]{Den}
-(directory \texttt{detector-23}) from \((p,\ell)=(23,7)\) to general \((p,\ell)\)
-and reproduces the published vectors and the value \(N=5\) at \((23,7,9)\). The
-line lists are complete: for each \(h\) the search runs over every
-\(\F_{37}\)-point of the twisted form of the cubic threefold and every direction in
-its tangent hyperplane, and the counts equal the Lefschetz numbers of \(hF\). At
-every fixed line all defined expressions for an edge value agree. The value \(N\)
-is recomputed from the printed vectors alone by a second program sharing no code
-with the first, in a different basis of \(\mathcal L\), and the rows at \(\bar s\)
-and \(-\bar s\), which are separate computations, satisfy the swap relation
-of~\cite[Lemma~C.12]{Den} with the sign \(\varepsilon=-1\)
-of~\cite[Corollary~C.13]{Den} and fail it with \(\varepsilon=1\). Under each change of
-the conventions that an implementation could get wrong (\(g\) or \(g^{-1}\) in
-\(\tau_g\), \(p\) or \(p^{-1}\) as the Frobenius scalar on \(y\), \(hg\) or \(gh\) in
-\(b_{g,i}\)) the value stays nonzero. The computation certifies the finite
-statements of Proposition~\ref{prop:finite} and nothing else; the passage from
-them to Theorem~\ref{thm:local} is Proposition~\ref{prop:general} and the cited
-results of~\cite{Den,Exc}.
+The primary program \texttt{cert.py} extends the verification package
+of~\cite[Appendix~C]{Den} (directory \texttt{detector-23}) from \((p,\ell)=(23,7)\)
+to general \((p,\ell)\) and reproduces the published vectors and the value \(N=5\)
+at \((23,7,9)\). The line lists are complete: for each \(h\) the search runs over
+every \(\F_{37}\)-point of the twisted form of the cubic threefold and every
+direction in its tangent hyperplane, and the counts equal the Lefschetz numbers of
+\(hF\). At every fixed line all defined expressions for an edge value agree. Every
+fixed-line count, incidence-open count and vector \((\chi(\sigma_{h,i}))\) of
+Proposition~\ref{prop:finite}(3) is independently reproduced by a second program,
+\texttt{second\_enum.py} (extending \texttt{fixed-lines-23/enumerate.py}
+of~\cite[Appendix~C]{Den}), which shares no code with \texttt{cert.py}: it
+enumerates lines by hyperplane intersection and uses Zech-logarithm finite-field
+arithmetic in the Python standard library alone. Smoothness of the cubic threefolds
+over \(\overline\F_{37}\) in Proposition~\ref{prop:finite}(1) is checked by SymPy
+Gr\"obner bases alone, without a second computer-algebra system.
 
-The certificates, the program that produces them and the independent replay lie in
-the evidence bundle \texttt{notes/C1391/bundle} of the source repository, with
-SHA-256 digests
+The value \(N\) is recomputed from the printed vectors alone by a third program
+(\texttt{value\_replay.py}) sharing no code with the first two, in a different basis
+of \(\mathcal L\), and the rows at \(\bar s\) and \(-\bar s\), which are separate
+computations, satisfy the swap relation of~\cite[Lemma~C.12]{Den} with the sign
+\(\varepsilon=-1\) of~\cite[Corollary~C.13]{Den} and fail it with
+\(\varepsilon=1\). Under each change of the conventions that an implementation could
+get wrong (\(g\) or \(g^{-1}\) in \(\tau_g\), \(p\) or \(p^{-1}\) as the Frobenius
+scalar on \(y\), \(hg\) or \(gh\) in \(b_{g,i}\)) the value stays nonzero. The
+computation certifies the finite statements of Proposition~\ref{prop:finite} and
+nothing else; the passage from them to Theorem~\ref{thm:local} is
+Proposition~\ref{prop:general} and the cited results of~\cite{Den,Exc}.
+
+The certificates, programs and replay script lie in the working repository's
+evidence bundle \texttt{notes/C1391/bundle}, with SHA-256 digests
 \begin{center}\scriptsize
 \begin{tabular}{@{}ll@{}}
 \texttt{cert-37-31-3.json} & \texttt{0f4355c1b26d7da19e8c348a862192cc4c28cda9d26dbdac7921a06107ea1f41}\\
 \texttt{cert-37-43-30.json} & \texttt{d115f81448ad3a3aef68a9508d38ed6c8950d0f792b62746a8b7eb3ecd71fb38}\\
-\texttt{cert.py} & \texttt{f588f75f91782a0e36991131b2c8a72b85219468993fdaae29dd3805b140bb93}
+\texttt{second-enum-37-31-3.json} & \texttt{e20ac76421315f957a02eb8c9f109a79cd7590a4529626a0efa6fa46adcaeecf}\\
+\texttt{second-enum-37-43-30.json} & \texttt{a24a4de1eecdd5b09df36a24f11ad45ffdcdf405b5d81df478e2df1f48ddaf51}\\
+\texttt{cert.py} & \texttt{190dfeb870f05b5701dc901f7dea950551e9b064d85778bde61d79c54df600ac}\\
+\texttt{second\_enum.py} & \texttt{9c71b915e47c273ef9cadea44dc80868996879adf15cff7d141047e487add377}
 \end{tabular}
 \end{center}
-and a manifest \texttt{SHA256SUMS} covering every file of the bundle. Each run takes
-about ten minutes on one core.
+and a manifest \texttt{SHA256SUMS} covering every file of the bundle. From the
+repository root, the full byte-for-byte replay command is
+\begin{center}\small
+\texttt{nix develop "path:\$PWD/papers/sym5-griffiths-density\#detector" -c bash notes/C1391/bundle/replay.sh}
+\end{center}
+Each \texttt{cert.py} run at \(p=37\) takes about ten minutes on one core, and each
+\texttt{second\_enum.py} run about one to two minutes (about half an hour in all).
 
 \section{Remarks}
 The search for residues was restricted to rational markings and to
 \(\ell\mid\#R_{\bar w}(\F_p)\), the case in which the test class of~\cite[Appendix~C]{Den}
-reads a coordinate of the local group. For \(\ell=23\) the smallest admissible
-primes are \(p=37\) and \(p=43\) with conjugate markings and \(p=59\) with rational
-markings. Whether \(P_\eta\) is empty remains open~\cite[Section~13]{Exc}, and so
-does whether the exceptional set of Theorem~\ref{thm:explicit} can be computed.
+reads a coordinate of the local group. Among residues with rational markings, the
+smallest admissible prime for \(\ell=23\) is \(p=59\). Whether \(P_\eta\) is empty
+remains open~\cite[Section~13]{Exc}, and so does whether the exceptional set of
+Theorem~\ref{thm:explicit} can be computed.
 
 \section*{AI assistance disclosure}
 This project was developed with extensive assistance from OpenAI Codex and

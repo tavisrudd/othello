@@ -126,9 +126,28 @@ ej+tt / mystery ledger:
   load-bearing (p = 2 mod 7 has order 3; more tau_g coincidences).
 - no #R = 23 residue for p < 37: open, minor, small-sample coincidence.
 - Cheap follow-ups not taken: residues 4, 11, 36 at (37,31) (~9 min
-  each); generalize fixed-lines-23/enumerate.py for an independent line
-  list; l = 23 via conjugate markings (37, 8) after porting conjugate-47/
+  each); l = 23 via conjugate markings (37, 8) after porting conjugate-47/
   to F_l; (59, rational) l = 23 run ~1.5 h, over the 30-min rule, not run.
+
+** Fix round 1 2026-12-07 (referee-fable.md)
+:PROPERTIES:
+:ID: org:01a2523a-0001-764f-afa9-6c5987004f24
+:ADDED: [2026-12-07 Mon 14:07]
+:END:
+Addressed all major (M1, M2) and minor items from notes/C1391/referee-fable.md
+(item-by-item log in notes/C1391/response-round1.md):
+- Added independent second line enumeration notes/C1391/bundle/second_enum.py
+  (generalizing fixed-lines-23/enumerate.py, stdlib only) and outputs
+  second-enum-{37-31-3,37-43-30,23-7-9}.json; all match cert-*.json with
+  matches_cert=true, exit 0. Primary cert-*.json and replay-*.json untouched.
+- Added theta.all_nonzero to cert.py exit check; unified upstream-detector-23.sha256
+  under papers/sym5-griffiths-density/verification/ (including fixed-lines-23/enumerate.py)
+  and wired replay.sh to verify it + second_enum.py. Refreshed SHA256SUMS (20 files).
+- Updated notes/C1391/prelim/explicit_coefficient_prime.tex (+rebuilt 5-page PDF,
+  0 errors/warnings): added N-linearity / r_5 dependence paragraph, Section 3 second
+  enumeration + SymPy-only smoothness boundary + replay command + updated digests,
+  and all 14 minor fixes. AI assistance disclosure verified byte-identical to
+  papers/sym5-griffiths-density.
 
 ** Assessment: integral-cocycle route (Astra, C1393 input section 6)
 :PROPERTIES:
