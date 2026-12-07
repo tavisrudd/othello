@@ -1,0 +1,194 @@
+{
+ "#R_w(F_p)": 42,
+ "-3 is a square mod p": false,
+ "7 exactly divides #R_w(F_p)": true,
+ "Hensel data for P_j, j in J_3(cycle)": {
+  "12": {
+   "derivative at the roots": [
+    29,
+    7
+   ],
+   "roots": [
+    10,
+    23
+   ],
+   "roots on the cycle": [
+    23
+   ]
+  },
+  "15": {
+   "derivative at the roots": [
+    14,
+    35
+   ],
+   "roots": [
+    5,
+    40
+   ],
+   "roots on the cycle": [
+    40
+   ]
+  },
+  "19": {
+   "derivative at the roots": [
+    39,
+    2
+   ],
+   "roots": [
+    22,
+    29
+   ],
+   "roots on the cycle": [
+    29
+   ]
+  },
+  "24": {
+   "derivative at the roots": [
+    27,
+    46
+   ],
+   "roots": [
+    33,
+    41
+   ],
+   "roots on the cycle": [
+    33
+   ]
+  },
+  "27": {
+   "derivative at the roots": [
+    16,
+    11
+   ],
+   "roots": [
+    31,
+    46
+   ],
+   "roots on the cycle": [
+    31
+   ]
+  },
+  "41": {
+   "derivative at the roots": [
+    40,
+    27
+   ],
+   "roots": [
+    30,
+    43
+   ],
+   "roots on the cycle": [
+    43
+   ]
+  }
+ },
+ "J_3 on the cycle": [
+  15,
+  24,
+  41,
+  19,
+  27,
+  12
+ ],
+ "census: j-values of pairs with trace +-a": [
+  12,
+  15,
+  19,
+  24,
+  27,
+  41
+ ],
+ "census: nonsingular pairs": 2162,
+ "census: pairs with j in J_3(cycle)": 276,
+ "census: pairs with trace +-a": 276,
+ "census: traces of pairs with j in J_3(cycle)": [
+  -6,
+  6
+ ],
+ "condition (5)": true,
+ "condition (T)": true,
+ "cycle": [
+  40,
+  33,
+  43,
+  29,
+  31,
+  23
+ ],
+ "cycle squares": [
+  -1,
+  -1,
+  -1,
+  -1,
+  -1,
+  -1
+ ],
+ "cycle traces": [
+  6,
+  -6,
+  6,
+  6,
+  6,
+  6
+ ],
+ "density of trace +-a (10 decimals)": "0.1249434133",
+ "density of trace +-a (numerator, denominator)": [
+  6571915118646036,
+  52599132235830048
+ ],
+ "identity (x+27)(x+243)^3 - 1728x^3 = (x^2-486x-19683)^2": true,
+ "identity (x+27)(x+3)^3 - 1728x = (x^2+18x-27)^2": true,
+ "p": 47,
+ "p mod 3": 2,
+ "p mod 7": 5,
+ "predecessor": 23,
+ "rational CM j meeting J_3(cycle)": [],
+ "rational CM j mod p": [
+  0,
+  9,
+  10,
+  36,
+  37,
+  38,
+  39,
+  40,
+  42,
+  44
+ ],
+ "sibling counts over F_{p^2}": [
+  2152,
+  2152
+ ],
+ "siblings (a + b i, i^2 = -1)": [
+  [
+   8,
+   2
+  ],
+  [
+   8,
+   45
+  ]
+ ],
+ "trace R_w": 6,
+ "traces of curves with j = 1728": [
+  0
+ ],
+ "twisted target p^2+1+(a^2-2p)": 2152,
+ "v mod p with 1728 - 3v^2 in J_3(cycle)": [
+  2,
+  12,
+  14,
+  15,
+  17,
+  22,
+  25,
+  30,
+  32,
+  33,
+  35,
+  45
+ ],
+ "w": 40,
+ "w nonsquare": true,
+ "w(w+27)(w-5)(w+3) mod p": 1
+}

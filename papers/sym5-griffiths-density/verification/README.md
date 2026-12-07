@@ -9,12 +9,14 @@ bash verification/replay.sh
 The script works from any directory. It needs Bash and Python 3.9 or later,
 uses only the Python standard library, and needs no network access or external
 checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS`,
-`fixed-lines-23/SHA256SUMS`, `cross-check-23/SHA256SUMS` and
-`detector-23/SHA256SUMS`, then regenerates the four arithmetic outputs and the
-outputs of `fixed-lines-23/enumerate.py` and `cross-check-23/linalg.py` and
-compares them byte for byte. All arithmetic is exact; the replay takes under a
-minute. The programs of `detector-23/` and the Singular script of
-`cross-check-23/` run only with `--detector` (see below).
+`fixed-lines-23/SHA256SUMS`, `cross-check-23/SHA256SUMS`,
+`detector-23/SHA256SUMS` and `conjugate-47/SHA256SUMS`, then regenerates the
+four arithmetic outputs, the outputs of `fixed-lines-23/enumerate.py` and
+`cross-check-23/linalg.py`, and the outputs of the three standard-library
+programs of `conjugate-47/`, and compares them byte for byte. All arithmetic is
+exact; the replay takes under a minute. The programs of `detector-23/`, the
+Singular script of `cross-check-23/` and the remaining programs of
+`conjugate-47/` run only with `--detector` (see below).
 
 ## Certificates and Scope
 
@@ -123,8 +125,8 @@ depend on the seed.
 ## Second Implementation of the Remaining Finite Statements at 23
 
 `cross-check-23/linalg.py --check` (standard library, a few seconds) regenerates
-`linalg.json`. It was written from the formulas of the appendix "The
-certificate at 23" and shares no code with `detector-23/` or `fixed-lines-23/`.
+`linalg.json`. It was written from the formulas of the appendix "Local
+classes at good residues" and shares no code with `detector-23/` or `fixed-lines-23/`.
 It builds A₅ from PSL₂(F₅) on the labels, the form I₀, the space L of invariant
 forms as the image of the averaging operator, the forms m_{g,i} and D, and the
 cubic Φ_s over F₂₃ from its defining formula. It reproduces: Φ_s =
@@ -154,8 +156,8 @@ triples written in the script is the one computed by `linalg.py`.
 
 ## The Certificate at 23
 
-The manuscript proves the certificate at 23 in its appendix "The certificate
-at 23": the residue 9 is a good residue, and the class of the reduced cycle
+The manuscript proves the certificate at 23 in its appendix "Local classes
+at good residues": the residue 9 is a good residue, and the class of the reduced cycle
 is nonzero modulo 7. The finite statements of that proof are checked by the
 programs below. The value Λ₂₃(cl B) = (0,6) of the cited Selmer paper, with
 its calibration, is computed by that paper's own verification package
@@ -182,7 +184,7 @@ identity B = (κ^{×5})_* X_w. This checks the finite computation, not
 Theorem 3.2 itself, Lemma 3.4, or the specialization of the edge maps.
 `detector-23/README.md` records the search domain, controls and conventions.
 
-**Finite checks of the appendix "The certificate at 23".** The appendix
+**Finite checks at 23 of the appendix "Local classes at good residues".** The appendix
 proves that the residue 9 is a good residue at 23 and that the class of the
 reduced cycle is nonzero modulo 7, without the detector theorem of the Selmer
 paper. Its Proposition on the finite computation rests on `detector-23/`:
@@ -202,15 +204,70 @@ deduction.
 
 The default replay only checks `detector-23/SHA256SUMS`. The full replay
 regenerates all five outputs and the Singular output and compares them byte for
-byte; it needs the `detector` shell of the paper flake (Python 3 with NumPy and
-SymPy, and Singular), takes about six minutes on one core and under 1 GiB of
-memory:
+byte, and also replays `conjugate-47/` (previous section); it needs the
+`detector` shell of the paper flake (Python 3 with NumPy and SymPy, Singular
+and PARI/GP), takes about six minutes and under 1 GiB of memory per process:
 
 ```sh
 make detector-check
 # equivalently:
 nix develop "path:$PWD#detector" -c bash verification/replay.sh --detector
 ```
+
+## The Certificate (47, 40)
+
+The appendix on local classes proves that 40 is a good residue at 47, with
+markings ±s in the field of 47² elements (s² = 40, conjugate markings), and that
+the class of the reduced cycle X₄₀ is nonzero modulo 7; the proposition on the
+certificate (47, 40) adds conditions (1), (3) and (5). The finite statements are
+in `conjugate-47/`:
+
+- `arith47.py` (standard library; `--check` compares with `arith47.json`): 40 is
+  a non-square, 40·67·35·43 ≡ 1 (mod 47), R₄₀ has trace 6 and 42 points, the
+  only trace of a curve with j = 1728 is 0; the cycle 40, 33, 43, 29, 31, 23 of
+  the forward map (exactly two roots of Q_{J₃(x)} in the prime field at each
+  step), traces 6, −6, 6, 6, 6, 6, all residues non-squares, predecessor 23;
+  the siblings 8 ± 2i (i² = −1) with 2152 = 47² + 1 + (6² − 94) points; the
+  values 15, 24, 41, 19, 27, 12 of J₃ on the cycle and the Hensel data; the
+  census over the field of 47 elements (2162 nonsingular pairs, 276 of trace
+  ±6, exactly those with j among the six values) and the density
+  276·47⁸/(47¹⁰ − 1); the rational CM j-invariants modulo 47 (none among the
+  six values); the twelve classes v ≡ ±2, ±12, ±14, ±15, ±17, ±22 (mod 47) with
+  1728 − 3v² among the six values; and the identities J₃(x) − 1728 =
+  (x² + 18x − 27)²/x and J₁(x) − 1728 = (x² − 486x − 19683)²/x³.
+- `conditions.gp` (PARI/GP): the cycle, traces, predecessor and sibling counts
+  again, from the quartic Q_J and the forward map.
+- `conjcert.gp` (PARI/GP), run for the three classes g₄, g₂, g₆ of the odd coset
+  (one-line forms 014532, 104523, 123450) at both roots ±s: every line fixed by
+  gF, found through its point on a fixed hyperplane of the twisted coordinates
+  (or inside it), so the enumeration is complete; the counts 2545, 2085, 1911,
+  equal to the Lefschetz numbers; the lines in the incidence open (2300, 1940,
+  1911); the cubic Φ_s (separable, nonzero constant term); the points
+  Tr σ_{g,i} of R₄₀(F₄₇), (P, P, Q, Q, O), (P, O, P, P, O), (O, O, O, O, O) with
+  P = (44, 17), Q = (10, 4), and their values under χ (χ(Q′) = c when
+  36Q′ = cQ); the swap relation F(f_{i5}(L)) = −f_{g(i)g(5)}(L) at every fixed
+  line (32,657 instances, no failure) and the triangle relation on two triples
+  of each orbit; outputs `fixed-47-40-<0|1>-<class>.json`.
+- `la.py`, `solve47.py` (standard library; `--check` compares with
+  `solve47.json`): rank 45 of I₀, dim L = 3, the forms m_{g,i} for g odd span
+  the dual of L at p = 47, the 300 equations are consistent, N = 1, at both
+  roots.
+- `smooth47.sing` (Singular) and `smooth47.py` (SymPy): V_s is smooth, with the
+  markings ±3 at 23 as positive and singular members as negative controls.
+- `conj.py` with `la_odd.py` (NumPy; uses the modules `gf.py`, `a5.py`,
+  `detector_la.py`, `geometry.py` of `detector-23/` and shares no code with
+  `conjcert.gp` or `la.py`): a second enumeration and evaluation;
+  `compare47.py` (`--check` compares with `comparison47.json`) confirms equal
+  counts, equal traced points, and values and N equal up to the unit 6 that
+  relates the two choices of χ.
+
+The default replay checks `conjugate-47/SHA256SUMS` and reruns `arith47.py`,
+`solve47.py` and `compare47.py` on the tracked outputs. The full replay,
+`conjugate-47/replay47.sh`, regenerates every output and compares it byte for
+byte; it runs with `--detector` (it needs PARI/GP, Singular, NumPy and SymPy, all
+in the `detector` shell), in about four minutes of wall time, concurrently with
+the programs of `detector-23/`. The programs certify the numbers, not the
+lemmas of the appendix that turn them into the nonvanishing of the class.
 
 ## Manuscript and Claim Checks
 
@@ -252,3 +309,27 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `detector-23/run.py` | 16744 |
 | `detector-23/smoothness.json` | 279 |
 | `detector-23/smoothness.py` | 1484 |
+| `conjugate-47/arith47.json` | 2407 |
+| `conjugate-47/arith47.py` | 7668 |
+| `conjugate-47/compare47.py` | 2633 |
+| `conjugate-47/comparison47.json` | 1070 |
+| `conjugate-47/conditions-47-40.json` | 330 |
+| `conjugate-47/conditions.gp` | 2063 |
+| `conjugate-47/conj-47-40.json` | 2863 |
+| `conjugate-47/conj.py` | 23558 |
+| `conjugate-47/conjcert.gp` | 11499 |
+| `conjugate-47/fixed-47-40-0-014532.json` | 483 |
+| `conjugate-47/fixed-47-40-0-104523.json` | 480 |
+| `conjugate-47/fixed-47-40-0-123450.json` | 460 |
+| `conjugate-47/fixed-47-40-1-014532.json` | 483 |
+| `conjugate-47/fixed-47-40-1-104523.json` | 480 |
+| `conjugate-47/fixed-47-40-1-123450.json` | 460 |
+| `conjugate-47/la.py` | 16847 |
+| `conjugate-47/la_odd.py` | 3709 |
+| `conjugate-47/replay47.sh` | 1931 |
+| `conjugate-47/smooth47.json` | 424 |
+| `conjugate-47/smooth47.out` | 121 |
+| `conjugate-47/smooth47.py` | 2230 |
+| `conjugate-47/smooth47.sing` | 1450 |
+| `conjugate-47/solve47.json` | 4932 |
+| `conjugate-47/solve47.py` | 3081 |

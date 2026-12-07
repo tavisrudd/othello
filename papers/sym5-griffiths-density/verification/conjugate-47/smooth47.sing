@@ -1,0 +1,35 @@
+// Smoothness of the cubic threefold V_s over the algebraic closure of F_47, at a root s of
+// s^2 = 40 in F_{47^2}: a standard basis of the five partial derivatives of the cubic on the
+// hyperplane H defines only the origin of the affine cone (dimension 0).  Controls: the
+// rational marking s = 3 at 23 (smooth), and the conjugate parameters t = 5 and t = -27 = 20
+// at 47, at which the root model degenerates (singular).
+// Orbit O of triples of labels: the A_5-orbit of {0,1,2} (as computed by la.py).
+proc cubic(number th)
+{
+  poly x5 = -(x(0)+x(1)+x(2)+x(3)+x(4));
+  list v = x(0),x(1),x(2),x(3),x(4),x5;
+  intmat O[10][3] = 0,1,2, 0,1,3, 0,2,4, 0,3,5, 0,4,5, 1,2,5, 1,3,4, 1,4,5, 2,3,4, 2,3,5;
+  poly F = 0; int i;
+  for (i=1; i<=6; i++) { F = F + v[i]^3; }
+  for (i=1; i<=10; i++) { F = F + th*v[O[i,1]+1]*v[O[i,2]+1]*v[O[i,3]+1]; }
+  return(F);
+}
+proc conj_smooth(int p, int t)
+{
+  ring r = (p,a),(x(0..4)),dp; minpoly = a2-t;
+  number th = 6/(a-1);
+  ideal G = std(jacob(cubic(th)));
+  return(dim(G)==0);
+}
+proc rat_smooth(int p, int s)
+{
+  ring r = p,(x(0..4)),dp;
+  number th = number(6)/number(s-1);
+  ideal G = std(jacob(cubic(th)));
+  return(dim(G)==0);
+}
+print("conjugate 47 40 smooth=" + string(conj_smooth(47,40)));
+print("control rational 23 3 smooth=" + string(rat_smooth(23,3)));
+print("control conjugate 47 5 smooth=" + string(conj_smooth(47,5)));
+print("control conjugate 47 20 smooth=" + string(conj_smooth(47,20)));
+quit;

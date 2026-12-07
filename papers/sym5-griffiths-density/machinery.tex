@@ -496,53 +496,62 @@ Only the two transport characters, not \(L\), need be unramified at
 
 \subsection{The return lemma}
 
-Good residues are defined in Definition~\ref{def:good-residue}.
+Good residues are defined in Definition~\ref{def:good-residue}. The
+scheme-theoretic part of the return lemma holds over any discrete valuation
+ring, and we state it in that form, since Appendix~\ref{app:certificate}
+also uses it with residue field of characteristic zero.
 
-\begin{lemma}\label{lem:return}\coverage{absent}\uses{prop:specialization,lem:transport,lem:local-h1,prop:fano-edge}\imports{fano,neron,rational-maps}
-Let \(\bar w\) be a good residue at \(p\), \(K\) a number field, \(v\) a
-place with \(K_v=\Q_p\), and \(t\in K\) a \(v\)-integral parameter with
-\(t\equiv\bar w\pmod v\). Then \(t\) is admissible, \(R_t\) has good
-reduction \(R_{\bar w}\), and
-\[
- \loc_v\cl(X_t)=\operatorname{inf}\cl(\bar X_{\bar w})\quad\text{in }H^1(\Q_p,T_{R_t}).
-\]
+\begin{lemma}\label{lem:integral-model}\coverage{absent}\uses{prop:fano-edge}\imports{fano,neron,rational-maps}
+Let \(\mathcal O\) be a discrete valuation ring with fraction field \(K'\)
+of characteristic zero and residue field \(\kappa\) of characteristic zero
+or at least five, \(s\in\mathcal O\), \(t=s^2\), and \(\bar s,\bar t\) the
+residues. Suppose that \(\bar t(\bar t+27)(\bar t-5)(\bar t+3)\ne0\),
+\(\bar s\ne1\), \(\mu\ne0\) for \(\theta=6/(\bar s-1)\), the cubic
+\(\mathcal V_{\bar s}\) over \(\kappa\) is smooth, \(\Phi_{\bar s}\) is
+separable, and the incidence open of its Fano surface is nonempty.
+\begin{enumerate}
+\item The marking \(s\) is admissible in \(K'\). The cubic \(\mathcal V_s\)
+  is smooth over \(\mathcal O\), its relative Fano scheme \(\mathcal S\) is
+  smooth and projective over \(\mathcal O\) with geometrically connected
+  fibres of dimension two, and \(R_t\) is an abelian scheme \(\mathcal R\)
+  over \(\mathcal O\) with special fibre \(R_{\bar t}\).
+\item Each edge map \(f_{ij}\) of the generic fibre extends uniquely to a
+  morphism \(\mathcal S\to\mathcal R\). On the special fibre the extension
+  of \(f_{45}\) is the morphism extending the recipe of
+  Section~\ref{subsec:fano-recipe}, and that of \(f_{ij}\) is
+  \(f_{45}\circ g^{-1}\) for \(g\in A_5\) with \(g(4)=i\), \(g(5)=j\). The
+  base line is a section \(\ell_0\) of \(\mathcal S\).
+\item Two morphisms from a flat \(\mathcal O\)-scheme to \(\mathcal R\) that
+  agree on the generic fibre agree on the special fibre.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-The argument is that of~\cite[Lemma~3.8]{RuddTower}, where \(p=23\); its
-scheme-theoretic steps are reproduced below. We work over \(\Z_p\), the ring of integers of \(K_v\); admissibility over
-\(K\) may be tested over \(K_v\), as each of its conditions is invariant
-under extension of the base field.
-
-\emph{Markings and scalars.} As \(\bar w=\bar s^2\ne0\) and \(p\) is odd,
-Hensel's lemma gives \(s\in\Z_p\) with \(s^2=t\) and \(s\equiv\bar s\);
-the two markings of \(t\) are \(\pm s\), with residues \(\pm\bar s\). Fix
-one of them. Since \(p\ge5\), the integers \(2\), \(3\), \(6\) and \(18\)
-are units. The residue conditions of Definition~\ref{def:good-residue}
-make the following units: \(s-1\) (from \(\bar s\ne1\)), hence
-\(\theta=6/(s-1)\in\Z_p\) and \(\theta\) itself; \(\mu\); \(t+3\) (from
-\(\bar s^2\ne-3\)), hence \(k_s=18(t+3)/(s-1)\); \(t\), \(t+27\), \(t-5\)
-(from \(\bar w(\bar w+27)(\bar w-5)\ne0\)), and \(s\); and so the leading
-coefficient \(\alpha=54\,\theta s(5-t)/\bigl(\mu^3(s-1)^3\bigr)\) of
+\emph{Scalars.} The integers \(2\), \(3\), \(6\) and \(18\) are units of
+\(\mathcal O\). The hypotheses make the following units: \(s-1\), hence
+\(\theta=6/(s-1)\in\mathcal O\) and \(\theta\) itself; \(\mu\); \(t+3\),
+hence \(k_s=18(t+3)/(s-1)\); \(t\), \(t+27\), \(t-5\), and \(s\); and so the
+leading coefficient \(\alpha=54\,\theta s(5-t)/\bigl(\mu^3(s-1)^3\bigr)\) of
 \(\Phi_s\) and its constant term \(-\alpha\). So \(\theta\mu\ne0\) and
-\(Q_0\) is smooth over \(\Z_p\); \(\Phi_s\in\Z_p[v]\) has unit leading
-coefficient and unit constant term, and its discriminant is a unit
-because that of its reduction \(\Phi_{\bar s}\) is nonzero, so \(D_s\)
-has good reduction \(D_{\bar s}\); and the model \(R_t\) has unit
+\(Q_0\) is smooth over \(\mathcal O\); \(\Phi_s\in\mathcal O[v]\) has unit
+leading coefficient and unit constant term, and its discriminant is a unit
+because that of its reduction \(\Phi_{\bar s}\) is nonzero, so \(D_s\) has
+good reduction \(D_{\bar s}\); and the model \(R_t\) has unit
 discriminant~\eqref{eq:disc-model}, so it is an abelian scheme
-\(\mathcal R\) over \(\Z_p\) with special fibre \(R_{\bar w}\). The recipe
-of Section~\ref{subsec:fano-recipe} and the map \(\rho_s\) have
-coefficients in \(\Z_p\), and their reductions are the recipe and
-\(\rho_{\bar s}\) over \(\F_p\).
+\(\mathcal R\) over \(\mathcal O\) with special fibre \(R_{\bar t}\). The
+recipe of Section~\ref{subsec:fano-recipe} and the map \(\rho_s\) have
+coefficients in \(\mathcal O\), and their reductions are the recipe and
+\(\rho_{\bar s}\) over \(\kappa\).
 
 \emph{The Fano scheme.} The cubic \(\mathcal V_s\) has coefficients in
-\(\Z_p\). Its singular locus is closed in \(\mathbf P^4_{\Z_p}\), so its
-image in \(\operatorname{Spec}\Z_p\) is closed; it misses the closed point,
-as \(\mathcal V_{\bar s}\) is smooth, so it is empty, and \(\mathcal V_s\)
-is smooth over \(\Z_p\). Its relative Fano scheme \(\mathcal S\) is smooth
-and projective over \(\Z_p\), with geometrically connected fibres of
-dimension two~\cite[(1.4), (1.12), (1.16)(i), (3.3), (4.2)]{AltmanKleiman}.
+\(\mathcal O\). Its singular locus is closed in \(\mathbf P^4_{\mathcal O}\),
+so its image in \(\operatorname{Spec}\mathcal O\) is closed; it misses the
+closed point, as \(\mathcal V_{\bar s}\) is smooth, so it is empty, and
+\(\mathcal V_s\) is smooth over \(\mathcal O\). Its relative Fano scheme
+\(\mathcal S\) is smooth and projective over \(\mathcal O\), with
+geometrically connected fibres of dimension two~\cite[(1.4), (1.12),
+(1.16)(i), (3.3), (4.2)]{AltmanKleiman}.
 
-\emph{The incidence open over \(\Z_p\).} Let \(\mathcal I\subset\mathcal
+\emph{The incidence open over \(\mathcal O\).} Let \(\mathcal I\subset\mathcal
 S\times\mathbf P^4\) be the universal line. The lines meeting \(\ell_0\)
 form the image of the closed set \(\mathcal I\cap(\mathcal S\times\ell_0)\)
 under the proper projection to \(\mathcal S\), a closed set; let
@@ -565,9 +574,9 @@ misses \(\ell_0\); with the normalization \(L_w=1\), the functions
 \(\mathcal Y\) and satisfy \(r^2=\Phi_s(u^2)\)
 by~\eqref{eq:fano-lines}. So \(D\colon\mathcal Y\to D_s\), \(P\mapsto(u,r)\),
 is a morphism, and so is \(\varphi=\rho_s\circ D\colon\mathcal Y\to\mathcal
-R\), as \(\rho_s\) has coefficients in \(\Z_p\). The norm of \(r\) from
+R\), as \(\rho_s\) has coefficients in \(\mathcal O\). The norm of \(r\) from
 \(\mathcal Y\) to \(\mathcal U\) is a regular function whose nonvanishing
-locus is the incidence open over \(\Z_p\), which is therefore open in
+locus is the incidence open over \(\mathcal O\), which is therefore open in
 \(\mathcal S\), with fibres the incidence opens of the two fibres. \'Etale
 locally on \(\mathcal U\) the cover has two sections \(\sigma_1,\sigma_2\),
 and \(\varphi\circ\sigma_1+\varphi\circ\sigma_2\) does not depend on their
@@ -577,12 +586,12 @@ U\to\mathcal R\), whose value at a geometric point \(L\) is
 \(\rho_s(D_1(L))+\rho_s(D_2(L))\). Its fibres are the recipes of the two
 fibres of \(\mathcal S\).
 
-The incidence open over \(\Z_p\) meets the special fibre, by the last
-condition of Definition~\ref{def:good-residue}. The structure map of \(\mathcal S\) is
-smooth, hence open, so the image of the incidence open is an open subset
-of \(\operatorname{Spec}\Z_p\) containing the closed point, that is,
+The incidence open over \(\mathcal O\) meets the special fibre, by
+hypothesis. The structure map of \(\mathcal S\) is smooth, hence open, so
+the image of the incidence open is an open subset of
+\(\operatorname{Spec}\mathcal O\) containing the closed point, that is,
 everything: the incidence open meets the generic fibre. With the
-conditions above, this shows that \(t\) is admissible.
+conditions above, this shows that \(s\) is admissible.
 
 \emph{Edge maps.} The abelian scheme \(\mathcal R\) is the N\'eron model
 of its generic fibre~\cite[\S1.2, Proposition~8]{BLR}, and \(\mathcal S\)
@@ -590,24 +599,64 @@ is smooth, so \(f_{45}\) on the generic fibre extends uniquely to a
 morphism \(\mathcal S\to\mathcal R\). The morphism
 \(\operatorname{Tr}\varphi\) agrees with the extension on the generic
 fibre of \(\mathcal U\), which is dense in \(\mathcal U\) as \(\mathcal U\)
-is flat over \(\Z_p\), hence on all of \(\mathcal U\), as \(\mathcal R\)
-is separated. The special fibre of
-\(\mathcal S\) is smooth and geometrically connected, hence integral, and
-on it the extension agrees with the reduced recipe on a dense open set;
-so it is the morphism \(f_{45}\) of the good residue, the extension of the
-reduced recipe~\cite[Theorem~3.2]{MilneAV}. The group \(A_5\) acts on
-\(\mathcal S\) over \(\Z_p\), so the extension of \(f_{ij}=f_{45}\circ
-g^{-1}\) is \(f_{45}\circ g^{-1}\), and its special fibre is \(f_{ij}\) of
-the good residue. The base line is a section \(\ell_0\) of \(\mathcal S\),
-so the extension of \(f_s^\flat\) reduces to \(f_{\bar s}^\flat\).
+is flat over \(\mathcal O\), hence on all of \(\mathcal U\), as
+\(\mathcal R\) is separated; this is also the argument for~(3). The special
+fibre of \(\mathcal S\) is smooth and geometrically connected, hence
+integral, and on it the extension agrees with the reduced recipe on a
+dense open set; so it is the morphism extending the reduced
+recipe~\cite[Theorem~3.2]{MilneAV}. The group \(A_5\) acts on
+\(\mathcal S\) over \(\mathcal O\), so the extension of
+\(f_{ij}=f_{45}\circ g^{-1}\) is \(f_{45}\circ g^{-1}\). The base line is
+defined over \(\mathcal O\).
+\end{proof}
 
-\emph{Specialization.} Apply Proposition~\ref{prop:specialization} with
-\(\mathcal O=\Z_p\), the surfaces \(\mathcal S_{\pm s}\), the morphisms
-\(f_{\pm s}^\flat\) and \([-1]\circ f_{\pm s}^\flat\) to \(\mathcal R^5\),
-and coefficients \(\pm\tfrac12\in\Z_{(7)}\); the residue characteristic
-\(p\) is not \(7\). The
-generic cycle is \(\tfrac12(Z_s+Z_{-s})\), which is \(X_t\) over \(K_v\),
-as the marking algebra splits there; the special cycle is
-\(\bar X_{\bar w}\). The cycle class commutes with the base change from
-\(K\) to \(K_v\), which gives the identity.
+\begin{lemma}\label{lem:return}\coverage{absent}\uses{lem:integral-model,prop:specialization,lem:transport,lem:local-h1,prop:fano-edge}\imports{fano,neron,rational-maps}
+Let \(\bar w\) be a good residue at \(p\), \(K\) a number field, \(v\) a
+place with \(K_v=\Q_p\), and \(t\in K\) a \(v\)-integral parameter with
+\(t\equiv\bar w\pmod v\). Then \(t\) is admissible, \(R_t\) has good
+reduction \(R_{\bar w}\), and
+\[
+ \loc_v\cl(X_t)=\operatorname{inf}\cl(\bar X_{\bar w})\quad\text{in }H^1(\Q_p,T_{R_t}).
+\]
+\end{lemma}
+\begin{proof}
+For rational markings the argument is that of~\cite[Lemma~3.8]{RuddTower},
+where \(p=23\); its scheme-theoretic steps are Lemma~\ref{lem:integral-model}.
+Admissibility over \(K\) may be tested over any extension of \(K\), as each
+of its conditions is invariant under extension of the base field.
+
+\emph{Markings.} Let \(\pm\bar s\) be the roots of \(X^2-\bar w\) in
+\(\F_{p^2}\), \(k_{\bar w}=\F_p(\bar s)\), and \(\mathcal O\) the ring of
+integers of the unramified extension \(K'\) of \(\Q_p\) with residue field
+\(k_{\bar w}\): \(\mathcal O=\Z_p\) if \(\bar w\) is a square and
+\(\mathcal O=\Z_{p^2}\) otherwise. As \(\bar w\ne0\) and \(p\) is odd,
+Hensel's lemma gives \(s\in\mathcal O\) with \(s^2=t\) and \(s\equiv\bar s\);
+the markings of \(t\) over \(K'\) are \(\pm s\), with residues \(\pm\bar s\).
+The conditions of Definition~\ref{def:good-residue} are the hypotheses of
+Lemma~\ref{lem:integral-model} for \(\mathcal O\) and \(\pm s\). So \(t\) is
+admissible, \(R_t\) is an abelian scheme \(\mathcal R\) over \(\Z_p\) with
+special fibre \(R_{\bar w}\), and the morphisms
+\(f_{\pm s}^\flat\colon\mathcal S_{\pm s}\to\mathcal R^5_{\mathcal O}\)
+extending those of the generic fibre reduce to \(f_{\pm\bar s}^\flat\).
+
+\emph{Specialization.} Apply Proposition~\ref{prop:specialization} over
+\(\mathcal O\), with the surfaces \(\mathcal S_{\pm s}\), the morphisms
+\(f_{\pm s}^\flat\) and \([-1]\circ f_{\pm s}^\flat\), and coefficients
+\(\pm\tfrac12\in\Z_{(7)}\); the residue characteristic \(p\) is not \(7\).
+The generic cycle is \(\tfrac12(Z_s+Z_{-s})\), which is the base change of
+\(X_t\) to \(K'\), as the marking algebra splits over \(K'\); the special
+cycle is \(\tfrac12(\bar Z_{\bar s}+\bar Z_{-\bar s})\), the base change of
+\(\bar X_{\bar w}\) to \(k_{\bar w}\), for the same reason. So
+\(\cl\bigl((X_t)_{K'}\bigr)=\operatorname{inf}\cl\bigl((\bar X_{\bar w})_{k_{\bar w}}\bigr)\)
+in \(H^1(K',T_{R_t})\).
+
+\emph{Descent.} If \(\bar w\) is a square, \(K'=\Q_p\), and the cycle class
+commutes with the base change from \(K\) to \(K_v\), which gives the
+identity. Otherwise \(K'=\Q_{p^2}\), and restriction from \(\Q_p\) to
+\(\Q_{p^2}\) carries \(\loc_v\cl(X_t)\) to \(\cl((X_t)_{K'})\) and
+\(\operatorname{inf}\cl(\bar X_{\bar w})\) to
+\(\operatorname{inf}\cl((\bar X_{\bar w})_{k_{\bar w}})\), as cycle classes
+commute with extension of the base field and inflation commutes with
+restriction. Restriction is injective by Lemma~\ref{lem:local-h1}, so the
+two classes agree over \(\Q_p\).
 \end{proof}

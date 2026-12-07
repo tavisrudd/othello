@@ -28,7 +28,7 @@ Symbol & Meaning & Where\\
 \(b,\Q_b\) & \(\cl(B)\bmod7\) and the field cut out by it & \S\ref{sec:chebotarev}\\
 \bottomrule
 \end{tabular}
-\caption{Principal notation. In Appendix~\ref{app:certificate}, \(k=\F_{23}\), \(F\) is the Frobenius endomorphism of \(R_9\), and \(x,y\) are classes on \(R_9\).}
+\caption{Principal notation. In Appendix~\ref{app:certificate}, \(k=\F_p\), \(F\) is the \(p\)-power map on coordinates, which is the Frobenius endomorphism of \(R=R_{\bar w}\), and \(x,y\) are classes on \(R\).}
 \label{tab:notation}
 \end{table}
 
@@ -228,19 +228,25 @@ defines \(\bar X_{\bar t}\) at a good residue:
 
 \begin{definition}\label{def:good-residue}
 Let \(p\ge5\), \(p\ne7\). A residue \(\bar w\in\F_p\) is \emph{good} if
-\(\bar w(\bar w+27)(\bar w-5)\ne0\), \(\bar w=\bar s^2\) for some
-\(\bar s\in\F_p\), and for both markings \(\pm\bar s\): \(\bar s\ne1\),
-\(\bar s^2\ne-3\), \(\mu=\theta^2+3\theta+9\ne0\) for
-\(\theta=6/(\bar s-1)\), the cubic \(\mathcal V_{\bar s}\) over \(\F_p\) is
-smooth, \(\Phi_{\bar s}\) is separable, and the incidence open of the Fano
-surface of \(\mathcal V_{\bar s}\) over \(\F_p\) is nonempty. As in
-characteristic zero, \(\bar w(\bar w-5)\ne0\) makes the leading
-coefficient and the constant term of \(\Phi_{\bar s}\) nonzero. For a good residue, \(f_{45}\) on the Fano surface over
-\(\F_p\) is the morphism extending the recipe of
+\(\bar w(\bar w+27)(\bar w-5)(\bar w+3)\ne0\) and, for both roots
+\(\pm\bar s\) of \(X^2-\bar w\) in \(\F_{p^2}\): \(\bar s\ne1\),
+\(\mu=\theta^2+3\theta+9\ne0\) for \(\theta=6/(\bar s-1)\), the cubic
+\(\mathcal V_{\bar s}\) over \(k_{\bar w}=\F_p(\bar s)\) is smooth,
+\(\Phi_{\bar s}\) is separable, and the incidence open of the Fano surface
+of \(\mathcal V_{\bar s}\) over \(k_{\bar w}\) is nonempty. The markings
+\(\pm\bar s\) are \emph{rational} if \(\bar w\) is a square in \(\F_p\) and
+\emph{conjugate} otherwise, when \(k_{\bar w}=\F_{p^2}\) and the Frobenius
+of \(\F_{p^2}\) exchanges them. As in characteristic zero,
+\(\bar w(\bar w-5)\ne0\) makes the leading coefficient and the constant
+term of \(\Phi_{\bar s}\) nonzero. For a good residue, \(f_{45}\) on the
+Fano surface over \(k_{\bar w}\) is the morphism extending the recipe of
 Section~\ref{subsec:fano-recipe}, \(f_{ij}=f_{45}\circ g^{-1}\) as in
-characteristic zero, and
-\(\bar X_{\bar w}=\tfrac12(\bar Z_{\bar s}+\bar Z_{-\bar s})\) on
-\(R_{\bar w}^5\).
+characteristic zero, and \(\bar X_{\bar w}=\tfrac12\tr_*\bar Z_{\bar s}\) on
+\(R_{\bar w}^5\), the half trace from the marking algebra
+\(\F_p[X]/(X^2-\bar w)\): it is \(\tfrac12(\bar Z_{\bar s}+\bar Z_{-\bar s})\)
+for rational markings, and \(\tfrac12\pi_*\bar Z_{\bar s}\) for conjugate
+ones, where \(\pi\colon R^5_{\bar w,\F_{p^2}}\to R^5_{\bar w}\) is the
+projection.
 \end{definition}
 
 Let \(E_0\) be the curve \(176\mathrm{c}2\) (LMFDB label

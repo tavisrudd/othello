@@ -41,13 +41,29 @@ coset, proposition + registered evidence for (47,40)); explicit theorem extended
 to the j = 1728 - 3v^2 family as far as proved; gates pass; fresh Fable cold read
 with no blocking defect; export after Tavis's go-ahead.
 
-* TODO sym5-griffiths-density: add conjugate-marking certificates (extended good residue, conjugate return lemma, Appendix C for general p, certificate (47,40)); then cold read
+* DONE sym5-griffiths-density: add conjugate-marking certificates (extended good residue, conjugate return lemma, Appendix C for general p, certificate (47,40)); then cold read
 :PROPERTIES:
 :ID: org:01a24e21-38ff-7524-bcb9-60c18f91da1c
 :ADDED: [2026-12-06 Sun 18:32]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-06 Sun 19:42] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966/agent:a4564756048a3fd23
 :END:
 
 Start in a new supervisor session (Tavis 2026-12-06).
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Worker claude-c1379 (2026-12-06): conjugate markings written into the
+paper (extended good residue, integral-model lemma, return lemma second
+case, triangle and swap lemmas, App. C for general p with the odd coset,
+=thm:cert47=, =prop:certificate-47=, =thm:explicit= extended to the 47
+residues and to j = 1728 - 3v^2 for twelve classes of v mod 47,
+=rem:square-class=). Bundle =verification/conjugate-47/= (evidence
+=arith47=, =certificate47=). Gates: =make release-check= and
+=make detector-check= pass. The worker's report is in its final message
+to the supervisor (report files are refused for sub-agents). Cold read
+not run (supervisor's step).

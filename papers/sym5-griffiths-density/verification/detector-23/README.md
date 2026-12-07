@@ -119,7 +119,7 @@ identity class is enumerated, and σ is computed for all 60 elements.
 paper's verification package (v0.6.0, commit 0fb7435d), with the SHA-256
 identities of the source files in its header.
 
-## Finite checks of the appendix "The certificate at 23"
+## Finite checks at 23 of the appendix "Local classes at good residues"
 
 `certificate.py` prints `certificate.json` for the two markings s = ±3 of the
 residue 9. It uses the same modules, labels and normalizations as `run.py` and

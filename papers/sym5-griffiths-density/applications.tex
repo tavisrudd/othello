@@ -1,4 +1,4 @@
-\section{The certificate at 23 and the explicit theorems}\label{sec:twenty-three}
+\section{The certificates at 23 and 47 and the explicit theorems}\label{sec:twenty-three}
 
 \begin{proposition}\label{prop:certificate-23}\coverage{absent}\uses{thm:cert23,prop:tower-at-p,prop:sibling-sign}\evidence{census23,sibling}
 The pair \((23,9)\) is a certificate. Its cycle is \(9\to1\to13\to9\), of
@@ -34,6 +34,30 @@ condition~(4) cannot: \(R_{13}\) has trace \(-3\), so Frobenius acts on
 \(1\) modulo seven, and \(H^1(\Q_{23},T_{R_{13}})=0\) by
 Lemma~\ref{lem:local-h1}. So the returns are to \(9\).
 
+The second certificate has conjugate markings.
+
+\begin{proposition}\label{prop:certificate-47}\coverage{absent}\uses{thm:cert47,prop:tower-at-p}\evidence{arith47,certificate47}
+The pair \((47,40)\) is a certificate, and the markings of \(40\) are
+conjugate. Its cycle is \(40\to33\to43\to29\to31\to23\to40\), of period
+six, with predecessor \(23\).
+\end{proposition}
+\begin{proof}
+Condition~(1): \(47\equiv2\pmod3\). Condition~(2) is
+Theorem~\ref{thm:cert47}(1). Condition~(3): \(R_{40}\) has \(42\) points
+over \(\F_{47}\), so \(a=6\), and \((\mathrm T)\) holds as \(47\equiv3\pmod4\).
+Condition~(4): by Theorem~\ref{thm:cert47}(2) the image of
+\(\cl(\bar X_{40})\) modulo seven is nonzero. Condition~(5): for each \(x\)
+in the cycle the quartic \(Q_{J_3(x)}\) has exactly two roots in
+\(\F_{47}\), the Fricke point \(729/x\) and \(f(x)\), the next element of
+the cycle (Appendix~\ref{app:evidence}); so the cycle is as stated and
+\(\bar u=23\). The roots of \(\bar g_{23}\) outside \(\F_{47}\) are
+\(8\pm2i\), where \(i^2=-1\), and \(R_{8\pm2i}\) has
+\(2152=47^2+1+(6^2-94)\) points over \(\F_{47^2}\).
+\end{proof}
+
+All six residues of the cycle are non-squares modulo \(47\), and the
+traces of \(R_x\) along it are \(6,-6,6,6,6,6\).
+
 \begin{proof}[Proof of Theorem~\ref{thm:family}]
 By Proposition~\ref{prop:certificate-23}, \((23,9)\) is a certificate with
 cycle \(\{9,1,13\}\), none of whose elements is \(5\). Apply
@@ -49,7 +73,7 @@ multiplication has one of thirteen integral \(j\)-invariants
 
 \begin{proof}[Proof of Theorem~\ref{thm:explicit}]
 Let \(j=j(E)\) and \(P_j(X)=(X+27)(X+3)^3-jX\), so that \(J_3(X)=j\) exactly
-at the roots of \(P_j\). Name the residue \(\bar t=9,1,13\) according as
+at the roots of \(P_j\). Suppose first that \(F_v=\Q_{23}\). Name the residue \(\bar t=9,1,13\) according as
 \(j\bmod v=12,21,15\). Then \(\bar t\) is a root of \(\bar P_j\) with
 derivative \(18,7,2\ne0\) (Appendix~\ref{app:evidence}), and Hensel's lemma
 gives \(t\in F_v=\Q_{23}\) with residue \(\bar t\) and \(J_3(t)=j\). The
@@ -59,10 +83,24 @@ respectively, is not used. Let \(K=F(t)\), with the place \(v'\) given by
 have the same \(j\)-invariant, not \(0\) or \(1728\), so they are
 isomorphic over \(\overline\Q\), and \(R_t\) has no complex
 multiplication. Theorem~\ref{thm:family} and the last assertion of
-Theorem~\ref{thm:certificate} give the conclusion for \(E\). Nothing here
-uses the reduction type of \(E\) at \(v\), only that \(j(E)\) is
-\(v\)-integral. For \(F=\Q\) the hypothesis on complex multiplication is
-automatic, as in the proof of Theorem~\ref{thm:family}.
+Theorem~\ref{thm:certificate} give the conclusion for \(E\).
+
+If \(F_v=\Q_{47}\), the residue \(\bar\jmath=j\bmod v\) is one of
+\(15,24,41,19,27,12\), the values of \(J_3\) at \(40,33,43,29,31,23\), and
+\(\bar P_{\bar\jmath}\) has the corresponding element \(\bar t\) of the cycle
+of Proposition~\ref{prop:certificate-47} as a root with nonzero derivative
+(Appendix~\ref{app:evidence}). Hensel's lemma gives \(t\in\Q_{47}\) with
+residue \(\bar t\) and \(J_3(t)=j\). As \(\bar\jmath\ne0,1728\), the curves
+\(R_t\) and \(E\) are isomorphic over \(\overline\Q\), and with \(K=F(t)\)
+and the place given by \(t\in\Q_{47}\), Theorem~\ref{thm:certificate} for
+the certificate \((47,40)\), whose cycle does not contain \(5\), gives the
+conclusion for \(R_t\) and for \(E\).
+
+Nothing here uses the reduction type of \(E\) at \(v\), only that \(j(E)\)
+is \(v\)-integral. For \(F=\Q\) the hypothesis on complex multiplication is
+automatic, as in the proof of Theorem~\ref{thm:family}: none of the thirteen
+rational CM \(j\)-invariants is congruent modulo \(47\) to one of the six
+residues (Appendix~\ref{app:evidence}).
 
 For~(1), let \(y^2=x^3+a_4x+a_6\) be the minimal short Weierstrass model
 of \(E\). If \(23\nmid4a_4^3+27a_6^2\), the reduction is a nonsingular pair
@@ -79,9 +117,34 @@ and \(23^6\mid a_6\), and \(v(\lambda)<0\) would make the discriminant of
 \((a_4',a_6')\) divisible by \(23\). So the curves of~(1) are those whose
 minimal model reduces into the set \(S_{23}\) of the \(66\) nonsingular
 pairs with trace \(\pm3\), and Lemma~\ref{lem:sieve}(1) gives the density
-\(66/(23^2(1-23^{-10}))=\delta_{23}\). Part~(2) is Lemma~\ref{lem:sieve}(2)
-with the three residues \(12,15,21\).
+\(66/(23^2(1-23^{-10}))=\delta_{23}\). The same argument at \(47\), where
+a nonsingular pair over \(\F_{47}\) has trace \(\pm6\) exactly when its
+\(j\)-invariant is one of the six residues and there are \(276\) such pairs
+(Appendix~\ref{app:evidence}), gives \(\delta_{47}\). For~(2),
+Lemma~\ref{lem:sieve}(2) gives density \(3/24=1/8\) for the condition at
+\(23\), \(6/48=1/8\) for the condition at \(47\), and \(1/64\) for both, so the
+union has density \(15/64\). For~(3), if \(v\in\Q\) is \(47\)-integral with
+\(v\bmod47\) in the twelve classes, then \(1728-3v^2\) reduces to one of the
+six residues (Appendix~\ref{app:evidence}).
 \end{proof}
+
+\begin{remark}\label{rem:square-class}
+A certificate \((p,\bar w)\) with \(\bar w\) a square reaches no curve
+with \(j\)-invariant \(1728-3v^2\), \(v\in\Q^\times\). The identities
+\(J_3(x)-1728=(x^2+18x-27)^2/x\) and
+\(J_1(y)-1728=(y^2-486y-19683)^2/y^3\) (Appendix~\ref{app:evidence}) and
+\(J_3(x)=J_1(f(x))\ne1728\) on \(\mathcal T_p\) show that \(x\) and \(f(x)\)
+have the same square class; so every residue of \(\mathcal Z(\bar w)\) is a
+nonzero square. If \(t\) is as in Theorem~\ref{thm:certificate}, then \(t\)
+is a square in \(\Q_p\) and \(j(R_t)-1728=(t^2+18t-27)^2/t\) is a nonzero
+square in \(\Q_p\), while \(-3v^2\) is not, as \(-3\) is not a square modulo
+\(p\equiv2\pmod3\). This applies to \((23,9)\) and to every certificate of
+Proposition~\ref{prop:chebotarev}, whose residue is that of
+\(w=(27/11)^2\cdot(-11)\) at a prime where \(-11\) is a square. The
+residues of the cycle of \((47,40)\) are non-squares, and
+Theorem~\ref{thm:explicit}(3) is the part of the family
+\(j=1728-3v^2\) that this certificate reaches.
+\end{remark}
 
 The densities rest on the following sieve. For a finite set
 \(\mathcal Q\) of primes put \(n_{\mathcal Q}=\prod_{q\in\mathcal Q}q\). A

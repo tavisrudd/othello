@@ -79,8 +79,13 @@ The permutation \(z\mapsto2z\) of \(\mathcal P\) lies outside \(A_5\) and
 preserves \(\ell_0\), but it conjugates \(\jmath\) to \(\iota\jmath\) (with
 \(\iota\), \(\jmath\) as below); so it carries the edge map \(f_{45}\) at
 \(-s\) to a morphism with the signs under \(\iota\) and \(\jmath\) of the
-map \(f'\) of Lemma~\ref{lem:cert-degree}, not to \(f_{45}\) at \(s\). The
-two markings of a parameter are therefore treated separately.
+map \(f'\) of Lemma~\ref{lem:cert-degree}, not to \(f_{45}\) at \(s\).
+What \(\gamma\) does to the edge maps is the swap relation of
+Lemma~\ref{lem:cert-swap}: it carries each edge map at \(s\) to the negative
+of an edge map at \(-s\) with relabelled indices. The two rational markings
+of a parameter are computed separately; for conjugate markings the swap
+relation is what makes a computation over the prime field possible
+(Appendix~\ref{app:certificate}).
 
 For a smooth \(\mathcal V_s\) the Fano scheme \(S_s\) of its lines is a
 smooth projective geometrically connected
@@ -374,6 +379,41 @@ The stabilizer of \(\{i,j,l\}\) in \(A_5\) has order six and acts
 faithfully on the triple, as an element of \(\mathrm{PGL}_2(\F_5)\) fixing
 three points is trivial; an element exchanging \(i\) and \(j\) and fixing
 \(l\) carries the constant to its negative by~(1).
+\end{proof}
+
+The constant in~(3) is zero. The argument passes through the generic
+member of the pencil and Lemma~\ref{lem:integral-model}, because
+\(R_t(k)\) may contain points of order two.
+
+\begin{lemma}\label{lem:fano-triangle}\coverage{absent}\uses{prop:fano-edge,lem:integral-model,prop:cert-computation}
+For distinct labels \(i,j,l\), \(f_{ij}+f_{jl}+f_{li}=O\) on \(S_s\), for every
+admissible \(s\) in a field of characteristic zero and for the markings of
+every good residue.
+\end{lemma}
+\begin{proof}
+\emph{The generic member.} By Proposition~\ref{prop:cert-computation}(1)
+the hypotheses of Lemma~\ref{lem:integral-model} hold for
+\(\mathcal O=\Z_{(23)}\) and \(s=3\), so \(3\) is admissible in \(\Q\).
+Lemma~\ref{lem:integral-model}, applied to the local ring
+\(\mathcal O=\Q[s]_{(s-3)}\) of the \(s\)-line at \(3\), then shows that the
+indeterminate \(s\) is admissible in \(K_0=\Q(s)\). There the sum is constant
+with value in \(R_t(K_0)[2]\) by Proposition~\ref{prop:fano-edge}(3). This
+group is zero: the cubic \(x^3+Ax+B\) of~\eqref{eq:root-model} with
+\(t=s^2\) is monic in \(\Z[s][x]\), so a root in \(K_0\) would lie in
+\(\Z[s]\), which is integrally closed, and would reduce modulo
+\((23,s-3)\) to a root of the cubic of \(R_9\) over \(\F_{23}\), that is, to a
+point of order two of \(R_9(\F_{23})\), which has odd order \(21\)
+(Appendix~\ref{app:evidence}).
+
+\emph{Specialization.} Let \(s_0\) be admissible in a field \(k_0\) of
+characteristic zero, and \(\mathcal O=k_0[s]_{(s-s_0)}\). Its fraction field
+\(k_0(s)\) contains \(K_0\), and the edge maps over \(k_0(s)\) are the base
+changes of those over \(K_0\), as the recipe is defined over \(K_0\); so
+the sum is \(O\) on the generic fibre, and Lemma~\ref{lem:integral-model}(3)
+gives the identity at \(s_0\). For a good residue, take \(\mathcal O\) and
+the lift \(s\) of a marking as in the proof of Lemma~\ref{lem:return}; then
+\(s\) is admissible, the identity holds at \(s\), and
+Lemma~\ref{lem:integral-model}(3) carries it to the special fibre.
 \end{proof}
 
 \subsection{The projector and the cycles}

@@ -10,7 +10,7 @@
         let pkgs = import nixpkgs { inherit system; };
         in {
           manuscript = pkgs.mkShell { packages = with pkgs; [ python3 texliveFull git coreutils pari singular diffutils ]; };
-          detector = pkgs.mkShell { packages = with pkgs; [ (python3.withPackages (ps: [ ps.numpy ps.sympy ])) singular coreutils diffutils ]; };
+          detector = pkgs.mkShell { packages = with pkgs; [ (python3.withPackages (ps: [ ps.numpy ps.sympy ])) pari singular coreutils diffutils ]; };
           default = pkgs.mkShell { packages = with pkgs; [ python3 texliveFull git coreutils pari singular diffutils ]; };
         });
     };

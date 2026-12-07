@@ -1,0 +1,338 @@
+{
+ "D": [
+  5,
+  3,
+  3
+ ],
+ "all_counts_equal_lefschetz": true,
+ "both_roots_same_N": true,
+ "both_roots_same_trace_points": true,
+ "dim_L": 3,
+ "odd_coset_forms_p47": {
+  "D_in_span": true,
+  "rank": 3
+ },
+ "rank_I0": 45,
+ "root_0": {
+  "classes": {
+   "014532": {
+    "T1": [
+     10,
+     4
+    ],
+    "agreeing_expressions": 224388,
+    "e": 36,
+    "field_degree": 8,
+    "fixed_lines": 2545,
+    "incidence_open_lines": 2300,
+    "lefschetz": 2545,
+    "log": [
+     4,
+     4,
+     1,
+     1,
+     0
+    ],
+    "order": 4,
+    "order_R": 42,
+    "scalars_ok": 1,
+    "separating": 2544,
+    "sigma_in_k2": 1,
+    "swap_minus": 12710,
+    "swap_tested": 12710,
+    "trace": 6,
+    "trace_points": [
+     [
+      44,
+      17
+     ],
+     [
+      44,
+      17
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      10,
+      4
+     ],
+     "O"
+    ],
+    "triangle_failures": 0,
+    "triangle_routes": 145,
+    "triangle_tested": 10157
+   },
+   "104523": {
+    "T1": [
+     10,
+     4
+    ],
+    "agreeing_expressions": 183176,
+    "e": 36,
+    "field_degree": 4,
+    "fixed_lines": 2085,
+    "incidence_open_lines": 1940,
+    "lefschetz": 2085,
+    "log": [
+     4,
+     0,
+     4,
+     4,
+     0
+    ],
+    "order": 2,
+    "order_R": 42,
+    "scalars_ok": 1,
+    "separating": 2051,
+    "sigma_in_k2": 1,
+    "swap_minus": 10392,
+    "swap_tested": 10392,
+    "trace": 6,
+    "trace_points": [
+     [
+      44,
+      17
+     ],
+     "O",
+     [
+      44,
+      17
+     ],
+     [
+      44,
+      17
+     ],
+     "O"
+    ],
+    "triangle_failures": 0,
+    "triangle_routes": 305,
+    "triangle_tested": 7992
+   },
+   "123450": {
+    "T1": [
+     10,
+     4
+    ],
+    "agreeing_expressions": 168168,
+    "e": 36,
+    "field_degree": 12,
+    "fixed_lines": 1911,
+    "incidence_open_lines": 1911,
+    "lefschetz": 1911,
+    "log": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": 6,
+    "order_R": 42,
+    "scalars_ok": 1,
+    "separating": 1910,
+    "sigma_in_k2": 1,
+    "swap_minus": 9555,
+    "swap_tested": 9555,
+    "trace": 6,
+    "trace_points": [
+     "O",
+     "O",
+     "O",
+     "O",
+     "O"
+    ],
+    "triangle_failures": 0,
+    "triangle_routes": 0,
+    "triangle_tested": 7644
+   }
+  },
+  "solve": {
+   "D": [
+    5,
+    3,
+    3
+   ],
+   "D_in_span": true,
+   "N": 1,
+   "b_nonzero": 150,
+   "conjugation_conflicts": 0,
+   "consistent": true,
+   "dim_L": 3,
+   "equations": 300,
+   "l_S": [
+    4,
+    5,
+    5
+   ],
+   "neg": 0,
+   "p": 47,
+   "rank_m": 3,
+   "t": 40,
+   "theta_over_gamma2": 5
+  }
+ },
+ "root_1": {
+  "classes": {
+   "014532": {
+    "T1": [
+     10,
+     4
+    ],
+    "agreeing_expressions": 224388,
+    "e": 36,
+    "field_degree": 8,
+    "fixed_lines": 2545,
+    "incidence_open_lines": 2300,
+    "lefschetz": 2545,
+    "log": [
+     4,
+     4,
+     1,
+     1,
+     0
+    ],
+    "order": 4,
+    "order_R": 42,
+    "scalars_ok": 1,
+    "separating": 2544,
+    "sigma_in_k2": 1,
+    "swap_minus": 12710,
+    "swap_tested": 12710,
+    "trace": 6,
+    "trace_points": [
+     [
+      44,
+      17
+     ],
+     [
+      44,
+      17
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      10,
+      4
+     ],
+     "O"
+    ],
+    "triangle_failures": 0,
+    "triangle_routes": 145,
+    "triangle_tested": 10157
+   },
+   "104523": {
+    "T1": [
+     10,
+     4
+    ],
+    "agreeing_expressions": 183176,
+    "e": 36,
+    "field_degree": 4,
+    "fixed_lines": 2085,
+    "incidence_open_lines": 1940,
+    "lefschetz": 2085,
+    "log": [
+     4,
+     0,
+     4,
+     4,
+     0
+    ],
+    "order": 2,
+    "order_R": 42,
+    "scalars_ok": 1,
+    "separating": 2050,
+    "sigma_in_k2": 1,
+    "swap_minus": 10392,
+    "swap_tested": 10392,
+    "trace": 6,
+    "trace_points": [
+     [
+      44,
+      17
+     ],
+     "O",
+     [
+      44,
+      17
+     ],
+     [
+      44,
+      17
+     ],
+     "O"
+    ],
+    "triangle_failures": 0,
+    "triangle_routes": 305,
+    "triangle_tested": 7992
+   },
+   "123450": {
+    "T1": [
+     10,
+     4
+    ],
+    "agreeing_expressions": 168168,
+    "e": 36,
+    "field_degree": 12,
+    "fixed_lines": 1911,
+    "incidence_open_lines": 1911,
+    "lefschetz": 1911,
+    "log": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": 6,
+    "order_R": 42,
+    "scalars_ok": 1,
+    "separating": 1910,
+    "sigma_in_k2": 1,
+    "swap_minus": 9555,
+    "swap_tested": 9555,
+    "trace": 6,
+    "trace_points": [
+     "O",
+     "O",
+     "O",
+     "O",
+     "O"
+    ],
+    "triangle_failures": 0,
+    "triangle_routes": 0,
+    "triangle_tested": 7644
+   }
+  },
+  "solve": {
+   "D": [
+    5,
+    3,
+    3
+   ],
+   "D_in_span": true,
+   "N": 1,
+   "b_nonzero": 150,
+   "conjugation_conflicts": 0,
+   "consistent": true,
+   "dim_L": 3,
+   "equations": 300,
+   "l_S": [
+    4,
+    5,
+    5
+   ],
+   "neg": 1,
+   "p": 47,
+   "rank_m": 3,
+   "t": 40,
+   "theta_over_gamma2": 5
+  }
+ },
+ "swap_relation_all_fixed_lines": true,
+ "triangle_relation_no_failure": true
+}

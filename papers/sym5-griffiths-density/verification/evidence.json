@@ -1,17 +1,33 @@
 {
+  "arith47": {
+    "checksum_manifest": "verification/conjugate-47/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh",
+      "bash verification/replay.sh --detector"
+    ],
+    "role": "Arithmetic at 47 for the certificate (47,40) and Theorem explicit: 40 a non-square, the scalar product 40*67*35*43 mod 47, trace 6 and 42 points of R_40, condition (T), the cycle 40,33,43,29,31,23 of f with traces and square classes, predecessor 23, siblings 8+-2i with 2152 points over F_{47^2}, J_3 on the cycle and the Hensel data, the census of all pairs over F_47 (276 of trace +-6, exactly those with j among the six values), delta_47, rational CM j-invariants mod 47, the twelve classes of v with 1728-3v^2 among the six values, and the identities for J_3-1728 and J_1-1728 (arith47.py, standard library); the cycle, traces, predecessor and sibling counts recomputed by conditions.gp (PARI/GP, run by --detector)."
+  },
   "census23": {
     "checksum_manifest": "verification/arithmetic/SHA256SUMS",
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Census of all short Weierstrass pairs over F_23 (traces, j-invariants, the 66 pairs of trace ±3), root-model traces on and off the cycle, the forward chain 9,1,13 with sibling counts over F_529, Hensel derivatives, marking scalars at s=±3, splitting data at 23, rational CM j-invariants mod 23, and the exact density fraction; with an independent second route."
+    "role": "Census of all short Weierstrass pairs over F_23 (traces, j-invariants, the 66 pairs of trace \u00b13), root-model traces on and off the cycle, the forward chain 9,1,13 with sibling counts over F_529, Hensel derivatives, marking scalars at s=\u00b13, splitting data at 23, rational CM j-invariants mod 23, and the exact density fraction; with an independent second route."
   },
   "certificate23": {
     "checksum_manifest": "verification/detector-23/SHA256SUMS",
     "commands": [
       "bash verification/replay.sh --detector"
     ],
-    "role": "Finite statements of Proposition cert-computation at p = 23, l = 7, s = ±3: Groebner-basis smoothness of the two cubics (smoothness.py); the cubic Phi_s, its discriminant and constant term, and the number of F_23-lines in the incidence open (certificate.py); rank 45 of I_0, dim L = 3, rank 2 of the forms m_{g,i} and membership of D in their span over F_7 (certificate.py); every hF-fixed line by exhaustive search over the F_23-form of the twist, the sums of the edge maps over them with the route used for each value and the agreement of all defined direct routes (run.py, certificate.py); consistency of the 300 equations m_{g,i}(l) = b_{g,i} and N_s = 5 (certificate.py). Does not certify Lemmas cert-edge to cert-value, which turn these numbers into the nonvanishing of the class."
+    "role": "Finite statements of Proposition cert-computation at p = 23, l = 7, s = \u00b13: Groebner-basis smoothness of the two cubics (smoothness.py); the cubic Phi_s, its discriminant and constant term, and the number of F_23-lines in the incidence open (certificate.py); rank 45 of I_0, dim L = 3, rank 2 of the forms m_{g,i} and membership of D in their span over F_7 (certificate.py); every hF-fixed line by exhaustive search over the F_23-form of the twist, the sums of the edge maps over them with the route used for each value and the agreement of all defined direct routes (run.py, certificate.py); consistency of the 300 equations m_{g,i}(l) = b_{g,i} and N_s = 5 (certificate.py). Does not certify Lemmas cert-edge to cert-value, which turn these numbers into the nonvanishing of the class."
+  },
+  "certificate47": {
+    "checksum_manifest": "verification/conjugate-47/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh",
+      "bash verification/replay.sh --detector"
+    ],
+    "role": "Finite statements of Proposition cert-computation-47 at p = 47, l = 7, s^2 = 40: smoothness of V_s by Singular (smooth47.sing) and SymPy (smooth47.py) with positive and negative controls; Phi_s, every gF-fixed line for the three classes of the odd coset at both roots +-s (conjcert.gp, PARI/GP), the incidence-open counts, the traced points Tr sigma_{g,i} in R_40(F_47) and their values under chi, the swap and triangle relations at every fixed line; rank 45 of I_0, dim L = 3, rank 3 of the odd-coset forms, solvability of the 300 equations and N = 1 (la.py, solve47.py, standard library); a second implementation (conj.py with la_odd.py and the detector-23 modules, NumPy) reproducing counts, traced points, and the values and N up to the unit 6 (compare47.py). The default replay checks the stored outputs of solve47.py, compare47.py and arith47.py; --detector regenerates all outputs. Does not certify the lemmas that turn these numbers into the nonvanishing of the class."
   },
   "crosscheck23": {
     "checksum_manifest": "verification/cross-check-23/SHA256SUMS",
@@ -26,7 +42,7 @@
     "commands": [
       "bash verification/replay.sh --detector"
     ],
-    "role": "Corroboration, not used in any proof: the code base of Proposition cert-computation, with compare.py, recomputes from the published formulas of the cited Selmer and tower papers the value Lambda_23(cl B) = (0,6) of the Selmer paper's Proposition 3.9 at the markings s = ±3 (source w) and Lambda_23(cl A) = 0 at ±9 (source z), with negative and invariance controls."
+    "role": "Corroboration, not used in any proof: the code base of Proposition cert-computation, with compare.py, recomputes from the published formulas of the cited Selmer and tower papers the value Lambda_23(cl B) = (0,6) of the Selmer paper's Proposition 3.9 at the markings s = \u00b13 (source w) and Lambda_23(cl A) = 0 at \u00b19 (source z), with negative and invariance controls."
   },
   "fixedlines23": {
     "checksum_manifest": "verification/fixed-lines-23/SHA256SUMS",

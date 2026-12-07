@@ -1,0 +1,106 @@
+{
+ "N": [
+  1,
+  6
+ ],
+ "N_scales_by_u": true,
+ "agree": true,
+ "classes": {
+  "014532": {
+   "fixed_lines": [
+    2545,
+    2545
+   ],
+   "incidence_open_lines": [
+    2300,
+    2300
+   ],
+   "lefschetz": [
+    2545,
+    2545
+   ],
+   "log": [
+    [
+     4,
+     4,
+     1,
+     1,
+     0
+    ],
+    [
+     3,
+     3,
+     6,
+     6,
+     0
+    ]
+   ],
+   "trace_points_equal": true
+  },
+  "104523": {
+   "fixed_lines": [
+    2085,
+    2085
+   ],
+   "incidence_open_lines": [
+    1940,
+    1940
+   ],
+   "lefschetz": [
+    2085,
+    2085
+   ],
+   "log": [
+    [
+     4,
+     0,
+     4,
+     4,
+     0
+    ],
+    [
+     3,
+     0,
+     3,
+     3,
+     0
+    ]
+   ],
+   "trace_points_equal": true
+  },
+  "123450": {
+   "fixed_lines": [
+    1911,
+    1911
+   ],
+   "incidence_open_lines": [
+    1911,
+    1911
+   ],
+   "lefschetz": [
+    1911,
+    1911
+   ],
+   "log": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "trace_points_equal": true
+  }
+ },
+ "unit_u_with_u_times_second_equal_first": [
+  6
+ ]
+}

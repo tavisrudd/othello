@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Exact standard-library replay; no external checkout or network access.
 # With --detector, also run the programs of detector-23 (NumPy and SymPy) and the
-# Singular smoothness check of cross-check-23 (see verification/README.md).
+# Singular smoothness check of cross-check-23, and regenerate every output of conjugate-47
+# (PARI/GP, Singular, NumPy and SymPy; see verification/README.md).
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 case "${1:-}" in
@@ -16,7 +17,8 @@ import subprocess
 import sys
 
 here = Path(sys.argv[1])
-for root in (here / 'arithmetic', here / 'fixed-lines-23', here / 'cross-check-23', here / 'detector-23'):
+for root in (here / 'arithmetic', here / 'fixed-lines-23', here / 'cross-check-23', here / 'detector-23',
+             here / 'conjugate-47'):
     for line in (root / 'SHA256SUMS').read_text().splitlines():
         digest, name = line.split('  ', 1)
         if Path(name).name != name:
@@ -34,10 +36,14 @@ subprocess.run([sys.executable, '-I', '-B', str(here / 'fixed-lines-23' / 'enume
                check=True)
 subprocess.run([sys.executable, '-I', '-B', str(here / 'cross-check-23' / 'linalg.py'), '--check'],
                check=True)
+for name in ('arith47.py', 'solve47.py', 'compare47.py'):
+    subprocess.run([sys.executable, '-I', '-B', str(here / 'conjugate-47' / name), '--check'], check=True)
 print('Exact certificate at 23, independent finite-field replay, second fixed-line enumeration '
-      'and second linear algebra verified')
+      'and second linear algebra verified; arithmetic and linear algebra at 47 verified')
 PY
 if [[ $detector == 1 ]]; then
+  bash "$here/conjugate-47/replay47.sh" &
+  conjugate=$!
   bash "$here/detector-23/replay.sh"
   command -v Singular >/dev/null ||
     { echo "cross-check-23: Singular required (nix develop .#detector)" >&2; exit 1; }
@@ -53,4 +59,7 @@ if orbit != json.loads((root / 'linalg.json').read_text())['orbit_O']:
 PY
   (cd "$here/cross-check-23" && Singular -q smoothness.sing) | cmp - "$here/cross-check-23/smoothness.out"
   echo "Second smoothness check (Singular) verified: both reduced cubics smooth, Segre control singular"
+fi
+if [[ $detector == 1 ]]; then
+  wait "$conjugate"
 fi
