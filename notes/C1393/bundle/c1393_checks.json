@@ -1,0 +1,404 @@
+{
+ "admissible_k3": {
+  "#admissible classes": 40,
+  "<admissible> == Gamma_diag(4)": true,
+  "admissible subset of Gamma_diag(4)": true,
+  "index in Gamma(2)": 4,
+  "k": 3,
+  "|<admissible>|": 64,
+  "|Gamma(2)/Gamma(2^k)|": 256
+ },
+ "admissible_k4": {
+  "#admissible classes": 592,
+  "<admissible> == Gamma_diag(4)": true,
+  "admissible subset of Gamma_diag(4)": true,
+  "index in Gamma(2)": 4,
+  "k": 4,
+  "|<admissible>|": 1024,
+  "|Gamma(2)/Gamma(2^k)|": 4096
+ },
+ "isogeny_degree_on_W": {
+  "(3+sum double transpositions)|_W == 2": true
+ },
+ "landen_step": {
+  "f(-s)=f(s)/(f(s)-1)": true,
+  "minus_s_gives_inverse_lambda": true,
+  "new_t_equals_f(s)": true,
+  "shift_identity": true,
+  "target_quadratic_factored": "(-X + s**2 - 2*s + 1)*(-X + s**2 + 2*s + 1)",
+  "target_roots_(1-s)^2_(1+s)^2": true,
+  "velu_image_on_target": true
+ },
+ "norm_identity": {
+  "1-f(s)=((1-s)/(1+s))^2": true,
+  "norm_N(4-t')=16(s^4+s^2+1)/(1-s^2)^2": true,
+  "norm_equals_(4-r)(3r-4)/(r-1)": true,
+  "norm_equals_D(r)/(1-r)": true,
+  "s^4+s^2+1=(s^2+s+1)(s^2-s+1)": true
+ },
+ "residue_graphs": {
+  "S_p subset Per_p for all p": true,
+  "every periodic t has t and 1-t nonzero squares": true,
+  "p=3 mod 4: Per_p = {t: t,1-t nonzero squares}, size (p-3)/4": true,
+  "per_equals_S_all": true,
+  "pmax": 1000,
+  "primes_checked": 166,
+  "rows[p, #inf, #per, #S, #(per-S)] (first 40)": [
+   [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    7,
+    2,
+    1,
+    1,
+    0
+   ],
+   [
+    11,
+    4,
+    2,
+    2,
+    0
+   ],
+   [
+    13,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    17,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    19,
+    8,
+    4,
+    4,
+    0
+   ],
+   [
+    23,
+    10,
+    5,
+    5,
+    0
+   ],
+   [
+    29,
+    6,
+    2,
+    2,
+    0
+   ],
+   [
+    31,
+    14,
+    7,
+    7,
+    0
+   ],
+   [
+    37,
+    6,
+    2,
+    2,
+    0
+   ],
+   [
+    41,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    20,
+    10,
+    10,
+    0
+   ],
+   [
+    47,
+    22,
+    11,
+    11,
+    0
+   ],
+   [
+    53,
+    6,
+    2,
+    2,
+    0
+   ],
+   [
+    59,
+    28,
+    14,
+    14,
+    0
+   ],
+   [
+    61,
+    12,
+    4,
+    4,
+    0
+   ],
+   [
+    67,
+    32,
+    16,
+    16,
+    0
+   ],
+   [
+    71,
+    34,
+    17,
+    17,
+    0
+   ],
+   [
+    73,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    79,
+    38,
+    19,
+    19,
+    0
+   ],
+   [
+    83,
+    40,
+    20,
+    20,
+    0
+   ],
+   [
+    89,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    97,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    101,
+    18,
+    6,
+    6,
+    0
+   ],
+   [
+    103,
+    50,
+    25,
+    25,
+    0
+   ],
+   [
+    107,
+    52,
+    26,
+    26,
+    0
+   ],
+   [
+    109,
+    18,
+    6,
+    6,
+    0
+   ],
+   [
+    113,
+    10,
+    2,
+    2,
+    0
+   ],
+   [
+    127,
+    62,
+    31,
+    31,
+    0
+   ],
+   [
+    131,
+    64,
+    32,
+    32,
+    0
+   ],
+   [
+    137,
+    10,
+    2,
+    2,
+    0
+   ],
+   [
+    139,
+    68,
+    34,
+    34,
+    0
+   ],
+   [
+    149,
+    24,
+    8,
+    8,
+    0
+   ],
+   [
+    151,
+    74,
+    37,
+    37,
+    0
+   ],
+   [
+    157,
+    24,
+    8,
+    8,
+    0
+   ],
+   [
+    163,
+    80,
+    40,
+    40,
+    0
+   ],
+   [
+    167,
+    82,
+    41,
+    41,
+    0
+   ],
+   [
+    173,
+    36,
+    12,
+    12,
+    0
+   ],
+   [
+    179,
+    88,
+    44,
+    44,
+    0
+   ],
+   [
+    181,
+    36,
+    12,
+    12,
+    0
+   ]
+  ]
+ },
+ "witness_search": {
+  "conic_family_t_on_w^2=D(t)": {
+   "count": 181,
+   "max_witness_prime": 59,
+   "without_witness": []
+  },
+  "height_bound_H": 60,
+  "j_tested_noncm": 4406,
+  "j_with_witness": 4406,
+  "j_without_witness": [],
+  "least_witness_prime_histogram_top": [
+   [
+    11,
+    366
+   ],
+   [
+    19,
+    396
+   ],
+   [
+    23,
+    319
+   ],
+   [
+    29,
+    118
+   ],
+   [
+    31,
+    195
+   ],
+   [
+    43,
+    206
+   ],
+   [
+    47,
+    228
+   ],
+   [
+    53,
+    50
+   ],
+   [
+    59,
+    231
+   ],
+   [
+    61,
+    40
+   ],
+   [
+    67,
+    206
+   ],
+   [
+    71,
+    177
+   ],
+   [
+    79,
+    176
+   ],
+   [
+    83,
+    192
+   ],
+   [
+    101,
+    16
+   ]
+  ],
+  "max_least_witness_prime": 941,
+  "prime_bound": 3000
+ }
+}
