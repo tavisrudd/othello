@@ -223,3 +223,10 @@ any decision waiting on Tavis.
   every `*.out` that `git ls-files` lists in the authority, then verify.
 - 2026-12-06: version tags are Tavis's; check the mirror's last tag before
   naming the next release (sym5-griffiths-density v0.3.0 = 509f46a; next v0.4.0).
+- 2026-12-06 late (supersedes the line above): the version tag bump is part of
+  every export. After the mirror commit, the supervisor creates a lightweight
+  `vX.Y.Z` tag on it locally (same style as existing mirror tags; bump minor
+  for content rounds, patch for small fixes), names it in the hand-off, and
+  Tavis pushes commit and tag. Mirrors may lack older tags locally (GitHub
+  release tags are not fetched): check the hand-off or Tavis for the last
+  version. sym5-griffiths-density v0.4.0 = ca6a167.
