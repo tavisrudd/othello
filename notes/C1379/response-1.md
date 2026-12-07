@@ -84,3 +84,8 @@ vectors themselves (the enumerations) or the lemmas turning N into nonvanishing.
 | `check-claims.py`     | pass                                                                                                    |
 | process-word grep     | clean; only the disclosure's "drafting" and zbMATH "reviewer's" in `literature-audit.md` (pre-existing) |
 
+
+## Supervisor decisions (Tavis, 2026-12-06)
+
+- Bloch–Beilinson paragraph: "as is expected" deleted; the injectivity of the 7-adic Abel–Jacobi map stays as a stated condition.
+- Wording of thm:explicit (density sets) and thm:family (dependence of K^+ and r on the 3-adic image) approved.
