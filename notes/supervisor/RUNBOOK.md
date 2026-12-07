@@ -240,7 +240,7 @@ any decision waiting on Tavis.
   change in a scratch git-archive copy, run its release-check there, write a
   side commit with a temporary GIT_INDEX_FILE + commit-tree + update-ref, and
   export with --source-ref that commit; the worker carries the change to main.
-  Summary row has no DOI yet: add it once Tavis has the Zenodo concept DOI.
+  Concept DOI 10.5281/zenodo.24942644 (summary updated; README badge comes with v0.2.0).
 - 2026-12-06 late: while no Codex pane is working, do not arm the mailbox
   Monitor; Claude sub-agents report through their completion notifications
   (Tavis). Re-arm only when a Codex worker is assigned again.
