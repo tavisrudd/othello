@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\F}{\mathbf F}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\title{Three-Adic Images and the Level-Three Exceptional Curves\\ of the Symmetric-Fifth Griffiths Problem}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In \emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but
+Finitely Many Rational \(j\)-Invariants} the exceptional set is controlled at
+level three by the rational points of eight curves \(X_H\), one for each
+maximal subgroup \(H\) of a group \(\Gamma=M\rtimes\PGL_2(\Z/9)\) that avoids
+a certificate set. We prove that five of the eight curves have no rational
+point over a non-CM \(j\)-invariant, by comparing the image of each \(H\) in
+\(\PGL_2(\Z/9)\) with the classification of \(3\)-adic Galois images of
+Rouse, Sutherland and Zureick-Brown. Of the other three, one is invisible to
+any information at level nine, and two factor through explicit curves of
+genus three.
+\end{abstract}
+
+\section{Statement}
+We keep the notation of~\cite[Section~7]{Exc}. The group
+\(\Gamma=M_{\mathrm{sib}}\rtimes\PGL_2(\Z/9)\) acts on the \(24\) sheets of the
+double cover \(Y\colon z^2=D(h)\) of \(X_0(9)\) over a \(j\)-invariant; the
+kernel \(M_{\mathrm{sib}}\cong\F_2^8\) of its action on the twelve cyclic
+subgroups \(C_9\) of order nine changes sheet signs, and the quotient
+\(\PGL_2(\Z/9)\) is the action on the \(C_9\). Theorem~7.6 of
+\cite{Exc} lists, in its table, eight subgroups \(H_1,\dots,H_8\subset\Gamma\);
+for a non-CM \(E/\Q\) with \(j=j(E)\) outside an explicit finite set, the image
+of \(\Gal(\overline\Q/\Q)\) in \(\Gamma\) avoids the certificate set only if it
+lies in a conjugate of some \(H_r\), that is, only if \(j\) is the image of a
+rational point of \(X_{H_r}\).
+
+For each \(r\) let \(P_r\subset\PGL_2(\Z/9)\) be the image of \(H_r\), and
+\(\widetilde H_r\subset\GL_2(\Z/9)\) its full preimage; it contains the scalars
+and has surjective determinant. Write \(X_{\widetilde H_r}\) for the
+corresponding modular curve, and label groups as in~\cite{RSZB}.
+
+\begin{theorem}\label{thm:five}
+Let \(E/\Q\) be an elliptic curve without complex multiplication, with
+\(j(E)\) not a branch value of the Galois closure of \(Y\to\PP^1_j\). Then the
+image of \(\Gal(\overline\Q/\Q)\) in \(\Gamma\) lies in no conjugate of
+\(H_2,H_3,H_5,H_6,H_8\).
+For \(r=4\) and \(r=7\), if it lies in a conjugate of \(H_r\), then
+\begin{enumerate}
+\item[(4)] \(E\) has two independent rational \(3\)-isogenies, and \(j(E)\) is
+  the image of a rational point of the letters curve \(X_{S_3}\) of genus three,
+  a degree-four cover of \(X_0(3)\);
+\item[(7)] \(E\) has a rational cyclic subgroup \(C\) of order nine, and a
+  sheet over the point \((E,C)\) of \(X_0(9)\) is a rational point of \(Y\); here
+  \(Y\) is the smooth projective hyperelliptic curve of genus three with affine
+  model \(z^2=P_8(h)\), \(h\) the Hauptmodul of \(X_0(9)\) and \(P_8\) the octic of
+  \cite[Lemma~6.2]{Exc}, birational to \(z^2=D(h)\).
+\end{enumerate}
+The group \(H_1\) maps onto \(\PGL_2(\Z/9)\) and meets \(M_{\mathrm{sib}}\)
+trivially, and it is maximal in \(\Gamma\).
+\end{theorem}
+
+\begin{corollary}\label{cor:sigma}
+In \cite[Proposition~7.8]{Exc} the set \(\Sigma^{(3)}\) may be
+taken to be the explicit finite part together with the \(j\)-images of the
+rational points of \(X_{H_1}\), \(X_{H_4}\) and \(X_{H_7}\), of genera \(257\),
+\(99\) and \(1449\). The last two \(j\)-images lie in \(j(X_{S_3}(\Q))\) and
+\(j(Y(\Q))\) respectively.
+\end{corollary}
+
+The exceptional set of the main theorem of~\cite{Exc} is not made explicit
+by this; the level-three part of its non-effective component now comes from
+three curves, two of which lie over curves of genus three with explicit
+models. Table~\ref{tab:rows} summarizes the comparison.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrllll@{}}
+\toprule
+row & \(|H|\) & \(\widetilde H\) & genus & \(X_{\widetilde H}(\Q)\) & conclusion\\
+\midrule
+1 & 648 & 1.1.0.1 & 0 & every \(j\) & no constraint at level \(9\)\\
+2 & 128 & 9.81.1.1 & 1 & empty~\cite{Elkies} & no rational point\\
+3 & 48 & 9.54.1.1 & 1 & cusp, CM \(8000\), \(-32768\) & CM only\\
+4 & 864 & 3.12.0.1 & 0 & infinite & through \(X_{S_3}\), genus 3\\
+5 & 576 & 9.36.1.1 & 1 & finite & none (3-isogeny)\\
+6 & 384 & 9.108.4.4 & 4 & finite & none (3-isogeny)\\
+7 & 108 & 9.12.0.1 & 0 & infinite & through \(Y\), genus 3\\
+8 & 48 & 9.108.3.1 & 3 & two CM points, \(j=0\) & none (3-isogeny)\\
+\bottomrule
+\end{tabular}
+\caption{The eight avoiders of \cite[Theorem~7.6]{Exc}, the
+level-nine modular curve \(X_{\widetilde H}\) below each, its genus, its
+rational points from~\cite{RSZB}, and the conclusion for non-CM curves.}
+\label{tab:rows}
+\end{table}
+
+\section{Proof}
+\paragraph{Reduction to level nine.}
+By \cite[Lemma~7.1]{Exc}, an element of the Galois group acts on
+the twelve \(C_9\) through its image under \(\bar\rho_{E,9}\) modulo scalars,
+acting on \(\PP^1(\Z/9)\). So if the image in \(\Gamma\) lies in a conjugate
+of \(H_r\), then \(\rho_{E,3^\infty}(\Gal(\overline\Q/\Q))\) lies in a conjugate
+of the preimage of \(\widetilde H_r\) in \(\GL_2(\Z_3)\). The function field of
+\(X_{H_rM_{\mathrm{sib}}}\) is that of \(X_{\widetilde H_r}\); both genus
+computations below agree. Because \(\widetilde H_r\) contains the scalars, a
+subgroup of \(\GL_2(\Z/9)\) lies in a conjugate of it if and only if its
+transpose does, so the comparison does not depend on whether matrices act on
+rows or columns.
+
+\paragraph{Identification.}
+For each \(r\) we compute \(P_r\) and \(\widetilde H_r\) from the generators of
+\(H_r\) in the verification package of~\cite{Exc}, and identify
+\(\widetilde H_r\) up to conjugacy in \(\GL_2(\Z/9)\) with the group of
+\cite{RSZB} listed in Table~\ref{tab:rows}. The genus of \(X_{\widetilde H_r}\)
+is computed from the action of \(\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)\),
+\(\bigl(\begin{smallmatrix}0&-1\\1&1\end{smallmatrix}\bigr)\) and
+\(\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\) on the cosets of
+\(\widetilde H_r\), and independently from the branch data of
+\cite[Proposition~7.4]{Exc} on the cosets of
+\(H_rM_{\mathrm{sib}}\) in \(\Gamma\); the two agree with each other and with
+the genus recorded in~\cite{RSZB}.
+
+\paragraph{Rows 5, 6, 8.}
+Here the reduction of \(\widetilde H_r\) modulo \(3\) fixes a line of
+\((\Z/3)^2\), so \(E\) has a rational \(3\)-isogeny. By
+\cite[Corollary~1.3.1]{RSZB}, the group generated by
+\(\rho_{E,3^\infty}(\Gal(\overline\Q/\Q))\) and \(-1\) is one of
+\(3.4.0.1\), \(3.12.0.1\), \(9.12.0.1\), \(9.12.0.2\), \(9.36.0.1\)--\(9.36.0.9\),
+\(27.36.0.1\). None of these fourteen groups lies in a conjugate of
+\(\widetilde H_5\), \(\widetilde H_6\) or \(\widetilde H_8\), so no such \(E\) exists.
+
+\paragraph{Rows 2 and 3.}
+The curve \(9.81.1.1\) has no rational points~\cite{Elkies} (as recorded in
+\cite[§1.1]{RSZB}), and the rational points of \(9.54.1.1\) are one cusp and the
+CM points \(j=8000\) and \(j=-32768\) \cite[§8.1]{RSZB}. Row~8 is also covered
+by \cite[§8.3]{RSZB}: the two rational points of \(9.108.3.1\) are CM points
+with \(j=0\).
+
+\paragraph{Rows 4 and 7.}
+The groups \(\widetilde H_4=3.12.0.1\) (split Cartan modulo \(3\)) and
+\(\widetilde H_7=9.12.0.1\) (Borel modulo \(9\)) occur in
+\cite[Corollary~1.3.1]{RSZB}, with \(X_{\widetilde H}\cong\PP^1\); the
+\(3\)-adic image does not exclude them. We list the overgroups of \(H_r\) in
+\(\Gamma\). For \(r=4\) there are two of index \(16\) and genus three, each
+conjugate to the stabilizer of a letter (an oriented triple of sheets over one
+line), whose curve is \(X_{S_3}\). For \(r=7\) there is one of index \(24\) and
+genus three, conjugate to the stabilizer of one sheet, whose curve is \(Y\). A
+rational point of \(X_{H_r}\) maps to a rational point of these curves.
+
+\paragraph{Row 1.}
+The image of \(H_1\) on the \(C_9\) has order \(648=|H_1|\), and \(H_1\) has no
+proper overgroup in \(\Gamma\). \qedsymbol
+
+\section{Computations and their status}
+\sloppy
+Proved in the text: the reduction to level nine and the deductions from the
+imported statements. Imported: \cite[Corollary~1.3.1, §8.1, §8.3]{RSZB},
+\cite{Elkies} as recorded in \cite{RSZB}, and the group data of the repository
+of~\cite{RSZB} at commit \texttt{66b7084148a4da13b49e0daaa76d88d64d9e085f},
+file \texttt{groups/gl2\_3adic.txt} (SHA-256
+\texttt{ca4ce2c4\-d4d10e79\-a05db12c\-de5c03d3\-5918d550\-0843136e\-9e7eca78\-0f0ffc0b}).
+Exact computations, trusted as executions (GAP~4.15.1, PARI/GP~2.17.3): the
+identification of \(\widetilde H_r\), both genus computations, the containment
+tests and the overgroup lists are in \texttt{rszb3.g} with output
+\texttt{rszb3.txt} (SHA-256
+\texttt{53348e71\-85f05a3c\-a6e83060\-a1a440d2\-ccf9a6e9\-a645091d\-71f41b7b\-d9870bb4});
+the bundle \texttt{notes/C1392/bundle/} of the author's repository carries the
+scripts, a checksum manifest and a replay script.
+
+Two bounded searches, not used in the theorem, bear on rows~4 and~7.
+The rational points of \(Y\) with \(h=a/b\), \(|a|,|b|\le10^6\), are the two points
+at infinity and the points over \(h=0\) (cusps), \(h=-3\) (\(j=0\)) and \(h=-9\)
+(\(j=-12288000\)), all cusps or CM points (\texttt{ysearch.txt}, SHA-256
+\texttt{0badf2ee\-93f52716\-c0f01d35\-1c991add\-10745c88\-5efc52ac\-1a5170e4\-d9499c41}).
+Over the rational points \(w=a/b\), \(|a|,b\le2000\), of \(X_0(3)\), outside cusps,
+\(j\in\{0,1728\}\) and the branch locus, \(X_{S_3}\) has one rational point, over
+\(w=-729/35\), \(j=71991296/42875\) (\texttt{lettersearch.txt}, SHA-256
+\texttt{5acb46bf\-fbe70041\-d17f9a5e\-281ceea0\-44ff911b\-0a326a89\-9fa71108\-1714aa9f});
+for this \(j\) the Frobenius element at \(p=47\) lies in the certificate set
+(\texttt{jtest.txt}, SHA-256
+\texttt{af36a9e5\-85a8e0fd\-cee6574a\-96319196\-c47ad5b6\-6207abc0\-b9f9192b\-b401080d}),
+so it is not exceptional.
+
+\begin{remark}
+If \(Y(\Q)\) consists of the eight points found, row~7 contributes no non-CM
+\(j\). Determining \(Y(\Q)\) is a question about one explicit hyperelliptic curve
+of genus three: a rank bound for its Jacobian and the method of Chabauty and
+Coleman would settle it when the rank is at most two. Row~1 is of a different
+nature: \(H_1\) is a complement to \(M_{\mathrm{sib}}\), so its rational points are
+governed entirely by the sheet signs, and no curve lies strictly between
+\(X_{H_1}\) and the \(j\)-line.
+\end{remark}
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{9}
+\bibitem{Exc} T.~Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths
+  Groups for All but Finitely Many Rational \(j\)-Invariants}, December 2026.
+\bibitem{RSZB} J.~Rouse, A.~V.~Sutherland and D.~Zureick-Brown,
+  \emph{\(\ell\)-adic images of Galois for elliptic curves over \(\Q\)},
+  arXiv:2106.11141.
+\bibitem{Elkies} N.~D.~Elkies, \emph{Elliptic curves with \(3\)-adic Galois
+  representation surjective mod \(3\) but not mod \(9\)}, arXiv:math/0612734, 2006.
+\end{thebibliography}
+\end{document}
