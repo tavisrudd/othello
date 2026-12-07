@@ -230,4 +230,8 @@ any decision waiting on Tavis.
   Tavis pushes commit and tag. Tavis's ~/src/math-papers/push-all.sh (his to run,
   never the supervisor's) fetches remote tags into every mirror, so local
   `git tag` shows the last release after his next push run; before that, check
-  the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167.
+  the hand-off or Tavis for the last version. sym5-griffiths-density v0.4.0 = ca6a167;
+  v0.5.0 = 35fed11.
+- 2026-12-06 late: before each export, check every SHA256SUMS-listed file
+  is tracked in the authority (see export-and-mirror-conventions.md); a
+  worker's `.out` evidence passed the authority gate untracked (C1379).
