@@ -3,7 +3,7 @@ This section constructs, for every coefficient prime \(\ell\), a class
 \(c_\ell\in H^1(U,\cA_\ell(R))\) whose specialization at every admissible
 parameter \(t\) of every field of characteristic zero is \(b_{\ell,t}\), and
 computes its monodromy. The construction runs the specialization argument
-of~\cite[\Dens{prop:specialization}]{Density} over the base \(U\) instead of a
+of~\cite[Proposition 2.7]{Density} over the base \(U\) instead of a
 henselian trait; the only new point is that the projector \(\Pi\) need not
 be idempotent as an operator on the relative cohomology complex, and the
 argument uses only its action on stalks.
@@ -25,7 +25,7 @@ be the pencil \((s-1)p_3+6g_3=0\), whose fibre at \(s\ne1\) is
   \(f_{ij}=f_{45}\circ g^{-1}\) for \(g\in A_5\) with \(g(4)=i\), \(g(5)=j\).
 \item For every point \(x\colon\Spec k\to W''\), the marking \(s(x)\) is
   admissible and the restriction of \(f_{45}\) to \(\mathcal S_x\) is the edge
-  map \(f_{45}\) of~\cite[\Dens{app:fano}]{Density} at the marking \(s(x)\).
+  map \(f_{45}\) of~\cite[Appendix B]{Density} at the marking \(s(x)\).
 \end{enumerate}
 \end{proposition}
 
@@ -35,7 +35,7 @@ be the pencil \((s-1)p_3+6g_3=0\), whose fibre at \(s\ne1\) is
 \(\{g_3=0\}\), which is smooth), so \(\mathcal V\to W\) is smooth. The relative
 Fano scheme of a smooth family of cubic threefolds is smooth and projective
 of relative dimension two with geometrically connected fibres, as used in
-the proof of~\cite[\Dens{lem:integral-model}]{Density}, and \(\ell_0\) lies on
+the proof of~\cite[Lemma 3.13]{Density}, and \(\ell_0\) lies on
 every member.
 
 (2) Admissibility of \(s\) over \(\Q(s)\) is Lemma~\ref{lem:admissible}. The
@@ -48,7 +48,7 @@ extends.
 
 (3) Over \(W''\) the scalars \(2,3,s-1,\theta,\mu,t,t+27,t-5,t+3,s\),
 \(k_s\) and \(\alpha\) are units. The construction of the relative domain of
-the recipe in the proof of~\cite[\Dens{lem:integral-model}]{Density} uses
+the recipe in the proof of~\cite[Lemma 3.13]{Density} uses
 only these units and the smoothness of \(Q_0\), so it applies over the
 coordinate ring of \(W''\) and gives an open \(\mathcal U\subset\mathcal S_{W''}\)
 and a morphism \(\mathcal U\to R_{W''}\) whose base change to every point
@@ -132,20 +132,20 @@ acts on \(K\) by \(\mathrm{pr}_{2*}(\mathrm{pr}_1^*(-)\cup\gamma_*(1))\), a
 morphism in \(D(B,\Lambda)\) compatible with base change by the same two
 citations. Let \(\Pi_B\in\operatorname{End}(K)\) be the \(\Lambda\)-linear
 combination of composites of these operators that mirrors the formula for
-\(\Pi\)~\cite[\Dens{eq:projector}]{Density}; its coefficients lie in
+\(\Pi\)~\cite[equation~(1)]{Density}; its coefficients lie in
 \(\Z[1/120]\). No idempotency of \(\Pi_B\) on \(K\) is used.
 
 \emph{Stalks.} At a geometric point \(\bar x\), the stalk of
 \(e_b:=H^b(\Pi_B)\) on \(H^b(X_{\bar x},\Lambda(3))\) (proper base change) is
 the composite of the fibre operators, which by Lemma~\ref{lem:correspondences}
 is the action of the correspondence \(\Pi\); by
-\cite[\Dens{lem:fano-projector}]{Density}, whose proof uses only that \(5!\)
+\cite[Lemma B.8]{Density}, whose proof uses only that \(5!\)
 is a unit, it is \(0\) for \(b\ne5\) and an idempotent with image
 \(\Sym^5H^1(R_{\bar x},\Lambda)(3)\) for \(b=5\). A morphism of sheaves that
 vanishes on every geometric stalk is zero, so \(e_b=0\) for \(b\ne5\) and
 \(e_5^2=e_5\). Cup product of the five pullbacks of \(R^1f_*\Lambda\), followed
 by \(e_5\), induces on stalks the isomorphism of
-\cite[\Dens{lem:fano-projector}]{Density}, hence an isomorphism of lisse sheaves
+\cite[Lemma B.8]{Density}, hence an isomorphism of lisse sheaves
 \(e_5R^5g_*\Lambda(3)\simeq\Sym^5R^1f_*\Lambda(3)\simeq\cA_\ell(R)\), using
 \(R^1f_*\Lambda\simeq R[\ell](-1)\).
 
@@ -202,7 +202,7 @@ Fano surface \(S_s\) over \(k(s)\), and \((h_{1,t_0})_*[\mathcal S_{t_0}]\) is t
 pushforward of \((f_s^\flat)_*[S_s]\) along \(R^5_{k(s)}\to R^5_k\); if
 \(t_0=s_0^2\) it is \(S_{s_0}\sqcup S_{-s_0}\) and the pushforward is the
 sum. By Proposition~\ref{prop:edge-family}(3) the maps on the fibres are the
-edge maps of~\cite[\Dens{app:fano}]{Density}, so
+edge maps of~\cite[Appendix B]{Density}, so
 \(\Pi\sum_ia_i(h_{i,t_0})_*[\mathcal S_{t_0}]=\tfrac12\tr_*Z_s=X_{t_0}\), as
 \(\Pi\) is defined over \(k\) and commutes with \(\tr_*\). Apply
 Lemma~\ref{lem:relative-class}; the last sentence is its base-change clause.
@@ -321,10 +321,10 @@ cyclotomic character modulo \(\ell\), which is surjective.
 Let \(w=-729/11\), admissible by Lemma~\ref{lem:admissible}. By
 Theorem~\ref{thm:family-class}, \(w^*c_7=b_{7,w}\). Let \(\kappa\colon R_w\to E_0\)
 be the isomorphism over \(\Q\) to the curve \(176\mathrm c2\) of
-\cite[\Dens{eq:kappa}]{Density} and \(B=(\kappa^{\times5})_*X_w\). The class of
+\cite[equation~(6)]{Density} and \(B=(\kappa^{\times5})_*X_w\). The class of
 \(B\) modulo \(7\) has nonzero localization at
-\(23\)~\cite[\Dens{cor:loc23}]{Density}, and \(\cl_7(B)=\kappa_*\cl_7(X_w)\)
-\cite[\Dens{lem:transport}]{Density}; so \(b_{7,w}\ne0\) and \(c_7\ne0\), and
+\(23\)~\cite[Corollary C.2]{Density}, and \(\cl_7(B)=\kappa_*\cl_7(X_w)\)
+\cite[Lemma 2.1]{Density}; so \(b_{7,w}\ne0\) and \(c_7\ne0\), and
 \(b_7\ne0\) by Theorem~\ref{thm:affine-monodromy}.
 \end{proof}
 

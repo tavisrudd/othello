@@ -219,7 +219,7 @@
       "density-return"
     ],
     "kind": "lemma",
-    "statement_sha256": "c9d80eea031172ad4d6390b957ef2e8ff5ce44266126eee67b815ec4c3e129f7",
+    "statement_sha256": "d5a80be0549783e23ffd62cbca09ff16f8ac77d4ddf4c086a0c8599f0717a1ac",
     "uses": []
   },
   "lem:s4": {
@@ -346,7 +346,7 @@
       "neron"
     ],
     "kind": "proposition",
-    "statement_sha256": "b44d73ce9e99afd5531f20f3bbb4808adf10e8fac177420ada036028477d2e83",
+    "statement_sha256": "6f8e28db3658f2f661139cac1372726d3e77a58619226343d0a009932ccadd4f",
     "uses": [
       "lem:admissible"
     ]
@@ -484,7 +484,7 @@
       "density-certificate"
     ],
     "kind": "theorem",
-    "statement_sha256": "ec8a9a6852eddf41678724f69b2e41854ace5ed4b4c94b66d5cbed909198ca2b",
+    "statement_sha256": "7eca7223ec049f71ea92d2f5ccc606684f1fa856ca3db251f376e0f983d1323d",
     "uses": []
   },
   "thm:cofinite-ell": {
