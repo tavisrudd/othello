@@ -1,0 +1,58 @@
+{
+  "four_torsion_and_landen": {
+    "Q1_on_curve": true,
+    "Q1_plus_P0_chord_ok": true,
+    "Q1_plus_P0_on_curve": true,
+    "double_Q1_is_P1": true,
+    "double_Q1_plus_P0_is_P1": true,
+    "psi_minus_s_Q1P0_is_P1": true,
+    "psi_minus_s_Q1_is_P2": true,
+    "psi_s_Q1P0_is_P2": true,
+    "psi_s_Q1_is_P1": true
+  },
+  "j1727_return_example": {
+    "a_p": -14,
+    "cycle_length": 4,
+    "cycle_start_r0_u0": [
+      468,
+      454,
+      166,
+      242,
+      468
+    ],
+    "frob_disc": -2496,
+    "j": 1727,
+    "p0": 673,
+    "p0_mod_4": 1,
+    "r0": 468,
+    "s0": 567,
+    "u0": 454,
+    "u0_prime": 53
+  },
+  "pro17_scalar": {
+    "scalar_action_on_Sym3_minus1_ok": true
+  },
+  "quartic_smoothness": {
+    "det_x0": "-t*(t - 4)",
+    "det_x0_ok": true,
+    "det_xyz": "2*(t - 4)**2*(t - 1)",
+    "det_xyz_ok": true,
+    "grad_matrix_ok": true,
+    "singular_t_values": [
+      0,
+      1,
+      4
+    ]
+  },
+  "sibling_cover": {
+    "disc_s2_minus_s_plus_1": -3,
+    "disc_s2_plus_s_plus_1": -3,
+    "excluded_j_ok": true,
+    "excluded_j_value": "2048/3",
+    "four_minus_u_ok": true,
+    "four_minus_up_ok": true,
+    "resultant_s2_plus_s_plus_1_and_s2_minus_s_plus_1": 4,
+    "s4_factor_ok": true,
+    "sibling_rel_ok": true
+  }
+}

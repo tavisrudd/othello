@@ -74,3 +74,9 @@ Work as defined under Scope and gate; the stopping condition is that gate.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- [2026-12-07 Mon] Proved the clean cofinite theorem for all bounded-degree \(j \in \overline{\mathbf Q}\) (\([\mathbf Q(j):\mathbf Q] \le d\), in particular all but finitely many rational \(j \in \mathbf Q\)), removing both the local sign condition (W) and the residual \(\mathrm{SL}_2(\mathbf F_{17})\)-image hypothesis.
+  - Report: [[file:2026-12-07-c1394-clean-cofinite-theorem.md][2026-12-07-c1394-clean-cofinite-theorem.md]]
+  - Preliminary note (ready to merge into C1393 or standalone): [[file:prelim/c1394-clean-cofinite.tex][prelim/c1394-clean-cofinite.tex]]
+  - Exact verification bundle (replay =bash notes/C1394/bundle/replay.sh=, verified OK): [[file:bundle/c1394_checks.py][bundle/c1394_checks.py]], [[file:bundle/c1394_checks.json][bundle/c1394_checks.json]], [[file:bundle/replay.sh][bundle/replay.sh]], [[file:bundle/SHA256SUMS][bundle/SHA256SUMS]].
+  - Pending gate item: fresh Fable red team on the proof and preliminary note.
