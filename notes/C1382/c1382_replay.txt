@@ -1,0 +1,18 @@
+identity_J3: 1
+identity_J1: 1
+identity_v: 1
+t0: -1323  t0 mod 47: 40  v0: 191832/7
+J3(t0): -110398464000/49  = 1728-3v0^2: 1
+factor J3(t0): [-1, 1; 2, 13; 3, 4; 5, 3; 11, 3] / Mat([7, 2])
+J1(t0): -82944000/117649  J1(5): 488095744/125
+factor num(J1(t0)-J1(5)): [-1, 1; 2, 13; 11, 2; 83, 1; 499, 1; 1399, 1]
+bad primes of R_t0 (minimal model): [2, 3, 7, 83]  conductor: 187491024
+a_47(R_40): 6  47 mod 4: 3
+J1(40) mod 47: 12  J1(5) mod 47: 24  1728 mod 47: 36
+roots of Q_J mod 47: [40, 46]~
+legendre factors: [1, -1]  varsigma: -1
+sibling roots u0+u1*i in F_47[i]: [[8, 2], [8, 45]]
+#R_sibling(F_47^2): 2152  expected p^2+1+(a^2-2p): 2152
+v residues mod 47 with 1728-3v^2 = J3(40): [17, 30]
+v0 mod 47: 17
+CM j = 1728-3v^2 with v rational: [0, 1728, -12288000]
