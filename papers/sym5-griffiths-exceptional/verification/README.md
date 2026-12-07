@@ -26,7 +26,9 @@ their output. No computation uses randomness.
 - **Computed.** Every output listed below is regenerated and compared. The finite group facts at levels
   3, 7 and 9, the identities of rational functions and the singular members of the pencil are exact.
 - **Search completeness.** The subgroup search of Theorem `thm:avoiders` is complete by the argument
-  in its proof; its trust base is GAP's maximal-subgroup, conjugacy and class routines. Both searches
+  in its proof; its trust base is GAP's maximal-subgroup, conjugacy and class routines. The pruned and
+  unpruned searches call the same GAP routines, so they share that trust base: the second confirms the
+  pruning, not the routines, and no search by a different algorithm or system is included. Both searches
   print generators of the groups they find; `level3/avoiders.py` rebuilds Γ without GAP and checks each
   of the nine groups from its generators (avoidance of the certificate set in the form of its
   definition, maximality, the conditions on the geometric group and complex conjugation, index, images
@@ -36,6 +38,10 @@ their output. No computation uses randomness.
   10⁵ and the step-4 enumeration check statements that the manuscript proves by hand for all cases.
 - **Second routes for identities.** The identities in ℚ(s)[v] and those of the level-nine lemma are
   checked in PARI/GP and again in Singular (`torsor/identities.sing`).
+- **Optional second programs.** `torsor/tuples.rs` and `prime/genera.rs` need the external Ergodis
+  library and run only when `ERGODIS_RLIB` is set; they are not replayable from this package alone.
+  Without them the monodromy tuples at 7 rest on `tuples.py` and the proof by hand, and the genera at
+  prime level on `genera.py` and the closed formulas.
 - **Not computed.** The set of primes dividing the integral class η, the rational points of the
   curves in the exceptional sets, and the finite sets themselves.
 - **Imported.** The certificate machinery and the certificate at 23 of the companion paper, whose
@@ -86,6 +92,6 @@ their output. No computation uses randomness.
 | `level3/sheets.txt`          | 2272  | output of sheets.gp                                                                                                                                                           |
 | `prime/checks.json`          | 1315  | output of checks.py                                                                                                                                                           |
 | `prime/checks.py`            | 8967  | torsor gonality thresholds from the branch datum and signatures; local orders; genus bounds to 997 and at 23, 31; the congruence; step 4 of the criterion and the case ℓ = 17 |
-| `prime/genera.py`            | 4511  | genera of X_0(ℓ), X_sp⁺(ℓ), X_ns⁺(ℓ) for 5 ≤ ℓ ≤ 61 from coset actions, against the closed formulas                                                                           |
+| `prime/genera.py`            | 4511  | genera of X_0(ℓ), X_s⁺(ℓ), X_ns⁺(ℓ) for 5 ≤ ℓ ≤ 61 from coset actions, against the closed formulas                                                                            |
 | `prime/genera.rs`            | 4753  | second implementation of genera.py (optional; Rust with the Ergodis library)                                                                                                  |
 | `prime/genera.txt`           | 4385  | output of genera.py and genera.rs                                                                                                                                             |

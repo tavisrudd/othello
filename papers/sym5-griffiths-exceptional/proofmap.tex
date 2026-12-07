@@ -9,7 +9,13 @@ following. For a prime
 Abel--Jacobi class of the cycle \(X_w\); \(\cT_\ell\to U\) is the torsor of
 the family class \(c_\ell\); an \emph{\(\ell\)-certificate} is a prime with
 a residue satisfying the five local conditions of
-Definition~\ref{def:certificate}.
+Definition~\ref{def:certificate}. The \emph{sibling sign} is the sign in
+condition~(5) of a certificate; the \emph{level-\(3\) Galois data} of \(j\) are the
+action of \(\Gal(\overline\Q/\Q)\) on the cyclic subgroups of order nine of a curve
+with invariant \(j\) and on the square roots that determine the sibling sign; and
+the \emph{certificate set} is the set of elements of the group of these data
+that satisfy condition~(i) of Theorem~\ref{thm:frobenius-conditions}, the
+level-\(3\) part of a certificate (Section~\ref{sec:level-three}).
 
 \begin{table}[ht]
 \centering
@@ -25,7 +31,7 @@ Other primes & \(c_\ell\) could vanish & integral Betti class \(\eta\) of infini
 Criterion & level-\(3\) and level-\(\ell\) conditions could be coupled & Goursat; generation by elements of order \(\ell\); determinant cosets & Thm.~\ref{thm:galois-image}\\
 Level three & the \(\{2,3\}\)-image could avoid the certificate set & exact search in a group of order \(165888\) & Thm.~\ref{thm:avoiders}\\
 Vanishing fibres & \(b_{\ell,w}=0\) for infinitely many \(w\) & branch datum \((\ell,\ell,6,2)\) of \(\cT_\ell\) and translates of a function: gonality \(\ge10\); Faltings--Frey & Cor.~\ref{cor:bounded-degree}\\
-Non-surjective images & infinite families at small \(\ell\) & Serre's classification; genus \(\ge2\) for \(\ell\equiv3\ (4)\), \(\ell\ge23\); Faltings & Cor.~\ref{cor:surjective}\\
+Non-surjective images & infinite families at small \(\ell\) & Serre's classification; genus \(\ge2\) for \(\ell\in\{23,31\}\) and \(\ell\ge37\); Faltings & Cor.~\ref{cor:surjective}\\
 \midrule
 Prime \(7\) & \(b_7\) known, \(\bar\rho_{E,7}\) not always surjective & same chain at \(\ell=7\), surjectivity as hypothesis & Thm.~\ref{thm:seven}\\
 Boundary at \(7\) & non-surjective images at \(7\) & Serre's classification at \(7\); exceptional images excluded by the determinant & Cor.~\ref{cor:seven-families}\\
@@ -76,6 +82,9 @@ the class \(b_{7,w}\) could vanish; the torsor converts ``vanishes'' into
 ``is a point of bounded degree on a fixed curve'', which is where gonality
 enters. The gonality bound uses the known branch datum of the torsor; a bound
 from Hurwitz's theorem alone, without the branch datum, would reach quartic
-parameters only for \(\ell\ge19\). Theorem~\ref{thm:main-seven} is the same
+parameters only for \(\ell\ge19\). For Theorem~\ref{thm:main} alone, which
+needs one large \(\ell\), a theorem of Cadoret could replace the gonality bound
+(Remark~\ref{rem:cadoret}); Theorem~\ref{thm:main-seven} and the statement at
+every coefficient prime need it. Theorem~\ref{thm:main-seven} is the same
 chain at \(\ell=7\), where \(b_7\ne0\) is known directly and the surjectivity of
 \(\bar\rho_{E,7}\) is assumed; its boundary is Serre's classification at \(7\).

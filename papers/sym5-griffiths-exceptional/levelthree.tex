@@ -99,7 +99,10 @@ has order \(n\) on all \(24\) sheets; conjugating by \(\mathrm{Geo}\) into the c
 the model element, Lemma~\ref{lem:lifts} makes it conjugate to the model
 element. At \(j_e\), \(X_0(9)\) is unramified, so the local generator fixes every
 \(C_9\) and changes the signs exactly over the \(C_9\) at which \(D\) has odd
-order, the two roots of \(P_8\) over \(j_e\): a single sibling flip. The image
+order, the two roots of \(P_8\) over \(j_e\). As it fixes every \(C_9\), it lies in
+\(M_{\mathrm{sib}}\) (Lemma~\ref{lem:oriented}) and changes an even number of
+signs over each line; so these two \(C_9\) lie over one line, and the local
+generator is a single sibling flip. The image
 of the geometric monodromy on the \(C_9\) is the image of \(\SL_2(\Z/9)\), of
 order \(324\), and its kernel lies in \(M_{\mathrm{sib}}\)
 (Lemma~\ref{lem:oriented}) and contains a sibling flip; the image of
@@ -111,12 +114,15 @@ all twelve flips, which span \(M_{\mathrm{sib}}\). The arithmetic group contains
 \end{proof}
 
 \begin{proposition}\label{prop:complex-conjugation}\coverage{absent}\uses{lem:lifts}\evidence{localclasses}
-The image in \(\Gamma\) of complex conjugation is \(\Gamma\)-conjugate to the model
-element of \(\operatorname{diag}(1,-1)\). Its class has \(864\) elements.
+Let \(j\in\Q\) be a value over which the Galois closure of \(Y\to\PP^1_j\) is
+unramified, \(E/\Q\) a curve with \(j(E)=j\), and \(c\in G_\Q\) a complex
+conjugation. The image of \(c\) in \(\Gamma\), through the action of \(G_\Q\) on the
+\(24\) sheets over \(j\) and well defined up to conjugacy, is \(\Gamma\)-conjugate to
+the model element of \(\operatorname{diag}(1,-1)\). Its class has \(864\) elements.
 \end{proposition}
 
 \begin{proof}
-On \(E[9]\) complex conjugation is an involution of determinant \(-1\), and
+On \(E[9]\) the element \(c\) is an involution of determinant \(-1\), and
 \(E[9]=E[9]^+\oplus E[9]^-\) with both summands free of rank one, as \(9\) is odd;
 so its image in \(\GL_2(\Z/9)\) is conjugate to \(\operatorname{diag}(1,-1)\), and its
 image in \(\Gamma\) has order two. Lemma~\ref{lem:lifts} gives the conjugacy.
@@ -136,9 +142,18 @@ if it meets it in the empty set. An element \(g=m\pi\) of \(\Gamma\), with
 the flips of \(m\) over \(a,b,c\); as \(m_a+m_b+m_c=0\), \(g\) exchanges the two
 sheets over \(c\) if and only if \(g^2\) exchanges the two sheets over \(a\). So
 \(g\in\mathcal C\) if and only if \(g\) fixes a line, fixes exactly one \(C_9\) over
-it, and \(g^2\) exchanges the two sheets over one of the two others. For a subgroup \(H\subset\Gamma\) let \(X_H\)
-be the quotient by \(H\) of the Galois closure of \(Y\to\PP^1_j\), a curve over
-\(\Q\).
+it, and \(g^2\) exchanges the two sheets over one of the two others.
+
+Let \(\Omega\) be the Galois closure of \(\Q(Y)\) over \(\Q(j)\), with group \(\Gamma\)
+(Proposition~\ref{prop:local-classes}). Its constant field \(k_\Omega\) satisfies
+\(\Omega^{\mathrm{Geo}}=k_\Omega(j)\), and \(k_\Omega=\Q(\zeta_3)\), as \(\Gamma/\mathrm{Geo}\) is
+given by \(\chi_3\); so the Galois closure of \(Y\to\PP^1_j\), as a curve over \(\Q\),
+is not geometrically connected. For a subgroup \(H\subset\Gamma\) let \(X_H\) be the
+smooth projective curve over \(\Q\) with function field \(\Omega^H\). Its constant
+field is the subfield of \(k_\Omega\) fixed by the image of \(H\) in
+\(\Gamma/\mathrm{Geo}\), so \(X_H\) is geometrically connected exactly when
+\(H\cdot\mathrm{Geo}=\Gamma\). In the table below \(D_{2n}\) denotes the dihedral group
+of order \(2n\).
 
 \begin{theorem}\label{thm:avoiders}\coverage{absent}\uses{prop:local-classes,prop:complex-conjugation}\evidence{jline}
 Up to conjugacy, the maximal subgroups \(H\subset\Gamma\) that avoid \(\mathcal C\),
@@ -180,9 +195,8 @@ found, and the final filter by conjugate containment keeps it. The search
 visits \(1192\) classes and finds \(165\) avoiders, eight of them maximal.
 The membership test of the search is the second form of \(\mathcal C\) above.
 
-Each \(H\) contains an element outside \(\mathrm{Geo}\), so \(H\cdot\mathrm{Geo}=\Gamma\)
-and \(\mathrm{Geo}\) is transitive on \(\Gamma/H\); by
-Proposition~\ref{prop:local-classes}, \(X_H\) is geometrically connected, and its
+Each \(H\) contains an element outside \(\mathrm{Geo}\), so \(H\cdot\mathrm{Geo}=\Gamma\),
+as \(\mathrm{Geo}\) has index two, and \(X_H\) is geometrically connected; its
 genus is given by the Riemann--Hurwitz formula from the cycle types of the
 local generators of Proposition~\ref{prop:local-classes} on \(\Gamma/H\), which are
 the same for an element and its inverse. These cycle types and genera are

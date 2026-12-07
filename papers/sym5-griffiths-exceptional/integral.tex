@@ -5,12 +5,21 @@ reductions of one integral Betti class. Work over \(\C\): put
 \(X=R^5_U\), \(g\colon X\to U\), and let
 \(\mathsf Z=\tfrac12h_{1*}[\mathcal S]-\tfrac12h_{2*}[\mathcal S]\) be the
 codimension-three cycle on \(X\) with \(\Z[1/2]\) coefficients behind
-Theorem~\ref{thm:family-class}. Its \emph{Betti class} is
-\(\tfrac12h_{1*}(1)-\tfrac12h_{2*}(1)\in H^6(X(\C),\Z[1/2])\), where \(h_{i*}\) is the
-Gysin map of the proper map \(h_i\) of oriented manifolds: \(h_{i*}(1)\) is the
-class whose cup product with every \(b\in H^6_c(X(\C))\), followed by
-integration over \(X(\C)\), equals the integral of \(h_i^*b\) over \(\mathcal S(\C)\).
-Its \emph{\'etale class} is the class \(\sum a_ih_{i*}(1)\) of
+Theorem~\ref{thm:family-class}. The varieties \(X\) and \(\mathcal S\) are smooth
+and connected of dimensions \(6\) and \(3\), and \(h_i\colon\mathcal S(\C)\to X(\C)\)
+is a proper map of oriented manifolds. Let \(h_{i*}(1)\in H^6(X(\C),\Z)\) be the
+class Poincar\'e dual to \(h_{i*}[\mathcal S(\C)]\in H^{BM}_6(X(\C),\Z)\), the
+pushforward in Borel--Moore homology of the fundamental class. The
+\emph{Betti class} of \(\mathsf Z\) is
+\(\tfrac12h_{1*}(1)-\tfrac12h_{2*}(1)\in H^6(X(\C),\Z[1/2])\). By the projection
+formula, for every coefficient ring \(\Lambda\) and \(b\in H^6_c(X(\C),\Lambda)\),
+\[
+ \int_{X(\C)}h_{i*}(1)\cup b=\int_{\mathcal S(\C)}h_i^*b ,
+\]
+and for \(\Lambda=\Z/\ell^n\) this pairing determines the reduction of
+\(h_{i*}(1)\) modulo \(\ell^n\), the cup product pairing between \(H^6\) and
+\(H^6_c\) being perfect over the self-injective ring \(\Z/\ell^n\). The
+\emph{\'etale class} of \(\mathsf Z\) is the class \(\sum a_ih_{i*}(1)\) of
 Lemma~\ref{lem:relative-class}.
 
 \subsection{Torsion-freeness}
@@ -28,10 +37,11 @@ a wedge of three circles, so \(H^a(U(\C),-)=0\) for \(a\ge2\) and
 \(\pi_1\). From \(0\to\mathbb M\to\mathbb M\to\mathbb M/\ell\to0\), the
 \(\ell\)-torsion of \(H^1(\mathbb M)\) is a quotient of
 \(H^0(U,\mathbb M/\ell)\), which is zero because \(\gamma_5\) acts on
-\(M/\ell\) by \(-1\ne1\). Since \(R^bg_*\Z=\Lambda^b(R^1f_*\Z)^{\oplus5}\),
+\(M/\ell\) by \(-1\ne1\). With \(f\colon R\to U\) the structure map,
+\(R^bg_*\Z=\Lambda^b(R^1f_*\Z)^{\oplus5}\), so
 the sheaf \(R^5g_*\Z\) is a sum of tensor products of an odd number of copies
-of \(R^1f_*\Z\), on which \(\gamma_5\) acts by \(-1\) (type \(I_0^*\),
-Lemma~\ref{lem:kodaira}), \(\gamma_5\) acts on \(R^5g_*\Z\) by \(-1\).
+of \(R^1f_*\Z\). As \(\gamma_5\) acts on \(R^1f_*\Z\) by \(-1\) (type \(I_0^*\),
+Lemma~\ref{lem:kodaira}), it acts on \(R^5g_*\Z\) by \(-1\).
 \end{proof}
 
 \subsection{The projector as pullbacks}
@@ -123,11 +133,13 @@ coefficients, so the \(u_{Y,n}\) define \(u_Y\in\Z_\ell^\times\). In both theori
 the pairing \((a,b)\mapsto\operatorname{Tr}(a\cup b)\) between \(H^6(X,\Lambda(3))\)
 and \(H^6_c(X,\Lambda(3))\) is perfect~\cite[Exp.~XVIII, (3.2.6.2)]{SGA4}, and
 \(\operatorname{Tr}_X(h_{i*}(1)\cup b)=\operatorname{Tr}_{\mathcal S}(h_i^*b)\): in
-Betti cohomology this is the definition, and in \'etale cohomology it is the
+Betti cohomology this is the identity displayed at the start of the section, and in \'etale cohomology it is the
 adjunction defining \(h_{i*}\) in the proof of Lemma~\ref{lem:relative-class},
 together with the compatibility of traces with composition~\cite[Exp.~XVIII,
 Th\'eor\`eme~2.9 (Var~3) and Th\'eor\`eme~3.2.5]{SGA4}. The varieties
-\(\mathcal S\) and \(X\) are connected, and for every \(b\),
+\(\mathcal S\) and \(X\) are connected, of dimensions \(3\) and \(6\), so the traces
+of \(h_i^*b\in H^6_c(\mathcal S,\Lambda(3))\) and of \(a\cup b\in H^{12}_c(X,\Lambda(6))\)
+are taken in top degree; and for every \(b\),
 \[
  \operatorname{Tr}_X\bigl(\phi(h_{i*}1)\cup\phi b\bigr)
  =u_X\operatorname{Tr}_{\mathcal S}(h_i^*b)

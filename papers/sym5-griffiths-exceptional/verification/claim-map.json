@@ -372,7 +372,7 @@
     ],
     "imports": [],
     "kind": "proposition",
-    "statement_sha256": "b8c0e8724f98992090058eecea13517e8d5b58b0ca8d333f54edebd4c55f2c74",
+    "statement_sha256": "232553c85dcfe88778b8cb39d29799c7d1b5355f25c452f230e937aea14afe42",
     "uses": [
       "lem:lifts"
     ]
@@ -451,7 +451,7 @@
       "serre-subgroups"
     ],
     "kind": "proposition",
-    "statement_sha256": "be29034242afe3fcfcf3eb10367656e2813c9234de317c1a713e9265f530aa37",
+    "statement_sha256": "5b696d75e429daf959d995e84f3b8b621515f496e24e908f70e898507491fc3e",
     "uses": []
   },
   "thm:affine-monodromy": {
@@ -564,7 +564,7 @@
     "evidence": [],
     "imports": [],
     "kind": "theorem",
-    "statement_sha256": "ad2735713059cd199c06e60f79748d0bd4ae61227ea1c827b3bbeea5ae687b4d",
+    "statement_sha256": "9e92a807580da200f06ed3b440dc8ca2fba4617c8f76a2a3ca17779edccb8c42",
     "uses": [
       "lem:sym5"
     ]

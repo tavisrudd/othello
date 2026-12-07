@@ -87,7 +87,11 @@ The theorem says nothing about the thirteen CM values; the method needs
 an open image. Theorem~\ref{thm:cofinite-ell} gives the precise form: for
 every \(j\) outside \(\Sigma\), a root \(w\) of
 \((X+27)(X+3)^3-jX\) carries local certificates, in the sense of
-\cite{Density}, at a set of primes of positive lower density.
+\cite{Density}, at a set of primes of positive lower density. The
+certificates are taken at one coefficient prime \(\ell\equiv3\pmod4\),
+\(\ell\ge23\), outside a finite set of primes \(P_\eta\) that is not
+computed; such an \(\ell\) exists, but none is named, so the coefficient
+prime of Theorem~\ref{thm:main} is not explicit.
 
 The same construction at the prime \(7\), where the local input of
 \cite{Density} lives, gives a statement with an explicit coefficient
@@ -107,6 +111,12 @@ set of CM \(j\)-invariants, or in
 Each of the three level-\(7\) curves has genus zero and a rational point,
 so this boundary is a union of three infinite families; changing the
 coefficient prime removes it.
+
+Both theorems are proved relative to~\cite{Density}. They use its
+certificate theorem and the lemmas behind it in the form stated there for a
+general coefficient prime, and its nonvanishing of one Abel--Jacobi class
+at the prime \(23\), which is proved there with computer assistance
+(Section~\ref{sec:trust}).
 
 \subsection{The key idea}
 The cycles are the Fano-surface cycles \(X_t\) of~\cite{Density}, attached
@@ -179,12 +189,16 @@ The proof has four stages.
   gonality, genera of modular curves of prime level, Faltings' theorem.
 \end{enumerate}
 Section~\ref{sec:proof-map} gives the full chain with its inputs.
-The statements proved here are proved in the text. Imported from
-\cite{Density} are the certificate machinery stated for a general
-coefficient prime, the Fano-surface construction, and the nonvanishing of
-one class at the prime \(23\), which is proved there with computer
-assistance; that single nonvanishing is the only input of the cofinite
-theorem that depends on a computation over a finite field. Exact
+The statements proved here are proved in the text, relative to
+\cite{Density}. Imported from \cite{Density} are the certificate
+machinery in the form stated there for a general coefficient prime (the
+certificate theorem, the return lemmas, the coordinate on \(X_0(3)\), the
+isogeny towers and the closed form of the sibling sign), the Fano-surface
+construction, and the nonvanishing of one class at the prime \(23\), which
+is proved there with computer assistance. The general-\(\ell\) machinery
+enters every certificate produced here, and the nonvanishing at \(23\)
+enters, through Proposition~\ref{prop:c7}, every theorem; it is also the
+only input that depends on a computation over a finite field. Exact
 computations in this paper's verification package certify finite group
 facts at levels \(3\), \(7\) and \(9\), identities of rational functions,
 and the singular members of a pencil of cubic threefolds
@@ -195,8 +209,16 @@ assistant.
 Griffiths showed that homological and algebraic equivalence differ for
 cycles on a general quintic threefold~\cite{Griffiths69}, and Clemens and
 Nori found Griffiths groups that are infinite-dimensional over \(\Q\) for
-varieties with transcendental moduli~\cite{Clemens83,Nori89};
-\cite[Section 1.2]{Density} surveys these and the later arithmetic results.
+varieties with transcendental moduli: the general quintic
+threefold~\cite[Theorem~(0.2) and Corollary~(0.3)]{Clemens83} and the
+generic abelian threefold~\cite{Nori89}. Over number fields the earlier
+infinite-rank results concern special varieties: Lilienfeldt proved that
+Heegner cycles attached to one imaginary quadratic field generate a subgroup
+of infinite rank in the Griffiths group of a Kuga--Sato variety over a
+modular curve~\cite{Lilienfeldt24}, generalizing Schoen's theorem for the
+Kuga--Sato threefold~\cite{Schoen86}. These cycles are supported on fibres with complex
+multiplication, whereas here the curve has none; \cite[Section 1.2]{Density}
+surveys these and further results.
 The certificates, the towers of \(3\)-isogenies that amplify one nonzero
 class into infinitely many independent ones, and the density-one theorem
 are those of~\cite{Density}. Amplifying one class along an isogeny tower and
@@ -226,10 +248,22 @@ stay independent under specialization, with applications to \(\ell\)-adic
 Abel--Jacobi maps; in particular, for a family of modules over \(\F_\ell\) under
 quasi-perfectness hypotheses, the closed points of degree at most \(d\) at which
 specialization of given classes fails to be injective form a finite set for
-all \(\ell\gg0\)~\cite[(2.6.2.2)]{Cadoret}. Corollary~\ref{cor:bounded-degree}
-is an instance of this for one class, with no largeness condition on \(\ell\):
-it holds at \(\ell=7\) and at every coefficient prime where the class is
-nonzero, with the explicit gonality bound \(10\). The gonality bound of
+all \(\ell\gg0\)~\cite[(2.6.2.2)]{Cadoret}. Its hypotheses hold for the
+torsor class, so for large \(\ell\) it gives Corollary~\ref{cor:bounded-degree}
+and suffices for Theorem~\ref{thm:main} (Remark~\ref{rem:cadoret}).
+Corollary~\ref{cor:bounded-degree} has no largeness condition on \(\ell\):
+it holds at \(\ell=7\), as Theorem~\ref{thm:main-seven} needs, and at every
+coefficient prime where the class is nonzero, with the explicit gonality bound
+\(10\). Cadoret and Tamagawa prove that the gonality tends to infinity along
+the towers of covers attached to an \(\ell\)-adic
+representation~\cite[Section~1]{CadoretTamagawa2}, and Ellenberg, Hall and
+Kowalski bound the gonality of a family of covers whose Schreier graphs form
+an esperantist family, a weak form of expansion, from below by a constant
+times the degree divided by a power of its logarithm~\cite[Theorem~8]{EHK}.
+Theorem~\ref{thm:gonality} is weaker in growth: for \(\cT_\ell\) it gives order
+\(\ell^{3/2}\), against the degree \(\ell^6\). It is explicit, applies to a single
+cover, and uses no expansion property; whether the covers \(\cT_\ell\) form an
+esperantist family is not examined here. The gonality bound of
 Theorem~\ref{thm:gonality} bounds the genus of the field generated by the
 translates of a function under the monodromy group by the Castelnuovo--Severi
 argument that Poonen uses for Galois conjugates~\cite[Section~2]{Poonen},
@@ -285,12 +319,29 @@ two problems address these; the last two concern the scope of the method.
   \(P_\eta\) would make the coefficient prime explicit. A nonzero
   localization of \(b_{\ell,w}\) at one place, found by a Frobenius
   computation of the kind made at \(23\) in~\cite{Density}, would supply
-  it, and so would a primitive local invariant of \(\eta\) at a cusp, that is,
-  a primitive singularity class of its normal function. Is \(P_\eta\) empty?
-\item \emph{Rational points.} The curves whose rational points form the
-  exceptional set have genus at least \(99\) at level \(3\) and gonality at
-  least \(10\) at level \(\ell\); Faltings' theorem gives no bound on their
-  points. Which rational \(j\) outside the CM values are exceptional, if any?
+  it. A second route is local at a cusp. Restriction to the loop
+  \(\gamma_0\) maps \(H^1(U(\C),\mathbb T)\) to
+  \(\mathbb T_b/(\gamma_0-1)\mathbb T_b\), and this group is free of rank one
+  over \(\Z[1/30]\): for \(\gamma_0\colon x\mapsto x\), \(y\mapsto x+y\) on
+  \(\Sym^5\), the map \(\gamma_0-1\) sends \(x^{5-i}y^i\) to \(i\,x^{6-i}y^{i-1}\) plus
+  terms of lower degree in \(y\), and \(1,\ldots,5\) are units, so its image is
+  spanned by the monomials other than \(y^5\). Restriction commutes with reduction modulo \(\ell\), so if the
+  restriction of \(\eta\) is \(m_0\) times a generator with \(m_0\ne0\), then
+  \(P_\eta\) is contained in the set of primes dividing \(m_0\); the same holds at
+  \(\gamma_\infty\). At \(t=5\) and \(t=-27\) the corresponding groups vanish, as
+  \(\gamma_x-1\) is invertible on \(\mathbb T\) there. The restriction of \(\eta\)
+  to \(\gamma_0\) is the singularity class of its normal function at
+  \(t=0\)~\cite{BrosnanPearlstein}; it could in principle be computed from the
+  degeneration of the Fano-surface cycles over the singular cubic threefold of
+  the pencil at \(s=0\). This is not carried out here, and the class could
+  vanish. Is
+  \(P_\eta\) empty?
+\item \emph{Rational points.} The curves whose points form the exceptional
+  set are the eight curves \(X_H\) at level \(3\), of genus at least \(99\)
+  (rational points), the torsor curve at level \(\ell\), of gonality at least
+  \(10\) (points of degree at most four), and the
+  modular curves \(X_M\) of Corollary~\ref{cor:surjective}, of genus at least
+  two; Faltings' theorem gives no bound on their points. Which rational \(j\) outside the CM values are exceptional, if any?
   The exceptional set lies in the intersection of the sets \(\Sigma_\ell\) over all
   eligible \(\ell\) (Remark~\ref{rem:ell-independence}); using several coefficient
   primes jointly may eliminate rational points without determining the points

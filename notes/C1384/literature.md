@@ -746,3 +746,15 @@ functions" (no arXiv record found by the API query `au:Green_M AND au:Griffiths_
 paper refers to Brosnan–Pearlstein and Charles instead. Frey 1994 remains **review only**; it is now cited
 only as the origin of EHK Theorem 9, which is the statement used (read at the statement).
 Cache additions this session: `arXiv:math/0601141`, `arXiv:1605.03988`.
+
+## Addendum (response to cold read 2, 2026-12-07)
+
+34. **Cadoret 2021** (item 3; cache `10.1090/conm/767/15406`, sha256 6d772d8d…af9). Re-read at (2.1.3.2) (conditions (+), quasi-perfect, quasi-coinvariants), Fact 2.5.2 (2.5.2.2), Theorem 2.6 (2.6.2.2) and Remark 2.8.1, against rendered page images of pp. 3, 6, 7 of the preprint (the text extraction drops the overlines on Δ̄, Π̄). Readings used: (+) concerns an open subgroup of the geometric group Δ̄; quasi-coinvariants concern proper subobjects W_ℓ ⊊ V_ℓ in Mod(Δ̄); (T) is automatic for p = 0 (2.8.1); Fact 2.5.2.2 concludes for ℓ ≫ 0, while (2.6.2.2) is printed with "ℓ ∈ L". The paper says ℓ ≫ 0, implied by either reading. Depth: **partial**.
+35. **Clemens 1983** (cache `10.1007/BF02953771`, sha256 ee74ae40…83af). Read: introduction, Theorem (0.2) (generic quintic: image of the Abel–Jacobi map tensor ℚ not finite-dimensional) and Corollary (0.3) (Griffiths group not finitely generated); attribution of Griffiths's theorem in the same introduction. Depth: **partial**. Supersedes item 32 for Clemens.
+36. **Voisin, "The Griffiths group of a general Calabi–Yau threefold is not finitely generated"**, Duke Math. J. (cache `10.1215/s0012-7094-00-10216-5`, sha256 f67c2371…2eed). Read: introduction, Theorems 1 and 2 as attributed to Griffiths and Clemens, and the sentence extending Clemens's theorem to abelian threefolds by Nori [14] ("Cycles on the generic abelian threefold"). Depth: **partial**. Used as the secondary source for Griffiths 1969 and Nori 1989 (both now **secondary only**, through Clemens and Voisin); Voisin is not cited in the paper.
+37. **Lilienfeldt, "Heegner cycles in Griffiths groups of Kuga–Sato varieties"**, arXiv:2107.06731v3 (cache, sha256 4ca132e9…306); published Math. Res. Lett. 31 (2024), no. 2, 459–509 (bibliographic data copied from the companion's bibliography). Read: abstract and contents. Depth: **partial** (abstract). Statement used: Heegner cycles for a fixed imaginary quadratic field generate an infinite-rank subgroup of the Griffiths group of a Kuga–Sato variety over a modular curve, generalizing Schoen for the Kuga–Sato threefold.
+38. **Schoen 1986**, Duke Math. J. 53 (1986), 771–794 (bibliographic data from the companion's bibliography). Depth: **secondary only** (Lilienfeldt's abstract, item 37).
+39. **Ellenberg–Hall–Kowalski Theorem 8** (item 6; same cache entry). Read at the statement (esperantist family, γ(U_i) ≥ c′|N_i|/(log 2|N_i|)^{2A}) and the effectivity remark of the final section. Depth: **partial**.
+40. **Cadoret–Tamagawa II §1** (item 2; same cache entry): gonality of the covers X_n tends to infinity; Theorem 1.2 (Frey). Depth: **partial** (unchanged).
+
+Sources read at full text in this addendum: none; all partial or secondary as marked. Cache additions: none.

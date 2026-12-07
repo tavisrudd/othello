@@ -45,8 +45,8 @@
       },
       {
         "aspect": "Coefficients",
-        "matched": "Every coefficient prime here satisfies l not dividing 30; the excluded set S of places contains the places over 2, 3, 5, 7 and l.",
-        "requirement": "The coefficient prime l does not divide 30 and differs from p; condition (1) excludes p in {7, l}."
+        "matched": "Every coefficient prime here satisfies l not dividing 30; the excluded set S of places of Theorem thm:frobenius-conditions contains the places over 2, 3, 5 and l, and p = 2 mod 3 then gives p >= 7.",
+        "requirement": "The coefficient prime l does not divide 30; condition (1) asks p >= 5, p != l and p = 2 mod 3."
       }
     ],
     "pinpoint": "Definition def:certificate and Theorem thm:certificate, stated there for a general coefficient prime l not dividing 30",

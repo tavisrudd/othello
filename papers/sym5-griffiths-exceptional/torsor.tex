@@ -186,9 +186,9 @@ So \(\bar w(\bar w+27)(\bar w-5)(\bar w+3)\ne0\) and \(\pm\bar s\ne1\); \(\mu\) 
 is smooth; \(\Phi_{\pm\bar s}\) is separable, since by the identity of
 Lemma~\ref{lem:recipe-family} an invertible affine substitution carries it to a
 multiple of the separable cubic \(F_{\bar w}\); and the incidence open of the
-Fano surface of \(\mathcal V_{\pm\bar s}\) is nonempty. Each of these properties
-is unchanged by extension of the residue field \(\F_p(\bar s)\) to that of \(v'\),
-so \(\bar w\) is a good residue.
+Fano surface of \(\mathcal V_{\pm\bar s}\) is nonempty. These are the conditions
+defining a good residue~\cite[Definition 2.6]{Density}, over the residue field
+\(\F_p(\bar s)\) of \(v'\); so \(\bar w\) is a good residue.
 \end{proof}
 
 \subsection{The relative cycle class}
@@ -266,7 +266,8 @@ is the action of the correspondence \(\Pi\); by
 is a unit, it is \(0\) for \(b\ne5\) and an idempotent with image
 \(\Sym^5H^1(R_{\bar x},\Lambda)(3)\) for \(b=5\). A morphism of sheaves that
 vanishes on every geometric stalk is zero, so \(e_b=0\) for \(b\ne5\) and
-\(e_5^2=e_5\). Cup product of the five pullbacks of \(R^1f_*\Lambda\), followed
+\(e_5^2=e_5\). Let \(f\colon R\to B\) be the structure map. Cup product of the
+five pullbacks of \(R^1f_*\Lambda\), followed
 by \(e_5\), induces on stalks the isomorphism of
 \cite[Lemma B.8]{Density}, hence an isomorphism of lisse sheaves
 \(e_5R^5g_*\Lambda(3)\simeq\Sym^5R^1f_*\Lambda(3)\simeq\cA_\ell(R)\), using
@@ -278,8 +279,8 @@ hypercohomology spectral sequence of the canonical filtration of \(K\), with
 filtration \(F^aH^n\) the image of \(H^n(B,\tau_{\le n-a}K)\). An endomorphism
 of \(K\) acts on every \(\tau_{\le b}K\), hence on the spectral sequence,
 preserving \(F\), and on \(E_2^{a,b}\) through \(H^a(B,e_b)\). Put
-\(x=\sum a_ih_{i*}(1)\) and \(y=\Pi_Bx\). The image of \(y\) in
-\(F^0/F^1=E_\infty^{0,6}\subset E_2^{0,6}\) is \(e_6\) of the image of \(x\),
+\(\xi=\sum a_ih_{i*}(1)\) and \(y=\Pi_B\xi\). The image of \(y\) in
+\(F^0/F^1=E_\infty^{0,6}\subset E_2^{0,6}\) is \(e_6\) of the image of \(\xi\),
 which is zero; so \(y\in F^1\). No differential enters \(E_r^{1,5}\), so
 \(F^1/F^2=E_\infty^{1,5}\subset H^1(B,R^5g_*\Lambda(3))\). With \(\bar y\) the
 image of \(y\) there, put
@@ -290,16 +291,16 @@ image of \(y\) there, put
 \emph{Base change.} The base-change morphism \(\varphi^*K\to K'\) commutes
 with the operators and the Gysin maps, and \(\varphi^*\) is exact on sheaves,
 so it commutes with truncation. Hence pullback maps \(F^a\) to \(F'^a\),
-\(x\) to \(x'\) and \(y\) to \(y'\), and on \(F^1/F^2\) it carries \(e_5\) to
+\(\xi\) to \(\xi'\) and \(y\) to \(y'\), and on \(F^1/F^2\) it carries \(e_5\) to
 \(e_5'\).
 
 \emph{Fields.} For \(B=\Spec k\) the Leray spectral sequence is the
 Hochschild--Serre spectral sequence. Over \(k\) the operator \(\Pi_k\) acts on
 \(H^6(X,\Lambda(3))\) as the idempotent correspondence \(\Pi\)
 (Lemma~\ref{lem:correspondences}), so \(\Pi_ky=y\) and \(e_5\bar y=\bar y\):
-the class \(c_k\) is the image of \(\Pi x\) under
+the class \(c_k\) is the image of \(\Pi\xi\) under
 \(\Pi H^6(X,\Lambda(3))=H^1(k,\cA_\ell(R))\). By the Gysin step and
-Lemma~\ref{lem:correspondences}, \(\Pi x\) is the class of
+Lemma~\ref{lem:correspondences}, \(\Pi\xi\) is the class of
 \(\Pi\sum a_i(h_{i,x})_*[S_x]\), which is the reduction of the continuous
 class, as the continuous Hochschild--Serre spectral sequence~\cite{Jannsen}
 maps to the finite-level one compatibly with \(\Pi\).
