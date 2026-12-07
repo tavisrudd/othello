@@ -426,8 +426,25 @@ def witness_search(H, pmax):
     }
 
 
+def check_t49(pmax=200):
+    """Condition (W) at the Schoen/BST base point t0 = 49 (a = 47)."""
+    t = 49
+    lam = 1 - t
+    j = sp.Rational(256 * (lam**2 - lam + 1) ** 3, lam**2 * (lam - 1) ** 2)
+    wit = []
+    for p in primes_upto(pmax):
+        if p < 5 or t % p in (0, 1, 4):
+            continue
+        _, per = periodic_and_infinite(p, residue_graph(p))
+        r = t % p
+        if r in per and legendre((4 - r) * (4 - 3 * r), p) == -1:
+            wit.append(p)
+    return {"j(E'_49)": str(j), "is_CM": j in CM_J, "witness_primes_below_200": wit}
+
+
 def main():
     out = {
+        "base_point_t49": check_t49(),
         "landen_step": check_landen(),
         "norm_identity": check_norm(),
         "isogeny_degree_on_W": check_isogeny_degree(),

@@ -31,7 +31,9 @@
 We prove that there is a finite set \(\Phi\subset\Q\) such that for every
 \(j\in\Q\setminus\Phi\) satisfying one explicit local sign condition, the
 Griffiths group of one-cycles on \(E^3_{\Qbar}\), for any elliptic curve
-\(E\) with \(j(E)=j\), has infinite rank. The sign condition holds for every
+\(E\) with \(j(E)=j\), has infinite rank; without the sign condition, for
+every \(R\) the rank is at least \(R\) for all but finitely many \(j\in\Q\).
+The sign condition holds for every
 non-CM \(j=a/b\) with \(|a|,b\le 60\), and it holds whenever an explicit
 quadratic class \((4-t_0)(4-3t_0)\) lies outside a rank-two subgroup
 attached to a Legendre parameter \(t_0\) of \(E\). The mechanism combines
@@ -45,11 +47,15 @@ forced by a Frobenius element that is diagonal over \(\Z_2\).
 For an elliptic curve \(E\) over \(\Qbar\) write
 \(\Griff^1(E^3)=\mathrm{CH}_1(E^3)_{\mathrm{hom}}/\mathrm{CH}_1(E^3)_{\mathrm{alg}}\).
 Nori proved that \(\Griff^1(A)\otimes\Q\) has infinite rank for a very general
-abelian threefold \(A\) \cite{Nori89}; Shnidman and Sweeting gave the first
-examples over \(\Qbar\), proving \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\)
-for \(100\%\) of Legendre parameters \(t\in\Q\) ordered by height
-\cite[Thm.~13.2]{SS-semistable}. Their conditions fail on infinite sets of
-\(t\). We ask for a statement for all but finitely many \(j\in\Q\).
+abelian threefold \(A\) \cite{Nori89}. Shnidman and Sweeting gave the first
+examples over \(\Qbar\): they prove
+\(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\) for rational Legendre
+parameters \(t\) satisfying three arithmetic hypotheses
+\cite[Thm.~13.2]{SS-semistable}, which hold for a density-one set of
+\(t\in\Q\) ordered by height \cite[Rem.~13.6]{SS-semistable}. The hypotheses
+fail on infinite sets of \(t\), and density one among Legendre parameters is
+not a statement on the \(j\)-line. We ask for a statement for all but finitely
+many \(j\in\Q\).
 
 Throughout, for \(t\in\Qbar\setminus\{0,1\}\) let
 \[
@@ -81,6 +87,18 @@ Then \(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q=\infty\) for every elliptic curve
 imported results listed in Section~\ref{sec:imports}. The set \(\Phi\) is not
 effective. Whether the set \(\Omega\) of \(j\) for which (W) fails for every
 root is finite is open.
+
+Without any local hypothesis we obtain every finite rank.
+
+\begin{theorem}[thm:bounded-rank]\label{thm:bounded-rank}
+For every \(R\ge1\) there is a finite set \(\Phi_R\subset\Q\) such that
+\(\dim_\Q\Griff^1(E^3_{\Qbar})\otimes\Q\ge R\) for every elliptic curve \(E\)
+with \(j(E)\in\Q\setminus\Phi_R\).
+\end{theorem}
+
+\noindent\emph{Status.} Proved conditional on the same imports. The sets
+\(\Phi_R\) are not effective and may grow with \(R\); their union is not
+claimed to be finite.
 
 \begin{corollary}[cor:kummer]\label{cor:kummer}
 Let \(W_0=\langle t_0,1-t_0\rangle K_0^{\times2}\subset K_0^\times\). If
@@ -309,7 +327,49 @@ square in \(K_N(\sqrt{d_{N_1}},\dots,\sqrt{d_{N_i}})\) for earlier chosen
 \(N_i\) \cite[proof of Thm.~13.2]{SS-semistable}. By Nori's lemma
 \cite[Lemma~13.3]{SS-semistable}, \cite[Prop.~1]{Nori89}, \(\kappa_N\) lies in
 the non-trivial eigenspace of \(\Gal(K_N(\sqrt{d_N})/K_N)\), while the earlier
-classes are fixed; so \(\kappa_N\) is not in their span. \qed
+classes are fixed; so \(\kappa_N\) is not in their span. The separation uses
+only the successive norms \(K_N\to K_{N-1}\); no division field is adjoined.
+\qed
+
+\begin{remark}\label{rem:eigen-aj}
+The eigenvector property holds for the cycles themselves: if
+\(\iota:A_d\to A\) is the twisting isomorphism over \(L=F(\sqrt d)\) and
+\(\sigma\) generates \(\Gal(L/F)\), then \(\sigma(\iota)=[-1]\circ\iota\), and
+\([-1]_*\) negates \(C_e-(-1)_*C_e\) as a cycle. Hence the projected
+\(\ell\)-adic Abel--Jacobi classes of \(\kappa_{N_1},\dots,\kappa_{N_R}\) are
+linearly independent after restriction to any finite extension: a relation,
+transported by \(\sigma\in G_{M}\) with \(\sigma(\sqrt{d_{N_R}})=-\sqrt{d_{N_R}}\),
+forces the last class to restrict to zero, and restriction is injective with
+\(\Q_\ell\)-coefficients.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:bounded-rank}}
+
+Let \(t^*=49\), so \(a=t^*-2=47\). Step~1 shows directly, without Cadoret,
+that \(x_{49}\) is non-torsion, \(E'_{49}\) has no complex multiplication
+(\(j=13027640977/21609\) is not an integer), and the mod-\(17\) image contains
+\(\SL_2(\F_{17})\) \cite[Prop.~3.1(i)]{Schoen2000}. Condition (W) holds at
+\(t_0=49\) with \(p'=19\) (bundle). Steps~2--5 therefore apply at \(t^*\) and
+give levels \(N_1<\dots<N_R\) and a tower point over \(t^*\) at which the
+projected Abel--Jacobi classes of \(P_*\kappa_{N_1},\dots,P_*\kappa_{N_R}\) are
+independent (Remark~\ref{rem:eigen-aj}), \(P\) the projector onto
+\(\Sym^3\).
+
+Let \(B\) be the irreducible component, through this point, of the curve over
+\(T\) parametrising \((t_0,\dots,t_{N_R})\) with \(t_{k+1}=f(\sqrt{t_k})\)
+together with square roots of \(d_{N_1},\dots,d_{N_R}\). Over \(B\) the cycles
+\(P_*\kappa_{N_i}\) are defined on the family
+\(E'^3_{t_0}\to B\), whose \(H^3\) has no Lie invariants. Their generic
+classes are independent because a relation would specialise to a relation at
+the chosen point. Cadoret's theorem \cite[Cor.~4.4.2]{Cadoret}, applied to the
+span of these classes with \(d=6\deg(B/T)\), gives independence at every point
+of \(B\) of degree at most \(d\) outside a finite set. Every root \(t_0\) of
+\(J(t)=j\) with \(j\in\Q\) has degree at most \(6\), and every point of \(B\)
+over it has degree at most \(d\). If a rational combination of the specialised
+\(\kappa_{N_i}\) vanished in \(\Griff^1\otimes\Q\), then the same combination
+of the \(P_*\kappa_{N_i}\) would be algebraically trivial, and its projected
+class would be torsion (Step~1). The finitely many \(j\) under the exceptional
+points form \(\Phi_R\). \qed
 
 \section{Imports, evidence and boundaries}\label{sec:imports}
 
@@ -330,7 +390,7 @@ They certify Lemma~\ref{lem:landen} and the norm identity of Step~5 as
 rational-function identities; for \(5\le p<1000\), that the periodic vertices of
 \(\Gamma_p\) are exactly the \(t\) admitting infinite forward paths from both
 \(t\) and \(1-t\), that each has \(t\) and \(1-t\) square, and that for
-\(p\equiv3\bmod4\) they number \((p-3)/4\); that admissible classes generate
+\(p\equiv3\bmod4\) they number \((p-3)/4\); condition (W) at \(t_0=49\); that admissible classes generate
 \(\Gamma_{\mathrm{diag}}(4)\) modulo \(8\) and \(16\); and the witnesses of
 Corollary~\ref{cor:box}, found with \(p'<3000\) (largest \(941\)).
 
@@ -339,8 +399,8 @@ Corollary~\ref{cor:box}, found with \(p'<3000\) (largest \(941\)).
 \toprule
 File & SHA-256 \\
 \midrule
-\texttt{c1393\_checks.py} & \texttt{d4289c2ad2defc6c54746a38065d5342b22f9881c05f950b490d925ed7ae80ae}\\
-\texttt{c1393\_checks.json} & \texttt{32abcce71266131a75527694436ac753d491e126f84292bbfa8181e7aee764ec}\\
+\texttt{c1393\_checks.py} & \texttt{e78f801f3e023f225a94df45009ce832cc913f42e3015b206f98c17e1bb22d90}\\
+\texttt{c1393\_checks.json} & \texttt{f6eb72ff624badc1240394ad442fdce83362edb4ab9626ec656a8100382e418c}\\
 \texttt{replay.sh} & \texttt{75dac685896ea283fb389f324be1e8763e79019b76a39e93c8e2ee1722b11455}\\
 \bottomrule
 \end{tabular}
@@ -371,7 +431,7 @@ triple products of elliptic curves, J.~Reine Angew. Math. 492 (1997).
 and specialization of algebraic cycles, Contemp. Math. 767,
 doi:10.1090/conm/767/15406.
 \bibitem{Nori89} M.~V.~Nori, Cycles on the generic abelian threefold,
-Proc. Indian Acad. Sci. Math. Sci. 99 (1989).
+Proc. Indian Acad. Sci. Math. Sci. 99 (1989), no.~3, 191--196.
 \bibitem{Schoen2000} C.~Schoen, The Chow group modulo \(\ell\) for the triple
 product of a general elliptic curve, Asian J. Math. 4 (2000) 987--996.
 \bibitem{SS-families} A.~Shnidman, N.~Sweeting, Griffiths non-vanishing in

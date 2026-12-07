@@ -94,3 +94,24 @@ message (sub-agents may not write report .md files). Summary:
 - Gate status: report + committed bundle done; item 2 leaves the genus of
   the j-line avoider covers and non-generic 2-adic images open, so the
   heading is left open for the supervisor; red team pending.
+
+** Astra input folded in 2026-12-07 (claude-c1393)
+:PROPERTIES:
+:ID: org:01a2522e-36ec-7451-9357-28bd3363f942
+:ADDED: [2026-12-07 Mon 13:24]
+:END:
+- New proved statement (conditional on the same imports), from Astra 1A:
+  for every R, all but finitely many rational j give Griffiths rank >= R
+  (thm:bounded-rank in the prelim note). Base point t = 49 (Schoen/BST
+  a = 47), where (W) holds with p' = 19 (bundle check base_point_t49).
+- Astra section 3 checked: it agrees with the bundle (for p = 3 mod 4,
+  Per_p = {t : t, 1-t non-zero squares}, size (p-3)/4; its screening
+  ((4-u)(3u-4)/p) = 1 is our D-non-square condition, since u-1 is a
+  non-square there).
+- SS 13.2 restated: density one among rational Legendre parameters under
+  three hypotheses (Rem 13.6), not a j-line statement. Nori 1989 pages added.
+- Section 10 warning: the independence step uses only successive norms,
+  with no division field adjoined.
+- Odd-degree (3-isogeny) tower (Astra 2) and sibling-comparison cover with
+  Cadoret 2.6.2.2 (Astra 1B): not attempted in this budget; proposed as a
+  follow-on card.

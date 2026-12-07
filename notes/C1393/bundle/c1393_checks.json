@@ -17,6 +17,19 @@
   "|<admissible>|": 1024,
   "|Gamma(2)/Gamma(2^k)|": 4096
  },
+ "base_point_t49": {
+  "is_CM": false,
+  "j(E'_49)": "13027640977/21609",
+  "witness_primes_below_200": [
+   19,
+   43,
+   67,
+   127,
+   151,
+   163,
+   199
+  ]
+ },
  "isogeny_degree_on_W": {
   "(3+sum double transpositions)|_W == 2": true
  },
