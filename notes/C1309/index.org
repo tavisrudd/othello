@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1309
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Gong-Xu email: gap in KKPY Thm 4.5 and whether faithful center base-change gives general formal Hodge atoms
 :CREATED_BY: human:tavis
@@ -12,6 +12,9 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-01 Tue 14:08]
+  User: tavis
+- Card state STARTED → WAITING [2026-12-07 Mon 14:08]
+  Note: Formal KKPY 4.5 draft and 3 cold-read revisions complete; paused awaiting Tavis/Gong-Xu choice on standalone or joint promotion
   User: tavis
 :END:
 #+title: C1309 — Formal analogue of KKPY Theorem 4.5 via faithful center base-change

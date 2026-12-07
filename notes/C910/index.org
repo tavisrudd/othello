@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C910
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3da1-76da-9818-c6a9b7b3e750
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Standalone Lean companion bundled, checked, and synced in cubic-stabilization-m1 (closed via C1234)
+  User: tavis
 :END:
 #+title: C910 — formalize the cubic-stabilization epilogue in the Mathlib-only package…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ formalize the cubic-stabilization epilogue in the Mathlib-only package `papers/c
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED formalize the cubic-stabilization epilogue in the Mathlib-only package…
+* DONE formalize the cubic-stabilization epilogue in the Mathlib-only package…
 :PROPERTIES:
 :ID: org:01a21a11-3da1-76da-9818-c6a63b043660
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

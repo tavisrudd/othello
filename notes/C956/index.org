@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C956
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3d2c-72fb-adbb-f8a09e97f86b
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Superseded by C1233 (closed) and released cubic-stabilization-irrationality
+  User: tavis
 :END:
 #+title: C956 — subject the exact level-two cubic manuscript to multiple independent hostile proof and…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ subject the exact level-two cubic manuscript to multiple independent hostile pro
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED subject the exact level-two cubic manuscript to multiple independent hostile proof and…
+* DONE subject the exact level-two cubic manuscript to multiple independent hostile proof and…
 :PROPERTIES:
 :ID: org:01a21a11-3d2c-72fb-adbb-f89dfb87d3f7
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

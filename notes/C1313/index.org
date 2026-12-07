@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1313
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Fable 'why' pass (notes/C1311/report--fable-review.org, Why section): the quartic CM threshold (report--quartic-cm-surfaces.org: divisor products generate codim 2/3 on A^n over Z iff disc(F) odd; even case gives exactly 2Z[pt]) is explained by the divisor intersection form being the trace form Tr(a*sigma(b)) on O_F, so products of two divisors reach the trace ideal. Prediction to test: for a simple CM abelian threefold with full O_K action (K sextic CM, F = K^+ cubic), divisor products reach Z[pt] and generate codim 2 on A^n exactly when the relevant trace form on O_F is unimodular at 2 (state the precise ideal before computing). First step: one sextic CM field with odd and one with even 2-part, e.g. K = Q(zeta_7) and a sextic with 2 ramified in F; compute the image of products of divisors in H^4 and H^6 of A and compare with the predicted ideal. No OpenAI-catalog input.
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,9 @@
 - Card state TODO → STARTED [2026-12-02 Wed 17:30]
   Agent: fable-5.2-medium
   Session-ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4/agent:a35b2a4937879fe59
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Trace-ideal threshold and Jacobian-cube theorem completed and published in cm-divisor-threshold (C1319/C1325)
+  User: tavis
 :END:
 #+title: C1313 — Test the trace-ideal threshold for divisor generation on powers of sextic CM abelian threefolds
 #+date: 2026-12-02
@@ -43,10 +46,14 @@ a verdict; an adjacent PARI/GP generator with a canonical JSON certificate
 and a SHA-256 manifest; an exact replay command; and an independent
 cross-check of the lattice calculation against the number-field formula.
 
-* TODO Test the trace-ideal threshold for divisor generation on powers of sextic CM abelian threefolds
+* DONE Test the trace-ideal threshold for divisor generation on powers of sextic CM abelian threefolds
 :PROPERTIES:
 :ID: org:01a23949-13bb-7376-949f-d6178e3a7874
 :ADDED: [2026-12-02 Wed 17:23]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Prediction, fixed before any computation. Let \(K\) be a sextic CM field,

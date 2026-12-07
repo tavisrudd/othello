@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1357
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Fable + Tavis 2026-12-05: split the family theorem out of the heights note; stamp first
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,9 @@
 - Card state TODO → STARTED [2026-12-05 Sat 18:08]
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: papers/sym5-fano-family written, round-2 revised, and released (DOI 10.5281/zenodo.24882643); follow-on cold-read revisions tracked in C1372
+  User: tavis
 :END:
 #+title: C1357 — Standalone family paper: Selmer rank >= 2 for Sym^5 across the Fano family (progression + density one), fast priority-stamp release
 #+date: 2026-12-05

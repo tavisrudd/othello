@@ -59,6 +59,25 @@
 - [2026-12-07 Mon 12:34] [[file:../C1390/index.org][C1390]] — Survey: notes/C1390/report.md; top target E^3 cofinite Griffiths/Chow mod l; upgrades: explicit coefficient prime, level-3 avoiders vs 3-adic images; prior work Cadoret, BST, Schoen relayed to C1389
 - [2026-12-07 Mon 12:49] [[file:../C1389/index.org][C1389]] — Stage 0: candidate theorem is a corollary (Cadoret 4.4.2 + SS/BST non-torsion + SS Lemma 5.4; Chow level Gao-Zhang 9.4); no paper; remark feeds C1393
 - [2026-12-07 Mon 13:40] [[file:../C1360/index.org][C1360]] — Stage 1 GO (report.org); the Griffiths write-up landed in sym5-griffiths-density and sym5-griffiths-exceptional rather than the family paper; nothing open here (supervisor 2026-12-07)
+- [2026-12-07 Mon 14:08] [[file:../C907/index.org][C907]] — Silver m=1 released in cubic-stabilization-m1 (DOI 10.5281/zenodo.22088961); Gold m=2 superseded by cubic-stabilization-irrationality
+- [2026-12-07 Mon 14:08] [[file:../C909/index.org][C909]] — Superseded by released papers hodge-atom-marker-ledger and cubic-stabilization-m1
+- [2026-12-07 Mon 14:08] [[file:../C910/index.org][C910]] — Standalone Lean companion bundled, checked, and synced in cubic-stabilization-m1 (closed via C1234)
+- [2026-12-07 Mon 14:08] [[file:../C913/index.org][C913]] — Superseded by unconditional cubic-stabilization-m1 and companion cubic-framed-monodromy (both released)
+- [2026-12-07 Mon 14:08] [[file:../C914/index.org][C914]] — Released as companion paper six-axis-cubic-pencil in cubic-stabilization-m1
+- [2026-12-07 Mon 14:08] [[file:../C925/index.org][C925]] — Superseded by released direct-QDM paper cubic-stabilization-m1 and hodge-atom-marker-ledger
+- [2026-12-07 Mon 14:08] [[file:../C930/index.org][C930]] — Superseded by split/released cubic-stabilization-m1 and C1234
+- [2026-12-07 Mon 14:08] [[file:../C934/index.org][C934]] — Paper blown-up-theta-lattice upgraded, exported, and released; minor all-degree table follow-up dormant
+- [2026-12-07 Mon 14:08] [[file:../C940/index.org][C940]] — Epilogue split completed and all resulting papers released (cubic-stabilization-m1 + companions)
+- [2026-12-07 Mon 14:08] [[file:../C956/index.org][C956]] — Superseded by C1233 (closed) and released cubic-stabilization-irrationality
+- [2026-12-07 Mon 14:08] [[file:../C978/index.org][C978]] — Full cold read accepted, export verified, and superseded by C1234 (closed)
+- [2026-12-07 Mon 14:08] [[file:../C1133/index.org][C1133]] — Superseded by C1234 (closed) and released cubic-stabilization-m1
+- [2026-12-07 Mon 14:08] [[file:../C1313/index.org][C1313]] — Trace-ideal threshold and Jacobian-cube theorem completed and published in cm-divisor-threshold (C1319/C1325)
+- [2026-12-07 Mon 14:08] [[file:../C1333/index.org][C1333]] — Family Selmer/Griffiths goals achieved and released in sym5-fano-family (C1357) and sym5-griffiths-* papers; CM fibre z=27 settled in C1352
+- [2026-12-07 Mon 14:08] [[file:../C1349/index.org][C1349]] — All 10 Stage 1-3 subtasks DONE at u=3/2 (405/29^3 match) and published in sym5-fano-second-fibre (C1366)
+- [2026-12-07 Mon 14:08] [[file:../C1354/index.org][C1354]] — Stages 1-2f complete (1/638976 match at BST t=5/2) and published in sym3-bst-comparison (C1367)
+- [2026-12-07 Mon 14:08] [[file:../C1357/index.org][C1357]] — papers/sym5-fano-family written, round-2 revised, and released (DOI 10.5281/zenodo.24882643); follow-on cold-read revisions tracked in C1372
+- [2026-12-07 Mon 14:08] [[file:../C1366/index.org][C1366]] — papers/sym5-fano-second-fibre written, release-checked, and released (DOI 10.5281/zenodo.24886283); follow-on cold-read revisions tracked in C1372
+- [2026-12-07 Mon 14:08] [[file:../C921/index.org][C921]] — CANCELLED: Residual Voisin genus-4 Jacobian gate bypassed by all-degree graph saturation in released companion six-axis-cubic-pencil
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

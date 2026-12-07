@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1332
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Author research brief 2026-12-03 extending Paper B (papers/sym5-fano-selmer, v0.1.0, DOI 10.5281/zenodo.24802771); brief text recorded in the card.
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,9 @@
 - Card state TODO → STARTED [2026-12-03 Thu 17:54]
   Agent: gpt-6.2-astra-high
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → WAITING [2026-12-07 Mon 14:08]
+  Note: Scoping report and l=5 conductor-37 test (Selmer rank <= 2 under GRH) complete; paused on unconditional class-group certification and full theorem write-up
+  User: tavis
 :END:
 #+title: C1332 — General descent theorem for Sym^(l-2) T_l(E)(-(l-3)/2)
 #+date: 2026-12-03

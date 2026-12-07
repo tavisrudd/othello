@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1333
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author research brief 2026-12-03 extending Paper B (papers/sym5-fano-selmer, v0.1.0, DOI 10.5281/zenodo.24802771); brief text recorded in the card.
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,9 @@
 - Card state TODO → STARTED [2026-12-03 Thu 17:54]
   Agent: gpt-6.2-astra-high
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Family Selmer/Griffiths goals achieved and released in sym5-fano-family (C1357) and sym5-griffiths-* papers; CM fibre z=27 settled in C1352
+  User: tavis
 :END:
 #+title: C1333 — Parametric families of independent Fano higher cycles via z -> 729/z
 #+date: 2026-12-03
@@ -56,10 +59,14 @@ Hodge algebraicity does not make a rational projector integral.
 First deliverable: a scoping report with the exact family theorem, reusable
 results, missing lemmas, and the smallest decisive check.
 
-* TODO Test independence of the reciprocal Fano cycles in families
+* DONE Test independence of the reciprocal Fano cycles in families
 :PROPERTIES:
 :ID: org:01a23e7c-311c-722a-91d4-b024bdcc11d9
 :ADDED: [2026-12-03 Thu 17:37]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Separate the generic arithmetic, normal-function and Griffiths-group specialization assertions.

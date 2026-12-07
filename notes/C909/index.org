@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C909
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3db1-74f8-a501-41b3d0e9b789
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Superseded by released papers hodge-atom-marker-ledger and cubic-stabilization-m1
+  User: tavis
 :END:
 #+title: C909 — extract intrinsic cofactor-saturation and atom-carrier theorems from the epilogue…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ extract intrinsic cofactor-saturation and atom-carrier theorems from the epilogu
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED extract intrinsic cofactor-saturation and atom-carrier theorems from the epilogue…
+* DONE extract intrinsic cofactor-saturation and atom-carrier theorems from the epilogue…
 :PROPERTIES:
 :ID: org:01a21a11-3db1-74f8-a501-41b0c17e54ad
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

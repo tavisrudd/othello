@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1308
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a plan to compare explicit rational cycle certificates with central vanishing on quadratic twists and to pursue independence on one elliptic fifth power.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -15,6 +15,9 @@
   Note: The reciprocal pencil fibre gives the minus-nineteen twist. Its symmetric fifth has numerical order two; the first geometric test uses reduction at 23.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → WAITING [2026-12-07 Mon 14:08]
+  Note: Core 176c2 results released in sym5-fano-selmer (C1322) and sym5-fano-family (C1357); paused on Fricke-seed mirror class (349/7) and second rational cycle on -19 twist
+  User: tavis
 :END:
 #+title: C1308 — Test quadratic twists and certify independent symmetric-fifth Fano cycles
 #+date: 2026-11-30

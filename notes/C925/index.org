@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C925
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3d75-70d9-ab32-c2ecb0c9593a
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Superseded by released direct-QDM paper cubic-stabilization-m1 and hodge-atom-marker-ledger
+  User: tavis
 :END:
 #+title: C925 — write a mathematics-only alternative direct-QDM proof packet whose transport and…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ write a mathematics-only alternative direct-QDM proof packet whose transport and
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED write a mathematics-only alternative direct-QDM proof packet whose transport and…
+* DONE write a mathematics-only alternative direct-QDM proof packet whose transport and…
 :PROPERTIES:
 :ID: org:01a21a11-3d75-70d9-ab32-c2e9900bd3c5
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

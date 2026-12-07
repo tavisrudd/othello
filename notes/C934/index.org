@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C934
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3d05-7705-a40a-a2baf3cb12e9
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Paper blown-up-theta-lattice upgraded, exported, and released; minor all-degree table follow-up dormant
+  User: tavis
 :END:
 #+title: C934 — the integral derived splitting, factor-three attachment, mod-three Loewy chain, Fano…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ the integral derived splitting, factor-three attachment, mod-three Loewy chain, 
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED the integral derived splitting, factor-three attachment, mod-three Loewy chain, Fano…
+* DONE the integral derived splitting, factor-three attachment, mod-three Loewy chain, Fano…
 :PROPERTIES:
 :ID: org:01a21a11-3d05-7705-a40a-a2b7da1ec71d
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

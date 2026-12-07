@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C1133
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-4216-7710-92a6-96ea1fcc7fba
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Superseded by C1234 (closed) and released cubic-stabilization-m1
+  User: tavis
 :END:
 #+title: C1133 — Audit the m=1 major-upgrade proof packet and complete literature coverage; solidify…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ Audit the m=1 major-upgrade proof packet and complete literature coverage; solid
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED Audit the m=1 major-upgrade proof packet and complete literature coverage; solidify…
+* DONE Audit the m=1 major-upgrade proof packet and complete literature coverage; solidify…
 :PROPERTIES:
 :ID: org:01a21a11-4216-7710-92a6-96e736b82d5e
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

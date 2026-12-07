@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C914
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3d93-70f9-b830-d33583606b8c
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Released as companion paper six-axis-cubic-pencil in cubic-stabilization-m1
+  User: tavis
 :END:
 #+title: C914 — the pencil contains the Fermat cubic threefold, all but finitely many members fall…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ the pencil contains the Fermat cubic threefold, all but finitely many members fa
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED the pencil contains the Fermat cubic threefold, all but finitely many members fall…
+* DONE the pencil contains the Fermat cubic threefold, all but finitely many members fall…
 :PROPERTIES:
 :ID: org:01a21a11-3d93-70f9-b830-d33207dc4292
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

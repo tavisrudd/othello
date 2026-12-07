@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C930
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3d13-74d9-91ac-1ebbcfbe9a59
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Superseded by split/released cubic-stabilization-m1 and C1234
+  User: tavis
 :END:
 #+title: C930 — strictly m=1, owning only papers/cubic-stabilization-m1/: the implemented manuscript…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ strictly `m=1`, owning only `papers/cubic-stabilization-m1/`: the implemented ma
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED strictly m=1, owning only papers/cubic-stabilization-m1/: the implemented manuscript…
+* DONE strictly m=1, owning only papers/cubic-stabilization-m1/: the implemented manuscript…
 :PROPERTIES:
 :ID: org:01a21a11-3d13-74d9-91ac-1eb8d11c7d6f
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

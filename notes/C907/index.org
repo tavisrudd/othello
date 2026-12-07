@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C907
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3dc1-75d7-b24a-c744eab54ed3
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Silver m=1 released in cubic-stabilization-m1 (DOI 10.5281/zenodo.22088961); Gold m=2 superseded by cubic-stabilization-irrationality
+  User: tavis
 :END:
 #+title: C907 — Gold reduces to a minimal nilpotent K[N] packet on the whole generalized zeta_6…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ Gold reduces to a minimal nilpotent `K[N]` packet on the whole generalized `zeta
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED Gold reduces to a minimal nilpotent K[N] packet on the whole generalized zeta_6…
+* DONE Gold reduces to a minimal nilpotent K[N] packet on the whole generalized zeta_6…
 :PROPERTIES:
 :ID: org:01a21a11-3dc0-76fd-a832-6d1c65cba1b8
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

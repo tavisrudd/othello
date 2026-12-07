@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1366
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1349 Stage 3 confirmed 2026-12-05; Tavis go
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,9 @@
 - Card state TODO → STARTED [2026-12-05 Sat 21:10]
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: papers/sym5-fano-second-fibre written, release-checked, and released (DOI 10.5281/zenodo.24886283); follow-on cold-read revisions tracked in C1372
+  User: tavis
 :END:
 #+title: C1366 — Short standalone note: a second leading-term comparison for Sym^5 at the fibre u = 3/2 (q = 405/29^3 predicted and matched), fast priority stamp
 #+date: 2026-12-05

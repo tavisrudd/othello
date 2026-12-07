@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C978
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3d20-70b2-979c-0ecb924e8784
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-07 Mon 14:08]
+  Note: Full cold read accepted, export verified, and superseded by C1234 (closed)
+  User: tavis
 :END:
 #+title: C978 — repair the exposition of papers/cubic-stabilization-m1/ while preserving the accepted…
 #+date: 2026-11-26
@@ -36,10 +41,14 @@ repair the exposition of `papers/cubic-stabilization-m1/` while preserving the a
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED repair the exposition of papers/cubic-stabilization-m1/ while preserving the accepted…
+* DONE repair the exposition of papers/cubic-stabilization-m1/ while preserving the accepted…
 :PROPERTIES:
 :ID: org:01a21a11-3d20-70b2-979c-0ec8ec164154
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-07 Mon 14:08] \\
+  User: tavis
 :END:
 
 Continue work according to the Context and lane handoff above; refine this

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1323
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   ej/tt pass on Paper A (notes/C1318/report--ej-tt-paper-a.org, section C1, commit b3bbeeca8): H/Pi cyclic of order p^(shortest pendant arm of the tree hull) matches the octet families, the corollary configurations (8/8) and 349/350 random six-slot trials; a p=3 six-slot configuration with an interior slot breaks the naive form. Would make cor:unbounded-order exact and explain the N-2 intercept of prop:eightfold-families. Owner: Codex eight-slot work (C1320 lane).
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,9 @@
 - Card state TODO → STARTED [2026-12-03 Thu 09:55]
   Agent: gpt-6.2-astra-high
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → WAITING [2026-12-07 Mon 14:08]
+  Note: Arithmetic-progression exact order proved and general pendant-arm law disproved (4ad5ed553); paused on metric-tree interpretation for Paper A v2 (C1324)
+  User: tavis
 :END:
 #+title: C1323 — Prove the pendant-arm law for the one-prime quotient H/Pi and find its interior-slot correction
 #+date: 2026-12-03

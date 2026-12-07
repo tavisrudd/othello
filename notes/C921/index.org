@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C921
 :LANE: cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: CANCELLED
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3d83-7485-8728-d5a25e1c0b3e
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → CANCELLED [2026-12-07 Mon 14:08]
+  Note: Residual Voisin genus-4 Jacobian gate bypassed by all-degree graph saturation in released companion six-axis-cubic-pencil
+  User: tavis
 :END:
 #+title: C921 — decide whether the four-dimensional odd-degree factor A_b of the A_5-pencil…
 #+date: 2026-11-26
