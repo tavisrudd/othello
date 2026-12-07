@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1379
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1378 audit (62886ef2a); Tavis 2026-12-06: next session, after v0.4.0 release
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 894953b9-39e1-4b3b-b376-7834bac2577e
 :ID: org:01a24e21-38ff-7524-bcb9-60c48bc62420
 :ADDED: [2026-12-06 Sun 18:32]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-06 Sun 19:03]
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
 #+title: C1379 — sym5-griffiths-density: add conjugate-marking certificates (extended good residue, conjugate return lemma, Appendix C for general p, certificate (47,40)); then cold read
 #+date: 2026-12-06

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1375
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1374 extension (Astra brainstorms + two red-team rounds); Tavis 2026-12-06: write the most defensible version as a new paper
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-06 Sun 14:06]
   Agent: opus-5.5-medium
   Session-ID: 894953b9-39e1-4b3b-b376-7834bac2577e
+- Card state STARTED → DONE [2026-12-06 Sun 19:03]
+  Note: sym5-griffiths-density written, three cold-read rounds answered, exported and pushed (mirror ca6a167); conjugate markings continue in C1379
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
 #+title: C1375 — New paper: infinite-dimensional Sym^5 Griffiths groups for almost all elliptic curves over Q (family, a_23 = ±3, Chebotarev density one)
 #+date: 2026-12-06
@@ -58,10 +62,15 @@ Gate (most defensible version):
    make + verification gate pass; fresh Fable cold read (journal-style) with
    no unanswered blocking defect.
 
-* TODO New paper: infinite-dimensional Sym^5 Griffiths groups for almost all elliptic curves over Q (family, a_23 = ±3, Chebotarev density one)
+* DONE New paper: infinite-dimensional Sym^5 Griffiths groups for almost all elliptic curves over Q (family, a_23 = ±3, Chebotarev density one)
 :PROPERTIES:
 :ID: org:01a24d2d-fdfb-773d-a283-ec17cd1ec029
 :ADDED: [2026-12-06 Sun 14:06]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-06 Sun 19:03] \\
+  Agent: opus-5.5-medium
+  Session-ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :END:
 
 Claude sub-agents (Codex out of quota). Parallel: drafting; independent
