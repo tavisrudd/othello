@@ -1,6 +1,6 @@
 # Astra review of sym5-griffiths-density v0.4.0 / v0.5.0 (chat, pasted by Tavis 2026-12-06)
 
-Verbatim except that symbols the chat lost in rendering are marked [lost].
+Close paraphrase of the chat text; symbols the chat lost in rendering are marked [lost].
 
 ## Summary of the review
 - v0.4.0 (ca6a167): self-contained Fano construction, closed-form sibling
