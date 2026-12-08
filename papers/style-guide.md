@@ -212,6 +212,18 @@ the rendered page or check them against these rules:
 - Keep any README/abstract lede checker's normalization in step with the README
   spelling, so the checker still compares like with like.
 
+### README DOI and citation hygiene
+
+- Every deposited paper README opens with a single concept-DOI badge followed on
+  the same line by its permanent v1 release date and v1 DOI:
+  `[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.<CONCEPT_ID>-blue.svg)](https://doi.org/10.5281/zenodo.<CONCEPT_ID>) · Originally published YYYY-MM-DD ([10.5281/zenodo.<V1_ID>](https://doi.org/10.5281/zenodo.<V1_ID>))`.
+- Never add a `Version DOI` badge, and never put the paper's own version DOI in
+  its `Citation` section or body prose (later releases make it stale; only the
+  top `Originally published` v1 link is immutable). Citing a specific pinned
+  version of a *different* companion paper as an imported input is allowed.
+- Once a Zenodo deposit exists, remove any pre-deposit disclaimer such as
+  `"No archival DOI is claimed for this revision"` or `"creates no deposit or DOI"`.
+
 ## Theorem and proof architecture
 
 - Lead with the form of the result that carries the contribution—qualitative

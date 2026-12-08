@@ -169,11 +169,18 @@ Two refusals have no tool-side workaround and must be resolved deliberately:
 The author publishes each mirror revision as a GitHub release, and Zenodo's
 GitHub integration stamps the DOI version from that release. Tags increment
 the minor number for content rounds (`v0.2.0`, `v0.3.0`, ...) and the patch
-number for small fixes such as an abstract revision (`v0.6.1`). README badges, citation
-lines, the papers index and the portfolio summary always use the
-all-versions (concept) DOI, which resolves to the latest release; never a
-version DOI. Check with `curl -sL https://zenodo.org/api/records/<id>` and
-compare `conceptdoi`. Since 2026-12-06 (Tavis) the supervisor creates the
+number for small fixes such as an abstract revision (`v0.6.1`). README badges, citation lines, the papers index and the portfolio summary always
+use the all-versions (concept) DOI, which resolves to the latest release; never
+a version DOI. The only permitted version DOI for the paper itself is the
+immutable v1 record beside the top concept badge (`· Originally published
+YYYY-MM-DD ([10.5281/zenodo.<V1_ID>](https://doi.org/10.5281/zenodo.<V1_ID>))`)
+and the matching `[first release YYYY-MM-DD]` link in the portfolio summary.
+Never add a `Version DOI` badge, never list the paper's own version DOI in its
+`Citation` section or body (subsequent releases make it stale), and remove any
+pre-deposit disclaimer (`"No archival DOI is claimed..."`, `"creates no deposit
+or DOI"`) as soon as a Zenodo record exists. Check with
+`curl -sL https://zenodo.org/api/records/<id>` and compare `conceptdoi` (and
+walk `links.versions` with `size=25` to verify true v1). Since 2026-12-06 (Tavis) the supervisor creates the
 lightweight, unsigned `vX.Y.Z` tag on the mirror commit as part of each export;
 pushing tags, GitHub releases and Zenodo deposits remain the author's.
 
