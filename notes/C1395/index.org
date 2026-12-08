@@ -92,35 +92,31 @@ Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics o
   - m1–m9: Applied all 9 minor fixes (=\dvol=, =\ker D^2 U(s_i)=, unified =Y=/=Z=, Theorem 3.1/5.1 one-liners, Zenodo DOI =10.5281/zenodo.21766747=).
 - [ ] Commission second fresh cold read (Codex =gpt-6-astra= per supervisor handoff) after revisions before release.
 
-* TODO Phase 3: Literature audit & claim-proof-novelty ledger
+* DONE Phase 3: Literature audit & claim-proof-novelty ledger
 :PROPERTIES:
 :ID: org:01a2572f-cfda-73a4-b7ac-a2b217cdb029
 :ADDED: [2026-12-08 Tue 12:44]
 :END:
-- [ ] Check =/tmp/persistent/tavis/lit-search/= cache for existing entries; cache every newly fetched paper with key + SHA-256.
-- [ ] Build =notes/C1395/literature-audit.md= per =notes/literature-audit-conventions.md=:
-  - Unconditional read-depth marker on every named source (including dismissed ones) and opening full-text count.
-  - Full-text reads (or explicitly marked partial/abstract limits) on load-bearing/closest precedents: Moessner–Chalker (1998, cond-mat/9807384), Michel (2019, arXiv:1702.01837 Theorem 7.1), Bovier–Eckhoff–Gayrard–Klein (2004), Henley (1989), Villain et al. (1980), and degenerate Witten-Laplacian / collapsing Dirichlet form papers.
-  - Multi-graph forward-citation counts (OpenAlex, Crossref, Semantic Scholar separately) for Moessner–Chalker and degenerate Witten-Laplacian seeds if any negative/priority claim is retained.
-  - Explicit coverage statement (including MathSciNet =NOT COVERED=).
-- [ ] Create =papers/conference-noise-metastability/claim-ledger.md= as the single home for all novelty / priority / "to our knowledge" claims and statement-to-evidence mappings.
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-08 Tue 13:02] \\
+  User: tavis
+:END:
+- [X] Check =/tmp/persistent/tavis/lit-search/= cache and cache 4 open-access arXiv PDFs (=cond-mat/9807384=, =1702.01837=, =2210.12788=, =2611.14603= Wang & Zhu Nov 2026) with SHA-256 keys.
+- [X] Build =notes/C1395/literature-audit.md= per =notes/literature-audit-conventions.md= (unconditional read-depth markers for all 13 sources, opening full-text count, OpenAlex + Crossref + Semantic Scholar multi-graph citation counts, screened citing sets of Michel 2019 & Degenerate EK 2023, explicit MathSciNet =NOT COVERED=).
+- [X] Create =papers/conference-noise-metastability/claim-ledger.md= as single home for all novelty / priority / statement-to-evidence rows.
 
-* TODO Phase 4: Manuscript, visual companion & README adaptation (=papers/style-guide.md=)
+* STARTED Phase 4: Manuscript, visual companion & README adaptation (=papers/style-guide.md=)
 :PROPERTIES:
 :ID: org:01a2572f-cfda-73a4-b7ac-a2b1bd7de101
 :ADDED: [2026-12-08 Tue 12:44]
 :END:
-- [ ] Audit =main.tex= against =papers/style-guide.md=:
-  - Title case title; front-matter =\date{December 2026}= (month + year only, no draft qualifier).
-  - Stable semantic =\label=s on all theorems/propositions/lemmas/displays (no hard-coded equation numbers or =\tag=).
-  - Abstract opens with "We prove", no ToC-style listing; opening sequence matches style guide.
-  - Add verbatim unnumbered =AI assistance disclosure= section immediately before bibliography (diff against =papers/conference-cut-spectra/= / =papers/sym5-fano-selmer/=).
-  - Grep =main.tex=, =visual_proof/noise_visual_proof.tex=, and =README.md= for process words (=reviewer=, =referee=, =red team=, =forecast=, =registered=, =fixed before=, =draft=, =Packet V=).
-- [ ] Rewrite =papers/conference-noise-metastability/README.md= to repo standard:
-  - Lede matches abstract in substance ("We prove", GitHub-safe math, no =\operatorname= or unbraced multi-token sub/superscripts).
-  - Exact reproduction commands (=make check=, =uv run --frozen python verification/verify.py --check=).
-  - Verbatim =## AI assistance= block before License/Citation; add =LICENSE=.
-- [ ] Rebuild byte-reproducible =main.pdf= and =visual_proof/noise_visual_proof.pdf= via =make manuscript visual= and inspect warnings/floats/page breaks.
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-08 Tue 13:02] \\
+  User: tavis
+:END:
+- [X] Audit =main.tex= against =papers/style-guide.md= (title case, =December 2026=, semantic =\label=s, "We prove" abstract, verbatim =AI assistance disclosure=, zero process words).
+- [X] Rewrite =papers/conference-noise-metastability/README.md= and =visual_proof/README.md= to repo standard (verbatim =## AI assistance= diff-verified, =LICENSE= added).
+- [X] Rebuild byte-reproducible =main.pdf= (13 pp.) and =visual_proof/noise_visual_proof.pdf= (4 pp.) via =make manuscript visual=.
 - [ ] Record item-by-item =papers/style-guide.md= checklist in =notes/C1395/style-checklist.md=.
 
 * TODO Phase 5: Paper-local Lean companion, formal-annotation evaluation, =ej=+=tt= closeout & pre-release gate
