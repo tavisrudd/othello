@@ -21,7 +21,7 @@
       "objects": "The 10x10 integer conference matrix orderTenConference (apex plus 3x3 rook-signed grid) and its six binary +3 eigenstates binaryEigenstate indexed by Fin 6 and Fin 10.",
       "hypotheses": "None beyond the explicit finite definitions on Fin 10 and Fin 6.",
       "conclusion": "orderTenConference has zero diagonal, is symmetric, satisfies C^2 = 9 I_10, has each column of binaryEigenstate as a +3 eigenvector, and the six eigenstates satisfy V^T V = 12 I_6 - 2 J_6 and V V^T = 6 I_10 + 2 C.",
-      "cautions": "Fragment. Lean proves the finite integer matrix identities for C and its six binary +3 eigenstates (including the simplex Gram and outer-product identities implying linear independence of any five columns). It does not formalize the unit-modulus classification of all ground states on T^10/S^1, the 15 quadrature circles, or the topological identification of M with the doubled complete graph K_6 of Betti number 25; those remain proved in the manuscript.",
+      "cautions": "Fragment. Lean proves the finite integer matrix identities for C and its six binary +3 eigenstates (including the simplex Gram identity V^T V = 12 I_6 - 2 J_6 and the outer-product identity V V^T = 6 I_10 + 2 C). It does not formalize the unit-modulus classification of all ground states on T^10/S^1, the 15 quadrature circles, or the topological identification of M with the doubled complete graph K_6 of Betti number 25; those remain proved in the manuscript.",
       "statement_digest": "bd77c8e3f998ee40997390c60e788e9b37204f3f642b5a78249b84c75349cead",
       "terminal_digest": "a533be85d02cef92ae4c493bedec63f39298406c6d66394fe62d76cbe31c36fd"
     },

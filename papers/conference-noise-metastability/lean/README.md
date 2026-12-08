@@ -1,6 +1,6 @@
 # Lean companion to *Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators*
 
-This Mathlib-only Lean 4 package is a **partial formal companion** — not a
+This Lean 4 package (core Lean only; no module imports Mathlib) is a **partial formal companion** — not a
 complete formalization — for *Noise Chooses Six States: Barrierless Switching
 of Ten Kuramoto Oscillators*. Its reviewer-facing entry point is
 
@@ -14,17 +14,16 @@ and its axiom audit is
 TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit
 ```
 
-## Interim coverage status
+## Coverage
 
-This is an early partial formal companion, not a claim of complete
-formalization. The machine-checked claim inventory (`verification/claims.json`)
+This is a partial formal companion, not a complete formalization. The machine-checked claim inventory (`verification/claims.json`)
 lists all ten labelled theorem-like environments in the manuscript and
 classifies each as `absent`, `fragment`, `conditional_deduction`, or
 `complete`.
 
 Checked coverage snapshot: 10 claims; 9 absent; 1 fragmentary; 0 conditional; 0 complete; 6 reviewer terminals, of which 0 are machinery serving no current manuscript claim.
 
-What Lean currently certifies:
+What Lean certifies:
 - **`thm:graph` (`fragment`):** only the finite integer matrix identities for
   the order-ten signed symmetric conference matrix `orderTenConference` and its
   six binary `+3` eigenstates `binaryEigenstate` (`C_{ii} = 0`, `C = C^T`,
@@ -33,8 +32,8 @@ What Lean currently certifies:
   fifteen quadrature circles, and the doubled-`K_6` topology remain proved in
   the manuscript.
 
-What Lean does **not** currently certify (`absent`, 9 of 10 claims):
-- **Finite algebraic and combinatorial claims currently verified only by the
+What Lean does **not** certify (`absent`, 9 of 10 claims):
+- **Finite algebraic and combinatorial claims verified only by the
   manuscript and the symbolic/stdlib bundles under `../verification/`:** the 15
   pair-cut `4 + 6` blocks and optical eigenvalues `h_1 = h_2 = h_3 = 8/9`
   (`thm:bridge`), the `K_5` incidence quartic `Q(u)` and its transverse Hessian
@@ -77,7 +76,7 @@ finite index sets (`Fin 10`, `Fin 6`), with no `sorry`, no custom axioms, and
 no `native_decide` (each depends only on `propext` and `Quot.sound`, checked
 against `verification/expected_axioms.txt`).
 
-Check the static claim-map, annotation, docstring, and dependency-graph gate with:
+From the paper root, check the static claim-map, annotation, docstring, and dependency-graph gate with:
 
 ```text
 python3 lean/verification/check_formal_artifact.py --source-only
