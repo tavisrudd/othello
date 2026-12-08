@@ -913,3 +913,15 @@ paper_ids = ["sym3_griffiths_cofinite"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "conference-noise-metastability"
+source = "papers/conference-noise-metastability"
+paper_ids = ["conference_noise_metastability"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+
+[[repository.exclude_path]]
+path = "claim-ledger.md"
+reason = "private proof and priority ledger"
