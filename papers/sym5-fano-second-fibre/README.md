@@ -1,6 +1,6 @@
 # A Second Leading-Term Comparison for a Symmetric Fifth Power
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283) · Originally published 2026-12-06 ([10.5281/zenodo.24888516](https://doi.org/10.5281/zenodo.24888516))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283) · Originally published 2026-12-06 ([10.5281/zenodo.24886284](https://doi.org/10.5281/zenodo.24886284))
 
 Tavis Rudd · December 2026
 
