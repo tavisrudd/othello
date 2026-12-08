@@ -1,10 +1,8 @@
 # Lean companion to *Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators*
 
-This Mathlib-only Lean 4 package is the paper-local formal companion for the
-finite algebraic and combinatorial identities of the order-ten and order-six
-conference-matrix Kuramoto models.
-
-Its reviewer-facing entry point is
+This Mathlib-only Lean 4 package is a **partial formal companion** — not a
+complete formalization — for *Noise Chooses Six States: Barrierless Switching
+of Ten Kuramoto Oscillators*. Its reviewer-facing entry point is
 
 ```text
 TavisRudd.Papers.ConferenceNoiseMetastability.PaperInterface
@@ -15,6 +13,44 @@ and its axiom audit is
 ```text
 TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit
 ```
+
+## Interim coverage status
+
+This is an early partial formal companion, not a claim of complete
+formalization. The machine-checked claim inventory (`verification/claims.json`)
+lists all ten labelled theorem-like environments in the manuscript and
+classifies each as `absent`, `fragment`, `conditional_deduction`, or
+`complete`.
+
+Checked coverage snapshot: 10 claims; 9 absent; 1 fragmentary; 0 conditional; 0 complete; 6 reviewer terminals, of which 0 are machinery serving no current manuscript claim.
+
+What Lean currently certifies:
+- **`thm:graph` (`fragment`):** only the finite integer matrix identities for
+  the order-ten signed symmetric conference matrix `orderTenConference` and its
+  six binary `+3` eigenstates `binaryEigenstate` (`C_{ii} = 0`, `C = C^T`,
+  `C^2 = 9 I_10`, `C V = 3 V`, `V^T V = 12 I_6 - 2 J_6`, `V V^T = 6 I_10 + 2 C`).
+  The unit-modulus classification of all ground states on `T^10 / S^1`, the
+  fifteen quadrature circles, and the doubled-`K_6` topology remain proved in
+  the manuscript.
+
+What Lean does **not** currently certify (`absent`, 9 of 10 claims):
+- **Finite algebraic and combinatorial claims currently verified only by the
+  manuscript and the symbolic/stdlib bundles under `../verification/`:** the 15
+  pair-cut `4 + 6` blocks and optical eigenvalues `h_1 = h_2 = h_3 = 8/9`
+  (`thm:bridge`), the `K_5` incidence quartic `Q(u)` and its transverse Hessian
+  `100 I` (`lem:comparison`), the exact conductance algebra
+  `g = sqrt(30) pi^4 / 96` and doubled-`K_6` Laplacian spectrum (`thm:cap`),
+  and the order-six conference matrix `C_6`, binary/boundary/saddle census, and
+  `G(10,2)` dodecahedral graph isomorphism (`thm:six-census`).
+- **Analytic, geometric, and stochastic-process theorems primary in the
+  manuscript:** the general optical-dynamical identity (`thm:bridge`), uniform
+  quartic comparison (`lem:comparison`), singular Laplace mass law
+  (`thm:mass`), two-sided Dirichlet-form capacity limit (`thm:cap`),
+  capacitary first-passage law (`thm:time`), general quartic-junction graph
+  principle (`thm:general`), local Poincaré inequality (`thm:poincare`),
+  `L^2` resolvent and finite-dimensional Markov-chain convergence
+  (`thm:markov`), and Bézout degree saturation plus 2D gradient-flow trapping
+  (`thm:six-census`).
 
 ## Toolchain
 
@@ -27,8 +63,8 @@ TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit
 - `TavisRudd.Papers.ConferenceNoiseMetastability.OrderTenMatrix` — definitions
   of the order-ten signed symmetric conference matrix `orderTenConference` and
   its six binary `+3` eigenstates `binaryEigenstate`, with kernel-checked
-  proofs of `C^2 = 9 I_10`, `C V = 3 V`, `V^T V = 12 I_6 - 2 J_6`, and
-  `V V^T = 6 I_10 + 2 C`.
+  proofs of `C_{ii} = 0`, `C = C^T`, `C^2 = 9 I_10`, `C V = 3 V`,
+  `V^T V = 12 I_6 - 2 J_6`, and `V V^T = 6 I_10 + 2 C`.
 - `TavisRudd.Papers.ConferenceNoiseMetastability.PaperInterface` — thin
   reviewer-facing aggregate of public paper terminals.
 - `TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit` —
@@ -36,13 +72,10 @@ TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit
 
 ## Scope and trust boundary
 
-Checked coverage snapshot: 10 claims; 9 absent; 1 fragmentary; 0 conditional; 0 complete; 6 reviewer terminals, of which 0 are machinery serving no current manuscript claim.
-
-All theorems in `OrderTenMatrix` are proved by Lean kernel reduction over
+All six theorems in `OrderTenMatrix` are proved by Lean kernel reduction over
 finite index sets (`Fin 10`, `Fin 6`), with no `sorry`, no custom axioms, and
-no `native_decide`. The analytic Laplace asymptotics, two-sided Dirichlet-form
-capacity limit, local Poincaré inequality, and finite-dimensional Markov-chain
-convergence proofs live in the accompanying manuscript.
+no `native_decide` (each depends only on `propext` and `Quot.sound`, checked
+against `verification/expected_axioms.txt`).
 
 Check the static claim-map, annotation, docstring, and dependency-graph gate with:
 
