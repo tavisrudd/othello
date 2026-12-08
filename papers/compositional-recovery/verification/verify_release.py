@@ -48,7 +48,7 @@ FORBIDDEN_PUBLIC = (
 
 
 def fail(message: str) -> None:
-    raise SystemExit(f"complete-repair-ports release: FAIL [{message}]")
+    raise SystemExit(f"compositional-recovery release: FAIL [{message}]")
 
 
 def require(condition: bool, message: str) -> None:
@@ -301,7 +301,7 @@ def main() -> int:
     examples = run(["python3", "verification/replay_examples.py", "--check"], PAPER)
     require(examples.returncode == 0,
             "explicit-example replay failed:\n" + (examples.stderr or examples.stdout))
-    with tempfile.TemporaryDirectory(prefix="complete-repair-ports-build-") as scratch:
+    with tempfile.TemporaryDirectory(prefix="compositional-recovery-build-") as scratch:
         rebuilt = build_pdf(Path(scratch))
     if args.update_pdf:
         PDF.write_bytes(rebuilt)
@@ -312,7 +312,7 @@ def main() -> int:
             "tracked PDF is stale; rerun with --update-pdf",
         )
     print(
-        f"complete-repair-ports release: PASS "
+        f"compositional-recovery release: PASS "
         f"[{EXPECTED_PAGES} pages, warning-free, 32 claims, 4 Lean terminals]"
     )
     return 0

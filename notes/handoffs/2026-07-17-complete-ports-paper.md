@@ -22,7 +22,7 @@ deposit.
 ## Identity and locations
 
 - **Theorem source lane**: archived [`repaircodes`](done/2026-07-13-projective-completion-repaircodes.md).
-- **Private paper**: [`complete-repair-ports`](../../papers/complete-repair-ports/README.md).
+- **Private paper**: [`compositional-recovery`](../../papers/compositional-recovery/README.md).
 - **Canonical identity**: `complete-ports` — *Exact Compositional Transfer of Bounded Linear
   Recovery*. Approved license MIT.
 - **Standalone paper repository**: `tavisrudd/compositional-recovery` at
@@ -32,7 +32,7 @@ deposit.
 - **Ergodis engine**: the engine, its benchmark programme, and the C985 optimization sequel live in
   the [`ergodis`](2026-09-05-ergodis-lane.md) lane.
 - **Expert dossier** (read before nontrivial proof development or formalization):
-  [`papers/expert-profiles/05-complete-repair-ports.md`](../../papers/expert-profiles/05-complete-repair-ports.md).
+  [`papers/expert-profiles/05-compositional-recovery.md`](../../papers/expert-profiles/05-compositional-recovery.md).
 
 ## Goal
 

@@ -98,7 +98,7 @@ Clebsch hexagon code*, is not being published and is retained at
   pin the final gates and commit.
 
 **5 · Complete Bounded Repair Ports: Transfer, Reliability, and Geometric Structure** *(conditional)* —
-`complete-repair-ports`
+`compositional-recovery`
 - *What:* the complete bounded port and its support/coefficient/probability layers, exact
   weighted-functional transfer, prescribed realization, reliability/EXIT, pointed-Tutte
   structure, and cubic versus quartic-nucleus/harmonic flagships.
@@ -522,7 +522,7 @@ Post-review dispositions:
   projection) is the live prize. Follow-up: `notes/handoffs/2026-07-13-twisted-cubic-transversal-spectrum.md`
   (C115–C120); writeup task C119.
 
-- **Coding / LRC → Paper 5 assembled in six-part form.** `complete-repair-ports/` contains
+- **Coding / LRC → Paper 5 assembled in six-part form.** `compositional-recovery/` contains
   the private manuscript, PDF, independent verifier, proof ledger, and adversarial novelty report.
   `RepairCodes` proves the exact complete-hypergraph transfer theorem, trace
   bridge, concrete degree-four lift, and unbounded q9 family of exact rate `2/19` with every fixed

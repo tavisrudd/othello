@@ -204,7 +204,7 @@ Gates: The Clebsch Cubic-Phase Codes and Their Magic*
 - *Boundary:* novelty wording lives only in the paper's claim–proof–novelty ledger.
 - *Status:* draft released by the author. [Standalone paper](https://github.com/tavisrudd/sym5-fano-heights) · [DOI](https://doi.org/10.5281/zenodo.24852205).
 
-**5 · `complete-repair-ports`** — *Complete Bounded Repair Ports: Transfer, Reliability, and
+**5 · `compositional-recovery`** — *Complete Bounded Repair Ports: Transfer, Reliability, and
 Geometric Structure*
 - *Status:* six-part private manuscript assembled and rebuilt, with synchronized proof and novelty
   ledgers. Structural-section assembly is complete and C220 is **omitted by decision**. External
@@ -361,7 +361,7 @@ repositories: an evidence-based essay and practical how-to
   shared release policy still requires the verbatim Lean adequacy appendix and explicit
   AI/provenance disclosure.
 - **Six-part private LaTeX manuscript (+ PDF + deterministic replays + proof/novelty ledgers +
-  strict-trust Lean core):** `complete-repair-ports` — identity and structural assembly are
+  strict-trust Lean core):** `compositional-recovery` — identity and structural assembly are
   complete; C220 is omitted. Specialist citation-chain review, immutable checker/archive identity,
   shared-Lean public closure, adequacy/provenance integration, and the deferred aggregate rebuild
   remain submission preflight gates.
@@ -450,7 +450,7 @@ Key computational results and proven lemmas/theorems, mapped to their paper and 
 `dihedral-schreier-node-kayles`; `arcs` = `arcs_complete_outside_conic`; `paper-frob-eq` =
 `equivariant-robust-completion`; `completion` is library-only; `continuation` =
 `continuation-graph-rigidity`; `queens-n18` = `non-formal-bloggy/queens-n18`; `oeis:*` =
-`oeis-submissions/*`; `complete-ports` = `complete-repair-ports`; `clebsch` =
+`oeis-submissions/*`; `complete-ports` = `compositional-recovery`; `clebsch` =
 active program rooted at `clebsch-rigidity`.
 
 **Proof-location key:** `lean <file>:<line> <ident>` = formalized, `sorry`-clean (paths under

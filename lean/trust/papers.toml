@@ -238,7 +238,7 @@ lane = "clebsch"
 
 [[paper]]
 id = "complete_repair_ports"
-dir = "papers/complete-repair-ports"
+dir = "papers/compositional-recovery"
 main = "compositional_recovery.tex"
 lane = "complete-ports"
 

@@ -152,7 +152,7 @@ PAPER_PATHS = {
     "AME-LU": "papers/ame_lu",
     "MDS-CSS": "papers/mds_css_transversal_groups",
     "Conference cut spectra": "papers/conference-cut-spectra",
-    "Complete repair ports": "papers/complete-repair-ports",
+    "Complete repair ports": "papers/compositional-recovery",
     "Baer / equivariant completion": "papers/baer-equivariant-extension",
     "CGT / Nofil": "papers/nofil-finite-geometry-outcomes",
 }

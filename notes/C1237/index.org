@@ -4,7 +4,7 @@
 :LANE:     complete-ports
 :TODO_STATE: DONE
 :MODE:     CONTRACT
-:ORIGIN:   C1223 audit notes/C1223/report--complete-repair-ports.org
+:ORIGIN:   C1223 audit notes/C1223/report--compositional-recovery.org
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :ID: org:01a21ac8-8f3b-70fd-ae7a-9b7be5245719
@@ -19,7 +19,7 @@
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
-#+title: C1237 — Fix C1223 audit correctness errors in complete-repair-ports
+#+title: C1237 — Fix C1223 audit correctness errors in compositional-recovery
 #+date: 2026-11-26
 #+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
 
@@ -29,8 +29,8 @@
 :ADDED: [2026-11-26 Thu 19:14]
 :END:
 
-The C1223 audit report notes/C1223/report--complete-repair-ports.org flags correctness errors
-in papers/complete-repair-ports: missing qualifier in thm:main. The full list, with line references, is in that
+The C1223 audit report notes/C1223/report--compositional-recovery.org flags correctness errors
+in papers/compositional-recovery: missing qualifier in thm:main. The full list, with line references, is in that
 report's prose sections and its "(iii) subtle technical gaps, edge cases, and
 precision fixes" section (or the equivalently named section). This card covers
 only those correctness errors and precision gaps; prose polish and math
@@ -42,7 +42,7 @@ upgrades from the same report are out of scope unless a fix needs them.
 :ADDED: [2026-11-26 Thu 19:14]
 :END:
 
-Allowed paths: papers/complete-repair-ports/ and notes/C1237/.
+Allowed paths: papers/compositional-recovery/ and notes/C1237/.
 
 Gate:
 1. Read papers/style-guide.md completely before editing the manuscript.
@@ -55,7 +55,7 @@ Gate:
 4. If the paper has a standalone mirror under ~/src/math-papers/, propagate per
    notes/export-and-mirror-conventions.md (read it first) or record why not.
 
-* DONE Fix C1223 audit correctness errors in complete-repair-ports
+* DONE Fix C1223 audit correctness errors in compositional-recovery
 :PROPERTIES:
 :ID: org:01a21ac8-8f3b-70fd-ae7a-9b78b192d0a9
 :ADDED: [2026-11-26 Thu 19:14]

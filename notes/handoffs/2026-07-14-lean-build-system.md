@@ -168,7 +168,7 @@ Lean source, package, mirror, or remote changed.  Full report:
    source audit reports zero unexplained drift. Open: the order-eleven certificate package is ahead
    of its public `main` and awaits the author's push.
    The second pass's complete repair ports half is decided but not executed
-   ([`../2026-08-06-c864-complete-repair-ports-editorial-determination.md`](../2026-08-06-c864-complete-repair-ports-editorial-determination.md)):
+   ([`../2026-08-06-c864-compositional-recovery-editorial-determination.md`](../2026-08-06-c864-compositional-recovery-editorial-determination.md)):
    of its ten internal working documents, the four current ledgers and a rewritten README ship,
    while the adoption map, fix plan, section map, superseded proof ledger and adversarial novelty
    review stay private, moved out of the export root rather than excluded in the registry. Its
@@ -382,7 +382,7 @@ projective-cap repair [`../2026-08-06-c864-projectivecap-standalone-repair.md`](
 order-eleven package reseal [`../2026-08-06-c864-order-eleven-package-reseal.md`](../2026-08-06-c864-order-eleven-package-reseal.md);
 phase 5 published papers [`../2026-08-06-c864-phase-five-published-papers.md`](../2026-08-06-c864-phase-five-published-papers.md);
 mirror sync and phase 6 [`../2026-08-06-c864-mirror-sync-and-phase-six.md`](../2026-08-06-c864-mirror-sync-and-phase-six.md);
-complete repair ports editorial determination [`../2026-08-06-c864-complete-repair-ports-editorial-determination.md`](../2026-08-06-c864-complete-repair-ports-editorial-determination.md).
+complete repair ports editorial determination [`../2026-08-06-c864-compositional-recovery-editorial-determination.md`](../2026-08-06-c864-compositional-recovery-editorial-determination.md).
 
 **Paper I v2** — audit and plan
 [`../2026-07-29-c698-c702-paper-i-v2-lean-audit-plan.md`](../2026-07-29-c698-c702-paper-i-v2-lean-audit-plan.md);

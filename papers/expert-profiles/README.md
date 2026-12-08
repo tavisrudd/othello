@@ -18,7 +18,7 @@ Do not preload or reuse them as general context for another paper.
 | 2 | Dihedral Schreier Node Kayles | `02-dihedral-schreier-node-kayles.md` |
 | 3 | Secant defects with prescribed holes: arcs, caps, and matching designs | `03-arcs-complete-outside-conic.md` |
 | 4 | Clebsch rigidity | `04-clebsch-rigidity.md` |
-| 5 | Complete bounded repair ports | `05-complete-repair-ports.md` |
+| 5 | Complete bounded repair ports | `05-compositional-recovery.md` |
 | 6 | Frobenius-equivariant pair extension and robust repair | `06-equivariant-robust-completion.md` |
 | 7 | Continuation-graph rigidity | `07-continuation-graph-rigidity.md` |
 | 8 | PRS deep holes beyond redundancy four | `08-beyond-four-prs.md` |

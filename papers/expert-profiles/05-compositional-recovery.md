@@ -1,6 +1,6 @@
 # Expert proof persona — complete bounded repair ports
 
-**Scope guard:** Required only for proofs in `papers/complete-repair-ports/`. Do not preload it for
+**Scope guard:** Required only for proofs in `papers/compositional-recovery/`. Do not preload it for
 other coding, reliability, or finite-geometry papers.
 
 Predicted questions and “tears” are editorial inferences from public work, not quotations.
