@@ -76,8 +76,30 @@ finite index sets (`Fin 10`, `Fin 6`), with no `sorry`, no custom axioms, and
 no `native_decide` (each depends only on `propext` and `Quot.sound`, checked
 against `verification/expected_axioms.txt`).
 
-From the paper root, check the static claim-map, annotation, docstring, and dependency-graph gate with:
+## Reproducing the checks
+
+Run every command below from the paper root (the directory containing
+`main.tex`). The static gate checks the claim map, the manuscript annotations
+and their digests, the docstrings, the forbidden-token list, and the dependency
+graph; it needs no Lean build:
 
 ```text
 python3 lean/verification/check_formal_artifact.py --source-only
 ```
+
+The axiom audit builds the package, elaborates the audit module, which runs
+`#print axioms` on every reviewer terminal, and compares the kernel's report
+with `verification/expected_axioms.txt`:
+
+```text
+cd lean
+lake exe cache get
+lake build ConferenceNoiseMetastability
+lake env lean TavisRudd/Papers/ConferenceNoiseMetastability/Verification/AxiomAudit.lean > .lake/axiom-audit.log
+cd ..
+python3 lean/verification/check_formal_artifact.py --axiom-log lean/.lake/axiom-audit.log
+```
+
+`lake exe cache get` downloads the prebuilt Mathlib pinned in `lakefile.toml`;
+omitting it builds Mathlib from source. The final command fails unless every
+terminal reports exactly the axioms listed for it.
