@@ -1,8 +1,8 @@
 # Claim, Proof, and Novelty Ledger — `conference-noise-metastability`
 
 Single authoritative home for all theorem-to-evidence mappings and novelty /
-priority statements for *Noise Chooses Six States: Barrierless Metastability in
-a Conference Network* (`main.tex`). Every other surface (manuscript, README,
+priority statements for *Noise Chooses Six States: Barrierless Switching of Ten
+Kuramoto Oscillators* (`main.tex`). Every other surface (manuscript, README,
 portfolio summaries, handoffs) quotes or paraphrases these rows with an
 explicit pointer here.
 
