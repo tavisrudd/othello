@@ -51,7 +51,7 @@ REPLAY_SCRIPTS = [
 
 FORBIDDEN_PATTERNS = [
     re.compile(r"\bC13\d{2}\b"),
-    re.compile(r"/home/tavis/"),
+    re.compile(r"/home/[A-Za-z0-9._-]+/"),
     re.compile(r"~/Downloads/"),
     re.compile(r"\bPacket [IVX]+\b"),
 ]

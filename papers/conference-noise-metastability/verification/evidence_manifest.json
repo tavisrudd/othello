@@ -37,8 +37,8 @@
       "sha256": "f886e1b1d9fee001f3019b5ab631ae935bb17a5b98adb3a23477b79516e61096"
     },
     "verification/verify.py": {
-      "bytes": 4123,
-      "sha256": "dc769f92d26535c31515d9589435af6753ce078895831a148d761c326aaed7a8"
+      "bytes": 4133,
+      "sha256": "eb1146ad69b332ea712a3fdf3ba52e5b2383fe943e26f399ac207617de1a0f02"
     }
   },
   "paper": "conference-noise-metastability",
