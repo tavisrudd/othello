@@ -1,230 +1,529 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,xcolor,fancyhdr}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
-\definecolor{ink}{HTML}{25394F}\definecolor{muted}{HTML}{52616E}
-\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{muted} OPTIMAL SELMER FIELDS}\rhead{\small\sffamily\color{muted} RESEARCH DRAFT 04}\cfoot{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
-\setlength{\parskip}{0.2em}
-\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
-\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\G}{\operatorname{Gal}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Ind}{\operatorname{Ind}}\newcommand{\AJ}{\operatorname{AJ}}\newcommand{\Griff}{\operatorname{Griff}}\newcommand{\Hf}{H^1_f}
-\begin{document}\thispagestyle{empty}
-{\small\sffamily\color{muted} RESEARCH PACKET 04 \hfill 7 DECEMBER 2026}\par\vspace{1em}
-{\LARGE\bfseries\color{ink} Optimal fields for signed-permutation Selmer representations\par}
-\vspace{.6em}{\large\itshape Exact extension-degree minimization in a cubic isogeny tower\par}
-\vspace{.7em}{\small Draft prepared for Tavis Rudd. No claim of literature priority or external verification.}\par\vspace{.9em}
-\noindent\textbf{Abstract.} For a full signed-permutation representation with coordinate permutation group $H$, we prove that the minimum field degree needed to realize at least $r$ invariant dimensions is $2^r$ times the least index of a pointwise stabilizer of $r$ coordinates. Arbitrary invariant combinations and extensions outside the splitting field cannot do better. For the faithful path group of the cubic isogeny tower this minimum has the closed formula
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\Hf}{H^1_f}
+\title{Optimal Fields for Signed-Permutation Selmer Representations}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that for a full signed-permutation Galois representation with
+coordinate permutation group \(H\), the minimum extension degree over the
+base number field realizing at least \(r\) invariant dimensions is
+\(2^r\) times the least index of a pointwise stabilizer of \(r\) coordinates in
+\(H\), attained by the compositum of \(r\) signed coordinate fields. Neither
+linear combinations of basis vectors nor extensions outside the splitting field
+can improve on this minimum, whereas any Galois extension realizing even a
+single nonzero invariant in a transitive layer must contain the entire
+splitting field. For the faithful congruence-Borel path group \(H_n\) of order
+\(2\cdot3^{3n-2}\) acting on \(\Z/3^n\Z\), we prove the exact closed formula
 \[
- m_n(r)=2^{r+1}3^{n+s-1+\max(0,2s-n-1-\epsilon)},
+m_n(r)=2^{r+1}3^{n+s-1+\max(0,2s-n-1-\epsilon)}
+\qquad(2\le r\le 3^n),
 \]
-where $2\le r\le 3^n$, $s=\lceil\log_3 r\rceil$ and $\epsilon=1$ if $r\le2\cdot3^{s-1}$, zero otherwise. Also $m_n(0)=1$ and $m_n(1)=2\cdot3^n$. Optimal fields are explicit composita of signed coordinate fields. This yields conditional symmetric-fifth Selmer rank lower bounds over finite fields of degree at most $4374\,2^r r^3$ for $r\ge2$, using the existing tower, rather than requiring the full Galois layer. Galois fields cannot compress any irreducible layer. We also prove an exact two-sided optimization for one dimension in each orientation at odd depths. Exhaustive small-group checks and a separate capacity optimization support the formulas.
+where \(s=\lceil\log_3 r\rceil\) and \(\epsilon=1\) if \(r\le2\cdot3^{s-1}\)
+and \(0\) otherwise, with \(m_n(0)=1\) and \(m_n(1)=2\cdot3^n\). We also prove
+an exact minimum \(4\cdot3^{2n}\) for realizing one invariant dimension in each
+block of a jointly transitive two-sided signed-permutation action. Under
+explicit geometric realization and Galois-descent hypotheses for a \(3\)-isogeny
+tower, these group-theoretic optima yield conditional symmetric-fifth Selmer
+rank lower bounds over finite extensions with solvable normal closure of degree
+less than \(4374\,2^r r^3\) for \(r\ge2\). Minimality holds for realizing
+invariant dimensions inside the specified signed-permutation representation,
+not for the least degree achieving a given rank in the entire Selmer group.
+\end{abstract}
 
-\vspace{.7em}\noindent\colorbox{ink!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Status.} The minimum-degree theorem is an exact statement about a specified finite-image representation, not about the entire Selmer group. Its proof is purely group theoretic. The concrete realization as Selmer and Griffiths classes depends on the previous packets' transport independence and the source manuscript's nonvanishing detectors.}}
-\vspace{1em}
-\noindent\begin{tabular}{@{}rrr@{}}\toprule
-Dimensions from depth $3$ & Optimal degree & Full Galois degree\\\midrule
-1 & 54 & $587{,}068{,}342{,}272$\\
-2 & 216 & same\\
-3 & 432 & same\\
-4 & $2{,}592$ & same\\
-9 & $82{,}944$ & same\\
-27 & $587{,}068{,}342{,}272$ & same\\\bottomrule\end{tabular}
-
-\vfill\noindent{\small\sffamily\color{muted} Contents: proofs; exact finite-group verification; table of all minima through depth six; dependency audit.}
-\newpage
-\tableofcontents
-\section{The field-degree problem}
-Let $k$ be a number field, $P/k$ a finite Galois extension, $H$ a faithful permutation group on a finite set $\Omega$ of size $N$, and suppose
+\section{The field-degree problem}\label{sec:general}
+Let \(k\) be a number field, \(P/k\) a finite Galois extension, and \(H\) a
+faithful permutation group on a finite set \(\Omega\) of cardinality \(N\).
+Suppose
 \[
- G=\G(P/k)=C_2^\Omega\rtimes H.
+G=\Gal(P/k)=C_2^\Omega\rtimes H,
 \]
-The standard signed-permutation representation $U$ has basis $(e_x)_{x\in\Omega}$ over a characteristic-zero coefficient field. The sign kernel acts by independent signs and $H$ permutes the basis. For a subset $X\subseteq\Omega$ let $H_{(X)}$ denote its pointwise stabilizer. We seek the minimum of $[L:k]$ over all finite extensions inside a fixed algebraic closure for which $\dim U^{G_L}\ge r$. The extensions are not required to be Galois or contained in $P$.
+where \(H\) acts on \(C_2^\Omega=\{\pm1\}^\Omega\) by permuting coordinates.
+Let \(U\) be the standard signed-permutation representation of \(G\) over a
+field of characteristic zero, with basis \((e_x)_{x\in\Omega}\) on which
+\(C_2^\Omega\) acts by independent signs and \(H\) permutes the basis vectors.
+For a subset \(X\subseteq\Omega\), write \(H_{(X)}\) for its pointwise
+stabilizer in \(H\). We determine the minimum of \([L:k]\) over all finite
+extensions \(L/k\) inside a fixed algebraic closure \(\bar k\) such that
+\(\dim U^{G_L}\ge r\); the extension \(L\) is not required to be Galois over
+\(k\) or contained in \(P\).
 
-\begin{theorem}[Optimality of coordinate fields]\label{thm:general}
-For $0\le r\le N$, the minimum is
+\begin{theorem}[optimality of coordinate fields]\label{thm:general}
+For every integer \(0\le r\le N\),
 \begin{equation}\label{eq:min}
- \min_{|X|=r}2^r[H:H_{(X)}].
+\min\bigl\{[L:k]:\dim U^{G_L}\ge r\bigr\}=\min_{|X|=r}2^r[H:H_{(X)}].
 \end{equation}
-It is attained by the fixed field of the subgroup fixing every signed basis vector $e_x$ for $x\in X$. Thus no extension realizing linear combinations can improve on the best coordinate-field compositum.
+The minimum is attained by the fixed field of the subgroup
+\(J_X=C_2^{\Omega\setminus X}\rtimes H_{(X)}\) fixing every signed basis vector
+\(e_x\) for \(x\in X\), for any \(r\)-element subset \(X\subseteq\Omega\)
+minimizing \([H:H_{(X)}]\).
 \end{theorem}
-\begin{proof}
-The image $J$ of $G_L$ in $G$ has fixed field $P\cap L$; hence $[L:k]\ge[G:J]$, and $U^{G_L}=U^J$. We may minimize over all subgroups $J\le G$. Let $D=J\cap C_2^\Omega$ and let $H_0$ be the image of $J$ in $H$. Define
-\[
- A=\{x\in\Omega: d(x)=1\text{ for all }d\in D\},
-\]
-where $d(x)\in\{1,-1\}$ denotes its sign. Every $J$-invariant vector is supported on $A$. The normality of $D$ in $J$ implies that $H_0$ preserves $A$. Each $H_0$-orbit in $A$ contributes at most one invariant dimension: within a transitive orbit all coefficients of an invariant vector are determined by one coefficient, up to signs. Choose $r$ distinct such orbits $O_1,\ldots,O_r$ and a representative $x_i$ in each, possible when $\dim U^J\ge r$. Set $X=\{x_1,\ldots,x_r\}$. Since $D$ has trivial signs on $A$,
-\[
- [G:J]=[H:H_0]2^N/|D|\ge[H:H_0]2^{|A|}.
-\]
-On the other hand, the orbit of the ordered representatives under $H_0$ has cardinality at most $\prod_i|O_i|$. Using $m\le2^{m-1}$ for every positive integer $m$, we obtain
-\[
-\begin{split}
- 2^r[H:H_{(X)}]&\le 2^r[H:H_0]\prod_i|O_i|\\
- &\le [H:H_0]2^{\sum_i|O_i|}\le[H:H_0]2^{|A|}\le[G:J].
-\end{split}
-\]
-For the converse choose $X$ of cardinality $r$ and use the subgroup
-\[
- J_X=C_2^{\Omega\setminus X}\rtimes H_{(X)}.
-\]
-It fixes every $e_x$ for $x\in X$ and has index $2^r[H:H_{(X)}]$. This gives equality and proves attainment. For $r=0$ use the whole group.\end{proof}
 
-\begin{remark}
-In fact $U^{J_X}=\operatorname{span}\{e_x:x\in X\}$, because the free signs outside $X$ exclude every other coordinate. The constructed invariant dimension is exactly $r$ within $U$. If $\Omega$ is partitioned into invariant blocks, the proof also works with a prescribed number $r_i$ of invariant dimensions in each block: select the orbits separately in each and minimize over subsets $X$ meeting each block in $r_i$ coordinates.
+\begin{proof}
+For any finite extension \(L/k\), let \(J\le G\) be the image of \(G_L\) in
+\(G\). Its fixed field is \(P\cap L\subseteq L\), so \([L:k]\ge[G:J]\) and
+\(U^{G_L}=U^J\). It therefore suffices to minimize \([G:J]\) over all
+subgroups \(J\le G\) with \(\dim U^J\ge r\).
+
+Set \(D=J\cap C_2^\Omega\) and let \(H_0\le H\) be the image of \(J\) under the
+projection \(G\to H\). Define
+\[
+A=\{x\in\Omega:d(x)=1\text{ for all }d\in D\},
+\]
+where \(d(x)\in\{\pm1\}\) is the \(x\)-coordinate of \(d\). Every
+\(J\)-invariant vector is \(D\)-invariant and hence supported on \(A\). Because
+\(D\) is normal in \(J\), the subgroup \(H_0\) preserves \(A\). On each
+\(H_0\)-orbit \(O\subseteq A\), the coefficients of a \(J\)-invariant vector
+are determined up to sign by the coefficient at a single point of \(O\), so
+each \(H_0\)-orbit in \(A\) contributes at most one dimension to \(U^J\).
+
+Since \(\dim U^J\ge r\), there exist \(r\) distinct \(H_0\)-orbits
+\(O_1,\dots,O_r\subseteq A\). Choose a representative \(x_i\in O_i\) for each
+\(i\) and set \(X=\{x_1,\dots,x_r\}\). Because \(D\) acts trivially on \(A\),
+we have \(|D|\le 2^{N-|A|}\) and therefore
+\[
+[G:J]=[H:H_0]\,\frac{2^N}{|D|}\ge[H:H_0]\,2^{|A|}.
+\]
+On the other hand, the \(H_0\)-orbit of the ordered \(r\)-tuple
+\((x_1,\dots,x_r)\) has size at most \(\prod_{i=1}^r|O_i|\), so
+\([H_0:(H_0)_{(X)}]\le\prod_{i=1}^r|O_i|\). Using \(m\le2^{m-1}\) for every
+positive integer \(m\), we obtain
+\begin{align*}
+2^r[H:H_{(X)}]&\le 2^r[H:(H_0)_{(X)}]
+=2^r[H:H_0][H_0:(H_0)_{(X)}]\\
+&\le 2^r[H:H_0]\prod_{i=1}^r|O_i|
+\le [H:H_0]\,2^{\sum_{i=1}^r|O_i|}
+\le [H:H_0]\,2^{|A|}\le[G:J].
+\end{align*}
+Conversely, for any subset \(X\subseteq\Omega\) of cardinality \(r\), the
+subgroup \(J_X=C_2^{\Omega\setminus X}\rtimes H_{(X)}\) has index
+\(2^r[H:H_{(X)}]\) in \(G\) and fixes each \(e_x\) with \(x\in X\) (for \(r=0\),
+take \(J_\emptyset=G\)). This proves equality and attainment.
+\end{proof}
+
+\begin{remark}\label{rem:blocks}
+For \(J_X=C_2^{\Omega\setminus X}\rtimes H_{(X)}\), the free sign changes on
+\(\Omega\setminus X\) force \(U^{J_X}=\operatorname{span}\{e_x:x\in X\}\), so
+the invariant dimension is exactly \(r\). Moreover, if
+\(\Omega=\Omega_1\sqcup\dots\sqcup\Omega_t\) is a partition into
+\(H\)-invariant blocks with corresponding decomposition
+\(U=U_1\oplus\dots\oplus U_t\), the same proof applies to prescribed invariant
+dimensions \(\dim U_j^{G_L}\ge r_j\) (\(1\le j\le t\)): selecting \(r_j\)
+distinct \(H_0\)-orbits inside \(A\cap\Omega_j\) yields the exact minimum
+\[
+\min\Bigl\{2^{\sum r_j}[H:H_{(X)}]:|X\cap\Omega_j|=r_j\text{ for all }j\Bigr\}.
+\]
 \end{remark}
 
 \begin{corollary}[Galois fields cannot compress an irreducible layer]\label{cor:galois}
-Suppose $H$ is transitive and $L/k$ is finite Galois. If $U^{G_L}\ne0$, then $P\subseteq L$ and $[L:k]\ge2^N|H|$.
+Suppose \(H\) acts transitively on \(\Omega\) and \(L/k\) is a finite Galois
+extension. If \(U^{G_L}\ne0\), then \(P\subseteq L\) and \([L:k]\ge2^N|H|\).
 \end{corollary}
+
 \begin{proof}
-The full independent sign characters have distinct one-dimensional eigenspaces and transitivity permutes them; hence $U$ is absolutely irreducible. For a normal subgroup $G_L$, its invariant subspace is $G_k$-stable, so nonzero invariants imply all of $U$ is invariant. The signed-permutation action is faithful, implying $G_L$ maps trivially into $G$ and $L$ contains $P$.
+The \(N\) coordinate sign characters of \(C_2^\Omega\) are pairwise distinct
+and permuted transitively by \(H\), so \(U\) is an absolutely irreducible
+\(G\)-representation. Because \(L/k\) is Galois, \(U^{G_L}\) is a
+\(G_k\)-stable subspace of \(U\); if it is nonzero, then \(U^{G_L}=U\). Since
+\(G\) acts faithfully on \(U\), \(G_L\) maps trivially to \(G\), so
+\(P\subseteq L\).
 \end{proof}
 
-\section{The path group and stabilizer sizes}
-Write $N=3^n$, $n\ge1$, and $\Omega=\Z/3^n\Z$. The source tower and Packets 01--03 identify the faithful path group as the transformations
+\section{The congruence-Borel path group and stabilizer sizes}\label{sec:path-group}
+Fix an integer \(n\ge1\), put \(N=3^n\), and set \(\Omega=\Z/3^n\Z\). Let
+\(H_n\) be the group of permutations of \(\Omega\) given by fractional linear
+transformations
 \begin{equation}\label{eq:action}
- x\longmapsto\frac{c+dx}{1+3bx}\pmod{3^n},\quad
- c\bmod3^n,\quad d\in(\Z/3^n\Z)^\times,\quad b\bmod3^{n-1}.
+x\longmapsto\frac{c+dx}{1+3bx}\pmod{3^n},
+\qquad c\in\Z/3^n\Z,\quad d\in(\Z/3^n\Z)^\times,\quad b\in\Z/3^{n-1}\Z.
 \end{equation}
-These parameters are distinct transformations, by comparison at $0,1,-1$ (the kernel of the action of the Borel preimage). In particular $|H_n|=2\cdot3^{3n-2}$. We calculate the least index of the pointwise stabilizer of $r$ coordinates. A singleton has index $N$ by transitivity. For $r\ge2$, translating one point to $0$ preserves stabilizer size.
+This is the faithful image of the level-\(3^n\) Borel congruence subgroup
+acting on the affine line \(\Z/3^n\Z\), arising as the path permutation group
+of a \(3\)-isogeny tower~\cite{Tower}: each map \eqref{eq:action} is the
+fractional linear action of the projective matrix
+\(\bigl(\begin{smallmatrix}d&c\\3b&1\end{smallmatrix}\bigr)\in\mathrm{PGL}_2(\Z/3^n\Z)\),
+whose set of matrices with lower-left entry divisible by \(3\) and unit
+determinant is closed under multiplication and inversion (rescaling the
+lower-right unit to \(1\)). Different triples \((c,d,b)\) induce distinct
+permutations of \(\Omega\): evaluating \(f(x)=(c+dx)/(1+3bx)\) at \(x=0\)
+recovers \(c\bmod3^n\), leaving
+\[
+f(x)-c=\frac{d'x}{1+3bx},\qquad d'=d-3bc\in(\Z/3^n\Z)^\times.
+\]
+Evaluating \(f(x)-c\) at \(x=1\) and \(x=-1\) gives the units
+\(u_+=d'(1+3b)^{-1}\) and \(u_-=-d'(1-3b)^{-1}\), whence
+\(u_+^{-1}-u_-^{-1}=2(d')^{-1}\) and \(u_+^{-1}+u_-^{-1}=6b(d')^{-1}\); since
+\(2\in(\Z/3^n\Z)^\times\), this uniquely determines \(d'\bmod3^n\),
+\(3b\bmod3^n\), and \(d=d'+3bc\bmod3^n\). Thus
+\(|H_n|=3^n\cdot(2\cdot3^{n-1})\cdot3^{n-1}=2\cdot3^{3n-2}\).
 
-Use the truncated valuation $v(y)=\min(v_3(y),n)$, with $v(0)=n$. Given a subset $X$ containing $0$ and a nonzero point, choose $x\in X$ of smallest valuation $a$, and write $s=n-a$. Thus $1\le s\le n$, and $X$ is contained in the subgroup of multiples of $3^a$ of size $3^s$. Define
+We compute the pointwise stabilizer index \([H_n:(H_n)_{(X)}]\) for every
+nonempty subset \(X\subseteq\Omega\). A singleton has stabilizer index
+\(N=3^n\) by transitivity. For \(|X|\ge2\), applying a translation
+\(x\mapsto x-x_0\) preserves the stabilizer index, so we assume \(0\in X\).
+Define the truncated \(3\)-adic valuation \(v(y)=\min(v_3(y),n)\) with
+\(v(0)=n\). Choose \(x\in X\setminus\{0\}\) minimizing \(v(x)\), set
+\(a=v(x)\), and put \(s=n-a\). Then \(1\le s\le n\), and every \(y\in X\)
+satisfies \(v(y)\ge a\), so \(X\) lies in the subgroup \(3^a\Z/3^n\Z\) of size
+\(3^s\). Define
 \begin{equation}\label{eq:B}
- B=\max\left(\{0\}\cup\{n-1-v(y)-v(x-y):y\in X\setminus\{0,x\}\}\right).
+B=\max\bigl(\{0\}\cup\{n-1-v(y)-v(x-y):y\in X\setminus\{0,x\}\}\bigr).
 \end{equation}
-\begin{lemma}[Stabilizer determined by at most three points]\label{lem:stabilizer}
-With the above definitions,
+
+\begin{lemma}[stabilizers determined by at most three points]\label{lem:stabilizer}
+Let \(X\subseteq\Omega\) contain \(0\) and at least one nonzero element, let
+\(x\in X\setminus\{0\}\) minimize \(v(x)\), and set \(s=n-v(x)\) and \(B\) as
+in \eqref{eq:B}. Then
 \[
- |(H_n)_{(X)}|=3^{n-s}\,3^{n-1-B},\qquad
- [H_n:(H_n)_{(X)}]=2\cdot3^{n+s+B-1}.
+|(H_n)_{(X)}|=3^{2n-1-s-B},\qquad [H_n:(H_n)_{(X)}]=2\cdot3^{n+s+B-1}.
 \]
-Moreover $X$ has a subset of at most three points with the same pointwise stabilizer.
+In particular, \(X\) contains a subset of at most three points having the same
+pointwise stabilizer in \(H_n\).
 \end{lemma}
+
 \begin{proof}
-Fixing $0$ forces $c=0$. For $y\ne0$, the condition of fixing $y$ is $(d-1)y=3by^2$ modulo $3^n$, or
+A transformation \eqref{eq:action} fixes \(0\) if and only if \(c\equiv0\pmod{3^n}\).
+For \(y\ne0\), fixing \(y\) is equivalent to \((d-1)y\equiv3by^2\pmod{3^n}\),
+that is,
 \[
- d-1\equiv3by\pmod{3^{n-v(y)}}.
+d-1\equiv3by\pmod{3^{n-v(y)}}.
 \]
-Fixing $x$ imposes the strongest modulus on $d$, namely $3^s$. Once imposed, fixing any remaining $y$ is equivalent to $3b(x-y)\equiv0\bmod3^{n-v(y)}$. These requirements say exactly that $b$ is divisible by $3^B$. The number of choices of $b$ is $3^{n-1-B}$ and each has $3^{n-s}$ compatible choices of $d$; all are units as $d\equiv1\bmod3$. This proves the count. If $B>0$ choose a point $y$ attaining the maximum; then $0,x,y$ impose every requirement. If $B=0$ only $0,x$ are needed.
+For \(y=x\), this determines \(d\bmod3^s\) uniquely in terms of \(b\) as
+\(d\equiv1+3bx\pmod{3^s}\). Because \(v(y)\ge v(x)\) for every \(y\in X\), we
+have \(n-v(y)\le s\), so substituting \(d-1\equiv3bx\pmod{3^{n-v(y)}}\) turns
+the condition at each remaining \(y\in X\setminus\{0,x\}\) into
+\[
+3b(x-y)\equiv0\pmod{3^{n-v(y)}},
+\]
+equivalently \(v_3(b)\ge n-1-v(y)-v(x-y)\) (taking \(v_3(b)\) to be the
+\(3\)-adic valuation of any integer lift of \(b\in\Z/3^{n-1}\Z\)). Since
+\(B\le n-1\), these
+inequalities hold simultaneously if and only if \(3^B\mid b\). There are
+\(3^{n-1-B}\) choices of \(b\in\Z/3^{n-1}\Z\) divisible by \(3^B\), and for
+each such \(b\) there are \(3^{n-s}\) lifts \(d\in\Z/3^n\Z\) of
+\(1+3bx\bmod3^s\) (every lift satisfies \(d\equiv1\pmod3\) and is therefore a
+unit). Hence \(|(H_n)_{(X)}|=3^{n-s}\cdot3^{n-1-B}\) and
+\([H_n:(H_n)_{(X)}]=|H_n|/|(H_n)_{(X)}|=2\cdot3^{n+s+B-1}\). If \(B>0\),
+choosing \(y\in X\setminus\{0,x\}\) attaining the maximum in \eqref{eq:B}
+gives \((H_n)_{(\{0,x,y\})}=(H_n)_{(X)}\); if \(B=0\), then
+\((H_n)_{(\{0,x\})}=(H_n)_{(X)}\).
 \end{proof}
 
-\section{Optimize over the geometry of coordinate subsets}
-For a fixed $s$, take any $x$ with $v(x)=a=n-s$. For a proposed upper bound $B\ge0$, the coordinates that may join $0,x$ without increasing $B$ are exactly those $y$ with
+\section{Capacity minimization and the closed formula}\label{sec:formula}
+Fix \(1\le s\le n\), set \(a=n-s\), and choose \(x\in\Omega\) with \(v(x)=a\).
+For \(0\le B\le n-1\), let \(C_n(s,B)\) be the number of elements
+\(y\in\Omega\) satisfying
 \[
- v(y)\ge a,\qquad v(y)+v(x-y)\ge n-1-B.
+v(y)\ge a\qquad\text{and}\qquad v(y)+v(x-y)\ge n-1-B.
 \]
-Call their number $C_n(s,B)$. All such coordinates may be used simultaneously, since these inequalities are individual conditions from Lemma~\ref{lem:stabilizer}.
-\begin{lemma}[Exact capacity]\label{lem:capacity}
-For $1\le s\le n$ and $0\le B\le n-1$,
+By Lemma~\ref{lem:stabilizer}, these are precisely the coordinates that may be
+adjoined to \(\{0,x\}\) without increasing \(B\) (and both \(0\) and \(x\)
+satisfy the inequalities).
+
+\begin{lemma}[exact capacity]\label{lem:capacity}
+For \(1\le s\le n\) and \(0\le B\le n-1\),
 \[
- C_n(s,B)=\begin{cases}
- 3^s,& B\ge2s-n-1,\\
- 2\cdot3^{n-s+1+B},& B<2s-n-1.
- \end{cases}
+C_n(s,B)=\begin{cases}
+3^s,& B\ge 2s-n-1,\\
+2\cdot3^{n-s+1+B},& B<2s-n-1.
+\end{cases}
 \]
 \end{lemma}
+
 \begin{proof}
-If $n-1-B\le2a$, every multiple of $3^a$ works, since both valuations are at least $a$. If $n-1-B>2a$, then among the two valuations at least one equals $a$: both cannot exceed $a$ because $x$ has valuation $a$. Hence the other must be at least $n-1-B-a=s-1-B$, which is strictly greater than $a$. Equivalently $y$ lies in one of the disjoint balls of residues congruent to $0$ or to $x$ modulo $3^{s-1-B}$. Each contains $3^{n-s+1+B}$ elements, yielding the second expression. The description also includes $0$ and $x$ themselves.
+Since \(a=n-s\), the threshold \(n-1-B\le2a\) is equivalent to
+\(B\ge2s-n-1\). In that range, every \(y\in3^a\Z/3^n\Z\) satisfies both
+\(v(y)\ge a\) and \(v(x-y)\ge a\), hence \(v(y)+v(x-y)\ge2a\ge n-1-B\), giving
+\(C_n(s,B)=3^s\).
+
+Now suppose \(B<2s-n-1\), so \(n-1-B>2a\). For any \(y\) with \(v(y)\ge a\),
+we cannot have both \(v(y)>a\) and \(v(x-y)>a\) since \(v(x)=a\). Thus
+\(\min(v(y),v(x-y))=a\), and the condition \(v(y)+v(x-y)\ge n-1-B\) holds if
+and only if \(\max(v(y),v(x-y))\ge n-1-B-a=s-1-B>a\). Equivalently, \(y\) lies
+in one of the two disjoint residue classes \(0\bmod3^{s-1-B}\) or
+\(x\bmod3^{s-1-B}\) in \(\Z/3^n\Z\). Each class has cardinality
+\(3^{n-(s-1-B)}=3^{n-s+1+B}\), yielding \(C_n(s,B)=2\cdot3^{n-s+1+B}\).
 \end{proof}
 
-\begin{theorem}[Closed formula for the exact minimum]\label{thm:formula}
-For $2\le r\le3^n$ define
+\begin{theorem}[closed formula for the exact minimum]\label{thm:formula}
+For \(2\le r\le3^n\), set
 \[
- s=\lceil\log_3 r\rceil,\qquad
- \epsilon=\begin{cases}1,&r\le2\cdot3^{s-1},\\0,&r>2\cdot3^{s-1},\end{cases}
- \qquad B=\max(0,2s-n-1-\epsilon).
+s=\lceil\log_3 r\rceil,\qquad
+\epsilon=\begin{cases}1,& r\le 2\cdot3^{s-1},\\ 0,& r>2\cdot3^{s-1},\end{cases}
+\qquad B=\max(0,2s-n-1-\epsilon).
 \]
-The minimum of $[H_n:(H_n)_{(X)}]$ over $r$-element subsets is $2\cdot3^{n+s+B-1}$. For the full signed layer, therefore,
-\begin{equation}\boxed{m_n(r)=2^{r+1}3^{n+s-1+\max(0,2s-n-1-\epsilon)}}.\label{eq:formula}\end{equation}
-Also $m_n(0)=1$ and $m_n(1)=2\cdot3^n$.
+Then the minimum of \([H_n:(H_n)_{(X)}]\) over all \(r\)-element subsets
+\(X\subseteq\Z/3^n\Z\) is \(2\cdot3^{n+s+B-1}\). Consequently, for the full
+signed-permutation group \(C_2^{\Z/3^n\Z}\rtimes H_n\), the minimum extension
+degree realizing at least \(r\) invariant dimensions is
+\begin{equation}\label{eq:formula}
+m_n(r)=2^{r+1}3^{n+s-1+\max(0,2s-n-1-\epsilon)}
+\qquad(2\le r\le 3^n),
+\end{equation}
+together with \(m_n(0)=1\) and \(m_n(1)=2\cdot3^n\).
 \end{theorem}
+
 \begin{proof}
-Set $s_0=\lceil\log_3 r\rceil$. Every admissible subset has $s\ge s_0$. For each such $s$ the least permissible $B$ with capacity at least $r$ is, by Lemma~\ref{lem:capacity},
+Let \(s_0=\lceil\log_3 r\rceil\). Any \(r\)-element subset \(X\) containing
+\(0\) lies in \(3^{n-s}\Z/3^n\Z\) of size \(3^s\), so \(s\ge s_0\). For a
+fixed \(s\ge s_0\), Lemma~\ref{lem:capacity} shows that the least integer
+\(B\ge0\) with \(C_n(s,B)\ge r\) is
 \[
- B_{\min}(s)=\max\bigl(0,\min(2s-n-1,\lceil\log_3(r/2)\rceil-n+s-1)\bigr).
+B_{\min}(s)=\max\bigl(0,\min(2s-n-1,\,\lceil\log_3(r/2)\rceil-n+s-1)\bigr),
 \]
-Indeed one can either meet the full-ball threshold or obtain the required cardinality from the two-ball expression. If the latter threshold lies in the full-ball range it does not lower the minimum. Both arguments of the inner minimum are nondecreasing in $s$, so $s+B_{\min}(s)$ is minimized at $s=s_0$. For this choice, $3^{s_0-1}<r\le3^{s_0}$, and $\lceil\log_3(r/2)\rceil$ equals $s_0-1$ for $r\le2\cdot3^{s_0-1}$ and $s_0$ otherwise. This gives the displayed $B$. The capacity description proves attainability: take $x=3^{n-s_0}$, include $0,x$ and any other $r-2$ admissible coordinates in the full ball or union of two balls. The resulting $B$ cannot be lower than the already proved optimum. Lemma~\ref{lem:stabilizer} yields the index and Theorem~\ref{thm:general} multiplies it by $2^r$. The singleton and zero cases follow directly from Theorem~\ref{thm:general}.
+since \(C_n(s,B)\ge r\) holds either when \(B\ge2s-n-1\) (where
+\(C_n(s,B)=3^s\ge r\)) or when \(B<2s-n-1\) and
+\(2\cdot3^{n-s+1+B}\ge r\). Both terms inside the minimum are nondecreasing in
+\(s\), so \(s+B_{\min}(s)\) is minimized at \(s=s_0\). Since
+\(3^{s_0-1}<r\le3^{s_0}\), we have \(\lceil\log_3(r/2)\rceil=s_0-1\) when
+\(r\le2\cdot3^{s_0-1}\) and \(\lceil\log_3(r/2)\rceil=s_0\) otherwise; in both
+cases \(\lceil\log_3(r/2)\rceil-n+s_0-1=2s_0-n-1-\epsilon\le2s_0-n-1\), giving
+\(B_{\min}(s_0)=\max(0,2s_0-n-1-\epsilon)\).
+
+To attain this minimum, take \(x=3^{n-s_0}\) and choose \(X\) to consist of
+\(0\), \(x\), and any \(r-2\) further elements of the capacity set for
+\((s_0,B_{\min}(s_0))\) (either inside the single ball \(3^{n-s_0}\Z/3^n\Z\)
+when \(B_{\min}(s_0)\ge2s_0-n-1\), or inside the union of the two balls
+\(0\) and \(x\bmod3^{s_0-1-B_{\min}(s_0)}\)). Its constraint parameter is at
+most \(B_{\min}(s_0)\), hence equal to it by optimality. Applying
+Lemma~\ref{lem:stabilizer} and Theorem~\ref{thm:general} yields
+\eqref{eq:formula}; the cases \(r=0,1\) follow directly from
+Theorem~\ref{thm:general}.
 \end{proof}
 
-\section{Concrete optimal number fields}
-For a fully separated layer, let $K_v$ be the path field at a coordinate $v$, and $\Delta_v$ its transport squareclass. The associated field
-\[
- F_v=K_v(\sqrt{\Delta_v})
-\]
-is the fixed field of the stabilizer of the signed coordinate vector $e_v$: its stabilizer must fix the path and act trivially on the sign. The Galois closure of the full layer has group $C_2^{3^n}\rtimes H_n$ by Packet 02. For a set $X$ of coordinates the compositum $L_X=\prod_{v\in X}F_v$ (compositum, not a direct product) corresponds to intersecting these stabilizers, namely $J_X$. Thus the minimizing subset described in Theorem~\ref{thm:formula} gives an explicit field of degree $m_n(r)$. This field construction is intrinsic to the path labeling; one need not compute a primitive element of the enormous Galois extension.
+\section{Explicit optimal number fields and conditional Selmer bounds}\label{sec:fields}
+Suppose \(P/k\) is a finite Galois extension with group
+\(G=C_2^{\Omega}\rtimes H_n\) realizing the standard \(\Q\)-rational
+signed-permutation layer \(U_n\) over \(\Omega=\Z/3^n\Z\). For each
+\(v\in\Omega\), let \(K_v\) be the fixed field of
+\(C_2^\Omega\rtimes(H_n)_v\le G\) (the path field at \(v\)) and let
+\(F_v=K_v(\sqrt{\Delta_v})\) be the quadratic extension cut out by the
+\(v\)-th sign character, so \(F_v\) is the fixed field of the stabilizer of the
+signed basis vector \(e_v\). For any \(r\)-element subset \(X\subseteq\Omega\),
+the compositum \(L_X=\prod_{v\in X}F_v\) inside \(P\) has Galois stabilizer
+\(J_X=C_2^{\Omega\setminus X}\rtimes(H_n)_{(X)}\). Choosing \(X\) as in
+Theorem~\ref{thm:formula} produces an explicit number field \(L_X/k\) of exact
+degree \(m_n(r)\) realizing \(r\) invariant dimensions in \(U_n\), without
+computing a primitive element of the full splitting field \(P\).
+Table~\ref{tab:degrees} lists representative values.
 
-\begin{table}[ht]\centering\small
-\begin{tabular}{@{}rrrll@{}}\toprule
-$n$ & $r$ & $s$ & minimum degree & field description\\\midrule
-3 &1&--&$54$& one signed path\\
-3 &2&1&$216$& two coordinates in a ball of size 3\\
-3 &3&1&$432$& full ball of size 3\\
-3 &4&2&$2{,}592$& four coordinates in a ball of size 9\\
-3 &9&2&$82{,}944$& full ball of size 9\\
-3 &10&3&$1{,}492{,}992$& two smaller balls\\
-3 &27&3&$587{,}068{,}342{,}272$& full layer\\
-6 &10&3&$2^{11}3^8$& one ball of size 27\\
-20 &10&3&$2^{11}3^{22}$& one ball of size 27\\\bottomrule\end{tabular}
-\caption{Examples of exact degree minima for the specified layer, irrespective of geometric realization. In the final two rows $B=0$. The complete CSV includes every $r$ through depth six.}\label{tab:degrees}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrll@{}}
+\toprule
+\(n\) & \(r\) & \(s\) & minimum degree \(m_n(r)\) & minimizing coordinate set \(X\)\\
+\midrule
+3 & 1 & --- & \(54\) & one signed path\\
+3 & 2 & 1 & \(216\) & two coordinates in a ball of size \(3\)\\
+3 & 3 & 1 & \(432\) & full ball of size \(3\)\\
+3 & 4 & 2 & \(2{,}592\) & four coordinates in a ball of size \(9\)\\
+3 & 9 & 2 & \(82{,}944\) & full ball of size \(9\)\\
+3 & 10 & 3 & \(1{,}492{,}992\) & union of two smaller balls\\
+3 & 27 & 3 & \(587{,}068{,}342{,}272\) & full layer (equals \([P:k]\))\\
+6 & 10 & 3 & \(2^{11}3^8\) & ten coordinates in a ball of size \(27\) (\(B=0\))\\
+20 & 10 & 3 & \(2^{11}3^{22}\) & ten coordinates in a ball of size \(27\) (\(B=0\))\\
+\bottomrule
+\end{tabular}
+\caption{Exact degree minima \(m_n(r)\) for the full signed-permutation layer
+\(U_n\) of \(C_2^{\Z/3^n\Z}\rtimes H_n\). By Corollary~\ref{cor:galois}, any
+Galois extension realizing even \(r=1\) invariant dimension at \(n=3\) has
+degree at least \(587{,}068{,}342{,}272\).}
+\label{tab:degrees}
 \end{table}
 
-\subsection{Selmer consequences}
-Let $V=\Sym^5(T_7(E)\otimes\Q_7)(-2)$ for $E=176\mathrm{c}2$. The source tower and Packet 03, with their identified geometric detector inputs, give an injective $G_\Q$-equivariant map from the signed forward layer $U_n\otimes\Q_7$ into $\mathcal S_7=\varinjlim_L\Hf(L,V)$ for $3\mid n$ or $20\mid n$. Packet 02 supplies full arithmetic separation at all depths. The two source Fano seeds additionally give two independent rational classes over $\Q$ at coefficient seven. Their trivial representations are disjoint from the nontrivial signed layer. For any number field $L$, rational restriction identifies $\mathcal S_7^{G_L}$ with $\Hf(L,V)$, by finite Galois descent and local compatibility of the finite conditions (Packet 01).
-\begin{corollary}[Exact realization degree, conditional rank lower bound]\label{cor:rank}
-Under the source geometric inputs, for a certified forward depth $n$ and any $0\le r\le3^n$ there is a number field $L$ with
+\subsection{Conditional Selmer rank lower bounds}
+Let \(E/\Q\) be the elliptic curve \(176\mathrm{c}2\) and
+\(V=\Sym^5(T_7(E)\otimes\Q_7)(-2)\). In~\cite{FanoSelmer}, two rational
+Fano-surface cycles on \(E^5\) span a \(2\)-dimensional subspace of
+\(\Hf(\Q,V)\). Pulling back along a \(3\)-isogeny tower and separating
+pullbacks by quadratic twists~\cite{Tower} (compare the \(2\)-isogeny tower
+method of~\cite{ShnidmanSweeting} for \(E^3\)) motivates the following
+conditional corollary.
+
+\begin{corollary}[exact layer realization degree, conditional Selmer bound]\label{cor:rank}
+Suppose at depth \(n\ge1\) that \(G_\Q\) acts on \(U_n\otimes\Q_7\) through a
+Galois extension \(P/\Q\) with full Galois group
+\(\Gal(P/\Q)\cong C_2^{\Z/3^n\Z}\rtimes H_n\), that \(U_n\otimes\Q_7\) embeds
+\(G_\Q\)-equivariantly into \(\mathcal S_7=\varinjlim_L \Hf(L,V)\), and that
+for every finite extension \(L/\Q\) restriction identifies \(\mathcal S_7^{G_L}\)
+with \(\Hf(L,V)\). Then for every \(0\le r\le3^n\) there exists a number field
+\(L/\Q\) with
 \[
- [L:\Q]=m_n(r),\qquad \dim_{\Q_7}\Hf(L,V)\ge r+2.
+[L:\Q]=m_n(r),\qquad \dim_{\Q_7}\Hf(L,V)\ge r+2.
 \]
-No field of smaller degree realizes $r$ independent dimensions \emph{from the specified layer} $U_n$. The same group-theoretic degree formula applies to every separately certified reverse layer, using its corresponding coefficient prime, but with no automatic two-seed contribution at coefficient $29$.
+No finite extension of smaller degree realizes \(r\) independent dimensions
+inside the specified layer \(U_n\otimes\Q_7\).
 \end{corollary}
+
 \begin{proof}
-Take the optimal coordinate compositum $L_X$; the invariant subspace of its layer is exactly $r$-dimensional by Theorem~\ref{thm:general}. The two independent rational seed classes restrict injectively and remain independent of the irreducible layer. Apply Selmer descent. Minimality concerns the finite-dimensional subrepresentation only, not the entire Selmer group or even the sum of all constructed layers.
+Let \(L=L_X\) be the optimal coordinate compositum of Theorem~\ref{thm:formula},
+so \([L:\Q]=m_n(r)\) and \(\dim_{\Q_7}(U_n\otimes\Q_7)^{G_L}=r\). Because
+\(G_\Q\twoheadrightarrow C_2^{\Z/3^n\Z}\rtimes H_n\), the representation
+\(U_n\otimes\Q_7\) is irreducible and nontrivial (Corollary~\ref{cor:galois}),
+so it meets the \(2\)-dimensional trivial \(G_\Q\)-subspace \(\Hf(\Q,V)\)
+of~\cite{FanoSelmer} trivially inside \(\mathcal S_7\). Taking
+\(G_L\)-invariants gives \(\dim_{\Q_7}\Hf(L,V)\ge r+2\). Minimality for the
+subrepresentation \(U_n\otimes\Q_7\) is Theorem~\ref{thm:general}.
 \end{proof}
 
-\begin{corollary}[A uniform degree bound for prescribed constructed rank]\label{cor:asym}
-For every integer $r\ge2$ there is a finite extension $L/\Q$, with solvable normal closure, such that
-\[
- [L:\Q]<4374\,2^r r^3,\qquad \dim_{\Q_7}\Hf(L,V)\ge r+2,
-\]
-conditional on the original tower detector and the two independent seed classes.
-\end{corollary}
-\begin{proof}
-Choose the least positive multiple of three $n$ with $3^n\ge r$; then $3^n<27r$. Theorem~\ref{thm:general} gives $m_n(r)\le2^r|H_n|=2^r(2/9)(3^n)^3$. Substitute the inequality and use Corollary~\ref{cor:rank}. The normal closure is contained in the solvable signed-layer field.
-\end{proof}
-This bound makes the extension degree depend exponentially on the number of desired classes, rather than exponentially on the entire (possibly much larger) layer. For small $r$ relative to $n$, the exact formula is substantially sharper than even this bound. The optimization may be strengthened by mixing coordinates from different depths, but full cumulative independence at all depths is not assumed here. The uniform lower bound concerns rank growth over a family of non-Galois fields; by Corollary~\ref{cor:galois}, minimizing among Galois fields is a different problem.
+\begin{remark}[scope of minimality]\label{rem:scope}
+Theorem~\ref{thm:general} and Corollary~\ref{cor:rank} minimize the extension
+degree required to realize \(r\) invariant dimensions inside the
+\emph{specified} signed-permutation representation \(U_n\), not the least
+degree of a number field over which the \emph{entire} Bloch--Kato Selmer group
+\(\Hf(L,V)\) has rank at least \(r+2\). Independent classes from other
+representations, mixed depths, or new geometric constructions may produce
+higher total Selmer rank over smaller fields.
+\end{remark}
 
-\section{Two-sided field optimization}
-Packet 03 establishes, at every odd depth $n$, full joint squareclass independence for the two orientations. Its joint group is $C_2^{\Omega^+\sqcup\Omega^-}\rtimes\widehat H_n$, where $\widehat H_n$ is transitive on pairs in $\Omega^+\times\Omega^-$, and each set has size $3^n$. The two individual modules are nonisomorphic, even after scalar extension.
-\begin{theorem}[Exact degree for a pair of classes]\label{thm:pair}
-At odd $n$, the minimum degree of an extension realizing at least one invariant dimension from each orientation is
+\begin{corollary}[uniform degree bound along periodic depths]\label{cor:asym}
+Suppose the hypotheses of Corollary~\ref{cor:rank} hold for every positive
+multiple \(n\) of \(3\). Then for every integer \(r\ge2\) there exists a finite
+extension \(L/\Q\) with solvable normal closure such that
 \[
- \boxed{4\cdot3^{2n}}.
+[L:\Q]<4374\,2^r r^3,\qquad \dim_{\Q_7}\Hf(L,V)\ge r+2.
 \]
-It is attained by the compositum of any one forward and one reverse signed coordinate field.
+\end{corollary}
+
+\begin{proof}
+Choose the least positive multiple \(n\) of \(3\) with \(3^n\ge r\), so
+\(3^n<27r\). By Theorem~\ref{thm:general} and \(|H_n|=2\cdot3^{3n-2}\),
+\[
+m_n(r)\le 2^r|H_n|=\frac{2}{9}\,2^r(3^n)^3<\frac{2}{9}\cdot27^3\,2^r r^3=4374\,2^r r^3.
+\]
+The normal closure of \(L_X\) lies inside the splitting field of
+\(C_2^{\Z/3^n\Z}\rtimes H_n\), which is solvable since \(H_n\) has order
+\(2\cdot3^{3n-2}\). Corollary~\ref{cor:rank} gives the rank bound.
+\end{proof}
+
+\section{Two-sided block optimization}\label{sec:two-sided}
+In a two-sided isogeny tower, forward and reverse paths yield two disjoint
+coordinate sets \(\Omega^+\) and \(\Omega^-\) of size \(3^n\). The block form
+of Theorem~\ref{thm:general} (Remark~\ref{rem:blocks}) gives an immediate exact
+minimum whenever the joint permutation group is transitive on pairs.
+
+\begin{theorem}[exact degree for one dimension per block]\label{thm:pair}
+Let \(P/k\) be a finite Galois extension with group
+\(G=C_2^{\Omega^+\sqcup\Omega^-}\rtimes\widehat H\), where
+\(|\Omega^+|=|\Omega^-|=3^n\) and \(\widehat H\) acts faithfully on
+\(\Omega^+\sqcup\Omega^-\), preserves \(\Omega^+\) and \(\Omega^-\), and acts
+transitively on \(\Omega^+\times\Omega^-\). Let \(U=U^+\oplus U^-\) be the
+corresponding decomposition of the standard signed-permutation representation.
+Then the minimum of \([L:k]\) over all finite extensions \(L/k\) satisfying
+\(\dim(U^+)^{G_L}\ge1\) and \(\dim(U^-)^{G_L}\ge1\) is
+\[
+4\cdot 3^{2n},
+\]
+attained by the compositum of any one signed coordinate field from \(\Omega^+\)
+and any one from \(\Omega^-\).
 \end{theorem}
+
 \begin{proof}
-Apply the block form of Theorem~\ref{thm:general} with $r_+=r_-=1$. The pointwise stabilizer of an ordered pair has index $3^{2n}$ by joint transitivity, independent of the choice of pair. Multiply by the two required signs, giving $4\cdot3^{2n}$. The stated compositum is its fixed field.
+Apply Remark~\ref{rem:blocks} with \(r_+=r_-=1\). Because \(\widehat H\) acts
+transitively on \(\Omega^+\times\Omega^-\), the pointwise stabilizer
+\(\widehat H_{(\{v^+,v^-\})}\) of any pair \((v^+,v^-)\in\Omega^+\times\Omega^-\)
+has index \(|\Omega^+\times\Omega^-|=3^{2n}\) in \(\widehat H\). Multiplying
+by \(2^{1+1}=4\) gives the minimum \(4\cdot3^{2n}\), attained by
+\(F_{v^+}F_{v^-}\).
 \end{proof}
-When $n$ is an odd multiple of three, Packet 03 realizes the corresponding two rational Griffiths representations, detected at coefficient primes $7$ and $29$, respectively. Thus two independent rational primitive Griffiths classes of these types can be realized over a common field of this degree, conditional on the geometric inputs. The distinct coefficient primes do not justify an additive bound on a single Selmer rank. For even depths the full joint sign kernel is not established and this exact two-sided optimality assertion is not made there.
 
-\section{Independent computational checks}
-The standard-library program \texttt{verify\_optimal.py} implements the closed formula and several separate finite enumerations. For $n=1,2,3,4$ it enumerates all path permutations fixing zero, computes their fixed-point masks, and intersects masks for all triples containing zero. Lemma~\ref{lem:stabilizer} proves that this exhausts the possible stabilizers after translation. It then recovers the minimum pointwise index for each possible cardinality by counting the coordinates fixed by each subgroup. No valuation formula is used by this enumerator. At $n\le2$, it additionally enumerates all subsets. At $n=1$, it constructs the complete signed group of order $48$, enumerates all $98$ subgroups, and evaluates their invariant dimensions by the average trace. The observed minima for $r=0,1,2,3$ are $1,6,24,48$. This directly tests the step from arbitrary subgroups to coordinate stabilizers, independently of the pointwise-stabilizer theorem.
+\begin{remark}
+When \(U^+\) and \(U^-\) realize primitive Griffiths classes detected at
+distinct coefficient primes (such as \(7\) and \(29\)), Theorem~\ref{thm:pair}
+still applies to the pair \((U^+\otimes\Q_7, U^-\otimes\Q_{29})\)—the proof of
+Theorem~\ref{thm:general} and Remark~\ref{rem:blocks} uses only characteristic
+different from \(2\) on each block—giving a common field of degree
+\(4\cdot3^{2n}\) over which both realizations have nonzero invariants. Distinct
+coefficient primes do not combine additively into a single \(\ell\)-adic Selmer
+rank bound.
+\end{remark}
 
-\begin{center}\small
-\begin{tabular}{@{}rrrr@{}}\toprule
-Depth & Coordinates & Stabilizers fixing $0$ & Ranks checked\\\midrule
-1&3&2&3\\
-2&9&5&9\\
-3&27&12&27\\
-4&81&33&81\\\bottomrule\end{tabular}
-\end{center}
-A separate search over possible capacities and values of $B$ checks $300$ transition-size cases through $n=10$. These are finite cross-checks; the proofs above, not extrapolation, give the formula for every $n,r$. The exact integer CSV includes every rank at $n\le6$. The code and output are bundled, with reproducible execution instructions and hashes. Neither this code nor the theorem computes the full Bloch--Kato rank, verifies the original cycle detector, or establishes literature priority. The group theorem itself holds over any characteristic-zero coefficient field and needs no arithmetic conjecture.
+\section{Computational checks and trust boundary}\label{sec:verification}
+All theorems in Sections~\ref{sec:general}--\ref{sec:two-sided} are proved in
+the text for all \(n\) and \(r\) over any characteristic-zero coefficient field,
+without reliance on computational extrapolation or arithmetic conjectures.
+As an independent finite cross-check, the standard-library Python script
+\texttt{verify\_optimal.py} implements the closed formula \eqref{eq:formula}
+alongside three separate enumerations:
+\begin{enumerate}
+\item For \(n=1,2,3,4\), it enumerates all permutations in \(H_n\) fixing \(0\)
+  directly from \eqref{eq:action} (without using valuation formulas), intersects
+  fixed-point bitmasks over all triples containing \(0\) (complete by
+  Lemma~\ref{lem:stabilizer}), and verifies agreement with \eqref{eq:formula}
+  for all \(120\) nonzero ranks across \(n=1,2,3,4\) (Table~\ref{tab:checks}).
+  For \(n=1,2\) it additionally exhausts every subset of \(\Omega\).
+\item For \(n=1\), it constructs the full order-\(48\) signed-permutation group
+  \(C_2^{\Z/3\Z}\rtimes H_1\), enumerates all \(98\) subgroups, computes each
+  subgroup's invariant dimension via the character average, and verifies that
+  the exact minima for \(r=0,1,2,3\) are \(1,6,24,48\) (histogram of invariant
+  dimensions: \(53,35,9,1\)). This tests Theorem~\ref{thm:general} directly
+  over all subgroups rather than coordinate stabilizers alone.
+\item Across \(300\) transition-size pairs \((n,r)\) through \(n=10\), it
+  independently minimizes \(2^{r+1}3^{n+s+B-1}\) over all valid \((s,B)\) from
+  Lemma~\ref{lem:capacity} and verifies exact integer agreement with
+  \eqref{eq:formula}.
+\end{enumerate}
 
-\begin{thebibliography}{9}\small
-\bibitem{tower} T. Rudd, \emph{Symmetric-fifth Griffiths tower}, source manuscript. \url{https://github.com/tavisrudd/sym5-griffiths-tower}.
-\bibitem{fano} T. Rudd, \emph{Symmetric-fifth Fano Selmer}, source manuscript. \url{https://github.com/tavisrudd/sym5-fano-selmer}.
-\bibitem{packet1} Research Packet 01, \emph{Selmer rank growth and simultaneous quadratic-twist nonvanishing in odd symmetric powers of elliptic curves}, companion draft, December 7, 2026.
-\bibitem{packet2} Research Packet 02, \emph{All-depth ramification and Kummer independence in a cubic isogeny tower}, companion draft, December 7, 2026.
-\bibitem{packet3} Research Packet 03, \emph{Multiple return detectors and two-sided Kummer independence in an elliptic isogeny tower}, companion draft, December 7, 2026.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Depth \(n\) & Coordinates \(3^n\) & Stabilizers fixing \(0\) & Nonzero ranks checked\\
+\midrule
+1 & 3 & 2 & 3\\
+2 & 9 & 5 & 9\\
+3 & 27 & 12 & 27\\
+4 & 81 & 33 & 81\\
+\bottomrule
+\end{tabular}
+\caption{Direct permutation-enumeration checks performed by
+\texttt{verify\_optimal.py}.}
+\label{tab:checks}
+\end{table}
+
+The complete table of exact integer minima for all \(1\le r\le 3^n\) (\(n\le6\))
+is recorded in \texttt{results/\allowbreak minima\_through\_n6.csv}, and the
+machine-readable check summary in \texttt{results/\allowbreak certificate.json}. The script
+\texttt{replay.sh} verifies \texttt{SHA256SUMS}, reruns
+\texttt{verify\_optimal.py} in a temporary directory, and compares all outputs
+byte for byte. Neither the abstract theorems nor the script verifies the
+geometric realization hypotheses of Corollary~\ref{cor:rank} or computes total
+Bloch--Kato Selmer ranks.
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, exact computation, verification, and
+manuscript drafting and revision. The author checked the resulting arguments,
+computations, code, and cited sources, reviewed and edited all AI-assisted
+material, and assumes responsibility for all content. Exact computations used
+Python.
+
+\begin{thebibliography}{9}
+\bibitem{FanoSelmer} T.~Rudd, \emph{Fano Surfaces of Cubic Threefolds and a
+  Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve},
+  December 2026, DOI
+  \href{https://doi.org/10.5281/zenodo.24802771}{10.5281/zenodo.24802771}.
+\bibitem{Tower} T.~Rudd, \emph{Symmetric-Fifth Griffiths Tower}, companion
+  manuscript, \url{https://github.com/tavisrudd/sym5-griffiths-tower}.
+\bibitem{ShnidmanSweeting} A.~Shnidman and N.~Sweeting, \emph{Nonvanishing of
+  modified diagonal classes via semistable reduction}, arXiv:2612.00336, 2026.
 \end{thebibliography}
 \end{document}

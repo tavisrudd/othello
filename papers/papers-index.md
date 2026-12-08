@@ -319,6 +319,13 @@ Its Shadow Sisters*
   `passages` identity rather than a separate release.
 
 
+## Arithmetic geometry track — cubic threefolds and symmetric-fifth Griffiths groups
+
+**`optimal-selmer-fields`** — *Optimal Fields for Signed-Permutation Selmer Representations*
+- *Lane:* `cubic-threefolds`.
+- *Status:* standalone LaTeX manuscript + PDF + Python standard-library verification bundle (`verify_optimal.py`, `replay.sh`, `SHA256SUMS`); literature audit and cold referee review completed in C1398.
+- *Owns:* exact coordinate-field minimality for full signed-permutation representations (`thm:general`), the Galois-field non-compression obstruction (`cor:galois`), the three-point stabilizer and exact capacity formula $m_n(r)$ for the congruence-Borel $3$-adic path group $H_n$ (`lem:stabilizer`, `lem:capacity`, `thm:formula`), the two-sided block minimum $4\cdot 3^{2n}$ (`thm:pair`), and conditional symmetric-fifth Selmer rank lower bounds (`cor:rank`, `cor:asym`, with the explicit R3 scope qualifier that minimality is for a specified representation, not the entire Selmer group).
+
 ## Engineering / methods track — unnumbered spin-off
 
 **— · `lean-proof-engineering-at-scale`** — Lean proof engineering for large generated-certificate

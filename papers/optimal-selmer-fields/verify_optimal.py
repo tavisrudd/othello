@@ -36,7 +36,7 @@ def pointwise_minima(n):
     # A translation lets us take 0 in any nonempty subset. Only c=0 fixes it.
     stabilizer=[P for P in group(n) if P[0]==0]
     H=2*3**(3*n-2)
-    assert len(stabilizer)==H//N
+    assert len(stabilizer)==H//N and len(set(stabilizer))==len(stabilizer)
     masks=[]
     for x in range(N):
         bits=0
