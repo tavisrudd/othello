@@ -2,70 +2,75 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
-**Clebsch portfolio:** part of the five-paper *Clebsch: Rigidity from Sparse
-Shadows* series. Related companions include *Exact Transversal Logical Groups
-of Quantum MDS--CSS Codes* and *Balanced Cuts of
-Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*. The shared
-progression is expository: this paper is logically independent of the other
+[**Open the manuscript (PDF) →**](clebsch_rigidity.pdf) · [Computational companion (PDF)](clebsch_rigidity_computational_companion.pdf) · [Verification guide](verification/README.md)
+
+## Summary
+
+For a six-arc *A* ⊂ PG(2, 11), its uncovered points are the projective
+deep-hole syndromes of the associated [6, 3, 4]₁₁ MDS code. The paper proves
+that this locus lies on a conic if and only if *A* is the Clebsch hexagon, in
+which case it is the entire conic. Nearest-codeword data therefore reconstruct
+the non-GRS code up to monomial equivalence, including its parity-check
+geometry and *A*₅ stabilizer.
+
+Coset-leader ambiguity then recovers a conference matrix *B* on six axes up to
+switching and global negation. Either representative satisfies *B*² = 5*I*,
+and its triangle products recover the support cubic and the integral order
+ℤ[*B*] ≃ ℤ[√5]. The proof combines a universal chord-defect identity with
+decoder ambiguity and the orbital pentagon. Uniformly, any *k*-arc whose
+uncovered locus is a nonsingular conic satisfies
+2*k* − 3 ≤ *q* ≤ (*k*(*k* − 1) + 3)/3, reducing each fixed-*k* existence
+problem to finitely many fields.
+
+## Clebsch portfolio
+
+Part of the five-paper *Clebsch: Rigidity from Sparse Shadows* series (Paper I).
+The progression is expository: this paper is logically independent of the other
 portfolio papers.
 
-The five numbered papers are: I, this rigidity paper; II, *Quadratic Trade
-Rigidity and Cubic Orientation in Conic Matching Quotients*; III, *Hitchin's
-Icosahedral Incidence Double Cover and Operator Realizations of the Clebsch
-Cubic*; IV, *Reconstructing
-PG(2,13), its conic, and polarity from the minimum words of a binary conic
-code*; and V, the culminating recognition and marked-round-trip paper.
+1. **I (this paper):** *Reconstructing the Clebsch Code from Its Deep-Hole
+   Syndrome Locus*
+2. **II:** *Quadratic Trade Rigidity and Cubic Orientation in Conic Matching
+   Quotients*
+3. **III:** *Hitchin's Icosahedral Incidence Double Cover and Operator
+   Realizations of the Clebsch Cubic*
+4. **IV:** *Reconstructing PG(2, 13), its conic, and polarity from the minimum
+   words of a binary conic code*
+5. **V:** Culminating recognition and marked-round-trip paper
 
-[Read the paper (PDF).](clebsch_rigidity.pdf)
+Related companions include *Exact Transversal Logical Groups of Quantum
+MDS–CSS Codes* and *Balanced Cuts of Conference Matrices: Squared-Spectrum
+Rigidity and Hermitian Holonomy*.
 
-For a six-arc \(A\subset\operatorname{PG}(2,11)\), its uncovered points are
-the projective deep-hole syndromes of the associated \([6,3,4]_{11}\) MDS
-code.  The paper proves that this locus lies on a conic exactly when \(A\) is
-the Clebsch hexagon; in that case it is the entire conic.  Thus
-nearest-codeword data reconstruct the non-GRS code up to monomial equivalence,
-including its parity-check geometry and \(A_5\) stabilizer.
+## Verification and formal companion
 
-Coset-leader ambiguity then recovers a conference matrix on six axes up to
-switching and global negation. Either representative satisfies \(B^2=5I\),
-and its triangle products recover the
-support cubic and the integral order \(\mathbb Z[B]\simeq\mathbb Z[\sqrt5]\).
-The proof combines a universal chord-defect identity with decoder ambiguity
-and the orbital pentagon.  Uniformly, any \(k\)-arc whose uncovered locus is a
-nonsingular conic satisfies
-\(2k-3\leq q\leq(k(k-1)+3)/3\), reducing each fixed-\(k\) existence problem
-to finitely many fields.
+The [`verification/`](verification/) directory holds the claim map, trust
+manifest, deterministic checker transcripts, validators, and unit tests. The
+commutant terminals are unconditional: the `finitegeom` library proves the
+reverse containment from explicit five-cycle and three-cycle commutation
+equations, while equivariance of the conference operator and integral descent
+are kernel-checked.
 
-Rebuild the manuscript and compare the tracked PDF with a deterministic build:
+The main paper's *q* = 11 orbit decomposition has an explicit two-generator
+finite certificate, independently checked by the formal gate and the
+paper-owned automorphism replay. Its decoding oracle is a structural proof from
+chord-incidence identities. Generated *q* = 11 tables are retained only as a
+redundant formal cross-check and as evidence for the companion's sharper finite
+census claims.
 
-```text
-nix develop .#manuscript --command \
-  python3 verification/check_manuscript_build.py
-```
+Formal artifacts (exact revisions pinned in
+[`FORMAL_COMPANION.json`](FORMAL_COMPANION.json)):
 
-The verification material is under `verification/`. It contains the
-claim map, trust manifest, deterministic
-checker transcripts, validators, and unit tests. The commutant terminals are
-unconditional: the finitegeom library proves the reverse containment from
-explicit five-cycle and three-cycle commutation equations, while equivariance
-of the conference operator and integral descent are kernel checked.
+- **Shared library:** [`finitegeom`](https://github.com/tavisrudd/finitegeom)
+  (Zenodo concept DOI
+  [`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878))
+- **Frozen *q* = 11 certificate:**
+  [`finitegeom-clebsch-q11-certificates`](https://github.com/tavisrudd/finitegeom-clebsch-q11-certificates)
+- **Compatibility bridge:**
+  [`finitegeom-clebsch-rigidity-bridge`](https://github.com/tavisrudd/finitegeom-clebsch-rigidity-bridge)
 
-The main paper's q11 orbit decomposition has an explicit two-generator finite
-certificate, independently checked by the formal gate and the paper-owned
-automorphism replay. Its decoding oracle is a structural proof from
-chord-incidence identities. Generated q11 tables are retained only as a
-redundant formal cross-check and as evidence for the companion's sharper
-finite census claims.
-
-The reusable human-scale formal source is distributed in
-`https://github.com/tavisrudd/finitegeom`; the frozen q11 certificate is in
-`https://github.com/tavisrudd/finitegeom-clebsch-q11-certificates`; and their
-small compatibility proof is in
-`https://github.com/tavisrudd/finitegeom-clebsch-rigidity-bridge`. Exact
-revisions are recorded in `FORMAL_COMPANION.json`. The version-independent
-archival locator of `finitegeom` is the Zenodo concept DOI
-[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878).
-From this directory, supply clean checkouts at those revisions, the sealed q11
-Lake pack, and the finitegeom human-gate receipt:
+From this directory, supply clean checkouts at those revisions, the sealed
+*q* = 11 Lake pack, and the `finitegeom` human-gate receipt:
 
 ```text
 nix run .#verify -- \
@@ -77,8 +82,19 @@ nix run .#verify -- \
 ```
 
 This verifies sealed certificate evidence and hashes without rebuilding the
-q11 certificate. See `verification/README.md` for the trust boundary and the
-separate `nix run .#regenerate` command used after intentional source changes.
+*q* = 11 certificate. See [`verification/README.md`](verification/README.md)
+for the trust boundary and the separate `nix run .#regenerate` command used
+after intentional source changes.
+
+## Build
+
+Rebuild the manuscript and compare the tracked PDF against a deterministic
+build:
+
+```text
+nix develop .#manuscript --command \
+  python3 verification/check_manuscript_build.py
+```
 
 ## AI assistance
 
