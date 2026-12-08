@@ -1,18 +1,20 @@
 # Portfolio results summary snapshot
 
-**Date:** 2026-09-17. The cubic-threefold section includes a 2026-11-30 arithmetic update.
+**Snapshot dated 2026-09-17, with cubic-threefold and preprint updates through 2026-12-07.**
 
 A self-contained summary of the major results of an ongoing programme in
-finite geometry, coding theory, and combinatorial game theory. It is written
+finite geometry, coding theory, combinatorial game theory, and algebraic and
+arithmetic geometry. It is written
 to be read on its own: every statement below is given with the hypotheses it
 needs, and no external file is required to follow it.
 
 Each section names the manuscript the results are destined for, or says that
-they are not currently assigned to one. Several results are formally verified
-in Lean 4; where that matters it is stated explicitly, and the boundary between
-a human proof, a machine-checked proof, and an exhaustive finite verification
-is stated rather than blurred. Nothing here has been published or externally
-refereed.
+they are not currently assigned to one. Where relevant, the summary identifies
+the role of human proofs, Lean 4 verification, and exhaustive finite checks.
+Several manuscripts are publicly available as Zenodo
+preprints. The current catalogue of 34 manuscripts, including companions,
+records the preprint DOIs and original posting dates where available. See
+`papers/summary/README.md` and `papers/summary/ABSTRACTS.md`.
 
 **Update, 2026-09-05–06.** The arcs manuscript is now titled *Secant defects
 with prescribed holes: arcs, caps, and matching designs*. Its completed cap
@@ -1243,7 +1245,52 @@ not another finite-field census.
 
 ## The cubic-threefold stabilization programme: the exotic cubic realization
 
-**Arithmetic follow-up, 2026-11-30.** Fano surfaces of lines in the cubic
+**December follow-up, through 2026-12-07.**
+
+- `elliptic-integral-hodge` proves that integral Hodge classes of codimension
+  or dimension at most four are algebraic on every product of complex elliptic
+  curves. It also covers every degree if each non-CM isogeny class occurs at
+  most nine times. The unrestricted codimension-five problem remains open.
+  `cm-divisor-threshold` gives a ramification criterion for the index of
+  products of divisors under maximal-order full real or complex multiplication,
+  with an application to every degree on the cube of the Jacobian of
+  \(y^2=x^7-1\). Concept DOIs 10.5281/zenodo.24770027 and 10.5281/zenodo.24785809.
+- `sym5-fano-selmer` now gives the computer-assisted proof that the two
+  integral seven-adic Selmer generators for 176c2 accompany exact analytic
+  order two at \(s=3\). Integral reciprocity and three nonzero quadratic-twist
+  values give central vanishing, and a certified nonzero second derivative
+  gives the exact order. `sym5-fano-family` proves Selmer and Griffiths rank at
+  least two for a density-one set of fibres in its one-parameter family.
+  Concept DOIs 10.5281/zenodo.24802771 and 10.5281/zenodo.24882643.
+- The leading-term comparisons have separate scopes. `sym5-fano-heights`
+  gives relative error below \(5.08\cdot10^{-45}\) for the normalized ratio at
+  176c2 against \(1/(2^{13}11^3)\), with rationality and exact equality open.
+  `sym5-fano-second-fibre` compares the conditional ratio at \(u=3/2\) with
+  \(405/29^3\) to relative error \(1.13\cdot10^{-6}\), and
+  `sym3-bst-comparison` compares the conditional symmetric-cube ratio at
+  \(t=5/2\) with \(1/638976\) to thirteen digits. Concept DOIs
+  10.5281/zenodo.24852205, 10.5281/zenodo.24886283, and 10.5281/zenodo.24886219.
+- `sym5-griffiths-tower` uses Fano-surface cycles along a 3-isogeny tower for
+  176c2 to produce absolutely irreducible induced Galois representations of
+  dimension \(3^n\) in the symmetric-fifth Griffiths summand of \(E^5\).
+  `sym5-griffiths-density` proves infinite dimension for a density-one set of
+  elliptic curves over \(\mathbb Q\), and `sym5-griffiths-exceptional` proves
+  it for all but finitely many rational \(j\)-invariants, with an ineffective
+  exceptional set. `sym5-griffiths-level3` reduces the eight modular curves
+  relevant to the non-CM level-three obstruction to three, two of which map
+  to explicit genus-three curves (C1392). Separately, C1391 certified explicit
+  coefficient primes \(31\) and \(43\) using local classes at \(p=37\).
+  The card records this certificate for a forthcoming revision of
+  `sym5-griffiths-exceptional`. Concept DOIs 10.5281/zenodo.24886193,
+  10.5281/zenodo.24909205, 10.5281/zenodo.24942644, and 10.5281/zenodo.24955034.
+- `sym3-griffiths-cofinite` proves that, for every fixed degree bound \(d\), the
+  rational Griffiths group of one-cycles on \(E^3\) over \(\overline{\mathbb Q}\)
+  is infinite-dimensional outside a finite ineffective set of \(j\)-invariants
+  of degree at most \(d\). It also proves the conclusion for the explicit
+  \(j=13027640977/21609\) without Cadoret's specialization theorem or Serre's
+  open image theorem (C1393 and C1394). Concept DOI 10.5281/zenodo.24956772.
+
+**Arithmetic checkpoint, 2026-11-30.** Fano surfaces of lines in the cubic
 pencil give two rational cycles on the fifth power
 of the elliptic curve 176c2. They are independent modulo geometric
 algebraic equivalence and give an integral basis of the seven-adic
@@ -4988,6 +5035,9 @@ organizing lemma rather than a headline.
   with every cheap route closed by exact calculation — and two uniform theorems
   extracted along the way, the Jordan-scalar minimal-class theorem and the
   prime-by-prime boundary on gluing defects, still lack priority closure.
+  The December follow-up records the exact symmetric-fifth analytic order and
+  Selmer rank for 176c2, new integral Hodge theorems, and the symmetric-fifth
+  and symmetric-cube Griffiths group results.
 - ***Standard Flips of Discrepancy One:*** a short standalone correction note,
   published locally with a DOI, supplying the two steps Shen and Shoemaker's
   proof chain omits — the \(J\)-normalization of the extremal hypergeometric

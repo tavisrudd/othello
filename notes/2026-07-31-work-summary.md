@@ -4,6 +4,60 @@ A cross-thread synthesis of scope, agenda, results, dead ends, frontier, and too
 
 ---
 
+## Current update — 2026-12-08
+
+The portfolio has expanded well beyond its game-theory origins into algebraic and arithmetic
+geometry. The current `papers/summary/README.md` counts **34 manuscripts including companions**
+across five areas; they are not externally refereed, and verification is claim-specific. The
+September material below is a historical account, not a current release or gate inventory.
+
+Since December 1, twelve new paper directories have been added: `cm-divisor-threshold`,
+`elliptic-integral-hodge`, `sym5-fano-selmer`, `sym5-fano-heights`, `sym5-fano-family`,
+`sym5-fano-second-fibre`, `sym3-bst-comparison`, `sym5-griffiths-tower`,
+`sym5-griffiths-density`, `sym5-griffiths-exceptional`, `sym5-griffiths-level3`, and
+`sym3-griffiths-cofinite`. This is a count of new directories from Git history, not a claim that
+all twelve have the same maturity or publication status. See `papers/summary/README.md` and
+`papers/summary/ABSTRACTS.md` for the current portfolio, precise statements and status.
+
+- **Integral Hodge theory.** `elliptic-integral-hodge` proves algebraicity in codimension or
+  dimension at most four on every product of complex elliptic curves, and in all degrees when
+  each non-CM isogeny class occurs at most nine times. The first unresolved unrestricted block
+  has ten factors in one non-CM isogeny class, in codimension five (C1320). The separate
+  `cm-divisor-threshold` determines the ramification criterion for primes dividing the ordinary
+  divisor-product index under its maximal-order and Hodge-group hypotheses.
+- **Fano cycles and Selmer groups.** For 176c2, `sym5-fano-selmer` gives a computer-assisted
+  integral rank-two Selmer basis from two Fano cycles and proves central analytic order two.
+  `sym5-fano-family` extends rank-at-least-two conclusions to a density-one family; its paper is
+  a draft. The height and leading-term comparison papers give conditional and numerical results:
+  the 176c2 height comparison matches its proposed rational value to relative error below
+  5.08 × 10⁻⁴⁵, but exact equality and rationality remain open. The dyadic volume remains
+  undetermined (C1348); the registered third-fibre prediction awaits a costly certified test
+  and authorization (C1368).
+- **Griffiths groups.** Draft papers `sym5-griffiths-tower`, `sym5-griffiths-density`, and
+  `sym5-griffiths-exceptional` progress from an explicit 176c2 construction to density one and
+  then all but finitely many rational j-invariants, with an ineffective exceptional set. The
+  `sym5-griffiths-level3` paper reduces eight level-three exceptional curves to three (C1392).
+  `sym3-griffiths-cofinite` proves infinite-dimensionality for all but finitely many
+  j-invariants of each bounded degree and gives an explicit example (C1394). C1391 separately
+  certified coefficient primes 31 and 43 for a proposed subsequent revision of
+  `sym5-griffiths-exceptional`; that card is not itself a paper release.
+
+Other areas have advanced too. `high_weight_grs_cosets` now classifies the high-weight
+GRS/EGRS shells for arbitrary redundancy in its stated large-field range;
+`continuation-graph-rigidity` reconstructs a field and projective frame from the uncoloured
+continuation graph under its field-size hypothesis. `conference-cut-spectra` proves the
+order-six rigidity result for balanced cuts and studies the Hermitian order-six frontier.
+The current `clebsch-cubic-phase` paper connects strength-two trades to transversal cubic
+phases, with its computational and noise-model boundaries recorded in the portfolio.
+
+Earlier papers have also changed substantially, including the cubic-stabilization papers and
+Clebsch-related work. Their current statements, release versions, and verification boundaries are
+in the portfolio rather than the dated narrative below. In particular, broad old claims below
+about an unreleased portfolio, universal Lean release gates, or a fixed numbered-paper count are
+historical and should not be treated as current policy or status.
+
+---
+
 ## 0. What this repo is
 
 It began as an **Othello/Reversi engine** (Python package + a high-performance Rust port with an
@@ -18,7 +72,7 @@ games, backed by:
   theory's quotient theorems into a general tool, has since been extracted into its own repository
   behind a tested publication guard, and is being prepared for release under a dual licence.
 
-### Current additions through 2026-09-17
+### Historical additions through 2026-09-17
 
 The arcs programme now has a 37-page, warning-free and reproducible manuscript,
 *Secant defects with prescribed holes: arcs, caps, and matching designs*. Its

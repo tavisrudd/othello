@@ -1,7 +1,7 @@
 # Work Summary — Week-by-Week Timeline
 
 Companion to [`2026-07-31-work-summary.md`](2026-07-31-work-summary.md) (the timeless scope report).
-Activity spans **2026-06-14 → 2026-09-17**, with quiet stretches Jun 28–30, Jul 27, and Aug 16–17.
+Dated entries span **2026-06-14 → 2026-12-07**, with quiet stretches Jun 28–30, Jul 27, and Aug 16–17. The December entries are a selective update; the intervening period is not yet reconstructed here.
 This is the *chronological* view; the scope report is the *state* view.
 
 ## Content split between the two documents — binding rule
@@ -1560,6 +1560,48 @@ campaign's sibling task had just rediscovered.
 - **Queue boundary.** C1192 and C1198 are closed records, with C1192 independently audited and
   C1198 awaiting its separate audit. The next policy and frontend successors remain distinct from
   these measurements; no general Datalog-engine or unrestricted workspace claim is made.
+
+
+## December 2026 — Cubic threefolds, elliptic products and Griffiths groups
+
+- **Dec 2–3 — integral Hodge and CM papers.** `elliptic-integral-hodge` reached a
+  codimension-four revision: integral Hodge classes of codimension or dimension at most four
+  are algebraic on products of complex elliptic curves, with all degrees covered when each
+  non-CM isogeny class occurs at most nine times. Ten factors in one such class, in
+  codimension five, is the first open case. `cm-divisor-threshold` records the ramification
+  threshold for divisor-product indices under its maximal-order and Hodge-group hypotheses;
+  the all-powers question remains open.
+
+- **Dec 3–5 — the Fano-cycle arithmetic becomes a paper and a heights draft.**
+  `sym5-fano-selmer` gives a computer-assisted integral seven-adic Selmer basis from two
+  cycles on 176c2. `sym5-fano-heights` records the finite height matrix and a conditional
+  archimedean comparison; its numerical agreement is evidence, with the geometric
+  identifications and exact equality still open. The heights draft was revised and released
+  as a draft, not as a completed unconditional height formula.
+
+- **Dec 6–7 — from a seed fibre to families and infinite rank.** `sym5-fano-family`
+  spreads independence of the two cycles to density one in its parameter family using
+  quantitative Hilbert irreducibility. `sym5-griffiths-density` uses a computer-assisted
+  local Abel–Jacobi nonvanishing and isogeny towers to prove infinite-dimensional
+  symmetric-fifth Griffiths groups for density one of elliptic curves and rational
+  j-invariants ordered by height. Its certificate machinery was extended to general
+  coefficient primes away from 30; its stated results remain at seven.
+
+- **Dec 7 — exceptional loci and a symmetric-cube companion.**
+  `sym5-griffiths-exceptional` underwent two cold reads and revisions. C1391 subsequently
+  certified coefficient primes 31 and 43 at 37, with independent replay and review, ready
+  for a paper revision. C1392 became `sym5-griffiths-level3`, which reduces its level-three exceptional locus from eight modular-sheet
+  curves to three, with two mapping to explicit genus-three curves.
+  `sym3-griffiths-cofinite` proves infinite-dimensional Griffiths groups of one-cycles on
+  E³ for all but finitely many j-invariants of any fixed bounded degree, and for an explicit
+  rational j-invariant. C1394 removed the earlier local sign and residual image hypotheses,
+  passed two cold reads with fixes, and was unified with C1393 in that paper. These are
+  distinct conclusions and exceptional-set bounds.
+
+- **Frontier.** The cubic-threefolds lane retains the ten-slot integral Hodge problem and
+  arithmetic follow-ups, including the Fricke-seed mirror-field residues at 349 and the
+  local test at seven. The lane's live Org cards, rather than this historical snapshot,
+  determine their current scheduling.
 
 ---
 
