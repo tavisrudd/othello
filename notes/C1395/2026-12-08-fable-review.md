@@ -4,6 +4,12 @@ Date: 2026-12-08. Final merged version of two independent cold reads: Fable (thi
 draft) and a second reviewer (Claude Opus, `notes/C1395/2026-12-08-claude-review-observations.md`).
 Neither read the other's work, or any earlier review, before writing.
 
+**Erratum (from C1404, commit 637a24687):** the order-26 "ground strata of local dimension 4 and 5"
+stated in Section 0 and Mystery-ledger rows 15-16 are an artefact: the projection measured the
+span of several 3-dimensional sheets meeting along an arc. Every order-26 sheet found is
+3-dimensional. See `notes/C1404/2026-12-08-report.md` for the exponent hierarchy (binary vertices
+win, exponent 19/2).
+
 Attribution tags: **[B]** found independently by both reviewers; **[F]** Fable only; **[C]** second
 reviewer only. A [C] item marked "(F-checked)" was re-verified by Fable during the merge.
 
