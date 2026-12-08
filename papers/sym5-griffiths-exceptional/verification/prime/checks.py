@@ -24,6 +24,11 @@ B  the coset step of the certificate theorem at l enumerated: for l in {7, 11, 1
    D_K/D_0 a {2,3}-group, and every coset d D_0 in D_K: is there diag(a, b), a != b, with a^(3-i) b^(i-2) = 1 for some 0 <= i <= 5 and
    ab in d D_0?  Reports the failing (l, |D_K|, |D_0|, d) (17 is included as the case l = 1 mod 4
    where the coset form fails, to show the congruence is needed).
+D  exact split determinant fibres for all primes 7 <= l < 300 (Lemma lem:split-det): verifies that
+   every determinant D != 1 in F_l^* is realized by a distinct split pair with eigenvalue 1 on A_l,
+   and that D = 1 is realized iff 3 | (l - 1) or 5 | (l - 1); lists the primes where D = 1 fails
+   (including l = 23 for an arbitrary singleton {1}), and verifies that under a 6-smooth index
+   hypothesis [F_l^* : D_0] the only failing singleton occurs when l - 1 is a power of 2 (l = 17, 257).
 """
 import json
 from fractions import Fraction
@@ -223,9 +228,41 @@ def theorem_b():
     return out
 
 
+def split_det_fibres():
+    det1_failures = []
+    smooth6_singleton_failures = []
+    for l in range(7, 300):
+        if not is_prime(l):
+            continue
+        good_dets = set()
+        for a in range(1, l):
+            for b in range(1, l):
+                if a != b and any(pow(a, 3 - i, l) * pow(b, i - 2, l) % l == 1
+                                  for i in range(6)):
+                    good_dets.add(a * b % l)
+        assert good_dets >= set(range(2, l)), f"non-unit det failed at {l}"
+        det1_ok = 1 in good_dets
+        expected = ((l - 1) % 3 == 0) or ((l - 1) % 5 == 0)
+        assert det1_ok == expected, f"det=1 mismatch at {l}"
+        if not det1_ok:
+            det1_failures.append(l)
+            m = l - 1
+            for q in (2, 3):
+                while m % q == 0:
+                    m //= q
+            if m == 1:
+                smooth6_singleton_failures.append(l)
+    return {
+        "prime_range": [7, 293],
+        "all_nonunit_dets_realized": True,
+        "det1_failures": det1_failures,
+        "smooth6_singleton_failures": smooth6_singleton_failures,
+    }
+
+
 def main():
     print(json.dumps({"G": gonality(), "L": local_orders(), "S": signatures(), "X": genus_bounds(),
-                      "Q": congruence(), "B": theorem_b()},
+                      "Q": congruence(), "B": theorem_b(), "D": split_det_fibres()},
                      sort_keys=True, separators=(",", ":")))
 
 

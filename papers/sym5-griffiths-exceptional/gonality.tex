@@ -173,6 +173,46 @@ degree at most four lying over \(w\); so each closed point of \(\bar\cT_\ell\) a
 from at most four conjugate values of \(w\).
 \end{proof}
 
+\begin{proposition}[fixed-field resolvent reduction]\label{prop:resolvent}\coverage{absent}\uses{cor:gonality-torsor}\imports{faltings-frey}
+Let \(V\subset\PP^1_j\) be a nonempty open subscheme over \(\Q\) and let
+\(T\to U'\to V\) be a tower of finite \'etale morphisms of curves over \(\Q\)
+of degrees \(N\) and \(4\). Assume the smooth completion \(\bar T\)
+of \(T\) is geometrically connected and has gonality greater than \(8\) over
+\(\C\). For \(1\le d\le4\), let \(C_d\to V\) be the finite \'etale relative
+configuration cover whose geometric fibre over \(j\in V\) consists of a
+\(d\)-element subset of the four \(U'\)-points over \(j\) together with one
+chosen \(T\)-point above each; it has degree \(\binom4d N^d\). Every
+degree-\(d\) point of \(T\) above \(j\in V(\Q)\) whose residue field equals
+the residue field of its image in \(U'\) yields a \(\Q\)-rational point of
+\(C_d\), and every geometric component of the smooth completion of \(C_d\) has
+genus at least \(2\).
+\end{proposition}
+
+\begin{proof}
+The configuration fibre is a finite set with monodromy, preserved by the
+Galois action on the base fibre, so it defines a finite \'etale cover \(C_d\)
+of degree \(\binom4d N^d\). For a degree-\(d\) point of \(T\) whose field
+equals that of its \(U'\)-image, its \(G_\Q\)-orbit consists of \(d\) distinct
+\(U'\)-points with one \(T\)-point over each, hence defines a \(\Q\)-point of
+\(C_d\). For the genus assertion, let \(C\) be a geometric component of the
+smooth completion of \(C_d\), and pass to a fixed number field \(L\) over which
+\(C\) and its incidence correspondence with \(\bar T\) are defined. If \(C\) had
+genus \(0\) or \(1\), enlarging \(L\) would make \(C(L)\) infinite. Each point
+of \(C(L)\) in the \'etale locus supplies a \(G_L\)-invariant degree-\(d\)
+divisor on \(\bar T\), hence a closed point of \(\bar T\) of degree at most
+\(d\) over \(L\). Because \(C\to\PP^1_j\) is finite, infinitely many distinct
+\(j\)-values arise, hence infinitely many closed points of \(\bar T\) of degree
+at most \(d\le4\) over \(L\), contradicting Faltings--Frey~\cite[Theorem~9]{EHK}
+since \(\gon(\bar T\otimes\C)>8\ge2d\).
+\end{proof}
+
+Applied to \(T=\cT_\ell\) (\(N=\ell^6\)), Proposition~\ref{prop:resolvent}
+reduces the vanishing specializations in Corollary~\ref{cor:bounded-degree}
+with field equality over rational \(j\) to \(\Q\)-rational points on fixed-field
+hyperbolic curves of degrees \(4\ell^6,6\ell^{12},4\ell^{18},\ell^{24}\); this
+gives a fixed-field interface for rational-point enumeration without making
+\(W_\ell\) effective.
+
 \begin{remark}\label{rem:cadoret}
 Theorem~\ref{thm:main} needs Corollary~\ref{cor:bounded-degree} at one large
 coefficient prime only, and there a theorem of Cadoret gives it without

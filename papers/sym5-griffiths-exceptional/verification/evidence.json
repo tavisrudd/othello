@@ -68,7 +68,7 @@
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Gonality of the mod-l torsor for primes 7 <= l <= 997 from the branch datum (l, l, 6, 2) and the signature bound 2/15 (least value 10, at l = 7), the local orders of Lemma lem:local-monodromy for 7 <= l <= 61, the triples with 0 < mu < 2/15, the genus bounds of Proposition prop:genus-bounds up to 997 and at l = 23, 31, the congruence statement for primes 3 mod 4, and the enumeration of step 4 of the Galois-image criterion and its failure at l = 17 (checks.py)."
+    "role": "Gonality of the mod-l torsor for primes 7 <= l <= 997 from the branch datum (l, l, 6, 2) and the signature bound 2/15 (least value 10, at l = 7), the local orders of Lemma lem:local-monodromy for 7 <= l <= 61, the triples with 0 < mu < 2/15, the genus bounds of Proposition prop:genus-bounds up to 997 and at l = 23, 31, the congruence statement for primes 3 mod 4, the enumeration of step 4 of the Galois-image criterion and its failure at l = 17, and the split determinant fibres for 7 <= l < 300 of Lemma lem:split-det (checks.py)."
   },
   "sheets": {
     "checksum_manifest": "verification/level3/SHA256SUMS",

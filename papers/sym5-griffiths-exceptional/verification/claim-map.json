@@ -314,6 +314,17 @@
     "statement_sha256": "3ed6e244a13d6318207613f0a61855cdccef96acd440f76d3fb7c10217b44541",
     "uses": []
   },
+  "lem:split-det": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "prime-checks"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "cd0f2b300bca4bf9d138aaf37a3ce4b43c123d550de664d678df42891cff4988",
+    "uses": []
+  },
   "lem:sym5": {
     "coverage": "absent",
     "declarations": [],
@@ -332,6 +343,24 @@
     "statement_sha256": "dda834e826142921e3e1315957165c1ff35f6d452d12ec33e2d7ea822c699b55",
     "uses": [
       "lem:kodaira"
+    ]
+  },
+  "prop:aux-prime": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "chebotarev",
+      "serre-open",
+      "density-certificate"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "8b08515b34cf80ac15d6e3612b77e657a53ec1928a7f3a64f4d4df035c845048",
+    "uses": [
+      "lem:split-det",
+      "thm:galois-image",
+      "thm:frobenius-conditions",
+      "thm:certificate-import"
     ]
   },
   "prop:c7": {
@@ -441,6 +470,19 @@
       "lem:even-order",
       "lem:lifts",
       "lem:level-nine"
+    ]
+  },
+  "prop:resolvent": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "faltings-frey"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "ee6d25bc533b0d5b57088b2d971e037454dc936ebbad06ba8db514d2c583582f",
+    "uses": [
+      "cor:gonality-torsor"
     ]
   },
   "prop:serre-classification": {
