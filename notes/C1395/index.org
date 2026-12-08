@@ -90,7 +90,7 @@ Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics o
   - M3: Added self-contained Appendix A (=thm:six-census=) proving the $n=6$ degree-252 / 132-equilibria / $G(10,2)$ dodecahedral census (option A approved by Tavis; backed by =six_mode_dodecahedron.json=).
   - M4: Stripped all draft/process residue from =main.tex=, =README.md=, and =visual_proof/=.
   - m1–m9: Applied all 9 minor fixes (=\dvol=, =\ker D^2 U(s_i)=, unified =Y=/=Z=, Theorem 3.1/5.1 one-liners, Zenodo DOI =10.5281/zenodo.21766747=).
-- [ ] Commission second fresh cold read (Codex =gpt-6-astra= per supervisor handoff) after revisions before release.
+- [X] Cold referee rounds 2 and 3 (=notes/C1395/referee-cold-2.md=, =referee-cold-3.md=) plus merged Fable/Opus/Astra passes (=notes/C1395/2026-12-08-fable-review.md=, =2026-12-08-claude-review-observations.md=): proved Section 8 local Poincaré inequality (=thm:poincare=) and $L^2(\mu_{\varepsilon,V})$ resolvent + finite-dimensional Markov-chain convergence (=thm:markov=), Appendix A 2D invariant-torus sum-of-squares proof, and all precision fixes.
 
 * DONE Phase 3: Literature audit & claim-proof-novelty ledger
 :PROPERTIES:
@@ -116,16 +116,16 @@ Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics o
 :END:
 - [X] Audit =main.tex= against =papers/style-guide.md= (title case, =December 2026=, semantic =\label=s, "We prove" abstract, verbatim =AI assistance disclosure=, zero process words).
 - [X] Rewrite =papers/conference-noise-metastability/README.md= and =visual_proof/README.md= to repo standard (verbatim =## AI assistance= diff-verified, =LICENSE= added).
-- [X] Rebuild byte-reproducible =main.pdf= (13 pp.) and =visual_proof/noise_visual_proof.pdf= (4 pp.) via =make manuscript visual=.
-- [ ] Record item-by-item =papers/style-guide.md= checklist in =notes/C1395/style-checklist.md=.
+- [X] Split shared =body.tex= into house-style =main.tex= -> =main.pdf= and illustrated =main_illustrated.tex= -> =main_illustrated.pdf= (18 pp.); synced phenomenon-first abstract across =main.tex=, =main_illustrated.tex=, =README.md=, and =.zenodo.json=; rebuilt byte-reproducible PDFs.
+- [ ] Optional: record item-by-item =papers/style-guide.md= checklist in =notes/C1395/style-checklist.md= if closing =C1395= formally.
 
-* TODO Phase 5: Paper-local Lean companion, formal-annotation evaluation, =ej=+=tt= closeout & pre-release gate
+* STARTED Phase 5: Paper-local Lean companion, formal-annotation audit, mirror sync & closeout
 :PROPERTIES:
 :ID: org:01a2572f-cfd9-73be-8cbb-4fa0e6dd830d
 :ADDED: [2026-12-08 Tue 12:44]
 :END:
-- [X] Stub paper-local Lean 4 companion at =papers/conference-noise-metastability/lean/= following =papers/cubic-stabilization-m1/lean/= (pinned =v4.36.0=, Mathlib =fc4f59e577feb1a4956671bc04ac18aaaf8cd842=, =flake.nix=/=flake.lock=, =OrderTenMatrix.lean=; zero =sorry=, prose gate clean).
-- [ ] Formalize finite algebraic/combinatorial certificates ($C^2=9I$, $CV=3V$, 15 pair-cut spectra, $K_5$ quartic identity, $G(10,2)$ dodecahedron) in =papers/conference-noise-metastability/lean/= via =lean/scripts/lean-build-queue.py= (never direct =lake=).
-- [ ] Decide with Tavis whether to adopt =notes/formal-annotation-conventions.md= (=\evidence= / registry) on v1 or v2.
-- [ ] Run explicit =ej=+=tt= closeout pass after main gates pass; write **Mystery ledger** in dated report and log any incidental observations to =conference-networks= discovery track.
-- [ ] Register =conference-noise-metastability= in =papers/papers-index.md= and prepare for standalone mirror / DOI decision (Tavis's call).
+- [X] Built and audited paper-local Lean 4 companion (=papers/conference-noise-metastability/lean/=, =v4.36.0=, namespace =TavisRudd.Papers.ConferenceNoiseMetastability=) via =lean/scripts/lean-build-queue.py= (=OrderTenMatrix.lean=, =GroundStateEnergy.lean=, =PaperInterface.lean=, =Verification.AxiomAudit.lean=; 16 terminals, zero =sorry=/=native_decide=/custom axioms).
+- [X] Adopted full =notes/formal-annotation-conventions.md= layer (=formal-annotations.tex=, =verification/imported-sources.json=, =verification/evidence.json=, =verification/dependency_graph.py= -> =dependency-graph.dot=, =lean/verification/{claims.json,expected_axioms.txt,check_formal_artifact.py,refresh_claim_digests.py}=, all 12 refusal categories verified, =lean/trust/papers.toml= wired).
+- [X] Split remaining Lean certification Stages 1-5 (=PairCuts=, =K5Quartic=, =OrderSixDodecahedron=, =GroundStateGraph=, =FiniteChain=) into =C1405= (=notes/C1405/lean-certification-plan.md=).
+- [X] Exported, verified, and tagged standalone mirror =~/src/math-papers/conference-noise-metastability= through =v0.2.2= (=ea1f2bd=, Zenodo concept DOI =10.5281/zenodo.24986561=).
+- [ ] Register =conference-noise-metastability= in =papers/papers-index.md= and run final =ej=+=tt= closeout / =c set 1395 done= when ready.
