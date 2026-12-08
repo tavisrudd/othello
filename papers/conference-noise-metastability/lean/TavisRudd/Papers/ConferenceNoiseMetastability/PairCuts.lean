@@ -3,7 +3,52 @@ import TavisRudd.Papers.ConferenceNoiseMetastability.GroundStateEnergy
 /-!
 # Pair cuts of the order-ten conference matrix
 
-PLACEHOLDER HEADER
+Let `C` be the order-ten conference matrix `orderTenConference` and `s_0, ..., s_5`
+its binary `+3` eigenvectors `binaryEigenstate`. For an ordered pair `a ≠ b` in
+`Fin 6`, switch `C` by `s_a` (`switchedConference`: entries
+`s_a(i) C_{ij} s_a(j)`) and split `Fin 10` into the agreement set
+`S = {k : s_a(k) = s_b(k)}` and its complement `T` (`agrees`). With respect to
+this cut the switched matrix has block form `[[A, R], [R^T, B]]`; write
+`W_0 = A ⊕ B` (`cutDiagonalPart`) and `W_1` for the off-diagonal blocks `R`,
+`R^T` (`cutOffDiagonalPart`), both as `10 × 10` matrices indexed by `Fin 10`
+without reordering, and `G = W_1^2 = diag(R R^T, R^T R)` (`cutGram`). For a
+scalar `c` the coupled matrix is `W(c) = W_0 + c W_1 = [[A, c R], [c R^T, B]]`
+(`switchedCoupling`).
+
+Integer identities, for all thirty ordered pairs `a ≠ b`:
+
+- `agreementSet_card`: `|S| = 4`, so every cut is a `4 + 6` cut;
+- `cutParts_anticommute`: `W_0 W_1 + W_1 W_0 = 0` (block form of `A R = -R B`);
+- `cutParts_sq_add_sq`: `W_0^2 + W_1^2 = 9 I` (block form of `A^2 + R R^T = 9 I`
+  and `B^2 + R^T R = 9 I`);
+- `cutOffDiagonalPart_symm`: `W_1` is symmetric;
+- `cutOffDiagonalPart_mul_cutGram`: `W_1 G = 8 W_1`, that is, `W_1^3 = 8 W_1`;
+- `cutGram_trace`: `tr G = 48`, and the trace of `G` over `S` (the trace of
+  `R R^T`) is `24`.
+
+Matrix identities over every commutative ring (`cutMatrices_anticommute`,
+`cutMatrices_sq_add_sq`, `cutOffDiagonalMatrix_cube`, `cutGramMatrix_sq`) and
+the consequences
+
+- `switchedCoupling_mul_self`: `W(c)^2 = 9 I - (1 - c^2) G` for every `c`;
+- `switchedCoupling_cos_two_mul_sq`: `W(cos 2τ)^2 = 9 I - sin^2(2τ) G` for
+  every real `τ`.
+
+Since `G` is symmetric with `G^2 = 8 G`, `G/8` is an orthogonal projection, and
+its trace on `S` is `3`; so `R R^T` has eigenvalue `8` with multiplicity `3` and
+`0` with multiplicity `1`, which is `k = 3` and `h_1 = h_2 = h_3 = 8/9` in the
+manuscript's optical-dynamical identity at `ℓ = 3`. This last deduction from the
+stated identities is standard linear algebra and is not formalized; nor is the
+identification of the Hessian of the Kuramoto energy at `s_a cos τ + i s_b sin τ`
+with `3 I - W(cos 2τ)` after switching, nor the general order-`n` theorem, its
+eigenvalue formula, or the transverse Gaussian volume.
+
+Scope and trust boundary: the integer identities are checked by kernel
+reduction over `Fin 6 × Fin 10 × Fin 10` (`decide`; `W_1^3 = 8 W_1` by
+`decide +kernel`, which skips the elaborator's pre-evaluation but is still
+checked by the kernel). The matrix statements transport them through the
+correspondence `sumFin10_eq_sum` and Mathlib algebra. No native evaluation,
+external certificate, or project axiom is used.
 -/
 
 namespace TavisRudd.Papers.ConferenceNoiseMetastability
@@ -59,7 +104,8 @@ theorem cutParts_sq_add_sq :
         if i = j then 9 else 0 := by
   decide
 
-/-- For every ordered pair `a ≠ b`, the off-diagonal part is symmetric. -/
+/-- For every ordered pair `(a, b)`, the off-diagonal part is symmetric:
+    `W_1(i, j) = W_1(j, i)`. -/
 theorem cutOffDiagonalPart_symm :
     ∀ a b : Fin 6, ∀ i j : Fin 10, cutOffDiagonalPart a b i j = cutOffDiagonalPart a b j i := by
   decide
@@ -136,7 +182,9 @@ theorem cutMatrices_anticommute (a b : Fin 6) (hab : a ≠ b) (R : Type*) [CommR
   ext i j
   have := cutParts_anticommute a b hab i j
   rw [sumFin10_eq_sum, Finset.sum_add_distrib, ← sumFin10_eq_sum, ← sumFin10_eq_sum] at this
-  simp [this]
+  have hc := congrArg (Int.cast : ℤ → R) this
+  push_cast at hc
+  simpa using hc
 
 /-- Over every commutative ring, for every ordered pair `a ≠ b`,
     `W_0^2 + W_1^2 = 9 I`. -/
@@ -155,9 +203,11 @@ theorem cutMatrices_sq_add_sq (a b : Fin 6) (hab : a ≠ b) (R : Type*) [CommRin
   ext i j
   have := cutParts_sq_add_sq a b hab i j
   rw [sumFin10_eq_sum, Finset.sum_add_distrib, ← sumFin10_eq_sum, ← sumFin10_eq_sum] at this
+  have hc := congrArg (Int.cast : ℤ → R) this
+  push_cast at hc
   by_cases hij : i = j
-  · subst hij; simp_all
-  · simp_all [Matrix.one_apply]
+  · subst hij; simpa using hc
+  · simpa [hij] using hc
 
 /-- Over every commutative ring, for every ordered pair `a ≠ b`,
     `W_1^3 = 8 W_1`, and hence `G^2 = 8 G` for `G = W_1^2 = diag(R R^T, R^T R)`. -/
@@ -197,8 +247,8 @@ theorem switchedCoupling_mul_self (a b : Fin 6) (hab : a ≠ b) {R : Type*} [Com
   have h10 : cutOffDiagonalMatrix a b R * cutDiagonalMatrix a b R =
       -(cutDiagonalMatrix a b R * cutOffDiagonalMatrix a b R) :=
     eq_neg_of_add_eq_zero_right hx
-  simp only [switchedCoupling, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, smul_smul,
-    h00, h10]
+  simp only [switchedCoupling, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, h00,
+    h10]
   module
 
 /-- Order-ten instance of the optical--dynamical block identity along a

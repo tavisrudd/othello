@@ -11,6 +11,7 @@ name = "ConferenceNoiseMetastability"
 roots = [
   "TavisRudd.Papers.ConferenceNoiseMetastability.OrderTenMatrix",
   "TavisRudd.Papers.ConferenceNoiseMetastability.GroundStateEnergy",
+  "TavisRudd.Papers.ConferenceNoiseMetastability.PairCuts",
   "TavisRudd.Papers.ConferenceNoiseMetastability.PaperInterface",
 ]
 

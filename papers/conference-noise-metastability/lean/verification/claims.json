@@ -3,7 +3,8 @@
   "reviewer_module": "TavisRudd.Papers.ConferenceNoiseMetastability.PaperInterface",
   "reviewer_modules": [
     "TavisRudd.Papers.ConferenceNoiseMetastability.OrderTenMatrix",
-    "TavisRudd.Papers.ConferenceNoiseMetastability.GroundStateEnergy"
+    "TavisRudd.Papers.ConferenceNoiseMetastability.GroundStateEnergy",
+    "TavisRudd.Papers.ConferenceNoiseMetastability.PairCuts"
   ],
   "axiom_audit_module": "TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit",
   "terminal_namespace": "TavisRudd.Papers.ConferenceNoiseMetastability",
@@ -38,13 +39,27 @@
     },
     {
       "manuscript_label": "thm:bridge",
-      "coverage": "absent",
-      "declarations": [],
-      "objects": "Two nonproportional binary +ell eigenvectors s, t of a real symmetric conference matrix C of order n, the switched block matrix C_hat with off-diagonal cut block R, the positive eigenvalues h_1, ..., h_k of R R^T / ell^2, and the Hessian of E along the quadrature circle z = s cos(tau) + i t sin(tau).",
-      "hypotheses": "C is a real symmetric order-n conference matrix (C^2 = ell^2 I), s and t are nonproportional binary +ell eigenvectors, and (for the volume formula) k = n/2 - 2 with sin(2 tau) != 0.",
-      "conclusion": "The full Hessian eigenvalues along the arc are ell(1 +/- sqrt(1 - h_j sin^2(2 tau))) together with 0 and 2 ell each of multiplicity n/2 - k, and for k = n/2 - 2 the transverse Gaussian volume per unit arc length is w(tau) = (2 pi)^{(n-2)/2} / (2 ell^{k+1} sqrt(prod h_j) |sin(2 tau)|^k).",
-      "cautions": "Absent from Lean. Proved in the manuscript using Halmos two-projection block reduction.",
-      "statement_digest": "07c093efd58d4e2440ea26580de7488a0a6cb5025068967932ce6c7a64e2ecae"
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRudd.Papers.ConferenceNoiseMetastability.agreementSet_card",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.cutParts_anticommute",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.cutParts_sq_add_sq",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.cutOffDiagonalPart_symm",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.cutOffDiagonalPart_mul_cutGram",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.cutGram_trace",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.cutMatrices_anticommute",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.cutMatrices_sq_add_sq",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.cutOffDiagonalMatrix_cube",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.cutGramMatrix_sq",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.switchedCoupling_mul_self",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.switchedCoupling_cos_two_mul_sq"
+      ],
+      "objects": "For an ordered pair a != b in Fin 6: the order-ten conference matrix switched by binaryEigenstate a (switchedConference), the agreement set S = {k : s_a k = s_b k} (agrees) and its complement T, the block-diagonal part W_0 = A + B (cutDiagonalPart, cutDiagonalMatrix), the off-diagonal part W_1 with blocks R, R^T (cutOffDiagonalPart, cutOffDiagonalMatrix), G = W_1^2 = diag(R R^T, R^T R) (cutGram), and the coupled matrix W(c) = W_0 + c W_1 (switchedCoupling).",
+      "hypotheses": "a, b : Fin 6 with a != b (all thirty ordered pairs); c ranges over an arbitrary commutative ring, tau over the reals.",
+      "conclusion": "|S| = 4; W_0 W_1 + W_1 W_0 = 0; W_0^2 + W_1^2 = 9 I; W_1 = W_1^T; W_1^3 = 8 W_1 and G^2 = 8 G; tr G = 48 and the trace of G over S is 24; W(c)^2 = 9 I - (1 - c^2) G; and W(cos 2 tau)^2 = 9 I - sin^2(2 tau) G.",
+      "cautions": "Fragment: order-ten instance of the algebraic core only. For every ordered pair a != b of the six binary +3 eigenvectors of the order-ten conference matrix, Lean proves (kernel decide) |S| = 4, W_0 W_1 + W_1 W_0 = 0, W_0^2 + W_1^2 = 9 I, W_1 symmetric, W_1^3 = 8 W_1, tr G = 48 and tr_S G = 24 for G = W_1^2 = diag(R R^T, R^T R), and (Mathlib) W(c)^2 = 9 I - (1 - c^2) G over every commutative ring and W(cos 2 tau)^2 = 9 I - sin^2(2 tau) G over the reals, with G^2 = 8 G. Not formalized: the general order-n theorem; the Hessian of E and its identification with 3 I - W(cos 2 tau) after switching; the deduction k = 3, h_j = 8/9 from G^2 = 8 G and the traces; the eigenvalue formula ell(1 +/- sqrt(1 - h_j sin^2(2 tau))) with multiplicities; and the transverse Gaussian volume w(tau). The general statement is proved in the manuscript via Halmos two-projection block reduction.",
+      "statement_digest": "07c093efd58d4e2440ea26580de7488a0a6cb5025068967932ce6c7a64e2ecae",
+      "terminal_digest": "7e94daeb761c3423ce982b87456d4dba53c79291510087a8b474ce293f033c6b"
     },
     {
       "manuscript_label": "lem:comparison",

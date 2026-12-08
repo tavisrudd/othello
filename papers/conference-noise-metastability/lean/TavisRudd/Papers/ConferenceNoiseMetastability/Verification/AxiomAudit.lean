@@ -23,3 +23,15 @@ Prints the Lean axiom dependencies of every public terminal exported by
 #print axioms TavisRudd.Papers.ConferenceNoiseMetastability.quadratureCircle_normSq
 #print axioms TavisRudd.Papers.ConferenceNoiseMetastability.orderTenConferenceMatrix_mulVec_quadratureCircle
 #print axioms TavisRudd.Papers.ConferenceNoiseMetastability.phaseEnergy_quadratureCircle
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.agreementSet_card
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutParts_anticommute
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutParts_sq_add_sq
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutOffDiagonalPart_symm
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutOffDiagonalPart_mul_cutGram
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutGram_trace
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutMatrices_anticommute
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutMatrices_sq_add_sq
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutOffDiagonalMatrix_cube
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutGramMatrix_sq
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.switchedCoupling_mul_self
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.switchedCoupling_cos_two_mul_sq
