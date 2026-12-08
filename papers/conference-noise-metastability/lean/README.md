@@ -1,8 +1,20 @@
-# Lean companion for `conference-noise-metastability`
+# Lean companion to *Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators*
 
-Paper-local Lean 4 package for the finite algebraic and combinatorial
-identities underlying *Noise Chooses Six States: Barrierless Switching of Ten
-Kuramoto Oscillators*.
+This Mathlib-only Lean 4 package is the paper-local formal companion for the
+finite algebraic and combinatorial identities of the order-ten and order-six
+conference-matrix Kuramoto models.
+
+Its reviewer-facing entry point is
+
+```text
+TavisRudd.Papers.ConferenceNoiseMetastability.PaperInterface
+```
+
+and its axiom audit is
+
+```text
+TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit
+```
 
 ## Toolchain
 
@@ -12,15 +24,20 @@ Kuramoto Oscillators*.
 
 ## Modules
 
-- `ConferenceNoiseMetastability.OrderTenMatrix` — definitions of the order-ten
-  signed symmetric conference matrix `orderTenConference` and its six binary
-  `+3` eigenstates `binaryEigenstate`.
+- `TavisRudd.Papers.ConferenceNoiseMetastability.OrderTenMatrix` — definitions
+  of the order-ten signed symmetric conference matrix `orderTenConference` and
+  its six binary `+3` eigenstates `binaryEigenstate`, with kernel-checked
+  proofs of `C^2 = 9 I_10`, `C V = 3 V`, `V^T V = 12 I_6 - 2 J_6`, and
+  `V V^T = 6 I_10 + 2 C`.
+- `TavisRudd.Papers.ConferenceNoiseMetastability.PaperInterface` — thin
+  reviewer-facing aggregate of public paper terminals.
+- `TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit` —
+  `#print axioms` audit of every public terminal.
 
 ## Scope and trust boundary
 
-This package targets only the finite algebraic and combinatorial identities of
-the ten-mode and six-mode conference models (`C^2 = 9 I`, eigenstate Gram and
-outer-product relations, pair-cut spectra, `K_5` incidence quartic, and the
-six-mode dodecahedral graph). The analytic Laplace asymptotics, two-sided
-Dirichlet-form capacity limit, and capacitary hitting-time proofs live in the
-manuscript.
+All theorems in `OrderTenMatrix` are proved by Lean kernel reduction over
+finite index sets (`Fin 10`, `Fin 6`), with no `sorry`, no custom axioms, and
+no `native_decide`. The analytic Laplace asymptotics, two-sided Dirichlet-form
+capacity limit, local Poincaré inequality, and finite-dimensional Markov-chain
+convergence proofs live in the accompanying manuscript.
