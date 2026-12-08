@@ -94,7 +94,7 @@ nix-shell -p nauty 'python3.withPackages (p: [p.sympy])' --run 'make verify'
   and JSON certificates;
 - `Makefile` — reproducible manuscript build and verification targets;
 - `flake.nix` — standalone Nix development shell;
-- `.zenodo.json` — Zenodo deposition metadata; · Originally published 2026-12-07 ([10.5281/zenodo.24944671](https://doi.org/10.5281/zenodo.24944671))
+- `.zenodo.json` — Zenodo deposition metadata;
 - `LICENSE` — CC BY 4.0 license.
 
 ## AI assistance
@@ -107,8 +107,8 @@ revision. The author checked the resulting arguments, computations, code, and ci
 
 ## Citation
 
-Archival Zenodo DOI: [`10.5281/zenodo.24607948`](https://doi.org/10.5281/zenodo.24607948). · Originally published 2026-12-07 ([10.5281/zenodo.24944671](https://doi.org/10.5281/zenodo.24944671))
-The `.zenodo.json` file records deposition metadata for Zenodo. · Originally published 2026-12-07 ([10.5281/zenodo.24944671](https://doi.org/10.5281/zenodo.24944671))
+Archival Zenodo DOI: [`10.5281/zenodo.24607948`](https://doi.org/10.5281/zenodo.24607948).
+The `.zenodo.json` file records deposition metadata for Zenodo.
 
 ## License
 

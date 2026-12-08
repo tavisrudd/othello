@@ -124,7 +124,7 @@ fails on LaTeX warnings.
 - [`verification/`](verification/) contains the computational supplement:
   programs, compact witnesses and outputs, and the SHA-256 manifest.
 - `flake.nix` and `flake.lock` specify the build environment.
-- `.zenodo.json` contains the deposit metadata. · Originally published 2026-12-05 ([10.5281/zenodo.24851864](https://doi.org/10.5281/zenodo.24851864))
+- `.zenodo.json` contains the deposit metadata.
 
 ## AI assistance
 
@@ -139,7 +139,7 @@ material, and assumes responsibility for all content.
 
 Tavis Rudd, *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for
 the Symmetric Fifth Power of an Elliptic Curve*, December 2026, DOI
-[10.5281/zenodo.24802771](https://doi.org/10.5281/zenodo.24802771). The repository · Originally published 2026-12-05 ([10.5281/zenodo.24851864](https://doi.org/10.5281/zenodo.24851864))
+[10.5281/zenodo.24802771](https://doi.org/10.5281/zenodo.24802771). The repository
 is `tavisrudd/sym5-fano-selmer` on GitHub.
 
 ## License

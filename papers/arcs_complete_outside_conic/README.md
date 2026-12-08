@@ -34,7 +34,7 @@ below.
 The Lean formalization is distributed in
 [`tavisrudd/finitegeom`](https://github.com/tavisrudd/finitegeom). Its archived
 0.2.0 release has DOI
-[`10.5281/zenodo.21664257`](https://doi.org/10.5281/zenodo.21664257), and the · Originally published 2026-11-27 ([10.5281/zenodo.24599992](https://doi.org/10.5281/zenodo.24599992))
+[`10.5281/zenodo.21664257`](https://doi.org/10.5281/zenodo.21664257), and the
 later matching-packing/small-odd supplement is fixed at commit
 [`575cf3e`](https://github.com/tavisrudd/finitegeom/commit/575cf3e991168fb96eb24c318263c5d0552aa531).
 The generated exhaustive order-16 proof is in the separately pinned

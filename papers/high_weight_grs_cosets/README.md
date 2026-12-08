@@ -1,8 +1,6 @@
 # High-Weight Cosets of Generalized and Extended Reed--Solomon Codes
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682069-blue.svg)](https://doi.org/10.5281/zenodo.21682069) · Originally published 2026-07-29 ([10.5281/zenodo.21682070](https://doi.org/10.5281/zenodo.21682070))
-
-
+[![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.21682069-blue.svg)](https://doi.org/10.5281/zenodo.21682069) · Originally published 2026-07-29 ([10.5281/zenodo.21682070](https://doi.org/10.5281/zenodo.21682070))
 
 ## Read the paper
 
@@ -196,7 +194,7 @@ examples and exact trust semantics.
 - `supplement/` contains reproducibility instructions, manifests, exact
   records, replays, and toolchain locks.
 - `software/projective-reed-solomon/` is the separately MIT-licensed toolkit.
-- `.zenodo.json` contains deposit metadata. · Originally published 2026-12-06 ([10.5281/zenodo.24884940](https://doi.org/10.5281/zenodo.24884940))
+- `.zenodo.json` contains deposit metadata.
 
 ## Scope
 
@@ -221,9 +219,9 @@ all AI-assisted material, and assumes responsibility for all content.
 ## Citation
 
 The concept DOI for all versions is
-[`10.5281/zenodo.21682069`](https://doi.org/10.5281/zenodo.21682069). The · Originally published 2026-12-06 ([10.5281/zenodo.24884940](https://doi.org/10.5281/zenodo.24884940))
+[`10.5281/zenodo.21682069`](https://doi.org/10.5281/zenodo.21682069). The
 immutable Version 1 release, `v0.1.0`, has version DOI
-[`10.5281/zenodo.21682216`](https://doi.org/10.5281/zenodo.21682216). The · Originally published 2026-12-06 ([10.5281/zenodo.24884940](https://doi.org/10.5281/zenodo.24884940))
+[`10.5281/zenodo.21682216`](https://doi.org/10.5281/zenodo.21682216). The
 current revision will receive its own version DOI when deposited.
 
 ## License

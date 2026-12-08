@@ -63,7 +63,7 @@ small compatibility proof is in
 `https://github.com/tavisrudd/finitegeom-clebsch-rigidity-bridge`. Exact
 revisions are recorded in `FORMAL_COMPANION.json`. The version-independent
 archival locator of `finitegeom` is the Zenodo concept DOI
-[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878). · Originally published 2026-08-20 ([10.5281/zenodo.22035746](https://doi.org/10.5281/zenodo.22035746))
+[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878).
 From this directory, supply clean checkouts at those revisions, the sealed q11
 Lake pack, and the finitegeom human-gate receipt:
 

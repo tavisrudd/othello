@@ -41,7 +41,7 @@ AI-assisted material, and assumes responsibility for all content.
 ## Citation
 
 Tavis Rudd, *A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles*, December 2026, DOI
-[10.5281/zenodo.24886219](https://doi.org/10.5281/zenodo.24886219). The repository · Originally published 2026-12-06 ([10.5281/zenodo.24888472](https://doi.org/10.5281/zenodo.24888472))
+[10.5281/zenodo.24886219](https://doi.org/10.5281/zenodo.24886219). The repository
 is `tavisrudd/sym3-bst-comparison` on GitHub.
 
 ## License

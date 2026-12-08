@@ -66,7 +66,7 @@ and in `verification/README.md`.
 
 The separately distributed formal companion has the version-independent
 Zenodo concept DOI
-[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878). · Originally published 2026-11-27 ([10.5281/zenodo.24599957](https://doi.org/10.5281/zenodo.24599957))
+[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878).
 
 ## AI assistance
 

@@ -143,7 +143,7 @@ audit instructions in [`lean/README.md`](lean/README.md).
 - `REVIEWER_GUIDE.md` maps the load-bearing proof and trust checks.
 - `lean/` is the pinned Mathlib-only partial formal companion.
 - `verification/` contains exact evidence and source-level trust checks.
-- `.zenodo.json` contains deposit metadata. · Originally published 2026-09-07 ([10.5281/zenodo.22647389](https://doi.org/10.5281/zenodo.22647389))
+- `.zenodo.json` contains deposit metadata.
 
 ## AI assistance
 
@@ -156,9 +156,9 @@ material, and assumes responsibility for all content.
 ## Citation
 
 The concept DOI for all versions is
-[`10.5281/zenodo.22087679`](https://doi.org/10.5281/zenodo.22087679). The · Originally published 2026-09-07 ([10.5281/zenodo.22647389](https://doi.org/10.5281/zenodo.22647389))
+[`10.5281/zenodo.22087679`](https://doi.org/10.5281/zenodo.22087679). The
 first release, `v0.1.0`, has version DOI
-[`10.5281/zenodo.22087680`](https://doi.org/10.5281/zenodo.22087680). · Originally published 2026-09-07 ([10.5281/zenodo.22647389](https://doi.org/10.5281/zenodo.22647389))
+[`10.5281/zenodo.22087680`](https://doi.org/10.5281/zenodo.22087680).
 
 ## License
 

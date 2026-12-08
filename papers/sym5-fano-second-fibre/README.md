@@ -23,7 +23,7 @@ The nonzero second derivative and even functional equation give order exactly tw
 
 The square-class search runs over reduced fractions with numerator and denominator at most $10^6$, in the coarser enclosure from the smoothed sums with cutoff $10^{10}$, whose shape the conditional leading-term formula allows. It finds 31 fractions, of which only $405/29^3$ lies in the direct interval. The split multiplicative factor at 29 is $3240/29^3$, eight times the candidate. Without the shape condition about $1.1\times10^4$ fractions of the same height lie in the direct interval, against about $0.09$ expected of the allowed shape; the interval midpoints agree with $405/29^3$ to about $8\times10^{-15}$, an uncertified figure. At 176c2 the corresponding factor is $1620/11^3$; there, proved index divisibilities cancel the common odd part $405$, which survives in the candidate on this fibre.
 
-The manuscript states in one table which inputs are proved, imported, computed or conjectural, and gives the numerical methods and the error budget in an appendix. The two companion papers supply the height conventions and the construction and independence of the cycles. [Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24852205) · [Selmer Rank in a Symmetric Fifth-Power Family](https://doi.org/10.5281/zenodo.24882643) · Originally published 2026-12-06 ([10.5281/zenodo.24888516](https://doi.org/10.5281/zenodo.24888516))
+The manuscript states in one table which inputs are proved, imported, computed or conjectural, and gives the numerical methods and the error budget in an appendix. The two companion papers supply the height conventions and the construction and independence of the cycles. [Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24852205) · [Selmer Rank in a Symmetric Fifth-Power Family](https://doi.org/10.5281/zenodo.24882643)
 
 ## Reproducing the comparison
 
@@ -41,7 +41,7 @@ AI-assisted material, and assumes responsibility for all content.
 ## Citation
 
 Tavis Rudd, *A Second Leading-Term Comparison for a Symmetric Fifth Power*, December 2026, DOI
-[10.5281/zenodo.24886283](https://doi.org/10.5281/zenodo.24886283). The repository · Originally published 2026-12-06 ([10.5281/zenodo.24888516](https://doi.org/10.5281/zenodo.24888516))
+[10.5281/zenodo.24886283](https://doi.org/10.5281/zenodo.24886283). The repository
 is `tavisrudd/sym5-fano-second-fibre` on GitHub.
 
 ## License

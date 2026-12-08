@@ -27,7 +27,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*, December 2026. [DOI: 10.5281/zenodo.21766747](https://doi.org/10.5281/zenodo.21766747). · Originally published 2026-12-07 ([10.5281/zenodo.24956950](https://doi.org/10.5281/zenodo.24956950))
+Tavis Rudd, *Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*, December 2026. [DOI: 10.5281/zenodo.21766747](https://doi.org/10.5281/zenodo.21766747).
 
 ## License
 

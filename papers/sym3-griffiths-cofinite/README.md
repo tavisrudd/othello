@@ -38,7 +38,7 @@ AI-assisted material, and assumes responsibility for all content.
 ## Citation
 
 Tavis Rudd, *Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants*, December 2026, DOI
-[10.5281/zenodo.24956772](https://doi.org/10.5281/zenodo.24956772). · Originally published 2026-12-07 ([10.5281/zenodo.24956929](https://doi.org/10.5281/zenodo.24956929))
+[10.5281/zenodo.24956772](https://doi.org/10.5281/zenodo.24956772).
 
 ## License
 
