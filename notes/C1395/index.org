@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1395
 :LANE:     conference-networks
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   2026-12-08 Astra dossier intake (conference_networks_complete_research_dossier.zip)
 :CREATED_BY: human:tavis
@@ -13,6 +13,8 @@
 :END:
 :LOGBOOK:
 - CARD_PRIORITY (none) → A [2026-12-08 Tue 12:34]
+  User: tavis
+- Card state TODO → STARTED [2026-12-08 Tue 12:41]
   User: tavis
 :END:
 #+title: C1395 — conference-noise-metastability: import Packet V + visual proof, replay certificates, cold-referee quartic/capacity proofs, and prep publication
@@ -38,21 +40,84 @@ Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics o
 :ADDED: [2026-12-08 Tue 12:34]
 :END:
 
-- Allowed paths: =papers/conference-noise-metastability/=, =notes/C1395/=.
+- Allowed paths: =papers/conference-noise-metastability/=, =notes/C1395/=, =papers/papers-index.md= (final registration only).
+- Governing protocols:
+  - =papers/style-guide.md= (exposition, "We prove" abstract/README parity, semantic labels, verbatim mandatory blocks, zero process words, item-by-item release checklist)
+  - =notes/research-reproducibility-conventions.md= (atomic git-visible evidence bundle, canonical `--check` replay, SHA-256 manifest, independent cross-check, exact trust boundaries)
+  - =notes/literature-audit-conventions.md= (unconditional read-depth markers on every source, opening full-text count, shared cache SHA-256 keys, multi-graph citation counts via OpenAlex + Crossref + Semantic Scholar, single-home novelty rows in =claim-ledger.md=)
+  - =notes/formal-annotation-conventions.md= (evaluate adoption before first release)
+- External-to-othello adaptation map:
+  - Raw intake docs (=strogatz_note.md=, =literature_audit.md=, =audit/=) relocated from =papers/conference-noise-metastability/= to =notes/C1395/intake/= so the paper directory contains mathematics, evidence, and evidence boundaries only.
+  - External scripts (=certificates/*.py=) wrapped by =verification/verify.py --check= under pinned =pyproject.toml= + =uv.lock= (=PYTHONHASHSEED=0= for canonical =verify_orbits.py= output), emitting =verification/certificate.json= and =verification/SHA256SUMS=.
+  - Non-load-bearing diagnostics (=estimate_constant.py= QMC, =explore_order10.py= 1000-start local search) explicitly segregated from the 4 exact algebraic certificates (=check_constants.py=, =verify_degree.py=, =verify_graph.py=, =verify_orbits.py=).
+  - Pinned TeX toolchain (=flake.nix= + =flake.lock= copied verbatim from =papers/=) and =Makefile= (=SOURCE_DATE_EPOCH=1767225600=, =FORCE_SOURCE_DATE=1=).
 - Acceptance gate:
-  1. Independent replay of all Python certificates under =papers/conference-noise-metastability/certificates/= passes cleanly and reproduces recorded outputs.
-  2. Fresh cold referee read (Fable/Astra, journal-style report) verifies the uniform quartic comparison and two-sided capacity lower bound (trace argument), and checks all qualifiers on mean passage time and general quartic-junction theorem.
-  3. Literature audit tightened on finite frustrated spin systems, singular Laplace integrals, degenerate diffusions, and collapsing Dirichlet forms (per =notes/literature-audit-conventions.md=).
-  4. Manuscript conforms to =papers/style-guide.md= (including verbatim mandatory blocks/AI disclosure, clean =pdflatex= build, and =papers/papers-index.md= entry).
+  1. =make verify-all= and clean =make manuscript visual= pass with zero errors and byte-reproducible =verification/certificate.json= + =verification/SHA256SUMS=; independent cross-check script verifies the load-bearing matrix, quartic, resistance, and six-mode claims from scratch.
+  2. Fresh cold referee report (=notes/C1395/referee-cold-1.md=) completes with all major mathematical defects resolved (specifically: uniform quartic comparison, two-sided capacity lower bound / trace step, mean first-passage initial-law qualifiers, general quartic-junction theorem $d>2$, and six-mode comparison).
+  3. =notes/C1395/literature-audit.md= satisfies =notes/literature-audit-conventions.md= and feeds single-home novelty rows in =papers/conference-noise-metastability/claim-ledger.md=.
+  4. =main.tex=, =visual_proof/noise_visual_proof.tex=, and =README.md= pass an item-by-item =papers/style-guide.md= audit (including verbatim mandatory AI disclosure, zero process-word grep hits, GitHub-safe README math).
+  5. =ej=+=tt= closeout pass + mystery ledger recorded in dated report before Tavis release / mirror decision.
 
-* TODO conference-noise-metastability: import Packet V + visual proof, replay certificates, cold-referee quartic/capacity proofs, and prep publication
+* STARTED Phase 1: Repeatable-research adaptation & independent verification
 :PROPERTIES:
 :ID: org:01a25726-2c08-728a-917b-732dc1e48499
 :ADDED: [2026-12-08 Tue 12:34]
 :END:
 
-- [X] Import Packet V, visual proof, and noise literature audit into =papers/conference-noise-metastability/=.
-- [ ] Replay all certificate scripts (=check_constants.py=, =estimate_constant.py=, =explore_order10.py=, =verify_degree.py=, =verify_graph.py=, =verify_orbits.py=) and rebuild =main.pdf= and =visual_proof/noise_visual_proof.pdf=.
-- [ ] Commission fresh cold referee report focusing on the uniform quartic comparison, lower-bound capacity/trace step, and literature priority.
-- [ ] Address referee defects, apply =papers/style-guide.md=, add verbatim AI disclosure/license/Makefile/flake, and register in =papers/papers-index.md=.
-- [ ] Run =ej=+=tt= closeout pass and mystery ledger before release/mirror sync.
+- [X] Import Packet V, visual proof, and noise literature audit into =papers/conference-noise-metastability/= (=f6296f036=).
+- [X] Relocate process/intake docs (=strogatz_note.md=, =literature_audit.md=, =audit/=) to =notes/C1395/intake/=.
+- [X] Copy pinned =papers/flake.nix= + =papers/flake.lock=, add =pyproject.toml= + =uv.lock= + =Makefile=.
+- [X] Wrap external =certificates/*.py= in =verification/verify.py --check= (=PYTHONHASHSEED=0= fixes =verify_orbits.py= Counter order drift); verified =PASS= on all 4 exact certificates + both diagnostics.
+- [X] Confirm clean =pdflatex= build of =main.tex= (12 pp.) and =visual_proof/noise_visual_proof.tex= (4 pp.) under =nix develop ./papers=.
+- [ ] Write independent from-scratch replay script (=verification/independent_replay.py=) cross-checking the core $n=10$ Paley/conference matrix, quartic $\mathcal Q(u)$, angular Hessian, resistance integral $R=16\sqrt{30}/(5\pi^4)$, and $n=6$ dodecahedral spectrum without reusing =certificates/check_constants.py= code; wire into =Makefile= =verify=.
+- [ ] Check figure regeneration (=figures/draw.py=) under pinned =uv= environment and record exact replay in dated verification report (=notes/C1395/2026-12-08-verification-report.md=).
+
+* STARTED Phase 2: Cold referee review & mathematical proof audit
+:PROPERTIES:
+:ID: org:01a2572f-cfda-73a4-b7ac-a2b3d2687a95
+:ADDED: [2026-12-08 Tue 12:44]
+:END:
+- [X] Dispatch fresh isolated cold referee read on =papers/conference-noise-metastability/main.tex= alone (no =README.md=, =literature_audit.md=, or =DISPOSITION.md=).
+- [ ] Save full journal-style referee report to =notes/C1395/referee-cold-1.md= and triage every Major/Minor finding.
+- [ ] Resolve every mathematical defect or qualifier gap (especially: uniform quartic comparison, two-sided capacity lower bound / trace step, mean first-passage capacitary-start qualifier, general quartic-junction theorem $d>2$, six-mode Eyring–Kramers convention).
+- [ ] If any substantial proof repair is needed, commission a second fresh cold read (Codex =gpt-6-astra= per supervisor handoff) before release.
+
+* TODO Phase 3: Literature audit & claim-proof-novelty ledger
+:PROPERTIES:
+:ID: org:01a2572f-cfda-73a4-b7ac-a2b217cdb029
+:ADDED: [2026-12-08 Tue 12:44]
+:END:
+- [ ] Check =/tmp/persistent/tavis/lit-search/= cache for existing entries; cache every newly fetched paper with key + SHA-256.
+- [ ] Build =notes/C1395/literature-audit.md= per =notes/literature-audit-conventions.md=:
+  - Unconditional read-depth marker on every named source (including dismissed ones) and opening full-text count.
+  - Full-text reads (or explicitly marked partial/abstract limits) on load-bearing/closest precedents: Moessner–Chalker (1998, cond-mat/9807384), Michel (2019, arXiv:1702.01837 Theorem 7.1), Bovier–Eckhoff–Gayrard–Klein (2004), Henley (1989), Villain et al. (1980), and degenerate Witten-Laplacian / collapsing Dirichlet form papers.
+  - Multi-graph forward-citation counts (OpenAlex, Crossref, Semantic Scholar separately) for Moessner–Chalker and degenerate Witten-Laplacian seeds if any negative/priority claim is retained.
+  - Explicit coverage statement (including MathSciNet =NOT COVERED=).
+- [ ] Create =papers/conference-noise-metastability/claim-ledger.md= as the single home for all novelty / priority / "to our knowledge" claims and statement-to-evidence mappings.
+
+* TODO Phase 4: Manuscript, visual companion & README adaptation (=papers/style-guide.md=)
+:PROPERTIES:
+:ID: org:01a2572f-cfda-73a4-b7ac-a2b1bd7de101
+:ADDED: [2026-12-08 Tue 12:44]
+:END:
+- [ ] Audit =main.tex= against =papers/style-guide.md=:
+  - Title case title; front-matter =\date{December 2026}= (month + year only, no draft qualifier).
+  - Stable semantic =\label=s on all theorems/propositions/lemmas/displays (no hard-coded equation numbers or =\tag=).
+  - Abstract opens with "We prove", no ToC-style listing; opening sequence matches style guide.
+  - Add verbatim unnumbered =AI assistance disclosure= section immediately before bibliography (diff against =papers/conference-cut-spectra/= / =papers/sym5-fano-selmer/=).
+  - Grep =main.tex=, =visual_proof/noise_visual_proof.tex=, and =README.md= for process words (=reviewer=, =referee=, =red team=, =forecast=, =registered=, =fixed before=, =draft=, =Packet V=).
+- [ ] Rewrite =papers/conference-noise-metastability/README.md= to repo standard:
+  - Lede matches abstract in substance ("We prove", GitHub-safe math, no =\operatorname= or unbraced multi-token sub/superscripts).
+  - Exact reproduction commands (=make check=, =uv run --frozen python verification/verify.py --check=).
+  - Verbatim =## AI assistance= block before License/Citation; add =LICENSE=.
+- [ ] Rebuild byte-reproducible =main.pdf= and =visual_proof/noise_visual_proof.pdf= via =make manuscript visual= and inspect warnings/floats/page breaks.
+- [ ] Record item-by-item =papers/style-guide.md= checklist in =notes/C1395/style-checklist.md=.
+
+* TODO Phase 5: Formal-annotation evaluation, =ej=+=tt= closeout & pre-release gate
+:PROPERTIES:
+:ID: org:01a2572f-cfd9-73be-8cbb-4fa0e6dd830d
+:ADDED: [2026-12-08 Tue 12:44]
+:END:
+- [ ] Decide with Tavis whether to adopt =notes/formal-annotation-conventions.md= (=\evidence= / registry) on v1 or v2.
+- [ ] Run explicit =ej=+=tt= closeout pass after main gates pass; write **Mystery ledger** in dated report and log any incidental observations to =conference-networks= discovery track.
+- [ ] Register =conference-noise-metastability= in =papers/papers-index.md= and prepare for standalone mirror / DOI decision (Tavis's call).
