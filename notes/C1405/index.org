@@ -1,0 +1,64 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1405
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:CARD_PRIORITY: B
+:MODE:     CONTRACT
+:ORIGIN:   User request: split Lean certification gap-closing from C1395
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a2578d-e9ea-7512-b272-3fb13b5dee2c
+:ADDED: [2026-12-08 Tue 14:27]
+:END:
+#+title: C1405 — Lean certification Stages 1-5 for conference-noise-metastability
+#+date: 2026-12-08
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2578d-e9ea-7512-b272-3fb09bb516a7
+:ADDED: [2026-12-08 Tue 14:27]
+:END:
+
+Split from =C1395= (=papers/conference-noise-metastability/=). The baseline Lean
+companion under =papers/conference-noise-metastability/lean/= (=leanprover/lean4:v4.36.0=,
+namespace =TavisRudd.Papers.ConferenceNoiseMetastability=) currently certifies 1 of 10
+manuscript claims at =fragment= level (=thm:graph=, 6 kernel-checked =decide= terminals in
+=OrderTenMatrix.lean=, axioms =[propext, Quot.sound]=) and 9 at =absent= level.
+
+Full staged plan: =notes/C1405/lean-certification-plan.md=.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2578d-e9ea-7512-b272-3faf365c6919
+:ADDED: [2026-12-08 Tue 14:27]
+:END:
+
+Allowed paths:
+- =papers/conference-noise-metastability/lean/=
+- =papers/conference-noise-metastability/body.tex= (annotation macros only, unless a mathematical fix is needed)
+- =papers/conference-noise-metastability/verification/= (=dependency-graph.dot=, =README.md=, =evidence_manifest.json=)
+- =notes/C1405/=
+
+Acceptance gates:
+1. Guarded Lean build via =lean/scripts/lean-build-queue.py build ... --lean-root papers/conference-noise-metastability/lean --cores 20-23= (=gate-passed=, zero =sorry=/=native_decide=/custom axioms).
+2. =python3 papers/conference-noise-metastability/lean/verification/check_formal_artifact.py --axiom-log <log>= passes after updating =\coverage=/=\lean=, =claims.json= (digests refreshed only after row-by-row review), =expected_axioms.txt=, =dependency-graph.dot=, and README coverage snapshots.
+3. Full =lean/AGENTS.md= prose/docstring review gate on all touched modules.
+4. =make -C papers/conference-noise-metastability verify verify-formal manuscript illustrated= passes (deterministic PDF layout preserved) and =python3 papers/scripts/export-paper-repos.py audit --repo conference-noise-metastability= reports =findings=0=.
+
+* TODO Close Lean certification gaps (Stages 1-5) for conference-noise-metastability
+:PROPERTIES:
+:ID: org:01a2578d-e9ea-7512-b272-3faebdf99a3d
+:ADDED: [2026-12-08 Tue 14:27]
+:END:
+
+Execute Stages 1-5 in =notes/C1405/lean-certification-plan.md= (target coverage: 1 =complete=,
+2 =conditional_deduction=, 4 =fragment=, 3 =absent=):
+1. =PairCuts.lean=: all 15 =4+6= pair cuts, =h_1=h_2=h_3=8/9=, abstract 2-block reduction, doubled-=K_6= Laplacian (=thm:bridge=, =thm:cap= -> =fragment=).
+2. =K5Quartic.lean=: =K_5= incidence =M^T M = 3 I_5 + J_5=, =Q(u) = (13 p_2^2 - 20 p_4)/8 >= 0=, zero-ray classification, transverse Hessian =100 I_3= (=lem:comparison= -> =fragment=).
+3. =OrderSixDodecahedron.lean=: =C_6^2 = 5 I_6=, 32 binary equilibria, 30 =(2,2)= boundary supports, =G(10,2)= isomorphism and Laplacian charpoly, 2-torus sum-of-squares identity (=thm:six-census= -> =fragment=).
+4. =GroundStateGraph.lean=: unit-modulus 1D/2D additive-array classification + 5-column independence (=thm:graph= -> =complete=).
+5. =FiniteChain.lean=: 6-state reversible generator =Q=, autocorrelation =1/6 + (5/6) exp(-12 g t / K)=, conditional deductions from typed asymptotic/resolvent premises (=thm:time=, =thm:markov= -> =conditional_deduction=).
+
+Stopping condition: Stages 1-5 (or the user-chosen subset) pass all four acceptance gates above and are committed cleanly in =othello=. Stage 6 PDE/diffusion theorems (=thm:mass=, =thm:general=, =thm:poincare=) remain out of scope (manuscript-primary).

@@ -1,4 +1,4 @@
-# Lean Certification Plan — `conference-noise-metastability` (`C1395`)
+# Lean Certification Plan — `conference-noise-metastability` (`C1405`, split from `C1395`)
 
 **Date:** 2026-12-08  
 **Current baseline:** `10 claims`: `0 complete`, `0 conditional_deduction`, `1 fragment` (`thm:graph`), `9 absent`; `6` kernel-checked `decide` terminals in `OrderTenMatrix.lean` (`[propext, Quot.sound]`).
