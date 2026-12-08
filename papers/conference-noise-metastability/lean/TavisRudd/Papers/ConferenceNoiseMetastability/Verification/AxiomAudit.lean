@@ -7,11 +7,9 @@ Prints the Lean axiom dependencies of every public terminal exported by
 `TavisRudd.Papers.ConferenceNoiseMetastability.PaperInterface`.
 -/
 
-open TavisRudd.Papers.ConferenceNoiseMetastability
-
-#print axioms orderTenConference_diag
-#print axioms orderTenConference_symm
-#print axioms orderTenConference_sq
-#print axioms orderTenConference_mul_binaryEigenstate
-#print axioms binaryEigenstate_gram
-#print axioms binaryEigenstate_outer
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.orderTenConference_diag
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.orderTenConference_symm
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.orderTenConference_sq
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.orderTenConference_mul_binaryEigenstate
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.binaryEigenstate_gram
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.binaryEigenstate_outer

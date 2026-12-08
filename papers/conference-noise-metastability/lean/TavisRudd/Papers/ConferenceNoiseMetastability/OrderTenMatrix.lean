@@ -12,7 +12,7 @@ eigenstates `binaryEigenstate`, and proves the finite integer matrix identities:
 
 Scope and trust boundary: all theorems in this module are proved by Lean kernel
 reduction (`decide`) over finite index sets `Fin 10` and `Fin 6`, with no
-external certificates, axioms, or `native_decide`. Analytic Laplace, capacity,
+external certificates, custom axioms, or unverified compiler evaluation. Analytic Laplace, capacity,
 Poincaré, and Markov-chain results reside in the accompanying manuscript.
 -/
 

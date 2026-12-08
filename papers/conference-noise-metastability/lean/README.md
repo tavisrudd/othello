@@ -36,8 +36,16 @@ TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit
 
 ## Scope and trust boundary
 
+Checked coverage snapshot: 10 claims; 9 absent; 1 fragmentary; 0 conditional; 0 complete; 6 reviewer terminals, of which 0 are machinery serving no current manuscript claim.
+
 All theorems in `OrderTenMatrix` are proved by Lean kernel reduction over
 finite index sets (`Fin 10`, `Fin 6`), with no `sorry`, no custom axioms, and
 no `native_decide`. The analytic Laplace asymptotics, two-sided Dirichlet-form
 capacity limit, local Poincaré inequality, and finite-dimensional Markov-chain
 convergence proofs live in the accompanying manuscript.
+
+Check the static claim-map, annotation, docstring, and dependency-graph gate with:
+
+```text
+python3 lean/verification/check_formal_artifact.py --source-only
+```

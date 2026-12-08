@@ -28,3 +28,13 @@ Run the optional non-load-bearing numerical diagnostics (QMC estimate of $K$ and
 ```text
 make verify-diagnostics
 ```
+
+## Formal-annotation and Lean claim-map audit
+
+Checked coverage snapshot: 10 claims; 9 absent; 1 fragmentary; 0 conditional; 0 complete; 6 reviewer terminals, of which 0 are machinery serving no current manuscript claim.
+
+Check manuscript annotations, imported-source and evidence registries, the deterministic dependency graph (`verification/dependency-graph.dot`), and the Lean claim map with:
+
+```text
+python3 lean/verification/check_formal_artifact.py --source-only
+```
