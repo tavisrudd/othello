@@ -6,8 +6,8 @@ Conference Network*.
 
 ## Toolchain
 
-- Lean: `leanprover/lean4:v4.32.0-rc1` (pinned in `lean-toolchain`)
-- Mathlib: commit `571b8a8e54219b4d393f75f4b8653fac08197fcc` (pinned in `lakefile.toml`)
+- Lean: `leanprover/lean4:v4.36.0` (pinned in `lean-toolchain`)
+- Mathlib: `v4.36.0` commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (pinned in `lakefile.toml`)
 - Nix shell: `flake.nix` + `flake.lock`
 
 ## Modules

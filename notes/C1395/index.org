@@ -128,7 +128,7 @@ Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics o
 :ID: org:01a2572f-cfd9-73be-8cbb-4fa0e6dd830d
 :ADDED: [2026-12-08 Tue 12:44]
 :END:
-- [X] Stub paper-local Lean 4 companion at =papers/conference-noise-metastability/lean/= following =papers/cubic-stabilization-m1/lean/= (pinned =v4.32.0-rc1=, Mathlib =571b8a8e54219b4d393f75f4b8653fac08197fcc=, =flake.nix=/=flake.lock=, =OrderTenMatrix.lean=; zero =sorry=, prose gate clean).
+- [X] Stub paper-local Lean 4 companion at =papers/conference-noise-metastability/lean/= following =papers/cubic-stabilization-m1/lean/= (pinned =v4.36.0=, Mathlib =fc4f59e577feb1a4956671bc04ac18aaaf8cd842=, =flake.nix=/=flake.lock=, =OrderTenMatrix.lean=; zero =sorry=, prose gate clean).
 - [ ] Formalize finite algebraic/combinatorial certificates ($C^2=9I$, $CV=3V$, 15 pair-cut spectra, $K_5$ quartic identity, $G(10,2)$ dodecahedron) in =papers/conference-noise-metastability/lean/= via =lean/scripts/lean-build-queue.py= (never direct =lake=).
 - [ ] Decide with Tavis whether to adopt =notes/formal-annotation-conventions.md= (=\evidence= / registry) on v1 or v2.
 - [ ] Run explicit =ej=+=tt= closeout pass after main gates pass; write **Mystery ledger** in dated report and log any incidental observations to =conference-networks= discovery track.
