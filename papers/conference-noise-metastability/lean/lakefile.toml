@@ -12,6 +12,7 @@ roots = [
   "TavisRudd.Papers.ConferenceNoiseMetastability.OrderTenMatrix",
   "TavisRudd.Papers.ConferenceNoiseMetastability.GroundStateEnergy",
   "TavisRudd.Papers.ConferenceNoiseMetastability.PairCuts",
+  "TavisRudd.Papers.ConferenceNoiseMetastability.K5Quartic",
   "TavisRudd.Papers.ConferenceNoiseMetastability.PaperInterface",
 ]
 

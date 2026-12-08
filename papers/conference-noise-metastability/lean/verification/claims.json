@@ -4,7 +4,8 @@
   "reviewer_modules": [
     "TavisRudd.Papers.ConferenceNoiseMetastability.OrderTenMatrix",
     "TavisRudd.Papers.ConferenceNoiseMetastability.GroundStateEnergy",
-    "TavisRudd.Papers.ConferenceNoiseMetastability.PairCuts"
+    "TavisRudd.Papers.ConferenceNoiseMetastability.PairCuts",
+    "TavisRudd.Papers.ConferenceNoiseMetastability.K5Quartic"
   ],
   "axiom_audit_module": "TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit",
   "terminal_namespace": "TavisRudd.Papers.ConferenceNoiseMetastability",
@@ -63,13 +64,23 @@
     },
     {
       "manuscript_label": "lem:comparison",
-      "coverage": "absent",
-      "declarations": [],
-      "objects": "The K_5 incidence quartic q(x) = Q(u) on the 4-dimensional slow kernel ker D^2 U(s_i), the union L of the five ground-state lines, the locally minimized effective potential U_eff(x) = U(x + y(x)), and the full potential U(x + y(x) + Y) in sheared vertex coordinates.",
-      "hypotheses": "x lies in a sufficiently small neighborhood of 0 in ker D^2 U(s_i) and Y lies in the 5-dimensional fast subspace im P_-.",
-      "conclusion": "q(x) is uniformly comparable to ||x||^2 dist(x, L)^2, U_eff(x) = q(x)(1 + O(|x|^2)) uniformly near 0, and U(x + y(x) + Y) >= c'(q(x) + |Y|^2) on a sufficiently small vertex neighborhood.",
-      "cautions": "Absent from Lean. Proved in the manuscript; the symbolic bundle ten-mode-metastability independently checks Q(u) and the transverse Hessian 100 I on the null ray.",
-      "statement_digest": "332f297a0003824a6e4d8c62e216e785578287014f46662278ff93bd94f2660e"
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRudd.Papers.ConferenceNoiseMetastability.switched_binaryEigenstate_eq",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.junctionIncidence_row",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.junctionIncidence_rows_distinct",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.junctionIncidence_gram",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.junctionQuartic_eq_sum_sq",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.junctionQuartic_nonneg",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.junctionQuartic_eq_zero_iff",
+        "TavisRudd.Papers.ConferenceNoiseMetastability.junctionQuartic_zeroRay_add"
+      ],
+      "objects": "At each binary vertex s_i: the K_5 incidence matrix M (junctionIncidence) on the ten coordinates and the five other labels; the junction quartic Q(u) = (13 p_2^2 - 20 p_4)/8 on u : Fin 5 -> R (junctionQuartic), the pair values pairDefect, and the zero rays zeroRay a = permutations of (4,-1,-1,-1,-1).",
+      "hypotheses": "i ranges over Fin 6 and labels j, j' over the five labels other than i; for the quartic statements sum_a u_a = 0, and for the expansion v_a = 0 and sum_k v_k = 0.",
+      "conclusion": "s_i s_j = 2 M_{.,j} - 1; each coordinate is incident to i and exactly two other labels, with distinct coordinates giving distinct pairs; M^T M = 3 I_5 + J_5; Q(u) = (3/2) sum over ordered pairs a != b of pairDefect(u,a,b)^2; Q(u) >= 0; Q(u) = 0 iff u = t zeroRay a for some a, t; Q(zeroRay a + s v) = 50 s^2 p_2(v) + 10 s^3 p_3(v) + s^4 Q(v), so the normal Hessian at each zero ray is 100 I.",
+      "cautions": "Fragment. Lean proves the qualitative content of the first comparison clause (q >= 0 with zero set exactly the five lines L, stated in the u coordinates where x = Mu) and the nondegenerate normal Hessian 100 I used in its proof, together with the K_5 incidence identification. Not formalized: the identification of pairDefect with P_- b, the two-sided bound c ||x||^2 dist(x,L)^2 <= q(x) <= C ||x||^2 dist(x,L)^2 (homogeneity, symmetry, compactness), U_eff(x) = q(x)(1 + O(|x|^2)), the degree-four expansion U_eff(Mu) = Q(u) + O(||u||^6), and the comparison inequality for U(x + y(x) + Y); those are proved in the manuscript.",
+      "statement_digest": "332f297a0003824a6e4d8c62e216e785578287014f46662278ff93bd94f2660e",
+      "terminal_digest": "bcc9ed1c6e0149398bf8de7e04dc7f0042dad7d3995c866f7445df272926ecbc"
     },
     {
       "manuscript_label": "thm:mass",

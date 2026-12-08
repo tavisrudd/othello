@@ -35,3 +35,11 @@ Prints the Lean axiom dependencies of every public terminal exported by
 #print axioms TavisRudd.Papers.ConferenceNoiseMetastability.cutGramMatrix_sq
 #print axioms TavisRudd.Papers.ConferenceNoiseMetastability.switchedCoupling_mul_self
 #print axioms TavisRudd.Papers.ConferenceNoiseMetastability.switchedCoupling_cos_two_mul_sq
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.switched_binaryEigenstate_eq
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.junctionIncidence_row
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.junctionIncidence_rows_distinct
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.junctionIncidence_gram
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.junctionQuartic_eq_sum_sq
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.junctionQuartic_nonneg
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.junctionQuartic_eq_zero_iff
+#print axioms TavisRudd.Papers.ConferenceNoiseMetastability.junctionQuartic_zeroRay_add
