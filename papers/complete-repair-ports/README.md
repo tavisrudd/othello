@@ -173,7 +173,7 @@ axiom-audit instructions in [`lean/README.md`](lean/README.md).
   revision.
 - `verification/` contains release and evidence checks.
 - `refs.bib` contains the bibliography.
-- `.zenodo.json` contains deposit metadata; it creates no deposit or DOI.
+- `.zenodo.json` contains deposit metadata.
 
 ## AI assistance
 
