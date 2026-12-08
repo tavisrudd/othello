@@ -437,3 +437,17 @@ id = "conference_noise_metastability"
 dir = "papers/conference-noise-metastability"
 main = "main.tex"
 lane = "conference-networks"
+adopted_labels = [
+  "thm:graph",
+  "thm:bridge",
+  "lem:comparison",
+  "thm:mass",
+  "thm:cap",
+  "thm:time",
+  "thm:general",
+  "thm:poincare",
+  "thm:markov",
+  "thm:six-census",
+]
+manifest = "lean/verification/claims.json"
+manifest_labels = "claims[].manuscript_label"
