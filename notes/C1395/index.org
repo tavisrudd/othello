@@ -84,12 +84,12 @@ Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics o
 :END:
 - [X] Dispatch fresh isolated cold referee read on =papers/conference-noise-metastability/main.tex= alone (no =README.md=, =literature_audit.md=, or =DISPOSITION.md=).
 - [X] Save full journal-style referee report to =notes/C1395/referee-cold-1.md= (Recommendation: *Minor Revision*; Sections 1–6 verified line-by-line; 4 Major + 9 Minor findings).
-- [ ] Resolve every Major/Minor finding:
-  - M1: Make whole-line-germ condition an explicit hypothesis of Theorem 7.1 (cannot be deduced from quartic homogeneity $q(-x)=q(x)$).
-  - M2: Introduce $V$, $L_{\varepsilon,V}$, $\mathcal D_{\varepsilon,V}$, vertex indices $q_i, H_{f,i}$, and disjoint small-ball regime in Theorem 7.1.
-  - M3: Resolve external order-six dependency in Section 7 (decide: self-contained appendix from Packet III vs conditional framing citing companion).
-  - M4: Strip all draft/process residue (=RESEARCH DRAFT=, =Prepared for Tavis Rudd=, =Editorial recommendation=, =Evidence and scope=, =preceding research packets=, etc.).
-  - m1–m9: All 9 minor fixes (=\dd\operatorname{vol}= vs =V=, =\ker D^2 U(s_i)=, unify =Y=/=Z=, Theorem 3.1/5.1 one-liners, Zenodo DOI =10.5281/zenodo.21766747=).
+- [X] Resolve every Major/Minor finding:
+  - M1: Made whole-line-germ condition an explicit hypothesis (a) of Theorem 7.1.
+  - M2: Introduced $V$, $L_{\varepsilon,V}$, $\mathcal D_{\varepsilon,V}$, vertex indices $q_i, H_{f,i}$, and disjoint small-ball regime in Theorem 7.1.
+  - M3: Added self-contained Appendix A (=thm:six-census=) proving the $n=6$ degree-252 / 132-equilibria / $G(10,2)$ dodecahedral census (option A approved by Tavis; backed by =six_mode_dodecahedron.json=).
+  - M4: Stripped all draft/process residue from =main.tex=, =README.md=, and =visual_proof/=.
+  - m1–m9: Applied all 9 minor fixes (=\dvol=, =\ker D^2 U(s_i)=, unified =Y=/=Z=, Theorem 3.1/5.1 one-liners, Zenodo DOI =10.5281/zenodo.21766747=).
 - [ ] Commission second fresh cold read (Codex =gpt-6-astra= per supervisor handoff) after revisions before release.
 
 * TODO Phase 3: Literature audit & claim-proof-novelty ledger

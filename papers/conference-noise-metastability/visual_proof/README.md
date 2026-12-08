@@ -1,3 +1,11 @@
-# Visual proof companion
+# Visual companion
 
-The final four-page PDF and its matching editable TikZ/LaTeX are retained unchanged. Build with `pdflatex -interaction=nonstopmode -halt-on-error noise_visual_proof.tex` twice. Read before Packet V for exposition; use Packet V for the complete analytic hypotheses and capacity proof. The exact two-dimensional quartic slice is a section, not a projection of the full four-dimensional sublevel geometry. The mean hitting time applies to a capacitary initial law and the stated order of limits; the full process convergence is open. The visual proof is not a substitute for the analytic estimates.
+Four-page visual companion (`noise_visual_proof.tex`, `noise_visual_proof.pdf`)
+to *Noise Chooses Six States: Barrierless Metastability in a Conference Network*
+(`../main.tex`). Rebuild from the parent paper directory with `make visual`.
+
+The two-dimensional quartic slice shown is a coordinate section, not a
+projection of the full four-dimensional sublevel geometry. The mean hitting
+time applies to the capacitary boundary starting law and the stated order of
+limits; full trace-process convergence remains open. The figures illustrate,
+but do not replace, the analytic estimates in `../main.tex`.
