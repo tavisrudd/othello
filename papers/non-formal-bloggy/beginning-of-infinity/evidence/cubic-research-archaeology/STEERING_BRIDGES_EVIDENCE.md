@@ -1,0 +1,9 @@
+# User-led searches for mathematical connections
+
+The records show several ways a working conversation sought connections beyond its immediate result. These are selected examples, not a frequency estimate; assistant statements are reports of work, not independent verification of the mathematics.
+
+1. **Recent literature and existing papers.** Tavis asked what advances might combine with the papers and the day's results. The assistant proposed linking the marked Fermat member of a cubic pencil, an intermediate-Jacobian decomposition and a Fano-cycle derivative. The new projected-cycle question followed in that conversation. [B20–B22]
+2. **Structural explanation.** Tavis asked why an arithmetic result should hold and which other theories connected to it. The preserved message establishes the request; a particular downstream consequence has not been isolated. [B29]
+3. **Transport between domains.** Tavis asked what richer structures or transports might have been overlooked. The assistant reported both a possible Richelot correspondence and a negative result for a proposed signed-tensor lift. The packet records the report, not an independent check of those mathematical assertions. [B34,B35]
+4. **Feedback from another chat.** Tavis brought an AI-generated brainstorm into the working session; the assistant identified a coefficient-field descent question it could test. The pasted mathematical proposal belongs to the other chat, while selecting and relaying it were Tavis's actions. [B30,B31]
+5. **Categorical presentation.** Stabilization-session records show Tavis asking for a category-theory diagram and then for two proof routes to share a categorical spine. A subsequent exchange distinguished the agent's goal of shortening the paper from the user's authority over the editorial decision. [RA01–RA07,RA10–RA13]

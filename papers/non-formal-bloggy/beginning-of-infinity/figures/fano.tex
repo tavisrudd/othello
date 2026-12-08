@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Latex,font=\small,box/.style={draw=navy!40,rounded corners=3pt,text width=3.7cm,align=center,minimum height=.9cm,inner sep=4pt}]
+\node[box] (a) at (-4.35,0){Earlier geometry\\and derivative bridge};
+\node[box,draw=teal] (b) at (0,0){176c2\\Two Fano cycles};
+\node[box] (c) at (4.35,0){Integral Selmer basis\\and analytic order two};
+\node[box] (d) at (-4.35,-1.75){Family\\Spreading independence};
+\node[box] (e) at (0,-1.75){Heights\\Leading-term comparison};
+\node[box] (f) at (4.35,-1.75){Griffiths groups\\Isogeny towers};
+\draw[->,teal,thick] (a)--(b);\draw[->,teal,thick] (b)--(c);
+\draw[->,muted,dashed] (b.south)--++(0,-.33)-|(d.north);\draw[->,muted,dashed] (b.south)--(e.north);\draw[->,muted,dashed] (b.south)--++(0,-.33)-|(f.north);
+\end{tikzpicture}

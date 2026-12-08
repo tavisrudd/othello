@@ -1,0 +1,11 @@
+{
+  "theta": "-108*a**2 - 114*a - 172",
+  "gamma": "324*a**2/5 - 216*a/5 - 288/5",
+  "delta": "-8*a**2 + 26*a - 7",
+  "norm_delta": 24025,
+  "norm_gamma_squared_minus_108": "-9602937001152/625",
+  "model_identity": "passed",
+  "prime_factorization_and_generators": "passed",
+  "field_arithmetic_342_samples": "passed",
+  "norm_and_recovery_identities": "passed"
+}

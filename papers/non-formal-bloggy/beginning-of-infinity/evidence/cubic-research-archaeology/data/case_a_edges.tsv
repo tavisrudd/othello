@@ -1,0 +1,17 @@
+source	destination	relationship	evidence	confidence
+A_M1	A_M2	research continuation	A01;A02	medium
+A_M2	A_M6	proof repair and extension	A02;A05;A06	medium
+A_M3	A_M4	parallel objections to wider ambition	A03;A04	medium
+A_M6	A_M7	current statement	A05;A07	high
+A_M4	A_M7	limits and sharpness	A04;A07	high
+A_M0	A_M2	route repair and later audit	A09;A10	high
+A_M4	A_M8	all-m obstruction abandoned; constructive sharpness	A04;A12	medium
+A_M6	A_M8	one-stabilization supplies lower bound	A07;A12	high
+A_P0	A_P1	research branching: cap/arc witness to Clebsch	A18;A19	medium
+A_P1	A_P2	Clebsch programme progression; exact intermediate steps unresolved	A19;A20	medium
+A_P2	A_M1	epilogue becomes cubic lane	A01;A20;A21	high
+A_P3	A_M0	initial quantum calculation to claimed then retracted atom proof	A22;A09	high
+A_P2	A_P3	distinct convergent investigations; exact initial causal direction unresolved	A20;A21;A22	low
+A_P3	A_U1	later user-directed representational framing	A22;RA01;RA02	medium
+A_U1	A_U2	related categorical framing requested in subsequent session	RA01;RA02;RA03;RA04;RA05	medium
+A_M6	A_U3	later review feedback on revised manuscript	A16;U08	medium

@@ -1,0 +1,116 @@
+{
+  "selmer_research_packet": [
+    {
+      "file": "verify.py",
+      "returncode": 0,
+      "seconds": 3.71
+    },
+    {
+      "file": "kummer_witness.py",
+      "returncode": 0,
+      "seconds": 1.08
+    },
+    {
+      "file": "verify_depth3.py",
+      "returncode": 0,
+      "seconds": 0.82
+    }
+  ],
+  "kummer_research_packet": [
+    {
+      "file": "certify_walks.py",
+      "returncode": 0,
+      "seconds": 5.66
+    },
+    {
+      "file": "verify_norms.py",
+      "returncode": 0,
+      "seconds": 4.51
+    },
+    {
+      "file": "rank_bounds.py",
+      "returncode": 0,
+      "seconds": 1.45
+    },
+    {
+      "file": "verify_symbolic.py",
+      "returncode": 0,
+      "seconds": 2.3
+    }
+  ],
+  "tower_return_packet": [
+    {
+      "file": "verify_returns.py",
+      "returncode": 0,
+      "seconds": 1.54
+    },
+    {
+      "file": "verify_geometry.py",
+      "returncode": 0,
+      "seconds": 9.07
+    }
+  ],
+  "optimal_selmer_fields_packet": [
+    {
+      "file": "verify_optimal.py",
+      "returncode": 0,
+      "seconds": 3.75
+    }
+  ],
+  "period_one_packet": [
+    {
+      "file": "verify_geometry.py",
+      "returncode": 0,
+      "seconds": 12.06
+    },
+    {
+      "file": "verify_local.py",
+      "returncode": 0,
+      "seconds": 1.57
+    },
+    {
+      "file": "verify_tensor.py",
+      "returncode": 0,
+      "seconds": 5.15
+    },
+    {
+      "file": "verify_raw.py",
+      "returncode": 0,
+      "seconds": 1.52
+    }
+  ],
+  "exceptional_descent_packet": [
+    {
+      "file": "verify_descent.py",
+      "returncode": 0,
+      "seconds": 10.45
+    },
+    {
+      "file": "verify_parity.py",
+      "returncode": 0,
+      "seconds": 4.06
+    }
+  ],
+  "level3_descent_packet": [
+    {
+      "file": "verify_twists.py",
+      "returncode": 0,
+      "seconds": 1.85
+    },
+    {
+      "file": "rank_obstructions.py",
+      "returncode": 0,
+      "seconds": 1.74
+    },
+    {
+      "file": "verify_mw.py",
+      "returncode": 0,
+      "seconds": 10.65
+    },
+    {
+      "file": "branch_sieve.py",
+      "returncode": 0,
+      "seconds": 32.03
+    }
+  ]
+}

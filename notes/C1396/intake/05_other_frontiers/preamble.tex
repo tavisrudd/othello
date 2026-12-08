@@ -1,0 +1,14 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.88in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,enumitem,hyperref,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{13344A}
+\definecolor{teal}{HTML}{156B70}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{navy} RESEARCH NOTES / DECEMBER 2026}\fancyhead[R]{\small\sffamily\color{navy} \packetnum}\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=*,nosep}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{conjecture}[theorem]{Conjecture}\newtheorem{problem}[theorem]{Problem}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\im}{\operatorname{im}}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\one}{\mathbf 1}\newcommand{\supp}{\operatorname{supp}}\newcommand{\E}{\mathcal E}\newcommand{\status}[1]{\textsf{\color{teal}\textbf{#1}}}
+\newcommand{\front}[3]{\begin{titlepage}\thispagestyle{empty}\vspace*{0.3in}{\color{teal}\Large\sffamily RESEARCH DEVELOPMENT PACKET / #1\par}\vspace{0.65in}{\color{navy}\Huge\bfseries #2\par}\vspace{0.28in}{\Large #3\par}\vspace{0.35in}\rule{\textwidth}{0.8pt}\par\vspace{0.25in}{\large Prepared for Tavis Rudd\par 7 December 2026\par}\vfill\textbf{Research status.} Working mathematical notes, not a submitted or refereed manuscript. Proofs, exact finite checks, computational observations and conjectures are distinguished. Priority claims are intentionally reserved.\par\vspace{0.2in}\textbf{Source context.} Tavis Rudd's conference-cut spectra and mathematics portfolio, with selected synchronization literature.\end{titlepage}}

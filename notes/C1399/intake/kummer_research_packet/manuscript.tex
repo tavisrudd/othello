@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks,pdftitle={All-depth ramification and Kummer independence in a cubic isogeny tower}]{hyperref}
+\definecolor{ink}{HTML}{243B50}
+\definecolor{muted}{HTML}{52616E}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\color{muted} ALL-DEPTH KUMMER INDEPENDENCE}
+\rhead{\small\sffamily\color{muted} RESEARCH DRAFT 02}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0.18em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\G}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hf}{H^1_f}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\color{muted} RESEARCH PACKET 02 \hfill 7 DECEMBER 2026}\par
+\vspace{1.1em}
+{\color{ink}\LARGE\bfseries All-depth ramification and Kummer independence in a cubic isogeny tower\par}
+\vspace{0.65em}
+{\large\itshape A companion to the symmetric-fifth Griffiths tower and Selmer amplification notes\par}
+\vspace{0.5em}
+{\small Draft prepared for Tavis Rudd. Literature priority and publication status are not asserted.}\par
+\vspace{0.7em}
+\noindent\textbf{Abstract.} The transport squareclasses of the $3$-isogeny tower of $176\mathrm{c}2$ admit a local parity simplification: at an ordinary nonspecial prime their valuations depend only on the terminal parameter $t_n-5$. We prove that every non-backtracking ordinary isogeny path with rational directed endpoints is rational. Exact finite-state computations at $17,43,107$, modulo the squares of these primes, then certify a valuation functional supported at exactly one path at \emph{every positive depth}. Thus all $3^n$ conjugate transport squareclasses at depth $n$ are independent over the normal path field, and even over the full $3$-power division field. Any two layers of opposite parity are jointly independent. Four valuation witnesses at $7057,479533,17,43$ prove simultaneous independence of the selected depths $3,6,9,12$, a total of $551{,}880$ squareclasses. The corresponding finite Galois groups and degrees are exact. For arbitrary positive multiples $n\geq6$ of three the cumulative Kummer rank satisfies
+\[
+\boxed{3^n+3^{n-3}\leq r_n\leq D_n=\sum_{3\mid m,\,1\leq m\leq n}3^m.}
+\]
+In particular $r_n/D_n>728/729$. These new arithmetic statements require neither a nonzero Abel--Jacobi class nor an unreleased Diophantine theorem. The Selmer applications still depend on the source tower's geometric detector. Two independently implemented methods agree at all sixty tested prime--depth pairs through depth twelve; exact integer resultants provide a third check through depth six.
+
+\vspace{0.7em}
+\noindent\colorbox{ink!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+\textbf{Status and scope.} The explicit transport formula and modular parametrization are taken from the unrefereed source manuscript. The argument below rederives the required Galois-image calculation, proves the new valuation and independence criteria, and provides finite certificates. It does not prove the original Fano seed detector, or simultaneous independence at arbitrarily many layers.}}
+\vspace{0.8em}
+
+\noindent\textbf{Main new distinction.} Individual-layer independence is now an all-depth theorem, not merely a large finite computation. Simultaneous independence is proved through depth twelve and for every opposite-parity pair of depths.
+\vfill
+{\small\sffamily\color{muted} Includes PDF and TeX; two dependency-free certificate programs; optional symbolic replay; JSON states and resultants; CSV bounds; audit and SHA-256 manifest.}
+\newpage
+\tableofcontents
+
+\section{The tower and arithmetic input}
+Let $E=176\mathrm{c}2$ and $E'=176\mathrm{c}1$, with
+\[
+ E':y^2=x^3-x^2+3x+1,\qquad w=-729/11.
+\]
+The modular parameter $t$ on $X_0(3)$ is normalized by the source tower manuscript \cite{tower} so that the two ordered endpoints have $j$-invariants
+\[
+ J_1(t)=\frac{(t+27)(t+243)^3}{t^3},\qquad
+ J_3(t)=\frac{(t+27)(t+3)^3}{t}.
+\]
+The Fricke involution is $t\mapsto729/t$. Starting at the edge $t_0=w$, continue a path by choosing any root $s$ of
+\begin{equation}\label{eq:cubic}
+ g_t(s)=s^3-(t^3+36t^2+270t)s^2-(729t^2+26244t)s-531441t.
+\end{equation}
+Indeed
+\[
+ (s+27)(s+243)^3-J_3(t)s^3=(s-729/t)g_t(s).
+\]
+The excluded root is the reverse of the preceding edge. In characteristic zero the paths are identified with cyclic subgroups of order $3^{n+1}$ extending the rational initial line $C\subset E'[3]$, by the modular interpretation of the source manuscript. Write $\mathcal L_n$ for the set of these $3^n$ paths, $K_v$ for the field of the parameters of path $v$, $S_n$ for the compositum of the $K_v$ at depth $n$, and $M_n=\Q(E'[3^{n+1}])$. Thus $S_n\subset M_n$. The fields $S_n$ are nested and Galois; each path field has normal closure $S_n$, as follows from transitivity below.
+
+For $v=(t_0,\ldots,t_n)$, the transport formula of \cite[Proposition \texttt{prop:twist-product}]{tower} is
+\begin{align}
+ \Delta_v&=\prod_{i=0}^{n-1}a(t_i)b(t_{i+1}),\label{eq:delta}\\
+ a(t)&=(t-5)(t+3)(t^2+18t-27),\nonumber\\
+ b(t)&=(t-5)(t+243)(t^2-486t-19683).\nonumber
+\end{align}
+We work with these explicit representatives, whose squareclasses give the source transport characters. The formula is imported; no assumption about the corresponding cycle's nonvanishing is used for any Kummer statement. All factors are nonzero in characteristic zero: the special $j$-values $0,1728$ are excluded by non-CM, and $t=5$ is excluded since $J_3(5)=16384/5$ has nonintegral $j$ at $5$, whereas the isogeny class of $E'$ has potentially good reduction there. The initial $j$-invariant is $8192/11$, so $E'$ is non-CM.
+
+\subsection{Path Galois group}
+For completeness the elementary image computation from \cite[Proposition \texttt{prop:level}]{tower} is recalled with separately replayed finite inputs.
+\begin{lemma}\label{lem:image}
+In a basis adapted to $C$, the image on $T_3(E')$ is the full inverse image of the Borel subgroup of $\operatorname{GL}_2(\F_3)$.
+\end{lemma}
+\begin{proof}
+The rational line gives containment in the Borel. The point counts at $7,13$ are $10,18$, giving traces $-2,-4$. At $7$ the Frobenius is non-scalar modulo $3$ because its discriminant $-24$ is not divisible by $9$; it has repeated eigenvalue $-1$ modulo $3$. Its square gives a nontrivial unipotent and its cube gives $-I$ modulo $3$. Complex conjugation has determinant $-1$, so the residual diagonal quotient and unipotent subgroup are both full.
+
+The four roots of the $3$-division polynomial $3x^4-4x^3+18x^2+12x-13$ modulo $13$ are $0,5,6,12$. Therefore $F_{13}$ is scalar modulo $3$, and the trace makes it $+I$. Write $F_{13}=I+3A$. Then $\operatorname{tr} A=-2$, $\det A=18/9=2$, so $\bar A$ has nonsquare discriminant and nonzero trace. Let $W$ be the image of the first congruence layer of the Galois image in $M_2(\F_3)$. It is a Borel-stable vector space containing $\bar A$. Write $e=e_{12}$, $f=e_{21}$, $D=\operatorname{diag}(1,-1)$, $u=1+e$. The odd part of $\bar A$ under conjugation by $D$ is $Y=be+cf$, with $c\ne0$ since $\bar A$ has no invariant line. The even part of $uYu^{-1}-Y=c(D-e)$ gives $D$; then $uDu^{-1}-D=e$ in characteristic three gives $e$, and $Y$ gives $f$. These span the traceless subspace, and the trace of $\bar A$ gives the full space. Cubing $(1+3^kX)$ produces $1+3^{k+1}X$ modulo $3^{k+2}$ for every $k\geq1$. All subsequent congruence layers are full, and closedness gives the claimed image.
+\end{proof}
+\begin{proposition}\label{prop:degree}
+For $n\geq1$ the faithful path group $H_n=\G(S_n/\Q)$ is transitive, with
+\[
+ |H_n|=2\cdot3^{3n-2},\qquad [M_n:\Q]=12\cdot3^{4n}.
+\]
+\end{proposition}
+\begin{proof}
+Label paths by $x\in\Z/3^n\Z$ through the subgroup generated by $e_1+3xe_2$ modulo $3^{n+1}$. Matrices normalized by the upper-left entry have the form $\left(\begin{smallmatrix}1&b\\3c&d\end{smallmatrix}\right)$ with $d$ a unit. Their action is $x\mapsto(c+dx)/(1+3bx)$ modulo $3^n$. Translations are transitive. A transformation fixing all $x$ fixes $0,1,-1$, giving $c=0$, $d=1$ modulo $3^n$ and $b=0$ modulo $3^{n-1}$. Conversely these conditions suffice. Counting the triples $c,d,b$ modulo $3^n,3^n,3^{n-1}$ gives $3^n(2\cdot3^{n-1})3^{n-1}$. The full division-field degree is the order $12$ of the residual Borel times the $n$ congruence layers of size $3^4$.
+\end{proof}
+
+\section{Terminal ramification detects a whole layer}
+Call a prime $p$ \emph{admissible for ramification} if $p>11$, $E'$ has good ordinary reduction at $p$, and $\Q(\sqrt{a_p^2-4p})$ is neither $\Q(i)$ nor $\Q(\sqrt{-3})$. Here $a_p=p+1-\#E'(\F_p)$. These conditions exclude $j=0,1728$ anywhere in the geometric ordinary isogeny class: an ordinary curve with one of those $j$-values has the corresponding exceptional endomorphism field. The discriminant of $E'$ is $-2816=-2^8\cdot11$.
+
+\begin{lemma}[Endpoint valuation]\label{lem:valuation}
+Let $p$ be admissible and fix any prime of $M_N$ above $p$, where $N\geq n$. For each path $v\in\mathcal L_n$ the valuation, normalized by $v_p(p)=1$, satisfies
+\begin{equation}\label{eq:parity}
+ v_p(\Delta_v)\equiv v_p(t_n-5)\pmod2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The division field is unramified at $p$ by good reduction and $p\ne3$. All parameters are integral units, inductively by the monic cubic \eqref{eq:cubic} whose constant term is $-3^{12}t$. Reducing the modular path gives successive $3$-isogenies in the geometric ordinary isogeny class, so no endpoint has $j=0$ or $1728$. In particular the factors other than $t-5$ in $a(t),b(t)$ are units. For the quadratic factors use the exact identities
+\[
+ J_1(t)-1728=\frac{(t^2-486t-19683)^2}{t^3},\quad
+ J_3(t)-1728=\frac{(t^2+18t-27)^2}{t}.
+\]
+The product \eqref{eq:delta} contains $t_0-5$ and $t_n-5$ once and each intervening $t_i-5$ twice. Since $t_0-5=-784/11$ is a unit at $p>11$, the parity formula follows.
+\end{proof}
+
+For a prime $p$ as above and a depth $n$, we use the following two statuses:
+\begin{itemize}
+ \item \textbf{one}: exactly one of the $3^n$ paths has $t_n\equiv5\pmod p$, and its terminal parameter satisfies $v_p(t_n-5)=1$;
+ \item \textbf{absent}: no path has $t_n\equiv5\pmod p$.
+\end{itemize}
+The status is independent of the chosen embedding into $\overline{\Q}_p$, since changing the embedding just permutes paths. A third computational status, \textbf{higher}, records exactly one path with $v_p(t_n-5)\geq2$ and is not used as a valuation-one witness.
+\begin{proposition}[Coordinate valuation witness]\label{prop:one}
+If $p$ has status \textbf{one} at depth $n$, the $3^n$ squareclasses $[\Delta_v]$ are linearly independent in $M_N^\times/M_N^{\times2}$ for every $N\geq n$, and therefore in $S_n^\times/S_n^{\times2}$.
+\end{proposition}
+\begin{proof}
+At a prime over $p$, the functional $v_p\bmod2$ on the path generators is one on a single basis vector, zero on every other. By transitivity, conjugating the prime yields a coordinate functional for each path. A putative relation modulo squares has valuation zero modulo two at every such prime, forcing every coefficient to vanish. No claim about the residue degree of $p$ in $M_N$ is needed: the field is unramified, which is enough for valuation parity.
+\end{proof}
+\begin{remark}
+Each nonzero squareclass in this layer has odd valuation at some place over the witness prime. This proves more than abstract independence: the relative multiquadratic extension has no nontrivial subextension unramified at all places above that prime. Independence remains true after any finite base extension of $S_n$ having odd ramification indices at those witness places. The same observation applies to the multi-layer witnesses below.
+\end{remark}
+
+\section{Why finite-field walks certify all paths}
+A direct enumeration of only the rational paths would normally miss paths whose parameters lie in extension fields. The following observation removes that obstruction in the present ordinary situation.
+\begin{lemma}[Rational endpoints]\label{lem:rational}
+In an ordinary geometric prime-to-$p$ isogeny graph with no extra automorphisms, any non-backtracking path of $3$-isogenies whose first and last directed edges are rational over $\F_p$ consists entirely of rational directed edges.
+\end{lemma}
+\begin{proof}
+We use the standard ordinary isogeny-volcano properties (Kohel; see \cite{volcano}, Theorem 7 and the description of ascending and horizontal isogenies). At a vertex where the endomorphism order is not $3$-maximal there is exactly one ascending $3$-isogeny, all other ones descending. At a $3$-maximal vertex a horizontal isogeny corresponds to an invertible ideal of norm $3$, and any other edge descends. These descriptions apply over $\overline{\F}_p$ (or over a sufficiently large finite field containing all the finitely many edges in question).
+
+At an ordinary rational vertex, the unique ascending edge is Galois-stable. Horizontal edges are Galois-stable individually: all geometric endomorphisms of an ordinary elliptic curve are defined over its base finite field, since they commute with Frobenius in the commutative endomorphism algebra. The ideal kernels of the horizontal isogenies are therefore stable. A coarse rational vertex or edge causes no ambiguity here because the only geometric automorphisms are $\pm1$, which preserve each subgroup.
+
+In a non-backtracking path, once an edge descends, the only ascending edge at its target is the edge just traversed in reverse. It is forbidden, and there are no horizontal edges at that lower vertex. Thus all remaining edges descend. The prefix before the first descent consists of ascending and horizontal edges and is rational inductively from the initial endpoint. Starting at the last rational endpoint and reversing the descending suffix gives ascending edges, all rational by the same argument. Together these cover the whole path.
+\end{proof}
+\begin{corollary}\label{cor:walk}
+At an admissible prime, every reduction path from $w$ to the terminal parameter $5$ consists of parameters in $\F_p$. Each such path lifts uniquely to a characteristic-zero path in $\Q_p$; there are no other characteristic-zero paths reducing to $5$.
+\end{corollary}
+\begin{proof}
+Both $w$ and $5$ are rational directed parameters. Any path ending at $5$ belongs to the ordinary nonspecial isogeny class of $E'$, so Lemma~\ref{lem:rational} applies. At such a vertex the modular quartic has four distinct roots in $\overline{\F}_p$: they parametrize distinct subgroup lines, or equivalently the derivative of $J_1$ is a unit at each of the roots. The reverse root is distinct. Thus each forward cubic has three distinct roots and Hensel's lemma lifts each choice uniquely, including the choices in $\F_p$. Conversely every characteristic-zero path reduces to a path and the distinct roots guarantee the bijection. The lift of a rational residue path has all its parameters in $\Q_p$.
+\end{proof}
+
+\subsection{Deterministic state recurrence modulo \texorpdfstring{$p^2$}{p squared}}
+Let $A_p(n)$ be the multiset of terminal parameters modulo $p^2$ obtained from all rational residue paths of length $n$. Multiplicities count paths, not just distinct terminal parameters. Start at
+\[
+ A_p(0)=\{-729\cdot11^{-1}\bmod p^2\}.
+\]
+For every $t\in A_p(n)$ enumerate the distinct roots $s\in\F_p$ of $g_t(s)$. Choose the integer representative $0\leq s<p$ and lift by
+\begin{equation}\label{eq:hensel}
+ s^*=s-p\,\frac{g_t(s)}p\,g_t'(s)^{-1}\pmod{p^2}.
+\end{equation}
+The inverse is modulo $p$. The next multiset consists of all $s^*$, counted with the corresponding parent multiplicities. This recurrence is deterministic. By Corollary~\ref{cor:walk}, a terminal state containing exactly one path in the residue class $5$ and with lifted value unequal to $5$ modulo $p^2$ certifies status \textbf{one}; no such path certifies status \textbf{absent}. Repetition of the entire state proves repetition at all subsequent times. Merely seeing periodic residue signs at a few depths would not suffice.
+
+\section{All-depth finite certificates}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$p$ & $\#E'(\F_p)$ & $a_p$ & $4p-a_p^2$\\\midrule
+17 &12&6&32\\
+43 &34&10&72\\
+107&114&$-6$&392\\
+7057&6984&74&22752\\
+479533&479196&338&1803888\\\bottomrule
+\end{tabular}
+\caption{Primality by trial division and exact point counts by quadratic residues. None of the last-column values is a square or three times a square, and all traces are nonzero modulo $p$. Thus all five primes are admissible.}
+\label{tab:primes}
+\end{table}
+The included \texttt{certify\_walks.py} computes the complete periodic states using \eqref{eq:hensel}. It uses direct enumeration of all residues for the three small primes and independently computes roots with $\gcd(g_t(X),X^p-X)$ followed by polynomial splitting. Their full multiset states agree, not only their statuses. The exact repeated-state indices and residue conditions are as follows.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrr p{2.1in} p{1.0in}@{}}\toprule
+$p$&Preperiod&Period&Status \textbf{one} for $n\geq1$&Other status\\\midrule
+43&1&14&$n\not\equiv7\pmod{14}$&higher\\
+17&0&16&$n$ odd, $n\not\equiv5\pmod{16}$&even: absent; otherwise higher\\
+107&0&424&$n\equiv5\pmod8$&absent\\\bottomrule
+\end{tabular}
+\caption{Exact cycle certificates modulo $p^2$. The full finite states, including multiplicities, are in \texttt{walk\_certificate.json}. The joint period is 5936 after the initial step.}
+\label{tab:period}
+\end{table}
+\begin{theorem}[All-depth full independence]\label{thm:all}
+For every integer $n\geq1$ and every $N\geq n$,
+\[
+\boxed{\dim_{\F_2}\langle[\Delta_v]:v\in\mathcal L_n\rangle_{M_N}=3^n.}
+\]
+The same holds over $S_N$.
+\end{theorem}
+\begin{proof}
+If $n$ is even, $43$ has status \textbf{one}. If $n$ is odd and not $5$ modulo $16$, $17$ has status \textbf{one}. Otherwise $n\equiv5\pmod8$, and $107$ has status \textbf{one}. The finite-state cycle proof makes these statements valid for every positive $n$, with no depth cutoff. Apply Proposition~\ref{prop:one} at the indicated prime.
+\end{proof}
+\begin{corollary}[Transport representations at every depth]\label{cor:irreducible}
+Let $\varepsilon_v$ be the quadratic transport character of $G_{K_v}$ defined by \eqref{eq:delta}. The representations
+\[
+ U_n=\Ind_{G_{K_v}}^{G_\Q}\varepsilon_v
+\]
+are absolutely irreducible of dimension $3^n$ for every $n\geq1$. In particular the arithmetic separation is no longer restricted to $n\not\equiv1\pmod3$.
+\end{corollary}
+\begin{proof}
+The restrictions to $G_{M_n}$ are a direct sum of distinct nontrivial quadratic characters by Theorem~\ref{thm:all}. Any invariant subspace after extending scalars to an algebraic closure of the characteristic-zero coefficient field is a sum of their one-dimensional eigenspaces. The path action is transitive, so no nonzero proper invariant subspace exists.
+\end{proof}
+\begin{remark}
+The source's local return detector for cycles at multiples of three is a different condition. Removing the restriction on transport-character separation does not construct new nonzero Fano cycle classes at the other depths.
+\end{remark}
+
+\section{Simultaneous independence}
+\begin{lemma}[Elimination by valuation witnesses]\label{lem:eliminate}
+Let $I$ be a finite set of depths, and let $N\geq\max I$. Suppose its depths can be ordered $m_1,\ldots,m_s$ so that for every $i$ there is an admissible prime with status \textbf{one} at $m_i$ and status \textbf{absent} at every $m_j$ with $j>i$. Then the squareclasses from all the layers in $I$ are independent over $M_N$, and hence over $S_N$.
+\end{lemma}
+\begin{proof}
+Consider a relation across these layers. At the first prime, all later layers contribute even valuations by Lemma~\ref{lem:valuation}; varying the prime over its Galois conjugates isolates each coefficient of the first layer. All are zero. At step $i$ earlier layers have already been eliminated and later layers have even valuation at the chosen prime. Apply the same argument to layer $m_i$. Induction eliminates the whole relation. No assumption about valuations at already eliminated layers is required.
+\end{proof}
+\begin{theorem}[Every opposite-parity pair]\label{thm:pair}
+If $m,n\geq1$ have opposite parity, then all $3^m+3^n$ transport squareclasses from the two layers are jointly independent over $M_N$ for $N\geq\max(m,n)$ and over $S_N$.
+\end{theorem}
+\begin{proof}
+Eliminate the odd layer first. Its witness is $17$ or $107$, each of which has status \textbf{absent} at every even depth by Table~\ref{tab:period}. Then eliminate the even layer with $43$. Apply Lemma~\ref{lem:eliminate}.
+\end{proof}
+\begin{theorem}[Exact cumulative independence through twelve]\label{thm:twelve}
+Over $M_N$ and $S_N$, $N\geq12$, all the transport squareclasses at depths $3,6,9,12$ are jointly independent. Their number is
+\[
+\boxed{3^3+3^6+3^9+3^{12}=551{,}880.}
+\]
+\end{theorem}
+\begin{proof}
+The finite walk certificate and the independent resultant certificate below give the following exact statuses:
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}\toprule
+Prime & $3$ & $6$ & $9$ & $12$\\\midrule
+7057 & one & absent & absent & absent\\
+479533 & absent & one & absent & absent\\
+17 & one & absent & one & absent\\
+43 & one & one & one & one\\\bottomrule
+\end{tabular}
+\end{center}
+These are triangular witnesses in the indicated order. Lemma~\ref{lem:eliminate} gives the result. The four rows are finite arithmetic checks at admissible primes; they do not rely on the all-depth seed nonvanishing assertion.
+\end{proof}
+
+\section{Galois groups and quantitative consequences}
+\subsection{Exact individual-layer and finite cumulative splitting fields}
+Define the single-layer field and the selected cumulative field by
+\begin{align*}
+ P^{(n)}&=S_n(\sqrt{\Delta_v}:v\in\mathcal L_n),\\
+ P_n&=S_n(\sqrt{\Delta_v}:v\in\mathcal L_m,\ 3\mid m,\ 1\leq m\leq n),\quad 3\mid n.
+\end{align*}
+The fields are Galois over $\Q$ because rational Galois permutes the explicit representatives \eqref{eq:delta}. Write $C_2$ for the group of order two.
+\begin{corollary}[Exact signed permutation groups]\label{cor:groups}
+For every $n\geq1$,
+\begin{align*}
+ [P^{(n)}:\Q]&=2\cdot3^{3n-2}\,2^{3^n},\\
+ \G(P^{(n)}/\Q)&\simeq (C_2)^{3^n}\rtimes H_n,\\
+ P^{(n)}\cap M_n&=S_n.
+\end{align*}
+For selected $n=3,6,9,12$ the same statements hold for $P_n$ with $3^n$ replaced by $D_n=\sum_{3\mid m\leq n}3^m$, and with $H_n$ acting on the disjoint union of the selected layers via truncation. In particular
+\[
+ [P_{12}:\Q]=33{,}354{,}363{,}399{,}333{,}138\cdot 2^{551880}.
+\]
+\end{corollary}
+\begin{proof}
+Kummer theory gives the full elementary abelian relative group and degree over $S_n$. The field is generated by the square roots together with $S_n$. Its Galois group embeds in the signed permutation group, with permutation quotient $H_n$. The full diagonal kernel and surjection to $H_n$ imply that it is the entire inverse image of $H_n$ under the signed permutation projection. This is the stated semidirect product, not just a group extension of unknown splitting type. Independence persists over $M_n$, so the relative degree is unchanged after adjoining $M_n$, proving the intersection. For the selected depths up to twelve use the same triangular witnesses restricted to the relevant depths (or the independence over $M_{12}$ and descent). The exact division-field degree of Proposition~\ref{prop:degree} gives $[P^{(n)}M_n:\Q]=12\cdot3^{4n}2^{3^n}$ and similarly for the finite cumulative cases. The combined signed-permutation action with the division-field quotient also gives the split group over $\Q$ with $\G(M_n/\Q)$ replacing $H_n$.
+\end{proof}
+\begin{remark}
+In these exact cases any subset of $b$ of the indicated independent squareclasses produces a relative extension of degree $2^b$. All groups here are solvable. No explicit defining polynomial for the full enormous number field is constructed or needed.
+\end{remark}
+
+\subsection{An essentially sharp all-depth cumulative bound}
+For selected $n$, write $r_n$ for the rank of the cumulative squareclasses in $S_n^\times/S_n^{\times2}$.
+\begin{corollary}\label{cor:bounds}
+For every selected $n\geq6$,
+\[
+\boxed{3^n+3^{n-3}\leq r_n\leq D_n=\frac{27(3^n-1)}{26}.}
+\]
+Consequently $r_n/D_n>728/729$. The lower and upper bounds agree at $n=3,6,9,12$ when the exact results above are used. The lower bound for arbitrary $n$ holds also over $M_n$.
+\end{corollary}
+\begin{proof}
+The top two selected depths $n$ and $n-3$ have opposite parity and hence their full spans form a direct sum by Theorem~\ref{thm:pair}. The upper bound counts generators. The ratio is at least $(28\cdot26/27^2)3^n/(3^n-1)$, giving the strict inequality. No cumulative equality for $n>12$ follows from this argument.
+\end{proof}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+Depth & $r_n$ lower & $r_n$ upper & Constructed Selmer contribution${}^*$\\\midrule
+3&27&27&28\\
+6&756&756&757\\
+9&20,439&20,439&20,440\\
+12&551,880&551,880&551,881\\
+15&14,880,348&14,900,787&14,900,788\\
+18&401,769,396&402,321,276&402,321,277\\\bottomrule
+\end{tabular}
+\caption{Cumulative squareclass ranks. The first four rows are exact; later rows are bounds. ${}^*$The Selmer contribution is conditional on the source geometric detector and does not assert the full Selmer rank.}
+\label{tab:bounds}
+\end{table}
+
+\subsection{Application to the preceding Selmer packet}
+Assume the original tower's rational Abel--Jacobi nonvanishing and independence for the selected depths and its seed class, as in \cite{selmer}. For $V=\Sym^5 V_7(E)(-2)$, the detected subspace in the finite-extension limit of $\Hf(-,V)$ is $\Q_7\oplus\bigoplus_{3\mid m\leq n}U_m\otimes\Q_7$. The local comparison and finite-extension descent in that note identify its invariants over each finite field with a subspace of the corresponding Selmer group. Hence
+\[
+ \dim_{\Q_7}\Hf(P_n,V)\geq 1+D_n.
+\]
+For $n=3,6,9,12$ this whole constructed subspace first becomes pointwise fixed over the now explicitly degree-determined $P_n$. Over $S_n$, selecting any $b$ squareclasses among the $D_n$ independent generators gives an intermediate field of relative degree $2^b$ and precisely $1+b$ dimensions from this constructed subspace. There may be other Selmer classes. For larger $n$ the field-degree interval becomes
+\[
+ 2\cdot3^{3n-2}\,2^{3^n+3^{n-3}}\leq[P_n:\Q]\leq2\cdot3^{3n-2}\,2^{D_n}.
+\]
+The new information is about Galois and ramification structure, not a proof of the seed or a reduction of the minimum field degree. No analytic rank equality is used.
+
+\clearpage
+\section{Independent meet-in-the-middle verification}\label{sec:resultants}
+The second method does not use the rational-endpoints lemma. It independently certifies the terminal statuses through depth twelve by polynomial identities and Hensel lifting of a common root. It is particularly helpful for finding large witness primes and checking the completeness of the rational walk implementation.
+
+Let $F_a(T)$ be the monic polynomial whose roots, counted with path multiplicity, are all depth-$a$ parameters starting at $w$, so $F_0(T)=T-w$. Define $B_b(T)$ analogously starting at $729/5$, the Fricke reverse of the target. Both satisfy the recurrence
+\begin{equation}\label{eq:resultant}
+ F_{a+1}(Y)=\Res_T(F_a(T),g_T(Y)),
+\end{equation}
+and the same for $B_b$. The exact reversal identity is
+\[
+ g_{729/s}(729/t)=\frac{3^{18}}{t^3s^3}g_t(s).
+\]
+Therefore a forward path of total length $n=a+b$ can hit $5$ modulo $p$ exactly when $F_a(T)$ and
+\[
+ C_b(T)=T^{3^b}B_b(729/T)
+\]
+have a common root modulo $p$. Each forward/backward pair matching at a midpoint corresponds to one reduced path to $5$. The root sets count multiplicities. At an admissible prime, if the gcd modulo $p$ is $1$ the status is \textbf{absent}. If it is linear and the common root is simple in each polynomial, there is exactly one matching path. The unique root lifts of the two midpoint polynomials can then be compared modulo $p^2$.
+
+To see that the midpoint comparison detects the terminal valuation, note that on the matching reduced path both partial derivatives of the modular relation are units. Indeed
+\[
+ J_1'(t)=\frac{(t+243)^2(t^2-486t-19683)}{t^4},\quad
+ J_3'(t)=\frac{3(t+3)^2(t^2+18t-27)}{t^2}.
+\]
+They are units because the residue $j$-values are not $0,1728$. The relation $J_1(s)=J_3(t)$ and the fact that the Fricke root is distinct show that the forward and inverse branches are mutually inverse unramified local maps. More elementarily, on a fixed residue branch, the two difference quotients of $J_1,J_3$ at congruent inputs are units. Hence the valuation of the difference of two nearby parameters is preserved across the branch. In particular if the two midpoint lifts differ modulo $p^2$ then the unique terminal lift has valuation one relative to $5$. This argument counts all algebraic paths, independent of rationality of intermediate parameters.
+
+\subsection{Computing over \texorpdfstring{$\Z/p^2\Z$}{Z modulo p squared} without invalid division}
+The determinant implementation in \texttt{verify\_norms.py} avoids a Sylvester matrix of dimension hundreds and avoids division by zero divisors. For a polynomial $F(T)$ of degree $d$, write $z=TY^2$ and use the cubic algebra with relation
+\[
+ z^3+(36Y^2+729Y)z^2+(270Y^4+26244Y^3+531441Y^2)z-Y^7=0.
+\]
+Let $R(z)=Y^{2d}F(z/Y^2)$ reduced in this algebra, using Horner evaluation. The determinant of multiplication by $R(z)$ on the free rank-three module with basis $1,z,z^2$ is
+\[
+ \det(m_R)=Y^{4d}\Res_T(F(T),g_T(Y)).
+\]
+This follows by adjoining the three roots over a fraction field and multiplying their values: $g_T(Y)$ has leading coefficient $-Y^2$ as a polynomial in $T$, and swapping the resultant order cancels the sign. The equality is a polynomial identity, hence valid modulo $p^2$. Removing the factor $Y^{4d}$ is just shifting coefficients; no inversion of $Y$ in the residue ring is performed. The implementation checks the vanishing of all coefficients below that power and the correct monic degree. The largest polynomial needed for depth twelve has degree $3^6=729$, rather than $3^{12}=531441$.
+
+After forming $C_b$, the code computes its gcd with $F_a$ modulo $p$ and, in the linear simple case, lifts the common root of $F_a$ by Hensel and evaluates $C_b$ modulo $p^2$. For reference, some of the resulting exact witnesses are:
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$p$&$n$&Common root mod $p$&Lift mod $p^2$&$C_b(\text{lift})\bmod p^2$\\\midrule
+7057&3&5284&5975506&12639087\\
+479533&6&409766&179315061654&152786886328\\
+17&9&11&181&17\\
+43&12&8&1814&1419\\\bottomrule
+\end{tabular}
+\end{center}
+All listed polynomial values are nonzero multiples of $p$. The JSON certificate contains both simple-root derivatives as well. The determinant method agrees with the walk statuses for five primes and twelve depths (60 cases). The optional SymPy script uses ordinary exact integer resultants after clearing denominators and taking primitive parts, and agrees through depth six. All denominators or primitive leading factors removed here are units at the selected primes; the exact integer calculations serve as cross-checks, not as a substitute for the all-depth cycle recurrence.
+
+\section{Further directions and limits}
+\paragraph{Exact independence at more selected depths.} The finite-state proof settles individual layers globally. Simultaneous full rank requires more than distinct individual characters. Lemma~\ref{lem:eliminate} gives a concrete sufficient condition: find additional admissible primes whose status vectors permit successive elimination. The method of Section~\ref{sec:resultants} finds primes by factoring or scanning midpoint resultants, and Lemma~\ref{lem:rational} gives a much cheaper way to verify a candidate prime. There is no proven supply of such independent multi-layer witnesses at every selected depth. In particular the two-layer theorem gives no information about relations entirely between more than two layers of the same parity.
+\paragraph{Ramification outside the full division fields.} The new local valuation witness identifies a prime at which every nonzero linear combination of an individual layer ramifies at some place. This supplies disjointness from auxiliary unramified extensions, and can help when an argument requires separation after enlarging the base by additional division fields. The analogous statement for the selected layers up to twelve uses the four witness primes collectively.
+\paragraph{Geometric bottleneck.} The all-depth arithmetic separation removes one obstruction in the source tower. It does not remove the period-three restriction of its nonzero Fano-cycle detector. A different local detector or a family of cycles with nonvanishing at the other return residues would make the new irreducible representations at those depths relevant to Selmer and Griffiths groups. Neither the original finite exceptional $j$-set nor higher symmetric-power seeds are settled here.
+\paragraph{Verification and provenance.} The scripts do not enumerate the actual characteristic-zero number fields of high degree, and the only external geometry used is the modular path/transport interpretation and standard ordinary isogeny facts. The finite-state recurrence is an all-depth certificate because it detects repeated complete states, not because the computation ran to a large cutoff. The original transport formula and the geometric cycle inputs remain subject to source-level review. No claim of literature priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{tower} T. Rudd, \emph{An infinite-dimensional Griffiths group on the fifth power of an elliptic curve}, unrefereed manuscript, in particular \texttt{tower.tex}, propositions \texttt{prop:level}, \texttt{prop:twist-product}, and lemma \texttt{lem:transitive}. \url{https://github.com/tavisrudd/sym5-griffiths-tower}. Consulted December 7, 2026.
+\bibitem{selmer} \emph{Selmer rank growth and simultaneous quadratic-twist nonvanishing in odd symmetric powers of elliptic curves}, research packet 01 prepared for T. Rudd, December 7, 2026. Source manuscript assumptions and finite-extension Selmer descent are inherited for the conditional applications only.
+\bibitem{volcano} A. V. Sutherland, \emph{Isogeny volcanoes}, in Tenth Algorithmic Number Theory Symposium (ANTS X), Open Book Series 1 (2013), 507--530. DOI: \href{https://doi.org/10.2140/obs.2013.1.507}{10.2140/obs.2013.1.507}; arXiv:\href{https://arxiv.org/abs/1208.5370}{1208.5370}. See Theorem 7 and the discussion of ordinary endomorphism orders and ideal isogenies.
+\end{thebibliography}
+\end{document}

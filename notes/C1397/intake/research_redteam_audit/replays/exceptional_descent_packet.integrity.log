@@ -1,0 +1,10 @@
+./AUDIT.md: OK
+./README.md: OK
+./manuscript.pdf: OK
+./manuscript.tex: OK
+./results/descent.json: OK
+./results/descent.log: OK
+./results/parity.json: OK
+./results/parity.log: OK
+./verify_descent.py: OK
+./verify_parity.py: OK

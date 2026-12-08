@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{25394F}\definecolor{muted}{HTML}{52616E}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{muted} TWO-SIDED ISOGENY TOWERS}\rhead{\small\sffamily\color{muted} RESEARCH DRAFT 03}\cfoot{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{0.2em}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\G}{\operatorname{Gal}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Ind}{\operatorname{Ind}}\newcommand{\AJ}{\operatorname{AJ}}\newcommand{\Griff}{\operatorname{Griff}}
+\begin{document}\thispagestyle{empty}
+{\small\sffamily\color{muted} RESEARCH PACKET 03 \hfill 7 DECEMBER 2026}\par\vspace{1em}
+{\LARGE\bfseries\color{ink} Multiple return detectors and two-sided Kummer independence in an elliptic isogeny tower\par}
+\vspace{.6em}{\large\itshape Extending the symmetric-fifth Griffiths and Selmer constructions\par}
+\vspace{.7em}{\small Draft prepared for Tavis Rudd. No claim of literature priority or external verification.}\par\vspace{.9em}
+\noindent\textbf{Abstract.} For the elliptic curves $E=176\mathrm{c}2$ and $E'=176\mathrm{c}1$, we use the two orientations of their rational $3$-isogeny. A second known Fano detector, at $653$, gives a return period of $20$ in both directions; the original forward detector has period $3$. Combining these detectors with full arithmetic separation extends the forward $7$-adic construction to all depths divisible by $3$ or $20$. A reverse tower is supplied by the other Fano seed. Its path-field kernel differs from the forward kernel at every depth. We prove that both full layers of $3^n$ transport squareclasses are jointly independent at every odd depth, and obtain individual reverse separation at additional even depths by finite-state ramification certificates. At depth $20$ the two towers contribute $2\cdot3^{20}$ independent dimensions to the constructed $7$-adic Selmer subspace over a suitable finite extension, conditional on the source detectors. A period-one return at $43$ gives a candidate new $17$-adic detector, not a proved nonvanishing result.
+
+\vspace{.7em}\noindent\colorbox{ink!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Status.} The new group, squareclass and finite-state results use the modular tower interpretation and full Borel-image input of the source manuscript. The cycle and Selmer conclusions additionally use the unrefereed Fano detector and specialization results. The new computations verify smoothness, return periods, local target sizes and arithmetic separation, not the actual Abel--Jacobi evaluations.}}
+\vspace{.9em}
+\noindent\begin{tabular}{@{}lll@{}}\toprule
+Detector & Orientation & Certified return depths\\\midrule
+$(p,\ell)=(23,7)$ & forward & $3\mid n$\\
+$(653,7)$ & both & $20\mid n$\\
+$(71,29)$ & reverse & $3\mid n$\\
+$(43,17)$ & forward candidate & every $n$ (nonvanishing open)\\\bottomrule\end{tabular}
+
+\vfill\noindent{\small\sffamily\color{muted} Contents: proofs; executable finite-state, group and smoothness checks; exact certificates; dependency audit.}
+\newpage
+\tableofcontents
+\section{Setup and precisely identified inputs}
+Use the covariant Tate module $T_\ell(E)$, and put $T=\Sym^5 T_\ell(E)(-2)$, $V=T\otimes\Q_\ell$. Equivalently $V=\Sym^5H^1_{\mathrm{et}}(E_{\overline\Q},\Q_\ell)(3)$, so $V^\vee(1)\simeq V$. All projected cycles below use the primitive symmetric-fifth projector on codimension-three cycles. Write $\mathcal S_\ell=\varinjlim_L H^1_f(L,V)$, a smooth $G_\Q$-representation, with restriction transition maps.
+
+The source tower \cite{tower} and Fano manuscript \cite{fano} give the following inputs. We distinguish them from the new computations.
+\begin{enumerate}
+\item[(I)] $E':y^2=x^3-x^2+3x+1$, $E:y^2=x^3-x^2-77x+289$. The $3$-adic image on $E'$ in a basis adapted to the rational isogeny kernel is the full inverse image of the Borel modulo $3$.
+\item[(II)] The directed parameters $w=-729/11$ and $z=-11$ correspond to the forward and reverse isogenies. The marked Fano cycle recipe and its half-trace give a rational primitive class $X_t$ on the root curve $R_t$, with markings $s^2=t$. The source's Weierstrass identities give $R_w\simeq E$ over $\Q$ and $R_z\simeq E'$ over $\Q$ (with the indicated model scalings). The latter may be transported to $E$ via the rational isogeny. In particular $\delta(w)=121/3969$ is a square, where $\delta(t)=9(5t-729)/(t^2(t-5))$ is the source's twisting factor. Nonzero scalar normalizations of the seed cycles do not change the assertions below; for integral localization we use the actual source normalization, with denominators units at the relevant coefficient prime.
+\item[(III)] The source's mod-seven independence proposition has nonzero local evaluations at $23$ for the seed $B$ from $w$; at $653$ for both $A$ from $z$ and $B$. The source table of graph-functional values at $(23,97,653)$ is respectively $(0,1),(3,0),(5,2)$ on $(A,B)$. Its separate coefficient-$29$ theorem gives nonzero localization of $A$ at $71$. We use the geometric interpretation of these evaluations, including the incidence recipe on a dense open of each relevant smooth residue Fano surface. At the split marking primes these evaluations are compatible with specialization of the marked half-trace. These are inherited detector inputs, not new computations in this note.
+\item[(IV)] The tower's cycle transport along $3$-isogenies and quadratic model changes, the sign action on the projected cycles, and the identification of the primitive Abel--Jacobi target are as in \cite{tower}. We use the usual good-reduction geometric finite-local-condition theorem at $7,29$ (or the local lemma of Packet 01 \cite{packet1}).
+\end{enumerate}
+The arguments below show how these particular hypotheses suffice, without needing a fresh geometric computation at $653$ or $71$. No assertion about the actual rank over $\Q$ at $29$ is made.
+
+\section{Directed paths and the common permutation quotient}
+The source's two endpoint functions on $X_0(3)$ are
+\[
+ J_1(t)=\frac{(t+27)(t+243)^3}{t^3},\qquad
+ J_3(t)=\frac{(t+27)(t+3)^3}{t}.
+\]
+The next directed edge has $J_1(u)=J_3(t)$, and deleting the reverse root $729/t$ gives
+\begin{equation}\label{eq:cubic}
+ g_t(u)=u^3-(t^3+36t^2+270t)u^2-(729t^2+26244t)u-531441t.
+\end{equation}
+Use $+$ for paths starting at $w$ and $-$ for paths starting at $z$. Depth $n$ counts the $n$ additional edges. The path sets $\mathcal L_n^\pm$ have $3^n$ elements, and the associated path field $K_n^\pm$ is the stabilizer field of one path. Let $S_n^\pm$ be its normal closure.
+
+\begin{proposition}[Two different path quotients]\label{prop:groups}
+For each $n\ge1$,
+\[
+ [K_n^\pm:\Q]=3^n,\quad [S_n^\pm:\Q]=2\cdot3^{3n-2},\quad
+ [S_n^+S_n^-:\Q]=2\cdot3^{3n-1}.
+\]
+The two permutation kernels are distinct, and the joint image is transitive on ordered pairs with one path of each orientation. In particular the compositum of the stabilizer fields of any such pair has degree $3^{2n}$.
+\end{proposition}
+\begin{proof}
+Write the common Borel preimage in the $E'$ lattice as matrices $\left(\begin{smallmatrix}a&b\\3c&d\end{smallmatrix}\right)$, with $a,d$ units. The isogenous lattice for $E$ has basis $(e_1/3,e_2)$; reversing to $(e_2,e_1/3)$ gives matrix $\left(\begin{smallmatrix}d&c\\3b&a\end{smallmatrix}\right)$. These bases respectively adapt to the forward and reverse rational kernels. After scalar normalization $a=1$, their actions on the $3^n$ path coordinates are
+\begin{equation}\label{eq:action}
+ x\longmapsto\frac{c+dx}{1+3bx},\qquad
+ y\longmapsto\frac{b+y}{d+3cy}\pmod{3^n}.
+\end{equation}
+These are the actions on the lifts of the designated kernel line, parameterized by $(1,3x)$ in the corresponding basis. Substituting $0,1,-1$ shows that the kernel of the first is $c=0,d=1\bmod 3^n$, $b=0\bmod3^{n-1}$, and that of the second is $b=0,d=1\bmod3^n$, $c=0\bmod3^{n-1}$. The conditions are sufficient by substitution. Counting parameters gives the two individual orders; the intersection requires both $b,c=0$ and $d=1\bmod3^n$, so its index is $2\cdot3^{3n-1}$. The kernels differ also for $n=1$. For transitivity on pairs take $d=1,c=x,b=y$ to send $(0,0)$ to $(x,y)$. The full-image hypothesis realizes every such matrix. This also proves transitivity on individual paths and the field-degree assertions.
+\end{proof}
+Let $H_n^\pm$ denote the individual faithful quotient and $\widehat H_n$ the joint quotient. We may work over the common full division field $M=\Q(E'[3^{n+2}])$, containing both normal closures. The extra level ensures inclusion for the isogenous lattice. The verification program enumerates both actions and the ordered-pair orbit independently for $n=1,2,3$.
+
+\section{New arithmetic separation for the reverse tower}
+For a path $v=(t_0,\ldots,t_n)$ in either direction let
+\[
+ a(t)=(t-5)(t+3)(t^2+18t-27),\qquad
+ b(t)=(t-5)(t+243)(t^2-486t-19683),
+\]
+\begin{equation}\label{eq:delta}
+ \Delta_v=\prod_{i=0}^{n-1}a(t_i)b(t_{i+1})\quad\text{in }K_v^\times/K_v^{\times2}.
+\end{equation}
+Indeed at an intermediate model comparison the ratio of the short-Weierstrass $B/A$ values gives the quadratic twisting squareclass: if two models of the same nonspecial $j$ differ by twist $d$ and a scale $u$, that ratio changes by $du^2$. The source expressions for $R_t$ and the quotient model at $u$ give, respectively, $-2(t-5)(t^2+18t-27)/(t+3)$ and $-2(u-5)(u^2-486u-19683)/(u+243)$. Their ratio gives $a(t)b(u)$ modulo squares. This computation is independent of the choice of initial edge.
+
+\begin{lemma}[Endpoint witness]\label{lem:terminal}
+Let $p>11$ be a good ordinary prime of $E'$ with Frobenius endomorphism field different from $\Q(i)$ and $\Q(\sqrt{-3})$. Over $M$ and either orientation,
+\[
+ v_p(\Delta_v)\equiv v_p(t_n-5)\pmod2.
+\]
+If exactly one path in a given layer has terminal parameter $5$ modulo $p$, and that parameter is not $5$ modulo $p^2$, that layer's $3^n$ classes are independent over $M$. If no path of another layer has terminal parameter $5$ modulo $p$, the same valuations vanish on that other layer.
+\end{lemma}
+\begin{proof}
+The division field is unramified at $p$. The cubic recurrence makes all parameters integral units; their reductions stay in the same ordinary isogeny class, which has no $j=0,1728$. The factors of $a,b$ other than $t-5$ are therefore units: for the quadratic factors use
+\[
+ J_3(t)-1728=(t^2+18t-27)^2/t,\quad
+ J_1(t)-1728=(t^2-486t-19683)^2/t^3.
+\]
+Each interior $t_i-5$ occurs twice, and $w-5=-784/11$, $z-5=-16$ are units. This proves parity. A valuation modulo two is a linear functional on squareclasses. Conjugating the unique witness by $G_\Q$ gives every individual coordinate functional in the transitive layer, proving the claim.
+\end{proof}
+
+For completeness, the finite-state test need not enumerate paths over arbitrary residue extensions. As in Packet 02 \cite{packet2}, in an ordinary nonspecial geometric $3$-isogeny graph, a non-backtracking path between rational directed edges consists of rational edges. Before the first descending edge, each ascending edge is unique, and horizontal kernels are individually Galois-stable by commutativity of the ordinary endomorphism algebra. After descent, non-backtracking forces continued descent; the reversed suffix is ascending from the rational terminal edge. Thus both pieces are rational. Here both initial parameters and $5$ are rational. The modular quartic roots are distinct at nonspecial endpoints (the degree-four covering is etale there), hence each forward cubic has simple roots and every rational path lifts uniquely into $\Z_p$. The witness is exactly the following finite calculation: keep the multiset of lifted parameters modulo $p^2$, starting with the seed, replace each element by its Hensel-lifted rational forward roots and add multiplicities. Count terminal entries reducing to $5$. Status \emph{one} means exactly one path with valuation one, \emph{absent} means none, and \emph{higher} means one hit divisible by $p^2$ (not a witness).
+
+\begin{proposition}[Complete periodic certificates]\label{prop:periods}
+For every $n\ge1$ the following statements hold:
+\begin{enumerate}
+\item At $43$ the forward status is one except at $n\equiv7\pmod{14}$; the reverse status is one except at $n\equiv8\pmod{14}$, with higher status at the excluded residues.
+\item At $17$ and $107$ the reverse status is absent for every $n$. At least one of the two forward statuses is one for every odd $n$.
+\item At $911$ the reverse status is one when $n\equiv6\pmod{10}$; at $1733$ it is one when $n\equiv6\pmod{12}$ and $n\not\equiv4230\pmod{5196}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The attached \texttt{verify\_returns.py} computes ordinary point counts and excludes the two special endomorphism fields. For $17,43,107$ it compares the entire state recurrence in two implementations: direct cubic roots and derivative Hensel lifting, versus modular quartic roots (deleting the reverse edge) and brute-force lifting. The preperiod and period on both orientations are respectively $(0,16),(1,14),(0,424)$. Comparing the complete combined period $5936$ verifies (1)--(2). For $911,1733$ the reverse state periods are $130,5196$, with preperiod zero. A separate quartic enumeration confirms the reduced roots of every visited parent. Checking all positions in these periods gives (3). Repetition of an entire state, including multiplicities, proves that these certificates cover every subsequent depth. The exact states and execution log are bundled in \texttt{results/}.
+\end{proof}
+
+Define the reverse arithmetic eligibility set
+\begin{equation}\label{eq:R}
+\mathcal R=\{n\ge1:\ n\not\equiv8\ (14)\ \text{or}\ n\equiv6\ (10)\ \text{or}\ (n\equiv6\ (12),\ n\not\equiv4230\ (5196))\}.
+\end{equation}
+The parentheses in this expression indicate congruence moduli.
+\begin{theorem}[Two-sided independence]\label{thm:independence}
+Over the common division field $M$, the forward layer has full squareclass rank $3^n$ for every $n\ge1$ and the reverse layer has rank $3^n$ for $n\in\mathcal R$. For every odd $n$, their union has full rank $2\cdot3^n$. If $P_n^\pm$ is the signed layer's splitting field over $\Q$, each fully separated layer has
+\[
+ \G(P_n^\pm/\Q)\simeq(C_2)^{3^n}\rtimes H_n^\pm.
+\]
+For odd $n$ the two-sided compositum has
+\[
+ \G(P_n^+P_n^-/\Q)\simeq(C_2)^{2\cdot3^n}\rtimes\widehat H_n,
+ \qquad [P_n^+P_n^-:\Q]=2\cdot3^{3n-1}2^{2\cdot3^n}.
+\]
+\end{theorem}
+\begin{proof}
+For every even $n$, $43$ detects the forward layer; for odd $n$ use $17$ or $107$. Reverse separation follows from Proposition~\ref{prop:periods} and Lemma~\ref{lem:terminal}. At odd $n$, a forward-only witness ($17$ or $107$) eliminates all forward coefficients of any relation across both layers. The reverse witness at $43$ eliminates the others. Independence over $M$ implies independence over the path normal closure or the two-sided compositum of normal closures. The corresponding multiquadratic extension thus has the full sign kernel. Acting on labeled square roots gives a faithful embedding in the signed-permutation group, and equality of orders gives the indicated semidirect product. Equivalently one can use the signed transport basis, whose Galois action has precisely these permutations and signs. No splitting assertion for arbitrary incomplete sign kernels is needed.
+\end{proof}
+
+\section{The new return detectors}
+A path returning to the seed parameter modulo a prime admits a $\Q_p$ embedding, by simple-root Hensel lifting. The root curve and marked Fano recipe at its terminal parameter then have the same residue fibre as at the seed. We require a known nonzero integral localization for that recipe, not just a nontrivial target group.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}rrrrrl@{}}\toprule
+$p$ & seed & period & $\# R_t(\F_p)$ & $t\bmod p$ & markings $s\bmod p$\\\midrule
+23 & $w$ &3&21&9&3, 20\\
+23 & $z$ &3&21&12&9, 14\\
+71 & $w$ &3&87&37&26, 45\\
+71 & $z$ &3&87&60&29, 42\\
+653 & $w$ &20&651&468&231, 422\\
+653 & $z$ &20&651&642&51, 602\\\bottomrule\end{tabular}
+\caption{Exact return and reduction calculations. A return alone is not a detector.}\label{tab:returns}
+\end{table}
+\begin{lemma}[Return calculation]\label{lem:return}
+At $23,71,653$ there is exactly one rational forward root from each point on the respective return cycles, and their lengths are those of Table~\ref{tab:returns}. In the six relevant residue models the root curves are smooth and both markings are split. At the four detector residues $(23,w),(71,z),(653,w),(653,z)$ both marked cubic threefolds are geometrically smooth.
+\end{lemma}
+\begin{proof}
+Direct point counts, cubic and quartic root enumeration and discriminants establish the first two claims. For example, at $653$ the forward residue cycle is
+\[
+\begin{gathered}
+468,175,474,526,279,508,188,401,165,296,\\
+87,371,475,647,23,539,611,447,373,204,
+\end{gathered}
+\]
+returning to $468$. The reverse cycle is
+\[
+\begin{gathered}
+642,90,121,361,589,217,344,205,183,574,\\
+166,415,230,207,445,31,129,529,47,590.
+\end{gathered}
+\]
+For geometric smoothness, construct the $60$ permutations of the six labels from $\mathrm{PSL}_2(\F_5)$, form the orbit of triples in the source equation, and on the hyperplane $\sum x_i=0$ compute the homogeneous Jacobian ideal of $(s-1)\sum x_i^3+6\sum_{I\in\mathcal O}\prod_{i\in I}x_i$. Its affine zero scheme is zero dimensional for all eight split markings. Homogeneity implies no projective singular point over the algebraic closure. These exact Groebner checks are in \texttt{verify\_geometry.py}; they do not calculate the cycle evaluations.
+\end{proof}
+
+\subsection{Specialization and rational nonvanishing}
+Here is the local-to-global step, spelling out a restriction that cannot be dropped: the source detector must be a nonzero \emph{integral} class in the projected lattice and must be compatible with the same geometric residue recipe. Smoothness alone does not prove this.
+
+At a certified return, embed the terminal path field in $\Q_p$. Lift the two split markings by Hensel. The smooth Fano surface and good-reduction target allow the marked morphisms to extend by the Neron mapping property; the reduction agrees on the dense incidence open with the specialized formula, by the regularity included in input (III). Proper pushforward of the cycles commutes with specialization, as does the half-trace and primitive projector (their denominators are units at $\ell$). The marked seed recipe and the terminal recipe therefore have the same local evaluation. This is the source return argument applied at a new detector prime; in particular it does not assume that every residue fibre of the family has a nonzero cycle. Transport along the chain of $3$-isogenies, together with the isomorphisms over quadratic model-change fields, identifies the projected lattices at $\ell=7,29$. Nonvanishing persists after these finite local extensions: for $p\ne\ell$ and good reduction the rational local group vanishes by Frobenius weights and Tate duality, and the integral local group is identified with $(V/T)^{G_{\Q_p}}$ (since $V^{G_{\Q_p}}=0$). This makes restriction injective, including across the quadratic transport fields.
+
+For passage to rational global cohomology, the mod-$\ell$ image of $E$ is full for $\ell=7,29$. One can use multiplicative reduction at $11$ with discriminant valuation $3$, giving nontrivial unipotent inertia, and the good prime $3$ with trace $-1$, whose Frobenius polynomial has discriminant $-11$ nonsquare mod both coefficient primes. An irreducible subgroup containing a nontrivial transvection over a prime field contains $\mathrm{SL}_2$: conjugate to a transvection with a different fixed line and use the two root groups. The cyclotomic determinant is surjective. Every transport field has solvable normal closure, since the path quotient is Borel-by-$3$-group and the sign kernel is a $2$-group. The residual image over the normal closure thus contains the perfect subgroup $\mathrm{SL}_2$, in particular $-I$. Its action on the odd symmetric power is minus the identity, hence $(V/T)^{G_L}=0$. The global $H^1(L,T)$ injects into $H^1(L,V)$. This proves rational nonvanishing from the nonzero integral localization. The Bloch--Kato finite conditions are as in input (IV). This step avoids the incorrect inference that the integral local class itself is nontorsion (the local rational group is zero).
+
+\section{Consequences for Selmer and Griffiths groups}
+Put $U_n^\pm=\Ind_{G_{K_n^\pm}}^{G_\Q}\varepsilon_n^\pm$ over $\Q$, where $\varepsilon_n^\pm$ is the terminal transport sign character. When the characters are independent over $M$, their restrictions are distinct; the induced representation is absolutely irreducible, by the decomposition into sign-character lines and transitivity. The sign action of the projected terminal cycles gives an equivariant map from $U_n^\pm$ into the rational primitive cycle group. Its rational $\ell$-adic Abel--Jacobi realization is nonzero if the return detector works, hence injective after extension of scalars to $\Q_\ell$. The non-CM symmetric-fifth Hodge summand is irreducible of level five, so the projected Abel--Jacobi map annihilates algebraically trivial cycles. Thus the images also inject into the rational primitive Griffiths group.
+
+\begin{theorem}[Certified geometric depths]\label{thm:depths}
+Under inputs (I)--(IV), the following representations occur in the primitive Griffiths group of $E^5_{\overline\Q}$, with injective rational Abel--Jacobi realization in the indicated $\mathcal S_\ell$:
+\begin{align*}
+ U_n^+ &: \quad \ell=7,\quad 3\mid n\ \text{or}\ 20\mid n;\\
+ U_n^- &: \quad \ell=29,\quad 3\mid n,\ n\in\mathcal R;\\
+ U_n^- &: \quad \ell=7,\quad 20\mid n,\ n\in\mathcal R.
+\end{align*}
+At a fixed depth where both sides are separated, $U_n^+$ and $U_n^-$ are nonisomorphic even after extending scalars to an algebraically closed field of characteristic zero. Consequently all distinct certified modules form a direct sum in the Griffiths group. The $7$-adic modules likewise form a direct sum in $\mathcal S_7$; statements at different coefficient primes are not added as Selmer ranks.
+\end{theorem}
+\begin{proof}
+Use the forward $23$ and $653$ detectors, and the reverse $71$ and $653$ detectors in Table~\ref{tab:returns}; Lemma~\ref{lem:return} and the specialization argument prove nonvanishing. Theorem~\ref{thm:independence} supplies the representation separation. If the two representations at the same depth were isomorphic, their restrictions to the common division group would have equivariantly identified sets of distinct character lines. The kernels of the two $G_\Q$-actions on those sets would coincide. Proposition~\ref{prop:groups} gives different kernels, a contradiction. Distinct depths have different dimensions. Semisimplicity on finite sums of Artin representations now gives the direct-sum claims. The geometric maps into the Griffiths group use the same rational transport cycles even when their nonvanishing is detected at different primes.
+\end{proof}
+\begin{corollary}
+The density of certified forward depths is $1/3+1/20-1/60=11/30$. At $n=20$ the reverse is eligible (as $20\not\equiv8\pmod{14}$), so the two distinct $7$-adic modules together give $2\cdot3^{20}=6{,}973{,}568{,}802$ independent dimensions over a suitable finite solvable Galois extension. This is a lower bound for a constructed subspace, not an exact Selmer rank or a rank over $\Q$.
+\end{corollary}
+At odd multiples of three there is full joint arithmetic independence, and both sides contribute to the rational Griffiths group under the respective detector inputs. For these depths the full splitting-field degree is exact by Theorem~\ref{thm:independence}; the $7$-adic and $29$-adic realizations must be treated separately. The new degree optimization in Packet 04 is applicable to each separated layer without adjoining every transport square root.
+
+\section{The remaining period-one problem}
+At $p=43$, the forward seed reduces to $t=8$, a root of $g_8$. The other forward roots are $5,18$. The root curve has $\# R_8(\F_{43})=34$ and trace $10$; the marking $\sqrt8$ is nonsplit. Both cubics over the quadratic marking field are smooth: the same Jacobian-ideal computation with the equation $s^2-8=0$ verifies this geometrically. The local Frobenius determinant on $V$ is
+\[
+ \det(1-F\mid V)=\frac{7708578328}{79507},\qquad 79507=43^3.
+\]
+For trace $a$ and prime $p$ the determinant is $(p+1-a)(p(p+1)-s_3)(p^2(p+1)-s_5)/p^3$, where $s_3=a^3-3pa$, $s_5=a^5-5pa^3+5p^2a$. This follows by pairing the six reciprocal symmetric-power Frobenius eigenvalues. The numerator is prime to $7$ and divisible by $17$. Hence the old $7$-adic integral detector cannot work here, whereas the $17$-adic target is nonzero. There is a fixed returning branch at every depth. The residual full-image argument at $17$ also works (the discriminant $-11$ is nonsquare mod $17$). The missing input is an actual nonzero $17$-adic localization of the descended half-trace with nonsplit marking, together with its reduction compatibility. If supplied, the same proof gives forward nonvanishing at every depth, at coefficient $17$.
+
+In particular neither smoothness nor the determinant proves nonvanishing of $X_w$. The modular norm check of the returning branch's two quadratic siblings (recorded in the JSON) also warns against copying the original separation-by-Frobenius-sign proof without change. Ramification separation above was designed to avoid that dependency. The present reverse eligibility set is sufficient, not asserted exhaustive; e.g. full reverse separation at all even depths and full two-sided cumulative independence remain open.
+
+\section{Reproduction and scope}
+Run \texttt{python3 verify\_returns.py} and, with SymPy installed, \texttt{python3 verify\_geometry.py}. The former uses standard Python only. It independently checks both modular root formulations, two lifting methods at the principal witness primes, complete finite-state periods, the two-sided permutation quotient at depths one to three, elliptic point counts and the determinant at $43$. The optional program performs exact homogeneous Jacobian-ideal computations; it does not evaluate any Fano fixed-line sums. The original source detectors, including the incidence-open interpretation at $71$, and the full Borel image are not independently re-proved here. The downloaded manuscript is a proposed companion note, not a refereed or fully self-contained proof of the underlying geometric source claims. No result of Alpoge's announced programme is needed.
+
+\begin{thebibliography}{9}\small
+\bibitem{tower} T. Rudd, \emph{Symmetric-fifth Griffiths tower}, source manuscript, especially sections on the tower, local classes, independence and imported geometry. \url{https://github.com/tavisrudd/sym5-griffiths-tower}.
+\bibitem{fano} T. Rudd, \emph{Symmetric-fifth Fano Selmer}, source manuscript, sections 02-fano-cycles, 03-independence, and 06a-fano-class-29. \url{https://github.com/tavisrudd/sym5-fano-selmer}.
+\bibitem{packet1} Research Packet 01, \emph{Selmer rank growth and simultaneous quadratic-twist nonvanishing in odd symmetric powers of elliptic curves}, companion draft, December 7, 2026.
+\bibitem{packet2} Research Packet 02, \emph{All-depth ramification and Kummer independence in a cubic isogeny tower}, companion draft, December 7, 2026.
+\bibitem{volcano} A. V. Sutherland, \emph{Isogeny volcanoes}, ANTS X (2013), 507--530, \url{https://arxiv.org/abs/1208.5370}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+four-set histogram: {-1: 15} purity mean: 33/25 central moments 2,3,4: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+n= 14 exact variance formula= 107520/3455881
+four-set histogram: {-1: 819, 3: 182} purity mean: 5243/1859 central moments 2,3,4: [Fraction(107520, 3455881), Fraction(-27525120, 6424482779), Fraction(110100480, 70669310569)]
+n= 18 exact variance formula= 9289728/298587575
+four-set histogram: {3: 612, -1: 2448} purity mean: 5157/1445 central moments 2,3,4: [Fraction(9289728, 298587575), Fraction(301989888, 431459045875), Fraction(1822357979136, 623458321289375)]
+12-cycle certificate: beta= 1.8333333333333353 gamma= 0.8 edge phase= 0.5235987755982935 minimum nonzero Hessian eigenvalue= 0.232050807568877
+phase-kick maximum reconstruction error: 1.1957467920563633e-15
+Numerical Gumbel comparison: limiting mean 0.5772, median 0.3665, std 1.2825
+n= 64 trials= 96 centered hitting-time mean= 0.5310726797398727 median= 0.5494925029003546 std= 1.2968804620079657 unreached= 0
+n= 256 trials= 96 centered hitting-time mean= 0.4347423278760519 median= 0.22839272810716738 std= 1.1605403636087663 unreached= 0
+n= 1024 trials= 96 centered hitting-time mean= 0.562207799622641 median= 0.4035543853393522 std= 1.2253668552059758 unreached= 0

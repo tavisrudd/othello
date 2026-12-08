@@ -1,0 +1,12 @@
+milestone_id	date	title	evidence_ids
+BM01	2026-11-29	Projected Fano surface raises Griffiths problem	B01,B06
+BM02	2026-11-29/30	Named finite graph test succeeds on 324c2	B03
+BM03	2026-11-30	Twist route and reciprocal 176c2 pair	B04,B05,B07
+BM04	2026-12-01	Integral Selmer basis; conditional analytic order	B08,B09
+BM05	2026-12-02	Selmer manuscript verification controls	B10
+BM06	2026-12-03/04	Exact order two and normalization revision	B11,B12,B13
+BM07	2026-12-05/07	Family, leading-term tests and Griffiths papers	B14,B15,B16
+BM00	2026-08-19	Marked Fermat member of the nonstandard cubic pencil	B19,B22
+BM01A	2026-11-30T06:03–06:10Z	User requests repeated tt/ej passes; assistant explores ramification and isogeny route	B26,B27,B28
+BM04A	2026-12-01T01:51Z	User relays separate-chat brainstorming on higher motives; assistant selects coefficient-field descent to test	B30,B31
+BM08	2026-12-04T16:31–16:36Z	Human redirects supervisor from brute-force heights toward structural shortcuts	B41,B42,B43

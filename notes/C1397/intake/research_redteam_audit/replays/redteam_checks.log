@@ -1,0 +1,2 @@
+split determinant-one test: l=23 singleton {1} fails without contextual 6-smooth index hypothesis
+cyclic-subgroup count formula independently checked for N=1..100; general proof in report

@@ -1,0 +1,8 @@
+PASS exact modular, reciprocal, derivative, model and Borel-input identities
+depth 1 resultant bits 36 valuations {17: 1, 43: 1, 107: 0, 7057: 0, 479533: 0}
+depth 2 resultant bits 135 valuations {17: 0, 43: 1, 107: 0, 7057: 0, 479533: 0}
+depth 3 resultant bits 462 valuations {17: 1, 43: 1, 107: 0, 7057: 1, 479533: 0}
+depth 4 resultant bits 1591 valuations {17: 0, 43: 1, 107: 0, 7057: 0, 479533: 0}
+depth 5 resultant bits 5329 valuations {17: 2, 43: 1, 107: 1, 7057: 0, 479533: 0}
+depth 6 resultant bits 17736 valuations {17: 0, 43: 1, 107: 0, 7057: 0, 479533: 1}
+PASS exact integer resultant valuations agree with modular and walk methods.

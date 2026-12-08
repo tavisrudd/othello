@@ -1,0 +1,2 @@
+p=1627: components [0, 1, 2, 3], cumulative [0, 1, 2, 3]
+RESULT {"search_bound": 200000, "primes_examined": 254, "components_including_inherited_top_factor": [0, 1, 2, 3], "rank_lower_bound": 27, "rank_upper_bound": 27, "exact_if_all_components_detected": true}

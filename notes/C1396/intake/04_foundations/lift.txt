@@ -1,0 +1,5 @@
+6 Counter({np.float64(-30.0): 500})
+14 Counter({np.float64(-182.0): 500})
+18 Counter({np.float64(-306.0): 500})
+30 Counter({np.float64(-870.0): 100})
+42 Counter({np.float64(-1722.0): 100})

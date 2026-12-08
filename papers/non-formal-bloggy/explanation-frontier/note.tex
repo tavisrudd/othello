@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.8in,top=.7in,bottom=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,xcolor,tikz,booktabs,array,enumitem,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{HTML}{173650}\definecolor{teal}{HTML}{167C75}\definecolor{amber}{HTML}{A86D27}\definecolor{muted}{HTML}{626C75}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,pdftitle={The expanding frontier of human-understandable mathematics}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=*}\allowdisplaybreaks
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{muted} EXPLANATION AS A STATE VARIABLE}\fancyhead[R]{\small\color{muted} Research note $\cdot$ 8 Dec 2026}\fancyfoot[R]{\small\color{muted}\thepage}\renewcommand{\headrulewidth}{.35pt}\setlength{\headheight}{15pt}
+\newcommand{\pagetitle}[2]{\vspace*{1mm}{\small\color{teal}\textbf{#1}}\\[3pt]{\LARGE\bfseries\color{navy} #2}\par\vspace{4pt}}
+\newcommand{\takeaway}[1]{\par\vspace{3pt}\noindent\textcolor{teal}{\rule{2pt}{12pt}}\hspace{6pt}\parbox[t]{.95\linewidth}{\bfseries\color{navy}#1}\par\vspace{2pt}}
+\newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}
+\begin{document}
+\pagetitle{VISUAL ABSTRACT}{The expanding frontier of\\human-understandable mathematics}
+{\large\color{muted} A dynamical model of discovery, explanation, and mathematical agency}
+
+A response to Steven Strogatz's \emph{The steady state of human math}. There is a distinction between being the most powerful mathematical reasoner and being able to keep learning mathematics indefinitely. We need not assume that humans retain an exclusive creative faculty to make that distinction.
+
+\begin{center}\input{figures/feedback.tex}\end{center}
+\vspace{-2mm}
+An explanation is not just an output. If it becomes reusable understanding, it changes which questions the learner can ask and which future explanations the learner can absorb. Discovery and learning therefore form a feedback process, not a one-shot oracle call.
+
+\begin{center}\input{figures/frontiers.tex}\end{center}
+\vspace{-2mm}
+\takeaway{A widening gap and an expanding human frontier are mathematically compatible.}
+For a simple branching model with two machine-discoverable successors per idea and transfer probability $3/4$ per successor, the expected accessible frontier grows as $(3/2)^n$, while its fraction of the machine frontier decays as $(3/4)^n$. An infinite accessible chain exists with probability $8/9$. The curves are model expectations, not forecasts.
+
+\textcolor{muted}{\small Scope: this note proves conditional statements in deliberately small models. It does not establish that future AI or actual human cognition satisfies those models. The classical mathematical ingredients are attributed on page 7.}
+\newpage
+\pagetitle{01 / REPRESENTATION}{Understanding changes the rules}
+\textbf{Operational model.} Let $U\subseteq V$ be the set of concepts a learner can use with reliable transfer, not merely recognize. A learning rule is $e=(A_e,v_e,c_e)$, where $A_e\subset V$ is a finite prerequisite set, $v_e\in V$ is a new concept, and $c_e\geq0$ is the cost of acquiring it given those prerequisites. Several rules can teach the same concept using different representations. Take a fixed per-step cognitive budget $B$. Define
+\[
+F_B(U)=U\cup\{v_e:A_e\subseteq U,\ c_e\leq B\},\qquad
+U_\infty=\bigcup_{k\geq0} F_B^{\,k}(U_0).
+\]
+The update describes an ideal cumulative learner with durable access to previously mastered modules. Machine discovery supplies additional candidate rules; explanation can lower costs or find new prerequisite sets. Question generation is a map $Q(U)$ into feasible question families; it need not be monotone in reality.
+
+\textbf{Proposition 1 (local explanatory barrier).} For a target $v$, let
+\[
+\beta(v\mid U_0)=\inf_{D}\max_{e\in D}c_e,
+\]
+where $D$ ranges over finite ordered derivations from $U_0$ ending at $v$, each rule using only earlier concepts. The maximum of an empty derivation is $0$ and an empty infimum is $+\infty$. Then $v\in U_\infty$ iff some such derivation has maximum cost at most $B$. In particular $\beta<B$ suffices, $\beta>B$ precludes access, and equality suffices when the infimum is attained.
+
+\emph{Proof.} A finite derivation is executable step by step under the budget, so induction places its conclusion in the closure. Conversely a member first acquired at stage $k$ has a witnessing rule with finitely many prerequisites acquired at earlier stages. Recursively collect their witnesses and order the resulting finite derivation by acquisition stage. $\square$
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm,font=\small]
+\node[anchor=west,text=muted] at (0,1.0){One large explanation};
+\draw[amber,thick] (0,0)--(1.6,0)--(1.6,1.55)--(4.3,1.55)--(4.3,0)--(5.8,0);
+\draw[muted,dashed] (0,.82)--(5.8,.82) node[right,font=\scriptsize]{$B$};
+\node[font=\scriptsize,text=amber] at (3,.35){over budget};
+\node[anchor=west,text=muted] at (7.1,1.0){Reusable modules};
+\foreach \i in {0,1,2,3,4}{\draw[teal,thick] (7.1+\i*1.0,0)--(7.1+\i*1.0,.58)--(7.85+\i*1.0,.58)--(7.85+\i*1.0,0);}
+\draw[muted,dashed] (7.1,.82)--(12,.82);
+\node[text=teal,font=\scriptsize] at (9.55,-.35){each step under budget};
+\end{tikzpicture}
+\end{center}
+A toy example: repeated squaring builds $x^{2^k}$ in $k$ reusable steps, each invoking the same local operation, rather than writing a flat product with $2^k$ factors. This compares two prescribed representations, not lower bounds on all possible proofs. A bounded local operation can generate unbounded compositional depth if durable modules are available.
+
+\takeaway{The explanatory bottleneck can be the largest local step, rather than total derivation size.}
+\textbf{Limit.} No guarantee exists that every theorem has a bounded-cost decomposition. Storing, retrieving and correctly composing modules also have costs; the fixed-budget result is conditional on the stated cost model.
+\newpage
+\pagetitle{02 / PHASE TRANSITION}{Two frontiers can separate forever}
+Model machine-discoverable ideas as a rooted regular $b$-ary tree, $b\geq2$. Each edge independently admits an explanation that passes a transfer test with probability $p$. A concept is accessible if all edges along its root path succeed. The machine can discover every vertex; the learner has the root. Let $M_n=b^n$ and $Z_n$ be the number of accessible concepts at depth $n$.
+\begin{center}\input{figures/tree.tex}\hspace{.5cm}\input{figures/threshold.tex}\end{center}
+\textcolor{muted}{\small Left: one possible accessible subtree, not an empirical record. Right: exact survival probability when $b=2$.}
+
+\textbf{Theorem 2 (classical branching-process dichotomy).} Put $m=bp$. Then
+\[
+\E Z_n=m^n,\qquad \frac{\E Z_n}{M_n}=p^n.
+\]
+The probability of an infinite accessible path is $1-q$, where $q$ is the smallest solution of $q=(1-p+pq)^b$ in $[0,1]$. It is positive exactly when $m>1$. For $1/b<p<1$, on survival $Z_n/m^n\to W>0$ almost surely, yet $Z_n/M_n\to0$ almost surely (also on extinction). For $b=2$, survival probability is $0$ for $p\le1/2$ and $(2p-1)/p^2$ otherwise.
+
+\emph{Proof.} Every accessible vertex has independent $\operatorname{Bin}(b,p)$ offspring. The mean follows by conditioning. The probability of no accessible vertex at depth $n$ is the $n$-fold iterate of $f(s)=(1-p+ps)^b$ at $0$. Monotonicity gives the smallest fixed point. Convexity of $f$, with $f(1)=1$ and $f'(1)=m$, gives the dichotomy; the cases $p=0,1$ are immediate. A locally finite tree has an infinite path iff it reaches all depths. The binary formula follows from $s=1-(1-ps)^2$ for survival $s$.
+
+For $m>1$, $W_n=Z_n/m^n$ is a nonnegative martingale. With offspring variance $\sigma^2=bp(1-p)$, conditional variance gives $\E W_{n+1}^2-\E W_n^2=\sigma^2/m^{n+2}$. Thus $W_n$ converges almost surely and in $L^2$ to $W$, with $\E W=1$. The branching decomposition implies $\Pp(W=0)=f(\Pp(W=0))<1$. The unique fixed point below $1$ is $q$, and extinction implies $W=0$, proving positivity on survival. Finally Markov's inequality yields $\Pp(Z_n/b^n>\delta)\le p^n/\delta$; summability and Borel--Cantelli prove the vanishing fraction. $\square$
+
+\textbf{Interpretation.} A permanent relative decline need not mean absolute intellectual stagnation. This is an existence result for a stylized process, not a prediction that the real explanation probability exceeds the threshold.
+\newpage
+\pagetitle{03 / BOTTLENECKS}{Growth is not enough}
+Suppose transfer reliability varies by depth: edges entering level $n$ succeed with independent probability $p_n\in(0,1]$. Keep branching factor $b\ge2$ fixed and write
+\[
+\mu_n=\E Z_n=\prod_{j=1}^n bp_j,\qquad \mu_0=1.
+\]
+\textbf{Theorem 3 (series criterion).} The root has an infinite accessible path with positive probability if and only if
+\[
+\boxed{\displaystyle\sum_{n=0}^\infty\frac1{\mu_n}<\infty.}
+\]
+This is a special case of classical percolation on spherically symmetric trees; the proof below gives an elementary recursion with explicit comparison constants for $b=2$.
+
+\emph{Proof.} Let $s_{k,N}$ be the chance that a vertex at depth $k$ reaches level $N$ via open edges. For $k<N$,
+\[
+s_{N,N}=1,\qquad s_{k,N}=1-(1-p_{k+1}s_{k+1,N})^b.
+\]
+For $x\in(0,1]$, put $d_b(x)=[1-(1-x)^b]^{-1}-(bx)^{-1}$. This positive function extends continuously to $x=0$ with value $(b-1)/(2b)$ by expansion; positivity follows from $1-(1-x)^b<bx$. Hence constants $0<c_b\le C_b<\infty$ bound it above and below uniformly. Divide the reciprocal recursion by $\mu_k$ and telescope:
+\[
+\frac1{s_{0,N}}=\frac1{\mu_N}+\sum_{k=0}^{N-1}\frac{d_b(p_{k+1}s_{k+1,N})}{\mu_k}.
+\]
+As $N\to\infty$, the reach events decrease to survival. If the series diverges, the lower bound diverges; if it converges, the upper bound is uniformly finite. $\square$
+
+\begin{center}\input{figures/resistance.tex}\end{center}
+\textcolor{muted}{\small A series-cost analogy, not an assertion that cognitive processes literally form an electrical circuit.}
+
+For $b=2$, $d_2(x)=1/[2(2-x)]\in[1/4,1/2]$. Thus the effective reciprocal survival cost is comparable to a sum of reciprocal expected widths. A long sequence of narrow levels can defeat substantial local discovery.
+
+\textbf{Example.} Let $b=4$ and $p_n=((n+1)/n)^\alpha/4$ for $0<\alpha\le2$. These probabilities are valid and $\mu_n=(n+1)^\alpha$. For every $\alpha>0$ the expected number of accessible concepts grows without bound, but
+\[
+\Pp(\text{infinite accessible path})>0\quad\Longleftrightarrow\quad\alpha>1.
+\]
+In particular linear expected growth is insufficient. The model identifies an explanatory bottleneck that is invisible to a simple output-count metric.
+
+\takeaway{Open-ended learning requires enough sustained explanatory reach, not just occasional brilliant answers.}
+\newpage
+\pagetitle{04 / AGENCY}{Human input can matter without human superiority}
+The second issue in Strogatz's exchange with Luke Hutchison is whether collaboration must always outperform AI alone. It need not. A more precise, conditional claim follows from decision theory.
+
+Let $\Theta$ be a finite latent state encoding which research direction is valuable. Let $A$ be a finite set of possible directions; the agent may select one, at equal cost. The payoff $V(a,\Theta)\in[0,1]$ can include explanatory value, downstream usefulness or human interest. Let $X$ be the machine's information, and let $H$ be an additional signal supplied by a human. Define
+\begin{align*}
+V_{\rm AI}&=\E\max_{a\in A}\E[V(a,\Theta)\mid X],\\
+V_{\rm joint}&=\E\max_{a\in A}\E[V(a,\Theta)\mid X,H].
+\end{align*}
+\textbf{Proposition 4 (value of human information).} $V_{\rm joint}\ge V_{\rm AI}$. Equality holds exactly when some $X$-measurable optimal AI policy remains optimal conditional on $(X,H)$ almost surely. The gain is bounded by
+\[
+0\le V_{\rm joint}-V_{\rm AI}\le \E\,\|\Pp(\Theta\mid X,H)-\Pp(\Theta\mid X)\|_{\rm TV}.
+\]
+\emph{Proof.} Pick an AI-optimal action $a_*(X)$ using a fixed tie-breaking order. The conditional maximum with $H$ is at least the payoff of $a_*(X)$; taking expectations and using the tower property yields the inequality. The nonnegative pointwise regret has zero mean exactly when it vanishes almost surely. For the upper bound, each action's expected payoff changes by at most the total variation distance (since $0\le V\le1$); the maximum changes by at most the same quantity. $\square$
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Research choice & $\Theta=0$ & $\Theta=1$\\\midrule
+Explore direction A & 1 & 0\\
+Explore direction B & 0 & 1\\\bottomrule
+\end{tabular}\qquad
+\begin{minipage}[c]{.38\linewidth}\small A fair hidden bit is known to the human but not the machine. One evaluation is allowed. AI alone obtains $1/2$ in expectation; joint choice obtains $1$.\end{minipage}
+\end{center}
+The gain is not based on consciousness or on a human being the better solver. It comes from information, preferences, or constraints absent from the autonomous agent's input. If the machine already knows or can infer the signal, the extra value disappears. If both can choose both actions for free, the scarce-choice advantage may disappear too.
+
+\textbf{Counterexample to unconditional synergy.} An AI that can simulate any human policy using the same relevant information and resources can emulate the best joint policy. Its optimal value is then at least the joint value. Moreover, real collaboration carries communication and attention costs: if the extra cost exceeds the informational gain, collaboration loses even in this model.
+
+\takeaway{Human agency can be valuable because the objective and the questions matter, not because humans are forever better at finding proofs.}
+\newpage
+\pagetitle{05 / TESTING}{How to tell whether the loop really works}
+The preceding theorems are mathematics about models. They become a research program only after the model parameters are tied to observations. In particular, a successful explanation must not be equated with a pleasant reading experience or with the production of more text.
+
+\textbf{A workable measurement protocol.} Recruit participants with comparable background knowledge; assign previously unseen mathematical objects or research prompts, with known baseline difficulties. Randomize or counterbalance arms by topic and learner. Fix the time, AI inference budget where applicable, access to tools, and evaluation budget. Use delayed, held-out transfer tests with the AI unavailable.
+
+\begin{tabular}{@{}p{.28\linewidth}p{.67\linewidth}@{}}
+\toprule\textbf{Arm} & \textbf{Purpose}\\\midrule
+Human alone & Establish baseline question generation and unaided transfer.\\[3pt]
+AI alone & Establish independent discovery; provide its artifact to matched learners for testing.\\[3pt]
+One-shot human--AI & Measure the benefit of a question and a single response.\\[3pt]
+Iterative human--AI & Permit explanation, feedback, revision and new questions under the same budgets.\\\bottomrule
+\end{tabular}
+
+\textbf{Primary endpoint:} correct solutions of held-out problems that require applying the new concept, scored blindly with a fixed rubric. Secondary endpoints: number of distinct validated questions, audited correctness and novelty of results, retention at a fixed delay, elapsed time and cognitive workload. Use an explicit literature and proof audit for claims of research novelty.
+
+\textbf{Estimate explanatory reproduction.} For each acquired concept, predefine a set of candidate successor concepts. Measure which become accessible under the protocol, avoiding duplicates and obvious restatements. Estimate the mean number of new, transfer-validated successors per concept. For the simple tree model this estimates $m=bp$; in a real prerequisite graph, overlap, correlation and heterogeneous difficulties invalidate a naive branching calculation. Report those deviations instead of fitting an exponential curve by default.
+
+\textbf{Discriminating predictions.} Iteration should improve transfer, not merely artifact quality. Reducing the largest local explanatory barrier should improve acquisition at fixed time and prior knowledge. Joint steering should help most when relevant human information is missing from the AI's context. These are hypotheses to test, not conclusions of the proofs.
+
+\textbf{Connection to the conference-network experiment.} The actual sequence began with optical cut spectra and a broad request for directions relevant to Strogatz. It moved through signed oscillator energies, discrete and continuous ground-state geometries, stochastic transport and a visual proof. The user repeatedly redirected the search toward beauty, novelty, rigor and explanation. This is a useful case study in iterative question selection, but it has no randomized control, no measured comprehension endpoint and no independent refereeing of the mathematical artifacts. It establishes neither synergy nor superior research quality.
+\newpage
+\pagetitle{06 / DISPOSITION}{What the models do and do not say}
+\textbf{Proved, conditional on definitions and assumptions.}
+\begin{itemize}
+\item Finite derivations with bounded local costs characterize explanatory closure. An unattained infimum at the budget threshold requires care.
+\item In the independent regular-tree model, $bp>1$ is the survival threshold; for $1/b<p<1$, absolute accessible frontier growth on survival coexists with a vanishing fraction of the machine frontier.
+\item In the level-dependent model, finite reciprocal-width sum is the exact positive-survival criterion, even when expected widths grow only polynomially.
+\item Additional decision-relevant information cannot reduce optimal expected payoff under equal costs, with an explicit equality condition and upper bound.
+\end{itemize}
+\textbf{Not proved.} Real humans can keep learning indefinitely; AI always explains what it discovers; mathematical understanding is accurately represented by a tree; human--AI collaboration always outperforms AI alone; or humans will always control autonomous agents. A fixed individual may have finite memory, lifetime and attention. The cumulative learner may instead represent a succession of people and externally maintained knowledge, but that requires effective transmission. None of the results addresses AI consciousness or guarantees safety.
+
+\textbf{The philosophical claim.} Strogatz's proposed steady state is compatible with machine mathematics becoming vastly more powerful than human mathematics. But that fact alone does not settle whether the human-comprehensible domain must stagnate, nor whether human activity will reduce to asking isolated questions. The models separate these questions. The interesting empirical variable is the ability of explanations to create reusable understanding that changes future access. In the spirit of Deutsch's \emph{The Beginning of Infinity}, a limit to relative capability need not be a terminal limit to explanatory growth. This is an interpretation, not a theorem about Deutsch's philosophy.
+
+\takeaway{Discovery is not the end of the loop. Explanation changes the loop.}
+
+\textbf{Mathematical provenance and reading scope.} The mathematical contributions here are the modeling synthesis, self-contained specialized derivations and testable interpretations; no claim is made to novelty of classical results.
+\begin{itemize}
+\item S. P. Lalley, \emph{Branching Processes}, \href{https://galton.uchicago.edu/~lalley/Courses/312/Branching.pdf}{lecture notes}, p. 4 (search excerpt, extinction fixed point). Theorem 2 is the binomial Galton--Watson case.
+\item R. Lyons and Y. Peres, \emph{Probability on Trees and Networks}, \href{https://rdlyons.pages.iu.edu/prbtree/book_online.pdf}{\S 5, Exercise 5.51} (search excerpt) and \href{https://rdlyons.pages.iu.edu/prbtree/book_corr.pdf}{\S 16.2, Exercise 16.1} (search excerpt). Theorem 3 is a special case of established tree-percolation theory.
+\item O. Tamuz, \emph{The Value and Cost of Information}, \href{https://tamuz.caltech.edu/teaching/info.pdf}{lecture notes, 9 Apr 2025}, p. 1 (search excerpt). Proposition 4 is elementary Bayesian value-of-information reasoning, in the Blackwell tradition.
+\item S. Strogatz, \href{https://x.com/stevenstrogatz/status/2130004376160743450}{The steady state of human math}; discussion with L. Hutchison and T. Rudd. Read from the user-supplied text and screenshots, not independently retrieved from X.
+\end{itemize}
+\textcolor{muted}{\small The packet includes exact search strings, retrieved source depths, a reproduction script, and an optional public-facing response. No external mathematical paper was read in full.}
+\end{document}

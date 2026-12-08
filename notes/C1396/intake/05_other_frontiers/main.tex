@@ -1,0 +1,383 @@
+\def\packetnum{02 / RESEARCH FRONTIERS}
+\input{preamble.tex}
+\begin{document}
+\front{02}{Synchronization frontiers and structural rigidity}{Seven connected research programs: Hermitian cuts, spectral fluctuations, extremal graphs, sparse winding states, synchronization times, cubic bifurcations and inverse problems.}
+\section*{Scope and claim ledger}
+\textbf{Consolidated reading edition, 8 December 2026.} The red-team audit found direct prior overlap for the Gumbel distribution, rational-cluster transfer and ETF leading spectral limit. This edition explicitly attributes them. The retained proofs are working derivations, and no novel theorem-level improvement over the prior articles is asserted without further comparison. Packet V is now the preferred focused paper.
+This is the companion to Packet I, \emph{Frustration, spectral rigidity, and global dynamics of conference networks}. It develops the other directions suggested by the conference-cut manuscript and the portfolio of Tavis Rudd \cite{rudd,portfolio}. The objective is to give each direction a mathematical foothold rather than merely a list of possible projects.
+
+\begin{tabular}{@{}p{0.25\linewidth}p{0.67\linewidth}@{}}
+\toprule
+\textbf{Direction}&\textbf{Advance in this packet}\\\midrule
+Hermitian cut rigidity & Proof of an all-order arithmetic obstruction for root-of-unity (and more general algebraic-integral holonomy) matrices; exact Hermitian purity variance and a finite-alphabet obstruction.\\[3pt]
+Spectral fluctuations & Exact higher-moment expansion, concentration for arbitrary fixed conference matrices, and a balanced-cut MANOVA reduction.\\[3pt]
+Dense connectivity & Exact multi-harmonic stability constraints and a rational weighted-cluster-to-simple-graph transfer theorem.\\[3pt]
+Sparse regular graphs & An explicit cycle-lattice contraction certificate for stable twisted states, with a quantitative Hessian bound.\\[3pt]
+Synchronization speed & A complete-graph hitting-time limit theorem: an explicitly shifted Gumbel limit at times of order $\log n$; distribution previously identified by Sinha and Ghosh.\\[3pt]
+Clebsch cubics & Exact identification of the support cubic in the discriminant of the nonlinear local-field equations; cubic and quartic normal forms on flat modes.\\[3pt]
+Inverse and gauge rigidity & Exact recovery of complex edge couplings from finite phase kicks, and a quantitative nonabelian triangle-holonomy rounding theorem.\\
+\bottomrule
+\end{tabular}
+
+\textbf{Status.} The propositions and theorems have proofs here. They are working derivations, not peer-reviewed novelty claims. Some ingredients are classical: inclusion-matrix eigenvalues, Möbius reduction of identical oscillators, frame MANOVA limits, and cycle-space power-flow methods. Their use and combination is the contribution of these notes. A priority search and independent proof review are necessary before submission.
+
+\textbf{Priority recommendation.} Outside Packet I, the all-order Hermitian arithmetic obstruction is the most immediate extension of the existing paper. For a standalone Strogatz-adjacent project, the synchronization hitting-time limit and its extension to noncomplete expanders are particularly attractive. Resolving the exact dense threshold or fixed-degree random-regular classification is substantially harder and requires new extremal arguments, not just more computation.
+\newpage
+\tableofcontents
+\newpage
+\section{Hermitian balanced cuts: an arithmetic obstruction}
+Let $C=C^*$ be a conference matrix of even order $n=2m$, with $C^2=qI$, $q=n-1$. For a balanced subset $Y$, put $A_Y=C[Y,Y]$ and $H_Y=I-A_Y^2/q$ as in \cite{rudd}. For a four-element set $S$, let
+\[
+ F(S)=\sum_{\gamma\in\mathcal H(S)}\operatorname{Re}\prod_{(i,j)\in\gamma}C_{ij},
+\]
+where $\mathcal H(S)$ consists of the three unoriented Hamiltonian cycles on the four vertices. The real part makes orientation irrelevant.
+
+\begin{lemma}[Fourth moment and its forced mean]\label{lem:four}
+For every $m$-set $Y$,
+\begin{align}
+ \tr A_Y^4&=m(m-1)(2m-3)+8\sum_{S\subset Y,|S|=4}F(S),\label{eq:trace4}\\
+ \overline F&=\binom n4^{-1}\sum_{|S|=4}F(S)=-\frac{3}{n-3}.\label{eq:mean}
+\end{align}
+\end{lemma}
+\begin{proof}
+In the trace expansion the closed walks with repeated vertices contribute $m(m-1)(2m-3)$: either $i=k$ or $j=\ell$ in a cyclic word $(i,j,k,\ell)$, with the two-vertex walk counted only once. Each unoriented four-cycle contributes eight times its real holonomy. Apply this formula also to the full $C$ of size $n$, for which $\tr C^4=n(n-1)^2$. Subtraction gives $8\sum F=-n(n-1)(n-2)$, yielding \eqref{eq:mean}.
+\end{proof}
+
+\begin{theorem}[Uniform squared spectra force a forbidden rational holonomy]\label{thm:integral}
+Suppose $n\ge8$ is even and $C$ has cut-independent purity $\tr H_Y^2$ over all balanced cuts. Then
+\[
+ F(S)=-3/(n-3)\quad\text{for every four-set }S.
+\]
+Consequently, if every triangle holonomy of $C$ is an algebraic integer, such a matrix does not exist. In particular no Hermitian conference matrix of order $n\ge8$ that is gauge-equivalent to a root-of-unity phase matrix has cut-independent purity, or cut-independent squared spectra.
+\end{theorem}
+\begin{proof}
+The second moment of $A_Y$ is always $m(m-1)$, so constancy of $\tr H_Y^2$ implies constancy of the subset sums of $F$ by Lemma \ref{lem:four}. The inclusion matrix $W_{m,4}$, indexed by $m$-sets and 4-sets, has full column rank when $4\le m\le n-4$ (classical inclusion-matrix rank theorem). Thus subtracting the forced mean gives $W_{m,4}(F-\overline F\one)=0$ and $F=\overline F\one$.
+
+Every four-cycle holonomy is the product of two triangle holonomies along a diagonal. Complex conjugates of algebraic integers are algebraic integers. Consequently $2F(S)$, the sum of three products and their conjugates, is an algebraic integer. But $2F(S)=-6/(n-3)$ is rational and not an integer for even $n\ge8$. This is a contradiction.
+\end{proof}
+
+Theorem \ref{thm:integral} covers all Butson-type conference phases (the dephased root-of-unity condition), including purely real and purely imaginary/skew examples, and extends the all-order real rigidity result in \cite{rudd} in a genuinely complex direction. The arithmetic hypothesis is important: a general unimodular complex number need not be an algebraic integer. Nor does a rational holonomy sum by itself imply integrality. The unrestricted continuous-phase classification remains open here.
+
+\subsection{A quantitative finite-phase obstruction}
+Let $f(S)=F(S)-\overline F$, and let $P(Y)=\tr H_Y^2$. For uniform balanced $Y$, Lemma \ref{lem:four} gives
+\[
+ P(Y)-\mathbb EP(Y)=\frac{8}{q^2}\sum_{S\subset Y,|S|=4} f(S).
+\]
+The squared singular values of the inclusion matrix $W_{m,4}$ on the Johnson eigenspaces of degree $j=0,\ldots,4$ are
+\[
+ \binom{m-j}{4-j}\binom{n-4-j}{m-4}.
+\]
+These follow from the standard up/down decomposition of the subset lattice (or the inclusion-matrix spectrum). In fact $f$ belongs entirely to the top, degree-four Johnson eigenspace, even for Hermitian phases. To see this, fix a triple $\{a,b,c\}$. The sum over fourth vertices $x$ of the holonomy of the cycle $a-b-c-x-a$ is
+\[
+ C_{ab}C_{bc}\sum_{x\notin\{a,b,c\}}C_{cx}C_{xa}
+ =-C_{ab}C_{bc}C_{cb}C_{ba}=-1.
+\]
+The other two cycle types give the same value. Thus $\sum_{S\supset T}F(S)=-3$ for every triple $T$, and $\sum_{S\supset T}f(S)=0$ by \eqref{eq:mean}. This is the defining harmonicity condition for the top eigenspace of the inclusion matrix. The smallest squared singular value $\binom{n-8}{m-4}$ therefore gives an exact variance identity, not merely a lower bound:
+\begin{equation}\label{eq:varlower}
+ \operatorname{Var}P= \frac{64}{q^4}\frac{\binom{n-8}{m-4}}{\binom nm}\sum_{|S|=4} f(S)^2.
+\end{equation}
+If all $F(S)$ lie in a fixed finite alphabet $\mathcal A$ excluding $\mu=-3/(n-3)$, let $a<b$ be the consecutive alphabet elements bracketing $\mu$. (If there is no bracket, no such conference matrix exists.) Since $(F-a)(F-b)\ge0$ pointwise, its mean implies
+\[
+ \binom n4^{-1}\sum f(S)^2\ge(\mu-a)(b-\mu)>0.
+\]
+Combining with the exact identity \eqref{eq:varlower} yields a strictly positive, computable nonuniformity bound for every fixed phase alphabet. For an $L$th-root phase matrix one may use the finite set of sums of three cosines of angles in $(2\pi/L)\mathbb Z$; imposing compatibility between the cycles can only sharpen it. This quantifies the arithmetic obstruction rather than just proving nonexistence. For real signs the four-set value lies in $\{-1,3\}$, so its mean fixes its variance and the identity recovers the known switching-class-independent real purity variance. For general Hermitian phases the same identity reduces the variance exactly to the four-holonomy dispersion. This harmonicity can be exploited when reducing the third and fourth cumulants in the next section.
+
+\subsection{The continuous-phase ceiling}
+For $n=2m\ge8$ the exact necessary equations are conference orthogonality and the common four-set identity \eqref{eq:mean}. In a dephased gauge with $C_{0i}=1$, write $a=C_{ij}, b=C_{jk}, c=C_{ki}$ for a triple away from vertex zero. The four-set equation is
+\[
+ \operatorname{Re}(ab+bc+ca)=-3/(n-3).
+\]
+Together with $\sum_{j\ne 0,i}C_{ij}=0$ this is a rigid system of polynomial equations in the real and imaginary parts of the remaining edge phases. In the first unknown order $n=8$, the target is $-3/5$, and all balanced cuts have size four, so there is no inclusion inversion loss. The $n=8$ case is the smallest serious test for an all-order continuous theorem. A proof may use the PSD constraints on every four-block, higher even principal moments and compatibility of adjacent triangle holonomies. A counterexample at $n=8$ would be just as mathematically informative.
+
+\section{Cut-spectrum universality, fluctuations and inverse data}
+\subsection{Exact moment machinery}
+For $m\ge4$ define $p_k=\binom{n-k}{m-k}/\binom nm$ for $k\le m$ and $0$ otherwise. By expanding the subset sum in \eqref{eq:varlower}, for every integer $r\ge1$ one has the exact formula
+\begin{equation}\label{eq:moments}
+ \mathbb E\bigl(P-\mathbb EP\bigr)^r=
+ \left(\frac8{q^2}\right)^r
+ \sum_{S_1,\ldots,S_r\in\binom{[n]}4} f(S_1)\cdots f(S_r)\,p_{|S_1\cup\cdots\cup S_r|}.
+\end{equation}
+In particular the third moment is a weighted signed hypergraph count over three four-sets. The fourth connected moment subtracts three times the square of the variance. This gives an exact finite algorithm, not a claim that the third moment necessarily distinguishes classes. In the real case the manuscript already establishes universality of the first two purity moments; the first meaningful test is whether the cubic and fourth cumulant sums retain switching-class information. Group ordered tuples by their intersection patterns and reduce the signed cycle products with $C^2=qI$ before enumerating them. The residual terms are natural candidates for class-sensitive invariants.
+
+More generally, $\tr A_Y^{2k}$ expands over closed walks of length $2k$. Group walks by their vertex set $S$, assign the coefficient $w_k(S)$ equal to their summed complex edge product, and replace $F(S)$ by these walk-support coefficients in the moment expansion. This yields exact joint cumulants of any fixed list of spectral moments. The classification problem is to decide which support patterns survive the conference identities and which vanish or become order-dependent constants. A successful theory would be a second-order freeness result for deterministic conference matrices, not merely a limiting density.
+
+\subsection{Concentration with no randomness in the conference matrix}
+\begin{theorem}[Balanced sampling concentration]\label{thm:conc}
+Let $C$ be any Hermitian conference matrix of order $2m$ and $g:[0,1]\to\R$ a function such that $\phi(x)=g(1-x^2)$ has bounded variation $V$ on $[-1,1]$. For $Y$ uniformly random among $m$-sets, define
+\[
+ Z_Y=m^{-1}\tr g(H_Y).
+\]
+If $V>0$, then for every $t>0$,
+\[
+ \Pr(|Z_Y-\mathbb EZ_Y|\ge t)\le2\exp\left(-\frac{mt^2}{2V^2}\right).
+\]
+\end{theorem}
+\begin{proof}
+Two $m$-sets differing by a single exchange share an $(m-1)$-set. The normalized compressions of $C$ to these sets have eigenvalues in $[-1,1]$. Each interlaces the compression to their common subset, so the two eigenvalue counting functions differ by at most one at every point. Integrating against $d\phi$ shows that $|Z_Y-Z_{Y'}|\le V/m$. Expose an ordered sample of $m$ distinct vertices without replacement. Conditional completions for any two possible next choices can be coupled by a transposition, producing final subsets differing by at most one exchange. Thus the Doob martingale increments are bounded in absolute value by $V/m$. The stated Azuma--Hoeffding bound follows.
+\end{proof}
+The result is independent of switching class, order-dependent phase arithmetic, and any ensemble of conference matrices. It applies to continuous spectral statistics and also to interval counts via bounded variation. It is a generic concentration bound, not the sharp fluctuation scale: for normalized purity, the known exact variance may be much smaller. That gap is precisely what a CLT should explain.
+
+\subsection{The arcsine law is a baseline, not the novelty}
+Set $P_+=(I+C/\sqrt q)/2$, a rank-$m$ projection with all diagonal entries $1/2$ and off-diagonal magnitudes $1/(2\sqrt q)$. The random frame-compression MANOVA results of Haikin--Zamir--Gavish and Kunisky \cite{hzg,kunisky,mmp} provide the relevant prior work. Magsino--Mixon--Parshall explicitly treat random subensembles of Paley ETFs, a direct precedent for the redundancy-two real case. In the balanced half-rank regime the free-projection compression has the arcsine law for its eigenvalues $u\in[0,1]$. The corresponding normalized principal conference eigenvalues are $x=2u-1$. The exchange spectrum is $1-x^2$, which again has density
+\[
+ \frac1{\pi\sqrt{t(1-t)}}\mathbf1_{0<t<1}.
+\]
+When invoking a Bernoulli-subset version of a MANOVA theorem, transfer to exactly balanced sampling by taking a uniformly random permutation and selecting either its first $m$ elements or its first $K$ elements, $K\sim\mathrm{Binomial}(n,1/2)$ independent. Then $|K-m|=O_p(\sqrt n)$, and interlacing controls the normalized spectral statistics by $O_p(n^{-1/2})$ for bounded-variation tests. This is enough for the leading limit, not for a CLT at a finer scale. A formal application should check the precise hypotheses of the chosen theorem for the sequence of projections; do not claim the arcsine density as a new result.
+
+\textbf{Main research target.} Establish a joint CLT, with explicit centering and variance, for balanced spectral statistics such as $\tr H^2$, $\tr H^3$, and a resolvent trace. Decide whether standardized third and fourth cumulants vanish uniformly over deterministic switching classes. Distinguish exact fixed-size corrections from class-sensitive signed-walk terms. Large deviations of maximal/minimal cut spectra form a separate, harder problem.
+
+\subsection{Unlabelled reconstruction: a useful intermediate problem}
+Squared cut data cannot in general distinguish $C$ from $-C$ or $\overline C$; these transformations must be included in the target equivalence, together with switching and permutation. A multiset of cut spectra forgets the adjacency of subsets, while labelled cut data retain it. The intermediate observation model is a spectral coloring of the Johnson graph $J(n,m)$: vertices are balanced subsets and edges encode a one-element exchange.
+
+For $n=2m$, the automorphism group of this Johnson graph is generated by permutations of the ground set and complementation (standard Johnson-graph automorphism theorem, for $m\ge2$). Complementation preserves the squared cross-block spectra. Thus an isomorphism of such colored Johnson graphs is exactly a relabelling of the cut data up to this harmless complement symmetry. Assuming the labelled reconstruction result in the conference/Clebsch portfolio, the decorated Johnson graph recovers whatever that theorem recovers. This supplies a precise intermediate identifiability theorem, without claiming that an unlabelled multiset alone is sufficient.
+
+The ceiling is to remove the Johnson edges: either reconstruct them intrinsically from the spectral coloring, or produce homometric inequivalent conference matrices. An effective finite search should first enumerate switching classes, compute all balanced squared spectral signatures exactly (using characteristic polynomials), then compare multisets. Test global negation and conjugation explicitly before treating a collision as meaningful.
+
+\section{The dense critical-connectivity problem}
+\subsection{Current literature and exact constraints}
+Use the homogeneous unsigned energy $E=-\sum_{i<j}A_{ij}\cos(\theta_i-\theta_j)$, with unweighted simple graph $A$. Normalize connectivity as $\delta(G)/(n-1)$ and distinguish the static threshold (uniqueness of local minima) from almost-global convergence. Nonminimum degenerate equilibria can attract a positive measure of initial states, so these are logically different properties.
+
+The recent literature narrows the range significantly. O'Keeffe's October 2026 lower-bound preprint, revised December 1, reports $\mu\ge0.6929077\ldots$ via a seven-cluster perturbation of a square state \cite{oklower}. Two companion preprints report $0.717$ upper bounds for static and dynamical versions \cite{okupper,okdynamic}. A December 7, 2026 contribution by Besevic claims $0.702$ with Lean certificates \cite{besevic}; the proof and formalization have not been audited here. Treat this last result as a reported claim, not settled consensus. The exact threshold and classification of extremizers remain the targets, not an incremental decimal improvement.
+
+For each equilibrium let $r_k=n^{-1}\sum_i e^{ik\theta_i}$. The Hessian is a cosine-weighted Laplacian. If it is PSD, testing the two columns $\cos(k\theta)$ and $\sin(k\theta)$ yields for every integer $k\ge1$
+\begin{equation}\label{eq:harm}
+ \sum_{ij} A_{ij}\cos(\theta_i-\theta_j)\bigl(1-\cos(k(\theta_i-\theta_j))\bigr)\ge0.
+\end{equation}
+Write $M=J-I-A$ for missing edges, and $B_k=\sum_{ij}A_{ij}\cos(k\Delta_{ij})$, $\Delta_{ij}=\theta_i-\theta_j$. The constraints are $2B_1\ge B_{k-1}+B_{k+1}$, where $B_0$ is the ordered edge count. Also
+\[
+ B_k=n^2|r_k|^2-n-\sum_{ij}M_{ij}\cos(k\Delta_{ij}).
+\]
+These exact identities convert a stability question to a trigonometric moment problem with integer degree constraints and positivity of the missing-edge measure. They can be sharpened by testing arbitrary linear combinations of Fourier modes, producing an entire PSD matrix rather than isolated inequalities.
+
+A simple necessary condition helps narrow the domain. Let $r=|r_1|$, $d_M=\max_i\sum_j M_{ij}$. At a second-order stable state the local fields $h_i\ge0$ and
+\[
+ \left|nr e^{-i\theta_i}-(h_i+1)\right|\le d_M
+\]
+after rotating $r_1$ onto the positive axis. If $nr>d_M$, all $\theta_i$ lie in an open semicircle since points in the left half-plane have distance at least $nr$ from the nonnegative real ray. A connected nonnegative graph with stationary phases in such a semicircle must be synchronized: a maximal phase has all incident sine terms nonpositive, and stationarity propagates equality across the graph. Thus any nonsynchronous second-order stable state satisfies $|r_1|\le d_M/n$. This is a useful constraint, not a new sharp threshold.
+
+\subsection{Rational weighted-cluster transfer: a prior specialization}
+A weighted cluster ansatz often produces apparent optima that are not realized by finite simple graphs. The following statement is a complete-internal-cluster specialization of the more general blow-up in O'Keeffe \cite[Lemma~1, Section~IV.2 and Appendix~B]{oklower}. It isolates sufficient conditions for a faithful blow-up; the circulant and Fourier construction is prior. It also provides a direct application of the integer-moment/repair style of \emph{Integral Secant Distributions} and \emph{Secant Defects with Prescribed Holes} in the portfolio \cite{portfolio}.
+
+\begin{theorem}[Rational cluster transfer]\label{thm:cluster}
+Let $p_1,\ldots,p_s$ be positive rational masses summing to one, and $w_{ab}=w_{ba}\in[0,1]\cap\mathbb Q$ for $a\ne b$. Put complete graphs inside clusters. Suppose distinct cluster phase values $\phi_a$ (not all equal) satisfy
+\[
+ \sum_{b\ne a}p_b w_{ab}\sin(\phi_b-\phi_a)=0\quad\text{for each }a,
+\]
+the quotient quadratic form
+\[
+ Q(t)=\sum_{a<b}p_a p_b w_{ab}\cos(\phi_b-\phi_a)(t_a-t_b)^2
+\]
+is positive definite modulo constants, and
+\[
+ h_a^{\rm int}:=p_a+\sum_{b\ne a}p_b w_{ab}\cos(\phi_b-\phi_a)>0.
+\]
+Then there exist arbitrarily large simple graphs with an exact nonsynchronous strict local minimum, modulo common rotation, and limiting minimum-degree fraction
+\[
+ \mu=\min_a\left(p_a+\sum_{b\ne a}p_b w_{ab}\right).
+\]
+\end{theorem}
+\begin{proof}
+Write $p_a=k_a/K$ with positive integers $k_a$ and $\sum k_a=K$. Take $k_a$ blocks of size $L$ in each cluster, $L$ a common multiple of the weight denominators. Inside each cluster put every edge. Between every pair of blocks from clusters $a,b$, use a circulant bipartite graph on $\mathbb Z_L$ with a set of $Lw_{ab}$ shifts. Each vertex then has exactly $k_b Lw_{ab}$ neighbors in cluster $b$. For distinct block pairs choose the shifts uniformly among subsets of the required size. On the zero Fourier mode the bipartite matrix is exactly its density times the all-ones matrix; on every nonzero mode, its norm is the magnitude of a sum of roots of unity over the sampled shifts. Sampling-without-replacement concentration, applied to real and imaginary parts and union-bounded over $O(L)$ modes and a fixed number of block pairs, gives a choice with centered cross-block operator norm $O(\sqrt{L\log L})$ for all block pairs. The cases of density 0 or 1 are exact. Thus the total centered cross-cluster adjacency norm is $o(N)$, $N=KL$.
+
+Assign phase $\phi_a$ to each vertex of cluster $a$. Equitable degrees give exact stationarity. The Hessian splits orthogonally into the cluster-constant subspace and the subspace of vectors of zero mean in every cluster, since the graph is equitable and cosine weights are cluster-constant. On the first subspace the quadratic form is $N^2Q$. On the second, the complete within-cluster graph contributes $Np_a I$ on cluster $a$, external weighted degrees contribute $N\sum_b p_bw_{ab}\cos(\phi_b-\phi_a)$, and the remaining centered cross-adjacency is $o(N)$ in operator norm. By the strict internal-field hypotheses this restriction is positive definite for large $L$. The full Hessian therefore has only the rotation kernel, proving a strict local minimum and an open attraction basin. The exact degree of each vertex in cluster $a$ is $N(p_a+\sum_b p_bw_{ab})-1$, proving the claimed limit.
+\end{proof}
+
+\textbf{What this enables.} Optimize over finitely many masses, rational cross-densities and phase points on the unit circle. Stationarity is polynomial in real/imaginary phase coordinates; strict stability can be certified by principal minors after fixing the rotation gauge. For an extremal construction with irrational masses or weights, one cannot merely round and assume stationarity: impose a nonsingular stationarity Jacobian on the phase quotient and use the implicit function theorem to solve nearby rational-parameter equilibria. Strict Hessian inequalities persist by continuity. This is a rigorous bridge from the weighted ansatz to actual unweighted lower bounds. It is a specialization of O'Keeffe's prior method; retain it as a convenient tool, not a novelty claim.
+
+\subsection{The mathematical ceiling: extremizer rigidity}
+A useful upper-bound program uses a symmetric measure $\nu$ on pairs of phases encoding missing edges, with marginals bounded by the complement-degree fraction times the phase measure. Enforce the first-order identities conditional on the phase, all Fourier Hessian tests \eqref{eq:harm}, and the local-field inequalities. Search for a dual certificate consisting of a nonnegative trigonometric polynomial plus PSD quadratic forms. The important unknown is whether the relaxation is exact at the extremal density and whether its equality set forces a finite support.
+
+A certificate proving $\mu_c=\mu_0$ would need both the lower construction and an upper argument excluding all nonsynchronous stable states. A classification of near-equality phase measures, with a quantitative distance bound to an extremal cluster pattern, would be stronger still. It is not legitimate to infer such a bound from a numerical optimum of a fixed number of clusters: a continuum of phases, additional clusters, or degenerate Hessians could evade it. The secant papers' nonnegative-defect and repair machinery provides a methodological model: identify an equality-enforcing pointwise defect, then translate a small integrated defect into a structural classification. The exact finite-cluster blow-up and all-harmonic constraints above establish the two sides of a tractable certificate pipeline.
+
+\section{Sparse regular graphs: winding certificates}
+\textbf{Priority note.} Cutset projection and winding-cell contraction are established approaches (audit sources L10--L12). The stated constants are a self-contained sufficient test, not a claimed invention of this framework.
+The degree-three conjecture in the expander paper \cite{expander} has a reported negative resolution by Matthew Colbrook (September 2026, GitHub repository with agent reviews) \cite{colbrook}; the October 2026 preprint of Carvallo, Groisman and Mitsche was withdrawn after finding that prior result \cite{cgm}. This record should not be confused with a conventional external referee report. The next question is to determine the fixed degrees $d$ for which random $d$-regular graphs synchronize with high probability. The expander theorem settles sufficiently large $d$, not the intervening range.
+
+For a connected graph orient each edge, let $B$ be its vertex-by-edge signed incidence matrix, with head entry $+1$ and tail entry $-1$. Then $L=BB^\top$ is the graph Laplacian. Define the orthogonal cut/cycle projections
+\[
+ P=B^\top L^\dagger B,\qquad P_c=I-P.
+\]
+A phase configuration with all principal edge differences in $(-\pi/2,\pi/2)$ has a winding vector $k\in\mathbb Z^{|E|}$ such that $\delta=B^\top\theta-2\pi k$. Its equilibrium equation is $B\sin\delta=0$. Let $p=-2\pi P_c k$ and $\beta=\|P\|_{\infty\to\infty}$.
+
+\begin{theorem}[Cycle-lattice contraction certificate]\label{thm:cycle}
+Fix $0<\gamma<\pi/2$. If a nonzero cycle-lattice vector $p=-2\pi P_ck$ satisfies
+\begin{align*}
+ \|p\|_\infty+\beta(\gamma-\sin\gamma)&\le\gamma,\\
+ \beta(1-\cos\gamma)&<1,
+\end{align*}
+then the graph has a nonsynchronous strict local minimum whose principal edge differences obey $|\delta_e|\le\gamma$. Its Hessian on $\one^\perp$ is at least $\cos\gamma\,\lambda_2(L)I$.
+\end{theorem}
+\begin{proof}
+On the closed cube $[-\gamma,\gamma]^{|E|}$ consider $T(\delta)=p+P(\delta-\sin\delta)$, with sine componentwise. The first inequality makes this a self-map; the second makes it a contraction by the scalar derivative bound on $1-\cos x$. Its fixed point satisfies $P_c\delta=p$ and $P\sin\delta=0$. The former gives $\delta+2\pi k\in\im B^\top$, hence a phase lift $\theta$; the latter gives $B\sin\delta=0$ since $\ker P=\ker B$. Nonzero $p$ ensures the state is not synchronous. The Hessian $B\diag(\cos\delta)B^\top\succeq\cos\gamma L$ has a strictly positive gap modulo rotation.
+\end{proof}
+
+This is a sufficient, not necessary, test; stable states with some negative edge cosines may not be captured. The quantity $\beta$ can be large on sparse graphs, so this simple sup-norm certificate may fail even when an equilibrium exists. Its benefit is that it reduces a nonlinear existence question to a lattice vector and a deterministic operator norm. A more refined anisotropic version uses a box with separate bounds $\gamma_e$, the matrix $|P|\diag(1-\cos\gamma_e)$, and a positive weighted sup norm; spectral radius less than one supplies the contraction after appropriate weighting. Derive the self-map inequality coordinatewise and optimize these bounds jointly with a short cycle-lattice vector.
+
+\textbf{Concrete next step.} On random $d$-regular graphs for $d=4,5,6$, calculate the cycle projector via sparse Laplacian solves. Search for nonzero short vectors of $2\pi P_c\mathbb Z^E$ (working modulo the integer cut lattice), use the weighted box criterion to certify selected candidates, and record the distribution of certified Hessian gaps. A short isolated cycle is not by itself a proof of a stable state on a regular graph: attached paths and chords can destroy the winding. The projector retains the full graph structure. The theoretical ceiling is a high-probability estimate for cycle-lattice geometry or an alternative obstruction that rules out every winding sector. Compare known power-flow and Kuramoto winding-cell contraction literature before making novelty claims.
+
+\section{Synchronization time: a Gumbel limit on the complete graph}
+\textbf{Priority note.} Sinha and Ghosh identified a Gumbel law in 2023 \cite{sinhaghosh}. The accessible preview establishes that overlap but not exact equality of normalization, stopping rule, hypotheses or proof. The result below is retained as a candidate rigorous fixed-coherence asymptotic; no priority or improvement in rigor is claimed until the full article is compared.
+The expander results prove eventual convergence for almost all initial phases, but do not identify the law of the time to reach a macroscopic coherence level. The complete graph is the natural exactly solvable benchmark. We use normalized coupling $1/n$ (including the harmless self term); other normalizations rescale time. The following proof makes the initial random fluctuation and deterministic nonlinear growth explicit. It uses the classical Watanabe--Strogatz/Möbius structure \cite{ws,mmst} and the central limit theorem, not an assumption that the finite empirical distribution is exactly on the Ott--Antonsen manifold.
+
+\begin{theorem}[Macroscopic hitting time]\label{thm:gumbel}
+Let $\dot\theta_i=n^{-1}\sum_j\sin(\theta_j-\theta_i)$ and take independent uniform initial phases. Let
+\[
+ R_n(t)=\left|n^{-1}\sum_j e^{i\theta_j(t)}\right|,
+ \qquad T_n(\rho)=\inf\{t\ge0:R_n(t)\ge\rho\},\quad0<\rho<1.
+\]
+As $n\to\infty$, for every fixed $\rho$,
+\begin{equation}\label{eq:gumbel}
+ T_n(\rho)-\log n\ \Longrightarrow\ \log\frac{\rho^2}{1-\rho^2}+G,
+\end{equation}
+where $G$ has standard Gumbel distribution $\Pr(G\le x)=\exp(-e^{-x})$.
+\end{theorem}
+\begin{proof}
+Let $z_j=e^{i\theta_j}$ and $r_k=n^{-1}\sum_j z_j^k$. The Riccati equation and its first moment are
+\[
+ \dot z_j=\tfrac12(r_1-\overline{r_1}z_j^2),\qquad
+ \dot r_1=\tfrac12(r_1-\overline{r_1}r_2).
+\]
+The time-dependent vector field is common to all particles and generates disk automorphisms: equivalently solve the corresponding two-dimensional linear system and take its projective ratio. Thus for a common $w(t)$ in the open disk and $\eta(t)\in S^1$,
+\[
+ z_j(t)=M_{w,\eta}(z_j(0)),\qquad M_{w,\eta}(z)=\frac{w+\eta z}{1+\bar w\eta z},\qquad w(0)=0.
+\]
+Fix $\rho<\rho_0<1$. For $|w|\le\rho_0$, both $M_{w,\eta}(z)$ and its square are analytic on a disk $|z|\le R_0$ for some $R_0>1$ independent of $w,\eta$ (choose $R_0<1/\rho_0$). Their Taylor coefficients have uniform geometric bounds by Cauchy's estimate. Their constant terms are $w$ and $w^2$. Writing $m_k=n^{-1}\sum_j z_j(0)^k$ gives $\mathbb E|m_k|\le n^{-1/2}$ for every $k\ge1$ by orthogonality of uniform phases. Hence the random uniform errors
+\[
+ \sup_{|w|\le\rho_0,|\eta|=1}|n^{-1}\textstyle\sum M_{w,\eta}(z_j(0))-w|,
+\quad
+ \sup_{|w|\le\rho_0,|\eta|=1}|n^{-1}\textstyle\sum M_{w,\eta}(z_j(0))^2-w^2|
+\]
+are both $O_p(n^{-1/2})$: bound each by a constant times $\sum_{k\ge1}R_0^{-k}|m_k|$ and apply Markov's inequality. This is uniform in time, including times of order $\log n$, until the disk parameter leaves the compact subdisk. Therefore $r_2=r_1^2+O_p(n^{-1/2})$ uniformly there.
+
+Stop at the first time $R_n=\rho$ or $|w|=\rho_0$. With probability tending to one the latter event cannot occur first because $|r_1-w|=O_p(n^{-1/2})$ uniformly. For $r_1=R_n e^{i\psi}\ne0$ the exact radial equation is
+\[
+ \frac{\dot R_n}{R_n}=\tfrac12(1-\operatorname{Re}(e^{-2i\psi}r_2))=\tfrac12(1-R_n^2+\epsilon_n(t)),
+ \qquad \sup|\epsilon_n|=O_p(n^{-1/2}).
+\]
+Almost surely $R_n(0)>0$, and $R_n$ remains positive by the exact multiplicative radial equation. On the high-probability uniform-error event the derivative is positive up to the stopping time, and the logarithmic odds obey
+\[
+ \frac{d}{dt}\log\frac{R_n^2}{1-R_n^2}=1+\frac{\epsilon_n(t)}{1-R_n^2}.
+\]
+The planar CLT gives $\sqrt n\,r_1(0)\Rightarrow Z$, a centered complex Gaussian with independent real and imaginary parts of variance $1/2$, so $nR_n(0)^2\Rightarrow X\sim\mathrm{Exp}(1)$. Consequently the initial log odds are $-\log n+O_p(1)$. The preceding derivative, bounded uniformly away from zero, implies the hitting time is $O_p(\log n)$ and finite on the high-probability event. Integrating yields
+\[
+ T_n(\rho)=\log\frac{\rho^2}{1-\rho^2}-\log\frac{R_n(0)^2}{1-R_n(0)^2}+o_p(1).
+\]
+The error is $O_p(n^{-1/2}\log n)$ on that event. Finally $-\log X$ is standard Gumbel, proving \eqref{eq:gumbel}.
+\end{proof}
+
+\textbf{Interpretation.} The $\log n$ delay is the time for a random $n^{-1/2}$ initial resultant to amplify at linear rate $1/2$; the order-one random shift comes entirely from the exponential law of its squared size. The nonlinear logistic odds contribute the deterministic shift $\log(\rho^2/(1-\rho^2))$. The theorem concerns a fixed macroscopic level, not the final convergence rate to an $n$-dependent tolerance. The argument uses classical Möbius reduction; the distribution is prior, and the precise theorem-level overlap remains to be checked against the complete Sinha--Ghosh article.
+
+\subsection{The expander problem exposed by the benchmark}
+For a $d$-regular graph with normalized adjacency $A/d=J/n+E$, $\|E\|\le\alpha$, the complex equation becomes
+\[
+ \dot z_i=\tfrac12\bigl((Az)_i/d-z_i^2\overline{(Az)_i/d}\bigr).
+\]
+Consequently $\dot r_1=(r_1-\bar r_1r_2)/2+\xi$, where
+\[
+ \xi=\frac1{2n}\sum_i\bigl((Ez)_i-z_i^2\overline{(Ez)_i}\bigr),\qquad |\xi|\le\alpha/2.
+\]
+The first sum vanishes by regularity; Cauchy--Schwarz gives the stated bound for the second. This worst-case estimate is inadequate when $R_n$ is of order $n^{-1/2}$, and the common Möbius structure is no longer exact. It identifies the precise difficulty: cancellation in $\xi$, relative to the random initial resultant, and control of $r_2-r_1^2$ over a logarithmically growing time horizon. A sufficient probabilistic target would be
+\[
+ \int_0^{T_n(\rho)}\left(|r_2-r_1^2|+|\xi|/R_n\right)dt=o_p(1),
+\]
+with the orbit kept away from $R_n=0$. The log-odds identity then transfers the same Gumbel law. The ambitious theorem is to establish this for graph ensembles at their actual synchronization threshold, or to find a graph-dependent correction and prove a different universality class. Neither is proved here. A dense random-regular or Erdős--Rényi ensemble is a reasonable intermediate target; sparse fixed-degree graphs may have fundamentally different dynamics.
+
+\section{Clebsch cubics and symmetry-breaking normal forms}
+The portfolio's Clebsch syndrome-rigidity and conference-cubic series recovers a signed support cubic from the order-six conference two-graph \cite{portfolio}. Packet I gives an exact new application rather than a metaphor. If $h$ is the vector of local fields of a real nonbinary phase equilibrium, then $K=\diag(h)-C$ has nullity at least two. The determinant polynomial is
+\begin{equation}\label{eq:clebsch}
+ \det K=e_6(h)-e_4(h)+2\mathcal C(h)+5e_2(h)-125,
+ \quad \mathcal C(h)=\sum_{|T|=3}\tau_T\prod_{i\in T}h_i.
+\end{equation}
+All the other terms are symmetric. Thus $\mathcal C$ is the only term carrying the two-graph orientation information. The equality $\tau_{T^c}=-\tau_T$ follows from complementary principal minors. The real singular locus $\nabla\det K=0,\det K=0$, intersected with $\sum h_i^2=30$, is precisely the algebraic starting point for rank-at-most-two stationary Gram recovery, as detailed in Packet I. The exact nonlinear state imposes further diagonal Gram and PSD conditions; the discriminant alone is not sufficient.
+
+There is an independent normal-form connection. At an arbitrary stationary phase point define $g_{ij}=C_{ij}e^{i(\theta_j-\theta_i)}$. For an increment $u$, write $\Delta u_{ij}=u_j-u_i$. The Taylor expansion is
+\begin{align*}
+ E(\theta+u)-E(\theta)={}&\tfrac12\sum_{i<j}\operatorname{Re}g_{ij}(\Delta u_{ij})^2\\
+ &-\tfrac16\sum_{i<j}\operatorname{Im}g_{ij}(\Delta u_{ij})^3\\
+ &-\tfrac1{24}\sum_{i<j}\operatorname{Re}g_{ij}(\Delta u_{ij})^4+O(\|u\|^5).
+\end{align*}
+When the Hessian has a nontrivial kernel $N$ on the rotation quotient and is invertible on a complement $R$, let $E_3,E_4$ denote the displayed homogeneous cubic and quartic. Eliminating the complementary variables by the implicit function theorem gives the effective energy on $N$ to quartic order,
+\begin{equation}\label{eq:ls}
+ E_{\rm eff}(v)=E(\theta)+E_3(v)+E_4(v)-\tfrac12\langle P_R\nabla E_3(v),L_R^{-1}P_R\nabla E_3(v)\rangle+O(\|v\|^5).
+\end{equation}
+Indeed the eliminated displacement is $-L_R^{-1}P_R\nabla E_3(v)+O(\|v\|^3)$, and substitution proves the formula. For real binary states $g_{ij}$ are real, hence $E_3=0$. For square or other phase-cluster states $E_3$ need not vanish; a nonzero cubic on a Hessian kernel excludes a local minimum, although a separate dynamical argument is needed to exclude positive-measure attraction.
+
+The portfolio's classical cubic geometry should be used with discipline: \eqref{eq:clebsch} proves that the support cubic enters the local-field discriminant, not that every cubic normal form in \eqref{eq:ls} is isomorphic to the Clebsch cubic. A meaningful project is to restrict the cubic normal forms to actual representation spaces of the signed automorphism group, decompose them into irreducibles, and test which invariant cubic forms are induced. Packet I's exact easy-plane pitchfork is already one symmetry-breaking result with a positive quartic coefficient; it is reflection-symmetric, so its reduced cubic vanishes. The strongest further result would be a classification of equivariant singularities along the Hermitian family, with their stationary strata linked to the support cubic and its projective discriminant.
+
+\section{Inverse dynamics and robust gauge rigidity}
+\subsection{Finite phase-kick reconstruction}
+The continuation-graph manuscript recovers projective geometry from a combinatorial incompatibility graph \cite{portfolio}. An analogous but distinct dynamical inverse problem is to recover edge transport from observed oscillator responses. The simplest complete-observation problem is exactly solvable.
+
+\begin{theorem}[Exact reconstruction from finite kicks]\label{thm:kick}
+Let the measured velocity field be $f_i(\theta)=\omega_i+\sum_{j\ne i}\operatorname{Im}(C_{ij}e^{i(\theta_j-\theta_i)})$, with arbitrary unknown complex couplings and unknown constant offsets $\omega_i$. At any known base phase $\theta$, observe the full velocity vectors at $\theta$ and $\theta\pm\delta e_j$ for $j=1,\ldots,n$, where $\sin\delta\ne0$. These $2n+1$ observations recover all off-diagonal couplings exactly. If phases are known only in independently shifted local gauges, the recovered matrix is the corresponding diagonally switched matrix.
+\end{theorem}
+\begin{proof}
+For $i\ne j$ define $b_{ij}=C_{ij}e^{i(\theta_j-\theta_i)}$. Only the $ij$ term in $f_i$ changes under a kick at $j$. Exact trigonometric addition gives
+\begin{align*}
+ \operatorname{Re}b_{ij}&=\frac{f_i(\theta+\delta e_j)-f_i(\theta-\delta e_j)}{2\sin\delta},\\
+ \operatorname{Im}b_{ij}&=\frac{f_i(\theta+\delta e_j)+f_i(\theta-\delta e_j)-2f_i(\theta)}{2(\cos\delta-1)}.
+\end{align*}
+The unknown offsets cancel. Multiply $b_{ij}$ by $e^{-i(\theta_j-\theta_i)}$ to recover the coupling, and then use the base velocity to recover each $\omega_i$. Independent phase-origin shifts transform the recovered coefficients by diagonal unitary conjugation.
+\end{proof}
+If each measured component has additive error at most $\epsilon$, the two recovered components have errors at most $\epsilon/|\sin\delta|$ and $2\epsilon/(1-\cos\delta)$ respectively. A kick of $\pi/2$ yields a uniform $\sqrt5\epsilon$ complex-error bound per edge. The result requires full instantaneous velocity measurements and independent phase control; it does not claim identifiability from passive trajectories or unordered observations. Small kicks are ill-conditioned for the imaginary part, reflecting the second-order nature of that measurement.
+
+\textbf{Next ceiling.} Replace full observation by boundary observation of a hidden network, or by unlabelled transition responses. Linearization at a stable equilibrium gives a Laplacian-type response operator with transfer $B^\top(sI+L)^{-1}B$. The corresponding boundary spectral measure need not identify interior geometry uniquely; hidden orthogonal similarities and graph symmetries are serious obstructions. Nonlinear two-kick responses reveal phase-dependent edge holonomies not visible in a purely linear transfer. The concrete research challenge is to formulate a minimal observation protocol and prove generic or rigid-family uniqueness up to gauge/permutation, with quantitative stability. This is the proper dynamical counterpart of the continuation-graph program, rather than a claim that its projective-plane theorem applies to oscillator networks.
+
+\subsection{Nonabelian triangle rounding}
+The robust local-unitary AME manuscript develops exact and noise-tolerant rounding of local frames \cite{portfolio}. For gauge-coupled networks there is a clean group-valued analogue. Let every oriented edge of a complete graph carry a unitary $U_{ij}\in U(d)$ with $U_{ji}=U_{ij}^*$, and let gauge changes act by $U_{ij}\mapsto G_iU_{ij}G_j^*$. Define the triangle defect and distance to flatness using Frobenius norm,
+\begin{align*}
+ D_\triangle&=\sum_{i<j<k}\|U_{ij}U_{jk}U_{ki}-I\|_F^2,\\
+ D_{\rm flat}&=\min_{G_1,\ldots,G_n\in U(d)}\sum_{i\ne j}\|G_iU_{ij}G_j^*-I\|_F^2.
+\end{align*}
+A triangle defect is independent of the starting vertex and orientation, because cyclic reorderings conjugate its holonomy and reversal takes an adjoint.
+
+\begin{theorem}[Quantitative gauge flatness]\label{thm:gauge}
+For $n\ge3$,
+\[
+ \frac{2}{3(n-2)}D_\triangle\le D_{\rm flat}\le\frac6n D_\triangle.
+\]
+In particular flatness is equivalent to vanishing triangle defect, and an explicit anchor gauge achieves the upper bound.
+\end{theorem}
+\begin{proof}
+Fix anchor $a$, put $G_a=I$ and $G_i=U_{ai}$ for $i\ne a$. All anchor edges become identity. Every remaining edge becomes $U_{ai}U_{ij}U_{ja}$, exactly a triangle holonomy. The squared residual summed over ordered edges is twice the sum of triangle defects of triangles containing $a$. Averaging over the $n$ possible anchors counts every triangle three times, giving the upper bound. Conversely in any gauge telescope $UVW-I=(U-I)VW+(V-I)W+(W-I)$. Unitary invariance of the Frobenius norm and Cauchy--Schwarz give squared triangle defect at most three times the sum of the three squared edge defects. Sum over triangles, noting each unordered edge appears $n-2$ times, then minimize over gauges. This gives the lower bound.
+\end{proof}
+This is a deterministic complete-graph statement for all unitary dimensions, not a transfer of the AME theorem. It yields a direct quantitative invariant for synchronization of matrix-valued local frames. For an abelian comparison against a known nonflat background one may apply it to edgewise ratios; for noncommuting backgrounds those ratios do not transform as a simple independent connection, so a separate covariant formulation is required.
+
+\textbf{Extension to sparse graphs.} A spanning-tree anchor gauge trivializes all tree edges and makes every other edge a fundamental-cycle holonomy. Telescoping gives a cycle-length-weighted lower bound; a well-conditioned cycle basis or a high-dimensional expansion condition could give a sharp global upper bound from local face defects. For a connection on a triangle complex, vanishing triangle holonomies does not imply global flatness unless the appropriate global monodromy is trivial. This topological obstruction is exactly what distinguishes local rounding from global synchronization. It connects the conference holonomy project to discrete gauge theory and matrix synchronization.
+
+\section{Research order and deliverables}
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}\toprule
+Program & Next rigorous milestone & Ultimate target\\\midrule
+Hermitian rigidity & Exclude order eight continuous phases, or find counterexample & All-order classification and stability\\[3pt]
+Cut fluctuations & Evaluate third/fourth cumulants across inequivalent switching classes & CLT, large deviations, inverse spectral deck\\[3pt]
+Dense connectivity & Verified dual Fourier-moment certificate and extremal cluster search & Exact threshold and extremizer stability\\[3pt]
+Sparse regular & Test weighted cycle-lattice certificates at degrees 4--6 & Sharp fixed-degree classification\\[3pt]
+Synchronization time & Prove a logarithmic-time propagation-of-chaos bound on dense expanders & Universal or graph-dependent limit law\\[3pt]
+Clebsch normal forms & Classify singular local-field pencil and equivariant kernel forms & Global algebraic bifurcation diagram\\[3pt]
+Inverse/gauge & Partial observation and triangle-complex rigidity & Robust nonlinear network reconstruction\\\bottomrule
+\end{tabular}
+\end{center}
+
+The first three programs are closest to the conference and finite-geometry portfolio. The hitting-time result is closest to a classical dynamical-systems question; its exact Gumbel law offers an especially clear target for collaboration. Packet III subsequently completed the planar Morse classification. The nonlinear Hermitian phase diagram remains open, and the noise paper (Packet V) is now the preferred standalone project. Do not combine all these results into one diffuse manuscript: they have different audiences, proof techniques, and priority boundaries.
+
+\textbf{Limitations.} The existing portfolio abstracts and conference TeX were used as context, not independently refereed. The recent threshold and cubic-graph claims are cited as reported results; their proofs were not independently audited. None of the open extremal, CLT, full continuous Hermitian, sparse random-regular or partial-observation problems is claimed solved. The attached script checks selected finite identities (orders 6, 14 and 18), a 12-cycle winding certificate and finite-kick recovery, and simulates 96 independent initial states at each of $n=64,256,1024$ for $\rho=0.8$. The centered means were 0.531, 0.435 and 0.562, compared with the limiting Gumbel mean 0.577. These modest floating-point samples are illustrative, not proof. The script does not verify the analytic theorems in a proof assistant.
+
+\begin{thebibliography}{20}
+\bibitem{rudd} T. Rudd, \emph{Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy}, \url{https://github.com/tavisrudd/conference-cut-spectra}.
+\bibitem{portfolio} T. Rudd, \emph{Abstracts and Reading Guides}, \url{https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md}. Includes the Clebsch, integral-secant, continuation-graph and robust local-unitary papers cited as context above.
+\bibitem{expander} P. Abdalla, A. S. Bandeira, M. Kassabov, V. Souza, S. H. Strogatz, A. Townsend, \emph{Expander graphs are globally synchronizing}, Adv. Math. 488 (2026), 110773, \url{https://doi.org/10.1016/j.aim.2025.110773}.
+\bibitem{kunisky} D. Kunisky, \emph{Generic MANOVA limit theorems for products of projections}, \url{https://arxiv.org/abs/2301.09543}.
+\bibitem{hzg} M. Haikin, R. Zamir, M. Gavish, \emph{Random subsets of structured deterministic frames have MANOVA spectra}, PNAS (2017), \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC5495238/}.
+\bibitem{oklower} K. P. O'Keeffe, \emph{Beyond 11/16: dense Kuramoto networks that resist synchrony}, \url{https://arxiv.org/abs/2610.21271}.
+\bibitem{okupper} K. P. O'Keeffe, \emph{Below 3/4: the critical connectivity of Kuramoto networks is at most 0.717}, \url{https://arxiv.org/abs/2611.40684}.
+\bibitem{okdynamic} K. P. O'Keeffe, \emph{Below 3/4: Kuramoto networks with connectivity 0.717 are globally synchronizing}, \url{https://arxiv.org/abs/2612.02130}.
+\bibitem{besevic} I. Besevic, \emph{Global Synchronization of Dense Kuramoto Networks at Connectivity 0.702: Breaking the 0.01 Gap Barrier with Pure-Kernel Lean 4 Verification}, 7 December 2026, \url{https://hexagonmath.org/2612.00700v1}. Reported claim, not independently audited.
+\bibitem{colbrook} M. J. Colbrook, negative resolution of the random cubic graph conjecture, repository record, \url{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-discrepancy-and-optimization/MD-06}.
+\bibitem{cgm} C. Carvallo, P. Groisman, D. Mitsche, \emph{Random 3-regular graphs are not globally synchronizing}, withdrawn preprint, \url{https://arxiv.org/abs/2610.09135}.
+\bibitem{ws} S. Watanabe, S. H. Strogatz, \emph{Constants of motion for superconducting Josephson arrays}, Physica D 74 (1994), 197--253.
+\bibitem{mmst} S. A. Marvel, R. E. Mirollo, S. H. Strogatz, \emph{Identical phase oscillators with global sinusoidal coupling evolve by Möbius group action}, Chaos 19 (2009), 043104.
+\bibitem{mmp} T. Magsino, D. G. Mixon and H. Parshall, Kesten--McKay law for random subensembles of Paley equiangular tight frames, \url{https://doi.org/10.1007/s00365-020-09516-z} (online 2020).
+\bibitem{sinhaghosh} Sinha and Ghosh, Statistics of synchronization times in a Kuramoto model, EPL 141 (2023), 53001, \url{https://doi.org/10.1209/0295-5075/acbdba}. Abstract and preview reviewed; full proof comparison outstanding.
+\end{thebibliography}
+\end{document}

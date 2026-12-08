@@ -1,0 +1,2 @@
+PASS local twist descent mod 256: {1: 96, 2: 0, 3: 96, 6: 0, 31: 96, 62: 0, 93: 96, 186: 0}
+PASS elliptic torsion bound gcd(7,10)=1

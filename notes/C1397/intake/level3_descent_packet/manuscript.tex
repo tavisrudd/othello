@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{25394F}\definecolor{muted}{HTML}{52616E}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{muted} LEVEL-THREE ARITHMETIC DESCENT}\rhead{\small\sffamily\color{muted} RESEARCH DRAFT 07}\cfoot{\small\thepage}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Res}{\operatorname{Res}}\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\disc}{\operatorname{disc}}\newcommand{\Jac}{\operatorname{Jac}}
+\begin{document}\thispagestyle{empty}
+{\small\sffamily\color{muted} RESEARCH PACKET 07 \hfill 8 DECEMBER 2026}\par\vspace{1em}
+{\LARGE\bfseries\color{ink} Rank-one elliptic descent and global twist exclusion for the level-three exceptional curves\par}
+\vspace{.4em}{\large\itshape Exact 2-descent, a finite Mordell--Weil sieve, and local restrictions on the complement\par}
+\vspace{.7em}{\small Research draft prepared for Tavis Rudd; no claim of priority or external verification.}\par\vspace{.8em}
+\noindent\textbf{Abstract.} We prove that the elliptic quotient of the genus-three modular sheet curve has rank exactly one, by an explicit eight-class 2-descent in the pure cubic field $\Q(\sqrt[3]{2})$. A finite Mordell--Weil sieve, requiring no assertion of saturation of the exhibited generator, excludes two of the four remaining squareclass twists at every height. The two others are equivalent under a reciprocal involution; their points map to six residue classes in the rank-one elliptic group modulo $90\,552\,000$. We show that the genus-two sextic on the surviving twist has Jacobian rank at least two and that the genus-two quotient has rank at least three. These are rigorous obstacles to ordinary Chabauty. For the complement obstruction $H_1$, we establish new local constraints at every prime dividing the denominator of $j$ and separate the branch-parity supports. Two independently implemented enumerations agree that no non-CM rational $j$ of naive height at most five million passes these necessary tests. No new conjectural effectivity theorem is used.
+\vspace{.8em}
+\noindent\colorbox{ink!8}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Proof boundary.} The rank computation, finite sieve, and local constraints are unconditional statements about explicit curves and number fields. Application to $H_1$ and $H_7$ uses the modular-cover interpretation from the source manuscripts. The remaining rational points on the sheet curve and global exclusion of $H_1$ are not solved. No effective Mordell, BSD, GRH, or recent unverified announcement is assumed.}}
+\vspace{.8em}
+\begin{center}\begin{tabular}{@{}lp{.52\linewidth}@{}}\toprule
+Target&Result\\\midrule
+Elliptic quotient&Rank $1$, torsion $0$; generator index not needed\\
+Twists $31,93$&Globally excluded with recovery condition\\
+Twists $1,3$&One equivalent case; six multiplier residues\\
+Genus-two models&Rank lower bounds $2$ and $3$\\
+$H_1$&Denominator obstruction; height $5\,000\,000$ exclusion\\\bottomrule\end{tabular}\end{center}
+\section{Models and notation}
+The source level-three note \cite{lev} reduces eight avoiding subgroups to three remaining cases $H_1,H_4,H_7$. The last maps to a hyperelliptic sheet curve. The previous packet \cite{p6} gives the explicit descent; we recall and recheck the necessary identities. Put
+\begin{align*}
+ w&=h^3+9h^2+27h,\\
+ J(h)&=(w+27)(w+3)^3/w,\\
+ A(h)&=h^2+27,\\
+ Q(h)&=25h^6+4320h^5+670761h^4+6018624h^3\\
+ &\quad+18110547h^2+3149280h+492075,\\
+ P(h)&=A(h)Q(h),\\
+ C(u)&=25u^3+4320u^2+668736u+5785344.
+\end{align*}
+Let $Y:z^2=P(h)$. The identity $Q(h)=h^3C(h+27/h)$ and positivity of $P$ for real $h$ imply that $A$ and $Q$ are positive for real $h$. For positivity, $C$ is strictly increasing and its only real zero is between $-10$ and $-9$, while $|h+27/h|\ge\sqrt{108}$. At $h=0$ check the constant term directly. The reciprocal involution $h\mapsto27/h$, $z\mapsto729z/h^4$ gives the two quotient curves
+\[
+ v^2=uC(u),\qquad (v')^2=(u^2-108)uC(u).
+\]
+Here $u=h+27/h$, $v=z/h^2$, $v'=(h-27/h)v$. The first quotient has elliptic equation
+\begin{equation}\label{eq:E}
+ E_0:\quad y^2+y=x^3+129x^2+930x+6006,
+ \qquad x=\frac{1116h}{A(h)},\quad 2y+1=\frac{31z}{A(h)^2}.
+\end{equation}
+The second has genus two. Their Jacobians give an isogeny decomposition of $\Jac(Y)$, by the complementary invariant differential spaces of the reciprocal involution and its product with the hyperelliptic involution.
+\section{An exact rank-one descent}
+\begin{theorem}\label{thm:rank}
+The elliptic curve $E_0$ in \eqref{eq:E} satisfies
+\[
+ E_0(\Q)_{\mathrm{tors}}=0,\qquad \operatorname{rank}E_0(\Q)=1.
+\]
+In particular $P_0=(0,77)$ generates a subgroup of finite index. No assertion that the index is one is needed below.
+\end{theorem}
+\begin{proof}
+The discriminant of the displayed integral Weierstrass model is $-3^9 5^2 31^4$. Direct counts at $7,11$ give $7,10$, respectively, so prime-to-residue-characteristic torsion injection implies that the rational torsion is trivial. The point $P_0$ is nonzero and hence has infinite order.
+
+For the upper bound put $X=4x$, $Z=4(2y+1)$. The model becomes
+\[
+ Z^2=f(X)=X^3+516X^2+14880X+384400.
+\]
+Writing $\alpha=\sqrt[3]{2}$ and $K=\Q(\alpha)$, a root is
+\[
+ \theta=-172-114\alpha-108\alpha^2.
+\]
+Substitution gives $f(\theta)=0$, and $\theta$ has degree three. Use the usual elliptic 2-descent injection
+\[
+ E_0(\Q)/2E_0(\Q)\hookrightarrow K^\times/K^{\times2},\qquad (X,Z)\longmapsto [X-\theta],
+\]
+with image of square norm (the point at infinity maps to $1$); see e.g. \cite{silv}. We bound the image by local conditions, rather than invoking a rank or Selmer oracle.
+
+The ring of integers of $K$ is $\Z[\alpha]$, of discriminant $-108$: the only possible index primes are 2 and 3; at 2 the polynomial for $\alpha$ is Eisenstein and at 3 the polynomial for $\alpha+1$ is Eisenstein, providing local uniformizers and integral power bases. The Minkowski bound $(4/\pi)(6/27)\sqrt{108}<3$ implies class number one, since the unique prime over 2 is generated by $\alpha$. The unit group has rank one. The unit $\varepsilon=\alpha-1$ has norm $1$ and is not a square (at the degree-one prime over 5 with $\alpha\equiv3$, its residue is 2). Thus the units modulo squares are generated by $-1,\varepsilon$.
+
+We show that only two types of odd prime valuations are possible. Outside $2,3,5,31$ the polynomial $f$ is separable modulo the prime; if $X$ is integral, a prime above $p$ dividing $X-\theta$ corresponds to a simple linear factor and is unique, so the square norm forces even valuation. If $X$ is not integral, the equation forces $v_p(X)$ even and $v_{\mathfrak p}(X-\theta)=e_{\mathfrak p}v_p(X)$ is even. At 2 and 3 the field has a unique prime of residue degree one, so the norm condition again forces even valuation.
+
+At 5 the field splits as a linear and an unramified quadratic factor. The linear prime has even valuation by the norm condition. The quadratic prime is generated by
+\[
+ g_5=1+2\alpha-\alpha^2,
+\]
+whose norm is 25 and which is nonzero at the linear prime. At 31 the three roots of $\alpha^3-2$ reduce to $4,7,20$, and the corresponding $\theta$ values reduce to $0,0,11$. For integral $X$, an odd valuation in the simple component is impossible by the norm condition, since if it is nonzero the other valuations vanish. The two components at the double residual root have equal parity. Their product ideal is generated by
+\[
+ g_{31}=(-1+2\alpha^2)(-1+2\alpha+\alpha^2)=9+2\alpha-3\alpha^2.
+\]
+Each factor has norm 31 and vanishes respectively at $4,7$, as verified directly. Nonintegral $X$ gives even valuations as above. Hence, by class number one and the positive square norm, every image is one of eight classes
+\begin{equation}\label{eq:eight}
+ [\varepsilon^e g_5^a g_{31}^b],\qquad e,a,b\in\{0,1\}.
+\end{equation}
+
+In fact the simple local component of $X-\theta$ is a square at both 5 and 31. For integral $X$ away from the double residual root zero, the product of the other two components of $f(X)$ is a unit reducing to $X^2$, hence a square. Since $Z^2=f(X)$, the simple component is a square too, including when $X$ reduces to the simple root. For $X$ reducing to zero the simple component is a unit reducing to $-4\equiv1$ at 5 and to $-11\equiv20$ at 31, both squares. For nonintegral $X$, the square condition on $f(X)$ implies $X$ is a square in the local field, as $f(X)/X^3$ is a principal unit; likewise $(X-\theta)/X$ is a principal unit. At infinity the image is trivial.
+
+Evaluate \eqref{eq:eight} in the simple components at $\alpha=3\pmod5$ and $\alpha=20\pmod{31}$. The two nonsquare-indicator rows (columns $\varepsilon,g_5,g_{31}$) are
+\[
+ \begin{pmatrix}1&1&1\\0&1&1\end{pmatrix}.
+\]
+They impose $e=0$, $a=b$. The image has at most two classes. As the torsion is trivial and rank is at least one, the injection proves rank exactly one. \qedhere
+\end{proof}
+The exact norm formula used to check the ideal generators is $N(a+b\alpha+c\alpha^2)=a^3+2b^3+4c^3-6abc$. The file \texttt{rank\_obstructions.py} checks the polynomial and both simple-component rows. A second implementation, \texttt{rank\_descent.py}, independently computes full local squareclass images at 5 and 31 and a dyadic check; these are not necessary for the proof just given. In the independent full calculation the two survivors are again $1,g_5g_{31}$.
+\section{Global twist elimination without a saturation assumption}
+For primitive integers $a,b$ with $b>0$, let $Q_6(a,b)=b^6Q(a/b)$. If $h=a/b$ occurs in $Y(\Q)$, then positivity and
+\[
+ \Res(A,Q)=2^{16}3^{21}31^2
+\]
+give the simultaneous equations
+\begin{equation}\label{eq:tw}
+ a^2+27b^2=d r^2,\qquad Q_6(a,b)=d s^2
+\end{equation}
+for $d$ a positive squarefree product of $2,3,31$. For a prime outside this support the two factors cannot both have positive valuation, so the square product forces each valuation even. The resultant argument is valid for primitive pairs because a prime dividing $b$ cannot divide the first factor. The complete local test on primitive projective residues modulo $256$, namely $(a:1)$ for all residues $a$ and $(1:b)$ for even $b$, gives zero survivors for even $d$ and 96 for each odd $d$. Thus $d\in\{1,3,31,93\}$.
+
+For $h\ne0,\infty$, the identities
+\[
+ A(27/h)=27A(h)/h^2,\qquad Q(27/h)=27^3Q(h)/h^6
+\]
+exchange the squareclass $d$ with the squareclass $3d$. Hence it suffices to examine $d=1,31$. The known points at $0,\infty$ are included separately, and are exchanged by this involution.
+\begin{lemma}[Sieve using cyclic reductions]\label{lem:sieve}
+Suppose $E(\Q)$ is torsion-free of rank one and $P$ is nontorsion. For every good prime $p$ at which $P$ generates $E(\F_p)$, let $m_p=\#E(\F_p)$. For any finite list of such primes and any $R\in E(\Q)$, there is one multiplier $n$ modulo $M=\operatorname{lcm}_p m_p$ with $R\bmod p=[n]P\bmod p$ simultaneously at all those primes.
+\end{lemma}
+\begin{proof}
+Write $P=tG$, $R=kG$ for an abstract generator $G$ of $E(\Q)$. Reduction of $P$ generates the full finite group, so reduction of $G$ has order $m_p$ and $\gcd(t,m_p)=1$. Consequently $\gcd(t,M)=1$ and $n=kt^{-1}\bmod M$ works. This does not assume the index $|t|$ is known or is one.
+\end{proof}
+\begin{theorem}[Global elimination of two twists]\label{thm:twist}
+The simultaneous equations \eqref{eq:tw} have no primitive solutions for $d=31$ or $93$. This is a global statement, not a bounded-height search. Thus only the equivalent pair $d=1,3$ can contribute rational points to $Y$.
+\end{theorem}
+\begin{proof}
+For each prime in the certificate table below, direct point counts show that reduction of $P_0=(0,77)$ generates the full $E_0(\F_p)$. All these primes are good and do not divide $2\cdot3\cdot5\cdot31$. For a fixed $d$, enumerate all $h\in\mathbf P^1(\F_p)$ such that both $dA$ and $dQ$ are squares (zero allowed, and homogenize at infinity). Form the set $X_{d,p}$ of possible elliptic $x$-coordinates $1116ab/(a^2+27b^2)$, using infinity for a zero denominator. The numerator and denominator cannot both vanish at these primes, so the rational map has the indicated reduction on all rational points under consideration. Keep the multiplier residue $n\bmod m_p$ if the $x$-coordinate of $[n]P_0$ belongs to $X_{d,p}$. These are necessary tests, not asserted sufficient for a lift. Combine the sets by the Chinese remainder theorem, allowing non-coprime moduli. Lemma \ref{lem:sieve} ensures every rational point on the recovered twist survives every test.
+
+The following complete certificate for $d=31$ is independently replayed by \texttt{verify\_mw.py}. Its second point-count method uses direct Legendre sums, computes the order of $P_0$ by prime factorization of the group order, and enumerates the $h$ residues, unlike the initial search which used a Hasse-interval order check and quadratic reconstruction at the final prime.
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule
+Prime $p$&$m_p$&Cumulative modulus&Remaining residues\\\midrule
+7&7&7&5\\
+47&56&56&8\\
+89&98&392&30\\
+677&686&2,744&100\\
+4049&4116&8,232&142\\
+29&36&24,696&188\\
+701&672&98,784&264\\
+839&840&493,920&448\\
+2039&2100&2,469,600&422\\
+311&300&2,469,600&146\\
+173&150&2,469,600&48\\
+977&960&4,939,200&48\\
+1877&1890&14,817,600&80\\
+659&648&44,452,800&128\\
+821&810&44,452,800&64\\
+1277&1296&44,452,800&48\\
+9677&9800&44,452,800&\textbf{0}\\\bottomrule\end{tabular}\end{center}
+No multiplier remains, proving the assertion for $31$; inversion proves it for $93$. The cases $h=0,\infty$ are visibly not on either twist. \qedhere
+\end{proof}
+\begin{proposition}[Remaining multipliers]\label{prop:six}
+For a rational point satisfying \eqref{eq:tw} with $d=1$, the elliptic image satisfies the simultaneous multiplier restriction modulo $M=90\,552\,000$:
+\[
+ n\in\{\pm1,\pm2,M/2-1,M/2+1\}\pmod M.
+\]
+The $d=3$ case is transported to this statement by inversion.
+\end{proposition}
+\begin{proof}
+Apply the same procedure to the following ordered list of primes:
+\begin{align*}
+ &7,47,89,677,4049,839,311,2039,593,139,701,977,37,13,17,\\
+ &9677,12239,16937,51803,128939,404483,461891,1414381.
+\end{align*}
+The first 15 give 828 residue classes at the final modulus. The successive counts from the remaining eight primes are $588,200,164,72,32,12,8,6$. Direct counts and the residue lists are in \texttt{results/mw\_certificate.json}. The final residues are precisely those displayed. \qedhere
+\end{proof}
+This result restricts the numerator $k/t$ in the sense of Lemma \ref{lem:sieve}; it does not restrict $k$ to a finite set of integers. In particular it must not be promoted to a complete rational-point enumeration. The classes $\pm1,\pm2$ include known points: $h=\infty$ maps to $\pm P_0$, and $h=-3$ maps to $\pm[2]P_0$. The involution produces their partners $h=0,-9$.
+\section{Why ordinary Chabauty will not finish the remaining curves}
+The previous packet proposed classical Chabauty on a genus-two quotient or on the genus-two sextic twists. The following lower bounds show that neither straightforward rank-one plan can work.
+\begin{theorem}\label{thm:rankob}
+Let $D_1:s^2=Q(h)$ and let $C_2:(v')^2=(u^2-108)uC(u)$. Then
+\[
+ \operatorname{rank}\Jac(D_1)(\Q)\ge2,\qquad
+ \operatorname{rank}\Jac(C_2)(\Q)\ge3.
+\]
+In particular $\operatorname{rank}\Jac(Y)(\Q)\ge4$.
+\end{theorem}
+\begin{proof}
+For $D_1$, put $K'=\Q(\sqrt3)$, $a=3\sqrt3$. The involution on $D_1$ defined by $(h,s)\mapsto(a^2/h,a^3s/h^3)$ is conjugate under $\Gal(K'/\Q)$ to its product with the hyperelliptic involution. Its elliptic quotient has coordinates $u=h+27/h$, $V=(h+a)s/h^2$ and equation $V^2=(u+2a)C(u)$. Over $K'$ the two quotient pullbacks give an isogeny to the product; the quotients are exchanged by conjugation. Equivalently over $\Q$ the Jacobian is isogenous to the restriction of scalars of this elliptic quotient $E_a$ (the map is the adjunction of the quotient homomorphism). Thus its rank equals $\operatorname{rank}E_a(K')$.
+
+Write $c_i$ for the coefficients in $C(t-2a)=25t^3+c_2t^2+c_1t+c_0$. With coordinates $X=c_0/(u+2a)$ and $Z=c_0V/(u+2a)^2$, the quotient is
+\[
+ E_a:\quad Z^2=X^3+c_1X^2+c_0c_2X+25c_0^2.
+\]
+Its 2-torsion cubic has no root over $K'$ since the three finite roots of $C(u)$ have degree three over $\Q$, and the substitution is invertible away from $u=-2a$. Consider images $R_0,R_1$ of the rational points $h=\infty$ (choose $s/h^3=5$) and $(h,s)=(-3,6696)$. At the degree-one primes of $K'$ given by $\sqrt3=7\pmod{23}$ and $\sqrt3=12\pmod{47}$, direct point counts and multiplication give
+\begin{center}\begin{tabular}{@{}rrrrr@{}}\toprule
+$p$&$\#E_a(\F_p)$&$R_0$&$R_1$&Nonzero projections\\\midrule
+23&30&$(0,22)$&$(21,18)$&$(1,0)$\\
+47&54&$(0,6)$&$(16,33)$&$(0,1)$\\\bottomrule\end{tabular}\end{center}
+Both orders have 2-adic valuation one. Multiplication by half the group order projects to the order-two subgroup and annihilates doubles. The rows show that $R_0,R_1$ are independent modulo 2 in $E_a(K')$. Since there is no rational 2-torsion over $K'$, the rank is at least two. This also applies to the isomorphic descent case on the $d=3$ twist.
+
+For $C_2$ there is an especially simple rational odd-degree model. Set $x=1116/u$, $z=(31v'/u^2)(x/6)$; then
+\[
+ z^2=(186^2-3x^2)(4x^3+516x^2+3720x+24025).
+\]
+After $X=-12x$, $Z=144z$, the equation is
+\begin{equation}\label{eq:c2}
+ Z^2=F(X)=(X^2-1660608)(X^3-1548X^2+133920X-10378800).
+\end{equation}
+The two factors are irreducible over $\Q$, so $\Jac(C_2)(\Q)[2]$ has dimension one. For the six rational points with $X$-coordinates
+\[
+ (-992,-684,0,372,1116,2077)
+\]
+choose the positive $Z$ (the exact values are in the certificate). We apply the standard $X-\theta$ evaluation homomorphism on the Jacobian of an odd-degree hyperelliptic model (see \cite{stoll}). For the divisor $[R-\infty]$ at a point with $X$-coordinate $t$, the class in the etale algebra is $t-\theta$ modulo squares. Reduction at a good prime followed by the norm into $\F_p$ on a simple irreducible factor $g$ gives the Legendre symbol of $g(t)$ when nonzero. These homomorphisms annihilate doubles. Four such rows in the indicated six columns are
+\begin{center}\begin{tabular}{@{}rrcccccc@{}}\toprule
+$p$&$g(X)$&&&&&&\\\midrule
+7&$X^2+2$&1&1&0&1&0&1\\
+13&$X+1$&0&1&0&0&0&1\\
+17&$X-1$&1&1&0&1&1&0\\
+17&$X^2+3$&1&0&1&1&1&1\\\bottomrule\end{tabular}\end{center}
+They have rank four over $\F_2$. Hence $\dim_{\F_2}\Jac(C_2)(\Q)/2\Jac(C_2)(\Q)\ge4$; subtracting the single rational 2-torsion dimension proves rank at least three. The claimed rank of $\Jac(Y)$ follows from the isogeny decomposition. \qedhere
+\end{proof}
+The hypotheses of ordinary Chabauty (rank less than genus) are therefore false for all three of these models. A rank-one Chabauty routine on $D_1$ or $C_2$ is not an appropriate completion step. Even the basic quadratic Chabauty criterion on $Y$, $r<g-1+\rho$, would require $\rho>2$ if $r\ge4$; the known decomposition gives only $\rho\ge2$. We do not assert that the actual N\'eron--Severi rank equals two. Further covers, a genuinely higher Chabauty method, or a more targeted descent are required.
+\section{A new global restriction on the complement $H_1$}
+Here we use only the local field squareclass condition of the previous packet, derived from the modular-cover interpretation. If a specialization lies in the complement $H_1$, then for every root $h_i$ of
+\[
+ F_j(h)=(w+27)(w+3)^3-jw
+\]
+we have $P(h_i)\in K_i^{\times2}\cup(-3)K_i^{\times2}$, where $K_i=\Q(h_i)$. Indeed, a trivial intersection with the sibling-sign kernel makes the specialized sheet field equal to the projective mod-nine field. A path stabilizer has order 54 and a normal subgroup of order 27, so its only possible quadratic character is the mod-three determinant. By the Weil pairing this is the character of $\Q(\sqrt{-3})$. This argument also applies to subgroups of the stabilizer, and does not require full mod-nine image. If $h_i$ has an embedding into a local field containing $\sqrt{-3}$, then $P(h_i)$ must be a square there.
+\begin{theorem}[Denominator obstruction]\label{thm:den}
+For a finite rational specialization $j=a/b$ with $b>0$ and $\gcd(a,b)=1$ satisfying that squareclass condition away from the branch locus,
+\[
+ 3\nmid b,\quad 5\nmid b,\quad
+ p\nmid b\quad\text{if }p\equiv1\pmod3,\quad (5/p)=-1.
+\]
+\end{theorem}
+\begin{proof}
+The crucial exact identity at a cusp is
+\begin{equation}\label{eq:cusp}
+ P(h)\equiv5\cdot3^{16}(h+6)\pmod{G(h)},\qquad G(h)=h^2+9h+27.
+\end{equation}
+Let $\beta$ be a root of $G$ in $L=\Q_p(\sqrt{-3})$. Then $w(\beta)=0$ and $\beta+6=3(1\pm\sqrt{-3})/2$ is a square in $L$: it is $-3$ times a cube root of unity, and both factors are squares. In particular $P(\beta)$ has squareclass 5 in $L$.
+
+Assume $v_p(j)=-k<0$. The equation $w=j^{-1}(w+27)(w+3)^3$ has a root $w_0$ near zero by Hensel, since its left-minus-right derivative is a unit there. For $p\ne3$ its valuation is $k$; for $p=3$ it is $k+6$. For $p\ne3$, $w'(\beta)$ is a unit and a further Hensel lift solves $w(h_0)=w_0$ with $h_0\equiv\beta\pmod{\mathfrak m_L}$. If $p\equiv1\pmod3$ and $(5/p)=-1$, then $L=\Q_p$ and $P(\beta)$ is a nonsquare unit. The lift has the same nonsquare class, contradicting the condition on $P(h_0)$.
+
+At 5 the extension $L$ is unramified quadratic; $P(\beta)$ has valuation one. If $k\ge2$ then the lift has valuation one as well. For $k=1$ write $j=u/5$ with $u\in\Z_5^\times$. Taylor expansion gives
+\[
+ P(h_0)/5\equiv P(\beta)/5+\frac{729P'(\beta)}{u w'(\beta)}\pmod{5}.
+\]
+In $\F_5[h]/(G)$ the numerator after multiplication by $u w'(h)$ is $u(-2h-1)-1$. For $u=1,2,3,4$ none of these linear polynomials vanishes in this quadratic field. Hence $v_5(P(h_0))=1$ in all cases, a contradiction.
+
+At 3, $v_3(\beta)=3/2$, $v_3(\beta+3)=1$, $v_3(w'(\beta))=3$. The strict Hensel inequality $k+6>6$ gives a lift $h_0=\beta+\delta$ with $v_3(\delta)\ge k+3\ge4$. Formula \eqref{eq:cusp} gives $v_3(P(\beta))=17$. For $i=1,\ldots,8$ put $T_i(h)=P^{(i)}(h)/i!\bmod G(h)$. Lower bounds for $2v_3(T_i(\beta))$ computed from its two coefficients are
+\[
+ 30,27,16,12,9,7,3,0,
+\]
+respectively. Adding $8i$ to these bounds gives a value strictly greater than 34 in every case. Therefore $P(h_0)/P(\beta)$ is a principal unit and a square. Its class is 5, which is nonsquare in the ramified quadratic extension $L$ because its residue field is $\F_3$. This is again a contradiction. Each $h_0$ is an algebraic root of $F_j$ in the indicated local field, so the imported squareclass test applies to its embedding. \qedhere
+\end{proof}
+This theorem is global, not a bound on $b$; infinitely many denominator primes remain allowed. For example, every prime $p\ne2,3,5$ inert in $\Q(\sqrt{-3})$ is not excluded by this argument.
+\section{Sharper parity supports and a bounded exclusion at height five million}
+Retain the cubic branch polynomial
+\begin{align*}
+ B(J)={}&48828125J^3-2905405697713962414326169600J^2\\
+ &-1103478004447658994263213998080J\\
+ &-247046233292997838215327351046144.
+\end{align*}
+The exact resultants are $\Res(A,F_J)=3^{10}(J+12288000)^2$ and $\Res(Q,F_J)=3^{36}B(J)^2$. Denote by $B_3(a,b)=b^3B(a/b)$ the homogeneous form. The earlier eleven-prime parity support can be separated:
+\begin{align*}
+ S_A&=\{2,3,5,11,23,31\},\\
+ S_Q&=\{2,3,5,11,31,131,251,1021,81359,1733651\}.
+\end{align*}
+\begin{proposition}\label{prop:parity}
+If the specialization satisfies the squareclass condition of Section 5, then for all $p\notin S_A$ the valuation of $a+12288000b$ is even; for all $p\notin S_Q$ the valuation of $B_3(a,b)$ is even, away from the branch locus.
+\end{proposition}
+\begin{proof}
+Use separately the prime supports of the discriminants of $A,Q$, their mutual resultant, their resultants with $w$ and with the numerator of $J'(h)$ after cancellation, including $2,3,5$. Exact factorization gives the displayed sets. At a prime outside the relevant support, every root $\gamma$ of that factor is simple and disjoint from the other factor, is defined over an unramified extension locally, and is a unit-denominator point where $J$ is etale. If $j$ is integral and reduces to $J(\gamma)$, Hensel gives a root $h$ near $\gamma$, and
+\[
+ v_p(P(h))=v_p(h-\gamma)=v_p(j-J(\gamma)).
+\]
+The imported squareclass condition forces the valuation even. Apply this to each distinct branch value in characteristic zero: the linear one for $A$ and the three roots of $B$ for $Q$, using the resultants above. If $p\mid b$, the homogeneous form is a unit outside the relevant support by its leading coefficient. Thus both parity assertions follow. \qedhere
+\end{proof}
+\subsection{The finite certificate}
+For a rational height bound $H=5\,000\,000$, write $c=12288000$. Since $H<c/2$ and $b\ge1$, the integer $a+cb$ is positive, and Proposition \ref{prop:parity} requires $a+cb=d x^2$ with $d$ one of 64 positive squarefree products of the six primes of $S_A$. Instead of scanning $O(H^2)$ rational pairs, enumerate
+\[
+ 1\le x\le\left\lfloor\sqrt{(c+1)H/d}\right\rfloor,\qquad
+ b=\left\lfloor\frac{dx^2+c/2}{c}\right\rfloor,\quad a=dx^2-cb.
+\]
+The nearest integer $b$ is unique because $|a|\le H<c/2$. Reject out-of-box pairs, nonprimitive pairs, and denominators forbidden by Theorem \ref{thm:den}. For each prime $5\le p\le101$, factor $F_j(h)$ modulo $p$ for each residue $j$. For a simple irreducible factor $g$ of degree $e$, its unramified lift must have $P$ a square or $-3$ times a square. If its norm $\Res(g,P)$ is nonzero, the nonsquare case is allowed only if $(-3/p)=-1$ and $e$ is odd. Repeated factors, zero norms and the residue infinity are conservatively retained unless another simple factor gives a contradiction. All these tests are necessary, even at the bad primes used, because a simple factor lifts unramified. Finally divide out all powers of the ten primes in $S_Q$ from $|B_3(a,b)|$ and test the remainder for being a square.
+\begin{center}\begin{tabular}{@{}lr@{}}\toprule
+Test&Survivors\\\midrule
+Linear squareclass, within height bound&46,120,221\\
+Primitive pair&20,179,085\\
+Permitted denominator&7,652,570\\
+Finite-field residue tests&153\\
+Cubic parity test&2\\\bottomrule\end{tabular}\end{center}
+The two survivors are $j=0,1728$, both CM. Rational branch points outside this procedure do not affect the stated bound: the rational linear branch point is $-12288000$ and the cubic branch polynomial is irreducible. The program \texttt{branch\_sieve.py} verifies the polynomial identities and performs the enumeration. The independent C++ program \texttt{verify\_branch.cpp} instead fixes $(b,d)$, computes exact square-root interval endpoints for $x$, and uses a separate prime sieve and modular inversion implementation; it agrees on the 7,652,570 permitted primitive pairs and all 153 final residue survivors. The Python comparison then replays the cubic parity calculation. Thus no non-CM rational $j$ of naive height at most five million passes the necessary complement conditions. This is a bounded theorem, not a global proof of emptiness.
+\section{Research consequences and next step}
+The rank-one elliptic quotient and global exclusion of two twists remove a major branch of the arithmetic search. The rank obstructions also prevent spending time on routines whose rank hypotheses are false. The remaining issue for $H_7$ is now exactly the recovered rational points on $D_1$ (or an equivalent cover); the rational points at $h=0,\infty,-3,-9$ are known, but the finite sieve does not prove that they are all. There is also a non-recovering known point of $D_1$ at $h=-15/43$, a reminder that enumerating the genus-two twist is stronger than needed. The separate $H_4$ obstruction has not been addressed.
+
+A promising next route is targeted descent over the cubic field in Theorem \ref{thm:rank}. Over this field the sextic factors as a quadratic and a quartic: the quadratic is $h^2-\gamma h+27$, where $\gamma$ is the root of $C$ in $K$. Together with the known $A$-square condition, a norm-square descent might provide covers with elliptic quotients over fixed number fields of sufficiently small rank. Another route is a direct rational-point algorithm for the explicitly restricted recovered locus, rather than for all of $D_1$. We have not computed the ranks of those further covers. The new denominator restriction for $H_1$ supplies a stronger local filter but does not prove an effective height bound. No recent conjectural theorem is used to bridge these gaps.
+\section{Reproduction}
+The primary certificate files are listed in the README. The first two verify the rank inputs and twist identities using exact integer and symbolic arithmetic. The third independently replays both finite multiplier sieves, with no reliance on discovery logs. The last three implement the two bounded enumerations and check their agreement. Optional discovery and full local-descent programs are included separately. The README specifies commands and dependencies; no Sage, Magma, or PARI installation was available, and none is silently assumed. The computations do not rely on the Birch--Swinnerton-Dyer conjecture, GRH or an asserted saturated Mordell--Weil basis.
+\begin{thebibliography}{9}\small
+\bibitem{lev} T. Rudd, \emph{Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem}, December 2026, \url{https://github.com/tavisrudd/sym5-griffiths-level3}.
+\bibitem{exc} T. Rudd, cofinite symmetric-fifth Griffiths groups, \url{https://github.com/tavisrudd/sym5-griffiths-exceptional}.
+\bibitem{p6} Research packet 06, \emph{Exceptional-set descent for primitive symmetric-fifth cycles}, December 8, 2026 (companion supplied in this conversation).
+\bibitem{silv} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, Chapter X.
+\bibitem{stoll} M. Stoll, Implementing 2-descent for Jacobians of hyperelliptic curves, \emph{Acta Arith.} 98 (2001), 245--277.
+\bibitem{bruin} N. Bruin and M. Stoll, The Mordell--Weil sieve: proving non-existence of rational points on curves, \emph{LMS J. Comput. Math.} 13 (2010), 272--306.
+\end{thebibliography}
+\end{document}

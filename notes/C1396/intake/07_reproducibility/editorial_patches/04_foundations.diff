@@ -1,0 +1,104 @@
+--- original/main.tex
++++ reading-edition/main.tex
+@@ -3,22 +3,23 @@
+ \begin{document}
+ \front{01}{Frustration, spectral rigidity, and global dynamics of conference networks}{A theorem-driven companion to balanced-cut rigidity; exact six-spin orbits, a rank threshold, and nonlinear Hermitian holonomy.}
+ \section*{Research synopsis}
++\textbf{Consolidated reading edition, 8 December 2026.} The subsequent degree-completeness and separatrix proofs in Packet III resolve the earlier real planar conjectures; Packet IV develops order ten, and Packet V gives the stochastic continuation. This edition incorporates the red-team priority findings. The retained calculations are the original developmental proofs, not a newly refereed version.
+ The central objective is to understand how the extreme linear regularity $C^2=(n-1)I$ constrains a genuinely nonlinear energy landscape. The results below turn the original conference-cut paper \cite{rudd} into a concrete dynamical research program, directly adjacent to the synchronization/optimization interface of Abdalla, Bandeira, Kassabov, Souza, Strogatz and Townsend \cite{expander}.
+ 
+ \begin{tabular}{@{}p{0.26\linewidth}p{0.66\linewidth}@{}}
+ \toprule
+ \textbf{Status} & \textbf{Result or target}\\\midrule
+ \status{Proof} & Every second-order critical point of the real conference spin system in dimension $r\ge n/2$ is a global ground state; all nonglobal critical points have negative curvature.\\[3pt]
+-\status{Proof} & For order six the rank-three ground state is unique as a Gram matrix, the planar optimum is strictly between the Ising and rank-three optima, and $12\le M_2<12.409515$.\\[3pt]
++\status{Proof} & For order six the rank-three ground state is unique as a Gram matrix, the planar optimum is strictly between the Ising and rank-three optima, and $M_2=12$ by the later completeness theorem in Packet III (the weaker original bound is proved below).\\[3pt]
+ \status{Exact finite checks} & 132 distinct nondegenerate phase equilibria, modulo global rotation, in eight energy/index levels; exact representatives, Hessians and signed-permutation orbit sizes.\\[3pt]
+ \status{Proof} & A nonreal triangle holonomy supplies exact stationary phase branches for every Hermitian order-six conference matrix. A purely imaginary triangle holonomy guarantees attainment of the spectral upper bound.\\[3pt]
+ \status{Proof} & Easy-plane anisotropy gives a supercritical pitchfork at $\kappa_c=\sqrt{10}-2$, with an exact positive quartic coefficient.\\[3pt]
+ \status{Proof} & Cospectral unsigned two-lifts have a complete spectral formula; for $n\ge 10$ no fully antipodal paired equilibrium is second-order stable.\\[3pt]
+-\status{Conjecture} & The 132 equilibria exhaust the real six-mode phase torus; $M_2=12$ and there are no spurious planar minima.\\
++\status{Resolved in III} & The 132 equilibria exhaust the real six-mode phase torus; $M_2=12$ and there are no spurious planar minima. See Packet III for the proof.\\
+ \bottomrule
+ \end{tabular}
+ 
+-\textbf{Most valuable next proof.} Complete the exact planar orbit classification. Unlike a bare numerical optimization, it would yield a full Morse landscape and a sharp rank transition from a single highly symmetric, frustrated network. The higher-rank theorem and Hermitian branches already stand on their own without that conjecture.
++\textbf{Current disposition.} The exact planar orbit classification and dodecahedral graph were completed in Packet III. Keep the half-rank theorem and Hermitian branches as supporting results; the main follow-up is now the noise paper (Packet V).
+ 
+ \newpage
+ \tableofcontents
+@@ -60,7 +61,7 @@
+ \]
+ Indeed $G_*=I+C/\sqrt q=2P_+$ is feasible, rank $m$, and attains it. Equality holds precisely when $\im G\subseteq\im P_+$. The SDP face can be nontrivial in larger orders, so uniqueness must not be asserted in general.
+ 
+-\begin{lemma}[Tangent correction criterion]\label{lem:correction}
++\begin{lemma}[Tangent correction criterion (Burer--Monteiro)]\label{lem:correction}
+ For any real symmetric cost matrix at a stationary $X$, let $d=\dim\operatorname{span}\{x_i x_i^\top\}_{i=1}^n$. If $\rank X<r$ or $n-d<r$, a second-order critical point is SDP-optimal.
+ \end{lemma}
+ \begin{proof}
+@@ -81,7 +82,7 @@
+ 
+ \textbf{Dynamical corollary.} For $r\ge m$, analytic gradient flow on the compact product of spheres converges to a single critical point (the analytic gradient inequality gives finite tail length). Nonglobal critical points are strict saddles. The local center-stable manifold theorem and a countable subcover of saddle neighborhoods imply that the set of initial conditions converging to such saddles has measure zero. Hence almost every initial spin configuration converges to the SDP-optimal set. This is not a claim of common-phase synchrony: the interactions are frustrated and the ground state generally has rank larger than one.
+ 
+-\textbf{Priority boundary.} The rank-deficient argument is standard in Burer--Monteiro theory \cite{bvb,ww}. The full-rank tangent correction is a simple dimension argument. The endpoint $r=m$ uses the conference identity and complete signed support; its novelty relative to existing deterministic rank thresholds has not been established by an exhaustive search. It is a useful exact theorem even if the general criterion is known.
++\textbf{Priority boundary.} The rank-deficient argument is standard in Burer--Monteiro theory \cite{bvb,ww}. The full-rank tangent correction is also a direct specialization of Boumal--Voroninski--Bandeira, Theorem~3.4: the exposed face has dimension $r(r+1)/2-d$, and their negative-slack-eigenvalue bound is $\lfloor(n-d)/r\rfloor$. We retain the short independent proof for exposition. The elliptope extremality criterion underlying rank-three uniqueness is classical \cite{litam}. The endpoint $r=m$ uses the conference identity and complete signed support; its novelty relative to existing deterministic rank thresholds has not been established by an exhaustive search. It is a useful exact theorem even if the general criterion is known.
+ 
+ \begin{corollary}[A stronger structural test]
+ If $X$ is a nonglobal second-order critical point of a real conference system, then $\rank X=r$ and $\dim\operatorname{span}(x_i x_i^\top)\le n-r$. In particular any candidate spurious minimum must satisfy explicit algebraic degeneracies of its quadratic row features.
+@@ -135,7 +136,7 @@
+ \begin{tabular}{@{}lrrl@{}}\toprule
+ Model& dimension & objective & status\\\midrule
+ Ising & 1 & 10 & exact\\
+-XY / phase & 2 & 12 to $<12.409515$ & bounded; $12$ conjectured\\
++XY / phase & 2 & 12 & exact in Packet III\\
+ Heisenberg / SDP & $\ge3$ & $6\sqrt5$ & exact\\\bottomrule\end{tabular}
+ \end{center}
+ The scalar relaxation discards the rank-two determinant equation $\det S=0$. Retaining it in the six scalar measurements, using the invertible linear map $S\mapsto a$, is a small semialgebraic optimization problem on a fixed simplex. It offers a second, independent approach to the exact value $M_2$.
+@@ -190,13 +191,14 @@
+ Known nondegenerate points &20&30&16&16&30&20\\
+ Betti numbers of $T^5$ &1&5&10&10&5&1\\\bottomrule\end{tabular}
+ \end{center}
+-If complete, the Morse polynomial is $20+30t+16t^2+16t^3+30t^4+20t^5$. Subtracting $(1+t)^5$ gives $(1+t)(19+6t+6t^3+19t^4)$, consistent with all Morse inequalities. This is a consistency check, not an upper bound on the number of points.
+-
+-\begin{conjecture}[Exact planar landscape]\label{conj:132}
+-These 132 points exhaust the quotient torus. In particular, $M_2=12$, all 20 minima are globally optimal and the nonglobal critical points are strict saddles. The basin adjacency through index-one saddles is conjecturally the dodecahedral graph.
+-\end{conjecture}
+-
+-\subsection{Exact completion strategies}
++The later completeness theorem in Packet III establishes that the Morse polynomial is $20+30t+16t^2+16t^3+30t^4+20t^5$. Subtracting $(1+t)^5$ gives $(1+t)(19+6t+6t^3+19t^4)$, consistent with all Morse inequalities. This is a consistency check, not an upper bound on the number of points.
++
++\begin{theorem}[Exact planar landscape; proved in Packet III]\label{conj:132}
++These 132 points exhaust the quotient torus. In particular, $M_2=12$, all 20 minima are globally optimal and the nonglobal critical points are strict saddles. The index-one saddle connection graph is the dodecahedral graph.
++\end{theorem}
++The degree budget and the invariant-flow proof are in Packet III, Sections 2--4, with a further analytic boundary argument in Packet IV. This packet alone does not prove the exhaustion.
++
++\subsection{Historical exact-completion strategies}
+ \textbf{Laurent system.} Set $z_0=1$ and use $z_j\in\C^*$ as algebraic variables. Stationarity on the phase torus is the restriction of
+ \[
+  \sum_j C_{ij}(z_j/z_i-z_i/z_j)=0,\qquad i=1,\ldots,5.
+@@ -249,7 +251,7 @@
+ \end{equation}
+ It begins at 12, reaches $6\sqrt5$ at $s=\pi/2$, returns to 12 at $\pi$, and satisfies $F_*'(0^+)=\sqrt3$. At $s=0$, the 20 known local minima continue analytically by the implicit function theorem on the quotient; no new proof of existence of global minima is needed. Their first objective derivatives split with multiplicities $4,12,4$ at $+\sqrt3,0,-\sqrt3$ respectively. These counts follow by exact evaluation of $z^*i(B_0-B_0^\top)z$ on the orbit. See \texttt{deform.py} for numerical continuation and the companion exact checks.
+ 
+-\textbf{What is proved vs observed.} The lower branch \eqref{eq:branch} is exact. The numerical BFGS restarts from the 20 real minima at a grid of 13 deformation values recovered that objective as the best value at every grid point. This neither proves global optimality nor tracks the unstable branches or bifurcations. The exact target is the full branch diagram, including saddle-node annihilations, Hessian zero crossings and exchanges of the global minimum. A global result $M_2^{\C}(C(s))=F_*(s)$ would subsume the real-endpoint conjecture.
++\textbf{What is proved vs observed.} The lower branch \eqref{eq:branch} is exact. The numerical BFGS restarts from the 20 real minima at a grid of 13 deformation values recovered that objective as the best value at every grid point. This neither proves global optimality nor tracks the unstable branches or bifurcations. The exact target is the full branch diagram, including saddle-node annihilations, Hessian zero crossings and exchanges of the global minimum. A global result $M_2^{\C}(C(s))=F_*(s)$ would extend the now-proved real endpoint to the full deformation. The family itself was already studied by Et-Taoui and Makhlouf; novelty, if established, lies in the nonlinear dynamics.
+ 
+ \subsection{Stability in coupling space}
+ For two Hermitian couplings $C,C'$,
+@@ -322,7 +324,8 @@
+ 
+ The 500-start L-BFGS experiment for the icosahedral lift found synchrony in every run. This is weak evidence, not a global synchronization theorem. Mixed sheet configurations are the unresolved obstruction. An effective strategy is to prove stable sheet coalescence ($y=0$) using the phase Hessian and the local-field equations $(Sx\pm Cy)_i=h_i^\pm z_i^\pm$. The test $\tr(R_0L_-)\ge0$ above illustrates how low-rank test matrices can rule out entire sectors. For larger lifts the generic expander theorem already settles global synchronization, so focus on $6\le n<152$ and on quantitative basins even where synchrony is known.
+ 
+-\section{Proof priorities and replication}
++\section{Historical proof priorities and replication}
++The first two items below were completed in Packet III. The remaining items are open or partially developed in later packets. Square $n-1$ is necessary for a binary spectral ground state, not a general sufficiency result. The unsigned lift experiment is numerical, and its red-team replay was interrupted.
+ \begin{enumerate}
+ \item Complete the real planar classification through the Clebsch determinant discriminant \eqref{eq:pencil}. Run real algebraic isolation, record the rank of every kernel, and transport diagonal Gram solutions back to phases. Independently certify $M_2=12$ via the rank-constrained frame relaxation. Either route alone is valuable.
+ \item Integrate both unstable directions of the 30 index-one saddles; test the dodecahedral hypothesis by exact symmetry and rigorous endpoint trapping. The positive local gap $2-\sqrt{10}/2$ supplies a local basin certificate after a Lipschitz Hessian estimate.
+@@ -341,5 +344,6 @@
+ \bibitem{ww} I. Waldspurger, A. Waters, \emph{Rank optimality for the Burer--Monteiro factorization}, SIAM J. Optim. 30 (2020), 2577--2602, \url{https://doi.org/10.1137/19M1255318}.
+ \bibitem{ettaoui} B. Et-Taoui, conference-matrix construction, surveyed at \url{https://www.math.colostate.edu/~king/codex/abstracts/ettaoui2021.html}; B. Et-Taoui and A. Makhlouf, \emph{Complex skew-symmetric conference matrices}, Linear Multilinear Algebra 70 (2022), 6648--6663, \url{https://doi.org/10.1080/03081087.2021.1967848}.
+ \bibitem{chen} T. Chen, R. Davis, D. Mehta, adjacency-polytope bounds for Kuramoto algebraic equilibria; see \emph{Counting equilibria of the Kuramoto model using birationally invariant intersection index}, \url{https://arxiv.org/search/?query=Counting+equilibria+Kuramoto+adjacency+polytope&searchtype=all} (bibliographic details should be checked before submission).
++\bibitem{litam} C.-K. Li and B.-S. Tam, A note on extreme correlation matrices, SIAM J. Matrix Anal. Appl. 15 (1994), 903--908, \url{https://doi.org/10.1137/S0895479892240683}.
+ \end{thebibliography}
+ \end{document}

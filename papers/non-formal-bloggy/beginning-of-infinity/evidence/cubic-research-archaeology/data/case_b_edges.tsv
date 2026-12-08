@@ -1,0 +1,12 @@
+source	destination	relationship_type	evidence_ids	confidence	note
+BM01	BM02	question generation	B01,B03	high	Card origin explicitly asks for rational specializations.
+BM02	BM03	transfer	B03,B04,B05,B07	high	Graph test transferred; twist constraint also explored.
+BM03	BM04	enables	B05,B08	high	Same two reciprocal cycles support lower bound.
+BM04	BM05	verification	B08,B10	high	Separate checks became a manuscript gate.
+BM05	BM06	strengthens	B09,B10,B11,B13	high	Analytic conclusion changes from alternatives to exact order.
+BM06	BM07	branches	B11,B14,B15,B16	medium	The family predated the analytic revision; edge records widening of agenda, without logical dependence on exact order.
+BM03	BM07	seed transfer	B05,B14	high	The family packages the reciprocal-cycle construction.
+BM00	BM01	reused representation	B19,B20,B21,B22	high	August coordinates identify the point where the November derivative is evaluated.
+BM01	BM01A	user-directed iterative investigation	B26,B27,B28	high	Prompt and response directly recorded; counterfactual unestablished.
+BM04	BM04A	external brainstorming and selected test	B30,B31	medium	Reported external-chat proposal and selected follow-up; independent outcome unresolved.
+BM06	BM08	supervised follow-up and user redirection	B17,B41,B42,B43	high	The user rejects the proposed next step for now and supervisor records a changed investigation; outcome of the alternatives is not established by these messages.

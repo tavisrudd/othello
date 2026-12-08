@@ -1,0 +1,7 @@
+PASS n=1: exact group-derived minima for all 3 ranks, 2 pointwise stabilizers
+PASS n=2: exact group-derived minima for all 9 ranks, 5 pointwise stabilizers
+PASS n=3: exact group-derived minima for all 27 ranks, 12 pointwise stabilizers
+PASS n=4: exact group-derived minima for all 81 ranks, 33 pointwise stabilizers
+PASS all subgroups of signed group n=1: 98 minima [1, 6, 24, 48] fixed dimension counts {1: 35, 0: 53, 2: 9, 3: 1}
+PASS capacity optimization at all transition sizes through n=10: 300 tests
+PASS arithmetic formula and all recorded checks

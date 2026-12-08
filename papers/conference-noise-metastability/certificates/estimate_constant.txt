@@ -1,0 +1,5 @@
+seed 11: angular integral 48.667340, K 122.882963, K/(10*g) 2.211072, 12*g/K 0.542723
+seed 19: angular integral 48.661936, K 122.869318, K/(10*g) 2.210826, 12*g/K 0.542784
+seed 29: angular integral 48.661986, K 122.869444, K/(10*g) 2.210828, 12*g/K 0.542783
+seed 37: angular integral 48.666529, K 122.880914, K/(10*g) 2.211035, 12*g/K 0.542732
+No error certification; replicate spread is a numerical diagnostic only.

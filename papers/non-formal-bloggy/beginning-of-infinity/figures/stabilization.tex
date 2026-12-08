@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Latex,font=\footnotesize,box/.style={draw=navy!40,rounded corners=3pt,text width=3.4cm,minimum height=1.03cm,align=center,inner sep=3pt}]
+\node[box] (a) at (0,0){10 Aug\\Fractional quantum block};
+\node[box,draw=rust] (b) at (4.3,0){10--11 Aug\\Atomwise inference retired};
+\node[box] (c) at (8.6,0){19 Aug\\Common coefficient ring};
+\node[box,draw=rust] (d) at (8.6,-1.6){23--24 Aug\\Stronger route fails;\\universal target false};
+\node[box,draw=teal] (e) at (4.3,-1.6){September\\Fano-family obstruction};
+\node[box,draw=teal] (f) at (0,-1.6){Reported current result\\and level-two companion};
+\draw[->,navy,thick] (a)--(b);\draw[->,navy,thick] (b)--(c);\draw[->,navy,thick] (c)--(d);\draw[->,teal,thick] (d)--(e);\draw[->,teal,thick] (e)--(f);
+\end{tikzpicture}

@@ -1,0 +1,1 @@
+The public packet omits source-extraction and reconstruction scripts because their inputs include private session and correspondence records. Run `python3 scripts/verify_packet.py` or `sha256sum -c SHA256SUMS` to verify the integrity of this public snapshot. Mathematical replay and raw-source reconstruction require separately authorized source access.

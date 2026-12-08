@@ -1,0 +1,19 @@
+PASS return 23 plus [9, 1, 13] #R 21 markings [3, 20]
+PASS return 23 minus [12, 3, 16] #R 21 markings [9, 14]
+PASS return 71 plus [37, 40, 48] #R 87 markings [26, 45]
+PASS return 71 minus [60, 64, 20] #R 87 markings [29, 42]
+PASS return 653 plus [468, 175, 474, 526, 279, 508, 188, 401, 165, 296, 87, 371, 475, 647, 23, 539, 611, 447, 373, 204] #R 651 markings [231, 422]
+PASS return 653 minus [642, 90, 121, 361, 589, 217, 344, 205, 183, 574, 166, 415, 230, 207, 445, 31, 129, 529, 47, 590] #R 651 markings [51, 602]
+PASS mod-7 and mod-29 Frobenius irreducibility at 3; multiplicative inertia at 11 is the other input
+PASS independent lifted states 17 plus 0 16
+PASS independent lifted states 17 minus 0 16
+PASS independent lifted states 43 plus 1 14
+PASS independent lifted states 43 minus 1 14
+PASS independent lifted states 107 plus 0 424
+PASS independent lifted states 107 minus 0 424
+PASS every odd depth has a plus-only valuation witness and a reverse witness; full residue period 5936
+PASS extra reverse witness 911 130
+PASS extra reverse witness 1733 5196
+PASS exact two-sided quotient and ordered-pair orbit enumeration [{'n': 1, 'individual': 6, 'joint': 18, 'ordered_pair_orbit': 9}, {'n': 2, 'individual': 162, 'joint': 486, 'ordered_pair_orbit': 81}, {'n': 3, 'individual': 4374, 'joint': 13122, 'ordered_pair_orbit': 729}]
+PASS period-one candidate; 7-adic local target zero; 17-adic detector not computed {'p': 43, 't': 8, 'root_count': 34, 'trace': 10, 'forward_roots': [5, 8, 18], 'marking_nonsplit': True, 'determinant': '7708578328/79507'}
+PASS all checks (Fano detector nonvanishing is an imported assumption)

@@ -1,0 +1,10 @@
+PASS p=17: independent root enumeration; preperiod=0, period=16
+PASS p=43: independent root enumeration; preperiod=1, period=14
+PASS p=107: independent root enumeration; preperiod=0, period=424
+PASS all positive depths: combined period 5936; parity separation
+PASS triangular depth-12 certificate:
+7057 one absent absent absent
+479533 absent one absent absent
+17 one absent one absent
+43 one one one one
+PASS wrote walk_certificate.json

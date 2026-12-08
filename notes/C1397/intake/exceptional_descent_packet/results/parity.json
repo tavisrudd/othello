@@ -1,0 +1,265 @@
+{
+  "survivors": [
+    [
+      0,
+      1
+    ]
+  ],
+  "checks": [
+    {
+      "j": [
+        0,
+        1
+      ],
+      "parity_tests": [
+        true,
+        true
+      ]
+    },
+    {
+      "j": [
+        208,
+        31
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -316,
+        71
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -395,
+        111
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        367,
+        115
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -191,
+        134
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        291,
+        209
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -79,
+        222
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        72,
+        241
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -401,
+        280
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        429,
+        305
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        271,
+        313
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        457,
+        335
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -437,
+        349
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -95,
+        358
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        65,
+        383
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        236,
+        397
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        122,
+        403
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -411,
+        431
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        479,
+        435
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -305,
+        461
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        445,
+        468
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    },
+    {
+      "j": [
+        -295,
+        492
+      ],
+      "parity_tests": [
+        false,
+        false
+      ]
+    }
+  ],
+  "determinant_one_failure_primes": [
+    17,
+    23,
+    29,
+    47,
+    53,
+    59,
+    83,
+    89,
+    107,
+    113,
+    137,
+    149,
+    167,
+    173,
+    179,
+    197,
+    227,
+    233,
+    239,
+    257,
+    263,
+    269,
+    293
+  ]
+}

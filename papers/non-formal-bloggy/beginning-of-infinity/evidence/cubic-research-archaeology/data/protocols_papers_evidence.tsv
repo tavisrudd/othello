@@ -1,0 +1,10 @@
+evidence_id	repository	revision	source_path	lines	date_basis	reading_depth	observation
+PP01	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	CLAUDE.md	123-145	pinned snapshot; not date of adoption	targeted lines; export guide read fully	Paper style and fresh cold-read requirements; author disclosure
+PP02	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	papers/style-guide.md	1-24;44-86;88-109;125-182;215-292;327-347;439-465	pinned snapshot; not date of adoption	targeted lines; export guide read fully	Reader-first drafting and trust boundaries
+PP03	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/2026-07-07-named-expert-personas-context.md	1-10;68-75	pinned snapshot; not date of adoption	targeted lines; export guide read fully	Named-expert dossier routing, not authorship
+PP04	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/formal-annotation-conventions.md	12-74;75-147	pinned snapshot; not date of adoption	targeted lines; export guide read fully	Claim-level trust annotations and gate
+PP05	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	lean/AGENTS.md	1-19;45-53;255-322;438-462	pinned snapshot; not date of adoption	targeted lines; export guide read fully	Guarded formal work and review
+PP06	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/export-and-mirror-conventions.md	1-62;64-105;106-184	pinned snapshot; not date of adoption	targeted lines; export guide read fully	Paper authority, export and release
+PP07	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/export-and-mirror-conventions.md	186-207;209-296	pinned snapshot; not date of adoption	targeted lines; export guide read fully	Portfolio and Lean export chain
+PP08	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/supervisor/PROTOCOL.md	1-8;22-53;55-89	pinned snapshot; not date of adoption	targeted lines; export guide read fully	Worker reporting and supervision
+PP09	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/supervisor/RUNBOOK.md	29-42	pinned snapshot; not date of adoption	targeted lines; export guide read fully	Supervisor assignment protocol

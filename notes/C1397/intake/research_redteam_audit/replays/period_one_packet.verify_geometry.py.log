@@ -1,0 +1,2 @@
+PASS Jacobian ideal zero-dimensional {'p': 43, 't': 8, 'marking': None, 'nonsplit': True, 'basis_size': 55, 'smooth': True}
+PASS smoothness only; no Fano fixed-line evaluation or incidence-open certificate

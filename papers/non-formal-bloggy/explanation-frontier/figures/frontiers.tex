@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.65cm,y=.43cm,>=Latex,font=\small]
+\draw[->,muted] (0,0)--(12.8,0) node[right] {round $n$};
+\draw[->,muted] (0,0)--(0,12.9) node[above,align=center] {$\log_2$ frontier size};
+\foreach \i in {0,3,6,9,12}{\draw[muted!30] (0,\i)--(12,\i);\node[left,font=\scriptsize] at (0,\i){\i};\node[below,font=\scriptsize] at (\i,0){\i};}
+\draw[navy,very thick] (0,0)--(12,12) node[above right,align=left,font=\footnotesize] {$M_n=2^n$};
+\draw[teal,very thick] (0,0)--(12,7.01955) node[right,align=left,font=\footnotesize] {$\mathbb E Z_n=1.5^n$};
+\draw[<->,amber,thick] (9,5.26466)--(9,9) node[midway,left,align=right,font=\scriptsize,text=amber] {widening\\log gap};
+\node[align=left,text=muted,font=\footnotesize] at (7,1.5) {Relative expected reach: $(3/4)^n\to0$};
+\end{tikzpicture}

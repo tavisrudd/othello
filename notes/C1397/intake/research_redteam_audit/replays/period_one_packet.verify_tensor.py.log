@@ -1,0 +1,5 @@
+Invariance, row ranks and graph span:
+7 [(1, 2, False), (2, 2, True), (3, 2, False), (4, 2, True), (5, 2, False), (6, 3, True)]
+17 [(1, 2, False), (2, 3, True), (3, 3, True), (4, 3, True), (5, 3, True), (6, 3, True), (7, 3, True), (8, 3, True), (9, 3, True), (10, 3, True), (11, 3, True), (12, 3, True), (13, 3, True), (14, 3, True), (15, 3, True), (16, 3, True)]
+29 [(1, 2, False), (2, 3, True), (3, 3, True), (4, 3, True), (5, 3, True), (6, 3, True), (7, 3, True), (8, 3, True), (9, 3, True), (10, 3, True), (11, 3, True), (12, 3, True), (13, 3, True), (14, 3, True), (15, 3, True), (16, 3, True), (17, 3, True), (18, 3, True), (19, 3, True), (20, 3, True), (21, 3, True), (22, 3, True), (23, 2, False), (24, 2, False), (25, 3, True), (26, 3, True), (27, 3, True), (28, 3, True)]
+p=43, ell=17: {'ell': 17, 'q_mod_ell': 9, 'invariant_dim': 3, 'rank': 3, 'contains_D': True} quadratic field: {'ell': 17, 'q_mod_ell': 13, 'invariant_dim': 3, 'rank': 3, 'contains_D': True}

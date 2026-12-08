@@ -1,0 +1,6 @@
+PASS: exact recursion vs all 64 edge configurations of the depth-two binary tree
+PASS: 243 exact reciprocal-recursion identities; binary comparison constants
+PASS: binary survival formula and 8/9 example
+PASS: polynomial-width examples, alpha=1 and 2
+PASS: finite Bayesian example and total-variation gain bound
+These finite checks illustrate identities; they do not prove the infinite-limit statements or validate a cognitive model.

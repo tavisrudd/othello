@@ -1,0 +1,577 @@
+{
+  "17": {
+    "details": [
+      {
+        "gcd_degree": 1,
+        "common_root": 11,
+        "derivative_A": 1,
+        "derivative_B": 16,
+        "status": "one",
+        "lifted_root": 249,
+        "reversed_polynomial_value_mod_p2": 221,
+        "depth": 1,
+        "forward_degree": 1,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 2,
+        "forward_degree": 3,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 5,
+        "derivative_A": 15,
+        "derivative_B": 11,
+        "status": "one",
+        "lifted_root": 175,
+        "reversed_polynomial_value_mod_p2": 153,
+        "depth": 3,
+        "forward_degree": 3,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 4,
+        "forward_degree": 9,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 11,
+        "derivative_A": 1,
+        "derivative_B": 13,
+        "status": "higher",
+        "lifted_root": 28,
+        "reversed_polynomial_value_mod_p2": 0,
+        "depth": 5,
+        "forward_degree": 9,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 6,
+        "forward_degree": 27,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 5,
+        "derivative_A": 13,
+        "derivative_B": 8,
+        "status": "one",
+        "lifted_root": 56,
+        "reversed_polynomial_value_mod_p2": 204,
+        "depth": 7,
+        "forward_degree": 27,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 8,
+        "forward_degree": 81,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 11,
+        "derivative_A": 5,
+        "derivative_B": 4,
+        "status": "one",
+        "lifted_root": 181,
+        "reversed_polynomial_value_mod_p2": 17,
+        "depth": 9,
+        "forward_degree": 81,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 10,
+        "forward_degree": 243,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 5,
+        "derivative_A": 2,
+        "derivative_B": 16,
+        "status": "one",
+        "lifted_root": 5,
+        "reversed_polynomial_value_mod_p2": 255,
+        "depth": 11,
+        "forward_degree": 243,
+        "backward_degree": 729
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 12,
+        "forward_degree": 729,
+        "backward_degree": 729
+      }
+    ],
+    "last_polynomial_degrees": [
+      729,
+      729
+    ]
+  },
+  "43": {
+    "details": [
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 1,
+        "derivative_B": 1,
+        "status": "one",
+        "lifted_root": 438,
+        "reversed_polynomial_value_mod_p2": 473,
+        "depth": 1,
+        "forward_degree": 1,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 13,
+        "derivative_B": 1,
+        "status": "one",
+        "lifted_root": 481,
+        "reversed_polynomial_value_mod_p2": 516,
+        "depth": 2,
+        "forward_degree": 3,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 13,
+        "derivative_B": 6,
+        "status": "one",
+        "lifted_root": 481,
+        "reversed_polynomial_value_mod_p2": 817,
+        "depth": 3,
+        "forward_degree": 3,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 30,
+        "derivative_B": 6,
+        "status": "one",
+        "lifted_root": 8,
+        "reversed_polynomial_value_mod_p2": 1677,
+        "depth": 4,
+        "forward_degree": 9,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 30,
+        "derivative_B": 35,
+        "status": "one",
+        "lifted_root": 8,
+        "reversed_polynomial_value_mod_p2": 1634,
+        "depth": 5,
+        "forward_degree": 9,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 9,
+        "derivative_B": 35,
+        "status": "one",
+        "lifted_root": 1513,
+        "reversed_polynomial_value_mod_p2": 688,
+        "depth": 6,
+        "forward_degree": 27,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 9,
+        "derivative_B": 37,
+        "status": "higher",
+        "lifted_root": 1513,
+        "reversed_polynomial_value_mod_p2": 0,
+        "depth": 7,
+        "forward_degree": 27,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 28,
+        "derivative_B": 37,
+        "status": "one",
+        "lifted_root": 1599,
+        "reversed_polynomial_value_mod_p2": 1333,
+        "depth": 8,
+        "forward_degree": 81,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 28,
+        "derivative_B": 34,
+        "status": "one",
+        "lifted_root": 1599,
+        "reversed_polynomial_value_mod_p2": 473,
+        "depth": 9,
+        "forward_degree": 81,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 24,
+        "derivative_B": 34,
+        "status": "one",
+        "lifted_root": 653,
+        "reversed_polynomial_value_mod_p2": 1591,
+        "depth": 10,
+        "forward_degree": 243,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 24,
+        "derivative_B": 8,
+        "status": "one",
+        "lifted_root": 653,
+        "reversed_polynomial_value_mod_p2": 1376,
+        "depth": 11,
+        "forward_degree": 243,
+        "backward_degree": 729
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 8,
+        "derivative_A": 3,
+        "derivative_B": 8,
+        "status": "one",
+        "lifted_root": 1814,
+        "reversed_polynomial_value_mod_p2": 1419,
+        "depth": 12,
+        "forward_degree": 729,
+        "backward_degree": 729
+      }
+    ],
+    "last_polynomial_degrees": [
+      729,
+      729
+    ]
+  },
+  "107": {
+    "details": [
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 1,
+        "forward_degree": 1,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 2,
+        "forward_degree": 3,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 3,
+        "forward_degree": 3,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 4,
+        "forward_degree": 9,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 84,
+        "derivative_A": 26,
+        "derivative_B": 100,
+        "status": "one",
+        "lifted_root": 9607,
+        "reversed_polynomial_value_mod_p2": 11342,
+        "depth": 5,
+        "forward_degree": 9,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 6,
+        "forward_degree": 27,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 7,
+        "forward_degree": 27,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 8,
+        "forward_degree": 81,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 9,
+        "forward_degree": 81,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 10,
+        "forward_degree": 243,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 11,
+        "forward_degree": 243,
+        "backward_degree": 729
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 12,
+        "forward_degree": 729,
+        "backward_degree": 729
+      }
+    ],
+    "last_polynomial_degrees": [
+      729,
+      729
+    ]
+  },
+  "7057": {
+    "details": [
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 1,
+        "forward_degree": 1,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 2,
+        "forward_degree": 3,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 5284,
+        "derivative_A": 1300,
+        "derivative_B": 5053,
+        "status": "one",
+        "lifted_root": 5975506,
+        "reversed_polynomial_value_mod_p2": 12639087,
+        "depth": 3,
+        "forward_degree": 3,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 4,
+        "forward_degree": 9,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 5,
+        "forward_degree": 9,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 6,
+        "forward_degree": 27,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 1237,
+        "derivative_A": 21,
+        "derivative_B": 1825,
+        "status": "one",
+        "lifted_root": 42046843,
+        "reversed_polynomial_value_mod_p2": 2018302,
+        "depth": 7,
+        "forward_degree": 27,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 8,
+        "forward_degree": 81,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 9,
+        "forward_degree": 81,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 10,
+        "forward_degree": 243,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 6716,
+        "derivative_A": 6756,
+        "derivative_B": 368,
+        "status": "one",
+        "lifted_root": 41600674,
+        "reversed_polynomial_value_mod_p2": 17437847,
+        "depth": 11,
+        "forward_degree": 243,
+        "backward_degree": 729
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 12,
+        "forward_degree": 729,
+        "backward_degree": 729
+      }
+    ],
+    "last_polynomial_degrees": [
+      729,
+      729
+    ]
+  },
+  "479533": {
+    "details": [
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 1,
+        "forward_degree": 1,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 2,
+        "forward_degree": 3,
+        "backward_degree": 3
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 3,
+        "forward_degree": 3,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 4,
+        "forward_degree": 9,
+        "backward_degree": 9
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 5,
+        "forward_degree": 9,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 1,
+        "common_root": 409766,
+        "derivative_A": 276907,
+        "derivative_B": 83630,
+        "status": "one",
+        "lifted_root": 179315061654,
+        "reversed_polynomial_value_mod_p2": 152786886328,
+        "depth": 6,
+        "forward_degree": 27,
+        "backward_degree": 27
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 7,
+        "forward_degree": 27,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 8,
+        "forward_degree": 81,
+        "backward_degree": 81
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 9,
+        "forward_degree": 81,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 10,
+        "forward_degree": 243,
+        "backward_degree": 243
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 11,
+        "forward_degree": 243,
+        "backward_degree": 729
+      },
+      {
+        "gcd_degree": 0,
+        "status": "absent",
+        "depth": 12,
+        "forward_degree": 729,
+        "backward_degree": 729
+      }
+    ],
+    "last_polynomial_degrees": [
+      729,
+      729
+    ]
+  }
+}

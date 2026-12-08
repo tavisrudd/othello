@@ -1,0 +1,6 @@
+Arc length: 2*sqrt(15)*pi/5
+Resistance R: 16*sqrt(30)/(5*pi**4)   g: sqrt(30)*pi**4/96
+Arc conductance numeric: 5.55762046515
+All exact matrix, cut, quartic, and scalar integral assertions passed.
+Dodecahedral Laplacian polynomial: verified
+Six-mode saddle determinant magnitude: 13.0466196817  edge prefactor: 0.0308782150402

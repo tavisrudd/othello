@@ -1,0 +1,3 @@
+PASS E0 field and two linear squareclass constraints [[1, 1, 1], [0, 1, 1]]
+PASS C2 four independent mod-two witnesses [[7, 'x**2 + 2', [1, 1, 0, 1, 0, 1]], [13, 'x + 1', [0, 1, 0, 0, 0, 1]], [17, 'x - 1', [1, 1, 0, 1, 1, 0]], [17, 'x**2 + 3', [1, 0, 1, 1, 1, 1]]]
+PASS Q genus-two twist two independent mod-two witnesses [{'p': 23, 'sqrt3': 7, 'order': 30, 'points': [(0, 22), (21, 18)], 'row': [1, 0]}, {'p': 47, 'sqrt3': 12, 'order': 54, 'points': [(0, 6), (16, 33)], 'row': [0, 1]}]

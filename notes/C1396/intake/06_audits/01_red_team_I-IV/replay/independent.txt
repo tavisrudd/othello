@@ -1,0 +1,8 @@
+Split prime 673 192 distinct stationary reductions; all reduced log Jacobians nonzero
+Independent graph isomorphism: 20 30
+Independent rank census 1590 [((2, 2, 1), 540), ((2, 3, 1), 360), ((2, 4, 1), 90), ((3, 2, 1), 360), ((4, 2, 1), 90), ((4, 4, 2), 90), ((4, 6, 3), 30), ((6, 4, 3), 30)]
+All smaller strata contained in one of 330 dimension-two closures
+Independent boundary count 59 1141440
+Independent boundary count 61 1220400
+Independent boundary count 67 1473120
+All independent assertions passed

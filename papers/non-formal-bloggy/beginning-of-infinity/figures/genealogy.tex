@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,font=\small,box/.style={draw=navy!45,rounded corners=3pt,minimum height=.74cm,text width=4.65cm,align=center,inner sep=4pt},arr/.style={->,teal,thick},context/.style={->,muted,dashed}]
+\node[box] (o) at (0,0){June--July: games and projective caps};
+\node[box] (c) at (0,-1.05){July: Clebsch code and cubic geometry};
+\node[box] (g) at (0,-2.1){August: golden correspondence, cubic pencil};
+\node[box,draw=teal] (a) at (-3.15,-3.45){August--September\\quantum obstruction and rationality};
+\node[box,draw=teal] (b) at (3.15,-3.45){November--December\\Fano cycles and arithmetic};
+\node[box] (ar) at (-3.15,-4.75){First stabilization, Fano families,\\sharp level-two companion};
+\node[box] (br) at (3.15,-4.75){Selmer basis, central order,\\family and Griffiths follow-ups};
+\draw[context] (o)--(c);\draw[context] (c)--(g);\draw[context] (g.south)--++(0,-.28)-|(a.north);\draw[context] (g.south)--++(0,-.28)-|(b.north);\draw[arr] (a)--(ar);\draw[arr] (b)--(br);
+\node[font=\scriptsize,text=muted,anchor=west] at (3.1,-1.5){Shared mathematical ancestry};
+\end{tikzpicture}

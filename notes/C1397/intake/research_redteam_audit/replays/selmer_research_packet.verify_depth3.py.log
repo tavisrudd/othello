@@ -1,0 +1,6 @@
+PASS brute force: prime 1627 root parameter 1117
+depth 0 : 1
+depth 1 : 100
+depth 2 : 001011011
+depth 3 : 110101100011001010101100100
+PASS agreement with fast witness search; Kummer rank 27; total degree 587068342272

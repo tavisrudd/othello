@@ -1,0 +1,7 @@
+evidence_id	repository	revision	source_path	lines	date_basis	reading_depth	observation
+PR01	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	CLAUDE.md	17-39;48-108	pinned snapshot, not adoption date	targeted named sections	Lane routing, ownership and bounded legacy lookups.
+PR02	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/task-lifecycle-conventions.md	1-54	pinned snapshot, not adoption date	targeted named sections	Card creation, allocation, scope and lifecycle, closeout and legacy snapshots.
+PR03	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	CLAUDE.md	228-280;347-361;409-420	pinned snapshot, not adoption date	targeted named sections	Short commands, closeout, mystery ledger, change/commit practice and concise session reporting.
+PR04	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/discovery-track-conventions.md	1-45;65-80	pinned snapshot, not adoption date	targeted named sections	Incidental lead discriminator, logging, promotion and novelty-failure extraction boundary.
+PR05	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/literature-audit-conventions.md	1-56;62-116	pinned snapshot, not adoption date	targeted named sections	Trigger for literature audits; read depth, attribution, screened sets, forward citations and coverage.
+PR06	othello	dc8fdef39a6cb55a899dc6437dae104d07efde1d	notes/research-reproducibility-conventions.md	1-56	pinned snapshot, not adoption date	targeted named sections	Evidence bundles, replay, hashes, cross-checks, stable outputs, large artifacts and finite negatives.

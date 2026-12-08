@@ -1,0 +1,8 @@
+\begin{tikzpicture}[>=Latex,font=\small,box/.style={draw=navy!45,rounded corners=3pt,minimum height=1.28cm,text width=3.4cm,align=center,inner sep=4pt}]
+\node[box] (k) at (0,0){Knowledge state\\claims + evidence};
+\node[box] (r) at (4.35,0){Representations\\and failed routes};
+\node[box] (v) at (8.7,0){Methods and tools\\for verification};
+\node[box,draw=teal,text width=7.75cm] (p) at (4.35,-1.95){Choice of next question and research strategy\\human / AI direction, criticism, resource limits};
+\draw[<->,teal,thick] (k)--(r);\draw[<->,teal,thick] (r)--(v);
+\draw[<->,teal,thick] (p.north)--(r.south);\draw[<->,teal] (p.north west)--(k.south);\draw[<->,teal] (p.north east)--(v.south);
+\end{tikzpicture}

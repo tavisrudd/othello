@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{25394F}\definecolor{muted}{HTML}{52616E}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{muted} THE PERIOD-ONE DETECTOR}\rhead{\small\sffamily\color{muted} RESEARCH DRAFT 05}\cfoot{\small\thepage}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}\thispagestyle{empty}
+{\small\sffamily\color{muted} RESEARCH PACKET 05 \hfill 8 DECEMBER 2026}\par\vspace{1em}
+{\LARGE\bfseries\color{ink} The period-one Fano detector at 43: local targets, nonsplit descent and an explicit four-term certificate\par}
+\vspace{.7em}{\small Draft prepared for Tavis Rudd. Exact computations and conditional geometric deductions; no claim of literature priority.}\par\vspace{.8em}
+\noindent\textbf{Abstract.} We isolate the remaining calculation for a period-one symmetric-fifth Abel--Jacobi detector at coefficient prime $17$. The initial parameter $-729/11$ has a one-step return at exactly one prime outside $\{2,3,5,11\}$, namely $43$. The marking is nonsplit. The integral unramified symmetric-fifth cohomology has order $17$ over both the prime field and its quadratic extension; restriction is an isomorphism on this component. Two exact linear-algebra computations establish that the Fano weighted fixed-line measurements span the full three-dimensional invariant space at both Frobenius residues. Over the necessary quadratic marking field, the graph functional is, up to the specified unit normalization, the linear form $r_2+14r_3+3r_4+10r_5$. This turns the remaining geometric question into four concrete logarithms. We do not compute the actual fixed-line sums, and do not assert nonvanishing. The precise conditional all-depth consequence and a reproducible computation plan are given.
+\vspace{.9em}
+\noindent\colorbox{ink!8}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Status.} Arithmetic return, local target, smoothness and linear functional verified. Geometric evaluation and its incidence compatibility at the nonsplit marking remain open. This packet does not claim to solve the full period-one problem.}}
+\vspace{.8em}
+\begin{center}\begin{tabular}{@{}ll@{}}\toprule
+Item&Status\\\midrule
+One-step return prime&Unique outside $2,3,5,11$\\
+Local target at $17$&Exactly cyclic of order $17$\\
+Nonsplit half-trace&No loss in local cohomology\\
+Graph coefficient row over $\F_{43^2}$&$(0,1,14,3,10)$\\
+Actual Fano fixed-line sums&Not evaluated\\\bottomrule
+\end{tabular}\end{center}
+\vfill\small Reproduction: Python, NumPy and SymPy; machine-readable outputs; explicit dependency audit.
+\newpage
+\section{Exact return and local target}
+We retain the notation and models of Packets 01--03 and the source tower \cite{tower}. Let $E=176\mathrm{c}2$, $w=-729/11$ and $z=-11$. The admissible next parameters in the forward directed tower are roots of
+\[
+g_t(U)=U^3-(t^3+36t^2+270t)U^2
+ -(729t^2+26244t)U-531441t.
+\]
+\begin{proposition}
+The only prime outside $\{2,3,5,11\}$ at which either initial parameter is its own next parameter is $43$. At that prime the forward parameter is $8$, with three distinct next roots $5,8,18$. The marking $s^2=8$ is nonsplit.
+\end{proposition}
+\begin{proof}
+Substitution gives
+\[
+g_w(w)=\frac{2^9 3^{19}5\cdot43}{11^5},\qquad
+g_z(z)=2^9 3\cdot5\cdot11\cdot43.
+\]
+The finite-field calculation gives the roots stated and $8^{21}=-1$ in $\F_{43}$. The returning simple root $8$ lifts at every step by Hensel's lemma; induction produces a path of every finite depth with all its parameters congruent to $8$. These are nonbacktracking steps because the cubic already excludes the reverse edge. The zero-dimensional homogeneous Jacobian ideal of the marked cubic at $s^2=8$ is independently checked over the quadratic marking field by adjoining the equation $s^2-8$. Thus both geometric marked cubics are smooth. This last check does not verify their incidence morphisms.
+\end{proof}
+Put $T=\Sym^5 T_{17}(E)(-2)$, where the Tate module is covariant. The point count on $E$ gives $\#E(\F_{43})=34$, trace $a=10$. For $p=43$ the eigenvalues $\alpha,\beta$ of arithmetic Frobenius satisfy $\alpha\beta=p$. The determinant on $T$ is
+\[
+\det(1-F)=\frac{(p+1-a)\big(p(p+1)-a^3+3pa\big)
+ \big(p^2(p+1)-a^5+5pa^3-5p^2a\big)}{p^3}
+ =\frac{7708578328}{79507}.
+\]
+The first equality pairs reciprocal symmetric-power weights. The exact numerator has $17$-valuation one. On the quadratic residue field, the trace is $a^2-2p=14$ and the point count is $1836=17\cdot108$. Direct exterior-free computation on a companion matrix gives
+\[
+\det(1-F^2)=\frac{39214998329283082944}{6321363049},\qquad v_{17}=1.
+\]
+\begin{lemma}[No loss at the marking field]\label{lem:local}
+The two groups $H^1(\F_{43},T)$ and $H^1(\F_{43^2},T)$ are cyclic of order $17$, and restriction is an isomorphism. Frobenius $F$ acts trivially on the second group. Consequently an arithmetic half-trace of conjugate marked classes has the same local value as either marking after restriction, provided the cycle specialization and conjugacy identities hold.
+\end{lemma}
+\begin{proof}
+For a finite field the integral first cohomology is $T/(F-1)T$. The determinant valuations give the orders. The restriction sends a cocycle value $v$ to $(1+F)v$. Modulo $17$ the roots on $E[17]$ are $1,9$, so the eigenvalues on $T/17T$ are $9^{i-2}$ for $0\le i\le5$. Only $i=2$ has eigenvalue one; none has eigenvalue minus one (the order of $9$ is eight). Hence $F+1$ is an automorphism of $T$. Since $F^2-1=(F+1)(F-1)$, the asserted restriction is an isomorphism, and $F$ acts as the identity on the coinvariants. On the finite-field quadratic extension the same argument applies to conjugate cycle classes. Their average is well-defined since two is a unit. This is a statement about the local cohomology, not the equality of individual cycle representatives or of unnormalized point-sum formulas.
+\end{proof}
+The projected local group is therefore one-dimensional modulo $17$. The graph contraction used in the source measures the $i=2$ coordinate; $q=43^2\equiv13\pmod{17}$ and $(q-1)^2/10=11\ne0$. Neither this fact nor smoothness implies the class is nonzero.
+\section{An exact independent tensor computation}
+We use the source's fixed-line trace identity \cite{fano} as a geometric input. The following calculation tests its algebraic part independently. Let $G=\operatorname{PSL}_2(\F_5)$ acting on the six letters $(\infty,0,1,4,2,3)$, and $W$ the five-dimensional augmentation representation, in the star basis. The matrix of the invariant form on $W$ is $B=I_5+J_5$ where $J_5$ is all ones. Write $A_g$ for the star matrix of the inverse permutation. Define
+\[
+ L=(\wedge^3 W\otimes\wedge^2 W)^G,
+ \qquad D=\sum_{I\sqcup J=\{0,\ldots,4\},\ |I|=3}
+ \operatorname{sgn}(I,J)x_Iy_J.
+\]
+The trace identity uses the central projector
+\[
+ c_g=\mathbf1_{g=1}-\frac{1+5(\#\operatorname{Fix}(g)-1)}{60},
+\]
+with weights $C_{g,h}=c_{g^{-1}h}$. We calculate the contraction matrix as follows. The geometric symplectic matrix on ten generators is
+\[
+ J=\begin{pmatrix}0&B\\-B&0\end{pmatrix},\qquad
+ P_{ab,cd}=J_{ab}J_{cd}-J_{ac}J_{bd}+J_{ad}J_{bc}.
+\]
+For each $g$, form $Q_g=\wedge^2\operatorname{diag}(A_g,qA_g)$ and the weighted diagonal tensor $P^{-1}(\sum_h C_{g,h}Q_h)^t$. Wedge each of the five $x_i$ with this tensor, project to bidegree $(3,2)$, and evaluate on a row-echelon basis of $L$ obtained by Reynolds averaging. This is a $300$ by $3$ matrix of measurements. All entries are taken in $\F_{17}$. The executable \texttt{verify\_local.py} constructs the entire $45$ by $45$ matrix, inverts it by modular Gaussian elimination, and verifies the inverse. The independent \texttt{verify\_tensor.py} contracts the inverse form directly using second minors of $qB^{-1}A_g^t+A_g B^{-1}$. These implementations share the letter action and use different contraction algorithms. Both find invariant dimension three and full measurement rank at $q=9,13$. The graph formula is separately checked by an alternating sum over all $5!$ permutations.
+\begin{proposition}[Explicit graph identity]
+Use the source's raw logarithms $(r_1,r_2,r_3,r_4,r_5)$ for conjugacy-class representatives $013254,024153,045231,120534$, with the fixed-line sums on the five star coordinates in the shapes
+\[
+(r_1,r_1,r_2,r_2,0),\ (r_3,0,0,0,0),\
+(r_4,0,0,0,0),\ (r_5,r_5,r_5,0,0).
+\]
+In its unit-scale trace convention, at coefficient $17$ the raw-to-graph rows are $(0,11,16,1,14)$ for $q=9$ and $(0,1,14,3,10)$ for $q=13$.
+\end{proposition}
+\begin{proof}
+Index the lexicographic group elements and star coordinates from zero. At $q=13$, measurement rows numbered $5,7,15$ (respectively the permutation $013254$ in coordinates $0,2$, and $024153$ in coordinate $0$) give the following matrix on the computed invariant basis:
+\[
+ R_{13}=\begin{pmatrix}11&8&0\\5&0&0\\4&9&8\end{pmatrix},\qquad
+ D|_L=(0,0,10).
+\]
+Thus $(14,9,14)R_{13}=D|_L$ and $11D|_L=(1,14,1)R_{13}$. At $q=9$, the matrix is $\bigl(\begin{smallmatrix}8&5&0\\16&0&0\\1&12&13\end{smallmatrix}\bigr)$ and $(6,3,6)R_9=D|_L$, so $3D|_L=(1,9,1)R_9$. The identity $\Pi\vartheta=(q-1)^2D/10$ is the direct alternating graph calculation. Expanding the central weights over all $60$ group elements, using the conjugacy transformation of the raw star coordinates, gives the two asserted rows. The separate program \texttt{verify\_raw.py} applies the weighted linear form to each of the five raw basis vectors, and checks centralizer consistency and coverage of all group elements. These are exact finite-field identities; the geometric interpretation of the raw data is inherited from the source.
+\end{proof}
+\noindent In particular the source's graph functional, with its factor eight, is
+\[
+\boxed{\quad 8(r_2+14r_3+3r_4+10r_5)\pmod{17}.\quad}
+\]
+For the marked cubic over $\F_{43^2}$ this is a sufficient and, on the one-dimensional local target, necessary nonzero test, provided the fixed-line comparison theorem and incidence normalization apply. The row at $q=9$ is only a linear-algebra check: using it directly on a nonexistent split marked surface over $\F_{43}$ is not valid.
+\section{The remaining arithmetic geometry calculation}
+The exact remaining certificate can be specified without any conjectural input. Take $k=\F_{43^2}$, $s^2=8$. Work with the marked cubic and its incidence maps to the source's root curve $R_8$. Check that the maps agree with their characteristic-zero recipe on a dense open and that the extended Albanese map is the intended one. For each of the four nonidentity representatives, descend its twisted Frobenius to $k$, enumerate lines of the resulting cubic, and sum the images under the incidence maps. Use the same generator of $R_8(k)[17]$ throughout; multiply points by the prime-to-$17$ cofactor before taking logs, with the corresponding unit normalization. The source's graph comparison gives the displayed linear form. Repeat for the conjugate marking as a check or use Lemma~\ref{lem:local} once compatibility has been proved.
+
+A count-only check is available before doing any incidence arithmetic. On the usual $W\otimes H^1(R_8)$ realization the trace on the Fano surface gives the expected count
+\[
+ 1+q^2-(1+q)a\chi(g)
+ +\frac{a^2\chi(g)^2-(a^2-2q)\chi(g^2)}2,
+ \qquad a=14,\quad q=1849.
+\]
+\begin{center}\begin{tabular}{@{}lrr@{}}\toprule
+Representative&$\chi(g)$&Expected fixed lines\\\midrule
+$013254$&1&3,401,755\\
+$024153$&0&3,418,802\\
+$045231$&0&3,418,802\\
+$120534$&$-1$&3,443,049\\\bottomrule\end{tabular}\end{center}
+These are predicted checks, not enumerated line counts. A generic matrix-product enumeration of pairs of points, as used for small prime fields in the source, has poor scaling at $q=1849$. The exact implementation should instead enumerate each echelon chart by one endpoint, solve the polar linear equation for the other endpoint, then solve the two remaining quadratic/cubic conditions by finite-field resultants, checking all degeneracies. Deduplicate via reduced row-echelon form. The weighted sums need only be retained modulo $17$, not as full point lists. A promising alternative is a descent through the outer coset of $\operatorname{PGL}_2(\F_5)$: its odd permutations exchange the two markings. It would require proving the incidence-map equivariance and the sign of the induced map on the elliptic factor. No such descent identity is assumed here.
+
+\section{Conditional all-depth consequence}
+\begin{theorem}
+Assume the original geometric construction, specialization compatibility for the nonsplit marked residue, and the ramification separation theorem of Packet 02. If the four-term functional above is nonzero for the actual Fano sums, then for every $n\ge1$ the forward transport representation of dimension $3^n$ embeds in the primitive rational Griffiths group of $E^5$ and has injective rational $17$-adic Abel--Jacobi realization in the direct limit of finite Selmer groups.
+\end{theorem}
+\begin{proof}
+The simple return root produces a local path returning at every depth; the marking can be lifted in the unramified quadratic extension. The compatible proper pushforward and primitive projection give the same local value. Lemma~\ref{lem:local} ensures that half-trace descent does not kill it. The $3$-isogeny and quadratic-transport comparisons preserve nonvanishing in the integral local lattice, as in Packet 03. The mod-$17$ image is full by the same transvection and irreducibility argument as at seven: multiplicative reduction at $11$ has discriminant valuation three, and the good-prime-three trace is $-1$, giving discriminant $-11$ nonsquare modulo $17$. The normal closures of the transport fields are solvable, so their residual image contains $\operatorname{SL}_2(\F_{17})$ and in particular $-I$. Thus the global integral Abel--Jacobi class injects into rational cohomology. By full individual-layer Kummer independence, the induced signed-permutation module is absolutely irreducible; its nonzero equivariant image is injective. Distinct dimensions distinguish the layers. The primitive non-CM Hodge summand has no level-one substructure, so the projected Abel--Jacobi image factors through the rational Griffiths group. The local finite-condition argument is as in Packet 01. No geometric nonvanishing is inferred solely from the linear span calculation.
+\end{proof}
+\section{Reproduction and dependencies}
+Run the four scripts listed in the README: \texttt{verify\_tensor.py}, \texttt{verify\_local.py}, \texttt{verify\_raw.py}, and \texttt{verify\_geometry.py}. The JSON and logs record the actual executions. The code is exact integer/modular arithmetic (NumPy arrays have small bounded entries); SymPy performs the determinant and Jacobian-ideal computations. The original fixed-line incidence geometry is not independently proved or evaluated. The full all-depth conclusion remains conditional; no assertion of a nonzero detector at $43$ is made.
+\begin{thebibliography}{9}\small
+\bibitem{tower} T. Rudd, symmetric-fifth Griffiths tower and accompanying verification, \url{https://github.com/tavisrudd/sym5-griffiths-tower}.
+\bibitem{fano} T. Rudd, symmetric-fifth Fano Selmer, especially Sections 03-independence and 06a-fano-class-29 and verification scripts \texttt{frobenius-intersection.py}, \texttt{twist\_fixed\_lines.py}, \url{https://github.com/tavisrudd/sym5-fano-selmer}.
+\bibitem{packets} Research Packets 01--04, December 7, 2026, companion drafts.
+\end{thebibliography}
+\end{document}

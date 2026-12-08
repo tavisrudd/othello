@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\draw[navy,thick] (0,0)--(.55,0);
+\foreach \i/\lab in {0/0,1/1,2/2,3/n-1}{
+ \pgfmathsetmacro{\x}{.55+\i*2.5}
+ \draw[navy,thick] (\x,0)--(\x+.2,0)--(\x+.32,.14)--(\x+.56,-.14)--(\x+.8,.14)--(\x+1.04,-.14)--(\x+1.28,.14)--(\x+1.4,0)--(\x+1.65,0);
+ \node[text=navy] at (\x+.8,.5) {$1/\mu_{\lab}$};
+ \ifnum\i<2\draw[navy,thick] (\x+1.65,0)--(\x+2.5,0);\fi
+}
+\node at (7.65,0){$\cdots$};
+\draw[navy,thick,->] (9.7,0)--(10.35,0);
+\node[anchor=west,text=muted,font=\footnotesize] at (0,-.65){Each level contributes a reciprocal expected-width cost.};
+\end{tikzpicture}

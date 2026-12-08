@@ -1,0 +1,37 @@
+#+title: conference-networks lane
+
+* Lane
+:PROPERTIES:
+:ID: org:01a25726-0a26-73b3-b0ae-acc6124135bc
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+Conference-matrix Kuramoto / phase-oscillator landscapes, barrierless order-by-disorder
+metastability, exact Morse/degree equilibria, and optical-relaxation bridges
+(extending =conference-cut-spectra=).
+
+Cards live at =notes/C<ID>/index.org=. =next/C<ID>= links open TODO, NEXT
+and WAITING work; =active/C<ID>= links STARTED work. Change state only with
+=c set=; DONE and CANCELLED cards have no status link.
+
+This lane uses card-owned scheduling (SCHEDULING_SCHEMA=1): priority,
+prerequisites and groups belong to each card. =archive-log.org= receives one
+completion line from each =c set ID done --note RESULT=.
+
+* Routing
+:PROPERTIES:
+:ID: org:01a25726-0a26-73b3-b0ae-acc5d289f5d1
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+Use =c --lane conference-networks next= to inspect started and ready work, read a card with
+=c ID=, then start it with =c set ID started=.
+
+* COMMENT meta
+:PROPERTIES:
+:LANE: conference-networks
+:KIND: lane-entry
+:SCHEDULING_SCHEMA: 1
+:ID: org:01a25726-0a26-73b3-b0ae-acc4582b9668
+:ADDED: [2026-12-08 Tue 12:34]
+:END:

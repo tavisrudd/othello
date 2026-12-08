@@ -1,0 +1,130 @@
+path	bytes	role
+00_overview/overview.pdf	260615	PDF reading copy or figure
+00_overview/overview.tex	8203	editable LaTeX source
+01_noise_chooses_six_states/README.md	3491	research documentation
+01_noise_chooses_six_states/certificates/check_constants.py	3082	research verification or experiment source
+01_noise_chooses_six_states/certificates/check_constants.txt	327	saved research output
+01_noise_chooses_six_states/certificates/estimate_constant.py	1028	research verification or experiment source
+01_noise_chooses_six_states/certificates/estimate_constant.txt	417	saved research output
+01_noise_chooses_six_states/certificates/explore_order10.py	1062	research verification or experiment source
+01_noise_chooses_six_states/certificates/explore_order10.txt	261	saved research output
+01_noise_chooses_six_states/certificates/verify_degree.py	3242	research verification or experiment source
+01_noise_chooses_six_states/certificates/verify_graph.py	1374	research verification or experiment source
+01_noise_chooses_six_states/certificates/verify_orbits.py	2807	research verification or experiment source
+01_noise_chooses_six_states/figures/draw.py	978	research verification or experiment source
+01_noise_chooses_six_states/figures/landscapes.pdf	18616	PDF reading copy or figure
+01_noise_chooses_six_states/figures/tube.pdf	25834	PDF reading copy or figure
+01_noise_chooses_six_states/literature_audit.md	14616	research documentation
+01_noise_chooses_six_states/main.pdf	480577	PDF reading copy or figure
+01_noise_chooses_six_states/main.tex	40901	editable LaTeX source
+01_noise_chooses_six_states/strogatz_note.md	1603	research documentation
+02_visual_proof/README.md	622	research documentation
+02_visual_proof/noise_visual_proof.pdf	312709	PDF reading copy or figure
+02_visual_proof/noise_visual_proof.tex	15049	editable LaTeX source
+03_exact_geometry/01_six_oscillators/README.md	2130	research documentation
+03_exact_geometry/01_six_oscillators/anisotropy.txt	1179	saved research output
+03_exact_geometry/01_six_oscillators/degree.txt	316	saved research output
+03_exact_geometry/01_six_oscillators/dodecahedron.pdf	7752	PDF reading copy or figure
+03_exact_geometry/01_six_oscillators/explore_anisotropy.py	782	research verification or experiment source
+03_exact_geometry/01_six_oscillators/graph.txt	565	saved research output
+03_exact_geometry/01_six_oscillators/main.pdf	390648	PDF reading copy or figure
+03_exact_geometry/01_six_oscillators/main.tex	45820	editable LaTeX source
+03_exact_geometry/01_six_oscillators/make_graph.py	1033	research verification or experiment source
+03_exact_geometry/01_six_oscillators/orbits.txt	799	saved research output
+03_exact_geometry/01_six_oscillators/preamble.tex	2073	editable LaTeX source
+03_exact_geometry/01_six_oscillators/verify_degree.py	3242	research verification or experiment source
+03_exact_geometry/01_six_oscillators/verify_graph.py	1374	research verification or experiment source
+03_exact_geometry/01_six_oscillators/verify_orbits.py	2807	research verification or experiment source
+03_exact_geometry/02_ten_oscillators/README.md	4161	research documentation
+03_exact_geometry/02_ten_oscillators/certificates/certify_order10.py	8662	research verification or experiment source
+03_exact_geometry/02_ten_oscillators/certificates/order10.txt	1226	saved research output
+03_exact_geometry/02_ten_oscillators/certificates/six_degree.txt	316	saved research output
+03_exact_geometry/02_ten_oscillators/certificates/six_graph.txt	565	saved research output
+03_exact_geometry/02_ten_oscillators/certificates/six_orbits.txt	799	saved research output
+03_exact_geometry/02_ten_oscillators/certificates/verify_degree.py	3242	research verification or experiment source
+03_exact_geometry/02_ten_oscillators/certificates/verify_graph.py	1374	research verification or experiment source
+03_exact_geometry/02_ten_oscillators/certificates/verify_orbits.py	2807	research verification or experiment source
+03_exact_geometry/02_ten_oscillators/figures/draw.py	3278	research verification or experiment source
+03_exact_geometry/02_ten_oscillators/figures/landscapes.pdf	18616	PDF reading copy or figure
+03_exact_geometry/02_ten_oscillators/figures/relaxation.pdf	16075	PDF reading copy or figure
+03_exact_geometry/02_ten_oscillators/main.pdf	437065	PDF reading copy or figure
+03_exact_geometry/02_ten_oscillators/main.tex	64711	editable LaTeX source
+03_exact_geometry/02_ten_oscillators/research_brief.md	2468	research documentation
+04_foundations/README.md	1528	research documentation
+04_foundations/deform.py	1032	research verification or experiment source
+04_foundations/deform.txt	715	saved research output
+04_foundations/exact_orbits.py	2583	research verification or experiment source
+04_foundations/exact_orbits.txt	799	saved research output
+04_foundations/explore.py	1125	research verification or experiment source
+04_foundations/explore.txt	1482	saved research output
+04_foundations/lift.py	719	research verification or experiment source
+04_foundations/lift.txt	189	saved research output
+04_foundations/main.pdf	417981	PDF reading copy or figure
+04_foundations/main.tex	38023	editable LaTeX source
+04_foundations/preamble.tex	2073	editable LaTeX source
+04_foundations/sos.py	2219	research verification or experiment source
+04_foundations/sos.txt	28	saved research output
+05_other_frontiers/README.md	1269	research documentation
+05_other_frontiers/experiments.py	3755	research verification or experiment source
+05_other_frontiers/experiments.txt	1256	saved research output
+05_other_frontiers/main.pdf	411142	PDF reading copy or figure
+05_other_frontiers/main.tex	50348	editable LaTeX source
+05_other_frontiers/preamble.tex	2073	editable LaTeX source
+06_audits/01_red_team_I-IV/AUDIT.md	30320	audit record or audit checker
+06_audits/01_red_team_I-IV/README.md	559	audit record or audit checker
+06_audits/01_red_team_I-IV/claim_ledger.tsv	12522	audit record or audit checker
+06_audits/01_red_team_I-IV/independent_checks.py	4450	audit record or audit checker
+06_audits/01_red_team_I-IV/input_sha256.txt	806	audit record or audit checker
+06_audits/01_red_team_I-IV/replay/independent.txt	506	audit record or audit checker
+06_audits/01_red_team_I-IV/replay/packet1.txt	3274	audit record or audit checker
+06_audits/01_red_team_I-IV/replay/packet2.txt	1282	audit record or audit checker
+06_audits/01_red_team_I-IV/replay/packet3.txt	2975	audit record or audit checker
+06_audits/01_red_team_I-IV/replay/packet4.txt	3019	audit record or audit checker
+06_audits/01_red_team_I-IV/search_log.txt	5456	audit record or audit checker
+06_audits/01_red_team_I-IV/sources.md	16024	audit record or audit checker
+06_audits/02_noise_literature/literature_audit.md	14616	audit record or audit checker
+06_audits/README.md	1090	audit record or audit checker
+07_reproducibility/README.md	1963	reproduction or revision record
+07_reproducibility/build_logs/01_six_oscillators.log	21842	reproduction or revision record
+07_reproducibility/build_logs/02_ten_oscillators.log	19184	reproduction or revision record
+07_reproducibility/build_logs/04_foundations.log	16541	reproduction or revision record
+07_reproducibility/build_logs/05_other_frontiers.log	15572	reproduction or revision record
+07_reproducibility/build_logs/overview.log	13282	reproduction or revision record
+07_reproducibility/consolidation_checks.md	1017	reproduction or revision record
+07_reproducibility/editorial_patches/01_six_oscillators.diff	3301	reproduction or revision record
+07_reproducibility/editorial_patches/02_ten_oscillators.diff	5386	reproduction or revision record
+07_reproducibility/editorial_patches/04_foundations.diff	13537	reproduction or revision record
+07_reproducibility/editorial_patches/05_other_frontiers.diff	18514	reproduction or revision record
+07_reproducibility/environment.txt	765	reproduction or revision record
+07_reproducibility/original_input_verification.txt	310	reproduction or revision record
+07_reproducibility/reproduce.py	4979	reproduction or revision record
+07_reproducibility/requirements.txt	38	reproduction or revision record
+90_archive/exploratory_work/README.md	361	historical exploratory code
+90_archive/exploratory_work/fourth/boundary10.py	3715	historical exploratory code
+90_archive/exploratory_work/fourth/explore.py	771	historical exploratory code
+90_archive/exploratory_work/fourth/tangent.py	2453	historical exploratory code
+90_archive/exploratory_work/third/anisotropy.py	782	historical exploratory code
+90_archive/exploratory_work/third/boundary.py	1602	historical exploratory code
+90_archive/exploratory_work/third/graph.py	1157	historical exploratory code
+90_archive/historical_build_logs/packet_III.log	19254	historical build output
+90_archive/historical_build_logs/packet_IV.log	15268	historical build output
+90_archive/historical_build_logs/packet_V.log	13138	historical build output
+90_archive/historical_build_logs/visual_proof.txt	10882	historical build output
+90_archive/original_deliveries/conference_networks_packet.zip	430997	immutable original delivery
+90_archive/original_deliveries/conference_networks_research.pdf	415448	immutable original delivery
+90_archive/original_deliveries/dodecahedral_kuramoto_packet.zip	412605	immutable original delivery
+90_archive/original_deliveries/dodecahedral_kuramoto_research.pdf	448929	immutable original delivery
+90_archive/original_deliveries/energy_landscape_graph_packet.zip	483109	immutable original delivery
+90_archive/original_deliveries/energy_landscape_graph_research.pdf	433945	immutable original delivery
+90_archive/original_deliveries/noise_chooses_six_states.pdf	480577	immutable original delivery
+90_archive/original_deliveries/noise_chooses_six_states_packet.zip	1442309	immutable original delivery
+90_archive/original_deliveries/noise_visual_proof.pdf	312709	immutable original delivery
+90_archive/original_deliveries/noise_visual_proof.tex	15049	immutable original delivery
+90_archive/original_deliveries/research_red_team_audit.zip	36962	immutable original delivery
+90_archive/original_deliveries/synchronization_frontiers_packet.zip	424877	immutable original delivery
+90_archive/original_deliveries/synchronization_frontiers_research.pdf	408920	immutable original delivery
+CHANGES.md	3454	research documentation
+CONTENTS.md	5625	research documentation
+DISPOSITION.md	10127	research documentation
+MASTER_CLAIM_LEDGER.tsv	18117	research documentation
+README.md	4292	research documentation

@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1396
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   2026-12-08 Astra dossier intake (conference_networks_complete_research_dossier.zip)
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a25726-2c3b-75fa-b0bd-95cc12363651
+:ADDED: [2026-12-08 Tue 12:34]
+:CARD_PRIORITY: B
+:END:
+:LOGBOOK:
+- CARD_PRIORITY (none) → B [2026-12-08 Tue 12:34]
+  User: tavis
+:END:
+#+title: C1396 — conference-networks dossier intake: stage Packets I-IV and audits; scope Packet III (dodecahedral degree-252) & Packet IV (optical bridge)
+#+date: 2026-12-08
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25726-2c3b-75fa-b0bd-95cb0b2ec30f
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+Imported remaining sections of =~/Downloads/conference_networks_complete_research_dossier.zip= (SHA-256 =7389cebce44fc2a8...=, 2026-12-08) into =notes/C1396/intake/= (excluding redundant nested =90_archive/original_deliveries/= zips):
+- =00_overview/=, root =DISPOSITION.md=, =CONTENTS.md=, =MASTER_CLAIM_LEDGER.tsv=, =SHA256SUMS=
+- Packet III (=03_exact_geometry/01_six_oscillators/=, dodecahedral Kuramoto landscape, exact degree 252, 132 physical Morse equilibria)
+- Packet IV (=03_exact_geometry/02_ten_oscillators/=, optical relaxation bridge, doubled $K_6$ ground-state graph, Paley polygon spaces)
+- Packet I (=04_foundations/=, half-rank theorem, Hermitian holonomy), Packet II (=05_other_frontiers/=)
+- Red-team audit (=06_audits/01_red_team_I-IV/=), reproducibility CLI (=07_reproducibility/=), exploratory scripts (=exploratory_work/=)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25726-2c3b-75fa-b0bd-95caa08c926d
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+- Allowed paths: =notes/C1396/=.
+- Acceptance gate:
+  1. Replay Packet III (exact degree-252 / 132-equilibria dodecahedral scripts) and Packet IV (optical relaxation & doubled $K_6$ certificates) via =notes/C1396/intake/07_reproducibility/=.
+  2. Decide publication packaging: promote Packet III (=01_six_oscillators=) as standalone companion paper (e.g. =papers/dodecahedral-kuramoto-landscape/=), and decide whether Packet IV §§1–5 stands alone or merges with =conference-noise-metastability=.
+  3. Allocate follow-on paper card(s) once Packet V (=C1395=) passes cold review.
+
+* TODO conference-networks dossier intake: stage Packets I-IV and audits; scope Packet III (dodecahedral degree-252) & Packet IV (optical bridge)
+:PROPERTIES:
+:ID: org:01a25726-2c3b-75fa-b0bd-95c9eea29764
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

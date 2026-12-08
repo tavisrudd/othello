@@ -1,0 +1,28 @@
+--- original/main.tex
++++ reading-edition/main.tex
+@@ -23,6 +23,8 @@
+ \vfill
+ {\small\color{navy}\textbf{The idea in one sentence.} Light transmission through a cut, the rate at which an oscillator network returns to a ground-state circle, and the algebraic degeneracies at infinity are three manifestations of the same rectangular conference block.}
+ \newpage
++\section*{Consolidated reading edition (8 December 2026)}
++The red-team audit reproduced the exact order-ten rank and cone checks, with an independent rank enumeration modulo 59. The cut-to-Hessian identity uses classical two-projection/CS block algebra \cite{halmos,bs}. The contribution under consideration is the conference-network application, not the matrix decomposition or standard intersection-theoretic machinery. The real ground-state classification is not a complete equilibrium classification. The exact leading Segre correction does not determine the two remaining Segre numbers. Packet V subsequently proves Gibbs concentration, a capacity limit and a specified capacitary mean hitting-time law; general stochastic process convergence is still open. All conclusions remain subject to independent specialist review.
+ \section{The experiment that becomes a theorem}
+ Take a real symmetric conference matrix $C$ of order $n$:
+ \[
+@@ -434,7 +436,7 @@
+ 
+ \textbf{II. Classify square-order ground spaces.} Equation \eqref{eq:paleyspace} is an orthogonal decomposition into line directions, and the single- and two-direction sectors are solved. Determine whether flat ground states involving three or more directions exist at $r=5$ and beyond, and classify them up to signed symmetry. The right next experiment is a finite-field Fourier support calculation plus a reciprocal algebraic variety, not a blind phase optimization. The spaces $\mathcal P_r$ make an intrinsic link to the topology of planar linkages. A general theorem describing their intersections with the mixed-direction sectors would be a genuine nonlinear landscape classification.
+ 
+-\textbf{III. Add weak symmetry breaking and noise.} For a generic small perturbation of the ten-mode couplings, the exact ground-state graph should resolve into isolated minima and saddles. The open arcs are normally attracting, but near binary vertices the quartic \eqref{eq:quartic} requires singular scaling. Projecting a perturbation onto a circle gives an explicit effective potential; matching it to the junction quartic can yield a finite graph reduction. Under small isotropic phase noise one can ask for diffusion along the equal-length arcs and the correct junction transmission conditions. The vanishing transverse rates mean a naive uniformly normally-hyperbolic graph diffusion is not justified. This is a promising next dynamical problem, not a proved stochastic limit.
++\textbf{III. Add weak symmetry breaking and noise.} For a generic small perturbation of the ten-mode couplings, the exact ground-state graph should resolve into isolated minima and saddles. The open arcs are normally attracting, but near binary vertices the quartic \eqref{eq:quartic} requires singular scaling. Projecting a perturbation onto a circle gives an explicit effective potential; matching it to the junction quartic can yield a finite graph reduction. Under small isotropic phase noise one can ask for diffusion along the equal-length arcs and the correct junction transmission conditions. The vanishing transverse rates mean a naive uniformly normally-hyperbolic graph diffusion is not justified. The subsequent Packet V resolves the stationary mass and capacitary conductance asymptotics, but does not prove the full diffusion-to-chain limit. The generic fixed perturbation and its full bifurcation classification remain open.
+ 
+ \textbf{IV. The all-order excess theory.} Theorem \ref{thm:strata} determines the reduced support arrangement, and Theorem \ref{thm:local} gives its first normal multiplicity when the cone test succeeds. Failures of the cone test encode higher-order resonances. The long-term question is whether all Segre numbers can be expressed in terms of cut spectra, compatible kernel matroids and a finite collection of local resonance data. Pure rank data need not determine nonlinear normal multiplicities; establishing the minimal additional information is itself a research problem.
+ 
+@@ -450,5 +452,7 @@
+ \bibitem{aluffi} P. Aluffi, Multidegrees of monomial rational maps, Publ. RIMS 51 (2015), 635--654, \url{https://arxiv.org/abs/1308.4152}. The general base-scheme/multidegree relation precedes the monomial specialization.
+ \bibitem{paley} R. E. A. C. Paley, On orthogonal matrices, J. Math. Phys. 12 (1933), 311--320. See also C. Godsil's notes on real equiangular lines and Paley graphs, \url{https://www.math.uwaterloo.ca/~cgodsil/pdfs/bigGeom.pdf}.
+ \bibitem{autumn} Methodological leads (not mathematical inputs): \url{https://github.com/openai/math}; \url{https://github.com/anthropics/formal-math}; L. Alp\"oge, \url{https://alpo.ge/}. Packet III records the selective scan of November--December 2026 announcements and its evidence limitations.
++\bibitem{halmos} P. R. Halmos, Two subspaces, Trans. Amer. Math. Soc. 144 (1969), 381--389.
++\bibitem{bs} A. B\"ottcher and I. M. Spitkovsky, A gentle guide to the basics of two projections theory, \url{https://doi.org/10.1016/j.laa.2009.11.002}.
+ \end{thebibliography}
+ \end{document}

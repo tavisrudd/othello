@@ -1,0 +1,3 @@
+group 60
+orbits 11
+EmptySet

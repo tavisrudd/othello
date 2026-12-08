@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,font=\small,box/.style={draw=navy!40,rounded corners=3pt,minimum height=.8cm,text width=3.45cm,align=center,inner sep=4pt}]
+\node[box,draw=rust] (x) at (0,0){Transcribed formula\\$\widehat x$};
+\node[box] (p) at (-2.55,-1.35){Manuscript};
+\node[box] (v) at (2.55,-1.35){Checker};
+\node[box] (a) at (0,-2.7){Agreement};
+\draw[->,rust,thick] (x)--(p);\draw[->,rust,thick] (x)--(v);\draw[->,navy] (p)--(a);\draw[->,navy] (v)--(a);
+\node[box,draw=teal] (s) at (7.15,0){Separate review};
+\node[box,draw=teal] (r) at (7.15,-1.35){Return to cited source};
+\node[box,draw=teal] (c) at (7.15,-2.7){Correct both artifacts\\and add regression};
+\draw[->,teal,thick] (s)--(r);\draw[->,teal,thick] (r)--(c);\draw[->,teal,dashed] (r.west)--(v.east);
+\end{tikzpicture}

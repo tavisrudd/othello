@@ -1,0 +1,15 @@
+record	timestamp	kind	revision_or_tag	description	relation_to_deposit
+monorepo_commit	2026-12-04T02:09:39-07:00	verification/control	cf031f0f76c153da9e31b58434e13527918e4aac	Replay remaining controls and complete sums at 653	unknown: same publication date
+monorepo_commit	2026-12-04T08:32:19-07:00	substantive theorem	f573cda5d5e9ff9df58769b2d7d4d3d64501b6f2	Proves discrete seven-primary quotient vanishing and specifies fixed-prime comparisons	unknown: same publication date
+monorepo_commit	2026-12-04T09:38:34-07:00	substantive exposition/proof	e788783c8bc2b58fbf10bf6afe722c8699be282d	Exposes fixed-level packet reconstruction and integral comparison maps	unknown: same publication date
+monorepo_commit	2026-12-04T19:19:08-07:00	substantive scope/related claim	018eae5fb6a008fdcb4566771c391f71c3cb5392	Adds citation and section on conditional height calculation for leading coefficient	unknown: same publication date
+monorepo_commit	2026-12-05T20:27:51-07:00	disclosure metadata	77b0a907e6a9ce34e0ab8803cddc4bc772cea7fd	Adds AI assistance section to README; commit stat shows no PDF change	after recorded publication day; public-version effect unknown
+monorepo_commit	2026-12-07T15:50:53-07:00	release metadata	703b749929fe2ff869ce447302778c7b059df099	Adds originally published DOI/date to README	metadata only
+monorepo_commit	2026-12-08T10:48:23-07:00	release metadata	d5b84c26f52ee67de47ef953a24bb076aea93918	Adds verified v1 Zenodo metadata and publication dates	metadata only
+monorepo_commit	2026-12-08T10:51:19-07:00	release metadata	6e0b5efd92d500398befab158b1ac5823cb60a0e	Cleans up additive v1 DOI lines	metadata only
+mirror_tag	2026-12-03T16:04:45-07:00	v0.1.0	fd503c10e9050f124e6ef7cc36e9d166d6564ad8	Initial manuscript, supplement and replay instructions	before recorded publication date
+mirror_tag	2026-12-03T16:11:07-07:00	v0.2.0	d1ced5d39ed9de99355a3cc4ab7161eb5399e185	Adds Zenodo DOI to README	before recorded publication date
+mirror_tag	2026-12-03T19:16:33-07:00	v0.3.0	9e05e8596a1089bd90cf22f8313497c9b827afbd	Substantive revision: lattice enumeration, Euler-product bounds, conditional order-two remark and review fixes	before recorded publication date
+mirror_tag	2026-12-04T07:19:42-07:00	v0.4.0	c443cc2e4bddf6733335be27aeb95a4b2262c121	Adds archived two-trace evaluation at 71	unknown: same publication date
+mirror_tag	2026-12-04T09:49:00-07:00	v0.5.0	7987b1a2e9e192858b36732c8b2a074f7fae362f	Seven-primary normalization and expanded fixed-prime comparisons	unknown: same publication date
+mirror_tag	2026-12-04T19:20:41-07:00	v0.6.0	0fb7435d5fd4ec66cf192887230657c020f235b7	Adds conditional leading-term discussion	unknown: same publication date

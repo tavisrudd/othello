@@ -1,0 +1,113 @@
+LITERATURE AUDIT — 2026-12-08, Vancouver (tool timestamps UTC)
+Verbatim search strings and open/find requests from this audit, in batch order.
+Batches use public web search. No authenticated MathSciNet, zbMATH, Web of Science, Scopus, or Google Scholar citation index. Search is not a proof of absence. Earlier packets' historical search transcripts are not available in the current context. This file logs this audit, not reconstructed guesses about past searches.
+Refs and read depths appear in sources.md. Result batches may pool queries, so individual hits cannot reliably be assigned to a single query. Response-length settings affect returned excerpt length; no hidden full text was assumed read.
+
+B01 fast
+signed Kuramoto conference matrix icosahedron six oscillators dodecahedral equilibria frustrated XY model
+icosahedron six equiangular lines signed complete graph XY spin ground state 20 minima conference matrix
+Paley conference matrix order 10 rook graph XY model ground state degeneracy spin
+Kuramoto equilibrium counting complete graph reciprocal variety binomial 2n-2 n-1 Chen Davis Mehta atypical solutions
+Burer Monteiro rank n/2 no spurious local minima elliptope conference matrix Boumal
+Kuramoto complete graph synchronization time Gumbel random initial phases Watanabe Strogatz hitting time
+
+B02 fast
+conference matrix "ground state" spin model XY Paley equiangular signed
+"Kuramoto" "conference matrix" oscillators
+"Kuramoto" "dodecahedral" equilibrium six signed
+"Kuramoto" "Paley" graph synchronization signed
+classical spin systems ground state variety Schmidt Heisenberg additional degeneracy equation elliptic
+unit modulus vectors real subspace equiangular tight frame constant modulus flat vectors biunimodular
+Kuramoto synchronization time random initial conditions complete graph logarithmic n Gumbel
+Kuramoto winding numbers cycle space fixed point arcsin cycle flow certificate Delabays Jafarpour
+
+B03 fast
+Sinha Ghosh "Statistics of synchronization times" arxiv Gumbel identical Kuramoto
+Kuramoto "Gumbel" synchronization time Sinha Ghosh 2023 finite size
+Kuramoto cycle flows winding numbers contraction cutset projection Jafarpour Delabays Bullo
+Kuramoto "winding" "contraction" cycle projection flow network Jafarpour
+classical Heisenberg spin systems Schmidt "icosahedron" six spins equiangular
+classical spin "conference matrix" ground state
+"spin" "Paley" "conference" Heisenberg ground states
+"unimodular" "Paley" conference eigenvector flat binary
+
+B04 open/find
+open|turn316300search7
+find|turn316300search7|Gumbel
+find|turn316300search7|identical
+open|https://arxiv.org/html/2210.00784
+open|https://arxiv.org/html/1901.11189
+open|https://arxiv.org/html/1804.02008
+
+B05 find
+find|turn800011view3|face
+find|turn800011view3|2p
+find|turn800011view2|contraction mapping
+find|turn800011view1|balancing
+find|turn800011view1|complete graph
+
+B06 open
+open|https://github.com/tavisrudd/conference-cut-spectra
+open|https://raw.githubusercontent.com/tavisrudd/math-papers-summary/refs/heads/main/ABSTRACTS.md
+open|https://github.com/openai/math
+open|https://github.com/anthropics/formal-math
+open|https://alpo.ge/
+
+B07 slow
+"conference matrix" "spin" "ground state" classical signed spin
+"conference matrix" Kuramoto
+"conference matrix" "XY" model optimization
+"Paley" "ground states" classical spin Heisenberg
+Kuramoto signed graph complete six oscillators frustrated phase equilibrium dodecahedron
+six equiangular lines rank two optimization icosahedral frame l1 norm complex
+
+B08 open
+open|turn800011view3|302
+open|turn800011view3|584
+open|turn800011view2|622
+open|turn800011view1|307
+open|https://arxiv.org/html/2210.12788
+open|https://arxiv.org/html/2301.09543
+
+B09 open/find
+open|turn800011view3|335
+open|turn800011view3|605
+find|turn691921view4|0.0816
+find|turn691921view4|signed
+find|turn691921view5|equiangular tight
+open|https://arxiv.org/html/2610.21271
+open|https://arxiv.org/html/2611.40684
+open|https://arxiv.org/html/2612.02130
+open|https://hexagonmath.org/2612.00700v1
+open|https://arxiv.org/abs/2610.09135
+
+B10 fast
+Halmos two subspaces cosine sine decomposition projection spectral pencil two projections
+Li Tam extreme correlation matrices rank one projectors 1994
+Magsino Mixon Parshall Paley equiangular tight frame random subensembles Kesten McKay moments
+Lerman Shi group synchronization cycle consistency triangle holonomy stability
+Kuramoto equilibrium equations reciprocal variety Baillieul Byrnes complete graph algebraic geometry
+Paley square graph affine net row column eigenspaces conference matrix
+Et-Taoui complex Hermitian conference matrices order six parametric family
+Kuramoto complete graph Möbius Watanabe Strogatz Marvel Mirollo random synchronization time
+
+B11 find + fast
+find|turn244010view0|Abstract
+find|turn244010view2|mutually unbiased
+find|turn244010view3|Mathematics
+find|turn244010view4|December
+find|turn695962view2|blow-up
+find|turn695962view3|0.717
+find|turn695962view4|global
+Levent Alpoge December 7 2026 statements abc Vojta Riemann hypothesis November announcement
+Paley conference matrix order ten XY spin ground states rook graph phase synchronization doubled complete graph
+Et-Taoui Hermitian conference matrices order 6 classification complex parametric equiangular tight frames
+
+B12 open
+open|turn520804view0|192
+open|turn244010view1|42
+open|turn244010view2|205
+open|turn244010view3|204
+open|turn244010view4|62
+open|turn520804view4|250
+open|turn520804view6|43

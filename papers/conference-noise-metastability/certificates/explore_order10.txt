@@ -1,0 +1,5 @@
+Energy counts, rounded to 6 digits: Counter({np.float64(-15.0): 1000})
+Max absolute deviation from -15: 6.283489284442112e-10
+Max gradient norm: 2.155055463310494e-06
+Reported successful optimizations: 1000
+Exploratory only: cannot rule out other local minima.

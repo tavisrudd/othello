@@ -1,0 +1,458 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.83in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,xcolor,hyperref,fancyhdr}
+\definecolor{navy}{HTML}{193C52}\definecolor{teal}{HTML}{156B70}\definecolor{gold}{HTML}{BA7D36}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={When an energy landscape becomes a graph}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{navy} WHEN AN ENERGY LANDSCAPE BECOMES A GRAPH}\fancyhead[R]{\small\sffamily\color{navy} RESEARCH / 04}\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{problem}[theorem]{Problem}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Pp}{\mathbb P}\newcommand{\one}{\mathbf 1}\newcommand{\supp}{\operatorname{supp}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\E}{\mathcal E}\newcommand{\T}{\mathbb T}\newcommand{\Q}{\mathcal Q}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\color{teal} RESEARCH DEVELOPMENT PACKET 04 \hfill DECEMBER 8, 2026}\par\vspace{.28in}
+{\color{navy}\fontsize{29}{33}\selectfont\bfseries When an energy landscape\\becomes a graph\par}
+\vspace{.13in}
+{\large Six and ten frustrated oscillators, spectral cuts, and the equilibria that escape to infinity\par}
+\vspace{.17in}
+{\small Prepared for Tavis Rudd \;|\; Working manuscript for discussion, not a priority or refereeing claim.}\par
+\vspace{.15in}\hrule\vspace{.17in}
+\begin{center}\includegraphics[width=.94\linewidth]{figures/landscapes.pdf}\end{center}
+\textbf{Abstract.} A signed network with a two-point linear spectrum can have a surprisingly rich nonlinear landscape. The six-vertex real conference network has twenty isolated ground states, connected through thirty saddles in a dodecahedron. We prove that the next Paley conference network, of order ten, has an entirely different ground-state geometry: fifteen circles meeting at six binary configurations, a doubled complete graph. Its optical cut spectra determine the exact transverse relaxation rates along every circle. The junctions exhibit a quartic degeneracy governed by a sharp five-variable moment inequality, with an explicit algebraically slow trajectory. For every odd prime power $r$, Paley networks of order $r^2+1$ contain ground-state spaces of closed equilateral polygons. To connect these real phenomena with complex equilibrium enumeration, we develop a support-stratified reciprocal compactification and a local excess-multiplicity criterion. At order ten the boundary has 330 irreducible surfaces; its leading Segre correction is 1860, giving an upper bound of 43,250 isolated complex equilibria at any fixed torque, below the generic complete-graph bound 48,620. All finite rank and cone checks are exact. The remaining two Segre numbers and the full order-ten critical landscape are open.
+\vfill
+{\small\color{navy}\textbf{The idea in one sentence.} Light transmission through a cut, the rate at which an oscillator network returns to a ground-state circle, and the algebraic degeneracies at infinity are three manifestations of the same rectangular conference block.}
+\newpage
+\section*{Consolidated reading edition (8 December 2026)}
+The red-team audit reproduced the exact order-ten rank and cone checks, with an independent rank enumeration modulo 59. The cut-to-Hessian identity uses classical two-projection/CS block algebra \cite{halmos,bs}. The contribution under consideration is the conference-network application, not the matrix decomposition or standard intersection-theoretic machinery. The real ground-state classification is not a complete equilibrium classification. The exact leading Segre correction does not determine the two remaining Segre numbers. Packet V subsequently proves Gibbs concentration, a capacity limit and a specified capacitary mean hitting-time law; general stochastic process convergence is still open. All conclusions remain subject to independent specialist review.
+\section{The experiment that becomes a theorem}
+Take a real symmetric conference matrix $C$ of order $n$:
+\[
+ C_{ii}=0,\qquad C_{ij}\in\{\pm1\}\ (i\ne j),\qquad C^2=\ell^2 I,\qquad \ell=\sqrt{n-1}.
+\]
+Let $z_i=e^{i\theta_i}$. With unnormalized coupling, the energy and its gradient descent on phases are
+\begin{equation}\label{eq:energy}
+ E(\theta)=-\tfrac12 z^*Cz,\qquad \dot\theta_i=\sum_j C_{ij}\sin(\theta_j-\theta_i).
+\end{equation}
+We divide out common rotation, so the state space is a flat $(n-1)$-torus. A diagonal sign switch conjugates $C$ and adds $0$ or $\pi$ to phases; a vertex permutation merely relabels oscillators. Both preserve the geometry and timescale of the dynamics.
+
+The spectral bound $E\ge -n\ell/2$ is attained precisely when $z\in V_+:=\ker(C-\ell I)$; its exact defect is
+\begin{equation}\label{eq:defect}
+ E+n\ell/2=\ell\|P_-z\|^2,\qquad P_-=(I-C/\ell)/2.
+\end{equation}
+Thus the real ground-state problem is an intersection of a complex linear space with the unit torus. That observation is useful only when the intersection can actually be understood. The six- and ten-vertex examples show two very different outcomes.
+
+\begin{center}\begin{tabular}{@{}p{.29\linewidth}p{.29\linewidth}p{.32\linewidth}@{}}\toprule
+&\textbf{Order 6}&\textbf{Order 10 (Paley)}\\\midrule
+Spectral energy bound &$-3\sqrt5$ &$-15$\\
+Actual minimum &$-6$ &$-15$\\
+Ground-state geometry &20 isolated points &15 intersecting circles\\
+Binary ground states &0 &6\\
+Lowest connection energy &$-\sqrt{13+16\sqrt2}$ &$-15$\\
+Ground-state or passage graph &Dodecahedral transition graph &Doubled $K_6$ ground-state graph\\
+Complex enumeration &192 torus roots &Positive-dimensional equilibrium locus\\\bottomrule
+\end{tabular}\end{center}
+The order-six claims are audited in Section \ref{sec:six}; the order-ten results are proved below. The two graphs in the opening figure are combinatorial drawings, not embeddings of the phase tori. In the first, edges cross an energy barrier; in the second, edges are themselves zero-defect equilibria. This distinction is essential.
+
+A square value of $n-1$ is necessary for a binary spectral ground state: a sign eigenvector has integral local fields, so its eigenvalue $\ell$ must be integral. It is not a general sufficient condition for an arbitrary conference matrix. We prove sufficiency for the square-order Paley family in Section \ref{sec:paley}.
+
+The central questions are therefore not merely how many equilibria there are, but how continuous ground-state sets appear, how rapidly trajectories approach them, and how these structures register in the optical exchange spectrum studied in \cite{rudd}.
+\section{The cut spectrum is a relaxation spectrum}\label{sec:bridge}
+\begin{theorem}[Binary circles and transverse relaxation]\label{thm:bridge}
+Suppose $s,t\in\{\pm1\}^n$ satisfy $Cs=\ell s$ and $Ct=\ell t$, with $s\ne\pm t$. Then
+\begin{equation}\label{eq:circle}
+ z(\tau)=s\cos\tau+i t\sin\tau,\qquad \tau\in\R/\pi\mathbb Z,
+\end{equation}
+is a circle of ground states modulo common rotation. Put $D_s=\diag(s)$ and switch to $\widehat C=D_sCD_s$. Let $S=\{i:s_i=t_i\}$ and $T=S^c$, with
+\[
+ \widehat C=\begin{pmatrix}A&R\\R^\top&B\end{pmatrix}.
+\]
+Let $h_1,\dots,h_k$ be the positive eigenvalues, with multiplicity, of the normalized squared exchange matrix $H=RR^\top/\ell^2$. The full phase Hessian along \eqref{eq:circle}, including rotation, has spectrum
+\begin{equation}\label{eq:rates}
+ \boxed{\quad \ell\bigl(1\pm\sqrt{1-h_j\sin^2(2\tau)}\bigr),\quad j=1,\dots,k,\quad}
+\end{equation}
+together with $0$ and $2\ell$, each with multiplicity $n/2-k$. At $\tau\notin(\pi/2)\mathbb Z$ its nullity after rotation is $n/2-k-1$.
+\end{theorem}
+\begin{proof}
+The coordinates of $z(\tau)$ have unit modulus since the two terms are in quadrature, and $Cz=\ell z$. After switching, $z_i=e^{i\tau}$ on $S$ and $e^{-i\tau}$ on $T$. The Hessian at a spectral ground state is $L=\ell I-W$, where $W_{ij}=\widehat C_{ij}\operatorname{Re}(\bar z_i z_j)$. Thus
+\[
+ W=\begin{pmatrix}A&cR\\cR^\top&B\end{pmatrix},\qquad c=\cos(2\tau).
+\]
+The conference identity gives $A^2+RR^\top=\ell^2I$, $B^2+R^\top R=\ell^2I$, and $AR=-RB$. On each eigenspace of $RR^\top$ with eigenvalue $\sigma^2>0$, diagonalize the symmetric $A$. For a unit eigenvector $u$ with $Au=a u$, put $v=R^\top u/\sigma$. Then $Bv=-a v$, and the corresponding two-dimensional block of $W$ is
+\[
+ \begin{pmatrix}a&c\sigma\\c\sigma&-a\end{pmatrix},\qquad a^2+\sigma^2=\ell^2.
+\]
+Its two eigenvalues are $\pm\ell\sqrt{1-h\sin^2(2\tau)}$, where $h=\sigma^2/\ell^2$. The uncoupled kernels of $R^\top$ and $R$ carry eigenvalues $\pm\ell$ unchanged. They occur equally often because $\tr C=0$ and every coupled block has trace zero. Subtracting from $\ell I$ proves the formula. The parametrization is injective modulo $\pi$ because both agreement and disagreement sets are nonempty.
+\end{proof}
+The singular values are unchanged by switching, so this is exactly the cut-exchange spectrum of the original conference matrix, including for unbalanced cuts. In the balanced optical case of \cite{rudd}, $H=I-A^2/\ell^2$ is precisely the normalized sector matrix.
+
+\begin{corollary}[A dynamical inverse measurement]
+At a known nonbinary $\tau$, each paired rate $\lambda$ gives
+\[
+ h=\frac{\lambda(2\ell-\lambda)}{\ell^2\sin^2(2\tau)}.
+\]
+Hence the positive exchange spectrum is recoverable from the relaxation spectrum (count paired multiplicities once). If the cut size is known, its zero multiplicity is recovered too.
+\end{corollary}
+The formula says more than spectral expansion controls some bound on convergence. In this family, an optical observable is exactly the restoring-rate spectrum. At the binary endpoints, all the lower paired rates collapse; the question becomes nonlinear, not spectral.
+\section{Ten oscillators: six hidden directions}\label{sec:ten}
+Index the ten vertices by an apex $0$ and a $3\times3$ array $(i,j)\in\{1,2,3\}^2$. Connect the apex positively to every cell. Between distinct cells use $+1$ if they share a row or a column and $-1$ otherwise. The diagonal is zero. This is the real Paley matrix over $\mathbb F_9$, since in the representation $\mathbb F_3[i]$ the nonzero squares lie along the two coordinate directions. The following direct calculation avoids dependence on any finite-field classification theorem.
+
+For an array $f$, write $\mu=\frac19\sum f_{ij}$. The principal $9\times9$ block has eigenvalue zero on constants, $+3$ on the four mean-zero row and column modes, and $-3$ on the four modes with all row and column sums zero. Indeed its matrix is $2A_{\rm rook}-J+I$, where $A_{\rm rook}$ is the adjacency of the rook graph. Including the apex yields $C^2=9I$ and
+\begin{equation}\label{eq:additive}
+ V_+=\{(z_0,f): f_{ij}=a_i+b_j,\ z_0=3\mu\}.
+\end{equation}
+In particular $\dim_\C V_+=5$. The equation $z_0=3\mu$ is as important as additivity: it couples the hidden array to the tenth oscillator.
+
+For each row $i$ define a binary vector $r_i$ with apex $1$, entries $-1$ on that row, $+1$ elsewhere. Define $c_j$ similarly for columns. All six are in $V_+$. Orient the six vectors as
+\[
+ (s_1,\ldots,s_6)=(r_1,r_2,r_3,-c_1,-c_2,-c_3),\qquad V=(s_1\ \cdots\ s_6).
+\]
+Directly from the overlaps of rows and columns,
+\begin{equation}\label{eq:simplex}
+ V^\top V=12I_6-2J_6,\qquad V\one=0,\qquad P_+=VV^\top/12.
+\end{equation}
+These are the vertices of a regular simplex in a five-dimensional real eigenspace. The ten rows of $V$ are the ten balanced $3+3$ partitions of the six indices, represented by one choice of sign per partition. Consequently every permutation of the six hidden indices induces a signed permutation of the ten visible vertices, preserving $P_+$ and $C=3(2P_+-I)$. This gives an explicit $S_6$ symmetry, and in particular all fifteen unordered pairs of binary ground-state candidates are equivalent.
+\subsection{A rectangle lemma and the complete real classification}
+\begin{lemma}[Inscribed additive arrays]\label{lem:rectangle}
+If $f_{ij}=a_i+b_j$ is an array of complex numbers all of modulus one, then either one of the two lists is constant, or each list has exactly two distinct values. In the latter case the four distinct array entries are the corners of a nondegenerate rectangle centered at zero. After a common rotation, they can be written $\pm A\pm iB$ with $A,B>0$ and $A^2+B^2=1$.
+\end{lemma}
+\begin{proof}
+A mixed second difference of $|a_i+b_j|^2$ gives $\operatorname{Re}((a_i-a_{i'})\overline{(b_j-b_{j'})})=0$ for every choice of indices. If both lists vary, their real difference spans are orthogonal nonzero subspaces of the plane and hence lines. On any fixed column, the possible values lie on a line intersecting the unit circle in at most two points. The same holds for rows. Four points of the resulting rectangle lie on the unit circle, so its center is the circle center. This proves the claim.
+\end{proof}
+\begin{theorem}[A doubled complete graph of ground states]\label{thm:ground}
+For the order-ten matrix, the complete set of ground states modulo rotation is
+\[
+ \mathcal M=\bigcup_{1\le i<j\le6}\{[s_i\cos\tau+i s_j\sin\tau]:\tau\in\R/\pi\mathbb Z\}.
+\]
+It consists of fifteen circles, meeting only at the six binary points $[s_i]$. Each pair of distinct binary points lies on exactly one circle. As a graph $\mathcal M$ has six vertices, thirty edges (two per pair), degree ten at each vertex and first Betti number $25$. The minimum energy is $-15$.
+\end{theorem}
+\begin{proof}
+The vectors $s_i$ attain the spectral bound, and \eqref{eq:circle} shows every indicated circle attains it. Conversely let a ground state satisfy \eqref{eq:additive}, with apex normalized to $1$.
+
+If the array is row-constant, its three row values $u,v,w$ have modulus one and sum to $1$. Because their reciprocals are their conjugates, $(u+v+w)(1/u+1/v+1/w)=1$. The identity
+\begin{equation}\label{eq:opposites}
+ (u+v+w)(1/u+1/v+1/w)-1=\frac{(u+v)(v+w)(w+u)}{uvw}
+\end{equation}
+forces an opposite pair, while the third value is $1$. Such a vector lies in the complex span of the two corresponding row sign vectors. The coefficients have squared moduli summing to one and are in quadrature: indeed the values on the agreement and disagreement sets have modulus one, so $|\alpha\pm\beta|=1$. Up to common rotation it is on their circle. The column-constant case is identical.
+
+If both lists vary, Lemma \ref{lem:rectangle} shows $f_{ij}=A\epsilon_i+iB\eta_j$ after a common rotation, with signs $\epsilon_i,\eta_j$ each taking two values. Each three-sign sum is $\pm1$. The apex is then $A\sum\epsilon_i+iB\sum\eta_j$, also of unit modulus. This vector is exactly the quadrature combination of one row and one column binary eigenvector, allowing their signs to change. This exhausts all cases.
+
+By \eqref{eq:simplex}, any five of the six $s_i$ are linearly independent. Spans of distinct pairs intersect only at their common vertex, if any. Each projective circle has two arcs between its two binary points. The union is connected, so its first Betti number is $30-6+1=25$.
+\end{proof}
+This proof separates the two pieces of the phenomenon: the matrix produces an additive array, and circle geometry forces two-valued directions. No polynomial solver is required for the real classification. The corresponding maximum of $z^*Cz$ is exactly $30$; unlike order six there is no rank-one or planar energy gap.
+\subsection{A complex line arrangement behind the circles}
+The same structure survives complexification. Let $\mathcal Z_+$ be the reduced closed subset of $\Pp(V_+)\times\Pp(V_+)$ satisfying $z_iw_i=z_0w_0$ for all $i$ (indices include the apex). We do not assume that the defining ideal is reduced.
+\begin{proposition}[The spectral equilibrium curve]\label{prop:complex}
+The reduced set $\mathcal Z_+$ is the union of the fifteen projective lines parametrized in the product by
+\begin{equation}\label{eq:complexline}
+ [\alpha:\beta]\longmapsto ([\alpha s_i+\beta s_j],[\alpha s_i-\beta s_j]),\quad i<j.
+\end{equation}
+Each has bidegree $(1,1)$. The reciprocal-torus part has two punctures on each line, at $\alpha=\pm\beta$; the compact spectral locus has exactly thirty boundary points. The fifteen lines meet at the six binary points. Its projection onto the first factor is the complete secant-line arrangement of a projective frame in $\Pp^4$.
+\end{proposition}
+\begin{proof}
+Inside the reciprocal torus, $z_0=w_0=1$ and $w_i=1/z_i$. If the array $z$ is row- or column-constant, \eqref{eq:opposites} applies algebraically. Otherwise the arrays $a_i+b_j$ and $1/(a_i+b_j)$ must both be additive. For distinct values $a,a'$ and $b,b'$, the mixed difference of the reciprocals has numerator, up to sign,
+\[
+ (a-a')(b-b')(a+a'+b+b').
+\]
+Thus each list takes at most two values and their centers sum to zero. The array has values $\pm A\pm B$, with $A,B\ne0$ and $A\ne\pm B$. Each three-sign sum is $\pm1$, so the apex relation gives exactly the linear combination in \eqref{eq:complexline}; the reciprocal is its indicated partner projectively. This proves the interior claim.
+
+At a boundary point the supports of $z,w$ are disjoint. Any nonzero eigenvector supported on $k$ indices must have $3\le k-1$ by the row-sum bound on the principal submatrix. Thus both supports have size at least four and one has size at most five. In fact no vector of $V_+$ has exactly five nonzero coordinates. A one-direction array has cell support divisible by three, so cannot have total support five. If both lists vary, five zero cells can occur only with matched $2+1$ multiplicities, giving four nonzero cells with two opposite values each and hence zero apex. This excludes five-support with nonzero apex. For zero apex and five nonzero cells there would be exactly four zeros. If either list has three distinct values there are at most three zeros. With $2+1$ multiplicities in both lists, four zeros arise either from a single $2\times2$ matched block, or from matching the $2\times1$ and $1\times2$ blocks. In the first case the remaining values are $d,e,d+e$ with multiplicities $2,2,1$; their sum can vanish only when $d+e=0$, adding a fifth zero. In the second case the remaining values are opposite with multiplicities $4,1$, so their sum is nonzero. This excludes five-support with zero apex too. One of the two boundary supports must therefore have size four.
+
+A vector of $V_+$ supported on four coordinates is, projectively, one of fifteen possibilities. To see this, if the apex is nonzero the array has three nonzero cells; an additive array with both lists varying has at most five zero cells (the greatest matching multiplicity is $2\cdot2+1\cdot1$). Thus it is constant along one direction and nonzero on only one row or column, yielding six possibilities. If the apex is zero, exactly five cells vanish; both lists vary and the zero count forces matched multiplicities $2+1$ in each list. The remaining two pairs of cells have opposite nonzero values, yielding nine possibilities. These are the four-support halves of the fifteen pairs of signs.
+
+For a four-support eigenvector the principal matrix $A$ has eigenvalue $3$; equality in the triangle inequality at a coordinate of maximum modulus forces it to be a switched $K_4$ matrix. Its spectrum is $3,-1,-1,-1$. For the complementary six indices, the cross block $R$ has rank three and $RR^\top$ has positive eigenvalues $8,8,8$. The relation $AR=-RB$ gives eigenvalue $+1$ three times on $\operatorname{im} R^\top$; on its orthogonal complement the eigenvalues of $B$ are $\pm3$. Trace zero forces one $+3$ and two $-3$. Thus the complementary supported $+3$ eigenspace is one-dimensional and its vector has all six coordinates nonzero, as is witnessed by the other half of the associated sign pair. No two four-support $+3$ eigenvectors have disjoint supports. The only possibilities are the thirty ordered endpoints in \eqref{eq:complexline}. This proves the reduced-set assertion.
+\end{proof}
+As a small algebraic-geometric dividend, the projection of this reduced curve has degree $15$, and its degree in the Segre embedding of the product is $30$. Its arithmetic genus is $16$. Indeed at a binary point the five incident lines have tangent directions in general linear position in $\Pp^3$; the Hilbert function of the five directions is $1,4,5,5,\ldots$. (A quadratic separates any direction from the other four by a product of two linear forms.) The normalization defect is therefore $(5-1)+(5-4)=5$ at each of the six points. The normalization is fifteen copies of $\Pp^1$, so $p_a=30-15+1=16$. This is a claim about the reduced curve, not the full equilibrium scheme. It exhibits a concrete projective-frame geometry linked to the $S_6$ symmetries in the conference portfolio.
+\section{How the ten-oscillator graph attracts}\label{sec:local}
+\subsection{Exact rates on each open arc}
+Every pair of binary vertices is equivalent by the $S_6$ action. For example, switch by a row sign vector and take a second row sign. The smaller of the agreement and disagreement sets has four vertices, and its principal block is a switched $K_4$. Hence the positive exchange eigenvalues are $8/9$ with multiplicity three, as also checked for all fifteen pairs by the accompanying script. Theorem \ref{thm:bridge} gives the full Hessian
+\begin{equation}\label{eq:tenrates}
+ \begin{aligned}
+ &0\quad(2),\quad 6\quad(2),\\
+ &3\left(1-\sqrt{1-\tfrac89\sin^2(2\tau)}\right)\quad(3),\\
+ &3\left(1+\sqrt{1-\tfrac89\sin^2(2\tau)}\right)\quad(3).
+ \end{aligned}
+\end{equation}
+At nonbinary points exactly one zero mode remains after quotienting rotation; it is the circle tangent. Thus every compact subarc away from the junctions is a normally attracting manifold of equilibria. In a sufficiently small neighborhood trajectories converge to a nearby point on the circle, exponentially in the transverse directions, with asymptotic linear rates given by \eqref{eq:tenrates}. This follows from the standard local stable-foliation theorem (or local coordinates and a uniformly positive normal Hessian). No assertion about attraction from all initial conditions is needed.
+\begin{center}\includegraphics[width=.84\linewidth]{figures/relaxation.pdf}\end{center}
+At the center of an arc ($\tau=\pi/4$), the slowest transverse rate is $2$. Near a binary endpoint it behaves as $(16/3)\tau^2+O(\tau^4)$. The arc length in the flat quotient metric is also exact: the tangent has squared norm $10-(-2)^2/10=48/5$, and an arc has length $\pi\sqrt{12/5}$. Every arc has the same length. The intrinsic path metric on the ground-state graph is not the ambient torus distance.
+\subsection{At a junction the quadratic restoring force disappears}
+Switch at a binary ground state $s_1$ so it becomes $\one$. Since each balanced triple partition may be oriented to contain index 1, the ten visible coordinates can be indexed by the unordered pairs $ij$ of the other five indices. Let $M$ be the unsigned $10\times5$ incidence matrix of the edges of $K_5$ (each row has two ones). The switched positive eigenspace is $\operatorname{im}M$: the other five sign vectors become $2M_{\cdot i}-\one$, whose span contains $\one$. In particular
+\[
+ M^\top M=3I+J,\qquad P_-=I-M(3I+J)^{-1}M^\top.
+\]
+Write small horizontal phases as $\theta=x+y$ with $x=Mu$, $\sum_i u_i=0$, and $y\in V_-$. The Hessian has eigenvalue $6$ on the five fast modes $y$ and zero on the four center modes $x$. Minimize over $y$ locally. The implicit function theorem gives a unique smooth local minimizing graph $y=y(x)=O(\|x\|^3)$: there is no cubic term in the energy, which is even in phases. Formula \eqref{eq:defect} gives the following effective energy.
+\begin{theorem}[The junction quartic]\label{thm:quartic}
+The effective energy near a binary vertex is
+\begin{equation}\label{eq:quartic}
+ E_{\rm eff}(u)+15=\Q(u)+O(\|u\|^6),\qquad
+ \boxed{\Q(u)=\frac{13(\sum u_i^2)^2-20\sum u_i^4}{8}},\quad \sum u_i=0.
+\end{equation}
+The quartic is nonnegative, and its zero set is exactly the five lines obtained by permuting $(4,-1,-1,-1,-1)$. These are the five circle tangents. In particular the sharp inequality $\sum u_i^4\le(13/20)(\sum u_i^2)^2$ holds on the zero-sum hyperplane in $\R^5$, with the stated equality cases.
+\end{theorem}
+\begin{proof}
+From $P_-e^{i(x+y)}=iy-\tfrac12P_-(x^{\circ2})+O(\|x\|^3)$, the quartic after eliminating the fast modes is $\frac34\|P_-x^{\circ2}\|^2$. The omitted energy terms are of order six because the minimizing graph is odd and the energy even. Put $p_k=\sum u_i^k$ and $b_{ij}=u_i u_j$. Then $x^{\circ2}=M(u^{\circ2})+2b$, $\|b\|^2=(p_2^2-p_4)/2$, and $M^\top b=-u^{\circ2}$. Since $(3I+J)^{-1}=\frac13I-\frac1{24}J$,
+\[
+ \Q=3\|P_-b\|^2=3\left(\frac{p_2^2-p_4}{2}-\frac{p_4}{3}+\frac{p_2^2}{24}\right).
+\]
+This is \eqref{eq:quartic}. Equality means $u_i u_j=v_i+v_j$ for some $v$ and all distinct $i,j$. For four distinct indices the mixed difference gives $(u_i-u_l)(u_j-u_k)=0$. If some pair of $u$'s differs, the remaining three must be equal. If both of the original values differed from the common value, two disjoint unequal pairs would contradict the same identity. Hence at most one value is exceptional. The zero-sum condition gives the five asserted lines; conversely each such line satisfies the additive condition. The five tangent vectors in phase coordinates are $M u$ with $u$ in these directions, since the switched binary vectors are $2M_{\cdot i}-\one$ modulo constants.
+\end{proof}
+The quartic vanishes exactly along the zero-energy rails and is positive in every other center direction. It explains why linearization at a binary vertex cannot predict the nearby relaxation. The inequality itself may be classical; the claim here is its exact occurrence as a junction normal form.
+\subsection{An explicit algebraic slowing law}
+The stabilizer of a binary vertex contains $S_5$ acting on the hidden indices. In the fixed-point subspace of $S_2\times S_3$ (two indices versus three), phases are constant on the three types of pair $AA,AB,BB$. After rotation this is a two-dimensional invariant torus locally. Its center direction is $x_*=M(3,3,-2,-2,-2)^\top$; the other direction is fast. The local center manifold theorem gives a one-dimensional invariant manifold tangent to $x_*$. Write its phases as $a x_*+y(a)$, with $y(a)=O(a^3)$; the absence of a quadratic vector-field term forces this order. We can choose the center manifold equivariant under phase conjugation, or use its Taylor expansion through degree four, determined uniquely in the stable direction.
+
+Here $\|x_*\|^2=90$ and $\Q(3,3,-2,-2,-2)=1875/2$. Projecting gradient descent onto the center line yields
+\[
+ \dot a=-\frac{4\Q(3,3,-2,-2,-2)}{90}a^3+O(a^5)
+       =-\frac{125}{3}a^3+O(a^5).
+\]
+For either sufficiently small nonzero sign of $a$, the trajectory tends to the binary junction, and integration of $(a^{-2})'$ gives
+\begin{equation}\label{eq:slowing}
+ |a(t)|\sim\sqrt{\frac{3}{250t}},\qquad \|\theta(t)\|\sim\frac{3\sqrt3}{5\sqrt t}.
+\end{equation}
+The second norm is the local horizontal Euclidean phase distance. These are particular symmetric trajectories, not an assertion of a generic basin law. They furnish an exact critical-slowing example in a network whose linear spectrum has only two values.
+\section{Square Paley orders: polygon spaces}\label{sec:paley}
+The ten-oscillator graph is the smallest example of a larger mechanism. Let $r$ be any odd prime power, $F=\mathbb F_{r^2}$ and $K=\mathbb F_r$. Define $C$ by an apex and the quadratic character $\chi$ of $F$ on the off-diagonal differences of $F$. The familiar Paley conference identity \cite{paley} follows from the quadratic character correlation sum: the full row dot products vanish for unequal rows, and each row has squared norm $r^2$. Here $\ell=r$.
+
+A direction is a one-dimensional $K$-subspace of $F$. All nonzero elements of $K$ are squares in $F$, so the character is constant on a direction. Exactly $(r+1)/2$ of the $r+1$ directions are square directions. For an affine line $L$ in a square direction, the $F\times F$ block $C_0$ satisfies
+\begin{equation}\label{eq:line}
+ C_0\one_L=r\one_L-\one.
+\end{equation}
+For a point on the line, the character sum is $r-1$. Off the line, after scaling by its square direction, it is a sum of the quadratic character of $K$ applied to an irreducible quadratic norm polynomial. Completing the square reduces to $\sum_{t\in K}\chi_K(t^2-d)=-1$ for $d\ne0$; counting $(t-y)(t+y)=d$ proves this in one line. Equation \eqref{eq:line} follows.
+
+Let $U_d$ be the mean-zero functions constant on each of the $r$ parallel lines of a square direction $d$. Two distinct directions have orthogonal mean-zero spaces because each pair of transverse lines meets in one point. Their total dimension is $(r+1)(r-1)/2=(r^2-1)/2$. Including the constant and the apex gives the full $+r$ eigenspace:
+\begin{equation}\label{eq:paleyspace}
+ f=\mu\one+\sum_{d\text{ square}} f_d,\quad f_d\in U_d,\qquad z_0=r\mu.
+\end{equation}
+\begin{theorem}[A family of polygon ground-state spaces]
+For each square direction the normalized ground states constant on its parallel lines are exactly
+\[
+ \mathcal P_r=\{(u_1,\ldots,u_r)\in(S^1)^r:\ \sum_{j=1}^r u_j=1\}.
+\]
+This is the space of closed oriented equilateral $(r+1)$-gons with one edge fixed, allowing self-intersections. Its noncollinear locus is smooth of dimension $r-2$. In particular the conference energy attains $-(r^2+1)r/2$, and there are at least
+\[
+ \frac{r+1}{2}\binom{r}{(r-1)/2}
+\]
+normalized binary spectral ground states. The spaces from distinct directions are disjoint.
+\end{theorem}
+\begin{proof}
+The formula for the apex in \eqref{eq:paleyspace} gives precisely $z_0=\sum u_j$, so the displayed condition with apex $1$ is necessary and sufficient. The differential of the sum of phases has rank two unless all phase vectors are collinear; there are noncollinear solutions, obtained using an opposite pair and the remaining signs with sum one. Binary solutions have $(r-1)/2$ minus signs, giving the count. A function constant along two transverse line families is constant on the grid, which would give an apex of modulus $r$, not $1$. Thus the direction spaces are disjoint.
+\end{proof}
+Moreover, for a ground state using at most two square directions, apply the rectangle lemma in the $r\times r$ transverse grid. If both directions genuinely vary, write the array, up to rotation, as $A\epsilon_i+iB\eta_j$ with $A^2+B^2=1$, $A,B>0$. The apex has squared modulus $m^2 A^2+k^2 B^2$, where $m=\sum\epsilon_i$ and $k=\sum\eta_j$ are odd integers. The unit-apex constraint forces $|m|=|k|=1$. Thus every genuinely two-direction ground state lies on a binary circle between two different single-direction polygon spaces. For $r=3$ there are just two directions, recovering the exhaustive classification. For $r\ge5$ there are more than two, and the multi-direction classification is open. This is a precise, scalable question about flat functions with a prescribed finite-field Fourier support, not merely an analogy to polygon spaces.
+\section{Counting equilibria that escape to infinity}\label{sec:excess}
+The previous sections explain why an equilibrium count alone is not enough: at order ten even the unforced spectral ground-state set contains curves. We now give an exact counting framework that works even in the presence of positive-dimensional degeneracies. It is useful to keep a generic complex torque on the right hand side, while keeping the conference matrix fixed. At zero torque the framework bounds the isolated equilibria and separates them from the equilibrium continua.
+
+The generic complete-graph bound $\binom{2n-2}{n-1}$ is classical; the adjacency-polytope formulation and genericity/atypicality theory are developed in \cite{chen}. The unsigned global synchronization theorem \cite{strogatz} addresses a different question; the present signed interactions are not covered by it. The point here is to extract fixed-matrix corrections from the conference cut ranks. We do not claim the generic bound or the standard Segre-class machinery as new.
+\subsection{The reciprocal variety}
+Put $d=n-1$, and in $\Pp^d_z\times\Pp^d_w$ impose
+\begin{equation}\label{eq:reciprocal}
+ z_iw_i=z_0w_0=\eta,\quad 1\le i\le d.
+\end{equation}
+These equations define a variety $Y$ whose open part $\eta\ne0$ is the graph of coordinatewise reciprocity on the projective torus. Its boundary consists of pairs with disjoint nonempty supports. For fixed supports of sizes $p,q$, the corresponding product of coordinate projective spaces has dimension $p+q-2\le n-2=d-1$. Thus no irreducible component of the $d$ equations can be entirely on the boundary: each component must have dimension at least $d$ by the height bound. The torus is irreducible and smooth. The equations are a complete intersection, generically reduced, and have no embedded components, so $Y$ is integral. Its dimension is $d$.
+
+Let $H=H_z+H_w$, where the hyperplane classes are pulled back from the two factors. This is the Segre hyperplane class. Since the $d$ defining equations are divisors of class $H$,
+\begin{equation}\label{eq:degree}
+ \deg_H Y=\int_Y H^d=\binom{2d}{d}=:D_n.
+\end{equation}
+Complex stationary equations on the torus are
+\[
+ F_i=z_i(Cw)_i-w_i(Cz)_i=0,\quad 1\le i\le d.
+\]
+The equation for $i=0$ follows from symmetry and $\sum F_i=0$. For a fixed complex torque $\omega$, replace these by $F_i=\omega_i\eta$; the physical real torques correspond to a fixed imaginary convention on this right-hand side. We work algebraically, with no reality assertion for generic solutions. Consider the rational map
+\begin{equation}\label{eq:map}
+ \Phi_C:Y\dashrightarrow\Pp^d,\qquad [\eta:F_1:\cdots:F_d].
+\end{equation}
+Its base scheme $\mathcal B$ is defined by $\eta=F_1=\cdots=F_d=0$. This is the boundary relevant to the count, not the entire reciprocal boundary $\eta=0$.
+
+\begin{lemma}[Generic finiteness at fixed coupling]\label{lem:dominant}
+For every real symmetric conference matrix, $\Phi_C$ is dominant and generically finite. A generic torque has a finite reduced complex equilibrium set on the reciprocal torus.
+\end{lemma}
+\begin{proof}
+On the torus, use normalized reciprocal coordinates. The logarithmic Jacobian of $(F_i/\eta)_{i=1}^d$ is the reduced weighted Laplacian with edge weights $C_{ij}(z_i/z_j+z_j/z_i)$ (the common sign of the matrix does not affect nonsingularity). By the matrix-tree theorem its determinant is the sum of products of weights over spanning trees. Take $z_0=L$ and every other $z_i=1$ projectively. As $L\to\infty$ only the star at vertex zero has $d$ edges of order $L$; all other trees have lower order. The coefficient of $L^d$ is $\prod_{i=1}^d C_{0i}\ne0$. Thus the Jacobian determinant is not identically zero. Dominance, generic finiteness and generic smoothness over $\C$ follow.
+\end{proof}
+\subsection{The reduced base locus is a cut-rank arrangement}
+\begin{theorem}[Support strata]\label{thm:strata}
+For nonempty disjoint supports $S,T$, put $p=|S|$, $q=|T|$, $m=n-p-q$ and $R=C[T,S]$ of rank $a$. The exact-support stratum of $\mathcal B_{\rm red}$ is
+\begin{equation}\label{eq:stratum}
+ \Pp(\ker R)^\circ\times\Pp(\ker R^\top)^\circ,
+\end{equation}
+where $\circ$ means all indicated support coordinates nonzero. It is nonempty exactly when both kernels admit a full-support vector. This is equivalent to $a<\min(p,q)$ and preservation of rank under deletion of any row or any column of $R$. Its dimension when nonempty is $p+q-2a-2$.
+
+The irreducible components of $\mathcal B_{\rm red}$ are precisely the maximal closures of nonempty strata, each a product of two projective kernel spaces. Containment of the closure for $(S,T)$ in that for $(S',T')$ holds exactly when
+\[
+ \begin{split}
+ &S\subseteq S',\quad T\subseteq T',\\
+ &\rank C[T',S]=\rank C[T,S]=\rank C[T,S'].
+ \end{split}
+\]
+\end{theorem}
+\begin{proof}
+At $\eta=0$, the supports are disjoint. On a supported coordinate of $z$, the field equation says $(Cw)_i=0$; on a supported coordinate of $w$ it says $(Cz)_i=0$. All other fields vanish automatically. This is exactly \eqref{eq:stratum}. A kernel has some vector nonzero at a particular coordinate if and only if the corresponding column is in the span of the remaining columns. Over an infinite field, a finite union of proper coordinate hyperplanes cannot cover the kernel. The transpose argument gives the row condition. The nonempty stratum is dense in its product of projective kernels, so it is irreducible and has the asserted dimension. Every base point belongs to one of the finitely many strata. Inclusion of their closures requires the support inclusions and the old kernels to be annihilated by the added rows or columns, exactly the rank conditions displayed.
+\end{proof}
+Here and below ranks are over characteristic zero unless stated otherwise. This theorem gives the full reduced boundary and its incidence structure from rectangular submatrices alone. It also gives a purely rank-theoretic point-count polynomial. For a finite field of cardinality $Q$ of good characteristic (all the relevant ranks unchanged), write
+\begin{equation}\label{eq:rankpoly}
+ K_{S,T}(Q)=\frac{1}{Q-1}\sum_{A\subseteq S}(-1)^{|S|-|A|}Q^{|A|-\rank C[T,A]}.
+\end{equation}
+Inclusion--exclusion counts the full-support kernel vectors, and projectivization divides by $Q-1$. The exact-support stratum has $K_{S,T}(Q)K_{T,S}(Q)$ points. This polynomial also gives its compactly supported Euler characteristic over $\C$ when evaluated at $Q=1$: the same inclusion--exclusion now uses $\chi(\Pp^{k-1})=k$ for a kernel of dimension $k$ (including $k=0$). Thus the reduced base-locus point polynomial and Euler characteristic depend only on cut ranks and their restrictions. Neither alone gives scheme multiplicities.
+
+For a full cut $T=S^c$, the optical identity $R^\top R=\ell^2 I-C[S,S]^2$ shows that the boundary nullities split into supported $+\ell$ and $-\ell$ eigenspaces. More explicitly the off-block anticommutation relation makes $\ker R$ invariant under $C[S,S]$, whose square is $\ell^2 I$ there. A vector in that kernel extends by zero to a linear combination of global conference eigenvectors supported in $S$. For a rational conference matrix and nonsquare $n-1$, the two supported eigenspaces have equal dimensions by Galois conjugation. Hence the full-cut exchange nullity on either side is even in that case. At square orders the multiplicities can differ, as in Section \ref{sec:ten}. A binary circle itself compactifies to boundary points by \eqref{eq:complexline}; in this way a real ground-state continuum has a concrete signature at infinity.
+\subsection{Local excess multiplicities from a normal cone}
+The reduced support arrangement is not enough to subtract from B\'ezout. The following local criterion supplies scheme-theoretic multiplicities at many of its components, without solving the interior equations.
+
+Consider a maximal support stratum at a generic point, with notation as in Theorem \ref{thm:strata}. Choose projective charts fixing one nonzero $z$ coordinate in $S$ and one nonzero $w$ coordinate in $T$. In these charts the reciprocal equations eliminate the opposite supported coordinates using $w_i=\eta/z_i$ on $S$ and $z_j=\eta/w_j$ on $T$. For the $m$ unused indices write $u_i=z_i,v_i=w_i$. If $m>0$, the common product eliminates $\eta$ and leaves exactly the equations
+\begin{equation}\label{eq:cone}
+ u_iv_i=u_1v_1,\quad 2\le i\le m.
+\end{equation}
+The kernel conditions on the supported coordinates are $a$ independent linear conditions on each side. Transverse to the stratum, the local ring of $Y$ at its generic point has associated graded ring over the function field of the stratum
+\begin{equation}\label{eq:graded}
+ K[x_1,\ldots,x_{2a},u_1,v_1,\ldots,u_m,v_m]/(u_iv_i-u_1v_1)_{i=2}^m.
+\end{equation}
+This follows directly from the chart description, with the $x$'s the normal coordinates to the linear kernel conditions; the other supported coordinates parametrize the stratum. The quadrics form a regular sequence: where the common product is nonzero the cone has dimension $m+1$, while where it is zero each coordinate-pair choice gives a linear space of dimension $m$. The height is exactly $m-1$. The cone is therefore a homogeneous complete intersection of multiplicity $2^{m-1}$. When $m=0$, instead the local normal coordinates are the $2a$ kernel-normal coordinates and $\eta$, with no quadrics; the local ring is regular.
+
+\begin{theorem}[Local leading-Segre criterion]\label{thm:local}
+Suppose $m>0$ and the linear parts of all the fields $F_i$, restricted to the transverse cone \eqref{eq:graded}, have no common nonzero zero. Then the Hilbert--Samuel multiplicity of the base ideal at the generic point of this component is exactly $2^{m-1}$. If $m=0$, that multiplicity is $1$.
+
+In particular, if the stratum is an isolated $p=q$ corank-one boundary point ($a=p-1$, $m>0$) and the same cone condition holds there, its local intersection length for $F_i-\omega_i\eta=0$ on $Y$ is $2^{m-1}$ for \emph{every} torque $\omega$.
+\end{theorem}
+\begin{proof}
+For $m>0$, $\eta=u_1v_1$ is of order two. The degree-one initial forms of the fields cut the tangent cone only at its origin, so they generate an ideal of finite colength in the associated graded ring. For all sufficiently high $k$, the degree-$k$ component is generated by their products with degree-$k-1$ elements. Passing to the local ring and applying Nakayama's lemma gives $\mathfrak m^k=I\mathfrak m^{k-1}$, with $I$ the ideal generated by these fields (and by $\eta$ if desired). Thus $I$ is a reduction of the maximal ideal and has the same Hilbert--Samuel multiplicity. The complete-intersection cone gives $2^{m-1}$. When $m=0$, the field differentials on the $2a$ kernel-normal coordinates together with $d\eta$ have full rank, so the base ideal is the maximal ideal of the regular transverse local ring. For an isolated corank-one point, the fields minus torque times $\eta$ have the same linear initial forms. There are $d$ fields in the $d$-dimensional Cohen--Macaulay local ring $Y$, giving a parameter ideal; its length equals its multiplicity. This proves the last statement.
+\end{proof}
+The cone test is algebraic and open along a stratum: the set where a nonzero transverse projective common zero exists is closed by projectivity. Consequently one exact rational sample satisfying the test certifies the generic multiplicity of that irreducible component. If the test fails, the theorem does not assign a multiplicity; higher-order normal terms matter.
+
+\begin{corollary}[A signed-square-root test]\label{cor:sqrt}
+For an isolated corank-one pair of supports with full-support kernels $z_S,w_T$, let $b_i=(Cz)_i$ and $c_i=(Cw)_i$ on unused indices. If every $b_i c_i$ is nonzero and no signed sum $\sum_{i=1}^m\epsilon_i\sqrt{b_i c_i}$ vanishes ($\epsilon_i=\pm1$), the local length is $2^{m-1}$.
+\end{corollary}
+\begin{proof}
+The unused field differentials impose $c_i u_i=b_i v_i=:h_i$. Summing the differentials on $S$ gives $\sum_i b_i v_i=0$ because both cross-block kernels annihilate the supported terms. The cone equations impose that all $h_i^2/(b_i c_i)$ coincide. A nonzero common value forces a signed-square-root cancellation, while a zero common value forces all $h_i=0$. Thus all $u,v$ vanish. Corank one then makes the support differentials injective modulo the two fixed projective scalings. The cone condition holds.
+\end{proof}
+For a conference matrix, orthogonality gives $\sum_{i\in U}b_i c_i=z^\top C^2w=0$ because the supports are disjoint and the cross-kernel conditions hold. This identity is the beginning of a local obstruction theory: for two unused indices with nonzero products the signed-square-root test always succeeds, whereas for larger unused sets cancellations can occur.
+\subsection{A degree formula valid in the presence of continua}
+Let $\pi:\widetilde Y\to Y$ be the blow-up of the base ideal. It is the closure of the graph of \eqref{eq:map}; write $E_{\rm exc}$ for its exceptional Cartier divisor, and $H'=\pi^*H-E_{\rm exc}$ for the pullback of the target hyperplane. Define the projective degrees
+\[
+ g_j=\int_{\widetilde Y}(\pi^*H)^{d-j}(H')^j,\qquad j=0,\ldots,d.
+\]
+Both classes are nef. By Lemma \ref{lem:dominant}, $g_d$ is the number of complex torus equilibria for a generic torque; the images of the exceptional and boundary divisors have smaller dimension than the target. The sum of local lengths of isolated torus equilibria at any special torque is at most $g_d$, by conservation of local degree under a generic perturbation. Positive-dimensional fibers need not contribute isolated points.
+
+Use the standard pushed-forward Segre classes $s_j=(-1)^{j-1}\pi_* E_{\rm exc}^j$ of codimension $j$ in $Y$, and write $b_j=\int_Y H^{d-j}s_j$. The binomial expansion and projection formula give the exact identity
+\begin{equation}\label{eq:segre}
+ \boxed{g_j=D_n-\sum_{k=1}^j\binom jk b_k.}
+\end{equation}
+This is the usual projective-degree/Segre-class relation, in the specific reciprocal variety (see \cite{fulton,aluffi}). If $\mathcal B$ has dimension $e$, $b_k=0$ for $k<d-e$, and the first correction is particularly simple:
+\begin{equation}\label{eq:first}
+ b_{d-e}=\sum_{Z: \dim Z=e} e(I_{\mathcal B},\mathcal O_{Y,\xi_Z})\deg_H Z.
+\end{equation}
+Here $\xi_Z$ is the generic point of a reduced component and the multiplicity is the one in Theorem \ref{thm:local}; the leading Segre class records exactly these generic multiplicities. For a kernel product of type $(p,q,a)$ its Segre-embedding degree is $\binom{p+q-2a-2}{p-a-1}$. This is a first computable fixed-matrix correction even when the boundary is positive-dimensional. Lower Segre classes also involve incidence and higher-order normal data. They cannot in general be inferred simply by counting reduced strata.
+
+Finally the Khovanskii--Teissier inequalities for nef classes give $g_j^2\ge g_{j-1}g_{j+1}$ (equivalently pull to a resolution and apply the mixed-intersection inequality). Hence once a single projective degree drops below $D_n$, log-concavity propagates a nontrivial upper bound to $g_d$. This avoids an invalid direct subtraction of all positive-dimensional boundary components from the generic B\'ezout number.
+\section{Order ten: the first excess correction}\label{sec:order10boundary}
+The order-ten base-locus rank census is small enough to certify completely. We use the rook matrix of Section \ref{sec:ten}; there are at most $3^{10}$ choices of ordered disjoint supports including empty ones. The exact-support and closure tests are Theorem \ref{thm:strata}. The following table combines reversed support pairs except the equal-size cases. Counts include the two orders when different. The column $P(Q)$ gives the point polynomial of \emph{one} exact-support stratum of the indicated type.
+\begin{center}
+\begin{tabular}{@{}rrr r r l@{}}\toprule
+$p,q$ & $a$ & dim. & count & maximal? & $P(Q)$\\\midrule
+$2,2$&1&0&540&no&$1$\\
+$2,3$ or $3,2$&1&1&720&no&$Q-2$\\
+$2,4$ or $4,2$&1&2&180&yes&$Q^2-3Q+3$\\
+$4,4$&2&2&90&yes&$(Q-1)^2$\\
+$4,6$ or $6,4$&3&2&60&yes&$(Q-1)^2$\\\bottomrule
+\end{tabular}
+\end{center}
+There are $1590$ nonempty strata and precisely $330$ irreducible surfaces: $240$ projective planes ($180+60$) and $90$ products $\Pp^1\times\Pp^1$. The reduced boundary has exact point polynomial
+\[
+ \#\mathcal B_{\rm red}(\mathbb F_Q)=330Q^2-120Q-210,
+\]
+for all finite fields of characteristic greater than $5^{5/2}$, and Euler characteristic zero. All sixty ordered full-cut strata are precisely the support cuts arising from pairs of the six positive or six negative binary eigenvectors, thirty from each sign; the two support collections are disjoint. This is a support statement, not a claim that each entire two-dimensional boundary component consists of spectral ground-state endpoints. The spectral locus of Section \ref{sec:ten} selects just one point for each relevant ordered cut.
+
+\subsection{Exact local multiplicity certificate}
+The certificate \texttt{certify\_order10.py} constructs the matrix directly from the grid and verifies $C^2=9I$. It computes all needed ranks modulo 101, which is exact in characteristic zero: each square minor of a disjoint cross block has size at most five and absolute determinant at most $5^{5/2}<101$ by Hadamard. Thus the zero/nonzero status of every such minor is preserved. The same observation proves the finite-field rank stability just used. No floating-point rank threshold is involved.
+
+For each maximal $(2,4)$ or $(4,4)$ support component, the script takes an exact rational full-support pair of kernel vectors, fixing the first supported coordinate on each side in its projective chart. It calculates the linear field equations at that sample with the opposite supported coordinate derivatives zero, since $d\eta=0$ when unused indices remain. The projection of the common field-differential kernel onto the unused $u,v$ coordinates has dimension two for $(2,4)$ and dimension one for $(4,4)$. The kernel with $u=v=0$ is exactly the tangent space of the support stratum, by the cross-rank conditions. Therefore this projection suffices to test the transverse cone. Restricting the quadrics $u_iv_i-u_1v_1$ to these one- or two-dimensional linear spaces gives no nonzero common solution: for dimension one a nonzero quadratic suffices, and for dimension two the script checks the gcd on the affine chart and checks its missing point. All $90+90$ samples pass; transposition covers the reversed $(4,2)$ components. Openness gives the generic cone condition, not a claim that every point of the surfaces is regular.
+
+At the $4+6$ and $6+4$ components the unused set is empty, so the multiplicity is one by Theorem \ref{thm:local}. The complete first correction is then
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Surface type & number & mult. & degree & contribution\\\midrule
+$2+4$ / $4+2$ &180&8&1&1440\\
+$4+4$ &90&2&2&360\\
+$4+6$ / $6+4$ &60&1&1&60\\\midrule
+Total&330&&&1860\\\bottomrule\end{tabular}\end{center}
+Since $d=9$ and the base dimension is two, $D_{10}=\binom{18}{9}=48620$, $b_1=\cdots=b_6=0$ and $b_7=1860$. We obtain
+\begin{theorem}[A fixed-matrix degree drop]\label{thm:drop}
+For the order-ten Paley network,
+\[
+ g_0=\cdots=g_6=48620,\qquad g_7=46760.
+\]
+In particular $g_8\le44971$ and $g_9\le43250$. Every fixed complex torque, including zero, has at most $43250$ isolated torus equilibria counted with multiplicity. A generic torque has exactly $g_9$ reduced equilibria, where the exact value of $g_9$ remains open here.
+\end{theorem}
+\begin{proof}
+The projective-degree identity \eqref{eq:segre} and the leading correction give $g_7$. Log-concavity gives $g_8\le g_7^2/g_6$ and $g_9\le g_7^3/g_6^2$; take integer floors. The special-fiber statement follows from the local-degree argument above.
+\end{proof}
+More precisely the two uncomputed Segre numbers are isolated by
+\[
+ g_8=48620-8(1860)-b_8,\qquad
+ g_9=48620-36(1860)-9b_8-b_9.
+\]
+The large coefficient in the latter formula illustrates why using only the leading correction to compute $g_9$ would be wrong. The lower classes can have negative degrees. The exact rank-and-cone certificate is a first step toward their calculation, and the first seven projective degrees agree with the generic degree despite the presence of many surfaces at infinity.
+\section{Revisiting the six-oscillator theorem}\label{sec:six}
+The new normal-cone criterion also simplifies the earlier order-six degree proof. For completeness this section records the independent audit and the main proof ingredients of Packet III \cite{packet3}. The matrix is the dephased order-six conference matrix, with positive pentagon edges and negative other edges among the five nonapex vertices:
+\[
+ C_6=\begin{pmatrix}
+0&1&1&1&1&1\\1&0&1&-1&-1&1\\1&1&0&1&-1&-1\\1&-1&1&0&1&-1\\1&-1&-1&1&0&1\\1&1&-1&-1&1&0
+\end{pmatrix}.
+\]
+A singleton boundary support is impossible. A support of size two has equal and opposite ratio classes of size two among the remaining columns, by conference orthogonality. Thus the other support has size at most two, unless both have size three. In the $3+3$ case the principal signed triangle has squared eigenvalues $4,1,1$, so $RR^\top=5I-A^2$ is invertible. The only strata are the thirty ordered singular $2+2$ pairs, each a single point. Their kernel coordinates are signs, up to scale. For such a pair, $\|Cz\|^2=5\|z\|^2=10$; the contribution on its own two supported coordinates is two, and on the opposite support it vanishes. Each of the two unused coordinates therefore has squared value four, since the possibilities are zero and four. Likewise for $Cw$. The two nonzero products $b_i c_i$ are opposite by orthogonality. Corollary \ref{cor:sqrt} applies, giving length two for every torque. In particular all thirty boundary points of the zero-torque equilibrium scheme are isolated. No positive-dimensional projective equilibrium component can lie entirely in the affine reciprocal torus, so this is a proper zero-dimensional intersection of ten divisors. Its degree is 252, of which sixty lies on the boundary. Thus the interior length is 192, also the generic torque degree at this fixed $C_6$.
+
+Here is an explicit degree-saturating set of interior solutions at zero torque. Binary vectors give 32 normalized points. The signed automorphism group of $C_6$ has sixty elements (enumerate permutations, with signs fixed by the first row). The orbit of $(1,\zeta_6^{-1},\zeta_6^{-1},1,\zeta_6,\zeta_6)$ has twenty points; signed anti-automorphisms give twenty of opposite energy. Finally for the four roots $a$ of
+\[
+ f(a)=a^4+2a^3+a^2-2a-1=0,\qquad b=a^3+a^2-1=a/(1+a),
+\]
+take $(1,i,-1,-i,a-ib,a+ib)$ and its signed orbit of size thirty. Substitution with the algebraic reciprocal verifies stationarity; the four energy values are the distinct roots of $E^4-26E^2-343=0$. The orbit counts and noncollision are verified over $\mathbb Q(i)[a]/(f)$ (the polynomial is irreducible over $\mathbb Q(i)$ by its reduction at a prime over 5), and similarly for the three-phase orbit. The 192 displayed distinct points exhaust the degree. Exactly 132 are physical: all binary and three-phase points and the sixty quartic points from the two real roots. The nonreal quartic roots have nonreal energy, so cannot represent physical points.
+\begin{center}\begin{tabular}{@{}r r r l@{}}\toprule
+Energy & count & Morse index & type\\\midrule
+$-6$&20&0&minima\\
+$-\sqrt{13+16\sqrt2}$&30&1&transition saddles\\
+$-5$&6&2&binary\\
+$-3$&10&2&binary\\
+$3$&10&3&binary\\
+$5$&6&3&binary\\
+$\sqrt{13+16\sqrt2}$&30&4&high saddles\\
+$6$&20&5&maxima\\\bottomrule\end{tabular}\end{center}
+The exact Hessian characteristic-polynomial checks are included in \texttt{verify\_degree.py} and \texttt{verify\_orbits.py}. In particular at the minimum the nonzero eigenvalues are $4$ and $2\pm\sqrt{10}/2$ (each latter eigenvalue twice). Every nonglobal equilibrium has an unstable direction, so almost every trajectory converges to a global minimum; the basins have equal Haar measure by the transitive signed group. The degree proof, rather than a numerical census, is what excludes spurious minima.
+
+For the transition graph one explicit invariant surface of the six-oscillator flow is
+\[
+ \theta=(u,\pi/2,\pi-u,-\pi/2,-v,v),
+\]
+with reduced equations
+\[
+ \dot u=2(\cos u-\cos v)\sin u,\qquad
+ \dot v=2(\cos v-\sin v(\cos v+\cos u)).
+\]
+The negative-energy quartic saddle lies at $u=0$, with $a=\cos v$, $b=\sin v$. Its unique unstable direction is $u$. The rectangle $[0,\pi/2]^2$ is positively invariant. The positive branch ends at $(\pi/6,\pi/6)$ because the only other equilibrium there with $u>0$ is the corner $(\pi/2,\pi/2)$ of energy $-5$, above the saddle. Energy decreases strictly and the initial saddle cannot be the limit; compactness gives convergence. Reflection gives the other endpoint $(-\pi/6,\pi/6)$. The group orbit of these two endpoints and their connecting saddle yields exactly the generalized Petersen graph $G(10,2)$, certified by integer phase labels in \texttt{verify\_graph.py}. The graph is connected and no saddle lies below this level. Hence the minimax barrier between distinct minima is $6-\sqrt{13+16\sqrt2}$. This is the graph shown on the left of the opening figure.
+
+The contrast with order ten is now sharp: in one case the thirty passages have a small but nonzero barrier; in the other thirty passages cost exactly zero energy, yet the transverse rate vanishes quadratically at the junctions. Both are rigid consequences of conference algebra, not large-network approximations.
+\section{The next mathematical ceiling}\label{sec:ceiling}
+The strongest new result for a synchronization audience is Theorem \ref{thm:bridge}: it makes a previously optical invariant an exact dynamical observable. The two smallest landscapes then explain why this is useful. The proof is short enough to stand alone, while the example of a transition from separated wells to a connected network of ground states is accessible without algebraic geometry. A focused paper should lead with those ideas and put the excess-intersection theory in a longer technical section or companion article.
+
+\textbf{I. Finish the order-ten degree.} Compute $b_8,b_9$ for the 330-surface arrangement using its scheme, not merely its reduced incidence graph. One exact route is to intersect the graph of $\Phi_C$ with successively more generic target hyperplanes and general Segre hyperplanes, saturating by $\eta$; equivalently compute the two remaining projective degrees by elimination on the reciprocal charts. Certify the relevant ideals over rationals or sufficiently many verified modular primes with lifting, not by a raw numerical count. The explicit formulas in Section \ref{sec:order10boundary} identify the two missing integers. The zero-torque isolated equilibria and all positive-dimensional components are a separate harder problem; neither their number nor absence of spurious minima is claimed here.
+
+\textbf{II. Classify square-order ground spaces.} Equation \eqref{eq:paleyspace} is an orthogonal decomposition into line directions, and the single- and two-direction sectors are solved. Determine whether flat ground states involving three or more directions exist at $r=5$ and beyond, and classify them up to signed symmetry. The right next experiment is a finite-field Fourier support calculation plus a reciprocal algebraic variety, not a blind phase optimization. The spaces $\mathcal P_r$ make an intrinsic link to the topology of planar linkages. A general theorem describing their intersections with the mixed-direction sectors would be a genuine nonlinear landscape classification.
+
+\textbf{III. Add weak symmetry breaking and noise.} For a generic small perturbation of the ten-mode couplings, the exact ground-state graph should resolve into isolated minima and saddles. The open arcs are normally attracting, but near binary vertices the quartic \eqref{eq:quartic} requires singular scaling. Projecting a perturbation onto a circle gives an explicit effective potential; matching it to the junction quartic can yield a finite graph reduction. Under small isotropic phase noise one can ask for diffusion along the equal-length arcs and the correct junction transmission conditions. The vanishing transverse rates mean a naive uniformly normally-hyperbolic graph diffusion is not justified. The subsequent Packet V resolves the stationary mass and capacitary conductance asymptotics, but does not prove the full diffusion-to-chain limit. The generic fixed perturbation and its full bifurcation classification remain open.
+
+\textbf{IV. The all-order excess theory.} Theorem \ref{thm:strata} determines the reduced support arrangement, and Theorem \ref{thm:local} gives its first normal multiplicity when the cone test succeeds. Failures of the cone test encode higher-order resonances. The long-term question is whether all Segre numbers can be expressed in terms of cut spectra, compatible kernel matroids and a finite collection of local resonance data. Pure rank data need not determine nonlinear normal multiplicities; establishing the minimal additional information is itself a research problem.
+
+\textbf{Evidence and priority.} The autumn AI-assisted research discussed in Packet III, including the OpenAI and Anthropic catalogues and Levent Alp\"oge's announcements \cite{autumn}, motivated the degree-and-vanishing strategy; none is assumed as a lemma in this paper. The independently used mathematical ingredients are elementary conference algebra, standard intersection theory, the matrix-tree theorem, local dynamical-systems theory and exact finite computations. The core order-ten real classification, rate formula, quartic and square-Paley extension are analytic proofs. The boundary census and generic normal-cone tests are finite exact certificates, not Lean formalizations. The earlier order-six scripts have been rerun, and the new cone criterion replaces their boundary Jacobian enumeration with an analytic proof. The algebraic geometry proofs have been checked for the properness and multiplicity issues that arise in the degree budget, but neither this paper nor the earlier packets has undergone independent peer review. The literature scan is selective; the generic Kuramoto count, standard projective-degree identity and Paley construction are established background, not novelty claims. We have not established priority of the new special-matrix results.
+\section*{Reproduction}
+The archive contains this PDF, its LaTeX source, figure source, the exact order-ten checker, the three earlier order-six checkers, and their saved outputs. From the \texttt{certificates} directory run \texttt{python certify\_order10.py}, then \texttt{python verify\_degree.py}, \texttt{python verify\_orbits.py}, and \texttt{python verify\_graph.py}. These require Python and SymPy. The order-ten checker performs exact rational and integer arithmetic; modular rank uses the proved minor bound. The plots use NumPy and Matplotlib and play no role in verification. For the proof layers and unresolved targets see the README.\par
+\begin{thebibliography}{10}\small
+\bibitem{rudd} T. Rudd, \emph{Conference-cut spectra}, \url{https://github.com/tavisrudd/conference-cut-spectra}; research portfolio, \url{https://github.com/tavisrudd/math-papers-summary}.
+\bibitem{packet3} Research development Packet III, \emph{The dodecahedral Kuramoto landscape}, December 8, 2026. The order-six proof ingredients and exact scripts are reproduced or summarized here.
+\bibitem{chen} T. Chen, E. Korchevskaia, J. Lindberg, On the typical and atypical solutions to the Kuramoto equations, SIAM Journal on Applied Algebra and Geometry 10 (2026), DOI \href{https://doi.org/10.1137/24M1696718}{10.1137/24M1696718}; \url{https://arxiv.org/abs/2210.00784}.
+\bibitem{strogatz} P. Abdalla, A. Bandeira, M. Kassabov, V. Souza, S. H. Strogatz, A. Townsend, Expander graphs are globally synchronizing, Advances in Mathematics (2026), \url{https://arxiv.org/abs/2210.12788}. The present networks are signed; their ground-state classification is not a consequence of that unsigned synchronization theorem.
+\bibitem{fulton} W. Fulton, \emph{Intersection Theory}, 2nd ed., Springer, 1998. In particular the Segre class of a subscheme via blow-up and leading-cycle multiplicities.
+\bibitem{aluffi} P. Aluffi, Multidegrees of monomial rational maps, Publ. RIMS 51 (2015), 635--654, \url{https://arxiv.org/abs/1308.4152}. The general base-scheme/multidegree relation precedes the monomial specialization.
+\bibitem{paley} R. E. A. C. Paley, On orthogonal matrices, J. Math. Phys. 12 (1933), 311--320. See also C. Godsil's notes on real equiangular lines and Paley graphs, \url{https://www.math.uwaterloo.ca/~cgodsil/pdfs/bigGeom.pdf}.
+\bibitem{autumn} Methodological leads (not mathematical inputs): \url{https://github.com/openai/math}; \url{https://github.com/anthropics/formal-math}; L. Alp\"oge, \url{https://alpo.ge/}. Packet III records the selective scan of November--December 2026 announcements and its evidence limitations.
+\bibitem{halmos} P. R. Halmos, Two subspaces, Trans. Amer. Math. Soc. 144 (1969), 381--389.
+\bibitem{bs} A. B\"ottcher and I. M. Spitkovsky, A gentle guide to the basics of two projections theory, \url{https://doi.org/10.1016/j.laa.2009.11.002}.
+\end{thebibliography}
+\end{document}

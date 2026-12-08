@@ -1,0 +1,205 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.82in,top=.72in,bottom=.76in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,tabularx,enumitem,xcolor,tikz,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{navy}{HTML}{193849}\definecolor{teal}{HTML}{156D70}\definecolor{muted}{HTML}{626E77}\definecolor{rust}{HTML}{A35B40}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The beginning of infinity? Six months inside an AI-assisted mathematical research programme}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{muted} THE BEGINNING OF INFINITY?}\fancyhead[R]{\small\sffamily\color{muted} Working paper / 8 December 2026}\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}\raggedbottom
+\setlist{nosep,leftmargin=*}
+\newcommand{\sect}[2]{\par\noindent{\small\sffamily\bfseries\color{teal}#1}\par\vspace{3pt}{\LARGE\bfseries\color{navy}#2}\par\vspace{5pt}}
+\newcommand{\ev}[1]{\,{\footnotesize\color{muted}[#1]}}
+\newcommand{\claim}[1]{\par\smallskip{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\Pp}{\mathbb P}\newcommand{\Qq}{\mathbb Q}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\color{teal}\bfseries REFLECTIVE RESEARCH NOTE\hfill 8 DECEMBER 2026}\par\vspace{18pt}
+{\fontsize{30}{35}\selectfont\bfseries\color{navy} The beginning of infinity?\par}
+\vspace{6pt}{\Large Six months inside an AI-assisted mathematical research programme}\par\vspace{9pt}
+{\small Draft for Tavis Rudd's review. Based on a bounded historical study of the cubic-threefolds lane. Authorship and publication not assigned.}\par\vspace{10pt}\hrule\vspace{10pt}
+\textbf{Abstract.} In December 2026, Steven Strogatz imagined a steady state of human mathematics in which people pose questions and increasingly capable machines provide solutions and explanations. We examine a different aspect of that future through a retrospective account of one AI-assisted research programme. Two selected trajectories---first-stabilization irrationality for Fano threefolds, and Fano-surface cycles in symmetric-fifth arithmetic---show questions changing in response to discoveries, representations changing in response to objections, and human direction shaping the allocation and character of inquiry. The evidence includes a bounded census of 126 research-card records and selected contemporaneous exchanges. It also includes false leads, withdrawn proof routes, unresolved claims, and improvements to the research infrastructure. We propose a distinction between discovery, justification, and understanding, and between a steady architecture of research and the knowledge that architecture produces. The study is not a comparative evaluation, proof audit, or measurement of learning. It offers a documented instance of recursive exploration, not a demonstration of permanent human indispensability or unbounded future progress.
+\begin{center}\input{figures/loop.tex}\end{center}
+\claim{A steady research process need not produce steady knowledge.}
+A solution can become the starting object of an explanation; an explanation can supply a new representation; a representation can make a question possible that had no useful formulation in the earlier state. Criticism can close one path and reveal another. The object of study is therefore not only the final mathematical artifact but the evolving process that generates it.
+\vfill
+{\small\color{muted} Evidence references in square brackets resolve to the supplied Terra evidence ledger, preserved in the accompanying archive. Reported mathematical theorems are not independently certified by this article.}
+\newpage
+\sect{01 / THE STUDY}{A history, not a benchmark}
+The programme began on June 14 with an Othello engine and exact solvers for placement games. Its later research moved through projective caps, coding theory, and reconstruction of the Clebsch configuration. The golden conference and chordal-cubic work opened a geometric epilogue, from which a separate cubic-threefolds lane emerged on August 15. The long-range path is a retrospective research genealogy, not a chain of logical implications. In particular, the evidence does not recover the first proposal to use quantum cohomology.\ev{A18--A22,A01}
+
+\begin{center}\input{figures/genealogy.tex}\end{center}
+{\small\color{muted} Figure 1. Two trajectories share a mathematical ancestry. Dashed arrows denote broad contextual or programmatic links rather than established causal or proof dependencies. Solid arrows denote recorded development; the detailed cases distinguish its different meanings.}
+
+\textbf{Evidence base.} The study uses Terra's bounded research-archaeology packet, which pins the mathematics monorepo at \texttt{dc8fdef3\ldots efde1d} on December 8. The card inventory comprises 102 current lane records, 23 additional historical lane records without Org records, and one explicitly linked external predecessor, C904. These are work records, not mathematical results.
+\begin{center}
+\begin{tabular}{@{}lr@{\hspace{20pt}}lr@{}}\toprule
+Current lane lifecycle & Count & Additional records & Count\\\midrule
+Done &75&Historical lane records &23\\
+Waiting &9&Direct predecessor (Clebsch) &1\\
+Todo &17&&\\
+Cancelled &1&Total inventory &126\\\bottomrule
+\end{tabular}
+\end{center}
+The inventory spans the historical card schema and its later migration to Org. It is not a complete inventory of unnumbered ideas. The counts above are confirmed against the supplied table, not independently reconstructed from Git. We use selected reports and session excerpts to examine two purposively chosen manuscripts; there is no random sample of successful and unsuccessful research across the entire programme. The raw session database, exact private session locators, and underlying Git histories are not distributed with this study.\ev{Terra: LANE\_CHRONOLOGY, README}
+
+\textbf{Method.} We distinguish documented chronology, reported mathematical content, and interpretation. The evidence tables record source locations and reading depths; many sources are excerpts or retrospective handoffs. We treat uncertainty about question origin as a result, not a gap to be filled with conjectural attribution. The audit of this packet checks consistency and integrity, not the mathematics or priority of the focal manuscripts.
+\newpage
+\sect{02 / EXPLANATION AND CRITICISM}{What does one extra dimension change?}
+A cubic threefold is a three-dimensional variety cut out by a cubic in projective four-space. Although smooth complex cubic threefolds are irrational, the rationality of a product with projective space asks for a different kind of obstruction. In the first-stabilization problem the target is $X\times\Pp^1$. Weak factorization in dimension four permits modifications centered on surfaces, so a three-dimensional obstruction cannot simply be assumed to persist.
+
+The first surviving C907 report (August 10, 19:14 local time) records the reconstruction of fractional monodromy data in the cubic quantum connection and the effect of stabilization, but explicitly gives no stable-rationality obstruction. A later record that evening claimed a proof using an atomwise surface exclusion. On August 11 the rationale was withdrawn: a decomposition into abstract geometric atoms did not itself transport the parameterized formal-monodromy information required by that argument. The underlying calculation remained.\ev{A09,A14,A22}
+
+\begin{center}\input{figures/stabilization.tex}\end{center}
+{\small\color{muted} Figure 2. Recorded changes of argument and scope. The arrows represent revision history rather than a derivation of the final theorem.}
+
+The next routes retained more information, distinguishing framed formal monodromy from an abstract atom and handling lower-dimensional centers separately. An August 19 audit identified another genuine mathematical defect: a purported embedding between incompatible completions. The repair compared the two quantum modules over a common faithful coefficient ring. In the audit's account the essential local calculation could be expressed using a rank-two block, a nonzero nilpotent and a modified-residue discriminant. The change clarified what information the proof actually had to preserve; it did not remove the geometric comparison hypotheses.\ev{A02,A09,A10}
+
+By August 23--24, a stronger proposed invariance route had been withdrawn after a splitting objection and circularity, a proposed integrality condition had met a counterexample, and recorded external stable-rational examples ruled out the universal all-stabilization ambition. The project therefore had to distinguish its first-stabilization obstruction from a constructive second-stabilization problem.\ev{A03,A04}
+
+\claim{A useful explanation is not always a shorter proof.}
+The significant progress here was in identifying the appropriate object and the precise comparison interface. A compact formulation that silently assumes the missing transport is not explanatory progress. The negative results matter because they constrain what an eventual proof can legitimately use.
+\newpage
+\sect{03 / THE SHAPE OF A RESULT}{From a universal ambition to a sharp boundary}
+The current one-stabilization manuscript reports that $X\times\Pp^1$ is irrational for every smooth complex cubic threefold. Its scope extends to the seventeen Picard-rank-one Fano families: first-stabilization rationality is equivalent to rationality. In the nine irrational families, a separate Hodge-theoretic refinement asserts conservation of rational $H^3$ under birational first stabilization. The numerical argument is independent of that refinement. These are the claims of the current manuscript, not conclusions established by the present historical study.\ev{A05,A07,A11,A13}
+
+The associated level-two manuscript uses a different constructive mechanism---a quartic-del-Pezzo surface theorem, a Cox-model torus quotient and torsor splitting---to report rationality after a second stabilization for a displayed three-parameter cubic family. Its lower bound comes from the first-stabilization theorem. In this particular family the two investigations meet at an exact boundary:
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small]
+\node[draw=navy!40,rounded corners=3pt,minimum width=3.5cm,minimum height=1.25cm,align=center] (a) at (0,0){$X$\\irrational};
+\node[draw=rust,rounded corners=3pt,minimum width=3.5cm,minimum height=1.25cm,align=center] (b) at (4.65,0){$X\times\Pp^1$\\irrational};
+\node[draw=teal,rounded corners=3pt,minimum width=3.5cm,minimum height=1.25cm,align=center] (c) at (9.3,0){$X\times\Pp^2$\\rational};
+\draw[->,navy,thick] (a)--(b);\draw[->,navy,thick] (b)--(c);
+\node[font=\scriptsize,text=rust] at (4.65,-.98){quantum obstruction};
+\node[font=\scriptsize,text=teal] at (9.3,-.98){constructive rationalization};
+\end{tikzpicture}
+\end{center}
+{\small\color{muted} Figure 3. The paired papers' reported sharp level-two result, restricted to the displayed family. The universal all-stabilizations objective is not the surviving result.\ev{A07,A12,A17}}
+
+\textbf{Human intervention in the mathematics.} On August 20 the researcher asked for a category-theoretic diagram of the proof and later for two routes to become specializations of one categorical proof spine. An assistant proposed diagrams, and the researcher clarified that shortening the paper was an objective for the assistant, not an editorial decision the assistant could impose. This is evidence of steering over mathematical representation and decision authority. The record does not show that these requests produced the eventual unification. The early choice of the quantum approach remains unattributed.\ev{RA01--RA07,RA10--RA13,A24}
+
+\textbf{A concrete verification failure.} On September 11 the researcher brought an outside AI review into the working session. It flagged a formula transcription; the working assistant reported discovering that the same coefficient transposition was present in the manuscript and in its checker, correcting both and adding a regression check. Agreement had been real, but agreement with a shared erroneous input was insufficient. This historical account does not replay the fix.\ev{U08}
+
+The case illustrates both the potential and the danger of rapid research. It contains significant reported mathematics, but the early claims were not reliable merely because they were confidently articulated or accompanied by a computation. A process of retaining the calculation, retracting an inference, selecting a better invariant and exposing assumptions is a more informative account than a success narrative.
+\newpage
+\sect{04 / QUESTION GENERATION}{A surface of lines becomes an arithmetic problem}
+The second trajectory has unusually direct evidence of question origin. A Fano surface parametrizes the lines on a cubic threefold; in the family under investigation, its intermediate Jacobian is related, up to isogeny, to a fifth power of an elliptic curve. Earlier work had identified and marked a Fermat member of the cubic pencil for a different purpose.\ev{B19,B22,RB01--RB03}
+
+On November 30 (UTC), a broad request to connect existing results to recent mathematical advances led to a specific suggestion: combine the existing marked geometry with Hartlieb's isogeny and Fassina's derivative calculation, then test the projected Fano-surface cycle in the symmetric-fifth summand. This was the first located articulation of the proposal by the assistant, not a claim about the private origin of every constituent idea.
+
+\begin{center}
+\small\begin{tabularx}{\linewidth}{@{}p{.13\linewidth}p{.18\linewidth}X@{}}\toprule
+Time (UTC)&Actor&Recorded action or consequence\\\midrule
+05:29 & Researcher & Asks what recent advances connect to the papers and results.\ev{B20}\\[3pt]
+05:49 & Assistant & Proposes the Fassina--Fermat connection and a projected-cycle test.\ev{B21}\\[3pt]
+05:59 & Assistant & Identifies three inputs and recommends prioritizing the fifth-power direction.\ev{B22}\\[3pt]
+06:03--06:10 & Both & Researcher requests repeated criticism/expansion passes; assistant reports a route via ramification and isogenies.\ev{B26--B28}\\[3pt]
+06:44 & Researcher & Requests a new card and asks how to elevate the result.\ev{B23}\\[3pt]
+14:37 & Assistant & Reports obstruction at the first target, 816b1, and a replacement candidate, 324c2.\ev{B25}\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{What the question became.} The geometric construction takes the difference between the Fano surface and its inverse in the Jacobian, passes to a product of elliptic factors, and projects to degree one in each factor, with the odd-degree signs selecting a symmetric-fifth representation. It asks for a nontrivial arithmetic class, not merely a new description of the original cubic. The initial named curve, 816b1, fails a rational three-isogeny requirement for this construction. A field-of-definition trace also cancels. The replacement 324c2 supplied a cycle over the rationals, but needed a separate nonvanishing test at that fibre.\ev{B01--B04,B25}
+
+Later work sought two independent rational cycles. A twist produced an additional direction over a quadratic field, not the desired second rational class on the twist. Reciprocal cubics with quadratic markings instead gave the reported pair on 176c2. The archive does not identify the originator of the reciprocal construction.\ev{B04,B05,B07}
+
+\claim{The eventual question was not the initial instruction.}
+The timestamped exchange shows a broad request becoming a proposed dictionary between fields, then a specific mathematical test. An obstruction changes the object being investigated. The original request is not a fully specified problem whose solution can be read directly from a later paper. This observation is local to the documented episode; it does not establish that an autonomous AI could not have found the same direction.
+\newpage
+\sect{05 / TRANSFER}{One seed, several distinct questions}
+For 176c2 the two focal cycles live on $E^5$. The Selmer manuscript reports an integral basis of rank two for the seven-adic Bloch--Kato lattice attached to the symmetric fifth power (with its stated Tate twist). The mathematical work required different representations for the lower bound and the upper bound.
+
+The lower bound uses intersections with Frobenius graphs, reducing the calculation to fixed lines on a cubic. The recorded current residues at three primes are
+\[
+\begin{array}{c|cc}
+ p &\text{cycle 1}&\text{cycle 2}\\\hline
+23&0&1\\97&3&0\\653&5&2
+\end{array}\qquad \pmod 7.
+\]
+The first two rows have determinant $-3=4\pmod7$. This elementary check explains the independence test, once the geometric identification and interpretation as localized classes have been justified. The upper bound uses a residual induced-module comparison, degree-48 descent, and a certified Hecke value to eliminate a class-group obstruction without GRH. The historical packet records these arguments and checks, but does not independently verify them.\ev{B08,B10,B13}
+
+An independent analytic question remained. Positive sign and nonzero certified second derivative initially allowed central order zero or two. A whole-cohomology vanishing statement was too coarse to isolate the desired factor. The later manuscript reports exact central order two via a nonzero 29-adic class, integral reciprocity over a biquadratic field and three nonzero twist values. The earlier conditional formulation must not be read as already proving this.\ev{B09,B11--B13}
+
+\begin{center}\input{figures/fano.tex}\end{center}
+{\small\color{muted} Figure 4. The seed result generated multiple research questions. Dashed links indicate selected follow-ups, not proof dependencies for every later assertion. The height equality remains open; not all of the family and tower extensions have the same verification status.\ev{B14--B17}}
+
+The mathematics of the seed supplied opportunities for a family result, a leading-term comparison, and amplification through isogeny towers in the Griffiths group. The third-fibre derivative remained pending authorization for an expensive computation, despite a recorded prediction and preliminary work. One can therefore see how questions multiply without presuming that all will be answered.
+
+\textbf{An episode of direction rather than calculation.} On December 4 the researcher commissioned a supervisor to pursue the normalized leading term. At 16:31 the supervisor reported direct sampling impractical and proposed another numerical route. At 16:34 the researcher asked to hold off, instead seeking structural simplifications and theories with testable predictions. At 16:36 the supervisor reported starting a worker on those shortcuts. The worker's original report and eventual outcome are not available in this excerpt. The observed result is a change in strategy, not a proven performance improvement.\ev{B17,B41--B43}
+\newpage
+\sect{06 / THE RESEARCH SYSTEM}{Criticism needs another route to the evidence}
+Several observed interactions concern the distribution of information, rather than the allocation of proof labor alone. The researcher reports deliberately varying models, prompts, expert perspectives and contexts, and revisiting earlier results as models change. A selected Fano-cycle exchange records a separate-chat brainstorm being carried into the working session, where the assistant chose coefficient-field descent for testing. Another records an instruction to obtain a fresh Fable assessment while withholding an existing Neon review.\ev{A31,A42,A43,B18,B30,B31}
+
+\begin{center}\input{figures/review.tex}\end{center}
+{\small\color{muted} Figure 5. The September 11 episode makes the danger of a common error visible. A separate review opens another route to the cited input. This is a reconstruction of reported actions, not a statistical model of reviewer independence.\ev{U08}}
+
+There is a precise logical distinction here. If a derivation and checker both consume the same wrong premise $\widehat x$, proving that $F(\widehat x)=G(\widehat x)$ cannot establish that $\widehat x=x$. An independently sourced premise check tests something different. Nor is independence guaranteed merely by changing models: a shared training corpus, shared prompt, or shared transcription can cause the same error. The value of a cold read is an opportunity to find a different failure mode, not a certificate of correctness.
+
+\textbf{The system also changed how it checks itself.} The current annotation conventions record a specific drift incident: a manuscript restructure changed a proof while the associated verification coverage row still described the old argument. The response was to place stable claim identities, coverage annotations, terminal references, imported-source records and evidence links in the manuscript source, checked against separate registries and digests. The date of adoption is not recovered. These mechanisms detect specified kinds of drift, not all mathematical errors.\ev{CT01,CT08}
+
+The verification README for the first-stabilization paper records 79 claim rows: 25 absent, 27 fragmentary, 26 conditional deductions and one complete correspondence. The headline cubic theorem itself has conditional-deduction coverage: Lean verifies a specified deduction given supplied geometric and comparison inputs. That is not a proof of those inputs by Lean, and the source-only correspondence gate does not build Lean.\ev{CT02--CT05,CT08}
+
+This illustrates why the paper count, the number of green cards and the number of verified claims are distinct variables. A research system can generate more conjectures than its verification system can reliably absorb. Improving the ability to state and check precisely what has been established is itself a meaningful outcome, even when it does not increase the number of theorems.
+\newpage
+\sect{07 / PERSISTENCE}{The paper is a state of the research, not its endpoint}
+The original post places considerable emphasis on a timestamped artifact. The records provide a different perspective on the role of timestamps. A release fixes a version; it does not fix the questions that can subsequently be asked about it.
+
+The local mirror of the one-stabilization manuscript contains 280 commits after its August 12 first local tag through December 8. Of these, 94 touch a primary \texttt{.tex} or \texttt{.bib} file outside the companions. There are 20 merged local tag labels, including the initial tag. The first tag is only a release-era proxy: its exact correspondence to the first DOI deposit has not been verified. The counts do not establish 94 substantive mathematical revisions or 20 public releases. For the Selmer paper, six local tagged states occur on December 3--4, but the exact deposit time is missing, so the ordering of same-day edits relative to publication remains unresolved.\ev{A38--A41}
+
+\textbf{What persists between conversations?} Cards, handoffs, report files, source-linked claim maps, scripts, and recorded dead ends preserve information that would otherwise disappear when a model's context is reset. Current protocols explicitly separate incidental discovery from authorized work, source checking from mathematical proof, and the coordinator's scope from a worker's assignment. They show how the programme is organized at the pinned date; they do not prove adoption or effectiveness throughout the earlier months.\ev{A25--A30,T08,T09}
+
+\begin{center}\input{figures/state.tex}\end{center}
+{\small\color{muted} Figure 6. An interpretive state model, not a fitted model. The operations can change not only the available claims but the representations, methods, and next questions.}
+
+A minimal formal description of this distinction is to represent a research state by
+\[
+S_t=(K_t,R_t,N_t,V_t,Q_t,\pi_t),
+\]
+where $K_t$ is the set of retained claims with their evidence status, $R_t$ the available representations, $N_t$ recorded failures and obstructions, $V_t$ verification procedures, $Q_t$ pending questions, and $\pi_t$ the policy selecting investigations under resource constraints. An experiment, proof, objection, or decision induces a transition $S_t\mapsto S_{t+1}$. Crucially, the admissible questions and actions can depend on the state, not on a fixed list supplied at time zero.
+
+The distinction between a stationary policy and a stationary state is elementary but useful: even an unchanging rule for selecting the next investigation can produce a changing sequence of states. It need not imply unbounded growth, and an autonomous machine could implement the same process. The model is a way to describe the observations, not a theorem that the historical programme follows an optimal policy.
+\newpage
+\sect{08 / THE PHILOSOPHICAL CONSEQUENCE}{Understanding is not the same frontier as discovery}
+There are at least three different frontiers to distinguish:
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}\toprule
+\textbf{Discovery}&Which questions and candidate claims can the system generate?\\[3pt]
+\textbf{Justification}&Which claims can be supported by reliable proofs and appropriately checked evidence?\\[3pt]
+\textbf{Understanding}&Which justified results can people internalize and use in unfamiliar problems?\\\bottomrule
+\end{tabularx}
+\end{center}
+The two trajectories provide evidence about the first two and about attempts to improve representations. They do not measure understanding in the third sense. A visual diagram or a shorter proof is a resource for learning, not evidence that transfer has occurred. A prospective experiment could compare held-out proof reconstruction and transfer after one-shot versus iterative explanation, with matched time and inference budgets. A separate matched-budget research experiment could test the incremental value of human steering. Neither comparison exists in this retrospective record.
+
+\textbf{Reading Strogatz carefully.} His proposed steady state does not say that human learning necessarily stops. Nor does it deny that explanations will be excellent or that people will continue finding connections and applications. What our study adds is a concrete account of how a question can be an output of investigation, not only its input, and how criticism and explanation can act as state changes. This elaborates his scenario rather than disproving it. Nothing here shows that machines cannot eventually perform the same steering, criticism and synthesis more effectively.
+
+\textbf{The counterevidence is part of the result.} There are serious withdrawals and dead ends, unresolved actor attribution, a failed prior-art screen, shared transcription errors, formalization boundaries and still-open arithmetic questions. The gap-mining notes describe a strategy analogous to game-tree move ordering: cheaply rank possibilities before spending expensive proof and literature effort. But their founding apparent empty seam was overturned by further reading, and the screen was found biased. A heuristic allocates work; it cannot certify novelty.\ev{A03,A04,G01,G03,U08,B15,B25}
+
+The study is retrospective, selected for two extant manuscripts, and based on incomplete historical records. It does not establish collaboration's comparative advantage, the causal necessity of particular human contributions, mathematical correctness or novelty, or infinite human explanatory growth. User reports of continuous involvement, varied model sampling and new-model revisits are first-person accounts, not measured frequencies. Solicited expert feedback is not equivalent to completed external refereeing.\ev{A33,A36,A42,A43}
+
+\claim{The optimistic possibility does not require a monopoly on creativity.}
+In the spirit of David Deutsch's emphasis on open-ended explanatory knowledge, the important question is not whether a human can solve a problem faster than a machine. It is whether participation in the process can keep changing the questions a human is able to ask, and the mathematics a human can understand. This study describes one finite example of a research process attempting precisely that. It cannot settle its asymptotic future.
+
+A future steady state could be a stable way of participating in an indefinitely changing intellectual world. The research artifact would be one carefully dated and justified state within that process, not its final purpose.
+\newpage
+\sect{EVIDENCE / READING GUIDE}{Sources and limits of the record}
+\textbf{Primary historical source.} Codex Terra, \emph{Cubic-threefolds research archaeology}, public-facing snapshot supplied by the researcher, 8 December 2026. Pinned monorepo revision\par\noindent{\small\texttt{dc8fdef39a6cb55a899dc6437dae104d07efde1d}}.\par All bracketed evidence IDs refer to the Terra table \texttt{data/evidence.tsv}. Named Terra files are paths relative to the supplied packet. The complete received archive and its extracted files are included. The table below gives the principal reading routes, not a list of newly read external publications.
+\begin{center}
+\small\begin{tabularx}{\linewidth}{@{}p{.26\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Topic & Terra documents and evidence\\\midrule
+Census and chronology & \texttt{LANE\_CHRONOLOGY.md}, \texttt{data/cards.tsv}, \texttt{data/milestones.tsv}\\[2pt]
+Stabilization & \texttt{CASE\_A\_STABILIZATION.md}; A01--A24, RA01--RA13\\[2pt]
+Fano cycles & \texttt{CASE\_B\_FANO\_CYCLES.md}, \texttt{WORKED\_RESEARCH\_LOOP.md}; B01--B43, RB01--RB03\\[2pt]
+Correction and steering & \texttt{CORRECTIONS\_IN\_PRACTICE.md}, \texttt{USER\_SESSION\_EXAMPLES.md}; U08, B18, B41--B43\\[2pt]
+Infrastructure & \texttt{CLAIMS\_AND\_VERIFICATION.md}, \texttt{RESEARCH\_PRACTICES.md}, \texttt{RESEARCH\_AS\_SEARCH.md}; CT01--CT08, A25--A30, G01/G03, T08/T09\\[2pt]
+Revision history & \texttt{POST\_DOI\_ITERATIONS.md}; A38--A41\\[2pt]
+Bias and interpretation & \texttt{COUNTEREVIDENCE\_AND\_LIMITATIONS.md}\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Focal mathematical manuscripts (as identified in the supplied record).}
+\begin{itemize}
+\item T. Rudd, \emph{One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds}. \href{https://github.com/tavisrudd/cubic-stabilization-m1}{Repository}; \href{https://doi.org/10.5281/zenodo.21909943}{concept DOI 10.5281/zenodo.21909943}. The statement and verification boundaries are reported in A07, CT02--CT05 and CT08.
+\item T. Rudd, \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve}. \href{https://github.com/tavisrudd/sym5-fano-selmer}{Repository}; \href{https://doi.org/10.5281/zenodo.24802771}{concept DOI 10.5281/zenodo.24802771}. See B08--B13 for the reported arguments and revisions.
+\end{itemize}
+\textbf{Discussion.} S. Strogatz, \href{https://x.com/stevenstrogatz/status/2130004376160743450}{\emph{The steady state of human math}}, text supplied by the researcher; D. Deutsch, \emph{The Beginning of Infinity}, philosophical allusion. No external literature search or new reading of the mathematical manuscripts was undertaken for this draft. The names of Hartlieb and Fassina and their mathematical roles are taken from the archaeology, not a new primary-source verification.
+
+\textbf{Reproduction and privacy.} The accompanying packet retains Terra's original manifest and adds a validation script for inventory counts, graph/evidence references and the quoted arithmetic check. These validate the supplied data, not the underlying private archive. The source-based regeneration requires separately held repositories and session evidence. This paper's diagrams and conclusions are a new interpretive synthesis; the source packet's observations and limitations remain unchanged.
+\end{document}

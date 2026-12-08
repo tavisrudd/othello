@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1400
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   2026-12-08 Astra dossier intake (beginning_of_infinity_research_packet.zip, explanation_frontier_research_packet.zip)
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a25726-2d35-76e7-b386-ddcf977b0086
+:ADDED: [2026-12-08 Tue 12:34]
+:CARD_PRIORITY: B
+:END:
+:LOGBOOK:
+- CARD_PRIORITY (none) → B [2026-12-08 Tue 12:34]
+  User: tavis
+:END:
+#+title: C1400 — non-formal-bloggy: import beginning-of-infinity and explanation-frontier packets, verify checks, and prep for publication
+#+date: 2026-12-08
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25726-2d35-76e7-b386-ddce7780c57c
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+Imported two non-formal essay/research-note packets (2026-12-08) into =papers/non-formal-bloggy/=:
+- =~/Downloads/beginning_of_infinity_research_packet.zip= (SHA-256 =f8148495fce69724...=) -> =papers/non-formal-bloggy/beginning-of-infinity/= (retrospective case study & research archaeology on =sym5-fano-selmer= and =cubic-stabilization-irrationality= / =cubic-stabilization-m1=, plus unsent =RESPONSE_TO_STROGATZ.md=)
+- =~/Downloads/explanation_frontier_research_packet.zip= (SHA-256 =64587050f52a9cf4...=) -> =papers/non-formal-bloggy/explanation-frontier/= (7-page illustrated branching/percolation & decision-theory compatibility note + visual abstract + =checks/verify.py= + =RESPONSE_TO_STROGATZ.md=)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25726-2d35-76e7-b386-ddcd2f359acd
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+- Allowed paths: =papers/non-formal-bloggy/beginning-of-infinity/=, =papers/non-formal-bloggy/explanation-frontier/=, =papers/non-formal-bloggy/README.md=, =notes/C1400/=.
+- Acceptance gate:
+  1. Verify =SHA256SUMS= in both subdirectories and replay =explanation-frontier/checks/verify.py= and =beginning-of-infinity/validation/check_synthesis.py=.
+  2. Confirm =RESPONSE_TO_STROGATZ.md= and manuscript text match Tavis's intended framing (non-formal / blog-style) and update =papers/non-formal-bloggy/README.md=.
+
+* TODO non-formal-bloggy: import beginning-of-infinity and explanation-frontier packets, verify checks, and prep for publication
+:PROPERTIES:
+:ID: org:01a25726-2d35-76e7-b386-ddcced2e7025
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

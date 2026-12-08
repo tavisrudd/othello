@@ -1,0 +1,8 @@
+Packet checks passed: 164 evidence records, 27 milestones, 28 edges.
+Hashes and references checked; source claims and mathematical proofs were not verified.
+Original archive and extracted packet: byte-identical file contents
+Card inventory: 126 distinct IDs; current-lifecycle counts 75 / 9 / 17 / 1
+Release-era table: 280 later rows, 94 primary TeX/Bib touches; six Selmer mirror tags
+Quoted two-row determinant: 4 modulo 7 (arithmetic only)
+All 65 explicit evidence-ID tokens in the TeX resolve; range shorthand checked at endpoints.
+No mathematical proof, original Git extraction, underlying transcript, or external literature was verified.

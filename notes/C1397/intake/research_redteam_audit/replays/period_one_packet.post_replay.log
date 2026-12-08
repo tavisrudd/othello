@@ -1,0 +1,16 @@
+./AUDIT.md: OK
+./README.md: OK
+./manuscript.pdf: OK
+./manuscript.tex: OK
+./results/geometry.json: OK
+./results/geometry.log: OK
+./results/local.json: OK
+./results/local.log: OK
+./results/raw.json: OK
+./results/raw.log: OK
+./results/tensor.json: OK
+./results/tensor.log: OK
+./verify_geometry.py: OK
+./verify_local.py: OK
+./verify_raw.py: OK
+./verify_tensor.py: OK

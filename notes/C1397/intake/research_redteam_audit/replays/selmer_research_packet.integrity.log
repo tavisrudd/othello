@@ -1,0 +1,15 @@
+AUDIT.md: OK
+README.md: OK
+checks.log: OK
+depth3_bruteforce.log: OK
+kummer_witness.py: OK
+manuscript.pdf: OK
+manuscript.tex: OK
+results/checks.json: OK
+results/depth3_bruteforce.json: OK
+results/depth3_witnesses.json: OK
+results/tower_bounds.csv: OK
+results/tower_bounds_refined.csv: OK
+verify.py: OK
+verify_depth3.py: OK
+witness.log: OK

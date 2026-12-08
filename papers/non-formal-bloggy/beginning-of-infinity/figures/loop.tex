@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Latex,font=\small,box/.style={draw=navy!50,rounded corners=3pt,minimum width=3.75cm,minimum height=1cm,align=center},arr/.style={->,teal,thick}]
+\node[box] (q) at (0,0){Questions};
+\node[box] (d) at (6.1,0){Candidate discoveries};
+\node[box] (c) at (6.1,-1.9){Criticism and verification};
+\node[box,draw=teal,fill=teal!5] (r) at (0,-1.9){Explanations and\\new representations};
+\draw[arr] (q)--(d);\draw[arr] (d)--(c);\draw[arr] (c)--(r);\draw[arr] (r)--(q);
+\node[align=center,font=\footnotesize,text=muted] at (3.05,-.95){Selection, taste,\\resource allocation};
+\node[draw=navy!25,rounded corners=3pt,align=center,minimum height=.65cm,minimum width=9.85cm,text=navy] (m) at (3.05,-3.1){Persistent record: cards, claims, representations, failures and methods};
+\draw[<->,muted] (r.south)--(r.south|-m.north);\draw[<->,muted] (c.south)--(c.south|-m.north);
+\end{tikzpicture}

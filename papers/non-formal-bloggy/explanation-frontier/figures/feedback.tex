@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex, every node/.style={font=\small}, stage/.style={draw=navy!50,rounded corners=3pt,minimum width=3.45cm,minimum height=.91cm,align=center,fill=white}, arr/.style={->,line width=1.1pt,draw=teal}]
+\node[stage] (u) at (0,0) {\textbf{Understanding}\\[-1pt] $U_t$};
+\node[stage] (q) at (5.1,0) {\textbf{Better questions}\\[-1pt] $Q(U_t)$};
+\node[stage] (d) at (5.1,-2.1) {\textbf{Machine discovery}\\[-1pt] proofs and structures};
+\node[stage,draw=teal,fill=teal!8] (e) at (0,-2.1) {\textbf{Explanation}\\[-1pt] representation and transfer};
+\draw[arr] (u)--(q) node[midway,above,font=\footnotesize] {generates};
+\draw[arr] (q)--(d) node[midway,right,font=\footnotesize] {explores};
+\draw[arr] (d)--(e) node[midway,below,font=\footnotesize] {reorganizes};
+\draw[arr] (e)--(u) node[midway,left,font=\footnotesize,align=right] {changes\\the state};
+\node[font=\scriptsize,align=center,text=muted] at (2.55,-1.05) {Human taste,\, verification,\\and selection act throughout.};
+\end{tikzpicture}

@@ -1,0 +1,349 @@
+\def\packetnum{01 / CONFERENCE NETWORKS}
+\input{preamble.tex}
+\begin{document}
+\front{01}{Frustration, spectral rigidity, and global dynamics of conference networks}{A theorem-driven companion to balanced-cut rigidity; exact six-spin orbits, a rank threshold, and nonlinear Hermitian holonomy.}
+\section*{Research synopsis}
+\textbf{Consolidated reading edition, 8 December 2026.} The subsequent degree-completeness and separatrix proofs in Packet III resolve the earlier real planar conjectures; Packet IV develops order ten, and Packet V gives the stochastic continuation. This edition incorporates the red-team priority findings. The retained calculations are the original developmental proofs, not a newly refereed version.
+The central objective is to understand how the extreme linear regularity $C^2=(n-1)I$ constrains a genuinely nonlinear energy landscape. The results below turn the original conference-cut paper \cite{rudd} into a concrete dynamical research program, directly adjacent to the synchronization/optimization interface of Abdalla, Bandeira, Kassabov, Souza, Strogatz and Townsend \cite{expander}.
+
+\begin{tabular}{@{}p{0.26\linewidth}p{0.66\linewidth}@{}}
+\toprule
+\textbf{Status} & \textbf{Result or target}\\\midrule
+\status{Proof} & Every second-order critical point of the real conference spin system in dimension $r\ge n/2$ is a global ground state; all nonglobal critical points have negative curvature.\\[3pt]
+\status{Proof} & For order six the rank-three ground state is unique as a Gram matrix, the planar optimum is strictly between the Ising and rank-three optima, and $M_2=12$ by the later completeness theorem in Packet III (the weaker original bound is proved below).\\[3pt]
+\status{Exact finite checks} & 132 distinct nondegenerate phase equilibria, modulo global rotation, in eight energy/index levels; exact representatives, Hessians and signed-permutation orbit sizes.\\[3pt]
+\status{Proof} & A nonreal triangle holonomy supplies exact stationary phase branches for every Hermitian order-six conference matrix. A purely imaginary triangle holonomy guarantees attainment of the spectral upper bound.\\[3pt]
+\status{Proof} & Easy-plane anisotropy gives a supercritical pitchfork at $\kappa_c=\sqrt{10}-2$, with an exact positive quartic coefficient.\\[3pt]
+\status{Proof} & Cospectral unsigned two-lifts have a complete spectral formula; for $n\ge 10$ no fully antipodal paired equilibrium is second-order stable.\\[3pt]
+\status{Resolved in III} & The 132 equilibria exhaust the real six-mode phase torus; $M_2=12$ and there are no spurious planar minima. See Packet III for the proof.\\
+\bottomrule
+\end{tabular}
+
+\textbf{Current disposition.} The exact planar orbit classification and dodecahedral graph were completed in Packet III. Keep the half-rank theorem and Hermitian branches as supporting results; the main follow-up is now the noise paper (Packet V).
+
+\newpage
+\tableofcontents
+\newpage
+\section{Model, conventions and first principles}
+Let $C=C^*$ be a conference matrix: $C_{ii}=0$, $|C_{ij}|=1$ for $i\ne j$, and $C^2=qI$, $q=n-1$. Since $\tr C=0$, $n=2m$ is even and its two eigenvalues are $\pm\sqrt q$, each of multiplicity $m$. We use unnormalized interactions, and for complex phases $z_i=e^{i\theta_i}$ set
+\begin{equation}\label{eq:E}
+ \E_C(\theta)=-\tfrac12 z^*Cz,\qquad \dot\theta_i=\operatorname{Im}(\bar z_i(Cz)_i).
+\end{equation}
+Switching by a diagonal unitary $D$ maps $(C,z)$ to $(DCD^*,Dz)$ without changing energy or the Hessian spectrum. The gauge-invariant triangle product is $\tau_{ijk}=C_{ij}C_{jk}C_{ki}$. All phases are considered modulo common rotation; conjugation is an extra symmetry only for real $C$ (or if the coupling is conjugated as well).
+
+At a critical point $Cz=\diag(h)z$, with $h_i=\operatorname{Re}(\bar z_i(Cz)_i)$. Put $W_{ij}=\operatorname{Re}(\bar z_i C_{ij}z_j)$. The phase Hessian is
+\begin{equation}\label{eq:H}
+ L=\diag(h)-W,\qquad L\one=0,\qquad \sum_i h_i^2=nq,\qquad z^*Cz=\sum_i h_i.
+\end{equation}
+The third identity follows from $\|Cz\|^2=q\|z\|^2$. In particular $L\succeq0$ implies $h_i\ge0$. This local-field sphere constraint is a strong exact reduction unavailable for generic signed graphs.
+
+For real $C$ extend to $r$-component unit spins, with $X\in\R^{n\times r}$ and rows $x_i$ of norm one. Set
+\[
+ M_r=\max \tr(X^\top CX),\qquad \E_r(X)=-\tfrac12\tr(X^\top CX).
+\]
+Stationarity is $KX=0$, $K=\diag(h)-C$, $h_i=x_i^\top(CX)_i$. The tangent space consists of matrices $U$ with $u_i\cdot x_i=0$. Its Hessian quadratic form is $\tr(U^\top K U)$; this follows by differentiating along geodesics on each sphere. Again $\sum h_i^2=nq$ at a critical point.
+
+\begin{proposition}[Binary states]\label{prop:binary}
+For real $C$ with nonsquare $q$, every binary phase equilibrium is unstable. In fact, for any $q$ a binary phase equilibrium can be second-order stable only if $Cs=\sqrt q\,s$, where $s\in\{\pm1\}^n$.
+\end{proposition}
+\begin{proof}
+Binary phases are stationary. In switching coordinates their Hessian is congruent to $K=\diag(s_i(Cs)_i)-C$. For $P_+=(I+C/\sqrt q)/2$,
+\[
+ \tr(P_+K)=\tfrac12(s^\top Cs-n\sqrt q)\le0.
+\]
+If the bound is strict, $K$ has a negative direction. Equality in the Rayleigh bound requires $Cs=\sqrt q\,s$. For nonsquare $q$ that is impossible since $s^\top Cs$ is integral. Conversely an eigenvector as specified has $K=\sqrt q I-C\succeq0$ and is a global minimum.
+\end{proof}
+
+\section{An all-order benign landscape theorem}
+The SDP upper bound is especially simple:
+\[
+ \max\{\tr(CG):G\succeq0,\ \diag G=\one\}=n\sqrt q.
+\]
+Indeed $G_*=I+C/\sqrt q=2P_+$ is feasible, rank $m$, and attains it. Equality holds precisely when $\im G\subseteq\im P_+$. The SDP face can be nontrivial in larger orders, so uniqueness must not be asserted in general.
+
+\begin{lemma}[Tangent correction criterion (Burer--Monteiro)]\label{lem:correction}
+For any real symmetric cost matrix at a stationary $X$, let $d=\dim\operatorname{span}\{x_i x_i^\top\}_{i=1}^n$. If $\rank X<r$ or $n-d<r$, a second-order critical point is SDP-optimal.
+\end{lemma}
+\begin{proof}
+If $K$ is not PSD choose $a$ with $a^\top Ka<0$. For rank-deficient $X$, choose $0\ne w\in\ker X$ and take $U=aw^\top$; it is tangent and its Hessian form is negative. Otherwise consider $U=aw^\top+XS$, with $S\in\Sym_r$. The tangency equations are
+\[
+ (x_i^\top S x_i)_{i=1}^n=-(a_i x_i\cdot w)_{i=1}^n.
+\]
+The range of the linear map on the left has dimension $d$. Requiring the right side to belong to it imposes at most $n-d$ homogeneous linear conditions on $w$. Thus there exists $w\ne0$ when $n-d<r$, and then a suitable $S$. Since $KX=0$,
+$\tr(U^\top KU)=\|w\|^2 a^\top Ka<0$, contradicting second-order criticality. Consequently $K\succeq0$. It is a dual slack certifying optimality, since $\tr(CXX^\top)=\sum h_i$ and $\tr(CG)\le\sum h_i$ for all feasible $G$.
+\end{proof}
+
+\begin{theorem}[Conference landscape at half rank]\label{thm:rank}
+For a real symmetric conference matrix of order $n=2m\ge 6$ and spin dimension $r\ge m$, every second-order critical point attains $M_r=n\sqrt q$. Every nonglobal critical point has a negative Hessian direction. For order two the continuous-spin assertion holds for $r\ge2$ by direct inspection; the discrete $r=1$ model is outside the second-order criterion.
+\end{theorem}
+\begin{proof}
+Only full-column-rank $X$ remains after Lemma \ref{lem:correction}. Any $r$ independent row vectors give $r$ linearly independent outer products, so $d\ge r$. For $r>m$ the lemma applies. For $r=m$, it applies unless $d=m$. Suppose $d=m$. Choose a row basis $b_1,\ldots,b_m$. After an invertible linear change carrying this basis to the standard basis, all row outer products are diagonal. Each row must therefore lie on one basis line; the unit rows partition into $m$ nonempty groups of vectors $\pm b_j$. For a row outside group $j$, the equation $CX=\diag(h)X$ forces a sum of $\pm1$ coefficients over group $j$ to vanish. Each group has even size, so with $2m$ rows each is a pair. Within each pair the local field is then $h_i=\pm1$, as all other group contributions vanish. This gives $\sum h_i^2=n$, contrary to $nq>n$. Thus $d>m$ and the lemma applies. Any stationary point not SDP-optimal must violate second-order criticality, as claimed.
+\end{proof}
+
+\textbf{Dynamical corollary.} For $r\ge m$, analytic gradient flow on the compact product of spheres converges to a single critical point (the analytic gradient inequality gives finite tail length). Nonglobal critical points are strict saddles. The local center-stable manifold theorem and a countable subcover of saddle neighborhoods imply that the set of initial conditions converging to such saddles has measure zero. Hence almost every initial spin configuration converges to the SDP-optimal set. This is not a claim of common-phase synchrony: the interactions are frustrated and the ground state generally has rank larger than one.
+
+\textbf{Priority boundary.} The rank-deficient argument is standard in Burer--Monteiro theory \cite{bvb,ww}. The full-rank tangent correction is also a direct specialization of Boumal--Voroninski--Bandeira, Theorem~3.4: the exposed face has dimension $r(r+1)/2-d$, and their negative-slack-eigenvalue bound is $\lfloor(n-d)/r\rfloor$. We retain the short independent proof for exposition. The elliptope extremality criterion underlying rank-three uniqueness is classical \cite{litam}. The endpoint $r=m$ uses the conference identity and complete signed support; its novelty relative to existing deterministic rank thresholds has not been established by an exhaustive search. It is a useful exact theorem even if the general criterion is known.
+
+\begin{corollary}[A stronger structural test]
+If $X$ is a nonglobal second-order critical point of a real conference system, then $\rank X=r$ and $\dim\operatorname{span}(x_i x_i^\top)\le n-r$. In particular any candidate spurious minimum must satisfy explicit algebraic degeneracies of its quadratic row features.
+\end{corollary}
+This suggests rank thresholds smaller than $n/2$: for $r$ just above $\sqrt{2n}$, generic spin features span $\R^n$ in the tangency map, but nongeneric critical points cannot be excluded solely by generic dimension counting. A theorem classifying their degeneracies is a natural ceiling.
+
+\section{Order six: the exact rank-three transition}
+We fix the following representative, switching-equivalent to the real order-six matrix in \cite{rudd}:
+\[
+ C=\begin{pmatrix}
+0&1&1&1&1&1\\1&0&1&-1&-1&1\\1&1&0&1&-1&-1\\
+1&-1&1&0&1&-1\\1&-1&-1&1&0&1\\1&1&-1&-1&1&0
+\end{pmatrix}.
+\]
+Indices are $0,\ldots,5$; positive edges on $1,\ldots,5$ form a pentagon. The dephased classification follows directly from the orthogonality of row zero to each other row: on the other five vertices, each vertex has two positive and two negative neighbors, hence the positive graph is a 5-cycle. The signed permutation group modulo central $-I$ has order 60 (the exact check is in the companion code). An anti-switching permutation exchanges pentagon edges and nonedges and sends $C$ to $-C$.
+
+\begin{theorem}[Unique three-dimensional ground Gram matrix]\label{thm:unique}
+$M_1=10$, $M_2<M_3=6\sqrt5$, and $M_r=6\sqrt5$ for all $r\ge3$. Every rank-three ground state is the same up to a global orthogonal transformation. Almost every three-dimensional gradient trajectory converges to this orbit.
+\end{theorem}
+\begin{proof}
+$M_1$ follows from the exact 32-state binary census in Section \ref{sec:census}. For the rest factor $G_*=VV^\top$ with $V\in\R^{6\times3}$. Its rows $v_i$ have norm one, $|v_i\cdot v_j|=1/\sqrt5$, and $V^\top V=2I$. Any SDP optimum is $VSV^\top$ for some PSD $S\in\Sym_3$. The six equations $v_i^\top Sv_i=1$ force $S=I$: the Gram matrix of the six outer products has diagonal 1 and off-diagonal $1/5$, hence is invertible. The unique optimizer has rank three. Compactness of the rank-two feasible set gives strict inequality. The flow assertion follows from Theorem \ref{thm:rank} and uniqueness.
+\end{proof}
+
+\begin{theorem}[A quantitative planar gap]\label{thm:gap}
+For the real order-six conference system,
+\begin{equation}\label{eq:gap}
+ 12\le M_2<\frac{4\sqrt5}{3}(1+\sqrt{10})=12.4095143858\ldots<6\sqrt5.
+\end{equation}
+Thus at least $6\sqrt5-\frac{4\sqrt5}{3}(1+\sqrt{10})>1$ of objective is lost when the ground state is forced into a plane.
+\end{theorem}
+\begin{proof}
+The lower bound is the exact phase configuration in Section \ref{sec:census}. To prove the upper bound, use $P_+=VV^\top/2$ and duality of the Euclidean and phase norms:
+\[
+ M_2=\sqrt5\left(\max_{\|w\|=1,w\in\C^3}
+ \left(\sum_{i=0}^5 |v_i^\top w|\right)^2-6\right).
+\]
+Write $w=u+iv$, and $S=uu^\top+vv^\top\succeq0$, $\tr S=1$, $\rank S\le2$. With $a_i=v_i^\top Sv_i$, the outer-product frame operator acts by $2$ on the scalar direction and $4/5$ on the five-dimensional traceless space. Therefore
+\[
+ a_i\ge0,\quad \sum_i a_i=2,\quad
+ \sum_i a_i^2=\tfrac25(1+2\tr S^2)\ge\tfrac45.
+\]
+Relax to all nonnegative six-tuples with these moments. Mixing a tuple toward the uniform vector increases $\sum\sqrt{a_i}$ by strict concavity until the second moment equals $4/5$. If some entries vanish, Cauchy--Schwarz gives support at least five, and a five-element support forces $a_i=2/5$ on it. For full support, Lagrange multipliers imply that the positive values solve $1/(2\sqrt a)=\alpha+\beta a$, hence there are at most two distinct values. If $k$ entries are high, they are
+\[
+ a=\tfrac13+\sqrt{\tfrac{6-k}{45k}},\quad
+ b=\tfrac13-\sqrt{\tfrac{k}{45(6-k)}}.
+\]
+Nonnegativity permits $k=1,2,3,4$ and a boundary $k=5$. Substitution (or squaring the radicals) gives the largest sum at $k=1$: $\sqrt{2/3}+5\sqrt{4/15}$. The resulting value is the right-hand side of \eqref{eq:gap}. Equality in the relaxation forces one $a_i=2/3$ and all others $4/15$. The unique $S$ with these measurements is $I/6+v_i v_i^\top/2$, which has rank three. Hence equality is impossible in the original rank-two problem.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Model& dimension & objective & status\\\midrule
+Ising & 1 & 10 & exact\\
+XY / phase & 2 & 12 & exact in Packet III\\
+Heisenberg / SDP & $\ge3$ & $6\sqrt5$ & exact\\\bottomrule\end{tabular}
+\end{center}
+The scalar relaxation discards the rank-two determinant equation $\det S=0$. Retaining it in the six scalar measurements, using the invertible linear map $S\mapsto a$, is a small semialgebraic optimization problem on a fixed simplex. It offers a second, independent approach to the exact value $M_2$.
+
+\section{132 exact critical points on the five-torus}\label{sec:census}
+The computations below are reproducible via \texttt{exact\_orbits.py}. Orbit sizes are exact enumerations over all 720 permutations, using rational arithmetic in the quadratic and quartic extensions described below. A separate numerical root search is not an exhaustion proof. All Hessians are for the energy in \eqref{eq:E}; the displayed polynomials include the single rotation zero. Counts are on the quotient by common rotation, not by switching permutations.
+
+\subsection{Stable three-phase configurations}
+Take $\theta_*=(0,-\pi/3,-\pi/3,0,\pi/3,\pi/3)$. Direct substitution gives $h=(3,1,3,1,3,1)$ and $\E=-6$. The Hessian eigenvalues are
+\[
+ 0,\quad4,\quad 2-\sqrt{10}/2\ (\text{twice}),\quad 2+\sqrt{10}/2\ (\text{twice}).
+\]
+The gap $2-\sqrt{10}/2>0$ makes each orbit point a strict local minimum on the quotient. The signed symmetry orbit has 20 distinct configurations; conjugation belongs to that orbit. The anti-switching permutation maps it to a 20-point orbit of strict maxima. The 20 minima are established local minima, not yet proved global.
+
+\subsection{The nearby index-one saddle}
+Let $a$ be the unique root in $(0,1)$ of
+\[
+ f(a)=a^4+2a^3+a^2-2a-1=0,
+ \qquad b=\frac{a}{1+a}=a^3+a^2-1.
+\]
+Equivalently $a^2+b^2=1$, and $a,b>0$. Uniqueness follows from strict increase of $a^2+(a/(1+a))^2$ on $(0,1)$. The representative is
+\[
+ z=(1,i,-1,-i,a-ib,a+ib).
+\]
+Direct substitution gives $h=(2a-1,2b+1,2a-1,2b+1,a^2-b^2+2a+2b,a^2-b^2+2a+2b)$ and
+\[
+ \E=-a^2+b^2-4a-4b=-5.9688707\ldots.
+\]
+Its characteristic polynomial factors as
+\begin{multline*}
+ \lambda\bigl(\lambda-(2a-2)\bigr)\bigl(\lambda-(2b+2)\bigr)\\
+ \cdot(\lambda^2-4(a+b)\lambda+12ab)\bigl(\lambda-(2a^2-2b^2+2a+2b)\bigr).
+\end{multline*}
+Exactly one eigenvalue, $2a-2$, is negative. The two roots of the quadratic are positive since its discriminant is $16(a^2-ab+b^2)>0$, and its sum and product are positive. The last root is positive as $a>b>0$. The signed group generates 30 configurations, conjugation included. Anti-switching gives 30 index-four configurations at the opposite energy.
+
+The difference $\Delta=6-a^2+b^2-4a-4b=0.0311293\ldots$ between this saddle and the known local minimum is a candidate escape barrier, not a proved mountain-pass height. To identify the actual adjacency of basins, follow both unstable branches of each saddle and certify their limiting minima. A symmetric graph with 20 vertices and 30 saddle edges suggests a dodecahedral adjacency pattern, but the counts alone do not prove it.
+
+\subsection{Binary census and Morse data}
+Normalize $z_0=1$ and enumerate the remaining five signs. Exact integer arithmetic gives the following table. The anti-switch maps every negative-energy row to its positive-energy counterpart, replacing index $k$ by $5-k$.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}\toprule
+Energy & Count & Index & Nullity on quotient & Full Hessian characteristic polynomial\\\midrule
+$-5$&6&2&0&$\lambda(\lambda-6)(\lambda^2-2\lambda-4)^2$\\
+$-3$&10&2&0&$\lambda(\lambda-2)(\lambda^2-2\lambda-12)^2$\\
+$3$&10&3&0&$\lambda(\lambda+2)(\lambda^2+2\lambda-12)^2$\\
+$5$&6&3&0&$\lambda(\lambda+6)(\lambda^2+2\lambda-4)^2$\\\bottomrule\end{tabular}
+\end{center}
+Together with the two nonbinary orbits and their anti-switches, the exact known critical points total 132. The 2,500-start seeded floating-point solve of the five stationary equations (script \texttt{explore.py}) recovered exactly these counts; it cannot rule out small basins, degenerate or nonreal roots.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Index &0&1&2&3&4&5\\\midrule
+Known nondegenerate points &20&30&16&16&30&20\\
+Betti numbers of $T^5$ &1&5&10&10&5&1\\\bottomrule\end{tabular}
+\end{center}
+The later completeness theorem in Packet III establishes that the Morse polynomial is $20+30t+16t^2+16t^3+30t^4+20t^5$. Subtracting $(1+t)^5$ gives $(1+t)(19+6t+6t^3+19t^4)$, consistent with all Morse inequalities. This is a consistency check, not an upper bound on the number of points.
+
+\begin{theorem}[Exact planar landscape; proved in Packet III]\label{conj:132}
+These 132 points exhaust the quotient torus. In particular, $M_2=12$, all 20 minima are globally optimal and the nonglobal critical points are strict saddles. The index-one saddle connection graph is the dodecahedral graph.
+\end{theorem}
+The degree budget and the invariant-flow proof are in Packet III, Sections 2--4, with a further analytic boundary argument in Packet IV. This packet alone does not prove the exhaustion.
+
+\subsection{Historical exact-completion strategies}
+\textbf{Laurent system.} Set $z_0=1$ and use $z_j\in\C^*$ as algebraic variables. Stationarity on the phase torus is the restriction of
+\[
+ \sum_j C_{ij}(z_j/z_i-z_i/z_j)=0,\qquad i=1,\ldots,5.
+\]
+Clear denominators and saturate by $\prod_{j=1}^5z_j$. A complete algebraic computation must prove zero dimensionality or explicitly handle positive-dimensional components, isolate the real phase-torus points (using $z_i\bar z_i=1$), and certify multiplicities. The generic complete-graph symmetric adjacency-polytope upper bound is $\binom{10}{5}=252$ isolated complex solutions counted with multiplicity (compare \cite{chen}); it does not certify 132. A rational univariate representation or certified homotopy with infinity accounting would be compelling.
+
+\textbf{Diagonal discriminant reduction.} Every nonbinary real phase state yields a real matrix $K=\diag(h)-C$ of nullity at least two because both real and imaginary parts of $z$ lie in its kernel. Its determinant is the special conference pencil
+\begin{equation}\label{eq:pencil}
+ F(h)=e_6(h)-e_4(h)+2\sum_{|T|=3}\tau_T\prod_{i\in T}h_i+5e_2(h)-125.
+\end{equation}
+To see this, use principal-minor expansion, 2-minors $-1$, 3-minors $2\tau_T$, 4-minors $5$, 5-minors $0$, and $\det C=-125$; the triangle sign changes on complementation by Jacobi's identity. For real symmetric $K$, $F=0$ and all six $\partial_i F=0$ are equivalent to nullity at least two: at nullity one its adjugate is a nonzero multiple of a rank-one outer product, so some diagonal cofactor is nonzero. Add $\sum h_i^2=30$. For each real solution take a kernel basis $V_h$ and solve
+\[
+ G=V_h S V_h^\top,\quad S\succeq0,\quad \rank S\le2,\quad G_{ii}=1.
+\]
+This is necessary and sufficient for a stationary rank-at-most-two spin configuration with those fields. At nullity two the diagonal constraints are merely linear in three unknowns; $S\succ0$ yields an actual planar configuration. Test $h_i\ge0$ for prospective minima. The cubic is exactly the support cubic studied in the Clebsch series \cite{portfolio}; this is a concrete nonlinear use, not an analogy.
+
+\textbf{SOS / interval route.} Optimize $\sum\sqrt{a_i}$ with the exact cubic constraint $\det S(a)=0$ and PSD minors in Theorem \ref{thm:gap}; introduce variables $t_i\ge0$, $t_i^2=a_i$. A certificate for $\sum t_i\le\sqrt{6+12/\sqrt5}$ suffices for the value. An attempted degree-two Laurent SOS using $1,C_{ij}z_j/z_i$ and a real symmetric group-invariant Gram matrix was inconsistent after imposing vanishing on the 20 candidate minima (\texttt{sos.py}); this rules out that particular certificate ansatz, not higher degrees or other bases. For a full landscape proof, use interval Newton/Krawczyk with exact symmetry reduction and a rigorously covered five-torus; nondegenerate boxes around the known roots alone are not sufficient.
+
+\section{Hermitian holonomy as a nonlinear energy coordinate}
+\begin{theorem}[Exact balanced-triangle branches]\label{thm:triangle}
+Let $C$ be any Hermitian order-six conference matrix, split into triples $T,T^c$ with blocks $A,R,B$. Suppose the holonomy $\tau_T$ is nonreal. For each eigenvalue $\lambda$ of $A$ and either sign $\sigma=\pm1$, there is a phase equilibrium with fields
+\[
+ h|_T=\lambda+\sigma\sqrt{5-\lambda^2},\quad
+ h|_{T^c}=-\lambda+\sigma\sqrt{5-\lambda^2}.
+\]
+Its objective is $6\sigma\sqrt{5-\lambda^2}$. In particular if $\operatorname{Re}\tau_T=0$ then $M_2^{\C}(C):=\max_{|z_i|=1}z^*Cz=6\sqrt5$.
+\end{theorem}
+\begin{proof}
+The conference identity gives $RR^*=5I-A^2$ and $AR+RB=0$. Both triangle blocks are Hermitian unit-weight triangle adjacencies, diagonally gauge-equivalent to circulant matrices with a constant oriented edge phase, so admit flat Fourier eigenvectors. The eigenvalues of $A$ are the three roots of $\lambda^3-3\lambda-2\operatorname{Re}\tau_T=0$. Nonreal holonomy makes them simple, and $|\lambda|\le2<\sqrt5$ makes $R$ invertible, hence $B$ has simple opposite eigenvalues. Take a flat eigenvector $u$ of $A$, $\|u\|=\sqrt3$. Then $v=R^*u/\sqrt{5-\lambda^2}$ is a $B$-eigenvector at $-\lambda$, also of norm $\sqrt3$ and flat by simplicity. Set $z=(u,\sigma v)$. Direct block multiplication gives the asserted fields and objective. When $\operatorname{Re}\tau_T=0$, choose $\lambda=0$, $\sigma=+1$; the result saturates the spectral bound.
+\end{proof}
+
+This result identifies a precise mathematical bridge to the optical Pareto parameter $t=(\operatorname{Re}\tau_T)^2$. Let $\ell(t)\in[0,1]$ be the absolute value of the smallest-magnitude root of the triangle characteristic polynomial, so $\ell(3-\ell^2)=2\sqrt t$. The theorem guarantees
+\[
+ M_2^{\C}(C)\ge 6\sqrt{5-\ell(t)^2}\quad(0\le t<1).
+\]
+The lower bound decreases from $6\sqrt5$ to $12$ as the real holonomy magnitude increases. It is exact at $t=0$; elsewhere, global optimality is an open question. Near $t=0$ the upper bound and this branch squeeze the deficit:
+\[
+ 0\le6\sqrt5-M_2^{\C}(C)\le \frac{4\sqrt5}{15}t+O(t^2),
+\]
+using $\ell=2\sqrt t/3+O(t^{3/2})$. At $t=1$ simplicity is lost; the theorem does not silently assume it there. The real order-six endpoint has the explicit $12$-valued configuration already given.
+
+\subsection{An explicit deformation and splitting of the minima}
+With the displayed real $C$, set $P=\{2,5\}$ and $N=\{3,4\}$. Let $B_0$ be supported on $P\times N$ with entries copied from $C$. Then
+\[
+ C(s)=C-B_0-B_0^\top+e^{is}B_0+e^{-is}B_0^\top.
+\]
+This is a special case of the known one-parameter Hermitian construction \cite{ettaoui}. The cross-block is $\begin{psmallmatrix}1&-1\\-1&1\end{psmallmatrix}$; its zero row and column sums and the opposite internal signs give $C(s)^2=5I$ (also direct symbolic multiplication). For $T=\{0,2,4\}$ the triangle holonomy is $-e^{is}$, and the eigenvalue $\lambda(s)=2\cos((\pi+s)/3)$ gives a stationary branch for $0<s<\pi$:
+\begin{equation}\label{eq:branch}
+ F_*(s)=6\sqrt{5-4\cos^2((\pi+s)/3)}.
+\end{equation}
+It begins at 12, reaches $6\sqrt5$ at $s=\pi/2$, returns to 12 at $\pi$, and satisfies $F_*'(0^+)=\sqrt3$. At $s=0$, the 20 known local minima continue analytically by the implicit function theorem on the quotient; no new proof of existence of global minima is needed. Their first objective derivatives split with multiplicities $4,12,4$ at $+\sqrt3,0,-\sqrt3$ respectively. These counts follow by exact evaluation of $z^*i(B_0-B_0^\top)z$ on the orbit. See \texttt{deform.py} for numerical continuation and the companion exact checks.
+
+\textbf{What is proved vs observed.} The lower branch \eqref{eq:branch} is exact. The numerical BFGS restarts from the 20 real minima at a grid of 13 deformation values recovered that objective as the best value at every grid point. This neither proves global optimality nor tracks the unstable branches or bifurcations. The exact target is the full branch diagram, including saddle-node annihilations, Hessian zero crossings and exchanges of the global minimum. A global result $M_2^{\C}(C(s))=F_*(s)$ would extend the now-proved real endpoint to the full deformation. The family itself was already studied by Et-Taoui and Makhlouf; novelty, if established, lies in the nonlinear dynamics.
+
+\subsection{Stability in coupling space}
+For two Hermitian couplings $C,C'$,
+\[
+ |M_2^{\C}(C)-M_2^{\C}(C')|\le n\|C-C'\|_{\rm op}.
+\]
+This follows by applying the Rayleigh bound to each unit-modulus $z$. The same inequality after optimizing over switching/permutation compares energy extrema with the distance of conference switching classes. Near a nondegenerate phase equilibrium on the quotient, $\theta'(0)=-L^{-1}_{\one^\perp}\partial_s\nabla\E$ in a mean-zero gauge, so sensitivity is bounded by the inverse Hessian gap. The optical holonomy-defect estimate in \cite{rudd} therefore gives local $O(\sqrt{\text{defect}})$ control of ground-state values and, for the 20 known minima, equilibrium displacements. This uses the manuscript's distance estimate as an input, not a new proof of it.
+
+\section{An exact dimension-unlocking pitchfork}
+The rank transition can be made into an actual bifurcation rather than just a comparison of independent optimization problems. Put the six planar spins into $\R^3$ and introduce an easy-plane anisotropy,
+\[
+ \E_\kappa(X)=-\tfrac12\tr(X^\top CX)+\tfrac\kappa2\sum_i X_{i3}^2,
+ \qquad X_i\in S^2.
+\]
+The known planar minimum persists as a stationary point for every $\kappa$. With its fields $(3,1,3,1,3,1)$ the normal Hessian at $\kappa=0$ is $K=\diag(h)-C$, whose characteristic polynomial is
+\[
+ \lambda^2(\lambda-4)^2(\lambda^2-4\lambda-6).
+\]
+Thus $\kappa_c=\sqrt{10}-2$ is the exact normal stability threshold, at which a single normal direction changes sign. One may take the corresponding eigenvector as
+\[
+ v=(\sqrt{10}-3,1,3-\sqrt{10},-1,3-\sqrt{10},1)^\top.
+\]
+The two normal zero modes at $\kappa=0$ correspond to rigid tilts, but at $\kappa_c>0$ they have positive curvature. The only remaining symmetry zero mode is the common in-plane rotation.
+
+\begin{theorem}[Supercritical nonplanar bifurcation]\label{thm:pitchfork}
+Modulo in-plane rotation, the known planar minimum of the order-six conference system loses stability at $\kappa=\kappa_c$ by a supercritical reflection-symmetric pitchfork. For $\kappa<\kappa_c$ sufficiently close to $\kappa_c$, two locally minimizing nonplanar equilibria emerge, exchanged by reflection in the plane. Their leading normal displacements are $w=t v+o(t)$ with
+\[
+ t^2=\frac{(\kappa_c-\kappa)\|v\|^2}{4B}+O((\kappa_c-\kappa)^2),\quad
+ B=\tfrac34\big((\sqrt{10}-3)^2-1\big)^2>0.
+\]
+\end{theorem}
+\begin{proof}
+Write the local coordinates as $X_i=(\sqrt{1-w_i^2}\cos(\theta_i+\phi_i),\sqrt{1-w_i^2}\sin(\theta_i+\phi_i),w_i)$ and fix the common rotation. At the threshold only $w\parallel v$ has zero curvature; all transverse directions have positive Hessian. Eliminate the transverse variables by the analytic implicit function theorem, using reflection $w\mapsto-w$. The direct quartic term for $w=tv$, $\phi=0$ is
+\[
+ \frac{t^4}{8}\sum_{i<j}W_{ij}(v_i^2-v_j^2)^2.
+\]
+On the two triples $T=\{0,2,4\}$ and $T^c$, $v_i^2$ is constant, respectively $(\sqrt{10}-3)^2$ and $1$. Within each triple the imaginary local fields vanish separately; across the cut they also vanish, as is checked from $z_*$. The coefficient linear in $\phi$ and quadratic in $w=tv$ is consequently zero: for every $i$ it is proportional to $\sum_j C_{ij}\sin(\theta_j-\theta_i)(v_i^2+v_j^2)=0$. No in-plane correction changes the quartic coefficient. The normal complement is odd in $t$ and its leading correction at the threshold is cubic, so it does not change the quartic either. The cross weights sum to 6, giving the stated $B$. The reduced energy is
+\[
+ \E_\kappa(0)+\tfrac12(\kappa-\kappa_c)\|v\|^2t^2+Bt^4+O(t^6+|\kappa-\kappa_c|t^4).
+\]
+An analytic even reduced energy with positive quartic and a simple sign-changing quadratic yields the two stable branches with the displayed leading amplitude. Their transverse eigenvalues remain positive by continuity.
+\end{proof}
+
+This is a direct dynamical link to the rank-three rigidity theorem: raising the allowed spin dimension unlocks the frustrated planar state through a computable instability. It is not yet a global phase diagram in $\kappa$. In particular it remains to show whether the nonplanar branches extend to the unique icosahedral Gram matrix at $\kappa=0$ without a secondary bifurcation.
+
+\section{Unsigned conference two-lifts}
+For real $C$, let $J$ be the all-ones matrix, $S=J-I$, and
+\[
+ A_C=\tfrac12\begin{pmatrix}S+C&S-C\\S-C&S+C\end{pmatrix}.
+\]
+It is the adjacency matrix of a connected $(n-1)$-regular graph on $2n$ vertices. Its symmetric and antisymmetric sectors carry $S$ and $C$, so its spectrum is $n-1$, $-1$ ($n-1$ times), and $\pm\sqrt{n-1}$ (each $n/2$ times). Connectivity follows from simplicity of the top eigenvalue. The $n=6$ lift is the icosahedral graph. Switching gives graph isomorphisms; any inequivalent switching classes give candidate cospectral (not automatically nonisomorphic) networks. The regular expander theorem \cite{expander} applies when $1/\sqrt{n-1}\le0.0816$, e.g. every existing conference order $n\ge152$.
+
+Let $z^+,z^-$ be phase vectors on the two sheets and $x=(z^++z^-)/2$, $y=(z^+-z^-)/2$. Then
+\[
+ z^*A_Cz=2\bigl(|\one^\top x|^2-\|x\|^2+y^*Cy\bigr),\quad
+ |x_i|^2+|y_i|^2=1,\quad\operatorname{Re}(\bar x_i y_i)=0.
+\]
+This exact identity separates collective attraction from signed frustration, but the pointwise constraints couple the two sectors.
+
+\begin{proposition}[Antipodal states cannot be stable in larger lifts]\label{prop:anti}
+A fully sheet-symmetric stationary configuration $z^+=z^-$ of an unsigned conference lift can be second-order stable only at synchrony. For $n\ge10$, every fully antipodal stationary state $z^-=-z^+$ has negative curvature. The explicit real six-mode local minima also produce unstable antipodal states in the icosahedral lift.
+\end{proposition}
+\begin{proof}
+The symmetric sector restricts to the complete graph, whose only second-order stable phases are synchronized: the energy is minus the squared resultant, and a stationary configuration with nonzero resultant consists of phases aligned or antialigned with it, the latter being unstable; a zero resultant has a negative direction. For the antipodal state let $u=z^+$, $R_0=\operatorname{Re}(uu^*)$, and $h_i=\bar u_i(Cu)_i\in\R$. The two Hessian blocks on sheet-symmetric and sheet-antisymmetric perturbations are respectively the signed phase Hessian and $L_-=\diag(h+1)-R_0$. Since $R_0\succeq0$ has rank at most two and trace $n$,
+\[
+ \tr(R_0L_-)=\sum_i h_i+n-\tr(R_0^2)\le n\sqrt{n-1}+n-n^2/2<0
+\]
+for $n\ge10$. For the six-mode minimum, $\sum h_i=12$ and $\sum u_i^2=0$, so $R_0$ has nonzero eigenvalues $3,3$. The trace above is exactly zero. If $L_-\succeq0$, it annihilates $\im R_0$, hence $(\diag(h+1)-3I)R_0=0$. Since $(R_0)_{ii}=1$, this would force $h_i=2$ for every $i$, a contradiction.
+\end{proof}
+
+The 500-start L-BFGS experiment for the icosahedral lift found synchrony in every run. This is weak evidence, not a global synchronization theorem. Mixed sheet configurations are the unresolved obstruction. An effective strategy is to prove stable sheet coalescence ($y=0$) using the phase Hessian and the local-field equations $(Sx\pm Cy)_i=h_i^\pm z_i^\pm$. The test $\tr(R_0L_-)\ge0$ above illustrates how low-rank test matrices can rule out entire sectors. For larger lifts the generic expander theorem already settles global synchronization, so focus on $6\le n<152$ and on quantitative basins even where synchrony is known.
+
+\section{Historical proof priorities and replication}
+The first two items below were completed in Packet III. The remaining items are open or partially developed in later packets. Square $n-1$ is necessary for a binary spectral ground state, not a general sufficiency result. The unsigned lift experiment is numerical, and its red-team replay was interrupted.
+\begin{enumerate}
+\item Complete the real planar classification through the Clebsch determinant discriminant \eqref{eq:pencil}. Run real algebraic isolation, record the rank of every kernel, and transport diagonal Gram solutions back to phases. Independently certify $M_2=12$ via the rank-constrained frame relaxation. Either route alone is valuable.
+\item Integrate both unstable directions of the 30 index-one saddles; test the dodecahedral hypothesis by exact symmetry and rigorous endpoint trapping. The positive local gap $2-\sqrt{10}/2$ supplies a local basin certificate after a Lipschitz Hessian estimate.
+\item Use Theorem \ref{thm:triangle} as the organizing skeleton of the Hermitian bifurcation diagram. Compute its Hessian along the analytic branches, certify zero eigenvalue events, and search for branches not captured by balanced triples. Track the exact real-endpoint splitting, including the 12 zero-slope branches.
+\item Study the minimum spin rank giving an entirely benign landscape in higher orders. Theorem \ref{thm:rank} proves an all-order bound, and the rank-three order-six ground state provides a sharp illustration of the difference between dimension feasibility and local optimization.
+\item Resolve unsigned lift sheet coalescence. Compare graph isomorphism classes and use identical time normalization for any cospectral convergence comparisons. Do not claim a pair with different synchronizing behavior until both graph dynamics are certified.
+\end{enumerate}
+
+\textbf{Reproducibility.} This packet includes TeX, exact finite-check and numerical scripts, and saved outputs. The finite checks establish the stated orbits and binary census; floating-point root searches, BFGS runs and the attempted restricted SOS are exploratory. No Lean kernel proof, complete polynomial root certificate, novelty adjudication, or external referee report has been produced. The strongest theorem claims are the mathematical deductions proved in these notes, subject to independent checking.
+
+\begin{thebibliography}{9}
+\bibitem{rudd} T. Rudd, \emph{Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy}, December 2026, \url{https://github.com/tavisrudd/conference-cut-spectra}.
+\bibitem{portfolio} T. Rudd, \emph{Abstracts and Reading Guides}, \url{https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md}.
+\bibitem{expander} P. Abdalla, A. S. Bandeira, M. Kassabov, V. Souza, S. H. Strogatz, A. Townsend, \emph{Expander graphs are globally synchronizing}, Adv. Math. 488 (2026), 110773, \url{https://doi.org/10.1016/j.aim.2025.110773}.
+\bibitem{bvb} N. Boumal, V. Voroninski, A. S. Bandeira, \emph{Deterministic guarantees for Burer--Monteiro factorizations of smooth semidefinite programs}, \url{https://arxiv.org/abs/1804.02008}.
+\bibitem{ww} I. Waldspurger, A. Waters, \emph{Rank optimality for the Burer--Monteiro factorization}, SIAM J. Optim. 30 (2020), 2577--2602, \url{https://doi.org/10.1137/19M1255318}.
+\bibitem{ettaoui} B. Et-Taoui, conference-matrix construction, surveyed at \url{https://www.math.colostate.edu/~king/codex/abstracts/ettaoui2021.html}; B. Et-Taoui and A. Makhlouf, \emph{Complex skew-symmetric conference matrices}, Linear Multilinear Algebra 70 (2022), 6648--6663, \url{https://doi.org/10.1080/03081087.2021.1967848}.
+\bibitem{chen} T. Chen, R. Davis, D. Mehta, adjacency-polytope bounds for Kuramoto algebraic equilibria; see \emph{Counting equilibria of the Kuramoto model using birationally invariant intersection index}, \url{https://arxiv.org/search/?query=Counting+equilibria+Kuramoto+adjacency+polytope&searchtype=all} (bibliographic details should be checked before submission).
+\bibitem{litam} C.-K. Li and B.-S. Tam, A note on extreme correlation matrices, SIAM J. Matrix Anal. Appl. 15 (1994), 903--908, \url{https://doi.org/10.1137/S0895479892240683}.
+\end{thebibliography}
+\end{document}

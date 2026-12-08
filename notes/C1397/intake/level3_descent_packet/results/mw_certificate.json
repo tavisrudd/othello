@@ -1,0 +1,261 @@
+{
+  "31": {
+    "modulus": 44452800,
+    "residues": [],
+    "steps": [
+      {
+        "p": 7,
+        "order": 7,
+        "modulus": 7,
+        "remaining": 5
+      },
+      {
+        "p": 47,
+        "order": 56,
+        "modulus": 56,
+        "remaining": 8
+      },
+      {
+        "p": 89,
+        "order": 98,
+        "modulus": 392,
+        "remaining": 30
+      },
+      {
+        "p": 677,
+        "order": 686,
+        "modulus": 2744,
+        "remaining": 100
+      },
+      {
+        "p": 4049,
+        "order": 4116,
+        "modulus": 8232,
+        "remaining": 142
+      },
+      {
+        "p": 29,
+        "order": 36,
+        "modulus": 24696,
+        "remaining": 188
+      },
+      {
+        "p": 701,
+        "order": 672,
+        "modulus": 98784,
+        "remaining": 264
+      },
+      {
+        "p": 839,
+        "order": 840,
+        "modulus": 493920,
+        "remaining": 448
+      },
+      {
+        "p": 2039,
+        "order": 2100,
+        "modulus": 2469600,
+        "remaining": 422
+      },
+      {
+        "p": 311,
+        "order": 300,
+        "modulus": 2469600,
+        "remaining": 146
+      },
+      {
+        "p": 173,
+        "order": 150,
+        "modulus": 2469600,
+        "remaining": 48
+      },
+      {
+        "p": 977,
+        "order": 960,
+        "modulus": 4939200,
+        "remaining": 48
+      },
+      {
+        "p": 1877,
+        "order": 1890,
+        "modulus": 14817600,
+        "remaining": 80
+      },
+      {
+        "p": 659,
+        "order": 648,
+        "modulus": 44452800,
+        "remaining": 128
+      },
+      {
+        "p": 821,
+        "order": 810,
+        "modulus": 44452800,
+        "remaining": 64
+      },
+      {
+        "p": 1277,
+        "order": 1296,
+        "modulus": 44452800,
+        "remaining": 48
+      },
+      {
+        "p": 9677,
+        "order": 9800,
+        "modulus": 44452800,
+        "remaining": 0
+      }
+    ]
+  },
+  "1": {
+    "modulus": 90552000,
+    "residues": [
+      1,
+      2,
+      45275999,
+      45276001,
+      90551998,
+      90551999
+    ],
+    "steps": [
+      {
+        "p": 7,
+        "order": 7,
+        "modulus": 7,
+        "remaining": 5
+      },
+      {
+        "p": 47,
+        "order": 56,
+        "modulus": 56,
+        "remaining": 12
+      },
+      {
+        "p": 89,
+        "order": 98,
+        "modulus": 392,
+        "remaining": 60
+      },
+      {
+        "p": 677,
+        "order": 686,
+        "modulus": 2744,
+        "remaining": 188
+      },
+      {
+        "p": 4049,
+        "order": 4116,
+        "modulus": 8232,
+        "remaining": 268
+      },
+      {
+        "p": 839,
+        "order": 840,
+        "modulus": 41160,
+        "remaining": 378
+      },
+      {
+        "p": 311,
+        "order": 300,
+        "modulus": 205800,
+        "remaining": 464
+      },
+      {
+        "p": 2039,
+        "order": 2100,
+        "modulus": 205800,
+        "remaining": 64
+      },
+      {
+        "p": 593,
+        "order": 600,
+        "modulus": 205800,
+        "remaining": 34
+      },
+      {
+        "p": 139,
+        "order": 125,
+        "modulus": 1029000,
+        "remaining": 92
+      },
+      {
+        "p": 701,
+        "order": 672,
+        "modulus": 4116000,
+        "remaining": 296
+      },
+      {
+        "p": 977,
+        "order": 960,
+        "modulus": 8232000,
+        "remaining": 384
+      },
+      {
+        "p": 37,
+        "order": 33,
+        "modulus": 90552000,
+        "remaining": 1536
+      },
+      {
+        "p": 13,
+        "order": 11,
+        "modulus": 90552000,
+        "remaining": 1152
+      },
+      {
+        "p": 17,
+        "order": 22,
+        "modulus": 90552000,
+        "remaining": 828
+      },
+      {
+        "p": 9677,
+        "order": 9800,
+        "modulus": 90552000,
+        "remaining": 588
+      },
+      {
+        "p": 12239,
+        "order": 12250,
+        "modulus": 90552000,
+        "remaining": 200
+      },
+      {
+        "p": 16937,
+        "order": 16800,
+        "modulus": 90552000,
+        "remaining": 164
+      },
+      {
+        "p": 51803,
+        "order": 51744,
+        "modulus": 90552000,
+        "remaining": 72
+      },
+      {
+        "p": 128939,
+        "order": 129360,
+        "modulus": 90552000,
+        "remaining": 32
+      },
+      {
+        "p": 404483,
+        "order": 404250,
+        "modulus": 90552000,
+        "remaining": 12
+      },
+      {
+        "p": 461891,
+        "order": 462000,
+        "modulus": 90552000,
+        "remaining": 8
+      },
+      {
+        "p": 1414381,
+        "order": 1414875,
+        "modulus": 90552000,
+        "remaining": 6
+      }
+    ]
+  }
+}

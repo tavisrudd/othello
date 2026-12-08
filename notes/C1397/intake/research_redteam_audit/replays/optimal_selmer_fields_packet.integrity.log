@@ -1,0 +1,8 @@
+./AUDIT.md: OK
+./README.md: OK
+./manuscript.pdf: OK
+./manuscript.tex: OK
+./results/certificate.json: OK
+./results/minima_through_n6.csv: OK
+./results/verify.log: OK
+./verify_optimal.py: OK

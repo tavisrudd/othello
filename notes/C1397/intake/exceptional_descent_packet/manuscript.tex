@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{25394F}\definecolor{muted}{HTML}{52616E}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{muted} EFFECTIVE EXCEPTIONAL-SET DESCENT}\rhead{\small\sffamily\color{muted} RESEARCH DRAFT 06}\cfoot{\small\thepage}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\SL}{\operatorname{SL}}\newcommand{\GL}{\operatorname{GL}}\newcommand{\PGL}{\operatorname{PGL}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\disc}{\operatorname{disc}}\newcommand{\Res}{\operatorname{Res}}
+\begin{document}\thispagestyle{empty}
+{\small\sffamily\color{muted} RESEARCH PACKET 06 (CORRECTED) \hfill 8 DECEMBER 2026}\par\vspace{1em}
+{\LARGE\bfseries\color{ink} Exceptional-set descent for primitive symmetric-fifth cycles\par}
+\vspace{.4em}{\large\itshape A proof-oriented response to the autumn 2026 arithmetic announcements\par}
+\vspace{.7em}{\small Draft prepared for Tavis Rudd. No claim of priority or external verification.}\par\vspace{.8em}
+\noindent\textbf{Abstract.} We isolate and prove arithmetic statements useful to the rational exceptional-set problem without using any new unverified conjecture. A complement to the sibling-sign kernel imposes an individual squareclass dichotomy over each degree-at-most-twelve path field, strengthened to a square condition for full projective mod-nine image. Branch ramification then forces explicit homogeneous forms in the numerator and denominator of $j$ to have even valuations outside eleven named primes. Together with a residue sieve this excludes every nonzero rational $j$ of naive height at most $500$ from that complement. A reciprocal symmetry splits the genus-three sheet curve into elliptic and genus-two quotients; a separate descent leaves only four genus-two twists. We also generalize the coefficient-prime Galois criterion by separating its determinant and ordinary-isogeny requirements, and prove an effective reduction of bounded-degree affine torsor specializations above rational $j$ to rational points on finite hyperbolic resolvent curves. We explain exactly which fragments of the recent effective Mordell, unlikely-intersection and Hodge/Tate announcements would help, and why they cannot automatically settle primitive-cycle nonvanishing.
+\vspace{.9em}
+\noindent\colorbox{ink!8}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Proof boundary.} New descent identities, group arguments and finite computations are independent of the fall announcements. Application to Griffiths groups uses the existing unrefereed geometric and modular-cover inputs. No global rational-point enumeration or universal symmetric-fifth theorem is claimed.}}
+\vspace{.7em}
+\begin{center}\begin{tabular}{@{}lp{.55\linewidth}@{}}\toprule
+Target&New reduction\\\midrule
+Complement $H_1$&Squareclass test and explicit ramification sieve\\
+Sheet curve $Y$&Elliptic and genus-two quotients; four twists\\
+Coefficient primes&Separate detector prime from CM-exclusion prime\\
+Affine torsors&Fixed-field Mordell oracle, not varying-field effectivity\\\bottomrule
+\end{tabular}\end{center}
+\vfill\small Contents: proofs, source/claim register, exact reproducible computations, and a finite-obligation research roadmap.
+\newpage
+\tableofcontents
+\section{Research selection and trust boundary}
+The most consequential reachable target is the arithmetic exceptional locus, rather than a higher tower cutoff. The existing cofinite paper \cite{exc} reduces the problem to specialized affine classes and Galois-image conditions. The level-three note \cite{lev} leaves three subgroup obstructions, $H_1,H_4,H_7$. The genus-$257$ complement $H_1$ is particularly difficult because its projection to $\PGL_2(\Z/9)$ is the whole group; ordinary image classification cannot exclude it. Rows four and seven map to explicit genus-three curves. We attack these using their actual branch and squareclass structure, not a general rational-point oracle.
+
+All the results in Sections 2--6 are independent of the announced new mathematics. We import the modular interpretation of the twelve roots, the squarefree octic model, and the sibling-sign group from \cite{exc,lev}. The following computations are new in this packet: reciprocal and norm identities checked by exact polynomial arithmetic; local descent filters; a bounded rational sieve; and exhaustive split-determinant tests. The implications of the original geometric certificate machinery are explicitly conditional on those source results.
+\section{The complement and its squareclasses}
+Write
+\begin{align*}
+ w&=h^3+9h^2+27h, & J(h)&=(w+27)(w+3)^3/w,\\
+ A(h)&=h^2+27, &P(h)&=A(h)Q(h),\\
+ Q(h)&=25h^6+4320h^5+670761h^4+6018624h^3\\
+ &\quad+18110547h^2+3149280h+492075.
+\end{align*}
+For $j$ outside the branch locus let $F_j(h)=(w+27)(w+3)^3-jw$ and let $M$ be its splitting field. By the imported modular identification $\Gal(M/\Q)$ is the projective mod-nine image. The splitting field of the sheets is $M(\sqrt{P(h_i)}:1\le i\le12)$. The group of the generic cover is $M_{\rm sib}\rtimes\PGL_2(\Z/9)$ with $M_{\rm sib}\simeq C_2^8$. A specialization contained in a conjugate of $H_1$ has trivial intersection with the sign kernel and hence its sheet field equals $M$.
+\begin{theorem}[Local field squareclass test]\label{thm:square}
+If the specialized image lies in a conjugate of $H_1$, then for each root $h_i$, with $K_i=\Q(h_i)$,
+\[
+ P(h_i)\in K_i^{\times2}\ \cup\ (-3)K_i^{\times2}.
+\]
+If the projective mod-nine image is full, then in fact $P(h_i)\in K_i^{\times2}$ for every $i$.
+\end{theorem}
+\begin{proof}
+The stabilizer of a cyclic order-nine subgroup in $\PGL_2(\Z/9)$ has order $648/12=54$. Its reduction modulo three is the upper triangular stabilizer, with order-six image, and its kernel has order nine. The kernel of the determinant-mod-three character (well-defined modulo scalars) has order 27. Thus in any subgroup of the stabilizer every quadratic character is trivial on its normal 3-subgroup and is either trivial or the restriction of the determinant character. Since $\sqrt{P(h_i)}\in M$, its sign over $K_i$ is such a character. The determinant modulo three is the character of $\Q(\sqrt{-3})$ by the Weil pairing. This proves the dichotomy, even for a smaller specialized image.
+
+For the strengthening, note first that $P(h)>0$ for every real $h$. Indeed put $u=h+27/h$ and
+\[
+ C(u)=25u^3+4320u^2+668736u+5785344.
+\]
+The identity $P(h)/h^4=uC(u)$ is checked below. The derivative of $C$ has negative discriminant and positive leading coefficient; its unique real root lies between $-10$ and $-9$. For real $h\ne0$, $|u|\ge\sqrt{108}>10$, so $uC(u)>0$; $P(0)=3645^2$. Every real $j$ has a real $h$ above it: $h\mapsto w=(h+3)^3-27$ is a bijection of $\mathbf R$ and $J_3(w)-1728=(w^2+18w-27)^2/w$, giving the intervals on the two sides of $1728$. Full mod-nine image is transitive on the roots $h_i$, so their fields are conjugate and each admits a real embedding. The negative squareclass is then impossible, by positivity. \end{proof}
+This is a necessary test for the complement, not a classification of all complements. In the full-image case it can be implemented over $\Q$ by factoring $F_j$ and asking whether $P(h)$ is a square in $\Q[h]/(F_j)$, without constructing a degree-648 splitting field. In the general case perform the square or $-3$-square test on each irreducible factor. No claim that the converse places the image in the particular $H_1$ is needed.
+\section{Branch ramification and a certified sieve}
+Define the cubic branch polynomial
+\begin{align*}
+ B(J)={}&48828125J^3-2905405697713962414326169600J^2\\
+ &-1103478004447658994263213998080J\\
+ &-247046233292997838215327351046144.
+\end{align*}
+Exact polynomial identities (both resultants and substitution modulo the branch factors) give
+\begin{align*}
+ \Res_h(A,F_J)&=3^{10}(J+12288000)^2,\\
+ \Res_h(Q,F_J)&=3^{36} B(J)^2.
+\end{align*}
+The coefficient $3^{36}=150094635296999121$. Each of the four branch values comes from two roots of $P$. The source establishes the generic branch description; the displayed identities independently certify the values. Let
+\[
+ S=\{2,3,5,11,23,31,131,251,1021,81359,1733651\}.
+\]
+This is the prime support of the product of $2,3,5$, the discriminant of $P$, the resultant of $P$ with $w$, and the resultant of $P$ with the numerator of $J'(h)$ after cancellation. At primes outside $S$ all eight branch roots are integral and distinct in an unramified extension, their denominator is a unit, and the map $J$ is etale at each of them. Collisions of \emph{images} are harmless and are not excluded by adding the discriminant of $B$ to $S$.
+\begin{theorem}[Even valuations away from $S$]\label{thm:parity}
+Let $j=a/b$ with $a,b\in\Z$, $b>0$, $\gcd(a,b)=1$, and $j$ outside the rational branch locus. If the specialized image lies in a conjugate of $H_1$, then for every prime $p\notin S$,
+\[
+ v_p(a+12288000b)\equiv v_p(b^3 B(a/b))\equiv0\pmod2.
+\]
+\end{theorem}
+\begin{proof}
+If $p\mid b$, both homogeneous forms are units (the leading coefficient of $B$ is a power of five). Otherwise $j$ is integral. In an unramified extension of $\Q_p$ containing the roots $\alpha$ of $P$, consider any $\alpha$ for which $j\equiv J(\alpha)$ modulo the maximal ideal. The etale property gives a unique root $h$ of $F_j$ near $\alpha$ by Hensel's lemma, and
+\[
+ v_p(P(h))=v_p(h-\alpha)=v_p(j-J(\alpha)).
+\]
+The first identity uses simple distinct branch roots and unit leading coefficient; the second uses a unit derivative. The resulting embedding of its field $K_i$ into the unramified extension allows Theorem~\ref{thm:square} to be applied there. Both allowed squareclasses have even valuation, since $p\ne3$. Thus $v_p(j-J(\alpha))$ is even. If the residue does not agree, the same valuation is zero. This holds for every branch root. In particular the linear branch value and each of the three distinct cubic branch values in characteristic zero have even valuations. Multiplying these distinct linear factors gives the assertions. This argument does not divide a valuation of a square resultant by two without further justification; it obtains the even valuations of the individual branch values first.
+\end{proof}
+\begin{corollary}
+Every such $j$ must have the two homogeneous forms in the finite set of squareclasses supported on $S$. This is a practical necessary test that does not require factoring their potentially large values: divide all powers of the eleven specified primes, and test the absolute remainder for being an integer square.
+\end{corollary}
+For example, writing $a+12288000b=d x^2$ and $b^3B(a/b)=e y^2$ with signed squarefree $d,e$ supported on $S$ gives a finite family of descent problems. Their quotient also gives elliptic quartic twists $v^2=de(j+12288000)B(j)$, after clearing the degree-four denominator. These elliptic twists alone do not furnish finiteness of rational $j$; the individual squareclass conditions and further descent remain essential.
+
+\subsection{Independent residue test and bounded exclusion}
+At a good prime outside the branch reductions, factor the monic $F_j$ modulo $p$. If $f$ is an irreducible factor of degree $d$, the norm of $P(h)$ in $\F_{p^d}$ is $\Res(f,P)$. An element of a finite field of odd characteristic is a square exactly when its norm to the prime field is a square. For full image every norm must pass this test. Without full image a nonsquare norm is also permitted if $(-3/p)=-1$ and $d$ is odd. This is a necessary test by Theorem~\ref{thm:square}, since a simple residual root lifts in an unramified field. We conservatively keep $j=0,1728$, the branch residues and infinity at each prime. We do not treat nonsquare norms at a ramified branch as ordinary residue obstructions.
+
+The program \texttt{verify\_descent.py} evaluates the residue condition at all primes from seven through 101 outside $S$; all polynomial arithmetic is exact. The finite table shows a few examples, including the deliberately conservative retained residues.
+\begin{center}\begin{tabular}{@{}rrrr@{}}\toprule
+$p$&$\#\mathbf P^1(\F_p)$&Allowed (weak)&Allowed (full)\\\midrule
+13&14&11&11\\
+37&38&22&22\\
+43&44&25&25\\
+53&54&29&29\\
+89&90&45&45\\
+101&102&54&54\\\bottomrule\end{tabular}\end{center}
+Scanning all primitive pairs with $|a|,b\le500$ gives 23 survivors, including $j=0$. All 22 nonzero survivors fail both of the parity tests in Theorem~\ref{thm:parity}. The separate program \texttt{verify\_parity.py} replays this final step without factoring the forms. Therefore, conditional only on the imported sheet-cover interpretation, no nonzero rational $j$ of naive height at most 500 outside the branch locus can have its image in a conjugate of $H_1$. The rational branch values other than zero lie outside the box. This is not an effective global height bound. In particular the fact that the bounded box has no non-CM survivors is not evidence of a proof of emptiness at arbitrary height.
+\section{A lower-genus decomposition of the sheet curve}
+The genus-three sheet curve is $Y:z^2=P(h)$. An exact reciprocal identity is
+\[
+ h^8P(27/h)=27^4P(h).
+\]
+Hence $\sigma:(h,z)\mapsto(27/h,729z/h^4)$ is an involution of $Y$, commuting with the hyperelliptic involution $\iota$. In invariant coordinates $u=h+27/h$, $v=z/h^2$ and $v'=(h-27/h)v$ the two nonhyperelliptic quotients are
+\begin{align*}
+ E_0 &: v^2=u C(u),\\
+ C_2 &: (v')^2=(u^2-108)u C(u),\\
+ C(u)&=25u^3+4320u^2+668736u+5785344.
+\end{align*}
+\begin{theorem}[Genus splitting and recovery]\label{thm:split}
+The displayed quotients have genera one and two, and $\operatorname{Jac}(Y)$ is isogenous over $\Q$ to $E_0\times\operatorname{Jac}(C_2)$. Away from $h=0,\infty$, rational points of $Y$ are obtained from rational points $(u,v)$ of $E_0$ with $u^2-108$ a rational square, by $h=(u\pm\sqrt{u^2-108})/2$ and $z=vh^2$. Equivalently, one can solve the genus-two curve $C_2$ and keep the same square condition.
+\end{theorem}
+\begin{proof}
+Substitute $u=h+27/h$ into $P/h^4$ to verify the quartic identity. The discriminants of the quartic and sextic on the right are nonzero; both covers are smooth in their projective normalizations. Their genera follow from the degrees four and six. The invariant fields for $\sigma$ and $\iota\sigma$ are the stated fields, since the quadratic equation $h^2-uh+27=0$ recovers $h$ and the second coordinates recover $z$. On regular differentials the hyperelliptic involution is minus the identity, so the two invariant subspaces for the two involutions are complementary and have dimensions one and two. The sum of pullbacks of their Jacobians has an isomorphism on tangent spaces and is an isogeny. The reconstruction formulas give the rational-point equivalences. The exceptional points at zero and infinity are rational since $P(0)=3645^2$ and the leading coefficient is 25.
+\end{proof}
+The elliptic quotient has a small integral equation:
+\[
+ y^2+y=x^3+129x^2+930x+6006,
+ \qquad x=1116/u,\quad y+\tfrac12=\tfrac{31}{2}v/u^2.
+\]
+The identity follows by substituting the quartic into the right-hand side. The points at $u=\infty$ map to $(0,77)$ and its negative. At $u=-12$, $v=\pm4464$, giving twice those points. Point counts at seven and eleven are seven and ten; both primes are of good reduction (the discriminant has support $3,5,31$), hence rational torsion is trivial. The quotient has positive rank. In particular an argument hoping to finish by a rank-zero elliptic quotient will fail. The practical route is a Mordell--Weil computation on this elliptic factor followed by the extra square condition, or rational-point enumeration on the genus-two factor. We have not computed its full rank or generators.
+
+\subsection{A second descent to four genus-two twists}
+For coprime integers $a,b$ with $b>0$, let $h=a/b$ and homogenize $Q$ to $Q_6(a,b)$. The exact resultant
+\[
+ \Res(A,Q)=2^{16}3^{21}31^2
+\]
+shows that, if the product $(a^2+27b^2)Q_6(a,b)$ is a square, its two factors have a common squareclass $d$ supported on $\{2,3,31\}$. Both factors are positive by the positivity argument. Consequently
+\[
+ a^2+27b^2=d r^2,\qquad Q_6(a,b)=d s^2
+\]
+with integral $r,s$ and $d\in\{1,2,3,6,31,62,93,186\}$. A prime dividing $b$ cannot divide the first factor. Thus the resultant argument is valid for primitive pairs. The exhaustive projective residue test modulo $2^8$ eliminates all even $d$; the counts for $d=1,3,31,93$ are each 96, and for the other four choices they are zero. Additional tests at $3^6,31^2,5^3$ and primes below 200 leave these same four possibilities. We do not infer local solubility at every completion from these finite tests.
+\begin{corollary}
+It suffices to enumerate the rational points on the four genus-two curves $s^2=dQ(h)$ for $d=1,3,31,93$ and retain only points where $A(h)/d$ is a rational square, together with the explicit points at infinity. (The normalization $s$ can be rescaled by $d$.)
+\end{corollary}
+The independent exact height scan $\max(|a|,b)\le500$ finds $h=-9,-3,0$, with positive numerators of $z$ respectively $361584,40176,3645$; the two choices of sign are understood. The first two values correspond to $w=-243,-27$, hence a CM or special $j$; $h=0$ is a cusp. These are only bounded-search results. The decomposition and finite list of twists are global. They are suitable inputs to existing genus-two descent, Chabauty and Mordell--Weil sieve tools without any new global effectivity theorem.
+\section{Separating the coefficient prime from CM exclusion}
+The source Galois-image criterion \cite{exc} uses $\ell\equiv3\pmod4$ for two logically different reasons: finding split eigenvalues with an invariant symmetric-fifth direction, and avoiding $j=1728$ throughout the ordinary isogeny graph. We separate these.
+
+Let $K=\Q(w)$ have degree at most four, $A_\ell=\Sym^5\F_\ell^2\otimes\det^{-2}$, and assume the mod-$\ell$ image contains $\SL_2(\F_\ell)$, $\ell\ge7$, with nonzero affine class. Let $G_r$ temporarily denote the level-three and sibling image (a $\{2,3\}$-group, as in the source), and write $\Delta_1$ for the determinant subgroup of the kernel of the projection to $G_r$ in the joint affine image. The source Goursat proof is valid without the congruence condition: the central element $-I$ kills $H^1$ of the linear image, the translation module is irreducible, and the translations and elementary matrices generate $A_\ell\rtimes\SL_2$ by elements of order $\ell$. Thus every fibre over a prescribed level-three element has all translations and all linear matrices with determinants in a coset $d\Delta_1$. The quotient indices are 6-smooth, since $[K:\Q]\le4$ and the level-three group is a $\{2,3\}$-group.
+\begin{lemma}[Exact split eigenvalue condition]\label{lem:det}
+For a determinant $D\ne1$ in $\F_\ell^\times$, there is always a split matrix with distinct eigenvalues and eigenvalue one on $A_\ell$. For determinant one such a split matrix exists exactly when $3$ or $5$ divides $\ell-1$. For an arbitrary coset $d\Delta_1\subseteq\F_\ell^\times$, a suitable matrix exists unless $d\Delta_1=\{1\}$ and neither $3$ nor $5$ divides $\ell-1$. If $[\F_\ell^\times:\Delta_1]$ is $6$-smooth (as in the joint-image setting above), the only failing coset is the singleton $\{1\}$ with $\ell-1$ a power of two.
+\end{lemma}
+\begin{proof}
+Use $\operatorname{diag}(1,D)$ for the first case. For determinant one, take eigenvalues $\alpha,\alpha^{-1}$. The six symmetric-fifth eigenvalues are $\alpha^{5-2i}$, $0\le i\le5$; the possible exponents are $\pm1,\pm3,\pm5$. A nontrivial such $\alpha$ with distinct eigenvalues exists exactly at order three or five. Any coset other than $\{1\}$ contains a determinant $D\ne1$. If the coset is $\{1\}$ and the stated $6$-smooth index hypothesis holds, then $\ell-1=[\F_\ell^\times:\Delta_1]$ is $6$-smooth. Unless it is a power of two it is divisible by three. This proves the claim. Choose a translation outside the image of $\rho-1$ to force the affine element to have no fixed point.
+\end{proof}
+The accompanying exhaustive calculation tests all split eigenvalue pairs and determinants for primes $7\le\ell<300$, confirming the exact determinant-one condition. The possible bad singleton is a narrower condition than failure of determinant one alone. If $K$ is unramified at $\ell$ and the level-three/sibling field is unramified there, total ramification of $\Q_\ell(\zeta_\ell)/\Q_\ell$ shows that its cyclotomic intersection is trivial over $K$. Therefore $\Delta_1=\F_\ell^\times$: the determinant obstruction disappears even at $17$. Good reduction at $\ell\ne3$ and unit sibling radicands suffice for the unramified-field hypothesis. This condition must be checked, not presumed for all specializations.
+\begin{theorem}[Auxiliary-prime decoupling]\label{thm:aux}
+Suppose the hypotheses of the source certificate criterion hold except for its congruence restriction on $\ell$. Assume the determinant coset permits the split affine condition of Lemma~\ref{lem:det}. Let $r\ne\ell$ be an auxiliary prime $r\ge7$, $r\equiv3\pmod4$, whose mod-$r$ image over $K$ contains $\SL_2(\F_r)$. Then one can simultaneously prescribe a level-three certificate element, an affine coefficient-$\ell$ element with no fixed point, and a distinct-split mod-$r$ linear element. After removing finitely many bad places and the trace-zero set, the distinct-split condition at $r$ excludes ordinary reduction isogenous to a curve with $j=1728$. Thus the geometric certificate argument may use coefficient prime $\ell$ without requiring $\ell\equiv3\pmod4$, subject to the source's other geometric and arithmetic conditions.
+\end{theorem}
+\begin{proof}
+Adjoin the residual representation at $r$ to the joint affine and level-three image. The latter group has no composition factor $\operatorname{PSL}_2(\F_r)$: its factors come from the elementary abelian translations, the subgroup containing $\SL_2(\F_\ell)$, the cyclic determinant group, and the $\{2,3\}$-group. The two simple groups $\operatorname{PSL}_2$ at distinct primes at least seven have different orders. Goursat's lemma shows that the kernel of the common quotient on the mod-$r$ side contains $\SL_2(\F_r)$: every nontrivial quotient of that perfect group contains its nonabelian simple factor. Thus over any prescribed element on the other side we may vary all linear matrices in a determinant fibre. For every $D\in\F_r^\times$ a diagonal pair $(a,D/a)$ with $a^2\ne D$ exists because $r-1>2$.
+
+Chebotarev supplies positive-density places for the joint conjugacy class, and the non-CM open image makes the trace-zero condition density zero, exactly as in the source. If an ordinary elliptic reduction is geometrically isogenous to a curve with $j=1728$, its endomorphism field is $\Q(i)$. Its Frobenius discriminant $a_p^2-4p$ is then minus a rational square, in fact minus an integer square (the Frobenius is an algebraic integer in $\Z[i]$). Distinct split eigenvalues modulo $r\equiv3\pmod4$ are incompatible with this: the discriminant cannot be a nonzero square. This applies also to the other vertices of the isogeny graph; twists preserve the discriminant. The original source's level-three condition already excludes the supersingular $j=0$ case at $p\equiv2\pmod3$. The remaining conditions are the imported ones. \end{proof}
+For any fixed non-CM elliptic curve an auxiliary prime can be chosen sufficiently large by the open image theorem. The conclusion does not assert a single uniform auxiliary prime for all rational curves. This result makes many additional coefficient primes eligible, including $17$ when its determinant obstruction is excluded, but it does not manufacture a nonzero affine class at that prime. It also does not solve the level-three obstruction by itself.
+\section{Resolvents: the exact effectivity input needed}
+The cofinite argument uses a torsor curve $T_\ell\to U\subset X_0(3)$ of degree $\ell^6$, with geometric gonality greater than eight when its affine family class is nonzero. A vanishing specialization over $\Q(w)$ yields a point of $T_\ell$ of degree $d=[\Q(w):\Q]\le4$, whose orbit has one point above each conjugate of $w$. Its $j$-value is rational. Effective Mordell over a fixed number field cannot be applied directly to this varying field.
+\begin{theorem}[Fixed-field resolvent reduction]\label{thm:res}
+Let $T\to U\to\mathbf P^1_j$ be the finite etale part of a tower of curves over $\Q$, with degrees $N$ and four. Assume the smooth completion of $T$ is geometrically connected and has gonality greater than eight. For $1\le d\le4$ form the finite etale relative configuration cover $C_d$ whose geometric fibre consists of a $d$-element subset of the four $U$-points and one chosen $T$-point above each. Its degree is $\binom4d N^d$. Every degree-$d$ point of $T$ above rational $j$ whose field equals the field of its $U$-image gives a rational point on $C_d$. Every geometric component of the smooth completion of $C_d$ has genus at least two.
+\end{theorem}
+\begin{proof}
+The configuration is a finite set with monodromy, stable under permutation of the base fibre. It defines a finite etale cover of the common open. The orbit of a point with the stated field equality is a Galois-invariant configuration, hence a rational point. For the genus assertion let $C$ be any geometric component and pass to a fixed finite number field $L$ over which it and its incidence correspondence with $T$ are defined. If $C$ has genus zero or one, enlarge $L$ so that $C(L)$ is infinite (for genus zero acquire a point; for genus one acquire a point and a nontorsion point over a finite extension). Each rational configuration contains a Galois-invariant degree-$d$ divisor on $T$ over $L$, and hence some closed point of degree at most $d$ over $L$. The points obtained cannot form a finite set: their images in the $j$-line would be finite, whereas the finite morphism from $C$ has infinitely many distinct images of rational points. This contradicts the Faltings--Frey bounded-degree theorem since geometric gonality of $T$ exceeds $2d$. This proves the genus assertion. Components not individually defined over $\Q$ cannot contain a rational point in the disjoint etale locus unless Galois fixes that component; one may alternatively work over their finite definition fields. \end{proof}
+For the affine torsor put $N=\ell^6$. The four degrees are $4\ell^6,6\ell^{12},4\ell^{18},\ell^{24}$. These are large but explicit, and they are smaller than taking all degree-four subsets of the total fibre when the equality of fields is used. One need not construct the entire covers: restrict to their actual arithmetic monodromy orbits, and choose explicit plane models by elimination. A fixed-field effective rational-point algorithm on these hyperbolic components suffices to enumerate the vanishing-specialization candidates. The theorem provides the logical interface to an effective Mordell result, not an economical implementation of that algorithm. To finish universality one must still check the resulting finite candidates by other primes, isogenous models, or other cycle families. Effective Mordell alone does not imply that their set is empty.
+\section{Autumn 2026 developments: inputs treated as conjectures}
+Sources checked on 8 December 2026 are listed below. This is a relevance audit, not an endorsement of their proofs. The results of Sections 2--6 do not assume any of the announcements.
+\subsection{Alp\"oge, December 7--8}
+The announcement posted at 23:21 UTC on December 7 (reported in secondary coverage, December 8) describes claimed results on uniform abc/Szpiro, effective Roth and the subspace theorem, effective Mordell/Shafarevich, Vojta/Bombieri--Lang, effective Zilber--Pink for mixed Shimura varieties, a proposed absolute shtuki theory, and analytic consequences including Artin and extended RH. The released archive is described as statements with proof placeholders, not public proofs. We could inspect the announcement and a public statement inventory, not authenticate or execute the archive. No announced theorem is used as fact.
+
+The reported plane-curve effective Mordell statement \cite{alpogeinventory} takes a geometrically irreducible equation of total degree at most $\delta$, coefficient height $\eta$, and a fixed number field of degree $d$, with genus at least two. The reported logarithmic height bound is
+\[
+ (15\delta d)^{2\cdot10^9d}(1+\eta+\log|D_K|)
+ +(15\delta d)^{4\cdot10^{16}d}.
+\]
+Treat this as an untrusted hypothesis, not an available bound. The explicit genus-two twists in Section 4 have $\delta=6$; the sheet model has $\delta=8$; the letters model of the level-three note has total degree five. A verified bound only on these fixed models and on the resolvent components of Section 6 would suffice for a conditional enumeration. The displayed numerical bound, even if true, is far too large for direct exhaustive enumeration. The older Alp\"oge--Lawrence conditional algorithm \cite{AL} has a different useful interface: if it terminates, its rational-point output is correct, and termination follows from Hodge, Tate and Fontaine--Mazur. This is already a model for a proof-producing computation which separates soundness from termination. We do not assume the three conjectures or the termination of that algorithm here.
+
+For abc and effective Roth the essential fragment would be a practical height bound on the specific descent equations of Section 3. Those equations do not reduce automatically to a fixed S-unit equation: the denominator of $j$ is not bounded. For effective Chebotarev, the essential input is a usable bound for the least prime in a specified joint affine/level-three/auxiliary conjugacy class, using its explicitly certified field and discriminant. Existence already follows unconditionally from Chebotarev. The new Artin/GRH announcements would at most accelerate or bound searches; no analytic theorem here proves a specialized Abel--Jacobi class nonzero. The absolute shtuki definition and comparison theory were not available in the material inspected, so no precise motivic comparison can be imported from it.
+\subsection{OpenAI math repository}
+The public catalogue \cite{openai} includes, among others, the September 24 abelian Zilber--Pink and Siegel threefold projects (family 016), October 4 modularity of elliptic curves over imaginary quadratic fields (030), and October 6 rational Hodge for CM abelian varieties and related finite-field Tate consequences (032). The catalogue describes ambitious results in draft research. We use none of these claims, and did not audit their full proofs. The relevant essential questions are more restricted:
+\begin{itemize}
+\item Can one rule out an entire Hecke orbit in a specific primitive normal-function torsion locus? This would bypass arithmetic enumeration by isogeny invariance. The listed abelian and $\mathcal A_2$ results are not a theorem about such normal functions.
+\item Can a specific algebraic correspondence be constructed to identify a primitive cycle detector? Hodge/Tate statements about ordinary algebraic cohomology classes cannot by themselves detect homologically trivial cycles. At CM fibres they may help with correspondences; the primitive projector is already algebraic.
+\item Can one obtain automorphy and analytic control of the actual Artin-twisted symmetric-power motives over the tower fields? Modularity over imaginary quadratic fields does not furnish this for the arbitrary solvable extensions used in the tower. The analytic-rank/height comparison remains a distinct missing input.
+\end{itemize}
+There is a concrete Hodge-theoretic obstruction to simply importing the proposed mixed-Shimura effectivity. After the central Tate twist the primitive symmetric-fifth Hodge structure has weight $-1$ with types $(2,-3),(1,-2),(0,-1),(-1,0),(-2,1),(-3,2)$. For a non-CM elliptic curve this is irreducible. The weight-$-1$ unipotent piece of a classical mixed Shimura datum has only types $(-1,0),(0,-1)$ (and the weight-$-2$ part has type $(-1,-1)$). Thus this irreducible high-level extension cannot be identified with that piece merely by a Tate twist. A new period-domain or comparison argument would be needed. This is why the present descent attacks actual finite covers instead.
+\subsection{Anthropic formal-math repository}
+The public list \cite{anthropic} includes the Alp\"oge--Furman zeta-zero result, fine-grained complexity bounds, claimed ETH and VP/VNP separations, lattice algorithms, and the Hilbert-space invariant-subspace project. Its README describes separate challenge and solution modules, pinned toolchains, and independent comparator checks. These projects are not imported as arithmetic hypotheses, and we did not run their Lean builds. The transferable idea is the separation between a human-readable mathematical specification and an executable certificate. In this packet that is implemented with exact resultants, modular Gaussian/finite-field arithmetic, explicit finite ranges, and a dependency ledger. A build or a finite sample is never represented as proving an infinite family beyond its stated argument.
+\section{Next proof obligations}
+\begin{center}\begin{tabular}{@{}p{.28\linewidth}p{.64\linewidth}@{}}\toprule
+Obligation&Smallest remaining input\\\midrule
+$H_1$ globally&Complete rational-point exclusion using the squareclass/branch constraints, or enumerate the original genus-257 curve.\\
+$H_7$&Enumerate the genus-two quotient or the four explicit genus-two twists; check the square recovery conditions.\\
+$H_4$&Solve the explicit letters curve or a lower-genus cover; no reduction of this row is claimed here.\\
+Affine exceptions&Explicit nonzero integral family class at eligible coefficient primes; enumerate the fixed-field resolvents or prove a simultaneous nonvanishing statement.\\
+Residual images&Choose adequate coefficient and auxiliary primes for each curve; verify the determinant hypothesis.\\
+Final candidate list&Individual geometric nonvanishing or another isogenous representative.\\\bottomrule\end{tabular}\end{center}
+The highest-value next computation is a certified rational-point calculation on the genus-two factors of the sheet curve, with Mordell--Weil group saturation and local obstruction checks stated explicitly. In parallel, the ramification constraint on $H_1$ supplies a new, inexpensive filter for any proposed rational-point enumeration. The resolvent reduction specifies exactly which effective Mordell input would remove the present ineffectivity, but does not make the original problem unconditional without it.
+\section{Reproduction and dependencies}
+Run \texttt{python verify\_descent.py} and \texttt{python verify\_parity.py} with SymPy. All arithmetic is exact. The first program verifies the polynomial identities, enumerates primitive projective residues for the twist descent, counts points on the elliptic quotient, runs the height scan, and produces the residue tables. The second tests the parity constraints and the full split-diagonal enumeration for the specified prime range. The JSON files contain the actual survivor lists and all allowed residues. None of these computations establishes a global height bound, the exact rank of the elliptic quotient, or emptiness of an unbounded rational-point set. The source manuscript's modular-cover and Fano-cycle geometry are imported, not re-proved in this packet. No proof of the fall announcements has been used.
+\begin{thebibliography}{9}\small
+\bibitem{exc} T. Rudd, cofinite symmetric-fifth Griffiths groups, especially \texttt{criterion.tex}, \texttt{levelthree.tex}, \texttt{torsor.tex}, \texttt{gonality.tex}, \url{https://github.com/tavisrudd/sym5-griffiths-exceptional}.
+\bibitem{lev} T. Rudd, three-adic images and level-three exceptional curves, \url{https://github.com/tavisrudd/sym5-griffiths-level3}.
+\bibitem{AL} L. Alp\"oge and B. Lawrence, \emph{Conditional algorithmic Mordell}, 2024, \url{https://arxiv.org/abs/2408.11653}.
+\bibitem{alpoge} L. Alp\"oge, announcement December 7, 2026, \url{https://x.com/__alpoge__/status/2130080183470411888}; statement archive \url{https://alpo.ge/statements_only.tar.gz} (not replayed).
+\bibitem{alpogeinventory} Public description of statement files, accessed December 8, 2026, \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}.
+\bibitem{openai} OpenAI math research catalogue, accessed December 8, 2026, \url{https://github.com/openai/math/blob/main/overview.tex}.
+\bibitem{anthropic} Anthropic formal-math project list and verification specification, accessed December 8, 2026, \url{https://github.com/anthropics/formal-math}.
+\end{thebibliography}
+\end{document}

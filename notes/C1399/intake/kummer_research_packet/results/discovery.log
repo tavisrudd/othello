@@ -1,0 +1,7 @@
+1 [(2, 9, True), (17, 1, True), (43, 1, True), (112657, 1, True)]
+2 [(2, 30, False), (43, 1, False), (599, 1, True), (1109, 1, True), (234931, 1, True)]
+3 [(2, 87, False), (17, 1, False), (43, 1, False), (7057, 1, True)]
+4 [(2, 264, False), (43, 1, False), (599, 2, False)]
+5 [(2, 789, False), (17, 2, False), (43, 1, False), (107, 1, True), (20407, 1, True)]
+6 [(2, 2370, False), (43, 1, False), (599, 8, False), (479533, 1, True)]
+PASS prime search (candidate generation; ordinary checks are separate).

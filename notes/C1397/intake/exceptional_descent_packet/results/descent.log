@@ -1,0 +1,24 @@
+PASS resultants, reciprocal identity, quotient genera and branch polynomials; S= [2, 3, 5, 11, 23, 31, 131, 251, 1021, 81359, 1733651]
+Sextic descent candidates: [1, 3, 31, 93]
+Y finite height points (positive z, H<=500): [[-9, 1, 361584], [-3, 1, 40176], [0, 1, 3645]]
+H1 sieve 7 7 7 out of 8
+H1 sieve 13 11 11 out of 14
+H1 sieve 17 14 14 out of 18
+H1 sieve 19 16 16 out of 20
+H1 sieve 29 22 22 out of 30
+H1 sieve 37 22 22 out of 38
+H1 sieve 41 25 25 out of 42
+H1 sieve 43 25 25 out of 44
+H1 sieve 47 26 26 out of 48
+H1 sieve 53 29 29 out of 54
+H1 sieve 59 40 40 out of 60
+H1 sieve 61 38 38 out of 62
+H1 sieve 67 43 43 out of 68
+H1 sieve 71 41 41 out of 72
+H1 sieve 73 52 52 out of 74
+H1 sieve 79 44 44 out of 80
+H1 sieve 83 44 44 out of 84
+H1 sieve 89 45 45 out of 90
+H1 sieve 97 57 57 out of 98
+H1 sieve 101 54 54 out of 102
+H1 bounded search H<=500: weak 23 full 23

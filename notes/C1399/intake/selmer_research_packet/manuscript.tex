@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{25394F}
+\definecolor{muted}{HTML}{52616E}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\color{muted} SELMER RANK AMPLIFICATION}
+\rhead{\small\sffamily\color{muted} RESEARCH DRAFT}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0.15em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\G}{\operatorname{Gal}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\AJ}{\operatorname{AJ}}
+\newcommand{\Griff}{\operatorname{Griff}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Hf}{H^1_f}
+\newcommand{\Hg}{H^1_g}
+\newcommand{\He}{H^1_e}
+\newcommand{\Dcris}{D_{\mathrm{cris}}}
+\newcommand{\Dst}{D_{\mathrm{st}}}
+\newcommand{\DdR}{D_{\mathrm{dR}}}
+\newcommand{\Sel}{\mathcal S}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\color{muted} RESEARCH PACKET \hfill 7 DECEMBER 2026}\par
+\vspace{1.1em}
+{\color{ink}\LARGE\bfseries Selmer rank growth and simultaneous quadratic-twist nonvanishing in odd symmetric powers of elliptic curves\par}
+\vspace{0.6em}
+{\large\itshape A companion note to the symmetric-fifth Griffiths tower, density, and exceptional-set manuscripts\par}
+\vspace{0.6em}
+{\small Draft prepared for Tavis Rudd. Attribution, novelty and publication status are not asserted.}\par
+\vspace{0.8em}
+\noindent\textbf{Abstract.} We extract a general Artin-twist descent principle from geometric Abel--Jacobi representations and prove that the projected rational Abel--Jacobi image for odd symmetric powers of an elliptic curve is Bloch--Kato finite, including at a coefficient prime of bad reduction. Conditional on the geometric inputs of the existing tower manuscript, for $E=176\mathrm{c}2$ we construct a common number field $S_n$ supporting at least $D_n$ distinct nontrivial quadratic twists with nonzero symmetric-fifth Selmer group, where $n$ is a positive multiple of $3$,
+\[
+[S_n:\Q]=2\cdot3^{3n-2},\qquad D_n=\sum_{j=1}^{n/3}3^{3j}.
+\]
+A multiquadratic extension $P_n/S_n$ realizes all these classes simultaneously. Its relative degree is between $2^{2D_n/3+9}$ and $2^{D_n}$, and its Selmer rank is at least $1+D_n$. A new explicit squareclass witness at $1627$ proves that the first $27$ characters are independent, so $[P_3:\Q]=587{,}068{,}342{,}272$ exactly. We also deduce a fixed-coefficient-prime cofinite unbounded-rank statement from the certificate and exceptional-set manuscripts. Exact finite computations verify path groups, local point counts, Frobenius invariants, and the depth-three squareclass witness, but not the geometric seed detector.
+
+\vspace{0.8em}
+\noindent\colorbox{ink!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+\textbf{Status.} The representation and local-cohomology arguments in this note are proved below from explicitly identified standard results. The applications to the author's curves depend on the unrefereed source manuscripts. No unreleased theorem, analytic rank equality, or conjectural cycle-class injectivity is assumed. The source manuscripts' computational and geometric inputs have not been independently verified end to end.}}
+
+\vspace{0.8em}
+\noindent\textbf{Main numerical example.} At depth $6$, the existing tower gives $756$ distinct quadratic twists over a single field of degree $86{,}093{,}442$, each with a nonzero symmetric-fifth Selmer class. A solvable Galois extension of that field of degree between $2^{513}$ and $2^{756}$ has Selmer rank at least $757$ (not an exact rank computation).
+
+\vfill
+\noindent{\small\sffamily\color{muted} Packet contents: manuscript PDF and TeX; dependency audit; pure-Python verification; exact JSON, CSV and execution log.}
+\newpage
+\tableofcontents
+\section{Setup and source inputs}
+For a number field $k$ with a fixed algebraic closure $\bar k$, put $G_k=\G(\bar k/k)$. All coefficient fields below are $\Q_\ell$ unless otherwise stated. The convention is the covariant Tate module
+\[
+A_\ell(E)=T_\ell(E)\otimes_{\Z_\ell}\Q_\ell,\qquad
+V_m(E)=\Sym^{2m+1}A_\ell(E)(-m).
+\]
+Via the Weil pairing, the symmetric-power representation in the Abel--Jacobi target is equivalently
+\[
+V_m(E)=\Sym^{2m+1} H^1_{\mathrm{et}}(E_{\bar k},\Q_\ell)(m+1).
+\]
+The twist is essential: $V_m^\vee(1)\simeq V_m$. In particular the self-duality in this note is Tate self-duality, not untwisted self-duality. We take $m\geq1$ for primitive Griffiths groups, although the local lemma applies for $m=0$ as well. Write $\Pi_{2m+1}$ for the algebraic projector to the indicated symmetric-power cohomological summand. Let $H^1_f$ denote the usual rational Bloch--Kato Selmer group with the finite condition at every finite place. No assertion about integral Selmer groups at the coefficient prime is intended.
+
+\paragraph{Imported hypotheses for the concrete tower.}
+The tower manuscript \cite{tower} provides the following data; the labels below distinguish structural input from the cycle nonvanishing input.
+\begin{enumerate}
+\item[(T1)] $E:y^2=x^3-x^2-77x+289$ and $E':y^2=x^3-x^2+3x+1$ are the curves $176\mathrm{c}2$ and $176\mathrm{c}1$. The rational $3$-isogeny defines a line $C\subset E'[3]$. In a basis adapted to $C$, the $3$-adic image of $E'$ is the full inverse image of the Borel modulo $3$. The nested path fields $K_n$ are stabilizer fields of cyclic subgroups of order $3^{n+1}$ extending $C$.
+\item[(T2)] For $n>0$ divisible by $3$, a quadratic character $\varepsilon_n$ of $G_{K_n}$ and a projected codimension-three cycle $\beta_n$ over $F_n=K_n(\sqrt{\Delta_n})$ are defined. On $G_{M_n}$, where $M_n=\Q(E'[3^{n+1}])$, the $3^n$ conjugate transport characters are pairwise distinct (the regular-action and separation lemmas). The $U_n=\Ind_{G_{K_n}}^{G_\Q}\varepsilon_n$ are absolutely irreducible.
+\item[(T3)] Under the seed hypothesis $\operatorname{loc}_{23}\operatorname{cl}(B)\ne0$ in $H^1(\Q_{23},\Sym^5T_7(E)(-2))$, the rational Abel--Jacobi realizations of the $U_n$ and the trivial seed representation are nonzero and form a direct sum in the limit of rational $H^1$. Their scalar extensions to $\Q_7$ inject. The tower manuscript reports a computer-assisted proof of the hypothesis in \cite{fano}; this packet treats that result as imported.
+\end{enumerate}
+The density manuscript \cite{density} supplies the analogous certificate theorem over a fixed field $K^+$, at a fixed eligible coefficient prime. The exceptional-set manuscript \cite{exceptional} supplies a cofinite rational set admitting such certificates. These two additional inputs are used only in Section~\ref{sec:cofinite}.
+
+\section{Selmer descent and Artin-twist amplification}
+Let $V$ be a continuous finite-dimensional $\Q_\ell$-representation of $G_k$ unramified outside finitely many places and de Rham at $\ell$ (these conditions hold for the geometric representations in this paper). Form the smooth, algebraic direct limit
+\[
+\Sel_k(V)=\varinjlim_{L/k\ \mathrm{finite}}\Hf(L,V),
+\]
+with transition maps given by restriction. This is \emph{not} continuous cohomology over an algebraically closed field.
+\begin{lemma}[Finite descent]\label{lem:descent}
+For every finite $K/k$, restriction identifies $\Hf(K,V)$ with $\Sel_k(V)^{G_K}$.
+\end{lemma}
+\begin{proof}
+For finite Galois $L/K$ with group $G$, the low-degree Hochschild--Serre sequence identifies $H^1(K,V)$ with $H^1(L,V)^G$: higher cohomology of the finite group $G$ on a $\Q_\ell$-vector space vanishes by averaging. For general finite extensions restriction is injective, either by corestriction or by passage to a Galois closure.
+
+For a finite local extension the finite condition at $v\nmid\ell$ is the kernel of restriction to inertia. If a class restricts to zero on the smaller inertia subgroup, its inertia restriction is zero, since that subgroup has finite index and the same rational-coefficient descent argument applies. At $v\mid\ell$ use the kernel of the map to $H^1(K_v,V\otimes B_{\mathrm{cris}})$; restriction on that latter cohomology is injective by averaging after a finite Galois extension. Thus local membership both ascends and descends. At archimedean places rational $H^1$ vanishes. This proves the finite-Galois invariant identity for $H^1_f$.
+
+For the limit, take a representative of an invariant element over some finite Galois $L/K$ (enlarge the field if necessary). Since restriction maps are injective, invariance in the limit implies invariance already over $L$. Apply the finite-Galois identity.
+\end{proof}
+\begin{theorem}[Artin-twist amplification]\label{thm:amplification}
+Let $W$ be any finite-image $\Q_\ell$-representation of $G_K$ for a finite extension $K/k$. There is a natural isomorphism
+\[
+\boxed{\Hf(K,V\otimes W)\simeq \Hom_{G_K}(W^\vee,\Sel_k(V)).}
+\]
+If $\bigoplus_i U_i\hookrightarrow\Sel_k(V)$ is a $G_k$-equivariant injection of finite-dimensional Artin representations, then
+\[
+\dim_{\Q_\ell}\Hf(K,V\otimes W)
+\geq\sum_i\dim_{\Q_\ell}\Hom_{G_K}(W^\vee,U_i|_{G_K}).
+\]
+\end{theorem}
+\begin{proof}
+Choose a finite Galois extension $L/K$ trivializing $W$. Tensoring the cochain complex by the now trivial finite-dimensional vector space $W$ identifies $H^1(L,V\otimes W)$ with $H^1(L,V)\otimes W$; local kernels commute with this identification. Descent therefore gives
+\[
+\Hf(K,V\otimes W)=(\Hf(L,V)\otimes W)^{\G(L/K)}
+=(\Sel_k(V)\otimes W)^{G_K}.
+\]
+The second equality uses Lemma~\ref{lem:descent} on the $G_L$-invariants and the fact that $W$ is trivial on $G_L$. Tensor--Hom adjunction proves the isomorphism. Applying $\Hom_{G_K}(W^\vee,-)$ to the assumed injection gives the bound (or apply it to each finite subsum).
+\end{proof}
+\begin{remark}
+The theorem does not require absolute irreducibility. That hypothesis is useful earlier, to upgrade a nonzero equivariant Abel--Jacobi map into an injective realization. Over a field splitting $U_i$ it gives a bound on the untwisted rank; for a character $W$ it gives the multiplicity of the inverse character. These are formal descent consequences, not new geometric cycles.
+\end{remark}
+
+\section{Local finiteness at every coefficient prime}\label{sec:local}
+\begin{theorem}[Local comparison for odd elliptic symmetric powers]\label{thm:local}
+Let $F$ be a nonarchimedean local field of characteristic zero, $E/F$ an elliptic curve, $m\geq0$, and $V=V_m(E)$. If the residue characteristic of $F$ differs from $\ell$, then $H^1(F,V)=0$. If $F/\Q_\ell$ is finite, then
+\[
+\Dcris(V)^{\varphi=1}=0,\qquad \He(F,V)=\Hf(F,V)=\Hg(F,V).
+\]
+The projected rational $\ell$-adic Abel--Jacobi classes of homologically trivial codimension-$(m+1)$ cycles on $E^{2m+1}$ consequently satisfy the finite condition at every place of a number field. The same local equalities and vanishing hold for $V\otimes W$ for any finite-image $W$.
+\end{theorem}
+\begin{proof}
+The covariant pairing $A_\ell(E)\otimes A_\ell(E)\to\Q_\ell(1)$ identifies $A_\ell(E)^\vee$ with $A_\ell(E)(-1)$, hence
+\[
+V^\vee(1)=\Sym^{2m+1}A_\ell(E)(-(2m+1)+m+1)\simeq V.
+\]
+First suppose the residue characteristic is not $\ell$. Pass to a finite extension $F'/F$ on which $E$ has good or split multiplicative reduction, as is possible by semistable reduction. In the good case arithmetic Frobenius on the covariant Tate module has eigenvalues of absolute value $q^{1/2}$ for residue cardinality $q$. After taking the odd symmetric power and twisting, the absolute value is $q^{1/2}$ again, so $H^0(F',V)=0$. In the split multiplicative case the Tate-curve sequence has submodule $\Q_\ell(1)$ and quotient $\Q_\ell$. Inertia acts by a nontrivial unipotent group with a single Jordan block on the symmetric power (characteristic zero); the invariant line is $\Q_\ell(m+1)$. Its arithmetic Frobenius eigenvalue is $q^{m+1}\ne1$. In both cases $H^0(F,V)=0$. Tate local duality and self-duality give $H^2(F,V)=0$, and the local Euler characteristic away from $\ell$ gives $H^1(F,V)=0$.
+
+Now take $F/\Q_\ell$ finite. The representation is de Rham. Again pass to a finite extension $F'/F$ with good or split multiplicative reduction. For good reduction the linearized crystalline Frobenius has eigenvalues of complex absolute value $q^{-1/2}$ on $V$, in our covariant convention. Thus it has no fixed vector. For split multiplicative reduction $A_\ell(E)$ is semistable and the exact Tate-curve sequence yields a two-dimensional filtered $(\varphi,N)$-module with nonzero $N$ of rank one. Its kernel is the $\Q_\ell(1)$ line. On the symmetric power the induced derivation has kernel the highest symmetric tensor of that line: on the basis $u^{2m+1-j}v^j$ with $Nu=0$, $Nv=u$, it acts by $j u^{2m+2-j}v^{j-1}$. Since $\Dcris=\Dst^{N=0}$ for semistable representations, the crystalline part is the rank-one module of $\Q_\ell(m+1)$. Its $\varphi^f$ eigenvalue is $q^{-(m+1)}$, where $f$ is the residue degree of $F'$. This too excludes $\varphi=1$.
+
+The $\varphi$-equivariant inclusion $\Dcris(V;F)\hookrightarrow\Dcris(V;F')$ proves the same vanishing over $F$. The Bloch--Kato fundamental sequences identify $\Hf/\He$ with the cokernel of $1-\varphi$ on $\Dcris(V)$ \cite[Corollary 3.8.4]{BK}; the cokernel is zero by finite-dimensionality over $\Q_\ell$. By local duality \cite[Proposition 3.8]{BK}, $\Hg$ is the annihilator of $\He$ for the Tate dual and $\Hf$ the annihilator of $\Hf$ for the Tate dual. Self-duality proves all three equalities.
+
+For a smooth proper variety, rational etale Abel--Jacobi images lie in $H^1_g$ at the coefficient prime (Faltings' de Rham comparison for the cycle-extension realization; see \cite[Theorem 13]{RX} in the published version). Projection by a correspondence preserves this local condition. Together with the preceding calculation away from $\ell$, this proves the claim about cycles. No crystalline integral model at $\ell$ is needed. For a finite-image twist $W$, pass to a finite extension trivializing it. Away from $\ell$, injectivity of restriction proves vanishing. At $\ell$, both the twisted representation and its Tate dual have zero crystalline fixed vectors by the same inclusion argument, and the same Bloch--Kato identities apply.
+\end{proof}
+\begin{corollary}
+For $F/\Q_\ell$ finite, $\dim_{\Q_\ell}\Hf(F,V_m(E))=(m+1)[F:\Q_\ell]$.
+\end{corollary}
+\begin{proof}
+The Hodge--Tate decomposition has $m+1$ filtration degrees contributing to $\DdR/\mathrm{Fil}^0$ out of the $2m+2$ total, and $H^0(F,V)=0$ by the crystalline fixed-vector calculation. Apply the dimension identity in \cite[Corollary 3.8.4]{BK}.
+\end{proof}
+\begin{remark}
+The result concerns rational local conditions, not the integral torsion detector at $23$ used in the source papers. The latter can be nonzero even when rational local cohomology vanishes. Nor is the local dimension formula a global Selmer rank formula. The standard comparison input is general and is cited rather than reproved.
+\end{remark}
+
+\section{The common field and simultaneous twists}\label{sec:common}
+From here until Section~\ref{sec:cofinite}, assume (T1)--(T3), set $\ell=7$, $V=V_2(E)$ and take $n\in3\Z_{>0}$. Write $S_n$ for the normal closure of $K_n$ over $\Q$. To avoid ambiguity with the source's prime notation, $P_n$ below means a number field, not a prime of $K_n$.
+\begin{proposition}[Exact common-field degree]\label{prop:degree}
+$S_n\subset M_n$, and for every $n\geq1$,
+\[
+[S_n:\Q]=2\cdot3^{3n-2}.
+\]
+The $S_n$ are nested, and $[S_n:S_m]=3^{3(n-m)}$ for $n\geq m\geq1$.
+\end{proposition}
+\begin{proof}
+By (T1), the conjugates of the path are represented by the cyclic subgroups generated by $e_1+3xe_2$ modulo $3^{n+1}$ with $x\in\Z/3^n\Z$. The normal-closure Galois group is the faithful permutation image on these $3^n$ paths. Divide a Borel-lift matrix by its upper-left unit to obtain $\left(\begin{smallmatrix}1&b\\3c&d\end{smallmatrix}\right)$ with $d$ a unit. Its action is
+\[
+x\longmapsto (c+dx)(1+3bx)^{-1}\pmod{3^n}.
+\]
+All parameters occur by (T1). The action depends on $c,d$ modulo $3^n$ and $b$ modulo $3^{n-1}$. If it fixes every $x$, substituting $0,1,-1$ yields $c=0$, $d-1=3b=-3b$ modulo $3^n$; hence $b=0$ modulo $3^{n-1}$ and $d=1$ modulo $3^n$. Alternatively any two matrices inducing the same action have quotient in this kernel. The number of distinct permutations is $3^n\cdot(2\cdot3^{n-1})\cdot3^{n-1}$. Nesting follows from the nested stabilizer fields and normal closures.
+\end{proof}
+
+\begin{theorem}[Many twists over one field]\label{thm:twists}
+There is a set $\mathcal C_n$ of exactly
+\[
+D_n=\sum_{j=1}^{n/3}3^{3j}=\frac{27(27^{n/3}-1)}{26}
+\]
+distinct nontrivial quadratic characters of $G_{S_n}$ such that for every $\chi\in\mathcal C_n$,
+\[
+\boxed{\dim_{\Q_7}\Hf(S_n,\Sym^5 A_7(E^\chi)(-2))\geq1.}
+\]
+Here $E^\chi$ is the quadratic twist over $S_n$. The characters are explicitly specified by the conjugate transport squareclasses in (T2), not by solving a Selmer problem separately for every twist.
+\end{theorem}
+\begin{proof}
+For a selected depth $m\leq n$, $G_{S_m}$ is normal in $G_\Q$ and contained in every conjugate of $G_{K_m}$. Restriction of the induced module to it decomposes into $3^m$ quadratic eigenlines. Since $S_m\subset M_m$, equality of two characters on $G_{S_m}$ would contradict their distinctness on $G_{M_m}$ in (T2). They form a transitive conjugacy orbit, so none is trivial. Proposition~\ref{prop:degree} says that $S_n/S_m$ has odd degree. A nontrivial quadratic character cannot become trivial on a subgroup of odd index, and applying this also to products of distinct characters shows that the $3^m$ restricted characters remain distinct on $G_{S_n}$. The conjugacy orbit at depth $m$ therefore retains size $3^m$. Orbits at different depths cannot intersect, since their sizes differ.
+
+By (T3) and Theorem~\ref{thm:local}, all the corresponding Artin modules lie in $\Sel_\Q(V)$ after scalar extension to $\Q_7$. Apply Theorem~\ref{thm:amplification} with $K=S_n$ and $W=\chi=\chi^\vee$. Finally, since the power is odd, $\Sym^5(A_7(E)\otimes\chi)=\Sym^5 A_7(E)\otimes\chi$.
+\end{proof}
+\begin{remark}[Explicit squareclasses]
+For a path parameter sequence $t_0,\dots,t_m$ in the notation of \cite{tower}, the transport product proposition gives
+\begin{align*}
+\Delta_m&\equiv\prod_{i=0}^{m-1} a(t_i)b(t_{i+1})\pmod{K_m^{\times2}},\\
+a(t)&=(t-5)(t+3)(t^2+18t-27),\\
+b(t)&=(t-5)(t+243)(t^2-486t-19683).
+\end{align*}
+$\mathcal C_n$ consists of the Kummer characters of all conjugates of these products, restricted to $S_n$. This is an algebraic specification, not a computation of defining polynomials for the enormous fields $S_n$ and $P_n$. The common-field degree is $2(3^n)^3/9$, cubic in the largest orbit size, rather than exponential in the number of twists.
+\end{remark}
+
+\section{Multiquadratic fields and rank growth}\label{sec:kummer}
+Let $X_n\subset\Hom(G_{S_n},\F_2)$ be the binary span of $\mathcal C_n$, writing quadratic characters additively. Let $r_n=\dim_{\F_2}X_n$, and define $P_n$ to be the compositum of their quadratic splitting fields over $S_n$. Then $P_n/S_n$ is elementary abelian of degree $2^{r_n}$.
+\begin{theorem}[Two-sided degree estimate]\label{thm:kummer}
+Under (T1)--(T3),
+\[
+\frac23D_n\leq r_n\leq D_n,\qquad
+\boxed{2\cdot3^{3n-2}2^{2D_n/3}\leq[P_n:\Q]\leq2\cdot3^{3n-2}2^{D_n}.}
+\]
+The $P_n$ form a nested sequence of solvable Galois extensions of $\Q$.
+\end{theorem}
+\begin{proof}
+The upper bound follows from the number of generators. For the lower bound, take a single lift $g\in G_\Q$ of the $3$-adic matrix $u=\left(\begin{smallmatrix}1&0\\3&1\end{smallmatrix}\right)$, using (T1). Conjugation by $g$ acts on the characters of depth $m$ as a cycle of length $3^m$ (the path translation $x\mapsto x+1$). This is true on $S_n$ by the noncollision argument in Theorem~\ref{thm:twists}. Denote this linear operator on $X_n$ by $T$. It satisfies $T^{3^n}=1$ since the characters generate $X_n$. Therefore $X_n$ is a semisimple module for $\F_2[x]/(x^{3^n}-1)$. This polynomial is squarefree, and its cyclotomic factors $\Phi_{3^j}$, $0\leq j\leq n$, are irreducible over $\F_2$: the order of $2$ modulo $3^j$ is $2\cdot3^{j-1}$ for $j\geq1$, by $v_3(2^{2s}-1)=1+v_3(s)$.
+
+For a selected depth $m$, its character is fixed by $T^{3^m}$ but not by $T^{3^{m-1}}$. Hence its component for $\Phi_{3^m}$ is nonzero. This forces a simple constituent of dimension $2\cdot3^{m-1}$ in $X_n$. Distinct selected depths force distinct simple constituents, whether or not lower-degree squareclass dependencies occur. Summing yields $r_n\geq\sum_{3\mid m,\,1\leq m\leq n}2\cdot3^{m-1}=2D_n/3$.
+
+The characters are stable under conjugation by $G_\Q$, making $P_n/\Q$ Galois. Nesting follows by restriction of the earlier characters. The permutation group of $S_n/\Q$ is a quotient of a Borel-lift group with solvable residual image and $3$-group congruence kernel. The extension by an elementary abelian $2$-group preserves solvability.
+\end{proof}
+\begin{theorem}[Rank bound and minimal splitting field]\label{thm:rank}
+For each selected depth $n$,
+\[
+\boxed{\dim_{\Q_7}\Hf(P_n,V)\geq 1+D_n.}
+\]
+Moreover $P_n$ is the smallest field in the fixed algebraic closure over which the full detected subspace $\Q_7\oplus\bigoplus_{3\mid m\leq n}U_m\otimes\Q_7$ is fixed pointwise. For any $L$ with $S_n\subseteq L\subseteq P_n$, the dimension of the \emph{constructed contribution} to $\Hf(L,V)$ is exactly
+\[
+1+\#\{\chi\in\mathcal C_n:\chi|_{G_L}=1\}.
+\]
+In particular along this nested tower
+\[
+\dim\Hf(P_n,V)\geq \log_2[P_n:\Q]-\log_2(2\cdot3^{3n-2})+1.
+\]
+\end{theorem}
+\begin{proof}
+The selected subspace restricts to $G_{S_n}$ as the direct sum of the trivial seed line and the distinct character lines. By the definitions of $P_n$ and $\Sel$, all these lines descend over $P_n$ (Lemma~\ref{lem:descent}), and over any intermediate $L$ precisely the stated lines descend. A group element acting trivially on the full detected subspace fixes every line in the depth-$n$ induced representation, hence fixes every conjugate path: it belongs to $G_{S_n}$. Within this subgroup it acts trivially exactly when all the characters are trivial on it. The pointwise kernel is therefore $G_{P_n}$, proving minimality. The logarithmic inequality is the upper degree bound of Theorem~\ref{thm:kummer} rearranged. This is a rank lower bound, not equality for the full Selmer group.
+\end{proof}
+\begin{corollary}[Degree-budget interpolation]
+For every $1\leq b\leq r_n$ one can choose an intermediate field $L/S_n$ of degree $2^b$ with $\dim\Hf(L,V)\geq1+b$. Indeed, select $b$ linearly independent characters from $\mathcal C_n$ and adjoin their square roots. The exact contribution formula above may yield more than $1+b$ if additional selected characters lie in their span.
+\end{corollary}
+
+\subsection{Exact depth-three Kummer rank: a new arithmetic certificate}\label{sec:exact-three}
+The general lower bound in Theorem~\ref{thm:kummer} need not be sharp. At depth three it is possible to settle the rank completely by a single small split prime. The calculation below uses the transport product formula of \cite{tower}; it does not use the nonvanishing of the Fano cycle.
+
+\begin{proposition}[Full squareclass independence at depth three]\label{prop:exact-three}
+The $27$ conjugate transport squareclasses at depth $3$ are linearly independent in $S_3^\times/S_3^{\times2}$. Thus $r_3=27$, and
+\[
+[P_3:\Q]=4374\cdot2^{27}=587{,}068{,}342{,}272.
+\]
+Writing $H_3=\G(S_3/\Q)$ for the faithful path-permutation group of Proposition~\ref{prop:degree}, the Galois group $\G(P_3/\Q)$ is the full signed-permutation group $(C_2)^{27}\rtimes H_3$ on the depth-three paths. For every selected depth $n$,
+\[
+\boxed{2D_n/3+9\leq r_n\leq D_n.}
+\]
+\end{proposition}
+\begin{proof}
+Let $A$ be the $27$-dimensional binary permutation module on the paths of depth three. Its basis $e_x$ maps to the corresponding Kummer character $\chi_{3,x}$, giving a surjective, Galois-equivariant map $A\to X_3$. The translation $x\mapsto x+1$ makes $A$ the regular cyclic module for $C_{27}$. It decomposes, without multiplicities, into four simple modules of dimensions $1,2,6,18$, associated to $\Phi_1,\Phi_3,\Phi_9,\Phi_{27}$ over $\F_2$.
+
+There is a label-independent way to identify these summands from the rooted path tree. The constant vectors form the first summand. For $j=1,2,3$, the $j$th summand consists of vectors constant on each depth-$j$ subtree, with the sum of their three values over the children of every depth-$(j-1)$ vertex equal to zero. It has dimension $3^j-3^{j-1}$, is translation-stable, and is the simple $\Phi_{3^j}$ summand. For a functional $f:A\to\F_2$, form the parity at each vertex by summing its values on all descendant leaves. Its restriction to the constant summand is nonzero exactly when the root parity is one. Its restriction to the $j$th summand is nonzero exactly when some sibling triple of depth-$j$ parities is not constant. Indeed the zero-sum subspace of three coordinates is spanned by the sums of two basis vectors. This criterion avoids choosing a compatible cyclic ordering of all paths.
+
+Now take $p=1627$. Both independent implementations in the packet find that the starting parameter $w=-729/11$ reduces to $1117$, and that at every vertex of depth less than three the modular quartic has four distinct $\F_p$-roots, one the Fricke root. In particular all 27 forward paths lift into $\Q_p$ by Hensel's lemma. Their fields generate $S_3$, so $p$ splits completely in $S_3$. Every transport product is a $p$-adic unit. At the resulting place of $S_3$, evaluation of its quadratic Kummer character on Frobenius is the quadratic residue sign of the reduced product. Such evaluation defines a functional on $X_3$; compose it with $A\to X_3$.
+
+List children at each vertex in ascending order of their residues. The following binary strings give the descendant parities of the resulting functional (one means nonsquare or odd parity):
+\begin{center}
+\begin{tabular}{@{}rl@{}}\toprule
+Depth & Parities\\\midrule
+0&\texttt{1}\\
+1&\texttt{100}\\
+2&\texttt{001011011}\\
+3&\texttt{110101100011001010101100100}\\\bottomrule
+\end{tabular}
+\end{center}
+The root parity is one, and at each positive depth at least one sibling triple is nonconstant. Thus the functional is nonzero on every simple summand. Since the kernel of $A\to X_3$ is translation-stable and the four constituents occur with multiplicity one, a nonzero kernel would contain one of the simple summands, contradicting this evaluation. The map is injective, so $r_3=27$.
+
+The signed permutation action on $U_3$ has faithful permutation quotient $H_3$ and full diagonal kernel $(C_2)^{27}$. Its image is therefore the entire inverse image of $H_3$ in the signed permutation group; this proves the semidirect product statement, independently of the Abel--Jacobi nonvanishing hypothesis. At later selected depths, restriction to $G_{S_n}$ injects the depth-three squareclass module, since $[S_n:S_3]$ is odd. All four of its simple constituents persist. Each selected depth $m\geq6$ contributes a different simple constituent of dimension $2\cdot3^{m-1}$, as in Theorem~\ref{thm:kummer}. The sum is $27+\sum_{6\le m\le n,\,3\mid m}2\cdot3^{m-1}=2D_n/3+9$.
+\end{proof}
+\begin{remark}
+The witness is independent of (T3); the Selmer rank consequence still needs (T3). Over $P_3$ the constructed contribution has dimension $28$. Over a field obtained by adjoining any $b$ chosen depth-three square roots to $S_3$, the constructed contribution is exactly $1+b$ and the relative degree is exactly $2^b$. There may be additional Selmer classes beyond the constructed contribution. The full independence proof uses the split-prime computation, not a heuristic about random squareclasses.
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Depth $n$ & $[S_n:\Q]$ & $D_n$ & $r_n$ lower & Rank lower \\\midrule
+3 & 4,374 & 27 & 27 & 28\\
+6 & 86,093,442 & 756 & 513 & 757\\
+9 & 1,694,577,218,886 & 20,439 & 13,635 & 20,440\\
+12 & 33,354,363,399,333,138 & 551,880 & 367,929 & 551,881\\
+\bottomrule
+\end{tabular}
+\caption{Exact integer bounds from the degree and orbit formulas and the depth-three witness. Values beyond depth $4$ are formula evaluations, not enumerated number fields. The table concerns a lower bound for the Selmer rank over $P_n$, not $S_n$.}
+\end{table}
+
+\section{Cofinite extension and higher weights}\label{sec:cofinite}
+\begin{corollary}[A fixed prime for cofinite rank amplification]\label{cor:cofinite}
+Assume the certificate theorem in \cite{density} and the eligible-prime cofinite theorem in \cite{exceptional}. There is an odd prime $\ell$ and a finite set $\Sigma\subset\Q$ such that for every elliptic curve $E/\Q$ with $j(E)\notin\Sigma$,
+\[
+\boxed{\sup_{L/\Q\ \mathrm{finite}}\dim_{\Q_\ell}\Hf(L,V_2(E))=\infty.}
+\]
+One can take $L/\Q$ Galois and nested for each fixed $E$. The set $\Sigma$ and the choice of prime are not computed here.
+\end{corollary}
+\begin{proof}
+Fix one eligible prime as in the cofinite manuscript: $\ell\geq23$, $\ell\equiv3\pmod4$, outside the finite family-class bad-prime set. For each $j$ outside the corresponding finite exceptional set, that theorem gives a degree-one place and a certificate on the relevant parameter curve. The density manuscript's certificate theorem provides a fixed finite field $K^+$ and a sequence of nonzero rational Abel--Jacobi modules of dimensions $3^a$ for infinitely many distinct $a$. In its proof the $\Q_\ell$-span of each module is absolutely irreducible and the spans are a direct sum. Theorem~\ref{thm:local} puts these images in the Selmer limit even if $E$ has bad reduction at $\ell$. Since the curve of the certificate has the same $j$-invariant as $E$, pass once to a finite extension over which they are isomorphic. Restriction is injective and the isomorphism transports the coefficient representations. For any prescribed finite subsum take a common Galois extension over $\Q$ containing that field and the fields trivializing the finitely many modules; descend its independent classes by Lemma~\ref{lem:descent}. Iterated composita give nesting. The field and modules may vary with $E$, whereas $\ell$ is fixed.
+\end{proof}
+\begin{remark}
+The result does not remove exceptional rational $j$-invariants, prove a uniform Galois-degree bound across the cofinite family, or establish any analytic rank equality. The explicit Borel path-group count applies to the particular tower in (T1), not to arbitrary $E$ in this corollary.
+\end{remark}
+
+\paragraph{Higher weights.} If at a fixed odd symmetric power $2m+1$ a new geometric construction yields arbitrarily large Artin modules with injective rational Abel--Jacobi realizations, Theorems~\ref{thm:local} and~\ref{thm:amplification} immediately give unbounded Bloch--Kato ranks over finite extensions. If the same path and transport properties hold, the common-field and Kummer arguments also apply. This separates the new geometric work (seed, nonvanishing, independence) from the formal rank extraction. An abstract infinite-dimensional Griffiths group alone does not imply Selmer rank growth.
+
+\section{Computational cross-checks and limitations}\label{sec:checks}
+The accompanying \texttt{verify.py} uses only Python's standard library and exact arithmetic. It was executed successfully. All assertions are real checks; it does not access a network or read the source repositories. The formulas and input curve equations are taken from the manuscripts, with independently implemented computations. The complete output is in \texttt{checks.log} and \texttt{results/checks.json}. Two independent algorithms certify the depth-three witness: a modular-polynomial splitting search and a direct enumeration of quartic roots and nonzero squares. CSV files record the basic and refined quantitative formula values through depth $18$.
+
+\subsection{Borel image and faithful finite path action}
+Exact point counts on both integral models are $10,18,21$ at $7,13,23$ respectively. The $3$-division polynomial for $E'$ is $3x^4-4x^3+18x^2+12x-13$; it splits into four distinct roots $0,5,6,12$ modulo $13$. The rational line from the $3$-isogeny is also visible at $x=-1$. At $7$, the discriminant of Frobenius is $-24$, not divisible by $9$, excluding a scalar reduction at $3$ with repeated eigenvalue. The resulting nontrivial unipotent, scalar $-I$ and determinant-$-1$ element from complex conjugation generate the full Borel modulo $3$ as in the source. At $13$, Frobenius is $I$ modulo $3$, and writing it $I+3A$ gives $\operatorname{tr}A=-2$, $\det A=2$. Independently, the script enumerates all six possible $A\bmod3$ with trace $1$, determinant $2$ and finds the span of the Borel conjugates has dimension $4$ in every case. Cubing lifts the complete first congruence layer to each successive one. This cross-check supports (T1); it does not require a Galois database.
+
+The normalized fractional-linear action is exhaustively enumerated through depth $4$, including permutation bijectivity, stabilizer counts and reduction surjectivity:
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$n$ & paths & distinct permutations & stabilizer size\\\midrule
+1&3&6&2\\2&9&162&18\\3&27&4,374&162\\4&81&118,098&1,458\\\bottomrule
+\end{tabular}
+\end{center}
+Every successive reduction has kernel of order $27$. These finite checks corroborate the general algebraic kernel proof, rather than replace it.
+
+\subsection{Local branch counts over \texorpdfstring{$\F_{23}$ and $\F_{529}$}{F23 and F529}}
+The script reconstructs the four roots of
+\[
+(X+27)(X+243)^3-J_3(t)X^3,\qquad J_3(t)=\frac{(t+27)(t+3)^3}{t},
+\]
+then removes the Fricke root $729/t$. It uses $\F_{529}=\F_{23}[i]/(i^2+1)$ and counts points by enumerating all $y$-squares and evaluating the cubic at every $x$. For the root curve write $d=t-5$ and use
+\begin{align*}
+A(t)&=-27d^2(t+3)(t+27),\\
+B(t)&=54d^3(t+27)(t^2+18t-27),\qquad y^2=x^3+A(t)x+B(t).
+\end{align*}
+All tested models are nonsingular. The results are:
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Start & rational child & other children & Fricke & sibling count & sign\\\midrule
+9 & 1 & $1\pm7i$ &12&567&$+1$\\
+1 & 13 & $9\pm6i$&16&493&$-1$\\
+13 & 9 & $3\pm7i$&3&493&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+The sign compares the sibling trace with the $\F_{529}$ trace $-37$ of $E$. The rational root models at $9,1,13$ have respectively $21,21,27$ points over $\F_{23}$. This verifies the period-three return and the opposite sibling trace at the required return step. The arithmetic Frobenius power and the geometric interpretation of the transport characters are as in (T2); point counts alone are not a proof of the cycle class detector.
+
+\subsection{Exact integral local Frobenius group}
+For a curve over $\F_{23}$ with trace $a$, put
+\[
+C_a=\begin{pmatrix}0&-23\\1&a\end{pmatrix},\qquad
+D_a=\det(23^2 I_6-\Sym^5 C_a).
+\]
+The script builds the symmetric-power matrix in the monomial basis and computes the determinant by exact rational elimination. It also independently computes the six mod-$7$ eigenvalues from the two distinct residual eigenvalues of $C_a$. The $7$-adic unit scaling $23^{-2}$ makes $v_7(D_a)$ the valuation of the actual Frobenius-minus-identity determinant. Because the two residual eigenvalues are distinct, the actual Tate-module matrix is diagonalizable over $\Z_7$ after lifting these roots, and the companion calculation determines both determinant valuation and residual nullity.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$a$ & $D_a$ & $v_7(D_a)$ & nullity mod $7$\\\midrule
+$3$&211060430541646406028&2&2\\
+$-3$&321455022407588056068&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+The respective spectra modulo $7$ are $1,1,2,2,4,4$ and $3,3,5,5,6,6$. By the rational local vanishing of Theorem~\ref{thm:local}, the integral group is $(V/T)^{G_{\Q_{23}}}$ for $T=\Sym^5T_7(E)(-2)$. For the good unramified reduction this has order $7^{v_7(D_a)}$ and $7$-torsion dimension equal to the residual nullity. Hence it is exactly $(\Z/7\Z)^2$ at trace $3$, and zero at trace $-3$. This strengthens the residual-dimension check but does not locate the actual Abel--Jacobi class in this group.
+
+\subsection{Binary Kummer module models}
+For $m=1,\ldots,6$, the script builds the abstract model $\F_2[X]/(\Phi_{3^m})$ using bit-polynomial arithmetic, enumerates the orbit of $1$ under multiplication by $X$, and computes its binary rank by elimination. The orbit lengths are $3,9,27,81,243,729$ and the ranks $2,6,18,54,162,486$, in agreement with the lower-bound argument of Theorem~\ref{thm:kummer}. The multiplicative orders of $2$ modulo $3^m$ are independently computed. These are model checks, \emph{not} a calculation of actual transport squareclass ranks $r_n$. The exact rank at depth three is established separately in Proposition~\ref{prop:exact-three}; the actual ranks at larger depths remain open.
+
+\section{Research status and next steps}
+The proof chain proceeds from geometric seed and separation to rational Abel--Jacobi modules, finite local conditions, common-field twist multiplicities, and degree-bounded rank growth. The last three steps are extracted in this note, together with a new exact squareclass computation at depth three. The main remaining tasks before incorporating it into the manuscript series are:
+\begin{enumerate}
+\item Independently replay the original $23$-adic Fano detector and audit the geometric specialization and transport identifications in the source papers. Our finite arithmetic checks cannot substitute for them.
+\item Obtain a fixed revision identifier for each source repository and archive the precise source and verification snapshots. This packet cites the public main-branch files consulted, not immutable commits.
+\item Extend the split-prime witness method to deeper levels, where the common-field degree grows rapidly. It may be more efficient to use primes whose path Frobenius has odd order and compute over the corresponding residue extension. The depth-three rank over $S_3$ is now exact; higher ranks and possible additional dependencies remain open.
+\item Independently check the local comparison lemma against the literature for possible prior explicit statements of the all-reduction result. The proof uses classical results, so novelty must not be inferred merely from its absence in the source manuscripts.
+\item For a higher odd weight, obtain a rational Abel--Jacobi seed and a separation/amplification construction. For analytic applications obtain the required continuation and reciprocity or rank-comparison theorem; nothing here proves analytic vanishing, Euler-system relations, exact leading terms or universality.
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{9}\small
+\bibitem{tower} T. Rudd, \emph{Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve}, December 2026, unrefereed manuscript. \url{https://github.com/tavisrudd/sym5-griffiths-tower}. Relevant source labels: \texttt{thm:tower}, \texttt{prop:level}, \texttt{lem:transitive}, \texttt{lem:regular}, \texttt{lem:separation}, \texttt{prop:twist-product}, \texttt{prop:selmer}, \texttt{cor:multiquadratic}, \texttt{rem:hg}.
+\bibitem{density} T. Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over $\Q$}, December 2026, unrefereed manuscript. \url{https://github.com/tavisrudd/sym5-griffiths-density}. See \texttt{certificates.tex}, \texttt{thm:certificate} and its proof.
+\bibitem{exceptional} T. Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational $j$-Invariants}, December 2026, unrefereed manuscript. \url{https://github.com/tavisrudd/sym5-griffiths-exceptional}. See \texttt{cofinite.tex}, \texttt{thm:cofinite-ell}.
+\bibitem{fano} T. Rudd, \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve}, companion manuscript cited in \cite{tower}. \url{https://github.com/tavisrudd/sym5-fano-selmer}. Detector not replayed in this packet.
+\bibitem{BK} S. Bloch and K. Kato, \emph{$L$-functions and Tamagawa numbers of motives}, in The Grothendieck Festschrift, Vol. I, Progress in Mathematics 86, Birkh\"auser, 1990, pp. 333--400, especially \S3.8. \url{https://virtualmath1.stanford.edu/~conrad/BSDseminar/refs/BKTamagawa.pdf}.
+\bibitem{RX} W. Raskind and X. Xarles, \emph{On $p$-adic intermediate Jacobians}, Trans. Amer. Math. Soc. 359 (2007), 6057--6077, especially Theorem 13 (published numbering). \href{https://doi.org/10.1090/S0002-9947-07-04246-8}{doi:10.1090/S0002-9947-07-04246-8}; \url{https://arxiv.org/abs/math/0601401}.
+\end{thebibliography}
+\end{document}

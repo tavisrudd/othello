@@ -1,0 +1,27 @@
+--- original/main.tex
++++ reading-edition/main.tex
+@@ -4,6 +4,7 @@
+ \begin{document}
+ \front{03}{The dodecahedral Kuramoto landscape}{Complete algebraic and dynamical classification of the six-mode conference system; arithmetic, holonomy, anisotropy and perturbation theory.}
+ \section*{Principal results and research verdict}
++\textbf{Consolidated reading edition, 8 December 2026.} The subsequent internal audit reproduced the finite certificates and independently checked the reductions at prime 673 and the dodecahedral graph. This is not peer review. Standard algebraic Kuramoto equilibrium counts and Morse analysis precede the present example \cite{mehta}; the generic degree bound is prior. The candidate contribution is the special signed conference degeneration and its explicit dynamics. The main publication direction has moved to Packet V; this packet supplies its order-six foundation.
+ The strongest vein from the two earlier packets is the nonlinear geometry of the real order-six conference matrix. This packet closes both central conjectures of Packet I. The argument is not a larger numerical search: a projective degree budget gives completeness, and an invariant two-dimensional gradient flow gives the saddle connections.
+ 
+ \begin{center}\begin{tabular}{@{}p{.29\linewidth}p{.62\linewidth}@{}}\toprule
+@@ -21,7 +22,8 @@
+ \newpage
+ \tableofcontents
+ \newpage
+-\section{Why the autumn advances matter here}
++\section{Historical motivation: conjectural autumn leads}
++This section is retained for provenance only, not as a research result or a dependency. The later audit did not verify the detailed autumn claims or retrieve the December 7 statements archive. Remove this section from any submission manuscript.
+ The November--December 2026 claims are used as conjectural methodological leads, not as imported facts. Three sources were consulted: the \texttt{openai/math} catalogue and history \cite{openai,history}, Anthropic's \texttt{formal-math} list \cite{anthropic}, and Levent Alp\"oge's website and coverage of his December 7 Pacific-time announcement \cite{alpoge,wire,rh}. The most important choice is to extract a small independently provable mathematical ingredient rather than depend on a large claimed breakthrough.
+ 
+ \begin{longtable}{@{}p{.29\linewidth}p{.33\linewidth}p{.29\linewidth}@{}}
+@@ -328,5 +330,6 @@
+ \bibitem{wire} On The Wire, December 8, 2026, report on Alp\"oge's December 7 announcement and archive inspection, \url{https://onthewire.ai/article/levent-alpoge-says-he-and-an-unnamed-colleague-obtained-the-abc-conjecture-and-m}. Secondary source, used only to describe claims and evidence status.
+ \bibitem{rh} A. Lozano-Robledo, \emph{Updates on the claims about the Riemann Hypothesis}, updated December 6, 2026, \url{https://mathandcobb.org/rh-claims/}.
+ \bibitem{oriens} ORIENS, December 8, 2026, report on Alp\"oge's announcement and the proposed Stepanov connection, \url{https://ai-oriens.com/en/news/alpoge-claude-abc-conjecture/}. Secondary source; no mathematical theorem is used.
++\bibitem{mehta} D. Mehta, N. Daleo, F. D\"orfler and J. D. Hauenstein, Algebraic geometrization of the Kuramoto model: Equilibria and stability analysis, Chaos (2015), \url{https://doi.org/10.1063/1.4919696}.
+ \end{thebibliography}\endgroup
+ \end{document}

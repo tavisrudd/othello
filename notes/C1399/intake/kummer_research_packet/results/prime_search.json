@@ -1,0 +1,160 @@
+{
+  "bound": 500000,
+  "report": [
+    {
+      "depth": 1,
+      "factors": [
+        {
+          "prime": 2,
+          "valuation": 9,
+          "fresh": true
+        },
+        {
+          "prime": 17,
+          "valuation": 1,
+          "fresh": true
+        },
+        {
+          "prime": 43,
+          "valuation": 1,
+          "fresh": true
+        },
+        {
+          "prime": 112657,
+          "valuation": 1,
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "depth": 2,
+      "factors": [
+        {
+          "prime": 2,
+          "valuation": 30,
+          "fresh": false
+        },
+        {
+          "prime": 43,
+          "valuation": 1,
+          "fresh": false
+        },
+        {
+          "prime": 599,
+          "valuation": 1,
+          "fresh": true
+        },
+        {
+          "prime": 1109,
+          "valuation": 1,
+          "fresh": true
+        },
+        {
+          "prime": 234931,
+          "valuation": 1,
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "depth": 3,
+      "factors": [
+        {
+          "prime": 2,
+          "valuation": 87,
+          "fresh": false
+        },
+        {
+          "prime": 17,
+          "valuation": 1,
+          "fresh": false
+        },
+        {
+          "prime": 43,
+          "valuation": 1,
+          "fresh": false
+        },
+        {
+          "prime": 7057,
+          "valuation": 1,
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "depth": 4,
+      "factors": [
+        {
+          "prime": 2,
+          "valuation": 264,
+          "fresh": false
+        },
+        {
+          "prime": 43,
+          "valuation": 1,
+          "fresh": false
+        },
+        {
+          "prime": 599,
+          "valuation": 2,
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "depth": 5,
+      "factors": [
+        {
+          "prime": 2,
+          "valuation": 789,
+          "fresh": false
+        },
+        {
+          "prime": 17,
+          "valuation": 2,
+          "fresh": false
+        },
+        {
+          "prime": 43,
+          "valuation": 1,
+          "fresh": false
+        },
+        {
+          "prime": 107,
+          "valuation": 1,
+          "fresh": true
+        },
+        {
+          "prime": 20407,
+          "valuation": 1,
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "depth": 6,
+      "factors": [
+        {
+          "prime": 2,
+          "valuation": 2370,
+          "fresh": false
+        },
+        {
+          "prime": 43,
+          "valuation": 1,
+          "fresh": false
+        },
+        {
+          "prime": 599,
+          "valuation": 8,
+          "fresh": false
+        },
+        {
+          "prime": 479533,
+          "valuation": 1,
+          "fresh": true
+        }
+      ]
+    }
+  ]
+}

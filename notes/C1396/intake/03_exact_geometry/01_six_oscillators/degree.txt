@@ -1,0 +1,5 @@
+orbit, stationarity, energy: 20 -6
+orbit, stationarity, energy: 30 -4*x**3 - 6*x**2 - 4*x + 5
+quartic irreducibility and energy resultant, Hessian identities passed
+30 boundary points: rank-nine Jacobians and nonzero quadratic obstructions
+pair block decomposition; six persistent boundary points; all checks passed

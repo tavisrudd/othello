@@ -1,0 +1,8 @@
+conference_networks_packet.zip: OK
+dodecahedral_kuramoto_packet.zip: OK
+energy_landscape_graph_packet.zip: OK
+synchronization_frontiers_packet.zip: OK
+conference_networks_research.pdf: OK
+dodecahedral_kuramoto_research.pdf: OK
+energy_landscape_graph_research.pdf: OK
+synchronization_frontiers_research.pdf: OK

@@ -1,0 +1,94 @@
+--- original/main.tex
++++ reading-edition/main.tex
+@@ -3,6 +3,7 @@
+ \begin{document}
+ \front{02}{Synchronization frontiers and structural rigidity}{Seven connected research programs: Hermitian cuts, spectral fluctuations, extremal graphs, sparse winding states, synchronization times, cubic bifurcations and inverse problems.}
+ \section*{Scope and claim ledger}
++\textbf{Consolidated reading edition, 8 December 2026.} The red-team audit found direct prior overlap for the Gumbel distribution, rational-cluster transfer and ETF leading spectral limit. This edition explicitly attributes them. The retained proofs are working derivations, and no novel theorem-level improvement over the prior articles is asserted without further comparison. Packet V is now the preferred focused paper.
+ This is the companion to Packet I, \emph{Frustration, spectral rigidity, and global dynamics of conference networks}. It develops the other directions suggested by the conference-cut manuscript and the portfolio of Tavis Rudd \cite{rudd,portfolio}. The objective is to give each direction a mathematical foothold rather than merely a list of possible projects.
+ 
+ \begin{tabular}{@{}p{0.25\linewidth}p{0.67\linewidth}@{}}
+@@ -12,7 +13,7 @@
+ Spectral fluctuations & Exact higher-moment expansion, concentration for arbitrary fixed conference matrices, and a balanced-cut MANOVA reduction.\\[3pt]
+ Dense connectivity & Exact multi-harmonic stability constraints and a rational weighted-cluster-to-simple-graph transfer theorem.\\[3pt]
+ Sparse regular graphs & An explicit cycle-lattice contraction certificate for stable twisted states, with a quantitative Hessian bound.\\[3pt]
+-Synchronization speed & A complete-graph hitting-time limit theorem: an explicitly shifted Gumbel distribution at times of order $\log n$.\\[3pt]
++Synchronization speed & A complete-graph hitting-time limit theorem: an explicitly shifted Gumbel limit at times of order $\log n$; distribution previously identified by Sinha and Ghosh.\\[3pt]
+ Clebsch cubics & Exact identification of the support cubic in the discriminant of the nonlinear local-field equations; cubic and quartic normal forms on flat modes.\\[3pt]
+ Inverse and gauge rigidity & Exact recovery of complex edge couplings from finite phase kicks, and a quantitative nonabelian triangle-holonomy rounding theorem.\\
+ \bottomrule
+@@ -117,7 +118,7 @@
+ The result is independent of switching class, order-dependent phase arithmetic, and any ensemble of conference matrices. It applies to continuous spectral statistics and also to interval counts via bounded variation. It is a generic concentration bound, not the sharp fluctuation scale: for normalized purity, the known exact variance may be much smaller. That gap is precisely what a CLT should explain.
+ 
+ \subsection{The arcsine law is a baseline, not the novelty}
+-Set $P_+=(I+C/\sqrt q)/2$, a rank-$m$ projection with all diagonal entries $1/2$ and off-diagonal magnitudes $1/(2\sqrt q)$. The random frame-compression MANOVA results of Haikin--Zamir--Gavish and Kunisky \cite{hzg,kunisky} provide the relevant prior work. In the balanced half-rank regime the free-projection compression has the arcsine law for its eigenvalues $u\in[0,1]$. The corresponding normalized principal conference eigenvalues are $x=2u-1$. The exchange spectrum is $1-x^2$, which again has density
++Set $P_+=(I+C/\sqrt q)/2$, a rank-$m$ projection with all diagonal entries $1/2$ and off-diagonal magnitudes $1/(2\sqrt q)$. The random frame-compression MANOVA results of Haikin--Zamir--Gavish and Kunisky \cite{hzg,kunisky,mmp} provide the relevant prior work. Magsino--Mixon--Parshall explicitly treat random subensembles of Paley ETFs, a direct precedent for the redundancy-two real case. In the balanced half-rank regime the free-projection compression has the arcsine law for its eigenvalues $u\in[0,1]$. The corresponding normalized principal conference eigenvalues are $x=2u-1$. The exchange spectrum is $1-x^2$, which again has density
+ \[
+  \frac1{\pi\sqrt{t(1-t)}}\mathbf1_{0<t<1}.
+ \]
+@@ -154,8 +155,8 @@
+ \]
+ after rotating $r_1$ onto the positive axis. If $nr>d_M$, all $\theta_i$ lie in an open semicircle since points in the left half-plane have distance at least $nr$ from the nonnegative real ray. A connected nonnegative graph with stationary phases in such a semicircle must be synchronized: a maximal phase has all incident sine terms nonpositive, and stationarity propagates equality across the graph. Thus any nonsynchronous second-order stable state satisfies $|r_1|\le d_M/n$. This is a useful constraint, not a new sharp threshold.
+ 
+-\subsection{A rigorous transfer from rational weighted clusters}
+-A weighted cluster ansatz often produces apparent optima that are not realized by finite simple graphs. The following statement isolates sufficient conditions for a faithful blow-up. It also provides a direct application of the integer-moment/repair style of \emph{Integral Secant Distributions} and \emph{Secant Defects with Prescribed Holes} in the portfolio \cite{portfolio}.
++\subsection{Rational weighted-cluster transfer: a prior specialization}
++A weighted cluster ansatz often produces apparent optima that are not realized by finite simple graphs. The following statement is a complete-internal-cluster specialization of the more general blow-up in O'Keeffe \cite[Lemma~1, Section~IV.2 and Appendix~B]{oklower}. It isolates sufficient conditions for a faithful blow-up; the circulant and Fourier construction is prior. It also provides a direct application of the integer-moment/repair style of \emph{Integral Secant Distributions} and \emph{Secant Defects with Prescribed Holes} in the portfolio \cite{portfolio}.
+ 
+ \begin{theorem}[Rational cluster transfer]\label{thm:cluster}
+ Let $p_1,\ldots,p_s$ be positive rational masses summing to one, and $w_{ab}=w_{ba}\in[0,1]\cap\mathbb Q$ for $a\ne b$. Put complete graphs inside clusters. Suppose distinct cluster phase values $\phi_a$ (not all equal) satisfy
+@@ -181,7 +182,7 @@
+ Assign phase $\phi_a$ to each vertex of cluster $a$. Equitable degrees give exact stationarity. The Hessian splits orthogonally into the cluster-constant subspace and the subspace of vectors of zero mean in every cluster, since the graph is equitable and cosine weights are cluster-constant. On the first subspace the quadratic form is $N^2Q$. On the second, the complete within-cluster graph contributes $Np_a I$ on cluster $a$, external weighted degrees contribute $N\sum_b p_bw_{ab}\cos(\phi_b-\phi_a)$, and the remaining centered cross-adjacency is $o(N)$ in operator norm. By the strict internal-field hypotheses this restriction is positive definite for large $L$. The full Hessian therefore has only the rotation kernel, proving a strict local minimum and an open attraction basin. The exact degree of each vertex in cluster $a$ is $N(p_a+\sum_b p_bw_{ab})-1$, proving the claimed limit.
+ \end{proof}
+ 
+-\textbf{What this enables.} Optimize over finitely many masses, rational cross-densities and phase points on the unit circle. Stationarity is polynomial in real/imaginary phase coordinates; strict stability can be certified by principal minors after fixing the rotation gauge. For an extremal construction with irrational masses or weights, one cannot merely round and assume stationarity: impose a nonsingular stationarity Jacobian on the phase quotient and use the implicit function theorem to solve nearby rational-parameter equilibria. Strict Hessian inequalities persist by continuity. This is a rigorous bridge from the weighted ansatz to actual unweighted lower bounds. It is close in spirit to existing blow-up methods, including O'Keeffe's work; priority should be compared before presenting it as new.
++\textbf{What this enables.} Optimize over finitely many masses, rational cross-densities and phase points on the unit circle. Stationarity is polynomial in real/imaginary phase coordinates; strict stability can be certified by principal minors after fixing the rotation gauge. For an extremal construction with irrational masses or weights, one cannot merely round and assume stationarity: impose a nonsingular stationarity Jacobian on the phase quotient and use the implicit function theorem to solve nearby rational-parameter equilibria. Strict Hessian inequalities persist by continuity. This is a rigorous bridge from the weighted ansatz to actual unweighted lower bounds. It is a specialization of O'Keeffe's prior method; retain it as a convenient tool, not a novelty claim.
+ 
+ \subsection{The mathematical ceiling: extremizer rigidity}
+ A useful upper-bound program uses a symmetric measure $\nu$ on pairs of phases encoding missing edges, with marginals bounded by the complement-degree fraction times the phase measure. Enforce the first-order identities conditional on the phase, all Fourier Hessian tests \eqref{eq:harm}, and the local-field inequalities. Search for a dual certificate consisting of a nonnegative trigonometric polynomial plus PSD quadratic forms. The important unknown is whether the relaxation is exact at the extremal density and whether its equality set forces a finite support.
+@@ -189,6 +190,7 @@
+ A certificate proving $\mu_c=\mu_0$ would need both the lower construction and an upper argument excluding all nonsynchronous stable states. A classification of near-equality phase measures, with a quantitative distance bound to an extremal cluster pattern, would be stronger still. It is not legitimate to infer such a bound from a numerical optimum of a fixed number of clusters: a continuum of phases, additional clusters, or degenerate Hessians could evade it. The secant papers' nonnegative-defect and repair machinery provides a methodological model: identify an equality-enforcing pointwise defect, then translate a small integrated defect into a structural classification. The exact finite-cluster blow-up and all-harmonic constraints above establish the two sides of a tractable certificate pipeline.
+ 
+ \section{Sparse regular graphs: winding certificates}
++\textbf{Priority note.} Cutset projection and winding-cell contraction are established approaches (audit sources L10--L12). The stated constants are a self-contained sufficient test, not a claimed invention of this framework.
+ The degree-three conjecture in the expander paper \cite{expander} has a reported negative resolution by Matthew Colbrook (September 2026, GitHub repository with agent reviews) \cite{colbrook}; the October 2026 preprint of Carvallo, Groisman and Mitsche was withdrawn after finding that prior result \cite{cgm}. This record should not be confused with a conventional external referee report. The next question is to determine the fixed degrees $d$ for which random $d$-regular graphs synchronize with high probability. The expander theorem settles sufficiently large $d$, not the intervening range.
+ 
+ For a connected graph orient each edge, let $B$ be its vertex-by-edge signed incidence matrix, with head entry $+1$ and tail entry $-1$. Then $L=BB^\top$ is the graph Laplacian. Define the orthogonal cut/cycle projections
+@@ -214,6 +216,7 @@
+ \textbf{Concrete next step.} On random $d$-regular graphs for $d=4,5,6$, calculate the cycle projector via sparse Laplacian solves. Search for nonzero short vectors of $2\pi P_c\mathbb Z^E$ (working modulo the integer cut lattice), use the weighted box criterion to certify selected candidates, and record the distribution of certified Hessian gaps. A short isolated cycle is not by itself a proof of a stable state on a regular graph: attached paths and chords can destroy the winding. The projector retains the full graph structure. The theoretical ceiling is a high-probability estimate for cycle-lattice geometry or an alternative obstruction that rules out every winding sector. Compare known power-flow and Kuramoto winding-cell contraction literature before making novelty claims.
+ 
+ \section{Synchronization time: a Gumbel limit on the complete graph}
++\textbf{Priority note.} Sinha and Ghosh identified a Gumbel law in 2023 \cite{sinhaghosh}. The accessible preview establishes that overlap but not exact equality of normalization, stopping rule, hypotheses or proof. The result below is retained as a candidate rigorous fixed-coherence asymptotic; no priority or improvement in rigor is claimed until the full article is compared.
+ The expander results prove eventual convergence for almost all initial phases, but do not identify the law of the time to reach a macroscopic coherence level. The complete graph is the natural exactly solvable benchmark. We use normalized coupling $1/n$ (including the harmless self term); other normalizations rescale time. The following proof makes the initial random fluctuation and deterministic nonlinear growth explicit. It uses the classical Watanabe--Strogatz/Möbius structure \cite{ws,mmst} and the central limit theorem, not an assumption that the finite empirical distribution is exactly on the Ott--Antonsen manifold.
+ 
+ \begin{theorem}[Macroscopic hitting time]\label{thm:gumbel}
+@@ -262,7 +265,7 @@
+ The error is $O_p(n^{-1/2}\log n)$ on that event. Finally $-\log X$ is standard Gumbel, proving \eqref{eq:gumbel}.
+ \end{proof}
+ 
+-\textbf{Interpretation.} The $\log n$ delay is the time for a random $n^{-1/2}$ initial resultant to amplify at linear rate $1/2$; the order-one random shift comes entirely from the exponential law of its squared size. The nonlinear logistic odds contribute the deterministic shift $\log(\rho^2/(1-\rho^2))$. The theorem concerns a fixed macroscopic level, not the final convergence rate to an $n$-dependent tolerance. The argument uses classical Möbius reduction; priority for this specific hitting-time statement needs a dedicated search before publication.
++\textbf{Interpretation.} The $\log n$ delay is the time for a random $n^{-1/2}$ initial resultant to amplify at linear rate $1/2$; the order-one random shift comes entirely from the exponential law of its squared size. The nonlinear logistic odds contribute the deterministic shift $\log(\rho^2/(1-\rho^2))$. The theorem concerns a fixed macroscopic level, not the final convergence rate to an $n$-dependent tolerance. The argument uses classical Möbius reduction; the distribution is prior, and the precise theorem-level overlap remains to be checked against the complete Sinha--Ghosh article.
+ 
+ \subsection{The expander problem exposed by the benchmark}
+ For a $d$-regular graph with normalized adjacency $A/d=J/n+E$, $\|E\|\le\alpha$, the complex equation becomes
+@@ -356,9 +359,9 @@
+ \end{tabular}
+ \end{center}
+ 
+-The first three programs are closest to the conference and finite-geometry portfolio. The hitting-time result is closest to a classical dynamical-systems question; its exact Gumbel law offers an especially clear target for collaboration. The most substantial project remains Packet I's complete planar Morse classification and nonlinear Hermitian phase diagram. Do not combine all these results into one diffuse manuscript: they have different audiences, proof techniques, and priority boundaries.
+-
+-\textbf{Limitations.} The existing portfolio abstracts and conference TeX were used as context, not independently refereed. The recent threshold and cubic-graph claims are cited as reported results; their proofs were not independently audited. None of the open extremal, CLT, full continuous Hermitian, sparse random-regular or partial-observation problems is claimed solved. The attached script checks selected finite identities (orders 6, 14 and 18), a 12-cycle winding certificate and finite-kick recovery, and simulates 96 independent initial states at each of $n=64,256,1024$ for $\rho=0.8$. The centered means were 0.531, 0.435 and 0.562, compared with the limiting Gumbel mean 0.577. These modest floating-point samples are illustrative, not proof. The script it does not verify the analytic theorems in a proof assistant.
++The first three programs are closest to the conference and finite-geometry portfolio. The hitting-time result is closest to a classical dynamical-systems question; its exact Gumbel law offers an especially clear target for collaboration. Packet III subsequently completed the planar Morse classification. The nonlinear Hermitian phase diagram remains open, and the noise paper (Packet V) is now the preferred standalone project. Do not combine all these results into one diffuse manuscript: they have different audiences, proof techniques, and priority boundaries.
++
++\textbf{Limitations.} The existing portfolio abstracts and conference TeX were used as context, not independently refereed. The recent threshold and cubic-graph claims are cited as reported results; their proofs were not independently audited. None of the open extremal, CLT, full continuous Hermitian, sparse random-regular or partial-observation problems is claimed solved. The attached script checks selected finite identities (orders 6, 14 and 18), a 12-cycle winding certificate and finite-kick recovery, and simulates 96 independent initial states at each of $n=64,256,1024$ for $\rho=0.8$. The centered means were 0.531, 0.435 and 0.562, compared with the limiting Gumbel mean 0.577. These modest floating-point samples are illustrative, not proof. The script does not verify the analytic theorems in a proof assistant.
+ 
+ \begin{thebibliography}{20}
+ \bibitem{rudd} T. Rudd, \emph{Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy}, \url{https://github.com/tavisrudd/conference-cut-spectra}.
+@@ -374,5 +377,7 @@
+ \bibitem{cgm} C. Carvallo, P. Groisman, D. Mitsche, \emph{Random 3-regular graphs are not globally synchronizing}, withdrawn preprint, \url{https://arxiv.org/abs/2610.09135}.
+ \bibitem{ws} S. Watanabe, S. H. Strogatz, \emph{Constants of motion for superconducting Josephson arrays}, Physica D 74 (1994), 197--253.
+ \bibitem{mmst} S. A. Marvel, R. E. Mirollo, S. H. Strogatz, \emph{Identical phase oscillators with global sinusoidal coupling evolve by Möbius group action}, Chaos 19 (2009), 043104.
++\bibitem{mmp} T. Magsino, D. G. Mixon and H. Parshall, Kesten--McKay law for random subensembles of Paley equiangular tight frames, \url{https://doi.org/10.1007/s00365-020-09516-z} (online 2020).
++\bibitem{sinhaghosh} Sinha and Ghosh, Statistics of synchronization times in a Kuramoto model, EPL 141 (2023), 53001, \url{https://doi.org/10.1209/0295-5075/acbdba}. Abstract and preview reviewed; full proof comparison outstanding.
+ \end{thebibliography}
+ \end{document}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=7.0cm,y=3.1cm,font=\small,>=Latex]
+\fill[muted!8] (0,0) rectangle (.5,1);
+\fill[teal!7] (.5,0) rectangle (1,1);
+\draw[->,muted] (0,0)--(1.08,0) node[right] {$p$};
+\draw[->,muted] (0,0)--(0,1.13) node[above] {survival probability};
+\foreach \x in {0,.25,.5,.75,1}{\draw[muted] (\x,0)--(\x,-.025) node[below,font=\scriptsize]{\x};}
+\foreach \y in {.5,1}{\draw[muted!25] (0,\y)--(1,\y);\node[left,font=\scriptsize] at (0,\y){\y};}
+\draw[dashed,amber] (.5,0)--(.5,1);
+\draw[teal,very thick] (0,0)--(.5,0);
+\draw[teal,very thick,domain=.5:1,samples=80] plot (\x,{(2*\x-1)/(\x*\x)});
+\node[align=center,font=\footnotesize,text=muted] at (.25,.65){extinction\\almost surely};
+\node[align=center,font=\footnotesize,text=teal] at (.78,.35){open-ended\\with positive\\probability};
+\fill[teal] (.75,.8888889) circle (1.8pt);
+\node[font=\scriptsize,text=teal,anchor=south east] at (.75,.90){$8/9$};
+\end{tikzpicture}

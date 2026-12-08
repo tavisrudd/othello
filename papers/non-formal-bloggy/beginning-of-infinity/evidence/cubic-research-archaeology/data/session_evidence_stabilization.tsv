@@ -1,0 +1,20 @@
+evidence_id	project	session	message	ordinal	timestamp	role	reading_window	observation
+RA01	rust	session-07	withheld	withheld	2026-08-20T04:49:12.072Z	user	session excerpt; exact locator withheld	Asks for a category theory diagram.
+RA02	rust	session-07	withheld	withheld	2026-08-20T04:49:33.403Z	assistant	session excerpt; exact locator withheld	Proposes a pipeline from geometry through generic even blocks to a marker.
+RA03	rust	session-08	withheld	withheld	2026-08-20T20:00:32.259Z	user	session excerpt; exact locator withheld	Directs preparation of categorical direct-QDM paper and revision of narrative.
+RA04	rust	session-08	withheld	withheld	2026-08-20T20:04:25.658Z	user	session excerpt; exact locator withheld	Asks that the atom and finer conditional proofs specialize one categorical proof structure.
+RA05	rust	session-08	withheld	withheld	2026-08-20T20:04:40.787Z	assistant	session excerpt; exact locator withheld	Accepts two specializations with distinct retained data as design constraint.
+RA06	rust	session-08	withheld	withheld	2026-08-20T20:05:05.699Z	user	session excerpt; exact locator withheld	Says he hopes it shortens the paper.
+RA07	rust	session-08	withheld	withheld	2026-08-20T20:05:13.290Z	assistant	session excerpt; exact locator withheld	Makes removing duplication a criterion.
+RA08	rust	session-06	withheld	withheld	2026-08-12T00:58:27.664Z	user	session excerpt; exact locator withheld	Relays ChatGPT criticism of the invariant, rank-two identification and surface input.
+RA09	rust	session-06	withheld	withheld	2026-08-12T00:58:33.875Z	assistant	session excerpt; exact locator withheld	Says it will clarify which premise the zero-cycle theorem actually uses.
+RA10	rust	session-08	withheld	withheld	2026-08-20T20:05:45.254Z	user	session excerpt; exact locator withheld	Corrects assistant: shortening is for the user to decide, not a worker-imposed gate.
+RA11	rust	session-08	withheld	withheld	2026-08-20T20:05:54.362Z	assistant	session excerpt; exact locator withheld	Acknowledges decision remains with user and pauses after memo and red-team.
+RA12	rust	session-08	withheld	withheld	2026-08-20T20:06:07.436Z	user	session excerpt; exact locator withheld	Clarifies that shortening remains the agent’s goal.
+RA13	rust	session-08	withheld	withheld	2026-08-20T20:06:10.944Z	assistant	session excerpt; exact locator withheld	Acknowledges shortening as objective while transition to manuscript edits remains user decision.
+RA14	rust	withheld for privacy	withheld	withheld	withheld for privacy	user	session excerpt; exact locator withheld	Author reports external research contact and asks to continue the source audit; recipient identities are withheld.
+RA15	rust	withheld for privacy	withheld	withheld	withheld for privacy	assistant	session excerpt; exact locator withheld	Assistant defers external correspondence and continues the source audit.
+RA16	rust	session-08	withheld	withheld	2026-08-20T20:11:48.860Z	user	session excerpt; exact locator withheld	Specifies goal of removing dependency on unrefereed KKPY and Cai preprints.
+RA17	rust	session-08	withheld	withheld	2026-08-20T20:12:02.130Z	assistant	session excerpt; exact locator withheld	Interprets instruction as a target to reconstruct the packet from other inputs; states intended method, not established achievement.
+RA18	rust	session-08	withheld	withheld	2026-08-20T21:21:19.260Z	user	session excerpt; exact locator withheld	Asks whether the quantum differential module approach builds on Shoemaker work.
+RA19	rust	session-08	withheld	withheld	2026-08-20T21:21:24.376Z	assistant	session excerpt; exact locator withheld	Gives tentative negative for m1 and proposes checking use in a different higher-stabilization route; not a final literature verdict.

@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1395
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   2026-12-08 Astra dossier intake (conference_networks_complete_research_dossier.zip)
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a25726-2c08-728a-917b-73306a09116d
+:ADDED: [2026-12-08 Tue 12:34]
+:CARD_PRIORITY: A
+:END:
+:LOGBOOK:
+- CARD_PRIORITY (none) → A [2026-12-08 Tue 12:34]
+  User: tavis
+:END:
+#+title: C1395 — conference-noise-metastability: import Packet V + visual proof, replay certificates, cold-referee quartic/capacity proofs, and prep publication
+#+date: 2026-12-08
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25726-2c08-728a-917b-732f6c4abe8d
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+Imported from =~/Downloads/conference_networks_complete_research_dossier.zip= (SHA-256 =7389cebce44fc2a8...=, 2026-12-08):
+- Packet V (=01_noise_chooses_six_states=) -> =papers/conference-noise-metastability/=
+- Visual companion (=02_visual_proof=) -> =papers/conference-noise-metastability/visual_proof/=
+- Incremental noise literature audit (=06_audits/02_noise_literature=) -> =papers/conference-noise-metastability/audit/=
+
+Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics on the 10-oscillator signed conference matrix (order-by-disorder Gibbs selection $\mu_\varepsilon \rightharpoonup \frac{1}{6}\sum \delta_{s_i}$, exact quartic $\mathcal Q(u)$, exact full-arc conductance $g=\sqrt{30}\pi^4/96$, optical-relaxation bridge). See =notes/C1396/intake/DISPOSITION.md= for full dossier disposition.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25726-2c08-728a-917b-732ef69cb611
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+- Allowed paths: =papers/conference-noise-metastability/=, =notes/C1395/=.
+- Acceptance gate:
+  1. Independent replay of all Python certificates under =papers/conference-noise-metastability/certificates/= passes cleanly and reproduces recorded outputs.
+  2. Fresh cold referee read (Fable/Astra, journal-style report) verifies the uniform quartic comparison and two-sided capacity lower bound (trace argument), and checks all qualifiers on mean passage time and general quartic-junction theorem.
+  3. Literature audit tightened on finite frustrated spin systems, singular Laplace integrals, degenerate diffusions, and collapsing Dirichlet forms (per =notes/literature-audit-conventions.md=).
+  4. Manuscript conforms to =papers/style-guide.md= (including verbatim mandatory blocks/AI disclosure, clean =pdflatex= build, and =papers/papers-index.md= entry).
+
+* TODO conference-noise-metastability: import Packet V + visual proof, replay certificates, cold-referee quartic/capacity proofs, and prep publication
+:PROPERTIES:
+:ID: org:01a25726-2c08-728a-917b-732dc1e48499
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+- [X] Import Packet V, visual proof, and noise literature audit into =papers/conference-noise-metastability/=.
+- [ ] Replay all certificate scripts (=check_constants.py=, =estimate_constant.py=, =explore_order10.py=, =verify_degree.py=, =verify_graph.py=, =verify_orbits.py=) and rebuild =main.pdf= and =visual_proof/noise_visual_proof.pdf=.
+- [ ] Commission fresh cold referee report focusing on the uniform quartic comparison, lower-bound capacity/trace step, and literature priority.
+- [ ] Address referee defects, apply =papers/style-guide.md=, add verbatim AI disclosure/license/Makefile/flake, and register in =papers/papers-index.md=.
+- [ ] Run =ej=+=tt= closeout pass and mystery ledger before release/mirror sync.

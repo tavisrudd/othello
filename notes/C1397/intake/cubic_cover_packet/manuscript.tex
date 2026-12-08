@@ -1,0 +1,126 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\title{Cubic-field elliptic covers of the remaining level-three sheet curve\\\large Research packet 08}
+\author{Working research draft for Tavis Rudd}\date{8 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We reduce the remaining simultaneous square equations of Packet 07 to two explicit genus-one covers over the pure cubic field $K=\Q(\sqrt[3]2)$. The squareclasses are determined by the earlier rank-one descent, rather than by a new general-purpose descent on a genus-two Jacobian. A further explicit map gives elliptic targets with certified rank upper bounds 2 and 3, respectively, over $K$. The first meets the necessary rank inequality for elliptic Chabauty. We do not enumerate the rational points on either cover. All rank bounds are obtained by finite conservative squareclass tests, without a rank oracle, BSD, GRH or any recent announced breakthrough.
+\end{abstract}
+\section{Reduction from the existing sheet curve}
+Let
+\begin{align*}
+ A(h)&=h^2+27,\\
+ Q(h)&=25h^6+4320h^5+670761h^4+6018624h^3\\
+ &\qquad+18110547h^2+3149280h+492075,\\
+ C(u)&=25u^3+4320u^2+668736u+5785344.
+\end{align*}
+Thus $Q(h)=h^3C(h+27/h)$ and the sheet curve is $Y:z^2=AQ$. Packet 07 reduces its rational points to the simultaneous square equations for $d=1,3$ after excluding $31,93$; the two survivors are exchanged by $h\mapsto27/h$. We treat $d=1$. We use the rank-one quotient and its descent image from Packet 07, whose core certificates were replayed in the accompanying red-team audit. In particular, for
+\[
+ E_0:y^2+y=x^3+129x^2+930x+6006,
+ \quad x=1116h/A(h),\quad 2y+1=31z/A(h)^2,
+\]
+put $X=4x$, $Z=4(2y+1)$, so $Z^2=X^3+516X^2+14880X+384400$. With $\alpha^3=2$, set
+\begin{align*}
+ \theta&=-172-114\alpha-108\alpha^2,\\
+ \delta&=-7+26\alpha-8\alpha^2,\\
+ g&=9\alpha^2-6\alpha-8,\qquad\gamma=36g/5=4464/\theta.
+\end{align*}
+The earlier descent proves that the image of $X-\theta$ in $K^\times/K^{\times2}$ is exactly $\{1,\delta\}$. Here $-\theta=\delta(2+2\alpha+\alpha^2)^2$ and $N(\delta)=155^2$. This statement concerns rational points of $E_0$, not all of $E_0(K)$.
+\begin{theorem}[Two-cover descent]
+Let $B(h)=h^2-\gamma h+27$. For $h\in\Q$, the conditions $A(h),Q(h)\in\Q^{\times2}$ are equivalent to $A(h)\in\Q^{\times2}$ and $B(h)\in eK^{\times2}$ for some $e\in\{1,\delta\}$. Equivalently, the rational recovery problem is the union of the two smooth genus-one covers
+\[
+ \mathcal C_e:\quad s^2=h^2+27u^2,\quad e z_1^2=h^2-\gamma hu+27u^2,
+ \qquad (h:u)\in\mathbf P^1(\Q),
+\]
+with $K$-points on the covers. Include the point at infinity via the homogeneous equations.
+\end{theorem}
+\begin{proof}
+The exact polynomial identities are $C(\gamma)=0$ and $N(B)=Q/25$. Also
+\[
+ X-\theta=-\theta B/A.
+\]
+If both rational expressions are squares, their product supplies a point of $E_0(\Q)$; since $A$ is square the descent image forces $[B]\in\{1,\delta\}$. Conversely, $B=e z_1^2$ gives $Q=25N(e)N(z_1)^2$, a rational square. The first equation forces $s\in\Q$ after scaling $h,u$ to rational values: a nonsquare rational number cannot become a square in an odd-degree field. The homogeneous equations have the same identities at infinity (or check directly there).
+
+The four branch roots of the two quadratic polynomials are simple and disjoint: $\gamma\ne0$, $\gamma^2-108\ne0$, and a common root would satisfy $\gamma hu=0$, impossible. The function-field extension is biquadratic and connected over $\overline K$, with four branch values of index two; Riemann--Hurwitz gives genus one. The smooth intersection of the two diagonal quadrics gives this cover. For $e=1$ infinity gives a point; for $e=\delta$, $h=-3$ gives a point by the descent (its quotient point is $\pm2P_0$). These points are not needed for the rank bound on the target below.
+\end{proof}
+\section{Explicit elliptic targets and the remaining rationality test}
+\begin{theorem}
+For $e=1,\delta$, define
+\begin{equation}\label{E}
+ F_e:\quad y_1^2=x_1(x_1^2+150e x_1+225e^2(25-12g^2)).
+\end{equation}
+There is a nonconstant morphism $\mathcal C_e\to F_e$ whose image of every recovery point satisfies
+\[
+ \frac{x_1+75e}{75e\gamma}\in\Q.
+\]
+In particular each original solution can be recovered from points on these two elliptic curves with this rationality condition, by solving a quadratic equation and testing the original square equations. No sufficiency of the rationality condition alone is asserted.
+\end{theorem}
+\begin{proof}
+On the dense open $s\ne0$ put $q=z_1/s$, $R=(h^2-27u^2)/(h^2+27u^2)$ and $t=hu/(h^2+27u^2)$. Then $eq^2=1-\gamma t$, $R^2=1-108t^2$. Substitution of
+\[
+ x_1=-75e^2q^2,\qquad y_1=-\tfrac{125}{2}e^2\gamma qR
+\]
+gives (\ref{E}), checked as a polynomial identity in the cubic field. Moreover $(x_1+75e)/(75e\gamma)=t$. The discriminant factors $225e^2(25-12g^2)$ and $10800e^2g^2$ are nonzero. Thus the rational map extends to the smooth projective curves. It is nonconstant since $t$ is nonconstant. For recovery points $s\ne0$ automatically, and $t\in\Q$. For each candidate $t$, solve $t(h^2+27)=h$ if $u\ne0$; for $t=0$ include $0,\infty$. Retain only rational $h$ satisfying the original two square conditions. This is an exhaustive necessary-candidate route, not a new rational point enumeration.
+\end{proof}
+\section{Certified rank upper bounds}
+\begin{theorem}\label{rank}
+For the specific targets (\ref{E}),
+\[
+ \boxed{\operatorname{rank}F_1(K)\le2,\qquad\operatorname{rank}F_\delta(K)\le3.}
+\]
+\end{theorem}
+\begin{proof}
+We give a finite certificate with explicit arithmetic, including a conservative treatment of possible cancellation in local tests. For $E:y^2=x(x^2+ax+b)$, the standard 2-isogenous curve is $E':y^2=x(x^2-2ax+a^2-4b)$. The maps to $K^\times/K^{\times2}$ given by $x$, with value $1$ at infinity and $b$ at $(0,0)$, have kernels the images of the dual and forward isogenies respectively. The usual isogeny-descent index calculation yields
+\[
+ 2^{\operatorname{rank}E(K)}=|\alpha_E(E(K))|\,|\alpha_{E'}(E'(K))|/4.
+\]
+For clarity, the factor 4 follows from the composition $[2]$ and the exact kernel correction $|\ker\widehat\phi\cap\phi E|=|E[2](K)|/2$; hence the formula does not require full rational 2-torsion. Bounding these two images suffices.
+
+The ring of integers is $\Z[\alpha]$, of discriminant $-108$: only 2 and 3 could divide the index, and the respective Eisenstein uniformizers $\alpha,\alpha+1$ give integral bases locally. The Minkowski bound is less than 3, and the unique prime above 2 is principal. Thus the class number is one. The unit rank is one; $\alpha-1$ has norm 1 and is nonsquare modulo the degree-one prime above 5. Its class together with $-1$ spans the unit squareclasses. For a point with $x\ne0$, the valuation of $x$ is even outside the primes dividing $b$: at a negative valuation the cubic term dominates; at positive valuation outside $b$, the $bx$ term dominates. The exceptional points have squareclasses $1,b$. Every candidate therefore has a representative given by the product of a subset of the two units and one principal generator for each prime of $b$. All such products are enumerated. Extra or duplicate candidates would only increase the upper bound.
+
+Here are the prime generators used. The residual factors are those of $T^3-2$; every displayed linear or quadratic factor is checked in the independent symbolic script. Where a quadratic generator is denoted $p/\pi_l$, the quotient is integral. The norm checks verify the claimed prime ideal, and exhausting the factorization of $b$ leaves a unit.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+$p$ & Residual factor & Principal generator\\\midrule
+2 & $T$ & $\alpha$\\
+3 & $T+1$ & $1+\alpha$\\
+5 & $T+2$ & $-3+2\alpha^2$\\
+5 & $T^2-2T-1$ & $5/\pi_l$\\
+11 & $T+4$ & $-3+5\alpha-2\alpha^2$\\
+11 & $T^2-4T+5$ & $11/\pi_l$\\
+31 & $T-4$ & $-1+2\alpha^2$\\
+31 & $T-7$ & $-1+2\alpha+\alpha^2$\\
+31 & $T-20$ & $-1-4\alpha+4\alpha^2$\\
+251 & $T-50$ & $-1-4\alpha+5\alpha^2$\\
+251 & $T^2+50T-10$ & $251/\pi_l$\\\bottomrule
+\end{tabular}\end{center}
+The norms of $b,b'=a^2-4b$ for the two models are
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+$e$&$N(b)$&$N(b')$\\\midrule
+1&2170802816015625&484233292800000000\\
+$\delta$&1252988742155978759765625&279499759249968000000000000\\\bottomrule
+\end{tabular}\end{center}
+All computations use the exact multiplication law $\alpha^3=2$ and norm $N(v+w\alpha+z\alpha^2)=v^3+2w^3+4z^3-6vwz$. We now describe the local tests that produce the bound.
+
+\paragraph{Odd residue characteristic.} At a prime with uniformizer $\pi$, let $A_0=v(a)$, $B_0=v(b)$. For a local point with $t=v(x)<0$, the class of $x$ is square because $y^2/x^3$ is a principal unit. For $t>B_0$, the class is that of $b$. For $0\le t\le B_0$, write $x=\pi^t u$, $u$ a unit, and put $w=\min(2t,A_0+t,B_0)$. Let $R$ be the reduction of $(x^2+ax+b)/\pi^w$, computed by retaining only terms of valuation $w$. Every possible unit residue $\bar u$ is tested. If $R=0$, retain the class conservatively. Otherwise the local point requires $t+w$ even and $\bar u R$ a square in the residue field. For odd primes, a squareclass is determined by valuation parity and the unit residue squareclass. At the real place both dual models have $a'<0,b'>0$, so every nonzero $x$ on them is positive. These facts justify every elimination used in \texttt{rank\_bounds.py}.
+
+\paragraph{The dyadic prime.} Here $\alpha$ is a uniformizer with $v(2)=3$ and residue field $\F_2$. Units modulo $\alpha^7$ determine unit squareclasses: a unit congruent to 1 modulo $\alpha^7$ is a square by strict Hensel, since $7>2v(2)$. Enumerate units in $\Z[\alpha]/(\alpha^N)$ using the unique coefficients modulo $2^{\max(0,\lceil(N-i)/3\rceil)}$, $i=0,1,2$. For $t<0$ the square argument needs extra precision: if $-t<7$ then use the valuation-parity condition $t$ even, and explicitly check the small negative values $t=-2,-4,-6$; for $t>B_0$ with $t-B_0<7$, explicitly check $t=B_0+1,\ldots,B_0+6$. For all more distant values the unit ratios are 1 modulo $\alpha^7$. In the remaining finite range compute $R$ modulo $\alpha^N$ as above. If $R=0$ or its valuation leaves fewer than seven unit digits, keep the class. Otherwise demand even total valuation and a square unit modulo $\alpha^7$. This is an upper bound, even in all cancellation cases. The certificate script uses this expanded range; for the dual $\delta$ model it leaves the upper bound stated below.\footnote{The expanded range is essential at residue characteristic two; the odd-residue principal-unit argument cannot simply be reused there.}
+
+\paragraph{Results.} The exact candidate counts (not claimed to be Selmer group orders) are
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+&\multicolumn{2}{c}{Odd-place and real tests}&\multicolumn{2}{c}{After dyadic test, $N=9$}&Rank upper\\
+$e$&$E$&$E'$&$E$&$E'$&bound\\\midrule
+1&2&8&2&8&2\\
+$\delta$&2&32&2&16&3\\\bottomrule\end{tabular}\end{center}
+The rank inequality is the base-two logarithm of the product of the last two counts minus two. The complete candidate lists are in \texttt{results/rank\_bounds.json} and \texttt{results/dyadic.json}. See the separate audit for the precise certificate status.
+\end{proof}
+\section{What remains}
+The inequality $\operatorname{rank}F_1(K)<[K:\Q]=3$ makes elliptic Chabauty along $t=(x_1+75\gamma)/(75\gamma)$ a plausible next step. It does not prove that a chosen $p$-adic computation terminates, or supply a Mordell--Weil generating set, a saturation certificate, or a completed rational-point sieve. The second bound is at the threshold and does not establish the required rank inequality. The rest of the exceptional set, notably $H_1,H_4$ and the affine exceptional specializations, remains open. No result about the actual period-one Fano sums follows from this descent.
+
+The method of elliptic covers and elliptic Chabauty is classical (e.g. N.~Bruin, \emph{Chabauty methods using elliptic curves}, J. reine angew. Math., 2003, DOI \href{https://doi.org/10.1515/crll.2003.076}{10.1515/crll.2003.076}). The specific models and rank tests are the contribution of this packet; priority is not claimed. The accompanying literature audit records actual source read depths.
+\section{Reproduction}
+Run \texttt{python rank\_bounds.py}, \texttt{python dyadic.py}, and \texttt{python cover\_descent.py} from this directory. The first two use standard Python; the third independently checks identities and prime factors using SymPy. Raw output and complete candidate lists are included. No external database or unavailable CAS is used. The LaTeX source is included.
+\end{document}

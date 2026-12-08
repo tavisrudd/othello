@@ -1,0 +1,170 @@
+{
+  "local": {
+    "w_return_numerator_factors": {
+      "2": 9,
+      "3": 19,
+      "5": 1,
+      "43": 1
+    },
+    "z_return_factors": {
+      "2": 9,
+      "3": 1,
+      "5": 1,
+      "11": 1,
+      "43": 1
+    },
+    "roots": [
+      5,
+      8,
+      18
+    ],
+    "marking_nonsplit": true,
+    "p": 43,
+    "trace": 10,
+    "E_Fp": 34,
+    "E_Fp2": 1836,
+    "det_F": "7708578328/79507",
+    "det_F2": "39214998329283082944/6321363049",
+    "v17_det": 1,
+    "local_dimension_mod17": 1,
+    "Fplus1_invertible": true
+  },
+  "literal_tensor": [
+    {
+      "q": 9,
+      "rank": 3,
+      "row_indices": [
+        5,
+        7,
+        15
+      ],
+      "selected_permutations": [
+        [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      ],
+      "selected_star_coordinates": [
+        0,
+        2,
+        0
+      ],
+      "rows": [
+        [
+          8,
+          5,
+          0
+        ],
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          1,
+          12,
+          13
+        ]
+      ],
+      "target": [
+        0,
+        0,
+        10
+      ],
+      "shuffle_coefficients": [
+        6,
+        3,
+        6
+      ],
+      "graph_factor": 3
+    },
+    {
+      "q": 13,
+      "rank": 3,
+      "row_indices": [
+        5,
+        7,
+        15
+      ],
+      "selected_permutations": [
+        [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ],
+        [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      ],
+      "selected_star_coordinates": [
+        0,
+        2,
+        0
+      ],
+      "rows": [
+        [
+          11,
+          8,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          4,
+          9,
+          8
+        ]
+      ],
+      "target": [
+        0,
+        0,
+        10
+      ],
+      "shuffle_coefficients": [
+        14,
+        9,
+        14
+      ],
+      "graph_factor": 11
+    }
+  ]
+}

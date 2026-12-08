@@ -1,0 +1,2 @@
+PASS H1 residue+parity sieve, H<=500; survivors [[0, 1]]
+PASS all split determinant fibres for primes 7<=ell<300; determinant-one failures [17, 23, 29, 47, 53, 59, 83, 89, 107, 113, 137, 149, 167, 173, 179, 197, 227, 233, 239, 257, 263, 269, 293]

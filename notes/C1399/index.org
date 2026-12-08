@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1399
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   2026-12-08 Astra dossier intake (consolidated_research_2026-12-08.zip)
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a25726-2ced-70b8-9f70-c1255a7ca9da
+:ADDED: [2026-12-08 Tue 12:34]
+:CARD_PRIORITY: C
+:END:
+:LOGBOOK:
+- CARD_PRIORITY (none) → C [2026-12-08 Tue 12:34]
+  User: tavis
+:END:
+#+title: C1399 — sym5-griffiths-tower follow-ons: stage Packets 01-03 & 05 (Selmer/Kummer/reverse tower/p=43 detector) and plan F_{43^2} fixed-line evaluation
+#+date: 2026-12-08
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25726-2ced-70b8-9f70-c1247bd21bb8
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+Imported Packets 01–03 & 05 from =~/Downloads/consolidated_research_2026-12-08.zip= (SHA-256 =10170b0805c60902...=, 2026-12-08) into =notes/C1399/intake/=:
+- Packet 01 (=selmer_research_packet/=): Selmer rank amplification & simultaneous twists
+- Packet 02 (=kummer_research_packet/=): all-depth forward Kummer independence (rank $3^n$ under stated path/transport model)
+- Packet 03 (=tower_return_packet/=): multiple return detectors & reverse tower
+- Packet 05 (=period_one_packet/=): period-one Fano detector at $p=43$, mod-17 tensor functional $r_2 + 14 r_3 + 3 r_4 + 10 r_5 \not\equiv 0 \pmod{17}$ (four weighted fixed-line sums over $\mathbb{F}_{43^2}$ still unevaluated)
+
+Follow-on backlog to released =sym5-griffiths-tower= and =sym5-fano-selmer=. See =notes/C1397/intake/DISPOSITION.md= for R1–R3 qualifiers.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25726-2ced-70b8-9f70-c123fbc7e89e
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+- Allowed paths: =notes/C1399/=.
+- Acceptance gate:
+  1. Replay finite checks in Packets 01–03 & 05; respect R1–R3 (arithmetic all-depth independence does not activate geometric classes without nonvanishing detector).
+  2. Highest-leverage calculation: evaluate the four actual weighted fixed-line sums over $\mathbb{F}_{43^2}$ in Packet 05 (=period_one_packet=) to test $r_2 + 14 r_3 + 3 r_4 + 10 r_5 \not\equiv 0 \pmod{17}$.
+  3. Decide whether to package into a follow-on paper or fold into a v2 of =sym5-griffiths-tower=.
+
+* TODO sym5-griffiths-tower follow-ons: stage Packets 01-03 & 05 (Selmer/Kummer/reverse tower/p=43 detector) and plan F_{43^2} fixed-line evaluation
+:PROPERTIES:
+:ID: org:01a25726-2ced-70b8-9f70-c122b8a7df3b
+:ADDED: [2026-12-08 Tue 12:34]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

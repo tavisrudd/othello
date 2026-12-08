@@ -1,0 +1,84 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.85in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{193C52}\definecolor{teal}{HTML}{156B70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Conference networks: consolidated research dossier}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{navy} CONFERENCE NETWORKS}\fancyhead[R]{\small\sffamily\color{navy} CONSOLIDATED DOSSIER}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\lead}[1]{\par\smallskip{\large\bfseries\color{teal}#1}\par\smallskip}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\color{teal} RESEARCH DOSSIER \hfill 8 DECEMBER 2026}\par\vspace{12pt}
+{\color{navy}\huge\bfseries Conference networks\par}
+\vspace{4pt}{\Large Geometry, relaxation, and noise}\par
+\vspace{8pt}\hrule\vspace{6pt}
+{\small Prepared for Tavis Rudd. Corrected reading editions, original proofs and reproducible provenance. No authorship, priority or submission assigned.}
+\lead{The mathematical story}
+A signed real symmetric conference matrix satisfies $C^2=(n-1)I$. For phases $z_j=e^{i\theta_j}$ the energy is $E=-\tfrac12z^*Cz$. This extreme linear regularity produces two remarkably different nonlinear landscapes.
+\begin{center}\includegraphics[width=.91\linewidth]{../01_noise_chooses_six_states/figures/landscapes.pdf}\end{center}
+\textbf{Six oscillators.} The exact census is 132 physical critical points on the rotation quotient, including 20 minima and 30 index-one saddles. The descending saddle graph is a dodecahedron. The first energetic barrier is
+\[
+ \Delta=6-\sqrt{13+16\sqrt2}.
+\]
+\textbf{Ten oscillators.} Fifteen ground-state circles join six binary configurations. All have the same minimum energy. The resulting ground-state graph is the doubled $K_6$, with 30 arcs and 25 independent loops.
+\lead{The optical bridge}
+For a binary spectral ground-state circle, write $\ell=\sqrt{n-1}$ and $h_j$ for positive normalized exchange eigenvalues of its cut. Along the circle, the paired transverse relaxation rates are
+\[
+ \boxed{\lambda_j^\pm(\tau)=\ell\bigl(1\pm\sqrt{1-h_j\sin^2(2\tau)}\bigr).}
+\]
+Classical two-projection algebra thus identifies optical transmission with dynamical relaxation in this special setting.
+\vfill
+{\small\color{navy}\textbf{Reading sequence.} Visual proof $\to$ Packet V $\to$ Packet IV $\to$ Packet III. The foundations, other frontiers, audits and immutable originals are also included.}
+\newpage
+\lead{The lead paper: Noise chooses six states}
+Set $U=E+15$ for the ten-oscillator example and take generator $\varepsilon\Delta-\nabla U\cdot\nabla$ on the nine-dimensional rotation quotient. All ground states have $U=0$, but thermal volume is not uniform along the graph.
+\begin{center}
+\begin{tabular}{@{}p{.36\linewidth}p{.28\linewidth}p{.25\linewidth}@{}}
+\toprule Region & Local confinement & Raw mass scale\\\midrule
+Regular open arc & 8 quadratic directions & $\varepsilon^4$\\
+Binary junction & 5 quadratic, 4 quartic & $\varepsilon^{7/2}$\\\bottomrule
+\end{tabular}
+\end{center}
+The exact effective quartic in five coordinates with $\sum_i u_i=0$ is
+\[
+ \mathcal Q(u)=\frac{13(\sum_i u_i^2)^2-20\sum_i u_i^4}{8}.
+\]
+Its five zero lines are the ground-state directions through a junction. The uniform comparison to $|x|^2\operatorname{dist}(x,\mathcal L)^2$ controls the singular tails, giving a finite integral $K$ per vertex. Hence, with the quotient Riemannian volume convention,
+\[
+ Z_\varepsilon\sim 6K\varepsilon^{7/2},\qquad
+ \mu_\varepsilon\rightharpoonup\frac16\sum_{i=1}^6\delta_{s_i}.
+\]
+This is a conference-specific exact realization of classical order by disorder. The two-sided capacity theorem converts regular arcs into resistors: the unnormalized Dirichlet minimum at fixed small junction balls scales as $\varepsilon^5$. Shrinking the balls afterwards gives the exact unbiased full-arc conductance
+\[
+ g=\frac{\sqrt{30}\pi^4}{96}.
+\]
+\begin{center}\fbox{\parbox{.88\linewidth}{\centering\textbf{A flat path, but an entropic bottleneck}\par\smallskip
+$\displaystyle \lim_{\delta\downarrow0}\lim_{\varepsilon\downarrow0}\varepsilon^{3/2}\mathbb E_{\nu_{A,B}}\tau_B=\frac{K}{10g}$\par\smallskip
+\small The mean hitting-time theorem uses the specified capacitary boundary initial distribution and the sequential limits. It is not a theorem for arbitrary initial points or a full chain limit.}}
+\end{center}
+The general theorem in Packet V gives transport exponent $(d+2)/4$ for quartically singular ground-state graphs under its stated local hypotheses with $d>2$. Full trace-process convergence, exponential holding times, and a complete ten-mode spectral lower bound remain open.
+\lead{Publication strategy}
+Lead with the four-page visual proof, then the focused noise paper. Put the six-mode degree-count and ten-mode geometric proofs in supporting material; separate the arithmetic and excess-intersection work. Before submission, seek an independent specialist review of the singular Laplace and capacity arguments, and extend the prior-art search on finite frustrated spins and degenerate diffusions.
+\newpage
+\lead{Contents and disposition}
+{\small
+\begin{tabular}{@{}p{.27\linewidth}p{.37\linewidth}p{.28\linewidth}@{}}
+\toprule Reading folder & Paper or material & Disposition\\\midrule
+01 noise & V: \emph{Noise chooses six states} & Lead research draft; final version retained\\[3pt]
+02 visual & Four-page visual proof & Final version retained\\[3pt]
+03 geometry / six & III: \emph{The dodecahedral Kuramoto landscape} & Corrected; exact enumeration and dynamical foundation\\[3pt]
+03 geometry / ten & IV: \emph{When an energy landscape becomes a graph} & Corrected; optical rates and ground-state geometry; algebraic companion\\[3pt]
+04 foundations & I: \emph{Frustration, spectral rigidity, and global dynamics} & Corrected; half-rank theorem, Hermitian branches; loose bounds superseded\\[3pt]
+05 other frontiers & II: \emph{Synchronization frontiers and structural rigidity} & Corrected; retain as separate research notes\\[3pt]
+06 audits & Red-team review, claim ledger, search and read-depth logs; incremental noise audit & Original evidence and restrictions\\[3pt]
+07 reproduction & Exact scripts, build and replay instructions, logs, editorial diffs & Reproduce and verify integrity\\[3pt]
+90 archive & Original deliveries, additional exploratory code & Immutable historical sources\\\bottomrule
+\end{tabular}}
+\lead{Priority corrections}
+The generic tangent criterion is prior Burer--Monteiro theory; the conference-specific half-rank endpoint is the candidate extension. Sinha--Ghosh (2023) already identify the Gumbel law, and the exact stopping-time theorem overlap remains to be checked. O'Keeffe's rational-cluster transfer is prior. Leading random ETF spectral laws, complex Hermitian conference families, algebraic Kuramoto counting, order by disorder and classical capacity methods all precede these notes. The candidate contributions are the concrete exact landscapes, optical correspondence and sharp singular asymptotics, not the underlying general methods.
+\lead{What remains open}
+Full order-ten critical classification and two remaining Segre numbers; unrestricted Hermitian global comparison; full transverse anisotropy stability; higher Paley directions; trace-process convergence and control of possible nonground traps. These are not claimed solved by the included numerical experiments.
+\lead{Evidence and navigation}
+The root \texttt{README.md}, \texttt{CONTENTS.md}, \texttt{DISPOSITION.md}, \texttt{MASTER\_CLAIM\_LEDGER.tsv} and \texttt{CHANGES.md} are the detailed navigation and review record. All old manuscript line references point to immutable original ZIP sources; corrected editions have exact TeX diffs. The original source ledger records partial reads and unavailable sources, not full article coverage. No proof assistant or external refereeing was completed, and no autumn AI-assisted conjectural theorem is assumed. Use \texttt{SHA256SUMS} to verify the release.
+\end{document}

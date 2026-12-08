@@ -1,0 +1,335 @@
+\def\packetnum{03 / EXACT LANDSCAPES}
+\input{preamble.tex}
+\usepackage{graphicx}
+\begin{document}
+\front{03}{The dodecahedral Kuramoto landscape}{Complete algebraic and dynamical classification of the six-mode conference system; arithmetic, holonomy, anisotropy and perturbation theory.}
+\section*{Principal results and research verdict}
+\textbf{Consolidated reading edition, 8 December 2026.} The subsequent internal audit reproduced the finite certificates and independently checked the reductions at prime 673 and the dodecahedral graph. This is not peer review. Standard algebraic Kuramoto equilibrium counts and Morse analysis precede the present example \cite{mehta}; the generic degree bound is prior. The candidate contribution is the special signed conference degeneration and its explicit dynamics. The main publication direction has moved to Packet V; this packet supplies its order-six foundation.
+The strongest vein from the two earlier packets is the nonlinear geometry of the real order-six conference matrix. This packet closes both central conjectures of Packet I. The argument is not a larger numerical search: a projective degree budget gives completeness, and an invariant two-dimensional gradient flow gives the saddle connections.
+
+\begin{center}\begin{tabular}{@{}p{.29\linewidth}p{.62\linewidth}@{}}\toprule
+\textbf{Advance}&\textbf{Precise result}\\\midrule
+Complete equilibrium scheme&192 reduced complex torus points, plus 30 double points at infinity; total degree 252. Exactly 132 physical phase equilibria.\\[3pt]
+Exact energy landscape&20 global minima, 30 index-one saddles, 16 index-two saddles and their anti-switching partners; no spurious minima.\\[3pt]
+Dodecahedral dynamics&All 60 descending index-one separatrices identified. Basin adjacency is the dodecahedral graph $G(10,2)$; exact communication height between any distinct minima.\\[3pt]
+Arithmetic&The rational coordinate algebra is a product of 32 rational, 20 quadratic and 15 degree-eight field factors. Prime-field counts are explicit away from finitely many bad primes.\\[3pt]
+Holonomy deformation&132 real critical points and the saddle graph persist locally; 48 additional complex points counted with multiplicity enter from infinity. Four explicit strict local minima extend across the full Hermitian family, with exact global optimality in neighborhoods of the real and imaginary endpoints.\\[3pt]
+Dimension unlocking&Explicit nonplanar stationary branch connects the planar pitchfork to the icosahedral Gram optimum; unique optimum within a two-amplitude ansatz. Full transverse stability along the interior remains unproved.\\\bottomrule\end{tabular}\end{center}
+
+\textbf{Evidence standard.} The core proofs use classical intersection theory, exact rational polynomial arithmetic, finite signed-permutation checks and elementary gradient-flow arguments. The accompanying scripts were executed; they do not use optimization to certify exhaustiveness. They are not Lean proofs. No autumn 2026 AI-assisted conjectural theorem is assumed. The autumn source scan is selective, not a priority search or an audit of the source proofs. The results need independent review before publication.
+
+\textbf{Publication recommendation.} A standalone paper built around the degree-budget theorem and the exact dodecahedral transition network is much stronger than a collection of conference applications. The Hermitian continuation and arithmetic structure are natural second and third sections of that same paper. The all-parameter Hermitian global optimality problem is now sharply isolated.
+\newpage
+\tableofcontents
+\newpage
+\section{Historical motivation: conjectural autumn leads}
+This section is retained for provenance only, not as a research result or a dependency. The later audit did not verify the detailed autumn claims or retrieve the December 7 statements archive. Remove this section from any submission manuscript.
+The November--December 2026 claims are used as conjectural methodological leads, not as imported facts. Three sources were consulted: the \texttt{openai/math} catalogue and history \cite{openai,history}, Anthropic's \texttt{formal-math} list \cite{anthropic}, and Levent Alp\"oge's website and coverage of his December 7 Pacific-time announcement \cite{alpoge,wire,rh}. The most important choice is to extract a small independently provable mathematical ingredient rather than depend on a large claimed breakthrough.
+
+\begin{longtable}{@{}p{.29\linewidth}p{.33\linewidth}p{.29\linewidth}@{}}
+\toprule\textbf{Autumn lead}&\textbf{Transferable idea}&\textbf{What is actually proved here}\\\midrule\endhead
+OpenAI family 266 (September 24): order-six mutually unbiased bases and Fourier certificates \cite{mub,mubscope}.&Eliminate a continuous configuration space with a complete algebraic or interval cover. Separate exact arithmetic from the global claim.&A finite scheme-completeness certificate with a degree budget. No MUB bound is used.\\[4pt]
+OpenAI family 096 (September 24): Gaussian propeller bound; family 090: atomic and Fourier certificates for triangular-lattice optimality \cite{overview}.&Find a sharp extremal object, reduce by symmetry, and certify equality rather than trust extensive numerical optimization.&All phase minimizers and equality cases, proved by counting the critical scheme. No Gaussian or packing inequality is used.\\[4pt]
+OpenAI November 24 tensor-geometry and linear-programming families 379--380 \cite{history}.&Change coordinates to expose a small geometric certificate instead of scaling brute force.&The reciprocal-projective compactification and pair-mode block decomposition. No complexity claim is used.\\[4pt]
+Anthropic \texttt{formal-math}: formalized statements for zeta zeros, 3SUM/APSP, ETH, VP/VNP, lattices and invariant subspaces \cite{anthropic}.&Treat certificate coverage, statement fidelity and exact verification as separate from theorem discovery.&Small replayable arithmetic scripts, with the classical intersection-theory step stated independently. No result from these projects is used.\\[4pt]
+Alp\"oge's November 20 RH/Dirichlet GRH announcement and December 7 claims for abc, effective Roth/Mordell, Vojta, effective Zilber--Pink, absolute shtuki, Artin/Dedekind and consequences including Skolem \cite{alpoge,wire,rh}.&Use the right arithmetic object; exploit finite-degree constraints, multiplicity and exact field structure. His announcement also points to Stepanov-type methods (auxiliary objects and zero counts) \cite{oriens}.&A zero-dimensional scheme with an exact degree and local multiplicity count. Explicit number-field factors and finite-field point counts. No RH, abc, Vojta, or other claimed theorem is used.\\\bottomrule
+\end{longtable}
+The December 7 announcement was at approximately 15:21 Pacific (23:21 UTC), with secondary reports dated December 8. The linked \texttt{statements\_only.tar.gz} is reported to contain 41 theorem statements with proof placeholders; no proof of the new claims was accessible to this review. Direct archive retrieval failed. We do not infer that the assertions are true, nor that a Lean theorem statement is a proof. The November RH/GRH release has a different evidence status; the available proof record is not audited here. The broad claim of effective Diophantine geometry is a powerful reason to revisit arithmetic dynamical systems, but our finite scheme needs no unproved effectivity theorem.
+
+A useful concrete analogy is the classical Stepanov strategy: build a finite-degree object with controlled vanishing, count multiplicities, and close the argument by exhausting a degree bound. Here the auxiliary object is not a new polynomial of large degree. It is the Segre compactification itself. The critical insight is that the exceptional locus contributes exactly the difference between the generic complete-graph count and the observed complex count.
+\section{The model and its compactification}
+Number vertices $0,\ldots,5$. Fix
+\[
+ C=\begin{pmatrix}
+0&1&1&1&1&1\\1&0&1&-1&-1&1\\1&1&0&1&-1&-1\\
+1&-1&1&0&1&-1\\1&-1&-1&1&0&1\\1&1&-1&-1&1&0
+\end{pmatrix},\qquad C^2=5I.
+\]
+The real signed phase energy and flow are
+\[
+ E(\theta)=-\tfrac12 z^*Cz,\qquad z_j=e^{i\theta_j},\qquad
+ \dot\theta_i=\sum_j C_{ij}\sin(\theta_j-\theta_i).
+\]
+We divide out common rotation. The physical configuration space is a flat five-torus. The complexification replaces conjugates by reciprocals. Set $z_0=w_0=1$ in the torus chart and $w_j=1/z_j$. Stationarity is equivalent to
+\[
+ z_i(Cw)_i-w_i(Cz)_i=0,\quad i=1,\ldots,5.
+\]
+Rather than clear denominators, work in $X=\mathbb P^5_z\times\mathbb P^5_w$. Impose ten bihomogeneous $(1,1)$ equations:
+\begin{align}
+ z_iw_i-z_0w_0&=0,\quad i=1,\ldots,5,\label{eq:products}\\
+ z_i(Cw)_i-w_i(Cz)_i&=0,\quad i=1,\ldots,5.\label{eq:fields}
+\end{align}
+The omitted index-zero field equation follows by symmetry of $C$: the sum of all six field equations is identically zero. The open stratum is exactly the reciprocal torus; the boundary has $z_iw_i=0$ for all $i$.
+
+\begin{theorem}[Degree saturation]\label{thm:degree}
+The scheme defined by \eqref{eq:products}--\eqref{eq:fields} is zero-dimensional. Its boundary consists of 30 isolated length-two points. Its interior consists of exactly 192 reduced points: 32 binary points, 40 three-phase points, and 120 quartic points. Of these, exactly 132 satisfy $|z_j|=1$ in the normalized chart.
+\end{theorem}
+\begin{proof}
+The proof is split into the next three subsections. The key intersection number is the coefficient of $H_z^5H_w^5$ in $(H_z+H_w)^{10}$, namely $\binom{10}{5}=252$, where $H_z,H_w$ are the two hyperplane classes. Once properness is established, all local scheme lengths are positive integers and sum to 252 by the usual projective complete-intersection degree formula. The boundary consumes 60, and we explicitly exhibit 192 distinct torus points. Thus no residual points or multiplicities remain.
+\end{proof}
+\subsection{Boundary classification without a search}
+Let $S=\supp z$ and $T=\supp w$ at a boundary point. Both are nonempty and disjoint. Equations \eqref{eq:fields} at supported indices force
+\[
+ C[T,S]z_S=0,\qquad C[S,T]w_T=0.
+\]
+A singleton support is impossible since off-diagonal entries are nonzero. If one support has size two and the other size at least three, the two rows (or columns) on the larger support must be proportional. Orthogonality of the corresponding two full rows of $C$ says that among the other four columns there are exactly two matching and two opposite sign ratios. A set of three proportional ratios is impossible. The only remaining possibilities are $(|S|,|T|)=(2,2)$ and $(3,3)$.
+
+For the latter, write $C$ in $3+3$ block form with off-block $R$. Then $RR^\top=5I-A^2$. The triangle adjacency $A$ has eigenvalues $2,-1,-1$ or $-2,1,1$, by switching. Hence $RR^\top$ has eigenvalues $1,4,4$ and $R$ is invertible. Thus every boundary point has a $2+2$ support split and a rank-one off-block. For each of the $\binom62=15$ choices of $S$, the ratio classes each supply one admissible $T$. Each has unique projective kernel vectors on both sides, giving exactly 30 boundary points.
+
+\subsection{Local multiplicity two at every boundary point}
+The local calculation uses only ten quadratic polynomials in ten affine chart variables. For example take $S=\{0,1\}$, $T=\{2,5\}$, and normalize $z_0=w_2=1$. The boundary point is
+\[
+ z=(1,-1,0,0,0,0),\qquad w=(0,0,1,0,0,-1).
+\]
+Use chart coordinates in the order $(z_1,z_2,z_3,z_4,z_5,w_0,w_1,w_3,w_4,w_5)$. Let $F$ be the vector of ten polynomials in \eqref{eq:products}--\eqref{eq:fields}, in that order. The Jacobian at the point has rank nine. One right null vector and one left null vector are
+\[
+ v=(0,0,-1,-1,0,0,0,-1,1,0)^\top,\qquad
+ \ell=(0,0,-1,1,0,0,0,0,0,0)^\top.
+\]
+Substitution gives $\ell^\top F(p+tv)=-2t^2$. In general, a rank-nine Jacobian allows nine independent equations to eliminate nine local variables by the analytic implicit function theorem. The remaining scalar analytic equation in the kernel coordinate has zero constant and linear terms, and its quadratic term is $\ell^\top F(p+tv)$'s quadratic coefficient: corrections of order $t^2$ vanish under $\ell^\top J$. A nonzero coefficient yields an isolated point with local algebra isomorphic to $\mathbb C[[t]]/(t^2)$.
+
+The accompanying \texttt{verify\_degree.py} enumerates all 30 support pairs; for each, it constructs the rational kernel point, evaluates the $10\times10$ rational Jacobian, verifies rank nine, and checks a nonzero quadratic obstruction using its two null vectors. This is a finite rational computation, independent of numerical tolerances. All 30 assertions passed.
+
+\subsection{Properness before applying B\'ezout}
+This step is essential: a naive count of 252 is not sufficient if the compactification has a positive-dimensional component. We have just proved that all boundary points are isolated. Any positive-dimensional closed irreducible component of the projective scheme would therefore be contained entirely in the open torus. But a projective variety contained in an affine variety is zero-dimensional: its coordinate functions are regular functions on a complete irreducible variety, hence constant. Contradiction. Therefore the scheme is a proper zero-dimensional intersection of ten divisors on the smooth ten-dimensional $X$. The degree calculation in Theorem \ref{thm:degree} is justified.
+\section{The interior catalogue and exact Morse data}
+Write $\mathcal G$ for the signed permutations $g=(p,d)$ with $d_0=1$ and
+\[
+ d_id_jC_{p(i)p(j)}=C_{ij}\quad\text{for all }i,j.
+\]
+These act by $z_i\mapsto d_iz_{p(i)}$, with normalization at index zero. The analogous anti-switching set has the right side $-C_{ij}$. Both have 60 elements by exact enumeration over the $720$ possible $p$, with $d$ determined by the first row. Anti-switching sends $E$ to $-E$ and reverses the Hessian sign. The enumeration is included in \texttt{verify\_orbits.py} and \texttt{verify\_degree.py}.
+
+\subsection{Binary and three-phase points}
+All 32 normalized sign vectors are stationary. Exact evaluation gives energy multiplicities $6,10,10,6$ at $-5,-3,3,5$. At the three-phase point
+\[
+ z_*=(1,\zeta_6^{-1},\zeta_6^{-1},1,\zeta_6,\zeta_6),\qquad
+ \zeta_6=(1+i\sqrt3)/2,
+\]
+the energy is $-6$. Its signed orbit contains 20 distinct normalized vectors, and its anti-switching orbit contains 20 at $+6$. These counts are computed in $\mathbb Q(i,\sqrt3)$ by reducing polynomials modulo $x^2-3$ over $\mathbb Q(i)$. Since $x^2-3$ is irreducible there, a distinct reduced coordinate is a distinct algebraic number. All 40 points have unit-modulus entries.
+
+\subsection{Quartic points}
+Let
+\[
+ f(a)=a^4+2a^3+a^2-2a-1,\quad b=a^3+a^2-1=a/(1+a).
+\]
+For each of the four complex roots $a$ of $f$, define
+\[
+ z=(1,i,-1,-i,a-ib,a+ib),\quad w=(1,-i,-1,i,a+ib,a-ib).
+\]
+Modulo $f$ one has $a^2+b^2=1$ and $(1+a)b=a$. Consequently $z_jw_j=1$, and direct polynomial substitution verifies all six field equations. In this subsection $w$ is the algebraic reciprocal, not complex conjugation when $a$ is nonreal. The energy is
+\[
+ E=-a^2+b^2-4(a+b)=-4a^3-6a^2-4a+5.
+\]
+The polynomial $f$ is irreducible modulo 5. Since 5 splits in $\mathbb Z[i]$ and $f$ is monic, reducing at the Gaussian prime with $i\mapsto2$ shows irreducibility over $\mathbb Q(i)$. The script checks the finite-field irreducibility and performs all orbit operations modulo $f$ over $\mathbb Q(i)$. Each root generates 30 distinct normalized solutions. Moreover
+\[
+ \operatorname{Res}_a(f(a),T-E(a))=T^4-26T^2-343.
+\]
+This is squarefree, with roots $\pm\sqrt{13+16\sqrt2}$ and $\pm i\sqrt{16\sqrt2-13}$. Thus the four energy values are distinct from one another and from the binary and three-phase values. The 120 quartic points are all distinct.
+
+There are two real roots of $f$. Indeed $d=a-b=ab$ and $p=a+b$ satisfy $d^2+2d-1=0$ and $p^2=1+2d$. The choice $d=\sqrt2-1$ yields $p=\pm\sqrt{2\sqrt2-1}$ and real $a,b$, whereas the other choice yields imaginary nonzero $p$. The real roots give the two physical orbits of 30. The nonreal roots give nonreal energy and therefore cannot be physical. We have now exhibited $32+40+120=192$ distinct interior points. Together with the 30 double boundary points the degree budget is exhausted. Every interior point is simple, and Theorem \ref{thm:degree} follows.
+
+\subsection{Hessians and the full critical-value table}
+At a physical critical point let $W_{ij}=C_{ij}\operatorname{Re}(\bar z_i z_j)$, and $L=\diag(W\one)-W$. This is the energy Hessian, with one rotation zero eigenvalue. The following are its full characteristic polynomials, including that zero. For the negative-energy representatives they are
+\begin{align*}
+ E=-6:&\quad \lambda(\lambda-4)(\lambda^2-4\lambda+3/2)^2;\\
+ E=-5:&\quad \lambda(\lambda-6)(\lambda^2-2\lambda-4)^2;\\
+ E=-3:&\quad \lambda(\lambda-2)(\lambda^2-2\lambda-12)^2;\\
+ E=-\sqrt{13+16\sqrt2}:&\quad \lambda(\lambda-2a+2)(\lambda-2b-2)\\
+ &\quad\cdot(\lambda^2-4(a+b)\lambda+12ab)\\
+ &\quad\cdot(\lambda-2a^2+2b^2-2a-2b).
+\end{align*}
+In the last formula $a,b>0$ and $a>b$. It has exactly one negative eigenvalue $2a-2$, while the quadratic factor has positive roots and the last linear factor has a positive root. All polynomials were verified exactly by symbolic matrix multiplication and characteristic-polynomial reduction (binary signs individually; orbit representatives modulo the indicated minimal polynomial). Anti-switching gives the positive-energy rows.
+\begin{center}\begin{tabular}{@{}rrrl@{}}\toprule
+Energy&Count&Index&Type\\\midrule
+$-6$&20&0&Global minima\\
+$-\sqrt{13+16\sqrt2}$&30&1&Transition saddles\\
+$-5$&6&2&Binary saddles\\
+$-3$&10&2&Binary saddles\\
+$3$&10&3&Binary saddles\\
+$5$&6&3&Binary saddles\\
+$\sqrt{13+16\sqrt2}$&30&4&High saddles\\
+$6$&20&5&Global maxima\\\bottomrule\end{tabular}\end{center}
+\begin{corollary}[Sharp rank gap and almost-global convergence]
+The Ising, planar and unrestricted vector-spin maxima are respectively $10,12,6\sqrt5$. Every planar local minimum is global. For the signed Kuramoto gradient flow, Haar-almost every initial condition converges to one of the 20 global minima, with each basin of equal Haar measure $1/20$.
+\end{corollary}
+\begin{proof}
+The first two maxima follow from the complete table. The unrestricted spectral bound $6\sqrt5$ is attained by the real rank-three Gram matrix $I+C/\sqrt5$. Its uniqueness among SDP optima follows because the six unit row outer products of a rank-three Gram factor have Gram matrix with diagonal 1 and off-diagonal $1/5$, hence form a basis of $\Sym_3$ (Packet I). The non-minimal critical points all have an unstable direction, so their stable manifolds have measure zero. Compactness, monotonicity of energy and the finite critical set imply every orbit converges to a critical point: its omega-limit set is connected and consists of critical points. The signed group acts by torus isometries and transitively permutes minima, hence the 20 basins have equal measure. The smallest positive Hessian eigenvalue at a minimum is $2-\sqrt{10}/2$, giving local exponential convergence at any rate strictly smaller than that value.
+\end{proof}
+\section{An exact dodecahedral transition network}
+Set $\phi_*\in(0,\pi/2)$ with $\cos\phi_*=a$, $\sin\phi_*=b$ for the negative-energy quartic saddle. The following invariant two-dimensional surface contains it:
+\[
+ \theta(t,\phi)=(t,\pi/2,\pi-t,-\pi/2,-\phi,\phi).
+\]
+Here $t$ is a coordinate, not time. Direct substitution into the six-dimensional flow gives
+\begin{align}
+ \dot t&=2(\cos t-\cos\phi)\sin t,\label{eq:tflow}\\
+ \dot\phi&=2\big(\cos\phi-\sin\phi(\cos\phi+\cos t)\big).\label{eq:pflow}
+\end{align}
+The other two phases are fixed and the remaining phase derivatives are opposite as required. Its energy is
+\[
+ E(t,\phi)=2\sin^2\phi-4\sin\phi-2\sin^2t-4\cos\phi\cos t-1.
+\]
+The saddle at $(0,\phi_*)$ has its unique unstable eigenvector in the $t$ direction. The rectangle $0\le t,\phi\le\pi/2$ is positively invariant: the vector field is inward or tangent on all four sides. The positive unstable branch lies in its interior immediately after departure. Inside the rectangle the only critical point with $t>0$ other than the corner $(\pi/2,\pi/2)$ is $(\pi/6,\pi/6)$: the first equation forces $t=\phi$ and the second then forces $\sin\phi=1/2$ (apart from the corner). At $t=0$, the unique stationary point has $\cos\phi=\sin\phi(1+\cos\phi)$, equivalent to $b=a/(1+a)$; this is the starting saddle. The corner has energy $-5$, higher than the saddle. Strict energy decrease therefore rules out both the corner and the starting point as omega-limits. The positive unstable branch converges to $(\pi/6,\pi/6)$, and the $t\mapsto-t$ symmetry gives convergence of the negative branch to $(-\pi/6,\pi/6)$.
+
+\begin{theorem}[Dodecahedral network]\label{thm:graph}
+Each index-one saddle has two descending separatrices terminating at two distinct global minima. The graph with minima as vertices and these saddles as edges is the dodecahedral graph. Every pair of distinct minima has the same minimax communication height $-\sqrt{13+16\sqrt2}$.
+\end{theorem}
+\begin{proof}
+The argument above gives both endpoints of one saddle. All 30 saddles lie in its signed orbit, so their endpoints are obtained by the same finite group action. Normalize phases in units of $\pi/6$ modulo 12 by subtracting the first phase. The two endpoints before normalization are $(1,3,5,-3,-1,1)$ and $(-1,3,7,-3,-1,1)$. The signed group acts by permutation and addition of 6 on negative coordinates. The exact graph certificate in Appendix \ref{app:labels} and \texttt{verify\_graph.py} verifies the edge set is $G(10,2)$, with 20 vertices and 30 distinct edges. This is the standard dodecahedral graph. In particular it is connected.
+
+Below the lowest saddle, the 20 minima lie in separate sublevel components: just above $-6$ this follows from Morse nondegeneracy, and until the next critical value the sublevels are diffeomorphic by the regular-level gradient flow. Hence any path between distinct minima reaches at least the saddle energy. Along each heteroclinic edge there is a continuous path through the saddle with maximum exactly that energy (include the limiting endpoints). Concatenating these paths along the connected graph attains the lower bound.
+\end{proof}
+\begin{figure}[htbp]\centering\includegraphics[width=.58\textwidth]{dodecahedron.pdf}\caption{Schlegel drawing of the exact saddle adjacency, with the labels used in Appendix \ref{app:labels}. Each edge is a proven pair of descending separatrices; no simulated trajectory is used to infer adjacency.}\end{figure}
+The barrier above any minimum is therefore
+\[
+ \Delta=6-\sqrt{13+16\sqrt2}=0.0311293364\ldots .
+\]
+The first nontrivial sublevel after the 30 simultaneous index-one attachments (and before energy $-5$) is a connected five-dimensional 0/1-handlebody, homotopy equivalent to a wedge of $30-20+1=11$ circles. This follows by contracting the 20 zero-handles and the 30 one-handles to the attaching graph, not by assuming a Morse--Smale flow at other critical levels. Anti-switching gives the dual superlevel statement. Full middle-dimensional attaching maps are not computed here.
+
+\textbf{Further dynamical consequence.} For a weak-noise reversible diffusion with drift $-\nabla E$ on the quotient and noise $\sqrt{2\varepsilon}$, the common exponential activation barrier is $\Delta$. Standard metastability theory suggests a reduced continuous-time chain on the dodecahedron, with identical edge rates by symmetry and a prefactor determined by the Hessians. A proof of the full metastable limit, with treatment of simultaneous saddles, is a distinct next theorem; no Eyring--Kramers prefactor or diffusion convergence is claimed proved here.
+\section{Arithmetic of the finite equilibrium scheme}
+Let $\mathcal A$ be the coordinate algebra over $\mathbb Q$ of the normalized complex reciprocal torus scheme. Since it is finite reduced in characteristic zero, it is finite etale over $\mathbb Q$. The full classification yields more than its dimension.
+\begin{theorem}[Exact arithmetic decomposition]
+Let $K=\mathbb Q(i,a)$, where $f(a)=0$. Then, noncanonically,
+\[
+ \mathcal A\cong\mathbb Q^{32}\times\mathbb Q(\sqrt{-3})^{20}\times K^{15},\qquad [K:\mathbb Q]=8.
+\]
+\end{theorem}
+\begin{proof}
+Each binary point has rational coordinates. Each three-phase point has coordinate field $\mathbb Q(\zeta_6)=\mathbb Q(\sqrt{-3})$: the representative has this field, and signed permutations and renormalization are invertible rational operations. The same is true of the anti-switching orbit. Each quartic point has coordinate field $K$ up to embedding; the representative visibly contains $i$ and $a=(z_4+z_5)/2$, and all coordinates lie in $K$. The orbit operations preserve that field up to isomorphism. The degree is eight by irreducibility over $\mathbb Q(i)$. A finite reduced rational scheme decomposes as a product of residue fields. Dividing the geometric point counts by the corresponding field degrees yields the displayed decomposition.
+\end{proof}
+This supplies unconditional arithmetic consequences, inspired by the broader effectivity program but using no major Diophantine theorem. For all but finitely many rational primes $p$, the normalized stationary system over $\mathbb F_p$ has
+\[
+ N_p=32+40\mathbf1_{\left(\frac{-3}{p}\right)=1}
+ +30\mathbf1_{\left(\frac{-1}{p}\right)=1}\#\{a\in\mathbb F_p:f(a)=0\}.
+\]
+Indeed the rational algebra decomposition extends after inverting finitely many primes (clear denominators in the isomorphism and its inverse and in the finite presentations). Away from these primes, the quadratic factor has two rational points if split, zero otherwise; $K$ is presented by $i^2+1$ and $f(a)$, so there are $2\#\{f=0\}$ points when $i$ splits. This is an almost-all-primes result; no exact bad-prime set is claimed. The same method gives extension-field counts and local zeta factors. Chebotarev, or any claimed new effective GRH/Artin estimate, is unnecessary for the point-count identity. Effective density and height bounds are optional future extensions after statement-level audit.
+\section{Hermitian holonomy: a three-pair normal form}
+Let $q=e^{is}$ and multiply the entries of $C$ on rows $\{2,5\}$, columns $\{3,4\}$ by $q$; multiply the transposed entries by $q^{-1}$. Call this $C(q)$. Direct multiplication gives $C(q)^2=5I$ for all nonzero complex $q$. On $|q|=1$ this is the Hermitian conference family from Packet I and the optical cut-spectrum paper \cite{rudd}.
+
+Use the pair sum and difference transform $(x_A,y_A)=(z_0+z_1,z_0-z_1)/\sqrt2$, similarly for $B=(2,5)$ and $D=(3,4)$. In order $(x_A,y_A,x_B,y_B,x_D,y_D)$ the transformed matrix is
+\[
+ \begin{pmatrix}
+1&0&2&0&0&0\\0&-1&0&0&2&0\\2&0&-1&0&0&0\\
+0&0&0&1&0&2q\\0&2&0&0&1&0\\0&0&0&2q^{-1}&0&-1
+\end{pmatrix}.
+\]
+This exact identity is verified in \texttt{verify\_degree.py}. Reorder the high/low diagonal modes cyclically as $(h_0,l_0)=(x_A,y_A)$, $(h_1,l_1)=(y_B,x_B)$, $(h_2,l_2)=(x_D,y_D)$. A unit-modulus input pair is equivalent to $|h_i|^2+|l_i|^2=2$ and $\operatorname{Re}(\bar h_i l_i)=0$. Away from zero modes write
+\[
+ h_i=\sqrt2 a_i e^{i\alpha_i},\quad l_i=i\epsilon_i\sqrt2 b_i e^{i\alpha_i},\quad
+ a_i^2+b_i^2=1,\quad a_i,b_i>0,\quad \epsilon_i\in\{\pm1\}.
+\]
+Define $\varphi_i=\alpha_{i+1}-\alpha_i+\epsilon_{i+1}\pi/2+\sigma_i s$ (indices mod 3), where $\sigma_1=1$ and the others vanish. The objective becomes
+\begin{equation}\label{eq:trianglenormal}
+ F= z^*C(q)z=2\sum_i(a_i^2-b_i^2)+8\sum_i a_i b_{i+1}\cos\varphi_i,
+\end{equation}
+with $\sum_i\varphi_i\equiv s+(\pi/2)\sum_i\epsilon_i\pmod{2\pi}$. The closure includes zero-mode boundary states. This is a scalar three-site flux model with exact pair quadrature, not just a heuristic ansatz.
+\subsection{Four uniform branches, with full local stability}
+Choose the four chirality vectors satisfying $\sum\epsilon_i\equiv-1\pmod4$. Put $\delta=s-\pi/2$, $u=\delta/3$, $c=\cos u$, $R=\sqrt{1+4c^2}$, and choose the phases to have $\varphi_i=u$. Let all amplitudes be equal, with
+\[
+ a_i=a,\ b_i=b,\qquad a^2-b^2=1/R,\quad ab=c/R.
+\]
+The uniform branch objective is
+\begin{equation}\label{eq:uniform}
+ F_*(s)=6R=6\sqrt{5-4\cos^2((\pi+s)/3)}.
+\end{equation}
+This is precisely the triangle-holonomy branch from Packet I. It is stationary by differentiating \eqref{eq:trianglenormal}: at equal amplitudes and angles the phase derivatives cancel, and each amplitude derivative agrees with the single uniform amplitude equation.
+
+\begin{theorem}[Strict stability throughout the Hermitian path]
+For every $0\le s\le\pi$, these four branches are distinct strict local minima of $E=-F/2$ modulo common rotation. At $s=\pi/2$ they are the only global minima and attain $F=6\sqrt5$. They are global minima for all $s$ sufficiently close to $0$ or to $\pi/2$.
+\end{theorem}
+\begin{proof}
+Use coordinates $a_i=\cos\beta_i$, $b_i=\sin\beta_i$, and the mean phases $\alpha_i$. These are nonsingular local coordinates since all modes are nonzero. Consider the Hessian of $F/2$ from \eqref{eq:trianglenormal}. It is block-circulant in the three sites. On the constant amplitude mode it is $-4R$; the constant phase mode is the common rotation. On each nonconstant Fourier mode (angle $\pm 2\pi/3$), its two diagonal entries are
+\[
+ -4(1+c^2)/R,\qquad -12c^2/R.
+\]
+The off-diagonal squared magnitude is $48(1-c^2)(1-c^2/R^2)$: the cross derivative of the edge term contributes $4\sin u(b^2-a^2e^{ik})(e^{-ik}-1)$ up to complex conjugation and an irrelevant sign. The determinant simplifies to
+\[
+ \frac{48(4c^4-c^2-1)}{R^2}.
+\]
+For $s\in[0,\pi]$, $c^2\ge3/4$, so the determinant is positive and both diagonal entries are negative. Thus $F/2$ is strictly concave to second order modulo rotation.
+
+At $s=\pi/2$, the spectral upper bound is saturated. More generally, for a flat top eigenvector the transformed blocks impose $l_{i+1}/h_i$ equal to $r=(\sqrt5-1)/2$ times the conjugate of the appropriate unit coupling phase. Therefore $|l_{i+1}|^2=r^2|h_i|^2$ cyclically. The three pair-normalization equations imply $|h_i|^2=2/(1+r^2)$ and $|l_i|^2=2r^2/(1+r^2)$ for every $i$ (iterate the affine relation around the 3-cycle). Nonzero modes force exact phase alignment on all three edges, which by the flux condition requires $s\equiv\pm\pi/2$ modulo $2\pi$. At $s=\pi/2$, precisely the four indicated chirality vectors allow alignment; each determines relative phases uniquely. Hence exactly these four are global optima there, and away from $s\equiv\pm\pi/2$ the spectral upper bound is strict.
+
+At $s=0$, all 20 global minima are classified, and their first objective derivatives in $s$ split as $4$ at $+\sqrt3$, $12$ at $0$, and $4$ at $-\sqrt3$, as verified exactly by \texttt{verify\_orbits.py}. The four explicit branches have derivative $+\sqrt3$ at zero. Compactness and nondegeneracy imply all sufficiently nearby global optima come from the original minima by unique analytic continuation. The strict slope gap and the identical values of the four explicit branches give exact global optimality for small positive $s$. The same compactness/implicit-function argument at $s=\pi/2$, using uniqueness of the four global branches there, proves global optimality in a neighborhood of that point.
+\end{proof}
+\textbf{Remaining global comparison.} It is not proved that $F_*(s)$ is the global maximum throughout $(0,\pi)$. The problem now reduces to the explicit three-amplitude, two-relative-phase inequality \eqref{eq:trianglenormal}, including cases where a mode vanishes. A potential short proof is a sharp three-edge flux inequality with equality at uniform amplitudes for $|\delta|<\pi/2$, with the real endpoint's extra equality cases. A certified global polynomial inequality on the compact semialgebraic parameter set would also suffice. Local stability alone cannot exclude a competing nonuniform minimum crossing in energy.
+\subsection{Structural stability and the complex degree jump}
+At $q=1$, all real equilibria are Morse on the quotient. Hence compactness and the implicit function theorem give exactly 132 physical equilibria with the same Morse indices for any sufficiently small smooth Hermitian perturbation. The two descending branches of each index-one saddle persist with the same limiting minima: choose finite segments of the original trajectories which enter an attracting neighborhood of the limiting minimum, then use continuous dependence of unstable manifolds and solutions. This gives a robust dodecahedral transition graph even after the degeneracies in critical energy split.
+
+The complex equilibrium equations for a nonsymmetric $C(q)$ replace $(Cw)_i$ by $(C(q)^\top w)_i$ and $(Cz)_i$ by $(C(q)z)_i$. The product equations are unchanged. Thus the boundary kernels are both governed by $C(q)[T,S]$. Of the 30 original singular $2\times2$ cross blocks, exactly six have identically zero determinant as Laurent polynomials in $q$ (exact script check); the other 24 become nonsingular for sufficiently small nonzero $q-1$. Compactness and the original support/rank proof exclude any other boundary support near $q=1$: every candidate of the finitely many other support sizes has a full-rank minor at $q=1$ and hence nearby. At the six persistent points the Jacobian rank remains nine: the two unused coordinates give a linear relation between the product-equation differentials, and the rank-nine minor and nonzero quadratic obstruction persist. Thus the six boundary points still have length two. Properness follows as before.
+
+\begin{corollary}
+For $q\ne1$ sufficiently close to 1, the compactified family has 240 interior complex points counted with multiplicity, and six double boundary points. The 192 simple interior points at $q=1$ continue as distinct simple points; the remaining 48 interior multiplicities emerge from the 24 disappearing double boundary points. On the unit circle near $q=1$ none of these extra roots is physical.
+\end{corollary}
+Local conservation of intersection number gives two roots counted with multiplicity from each isolated double point. Distinctness of the 48 additional roots for every such parameter is not asserted; proving the discriminant and its ramification is an attractive arithmetic geometry extension.
+\section{Easy-plane anisotropy: an exact full stationary branch}
+The earlier pitchfork at $\kappa_c=\sqrt{10}-2$ can be continued in closed form all the way to the icosahedral state, at least as a full stationary branch. Consider
+\[
+ E_\kappa(X)=-\tfrac12\tr(X^\top CX)+\tfrac\kappa2\sum_i X_{i3}^2,\qquad X_i\in S^2.
+\]
+Use the known three-phase planar minimum $z_*$ and put $T=\{0,2,4\}$, $U=T^c$, $w=(a,b,-a,-b,-a,b)$ with $a,b\ge0$. The first two spin coordinates are the complex numbers $\sqrt{1-w_i^2}(z_*)_i$. Direct substitution, using the separate triangle local fields, gives
+\[
+ \frac{2}{3}E_\kappa=(3+\kappa)a^2+(\kappa-3)b^2-2ab-4\sqrt{(1-a^2)(1-b^2)}.
+\]
+In the squares $p=a^2$, $v=b^2$, this is a convex function on $[0,1]^2$: the two negative geometric means are convex. At $(0,0)$ the directional linear term is $(5+\kappa)p+(\kappa-1)v-2\sqrt{pv}$, whose minimum over rays changes sign at $\kappa_c$. Below $\kappa_c$, the minimum is interior: edges with one coordinate at an endpoint and the other not have an inward direction with a negative square-root increment; the corners other than $(0,0)$ have energy above that baseline for $\kappa\ge0$. In the interior the Hessian of the two geometric means is positive definite except on $p=v$ (their null directions are $(p,v)$ and $(1-p,1-v)$). On the diagonal the two partial derivatives differ by 6, so there is no interior stationary minimum there. Convexity therefore gives a unique minimum for $0\le\kappa<\kappa_c$ within this ansatz.
+
+Let $r=a/b$ and $t=\sqrt{(1-a^2)/(1-b^2)}$. The two stationarity equations give
+\[
+ r^{-1}-r=6-2(t-t^{-1}),\qquad
+ \kappa=\tfrac12(r+r^{-1})-(t+t^{-1}),\qquad
+ v=\frac{t^2-1}{t^2-r^2},\quad p=r^2v.
+\]
+Take $1<t\le(1+\sqrt5)/2$ and the positive solution $r=2/(d+\sqrt{d^2+4})$, $d=6-2(t-t^{-1})$. Along this interval $d>0$ decreases, $r$ increases, and $\kappa=\sqrt{d^2+4}/2-(t+t^{-1})$ decreases strictly from $\kappa_c$ to zero. The planar local fields are $1+2/t$ on $T$ and $-1+2t$ on $U$, while the vertical signed fields divided by $w_i$ are $-2+1/r$ and $2+r$, respectively. The displayed stationarity equations equate these fields after subtracting $\kappa$ from the vertical terms. Imaginary local fields vanish separately on each triangle and across the cut (directly from $z_*$). Thus the stationary branch is a solution of the full six-spin constrained critical equations, not merely a critical point of the ansatz. Reflecting the vertical coordinate gives its partner.
+
+At the planar endpoint $r\to\sqrt{10}-3$, reproducing the previous pitchfork eigenvector. At $\kappa=0$, $r=\sqrt5-2$, $t=(1+\sqrt5)/2$, and both local fields are $\sqrt5$. Thus all three columns lie in the top conference eigenspace, and the unique SDP-optimal Gram matrix $I+C/\sqrt5$ is attained. This establishes an explicit stationary connection between the planar and icosahedral optima.
+
+The included \texttt{explore\_anisotropy.py} computes the full $12\times12$ tangent Hessian on a parameter grid. It finds positive transverse eigenvalues in the interior after removing the common in-plane rotation, with two small eigenvalues vanishing toward the isotropic endpoint. This is numerical evidence only. Prove positivity via the cyclic threefold symmetry and a $4\times4$ Fourier-block Schur complement to certify stability throughout; global optimality outside the ansatz is a separate question.
+\section{Where the mathematical ceiling moves next}
+\textbf{I. General conference orders and excess intersection.} For a real $n$-vertex conference matrix, the same reciprocal compactification uses $2n-2$ divisors of bidegree $(1,1)$ and has expected degree $\binom{2n-2}{n-1}$. The boundary equations still describe disjoint supports with mutually annihilating cross blocks. For a pair $S$, orthogonality splits the other $n-2$ columns into two equal sign-ratio classes. The number of rank-one ordered $2+2$ support pairs is
+\[
+ \binom n2\,2\binom{(n-2)/2}{2}=\frac{n(n-1)(n-2)(n-4)}8.
+\]
+At larger orders these are not generally isolated: choose a larger $T$ contained in one ratio class to obtain higher-dimensional kernel strata. Naive degree subtraction will fail. The natural next general theorem is a stratified excess-intersection formula for the reciprocal critical scheme, indexed by ranks and supports of rectangular conference submatrices. Such a formula could connect the optical cut spectra directly to a nonlinear equilibrium count. This is a much stronger mathematical target than merely enumerating the next conference order.
+
+\textbf{II. Global Hermitian rigidity and discriminants.} The three-pair normal form reduces the order-six complex holonomy problem to a compact scalar inequality and a low-degree ramification computation. The strict local stability theorem rules out a loss of stability on the four explicit branches. A full global upper certificate would identify the optical Pareto parameter with the exact nonlinear ground-state energy and determine all equality cases. A second target is the discriminant of the complex cover near the 24 disappearing boundary points, including the monodromy of the emerging roots. The full family over the parameter line is a candidate arithmetic dynamical laboratory.
+
+\textbf{III. Metastable graph universality.} The exact dodecahedral graph plus equal critical barriers suggest a quantitative stochastic theorem: after Arrhenius rescaling, the low-temperature phase diffusion converges to the simple random walk on the dodecahedron. Use the exact Hessian determinants for the prefactor, prove the requisite capacity asymptotics, and treat the 20 simultaneous minima. Small holonomy deformations should produce weighted walks with a calculable splitting of barriers. This is an especially natural Strogatz-facing sequel to the deterministic classification.
+
+\textbf{IV. Exact certification.} Turn the three finite checks into a small Lean project: signed permutations, rational boundary Jacobians and null obstructions, and graph-label equality. The proof of properness and intersection number can initially be stated in a separate classical-math layer. Do not advertise a full Lean proof until the projective complete-intersection argument is also machine checked or explicitly recorded as an assumed theorem with a matching standard reference. The autumn MUB scope note provides a useful model for distinguishing what the checker proves from the paper's strongest theorem.
+
+\appendix
+\section{Explicit graph-label certificate}\label{app:labels}
+The following table gives the normalized six phase coordinates in units of $\pi/6$ modulo 12. All are global minima. Vertices $0,\ldots,9$ have edges to their consecutive neighbors modulo 10; $i$ is joined to $i+10$; vertices $i+10$ have edges to $(i+2\bmod10)+10$. This is the generalized Petersen graph $G(10,2)$. The code checks equality of this 30-edge set and the signed orbit of the two analytically identified saddle endpoints, not just graph isomorphism or matching degree counts.
+\begin{center}\begin{tabular}{@{}rllllll@{\qquad}rllllll@{}}\toprule
+Label&\multicolumn{6}{c}{Normalized phase tuple}&Label&\multicolumn{6}{c}{Normalized phase tuple}\\\midrule
+0&0&10&0&2&2&10&10&0&10&0&2&4&8\\
+1&0&10&10&2&2&0&11&0&10&8&4&2&0\\
+2&0&10&10&0&2&2&12&0&8&10&0&2&4\\
+3&0&0&10&10&2&2&13&0&0&10&8&4&2\\
+4&0&2&10&10&0&2&14&0&4&8&10&0&2\\
+5&0&2&0&10&10&2&15&0&2&0&10&8&4\\
+6&0&2&2&10&10&0&16&0&2&4&8&10&0\\
+7&0&2&2&0&10&10&17&0&4&2&0&10&8\\
+8&0&0&2&2&10&10&18&0&0&2&4&8&10\\
+9&0&10&2&2&0&10&19&0&8&4&2&0&10\\\bottomrule\end{tabular}\end{center}
+\section{Reproduction and claim boundaries}
+Run \texttt{python verify\_degree.py}, \texttt{python verify\_orbits.py}, and \texttt{python verify\_graph.py}. These scripts use SymPy exact arithmetic and, for the graph certificate, Python integer tuples. Their captured outputs are included. The numerical anisotropy experiment and graph drawing are ancillary; neither is used in the degree proof or the saddle connections. The algebraic degree formula and the analytic multiplicity/gradient-flow arguments are proved in the text using standard mathematical theorems, not formalized in a proof assistant. The research scope and publication choices were selected here based on the strongest tractable bridge to the user's conference work and Strogatz's synchronization program. Novelty relative to all existing Kuramoto/XY/conference literature is not established by this selective review.
+\begingroup\small\begin{thebibliography}{20}
+\bibitem{rudd} T. Rudd, \emph{Conference-cut spectra}, \url{https://github.com/tavisrudd/conference-cut-spectra}; portfolio at \url{https://github.com/tavisrudd/math-papers-summary}. The first two research packets (December 7--8, 2026) supply the initial conjectures and notation.
+\bibitem{strogatz} P. Abdalla, A. Bandeira, M. Kassabov, V. Souza, S. Strogatz, A. Townsend, \emph{Expander graphs are globally synchronizing}, Advances in Mathematics (2026), \url{https://arxiv.org/abs/2210.12788}.
+\bibitem{fulton} W. Fulton, \emph{Intersection Theory}, 2nd ed., Springer, 1998. Standard intersection number on a product of projective spaces, and local lengths of a proper complete intersection.
+\bibitem{milnor} J. Milnor, \emph{Morse Theory}, Princeton University Press, 1963. Regular-level and handle-attachment results.
+\bibitem{openai} OpenAI, mathematics research catalogue, accessed December 8, 2026, \url{https://github.com/openai/math}.
+\bibitem{history} OpenAI, release history, including November 24 and December 4 additions, \url{https://github.com/openai/math/blob/main/history.md}.
+\bibitem{overview} OpenAI, catalogue entries 090 and 096 and other families, \url{https://github.com/openai/math/blob/main/overview.tex}.
+\bibitem{mub} OpenAI, \emph{The maximum number of mutually unbiased bases in dimension six}, September 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026}.
+\bibitem{mubscope} OpenAI, formalization scope for family 266; the selected Lean upper bound is weaker than the computer-assisted top-line bound, \url{https://github.com/openai/math/blob/main/lean/docs/266.md}.
+\bibitem{anthropic} Anthropic, \texttt{formal-math}, list of machine-checked Lean projects and toolchain pins, \url{https://github.com/anthropics/formal-math}.
+\bibitem{alpoge} L. Alp\"oge, website, \url{https://alpo.ge/}; announcement of December 7, 2026, linked statements archive \url{https://alpo.ge/statements_only.tar.gz} (not successfully retrieved in this review).
+\bibitem{wire} On The Wire, December 8, 2026, report on Alp\"oge's December 7 announcement and archive inspection, \url{https://onthewire.ai/article/levent-alpoge-says-he-and-an-unnamed-colleague-obtained-the-abc-conjecture-and-m}. Secondary source, used only to describe claims and evidence status.
+\bibitem{rh} A. Lozano-Robledo, \emph{Updates on the claims about the Riemann Hypothesis}, updated December 6, 2026, \url{https://mathandcobb.org/rh-claims/}.
+\bibitem{oriens} ORIENS, December 8, 2026, report on Alp\"oge's announcement and the proposed Stepanov connection, \url{https://ai-oriens.com/en/news/alpoge-claude-abc-conjecture/}. Secondary source; no mathematical theorem is used.
+\bibitem{mehta} D. Mehta, N. Daleo, F. D\"orfler and J. D. Hauenstein, Algebraic geometrization of the Kuramoto model: Equilibria and stability analysis, Chaos (2015), \url{https://doi.org/10.1063/1.4919696}.
+\end{thebibliography}\endgroup
+\end{document}
