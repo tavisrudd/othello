@@ -1,0 +1,102 @@
+{
+ "absgram_10": {
+  "component_sizes": [
+   130
+  ],
+  "degrees": [
+   20
+  ],
+  "laplacian_charpoly_factors": [
+   [
+    "x",
+    1
+   ],
+   [
+    "x - 10",
+    13
+   ],
+   [
+    "x - 20",
+    91
+   ],
+   [
+    "x - 26",
+    25
+   ]
+  ]
+ },
+ "absgram_14": {
+  "component_sizes": [
+   130
+  ],
+  "degrees": [
+   13
+  ],
+  "laplacian_charpoly_factors": [
+   [
+    "x",
+    1
+   ],
+   [
+    "x - 10",
+    26
+   ],
+   [
+    "x - 12",
+    26
+   ],
+   [
+    "x - 13",
+    25
+   ],
+   [
+    "x - 17",
+    26
+   ],
+   [
+    "x**2 - 27*x + 150",
+    13
+   ]
+  ]
+ },
+ "absgram_6": {
+  "component_sizes": [
+   130
+  ],
+  "degrees": [
+   36
+  ],
+  "laplacian_charpoly_factors": [
+   [
+    "x",
+    1
+   ],
+   [
+    "x - 30",
+    26
+   ],
+   [
+    "x - 33",
+    26
+   ],
+   [
+    "x - 35",
+    13
+   ],
+   [
+    "x - 38",
+    26
+   ],
+   [
+    "x - 39",
+    25
+   ],
+   [
+    "x - 48",
+    13
+   ]
+  ]
+ },
+ "bundle": "c1404_k5graph",
+ "schema_version": 1
+}

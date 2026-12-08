@@ -1,0 +1,193 @@
+{
+ "bundle": "c1404_cone_rlct",
+ "chains": 8,
+ "coldest_replica_kernel_dim_census": {
+  "1": 24
+ },
+ "integrability_threshold_d_over_4": 1.0,
+ "ladder": [
+  {
+   "beta": 1.0,
+   "rho_est_mean": 0.0912,
+   "rho_est_sd_over_chains": 0.0001
+  },
+  {
+   "beta": 1.6,
+   "rho_est_mean": 0.1447,
+   "rho_est_sd_over_chains": 0.0002
+  },
+  {
+   "beta": 2.56,
+   "rho_est_mean": 0.2282,
+   "rho_est_sd_over_chains": 0.0002
+  },
+  {
+   "beta": 4.096,
+   "rho_est_mean": 0.3559,
+   "rho_est_sd_over_chains": 0.0002
+  },
+  {
+   "beta": 6.5536,
+   "rho_est_mean": 0.5463,
+   "rho_est_sd_over_chains": 0.0006
+  },
+  {
+   "beta": 10.4858,
+   "rho_est_mean": 0.8145,
+   "rho_est_sd_over_chains": 0.0015
+  },
+  {
+   "beta": 16.7772,
+   "rho_est_mean": 1.157,
+   "rho_est_sd_over_chains": 0.0019
+  },
+  {
+   "beta": 26.8435,
+   "rho_est_mean": 1.5082,
+   "rho_est_sd_over_chains": 0.0028
+  },
+  {
+   "beta": 42.9497,
+   "rho_est_mean": 1.7424,
+   "rho_est_sd_over_chains": 0.0056
+  },
+  {
+   "beta": 68.7195,
+   "rho_est_mean": 1.7691,
+   "rho_est_sd_over_chains": 0.0067
+  },
+  {
+   "beta": 109.951,
+   "rho_est_mean": 1.6705,
+   "rho_est_sd_over_chains": 0.0079
+  },
+  {
+   "beta": 175.922,
+   "rho_est_mean": 1.5915,
+   "rho_est_sd_over_chains": 0.0093
+  },
+  {
+   "beta": 281.475,
+   "rho_est_mean": 1.5525,
+   "rho_est_sd_over_chains": 0.0084
+  },
+  {
+   "beta": 450.36,
+   "rho_est_mean": 1.5299,
+   "rho_est_sd_over_chains": 0.004
+  },
+  {
+   "beta": 720.576,
+   "rho_est_mean": 1.5166,
+   "rho_est_sd_over_chains": 0.0034
+  },
+  {
+   "beta": 1152.92,
+   "rho_est_mean": 1.5066,
+   "rho_est_sd_over_chains": 0.0037
+  },
+  {
+   "beta": 1844.67,
+   "rho_est_mean": 1.5026,
+   "rho_est_sd_over_chains": 0.0064
+  },
+  {
+   "beta": 2951.48,
+   "rho_est_mean": 1.5026,
+   "rho_est_sd_over_chains": 0.006
+  },
+  {
+   "beta": 4722.37,
+   "rho_est_mean": 1.5011,
+   "rho_est_sd_over_chains": 0.0049
+  },
+  {
+   "beta": 7555.79,
+   "rho_est_mean": 1.5001,
+   "rho_est_sd_over_chains": 0.004
+  },
+  {
+   "beta": 12089.3,
+   "rho_est_mean": 1.4981,
+   "rho_est_sd_over_chains": 0.0082
+  },
+  {
+   "beta": 19342.8,
+   "rho_est_mean": 1.5008,
+   "rho_est_sd_over_chains": 0.0055
+  },
+  {
+   "beta": 30948.5,
+   "rho_est_mean": 1.5037,
+   "rho_est_sd_over_chains": 0.004
+  },
+  {
+   "beta": 49517.6,
+   "rho_est_mean": 1.5024,
+   "rho_est_sd_over_chains": 0.0052
+  },
+  {
+   "beta": 79228.2,
+   "rho_est_mean": 1.5043,
+   "rho_est_sd_over_chains": 0.0053
+  },
+  {
+   "beta": 126765.0,
+   "rho_est_mean": 1.5039,
+   "rho_est_sd_over_chains": 0.0089
+  },
+  {
+   "beta": 202824.0,
+   "rho_est_mean": 1.5048,
+   "rho_est_sd_over_chains": 0.0061
+  },
+  {
+   "beta": 324519.0,
+   "rho_est_mean": 1.5005,
+   "rho_est_sd_over_chains": 0.0068
+  },
+  {
+   "beta": 519230.0,
+   "rho_est_mean": 1.4993,
+   "rho_est_sd_over_chains": 0.0081
+  },
+  {
+   "beta": 830767.0,
+   "rho_est_mean": 1.5012,
+   "rho_est_sd_over_chains": 0.0058
+  },
+  {
+   "beta": 1329230.0,
+   "rho_est_mean": 1.5014,
+   "rho_est_sd_over_chains": 0.0058
+  },
+  {
+   "beta": 2126760.0,
+   "rho_est_mean": 1.5026,
+   "rho_est_sd_over_chains": 0.0047
+  },
+  {
+   "beta": 3402820.0,
+   "rho_est_mean": 1.5029,
+   "rho_est_sd_over_chains": 0.0061
+  },
+  {
+   "beta": 5444520.0,
+   "rho_est_mean": 1.5015,
+   "rho_est_sd_over_chains": 0.0058
+  },
+  {
+   "beta": 8711230.0,
+   "rho_est_mean": 1.5033,
+   "rho_est_sd_over_chains": 0.0053
+  }
+ ],
+ "min_swap_acceptance": 0.667,
+ "nr": 2,
+ "order": 10,
+ "p": 3,
+ "role": "labelled Monte Carlo computation; not a proof",
+ "seed": 20261208,
+ "soft_dim_d": 4,
+ "sweeps": 200000
+}

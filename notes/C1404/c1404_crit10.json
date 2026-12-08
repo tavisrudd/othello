@@ -1,0 +1,282 @@
+{
+ "bundle": "c1404_crit10",
+ "census_energy_index_count": [
+  [
+   -11.48414,
+   1,
+   77
+  ],
+  [
+   -11.13181,
+   2,
+   338
+  ],
+  [
+   -11.0,
+   3,
+   163
+  ],
+  [
+   -10.31371,
+   2,
+   317
+  ],
+  [
+   -10.18034,
+   3,
+   674
+  ],
+  [
+   -10.0,
+   4,
+   99
+  ],
+  [
+   -9.0,
+   4,
+   70
+  ],
+  [
+   -7.0,
+   4,
+   90
+  ],
+  [
+   7.0,
+   5,
+   90
+  ],
+  [
+   9.0,
+   5,
+   70
+  ],
+  [
+   10.0,
+   5,
+   92
+  ],
+  [
+   10.18034,
+   6,
+   682
+  ],
+  [
+   10.31371,
+   7,
+   325
+  ],
+  [
+   11.0,
+   6,
+   168
+  ],
+  [
+   11.13181,
+   7,
+   337
+  ],
+  [
+   11.48414,
+   8,
+   79
+  ]
+ ],
+ "local_minima_found_off_ground_locus": 0,
+ "order": 10,
+ "schema_version": 1,
+ "seed": 20261208,
+ "starts": 20000,
+ "unit_test": {
+  "-10.00000": {
+   "all_units": true,
+   "min_polys_of_2cos": {
+    "X - 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X**2 + X - 1": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -111
+    },
+    "X**2 - X - 1": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    }
+   }
+  },
+  "-10.18034": {
+   "all_units": null,
+   "min_polys_of_2cos": {
+    "X**4 + 2*X**3 - X - 1": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X**4 - 2*X**3 + X - 1": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X**4 - 4*X**3 + 2*X**2 + 9*X - 9": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -110
+    },
+    "X**4 - X**3 - 5*X**2 + 7*X - 1": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -112
+    },
+    "unidentified_1": {
+     "monic": null
+    },
+    "unidentified_2": {
+     "monic": null
+    },
+    "unidentified_6": {
+     "monic": null
+    },
+    "unidentified_9": {
+     "monic": null
+    }
+   }
+  },
+  "-10.31371": {
+   "all_units": true,
+   "min_polys_of_2cos": {
+    "X": {
+     "monic": true,
+     "residual_log10": null
+    },
+    "X - 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X**2 + 4*X + 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -108
+    },
+    "X**2 - 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -108
+    }
+   }
+  },
+  "-11.00000": {
+   "all_units": true,
+   "min_polys_of_2cos": {
+    "X + 1": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X + 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X - 1": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X - 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    }
+   }
+  },
+  "-11.13181": {
+   "all_units": false,
+   "min_polys_of_2cos": {
+    "2*X**3 + 12*X**2 + 3*X - 58": {
+     "irreducible": true,
+     "monic": false,
+     "residual_log10": -105
+    },
+    "2*X**3 + 12*X**2 + 51*X - 38": {
+     "irreducible": true,
+     "monic": false,
+     "residual_log10": -104
+    },
+    "X**3 + 6*X**2 + 24*X + 16": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -106
+    },
+    "X**3 - 18*X**2 + 444*X - 568": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -104
+    },
+    "X**3 - 6*X**2 + 24*X - 16": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -105
+    }
+   }
+  },
+  "-11.48414": {
+   "all_units": true,
+   "min_polys_of_2cos": {
+    "X": {
+     "monic": true,
+     "residual_log10": null
+    },
+    "X + 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X - 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X**4 + 8*X**3 + 28*X**2 - 32*X - 64": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -109
+    }
+   }
+  },
+  "-7.00000": {
+   "all_units": true,
+   "min_polys_of_2cos": {
+    "X + 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X - 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    }
+   }
+  },
+  "-9.00000": {
+   "all_units": true,
+   "min_polys_of_2cos": {
+    "X + 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    },
+    "X - 2": {
+     "irreducible": true,
+     "monic": true,
+     "residual_log10": -200
+    }
+   }
+  }
+ }
+}

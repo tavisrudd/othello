@@ -1,0 +1,222 @@
+{
+ "bundle": "c1404_cone_rlct",
+ "chains": 8,
+ "coldest_replica_kernel_dim_census": {
+  "3": 1,
+  "4": 2,
+  "5": 3,
+  "6": 1,
+  "7": 17
+ },
+ "integrability_threshold_d_over_4": 3.0,
+ "ladder": [
+  {
+   "beta": 1.0,
+   "rho_est_mean": 0.0369,
+   "rho_est_sd_over_chains": 0.0
+  },
+  {
+   "beta": 1.6,
+   "rho_est_mean": 0.0589,
+   "rho_est_sd_over_chains": 0.0
+  },
+  {
+   "beta": 2.56,
+   "rho_est_mean": 0.0936,
+   "rho_est_sd_over_chains": 0.0001
+  },
+  {
+   "beta": 4.096,
+   "rho_est_mean": 0.1484,
+   "rho_est_sd_over_chains": 0.0001
+  },
+  {
+   "beta": 6.5536,
+   "rho_est_mean": 0.2341,
+   "rho_est_sd_over_chains": 0.0001
+  },
+  {
+   "beta": 10.4858,
+   "rho_est_mean": 0.366,
+   "rho_est_sd_over_chains": 0.0003
+  },
+  {
+   "beta": 16.7772,
+   "rho_est_mean": 0.5651,
+   "rho_est_sd_over_chains": 0.0004
+  },
+  {
+   "beta": 26.8435,
+   "rho_est_mean": 0.8569,
+   "rho_est_sd_over_chains": 0.0002
+  },
+  {
+   "beta": 42.9497,
+   "rho_est_mean": 1.2656,
+   "rho_est_sd_over_chains": 0.0011
+  },
+  {
+   "beta": 68.7195,
+   "rho_est_mean": 1.8079,
+   "rho_est_sd_over_chains": 0.0016
+  },
+  {
+   "beta": 109.951,
+   "rho_est_mean": 2.479,
+   "rho_est_sd_over_chains": 0.003
+  },
+  {
+   "beta": 175.922,
+   "rho_est_mean": 3.2328,
+   "rho_est_sd_over_chains": 0.0043
+  },
+  {
+   "beta": 281.475,
+   "rho_est_mean": 3.9479,
+   "rho_est_sd_over_chains": 0.0076
+  },
+  {
+   "beta": 450.36,
+   "rho_est_mean": 4.3929,
+   "rho_est_sd_over_chains": 0.0077
+  },
+  {
+   "beta": 720.576,
+   "rho_est_mean": 4.4539,
+   "rho_est_sd_over_chains": 0.0136
+  },
+  {
+   "beta": 1152.92,
+   "rho_est_mean": 4.3433,
+   "rho_est_sd_over_chains": 0.0138
+  },
+  {
+   "beta": 1844.67,
+   "rho_est_mean": 4.2502,
+   "rho_est_sd_over_chains": 0.0099
+  },
+  {
+   "beta": 2951.48,
+   "rho_est_mean": 4.198,
+   "rho_est_sd_over_chains": 0.0102
+  },
+  {
+   "beta": 4722.37,
+   "rho_est_mean": 4.1674,
+   "rho_est_sd_over_chains": 0.0086
+  },
+  {
+   "beta": 7555.79,
+   "rho_est_mean": 4.1373,
+   "rho_est_sd_over_chains": 0.0184
+  },
+  {
+   "beta": 12089.3,
+   "rho_est_mean": 4.1185,
+   "rho_est_sd_over_chains": 0.0124
+  },
+  {
+   "beta": 19342.8,
+   "rho_est_mean": 4.1021,
+   "rho_est_sd_over_chains": 0.0108
+  },
+  {
+   "beta": 30948.5,
+   "rho_est_mean": 4.0879,
+   "rho_est_sd_over_chains": 0.0091
+  },
+  {
+   "beta": 49517.6,
+   "rho_est_mean": 4.0849,
+   "rho_est_sd_over_chains": 0.018
+  },
+  {
+   "beta": 79228.2,
+   "rho_est_mean": 4.0757,
+   "rho_est_sd_over_chains": 0.0202
+  },
+  {
+   "beta": 126765.0,
+   "rho_est_mean": 4.0597,
+   "rho_est_sd_over_chains": 0.013
+  },
+  {
+   "beta": 202824.0,
+   "rho_est_mean": 4.0461,
+   "rho_est_sd_over_chains": 0.0113
+  },
+  {
+   "beta": 324519.0,
+   "rho_est_mean": 4.0307,
+   "rho_est_sd_over_chains": 0.0091
+  },
+  {
+   "beta": 519230.0,
+   "rho_est_mean": 4.0209,
+   "rho_est_sd_over_chains": 0.0113
+  },
+  {
+   "beta": 830767.0,
+   "rho_est_mean": 4.0151,
+   "rho_est_sd_over_chains": 0.016
+  },
+  {
+   "beta": 1329230.0,
+   "rho_est_mean": 4.0139,
+   "rho_est_sd_over_chains": 0.0211
+  },
+  {
+   "beta": 2126760.0,
+   "rho_est_mean": 4.0102,
+   "rho_est_sd_over_chains": 0.0216
+  },
+  {
+   "beta": 3402820.0,
+   "rho_est_mean": 4.0109,
+   "rho_est_sd_over_chains": 0.02
+  },
+  {
+   "beta": 5444520.0,
+   "rho_est_mean": 3.9974,
+   "rho_est_sd_over_chains": 0.0297
+  },
+  {
+   "beta": 8711230.0,
+   "rho_est_mean": 3.9925,
+   "rho_est_sd_over_chains": 0.031
+  },
+  {
+   "beta": 13938000.0,
+   "rho_est_mean": 3.9875,
+   "rho_est_sd_over_chains": 0.0338
+  },
+  {
+   "beta": 22300700.0,
+   "rho_est_mean": 3.9812,
+   "rho_est_sd_over_chains": 0.0326
+  },
+  {
+   "beta": 35681200.0,
+   "rho_est_mean": 3.9752,
+   "rho_est_sd_over_chains": 0.031
+  },
+  {
+   "beta": 57089900.0,
+   "rho_est_mean": 3.9734,
+   "rho_est_sd_over_chains": 0.0357
+  },
+  {
+   "beta": 91343900.0,
+   "rho_est_mean": 3.9763,
+   "rho_est_sd_over_chains": 0.0577
+  }
+ ],
+ "min_swap_acceptance": 0.487,
+ "nr": 2,
+ "order": 26,
+ "p": 5,
+ "role": "labelled Monte Carlo computation; not a proof",
+ "seed": 20261208,
+ "soft_dim_d": 12,
+ "sweeps": 600000
+}
