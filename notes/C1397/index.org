@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1397
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   2026-12-08 Astra dossier intake (consolidated_research_2026-12-08.zip)
 :CREATED_BY: human:tavis
@@ -13,6 +13,11 @@
 :END:
 :LOGBOOK:
 - CARD_PRIORITY (none) → A [2026-12-08 Tue 12:34]
+  User: tavis
+- Card state TODO → STARTED [2026-12-08 Tue 16:03]
+  User: tavis
+- Card state STARTED → DONE [2026-12-08 Tue 16:23]
+  Note: Replayed Packets 06-08 byte-for-byte; folded into sym5-griffiths-exceptional (0bf59a672) and sym5-griffiths-level3 (004a2ff6e) with R4-R6 qualifiers, reproducible bundles, and cold referee revisions
   User: tavis
 :END:
 #+title: C1397 — sym5-griffiths-exceptional & sym5-griffiths-level3: import Packets 06-08 + audit, replay checks, and fold verified descent/sieve results
@@ -43,15 +48,16 @@ Imported Packets 06–08 and red-team audit from =~/Downloads/consolidated_resea
   2. Fold verified global results ($E_0(\mathbb{Q})\cong\mathbb{Z}$, global exclusion of $d=31,93$, $H\le 5\times 10^6$ H1 sieve, corrected Lemma 5.1) into =papers/sym5-griffiths-exceptional/= and =papers/sym5-griffiths-level3/= with exact qualifiers (no overclaiming global H1/H7/H4 closure).
   3. Fresh cold referee read on updated =sym5-griffiths-exceptional= and =sym5-griffiths-level3= before release.
 
-* TODO sym5-griffiths-exceptional & sym5-griffiths-level3: import Packets 06-08 + audit, replay checks, and fold verified descent/sieve results
+* DONE sym5-griffiths-exceptional & sym5-griffiths-level3: import Packets 06-08 + audit, replay checks, and fold verified descent/sieve results
 :PROPERTIES:
 :ID: org:01a25726-2c71-75d8-a07e-15d82e4147da
 :ADDED: [2026-12-08 Tue 12:34]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-08 Tue 16:23] \\
+  User: tavis
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+- Report: [[file:2026-12-08-c1397-descent-intake-and-folding.md][2026-12-08-c1397-descent-intake-and-folding.md]]
+- Commits: =0bf59a672= (=papers/sym5-griffiths-exceptional/=), =004a2ff6e= (=papers/sym5-griffiths-level3/=)
+- All three acceptance gates passed (byte-identical Packet 06–08 replays, folded into both papers with exact R4–R6 qualifiers and reproducible verification bundles, fresh cold referee reads with all major/minor comments resolved and revalidated).

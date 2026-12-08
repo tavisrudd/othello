@@ -83,6 +83,7 @@
 - [2026-12-07 Mon 15:23] [[file:../C1393/index.org][C1393]] — Refereed (Fable + fresh Astra 96e10f2af) and fixed (64eeb760e); T1/T2 strictly subsumed by C1394 bounded-degree cofinite theorem and explicit t_0=49 theorem folded into papers/sym3-griffiths-cofinite (35de0ddc0, mirror 99d4d8e tag v0.1.0).
 - [2026-12-07 Mon 15:23] [[file:../C1394/index.org][C1394]] — Clean bounded-degree cofinite Griffiths theorem proved (09d9f4afa), passed two fresh Astra cold reads + fixes (833db21e2, be445e963, 29919f5cd), unified with C1393 t_0=49 in papers/sym3-griffiths-cofinite (35de0ddc0), exported to ~/src/math-papers/sym3-griffiths-cofinite (99d4d8e, tag v0.1.0), and added to papers/summary (ab82a2563) / math-papers-summary (c9bf31e).
 - [2026-12-07 Mon 15:27] [[file:../C1372/index.org][C1372]] — All five Dec 5 papers revised, verified, exported, tagged, and pushed on Dec 6 (PDFs byte-identical to mirrors): sym3-bst-comparison v0.4.0 (8e8d704), sym5-fano-family v0.9.0 (8edf925), sym5-fano-heights v0.20.0 (2528939), sym5-fano-second-fibre v0.4.0 (ee33560), sym5-griffiths-tower v0.4.0 (0cab4b1).
+- [2026-12-08 Tue 16:23] [[file:../C1397/index.org][C1397]] — Replayed Packets 06-08 byte-for-byte; folded into sym5-griffiths-exceptional (0bf59a672) and sym5-griffiths-level3 (004a2ff6e) with R4-R6 qualifiers, reproducible bundles, and cold referee revisions
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
