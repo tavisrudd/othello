@@ -46,11 +46,13 @@ Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics o
   - =notes/research-reproducibility-conventions.md= (atomic git-visible evidence bundle, canonical `--check` replay, SHA-256 manifest, independent cross-check, exact trust boundaries)
   - =notes/literature-audit-conventions.md= (unconditional read-depth markers on every source, opening full-text count, shared cache SHA-256 keys, multi-graph citation counts via OpenAlex + Crossref + Semantic Scholar, single-home novelty rows in =claim-ledger.md=)
   - =notes/formal-annotation-conventions.md= (evaluate adoption before first release)
-- External-to-othello adaptation map:
-  - Raw intake docs (=strogatz_note.md=, =literature_audit.md=, =audit/=) relocated from =papers/conference-noise-metastability/= to =notes/C1395/intake/= so the paper directory contains mathematics, evidence, and evidence boundaries only.
-  - External scripts (=certificates/*.py=) wrapped by =verification/verify.py --check= under pinned =pyproject.toml= + =uv.lock= (=PYTHONHASHSEED=0= for canonical =verify_orbits.py= output), emitting =verification/certificate.json= and =verification/SHA256SUMS=.
-  - Non-load-bearing diagnostics (=estimate_constant.py= QMC, =explore_order10.py= 1000-start local search) explicitly segregated from the 4 exact algebraic certificates (=check_constants.py=, =verify_degree.py=, =verify_graph.py=, =verify_orbits.py=).
-  - Pinned TeX toolchain (=flake.nix= + =flake.lock= copied verbatim from =papers/=) and =Makefile= (=SOURCE_DATE_EPOCH=1767225600=, =FORCE_SOURCE_DATE=1=).
+- External-to-othello adaptation map (matching sibling =papers/conference-cut-spectra/verification/=):
+  - Raw intake docs (=strogatz_note.md=, =literature_audit.md=, =audit/=) and raw upstream scripts (=certificates/=) relocated to =notes/C1395/intake/= as provenance so =papers/conference-noise-metastability/= contains only repo-standard code, mathematics, and evidence boundaries.
+  - Rewrite all external scripts from scratch into two deterministic exact evidence bundles under =verification/evidence/= (canonical sorted JSON, =--check= mode, zero =PYTHONHASHSEED= hacks, plus independently written =*_replay.py=):
+    1. =ten_mode_metastability.{py,json}= + =ten_mode_metastability_replay.py= (replaces =check_constants.py= ten-mode section: $C^2=9I$, 6 binary eigenstates, 15 cuts, $K_5$ switching, exact quartic $\mathcal Q(u)$, transverse Hessian, arc length, resistance $R$, conductance $g$).
+    2. =six_mode_dodecahedron.{py,json}= + =six_mode_dodecahedron_replay.py= (replaces =verify_graph.py=, =verify_orbits.py=, =verify_degree.py=, and six-mode section of =check_constants.py=: $G(10,2)$ dodecahedron, Laplacian charpoly, 132 equilibria / degree 252 exhaustion, barrier $\Delta$, saddle determinant & prefactor).
+  - Rewrite non-load-bearing numerical diagnostics (=estimate_constant.py=, =explore_order10.py=) as =verification/evidence/numerical_diagnostics.py= (explicitly marked =load_bearing: false=, fixed seeds, excluded from core theorem gate).
+  - Top-level =verification/verify.py --check=, =verification/evidence_manifest.json=, =verification/EVIDENCE.md=, =verification/README.md=, =verification/lint_tex_spacing.py=, =verification/check_manuscript_build.py=, pinned =flake.nix= + =flake.lock=, =pyproject.toml= + =uv.lock=, and =Makefile= (=SOURCE_DATE_EPOCH=1767225600=).
 - Acceptance gate:
   1. =make verify-all= and clean =make manuscript visual= pass with zero errors and byte-reproducible =verification/certificate.json= + =verification/SHA256SUMS=; independent cross-check script verifies the load-bearing matrix, quartic, resistance, and six-mode claims from scratch.
   2. Fresh cold referee report (=notes/C1395/referee-cold-1.md=) completes with all major mathematical defects resolved (specifically: uniform quartic comparison, two-sided capacity lower bound / trace step, mean first-passage initial-law qualifiers, general quartic-junction theorem $d>2$, and six-mode comparison).
@@ -67,10 +69,13 @@ Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics o
 - [X] Import Packet V, visual proof, and noise literature audit into =papers/conference-noise-metastability/= (=f6296f036=).
 - [X] Relocate process/intake docs (=strogatz_note.md=, =literature_audit.md=, =audit/=) to =notes/C1395/intake/=.
 - [X] Copy pinned =papers/flake.nix= + =papers/flake.lock=, add =pyproject.toml= + =uv.lock= + =Makefile=.
-- [X] Wrap external =certificates/*.py= in =verification/verify.py --check= (=PYTHONHASHSEED=0= fixes =verify_orbits.py= Counter order drift); verified =PASS= on all 4 exact certificates + both diagnostics.
 - [X] Confirm clean =pdflatex= build of =main.tex= (12 pp.) and =visual_proof/noise_visual_proof.tex= (4 pp.) under =nix develop ./papers=.
-- [ ] Write independent from-scratch replay script (=verification/independent_replay.py=) cross-checking the core $n=10$ Paley/conference matrix, quartic $\mathcal Q(u)$, angular Hessian, resistance integral $R=16\sqrt{30}/(5\pi^4)$, and $n=6$ dodecahedral spectrum without reusing =certificates/check_constants.py= code; wire into =Makefile= =verify=.
-- [ ] Check figure regeneration (=figures/draw.py=) under pinned =uv= environment and record exact replay in dated verification report (=notes/C1395/2026-12-08-verification-report.md=).
+- [X] Move raw upstream =certificates/= to =notes/C1395/intake/certificates/= and rewrite into repo-standard =verification/evidence/= bundles:
+  - =ten_mode_metastability.{py,json}= + =ten_mode_metastability_replay.py= (stdlib rational replay, zero SymPy)
+  - =six_mode_dodecahedron.{py,json}= + =six_mode_dodecahedron_replay.py= (stdlib Faddeev–LeVerrier replay, zero SymPy)
+  - =numerical_diagnostics.py= (non-load-bearing QMC with singularity subtraction & 1000-start local search)
+- [X] Add top-level =verification/verify.py --check= (hygiene + stdlib replays + manifest), =evidence_manifest.json=, =EVIDENCE.md=, =README.md=, and wire =make verify= / =make verify-sources= / =make verify-diagnostics=.
+- [ ] Add =lint_tex_spacing.py= / =check_manuscript_build.py=, check figure regeneration (=figures/draw.py=), and write dated verification report (=notes/C1395/2026-12-08-verification-report.md=).
 
 * STARTED Phase 2: Cold referee review & mathematical proof audit
 :PROPERTIES:
@@ -78,9 +83,14 @@ Extends =conference-cut-spectra= into noisy Kuramoto phase-oscillator dynamics o
 :ADDED: [2026-12-08 Tue 12:44]
 :END:
 - [X] Dispatch fresh isolated cold referee read on =papers/conference-noise-metastability/main.tex= alone (no =README.md=, =literature_audit.md=, or =DISPOSITION.md=).
-- [ ] Save full journal-style referee report to =notes/C1395/referee-cold-1.md= and triage every Major/Minor finding.
-- [ ] Resolve every mathematical defect or qualifier gap (especially: uniform quartic comparison, two-sided capacity lower bound / trace step, mean first-passage capacitary-start qualifier, general quartic-junction theorem $d>2$, six-mode Eyring–Kramers convention).
-- [ ] If any substantial proof repair is needed, commission a second fresh cold read (Codex =gpt-6-astra= per supervisor handoff) before release.
+- [X] Save full journal-style referee report to =notes/C1395/referee-cold-1.md= (Recommendation: *Minor Revision*; Sections 1–6 verified line-by-line; 4 Major + 9 Minor findings).
+- [ ] Resolve every Major/Minor finding:
+  - M1: Make whole-line-germ condition an explicit hypothesis of Theorem 7.1 (cannot be deduced from quartic homogeneity $q(-x)=q(x)$).
+  - M2: Introduce $V$, $L_{\varepsilon,V}$, $\mathcal D_{\varepsilon,V}$, vertex indices $q_i, H_{f,i}$, and disjoint small-ball regime in Theorem 7.1.
+  - M3: Resolve external order-six dependency in Section 7 (decide: self-contained appendix from Packet III vs conditional framing citing companion).
+  - M4: Strip all draft/process residue (=RESEARCH DRAFT=, =Prepared for Tavis Rudd=, =Editorial recommendation=, =Evidence and scope=, =preceding research packets=, etc.).
+  - m1–m9: All 9 minor fixes (=\dd\operatorname{vol}= vs =V=, =\ker D^2 U(s_i)=, unify =Y=/=Z=, Theorem 3.1/5.1 one-liners, Zenodo DOI =10.5281/zenodo.21766747=).
+- [ ] Commission second fresh cold read (Codex =gpt-6-astra= per supervisor handoff) after revisions before release.
 
 * TODO Phase 3: Literature audit & claim-proof-novelty ledger
 :PROPERTIES:

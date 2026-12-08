@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Canonical verification runner for conference-noise-metastability.
+"""Standard-library verification gate for conference-noise-metastability.
 
-Runs all four exact algebraic/symbolic certificate scripts and records their
-canonical outputs, script SHA-256 digests, and byte counts into
-verification/certificate.json and verification/SHA256SUMS.
-
-Separately runs the two illustrative numerical diagnostics (estimate_constant.py
-and explore_order10.py) only when --include-diagnostics is passed; neither
-diagnostic is load-bearing for any theorem in the manuscript.
+Checks:
+  1. Both exact JSON certificates (`evidence/ten_mode_metastability.json` and
+     `evidence/six_mode_dodecahedron.json`) via their independent stdlib-only
+     replay modules.
+  2. Byte counts and SHA-256 digests of every load-bearing verification file
+     against `verification/evidence_manifest.json`.
+  3. Absence of internal workflow identifiers or host-specific paths in all
+     publication-facing verification files.
 
 Usage:
-  uv run --frozen python verification/verify.py          # regenerate certificate
-  uv run --frozen python verification/verify.py --check  # verify in temp dir without mutating tree
+  python3 verification/verify.py          # write/refresh evidence_manifest.json
+  python3 verification/verify.py --check  # verify without mutating the worktree
 """
 
 from __future__ import annotations
@@ -19,154 +20,101 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 PAPER_ROOT = Path(__file__).resolve().parent.parent
-CERT_DIR = PAPER_ROOT / "certificates"
 VERIF_DIR = PAPER_ROOT / "verification"
-CERT_JSON = VERIF_DIR / "certificate.json"
-SUMS_FILE = VERIF_DIR / "SHA256SUMS"
+EVIDENCE_DIR = VERIF_DIR / "evidence"
+MANIFEST_PATH = VERIF_DIR / "evidence_manifest.json"
 
-EXACT_SCRIPTS = [
-    "check_constants.py",
-    "verify_degree.py",
-    "verify_graph.py",
-    "verify_orbits.py",
+PINNED_FILES = [
+    "verification/EVIDENCE.md",
+    "verification/README.md",
+    "verification/evidence/numerical_diagnostics.py",
+    "verification/evidence/six_mode_dodecahedron.json",
+    "verification/evidence/six_mode_dodecahedron.py",
+    "verification/evidence/six_mode_dodecahedron_replay.py",
+    "verification/evidence/ten_mode_metastability.json",
+    "verification/evidence/ten_mode_metastability.py",
+    "verification/evidence/ten_mode_metastability_replay.py",
+    "verification/verify.py",
 ]
 
-DIAGNOSTIC_SCRIPTS = [
-    "estimate_constant.py",
-    "explore_order10.py",
+REPLAY_SCRIPTS = [
+    EVIDENCE_DIR / "ten_mode_metastability_replay.py",
+    EVIDENCE_DIR / "six_mode_dodecahedron_replay.py",
 ]
 
-
-def sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+FORBIDDEN_PATTERNS = [
+    re.compile(r"\bC13\d{2}\b"),
+    re.compile(r"/home/tavis/"),
+    re.compile(r"~/Downloads/"),
+    re.compile(r"\bPacket [IVX]+\b"),
+]
 
 
 def sha256_file(path: Path) -> str:
-    return sha256_bytes(path.read_bytes())
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run_script(script_name: str) -> dict:
-    script_path = CERT_DIR / script_name
-    raw = script_path.read_bytes()
-    env = {**os.environ, "PYTHONHASHSEED": "0"}
-    proc = subprocess.run(
-        [sys.executable, str(script_path)],
-        cwd=str(CERT_DIR),
-        env=env,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    stdout_lines = proc.stdout.splitlines()
-    return {
-        "bytes": len(raw),
-        "path": f"certificates/{script_name}",
-        "sha256": sha256_bytes(raw),
-        "stdout_lines": stdout_lines,
-        "stdout_sha256": sha256_bytes(proc.stdout.encode("utf-8")),
-    }
+def check_hygiene() -> None:
+    for rel in PINNED_FILES:
+        if rel == "verification/verify.py":
+            continue
+        text = (PAPER_ROOT / rel).read_text(encoding="utf-8")
+        for pat in FORBIDDEN_PATTERNS:
+            if pat.search(text):
+                raise AssertionError(f"Forbidden workflow/host token {pat.pattern!r} found in {rel}")
 
 
-def build_certificate(include_diagnostics: bool = False) -> dict:
-    exact_results = {name: run_script(name) for name in sorted(EXACT_SCRIPTS)}
-    diag_meta = {}
-    for name in sorted(DIAGNOSTIC_SCRIPTS):
-        p = CERT_DIR / name
-        raw = p.read_bytes()
-        entry = {
-            "bytes": len(raw),
-            "load_bearing": False,
-            "path": f"certificates/{name}",
-            "role": "illustrative numerical diagnostic only; no theorem depends on its output",
-            "sha256": sha256_bytes(raw),
-        }
-        if include_diagnostics:
-            res = run_script(name)
-            entry["stdout_lines"] = res["stdout_lines"]
-            entry["stdout_sha256"] = res["stdout_sha256"]
-        diag_meta[name] = entry
+def run_replays() -> None:
+    for script in REPLAY_SCRIPTS:
+        subprocess.run([sys.executable, str(script)], check=True)
 
-    return {
-        "conventions": {
-            "diffusion_generator": "eps * Delta - grad(U) . grad",
-            "measure": "quotient Riemannian volume on T^9 = T^10 / S^1 (unnormalized coupling)",
-            "order_ten_energy_shift": "U = E + 15, E = -1/2 z^* C z, C^2 = 9 I",
-        },
-        "diagnostics": diag_meta,
-        "exact_certificates": exact_results,
+
+def build_manifest() -> bytes:
+    files = {}
+    for rel in sorted(PINNED_FILES):
+        p = PAPER_ROOT / rel
+        if not p.exists():
+            raise FileNotFoundError(f"Missing pinned file: {rel}")
+        files[rel] = {"bytes": p.stat().st_size, "sha256": sha256_file(p)}
+    manifest = {
+        "files": files,
         "paper": "conference-noise-metastability",
         "schema_version": 1,
     }
-
-
-def canonical_json(obj: dict) -> bytes:
-    return (json.dumps(obj, indent=2, sort_keys=True) + "\n").encode("utf-8")
-
-
-def build_sha256sums(cert_bytes: bytes) -> bytes:
-    entries = []
-    for name in sorted(EXACT_SCRIPTS + DIAGNOSTIC_SCRIPTS):
-        p = CERT_DIR / name
-        entries.append((sha256_file(p), f"certificates/{name}"))
-    entries.append((sha256_file(VERIF_DIR / "verify.py"), "verification/verify.py"))
-    entries.append((sha256_bytes(cert_bytes), "verification/certificate.json"))
-    entries.sort(key=lambda item: item[1])
-    return "".join(f"{digest}  {rel}\n" for digest, rel in entries).encode("utf-8")
+    return (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify conference-noise-metastability certificates.")
-    parser.add_argument(
-        "--check",
-        action="store_true",
-        help="Regenerate in a temporary directory and verify byte-equality against tracked artifacts.",
-    )
-    parser.add_argument(
-        "--include-diagnostics",
-        action="store_true",
-        help="Also run non-load-bearing numerical diagnostic scripts (not compared in --check).",
-    )
+    parser = argparse.ArgumentParser(description="Verify conference-noise-metastability evidence package.")
+    parser.add_argument("--check", action="store_true", help="Check manifest and replays without mutating files.")
     args = parser.parse_args()
 
-    cert_obj = build_certificate(include_diagnostics=False)
-    cert_bytes = canonical_json(cert_obj)
-    sums_bytes = build_sha256sums(cert_bytes)
+    check_hygiene()
+    run_replays()
+    payload = build_manifest()
 
     if args.check:
-        with tempfile.TemporaryDirectory(prefix="cnm-verify-") as tmpdir:
-            tmp_cert = Path(tmpdir) / "certificate.json"
-            tmp_sums = Path(tmpdir) / "SHA256SUMS"
-            tmp_cert.write_bytes(cert_bytes)
-            tmp_sums.write_bytes(sums_bytes)
-
-            if not CERT_JSON.exists() or not SUMS_FILE.exists():
-                print("FAIL: tracked verification/certificate.json or verification/SHA256SUMS missing", file=sys.stderr)
+        with tempfile.TemporaryDirectory(prefix="cnm-manifest-") as tmpdir:
+            tmp = Path(tmpdir) / MANIFEST_PATH.name
+            tmp.write_bytes(payload)
+            if not MANIFEST_PATH.exists():
+                print(f"FAIL: missing {MANIFEST_PATH}", file=sys.stderr)
                 return 1
-            if CERT_JSON.read_bytes() != tmp_cert.read_bytes():
-                print("FAIL: verification/certificate.json differs from fresh replay", file=sys.stderr)
+            if MANIFEST_PATH.read_bytes() != tmp.read_bytes():
+                print("FAIL: verification/evidence_manifest.json differs from current files", file=sys.stderr)
                 return 1
-            if SUMS_FILE.read_bytes() != tmp_sums.read_bytes():
-                print("FAIL: verification/SHA256SUMS differs from fresh replay", file=sys.stderr)
-                return 1
-        print(f"PASS: all {len(EXACT_SCRIPTS)} exact certificates and SHA256SUMS match tracked artifacts.")
-    else:
-        VERIF_DIR.mkdir(parents=True, exist_ok=True)
-        CERT_JSON.write_bytes(cert_bytes)
-        SUMS_FILE.write_bytes(sums_bytes)
-        print(f"Wrote {CERT_JSON.relative_to(PAPER_ROOT)} and {SUMS_FILE.relative_to(PAPER_ROOT)}.")
+        print(f"PASS: hygiene, {len(REPLAY_SCRIPTS)} stdlib replays, and evidence_manifest.json verified.")
+        return 0
 
-    if args.include_diagnostics:
-        for name in sorted(DIAGNOSTIC_SCRIPTS):
-            res = run_script(name)
-            print(f"DIAGNOSTIC PASS ({name}): {len(res['stdout_lines'])} lines, sha256={res['stdout_sha256'][:16]}...")
-
+    MANIFEST_PATH.write_bytes(payload)
+    print(f"Wrote {MANIFEST_PATH.relative_to(PAPER_ROOT)} ({len(payload)} bytes).")
     return 0
 
 
