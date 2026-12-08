@@ -1,6 +1,6 @@
 # Hodge atoms as occurrence-indexed marker ledgers
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036390-blue.svg)](https://doi.org/10.5281/zenodo.22036390) · Originally published 2026-11-27 ([10.5281/zenodo.24599861](https://doi.org/10.5281/zenodo.24599861))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036390-blue.svg)](https://doi.org/10.5281/zenodo.22036390) · Originally published 2026-08-21 ([10.5281/zenodo.22036391](https://doi.org/10.5281/zenodo.22036391))
 
 [Download the paper (PDF)](hodge_atom_marker_ledger.pdf)
 

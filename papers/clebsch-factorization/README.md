@@ -1,6 +1,6 @@
 # Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682217-blue.svg)](https://doi.org/10.5281/zenodo.21682217) · Originally published 2026-11-27 ([10.5281/zenodo.24599957](https://doi.org/10.5281/zenodo.24599957))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682217-blue.svg)](https://doi.org/10.5281/zenodo.21682217) · Originally published 2026-07-29 ([10.5281/zenodo.21682218](https://doi.org/10.5281/zenodo.21682218))
 
 **Clebsch portfolio:** part of the five-paper *Clebsch: Rigidity from Sparse
 Shadows* series. Related companions include *Exact Transversal Logical Groups

@@ -2,6 +2,9 @@
 
 <a href="https://doi.org/10.5281/zenodo.21909943"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg?cacheSeconds=3600&amp;v=21909943" alt="DOI: 10.5281/zenodo.21909943"></a> · Originally published 2026-09-11 ([10.5281/zenodo.22702749](https://doi.org/10.5281/zenodo.22702749))
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · Originally published 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
+
+
 ## Primary paper
 
 [**Open the paper (PDF) →**](irrationality_after_one_stabilization.pdf)

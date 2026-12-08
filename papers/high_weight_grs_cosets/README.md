@@ -2,6 +2,9 @@
 
 [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.21682069-blue.svg)](https://doi.org/10.5281/zenodo.21682069) · Originally published 2026-12-06 ([10.5281/zenodo.24884940](https://doi.org/10.5281/zenodo.24884940))
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682069-blue.svg)](https://doi.org/10.5281/zenodo.21682069) · Originally published 2026-07-29 ([10.5281/zenodo.21682070](https://doi.org/10.5281/zenodo.21682070))
+
+
 ## Read the paper
 
 [**Open the archival paper (PDF) →**](high-weight-grs-cosets.pdf)

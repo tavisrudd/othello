@@ -1,6 +1,6 @@
 # Ramification and Integral Products of Divisors on Abelian Varieties
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24785809-blue.svg)](https://doi.org/10.5281/zenodo.24785809) · Originally published 2026-12-06 ([10.5281/zenodo.24884925](https://doi.org/10.5281/zenodo.24884925))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24785809-blue.svg)](https://doi.org/10.5281/zenodo.24785809) · Originally published 2026-12-03 ([10.5281/zenodo.24785810](https://doi.org/10.5281/zenodo.24785810))
 
 Tavis Rudd — December 2026.
 

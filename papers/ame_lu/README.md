@@ -1,6 +1,6 @@
 # Robust Local-Unitary Rigidity of Stabilizer AME States
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21681856-blue.svg)](https://doi.org/10.5281/zenodo.21681856) · Originally published 2026-12-04 ([10.5281/zenodo.24809915](https://doi.org/10.5281/zenodo.24809915))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21681856-blue.svg)](https://doi.org/10.5281/zenodo.21681856) · Originally published 2026-07-29 ([10.5281/zenodo.21681857](https://doi.org/10.5281/zenodo.21681857))
 
 ## Read the paper
 

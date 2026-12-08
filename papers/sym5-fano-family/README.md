@@ -1,6 +1,6 @@
 # Selmer Rank in a Symmetric Fifth-Power Family
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643) · Originally published 2026-12-06 ([10.5281/zenodo.24888660](https://doi.org/10.5281/zenodo.24888660))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643) · Originally published 2026-12-06 ([10.5281/zenodo.24882644](https://doi.org/10.5281/zenodo.24882644))
 
 Tavis Rudd · December 2026
 

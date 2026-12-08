@@ -1,6 +1,6 @@
 # Secant Defects with Prescribed Holes
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682567-blue.svg)](https://doi.org/10.5281/zenodo.21682567) · Originally published 2026-11-27 ([10.5281/zenodo.24599992](https://doi.org/10.5281/zenodo.24599992))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682567-blue.svg)](https://doi.org/10.5281/zenodo.21682567) · Originally published 2026-07-29 ([10.5281/zenodo.21682568](https://doi.org/10.5281/zenodo.21682568))
 
 ## Read the paper
 

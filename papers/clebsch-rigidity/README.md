@@ -1,6 +1,6 @@
 # Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-08-20 ([10.5281/zenodo.22035746](https://doi.org/10.5281/zenodo.22035746))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
 **Clebsch portfolio:** part of the five-paper *Clebsch: Rigidity from Sparse
 Shadows* series. Related companions include *Exact Transversal Logical Groups

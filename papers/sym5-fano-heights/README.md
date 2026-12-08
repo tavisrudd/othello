@@ -1,6 +1,6 @@
 # Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205) · Originally published 2026-12-06 ([10.5281/zenodo.24888501](https://doi.org/10.5281/zenodo.24888501))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205) · Originally published 2026-12-05 ([10.5281/zenodo.24852206](https://doi.org/10.5281/zenodo.24852206))
 
 Tavis Rudd · December 2026
 

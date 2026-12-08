@@ -1,6 +1,6 @@
 # The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24770027-blue.svg)](https://doi.org/10.5281/zenodo.24770027) · Originally published 2026-12-03 ([10.5281/zenodo.24801002](https://doi.org/10.5281/zenodo.24801002))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24770027-blue.svg)](https://doi.org/10.5281/zenodo.24770027) · Originally published 2026-12-03 ([10.5281/zenodo.24770028](https://doi.org/10.5281/zenodo.24770028))
 
 Tavis Rudd — December 2026.
 

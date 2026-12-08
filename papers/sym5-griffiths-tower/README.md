@@ -1,6 +1,6 @@
 # Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193) · Originally published 2026-12-06 ([10.5281/zenodo.24888529](https://doi.org/10.5281/zenodo.24888529))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193) · Originally published 2026-12-06 ([10.5281/zenodo.24886194](https://doi.org/10.5281/zenodo.24886194))
 
 Tavis Rudd · December 2026
 

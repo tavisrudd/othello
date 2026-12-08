@@ -1,6 +1,6 @@
 # Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21783970-blue.svg)](https://doi.org/10.5281/zenodo.21783970) · Originally published 2026-11-27 ([10.5281/zenodo.24599819](https://doi.org/10.5281/zenodo.24599819))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21783970-blue.svg)](https://doi.org/10.5281/zenodo.21783970) · Originally published 2026-08-04 ([10.5281/zenodo.21783971](https://doi.org/10.5281/zenodo.21783971))
 
 [Read the paper (PDF).](passant_code_q13.pdf)
 

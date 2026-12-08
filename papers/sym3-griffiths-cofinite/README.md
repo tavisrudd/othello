@@ -2,7 +2,7 @@
 
 Tavis Rudd · December 2026
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24956772-blue.svg)](https://doi.org/10.5281/zenodo.24956772) · Originally published 2026-12-07 ([10.5281/zenodo.24956929](https://doi.org/10.5281/zenodo.24956929))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24956772-blue.svg)](https://doi.org/10.5281/zenodo.24956772) · Originally published 2026-12-07 ([10.5281/zenodo.24956773](https://doi.org/10.5281/zenodo.24956773))
 
 [Manuscript (PDF)](sym3_griffiths_cofinite.pdf) · [TeX source](sym3_griffiths_cofinite.tex) · [Verification guide](verification/README.md)
 

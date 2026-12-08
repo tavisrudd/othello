@@ -1,6 +1,6 @@
 # A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886219-blue.svg)](https://doi.org/10.5281/zenodo.24886219) · Originally published 2026-12-06 ([10.5281/zenodo.24888472](https://doi.org/10.5281/zenodo.24888472))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886219-blue.svg)](https://doi.org/10.5281/zenodo.24886219) · Originally published 2026-12-06 ([10.5281/zenodo.24886220](https://doi.org/10.5281/zenodo.24886220))
 
 Tavis Rudd · December 2026
 

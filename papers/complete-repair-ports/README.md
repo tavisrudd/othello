@@ -1,6 +1,6 @@
 # Exact Compositional Transfer of Bounded Linear Recovery
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903) · Originally published 2026-11-27 ([10.5281/zenodo.24599929](https://doi.org/10.5281/zenodo.24599929))
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903) · Originally published 2026-08-22 ([10.5281/zenodo.22051904](https://doi.org/10.5281/zenodo.22051904))
 
 ## Read the paper
 
