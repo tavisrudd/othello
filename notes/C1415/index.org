@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1415
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   User request: triage /home/tavis/Downloads/strogatz-connections-packet.zip and conference-noise-revision-packet (1).zip
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-09 Wed 12:33]
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+- Card state STARTED → DONE [2026-12-09 Wed 16:26]
+  Note: Revision packet: no delta (identical to C1407 intake); MSK already cited plus contrast sentence; Strogatz packet triaged: thermal and structural-balance notes no-go, MSK clause applied to chordal via C1414
   Agent: opus-5.5-medium
   Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
 :END:
@@ -103,10 +107,15 @@ which C1407 integrated; MSK (2009) was already cited by C1407 (3582e1574). One
 clarifying sentence (edge signs vs phases) goes into the paper via C1412. Report:
 =notes/C1415/2026-12-09-noise-delta.md=; Strogatz packet staged at =notes/C1415/intake/=.
 
-* TODO Triage Strogatz MSK (2009) attribution and thermal inverse-inference track
+* DONE Triage Strogatz MSK (2009) attribution and thermal inverse-inference track
 :PROPERTIES:
 :ID: org:01a25c36-9308-72d9-bc56-47153b535d0b
 :ADDED: [2026-12-09 Wed 12:10]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 16:26] \\
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
 :END:
 
 Verify the P0 Marvel--Strogatz--Kleinberg (2009) citation placement for
@@ -134,3 +143,9 @@ Notes (2026-12-09): report =notes/C1415/2026-12-09-strogatz-triage.md=.
   replays OK.
 - Order-26: hand note 02 to C1414. C1403 duplicates C1404 (suggest merge).
   GKZ20 is NOT COVERED at full text, and C1414's packet cites it circularly.
+
+Result (2026-12-09): =notes/C1415/2026-12-09-strogatz-triage.md= (1691ee8bb). MSK 2009 verified;
+thermal inverse-inference note and structural-balance linearization note: no-go (pre-empted;
+extraction pass run). MSK clause for chordal-conference-reconstruction applied via C1414. Proposed,
+not allocated: "Universal linearization of structural-balance gradient flows at regular-two-graph
+equilibria".

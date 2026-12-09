@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1418
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Cold referee read 2026-12-09 (notes/C1414/cold-referee-report.md) recommended major revision
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-09 Wed 14:07]
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+- Card state STARTED → DONE [2026-12-09 Wed 16:26]
+  Note: chordal-conference-reconstruction rewritten, cold-read, repaired, retitled; v0.5.0 exported and pushed; deferred minors listed on the card
   Agent: opus-5.5-medium
   Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
 :END:
@@ -33,17 +37,28 @@ chordal-conference-reconstruction major revision: self-contained, Segre-cubic pe
 :ADDED: [2026-12-09 Wed 13:31]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+- Allowed paths: =papers/chordal-conference-reconstruction/=, =papers/summary/=, =notes/C1418/=.
+- Gate: make check green, cold read triaged, export gates per notes/export-and-mirror-conventions.md.
 
-* TODO chordal-conference-reconstruction major revision: self-contained, Segre-cubic pencil, main theorem at its true strength, upgrades
+* DONE chordal-conference-reconstruction major revision: self-contained, Segre-cubic pencil, main theorem at its true strength, upgrades
 :PROPERTIES:
 :ID: org:01a25c81-43a2-7775-8779-0a5f450a40b4
 :ADDED: [2026-12-09 Wed 13:31]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 16:26] \\
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Rewrite the paper per notes/C1418/revision-plan.md as amended by fable-plan-review.md; cold read; repair; export.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Result (2026-12-09): rewrite 99bab601f/43e2ffc01/c6adb36fc; cold read notes/C1418/cold-referee-report.md
+(accept after moderate revision); repairs f93dffd8b..194af19ef (triage notes/C1418/cold-read-triage.md);
+retitled "Golden Frame Determinants of the Icosahedral Pencil" (1c411d286). Exported and pushed as
+v0.5.0 (mirror a4c0921). Deferred: minors 6, 9, 10, 13 (Klein location, now known from C1421/C1422),
+14 and the M notation reuse; series READMEs/codas/clebsch-cubic-phase citation still carry the old
+title (Tavis: update after the capstone decision, C1420 series-map pass).

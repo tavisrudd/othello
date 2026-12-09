@@ -13,6 +13,8 @@
 - [2026-11-26 Thu 21:47] [[file:../C1229/index.org][C1229]] — Audit errors fixed (1c16c5e83), fingerprint refreshed (499488407); mirror synced 7d3e40c via C1241
 - [2026-11-26 Thu 21:47] [[file:../C1238/index.org][C1238]] — lean-certificates migrated (af94be708); builds, axioms clean, verify_evidence PASS; lean-certificates excluded from q13 export by repositories.toml
 - [2026-11-26 Thu 21:57] [[file:../C1241/index.org][C1241]] — Export residue scrubbed (fb3971824), q13 gate name (d4b518e11); 3 mirrors synced; sparse-shadow golden-contract path-only change signed off by user 2026-11-26
+- [2026-12-09 Wed 16:26] [[file:../C1418/index.org][C1418]] — chordal-conference-reconstruction rewritten, cold-read, repaired, retitled; v0.5.0 exported and pushed; deferred minors listed on the card
+- [2026-12-09 Wed 16:26] [[file:../C1421/index.org][C1421]] — Scoping: same A5 pencil across Clebsch, cubic-threefold and Sym5 papers; conditional go on the pencil paper (C1422)
 * COMMENT meta
 :PROPERTIES:
 :LANE: clebsch

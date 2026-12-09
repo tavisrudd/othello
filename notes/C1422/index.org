@@ -64,9 +64,7 @@ no-go with a novelty-extraction pass.
 :ADDED: [2026-12-09 Wed 15:38]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Work gates 1-5 of Context in order; stop on a failed gate.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
@@ -87,3 +85,23 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
     11 is "type A2" in Debarre-Laface-Roulleau versus length 11 in C1421 check 6; Hartlieb
     Lemma 5.5 places the C3 x S5 cubic in the A5 family.
   - No novelty-extraction pass triggered; proceed to gate 2.
+
+Progress (2026-12-09, session end):
+- Gate 1 PASSED (46af8d783, =notes/C1422/gate1-priority.md=): Theorem A stated as expected in
+  Ballard-Duncan-Zhang Rem. 5.6, not proved; X0(3)/CM picture not found (IJ ~ E^5 and Klein/Fermat
+  CM curves are in print: Hartlieb, Roulleau); Pfaffian-sheet link not found. Gaps: Cheltsov-Shramov
+  full text, Adler 1978, MathSciNet. Tensions: DLR's A2 vs our length-11 Klein-at-11 scheme;
+  Hartlieb Lemma 5.5 vs CTZ.
+- Link checks (cbae68674, =link-checks.md=): Klein-at-11 = Clebsch hexagon (classical in
+  substance, remark only, 522239e85); Sym5 detector families t in sqrt(-d)Q; level-three branch
+  set over z = -243 and J1(5)-siblings; Hermitian holonomy: no link.
+- Transfer study (b81cffd2d, =transfer-study.md=) and ej/tt addendum (6676fab7a): Pfaffian map
+  branches exactly at chordal (t^2 = 9/5) and five-A2 (t^2 = -1/3) members (numerical 1e-8);
+  gate 3 looks like "no"; discriminant curve y^2 = (5t^2-9)(3t^2+1), j = 71^3/2160, equal to
+  j_root at z = -80/3; F4-heart CM criterion (test z = 27 prediction, disc -48); [[32,5,2]]_p
+  pencil-gate code (triviality check needed); Barth-Nieto count is HSvGvS 2001.
+- Gate 2 (Theorem A exact proof) was IN FLIGHT at session end (Fable sub-agent ac1efa30d81d88b4a;
+  partial output untracked in =notes/C1422/theorem-a/=). Next session: check for its commit
+  "C1422: gate 2"; if absent, recover its trace with =asg +show agent-ac1efa30d81d88b4a= (bounded)
+  and resume or restart gate 2 with the branch-point and asymmetry inputs above.
+
