@@ -1,0 +1,30 @@
+COMP flat0 1 1 u2-u3,u1-u3
+COMP flat1 1 1 u2-u3,u1-u3
+COMP flat2 1 1 u2-u3,u1-u3
+COMP flat3 1 1 u2,u1
+COMP flat4 1 1 u3,u1
+COMP flat5 1 1 u2-u3,u1-u3
+COMP flat6 1 1 u2-u3,u1-u3
+COMP flat7 1 1 u2,u1
+COMP flat8 1 1 u3,u1
+COMP flat9 1 1 u2-u3,u1-u3
+COMP flat10 1 1 u3,u2
+COMP flat11 1 1 u3,u2
+COMP flat12 1 1 u3,u2
+COMP flat13 1 1 u3,u2
+COMP flat14 1 1 u2-u3,u1-u3
+COMP flat15 1 1 u2,u1
+COMP flat16 1 1 u2,u1
+COMP flat17 1 1 u2-u3,u1-u3
+COMP flat18 1 1 u2-u3,u1-u3
+COMP flat19 1 1 u2-u3,u1-u3
+COMP hex0 1 4 u3^2+3*u1*u4+2*u2*u4+2*u4^2,u2*u3-u2*u4+u3*u4+u4^2,3*u1*u3-9*u1*u4-2*u2*u4-2*u3*u4-6*u4^2,u2^2-3*u1*u4-2*u3*u4-u4^2,3*u1*u2+9*u1*u4+5*u2*u4+2*u3*u4+3*u4^2,3*u1^2+3*u1*u4-2*u2*u4+2*u3*u4+2*u4^2
+COMP hex1 1 4 u3^2+3*u1*u4+2*u2*u4+2*u4^2,u2*u3-u2*u4+u3*u4+u4^2,3*u1*u3-9*u1*u4-2*u2*u4-2*u3*u4-6*u4^2,u2^2-3*u1*u4-2*u3*u4-u4^2,3*u1*u2+9*u1*u4+5*u2*u4+2*u3*u4+3*u4^2,3*u1^2+3*u1*u4-2*u2*u4+2*u3*u4+2*u4^2
+COMP hex2 1 4 4*u3^2-3*u1*u4-4*u2*u4-10*u3*u4+2*u4^2,u2*u3-u3^2+4*u3*u4-2*u4^2,3*u1*u3+2*u2*u4+3*u3*u4,4*u2^2+9*u1*u4+12*u2*u4+6*u3*u4+6*u4^2,u1*u2-u3*u4,3*u1^2+3*u1*u4+2*u4^2
+COMP hex3 1 4 3*u3^2+6*u1*u4+3*u2*u4+2*u4^2,u2*u3+u1*u4+u3*u4,3*u1*u3-6*u1*u4-2*u2*u4-4*u3*u4,3*u2^2+3*u2*u4+2*u4^2,3*u1*u2-2*u3*u4,9*u1^2+6*u1*u4+12*u3*u4-4*u4^2
+COMP hex4 1 4 2*u3^2+3*u3*u4+3*u4^2,2*u2*u3+3*u1*u4+3*u2*u4,u1*u3-u2*u4,2*u2^2-4*u2*u4-u3*u4+u4^2,3*u1*u2-6*u1*u4-u3*u4-3*u4^2,3*u1^2+6*u1*u4+4*u2*u4+2*u3*u4+2*u4^2
+COMP hex5 1 4 3*u3^2-6*u1*u4-3*u2*u4-6*u3*u4-u4^2,u2*u3+u1*u4+u3*u4,3*u1*u3+u2*u4+4*u3*u4-u4^2,3*u2^2+3*u2*u4+2*u4^2,3*u1*u2-2*u3*u4,9*u1^2+12*u1*u4+3*u2*u4+5*u4^2
+
+real	0m0.236s
+user	0m0.103s
+sys	0m0.035s
