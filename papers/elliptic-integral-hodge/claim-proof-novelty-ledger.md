@@ -511,7 +511,7 @@ in the adjacent `.sha256` manifests on 2026-12-02.
 - v1 proof route. Structural: rows A2 to A7 in sequence.
 - v2 target route. Same four-lemma chain, with all six free slots in A5.
   Lean target: A3 first (pure linear algebra over a valuation ring).
-- Computational supplement. None load-bearing. Worked examples:
+- Computational supplement. No proof uses it. Worked examples:
   `notes/C1311/free-row-generation.gp` with
   `notes/C1311/free-row-generation.json`
   (`b44482a52173bff8767c418215a012bbebc66df23824d1f4607d21b1be2d8395`),
