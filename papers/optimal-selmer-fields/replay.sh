@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Replay of the finite group and capacity cross-checks in manuscript.tex.
+# Replay of the finite group and capacity cross-checks in optimal_selmer_fields.tex.
 # Checks SHA256SUMS, reruns verify_optimal.py in a temporary directory, and compares outputs byte for byte.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"

@@ -59,3 +59,12 @@ Red-team audit (=notes/C1397/intake/research_redteam_audit/REDTEAM.md=) identifi
 - Report: [[file:2026-12-08-c1398-optimal-selmer-fields.md][2026-12-08-c1398-optimal-selmer-fields.md]]
 - Literature audit: [[file:2026-12-08-c1398-literature-audit.md][2026-12-08-c1398-literature-audit.md]]
 - All three acceptance gates passed (byte-identical `verify_optimal.py` replay and zero-warning PDF build, explicit R3 scope qualifiers, literature audit, cold referee review with all 11 comments resolved, `papers/style-guide.md` + verbatim mandatory blocks + `papers/papers-index.md` entry).
+- Style-guide item-by-item check (first release round, 2026-12-08):
+  - *Stylistic model & governing principles:* PASS — leads with exact theorem in Section 1, calm tone, no throat-clearing or hype, clear trust boundary.
+  - *Layered exposition:* PASS — concrete depth-3 examples in Table 1, unconditional group theory separated cleanly from conditional Selmer corollaries.
+  - *Introductions, abstracts, README math, DOI hygiene:* PASS — `"We prove..."` abstract and identical-substance README lede; GitHub-safe math (`\mathbf Z`, braced scripts); no pre-deposit DOI badge/disclaimer.
+  - *Theorem and proof architecture:* PASS — semantic labels (`thm:general`, `cor:galois`, `lem:stabilizer`, `lem:capacity`, `thm:formula`, `cor:rank`, `cor:asym`, `thm:pair`), `\eqref` displays, explicit hypotheses.
+  - *Computational and formal evidence:* PASS — Section 6 distinguishes proofs in text from finite cross-checks (`verify_optimal.py`, `replay.sh`, `SHA256SUMS`); no formalization claimed.
+  - *AI assistance disclosure & no process details:* PASS — verbatim disclosure in both TeX and README; zero process/draft words; `LICENSE` (CC BY 4.0) and `.zenodo.json` present.
+  - *Literature, novelty, tone, terminology, notation:* PASS — no priority claim for general permutation-group optimization; title case; `\date{December 2026}`; consistent notation.
+  - *Figures, tables, sentence discipline, revision protocol:* PASS — Tables 1–2 support conclusions directly; zero LaTeX warnings/overfulls; cold referee read completed and revised.

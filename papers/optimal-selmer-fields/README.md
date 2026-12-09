@@ -2,7 +2,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](manuscript.pdf) · [TeX source](manuscript.tex) · [Verification script](verify_optimal.py)
+[Manuscript (PDF)](optimal_selmer_fields.pdf) · [TeX source](optimal_selmer_fields.tex) · [Verification script](verify_optimal.py)
 
 **We prove that for a full signed-permutation Galois representation with coordinate permutation group $`H`$, the minimum extension degree over the base number field realizing at least $`r`$ invariant dimensions is $`2^r`$ times the least index of a pointwise stabilizer of $`r`$ coordinates in $`H`$, attained by the compositum of $`r`$ signed coordinate fields.**
 

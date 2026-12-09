@@ -1,4 +1,4 @@
-SOURCE := manuscript
+SOURCE := optimal_selmer_fields
 PDFLATEX ?= pdflatex
 
 .PHONY: all manuscript check clean
