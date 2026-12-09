@@ -553,7 +553,7 @@ coherent and incoherent 4-sets is KNOWN via Gillespie Prop. 4.1. The general ide
 
 Purpose: verify sources added to the manuscript for the binary-forms remark, the singular-members
 proposition and the social-balance aside. No novelty verdict changes; ledger rows N1–N3 stand.
-Of the eight sources below, five were read at full text or partial, one at partial (Pinardin–Zhang
+Of the eight sources below, two were read at full text, four in part (one a Pinardin–Zhang
 re-check), and two could not be accessed and are **not cited**.
 
 | Source | Read depth | Access | Used for |
