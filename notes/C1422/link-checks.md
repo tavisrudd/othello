@@ -156,3 +156,14 @@ line s + (3/√5)(c_S − (1−ρ)c_oct)."
 | L3 | Discriminant of the chordal-sibling cubic is −□ (quadratic resolvent ℚ(i)) | unexplained; not pursued                                                     |
 | L4 | Octahedral (syntheme) structure of Hermitian order-6 conference matrices | numerical; exact proof or literature check (Et-Taoui) not done                  |
 | L5 | M8 of C1421 (176c2 at z = −11 and Klein both single out 11)      | unchanged: 176c2's base values are not special points; no link found                     |
+
+## Coordinator note (2026-12-09): novelty classification of check 1
+
+Check 1 (Klein's member reduces at √−11 to the chordal cubic over 𝔽₁₁, whose quartic carries the
+Clebsch hexagon) is classical in substance: A₅ ⊂ PSL₂(11) on the twelve points of P¹(𝔽₁₁)
+(Galois; Klein; Kostant 1995), Klein's cubic threefold and its PSL₂(11) symmetry (Klein 1879;
+Adler 1978), the A₅-restriction placing it in the pencil (cited in Paper V), its bad reduction at
+11, and Edge's construction of the hexagon. The explicit reduction-to-chordal statement and the
+constant 2/15 are at most routine consequences. Use: an attributed remark in the dictionary
+section and expository material for THREADS.md and the series coda; not a claimed result. The
+paper's novelty rests on Theorem A (gate 2) and, if not in print, the X₀(3)/CM description (gate 4).
