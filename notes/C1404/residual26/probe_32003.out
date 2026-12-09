@@ -1,0 +1,4 @@
+rc=124
+   ? cannot open poly.lib    ? error occurred in or before probe_32003.sing line 3: `;return();` HILBPOLY 4,0,20 QUADGEN_EQ 0 QDIM 3 QMULT 20 real	60m0.293s user	59m44.578s sys	0m3.938s
+
+[exited with code 0]
