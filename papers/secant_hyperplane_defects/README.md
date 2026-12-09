@@ -86,7 +86,7 @@ for what the scan does and does not establish.
 ## AI assistance
 
 This project was developed with extensive assistance from OpenAI Codex and
-Anthropic Claude in proof exploration, literature research, exact computation,
+Anthropic Claude. Under the author's direction, the systems assisted with proof exploration, literature research, exact computation,
 adversarial review, and drafting. The author checked the arguments,
 computations, code, and cited sources, reviewed and edited all AI-assisted
 material, and assumes responsibility for all content.
