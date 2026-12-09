@@ -1,0 +1,516 @@
+% ---------------------------------------------------------------------------
+% C1411 draft: lemmas for Section 8 (sec:poincare) of
+% papers/conference-noise-metastability/body.tex.
+% Fragment only; uses the manuscript's macros (\dd, \D, \Q, \R, \M, \dvol, \E).
+% Insertion points and the list of replaced passages are in sec8-lemmas-notes.md.
+% New labels: lem:neumann, lem:cap-geometry, lem:cap-measure, lem:fibre,
+% lem:core, lem:horn, lem:exterior, lem:slice, lem:tube-limit, lem:trace,
+% lem:profile; equations eq:s8-*.  No formal annotations (\coverage, \uses,
+% \imports) are attached yet.
+% ---------------------------------------------------------------------------
+
+% ===========================================================================
+% BLOCK 1.  Insert after the paragraph defining \widetilde A_i^\delta,
+%           \mu_i^{\varepsilon,\delta}, Z_i^{\varepsilon,\delta}, and before
+%           Theorem thm:poincare.
+% ===========================================================================
+
+\paragraph{Standing conventions.}
+Fix a vertex and drop its index. The \emph{junction data} are the restriction of $U$ to the coordinate neighbourhood of the vertex, the numbers $d$, $f$, $\delta_f$, $c_1$ of this section, and $\sup|V|$, $\sup|DV|$, $\sup|D^2V|$. The letter $\kappa$ denotes a constant in $[1,\infty)$ that depends only on the junction data and on the constants $\delta_0,\alpha,c_2,c_3,R_0$ fixed in Lemmas~\ref{lem:cap-geometry} and~\ref{lem:exterior}; its value may change from one occurrence to the next, and it never depends on $\varepsilon$, $\delta$, $r$, $\omega$, $x$, or on the function being estimated. We write
+\[
+ \Xi=U_{\rm eff}-q,\qquad \Phi(x,Y)=U(x+y(x)+Y)-U_{\rm eff}(x),\qquad \widetilde V(x,Y)=V(x+y(x)+Y),
+\]
+and $\tilde\psi(x,Y)=\psi(x+y(x)+Y)$ for a function $\psi$ on $\widetilde A^\delta$. On $B^d_\delta(0)$ we use the unnormalized measure $\nu_\varepsilon(\dd x)=e^{-U_{\rm eff}(x)/\varepsilon}\dd x$, so that $\tilde\nu_\varepsilon=\nu_\varepsilon/\nu_\varepsilon(B^d_\delta(0))$. The hypotheses of Theorem~\ref{thm:general} give the following facts on a ball $B^d_{\delta_0}(0)$, after decreasing $\delta_0\le1$.
+\begin{itemize}
+ \item[(J1)] $\Xi$ is smooth and its Taylor polynomial of degree four at $0$ vanishes, so $|D^j\Xi(x)|\le\kappa|x|^{5-j}$ for $j=0,1,2,3$.
+ \item[(J2)] $U_{\rm eff}\ge0$. On $\mathcal L$ we have $y=0$, $U_{\rm eff}=0$ and $\nabla U_{\rm eff}=0$: each point of an incident arc minimizes $U$, so it is the unique local critical point in the fast variable, and it minimizes $U_{\rm eff}$. The same holds for $q$, hence $\Xi=0$ and $\nabla\Xi=0$ on $\mathcal L$. Because the kernel and the fast block are orthogonal eigenspaces of $D^2U$ at the vertex, $Dy(0)=0$, and we take $\delta_0$ so small that $|Dy|\le1$. Consequently
+ \begin{equation}\label{eq:s8-shear}
+  |\nabla_x\tilde\psi|^2+|\nabla_Y\tilde\psi|^2\le3\,|\nabla\psi|^2 .
+ \end{equation}
+ \item[(J3)] $\Phi(x,0)=0$, $\nabla_Y\Phi(x,0)=0$ and $c_1I_f\le D^2_{YY}\Phi(x,Y)\le\kappa I_f$ for $|x|\le\delta_0$, $|Y|\le\delta_f$. Hence $\tfrac12c_1|Y|^2\le\Phi(x,Y)\le\tfrac12\kappa|Y|^2$, and, since $\nabla_x\Phi(x,0)=0$ and $\nabla_Y\nabla_x\Phi(x,0)=0$ for every $x$, also $|\nabla_x\Phi(x,Y)|\le\kappa|Y|^2$.
+\end{itemize}
+
+Three classical inputs are used. The first is the curvature criterion of Bakry and \'Emery~\cite{bakryemery} in the form valid on a convex domain with Neumann boundary condition; we state the version used and recall its proof, because the boundary term is the point at which convexity enters.
+
+\begin{lemma}[Neumann Poincar\'e inequality on a convex domain]\label{lem:neumann}
+Let $(N^m,\mathsf g)$ be a Riemannian manifold and $\Omega\subset N^m$ a connected, relatively compact open set with smooth boundary whose second fundamental form $\mathrm{II}(X,X)=\langle\nabla_X\nu,X\rangle$ with respect to the outward unit normal $\nu$ is nonnegative. Let $W$ be smooth on a neighbourhood of $\overline\Omega$ and suppose that
+\[
+ \operatorname{Ric}+\operatorname{Hess}W\ge\varrho\,\mathsf g\quad\text{on }\Omega
+\]
+for some $\varrho>0$. Then the probability measure $\mu\propto e^{-W}\dvol_{\mathsf g}$ on $\Omega$ satisfies
+\begin{equation}\label{eq:s8-neumann}
+ \operatorname{Var}_\mu(\phi)\le\frac1\varrho\int_\Omega|\nabla\phi|^2\dd\mu\qquad\text{for all }\phi\in H^1(\Omega).
+\end{equation}
+The hypotheses on $\Omega$ hold for a Euclidean ball, and for a geodesic ball of radius $\alpha<\pi/2$ in the unit sphere $S^{d-1}$, where $\mathrm{II}=\cot\alpha\;\mathsf g|_{\partial\Omega}$.
+\end{lemma}
+\begin{proof}
+Put $L_W=\Delta-\langle\nabla W,\nabla\,\cdot\,\rangle$. Since $\overline\Omega$ is compact with smooth boundary and $e^{-W}$ is bounded above and below, the embedding $H^1(\Omega)\subset L^2(\mu)$ is compact, and the best constant in \eqref{eq:s8-neumann} is $1/\lambda_1$, where $\lambda_1>0$ is the first nonzero eigenvalue of $-L_W$ with Neumann boundary condition. By elliptic regularity an eigenfunction $\phi$ for $\lambda_1$ is smooth on $\overline\Omega$ and satisfies $\partial_\nu\phi=0$. The weighted Bochner identity reads
+\[
+ \tfrac12L_W|\nabla\phi|^2=|\operatorname{Hess}\phi|^2+\langle\nabla\phi,\nabla L_W\phi\rangle+(\operatorname{Ric}+\operatorname{Hess}W)(\nabla\phi,\nabla\phi).
+\]
+Integrate over $\Omega$ against $e^{-W}\dvol_{\mathsf g}$. The left side becomes $\tfrac12\int_{\partial\Omega}\partial_\nu|\nabla\phi|^2e^{-W}\dd\sigma$. Because $\nabla\phi$ is tangent to $\partial\Omega$, differentiating $\langle\nabla\phi,\nu\rangle=0$ along $\nabla\phi$ gives $\tfrac12\partial_\nu|\nabla\phi|^2=\operatorname{Hess}\phi(\nabla\phi,\nu)=-\mathrm{II}(\nabla\phi,\nabla\phi)\le0$. On the right side, $\int\langle\nabla\phi,\nabla L_W\phi\rangle e^{-W}=-\int(L_W\phi)^2e^{-W}$, with no boundary term since $\partial_\nu\phi=0$. Therefore
+\[
+ \int_\Omega(L_W\phi)^2e^{-W}\ge\int_\Omega(\operatorname{Ric}+\operatorname{Hess}W)(\nabla\phi,\nabla\phi)\,e^{-W}\ge\varrho\int_\Omega|\nabla\phi|^2e^{-W}.
+\]
+With $-L_W\phi=\lambda_1\phi$ and $\int|\nabla\phi|^2e^{-W}=\lambda_1\int\phi^2e^{-W}$ this reads $\lambda_1^2\ge\varrho\lambda_1$, so $\lambda_1\ge\varrho$.
+\end{proof}
+
+The second input is the bounded-perturbation principle of Holley and Stroock~\cite{holleystroock}, used only in the following elementary form. If $\mu_1,\mu_2$ are finite measures on the same space with $a\,\mu_1\le\mu_2\le b\,\mu_1$ for constants $0<a\le b$, and $\int|\phi-m|^2\dd\mu_1\le P\int|\nabla\phi|^2\dd\mu_1$ where $m$ is the $\mu_1$-mean of $\phi$, then
+\begin{equation}\label{eq:s8-hs}
+ \int|\phi-m'|^2\dd\mu_2\le\int|\phi-m|^2\dd\mu_2\le\frac ba\,P\int|\nabla\phi|^2\dd\mu_2,
+\end{equation}
+where $m'$ is the $\mu_2$-mean. The third is Muckenhoupt's weighted Hardy inequality~\cite{muckenhoupt}: if $\rho_1,\rho_2$ are positive continuous weights on $[a,b]$ and $\phi$ is absolutely continuous on $[a,b]$, then
+\begin{equation}\label{eq:s8-hardy}
+ \int_a^b|\phi(r)-\phi(a)|^2\rho_1(r)\dd r\le4B_H\int_a^b|\phi'(r)|^2\rho_2(r)\dd r,\qquad
+ B_H=\sup_{a<r<b}\Bigl(\int_r^b\rho_1\Bigr)\Bigl(\int_a^r\frac1{\rho_2}\Bigr).
+\end{equation}
+
+\begin{lemma}[Cap geometry]\label{lem:cap-geometry}
+Let $\omega_k\in S^{d-1}$, with $k$ in a finite index set, be the null directions of $q$ (two for each line of $\mathcal L$), and let $\theta_k(\omega)$ be the geodesic distance from $\omega$ to $\omega_k$. There exist $\delta_0\in(0,1]$, $\alpha\in(0,\pi/4]$ and $c_2,c_3>0$, depending only on the junction data, such that the closed geodesic balls $\mathcal C_k=\{\theta_k\le\alpha\}$ are pairwise disjoint and, for all $0<r\le\delta_0$:
+\begin{enumerate}
+ \item[(i)] $c_2r^4\,g_{S^{d-1}}\le\operatorname{Hess}_{S^{d-1}}\bigl(U_{\rm eff}(r\,\cdot)\bigr)\le\kappa r^4\,g_{S^{d-1}}$ on $\mathcal C_k$;
+ \item[(ii)] $\tfrac12c_2r^4\theta_k(\omega)^2\le U_{\rm eff}(r\omega)\le\kappa r^4\theta_k(\omega)^2$ for $\omega\in\mathcal C_k$;
+ \item[(iii)] $|\partial_rU_{\rm eff}(r\omega)|\le\kappa r^3\theta_k(\omega)^2$ for $\omega\in\mathcal C_k$;
+ \item[(iv)] $\partial_rU_{\rm eff}(r\omega)\ge c_3r^3$ for $\omega\in S^{d-1}\setminus\bigcup_k\mathcal C_k$;
+ \item[(v)] $U_{\rm eff}(r\omega)\le\kappa r^4$ for all $\omega\in S^{d-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a smooth function $F$ on $\R^d$, a point $\omega\in S^{d-1}$ and a tangent vector $v\perp\omega$, the Hessian of the restriction $F|_{S^{d-1}}$ is
+\begin{equation}\label{eq:s8-sphess}
+ \operatorname{Hess}_{S^{d-1}}(F|_{S^{d-1}})(\omega)[v,v]=D^2F(\omega)[v,v]-\langle\nabla F(\omega),\omega\rangle|v|^2 .
+\end{equation}
+Apply this to $F(z)=U_{\rm eff}(rz)=r^4q(z)+\Xi(rz)$. By hypothesis~(b) of Theorem~\ref{thm:general} the form $\operatorname{Hess}_{S^{d-1}}(q|_{S^{d-1}})(\omega_k)$ is positive definite for every $k$; let $4c_2$ be the least of its eigenvalues over $k$. By continuity there is $\alpha\in(0,\pi/4]$ such that the balls $\mathcal C_k$ are disjoint and $\operatorname{Hess}_{S^{d-1}}(q|_{S^{d-1}})\ge2c_2\,g_{S^{d-1}}$ on each $\mathcal C_k$. For the remainder, \eqref{eq:s8-sphess} and (J1) give
+\[
+ \bigl|\operatorname{Hess}_{S^{d-1}}\bigl(\Xi(r\,\cdot)\bigr)(\omega)[v,v]\bigr|
+ \le r^2|D^2\Xi(r\omega)||v|^2+r|\nabla\Xi(r\omega)||v|^2\le\kappa r^5|v|^2 .
+\]
+Decreasing $\delta_0$ so that $\kappa\delta_0\le c_2$ gives the lower bound in (i); the upper bound follows from the same two displays. For (ii), $\omega\mapsto U_{\rm eff}(r\omega)$ and its spherical gradient vanish at $\omega_k$ by (J2); integrating (i) twice along the minimizing geodesic from $\omega_k$ to $\omega$, which stays in $\mathcal C_k$, gives both bounds.
+
+For (iii), $\partial_rq(r\omega)=4r^3q(\omega)$ and $q(\omega)\le\kappa\theta_k(\omega)^2$ by (ii) applied to $q$ at $r=1$. For the remainder consider the Euler derivative $\mathsf e(x)=x\cdot\nabla\Xi(x)$, so that $\mathsf e(r\omega)=r\,\partial_r\Xi(r\omega)$. By (J2), $\nabla\Xi$ vanishes identically on each line of $\mathcal L$ near $0$; differentiating along the line, $D^2\Xi(x)x=0$ for $x\in\mathcal L$. Hence $\mathsf e=0$ and $\nabla\mathsf e=\nabla\Xi+D^2\Xi\,x=0$ on $\mathcal L$, while $|D^2\mathsf e(x)|\le2|D^2\Xi(x)|+|x||D^3\Xi(x)|\le\kappa|x|^3$ by (J1). Let $x=r\omega$ with $\omega\in\mathcal C_k$ and let $x_0=r\cos\theta_k(\omega)\,\omega_k$ be the nearest point of the line through $\omega_k$. Then $|x-x_0|=r\sin\theta_k(\omega)$ and the segment from $x_0$ to $x$ lies in $\{|z|\le r\}$, so Taylor's formula gives $|\mathsf e(x)|\le\tfrac12\kappa r^3\cdot r^2\theta_k(\omega)^2$, that is, $|\partial_r\Xi(r\omega)|\le\kappa r^4\theta_k(\omega)^2$.
+
+For (iv), $q$ is continuous and positive on the compact set $S^{d-1}\setminus\bigcup_k\operatorname{int}\mathcal C_k$, so $q\ge c_3/2$ there for some $c_3>0$. Then $\partial_rU_{\rm eff}(r\omega)\ge2c_3r^3-\kappa r^4\ge c_3r^3$ after decreasing $\delta_0$ once more. Part (v) follows from $q(\omega)\le\kappa$ and (J1).
+\end{proof}
+
+\begin{lemma}[Cap measures]\label{lem:cap-measure}
+For $0<r\le\delta_0$ let $\mu_{r,k}(\dd\omega)\propto e^{-U_{\rm eff}(r\omega)/\varepsilon}\dd\omega$ be the probability measure on $\mathcal C_k$, and put $\beta=r^4/\varepsilon$. If $\beta\ge1$, then:
+\begin{enumerate}
+ \item[(i)] $\operatorname{Var}_{\mu_{r,k}}(\phi)\le\dfrac{\varepsilon}{c_2r^4}\displaystyle\int_{\mathcal C_k}|\nabla_{S^{d-1}}\phi|^2\dd\mu_{r,k}$ for all $\phi\in H^1(\mathcal C_k)$;
+ \item[(ii)] $\kappa^{-1}\beta^{-(d-1)/2}\le\displaystyle\int_{\mathcal C_k}e^{-U_{\rm eff}(r\omega)/\varepsilon}\dd\omega\le\kappa\,\beta^{-(d-1)/2}$;
+ \item[(iii)] $\displaystyle\int_{\mathcal C_k}\theta_k^4\dd\mu_{r,k}\le\kappa\,\beta^{-2}$;
+ \item[(iv)] $\displaystyle\int_{\mathcal C_k}\Bigl|\frac{\partial_rU_{\rm eff}(r\omega)}{\varepsilon}\Bigr|^2\mu_{r,k}(\dd\omega)\le\frac{\kappa}{r^2}$; in particular $\operatorname{Var}_{\mu_{r,k}}(\partial_r\log\mu_{r,k})\le\kappa/r^2$, where $\partial_r\log\mu_{r,k}$ denotes the $r$-derivative of the logarithm of the density of $\mu_{r,k}$ with respect to $\dd\omega$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Apply Lemma~\ref{lem:neumann} on $\Omega=\operatorname{int}\mathcal C_k\subset S^{d-1}$ with $W(\omega)=U_{\rm eff}(r\omega)/\varepsilon$. The ball has radius $\alpha<\pi/2$, $\operatorname{Ric}_{S^{d-1}}=(d-2)g_{S^{d-1}}\ge0$, and $\operatorname{Hess}W\ge(c_2r^4/\varepsilon)g_{S^{d-1}}$ by Lemma~\ref{lem:cap-geometry}(i).
+
+(ii), (iii) In geodesic polar coordinates about $\omega_k$, $\dd\omega=\sin^{d-2}\theta\,\dd\theta\,\dd\sigma$ with $\sigma\in S^{d-2}$, and $(2\theta/\pi)^{d-2}\le\sin^{d-2}\theta\le\theta^{d-2}$ on $[0,\alpha]$. By Lemma~\ref{lem:cap-geometry}(ii), for $j\ge0$,
+\[
+ \int_{\mathcal C_k}\theta_k^{\,j}e^{-U_{\rm eff}(r\omega)/\varepsilon}\dd\omega
+ \le|S^{d-2}|\int_0^\infty\theta^{j+d-2}e^{-c_2\beta\theta^2/2}\dd\theta=\kappa_j\,\beta^{-(j+d-1)/2},
+\]
+with $\kappa_j$ depending only on $j,d,c_2$, and, substituting $\theta=\beta^{-1/2}t$ and using $\beta\ge1$,
+\[
+ \int_{\mathcal C_k}e^{-U_{\rm eff}(r\omega)/\varepsilon}\dd\omega
+ \ge|S^{d-2}|\Bigl(\frac2\pi\Bigr)^{d-2}\beta^{-(d-1)/2}\int_0^{\alpha}t^{d-2}e^{-\kappa t^2}\dd t .
+\]
+These give (ii), and the quotient of the case $j=4$ by the lower bound gives (iii).
+
+(iv) By Lemma~\ref{lem:cap-geometry}(iii) and part (iii), the integral is at most $\kappa r^6\varepsilon^{-2}\int\theta_k^4\dd\mu_{r,k}\le\kappa r^6\varepsilon^{-2}\beta^{-2}=\kappa r^{-2}$. The density of $\mu_{r,k}$ is $e^{-U_{\rm eff}(r\omega)/\varepsilon}$ divided by a function of $r$ alone, so $\partial_r\log\mu_{r,k}$ differs from $-\partial_rU_{\rm eff}(r\omega)/\varepsilon$ by a constant on $\mathcal C_k$, and a variance is at most a second moment.
+\end{proof}
+
+\begin{lemma}[Fibre reduction]\label{lem:fibre}
+For $|x|\le\delta_0$ let $\mu_x(\dd Y)\propto e^{-\Phi(x,Y)/\varepsilon-\widetilde V(x,Y)}\mathbf 1_{|Y|\le\delta_f}\dd Y$ and $\zeta_\varepsilon(x)=\int_{|Y|\le\delta_f}e^{-\Phi(x,Y)/\varepsilon-\widetilde V(x,Y)}\dd Y$. There is $\varepsilon_1>0$ depending only on the junction data such that for $0<\varepsilon\le\varepsilon_1$ and $|x|\le\delta_0$:
+\begin{enumerate}
+ \item[(i)] $\operatorname{Var}_{\mu_x}(\phi)\le\dfrac{2\varepsilon}{c_1}\displaystyle\int|\nabla_Y\phi|^2\dd\mu_x$ for all $\phi\in H^1(B^f_{\delta_f})$;
+ \item[(ii)] $\kappa^{-1}\varepsilon^{f/2}\le\zeta_\varepsilon(x)\le\kappa\,\varepsilon^{f/2}$; we write $\kappa_1$ for a bound on $\sup\zeta_\varepsilon/\inf\zeta_\varepsilon$ over $B^d_{\delta_0}(0)$;
+ \item[(iii)] $\int|Y|^2\dd\mu_x\le\kappa\varepsilon$, $\int|Y|^4\dd\mu_x\le\kappa\varepsilon^2$, and $|\nabla\log\zeta_\varepsilon(x)|\le\kappa$;
+ \item[(iv)] for $\psi\in H^1(\widetilde A^\delta)$, $\delta\le\delta_0$, the fibre average $\bar\psi(x)=\int\tilde\psi(x,Y)\,\mu_x(\dd Y)$ belongs to $H^1(B^d_\delta(0))$ and, for almost every $x$,
+ \begin{equation}\label{eq:s8-fibre-grad}
+  |\nabla\bar\psi(x)|^2\le2\int|\nabla_x\tilde\psi|^2\dd\mu_x+\kappa\,\varepsilon\int|\nabla_Y\tilde\psi|^2\dd\mu_x .
+ \end{equation}
+\end{enumerate}
+Consequently, if $P>0$ is such that $\int|u-\tilde\nu_\varepsilon(u)|^2\dd\nu_\varepsilon\le P\int|\nabla u|^2\dd\nu_\varepsilon$ for all $u\in H^1(B^d_\delta(0))$, then for all $\psi\in H^1(\widetilde A^\delta)$
+\begin{equation}\label{eq:s8-reduction}
+ \operatorname{Var}_{\mu^{\varepsilon,\delta}}(\psi)\le3\max\Bigl(2\kappa_1P,\ \frac{2\varepsilon}{c_1}+\kappa\,\kappa_1\,\varepsilon P\Bigr)\int_{\widetilde A^\delta}|\nabla\psi|^2\dd\mu^{\varepsilon,\delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+(i) By (J3), $\operatorname{Hess}_Y(\Phi/\varepsilon+\widetilde V)\ge(c_1/\varepsilon-\sup|D^2V|)I_f\ge(c_1/2\varepsilon)I_f$ once $\varepsilon\le c_1/(2\sup|D^2V|)$. Apply Lemma~\ref{lem:neumann} on the Euclidean ball $B^f_{\delta_f}$.
+
+(ii), (iii) By (J3), $\zeta_\varepsilon(x)\le e^{\sup|V|}\int_{\R^f}e^{-c_1|Y|^2/2\varepsilon}\dd Y=\kappa\varepsilon^{f/2}$ and $\zeta_\varepsilon(x)\ge e^{-\sup|V|}\int_{|Y|\le\delta_f}e^{-\kappa|Y|^2/2\varepsilon}\dd Y\ge\kappa^{-1}\varepsilon^{f/2}$ for $\varepsilon\le\delta_f^2$. The same two bounds give $\int|Y|^{j}\dd\mu_x\le\kappa\varepsilon^{-f/2}\int_{\R^f}|Y|^je^{-c_1|Y|^2/2\varepsilon}\dd Y=\kappa\varepsilon^{j/2}$ for $j=2,4$. Differentiating under the integral, $\nabla\log\zeta_\varepsilon(x)=-\int(\nabla_x\Phi/\varepsilon+\nabla_x\widetilde V)\dd\mu_x$, and $|\nabla_x\Phi|\le\kappa|Y|^2$ by (J3), so $|\nabla\log\zeta_\varepsilon|\le\kappa\varepsilon^{-1}\int|Y|^2\dd\mu_x+\kappa\le\kappa$.
+
+(iv) Let $\psi$ be smooth on $\widetilde A^\delta$. Since the ball $B^f_{\delta_f}$ does not depend on $x$,
+\[
+ \nabla\bar\psi(x)=\int\nabla_x\tilde\psi\dd\mu_x-\operatorname{Cov}_{\mu_x}\bigl(\tilde\psi,\,G\bigr),\qquad G(x,Y)=\frac{\nabla_x\Phi(x,Y)}{\varepsilon}+\nabla_x\widetilde V(x,Y)-\nabla_x\widetilde V(x,0),
+\]
+where subtracting the $Y$-independent vector $\nabla_x\widetilde V(x,0)$ does not change the covariance. By (J3) and (iii), $\int|G|^2\dd\mu_x\le2\kappa\varepsilon^{-2}\int|Y|^4\dd\mu_x+2\kappa\int|Y|^2\dd\mu_x\le\kappa$. By Cauchy--Schwarz and (i), $|\operatorname{Cov}_{\mu_x}(\tilde\psi,G)|^2\le\operatorname{Var}_{\mu_x}(\tilde\psi)\int|G|^2\dd\mu_x\le\kappa\varepsilon\int|\nabla_Y\tilde\psi|^2\dd\mu_x$, which gives \eqref{eq:s8-fibre-grad}. For fixed $\varepsilon$ all weights are bounded above and below, so both sides of \eqref{eq:s8-fibre-grad}, integrated in $x$, are continuous in the $H^1(\widetilde A^\delta)$ norm, and the general case follows by density of smooth functions.
+
+For \eqref{eq:s8-reduction}, the shear has Jacobian $1$ and $U(x+y(x)+Y)=U_{\rm eff}(x)+\Phi(x,Y)$, so under $\mu^{\varepsilon,\delta}$ the law of $x$ is $\hat m(\dd x)\propto\zeta_\varepsilon(x)\,\nu_\varepsilon(\dd x)$ and the conditional law of $Y$ given $x$ is $\mu_x$. The law of total variance and (i) give
+\[
+ \operatorname{Var}_{\mu^{\varepsilon,\delta}}(\psi)=\int\operatorname{Var}_{\mu_x}(\tilde\psi)\,\hat m(\dd x)+\operatorname{Var}_{\hat m}(\bar\psi)
+ \le\frac{2\varepsilon}{c_1}\int|\nabla_Y\tilde\psi|^2\dd\mu^{\varepsilon,\delta}+\operatorname{Var}_{\hat m}(\bar\psi).
+\]
+By (ii) and \eqref{eq:s8-hs}, $\operatorname{Var}_{\hat m}(\bar\psi)\le\kappa_1P\int|\nabla\bar\psi|^2\dd\hat m$. Insert \eqref{eq:s8-fibre-grad} and then \eqref{eq:s8-shear}.
+\end{proof}
+
+In \eqref{eq:s8-reduction} the fibre variance enters with the factor $2\varepsilon/c_1$ and no factor $\delta^2$. This is the place in Step~1 where a relation between $\varepsilon$ and $\delta$ is needed: with $P=\kappa\delta^2$, the right side of \eqref{eq:s8-reduction} is at most $\kappa\delta^2\int|\nabla\psi|^2\dd\mu^{\varepsilon,\delta}$ provided $\varepsilon\le\delta^2$ and $\varepsilon\le\varepsilon_1$. Both follow from $\varepsilon\le c_0\delta^4$, $\delta\le\delta_0\le1$ once $c_0\le\min(1,\varepsilon_1)$.
+
+\begin{lemma}[Core]\label{lem:core}
+Let $R_0\ge1$, $r_0=R_0\varepsilon^{1/4}$ and $2r_0\le\delta\le\delta_0$, and let $\Omega_0=\{|x|\le2r_0\}$. For every $u\in H^1(\Omega_0)$ with $\nu_\varepsilon$-mean $m_0$ on $\Omega_0$,
+\[
+ \int_{\Omega_0}|u-m_0|^2\dd\nu_\varepsilon\le\kappa\,\varepsilon^{1/2}\int_{\Omega_0}|\nabla u|^2\dd\nu_\varepsilon,
+\]
+and $\kappa^{-1}\varepsilon^{d/4}\le\nu_\varepsilon(\Omega_0)\le\kappa\,\varepsilon^{d/4}$.
+\end{lemma}
+\begin{proof}
+Rescale $x=\varepsilon^{1/4}X$, which maps $\Omega_0$ to $\{|X|\le2R_0\}$ and multiplies the ratio of the two sides by $\varepsilon^{1/2}$. By Lemma~\ref{lem:neumann} with $W(X)=\tfrac12|X|^2$, the Gaussian weight on the ball $\{|X|\le2R_0\}$ has Poincar\'e constant at most $1$. By Lemma~\ref{lem:cap-geometry}(v), $0\le U_{\rm eff}(\varepsilon^{1/4}X)/\varepsilon\le\kappa(2R_0)^4$ on this ball, and $0\le\tfrac12|X|^2\le2R_0^2$, so the two weights differ by a factor between $e^{-\kappa(2R_0)^4}$ and $e^{2R_0^2}$; apply \eqref{eq:s8-hs}. The same bounds on the weight give the mass estimate.
+\end{proof}
+
+\begin{lemma}[Polar horn]\label{lem:horn}
+Let $R_0\ge1$, $r_0=R_0\varepsilon^{1/4}$, $r_0<\delta\le\delta_0$, and $\Omega_k=\{r\omega:r\in[r_0,\delta],\ \omega\in\mathcal C_k\}$. Let $\rho_k(r)=r^{d-1}\int_{\mathcal C_k}e^{-U_{\rm eff}(r\omega)/\varepsilon}\dd\omega$, so that $\nu_\varepsilon|_{\Omega_k}=\rho_k(r)\dd r\,\mu_{r,k}(\dd\omega)$ in polar coordinates. Then, for $r\in[r_0,\delta]$,
+\begin{equation}\label{eq:s8-rho}
+ \kappa^{-1}\varepsilon^{(d-1)/2}r^{-(d-1)}\le\rho_k(r)\le\kappa\,\varepsilon^{(d-1)/2}r^{-(d-1)},
+\end{equation}
+and for every $u\in H^1(\Omega_k)$ the cap average $\bar u_k(r)=\int_{\mathcal C_k}u(r\omega)\,\mu_{r,k}(\dd\omega)$ is absolutely continuous on $[r_0,\delta]$ with
+\begin{equation}\label{eq:s8-horn-deriv}
+ |\bar u_k'(r)|^2\le2\int_{\mathcal C_k}|\partial_ru|^2\dd\mu_{r,k}+\frac{\kappa\,\varepsilon}{r^4}\int_{\mathcal C_k}\frac1{r^2}|\nabla_{S^{d-1}}u|^2\dd\mu_{r,k}
+ \le\kappa\int_{\mathcal C_k}|\nabla u|^2\dd\mu_{r,k}
+\end{equation}
+for almost every $r$. If $d>2$ and $m_k$ denotes the $\nu_\varepsilon$-mean of $u$ on $\Omega_k$, then
+\begin{equation}\label{eq:s8-horn-poincare}
+ \int_{\Omega_k}|u-m_k|^2\dd\nu_\varepsilon\le\kappa\,\delta^2\int_{\Omega_k}|\nabla u|^2\dd\nu_\varepsilon .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $[r_0,\delta]$ we have $\beta=r^4/\varepsilon\ge R_0^4\ge1$, so Lemma~\ref{lem:cap-measure} applies, and \eqref{eq:s8-rho} is Lemma~\ref{lem:cap-measure}(ii) multiplied by $r^{d-1}$. Let $u$ be smooth on $\Omega_k$. Because $\mathcal C_k$ does not depend on $r$,
+\[
+ \bar u_k'(r)=\int_{\mathcal C_k}\partial_ru\,\dd\mu_{r,k}-\operatorname{Cov}_{\mu_{r,k}}\Bigl(u(r\,\cdot),\frac{\partial_rU_{\rm eff}(r\,\cdot)}{\varepsilon}\Bigr).
+\]
+By Cauchy--Schwarz and Lemma~\ref{lem:cap-measure}(i),(iv), the squared covariance is at most
+\[
+ \frac{\varepsilon}{c_2r^4}\int_{\mathcal C_k}|\nabla_{S^{d-1}}u|^2\dd\mu_{r,k}\cdot\frac{\kappa}{r^2}
+ =\frac{\kappa\,\varepsilon}{r^4}\int_{\mathcal C_k}\frac1{r^2}|\nabla_{S^{d-1}}u|^2\dd\mu_{r,k},
+\]
+which gives the first inequality in \eqref{eq:s8-horn-deriv}; the second uses $|\nabla u|^2=|\partial_ru|^2+r^{-2}|\nabla_{S^{d-1}}u|^2$ and $\varepsilon/r^4\le R_0^{-4}\le1$. The case $u\in H^1(\Omega_k)$ follows by density, as in Lemma~\ref{lem:fibre}(iv).
+
+For \eqref{eq:s8-horn-poincare}, the law of total variance on $\Omega_k$ and Lemma~\ref{lem:cap-measure}(i) give
+\[
+ \int_{\Omega_k}|u-m_k|^2\dd\nu_\varepsilon
+ \le\int_{r_0}^\delta\frac{\varepsilon}{c_2r^2}\int_{\mathcal C_k}\frac1{r^2}|\nabla_{S^{d-1}}u|^2\dd\mu_{r,k}\,\rho_k(r)\dd r
+ +\int_{r_0}^\delta|\bar u_k(r)-\bar u_k(r_0)|^2\rho_k(r)\dd r .
+\]
+In the first term $\varepsilon/r^2=(\varepsilon/r^4)r^2\le\delta^2$. For the second apply \eqref{eq:s8-hardy} with $\rho_1=\rho_2=\rho_k$ on $[r_0,\delta]$. By \eqref{eq:s8-rho} and $d>2$,
+\[
+ B_H\le\kappa\sup_{r_0<r<\delta}\Bigl(\int_r^\delta s^{-(d-1)}\dd s\Bigr)\Bigl(\int_{r_0}^rs^{d-1}\dd s\Bigr)
+ \le\kappa\sup_r\frac{r^{2-d}}{d-2}\cdot\frac{r^d}{d}\le\frac{\kappa\,\delta^2}{d(d-2)},
+\]
+and the factors $\varepsilon^{\pm(d-1)/2}$ cancel. With \eqref{eq:s8-horn-deriv} this bounds the second term by $\kappa\delta^2\int_{\Omega_k}|\nabla u|^2\dd\nu_\varepsilon$.
+\end{proof}
+
+\begin{lemma}[Off-horn exterior]\label{lem:exterior}
+Fix $R_0\ge1$ with $R_0^4\ge2(d+2)/c_3$, let $r_0=R_0\varepsilon^{1/4}$ and $2r_0\le\delta\le\delta_0$, and put
+\[
+ \Omega_{\rm ext}=\Bigl\{r\omega:r\in[r_0,\delta],\ \omega\in S^{d-1}\setminus\textstyle\bigcup_k\mathcal C_k\Bigr\},\qquad
+ \Omega_{\rm ext}'=\Omega_{\rm ext}\cap\{|x|\ge2r_0\}.
+\]
+For every $u\in H^1(B^d_\delta(0))$ and every $m\in\R$,
+\begin{equation}\label{eq:s8-ext}
+ \int_{\Omega_{\rm ext}'}|u-m|^2\dd\nu_\varepsilon
+ \le\frac{32\,\varepsilon^{1/2}}{c_3^2R_0^6}\int_{\Omega_{\rm ext}}|\partial_ru|^2\dd\nu_\varepsilon
+ +\frac{2^{d-2}}{c_3R_0^4}\int_{\Omega_{\rm ext}\cap\Omega_0}|u-m|^2\dd\nu_\varepsilon .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By density it suffices to treat $u$ smooth on $\overline{B^d_\delta(0)}$. Fix $\omega\in S^{d-1}\setminus\bigcup_k\mathcal C_k$ and write $\chi(s)=U_{\rm eff}(s\omega)/\varepsilon$ and $w_\omega(s)=s^{d-1}e^{-\chi(s)}$. By Lemma~\ref{lem:cap-geometry}(iv) and the choice of $R_0$, for $s\in[r_0,\delta]$,
+\[
+ \chi'(s)\ge\frac{c_3s^3}{\varepsilon}\qquad\text{and}\qquad\frac{c_3s^3}{\varepsilon}=\frac{c_3s^4}{\varepsilon}\cdot\frac1s\ge\frac{2(d+2)}s .
+\]
+Hence $\chi'-(d+2)/s\ge\chi'/2$ and $\chi'-(d-4)/s\ge\chi'/2$, and therefore
+\[
+ \frac{\dd}{\dd s}\bigl(s^{-d-2}e^{\chi(s)}\bigr)\ge\frac{c_3}{2\varepsilon}\,\frac1{w_\omega(s)},\qquad
+ -\frac{\dd}{\dd s}\bigl(s^{d-4}e^{-\chi(s)}\bigr)\ge\frac{c_3}{2\varepsilon}\,w_\omega(s).
+\]
+Integrating, for $r_0\le t\le r\le\delta$,
+\begin{equation}\label{eq:s8-tails}
+ \int_r^\delta w_\omega(s)\dd s\le\frac{2\varepsilon}{c_3}r^{d-4}e^{-\chi(r)},\qquad
+ \int_t^r\frac{\dd s}{w_\omega(s)}\le\frac{2\varepsilon}{c_3}r^{-d-2}e^{\chi(r)} .
+\end{equation}
+The product, which bounds the constant $B_H$ of \eqref{eq:s8-hardy} on $[t,\delta]$, is at most $4\varepsilon^2c_3^{-2}r^{-6}\le4\varepsilon^2c_3^{-2}r_0^{-6}=4\varepsilon^{1/2}c_3^{-2}R_0^{-6}$. Thus \eqref{eq:s8-hardy} on $[t,\delta]$ with $\rho_1=\rho_2=w_\omega$ gives, for every anchor $t\in[r_0,2r_0]$,
+\[
+ \int_{2r_0}^\delta|u(r\omega)-u(t\omega)|^2w_\omega(r)\dd r\le\frac{16\,\varepsilon^{1/2}}{c_3^2R_0^6}\int_{r_0}^\delta|\partial_ru(r\omega)|^2w_\omega(r)\dd r .
+\]
+Write $|u(r\omega)-m|^2\le2|u(r\omega)-u(t\omega)|^2+2|u(t\omega)-m|^2$ and average over $t\in[r_0,2r_0]$ with respect to the probability density $w_\omega(t)/\int_{r_0}^{2r_0}w_\omega$:
+\[
+ \int_{2r_0}^\delta|u(r\omega)-m|^2w_\omega(r)\dd r
+ \le\frac{32\,\varepsilon^{1/2}}{c_3^2R_0^6}\int_{r_0}^\delta|\partial_ru(r\omega)|^2w_\omega(r)\dd r
+ +2\,\frac{\int_{2r_0}^\delta w_\omega}{\int_{r_0}^{2r_0}w_\omega}\int_{r_0}^{2r_0}|u(t\omega)-m|^2w_\omega(t)\dd t .
+\]
+Since $\chi$ is increasing, $w_\omega(s)\ge r_0^{d-1}e^{-\chi(2r_0)}$ on $[r_0,2r_0]$, so $\int_{r_0}^{2r_0}w_\omega\ge r_0^de^{-\chi(2r_0)}$, while the first bound in \eqref{eq:s8-tails} at $r=2r_0$ gives $\int_{2r_0}^\delta w_\omega\le(2\varepsilon/c_3)(2r_0)^{d-4}e^{-\chi(2r_0)}$. The quotient is at most $2^{d-3}\varepsilon/(c_3r_0^4)=2^{d-3}/(c_3R_0^4)$. Integrating the last display over $\omega\in S^{d-1}\setminus\bigcup_k\mathcal C_k$ gives \eqref{eq:s8-ext}, because $\nu_\varepsilon=w_\omega(r)\dd r\dd\omega$ in polar coordinates.
+\end{proof}
+
+% ===========================================================================
+% BLOCK 2.  Replaces the present proof of Theorem thm:poincare.
+% ===========================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:poincare}]
+Fix $\delta_0,\alpha,c_2,c_3$ as in Lemma~\ref{lem:cap-geometry}, $R_0$ as in Lemma~\ref{lem:exterior}, $\varepsilon_1$ as in Lemma~\ref{lem:fibre}, and
+\[
+ c_0=\min\bigl((4R_0)^{-4},\,\varepsilon_1,\,1\bigr).
+\]
+Let $\delta\in(0,\delta_0]$ and $\varepsilon\in(0,c_0\delta^4]$. Then $r_0=R_0\varepsilon^{1/4}\le\delta/4$, $\varepsilon\le\varepsilon_1$, $\varepsilon\le\delta^2$, and $\varepsilon^{1/2}\le\delta^2$. The ball $B^d_\delta(0)$ is the union of the core $\Omega_0$, the horns $\Omega_k$ and the outer exterior $\Omega_{\rm ext}'$ of Lemmas~\ref{lem:core}--\ref{lem:exterior}; the collars $K_k=\Omega_k\cap\Omega_0=\{r\omega:r\in[r_0,2r_0],\ \omega\in\mathcal C_k\}$ are the overlaps used for gluing.
+
+\emph{Step 1: collar masses.} By \eqref{eq:s8-rho} and $d>2$,
+\[
+ \nu_\varepsilon(\Omega_k)\le\kappa\,\varepsilon^{(d-1)/2}\int_{r_0}^\infty r^{-(d-1)}\dd r=\frac{\kappa\,\varepsilon^{(d-1)/2}r_0^{2-d}}{d-2},\qquad
+ \nu_\varepsilon(K_k)\ge\frac{\varepsilon^{(d-1)/2}r_0^{2-d}(1-2^{2-d})}{\kappa(d-2)} ,
+\]
+and $\varepsilon^{(d-1)/2}r_0^{2-d}=R_0^{2-d}\varepsilon^{d/4}$, while $\nu_\varepsilon(\Omega_0)\le\kappa\varepsilon^{d/4}$ by Lemma~\ref{lem:core}. Hence
+\begin{equation}\label{eq:s8-collar}
+ \nu_\varepsilon(\Omega_k)\le\kappa\,\nu_\varepsilon(K_k),\qquad\nu_\varepsilon(\Omega_0)\le\kappa\,\nu_\varepsilon(K_k).
+\end{equation}
+
+\emph{Step 2: the effective inequality.} Let $u\in H^1(B^d_\delta(0))$, and let $m_0$, $m_k$, $m_{K_k}$ be its $\nu_\varepsilon$-means on $\Omega_0$, $\Omega_k$, $K_k$. Since the mean minimizes the quadratic deviation,
+\[
+ \nu_\varepsilon(B^d_\delta(0))\operatorname{Var}_{\tilde\nu_\varepsilon}(u)\le\int_{\Omega_0}|u-m_0|^2\dd\nu_\varepsilon+\sum_k\int_{\Omega_k}|u-m_0|^2\dd\nu_\varepsilon+\int_{\Omega_{\rm ext}'}|u-m_0|^2\dd\nu_\varepsilon .
+\]
+For a horn, $\int_{\Omega_k}|u-m_0|^2\dd\nu_\varepsilon\le2\int_{\Omega_k}|u-m_k|^2\dd\nu_\varepsilon+2\nu_\varepsilon(\Omega_k)|m_k-m_0|^2$, and by Cauchy--Schwarz on $K_k\subset\Omega_k\cap\Omega_0$,
+\[
+ |m_k-m_0|^2\le2|m_k-m_{K_k}|^2+2|m_0-m_{K_k}|^2\le\frac2{\nu_\varepsilon(K_k)}\Bigl(\int_{\Omega_k}|u-m_k|^2\dd\nu_\varepsilon+\int_{\Omega_0}|u-m_0|^2\dd\nu_\varepsilon\Bigr).
+\]
+With \eqref{eq:s8-collar} this gives $\int_{\Omega_k}|u-m_0|^2\dd\nu_\varepsilon\le\kappa\bigl(\int_{\Omega_k}|u-m_k|^2\dd\nu_\varepsilon+\int_{\Omega_0}|u-m_0|^2\dd\nu_\varepsilon\bigr)$. For the exterior apply \eqref{eq:s8-ext} with $m=m_0$; its last integral is over a subset of $\Omega_0$. Collecting terms and applying Lemmas~\ref{lem:core} and~\ref{lem:horn},
+\[
+ \nu_\varepsilon(B^d_\delta(0))\operatorname{Var}_{\tilde\nu_\varepsilon}(u)
+ \le\kappa\,\varepsilon^{1/2}\int_{\Omega_0\cup\Omega_{\rm ext}}|\nabla u|^2\dd\nu_\varepsilon+\kappa\,\delta^2\sum_k\int_{\Omega_k}|\nabla u|^2\dd\nu_\varepsilon
+ \le\kappa\,\delta^2\int_{B^d_\delta(0)}|\nabla u|^2\dd\nu_\varepsilon,
+\]
+where the last step uses $\varepsilon^{1/2}\le\delta^2$ and the fact that each point lies in at most three of the sets $\Omega_0,\Omega_k,\Omega_{\rm ext}$. Dividing by $\nu_\varepsilon(B^d_\delta(0))$,
+\begin{equation}\label{eq:poincare-eff}
+ \operatorname{Var}_{\tilde\nu_\varepsilon}(u)\le\kappa\,\delta^2\int_{B^d_\delta(0)}|\nabla u|^2\dd\tilde\nu_\varepsilon\qquad\text{for all }u\in H^1(B^d_\delta(0)).
+\end{equation}
+
+\emph{Step 3: the full inequality.} Apply \eqref{eq:s8-reduction} with $P=\kappa\delta^2$. Since $\varepsilon\le\delta^2\le1$, the maximum there is at most $\kappa\delta^2$, and $\int_{\widetilde A^\delta}|\nabla\psi|^2\dd\mu^{\varepsilon,\delta}=\D_{\varepsilon,V}(\psi;\widetilde A^\delta)/(\varepsilon Z^{\varepsilon,\delta})$. This is \eqref{eq:poincare}.
+\end{proof}
+
+The proof uses the constraint $\varepsilon\le c_0\delta^4$ in exactly three places: $4r_0\le\delta$ places the collars inside the ball; $\varepsilon\le\delta^2$ absorbs the fibre term of \eqref{eq:s8-reduction}; and $\varepsilon^{1/2}\le\delta^2$ absorbs the core and exterior constants. Every constant is a $\kappa$ in the sense fixed above, hence independent of $\delta\in(0,\delta_0]$ and of $\varepsilon\in(0,c_0\delta^4]$. For later use we record the uniform two-sided mass bound
+\begin{equation}\label{eq:s8-Z}
+ \kappa^{-1}\varepsilon^{f/2+d/4}\le Z^{\varepsilon,\delta}\le\kappa\,\varepsilon^{f/2+d/4}\qquad(0<\delta\le\delta_0,\ 0<\varepsilon\le c_0\delta^4),
+\end{equation}
+which follows from $Z^{\varepsilon,\delta}=\int_{B^d_\delta(0)}\zeta_\varepsilon\dd\nu_\varepsilon$, Lemma~\ref{lem:fibre}(ii), the lower bound $\nu_\varepsilon(B^d_\delta(0))\ge\nu_\varepsilon(\Omega_0)\ge\kappa^{-1}\varepsilon^{d/4}$ of Lemma~\ref{lem:core}, and the upper bound $\nu_\varepsilon(B^d_{\delta_0}(0))\le\int_{\R^d}e^{-q(x)/2\varepsilon}\dd x=\kappa\varepsilon^{d/4}$, valid because $U_{\rm eff}\ge q/2$ on $B^d_{\delta_0}(0)$, after decreasing $\delta_0$, by the comparison $|U_{\rm eff}-q|\le\kappa|x|\,q$ in the proof of Theorem~\ref{thm:general}, and $\int e^{-q}<\infty$ for $d>2$.
+
+% ===========================================================================
+% BLOCK 3.  Insert after the definition of the chain Q (eq:chain) and before
+%           Theorem thm:markov.  These lemmas are stated for the order-ten
+%           model (d=4, f=5, N=9), as Theorem thm:markov is.
+% ===========================================================================
+
+The proof of Theorem~\ref{thm:markov} compares averages of the resolvent solution over three families of sets: the junction cylinders, spherical slices of the horns, and cross-sections of the arc tubes. The next four lemmas fix these averages and relate them. Throughout, $d=4$, $f=5$, and the transverse dimension of an arc is $8$; $\delta\in(0,\delta_0]$ is fixed, $R_0$, $r_0$, $c_0$ are as in the proof of Theorem~\ref{thm:poincare}, and $\kappa$ keeps its meaning, in particular it does not depend on $\delta$. Constants that depend on $\delta$ are written $\kappa_\delta$.
+
+Let $e$ be an arc issuing from the vertex $i$ in the null direction $\omega_e\in S^3$, with cap $\mathcal C_e$. For $r\in[r_0,\delta]$ define the slice, its weight and its probability measure by
+\begin{equation}\label{eq:s8-slice}
+\begin{aligned}
+ \Sigma_{r,e}&=\{r\omega+y(r\omega)+Y:\ \omega\in\mathcal C_e,\ |Y|\le\delta_f\},\qquad
+ \rho_e(r)=r^{3}\int_{\mathcal C_e}\int_{|Y|\le\delta_f}e^{-U/\varepsilon-V}\dd Y\dd\omega,\\
+ \mu^\Sigma_{r,e}(\dd\omega\dd Y)&=\rho_e(r)^{-1}r^{3}e^{-U/\varepsilon-V}\dd\omega\dd Y,
+\end{aligned}
+\end{equation}
+with $U$ and $V$ evaluated at $r\omega+y(r\omega)+Y$. For $\psi\in H^1(\widetilde A_i^\delta)$ the \emph{slice average} is
+\[
+ \bar\psi_e(r)=\int_{\Sigma_{r,e}}\psi\dd\mu^\Sigma_{r,e}.
+\]
+Thus $\mu^\Sigma_{r,e}$ is the conditional law of $\mu_{\varepsilon,V}$ on the slice. It disintegrates as the $\omega$-marginal $\lambda_r(\dd\omega)\propto e^{-U_{\rm eff}(r\omega)/\varepsilon}\zeta_\varepsilon(r\omega)\dd\omega$ on $\mathcal C_e$ followed by the fibre law $\mu_{r\omega}(\dd Y)$ of Lemma~\ref{lem:fibre}, so $\bar\psi_e(r)$ is the fibre average $\bar\psi$ of Lemma~\ref{lem:fibre}(iv) averaged over the cap against $\lambda_r$. For every measurable $J\subset[r_0,\delta]$ and bounded measurable $\psi$, with $H_J=\bigcup_{r\in J}\Sigma_{r,e}$,
+\begin{equation}\label{eq:s8-coarea}
+ \int_{H_J}\psi\,e^{-U/\varepsilon-V}\dvol=\int_J\bar\psi_e(r)\rho_e(r)\dd r,
+\end{equation}
+because the shear has Jacobian $1$ and $\dd x=r^3\dd r\dd\omega$.
+
+\begin{lemma}[Slice averages]\label{lem:slice}
+Let $0<\varepsilon\le c_0\delta^4$ and $\psi\in H^1(\widetilde A_i^\delta)$. Then:
+\begin{enumerate}
+ \item[(i)] $\kappa^{-1}\varepsilon^4r^{-3}\le\rho_e(r)\le\kappa\,\varepsilon^4r^{-3}$ for $r\in[r_0,\delta]$;
+ \item[(ii)] $\bar\psi_e$ is absolutely continuous on $[r_0,\delta]$ and $|\bar\psi_e'(r)|^2\le\kappa\int_{\Sigma_{r,e}}|\nabla\psi|^2\dd\mu^\Sigma_{r,e}$ for almost every $r$; hence
+ \begin{equation}\label{eq:s8-slice-energy}
+  \int_{r_0}^\delta|\bar\psi_e'(r)|^2\rho_e(r)\dd r\le\kappa\,\varepsilon^{-1}\D_{\varepsilon,V}(\psi;\widetilde A_i^\delta);
+ \end{equation}
+ \item[(iii)] for $r_0\le r'\le r\le\delta$,
+ \begin{equation}\label{eq:s8-holder}
+  |\bar\psi_e(r)-\bar\psi_e(r')|^2\le\kappa\,r^3(r-r')\,\varepsilon^{-5}\D_{\varepsilon,V}(\psi;\widetilde A_i^\delta),
+ \end{equation}
+ in particular $|\bar\psi_e(\delta)-\bar\psi_e(r_0)|^2\le\kappa\,\delta^4\,\varepsilon^{-5}\D_{\varepsilon,V}(\psi;\widetilde A_i^\delta)$ and $|\bar\psi_e(r)-\bar\psi_e(r_0)|^2\le\kappa R_0^4\,\varepsilon\cdot\varepsilon^{-5}\D_{\varepsilon,V}(\psi;\widetilde A_i^\delta)$ for $r\in[r_0,2r_0]$;
+ \item[(iv)] if $m_{e,0}$ denotes the $\rho_e$-weighted mean of $\bar\psi_e$ over $[r_0,2r_0]$ and $a_i$ the $\mu_i^{\varepsilon,\delta}$-mean of $\psi$, then $|m_{e,0}-a_i|^2\le\kappa\operatorname{Var}_{\mu_i^{\varepsilon,\delta}}(\psi)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $\rho_e(r)=r^3\int_{\mathcal C_e}e^{-U_{\rm eff}(r\omega)/\varepsilon}\zeta_\varepsilon(r\omega)\dd\omega$; apply Lemma~\ref{lem:fibre}(ii) with $f=5$ and \eqref{eq:s8-rho} with $d=4$.
+
+(ii) Let $\psi$ be smooth. The density of $\lambda_r$ with respect to $\dd\omega$ is $e^{-U_{\rm eff}(r\omega)/\varepsilon}\zeta_\varepsilon(r\omega)$ divided by a function of $r$, so
+\[
+ \bar\psi_e'(r)=\int_{\mathcal C_e}\partial_r\bigl[\bar\psi(r\omega)\bigr]\lambda_r(\dd\omega)-\operatorname{Cov}_{\lambda_r}\bigl(\bar\psi(r\,\cdot),\,S_r\bigr),\qquad
+ S_r(\omega)=\frac{\partial_rU_{\rm eff}(r\omega)}{\varepsilon}-\partial_r\log\zeta_\varepsilon(r\omega).
+\]
+By Lemma~\ref{lem:fibre}(ii), $\kappa_1^{-1}\mu_{r,e}\le\lambda_r\le\kappa_1\mu_{r,e}$. Hence, by \eqref{eq:s8-hs} and Lemma~\ref{lem:cap-measure}(i), $\operatorname{Var}_{\lambda_r}(\phi)\le\kappa\varepsilon r^{-4}\int|\nabla_{S^3}\phi|^2\dd\lambda_r$, and by Lemma~\ref{lem:cap-measure}(iv) and Lemma~\ref{lem:fibre}(iii), $\operatorname{Var}_{\lambda_r}(S_r)\le2\kappa_1\int|\partial_rU_{\rm eff}/\varepsilon|^2\dd\mu_{r,e}+2\kappa\le\kappa r^{-2}$, using $r\le1$. Since $|\nabla_{S^3}[\bar\psi(r\,\cdot)]|\le r|\nabla\bar\psi(r\omega)|$,
+\[
+ \bigl|\operatorname{Cov}_{\lambda_r}(\bar\psi(r\,\cdot),S_r)\bigr|^2\le\frac{\kappa\,\varepsilon}{r^4}\int_{\mathcal C_e}|\nabla\bar\psi(r\omega)|^2\lambda_r(\dd\omega)\le\kappa\int_{\mathcal C_e}|\nabla\bar\psi(r\omega)|^2\lambda_r(\dd\omega),
+\]
+as $\varepsilon/r^4\le R_0^{-4}$. Therefore $|\bar\psi_e'(r)|^2\le\kappa\int|\nabla\bar\psi(r\omega)|^2\lambda_r(\dd\omega)$, and \eqref{eq:s8-fibre-grad} followed by \eqref{eq:s8-shear} bounds the right side by $\kappa\int|\nabla\psi|^2\dd\mu^\Sigma_{r,e}$. The general case follows by density. Multiplying by $\rho_e$, integrating, and using \eqref{eq:s8-coarea} for $|\nabla\psi|^2$ gives \eqref{eq:s8-slice-energy}.
+
+(iii) By Cauchy--Schwarz, (i) and \eqref{eq:s8-slice-energy},
+\[
+ |\bar\psi_e(r)-\bar\psi_e(r')|^2\le\int_{r'}^{r}\frac{\dd t}{\rho_e(t)}\int_{r_0}^\delta|\bar\psi_e'|^2\rho_e\dd t\le\kappa\,\varepsilon^{-4}r^3(r-r')\cdot\kappa\,\varepsilon^{-1}\D_{\varepsilon,V}(\psi;\widetilde A_i^\delta).
+\]
+The two special cases use $r^3(r-r')\le\delta^4$ and $r^3(r-r')\le16r_0^4=16R_0^4\varepsilon$.
+
+(iv) By \eqref{eq:s8-coarea}, $m_{e,0}$ is the $\mu_{\varepsilon,V}$-mean of $\psi$ over the collar $H_{[r_0,2r_0]}\subset\widetilde A_i^\delta$, so $|m_{e,0}-a_i|^2\le\operatorname{Var}_{\mu_i^{\varepsilon,\delta}}(\psi)\,Z_i^{\varepsilon,\delta}/\int_{r_0}^{2r_0}\rho_e$. By (i), $\int_{r_0}^{2r_0}\rho_e\ge\kappa^{-1}\varepsilon^4r_0^{-2}=\kappa^{-1}R_0^{-2}\varepsilon^{7/2}$, and $Z_i^{\varepsilon,\delta}\le\kappa\varepsilon^{7/2}$ by \eqref{eq:s8-Z}.
+\end{proof}
+
+On each arc $e$ joining $i$ to $j$ we use the flat tubular chart $(s,y_\perp)\in[\delta/2,L-\delta/2]\times\R^8$ of the proof of Theorem~\ref{thm:cap}, with $s$ the arclength from $i$. Near $i$ this chart and the vertex chart are affine charts of the same flat torus and are related as follows: writing $y_\perp=(\xi,y)$ with $\xi\in\omega_e^\perp\subset\R^4$ and $y\in\R^5$,
+\begin{equation}\label{eq:s8-charts}
+ x=s\,\omega_e+\xi,\qquad|x|^2=s^2+|\xi|^2,\qquad Y=y-y(s\omega_e+\xi),\qquad|y(s\omega_e+\xi)|\le|\xi|,
+\end{equation}
+the last bound because $y$ vanishes on the line through $\omega_e$ and $|Dy|\le1$. Let $\mathsf T_R^\varepsilon=\{(s,y_\perp):s\in[\delta/2,L-\delta/2],\ |y_\perp|<\sqrt\varepsilon R\}$.
+
+\begin{lemma}[Tube limits]\label{lem:tube-limit}
+Let $\varepsilon_n\downarrow0$ and let $\psi_n\in H^1(\mathbb T^{10}/S^1)$ satisfy $\|\psi_n\|_\infty\le\Lambda_\infty$ and $\varepsilon_n^{-5}\D_{\varepsilon_n,V}(\psi_n)\le\Lambda_{\D}$ for all $n$. Then there are a subsequence, not relabelled, and for each of the thirty arcs $e$ a function $F_e\in H^1(\delta/2,L-\delta/2)$ such that, for every $R\in\mathbb N$, the rescaled functions $F_n(s,\hat Y)=\psi_n(s,\sqrt{\varepsilon_n}\hat Y)$ converge to $(s,\hat Y)\mapsto F_e(s)$ weakly in $H^1\bigl((\delta/2,L-\delta/2)\times B^8_R\bigr)$. Moreover $|F_e|\le\Lambda_\infty$, $F_e$ is continuous on $[\delta/2,L-\delta/2]$, and
+\begin{equation}\label{eq:s8-Fe-energy}
+ \int_{\delta/2}^{L-\delta/2}w_e(s)e^{-V(e(s))}|F_e'(s)|^2\dd s\le\Lambda_{\D}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n$ large the cylinder $\mathsf T_R^{\varepsilon_n}$ is embedded and the chart is isometric, so $\dvol=\varepsilon_n^4\dd s\dd\hat Y$ and $|\nabla\psi_n|^2=|\partial_sF_n|^2+\varepsilon_n^{-1}|\nabla_{\hat Y}F_n|^2$. Hence
+\[
+ \int_{\delta/2}^{L-\delta/2}\!\!\int_{|\hat Y|<R}\bigl(|\partial_sF_n|^2+\varepsilon_n^{-1}|\nabla_{\hat Y}F_n|^2\bigr)\,\varpi_n\dd\hat Y\dd s\le\varepsilon_n^{-5}\D_{\varepsilon_n,V}(\psi_n)\le\Lambda_{\D},
+ \qquad\varpi_n=e^{-U(s,\sqrt{\varepsilon_n}\hat Y)/\varepsilon_n-V(s,\sqrt{\varepsilon_n}\hat Y)}.
+\]
+Since $U$ and $\nabla U$ vanish on the arc, Taylor's formula gives $|U(s,\sqrt\varepsilon\hat Y)/\varepsilon-\tfrac12\hat Y^\top H_\perp(s)\hat Y|\le\kappa_\delta\sqrt\varepsilon R^3$ on the cylinder, so
+\begin{equation}\label{eq:s8-weight}
+ \varpi_n\longrightarrow\varpi_0(s,\hat Y)=e^{-\frac12\hat Y^\top H_\perp(s)\hat Y-V(e(s))}\quad\text{uniformly on }[\delta/2,L-\delta/2]\times\overline{B^8_R},
+\end{equation}
+and $\varpi_0$ is bounded below there by a positive constant. Thus $F_n$ is bounded in $H^1$ of each cylinder and $\nabla_{\hat Y}F_n\to0$ in $L^2$. A diagonal argument over $R\in\mathbb N$ and the thirty arcs gives a subsequence converging weakly in $H^1$ of every cylinder; the limit has vanishing $\hat Y$-gradient, so it is a function $F_e(s)$, the same for all $R$ by restriction. The bound $|F_e|\le\Lambda_\infty$ passes to the weak limit. By \eqref{eq:s8-weight} and weak lower semicontinuity, $\int\!\int_{|\hat Y|<R}|F_e'|^2\varpi_0\dd\hat Y\dd s\le\Lambda_{\D}$; letting $R\to\infty$ by monotone convergence and using $\int_{\R^8}e^{-\frac12\hat Y^\top H_\perp(s)\hat Y}\dd\hat Y=w_e(s)$ gives \eqref{eq:s8-Fe-energy}. Continuity follows from $F_e\in H^1$ of an interval.
+\end{proof}
+
+\begin{lemma}[Horn-to-tube trace matching]\label{lem:trace}
+In the setting of Lemma~\ref{lem:tube-limit}, along the subsequence found there, for every arc $e$ issuing from a vertex $i$ the slice averages $\bar\psi_{n,e}$ of $\psi_n$ at noise $\varepsilon_n$ satisfy
+\[
+ \lim_{n\to\infty}\bar\psi_{n,e}(\delta)=F_e(\delta).
+\]
+\end{lemma}
+\begin{proof}
+The argument compares averages over a short radial interval, where both objects are volume integrals, and then removes the interval by equicontinuity. No trace on the curved sphere $\{|x|=\delta\}$ is taken.
+
+Fix $\vartheta\in(0,\delta/4]$ and $J=[\delta-\vartheta,\delta]$, and write $\varepsilon=\varepsilon_n$, $\psi=\psi_n$. By \eqref{eq:s8-coarea}, the $\rho_e$-weighted mean of $\bar\psi_e$ over $J$ is
+\begin{equation}\label{eq:s8-ratio}
+ \frac{\int_J\bar\psi_e\rho_e\dd r}{\int_J\rho_e\dd r}=\frac{I_\varepsilon}{M_\varepsilon},\qquad
+ I_\varepsilon=\varepsilon^{-4}\int_{H_J}\psi\,e^{-U/\varepsilon-V}\dvol,\quad M_\varepsilon=\varepsilon^{-4}\int_{H_J}e^{-U/\varepsilon-V}\dvol .
+\end{equation}
+
+\emph{Step 1: the horn region inside the tube.} Fix $R\in\mathbb N$. By \eqref{eq:s8-charts}, a point of $\mathsf T_R^\varepsilon$ with $s\in[\delta/2,\delta]$ has $|\xi|<\sqrt\varepsilon R$, angle $\theta_e\le|\xi|/s\le2\sqrt\varepsilon R/\delta$, fibre coordinate $|Y|\le|y|+|\xi|\le2\sqrt\varepsilon R$, and
+\[
+ s\le|x|\le s+\frac{|\xi|^2}{2s}\le s+\frac{\varepsilon R^2}\delta .
+\]
+For $\varepsilon$ small (depending on $\delta$, $R$) the first two bounds give $\theta_e\le\alpha$ and $|Y|\le\delta_f$, so such a point lies in $H_J$ exactly when $|x|\in J$. Consequently the symmetric difference of $H_J\cap\mathsf T_R^\varepsilon$ and the straight piece $G_J=\{(s,y_\perp)\in\mathsf T_R^\varepsilon:s\in J\}$ is contained in the two slabs of $\mathsf T_R^\varepsilon$ with $s\in[\delta-\vartheta-\varepsilon R^2/\delta,\ \delta-\vartheta]$ and $s\in[\delta-\varepsilon R^2/\delta,\ \delta]$. By \eqref{eq:s8-weight} the weight $\varpi_n$ is bounded on the cylinder uniformly in $n$, so the $\varepsilon^{-4}$-scaled weighted volume of these slabs is at most $\kappa_{\delta,R}\,\varepsilon$.
+
+\emph{Step 2: the horn region outside the tube.} For a point $r\omega+y(r\omega)+Y$ of $H_J$, Lemma~\ref{lem:cap-geometry}(ii) and (J3) give
+\[
+ U=U_{\rm eff}(r\omega)+\Phi(r\omega,Y)\ge\tfrac12c_2r^4\theta_e^2+\tfrac12c_1|Y|^2\ge c_\delta\bigl(\theta_e^2+|Y|^2\bigr),\qquad c_\delta=\tfrac12\min\bigl(c_2(\delta/2)^4,c_1\bigr),
+\]
+while by \eqref{eq:s8-charts} its squared distance to the arc is $|\xi|^2+|y(r\omega)+Y|^2\le3r^2\sin^2\theta_e+2|Y|^2\le3(\theta_e^2+|Y|^2)$. Every point of $H_J$ has $s=r\cos\theta_e\ge\tfrac34\delta\cos\tfrac\pi4>\delta/2$, so it lies in the range of the tube chart, and on $H_J\setminus\mathsf T_R^\varepsilon$ we have $\theta_e^2+|Y|^2\ge\varepsilon R^2/3$. Using $\dd\omega\le\dd z$ in the normal coordinate $z=\theta_e\sigma\in\R^3$ on the cap,
+\[
+ \varepsilon^{-4}\int_{H_J\setminus\mathsf T_R^\varepsilon}e^{-U/\varepsilon-V}\dvol
+ \le e^{\sup|V|}\varepsilon^{-4}\int_Jr^3\dd r\int_{\{(z,Y)\in\R^8:\ |z|^2+|Y|^2\ge\varepsilon R^2/3\}}e^{-c_\delta(|z|^2+|Y|^2)/\varepsilon}\dd z\dd Y=:\tau_\delta(R),
+\]
+and after rescaling by $\sqrt\varepsilon$ the right side is independent of $\varepsilon$, with $\tau_\delta(R)\to0$ as $R\to\infty$.
+
+\emph{Step 3: limits of $M_\varepsilon$ and $I_\varepsilon$.} On $G_J$, $\dvol=\varepsilon^4\dd s\dd\hat Y$. Steps 1 and 2 and $|\psi|\le\Lambda_\infty$ give
+\[
+ \Bigl|I_\varepsilon-\int_J\!\int_{|\hat Y|<R}F_n\,\varpi_n\dd\hat Y\dd s\Bigr|\le\Lambda_\infty\bigl(\kappa_{\delta,R}\,\varepsilon+\tau_\delta(R)\bigr),
+\]
+and the same with $\psi$, $F_n$, $\Lambda_\infty$ replaced by $1$ for $M_\varepsilon$. By Lemma~\ref{lem:tube-limit}, $F_n\to F_e$ weakly in $L^2(J\times B^8_R)$, and $\varpi_n\to\varpi_0$ uniformly by \eqref{eq:s8-weight}; hence $\int_J\int_{|\hat Y|<R}F_n\varpi_n\to\int_J F_e(s)\int_{|\hat Y|<R}\varpi_0\dd\hat Y\dd s$. Letting $n\to\infty$ and then $R\to\infty$,
+\[
+ \lim_{n\to\infty}I_{\varepsilon_n}=\int_JF_e(s)\,w_e(s)e^{-V(e(s))}\dd s,\qquad\lim_{n\to\infty}M_{\varepsilon_n}=\int_Jw_e(s)e^{-V(e(s))}\dd s>0 .
+\]
+
+\emph{Step 4: removing the interval.} By \eqref{eq:s8-holder}, every value of $\bar\psi_{n,e}$ on $J$ differs from $\bar\psi_{n,e}(\delta)$ by at most $(\kappa\delta^3\vartheta\Lambda_{\D})^{1/2}$, uniformly in $n$; so does the weighted mean \eqref{eq:s8-ratio}. Likewise the $w_ee^{-V\circ e}$-weighted mean of $F_e$ over $J$ differs from $F_e(\delta)$ by at most $\operatorname{osc}_JF_e$. With Step 3,
+\[
+ \limsup_{n\to\infty}\bigl|\bar\psi_{n,e}(\delta)-F_e(\delta)\bigr|\le(\kappa\,\delta^3\vartheta\,\Lambda_{\D})^{1/2}+\operatorname{osc}_{[\delta-\vartheta,\delta]}F_e .
+\]
+The left side does not depend on $\vartheta$, and the right side tends to $0$ as $\vartheta\downarrow0$ because $F_e$ is continuous.
+\end{proof}
+
+The same statement holds at the far end of the arc, with $\delta$ replaced by $L-\delta$ and the vertex $i$ by $j$.
+
+\begin{lemma}[Harmonic profile and the Dirichlet pairing]\label{lem:profile}
+Let $b\in\R^6$, $0<\eta<\delta/4$, and for an arc $e$ from $i$ to $j$ let $\varphi_{e,\eta}$ be the one-dimensional capacity minimizer on $[\delta+\eta,L-\delta-\eta]$ for the weight $w_ee^{-V\circ e}$, extended by constants:
+\begin{equation}\label{eq:s8-profile}
+ \varphi_{e,\eta}(s)=b_i+(b_j-b_i)\,g_{e,\delta+\eta,V}\int_{\delta+\eta}^{\min(\max(s,\delta+\eta),\,L-\delta-\eta)}\frac{e^{V(e(t))}}{w_e(t)}\dd t ,
+\end{equation}
+so that $w_e(s)e^{-V(e(s))}\varphi_{e,\eta}'(s)=(b_j-b_i)\,g_{e,\delta+\eta,V}$ on $(\delta+\eta,L-\delta-\eta)$ and $\varphi_{e,\eta}'=0$ outside. There is a Lipschitz function $\tilde\phi_\eta$ on the torus, independent of $\varepsilon$, with values in $[\min b,\max b]$, equal to $b_i$ on each $\widetilde A_i^\delta$ and to $\varphi_{e,\eta}(s)$ on a closed tube $\{s\in[\delta/2,L-\delta/2],\ |y_\perp|\le\varrho_{\mathsf T}\}$ about each arc, for some $\varrho_{\mathsf T}=\varrho_{\mathsf T}(\delta,\eta)>0$. Let $\phi_\varepsilon$ be the minimizer of $\D_{\varepsilon,V}$ among $H^1$ functions equal to $b_i$ almost everywhere on $\widetilde A_i^\delta$ for each $i$. Then:
+\begin{enumerate}
+ \item[(i)] $\D_{\varepsilon,V}(\phi_\varepsilon-\tilde\phi_\eta)=\D_{\varepsilon,V}(\tilde\phi_\eta)-\D_{\varepsilon,V}(\phi_\varepsilon)$ for every $\varepsilon>0$;
+ \item[(ii)] $\lim_{\varepsilon\downarrow0}\varepsilon^{-5}\D_{\varepsilon,V}(\tilde\phi_\eta)=\sum_{e=ij}g_{e,\delta+\eta,V}(b_i-b_j)^2$, and hence
+ \[
+  \lim_{\varepsilon\downarrow0}\varepsilon^{-5}\D_{\varepsilon,V}(\phi_\varepsilon-\tilde\phi_\eta)=\sum_{e=ij}\bigl(g_{e,\delta+\eta,V}-g_{e,\delta,V}\bigr)(b_i-b_j)^2=:\gamma_\eta(b),\qquad\gamma_\eta(b)\to0\ (\eta\downarrow0);
+ \]
+ \item[(iii)] in the setting of Lemma~\ref{lem:tube-limit}, along the subsequence found there,
+ \[
+  \lim_{n\to\infty}\varepsilon_n^{-5}\D_{\varepsilon_n,V}(\psi_n,\tilde\phi_\eta)=\sum_{e=ij}g_{e,\delta+\eta,V}(b_j-b_i)\bigl(F_e(L-\delta-\eta)-F_e(\delta+\eta)\bigr);
+ \]
+ \item[(iv)] consequently
+ \[
+  \lim_{n\to\infty}\varepsilon_n^{-5}\D_{\varepsilon_n,V}(\psi_n,\phi_{\varepsilon_n})=\sum_{e=ij}g_{e,\delta,V}(b_j-b_i)\bigl(F_e(L-\delta)-F_e(\delta)\bigr).
+ \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Construction of $\tilde\phi_\eta$.} Choose $\varrho_{\mathsf T}>0$ so small that the closed tubes $\mathsf T_e=\{s\in[\delta/2,L-\delta/2],\ |y_\perp|\le\varrho_{\mathsf T}\}$ are embedded, pairwise disjoint, disjoint from the cylinders at vertices other than their two endpoints, satisfy $U\ge c_{\mathsf T}|y_\perp|^2$ with $c_{\mathsf T}>0$, and meet $\widetilde A_i^\delta$ only in points with $s\le\delta$; the last property holds because $|x|\ge s$ in \eqref{eq:s8-charts}. Define $\tilde\phi_\eta$ on the closed set $\mathsf S=\E_\delta\cup\bigcup_e\mathsf T_e$ by the two prescriptions in the statement. They agree on overlaps, since $\varphi_{e,\eta}=b_i$ for $s\le\delta+\eta$. The function is Lipschitz on each piece. The part of $\mathsf T_e$ on which $\varphi_{e,\eta}\ne b_i$ lies in $\{s>\delta+\eta\}$, hence in $\{|x|>\delta+\eta\}$ in the vertex chart, at distance at least $\eta$ from $\widetilde A_i^\delta$; the same holds at the other endpoint, and all remaining pairs of pieces are disjoint compact sets. Two points of $\mathsf S$ in different pieces at which the function takes different values are therefore at distance bounded below. So $\tilde\phi_\eta$ is Lipschitz on $\mathsf S$; extend it to the torus with the same Lipschitz constant and truncate to $[\min b,\max b]$. Every point of $\M$ is interior to $\mathsf S$, hence $U\ge u_{\mathsf S}>0$ on the complement of $\mathsf S$.
+
+(i) The difference $\tilde\phi_\eta-\phi_\varepsilon$ vanishes almost everywhere on $\E_\delta$, so $\phi_\varepsilon+t(\tilde\phi_\eta-\phi_\varepsilon)$ is admissible for every $t\in\R$, and minimality of $\phi_\varepsilon$ gives the Euler--Lagrange identity $\D_{\varepsilon,V}(\phi_\varepsilon,\tilde\phi_\eta-\phi_\varepsilon)=0$. Expanding $\D_{\varepsilon,V}(\tilde\phi_\eta)=\D_{\varepsilon,V}(\phi_\varepsilon+(\tilde\phi_\eta-\phi_\varepsilon))$ gives (i). Only minimality of $\phi_\varepsilon$ and admissibility of $\tilde\phi_\eta$ are used.
+
+(ii) The gradient of $\tilde\phi_\eta$ vanishes on $\E_\delta$ and equals $\varphi_{e,\eta}'(s)\partial_s$ on $\mathsf T_e$. The complement of $\mathsf S$ contributes at most $\kappa_{\delta,\eta}\,\varepsilon\,e^{-u_{\mathsf S}/\varepsilon}$. On $\mathsf T_e$, after rescaling $y_\perp=\sqrt\varepsilon\hat Y$,
+\[
+ \varepsilon^{-5}\cdot\varepsilon\int_{\mathsf T_e}|\varphi_{e,\eta}'(s)|^2e^{-U/\varepsilon-V}\dvol=\int_{\delta+\eta}^{L-\delta-\eta}|\varphi_{e,\eta}'(s)|^2\int_{|\hat Y|\le\varrho_{\mathsf T}/\sqrt\varepsilon}\varpi_\varepsilon\dd\hat Y\dd s,
+\]
+with $\varpi_\varepsilon$ as in \eqref{eq:s8-weight}. The integrand is dominated by $\sup|\varphi_{e,\eta}'|^2e^{\sup|V|}e^{-c_{\mathsf T}|\hat Y|^2}$ and converges pointwise, so the limit is $\int|\varphi_{e,\eta}'|^2w_ee^{-V\circ e}\dd s=g_{e,\delta+\eta,V}(b_i-b_j)^2$ by \eqref{eq:s8-profile}. The second assertion follows from (i) and Theorem~\ref{thm:cap} for the cylinders $\widetilde A_i^\delta$, which gives $\varepsilon^{-5}\D_{\varepsilon,V}(\phi_\varepsilon)\to\sum_eg_{e,\delta,V}(b_i-b_j)^2$; and $g_{e,\delta+\eta,V}\downarrow g_{e,\delta,V}$ as $\eta\downarrow0$ by \eqref{eq:conductances}.
+
+(iii) Write $\varepsilon=\varepsilon_n$. As in (ii), by Cauchy--Schwarz the complement of $\mathsf S$ contributes at most $\Lambda_{\D}^{1/2}(\kappa_{\delta,\eta}\varepsilon^{-4}e^{-u_{\mathsf S}/\varepsilon})^{1/2}\to0$. On $\mathsf T_e$ the contribution is
+\[
+ \int_{\delta+\eta}^{L-\delta-\eta}\int_{|\hat Y|\le\varrho_{\mathsf T}/\sqrt\varepsilon}\partial_sF_n\,\varphi_{e,\eta}'(s)\,\varpi_n\dd\hat Y\dd s .
+\]
+The part with $|\hat Y|\ge R$ is at most $\Lambda_{\D}^{1/2}\bigl(\int|\varphi_{e,\eta}'|^2\int_{|\hat Y|\ge R}e^{\sup|V|}e^{-c_{\mathsf T}|\hat Y|^2}\dd\hat Y\dd s\bigr)^{1/2}$ by Cauchy--Schwarz, uniformly in $n$, and tends to $0$ as $R\to\infty$. On $|\hat Y|<R$, $\partial_sF_n\to F_e'$ weakly in $L^2$ by Lemma~\ref{lem:tube-limit} and $\varphi_{e,\eta}'\varpi_n\to\varphi_{e,\eta}'\varpi_0$ uniformly by \eqref{eq:s8-weight}. Letting $n\to\infty$ and then $R\to\infty$, the limit is
+\[
+ \int_{\delta+\eta}^{L-\delta-\eta}F_e'(s)\,\varphi_{e,\eta}'(s)\,w_e(s)e^{-V(e(s))}\dd s=(b_j-b_i)\,g_{e,\delta+\eta,V}\int_{\delta+\eta}^{L-\delta-\eta}F_e'(s)\dd s,
+\]
+where the equality is the defining property of the harmonic profile: its flux $w_ee^{-V\circ e}\varphi_{e,\eta}'$ is constant. This is the only place where the choice of the one-dimensional minimizer, as opposed to an arbitrary admissible profile, is used to evaluate a limit.
+
+(iv) By Cauchy--Schwarz and (ii),
+\[
+ \limsup_{n\to\infty}\bigl|\varepsilon_n^{-5}\D_{\varepsilon_n,V}(\psi_n,\phi_{\varepsilon_n}-\tilde\phi_\eta)\bigr|\le\bigl(\Lambda_{\D}\,\gamma_\eta(b)\bigr)^{1/2}.
+\]
+Combined with (iii), every limit point of $\varepsilon_n^{-5}\D_{\varepsilon_n,V}(\psi_n,\phi_{\varepsilon_n})$ lies within $(\Lambda_{\D}\gamma_\eta(b))^{1/2}$ of the right side of (iii). The sequence does not depend on $\eta$; let $\eta\downarrow0$ and use continuity of $F_e$ and $g_{e,\delta+\eta,V}\to g_{e,\delta,V}$.
+\end{proof}
+
+% ===========================================================================
+% BLOCK 4.  Replaces, in the proof of Theorem thm:markov, the passage from
+%           "Let a_i^{\varepsilon,\delta}=..." through "Thus |F_e(\delta)-a_i^{(\delta)}|\le C\delta^2
+%           and likewise ...".  The text before (L^infty and energy bounds,
+%           eq:val-var) and after ("Every limit point a^{(\delta)} therefore
+%           satisfies ...") is unchanged.
+% ===========================================================================
+
+Write $\Lambda_\infty=\|g\|_\infty/\lambda$ and let $\Lambda_{\D}$ be the uniform bound on $\varepsilon^{-5}\D_{\varepsilon,V}(f_{\varepsilon,\delta})$ just obtained; it does not depend on $\delta$. In \eqref{eq:val-var} the constant is independent of $\delta$ by Theorem~\ref{thm:poincare} and \eqref{eq:s8-Z}. Let $a_i^{\varepsilon,\delta}=\int_{\widetilde A_i^\delta}f_{\varepsilon,\delta}\dd\mu_i^{\varepsilon,\delta}$, so $|a_i^{\varepsilon,\delta}|\le\Lambda_\infty$. Fix $\delta\in(0,\delta_0]$ and a sequence $\varepsilon_n\downarrow0$ with $\varepsilon_n\le c_0\delta^4$. Passing to a subsequence, $a^{\varepsilon_n,\delta}\to a^{(\delta)}\in\R^6$; passing to a further subsequence, Lemma~\ref{lem:tube-limit} applies to $\psi_n=f_{\varepsilon_n,\delta}$ and provides the limits $F_e$ on the thirty arcs. All limits below are along this subsequence.
+
+For $b\in\R^6$ let $\phi_\varepsilon$ be the minimizer of Lemma~\ref{lem:profile}; it is the $L_{\varepsilon,V}$-harmonic extension of $b$ from $\E_\delta$ and takes values in $[\min b,\max b]$. Testing the resolvent equation against $\phi_\varepsilon$ gives
+\[
+ \lambda\langle f_{\varepsilon,\delta},\phi_\varepsilon\rangle_{\mu_{\varepsilon,V}}
+ +\frac{\varepsilon^{7/2}}{Z_{\varepsilon,V}}\,\varepsilon^{-5}\D_{\varepsilon,V}(f_{\varepsilon,\delta},\phi_\varepsilon)
+ =\langle g_\delta,\phi_\varepsilon\rangle_{\mu_{\varepsilon,V}}.
+\]
+Since $\phi_\varepsilon=b_i$ on $\widetilde A_i^\delta$, we have $\langle f_{\varepsilon,\delta},\phi_\varepsilon\rangle_{\mu_{\varepsilon,V}}=\sum_ib_i\,\mu_{\varepsilon,V}(\widetilde A_i^\delta)\,a_i^{\varepsilon,\delta}+O\bigl(\Lambda_\infty\|b\|_\infty\mu_{\varepsilon,V}(\E_\delta^c)\bigr)$, which converges to $Z_0^{-1}\sum_i\widetilde m_ia_i^{(\delta)}b_i$ by Theorem~\ref{thm:mass}; likewise $\langle g_\delta,\phi_\varepsilon\rangle_{\mu_{\varepsilon,V}}\to Z_0^{-1}\sum_i\widetilde m_ig_ib_i$. By Lemma~\ref{lem:profile}(iv) and $Z_{\varepsilon,V}\sim Z_0\varepsilon^{7/2}$,
+\[
+ \frac{\varepsilon^{-3/2}}{Z_{\varepsilon,V}}\D_{\varepsilon,V}(f_{\varepsilon,\delta},\phi_\varepsilon)
+ \longrightarrow\frac1{Z_0}\sum_{e=ij}g_{e,\delta,V}(b_j-b_i)\bigl(F_e(L-\delta)-F_e(\delta)\bigr).
+\]
+It remains to identify the endpoint values. Let $e$ issue from $i$ and let $\bar f_e$ be the slice average \eqref{eq:s8-slice} of $f_{\varepsilon,\delta}$: the conditional expectation of $f_{\varepsilon,\delta}$ under $\mu_{\varepsilon,V}$ on the slice $\Sigma_{r,e}$, that is, the fibre average over $|Y|\le\delta_f$ against $\mu_x$ followed by the average over $\omega\in\mathcal C_e$ against the $\omega$-marginal $\lambda_r$. Then
+\[
+ |F_e(\delta)-a_i^{(\delta)}|\le\lim_n|F_e(\delta)-\bar f_e(\delta)|+\limsup_n|\bar f_e(\delta)-\bar f_e(r_0)|+\limsup_n|\bar f_e(r_0)-m_{e,0}|+\limsup_n|m_{e,0}-a_i^{\varepsilon_n,\delta}|,
+\]
+where $m_{e,0}$ is the collar mean of Lemma~\ref{lem:slice}(iv). The first term is $0$ by Lemma~\ref{lem:trace}. The second is at most $(\kappa\Lambda_{\D})^{1/2}\delta^2$ by Lemma~\ref{lem:slice}(iii). The third is at most $(\kappa R_0^4\Lambda_{\D}\,\varepsilon_n)^{1/2}\to0$ by Lemma~\ref{lem:slice}(iii), since $m_{e,0}$ is a mean of values $\bar f_e(r)$ with $r\in[r_0,2r_0]$. The fourth tends to $0$ by Lemma~\ref{lem:slice}(iv) and \eqref{eq:val-var}. Thus $|F_e(\delta)-a_i^{(\delta)}|\le(\kappa\Lambda_{\D})^{1/2}\delta^2$ with $\kappa$ independent of $\delta$, and likewise $|F_e(L-\delta)-a_j^{(\delta)}|\le(\kappa\Lambda_{\D})^{1/2}\delta^2$.
