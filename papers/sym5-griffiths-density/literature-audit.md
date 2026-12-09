@@ -10,7 +10,7 @@ Of the **56 external works** cited, **three were read at full text**; 38 are `pa
 only`, 4 `secondary only`, 3 `abstract/metadata only`. The two companion manuscripts are internal;
 the tower paper's Lemma 3.4 and Proposition 3.7 are proved in the manuscript with their proofs,
 so the companions are cited for attribution and in remarks only. The
-load-bearing pinpoints were checked against the cached sources on 6 December 2026; the results are
+pinpoints the proofs use were checked against the cached sources on 6 December 2026; the results are
 in § "Pinpoint check" and § "Further sources (December 2026)".
 
 ## Novelty audit (December 2026)
@@ -302,7 +302,7 @@ statement of the Fricke involution (not needed: the manuscript derives the formu
 
 ## Pinpoint check (6 December 2026)
 
-Each load-bearing pinpoint of the manuscript was compared with the cached source text; for scans
+Each pinpoint that the manuscript's proofs use was compared with the cached source text; for scans
 without a text layer an OCR was made and the formula checked against the page image where stated.
 Status: VERIFIED (statement found and it supports the use), or the qualification given.
 
