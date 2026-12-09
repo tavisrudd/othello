@@ -23,3 +23,27 @@ novelty change.
 
 Validation: `make verify verify-formal manuscript illustrated` exits 0 after the digest refresh;
 the final LaTeX passes have no warnings.
+
+## T7 — order-six census literature (2026-12-09)
+
+Sources (2 of 2 read in the parts relied on):
+
+| Source | Cache key / SHA-256 | Read depth | Finding |
+|---|---|---|---|
+| Mehta, Daleo, Dörfler, Hauenstein, Chaos 25 (2015) 053103 | `arXiv:1412.0666` / `447360c1b3fc…` | partial: abstract, model Eq. (1), complete-graph results section (via targeted text search) | Couplings a_ij ∈ {0,1} (unsigned) with natural frequencies; numerical homotopy counts. Does not treat signed couplings. |
+| Chen, Korchevskaia, Lindberg, SIAM J. Appl. Algebra Geom. 10 (2026) 412–449 | `arXiv:2210.00784` / `6f820a5bd2a1…` | partial: §1 introduction and questions, §3 opening, §5 opening (positive-dimensional sets) | General k_ij. Generic C*-root count = adjacency-polytope volume; exceptional coefficients characterized by balanced subnetworks; positive-dimensional sets for homogeneous networks. No conference-matrix count in the parts read. |
+
+Manuscript: one paragraph opening `app:six` cites both. It says signed conference couplings are
+exceptional in their sense and that the census is an exact count, not a generic bound. Inference
+(ours): positive-dimensional equilibria at order ten imply the coupling is not Bernshtein-general.
+This uses their stated dichotomy (exceptional ⇒ fewer isolated roots or non-isolated
+components); the converse direction "non-isolated ⇒ exceptional" is our reading of "generic =
+finite, isolated count", which their §1 states. No novelty or absence claim was added to the ledger.
+
+Open / cheap follow-up (not done): compare the paper's complex count at order six with the generic
+adjacency-polytope count for K₆ from Chen et al. This needs matching formulations (common-phase
+quotient, projective vs C* count). It would say whether the order-six conference coupling is
+itself exceptional.
+
+Validation: `make verify verify-formal manuscript illustrated` exits 0; the final LaTeX passes
+have no warnings.
