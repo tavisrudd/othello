@@ -11,9 +11,9 @@
         "sha256": "a240f0c0f8426c27f4f5f31f3887a464fa0c5af3a5784ed5c332934ef69e9d53"
       },
       {
-        "bytes": 362830,
+        "bytes": 362822,
         "path": "ame-lu.pdf",
-        "sha256": "eb9e891f7449d8777129f52f634ec438944f1363b7a56edb17bdcdc98e4348e9"
+        "sha256": "83a418deb776f112b7f0797edeb696bc8039b9cc78ae6f88c4c7d19660fc30be"
       },
       {
         "bytes": 2650,
@@ -81,9 +81,9 @@
         "sha256": "b0f4bc5e3b4f8a8890a7e84959c5969c51e8f3836c4da816e1851715784132f1"
       },
       {
-        "bytes": 38508,
+        "bytes": 38499,
         "path": "sections/05-quantitative-rounding.tex",
-        "sha256": "807a0c4a8663bfdeb2d32a0aa21f1c3d24df3a28d0aed7f91ce317789c389e31"
+        "sha256": "f7440f98d778202a5f96c4f01355884931610b989638d6bbc0cfebf3096f2ae0"
       },
       {
         "bytes": 2682,
@@ -146,7 +146,7 @@
         "sha256": "463b2b3e9e674f69c5449ade4f0d3fc99a42c1a39ba9760fbb71ad7a78c881ce"
       }
     ],
-    "tree_sha256": "5e844a5bb0be36765977fb3286fba9317a304363549a3e89ebf6ab82176ab8c6"
+    "tree_sha256": "e14703120f3455a98b9333d5e41fc1a70e91cf89edeab16ad130c13583b5e775"
   },
   "formal_companion": {
     "artifacts": [
