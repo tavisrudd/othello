@@ -55,23 +55,19 @@ of characteristic other than \(2\), \(3\) and \(5\).  We prove that the
 invariant cubic forms on \(A\) are spanned by the Segre cubic
 \(s=\sum x_\omega^3\) and the triangle cubic \(c\) of the invariant conference
 two-graph, and that the chordal members of this pencil, the cubics singular
-along a rational normal quartic found by Pinardin and Zhang, are exactly
-\(5s\pm3\sqrt5\,c\).  The mechanism is the golden idempotent
-\(P=(I+S/\sqrt5)/2\) of the conference matrix \(S\): written in the basis
-\(v_\omega\otimes v_\omega\) of symmetric tensors given by the six
-icosahedral axes \(v_\omega=Pe_\omega\), the determinant restricts to
-\((5s+3\sqrt5\,c)/300\) on \(A\), and \(c\) is the determinant of the cross
-frame between the two eigenspaces of \(S\).  We deduce a reconstruction
-theorem.  The conference cubic, whose singular points are six nodes, has
-automorphism group \(S_5\) and determines the six points, the group and the
-pencil; so does the pair of chordal cubics; one chordal cubic does not.  The
-choice between the two chordal cubics is a choice of \(\sqrt5\) twisted by
-the sign of the two-graph, a residual \(C_2\)-torsor.  We also prove that a
-two-graph on six points has no four-set of constant triple sign exactly when
-\(S^2=5I\), and that for a symmetric conference matrix of order \(n\) the
-least \((I+S)/2\)-stable lattice containing \(\Z^n\) is \(D_n^\vee\); at
-\(n=6\) the reduction of \(D_6^\vee\) modulo \(2\) is a nonsplit extension
-over \(\F_4\), on whose submodule \(S\mapsto-S\) acts by Frobenius.
+along a rational normal quartic found over \(\mathbf C\) by Pinardin and
+Zhang, are exactly \(5s\pm3\sqrt5\,c\).  The mechanism is the golden
+idempotent \((I+S/\sqrt5)/2\) of the conference matrix \(S\): the chordal
+cubics are the determinants of the frame operators of the six icosahedral
+axes in the two eigenspaces of \(S\), and \(c\) is the determinant of the
+cross frame between them.  The conference cubic, whose singular points are
+six nodes, has automorphism group \(S_5\) and determines the six points, the
+group and the pencil; so does the pair of chordal cubics, but not a single
+one, and the choice between the two is a choice of \(\sqrt5\) twisted by the
+sign of the two-graph, a residual \(C_2\)-torsor.  In characteristic zero
+the singular members of the pencil are \(s\), \(c\), the two chordal members
+and two members with five \(A_2\)-singularities; this last statement rests
+on a Gr\"obner-basis computation.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Segre cubic; chordal cubic; conference matrix;
@@ -137,8 +133,7 @@ With the notation above:
 
 Over \(\mathbf C\) the pencil and its two chordal members are due to
 Pinardin and Zhang \cite[\S6.2, (6.3)--(6.4)]{PinardinZhang2025}.  Part~(a),
-the criterion in~(b) and the range of characteristics are proved here.  The
-constants have one source.
+the criterion in~(b) and the range of characteristics are proved here.
 
 \begin{theorem}[Golden frame determinants]
 \label{thm:frame-determinant}
@@ -176,7 +171,8 @@ Let \(r\in\Kbar\) with \(r^2=5\), and put
 \item For \(x\in\Kbar^{\Omega}\) let \(M(x)\colon W_{-r}\to W_r\) be the map
   \(b\mapsto P_r(x_\omega b_\omega)_\omega\).  In any bases of \(W_{-r}\)
   and \(W_r\), \(\det M(x)\) is a nonzero constant multiple of
-  \(\hat c_S(x)\).  Moreover
+  \(\hat c_S(x)\); in bases orthonormal for the standard form it is
+  \(\pm\hat c_S(x)/(10r)\).  Moreover
   \[
    s=\tfrac1{10}\,(h_r+h_{-r}),\qquad
    c_S=\tfrac1{6r}\,(h_r-h_{-r}).
@@ -218,26 +214,49 @@ Work over \(\Kbar\).
 
 In characteristic zero the automorphism group in~(a) was found by Cheltsov,
 Tschinkel and Zhang \cite[Proposition~7.3(8)]{CTZ2025} by enumerating
-subgroups of \(S_6\), and the automorphism group of the chordal cubic is
-classical \cite[\S5]{CheltsovEtAl2025Chordal}.
+subgroups of \(S_6\); the automorphism group of the chordal cubic over
+\(\mathbf C\) is treated in \cite[\S5]{CheltsovEtAl2025Chordal}.  The
+proofs below are self-contained and hold in every characteristic other
+than \(2\), \(3\) and \(5\).
 
-The two chordal cubics are not distinguished by the conference cubic.  Let
-\(T_{\mathrm{ch}}\) be the set of the two chordal members,
-\(T_5=\{r:r^2=5\}\) and \(T_{\mathrm{conf}}=\{[S],[-S]\}\).  Since
-\(5s+3r\,c_S\) is unchanged when \(r\) and \(S\) change sign together,
-\[
-        T_{\mathrm{ch}}=(T_5\times T_{\mathrm{conf}})/C_2
-\]
-as sets with actions of \(N\) and of \(\Gal(\Kbar/K)\)
-(Proposition~\ref{prop:torsors}).  The outer coset \(N\setminus G\) moves
-\(T_{\mathrm{conf}}\) and fixes \(T_5\); Galois conjugation moves \(T_5\)
-and fixes \(T_{\mathrm{conf}}\); both exchange the chordal cubics.  A chordal
-form is therefore a conference form together with a square root of \(5\)
-(Corollary~\ref{cor:chordal-conference}).  This is the residual
-\(C_2\)-torsor of the title, and it is not the torsor \(T_{\mathrm{conf}}\)
-of the global sign.
+The two chordal cubics are not distinguished by the conference cubic: since
+\(5s+3r\,c_S\) is unchanged when \(r\) and \(S\) change sign together, the
+pair of chordal members is the quotient of \(\{\pm\sqrt5\}\times\{[S],[-S]\}\)
+by the simultaneous sign change, the residual \(C_2\)-torsor of the title
+(Section~\ref{sec:torsors}).
 
-\subsection{Two results on the same operator}
+In characteristic zero we also determine the singular members of the
+pencil: they are \(s\), \(c_S\), \(h_{\pm r}\) and the two members
+\(c_S\pm\sqrt{-3}\,s\) with five \(A_2\)-singularities, and the
+discriminant vanishes on the pencil to orders \(10\), \(6\), \(22\), \(22\),
+\(10\), \(10\) at them (Proposition~\ref{prop:singular-members}).  This
+statement rests on a Gr\"obner-basis computation; the other results of the
+paper do not use a computation.
+
+\subsection{Strategy}
+
+Everything follows from \(S^2=5I\).  It makes
+\(P_r=\tfrac12(I+r^{-1}S)\) a symmetric idempotent of rank three whose
+\(3\times3\) principal minors are \((5\pm r)/100\) according to the triple
+sign, and expanding \(\det\sum x_\omega v_\omega\otimes v_\omega\) by
+principal minors gives Theorem~\ref{thm:frame-determinant}(2) at once.  The
+two places where the argument has to do more than linear algebra are the
+following.  The first is the bound ``at most two chordal members'' in
+Theorem~\ref{thm:pencil}(b): a chordal member determines a \(G\)-stable
+rational normal quartic, hence a lift of \(G\) to \(\operatorname{SL}_2\),
+and there are only two such lifts with \(\Sym^4U\cong A\).  The second is
+the exactness of the six nodes (Proposition~\ref{prop:conference-nodes}).
+Writing \(c_S\) as the determinant of the cross frame
+\(M(x)\colon W_{-r}\to W_r\), a singular point is a point where \(M(x)\) has
+rank at most one.  Rank two is excluded by a support count; rank at most one
+with distinct coordinates would make \(W_{-r}\) a space of polynomial
+multiples of one vector, and a fifth divided difference then produces a
+linear relation among the six tensors \(v'_\omega\otimes v'_\omega\), which
+are independent.  The reconstruction theorem follows because the six nodes
+form a projective frame, and the stabilizer of the chordal pair normalizes
+\(G\).
+
+\subsection{Two results on the conference matrix}
 
 Two further results concern the conference matrix itself.  For a Seidel
 matrix \(S\) of any order \(n\), call a four-set \emph{aligned} when
@@ -276,14 +295,19 @@ in general position is the determinant of a \(3\times3\) matrix of linear
 forms, with nodes at the points of rank one, goes back to C.~Segre; see
 Dolgachev \cite[\S3]{Dolgachev2016Segre}.  The member with automorphism group
 \(S_5\) is \cite[Proposition~7.3(8)]{CTZ2025}.  The ten nodes of the Segre
-cubic are classical.  We have not found the basis \((s,c_S)\), the criterion
+cubic are classical \cite[\S9.4.4]{DolgachevCAG}.  Remark~\ref{rem:binary-forms}
+explains the pencil, the twelve points and the determinant identities by
+Klein's binary forms of the icosahedron.  We have not found the basis \((s,c_S)\), the criterion
 \(5b^2=9a^2\), the statement in positive characteristic, or the determinant
 identities of Theorem~\ref{thm:frame-determinant} in the sources we
 consulted.
 
-The order-six conference two-graph is classical
-\cite{GoethalsSeidel1967,BMS1979}; Goethals and Seidel speak of C-matrices
-and their equivalence.
+The order-six conference two-graph is classical: van Lint and Seidel obtain
+an equilateral set of six lines in the elliptic plane, at angle
+\(\arccos(1/\sqrt5)\), from the twelve vertices of the icosahedron, and
+introduce the C-matrices, Seidel matrices whose square is a multiple of the
+identity \cite[\S\S1--2, \S5]{VanLintSeidel1966}; see also
+\cite{GoethalsSeidel1967,BMS1979}.
 
 Rauschning and Slodowy realize the rational
 six-dimensional \(A_5\)-module on inversion-odd functions on a class of
@@ -344,7 +368,9 @@ is the normalizer of a Sylow \(5\)-subgroup, and \(\omega\mapsto G_\omega\)
 identifies \(\Omega\) with the six Sylow \(5\)-subgroups of \(G\).  The
 permutation character of \(G\) on \(\Omega\) is \(1+\chi_5\) with
 \(\chi_5=(5,1,-1,0,0)\) on the classes of elements of order
-\(1,2,3,5,5\); as \(|G|\) is invertible, \(A\) is absolutely irreducible.
+\(1,2,3,5,5\); as \(|G|\) is invertible, \(A\) is absolutely irreducible,
+being the reduction of an absolutely irreducible module of characteristic
+zero in a characteristic prime to \(|G|\).
 
 \begin{lemma}[The invariant conference pair]
 \label{lem:conference-pair}
@@ -374,7 +400,8 @@ functions belong to \(\pm(J-I)\), which are not conference matrices.  The two
 remaining sign functions are opposite.  The Paley two-graph is
 \(G\)-invariant: \(z\mapsto z+1\) and \(z\mapsto4z\) fix \(S\), and
 \(z\mapsto-1/z\) carries \(S\) to \(DSD\) with \(D_\alpha=\chi(\alpha)\) for
-\(\alpha\ne0,\infty\) and \(D_0=D_\infty=1\).  Hence \(\sigma_S\) is one of
+\(\alpha\ne0,\infty\) and \(D_0=D_\infty=1\); these three maps generate
+\(\operatorname{PSL}_2(5)\).  Hence \(\sigma_S\) is one of
 the two nonconstant invariant functions and \(\sigma_{-S}=-\sigma_S\) is the
 other.  By~(i), \(N\setminus G\) exchanges them.
 
@@ -392,10 +419,14 @@ order \(720/12=60\) and contains \(G\).  The set
 \(N\).
 \end{proof}
 
-A representative of \([S]\) with one positive row has a five-cycle of one
-sign on the other five points; with positive edges on the cycle it is the
-zero-energy jammed state on six nodes of the social-balance model of Marvel,
-Strogatz and Kleinberg \cite{MarvelStrogatzKleinberg2009}.
+Switching a conference two-graph so that one row is negative leaves a
+five-cycle of positive edges with all other edges negative.  This is the
+six-node zero-energy jammed state of the social-balance model of Marvel,
+Strogatz and Kleinberg \cite{MarvelStrogatzKleinberg2009}, jammed in their
+non-strict sense: since every \(m(\alpha\beta)\) of
+Lemma~\ref{lem:aligned-four-sets} vanishes, each edge lies in as many
+balanced as unbalanced triangles, and a single sign change leaves the
+energy unchanged.
 
 For \(g\in G\) there is a diagonal sign matrix \(D_g\), unique up to sign,
 with \(P_gSP_g^{-1}=D_gSD_g\); then
@@ -581,10 +612,14 @@ Veronese map, a rational curve of degree four.  A self-adjoint \(Y\) is
 orthogonal to all these points exactly when the quadratic form
 \(w\mapsto w\cdot Yw\) vanishes on the conic, that is, when \(Y\) is a
 scalar; so the curve spans the traceless hyperplane and is a rational normal
-quartic.  Its secant variety consists of endomorphisms of rank at most two,
-hence lies in the cubic \(\det=0\); since the secant variety of a rational
-normal quartic is itself a cubic hypersurface
-\cite[\S5]{CheltsovEtAl2025Chordal}, the two coincide.
+quartic.  The cubic \(\det=0\) in the traceless hyperplane is reduced and
+irreducible: otherwise two of its components, or a multiple component, would
+make it singular along a surface, whereas its singular locus is this curve.
+The secant variety of the curve consists of endomorphisms of rank at most
+two, hence lies in the cubic.  It is irreducible, and it has dimension
+three, since a surface containing all secant lines of the curve would be a
+cone with vertex at every point of the curve, hence a plane.  So the two
+coincide.
 
 It remains to transport the curve to \(\PP(A)\).  For \(x\in A\) and any
 \(\alpha\),
@@ -619,8 +654,11 @@ triples, which \(\sigma_S\) separates:
 left side and \(\hat c_S\) are invariant under \(x\mapsto x+t\one\)
 (Lemma~\ref{lem:triangle-cubic}), while the derivative of \(e_3\) along
 \(\one\) is \(4e_2\ne0\).  So \(a=0\), and \(b\ne0\) because
-\(\kappa_T\ne0\).  The two displayed identities are immediate from
-\(h_{\pm r}=5s\pm3r\,c_S\).
+\(\kappa_T\ne0\).  In orthonormal bases \(\Gamma'=I\), and
+\((\det V_T)^2\) and \((\det V'_T)^2\) are the Gram determinants
+\((5\pm r\sigma_S(T))/100\) of~(1), so
+\(b^2=\kappa_T^2=(25-5)/10^4=1/500\) and \(b=\pm1/(10r)\).  The two
+displayed identities are immediate from \(h_{\pm r}=5s\pm3r\,c_S\).
 \end{proof}
 
 \begin{remark}[Rational points]
@@ -631,58 +669,6 @@ on \(W_r\otimes\mathbf R\) in both real embeddings of \(\Q(\sqrt5)\),
 because \(P_r\) is a real orthogonal projector; so \(R_r\) has no point over
 \(\Q(\sqrt5)\).  Over a finite field containing \(r\) it has \(q+1\) points.
 \end{remark}
-
-For later use we record the scheme structure of the singular locus.  All
-rational normal quartics in \(\PP^4\) are projectively equivalent, so every
-chordal cubic is projectively equivalent over \(\Kbar\) to the Hankel cubic
-\[
- H=\det\!\begin{pmatrix}
-       z_0&z_1&z_2\\ z_1&z_2&z_3\\ z_2&z_3&z_4
-     \end{pmatrix}
-  =z_0z_2z_4+2z_1z_2z_3-z_0z_3^2-z_1^2z_4-z_2^3 ,
-\]
-the secant variety of the curve
-\([\lambda^4:\lambda^3\mu:\lambda^2\mu^2:\lambda\mu^3:\mu^4]\).
-
-\begin{lemma}[Singular scheme of the Hankel cubic]
-\label{lem:hankel-singular-locus}
-Over a field of characteristic other than \(2\) and \(3\), the saturation of
-the Jacobian ideal of \(H\) is the ideal of the rational normal quartic.
-\end{lemma}
-
-\begin{proof}
-The five partial derivatives are
-\[
-\begin{split}
- z_2z_4-z_3^2,&\qquad 2(z_2z_3-z_1z_4),\\
- z_0z_4+2z_1z_3-3z_2^2,&\qquad 2(z_1z_2-z_0z_3),\\
- z_0z_2-z_1^2.&
-\end{split}
-\]
-Let \(I_R\) be the ideal of the six \(2\times2\) minors of
-\[
- \begin{pmatrix}z_0&z_1&z_2&z_3\\z_1&z_2&z_3&z_4\end{pmatrix},
-\]
-which define the rational normal quartic scheme.  Four minors are scalar
-multiples of the first, second, fourth and fifth derivatives.  Write the
-other two as
-\[
- a=z_0z_4-z_1z_3,\qquad b=z_1z_3-z_2^2.
-\]
-The middle derivative is \(a+3b\), so the Jacobian ideal \(J\) is contained
-in \(I_R\).  Conversely, on \(D(z_2)\), the identity
-\[
- z_2a=z_0(z_2z_4-z_3^2)+z_3(z_0z_3-z_1z_2)
-\]
-puts \(a\), and then \(b\), in \(J_{z_2}\).  On \(D(z_0)\),
-\[
- z_0b=z_1(z_0z_3-z_1z_2)-z_2(z_0z_2-z_1^2)
-\]
-does the same, and the identity obtained by \(z_i\leftrightarrow z_{4-i}\)
-handles \(D(z_4)\).  These three open sets cover the projective Jacobian
-scheme, since \(z_0=z_2=z_4=0\) and the outer two derivatives force
-\(z_1=z_3=0\).  Hence the saturation of \(J\) is \(I_R\).
-\end{proof}
 
 \section{The pencil}
 \label{sec:pencil}
@@ -714,10 +700,16 @@ Let \(f\in\Pi_{\Kbar}\) be chordal with singular quartic \(R\).  Then \(R\)
 is \(G\)-stable, and \(G\) acts faithfully on \(R\cong\PP^1\): the kernel is
 normal in the simple group \(G\), and an element acting trivially on \(R\)
 acts trivially on its span \(\PP(A)\).  The embedding \(R\subset\PP(A)\) is
-given by the complete linear system of degree four, so the action lifts to a
-faithful two-dimensional representation \(U\) of the binary icosahedral
-group \(\widetilde G\) with \(A\cong\Sym^4U\) as projective representations
-of \(G\), and \(R\) is the image of the equivariant map
+given by the complete linear system of degree four, so the action of \(G\)
+on \(R\cong\PP^1\) lifts to \(\operatorname{SL}_2\).  The preimage
+\(\widetilde G\) of \(G\) is the binary icosahedral group: it is a central
+extension of \(G\) by \(\{\pm1\}\), nonsplit because \(-1\) is the only
+involution of \(\operatorname{SL}_2\) in odd characteristic while \(G\)
+contains involutions.  This gives a faithful two-dimensional representation
+\(U\) of \(\widetilde G\) with \(A\cong\Sym^4U\) as projective
+representations of \(G\), hence as linear representations, because \(G\) is
+perfect and so has no nontrivial character to twist by; and \(R\) is the
+image of the equivariant map
 \(\PP(U)\to\PP(\Sym^4U)\cong\PP(A)\).  The order \(120\) of \(\widetilde G\)
 is invertible in \(K\), so its representation theory over \(\Kbar\) is
 semisimple with the Brauer characters equal to the ordinary ones.  There are
@@ -727,6 +719,36 @@ isomorphism \(\Sym^4U\to A\) is unique up to a scalar by Schur's lemma.  So
 there are at most two \(G\)-stable rational normal quartics in \(\PP(A)\),
 and at most two chordal members.
 \end{proof}
+
+\begin{remark}[Binary forms]
+\label{rem:binary-forms}
+Over \(\mathbf C\) the identities of this paper have a classical source in
+the binary forms of the icosahedron.  With \(A\cong\Sym^4U\) as in the proof
+of~(b), the plethysm
+\(\Sym^3(\Sym^4U)\cong\Sym^{12}U\oplus\Sym^8U\oplus\Sym^6U\oplus\Sym^4U\oplus\Sym^0U\)
+has its \(\widetilde G\)-invariants in \(\Sym^0U\), the catalecticant, which
+is the chordal cubic of the quartic \(R\), and in \(\Sym^{12}U\), Klein's
+form \(f\) of degree twelve vanishing at the vertices of the icosahedron
+\cite[Part~I, Chapter~II, \S13, (55)]{Klein1888}.  This gives \(\dim\Pi=2\) again; and since restricting a
+cubic to \(R\) is the projection to \(\Sym^{12}U\), every member other than
+the chordal one cuts \(R\) in the twelve zeros of \(f\), which is
+Proposition~\ref{prop:twelve-points}(i).  The product \(\prod_\omega
+w_\omega\) of Lemma~\ref{lem:sextic} is an invariant of degree six of the
+rotation group of the icosahedron on \(W_r\), and its restriction to the
+conic \(w\cdot w=0\) is a multiple of \(f\), as is Klein's ternary invariant
+\(B\) of degree six \cite[Part~II, Chapter~IV, \S2, (14)--(15)]{Klein1888}.
+Similarly \(W_r\cong\Sym^2U\) and
+\(\Sym^2W_r\cong\Sym^4U\oplus\Sym^0U\), so
+Theorem~\ref{thm:frame-determinant}(2) identifies \(A\) with the traceless
+part of \(\Sym^2W_r\) and \(h_r\) with the determinant there.  Finally
+\(W_r\otimes W_{-r}\) is the sum of the irreducible representations of
+degrees four and five of \(G\), so the space \(L\) of cross frames in the
+proof of Proposition~\ref{prop:conference-nodes} is the five-dimensional
+summand of \(\operatorname{Hom}(W_{-r},W_r)\), and \(c_S\) is the
+determinant restricted to it.  The quadric \(\sum_\omega x_\omega^2=0\),
+which contains \(R_r\) by Proposition~\ref{prop:twelve-points}(i), is the
+unique \(G\)-invariant quadric, the threefold of \cite[(1.2)]{PinardinZhang2025}.
+\end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:pencil}\textup{(c)}, Segre cubic]
 A point \([x]\) of \(\PP(A)\) is singular on \(\{s=0\}\) exactly when the
@@ -790,7 +812,10 @@ point.
 
 Suppose instead that the six values \(x_\omega\) are distinct.  If
 \(C=W'\) then \(D_x\) preserves \(W'\) and \(x\) is constant, which is
-excluded.  So \(\dim C=2\), and the planes \(C\) and \(D_xC\) of \(W'\) meet:
+excluded.  So \(\dim C=2\).  The map \(D_x\) is injective on \(C\), since
+\(x\) has at most one zero coordinate and a nonzero vector of \(W'\) has at
+least four nonzero ones; so \(C\) and \(D_xC\) are planes of \(W'\), and they
+meet:
 there is a nonzero \(b\in C\) with \(D_xb\in C\).  Then \(b\), \(D_xb\) and
 \(D_x^2b\) lie in \(W'\).  They are independent, by a Vandermonde determinant
 on three points of the support of \(b\), so
@@ -830,25 +855,83 @@ A cubic with isolated singular points is not projectively equivalent to one
 singular along a curve; so the conference cubic is isomorphic to neither
 chordal cubic.
 
-The determinantal form of a six-nodal cubic and the description of its
-nodes as the points of rank one are classical \cite[\S3]{Dolgachev2016Segre};
-the proposition identifies the six rank-one points for this cubic and gives
-the two three-dimensional spaces as the eigenspaces of \(S\).
+The proposition identifies the six rank-one points of the classical
+determinantal presentation \cite[\S3]{Dolgachev2016Segre} for this cubic and
+gives the two three-dimensional spaces as the eigenspaces of \(S\).
 
-\begin{remark}[Further singular members]
-\label{rem:five-cusps}
-In characteristic zero the two members \(c_S\pm\sqrt{-3}\,s\) are also
-singular: each has five singular points of type \(A_2\), forming a
-\(G\)-orbit with stabilizer \(A_4\).  These are the cubic threefolds with
+\subsection{Singular members in characteristic zero}
+
+\begin{proposition}[Singular members]
+\label{prop:singular-members}
+Let \(K\) have characteristic zero, and write the members of
+\(\PP(\Pi_{\Kbar})\) as \([as+bc_S]\).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item The singular members are exactly \([s]\), \([c_S]\), the two chordal
+  members \([h_{\pm r}]\), and the two members with \(a^2+3b^2=0\), namely
+  \([c_S\pm\sqrt{-3}\,s]\).
+\item The Jacobian schemes of \(s\), \(c_S\) and \(c_S\pm\sqrt{-3}\,s\) are
+  finite, of lengths \(10\), \(6\), \(10\) and \(10\).  Each of
+  \(c_S\pm\sqrt{-3}\,s\) has exactly five singular points.
+\item The resultant of the five partial derivatives of \(as+bc_S\), a binary
+  form of degree \(80\) in \((a,b)\), is a nonzero rational multiple of
+  \[
+   a^6\,b^{10}\,(a^2+3b^2)^{10}\,(5b^2-9a^2)^{22}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+The members \(c_S\pm\sqrt{-3}\,s\) are the cubic threefolds with
 \(5A_2\)-singularities of \cite[\S\S3.2, 7]{PinardinZhang2025} and
-\cite[Lemma~8.3]{CMTZ2025II}; in the basis of
-\cite[(6.3)]{PinardinZhang2025} one has \(s=-3(f_1+f_2)\) and
-\(c_S=f_1-f_2\) for a suitable sign of \(S\).  We do not determine whether
-the six members \(s\), \(c_S\), \(h_{\pm r}\), \(c_S\pm\sqrt{-3}\,s\) exhaust
-the singular members of the pencil.
-\end{remark}
+\cite[Lemma~8.3]{CMTZ2025II}; their five singular points form a \(G\)-orbit
+with stabilizer \(A_4\), and each has length two in the Jacobian scheme, as
+an \(A_2\)-point must.  In the coordinates \(x_1,\dots,x_5\) of
+\cite{PinardinZhang2025}, with \(x_6=-\sum_{i\le5}x_i\) and the labelling
+\(x_{i+1}\mapsto i\in\F_5\), \(x_6\mapsto\infty\), their group is the
+\(G\) of Section~\ref{sec:two-graphs}, their cubics \(f_1,f_2\) of
+\cite[(6.3)]{PinardinZhang2025} satisfy \(s=-3(f_1+f_2)\) and
+\(f_1-f_2=-c_S\), their chordal members \cite[(6.4)]{PinardinZhang2025}
+satisfy \(5b^2=9a^2\), and their \(5A_2\)-member
+\((8-3\zeta_6)f_1+7f_2\) satisfies \(a^2+3b^2=0\).  By~(iii), the
+discriminant of cubic threefolds, which is the resultant of the partial
+derivatives up to a constant, vanishes on the pencil to the orders
+\(10\), \(6\), \(10\), \(10\) at \(s\), \(c_S\) and \(c_S\pm\sqrt{-3}\,s\),
+the total Milnor numbers, and to order \(22\) at each chordal member.
 
-\section{Square roots of five}
+\begin{proof}[Proof and trust boundary]
+The proposition rests on two computations in the model of
+Section~\ref{sec:two-graphs}, with coordinates \(x_0,\dots,x_4\) on \(A\);
+Appendix~\ref{sec:verification} lists the programs.  First, a Gr\"obner-basis
+computation over \(\Q\) saturates the Jacobian ideal of \(s+t\,c_S\) in
+\(\Q[x_0,\dots,x_4,t]\) at the irrelevant ideal and eliminates the
+coordinates.  The eliminant is \(t(3t^2+1)(5t^2-9)\).  If \(s+t_0c_S\) is
+singular at a point, that point lies on the saturated ideal over \(t_0\), so
+\(t_0\) is a root; together with the member \(c_S\) at \(t=\infty\), this
+gives the list in~(i), and every member listed is singular by
+Theorem~\ref{thm:pencil} and by~(ii).  The same program computes, over
+\(\Q\) and over \(\Q(t_0)\) for \(3t_0^2+1=0\), the degree of the saturated
+Jacobian ideal and of its radical: \(10,6,10\) and \(10,6,5\).  This is a
+trusted execution of the computer algebra system.
+
+Second, by~(i) and Euler's formula, the resultant \(\mathcal R(a,b)\) vanishes
+exactly at the six members of~(i).  It has rational coefficients, and both
+quadratic factors are irreducible over \(\Q\), so
+\(\mathcal R=\kappa\,a^{\alpha}b^{\beta}(a^2+3b^2)^{\gamma}(5b^2-9a^2)^{\delta}\)
+with \(\kappa\in\Q^\times\) and \(\alpha+\beta+2\gamma+2\delta=80\).  The
+exponents are read off from \(\mathcal R(1,t)\) modulo one prime \(p\) at which
+\(\kappa\) is a unit, by unique factorization in \(\F_p[t]\).  We compute
+\(\mathcal R(1,t)\) modulo \(p=2^{31}-1\) and \(p=10^9+7\) by Macaulay's
+formula \cite[\S6]{Macaulay1902} after a fixed integral change of
+coordinates on \(A\), by evaluation and interpolation; in both cases it is a
+nonzero constant times \(t^{10}(3t^2+1)^{10}(5t^2-9)^{22}\), of degree \(74\).
+This part uses only exact modular arithmetic.
+\end{proof}
+
+The prime-field censuses of Appendix~\ref{sec:verification} are consistent
+with~(i) at \(p=7,11,13\), but in positive characteristic the list of
+singular members is not determined here.
+
+\subsection{The choice of chordal cubic}
+
 \label{sec:torsors}
 
 Let \(T_5=\{r\in\Kbar:r^2=5\}\), let
@@ -1312,37 +1395,30 @@ well defined.  Since \(\varphi_{-S}=1-\varphi_S\), the two classes go to
 \(\epsilon\) is the Frobenius.
 \end{proof}
 
-Together with Proposition~\ref{prop:torsors} this places the three
-two-element sets on one footing: the global sign \(T_{\mathrm{conf}}\) is the
-set of primitive elements of \(E\), on which the outer coset acts by
-Frobenius; \(T_5\) is the set of square roots of \(5\); and the chordal pair
-is their contracted product.  In characteristic zero the exchange of the two
-eigenspaces of \(S\) by \(S\mapsto-S\) and by the outer automorphism is
-already in \cite[\S2]{RauschningSlodowy2002}; the proposition is its
-reduction modulo \(2\).
+In characteristic zero the exchange of the two eigenspaces of \(S\) by
+\(S\mapsto-S\) and by the outer automorphism is in
+\cite[\S2]{RauschningSlodowy2002}; the proposition records its reduction
+modulo \(2\).
 
 \section{Conclusion and open problems}
 \label{sec:conclusion}
 
-One operator governs the configuration.  The conference matrix \(S\) of the
-six points has two eigenspaces; the determinant on symmetric tensors of
-either, written in the frame of the six axes, is a chordal cubic; the
-determinant between the two is the conference cubic; and their sum is the
-Segre cubic.  The conference cubic or the chordal pair reconstructs the six
-points and the icosahedral group, and what a single chordal cubic adds to the
-conference cubic is a square root of \(5\).  The same operator, halved and
-shifted, generates the quadratic ring acting on \(D_6^\vee\), and its
-reduction modulo \(2\) carries the sign of the two-graph as an element of
-\(\F_4\).
+The conference matrix \(S\) of the six points has two eigenspaces.  The
+determinant on symmetric tensors of either, written in the frame of the six
+axes, is a chordal cubic; the determinant between the two is the conference
+cubic; and their sum is the Segre cubic.  The conference cubic or the
+chordal pair reconstructs the six points and the icosahedral group, and what
+a single chordal cubic adds to the conference cubic is a square root of
+\(5\).  In characteristic zero these four cubics and the two
+\(5A_2\)-members are all the singular members of the pencil.
 
 We close with four problems.
 \begin{enumerate}[leftmargin=2.4em]
-\item \emph{Singular members.}  Determine all singular members of the
-  pencil in each characteristic.  In characteristic zero the discriminant
-  of cubic threefolds has degree \(80\); the nodal members and the two
-  members of Remark~\ref{rem:five-cusps} account for \(10+6+10+10\) if the
-  pencil meets the discriminant there with the multiplicities of the Milnor
-  numbers, which would leave multiplicity \(22\) at each chordal member.
+\item \emph{Singular members in positive characteristic.}  For each
+  \(p\ge7\), determine the singular members of the pencil over
+  \(\overline{\F}_p\) and the orders of the discriminant at them; in
+  characteristic zero they are given by
+  Proposition~\ref{prop:singular-members}.
 \item \emph{Klein's cubic.}  The cubic threefold of Klein is invariant under
   \(\operatorname{PSL}_2(11)\), whose icosahedral subgroups act through the
   irreducible representation of degree five; it is therefore projectively a
@@ -1448,9 +1524,11 @@ mechanism and nothing else; no map between them is asserted.
 \label{sec:verification}
 
 Every statement of the numbered sections is proved in the text, apart from
-the cited classical facts.  No proof uses a computation.  The programs below
-replay finite statements, cross-check one of them by another method, and
-support the placement paragraph of the series coda.
+the cited classical facts and Proposition~\ref{prop:singular-members}, which
+rests on the computations described below.  The other programs replay
+finite statements, identify the coordinates of \cite{PinardinZhang2025},
+cross-check one statement by another method, and support the placement
+paragraph of the series coda.
 
 The program \texttt{verification/evidence/frame\_determinants.py} uses exact
 arithmetic over \(\Q\), \(\Q(\sqrt5)\) and prime fields in the model of
@@ -1461,7 +1539,7 @@ Theorem~\ref{thm:frame-determinant}; the identities of
 Lemma~\ref{lem:sextic}; the singular points of \(s\), \(c_S\) and
 \(h_{\pm r}\) over \(\F_7\), \(\F_{11}\), \(\F_{13}\), with the rank of the
 Hessian at each isolated one, and the five singular points of corank one of
-the members of Remark~\ref{rem:five-cusps} over \(\F_7\) and \(\F_{13}\);
+the members \(c_S\pm\sqrt{-3}\,s\) over \(\F_7\) and \(\F_{13}\);
 Proposition~\ref{prop:twelve-points}(i) over \(\F_{11}\);
 Lemma~\ref{lem:aligned-four-sets} for all two-graphs on at most seven points
 and a fixed pseudorandom sample for \(8\le n\le12\);
@@ -1471,13 +1549,31 @@ and~\ref{prop:global-negation-frobenius} by enumeration of the sixty-four
 elements of \(M\).  The prime-field censuses are illustrations: they list
 rational points only.
 
+The program \texttt{singular\_members.py} carries
+Proposition~\ref{prop:singular-members}.  It writes the Singular script
+\texttt{singular\_members.sing}, which computes the eliminant and the
+degrees of the saturated Jacobian ideals and their radicals over \(\Q\) and
+\(\Q(\sqrt{-3})\); this part is a trusted execution of Singular~4.4.1.
+Independently, and with the Python standard library only, it computes the
+resultant of the partial derivatives modulo two primes by Macaulay's
+formula: the Macaulay matrix in degree six has size \(210\), its
+extraneous minor \(130\), and the coordinate change is generated by a fixed
+linear congruential sequence recorded in the certificate.
+
+The program \texttt{pinardin\_zhang\_coordinates.py} checks, with exact
+rational arithmetic, the identification of the coordinates, group, quadric,
+cubics and special members of \cite{PinardinZhang2025} stated after
+Proposition~\ref{prop:singular-members}; it also finds that the \(120\)
+labellings carrying their group onto \(G\) give \(f_1-f_2=\pm c_S\), sixty
+with each sign.
+
 The program \texttt{conference\_node\_completeness.py} is a cross-check of
 Proposition~\ref{prop:conference-nodes} over \(\F_{11}\) by a different
 method: it computes the Hilbert function of the Jacobian ideal of the
 conference cubic and finds a finite scheme of degree six.
 
-The third program, \texttt{companion\_placement.py}, supports only the
-placement paragraph of the series coda.  It runs the matching-module code of
+The program \texttt{companion\_placement.py} supports only the placement
+paragraph of the series coda.  It runs the matching-module code of
 \cite{RuddFactorization2026}.  That code is stored, with the data files it
 reads, in the directory \texttt{frozen} beside the program, and the size and
 SHA-256 hash of every such file are recorded.  The output is a trusted
@@ -1488,20 +1584,25 @@ From the paper directory,
 \small\ttfamily
 make check
 \end{center}
-runs these programs and a fourth, the export generator in the directory
-\texttt{verification}, which rebuilds a machine-readable summary from the
-three certificates.  It then lints and builds the manuscript and fails on
-any LaTeX warning.  The four programs end with the lines
+runs these programs and the export generator in the directory
+\texttt{verification}, which rebuilds a machine-readable summary from three
+of the certificates.  It then lints and builds the manuscript and fails on
+any LaTeX warning.  The programs end with the lines
 \begin{center}
 \small\ttfamily
 \begin{tabular}{@{}l@{}}
 CHECK OK (FRAME\_DETERMINANTS\_REPLAYED)\\
+CHECK OK (SINGULAR\_MEMBERS\_REPLAYED)\\
+CHECK OK (PINARDIN\_ZHANG\_COORDINATES\_REPLAYED)\\
 CHECK OK (EXACTLY\_SIX\_REDUCED\_NODES)\\
 CHECK OK (PLACEMENT\_REPLAYED)\\
 sparse-shadow export: PASS
 \end{tabular}
 \end{center}
-They need only the Python standard library.
+The Nix flake of the paper pins Python~3.14.6 and Singular~4.4.1; the
+programs use only the Python standard library, and Singular only in
+\texttt{singular\_members.sing}.  The evidence programs take about
+one minute on one core.
 
 \section*{AI assistance disclosure}
 
@@ -1562,6 +1663,11 @@ I.~Dolgachev,
 \newblock Corrado Segre and nodal cubic threefolds,
 \newblock arXiv:1501.06432v1 (2015).
 
+\bibitem{DolgachevCAG}
+I.~V. Dolgachev,
+\newblock \emph{Classical Algebraic Geometry: A Modern View},
+\newblock author's version (2012).
+
 \bibitem{GoethalsSeidel1967}
 J.-M. Goethals and J.~J. Seidel,
 \newblock Orthogonal matrices with zero diagonal,
@@ -1605,6 +1711,18 @@ A.~Iranmanesh and J.~Askari Farsangi,
 Seidel matrix},
 \newblock \emph{Journal of Applied Mathematics and Informatics} \textbf{33}
 (2015), 627--633, doi:10.14317/jami.2015.627.
+
+\bibitem{Klein1888}
+F.~Klein,
+\newblock \emph{Lectures on the Ikosahedron, and the Solution of Equations of
+the Fifth Degree},
+\newblock translated by G.~G. Morrice, Tr\"ubner \& Co., London (1888).
+
+\bibitem{Macaulay1902}
+F.~S. Macaulay,
+\newblock Some formulae in elimination,
+\newblock \emph{Proceedings of the London Mathematical Society} \textbf{35}
+(1902), 3--27, doi:10.1112/plms/s1-35.1.3.
 
 \bibitem{MarvelStrogatzKleinberg2009}
 S.~A. Marvel, S.~H. Strogatz and J.~M. Kleinberg,
@@ -1651,6 +1769,12 @@ D.~E. Taylor,
 \newblock Regular 2-graphs,
 \newblock \emph{Proceedings of the London Mathematical Society (3)}
 \textbf{35} (1977), 257--274.
+
+\bibitem{VanLintSeidel1966}
+J.~H. van Lint and J.~J. Seidel,
+\newblock Equilateral point sets in elliptic geometry,
+\newblock \emph{Indagationes Mathematicae} \textbf{28} (1966), 335--348,
+doi:10.1016/S1385-7258(66)50038-5.
 
 \end{thebibliography}
 
