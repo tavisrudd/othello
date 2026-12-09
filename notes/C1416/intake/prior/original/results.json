@@ -1,0 +1,674 @@
+{
+  "curve": {
+    "a2": -1,
+    "a4": -77,
+    "a6": 289,
+    "discriminant": -340736,
+    "c4": 3712,
+    "point_order_17": [
+      0,
+      17
+    ],
+    "point_order_31_mod_653": [
+      8,
+      11
+    ],
+    "traces": {
+      "3": -1,
+      "13": -4,
+      "17": 6,
+      "23": 3,
+      "43": 10,
+      "47": 0,
+      "107": -6,
+      "653": 3
+    }
+  },
+  "local_43": {
+    "p": 43,
+    "ell": 17,
+    "trace": 10,
+    "E_order": 34,
+    "power_sums": [
+      2,
+      10,
+      14,
+      -290,
+      -3502,
+      -22550,
+      -74914,
+      220510
+    ],
+    "roots": [
+      1,
+      9
+    ],
+    "F_eigenvalues": [
+      8,
+      4,
+      2,
+      1,
+      9,
+      13,
+      15,
+      16
+    ],
+    "plus_indices": [
+      3
+    ],
+    "minus_indices": [
+      7
+    ],
+    "det_1_minus_F": {
+      "factors": [
+        34,
+        2182,
+        103906,
+        3277798
+      ],
+      "fraction": "25267162626361744/6321363049",
+      "valuation": 1
+    },
+    "det_1_plus_F": {
+      "factors": [
+        54,
+        1602,
+        58806,
+        3718818
+      ],
+      "fraction": "18918331688632464/6321363049",
+      "valuation": 1
+    },
+    "quadratic": {
+      "q": 1849,
+      "trace": 14,
+      "E_order": 1836,
+      "det_1_minus_F2": "478012563396129256409463126057216/39959630797262576401",
+      "valuation": 2,
+      "F2_eigenvalues": [
+        13,
+        16,
+        4,
+        1,
+        13,
+        16,
+        4,
+        1
+      ],
+      "graph_scalar_abs_mod_ell": 11
+    },
+    "graph_scalar_abs_mod_ell": 2,
+    "calibration_composite_abs_mod_ell": 4
+  },
+  "local_653": {
+    "p": 653,
+    "ell": 31,
+    "trace": 3,
+    "E_order": 651,
+    "power_sums": [
+      2,
+      3,
+      -1297,
+      -5850,
+      829391,
+      6308223,
+      -522667654,
+      -5687272581
+    ],
+    "roots": [
+      1,
+      2
+    ],
+    "F_eigenvalues": [
+      4,
+      8,
+      16,
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "plus_indices": [
+      3
+    ],
+    "minus_indices": [],
+    "det_1_minus_F": {
+      "factors": [
+        651,
+        432912,
+        272563263,
+        187790352939
+      ],
+      "fraction": "14425178994722580805423254384/77531660905535929",
+      "valuation": 1
+    },
+    "det_1_plus_F": {
+      "factors": [
+        657,
+        421212,
+        285179709,
+        176415807777
+      ],
+      "fraction": "13922660209777927568903565612/77531660905535929",
+      "valuation": 0
+    },
+    "quadratic": {
+      "q": 426409,
+      "trace": -1297,
+      "E_order": 427707,
+      "det_1_minus_F2": "200836865608748441199816833022624053245262173878510643008/6011158442771008350019598709893041",
+      "valuation": 1,
+      "F2_eigenvalues": [
+        16,
+        2,
+        8,
+        1,
+        4,
+        16,
+        2,
+        8
+      ],
+      "graph_scalar_abs_mod_ell": 30
+    },
+    "graph_scalar_abs_mod_ell": 8,
+    "calibration_composite_abs_mod_ell": 8
+  },
+  "paths": {
+    "23": {
+      "path": [
+        9,
+        1,
+        13,
+        9
+      ],
+      "depth": 3,
+      "edge_squareclasses": [
+        12,
+        7,
+        20
+      ],
+      "delta": 1,
+      "legendre_delta": 1,
+      "derivatives": [
+        3,
+        6,
+        16
+      ]
+    },
+    "43": {
+      "path": [
+        8,
+        8
+      ],
+      "depth": 1,
+      "edge_squareclasses": [
+        15
+      ],
+      "delta": 15,
+      "legendre_delta": 1,
+      "derivatives": [
+        13
+      ]
+    },
+    "47": {
+      "path": [
+        32,
+        16,
+        25,
+        36,
+        27,
+        32
+      ],
+      "depth": 5,
+      "edge_squareclasses": [
+        34,
+        0,
+        10,
+        32,
+        11
+      ],
+      "delta": 0,
+      "legendre_delta": 0,
+      "derivatives": [
+        29,
+        28,
+        15,
+        36,
+        3
+      ]
+    },
+    "107": {
+      "path": [
+        31,
+        82,
+        84,
+        77,
+        91,
+        5,
+        55,
+        20,
+        31
+      ],
+      "depth": 8,
+      "edge_squareclasses": [
+        35,
+        30,
+        23,
+        25,
+        0,
+        0,
+        46,
+        95
+      ],
+      "delta": 0,
+      "legendre_delta": 0,
+      "derivatives": [
+        37,
+        18,
+        39,
+        6,
+        13,
+        58,
+        84,
+        94
+      ]
+    },
+    "653": {
+      "path": [
+        468,
+        175,
+        474,
+        526,
+        279,
+        508,
+        188,
+        401,
+        165,
+        296,
+        87,
+        371,
+        475,
+        647,
+        23,
+        539,
+        611,
+        447,
+        373,
+        204,
+        468
+      ],
+      "depth": 20,
+      "edge_squareclasses": [
+        140,
+        121,
+        314,
+        292,
+        9,
+        650,
+        532,
+        545,
+        308,
+        283,
+        304,
+        502,
+        255,
+        261,
+        245,
+        535,
+        441,
+        86,
+        451,
+        145
+      ],
+      "delta": 42,
+      "legendre_delta": 1,
+      "derivatives": [
+        21,
+        108,
+        283,
+        507,
+        11,
+        2,
+        27,
+        232,
+        107,
+        355,
+        253,
+        14,
+        641,
+        274,
+        393,
+        593,
+        19,
+        539,
+        239,
+        213
+      ]
+    }
+  },
+  "matching_checks": {
+    "permutations": 5040,
+    "matchings": 105,
+    "per_matching": 48,
+    "symmetric_words": 35,
+    "surviving_words": 8
+  },
+  "optimal_degrees_conditional": [
+    {
+      "r": 1,
+      "n": 1,
+      "degree": 6,
+      "rank_lower_bound_if_seed": 2
+    },
+    {
+      "r": 2,
+      "n": 1,
+      "degree": 24,
+      "rank_lower_bound_if_seed": 3
+    },
+    {
+      "r": 3,
+      "n": 1,
+      "degree": 48,
+      "rank_lower_bound_if_seed": 4
+    },
+    {
+      "r": 4,
+      "n": 2,
+      "degree": 864,
+      "rank_lower_bound_if_seed": 5
+    },
+    {
+      "r": 5,
+      "n": 2,
+      "degree": 1728,
+      "rank_lower_bound_if_seed": 6
+    },
+    {
+      "r": 6,
+      "n": 2,
+      "degree": 3456,
+      "rank_lower_bound_if_seed": 7
+    },
+    {
+      "r": 7,
+      "n": 2,
+      "degree": 20736,
+      "rank_lower_bound_if_seed": 8
+    },
+    {
+      "r": 8,
+      "n": 2,
+      "degree": 41472,
+      "rank_lower_bound_if_seed": 9
+    },
+    {
+      "r": 9,
+      "n": 2,
+      "degree": 82944,
+      "rank_lower_bound_if_seed": 10
+    },
+    {
+      "r": 10,
+      "n": 3,
+      "degree": 1492992,
+      "rank_lower_bound_if_seed": 11
+    },
+    {
+      "r": 11,
+      "n": 3,
+      "degree": 2985984,
+      "rank_lower_bound_if_seed": 12
+    },
+    {
+      "r": 12,
+      "n": 3,
+      "degree": 5971968,
+      "rank_lower_bound_if_seed": 13
+    },
+    {
+      "r": 13,
+      "n": 3,
+      "degree": 11943936,
+      "rank_lower_bound_if_seed": 14
+    },
+    {
+      "r": 14,
+      "n": 3,
+      "degree": 23887872,
+      "rank_lower_bound_if_seed": 15
+    },
+    {
+      "r": 15,
+      "n": 3,
+      "degree": 47775744,
+      "rank_lower_bound_if_seed": 16
+    },
+    {
+      "r": 16,
+      "n": 3,
+      "degree": 95551488,
+      "rank_lower_bound_if_seed": 17
+    },
+    {
+      "r": 17,
+      "n": 3,
+      "degree": 191102976,
+      "rank_lower_bound_if_seed": 18
+    },
+    {
+      "r": 18,
+      "n": 3,
+      "degree": 382205952,
+      "rank_lower_bound_if_seed": 19
+    },
+    {
+      "r": 19,
+      "n": 3,
+      "degree": 2293235712,
+      "rank_lower_bound_if_seed": 20
+    },
+    {
+      "r": 20,
+      "n": 3,
+      "degree": 4586471424,
+      "rank_lower_bound_if_seed": 21
+    },
+    {
+      "r": 21,
+      "n": 3,
+      "degree": 9172942848,
+      "rank_lower_bound_if_seed": 22
+    },
+    {
+      "r": 22,
+      "n": 3,
+      "degree": 18345885696,
+      "rank_lower_bound_if_seed": 23
+    },
+    {
+      "r": 23,
+      "n": 3,
+      "degree": 36691771392,
+      "rank_lower_bound_if_seed": 24
+    },
+    {
+      "r": 24,
+      "n": 3,
+      "degree": 73383542784,
+      "rank_lower_bound_if_seed": 25
+    },
+    {
+      "r": 25,
+      "n": 3,
+      "degree": 146767085568,
+      "rank_lower_bound_if_seed": 26
+    },
+    {
+      "r": 26,
+      "n": 3,
+      "degree": 293534171136,
+      "rank_lower_bound_if_seed": 27
+    },
+    {
+      "r": 27,
+      "n": 3,
+      "degree": 587068342272,
+      "rank_lower_bound_if_seed": 28
+    }
+  ],
+  "modular_prym": {
+    "M": 384,
+    "N": 4224,
+    "index": 9216,
+    "cusps": 64,
+    "genus_X": 737,
+    "genus_quotient": 369,
+    "prym_dimension": 368,
+    "degeneracy_divisors": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      24
+    ],
+    "eta_divisors": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      384
+    ],
+    "cusp_multiplicities": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      4,
+      2,
+      4,
+      4,
+      2,
+      4,
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "h1_exponents": [
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "h2_exponents": [
+      0,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      0,
+      0,
+      2,
+      0,
+      -1,
+      -1,
+      1
+    ],
+    "h1_orders": [
+      -2,
+      -2,
+      2,
+      -2,
+      2,
+      0,
+      2,
+      1,
+      0,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      -1
+    ],
+    "h2_orders": [
+      -2,
+      -2,
+      1,
+      -2,
+      1,
+      0,
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      9,
+      -1,
+      1,
+      -1,
+      7
+    ],
+    "union_pole_orders": [
+      24,
+      24,
+      0,
+      24,
+      0,
+      0,
+      0,
+      12,
+      12,
+      0,
+      12,
+      0,
+      12,
+      0,
+      12,
+      11
+    ],
+    "degree": 287,
+    "leading_q_orders": [
+      -11,
+      7,
+      84
+    ],
+    "rho": 29,
+    "status": "eliminated by sheet-parity degree obstruction; not a nonvanishing candidate"
+  }
+}

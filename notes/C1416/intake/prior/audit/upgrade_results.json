@@ -1,0 +1,519 @@
+{
+  "detectors": [
+    {
+      "p": 71,
+      "ell": 29,
+      "path": [
+        37,
+        40,
+        48,
+        37
+      ],
+      "depth": 3,
+      "derivatives": [
+        28,
+        8,
+        48
+      ],
+      "edge_squareclasses": [
+        10,
+        38,
+        18
+      ],
+      "delta": 24,
+      "marking_character": 1,
+      "trace": -15,
+      "order": 87,
+      "base_valuation": 1,
+      "quadratic_valuation": 1,
+      "residual_irreducible_frobenius": [
+        3,
+        -1
+      ]
+    },
+    {
+      "p": 2039,
+      "ell": 167,
+      "path": [
+        1602,
+        1730,
+        1602
+      ],
+      "depth": 2,
+      "derivatives": [
+        875,
+        288
+      ],
+      "edge_squareclasses": [
+        102,
+        1437
+      ],
+      "delta": 1805,
+      "marking_character": 1,
+      "trace": 36,
+      "order": 2004,
+      "base_valuation": 1,
+      "quadratic_valuation": 1,
+      "residual_irreducible_frobenius": [
+        3,
+        -1
+      ]
+    },
+    {
+      "p": 683,
+      "ell": 61,
+      "path": [
+        120,
+        67,
+        559,
+        120
+      ],
+      "depth": 3,
+      "derivatives": [
+        488,
+        404,
+        503
+      ],
+      "edge_squareclasses": [
+        105,
+        492,
+        596
+      ],
+      "delta": 403,
+      "marking_character": 1,
+      "trace": -48,
+      "order": 732,
+      "base_valuation": 1,
+      "quadratic_valuation": 1,
+      "residual_irreducible_frobenius": [
+        3,
+        -1
+      ]
+    },
+    {
+      "p": 4423,
+      "ell": 911,
+      "path": [
+        1140,
+        1628,
+        2327,
+        1140
+      ],
+      "depth": 3,
+      "derivatives": [
+        304,
+        356,
+        1484
+      ],
+      "edge_squareclasses": [
+        3046,
+        816,
+        2814
+      ],
+      "delta": 523,
+      "marking_character": 1,
+      "trace": -131,
+      "order": 4555,
+      "base_valuation": 1,
+      "quadratic_valuation": 1,
+      "residual_irreducible_frobenius": [
+        7,
+        -2
+      ]
+    },
+    {
+      "p": 8317,
+      "ell": 227,
+      "path": [
+        2202,
+        3335,
+        1964,
+        2202
+      ],
+      "depth": 3,
+      "derivatives": [
+        4019,
+        3824,
+        8
+      ],
+      "edge_squareclasses": [
+        4908,
+        4120,
+        1503
+      ],
+      "delta": 5042,
+      "marking_character": 1,
+      "trace": 146,
+      "order": 8172,
+      "base_valuation": 1,
+      "quadratic_valuation": 1,
+      "residual_irreducible_frobenius": [
+        3,
+        -1
+      ]
+    },
+    {
+      "p": 11069,
+      "ell": 181,
+      "path": [
+        940,
+        7624,
+        5157,
+        940
+      ],
+      "depth": 3,
+      "derivatives": [
+        9400,
+        8185,
+        10120
+      ],
+      "edge_squareclasses": [
+        10093,
+        6657,
+        1256
+      ],
+      "delta": 8306,
+      "marking_character": 1,
+      "trace": 210,
+      "order": 10860,
+      "base_valuation": 1,
+      "quadratic_valuation": 1,
+      "residual_irreducible_frobenius": [
+        7,
+        -2
+      ]
+    },
+    {
+      "p": 105649,
+      "ell": 89,
+      "path": [
+        47956,
+        80703,
+        47956
+      ],
+      "depth": 2,
+      "derivatives": [
+        48364,
+        38151
+      ],
+      "edge_squareclasses": [
+        97245,
+        98046
+      ],
+      "delta": 83616,
+      "marking_character": 1,
+      "trace": -82,
+      "order": 105732,
+      "base_valuation": 1,
+      "quadratic_valuation": 1,
+      "residual_irreducible_frobenius": [
+        7,
+        -2
+      ]
+    },
+    {
+      "p": 598427,
+      "ell": 1217,
+      "path": [
+        271946,
+        404683,
+        429225,
+        271946
+      ],
+      "depth": 3,
+      "derivatives": [
+        321215,
+        55057,
+        187597
+      ],
+      "edge_squareclasses": [
+        344540,
+        230002,
+        9184
+      ],
+      "delta": 260041,
+      "marking_character": 1,
+      "trace": -336,
+      "order": 598764,
+      "base_valuation": 1,
+      "quadratic_valuation": 1,
+      "residual_irreducible_frobenius": [
+        3,
+        -1
+      ]
+    }
+  ],
+  "higher_weights_43": [
+    {
+      "m": 1,
+      "plus_indices": [
+        0
+      ],
+      "minus_indices": [],
+      "base_elementary_exponents": [
+        1
+      ],
+      "quadratic_elementary_exponents": [
+        1
+      ],
+      "graph_scalar": 1,
+      "calibration_scalar": 1
+    },
+    {
+      "m": 3,
+      "plus_indices": [
+        1
+      ],
+      "minus_indices": [],
+      "base_elementary_exponents": [
+        1
+      ],
+      "quadratic_elementary_exponents": [
+        1
+      ],
+      "graph_scalar": 14,
+      "calibration_scalar": 10
+    },
+    {
+      "m": 5,
+      "plus_indices": [
+        2
+      ],
+      "minus_indices": [],
+      "base_elementary_exponents": [
+        1
+      ],
+      "quadratic_elementary_exponents": [
+        1
+      ],
+      "graph_scalar": 3,
+      "calibration_scalar": 5
+    },
+    {
+      "m": 7,
+      "plus_indices": [
+        3
+      ],
+      "minus_indices": [
+        7
+      ],
+      "base_elementary_exponents": [
+        1
+      ],
+      "quadratic_elementary_exponents": [
+        1,
+        1
+      ],
+      "graph_scalar": 2,
+      "calibration_scalar": 4
+    },
+    {
+      "m": 9,
+      "plus_indices": [
+        4
+      ],
+      "minus_indices": [
+        0,
+        8
+      ],
+      "base_elementary_exponents": [
+        1
+      ],
+      "quadratic_elementary_exponents": [
+        1,
+        1,
+        1
+      ],
+      "graph_scalar": 12,
+      "calibration_scalar": 5
+    },
+    {
+      "m": 11,
+      "plus_indices": [
+        5
+      ],
+      "minus_indices": [
+        1,
+        9
+      ],
+      "base_elementary_exponents": [
+        1
+      ],
+      "quadratic_elementary_exponents": [
+        1,
+        1,
+        1
+      ],
+      "graph_scalar": 3,
+      "calibration_scalar": 10
+    },
+    {
+      "m": 13,
+      "plus_indices": [
+        6
+      ],
+      "minus_indices": [
+        2,
+        10
+      ],
+      "base_elementary_exponents": [
+        1
+      ],
+      "quadratic_elementary_exponents": [
+        1,
+        1,
+        1
+      ],
+      "graph_scalar": 13,
+      "calibration_scalar": 1
+    },
+    {
+      "m": 15,
+      "plus_indices": [
+        7,
+        15
+      ],
+      "minus_indices": [
+        3,
+        11
+      ],
+      "base_elementary_exponents": [
+        1,
+        2
+      ],
+      "quadratic_elementary_exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "graph_scalar": 13,
+      "calibration_scalar": 8
+    }
+  ],
+  "parabolic": {
+    "rows": [
+      [
+        1,
+        7,
+        4,
+        4,
+        2,
+        -1134
+      ],
+      [
+        2,
+        49,
+        46,
+        25,
+        5,
+        12865538
+      ],
+      [
+        3,
+        343,
+        340,
+        116,
+        3,
+        -12936931686
+      ],
+      [
+        4,
+        2401,
+        2398,
+        613,
+        3,
+        -11827657419634
+      ],
+      [
+        5,
+        16807,
+        16804,
+        3364,
+        0,
+        -95768780445897174
+      ],
+      [
+        6,
+        117649,
+        117646,
+        19681,
+        1,
+        -426896036080606095934
+      ],
+      [
+        7,
+        823543,
+        823540,
+        117652,
+        0,
+        -10268846422607385240894
+      ]
+    ],
+    "traces": [
+      -1134,
+      12865538,
+      -12936931686,
+      -11827657419634,
+      -95768780445897174,
+      -426896036080606095934,
+      -10268846422607385240894
+    ],
+    "trace8_mod3": 2,
+    "determinant_candidates": [
+      {
+        "normalized_det": 1,
+        "trace8": -3545919832372451768405439170,
+        "trace8_mod3": 1
+      },
+      {
+        "normalized_det": -1,
+        "trace8": -1411883820786003239487364594,
+        "trace8_mod3": 2
+      }
+    ],
+    "normalized_det": -1,
+    "characteristic_polynomial_descending": [
+      1,
+      1134,
+      -5789791,
+      -2739403800,
+      24470107541229,
+      19454443790908518,
+      23136488271521086861,
+      0,
+      -133377250724153033057379661,
+      -646528179773468052843022761318,
+      -4688013334763536159871390806838829,
+      3025473367648958345387192591356363800,
+      36862474693259242050593889496162867973791,
+      -41621619558411538250355059310326170654100334,
+      -211587613802425391637729361787678676290060193601
+    ],
+    "degree12_factor_descending": [
+      1,
+      1134,
+      -24990,
+      3797880534,
+      24326045164239,
+      41348469291192252,
+      163371297760371238300,
+      238365697118334385521852,
+      808425769976132841865698639,
+      727602629340003131147735170134,
+      -27599647579355576951169427032990,
+      7219957732870837735830787447880017134,
+      36703368217294125441230211032033660188801
+    ],
+    "plus_tate_multiplicity": 1,
+    "minus_tate_multiplicity": 1
+  },
+  "sym7_conductor": 1277111238656,
+  "smallest_residual_orbits": {
+    "17": 288,
+    "29": 840,
+    "31": 960,
+    "61": 3720,
+    "167": 27888
+  }
+}

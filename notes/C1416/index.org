@@ -1,0 +1,111 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1416
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:CARD_PRIORITY: B
+:MODE:     CONTRACT
+:ORIGIN:   User request: triage /home/tavis/Downloads/sym7_tate_followup_packet.zip (subsumes sym7_research_packet.zip)
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a25c35-4dab-7118-bf0e-20a73bed6df9
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 15:34]
+  Agent: opus-5.5-medium
+  Session-ID: e470352b-d223-43be-a3e2-f29fdf083270
+:END:
+#+title: C1416 — Triage Sym7 real-place Hodge obstruction, p=5/11 Frobenius certificates, and negative-branch redesign
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25c35-4dab-7118-bf0e-20a68de95de4
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+
+Review, verify, and triage the third cumulative symmetric seventh-power
+research packet
+([[/home/tavis/Downloads/sym7_tate_followup_packet.zip][sym7_tate_followup_packet.zip]],
+dated 2026-12-09). This archive embeds =prior_audited_packet.zip= unchanged
+and **subsumes** =/home/tavis/Downloads/sym7_research_packet.zip=.
+
+**Summary of claims and open boundaries (from =followup/CLAIMS.md=):**
+- *Derived proof candidates (unverified, require independent review):*
+  - Parabolic rank $2m$ with four fiber types, Hodge degrees and middle number
+    2 (checked against Dettweiler--Sabbah Prop. 2.3.3).
+  - Real-place trace $-1 - \operatorname{sgn}(a)$ and no compatible real
+    rational spread in weights $\equiv 3 \pmod 4$ for $a > 0$.
+  - Explicit negative-sign branch redesign preserving the root elliptic curve
+    and old witness congruences while passing Frobenius screens at
+    $p = 5, 7, 11$.
+- *Exact replayable computations:*
+  - $p = 11$ full rank-14 Frobenius polynomial via Atkin--Lehner
+    self-correspondence (with an independent fifth-trace holdout and two
+    positive Tate eigenvalues).
+  - $p = 5$ limiting twist-by-$t$ polynomial and redesigned-branch good-prime
+    polynomial.
+- *Explicitly open / unproved steps:*
+  - No characteristic-zero $\operatorname{Sym}^7$ cycle / seed has been
+    constructed; matching Tate eigenvalues at three primes are necessary
+    conditions only.
+  - Arithmetic tame nearby-cycle comparison at $p = 5$ (single collision block
+    $J(-1, 7)$) remains unproved.
+  - Priority and novelty of the real-place obstruction and redesign have not
+    yet been established by a full literature audit.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25c35-4dab-7118-bf0e-20a5efc07950
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+
+- *Allowed paths:* =notes/C1416/= for triage report, rewritten verification
+  scripts, and compact certificates.
+- *Binding conventions:*
+  - Full literature audit per
+    [[file:../literature-audit-conventions.md][notes/literature-audit-conventions.md]]
+    (middle convolution Hodge theory, parabolic local systems, Dettweiler--Sabbah,
+    real-place Hodge obstructions for symmetric powers).
+  - Rewrite or wrap the C++17 / Python certificate generators
+    (=atkin_lehner.cpp=, =collision5.cpp=, =redesign5.cpp=, =verify_tate.py=,
+    =verify_followup.py=) under =notes/C1416/= per
+    [[file:../research-reproducibility-conventions.md][notes/research-reproducibility-conventions.md]]
+    with exact replay commands, SHA-256 hashes, and an independent replay.
+  - Apply [[file:../novelty-extraction-conventions.md][notes/novelty-extraction-conventions.md]]
+    if any main claim is preempted.
+- *Closeout gate:* Independent review verdict on the real-place Hodge
+  obstruction, full literature audit recorded, $p = 5, 11$ certificates
+  replayed under Othello standards, and explicit go/no-go decision on whether
+  to pursue (a) a standalone real-obstruction + redesign note, (b) the open
+  $p = 5$ nearby-cycle comparison and characteristic-zero seed search, or
+  (c) archive with no further spend.
+
+* TODO Run full literature audit and independent proof review of the real-place Hodge obstruction
+:PROPERTIES:
+:ID: org:01a25c35-4dab-7118-bf0e-20a4829d0cf5
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+
+Execute a full literature audit per
+[[file:../literature-audit-conventions.md][notes/literature-audit-conventions.md]]
+covering Dettweiler--Sabbah Prop. 2.3.3, real-place Betti involution traces on
+parabolic middle extensions, and symmetric-power Griffiths/Tate obstructions.
+Independently audit the proof steps in =followup/FOLLOWUP.md= for the real
+trace $-1 - \operatorname{sgn}(a)$ and the $a > 0$ no-real-spread obstruction,
+identifying any hidden hypotheses or gaps.
+
+* TODO Replay p=5 and p=11 Frobenius certificates to Othello reproducibility standards and decide next step
+:PROPERTIES:
+:ID: org:01a25c36-9328-701f-908c-2262e5d70807
+:ADDED: [2026-12-09 Wed 12:10]
+:END:
+
+Port and replay the C++17 and Python verifiers under =notes/C1416/= per
+[[file:../research-reproducibility-conventions.md][notes/research-reproducibility-conventions.md]]
+(assertions enabled, compact certificates, SHA-256 hashes, independent replay
+of the fifth-trace holdout at $p = 11$ and the redesigned branch at $p = 5$).
+Record the triage verdict on whether the $p = 5$ tame nearby-cycle comparison
+and characteristic-zero seed search merit a follow-on campaign.

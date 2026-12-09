@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,microtype,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{142B3D}
+\definecolor{accent}{HTML}{1B6572}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Symmetric seventh-power Griffiths classes: arithmetic transfer and geometric obstructions}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{accent} SYMMETRIC SEVENTH POWER}\rhead{\small\sffamily Research packet}\cfoot{\small\thepage}\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\C}{\mathbb C}\newcommand{\G}{\operatorname{Griff}}\newcommand{\CH}{\operatorname{CH}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\AJ}{\operatorname{AJ}}\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\HF}{H^1_f}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\ord}{\operatorname{ord}}\newcommand{\pr}{\operatorname{pr}}\newcommand{\id}{\operatorname{id}}\newcommand{\eps}{\varepsilon}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\color{accent}\large TECHNICAL RESEARCH PACKET\par}
+\vspace{9mm}
+{\sffamily\bfseries\color{ink}\Huge Symmetric seventh-power\\[2mm] Griffiths classes\par}
+\vspace{4mm}
+{\Large Arithmetic transfer, a calibrated local detector,\\and obstructions to the Prym construction\par}
+\vspace{6mm}
+{\large Research memorandum for Tavis Rudd\hfill 8 December 2026}\par
+\vspace{4mm}\hrule\vspace{5mm}
+\textbf{Question.} Can the all-depth $\Sym^5$ construction for the elliptic curve
+\[
+E=176\mathrm{c}2:\quad y^2=x^3-x^2-77x+289
+\]
+be extended to the primitive weight-seven summand of $\G^4(E^7)$, with exact signed-permutation Galois representations and quantitative Selmer growth?
+
+\textbf{Result.} The arithmetic side of the proposed extension is reduced to a concrete geometric input. At $p=43$, the integral $17$-adic local target over the quadratic marking field is $(\Z/17)^2$, not cyclic. Its $+1$ descent line is cyclic and is detected by an explicit contraction of three Frobenius graphs. The detector is calibrated on an actual integral special-fibre cycle. A residual-image argument makes a nonzero local specialization certify a nonzero rational global class over solvable fields.
+
+There is also a structural obstruction to the most direct geometric extension of the cubic-threefold mechanism: the sheet-parity difference attached to an odd degree-$d$ linear system on the base of an \emph{\'etale} Prym cover has zero primitive projector for $d>7$. The remaining $d=7$ three-dimensional linear-series construction has base genus at most six. It cannot supply the required primitive weight-seven Abel--Jacobi target. This rules out the standard parity-cycle construction, not arbitrary subvarieties of Pryms.
+
+\vspace{4mm}
+\begin{tabular}{@{}p{.26\linewidth}p{.68\linewidth}@{}}
+\toprule
+\textbf{Status}&\textbf{Contribution}\\\midrule
+Derived here & Primitive projector, integral local groups, graph detector and explicit calibration; parity-degree obstruction; residual-image/torsion argument.\\
+Imported & The modular path, twist and single-layer Kummer-group results of the all-depth $\Sym^5$ manuscript.\\
+Conditional & All-depth $\Sym^7$ Griffiths/Selmer embedding and optimal field degrees given a new geometric family with a nonzero descent detector.\\
+Open & A characteristic-zero threefold cycle with nonzero primitive $\Sym^7$ Abel--Jacobi class; a fortiori, a compatible family.\\\bottomrule
+\end{tabular}
+\vfill
+{\small\color{ink} Companion files: \texttt{verify.py}, \texttt{results.json}, \texttt{CLAIMS.md}, \texttt{README.md}, and this \LaTeX\ source. Exact computations are replayable using Python's standard library. The proofs are exploratory mathematical derivations, not independently refereed results. No new global nonvanishing theorem is claimed unconditionally.}
+\newpage
+\tableofcontents
+\newpage
+
+\section{The weight-seven problem and its projector}
+
+Put $T=T_\ell(E)$ (covariant Tate module), $T_7=\Sym^7 T(-3)$, and $V_7=T_7\otimes\Q_\ell$. The realization is the primitive factor of $H^7(E^7,\Z_\ell(4))$. In characteristic zero the Hodge level of $\Sym^7 H^1(E)$ is seven. Throughout the integral arguments take $\ell>7$.
+
+Let $e_i=(1-[-1]_{i,*})/2$ and set
+\begin{equation}\label{eq:projector}
+\Pi_7=\frac{1}{7!}\sum_{\sigma\in S_7}\operatorname{sgn}(\sigma)\,\sigma_*\prod_{i=1}^7 e_i.
+\end{equation}
+The geometric permutation is \emph{alternating}: the Koszul sign on the tensor product of seven degree-one cohomology factors converts this into the usual symmetric projector. On Chow groups the involutions and permutations are actual correspondences; $\Pi_7$ is idempotent, and is defined over $\Z_{(\ell)}$. Its cohomological image is concentrated in degree seven, so $\Pi_7 Z$ is homologically trivial for every codimension-four cycle $Z$. We write $\G^4(E^7)^{\Sym^7}=\Pi_7\G^4(E^7)_{\Q}$. A candidate cycle must be defined with coefficients integral at $\ell$ if its finite specialization is to be used below.
+
+\begin{proposition}[AJ vanishes on algebraic equivalence]\label{prop:alg}
+For non-CM $E$, the rational $\ell$-adic Abel--Jacobi class of a geometrically algebraically trivial codimension-four cycle has zero $V_7$ projection, after a finite extension where the algebraic equivalence is defined. In particular a nonzero rational projected class proves nonzero in the primitive Griffiths group over $\overline\Q$ and over $\C$.
+\end{proposition}
+\begin{proof}
+An algebraic equivalence is generated by differences of fibres of correspondences from smooth projective curves. Its Abel--Jacobi class factors through the $H^1$ of a curve with the appropriate Tate shift. The induced rational Hodge morphism to the projected $H^7$ vanishes: the source has level one, and the target is the irreducible level-seven representation of the Hodge group $\mathrm{SL}_2$ of a non-CM elliptic curve. Betti--\'etale comparison gives zero on the rational cohomological correspondence. Functoriality of the rational Abel--Jacobi map proves the assertion. Restriction to a finite extension is injective on rational $H^1$ by corestriction. Algebraic equivalence over $\C$ of cycles defined over $\overline\Q$ can be spread and specialized to $\overline\Q$.
+\end{proof}
+
+The last argument also rules out using a lower symmetric-power class and multiplying by a rationally defined Tate cycle or applying a Tate-shifted algebraic correspondence. The source has lower Hodge level. It is essential to distinguish the AJ-detected part of the Griffiths group from its AJ kernel; the statement does not exclude the latter.
+
+\begin{proposition}[Product-dominated threefolds do not suffice]\label{prop:product}
+Let $X$ be a smooth projective threefold admitting a generically finite dominant map from a product of positive-dimensional smooth projective varieties. For any morphism $f:X\to E^7$, the primitive rational Abel--Jacobi class of $\Pi_7 f_*[X]$ is zero. This also holds for any threefold cycle on $E^7$ obtained as a Pontryagin product of lower-dimensional cycles of positive dimensions summing to three.
+\end{proposition}
+\begin{proof}
+A map from a product to an abelian variety is a sum of maps from its factors, up to translation, by Albanese functoriality and rigidity. After dividing by the generic degree, the pushforward is a Pontryagin product. Expand each factor into its even and odd parts under total inversion. All-even terms have zero $\Pi_7$ projection. Every odd factor is homologically trivial because even-degree cohomology of an abelian variety has even inversion sign. For two or more homologically trivial factors the first Abel--Jacobi class of the exterior product is zero (multiplicativity of the cycle class filtration, or the Abel--Jacobi product formula); addition is a proper algebraic correspondence. If exactly one factor is odd, its dimension is at most two. Its Abel--Jacobi realization in homological degree at most five is carried to the target by the correspondence given by Pontryagin multiplication with the other factors. The projected target has level seven, so that cohomological map is zero. The same argument applies after spreading out all data over a number field. Translations differ by algebraic equivalence and do not affect the primitive rational AJ class.
+\end{proof}
+
+\textbf{Consequences.} Symmetric powers of curves mapped by summation, products of a $\Sym^5$ surface with an elliptic curve, and Abel images of $C^{(3)}$ all fail this test. Complete intersections of divisors in an abelian variety also fail: divisors are algebraically equivalent to symmetric divisors, whose product has even inversion sign. A candidate threefold must evade these elementary sources of vanishing.
+
+\section{Exact arithmetic at the existing detector prime}
+\subsection{A closed determinant calculation}
+For a good prime $p$, write $a=a_p(E)$, and let $\alpha\beta=p$, $\alpha+\beta=a$ be the Frobenius roots on $T$. The eight roots on $T_7$ are
+\[
+\lambda_i=p^{-3}\alpha^{7-i}\beta^i\qquad (0\le i\le7).
+\]
+Set $s_j=\alpha^j+\beta^j$, so $s_0=2$, $s_1=a$, $s_j=a s_{j-1}-p s_{j-2}$. Pairing $\lambda_i$ and $\lambda_{7-i}$ gives $\lambda_i\lambda_{7-i}=p$. Thus
+\begin{equation}\label{eq:det}
+\det(1\pm F\mid T_7)=p^{-6}\prod_{j=0}^3\big((1+p)p^j\pm s_{2j+1}\big).
+\end{equation}
+All determinants below are exact rational numbers with denominators units at the coefficient prime. They were obtained by elementary point counts and this recurrence, not floating point approximations.
+
+For $p=43$ one obtains $a=10$, $\#E(\F_{43})=34$, and
+\begin{align*}
+(s_1,s_3,s_5,s_7)&=(10,-290,-22550,220510),\\
+\det(1-F)&=\frac{34\cdot2182\cdot103906\cdot3277798}{43^6},\\
+\det(1+F)&=\frac{54\cdot1602\cdot58806\cdot3718818}{43^6}.
+\end{align*}
+Each numerator has $17$-adic valuation one. The roots of the elliptic Frobenius polynomial modulo $17$ are $1$ and $9$, distinct. Hence the eight eigenvalues of $F$ on $T_7/17$ are $9^{i-3}$, namely
+\[
+\begin{array}{c|rrrrrrrr}
+i&0&1&2&3&4&5&6&7\\\hline
+\lambda_i\bmod17&8&4&2&1&9&13&15&16.
+\end{array}
+\]
+
+\begin{theorem}[Integral marking-field target]\label{thm:local}
+For $\ell=17$, the integral finite-field groups are
+\[
+H^1(\F_{43},T_7)\simeq\Z/17,\qquad
+H^1(\F_{43^2},T_7)\simeq(\Z/17)^2.
+\]
+On the second group $F$ has a $+1$ line and a $-1$ line, represented modulo $17$ by $e_\alpha^4e_\beta^3$ and $e_\beta^7$ respectively. Restriction identifies the first group with the $+1$ line; on compatible representatives it is multiplication by $2$. Corestriction kills the $-1$ line.
+\end{theorem}
+\begin{proof}
+For arithmetic Frobenius $F$, the procyclic cohomology groups are the cokernels of $F-1$ and $F^2-1$. Equation \eqref{eq:det} gives their orders $17$ and $17^2$. The distinct eigenlines modulo $17$ give respective nullities one and two, so the second cokernel is killed by $17$, not cyclic of order $17^2$. Restriction on a cocycle representative is $1+F$; corestriction is the quotient map. Equivalently the half-trace is the idempotent $(1+F)/2$ on the quadratic group. The eigenline assertions follow from the preceding table.
+\end{proof}
+
+\textbf{Important distinction.} Nonzero marked specialization alone is not enough: its half-trace could vanish. The $\Sym^5$ argument in which $F+1$ is invertible does not carry over verbatim. The rational local group $H^1(\F_q,V_7)$ is zero by the weight of Frobenius. The detector is an \emph{integral} torsion invariant, to be used with a torsion-free global group.
+
+\subsection{A second detector prime (period twenty)}
+For comparison, at $p=653$ and $\ell=31$ the trace is $3$, the elliptic roots modulo $31$ are $1,2$, and $2$ has order five. The exact determinant valuations and residue group dimensions are:
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$p$&$\ell$&$a_p$&$v_\ell\det(1-F)$&$v_\ell\det(1+F)$&$\dim\ker(F^2-1\bmod\ell)$\\\midrule
+43&17&10&1&1&2\\
+653&31&3&1&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+Consequently both residue groups at $653$ (base and quadratic marking field) are cyclic of order $31$; there is no anti-invariant line. The supplied verifier gives a simple length-twenty returning path, with square nonzero transport class, in the modular recurrence (Section~\ref{sec:tower}). This is an alternative periodic test, not an all-depth test. The starting marking $468$ is a square modulo $653$. The same graph contraction gives a unit scalar $\pm8$ modulo $31$ over the base field (and $\pm30$ over its quadratic extension). The residual-image argument in Section~\ref{sec:global} applies at $31$ as well. The $43$ calculation is the main route.
+
+\section{A universal graph detector for the primitive summand}\label{sec:detector}
+
+\subsection{Definition and nondegeneracy}
+Let $k=\F_q$ with $q=43$ or $43^2$ and let $\phi$ be the $q$-power Frobenius endomorphism of $E_k$. On $E_k^2$ define the rational divisor, integral at $17$,
+\[
+D_\phi=e_1 e_2\frac{\Gamma_\phi-\Gamma_\phi^{\mathrm t}}2,
+\]
+where transpose interchanges the two factors. This divisor is odd in each factor and antisymmetric under geometric transposition. For a projected codimension-four cycle $z$ define a degree-zero zero-cycle on $E$ by
+\begin{equation}\label{eq:graph}
+C_\phi(z)=\pr_{1,*}\left(z\cdot\pr_{23}^*D_\phi\cdot\pr_{45}^*D_\phi\cdot\pr_{67}^*D_\phi\right).
+\end{equation}
+Intersection is in the Chow ring (refined intersection if the cycles do not meet properly). The resulting group sum is viewed in $E(k)\otimes\Z_{(17)}$; its $17$-primary projection is computed by multiplying by the prime-to-$17$ cofactor of $\#E(k)$. For $q=43$ that cofactor is $2$; for $q=1849$ it is $108$. All normalization denominators here are units at $17$.
+
+\begin{theorem}[Graph detector]\label{thm:graph}
+The correspondence \eqref{eq:graph} induces an isomorphism from $H^1(\F_{43},T_7)$ to $H^1(\F_{43},T)$, and from the $+1$ descent line of $H^1(\F_{1849},T_7)$ to $H^1(\F_{1849},T)$. On the second group's $-1$ line it is zero. Thus for an integral projected special-fibre cycle, the group sum in \eqref{eq:graph} is nonzero in the $17$-primary part if and only if the descent component of its local Abel--Jacobi class is nonzero.
+\end{theorem}
+\begin{proof}
+The cohomological correspondence is the triple contraction by the symmetric part of the Frobenius pairing on $T$ (with the Tate factors cancelling $(-3)$). Indeed the ordinary cup pairing is alternating, so geometric graph transposition takes the negative of tensor transposition on the two $H^1$ factors. If $u=e_\alpha,v=e_\beta$ are eigenvectors in a symplectic basis, with the pairing of $u,v$ normalized to one in the Tate line, the symmetric graph pairing has
+\[
+b^+(u,u)=b^+(v,v)=0,\qquad b^+(u,v)=b^+(v,u)=\pm(\beta-\alpha)/2.
+\]
+The sign depends on graph orientation; neither sign changes the test. The normalized symmetric word with four $u$'s and three $v$'s has $\binom73=35$ terms. Exactly $2^3=8$ have a remaining $u$ in slot 1 and one $u$ and one $v$ in each pair. Their coefficient after contraction is therefore $\pm(\beta-\alpha)^3/35$. At $q=43$ the eigenvalues on $T/17$ are $1,9$, so the residue is $\pm2$. At $q=1849$ they are $1,13$, giving $\pm11$. Both are units. The all-$v$ word is killed by the pairing. The calculation is in compatible tensor/Tate normalizations; only the nonzero scalar is needed. The local target for $T$ is cyclic of order $17$ in both fields, by the elliptic point counts. The groups in Theorem~\ref{thm:local} are killed by $17$, so the mod-$17$ computation proves the assertions. The cycle statement follows by functoriality of the integral cycle class and the elliptic Kummer map for degree-zero zero-cycles.
+\end{proof}
+
+\subsection{An explicit finite-field calibration cycle}
+\begin{proposition}[The special-fibre target is attained]\label{prop:calib}
+There exists an explicit codimension-four cycle over $\F_{43}$, with coefficients in $\Z_{(17)}$, whose primitive integral local class generates $H^1(\F_{43},T_7)$.
+\end{proposition}
+\begin{proof}
+On the given Weierstrass model the point $P=(0,17)$ modulo $43$ has order $17$ (direct addition verifies $[17]P=O$). Put
+\begin{equation}\label{eq:calibration}
+Z_{\rm cal}=([P]-[O])\boxtimes D_\phi\boxtimes D_\phi\boxtimes D_\phi,\qquad z_{\rm cal}=\Pi_7 Z_{\rm cal}.
+\end{equation}
+The cycle has dimension three. The Kummer class of $P$ generates $H^1(\F_{43},T)$ since $v_{17}(\#E(\F_{43}))=1$. The odd graph divisor has symmetric tensor class a nonzero multiple of $u\otimes v+v\otimes u$ (the difference of distinct Frobenius eigenvalues, with denominator two). Applying the primitive projector to the exterior product of the Kummer class and these three classes gives a nonzero multiple of the normalized word $u^4v^3$. Its coefficient is a unit: in compatible bases the factor is $8((\beta-\alpha)/2)^3=(\beta-\alpha)^3$, up to sign. The graph contraction is then a unit by Theorem~\ref{thm:graph}. In these normalizations the composite scalar is $\pm(9-1)^6/35=\pm4$ modulo $17$.
+\end{proof}
+
+This cycle calibrates the detector algebraically, not by a large point enumeration. It is \emph{not} a characteristic-zero seed: its point factor is torsion and the Frobenius graph classes rely on an endomorphism of the special fibre. An integral finite-field cycle can be torsion and still have nonzero integral local class. Tensoring the cycle group with $\Q$ before specializing would lose precisely the information used here. The individual Frobenius graph classes cannot be lifted as divisor classes on a non-CM characteristic-zero self-product of $E$: the endomorphism Frobenius is not an integer multiplication. This does not preclude a lift of some other integral codimension-four cycle with the same projected local class.
+
+\subsection{Reducing 5040 permutations to 105 contractions}
+For a raw geometric cycle $Z$, one can compute $C_\phi(\Pi_7 Z)$ without enumerating all $7!$ terms. Use the seven choices of a singleton $j$ and the fifteen perfect matchings of the other six labels. Orient each pair increasingly, sort the pairs lexicographically, and let $\tau=(j,a,b,c,d,e,f)$ be that ordered list. Then
+\begin{equation}\label{eq:match}
+C_\phi(\Pi_7 Z)=\frac1{105}\sum_{(j;ab,cd,ef)}\operatorname{sgn}(\tau)\,
+ e_*\pr_{j,*}\big(Z\cdot D_{ab}D_{cd}D_{ef}\big).
+\end{equation}
+Here $D_{ab}=\pr_{ab}^*D_\phi$, with the stated orientation, and $e_*=(1-[-1]_*)/2$ on the output. Swapping the entries of a pair changes both the alternating projector sign and the graph sign; permuting entire pairs has even sign. There are $2^3 3!=48$ permutations per matching. The verifier checks all 5040 signs independently and the eight contributing symmetric words. Equation \eqref{eq:match} is an exact cycle identity and a practical finite-field evaluation prescription. One must account for multiplicities and residue-field traces; a naive count of set-theoretic intersection points is not in general sufficient.
+
+\section{From a nonzero specialization to a rational global class}\label{sec:global}
+
+\begin{proposition}[Residual image and torsion-freeness]\label{prop:torsion}
+For the given $E$ and $\ell\in\{17,31\}$, $\overline\rho_\ell(G_\Q)$ contains $\mathrm{SL}_2(\F_\ell)$. If $K/\Q$ has solvable normal closure, then $(T_7/\ell)^{G_K}=0$, and $H^1(K,T_7)$ is $\ell$-torsion-free.
+\end{proposition}
+\begin{proof}
+The Weierstrass invariants are $\Delta=-2^8 11^3$ and $c_4=3712=2^7\cdot29$. The model is minimal at $11$, and the node is split there (at $x=8$ the quadratic tangent coefficient is $1$ modulo $11$). Multiplicative reduction and $\ell\nmid v_{11}(\Delta)=3$ give a nontrivial transvection in the mod-$\ell$ image. For $\ell=17$, at $3$ the trace is $-1$, so $X^2+X+3$ has nonsquare discriminant $6$ modulo $17$. For $\ell=31$, at $13$ the trace is $-4$, so $X^2+4X+13$ has nonsquare discriminant $26$ modulo $31$. The image therefore has an element taking the transvection's fixed line to a distinct line. The two corresponding unipotent subgroups generate $\mathrm{SL}_2(\F_\ell)$: over the prime field their nontrivial elements generate the full elementary root groups in a basis consisting of the two lines. For a solvable Galois closure $L$, the quotient of the image by the image of $G_L$ is solvable. The perfect group $\mathrm{SL}_2(\F_\ell)$ is contained in the kernel, hence in the image of $G_K$. In particular $-I$ acts as $-1$ on odd symmetric powers with the indicated determinant twist. There are no residual invariants. The long exact sequence for multiplication by $\ell$ on $T_7$ gives the torsion assertion.
+\end{proof}
+
+\begin{corollary}[A sufficient geometric certificate]\label{cor:seed}
+Let $K/\Q$ have solvable normal closure and let $Z\in\CH^4(E^7_K)\otimes\Z_{(17)}$. Suppose that at a place over $43$ with residue field $\F_{43}$ or $\F_{43^2}$ the projected class has a specialization to which the good-reduction integral cycle-class compatibility applies. If \eqref{eq:graph} detects a nonzero $17$-primary group sum, then $\AJ_{V_7}(\Pi_7 Z)\ne0$, and the primitive Griffiths class is nonzero over $\overline\Q$ and $\C$.
+\end{corollary}
+\begin{proof}
+The nonzero finite-field integral class gives a nonzero localization of the global integral Abel--Jacobi class (use the compatible specialization of the unramified cycle class in smooth proper reduction). Proposition~\ref{prop:torsion} makes this class non-torsion, and Proposition~\ref{prop:alg} proves the Griffiths assertion. The hypothesis on specialization is explicit: a proposed seed must verify this compatibility, for instance via an integral flat cycle model and the usual cycle-class specialization.
+\end{proof}
+
+\textbf{Bloch--Kato comparison.} For a geometric homologically trivial cycle, the rational Abel--Jacobi class belongs to the geometric local condition $H^1_g$ at $17$. Here $E$ has good reduction at $17$; after a finite extension it is still good. The representation is crystalline, and the eigenvalues of the corresponding residue Frobenius on $V_7$ (or its Tate-dual, isomorphic to $V_7$) have nonzero weight, so there is no crystalline $\varphi=1$ vector. The standard Bloch--Kato comparison $H^1_g/H^1_f$ then gives equality. At all $p\ne17$, potentially good reduction gives no rational invariants by weight; in the potentially multiplicative case the inertia-invariant line of $\Sym^7 T(-3)$ has cyclotomic weight four, possibly with a quadratic twist. It has no Frobenius-fixed vector. Local duality and the Euler characteristic, with Tate self-duality, give $H^1(K_v,V_7)=0$. Thus the rational global geometric class lies in $\HF(K,V_7)$. The integral local specialization at $43$ need not survive rational local cohomology; Proposition~\ref{prop:torsion} is what makes it useful globally.
+
+\section{Geometric obstruction: why the standard Prym route stops}\label{sec:prym}
+
+\subsection{Sheet-parity degree obstruction}
+The Prym construction underlying the classical cubic-threefold case suggests replacing a plane quintic and its pencil/net of divisors by a three-dimensional linear system. There is a basic obstruction that comes before explicit finite-field computation.
+
+\begin{theorem}[Sheet-parity degree bound]\label{thm:prym}
+Let $\pi:X\to C$ be a connected \'etale double cover of smooth projective curves over a characteristic-zero algebraically closed field, with involution $\iota$. Let $|L|_0\simeq\mathbf P^r$ be a base-point-free linear subsystem of degree $d$ on $C$ with generically reduced divisors. Let $W_+,W_-$ be the two parity unions of the ordered lifts of these divisors, determined by the two components of a norm fibre in $\operatorname{Pic}^d(X)$. Let $\psi:X\to A=E^7$ satisfy $\psi(\iota P)=-\psi(P)$ (translation is allowed). Define $f(P_1,\ldots,P_d)=\sum_i\psi(P_i)$. Then
+\begin{equation}\label{eq:prymkill}
+\Pi_7 f_*([W_+]-[W_-])=0\quad\text{in }\CH^{7-r}(A)_\Q\quad\text{if }d>7.
+\end{equation}
+For odd $d$ the full deck involution exchanges the two parity unions. For even $d$ it preserves each and the primitive odd projector kills each pushforward (up to translation, modulo algebraic equivalence). The conclusion applies to the natural weighted special-cycle difference, and to the difference of the usual two image cycles when their maps are generically finite of equal degree. It does not assert vanishing for every individual component in a nonstandard reducible construction.
+\end{theorem}
+\begin{proof}
+Work first with the ordered lift space, the finite inverse image of $|L|_0$ in $X^d$. Over the open set of reduced divisors, any single sheet flip $\iota_i$ exchanges the components of the norm fibre. Taking closures with their natural multiplicities, the signed cycle $B=[W_+]-[W_-]$ satisfies $(\iota_i)_*B=-B$ for every $i$. The fact about norm components follows from the usual description of the kernel of norm for an \'etale double cover: $\mathcal O_X(P-\iota P)$ lies in its nonidentity component. The conclusion is unchanged by normalization of the ordered space.
+
+Factor $f$ as $X^d\xrightarrow{\psi^d} A^d\xrightarrow{m}A$, with $m$ the addition map. Put $Y=(\psi^d)_*B$. Under inversion in the $i$th $A$ block, $Y$ is odd, so $Y=\prod_i(1-[-1]_{i,*})Y/2^d$. The Chow--K\"unneth decomposition of $A=E^7$ is the product of the elliptic projectors $\pi_0,\pi_1,\pi_2$. The eigenvalue of $[2]^*$ on the degree-$j$ summand is $2^j$; this follows from the elliptic decomposition, hence also on its products. Since $m$ commutes with simultaneous $[2]$, $m^*\Pi_7$ factors through the direct sum of tensor summands of the $d$ blocks whose degrees sum to seven. On each block the odd projector retains only odd degrees, which are at least one. There is no such summand if $d>7$. Thus $\prod_i(1-[-1]_i^*)m^*\Pi_7=0$ as a rational Chow correspondence. Transpose this identity (the primitive projector is self-dual), obtaining \eqref{eq:prymkill}. The parity of the full deck flip follows from the $d$ independent flips. Odd-degree inversion exchanges the two image cycles and their generic degrees, justifying the equal-degree version. A constant in $\psi\circ\iota+\psi$ can be removed by translating $\psi$ over the algebraic closure; translation of the resulting cycle has no effect on its Griffiths class or primitive rational AJ class.
+\end{proof}
+
+The argument is motivic: this is not merely a vanishing of a numerical intersection or of one Frobenius detector. It explains why increasing the degree of the linear system, while keeping the target motive fixed, cannot fix the standard construction. One cannot use a large odd-degree parity difference and hope that its weight-seven part is nonzero.
+
+\begin{corollary}[No standard unramified Prym threefold seed]\label{cor:prym}
+For a base-point-free $g^3_d$ with $d>6$ on the base of a connected \'etale Prym cover, the standard sheet-parity cycle construction cannot give a nonzero primitive rational $\Sym^7$ Abel--Jacobi class on $E^7$ by a homomorphism from the Prym (or its translate).
+\end{corollary}
+\begin{proof}
+For even $d$ use inversion, and for $d>7$ use Theorem~\ref{thm:prym}. In the only remaining case $d=7$, the linear system gives a map $C\to\mathbf P^3$ with nondegenerate image. The product of its generic degree and the image degree is seven. The image has degree at least three, so the map is birational onto a nondegenerate curve of degree seven. Castelnuovo's genus bound in $\mathbf P^3$ is six for degree seven; hence $g(C)\le6$ and $\dim\operatorname{Prym}(X/C)\le5$. Any homomorphism from this Prym to $E^7$ has image an abelian subvariety isogenous to $E^k$ with $k\le5$. The primitive cohomological correspondence from this image to $E^7$ is zero on the relevant $H^7$ (level at most five versus seven); consequently the projected rational AJ class is zero. This includes the case where the dimension of the pushed cycle drops. The inequalities $d>2r$ and $d<2g(C)$ are the standard range of the special-subvariety construction; no claim is made about other constructions outside that range.
+\end{proof}
+
+For comparison, with $r=2$, target weight five, and $d=5$, the plane quintic has genus six and its \'etale Prym has dimension five. Thus the same obstruction does not kill the familiar cubic-threefold situation. It is the simultaneous dimension and parity-degree requirements that fail at weight seven.
+
+Arap's result \cite[Theorem 1.3]{arap} gives a different obstruction for complete linear systems with $W_d^r(C)$ reduced and of the positive expected dimension $\rho$. It proves algebraic equivalence of the two special subvarieties under those hypotheses. Theorem~\ref{thm:prym} does not need a Brill--Noether regularity hypothesis for the natural weighted difference and is specifically about the primitive projection.
+
+\subsection{An explicit modular-Prym route, and why it is eliminated}
+
+This was explored before deriving the parity-degree bound. It is recorded to avoid rediscovering a plausible but ineffective construction.
+
+Take $X=X_0(4224)$, where $4224=2^7\cdot3\cdot11=24\cdot176$, and $C=X/\langle w_{11}\rangle$. The Atkin--Lehner involution $w_{11}$ has no fixed points. At a cusp it flips whether the denominator is divisible by $11$. A noncuspidal fixed point would give an elliptic matrix
+\[
+\begin{pmatrix}11a&b\\4224c&11d\end{pmatrix},\qquad \det=11,
+\]
+whose trace is a multiple of eleven of absolute value less than $2\sqrt{11}$; thus $d=-a$. Dividing the determinant relation by eleven and reducing modulo sixteen gives $-11a^2\equiv1\pmod{16}$, impossible. The modular index and cusp count are $9216$ and $64$, with no elliptic points, giving $g(X)=737$, $g(C)=369$, and Prym dimension $368$.
+
+The oldspace from the newform of level $176$ has eight copies, indexed by $d\mid24$. The split multiplicative sign at eleven gives $w_{11}$-eigenvalue $-1$. For an elliptic modular parametrization $\varphi:X_0(176)\to E$, the maps
+\[
+\psi_d(P)=\varphi(\pi_d(P))-\varphi(\pi_d(w_{11}P)),\qquad d\mid24,
+\]
+are anti-invariant and have independent differentials (degeneracy oldforms). Thus the Prym has $E^8$ as an isogeny factor over $\Q$. Seven of these maps yield an explicit surjection from the Prym to $E^7$.
+
+One can even construct an odd degree-$287$ base-point-free three-dimensional subsystem on $C$. Define two eta quotients $h_i(z)=\prod_{m\mid384}\eta(mz)^{r_{im}}$ on $X_0(384)$ with nonzero exponents
+\begin{center}\small
+\begin{tabular}{@{}r*{10}{r}@{}}\toprule
+$m$&4&8&12&16&24&48&64&128&192&384\\\midrule
+$r_{1m}$&$-1$&0&1&1&0&$-1$&0&0&0&0\\
+$r_{2m}$&$-1$&1&1&$-1$&$-1$&0&2&$-1$&$-1$&1\\\bottomrule
+\end{tabular}
+\end{center}
+All other exponents are zero. They satisfy the weight-zero eta-quotient congruences and trivial-character square condition. The cusp order at denominator $c\mid384$ is
+\[
+\frac{384}{24\gcd(c^2,384)}\sum_{m\mid384}r_{im}\frac{\gcd(c,m)^2}{m}.
+\]
+The functions $1$, $h_1(z)+h_1(11z)$, $h_2(z)+h_2(11z)$, $h_2(z)h_2(11z)$ descend to $C$ because $w_{11}$ exchanges the two degeneracy maps to $X_0(384)$. Their orders at the infinity cusp are $0,-11,7,84$, respectively, so they are independent. (Here the negative order is measured on the appropriate lift of the cusp; the quotient is unramified.) At a paired cusp with denominator $c$ on the lower level, the pole orders of trace and norm of $h$ are respectively $11$ and $12$ times its lower-level pole order: the two degeneracy pullbacks have ramification indices $1,11$ and therefore cannot cancel leading poles in the trace. The maximum pole divisor is of degree $287$, by summing the cusp orders with multiplicities $\phi(\gcd(c,384/c))$. These functions generate a base-point-free subsystem relative to that divisor. The Brill--Noether number is $29$, not a nonpositive value. The exact exponents, cusp-order vectors and genus check are in \texttt{results.json}.
+
+\textbf{Disposition: eliminated.} The natural parity difference from this subsystem has $d=287>7$, so Theorem~\ref{thm:prym} annihilates it. No modular-curve equations or finite-field intersection of this candidate need be computed. This does not rule out a different, genuinely non-tautological threefold in the same modular Prym.
+
+\section{Conditional transfer of the all-depth theorem}\label{sec:tower}
+
+The weight-independent part of the all-depth $\Sym^5$ manuscript \cite{tower} can be separated from its Fano-cycle input. We use its stated modular path model, root-curve isogeny and twist-squareclass formula, and single-layer Kummer independence, \emph{as imported hypotheses}. The path recurrence, starting at $w=-729/11$, is
+\[
+ g_t(U)=U^3-(t^3+36t^2+270t)U^2-(729t^2+26244t)U-531441t.
+\]
+The transport class for a path $v=(t_0,\ldots,t_n)$ is
+\begin{align*}
+\Delta_v&=\prod_{j=0}^{n-1}a(t_j)b(t_{j+1}),\\
+a(t)&=(t-5)(t+3)(t^2+18t-27),\\
+b(t)&=(t-5)(t+243)(t^2-486t-19683).
+\end{align*}
+For $p=43$, $w\equiv8$, the three distinct roots of $g_8$ are $5,8,18$, and $a(8)b(8)=39\cdot7=15=12^2$ in $\F_{43}$. The nonsquare marking $t=8$ requires $\F_{43^2}$, but the twist class is a square along the repeated self-loop. The root is simple, so Hensel lifting gives a returning residue path at every depth. The verifier checks this arithmetic and also the length-twenty path at $653$. For $47$ and $107$, the first returning paths encounter a zero factor in the twist product; they are not certified detectors by this check.
+
+\begin{definition}[Required new geometric input]\label{def:seed}
+A weight-seven compatible seed consists of codimension-four cycles $X_s$ on the seventh powers of the root curves $R_t$, $s^2=t$, with $17$-integral coefficients, such that:
+\begin{enumerate}
+\item the cycles are defined over the corresponding marked parameter fields, and their projected half-traces $X_t=\frac12\Pi_7(X_s+X_{-s})$ are defined over the path fields (including $t=w$);
+\item at each endpoint reducing to $t=8$ along the simple period-one branch, specialization commutes with the integral Abel--Jacobi map and is the same marked cycle, under the specified reduction isomorphisms; and
+\item the $\F_{43^2}$ graph sum in Theorem~\ref{thm:graph} is nonzero on the resulting marked specialization. Equivalently the half-trace has nonzero $+1$ local component. All transport maps have degree prime to $17$ on the elliptic factors and preserve the primitive projector.
+\end{enumerate}
+This may be realized by a single geometric family over the marked modular base with good reduction at the relevant point. A fixed seed on $E$ alone is not sufficient to satisfy the family condition.
+\end{definition}
+
+\begin{theorem}[Conditional all-depth $\Sym^7$ transfer]\label{thm:conditional}
+Assume the weight-independent modular and single-layer Kummer conclusions of \cite{tower}, and Definition~\ref{def:seed}. With $U_n$ and $P_n$ as in that manuscript,
+\[
+\Gal(P_n/\Q)\simeq C_2^{3^n}\rtimes H_n,\quad |H_n|=2\cdot3^{3n-2},\quad\dim U_n=3^n.
+\]
+Then there is an injective rational $G_\Q$-map
+\[
+\Q\oplus\bigoplus_{n\ge1}U_n\hookrightarrow\G^4(E^7_{\overline\Q})^{\Sym^7}
+\]
+(and over $\C$), with injective $17$-adic realization in $\varinjlim_L\HF(L,V_7)$. In particular
+\[
+\dim_{\Q_{17}}\HF(P_n,V_7)\ge3^n+1.
+\]
+\end{theorem}
+\begin{proof}
+Over each path field use the projected half-trace and transport it along the modular isogeny back to $E$. The nontrivial automorphism of the quadratic twist acts by $-1$ on the seventh primitive summand: every elliptic factor is odd, and seven is odd. Thus the transported orbit defines the induced signed-permutation module map from $U_n$. The period-one path has square transport class at $43$, and the $17$-adic isogeny maps are invertible. By Theorem~\ref{thm:graph} and Definition~\ref{def:seed}, at least one orbit vector in every layer has nonzero integral localization. The path, marking and Kummer fields have solvable normal closures by the imported arithmetic result. Corollary~\ref{cor:seed} and the local Bloch--Kato comparison give a nonzero rational Selmer class. The signed-permutation module is absolutely irreducible by independent sign changes on the coordinate lines and transitivity of $H_n$, so its map is injective. The base half-trace gives the nonzero trivial summand by the same argument. The irreducible dimensions $1,3,9,\ldots$ are distinct, hence the direct sum of the images is injective (apply semisimplicity to each finite direct sum). No joint Kummer independence between same-parity depths is needed. Proposition~\ref{prop:alg} supplies the Griffiths conclusion. Finally descent of the rational Bloch--Kato conditions through a finite Galois extension by inflation--restriction and trace gives the asserted bound over each splitting field.
+\end{proof}
+
+\textbf{Trust boundary.} The all-depth paper's specific Fano construction and fixed-line trace theorem are not reused. They concern $\Sym^5$, and do not imply any weight-seven specialization. The new graph correspondence is universal, but its nonvanishing on an actual characteristic-zero geometric family is precisely the remaining hypothesis. Nor have the imported path/Kummer certificates been independently replayed in this packet.
+
+\section{Consequences for optimal fields, if a seed is found}
+
+The group-theoretic theorem of \cite{optimal} applies without changing the signed-permutation representation. For $2\le r\le3^n$, set $s=\lceil\log_3r\rceil$ and $\eps=\mathbf1_{r\le2\cdot3^{s-1}}$. The exact minimum degree for $r$ independent vectors of the single layer is
+\[
+ m_n(r)=2^{r+1}3^{n+s-1+\max(0,2s-n-1-\eps)}.
+\]
+For $r=1$, it is $2\cdot3^n$. Conditional on Theorem~\ref{thm:conditional}, the optimal subfield $L\subseteq P_n$ gives $\dim\HF(L,V_7)\ge r+1$. The extra one is the base weight-seven seed; the two known weight-five classes do not give a weight-seven rank contribution.
+
+Choose $n=s$ for $r\ge2$. For $s\ge2$, the exponent of three is $3s-3$ in the lower half of the range ($r\le2\cdot3^{s-1}$) and $3s-2$ in the upper half. This yields
+\[
+ [L:\Q]<2\cdot2^r r^3,\qquad \dim\HF(L,V_7)\ge r+1.
+\]
+The case $s=1$ is immediate, and $r=3^{s-1}+1$ shows that the prefactor two is asymptotically sharp for this choice of a single layer. This is an optimization within the exhibited representation, not a global lower bound on degrees for the entire Selmer group. For a fixed layer, requiring a Galois extension to realize even one vector costs at least $[P_n:\Q]=2^{3^n+1}3^{3n-2}$, by absolute irreducibility and faithfulness.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$r$&Chosen depth&Minimum single-layer degree&Conditional Selmer rank\\\midrule
+1&1&6&$\ge2$\\
+2&1&24&$\ge3$\\
+3&1&48&$\ge4$\\
+4&2&864&$\ge5$\\
+5&2&1728&$\ge6$\\
+6&2&3456&$\ge7$\\
+7&2&20736&$\ge8$\\
+8&2&41472&$\ge9$\\
+9&2&82944&$\ge10$\\\bottomrule
+\end{tabular}
+\end{center}
+All entries follow from the imported formula and are checked in \texttt{verify.py}. The cumulative subrepresentation through depth $N$ would have dimension $(3^{N+1}-1)/2$. No unconditional weight-seven Selmer rank bound is inferred from these numbers.
+
+\section{What to do next: geometric routes and exact tests}
+
+\subsection{Candidate screening}
+A useful order of attack is to reject candidates cheaply before deriving equations or enumerating intersections.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}@{}}\toprule
+\textbf{Candidate}&\textbf{Assessment for primitive rational AJ}\\\midrule
+$\Sym^5$ surface times $E$; $C^{(3)}$; products&Excluded by Proposition~\ref{prop:product}.\\
+Divisor complete intersections&Excluded modulo algebraic equivalence by inversion.\\
+Standard \'etale Prym parity difference&Excluded by Theorem~\ref{thm:prym} and Corollary~\ref{cor:prym}.\\
+General Fano schemes of linear spaces&Known irregular cases are highly restricted; two quadrics with three-dimensional Fano scheme give a Jacobian torsor, not a primitive threefold cycle. Special members or different parameter spaces require separate analysis.\\
+Genus-seven Fricke--Macbeath Jacobian&An explicit $E_0^7$ isogeny factorization exists \cite{macbeath}, but $E_0$ is not the chosen curve; $W_3$ is product-dominated. A genuinely different subvariety would be needed.\\
+Non-tautological irregular threefold&Open. Require seven independent maps (or a correspondence with the necessary $H^1$), and verify the graph detector.\\
+Automorphic/diagonal-cycle methods&Open as a construction on $E^7$. Symmetric-power automorphy \cite{newtonthorne} and unitary Shimura-variety results \cite{liliu} are relevant, but no direct motivic transfer or applicable analytic nonvanishing statement was established here.\\\bottomrule
+\end{tabular}
+\end{center}
+For the Fano-scheme classification see Ciliberto--Zaidenberg \cite{cz}; the assertion here is about their general smooth expected-dimension setting, not a classification of all special irregular threefolds. Recent triple-product work \cite{shnidmansweeting} supplies motivation but does not directly provide a weight-seven cycle.
+
+\subsection{A more precise alternative to full sheet parity}
+The proof of Theorem~\ref{thm:prym} identifies a search criterion for covers of parameter spaces of divisors. For a family of $d$ distinct points with independent sheet involutions, the sign characters of $(C_2)^d$ are indexed by subsets $I\subseteq\{1,\ldots,d\}$. A weighted cycle in a character of support $I$ cannot contribute to the primitive degree-seven summand when $|I|>7$: repeat the proof with odd projectors only on blocks in $I$. For a nonzero summand, the total degree available is seven. This is a necessary condition, not a construction.
+
+On a standard parity cover the monodromy typically acts as the even sign group (with permutations), and the two natural unions are separated by the full-support character. When $d>7$, partial sheet choices give no nontrivial parity separation if the sign monodromy projects surjectively onto every proper subset. Hence the next candidate must either use genuinely different geometry or a nonstandard monodromy orbit whose signed Fourier support includes a weight at most seven. A promising search should test the monodromy orbit and its induced character before computing geometric intersections. This condition by itself does not force survival of the Abel--Jacobi class.
+
+Another direction is a three-dimensional subvariety of a symmetric product that is not a linear system and on which the parity double cover of the varying norm classes splits. Seven moving sheets avoid the elementary degree obstruction; the challenge is making the cycle non-tautological and the splitting algebraic. A linear-system argument cannot establish this. No such threefold is constructed here.
+
+\subsection{Finite-field acceptance protocol for any new seed}
+\begin{enumerate}
+\item Supply equations of a threefold $X_s$ and seven algebraic maps (or a proper correspondence) to $R_t$, with a field of definition and a prime-to-$17$ integral cycle model. Prove the projected cycle has good specialization at $t=8$. Check that the maps do not merely factor through lower-dimensional product geometry.
+\item Reduce over $k=\F_{43}[s]/(s^2-8)$, identify the root curve with the chosen special fibre using the specified isomorphism, and compute the 105 signed intersections in \eqref{eq:match}. For graph equations one may use $Q=\phi(P)$ and $P=\phi(Q)$, with their two odd projections; use refined intersections or a justified moving lemma where necessary.
+\item Sum the remaining-coordinate points with intersection multiplicities and residue-field norms/traces. For a closed point of degree $e$, use the sum of its $e$ Frobenius conjugates, not simply one representative. Multiply by $108$ in $E(\F_{1849})$, or $2$ in $E(\F_{43})$. The $17$-primary sum must be nonzero. Both markings should give Frobenius-conjugate sums. This is a stronger test than a nonzero marked class in an unspecified local direction.
+\item Verify functorial cycle-class compatibility; apply Corollary~\ref{cor:seed} for a single global class. For all depths, separately establish the family conditions in Definition~\ref{def:seed}, including the half-trace and squareclass transport. Only then apply Theorem~\ref{thm:conditional}.
+\end{enumerate}
+The finite-field calibration in Proposition~\ref{prop:calib} gives an independent nonzero control. An even-inversion cycle or a symmetric-divisor complete intersection supplies a zero control. The most valuable next result is any one genuine characteristic-zero seed with a verified nonzero descent detector. Establishing the compatible family is a further, logically separate problem.
+
+\section{Reproducibility and limitations}
+Run \texttt{python3 verify.py > replay.json} and compare with \texttt{results.json}. The script does exact Legendre-symbol counts, rational determinant products, elliptic group operations, recurrence paths, permutation and tensor-word counting, conditional field-degree arithmetic, and eta-quotient cusp orders. It uses no external packages, network or large data files. It does not prove the geometric cycle-class functoriality, construct a characteristic-zero seed, audit the prior Kummer proof, or implement intersections on a nonexistent threefold. The accompanying claim ledger separates these categories. The exploratory eta-unit search is not asserted to be exhaustive; only the displayed two units and the resulting subsystem are certified.
+
+No analytic rank or $L$-value computation for $\Sym^7 E$ is claimed. No priority assertion is made for the new lemmas: their derivations here should be checked against the literature on Chow motives, Prym cycles, and higher Abel--Jacobi maps before publication. The status is a research reduction with precise positive and negative results, not a proof of unbounded weight-seven Griffiths or Selmer rank.
+
+\begin{thebibliography}{20}\small
+\bibitem{tower} T. Rudd, \emph{All-depth symmetric-fifth Griffiths classes for an elliptic curve}, manuscript and arithmetic certificates, \url{https://github.com/tavisrudd/sym5-griffiths-all-depth}. In particular the stated inputs (H1)--(H3), the single-layer Kummer theorem and the period-one specialization.
+\bibitem{optimal} T. Rudd, \emph{Optimal fields for signed-permutation Selmer representations}, \url{https://github.com/tavisrudd/optimal-selmer-fields}, especially the exact single-layer minimum degree theorem.
+\bibitem{fano} T. Rudd, Fano-surface symmetric-fifth Selmer construction, \url{https://github.com/tavisrudd/sym5-fano-selmer}. Portfolio index: \url{https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md}.
+\bibitem{arap} M. Arap, \emph{Algebraic cycles on Prym varieties}, arXiv:0910.3931v4, especially Theorem 1.3 and Section 3.1, \url{https://arxiv.org/abs/0910.3931}.
+\bibitem{cz} C. Ciliberto and M. Zaidenberg, \emph{On Fano schemes of complete intersections}, arXiv:1903.11294, \url{https://arxiv.org/abs/1903.11294}.
+\bibitem{macbeath} J. Top and C. Verschoor, \emph{Counting points on the Fricke--Macbeath curve over finite fields}, J. Th\'eorie des Nombres de Bordeaux (2018), \url{https://www.numdam.org/articles/10.5802/jtnb.1019/}.
+\bibitem{newtonthorne} J. Newton and J. A. Thorne, \emph{Symmetric power functoriality for holomorphic modular forms}, \url{https://doi.org/10.1007/s10240-021-00126-4}.
+\bibitem{liliu} C. Li and Y. Liu, \emph{Chow groups and $L$-derivatives of automorphic motives for unitary groups}, Annals of Mathematics (2021), \url{https://doi.org/10.4007/annals.2021.194.3.6}.
+\bibitem{shnidmansweeting} A. Shnidman and D. Sweeting, \emph{Nonvanishing of modified diagonal classes via semistable reduction}, arXiv:2612.00336, \url{https://arxiv.org/abs/2612.00336}.
+\bibitem{bk} S. Bloch and K. Kato, \emph{$L$-functions and Tamagawa numbers of motives}, in The Grothendieck Festschrift, Vol. I, 1990. Standard local conditions and their functoriality.
+\end{thebibliography}
+\end{document}
