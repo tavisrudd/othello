@@ -58,5 +58,17 @@
     ],
     "pinpoint": "Sections 3 and 4 (DOI 10.5281/zenodo.24886193)",
     "used": "Path-group structure (H1) and transport squareclass formula (H2) in Propositions prop:degree, prop:twosided-groups and Theorem thm:all-depth."
+  },
+  "nekovar-geometricity": {
+    "citation": "Nekovar",
+    "conventions": [
+      {
+        "aspect": "Local condition above ell",
+        "matched": "Applied to the 17-adic Abel-Jacobi image of homologically trivial codimension-three cycles on E^5 over P_n, placing the image in H^1_g = H^1_f at places dividing 17.",
+        "requirement": "Smooth projective variety over a number field and homologically trivial algebraic cycle."
+      }
+    ],
+    "pinpoint": "Theorem 3.1 (geometricity of p-adic Abel-Jacobi classes)",
+    "used": "Shows that AJ_17(Z_{v_0}) satisfies the Bloch-Kato local condition at places dividing 17 in Theorem thm:all-depth."
   }
 }

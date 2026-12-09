@@ -114,10 +114,6 @@ def check_conjugation(rep_logs):
 
 
 def main():
-    bin_path = Path("/tmp/fano_enum")
-    if not bin_path.exists():
-        subprocess.run(["gcc", "-O3", "-fopenmp", "-o", str(bin_path), str(HERE / "fano_enum.c")], check=True)
-
     F = Fq(P, 2, NONRES)
     mk_plus = marking_data(F, F.from_pair(0, 1))
     A, B = mk_plus["A"], mk_plus["B"]
@@ -134,6 +130,8 @@ def main():
     }
 
     with tempfile.TemporaryDirectory(prefix="det43_") as td:
+        bin_path = Path(td) / "fano_enum"
+        subprocess.run(["gcc", "-O3", "-fopenmp", "-o", str(bin_path), str(HERE / "fano_enum.c")], check=True)
         for label, s1 in [("+s", 1), ("-s", P - 1)]:
             print(f"\n=== Marking {label} (s = (0, {s1})) ===")
             mres = {"s_pair": [0, s1], "reps": {}}

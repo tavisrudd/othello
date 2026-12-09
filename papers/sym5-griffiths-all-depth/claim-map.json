@@ -5,11 +5,24 @@
     "evidence": [],
     "imports": [],
     "kind": "corollary",
-    "statement_sha256": "c2ca3d2512223f9772c7ee570a1de54bcef709c8065a13aad489d297ed804994",
+    "statement_sha256": "97cc098b65232d200892f01b5568ac1120d91030e7a88f7f919f3f2a32f4e37c",
     "uses": [
       "prop:degree",
       "thm:all-kummer"
     ]
+  },
+  "lem:endpoint": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arithmetic-bundle"
+    ],
+    "imports": [
+      "griffiths-tower-model"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "410ed21da4d00956e1650107c17fba97cbdec9671746c2fc8f7c06109faa4474",
+    "uses": []
   },
   "lem:local43": {
     "coverage": "absent",
@@ -32,7 +45,7 @@
       "griffiths-tower-model"
     ],
     "kind": "proposition",
-    "statement_sha256": "14e05ef424e3d7123d00009f537f4f3c1812a18aebaea6e0e775a6275ec07fa5",
+    "statement_sha256": "ca0974724b18534d5e42b2f9f3df92a28c5a2ffc720e30d014df1fdc73a7026a",
     "uses": []
   },
   "prop:functional43": {
@@ -45,7 +58,7 @@
       "fano-selmer-trace"
     ],
     "kind": "proposition",
-    "statement_sha256": "4b0840a063434e4641f4f6048c4f604dfd5deeef5b57f04f8220f86aef4e9fe9",
+    "statement_sha256": "d675a5365ae30165f98daae113c486961ec06f9720ff8592bd3d97f5da3b390f",
     "uses": []
   },
   "prop:one": {
@@ -54,7 +67,7 @@
     "evidence": [],
     "imports": [],
     "kind": "proposition",
-    "statement_sha256": "915aa1b50f9ddedc5574968f84e4748878f183413f98600065338d4fa4104699",
+    "statement_sha256": "1650c89991633937de94b6fe91e91d26455754a5dce027abc159692fae1df41d",
     "uses": [
       "prop:degree"
     ]
@@ -78,7 +91,7 @@
     ],
     "imports": [],
     "kind": "proposition",
-    "statement_sha256": "1d34a98da58ba93e503509bee01eddc92482f206913adfcf4ddfe99a5c240008",
+    "statement_sha256": "c7b8345222da7550a953967eb0d218485ebe01ded56c32a05fc5721f416346ce",
     "uses": []
   },
   "prop:spec43": {
@@ -92,7 +105,7 @@
       "altman-kleiman"
     ],
     "kind": "proposition",
-    "statement_sha256": "f7477cd5e5b4202de801b668e9b92c63908b843d707702464b434e03eaba73ab",
+    "statement_sha256": "2148976637a43a144a9146872c25580cf899da08366b0717f94cdebde7fc304a",
     "uses": []
   },
   "prop:twosided-groups": {
@@ -119,10 +132,11 @@
       "fano-selmer-trace",
       "griffiths-tower-model",
       "bloch-kato",
-      "cremona-176c2"
+      "cremona-176c2",
+      "nekovar-geometricity"
     ],
     "kind": "theorem",
-    "statement_sha256": "da35c8b3854dc5b86785bc80eea77ea928d85d5127a64c4e629955907ee2e443",
+    "statement_sha256": "8197484d299fc3a49b8d349a6275cc8894029b3e3b3d48e19c0f074d3b3671dd",
     "uses": [
       "thm:all-kummer",
       "cor:groups",
@@ -142,7 +156,8 @@
     "kind": "theorem",
     "statement_sha256": "6a2af9283763bf8d474b29aa5e950ea6a0d9ab3c0d8981fe5e6aea39ebc222c0",
     "uses": [
-      "prop:one"
+      "prop:one",
+      "lem:endpoint"
     ]
   },
   "thm:amplification": {
@@ -164,7 +179,7 @@
     ],
     "imports": [],
     "kind": "theorem",
-    "statement_sha256": "0f38353beeff96200b38e70327defe73c63189a6ca55bc6490a3918f2b4ffff1",
+    "statement_sha256": "f2547d4858f9e732d617e2a1655fc772811e7d4e9205de7a773a17fc73b01565",
     "uses": [
       "lem:local43",
       "prop:spec43",
@@ -190,7 +205,7 @@
     ],
     "imports": [],
     "kind": "theorem",
-    "statement_sha256": "32dc19ac8f92749ba856df7c5e19dce559606a1b68d9467259c947d398c5a18d",
+    "statement_sha256": "feb2fc95b5e1f482845f17ad10a7176d0cd9d1c3ec4f622a4a3f42a3d8bc6471",
     "uses": [
       "prop:one",
       "thm:all-kummer"
@@ -204,9 +219,10 @@
     ],
     "imports": [],
     "kind": "theorem",
-    "statement_sha256": "ab63de5c5f3c95238892fc6f243a8a330981accc671f554235db00b6fba47ed8",
+    "statement_sha256": "8864f2c8e5b8d8b4ffa6b57c86d97c1478cfa7ee30616fc00af2b00708881688",
     "uses": [
       "prop:one",
+      "lem:endpoint",
       "prop:twosided-groups"
     ]
   }

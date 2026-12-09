@@ -45,9 +45,9 @@ Standalone sequel paper `sym5-griffiths-all-depth` combining C1399's verified Pa
 :ADDED: [2026-12-08 Tue 18:05]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+- 2026-12-08: All 4 acceptance gates complete:
+  1. Gate #1 (nonsplit specialization at $p=43$): `verify_specialization_43.py` + `specialization_43.json` certify all characteristic-0 identities, unit norms/discriminants in $\mathbb{Z}_{43}[\sqrt{8}]$, and Gröbner smoothness across all 5 affine charts.
+  2. Gate #2 (independent second $p=43$ verifier): `fano_verify_rs.rs` (pure Rust, direct mod-43 arithmetic, permuted coordinates, $5 \times 5$ Sylvester determinant + Lagrange interpolation, literal $K[\sqrt{D}]$ evaluation) passed bit-for-bit against `detector_43_results.json` across all 4 non-identity reps at $+s$ (`3,401,755`, `3,418,802`, `3,418,802`, `3,443,049` lines).
+  3. Gate #3 (manuscript + verification bundle): `papers/sym5-griffiths-all-depth/` built cleanly (13-page PDF, `make check` PASS, 17 statements / 6 imports / 2 evidence bundles verified).
+  4. Gate #4 (cold referee read + revision): Astra (`codex exec`) cold referee report saved at `notes/C1406/referee-report-astra-1.md`; all 6 Major and 6 Minor comments resolved and revalidated (`make check` PASS, spotless 13-page PDF).
+- Ready for Tavis's sign-off to export/materialize `~/src/math-papers/sym5-griffiths-all-depth` (and optional second cold read by Opus if desired).
