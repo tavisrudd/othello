@@ -29,3 +29,13 @@ fourth-read fixes. Gates as before. Mirror commit `fbfaba5`, content SHA-256
 `736cdd70cf00b7d82e8c24242e31713c86cc0400d8bc636cf7fbd48503616b7a`. In the mirror `make check`
 exits 0 and the tree stays clean; PDFs are byte-identical; `verify` passes. Tagged `v0.12.0`.
 Summary mirror commit `e4e0bd7` (ABSTRACTS.md copied from the authority). Pushing remains Tavis's.
+
+## v0.13.0 (2026-12-09)
+
+Content: dynamics-reader framing (oscillator-first opening, conventions, scope, order-parameter
+remark, entropic trap, heat capacity) and the synchronization/entropic-channel literature. Exported
+at Tavis's request **without a fresh cold read** of these changes; that read is scheduled with the
+simulation-figure round. Gates as before. Mirror commit `a9ab831`, content SHA-256
+`522e18a52bac3e814e597b3433b3f345f1093c044b5bc31a5286380b05739163`. In the mirror `make check`
+exits 0 and the tree stays clean; PDFs are byte-identical; `verify` passes. Tagged `v0.13.0`.
+The summary mirror is unchanged (abstract unchanged).
