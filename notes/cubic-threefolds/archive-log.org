@@ -86,6 +86,7 @@
 - [2026-12-08 Tue 16:23] [[file:../C1397/index.org][C1397]] — Replayed Packets 06-08 byte-for-byte; folded into sym5-griffiths-exceptional (0bf59a672) and sym5-griffiths-level3 (004a2ff6e) with R4-R6 qualifiers, reproducible bundles, and cold referee revisions
 - [2026-12-08 Tue 16:45] [[file:../C1398/index.org][C1398]] — Replayed verify_optimal.py byte-for-byte, completed literature audit, styled optimal-selmer-fields with verbatim mandatory blocks and R3 qualifiers, passed cold referee read and resolved all 11 comments, added papers-index.md entry
 - [2026-12-08 Tue 18:05] [[file:../C1399/index.org][C1399]] — Replayed Packets 01-03 & 05 (all byte-identical); evaluated F_{43^2} fixed-line sums (r=[9,1,8,9,0] mod 17, functional 4 != 0 mod 17, 0/300 l_S mismatches); Astra+Opus unanimous on standalone sequel paper sym5-griffiths-all-depth
+- [2026-12-08 Tue 18:43] [[file:../C1406/index.org][C1406]] — Built, doubly verified (C + independent Rust), cold-refereed by Astra & Opus (all Major/Minor comments resolved, including a(8)b(8)=12^2 mod 43), and exported sym5-griffiths-all-depth v0.1.0 to ~/src/math-papers/sym5-griffiths-all-depth (ef03955, findings=0)
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

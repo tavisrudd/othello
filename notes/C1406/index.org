@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1406
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1399 Gate #3 unanimous decision (Astra+Opus+Tavis)
 :CREATED_BY: human:tavis
@@ -12,6 +12,9 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-08 Tue 18:05]
+  User: tavis
+- Card state STARTED → DONE [2026-12-08 Tue 18:43]
+  Note: Built, doubly verified (C + independent Rust), cold-refereed by Astra & Opus (all Major/Minor comments resolved, including a(8)b(8)=12^2 mod 43), and exported sym5-griffiths-all-depth v0.1.0 to ~/src/math-papers/sym5-griffiths-all-depth (ef03955, findings=0)
   User: tavis
 :END:
 #+title: C1406 — sym5-griffiths-all-depth: standalone sequel paper (Packets 01+02+03+05 + p=43 period-one detector)
@@ -39,10 +42,14 @@ Standalone sequel paper `sym5-griffiths-all-depth` combining C1399's verified Pa
   3. **Manuscript + verification bundle:** draft `papers/sym5-griffiths-all-depth/` per `papers/style-guide.md`, `notes/formal-annotation-conventions.md`, and `notes/research-reproducibility-conventions.md`, explicitly pinning/proving the tower path/transport model hypotheses, with `make check` and clean PDF build.
   4. **Cold referee read:** fresh Astra or Fable journal-style referee report and revision pass before release.
 
-* TODO sym5-griffiths-all-depth: standalone sequel paper (Packets 01+02+03+05 + p=43 period-one detector)
+* DONE sym5-griffiths-all-depth: standalone sequel paper (Packets 01+02+03+05 + p=43 period-one detector)
 :PROPERTIES:
 :ID: org:01a25855-5d38-77e8-aa1d-a718bc285cda
 :ADDED: [2026-12-08 Tue 18:05]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-08 Tue 18:43] \\
+  User: tavis
 :END:
 
 - 2026-12-08: All 4 acceptance gates complete:
