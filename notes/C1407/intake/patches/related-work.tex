@@ -1,0 +1,75 @@
+% Suggested fragments, NOT a drop-in file or compiled patch.
+% Adapt to actual labels, notation and existing bibliography keys.
+
+% INTRODUCTION, after order-by-disorder discussion:
+The entropic selection mechanism has a direct antecedent in the analysis
+of geometrically frustrated magnets by Moessner and Chalker~\cite{moessner}.
+Their harmonic divergence criterion (Sec.~IV B, Eq.~(4.3)) predicts the
+threshold relevant here: for a one-dimensional regular ground-state
+stratum meeting an isolated junction with $d$ soft directions, their
+parameters are $D=1$, $S=0$, and $M=d-1$. The resulting harmonic radial
+integral has integrand proportional to $r^{1-d}$, with a logarithmic
+ divergence at $d=2$ and a power divergence for $d>2$.
+The analysis below resolves this singular harmonic approximation by
+retaining the quartic energy near the junction. It gives the leading
+Gibbs masses, including their constants, and relates those masses to
+capacities and a dynamical timescale.
+
+% INTRODUCTION, in the related-work paragraph on network reduction:
+Weighted geometric reductions of stochastic dynamics also occur in the
+short-range interaction limit of particle systems. Holmes-Cerfon,
+Gortler and Brenner~\cite{holmescerfon2013} obtain transition-rate
+formulas from equilibrium occupancies and reciprocal-weight integrals
+along connecting strata. Our resistance calculation uses the same
+one-dimensional variational mechanism, but the weights here are
+obtained from the transverse Hessian of a fixed smooth oscillator
+potential and the vertex masses from its singular quartic normal form.
+Related singular equilibrium asymptotics for sticky-sphere clusters were
+studied by Kallus and Holmes-Cerfon~\cite{kallus2017}.
+
+Entropic metastability is also present in shrinking reflecting tubes
+around embedded graphs~\cite{hsu2025metastability,hsu2025tubes}, where
+the relative sizes of vertex regions and tubes determine the slow
+transition scales. In contrast, the present model prescribes neither
+shrinking vertex regions nor tube widths: the confinement and relative
+masses follow from a single smooth potential in the low-noise limit.
+The theorem below concerns a network with the specified quartic
+junctions; in the conference example the six vertices communicate on
+the same limiting timescale. These results complement the literature
+on diffusion and spectral limits on graph-like spaces~\cite{freidlin1993,
+albeverio2012,exnerpost2005,postsimmer2021}.
+
+% GENERAL THEOREM, immediately before thm:general:
+The power-law selection regime $d>2$ and the marginal logarithmic
+regime $d=2$ agree with the harmonic soft-mode criterion of
+\cite[Eq.~(4.3)]{moessner}. The additional content here is the singular
+Laplace asymptotics with explicit junction coefficients and the
+capacity asymptotics for the graph under the stated geometric and
+nondegeneracy assumptions. The logarithmic case is not included in
+the $d>2$ dynamical theorem.
+
+% RESOLVENT SECTION, adapt to actual proof:
+The limiting state space and measure differ from those of the original
+process. The proof below gives a direct resolvent comparison, in the
+spirit of varying-space spectral convergence~\cite{kuwaeshioya2003}
+and resolvent methods for metastability~\cite{landim2025}.
+The conclusion is stationary finite-dimensional convergence; it does
+not assert path-space convergence, exponential holding laws for every
+initial state of the original diffusion, or convergence of the full
+spectral gap.
+
+% ALGEBRAIC CENSUS INTRODUCTION:
+Algebraic methods for counting Kuramoto equilibria, including the
+analysis of nongeneric couplings and positive-dimensional solution
+sets, have been developed in~\cite{mehta2015,chen2026}. Here the
+coupling is fixed to the indicated signed conference matrix. We
+separate the projective scheme, its torus solutions, the real phase
+equilibria and the positive-dimensional components according to the
+conventions below.
+
+% Abstract/synopsis guidance (adapt; do not blindly append):
+% Replace broad shorthand about arbitrary quartic junctions with
+% "a finite ground-state graph with the stated nondegenerate quartic
+% junctions (with d>2 soft directions)". Preserve specific theorem
+% hypotheses. Replace "exact network at low noise" if ambiguous with
+% "explicit leading-order conductances and limiting rates".

@@ -1,0 +1,87 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1407
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   External review packet from Astra (ChatGPT), ~/Downloads/conference-noise-revision-packet.zip, 2026-12-09
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
+:ID: org:01a25b3b-f386-70ab-86c7-4e01c534f7a3
+:ADDED: [2026-12-09 Wed 07:36]
+:END:
+#+title: C1407 — conference-noise-metastability: triage and integrate Astra revision packet (Moessner-Chalker threshold attribution, Holmes-Cerfon/Hsu antecedents, Post-Simmer subsumption audit, T1-T7 proof polish)
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25b3b-f386-70ab-86c7-4e00bac9ccd1
+:ADDED: [2026-12-09 Wed 07:36]
+:END:
+
+External attribution/scope review of the released =conference-noise-metastability= paper,
+produced by Astra (ChatGPT) on 2026-12-09 from public raw/web views of the mirror (no checkout,
+nothing built or run). Source zip =~/Downloads/conference-noise-revision-packet.zip=
+(SHA-256 =85e7bba20cadfd19d6b5515b1f06bbc151a3273fc22888f70b8eba1c8a722016=), unpacked verbatim
+under =notes/C1407/intake/= (its own =SHA256SUMS= verified OK). Treat it as an AI-generated
+review: every citation, arXiv ID, version date, equation number and theorem number in it is
+unverified until fetched and read per =notes/literature-audit-conventions.md=.
+
+Headline verdict of the packet: no false theorem found; the risk is implied priority by omission.
+- Moessner–Chalker 1998 Eq. (4.3) with D=1, S=0, M=d−1 gives the same d>2 power / d=2 log
+  threshold as =thm:general= → attribute the criterion; claim the rigorous quartic constants,
+  capacities and dynamics, not the criterion.
+- Holmes-Cerfon–Gortler–Brenner 2013 Eqs. (28)–(30): reciprocal-weight resistance network
+  precedent. Hsu 2025/26 (arXiv 2511.21548, 2508.15060): entropic metastability in narrow tubes.
+- Open subsumption question: does Post–Simmer 2021 (weighted graph-like spaces) or
+  Kuwae–Shioya 2003 already give the abstract analytic limit once local mass/capacity are known?
+- Proof polish T1–T7 (=intake/TECHNICAL_REVIEW.md=): subsequence argument near =lam-Q=,
+  fixed vs shrinking valley radius, Poincaré "at least" wording and c0 ≤ (2R0)^-4, general
+  theorem hypotheses, terminology (exact = leading coefficients), census multiplicity
+  conventions (252 / 192 / 132).
+- =intake/FOLLOWUPS.md= (four-spin d=2 benchmark; kinetic-vs-equilibrium Fisher information)
+  is out of scope here: discovery-track candidates only.
+
+Relations: C1395 (publication prep, started) owns the paper's release process; C1404 (RLCT
+stratified selection) overlaps the Watanabe/RLCT remark; C1405 (Lean) must not gain new
+formal-coverage claims from bibliography edits. Mirror is already at =v0.8.0=; the packet's
+"December 8 release" digest must be matched against the actual tag before edits.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25b3b-f386-70ab-86c7-4dff2f094303
+:ADDED: [2026-12-09 Wed 07:36]
+:END:
+
+- Allowed paths: =papers/conference-noise-metastability/=, =notes/C1407/=; mirror sync only via
+  =notes/export-and-mirror-conventions.md= as forward commits (never retag or edit =v0.8.0=).
+- Routed reads: =papers/style-guide.md=, =notes/literature-audit-conventions.md=,
+  =notes/research-reproducibility-conventions.md=; =lean/CLAUDE.md= before any Lean touch.
+- Gate (packet's AGENT_TASKS §D, adapted): Moessner–Chalker correspondence visible in main
+  text; Holmes-Cerfon and Hsu compared at equation/theorem level after reading them; written
+  Post–Simmer comparison or explicit unresolved status; each T1–T7 closed with a source
+  location or recorded as open; =verification/verify.py --check= and both PDFs rebuild clean;
+  claim-ledger novelty rows updated; mandatory blocks untouched; fresh cold referee read
+  before any re-release.
+
+* TODO conference-noise-metastability: triage and integrate Astra revision packet (Moessner-Chalker threshold attribution, Holmes-Cerfon/Hsu antecedents, Post-Simmer subsumption audit, T1-T7 proof polish)
+:PROPERTIES:
+:ID: org:01a25b3b-f386-70ab-86c7-4dfe8eabd03a
+:ADDED: [2026-12-09 Wed 07:36]
+:END:
+
+Steps:
+1. Pin: record mirror tag/HEAD and monorepo paper commit; diff against the packet's provenance.
+2. Verify P0 sources (Moessner–Chalker, Holmes-Cerfon–Gortler–Brenner, both Hsu preprints):
+   fetch via litcache, confirm metadata, equation and theorem numbers; flag any hallucinated item.
+3. Post–Simmer / Kuwae–Shioya hypothesis-by-hypothesis comparison (T6); Kuramoto census
+   literature check (T7: Mehta et al. 2015, Chen–Korchevskaia–Lindberg).
+4. Triage T1–T5 against =body.tex= labels; accept, adapt or reject each with reason.
+5. Edit manuscript and claim ledger; adapt =intake/patches/*.tex= only after step 2.
+6. Rebuild, replay, cold read, then hand release to the C1395 process.
+
+Stop when the gate passes, or record which items stay open with their exact evidence gap.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
