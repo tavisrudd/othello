@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1411
 :LANE:     conference-networks
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Cold referee report notes/C1407/cold-referee-report.md (2026-12-09): major revision, expository; no false step found
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
 :ID: org:01a25b58-d600-75ff-8c4e-a9e3bc0c8a68
 :ADDED: [2026-12-09 Wed 08:07]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 08:09]
+  Agent: opus-5.5-medium
+  Session-ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
 :END:
 #+title: C1411 — conference-noise-metastability referee revision: Poincare/Markov lemmas, horn-to-tube matching, thm:general proof, notation, census appendix, methods literature
 #+date: 2026-12-09
