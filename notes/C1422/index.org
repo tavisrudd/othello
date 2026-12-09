@@ -1,0 +1,66 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1422
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1421 scoping (conditional go) and its ej/tt addendum, 2026-12-09
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+:ID: org:01a25cf4-dbe0-7684-a7e9-9ce363664152
+:ADDED: [2026-12-09 Wed 15:38]
+:END:
+#+title: C1422 — Icosahedral cubic pencil paper: priority reads, exact proof of the equivariant Pfaffian theorem, Pfaffian-sheet test, X0(3)/CM description of the special members
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25cf4-dbe0-7684-a7e9-9ce2c356e1c4
+:ADDED: [2026-12-09 Wed 15:38]
+:END:
+
+Successor to C1421 (=notes/C1421/scoping-report.md=, conditional go, and its ej/tt addendum).
+Proposed paper: "The Icosahedral Cubic Pencil: Pfaffian Presentations, a Modular Parameter, and
+Klein's Cubic at Eleven", beside =chordal-conference-reconstruction= (Paper V), citing the
+cubic-threefold, Sym^5 and Clebsch papers rather than reproving them.
+
+Gates, in order (stop and report if one fails):
+1. Priority reads at full text: Cheltsov-Shramov, /Cremona Groups and the Icosahedron/ (2015);
+   Tschinkel-Zhang arXiv:2409.08392 Sec. 7; Ballard-Duncan-Zhang arXiv:2610.09962 Rem. 5.6;
+   Adler and Roulleau on the Klein cubic threefold; Debarre-Laface-Roulleau. Forward-citation
+   pass. Record per =notes/literature-audit-conventions.md=.
+2. Theorem A: exact proof that every member is 2.A5-equivariantly Pfaffian, with the degree-3
+   Pfaffian map P^1 -> P^1 made explicit.
+3. Pfaffian-sheet test: do the branch points of the Pfaffian map match the discriminant of the
+   three rational sheets of the gluing packet (=cubic-gluing-resolvent=)?
+4. X0(3)/CM: prove that z is a Hauptmodul for the (root, quotient) curve pair, that z -> 729/z
+   is the Fricke involution exchanging the cusps s and c, and identify the special members as CM
+   points (Fermat -3/-27, Klein -11, five-A2 pair -3, z = 27 member -12; =notes/C1421/checks/cm_points.*=).
+   Decide whether IJ(X_z) ~ E_z^5 for every member, and identify the z = 27 member.
+5. Exact certificates for the Fermat and Klein parameters.
+The paper meets the author's bar only if Theorem A holds and is unpublished; otherwise close as
+no-go with a novelty-extraction pass.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25cf4-dbe0-7684-a7e9-9ce1e002bb41
+:ADDED: [2026-12-09 Wed 15:38]
+:END:
+
+- Allowed paths: =notes/C1422/=; a new paper directory under =papers/= only after gate 2 passes.
+- Acceptance: each gate's result recorded with exact certificates (replay command, SHA-256,
+  independent check) per =notes/research-reproducibility-conventions.md=.
+
+* TODO Icosahedral cubic pencil paper: priority reads, exact proof of the equivariant Pfaffian theorem, Pfaffian-sheet test, X0(3)/CM description of the special members
+:PROPERTIES:
+:ID: org:01a25cf4-dbe0-7684-a7e9-9ce08f1e324c
+:ADDED: [2026-12-09 Wed 15:38]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
