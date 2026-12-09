@@ -45,3 +45,27 @@ packet-reported and unverified (C1407 step 2).
 - Why does the geodesic-arc / flat-torus hypothesis appear? It is needed so that
   U_eff vanishes on whole lines. Curved ground arcs (as in Holmes-Cerfon's strata) would need a
   curvature correction to w_e. Unresolved; no owner. Only matters if J1 for Holmes-Cerfon is pursued.
+
+## Closeout ej+tt pass (2026-12-09, after the v0.9.0 export)
+
+- **Settled.** The judo move for Post–Simmer (J2, "their engine") resolved to the Kuwae–Shioya
+  analogy: their theorem supplies the language, but not the lower-bound half, which needs
+  `thm:poincare`. The Moessner–Chalker move (J1/J3) is in the paper as an explicit correspondence.
+  The Marvel–Strogatz–Kleinberg link gave a free exact fact: conference ⇔ every edge has equally
+  many balanced and unbalanced triangles. It is in the paper.
+- **tt question: what would a sharp reader ask next?** Whether the Markov limit holds at each fixed
+  δ, without the δ→0 limit. The T6 agent's observation that tube mass is negligible suggests yes.
+  Owner: C1411 item 10.
+- **Cheap, unowned and not done:** compare the order-six complex count with the generic
+  adjacency-polytope count of Chen–Korchevskaia–Lindberg for K₆. That would say whether the order-six
+  coupling is itself exceptional. Suggested owner: C1409 (universality).
+
+### Mystery ledger (updated)
+
+1. Curved ground arcs and the geodesic hypothesis: still open, no owner. It matters only if the
+   Holmes-Cerfon J1 generalization is pursued.
+2. Equal-mass vertex chain vs Hsu: covered only through Hsu's Remark 4.6 and Imtiyas–Koralov
+   Thm 4.4, which nobody has read. Open literature gap; owner C1411 item 5.
+3. Fixed-δ collapse of the double limit: open; owner C1411 item 10.
+4. Whether the order-six coupling is exceptional in Chen et al.'s sense: open; suggested owner C1409.
+No other genuine mystery remains for C1407.
