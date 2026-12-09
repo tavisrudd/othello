@@ -35,7 +35,7 @@ sha256sum -c papers/clebsch-passages/verification/evidence/harmonic_clebsch.sha2
 
 It reconstructs the explicitly labelled face axes, the Petersen graph, the
 reproducing-kernel matrix, the normalized spherical Gram matrix, the exact
-moments, and the conversion to the standard unnormalized \(W_6\).
+moments, and the conversion to the standard unnormalized W₆.
 
 The arithmetic bundle is deliberately smaller than its human proof:
 
@@ -46,8 +46,8 @@ sha256sum -c papers/clebsch-passages/verification/evidence/arithmetic_cover.sha2
 ```
 
 It checks the canonical-degree and branch-cycle bookkeeping and the explicit icosahedral configurations over
-\(\mathbf Q[t]/(t^2-t-1)\), all twenty three-point determinants, the
-conjugating projectivity, its reduction modulo \(11\), and the reflection
+ℚ[t]/(t² − t − 1), all twenty three-point determinants, the
+conjugating projectivity, its reduction modulo 11, and the reflection
 norm product.  It contains no Mathieu, Hadamard, matching, or external
 certificate branch.
 
@@ -88,8 +88,8 @@ in the text and in Lean.
 
 The aggregate gate does not compare either theorem with a finite matching
 tensor.  It also does not turn the abstract integral equation into a global
-incidence model at \(11\).  The mod-\(11\) claim is the exact reduction of
-the displayed incidence fibre over \([xyz]\) and its exchanger; the geometric incidence comparison
+incidence model at 11.  The mod-11 claim is the exact reduction of
+the displayed incidence fibre over [xyz] and its exchanger; the geometric incidence comparison
 remains over an unspecified cofinite base.
 
 The manifest states `formal_coverage: partial mechanisms; no complete
