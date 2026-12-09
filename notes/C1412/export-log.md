@@ -39,3 +39,20 @@ simulation-figure round. Gates as before. Mirror commit `a9ab831`, content SHA-2
 `522e18a52bac3e814e597b3433b3f345f1093c044b5bc31a5286380b05739163`. In the mirror `make check`
 exits 0 and the tree stays clean; PDFs are byte-identical; `verify` passes. Tagged `v0.13.0`.
 The summary mirror is unchanged (abstract unchanged).
+
+## v0.14.0 (2026-12-09)
+
+Content: switching-simulation figure, paragraph and evidence bundle; conditioned-start corollary
+(with uniformly integrable starts); three-torus example; full general-theorem hypotheses in the
+abstract and item (E); resolvent-approach, RLCT and Wang–Zhu literature; Landim–Lee–Seo pinpoint
+Thm 2.2; MSK contrast sentence; zero-gap and invariant-circle proofs; disclaimers consolidated;
+verification moved to Appendix C; "load-bearing" removed. Cold reads 5 (Bovier persona, accept
+after revision) and 6 (Landim persona, accept after moderate revision) triaged in
+`triage-report-5.md`; the round-6 fixes (from report 6's own suggestions) were not re-read cold.
+Gates: disclosure standard wording, no process words, audit findings=0, bundle files tracked.
+Mirror commit `eeeeb45`, content SHA-256
+`d7a34c45250d4fb3ce2b5d35e7cbb32003287139afb1200ac8916e508460472b`. In the mirror `make check`
+exits 0 and the tree stays clean; both PDFs byte-identical; `verify` passes. Tagged `v0.14.0`.
+Summary mirror commit `1cf17d9` carries this abstract and the released chordal v0.4.0 abstract,
+built from the authority at f6038e17a plus the 715d6faad abstract change, so the unreleased
+C1418 Paper V text stays out of the public summary.
