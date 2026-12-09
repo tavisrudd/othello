@@ -233,6 +233,12 @@ testing the Track A slack-rigidity hypothesis quantitatively (zero-free
 uniqueness and top-half rigidity on aligned pseudo-Mersenne curves versus
 multi-representation forbidden hypergraphs on higher-slack curves).
 
+Progress 2026-12-09: independent re-verification scripts and certificates under
+=notes/C1413/scripts/= and =notes/C1413/certs/= (all packet numbers agree; Theorems 1
+and 2 brute-forced on toys; Booth-schedule and divstep checks added). The cross-curve
+census and comb layouts were not run: out of the bounded-triage budget, and the
+decision does not depend on them (see report).
+
 * TODO Inspect BoringSSL p384-nistz and write the Othello vs. Ergodis progression decision
 :PROPERTIES:
 :ID: org:01a25c22-77d9-7297-8244-d39dd8c7db3e
@@ -252,3 +258,10 @@ the applied assumptions in Tracks B, D, and F:
   any) graduate to Othello (new lane vs. =gem-mining=), which tracks (if any)
   progress later to =~/src/ergodis-private= (including Track C ZK circuits and
   Track F PQC lazy reduction), and which tracks are dropped.
+
+Progress 2026-12-09: inspected BoringSSL Gerrit CL 107008 PS3 (open, in review;
+reviewer plans a 48 KiB folded signed comb). Half-delta divsteps (885 proved bound,
+15 vs 19 batches) are not in the CL: modelled 1--3% of signing. b=1 affine tree is a
+wash; b>=8 gives 1.5--1.8x fewer field ops but needs a batch API. BoringSSL's serial
+Booth schedule verified exception-free. Details and decision:
+=notes/C1413/report--triage.org=.
