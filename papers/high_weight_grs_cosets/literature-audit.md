@@ -11,7 +11,7 @@ fixed-level, residual-discriminant, and ordered-Hessian audits made on
 unqualified priority claim.
 
 Of the 37 bibliography entries, twelve were read at **full text** or at full
-text at their load-bearing statements (Kaipa; Zhang--Wan--Kaipa; Wang;
+text at the statements the paper uses (Kaipa; Zhang--Wan--Kaipa; Wang;
 Ball--Lavrauw; Xu 2023; Wu--Ding--Chen; Wang--Wu--Hu;
 Blokhuis--Pellikaan--Szőnyi; Kaipa--Pradhan 2025; Dür 1994;
 Ball--De Beule; the 2021 Davydov--Marcugini--Pambianco coset-distribution
@@ -47,7 +47,7 @@ The consolidated verdict is:
 
 ## Coding dictionary and R5--R7
 
-The load-bearing forward-citation audit pins Zhang--Wan--Kaipa by
+The main forward-citation audit pins Zhang--Wan--Kaipa by
 `arXiv:1901.05445`, DOI `10.1109/TIT.2019.2940962`, OpenAlex
 `W2973880421`, and Kaipa by `arXiv:1612.05447`, DOI
 `10.1109/TIT.2017.2706677`, OpenAlex `W2563545890`. The separate cited-by
@@ -82,7 +82,7 @@ the cited papers' bibliographies.
   Theorem 2.4 states the exact completeness--covering-radius biconditional
   consumed here.
 - Ball--De Beule — **full text**, arXiv v1, all sections, with
-  Theorem 5.2 load-bearing; cache key `arXiv:1201.5994`, SHA-256
+  Theorem 5.2 used by the paper; cache key `arXiv:1201.5994`, SHA-256
   `0060fe492b052afe81822171901750ba7022eb51d70f51dbfc09b4df9eab94a4`.
   At \(q=9=3^2\) and dimension \(4=2\cdot3-2\), the theorem excludes the
   length-\(11\) MDS code that a weight-seven R7 syndrome would produce.
@@ -428,7 +428,7 @@ Surveys volume 6 (2019).
 |---|---|---|---|
 | SeroussiRoth1986 | `10.1109/TIT.1986.1057188` | partial, Theorem 1 and its corollary | covering-radius/MDS-extension input |
 | Dur1994 | `10.1016/0012-365X(94)90256-9` | full text, especially Theorem 2.4 and the syndrome/deep-hole setup | completeness--covering-radius equivalence |
-| BallDeBeule2012 | `10.1007/s10623-012-9658-6`, `arXiv:1201.5994` | full text, all sections; Theorem 5.2 is load-bearing | MDS length bound closing the \(q=9\) R7 radius gate |
+| BallDeBeule2012 | `10.1007/s10623-012-9658-6`, `arXiv:1201.5994` | full text, all sections; the paper uses Theorem 5.2 | MDS length bound closing the \(q=9\) R7 radius gate |
 | Kaipa2017 | `10.1109/TIT.2017.2706677` | full text, sections recorded above | deep-hole/MDS dictionary |
 | ZWK2020 | `10.1109/TIT.2019.2940962` | full text, Sections I--IV | PRS lower-redundancy frontier |
 | ZhangWan2017 | `arXiv:1711.02292` | abstract/metadata only | explicit PRS deep-hole families |
@@ -436,12 +436,12 @@ Surveys volume 6 (2019).
 | Xu2023 | `10.1051/wujns/2023281015` | full text, main theorem and introduction | even-characteristic PRS families |
 | WuDingChen2023 | `arXiv:2312.05534` | full text, abstract and Section V.A | MDS extensions and PRS radius context |
 | KPP2025 | `arXiv:2312.07118` | partial, abstract/introduction/orbit statements, plus the role assigned to it in `KaipaPradhan2025` §1 | generic-line orbit decomposition for characteristic other than two |
-| BPS2022 | `10.1007/s10623-022-01060-0`, `arXiv:2103.16904` | full text at the load-bearing statements, in the published numbering: §1, §4 (Props. 4.1, 4.3, Rem. 4.2), §6.2 (Prop. 6.5), §7 (Defs. 7.1--7.8, Props. 7.9--7.10, Cor. 7.11, Rem. 7.12), §8.1 (Thm. 8.1), §8.2 (Prop. 8.4 with proof, Rems. 8.5--8.6, Thm. 8.7); both versions read, and every in-text locator now follows the published article (arXiv v2 numbers each of these one section lower, and its Rem. 6.12 is a different statement in the published version) | codimension-four GRS syndrome/coset enumeration and the twisted-cubic line partition, `q >= 23`, all characteristics |
+| BPS2022 | `10.1007/s10623-022-01060-0`, `arXiv:2103.16904` | full text at the statements the paper uses, in the published numbering: §1, §4 (Props. 4.1, 4.3, Rem. 4.2), §6.2 (Prop. 6.5), §7 (Defs. 7.1--7.8, Props. 7.9--7.10, Cor. 7.11, Rem. 7.12), §8.1 (Thm. 8.1), §8.2 (Prop. 8.4 with proof, Rems. 8.5--8.6, Thm. 8.7); both versions read, and every in-text locator now follows the published article (arXiv v2 numbers each of these one section lower, and its Rem. 6.12 is a different statement in the published version) | codimension-four GRS syndrome/coset enumeration and the twisted-cubic line partition, `q >= 23`, all characteristics |
 | GunayLavrauw2022 | `10.1016/j.ffa.2021.101960`, `arXiv:2104.04756` | partial, abstract, §1, and §2 in full: the map from cubics to planes, the symplectic polarity sigma with its action on the twisted cubic and on chords, Lemmas 1 and 2, and the six line classes with their duals and sizes | the polarity that reconciles the two line-versus-pencil conventions; point-orbit and plane-orbit distributions of the ten non-generic line classes, odd `q` prime to three |
 | DMP2022 | `10.1007/s00022-022-00644-4`, `arXiv:2103.11248` | partial, abstract, introduction, and the statement of Thm. 3.3 | exact planes-per-line counts for `q >= 5`, non-generic classes |
 | DMP2021 | `10.1007/s10623-021-00911-6`, `arXiv:2104.12254` | abstract/metadata only | point-line incidence companion |
 | DMP2023 | `10.1007/s00009-023-02279-4`, `arXiv:2103.12655` | abstract/metadata only | line-orbit partition credited by `BPS2022` Rem. 7.3 |
-| KaipaPradhan2025 | `arXiv:2509.15332v1` | full text at the load-bearing statements: abstract, §1 with Problems 1.1--1.2, §1.1 with Thm. 1.3, §2, Lem. 4.1 | exact split-witness count for generic lines through a binary quartic and elliptic curve |
+| KaipaPradhan2025 | `arXiv:2509.15332v1` | full text at the statements the paper uses: abstract, §1 with Problems 1.1--1.2, §1.1 with Thm. 1.3, §2, Lem. 4.1 | exact split-witness count for generic lines through a binary quartic and elliptic curve |
 | KaipaPradhan2025char3 | `arXiv:2508.11229` | abstract/metadata only; its role is secondary through `KaipaPradhan2025` §1, read at full text | generic-line incidence in characteristic three |
 | CeriaPavese2023 | `10.1016/j.disc.2023.113594`, `arXiv:2208.00503` | abstract/metadata only, via search-result listing, not fetched; its role is secondary through `KaipaPradhan2025` §1 | generic-line incidence in characteristic two |
 | FerragutiMicheli2020 | `10.1007/s10623-020-00715-0`, `arXiv:1805.03097` | abstract/metadata only, not fetched; the match with the split-free table is `BPS2022` Rem. 7.6's claim and is unverified against this paper | independent confirmation through degree-three permutation rational functions |
@@ -462,7 +462,7 @@ Surveys volume 6 (2019).
 | RuddAMELU2026 | repository companion manuscript, bundle revision | partial, abstract and the LU-rigidity/transversal-conversion theorem statements formerly consumed by the withdrawn quantum corollary | no longer a theorem input; retained as a bundle comparison |
 
 No source is characterized beyond its stated read depth. Metadata-only
-background citations support terminology and orientation, not a load-bearing
+background citations support terminology and orientation, not a
 proof step or a negative novelty verdict.
 
 ## Coverage statement

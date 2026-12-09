@@ -7,7 +7,7 @@ Date: 2026-07-23
 - **Exact finite certificate:** exhaustive executable evidence on a declared
   finite domain, with a completeness identity and replay boundary.
 - **Mathematical proof:** a reader-checkable argument in the manuscript,
-  including every load-bearing geometric and arithmetic bridge.
+  including every geometric and arithmetic bridge that a proof uses.
 - **Mixed-verification theorem:** a theorem whose conceptual proof is
   mathematical and whose explicitly finite residue is certified.
 - **Kernel-checked theorem:** a declaration accepted by Lean's kernel with its
