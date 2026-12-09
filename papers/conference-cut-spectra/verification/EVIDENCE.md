@@ -2,8 +2,8 @@
 
 This supplement contains three deterministic evidence bundles. Each bundle
 has a generator, a canonical JSON certificate, and an independently written
-replay. `verify.py` checks the paper-facing claims and pins every load-bearing
-file in `evidence_manifest.json`.
+replay. `verify.py` checks the paper-facing claims and pins every file they
+depend on in `evidence_manifest.json`.
 
 ## Anomaly inverse
 

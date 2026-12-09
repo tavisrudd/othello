@@ -5,8 +5,8 @@
       "sha256": "9cb47945d435f2e7170c604fa20c65c412257d28bc124c8a5a0f53565ffd5dcc"
     },
     "conference_cut_spectra.tex": {
-      "bytes": 54581,
-      "sha256": "2fa39bb31b64330ccde7c64b424271615cba50c38a34037e399a7a0989d3b631"
+      "bytes": 54594,
+      "sha256": "9b8d83513d0d83441661df9843e573e9138b870826bf5dbf22aa10a8bb0982e1"
     },
     "pyproject.toml": {
       "bytes": 165,
@@ -17,12 +17,12 @@
       "sha256": "c5e83e0c87502449b5ec6fa77fde427f7f40d69eec1467dd55bbbbe04a95354f"
     },
     "verification/EVIDENCE.md": {
-      "bytes": 2927,
-      "sha256": "04ae8fc3486b38f396a52c6431a70fb0e3ff9135013f63e05a27a412cd2af357"
+      "bytes": 2929,
+      "sha256": "bb28756fe4bf6abf15c6acff91b7748de72e6f3cd34854b2899ffda7739f8063"
     },
     "verification/README.md": {
-      "bytes": 1998,
-      "sha256": "28185ef880145d1e0165ba3b4e3cfeed927912c01e4048e551494cb87a0b5c96"
+      "bytes": 2011,
+      "sha256": "09d2fa82687e704cf29e2d680eb3204df45525f6d714578e748f660a8a34ebeb"
     },
     "verification/check_manuscript_build.py": {
       "bytes": 4874,

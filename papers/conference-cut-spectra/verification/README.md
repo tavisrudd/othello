@@ -40,7 +40,7 @@ retained arithmetic supplement, including the six decoder words,
 full-precision optical netlist, and the separate reconstruction errors for
 full-precision and six-decimal angles.
 `evidence_manifest.json` pins the byte count and SHA-256 hash of every
-load-bearing paper-local file. The release verifier also rejects internal
+paper-local file that the claims depend on. The release verifier also rejects internal
 workflow identifiers and private source paths anywhere in the exported
 filenames or text files.
 
