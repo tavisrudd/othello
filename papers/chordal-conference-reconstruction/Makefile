@@ -14,9 +14,9 @@ all: lint manuscript
 check: evidence lint manuscript warnings
 
 evidence:
-	$(PYTHON) verification/evidence/paper_ii_chordal_axis.py --check
+	$(PYTHON) verification/evidence/frame_determinants.py --check
 	$(PYTHON) verification/evidence/conference_node_completeness.py --check
-	$(PYTHON) verification/evidence/determinantal_presentation.py --check
+	$(PYTHON) verification/evidence/companion_placement.py --check
 	$(PYTHON) verification/generate_sparse_shadow_export.py --check verification/evidence/sparse_shadow_export.json
 
 lint:

@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Exact reconnaissance for the Paper-II-to-six-axis cubic bridge.
+"""Replay of the matching-quotient placement over F_11.
 
-This script uses Paper II's frozen matching arithmetic but computes the new
-restriction independently: the H3 quotient is projected to its unique
-five-dimensional A5 constituent and compared with every A5-invariant
-order-six conference triangle cubic over F_11.
+The program runs the matching-module code of the companion paper "Quadratic
+Trade Rigidity and Cubic Orientation in Conic Matching Quotients", stored with
+its data files under frozen/.  It projects the quotient's signed cubic moment
+to the five-dimensional A5 constituent, transports it to the augmentation
+module of the six matching pairs, and locates it in the A5-invariant cubic
+pencil: on a chordal line, with Segre and conference coordinates (a, b)
+satisfying 5 b^2 = 9 a^2.  It is a trusted execution of the stored code and
+supports only the placement remark of the manuscript's series coda.
 """
 
 from __future__ import annotations
@@ -37,13 +41,13 @@ INPUT_PATHS = tuple(
         "decorated_parent_replay.py",
     )
 )
-OUTPUT = HERE / "paper_ii_chordal_axis.json"
-SCHEMA = "paper-v-chordal-axis-v2"
+OUTPUT = HERE / "companion_placement.json"
+SCHEMA = "chordal-conference-placement-v3"
 P = 11
 
 
 def load_module(path: Path):
-    spec = importlib.util.spec_from_file_location("paper_v_matching", path)
+    spec = importlib.util.spec_from_file_location("frozen_matching_module", path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -439,9 +443,9 @@ def outer_pencil_action(data, conference, chordal):
     assert chordal_image == [8, 1]
     return {
         "outer_axis_permutation": list(outer),
-        "basis": ["conference", "paper_ii_chordal"],
+        "basis": ["conference", "placement_chordal"],
         "conference_image_coordinates": conference_image,
-        "paper_ii_chordal_image_coordinates": chordal_image,
+        "placement_chordal_image_coordinates": chordal_image,
         "projective_parameter_action": "[a:b] -> [-a+8b:b]",
         "fixed_conference_parameter": [1, 0],
         "fixed_ten_point_parameter": [1, 3],
@@ -616,11 +620,36 @@ def chordal_certificate(data, cubic):
     }
 
 
+def segre_conference_coordinates(projected, conference):
+    """Write the placed cubic as a*s + b*c with s the Segre cubic and c the conference cubic."""
+    basis = list(itertools.combinations_with_replacement(range(5), 3))
+    basis_index = {indices: index for index, indices in enumerate(basis)}
+    segre = [0] * len(basis)
+    for axis in range(6):
+        row = [((1 if axis == coordinate else 0) - (1 if axis == 5 else 0)) % P for coordinate in range(5)]
+        for a in range(5):
+            for b in range(5):
+                for c in range(5):
+                    index = basis_index[tuple(sorted((a, b, c)))]
+                    segre[index] = (segre[index] + row[a] * row[b] * row[c]) % P
+    solutions = [
+        (a, b)
+        for a in range(P)
+        for b in range(P)
+        if all((a * s + b * c - value) % P == 0 for s, c, value in zip(segre, conference, projected))
+    ]
+    assert len(solutions) == 1
+    a, b = solutions[0]
+    assert a and b and (5 * b * b - 9 * a * a) % P == 0
+    return {"segre": a, "conference": b, "relation": "5 b^2 = 9 a^2 (mod 11)"}
+
+
 def build_certificate():
     data = h3_data()
     candidates = conference_candidates(data)
     invariant = [record for record in candidates if record["invariant"]]
     matches = [record for record in invariant if record["polynomial"] == data["projected_cubic"]]
+    assert not matches
     distinct_lines = {tuple(record["polynomial"]) for record in invariant}
     conference_line = invariant[0]["polynomial"] if invariant else []
     projected_singular = projective_singular_points(data["projected_cubic"])
@@ -641,7 +670,10 @@ def build_certificate():
         )
     return {
         "schema": SCHEMA,
-        "verdict": "MATCH" if matches else "NO_MATCH",
+        "verdict": "PLACEMENT_REPLAYED",
+        "segre_conference_coordinates": segre_conference_coordinates(
+            data["projected_cubic"], conference_line
+        ),
         "field": 11,
         "base_matching": [list(pair) for pair in data["base_matching"]],
         "five_constituent_projector_rank": data["projector_rank"],
@@ -678,7 +710,7 @@ def build_certificate():
         ),
         "invariant_pencil_singular_census": pencil,
         "inputs": {path.name: file_record(path) for path in INPUT_PATHS},
-        "scope": "exact finite-field reconnaissance; naturality and inverse are not proved here",
+        "scope": "trusted execution of the stored companion code over F_11; supports the placement remark only",
     }
 
 

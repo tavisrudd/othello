@@ -599,7 +599,7 @@
   "outer_normalizer_pencil_action": {
     "basis": [
       "conference",
-      "paper_ii_chordal"
+      "placement_chordal"
     ],
     "conference_image_coordinates": [
       10,
@@ -631,7 +631,7 @@
       5,
       2
     ],
-    "paper_ii_chordal_image_coordinates": [
+    "placement_chordal_image_coordinates": [
       8,
       1
     ],
@@ -778,7 +778,12 @@
     0
   ],
   "projective_line_match_count": 0,
-  "schema": "paper-v-chordal-axis-v2",
-  "scope": "exact finite-field reconnaissance; naturality and inverse are not proved here",
-  "verdict": "NO_MATCH"
+  "schema": "chordal-conference-placement-v3",
+  "scope": "trusted execution of the stored companion code over F_11; supports the placement remark only",
+  "segre_conference_coordinates": {
+    "conference": 7,
+    "relation": "5 b^2 = 9 a^2 (mod 11)",
+    "segre": 2
+  },
+  "verdict": "PLACEMENT_REPLAYED"
 }
