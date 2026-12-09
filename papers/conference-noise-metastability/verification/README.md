@@ -15,8 +15,8 @@ Run the compact standard-library gate from the paper directory:
 python3 verification/verify.py --check
 ```
 
-Run both symbolic generators in `--check` mode and both independent stdlib
-replays with:
+Run all three generators in `--check` mode (two SymPy, one standard-library
+order-26 count) and all three independent stdlib replays with:
 
 ```text
 make verify-sources
