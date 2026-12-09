@@ -70,5 +70,29 @@
     ],
     "pinpoint": "Theorem 3.1 (geometricity of p-adic Abel-Jacobi classes)",
     "used": "Shows that AJ_17(Z_{v_0}) satisfies the Bloch-Kato local condition at places dividing 17 in Theorem thm:all-depth."
+  },
+  "kohel-volcano": {
+    "citation": "Kohel",
+    "conventions": [
+      {
+        "aspect": "Ordinary isogeny volcano",
+        "matched": "Applied to ordinary prime-to-p 3-isogeny graphs of E' with no special vertices (j != 0, 1728) at p in {17, 43, 107}.",
+        "requirement": "Ordinary elliptic curve over F_p and prime ell != p."
+      }
+    ],
+    "pinpoint": "Section 4.2 (structure of ordinary ell-isogeny volcanoes, ascending/horizontal/descending edges)",
+    "used": "Shows every nonbacktracking 3-isogeny path between F_p-rational endpoints w and 5 consists of F_p-rational edges in Lemma lem:endpoint."
+  },
+  "griffiths-schoen": {
+    "citation": "Schoen",
+    "conventions": [
+      {
+        "aspect": "Hodge coniveau",
+        "matched": "Applied to the irreducible level-5 Hodge structure Sym^5 H^1(E) for non-CM E = 176c2, which has nonzero (5, 0) part and meets Hodge coniveau >= 2 trivially.",
+        "requirement": "Smooth projective variety over a number field with non-CM elliptic factor."
+      }
+    ],
+    "pinpoint": "Section 1 (vanishing of projected Abel-Jacobi on algebraically trivial cycles via Hodge coniveau)",
+    "used": "Shows AJ_17 factors through Griff^3(E^5_{Qbar})_Q^{Sym^5} in Theorem thm:all-depth."
   }
 }

@@ -119,6 +119,12 @@ def main():
     disc_E_43 = disc_E % p
     c_kappa_43 = (-21 * pow(11, -1, p)) % p
 
+    # Local transport squareclass at returning residue t = 8 (mod 43): a(8)*b(8) = 15 = 12^2 (mod 43)
+    a_t8 = ((w_mod - 5) * (w_mod + 3) * (w_mod**2 + 18 * w_mod - 27)) % p
+    b_t8 = ((w_mod - 5) * (w_mod + 243) * (w_mod**2 - 486 * w_mod - 19683)) % p
+    ab_t8 = (a_t8 * b_t8) % p
+    ab_t8_is_sq = (ab_t8 == (12 * 12) % p) and (pow(ab_t8, (p - 1) // 2, p) == 1)
+
     units = {
         "s_minus_1": norm_mod43(s - 1, s),
         "theta": norm_mod43(th_43, s),
@@ -161,9 +167,11 @@ def main():
         "scalar_units_mod_43": {
             "A_R8": A_43, "B_R8": B_43, "disc_R8": disc_R_43,
             "disc_E_176c2": disc_E_43, "c_kappa": c_kappa_43,
+            "a_8": a_t8, "b_8": b_t8, "a_8_times_b_8": ab_t8,
+            "a_8_times_b_8_is_square_12sq": ab_t8_is_sq,
         },
         "smooth_V_s_over_F43sq_charts": smooth_charts,
-        "all_passed": bool(ok_I1 and ok_I2 and ok_I3 and ok_I4 and ok_Q0_det and all_units and all_scalar_units and smooth_V),
+        "all_passed": bool(ok_I1 and ok_I2 and ok_I3 and ok_I4 and ok_Q0_det and all_units and all_scalar_units and smooth_V and ab_t8_is_sq),
     }
     out_path = Path(__file__).resolve().parent / "specialization_43.json"
     out_path.write_text(json.dumps(res, indent=2, sort_keys=True) + "\n")

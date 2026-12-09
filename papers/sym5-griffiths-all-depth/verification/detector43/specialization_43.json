@@ -12,6 +12,10 @@
   "scalar_units_mod_43": {
     "A_R8": 13,
     "B_R8": 30,
+    "a_8": 39,
+    "a_8_times_b_8": 15,
+    "a_8_times_b_8_is_square_12sq": true,
+    "b_8": 7,
     "c_kappa": 2,
     "disc_E_176c2": 39,
     "disc_R8": 8
