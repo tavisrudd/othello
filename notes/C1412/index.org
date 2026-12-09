@@ -31,7 +31,7 @@ Deferred items from the second cold referee read of =conference-noise-metastabil
 3. Literature: two-scale Poincaré (=lem:fibre=), real-log-canonical-threshold context (=thm:mass=; coordinate with C1404), diffusion-to-Markov-chain and noisy-Kuramoto references, the exact Michel statement. Verify every source; the referee's suggestions are from memory.
 4. Small proof gaps (referee major 6, rest) and the referee's minor comments.
 5. Exposition: a statement of main results in the introduction; notation collisions f, τ, κ, L, h, a/b, ρ.
-Every statement change needs claim-row re-review and a single-label digest refresh. A fresh cold read is required before the next release.
+Every statement change needs claim-row re-review and a single-label digest refresh. A fresh cold read is required before the next release. Every cold referee read for this paper also checks conformance with =papers/style-guide.md= item by item (Tavis, 2026-12-09), excluding the wording of the mandatory AI-disclosure block.
 
 * Scope and gate
 :PROPERTIES:
