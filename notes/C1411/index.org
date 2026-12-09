@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1411
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Cold referee report notes/C1407/cold-referee-report.md (2026-12-09): major revision, expository; no false step found
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-09 Wed 08:09]
+  Agent: opus-5.5-medium
+  Session-ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
+- Card state STARTED → DONE [2026-12-09 Wed 08:51]
+  Note: Referee revision of conference-noise-metastability: Section 8 lemmas (Appendix app:poincare), census by counting, Michel hypotheses, thm:general five-step proof, notation, methods literature, thm:markov at fixed delta; second cold read minor revision; remainder -> C1412
   Agent: opus-5.5-medium
   Session-ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
 :END:
@@ -49,7 +53,8 @@ Every statement change needs claim-map re-review and a single-label digest refre
 :ADDED: [2026-12-09 Wed 08:07]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+- Allowed paths: =papers/conference-noise-metastability/=, =papers/summary/=, =notes/C1411/=.
+- Gate: every referee major item closed or deferred with an owner; =make verify verify-formal manuscript illustrated= exits 0 with no LaTeX warnings; claim rows re-reviewed for every statement change; a fresh cold read before release.
 
 * DONE conference-noise-metastability referee revision: Poincare/Markov lemmas, horn-to-tube matching, thm:general proof, notation, census appendix, methods literature
 :PROPERTIES:
@@ -62,9 +67,7 @@ Define allowed paths and acceptance evidence before implementation.
   Session-ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Result: Section 8 proofs as lemmas (Appendix =app:poincare=), census proof by counting, Michel hypotheses, =thm:general= in five steps, notation, methods literature, =thm:markov= at fixed δ. Second cold read: minor revision (=cold-referee-report-2.md=, =triage-report-2.md=). The remainder moves to C1412.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.

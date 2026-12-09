@@ -34,7 +34,8 @@ Every statement change needs claim-row re-review and a single-label digest refre
 :ADDED: [2026-12-09 Wed 08:51]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+- Allowed paths: =papers/conference-noise-metastability/=, =papers/summary/=, =notes/C1412/=.
+- Gate: as for C1411. Every statement change needs claim-row re-review; a fresh cold read before release.
 
 * TODO conference-noise-metastability round 3: thm:cap for plateau sets, general-d Markov theorem, literature, small proof gaps, intro main-results statement
 :PROPERTIES:
@@ -42,9 +43,7 @@ Define allowed paths and acceptance evidence before implementation.
 :ADDED: [2026-12-09 Wed 08:51]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Work through Context items 1–5 in order. Stop when the plateau-set =thm:cap=, the general-d Markov decision, the literature and the small gaps are closed, or record each open item with its exact gap.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
