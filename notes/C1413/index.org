@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1413
 :LANE:     gem-mining
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   User request: triage /home/tavis/Downloads/p384-research-packet.zip and extension ideas
 :CREATED_BY: human:tavis
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-09 Wed 11:55]
   Agent: opus-5.5-medium
   Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0/agent:a271baa4d9078be9a
+- Card state STARTED → DONE [2026-12-09 Wed 12:33]
+  Note: Triage closed: archive packet (option 3). Math re-verified; serial-schedule safety pre-empted by Agievich ePrint 2026/1881. Spin-offs for Tavis: half-delta divsteps (1140->900, ~21%/inversion) on BoringSSL CL 107008; variable-time wNAF for u2*Q in verify (~6-12%, also P-256) as a separate upstream suggestion. Cross-curve census cancelled. Report notes/C1413/report--triage.org.
+  Agent: opus-5.5-medium
+  Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0
 :END:
 #+title: C1413 — Triage certified P-384 schedule obstruction packet and extension tracks
 #+date: 2026-12-09
@@ -192,10 +196,15 @@ order vector $e$.
   (explicitly sequenced behind current SAT and =QF_UFLIA= priorities), or
   (3) archive as a completed exploratory note with no further spend.
 
-* TODO Run full literature audit on novelty and formal-verification value
+* DONE Run full literature audit on novelty and formal-verification value
 :PROPERTIES:
 :ID: org:01a25c21-b49b-73aa-9765-a169e4599e9e
 :ADDED: [2026-12-09 Wed 11:47]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 12:33] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0
 :END:
 
 Execute a full literature audit strictly per
@@ -219,10 +228,15 @@ serial exception-freeness for this digit set and a sufficient final-step conditi
 Tree-wide safety and the iff root criterion survive as a remark-sized extension.
 Extraction pass recorded in =notes/C1413/report--triage.org=.
 
-* TODO Rewrite packet scripts to Othello reproducibility standards and run cross-curve census
+* CANCELLED Rewrite packet scripts to Othello reproducibility standards and run cross-curve census
 :PROPERTIES:
 :ID: org:01a25c22-77d9-7297-8244-d39ecad4593f
 :ADDED: [2026-12-09 Wed 11:48]
+:END:
+:LOGBOOK:
+- State "CANCELLED"       from "TODO" [2026-12-09 Wed 12:33] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0
 :END:
 
 Rewrite the exploratory P-384 scripts (=check_certificate.py= and
@@ -245,10 +259,15 @@ and 2 brute-forced on toys; Booth-schedule and divstep checks added). The cross-
 census and comb layouts were not run: out of the bounded-triage budget, and the
 decision does not depend on them (see report).
 
-* TODO Inspect BoringSSL p384-nistz and write the Othello vs. Ergodis progression decision
+* DONE Inspect BoringSSL p384-nistz and write the Othello vs. Ergodis progression decision
 :PROPERTIES:
 :ID: org:01a25c22-77d9-7297-8244-d39dd8c7db3e
 :ADDED: [2026-12-09 Wed 11:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 12:33] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0
 :END:
 
 Locate and inspect the actual BoringSSL =p384-nistz= implementation (point
