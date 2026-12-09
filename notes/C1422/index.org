@@ -85,6 +85,19 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
     11 is "type A2" in Debarre-Laface-Roulleau versus length 11 in C1421 check 6; Hartlieb
     Lemma 5.5 places the C3 x S5 cubic in the A5 family.
   - No novelty-extraction pass triggered; proceed to gate 2.
+- Gate 2 (Theorem A), 2026-12-09: PASS, exact. Report: =notes/C1422/theorem-a.md=; bundle
+  =notes/C1422/theorem-a/= (=theorem_a.py --check=, =check_modp.py=, =SHA256SUMS=).
+  - dim Hom = 2 with integer basis N0, Ninf; Pf(a N0 + b Ninf) = -(8/15)[5a(a^2-9b^2) s +
+    3 sqrt5 b(3a^2+5b^2) c]; with rho = sqrt5 b/a the map is t = 3 rho(rho^2+3)/(5-9 rho^2),
+    degree 3, onto; holds in characteristic 0 and p >= 7. Every member is equivariantly Pfaffian.
+  - Branch values: exactly the chordal pair (t^2 = 9/5) and the five-A2 pair (t^2 = -1/3), simple;
+    these four members have two presentations, all others three (Segre: 0, +-sqrt(-3); c: inf,
+    +-sqrt5/3). Monodromy S3, closure of genus 1. Klein has a presentation rational over
+    Q(sqrt(-11)) at rho = (-2+-sqrt(-11))/3; the Fermat fibre is a cyclic cubic.
+  - Gate 3 answered: NO. The rational gluing triple is cyclic, totally ramified at t^2 = -1/3 only.
+  - Conceptual: quadratic resolvent = -3(z-5)(z+27) = character of the dual 3-isogeny kernel of the
+    root curve R_z, exactly. Conjecture P: the three presentations are a torsor under that kernel
+    inside J(X)^{A5}. Open: proof of P; Beauville full-text check for the etale argument.
 
 Progress (2026-12-09, session end):
 - Gate 1 PASSED (46af8d783, =notes/C1422/gate1-priority.md=): Theorem A stated as expected in
