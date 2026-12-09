@@ -22,16 +22,17 @@ Companion papers supply concrete sources for the two cubic shadows: *Reconstruct
 
 ## Verification
 
-| Claim                                                                         | Status                                                          | How to check |
-|-------------------------------------------------------------------------------|-----------------------------------------------------------------|--------------|
-| Singular locus, stabilizer quotient, reconstruction functors, residual torsor | proved in the manuscript                                        | reading      |
-| Six-point recognition criterion; saturation theorem; Frobenius action         | proved in the manuscript                                        | reading      |
-| Normalization of the companion source tensor over 𝔽₁₁                         | proved; replayed by an exact standard-library program           | `make check` |
-| Exactly six nodes on the conference cubic over 𝔽₁₁                            | proved; dimension and degree replayed two ways, exact arithmetic | `make check` |
-| Determinantal presentation of the conference cubic                            | proved; replayed over 𝔽₁₁ as a cross-check                      | `make check` |
-| PDF builds without LaTeX warnings                                             | build check only                                                | `make check` |
+| Claim                                                                         | Status                                                                              | How to check |
+|-------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|--------------|
+| Singular locus, stabilizer quotient, reconstruction functors, residual torsor | proved in the manuscript                                                            | reading      |
+| Six-point recognition criterion; saturation theorem; Frobenius action         | proved in the manuscript                                                            | reading      |
+| Normalization of the companion source tensor over 𝔽₁₁                         | exact program running the companion's frozen code; printed output checkable by hand | `make check` |
+| Six ordinary nodes on the conference cubic over 𝔽₁₁                           | proved in the manuscript, with Hessian evaluations imported from a companion        | reading      |
+| No further singular point (exactly six nodes)                                 | delegated degree computation, computed two ways in exact arithmetic                 | `make check` |
+| Determinantal presentation of the conference cubic                            | not used by the manuscript; computed over 𝔽₁₁ as a cross-check                      | `make check` |
+| PDF builds without LaTeX warnings                                             | build check only                                                                    | `make check` |
 
-`make check` needs only the Python standard library and a Nix-pinned TeX environment. An independent Singular replay of the node count is included but not run by `make check`. The verification guide states the trust boundary of each program.
+From the paper directory, `make check` runs the evidence programs, then lints and builds the manuscript; it needs only the Python standard library and a Nix-pinned TeX environment. An independent Singular replay of the node count is included but not run by `make check`. The verification guide states the trust boundary of each program.
 
 ## Clebsch: Rigidity from Sparse Shadows
 
