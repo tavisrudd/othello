@@ -498,7 +498,7 @@ proves the placement without an exhaustive cubic comparison.
 The displayed matrices only fix the bridge between the frozen matching-quotient basis
 and the intrinsic carrier.  Every subsequent argument uses the recovered
 metric shadow, its special orbit, and its normalizer.  The exact replay named
-in Section~\ref{sec:verification} checks this normalization leaf
+in Appendix~\ref{sec:verification} checks this normalization leaf
 independently, but no later theorem depends on a coefficient census.
 
 \section{The marked singular quartic recovers the axes}
@@ -1533,48 +1533,6 @@ This completes the proof of Theorem~\ref{thm:normalization-residue-intro}:
 this paper does not merge the upper and lower branches; it identifies the
 common reason that their final ambiguity is a Frobenius orbit.
 
-\section{Verification and trust boundary}
-\label{sec:verification}
-
-Every load-bearing argument above is printed in the manuscript: the Hankel
-Jacobian saturation, the two-point chordal classification, the stabilizer
-quotient, the outer-difference bridge, the groupoid fibres, the root--weight
-saturation, the natural-module commutant, and the triangle-presentation Ext
-calculation.  The paper-owned standard-library checker
-\begin{center}
-\small\ttfamily
-verification/evidence/paper\_ii\_chordal\_axis.py
-\end{center}
-has schema \texttt{paper-v-chordal-axis-v2}.  It independently reconstructs the matching
-quotient from the frozen matching-quotient arithmetic
-\cite{RuddFactorization2026}, computes the central projector
-and both intertwiner spaces, checks all cubic coefficients, enumerates the
-rational singular loci, and determines the pencil action.  Its exact output
-is the adjacent JSON file.  The JSON names, sizes, and hashes both frozen
-inputs.  Their SHA-256 values
-begin \texttt{d2100485} for the matching-module source and
-\texttt{d45512c9} for the orbit-scout data; the unabbreviated values are part
-of the machine-readable proof interface.  From the paper directory the
-paper-local replay is
-\begin{center}
-\small\ttfamily
-make evidence
-\end{center}
-and returns \texttt{CHECK OK (NO\_MATCH)}; \texttt{NO\_MATCH} records the
-failure of the literal conference-line identification, not a failed check.
-That target runs a second checker as well, which certifies completeness of the
-node count; its reduction is Remark~\ref{rmk:node-count-complete}, and its
-schema, terminal, and hashes are recorded in the adjacent JSON certificate.
-A separately written cold replay reproduced the normalized coefficient
-vector; its full byte SHA-256 is recorded in the adjacent JSON certificate.
-The execution is replay evidence for Proposition
-\ref{prop:paper-ii-placement}, not a premise of the classification theorem.
-In particular, it substitutes for none of Lemma
-\ref{lem:hankel-singular-locus}, Proposition~\ref{prop:special-orbit},
-Lemma~\ref{lem:six-point-alignment-recognition},
-Theorem~\ref{thm:conference-saturation}, or Proposition
-\ref{prop:extension-line}.
-
 \section{Conclusion}
 \label{sec:conclusion}
 
@@ -1669,6 +1627,49 @@ residual marking.
 Distinct shadows need not become isomorphic in order to encode equivalent
 source data; what matters is whether the ambiguity left after reconstruction
 can itself be isolated and rigidified.
+
+\appendix
+\section{Verification and trust boundary}
+\label{sec:verification}
+
+Every argument on which the theorems rest is printed in the body: the Hankel
+Jacobian saturation, the two-point chordal classification, the stabilizer
+quotient, the outer-difference bridge, the groupoid fibres, the root--weight
+saturation, the natural-module commutant, and the triangle-presentation Ext
+calculation.  The paper-owned standard-library checker
+\begin{center}
+\small\ttfamily
+verification/evidence/paper\_ii\_chordal\_axis.py
+\end{center}
+has schema \texttt{paper-v-chordal-axis-v2}.  It independently reconstructs the matching
+quotient from the frozen matching-quotient arithmetic
+\cite{RuddFactorization2026}, computes the central projector
+and both intertwiner spaces, checks all cubic coefficients, enumerates the
+rational singular loci, and determines the pencil action.  Its exact output
+is the adjacent JSON file.  The JSON names, sizes, and hashes both frozen
+inputs.  Their SHA-256 values
+begin \texttt{d2100485} for the matching-module source and
+\texttt{d45512c9} for the orbit-scout data; the unabbreviated values are part
+of the machine-readable proof interface.  From the paper directory the
+paper-local replay is
+\begin{center}
+\small\ttfamily
+make evidence
+\end{center}
+and returns \texttt{CHECK OK (NO\_MATCH)}; \texttt{NO\_MATCH} records the
+failure of the literal conference-line identification, not a failed check.
+That target runs a second checker as well, which certifies completeness of the
+node count; its reduction is Remark~\ref{rmk:node-count-complete}, and its
+schema, terminal, and hashes are recorded in the adjacent JSON certificate.
+An independent implementation reproduces the normalized coefficient
+vector; its full byte SHA-256 is recorded in the adjacent JSON certificate.
+The execution is replay evidence for Proposition
+\ref{prop:paper-ii-placement}, not a premise of the classification theorem.
+In particular, it substitutes for none of Lemma
+\ref{lem:hankel-singular-locus}, Proposition~\ref{prop:special-orbit},
+Lemma~\ref{lem:six-point-alignment-recognition},
+Theorem~\ref{thm:conference-saturation}, or Proposition
+\ref{prop:extension-line}.
 
 \section*{AI assistance disclosure}
 
