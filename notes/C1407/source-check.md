@@ -57,3 +57,12 @@ Inference (ours, one line): for i≠j, (C²)_ij = C_ij(b_ij − u_ij), where b a
 unbalanced triangles on edge ij. So "every edge in equally many balanced and unbalanced triangles"
 ⇔ C² = (n−1)I. Their apex is negative and ours positive; switching at the apex relates the two,
 and the triangle products are switching-invariant. Suggested by Astra (ChatGPT); verified here.
+
+## Export v0.9.0 (2026-12-09)
+
+Gates passed: the AI disclosure is identical to the reference; the process-word grep is empty;
+exporter audit `findings=0`; manifest files are tracked. Synced to mirror commit `8808a9e`,
+content SHA-256 `d97b8a948599e101d545bfbfef33b3c10311fd7c79a788215064e06da7687f84`. In the mirror,
+`make check` exits 0 and the tree stays clean; both PDFs are byte-identical to the authority;
+exporter `verify` passes. Tagged `v0.9.0` (minor bump: proof text changed). The summary mirror's
+ABSTRACTS.md was copied from the authority and committed. Pushing remains Tavis's.
