@@ -50,7 +50,7 @@ Verdicts: correct / imprecise / unsupported / wrong. Line numbers are those of T
 | 14 | Clebsch code, six-point syndrome example, Clebsch hexagon in the eight-arc paper (36–39) | correct, imprecise wording | `mds_css_transversal_groups/sections/12-six-point-syndrome-example.tex` names the Clebsch/H₃ code. `equivariant-robust-completion/sections/03-…` has a corollary on the Clebsch hexagon viewed in PG(2,11²); the paper's intro calls it a secondary consequence, so "used in" overstates.                                                                                   |
 | 15 | Six-oscillator landscape: twenty minima, dodecahedral graph (40–41)               | correct     | `conference-noise-metastability` abstract.                                                                                                                                                                                                                                                                                                                                |
 | 16 | Ten oscillators indexed by the ten 3+3 splittings, S₆ symmetry, six states ↔ six labels (41–43) | correct     | `body.tex` after eq. (simplex): rows of B are the ten balanced 3+3 sign partitions; S₆ acts by signed permutations preserving C; the six binary states are equivalent under it.                                                                                                                                                                                           |
-| 17 | The same bullet sits under "the six-point icosahedral carrier"                    | unsupported | The six labels of the order-ten system carry S₆. The paper does not identify them with P¹(𝔽₅) or select an A₅. Placement implies an identity that is not proved.                                                                                                                                                                                                         |
+| 17 | The same bullet sits under "the six-point icosahedral carrier"                    | imprecise (revised, see section 7) | The ten 3+3 sign vectors are the ten nodes of the Segre cubic in sum-zero coordinates (classical), so the six labels are the six coordinates of the carrier. The paper does not say this (no occurrence of "Segre" in `body.tex`), and the symmetry there is S₆, with no A₅ selected. The page should state the Segre-node identification, not leave it to placement.         |
 | 18 | Eigenvalues ±√(n−1) (47)                                                          | correct     | Standard.                                                                                                                                                                                                                                                                                                                                                                 |
 | 19 | "When n − 1 is not a square (n = 6) the eigenspaces are golden and irrational" (47–48) | imprecise   | Irrational in general; golden only at n = 6 (n = 14 gives √13).                                                                                                                                                                                                                                                                                                           |
 | 20 | "when it is a square (n = 10, 26) … binary eigenvectors appear" (48–49)           | unsupported as stated | The paper proves the converse direction: a binary eigenvector forces √(n−1) ∈ ℤ (`body.tex`, "elementary arithmetic cause"). Existence is proved at n = 10 only; at 26 the paper says the Paley ground state "leaves the graph regime".                                                                                                                                   |
@@ -571,8 +571,138 @@ does (for example
 page is false. The edits that matter before publication are E1 (voice and removal of the
 untrue disclaimer), E4–E5 and E8 (missing hypotheses and attribution), E14–E15 (the
 ten-oscillator labels and the binary-eigenvector converse), E17 (the twelve-point sentence and
-the Galois sentence) and E19 (delete the degeneracy section). E18 should wait for confirmation
-of the parameter identity zT = 729; if it holds, it is the page's second strongest thread.
+the Galois sentence) and E19 (the degeneracy section). Section 7 supersedes E1, E11, E14–E19
+and E21 with versions that state the pencil identity plainly, place the golden sheets
+correctly, and separate identities from themes; apply the section 7 versions.
+
+## 7. Revision after the C1421 scoping report
+
+`notes/C1421/scoping-report.md` (commit dc7833127) was read after the cold read, in bounded
+passages (its summary items 1–2, check 3, and §3.3). How its findings sit against sections 2–6:
+
+1. **Same pencil, exactly.** Agrees with rows 11–12 and with the independent calculation in
+   omission 1. The scoping report's normalization is Q = c_S, P + tQ = s + t·c_S,
+   X_h = h·s + 3c_S, t = 3/h. My z = 9/t² and zT = 729 are the same statement (z = h²,
+   T = 81t²), and its check J(729/z) = J₁(z) is the j-invariant comparison of omission 1. The
+   condition on E18 is therefore met. The chordal members 5s ± 3√5·c are the fibre h² = 5,
+   that is T = 729/5, which is also where the Sym⁵ root curve degenerates (its d = z − 5).
+2. **Golden sheets.** THREADS.md does not say the golden sheets are the chordal members, but
+   it lists "a choice of √5" for the golden eigenspaces and "golden sheets" for the gluing
+   packet in one list under one heading, and a reader will equate them. They are different
+   double covers. The golden pair of sheets is the sign cover r² = T, split by the signed
+   parameter t (`cubic-gluing-resolvent` abstract), and the sign of t is the sign of the
+   two-graph: the outer coset fixes P and negates Q = c_S (same paper, §"The result"). That is
+   the S ↔ −S of the 𝔽₄ bullet, not the choice of √5. The chordal pair is one fibre of this
+   cover, over h² = 5, where the two signs are ±√5. The reading of the two sheets as the two
+   𝔽₄-structures on the mod-2 module is the scoping report's and is not printed in a paper; the
+   page can state the sign-of-t form, which is.
+3. **Ten oscillators are the ten nodes of the Segre cubic.** Classical once said: the nodes of
+   Σx³ = 0 on sum zero are the ten vectors with three entries +1 and three −1, up to sign,
+   which are the rows of B in `conference-noise-metastability`. Row 17 is revised. The paper
+   itself does not mention the Segre cubic, so the page must mark this as a classical
+   identification, not as that paper's result. The link is static: it identifies the index
+   set, and says nothing about the dynamics.
+4. **Themes.** The scoping report's judgement that conference matrices beyond order six, arcs,
+   exceptional fields and degeneracy selection are thematic matches overreach items 3–5. Its
+   statement that the 𝔽₈ of `q13-passant-code` has no verified link to the carrier means the
+   𝔽₈ bullet must leave the list of Galois actions on the carrier and go under themes.
+
+The page should therefore have two parts with different leads: identities on the carrier, and
+themes. Replacement edits follow; they supersede the same-numbered edits of section 6.
+
+**E1′. Opening paragraph.** As E1, with the last two sentences replaced:
+
+> … The README groups the papers by area; here we follow the objects and mechanisms that cross
+> the areas. The first three sections record identities: each is proved in the papers named,
+> follows from them by a comparison of coordinates, or is classical and marked as such. The
+> last section records themes, resemblances between papers that no theorem yet joins.
+
+**E11′. The pencil, stated once and plainly.** Replace the cubic-threefold and Sym⁵
+sub-bullets (lines 27–33) by:
+
+> - The cubic-threefold papers and the symmetric-fifth-power papers work on this same pencil.
+>   Because the invariant cubics span only two dimensions, each paper's family is the pencil in
+>   another parameter. *The Discriminant Resolvent of the A₅-Cubic Pencil* and *Integral
+>   Divisor Products on the Nonstandard A₅-Invariant Cubic Pencil* write it as s + t·c;
+>   *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth
+>   Power of an Elliptic Curve* and the papers that follow it write it as h·s + 3c, so t = 3/h.
+>   The chordal members are the two members with h² = 5.
+>   - The first two study the smooth complex members: their intermediate Jacobians, gluing
+>     packets and universal CH₀-triviality.
+>   - The Sym⁵ papers build cycles on E⁵ from the Fano surfaces of lines of members of the
+>     pencil.
+
+**E14′. Oscillators bullet.** Replace lines 40–43 by:
+
+> - **Oscillators.** Both systems of *Noise Chooses Six States: Barrierless Switching of Ten
+>   Kuramoto Oscillators* are indexed by this carrier. Its six oscillators are coupled by S.
+>   Its ten oscillators are indexed by the ten splittings of the six points into two triples,
+>   which are classically the ten nodes of the Segre cubic, and the six states that noise
+>   selects correspond to the six points. The symmetry of the ten-oscillator system is S₆, not
+>   A₅, and the identification concerns the index set only, not the dynamics.
+
+**E16′. Galois section.** As E16, with the lead "In three places, all on the six-point
+carrier, the information that the data cannot fix is a Galois or Frobenius orbit, and two
+different square roots are involved:", the 𝔽₈ bullet removed (it moves to E17′), and the last
+bullet replaced by:
+
+> - the five-sheet gluing packet of the pencil consists of three rational sheets and two golden
+>   ones. The golden pair is the sign cover r² = T, split by the sign of t, and the sign of t
+>   is the sign of the two-graph, S ↔ −S: the same sign as in the previous item, and not the
+>   choice of √5. The two chordal cubics are the single fibre of this cover over h² = 5
+>   (*The Discriminant Resolvent of the A₅-Cubic Pencil*; *Chordal and Conference Cubics*).
+
+**E15′, E17′, E19′. One themes section** replacing "Conference matrices and two-graphs beyond
+order six", "Exceptional small fields" and "Degeneracy broken by a finer effect". The proved
+𝔽₁₁ paragraph of E17 (conic-filling six-arcs; the twelve points) stays among the identities,
+as a bullet of the carrier section headed "**The field of eleven elements.**".
+
+> ## Recurring Themes
+>
+> The following patterns recur across the papers. They are resemblances, not identities: no
+> theorem in the portfolio joins the instances.
+>
+> - **Conference matrices beyond order six.** A symmetric conference matrix of order n has
+>   eigenvalues ±√(n−1), and an eigenvector with entries ±1 forces √(n−1) to be an integer. At
+>   order six no such eigenvector exists; at order ten *Noise Chooses Six States* finds six.
+>   That paper also notes that the order-six and order-ten Paley signings give zero-energy
+>   jammed states of the social-balance energy of Marvel, Strogatz and Kleinberg.
+> - **Hidden fields in reconstruction.** In *Reconstructing PG(2,13), Its Conic, and Polarity
+>   from the Minimum Words of a Binary Conic Code* the binary relation algebra acts on the code
+>   through 𝔽₈, with a labelling fixed only up to Frobenius. This resembles the 𝔽₄ of the
+>   six-point carrier; we know no link between the two.
+> - **Small fields.** The series uses 𝔽₅, 𝔽₇, 𝔽₁₁ and 𝔽₁₃: the six-point action, the two
+>   quadratic trades B₃/𝔽₇ and H₃/𝔽₁₁ of *Quadratic Trade Rigidity and Cubic Orientation in
+>   Conic Matching Quotients*, the Clebsch code, and the passant-line code. Only for 𝔽₁₁ do the
+>   papers prove that the field is forced.
+> - **Arcs.** Six-arcs, eight-arcs and complete arcs appear in the Clebsch-code paper, in
+>   *Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs* and in the
+>   secant-defect papers. Apart from the Clebsch hexagon and the chord-defect identity named
+>   above, these share a subject and not an object.
+> - **Selection among equal minima.** In *Noise Chooses Six States* weak noise selects six
+>   states from a connected set of minimum-energy configurations because their flat basins
+>   outweigh the narrow arcs. It is the one instance in the portfolio so far.
+
+If the Galois sentence of E17 is kept, it belongs under "Small fields", ending "The papers do
+not use this theorem."
+
+**E18′. Elliptic curves.** Use the "if confirmed" text of E18, with "The parameters satisfy
+zT = 729" kept and one sentence added: "The papers of the two series do not yet cite each other
+for this." Place it among the identities.
+
+**E21′. Close.** As E21.
+
+Resulting order of the page: opening; The Six-Point Icosahedral Carrier (conference matrix,
+pencil, codes, the field of eleven elements, oscillators); Residual Information as a Galois
+Action; Elliptic Curves and Level Three; Mechanisms Shared across Areas (E20); Recurring
+Themes; What the Threads Are For.
+
+Caveat on evidence. Items 1 and 3 of this section are immediate from the papers plus classical
+facts, and I rechecked the coordinate algebra by hand. The 𝔽₄-structure reading of the golden
+sheets, and the statement that the order-six oscillator matrix has the two-graph of S, rest on
+the scoping report's checks, which I did not rerun; the proposed page text avoids the first and
+uses the second only as "coupled by S", which the oscillator paper's own description of its
+six-oscillator couplings should be checked against before publication.
 
 ### Observations outside the page
 
