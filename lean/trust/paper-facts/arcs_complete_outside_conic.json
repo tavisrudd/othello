@@ -573,17 +573,17 @@
   "paper": "arcs_complete_outside_conic",
   "pdfs": [
     {
-      "bytes": 259058,
+      "bytes": 259030,
       "pages": 37,
       "path": "papers/arcs_complete_outside_conic/arcs_complete_outside_conic.pdf",
-      "sha256": "24e29888fb1fcf13b4bb52ff0b66a7330212b598c8b094e51ed12c34bdb18238"
+      "sha256": "203b70fbd7cdd692b07b636ed3a78d29a4fec48e877de69874dd11275d95fb36"
     }
   ],
   "schema_version": 1,
   "sources": [
     {
       "path": "papers/arcs_complete_outside_conic/arcs_complete_outside_conic.tex",
-      "sha256": "1470688d3c1ba4458d4a878582ffebf638959f8576c2c9f4d1b4e0b047813042"
+      "sha256": "2ab4b28c89ff8a5c1a6f9441241b9091e55953e513f15248ce6e89d34fefa697"
     }
   ],
   "title": "Secant Defects with Prescribed Holes:\\\\ Arcs, Caps, and Matching Designs",
