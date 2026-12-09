@@ -2,11 +2,12 @@
 
 This companion collects the verbatim abstracts of all papers in the portfolio
 (with local LaTeX macros rendered in plain Markdown notation), grouped into the
-same four areas as [README.md](README.md). Each entry opens with a short
+same five areas as [README.md](README.md). Each entry opens with a short
 orientation and ends with any claim-level attribution or priority boundary
 quoted from the owning paper's ledger.
 
-- [Algebraic Geometry and Rationality](#algebraic-geometry-and-rationality)
+- [Algebraic Geometry and Hodge Theory](#algebraic-geometry-and-hodge-theory)
+- [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
 - [The Clebsch and Conference-Matrix Series](#the-clebsch-and-conference-matrix-series)
 - [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
 - [Quantum Information and Linear Recovery](#quantum-information-and-linear-recovery)
@@ -44,6 +45,16 @@ Combined with the one-stabilization lower bound above, this paper shows that sta
 Universal `CH₀`-triviality is necessary for stable rationality, yet here it coexists with first-stabilization irrationality: every smooth member of this non-isotrivial `A₅`-invariant cubic pencil is universally `CH₀`-trivial while its product with `P¹` remains irrational.
 
 > **Abstract.** We study the nonstandard A₅-invariant pencil of smooth cubic threefolds. A six-axis polarization identifies its exotic two-primary gluing packet and constrains odd-degree product decompositions of the intermediate Jacobian. An all-degree integral graph-saturation theorem then proves algebraicity of the primitive minimal class for every smooth member. Consequently every member is universally CH₀-trivial. The family is non-isotrivial, and all but its Fermat point lie outside both the separated-variable locus and the explicit coprime-degree family of Yang–Yu–Zhu. Combined with the one-stabilization theorem for cubic threefolds, this gives a non-isotrivial family whose products with P¹ are universally CH₀-trivial and irrational.
+
+---
+
+### The Discriminant Resolvent of the A₅-Cubic Pencil
+
+[PDF](https://github.com/tavisrudd/cubic-gluing-resolvent/blob/main/cubic_gluing_resolvent.pdf) · [Repository](https://github.com/tavisrudd/cubic-gluing-resolvent)
+
+Identifies the five-sheet packet of stable principal gluing kernels on the nonstandard `A₅`-invariant cubic pencil with the root and discriminant resolvents of the ordered two-torsion torsor on its elliptic norm axis, with the level-six modular diagram, exact monodromy, and chordal boundary geometry.
+
+> **Abstract.** The nonstandard A₅-invariant pencil of cubic threefolds carries a five-sheet packet of stable principal gluing kernels: three rational and two golden. We identify it with the two proper quotients of the ordered E[2]-torsor on the actual elliptic norm axis: the rational triple is the root cover, and the golden pair is its sign, or discriminant, cover. For the signed cubic parameter t, put T = 81t². The norm-axis period is j = (T + 27)(T + 3)³/T; the root and sign resolvents are X₀(6) and r² = T, and their common Galois closure belongs to Γ₀(3) ∩ Γ(2). Pullback to the signed cubic line splits the sign cover and turns the root cover into a cyclic A₃-splitting cover, ramified exactly over the fibres with five A₂-points. We separate the modular cusps from the other cubic degenerations and identify the chordal hyperelliptic limit with an elliptic fifth power at the same modular value.
 
 ---
 
@@ -321,6 +332,16 @@ Proves that order six is the unique nontrivial symmetric conference order whose 
 
 ---
 
+### Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators
+
+[PDF](https://github.com/tavisrudd/conference-noise-metastability/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/conference-noise-metastability) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24986561-blue.svg)](https://doi.org/10.5281/zenodo.24986561) · Originally published 2026-12-08 ([10.5281/zenodo.24986562](https://doi.org/10.5281/zenodo.24986562))
+
+Carries the conference-matrix series into dynamics: for ten Kuramoto oscillators coupled by a symmetric conference matrix, weak noise selects six binary states through an entropic, barrierless mechanism whose rates are set by the cut eigenvalues of the coupling matrix.
+
+> **Abstract.** Ten identical Kuramoto phase oscillators with attractive and repulsive couplings arranged as a conference matrix (a symmetric ±1 coupling matrix C with zero diagonal and C² = 9I) have a degenerate ground state. The minimum-energy configurations form a connected network of thirty zero-energy arcs joining six binary states, in which every oscillator is in phase or in antiphase with the others. We prove that arbitrarily weak noise nevertheless selects those six states. The mechanism is entropic: at each binary state, three transverse restoring forces vanish, leaving a wide, quartically flat basin whose volume outweighs the narrow arcs, so the stationary distribution concentrates there. On the timescale ε^{−3/2} in the noise strength ε, the stationary process converges in finite-dimensional distributions to a six-state Markov chain that hops along the arcs. The arcs act as resistors of exact conductance √30·π⁴/96, in units where couplings are not divided by the number of oscillators, and the reduction persists under any fixed smooth perturbation εV of the energy, with explicit rates. Switching is thus polynomially slow, with no barrier to cross. Six oscillators with the corresponding couplings behave classically: twenty isolated minima joined by thirty saddles in a dodecahedral pattern, with Arrhenius switching exponentially slow in 1/ε. Along each arc, the restoring rates and the resistance are both set by the eigenvalues of a cut of the coupling matrix. A general local theorem gives the same selection at any locally nondegenerate quartic junction with more than two soft dimensions.
+
+---
+
 ### Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic
 
 [PDF](https://github.com/tavisrudd/clebsch-cubic-phase/blob/main/clebsch-cubic-phase.pdf) · [Repository](https://github.com/tavisrudd/clebsch-cubic-phase) · [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172) · Originally published 2026-09-08 ([10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173))
@@ -373,6 +394,16 @@ Proves a universal pointwise-nonnegative secant-moment defect identity valid in 
 
 ---
 
+### Secant–Hyperplane Defects of Complete Caps
+
+[PDF](https://github.com/tavisrudd/secant-hyperplane-defects/blob/main/secant_hyperplane_defects.pdf) · [Repository](https://github.com/tavisrudd/secant-hyperplane-defects)
+
+Distributes the overlap loss of a complete cap in `PG(d,q)` over its hyperplane sections by an exact quadratic identity, and uses the resulting admissible section sizes to exclude five complete caps at the counting bound.
+
+> **Abstract.** A cap in PG(d,q) is complete when every point off it lies on a secant. We show that the overlap loss of a complete k-cap, the number C(k,2)(q − 1) − θ_d + k of coincidences among the points its secants cover, is carried by every hyperplane in a prescribed amount: the loss inside a hyperplane meeting the cap in s points is the quadratic C(k,2) − θ_{d−1} + q·C(s,2) − (k − 2)s. Since that quantity lies between zero and the total loss, the hyperplane sections of a complete cap have sizes in a finite admissible set, which near the counting bound is very small. Feeding the admissible set into the hyperplane character equations, globally and through a fixed secant, gives integer feasibility conditions and a lower bound on the number of coplanar quadruples through every secant. These exclude complete caps of size 31 in PG(4,7), 37 in PG(4,8), 97 in PG(4,16), 293 in PG(6,8), and 387 in PG(6,9), each equal to the counting bound. A formal model shows that the degree constraints on coplanar quadruples cannot by themselves force collisions on a positive proportion of secants, so the hyperplane constraint is an essential ingredient. The identity extends to caps complete outside a prescribed set of holes.
+
+---
+
 ### Integral Secant Distributions and Line-Code Obstructions for Complete (k,n)-Arcs
 
 [PDF](https://github.com/tavisrudd/integral-secant-arcs/blob/main/integral_secant_arcs.pdf) · [Repository](https://github.com/tavisrudd/integral-secant-arcs) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22087679-blue.svg)](https://doi.org/10.5281/zenodo.22087679) · Originally published 2026-08-25 ([10.5281/zenodo.22087680](https://doi.org/10.5281/zenodo.22087680))
@@ -390,6 +421,20 @@ Replaces the real quadratic incidence relaxation for complete `(k,n)`-arcs with 
 Shows that the uncoloured pairwise-incompatibility graph of a four-point frame in `PG(2,F)` determines the field and reconstructs the plane and frame up to unique semilinear equivalence for every field with at least nine elements, finite or infinite, with optimal `O(n²)` recognition over a supplied finite field, checkable coordinate certificates, and exact small-field exceptions at `q = 5, 8`.
 
 > **Abstract.** Four points with no three collinear in a projective plane PG(2,F) over a field F determine a graph on the points that can be adjoined without creating three collinear points; two vertices are adjacent when they cannot be adjoined together. For every field with at least nine elements, finite or infinite, we prove that every isomorphism between these uncoloured graphs extends uniquely to a semilinear equivalence of the frames. The graph also determines the field up to isomorphism. The proof recovers the legal points on each tangent line, groups these lines by their selected point, then uses compatibility between multiplication and translation to recover the field action. Completing a punctured division table makes the reconstruction algorithmic. Over a supplied finite field it gives recognition with O(n²) adjacency queries and field operations on n vertices, which is optimal for deterministic algorithms in the adjacency-query model, and an independently checkable coordinate certificate. An exhaustive finite computation closes the range 5 ≤ q < 9: semilinear rigidity holds at q = 7, whereas q = 5, 8 each have exactly two resolutions into four parallel classes of cliques, and the semilinear subgroup has index two in the full automorphism group. The stable-range proof is independent of this computation.
+
+---
+
+### Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)
+
+[PDF](https://github.com/tavisrudd/m0n-forgetful-rigidity/blob/main/m0n_forgetful_rigidity.pdf) · [Repository](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24607948-blue.svg)](https://doi.org/10.5281/zenodo.24607948) · Originally published 2026-11-27 ([10.5281/zenodo.24607949](https://doi.org/10.5281/zenodo.24607949))
+
+A point-set counterpart to the automorphism theorems for `M̄₀,ₙ`: the graph joining configurations of `n` points on `P¹(F)` that agree under a forgetful map determines the field and all of its isomorphisms, with a sharp `n = 5` versus `n ≥ 6` phase transition and a deterministic recognizer.
+
+> **Abstract.** For n ≥ 5 and a field F, let M₀,ₙ(F) be the moduli space of n ordered distinct points on P¹(F) modulo PGL(2,F), and let Gₙ(F) be the undirected graph on M₀,ₙ(F) joining two configurations when they agree under at least one of the n forgetful maps M₀,ₙ(F) → M₀,ₙ₋₁(F). We prove a point-set combinatorial counterpart to the Bruno–Mella and Fantechi–Massarenti automorphism theorems: for every n ≥ 7 with |F| ≥ n (zero finite exceptions among fields with edges), for n = 6 with |F| ≥ 10, and for n = 5 with |F| ≥ 14 (extended computationally to F₇, F₈ at q = n ∈ {7,8}, F₇, F₉ at n = 6, and F₁₁, F₁₃ at n = 5), every graph isomorphism Gₙ(F) → Gₙ(F′) to a graph over an arbitrary field F′ forces F ≅ F′ and is uniquely induced by Sₙ × Iso(F,F′). In particular, Aut(Gₙ(F)) ≅ Sₙ × Aut(F), and Aut(Gₙ(R)) = Sₙ.
+>
+> The proof exposes a sharp phase transition between n = 5 and n ≥ 6. At n = 5 (the Bol 5-web on M̄₀,₅), non-fibre cliques reach size 10; we prove the sharp universal bound |C| ≤ 10 via Chasles's theorem and a Klein-four coset lemma, together with characteristic-dependent refinements for cliques meeting a fibre in four points. For n ≥ 6, non-fibre cliques disappear over every field, so fibres form a partial linear space recovered from edge neighbourhoods and grouped into the n fibration classes by a common-transversal relation.
+>
+> We also establish the partial forgetful-map rigidity threshold at k = n − 1, report the small-order boundary for n = 5, 6 (explaining the transitive exceptions via normalizer quotients N_{Sₙ}(H)/H and G₅(F₉) via piecewise Frobenius), and give a deterministic O(|V| + |E|·n²) adjacency-list recognizer for Gₙ(F_q) (n ≥ 6).
 
 ---
 
