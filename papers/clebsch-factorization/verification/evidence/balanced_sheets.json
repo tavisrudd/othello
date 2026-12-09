@@ -139,7 +139,7 @@
     "all_degree_at_most_two_signed_trades_are_scalar_sheet_signs": true,
     "b3_and_h3_inputs_satisfy_symbolic_hypotheses": true,
     "equal_half_sign_trade_is_unique_up_to_complement": true,
-    "finite_subset_exhaustion_is_not_load_bearing": true,
+    "finite_subset_exhaustion_is_not_used_by_the_proof": true,
     "h3_affine_radical_is_the_sum_of_the_two_sheet_socles": true,
     "h3_trade_line_is_the_outer_odd_depth_socle_line": true
   },

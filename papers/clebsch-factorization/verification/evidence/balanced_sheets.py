@@ -269,7 +269,7 @@ def build_certificate():
             "equal_half_sign_trade_is_unique_up_to_complement": True,
             "h3_affine_radical_is_the_sum_of_the_two_sheet_socles": True,
             "h3_trade_line_is_the_outer_odd_depth_socle_line": True,
-            "finite_subset_exhaustion_is_not_load_bearing": True,
+            "finite_subset_exhaustion_is_not_used_by_the_proof": True,
         },
         "inputs": {
             path.name: file_record(path)
