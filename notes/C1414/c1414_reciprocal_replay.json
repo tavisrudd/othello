@@ -1,0 +1,67 @@
+{
+ "n10": {
+  "binary_points": 6,
+  "exact_tangent_dims": {
+   "dim1|4,6|tangent=1": 15
+  },
+  "field": "F_3[t]/(t^2-t-1)",
+  "matrix_sha256": "4857c0b799a629481b9624d99af1d66eb7ef939f13d996f55c2b4d04216a6955",
+  "maximal_partitions_per_binary": {
+   "4,6": 5
+  },
+  "maximal_tori_by_dim": {
+   "1": 15
+  },
+  "n": 10,
+  "per_vertex": {
+   "1": 5
+  }
+ },
+ "n26": {
+  "binary_points": 130,
+  "component_lower_bound": 2353,
+  "exact_tangent_dims": {
+   "dim1|12,14|tangent=1": 1950,
+   "dim2|6,10,10|tangent=3": 1170,
+   "dim3|6,6,6,8|tangent=3": 325
+  },
+  "field": "F_5[t]/(t^2-t-3)",
+  "hexagon_binary_points": {
+   "10": 78
+  },
+  "hexagon_exact_tangent_dims": {
+   "3": 78
+  },
+  "hexagon_subspaces": 78,
+  "matrix_sha256": "5bf2f845a49bfe816209f796cdd2c589119500ca311d4a158bf7a1ccaedc5899",
+  "maximal_partitions_per_binary": {
+   "12,14": 30,
+   "6,10,10": 36,
+   "6,6,6,8": 20
+  },
+  "maximal_tori_by_dim": {
+   "1": 1950,
+   "2": 1170,
+   "3": 325
+  },
+  "n": 26,
+  "per_vertex": {
+   "1": 30,
+   "2": 36,
+   "3": 20
+  },
+  "tori_contained_in_k_hexagon_spans": {
+   "1": {
+    "0": 1950
+   },
+   "2": {
+    "1": 1170
+   },
+   "3": {
+    "0": 325
+   }
+  },
+  "weight6_vectors_in_E_up_to_sign": 65
+ },
+ "schema": "c1414-reciprocal-replay-v1"
+}

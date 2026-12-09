@@ -1,0 +1,24 @@
+LIB "primdec.lib";
+ring R = 0,(c(1..5),d(1..5)),dp;
+ideal I =
+  ((1)*c(1)+(-1)*c(2)+(-1)*c(3)+(-1)*c(4)+(1)*c(5))*((1)*d(1)+(-1)*d(2)+(-1)*d(3)+(-1)*d(4)+(1)*d(5))-1,
+  ((-1)*c(1)+(1)*c(2)+(-1)*c(3)+(-1)*c(4)+(1)*c(5))*((-1)*d(1)+(1)*d(2)+(-1)*d(3)+(-1)*d(4)+(1)*d(5))-1,
+  ((-1)*c(1)+(-1)*c(2)+(1)*c(3)+(-1)*c(4)+(1)*c(5))*((-1)*d(1)+(-1)*d(2)+(1)*d(3)+(-1)*d(4)+(1)*d(5))-1,
+  ((-1)*c(1)+(-1)*c(2)+(-1)*c(3)+(1)*c(4)+(1)*c(5))*((-1)*d(1)+(-1)*d(2)+(-1)*d(3)+(1)*d(4)+(1)*d(5))-1,
+  ((1)*c(1)+(1)*c(2)+(-1)*c(3)+(-1)*c(4)+(-1)*c(5))*((1)*d(1)+(1)*d(2)+(-1)*d(3)+(-1)*d(4)+(-1)*d(5))-1,
+  ((1)*c(1)+(-1)*c(2)+(1)*c(3)+(-1)*c(4)+(-1)*c(5))*((1)*d(1)+(-1)*d(2)+(1)*d(3)+(-1)*d(4)+(-1)*d(5))-1,
+  ((1)*c(1)+(-1)*c(2)+(-1)*c(3)+(1)*c(4)+(-1)*c(5))*((1)*d(1)+(-1)*d(2)+(-1)*d(3)+(1)*d(4)+(-1)*d(5))-1,
+  ((1)*c(1)+(1)*c(2)+(-1)*c(3)+(-1)*c(4)+(1)*c(5))*((1)*d(1)+(1)*d(2)+(-1)*d(3)+(-1)*d(4)+(1)*d(5))-1,
+  ((1)*c(1)+(-1)*c(2)+(1)*c(3)+(-1)*c(4)+(1)*c(5))*((1)*d(1)+(-1)*d(2)+(1)*d(3)+(-1)*d(4)+(1)*d(5))-1,
+  ((1)*c(1)+(-1)*c(2)+(-1)*c(3)+(1)*c(4)+(1)*c(5))*((1)*d(1)+(-1)*d(2)+(-1)*d(3)+(1)*d(4)+(1)*d(5))-1;
+ideal J = std(I);
+print("dim " + string(dim(J)));
+list L = minAssGTZ(I);
+print("minimal_primes " + string(size(L)));
+intvec dims; int i;
+for (i = 1; i <= size(L); i++) { dims[i] = dim(std(L[i])); }
+print("prime_dims " + string(dims));
+// each prime contains z in a 2-dim span: rank of the c-part is checked by the generator's partner;
+// print the linear parts so the pair {i,j} can be read off
+for (i = 1; i <= size(L); i++) { ideal P = std(L[i]); ideal Lin; int t; for (t = 1; t <= size(P); t++) { if (deg(P[t]) == 1) { Lin = Lin + P[t]; } } print("prime " + string(i) + " linear_gens " + string(size(Lin)) + " degree " + string(mult(P))); kill P; kill Lin; kill t; }
+quit;

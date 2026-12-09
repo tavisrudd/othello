@@ -1,0 +1,28 @@
+dim 2
+ZERO
+ZERO
+ZERO
+ZERO
+ZERO
+ZERO
+ZERO
+ZERO
+ZERO
+ZERO
+minimal_primes 15
+prime_dims 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+prime 1 linear_gens 6 degree 4
+prime 2 linear_gens 6 degree 4
+prime 3 linear_gens 6 degree 4
+prime 4 linear_gens 6 degree 4
+prime 5 linear_gens 6 degree 4
+prime 6 linear_gens 6 degree 4
+prime 7 linear_gens 6 degree 4
+prime 8 linear_gens 6 degree 4
+prime 9 linear_gens 6 degree 4
+prime 10 linear_gens 6 degree 4
+prime 11 linear_gens 6 degree 4
+prime 12 linear_gens 6 degree 4
+prime 13 linear_gens 6 degree 4
+prime 14 linear_gens 6 degree 4
+prime 15 linear_gens 6 degree 4

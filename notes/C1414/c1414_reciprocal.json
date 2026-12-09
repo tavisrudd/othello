@@ -1,0 +1,86 @@
+{
+ "conventions": "Paley q=p^2, F_{p^2}=F_p[t]/(t^2-d), d least nonresidue; apex index 0; eigenvalue +p; binary points normalized apex +1; tangent dims projective",
+ "n10": {
+  "U_rank": 5,
+  "affine_slice_dim": 5,
+  "any_four_columns_of_U_independent": true,
+  "binary_pencils_in_X_E": 15,
+  "binary_points": 6,
+  "det_N_equals_e5": true,
+  "determinantal_ideals": [
+   {
+    "equal_to_squarefree_monomial_ideal": true,
+    "minors_checked": 100,
+    "r": 1,
+    "squarefree_generators_certified": 15
+   },
+   {
+    "equal_to_squarefree_monomial_ideal": true,
+    "minors_checked": 100,
+    "r": 2,
+    "squarefree_generators_certified": 20
+   },
+   {
+    "equal_to_squarefree_monomial_ideal": true,
+    "minors_checked": 25,
+    "r": 3,
+    "squarefree_generators_certified": 15
+   }
+  ],
+  "matrix_sha256": "84154719705e7ece77761771dba8c0787e1550f47bad1d7533f7f15017dc8f6b",
+  "rank_le_r_schemes": {
+   "1": "6 reduced points",
+   "2": "15 reduced affine lines",
+   "3": "20 reduced affine planes"
+  },
+  "rank_one_grams_affinely_span_slice": true,
+  "rank_one_grams_linearly_independent": true,
+  "signed_binary_gram": "12I-2J"
+ },
+ "n26": {
+  "binary_gram_linear_rank": 66,
+  "binary_points": 130,
+  "binary_points_per_polygon": {
+   "10": 78
+  },
+  "binary_points_sha256": "9cf5de15a6bc5e5d920ff30746fdc61b44bc5bbfde8a1cc2436e398c1d9f79e9",
+  "certified_component_lower_bound": 2353,
+  "global_maximal_binary_tori": {
+   "1": 1950,
+   "2": 1170,
+   "3": 325
+  },
+  "matrix_sha256": "5009c958bf07d948445c6d587636228c1d3af6d4e725cdf17b8e505a858b8f96",
+  "maximal_partition_counts_per_binary": {
+   "12,14": 30,
+   "6,10,10": 36,
+   "6,6,6,8": 20
+  },
+  "partition_counts_per_binary": {
+   "10,16": 36,
+   "12,14": 60,
+   "26": 1,
+   "6,10,10": 36,
+   "6,20": 13,
+   "6,6,14": 30,
+   "6,6,6,8": 20,
+   "6,8,12": 60,
+   "8,18": 20
+  },
+  "per_vertex": {
+   "polygon_components": 6,
+   "tori_dim1": 30,
+   "tori_dim2_maximal": 36,
+   "tori_dim3": 20
+  },
+  "polygon_components": 78,
+  "tangent_upper_bounds": {
+   "dim1|12,14|tangent<=1": 1950,
+   "dim2|6,10,10|tangent<=3": 1170,
+   "dim3|6,6,6,8|tangent<=3": 325
+  },
+  "two_tori_in_polygon_components": 1170
+ },
+ "rank_prime": 2305843009213693951,
+ "schema": "c1414-reciprocal-v1"
+}
