@@ -10,6 +10,7 @@
 [Quantum & Recovery](#quantum-information-and-linear-recovery) ·
 [Cheap Witnesses](#examples-of-cheap-witnesses) ·
 [ergodis](#research-software-ergodis) ·
+[Common Threads](THREADS.md) ·
 [Abstracts](ABSTRACTS.md) ·
 [Verification](VERIFICATION.md)
 
