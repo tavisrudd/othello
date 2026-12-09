@@ -6,8 +6,8 @@
 //!   x_{n+1} = x_n + h F(x_n) + sqrt(2 eps h) (xi_n + xi_{n+1}) / 2.
 //! All ten phases carry independent noise; nothing is pinned. Valley cores are
 //! defined through the switching-invariant overlaps m_a = |s_a . z| / 10 > thr.
-//! Output: one JSON object per run on stdout. Nothing here is load-bearing for
-//! any theorem of the paper.
+//! Output: one JSON object per run on stdout. No theorem of the paper uses
+//! anything here.
 
 use clap::Parser;
 use rand::{Rng, SeedableRng};
@@ -43,6 +43,9 @@ struct Args {
     /// base seed
     #[arg(long, default_value_t = 20261209)]
     seed: u64,
+    /// optional: write a trace of replica 0 (u, nearest valley index 1..6, its overlap) as TSV
+    #[arg(long)]
+    trace_out: Option<std::path::PathBuf>,
 }
 
 /// Conference matrix C = B B^T / 2 - 3 I with B the six binary eigenvectors
@@ -122,6 +125,23 @@ fn force(c: &[[f64; N]; N], th: &[f64; N], f: &mut [f64; N]) {
     }
 }
 
+/// Nearest valley (1..6) by overlap and the overlap itself.
+fn nearest(s: &[[f64; N]; 6], th: &[f64; N]) -> (u8, f64) {
+    let mut best = (0u8, -1.0f64);
+    for al in 0..6 {
+        let (mut re, mut im) = (0.0, 0.0);
+        for k in 0..N {
+            re += s[al][k] * th[k].cos();
+            im += s[al][k] * th[k].sin();
+        }
+        let m = (re * re + im * im).sqrt() / (N as f64);
+        if m > best.1 {
+            best = ((al + 1) as u8, m);
+        }
+    }
+    best
+}
+
 #[inline(always)]
 fn label(s: &[[f64; N]; 6], th: &[f64; N], thr: f64) -> u8 {
     let mut co = [0.0f64; N];
@@ -147,6 +167,7 @@ fn label(s: &[[f64; N]; 6], th: &[f64; N], thr: f64) -> u8 {
 
 struct Replica {
     labels: Vec<u8>,
+    trace: Vec<(u8, f64)>,
     // core-to-core residence times in rescaled time (entry into a core until entry into a different core)
     residences: Vec<f64>,
 }
@@ -173,6 +194,8 @@ fn run_replica(args: &Args, c: &[[f64; N]; N], s: &[[f64; N]; 6], idx: usize) ->
     let burn_samples = (args.u_burn / args.u_sample).round() as u64;
     let n_samples = (args.u_len / args.u_sample).round() as usize;
     let mut labels = Vec::with_capacity(n_samples);
+    let want_trace = idx == 0 && args.trace_out.is_some();
+    let mut trace = Vec::new();
     let mut residences = Vec::new();
     let mut last_core: u8 = 0;
     let mut entry_u: f64 = f64::NAN;
@@ -195,6 +218,9 @@ fn run_replica(args: &Args, c: &[[f64; N]; N], s: &[[f64; N]; 6], idx: usize) ->
         let l = label(s, &th, args.thr);
         if sample >= burn_samples as usize {
             labels.push(l);
+            if want_trace {
+                trace.push(nearest(s, &th));
+            }
             let u_now = (sample - burn_samples as usize) as f64 * dt_u;
             if l != 0 && l != last_core {
                 if last_core != 0 && entry_u.is_finite() {
@@ -208,7 +234,7 @@ fn run_replica(args: &Args, c: &[[f64; N]; N], s: &[[f64; N]; 6], idx: usize) ->
             entry_u = f64::NAN; // entries during burn-in are not timed
         }
     }
-    Replica { labels, residences }
+    Replica { labels, trace, residences }
 }
 
 fn main() {
@@ -218,6 +244,13 @@ fn main() {
         .into_par_iter()
         .map(|i| run_replica(&args, &c, &s, i))
         .collect();
+    if let Some(path) = &args.trace_out {
+        use std::io::Write;
+        let mut w = std::io::BufWriter::new(std::fs::File::create(path).expect("trace file"));
+        for (i, (a, m)) in reps[0].trace.iter().enumerate() {
+            writeln!(w, "{:.4}\t{}\t{:.5}", i as f64 * args.u_sample, a, m).unwrap();
+        }
+    }
     // outside fraction
     let total: usize = reps.iter().map(|r| r.labels.len()).sum();
     let outside: usize = reps.iter().map(|r| r.labels.iter().filter(|&&l| l == 0).count()).sum();

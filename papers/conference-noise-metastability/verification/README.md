@@ -22,7 +22,7 @@ order-26 count) and all three independent stdlib replays with:
 make verify-sources
 ```
 
-Run the optional non-load-bearing numerical diagnostics (QMC estimate of $K$ and
+Run the optional numerical diagnostics, which no proof uses, (QMC estimate of $K$ and
 1000-start local search) with:
 
 ```text

@@ -17,3 +17,7 @@ fraction of time outside the cores. Nothing is load-bearing for any theorem.
 **Build and run.** `cargo build --release --target-dir ~/.cache/othello-c1412-sim-target`, then
 `./run_pilot.sh` and `./run_production.sh` (seeded and deterministic). Data lives in `pilot/`
 and `production/`, with `SHA256SUMS`.
+
+The authoritative copy (simulator, data, figure script, SHA256SUMS) now lives in
+`papers/conference-noise-metastability/verification/evidence/simulation/`; this directory keeps
+the pilot runs only.
