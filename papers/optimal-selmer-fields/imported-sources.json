@@ -1,0 +1,14 @@
+{
+  "fano-selmer-seeds": {
+    "citation": "FanoSelmer",
+    "conventions": [
+      {
+        "aspect": "Representation",
+        "matched": "Uses the identical curve E = 176c2 over Q and V = Sym^5(T_7(E) tensor Q_7)(-2), whose 2-dimensional rational Selmer subspace H^1_f(Q, V) is a trivial G_Q-module meeting the irreducible nontrivial layer U_n tensor Q_7 trivially.",
+        "requirement": "Two linearly independent classes in H^1_f(Q, Sym^5(T_7(E) tensor Q_7)(-2)) for E = 176c2."
+      }
+    ],
+    "pinpoint": "Main Theorem (Selmer basis of rank two over Z_7 for 176c2, DOI 10.5281/zenodo.24802771)",
+    "used": "Supplies a 2-dimensional trivial G_Q-subspace inside H^1_f(Q, V), yielding dim H^1_f(L, V) >= r + 2 in Corollaries cor:rank and cor:asym."
+  }
+}

@@ -14,6 +14,10 @@
 \DeclareMathOperator{\Gal}{Gal}
 \DeclareMathOperator{\Sym}{Sym}
 \newcommand{\Hf}{H^1_f}
+\newcommand{\uses}[1]{}
+\newcommand{\coverage}[1]{}
+\newcommand{\imports}[1]{}
+\newcommand{\evidence}[1]{}
 \title{Optimal Fields for Signed-Permutation Selmer Representations}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -63,7 +67,7 @@ extensions \(L/k\) inside a fixed algebraic closure \(\bar k\) such that
 \(\dim U^{G_L}\ge r\); the extension \(L\) is not required to be Galois over
 \(k\) or contained in \(P\).
 
-\begin{theorem}[optimality of coordinate fields]\label{thm:general}
+\begin{theorem}[optimality of coordinate fields]\label{thm:general}\coverage{absent}\evidence{verify-optimal}
 For every integer \(0\le r\le N\),
 \begin{equation}\label{eq:min}
 \min\bigl\{[L:k]:\dim U^{G_L}\ge r\bigr\}=\min_{|X|=r}2^r[H:H_{(X)}].
@@ -130,7 +134,7 @@ distinct \(H_0\)-orbits inside \(A\cap\Omega_j\) yields the exact minimum
 \]
 \end{remark}
 
-\begin{corollary}[Galois fields cannot compress an irreducible layer]\label{cor:galois}
+\begin{corollary}[Galois fields cannot compress an irreducible layer]\label{cor:galois}\coverage{absent}
 Suppose \(H\) acts transitively on \(\Omega\) and \(L/k\) is a finite Galois
 extension. If \(U^{G_L}\ne0\), then \(P\subseteq L\) and \([L:k]\ge2^N|H|\).
 \end{corollary}
@@ -185,7 +189,7 @@ satisfies \(v(y)\ge a\), so \(X\) lies in the subgroup \(3^a\Z/3^n\Z\) of size
 B=\max\bigl(\{0\}\cup\{n-1-v(y)-v(x-y):y\in X\setminus\{0,x\}\}\bigr).
 \end{equation}
 
-\begin{lemma}[stabilizers determined by at most three points]\label{lem:stabilizer}
+\begin{lemma}[stabilizers determined by at most three points]\label{lem:stabilizer}\coverage{absent}\evidence{verify-optimal}
 Let \(X\subseteq\Omega\) contain \(0\) and at least one nonzero element, let
 \(x\in X\setminus\{0\}\) minimize \(v(x)\), and set \(s=n-v(x)\) and \(B\) as
 in \eqref{eq:B}. Then
@@ -235,7 +239,7 @@ By Lemma~\ref{lem:stabilizer}, these are precisely the coordinates that may be
 adjoined to \(\{0,x\}\) without increasing \(B\) (and both \(0\) and \(x\)
 satisfy the inequalities).
 
-\begin{lemma}[exact capacity]\label{lem:capacity}
+\begin{lemma}[exact capacity]\label{lem:capacity}\coverage{absent}\uses{lem:stabilizer}\evidence{verify-optimal}
 For \(1\le s\le n\) and \(0\le B\le n-1\),
 \[
 C_n(s,B)=\begin{cases}
@@ -260,7 +264,7 @@ in one of the two disjoint residue classes \(0\bmod3^{s-1-B}\) or
 \(3^{n-(s-1-B)}=3^{n-s+1+B}\), yielding \(C_n(s,B)=2\cdot3^{n-s+1+B}\).
 \end{proof}
 
-\begin{theorem}[closed formula for the exact minimum]\label{thm:formula}
+\begin{theorem}[closed formula for the exact minimum]\label{thm:formula}\coverage{absent}\uses{thm:general,lem:stabilizer,lem:capacity}\evidence{verify-optimal}
 For \(2\le r\le3^n\), set
 \[
 s=\lceil\log_3 r\rceil,\qquad
@@ -356,7 +360,7 @@ pullbacks by quadratic twists~\cite{Tower} (compare the \(2\)-isogeny tower
 method of~\cite{ShnidmanSweeting} for \(E^3\)) motivates the following
 conditional corollary.
 
-\begin{corollary}[exact layer realization degree, conditional Selmer bound]\label{cor:rank}
+\begin{corollary}[exact layer realization degree, conditional Selmer bound]\label{cor:rank}\coverage{absent}\uses{thm:general,cor:galois,thm:formula}\imports{fano-selmer-seeds}
 Suppose at depth \(n\ge1\) that \(G_\Q\) acts on \(U_n\otimes\Q_7\) through a
 Galois extension \(P/\Q\) with full Galois group
 \(\Gal(P/\Q)\cong C_2^{\Z/3^n\Z}\rtimes H_n\), that \(U_n\otimes\Q_7\) embeds
@@ -392,7 +396,7 @@ representations, mixed depths, or new geometric constructions may produce
 higher total Selmer rank over smaller fields.
 \end{remark}
 
-\begin{corollary}[uniform degree bound along periodic depths]\label{cor:asym}
+\begin{corollary}[uniform degree bound along periodic depths]\label{cor:asym}\coverage{absent}\uses{thm:general,cor:rank}
 Suppose the hypotheses of Corollary~\ref{cor:rank} hold for every positive
 multiple \(n\) of \(3\). Then for every integer \(r\ge2\) there exists a finite
 extension \(L/\Q\) with solvable normal closure such that
@@ -418,7 +422,7 @@ coordinate sets \(\Omega^+\) and \(\Omega^-\) of size \(3^n\). The block form
 of Theorem~\ref{thm:general} (Remark~\ref{rem:blocks}) gives an immediate exact
 minimum whenever the joint permutation group is transitive on pairs.
 
-\begin{theorem}[exact degree for one dimension per block]\label{thm:pair}
+\begin{theorem}[exact degree for one dimension per block]\label{thm:pair}\coverage{absent}\uses{thm:general}
 Let \(P/k\) be a finite Galois extension with group
 \(G=C_2^{\Omega^+\sqcup\Omega^-}\rtimes\widehat H\), where
 \(|\Omega^+|=|\Omega^-|=3^n\) and \(\widehat H\) acts faithfully on

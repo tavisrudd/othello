@@ -12,6 +12,7 @@ $(SOURCE).pdf: $(SOURCE).tex
 
 check:
 	bash replay.sh
+	python3 check-claims.py
 
 clean:
 	rm -f $(SOURCE).aux $(SOURCE).log $(SOURCE).out

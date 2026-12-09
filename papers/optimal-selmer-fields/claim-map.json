@@ -1,0 +1,99 @@
+{
+  "cor:asym": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "9a84ba1fcc06e48383b651c5cbc65a0366d008766116ef6ad479f23535405f41",
+    "uses": [
+      "thm:general",
+      "cor:rank"
+    ]
+  },
+  "cor:galois": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "6eab50a67d6be1d8980c8fb8042a54d14a6c36434710ac62c3ccb70e8e089d11",
+    "uses": []
+  },
+  "cor:rank": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "fano-selmer-seeds"
+    ],
+    "kind": "corollary",
+    "statement_sha256": "f9d9889c1ae20937e5e04930071c19aca7582961261309870651625faaa3e20f",
+    "uses": [
+      "thm:general",
+      "cor:galois",
+      "thm:formula"
+    ]
+  },
+  "lem:capacity": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "verify-optimal"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "7da9f1961ec877c23ee0dac8987263aa7f36ce4b7d7b6f9c4215f8d88a35d3ff",
+    "uses": [
+      "lem:stabilizer"
+    ]
+  },
+  "lem:stabilizer": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "verify-optimal"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "2bf4d20e76cd58ef327449120321aff6e869b6a0a096f8e3861991fe886d3d54",
+    "uses": []
+  },
+  "thm:formula": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "verify-optimal"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "7d51e0fcf081ced0dbec6c90e58c8749baa641e4b5374c49e10f080b7971a2de",
+    "uses": [
+      "thm:general",
+      "lem:stabilizer",
+      "lem:capacity"
+    ]
+  },
+  "thm:general": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "verify-optimal"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "073c2a6c86e98d6225b610a949f83dacce84bb186446942f937f130592ec3ce0",
+    "uses": []
+  },
+  "thm:pair": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "d3daf7a3790423f90e870e18f8db45e1fc0ae8a2bd8bb928fd9996c5aecc4f97",
+    "uses": [
+      "thm:general"
+    ]
+  }
+}
