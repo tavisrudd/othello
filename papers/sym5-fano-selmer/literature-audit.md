@@ -226,8 +226,8 @@ was reached; numbering continues.
     (4.2.1), (4.3), (4.4)). Image scan posted on a course page (UCSD, `Tate_Weil.pdf`); key
     `web:tate-corvallis-ntb`, SHA-256
     `a79bd2822b480cde931069ed3f4ada23067a800883dbb4cae2739a3372601f41`. Read from a local
-    tesseract OCR; the load-bearing passages (3.2.1), (3.2.4), (3.2.5), (3.2.6.1), (3.4.2)–(3.4.8),
-    (4.1.4)–(4.1.6), (4.2) were checked against the page images. Used: (3.2.4) ε(x^{-N}ω_s) = i^N
+    tesseract OCR; the passages the paper relies on, (3.2.1), (3.2.4), (3.2.5), (3.2.6.1), (3.4.2)–(3.4.8),
+    (4.1.4)–(4.1.6), (4.2), were checked against the page images. Used: (3.2.4) ε(x^{-N}ω_s) = i^N
     over R and (3.2.5) ε(z^{-N}ω_s) = i^N over C for the standard ψ; (3.4.4) ε(V, ψ_a) =
     det V(a)‖a‖^{−dim V} ε(V, ψ); (3.4.7) ε(V, ψ, dx) ε(V*ω_1, ψ(−x), dx') = 1; (3.4.8)
     inductivity in degree 0; (4.1.6) a(V) = a(ρ) + dim V^I − dim V_N^I, ε(V) = ε(ρ) det(−Φ | V^I/
