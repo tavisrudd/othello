@@ -1,0 +1,98 @@
+DIM
+3
+MULT
+20
+HILBPOLY
+   ? `hilbPoly` is not defined
+   ? error occurred in or before verifyQ_32003.sing line 5: `Q); "DIM"; dim(G); "MULT"; mult(G); "HILBPOLY"; hilbPoly(G); "TIME"; timer-t0;`
+TIME
+0
+CONE_IN_RQ
+0
+MODP_EQ
+0
+PIECE flat0
+1
+// ** redefining P ( - 3*b1 + 2*c2,a2 + b1 + c3,-2*a1 - a2 + 2*b1 + 2*c4)); "PIECE flat1"; dim(P);) verifyQ_32003.sing:9
+PIECE flat1
+1
+// ** redefining P ( 2*b1 + 2*c2,a2 + b1 + c3,-2*a1 - 6*a2 - 3*b1 + 2*c4)); "PIECE flat2"; dim(P);) verifyQ_32003.sing:10
+PIECE flat2
+1
+// ** redefining P (-2*a1 - 2*a4 - 3*b1 + 2*c2,b1 + c3,a1 + a4 + b1 + c4)); "PIECE flat3"; dim(P);) verifyQ_32003.sing:11
+PIECE flat3
+1
+// ** redefining P (-a1 - a4 + b1 + c2,b1 + c3,2*a1 + 2*a4 - 3*b1 + 2*c4)); "PIECE flat4"; dim(P);) verifyQ_32003.sing:12
+PIECE flat4
+1
+// ** redefining P ( + 2*b1 + 2*c2,a2 + b1 + c3,-2*a1 - a2 + 2*b1 + 2*c4)); "PIECE flat5"; dim(P);) verifyQ_32003.sing:13
+PIECE flat5
+1
+// ** redefining P (,10*a1 + 9*a2 - 6*b1 + 4*c3,-2*a1 - a2 + 2*b1 + 2*c4)); "PIECE flat6"; dim(P);) verifyQ_32003.sing:14
+PIECE flat6
+1
+// ** redefining P ( + 2*c1,-a1 - a4 + b1 + c2,b1 + c3,a1 + a4 + b1 + c4)); "PIECE flat7"; dim(P);) verifyQ_32003.sing:15
+PIECE flat7
+1
+// ** redefining P (a1 - a4 + b1 + c2,b1 + c3,-2*a1 - 2*a4 - 2*b1 + 3*c4)); "PIECE flat8"; dim(P);) verifyQ_32003.sing:16
+PIECE flat8
+1
+// ** redefining P (1 + c2,-3*a2 + 2*b1 + 2*c3,2*a1 + 6*a2 - 2*b1 + 3*c4)); "PIECE flat9"; dim(P);) verifyQ_32003.sing:17
+PIECE flat9
+1
+// ** redefining P (+ 3*c2,4*a1 + 4*a3 - 2*b1 + 3*c3,-a1 - a3 + b1 + c4)); "PIECE flat10"; dim(P);) verifyQ_32003.sing:18
+PIECE flat10
+1
+// ** redefining P (2*a1 + 2*a4 - 2*b1 + 3*c2,b1 + c3,a1 + a4 + b1 + c4)); "PIECE flat11"; dim(P);) verifyQ_32003.sing:19
+PIECE flat11
+1
+// ** redefining P (b1 + 2*c2,-2*a1 - 2*a3 + b1 + c3,-a1 - a3 + b1 + c4)); "PIECE flat12"; dim(P);) verifyQ_32003.sing:20
+PIECE flat12
+1
+// ** redefining P (*b1 + 2*c2,a1 + a3 - 3*b1 + 2*c3,-a1 - a3 + b1 + c4)); "PIECE flat13"; dim(P);) verifyQ_32003.sing:21
+PIECE flat13
+1
+// ** redefining P (*a1 - 9*a2 - 4*b1 + 6*c3,-8*a1 - 9*a2 - 2*b1 + 3*c4)); "PIECE flat14"; dim(P);) verifyQ_32003.sing:22
+PIECE flat14
+1
+// ** redefining P (c2,-a1 - a3 - 2*b1 + 3*c3,2*a1 + 2*a3 - 2*b1 + 3*c4)); "PIECE flat15"; dim(P);) verifyQ_32003.sing:23
+PIECE flat15
+1
+// ** redefining P (*a1 - 4*a3 - 3*b1 + 2*c3,-2*a1 - 2*a3 - 3*b1 + 2*c4)); "PIECE flat16"; dim(P);) verifyQ_32003.sing:24
+PIECE flat16
+1
+// ** redefining P (*a1 + 12*a2 - 3*b1 + 2*c3,8*a1 + 9*a2 - 3*b1 + 2*c4)); "PIECE flat17"; dim(P);) verifyQ_32003.sing:25
+PIECE flat17
+1
+// ** redefining P (*b1 + 3*c2,-3*a2 + 2*b1 + 2*c3,-a1 - 3*a2 + b1 + c4)); "PIECE flat18"; dim(P);) verifyQ_32003.sing:26
+PIECE flat18
+1
+// ** redefining P (*a1 - 12*a2 - 2*b1 + 3*c3,8*a1 + 9*a2 + 2*b1 + 2*c4)); "PIECE flat19"; dim(P);) verifyQ_32003.sing:27
+PIECE flat19
+1
+// ** redefining P (a3 + c1,-a1 - a4 + c2,a1 + a2 + a3 + c3,-a1 - a2 + c4)); "PIECE hex0"; dim(P);) verifyQ_32003.sing:28
+PIECE hex0
+1
+// ** redefining P ( + a4 + c1,-2*a3 + c2,-a1 - a4 + c3,a1 + a2 + a3 + c4)); "PIECE hex1"; dim(P);) verifyQ_32003.sing:29
+PIECE hex1
+1
+// ** redefining P ( c1,a1 + a2 + a3 + c2,-a1 - a2 + c3,a1 + a3 + a4 + c4)); "PIECE hex2"; dim(P);) verifyQ_32003.sing:30
+PIECE hex2
+1
+// ** redefining P (ideal P=std(G+ideal(b1,b2,b3,b4,c1,c2,c3,c4)); "PIECE hex3"; dim(P);) verifyQ_32003.sing:31
+PIECE hex3
+1
+// ** redefining P ( - a2 + c1,a1 + a3 + a4 + c2,-2*a3 + c3,-a1 - a4 + c4)); "PIECE hex4"; dim(P);) verifyQ_32003.sing:32
+PIECE hex4
+1
+// ** redefining P ( + a3 + c1,-a1 - a2 + c2,a1 + a3 + a4 + c3,-2*a3 + c4)); "PIECE hex5"; dim(P);) verifyQ_32003.sing:33
+PIECE hex5
+1
+RANK6_DIM
+0
+RANK6_TIME
+87
+
+real	1m28.790s
+user	1m28.443s
+sys	0m0.044s
