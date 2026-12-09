@@ -135,11 +135,11 @@
       "manuscript_label": "thm:cap",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The unnormalized Dirichlet-form capacity C_{eps,V}^delta(a) for prescribed boundary values a in R^6 on disjoint small balls A_i^delta around the six binary vertices, and the truncated and full arc conductances g_{e,delta,V} and g_{e,V}.",
-      "hypotheses": "delta > 0 is fixed sufficiently small, V is smooth, and a in R^6.",
+      "objects": "The unnormalized Dirichlet-form capacity C_{eps,V}^delta(a) for prescribed boundary values a in R^6 on any family of plateau sets P_i^delta (conditions (P1)-(P2); balls A_i^delta and the sheared cylinders of Section 8 qualify) around the six binary vertices, and the truncated and full arc conductances g_{e,delta,V} and g_{e,V}.",
+      "hypotheses": "0 < delta <= delta_1 fixed, P^delta a family of plateau sets, V smooth, and a in R^6.",
       "conclusion": "lim_{eps -> 0+} eps^{-5} C_{eps,V}^delta(a) = sum_{e=ij} g_{e,delta,V}(a_i - a_j)^2, the sequential limit delta -> 0+ replaces g_{e,delta,V} by g_{e,V}, and at V = 0 every full arc has exact conductance g = sqrt(30) pi^4 / 96.",
       "cautions": "Absent from Lean. Proved analytically in the manuscript via upper test functions and weak H^1 compactness on disjoint tubular charts; the symbolic bundle ten-mode-metastability checks the closed-form evaluation of g.",
-      "statement_digest": "7c8ff1bc06cd982de6c96626584331a6ef8bc8279bb70928068b9a965d0ba31e"
+      "statement_digest": "9a542cd12259228ef1f79f147da0740926af501bf133c84876e0627a56ea6bf4"
     },
     {
       "manuscript_label": "thm:time",

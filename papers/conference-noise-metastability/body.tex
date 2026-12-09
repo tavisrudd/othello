@@ -156,10 +156,16 @@ The shear $(x,y)\mapsto(x,Y)$ with $Y=y-y(x)$ has Jacobian $1$. Set $x=\varepsil
 At $V=0$ the six binary states carry equal limiting mass $1/6$. Any fixed closed subarc interior, thickened by a small normal tube avoiding other arcs and vertices, carries normalized mass of order $\varepsilon^{1/2}$, with longitudinal conditional density tending to the normalized restriction of $e^{-V}$ times \eqref{eq:weight}.
 
 \section{An exact electrical network at low noise}\label{sec:capacity}
-For each binary vertex $s_i$, let $A_i^\delta$ be the closed ambient metric ball of sufficiently small fixed radius $\delta>0$; the six balls are disjoint. For prescribed values $a=(a_1,\ldots,a_6)\in\R^6$, define
+Fix $\delta_1>0$ so small that the arcs incident to each binary vertex $s_i$ are straight segments within distance $2\delta_1$ of $s_i$. For $0<\delta\le\delta_1$, call disjoint closed sets $P_1^\delta,\ldots,P_6^\delta$ \emph{plateau sets} if
+\begin{itemize}
+ \item[(P1)] $P_i^\delta\cap\M$ is the closed star of arc length $\delta$ at $s_i$, that is, the points of the incident arcs at arc distance at most $\delta$ from $s_i$;
+ \item[(P2)] for every $\eta\in(0,\delta)$ there is $\rho>0$ such that, in the tubular chart $(s,y)$ of each arc incident to $s_i$, the points with $s\le\delta-\eta$ and $|y|\le\rho$ lie in $P_i^\delta$, and the points with $\delta+\eta\le s\le L-\delta-\eta$ and $|y|\le\rho$ lie in no $P_j^\delta$.
+\end{itemize}
+The closed ambient balls $A_i^\delta$ of radius $\delta$ are plateau sets, and so are the sheared cylinders of Section~\ref{sec:poincare}. For plateau sets $P^\delta$ and prescribed values $a=(a_1,\ldots,a_6)\in\R^6$, define
 \begin{equation}\label{eq:variational}
- \mathcal C_{\varepsilon,V}^{\delta}(a)=\inf\{\D_{\varepsilon,V}(f): f\in H^1,\ f=a_i\ \text{a.e. on }A_i^\delta\}.
+ \mathcal C_{\varepsilon,V}^{\delta}(a)=\inf\{\D_{\varepsilon,V}(f): f\in H^1,\ f=a_i\ \text{a.e. on }P_i^\delta\}.
 \end{equation}
+Unless stated otherwise, $P_i^\delta=A_i^\delta$.
 For an open arc $e$ with endpoints $i,j$, parameterize by arclength $s\in[0,L]$ and write $w_e(s)$ for \eqref{eq:weight} with $\tau=s/v$. Define the truncated and full conductances
 \begin{equation}\label{eq:conductances}
  g_{e,\delta,V}=\left(\int_\delta^{L-\delta}\frac{e^{V(e(s))}}{w_e(s)}\dd s\right)^{-1},\qquad
@@ -170,7 +176,7 @@ Both are finite and positive because $1/w_e(s)$ vanishes cubically at the endpoi
 \begin{theorem}[Two-sided capacity asymptotic]\label{thm:cap}%
 \coverage{absent}%
 \uses{thm:bridge}%
-For every fixed sufficiently small $\delta>0$ and every $a\in\R^6$,
+For every family of plateau sets, every fixed $\delta\in(0,\delta_1]$ and every $a\in\R^6$,
 \begin{equation}\label{eq:cap}
  \lim_{\varepsilon\downarrow0}\varepsilon^{-5}\mathcal C_{\varepsilon,V}^{\delta}(a)=\sum_{e=ij} g_{e,\delta,V}(a_i-a_j)^2.
 \end{equation}
@@ -186,18 +192,18 @@ On any compact regular arc segment, use a flat tubular chart with arclength $s$ 
 \]
 and the normal weight integrated on the $\sqrt\varepsilon$ scale converges to $w_e(s)e^{-V(e(s))}$.
 
-\emph{Upper bound.} Fix $0<\eta\ll\delta$. On each arc choose a smooth longitudinal profile joining $a_i$ to $a_j$ over $[\delta+\eta,L-\delta-\eta]$, constant near its ends, and extend it constantly in the transverse directions across a smaller tube. Extend globally to a smooth admissible function that is constant on neighborhoods of the balls and adjoining arc collars, patching only outside a neighborhood of $\M$ where $U$ is bounded below by a positive constant. Tubular Gaussian integration shows that $\varepsilon^{-5}\D_{\varepsilon,V}$ converges to the sum of the one-dimensional energies
+\emph{Upper bound.} Fix $0<\eta\ll\delta$. On each arc choose a smooth longitudinal profile joining $a_i$ to $a_j$ over $[\delta+\eta,L-\delta-\eta]$, constant near its ends, and extend it constantly in the transverse directions across a smaller tube. By (P1) and compactness, each $P_i^\delta$ has a closed neighborhood $N_i$ with $N_i\cap\M$ inside the star of arc length $\delta+\eta/2$. Extend globally to a smooth admissible function equal to $a_i$ on $N_i$ and on the adjoining arc collars, patching only outside a neighborhood of $\M$ where $U$ is bounded below by a positive constant. Tubular Gaussian integration shows that $\varepsilon^{-5}\D_{\varepsilon,V}$ converges to the sum of the one-dimensional energies
 \[
  \int_{\delta+\eta}^{L-\delta-\eta} w_e(s)e^{-V(e(s))}|f'_e(s)|^2\dd s.
 \]
 By Cauchy--Schwarz, the infimum over profiles is $(a_i-a_j)^2\bigl(\int_{\delta+\eta}^{L-\delta-\eta}e^{V(e(s))}/w_e(s)\dd s\bigr)^{-1}$, approximated by smooth profiles constant in endpoint collars. Letting $\eta\downarrow0$ gives the upper bound.
 
-\emph{Lower bound.} Pass to a subsequence realizing $\liminf_{\varepsilon\downarrow0}\varepsilon^{-5}\mathcal C_{\varepsilon,V}^\delta(a)$ and take near-minimizers $f_\varepsilon$; by the upper bound their scaled energies are uniformly bounded. Clipping $f_\varepsilon$ to $[\min a_i,\max a_i]$ cannot increase $\D_{\varepsilon,V}$. Fix $0<\eta<\delta$ and disjoint tubes over $[\delta-\eta,L-\delta+\eta]$ whose endpoint collars lie strictly inside the balls $A_i^\delta,A_j^\delta$ (where arc distance agrees with ambient distance). Rescale $y=\sqrt\varepsilon\,Y$ and set $F_\varepsilon(s,Y)=f_\varepsilon(s,\sqrt\varepsilon Y)$. On each cylinder $|Y|<R$, the scaled energy controls
+\emph{Lower bound.} Pass to a subsequence realizing $\liminf_{\varepsilon\downarrow0}\varepsilon^{-5}\mathcal C_{\varepsilon,V}^\delta(a)$ and take near-minimizers $f_\varepsilon$; by the upper bound their scaled energies are uniformly bounded. Clipping $f_\varepsilon$ to $[\min a_i,\max a_i]$ cannot increase $\D_{\varepsilon,V}$. Fix $0<\eta<\delta$ and disjoint tubes over $[\delta-\eta,L-\delta+\eta]$ whose endpoint collars $s\in[\delta-\eta,\delta-\eta/2]$ and $s\in[L-\delta+\eta/2,L-\delta+\eta]$ lie, on the $\sqrt\varepsilon$ scale, inside $P_i^\delta$ and $P_j^\delta$ by (P2). Rescale $y=\sqrt\varepsilon\,Y$ and set $F_\varepsilon(s,Y)=f_\varepsilon(s,\sqrt\varepsilon Y)$. On each cylinder $|Y|<R$, the scaled energy controls
 \[
  \int\!\int\bigl(|\partial_s F_\varepsilon|^2+\varepsilon^{-1}|\nabla_Y F_\varepsilon|^2\bigr)
  e^{-U(s,\sqrt\varepsilon Y)/\varepsilon-V(s,\sqrt\varepsilon Y)}\dd Y\dd s.
 \]
-On this bounded cylinder the weight converges uniformly to a positive Gaussian weight, so $F_\varepsilon$ is bounded in $H^1$ and $\nabla_Y F_\varepsilon\to0$ in $L^2$. Taking a diagonal subsequence simultaneously across all $R\in\mathbb N$ and all $30$ disjoint tubes, $F_\varepsilon$ converges weakly in $H^1$ on each cylinder to a function $F_e(s)$ independent of $Y$, attaining the traces $a_i,a_j$ at the endpoints (since the collars lie inside $A_i^\delta,A_j^\delta$ for small $\varepsilon$). Weak lower semicontinuity, followed by $R\to\infty$ via monotone convergence, gives the lower bound
+On this bounded cylinder the weight converges uniformly to a positive Gaussian weight, so $F_\varepsilon$ is bounded in $H^1$ and $\nabla_Y F_\varepsilon\to0$ in $L^2$. Taking a diagonal subsequence simultaneously across all $R\in\mathbb N$ and all $30$ disjoint tubes, $F_\varepsilon$ converges weakly in $H^1$ on each cylinder to a function $F_e(s)$ independent of $Y$, attaining the traces $a_i,a_j$ at the endpoints (since the collars lie inside $P_i^\delta,P_j^\delta$ for small $\varepsilon$). Weak lower semicontinuity, followed by $R\to\infty$ via monotone convergence, gives the lower bound
 \[
  \int_{\delta-\eta}^{L-\delta+\eta}w_e(s)e^{-V(e(s))}|F_e'(s)|^2\dd s
 \]
@@ -308,7 +314,7 @@ In the local orthogonal vertex coordinates $(x,y)\in\R^d\times\R^f$ of Section~\
 \[
  \widetilde A_i^\delta=\bigl\{(x,y):|x|\le\delta,\ |y-y_i(x)|\le\delta_f\bigr\},
 \]
-where $\delta_f>0$ is fixed small enough that $D^2_{yy}U(x+y_i(x)+Y)\ge c_1 I_f$ uniformly on $\widetilde A_i^\delta$. Along every ground-state line in $\mathcal L_i$ we have $y_i(x)=0$ and $|x|=s$, so $\widetilde A_i^\delta\cap\M$ coincides with the geodesic star $\{s\le\delta\}$. In the upper-bound construction of Theorem~\ref{thm:cap}, the smooth test function is patched to be constant on $\widetilde A_i^\delta$; because $U\ge c\delta_f^2>0$ off $\M$ along the lateral boundary of $\widetilde A_i^\delta$, the patching error remains exponentially small, so Theorems~\ref{thm:mass}--\ref{thm:general} hold verbatim with $\widetilde A_i^\delta$ in place of $A_i^\delta$. In the lower bound of Theorem~\ref{thm:cap}, the transverse cylinders of radius $R\sqrt\varepsilon$ around an arc meet $\partial\widetilde A_i^\delta$ only where $s=\delta+O(\varepsilon R^2/\delta)$, so the longitudinal interval $[\delta,L-\delta]$ is unchanged in the limit. Write $\mu_i^{\varepsilon,\delta}$ for $\mu_{\varepsilon,V}$ conditioned on $\widetilde A_i^\delta$ and $Z_i^{\varepsilon,\delta}=\int_{\widetilde A_i^\delta}e^{-U/\varepsilon-V}\dvol$.
+where $\delta_f>0$ is fixed small enough that $D^2_{yy}U(x+y_i(x)+Y)\ge c_1 I_f$ uniformly on $\widetilde A_i^\delta$. Along every ground-state line in $\mathcal L_i$ we have $y_i(x)=0$ and $|x|=s$, so $\widetilde A_i^\delta\cap\M$ coincides with the geodesic star $\{s\le\delta\}$, which is (P1). Near an arc at arc length $s$ we have $|x|=s+O(|y|^2/s)$ and $|Y|=O(|y|)$, so tube points with $s\le\delta-\eta$ and small $|y|$ lie in $\widetilde A_i^\delta$ and those with $s\ge\delta+\eta$ do not, which is (P2). Taking $\delta_f$ small enough that the six cylinders are pairwise disjoint, they are therefore plateau sets, and Theorem~\ref{thm:cap} applies to them directly. Their masses have the asymptotics of Theorem~\ref{thm:mass}, because $\widetilde A_i^\delta$ and $A_i^\delta$ differ only in regions of mass $O(\varepsilon^{(N-1)/2})$ along the arcs and exponentially small mass off $\M$. Write $\mu_i^{\varepsilon,\delta}$ for $\mu_{\varepsilon,V}$ conditioned on $\widetilde A_i^\delta$ and $Z_i^{\varepsilon,\delta}=\int_{\widetilde A_i^\delta}e^{-U/\varepsilon-V}\dvol$.
 
 \begin{theorem}[Local Poincar\'e inequality at a quartic junction]\label{thm:poincare}%
 \coverage{absent}%
