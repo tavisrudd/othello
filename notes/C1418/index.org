@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1418
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Cold referee read 2026-12-09 (notes/C1414/cold-referee-report.md) recommended major revision
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+:ID: org:01a25c81-43a2-7775-8779-0a62b1598a8a
+:ADDED: [2026-12-09 Wed 13:31]
+:END:
+#+title: C1418 — chordal-conference-reconstruction major revision: self-contained, Segre-cubic pencil, main theorem at its true strength, upgrades
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25c81-43a2-7775-8779-0a610fdac7bc
+:ADDED: [2026-12-09 Wed 13:31]
+:END:
+
+chordal-conference-reconstruction major revision: self-contained, Segre-cubic pencil, main theorem at its true strength, upgrades
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25c81-43a2-7775-8779-0a608653a530
+:ADDED: [2026-12-09 Wed 13:31]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO chordal-conference-reconstruction major revision: self-contained, Segre-cubic pencil, main theorem at its true strength, upgrades
+:PROPERTIES:
+:ID: org:01a25c81-43a2-7775-8779-0a5f450a40b4
+:ADDED: [2026-12-09 Wed 13:31]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
