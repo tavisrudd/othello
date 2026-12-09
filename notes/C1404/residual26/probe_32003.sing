@@ -1,0 +1,12 @@
+ring r=32003,(a1,a2,a3,a4,b1,b2,b3,b4,c1,c2,c3,c4),dp;
+option(redSB);
+LIB "primdec.lib"; LIB "poly.lib";
+execute("ideal J="+read("J_32003_clean.txt")+";");
+J=std(J);
+"HILBPOLY"; hilbPoly(J);
+ideal Q; int k; for(k=1;k<=size(J);k++){ if(deg(J[k])==2){Q=Q,J[k];} }
+Q=std(Q); "QUADGEN_EQ"; size(reduce(J,Q)); "QDIM"; dim(Q); "QMULT"; mult(Q);
+list P=minAssGTZ(J); "NPRIMES"; size(P);
+ideal Jr=std(radical(J)); "RADICAL_EQ"; size(reduce(Jr,J));
+ideal Sg=std(J+minor(jacob(J),9)); "SINGDIM"; dim(Sg); "SINGMULT"; mult(Sg);
+quit;

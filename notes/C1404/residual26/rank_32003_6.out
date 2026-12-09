@@ -1,0 +1,21 @@
+DIM
+0
+MULT
+2849
+TIME
+220
+   ? `radical` is not defined
+   ? error occurred in or before rank_32003_6.sing line 31: `ideal Kr=radical(K); Kr=std(Kr); "RDIM"; dim(Kr); "RMULT"; mult(Kr);`
+   ? expected ideal-expression. type 'help ideal;'
+   ? `Kr` is undefined
+   ? error occurred in or before rank_32003_6.sing line 31: `ideal Kr=radical(K); Kr=std(Kr); "RDIM"; dim(Kr); "RMULT"; mult(Kr);`
+RDIM
+   ? `Kr` is not defined
+   ? error occurred in or before rank_32003_6.sing line 31: `ideal Kr=radical(K); Kr=std(Kr); "RDIM"; dim(Kr); "RMULT"; mult(Kr);`
+RMULT
+   ? `Kr` is not defined
+   ? error occurred in or before rank_32003_6.sing line 31: `ideal Kr=radical(K); Kr=std(Kr); "RDIM"; dim(Kr); "RMULT"; mult(Kr);`
+
+real	3m41.713s
+user	3m40.961s
+sys	0m0.056s
