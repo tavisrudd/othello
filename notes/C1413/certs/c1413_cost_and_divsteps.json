@@ -1,0 +1,356 @@
+{
+ "bounds": {
+  "batches": {
+   "by_11_2@59": 19,
+   "by_11_2@60": 19,
+   "by_11_2@62": 18,
+   "half_delta@59": 15,
+   "half_delta@60": 15,
+   "half_delta@62": 15,
+   "wuille_standard@59": 19,
+   "wuille_standard@60": 19,
+   "wuille_standard@62": 18
+  },
+  "bernstein_yang_thm_11_2": 1110,
+  "bits": 384,
+  "boringssl_cl107008_steps": 1140,
+  "wuille_half_delta_generic_proof": 885,
+  "wuille_half_delta_hull": 885,
+  "wuille_standard_hull": 1087
+ },
+ "cost_model": {
+  "b1_breakeven_I_over_M_at_S085": 54.8,
+  "inferred_inversion_cost": [
+   {
+    "I_div_us": 0.659,
+    "I_over_M": 39.3,
+    "S_over_M": "7/10",
+    "half_delta_saving_pct_of_sign": 1.68,
+    "keygen_overhead_us": "0",
+    "t_M_ns": 16.77
+   },
+   {
+    "I_div_us": 0.338,
+    "I_over_M": 21.5,
+    "S_over_M": "7/10",
+    "half_delta_saving_pct_of_sign": 0.86,
+    "keygen_overhead_us": "1",
+    "t_M_ns": 15.72
+   },
+   {
+    "I_div_us": 0.018,
+    "I_over_M": 1.2,
+    "S_over_M": "7/10",
+    "half_delta_saving_pct_of_sign": 0.05,
+    "keygen_overhead_us": "2",
+    "t_M_ns": 14.67
+   },
+   {
+    "I_div_us": 1.117,
+    "I_over_M": 72.7,
+    "S_over_M": "17/20",
+    "half_delta_saving_pct_of_sign": 2.85,
+    "keygen_overhead_us": "0",
+    "t_M_ns": 15.38
+   },
+   {
+    "I_div_us": 0.768,
+    "I_over_M": 53.3,
+    "S_over_M": "17/20",
+    "half_delta_saving_pct_of_sign": 1.96,
+    "keygen_overhead_us": "1",
+    "t_M_ns": 14.41
+   },
+   {
+    "I_div_us": 0.419,
+    "I_over_M": 31.2,
+    "S_over_M": "17/20",
+    "half_delta_saving_pct_of_sign": 1.07,
+    "keygen_overhead_us": "2",
+    "t_M_ns": 13.45
+   },
+   {
+    "I_div_us": 1.506,
+    "I_over_M": 106.0,
+    "S_over_M": "1",
+    "half_delta_saving_pct_of_sign": 3.84,
+    "keygen_overhead_us": "0",
+    "t_M_ns": 14.2
+   },
+   {
+    "I_div_us": 1.132,
+    "I_over_M": 85.1,
+    "S_over_M": "1",
+    "half_delta_saving_pct_of_sign": 2.89,
+    "keygen_overhead_us": "1",
+    "t_M_ns": 13.31
+   },
+   {
+    "I_div_us": 0.759,
+    "I_over_M": 61.1,
+    "S_over_M": "1",
+    "half_delta_saving_pct_of_sign": 1.94,
+    "keygen_overhead_us": "2",
+    "t_M_ns": 12.42
+   }
+  ],
+  "inputs": {
+   "add_affine_MS": [
+    8,
+    3
+   ],
+   "chain_field_MS": [
+    13,
+    383
+   ],
+   "chain_scalar_MS_assumed": [
+    60,
+    383
+   ],
+   "m5_pro_us": {
+    "keygen_us": "23/2",
+    "sign_chain_us": "127/5",
+    "sign_us": "33/2"
+   }
+  },
+  "per_signature_Meq": [
+   {
+    "I_over_M": 40,
+    "S_over_M": "17/20",
+    "b": 1,
+    "boringssl_plus_batched_inversions_Meq": 755.2,
+    "boringssl_serial_Meq": 755.2,
+    "packet_affine_tree_Meq": 666.5,
+    "speedup_vs_batched_baseline": 1.133
+   },
+   {
+    "I_over_M": 40,
+    "S_over_M": "17/20",
+    "b": 8,
+    "boringssl_plus_batched_inversions_Meq": 691.2,
+    "boringssl_serial_Meq": 755.2,
+    "packet_affine_tree_Meq": 407.9,
+    "speedup_vs_batched_baseline": 1.694
+   },
+   {
+    "I_over_M": 40,
+    "S_over_M": "17/20",
+    "b": 32,
+    "boringssl_plus_batched_inversions_Meq": 683.7,
+    "boringssl_serial_Meq": 755.2,
+    "packet_affine_tree_Meq": 379.9,
+    "speedup_vs_batched_baseline": 1.8
+   },
+   {
+    "I_over_M": 55,
+    "S_over_M": "17/20",
+    "b": 1,
+    "boringssl_plus_batched_inversions_Meq": 785.2,
+    "boringssl_serial_Meq": 785.2,
+    "packet_affine_tree_Meq": 786.5,
+    "speedup_vs_batched_baseline": 0.998
+   },
+   {
+    "I_over_M": 55,
+    "S_over_M": "17/20",
+    "b": 8,
+    "boringssl_plus_batched_inversions_Meq": 695.0,
+    "boringssl_serial_Meq": 785.2,
+    "packet_affine_tree_Meq": 422.9,
+    "speedup_vs_batched_baseline": 1.643
+   },
+   {
+    "I_over_M": 55,
+    "S_over_M": "17/20",
+    "b": 32,
+    "boringssl_plus_batched_inversions_Meq": 684.6,
+    "boringssl_serial_Meq": 785.2,
+    "packet_affine_tree_Meq": 383.6,
+    "speedup_vs_batched_baseline": 1.785
+   },
+   {
+    "I_over_M": 75,
+    "S_over_M": "17/20",
+    "b": 1,
+    "boringssl_plus_batched_inversions_Meq": 825.2,
+    "boringssl_serial_Meq": 825.2,
+    "packet_affine_tree_Meq": 946.5,
+    "speedup_vs_batched_baseline": 0.872
+   },
+   {
+    "I_over_M": 75,
+    "S_over_M": "17/20",
+    "b": 8,
+    "boringssl_plus_batched_inversions_Meq": 700.0,
+    "boringssl_serial_Meq": 825.2,
+    "packet_affine_tree_Meq": 442.9,
+    "speedup_vs_batched_baseline": 1.58
+   },
+   {
+    "I_over_M": 75,
+    "S_over_M": "17/20",
+    "b": 32,
+    "boringssl_plus_batched_inversions_Meq": 685.9,
+    "boringssl_serial_Meq": 825.2,
+    "packet_affine_tree_Meq": 388.6,
+    "speedup_vs_batched_baseline": 1.765
+   },
+   {
+    "I_over_M": 100,
+    "S_over_M": "17/20",
+    "b": 1,
+    "boringssl_plus_batched_inversions_Meq": 875.2,
+    "boringssl_serial_Meq": 875.2,
+    "packet_affine_tree_Meq": 1146.5,
+    "speedup_vs_batched_baseline": 0.763
+   },
+   {
+    "I_over_M": 100,
+    "S_over_M": "17/20",
+    "b": 8,
+    "boringssl_plus_batched_inversions_Meq": 706.2,
+    "boringssl_serial_Meq": 875.2,
+    "packet_affine_tree_Meq": 467.9,
+    "speedup_vs_batched_baseline": 1.509
+   },
+   {
+    "I_over_M": 100,
+    "S_over_M": "17/20",
+    "b": 32,
+    "boringssl_plus_batched_inversions_Meq": 687.5,
+    "boringssl_serial_Meq": 875.2,
+    "packet_affine_tree_Meq": 394.9,
+    "speedup_vs_batched_baseline": 1.741
+   },
+   {
+    "I_over_M": 40,
+    "S_over_M": "1",
+    "b": 1,
+    "boringssl_plus_batched_inversions_Meq": 784.0,
+    "boringssl_serial_Meq": 784.0,
+    "packet_affine_tree_Meq": 676.0,
+    "speedup_vs_batched_baseline": 1.16
+   },
+   {
+    "I_over_M": 40,
+    "S_over_M": "1",
+    "b": 8,
+    "boringssl_plus_batched_inversions_Meq": 720.0,
+    "boringssl_serial_Meq": 784.0,
+    "packet_affine_tree_Meq": 417.4,
+    "speedup_vs_batched_baseline": 1.725
+   },
+   {
+    "I_over_M": 40,
+    "S_over_M": "1",
+    "b": 32,
+    "boringssl_plus_batched_inversions_Meq": 712.5,
+    "boringssl_serial_Meq": 784.0,
+    "packet_affine_tree_Meq": 389.3,
+    "speedup_vs_batched_baseline": 1.83
+   },
+   {
+    "I_over_M": 55,
+    "S_over_M": "1",
+    "b": 1,
+    "boringssl_plus_batched_inversions_Meq": 814.0,
+    "boringssl_serial_Meq": 814.0,
+    "packet_affine_tree_Meq": 796.0,
+    "speedup_vs_batched_baseline": 1.023
+   },
+   {
+    "I_over_M": 55,
+    "S_over_M": "1",
+    "b": 8,
+    "boringssl_plus_batched_inversions_Meq": 723.8,
+    "boringssl_serial_Meq": 814.0,
+    "packet_affine_tree_Meq": 432.4,
+    "speedup_vs_batched_baseline": 1.674
+   },
+   {
+    "I_over_M": 55,
+    "S_over_M": "1",
+    "b": 32,
+    "boringssl_plus_batched_inversions_Meq": 713.4,
+    "boringssl_serial_Meq": 814.0,
+    "packet_affine_tree_Meq": 393.1,
+    "speedup_vs_batched_baseline": 1.815
+   },
+   {
+    "I_over_M": 75,
+    "S_over_M": "1",
+    "b": 1,
+    "boringssl_plus_batched_inversions_Meq": 854.0,
+    "boringssl_serial_Meq": 854.0,
+    "packet_affine_tree_Meq": 956.0,
+    "speedup_vs_batched_baseline": 0.893
+   },
+   {
+    "I_over_M": 75,
+    "S_over_M": "1",
+    "b": 8,
+    "boringssl_plus_batched_inversions_Meq": 728.8,
+    "boringssl_serial_Meq": 854.0,
+    "packet_affine_tree_Meq": 452.4,
+    "speedup_vs_batched_baseline": 1.611
+   },
+   {
+    "I_over_M": 75,
+    "S_over_M": "1",
+    "b": 32,
+    "boringssl_plus_batched_inversions_Meq": 714.7,
+    "boringssl_serial_Meq": 854.0,
+    "packet_affine_tree_Meq": 398.1,
+    "speedup_vs_batched_baseline": 1.795
+   },
+   {
+    "I_over_M": 100,
+    "S_over_M": "1",
+    "b": 1,
+    "boringssl_plus_batched_inversions_Meq": 904.0,
+    "boringssl_serial_Meq": 904.0,
+    "packet_affine_tree_Meq": 1156.0,
+    "speedup_vs_batched_baseline": 0.782
+   },
+   {
+    "I_over_M": 100,
+    "S_over_M": "1",
+    "b": 8,
+    "boringssl_plus_batched_inversions_Meq": 735.0,
+    "boringssl_serial_Meq": 904.0,
+    "packet_affine_tree_Meq": 477.4,
+    "speedup_vs_batched_baseline": 1.54
+   },
+   {
+    "I_over_M": 100,
+    "S_over_M": "1",
+    "b": 32,
+    "boringssl_plus_batched_inversions_Meq": 716.2,
+    "boringssl_serial_Meq": 904.0,
+    "packet_affine_tree_Meq": 404.3,
+    "speedup_vs_batched_baseline": 1.771
+   }
+  ]
+ },
+ "divstep_simulation": {
+  "n": {
+   "ct_inverse_885_and_900_checked_inputs": 76,
+   "eta_form_equivalence_checked_inputs": 200,
+   "half_delta_max": 791,
+   "half_delta_mean_x100": 77414,
+   "samples": 1888,
+   "standard_max": 829,
+   "standard_mean_x100": 79198
+  },
+  "p": {
+   "ct_inverse_885_and_900_checked_inputs": 76,
+   "eta_form_equivalence_checked_inputs": 200,
+   "half_delta_max": 794,
+   "half_delta_mean_x100": 77351,
+   "samples": 1888,
+   "standard_max": 830,
+   "standard_mean_x100": 79056
+  }
+ },
+ "schema": "c1413-cost-divsteps-v1"
+}

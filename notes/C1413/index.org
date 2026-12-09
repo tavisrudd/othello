@@ -1,0 +1,254 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1413
+:LANE:     gem-mining
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   User request: triage /home/tavis/Downloads/p384-research-packet.zip and extension ideas
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a25c21-b49d-7235-899b-e5b81bb930b9
+:ADDED: [2026-12-09 Wed 11:47]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 11:55]
+  Agent: opus-5.5-medium
+  Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0/agent:a271baa4d9078be9a
+:END:
+#+title: C1413 — Triage certified P-384 schedule obstruction packet and extension tracks
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25c21-b49d-7235-899b-e5b73546df03
+:ADDED: [2026-12-09 Wed 11:47]
+:END:
+
+Review and triage the exploratory P-384 scalar-multiplication research packet
+([[/home/tavis/Downloads/p384-research-packet.zip][p384-research-packet.zip]] and
+[[/home/tavis/Downloads/p384_schedule_experiment.py][p384_schedule_experiment.py]],
+dated 2026-12-08) together with its higher-leverage mathematical and applied
+extension tracks, and decide whether to graduate any piece into a dedicated
+Othello proof/formalization lane, a downstream compiler/benchmark card in
+=~/src/ergodis-private=, both, or neither.
+
+**Summary of the source packet (verified in Python, unrefereed):**
+- Recoding: every nonzero Elliptic Curve Digital Signature Algorithm (ECDSA)
+  signing nonce $k \in (0, n)$ is normalized up to sign to an odd scalar
+  $k' \in \{k, n-k\}$ and written uniquely in signed odd radix $B = 64$ with
+  $W = 64$ windows and digit set $D = \{\pm 1, \pm 3, \dots, \pm 63\}$.
+- Finite order certificate: an exact carry-state dynamic program shows the
+  P-384 group order $n$ has a *unique* representation $e \in D_0^{64}$ even when
+  zero digits are allowed ($D_0 = D \cup \{0\}$), and $e$ has full support
+  (Hamming weight 64).
+- Proper-subtree safety: every non-root addition in *any* binary addition tree
+  of the 64 windows is nonexceptional (no identity, doubling, or inverse
+  collisions), permitting incomplete addition formulas with no runtime checks.
+- Exact root-partition theorem (Theorem 2): an unordered root partition
+  $\{A, C\}$ is universally safe for all valid nonces if and only if exactly one
+  of $n_A, n_C$ is negative. For P-384, the largest negative order-digit index
+  is 29, giving exactly $\sum_{e_i < 0} 2^i = 621{,}795{,}050$ safe unordered
+  root partitions, exact minimum safe tree depth 7 (for example, a 30/34 split),
+  and a constructive counterexample for every unsafe partition (for example,
+  =0xf80000000000000000000000000000000000000000000000389cb27e0bc8d220a7e5f24db74f58851313e695333ad68d=
+  for the naive natural-order sequential schedule).
+- Restricted table-size lower bound: 64 windows is optimal under a 2,080-entry
+  independent signed-table budget with no zero digits or runtime doublings.
+- Abstract arithmetic model: batched affine tree evaluation uses 7 field
+  inversions per batch of size $b$ and strictly improves abstract
+  multiplication ($M$), squaring ($S$), and inversion ($I$) counts over serial
+  Jacobian at $b \ge 8$ (at $b = 1$ it trades $146M + 188S$ for 6 extra
+  inversions). Half-delta divsteps (Wuille's =safegcd-bounds=, 885 / 900 steps
+  versus 1,140 in the reported BoringSSL patch) are noted as prior art.
+
+**Initial triage assessment (baseline packet alone):**
+- *Theoretical importance:* modest on its own (elementary finite-state
+  arithmetic in a well-studied area: signed-odd combs and Halo2-style
+  incomplete-addition proofs).
+- *Applied importance:* low for single-signature ($b = 1$) scalar CPU signing
+  (extra inversions, untouched 192 KiB constant-time =select_w6= table scan);
+  moderate for batched signing ($b \ge 8$) pending real BoringSSL assembly
+  measurements.
+- *Cross-repository progression boundary:* =~/src/othello= owns this triage,
+  literature novelty check, mathematical generalization, and Lean 4 formal
+  verification. =~/src/ergodis-private= is the designated downstream home *only*
+  for Rust certificate-compiler, Pareto schedule-search, and assembly/benchmark
+  work once Othello triage clears its gates—and without preempting Ergodis's
+  current Satisfiability (SAT) and Quantifier-Free Uninterpreted Functions with
+  Linear Integer Arithmetic (=QF_UFLIA=) priority queue
+  (=~/src/ergodis-private/notes/ergodis/sequence.org=).
+- *Mathematical and verification focus:* This work studies the number-theoretic
+  structure of signed-radix group-order representations, machine-checked
+  nonexceptionality proofs (Lean 4), and certified arithmetic schedule
+  compilation for correct, high-assurance elliptic-curve and finite-field
+  implementations.
+
+* Extension tracks to evaluate
+:PROPERTIES:
+:ID: org:01a25c22-77d9-7297-8244-d39f23909130
+:ADDED: [2026-12-09 Wed 11:48]
+:END:
+
+These six tracks represent the main ways to elevate the packet from a
+single-curve calculation into higher-impact theory or formal-verification
+engineering.
+
+| Track | Core idea | Target value | Likely home |
+|---|---|---|---|
+| A. Slack-rigidity & cross-curve theory | Phase transition of $\mathcal{L}(n, B, D_0)$ vs. slack $n / B^W$; full census of standard curves | Pure math / CHES or ePrint note | Othello |
+| B. Variable-base ($[k]Q$) & L1-resident combs | Certificate depends only on order $n$, not $G$; lift no-doubling limit to shrink 192 KiB table to 24--48 KiB | ECDH (4x slower than sign) & L1-fit signing | Othello $\to$ Ergodis |
+| C. Zero-Knowledge (ZK) fixed-base affine circuits | Inversions cost 1 constraint in SNARKs; certified affine trees eliminate runtime exception checks | Formally verified constraint reduction for non-native P-384/P-256 ECDSA | Othello $\to$ Ergodis |
+| D. Single-signature SIMD (AVX-512 IFMA / NEON) | Depth-7 tree exposes 32/16/8 parallel adds in levels 1--3 for lockstep 8-lane vector field arithmetic | Potential $b = 1$ latency win on modern servers | Ergodis |
+| E. Formal schedule verifier & Lean 4 checker | Machine-checked decision procedure certifying safe addition DAGs and emitting boundary unit-test cases for schedule designers | Formal correctness & Lean 4 reflection library | Othello |
+| F. Compiler generalization & moonshots | (1) Post-Quantum Cryptography (PQC) lazy-reduction certificates (ML-KEM/ML-DSA NTTs); (2) fixed-modulus =safegcd= bounds | High long-term verification & performance impact; higher research risk | Othello $\to$ Ergodis |
+
+**Developed notes on Track A (slack-rigidity mechanism):**
+For even radix $B = 2^w$ and odd symmetric digit set $D$, each odd remainder at
+step $i$ admits two congruent digits $r$ and $r - B$ in $D$, and switching
+between them flips the parity of the next quotient $(q - d_i) / B$. Taking the
+even-quotient branch forces a zero digit $d_{i+1} = 0$ in $D_0 = D \cup \{0\}$.
+For pseudo-Mersenne and Solinas primes with $p \approx 2^m$ and aligned radix
+$B^W = 2^m$ (such as P-256 and P-384), Hasse's theorem forces
+$B^W - n = O(\sqrt{n}) \approx 2^{m/2}$. That tiny slack locks the top
+$\approx W / 2$ digits of any representation of $n$ in $D_0^W$ rigidly to
+$+(B - 1)$, preventing even-quotient branches from closing back to zero at step
+$W$. This explains both why P-384 has unique full-support representation
+$\{64: 1\}$ and why its largest negative digit index is 29 (just below
+$64 / 2$). By contrast, non-aligned or higher-slack curves (such as P-521 with
+$B = 64$, or curves with $n$ well below $B^W$) should exhibit sparse zero-digit
+representations and a non-trivial forbidden-cut hypergraph rather than a single
+order vector $e$.
+
+**Developed notes on Tracks B--F (applied & progression notes):**
+- *Track B (variable-base and combs):* On any prime-order curve, every nonzero
+  point $Q$ has order $n$, so the same carry-state framework extends to
+  variable-base windowed double-and-add (ECDH) and Lim--Lee / Hamburg combs
+  with doublings. The open technical question is how doublings reshape the
+  carry-state forbidden-prefix language.
+- *Track C (ZK circuits):* Non-native P-384 and P-256 ECDSA verification inside
+  Halo2, Plonk, Circom, Noir, and Gnark is an active bottleneck (Passkeys,
+  TLSNotary, ePassports). Check whether Halo2's existing fixed-base proofs
+  already cover this or leave gaps for non-native NIST curves and arbitrary
+  tree/comb layouts.
+- *Track D (single-signature SIMD):* Only worth pursuing in Ergodis if BoringSSL
+  inspection confirms that point addition (not =select_w6= table scan or
+  divsteps) is a large enough fraction of signing time, or when paired with
+  Track B's L1-resident combs.
+- *Track E (formal schedule verifier and Lean 4 checker):* Even if optimization
+  upside is modest, a machine-checked decision procedure that certifies an
+  addition DAG is exception-free—and produces boundary unit-test cases when a
+  candidate schedule violates the root condition—is a practical correctness tool
+  for library and circuit authors and a clean Lean 4 reflection target.
+- *Track F (later Ergodis progression):* If the general pattern—"compile global
+  algebraic invariants into replayable unreachability certificates to strip
+  local defensive checks"—proves clean on ECC, its highest-value downstream
+  Ergodis target may be PQC Number Theoretic Transform (NTT) lazy-reduction
+  schedules (ML-KEM / ML-DSA) rather than P-384 assembly alone. Modulus-specific
+  =safegcd= upper-bound certification (closing 885 generic vs. $\sim 790$
+  empirical for fixed P-384 $p$ and $n$) is a separate, much harder open
+  problem; treat it as an optional follow-on, not part of this triage.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25c21-b49d-7235-899b-e5b630cb657c
+:ADDED: [2026-12-09 Wed 11:47]
+:END:
+
+- *Allowed paths:* =notes/C1413/= (reports, rewritten scripts, and compact
+  certificates; no changes to other Othello lanes, no edits in
+  =~/src/ergodis-private= during triage).
+- *Binding Othello conventions:*
+  - *Full literature audit:* Follow
+    [[file:../literature-audit-conventions.md][notes/literature-audit-conventions.md]]
+    in full—unconditional read depth on every named source, opening-summary
+    full-text count, independent citation-graph counts (OpenAlex, Crossref,
+    Semantic Scholar) with pinned identifiers and verbatim queries, explicit
+    coverage statement separating searched-and-empty from inaccessible sources,
+    and shared literature cache keys with SHA-256 hashes.
+  - *Repeatable research scripts:* Rewrite the exploratory scripts from
+    =p384-research-packet.zip= and =p384_schedule_experiment.py= (plus any new
+    cross-curve / comb census script) to follow
+    [[file:../research-reproducibility-conventions.md][notes/research-reproducibility-conventions.md]]—commit
+    the report, the exact rewritten script/generator, and a compact certificate
+    as one atomic, Git-visible bundle with the exact replay command, required
+    inputs, SHA-256 hashes, and an independent replay. Do not treat untracked
+    =/tmp= files or external =~/Downloads= archives as sole evidence.
+- *Stop rules:*
+  - Keep this card strictly a bounded triage and feasibility pass focused on
+    mathematics, formal verification, and certified arithmetic engineering;
+    do not start a Lean formalization, paper draft, or Rust/assembly
+    implementation inside =C1413=.
+  - If the full literature audit preempts the mathematical claims, run one
+    bounded extraction pass per
+    [[file:../novelty-extraction-conventions.md][notes/novelty-extraction-conventions.md]]
+    and record which verification/applied tracks (if any) survive independently
+    of theoretical novelty.
+- *Closeout gate:* Record a written go/no-go decision in this card (or
+  =notes/C1413/report--triage.org=) backed by the full literature audit and the
+  reproducible script/certificate bundle, choosing among: (1) graduate specific
+  math/Lean/verification tracks into a dedicated Othello lane, (2) open a gated
+  follow-on card in =~/src/ergodis-private= for compiler/SIMD/ZK/PQC work
+  (explicitly sequenced behind current SAT and =QF_UFLIA= priorities), or
+  (3) archive as a completed exploratory note with no further spend.
+
+* TODO Run full literature audit on novelty and formal-verification value
+:PROPERTIES:
+:ID: org:01a25c21-b49b-73aa-9765-a169e4599e9e
+:ADDED: [2026-12-09 Wed 11:47]
+:END:
+
+Execute a full literature audit strictly per
+[[file:../literature-audit-conventions.md][notes/literature-audit-conventions.md]]
+covering exceptional-case-free signed-odd fixed-base and comb schedules: Halo2
+fixed-base scalar multiplication, Hamburg's signed combs, Joye--Tunstall and
+Okeya--Takagi recodings, Bos--Coster, and Renes--Costello--Batina completeness
+analyses. Record unconditional read depth, cache keys and SHA-256 hashes,
+verbatim queries, independent citation-graph counts (OpenAlex, Crossref,
+Semantic Scholar) with pinned identifiers, and an explicit coverage statement.
+Distinguish what is genuinely new (generalized tree root-partition
+classification, slack-rigidity theorem, forbidden-cut hypergraph for $0 \in D$)
+from known recoding and comb constructions, and assess where formal
+nonexceptionality certificates and boundary unit-test generation (Track E)
+would add the most verification value for open-source ZK circuit gadgets
+(Halo2, Circom, Noir, Gnark) and elliptic-curve libraries.
+
+* TODO Rewrite packet scripts to Othello reproducibility standards and run cross-curve census
+:PROPERTIES:
+:ID: org:01a25c22-77d9-7297-8244-d39ecad4593f
+:ADDED: [2026-12-09 Wed 11:48]
+:END:
+
+Rewrite the exploratory P-384 scripts (=check_certificate.py= and
+=p384_schedule_experiment.py=) into clean, deterministic, Git-tracked scripts
+under =notes/C1413/= complying with
+[[file:../research-reproducibility-conventions.md][notes/research-reproducibility-conventions.md]]
+(exact replay command, compact certificate output, SHA-256 hashes, and an
+independent replay verifier—not relying on =~/Downloads= or untracked =/tmp=
+files). Extend the rewritten certificate generator to run the cross-curve
+obstruction census across standard curves (P-256, P-384, P-521, secp256k1,
+Curve25519/Ed25519, Ed448, BLS12-381, BN254, Pallas, Vesta) for window sizes
+$w \in \{4, 5, 6, 7, 8\}$ and L1-resident comb layouts with doublings (Track B),
+testing the Track A slack-rigidity hypothesis quantitatively (zero-free
+uniqueness and top-half rigidity on aligned pseudo-Mersenne curves versus
+multi-representation forbidden hypergraphs on higher-slack curves).
+
+* TODO Inspect BoringSSL p384-nistz and write the Othello vs. Ergodis progression decision
+:PROPERTIES:
+:ID: org:01a25c22-77d9-7297-8244-d39dd8c7db3e
+:ADDED: [2026-12-09 Wed 11:48]
+:END:
+
+Locate and inspect the actual BoringSSL =p384-nistz= implementation (point
+addition formulas, =select_w6= table scan cost, and divstep scheduling) to test
+the applied assumptions in Tracks B, D, and F:
+- Determine how much of the 16.5 us signing time is point addition vs. table
+  selection vs. field/scalar inversions, and whether half-delta divsteps (900
+  vs. 1,140) are an immediate standalone upstream win.
+- Assess whether single-signature AVX-512 IFMA tree vectorization (Track D) or
+  L1-resident combs (Track B) have enough headroom to justify an Ergodis
+  compiler/benchmark card.
+- Synthesize all three tasks into the final triage verdict: which tracks (if
+  any) graduate to Othello (new lane vs. =gem-mining=), which tracks (if any)
+  progress later to =~/src/ergodis-private= (including Track C ZK circuits and
+  Track F PQC lazy reduction), and which tracks are dropped.

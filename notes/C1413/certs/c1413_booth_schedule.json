@@ -1,0 +1,51 @@
+{
+ "positive_control": {
+  "curve": "synthetic n = 11*2^380 + 1",
+  "doubling_case_scalars": [
+   {
+    "k_hex": "0x9ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+    "m": -2,
+    "top_digits": [
+     1
+    ],
+    "window": 64
+   }
+  ],
+  "inverse_case_scalars_harmless": [],
+  "serial_schedule_exception_free": false,
+  "top_window_input_bits": 1,
+  "w": 6,
+  "windows": 65,
+  "windows_not_excluded_by_magnitude": [
+   64
+  ]
+ },
+ "results": [
+  {
+   "curve": "P-384",
+   "doubling_case_scalars": [],
+   "inverse_case_scalars_harmless": [],
+   "serial_schedule_exception_free": true,
+   "top_window_input_bits": 1,
+   "w": 6,
+   "windows": 65,
+   "windows_not_excluded_by_magnitude": [
+    64
+   ]
+  },
+  {
+   "curve": "P-256",
+   "doubling_case_scalars": [],
+   "inverse_case_scalars_harmless": [],
+   "serial_schedule_exception_free": true,
+   "top_window_input_bits": 5,
+   "w": 7,
+   "windows": 37,
+   "windows_not_excluded_by_magnitude": [
+    36
+   ]
+  }
+ ],
+ "schema": "c1413-booth-schedule-v1",
+ "source": "BoringSSL CL 107008 PS3 8029efa2f43b (P-384); main f4fa657fc07c (P-256)"
+}

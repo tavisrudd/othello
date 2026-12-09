@@ -1,0 +1,117 @@
+{
+ "change": 107008,
+ "created": "2026-12-06 04:42:36.000000000",
+ "messages": [
+  [
+   "2026-12-06 04:42:36.000000000",
+   "Vlad Krasnov",
+   "Uploaded patch set 1."
+  ],
+  [
+   "2026-12-06 04:42:36.000000000",
+   "Vlad Krasnov",
+   "<GERRIT_ACCOUNT_5415>, who was added as reviewer owns the following files:\n* `build.json`\n* `crypto/fipsmodule/bcm.cc`\n* `crypto/fipsmodule/ec/asm/p384-armv8-asm.pl`\n* `crypto/fipsmodule/ec/asm/p384-x86_64-asm.pl`\n* `crypto/fipsmodule/ec/ec.cc.inc`\n* `crypto/fipsmodule/ec/internal.h`\n* `crypto/fipsm"
+  ],
+  [
+   "2026-12-07 17:56:22.000000000",
+   "David Benjamin",
+   "Patch Set 1:\n\n(1 comment)"
+  ],
+  [
+   "2026-12-07 18:48:16.000000000",
+   "Vlad Krasnov",
+   "Patch Set 1:\n\n(1 comment)"
+  ],
+  [
+   "2026-12-07 18:56:21.000000000",
+   "David Benjamin",
+   "Patch Set 1:\n\n(1 comment)"
+  ],
+  [
+   "2026-12-09 00:47:53.000000000",
+   "David Benjamin",
+   "Patch Set 1:\n\n(10 comments)"
+  ],
+  [
+   "2026-12-09 00:48:24.000000000",
+   "David Benjamin",
+   "Uploaded patch set 2."
+  ],
+  [
+   "2026-12-09 00:49:10.000000000",
+   "David Benjamin",
+   "Patch Set 2: Commit-Queue+1\n\n(6 comments)"
+  ],
+  [
+   "2026-12-09 00:49:18.000000000",
+   "boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com",
+   "Patch Set 2:\n\nDry run: CV is trying the patch.\n\nFollow status at: https://luci-change-verifier.appspot.com/ui/run/boringssl/8826193446854-1-d2e5457ab8de9e65\n\nBot data: {\"action\":\"start\",\"triggered_at\":\"2026-12-09T00:49:10Z\",\"revision\":\"7a3786c55c0ebf4503293bcafeffec1ca290f0f6\"}"
+  ],
+  [
+   "2026-12-09 00:50:09.000000000",
+   "David Benjamin",
+   "Patch Set 2: -Commit-Queue\n\n(Performed by <GERRIT_ACCOUNT_12726> on behalf of <GERRIT_ACCOUNT_5415>)"
+  ],
+  [
+   "2026-12-09 00:50:10.000000000",
+   "boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com",
+   "Patch Set 2:\n\nThis CL has failed the run. Reason:\n\nFailed Tryjobs:\n* [boringssl/try/android_aarch64_fips_noasm_rel_compile](https://cr-buildbucket.appspot.com/build/8662936100018678577). Summary ([view all results](https://boringssl-review.googlesource.com/c/107008?checksPatchset=2&tab=checks)):\n\n--"
+  ],
+  [
+   "2026-12-09 00:50:14.000000000",
+   "boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com",
+   "Patch Set 2: Presubmit-BoringSSL-Verified-1"
+  ],
+  [
+   "2026-12-09 00:53:04.000000000",
+   "David Benjamin",
+   "Uploaded patch set 3.\n\nOutdated Votes:\n* Presubmit-BoringSSL-Verified-1 (copy condition: \"changekind:NO_CHANGE OR changekind:NO_CODE_CHANGE\")\n"
+  ],
+  [
+   "2026-12-09 00:53:30.000000000",
+   "David Benjamin",
+   "Patch Set 3: Commit-Queue+1"
+  ],
+  [
+   "2026-12-09 00:53:46.000000000",
+   "boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com",
+   "Patch Set 3:\n\nDry run: CV is trying the patch.\n\nFollow status at: https://luci-change-verifier.appspot.com/ui/run/boringssl/8826193186854-1-5e58be9c10f0b076\n\nBot data: {\"action\":\"start\",\"triggered_at\":\"2026-12-09T00:53:30Z\",\"revision\":\"8029efa2f43bc51d7723f7f2d01a332376a13c48\"}"
+  ],
+  [
+   "2026-12-09 01:15:53.000000000",
+   "David Benjamin",
+   "Patch Set 3: -Commit-Queue\n\n(Performed by <GERRIT_ACCOUNT_12726> on behalf of <GERRIT_ACCOUNT_5415>)"
+  ],
+  [
+   "2026-12-09 01:15:55.000000000",
+   "boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com",
+   "Patch Set 3:\n\nThis CL has passed the run"
+  ],
+  [
+   "2026-12-09 01:15:59.000000000",
+   "boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com",
+   "Patch Set 3: Presubmit-BoringSSL-Verified+1"
+  ]
+ ],
+ "owner": "Vlad Krasnov",
+ "patch_sets": [
+  [
+   1,
+   "541effaa9f6e9de02e7bbc455e3aecc34b6aa5e9",
+   "2026-12-06 04:42:36.000000000"
+  ],
+  [
+   2,
+   "7a3786c55c0ebf4503293bcafeffec1ca290f0f6",
+   "2026-12-09 00:48:24.000000000"
+  ],
+  [
+   3,
+   "8029efa2f43bc51d7723f7f2d01a332376a13c48",
+   "2026-12-09 00:53:04.000000000"
+  ]
+ ],
+ "status": "NEW",
+ "subject": "Add nistz assembly for P-384",
+ "updated": "2026-12-09 01:15:59.000000000"
+}

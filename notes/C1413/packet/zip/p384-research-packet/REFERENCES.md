@@ -1,0 +1,15 @@
+# References and provenance
+
+The original conversation and the supplied patch description are the basis for this packet. Sources below identify relevant mathematical and implementation precedents, not an exhaustive novelty search.
+
+1. Tavis Rudd, [math-papers-summary](https://github.com/tavisrudd/math-papers-summary) and [Ergodis](https://github.com/tavisrudd/ergodis). Motivation: object-driven discovery, cheap witnesses, query-specific compositional reductions and certified optimization. The prototype does not depend on Ergodis and does not claim its existing theorems directly prove the new P-384 results.
+2. [User-supplied BoringSSL patch description and benchmarks](sources/boringssl-patch-description.txt). Exact commit and new assembly source not independently recovered. [Official BoringSSL mirror](https://github.com/google/boringssl); [Google Gitiles mirror](https://boringssl.googlesource.com/boringssl/). The report's baseline operation counts are an abstract model, not instruction counts extracted from the patch.
+3. NIST, [SP 800-186, Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters](https://csrc.nist.gov/pubs/sp/800/186/final). P-384 field, group order and generator; [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final) for ECDSA context.
+4. Bernstein and Lange et al., [Explicit-Formulas Database: Jacobian coordinates](https://www.hyperelliptic.org/EFD/g1p/auto-shortw-jacobian.html). Accessed during packet creation; representative costs 4M+2S for two affine inputs and 7M+4S for mixed addition. The final x-only formula is derived in the research note.
+5. Daniel J. Bernstein and Bo-Yin Yang, [Fast constant-time gcd computation and modular inversion](https://gcd.cr.yp.to/safegcd.html) (2019). Original divstep method.
+6. Pieter Wuille, [safegcd-bounds](https://github.com/sipa/safegcd-bounds). Accessed during packet creation; exact convex-hull methodology and computationally verified half-delta bound over the applicable range. The source links a separate general bound/proof. The script evaluates published bounds but does not independently rerun their full verification.
+7. [Halo2 fixed-base scalar multiplication](https://zcash.github.io/halo2/design/gadgets/ecc/fixed-base-scalar-mul.html). Related work on fixed-base windows and conditions needed for incomplete addition; not a claim that the specific P-384 certificate is new.
+8. [CryptOpt](https://github.com/0xADE1A1DE/CryptOpt) and [addchain](https://github.com/mmcloughlin/addchain). Prior approaches to verified arithmetic superoptimization and addition-chain search.
+9. Montgomery's batch inversion trick: standard prefix-product/reverse-pass construction, derived explicitly in the note. Neither batch inversion nor signed fixed-base recoding is claimed as a new algorithm in isolation.
+
+The code and exact output included here provide reproducible evidence for the new finite calculations; the prior-art links establish context. No claim of novelty against all cryptographic literature is warranted yet.

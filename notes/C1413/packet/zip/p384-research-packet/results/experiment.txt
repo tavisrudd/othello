@@ -1,0 +1,21 @@
+Representations of N by Hamming weight: {64: 1}
+Safe unordered root partitions: 621795050
+Largest negative digit index: 29
+Natural-order counterexample: 0xf80000000000000000000000000000000000000000000000389cb27e0bc8d220a7e5f24db74f58851313e695333ad68d
+Scalar recoding and randomized-tree tests: 10386
+Elliptic-curve x-coordinate comparisons with cryptography: 898
+Batch affine tree: 1 signatures; 7 field inversions; 63 additions; passed
+Batch affine tree: 2 signatures; 7 field inversions; 126 additions; passed
+Batch affine tree: 4 signatures; 7 field inversions; 252 additions; passed
+Batch affine tree: 8 signatures; 7 field inversions; 504 additions; passed
+Batch affine tree: 16 signatures; 7 field inversions; 1008 additions; passed
+Batch affine tree: 32 signatures; 7 field inversions; 2016 additions; passed
+Table-budget bound: 63 windows; 381 bits; enough? False
+Table-budget bound: 64 windows; 386 bits; enough? True
+Published standard divstep hull bound: 1087
+Published generic half-delta bound: 885
+Modulus p divstep variant 1 samples 2387 mean 791.47 max 829
+Modulus p divstep variant 2 samples 2387 mean 773.7 max 790
+Modulus n divstep variant 1 samples 2387 mean 793.21 max 828
+Modulus n divstep variant 2 samples 2387 mean 774.24 max 788
+All checks passed

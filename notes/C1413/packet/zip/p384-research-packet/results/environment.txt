@@ -1,0 +1,6 @@
+Python: 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+cryptography: 46.0.4
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+Date: 2026-12-08 (Vancouver local date)
+Both scripts executed successfully with assertions enabled.
+No timing benchmark was performed.

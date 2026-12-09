@@ -1,0 +1,296 @@
+{
+ "G_on_curve_and_nG_is_identity": true,
+ "counterexample_digits_are_minus_e_below_63_and_e63_at_63": true,
+ "counterexample_matches_packet": true,
+ "counterexample_on_curve_root_H_R_zero": true,
+ "counterexample_recomputed_hex": "0xf80000000000000000000000000000000000000000000000389cb27e0bc8d220a7e5f24db74f58851313e695333ad68d",
+ "counterexample_sA_minus_sC_over_n": -1,
+ "largest_negative_index": 29,
+ "min_safe_depth": {
+  "depth6_needs_32_32_split_feasible": false,
+  "depth_of_best_split": 7,
+  "max_size_of_side_without_top": 30
+ },
+ "negative_digit_indices": [
+  1,
+  3,
+  5,
+  6,
+  7,
+  9,
+  10,
+  12,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  24,
+  26,
+  29
+ ],
+ "order_digits_low_to_high": [
+  51,
+  -27,
+  19,
+  -15,
+  13,
+  -21,
+  -41,
+  -57,
+  45,
+  -13,
+  -17,
+  31,
+  -25,
+  3,
+  -53,
+  -45,
+  -13,
+  -9,
+  -31,
+  -57,
+  25,
+  61,
+  29,
+  11,
+  -9,
+  17,
+  -33,
+  33,
+  13,
+  -51,
+  55,
+  49,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63,
+  63
+ ],
+ "order_rep_counts_by_weight_topdown": {
+  "64": 1
+ },
+ "order_support": 64,
+ "premise_BW_minus_1_lt_2n": true,
+ "recoding_roundtrip_samples": 2004,
+ "safe_unordered_root_partitions": 621795050,
+ "schema": "c1413-verify-core-v1",
+ "split_30_34_nA_negative": true,
+ "top_digit": 63,
+ "toy_all_theorem1_violations_zero": true,
+ "toy_all_theorem2_mismatches_zero": true,
+ "toy_brute_force": [
+  {
+   "B": 4,
+   "W": 5,
+   "formula_sum_2^i_over_negative_order_digits": 0,
+   "n": 853,
+   "order_rep_counts": {
+    "5": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 0,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 0,
+   "unique_full_support": true
+  },
+  {
+   "B": 4,
+   "W": 5,
+   "formula_sum_2^i_over_negative_order_digits": 4,
+   "n": 917,
+   "order_rep_counts": {
+    "5": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 4,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 4,
+   "unique_full_support": true
+  },
+  {
+   "B": 4,
+   "W": 5,
+   "formula_sum_2^i_over_negative_order_digits": 12,
+   "n": 533,
+   "order_rep_counts": {
+    "5": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 12,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 12,
+   "unique_full_support": true
+  },
+  {
+   "B": 4,
+   "W": 5,
+   "formula_sum_2^i_over_negative_order_digits": 15,
+   "n": 683,
+   "order_rep_counts": {
+    "5": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 15,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 15,
+   "unique_full_support": true
+  },
+  {
+   "B": 8,
+   "W": 3,
+   "formula_sum_2^i_over_negative_order_digits": 0,
+   "n": 329,
+   "order_rep_counts": {
+    "3": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 0,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 0,
+   "unique_full_support": true
+  },
+  {
+   "B": 8,
+   "W": 3,
+   "formula_sum_2^i_over_negative_order_digits": 1,
+   "n": 355,
+   "order_rep_counts": {
+    "3": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 1,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 1,
+   "unique_full_support": true
+  },
+  {
+   "B": 8,
+   "W": 3,
+   "formula_sum_2^i_over_negative_order_digits": 2,
+   "n": 413,
+   "order_rep_counts": {
+    "3": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 2,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 2,
+   "unique_full_support": true
+  },
+  {
+   "B": 8,
+   "W": 3,
+   "formula_sum_2^i_over_negative_order_digits": 3,
+   "n": 439,
+   "order_rep_counts": {
+    "3": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 3,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 3,
+   "unique_full_support": true
+  },
+  {
+   "B": 4,
+   "W": 6,
+   "formula_sum_2^i_over_negative_order_digits": 0,
+   "n": 3413,
+   "order_rep_counts": {
+    "6": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 0,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 0,
+   "unique_full_support": true
+  },
+  {
+   "B": 4,
+   "W": 6,
+   "formula_sum_2^i_over_negative_order_digits": 8,
+   "n": 3669,
+   "order_rep_counts": {
+    "6": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 8,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 8,
+   "unique_full_support": true
+  },
+  {
+   "B": 4,
+   "W": 6,
+   "formula_sum_2^i_over_negative_order_digits": 24,
+   "n": 2133,
+   "order_rep_counts": {
+    "6": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 24,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 24,
+   "unique_full_support": true
+  },
+  {
+   "B": 4,
+   "W": 6,
+   "formula_sum_2^i_over_negative_order_digits": 31,
+   "n": 2731,
+   "order_rep_counts": {
+    "6": 1
+   },
+   "theorem1_violations": 0,
+   "theorem2_brute_safe": 31,
+   "theorem2_mismatches": 0,
+   "theorem2_predicted_safe": 31,
+   "unique_full_support": true
+  }
+ ],
+ "toy_formula_matches_brute": true,
+ "toy_unique_full_support_census": {
+  "B4_W5": {
+   "odd_n_in_range": 256,
+   "unique_full_support": 108
+  },
+  "B4_W6": {
+   "odd_n_in_range": 1024,
+   "unique_full_support": 324
+  },
+  "B8_W3": {
+   "odd_n_in_range": 128,
+   "unique_full_support": 112
+  }
+ }
+}

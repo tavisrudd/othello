@@ -1,0 +1,56 @@
+Source: patch description supplied by Tavis in the conversation, 2026-12-08. Commit ID and exact source revision were not independently recovered. The benchmark data below are reported by the patch author, not measured in this packet.
+
+Add nistz assembly for P-384
+
+Add x86-64 and AArch64 assembly for P-384, modeled as closely as
+possible on the P-256 nistz implementation. p384-nistz.cc.inc,
+p384-nistz.h and p384-nistz_test.cc mirror their P-256 counterparts,
+the perlasm generators follow p256-x86_64-asm.pl and p256-armv8-asm.pl,
+and point doubling, addition and affine addition use the same
+field-operation sequences as P-256 on each architecture.
+
+The differences are those P-384 needs:
+
+- Six limbs, and the P-384 field and order constants and inversion
+  addition chains.
+- The precomputed base-point table uses w=6 Booth windows: 65 rows of
+  32 affine points, selected with ecp_nistz384_select_w6. (P-256 uses
+  w=7.) Variable-point multiplication uses w=5 with a 16-entry table,
+  as in P-256.
+- Field multiplication and squaring use one Montgomery step per word
+  that exploits P = 2^384 - C, with C = 2^128 + 2^96 - 2^32 + 1, and
+  defer the borrow from subtracting m*C to the next step. Negation and
+  subtraction correct with a masked constant instead of a conditional
+  addition. The same arithmetic is used on x86-64 and AArch64.
+- Six-limb operands do not fit the P-256 register conventions. On
+  x86-64 the multiplication helpers read one operand from memory and use
+  scratch space at the bottom of the caller's frame. On AArch64 the
+  helpers also use x19-x23, and field constants are built from
+  immediates.
+- There is no P-384 counterpart of the P-256 BEEU assembly.
+- On platforms with 128-bit integer support, the scalar inversion used
+  when signing and the field inversion used for affine conversion use
+  constant-time Bernstein-Yang divsteps (19 batches of 60 steps)
+  instead of addition chains. The addition chains remain the fallback.
+- EC_GFp_nistz384_method starts from EC_GFp_mont_method, because trust
+  tokens use the batch and precomputation hooks on P-384.
+
+Tests mirror p256-nistz_test.cc (select, test vectors and ABI tests),
+with vectors from make_p384-nistz-tests.go, plus tests for the edge
+cases of the Montgomery reduction, the top Booth window of the
+base-point table, scalar inversion, affine conversion and fixed-nonce
+signatures.
+
+bssl_bench, one thread, microseconds per operation, before (generic
+Montgomery implementation) / after:
+
+                       keygen        ECDH         sign       verify
+Apple M5 Pro       189.0/11.5  202.8/66.2   218.9/16.5  219.7/76.0
+NVIDIA Grace       311.2/22.5  335.5/131.5  363.4/31.3  366.8/152.0
+Intel Xeon 8562Y+  292.5/20.6  316.8/117.9  339.4/29.7  337.4/136.8
+AMD EPYC 7642      478.6/26.6  513.8/152.3  553.1/38.7  565.5/177.8
+
+That is 11-14x faster signing. Divsteps alone reduce signing time from
+25.4 to 16.5 us on the M5 Pro, 48.3 to 31.3 us on Grace, 43.7 to
+29.7 us on the Xeon and 54.9 to 38.7 us on the EPYC. FIPS builds
+perform the same as non-FIPS builds.
