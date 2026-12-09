@@ -1,0 +1,60 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1411
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Cold referee report notes/C1407/cold-referee-report.md (2026-12-09): major revision, expository; no false step found
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
+:ID: org:01a25b58-d600-75ff-8c4e-a9e3bc0c8a68
+:ADDED: [2026-12-09 Wed 08:07]
+:END:
+#+title: C1411 — conference-noise-metastability referee revision: Poincare/Markov lemmas, horn-to-tube matching, thm:general proof, notation, census appendix, methods literature
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25b58-d600-75ff-8c4e-a9e213d65852
+:ADDED: [2026-12-09 Wed 08:07]
+:END:
+
+Cold referee read of =conference-noise-metastability= (report: =notes/C1407/cold-referee-report.md=, Fable, 2026-12-09). Recommendation: major revision, expository only. The referee rederived every exponent and constant, numerically reproduced K, g, κ and the full order-six census, and found no false step.
+
+Quick fixes already applied in C1407 before the v0.9.0 export: minor comments 1, 13, 20, 21, 22, 27, 29, 31, 33, 37, and major 4 in part (the general-d Markov extension is now marked "in outline").
+
+This card owns the rest:
+1. Major 1: write =thm:poincare= as lemmas (cap Hessian bound with remainder; fourth-moment bound behind Var(∂_r log μ) ≤ C/r²; a Neumann Poincaré reference on convex Euclidean and spherical domains; exterior-ray anchoring; explicit ε ≤ Cδ² in Step 1; δ-uniformity of the constants used in =thm:markov=).
+2. Major 2: a lemma for the horn-to-tube trace matching lim_ε f̄_e(δ) = F_e(δ) (conditional measures, curved slice, chart change, convergence of the rescaled weights). This is the referee's most delicate point.
+3. Major 3: specify φ̃_η as the 1D harmonic profile and show where its optimality is used.
+4. Major 4: a self-contained =thm:general= proof, or restrict the claim. Decide theorem vs remark for the general-d Markov limit.
+5. Major 5: methods literature (Landim–Marcondes–Seo resolvent approach, Beltrán–Landim, Berglund–Gentz, Hwang, Katzenberger, Fatkullin–Kovačič–Vanden-Eijnden, Freidlin–Wentzell). The referee's list is from memory, so verify each source. Check whether Landim–Marcondes–Seo upgrades =thm:markov= to order-process convergence (open problem 1).
+6. Major 6: notation overloads (g, R, R₀, M, Q, h, C); minor 28 (the g vector in =thm:markov=).
+7. Major 7: restructure the census proof around the counting argument (zero-dimensional; boundary multiplicity ≥ 2; 192 distinct interior points ⇒ reduced); repair the "irreducible, so distinct" step; state and verify Michel's hypotheses separately.
+8. Remaining minors 2–12, 14–19, 23–26, 30, 32, 34–36.
+9. The referee's free strengthening: semigroup convergence gives at least five eigenvalues near (12g/K)ε^{3/2}, which sharpens open problem 2.
+10. Lead from the C1407 T6 comparison: the double limit in =eq:resolvent= may collapse to a single ε-limit at each fixed δ (tube mass is negligible at fixed δ).
+
+Every statement change needs claim-map re-review and a single-label digest refresh. A fresh cold read is required before the next release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25b58-d600-75ff-8c4e-a9e1f299a996
+:ADDED: [2026-12-09 Wed 08:07]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO conference-noise-metastability referee revision: Poincare/Markov lemmas, horn-to-tube matching, thm:general proof, notation, census appendix, methods literature
+:PROPERTIES:
+:ID: org:01a25b58-d600-75ff-8c4e-a9e0122d8ea9
+:ADDED: [2026-12-09 Wed 08:07]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

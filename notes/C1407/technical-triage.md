@@ -47,3 +47,12 @@ itself exceptional.
 
 Validation: `make verify verify-formal manuscript illustrated` exits 0; the final LaTeX passes
 have no warnings.
+
+## Cold referee read (2026-12-09)
+
+Report: `notes/C1407/cold-referee-report.md` (fresh Fable agent, no drafting context). Major
+revision, expository; no false step. The read started before the social-balance sentence and the
+Section 8 Kuwae–Shioya paragraph were added, though the referee's minor comment 31 shows the
+paragraph was seen. Applied now: minor comments 1, 13, 20, 21, 22, 27, 29, 31, 33, 37, and major 4
+in part. The `thm:general` claim row was updated to the new hypothesis wording and its digest
+refreshed after review. Everything else goes to C1411.

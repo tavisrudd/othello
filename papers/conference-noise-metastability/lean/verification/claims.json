@@ -160,10 +160,10 @@
       "coverage": "absent",
       "declarations": [],
       "objects": "A smooth nonnegative potential U on a compact flat N-torus whose zero set M is a finite graph of embedded geodesic arcs meeting at quartically singular vertices of common kernel dimension d > 2 and fast dimension f = N - d.",
-      "hypotheses": "Positive normal Hessian along every open arc, incident arcs occupying whole line germs L_i at each vertex, U_{eff,i}(x) = q_i(x) + O(|x|^5) with nonnegative homogeneous quartic q_i vanishing precisely on L_i with positive normal spherical Hessian, and smooth perturbation V.",
+      "hypotheses": "Positive normal Hessian along every open arc, incident arcs occupying whole line germs L_i at each vertex, U_{eff,i}(x) = q_i(x) + O(|x|^5) with nonnegative homogeneous quartic q_i vanishing precisely on L_i whose spherical Hessian is positive definite on the tangent space of S^{d-1} at each zero direction, vertex balls of radius delta below the scale at which incident arcs are straight segments, and smooth perturbation V.",
       "conclusion": "Vertex mass scales as eps^{f/2 + d/4} m_i e^{-V(i)} with U/eps -> Gamma(f/2 + d/4, 1), capacity scales as eps^{(N+1)/2} to the graph electrical network, and capacitary mean hitting times scale as eps^{-(d+2)/4}.",
       "cautions": "Absent from Lean. Proved analytically in the manuscript by generalizing lem:comparison, thm:mass, thm:cap, and thm:time.",
-      "statement_digest": "ccaddc1127ba20a6ab587a1ed16d896a2c61e2d297ab47ccd4a5bfec44008424"
+      "statement_digest": "a2247428fb1d565530502414c43cdf1728dc6a1f94ff6859ea0f6bbdbc779b78"
     },
     {
       "manuscript_label": "thm:poincare",
