@@ -38,10 +38,8 @@
 \DeclareMathOperator{\ord}{ord}
 \DeclareMathOperator{\wt}{wt}
 
-% Phase notes for the C264 execution chain (C306--C311).
-% C309 must set \draftnotesfalse; no note may survive into the release build.
 \newif\ifdraftnotes
-\draftnotestrue
+\draftnotesfalse
 \newcommand{\phasenote}[2]{%
   \ifdraftnotes
     \par\smallskip\noindent
