@@ -30,3 +30,19 @@ Surfaces that repeat these verdicts: the manuscript (updated), the ledger (updat
 
 Validation: `nix develop . --command make verify verify-formal manuscript illustrated` passed with
 exit 0. The final LaTeX passes have no warnings; both PDFs are 19 pp.
+
+## Export (2026-12-09)
+
+- Pre-export gates: the AI-disclosure text equals the `sym5-griffiths-density` reference (formatting
+  only differs); process-word grep empty; exporter audit `findings=0`; all 13 files listed in the
+  evidence manifest are tracked.
+- Pinning (step 1): the mirror's prior exported-content SHA-256 `ff4c4695…` equals the packet's
+  reported source digest, so the packet reviewed `v0.8.0`.
+- Synced to the mirror as commit `417b1de` (public message, no internal IDs), content SHA-256
+  `57ca0844c10da08357f8f9d7722878c69ffa2d2f4ddd80baac34db582eec0472`, 69 tracked files.
+  In the mirror, `make check` exits 0 and the tree stays clean afterwards; both PDFs are
+  byte-identical to the authority; exporter `verify` passes.
+- Tagged `v0.8.1` (lightweight, local): patch release, attribution and abstract wording only, no
+  theorem change.
+- The mirror reflog shows `origin/main` "update by push" to `417b1de`; this session did not push.
+  The tag push, GitHub release and Zenodo deposit remain Tavis's.
