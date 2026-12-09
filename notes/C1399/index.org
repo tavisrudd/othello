@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1399
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   2026-12-08 Astra dossier intake (consolidated_research_2026-12-08.zip)
 :CREATED_BY: human:tavis
@@ -15,6 +15,9 @@
 - CARD_PRIORITY (none) → C [2026-12-08 Tue 12:34]
   User: tavis
 - Card state TODO → STARTED [2026-12-08 Tue 17:42]
+  User: tavis
+- Card state STARTED → DONE [2026-12-08 Tue 18:05]
+  Note: Replayed Packets 01-03 & 05 (all byte-identical); evaluated F_{43^2} fixed-line sums (r=[9,1,8,9,0] mod 17, functional 4 != 0 mod 17, 0/300 l_S mismatches); Astra+Opus unanimous on standalone sequel paper sym5-griffiths-all-depth
   User: tavis
 :END:
 #+title: C1399 — sym5-griffiths-tower follow-ons: stage Packets 01-03 & 05 (Selmer/Kummer/reverse tower/p=43 detector) and plan F_{43^2} fixed-line evaluation
@@ -47,10 +50,14 @@ Follow-on backlog to released =sym5-griffiths-tower= and =sym5-fano-selmer=. See
   2. Highest-leverage calculation: evaluate the four actual weighted fixed-line sums over $\mathbb{F}_{43^2}$ in Packet 05 (=period_one_packet=) to test $r_2 + 14 r_3 + 3 r_4 + 10 r_5 \not\equiv 0 \pmod{17}$.
   3. Decide whether to package into a follow-on paper or fold into a v2 of =sym5-griffiths-tower=.
 
-* STARTED sym5-griffiths-tower follow-ons: stage Packets 01-03 & 05 (Selmer/Kummer/reverse tower/p=43 detector) and plan F_{43^2} fixed-line evaluation
+* DONE sym5-griffiths-tower follow-ons: stage Packets 01-03 & 05 (Selmer/Kummer/reverse tower/p=43 detector) and plan F_{43^2} fixed-line evaluation
 :PROPERTIES:
 :ID: org:01a25726-2ced-70b8-9f70-c122b8a7df3b
 :ADDED: [2026-12-08 Tue 12:34]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-08 Tue 18:05] \\
+  User: tavis
 :END:
 
 - 2026-12-08: Gate #1 and Gate #2 complete; see [[file:report--2026-12-08-packets-and-detector-43.md][report--2026-12-08-packets-and-detector-43.md]] and [[file:detector_43_results.json][detector_43_results.json]].

@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1406
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1399 Gate #3 unanimous decision (Astra+Opus+Tavis)
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a25855-5d39-7238-8e3a-d1d569284f99
+:ADDED: [2026-12-08 Tue 18:05]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-08 Tue 18:05]
+  User: tavis
+:END:
+#+title: C1406 — sym5-griffiths-all-depth: standalone sequel paper (Packets 01+02+03+05 + p=43 period-one detector)
+#+date: 2026-12-08
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25855-5d39-7238-8e3a-d1d4476d8b35
+:ADDED: [2026-12-08 Tue 18:05]
+:END:
+
+Standalone sequel paper `sym5-griffiths-all-depth` combining C1399's verified Packets 01, 02, 03, and 05 with the newly certified nonzero period-one Fano fixed-line detector at $p = 43$ over $\mathbb{F}_{43^2}$ ($r = (9, 1, 8, 9, 0) \pmod{17}$, $r_2 + 14 r_3 + 3 r_4 + 10 r_5 \equiv 4 \not\equiv 0 \pmod{17}$, see `notes/C1399/report--2026-12-08-packets-and-detector-43.md`).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25855-5d39-7238-8e3a-d1d33ea9a771
+:ADDED: [2026-12-08 Tue 18:05]
+:END:
+
+- Allowed paths: `notes/C1406/`, `papers/sym5-griffiths-all-depth/`.
+- Acceptance gates:
+  1. **Nonsplit specialization compatibility at $p = 43$:** prove and symbolically certify over $\mathbb{Q}(s)$ / $\mathbb{Z}_{43}[\sqrt{8}]$ that the characteristic-zero incidence morphism $f_{ij}$, residual conic $Q_0$, projection $\pi_{\ell_0}$, curve map $\rho_s$, and transport $\kappa$ extend with good reduction and Néron compatibility at $p = 43, s^2 = 8$.
+  2. **Independent second $p = 43$ verifier:** independent implementation (different language, arithmetic, coordinate order, and explicit square-root evaluation in $K_2 = \mathbb{F}_{q^{2n}}$) reproducing all line counts and all $\sigma_{h,i} \in R_8(\mathbb{F}_{43^2})$ bit-for-bit.
+  3. **Manuscript + verification bundle:** draft `papers/sym5-griffiths-all-depth/` per `papers/style-guide.md`, `notes/formal-annotation-conventions.md`, and `notes/research-reproducibility-conventions.md`, explicitly pinning/proving the tower path/transport model hypotheses, with `make check` and clean PDF build.
+  4. **Cold referee read:** fresh Astra or Fable journal-style referee report and revision pass before release.
+
+* TODO sym5-griffiths-all-depth: standalone sequel paper (Packets 01+02+03+05 + p=43 period-one detector)
+:PROPERTIES:
+:ID: org:01a25855-5d38-77e8-aa1d-a718bc285cda
+:ADDED: [2026-12-08 Tue 18:05]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
