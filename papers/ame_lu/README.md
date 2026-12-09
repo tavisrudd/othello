@@ -227,7 +227,7 @@ commands, test domains and evidence boundary.
 ## AI assistance
 
 This project was developed with extensive assistance from OpenAI Codex and
-Anthropic Claude. Under the author's direction, the systems assisted throughout
+Anthropic Claude. Under the author's direction, the systems assisted
 with proof exploration, literature research, symbolic and finite computation,
 code and formal-proof development, verification, and manuscript drafting and
 revision. The author checked the resulting arguments, computations, code, and
