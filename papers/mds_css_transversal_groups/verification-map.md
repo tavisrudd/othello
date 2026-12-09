@@ -14,8 +14,8 @@
 | Party extensions | integral `S_5` complement for the icosahedral family; nonabelian factor-set criterion | supplementary replay of all 720 permutations for each of six examples | abstract consequences unconditional after a complement is supplied |
 
 The deterministic entry point is `python3 supplement/verify.py --replay`.
-The evidence manifest pins every generator, certificate, and load-bearing
-input. The all-length headline theorem has no computational premise.
+The evidence manifest pins every generator, certificate, and input the
+certificates use. The all-length headline theorem has no computational premise.
 
 The formal boundary column refers to the closure of
 `RelativeConicArcs.Gates.MDSCSSTransversalGeometry`, audited by
