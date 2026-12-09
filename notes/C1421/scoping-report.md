@@ -310,3 +310,27 @@ so there is no discovery-track entry. Foreign-work note for the coordinator: non
 ## 10. Next step
 
 Allocate a card for gates G1–G3 (not allocated here; `go clebsch`).
+
+## Addendum: ej/tt pass (2026-12-09, coordinator)
+
+Check `checks/cm_points.py` (output `cm_points.out`, hashes `cm_points.sha256`) evaluates the two
+Sym⁵ j-maps j_root(z) = (z+27)(z+3)³/z and j_quot(z) = (z+27)(z+243)³/z³ at the special members
+(z = h², member h·s + 3c):
+
+| member | z | j_root | j_quot | reading |
+|---|---|---|---|---|
+| Fermat s ± √−3·c | −3 | 0 | −12288000 | CM by discriminants −3 and −27 |
+| Klein 9s + (4 ± √−11)c | (4 ∓ √−11)² | −32768 | −32768 | CM by −11 on both curves (3 splits in ℚ(√−11)) |
+| five-A₂ pair | −27 | 0 | 0 | Fricke fixed point, discriminant −3 |
+| z = 27 | 27 | 54000 | 54000 | Fricke fixed point, discriminant −12; member √3·s ± c, not yet identified |
+| chordal pair | 5 | 2¹⁴/5 | 488095744/125 | not a CM point |
+
+Reading (to be proved): z is a Hauptmodul of X₀(3) for the pair (root curve, quotient curve), the
+involution z ↦ 729/z is the Fricke involution (it exchanges the cusps s and c), and the special
+members of the pencil sit at CM points of small discriminant. Known in part: the Klein and Fermat
+cubic threefolds have intermediate Jacobians isogenous to E⁵ with CM by ℚ(√−11) and ℚ(√−3)
+(Adler; Roulleau). Open: whether IJ(X_z) ~ E_z⁵ for every member (the Sym⁵ papers prove it for
+their two cubics); what the z = 27 member is; whether the three Pfaffian presentations of
+Theorem A (degree-3 map ℙ¹ → ℙ¹) are the three rational sheets of the gluing packet (compare the
+branch points of the Pfaffian map with the discriminant of the rational triple). Priority: check
+Cheltsov–Shramov, *Cremona Groups and the Icosahedron* (2015) before any claim.
