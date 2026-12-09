@@ -1,0 +1,5 @@
+Fermat s+sqrt(-3)c         z=-3  j_root=0  j_quot=-12288000
+Klein 9s+(4+sqrt(-11))c    z=(4 - sqrt(11)*I)**2  j_root=-32768  j_quot=-32768
+chordal 5s+3sqrt5 c        z=5  j_root=16384/5  j_quot=488095744/125
+5A2 pair                   z=-27  j_root=0  j_quot=0
+Fricke fixed point z=27    z=27  j_root=54000  j_quot=54000
