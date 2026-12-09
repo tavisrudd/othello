@@ -2,20 +2,6 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682217-blue.svg)](https://doi.org/10.5281/zenodo.21682217) · Originally published 2026-07-29 ([10.5281/zenodo.21682218](https://doi.org/10.5281/zenodo.21682218))
 
-**Clebsch portfolio:** part of the five-paper *Clebsch: Rigidity from Sparse
-Shadows* series. Related companions include *Exact Transversal Logical Groups
-of Quantum MDS--CSS Codes* and *Balanced Cuts of
-Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*. The shared
-progression is expository: this paper is logically independent of the other
-portfolio papers.
-
-The five numbered papers are: I, *Reconstructing the Clebsch Code from Its
-Deep-Hole Syndrome Locus*; II, this paper; III, *The Clebsch Cubic: Hitchin's
-Icosahedral Double Cover and Conference-Matrix Rigidity*; IV,
-*Reconstructing \(\operatorname{PG}(2,13)\), its conic, and polarity from the
-minimum words of a binary conic code*; and V, *Chordal and Conference Cubics:
-Reconstruction and a Residual \(C_2\)-Torsor*.
-
 This directory contains the manuscript
 *Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients*.
 
@@ -67,6 +53,18 @@ and in `verification/README.md`.
 The separately distributed formal companion has the version-independent
 Zenodo concept DOI
 [`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878).
+
+## Clebsch: Rigidity from Sparse Shadows
+
+This is Paper II of the five-paper series *Clebsch: Rigidity from Sparse Shadows*. The order is expository: each paper is logically independent of the others.
+
+- **I.** [*Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus*](https://doi.org/10.5281/zenodo.21652792)
+- **II.** *Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients* (this paper)
+- **III.** [*The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity*](https://doi.org/10.5281/zenodo.21682515)
+- **IV.** [*Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code*](https://doi.org/10.5281/zenodo.21783970)
+- **V.** [*Chordal and Conference Cubics: Reconstruction and a Residual C₂-Torsor*](https://doi.org/10.5281/zenodo.21895530)
+
+Related unnumbered companions: [*Exact Transversal Logical Groups of Quantum MDS–CSS Codes*](https://doi.org/10.5281/zenodo.21766797) and [*Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*](https://doi.org/10.5281/zenodo.21766747).
 
 ## AI assistance
 

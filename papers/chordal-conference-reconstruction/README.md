@@ -33,6 +33,18 @@ Companion papers supply concrete sources for the two cubic shadows: *Reconstruct
 
 `make check` needs only the Python standard library and a Nix-pinned TeX environment. An independent Singular replay of the node count is included but not run by `make check`. The verification guide states the trust boundary of each program.
 
+## Clebsch: Rigidity from Sparse Shadows
+
+This is Paper V of the five-paper series *Clebsch: Rigidity from Sparse Shadows*. The order is expository: each paper is logically independent of the others.
+
+- **I.** [*Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus*](https://doi.org/10.5281/zenodo.21652792)
+- **II.** [*Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients*](https://doi.org/10.5281/zenodo.21682217)
+- **III.** [*The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity*](https://doi.org/10.5281/zenodo.21682515)
+- **IV.** [*Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code*](https://doi.org/10.5281/zenodo.21783970)
+- **V.** *Chordal and Conference Cubics: Reconstruction and a Residual C₂-Torsor* (this paper)
+
+Related unnumbered companions: [*Exact Transversal Logical Groups of Quantum MDS–CSS Codes*](https://doi.org/10.5281/zenodo.21766797) and [*Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*](https://doi.org/10.5281/zenodo.21766747).
+
 ## AI assistance
 
 This project was developed with extensive assistance from OpenAI Codex and
