@@ -32,7 +32,7 @@ dependence and evidence status. It assigns no quality grade.
 
 | Stable label | Statement | Proof mechanism | Computational dependence | Paper-local Lean status |
 |---|---|---|---|---|
-| `prop:rank-one-reliability-separation` | Same `M_1`, different radius-three reliability. | Printed 31-subfamily union-size table plus inclusion--exclusion; generic five-line representation and specialization. | none load-bearing. | absent |
+| `prop:rank-one-reliability-separation` | Same `M_1`, different radius-three reliability. | Printed 31-subfamily union-size table plus inclusion--exclusion; generic five-line representation and specialization. | none. | absent |
 | `thm:rghw-reliability-separation` | Equal full RGHW hierarchies, different reliability for full recovery, at every quotient rank. | Disjoint rank-one padding with forced supports and exact remaining-radius calculation. | none. | absent |
 | `prop:coefficient-presentation` | Different ambient inner-dual realizations of the same abstract nested helper pair can have different additive confinement thresholds. | Three nonzero graph-code words computed explicitly. | none. | absent |
 | `thm:projective-thresholds` | Exact simplex RGHWs, inner-dual distance, and confinement thresholds. | Count projective points outside an annihilator. | standard projective-space counts. | absent |
