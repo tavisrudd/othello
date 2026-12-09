@@ -7,7 +7,7 @@ subdirectory gathers one sequence's ready-to-paste package via symlinks into `..
 
 Sprague–Grundy values of Node-Kayles on the n-queens graph (the Non-Attacking Queens game),
 catalogued through n=13. This package **extends** it with a(14)=0, a(15)=1, a(16)=0, a(17)=2
-(new terms by Tavis Rudd). Status: ready-to-paste draft, not yet submitted.
+(new terms by Tavis Rudd). Status: live in OEIS (`%E a(14)-a(17) from Tavis Rudd, Aug 15 2026`, with a link to `tavisrudd/queens-nimbers`; checked 2026-12-08).
 
 - Priority-stamp subset can go immediately: DATA extension + b-file + `%E` credit + heap-sum
   method comment + the Jenrich `%H`.
