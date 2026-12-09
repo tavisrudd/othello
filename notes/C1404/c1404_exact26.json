@@ -1,0 +1,552 @@
+{
+ "H2": [
+  {
+   "kernel_dim": 7,
+   "minor_span_dim": 21,
+   "orbit_size": 1,
+   "powers_in_rank_le1_ideal": {
+    "y1": 2,
+    "y2": 2,
+    "y3": 2,
+    "y4": 2,
+    "y5": 2,
+    "y6": 2
+   },
+   "reduced_rows": 5,
+   "reduced_zero_cone_primes_dim_deg": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "soft_dim": 6
+  },
+  {
+   "kernel_dim": 7,
+   "minor_span_dim": 21,
+   "orbit_size": 12,
+   "powers_in_rank_le1_ideal": {
+    "y1": 2,
+    "y2": 2,
+    "y3": 2,
+    "y4": 2,
+    "y5": 2,
+    "y6": 2
+   },
+   "reduced_rows": 10,
+   "reduced_zero_cone_primes_dim_deg": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "soft_dim": 6
+  }
+ ],
+ "H3b": [
+  {
+   "minor_span_dim": 21,
+   "orbit_size": 1,
+   "powers_in_rank_le1_ideal": {
+    "y1": 2,
+    "y2": 2,
+    "y3": 2,
+    "y4": 2,
+    "y5": 2,
+    "y6": 2
+   },
+   "soft_block": "T",
+   "soft_dim": 6
+  },
+  {
+   "minor_span_dim": 21,
+   "orbit_size": 12,
+   "powers_in_rank_le1_ideal": {
+    "y1": 2,
+    "y2": 2,
+    "y3": 2,
+    "y4": 2,
+    "y5": 2,
+    "y6": 2
+   },
+   "soft_block": "S",
+   "soft_dim": 6
+  }
+ ],
+ "bundle": "c1404_exact26",
+ "flat_block_sizes": [
+  [
+   [
+    6,
+    6,
+    6
+   ],
+   10
+  ],
+  [
+   [
+    6,
+    6,
+    8
+   ],
+   10
+  ]
+ ],
+ "flat_strata": [
+  [
+   "[4, 4, 4, 5, 7, 7, 7]",
+   1
+  ],
+  [
+   "[4, 4, 5, 7, 7, 7]",
+   2
+  ],
+  [
+   "[4, 5, 7, 7, 7]",
+   3
+  ],
+  [
+   "[5, 7, 7, 7]",
+   13
+  ],
+  [
+   "[7, 7, 7]",
+   1
+  ]
+ ],
+ "flats_through_vertex": 20,
+ "hexagon_cones_through_vertex": 6,
+ "hexagon_strata": [
+  [
+   "[3, 3, 3, 7, 7, 7]",
+   1
+  ],
+  [
+   "[3, 3, 7, 7, 7]",
+   1
+  ],
+  [
+   "[3, 7, 7, 7]",
+   2
+  ],
+  [
+   "[7, 7, 7]",
+   2
+  ]
+ ],
+ "isolated_rays": 30,
+ "known_pieces_degree": 32,
+ "model_to_lib_permutation": [
+  0,
+  1,
+  17,
+  8,
+  24,
+  15,
+  5,
+  16,
+  7,
+  23,
+  14,
+  4,
+  20,
+  6,
+  22,
+  13,
+  3,
+  19,
+  10,
+  21,
+  12,
+  2,
+  18,
+  9,
+  25,
+  11
+ ],
+ "ray_orbits": [
+  {
+   "abs_gram": 14,
+   "arc_level2": {
+    "blocks": {
+     "S": {
+      "soft_dim": 0
+     },
+     "T": {
+      "independent_quadrics": 4,
+      "soft_dim": 6,
+      "zero_cone_minimal_primes_dim_deg": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    "dim_V1_cap_V2": 5,
+    "k": 5,
+    "rep": 0
+   },
+   "size": 1
+  },
+  {
+   "abs_gram": 6,
+   "arc_level2": {
+    "blocks": {
+     "S": {
+      "soft_dim": 0
+     },
+     "T": {
+      "independent_quadrics": 0,
+      "soft_dim": 2,
+      "zero_cone_minimal_primes_dim_deg": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    "dim_V1_cap_V2": 9,
+    "k": 9,
+    "rep": 1
+   },
+   "size": 12
+  },
+  {
+   "abs_gram": 10,
+   "arc_level2": {
+    "blocks": {
+     "S": {
+      "soft_dim": 0
+     },
+     "T": {
+      "independent_quadrics": 3,
+      "soft_dim": 4,
+      "zero_cone_minimal_primes_dim_deg": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    "dim_V1_cap_V2": 7,
+    "k": 7,
+    "rep": 2
+   },
+   "size": 20
+  },
+  {
+   "abs_gram": 2,
+   "arc_level2": {
+    "blocks": {
+     "S": {
+      "soft_dim": 0
+     },
+     "T": {
+      "soft_dim": 0
+     }
+    },
+    "dim_V1_cap_V2": 11,
+    "k": 11,
+    "rep": 6
+   },
+   "size": 30
+  },
+  {
+   "abs_gram": 2,
+   "arc_level2": {
+    "blocks": {
+     "S": {
+      "independent_quadrics": 1,
+      "soft_dim": 2,
+      "zero_cone_minimal_primes_dim_deg": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     "T": {
+      "independent_quadrics": 0,
+      "soft_dim": 1,
+      "zero_cone_minimal_primes_dim_deg": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    "dim_V1_cap_V2": 8,
+    "k": 8,
+    "rep": 7
+   },
+   "size": 30
+  },
+  {
+   "abs_gram": 6,
+   "arc_level2": {
+    "blocks": {
+     "S": {
+      "independent_quadrics": 0,
+      "soft_dim": 2,
+      "zero_cone_minimal_primes_dim_deg": [
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     "T": {
+      "soft_dim": 0
+     }
+    },
+    "dim_V1_cap_V2": 9,
+    "k": 9,
+    "rep": 15
+   },
+   "size": 12
+  },
+  {
+   "abs_gram": 6,
+   "arc_level2": {
+    "blocks": {
+     "S": {
+      "independent_quadrics": 0,
+      "soft_dim": 2,
+      "zero_cone_minimal_primes_dim_deg": [
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     "T": {
+      "soft_dim": 0
+     }
+    },
+    "dim_V1_cap_V2": 9,
+    "k": 9,
+    "rep": 16
+   },
+   "size": 12
+  },
+  {
+   "abs_gram": 14,
+   "arc_level2": {
+    "blocks": {
+     "S": {
+      "independent_quadrics": 8,
+      "soft_dim": 6,
+      "zero_cone_minimal_primes_dim_deg": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     "T": {
+      "soft_dim": 0
+     }
+    },
+    "dim_V1_cap_V2": 5,
+    "k": 5,
+    "rep": 33
+   },
+   "size": 12
+  }
+ ],
+ "ray_table": [
+  {
+   "abs_gram": 2,
+   "k": 8,
+   "kappa_on_arc": 4,
+   "pairs": 1950,
+   "rays_per_vertex": 30,
+   "vertex_kernel_dim": 4
+  },
+  {
+   "abs_gram": 2,
+   "k": 11,
+   "kappa_on_arc": 1,
+   "pairs": 1950,
+   "rays_per_vertex": 30,
+   "vertex_kernel_dim": 1
+  },
+  {
+   "abs_gram": 6,
+   "k": 9,
+   "kappa_on_arc": 3,
+   "pairs": 2340,
+   "rays_per_vertex": 36,
+   "vertex_kernel_dim": 3
+  },
+  {
+   "abs_gram": 10,
+   "k": 7,
+   "kappa_on_arc": 5,
+   "pairs": 1300,
+   "rays_per_vertex": 20,
+   "vertex_kernel_dim": 5
+  },
+  {
+   "abs_gram": 14,
+   "k": 5,
+   "kappa_on_arc": 7,
+   "pairs": 845,
+   "rays_per_vertex": 13,
+   "vertex_kernel_dim": 7
+  }
+ ],
+ "residual_slice": {
+  "factors_degree_multiplicity_realroots": [
+   [
+    [
+     1,
+     1,
+     1
+    ],
+    20
+   ],
+   [
+    [
+     2,
+     1,
+     0
+    ],
+    1
+   ],
+   [
+    [
+     2,
+     1,
+     2
+    ],
+    4
+   ],
+   [
+    [
+     20,
+     1,
+     8
+    ],
+    1
+   ]
+  ],
+  "slice_forms": [
+   "3*a1-2*a2+a3+5*a4-b1+4*b2-3*b3+b4+2*c1-c2+3*c3-4*c4",
+   "a1+4*a2-3*a3+a4+2*b1-b2+b3-5*b4+c1+3*c2-2*c3+c4",
+   "2*a1+a2+a3-a4+3*b1+b2-2*b3+b4-c1+c2+c3+2*c4-1"
+  ],
+  "univariate_degree": 50,
+  "vdim": 52
+ },
+ "schema_version": 1,
+ "vertex_cone_ideal_dim_degree_char0": [
+  3,
+  52
+ ],
+ "vertex_cone_ideal_dim_degree_char32003": [
+  3,
+  52
+ ],
+ "vertex_stabiliser_order": 120
+}
