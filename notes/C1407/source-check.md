@@ -46,3 +46,14 @@ exit 0. The final LaTeX passes have no warnings; both PDFs are 19 pp.
   theorem change.
 - The mirror reflog shows `origin/main` "update by push" to `417b1de`; this session did not push.
   The tag push, GitHub release and Zenodo deposit remain Tavis's.
+
+## Marvel–Strogatz–Kleinberg (added 2026-12-09)
+
+| Source | Cache key / SHA-256 | Read depth | Finding |
+|---|---|---|---|
+| Marvel, Strogatz, Kleinberg, PRL 103 no. 19 (2009) 198701, DOI 10.1103/PhysRevLett.103.198701 | `arXiv:0906.2893` / `170857a9b30441379f15dfb8e593b06507d5f6db3097f1e4cc6e0e879b22a377` | partial: abstract, opening, Eq. (1), the Paley zero-energy jammed-state construction | Computer searches found zero-energy jammed states on 6 and 10 nodes; their positive edges were Paley(5) and Paley(9). The general construction puts every edge in (n−2)/2 balanced triangles. Not shown to be the only zero-energy jammed states, so the manuscript says "give", not "are the". |
+
+Inference (ours, one line): for i≠j, (C²)_ij = C_ij(b_ij − u_ij), where b and u count the balanced and
+unbalanced triangles on edge ij. So "every edge in equally many balanced and unbalanced triangles"
+⇔ C² = (n−1)I. Their apex is negative and ours positive; switching at the apex relates the two,
+and the triangle products are switching-invariant. Suggested by Astra (ChatGPT); verified here.
