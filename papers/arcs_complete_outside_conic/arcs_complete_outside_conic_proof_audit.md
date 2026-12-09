@@ -386,7 +386,7 @@ The stable manuscript-facing modules are imported and audited by
 order-16 theorem `RelativeConicArcs.rhoC_GF16` is exposed separately by the
 certificate-package gate `RelativeConicArcs.Gates.ArcsCompleteOutsideConic`.
 No proof uses `sorry`, `admit`, a custom axiom, or
-`native_decide`. The load-bearing certificate, arithmetic, and final numerical theorems report
+`native_decide`. The certificate, arithmetic, and final numerical theorems that the main results use report
 exactly `[propext, Classical.choice, Quot.sound]`; see
 `trust/ARCS_COMPLETE_OUTSIDE_CONIC.md` and
 `trust/ARCS_COMPLETE_OUTSIDE_CONIC_ADDITIONS.md` in `finitegeom`, together with
@@ -518,8 +518,8 @@ exact \(q=16\) value; the paper proves that this route is too weak and uses
   Davydov–Faina–Marcugini–Pambianco J. Geom. 94 (2009) 31–58 (source of the exact
   \(t_2(3,q)\) table for \(q\le7\)); Hirschfeld–Storme 1998 and 2001 surveys; Hirschfeld–Thas
   FFA 2014 open problems; Farr–Lisoněk J. Geom. 85 (2006) (the \(q+3\) free-pair bound, quoted
-  secondary-only through IIG 2006). MathSciNet NOT COVERED. The "to our knowledge" qualifier is
-  load-bearing until those five are read. Smallest-size comparison (\(8,12,17\) exact for
+  secondary-only through IIG 2006). MathSciNet NOT COVERED. The "to our knowledge" qualifier
+  must stay until those five are read. Smallest-size comparison (\(8,12,17\) exact for
   \(q=3,5,7\); \(30,36\) known for \(q=11,13\)) is secondary-only through arXiv:1610.09656
   Tables 1–2. Indexing defect: zbMATH Zbl 1178.51009 links the 2009 J. Geom. paper to
   arXiv:1004.2817, which is a different paper.

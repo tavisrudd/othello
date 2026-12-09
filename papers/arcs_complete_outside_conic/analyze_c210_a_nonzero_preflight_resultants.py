@@ -63,7 +63,7 @@ simple roots of ``G1*G2a`` and nothing at infinity -- the setup the step-2(b)
 residue derivation (AS-residues of ``R1/sigma^2``) will consume.
 
 What this does NOT do: derive the branch equations themselves (the ``G1`` and
-``G2a`` residue conditions, where ``e,h0,h1`` become load-bearing); decide any
+``G2a`` residue conditions, where ``e,h0,h1`` first enter); decide any
 branch collision-forcing vs arc-legal; or touch ``H=J=0`` or the ``b=0,a!=0``
 degenerate stratum.  See the report for the ownership of those.
 """
@@ -232,7 +232,7 @@ def main() -> None:
             "order two at the simple roots of G1*G2a and nothing at infinity -- the setup the "
             "step-2(b) residue derivation consumes",
         "does_not_prove": [
-            "the branch equations of D_AS (G1 and G2a AS-residue conditions; e,h0,h1 load-bearing)",
+            "the branch equations of D_AS (G1 and G2a AS-residue conditions, in which e,h0,h1 enter)",
             "whether any D_AS branch is collision-free (arc-legal) rather than collision-forcing",
             "the reconstruction-split locus H=J=0 on a!=0",
             "the b=0,a!=0 degenerate stratum (psi=tau^2 inseparable)",
