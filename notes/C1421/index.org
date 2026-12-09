@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1421
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   2026-12-09: Paper V (chordal-conference-reconstruction) is weak as a series capstone; its pencil appears to be the nonstandard A5 pencil of six-axis-cubic-pencil / cubic-gluing-resolvent / golden-operator
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+:ID: org:01a25cdc-b3e2-7298-9231-aa58050cda3d
+:ADDED: [2026-12-09 Wed 15:11]
+:END:
+#+title: C1421 — Scope a Clebsch series endcap on the nonstandard A5 cubic pencil bridging the Clebsch series and the cubic-threefold papers
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25cdc-b3e2-7298-9231-aa57d2e105f2
+:ADDED: [2026-12-09 Wed 15:11]
+:END:
+
+Scope a Clebsch series endcap on the nonstandard A5 cubic pencil bridging the Clebsch series and the cubic-threefold papers
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25cdc-b3e2-7298-9231-aa5619870761
+:ADDED: [2026-12-09 Wed 15:11]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Scope a Clebsch series endcap on the nonstandard A5 cubic pencil bridging the Clebsch series and the cubic-threefold papers
+:PROPERTIES:
+:ID: org:01a25cdc-b3e2-7298-9231-aa558276ab4b
+:ADDED: [2026-12-09 Wed 15:11]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
