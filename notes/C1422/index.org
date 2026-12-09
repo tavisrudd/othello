@@ -70,3 +70,20 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- Gate 1 (priority reads), 2026-12-09: PASS for Theorem A. Report: =notes/C1422/gate1-priority.md=.
+  - A: stated as likely, unproved, in Ballard-Duncan-Zhang arXiv:2610.09962v1 Rem. 5.6 (smooth
+    members only); the multiplicity-two count and the degree-three map were not found. Klein,
+    Segre and six-nodal members are equivariantly Pfaffian in Tschinkel-Zhang arXiv:2409.08392v1
+    Sec. 4 and 7 (for larger groups). Both read at full text.
+  - B: split. In print: IJ ~ E^5 for every smooth member (Hartlieb arXiv:2304.03214v2 Rem. 5.8,
+    Prop. 5.7) and the CM curves of the Fermat and Klein cubics. Not found: Hauptmodul, the two
+    j-maps, Fricke exchange, parameters of the special members, the CM table. Gate 4 cites
+    Hartlieb and proves only which curve E is.
+  - C: not found; the bridge (instanton moduli birational to the intermediate Jacobian) is in
+    print (Markushevich-Tikhomirov, Iliev-Markushevich).
+  - Open gaps: MathSciNet, Google Scholar, Crossref cited-by, the Cheltsov-Shramov book at full
+    text (zbMATH review only), Adler 1978/1981. Two tensions to recheck before writing: Klein at
+    11 is "type A2" in Debarre-Laface-Roulleau versus length 11 in C1421 check 6; Hartlieb
+    Lemma 5.5 places the C3 x S5 cubic in the A5 family.
+  - No novelty-extraction pass triggered; proceed to gate 2.
