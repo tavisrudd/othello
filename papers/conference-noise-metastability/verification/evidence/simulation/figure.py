@@ -20,6 +20,23 @@ import matplotlib.pyplot as plt
 K_OVER_10G = 2.211
 RATE = 0.543  # 12 g / K
 CROSS_PRED = math.log(2) / RATE  # agreement 1/6 + (5/6) e^{-RATE u} = 7/12
+K_QMC = 122.88  # numerical value of the vertex-mass constant K (not certified)
+
+
+def outside_constant() -> float:
+    """Leading-order constant c in P(outside every core) = c eps^{1/2} (1 + o(1)).
+
+    On an arc tau -> s_a cos(tau) + i s_b sin(tau) the overlap with s_a is
+    (cos^2 tau + sin^2(tau)/25)^{1/2}, so the core m > 0.95 ends at tau_0.
+    Thirty arcs of transverse volume w(tau) = (2 pi)^4 / (96 sqrt2 sin^3 2tau),
+    speed v = sqrt(48/5), against six vertex masses K: c = (5 v / K) int w dtau.
+    """
+    tau0 = math.acos(math.sqrt((0.95**2 - 1 / 25) / (1 - 1 / 25)))
+    n = 200_000
+    t = tau0 + (np.arange(n) + 0.5) * (math.pi / 2 - 2 * tau0) / n
+    integral = float(np.sum(np.sin(2 * t) ** -3.0)) * (math.pi / 2 - 2 * tau0) / n
+    v = math.sqrt(48 / 5)
+    return 5 * v / K_QMC * (2 * math.pi) ** 4 / (96 * math.sqrt(2)) * integral
 
 
 def crossing(curve):
@@ -49,8 +66,10 @@ def main() -> None:
                 "agreement": r["agreement"],
             }
         )
+    c_out = outside_constant()
     summary = {
         "used_by_proofs": False,
+        "predicted_outside_constant_c": round(c_out, 4),
         "predicted_residence_K_over_10g": K_OVER_10G,
         "predicted_crossing_Kln2_over_12g": round(CROSS_PRED, 4),
         "predicted_agreement_u1": 1 / 6 + 5 / 6 * math.exp(-RATE),
@@ -86,35 +105,37 @@ def main() -> None:
     ax_t.set_title(r"(a) one trajectory, $\varepsilon=2.5\times10^{-3}$", fontsize=9, loc="left")
     ax_t.legend(loc="upper center", ncol=2, fontsize=7, frameon=False, markerscale=3, handletextpad=0.2)
 
-    # (b) conditioned agreement curves versus the chain prediction
+    # (b) conditioned agreement minus the chain limit
     shown = [r for r in runs if r["eps"] in (0.01, 0.0025, 0.000625, 0.0003125)]
     blues = ["#9ec5e8", "#5b9bd5", "#2e6aa8", "#0b3a6e"]
     styles = [":", "-.", "--", "-"]
-    uu = np.linspace(0, 6, 200)
-    ax_a.plot(uu, 1 / 6 + 5 / 6 * np.exp(-RATE * uu), color="#c0392b", lw=1.6, label="chain limit")
-    for r, c, ls in zip(shown, blues, styles):
+    markers = ["^", "s", "D", "o"]
+    ax_a.axhline(0, color="#c0392b", lw=1.4, label="chain limit")
+    for r, c, ls, mk in zip(shown, blues, styles, markers):
         ag = np.array(r["agreement"])
-        ax_a.plot(ag[:, 0], ag[:, 2], color=c, ls=ls, lw=1.4, label=rf"$\varepsilon={r['eps']:g}$")
-    ax_a.axhline(1 / 6, color="#888888", lw=0.8, ls=(0, (1, 2)))
+        diff = ag[:, 2] - (1 / 6 + 5 / 6 * np.exp(-RATE * ag[:, 0]))
+        ax_a.plot(
+            ag[:, 0], diff, color=c, ls=ls, lw=1.3, marker=mk, ms=3, markevery=5,
+            label=rf"$\varepsilon={r['eps']:g}$",
+        )
     ax_a.set_xlim(0, 6)
-    ax_a.set_ylim(0, 1.02)
     ax_a.set_xlabel(r"lag $u$")
-    ax_a.set_ylabel("same valley at lag $u$")
-    ax_a.set_title("(b) valley autocorrelation", fontsize=9, loc="left")
+    ax_a.set_ylabel("agreement minus chain limit")
+    ax_a.set_title("(b) approach to the chain", fontsize=9, loc="left")
     ax_a.legend(fontsize=6.5, frameon=False, loc="upper right")
 
-    # (c) mean residence time (rescaled) versus eps, with the predicted limit
+    # (c) fraction of samples outside every core versus c eps^{1/2}
     eps = np.array([r["eps"] for r in runs])
-    res = np.array([r["mean_residence_u"] for r in runs])
-    se = np.array([r["mean_residence_u_se"] for r in runs])
-    ax_r.errorbar(eps, res, yerr=2 * se, fmt="o", ms=4, color=ink, capsize=2, lw=1)
-    ax_r.axhline(K_OVER_10G, color="#c0392b", lw=1.4)
-    ax_r.text(eps.min() * 1.05, K_OVER_10G - 0.06, r"$K/(10g)$", color="#c0392b", fontsize=8, va="top")
+    out = np.array([r["outside_fraction"] for r in runs])
+    ee = np.geomspace(eps.min() / 1.3, eps.max() * 1.3, 50)
+    ax_r.plot(ee, c_out * np.sqrt(ee), color="#c0392b", lw=1.4, label=rf"$c\,\varepsilon^{{1/2}}$, $c\approx{c_out:.2f}$")
+    ax_r.plot(eps, out, "o", ms=4, color=ink, label="simulation")
     ax_r.set_xscale("log")
+    ax_r.set_yscale("log")
     ax_r.set_xlabel(r"$\varepsilon$")
-    ax_r.set_ylabel(r"mean residence, units of $\varepsilon^{-3/2}$")
-    ax_r.set_title("(c) core-to-core residence", fontsize=9, loc="left")
-    ax_r.set_ylim(min(1.9, K_OVER_10G - 0.3), max(res + 2 * se) + 0.1)
+    ax_r.set_ylabel("fraction outside every core")
+    ax_r.set_title("(c) mass outside the cores", fontsize=9, loc="left")
+    ax_r.legend(fontsize=7, frameon=False, loc="upper left")
     fig.savefig(out_pdf)
 
 

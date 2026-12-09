@@ -23,10 +23,16 @@ replica 0 at ε = 0.0025 and u ≤ 30, the nearest valley and its overlap.
 1/6 + (5/6)e^{−12gu/K}. With the non-certified quadrature values K/(10g) ≈ 2.211 and
 12g/K ≈ 0.543 this gives a mean residence of about 2.21 and a 7/12-crossing at
 K ln 2/(12g) ≈ 1.28. Residence times lie outside the theorems, which make no holding-time
-claim; they are shown as an illustration of the ε^{−3/2} scale.
+claim; they are shown as an illustration of the ε^{−3/2} scale. The stationary fraction of
+time outside the cores is c ε^{1/2}(1 + o(1)), where c = (5v/K)∫ w(τ) dτ over the arc segment
+τ₀ < τ < π/2 − τ₀ outside the cores (τ₀ = 0.3243, v = √(48/5), w the transverse Gaussian
+volume of the paper); `figure.py` computes c ≈ 2.37 from K ≈ 122.88 and writes it to
+`summary.json`.
 
 **What this does not show.** Finite ε and finite runs only; the core threshold, step size and
-run length are fixed choices; standard errors treat residences as independent. Shorter runs
+run length are fixed choices; standard errors treat residences as independent. Residence times
+depend on the sampling interval Δu: an excursion that enters a core near its edge and returns to
+the previous valley lasts of order ε^{1/2} in u and is counted as two hops only when resolved. Shorter runs
 (u = 200) at h = 0.0025 and h = 0.005 for ε = 0.01 and 0.0025 (`data/step-check/`, seed
 20261209) agree within the standard errors.
 
