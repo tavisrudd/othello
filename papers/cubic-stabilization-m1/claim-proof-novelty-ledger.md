@@ -63,8 +63,8 @@ expanded, still incomplete coverage boundary.
 | D: bounded-degree extensions of a fixed finitely generated characteristic-zero field yield finitely many geometric cubic partner classes | Written deduction from B, Orr v4, arithmetic intermediate Jacobians, finite kernels, polarization finiteness and Torelli. Original Narasimhan–Nori Theorem 1.1 is now verified from all four original scanned pages (2026-09-10 source closeout) | Credit those finiteness and Torelli inputs. This is geometric-class finiteness, not finiteness of twists or an effective bound. Earlier arithmetic-spectrum rationality criteria have a different inspected conclusion; comprehensive comparison remains open |
 
 **Published-source update:** the user has now supplied *Interpretations of
-Spectra*, and the full read closes its body-access and load-bearing passage
-comparison gaps. The triangulation below remains the method for the
+Spectra*, and the full read closes its body-access gap and the comparison gap
+for the passages the paper relies on. The triangulation below remains the method for the
 unread categorical-base-loci chapter; the optional pencil remains separate.
 
 **User-authorized triangulation (2026-09-10).** Paid chapter access is no
@@ -287,7 +287,7 @@ that every classical Hodge-theoretic obstruction fails.
   C1133 source closeout; their evaluation argument is not imported here.
 - Alexander Kuznetsov, *Derived categories of cubic and `V_14`
   threefolds*, arXiv:math/0303037v1. **Read depth: full text.** Section 2,
-  especially Theorems 2.2 and 2.17--2.18 and Remark 2.19, is load-bearing.
+  especially Theorems 2.2 and 2.17--2.18 and Remark 2.19, is the part the paper uses.
 
 ## Release-date row
 
