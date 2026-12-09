@@ -51,10 +51,15 @@ Every statement change needs claim-map re-review and a single-label digest refre
 
 Define allowed paths and acceptance evidence before implementation.
 
-* TODO conference-noise-metastability referee revision: Poincare/Markov lemmas, horn-to-tube matching, thm:general proof, notation, census appendix, methods literature
+* DONE conference-noise-metastability referee revision: Poincare/Markov lemmas, horn-to-tube matching, thm:general proof, notation, census appendix, methods literature
 :PROPERTIES:
 :ID: org:01a25b58-d600-75ff-8c4e-a9e0122d8ea9
 :ADDED: [2026-12-09 Wed 08:07]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 08:51] \\
+  Agent: opus-5.5-medium
+  Session-ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
 :END:
 
 Refine this headline into a short, concrete outcome or unit of work before

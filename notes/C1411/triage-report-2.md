@@ -32,3 +32,17 @@ Deferred to C1412:
 - Exposition: statement of main results in the introduction; remaining notation collisions
   (f, τ, κ, L, h, a/b, ρ); Sections 2–7 compressed relative to Appendix A.
 - Referee minor comments (report §5).
+
+## Closeout ej+tt pass (C1411)
+
+- ej, done: the fixed-δ strengthening (C1407's mystery #3 and C1411 item 10) is now in the
+  theorem, at no cost.
+- tt question: what would a sharp reader ask? "Does the chain describe dynamics from a point start,
+  not only the stationary process?" That is still open problem 1 (path-space, pointwise starts).
+  Landim–Marcondes–Seo is the natural route; its diffusion version is unread. Owner: C1412 item 3.
+- Not done: the referee's free eigenvalue strengthening (at least five eigenvalues near
+  (12g/K)ε^{3/2}, from semigroup convergence). Owner: C1412 item 4.
+
+Mystery ledger: (1) whether the order-six coupling is exceptional in Chen et al.'s sense (C1409);
+(2) curved ground arcs (no owner); (3) the Imtiyas–Koralov equal-scale regime (C1412 item 3).
+No other mystery remains for C1411.

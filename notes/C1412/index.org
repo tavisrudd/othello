@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1412
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Deferred items from second cold referee read, notes/C1411/triage-report-2.md (2026-12-09)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
+:ID: org:01a25b80-7bf7-77e8-9201-07fb89abc89b
+:ADDED: [2026-12-09 Wed 08:51]
+:END:
+#+title: C1412 — conference-noise-metastability round 3: thm:cap for plateau sets, general-d Markov theorem, literature, small proof gaps, intro main-results statement
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25b80-7bf7-77e8-9201-07faa8380c17
+:ADDED: [2026-12-09 Wed 08:51]
+:END:
+
+Deferred items from the second cold referee read of =conference-noise-metastability= (minor revision; report =notes/C1411/cold-referee-report-2.md=; the full deferred list is in =notes/C1411/triage-report-2.md=). Priority order:
+1. State =thm:cap= (and =thm:general= items 1–2) once, for a class of plateau sets covering balls and sheared cylinders; use the =lem:profile= construction as the upper bound; state that the cylinders are pairwise disjoint. Re-read the =thm:cap= proof first.
+2. Carry d through Lemmas A.8–A.11 and state a general-d Markov theorem (the paper now records it only as a remark).
+3. Literature: two-scale Poincaré (=lem:fibre=), real-log-canonical-threshold context (=thm:mass=; coordinate with C1404), diffusion-to-Markov-chain and noisy-Kuramoto references, the exact Michel statement. Verify every source; the referee's suggestions are from memory.
+4. Small proof gaps (referee major 6, rest) and the referee's minor comments.
+5. Exposition: a statement of main results in the introduction; notation collisions f, τ, κ, L, h, a/b, ρ.
+Every statement change needs claim-row re-review and a single-label digest refresh. A fresh cold read is required before the next release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25b80-7bf7-77e8-9201-07f95417c052
+:ADDED: [2026-12-09 Wed 08:51]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO conference-noise-metastability round 3: thm:cap for plateau sets, general-d Markov theorem, literature, small proof gaps, intro main-results statement
+:PROPERTIES:
+:ID: org:01a25b80-7bf7-77e8-9201-07f8d3f8997c
+:ADDED: [2026-12-09 Wed 08:51]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
