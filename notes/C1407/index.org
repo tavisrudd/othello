@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1407
 :LANE:     conference-networks
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   External review packet from Astra (ChatGPT), ~/Downloads/conference-noise-revision-packet.zip, 2026-12-09
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
 :ID: org:01a25b3b-f386-70ab-86c7-4e01c534f7a3
 :ADDED: [2026-12-09 Wed 07:36]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 07:38]
+  Agent: opus-5.5-medium
+  Session-ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
 :END:
 #+title: C1407 — conference-noise-metastability: triage and integrate Astra revision packet (Moessner-Chalker threshold attribution, Holmes-Cerfon/Hsu antecedents, Post-Simmer subsumption audit, T1-T7 proof polish)
 #+date: 2026-12-09
