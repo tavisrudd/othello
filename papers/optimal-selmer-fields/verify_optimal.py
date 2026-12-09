@@ -180,12 +180,22 @@ def main():
     print("PASS capacity minimization at transition sizes r>=2 through n=10:", tests, "tests")
 
     # Verify sharp periodic-depth bound m_n(r) <= (27/4) * 2^r * r^3 for all 2 <= r <= 3^6
+    expected_small = {
+        2: Fraction(27, 4),
+        3: Fraction(2, 1),
+        4: Fraction(81, 32),
+        5: Fraction(162, 125),
+        6: Fraction(3, 4),
+        7: Fraction(162, 343),
+    }
     max_ratio = Fraction(0)
     for r in range(2, 3 ** 6 + 1):
         n = 3
         while 3 ** n < r:
             n += 3
         ratio = Fraction(minimum(n, r), (2 ** r) * (r ** 3))
+        if r in expected_small:
+            assert ratio == expected_small[r], f"small ratio mismatch at r={r}: {ratio}"
         assert ratio <= Fraction(27, 4), f"bound failed at r={r}: {ratio}"
         if ratio > max_ratio:
             max_ratio = ratio

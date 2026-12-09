@@ -5,7 +5,7 @@
     "evidence": [],
     "imports": [],
     "kind": "corollary",
-    "statement_sha256": "8284cf6fa2b90b8b95044bd9be30a9c4fc42ef8d8fe7262de7fb0b44e6aa268c",
+    "statement_sha256": "8fb05c926493a4ebcf531d3fa61ae828b16a5240b3f3ef5d5e688c45d1e82395",
     "uses": [
       "thm:formula",
       "cor:rank"
@@ -17,8 +17,19 @@
     "evidence": [],
     "imports": [],
     "kind": "corollary",
-    "statement_sha256": "6eab50a67d6be1d8980c8fb8042a54d14a6c36434710ac62c3ccb70e8e089d11",
+    "statement_sha256": "e83be42f3fe47b6030083f235e20529c315a377685e0e8d75e705978426a854e",
     "uses": []
+  },
+  "cor:pair": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "22f7edc21cf5b2a7b7693b0c4b998a96c4934ad784c9f5baede3031c4af0bc07",
+    "uses": [
+      "prop:blocks"
+    ]
   },
   "cor:rank": {
     "coverage": "absent",
@@ -30,7 +41,7 @@
       "cremona-176c2"
     ],
     "kind": "corollary",
-    "statement_sha256": "279345a35fafa94da08f09210c98fdb05d150bde89f3dfc567e2b58536c31f37",
+    "statement_sha256": "e32f27561c7147f981e629b70e64359f3cd5bd362506cd3c2527b33558b3bc28",
     "uses": [
       "thm:general",
       "cor:galois",
@@ -97,16 +108,5 @@
     "kind": "theorem",
     "statement_sha256": "0adcd249d6f26f25f0025772c55585cc0e5472c42b00abbc715aae8bae54fc26",
     "uses": []
-  },
-  "thm:pair": {
-    "coverage": "absent",
-    "declarations": [],
-    "evidence": [],
-    "imports": [],
-    "kind": "corollary",
-    "statement_sha256": "63b708098bf17d3830271c442ecde0bb6e181e09b3e4f05842ff57b3b2cc1956",
-    "uses": [
-      "prop:blocks"
-    ]
   }
 }

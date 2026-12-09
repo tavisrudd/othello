@@ -48,8 +48,9 @@ unconditional. As a conditional arithmetic application to a \(3\)-isogeny
 tower of symmetric-fifth Fano cycles (where periodic realization at \(3\mid n\)
 is conditional on a finite-field detector and Galois-image input), these optima
 yield symmetric-fifth Bloch--Kato Selmer rank lower bounds \(\ge r+2\) over
-extensions \(L/\Q\) with solvable normal closure and degree
-\([L:\Q]\le\tfrac{27}{4}\,2^r r^3\) for \(r\ge2\) (sharp at \(r=2\)).
+explicit extensions \(L/\Q\) with solvable normal closure and degree
+\([L:\Q]\le\tfrac{27}{4}\,2^r r^3\) for \(r\ge2\) (the constant \(27/4\) is
+sharp for this construction, attained at \(r=2\)).
 Minimality holds for realizing invariant dimensions inside the specified
 signed-permutation representation, not for the least degree achieving a given
 rank in the entire Selmer group.
@@ -160,9 +161,10 @@ Conversely, \(J_X=C_2^{\Omega\setminus X}\rtimes H_{(X)}\) has index
 of dimension \(r_j\).
 \end{proof}
 
-\begin{corollary}[Galois fields cannot compress an irreducible layer]\label{cor:galois}\coverage{absent}
-Suppose \(H\) acts transitively on \(\Omega\) and \(L/k\) is a finite Galois
-extension. If \(U^{G_L}\ne0\), then \(P\subseteq L\) and \([L:k]\ge2^N|H|\).
+\begin{corollary}[irreducibility and Galois non-compression]\label{cor:galois}\coverage{absent}
+Suppose \(H\) acts transitively on \(\Omega\). Then \(U\) is an absolutely
+irreducible \(G\)-representation, and for any finite Galois extension \(L/k\)
+with \(U^{G_L}\ne0\) one has \(P\subseteq L\) and \([L:k]\ge2^N|H|\).
 \end{corollary}
 
 \begin{proof}
@@ -177,15 +179,19 @@ and permuted transitively by \(H\), so \(U\) is an absolutely irreducible
 \subsection{Related work and scope}
 Signed-permutation groups \(C_2^\Omega\rtimes H\) (the wreath products
 \(C_2\wr_\Omega H\)) and their orbit-stabilizer structure are classical in
-permutation-group theory. In that language, Lemma~\ref{lem:stabilizer} states
-that the base size of \(H_n\) on \(\Z/3^n\Z\) is at most \(3\) (equal to \(3\)
-for \(n\ge2\)), paralleling the sharp base-size property of \(\mathrm{PGL}_2\)
-on the projective line. We make no priority claim for general wreath-product or
-orbit-stabilizer arguments; the contribution here is the exact coordinate-field
-minimization over all (not necessarily Galois) finite extensions
-(Theorem~\ref{thm:general}), the closed capacity formula \(m_n(r)\) for the
-\(3\)-adic group \(H_n\) (Theorem~\ref{thm:formula}), and its sharp
-periodic-depth bound.
+permutation-group theory. By Frobenius reciprocity, Theorem~\ref{thm:general}
+determines the minimum index \([G:J]\) of a subgroup \(J\le G\) for which
+\(\langle\operatorname{Ind}_J^G\mathbf 1,U\rangle\ge r\). In base-size
+terminology, Lemma~\ref{lem:stabilizer} implies that the base size of \(H_n\)
+on \(\Z/3^n\Z\) is at most \(3\)---and equals \(3\) for \(n\ge2\), since any
+two points translate to \(\{0,x\}\) with stabilizer of order
+\(3^{2n-1-s_X}\ge3^{n-1}>1\)---paralleling the sharp base-size property of
+\(\mathrm{PGL}_2\) on the projective line. We make no priority claim for
+general wreath-product or orbit-stabilizer arguments; the contribution here is
+the exact coordinate-field minimization over all (not necessarily Galois)
+finite extensions (Theorem~\ref{thm:general}), the closed capacity formula
+\(m_n(r)\) for the \(3\)-adic group \(H_n\) (Theorem~\ref{thm:formula}), and
+its sharp periodic-depth bound.
 
 The arithmetic motivation comes from constructing independent classes in
 Bloch--Kato Selmer groups~\cite{BlochKato} and Griffiths groups by pulling back
@@ -415,19 +421,27 @@ a conditional realization of \(U_n\otimes\Q_7\) at depths \(n\) divisible by
 \(3\) (conditional on a computer-assisted finite-field Fano detector at
 \(p=23\) and transport-squareclass independence). Because that geometric and
 Galois-image realization is not proved in this paper, the two corollaries below
-state the representation-theoretic inputs explicitly as hypotheses. For finite
-Galois descent, note that for any finite Galois extension \(L'/L\) of number
-fields, restriction--corestriction identifies \(H^1(L,V)\) with
-\(H^1(L',V)^{\Gal(L'/L)}\) (since \([L':L]\) is invertible in \(\Q_7\)), and
-compatibility of the Bloch--Kato local conditions under finite base
-change~\cite{BlochKato} yields
-\(\Hf(L,V)=\Hf(L',V)^{\Gal(L'/L)}\), hence
+state the representation-theoretic inputs explicitly as hypotheses. For finite Galois descent, let \(L'/L\) be any finite Galois extension of
+number fields. Since \([L':L]\) is invertible in \(\Q_7\),
+restriction--corestriction identifies \(H^1(L,V)\) with
+\(H^1(L',V)^{\Gal(L'/L)}\), and the same holds locally at every place \(w\mid v\).
+For \(v\nmid7\), restriction on inertia \(H^1(I_{L_v},V)\to H^1(I_{L'_w},V)\)
+is injective by restriction--corestriction, so a class in \(H^1(L_v,V)\) is
+unramified if and only if its restriction to \(L'_w\) is unramified. For
+\(v\mid7\), \(E=176\mathrm{c}2\) has good reduction at \(7\), so \(V\) is
+crystalline at \(7\) and the same restriction--corestriction injectivity on
+\(H^1(L_v,V\otimes_{\Q_7}B_{\mathrm{cris}})\to H^1(L'_w,V\otimes_{\Q_7}B_{\mathrm{cris}})\)
+shows that a class in \(H^1(L_v,V)\) lies in \(\Hf(L_v,V)\) if and only if its
+restriction lies in \(\Hf(L'_w,V)\). Hence
+\(\Hf(L,V)=\Hf(L',V)^{\Gal(L'/L)}\) and
 \(\bigl(\varinjlim_{L'}\Hf(L',V)\bigr)^{G_L}=\Hf(L,V)\).
 
 \begin{corollary}[exact layer realization degree, conditional Selmer bound]\label{cor:rank}\coverage{absent}\uses{thm:general,cor:galois,thm:formula}\imports{fano-selmer-seeds,bloch-kato,cremona-176c2}
 Suppose at depth \(n\ge1\) that \(G_\Q\) acts on \(U_n\otimes\Q_7\) through a
-Galois extension \(P/\Q\) with full Galois group
-\(\Gal(P/\Q)\cong C_2^{\Z/3^n\Z}\rtimes H_n\) and that \(U_n\otimes\Q_7\) embeds
+Galois extension \(P/\Q\) with an isomorphism
+\(\Gal(P/\Q)\cong C_2^{\Z/3^n\Z}\rtimes H_n\) identifying \(U_n\otimes\Q_7\)
+with the standard signed-permutation representation of
+\(C_2^{\Z/3^n\Z}\rtimes H_n\), and that \(U_n\otimes\Q_7\) embeds
 \(G_\Q\)-equivariantly into \(\mathcal S_7=\varinjlim_L \Hf(L,V)\). Then for
 every \(0\le r\le3^n\) there exists a number field \(L/\Q\) with
 \[
@@ -439,13 +453,12 @@ inside the specified layer \(U_n\otimes\Q_7\).
 
 \begin{proof}
 Let \(L=L_X\) be the optimal coordinate compositum of Theorem~\ref{thm:formula},
-so \([L:\Q]=m_n(r)\) and \(\dim_{\Q_7}(U_n\otimes\Q_7)^{G_L}=r\). Because
-\(G_\Q\twoheadrightarrow C_2^{\Z/3^n\Z}\rtimes H_n\), the representation
-\(U_n\otimes\Q_7\) is irreducible and nontrivial (Corollary~\ref{cor:galois}),
-so it meets the \(2\)-dimensional trivial \(G_\Q\)-subspace of \(\Hf(\Q,V)\)
-supplied by~\cite{FanoSelmer} trivially inside \(\mathcal S_7\). Taking
-\(G_L\)-invariants and applying finite Galois descent
-\(\mathcal S_7^{G_L}=\Hf(L,V)\) gives \(\dim_{\Q_7}\Hf(L,V)\ge r+2\).
+so \([L:\Q]=m_n(r)\) and \(\dim_{\Q_7}(U_n\otimes\Q_7)^{G_L}=r\). By
+Corollary~\ref{cor:galois}, \(U_n\otimes\Q_7\) is an irreducible nontrivial
+\(G_\Q\)-representation, so it meets the \(2\)-dimensional trivial
+\(G_\Q\)-subspace of \(\Hf(\Q,V)\) supplied by~\cite{FanoSelmer} trivially
+inside \(\mathcal S_7\). Taking \(G_L\)-invariants and applying finite Galois
+descent \(\mathcal S_7^{G_L}=\Hf(L,V)\) gives \(\dim_{\Q_7}\Hf(L,V)\ge r+2\).
 Minimality for the subrepresentation \(U_n\otimes\Q_7\) is
 Theorem~\ref{thm:general}.
 \end{proof}
@@ -463,13 +476,15 @@ higher total Selmer rank over smaller fields.
 \begin{corollary}[sharp periodic-depth degree bound]\label{cor:asym}\coverage{absent}\uses{thm:formula,cor:rank}
 Suppose the hypotheses of Corollary~\ref{cor:rank} hold for every positive
 multiple \(n\) of \(3\) (the periodic return depths of the \(3\)-isogeny
-tower~\cite{Tower}). Then for every integer \(r\ge2\) there exists a finite
-extension \(L/\Q\) with solvable normal closure such that
+tower~\cite{Tower}). For every integer \(r\ge2\), let \(n\) be the least
+positive multiple of \(3\) with \(3^n\ge r\), and let \(L_X/\Q\) be the optimal
+coordinate compositum of Corollary~\ref{cor:rank}. Then \(L_X/\Q\) has solvable
+normal closure and satisfies
 \[
-[L:\Q]\le\frac{27}{4}\,2^r r^3,\qquad \dim_{\Q_7}\Hf(L,V)\ge r+2,
+[L_X:\Q]=m_n(r)\le\frac{27}{4}\,2^r r^3,\qquad \dim_{\Q_7}\Hf(L_X,V)\ge r+2,
 \]
-with equality in the degree bound if and only if \(r=2\) (where
-\([L:\Q]=216\)).
+with equality \(m_n(r)=\tfrac{27}{4}\,2^r r^3\) if and only if \(r=2\) (where
+\(m_3(2)=216\)).
 \end{corollary}
 
 \begin{proof}
@@ -488,7 +503,7 @@ If \(B=0\), then \(n+s-1\le2s+1\), so
 For \(r\ge8\), \(54r^2\le\tfrac{27}{4}r^3\) gives
 \(m_n(r)<\tfrac{27}{4}\,2^r r^3\). For \(2\le r\le7\), we have \(n=3\) and
 direct evaluation of \eqref{eq:formula} gives
-\(m_3(r)/(2^r r^3)=27/4, 2, 27/32, 81/125, 3/4, 243/686\) for
+\(m_3(r)/(2^r r^3)=27/4, 2, 81/32, 162/125, 3/4, 162/343\) for
 \(r=2,3,4,5,6,7\), respectively, attaining \(27/4\) uniquely at \(r=2\).
 
 The normal closure of \(L_X\) lies in \(P\), whose Galois group
@@ -501,7 +516,7 @@ Corollary~\ref{cor:rank} gives the rank bound.
 Proposition~\ref{prop:blocks} immediately yields an exact minimum for two
 invariant subsets under a jointly transitive permutation action.
 
-\begin{corollary}[exact degree for one dimension per block]\label{thm:pair}\coverage{absent}\uses{prop:blocks}
+\begin{corollary}[exact degree for one dimension per block]\label{cor:pair}\coverage{absent}\uses{prop:blocks}
 Let \(P/k\) be a finite Galois extension with group
 \(G=C_2^{\Omega^+\sqcup\Omega^-}\rtimes\widehat H\), where \(\Omega^+\) and
 \(\Omega^-\) are disjoint finite sets of cardinalities \(N_+\) and \(N_-\) and
@@ -530,7 +545,7 @@ by \(2^{1+1}=4\) gives the minimum \(4N_+N_-\), attained by \(F_{u^+}F_{u^-}\).
 \begin{remark}
 Because the proof of Theorem~\ref{thm:general} and Proposition~\ref{prop:blocks}
 works over any field of characteristic zero on each invariant subset,
-Corollary~\ref{thm:pair} also applies when \(U^+\) and \(U^-\) are defined over
+Corollary~\ref{cor:pair} also applies when \(U^+\) and \(U^-\) are defined over
 different characteristic-zero coefficient fields (for example \(\Q_{\ell_+}\)
 and \(\Q_{\ell_-}\) for distinct primes \(\ell_+\ne\ell_-\)). In that setting,
 the bound gives a common field over which both realizations have nonzero
@@ -566,9 +581,9 @@ closed formula \eqref{eq:formula} alongside four checks:
   dimensions: \(53,35,9,1\)). This tests Theorem~\ref{thm:general} directly
   over all subgroups rather than coordinate stabilizers alone.
 \item Across \(290\) transition-size pairs \((n,r)\) with \(r\ge2\) through
-  \(n=10\), it minimizes \(2^{r+1}3^{n+s+B-1}\) over all valid \((s,B)\) from
-  Lemma~\ref{lem:capacity} and verifies exact integer agreement with
-  \eqref{eq:formula}.
+  \(n=10\), it minimizes \(2^{r+1}3^{n+s+B-1}\) over all valid \((s,B)\) using
+  the capacity formula of Lemma~\ref{lem:capacity}, cross-checking the closed
+  form \eqref{eq:formula} against brute-force \((s,B)\)-minimization.
 \item For all \(2\le r\le729\), it checks the exact rational ratio
   \(m_n(r)/(2^r r^3)\le27/4\) of Corollary~\ref{cor:asym} (attaining \(27/4\)
   at \(r=2\)).
