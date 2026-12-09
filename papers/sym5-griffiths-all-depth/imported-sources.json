@@ -93,6 +93,18 @@
       }
     ],
     "pinpoint": "Section 1 (vanishing of projected Abel-Jacobi on algebraically trivial cycles via Hodge coniveau)",
-    "used": "Shows AJ_17 factors through Griff^3(E^5_{Qbar})_Q^{Sym^5} in Theorem thm:all-depth."
+    "used": "Shows AJ_17 factors through Griff^3(E^5_{Qbar})_Q^{Sym^5} in Lemma lem:alg-triv."
+  },
+  "optimal-fields": {
+    "citation": "OptimalFields",
+    "conventions": [
+      {
+        "aspect": "Signed-permutation representation",
+        "matched": "Applied to U_n with full signed-permutation group C_2^{3^n} rtimes H_n (Corollary cor:groups), giving the exact minimal degree m_n(r) among all finite extensions realizing dim U_n^{G_L} >= r.",
+        "requirement": "Full signed-permutation Galois representation with faithful coordinate permutation group H_n <= PGL_2(Z/3^n Z)."
+      }
+    ],
+    "pinpoint": "Theorem 3.2 (closed formula m_n(r) for minimal invariant-space field degrees)",
+    "used": "Supplies minimal-degree subfields L <= P_n with dim H^1_f(L, V_17) >= r + 1 in Corollary cor:optimal-degrees."
   }
 }
