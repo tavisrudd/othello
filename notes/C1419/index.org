@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1419
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Batch export 2026-12-09: manuscript and README changes need .#regenerate and .#verify
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+:ID: org:01a25ca1-2fc5-73a5-b826-359d950bcfd2
+:ADDED: [2026-12-09 Wed 14:06]
+:END:
+#+title: C1419 — clebsch-rigidity release chain: series README section, 'load-bearing' rewording, AI-disclosure edit, regenerate and verify through the guarded Lean/finitegeom path
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25ca1-2fc5-73a5-b826-359c0f3ccfe8
+:ADDED: [2026-12-09 Wed 14:06]
+:END:
+
+clebsch-rigidity release chain: series README section, 'load-bearing' rewording, AI-disclosure edit, regenerate and verify through the guarded Lean/finitegeom path
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25ca1-2fc5-73a5-b826-359b35e38a0a
+:ADDED: [2026-12-09 Wed 14:06]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO clebsch-rigidity release chain: series README section, 'load-bearing' rewording, AI-disclosure edit, regenerate and verify through the guarded Lean/finitegeom path
+:PROPERTIES:
+:ID: org:01a25ca1-2fc5-73a5-b826-359a664fd89e
+:ADDED: [2026-12-09 Wed 14:06]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
