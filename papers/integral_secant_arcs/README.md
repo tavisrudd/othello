@@ -1,4 +1,4 @@
-# Integral Secant Distributions and Line-Code Obstructions for Complete \((k,n)\)-Arcs
+# Integral Secant Distributions and Line-Code Obstructions for Complete (k,n)-Arcs
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22087679-blue.svg)](https://doi.org/10.5281/zenodo.22087679) · Originally published 2026-08-25 ([10.5281/zenodo.22087680](https://doi.org/10.5281/zenodo.22087680))
 
@@ -7,7 +7,7 @@
 [**Open the paper (PDF) →**](integral_secant_arcs.pdf)
 
 **Title:** *Integral Secant Distributions and Line-Code Obstructions for
-Complete \((k,n)\)-Arcs*
+Complete (k,n)-Arcs*
 
 A `(k,n)`-arc is a set of `k` points in a finite projective plane with at most
 `n` points on any line. It is complete when every external point lies on an
