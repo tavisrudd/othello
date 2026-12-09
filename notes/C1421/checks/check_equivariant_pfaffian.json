@@ -1,0 +1,21 @@
+{
+ "a_coefficients_abs": [
+  0.00054902,
+  0.00380071,
+  0.00120302,
+  0.00072416
+ ],
+ "b_coefficients_abs": [
+  0.00170822,
+  0.00274875,
+  0.00146336,
+  0.00127242
+ ],
+ "coefficient_matrix_rank": 2,
+ "common_roots_of_a_and_b": 0,
+ "dim_Hom(W, wedge2 V)": 2,
+ "map_degree": 3,
+ "max_relative_residual_of_Pf_in_pencil": 8.34e-15,
+ "schema": "c1421-equivariant-pfaffian-v1",
+ "verdict": "NONCONSTANT"
+}

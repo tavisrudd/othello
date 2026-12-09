@@ -1,0 +1,52 @@
+{
+ "order_six": {
+  "C6_two_graph_isomorphisms_to_S": 60,
+  "three_phase_extrema": {
+   "class_sizes_max": [
+    [
+     0,
+     0,
+     6
+    ],
+    [
+     0,
+     2,
+     4
+    ]
+   ],
+   "class_sizes_min": [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "count_max": 11,
+   "count_min": 10,
+   "distinct_partitions_max": 6,
+   "distinct_partitions_min": 5,
+   "max_zCz": 10,
+   "min_zCz": -11,
+   "partitions_shared": 0
+  },
+  "to_minus_S": 60
+ },
+ "oscillators_order_ten": {
+  "C10_is_half_gram_minus_3I": true,
+  "offdiagonal_gram_values": [
+   -2,
+   2
+  ],
+  "rows_of_B_are_the_ten_segre_nodes": true
+ },
+ "schema": "c1421-wider-clusters-v1",
+ "sym5_dictionary": {
+  "chordal": "h^2 = 5 (z = 5, d = z - 5 = 0, T = 729/5)",
+  "conference_c": "h = 0 (z = 0, T = inf)",
+  "eps": 1,
+  "five_A2": "h^2 = -27 (z = -27 = T, fixed by Fricke)",
+  "fricke_fixed_smooth": "h^2 = 27 (T = 27, j = 54000, CM -12)",
+  "member": "X_h = h*s + 3*eps*c_S ; pencil parameter t = 3*eps/h ; z = h^2 = 729/T ; Fricke h -> 27/h is t -> 1/(3t)",
+  "segre_s": "h = inf (z = inf, T = 0)"
+ }
+}

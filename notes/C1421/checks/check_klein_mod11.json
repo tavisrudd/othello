@@ -1,0 +1,31 @@
+{
+ "F11_singular_points": [
+  [
+   1,
+   3,
+   9,
+   5,
+   4
+  ]
+ ],
+ "hessian_rank_mod_11": [
+  3
+ ],
+ "jacobian_ideal_hilbert_function_deg5to10_mod_11": [
+  11,
+  11,
+  11,
+  11,
+  11,
+  11
+ ],
+ "jacobian_ideal_hilbert_function_deg5to10_mod_13": [
+  1,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "schema": "c1421-klein-mod11-v1"
+}
