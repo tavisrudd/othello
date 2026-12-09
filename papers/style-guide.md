@@ -107,7 +107,7 @@ required by specialists.
 - Give each navigational device one job. A conceptual overview explains why the
   argument works; a reading map identifies dependencies and safe skips; theorem
   statements give exact mathematics; a verification section records trust.
-- Before a dense load-bearing proof, tell a first-pass reader which statements
+- Before a dense proof on the main line, tell a first-pass reader which statements
   and outputs to retain and which calculations may initially be skipped. The
   skip must not hide a hypothesis, completeness argument, exceptional case, or
   change of language.
@@ -430,6 +430,10 @@ Check float placement and accessibility in the rendered PDF, not only the source
   cannot establish how an individual passage was written.
 - Avoid architectural metaphors for logical dependence. Name the theorem,
   hypothesis, computation, or inference that is actually needed.
+- Banned phrase: never write “load-bearing” or “load bearing” (nor
+  “non-load-bearing”), in papers, READMEs, verification guides, comments or
+  data fields. Say what the dependence is: “the proof of Theorem 3 uses it”,
+  “used only in Section 5”, “not used by any proof”, “illustrative only”.
 - Parentheses should clarify locally, not contain a second argument.
 - Lists should reveal parallel structure; they should not substitute for
   hierarchy.
