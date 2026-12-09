@@ -1,0 +1,4 @@
+eps 0.05 kappa [3] max res 1e-14 min gap 1.4e+10
+eps 0.3 kappa [3] max res 9e-15 min gap 6.5e+11
+eps 0.8 kappa [3] max res 6e-16 min gap 1.2e+13
+eps 1.5 kappa [3] max res 1e-14 min gap 1.9e+13
