@@ -40,7 +40,7 @@
 \newcommand{\imports}[1]{}
 \newcommand{\evidence}[1]{}
 
-\title{All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power}
+\title{All-Depth Griffiths Classes and Selmer Growth\\ in a Symmetric Fifth Power}
 \author{Tavis Rudd}
 \date{December 2026}
 
@@ -55,7 +55,7 @@ For $E = 176\mathrm{c}2$, conditional on the Fano-cycle construction, trace iden
 
 Let $E/\Q$ be the non-CM elliptic curve of conductor $176$ with Cremona label $176\mathrm{c}2$ \cite{Cremona}, given by $y^2 = x^3 - x^2 - 77x + 289$, and let $\phi_0 : E' \to E$ be the rational $3$-isogeny from $E' = 176\mathrm{c}1$.
 
-The rational Griffiths group $\Griff^3(E^5_{\Qbar})_{\Q}$ consists of homologically trivial codimension-three algebraic cycles on $E^5_{\Qbar}$ modulo algebraic equivalence. We study its symmetric-fifth summand $\Griff^3(E^5_{\Qbar})_{\Q}^{\Sym^5}$, cut out by the Koszul-signed correspondence projector $\Pi_{\Sym^5} = \frac{1}{120} \sum_{\sigma \in S_5} \operatorname{sgn}(\sigma)\, \Gamma_\sigma \circ \pi_1^{\times 5}$ selecting $\Sym^5 H^1(E) \subset H^5(E^5)$.
+The rational Griffiths group $\Griff^3(E^5_{\Qbar})_{\Q}$ consists of homologically trivial codimension-three algebraic cycles on $E^5_{\Qbar}$ modulo algebraic equivalence. We study its symmetric-fifth summand $\Griff^3(E^5_{\Qbar})_{\Q}^{\Sym^5}$, cut out by the Koszul-signed correspondence projector $\Pi_{\Sym^5} = \frac{1}{120} \sum_{\sigma \in S_5} \operatorname{sgn}(\sigma) \Gamma_\sigma \circ \pi_1^{\times 5}$ on $E^5$, which selects $\Sym^5 H^1(E) \subset H^5(E^5)$.
 
 For any prime $\ell$, write $T_\ell = \Sym^5 T_\ell(E)(-2)$ and $V_\ell = T_\ell \otimes_{\Z_\ell} \Q_\ell$ for the Tate self-dual ($V_\ell^\vee(1) \simeq V_\ell$) covariant symmetric-fifth Tate module, and $\Hf(L, V_\ell)$ for the Bloch--Kato Selmer group over a finite extension $L/\Q$. In \emph{Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve} \cite{GriffithsTower}, transporting a Fano-surface cycle along the $3$-isogeny tower of $E$ produced a subrepresentation $\Q \oplus \bigoplus_{j \ge 1} U_{3j} \hookrightarrow \Griff^3(E^5_{\Qbar})_{\Q}^{\Sym^5}$ indexed by depths divisible by $3$. Here we remove the divisibility restriction and realize every depth $n \ge 1$, conditional on the three imported inputs \textup{(H1)--(H3)} summarized in Section~\ref{sec:inputs}.
 
@@ -490,7 +490,7 @@ All fast checks run from the paper root in under $30$ seconds via \texttt{make c
 \det(1 - F^2) = \frac{39{,}214{,}998{,}329{,}283{,}082{,}944}{6{,}321{,}363{,}049},
 \]
 both with $v_{17} = 1$.
-\item \emph{Primary C/OpenMP enumerator} (\texttt{fano\_enum.c}, driven by \texttt{run\_detector\_43.py} under \texttt{verification/detector43/}): log/antilog $\F_{43^2}$ tables, polynomial-remainder resultant, square-root-free $K[\epsilon]/(\epsilon^2 - D)$ chord-slope evaluation, Jacobian EC summation. Enumerates $h_2, h_5, h_5', h_3$ at both $+s$ and $-s$; separate runs of the same binary confirm $h = 1$ at $+s$ ($3{,}300{,}507$ lines, all five sums $O$), sign-flip negation on $h_2$, and bit-for-bit reproduction of all $4$ markings $\times 5$ classes $\times 5$ coordinates of \cite{GriffithsTower} at $p = 23$.
+\item \emph{Primary C/OpenMP enumerator} (\texttt{fano\_enum.c} and \texttt{run\_detector\_43.py} in \texttt{verification/\allowbreak detector43/}): log/antilog $\F_{43^2}$ tables, polynomial-remainder resultant, square-root-free $K[\epsilon]/(\epsilon^2 - D)$ chord-slope evaluation, Jacobian EC summation. Enumerates $h_2, h_5, h_5', h_3$ at both $+s$ and $-s$; separate runs of the same binary confirm $h = 1$ at $+s$ ($3{,}300{,}507$ lines, all five sums $O$), sign-flip negation on $h_2$, and bit-for-bit reproduction of all $4$ markings $\times 5$ classes $\times 5$ coordinates of \cite{GriffithsTower} at $p = 23$.
 \item \emph{Independent Rust enumerator} (\texttt{fano\_verify\_rs.rs} under \texttt{verification/detector43/}): direct mod-$43$ arithmetic on $(a_0, a_1)$ pairs, permuted coordinates $(4, 2, 0, 3, 1)$ slicing distinct hyperplanes, $5 \times 5$ Sylvester determinant with Lagrange interpolation, literal $K[\sqrt{D}]$ evaluation asserting both $D_1, D_2$ lie on $r^2 = \Phi_s(u^2)$ and both $\rho_s(D_k)$ lie on $R_8(K_2)$, and affine EC summation across all four non-identity classes at $+s$ ($13{,}682{,}408$ fixed lines), matching \texttt{detector\_43\_results.json} bit-for-bit.
 \end{itemize}
 
