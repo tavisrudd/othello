@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1424
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1416 ej: twist by t trivializes on the double cover of X_0(3) branched at the cusps; if congruence, weight-9 form coefficients independently check the p=5 polynomial
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: e470352b-d223-43be-a3e2-f29fdf083270
+:ID: org:01a25cfc-262e-750e-bff7-07825e93a3bc
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+#+title: C1424 — Sym7 p=5 limiting twist-by-t family: modularity cross-check of the rank-7 Frobenius polynomial
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25cfc-262e-750e-bff7-07812a2d48f2
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+
+The p=5 limiting family in C1416 (FOLLOWUP §4) is S_t twisted by t: fibres
+I_1^* at 0, II at -27, I_3 at ∞; parabolic Sym^7 rank 7. The twist by t
+becomes trivial on the double cover of the Γ_0(3) Hauptmodul line branched
+at the two cusps. If that cover is a congruence modular curve, the rank-7
+polynomial P_main at 5 is predicted by weight-9 modular forms, an
+independent check. A noncongruence answer is also worth recording.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25cfc-262e-750e-bff7-07803f264834
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+
+- Allowed paths: =notes/C1424/=.
+- Tooling: PARI/GP (=mfinit=, =mfcoefs=); Ergodis has no modular-forms
+  kernels.
+- Gate: identify the index-2 subgroup of Γ_0(3) and decide congruence; if
+  congruent, compare predicted and C1416-certified traces at 5 (and at
+  further small primes for the twist-by-t family); committed bundle and
+  short report.
+
+* TODO Sym7 p=5 limiting twist-by-t family: modularity cross-check of the rank-7 Frobenius polynomial
+:PROPERTIES:
+:ID: org:01a25cfc-262e-750e-bff7-077fa910a5b3
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1425
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1416 tt: first prime where the redesigned branch and a=5 differ; gated on the a-line variation card deciding the branch is worth testing
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: e470352b-d223-43be-a3e2-f29fdf083270
+:ID: org:01a25cfc-2677-744b-b599-dba397f81f21
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+#+title: C1425 — Sym7 redesigned branch: rank-14 Frobenius polynomial at p=13 (Rust kernel)
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25cfc-2677-744b-b599-dba2e0244103
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+
+The C1416 redesigned branch a=-367470340996483/10923150590361 reduces to
+the a=5 family at 7 and 11, so only p=5 tested it independently. The next
+informative prime is 13. A rank-14 polynomial needs traces over F_{13^d} up
+to d=7 or 8 (over 6*10^7 fibres), which needs a compiled kernel.
+
+Gated on C1423: run only if C1423 finds the branch search is not ruled out,
+and only count a Tate eigenvalue at 13 as evidence if it is not forced by
+orthogonal parity.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25cfc-2677-744b-b599-dba1c2aa1c21
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+
+- Allowed paths: =notes/C1425/=.
+- Tooling: Rust kernel (rayon, clap) after reading
+  =~/src/ergodis-dev/PERFORMANCE.md=; Ergodis lacks finite-field
+  elliptic point counting. Pin to cores 0-2,4-14,16-23.
+- Gate: exact traces with an independent small-field cross-check (PARI/GP
+  for d ≤ 4), reconstructed polynomial with reciprocity sign certified,
+  committed bundle.
+
+* TODO Sym7 redesigned branch: rank-14 Frobenius polynomial at p=13 (Rust kernel)
+:PROPERTIES:
+:ID: org:01a25cfc-2677-744b-b599-dba0bc09824f
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

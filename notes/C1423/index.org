@@ -1,0 +1,68 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1423
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1416 ej/tt: the twist branch a is a rank-14 VHS (quadratic middle convolution of Sym^7 V); compute its monodromy and decide whether rational (4,4) classes can occur at special a
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: e470352b-d223-43be-a3e2-f29fdf083270
+:ID: org:01a25cfc-25e7-77a7-8f0e-bc221df558e1
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+#+title: C1423 — Sym7 twist-branch variation: monodromy of the a-line middle convolution and its Hodge locus
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25cfc-25e7-77a7-8f0e-bc2130fbb489
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+
+The C1416 Sym7 packet (=notes/C1416/intake/followup/FOLLOWUP.md=) twists the
+Γ_0(3) elliptic family S_t (j=(t+27)(t+3)^3/t) by (t-a) and studies
+M_7(a)=H^1(P^1, j_* Sym^7 V ⊗ L_{t-a}). As a varies this is the quadratic
+middle convolution MC_{-1}(Sym^7 V): a rank-14 weight-8 orthogonal VHS on the
+a-line, singular only at a ∈ {0, -27, ∞}, with Hodge numbers
+(2,2,1,1,2,1,1,2,2). FOLLOWUP §5 picks one redesigned branch by hand and
+screens it at three primes.
+
+Two questions decide whether the branch search is worth any further spend:
+1. Monodromy: compute the rank-14 tuple by Dettweiler–Reiter middle
+   convolution of the explicit Sym^7 monodromy tuple and the identity
+   component of its Zariski closure (expected SO(14)).
+2. Hodge locus: a rational class in F^4 imposes 6 conditions on a
+   1-dimensional base, so any rational (4,4) point is atypical. Decide whether
+   any structure (extra endomorphisms, CM points, degenerate Mumford–Tate)
+   forces such points, and whether the Frobenius Tate eigenvalues in the
+   packet are forced by orthogonal parity (odd-rank sectors, det = -1) and so
+   carry no evidence.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25cfc-25e7-77a7-8f0e-bc203b250e3c
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+
+- Allowed paths: =notes/C1423/=.
+- Tooling: Ergodis has no monodromy or matrix-group kernels; exact Python
+  (SymPy/integer matrices) or PARI/GP, with the reason recorded.
+- Gate: committed bundle (script, JSON certificate, SHA256SUMS, report) with
+  the monodromy tuple, local Jordan types checked against Euler
+  characteristic and FOLLOWUP §4's J(-1,7), the Zariski-closure Lie algebra
+  dimension, and a written verdict on the Hodge-locus and parity questions
+  with an explicit go/no-go for C1425.
+
+* TODO Sym7 twist-branch variation: monodromy of the a-line middle convolution and its Hodge locus
+:PROPERTIES:
+:ID: org:01a25cfc-25e7-77a7-8f0e-bc1fc0593be8
+:ADDED: [2026-12-09 Wed 15:45]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
