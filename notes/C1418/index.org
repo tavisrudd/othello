@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1418
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Cold referee read 2026-12-09 (notes/C1414/cold-referee-report.md) recommended major revision
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
 :ID: org:01a25c81-43a2-7775-8779-0a62b1598a8a
 :ADDED: [2026-12-09 Wed 13:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 14:07]
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
 :END:
 #+title: C1418 — chordal-conference-reconstruction major revision: self-contained, Segre-cubic pencil, main theorem at its true strength, upgrades
 #+date: 2026-12-09
