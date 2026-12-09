@@ -1,0 +1,70 @@
+{
+  "all_passed": true,
+  "identities": {
+    "I1_cubic_decomposition": true,
+    "I2_Phi_leading_coeff": true,
+    "I3_rho_lands_on_R_t": true,
+    "I4_conic_discriminant": true,
+    "Q0_determinant_eq_th2_m2_over_4": true
+  },
+  "nonsplit_unramified": true,
+  "p": 43,
+  "scalar_units_mod_43": {
+    "A_R8": 13,
+    "B_R8": 30,
+    "c_kappa": 2,
+    "disc_E_176c2": 39,
+    "disc_R8": 8
+  },
+  "smooth_V_s_over_F43sq_charts": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "units_in_O_mod_43": {
+    "Phi_alpha": {
+      "c0": 18,
+      "c1": 6,
+      "norm_mod_43": 36
+    },
+    "Phi_delta": {
+      "c0": 25,
+      "c1": 37,
+      "norm_mod_43": 36
+    },
+    "Phi_disc": {
+      "c0": 22,
+      "c1": 20,
+      "norm_mod_43": 36
+    },
+    "Q0_det": {
+      "c0": 32,
+      "c1": 28,
+      "norm_mod_43": 41
+    },
+    "k_scale": {
+      "c0": 16,
+      "c1": 16,
+      "norm_mod_43": 14
+    },
+    "m": {
+      "c0": 41,
+      "c1": 33,
+      "norm_mod_43": 21
+    },
+    "s_minus_1": {
+      "c0": 42,
+      "c1": 1,
+      "norm_mod_43": 36
+    },
+    "theta": {
+      "c0": 7,
+      "c1": 7,
+      "norm_mod_43": 1
+    }
+  },
+  "w_exact": "-729/11",
+  "w_mod_43": 8
+}

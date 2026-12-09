@@ -1,0 +1,254 @@
+{
+  "borel": {
+    "E_prime_counts": {
+      "7": 10,
+      "13": 18,
+      "23": 21
+    },
+    "E_counts": {
+      "7": 10,
+      "13": 18,
+      "23": 21
+    },
+    "division_polynomial_roots_mod_13": [
+      0,
+      5,
+      6,
+      12
+    ],
+    "possible_F13_minus_I_over_3": 6,
+    "conjugation_span_ranks": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "local": {
+    "root_model_counts": {
+      "9": 21,
+      "1": 21,
+      "13": 27
+    },
+    "steps": [
+      {
+        "t": 9,
+        "forward_roots": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            16
+          ]
+        ],
+        "fricke": 12,
+        "rational_points": 21,
+        "sibling_points_F529": 567,
+        "sibling_trace_F529": -37,
+        "transport_sign": 1
+      },
+      {
+        "t": 1,
+        "forward_roots": [
+          [
+            13,
+            0
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            17
+          ]
+        ],
+        "fricke": 16,
+        "rational_points": 27,
+        "sibling_points_F529": 493,
+        "sibling_trace_F529": 37,
+        "transport_sign": -1
+      },
+      {
+        "t": 13,
+        "forward_roots": [
+          [
+            9,
+            0
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            16
+          ]
+        ],
+        "fricke": 3,
+        "rational_points": 21,
+        "sibling_points_F529": 493,
+        "sibling_trace_F529": 37,
+        "transport_sign": -1
+      }
+    ]
+  },
+  "frobenius": [
+    {
+      "trace": 3,
+      "det_q2I_minus_Sym5": 211060430541646406028,
+      "v7_det": 2,
+      "nullity_mod7": 2,
+      "eigenvalues_mod7": [
+        1,
+        1,
+        2,
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "trace": -3,
+      "det_q2I_minus_Sym5": 321455022407588056068,
+      "v7_det": 0,
+      "nullity_mod7": 0,
+      "eigenvalues_mod7": [
+        3,
+        3,
+        5,
+        5,
+        6,
+        6
+      ]
+    }
+  ],
+  "path_groups": [
+    {
+      "depth": 1,
+      "paths": 3,
+      "permutations": 6,
+      "stabilizer": 2
+    },
+    {
+      "depth": 2,
+      "paths": 9,
+      "permutations": 162,
+      "stabilizer": 18
+    },
+    {
+      "depth": 3,
+      "paths": 27,
+      "permutations": 4374,
+      "stabilizer": 162
+    },
+    {
+      "depth": 4,
+      "paths": 81,
+      "permutations": 118098,
+      "stabilizer": 1458
+    }
+  ],
+  "kummer_models": [
+    {
+      "depth": 1,
+      "orbit": 3,
+      "order_of_2_mod_3n": 2,
+      "rank_of_minimum_model": 2
+    },
+    {
+      "depth": 2,
+      "orbit": 9,
+      "order_of_2_mod_3n": 6,
+      "rank_of_minimum_model": 6
+    },
+    {
+      "depth": 3,
+      "orbit": 27,
+      "order_of_2_mod_3n": 18,
+      "rank_of_minimum_model": 18
+    },
+    {
+      "depth": 4,
+      "orbit": 81,
+      "order_of_2_mod_3n": 54,
+      "rank_of_minimum_model": 54
+    },
+    {
+      "depth": 5,
+      "orbit": 243,
+      "order_of_2_mod_3n": 162,
+      "rank_of_minimum_model": 162
+    },
+    {
+      "depth": 6,
+      "orbit": 729,
+      "order_of_2_mod_3n": 486,
+      "rank_of_minimum_model": 486
+    }
+  ],
+  "tower": [
+    {
+      "depth": 3,
+      "path_field_degree": 27,
+      "normal_closure_degree": 4374,
+      "distinct_twists_lower_bound": 27,
+      "selmer_rank_lower_bound": 28,
+      "kummer_rank_lower_bound": 18,
+      "kummer_rank_upper_bound": 27
+    },
+    {
+      "depth": 6,
+      "path_field_degree": 729,
+      "normal_closure_degree": 86093442,
+      "distinct_twists_lower_bound": 756,
+      "selmer_rank_lower_bound": 757,
+      "kummer_rank_lower_bound": 504,
+      "kummer_rank_upper_bound": 756
+    },
+    {
+      "depth": 9,
+      "path_field_degree": 19683,
+      "normal_closure_degree": 1694577218886,
+      "distinct_twists_lower_bound": 20439,
+      "selmer_rank_lower_bound": 20440,
+      "kummer_rank_lower_bound": 13626,
+      "kummer_rank_upper_bound": 20439
+    },
+    {
+      "depth": 12,
+      "path_field_degree": 531441,
+      "normal_closure_degree": 33354363399333138,
+      "distinct_twists_lower_bound": 551880,
+      "selmer_rank_lower_bound": 551881,
+      "kummer_rank_lower_bound": 367920,
+      "kummer_rank_upper_bound": 551880
+    },
+    {
+      "depth": 15,
+      "path_field_degree": 14348907,
+      "normal_closure_degree": 656513934789074155254,
+      "distinct_twists_lower_bound": 14900787,
+      "selmer_rank_lower_bound": 14900788,
+      "kummer_rank_lower_bound": 9933858,
+      "kummer_rank_upper_bound": 14900787
+    },
+    {
+      "depth": 18,
+      "path_field_degree": 387420489,
+      "normal_closure_degree": 12922163778453346597864482,
+      "distinct_twists_lower_bound": 402321276,
+      "selmer_rank_lower_bound": 402321277,
+      "kummer_rank_lower_bound": 268214184,
+      "kummer_rank_upper_bound": 402321276
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "arithmetic-bundle": {
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "bash replay.sh"
+    ],
+    "role": "Exact finite-state periodic ramification certificates at 17, 43, 107 (certify_walks.py), independent midpoint-resultant cross-checks across all 60 prime-depth pairs (verify_norms.py), exact degree/rank bounds (rank_bounds.py), two-sided reverse-tower and p=653 period-20 certificates (verify_returns.py), and finite path-group/Selmer checks (verify_selmer.py)."
+  },
+  "detector43-bundle": {
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "bash replay.sh",
+      "bash replay.sh --detector-c",
+      "bash replay.sh --detector-rust"
+    ],
+    "role": "Exact period-one return and local 17-adic determinant checks (verify_local.py), two independent mod-17 tensor contractions and conjugacy expansion (verify_tensor.py, verify_raw.py), symbolic nonsplit specialization and Groebner smoothness certificate over F_{43^2} (verify_specialization_43.py, specialization_43.json), and two independent exhaustive fixed-line evaluators over F_{43^2} in C/OpenMP (fano_enum.c, run_detector_43.py, detector_43_results.json) and Rust (fano_verify_rs.rs)."
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "q": 9,
+    "weighted_coefficients": [
+      1,
+      9,
+      1
+    ],
+    "raw_coefficients": [
+      0,
+      11,
+      16,
+      1,
+      14
+    ]
+  },
+  {
+    "q": 13,
+    "weighted_coefficients": [
+      1,
+      14,
+      1
+    ],
+    "raw_coefficients": [
+      0,
+      1,
+      14,
+      3,
+      10
+    ]
+  }
+]

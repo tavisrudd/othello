@@ -1,0 +1,40 @@
+{
+  "title": "All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "Proves that for the non-CM elliptic curve E = 176c2, the symmetric-fifth Griffiths group of E^5 contains Q plus the direct sum over all depths n >= 1 of absolutely irreducible induced representations U_n of dimension 3^n with exact Galois groups C_2^{3^n} rtimes H_n, embedding via 17-adic Abel-Jacobi into Bloch-Kato Selmer groups, via all-depth finite-state Kummer ramification certificates (at 17, 43, 107) and a doubly verified period-one Fano fixed-line detector at p = 43 (ell = 17) over F_{43^2}.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Griffiths groups",
+    "elliptic curves",
+    "symmetric powers",
+    "Fano surfaces",
+    "cubic threefolds",
+    "Selmer groups",
+    "isogeny towers",
+    "Kummer theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24802771",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24886193",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24989954",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "cor:groups": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "c2ca3d2512223f9772c7ee570a1de54bcef709c8065a13aad489d297ed804994",
+    "uses": [
+      "prop:degree",
+      "thm:all-kummer"
+    ]
+  },
+  "lem:local43": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "detector43-bundle"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "544413feba1e5724c65c735982e3a0541320d3cb935ccf6da7ce47f3bfde3850",
+    "uses": []
+  },
+  "prop:degree": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arithmetic-bundle"
+    ],
+    "imports": [
+      "griffiths-tower-model"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "14e05ef424e3d7123d00009f537f4f3c1812a18aebaea6e0e775a6275ec07fa5",
+    "uses": []
+  },
+  "prop:functional43": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "detector43-bundle"
+    ],
+    "imports": [
+      "fano-selmer-trace"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "4b0840a063434e4641f4f6048c4f604dfd5deeef5b57f04f8220f86aef4e9fe9",
+    "uses": []
+  },
+  "prop:one": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "915aa1b50f9ddedc5574968f84e4748878f183413f98600065338d4fa4104699",
+    "uses": [
+      "prop:degree"
+    ]
+  },
+  "prop:return43": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "detector43-bundle"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "87ba73dd96d7fd83cf85ab9693e16aff19ea021f01472b199a9d599ca3bce7ff",
+    "uses": []
+  },
+  "prop:return653": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arithmetic-bundle"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "1d34a98da58ba93e503509bee01eddc92482f206913adfcf4ddfe99a5c240008",
+    "uses": []
+  },
+  "prop:spec43": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "detector43-bundle"
+    ],
+    "imports": [
+      "fano-selmer-trace",
+      "altman-kleiman"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "f7477cd5e5b4202de801b668e9b92c63908b843d707702464b434e03eaba73ab",
+    "uses": []
+  },
+  "prop:twosided-groups": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arithmetic-bundle"
+    ],
+    "imports": [
+      "griffiths-tower-model"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "7ce65862800581643590ed57384852044471a3f3e4ed9d590a11f58e4d595ed6",
+    "uses": []
+  },
+  "thm:all-depth": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "detector43-bundle",
+      "arithmetic-bundle"
+    ],
+    "imports": [
+      "fano-selmer-trace",
+      "griffiths-tower-model",
+      "bloch-kato",
+      "cremona-176c2"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "da35c8b3854dc5b86785bc80eea77ea928d85d5127a64c4e629955907ee2e443",
+    "uses": [
+      "thm:all-kummer",
+      "cor:groups",
+      "prop:spec43",
+      "thm:detector43",
+      "thm:amplification",
+      "thm:local-bk"
+    ]
+  },
+  "thm:all-kummer": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arithmetic-bundle"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "6a2af9283763bf8d474b29aa5e950ea6a0d9ab3c0d8981fe5e6aea39ebc222c0",
+    "uses": [
+      "prop:one"
+    ]
+  },
+  "thm:amplification": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "bloch-kato"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "7c8a6562b3751b74c5b37cdd30131311f804f85985d9a80857a0dac5bc084b1a",
+    "uses": []
+  },
+  "thm:detector43": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "detector43-bundle"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "0f38353beeff96200b38e70327defe73c63189a6ca55bc6490a3918f2b4ffff1",
+    "uses": [
+      "lem:local43",
+      "prop:spec43",
+      "prop:functional43"
+    ]
+  },
+  "thm:local-bk": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "bloch-kato"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "79cb236769f8e41fcb21993843d0eed6bfb3e6087087ccf8db935fcd93f876f0",
+    "uses": []
+  },
+  "thm:pair": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arithmetic-bundle"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "32dc19ac8f92749ba856df7c5e19dce559606a1b68d9467259c947d398c5a18d",
+    "uses": [
+      "prop:one",
+      "thm:all-kummer"
+    ]
+  },
+  "thm:twosided": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arithmetic-bundle"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "ab63de5c5f3c95238892fc6f243a8a330981accc671f554235db00b6fba47ed8",
+    "uses": [
+      "prop:one",
+      "prop:twosided-groups"
+    ]
+  }
+}
