@@ -20,3 +20,12 @@ Gates as before (disclosure identical, process grep empty, manifest files tracke
 `cf92b032a30163bcf99c4827807dd098a05f79e6002719890cb006726361d28c`. In the mirror `make check`
 exits 0 and the tree stays clean; PDFs are byte-identical; `verify` passes. Tagged `v0.11.0`. The
 summary mirror needed no change. Pushing remains Tavis's.
+
+## v0.12.0 (2026-12-09)
+
+Content: the introduction restructure (main results A–F, key idea, strategy, grouped related work),
+the abstract mentioning the general Markov limit, capacity, census and notation fixes, and the
+fourth-read fixes. Gates as before. Mirror commit `fbfaba5`, content SHA-256
+`736cdd70cf00b7d82e8c24242e31713c86cc0400d8bc636cf7fbd48503616b7a`. In the mirror `make check`
+exits 0 and the tree stays clean; PDFs are byte-identical; `verify` passes. Tagged `v0.12.0`.
+Summary mirror commit `e4e0bd7` (ABSTRACTS.md copied from the authority). Pushing remains Tavis's.
