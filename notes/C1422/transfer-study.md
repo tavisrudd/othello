@@ -278,3 +278,27 @@ owned by C1403/C1404 in `conference-networks`; X5's residue belongs to `reed-sol
 
 Fold X1 and X3 into gates 2–4 of this card (`go C1422 clebsch` continues); X2 needs a card in
 `quantum-codes` if Tavis wants it (not allocated here).
+
+## Addendum: coordinator ej/tt pass (2026-12-09)
+
+1. **Discriminant curve identified (exact, `transfer/ejtt_discriminant_curve.*`).** The Galois closure of
+   the degree-3 Pfaffian map (four simple branch values, monodromy S₃) has genus one; its quadratic
+   subcover is y² = (5t² − 9)(3t² + 1), whose j-invariant is exactly 71³/2160. The quartic is Paper V's
+   singular-member factor (5t² − 9)(3t² + 1) of t(3t² + 1)(5t² − 9). Moreover j_root(z) = 71³/2160 has
+   the rational root z = −80/3 (and j_quot the Fricke image z = −2187/80): the discriminant curve has the
+   j-invariant of the Sym⁵ root curve of the rational member z = −80/3 (t² = −27/80). Twist, and whether
+   this is structural or a coincidence of one rational point, are open.
+2. **Triviality risk, item 3.** If the [[32,5,2]]_p code implements every cubic form in its five logical
+   variables transversally (as a triorthogonal-type code would), then "every pencil member is a
+   transversal logical cubic" is a property of the code, not of the pencil. Check whether the code's
+   transversal cubics are exactly the pencil (two-dimensional, A₅-forced) or all cubics.
+3. **Known input, item 3.** The Hessian of the Segre cubic is the Barth–Nieto quintic, and its point
+   count by a weight-four level-six newform is in Hulek–Spandaw–van Geemen–van Straten (2001). Cite;
+   only the magic interpretation can be new.
+4. **Item 2 needs a precise test.** "O/2O ≅ 𝔽₄" is "2 inert in O" (discriminant ≡ 5 mod 8). The z = 27
+   prediction (only ℤ + 2O, discriminant −48, acts) is decidable from the integral Hodge structure of
+   `six-axis-cubic-pencil` at that member; do it before stating the criterion.
+5. **tt question for gate 2.** The cusps s (ten nodes) and c (six nodes) are the most singular members
+   yet are not branch values, while the chordal and five-A₂ members are. A conceptual proof of Theorem A
+   should explain this asymmetry, for example via collisions of the three A₅-invariant elliptic quintics
+   (Beauville's correspondence) at those members.
