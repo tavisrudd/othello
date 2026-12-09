@@ -283,3 +283,7 @@ any decision waiting on Tavis.
 - 2026-12-06 late: before each export, check every SHA256SUMS-listed file
   is tracked in the authority (see export-and-mirror-conventions.md); a
   worker's `.out` evidence passed the authority gate untracked (C1379).
+- 2026-12-09: "load-bearing" / "load bearing" is banned everywhere (style guide). Two AI-disclosure
+  forms are approved (standard and formal-proof; style guide); export checks accept either word
+  for word. Keep all work off CPU cores 3 and 15 (`taskset -c 0-2,4-14,16-23`). Cold reads use a
+  fresh Fable agent with a named-specialist persona and an item-by-item style-guide section.
