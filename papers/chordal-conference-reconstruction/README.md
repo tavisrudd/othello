@@ -1,4 +1,4 @@
-# Chordal and Conference Cubics: Reconstruction and a Residual C₂-Torsor
+# Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21895530-blue.svg)](https://doi.org/10.5281/zenodo.21895530) · Originally published 2026-08-12 ([10.5281/zenodo.21895531](https://doi.org/10.5281/zenodo.21895531))
 
@@ -45,7 +45,7 @@ This is Paper V of the five-paper series *Clebsch: Rigidity from Sparse Shadows*
 - **II.** [*Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients*](https://doi.org/10.5281/zenodo.21682217)
 - **III.** [*The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity*](https://doi.org/10.5281/zenodo.21682515)
 - **IV.** [*Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code*](https://doi.org/10.5281/zenodo.21783970)
-- **V.** *Chordal and Conference Cubics: Reconstruction and a Residual C₂-Torsor* (this paper)
+- **V.** *Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil* (this paper)
 
 Related unnumbered companions: [*Exact Transversal Logical Groups of Quantum MDS–CSS Codes*](https://doi.org/10.5281/zenodo.21766797) and [*Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*](https://doi.org/10.5281/zenodo.21766747).
 
@@ -60,7 +60,7 @@ material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Chordal and Conference Cubics: Reconstruction and a Residual C₂-Torsor*, December 2026, DOI
+Tavis Rudd, *Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil*, December 2026, DOI
 [10.5281/zenodo.21895530](https://doi.org/10.5281/zenodo.21895530). The repository
 is `tavisrudd/chordal-conference-reconstruction` on GitHub.
 

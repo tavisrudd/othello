@@ -306,7 +306,7 @@ Determines the exact arithmetic equation `z² = 5J₀` of Hitchin's icosahedral 
 
 ---
 
-### Chordal and Conference Cubics: Reconstruction and a Residual C₂-Torsor
+### Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil
 
 [PDF](https://github.com/tavisrudd/chordal-conference-reconstruction/blob/main/chordal_conference_reconstruction.pdf) · [Repository](https://github.com/tavisrudd/chordal-conference-reconstruction) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21895530-blue.svg)](https://doi.org/10.5281/zenodo.21895530) · Originally published 2026-08-12 ([10.5281/zenodo.21895531](https://doi.org/10.5281/zenodo.21895531))
 
