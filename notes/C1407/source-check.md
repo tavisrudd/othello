@@ -22,12 +22,11 @@ This is attribution work, not a novelty negative, so it adds no new "no predeces
   identified with D−S−M=0.
 - Bibliography entries `holmescerfon` and `hsu`, with metadata from Crossref and the arXiv API only.
 - `claim-ledger.md`: novelty column of the `thm:cap`, `thm:time` and `thm:general` rows updated.
-  **These ledger changes need Tavis's confirmation** (literature-audit conventions, "Novelty text
-  has one home").
+  Confirmed by Tavis 2026-12-09.
 
 Surfaces that repeat these verdicts: the manuscript (updated), the ledger (updated), README
 (lede updated; README body not otherwise changed), the mirror `~/src/math-papers/conference-noise-metastability`
-(not synced; still at `v0.8.0`), and any portfolio summary (not checked yet).
+(not synced; still at `v0.8.0`), and the portfolio summary `papers/summary/ABSTRACTS.md` (abstract sentence updated; `papers/summary/README.md` carries no general-theorem or priority wording for this paper).
 
 Validation: `nix develop . --command make verify verify-formal manuscript illustrated` passed with
 exit 0. The final LaTeX passes have no warnings; both PDFs are 19 pp.
