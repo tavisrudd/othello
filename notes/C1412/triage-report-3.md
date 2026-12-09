@@ -30,3 +30,27 @@ Remaining in C1412 (priority order):
    Acknowledgments ("The mathematical question answered here was not among the questions posed at
    the outset.") as process narration, and the administrative ending. The Acknowledgments are the
    author's words, so I left them unedited; your call.
+
+## Round-3 fixes applied (2026-12-09, after v0.11.0)
+
+1. Introduction restructured per the style guide's default opening sequence: main results (A)–(F)
+   stated with theorem pointers, a key-idea paragraph, a strategy of proof naming the difficulty,
+   related work split by topic, explicit positioning against Landim–Marcondes–Seo and Hsu, then the
+   six-versus-ten arithmetic and a roadmap. The abstract's general-theorem sentence now includes the
+   Markov-chain limit (main.tex, main_illustrated.tex, README lede, summary ABSTRACTS.md).
+2. Capacity: δ₁ made precise; balls proved to be plateau sets (ρ² = ηδ); 𝒩_i disjoint from the
+   profile tubes; tubular Gaussian integration justified by dominated convergence with U ≥ c|y|²;
+   a general-N pointer to `lem:tube-limit` and `lem:profile`.
+3. Census proof opens with a "Division of labour" paragraph listing the four computational inputs.
+4. Notation: the Dirac-mass δ₀ is replaced by words; N_i becomes 𝒩_i; κ in the appendix is
+   disambiguated from Section 9's κ; the vertex/junction/valley vocabulary is fixed in one
+   sentence. Labels: `eq:s8-*` → `eq:junction-*` (paper and claim map); label-only digests refreshed.
+   Not done: τ (arc parameter vs hitting time) and a (cos α in Section 9) remain overloaded.
+5. Verification section: Python ≥ 3.11 and SymPy 1.14.0, the pinned Nix TeX toolchain, the concept
+   DOI archive, and one sentence on Lean coverage (complete: `thm:graph`; fragments: `lem:comparison`,
+   `thm:bridge`, `thm:time`, `thm:markov`, `thm:six-census`).
+6. The remark after `thm:general-markov` now says correctly that part (i) is stronger than the
+   Step 5 bound.
+7. README: method items 3–5 and the verification row are updated (plateau sets, general-d Markov,
+   Appendix A lemmas, census moved to Appendix B).
+Acknowledgments left unedited (Tavis).
