@@ -1,7 +1,8 @@
 # Evidence and trust map
 
-This supplement contains three deterministic exact evidence bundles and one
-numerical diagnostic script that no proof uses. Each exact bundle has a generator
+This supplement contains three deterministic exact evidence bundles, one
+numerical diagnostic script and one illustrative simulation; no proof uses the
+last two. Each exact bundle has a generator
 (`--check` mode), a canonical sorted JSON certificate, and an independently
 written standard-library replay.
 
