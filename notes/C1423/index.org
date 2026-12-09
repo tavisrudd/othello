@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1423
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1416 ej/tt: the twist branch a is a rank-14 VHS (quadratic middle convolution of Sym^7 V); compute its monodromy and decide whether rational (4,4) classes can occur at special a
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-09 Wed 15:46]
+  Agent: opus-5.5-medium
+  Session-ID: e470352b-d223-43be-a3e2-f29fdf083270
+- Card state STARTED → DONE [2026-12-09 Wed 15:51]
+  Note: a-line variation MC_{-1}(Sym^7 V) has full O(14) monodromy; Tate screens forced by orthogonal parity (det ~ chi_{Q(sqrt a)}); rational (4,4) points atypical; p=13 is the one decisive test (C1425)
   Agent: opus-5.5-medium
   Session-ID: e470352b-d223-43be-a3e2-f29fdf083270
 :END:
@@ -59,15 +63,19 @@ Two questions decide whether the branch search is worth any further spend:
   dimension, and a written verdict on the Hodge-locus and parity questions
   with an explicit go/no-go for C1425.
 
-* TODO Sym7 twist-branch variation: monodromy of the a-line middle convolution and its Hodge locus
+* DONE Sym7 twist-branch variation: monodromy of the a-line middle convolution and its Hodge locus
 :PROPERTIES:
 :ID: org:01a25cfc-25e7-77a7-8f0e-bc1fc0593be8
 :ADDED: [2026-12-09 Wed 15:45]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 15:51] \\
+  Agent: opus-5.5-medium
+  Session-ID: e470352b-d223-43be-a3e2-f29fdf083270
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Result: [[file:2026-12-09-c1423-a-line-variation.md][2026-12-09-c1423-a-line-variation.md]].
+Monodromy of MC_{-1}(Sym^7 V) is the full O(14); the C1416 Tate screens are
+forced by orthogonal parity; rational (4,4) points are atypical. Go for C1425
+at p=13 as a one-prime falsification test. Bundle: =mc_monodromy.py=,
+=mc_monodromy.json=, =Makefile= (=make check=), =SHA256SUMS=.
