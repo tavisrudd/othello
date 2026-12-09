@@ -1,12 +1,14 @@
 # All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24990695-blue.svg)](https://doi.org/10.5281/zenodo.24990695) · Originally published 2026-12-08 ([10.5281/zenodo.24990696](https://doi.org/10.5281/zenodo.24990696))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_griffiths_all_depth.pdf) · [TeX source](sym5_griffiths_all_depth.tex) · [Verification script](replay.sh)
 
-**We prove, conditional on the Fano-cycle construction, fixed-line trace identity, and $`3`$-adic Borel-image transport model of the companion papers, that for the non-CM elliptic curve $`E = 176\mathrm{c}2`$ over $`\mathbf Q`$, the symmetric-fifth summand of the rational Griffiths group of $`E^5_{\overline{\mathbf Q}}`$ contains an explicit Galois subrepresentation $`\mathbf Q \oplus \bigoplus_{n \ge 1} U_n`$, where each $`U_n`$ is an absolutely irreducible induced representation of dimension $`3^n`$ with splitting-field Galois group $`C_2^{3^n} \rtimes H_n`$ ($`|H_n| = 2 \cdot 3^{3n-2}`$), and that the $`17`$-adic Abel–Jacobi map embeds every layer $`U_n`$ into the direct limit of Bloch–Kato Selmer groups $`\varinjlim_L H^1_f(L, \mathrm{Sym}^5 V_{17}(E)(-2))`$.**
+**We prove, conditional on the Fano-cycle construction, trace identity, and $`3`$-adic transport model of the companion papers, that the symmetric-fifth Griffiths group of $`E^5_{\overline{\mathbf Q}}`$ for $`E = 176\mathrm{c}2`$ contains $`\mathbf Q \oplus \bigoplus_{n \ge 1} U_n`$ across every depth $`n \ge 1`$.**
 
-Earlier work via the period-three return at $`p = 23`$ ($`\ell = 7`$) activated only depths divisible by $`3`$. We remove the divisibility restriction by combining all-depth finite-state Kummer ramification certificates at the ordinary primes $`17`$, $`43`$, and $`107`$ with a period-one Fano fixed-line detector at the unique admissible one-step return prime $`p = 43`$ ($`\ell = 17`$) over the nonsplit marking field 𝔽₄₃². Exhaustive C/OpenMP enumeration at both conjugate markings $`\pm s`$ (independently cross-checked in Rust at $`+s`$ across all $`13.68 \times 10^6`$ non-identity fixed lines) evaluates the normalized mod-$`17`$ graph functional to $`4 \not\equiv 0 \pmod{17}`$, and the local transport product satisfies $`a(8)b(8) \equiv 15 \equiv 12^2 \pmod{43}`$, ensuring that the returning transport quadratic extension splits completely at $`43`$ at every depth $`n \ge 1`$. We also establish opposite-parity joint Kummer independence ($`3^m + 3^n`$), joint independence at depths $`3, 6, 9, 12`$ ($`551{,}880`$ classes), and two-sided reverse-orientation squareclass rank $`2 \cdot 3^n`$ at every odd depth.
+Each $`U_n`$ is an absolutely irreducible induced representation of dimension $`3^n`$ with splitting-field Galois group $`C_2^{3^n} \rtimes H_n`$ ($`|H_n| = 2 \cdot 3^{3n-2}`$), and the 17-adic Abel–Jacobi map embeds every layer $`U_n`$ into the direct limit of Bloch–Kato Selmer groups $`\varinjlim_L H^1_f(L, \mathrm{Sym}^5 V_{17}(E)(-2))`$. Earlier work via the period-three return at $`p = 23`$ ($`\ell = 7`$) activated only depths divisible by 3. We remove the divisibility restriction by combining all-depth finite-state Kummer ramification certificates at the ordinary primes 17, 43, and 107 with a period-one Fano fixed-line detector at the unique admissible one-step return prime $`p = 43`$ ($`\ell = 17`$) over the nonsplit marking field 𝔽₄₃². Exhaustive C/OpenMP enumeration at both conjugate markings $`\pm s`$ (independently cross-checked in Rust at $`+s`$ across all $`13.68 \times 10^6`$ non-identity fixed lines) evaluates the normalized mod-17 graph functional to $`4 \not\equiv 0 \pmod{17}`$, and the local transport product satisfies $`a(8)b(8) \equiv 15 \equiv 12^2 \pmod{43}`$, ensuring that the returning transport quadratic extension splits completely at 43 at every depth $`n \ge 1`$. We also establish opposite-parity joint Kummer independence ($`3^m + 3^n`$), joint independence at depths 3, 6, 9, 12 (551,880 classes), and two-sided reverse-orientation squareclass rank $`2 \cdot 3^n`$ at every odd depth.
 
 ## Verification
 
@@ -34,6 +36,12 @@ and manuscript drafting and revision. The author checked the resulting
 arguments, computations, code, and cited sources, reviewed and edited all
 AI-assisted material, and assumes responsibility for all content. Exact
 computations used Python, C, and Rust.
+
+## Citation
+
+Tavis Rudd, *All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power*, December 2026, DOI
+[10.5281/zenodo.24990695](https://doi.org/10.5281/zenodo.24990695). The repository
+is `tavisrudd/sym5-griffiths-all-depth` on GitHub.
 
 ## License
 
