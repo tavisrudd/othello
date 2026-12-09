@@ -1,0 +1,86 @@
+{
+  "branch-cpp": {
+    "checksum_manifest": "verification/descent/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Independent C++17 enumeration over (b, d) sharing the finite-field residue tables, confirming all 7,652,570 permitted pairs and 153 residue survivors up to height 5,000,000 (descent/verify_branch.cpp, descent/results/branch_cpp.txt)."
+  },
+  "branch-sieve": {
+    "checksum_manifest": "verification/descent/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "H_1 cusp Taylor bounds at p = 3, separated branch-parity prime supports S_A and S_Q, finite-field residue tables for 5 <= p <= 101, and bounded enumeration through naive height 5,000,000 leaving only j = 0, 1728 (descent/branch_sieve.py, descent/results/branch_sieve.json)."
+  },
+  "cover-descent": {
+    "checksum_manifest": "verification/cubic-covers/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Symbolic verification of C(gamma) = 0, N(B) = Q/25, X - theta = -theta*B/A, C_e -> F_e identities, t-rationality formula, and prime ideal factorizations in Q(cuberoot(2)) (cubic-covers/cover_descent.py, cubic-covers/results/cover_descent.json)."
+  },
+  "dyadic": {
+    "checksum_manifest": "verification/cubic-covers/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Conservative dyadic 2-isogeny descent at (alpha) over -6 <= v_alpha(x) <= v_alpha(b) + 6 modulo alpha^9 giving survivor counts (2, 8) for F_1 and (2, 16) for F_delta (cubic-covers/dyadic.py, cubic-covers/results/dyadic.json)."
+  },
+  "lettermodel": {
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Quartic model F(w, X) = 0 of X_{S_3} (s_1, s_2, rho, irreducibility of F(1, X)) and irreducibility of the branch-j cubic in Corollary cor:sigma (lettermodel.gp, lettermodel.txt)."
+  },
+  "mw-certificate": {
+    "checksum_manifest": "verification/descent/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "17-prime cyclic-reduction Mordell-Weil sieve globally excluding d = 31, 93 and 23-prime sieve restricting d = 1 to 6 multiplier residue classes mod 90,552,000 (descent/verify_mw.py, descent/results/mw_certificate.json)."
+  },
+  "rank-bounds": {
+    "checksum_manifest": "verification/cubic-covers/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Conservative odd-place and real-place 2-isogeny descent on F_1 and F_delta over Q(cuberoot(2)) (cubic-covers/rank_bounds.py, cubic-covers/results/rank_bounds.json)."
+  },
+  "rank-obstructions": {
+    "checksum_manifest": "verification/descent/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "E_0 simple-component 2-descent rows at 5 and 31; mod-2 Jacobian rank witnesses certifying rank Jac(D_1)(Q) >= 2 and rank Jac(C_2)(Q) >= 3 (descent/rank_obstructions.py, descent/results/rank_obstructions.json)."
+  },
+  "row2": {
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Row 2 containments in 9.27.0.1 and 3.3.0.1 and the order-24 lift in SL_2(Z/9) (row2.g, row2.txt)."
+  },
+  "row2-gp": {
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Row 2 j-maps and the cube identity of Lemma lem:elkies (row2.gp, row2-gp.txt)."
+  },
+  "rszb3": {
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "RSZB labels, genera (two independent computations), rows 5, 6, 8, and overgroups of rows 4 and 7 (rszb3.g, rszb3.txt)."
+  },
+  "twists": {
+    "checksum_manifest": "verification/descent/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Reciprocal identities, mod-256 projective twist descent excluding even d, and E_0 torsion bound gcd(7, 10) = 1 (descent/verify_twists.py, descent/results/twists.json)."
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "cor:sigma": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "lettermodel"
+    ],
+    "imports": [
+      "exc-avoiders"
+    ],
+    "kind": "corollary",
+    "statement_sha256": "baa6a0b97a6be578bd7078ac082cf5c7b8f090202541dca879a5321d203edc2f",
+    "uses": [
+      "thm:five"
+    ]
+  },
+  "lem:cyclic-sieve": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "3a27ccce4850b276b2555d047dc175e7fa56eef25df85d0fee38b5b8a301036b",
+    "uses": []
+  },
+  "lem:elkies": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "row2-gp"
+    ],
+    "imports": [
+      "elkies-curve"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "f6aad96665b6d1863a89a8ea71c5f944ce598b000e8e15a3f8cd32d0de16001b",
+    "uses": []
+  },
+  "prop:h1-bounded": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "branch-sieve",
+      "branch-cpp"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "2167a27ab88e50bcf73de38053ef27c1c0bfd5d32c3f1d1786788b6bf69ecc0c",
+    "uses": [
+      "thm:h1-squareclass",
+      "thm:h1-denom",
+      "prop:h1-parity"
+    ]
+  },
+  "prop:h1-parity": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "branch-sieve"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "33627af23336bf00851b71ade02a4e4ea8c0213810d9d0d977db9e250e2760a9",
+    "uses": [
+      "thm:h1-squareclass"
+    ]
+  },
+  "prop:model": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "lettermodel"
+    ],
+    "imports": [
+      "exc-avoiders"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "0b61fe147e26baa9125190fa0af3b6620e5b41de775aff67b4ccb3e7df4104d8",
+    "uses": []
+  },
+  "prop:splitting": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "twists"
+    ],
+    "imports": [
+      "exc-avoiders"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "e7cd12d9fe35afade18279dc29aeb0995142cfc10b8c7ea45184b03d163589de",
+    "uses": []
+  },
+  "thm:cubic-covers": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "cover-descent"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "55c999cd2f3b71f77bc9ec5925de47daded2fe9caf99115c889343b860310e02",
+    "uses": [
+      "prop:splitting",
+      "thm:e0-rank"
+    ]
+  },
+  "thm:cubic-ranks": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "cover-descent",
+      "rank-bounds",
+      "dyadic"
+    ],
+    "imports": [
+      "silverman-descent"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "8d6addb01b8559828e620ea29d5614247e0dfd7470d3c206d6cd9dca1cbcc7f1",
+    "uses": [
+      "thm:cubic-covers"
+    ]
+  },
+  "thm:e0-rank": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "twists",
+      "rank-obstructions"
+    ],
+    "imports": [
+      "silverman-descent"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "73a772421aa9bebfa84152e2750d684003da18443f9b414e6b61231cf0a7ea68",
+    "uses": [
+      "prop:splitting"
+    ]
+  },
+  "thm:five": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "rszb3",
+      "row2",
+      "row2-gp"
+    ],
+    "imports": [
+      "exc-avoiders",
+      "rszb-isogeny",
+      "rszb-row3",
+      "rszb-row8",
+      "elkies-curve"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "f12cf5d24466e08f55c275f50fcd56bcfb52d2bb523416b216351713e6c3c8da",
+    "uses": [
+      "lem:elkies",
+      "prop:model"
+    ]
+  },
+  "thm:h1-denom": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "branch-sieve"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "dfe9a3f1132272450824a30229b980fcc6679a301b097a18384f79b5b973ca04",
+    "uses": [
+      "thm:h1-squareclass"
+    ]
+  },
+  "thm:h1-squareclass": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "exc-avoiders"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "bbceb8543fc125c372832eeca0d1a66549e7896f76868862d9bf73ad84d5a199",
+    "uses": []
+  },
+  "thm:rank-obstruction": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "rank-obstructions"
+    ],
+    "imports": [
+      "stoll-descent"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "c9e1ddf5096406fc375681d0a6f23e21f1e31cbb95c94ed684bd8d66454afe81",
+    "uses": [
+      "prop:splitting",
+      "thm:e0-rank"
+    ]
+  },
+  "thm:twist-excl": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "twists",
+      "mw-certificate"
+    ],
+    "imports": [
+      "bruin-stoll"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "2705344250078c40acbbbc0f0ee7c962a15f2d8d801cd4927b55044d8ab3166a",
+    "uses": [
+      "prop:splitting",
+      "thm:e0-rank",
+      "lem:cyclic-sieve"
+    ]
+  }
+}

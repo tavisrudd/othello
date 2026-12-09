@@ -1,0 +1,98 @@
+{
+  "bruin-stoll": {
+    "citation": "BruinStoll",
+    "conventions": [
+      {
+        "aspect": "Framing",
+        "matched": "Applied to E_0(Q) = Z with cyclic reductions P_0 mod p generating E_0(F_p) at good primes p not dividing 2*3*5*31; Lemma lem:cyclic-sieve avoids any saturation assumption on P_0.",
+        "requirement": "Finite-group Mordell-Weil sieve combining local admissibility sets via CRT across good primes."
+      }
+    ],
+    "pinpoint": "Section 2-3 (pp. 274-281)",
+    "used": "Mordell-Weil sieve framework combining local residue admissibility across primes of good reduction."
+  },
+  "elkies-curve": {
+    "citation": "Elkies",
+    "conventions": [
+      {
+        "aspect": "Model",
+        "matched": "j-map f(x) verified to match 9.27.0.1 in RSZB (row2-gp.txt); Lemma lem:elkies proves f(x) is never a nonzero rational cube.",
+        "requirement": "Unique lift G' of SL_2(F_3) to SL_2(Z/9) of order 24 with surjective determinant, defining X_9 = P^1_x."
+      }
+    ],
+    "pinpoint": "Sections 1-3 (arXiv:math/0612734v1)",
+    "used": "Uniqueness up to conjugacy of the lift G' of order 24, the explicit j-map f(x) of 9.27.0.1, and the 3-adic valuation argument excluding non-CM cubes."
+  },
+  "exc-avoiders": {
+    "citation": "Exc",
+    "conventions": [
+      {
+        "aspect": "Coordinates",
+        "matched": "Uses identical Hauptmodul h on X_0(9), w = h^3 + 9h^2 + 27h on X_0(3), J_3(w) = (w+27)(w+3)^3/w, octic P_8(h), and group Gamma = M_sib x| PGL_2(Z/9).",
+        "requirement": "Identification of the 24 sheets over j with the 12 cyclic C_9 subgroups and their two signs, and the eight maximal avoiding subgroups H_1, ..., H_8."
+      }
+    ],
+    "pinpoint": "Lemma 6.1(4), Lemma 6.2, Lemma 6.3(2), Lemma 7.1, Proposition 7.4, Theorem 7.6, Proposition 7.8",
+    "used": "Modular identification of X_0(9), the sheet curve Y: z^2 = P_8(h), the action of Gamma, and the list of eight maximal avoiding subgroups."
+  },
+  "rszb-isogeny": {
+    "citation": "RSZB",
+    "conventions": [
+      {
+        "aspect": "Action",
+        "matched": "Adjunct/transpose invariance H_r^T = J H_r J^{-1} verified in Section 2 since H_r contains scalars, so row vs column conventions agree.",
+        "requirement": "Classification of 3-adic images (generated with -1) of non-CM elliptic curves over Q with a rational 3-isogeny."
+      }
+    ],
+    "pinpoint": "Corollary 1.3.1 and repository data gl2_3adic.txt (commit 66b7084148a4da13b49e0daaa76d88d64d9e085f)",
+    "used": "The fourteen possible 3-adic images for non-CM elliptic curves over Q with a rational 3-isogeny; none lies in a conjugate of H_5, H_6, or H_8."
+  },
+  "rszb-row3": {
+    "citation": "RSZB",
+    "conventions": [
+      {
+        "aspect": "Domain",
+        "matched": "Applied to non-CM elliptic curves over Q; rational points of X_{9.54.1.1} are one cusp and CM j = 8000, -32768.",
+        "requirement": "Complete determination of X_{9.54.1.1}(Q)."
+      }
+    ],
+    "pinpoint": "Section 8.1",
+    "used": "The only rational points on X_{9.54.1.1} are a cusp and two CM points."
+  },
+  "rszb-row8": {
+    "citation": "RSZB",
+    "conventions": [
+      {
+        "aspect": "Domain",
+        "matched": "Applied to non-CM elliptic curves over Q; rational points of X_{9.108.3.1} are two CM points with j = 0.",
+        "requirement": "Complete determination of X_{9.108.3.1}(Q)."
+      }
+    ],
+    "pinpoint": "Section 8.3",
+    "used": "The only rational points on X_{9.108.3.1} are two CM points with j = 0."
+  },
+  "silverman-descent": {
+    "citation": "Silverman",
+    "conventions": [
+      {
+        "aspect": "Model",
+        "matched": "Applied to E_0 over Q via X - theta in K^*/K^{*2} (K = Q(cuberoot(2))) and to F_1, F_delta over K via standard 2-isogeny descent with index formula 2^{rank} = |alpha_E||alpha_{E'}|/4.",
+        "requirement": "Weierstrass models over number fields with characteristic zero."
+      }
+    ],
+    "pinpoint": "Chapter X, Sections 1 and 4",
+    "used": "2-descent injection E_0(Q)/2E_0(Q) -> K^*/K^{*2} and 2-isogeny descent rank upper bound on F_1(K) and F_delta(K)."
+  },
+  "stoll-descent": {
+    "citation": "Stoll",
+    "conventions": [
+      {
+        "aspect": "Model",
+        "matched": "Applied to the odd-degree genus-two model Z^2 = F(X) of C_2 at good primes 7, 13, 17 with all six X-coordinates avoiding the roots of F mod p.",
+        "requirement": "Odd-degree hyperelliptic model y^2 = f(x) over Q with evaluation homomorphism (x - T) on Jac(C)(Q)/2Jac(C)(Q)."
+      }
+    ],
+    "pinpoint": "Section 4 (pp. 253-258)",
+    "used": "X - theta evaluation homomorphism into the etale algebra modulo squares to certify 4 independent mod-2 classes in Jac(C_2)(Q)/2Jac(C_2)(Q)."
+  }
+}

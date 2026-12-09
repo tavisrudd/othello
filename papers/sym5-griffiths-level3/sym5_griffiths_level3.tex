@@ -19,6 +19,10 @@
 \DeclareMathOperator{\PGL}{PGL}
 \DeclareMathOperator{\Res}{Res}
 \DeclareMathOperator{\Jac}{Jac}
+\newcommand{\uses}[1]{}
+\newcommand{\coverage}[1]{}
+\newcommand{\imports}[1]{}
+\newcommand{\evidence}[1]{}
 \title{Three-Adic Images and the Level-Three Exceptional Curves\\ of the Symmetric-Fifth Griffiths Problem}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -99,7 +103,7 @@ its full preimage; it contains the scalars and has surjective determinant.
 Write \(X_{\widetilde H_r}\) for the corresponding modular curve, and label
 groups as in~\cite{RSZB}.
 
-\begin{theorem}\label{thm:five}
+\begin{theorem}\label{thm:five}\coverage{absent}\uses{lem:elkies,prop:model}\imports{exc-avoiders,rszb-isogeny,rszb-row3,rszb-row8,elkies-curve}\evidence{rszb3,row2,row2-gp}
 Let \(E/\Q\) be an elliptic curve without complex multiplication. Then the
 image of \(\Gal(\overline\Q/\Q)\) in \(\Gamma\) lies in no conjugate of
 \(H_2,H_3,H_5,H_6,H_8\). For \(r=4\) and \(r=7\), if it lies in a conjugate of
@@ -118,7 +122,7 @@ The group \(H_1\) maps onto \(\PGL_2(\Z/9)\), meets \(M_{\mathrm{sib}}\)
 trivially, and is maximal in \(\Gamma\).
 \end{theorem}
 
-\begin{corollary}\label{cor:sigma}
+\begin{corollary}\label{cor:sigma}\coverage{absent}\uses{thm:five}\imports{exc-avoiders}\evidence{lettermodel}
 In \cite[Proposition~7.8]{Exc} the set \(\Sigma^{(3)}\) may be taken to be the
 explicit finite part together with the \(j\)-images of the rational points of
 \(X_{H_1}\), \(X_{H_4}\) and \(X_{H_7}\), of genera \(257\), \(99\) and \(1449\). The
@@ -238,7 +242,7 @@ f(x)=\frac{3^7(x^2-1)^3(x^6+3x^5+6x^4+x^3-3x^2+12x+16)^3(2x^3+3x^2-3x-5)}{(x^3-3
 \cite[§§1--2]{Elkies}; this is also the \(j\)-map recorded for \(9.27.0.1\)
 in~\cite{RSZB}. So \(j(E)=f(x)\) with \(x\in\PP^1(\Q)\), and \(j(E)\) is a cube.
 
-\begin{lemma}[{\cite[§3]{Elkies}}]\label{lem:elkies}
+\begin{lemma}[{\cite[§3]{Elkies}}]\label{lem:elkies}\coverage{absent}\imports{elkies-curve}\evidence{row2-gp}
 For no \(x\in\PP^1(\Q)\) is \(f(x)\) a nonzero cube in \(\Q\).
 \end{lemma}
 
@@ -282,7 +286,7 @@ of \(h^3+9h^2+27h=w\) and \(u_i=\sqrt{P_8(h_i)}\). Because \(D/P_8\) is a square
 \(\Q(h_i)^\times\), so the Galois group permutes the signs of the \(u_i\) exactly
 as it permutes the sheets.
 
-\begin{proposition}\label{prop:model}
+\begin{proposition}\label{prop:model}\coverage{absent}\imports{exc-avoiders}\evidence{lettermodel}
 Let \(s_1=\sum_iP_8(h_i)\), \(s_2=\sum_{i<k}P_8(h_i)P_8(h_k)\) and
 \(\rho^2=\prod_iP_8(h_i)\). Then
 \begin{align*}
@@ -327,7 +331,7 @@ increasing with its unique real zero between \(-10\) and \(-9\), while
 \(|h+27/h|\ge\sqrt{108}>10\) for \(h\ne0\), and \(P_8(0)=3645^2\). Thus \(A(h)\)
 and \(Q(h)\) are both positive for every real \(h\).
 
-\begin{proposition}[Jacobian splitting]\label{prop:splitting}
+\begin{proposition}[Jacobian splitting]\label{prop:splitting}\coverage{absent}\imports{exc-avoiders}\evidence{twists}
 The involution \(\sigma\colon(h,z)\mapsto(27/h,729z/h^4)\) of \(Y\colon z^2=P_8(h)\)
 commutes with the hyperelliptic involution \(\iota\) and yields two smooth
 quotients of genera one and two in invariant coordinates \(u=h+27/h\),
@@ -355,7 +359,7 @@ of dimensions \(1\) and \(2\), and the sum of pullback maps gives an isogeny
 \eqref{eq:E0} is an identity of rational functions.
 \end{proof}
 
-\begin{theorem}\label{thm:e0-rank}
+\begin{theorem}\label{thm:e0-rank}\coverage{absent}\uses{prop:splitting}\imports{silverman-descent}\evidence{twists,rank-obstructions}
 The elliptic curve \(E_0\) of \eqref{eq:E0} satisfies
 \[
 E_0(\Q)_{\mathrm{tors}}=0,\qquad \operatorname{rank}E_0(\Q)=1,
@@ -436,7 +440,7 @@ for every even \(d\) (\texttt{descent/results/twists.json}), restricting to
 \(Q(27/h)=27^3Q(h)/h^6\) exchange \(d\) with \(3d\), pairing \(1\leftrightarrow3\)
 and \(31\leftrightarrow93\).
 
-\begin{lemma}[sieve using cyclic reductions]\label{lem:cyclic-sieve}
+\begin{lemma}[sieve using cyclic reductions]\label{lem:cyclic-sieve}\coverage{absent}
 Let \(E/\Q\) be an elliptic curve with \(E(\Q)\cong\Z\) and let \(P\in E(\Q)\)
 be nonzero. For any finite set of primes \(p\) of good reduction at which
 \(P\bmod p\) generates \(E(\F_p)\), let \(m_p=\#E(\F_p)\) and
@@ -452,7 +456,7 @@ hence \(\gcd(t,M)=1\), and \(n\equiv kt^{-1}\pmod M\) satisfies the claim
 without assuming \(|t|=1\).
 \end{proof}
 
-\begin{theorem}[global exclusion of \(d=31,93\)]\label{thm:twist-excl}
+\begin{theorem}[global exclusion of \(d=31,93\)]\label{thm:twist-excl}\coverage{absent}\uses{prop:splitting,thm:e0-rank,lem:cyclic-sieve}\imports{bruin-stoll}\evidence{twists,mw-certificate}
 The simultaneous equations \eqref{eq:twists} have no primitive integer solutions
 for \(d=31\) or \(d=93\). For \(d=1\), the image in \(E_0(\Q)\) of every
 solution satisfies \(R\bmod p=[n]P_0\bmod p\) simultaneously at the \(23\)
@@ -495,7 +499,7 @@ reciprocal partners are \(h=0,-9\). Moreover, classical Chabauty--Coleman cannot
 be applied directly to \(Y\), its genus-two quotient \(C_2\), or the surviving
 genus-two twist \(D_1\colon s^2=Q(h)\):
 
-\begin{theorem}[Chabauty obstructions]\label{thm:rank-obstruction}
+\begin{theorem}[Chabauty obstructions]\label{thm:rank-obstruction}\coverage{absent}\uses{prop:splitting,thm:e0-rank}\imports{stoll-descent}\evidence{rank-obstructions}
 Let \(D_1\colon s^2=Q(h)\) and let \(C_2\) be the genus-two quotient of
 Proposition~\ref{prop:splitting}. Then
 \[
@@ -549,7 +553,7 @@ Theorem~\ref{thm:e0-rank} shows that the image of \(X-\theta\) on \(E_0(\Q)\) in
 \(K^\times/K^{\times2}\) is precisely \(\{1,\delta\}\), where
 \(-\theta=\delta(2+2\alpha+\alpha^2)^2\) and \(N_{K/\Q}(\delta)=155^2\).
 
-\begin{theorem}[two-cover descent over \(K\)]\label{thm:cubic-covers}
+\begin{theorem}[two-cover descent over \(K\)]\label{thm:cubic-covers}\coverage{absent}\uses{prop:splitting,thm:e0-rank}\evidence{cover-descent}
 Let \(B(h)=h^2-\gamma h+27\). A rational \(h\) satisfies \(A(h),Q(h)\in\Q^{\times2}\)
 if and only if \(A(h)\in\Q^{\times2}\) and \(B(h)\in eK^{\times2}\) for some
 \(e\in\{1,\delta\}\), defining two smooth genus-one covers over \(K\):
@@ -585,7 +589,7 @@ and \(F_e\) is smooth because \(225e^2(25-12g^2)\) and \(10800e^2g^2\) are
 nonzero.
 \end{proof}
 
-\begin{theorem}[conservative rank upper bounds]\label{thm:cubic-ranks}
+\begin{theorem}[conservative rank upper bounds]\label{thm:cubic-ranks}\coverage{absent}\uses{thm:cubic-covers}\imports{silverman-descent}\evidence{cover-descent,rank-bounds,dyadic}
 For the elliptic curves \(F_1\) and \(F_\delta\) over \(K=\Q(\sqrt[3]{2})\) in
 \eqref{eq:Fe},
 \[
@@ -634,7 +638,7 @@ splitting field. By \cite[Lemma~6.1(4) and Lemma~7.1]{Exc}, \(\Gal(M/\Q)\) is
 the projective mod-nine image of \(E\), and the sheet splitting field is
 \(M(\sqrt{P_8(h_i)}:1\le i\le12)\).
 
-\begin{theorem}[local squareclass dichotomy]\label{thm:h1-squareclass}
+\begin{theorem}[local squareclass dichotomy]\label{thm:h1-squareclass}\coverage{absent}\imports{exc-avoiders}
 Let \(j\in\Q\) lie outside the branch locus. If the image of
 \(\Gal(\overline\Q/\Q)\) in \(\Gamma\) lies in a conjugate of \(H_1\), then for
 every root \(h_i\) of \(F_j\) with \(K_i=\Q(h_i)\),
@@ -659,7 +663,7 @@ value, some root \(h_i\) is real, so each \(K_i\) has a real embedding, and
 positivity of \(P_8\) on \(\mathbf R\) excludes \((-3)K_i^{\times2}\).
 \end{proof}
 
-\begin{theorem}[global denominator obstruction]\label{thm:h1-denom}
+\begin{theorem}[global denominator obstruction]\label{thm:h1-denom}\coverage{absent}\uses{thm:h1-squareclass}\evidence{branch-sieve}
 Let \(j=a/b\in\Q\) (\(b>0\), \(\gcd(a,b)=1\)) lie outside the branch locus and
 satisfy the squareclass condition of Theorem~\ref{thm:h1-squareclass}. Then
 \[
@@ -714,7 +718,7 @@ S_A=\{2,3,5,11,23,31\},\qquad
 S_Q=\{2,3,5,11,31,131,251,1021,81359,1733651\}.
 \]
 
-\begin{proposition}[separated branch-parity supports]\label{prop:h1-parity}
+\begin{proposition}[separated branch-parity supports]\label{prop:h1-parity}\coverage{absent}\uses{thm:h1-squareclass}\evidence{branch-sieve}
 Under the hypotheses of Theorem~\ref{thm:h1-denom},
 \(v_p(a+12288000b)\equiv0\pmod2\) for every prime \(p\notin S_A\), and
 \(v_p(B_3(a,b))\equiv0\pmod2\) for every prime \(p\notin S_Q\).
@@ -736,7 +740,7 @@ even. Multiplying over the distinct characteristic-zero branch values gives both
 claims.
 \end{proof}
 
-\begin{proposition}[bounded exclusion for \(H_1\)]\label{prop:h1-bounded}
+\begin{proposition}[bounded exclusion for \(H_1\)]\label{prop:h1-bounded}\coverage{absent}\uses{thm:h1-squareclass,thm:h1-denom,prop:h1-parity}\evidence{branch-sieve,branch-cpp}
 No rational number \(j=a/b\) (\(\gcd(a,b)=1\), \(b>0\)) of naive height
 \(\max(|a|,b)\le5\,000\,000\) outside the branch locus satisfies
 Theorems~\ref{thm:h1-squareclass}--\ref{thm:h1-denom} and
