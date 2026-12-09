@@ -7,26 +7,26 @@
 The rational twist in Hitchin's double cover of the projective space of
 harmonic cubics is a discriminant rather than a fitted constant: the two
 conjugate Clebsch charts meet in a nonsplit two-branch singularity whose
-residue-field pinching has square class \([5]\).  A paper-local
+residue-field pinching has square class [5].  A paper-local
 ramification-cycle calculation identifies Hitchin's real sextic boundary as
 the reduced branch divisor, and the cover's function field is
-\(\mathbb Q(\mathbf P(H))(\sqrt{5J_0})\).  The fibre over \([xyz]\) evaluates
+ℚ(𝐏(H))(√(5J₀)).  The fibre over [xyz] evaluates
 that class; after fixing the marking datum, its two deck choices correspond to
-the marked conference pairs \((C,Z)\) and \((-C,-Z)\), where \(C^2=5I\).
+the marked conference pairs (C, Z) and (−C, −Z), where C² = 5I.
 
 The resulting signed triangle-product cubic is simultaneously the diagonal
 of the middle exterior power, a commutator Pfaffian, and an oriented
 spectral-block determinant.  For a real symmetric zero-diagonal matrix with
 nonzero off-diagonal entries, nonzero proportionality of its commutator
-Pfaffian to its triangle cubic forces \(n=6\) and \(A^2=\lambda I\); in the
+Pfaffian to its triangle cubic forces n = 6 and A² = λI; in the
 equal-modulus case this identifies the pentagon conference class.  Its outer
 translates are Joubert coordinates on the Segre cubic, while centered squares
-give the Segre--Igusa polar map.  For every symmetric conference matrix the
+give the Segre–Igusa polar map.  For every symmetric conference matrix the
 balanced exchange spectrum is the squared singular spectrum of its cut block,
 and cut-independence singles out order six.  Independently of this order-six
 model, the single bit recording whether each four-set is aligned reconstructs
 every two-graph from seven vertices onward up to complement, and seven is
-sharp.  For conference matrices, the determinant-\((-3)\) four-blocks
+sharp.  For conference matrices, the determinant-(−3) four-blocks
 therefore recover the signing up to switching and global negation.  With the
 same marking, the Petersen eigenspace embeds as the Clebsch four-space in
 degree-six zonal harmonics.
@@ -59,9 +59,9 @@ Check the manuscript and complete trust surface:
 python3 verification/verify_release.py
 ```
 
-The mod-\(11\) assertion concerns the displayed incidence fibre over \([xyz]\) and its
+The mod-11 assertion concerns the displayed incidence fibre over [xyz] and its
 integral exchanger.  It does not assert that the full geometric incidence
-comparison has good reduction at \(11\).
+comparison has good reduction at 11.
 
 ## Clebsch: Rigidity from Sparse Shadows
 
