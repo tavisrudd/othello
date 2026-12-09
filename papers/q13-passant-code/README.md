@@ -39,8 +39,9 @@ build uses a Nix-pinned TeX environment.
 
 ## Verification surface
 
-The proof is human and structural.  Exact theta and moment certificates replace
-the earlier weight-eight subset and weight-ten syndrome searches.  Everything
+The proof is human and structural.  The weight-eight and weight-ten bounds used
+by the proof come from exact theta and moment certificates; the weight-eight
+subset and weight-ten syndrome searches are kept as independent replays.  Everything
 under `verification/` checks those certificates together with the minimum
 layer, pair-only reconstruction, homogeneous geometry, the ambient plane, and
 the hidden field; `verification/README.md` describes each program and states
