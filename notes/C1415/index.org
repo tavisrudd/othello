@@ -117,3 +117,20 @@ literature-audit check per
 [[file:../literature-audit-conventions.md][notes/literature-audit-conventions.md]]
 on the thermal correlation reconstruction theorem against inverse Ising/XY
 literature, and decide whether to open a dedicated short-note card.
+
+Notes (2026-12-09): report =notes/C1415/2026-12-09-strogatz-triage.md=.
+- MSK (2009) Paley order-6/10 jammed-state attribution verified from the arXiv text.
+- Thermal inverse-inference note: no-go. It is a symmetry special case; the
+  precision-matrix / mean-field inverse is already exact when C^2=(n-1)I.
+  Kept as a possible remark only.
+- Structural-balance linearization note: no-go as proposed. Pre-empted by
+  Kulakowski et al. 2005 and Cisneros-Velarde et al. 2021 (Thm 4.4, Lemma 4.1,
+  Lemma 5.4). The extraction pass proposes card P-A (universal spectrum at
+  regular-two-graph equilibria; cheap test passed at n=16). Not allocated.
+- P1 remarks: chordal gets an optional one-clause MSK attribution, best applied
+  in C1414's pass; clebsch-passages, cut-spectra, m0n, recovery and the others
+  are no-go.
+- No packet script promoted. Triage check bundle =c1415_cheap_checks.{py,json,sha256}=
+  replays OK.
+- Order-26: hand note 02 to C1414. C1403 duplicates C1404 (suggest merge).
+  GKZ20 is NOT COVERED at full text, and C1414's packet cites it circularly.

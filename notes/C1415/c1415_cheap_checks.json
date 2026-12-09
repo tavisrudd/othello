@@ -1,0 +1,155 @@
+{
+ "etf_projected": {
+  "conference10": {
+   "scaled_spectrum": [
+    [
+     -6.0,
+     5
+    ],
+    [
+     -4.472136,
+     9
+    ],
+    [
+     0.0,
+     17
+    ],
+    [
+     4.472136,
+     9
+    ],
+    [
+     6.0,
+     5
+    ]
+   ],
+   "seidel_eigenvalues": [
+    -3.0,
+    3.0
+   ]
+  },
+  "conference6": {
+   "scaled_spectrum": [
+    [
+     -3.464102,
+     5
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     3.464102,
+     5
+    ]
+   ],
+   "seidel_eigenvalues": [
+    -2.236068,
+    2.236068
+   ]
+  },
+  "regular_two_graph16": {
+   "scaled_spectrum": [
+    [
+     -8.0,
+     5
+    ],
+    [
+     -6.744563,
+     15
+    ],
+    [
+     0.0,
+     45
+    ],
+    [
+     4.0,
+     1
+    ],
+    [
+     4.744563,
+     15
+    ],
+    [
+     8.0,
+     39
+    ]
+   ],
+   "seidel_eigenvalues": [
+    -5.0,
+    3.0
+   ]
+  }
+ },
+ "jac_conference": {
+  "10": {
+   "matches_packet_formula": true,
+   "spectrum": [
+    [
+     -6.0,
+     5
+    ],
+    [
+     -4.472136,
+     9
+    ],
+    [
+     0.0,
+     17
+    ],
+    [
+     4.472136,
+     9
+    ],
+    [
+     6.0,
+     5
+    ]
+   ]
+  },
+  "6": {
+   "matches_packet_formula": true,
+   "spectrum": [
+    [
+     -3.464102,
+     5
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     3.464102,
+     5
+    ]
+   ]
+  }
+ },
+ "schema": "c1415-cheap-checks/1",
+ "thermal_n6": {
+  "betas": [
+   {
+    "R_equals_I_plus_alpha_C": true,
+    "alpha": 0.049466,
+    "alpha_positive": true,
+    "beta": 0.1,
+    "precision_offdiag_sign_is_minus_C": true
+   },
+   {
+    "R_equals_I_plus_alpha_C": true,
+    "alpha": 0.239143,
+    "alpha_positive": true,
+    "beta": 0.7,
+    "precision_offdiag_sign_is_minus_C": true
+   },
+   {
+    "R_equals_I_plus_alpha_C": true,
+    "alpha": 0.308538,
+    "alpha_positive": true,
+    "beta": 2.0,
+    "precision_offdiag_sign_is_minus_C": true
+   }
+  ],
+  "grid_configs": 1024
+ }
+}
