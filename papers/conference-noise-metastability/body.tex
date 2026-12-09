@@ -275,11 +275,27 @@ Fix a smooth perturbation $V$ on the torus and consider the diffusion $L_{\varep
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-By hypothesis~(a), $U_{{\rm eff},i}$ and $\nabla U_{{\rm eff},i}$ vanish on the whole lines $\mathcal L_i$ near the origin, so the proof of Lemma~\ref{lem:comparison} applies with relative error $O(|x|)$: $|U_{{\rm eff},i}(x)-q_i(x)|\le C|x|^3\operatorname{dist}(x,\mathcal L_i)^2\le C'|x|q_i(x)$. In dimension $d$, the polar radial integral of $e^{-q_i(x)}$ is proportional to $q_i(\omega)^{-d/4}$. Near a zero direction on $S^{d-1}$, the angular integrability condition is
+Fix a vertex $i$, drop the index, and use orthogonal vertex coordinates $(x,y)\in\R^d\times\R^f$ with $y$ the fast variables, $y(x)$ the local fast minimizer and $U_{\rm eff}(x)=U(x+y(x))$.
+
+\emph{Step 1: local structure of the zero set.} Because $q$ is homogeneous of degree four, vanishes exactly on $\mathcal L$, and has spherical Hessian positive definite at each zero direction, compactness of $S^{d-1}$ gives $c>0$ with $q(x)\ge c\,|x|^2\operatorname{dist}(x,\mathcal L)^2$. By hypothesis~(a), $U_{\rm eff}$ and $\nabla U_{\rm eff}$ vanish on $\mathcal L$ near $0$; by hypothesis~(b), $D^2(U_{\rm eff}-q)=O(|x|^3)$. Taylor expansion in the direction normal to the nearest line therefore gives the analogue of Lemma~\ref{lem:comparison},
 \[
- \int_0^c r^{d-2-d/2}\dd r<\infty\quad\Longleftrightarrow\quad d>2.
+ |U_{\rm eff}(x)-q(x)|\le C|x|^3\operatorname{dist}(x,\mathcal L)^2\le C'|x|\,q(x)\qquad(|x|\le\delta_0).
 \]
-Dominated convergence gives the vertex mass $\varepsilon^{f/2+d/4}m_i e^{-V(i)}(1+o(1))$, whereas compact open-arc tubes contribute $O(\varepsilon^{(N-1)/2})$, which is strictly smaller because $(N-1)/2-(f/2+d/4)=(d-2)/4>0$. The proof of Theorem~\ref{thm:cap} with $N-1$ transverse coordinates gives the Dirichlet exponent $(N+1)/2$. Since $H_\perp$ is bounded along each open arc, $1/w_e$ is bounded and hence integrable up to the endpoints, while interior positivity ensures positive resistance. Subtracting the mass exponent from the Dirichlet exponent gives $(N+1)/2-(f/2+d/4)=(d+2)/4$, and Green's identity yields the hitting-time limit.
+In particular $U_{\rm eff}>0$ off $\mathcal L$ for $|x|<1/C'$, and since the fast Hessian is positive definite, $\M\cap A^\delta$ is exactly the star of segments $\mathcal L\cap\{|x|\le\delta\}$ (with $y=0$). Thus the incident arcs enter the vertex as straight segments, which is the geometric content of hypothesis~(a).
+
+\emph{Step 2: vertex mass.} At fixed $x$ the fast variables contribute $(2\pi\varepsilon)^{f/2}\det H_f(x)^{-1/2}e^{-V(x+y(x))}$ up to a factor $1+o(1)$ uniform for $|x|\le\delta$, where $H_f(x)$ is the fast Hessian at $x+y(x)$. Rescale $x=\varepsilon^{1/4}X$; since $H_f$ and $V$ are continuous, their values converge to those at the vertex for each fixed $X$. By Step~1, $U_{\rm eff}(\varepsilon^{1/4}X)/\varepsilon=q(X)\bigl(1+O(\varepsilon^{1/4}|X|)\bigr)$, which converges to $q(X)$ pointwise and is at least $q(X)/2$ on $|X|\le\delta\varepsilon^{-1/4}$ for $\delta\le1/(2C')$. In polar coordinates $\int_{\R^d}e^{-q/2}\dd X=c_d\int_{S^{d-1}}q(\omega)^{-d/4}\dd\omega$, and near a zero direction $q(\omega)\asymp\theta^2$ in the geodesic distance $\theta$, so the angular integral converges if and only if
+\[
+ \int_0^{c}\theta^{-d/2}\,\theta^{d-2}\dd\theta<\infty\quad\Longleftrightarrow\quad d>2 .
+\]
+Dominated convergence gives $\mu$-mass $\varepsilon^{f/2+d/4}m_ie^{-V(i)}(1+o(1))$ for the vertex neighborhood, with $m_i<\infty$ exactly because $d>2$. The same rescaling shows that under the conditional law near the vertex, $U/\varepsilon$ is asymptotically the sum of the fast quadratic form, distributed as $\operatorname{Gamma}(f/2,1)$, and $q(X)$ under $e^{-q(X)}\dd X$, distributed as $\operatorname{Gamma}(d/4,1)$ by homogeneity, so its limit law is $\operatorname{Gamma}(f/2+d/4,1)$.
+
+\emph{Step 3: arc mass.} Off the $\delta$-neighborhoods of the vertices, $U$ is bounded below by a positive constant outside thin tubes around the open arcs. Inside a tube around the compact sub-arc $[\delta,L-\delta]$ of an arc $e$, the normal Hessian $H_\perp(s)$ is positive definite, so the $N-1$ transverse directions give mass $\varepsilon^{(N-1)/2}\int_\delta^{L-\delta}w_e(s)e^{-V(e(s))}\dd s\,(1+o(1))$. Since $(N-1)/2-(f/2+d/4)=(d-2)/4>0$, the arcs carry a vanishing fraction of the total mass, and $\mu_{\varepsilon,V}$ concentrates on the vertices with weights proportional to $m_ie^{-V(i)}$.
+
+\emph{Step 4: capacities.} The proof of Theorem~\ref{thm:cap} uses only the tubular Gaussian structure along compact sub-arcs and the vertex neighborhoods as plateaus of the test function; with $N-1$ transverse coordinates in place of eight it gives $\varepsilon^{-(N+1)/2}\mathcal C^\delta_{\varepsilon,V}(a)\to\sum_eg_{e,\delta,V}(a_i-a_j)^2$, the extra factor $\varepsilon$ coming from the Dirichlet form. Along an open arc $H_\perp$ is bounded, so $1/w_e$ is bounded; near a vertex $d-1$ transverse eigenvalues vanish like $s^2$, so $1/w_e(s)=O(s^{d-1})$ and $g_{e,\delta,V}-g_{e,V}=O(\delta^d)$. Positivity of $1/w_e$ in the interior gives $g_{e,V}<\infty$, and boundedness gives $g_{e,V}>0$.
+
+\emph{Step 5: time.} Green's identity for the capacitary measure, as in Theorem~\ref{thm:time}, expresses the mean hitting time as vertex mass divided by capacity, and $(N+1)/2-(f/2+d/4)=(d+2)/4$ gives the timescale $\varepsilon^{-(d+2)/4}$.
+
+Hypothesis~(a) is used in Step~1 (whole lines in the zero set, hence the comparison and the straight entry of the arcs), hypothesis~(b) in Steps~1--2 (quartic scaling and finiteness of $m_i$), $d>2$ in Steps~2--3, positivity of $H_\perp$ in Steps~3--4, and the requirement that edges join distinct vertices in Step~5, so that every arc connects two plateaus.
 \uses{lem:comparison, thm:cap}%
 \end{proof}
 
