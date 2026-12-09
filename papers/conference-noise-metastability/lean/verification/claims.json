@@ -350,9 +350,9 @@
       "declarations": [],
       "objects": "Quartic-junction graph of thm:general-markov, vertex i, sheared junction cylinder A_i^delta, the diffusion with generator L_{eps,V} started from mu_{eps,V} conditioned on A_i^delta, valley index iota_delta, chain generator Q.",
       "hypotheses": "Hypotheses of thm:general-markov; fixed 0 < delta <= delta_0 and vertex i.",
-      "conclusion": "Finite-dimensional distributions of iota_delta(X_{eps^{-(d+2)/4} t}) under the conditioned start converge to those of the chain with generator Q started at i.",
-      "cautions": "Absent from Lean. Follows from thm:general-markov (iii) at t_1 = 0 divided by mu(A_i^delta) -> pi_i > 0. The start is the stationary law conditioned on a valley, not a point; no path-space or holding-time statement.",
-      "statement_digest": "8f468978470b6ae6803bd43804b5e4274844c384e5a6694a4458f19e5f615b47"
+      "conclusion": "Finite-dimensional distributions of iota_delta(X_{eps^{-(d+2)/4} t}) under the conditioned start converge to those of the chain with generator Q started at i; the same holds for initial laws on A_i^delta whose densities relative to the conditioned law are uniformly integrable as eps -> 0.",
+      "cautions": "Absent from Lean. Follows from thm:general-markov (iii) at t_1 = 0 divided by mu(A_i^delta) -> pi_i > 0; the uniformly integrable extension uses the L^2(mu) convergence of the bounded functions W_1 of Step 8. The start is a law with controlled density relative to the conditioned stationary law, not a point; no path-space or holding-time statement.",
+      "statement_digest": "35660acbf60f2350b9b13a9d30723828462946e8b75760f5b0faf74ac0d3dad3"
     },
     {
       "manuscript_label": "lem:general-cyl",
