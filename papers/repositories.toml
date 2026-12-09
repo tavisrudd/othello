@@ -195,13 +195,6 @@ disposition = "active"
 
 [[repository.rewrite]]
 path = "Makefile"
-old = "TEXSHELL ?= nix develop ..\\#manuscript --command"
-new = "TEXSHELL ?= nix develop .\\#manuscript --command"
-expected_count = 1
-reason = "the standalone repository carries its own pinned manuscript flake"
-
-[[repository.rewrite]]
-path = "Makefile"
 old = ".PHONY: all check evidence lint manuscript warnings clean distclean"
 new = ".PHONY: all check evidence manuscript warnings clean distclean"
 expected_count = 1
