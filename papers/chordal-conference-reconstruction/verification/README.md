@@ -1,21 +1,29 @@
 # Verification
 
 Every statement in the numbered sections of the manuscript is proved in the
-text, apart from cited classical facts. No proof uses a computation. The
-programs here replay finite statements that the manuscript proves, cross-check
-one of them by a different method, and support the placement paragraph of the
-series coda.
+text, apart from cited classical facts and the proposition on the singular
+members of the pencil in characteristic zero, which rests on the computations
+of evidence/singular_members.py. The other programs replay finite statements
+that the manuscript proves, identify the coordinates of Pinardin and Zhang
+with the model of the manuscript, cross-check one statement by a different
+method, and support the placement paragraph of the series coda.
 
 From the paper directory (the root of the standalone repository), run
 
     make check
 
-It runs the four programs of the `evidence` target, then lints and builds the
-manuscript, and fails on any LaTeX warning. The programs use exact arithmetic
-and only the Python standard library. Their accepted terminal lines are, in
-order:
+It runs the six programs of the `evidence` target, then lints and builds the
+manuscript, and fails on any LaTeX warning. The Makefile takes Python and
+Singular from the `manuscript-cas` shell of the paper's flake, pinned by
+flake.lock: Python 3.14.6 and Singular 4.4.1. The programs use exact
+arithmetic and only the Python standard library; Singular runs only the
+script evidence/singular_members.sing. The evidence target takes about one
+minute on one core, most of it the modular resultant. The accepted terminal
+lines are, in order:
 
     CHECK OK (FRAME_DETERMINANTS_REPLAYED)
+    CHECK OK (SINGULAR_MEMBERS_REPLAYED)
+    CHECK OK (PINARDIN_ZHANG_COORDINATES_REPLAYED)
     CHECK OK (EXACTLY_SIX_REDUCED_NODES)
     CHECK OK (PLACEMENT_REPLAYED)
     sparse-shadow export: PASS
@@ -63,6 +71,44 @@ It replays:
 The prime-field censuses see rational points only. They illustrate the
 theorems and do not prove them.
 
+## evidence/singular_members.py
+
+Carries the proposition on singular members in characteristic zero. Model:
+the Paley model, coordinates y_i = x_i (i = 0, …, 4) on A, member s + t·c.
+
+- Gröbner bases over ℚ (trusted execution of Singular 4.4.1). The program
+  writes evidence/singular_members.sing and, with `--check`, verifies that the
+  committed script is byte-identical to the generated one; with `--singular`
+  it reruns Singular and compares the parsed output with the certificate. The
+  Jacobian ideal of s + t·c in ℚ[y₀, …, y₄, t] is saturated at (y₀, …, y₄)
+  and the y are eliminated: the eliminant is 15t⁵ − 22t³ − 9t =
+  t(3t² + 1)(5t² − 9). The saturated Jacobian ideals of s, c, s + a·c
+  (3a² + 1 = 0, over ℚ(a)) and s + b·c (5b² − 9 = 0) have affine dimension
+  1, 1, 1, 2 and degree 10, 6, 10, 4; their radicals have degree 10, 6, 5, 4.
+  Python's standard library has no Gröbner bases, and a sympy lex basis on
+  one affine chart did not finish in ten minutes, hence Singular.
+- Resultant (standard library, exact arithmetic modulo p = 2³¹ − 1 and
+  p = 10⁹ + 7). After the integral change of coordinates x = Bz recorded in
+  the certificate, the Macaulay matrix of the five partials in degree 6
+  (210 rows) and its extraneous minor (130 rows) are evaluated at integer
+  points t; the quotient is interpolated at 81 points and checked at nine
+  more. For both primes it has degree 74 and equals a nonzero constant times
+  t¹⁰(3t² + 1)¹⁰(5t² − 9)²². Given the root set from the first part this
+  determines the resultant over ℚ up to a constant, with order 80 − 74 = 6
+  at t = ∞.
+
+## evidence/pinardin_zhang_coordinates.py
+
+Exact rational arithmetic. In the coordinates x₁, …, x₅ of Pinardin and Zhang
+(arXiv:2508.11496v1), with x₆ = −(x₁ + ⋯ + x₅): the two maps of their (1.3)
+permute x₁, …, x₆ and generate a transitive group of order 60; their
+quadric (1.2) is ½ Σ x_i²; their cubics f₁, f₂ of (6.3) are invariant and
+s = −3(f₁ + f₂); of the 720 labellings of x₁, …, x₆ by ℙ¹(𝔽₅), 120 carry
+their group onto PSL₂(5), sixty give f₁ − f₂ = c and sixty give
+f₁ − f₂ = −c, and the natural labelling x_{i+1} ↦ i, x₆ ↦ ∞ gives
+f₁ − f₂ = −c; their chordal members (6.4) satisfy 5b² = 9a² and their
+5A₂-member (8 − 3ζ₆)f₁ + 7f₂ satisfies a² + 3b² = 0 in the basis (s, c).
+
 ## evidence/conference_node_completeness.py
 
 A cross-check, over 𝔽₁₁ and by a different method, of the proposition that
@@ -92,6 +138,3 @@ trusted execution of the stored code.
 
 Rebuilds the machine-readable summary evidence/sparse_shadow_export.json from
 the three certificates and checks that it matches the committed file.
-
-evidence/icosahedral_stabilizer_tower.py and its adjacent JSON file are not
-invoked by make check and certify no claim in this manuscript.
