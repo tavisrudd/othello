@@ -1,0 +1,36 @@
+{
+ "a_coefficients_abs": [
+  0.00054902,
+  0.00380071,
+  0.00120302,
+  0.00072416
+ ],
+ "b_coefficients_abs": [
+  0.00170822,
+  0.00274875,
+  0.00146336,
+  0.00127242
+ ],
+ "coefficient_matrix_rank": 2,
+ "common_roots_of_a_and_b": 0,
+ "dim_Hom(W, wedge2 V)": 2,
+ "map_degree": 3,
+ "max_relative_residual_of_Pf_in_pencil": 8.34e-15,
+ "schema": "c1421-equivariant-pfaffian-v1",
+ "verdict": "NONCONSTANT"
+}
+Wronskian coefficients (abs): [0.0, 5.056e-06, 2.599e-06, 7.975e-06, 1.365e-05, 2.59e-06]
+critical points in the chart alpha/beta: [(1.593308-0.265166j), (-1.142463-0.544567j), (-0.741285+0.882439j), (-0.217311+0.008021j)] ; at infinity: 0
+critical values t = b/a: [(1.34164079-0j), -0.57735027j, 0.57735027j, (-1.34164079+0j)]
+critical values t^2: [(1.8-0j), (-0.33333333-0j), (-0.33333333+0j), (1.8-0j)]
+distinct finite critical points: 4
+  fibre over chordal t=(1.341641+0j): 3 finite points, min separation 1.172e-07
+  fibre over chordal t=(-1.341641+0j): 3 finite points, min separation 4.378e-08
+  fibre over five-A2 t=0.57735j: 3 finite points, min separation 7.289e-08
+  fibre over five-A2 t=(-0-0.57735j): 3 finite points, min separation 4.657e-08
+  fibre over Fermat t=1.732051j: 3 finite points, min separation 1.055e+00
+  fibre over Fermat t=(-0-1.732051j): 3 finite points, min separation 1.048e+00
+  fibre over z=27 t=(0.57735+0j): 3 finite points, min separation 1.632e+00
+  fibre over z=27 t=(-0.57735+0j): 3 finite points, min separation 8.181e-01
+  fibre over Segre (b = 0): 3 finite points, min separation 1.434e+00
+  fibre over conference (a = 0): 3 finite points, min separation 9.615e-01

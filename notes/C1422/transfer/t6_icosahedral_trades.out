@@ -1,0 +1,14 @@
+triples T and complements have opposite triangle sign: True
+node forms of complementary triples are opposite on the sum-zero module: True
+axes (12 points): moments 0,1,2 = 0, 0, 0; third moment = a*s + b*c with [{a: 2, b: 0}]
+nodes (20 points): moments 0,1,2 = 0, 0, 0; third moment = a*s + b*c with [{a: 0, b: 6}]
+p=7 axes: n=12, dim L=6, k=5, points distinct: True (so d_Z=2), min weight of L minus <1>: 4
+p=7 nodes: n=20, dim L=6, k=5, points distinct: True (so d_Z=2), min weight of L minus <1>: 8
+p=7 axes+nodes: n=32, dim L=6, k=5, points distinct: True (so d_Z=2), min weight of L minus <1>: 16
+p=11 axes: n=12, dim L=6, k=5, points distinct: True (so d_Z=2), min weight of L minus <1>: 4
+p=11 nodes: n=20, dim L=6, k=5, points distinct: True (so d_Z=2), min weight of L minus <1>: 8
+p=11 axes+nodes: n=32, dim L=6, k=5, points distinct: True (so d_Z=2), min weight of L minus <1>: 16
+p=13 axes: n=12, dim L=6, k=5, points distinct: True (so d_Z=2), min weight of L minus <1>: 4
+p=13 nodes: n=20, dim L=6, k=5, points distinct: True (so d_Z=2), min weight of L minus <1>: 8
+p=13 axes+nodes: n=32, dim L=6, k=5, points distinct: True (so d_Z=2), min weight of L minus <1>: 16
+chordal members are 5 s +- 3 sqrt5 c; Fermat s +- sqrt(-3) c; any [a:b] is reached by weights (lam, mu) on (axes, nodes)

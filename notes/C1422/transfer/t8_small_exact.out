@@ -1,0 +1,18 @@
+(a) nodal members of p4 = lam*p2^2 (sum-zero, five coordinates):
+    singular at the S5-orbit of (1,1,1,1,-4) (5 points) for lam = 13/20
+    singular at the S5-orbit of (1,-1,0,0,0) (10 points) for lam = 1/2
+    singular at the S5-orbit of (1,1,0,-1,-1) (15 points) for lam = 1/4
+    singular at the S5-orbit of (2,2,2,-3,-3) (10 points) for lam = 7/30
+    Igusa quartic sigma2^2 - 4 sigma4 on sigma1 = 0 equals (4 p4 - p2^2)/4: True -> lam = 1/4
+    sigma4 on sigma1 = 0 (Hessian of the Clebsch diagonal surface) equals (p2^2 - 2 p4)/8: True -> lam = 1/2
+    junction quartic Q(u) = (13 p2^2 - 20 p4)/8 -> lam = 13/20 (five nodes = the five arcs)
+(b) w^2 = (5t^2-9)(3t^2+1): I=-1136, J=235136, j = 357911/2160 = {71: 3} / {2: 4, 3: 3, 5: 1}
+    in T = 81 t^2 the quotient by t -> -t is the conic w^2 = (5T-729)(T+27)/2187 (genus zero); j_root, j_quot at the chordal value for comparison: 16384/5 488095744/125
+(c) s + t c = [ (3 sqrt5 + 5t) h_+ + (3 sqrt5 - 5t) h_- ] / (30 sqrt5): True ; so X_t is det X_+ = mu det X_- with mu = (5t - 3 sqrt5)/(5t + 3 sqrt5): chordal mu = 0, oo; Segre mu = -1; conference mu = 1; t -> -t and sqrt5 -> -sqrt5 are both mu -> 1/mu
+    Fermat: mu = 1/4 + sqrt(15)*I/4, |mu|^2 = 1
+    five-A2: mu = -11/16 + 3*sqrt(15)*I/16, |mu|^2 = 1
+    z=27: mu = -16/11 + 3*sqrt(15)/11, |mu|^2 = 391/121 - 96*sqrt(15)/121
+(d) Segre: Sigma(p) = sum_a p^(-rank Hess_a) = (-a_p*p**2 + 2*a_p*p - a_p + 3*p**5 + 48*p**4 - 149*p**3 + 151*p**2 - 52*p)/p**5 ; M2 = 5 - log_p Sigma
+    p=7: Sigma = 122173/16807 = 7.269174; Sigma - (2 - p^-5) = 5.269233
+    p=11: Sigma = 1004101/161051 = 6.234677; Sigma - (2 - p^-5) = 4.234683
+    p=13: Sigma = 2176825/371293 = 5.862823; Sigma - (2 - p^-5) = 3.862825

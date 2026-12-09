@@ -1,0 +1,13 @@
+W_(+sqrt5) mod 2: pivots (0, 1, 2), |code| = 64, weight enumerator {0: 1, 4: 45, 6: 18}
+W_(-sqrt5) mod 2: pivots (0, 1, 2), |code| = 64, weight enumerator {0: 1, 4: 45, 6: 18}
+Frobenius conjugate of W_+ equals W_- : True
+W_+ Hermitian self-orthogonal: True
+sign +1: all-ones in code: True; |code ∩ sum-zero| = 64; image in (sum-zero)/(F_4.1) has 16 elements
+sign -1: all-ones in code: True; |code ∩ sum-zero| = 64; image in (sum-zero)/(F_4.1) has 16 elements
+|W_+ ∩ W_-| = 4 ; contains all-ones: True
+images of W_+ and W_- in H (x) F_4 (256 elements) meet in 1 element(s); their sum has 256 elements
+W_+ stable under the permutation x+1: True
+W_+ stable under the permutation -1/x: True
+2 inert, O/2 = F_4 (order-3 unit): stable sheets = ['golden [1:w]', 'golden [1:w^2]']
+2 split, O/2 = F_2 x F_2 (idempotent): stable sheets = ['rational [1:0]', 'rational [0:1]']
+2 ramified or even conductor, O/2 = F_2[e] (nilpotent): stable sheets = ['rational [1:0]']

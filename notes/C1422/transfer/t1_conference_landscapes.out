@@ -1,0 +1,16 @@
+== order n=10 (Paley q=9), ell=3: binary +ell eigenvectors up to sign: 6
+   pair cut sizes min(d, n-d) : count -> {4: 15}
+   cut 4: sampled 15; mid-arc Hessian nullity 2 (exact on rep: 2); distinct cut values h = (0.0, 0.888889); junction-cone nullity along the arc 2
+   at state 0: 5 flip sets of size <= n/2; largest pairwise disjoint family has 1 sets, sizes [4] -> a torus of ground states of dimension 1
+   soft dimension at a binary state (n/2 - 1) = 4; predicted exponents if the quartic is nondegenerate: mass eps^(5/2 + 4/4), time eps^(-6/4)
+== order n=26 (Paley q=25), ell=5: binary +ell eigenvectors up to sign: 130
+   pair cut sizes min(d, n-d) : count -> {6: 845, 8: 1300, 10: 2340, 12: 3900}
+   cut 6: sampled 40; mid-arc Hessian nullity 8 (exact on rep: 8); distinct cut values h = (0.0, 0.96); junction-cone nullity along the arc 8
+   cut 8: sampled 40; mid-arc Hessian nullity 6 (exact on rep: 6); distinct cut values h = (0.0, 0.64, 0.96); junction-cone nullity along the arc 6
+   cut 10: sampled 40; mid-arc Hessian nullity 4 (exact on rep: 4); distinct cut values h = (0.0, 0.282229, 0.64, 0.8, 0.997771); junction-cone nullity along the arc 4
+   cut 12: sampled 40; mid-arc Hessian nullity 2 (exact on rep: 2); distinct cut values h = (0.0, 0.202872, 0.371979, 0.413726, 0.55373, 0.64, 0.757128, 0.866274, 0.994291); junction-cone nullity along the arc 2
+   cut 12: sampled 40; mid-arc Hessian nullity 5 (exact on rep: 5); distinct cut values h = (0.0, 0.64, 0.96); junction-cone nullity along the arc 5
+   at state 0: 129 flip sets of size <= n/2; largest pairwise disjoint family has 4 sets, sizes [6, 6, 6, 8] -> a torus of ground states of dimension 4
+   check: max |C z - ell z| at a generic torus point = 1.60e-15
+   Hessian at that point: 4 zero eigenvalues (including global phase), min eigenvalue -3.55e-15
+   soft dimension at a binary state (n/2 - 1) = 12; predicted exponents if the quartic is nondegenerate: mass eps^(13/2 + 12/4), time eps^(-14/4)
