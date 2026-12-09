@@ -140,7 +140,7 @@ audit instructions in [`lean/README.md`](lean/README.md).
 - `sections/` contains the incidence theorem, arc applications, modular
   arguments, translations, and conclusion.
 - `formal-annotations.tex` defines the nonprinting claim-coverage macros.
-- `REVIEWER_GUIDE.md` maps the load-bearing proof and trust checks.
+- `REVIEWER_GUIDE.md` maps the main proof steps and the trust checks.
 - `lean/` is the pinned Mathlib-only partial formal companion.
 - `verification/` contains exact evidence and source-level trust checks.
 - `.zenodo.json` contains deposit metadata.

@@ -27,7 +27,7 @@ expert finite-geometry context dossier, the imported-source records, the
 computational evidence, and the Lean claim map.  It found no contradiction in
 the stated characteristic-three or characteristic-two bounds.  It identified
 the exceptional-line estimate in the modular-stability reductions as the
-least expanded load-bearing step.  The manuscript now derives this estimate
+least expanded step on which the main theorem depends.  The manuscript now derives this estimate
 from the exact decomposition of `-F(T)` into two nonnegative balancing losses,
 the exact balancing-loss identity, and separate counts of the wrong adjacent
 degrees.

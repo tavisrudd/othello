@@ -199,7 +199,7 @@ retrieved bytes; SHA-256 values are included where the bytes were cached.
 21. **Beker--Mitchell--Piper, *Tactical decompositions of designs*.** **Full
     text.** All eleven sections of the 30-page survey, read from a forced-OCR
     extraction of the Göttingen digitization, especially Sections 2--5 and
-    Theorem 4.4. Load-bearing passages were checked against the page images.
+    Theorem 4.4. The passages the paper relies on were checked against the page images.
     Cache key `10.1007/BF02189612`; source-PDF SHA-256
     `70fbeb318aa1281da9b14e93c8875d9963f754c671106d9e33050aa97f84d6ea`.
     Used to make exact quotient arithmetic for tactical partitions classical.
