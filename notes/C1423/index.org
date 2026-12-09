@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1423
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1416 ej/tt: the twist branch a is a rank-14 VHS (quadratic middle convolution of Sym^7 V); compute its monodromy and decide whether rational (4,4) classes can occur at special a
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: e470352b-d223-43be-a3e2-f29fdf083270
 :ID: org:01a25cfc-25e7-77a7-8f0e-bc221df558e1
 :ADDED: [2026-12-09 Wed 15:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 15:46]
+  Agent: opus-5.5-medium
+  Session-ID: e470352b-d223-43be-a3e2-f29fdf083270
 :END:
 #+title: C1423 — Sym7 twist-branch variation: monodromy of the a-line middle convolution and its Hodge locus
 #+date: 2026-12-09

@@ -25,9 +25,13 @@ the a=5 family at 7 and 11, so only p=5 tested it independently. The next
 informative prime is 13. A rank-14 polynomial needs traces over F_{13^d} up
 to d=7 or 8 (over 6*10^7 fibres), which needs a compiled kernel.
 
-Gated on C1423: run only if C1423 finds the branch search is not ruled out,
-and only count a Tate eigenvalue at 13 as evidence if it is not forced by
-orthogonal parity.
+C1423 cleared this: a ≡ 9 mod 13, (a/13)=+1 and a^2 ≢ 729 mod 13, so the
+predicted normalized determinant at 13 is +1 and there is no Atkin–Lehner
+self-correspondence. A normalized eigenvalue 1 is therefore not forced by
+orthogonal parity: its absence kills the branch, its presence is the first
+real evidence. Also check the predicted det = (a/13) = +1 (the C1423
+determinant-character test). See
+=notes/C1423/2026-12-09-c1423-a-line-variation.md=.
 
 * Scope and gate
 :PROPERTIES:
