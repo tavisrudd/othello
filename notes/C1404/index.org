@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1404
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1395 merged review (561ccbf2d): order 26 has 130 binary states on a stratified ground locus outside Thm general; ceiling lever for a follow-up paper
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-08 Tue 13:41]
   Agent: opus-5.5-medium
   Session-ID: cc10d5ea-b831-4b1f-9ca2-059a7cd1523f
+- Card state STARTED → DONE [2026-12-09 Wed 13:28]
+  Note: Order-26 selection headline is a theorem modulo H3a: Theorems A-C, arc lemma, H1 (residual vertex-cone component = smooth genus-11 K3), H2, H3b proved exactly; Conjecture U refuted at order 10; order 50 count 5726; targeted search supports H3a. H3a / Claim P moved to C1417. Report notes/C1404/2026-12-08-report.md.
+  Agent: opus-5.5-medium
+  Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0
 :END:
 #+title: C1404 — Stratified ground-locus noise selection: RLCT selection rule, order-26 Paley test, Conjecture U
 #+date: 2026-12-08
@@ -25,7 +29,9 @@
 :ADDED: [2026-12-08 Tue 13:41]
 :END:
 
-Stratified ground-locus noise selection: RLCT selection rule, order-26 Paley test, Conjecture U
+Follow-up to C1395 (=papers/conference-noise-metastability=, read-only). Questions: a
+resolution-free noise-selection rule for stratified ground loci; whether binary vertices are
+selected at order 26 (Paley(25)); Conjecture U (isolated critical coordinates are units).
 
 * Scope and gate
 :PROPERTIES:
@@ -33,17 +39,24 @@ Stratified ground-locus noise selection: RLCT selection rule, order-26 Paley tes
 :ADDED: [2026-12-08 Tue 13:41]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+- Allowed paths: =notes/C1404/= (C1395 files read-only).
+- Acceptance (recorded retroactively at closeout): proved selection theorems; an order-26 verdict
+  with every hypothesis either proved by exact certificate or handed to an owning successor; a
+  Conjecture U verdict; report with reproducibility bundle, ej+tt closeout and mystery ledger.
 
-* TODO Stratified ground-locus noise selection: RLCT selection rule, order-26 Paley test, Conjecture U
+* DONE Stratified ground-locus noise selection: RLCT selection rule, order-26 Paley test, Conjecture U
 :PROPERTIES:
 :ID: org:01a25763-67cc-711d-8309-12a8ce692ca9
 :ADDED: [2026-12-08 Tue 13:41]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 13:28] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Outcome: report =notes/C1404/2026-12-08-report.md= (Secs. 0-15), certificates and scripts in
+=notes/C1404/= and =notes/C1404/residual26/= (hashes in =SHA256SUMS=). Theorems A-C and the arc
+lemma proved; order-26 headline a theorem modulo H3a (H1, H2, H3b exact; residual vertex-cone
+component a smooth genus-11 K3); Conjecture U refuted at order ten (replacement U'); order 50 has
+5726 binary states. H3a / Claim P handed to C1417.

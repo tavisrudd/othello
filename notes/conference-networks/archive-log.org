@@ -11,6 +11,7 @@
 - [2026-12-09 Wed 08:09] [[file:../C1407/index.org][C1407]] — Attribution revision of conference-noise-metastability: Moessner-Chalker, Holmes-Cerfon, Hsu, Marvel-Strogatz-Kleinberg, Kuwae-Shioya/Post-Simmer, Kuramoto census lit; T1-T7 closed; cold read; exported v0.8.1 and v0.9.0; referee major revision -> C1411
 - [2026-12-09 Wed 08:51] [[file:../C1411/index.org][C1411]] — Referee revision of conference-noise-metastability: Section 8 lemmas (Appendix app:poincare), census by counting, Michel hypotheses, thm:general five-step proof, notation, methods literature, thm:markov at fixed delta; second cold read minor revision; remainder -> C1412
 - [2026-12-09 Wed 13:10] [[file:../C1414/index.org][C1414]] — P0 Rauschning-Slodowy + MSK attribution applied to chordal-conference-reconstruction (mirror v0.4.0); Bleher 2002 §3.3 verified; Kummer-Vinzant pre-empts only the formulation; n=10/n=26 certificates replayed independently; standalone reciprocal-strata paper no-go until the n=26 variety is fully decomposed
+- [2026-12-09 Wed 13:28] [[file:../C1404/index.org][C1404]] — Order-26 selection headline is a theorem modulo H3a: Theorems A-C, arc lemma, H1 (residual vertex-cone component = smooth genus-11 K3), H2, H3b proved exactly; Conjecture U refuted at order 10; order 50 count 5726; targeted search supports H3a. H3a / Claim P moved to C1417. Report notes/C1404/2026-12-08-report.md.
 * COMMENT meta
 :PROPERTIES:
 :LANE: conference-networks
