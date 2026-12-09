@@ -1,0 +1,49 @@
+CLASS 1 order 2 size 15 trace 4
+DIM
+2
+MULT
+8
+CLASS 2 order 5 size 12 trace 2
+DIM
+1
+MULT
+4
+CLASS 3 order 5 size 12 trace 2
+DIM
+1
+MULT
+4
+CLASS 4 order 10 size 12 trace 0
+DIM
+0
+MULT
+1
+CLASS 5 order 2 size 15 trace 0
+DIM
+1
+MULT
+8
+CLASS 6 order 10 size 12 trace 0
+DIM
+0
+MULT
+1
+CLASS 7 order 2 size 1 trace 0
+DIM
+0
+MULT
+1
+CLASS 8 order 3 size 20 trace 0
+DIM
+1
+MULT
+6
+CLASS 9 order 6 size 20 trace 0
+DIM
+0
+MULT
+1
+
+real	0m0.857s
+user	0m0.688s
+sys	0m0.029s
