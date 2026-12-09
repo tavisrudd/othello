@@ -1,0 +1,407 @@
+{
+  "curve": {
+    "A": 13,
+    "B": 30,
+    "T1": [
+      13,
+      26
+    ],
+    "T1_pair": [
+      [
+        13,
+        0
+      ],
+      [
+        26,
+        0
+      ]
+    ],
+    "cofactor_e": 324,
+    "order": 1836
+  },
+  "ell": 17,
+  "markings": {
+    "+s": {
+      "conjugation_conflicts": 0,
+      "conjugation_covered": 60,
+      "functional_8x_mod17": 15,
+      "functional_r2_14r3_3r4_10r5_mod17": 4,
+      "raw_row": [
+        9,
+        1,
+        8,
+        9,
+        0
+      ],
+      "reps": {
+        "h2": {
+          "chart_counts": [
+            3396138,
+            5607,
+            0,
+            3,
+            6,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "lefschetz": 3401755,
+          "lines": 3401755,
+          "log17": [
+            9,
+            9,
+            1,
+            1,
+            0
+          ],
+          "sigma": [
+            [
+              732,
+              505
+            ],
+            [
+              732,
+              505
+            ],
+            [
+              13,
+              26
+            ],
+            [
+              13,
+              26
+            ],
+            null
+          ],
+          "stats": {
+            "degen": 23252,
+            "direct": 17014544,
+            "tri": 5749,
+            "tri_fails": 0,
+            "tri_tests": 240
+          },
+          "wall_sec": 15.19
+        },
+        "h3": {
+          "chart_counts": [
+            3441096,
+            1953,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "lefschetz": 3443049,
+          "lines": 3443049,
+          "log17": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sigma": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "degen": 28,
+            "direct": 17215247,
+            "tri": 2,
+            "tri_fails": 0,
+            "tri_tests": 240
+          },
+          "wall_sec": 20.48
+        },
+        "h5": {
+          "chart_counts": [
+            3417037,
+            1765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "lefschetz": 3418802,
+          "lines": 3418802,
+          "log17": [
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sigma": [
+            [
+              1221,
+              1308
+            ],
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "degen": 16,
+            "direct": 17094014,
+            "tri": 4,
+            "tri_fails": 0,
+            "tri_tests": 240
+          },
+          "wall_sec": 30.03
+        },
+        "h5p": {
+          "chart_counts": [
+            3417037,
+            1765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "lefschetz": 3418802,
+          "lines": 3418802,
+          "log17": [
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sigma": [
+            [
+              662,
+              1315
+            ],
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "degen": 16,
+            "direct": 17094014,
+            "tri": 4,
+            "tri_fails": 0,
+            "tri_tests": 240
+          },
+          "wall_sec": 29.87
+        }
+      },
+      "s_pair": [
+        0,
+        1
+      ],
+      "shapes_ok": true
+    },
+    "-s": {
+      "conjugation_conflicts": 0,
+      "conjugation_covered": 60,
+      "functional_8x_mod17": 15,
+      "functional_r2_14r3_3r4_10r5_mod17": 4,
+      "raw_row": [
+        9,
+        1,
+        8,
+        9,
+        0
+      ],
+      "reps": {
+        "h2": {
+          "chart_counts": [
+            3396138,
+            5607,
+            0,
+            3,
+            6,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "lefschetz": 3401755,
+          "lines": 3401755,
+          "log17": [
+            9,
+            9,
+            1,
+            1,
+            0
+          ],
+          "sigma": [
+            [
+              1119,
+              1408
+            ],
+            [
+              1119,
+              1408
+            ],
+            [
+              13,
+              26
+            ],
+            [
+              13,
+              26
+            ],
+            null
+          ],
+          "stats": {
+            "degen": 23252,
+            "direct": 17014544,
+            "tri": 5749,
+            "tri_fails": 0,
+            "tri_tests": 240
+          },
+          "wall_sec": 12.0
+        },
+        "h3": {
+          "chart_counts": [
+            3441096,
+            1953,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "lefschetz": 3443049,
+          "lines": 3443049,
+          "log17": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sigma": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "degen": 28,
+            "direct": 17215247,
+            "tri": 2,
+            "tri_fails": 0,
+            "tri_tests": 240
+          },
+          "wall_sec": 20.52
+        },
+        "h5": {
+          "chart_counts": [
+            3417037,
+            1765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "lefschetz": 3418802,
+          "lines": 3418802,
+          "log17": [
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sigma": [
+            [
+              662,
+              577
+            ],
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "degen": 16,
+            "direct": 17094014,
+            "tri": 4,
+            "tri_fails": 0,
+            "tri_tests": 240
+          },
+          "wall_sec": 30.95
+        },
+        "h5p": {
+          "chart_counts": [
+            3417037,
+            1765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "lefschetz": 3418802,
+          "lines": 3418802,
+          "log17": [
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sigma": [
+            [
+              1221,
+              584
+            ],
+            null,
+            null,
+            null,
+            null
+          ],
+          "stats": {
+            "degen": 16,
+            "direct": 17094014,
+            "tri": 4,
+            "tri_fails": 0,
+            "tri_tests": 240
+          },
+          "wall_sec": 30.39
+        }
+      },
+      "s_pair": [
+        0,
+        42
+      ],
+      "shapes_ok": true
+    }
+  },
+  "p": 43,
+  "q": 1849
+}

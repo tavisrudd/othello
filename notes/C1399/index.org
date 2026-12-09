@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1399
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   2026-12-08 Astra dossier intake (consolidated_research_2026-12-08.zip)
 :CREATED_BY: human:tavis
@@ -13,6 +13,8 @@
 :END:
 :LOGBOOK:
 - CARD_PRIORITY (none) → C [2026-12-08 Tue 12:34]
+  User: tavis
+- Card state TODO → STARTED [2026-12-08 Tue 17:42]
   User: tavis
 :END:
 #+title: C1399 — sym5-griffiths-tower follow-ons: stage Packets 01-03 & 05 (Selmer/Kummer/reverse tower/p=43 detector) and plan F_{43^2} fixed-line evaluation
@@ -45,15 +47,14 @@ Follow-on backlog to released =sym5-griffiths-tower= and =sym5-fano-selmer=. See
   2. Highest-leverage calculation: evaluate the four actual weighted fixed-line sums over $\mathbb{F}_{43^2}$ in Packet 05 (=period_one_packet=) to test $r_2 + 14 r_3 + 3 r_4 + 10 r_5 \not\equiv 0 \pmod{17}$.
   3. Decide whether to package into a follow-on paper or fold into a v2 of =sym5-griffiths-tower=.
 
-* TODO sym5-griffiths-tower follow-ons: stage Packets 01-03 & 05 (Selmer/Kummer/reverse tower/p=43 detector) and plan F_{43^2} fixed-line evaluation
+* STARTED sym5-griffiths-tower follow-ons: stage Packets 01-03 & 05 (Selmer/Kummer/reverse tower/p=43 detector) and plan F_{43^2} fixed-line evaluation
 :PROPERTIES:
 :ID: org:01a25726-2ced-70b8-9f70-c122b8a7df3b
 :ADDED: [2026-12-08 Tue 12:34]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+- 2026-12-08: Gate #1 and Gate #2 complete; see [[file:report--2026-12-08-packets-and-detector-43.md][report--2026-12-08-packets-and-detector-43.md]] and [[file:detector_43_results.json][detector_43_results.json]].
+  - All 4 intake packets (01, 02, 03, 05) passed SHA256SUMS and replayed byte-identically.
+  - Built and validated custom C/OpenMP kernel (=fano_enum.c=, =setup_case.py=, =run_detector_43.py=) against =detector-23= (exact match on all 4 markings x 5 reps x 5 coords).
+  - Evaluated all 5 reps over $\mathbb{F}_{43^2}$ at both $+s$ and $-s$ ($s^2 = 8$): exact Lefschetz counts, raw row $r = (9, 1, 8, 9, 0) \pmod{17}$, $r_2 + 14 r_3 + 3 r_4 + 10 r_5 \equiv 4 \not\equiv 0 \pmod{17}$ ($8\times \equiv 15$), 0/300 $\ell_S$ mismatches, $\kappa(T_1) = (2, 15) \in E(\mathbb{F}_{43})[17]$.
+  - Awaiting Tavis's Gate #3 decision: standalone sequel paper (recommended) vs v2 of =sym5-griffiths-tower=.
