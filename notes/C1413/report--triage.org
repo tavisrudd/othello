@@ -343,3 +343,140 @@ Each =--check= regenerates the JSON in memory and compares bytes; all three prin
    follows from uniqueness.
 
 No other genuine mystery remains.
+
+* Follow-up: field reduction and verification path (2026-12-09)
+
+Source reading only: nothing was built, run or benchmarked. Ref: CL 107008 patch set 3,
+commit =8029efa2f43b= (parent =375a8405a=). =git ls-remote= on 2026-12-09 lists patch
+sets 1--3 only, so PS3 is the latest. Files were extracted with =git show 8029efa2f:<path>=
+from the existing blobless clone (session scratchpad, outside git); their SHA-256 hashes
+are appended to =sources/fetched-sources.sha256= (the two already listed match). Paths
+below are relative to =crypto/fipsmodule/= at that commit; =x86= means
+=ec/asm/p384-x86_64-asm.pl=, =arm= means =ec/asm/p384-armv8-asm.pl=, =nistz= means
+=ec/p384-nistz.cc.inc=.
+
+** Q3. Field reduction
+
+1. *Reduction is specialised to the shape of p and uses no multiplications.* x86
+   =field_redc_slice= (lines 251--296) and arm =field_redc_slice= (300--330): with
+   C = 2^128 + 2^96 - 2^32 + 1, the Montgomery digit m = x(2^32+1) mod 2^64 is formed
+   as x + (x<<32) (=shl=/=lea=, or =lsl=/=adds=), and m*C is subtracted as
+   x + (L-H-c)2^64 + (m+H)2^128 with shifts, adds and one deferred borrow; the six
+   digits are added back times 2^384 at the end. The constant 2^32+1 appears only as a
+   shift-and-add. About 14 single-cycle ALU ops per step on x86, 12 on arm; 6 steps.
+   The group-order reduction (=order_redc_step=, x86 298--345; arm 1377--1403) is
+   also specialised: one =imul= by K plus 3 multiplies by the 3-word C = 2^384 - n.
+2. *x86 uses MULX/ADCX/ADOX with dual carry chains, dispatched at run time with a
+   fallback.* =mul_row= (x86 196--249): per row 6 =mulx=, low halves on =adcx= (CF),
+   high halves on =adox= (OF). =gen_mul=/=gen_sqr= (756--1002) emit both =_nohw=
+   (=mulq=) and =_adx= variants. Dispatch: nistz lines 135--210,
+   =CRYPTO_is_BMI2_capable() && CRYPTO_is_ADX_capable()= for mul, sqr, ord_mul,
+   ord_sqr, double, add, add_affine; =select_w5/w6= dispatch on AVX2. Same pattern as
+   P-256 (=ec/p256-nistz.cc.inc= 131--170).
+3. *Squaring is a dedicated routine.* x86 =square_product= (383--555): 15 cross products
+   once, doubled (on CF) and diagonals added (on OF) in the ADX path; arm
+   =__ecp_nistz384_sqr_mont= (472--572) likewise.
+4. *Multiply counts (logical, per call).*
+
+| Routine                  | product muls          | reduction muls |
+|--------------------------+-----------------------+----------------|
+| P-384 x86 mul (q or x)   | 36                    | 0              |
+| P-384 x86 sqr            | 21 (15 cross + 6 sq)  | 0              |
+| P-384 arm mul            | 36 mul + 36 umulh     | 0              |
+| P-384 arm sqr            | 21 mul + 21 umulh     | 0              |
+| P-256 x86 mul (q or x)   | 16                    | 4              |
+| P-256 x86 sqr            | 10                    | 4              |
+| P-256 arm mul / sqr      | 16+16 / 10+10         | 0              |
+| generic word-by-word 6x6 | 36                    | 42 (6 m + 36)  |
+
+   P-256 x86 counts are from =ec/asm/p256-x86_64-asm.pl= =__ecp_nistz256_mul_montq=
+   (1290--1504), =sqr_montq= (1560--1720), =mul_montx= (1775--1940), =sqr_montx=
+   (1990--2116): one multiply by =poly[3]= per reduction step. P-256 arm
+   (=ec/asm/p256-armv8-asm.pl= 274--495) is shift-only. So the P-384 x86 reduction is
+   more specialised than P-256's. Point formulas (x86, counted by =call=): double
+   4M+4S (1629--1890), add 12M+4S (1891--2144), add_affine 8M+3S (2145--2330).
+5. *External comparison (not fetched in this pass; cited from prior knowledge, verify
+   before quoting).* OpenSSL =crypto/ec/ecp_nistp384.c= (3.2+, 7 x 56-bit limbs, C with
+   128-bit products) uses a shape-specialised =felem_reduce= by shifts. fiat-crypto
+   =p384_64.c= is word-by-word Montgomery with full limb multiplies by p (generic
+   shape, about the last row of the table). s2n-bignum =bignum_montmul_p384= /
+   =bignum_montsqr_p384= (AWS-LC) use a shift-based specialised reduction with ADX and
+   =_alt= non-ADX variants: the same design class as this CL.
+6. *Headroom estimate (estimate, not measured).* The three standard levers
+   (specialised reduction, ADX dual chains, dedicated squaring) are all present on
+   x86, and the first and third on arm. Remaining levers are second-order: keeping the
+   six reduction digits in registers instead of 6 stack stores and reloads per mul,
+   tighter interleaving of reduction steps into the ADX chains, and inlining the 37
+   internal =call=s inside the point routines. Estimate: 0--10% per field op, which
+   is about 0--5% of sign or verify. Not worth an upstream proposal without a
+   profile; a measurement against s2n-bignum on the same host would settle it.
+
+** Q4. Verification path
+
+1. *Entry points.* =EC_GFp_nistz384_method= (nistz 899--917) starts from
+   =EC_GFp_mont_method()= and sets =mul_public = ecp_nistz384_points_mul_public=
+   (488--550) and =cmp_x_coordinate = ecp_nistz384_cmp_x_coordinate= (858--897).
+   =mul_public_batch= is inherited: =ec_GFp_mont_mul_public_batch= (=ec/wnaf.cc.inc=
+   133--224). ECDSA verify (=ecdsa/ecdsa.cc.inc= 62--110) calls
+   =ec_point_mul_scalar_public= (=ec/ec.cc.inc= 791--806), which uses =mul_public= when
+   set, so single verify never reaches the batch path.
+2. *Mixed timing, not interleaved.* The u1*G term is variable time: it skips zero
+   windows (=continue=), indexes the table directly with =memcpy= and branches on
+   the sign (nistz 498--542). The u2*Q term calls =ecp_nistz384_windowed_mul=
+   (319--408), the same constant-time routine as =mul=: =select_w5= scans of all 16
+   entries and masked negation. The two results are joined by one full
+   =point_add= (544). There is no Straus--Shamir interleaving.
+3. *Precomputed G table: yes.* The same =ecp_nistz384_precomputed[65][32]= affine comb
+   as =mul_base=: 65 Booth w=6 windows, about 63 expected mixed additions
+   (8M+3S), zero doublings.
+4. *Window widths.* G: w=6 Booth comb (=calc_wvalue=, nistz 410--430). Q: w=5 Booth,
+   16-entry Jacobian table built with 8 doublings and 7 additions (346--360), then
+   76 iterations of 5 doublings with 75 additions, plus 1 addition for the final
+   window. Total for Q: 388 doublings and 83 full additions (12M+4S), plus 77
+   constant-time scans.
+   The batch path uses generic wNAF with =EC_WNAF_WINDOW_BITS 4= (wnaf.cc.inc 124),
+   builds a G table per call, and calls the generic =ec_GFp_mont_dbl/add=
+   (=ec/wnaf.cc.inc= 191, 200, 211), so it does not use the CL's assembly at all.
+5. *No inversion in the comparison.* =ecp_nistz384_cmp_x_coordinate= computes Z^2 and
+   r*Z^2 (2 =mul_mont=), converts X out of Montgomery form, compares, and retries
+   with r + n only when r + n < p (1 more =mul_mont=). The s^-1 in verify goes
+   through the generic =ec_simple_scalar_to_montgomery_inv_vartime=
+   (=ec/scalar.cc.inc= 156--173), which calls =scalar_inv0_montgomery=: the CL's
+   constant-time divstep inverse (or the addition chain).
+6. *P-256 comparison.* Identical structure: =ecp_nistz256_points_mul_public=
+   (=ec/p256-nistz.cc.inc= 466--528) uses a variable-time w=7 comb for G (37 windows)
+   and the constant-time w=5 =ecp_nistz256_windowed_mul= (297--) for Q;
+   =cmp_x_coordinate= at 684--720 avoids inversion the same way. One difference:
+   P-256 overrides =scalar_to_montgomery_inv_vartime= with the assembly binary
+   extended Euclid =beeu_mod_inverse_vartime= when AVX is present (664--682); the
+   P-384 method does not, so its verify s^-1 is constant-time.
+7. *Gain estimate (estimate; S = 0.7M from the 21/36 x86 multiply ratio, selects
+   at about 1M each).* Current verify is about 4,500M: Q term 388D x 6.8M + 83A x
+   14.8M + 77 selects, about 3,960M; G term 63 x 10.1M, about 640M; plus
+   comparison and one inversion. A variable-time w=5 wNAF for Q (8 odd multiples,
+   about 64 additions, no scans) costs about 3,670M, saving about 6%. Normalising
+   that table to affine with one batch inversion and using mixed additions
+   saves about 10--12%. Interleaving G into the doubling chain would be *worse* than
+   the existing doubling-free comb, so keep it separate. A variable-time s^-1 (P-256
+   style) is worth under 1%. The doublings (about 2,640M, roughly 60%) cannot be removed
+   without an endomorphism, which P-384 lacks.
+
+** Effect on the recommendation
+
+No change. Q3 finds no field-arithmetic headroom worth an upstream comment. Q4 finds a
+modest, real verification lever (an estimated 6% saving, 10--12% with an affine table), but it is the
+same deliberate design as P-256 nistz and would apply to both curves, so it belongs
+in a separate upstream suggestion, not in a review of CL 107008. If Tavis wants it, it
+can be a one-line optional note in action 1 ("verify uses constant-time w=5 for the
+public-key term, as P-256 does"). The batch path not using the new assembly matters
+only for trust tokens, so it is recorded, not proposed.
+
+** Open (not determined)
+
+- No cycle count for any routine; all percentages above are operation-count
+  estimates with an assumed S/M ratio and select cost.
+- The external comparators in Q3 item 5 were not re-read at a pinned commit.
+- Whether the arm point routines use the same M/S counts as x86 was not separately
+  counted (the asm says the functions "follow the P-256 code").
+- Whether the reviewers would accept a variable-time public-key path for P-384 when
+  P-256 does not have one is a policy question, not a source question.

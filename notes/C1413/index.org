@@ -271,3 +271,11 @@ reviewer plans a 48 KiB folded signed comb). Half-delta divsteps (885 proved bou
 wash; b>=8 gives 1.5--1.8x fewer field ops but needs a batch API. BoringSSL's serial
 Booth schedule verified exception-free. Details and decision:
 =notes/C1413/report--triage.org=.
+
+Follow-up 2026-12-09 (PS3 =8029efa2f=, latest): field mul/sqr already use a
+shift-only reduction specialised to p (0 reduction multiplies; 36/21 product
+multiplies), ADX dual carry chains with BMI2+ADX dispatch, dedicated squaring;
+headroom estimated 0--5% of sign/verify. Verify: variable-time w=6 comb for u1*G,
+constant-time w=5 for u2*Q, X vs r*Z^2 without inversion, as in P-256; a
+variable-time wNAF for Q is estimated at about 6% (10--12% with an affine table).
+Recommendation unchanged. See the follow-up section of the report.
