@@ -213,6 +213,12 @@ nonexceptionality certificates and boundary unit-test generation (Track E)
 would add the most verification value for open-source ZK circuit gadgets
 (Halo2, Circom, Noir, Gnark) and elliptic-curve libraries.
 
+Progress 2026-12-09: audit in =notes/C1413/c1413-literature-audit.md= (1 of 21
+sources at full text). Partial pre-emption: Agievich, IACR ePrint 2026/1881, proves
+serial exception-freeness for this digit set and a sufficient final-step condition.
+Tree-wide safety and the iff root criterion survive as a remark-sized extension.
+Extraction pass recorded in =notes/C1413/report--triage.org=.
+
 * TODO Rewrite packet scripts to Othello reproducibility standards and run cross-curve census
 :PROPERTIES:
 :ID: org:01a25c22-77d9-7297-8244-d39ecad4593f

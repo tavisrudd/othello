@@ -32,8 +32,13 @@
 - *New check:* BoringSSL's actual serial Booth schedule (P-384 in CL 107008, and
   P-256 on main) has *no* doubling case for any scalar in [0, n); the packet's
   "natural-order counterexample" does not transfer to BoringSSL's recoding.
-- *Novelty:* see § Novelty audit.
-- *Recommendation:* see § Go/no-go decision.
+- *Novelty:* partially pre-empted. Agievich (IACR ePrint 2026/1881) proves the
+  serial-schedule exception-freeness for this exact digit set and a sufficient
+  final-step condition. What survives (tree-wide safety, the iff root criterion,
+  621,795,050, depth 7) is a remark-sized extension.
+- *Recommendation:* archive (option 3), plus an immediate upstream half-delta comment
+  by Tavis and an optional WAITING card to check the upstream comb when posted; no
+  ergodis-private card.
 
 * Track 1: BoringSSL speed
 
@@ -204,15 +209,85 @@ recoding (sign-normalised k', all-nonzero digits up to +-63), not from BoringSSL
 
 * Novelty audit
 
-PENDING (delegated literature audit; see =c1413-literature-audit.md=).
+Full record: =c1413-literature-audit.md= (21 named sources, 1 at full text, 7
+partial, 5 secondary only, 8 abstract/metadata only; citation counts from OpenAlex,
+Crossref and Semantic Scholar for Renes--Costello--Batina (107 / 70 / 107) and
+Izu--Takagi (57 / 38 / 77); title screens of both largest citing sets; coverage
+statement; MathSciNet not covered; Okeya--Takagi, Joye--Tunstall and Izu--Takagi full
+texts not accessible). The audit was delegated; I checked that every named source
+carries a read depth and that the opening count matches the table.
+
+| Claim                                                    | Verdict                                                                         |
+|----------------------------------------------------------+---------------------------------------------------------------------------------|
+| C1 serial exception-freeness for D = {+-1, ..., +-(B-1)} | *Pre-empted*: Agievich, IACR ePrint 2026/1881, Thm 1 + Example 2, fixed-base remark |
+| C1 every proper subtree of every tree is safe            | No predecessor located within the stated coverage                               |
+| C2 iff root-partition criterion, 621,795,050, depth 7    | Partially pre-empted: Agievich Thm 2 is the sufficient half for the split {0} vs rest |
+| C3 64 windows optimal in the restricted table model      | No predecessor located; no targeted search run                                   |
+| C4 batched affine tree                                   | Technique known (Montgomery batch inversion), already credited by the packet     |
+| C5 half-delta bound 885                                  | Wuille's; already credited by the packet                                         |
+
+Auditor's note on Agievich's Theorem 2 condition q mod B = q mod 2B (B = 64): with
+a = (q + 2^384 - 1)/2, the lowest signed digit is e_0 = 2(a mod 64) - 63, and
+a mod 64 = ((q - 1)/2) mod 64, so e_0 < 0 iff bit 6 of q is 0 iff q mod 64 = q mod 128.
+His sufficient condition is exactly the packet's criterion for that one split, and the
+packet's Theorem 2 (brute-forced here on toys) shows it is also necessary when the
+order's representation is unique. This is a two-line argument, recorded here, not a
+new result.
+
+** Extraction pass (notes/novelty-extraction-conventions.md)
+
+- Exact pre-emption: serial-schedule exception-freeness for this digit set, its
+  fixed-base corollary, and a sufficient final-step condition (Agievich 2026/1881;
+  he cites Bos--Costello--Longa--Naehrig ePrint 2014/130 Prop. 1 for similar results).
+- Surviving result: tree-wide proper-subtree safety from the unique full-support
+  order representation; the iff root criterion with explicit counterexamples; the
+  P-384 count and depth 7. These are a short extension of Agievich, a remark-sized
+  note at best, not a paper.
+- Adjacent gaps inspected (at most three): (1) exceptional-case analysis of the
+  serial Booth comb that BoringSSL actually ships; (2) the same for the folded signed
+  comb with doublings that BoringSSL plans next; (3) modulus-specific divstep bounds.
+- Candidates (at most six): (a) BoringSSL P-384/P-256 Booth schedule check; (b) comb-
+  with-doublings checker for the upstream comb when posted; (c) Agievich's condition
+  is also necessary (above); (d) half-delta upstream change; (e) 14-batch
+  modulus-specific bound for p and n; (f) cross-curve census of tree-safe partitions.
+- Cheap tests of the top two: (a) done, passes (no doubling case for either curve,
+  positive control fires); (d) done, passes (eta-form equivalence and correct
+  inverses at 885 and 900 steps). Both feed the decision below rather than a new card.
+- Allocation: none made by this triage. The two candidates worth a card, (b) and a
+  benchmark of (d), depend on Tavis's go/no-go and on the upstream comb being posted;
+  they are proposed below, not allocated.
 
 * Extension tracks A--F
 
-PENDING
+| Track                          | Verdict                                                                                                                                                       |
+|--------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| A slack rigidity, census       | Drop. Top-digit rigidity is immediate from the closed form: 2^384 - n has 190 bits, so a has (384-190)/6 = 32 top digits 63, matching e_32..e_63 = 63.          |
+| B variable base, L1 combs      | Applied side pre-empted by upstream: Benjamin is moving to a 48 KiB folded signed comb. Keep only the exceptional-case check of that comb (candidate b).    |
+| C ZK fixed-base circuits       | Drop for now. Halo2's gadget already carries its own incomplete-addition argument; no consumer identified for P-384 trees.                                   |
+| D b=1 SIMD tree                | Drop. b=1 tree is a wash in the model and upstream is shrinking the table, which removes the doubling-free structure the tree needs.                       |
+| E schedule verifier / Lean     | Defer. A Python decision script already settles concrete schedules (the Booth check). No demand yet for a Lean library.                                    |
+| F PQC lazy reduction; 14-batch | Drop PQC (out of scope). Modulus-specific bound: sampled maxima 794/791 leave room for 840 (14 batches), but it is a hard open problem worth about 5% of one inversion. |
 
 * Go/no-go decision
 
-PENDING
+Recommendation (Tavis decides): *(3) archive the packet as a completed exploratory
+note*, with two small actions spun out, and *no* ergodis-private card (option 2
+declined: the only Ergodis-shaped item, batched signing, has no API and no consumer).
+
+1. *Now, upstream (owner: Tavis personally):* comment on BoringSSL CL 107008 proposing
+   half-delta divsteps: =eta= decrement 2, 15 batches, cite Wuille genproofhd.md
+   (885 at 384 bits, g <= f) and libsecp256k1 =modinv64_impl.h= (10 x 59 at 256
+   bits). Expected 21% of each inversion, about 1--3% of P-384 signing and keygen.
+   Timely: the reviewer is reading the GCD code this week. Optionally attach
+   =bssl speed= before/after numbers; a small Othello gem-mining card could build
+   BoringSSL at PS3 and run that A/B if Tavis wants measured numbers first.
+2. *When the comb is posted (owner: gem-mining, WAITING card if Tavis approves):*
+   run an exact exceptional-case check of BoringSSL's new folded-signed-comb
+   addition order, using =scripts/c1413_booth_schedule_check.py= as the template, and
+   report either a proof of safety or a failing scalar on the CL.
+3. *Archive:* tracks A, C, D, F; Track E deferred; the tree-wide safety and iff
+   criterion stand as a remark-sized extension of Agievich 2026/1881 with no planned
+   write-up.
 
 * Reproducibility bundle
 
@@ -252,4 +327,19 @@ Each =--check= regenerates the JSON in memory and compares bytes; all three prin
 
 * Mystery ledger
 
-PENDING
+1. *Why does the packet's natural-order schedule fail while BoringSSL's does not?*
+   Settled: different recodings. BoringSSL's top Booth window is the carry bit in
+   {0, 1}; the packet's sign-normalised all-nonzero digits put e_63 = 63 on top.
+2. *What is the I/M ratio of the CL's divstep inversion?* Open. The published
+   numbers leave it between about 20 and 106. Settled only by measurement (one
+   inversion vs one =mul_mont= on the same host); this also decides the b=1 tree sign.
+3. *Gap between sampled divstep maxima (794 p, 791 n half-delta) and the proved 885.*
+   Open, hard (Track F); worth one batch out of 15. No owner proposed.
+4. *Why do P-384's top 32 order digits all equal 63, and why is 29 the largest
+   negative index?* The first is settled by the closed form (190-bit slack). The
+   second is just where the low 194 bits of a fall; no further structure claimed.
+5. *Agievich's sufficient condition looked weaker than the packet's criterion.*
+   Settled: it is the same condition for one split (bit 6 of q), and necessity
+   follows from uniqueness.
+
+No other genuine mystery remains.
