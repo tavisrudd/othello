@@ -1,0 +1,237 @@
+AGREE traces11.csv:ordinary:d=1:q
+AGREE traces11.csv:ordinary:d=1:good_parameters
+AGREE traces11.csv:ordinary:d=1:good_orbits
+NOT-RECOMPUTED traces11.csv:ordinary:d=1:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE traces11.csv:ordinary:d=1:trace
+AGREE traces11.csv:ordinary:d=2:q
+AGREE traces11.csv:ordinary:d=2:good_parameters
+AGREE traces11.csv:ordinary:d=2:good_orbits
+NOT-RECOMPUTED traces11.csv:ordinary:d=2:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE traces11.csv:ordinary:d=2:trace
+AGREE traces11.csv:ordinary:d=3:q
+AGREE traces11.csv:ordinary:d=3:good_parameters
+AGREE traces11.csv:ordinary:d=3:good_orbits
+NOT-RECOMPUTED traces11.csv:ordinary:d=3:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE traces11.csv:ordinary:d=3:trace
+AGREE traces11.csv:ordinary:d=4:q
+AGREE traces11.csv:ordinary:d=4:good_parameters
+AGREE traces11.csv:ordinary:d=4:good_orbits
+NOT-RECOMPUTED traces11.csv:ordinary:d=4:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE traces11.csv:ordinary:d=4:trace
+AGREE traces11.csv:ordinary:d=5:q
+AGREE traces11.csv:ordinary:d=5:good_parameters
+AGREE traces11.csv:ordinary:d=5:good_orbits
+NOT-RECOMPUTED traces11.csv:ordinary:d=5:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE traces11.csv:ordinary:d=5:trace
+AGREE traces11.csv:twisted:d=1:q
+AGREE traces11.csv:twisted:d=1:parameters
+AGREE traces11.csv:twisted:d=1:parameters_repeat
+NOT-RECOMPUTED traces11.csv:twisted:d=1:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE traces11.csv:twisted:d=1:trace
+AGREE traces11.csv:twisted:d=2:q
+AGREE traces11.csv:twisted:d=2:parameters
+AGREE traces11.csv:twisted:d=2:parameters_repeat
+NOT-RECOMPUTED traces11.csv:twisted:d=2:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE traces11.csv:twisted:d=2:trace
+AGREE traces11.csv:twisted:d=3:q
+AGREE traces11.csv:twisted:d=3:parameters
+AGREE traces11.csv:twisted:d=3:parameters_repeat
+NOT-RECOMPUTED traces11.csv:twisted:d=3:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE traces11.csv:twisted:d=3:trace
+AGREE traces5.csv:m=1:d=1:q
+AGREE traces5.csv:m=1:d=1:trace
+AGREE traces5.csv:m=3:d=1:q
+AGREE traces5.csv:m=3:d=1:trace
+AGREE traces5.csv:m=5:d=1:q
+AGREE traces5.csv:m=5:d=1:trace
+AGREE traces5.csv:m=7:d=1:q
+AGREE traces5.csv:m=7:d=1:trace
+AGREE traces5.csv:m=1:d=2:q
+AGREE traces5.csv:m=1:d=2:trace
+AGREE traces5.csv:m=3:d=2:q
+AGREE traces5.csv:m=3:d=2:trace
+AGREE traces5.csv:m=5:d=2:q
+AGREE traces5.csv:m=5:d=2:trace
+AGREE traces5.csv:m=7:d=2:q
+AGREE traces5.csv:m=7:d=2:trace
+AGREE traces5.csv:m=1:d=3:q
+AGREE traces5.csv:m=1:d=3:trace
+AGREE traces5.csv:m=3:d=3:q
+AGREE traces5.csv:m=3:d=3:trace
+AGREE traces5.csv:m=5:d=3:q
+AGREE traces5.csv:m=5:d=3:trace
+AGREE traces5.csv:m=7:d=3:q
+AGREE traces5.csv:m=7:d=3:trace
+AGREE traces5.csv:m=1:d=4:q
+AGREE traces5.csv:m=1:d=4:trace
+AGREE traces5.csv:m=3:d=4:q
+AGREE traces5.csv:m=3:d=4:trace
+AGREE traces5.csv:m=5:d=4:q
+AGREE traces5.csv:m=5:d=4:trace
+AGREE traces5.csv:m=7:d=4:q
+AGREE traces5.csv:m=7:d=4:trace
+AGREE redesign_traces5.csv:d=1:q
+AGREE redesign_traces5.csv:d=1:good_parameters
+AGREE redesign_traces5.csv:d=1:good_orbits
+NOT-RECOMPUTED redesign_traces5.csv:d=1:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE redesign_traces5.csv:d=1:trace
+AGREE redesign_traces5.csv:d=2:q
+AGREE redesign_traces5.csv:d=2:good_parameters
+AGREE redesign_traces5.csv:d=2:good_orbits
+NOT-RECOMPUTED redesign_traces5.csv:d=2:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE redesign_traces5.csv:d=2:trace
+AGREE redesign_traces5.csv:d=3:q
+AGREE redesign_traces5.csv:d=3:good_parameters
+AGREE redesign_traces5.csv:d=3:good_orbits
+NOT-RECOMPUTED redesign_traces5.csv:d=3:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE redesign_traces5.csv:d=3:trace
+AGREE redesign_traces5.csv:d=4:q
+AGREE redesign_traces5.csv:d=4:good_parameters
+AGREE redesign_traces5.csv:d=4:good_orbits
+NOT-RECOMPUTED redesign_traces5.csv:d=4:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE redesign_traces5.csv:d=4:trace
+AGREE redesign_traces5.csv:d=5:q
+AGREE redesign_traces5.csv:d=5:good_parameters
+AGREE redesign_traces5.csv:d=5:good_orbits
+NOT-RECOMPUTED redesign_traces5.csv:d=5:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE redesign_traces5.csv:d=5:trace
+AGREE redesign_traces5.csv:d=6:q
+AGREE redesign_traces5.csv:d=6:good_parameters
+AGREE redesign_traces5.csv:d=6:good_orbits
+NOT-RECOMPUTED redesign_traces5.csv:d=6:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE redesign_traces5.csv:d=6:trace
+AGREE redesign_traces5.csv:d=7:q
+AGREE redesign_traces5.csv:d=7:good_parameters
+AGREE redesign_traces5.csv:d=7:good_orbits
+NOT-RECOMPUTED redesign_traces5.csv:d=7:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE redesign_traces5.csv:d=7:trace
+AGREE redesign_traces5.csv:d=8:q
+AGREE redesign_traces5.csv:d=8:good_parameters
+AGREE redesign_traces5.csv:d=8:good_orbits
+NOT-RECOMPUTED redesign_traces5.csv:d=8:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE redesign_traces5.csv:d=8:trace
+AGREE results11.json:ordinary_traces
+AGREE results11.json:correspondence_traces
+AGREE results11.json:first_coefficients
+AGREE results11.json:reciprocity_sign_candidates
+AGREE results11.json:chosen_reciprocity_sign
+AGREE results11.json:normalized_sector_determinant
+AGREE results11.json:sector_coefficients
+AGREE results11.json:characteristic_polynomial_descending
+AGREE results11.json:cyclotomic_factors
+AGREE results11.json:normalized_remaining_factor
+AGREE results11.json:factorization
+AGREE results11.json:plus_value
+AGREE results11.json:minus_value
+AGREE results11.json:fifth_trace_holdout(predicted=computed)
+AGREE results_followup.json:collision_at_5.traces
+AGREE results_followup.json:collision_at_5.reciprocity_sign
+AGREE results_followup.json:collision_at_5.polynomial
+AGREE results_followup.json:collision_at_5.factorization
+AGREE results_followup.json:collision_at_5.normalized_cyclotomic_factors
+AGREE results_followup.json:collision_at_5.normalized_remaining_factor
+AGREE results_followup.json:redesign_at_5.traces
+AGREE results_followup.json:redesign_at_5.reciprocity_sign
+AGREE results_followup.json:redesign_at_5.polynomial
+AGREE results_followup.json:redesign_at_5.factorization
+AGREE results_followup.json:redesign_at_5.normalized_cyclotomic_factors
+AGREE results_followup.json:redesign_at_5.normalized_remaining_factor
+AGREE results_followup.json:hodge.1.degrees
+AGREE results_followup.json:hodge.1.hodge_numbers
+AGREE results_followup.json:hodge.3.degrees
+AGREE results_followup.json:hodge.3.hodge_numbers
+AGREE results_followup.json:hodge.5.degrees
+AGREE results_followup.json:hodge.5.hodge_numbers
+AGREE results_followup.json:hodge.7.degrees
+AGREE results_followup.json:hodge.7.hodge_numbers
+AGREE results_followup.json:hodge.9.degrees
+AGREE results_followup.json:hodge.9.hodge_numbers
+AGREE results_followup.json:hodge.11.degrees
+AGREE results_followup.json:hodge.11.hodge_numbers
+AGREE results_followup.json:hodge.13.degrees
+AGREE results_followup.json:hodge.13.hodge_numbers
+AGREE results_followup.json:hodge.15.degrees
+AGREE results_followup.json:hodge.15.hodge_numbers
+AGREE results_followup.json:hodge.17.degrees
+AGREE results_followup.json:hodge.17.hodge_numbers
+AGREE results_followup.json:hodge.19.degrees
+AGREE results_followup.json:hodge.19.hodge_numbers
+AGREE results_followup.json:hodge.21.degrees
+AGREE results_followup.json:hodge.21.hodge_numbers
+AGREE results_followup.json:hodge.23.degrees
+AGREE results_followup.json:hodge.23.hodge_numbers
+AGREE results_followup.json:hodge.25.degrees
+AGREE results_followup.json:hodge.25.hodge_numbers
+AGREE results_followup.json:hodge.27.degrees
+AGREE results_followup.json:hodge.27.hodge_numbers
+AGREE results_followup.json:hodge.29.degrees
+AGREE results_followup.json:hodge.29.hodge_numbers
+AGREE results_followup.json:hodge.31.degrees
+AGREE results_followup.json:hodge.31.hodge_numbers
+AGREE results_followup.json:hodge.keys
+AGREE results_followup.json:redesign.root
+AGREE results_followup.json:redesign.kappa
+AGREE results_followup.json:redesign.branch
+AGREE results_followup.json:redesign.residues
+AGREE results_followup.json:conditional_quadratic_characters
+AGREE prior/parabolic_traces.csv:d=1:q
+AGREE prior/parabolic_traces.csv:d=1:good_parameters
+AGREE prior/parabolic_traces.csv:d=1:good_orbits
+NOT-RECOMPUTED prior/parabolic_traces.csv:d=1:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE prior/parabolic_traces.csv:d=1:trace
+AGREE prior/parabolic_traces.csv:d=2:q
+AGREE prior/parabolic_traces.csv:d=2:good_parameters
+AGREE prior/parabolic_traces.csv:d=2:good_orbits
+NOT-RECOMPUTED prior/parabolic_traces.csv:d=2:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE prior/parabolic_traces.csv:d=2:trace
+AGREE prior/parabolic_traces.csv:d=3:q
+AGREE prior/parabolic_traces.csv:d=3:good_parameters
+AGREE prior/parabolic_traces.csv:d=3:good_orbits
+NOT-RECOMPUTED prior/parabolic_traces.csv:d=3:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE prior/parabolic_traces.csv:d=3:trace
+AGREE prior/parabolic_traces.csv:d=4:q
+AGREE prior/parabolic_traces.csv:d=4:good_parameters
+AGREE prior/parabolic_traces.csv:d=4:good_orbits
+NOT-RECOMPUTED prior/parabolic_traces.csv:d=4:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE prior/parabolic_traces.csv:d=4:trace
+AGREE prior/parabolic_traces.csv:d=5:q
+AGREE prior/parabolic_traces.csv:d=5:good_parameters
+AGREE prior/parabolic_traces.csv:d=5:good_orbits
+NOT-RECOMPUTED prior/parabolic_traces.csv:d=5:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE prior/parabolic_traces.csv:d=5:trace
+AGREE prior/parabolic_traces.csv:d=6:q
+AGREE prior/parabolic_traces.csv:d=6:good_parameters
+AGREE prior/parabolic_traces.csv:d=6:good_orbits
+NOT-RECOMPUTED prior/parabolic_traces.csv:d=6:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE prior/parabolic_traces.csv:d=6:trace
+AGREE prior/parabolic_traces.csv:d=7:q
+AGREE prior/parabolic_traces.csv:d=7:good_parameters
+AGREE prior/parabolic_traces.csv:d=7:good_orbits
+NOT-RECOMPUTED prior/parabolic_traces.csv:d=7:fallback_count: external BSGS fallback counter, implementation-specific
+AGREE prior/parabolic_traces.csv:d=7:trace
+AGREE prior/upgrade_results.json:parabolic.rows[0]
+AGREE prior/upgrade_results.json:parabolic.rows[1]
+AGREE prior/upgrade_results.json:parabolic.rows[2]
+AGREE prior/upgrade_results.json:parabolic.rows[3]
+AGREE prior/upgrade_results.json:parabolic.rows[4]
+AGREE prior/upgrade_results.json:parabolic.rows[5]
+AGREE prior/upgrade_results.json:parabolic.rows[6]
+AGREE prior/upgrade_results.json:parabolic.traces
+AGREE prior/upgrade_results.json:parabolic.trace8_mod3
+AGREE prior/upgrade_results.json:parabolic.determinant_candidates
+AGREE prior/upgrade_results.json:parabolic.normalized_det
+AGREE prior/upgrade_results.json:parabolic.characteristic_polynomial_descending
+AGREE prior/upgrade_results.json:parabolic.degree12_factor_descending
+AGREE prior/upgrade_results.json:parabolic.plus_tate_multiplicity
+AGREE prior/upgrade_results.json:parabolic.minus_tate_multiplicity
+NOT-RECOMPUTED prior/upgrade_results.json:detectors: outside the C1416 bundle scope (Kummer detectors / conductor data)
+NOT-RECOMPUTED prior/upgrade_results.json:higher_weights_43: outside the C1416 bundle scope (Kummer detectors / conductor data)
+NOT-RECOMPUTED prior/upgrade_results.json:smallest_residual_orbits: outside the C1416 bundle scope (Kummer detectors / conductor data)
+NOT-RECOMPUTED prior/upgrade_results.json:sym7_conductor: outside the C1416 bundle scope (Kummer detectors / conductor data)
+AGREE prior/symbolic_results.json:root_curve.discriminant
+AGREE prior/symbolic_results.json:root_curve.j
+AGREE prior/symbolic_results.json:root_curve.kernel_x
+AGREE prior/symbolic_results.json:root_curve.kernel_y_squared
+AGREE prior/symbolic_results.json:parabolic_degree12_cyclotomic_factors
+NOT-RECOMPUTED prior/symbolic_results.json:return_resultants: outside the C1416 bundle scope (Kummer return resultants)
+SUMMARY agree=208 disagree=0 not_recomputed=28

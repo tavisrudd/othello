@@ -1,0 +1,9 @@
+{
+  "boundary_terms": {"p11": {"a_mod_p": 5, "chi_81a": 1, "chi_9": 1, "p": 11}, "p5_collision": {"a_mod_p": 5, "chi_81a": 0, "chi_9": 1, "p": 5}, "p5_redesign": {"a_mod_p": 2, "chi_81a": -1, "chi_9": 1, "p": 5}, "p7": {"a_mod_p": 5, "chi_81a": -1, "chi_9": 1, "p": 7}},
+  "family": {"a5_discriminant": "2176782336*t^9 + 52242776064*t^8 - 1123219685376*t^7 - 8968343224320*t^6 + 321619590144000*t^5 - 2906004418560000*t^4 + 12706966886400000*t^3 - 27917233459200000*t^2 + 24794911296000000*t", "a5_j_invariant": "(t^4 + 36*t^3 + 270*t^2 + 756*t + 729)/t", "cubic_at_0": "(x - 27a)^2 (x + 54a)", "cubic_at_infinity": "(x - 3)^2 (x + 6)", "discriminant": "-16(4A^3+27B^2) = 2^12 3^12 t (t+27)^2 (t-a)^6", "j_invariant": "(t+27)(t+3)^3/t", "tangent_squareclass_at_0": "81a", "tangent_squareclass_at_infinity": 9},
+  "mod3_sign_argument_p7": {"chi_7(-135)": -1, "h7_equals_a_mod3_for_a_pm1_q1": 1},
+  "real_trace": {"a=5": -2, "formula": "-1 - sgn(a)"},
+  "redesign": {"a": "-367470340996483/10923150590361", "kappa": "2236297/3305019", "kappa_squared_is_root_ratio": 1, "real_trace": 0, "residues": [[5, 2], [7, 5], [11, 5], [17, 5], [43, 5], [107, 5]], "root": "-729/11", "valuations_a_minus_5": {"v017(a-5)": 2, "v043(a-5)": 2, "v107(a-5)": 2}},
+  "section3_correspondence": {"D": "(t^3 - 5*t^2)/(45*t - 6561)", "D_mod_11": "t^2", "kernel_abscissa": "3*t^2 + 66*t - 405", "kernel_y_squared": "11664*t^4 + 139968*t^3 - 3849120*t^2 + 22161600*t - 39366000", "t_times_b_mod_11": 3, "velu_A_prime": "A - 10(3r^2 + A) = D^2 A(729/t)", "velu_B_prime": "B - 14(5r^3 + 3Ar + 2B) = D^3 B(729/t)", "w_squared": 2187},
+  "squareclasses": {"candidates": [1, -1, 2, -2, 3, -3, 6, -6], "split_at_5_and_11": [1, -6], "t_over_w_constant_squareclass": -11}
+}

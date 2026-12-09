@@ -88,6 +88,7 @@
 - [2026-12-08 Tue 18:05] [[file:../C1399/index.org][C1399]] — Replayed Packets 01-03 & 05 (all byte-identical); evaluated F_{43^2} fixed-line sums (r=[9,1,8,9,0] mod 17, functional 4 != 0 mod 17, 0/300 l_S mismatches); Astra+Opus unanimous on standalone sequel paper sym5-griffiths-all-depth
 - [2026-12-08 Tue 18:43] [[file:../C1406/index.org][C1406]] — Built, doubly verified (C + independent Rust), cold-refereed by Astra & Opus (all Major/Minor comments resolved, including a(8)b(8)=12^2 mod 43), and exported sym5-griffiths-all-depth v0.1.0 to ~/src/math-papers/sym5-griffiths-all-depth (ef03955, findings=0)
 - [2026-12-09 Wed 15:51] [[file:../C1423/index.org][C1423]] — a-line variation MC_{-1}(Sym^7 V) has full O(14) monodromy; Tate screens forced by orthogonal parity (det ~ chi_{Q(sqrt a)}); rational (4,4) points atypical; p=13 is the one decisive test (C1425)
+- [2026-12-09 Wed 15:58] [[file:../C1416/index.org][C1416]] — Sym7 packet reviewed: math correct (gaps listed), screens parity-forced, certificates independently replayed in PARI (208/208); obstruction folded into sym5-griffiths-all-depth v0.1.6; p=13 test is C1425
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

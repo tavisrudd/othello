@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1416
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   User request: triage /home/tavis/Downloads/sym7_tate_followup_packet.zip (subsumes sym7_research_packet.zip)
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-09 Wed 15:34]
+  Agent: opus-5.5-medium
+  Session-ID: e470352b-d223-43be-a3e2-f29fdf083270
+- Card state STARTED → DONE [2026-12-09 Wed 15:58]
+  Note: Sym7 packet reviewed: math correct (gaps listed), screens parity-forced, certificates independently replayed in PARI (208/208); obstruction folded into sym5-griffiths-all-depth v0.1.6; p=13 test is C1425
   Agent: opus-5.5-medium
   Session-ID: e470352b-d223-43be-a3e2-f29fdf083270
 :END:
@@ -83,10 +87,15 @@ and **subsumes** =/home/tavis/Downloads/sym7_research_packet.zip=.
   $p = 5$ nearby-cycle comparison and characteristic-zero seed search, or
   (c) archive with no further spend.
 
-* TODO Run full literature audit and independent proof review of the real-place Hodge obstruction
+* DONE Run full literature audit and independent proof review of the real-place Hodge obstruction
 :PROPERTIES:
 :ID: org:01a25c35-4dab-7118-bf0e-20a4829d0cf5
 :ADDED: [2026-12-09 Wed 12:08]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 15:58] \\
+  Agent: opus-5.5-medium
+  Session-ID: e470352b-d223-43be-a3e2-f29fdf083270
 :END:
 
 Execute a full literature audit per
@@ -97,10 +106,15 @@ Independently audit the proof steps in =followup/FOLLOWUP.md= for the real
 trace $-1 - \operatorname{sgn}(a)$ and the $a > 0$ no-real-spread obstruction,
 identifying any hidden hypotheses or gaps.
 
-* TODO Replay p=5 and p=11 Frobenius certificates to Othello reproducibility standards and decide next step
+* DONE Replay p=5 and p=11 Frobenius certificates to Othello reproducibility standards and decide next step
 :PROPERTIES:
 :ID: org:01a25c36-9328-701f-908c-2262e5d70807
 :ADDED: [2026-12-09 Wed 12:10]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 15:58] \\
+  Agent: opus-5.5-medium
+  Session-ID: e470352b-d223-43be-a3e2-f29fdf083270
 :END:
 
 Port and replay the C++17 and Python verifiers under =notes/C1416/= per
@@ -109,3 +123,5 @@ Port and replay the C++17 and Python verifiers under =notes/C1416/= per
 of the fifth-trace holdout at $p = 11$ and the redesigned branch at $p = 5$).
 Record the triage verdict on whether the $p = 5$ tame nearby-cycle comparison
 and characteristic-zero seed search merit a follow-on campaign.
+
+Result: [[file:2026-12-09-c1416-sym7-triage.md][2026-12-09-c1416-sym7-triage.md]]; bundle =bundle/= (=make check=).
