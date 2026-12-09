@@ -89,8 +89,8 @@ the drawing tags it as forthcoming and a reader will look for it.
 Paper V now proves the upper marked companion correspondence. D1 deliberately
 shows two distinct cubic lines—conference and chordal—rather than the
 superseded claim that all three sources produce one cubic. Paper IV is a
-separate solid reconstruction branch; the absence of a connecting edge to
-the upper branch is load-bearing.
+separate solid reconstruction branch; the figure deliberately draws no edge
+to the upper branch.
 
 One promotion distinction remains in D6. **The return arrow of
 `\ClebschCausalSpine[final]` is a
