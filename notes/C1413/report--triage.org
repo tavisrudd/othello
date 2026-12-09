@@ -1,0 +1,255 @@
+#+title: C1413 triage report: P-384 schedule-certificate packet
+#+date: 2026-12-09
+#+property: LANE gem-mining
+
+* Summary
+
+- *BoringSSL speed track (first priority).* The packet's motivating patch is
+  BoringSSL Gerrit CL 107008 "Add nistz assembly for P-384" (owner Vlad Krasnov,
+  created 2026-12-06, patch set 3 commit =8029efa2f43b= uploaded 2026-12-09 by
+  David Benjamin). It is *open and in active review, not merged*. Benjamin wrote on
+  2026-12-09 that he will take the CL over, finish reading the GCD (divstep) code,
+  and then probably switch the 195 KiB =select_w6= table to a "folded signed comb"
+  of 48 KiB (measured: same speed), with a 3 KiB variant (1.36x slower) for
+  =OPENSSL_SMALL=. BoringSSL main has a preparatory commit (=422023033=, 2026-12-08).
+- *Half-delta divsteps are the one timely, independently valuable item.* The CL runs
+  19 batches of 60 standard divsteps (1,140 steps; it cites Bernstein--Yang Theorem
+  11.2, which needs 1,110 at 384 bits). Wuille's half-delta variant has a *proved*
+  generic bound of 885 steps at 384 bits for 0 <= g <= f, so 15 batches suffice: a
+  21% cut in inversion work from a two-line change (=eta= decrement 1 -> 2, batch
+  count 19 -> 15). Nobody has raised it on the CL. Modelled effect: about 1--4% of
+  P-384 signing and keygen time; verification is under 1%.
+- *Packet's schedule gains.* For one signature (b=1) the affine tree is a wash in the
+  abstract field-operation model (break-even at I/M of about 55; the inferred I/M of
+  the CL's divstep inversion is 30--75) and it keeps the full 192 KiB table scan,
+  the opposite of where upstream is heading. For batched signing (b >= 8) the model
+  gives 1.5--1.8x fewer field-operation equivalents than a baseline that also batches
+  its inversions; this is real arithmetic but needs a batch-signing API BoringSSL does
+  not have.
+- *Mathematical core re-verified, all items agree* (unique full-support
+  representation, 621,795,050, depth 7, counterexample), by independent methods,
+  plus brute-force validation of Theorems 1 and 2 on toy parameters.
+- *New check:* BoringSSL's actual serial Booth schedule (P-384 in CL 107008, and
+  P-256 on main) has *no* doubling case for any scalar in [0, n); the packet's
+  "natural-order counterexample" does not transfer to BoringSSL's recoding.
+- *Novelty:* see § Novelty audit.
+- *Recommendation:* see § Go/no-go decision.
+
+* Track 1: BoringSSL speed
+
+** What BoringSSL does (CL 107008 PS3, read at source level)
+
+Sources: Gerrit REST API snapshots in =sources/= (detail extract and all published
+comments, fetched 2026-12-09); source files fetched with
+=git fetch origin refs/changes/08/107008/3= into a blobless clone of
+=https://boringssl.googlesource.com/boringssl= (main at =f4fa657fc07c=, 2026-12-08);
+hashes in =sources/fetched-sources.sha256=.
+
+- Fixed base (=ecp_nistz384_point_mul_base=): 65 Booth w=6 windows, table
+  =ecp_nistz384_precomputed[65][32]= (affine, 195 KiB), one constant-time
+  =select_w6= scan of 32 entries per window, then 64 calls to
+  =ecp_nistz384_point_add_affine= in low-to-high window order. =point_add_affine= is
+  8M + 3S (counted in =p384-armv8-asm.pl=). The source comment says it "does not work
+  if p and t are the same non-infinity point"; infinity inputs are masked.
+- Variable base: Booth w=5 with a 16-entry Jacobian table and 5 doublings per window.
+- Signing inversions: one field inversion (affine x of kG) and one scalar inversion
+  (k^-1). With 128-bit integers both use =ecp_nistz384_divstep_inverse0=: standard
+  divsteps in eta = -delta form, =kP384DivstepBatches = 19= x =kP384DivstepBits = 60=,
+  comment "Theorem 11.2 of safegcd-20190413.pdf bounds the number of divsteps. 1140
+  exceeds the bound for 384-bit inputs." Addition chains remain the fallback.
+- Gerrit history for P-384 speed: CL 40784 "Optimizing ECDSA P-384 signing" (2020,
+  open, stale), CL 51825 "P-384 C implementation with Fiat-crypto field arithmetic"
+  (2022, open, stale), CLs 65287/65307 bn_mont_mul 384/576-bit specialisations
+  (2024, open). Only CL 107008 is live.
+- Reviewer state (2026-12-09 00:47 UTC): Benjamin has read the divstep matrix code
+  but "haven't read =ecp_nistz384_divstep_fg= and =ecp_nistz384_divstep_de= yet".
+  No comment mentions half-delta, Wuille, or the step count.
+
+** (a) Which claimed gains are real
+
+Model inputs and sweep: =scripts/c1413_cost_and_divsteps.py= (Part B),
+output =certs/c1413_cost_and_divsteps.json=. M = field multiplication, S =
+squaring, I = field inversion; "M-eq" = M-equivalents at the stated S/M and I/M.
+Per-signature costs cover the fixed-base multiplication and the two inversions only.
+
+Baseline per signature (CL 107008): 64 x (8M + 3S) + 2I. Packet affine tree:
+(314 - 21/b)M + 63S + (7/b)I field-side plus one scalar inversion.
+
+| I/M | b  | BoringSSL serial | BoringSSL + batched inversions | Packet affine tree | Ratio |
+|-----+----+------------------+--------------------------------+--------------------+-------|
+|  40 |  1 |            755.2 |                          755.2 |              666.5 | 1.13  |
+|  55 |  1 |            785.2 |                          785.2 |              786.5 | 1.00  |
+|  75 |  1 |            825.2 |                          825.2 |              946.5 | 0.87  |
+| 100 |  1 |            875.2 |                          875.2 |             1146.5 | 0.76  |
+|  55 |  8 |            785.2 |                          695.0 |              422.9 | 1.64  |
+|  75 |  8 |            825.2 |                          700.0 |              442.9 | 1.58  |
+|  55 | 32 |            785.2 |                          684.6 |              383.6 | 1.79  |
+
+(S/M = 0.85; the S/M = 1 rows are in the JSON and move the ratios by under 0.05.)
+
+The I/M of the CL's divstep inversion is not pinned by the published numbers. Solving
+the M5 Pro keygen/sign/sign-with-chains numbers for (time per M, I) gives I/M from 21
+to 106 over S/M in [0.7, 1] and 0--2 microseconds of non-arithmetic keygen overhead;
+at S/M = 0.85 the range is 31--73. The system is ill-conditioned; only a measurement
+pins it.
+
+- *b = 1:* no demonstrated gain. Break-even is I/M = 54.8 (S/M = 0.85), inside the
+  plausible range, so the sign of the effect is unknown, and any effect is within
+  about +-15% of the arithmetic part. The tree still needs 64 table scans of 32
+  entries (192 KiB), the same memory traffic as now, and it is incompatible with the
+  doubling-based 48 KiB comb that upstream plans to adopt. Verdict: not worth an
+  upstream proposal.
+- *b >= 8:* the arithmetic gain is real in this model: 1.5--1.8x fewer M-eq than a
+  baseline that also batches its two inversions with Montgomery's trick. After the
+  fixed per-signature overhead (nonce derivation, hashing, scalar arithmetic: 2--4
+  microseconds of the 16.5 on M5 Pro under the same model) this is roughly 1.3--1.5x
+  signing throughput, an auditor's estimate. Here the packet's certificate is
+  load-bearing: one zero denominator would poison a whole batch inversion, and the
+  all-nonzero signed-odd recoding plus the order certificate is what excludes it.
+  But BoringSSL exposes no batch ECDSA-signing API (=include/openssl/ecdsa.h= on main
+  has no batch entry point), so this is an API proposal, not a patch.
+
+** (b) Divsteps: independently valuable and timely
+
+| Bound at 384 bits                                    | Steps | 60-step batches |
+|------------------------------------------------------+-------+-----------------|
+| CL 107008 as written                                  |  1140 |              19 |
+| Bernstein--Yang Thm 11.2, d >= 46: floor((49d+57)/17) |  1110 |              19 |
+| Wuille standard-divstep hull (verified M <= 2^6606)   |  1087 |              19 |
+| Wuille half-delta hull (verified M <= 2^4096)         |   885 |              15 |
+| Wuille half-delta generic proof (genproofhd.md, g<=f) |   885 |              15 |
+
+- 885 = 15 x 59 exactly, so 15 batches of 59 or of 60 both work. libsecp256k1 ships
+  the same half-delta recurrence ("zeta = -(delta+1/2)", 10 x 59 = 590 steps at 256
+  bits) in =src/modinv64_impl.h=, so the variant has a production precedent.
+- The change in BoringSSL's eta form is =e = maybe_negate(e, swap) - 2= instead of
+  =- 1= (start value unchanged), plus =kP384DivstepBatches = 15= and the comment.
+  The script checks, on 200 inputs per modulus for 64 steps, that this eta-form update
+  is step-for-step Wuille's half-delta recurrence, and that a constant 885-step and a
+  900-step half-delta inversion return the correct inverse mod p and mod n on 76
+  inputs each. The precondition 0 <= g <= f holds because =x= is fully reduced mod m.
+  The per-batch matrix bound |u| + |v| <= 2^60 does not depend on the delta rule
+  (each step matrix has row 1-norm at most 2), so the CL's overflow argument carries
+  over. This last point is the auditor's argument, not a test.
+- Status: *not in the CL, not merged, not proposed anywhere I could find* (Gerrit
+  full-text queries "divsteps", "P-384 status:open"; BoringSSL main log grep for
+  divstep/safegcd/bernstein: empty). Timeliness is high: the reviewer is reading the
+  GCD code now and has offered to take over the CL.
+- Value: 4/19 = 21% of each inversion. Modelled effect on signing (two inversions):
+  1.0--2.9% at S/M = 0.85, extreme range 0.05--3.8%; keygen (one inversion in 11.5
+  microseconds) 0.8--2.0%; verification under 1% (=ecp_nistz384_cmp_x_coordinate=
+  compares X with r Z^2 and needs no field inversion, leaving at most s^-1).
+- Sampled iteration maxima (not bounds): standard 830 (p), 829 (n); half-delta 794
+  (p), 791 (n) over 1,888 deterministic inputs each. The packet reported 829/828 and
+  790/788 on its own sample; consistent.
+
+** (c) What settles it, and who owns it
+
+1. *Divsteps:* a reviewer comment on CL 107008 proposing the two-line change with
+   the Wuille genproofhd citation and the libsecp256k1 precedent, plus =bssl speed
+   -filter "ECDSA P-384"= and keygen before/after on one x86-64 and one AArch64 host.
+   Owner: Tavis personally (upstream review), not an Othello or Ergodis card. If
+   Tavis wants numbers before commenting, a small Othello card could build BoringSSL
+   at PS3 and run the A/B; that build was out of C1413 scope.
+2. *b = 1 tree:* a micro-benchmark of one divstep inversion vs one =mul_mont= on the
+   same host pins I/M and decides the sign. Not worth doing unless (3) happens.
+3. *Batched signing:* only meaningful with a batch API and a consumer. Owner would be
+   a gated ergodis-private card; not recommended now.
+4. *Upstream comb:* when Benjamin posts the folded signed comb, its addition order
+   will need an exceptional-case argument for =point_add_affine=. The C1413 Booth
+   checker (=scripts/c1413_booth_schedule_check.py=) is the template: decide the
+   schedule exactly, or produce a failing scalar. This is the one place the packet's
+   carry-state method meets a live upstream need.
+
+* Track 2: mathematical re-verification
+
+Script =scripts/c1413_verify_core.py=, output =certs/c1413_verify_core.json=. Methods
+differ from the packet's (both of whose checks scan digits low to high).
+
+| Claim                                                        | Packet      | C1413                         | Method                                           |
+|--------------------------------------------------------------+-------------+-------------------------------+--------------------------------------------------|
+| n has a unique representation in D0^64, full support         | {64: 1}     | {64: 1}                       | top-down remainder recursion with magnitude cut  |
+| Order digits (low to high)                                   | as listed   | identical                     | enumerated unique solution                       |
+| Negative digit indices / largest                             | max 29      | 17 indices, max 29            | direct                                           |
+| Safe unordered root partitions                               | 621,795,050 | 621,795,050                   | sum of 2^i over negative digits                  |
+| Minimum safe depth                                           | 7           | 7 (side without 63 has <= 30) | depth bound; 32/32 split infeasible              |
+| Natural-order counterexample                                 | f80000...8d | identical                     | 2 e_63 B^63 - n; digits are -e below 63          |
+| Counterexample fails on the curve                            | asserted    | H = R = 0 at the root         | own Jacobian arithmetic; nG = O checked          |
+| Theorem 1 (proper subtrees safe)                             | proof       | 0 violations on 12 toys       | brute force over all nonces and subtree pairs    |
+| Theorem 2 (iff criterion)                                    | proof       | 0 mismatches on 12 toys       | brute force; safe counts 0..31 incl. mixed cases |
+| Signed-odd recoding equals packet closed form                | proof       | 2,004 inputs agree            | remainder walk vs a = (k'+B^W-1)/2               |
+
+Toy parameters: (B, W) in {(4,5), (8,3), (4,6)}, four moduli each with a unique
+full-support representation chosen to span the range of predicted safe counts.
+The toy census is recorded too: 108/256, 112/128 and 324/1024 of the odd n in
+(B^W/2, B^W) have a unique full-support representation.
+
+*Agreement: complete.* No disagreement with any packet number.
+
+** Additional result: BoringSSL's own serial schedule is exception-free
+
+Script =scripts/c1413_booth_schedule_check.py=, output =certs/c1413_booth_schedule.json=.
+With bit-exact emulation of =booth_recode_w6= / =calc_wvalue=, the failure condition
+for the serial loop is S_i = T_i (mod n) with S_i = sum_{j<i} d_j 2^{6j} and
+T_i = d_i 2^{6i} nonzero. A magnitude bound excludes every window except the top one
+(P-384: window 64; P-256: window 36), and exact enumeration of the top digit and
+multiplier finds *no* scalar in [0, n) with a doubling case, for both curves. A
+positive control (synthetic odd modulus 11 * 2^380 + 1) finds the predicted failing
+scalar k = 2^385 - 2n, so the enumerator can detect one. Closed form for P-384: the
+top Booth window is the carry bit b_383 in {0, 1}; a collision would need
+k = 2^385 - m n in [2^383, n), impossible for n > 3/4 * 2^384.
+
+This explains the apparent conflict: the packet's counterexample comes from its own
+recoding (sign-normalised k', all-nonzero digits up to +-63), not from BoringSSL's.
+
+* Novelty audit
+
+PENDING (delegated literature audit; see =c1413-literature-audit.md=).
+
+* Extension tracks A--F
+
+PENDING
+
+* Go/no-go decision
+
+PENDING
+
+* Reproducibility bundle
+
+Working directory for every command: any directory other than =notes/C1413/= (the
+scripts take output paths as arguments). Python 3.13.18 (nix profile), standard
+library only.
+
+#+begin_src sh
+R=/home/tavis/src/othello/notes/C1413
+cd /tmp
+python3 -I $R/scripts/c1413_verify_core.py        --check $R/certs/c1413_verify_core.json
+python3 -I $R/scripts/c1413_booth_schedule_check.py --check $R/certs/c1413_booth_schedule.json
+python3 -I $R/scripts/c1413_cost_and_divsteps.py   --check $R/certs/c1413_cost_and_divsteps.json
+(cd $R && sha256sum -c SHA256SUMS)
+#+end_src
+
+Each =--check= regenerates the JSON in memory and compares bytes; all three print
+=check: OK=. Runtimes: about 12 s, under 1 s, about 4 s.
+
+- Inputs: =packet/zip/p384-research-packet/= (extracted, SHA256SUMS inside verified
+  OK); source archive hashes in =packet/INPUT.sha256=
+  (zip =4ffa8457...5be35=, standalone script =725a0604...98fd3=, byte-identical to
+  the copy inside the zip). The packet scripts were read but not run: the
+  re-verification is independent of them.
+- Independent replay: the core certificate is recomputed by methods different from
+  both packet scripts; Theorems 1 and 2 are brute-forced on toys; the counterexample
+  is checked on the curve. The Booth check carries a positive control. The divstep
+  bounds are cited (Wuille genproofhd.md is a written proof; the hull formulas are
+  computational), not re-proved here.
+- Not certified: any cycle count, the I/M range (model inference), and the 1.3--1.5x
+  batched throughput figure (auditor estimate).
+- Hashes: =SHA256SUMS= (scripts, certificates, Gerrit snapshots);
+  =sources/fetched-sources.sha256= (Gerrit raw JSON, BoringSSL PS3 files
+  =p384-nistz.cc.inc= and =p384-armv8-asm.pl=, safegcd-bounds README and
+  genproofhd.md at commit =06abb7f7=, libsecp256k1 =modinv64_impl.h= at master
+  =813a75ea=, Bernstein--Yang safegcd-20190413.pdf).
+
+* Mystery ledger
+
+PENDING
