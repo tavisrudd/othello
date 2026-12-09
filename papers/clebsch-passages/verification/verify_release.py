@@ -70,6 +70,11 @@ def check_public_vocabulary() -> None:
             continue
         source = path.read_text(encoding="utf-8")
         for name, pattern in patterns.items():
+            # Programme numbering is allowed in repository-level metadata
+            # (papers/style-guide.md, "Programme papers"): the README's series
+            # section gives this paper its series numeral.
+            if name == "superseded paper name" and relative == "README.md":
+                continue
             if pattern.search(source):
                 raise SystemExit(
                     f"clebsch-passages release: FAIL [{name} in {relative}]"

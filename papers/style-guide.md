@@ -313,6 +313,15 @@ checked the results, reviewed all AI-assisted material, and takes
 responsibility for all content. A paper may add one sentence naming tools
 used for exact computation.
 
+Two forms are approved (Tavis, 2026-12-09), and an export check accepts either,
+compared word for word after whitespace normalization: the standard form of
+*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group* and
+`sym5-griffiths-density`, and the formal-proof form, which differs only in its
+list: "the systems assisted with proof exploration, literature research,
+symbolic and finite computation, code and formal-proof development,
+verification, and manuscript drafting and revision". Any other wording is a
+stop for the author.
+
 Every paper README carries the same text as an "AI assistance" section
 immediately before its Citation section (or before License if there is no
 Citation section).
