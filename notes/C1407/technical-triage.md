@@ -1,0 +1,25 @@
+# C1407 — triage of the packet's proof-polish items T1–T5 (`intake/TECHNICAL_REVIEW.md`)
+
+**Date:** 2026-12-09. Source: `papers/conference-noise-metastability/body.tex`, §7–8. No theorem's
+content changed. The statement of `thm:markov` was reworded (mode of convergence made explicit).
+Its claim-map row was re-examined: it describes only limit-chain facts, and its cautions already
+exclude the finite-dimensional-distribution limit. The statement digest was then refreshed with
+`refresh_claim_digests.py thm:markov` (single label, after review).
+
+| Item | Verdict | Change (by label / location) |
+|---|---|---|
+| T1 subsequence in resolvent proof | Accepted: exposition gap | `thm:markov` proof: the bound \|a^{ε,δ}\| ≤ ‖g‖∞/λ gives a convergent subsequence; every limit point satisfies (λM+G_δ)a = Mg + O(δ²). Coercivity λM+G_δ ≥ λ min m̃ (uniform in δ) gives limsup_ε \|a^{ε,δ} − (λM+G_δ)^{-1}Mg\| ≤ Cδ² for the whole family, then δ→0. Checked Q = −M^{-1}G_0 against `eq:chain`. |
+| T2 iterated limits | Accepted (scope wording) | The final f.d.d. display and the autocorrelation remark now use lim_δ limsup_ε \|error\| = 0 (the inner limit was never shown to exist). The theorem statement says so and adds "no path-space or holding-time convergence is claimed". The optional fixed-δ strengthening was **not** attempted. |
+| T3a "scales as" | Accepted | §8 opening: "spectral gap is at least of order ε/δ²" (only a lower bound is proved). |
+| T3b uniform range | Accepted, with a correction to the packet | Step 2: c₀ ≤ (4R₀)^{-4} gives 2r₀ ≤ δ/2, so the core and collar fit and horns have length ≥ δ/2. The packet's c₀ ≤ (2R₀)^{-4} only gives r₀ ≤ δ/2, which is not enough for the core of radius 2r₀ plus a collar. |
+| T3c `horn-deriv` in the resolvent proof | Accepted | One sentence added: Step 1 (Y-average gradient bound) followed by `eq:horn-deriv` (ω-average) gives ∫\|f̄_e'\|²ρ_e ≤ Cε^{-1}D(f) with the same weight. Scaling rechecked: (ε^{-4}δ⁴)(ε^{-1}D) = δ⁴ ε^{-5}D. |
+| T3d Hardy gluing | Reviewed, no change | Step 3 already states the overlap fraction p₀ and the elementary overlap variance bound; the off-horn anchoring to the collar is explicit. |
+| T3e citations | Accepted | Added `muckenhoupt` (Studia Math. 44), `bakryemery` (Sém. Probab. XIX, LNM, 1985), `holleystroock` (J. Stat. Phys. 46). Metadata from Crossref only; the LNM volume number was not confirmed, so it is omitted. Not registered as `\imports` (optional; follow-up). |
+| T4 general Markov extension | Accepted as explicit substitutions | "Extends verbatim" replaced by: common d, f at all vertices; time ε^{-(d+2)/4}; valley variance Cδ²ε^{(d-2)/4}; collar error O(ε^{d/4}); ρ_e ≍ ε^{(N-1)/2} r^{-(d-1)}; horn bound Cδ^{d/2}. Each exponent was rederived from mass ε^{f/2+d/4} and Dirichlet scale ε^{(N+1)/2} (f+d = N). |
+| T5 terminology | Reviewed, no change | U is the shifted energy throughout; "exact" in the abstract is attached to the leading conductance coefficient; selection is stated as a weak limit; the global spectral gap stays open (the `thm:time` ledger row). |
+
+Ledger: the `thm:markov` conclusion column now notes the iterated-limsup sense. This is not a
+novelty change.
+
+Validation: `make verify verify-formal manuscript illustrated` exits 0 after the digest refresh;
+the final LaTeX passes have no warnings.
