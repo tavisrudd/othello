@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1417
 :LANE:     conference-networks
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1404 closeout: headline is a theorem modulo H3a; targeted search (report Sec. 15) supports it; Claim P route
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0
 :ID: org:01a25c7e-0be0-75c6-ad53-0f7901746682
 :ADDED: [2026-12-09 Wed 13:28]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 13:33]
+  Agent: opus-5.5-medium
+  Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0
 :END:
 #+title: C1417 — Order-26 H3a: prove kappa>=6 forces z^2 two-valued (Claim P), closing the binary-vertex selection theorem
 #+date: 2026-12-09
