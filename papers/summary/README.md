@@ -101,7 +101,7 @@ flowchart LR
     CR["Clebsch Deep-Hole Rigidity<br/>([6,3,4]₁₁ · q=11 unique)"]
     CF["Quadratic Trade Rigidity<br/>(B₃/F₇ & H₃/F₁₁)"]
     CP["Hitchin Double Cover<br/>(z² = 5J₀ · Gaunt cubic)"]
-    CC["Chordal vs. Conference Cubics<br/>(residual C₂-torsor)"]
+    CC["Chordal vs. Conference Cubics<br/>(golden frame determinants)"]
     CS["Conference Cut Spectra<br/>(order 6 unique · holonomy)"]
     CM["Clebsch Cubic-Phase Magic<br/>([[22,10,2]]₁₁ · [[14,6,2]]₇)"]
     NM["Noise Chooses Six States<br/>(10 Kuramoto oscillators · C² = 9I)"]
@@ -139,6 +139,7 @@ flowchart LR
   end
 
   SD -. generalizes .-> CR
+  CC -. same pencil .-> A5
 ```
 
 ---
