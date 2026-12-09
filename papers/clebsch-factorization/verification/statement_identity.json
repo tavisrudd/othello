@@ -1,7 +1,7 @@
 {
   "schema": "clebsch-factorization-statement-identity-v1",
   "source": "clebsch_factorization.tex",
-  "source_sha256": "9d7435e423b219c38429cb410c4a144e5c170c97d163985169d11743e54367a3",
+  "source_sha256": "41136c532a890839f2625c9c2bd5d6b4aed93faeb081ad1fed56a1ebb0d07960",
   "statement_count": 31,
   "statements": [
     {

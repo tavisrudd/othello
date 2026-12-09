@@ -11,14 +11,14 @@
   "trust_manifest_sha256": "62cc17ce3810db416532c5520026f2109e608c5839383e05a57478c672400955",
   "runner_sha256": "ea5e28887c323ac9872df30df9cdb077c8a04290f183a1e07b1e9567089e1fe2",
   "review_sources_sha256": {
-    "normalized_manuscript": "93c25d995703394d132d5e92c09c8a1864c07f8d4c2073cb5f38b36a5162a921",
+    "normalized_manuscript": "84e759031eeb3901355cdabbeba966d175d40101a623ae87342489e94f1bb6c4",
     "normalized_statement_identity": "157a5c40bec2053c251489af1eb72ceac3697df23ac05a2880b9daa98d215410",
     "statement_extractor": "902ba1d31789d308d74b9e97252004ec55a8de79e5d8432773d4ccf64756d5db",
     "release_boundary_checker": "17074251080caf9246bb8ea374d197fd1a899792b384fcecfe108a8bef4b7ce2",
     "manuscript_checker": "f8e9beb7ad5653f5354027d210b09ab64709f5aed3a62c7448aa92cf6fe2adcd",
     "paper_flake_nix": "8c6e68012ee70585c3df5d4fdf7bd4dd3565c89ff019158545026ff230cd6cff",
     "paper_flake_lock": "9ae203c10f2e27ff1a11363a02ac43747d9766f8f17c975b5d825ed480d120cc",
-    "paper_readme": "3a487eaa5db5bdd0c175cc29855ccce19cefb40558acc8428003faace0a56b72",
+    "paper_readme": "585b999ea0cd040bd62dcf53f0870e184b71ce18af872dc4dfda1453be92310f",
     "verification_readme": "5a51cf754c41a910afd4ca6870ec6b00ed3c6ffea58aca2fc39274616d8338ef",
     "evidence_manifest_tool": "1ac363dbb652fe7a605fb41e7333318fff5133a35ef7efe41dd2eeb93a528ca5",
     "lean_gates": {
