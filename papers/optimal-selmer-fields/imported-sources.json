@@ -1,10 +1,34 @@
 {
+  "bloch-kato": {
+    "citation": "BlochKato",
+    "conventions": [
+      {
+        "aspect": "Local conditions",
+        "matched": "Used for V = Sym^5(T_7(E) tensor Q_7)(-2) over finite extensions L/Q; compatibility of H^1_f under finite base change with restriction-corestriction identifies (varinjlim H^1_f(L', V))^{G_L} = H^1_f(L, V).",
+        "requirement": "Finite-dimensional Q_p-representation of G_Q with Bloch-Kato local conditions H^1_f(L_v, V)."
+      }
+    ],
+    "pinpoint": "Section 3 (definition of H^1_f and base-change compatibility)",
+    "used": "Definition of the Bloch-Kato Selmer group H^1_f(L, V) and finite Galois descent H^1_f(L, V) = H^1_f(L', V)^{Gal(L'/L)}."
+  },
+  "cremona-176c2": {
+    "citation": "Cremona",
+    "conventions": [
+      {
+        "aspect": "Labeling",
+        "matched": "Elliptic curve E/Q of conductor 176 with Cremona label 176c2, matching FanoSelmer.",
+        "requirement": "Cremona tables of elliptic curves over Q."
+      }
+    ],
+    "pinpoint": "Table 1 (conductor 176, curve 176c2)",
+    "used": "Standard Cremona label identifying the base elliptic curve E = 176c2."
+  },
   "fano-selmer-seeds": {
     "citation": "FanoSelmer",
     "conventions": [
       {
         "aspect": "Representation",
-        "matched": "Uses the identical curve E = 176c2 over Q and V = Sym^5(T_7(E) tensor Q_7)(-2), whose 2-dimensional rational Selmer subspace H^1_f(Q, V) is a trivial G_Q-module meeting the irreducible nontrivial layer U_n tensor Q_7 trivially.",
+        "matched": "Uses the identical curve E = 176c2 over Q and V = Sym^5(T_7(E) tensor Q_7)(-2), whose 2-dimensional rational Selmer subspace inside H^1_f(Q, V) is a trivial G_Q-module meeting the irreducible nontrivial layer U_n tensor Q_7 trivially.",
         "requirement": "Two linearly independent classes in H^1_f(Q, Sym^5(T_7(E) tensor Q_7)(-2)) for E = 176c2."
       }
     ],

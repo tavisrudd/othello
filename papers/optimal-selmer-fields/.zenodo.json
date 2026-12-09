@@ -1,11 +1,12 @@
 {
   "title": "Optimal Fields for Signed-Permutation Selmer Representations",
+  "version": "0.1.0",
   "creators": [
     {
       "name": "Rudd, Tavis"
     }
   ],
-  "description": "Proves that for a full signed-permutation Galois representation with coordinate permutation group H, the minimum extension degree realizing at least r invariant dimensions is 2^r times the least index of a pointwise stabilizer of r coordinates in H, attained by signed coordinate field composita, and gives an exact closed formula for the congruence-Borel 3-adic path group H_n and a two-sided block minimum 4*3^(2n), with conditional symmetric-fifth Selmer rank lower bounds.",
+  "description": "Proves that for a full signed-permutation Galois representation with coordinate permutation group H, the minimum extension degree realizing at least r invariant dimensions is 2^r times the least index of a pointwise stabilizer of r coordinates in H, attained by signed coordinate field composita, and gives an exact closed formula for the preimage H_n in PGL_2(Z/3^n Z) of the mod-3 Borel subgroup and a two-sided block minimum 4*N_+*N_-, with conditional symmetric-fifth Selmer rank lower bounds.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "license": "cc-by-4.0",
@@ -16,5 +17,17 @@
     "isogeny towers",
     "elliptic curves",
     "Griffiths groups"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24802771",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24886193",
+      "relation": "references",
+      "scheme": "doi"
+    }
   ]
 }

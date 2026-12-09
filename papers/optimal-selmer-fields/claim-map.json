@@ -5,9 +5,9 @@
     "evidence": [],
     "imports": [],
     "kind": "corollary",
-    "statement_sha256": "9a84ba1fcc06e48383b651c5cbc65a0366d008766116ef6ad479f23535405f41",
+    "statement_sha256": "8284cf6fa2b90b8b95044bd9be30a9c4fc42ef8d8fe7262de7fb0b44e6aa268c",
     "uses": [
-      "thm:general",
+      "thm:formula",
       "cor:rank"
     ]
   },
@@ -25,10 +25,12 @@
     "declarations": [],
     "evidence": [],
     "imports": [
-      "fano-selmer-seeds"
+      "fano-selmer-seeds",
+      "bloch-kato",
+      "cremona-176c2"
     ],
     "kind": "corollary",
-    "statement_sha256": "f9d9889c1ae20937e5e04930071c19aca7582961261309870651625faaa3e20f",
+    "statement_sha256": "279345a35fafa94da08f09210c98fdb05d150bde89f3dfc567e2b58536c31f37",
     "uses": [
       "thm:general",
       "cor:galois",
@@ -56,8 +58,19 @@
     ],
     "imports": [],
     "kind": "lemma",
-    "statement_sha256": "2bf4d20e76cd58ef327449120321aff6e869b6a0a096f8e3861991fe886d3d54",
+    "statement_sha256": "e588b89fee5c91355742c6544483c9eb1e2eaa76b93617beaf9e4c15b16b312a",
     "uses": []
+  },
+  "prop:blocks": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "13a1bc8a0d5a82966c5e89f50b9c56301d0a5feeb18b7a5daf33e5cee42152cf",
+    "uses": [
+      "thm:general"
+    ]
   },
   "thm:formula": {
     "coverage": "absent",
@@ -82,7 +95,7 @@
     ],
     "imports": [],
     "kind": "theorem",
-    "statement_sha256": "073c2a6c86e98d6225b610a949f83dacce84bb186446942f937f130592ec3ce0",
+    "statement_sha256": "0adcd249d6f26f25f0025772c55585cc0e5472c42b00abbc715aae8bae54fc26",
     "uses": []
   },
   "thm:pair": {
@@ -90,10 +103,10 @@
     "declarations": [],
     "evidence": [],
     "imports": [],
-    "kind": "theorem",
-    "statement_sha256": "d3daf7a3790423f90e870e18f8db45e1fc0ae8a2bd8bb928fd9996c5aecc4f97",
+    "kind": "corollary",
+    "statement_sha256": "63b708098bf17d3830271c442ecde0bb6e181e09b3e4f05842ff57b3b2cc1956",
     "uses": [
-      "thm:general"
+      "prop:blocks"
     ]
   }
 }

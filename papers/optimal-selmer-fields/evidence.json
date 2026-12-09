@@ -4,6 +4,6 @@
     "commands": [
       "bash replay.sh"
     ],
-    "role": "Independent finite cross-checks of Theorems thm:general, thm:formula and Lemmas lem:stabilizer, lem:capacity: direct permutation-stabilizer enumeration for all 120 nonzero ranks across n = 1..4 (plus distinctness check), exhaustive subset checks for n <= 2, exhaustive enumeration of all 98 subgroups of the order-48 signed group at n = 1, and 300 capacity transition cases through n = 10 (verify_optimal.py, results/minima_through_n6.csv, results/certificate.json)."
+    "role": "Independent finite cross-checks of Theorems thm:general, thm:formula and Lemmas lem:stabilizer, lem:capacity: direct permutation-stabilizer enumeration via full intersection closure for all 120 nonzero ranks across n = 1..4 (plus distinctness check), exhaustive subset checks for n <= 2, exhaustive enumeration of all 98 subgroups of the order-48 signed group at n = 1, 290 capacity transition cases (r >= 2) through n = 10, and sharp periodic-depth ratio check <= 27/4 for 2 <= r <= 729 (verify_optimal.py, results/minima_through_n6.csv, results/certificate.json)."
   }
 }
