@@ -1,0 +1,42 @@
+[
+  {
+    "p": 3,
+    "n": 10,
+    "trials": 20,
+    "max_matvec_abs_error": 2.7012892057857034e-15,
+    "max_gradient_abs_error": 2.6645352591003757e-15,
+    "max_hessian_vector_abs_error": 5.329070518200751e-15
+  },
+  {
+    "p": 5,
+    "n": 26,
+    "trials": 20,
+    "max_matvec_abs_error": 7.119291619286993e-15,
+    "max_gradient_abs_error": 3.552713678800501e-15,
+    "max_hessian_vector_abs_error": 1.0658141036401503e-14
+  },
+  {
+    "p": 7,
+    "n": 50,
+    "trials": 20,
+    "max_matvec_abs_error": 9.272854936269104e-15,
+    "max_gradient_abs_error": 7.105427357601002e-15,
+    "max_hessian_vector_abs_error": 1.4210854715202004e-14
+  },
+  {
+    "p": 11,
+    "n": 122,
+    "trials": 20,
+    "max_matvec_abs_error": 1.6716876971328807e-14,
+    "max_gradient_abs_error": 1.3766765505351941e-14,
+    "max_hessian_vector_abs_error": 2.842170943040401e-14
+  },
+  {
+    "p": 13,
+    "n": 170,
+    "trials": 20,
+    "max_matvec_abs_error": 2.1610313646285627e-14,
+    "max_gradient_abs_error": 1.7763568394002505e-14,
+    "max_hessian_vector_abs_error": 4.263256414560601e-14
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "lattice": {
+    "eq3_matrix": [
+      [
+        0,
+        -1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        0,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        0
+      ]
+    ],
+    "equivalence_to_normalized_paley": {
+      "permutation_zero_based": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        5
+      ],
+      "switching_signs": [
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1
+      ]
+    },
+    "phi_in_dual_root_basis": [
+      [
+        1,
+        -1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        1
+      ]
+    ],
+    "signed_stabilizer_order": 120,
+    "odd_order_generated_group_order": 60,
+    "heart_F2_dimension": 4,
+    "fixed_vector_count": 1,
+    "negation_is_Frobenius": true
+  },
+  "fermions": [
+    {
+      "n": 6,
+      "triple_signs": {
+        "1": 10,
+        "-1": 10
+      },
+      "four_block_determinants": {
+        "5": 15
+      },
+      "empty_or_full_probability": {
+        "5": "0"
+      },
+      "principal_C3_characteristic_polynomials": [
+        "lambda**3 - 3*lambda + 2",
+        "lambda**3 - 3*lambda - 2"
+      ]
+    },
+    {
+      "n": 10,
+      "triple_signs": {
+        "1": 60,
+        "-1": 60
+      },
+      "four_block_determinants": {
+        "-3": 30,
+        "5": 180
+      },
+      "empty_or_full_probability": {
+        "-3": "1/27",
+        "5": "4/81"
+      }
+    },
+    {
+      "n": 14,
+      "triple_signs": {
+        "1": 182,
+        "-1": 182
+      },
+      "four_block_determinants": {
+        "5": 819,
+        "-3": 182
+      },
+      "empty_or_full_probability": {
+        "-3": "11/169",
+        "5": "12/169"
+      }
+    },
+    {
+      "n": 18,
+      "triple_signs": {
+        "1": 408,
+        "-1": 408
+      },
+      "four_block_determinants": {
+        "-3": 612,
+        "5": 2448
+      },
+      "empty_or_full_probability": {
+        "-3": "23/289",
+        "5": "24/289"
+      }
+    }
+  ],
+  "spins": {
+    "order6_projector_gram_det": "2048/3125",
+    "order10_binary_states_mod_global_sign": 6,
+    "nonempty_indicator_supports_at_each_binary_state": [
+      {
+        "4": 5,
+        "6": 5,
+        "10": 1
+      },
+      {
+        "4": 5,
+        "6": 5,
+        "10": 1
+      },
+      {
+        "4": 5,
+        "6": 5,
+        "10": 1
+      },
+      {
+        "4": 5,
+        "6": 5,
+        "10": 1
+      },
+      {
+        "4": 5,
+        "6": 5,
+        "10": 1
+      },
+      {
+        "4": 5,
+        "6": 5,
+        "10": 1
+      }
+    ],
+    "magnetic_even_odd_symbolic_identity": true
+  }
+}

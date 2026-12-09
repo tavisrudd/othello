@@ -1,0 +1,135 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1414
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   User request: triage /home/tavis/Downloads/conference-math-first-packet.zip (subsumes conference-physical-connections-packet.zip)
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a25c35-4c89-70e3-8f31-d9a79e316486
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 12:32]
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+:END:
+#+title: C1414 — Reciprocal self-intersections and rank strata of conference eigenspaces (plus Rauschning-Slodowy attribution triage)
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25c35-4c89-70e3-8f31-d9a665b869b1
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+
+Triage and stage the mathematics-first conference-eigenspace packet
+([[/home/tavis/Downloads/conference-math-first-packet.zip][conference-math-first-packet.zip]],
+dated 2026-12-09). This packet **subsumes**
+=/home/tavis/Downloads/conference-physical-connections-packet.zip= (retaining
+its full physical-connections and attribution material while adding the
+mathematics-first programme).
+
+**Core deliverables in the packet:**
+- *Primary new paper seed:* **Reciprocal Self-Intersections and Rank Strata of
+  Conference Eigenspaces** (independently of physical/stochastic validation).
+  - Direct literature antecedent identified: Kummer--Vinzant (2019), Section 5,
+    for the reciprocal/Hadamard formulation; the target novelty is the special
+    excess-dimensional fiber, not the general formulation or elliptope.
+  - $n = 10$: full complex reciprocal self-intersection is 15 punctured
+    projective lines; determinantal rank $\le 1, 2, 3$ schemes in the affine
+    Gram slice are 6 points, 15 lines, and 20 planes with squarefree ideals.
+  - $n = 26$: at least 2,353 irreducible components of the reduced complex
+    reciprocal variety (1,950 one-dimensional tori, 325 three-dimensional tori,
+    and 78 non-toric three-dimensional polygon components; all 1,170 maximal
+    two-tori through binary points belong to the latter family). Connects
+    directly to =C1403= and =C1404= in this lane.
+- *P0 attribution revision:* =chordal-conference-reconstruction= needs explicit
+  attribution to Rauschning--Slodowy (2002) (antipodal icosahedral module and
+  signed adjacency swap $B \leftrightarrow -B$ under conjugacy-class squaring),
+  keeping the general symmetric-conference saturation and marked reconstruction
+  theorems cleanly separated from the unmarked six-axis arithmetic.
+- *P1 contextualization:* add scoped citations to =clebsch-passages=,
+  =conference-cut-spectra=, and =conference-noise-metastability= without
+  altering their central claims.
+- *Downstream Ergodis connection:* companion packet
+  =torus-compiler-packet.zip= (tracked separately as =C1646= in
+  =~/src/ergodis-private=) generalizes the torus-discovery component.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25c35-4c89-70e3-8f31-d9a57fb04468
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+
+- *Allowed paths:* =notes/C1414/= for triage reports, rewritten scripts, and
+  certificates; P0 citation edits to =papers/chordal-conference-reconstruction/=
+  only after verifying live branch anchors.
+- *Binding conventions:*
+  - Full literature audit per
+    [[file:../literature-audit-conventions.md][notes/literature-audit-conventions.md]]
+    (especially Kummer--Vinzant 2019 §5, Rauschning--Slodowy 2002, and
+    completeness of the $n = 26$ component literature).
+  - Rewrite =check_reciprocal.py= and =paley_base.py= to follow
+    [[file:../research-reproducibility-conventions.md][notes/research-reproducibility-conventions.md]]
+    (Git-visible script, compact certificate, exact replay command, SHA-256
+    hashes, independent replay).
+  - If novelty is preempted on any target claim, apply
+    [[file:../novelty-extraction-conventions.md][notes/novelty-extraction-conventions.md]].
+- *Closeout gate:* P0 attribution verified/applied (or scoped into a targeted
+  revision card), full literature audit recorded, $n = 10$ and $n = 26$
+  computational certificates independently replayed, and go/no-go scoping of
+  the standalone reciprocal-strata paper relative to =C1403= and =C1404=.
+
+* TODO Verify P0 Rauschning-Slodowy attribution for chordal-conference-reconstruction
+:PROPERTIES:
+:ID: org:01a25c35-4c88-7754-a85e-464d81c7ccfe
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+
+Inspect =papers/chordal-conference-reconstruction/= against the packet's
+=PAPER_RECOMMENDATIONS.md= and =LITERATURE_AUDIT.md=. Confirm what Bleher
+(2002) and Rauschning--Slodowy (2002) already establish, verify the exact
+squaring sign-swap calculation, and prepare or apply the P0 attribution update
+(plus P1 citation notes for =clebsch-passages= and =conference-cut-spectra=).
+
+Notes (2026-12-09, report [[file:2026-12-09-report.md][2026-12-09-report.md]] §§2-3):
+- Rauschning--Slodowy §2 pp. 688--689 read at full text: rational six-axis
+  module, Delta^2 = 5, golden eigenspaces exchanged by outer automorphism.
+- Squaring sign swap B' = -B verified (packet script + independent PSL(2,5)
+  check =c1414_slodowy_signswap.py= + structural argument).
+- Proposed Edits A0 (MSK clause from C1415), A, B, C with exact anchors are in
+  report §2.4; NOT applied.  Blocker: Bleher §3.3 not readable this session
+  (AMS bot wall); read it before applying.  Ledger row C904-V7 to update.
+- P1 notes for clebsch-passages, conference-cut-spectra,
+  conference-noise-metastability (Raja--Ganesh only) in report §3.
+
+* TODO Audit Kummer-Vinzant priority and replay n=10 and n=26 reciprocal-strata certificates
+:PROPERTIES:
+:ID: org:01a25c36-92e6-7273-989a-fab6922f27b5
+:ADDED: [2026-12-09 Wed 12:10]
+:END:
+
+Run a full literature audit per
+[[file:../literature-audit-conventions.md][notes/literature-audit-conventions.md]]
+on Kummer--Vinzant (2019) §5 and reciprocal/Hadamard self-intersection
+varieties. Rewrite =check_reciprocal.py= and =paley_base.py= under
+=notes/C1414/= per
+[[file:../research-reproducibility-conventions.md][notes/research-reproducibility-conventions.md]]
+to independently replay the $n = 10$ scheme classification and the $n = 26$
+2,353-component lower bound, and record whether to spin out a dedicated paper
+card (and how it coordinates with =C1403= and =C1404=).
+
+Notes (2026-12-09, report §§4-7; audit [[file:2026-12-09-literature-audit.md][2026-12-09-literature-audit.md]]):
+- Kummer--Vinzant §5 pre-empts the formulation/fiber identity only; special
+  fiber components not pre-empted; new must-cite Clarke et al. arXiv:2511.22646.
+  Gyuerki--Klin--Ziv-Av 2020 unverified (paywall; Tavis to obtain).
+- All n=10 and n=26 packet counts replayed exactly by =c1414_reciprocal.py=
+  and the independent =c1414_reciprocal_replay.py= (+ Singular n=10
+  decomposition); =make check= passes.  The 78 hexagons are all such.
+- 2353 is a lower bound known to be incomplete: C1404's K3 residual cone.
+- Go/no-go: NO-GO for a standalone paper now; conditional GO after a global
+  n=26 decomposition (absorbs C1403 item 1; after C1404).  No card allocated.

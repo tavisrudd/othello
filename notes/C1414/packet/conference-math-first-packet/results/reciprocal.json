@@ -1,0 +1,46 @@
+{
+  "10": {
+    "binary_points": 6,
+    "binary_gram_linear_rank": 6,
+    "partition_counts_per_binary": {
+      "(4, 6)": 5,
+      "(10,)": 1
+    },
+    "global_maximal_binary_tori": {
+      "1": 15,
+      "2": 0,
+      "3": 0
+    },
+    "tangent_upper_bounds": {
+      "(1, (4, 6), 1)": 15
+    }
+  },
+  "26": {
+    "binary_points": 130,
+    "binary_gram_linear_rank": 66,
+    "partition_counts_per_binary": {
+      "(6, 6, 6, 8)": 20,
+      "(6, 6, 14)": 30,
+      "(6, 8, 12)": 60,
+      "(6, 10, 10)": 36,
+      "(6, 20)": 13,
+      "(8, 18)": 20,
+      "(10, 16)": 36,
+      "(12, 14)": 60,
+      "(26,)": 1
+    },
+    "global_maximal_binary_tori": {
+      "1": 1950,
+      "2": 1170,
+      "3": 325
+    },
+    "tangent_upper_bounds": {
+      "(1, (12, 14), 1)": 1950,
+      "(2, (6, 10, 10), 3)": 1170,
+      "(3, (6, 6, 6, 8), 3)": 325
+    },
+    "polygon_components": 78,
+    "two_tori_in_polygon_components": 1170,
+    "certified_component_lower_bound": 2353
+  }
+}
