@@ -14,8 +14,8 @@ splitting. No one field owns it. The compact proof room is:
 - **David Eisenbud + Frank-Olaf Schreyer** — Gorenstein schemes, syzygies, self-association;
 - **Igor Dolgachev + Laurent Manivel** — classical invariant theory and representation geometry;
 - **Michel Lavrauw** — finite conic/matching geometry;
-- **Anne Henke / Alison Parker** — defining-characteristic modular structure when that appendix is
-  load-bearing.
+- **Anne Henke / Alison Parker** — defining-characteristic modular structure when the main
+  argument depends on that appendix.
 
 ## Lenses
 

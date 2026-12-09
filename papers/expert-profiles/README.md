@@ -31,7 +31,7 @@ Do not preload or reuse them as general context for another paper.
 These are balanced *reading panels*, not ready-to-submit referee slates.  The paper files explain
 priority proximity, role, and conflict cautions.
 
-| # | Load-bearing reader mix | Priority / specialist commentators |
+| # | Core reader mix | Priority / specialist commentators |
 |---|---|---|
 | 1 | Nándor Sieben + Simeon Ball + J. Robert Johnson | Melissa Huggan, Svenja Huntemann, Brett Stevens |
 | 2 | Nándor Sieben + Michel Lavrauw + Tony Wong | Philippe Tranchida, Melissa Huggan |
@@ -84,7 +84,7 @@ as inference wherever the distinction might be missed.
    claim, same institution, recent collaboration, thesis supervision, or uncertain
    current status.  Recheck all conflicts immediately before submission.
 5. Keep the paper spine primary.  A famous name whose expertise is only decorative is
-   less useful than a less prominent reader who can test the load-bearing theorem.
+   less useful than a less prominent reader who can test the theorem the paper rests on.
 6. Distinguish what would improve the current submission from a question that would
    create a separate follow-on paper.
 

@@ -59,7 +59,7 @@ as canonical but strictly coarser shadows.
 ## Referee mix
 
 Use one of Ravagnani/Britz, one of Yaakobi/Tamo, and one of Lavrauw/Van de Voorde. Add a probability
-or AG specialist only when that section is load-bearing. Closest-prior authors are
+or AG specialist only when the main result depends on that section. Closest-prior authors are
 priority-sensitive and should not be sole novelty referees.
 
 The proof standard is: Ravagnani asks what is forgotten; Britz asks for the universal minor law;
