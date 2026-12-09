@@ -10,3 +10,13 @@ SHA-256 `01c1d0989814964b15168d14f428faac60d22f6e6f354cae50d9b3ad9d724345`. In t
 `make check` exits 0 and the tree stays clean; both PDFs are byte-identical to the authority;
 exporter `verify` passes. Tagged `v0.10.0` (minor: proof content and a strengthened
 statement). The summary mirror needed no change (abstract unchanged). Pushing remains Tavis's.
+
+## v0.11.0 (2026-12-09)
+
+Content: the general-d Markov theorem (`thm:general-markov`), the plateau-set capacity, the
+`thm:general` additions, spin-glass and ground-state literature, and the third-read fixes.
+Gates as before (disclosure identical, process grep empty, manifest files tracked, audit
+`findings=0`). Mirror commit `3f56540`, content SHA-256
+`cf92b032a30163bcf99c4827807dd098a05f79e6002719890cb006726361d28c`. In the mirror `make check`
+exits 0 and the tree stays clean; PDFs are byte-identical; `verify` passes. Tagged `v0.11.0`. The
+summary mirror needed no change. Pushing remains Tavis's.
