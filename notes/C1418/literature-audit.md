@@ -548,3 +548,25 @@ coherent and incoherent 4-sets is KNOWN via Gillespie Prop. 4.1. The general ide
   articles.
 - **Recommended next fetches**, in order: Levitov-Rhyner via a browser (HAL jpa-00210865);
   Rokhsar-Wright-Mermin 1988 "Scale equivalence"; Avilov 2018 (for c's equation); Wei-Yu 2020.
+
+## Addendum 2026-12-09: cold-read repair pass (classical frame, Macaulay, social balance)
+
+Purpose: verify sources added to the manuscript for the binary-forms remark, the singular-members
+proposition and the social-balance aside. No novelty verdict changes; ledger rows N1–N3 stand.
+Of the eight sources below, five were read at full text or partial, one at partial (Pinardin–Zhang
+re-check), and two could not be accessed and are **not cited**.
+
+| Source | Read depth | Access | Used for |
+|--------|------------|--------|----------|
+| J. H. van Lint, J. J. Seidel, "Equilateral point sets in elliptic geometry", Indag. Math. 28 (1966) 335–348 (= Proc. KNAW A 69), doi:10.1016/S1385-7258(66)50038-5 | full text (scan, OCR checked against page images) | TU/e repository PDF; cache key `10.1016/S1385-7258(66)50038-5`, sha256 29e047a0a4f9970d28b32c35c4921dfe1ed7c1b8ecb78ea4d3623c9d27b60020 (cached text holds only the cover sheet; OCR in session scratch) | p. 335 §1: icosahedron gives an equilateral 6-tuple at arccos(1/√5) in the elliptic plane; p. 337 Problem 2.3 and p. 341 §5: C-matrices. The paper does not state "C² = 5I for the icosahedral six lines" in one sentence; the manuscript cites §§1–2, §5 for the separate facts only. |
+| P. W. H. Lemmens, J. J. Seidel, "Equiangular lines", J. Algebra 24 (1973) 494–512, doi:10.1016/0021-8693(73)90123-3 | could not access (publisher 403; no repository copy) | metadata via Crossref only | not cited |
+| F. Klein, *Lectures on the Ikosahedron*, transl. G. G. Morrice, Trübner, London 1888 | partial: Part I ch. II §13; Part II ch. IV §§2–3 (page images) | archive.org `cu31924059413439`; cache key `IA:cu31924059413439`, sha256 6340db0906bbadff913529b40f96e04b1c02e0d8f6afc142316cae4f87ff4194 | p. 60 eq. (55): vertex form f of degree 12; p. 242 eqs. (14)–(15): ternary degree-six invariant B with B = −f on the conic A = 0. Klein's A is A₀² + A₁A₂. |
+| I. V. Dolgachev, *Classical Algebraic Geometry: a modern view*, author's preprint (2012-12-23) | partial: §9.4.4 pp. 520–531 | archive.org copy of CAG.pdf; cache key `IA:IGOR_V_DOLGACHEV_Classical_Algebraic_Geometry_a_modern_view`, sha256 b7af77169f22afd694801b2e66ebff4d529ce640effe93ed42f740aacc4fdea9 | p. 525: Segre cubic primal Σz = Σz³ = 0 has 10 double points. Printed CUP edition not seen; manuscript cites the author's version by section only. |
+| F. S. Macaulay, "Some formulae in elimination", Proc. LMS (1) 35 (1902) 3–27, doi:10.1112/plms/s1-35.1.3 | partial: §§1, 3, 5, 6, 6a | archive.org scan of vol. 35; cache key `10.1112/plms/s1-35.1.3`, sha256 0322d77b205df05801777439545da6b3edc68e3728f946cc260ce0631028dc42 | p. 3 and §6 (pp. 14–15): R = D/Δ, Δ the minor on arguments not reduced in two or more variables; §6a degree 1 + Σ(m − 1). Row convention is Macaulay's ordered "reduced in x₁, then x₁, x₂, …", equivalent bookkeeping to first-variable assignment. |
+| D. Cox, J. Little, D. O'Shea, *Using Algebraic Geometry*, 2nd ed., ch. 3 | could not access (Springer returns HTML) | — | not cited; Macaulay 1902 cited instead |
+| S. A. Marvel, S. H. Strogatz, J. M. Kleinberg, "Energy landscape of social balance", arXiv:0906.2893v2 (PRL 103 (2009) 198701) | full text (arXiv v2) | cache key `arXiv:0906.2893`, sha256 170857a9b30441379f15dfb8e593b06507d5f6db3097f1e4cc6e0e879b22a377 | "jammed state" is the non-strict notion (no adjacent configuration of lower energy; strict = all adjacent higher); the six-node zero-energy jammed state is "a 5-cycle of positive edges and all other edges negative"; strict jammed states only for n = 9, n ≥ 11. The manuscript's aside is correct in their non-strict sense and now says so. Published PRL version not read. |
+| A. Pinardin, Z. Zhang, arXiv:2508.11496v1 (re-check) | partial: (1.2), (1.3), §6.2 (6.3)–(6.4), §7 (Y) | cache key `arXiv:2508.11496` | transcription of f₁, f₂, the action and the quadric used by verification/evidence/pinardin_zhang_coordinates.py; quadric (1.2) is Σ_{i≤j} x_i x_j = ½ Σ_{i≤6} x_i² with x₆ = −Σ. |
+
+Surfaces repeating a verdict: none changed. Inferences marked as ours: "the quadric Σx² = 0 is
+Pinardin–Zhang's X" (from (1.2) plus the replay); "Klein's B restricted to the conic is a multiple
+of Π w_ω restricted to the conic" (both are degree-12 forms vanishing at the twelve vertices).
