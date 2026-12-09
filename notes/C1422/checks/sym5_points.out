@@ -1,0 +1,264 @@
+{
+ "base_parameters": {
+  "176c2 Fricke partner w=-729/11 (all-depth H1)": {
+   "-3z square (z in -3Q^2)": false,
+   "CM": [],
+   "hits_special": [],
+   "j_quot": "8192/11",
+   "j_root": "-199794688/1331",
+   "z": "-729/11",
+   "z_square_in_Q (markings h rational)": false
+  },
+  "176c2 fibre (sym5-fano-selmer/-family, u=7)": {
+   "-3z square (z in -3Q^2)": false,
+   "CM": [],
+   "hits_special": [],
+   "j_quot": "-199794688/1331",
+   "j_root": "8192/11",
+   "z": "-11",
+   "z_square_in_Q (markings h rational)": false
+  },
+  "density lift t0=-1323 of (47,40)": {
+   "-3z square (z in -3Q^2)": true,
+   "CM": [],
+   "hits_special": [],
+   "j_quot": "-82944000/117649",
+   "j_root": "-110398464000/49",
+   "z": "-1323",
+   "z_square_in_Q (markings h rational)": false
+  },
+  "second fibre Fricke partner": {
+   "-3z square (z in -3Q^2)": false,
+   "CM": [],
+   "hits_special": [],
+   "j_quot": "588791808/29",
+   "j_root": "50577408/24389",
+   "z": "81/29",
+   "z_square_in_Q (markings h rational)": false
+  },
+  "second fibre u=3/2 (sym5-fano-second-fibre)": {
+   "-3z square (z in -3Q^2)": false,
+   "CM": [],
+   "hits_special": [],
+   "j_quot": "50577408/24389",
+   "j_root": "588791808/29",
+   "z": "261",
+   "z_square_in_Q (markings h rational)": false
+  }
+ },
+ "d3_ray": {
+  "Fricke maps ray to itself: 729/(-3w^2) = -3(9/w)^2": true,
+  "identity": "j_root(-3w^2) = 1728 - 3 v^2, v = 3w^3 - 18w - 9/w",
+  "w=1 (Fermat z=-3)": "-24",
+  "w=21 (t0=-1323)": "191832/7",
+  "w=3 (five-A2 z=-27)": "24",
+  "w=9 (Fermat Fricke image z=-243)": "2024"
+ },
+ "detector_primes": {
+  "23": {
+   "base_params_mod_p": {
+    "176c2 Fricke partner w=-729/11 (all-depth H1)": 9,
+    "176c2 fibre (sym5-fano-selmer/-family, u=7)": 12,
+    "density lift t0=-1323 of (47,40)": 11,
+    "second fibre Fricke partner": 2,
+    "second fibre u=3/2 (sym5-fano-second-fibre)": 8
+   },
+   "cycle_hits_special": [],
+   "cycle_square_classes": {
+    "1": true,
+    "9": true,
+    "13": true
+   },
+   "cycle_x_with_J3(x)=J1(5) (sibling-sign factor J-J1(5) vanishes)": [],
+   "five_is_square": false,
+   "fricke_partners_729/x": [
+    12,
+    16,
+    3
+   ],
+   "fricke_partners_hit_special": [],
+   "j_root_of_cycle": [
+    12,
+    15,
+    21
+   ],
+   "minus11_is_square": true,
+   "minus3_is_square": false,
+   "special_roots_mod_p": {
+    "Fermat Fricke image z=-243": [
+     10
+    ],
+    "Fermat z=-3": [
+     20
+    ],
+    "Fricke fixed / five-A2 z=-27": [
+     19
+    ],
+    "Fricke fixed z=27 (CM -12)": [
+     4
+    ],
+    "Klein pair z^2-10z+729": [
+     2,
+     8
+    ],
+    "chordal Fricke image z=729/5": [
+     17
+    ],
+    "chordal z=5": [
+     5
+    ],
+    "cusp z=0 (conference cubic c)": [
+     0
+    ],
+    "j_quot=1728: z^2-486z-19683": [
+     6,
+     20
+    ],
+    "j_root=1728: z^2+18z-27": [
+     10,
+     18
+    ]
+   }
+  },
+  "47": {
+   "base_params_mod_p": {
+    "176c2 Fricke partner w=-729/11 (all-depth H1)": 32,
+    "176c2 fibre (sym5-fano-selmer/-family, u=7)": 36,
+    "density lift t0=-1323 of (47,40)": 40,
+    "second fibre Fricke partner": 19,
+    "second fibre u=3/2 (sym5-fano-second-fibre)": 26
+   },
+   "cycle_hits_special": [
+    33
+   ],
+   "cycle_square_classes": {
+    "23": false,
+    "29": false,
+    "31": false,
+    "33": false,
+    "40": false,
+    "43": false
+   },
+   "cycle_x_with_J3(x)=J1(5) (sibling-sign factor J-J1(5) vanishes)": [
+    33
+   ],
+   "five_is_square": false,
+   "fricke_partners_729/x": [
+    10,
+    5,
+    41,
+    30,
+    22,
+    46
+   ],
+   "fricke_partners_hit_special": [
+    5
+   ],
+   "j_1728-3v^2_residues": [
+    12,
+    15,
+    19,
+    24,
+    27,
+    41
+   ],
+   "j_root_of_cycle": [
+    12,
+    15,
+    19,
+    24,
+    27,
+    41
+   ],
+   "minus11_is_square": true,
+   "minus3_is_square": false,
+   "special_roots_mod_p": {
+    "Fermat Fricke image z=-243": [
+     39
+    ],
+    "Fermat z=-3": [
+     44
+    ],
+    "Fricke fixed / five-A2 z=-27": [
+     20
+    ],
+    "Fricke fixed z=27 (CM -12)": [
+     27
+    ],
+    "Klein pair z^2-10z+729": [
+     4,
+     6
+    ],
+    "chordal Fricke image z=729/5": [
+     33
+    ],
+    "chordal z=5": [
+     5
+    ],
+    "cusp z=0 (conference cubic c)": [
+     0
+    ],
+    "j_quot=1728: z^2-486z-19683": [
+     25,
+     38
+    ],
+    "j_root=1728: z^2+18z-27": [
+     13,
+     16
+    ]
+   },
+   "t0_mod_47": 40
+  }
+ },
+ "fano_family_u2_of_z": "(5*z - 729)/(z - 5)",
+ "fano_family_u_line": {
+  "Fricke: u->27/u gives 729/z": true,
+  "u=0": "729/5",
+  "u=oo": "5",
+  "u^2=27": "-27",
+  "u^2=5": "z=oo"
+ },
+ "rational_CM_points_z": [
+  [
+   "-3",
+   "quot",
+   -27
+  ],
+  [
+   "-243",
+   "root",
+   -27
+  ],
+  [
+   "27",
+   "quot",
+   -12
+  ],
+  [
+   "27",
+   "root",
+   -12
+  ],
+  [
+   "-27",
+   "quot",
+   -3
+  ],
+  [
+   "-243",
+   "quot",
+   -3
+  ],
+  [
+   "-27",
+   "root",
+   -3
+  ],
+  [
+   "-3",
+   "root",
+   -3
+  ]
+ ],
+ "schema": "c1422-sym5-points-v1"
+}

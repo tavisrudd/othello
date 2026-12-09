@@ -1,0 +1,77 @@
+{
+ "char0_identities": {
+  "W_(r=+sqrt5), member 5s+3sqrt5 c": {
+   "F(q(v)) = 0 mod Q": true,
+   "grad F(q(v)) prop. to 1 mod Q": true
+  },
+  "W_(r=+sqrt5), member 5s-3sqrt5 c": {
+   "F(q(v)) = 0 mod Q": false,
+   "grad F(q(v)) prop. to 1 mod Q": false
+  },
+  "W_(r=-sqrt5), member 5s+3sqrt5 c": {
+   "F(q(v)) = 0 mod Q": false,
+   "grad F(q(v)) prop. to 1 mod Q": false
+  },
+  "W_(r=-sqrt5), member 5s-3sqrt5 c": {
+   "F(q(v)) = 0 mod Q": true,
+   "grad F(q(v)) prop. to 1 mod Q": true
+  },
+  "lambda_r=+sqrt5: sum q^2 / (sum v^2)^2": "2/15",
+  "lambda_r=-sqrt5: sum q^2 / (sum v^2)^2": "2/15"
+ },
+ "cubics_singular_at_the_12_points_dim": 1,
+ "golden_frame_mod11": {
+  "4": {
+   "code_W_r_min_distance": 4,
+   "conic_F11_points": 12,
+   "hexagon_to_vertices": true,
+   "image_size": 12,
+   "points_of_Gamma_on_each_hyperplane_x_w=0": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "q(conic)==Sing(9s+4c)": true,
+   "q(conic)==Sing(9s-4c)": false
+  },
+  "7": {
+   "code_W_r_min_distance": 4,
+   "conic_F11_points": 12,
+   "hexagon_to_vertices": true,
+   "image_size": 12,
+   "points_of_Gamma_on_each_hyperplane_x_w=0": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "q(conic)==Sing(9s+4c)": false,
+   "q(conic)==Sing(9s-4c)": true
+  }
+ },
+ "hexagon_W4_projectively_equal_to_paper_A": {
+  "all_send_invariant_conic_to_XZ=Y^2": true,
+  "maps": 60
+ },
+ "jacobian_ideal_hilbert_function_deg1to8_mod11": [
+  5,
+  10,
+  13,
+  17,
+  21,
+  25,
+  29,
+  33
+ ],
+ "klein_reduction": "9s+(4+-sqrt(-11))c -> 9s+4c and 9s-(4+-sqrt(-11))c -> 9s-4c mod (sqrt(-11)); t^2=16/81=4=9/5 mod 11 (chordal value)",
+ "schema": "c1422-klein-at-11-v1",
+ "singular_F11_points_count": {
+  "-1": 12,
+  "1": 12
+ }
+}

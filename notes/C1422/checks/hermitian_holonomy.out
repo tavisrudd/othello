@@ -1,0 +1,23 @@
+{
+ "A_block_identity_exact": true,
+ "A_charpoly_exact": true,
+ "abs_r_T_range": [
+  0.01130117031777722,
+  1.0000000000000002
+ ],
+ "cauchy_binet_max_error": 3.410605131648481e-13,
+ "complement_r_Tc_plus_r_T_max_error": 7.494005416219807e-16,
+ "distinct_abs_r_T_per_solution_hist": {
+  "1": 155,
+  "2": 245
+ },
+ "min_spread_of_abs_r_T_among_nonconstant": 2.1866095156752863e-08,
+ "nonunit_triangle_count_hist": {
+  "0": 167,
+  "8": 233
+ },
+ "nonunit_triangles_are_octahedral_faces_of_a_matching": 233,
+ "numerical_solutions_found": 400,
+ "schema": "c1422-hermitian-holonomy-v1",
+ "solutions_with_constant_abs_r_T": 156
+}
