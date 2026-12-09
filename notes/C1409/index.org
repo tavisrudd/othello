@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1409
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Astra (ChatGPT) Strogatz-fit assessment, 2026-12-09, follow-up questions after the v0.8.1 attribution revision of conference-noise-metastability
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
+:ID: org:01a25b45-b585-740c-b627-b5ed59e1493a
+:ADDED: [2026-12-09 Wed 07:47]
+:END:
+#+title: C1409 — conference-noise universality: which signed coupling matrices give connected ground-state networks with entropic quartic junctions (beyond Paley(9); relation to C1403/C1404)
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25b45-b585-740c-b627-b5ec64c705dc
+:ADDED: [2026-12-09 Wed 07:47]
+:END:
+
+Question (same external assessment): how universal is the mechanism? Which signed coupling matrices (conference or not, any order, up to switching, permutation and common phase) have a connected ground-state network with entropic junctions that satisfy the hypotheses of =thm:general= (d>2 soft directions, geodesic arcs)? Known: Paley(9) (order 10) works; order 6 is Morse/Arrhenius; Paley(25) at order 26 leaves the graph regime (higher-dimensional strata; C1403, C1404 own that branch). This card owns the classification or census question beyond those: e.g. other two-graph switching classes, other orders n ≡ 2 mod 4, non-conference signed matrices with C² having a degenerate top eigenspace containing many binary vectors. The binary-eigenvector criterion (sᵀCs = nℓ ∈ Z) from =sec:intro= is the natural first filter. Coordinate with C1404 before overlapping its RLCT selection-rule work.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25b45-b585-740c-b627-b5eb1861ba3e
+:ADDED: [2026-12-09 Wed 07:47]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO conference-noise universality: which signed coupling matrices give connected ground-state networks with entropic quartic junctions (beyond Paley(9); relation to C1403/C1404)
+:PROPERTIES:
+:ID: org:01a25b45-b585-740c-b627-b5eab9e08046
+:ADDED: [2026-12-09 Wed 07:47]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1410
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Astra (ChatGPT) Strogatz-fit assessment, 2026-12-09, follow-up questions after the v0.8.1 attribution revision of conference-noise-metastability
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: db0f61ea-fc6c-4b43-81c1-89c237d5fb8a
+:ID: org:01a25b45-b5b8-7496-948e-d8445a724a8b
+:ADDED: [2026-12-09 Wed 07:47]
+:END:
+#+title: C1410 — conference-noise experimental realization: ten programmable signed-coupled electronic (or optical) oscillators exhibiting six-state barrierless switching; feasibility and observable signatures
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25b45-b5b8-7496-948e-d8432227af6f
+:ADDED: [2026-12-09 Wed 07:47]
+:END:
+
+Question (same external assessment): can the six-state barrierless switching be shown in an experiment? Candidate platforms: ten electronic oscillators with programmable positive and negative couplings (e.g. coupled LC, ring-oscillator or phase-locked-loop arrays), or the optical bridge already in the paper (=thm:bridge=, optical cut spectra; see the dossier intake under C1396 for Packet IV). Deliverable: a feasibility note giving the required coupling precision (ties to C1408's crossover η), the noise level and observation window needed to see the ε^{-3/2} polynomial timescale against Arrhenius alternatives, measurable signatures (six-state occupancy 1/6 each, rate 12g/K, arc-hopping statistics), and the literature on existing programmable signed-coupling oscillator arrays (Ising-machine hardware is the obvious neighbour). Read-only literature plus scaling analysis; no hardware claims.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25b45-b5b8-7496-948e-d842f90bbc85
+:ADDED: [2026-12-09 Wed 07:47]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO conference-noise experimental realization: ten programmable signed-coupled electronic (or optical) oscillators exhibiting six-state barrierless switching; feasibility and observable signatures
+:PROPERTIES:
+:ID: org:01a25b45-b5b8-7496-948e-d841952e0f0a
+:ADDED: [2026-12-09 Wed 07:47]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
