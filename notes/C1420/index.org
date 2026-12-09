@@ -1,0 +1,77 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1420
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   notes/C1418/series-review.md (2026-12-09): framing, missed classical identifications, trust-status gaps; no major revision needed
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+:ID: org:01a25ca1-4a6f-73ce-9e84-650a20c83d2d
+:ADDED: [2026-12-09 Wed 14:06]
+:END:
+#+title: C1420 — Clebsch series repairs (Papers I-IV) from the C1418 series review: clebsch-rigidity, then clebsch-factorization, then clebsch-passages, then q13-passant-code, then the joint series-map pass after C1418
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25ca1-4a6f-73ce-9e84-650963f053f5
+:ADDED: [2026-12-09 Wed 14:06]
+:END:
+
+Source: =notes/C1418/series-review.md= (medium-depth review, 2026-12-09). None of Papers I-IV
+needs a major revision; the defects are framing, missed classical identifications and
+trust-status gaps. Work in this order, one paper at a time:
+
+1. =clebsch-rigidity=: drop "reconstructs" overstatement (22 distinct six-point arcs share the
+   deep-hole locus); fix the two-graph "recover" claim; name the Segre cubic (its support
+   cubic is Paper V's conference cubic) and the icosahedral axes; correct the abstract's
+   description of the proof (line bound plus Dye, not the partial-cover bound). Its release
+   chain is C1419 (Lean-gated); do this content round together with C1419.
+   Upgrade in reach: the main rigidity theorem for all odd q >= 11.
+2. =clebsch-factorization=: identify the top part of the cubic as the classical SL_2 cubic
+   invariant (catalecticant at q = 7, J_3 of binary octics at q = 11); name Galois's theorem
+   on index-q subgroups in the main proof; restate or cut the tautological "cubic
+   orientation" clauses (iii)-(v); trim appendices not used by the main theorem.
+3. =clebsch-passages=: reduce the marked-sheet comparison proposition to a corollary of the
+   main theorem; state "forces n = 6" as the degree count it is; give the trust status of the
+   Pfaffian recognition theorem, the Jacobian rigidity theorem and the complementary-minors
+   proposition; fix the broken TeX in =verification/README.md=.
+4. =q13-passant-code=: lead with distance 12, the 364 minimum words and the automorphism
+   group; name t^3+t^2+1 as the reduction of the minimal polynomial of 2cos(2pi/7); remove
+   process residue ("Paper-IV ... PASS", "earlier", "original"; README "replace the earlier
+   ... searches").
+5. Joint series-map pass, after C1418 lands: update every paper's coda/series map for the
+   revised Paper V; identify the shared six-axis object and the +-sqrt5 eigenspace projectors
+   once; one notation for the conference matrix across the series; the two-graph alignment
+   identity proved once (III or V) and cited by the other.
+
+Every classical identification needs a priority/literature check per
+=notes/literature-audit-conventions.md=; every statement change needs its annotation and
+claim-map rows refreshed (=notes/formal-annotation-conventions.md=); each paper needs a
+cold read before its re-release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25ca1-4a6f-73ce-9e84-65089d5b341b
+:ADDED: [2026-12-09 Wed 14:06]
+:END:
+
+- Allowed paths: =papers/clebsch-rigidity/=, =papers/clebsch-factorization/=,
+  =papers/clebsch-passages/=, =papers/q13-passant-code/=, =papers/summary/=, =notes/C1420/=.
+- Gate per paper: its own release check green (Lean-gated parts through the guarded entry
+  points only), cold read triaged, export gates per =notes/export-and-mirror-conventions.md=.
+
+* TODO Clebsch series repairs (Papers I-IV) from the C1418 series review: clebsch-rigidity, then clebsch-factorization, then clebsch-passages, then q13-passant-code, then the joint series-map pass after C1418
+:PROPERTIES:
+:ID: org:01a25ca1-4a6e-76e9-97d7-ed1afa9a2bef
+:ADDED: [2026-12-09 Wed 14:06]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
