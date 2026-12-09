@@ -321,3 +321,55 @@ analytic phases.
 - Landim, Marcondes, Seo, *A resolvent approach to metastability*: Crossref record for
   `10.4171/JEMS/1398` (consulted 2026-12-09) gives volume 27, issue 4, pages 1563–1618 and an
   online date 2023-12-12, but no print year. The volume year stays unasserted (deferred).
+
+## Round 6 (2026-12-09): pinpoint correction and singular-wells citation
+
+Prompted by `notes/C1412/cold-referee-report-6.md` (major comment 2, minor comment 3). This is a
+citation-verification addendum; no verdict depends on the absence of prior work.
+
+### Landim, Lee, Seo: pinpoint corrected to Theorem 2.2
+
+- **Key**: `arXiv:2309.05546` · sha256 `700a58f346c4fe2b1515d8fea1132dbb5239ff5c23d0531a97c07fa175f63850`
+  (re-hashed 2026-12-09, unchanged).
+- **Read depth**: partial (Section 2: statements of Theorems 2.1 and 2.2 with (2.12)–(2.13), and
+  the "Comments and Remarks" after Theorem 2.2).
+- **Finding**: Theorem 2.1 is the parabolic-equation statement (limits (1.4)–(1.5) of the
+  solution `u_ε` for bounded continuous `u_0`). Theorem 2.2 is the resolvent statement:
+  `lim max_m sup_{x∈E(m)} |φ_ε(x) − f(m)| = 0`, with `f` solving the reduced resolvent equation
+  `(λ − L_1) f = g`; that is, uniform convergence over starting points in each well. The
+  manuscript's pinpoint "Thms. 2.1–2.2" for the resolvent statement is now "Thm. 2.2" (body,
+  Related work and the new Scope sentence). The Source 1 entry above stands; its
+  characterisation of the paper is unaffected.
+
+### Lee, Seo II: Theorem 3.5 re-read for mode of convergence
+
+- **Key**: `arXiv:2008.08295` · sha256 `b27a16f3d19799ede1cbd64ccdbef468d26d78e4f69f5f106de65e89d9ca5f66`. **Read depth**: partial
+  (statement of Theorem 3.5 and the paragraph after it).
+- **Finding**: for every `i` and any sequence of initial laws concentrated on the valley `V_i`,
+  the law of the order process (the valley index of the trace process) converges to the chain
+  started at `i`; the paragraph after the theorem gives an `ε^{1/2} log(1/ε)` rate for
+  finite-dimensional marginals. Used for the Scope sentence contrasting their uniform-in-start,
+  path-space statement with this paper's `L²(μ_ε)` statement.
+
+### Wang, Zhu, *An Eyring-Kramers Formula for Singular Wells*
+
+- **Key**: `arXiv:2611.14603` · sha256 `49b3d24cf71e1af48b1201e5a5088f26132c9f58e8b5a45321c584bb90afd46d`
+  (v1, 10 Nov 2026; 32 pages; fetched 2026-12-08). Authors Yingli Wang (Fudan) and Lingjiong Zhu
+  (Florida State), read from the PDF title page (the cache manifest has `authors: null`).
+- **Read depth**: partial: abstract, Section 1 setting ((1.5)–(1.9)), Definition 2.1,
+  Assumption 2.2, Theorem 2.3 and Remark 2.4.
+- **Main theorem (Thm 2.3)**: `L: T^d → [0,∞)` real analytic on a flat torus, zero set exactly two
+  disjoint compact connected components `K_A`, `K_B` (possibly singular, nonisolated), sublevel
+  volume `Vol{L < s} ~ a_A s^{λ_A} (log 1/s)^{m_A − 1}` near `K_A` (λ_A the real log canonical
+  threshold, m_A its multiplicity), unique minimizing gate a nondegenerate index-one saddle `z` at
+  height `h`. Then, for the hitting time of the ρ-neighbourhood of `K_B`,
+  `E_x τ ~ ε^{λ_A − d/2} (log 1/ε)^{m_A − 1} e^{h/ε} / C_A` with
+  `C_A = a_A Γ(λ_A+1) sqrt|det H_z| / (μ_− (2π)^{d/2−1})`, uniformly for `x` in compact subsets of
+  the basin below `h`.
+- **Placement**: one sentence after the Lin (RLCT) sentence in the Gamma/heat-capacity paragraph
+  of Section 3: singular nonisolated wells communicating through a nondegenerate saddle, the
+  threshold and multiplicity fixing the powers of `ε` and `log(1/ε)` before the Arrhenius factor.
+  Bibliography entry `wangzhu` (preprint, arXiv URL). Not used in any proof; no `\imports` entry.
+- **Relation**: barrier-crossing complement of this paper (here the wells are joined by zero-energy
+  arcs, no saddle, polynomial timescale). Their setting needs two components of the zero set; the
+  order-ten ground-state set is connected, so their theorem does not apply to it.

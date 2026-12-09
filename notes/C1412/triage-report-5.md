@@ -146,3 +146,77 @@ Validation: `make verify verify-formal manuscript illustrated` exit 0; Underfull
 - A fresh cold read before release, per the card gate. This round changed statements
   (`cor:conditioned-start` is new; `thm:bridge`, `thm:poincare`, `thm:general-markov` and
   `thm:markov` were edited).
+
+## Round 6 (2026-12-09): triage of `notes/C1412/cold-referee-report-6.md`
+
+Recommendation: **accept after moderate revision**; no error found in any theorem. This was a
+narrow pre-release pass ahead of the v0.14.0 export: only the six items below were changed;
+everything else is deferred. Commit: `715d6faad` (manuscript, abstracts, README, claim map,
+ledger, summary abstract). Literature record: "Round 6" section of
+`notes/C1412/literature-round5.md`.
+
+Validation: `make verify verify-formal manuscript illustrated` exit 0; Underfull 3 (main) and
+4 (illustrated), unchanged; no Overfull and no other LaTeX warnings; formal checker PASS after
+re-examining and refreshing the `cor:conditioned-start` row; `verify.py --check` PASS (no
+manifest refresh needed).
+
+### Fixed
+
+- **Minor 3 (Landim–Lee–Seo pinpoint)**: checked in the cached source; Thm 2.2 is the resolvent
+  statement, Thm 2.1 the parabolic one. Body now cites Thm 2.2 (the only occurrence; no registry
+  entry exists for this source).
+- **Major 2, Wang–Zhu only**: one sentence after the Lin (RLCT) sentence, citing Thm 2.3 after
+  reading it (singular nonisolated wells, single nondegenerate index-one saddle, RLCT and
+  multiplicity fixing the powers of ε and log 1/ε). New bibitem `wangzhu`.
+- **Major 1, mode of convergence and (a)**: Scope now contrasts the L²(μ_ε) resolvent route with
+  Lee–Seo Thm 3.5 (any initial laws concentrated on a well, order process in path space) and
+  Landim–Lee–Seo Thm 2.2 (uniform over starting points). The UI-density strengthening of
+  `cor:conditioned-start` was verified and added: with W₁, w₁ of Step 8 (|W₁|,|w₁| ≤ B),
+  ∫h|D| ≤ 2B sup∫_{h>M}h + M‖D‖_{L²(μ)}/μ(Ã_i)^{1/2}. Statement, proof paragraph, claim-map row
+  (re-examined, digest refreshed) and ledger row updated.
+- **Major 5, summary statements only**: abstract (main, illustrated, README lede, summary
+  ABSTRACTS.md) and item (E) now state flat torus, distinct endpoints, whole line germs and a
+  common soft dimension d > 2 (item (E) also positive normal Hessian). ABSTRACTS.md also picked up
+  the conditioned-start clause it was missing. The summary README rows do not mention the general
+  theorem and were left unchanged.
+- **Major 6, partial**: core disjointness added (Σ m_α² = ‖Bᵀz‖²/100 = (60 − 4E)/100 ≤ 6/5 from
+  `eq:simplex`, checked by hand); "plateau sets of fixed size" replaced by "fixed neighbourhoods of
+  the binary states" (the vanishing-mass argument is what is used; (P1)–(P2) not verified);
+  residence-time discussion cut to one clause (the excursion explanation remains in the
+  simulation README).
+- **Minor 11 (line 360 "hence zero spectral gap")**: replaced by a proof: the measure is finite
+  (d > 2), its tail mass beyond R is ≍ R^{2−d} through the horns, and ψ = min{1,(|X|/R − 1)₊}
+  has energy O(R^{−d}) against variance ≳ R^{2−d}.
+- **Minor 19 (E(0,φ) ≥ E_s)**: proved on the circle ψ = 0: E(0,φ) = 2sin²φ + 4sinφ − 4cosφ − 1
+  has critical points exactly where sinφ + cosφ = √2 − 1; since a − b = √2 − 1 the minimum is the
+  saddle φ = −α, the maximum φ = π/2 + α has energy 2a² + 4a + 4b − 1 > 0.
+
+### Deferred (C1412 remainder, added to the round-5 list)
+
+- Major 1: (b) soft-topology statement or reason for stopping at fdd; one sentence on what a
+  pointwise start needs (L^∞ or L¹→L² smoothing inside a valley on a short time scale).
+- Major 2: Γ-convergence and Kramers–Smoluchowski literature (Peletier–Savaré–Veneroni;
+  Arnrich–Mielke–Peletier–Savaré–Veneroni; Herrmann–Niethammer; Evans–Tabrizian; Seo–Tabrizian),
+  dumbbell domains (Jimbo; Arrieta), a survey for the martingale/trace approach.
+- Major 3: move the eight-step proof of `thm:general-markov` to Appendix A, state `thm:markov`
+  first, fix one δ₀ with all requirements.
+- Major 4: three-torus completeness (critical set, no off-graph minima), explicit constants
+  m = Γ(1/4)³/2 and pair rate 8/Γ(1/4)³, slow-convergence warning at d = 3.
+- Major 5: remark on which hypotheses of `thm:general` are structural.
+- Major 6: replica standard errors and error bars in panels (b), (c); the normalization remark on
+  the outside-fraction deficit; a `cor:conditioned-start` illustration from the same data.
+- Major 7 / style "Terminology": notation collisions (u, κ, ℓ, τ, "core", s_α/s_i) and the
+  synonyms for the six states.
+- Major 8: display Michel's Υ for the dodecahedral landscape; respect his root-minimum convention
+  in the type-II sentence.
+- Minors 1, 2, 4–10, 12–18, 20–23 (unit convention in abstract, terminology, "switching" before
+  definition, Betti sentence placement, harmonic-approximation wording, boxed displays, "arcs
+  contributing 4", uncertified-K note, Gibbs-measure wording, `thm:general-markov` hypothesis
+  restatement, stray space at the Step-5 remark, O(δ^d) wording, κ/ΔE coincidence note, λ₁
+  multiplicity three, δ_ε = ε^{1/8} rationale, N^m collision, line-1190 split, mixed spelling,
+  bibliography (LMS year, moessner/halmos DOIs, `strogatz` key), `fig:landscapes` placement).
+- Style: Lean companion mention in the introduction; correspondence sentence for
+  `groundStateLocus_decomposition` in Appendix C; resource and run-time statements for the
+  order-26 search and the simulation; coverage tallies in `verification/README.md`; the
+  borderline workflow-hygiene sentence there; optional results-and-mechanisms table; README
+  inline math to Unicode.
