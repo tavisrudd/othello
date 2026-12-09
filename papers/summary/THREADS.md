@@ -1,93 +1,155 @@
 # Common Threads
 
-The papers are grouped by area in the [README](README.md), but several objects and phenomena run
-across the areas. This page follows them. It describes connections between the papers; it makes no
-claim beyond what the individual papers prove.
+Our approach is object-driven rather than discipline-driven: we select objects with rich symmetry
+and several representations, then follow their structure wherever it leads ([README](README.md)).
+The common threads on this page are what that approach produces. The clearest case is the six-point
+icosahedral carrier, one object that we have followed into codes, cubic threefolds, arithmetic and
+dynamics. The README groups the papers by area; here we follow the objects and mechanisms that cross
+the areas. The first sections record identities: each is proved in the papers named, follows from
+them by a comparison of coordinates, or is classical and marked as such. The section on recurring
+themes records resemblances between papers that no theorem yet joins.
 
-## The six-point icosahedral carrier
+## The Six-Point Icosahedral Carrier
 
-Let the alternating group A₅ ≅ PSL₂(𝔽₅) act on the six points of P¹(𝔽₅), equivalently on its six
-Sylow-5 subgroups or the six axes of the icosahedron. The five-dimensional module of vectors of
-coordinate sum zero on these six points carries most of the objects below.
+One six-element set is the low-dimensional carrier of most of the Clebsch and conference series and
+of the A₅ cubic-threefold and symmetric-fifth-power papers. It is the projective line P¹(𝔽₅) under
+A₅ ≅ PSL₂(𝔽₅), equivalently the six Sylow-5 subgroups of A₅ or the six axes of the icosahedron. The
+objects on it are classical; what we add is the passage between them. We write S for the conference
+matrix (the papers also write B or C) and call the five-dimensional space of vectors of coordinate
+sum zero the sum-zero module.
 
-- **The order-six conference matrix.** The six points carry a symmetric conference matrix S with
-  S² = 5I, and its golden idempotent (I + S/√5)/2 projects onto two three-dimensional eigenspaces.
-  The six axes are six equiangular lines with Gram matrix I + S/√5.
-  - *Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus* recovers S, the polarity
-    and A₅ from the deep-hole locus of the Clebsch code over 𝔽₁₁.
-  - *The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity* gives
-    four operator realizations of the conference cubic.
-  - *Balanced Cuts of Conference Matrices* shows that order six is the unique nontrivial order
-    whose balanced cuts are spectrally rigid.
-- **The A₅-invariant cubic pencil.** The invariant cubic forms on the sum-zero module form a
-  pencil spanned by the Segre cubic and the triangle cubic of the conference two-graph.
-  - *Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil* shows
-    that its two chordal members are the frame determinants of the six axes in the two golden
-    eigenspaces.
-  - The cubic-threefold papers *Integral Divisor Products on the Nonstandard A₅-Invariant Cubic
-    Pencil* and *The Discriminant Resolvent of the A₅-Cubic Pencil* study the smooth members as
-    complex threefolds: intermediate Jacobians, gluing packets and CH₀-triviality.
-  - The symmetric-fifth-power papers, from *Fano Surfaces of Cubic Threefolds and a Rank-Two
-    Selmer Group for the Symmetric Fifth Power of an Elliptic Curve* to *Infinite-Dimensional
-    Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q*, build their Fano
-    cycles on members of an A₅-invariant pencil written on the same six coordinates.
-  - *Strength-Two Trades and Transversal Cubic Gates* restricts the logical cubic of its qudit
-    codes to a chordal member.
-- **Codes on the six points.** The Clebsch code [6,3,4]₁₁, the six-point syndrome example of
-  *Exact Transversal Logical Groups of Quantum MDS–CSS Codes*, and the Clebsch hexagon used in
-  *Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs* are codes and arcs on the
-  same carrier.
-- **Oscillators.** *Noise Chooses Six States* uses the order-six conference matrix for its
-  six-oscillator landscape (twenty minima joined in a dodecahedral graph). Its ten-oscillator
-  system is indexed by the ten splittings of six labels into two triples, with S₆ symmetry, and its
-  six selected states correspond to the six labels.
+- **The order-six conference matrix.** Up to switching and global negation, the six points carry one
+  symmetric conference matrix: a symmetric matrix S with zero diagonal, entries ±1 elsewhere, and
+  S² = 5I. The golden idempotents (I ± S/√5)/2 project the six-dimensional coordinate space onto the
+  two three-dimensional eigenspaces of S, and I + S/√5 is the Gram matrix of the six axes, which are
+  six equiangular lines.
+  - [*Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus*](ABSTRACTS.md#reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus) recovers the conic, its
+    polarity and the stabilizer A₅ from the deep-hole locus (the points on no chord of the six-arc)
+    of the Clebsch code over 𝔽₁₁, and recovers S up to switching and global negation from
+    nearest-codeword ambiguity.
+  - [*The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity*](ABSTRACTS.md#the-clebsch-cubic-hitchins-icosahedral-double-cover-and-conference-matrix-rigidity) gives
+    four equivalent descriptions of the conference cubic, the cubic of triangle products of S.
+  - [*Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) shows
+    that order six is the only nontrivial order of a symmetric conference matrix whose balanced
+    exchange spectrum is the same for every cut.
+- **The A₅-invariant cubic pencil.** Over a field of characteristic other than 2, 3 and 5, the
+  invariant cubic forms on the sum-zero module are spanned by the Segre cubic s = Σ x³ and the
+  triangle cubic c of the conference two-graph, so the invariant cubic threefolds form a pencil.
+  Over ℂ the pencil and its two chordal members, the cubics singular along a rational normal
+  quartic, were found by Pinardin and Zhang.
+  - [*Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil*](ABSTRACTS.md#chordal-and-conference-cubics-golden-frame-determinants-of-the-icosahedral-pencil) shows that
+    the chordal members are 5s ± 3√5·c and that they are the frame determinants of the six axes in
+    the two golden eigenspaces.
+  - The cubic-threefold papers and the symmetric-fifth-power papers work on this same pencil.
+    Because the invariant cubics span only two dimensions, each paper's family is the pencil in
+    another parameter. [*The Discriminant Resolvent of the A₅-Cubic Pencil*](ABSTRACTS.md#the-discriminant-resolvent-of-the-a₅-cubic-pencil) and [*Integral Divisor
+    Products on the Nonstandard A₅-Invariant Cubic Pencil*](ABSTRACTS.md#integral-divisor-products-on-the-nonstandard-a₅-invariant-cubic-pencil) write it as s + t·c; [*Fano Surfaces of
+    Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*](ABSTRACTS.md#fano-surfaces-of-cubic-threefolds-and-a-rank-two-selmer-group-for-the-symmetric-fifth-power-of-an-elliptic-curve)
+    and the papers that follow it write it as h·s + 3c, so t = 3/h. The chordal members are the two
+    members with h² = 5.
+    - The first two study the smooth complex members: their intermediate Jacobians, gluing packets
+      and universal CH₀-triviality.
+    - The symmetric-fifth-power papers build cycles on E⁵ from the Fano surfaces of lines of members
+      of the pencil.
+  - [*Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic*](ABSTRACTS.md#strength-two-trades-and-transversal-cubic-gates-the-clebsch-cubic-phase-codes-and-their-magic)
+    restricts the logical cubic of its code over 𝔽₁₁ to the five-dimensional constituent of A₅ and
+    obtains a chordal member of the pencil.
+- **Codes on the six points.** The Clebsch code [6,3,4]₁₁ is the code of the Clebsch hexagon, a
+  six-arc in PG(2,11) with stabilizer A₅. It returns as the six-point syndrome example of [*Exact
+  Transversal Logical Groups of Quantum MDS–CSS Codes*](ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes) and, viewed over 𝔽₁₂₁, in a corollary of
+  [*Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs*](ABSTRACTS.md#frobenius-equivariant-pair-extension-and-robust-repair-of-eight-arcs).
+- **The field of eleven elements.** Two theorems single out 𝔽₁₁. It is the only field order
+  admitting a six-arc whose uncovered locus is a full conic (the companion to the Clebsch-code
+  paper). It is also the only finite field over which the rational points of the singular curve of
+  a chordal cubic, a rational normal quartic, are exactly the twelve points that the other members
+  of the pencil cut on it; over 𝔽₁₁ these are the twelve points of P¹(𝔽₁₁) (*Chordal and Conference
+  Cubics*).
+- **Oscillators.** Both systems of [*Noise Chooses Six States: Barrierless Switching of Ten Kuramoto
+  Oscillators*](ABSTRACTS.md#noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators) are indexed by this carrier. Its six oscillators are coupled by a symmetric conference
+  matrix of order six, which is S up to switching and relabelling. Its ten oscillators are indexed by
+  the ten splittings of the six points into two triples, which are classically the ten nodes of the
+  Segre cubic, and the six states that noise selects correspond to the six points. The symmetry of
+  the ten-oscillator system is S₆, not A₅, and the identification concerns the index set only, not
+  the dynamics.
 
-## Conference matrices and two-graphs beyond order six
+## Residual Information as a Galois Action
 
-Symmetric conference matrices of order n have eigenvalues ±√(n−1). When n − 1 is not a square
-(n = 6) the eigenspaces are golden and irrational; when it is a square (n = 10, 26) the eigenvalues
-are integers and binary eigenvectors appear. The order-ten case gives the six binary ground states
-of *Noise Chooses Six States*. Two-graphs, the switching classes of these matrices, connect the
-conference papers with signed-network models: the order-six and order-ten Paley signings are the
-zero-energy jammed states of the Marvel–Strogatz–Kleinberg social-balance model.
+We ask of each reconstruction which information is discarded and which must be retained. In three
+places, all on the six-point carrier, the information that the data cannot fix is a Galois or
+Frobenius orbit, and two different square roots are involved:
 
-## Residual ambiguity as a Galois action
+- the conference cubic, or the pair of chordal cubics, determines the six points; a single chordal
+  cubic is a choice of √5, twisted by the sign of the two-graph (*Chordal and Conference Cubics*);
+- global negation S ↦ −S acts as the Frobenius of 𝔽₄ on the natural module of A₅ ≅ SL₂(𝔽₄) inside
+  the mod-2 reduction of the lattice D₆∨ (the same paper);
+- the five-sheet gluing packet of the pencil consists of three rational sheets and two golden ones.
+  The golden pair is the sign cover r² = T, split by the sign of t, and the sign of t is the sign of
+  the two-graph, S ↔ −S: the same sign as in the previous item, and not the choice of √5. The two
+  chordal cubics are the single fibre of this cover over h² = 5 (*The Discriminant Resolvent of the
+  A₅-Cubic Pencil*; *Chordal and Conference Cubics*).
 
-Many results reconstruct an object from partial data and then identify exactly what is lost. The
-loss is repeatedly a Galois or Frobenius action:
+## Elliptic Curves and Level Three
 
-- the choice between the two golden eigenspaces is a choice of √5;
-- global negation of the conference matrix acts as Frobenius on a two-dimensional 𝔽₄-module;
-- the residual marking in *Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words
-  of a Binary Conic Code* is governed by Frobenius on an 𝔽₈-commutant;
-- the gluing packet of the A₅-cubic pencil splits into rational and golden sheets.
+Each smooth member of the A₅-cubic pencil has an elliptic curve attached to it, and this curve joins
+the Hodge-theoretic papers to the arithmetic ones. *The Discriminant Resolvent of the A₅-Cubic
+Pencil* calls it the elliptic norm axis and computes its j-invariant, (T + 27)(T + 3)³/T. *Fano
+Surfaces of Cubic Threefolds …* works with two 3-isogenous curves on the same pencil, of
+j-invariants (z + 27)(z + 3)³/z and (z + 27)(z + 243)³/z³; the intermediate Jacobians of its two
+cubics are isogenous to fifth powers of an elliptic curve, which is how Fano surfaces give cycles on
+E⁵. The parameters satisfy zT = 729, so the norm axis is the second of the two curves. The papers of
+the two series do not yet cite each other for this. Level three then runs through the series: the
+modular curves X₀(3) and X₀(6) in the resolvent paper, the towers of 3-isogenies in the
+Griffiths-group papers, and the level-three exceptional curves.
 
-## Exceptional small fields
+## Mechanisms Shared across Areas
 
-A few small fields recur: 𝔽₅ for the six-point action, 𝔽₇ and 𝔽₁₁ for the quadratic trades
-B₃/F₇ and H₃/F₁₁, 𝔽₁₁ for the Clebsch code (the unique field order admitting a conic-filling
-six-arc), and 𝔽₁₃ for the passant-line code. Over 𝔽₁₁ the twelve points of P¹(𝔽₁₁) are exactly
-the points the pencil cuts on its singular quartic. The primes 5, 7 and 11 are exactly
-those p > 3 for which PSL₂(p) acts transitively on p points, a theorem of Galois.
+- **Reconstruction from pairwise data.** The continuation graph of a projective frame, the
+  forgetful-map graphs on M₀,ₙ(F), the weighted pair concurrences of the PG(2,13) code and the
+  aligned four-sets of a two-graph are small invariants from which the papers recover a field, a
+  plane or a switching class.
+- **Schur squares.** The codimension of one Schur square decides the transversal logical group in
+  *Exact Transversal Logical Groups of Quantum MDS–CSS Codes*; a strength-two trade is a vector
+  annihilating all quadratic coordinate products, and the cubic-phase codes are built from such
+  trades.
+- **Secant defects.** The chord-defect identity of the Clebsch-code paper is the single-arc case of
+  the identity in [*Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs*](ABSTRACTS.md#secant-defects-with-prescribed-holes-arcs-caps-and-matching-designs).
+- **Stabilizer rigidity.** *Exact Transversal Logical Groups of Quantum MDS–CSS Codes* imports the
+  theorem of [*Robust Local-Unitary Rigidity of Stabilizer AME States*](ABSTRACTS.md#robust-local-unitary-rigidity-of-stabilizer-ame-states) to exclude non-Clifford
+  implementations.
 
-## Elliptic curves, binary forms and invariant theory
+## Recurring Themes
 
-Elliptic curves enter through intermediate Jacobians of cubic threefolds and the root curves of
-the symmetric-fifth-power papers. Classical invariants of binary forms (the catalecticant, Klein's
-icosahedral forms, rational normal quartics) appear in the conic-matching and chordal-cubic
-papers.
+The following patterns recur across the papers. They are resemblances, not identities: no theorem in
+the portfolio joins the instances.
 
-## Degeneracy broken by a finer effect
+- **Conference matrices beyond order six.** A symmetric conference matrix of order n has eigenvalues
+  ±√(n−1), and an eigenvector with entries ±1 forces √(n−1) to be an integer. At order six no such
+  eigenvector exists; at order ten *Noise Chooses Six States* finds six. That paper also notes that
+  the order-six and order-ten Paley signings give zero-energy jammed states of the social-balance
+  energy of Marvel, Strogatz and Kleinberg.
+- **Hidden fields in reconstruction.** In [*Reconstructing PG(2,13), Its Conic, and Polarity from the
+  Minimum Words of a Binary Conic Code*](ABSTRACTS.md#reconstructing-pg213-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code) the binary relation algebra acts on the code through 𝔽₈,
+  with a labelling fixed only up to Frobenius. This resembles the 𝔽₄ of the six-point carrier; we
+  know no link between the two.
+- **Small fields.** The series uses 𝔽₅, 𝔽₇, 𝔽₁₁ and 𝔽₁₃: the six-point action, the two quadratic
+  trades B₃/𝔽₇ and H₃/𝔽₁₁ of [*Quadratic Trade Rigidity and Cubic Orientation in Conic Matching
+  Quotients*](ABSTRACTS.md#quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients), the Clebsch code, and the passant-line code. Only for 𝔽₁₁ do the papers prove that the
+  field is forced. A classical theorem of Galois is in the background of the first three: 5, 7 and
+  11 are the only primes p > 3 for which PSL₂(p) has a subgroup of index p. The papers do not use
+  this theorem.
+- **Arcs.** Six-arcs, eight-arcs and complete arcs appear in the Clebsch-code paper, in
+  *Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs* and in the secant-defect
+  papers. Apart from the Clebsch hexagon and the chord-defect identity named above, these share a
+  subject and not an object.
+- **Selection among equal minima.** In *Noise Chooses Six States* weak noise selects six states from
+  a connected set of minimum-energy configurations because their flat basins outweigh the narrow
+  arcs. It is the one instance in the portfolio so far.
 
-Several results pick out special configurations that lower-order data cannot distinguish. Weak
-noise selects six states from a continuum of ground states because flat basins outweigh narrow
-arcs. Balanced cut spectra fix order six among all conference orders. A higher-order or entropic
-term does the selecting.
+## What the Threads Are For
 
-## Method
-
-Across all areas the papers look for cheap witnesses: one local computation amplified by structure,
-a single invariant that decides a question, or a certificate checked in place of a search
-([Examples of Cheap Witnesses](README.md#examples-of-cheap-witnesses)). Each paper separates prose
-proofs, cited inputs, Lean kernel checks, certificate-checked computations and trusted executions
-([VERIFICATION.md](VERIFICATION.md)).
+We follow these threads for the reasons the README gives. A shared object is a place to look for
+small but sufficient invariants and cheap witnesses, and for an exact account of which information
+can be discarded and which must be retained. A connection between two areas is a candidate for a
+mechanism that can be reused. Worked cases are in
+[Examples of Cheap Witnesses](README.md#examples-of-cheap-witnesses); the evidence behind each claim
+is described in [VERIFICATION.md](VERIFICATION.md).

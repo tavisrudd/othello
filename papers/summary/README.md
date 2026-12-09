@@ -94,7 +94,7 @@ flowchart LR
     HT -. same pipeline .-> SF
   end
 
-  IH -. related icosahedral pencil .-> SB
+  A5 -. same icosahedral pencil .-> SB
 
   subgraph CL["Clebsch & Conference Series"]
     direction TB
