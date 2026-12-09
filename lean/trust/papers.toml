@@ -439,6 +439,12 @@ main = "optimal_selmer_fields.tex"
 lane = "cubic-threefolds"
 
 [[paper]]
+id = "sym5_griffiths_all_depth"
+dir = "papers/sym5-griffiths-all-depth"
+main = "sym5_griffiths_all_depth.tex"
+lane = "cubic-threefolds"
+
+[[paper]]
 id = "conference_noise_metastability"
 dir = "papers/conference-noise-metastability"
 main = "main.tex"

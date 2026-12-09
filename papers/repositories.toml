@@ -923,6 +923,14 @@ include_release_pdfs = true
 release_output_policy = "immutable-source"
 
 [[repository]]
+name = "sym5-griffiths-all-depth"
+source = "papers/sym5-griffiths-all-depth"
+paper_ids = ["sym5_griffiths_all_depth"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+
+[[repository]]
 name = "conference-noise-metastability"
 source = "papers/conference-noise-metastability"
 paper_ids = ["conference_noise_metastability"]
