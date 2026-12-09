@@ -173,7 +173,7 @@
       "hypotheses": "Hypotheses of thm:general (in particular d > 2), with delta in (0, delta_0] and eps in (0, c_0 delta^4].",
       "conclusion": "Var_{mu_i^{eps,delta}}(f) <= C (delta^2 / eps) D_{eps,V}(f; A_tilde_i^delta) / Z_i^{eps,delta} for all f in H^1(A_tilde_i^delta), giving local Neumann spectral gap at least c eps / delta^2.",
       "cautions": "Absent from Lean. Proved analytically in the manuscript via fast-variable Bakry--Emery conditioning, core/horn/off-horn decomposition, 1D Muckenhoupt Hardy inequalities, and overlap gluing.",
-      "statement_digest": "cbbf42d033841787fe87e4a302f1b5b1f3a914ae288de67f3aecf1ed52e9b43c"
+      "statement_digest": "4461e2eabf1420be4d443819666cde56d3df471ea6a66fb2b6e146d15f9c79b4"
     },
     {
       "manuscript_label": "thm:markov",
