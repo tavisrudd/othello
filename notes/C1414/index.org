@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1414
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   User request: triage /home/tavis/Downloads/conference-math-first-packet.zip (subsumes conference-physical-connections-packet.zip)
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-09 Wed 12:32]
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+- Card state STARTED → DONE [2026-12-09 Wed 13:10]
+  Note: P0 Rauschning-Slodowy + MSK attribution applied to chordal-conference-reconstruction (mirror v0.4.0); Bleher 2002 §3.3 verified; Kummer-Vinzant pre-empts only the formulation; n=10/n=26 certificates replayed independently; standalone reciprocal-strata paper no-go until the n=26 variety is fully decomposed
   Agent: opus-5.5-medium
   Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
 :END:
@@ -84,10 +88,15 @@ mathematics-first programme).
   computational certificates independently replayed, and go/no-go scoping of
   the standalone reciprocal-strata paper relative to =C1403= and =C1404=.
 
-* TODO Verify P0 Rauschning-Slodowy attribution for chordal-conference-reconstruction
+* DONE Verify P0 Rauschning-Slodowy attribution for chordal-conference-reconstruction
 :PROPERTIES:
 :ID: org:01a25c35-4c88-7754-a85e-464d81c7ccfe
 :ADDED: [2026-12-09 Wed 12:08]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 13:10] \\
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
 :END:
 
 Inspect =papers/chordal-conference-reconstruction/= against the packet's
@@ -102,15 +111,21 @@ Notes (2026-12-09, report [[file:2026-12-09-report.md][2026-12-09-report.md]] §
 - Squaring sign swap B' = -B verified (packet script + independent PSL(2,5)
   check =c1414_slodowy_signswap.py= + structural argument).
 - Proposed Edits A0 (MSK clause from C1415), A, B, C with exact anchors are in
-  report §2.4; NOT applied.  Blocker: Bleher §3.3 not readable this session
-  (AMS bot wall); read it before applying.  Ledger row C904-V7 to update.
+  report §2.4; applied 2026-12-09 (14005dec1) after Bleher §3.3 was read in full
+  (citation accurate); ledger row C904-V7 updated (f477fe487); mirror synced and
+  tagged v0.4.0.
 - P1 notes for clebsch-passages, conference-cut-spectra,
   conference-noise-metastability (Raja--Ganesh only) in report §3.
 
-* TODO Audit Kummer-Vinzant priority and replay n=10 and n=26 reciprocal-strata certificates
+* DONE Audit Kummer-Vinzant priority and replay n=10 and n=26 reciprocal-strata certificates
 :PROPERTIES:
 :ID: org:01a25c36-92e6-7273-989a-fab6922f27b5
 :ADDED: [2026-12-09 Wed 12:10]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 13:10] \\
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
 :END:
 
 Run a full literature audit per
