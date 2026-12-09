@@ -1,7 +1,7 @@
 {
   "schema": "clebsch-orientation-statement-identity-v3",
   "main_source": "clebsch_passages.tex",
-  "main_source_sha256": "089c333f30e378c5438b5c087630a2711e641fa0604c120ae48c05c9a4442899",
+  "main_source_sha256": "7861e843b8f8d2b24c22aa9ddd4c38aba7185cf3572915b6cb23948a76d35ce3",
   "section_sha256": {
     "sections/01-introduction.tex": "f17c4d12fdafa7b3600e22911f249ae4df0825d0decada4c8a638fa3a4e6ca08",
     "sections/02-orientation-cover.tex": "83f0383011b14c71538be61c30ea0e3e8b46ee8ed12c6a13b984de93d3c16b96",
