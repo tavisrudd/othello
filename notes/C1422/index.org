@@ -27,7 +27,8 @@ cubic-threefold, Sym^5 and Clebsch papers rather than reproving them.
 
 Gates, in order (stop and report if one fails):
 1. Priority reads at full text: Cheltsov-Shramov, /Cremona Groups and the Icosahedron/ (2015);
-   Tschinkel-Zhang arXiv:2409.08392 Sec. 7; Ballard-Duncan-Zhang arXiv:2610.09962 Rem. 5.6;
+   Tschinkel-Zhang arXiv:2409.08392 Sec. 7; Tschinkel-Zhang arXiv:2608.20029 (cited by
+   =cubic-stabilization-irrationality=; check for A5-invariant cubics); Ballard-Duncan-Zhang arXiv:2610.09962 Rem. 5.6;
    Adler and Roulleau on the Klein cubic threefold; Debarre-Laface-Roulleau. Forward-citation
    pass. Record per =notes/literature-audit-conventions.md=.
 2. Theorem A: exact proof that every member is 2.A5-equivariantly Pfaffian, with the degree-3
