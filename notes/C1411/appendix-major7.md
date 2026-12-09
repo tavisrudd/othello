@@ -15,3 +15,8 @@
 - The theorem statement is unchanged (proof-only edit), so no claim-map digest is affected.
 - Still open in major 7: state Michel's hypotheses and verify them in separate sentences (Section 9);
   give the supplementary computations a citable archive (Zenodo DOI exists for the paper).
+- Michel's hypotheses are now stated and verified in separate sentences in Section 9. Source:
+  `arXiv:1702.01837` (cached), partial read of Def. 2.3 (type I/II), Def. 2.7, eq. (2.16)
+  (p(α) = ♯S(U_α)) and Thm 7.1. Checks: φ = E/2 Morse on the compact quotient (census theorem);
+  every minimum has height S = σ − φ = ΔE/2, so p(α) = 1; all minima are global, so
+  φ(m̂(m)) = φ(m) and each is type II.
