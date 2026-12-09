@@ -1,0 +1,1 @@
+(vertex kernel, on RQ): count [((1, False), 30), ((3, False), 36), ((4, False), 30), ((5, True), 20), ((7, False), 13)]

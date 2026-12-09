@@ -1,0 +1,5 @@
+rc=124
+DIM 3 MULT 20 HILBPOLY 4,0,20 TIME 0 CONE_IN_RQ 0
+     26 1
+
+[exited with code 0]
