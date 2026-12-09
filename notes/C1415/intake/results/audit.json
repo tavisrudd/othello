@@ -1,0 +1,111 @@
+{
+  "6": {
+    "social": {
+      "two_flip_energy_change_unnormalized": {
+        "-4": 30,
+        "0": 45,
+        "4": 30
+      },
+      "aligned_by_sign": {},
+      "total_triangles": 20
+    },
+    "jacobian": {
+      "zero": 5,
+      "each_sign_sqrt_2n": 5,
+      "each_sign_2sqrt_n_minus_1": 0
+    }
+  },
+  "10": {
+    "constructed_binary": 6,
+    "rank": 5,
+    "constructed_tight_frame": true,
+    "binary_census": 6,
+    "all_binary_tight_frame": true,
+    "cuts": {
+      "pair_types": [
+        {
+          "small_cut": 4,
+          "dim_pos_supported_small": 1,
+          "dim_pos_supported_large": 1,
+          "quotient_tangent_nullity": 1,
+          "pairs": 15
+        }
+      ],
+      "distinct_cached_cuts": 15
+    },
+    "jacobian": {
+      "zero": 17,
+      "each_sign_sqrt_2n": 9,
+      "each_sign_2sqrt_n_minus_1": 5
+    },
+    "social": {
+      "two_flip_energy_change_unnormalized": {
+        "-4": 180,
+        "0": 630,
+        "4": 180
+      },
+      "aligned_by_sign": {
+        "1": 15,
+        "-1": 15
+      },
+      "total_triangles": 120
+    }
+  },
+  "26": {
+    "constructed_binary": 30,
+    "rank": 13,
+    "constructed_tight_frame": true,
+    "binary_census": 130,
+    "all_binary_tight_frame": true,
+    "cuts": {
+      "pair_types": [
+        {
+          "small_cut": 6,
+          "dim_pos_supported_small": 1,
+          "dim_pos_supported_large": 7,
+          "quotient_tangent_nullity": 7,
+          "pairs": 845
+        },
+        {
+          "small_cut": 8,
+          "dim_pos_supported_small": 1,
+          "dim_pos_supported_large": 5,
+          "quotient_tangent_nullity": 5,
+          "pairs": 1300
+        },
+        {
+          "small_cut": 10,
+          "dim_pos_supported_small": 1,
+          "dim_pos_supported_large": 3,
+          "quotient_tangent_nullity": 3,
+          "pairs": 2340
+        },
+        {
+          "small_cut": 12,
+          "dim_pos_supported_small": 1,
+          "dim_pos_supported_large": 1,
+          "quotient_tangent_nullity": 1,
+          "pairs": 1950
+        },
+        {
+          "small_cut": 12,
+          "dim_pos_supported_small": 2,
+          "dim_pos_supported_large": 3,
+          "quotient_tangent_nullity": 4,
+          "pairs": 1950
+        }
+      ],
+      "distinct_cached_cuts": 3445
+    },
+    "jacobian": {
+      "zero": 145,
+      "each_sign_sqrt_2n": 25,
+      "each_sign_2sqrt_n_minus_1": 65
+    }
+  },
+  "50": {
+    "constructed_binary": 140,
+    "rank": 25,
+    "constructed_tight_frame": true
+  }
+}

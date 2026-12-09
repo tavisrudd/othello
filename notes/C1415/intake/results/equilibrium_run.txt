@@ -1,0 +1,21 @@
+{
+  "6": {
+    "configurations": 1024,
+    "occupied_shells": 9,
+    "score_min": -5,
+    "score_max": 5,
+    "all_shell_identities_verified": true
+  },
+  "10": {
+    "configurations": 262144,
+    "occupied_shells": 21,
+    "score_min": -15,
+    "score_max": 15,
+    "all_shell_identities_verified": true
+  },
+  "symmetry_breaking_counterexample": {
+    "biased_vertex_weight": "6/11",
+    "wrong_edges": 15,
+    "sign_pattern_balanced": true
+  }
+}

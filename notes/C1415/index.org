@@ -1,0 +1,119 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1415
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   User request: triage /home/tavis/Downloads/strogatz-connections-packet.zip and conference-noise-revision-packet (1).zip
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a25c35-4d17-739c-9498-034e6897e6b6
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 12:33]
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+:END:
+#+title: C1415 — Triage Strogatz connections packet and verify conference-noise revision delta
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25c35-4d17-739c-9498-034d692cbde4
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+
+Triage [[/home/tavis/Downloads/strogatz-connections-packet.zip][strogatz-connections-packet.zip]]
+and verify any remaining delta from
+[[/home/tavis/Downloads/conference-noise-revision-packet%20(1).zip][conference-noise-revision-packet (1).zip]]
+(both dated 2026-12-09) in the =conference-networks= lane.
+
+**Important overlap check before editing:**
+- =C1407= (DONE) already triaged and integrated the Astra revision packet for
+  =conference-noise-metastability= (Moessner--Chalker threshold attribution,
+  Holmes-Cerfon/Hsu antecedents, Post--Simmer subsumption audit, and T1--T7
+  proof polish), and =C1411= (DONE) / =C1412= (STARTED) cover further
+  referee/round-3 revisions.
+- Do *not* reapply =conference-noise-revision-packet (1).zip= wholesale; first
+  diff its checklist against =C1407=, =C1411=, =C1412=, and live
+  =papers/conference-noise-metastability/body.tex=.
+
+**New material in =strogatz-connections-packet.zip=:**
+- *P0 attribution:* Marvel--Strogatz--Kleinberg (MSK, 2009) studied the exact
+  same order-6 and order-10 Paley signed matrices in their social-balance
+  model (different energy function and configuration space, but same signed
+  conference objects). Cite in =conference-noise-metastability= introduction
+  and cross-reference in =clebsch-passages=, =chordal-conference-reconstruction=,
+  and =conference-cut-spectra=.
+- *Surviving new research tracks:*
+  1. *Thermal correlation reconstruction:* exact all-temperature symmetry
+     theorem, conditional Maximum Likelihood Estimation (MLE) certificate, and
+     explicit finite-sample bound for switching-transitive signed oscillator
+     networks (short-note candidate pending inverse Ising/XY literature audit).
+  2. *Order-26 and higher Paley oscillator geometry:* coordinate directly with
+     =C1403=, =C1404=, and =C1414= (Paulus--Rozenfeld--Thompson association
+     scheme + singular Gibbs asymptotics).
+  3. *Linearization of structural balance:* uniform spectrum proof and local
+     equilibrium manifold (short note or appendix; substantial prior art).
+- *Explicit non-targets / deferrals:* Watanabe--Strogatz moduli (very close
+  2026 prior art; citation/scoped follow-up only) and functional percolation
+  (benchmark extension for Ergodis, not a new mathematical theory).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25c35-4d17-739c-9498-034cc742e013
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+
+- *Allowed paths:* =notes/C1415/= for triage report and rewritten scripts; coordinate
+  with active =C1412= before touching =papers/conference-noise-metastability/=.
+- *Binding conventions:*
+  - Full literature audit per
+    [[file:../literature-audit-conventions.md][notes/literature-audit-conventions.md]]
+    before promoting the thermal correlation reconstruction note or structural
+    balance note.
+  - Any computational script promoted from the packet (=audit.py=,
+    =equilibrium.py=, =orbits.py=, =rigid_graph.py=) must be rewritten to follow
+    [[file:../research-reproducibility-conventions.md][notes/research-reproducibility-conventions.md]].
+- *Closeout gate:* Diff against =C1407=/=C1412= documented, P0 MSK (2009)
+  citation status settled, and go/no-go disposition recorded for the thermal
+  inverse-inference note and remaining P1 cross-paper remarks.
+
+* DONE Diff conference-noise-revision-packet against C1407, C1411, and C1412
+:PROPERTIES:
+:ID: org:01a25c35-4d17-739c-9498-034b12be46dc
+:ADDED: [2026-12-09 Wed 12:08]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 12:34] \\
+  Agent: opus-5.5-medium
+  Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+:END:
+
+Check all five items in =conference-noise-revision-packet (1).zip= against
+completed =C1407=, =C1411=, active =C1412=, and live =body.tex=. Record which
+items are already satisfied and list only genuinely unaddressed deltas (if any)
+so no work is duplicated.
+
+Result (2026-12-09): no delta. The packet is byte-identical to =notes/C1407/intake/=,
+which C1407 integrated; MSK (2009) was already cited by C1407 (3582e1574). One
+clarifying sentence (edge signs vs phases) goes into the paper via C1412. Report:
+=notes/C1415/2026-12-09-noise-delta.md=; Strogatz packet staged at =notes/C1415/intake/=.
+
+* TODO Triage Strogatz MSK (2009) attribution and thermal inverse-inference track
+:PROPERTIES:
+:ID: org:01a25c36-9308-72d9-bc56-47153b535d0b
+:ADDED: [2026-12-09 Wed 12:10]
+:END:
+
+Verify the P0 Marvel--Strogatz--Kleinberg (2009) citation placement for
+=conference-noise-metastability= (coordinating with =C1412=) and P1 remarks
+for =clebsch-passages=, =chordal-conference-reconstruction=,
+=conference-cut-spectra=, and =m0n-forgetful-rigidity=. Run a bounded
+literature-audit check per
+[[file:../literature-audit-conventions.md][notes/literature-audit-conventions.md]]
+on the thermal correlation reconstruction theorem against inverse Ising/XY
+literature, and decide whether to open a dedicated short-note card.

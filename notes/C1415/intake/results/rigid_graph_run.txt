@@ -1,0 +1,68 @@
+{
+  "orbits": [
+    {
+      "size": 65,
+      "small_cut": 6,
+      "nullity": 7
+    },
+    {
+      "size": 780,
+      "small_cut": 6,
+      "nullity": 7
+    },
+    {
+      "size": 1300,
+      "small_cut": 8,
+      "nullity": 5
+    },
+    {
+      "size": 780,
+      "small_cut": 10,
+      "nullity": 3
+    },
+    {
+      "size": 1560,
+      "small_cut": 10,
+      "nullity": 3
+    },
+    {
+      "size": 1950,
+      "small_cut": 12,
+      "nullity": 1,
+      "cubic_connected": true,
+      "cubic_bipartite": false,
+      "cubic_automorphisms": 8
+    },
+    {
+      "size": 1950,
+      "small_cut": 12,
+      "nullity": 4,
+      "cubic_connected": true,
+      "cubic_bipartite": true,
+      "cubic_automorphisms": 24
+    }
+  ],
+  "vertices": 130,
+  "edges": 1950,
+  "degree": 30,
+  "connected_vertices": 130,
+  "common_neighbors_adjacent": {
+    "4": 1950
+  },
+  "common_neighbors_nonadjacent": {
+    "0": 65,
+    "10": 1560,
+    "6": 1300,
+    "5": 1560,
+    "9": 1950
+  },
+  "exact_eigenvalues": {
+    "-10": 13,
+    "-5": 26,
+    "0": 39,
+    "4": 25,
+    "5": 26,
+    "30": 1
+  },
+  "diameter": 3
+}
