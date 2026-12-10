@@ -319,3 +319,29 @@ Follow-up 2026-12-10 (author approved continuing; =prop:golden= then =thm:klein=
   well under the cap.
 Gate after these changes: 40 terminals, axioms within {propext, Classical.choice, Quot.sound};
 =--source-only= and =--axiom-log= PASS; slowest new module =GoldenGluingCertificate1= 29.6 s, 2.3 GB.
+Follow-up 2026-12-10 (author chose route (a) for thm:klein; commit =fe50c8944=):
+- thm:klein location (row =fragment=, was absent): =PaperInterface.SpecialMembers=: =kleinMember_location=
+  (field with 2,3,11,23 != 0 and zeta_11: (9t-4)^2 = -11 for t = (4-g)/9, g the quadratic Gauss sum;
+  y -> relabel(P y) invertible (N P = P N = 1518); kappa != 0; 3 Klein(relabel(P y)) = kappa (s + t c) on H).
+  New modules: =CubicTensor= (cubic forms of coefficient tensors; equal symmetrizations give equal sixfold
+  forms), =CyclotomicElevenInt= (computable Z[zeta_11] with =lift= respecting +, -, *), generated
+  =KleinMemberData= and =KleinMemberCertificate= (kernel =decide=: tensor tables, symmetrizations, inverse,
+  g^2 = -11), =KleinMember= (transport). Generator =verification/generate_klein_certificate.py= (=--check=);
+  the notes draft is removed. Gaps (claims.json cautions): exactness (Adler's Aut = PSL_2(F_11), two A_5
+  classes, Schur); the Weil representation, the A_5 = <ulu, u^2l^6> and the intertwining property of P are
+  generator-side only; the -t members via the odd symmetry are not combined into one statement;
+  23 != 0 comes from the chosen inverse. Costs: =KleinMemberCertificate= 20 s, 2.3 GB; =KleinMember= 6.7 s;
+  =KleinMemberData= 10 s; the earlier =linear_combination= route (4-5 min) is retired.
+Step-2 milestone summary (M rows): complete: inv-cubics-pencil. Fragment (with exact gaps in claims.json):
+thm:pfaffian (items (1)-(3) proved; (4), (5) open), pfaffian-characteristic (item (4)), rem-chordal-sl2,
+lem:rational-rho (Galois-set structure), prop:fermat (forward only), thm:klein (location only),
+rem-hartlieb (irreducibility of the 4-summand), prop:golden (lattice part). Absent among M rows: none.
+Package: 41 terminals; 13 absent, 14 fragment, 4 complete (19 environment + 12 prose rows).
+Step 3 needs: (i) rep-facts: the order 120 of <g_S, g_T> and 2A5 = SL_2(F_5) by enumeration in a scaled
+Z[zeta_5] model; completeness of the irreducible list (sum of dim^2 = 120 or character-orthogonality
+completeness, neither in Mathlib: a general Mathlib-level theorem to build, L); (ii) thm:pfaffian (5): for each
+six-dimensional V' with central character (sums of U, U', Sym^3 U, V or of A_5 irreducibles), the explicit
+Hom(H, wedge^2 V'^dual) and, where 5 occurs once, an explicit singular point of the Pfaffian replacing the
+projective dimension theorem; smoothness of members (gradient) in the form used; (iii) rem:singular-members
+from the same case analysis (Sym^3U + U -> chordal, 3+3 -> chordal via SO_3-invariant det, 3+3' -> Segre or
+conference).
