@@ -66,7 +66,7 @@ This is Paper IV of the six-paper series *Clebsch: Rigidity from Sparse Shadows*
 - **V.** [*Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil*](https://github.com/tavisrudd/chordal-conference-reconstruction)
 - **VI.** [*Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil*](https://github.com/tavisrudd/icosahedral-cubic-pencil)
 
-Related unnumbered companions: [*Exact Transversal Logical Groups of Quantum MDS–CSS Codes*](https://doi.org/10.5281/zenodo.21766797) and [*Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*](https://doi.org/10.5281/zenodo.21766747).
+Related unnumbered companions: [*Exact Transversal Logical Groups of Quantum MDS–CSS Codes*](https://github.com/tavisrudd/mds-css-transversal-groups) and [*Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*](https://github.com/tavisrudd/conference-cut-spectra).
 
 ## AI assistance
 
