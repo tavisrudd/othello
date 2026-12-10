@@ -45,6 +45,13 @@ res = solve(F; start_system = :total_degree, show_progress = false, seed = UInt3
 sols = solutions(res; only_nonsingular = false)
 Ef = System(E; variables = [a; b])
 keep = [s for s in sols if norm(Ef(s), Inf) < 1e-8 && all(isfinite, s)]
+# For DIM < 3 only nonsingular isolated endpoints are witness points of DIM-dimensional components;
+# endpoints on higher-dimensional components lie on positive-dimensional solution sets (singular).
+nonsing = Set(solutions(res; only_nonsingular = true))
+nsing_on_X = count(s -> !(s in nonsing), keep)
+if DIM < 3
+    keep = [s for s in keep if s in nonsing]
+end
 # dedupe
 uniq = Vector{Vector{ComplexF64}}()
 for s in keep
@@ -52,7 +59,7 @@ for s in keep
 end
 zf = System(Z; variables = [a; b])
 open(OUT, "w") do io
-    println(io, "# P=$P DIM=$DIM SEED=$SEED paths=$(length(path_results(res))) finite_sols=$(length(sols)) on_X=$(length(keep)) unique=$(length(uniq))")
+    println(io, "# P=$P DIM=$DIM SEED=$SEED paths=$(length(path_results(res))) finite_sols=$(length(sols)) on_X_kept=$(length(keep)) singular_on_X=$nsing_on_X unique=$(length(uniq))")
     for s in uniq
         zz = zf(s)
         # number of distinct values of z^2 (tolerance 1e-6) as a coarse component label

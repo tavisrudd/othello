@@ -1,0 +1,1 @@
+# P=3 DIM=0 SEED=1417 paths=70 finite_sols=40 on_X_kept=0 singular_on_X=36 unique=0
