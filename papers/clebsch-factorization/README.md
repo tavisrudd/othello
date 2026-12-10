@@ -50,9 +50,8 @@ PDF build, and a manuscript-warning scan.
 The formal and computational trust boundaries are described in the manuscript
 and in `verification/README.md`.
 
-The separately distributed formal companion has the version-independent
-Zenodo concept DOI
-[`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878).
+The separately distributed formal companion is
+[`finitegeom`](https://github.com/tavisrudd/finitegeom).
 
 ## Clebsch: Rigidity from Sparse Shadows
 

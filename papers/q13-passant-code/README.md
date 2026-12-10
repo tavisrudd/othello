@@ -24,7 +24,7 @@ eight and ten, replacing the corresponding subset and syndrome searches.
 
 The theorem is a standalone coding result, developed from the computational
 companion of *Reconstructing the Clebsch Code from Its Deep-Hole Syndrome
-Locus* ([`10.5281/zenodo.21652792`](https://doi.org/10.5281/zenodo.21652792)).  Reading
+Locus* ([`tavisrudd/clebsch-rigidity`](https://github.com/tavisrudd/clebsch-rigidity)).  Reading
 that paper is not needed here.
 
 ## Building and checking

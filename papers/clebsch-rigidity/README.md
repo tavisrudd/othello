@@ -42,8 +42,6 @@ Formal artifacts (exact revisions pinned in
 [`FORMAL_COMPANION.json`](FORMAL_COMPANION.json)):
 
 - **Shared library:** [`finitegeom`](https://github.com/tavisrudd/finitegeom)
-  (Zenodo concept DOI
-  [`10.5281/zenodo.21650878`](https://doi.org/10.5281/zenodo.21650878))
 - **Frozen *q* = 11 certificate:**
   [`finitegeom-clebsch-q11-certificates`](https://github.com/tavisrudd/finitegeom-clebsch-q11-certificates)
 - **Compatibility bridge:**
