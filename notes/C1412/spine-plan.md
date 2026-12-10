@@ -1,4 +1,32 @@
-# C1412: spine plan for conference-noise-metastability (for review; no manuscript edits yet)
+# C1412: spine plan for conference-noise-metastability
+
+Revision 2 (2026-12-10), adopted by Tavis: "keep the core tight and easy to read by Steven. Anything
+that distracts from the flow and isn't essential to the proof and story goes into appendix or is
+dropped." Revision 1 is below the line; reviews: `spine-review-reader.md`, `spine-review-fable.md`.
+
+## Revision 2: the adopted spine
+
+| Step | Content | Notes |
+|---|---|---|
+| 0 | Question and hook: noisy frustrated Kuramoto network; the order parameter is 2/5 on every ground state, so it cannot see the switching; a hop turns four oscillators half a turn against the other six at no energy cost | First paragraph; abstract about 200 words, "We prove", true strength |
+| 1 | Ground states form the doubled K₆ (`thm:graph`) | Algebra kept; order-parameter remark moves to step 0 |
+| 2 | Along an arc: Hessian for n = 10, w(τ) ∝ sin⁻³(2τ) | General optical identity dropped to one sentence |
+| 3 | Junction: quartic form, mass law, selection, Gamma(7/2) (`lem:comparison`, `thm:mass`) | Key idea: volume, not energy |
+| 4 | Arcs are resistors: capacity limit, g = √30π⁴/96 (`thm:cap`) | Proved once in general form in the mechanism theorem / appendix |
+| 5 | Local mixing at a junction (`thm:poincare`) | The hard step; second use of d > 2; statement plus one strategy paragraph |
+| 6 | Barrierless switching: hitting time, Markov chain on the doubled K₆, start in one valley (`thm:time`, `thm:markov`, `cor:conditioned-start` for n = 10); simulation plotted against the chain curve; switching time in physical units | Cylinders as the valleys |
+| 7 | Mechanism: one merged general theorem (selection, capacity, Markov limit whenever d > 2 soft directions meet), ten oscillators as its corollary via an explicit hypothesis-check lemma; three-torus as a short remark | Proofs in Appendix A |
+| 8 | Contrast: six oscillators are Arrhenius (`thm:six-census`, `prop:six-arrhenius` statements) | Proofs in Appendix B |
+| 9 | Open problems, including higher-energy local minima as a signed counterpart to expander synchronization | |
+
+Main Theorem (introduction): ten oscillators, steps 3–6, valleys = junction cylinders.
+New figure: phasor diagrams of a binary and a mid-arc state, with a cartoon of a junction and its arcs
+(doubles as the three-torus picture). Appendices: A proofs of the mechanism theorem and local mixing;
+B order six; C verification. Off-spine seeds: `off-spine-holding.md`.
+
+---
+
+## Revision 1 (superseded)
 
 Date: 2026-12-10. Governing brief: `notes/C1412/paper-brief.md`. Supersedes
 `restructure-plan.md` (section budgets) until the spine is agreed.

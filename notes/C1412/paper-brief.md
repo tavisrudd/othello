@@ -21,3 +21,10 @@ and referee triage reads this first; a decision here changes only with Tavis's w
 - **Reference text: v0.2.0** (Tavis, 2026-12-10: "I feel we are drifting"). The spine and voice of
   the v0.2.0 release (mirror tag `v0.2.0`, `~/src/math-papers/conference-noise-metastability`) are
   the reference against which later growth is judged.
+- **Core rule** (Tavis, 2026-12-10): keep the core tight and easy for the primary reader to read.
+  Anything that distracts from the flow and is not essential to the proof and the story goes to an
+  appendix or is dropped. A referee request enters the main text only if it fixes a gap or serves
+  the spine.
+- **Spine adopted** (Tavis, 2026-12-10): `spine-plan.md` revision 2 (merged after the two spine
+  reviews). Off-spine seeds are parked in `notes/C1412/off-spine-holding.md`; no companion paper is
+  started until one of them grows a new theorem.
