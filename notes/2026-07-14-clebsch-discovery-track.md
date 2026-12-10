@@ -1976,3 +1976,23 @@ rank 15–16 and 22, so few logical qudits per physical qudit.
 unverified.
 
 **Status:** open, unpromoted, no identifier allocated.
+
+### 2026-12-09 — Fricke duality on X₀(3) and the ten- versus six-oscillator contrast
+
+**Provenance:** C1422, answering "what arithmetic tools can the icosahedral-cubic-pencil paper import
+into the Clebsch contexts"; Hauptmodul z of `papers/icosahedral-cubic-pencil` (prop:hauptmodul) and
+the C1421 check that the rows of B in `conference-noise-metastability` are the ten nodes of the Segre
+cubic (notes/C1421/checks/check_wider_clusters.py, part ii).
+**Was I looking for this?:** no — the question was which arithmetic tools transfer; the oscillator
+paper was not under examination.
+**Observed / musing:** the Fricke involution z ↦ 729/z exchanges the two cusps of X₀(3): the Segre
+cubic (ten nodes, cusp width 1) and the six-nodal conference cubic (six nodes, width 3). The
+oscillator paper finds barrierless, polynomially slow switching for ten conference-coupled
+oscillators and Arrhenius switching for six. Is the dynamical contrast a shadow of the cusp
+asymmetry (nodes of the two degenerate members, exchanged by Fricke)?
+**Why it may matter / strongest question:** a duality would explain why exactly 10 and 6 appear and
+predict a "Fricke partner" for any other conference-coupled system attached to a pencil member.
+Cheapest discriminator: whether the six-oscillator energy landscape's critical set is the six nodes of
+the conference cubic in the same way the ten-oscillator ground states are the Segre nodes.
+**Evidence:** OPEN
+**Status:** open lead

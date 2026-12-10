@@ -148,3 +148,57 @@ Progress (2026-12-09, session end):
   root curve R_z (quadratic resolvent = -3(z-5)(z+27)). Smooth-member etaleness rests on Beauville's
   correspondence at partial-read depth. Next: gate 4 (X0(3)/CM) and Conjecture P.
 
+
+*** Progress 2026-12-09 evening: paper drafted, cold read 1, revision 1
+Status: STARTED. Paper =papers/icosahedral-cubic-pencil/= ("Equivariant Pfaffian Presentations of the
+Icosahedral Cubic Pencil"), 7351c6e47 (draft) -> 2ccb98d2b (revision 1); clean build, =make check=
+green (hashes + byte-identical evidence replay). Style guide read in full; audience: primary =
+cubic-threefold / equivariant birational geometers (CTZ school); adjacent = arithmetic geometers
+(X0(3), isogenies, descent).
+- Content: Thm A (Pfaffian map, branch locus, classification for smooth members, unirationality
+  corollary via BDZ Thm 3.3); Thm B (J^{A5} order 3, Galois module = ker phi-dual by the
+  affine-sign argument; torsor via c2; class = +-kappa(P2), P1 excluded at h=3,7); Thm C (J ~ R_z^5,
+  Fermat z=-3, Klein z=5+-8sqrt(-11)); prop:no-smooth-branch (H^1(A5, H1(J)) constant);
+  prop:equivariant-siegel (recalled, Hartlieb credited; Gamma undetermined); prop:golden (six-axis
+  hypothesis); prop:klein-11 (Klein member reduces to chordal; matching-quotient cubic); CM table;
+  unnumbered coda "The pencil in the companion papers" (prime-by-prime table).
+- Cold read 1 (fable): =notes/C1422/cold-read-1.md= (b3fdde79b): revise and resubmit, no error in
+  the main theorems. Revision 1 addresses majors 1-9 (claims at true strength, constancy
+  proposition replacing the circular remark, ACMV + Bloch-Srinivas for Galois equivariance,
+  Hartlieb/Andre-Oort attribution, z=27 under stated hypothesis, notation, process residue).
+- Literature: =gate1-priority.md=, =gate4-lit.md=, =prime11-lit.md= (70767cf6e: Klein-at-11 link
+  not in print; DLR's "A2" singular point mod 11 conflicts with our length-11 checks -> C1432).
+- Verification bundle: =papers/icosahedral-cubic-pencil/verification/= (dictionary, theorem-a,
+  modular, klein, universal-section incl. specialize.gp, prime11); .out certificates force-tracked
+  (9e1406d62; root .gitignore ignores papers/**/*.out).
+
+Series framing (decisions and open questions)
+- Tavis: "if strong it becomes a Clebsch series paper and needs the series coda"; then asked whether
+  it should be VI, the end. Recommendation (Claude): VI as capstone, chordal-conference-reconstruction
+  stays V; poem line VI "each form wears three masks, turned by thirds." (V's line changes its full
+  stop to a semicolon). AWAITING Tavis confirmation of VI and of the poem line; no series coda in the
+  manuscript yet (the present coda is the companion-paper table only).
+- Capstone framing: the paper is the hub of the pencil cluster (Clebsch, six-axis, gluing resolvent,
+  sym5 family/Selmer/exceptional): the coda table sorts their structures by prime (2: chordal sign,
+  gluing sheets; 3: presentation torsor; l: Fano-cycle Abel-Jacobi torsors; 11: Klein/chordal).
+- Series-list edits in other papers belong to C1420's joint series-map pass (it already owns the
+  Paper I-IV coda/series repairs); C1419 owns clebsch-rigidity's uncommitted AI-disclosure edit
+  (Tavis's attested text; not touched).
+- After release: papers/summary/README.md (map node joining the "same pencil" edges, highlight,
+  Cheap Witnesses entry: Galois module of an order-3 subgroup of J[3] read off one cubic's
+  discriminant) — not edited; needs go-ahead.
+
+Follow-up cards (all clebsch lane)
+- C1428 (started): universal section; its result (xi = +-kappa(P2)) is now Thm B(iii); remaining:
+  generic Mordell-Weil lattice (paper open problem 5).
+- C1431 (todo): equivariant Torelli / degree of the period map; point counts determine the member?
+- C1432 (todo): Klein's cubic at 11 as the source of the Clebsch deep-hole reconstruction; A10 vs
+  DLR's A2; extended with the special-member collision primes (7, 11, 31, 41; not 13) and the B3/F7
+  test.
+- C1433 (todo): an A5-invariant instanton reconstructs the icosahedron (link to Hitchin).
+- C1434 (todo): cubic-phase magic and point counts via a_p(R_z) (clebsch-cubic-phase).
+- Discovery track: Fricke duality vs the 10/6 oscillator contrast (2026-12-09 entry).
+
+Next on this card: cold read 2 (fresh fable reader, style guide first, journal report), then the
+first-release item-by-item style-guide check, ej+tt closeout with mystery ledger, and (after Tavis
+confirms) the series coda.

@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1434
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1422 arithmetic-tools discussion 2026-12-09, item 2 (Tavis approved)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
+:ID: org:01a25ddc-524d-7705-abdd-fe696e2767f8
+:ADDED: [2026-12-09 Wed 19:50]
+:END:
+#+title: C1434 — Cubic-phase magic and point counts via the trace formula: closed forms in a_p(R_z) for exponential sums of pencil cubics and the Pauli spectra/magic of the clebsch-cubic-phase resources
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25ddc-524d-7705-abdd-fe686c7aef98
+:ADDED: [2026-12-09 Wed 19:50]
+:END:
+
+Successor of C1422 (paper =papers/icosahedral-cubic-pencil/=, prop:isogeny and the point-count
+formula #X_t(F_p) = 1+p+p^2+p^3-5p a_p(R_z), checked for 7 <= p <= 23 in verification/modular/
+pointcount.py). =clebsch-cubic-phase= (Strength-Two Trades and Transversal Cubic Gates) certifies
+magic and Pauli spectra of cubic-phase resources by exact Hessian-rank censuses. For a homogeneous
+cubic F in five variables over F_p, sum_x psi(a F(x)) is determined by #{F=0} when p = 2 mod 3
+(a -> a^3 is bijective), and by cubic-character twists when p = 1 mod 3. Question: which
+cubic-phase observables of that paper (phase sums, Pauli spectra, stabilizer Renyi entropies) are
+point counts of pencil members or their chordal restrictions, hence closed forms in a_p(R_z) (and
+Jacobi sums at CM members)?
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25ddc-524d-7705-abdd-fe6754c7869e
+:ADDED: [2026-12-09 Wed 19:50]
+:END:
+
+- Allowed paths: =notes/C1434/=; no edits to =papers/clebsch-cubic-phase/= without a go-ahead.
+- Acceptance: a proved dictionary (which observable equals which exponential sum / point count),
+  closed formulas in a_p(R_z) where they hold (p = 2 mod 3 first), exact agreement with the
+  paper's censuses at p = 7, 11, and a stated boundary where the formula does not apply (e.g. the
+  10-qudit logical cubic is not a pencil member).
+
+* TODO Cubic-phase magic and point counts via the trace formula: closed forms in a_p(R_z) for exponential sums of pencil cubics and the Pauli spectra/magic of the clebsch-cubic-phase resources
+:PROPERTIES:
+:ID: org:01a25ddc-524d-7705-abdd-fe668bd7945e
+:ADDED: [2026-12-09 Wed 19:50]
+:END:
+
+1. Read clebsch-cubic-phase's definitions of its resources and observables; list which are cubic
+   forms on the five-dimensional sum-zero space (pencil members or their restrictions).
+2. Exponential sums of a homogeneous cubic in terms of point counts; the p = 1 mod 3 correction.
+3. Closed forms via the trace formula; verify against the paper's censuses at 7 and 11.
+Stop on the dictionary proved and checked, or on a proved mismatch.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
