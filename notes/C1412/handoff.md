@@ -29,6 +29,9 @@ before the next release):**
    hitting-time limit Γ(1/4)³/24, generator 8Γ(1/4)^{-3}Δ_cube; ∫e^{-q} checked numerically (mpmath).
    New claim-map and ledger rows; coverage snapshots and evidence manifest refreshed.
 4. Soft-topology statement (expected time outside valleys → 0).
+   Done 2026-12-10 as the referee's second option: a paragraph after `cor:conditioned-start` gives
+   t·μ(E_δ^c) → 0, says why the paper stops at fdd (a tightness estimate is not proved) and what a
+   pointwise start needs. No soft-topology theorem stated.
 5. Error bars for figure panels (b)–(c); Rust version for the simulation data.
 6. Notation pass (u, κ, ℓ, τ, "core", s_α vs s_i; spelling).
 7. Lean companion named in the introduction; formal-terminal ↔ `thm:graph` correspondence sentence.
