@@ -107,3 +107,9 @@ Progress 2026-12-10:
   polynomials are trusted SymPy executions with no replay; only G(10,2) and the rational subset are
   replayed. A replay of the three remains possible (would be an Ergodis-first computation).
 
+- Step 2 started: abstract and Section 1 rewritten for the primary reader (45c665357), with
+  `thm:main` (Main Theorem, coverage absent, restates thm:graph/mass/markov/cor:conditioned-start;
+  Tavis to decide absent vs fragment). Primary-reader read `front-matter-read.md`; all its items
+  applied (exponent count in the key idea, no forward references, synchronization paragraph moved
+  up, Verification paragraph split out, lineage moved to a Section 2 "Context" paragraph, local
+  search claim checked by rerunning it: 1000/1000 starts end at E = -15). Next: Sections 2-6.
