@@ -238,3 +238,17 @@ the only heavy module and could be dropped to the identity on generators if want
 =InvariantCubicCertificate= 73 s, 2.8 GB; =EquivariantPresentationCertificate= 48-56 s, 2.2 GB;
 =EquivariantPresentationSpan= 73 s, 2.0 GB; all others under 40 s.
 Open for the author: six new =prose_claims= rows rely on the pending prose-claim checker extension.
+Follow-up 2026-12-10 (author decisions; commit =d5e27f8a1=): (1) the full-SL_2 claim for Q_1 is cut
+back. =TransvectantEquivariance= and =TransvectantEquivarianceEntries= are deleted (nothing else used
+them). =chordalPresentation_transvectantOne= now states that Q_1 lies in Hom_{2A5}(H, wedge^2 V^dual),
+fixed by g_S and g_T, via new generated kernel lemmas
+=presentationAction_modelGeneratorS_transvectantOne= and =presentationAction_modelScaledGeneratorT_transvectantOne=.
+Row =rem-chordal-sl2= stays fragment; new exact gap in its cautions: the manuscript's "SL_2(U)-equivariant"
+is proved only for the binary icosahedral group, not all of SL_2. (2) Checker extension approved: starred
+ThmA-C as =starred_aliases= equal to their heading \ref's, and =prose_claims= with verbatim anchors that
+must occur exactly once in the comment-stripped, whitespace-normalized .tex (checked: a mutated anchor
+fails with "occurs 0 times"); rules documented in the checker docstring; all 11 prose rows (5 step-1, 6
+batch-1) wired in. Full gate rerun: build success, =--source-only= and =--axiom-log= PASS, 34 terminals
+within {propext, Classical.choice, Quot.sound}, exact-target =--no-build= current. Build times:
+=EquivariantPresentationCertificate= 1:19 (2.2 GB), =PaperInterface= closure 1:12 (2.0 GB); the 12-minute
+module is gone. No row changed coverage status (17 absent, 9 fragment, 4 complete).
