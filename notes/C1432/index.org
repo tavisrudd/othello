@@ -60,6 +60,10 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
 
 *** Scope extension 2026-12-09 (Tavis approved): special-member collisions and the exceptional primes
+:PROPERTIES:
+:ID: org:01a25ddd-07e2-7189-a3ae-0e013f30cd87
+:ADDED: [2026-12-09 Wed 19:51]
+:END:
 - Lead (exact, =notes/C1432/collisions.gp= / =collisions.out=, PARI 2.17.3): resultants of the
   minimal polynomials of the special z-values on X0(3). Primes >= 7 at which two special members
   collide: 11 (Klein -11 with chordal z=5, and with z=27 / D=-12), 7 (Klein with the D=-8 Heegner

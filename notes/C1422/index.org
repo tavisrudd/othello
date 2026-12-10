@@ -150,6 +150,10 @@ Progress (2026-12-09, session end):
 
 
 *** Progress 2026-12-09 evening: paper drafted, cold read 1, revision 1
+:PROPERTIES:
+:ID: org:01a25ddd-07d2-76f0-a9b8-12b5cadd5673
+:ADDED: [2026-12-09 Wed 19:51]
+:END:
 Status: STARTED. Paper =papers/icosahedral-cubic-pencil/= ("Equivariant Pfaffian Presentations of the
 Icosahedral Cubic Pencil"), 7351c6e47 (draft) -> 2ccb98d2b (revision 1); clean build, =make check=
 green (hashes + byte-identical evidence replay). Style guide read in full; audience: primary =
