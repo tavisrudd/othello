@@ -1,9 +1,10 @@
 import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PresentationRoots
 import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.FermatMemberCertificate
 import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.AlternatingSubgroupProduct
+import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.KleinMember
 
 /-!
-# Reviewer terminals: presentations as roots, the Fermat member, the `C₃ × S₅` remark
+# Reviewer terminals: presentations as roots, the Fermat and Klein members, the `C₃ × S₅` remark
 
 Notation is that of `PaperInterface.EquivariantPresentationSpace`.  Cubic forms on
 `H` are written either at the six-point coordinates `λ(x)` of a binary quartic or
@@ -41,6 +42,22 @@ theorem fermatMember_isomorphism {R : Type*} [CommRing R] (ω : R) (hω : ω ^ 2
       ∀ y : Fin 5 → R, fermatInverse ω *ᵥ fermatForms ω y = 6 • y :=
   ⟨by linear_combination 4 * hω, fun y => fermatForms_cube_sum ω hω y,
     fun y => fermatInverse_mul_forms ω hω y⟩
+
+/-- Klein's members: over a field with `2, 3, 11, 23 ≠ 0` containing a root `ζ` of
+`ζ¹⁰ + ⋯ + ζ + 1`, with `g = ∑_x (x/11) ζ^x` (a square root of `-11`) and
+`t = (4 - g)/9`, the explicit linear map `y ↦ kleinRelabel (P y)` from `H` to `K⁵`
+is invertible (`N P = P N = 1518`) and carries `X_t` to Klein's cubic
+`∑_{i ∈ ℤ/5} w_i² w_{i+1}` up to the non-zero factor `κ/3`. -/
+theorem kleinMember_location {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
+    (h11 : (11 : K) ≠ 0) (h23 : (23 : K) ≠ 0) (ζ : K)
+    (hζ : ζ ^ 10 + ζ ^ 9 + ζ ^ 8 + ζ ^ 7 + ζ ^ 6 + ζ ^ 5 + ζ ^ 4 + ζ ^ 3 + ζ ^ 2 + ζ + 1 = 0) :
+    (9 * ((4 - gaussSumEleven ζ) / 9) - 4) ^ 2 = -11 ∧
+      kleinIntertwinerInverse ζ * kleinIntertwiner ζ = (1518 : K) • (1 : Matrix (Fin 5) (Fin 5) K) ∧
+      kleinIntertwiner ζ * kleinIntertwinerInverse ζ = (1518 : K) • (1 : Matrix (Fin 5) (Fin 5) K) ∧
+      (1518 : K) ≠ 0 ∧ kleinScale ζ ≠ 0 ∧
+      ∀ y : Fin 5 → K, 3 * kleinCubicForm (kleinRelabel (kleinIntertwiner ζ *ᵥ y)) =
+        kleinScale ζ * pencilCubic ((4 - gaussSumEleven ζ) / 9) (sumZeroLift y) :=
+  kleinMember_isomorphism h2 h3 h11 h23 ζ hζ
 
 /-- The subgroups of `C₃ × S₅` isomorphic to `A₅` are exactly `{1} × A₅`. -/
 theorem hartlieb_alternating_subgroup (H : Subgroup (Multiplicative (ZMod 3) × Equiv.Perm (Fin 5)))

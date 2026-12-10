@@ -40,6 +40,11 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenGluingCertificate3",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenGluingCertificate4",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenSelectionLattice",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.CubicTensor",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.CyclotomicElevenInt",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.KleinMemberData",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.KleinMemberCertificate",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.KleinMember",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 

@@ -42,16 +42,18 @@ carried out by kernel reduction over the stated finite domain.  Identities in
 in the power basis, and transported by the ring homomorphism sending its `ζ` to
 a root of the same polynomial in the target ring.
 
-Eleven modules are generated from the manuscript's certificate
+Fourteen modules are generated from the manuscript's certificate
 `../verification/theorem-a/theorem_a.json` and from the action of `PSL₂(F₅)`
 on `P¹(F₅)`, by `verification/generate_presentation_certificates.py`
 (`PresentationTensors`, `EquivariantPresentationCertificate`,
 `PfaffianIdentityCertificate`) and
 `verification/generate_invariant_cubic_certificate.py`
 (`InvariantCubicCertificate`), `verification/generate_fermat_certificate.py`
-(`FermatMemberCertificate`), and `verification/generate_golden_certificate.py` from
+(`FermatMemberCertificate`), `verification/generate_golden_certificate.py` from
 the six-axis lattice model of `../verification/modular/lattice.py`
-(`GoldenGluingData`, `GoldenGluingCertificate0` to `GoldenGluingCertificate4`).  They contain data tables, cofactors and
+(`GoldenGluingData`, `GoldenGluingCertificate0` to `GoldenGluingCertificate4`), and
+`verification/generate_klein_certificate.py` (`CyclotomicElevenInt`, `KleinMemberData`,
+`KleinMemberCertificate`).  They contain data tables, cofactors and
 certificate matrices; Lean re-checks every generated identity, by kernel
 reduction or by `ring`, so the generators are not trusted.  Each generator has
 a `--check` mode that regenerates the modules in memory and compares them with
@@ -104,7 +106,10 @@ commutative ring; statements about the Pfaffian map are over a field in which
 * Presentations and special members.  The points `(a : b)` presenting `X_t` are
   exactly those with `a ≠ 0` and `√5 b / a` a root of the fibre cubic; the member
   `t = 2ω + 1` (`t² = -3`) is carried to the Fermat cubic by five explicit linear
-  forms over `ℤ[ω]`; and the `A₅` subgroup of `C₃ × S₅` is `{1} × A₅`, acting as
+  forms over `ℤ[ω]`; the member `t = (4 - g)/9`, `g` the quadratic Gauss sum of
+  `F₁₁`, is carried to Klein's cubic by an explicit invertible matrix over
+  `ℤ[ζ₁₁]`, checked through the coefficient tensors of both cubics in a computable
+  model of `ℤ[ζ₁₁]`; and the `A₅` subgroup of `C₃ × S₅` is `{1} × A₅`, acting as
   `1 ⊕ 4`, while `H` has no fixed vector.
 * The lattice part of the golden selection.  For each of the twenty gluing
   kernels of the six-axis model, the overlattice is unimodular, stable under the
@@ -156,8 +161,8 @@ exactly one row.  Each row also pins, by digest, the manuscript statement or
 anchor and the statements of its terminals; `verification/refresh_claim_digests.py`
 records new digests after a row has been re-examined.
 
-Checked coverage snapshot: 19 environment claims and 12 prose claims; 14 absent;
-13 fragmentary; 0 conditional; 4 complete; 40 reviewer terminals, of which 0 are
+Checked coverage snapshot: 19 environment claims and 12 prose claims; 13 absent;
+14 fragmentary; 0 conditional; 4 complete; 41 reviewer terminals, of which 0 are
 machinery serving no current manuscript claim.
 
 ## Building and checking

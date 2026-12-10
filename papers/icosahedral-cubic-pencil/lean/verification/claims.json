@@ -224,13 +224,16 @@
     },
     {
       "manuscript_label": "thm:klein",
-      "coverage": "absent",
-      "declarations": [],
-      "objects": "Klein's cubic threefold and the members of the pencil.",
-      "hypotheses": "As stated in the manuscript.",
-      "conclusion": "Klein's cubic is isomorphic to X_t exactly when z = 5 plus or minus 8 sqrt(-11); the members are 9s plus or minus (4 plus or minus sqrt(-11)) c.",
-      "cautions": "No Lean terminal covers this statement. The arithmetic of these members at 11 is recorded under prop:klein-11.",
-      "statement_digest": "d6a1723f2fe4b79995e62c53431260e763d4616aec528d96530c31b3198ffdbb"
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMember_location"
+      ],
+      "objects": "An explicit 5 x 5 matrix P over Z[zeta_11] (the intertwiner), an explicit matrix N with N P = P N = 1518, the quadratic Gauss sum g, a scale kappa, Klein's cubic sum_{i in Z/5} w_i^2 w_{i+1} and the signed relabelling of coordinates, and the member X_t with t = (4 - g)/9, all over a field.",
+      "hypotheses": "A field K with 2, 3, 11, 23 non-zero containing a root zeta of zeta^10 + ... + zeta + 1.",
+      "conclusion": "Location: (9t - 4)^2 = -11 for t = (4 - g)/9; the linear map y -> relabel(P y) from H to K^5 is invertible; kappa is non-zero; and 3 Klein(relabel(P y)) = kappa (s + t c) on H. So X_t is isomorphic to Klein's cubic for t = (4 - g)/9, that is z = 9/t^2 = 5 - 8 g or 5 + 8 g according to the root chosen (both signs of sqrt(-11) arise from the roots of the cyclotomic polynomial), and the members are 9 s + (4 -+ sqrt(-11)) c.",
+      "cautions": "Exactness (only these z) is not formalized: it uses Adler's theorem that the automorphism group of Klein's cubic is PSL_2(F_11), the two conjugacy classes of A_5 in PSL_2(F_11), and Schur's lemma. The Weil representation, the elements u l u and u^2 l^6, the A_5 they generate and the intertwining property of P are carried out by the generator verification/generate_klein_certificate.py; Lean checks the resulting matrix identities (the pulled-back cubic by symmetrized coefficient tensors in a computable model of Z[zeta_11], and the inverse), not the representation theory. The members with -t follow from the odd symmetry (pencil_paleyTriangleCubic_odd_sign), which is not combined here into one statement. The hypothesis 23 != 0 comes from the denominator of the chosen inverse.",
+      "statement_digest": "d6a1723f2fe4b79995e62c53431260e763d4616aec528d96530c31b3198ffdbb",
+      "terminal_digest": "c05026419841cfc29a3659b549464226c8f476922ea8289bd8122d4639354ad9"
     },
     {
       "manuscript_label": "prop:klein-11",
