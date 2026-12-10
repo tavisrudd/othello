@@ -48,8 +48,8 @@ six numbered papers (Paper VI added 2026-12-09 by Tavis's decision; C1422):
 2. Paper II — `clebsch-factorization`;
 3. Paper III — alias `passages`, rooted at `clebsch-passages`;
 4. Paper IV — alias `q13-passant-code`, rooted at `q13-passant-code`;
-5. Paper V — *Chordal and Conference Cubics: Reconstruction and a Residual
-   \(C_2\)-Torsor*, rooted at `papers/chordal-conference-reconstruction/`;
+5. Paper V — *Chordal and Conference Cubics: Golden Frame Determinants of the
+   Icosahedral Pencil*, rooted at `papers/chordal-conference-reconstruction/`;
 6. Paper VI — *Equivariant Pfaffian Presentations of the Icosahedral Cubic
    Pencil*, rooted at `papers/icosahedral-cubic-pencil/`, the capstone. Poem line
    VI: "in one line of forms, every shadow comes to rest." (line V then ends with
