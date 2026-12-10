@@ -1,0 +1,30 @@
+import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface
+
+/-!
+# Axiom audit for the icosahedral cubic pencil reviewer interface
+
+The commands print the kernel-reported axiom dependencies of every terminal
+exported by the reviewer interface.
+-/
+
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_coprime
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_fibre_form
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_onto
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_coefficients_ne_zero
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_fibre_eq_roots
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.fibreCubic_discriminant
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_branch_values
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_presentation_counts
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.presentationTable_entries
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.presentation_pfaffian_of_centralSign
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_triangleSign_constant_on_orbits
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_paleyTriangleCubic_invariant
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_paleyTriangleCubic_odd_sign
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_powerSumCubic_invariant
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_model_identity_on_sumZero
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMembers_residueMap_unique
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMembers_reduce_to_chordal
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinParameter_mod_eleven
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.matchingQuotientCubic_is_kleinReduction
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.affineFixedPoints_torsor
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.torusInvariants_firstCohomology

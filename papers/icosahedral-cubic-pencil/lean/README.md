@@ -1,0 +1,139 @@
+# Lean companion to *Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil*
+
+This Mathlib-only Lean 4 package formalizes the finite and algebraic core of
+the manuscript `icosahedral_cubic_pencil.tex` in the parent directory.  Its
+reviewer-facing entry point is
+
+```text
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface
+```
+
+which imports four reviewer modules:
+
+```text
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PencilCoordinates
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PfaffianPresentations
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.KleinMembersAtEleven
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PresentationTorsorGroupTheory
+```
+
+and its axiom audit is
+
+```text
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.Verification.AxiomAudit
+```
+
+## Trust boundary
+
+Every reviewer terminal is checked by Lean's kernel from Mathlib alone.  No
+declaration is admitted without proof, the package declares no axiom, no
+hypothesis stands in for a cited result, and no proof uses native or compiled
+evaluation.  Finite statements (the Paley matrix, the fractional linear
+action of the matrices over `F₅` on the six points, the two orbits of
+triples, the orbit form `g₃`, and arithmetic in `F₁₁` and `ℤ[√-11]`) are
+checked by exhaustive `decide` computations, carried out by kernel reduction
+over the stated finite domain.  The source-only checker rejects the usual
+escape hatches (`sorry`, `admit`, `axiom`, `unsafe`, `native_decide`,
+`implemented_by`, `extern`, `opaque`, kernel-skipping options), and the
+axiom audit records the exact kernel-reported axioms of every terminal; each
+is a subset of `propext`, `Classical.choice` and `Quot.sound`.
+
+The toolchain is Lean `v4.36.0` (`lean-toolchain`) with Mathlib at its
+release tag `v4.36.0`, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
+(`lakefile.toml`, `lake-manifest.json`).
+
+## What is formalized
+
+Coordinates are those of the manuscript: the six points `Ω = P¹(F₅)` carry
+labels `0, …, 5` for `∞, 0, 1, 2, 3, 4`; `s = ∑ x_ω³` is `powerSumCubic`, the
+Paley triangle form `c` is `paleyTriangleCubic`, the orbit form `g₃` is
+`orbitCubic`; the Pfaffian map is `[ρ : σ] ↦ [N : D]` with
+`N = 3ρ(ρ² + 3σ²)` (`pfaffianMapNumerator`) and `D = σ(5σ² - 9ρ²)`
+(`pfaffianMapDenominator`), and the fibre cubic
+`3ρ³ + 9tρ² + 9ρ - 5t` is `fibreCubic t`.  Forms are stated over an arbitrary
+commutative ring; statements about the Pfaffian map are over a field in which
+`2`, `3` and `5` are non-zero, that is, of characteristic `0` or `p ≥ 7`.
+
+* Pencil coordinates.  The triangle sign is constant on the two
+  `PSL₂(F₅)`-orbits of triples; `c` is invariant under `SL₂(F₅)` acting by
+  fractional linear maps and changes sign under a matrix of non-square
+  determinant; `s` is invariant under all permutations; and
+  `(h - 1) s + 6 g₃ = h s + 3 c` on the sum-zero hyperplane.
+* Theorem `thm:pfaffian`, items (2) and (3).  Integral Bézout identities
+  `(32ρ² - 15σ²) N + 27ρσ D = 96 ρ⁵` and `27ρσ N + (9ρ² + 32σ²) D = 160 σ⁵`
+  show that the map is given by coprime cubics, hence has degree three; it is
+  onto over an algebraically closed field; the coefficient pair of the
+  Pfaffian formula never vanishes; the fibre over a finite `t` is the root set
+  of the fibre cubic, whose discriminant is
+  `972 (3t² + 1)(5t² - 9) = -3 (z - 5)(z + 27)(54/z)²`; the branch values are
+  exactly `5t² = 9` and `3t² = -1`, each with one double root; and the fibres
+  have two points over these four values and three over every other point,
+  including `t = ∞`.
+* The table of presentations: the explicit roots of the Segre, chordal and
+  Klein fibres, the square discriminant of the Fermat fibres, and the oddness
+  of the map.
+* Proposition `prop:klein-11`: the reduction of the Klein members at the prime
+  `(√-11)`, the square `(z - 5)²` of the minimal polynomial modulo `11`, and
+  `2 s + 7 c = 10 (9 s + 4 c)` over `F₁₁`.
+* The remark after `def:presentation`: a skew form fixed by a non-scalar
+  central sign has a block-diagonal Pfaffian, zero or a product.
+* The group theory of the presentation torsor: a non-empty fixed set of an
+  affine action is a torsor under the invariants of the linear part, and
+  `(V/L)^G ≅ H¹(G, L)` when `V^G = 0` and `G` is finite.
+
+Not formalized: items (1), (4) and (5) of `thm:pfaffian` and its
+characteristic-`p` transport (no binary icosahedral group, representation `V`
+or matrices `N₀`, `N_∞` are constructed), the irreducibility statements in
+the table of presentations, and every statement of the manuscript that rests
+on the geometry of cubic threefolds, intermediate Jacobians, modular curves or
+complex multiplication.  The claim map records the exact extent of each row.
+
+## Claim map
+
+`verification/claims.json` has one row for every theorem, proposition, lemma,
+corollary and definition of the manuscript, keyed by its label, with coverage
+`absent`, `fragment`, `conditional_deduction` or `complete`, the registered
+terminals, and a description of the formal objects, hypotheses, conclusion
+and cautions.  The starred introduction theorems are recorded as aliases of
+the numbered statements their headings cite.  Prose assertions outside
+theorem-like environments are recorded as prose claims, each anchored to a
+verbatim passage of the manuscript.  Every reviewer terminal is registered by
+exactly one row.  Each row also pins, by digest, the manuscript statement or
+anchor and the statements of its terminals; `verification/refresh_claim_digests.py`
+records new digests after a row has been re-examined.
+
+Checked coverage snapshot: 19 environment claims and 5 prose claims; 17 absent;
+4 fragmentary; 0 conditional; 3 complete; 21 reviewer terminals, of which 0 are
+machinery serving no current manuscript claim.
+
+## Building and checking
+
+From this directory, build the library and the axiom audit with:
+
+```text
+lake build IcosahedralCubicPencil IcosahedralCubicPencilVerification
+```
+
+`flake.nix` provides a development shell with `elan` and the libraries Lean
+needs.  The source-only correspondence check is
+
+```text
+nix shell nixpkgs#python3 --command python3 \
+  verification/check_formal_artifact.py --source-only
+```
+
+It requires one claim-map row for every theorem-like manuscript environment,
+the starred-theorem aliases, a unique verbatim match for every prose anchor,
+current statement and terminal digests, an exact partition of the reviewer
+terminals among the rows, and an exact expected-axiom row for every terminal
+drawn from `propext`, `Classical.choice` and `Quot.sound`.  After building the
+axiom audit, pass its captured standard output to the same checker:
+
+```text
+nix shell nixpkgs#python3 --command python3 \
+  verification/check_formal_artifact.py --axiom-log AXIOM_AUDIT_STDOUT
+```
+
+The second mode parses the kernel-reported dependencies and rejects any
+difference from `verification/expected_axioms.txt`.  A source-only pass does
+not claim that Lean was built or that the observed axiom output was checked.

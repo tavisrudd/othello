@@ -1,0 +1,22 @@
+# Fully qualified terminal: exact kernel-reported axiom list
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_coprime: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_fibre_form: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_onto: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_coefficients_ne_zero: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_fibre_eq_roots: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.fibreCubic_discriminant: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_branch_values: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_presentation_counts: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.presentationTable_entries: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.presentation_pfaffian_of_centralSign: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_triangleSign_constant_on_orbits: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_paleyTriangleCubic_invariant: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_paleyTriangleCubic_odd_sign: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_powerSumCubic_invariant: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_model_identity_on_sumZero: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMembers_residueMap_unique: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMembers_reduce_to_chordal: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinParameter_mod_eleven: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.matchingQuotientCubic_is_kleinReduction: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.affineFixedPoints_torsor: propext, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.torusInvariants_firstCohomology: propext, Classical.choice, Quot.sound

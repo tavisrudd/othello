@@ -1,0 +1,310 @@
+{
+  "schema": "icosahedral-cubic-pencil-lean-claims-v1",
+  "reviewer_module": "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
+  "reviewer_modules": [
+    "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PencilCoordinates",
+    "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PfaffianPresentations",
+    "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.KleinMembersAtEleven",
+    "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PresentationTorsorGroupTheory"
+  ],
+  "axiom_audit_module": "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.Verification.AxiomAudit",
+  "terminal_namespace": "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil",
+  "starred_aliases": {
+    "theoremA": [
+      "thm:pfaffian"
+    ],
+    "theoremB": [
+      "thm:torsor"
+    ],
+    "theoremC": [
+      "prop:isogeny",
+      "prop:fermat",
+      "thm:klein"
+    ]
+  },
+  "claims": [
+    {
+      "manuscript_label": "prop:singular",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Members X_t of the pencil over a field of characteristic zero and their singular points.",
+      "hypotheses": "Characteristic zero.",
+      "conclusion": "The singular members are exactly the Segre cubic (ten nodes), the conference cubic (six nodes), the two chordal cubics singular along a rational normal quartic, and the two five-cusp members.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "432eb226a942049d8ee500d99d7e176b270384291ed8bb5f3bc4b7769732fb6b"
+    },
+    {
+      "manuscript_label": "def:presentation",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Six-dimensional representations V' of the binary icosahedral group and equivariant linear maps N from H to the alternating square of the dual of V'.",
+      "hypotheses": "An A5-invariant cubic X in P(H).",
+      "conclusion": "Definition of an equivariant linear Pfaffian presentation of X and of equivalence of presentations.",
+      "cautions": "The definition is not formalized; the block factorization used in the remark after it is recorded by the prose claim presentation-centre.",
+      "statement_digest": "4f200090d4a204317d10e64cc2ad1ef9d459aead1ac596dde02a673581e3e2dd"
+    },
+    {
+      "manuscript_label": "thm:pfaffian",
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_coprime",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_fibre_form",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_onto",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_coefficients_ne_zero",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_fibre_eq_roots",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.fibreCubic_discriminant",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_branch_values",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_presentation_counts"
+      ],
+      "objects": "The binary cubics N(rho, sigma) = 3 rho (rho^2 + 3 sigma^2) and D(rho, sigma) = sigma (5 sigma^2 - 9 rho^2) defining the Pfaffian map, the fibre cubic f_t(rho) = 3 rho^3 + 9 t rho^2 + 9 rho - 5 t as a Mathlib cubic, and the coefficient pair 5a(a^2 - 9b^2), 3 r b (3a^2 + 5b^2) of the Pfaffian formula, with r a square root of 5.",
+      "hypotheses": "A field in which 2, 3 and 5 are non-zero; algebraically closed for surjectivity and for the fibre counts.",
+      "conclusion": "Item (2): integral Bezout identities show that N and D have no common zero, so the map has degree three and each fibre is cut out by a non-zero binary cubic; the map is onto; the coefficient pair never vanishes for (a, b) non-zero. Item (3): the fibre over finite t is the root set of f_t; its discriminant is 972 (3t^2 + 1)(5t^2 - 9) = -3 (z - 5)(z + 27)(54/z)^2; it vanishes exactly at 5t^2 = 9 and 3t^2 = -1, where f_t has one double and one simple root; the fibre has two points over these four values, three over every other finite t, and three (infinity and plus or minus r/3) over t = infinity.",
+      "cautions": "Items (1), (4) and (5) and the transport of items (1)-(4) to characteristic p are not formalized: no binary icosahedral group, representation V or matrices N_0, N_infinity are constructed. The statement that Pf(aN_0 + bN_infinity) never vanishes and the identification of fibre points with presentations having V' = V both rest on item (1), whose Pfaffian formula is not formalized; the Lean terminals state the corresponding facts about the explicit map and coefficients.",
+      "statement_digest": "282fb24a138d40a5e5f7f0d09ac67f9ad08093e56a38800a961f628db04cef7d",
+      "terminal_digest": "1ef0b504805fb835b2b149d61532553bf1f3e0322c6a6f610b57cf8105ef5c2d"
+    },
+    {
+      "manuscript_label": "cor:unirational",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Smooth members of the pencil and the binary icosahedral group.",
+      "hypotheses": "Smoothness; the cited theorem of Ballard, Duncan and Zhang.",
+      "conclusion": "Every smooth member is equivariantly Pfaffian, giving A5-unirationality.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "8353f5e5e02a672262da46e9f044aac37aa3fe09be8dd1666b82af367d0d4b27"
+    },
+    {
+      "manuscript_label": "lem:rational-rho",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "The Galois set of equivariant presentations of X_t with V' isomorphic to V.",
+      "hypotheses": "A field k of characteristic zero and t in k.",
+      "conclusion": "That Galois set is the root set of 3 rho^3 + 9 t rho^2 + 9 rho - 5 t.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "5c4201b49044ce27a50e83261ebcadcee97fd9e3d3b7ba0f4fc626713af805e5"
+    },
+    {
+      "manuscript_label": "prop:hauptmodul",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "The elliptic curves R_z and E_z, their j-invariants, the eta quotient z and the Fricke involution.",
+      "hypotheses": "As stated in the manuscript.",
+      "conclusion": "j-invariant formulas, the Hauptmodul identification of P^1_z with X_0(3), and the Fricke involution z to 729/z.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "18915607ad816c33fec969264a1fabeaf7e827c5627e5c1db3569a00c3418099"
+    },
+    {
+      "manuscript_label": "prop:isogeny",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Intermediate Jacobians of smooth members and the curves R_z, E_z.",
+      "hypotheses": "A smooth member over a field of characteristic zero.",
+      "conclusion": "J(X_t) is isogenous over k to R_z^5 and to E_z^5.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "17cfe8509cf3bf3a09085248ed4a0b0beb70d547bb968a336d40e88a3f3755de"
+    },
+    {
+      "manuscript_label": "prop:equivariant-siegel",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "The centralizer of A5 in Sp(L_Q), its fixed Siegel locus, and Jacobians of the pencil.",
+      "hypotheses": "As stated in the manuscript.",
+      "conclusion": "The centralizer is SL(M), the fixed locus is an upper half-plane, principally polarized abelian varieties of pencil type are isogenous to E^5, and the Jacobians fill a dense open subset of one component.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "5da1e4bb46c28a409a94dd77006278506991fe71c6b70abe18eb6396982fb365"
+    },
+    {
+      "manuscript_label": "prop:z-determined",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Isomorphisms between members and conjugacy classes of irreducible A5 subgroups.",
+      "hypotheses": "One conjugacy class of irreducible A5 in Aut(X_t').",
+      "conclusion": "X_t isomorphic to X_t' implies z = z'; Klein's cubic has two classes.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "efdc2a77b20ead476cf4577bbac62850388387e84032d2c8e821573c2f6ef781"
+    },
+    {
+      "manuscript_label": "cor:cm-dense",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "CM points of X_0(3) and members with CM Jacobians.",
+      "hypotheses": "As stated in the manuscript.",
+      "conclusion": "Every CM point other than z = -27 is a smooth member with CM Jacobian; there are infinitely many.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "d5c7519071715785caddab3386575e70e00efed2aec5560467a5fa4698e8b263"
+    },
+    {
+      "manuscript_label": "lem:fixed-instantons",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "A5-fixed points of the degree-two Abel-Jacobi torsor and invariant instanton bundles.",
+      "hypotheses": "A smooth member over the complex numbers.",
+      "conclusion": "Fixed points are second Chern classes of invariant instantons, which are exactly the bundles of the presentations with V' = V.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "0425e7d76f8e6a5055f8f4553cf8c03fa79bff9b099bca094d429077c1cf9d1b"
+    },
+    {
+      "manuscript_label": "prop:no-smooth-branch",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Numbers of presentations of smooth members.",
+      "hypotheses": "Characteristic zero.",
+      "conclusion": "The number of presentations equals |J^A5| = |H^1(A5, H_1(J, Z))|, constant on the smooth locus; the branch members are singular.",
+      "cautions": "No Lean terminal covers this statement. The group-theoretic steps it uses are recorded by the prose claim conclusion-generalization.",
+      "statement_digest": "16a5c2100dd79b27054a639a6230ac40b6d579fab7f2986932a5c8d48d5fa2aa"
+    },
+    {
+      "manuscript_label": "thm:torsor",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "The fixed subgroup J(X_t)^A5, the presentation torsor Pres(X_t), and the descent map of the dual isogeny.",
+      "hypotheses": "A smooth member over a field of characteristic zero.",
+      "conclusion": "J^A5 is finite etale of order three and isomorphic to the kernel of the dual isogeny; presentations form a torsor under it with the displayed etale algebra; over Q(h) its class is plus or minus kappa(P_2).",
+      "cautions": "No Lean terminal covers this statement. Its group-theoretic steps are recorded by the prose claim conclusion-generalization.",
+      "statement_digest": "b2cd8b7c21b9817e49112bd325fca7dfb47a7aec6b864784e6574e687204fa42"
+    },
+    {
+      "manuscript_label": "cor:specialization",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Specializations at rational h_0 of the presentation torsor and of the class of P_2.",
+      "hypotheses": "Rational h_0 non-zero.",
+      "conclusion": "The two etale algebras agree; if they form a field, R(Q)/phi-hat(E(Q)) is non-zero.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "e03fbea32198b409402f8ec78cabaf5a83966c8a6c72a25367bcd9fbbc662c69"
+    },
+    {
+      "manuscript_label": "prop:golden",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "The twenty gluing kernels of the six-axis model and their A5-invariants.",
+      "hypotheses": "As stated in the manuscript.",
+      "conclusion": "J^A5 is Z/3 at the two golden points and Z/6 at the three rational points, so the gluing is golden.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "17f6a6159254ac660610e466f41964a8f2286a2696c45685c21ec9a4a46f77eb"
+    },
+    {
+      "manuscript_label": "prop:cm-table",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Members whose curves R_z and E_z both have CM by class-number-one orders.",
+      "hypotheses": "As stated in the manuscript.",
+      "conclusion": "These members are exactly the six rows of the CM table.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "f5b062b37c64cde13db5674fed9fd582d0cf08d4142a35d205bfda5626af9e49"
+    },
+    {
+      "manuscript_label": "prop:fermat",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "The Fermat cubic and the members of the pencil.",
+      "hypotheses": "As stated in the manuscript.",
+      "conclusion": "X_t is isomorphic to the Fermat cubic exactly when z = -3.",
+      "cautions": "No Lean terminal covers this statement.",
+      "statement_digest": "5f5d3091a64bdfe71030c2e87586c157c9ce0a4d39d83a21dca42cdadc85f64a"
+    },
+    {
+      "manuscript_label": "thm:klein",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Klein's cubic threefold and the members of the pencil.",
+      "hypotheses": "As stated in the manuscript.",
+      "conclusion": "Klein's cubic is isomorphic to X_t exactly when z = 5 plus or minus 8 sqrt(-11); the members are 9s plus or minus (4 plus or minus sqrt(-11)) c.",
+      "cautions": "No Lean terminal covers this statement. The arithmetic of these members at 11 is recorded under prop:klein-11.",
+      "statement_digest": "d6a1723f2fe4b79995e62c53431260e763d4616aec528d96530c31b3198ffdbb"
+    },
+    {
+      "manuscript_label": "prop:klein-11",
+      "coverage": "complete",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMembers_residueMap_unique",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMembers_reduce_to_chordal",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinParameter_mod_eleven",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.matchingQuotientCubic_is_kleinReduction"
+      ],
+      "objects": "The ring Z[sqrt(-11)] (Mathlib Zsqrtd), its ring homomorphism to F_11 sending sqrt(-11) to 0, the Klein member equations 9s + e(4 + f sqrt(-11)) c with e, f = 1 or -1, the Klein parameter 5 + 8f sqrt(-11), and the cubic forms s and c over F_11.",
+      "hypotheses": "None beyond the explicit signs.",
+      "conclusion": "Every ring homomorphism Z[sqrt(-11)] to F_11 is the residue map sending sqrt(-11) to 0; under it the Klein members reduce to the chordal members 9s + 4e c, whose parameter t = 4/9 satisfies t^2 = 16/81 = 9/5 in F_11; the Klein parameter is a root of z^2 - 10z + 729, reduces to 5, and z^2 - 10z + 729 = (z - 5)^2 in F_11[z]; and 2s + 7c = 10 (9s + 4c) over F_11.",
+      "cautions": "The coefficients are taken in Z[sqrt(-11)], a subring of the ring of integers Z[(1 + sqrt(-11))/2]; the reduction at the prime (sqrt(-11)) is pinned down on Z[sqrt(-11)] as its unique ring homomorphism to F_11, so it agrees with the restriction of the residue map of the ring of integers, which is not itself constructed. The identification of 2s + 7c with the matching-quotient cubic of the cited companion paper is imported in the manuscript and is not part of this statement.",
+      "statement_digest": "f3564616ae66e11c4fce50bf6a5fb99b0c2f6439760ef15666a9491c57f5263a",
+      "terminal_digest": "a8bf79cfaee0158823a41fe34d9940b8904272a8f51a39dfa358cfd79d2a0a55"
+    }
+  ],
+  "prose_claims": [
+    {
+      "claim_id": "def-pencil",
+      "anchor": "The triangle sign \\(S_{ij}S_{jk}S_{ki}\\) is constant on each of the two \\(\\PSL_2(\\F_5)\\)-orbits of three-element subsets, so \\(c\\) is invariant; an odd element of \\(\\PGL_2(\\F_5)\\) changes its sign.",
+      "coverage": "complete",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_triangleSign_constant_on_orbits",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_paleyTriangleCubic_invariant",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_paleyTriangleCubic_odd_sign",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_powerSumCubic_invariant"
+      ],
+      "objects": "The six points of P^1(F_5) labelled by Fin 6, the Paley conference matrix S as an explicit table checked against the quadratic-character formula, the triangle sign S_ij S_jk S_ki, fractional linear maps of matrices over F_5, and the forms s and c over an arbitrary commutative ring.",
+      "hypotheses": "A matrix in SL_2(F_5) for invariance; a matrix over F_5 with non-square determinant for the sign change.",
+      "conclusion": "The twenty three-element subsets form two PSL_2(F_5)-orbits, of triangle sign 1 and -1; c is invariant under SL_2(F_5) acting by substitution; a matrix with non-square determinant negates c; s is invariant under every permutation.",
+      "cautions": "PSL_2(F_5) enters through all matrices of SL_2(F_5) acting by fractional linear maps on P^1(F_5); the group itself is not constructed as a quotient. The finite checks are exhaustive kernel reductions over all matrices over F_5.",
+      "statement_digest": "c86472823af29c9b8e2faf44011dd72f5b0d556349ae1c1eb7632f4c0eda0c8b",
+      "terminal_digest": "673bccbff280a94a4b44f2d9c4bee403d6b6e5587dcc43a386c09b5e9094efe5"
+    },
+    {
+      "claim_id": "model-identity",
+      "anchor": "\\((h-1)\\sum x_\\omega^3+6g_3=hs+3c\\) on \\(H\\).",
+      "coverage": "complete",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_model_identity_on_sumZero"
+      ],
+      "objects": "The forms s, c and the orbit form g_3 (sum of the monomials over the PSL_2(F_5)-orbit of the triple of infinity, 0 and 1) over an arbitrary commutative ring.",
+      "hypotheses": "The point lies on the sum-zero hyperplane H.",
+      "conclusion": "(h - 1) s + 6 g_3 = h s + 3 c on H for every h.",
+      "cautions": "The orbit is identified with the triples of triangle sign 1 by an exhaustive kernel check.",
+      "statement_digest": "9b3cac9d7080e91ff4ae3b768212d217bc5bd7f54c8c0e9f1629a0da9bea982c",
+      "terminal_digest": "1968dde9cce9edad8b3b6175209eab5c78fffc86437fa8f485d22656c1668ef7"
+    },
+    {
+      "claim_id": "presentation-table",
+      "anchor": "Presentations of the special members. Each entry of the last column is a root of the fibre cubic \\(3\\rho^3+9t\\rho^2+9\\rho-5t\\).",
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.presentationTable_entries"
+      ],
+      "objects": "The fibre cubic f_t over an arbitrary field, with square roots supplied as elements of stated square.",
+      "hypotheses": "3 and 5 non-zero in the field.",
+      "conclusion": "The map is odd; the Segre fibre is 0 and plus or minus sqrt(-3); the chordal member t = 3/sqrt(5) has the double root -sqrt(5) and the simple root 1/sqrt(5); the Fermat members t^2 = -3 have discriminant 432^2; Klein's member t = (4 + sqrt(-11))/9 has the root (-2 + sqrt(-11))/3.",
+      "cautions": "The conference and five-cusp rows are covered by pfaffianMap_presentation_counts and pfaffianMap_branch_values under thm:pfaffian. Not formalized: irreducibility of the Fermat fibre over Q(sqrt(-3)) (only its square discriminant is proved), the conjugacy of the two remaining Klein presentations over Q(sqrt(-11)), and the irreducibility of the fibre of the member z = 27 over Q(sqrt(3)).",
+      "statement_digest": "c75635f99d748b03113f50e06aad7671442a54c507929e44a5e20565e1fb5aa9",
+      "terminal_digest": "60e5dc62ad9c38afb0c95921683175044877de1c67cea0344a71ab61465982ba"
+    },
+    {
+      "claim_id": "presentation-centre",
+      "anchor": "If \\(X\\) is irreducible, the centre of \\(\\BI\\) acts on \\(V'\\) by a scalar: otherwise \\(V'=V'_+\\oplus V'_-\\) by central character, \\(N\\) is block diagonal, and \\(\\Pf N=\\Pf N_+\\cdot\\Pf N_-\\) is zero or reducible.",
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.presentation_pfaffian_of_centralSign"
+      ],
+      "objects": "Six-by-six matrices over a field with 2 non-zero, the Pfaffian expanded over the fifteen perfect matchings, and the central sign diag(1, ..., 1, -1, ..., -1) with m plus signs.",
+      "hypotheses": "The matrix is fixed by the central sign: e_i e_j B_ij = B_ij.",
+      "conclusion": "The off-diagonal blocks vanish; the Pfaffian is zero for odd m and the product of the Pfaffians of the diagonal blocks for m = 2 and m = 4.",
+      "cautions": "Stated in a basis adapted to the eigenspace decomposition; the change to an adapted basis, the representations of the binary icosahedral group, and the Schur-lemma statement on presentations with V' isomorphic to V are not formalized.",
+      "statement_digest": "d2d520bf93a0d3b0f99013970ddd3d975104d5f0378529fb8edc8b76506234c8",
+      "terminal_digest": "01c5f77a688d7ef13ac5c887e16ac2d403cd600dfc69d5134753d483bcb74cd7"
+    },
+    {
+      "claim_id": "conclusion-generalization",
+      "anchor": "For any finite group with these two properties acting on a smooth cubic threefold, the same proof shows that the presentations equivariant for a Schur cover of \\(G\\), if there are any, form a torsor under \\(H^1(G,H_1(J,\\Z))\\).",
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.affineFixedPoints_torsor",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.torusInvariants_firstCohomology"
+      ],
+      "objects": "A group acting affinely on a torsor over an abelian group; a finite group acting linearly on a Q-vector space V with a subgroup L, explicit L-valued 1-cocycles and coboundaries, and the connecting map v to (g to g v - v).",
+      "hypotheses": "Affine compatibility of the actions and a fixed base point; for the cohomology statement, G finite and V^G = 0.",
+      "conclusion": "A non-empty fixed set is a torsor under the invariants of the linear part; the class of v in V/L is fixed exactly when its connecting cocycle is L-valued, that cocycle is a coboundary exactly when v lies in L, and every L-valued cocycle arises, so (V/L)^G is isomorphic to H^1(G, L).",
+      "cautions": "Only the group-theoretic steps are formalized. The intermediate Jacobian, the Abel-Jacobi torsor, the identification of presentations with its fixed points, and the hypotheses that G fixes no line or pair of lines and that H^3(X, Q)^G = 0 are not formalized.",
+      "statement_digest": "31db7aac30664f000689f03852d9bd0377e475e4cf64891be960529e11d1c80a",
+      "terminal_digest": "1fce34cdb00407401257d8995f7ff0e3754e5980e622c8ca70e18eddda936581"
+    }
+  ],
+  "machinery": []
+}

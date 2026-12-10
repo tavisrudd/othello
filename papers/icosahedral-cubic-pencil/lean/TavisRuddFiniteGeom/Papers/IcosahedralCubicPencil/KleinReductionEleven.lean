@@ -88,8 +88,8 @@ theorem chordal_parameter_mod_eleven :
 /-- The Klein parameter `z = 5 + 8η √-11` (`η = ±1`) is a root of
 `z² - 10 z + 729`. -/
 theorem kleinParameter_minimalPolynomial (η : ℤ) (hη : η = 1 ∨ η = -1) :
-    let z : ℤ√(-11) := 5 + 8 * (η : ℤ√(-11)) * Zsqrtd.sqrtd
-    z ^ 2 - 10 * z + 729 = 0 := by
+    (5 + 8 * (η : ℤ√(-11)) * Zsqrtd.sqrtd) ^ 2 - 10 * (5 + 8 * (η : ℤ√(-11)) * Zsqrtd.sqrtd) +
+      729 = 0 := by
   rcases hη with rfl | rfl <;> decide
 
 /-- The Klein parameter reduces to `z = 5` at `(√-11)`. -/
