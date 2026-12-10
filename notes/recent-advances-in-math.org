@@ -1,0 +1,479 @@
+#+TITLE: Recent advances in mathematics, 2025 to December 2026 (research briefing)
+#+DATE: 2026-12-09
+#+STARTUP: overview
+
+* How to read this briefing
+- Compiled 2026-12-09 from web searches and primary sources (arXiv abstract pages, lab posts,
+  author pages, GitHub repositories, Lean community posts), plus reputable news (Quanta,
+  Scientific American) where no primary source was reachable. Each item lists its sources.
+- Status vocabulary used throughout:
+  - Claim :: stated by the authors; no proof public, or proof public but unchecked.
+  - Machine-checked :: a Lean proof compiles and has been checked by people other than the
+    authors (axioms, statement comparison). This certifies the formal statement, not the
+    exposition.
+  - Independently reproved :: other mathematicians have posted their own proofs.
+  - Refereed :: accepted by a journal. Almost nothing below has reached this stage.
+- "Read" means the primary text (abstract or first pages) was opened for this briefing; "reported"
+  means only secondary coverage was available. Where something could not be found, the entry says
+  "not found".
+- The pace in 2026 is extreme: the item list below will be incomplete within weeks.
+
+* 1. Levent Alpöge (Anthropic)
+Background: Alpöge is a number theorist whose arXiv record (arxiv.org/a/alpoge_l_1) covers average
+numbers of integral and rational points on elliptic and genus-2 curves, effective Mordell via
+modularity, and monogenicity of cubic and quartic fields (with Bhargava and Shnidman). Since 2026 he is a member of technical staff at
+Anthropic. His 2026 announcements are mostly made on X (@__alpoge__) and his site alpo.ge, with
+Lean archives instead of papers. His arXiv author page (arxiv.org/a/alpoge_l_1) did not list his
+2026 papers when checked; they are found by direct arXiv id.
+
+** 1.1 Rank stability in quadratic extensions; Hilbert's tenth problem for rings of integers (2025)
+- Statement :: For every quadratic extension of number fields K/F there is an abelian variety A/F
+  of positive rank with rk A(K) = rk A(F). Consequence: Hilbert's tenth problem has a negative
+  answer over the ring of integers O_K of every number field K.
+- Who :: L. Alpöge, M. Bhargava, W. Ho, A. Shnidman.
+- When :: arXiv v1 2025-01-30.
+- Sources :: arXiv:2501.18774v1 (abstract read).
+- Status :: Preprint; no journal reference on arXiv when checked. Independently paralleled by
+  Koymans–Pagano (item 4.2), which proves the same H10 consequence by a different route.
+- Techniques :: Rank stability of an abelian variety in a quadratic extension (abstract);
+  the reduction from rank stability to undecidability over O_K is the standard one in this
+  subject (details not read).
+- Significance :: Settles H10 for all rings of integers of number fields unconditionally.
+
+** 1.2 Proportion of zeta zeros simple and on the critical line (August 2026)
+- Statement :: Unconditionally, at least 2/3 of the nontrivial zeros of zeta(s), counted with
+  multiplicity, are simple and on the critical line, and at least 5/6 are distinct. With the
+  Montgomery–Taylor window the constants become 0.6725 and 0.8362. Extends to primitive
+  Dirichlet L-functions. Previous unconditional records cited in the abstract: 5/12 (critical
+  line) and 0.6603.
+- Who :: L. Alpöge and R. Furman (Anthropic) as verifiers and communicators; the comments field
+  says the proof was "discovered autonomously by Claude". Anthropic post credits an unreleased
+  research version of Claude, Lean work with E. Easley; outside readers thanked: B. Conrey,
+  D. Goldston.
+- When :: Anthropic post 2026-08-10 (updated 08-13); arXiv v1 2026-08-13, v2 2026-08-19.
+- Sources :: arXiv:2608.13637v2 (abstract read); https://www.anthropic.com/research/riemann-zeta ;
+  Lean: https://github.com/anthropics/zeta-23-lean
+- Status :: Machine-checked (Lean, passes comparator per Anthropic). Independently reproved by
+  Y. Lamzouri, arXiv:2609.02882v2 (2026-09-02/09-08), who gets >67.25% simple and on the line,
+  >=83.62% distinct, plus two new bounds (88.76% simple-or-on-line). Not refereed.
+- Techniques :: Removes RH from Montgomery's 1973 pair-correlation deduction: rank–trace inequality
+  on a finite compression of Weil's Hermitian form (explicit formula), Sylvester's law of inertia
+  for off-line pairs; Lamzouri replaces the matrix framework by a Hilbert-space inequality plus
+  the unconditional pair-correlation theorem of Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh.
+- Significance :: First major AI-originated improvement of a classical analytic number theory
+  record; independently confirmed by a human reproof within weeks.
+
+** 1.3 Riemann Hypothesis and GRH for Dirichlet L-functions (20 November 2026)
+- Statement (as formalized; five Lean theorems) ::
+  1. =riemannHypothesis= : Mathlib's =RiemannHypothesis= (every zero of zeta other than the
+     trivial zeros, s != 1, has real part 1/2).
+  2. =riemannZeta_eq_zero_re= : same statement in the submission's own words.
+  3. =LFunction_ne_zero_of_half_lt_re= : for every N >= 1 and every Dirichlet character chi mod N
+     (primitive or not), L(chi, s) != 0 for Re s > 1/2, except the trivial character at s = 1.
+  4. =LFunction_eq_zero_re= : every zero of every Dirichlet L-function with 0 < Re s < 1 has
+     Re s = 1/2.
+  5. =LFunction_eq_zero_re_of_isPrimitive= : the same for primitive characters (the usual GRH
+     form).
+  Scope: "GRH" here means Dirichlet L-functions only. Not Dedekind zeta functions, Hecke
+  L-functions or automorphic L-functions (ERH for Dedekind zeta is among the 7 December claims,
+  item 1.4, without proof). Unconditional: only the axioms propext, Classical.choice, Quot.sound.
+- Who :: Alpöge "working with Claude" (an unreleased internal Claude model). A shorter rewrite of
+  the same five theorems by L. Sernau and colleagues at Anthropic, with Claude.
+- When :: Announcement and Lean archive 2026-11-20; compact/readable rewrite 2026-11-25.
+- Sources ::
+  - Announcement note (4 pages, read): https://alpo.ge/remark.pdf ; archive parts
+    alpo.ge/lean.tar.gz.part01..part14; mirror github.com/Deicyde/riemann-hypothesis
+  - Lean FRO / Mathlib Initiative statement (2026-11-21):
+    https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+  - Verification pages: A. Sutherland https://math.mit.edu/~drew/grh/ ; M. Rubinstein
+    https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/
+  - Rewrite: https://github.com/lsernau/grh-lean (editions of roughly 76k and 300k lines; guide
+    grh/GUIDE.md)
+  - Commentary/audit preprints: E. Schiller arXiv:2611.37492 (dependency audit); A. B. Hassanat
+    arXiv:2612.08225 ("Riemann Proof Atlas" for distributed human audit).
+- Status :: Machine-checked to an unusually high standard. Original archive (about 175k files,
+  about 17 million lines) compiled on Lean/Mathlib v4.33.1; byte-identical sandboxed rebuild of
+  the export; accepted by the Lean kernel, nanoda, lean4lean, con-leche, con-ron and others;
+  =comparator= (including =--paranoid=) confirms the statements match the challenge statements.
+  Lean FRO and Mathlib Initiative: "We have full confidence that Alpöge's proof of the Riemann
+  Hypothesis is correct." K. Buzzard reported as saying RH is proven.
+  Not humanly understood: no paper; Sernau README says no mathematician has reviewed it in full;
+  the expository write-ups on Rubinstein's page (an "Outline of the shortened proof" and a long
+  "proof explained for zeta" document, revised 2026-12-09) explicitly leave key steps (Theorems
+  A, B, C; a "main inequality (M)") unproved in prose. A critique by J. L. Nielsen (PhilPapers,
+  reported) argued vacuous witnesses (a predicate defined as True); Schiller's audit concludes
+  such predicates do not by themselves invalidate a kernel-checked proof, while noting his audit
+  "is not a certification of the claimed proof". Not refereed.
+- Techniques (from the remark's timeline and the rewrite guide; descriptions by the author are
+  admittedly lossy) :: A Stepanov-style auxiliary-determinant argument transplanted to number
+  fields, with "multiplicity" replaced by chains of theta lifts between definite unitary groups
+  U(X_0) -> ... -> U(X_m) (chain length about sqrt(X) for a von Mangoldt sum of length X); reduction
+  of RH to a one-sided bound for a weighted prime sum, using primes inert in an imaginary
+  quadratic field K = Q(sqrt(-d)); CM curves and an invariant derivation (Dp = 0 on a CM curve for p
+  inert in K); seesaw identities and Gan–Gross–Prasad / Bessel periods; Siegel–Weil and Rallis
+  inner product formulas; Chowla–Selberg formula, Weyl, Siegel mass formula; Poincaré series and
+  a relative trace formula; Hecke L-values as squared norms; congruences between lifts controlled
+  by Selmer groups of cyclotomic fields and a weakened Vandiver statement; heights with the
+  product formula, and Bost's slope inequality (Arakelov geometry); an Iwasawa tower chosen via a
+  Behrend-type construction; Guinand–Weil explicit formula for the sign. A function-field analogy
+  (Weil/Deligne via "qN = M^k + R") guided the design.
+- Significance :: If the formal statement is accepted (it has been, by the Lean community), this
+  is the first proof of RH and of GRH for Dirichlet L-functions; human understanding lags the
+  formal certificate. The argument draws heavily on CM theory, theta correspondence and
+  Arakelov-type heights, which is the most direct link to the reader's research objects.
+- Side notes from the remark :: Alpöge expects the method to give ERH "with more time"; praises
+  OpenAI's Ehrhart result and the "Siegel argument" (item 2.6), which he reads as "Stepanov without
+  multiplicity". Same-day human competitor: R. Vakil posted a draft GRH proof by A. Masullo
+  (Stanford postdoc), https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/ ;
+  statement scope not given there; problems reported by readers; status: unverified claim.
+
+** 1.4 abc, effective Mordell, Vojta, Zilber–Pink and more: statements only (7 December 2026)
+- What was posted :: An X post (2026-12-07, https://x.com/__alpoge__/status/2130080183470411888,
+  content as quoted by secondary sources; X itself not fetched) saying he and an
+  "anonymous-for-now colleague", with heavy use of internal Claude, "obtained": (1) abc over number
+  fields, uniform, optimal to first order, Szpiro; (2) effective Roth (subspace); (3) effective
+  Mordell (Shafarevich); (4) Vojta (Bombieri–Lang); (5) effective Zilber–Pink for all mixed Shimura
+  varieties; (6) a candidate notion of absolute shtuka; (7) a new proof of ERH, Artin, Dedekind;
+  (8) corollaries such as Skolem decidability. Proofs "out soon"; no date.
+- Lean statements :: https://alpo.ge/statements_only.tar.gz (downloaded and read for this
+  briefing). Each file states one Prop =Statement= and proves it with =sorry=: there are no proofs.
+  Selected exact statements:
+  - abc over Q (=AbcInequalityRationals=): for every n in N and all coprime positive a, b with
+    a + b = c: c <= T(n) * rad(abc)^(1 + 1/(n+1)), with T(n) = 2^2^2^(12n+90) (tower of height 3).
+    So: the full abc conjecture over Q with an explicit, effective (astronomical) constant.
+  - Separate files: abc over number fields in all degrees and fixed degree (=AbcInequalityFields=),
+    a relative form, Szpiro over Q for globally minimal Weierstrass models with explicit constant
+    in terms of the conductor (=SzpiroConjecture=, a "sharp" variant), computable constants.
+  - Serre uniformity (=SerreUniformityQuestion=): for non-CM E over Q, the mod-p Galois
+    representation is surjective for all primes p > 2^2^161; over a number field F, surjective for
+    p > 2^2^(252500*2^[F:Q] + 8) * (2 + log_2|disc F|)^120 with p not dividing disc F; and the image
+    contains SL_2(F_p) for p > 2^2^2^20 * [F:Q]^4.
+  - Uniform torsion (=TorsionConjecture=): for abelian varieties A of dimension <= g over number
+    fields K of degree <= d, the number of torsion points in A(K) is at most
+    (ack(6, g+9) * d)^ack(6, g+9); the same bound for torsion points fixed by every automorphism
+    fixing all CM algebraic numbers (a "CM closure" torsion statement).
+  - Also: effective Mordell for plane curves of genus >= 2 (explicit height bound in degree,
+    field degree/discriminant, coefficient size); uniform counts of rational points on curves;
+    effective Faltings (subvarieties of abelian varieties, cosets) with Ackermann-type bounds;
+    effective Shafarevich for curves and varieties; Lang–Silverman lower bound for canonical heights
+    with polynomial dependence; a height conjecture for abelian varieties (Faltings/stable heights);
+    Vojta's conjecture in explicit forms; Bombieri–Lang (with heights, hypersurfaces, uniform);
+    Zilber–Pink for pure and mixed Shimura varieties with effective bounds; ERH for Dedekind zeta
+    of every number field; Artin holomorphy; Dedekind's conjecture (quotient and compositum);
+    effective Roth, Ridout, Schmidt subspace; Skolem problem decidability and positivity;
+    Erdős–Szemerédi sum-product with explicit constants; Fueter–Pólya; an arithmetic
+    Bogomolov–Miyaoka–Yau/Parshin statement; counting number fields/class groups.
+- Status :: Claim with formal statements only. No proofs, paper or co-author name public as of
+  2026-12-09. A. Sutherland (Sci. Am., 2026-12-08): "Until we have proofs, these should all be
+  regarded as unverified claims." Rubinstein reportedly prepared plain-language translations of
+  the statement files (URL not found).
+- Techniques :: Not disclosed. Alpöge's post and H. Pasten's comment suggest a new definition
+  (the "absolute shtuka" item hints at an F_1/arithmetic-surface style object). Item list matches
+  the classical implications abc => (effective Mordell via Elkies/Belyi), Vojta => Bombieri–Lang.
+- Significance :: If proved, the largest single change to Diophantine geometry in decades; the
+  torsion, Serre uniformity and Szpiro statements bear directly on elliptic curves, modular curves
+  X_0(N) and abelian varieties.
+
+** 1.5 Other 2026 Alpöge announcements (outside number theory)
+- Jacobian conjecture counterexample in dimension 3 (announced 2026-07-19/20 on X,
+  https://x.com/__alpoge__/status/2079028340955197566; question suggested by A. Mathew; Claude):
+  F(x,y,z) = ( y^2(3xy+4)(xy+1) + z(xy+1)^3 , 3xy^2(3xy+4) + 3xz(xy+1)^2 + y , 2x - x^3 z - 3x^2 y ).
+  det JF = -2 identically, and F(0,0,-1/4) = F(1,-3/2,13/2) = F(-1,3/2,13/2) = (-1/4,0,0), so F is
+  not injective. Both facts re-checked with SymPy for this briefing. Status: verified (elementary
+  computation; Isabelle AFP entry "Jacobian_Counterexample" reported). Follow-ups: infinite family
+  (Gallagher), geometric explanation (Speyer), all n >= 3 (Z. Zhang, and S. Gao arXiv:2608.00222),
+  R. van Dobben de Bruyn arXiv:2608.27341. Dimension 2 remains open.
+- Complex structure on S^6 (Hopf problem; posted 2026-08-23 via X; manuscript "produced by Claude
+  under the direction of Levent Alpöge"): a 1-parameter family of compact complex threefolds
+  diffeomorphic to S^6. P. Engel gives a self-contained proof, arXiv:2609.38442 (2026-09-29);
+  R. Bryant reported an emerging consensus; Lean formalization by B. Alexeev (OpenAI),
+  github.com/plby/HopfProblem (reported, not inspected); further families by Viaclovsky
+  (arXiv:2609.33785). Status: independently reproved; not refereed.
+- 3D Euler finite-time blowup, unforced (with T. Buckmaster, M. Coiculescu): smooth periodic data,
+  bounded velocity, vorticity at the origin unbounded. arXiv:2611.26772v1 (2026-11-19), comments
+  "LLM-assisted and Lean formalized". A companion unforced Navier–Stokes blowup claim by Buckmaster
+  and Alpöge was posted on GitHub 2026-11-20 (reported; numerical certificate not yet released and
+  checked outside Lean). Priority dispute with OpenAI's forced Navier–Stokes result (item 2.5).
+- Elliptic curves of record rank (with A. Howell; internal Claude; Sci. Am. 2026-09-16): curves over
+  Q with rank at least 30 and at least 31 (previous record: rank at least 29, Elkies–Klagsbrun
+  2024). Curve data cited at elliptic-rank.icarm.cloud/curve/273 and /302 (not inspected).
+  Whether the ranks are proven lower bounds via explicit independent points (standard) was not
+  confirmed; whether exact rank is known (would need GRH or descent) not found.
+- Smooth 4D Poincaré: Q. Ren's blog (2026-12-05) says Alpöge found an independent monopole-based
+  disproof in mid-November and did not post it. Single source; not found elsewhere.
+
+** 1.6 Earlier conditional work relevant to the 2026 claims
+- "Conditional algorithmic Mordell" (with B. Lawrence), arXiv:2408.11653v1 (2024-08-21): algorithms
+  computing C(K) for hyperbolic curves and the Shafarevich set of abelian varieties; termination
+  conditional on the Hodge, Tate and Fontaine–Mazur conjectures. Techniques: Lawrence–Venkatesh
+  p-adic period maps, Galois representations.
+- "Modularity and effective Mordell I", arXiv:2109.07917 (2021): effective Mordell for certain
+  curves via modularity of abelian varieties of GL_2-type (Hilbert modular varieties); "Un peu
+  d'effectivité pour les variétés modulaires de Hilbert–Blumenthal", arXiv:2111.12466.
+  These are the human prehistory of item 1.4's "effective Mordell" line.
+
+* 2. OpenAI
+** 2.1 IMO 2025 gold-level performance (July 2025)
+- Statement :: An unreleased experimental reasoning model solved 5 of 6 IMO 2025 problems (35/42)
+  under contest time limits, natural-language proofs, no tools.
+- When/Who :: 2025-07-19, announced on X by A. Wei (OpenAI).
+- Sources :: https://simonwillison.net/2025/Jul/19/openai-gold-medal-math-olympiad/ (reported);
+  OpenAI did not officially enter; Google DeepMind's Gemini Deep Think also scored 35 and was
+  officially graded.
+- Status :: Graded by three former IMO medalists hired by OpenAI; not graded by the IMO.
+- Significance :: Start of the 2025–2026 AI mathematics race.
+
+** 2.2 Erdős problems: the October 2025 episode and January 2026 results
+- Oct 2025: OpenAI staff (K. Weil, after S. Bubeck) posted that GPT-5 "found solutions to 10
+  previously unsolved Erdős problems"; T. Bloom (erdosproblems.com) called it "a dramatic
+  misrepresentation": the model had located existing literature. Post deleted. Sources:
+  techcrunch.com/2025/10/19/openais-embarrassing-math/ (reported). Status: retracted claim; the
+  real contribution was literature search.
+- Jan 2026: GPT-5.2 Pro produced a proof for Erdős problem #728 (factorial divisibility), formalized
+  in Lean by Harmonic's Aristotle; T. Tao described it as solved "more or less autonomously" while
+  calling such problems low-hanging fruit. Several other Erdős problems were moved to solved with
+  AI credit; some turned out to be rediscoveries (#397; see arXiv:2601.22401). Status: formalized
+  (Lean) for #728 (reported).
+
+** 2.3 Erdős unit distance conjecture disproved (May 2026)
+- Statement :: There is delta > 0 such that for infinitely many n there are n points in the plane
+  with at least n^(1+delta) unit distances; disproves u(n) = n^(1+o(1)). W. Sawin's refinement
+  reportedly gives delta = 0.014.
+- Who/When :: Internal general-purpose OpenAI reasoning model; post 2026-05-20.
+- Sources :: https://openai.com/index/model-disproves-discrete-geometry-conjecture/ (read);
+  proof PDF cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf ;
+  companion remarks (T. Bloom et al.) same directory.
+- Status :: Checked by external mathematicians (Alon, Gowers, Shankar, Tsimerman quoted). No Lean.
+- Techniques :: Replace Gaussian integers in Erdős's grid construction by number fields with
+  infinite class field towers (Golod–Shafarevich).
+- Significance :: Arithmetic (class field towers) solving a discrete geometry problem.
+
+** 2.4 "Ten advances" with model Astra (1 August 2026)
+- Statement :: Ten results with Lean certificates, including: Ehrhart's volume conjecture (maximum
+  volume of a convex body whose centroid is its only interior lattice point, all dimensions);
+  non-sofic groups exist; disproof of Connes rigidity; permanent formula lower bound order
+  n^4/log n; superexponential multicolor triangle Ramsey lower bound (Erdős #183); Erdős #146,
+  #180; sphere packing and code bounds; CVP hardness; quantum parallel repetition.
+- Sources :: https://openai.com/index/ten-advances-in-mathematics/ (read);
+  paper cdn.openai.com/pdf/ten-proofs-oai.pdf ; Lean github.com/openai/ten-proofs
+- Status :: Lean certificates from OpenAI; no named external checkers on the page.
+- Significance :: Ehrhart is the item Alpöge's remark cites (Monge–Ampère equality case).
+
+** 2.5 Navier–Stokes (8 September 2026)
+- Statement :: Finite-time singularity for 3D incompressible Navier–Stokes from smooth data with a
+  smooth external force and finite energy, which OpenAI says establishes statements (C) and (D)
+  of Fefferman's Clay formulation (those allow forcing).
+- Sources :: https://openai.com/index/navier-stokes-solution/ ; proof
+  cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf ; Quanta
+  2026-09-08 (reported).
+- Status :: Writeup plus Lean formalization per OpenAI; Fefferman reported pleased; disputed on
+  priority and credit by T. Buckmaster (statement at courant.nyu.edu/~tristanb/statement.pdf),
+  who says he and Alpöge had forced Euler blowup results first. Buzzard (Xena, 2026-11-12) notes
+  the Navier–Stokes case showed a correct Lean proof does not certify the accompanying PDF.
+
+** 2.6 The October 2026 bulk release (github.com/openai/math)
+- What :: From 2026-10-06, an internal model's manuscripts released as "raw research data" in
+  numbered result families; roughly 42% of top-line results with Lean formalizations (README).
+  Repository has CONTENTS.md, history.md (revisions and withdrawals), lean/docs/NNN.md (scope of
+  each formalization). Sources: https://openai.com/index/sharing-ai-progress-in-mathematics/ (read),
+  https://github.com/openai/math (README, history.md, CONTENTS.md read).
+- Withdrawals (2026-10-07) :: a sign error in "Algebraicity of Weil classes on split abelian
+  eightfolds" invalidated it and two dependent papers ("Algebraicity of Kuga–Satake
+  correspondences for K3 surfaces", "The rational Hodge conjecture for products of K3 surfaces");
+  14 other manuscripts revised.
+- Community response :: Declaration "A Severe Misalignment of AI in Mathematics" signed by many
+  Fields Medalists (2026-09-11, doi:10.5281/zenodo.22737750, reported); IAS advisory group
+  (agmai.org). Buzzard's Xena post (2026-11-12) found some Lean files do not state the paper's
+  main theorem, and lists four checks (statement match, compile, comparator, kernel independence).
+- Number theory and arithmetic geometry items (first pages read unless stated; "no Lean" means
+  CONTENTS.md gives no Lean link for the family):
+  - 003 Quasi-Riemann hypothesis :: every Dirichlet L-function (incl. zeta) and every finite-order
+    Hecke L-function over Q(sqrt(-3)) is zero-free for Re s > 7/8 (pole at s = 1 excepted).
+    Companion: Re s > 11/12 by a different proof (the only human-edited manuscript). Lean: yes for
+    7/8 (comparator challenges for zeta, Dirichlet, Hecke). Human checking: Quanta (2026-10-19)
+    reports experts "largely agree" it is correct; Radziwiłł can sketch it; Sarnak teaching it
+    and wants human checking before calling it a theorem. Techniques: metaplectic forms / cubic
+    theta functions (cubic Gauss sums, "completed cubic reflection"), the Dunn–Radziwiłł 2021
+    formula, a family of L-functions advocated by Sarnak (Iwaniec 2002 came close).
+  - 003 Landau–Siegel zeros :: absolute c > 0 with (1 - beta) log q >= c for every real zero beta of
+    every primitive real Dirichlet L-function of conductor q >= 3. Lean: yes (non-explicit c).
+    Independently reproved: W. Banks arXiv:2610.15483v1 (c = 3.0e-3 for q >= 10^10, all q >= 3
+    with Lu–Zaman–Zhao computation); arXiv:2610.21099; B. Green (Hexagon 2610.00311); Tao blog
+    2026-10-19 (terrytao.wordpress.com/2026/10/19/a-sketch-of-the-proof-of-non-existence-of-siegel-zeroes/,
+    reported); elementary 3-page versions (Barreto, with Astra and Claude Opus 5.5). Technique:
+    interpolation determinant in the biquadratic field Q(sqrt d, sqrt 2) (a Stepanov/Bombieri-type
+    auxiliary construction), plus a prime-shortage lemma from a putative zero.
+  - 002 Full BSD from low Selmer corank :: for every E/Q whose q^infinity-Selmer group has corank 0
+    or 1 for some prime q: analytic rank = Mordell–Weil rank = corank, Sha finite, and the full
+    BSD leading-term formula at all primes, no extra hypotheses. With 006 gives full BSD for a
+    density-one set of quadratic twists of every E/Q. No Lean. Techniques: the table of contents
+    names theta series and integral comparisons; nothing further read.
+  - 006 Goldfeld :: for every E/Q, quadratic twists of analytic rank 0 and 1 each have density 1/2
+    and the mean analytic rank tends to 1/2 (signed squarefree d ordered by |d|); also the
+    low-corank 2-converse (2^infinity-Selmer corank 0 or 1 => equals analytic and MW rank, Sha
+    finite). No Lean. Related: "A pointwise 2-converse for elliptic curves with rational
+    two-torsion".
+  - 030 Modularity of elliptic curves over imaginary quadratic fields :: every E/K, K imaginary
+    quadratic, corresponds to an isobaric automorphic representation of GL_2(A_K), with local-global
+    compatibility at all places (cuspidal if non-CM). No Lean. Techniques: Bianchi groups, potential
+    automorphy / modularity lifting over CM fields (not read beyond page 1).
+  - 010 Pro-modularity at 2 :: odd 2-dim 2-adic Fontaine–Mazur over Q (de Rham at 2, distinct HT
+    weights => modular up to twist), including all residual representations. No Lean.
+  - 032 Rational Hodge conjecture for CM abelian varieties :: every rational Hodge class on a
+    complex CM abelian variety (all products and powers) is algebraic; consequences claimed: Tate
+    conjecture for abelian varieties over finite fields, Hodge standard conjecture for abelian
+    varieties in every characteristic. Lean: yes for the main statement (comparator challenge;
+    consequences not formalized). Note the related Weil-class/K3 manuscripts were withdrawn.
+  - 001 Milne's rationality conjecture for abelian varieties over Q-bar with good reduction
+    (including p = 2). No Lean.
+  - 016 Abelian Zilber–Pink over Q-bar (finitely many maximal atypical subvarieties) and the
+    curve case in the Siegel threefold A_2 for Hodge-generic curves over Q-bar. No Lean. Related
+    manuscripts: "Elliptic squares and Zilber–Pink for curves in A_2", "Quaternionic division
+    points on curves in the Siegel threefold".
+  - 004 Hilbert's tenth problem over Q :: negative answer (no algorithm for rational zeros of
+    integer polynomials, number of variables part of input). No Lean. Techniques: elliptic
+    curves, quadratic twists, height contradiction, "five-point quaternionic" construction.
+  - 029 Artin's primitive root conjecture, infinitude part, for every a != -1, non-square, with
+    >> x/(log x)^2 primes in (x, 2x). No Lean.
+  - 023 Patterson's first moment for cubic Gauss sums, unconditional. Lean: yes.
+  - 014 Restricted geometric Langlands in characteristic p (under stated hypotheses); 069 global
+    quantum geometric Langlands at irrational level. No Lean.
+  - 054 Irrational cubic fourfolds with K3 categories: disproves Kuznetsov's rationality
+    conjecture for very general cubic fourfolds of large admissible discriminant. No Lean.
+- Status (all of the above, unless noted) :: Claim. Unrefereed, mostly unread by experts; OpenAI
+  disclaims validity of unformalized results. Quasi-RH and Siegel zeros are the only arithmetic
+  items with substantial human verification found.
+
+** 2.7 Smooth 4D Poincaré conjecture disproof (4 December 2026)
+- Statement :: There exists a smooth 4-manifold homeomorphic but not diffeomorphic to S^4 (Lean
+  statement); manuscripts claim infinitely many exotic 4-spheres, an exact Yamabe invariant, a
+  smoothly knotted 2-sphere with infinite cyclic knot group.
+- Sources :: github.com/openai/math history.md (read, 2026-12-04 entry); Q. Ren blog
+  https://web.stanford.edu/~qren18/blog/s4pc/2026-12-05-initial-thoughts.html (read).
+- Status :: Lean-formalized for the nonabelian-monopole argument (Ren: compiles, passes
+  comparator, statement appropriate; formal proof does not follow the PDF exactly). Khovanov
+  skein lasagna argument unverified. No topologist has publicly confirmed the PDFs.
+- Significance :: Outside arithmetic; included for completeness of the OpenAI record.
+
+** 2.8 Other OpenAI-adjacent claims seen but not checked
+- Nov 2026 additions to openai/math: "VP and VNP are different", matrix multiplication exponent
+  9/4, strongly polynomial LP (Smale's 9th), Exponential Time Hypothesis false, Kakeya via local
+  smoothing. All claims; not examined here.
+
+* 3. Anthropic
+** 3.1 Claude-assisted mathematics before the 2026 internal models
+- Knuth, "Claude's Cycles" (2026-02-28, rev. 2026-03-02):
+  https://cs.stanford.edu/~knuth/papers/claude-cycles.pdf . Claude Opus 4.6 found a decomposition
+  of the arcs of a certain digraph on m^3 vertices into three Hamiltonian cycles for all odd m > 1
+  (checked by F. Stappers for odd m <= 101); the even case m > 2 remains open. Status: verified by
+  Knuth; statement in DeepMind's formal-conjectures (reported).
+** 3.2 Zeta zeros 2/3 bound (August 2026) — see item 1.2.
+** 3.3 Formalization of Fermat's Last Theorem (4 September 2026)
+- Statement :: Complete Lean proof of FLT (no positive a, b, c with a^n + b^n = c^n, n > 2),
+  statement matched to Mathlib's by comparator, only the three standard axioms.
+- Who :: An internal general-purpose research model (about 11 days, largely autonomous); reviewed by
+  K. Buzzard ("proves Fermat's Last Theorem with no assumptions other than the axioms of
+  mathematics").
+- Sources :: https://www.anthropic.com/research/formalizing-fermats-last-theorem (read);
+  https://github.com/anthropics/fermats-last-theorem ; Xena post 2026-11-12 (read): Buzzard could
+  not compile it locally (memory) and deferred to a run on large hardware.
+- Status :: Machine-checked (Anthropic + Buzzard). Size about 13 million lines.
+- Techniques :: Follows Wiles via Darmon–Diamond–Taylor (Frey curve, Ribet level lowering, R = T,
+  Mazur). Anthropic's page does not itemize which inputs were proved versus imported; secondary
+  sources say Ribet's theorem is proved only in the special cases needed.
+- Significance :: Completes, by machine, the goal of Buzzard's human FLT project (EPSRC, from 2024).
+  The repository may contain reusable Lean infrastructure (modular curves, Hecke algebras, Galois
+  representations); not inspected for this briefing.
+** 3.4 Alpöge announcements (S^6, Jacobian, Euler, record-rank curves, RH/GRH, abc statements) — see section 1.
+** 3.5 Riemann hypothesis rewrite (25 November 2026) — L. Sernau et al., see item 1.3.
+** 3.6 Not found
+- No Anthropic company post about the RH proof or the abc claims was found (Alpöge's own
+  site/X only). Wikipedia's article on the OpenAI release mentions summer 2026 rumors that
+  Anthropic had solved two Millennium problems; no primary source found.
+
+* 4. Other 2025–2026 advances in number theory, arithmetic and algebraic geometry (human)
+** 4.1 Modularity of abelian surfaces (2025)
+- Statement :: A positive proportion of abelian surfaces over Q are modular; covers surfaces
+  ordinary at 3 and 3-distinguished, with a big-image hypothesis on the 3-torsion and a technical
+  hypothesis at 2.
+- Who/When :: G. Boxer, F. Calegari, T. Gee, V. Pilloni; arXiv:2502.20645v1 (2025-02-28).
+- Status :: Preprint (no journal-ref on arXiv when checked).
+- Techniques :: 2–3 switch, classicality for ordinary p-adic Siegel modular forms (GSp_4),
+  modularity lifting.
+- Significance :: First modularity theorem for a positive proportion of genus-2 Jacobians /
+  abelian surfaces; relevant to abelian varieties isogenous to products and to paramodular forms.
+** 4.2 Hilbert's tenth problem for all finitely generated infinite rings (2024–2025)
+- Statement :: H10 has a negative answer for every infinite ring finitely generated over Z (in
+  particular every O_K).
+- Who/When :: P. Koymans, C. Pagano; arXiv:2412.01768 (v1 2024-12-02, v3 2025-11-24).
+- Techniques :: Elliptic curves with full rational 2-torsion and no rank growth in chosen quadratic
+  extensions; 2-descent combined with additive combinatorics.
+- Status :: Preprint. Compare item 1.1 (Alpöge–Bhargava–Ho–Shnidman), independent same-month proof
+  for O_K. H10 over Q itself remains open apart from OpenAI's unverified claim (item 2.6, 004).
+** 4.3 Kakeya conjecture in R^3 (2025)
+- Statement :: Every Kakeya set in R^3 has Minkowski and Hausdorff dimension 3.
+- Who/When :: H. Wang, J. Zahl; arXiv:2502.17655v1 (2025-02-24).
+- Status :: Widely accepted; Wang received the 2026 Fields Medal.
+** 4.4 Geometric Langlands (2024–2025 revisions)
+- Statement :: Proof of the (categorical) geometric Langlands conjecture; Paper I constructs the
+  Langlands functor in the de Rham and Betti settings.
+- Who :: D. Gaitsgory, S. Raskin and collaborators (five-paper series); Paper I arXiv:2405.03599
+  (v3 2025-09-30); II 2405.03648; III 2409.07051; IV 2409.08670; V 2409.09856.
+- Status :: Preprints; journal status not found.
+** 4.5 2026 Fields Medals (23 July 2026, ICM Philadelphia)
+- Yu Deng, John Pardon, Jacob Tsimerman, Hong Wang. Tsimerman's citation: o-minimality in
+  arithmetic and complex algebraic geometry (André–Oort, Ax–Schanuel, Griffiths conjecture).
+  Source: https://www.simonsfoundation.org/news/2026-fields-medals-awarded-to-four-of-worlds-top-mathematicians/
+  (reported via search summary).
+** 4.6 Formalization milestones
+- FLT in Lean (item 3.3); RH/GRH-Dirichlet in Lean (item 1.3); OpenAI's comparator-checked
+  formalizations (quasi-RH, Siegel zeros, Hodge for CM abelian varieties, S4PC).
+- Tooling now standard for trusting AI Lean proofs: =lake comparator= (statement vs. proof,
+  axioms; =--paranoid= for multiple kernels), independent kernels (nanoda, lean4lean,
+  con-leche, con-ron), sandboxed rebuilds, inert export checking.
+** 4.7 Searched but not pinned down
+- A 2026 human (non-AI) breakthrough in arithmetic geometry comparable to the items above: not
+  found in this pass (search coverage of late-2026 arXiv is thin).
+- Cubic threefolds / intermediate Jacobians: no notable 2026 result found; arXiv:2611.37782
+  "Rationality of Fano threefolds and intermediate Jacobians" seen only as a title.
+- Google DeepMind 2025–2026 mathematics results: not surveyed here beyond the IMO 2025 score.
+
+* 5. Techniques index
+Pointers are to item numbers above.
+- Abelian varieties: rank stability 1.1; uniform torsion, Faltings height, effective Shafarevich,
+  Lang–Silverman 1.4 (claims); Hodge for CM abelian varieties, Milne rationality, abelian
+  Zilber–Pink 2.6 (claims); modularity of abelian surfaces 4.1.
+- abc / Szpiro / Vojta / Bombieri–Lang / effective Roth / subspace theorem: 1.4.
+- Additive combinatorics: 4.2; Erdős–Szemerédi 1.4.
+- Arakelov geometry, heights, product formula, Bost slope inequality: 1.3 (RH proof); 1.4; height
+  contradiction in H10 over Q 2.6.
+- Auxiliary determinants (Stepanov method, interpolation determinants): 1.3 (with theta lifts as
+  multiplicity), 2.6 Siegel zeros (biquadratic field Q(sqrt d, sqrt 2)).
+- BSD, Selmer groups, Sha, quadratic twists, Goldfeld, 2-converse: 2.6 (002, 006); 1.1; 4.2;
+  Selmer groups of cyclotomic fields in 1.3.
+- Chabauty / p-adic periods: Lawrence–Venkatesh method in 1.6; Chabauty not used in any item found.
+- Class field towers, Golod–Shafarevich: 2.3.
+- CM theory (CM fields, CM types, CM curves, Chowla–Selberg, inert primes in imaginary quadratic
+  fields): 1.3 (central); CM-closure torsion 1.4; Hodge for CM abelian varieties 2.6 (032); CM
+  case of Bianchi modularity 2.6 (030).
+- Elliptic curves: record ranks 1.5; Serre uniformity and Szpiro 1.4; BSD/Goldfeld 2.6; modularity
+  over imaginary quadratic fields 2.6; H10 via elliptic curves 1.1, 4.2, 2.6 (004).
+- Explicit formula, Weil's Hermitian form, pair correlation: 1.2; Guinand–Weil 1.3.
+- Finite group actions / Galois images: Serre uniformity mod p surjectivity 1.4; Fontaine–Mazur at 2
+  2.6 (010).
+- Formal verification (Lean, comparator, independent kernels): 1.2, 1.3, 1.5 (Euler, S^6), 2.2,
+  2.4, 2.5, 2.6, 2.7, 3.3, 4.6. Isabelle: 1.5 (Jacobian).
+- Heegner points / Gross–Zagier / Kolyvagin: not explicitly named in any primary text read; likely
+  inputs to 2.6 (002, 006) but unconfirmed.
+- Iwasawa theory, Vandiver-type statements, K-groups of Z: 1.3.
+- Metaplectic forms, cubic theta functions, cubic Gauss sums: 2.6 (003 quasi-RH, 023).
+- Modular curves X_0(N), Mazur: FLT formalization 3.3 (Mazur's theorem as an ingredient); uniform
+  Serre and torsion claims 1.4 would subsume large parts of Mazur's program B.
+- Modularity and automorphy lifting: 3.3, 4.1, 2.6 (030, 010); 1.6.
+- Shimura varieties, Zilber–Pink, André–Oort, o-minimality: 1.4 (mixed Shimura claim), 2.6 (016),
+  4.5 (Tsimerman).
+- Theta correspondence, seesaw, Siegel–Weil, Rallis inner product, GGP/Bessel periods, unitary
+  groups, relative trace formula: 1.3.
+- Algebraic geometry of threefolds/fourfolds: S^6 complex threefolds 1.5; cubic fourfolds and
+  Kuznetsov's conjecture 2.6 (054); cubic threefolds and intermediate Jacobians: nothing found 4.7.
+- AI search plus formal verification as a method: 1.2, 1.3, 2.4, 2.6, 3.3.
