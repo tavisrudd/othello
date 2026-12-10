@@ -98,6 +98,19 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
   - Conceptual: quadratic resolvent = -3(z-5)(z+27) = character of the dual 3-isogeny kernel of the
     root curve R_z, exactly. Conjecture P: the three presentations are a torsor under that kernel
     inside J(X)^{A5}. Open: proof of P; Beauville full-text check for the etale argument.
+- Gate 4 (X0(3)/CM, Conjecture P), 2026-12-09: PASS. Report: =notes/C1422/gate4.md=; bundle
+  =notes/C1422/gate4/= (=lattice.py=, =modular.py=, =fermat.py=, =pointcount.py=, =cm27.py=, =SHA256SUMS=).
+  - Hauptmodul/Fricke: in print (=sym5-fano-family=, =cubic-gluing-resolvent=), re-certified:
+    j(R_z) = j(3tau), j(E_z) = j(tau), z -> 729/z swaps Segre (z = oo) and conference (z = 0).
+  - CM (complete for class number one): -27 (-3), 27 (-12), -3 (Fermat, -3/-27, EXACT), -243
+    (-27/-3), Klein pair (-11), and a new Heegner pair z = -23 +- 10 sqrt(-2) (-8). Fermat occurs only
+    at z = -3; the z = 27 member is not Fermat, Klein or Y6, has End(J)^{A5} of discriminant -48
+    (transfer T7 confirmed), Aut = A5 given Wei-Yu. Hartlieb Lemma 5.5 tension resolved (Y6 not a member).
+  - J(X_h) ~_k R_z^5 for every smooth member (edge maps + extension over the smooth locus); point
+    counts p <= 23 pass, twist pinned.
+  - Theorem P (conditional on six-axis companion, Druel/M-T open immersion via Xu, Beauville): the
+    three presentations are a torsor under J^{A5} = Z/3 = ker(phi^dual); lattice gives Z/3 for the
+    golden 2-sheet and Z/6 for rational sheets. Gaps: Druel, M-T, I-M, Wei-Yu at full text.
 
 Progress (2026-12-09, session end):
 - Gate 1 PASSED (46af8d783, =notes/C1422/gate1-priority.md=): Theorem A stated as expected in
