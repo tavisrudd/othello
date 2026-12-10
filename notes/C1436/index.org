@@ -1,0 +1,70 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1436
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-10: Paper VI owes a formalization card (series formal standard, clebsch handoff)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
+:ID: org:01a25e60-2f14-7319-97c7-b2ffc8f069b0
+:ADDED: [2026-12-09 Wed 22:14]
+:END:
+#+title: C1436 — Paper VI Lean formalization: bring icosahedral-cubic-pencil to the series formal standard (kernel-checked map for every assertion; no sorry, native_decide or project axiom)
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25e60-2f14-7319-97c7-b2fe107d3403
+:ADDED: [2026-12-09 Wed 22:14]
+:END:
+
+Paper VI of the Clebsch series, papers/icosahedral-cubic-pencil (released v0.1.0, concept DOI
+10.5281/zenodo.25031479), was released with exact SymPy/PARI certificates and cited instanton-bundle
+results but no Lean. The series formal standard (notes/handoffs/2026-07-13-clebsch-lane.md, "Formal
+standard for the whole series") requires every assertion to map to a kernel-checked declaration with
+no sorry, no native_decide or compiled-evaluation axiom, and no project axiom; cited steps are closed
+by proving the statement in the form the manuscript uses. Read lean/AGENTS.md (= lean/CLAUDE.md)
+completely before any Lean edit, build or generator run; follow the guarded build entry points.
+Formalization targets, in order of tractability:
+1. Finite/algebraic: the pencil and its invariance (dictionary.py); Theorem 3.2 items (1)-(4) as
+   polynomial identities over Z[zeta_5, 1/30] (theorem_a.py data), the degree-three map, discriminant,
+   branch values, fibre counts; the classification of six-dimensional representations (item 5);
+   the descent lemma for the rho-line; prop:cm-table; prop:klein-11; prop:fermat's cohomology count.
+2. Arithmetic: the curves R_z, E_z, the 3-isogeny and kernel characters (Velu), Hauptmodul and Fricke
+   identities, the kappa(P2) identity over Q(rho) (generic.gp data), the specializations.
+3. Geometric imports, hardest: instanton/Pfaffian correspondence (Beauville), c2 open immersion
+   (Iliev-Markushevich, Druel), Druel's blow-up, ACMV models, Griffiths residues, the Siegel-locus
+   proposition, Clemens-Griffiths Torelli, Matsumura-Monsky. Decide per item: prove in the form used,
+   or record the exact gap.
+Precedent: Paper V's Lean is deferred by instruction; this card is Tavis's explicit choice for VI.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25e60-2f14-7319-97c7-b2fd99b0c7f2
+:ADDED: [2026-12-09 Wed 22:14]
+:END:
+
+- Allowed paths: =notes/C1436/=; Lean sources under =lean/= only per lean/AGENTS.md and after a
+  scoping report; manuscript edits to =papers/icosahedral-cubic-pencil/= (claim map, formal appendix)
+  only with a go-ahead.
+- Acceptance: a claim-to-declaration map covering every assertion of the manuscript, each row
+  kernel-checked under the series standard, with a guarded release replay; until then, a scoping
+  report giving the per-item route and an honest gap list is the first deliverable.
+
+* TODO Paper VI Lean formalization: bring icosahedral-cubic-pencil to the series formal standard (kernel-checked map for every assertion; no sorry, native_decide or project axiom)
+:PROPERTIES:
+:ID: org:01a25e60-2f14-7319-97c7-b2fc4f447b9b
+:ADDED: [2026-12-09 Wed 22:14]
+:END:
+
+1. Scoping report: claim inventory of the manuscript (every theorem, proposition, lemma, corollary,
+   remark with mathematical content), existing Mathlib/finitegeom coverage per item, route and cost.
+2. Tier 1 (finite/algebraic) formalization with certificate-checked identities.
+3. Tier 2 (arithmetic) formalization.
+4. Tier 3 decisions with the author; then the release chain per notes/export-and-mirror-conventions.md.
+Stop after step 1 for an author decision on scope.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1422
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1421 scoping (conditional go) and its ej/tt addendum, 2026-12-09
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-09 Wed 15:58]
   Agent: opus-5.5-medium
   Session-ID: 40e7bd99-509b-4d90-a0c5-82d5eee90305
+- Card state STARTED → DONE [2026-12-09 Wed 22:15]
+  Note: Paper VI icosahedral-cubic-pencil released v0.1.0/v0.1.1 (concept DOI 10.5281/zenodo.25031479); Theorems A, B (torsor, +-kappa(P2)), C; two cold reads; exported; successors C1428, C1431-C1436
+  Agent: opus-5.5-medium
+  Session-ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
 :END:
 #+title: C1422 — Icosahedral cubic pencil paper: priority reads, exact proof of the equivariant Pfaffian theorem, Pfaffian-sheet test, X0(3)/CM description of the special members
 #+date: 2026-12-09
@@ -58,10 +62,15 @@ no-go with a novelty-extraction pass.
 - Acceptance: each gate's result recorded with exact certificates (replay command, SHA-256,
   independent check) per =notes/research-reproducibility-conventions.md=.
 
-* TODO Icosahedral cubic pencil paper: priority reads, exact proof of the equivariant Pfaffian theorem, Pfaffian-sheet test, X0(3)/CM description of the special members
+* DONE Icosahedral cubic pencil paper: priority reads, exact proof of the equivariant Pfaffian theorem, Pfaffian-sheet test, X0(3)/CM description of the special members
 :PROPERTIES:
 :ID: org:01a25cf4-dbe0-7684-a7e9-9ce08f1e324c
 :ADDED: [2026-12-09 Wed 15:38]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 22:15] \\
+  Agent: opus-5.5-medium
+  Session-ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
 :END:
 
 Work gates 1-5 of Context in order; stop on a failed gate.

@@ -16,6 +16,7 @@
 - [2026-12-09 Wed 16:26] [[file:../C1418/index.org][C1418]] — chordal-conference-reconstruction rewritten, cold-read, repaired, retitled; v0.5.0 exported and pushed; deferred minors listed on the card
 - [2026-12-09 Wed 16:26] [[file:../C1421/index.org][C1421]] — Scoping: same A5 pencil across Clebsch, cubic-threefold and Sym5 papers; conditional go on the pencil paper (C1422)
 - [2026-12-09 Wed 18:25] [[file:../C1427/index.org][C1427]] — Part (b) pre-empted by Hartlieb Thm 0.4; part (a) sharpened: A5 Shimura curve = X(Gamma0(3) meet Gamma^2), period map open immersion, complement = cusps + Theorem A branch members; chordal points = icosahedral hyperelliptic Jacobian (evidence)
+- [2026-12-09 Wed 22:15] [[file:../C1422/index.org][C1422]] — Paper VI icosahedral-cubic-pencil released v0.1.0/v0.1.1 (concept DOI 10.5281/zenodo.25031479); Theorems A, B (torsor, +-kappa(P2)), C; two cold reads; exported; successors C1428, C1431-C1436
 * COMMENT meta
 :PROPERTIES:
 :LANE: clebsch
