@@ -107,8 +107,8 @@
       "objects": "For an ordered pair a != b in Fin 6: the order-ten conference matrix switched by binaryEigenstate a (switchedConference), the agreement set S = {k : s_a k = s_b k} (agrees) and its complement T, the block-diagonal part W_0 = A + B (cutDiagonalPart, cutDiagonalMatrix), the off-diagonal part W_1 with blocks R, R^T (cutOffDiagonalPart, cutOffDiagonalMatrix), G = W_1^2 = diag(R R^T, R^T R) (cutGram), and the coupled matrix W(c) = W_0 + c W_1 (switchedCoupling).",
       "hypotheses": "a, b : Fin 6 with a != b (all thirty ordered pairs); c ranges over an arbitrary commutative ring, tau over the reals.",
       "conclusion": "|S| = 4; W_0 W_1 + W_1 W_0 = 0; W_0^2 + W_1^2 = 9 I; W_1 = W_1^T; W_1^3 = 8 W_1 and G^2 = 8 G; tr G = 48 and the trace of G over S is 24; W(c)^2 = 9 I - (1 - c^2) G; and W(cos 2 tau)^2 = 9 I - sin^2(2 tau) G.",
-      "cautions": "Fragment: order-ten instance of the algebraic core only. For every ordered pair a != b of the six binary +3 eigenvectors of the order-ten conference matrix, Lean proves (kernel decide) |S| = 4, W_0 W_1 + W_1 W_0 = 0, W_0^2 + W_1^2 = 9 I, W_1 symmetric, W_1^3 = 8 W_1, tr G = 48 and tr_S G = 24 for G = W_1^2 = diag(R R^T, R^T R), and (Mathlib) W(c)^2 = 9 I - (1 - c^2) G over every commutative ring and W(cos 2 tau)^2 = 9 I - sin^2(2 tau) G over the reals, with G^2 = 8 G. Not formalized: the general order-n theorem; the Hessian of E and its identification with 3 I - W(cos 2 tau) after switching; the deduction k = 3, h_j = 8/9 from G^2 = 8 G and the traces; the eigenvalue formula ell(1 +/- sqrt(1 - h_j sin^2(2 tau))) with multiplicities; and the transverse Gaussian volume w(tau). The general statement is proved in the manuscript via Halmos two-projection block reduction.",
-      "statement_digest": "f182b5fc3ffe375c1ce2ac3a180f7e35506da09b8007e77fa06e92a3e52605e6",
+      "cautions": "Fragment: order-ten instance of the algebraic core only. For every ordered pair a != b of the six binary +3 eigenvectors of the order-ten conference matrix, Lean proves (kernel decide) |S| = 4, W_0 W_1 + W_1 W_0 = 0, W_0^2 + W_1^2 = 9 I, W_1 symmetric, W_1^3 = 8 W_1, tr G = 48 and tr_S G = 24 for G = W_1^2 = diag(R R^T, R^T R), and (Mathlib) W(c)^2 = 9 I - (1 - c^2) G over every commutative ring and W(cos 2 tau)^2 = 9 I - sin^2(2 tau) G over the reals, with G^2 = 8 G. Not formalized: the Hessian of E and its identification with 3 I - W(cos 2 tau) after switching; the deduction k = 3, h_j = 8/9 from G^2 = 8 G and the traces; the eigenvalue formula 3(1 +/- sqrt(1 - (8/9) sin^2(2 tau))) with multiplicities. The statement is proved in the manuscript via Halmos two-projection block reduction; the extension to general conference matrices is a one-sentence remark after it, not a statement of this paper.",
+      "statement_digest": "0c5fac029e0480a36cbedf6d5dcea628c9b3aae9df896d4d694730f763244014",
       "terminal_digest": "7e94daeb761c3423ce982b87456d4dba53c79291510087a8b474ce293f033c6b"
     },
     {
@@ -145,11 +145,11 @@
       "manuscript_label": "thm:cap",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The unnormalized Dirichlet-form capacity C_{eps,V}^delta(a) for prescribed boundary values a in R^6 on any family of plateau sets P_i^delta (conditions (P1)-(P2); balls A_i^delta and the sheared cylinders of Section 8 qualify) around the six binary vertices, and the truncated and full arc conductances g_{e,delta,V} and g_{e,V}.",
-      "hypotheses": "0 < delta <= delta_1 fixed, P^delta a family of plateau sets, V smooth, and a in R^6.",
+      "objects": "The unnormalized Dirichlet-form capacity C_{eps,V}^delta(a) for prescribed boundary values a in R^6 on the closed balls A_i^delta around the six binary vertices, and the truncated and full arc conductances g_{e,delta,V} and g_{e,V}.",
+      "hypotheses": "0 < delta <= delta_1 fixed (Section 5), V smooth, and a in R^6.",
       "conclusion": "lim_{eps -> 0+} eps^{-5} C_{eps,V}^delta(a) = sum_{e=ij} g_{e,delta,V}(a_i - a_j)^2, the sequential limit delta -> 0+ replaces g_{e,delta,V} by g_{e,V}, and at V = 0 every full arc has exact conductance g = sqrt(30) pi^4 / 96.",
-      "cautions": "Absent from Lean. The capacity limit is the order-ten case (N = 9, d = 4, f = 5) of thm:general-cap, proved in Appendix A; the symbolic bundle ten-mode-metastability checks the closed-form evaluation of g.",
-      "statement_digest": "9a542cd12259228ef1f79f147da0740926af501bf133c84876e0627a56ea6bf4"
+      "cautions": "Absent from Lean. The capacity limit is the order-ten case (N = 9, d = 4, f = 5) of thm:general-cap, proved in Appendix A for all plateau sets (the balls are plateau sets); the symbolic bundle ten-mode-metastability checks the closed-form evaluation of g.",
+      "statement_digest": "fd8902bd68cf707a7814d6a174d58b6db1d020d55e608156d96fd16b2b868ae6"
     },
     {
       "manuscript_label": "thm:time",
@@ -173,7 +173,7 @@
       "hypotheses": "Positive normal Hessian along every open arc, incident arcs occupying whole line germs L_i at each vertex, U_{eff,i}(x) = q_i(x) + O(|x|^5) with nonnegative homogeneous quartic q_i vanishing precisely on L_i whose spherical Hessian is positive definite on the tangent space of S^{d-1} at each zero direction, a radius delta_1 at most a quarter of the least arc length and of the least distance between distinct vertices, less than half the injectivity radius, below the scale at which incident arcs are straight segments, vertex balls A_i^delta for 0 < delta <= delta_1, and smooth perturbation V.",
       "conclusion": "Vertex mass scales as eps^{f/2 + d/4} m_i e^{-V(i)} with U/eps -> Gamma(f/2 + d/4, 1), total mass Z_{eps,V} ~ eps^{f/2+d/4} sum_i m_i e^{-V(i)}, capacity (for every family of plateau sets) scales as eps^{(N+1)/2} to the graph electrical network, and capacitary mean hitting times scale as eps^{-(d+2)/4}.",
       "cautions": "Absent from Lean. Proved analytically in the manuscript by generalizing lem:comparison, thm:mass and thm:time; the capacity limit of item 2 is thm:general-cap (Appendix A).",
-      "statement_digest": "72d686166e634acd1fddac0320bea71c6dd31485df10a9c789c8c27ef8a10cc2"
+      "statement_digest": "65311b90b8f479aa8660264bad5bf4e4659d21c14239011c3b646f148f4549f7"
     },
     {
       "manuscript_label": "prop:three-torus",
