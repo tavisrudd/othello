@@ -32,6 +32,14 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PresentationRoots",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.FermatMemberCertificate",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.AlternatingSubgroupProduct",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GluingLattice",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenGluingData",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenGluingCertificate0",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenGluingCertificate1",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenGluingCertificate2",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenGluingCertificate3",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenGluingCertificate4",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.GoldenSelectionLattice",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 

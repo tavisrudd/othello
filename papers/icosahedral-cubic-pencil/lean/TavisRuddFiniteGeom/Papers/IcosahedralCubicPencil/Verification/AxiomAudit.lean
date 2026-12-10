@@ -46,3 +46,4 @@ exported by the reviewer interface.
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_alternating_subgroup
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_permutation_decomposition
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_pencil_no_fixed_vector
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.goldenSelection_lattice

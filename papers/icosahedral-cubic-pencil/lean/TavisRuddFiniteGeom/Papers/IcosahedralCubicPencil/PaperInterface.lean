@@ -6,13 +6,14 @@ import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.Invarian
 import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.EquivariantPresentationSpace
 import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.ChordalPresentation
 import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.SpecialMembers
+import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.GoldenSelection
 
 /-!
 # Reviewer interface for the icosahedral cubic pencil
 
 This module is the reviewer-facing entry point of the Lean companion to
 *Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil*.  It
-imports the eight reviewer modules:
+imports the nine reviewer modules:
 
 * `PaperInterface.PencilCoordinates`: invariance of the forms `s` and `c`
   under `PSL₂(F₅)`, the sign change of `c` under `PGL₂(F₅) \ PSL₂(F₅)`,
@@ -28,6 +29,8 @@ imports the eight reviewer modules:
 * `PaperInterface.SpecialMembers`: the presentations of a member as the roots of
   the fibre cubic, an explicit isomorphism of the member `z = -3` with the Fermat
   cubic, and the `A₅` subgroup of `C₃ × S₅`;
+* `PaperInterface.GoldenSelection`: the lattice part of the golden-selection
+  proposition for the twenty gluing kernels of the six-axis model;
 * `PaperInterface.PfaffianPresentations`: items (2) and (3) of the Pfaffian
   theorem, the explicit entries of the table of presentations, and the block
   factorization behind the centre remark;

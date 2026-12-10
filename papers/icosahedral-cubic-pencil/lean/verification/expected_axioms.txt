@@ -38,3 +38,4 @@ TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.fermatMember_isomorphism: prop
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_alternating_subgroup: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_permutation_decomposition: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_pencil_no_fixed_vector: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.goldenSelection_lattice: propext, Classical.choice, Quot.sound
