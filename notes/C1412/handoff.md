@@ -39,6 +39,10 @@ before the next release):**
    pointwise start needs. No soft-topology theorem stated.
 5. Error bars for figure panels (b)–(c); Rust version for the simulation data.
 6. Notation pass (u, κ, ℓ, τ, "core", s_α vs s_i; spelling).
+   Done 2026-12-10 except κ (renamed with item 8): six states indexed s_a/s_j (thm:graph digest
+   refreshed after re-review), Weierstrass variable x, lag Δ_r, tail bound b_δ(R), left null vector w,
+   simulation "core" → "overlap set" (figure labels and README change with the item-5 rerun). Spelling
+   pass not yet done.
 7. Lean companion named in the introduction; formal-terminal ↔ `thm:graph` correspondence sentence.
    Done 2026-12-10: one sentence at the end of the intro's Strategy of proof; a paragraph in Appendix C
    (toolchain, entry point, the two `thm:graph` conventions, fragments, axiom policy).
