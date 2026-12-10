@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1422 gate 4: point counts test J(X_h) ~ R_{h^2}^5 over F_p (independent of the lattice input).
+"""point counts test J(X_h) ~ R_{h^2}^5 over F_p (independent of the lattice input).
 
 Model (sym5-fano-family, sec:cycles): X_h : (h-1) sum_q x_q^3 + 6 sum_{O} x_i x_j x_k = 0 in the
 sum-zero hyperplane of F_p^{P^1(F_5)}, O the PSL2(F_5)-orbit of {inf, 0, 1}; z = h^2;
@@ -9,7 +9,7 @@ If J(X_h) is F_p-isogenous to R_z^5 then by the Lefschetz trace formula and H^3(
   #X_h(F_p) = 1 + p + p^2 + p^3 - 5 p a_p(R_z),   a_p = p + 1 - #R_z(F_p).
 For each prime p and each h in F_p with X_h smooth and R_z nonsingular we compare both sides,
 and record what a quadratic twist of R_z by (z-5), by h, or by -3 would predict instead.
-Replay (cwd notes/C1422/gate4):
+Replay (from this directory):
   taskset -c 0-2,4-14,16-23 uv run --no-project --with numpy==2.5.4 python -I pointcount.py > pointcount.json
 """
 import json

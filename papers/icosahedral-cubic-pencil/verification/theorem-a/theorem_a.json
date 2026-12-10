@@ -1157,5 +1157,5 @@
   "y0^2": "108^2*(z - 5)^3*(z + 27)"
  },
  "s": "30*(K - 10*J)/7",
- "schema": "c1422-theorem-a-v1"
+ "schema": "icosahedral-cubic-pencil-theorem-a-v1"
 }

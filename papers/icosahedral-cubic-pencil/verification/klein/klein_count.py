@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1422 gate 5: independent mod-p check of the Klein location (brute-force point counts).
+"""independent mod-p check of the Klein location (brute-force point counts).
 
 For p with -11 a square mod p, the members with z = 5 +- 8 sqrt(-11) reduce to F_p-points h
 (h^2 = z, when z is a square).  Klein's cubic K = sum x_i^2 x_{i+1} is defined over Q.  X_h and K
@@ -8,10 +8,10 @@ Aut = PSL2(11), and H^3 = V_5 (x) H^1(E) (E = R_z) gives
   #K(F_p) = 1 + p + p^2 + p^3 - p * chi_5(g) * a_p(R_z),
 with chi_5 the character of the five-dimensional representation; its rational values are
 5 (g = 1), 1, -1, 0 (orders 2, 3 and 5 or 6).  We record #K(F_p), #X_h(F_p) for all such h, and the
-gate-4 prediction for X_h (chi_5 = 5).  Pass criterion: every #X_h(F_p) equals its R_z prediction,
+prediction for X_h (chi_5 = 5).  Pass criterion: every #X_h(F_p) equals its R_z prediction,
 and #K(F_p) is of the displayed form for some rational value of chi_5 (recorded).  This is a
 consistency check, strongest when the matching value is 5.
-Replay (cwd notes/C1422/gate5):
+Replay (from this directory):
   taskset -c 0-2,4-14,16-23 uv run --no-project --with numpy==2.5.4 python -I klein_count.py > klein_count.json
 """
 import json

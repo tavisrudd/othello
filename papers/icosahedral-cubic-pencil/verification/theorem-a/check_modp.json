@@ -138,7 +138,7 @@
    "zeta5": 53
   }
  ],
- "schema": "c1422-theorem-a-modp-v1",
+ "schema": "icosahedral-cubic-pencil-theorem-a-modp-v1",
  "seed": 20261209,
  "verdict": "PASS"
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1422 gate 4: X0(3) description of the A5 pencil and its CM members (exact, sympy).
+"""X0(3) description of the A5 pencil and its CM members (exact, sympy).
 
 Certifies:
   1. j(R_z) = j1(z) = (z+27)(z+3)^3/z for the root curve of sym5-fano-family;
@@ -12,7 +12,7 @@ Certifies:
      with the member t^2 = 9/z, whether that member is singular, and Fricke images;
   6. the named members: Fermat (t^2 = -3), Klein (t = (4 +- sqrt(-11))/9), five-A2 (t^2 = -1/3),
      z = 27 (t^2 = 1/3), chordal (t^2 = 9/5), and the kernel characters of R_z -> E_z and its dual.
-Replay (cwd notes/C1422/gate4):
+Replay (from this directory):
   taskset -c 0-2,4-14,16-23 uv run --no-project --with sympy==1.14.0 python -I modular.py > modular.json
 """
 import json

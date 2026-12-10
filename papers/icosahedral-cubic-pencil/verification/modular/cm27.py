@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1422 gate 4: End(J)^{A5} at the z = 27 member (transfer-study T7 prediction: discriminant -48).
+"""End(J)^{A5} at the z = 27 member (six-axis lattice model).
 
 At z = 27 the norm axis has CM by O = Z[sqrt(-3)] and the 3-isogeny is sqrt(-3) itself (Fricke
 fixed point), so the 3-primary kernel line is C = ker(sqrt(-3) on E[3]).  On T = H_1(E, Z) take
@@ -7,7 +7,7 @@ alpha = sqrt(-3) = [[0, -3], [1, 0]] (trace 0, det 3); ker(alpha mod 3) is the l
 For both golden 2-primary sheets, test which elements a + b*alpha (a, b in {0, 1}) and halves
 (a + b alpha)/2 of O preserve L = H_1(J, Z) (lattice.py model).  Prediction: the preserved ring is
 Z + 2O = Z[2 sqrt(-3)], discriminant -48.  For contrast, the rational sheets are tested too.
-Replay (cwd notes/C1422/gate4):
+Replay (from this directory):
   taskset -c 0-2,4-14,16-23 uv run --no-project --with sympy==1.14.0 python -I cm27.py > cm27.json
 """
 import json

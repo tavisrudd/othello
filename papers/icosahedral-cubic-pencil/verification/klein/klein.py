@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1422 gate 5: exact location of Klein's cubic threefold in the A5 pencil (sym5 model).
+"""exact location of Klein's cubic threefold in the A5 pencil (sym5 model).
 
 Method, exact over K = Q(zeta_11):
   1. PSL2(F_11) in its five-dimensional representation, as the odd part of the Weil representation:
@@ -17,7 +17,7 @@ Method, exact over K = Q(zeta_11):
      P M_W(g) = M_K'(g) P: the intertwiner space must be one-dimensional.
   5. G(y) = F(P y) is A5-invariant on W; fit G = alpha sum x^3 + beta sum_O x_i x_j x_k and read
      off h = 1 + 6 alpha / beta, z = h^2.  Claim: (z - 5)^2 = -704, i.e. z = 5 +- 8 sqrt(-11).
-Replay (cwd notes/C1422/gate5):
+Replay (from this directory):
   taskset -c 0-2,4-14,16-23 uv run --no-project --with sympy==1.14.0 python -I klein.py > klein.json
 """
 import itertools

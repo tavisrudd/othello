@@ -1,15 +1,15 @@
-\\ C1428: exact generic proof that the Theorem P torsor is the descent image of the section P2.
+\\ Exact generic proof that the presentation torsor is the descent image of the section P2.
 \\
 \\ Over the function field Q(h): R : y^2 = x^3 + A x + B (paper model, z = h^2, d = z - 5),
 \\ phi : R -> E the 3-isogeny with kernel x0 = 3 d (z+27) (Velu, PARI ellisogeny),
-\\ P2 = image of the point x = 2/(h-1) of D_h (notes/C1426/report.md items 1, 3).
+\\ P2 = image of the point x = 2/(h-1) of D_h (closed form checked in sections.gp).
 \\ The x-coordinates on E of phi^-dual^{-1}(P2) = phi([3]^{-1} P2) are the roots of a cubic
 \\ delta(Y) over Q(h) (squarefree part of a resultant).  The presentation cover is the rho-line with
 \\ h = (5 - 9 rho^2) / (rho (rho^2 + 3))  (Theorem A: t = 3/h = 3 rho (rho^2+3)/(5 - 9 rho^2)).
 \\ Claim: after substituting h = h(rho), delta(Y) has a linear factor Y - X(rho) over Q(rho).
 \\ Then Q(rho) is the field of a point of phi^-dual^{-1}(P2), i.e. the rho-torsor IS delta(P2):
 \\ xi = delta(P2) in H^1(Q(h), ker phi^-dual) up to sign.
-\\ Replay (cwd notes/C1428):
+\\ Replay (from this directory):
 \\   taskset -c 0-2,4-14,16-23 nix shell nixpkgs#pari --command gp -q -f generic.gp > generic.out
 \\ variable priority (creation order): X, Y above x, v, rho, h
 ['X, 'Y, 'x, 'v, 'rho, 'h];

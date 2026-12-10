@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1422 gate 2, Theorem A: independent check modulo primes (pure Python, no dependencies).
+"""Theorem 3.2 (equivariant Pfaffian presentations): independent check modulo primes (pure Python, no dependencies).
 
 Method (different from theorem_a.py, which uses transvectants and polynomial identities over
 QQ(zeta_5)): for each prime p = 1 mod 5, build the binary icosahedral group as 120 explicit matrices
@@ -18,7 +18,7 @@ in SL2(F_p), its substitution actions on Sym^4 and Sym^5, and
      repeated root are exactly the roots of (3t^2+1)(5t^2-9).
 
 Input: theorem_a.json (tensors only).  Deterministic: fixed seed, fixed primes.
-Replay (cwd notes/C1422/theorem-a):
+Replay (from this directory):
   taskset -c 0-2,4-14,16-23 uv run --no-project python -I check_modp.py > check_modp.json
 """
 import itertools
@@ -261,6 +261,6 @@ def run(p):
             "values_missed_over_Fp": (p + 1) - len(fib)}
 
 
-out = {"schema": "c1422-theorem-a-modp-v1", "seed": SEED, "primes": [run(p) for p in PRIMES],
+out = {"schema": "icosahedral-cubic-pencil-theorem-a-modp-v1", "seed": SEED, "primes": [run(p) for p in PRIMES],
        "verdict": "PASS"}
 print(json.dumps(out, sort_keys=True, indent=1))

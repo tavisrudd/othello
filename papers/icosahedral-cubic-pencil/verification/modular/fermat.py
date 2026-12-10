@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1422 gate 4: exact location of the Fermat cubic in the A5 pencil (sym5 model).
+"""exact location of the Fermat cubic in the A5 pencil (sym5 model).
 
 W = sum-zero hyperplane of Q^{P^1(F_5)}, A5 = PSL2(F_5) permuting coordinates.  For an A4 < A5
 (normalizer of a Klein four-group) the restriction W*|A4 contains each nontrivial linear character
@@ -9,7 +9,7 @@ G = sum l_i^3 is A5-invariant, hence G = alpha * sum x^3 + beta * sum_O x_i x_j 
 In the model X_h : (h-1) sum x^3 + 6 sum_O x_i x_j x_k, G = 0 is X_h with h = 1 + 6 alpha / beta, and
 G = 0 is projectively the Fermat cubic once l_1..l_5 are independent.  We certify h^2 = z = -3,
 and independence (5x5 determinant nonzero).
-Replay (cwd notes/C1422/gate4):
+Replay (from this directory):
   taskset -c 0-2,4-14,16-23 uv run --no-project --with sympy==1.14.0 python -I fermat.py > fermat.json
 """
 import itertools

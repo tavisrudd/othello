@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1422 gate 4: the A5-fixed subgroup J^{A5} of the intermediate Jacobian, from the six-axis lattice.
+"""the A5-fixed subgroup J^{A5} of the intermediate Jacobian, from the six-axis lattice.
 
 Input (cited, not recomputed): the six-axis companion of cubic-stabilization-m1,
 lem:relative-six-axis and prop:principal-gluing-packet.  Over every smooth member there is an
@@ -17,7 +17,7 @@ For every (K2, K3) in P^1(F4) x P^1(F3) the script certifies: K is isotropic and
 computes H^1(A5, H_3) and H^1(A5, H_2) over F_p, and H^1(A5, Lambda0), H^1(A5, L').
 Two independent Smith-form routines (sympy, and an own integer elimination) must agree.
 
-Replay (cwd notes/C1422/gate4):
+Replay (from this directory):
   taskset -c 0-2,4-14,16-23 uv run --no-project --with sympy==1.14.0 python -I lattice.py > lattice.json
 """
 import itertools
