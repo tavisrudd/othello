@@ -35,7 +35,7 @@ Secs. 2.3 and 8; scripts copied to `notes/C1403/scratch-replay/`, uncertified).
 SRG-enumeration community; low relevance to this lane. Needs an independent recount and adjacency
 comparison before any claim.
 **Evidence:** CHECKED (one auditor scratch computation, nauty canonical forms)
-**Status:** open lead (Tavis 2026-12-10: low priority, small audience)
+**Status:** open lead (assessed low priority on 2026-12-10: small audience)
 
 ### 2026-12-10 — counterexample to Bras's Remark 6 (non-coercive g with e^{-g} integrable)
 
