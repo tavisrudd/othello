@@ -2021,3 +2021,14 @@ z = −2 ↔ −729/2. It records two isomorphisms between quotients of Bring's 
 (transposition vs 4-cycle quotient, both j = −25/2; pp. 25, 30, 35): a candidate for S₆ / Segre
 geometry. Status: open lead.
 **Status update 2026-12-09:** graduated -> C1435.
+
+**Update 2026-12-09 to the entry "Fricke duality on X₀(3) and the ten- versus six-oscillator contrast":**
+the series' own placement text (supplied by Tavis) fixes the boundary: both oscillator systems of
+`conference-noise-metastability` are indexed by the six-point carrier — six oscillators coupled by an
+order-six conference matrix (S up to switching and relabelling), ten oscillators indexed by the ten
+3+3 splittings (the ten Segre nodes), the six noise-selected states corresponding to the six points;
+the ten-oscillator symmetry is S₆, not A₅, and "the identification concerns the index set only, not
+the dynamics". So the Fricke observation is at most an index-level coincidence (the two cusps of
+X₀(3), Segre z = ∞ and conference z = 0, index the ten- and six-oscillator systems); the dynamical
+contrast is not explained by it, and Fricke is not a symmetry of either system. Status: open lead,
+downgraded to index-level only; retire unless a dynamical mechanism is proposed.
