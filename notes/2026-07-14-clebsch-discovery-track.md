@@ -1996,3 +1996,21 @@ Cheapest discriminator: whether the six-oscillator energy landscape's critical s
 the conference cubic in the same way the ten-oscillator ground states are the Segre nodes.
 **Evidence:** OPEN
 **Status:** open lead
+
+### 2026-12-09 — Bring's curve on the Segre member, and its elliptic factor at z = −2 on X₀(3)
+
+**Provenance:** C1422, Tavis's question whether "Bring's curve: old and new" is of interest;
+exact check notes/C1422/bring/bring_jfactor.gp (PARI 2.17.3).
+**Was I looking for this?:** no — C1422 was closed out at export; this came from an outside reference.
+**Observed / musing:** Bring's curve Σx = Σx² = Σx³ = 0 ⊂ ℙ⁴ is the Clebsch diagonal surface (the
+section x₆ = 0 of the Segre cubic, our member t = 0) cut by the invariant quadric. Its Jacobian is
+isogenous to E⁴ with j(E) = −25/2; on our X₀(3), j(R_z) = −25/2 at the rational point z = −2 and
+j(E_z) = −25/2 at its Fricke partner z = −729/2. So the member z = −2 (t² = −9/2) has
+J(X) ~ E⁵ over ℚ̄ with Bring's E. Partly forced: E has rational 3-torsion, hence a rational point of
+X₀(3). Bring's S₅ is the point stabilizer in S₆; the pencil's S₅ = PGL₂(𝔽₅) is transitive; the outer
+automorphism of S₆ exchanges them, and the Segre cubic (Aut = S₆) carries both.
+**Why it may matter / strongest question:** is there a geometric correspondence between Bring's
+curve and the member z = −2 (for instance through the Segre cubic and the outer automorphism of S₆)
+that explains the shared elliptic factor, beyond the forced X₀(3) point?
+**Evidence:** CHECKED (j-locations exact); correspondence OPEN. Literature: notes/C1422/bring-curve-lit.md (pending).
+**Status:** open lead
