@@ -14,6 +14,7 @@
 - [2026-12-09 Wed 13:28] [[file:../C1404/index.org][C1404]] — Order-26 selection headline is a theorem modulo H3a: Theorems A-C, arc lemma, H1 (residual vertex-cone component = smooth genus-11 K3), H2, H3b proved exactly; Conjecture U refuted at order 10; order 50 count 5726; targeted search supports H3a. H3a / Claim P moved to C1417. Report notes/C1404/2026-12-08-report.md.
 - [2026-12-09 Wed 16:26] [[file:../C1415/index.org][C1415]] — Revision packet: no delta (identical to C1407 intake); MSK already cited plus contrast sentence; Strogatz packet triaged: thermal and structural-balance notes no-go, MSK clause applied to chordal via C1414
 - [2026-12-10 Thu 10:31] [[file:../C1417/index.org][C1417]] — H3a at order 26: exact on flat tori, hexagon spaces and isolated k=11 arcs; numerically certified on Y (deg 5200, trace-tested) and for completeness of the decomposition of X_C. Exact (C) and geometry of Y -> C1437. Report notes/C1417/2026-12-09-report.md
+- [2026-12-10 Thu 11:38] [[file:../C1403/index.org][C1403]] — No standalone order-26 paper for now: statics theory mostly pre-empted (non-coercive conditions + Theorem C survive, provisional); order-26 combinatorics known up to derivation; physics paper needs Conjecture T. Audits in notes/C1403/.
 * COMMENT meta
 :PROPERTIES:
 :LANE: conference-networks

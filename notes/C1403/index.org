@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1403
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   2026-12-08 Fable+Opus merged review of C1395 (notes/C1395/2026-12-08-fable-review.md)
 :CREATED_BY: human:tavis
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-10 Thu 11:03]
+  Agent: opus-5.5-medium
+  Session-ID: bac24b22-285b-4758-a687-1e4cdd1401a0
+- Card state STARTED → DONE [2026-12-10 Thu 11:38]
+  Note: No standalone order-26 paper for now: statics theory mostly pre-empted (non-coercive conditions + Theorem C survive, provisional); order-26 combinatorics known up to derivation; physics paper needs Conjecture T. Audits in notes/C1403/.
   Agent: opus-5.5-medium
   Session-ID: bac24b22-285b-4758-a687-1e4cdd1401a0
 :END:
@@ -42,10 +46,15 @@ Two concrete open investigations:
   1. Reproducible committed scripts + SHA-256 certificates (per =notes/research-reproducibility-conventions.md=) verifying the $n=26$ count ($130$ binary states, pair-rank census, stratum dimensions) and testing Conjecture U at $n=10$ / $n=26$.
   2. Decide whether the results support a standalone paper in =conference-networks=.
 
-* TODO Order-26 Paley(25) stratified ground-state selection (130 binary states, d>2m criterion) and Conjecture U (algebraic units)
+* DONE Order-26 Paley(25) stratified ground-state selection (130 binary states, d>2m criterion) and Conjecture U (algebraic units)
 :PROPERTIES:
 :ID: org:01a25763-00c5-7752-8129-65d53415c2f4
 :ADDED: [2026-12-08 Tue 13:40]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-10 Thu 11:38] \\
+  Agent: opus-5.5-medium
+  Session-ID: bac24b22-285b-4758-a687-1e4cdd1401a0
 :END:
 
 2026-12-10 novelty audits (literature-audit conventions; both provisional, MathSciNet not covered):
@@ -58,6 +67,14 @@ Two concrete open investigations:
   picture known up to derivation (equitable partitions / SRGs in the Paley switching class); OEIS
   no match; order 50: 5726 = 350 + 1176 + 4200 PSigmaL(2,49) orbits (auditor's scratch computation,
   uncommitted), three SRG(50,21,8,9), the |Aut| = 28 one not located in the sources.
+
+Outcome (closed 2026-12-10): no standalone order-26 paper for now. The statics theory is mostly
+pre-empted (surviving: non-coercive resolution-free conditions and Theorem C, verdict provisional on
+unread AGZV / Varchenko / Athreya-Hwang, shared with C1412 deferred item 9); the order-26
+combinatorics is known up to derivation; a physics paper would need Conjecture T. Order-50 SRG
+split and other leads logged in =notes/2026-12-10-conference-networks-discovery-track.md=;
+order-50 scratch scripts in =notes/C1403/scratch-replay/= (uncertified). Conjecture U: refuted at
+order ten in C1404 Sec. 6.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
