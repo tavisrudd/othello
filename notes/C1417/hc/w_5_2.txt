@@ -1,0 +1,1 @@
+# P=5 DIM=2 SEED=1417 paths=646646 finite_sols=511821 on_X_kept=0 singular_on_X=88214 unique=0
