@@ -63,3 +63,11 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
   h = a/b, a, b <= 7, the Theorem P presentation field equals the Kummer field delta(P2), and never
   delta(P1) alone.  Evidence for xi = delta(P2) over Q(h).  Exact generic proof
   (=generic.gp=: factor the delta(P2) cubic over Q(rho)) in progress.
+- 2026-12-09: DECIDED, exact (=notes/C1428/generic.gp= / =generic.out=, PARI 2.17.3, symbolic over Q(h)):
+  the delta(P2) cubic is irreducible over Q(h) (degree 14 in h) and acquires the root
+  X(rho) = (1215 rho^14 + ... + 1875)/(rho^4 (rho^10 + ...)) over Q(rho), h = (5-9rho^2)/(rho(rho^2+3)).
+  Hence the rho-line torsor of Theorem P is phi^-dual^{-1}(P2) and xi = +-delta(P2) in
+  H^1(Q(h), ker phi^-dual): the three equivariant Pfaffian presentations are the 3-isogeny preimages of
+  the section P2, the image of the rational line of X_h through l0 at x = 2/(h-1) on D_h.
+  Remaining for this card: generic Mordell-Weil lattice of R over Q-bar(h) / Q(h) (Shioda-Tate),
+  whether P1, P2 generate; and a cold check of the X(rho) identity by an independent route.
