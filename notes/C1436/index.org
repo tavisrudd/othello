@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1436
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-10: Paper VI owes a formalization card (series formal standard, clebsch handoff)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
 :ID: org:01a25e60-2f14-7319-97c7-b2ffc8f069b0
 :ADDED: [2026-12-09 Wed 22:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 22:22]
+  Agent: opus-5.5-medium
+  Session-ID: 0eeca652-91b0-445a-80a8-11e782ff1bf0
 :END:
 #+title: C1436 — Paper VI Lean formalization: bring icosahedral-cubic-pencil to the series formal standard (kernel-checked map for every assertion; no sorry, native_decide or project axiom)
 #+date: 2026-12-09
@@ -68,3 +73,13 @@ Stop after step 1 for an author decision on scope.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+*** Decision 2026-12-09 (Tavis): paper-local Lean package preferred
+:PROPERTIES:
+:ID: org:01a25e69-29d5-7527-a66a-c81d9e04e894
+:ADDED: [2026-12-09 Wed 22:24]
+:END:
+If feasible, isolate Paper VI's Lean from the other papers as a standalone Lake package at
+=papers/icosahedral-cubic-pencil/lean/=, modelled on =papers/cubic-stabilization-m1/lean/=
+(own lakefile requiring only pinned Mathlib, toolchain, flake, README, verification/). The
+scoping report states per row whether this holds and the cost of any local re-proof.
