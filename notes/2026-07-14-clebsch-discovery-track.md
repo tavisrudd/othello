@@ -2014,3 +2014,9 @@ curve and the member z = −2 (for instance through the Segre cubic and the oute
 that explains the shared elliptic factor, beyond the forced X₀(3) point?
 **Evidence:** CHECKED (j-locations exact); correspondence OPEN. Literature: notes/C1422/bring-curve-lit.md (pending).
 **Status:** open lead
+**Update 2026-12-09:** literature read done (notes/C1422/bring-curve-lit.md, Braden–Disney-Hogg
+arXiv:2208.13692v1, full text): the paper stops at the Clebsch surface (no Segre cubic, S₆, transitive
+S₅ or cubic threefolds). Its 3-isogeny E_{5τ₀} → E_{15τ₀} (j = −25/2 → −25·241³/8) is our Fricke pair
+z = −2 ↔ −729/2. It records two isomorphisms between quotients of Bring's curve unexplained by S₅
+(transposition vs 4-cycle quotient, both j = −25/2; pp. 25, 30, 35): a candidate for S₆ / Segre
+geometry. Status: open lead.
