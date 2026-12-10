@@ -1,0 +1,6 @@
+vertex       fit 1.3e-15  E(q) 2.2e-15  converge<1e-4 20  <1e-3 20  <1e-2 20  of 5200
+arc_k8_g2    fit 1.0e-15  E(q) 1.8e-15  converge<1e-4 0  <1e-3 0  <1e-2 0  of 5200
+arc_k11_g2   fit 1.2e-15  E(q) 2.2e-15  converge<1e-4 0  <1e-3 0  <1e-2 0  of 5200
+arc_k9_g6    fit 1.0e-15  E(q) 2.2e-15  converge<1e-4 0  <1e-3 0  <1e-2 0  of 5200
+arc_k7_g10   fit 1.2e-15  E(q) 2.4e-15  converge<1e-4 1  <1e-3 1  <1e-2 1  of 5200
+arc_k5_g14   fit 1.2e-15  E(q) 2.4e-15  converge<1e-4 0  <1e-3 0  <1e-2 0  of 5200
