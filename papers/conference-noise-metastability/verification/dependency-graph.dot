@@ -24,6 +24,7 @@ digraph manuscript {
   "thm:general-cap" [fillcolor="#ffffff", tooltip="absent"];
   "thm:general-markov" [fillcolor="#ffffff", tooltip="absent"];
   "thm:graph" [fillcolor="#cdeccd", tooltip="complete"];
+  "thm:main" [fillcolor="#ffffff", tooltip="absent"];
   "thm:markov" [fillcolor="#fde8c8", tooltip="fragment"];
   "thm:mass" [fillcolor="#ffffff", tooltip="absent"];
   "thm:poincare" [fillcolor="#ffffff", tooltip="absent"];
@@ -37,6 +38,8 @@ digraph manuscript {
   "Bovier:capacitary-identity" -> "thm:time" [style=dotted];
   "Halmos:two-subspaces" -> "thm:bridge" [style=dotted];
   "Michel:witten-laplacian" -> "prop:six-arrhenius" [style=dotted];
+  "cor:conditioned-start" -> "thm:main" [style=dashed];
+  "cor:conditioned-start" -> "thm:main" [style=solid];
   "lem:comparison" -> "thm:general" [style=solid];
   "lem:comparison" -> "thm:markov" [style=solid];
   "lem:comparison" -> "thm:mass" [style=solid];
@@ -75,8 +78,14 @@ digraph manuscript {
   "thm:general-markov" -> "prop:three-torus" [style=solid];
   "thm:general-markov" -> "thm:markov" [style=solid];
   "thm:graph" -> "thm:cap" [style=solid];
+  "thm:graph" -> "thm:main" [style=dashed];
+  "thm:graph" -> "thm:main" [style=solid];
   "thm:graph" -> "thm:markov" [style=solid];
   "thm:graph" -> "thm:mass" [style=solid];
+  "thm:markov" -> "thm:main" [style=dashed];
+  "thm:markov" -> "thm:main" [style=solid];
+  "thm:mass" -> "thm:main" [style=dashed];
+  "thm:mass" -> "thm:main" [style=solid];
   "thm:mass" -> "thm:time" [style=solid];
   "thm:poincare" -> "thm:general-markov" [style=dashed];
   "thm:poincare" -> "thm:general-markov" [style=solid];

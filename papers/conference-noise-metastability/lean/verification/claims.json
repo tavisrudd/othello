@@ -20,6 +20,16 @@
   "terminal_namespace": "TavisRudd.Papers.ConferenceNoiseMetastability",
   "claims": [
     {
+      "manuscript_label": "thm:main",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Ten identical Kuramoto oscillators coupled by the order-ten conference matrix, with noise of strength eps (V = 0); the ground-state network of U = E + 15; the stationary law mu_eps; the valleys (sheared junction cylinders tilde A_i^delta) and the valley record.",
+      "hypotheses": "V = 0; for item 3, 0 < delta <= delta_0 fixed; start from mu_eps or from mu_eps restricted to one valley.",
+      "conclusion": "(1) Zero set of U = thirty arcs joining six binary states, two per pair (doubled K_6). (2) mu_eps -> uniform law on the six binary states. (3) On the timescale eps^{-3/2}, the valley record converges in finite-dimensional distributions to the random walk on six states with rate 2g/K between any two states, for the stationary start and for the valley-conditioned start (walk started at that state); the stationary same-valley probability at times 0 and eps^{-3/2} t tends to 1/6 + (5/6) e^{-12 g t / K}.",
+      "cautions": "Absent as a combined statement; it restates, at V = 0, thm:graph (complete in Lean), thm:mass, thm:markov and cor:conditioned-start, whose rows carry the formal coverage. The rate and autocorrelation formula are computed from eq:chain at V = 0.",
+      "statement_digest": "2a46d2f3416738b0d1cbd29f39b7af10f52a0ff7022c7ad4653c7ea19aaf90e3"
+    },
+    {
       "manuscript_label": "thm:graph",
       "coverage": "complete",
       "declarations": [
