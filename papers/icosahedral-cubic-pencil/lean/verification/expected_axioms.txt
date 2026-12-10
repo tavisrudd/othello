@@ -33,3 +33,8 @@ TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.chordalPresentation_transvecta
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.chordalPresentation_odd_symmetry: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.fricke_branchValues_not_stable: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_pfaffian_ne_zero: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.rationalRho_presentations_eq_roots: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.fermatMember_isomorphism: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_alternating_subgroup: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_permutation_decomposition: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_pencil_no_fixed_vector: propext, Classical.choice, Quot.sound

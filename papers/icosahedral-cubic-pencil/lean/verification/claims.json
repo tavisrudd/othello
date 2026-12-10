@@ -8,7 +8,8 @@
     "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PresentationTorsorGroupTheory",
     "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.InvariantCubicPencil",
     "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.EquivariantPresentationSpace",
-    "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.ChordalPresentation"
+    "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.ChordalPresentation",
+    "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.SpecialMembers"
   ],
   "axiom_audit_module": "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.Verification.AxiomAudit",
   "terminal_namespace": "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil",
@@ -83,13 +84,16 @@
     },
     {
       "manuscript_label": "lem:rational-rho",
-      "coverage": "absent",
-      "declarations": [],
-      "objects": "The Galois set of equivariant presentations of X_t with V' isomorphic to V.",
-      "hypotheses": "A field k of characteristic zero and t in k.",
-      "conclusion": "That Galois set is the root set of 3 rho^3 + 9 t rho^2 + 9 rho - 5 t.",
-      "cautions": "No Lean terminal covers this statement.",
-      "statement_digest": "5c4201b49044ce27a50e83261ebcadcee97fd9e3d3b7ba0f4fc626713af805e5"
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.rationalRho_presentations_eq_roots"
+      ],
+      "objects": "Points (a : b) of the projectivized space of equivariant presentations with basis N_0, N_infinity; the Pfaffian of a N_0 + b N_infinity at the six-point coordinates; the fibre cubic f_t(rho) = 3 rho^3 + 9 t rho^2 + 9 rho - 5 t.",
+      "hypotheses": "A field K with 2, 3, 5 non-zero containing a root zeta of zeta^4 + zeta^3 + zeta^2 + zeta + 1; sqrt5 = 1 + 2(zeta + zeta^4); t in K.",
+      "conclusion": "The Pfaffian of a N_0 + b N_infinity is a non-zero multiple of s + t c at the six-point coordinates of every quartic exactly when a is non-zero and rho = sqrt5 b / a is a root of f_t. So the presentations of X_t with V' = V, up to scalars, correspond by (a : b) -> sqrt5 b/a to the roots of f_t.",
+      "cautions": "The Galois-set statement is not formalized: no action of Gal(kbar/k) on presentations, no descent datum, and no comparison of the two Q-forms of the cover (the step using that a cover with monodromy S_3 has no non-trivial automorphisms). The bijection is proved over any field with 2, 3, 5 non-zero containing a primitive fifth root of unity; the lemma's field k of characteristic zero without zeta_5 enters only through the Galois action.",
+      "statement_digest": "5c4201b49044ce27a50e83261ebcadcee97fd9e3d3b7ba0f4fc626713af805e5",
+      "terminal_digest": "1619902a0ea1d414b874e20de18911ff2e7ded882c17edf1c88368faa2e26383"
     },
     {
       "manuscript_label": "prop:hauptmodul",
@@ -203,13 +207,16 @@
     },
     {
       "manuscript_label": "prop:fermat",
-      "coverage": "absent",
-      "declarations": [],
-      "objects": "The Fermat cubic and the members of the pencil.",
-      "hypotheses": "As stated in the manuscript.",
-      "conclusion": "X_t is isomorphic to the Fermat cubic exactly when z = -3.",
-      "cautions": "No Lean terminal covers this statement.",
-      "statement_digest": "5f5d3091a64bdfe71030c2e87586c157c9ce0a4d39d83a21dca42cdadc85f64a"
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.fermatMember_isomorphism"
+      ],
+      "objects": "Five explicit linear forms l_1, ..., l_5 on H with coefficients in Z[omega] (the A_5-translates of an A_4-eigenform), in the coordinates y of H; an integer matrix N over Z[omega]; the member X_t with t = 2 omega + 1.",
+      "hypotheses": "A commutative ring with a root omega of omega^2 + omega + 1; 6 invertible for the isomorphism.",
+      "conclusion": "Forward direction: (2 omega + 1)^2 = -3, sum_i l_i^3 = 9 (s + (2 omega + 1) c) on H, and N l = 6 y, so l is a linear isomorphism of H onto the coordinate space carrying X_t, t^2 = -3 (z = -3), to the Fermat cubic. The other sign of t is the same statement for the other root of omega^2 + omega + 1.",
+      "cautions": "The converse (X_t isomorphic to the Fermat cubic only if z = -3) is not formalized: it uses the automorphism group of the Fermat cubic, complements classified by H^1(A_5, T), Shapiro's lemma and Schur's lemma. The A_4-eigenform construction is carried out by the generator verification/generate_fermat_certificate.py; Lean checks the resulting forms and identities, not that they are eigenforms or translates.",
+      "statement_digest": "5f5d3091a64bdfe71030c2e87586c157c9ce0a4d39d83a21dca42cdadc85f64a",
+      "terminal_digest": "269845784d2143b723f774b7040930682093199c3a22c14fa176e47d0cfbda33"
     },
     {
       "manuscript_label": "thm:klein",
@@ -398,6 +405,22 @@
       "cautions": "The deduction that a lift to P^1_rho would preserve the branch set (ramification of the composite map) is not formalized.",
       "statement_digest": "51f4f8f5072cb5a75a83015b0add446df458c446ed0fcc3ff4c19d478e668796",
       "terminal_digest": "0a673e7b5edf7b547f89416b20d49fc4866687da5067fd8c1216c5194663eacd"
+    },
+    {
+      "claim_id": "rem-hartlieb",
+      "anchor": "It does not: the unique subgroup \\(A_5\\) of \\(C_3\\times S_5\\) acts on \\(\\C^5\\) as \\(4\\oplus1\\).",
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_alternating_subgroup",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_permutation_decomposition",
+        "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_pencil_no_fixed_vector"
+      ],
+      "objects": "The group C_3 x S_5 (Multiplicative (ZMod 3) times the permutations of five letters), its subgroups isomorphic to A_5, the permutation action of S_5 on K^5, and the representation H of the pencil (sum-zero vectors of K^Omega with PSL_2(F_5) acting by fractional linear maps).",
+      "hypotheses": "A field K with 5 non-zero for the decomposition, with 2 and 3 non-zero for the fixed vectors of H.",
+      "conclusion": "Every subgroup of C_3 x S_5 isomorphic to A_5 is {1} x A_5; acting by permutation matrices it fixes (1, ..., 1) and preserves the sum-zero hyperplane, and K^5 is their direct sum (1 + 4); H has no non-zero fixed vector, so the two five-dimensional actions are not isomorphic and the cubic with automorphism group C_3 x S_5 is not in the irreducible family.",
+      "cautions": "The action of C_3 x S_5 on C^5, with S_5 permuting coordinates, is the model of the cited automorphism group and is not derived from the cubic; irreducibility of the four-dimensional summand is not formalized.",
+      "statement_digest": "3c86877362fb9d4fca6bf4b7a5b05377fb34e328f54e03de2f67ac59639c9b9b",
+      "terminal_digest": "262e8bc1d9698ab3b03495738b627b5c40923000e8331d06fd7bd10bc8692039"
     }
   ],
   "machinery": []

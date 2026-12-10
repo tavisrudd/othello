@@ -8,13 +8,14 @@ reviewer-facing entry point is
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface
 ```
 
-which imports seven reviewer modules:
+which imports eight reviewer modules:
 
 ```text
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PencilCoordinates
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.InvariantCubicPencil
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.EquivariantPresentationSpace
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.ChordalPresentation
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.SpecialMembers
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PfaffianPresentations
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.KleinMembersAtEleven
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface.PresentationTorsorGroupTheory
@@ -40,13 +41,14 @@ carried out by kernel reduction over the stated finite domain.  Identities in
 in the power basis, and transported by the ring homomorphism sending its `ζ` to
 a root of the same polynomial in the target ring.
 
-Four modules are generated from the manuscript's certificate
+Five modules are generated from the manuscript's certificate
 `../verification/theorem-a/theorem_a.json` and from the action of `PSL₂(F₅)`
 on `P¹(F₅)`, by `verification/generate_presentation_certificates.py`
 (`PresentationTensors`, `EquivariantPresentationCertificate`,
 `PfaffianIdentityCertificate`) and
 `verification/generate_invariant_cubic_certificate.py`
-(`InvariantCubicCertificate`).  They contain data tables, cofactors and
+(`InvariantCubicCertificate`), and `verification/generate_fermat_certificate.py`
+(`FermatMemberCertificate`).  They contain data tables, cofactors and
 certificate matrices; Lean re-checks every generated identity, by kernel
 reduction or by `ring`, so the generators are not trusted.  Each generator has
 a `--check` mode that regenerates the modules in memory and compares them with
@@ -96,6 +98,11 @@ commutative ring; statements about the Pfaffian map are over a field in which
   `Q₁` is fixed by the two generators of the binary icosahedral group; the symmetry
   `(ρ, t) ↦ (-ρ, -t)`; and the Fricke involution `t ↦ 1/(3t)` does not preserve
   the branch values.
+* Presentations and special members.  The points `(a : b)` presenting `X_t` are
+  exactly those with `a ≠ 0` and `√5 b / a` a root of the fibre cubic; the member
+  `t = 2ω + 1` (`t² = -3`) is carried to the Fermat cubic by five explicit linear
+  forms over `ℤ[ω]`; and the `A₅` subgroup of `C₃ × S₅` is `{1} × A₅`, acting as
+  `1 ⊕ 4`, while `H` has no fixed vector.
 * Theorem `thm:pfaffian`, items (2) and (3).  Integral Bézout identities
   `(32ρ² - 15σ²) N + 27ρσ D = 96 ρ⁵` and `27ρσ N + (9ρ² + 32σ²) D = 160 σ⁵`
   show that the map is given by coprime cubics, hence has degree three; it is
@@ -141,8 +148,8 @@ exactly one row.  Each row also pins, by digest, the manuscript statement or
 anchor and the statements of its terminals; `verification/refresh_claim_digests.py`
 records new digests after a row has been re-examined.
 
-Checked coverage snapshot: 19 environment claims and 11 prose claims; 17 absent;
-9 fragmentary; 0 conditional; 4 complete; 34 reviewer terminals, of which 0 are
+Checked coverage snapshot: 19 environment claims and 12 prose claims; 15 absent;
+12 fragmentary; 0 conditional; 4 complete; 39 reviewer terminals, of which 0 are
 machinery serving no current manuscript claim.
 
 ## Building and checking

@@ -29,6 +29,9 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.InvariantCubicForms",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PfaffianPresentationFormula",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PresentationCharacteristic",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PresentationRoots",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.FermatMemberCertificate",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.AlternatingSubgroupProduct",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 
