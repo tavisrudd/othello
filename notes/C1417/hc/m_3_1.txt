@@ -1,0 +1,5 @@
+loop 1 lost 0 orbits 15
+loop 2 lost 0 orbits 15
+loop 3 lost 0 orbits 15
+# orbit size, distinct-z2 labels present => count of orbits
+1 [2] => 15
