@@ -118,7 +118,7 @@
       "hypotheses": "i ranges over Fin 6 and labels j, j' over the five labels other than i; for the quartic statements sum_a u_a = 0, and for the expansion v_a = 0 and sum_k v_k = 0.",
       "conclusion": "s_i s_j = 2 M_{.,j} - 1; each coordinate is incident to i and exactly two other labels, with distinct coordinates giving distinct pairs; M^T M = 3 I_5 + J_5; Q(u) = (3/2) sum over ordered pairs a != b of pairDefect(u,a,b)^2; Q(u) >= 0; Q(u) = 0 iff u = t zeroRay a for some a, t; Q(zeroRay a + s v) = 50 s^2 p_2(v) + 10 s^3 p_3(v) + s^4 Q(v), so the normal Hessian at each zero ray is 100 I.",
       "cautions": "Fragment. Lean proves the qualitative content of the first comparison clause (q >= 0 with zero set exactly the five lines L, stated in the u coordinates where x = Mu) and the nondegenerate normal Hessian 100 I used in its proof, together with the K_5 incidence identification. Not formalized: the identification of pairDefect with P_- b, the two-sided bound c ||x||^2 dist(x,L)^2 <= q(x) <= C ||x||^2 dist(x,L)^2 (homogeneity, symmetry, compactness), U_eff(x) = q(x)(1 + O(|x|^2)), the degree-four expansion U_eff(Mu) = Q(u) + O(||u||^6), and the comparison inequality for U(x + y(x) + Y); those are proved in the manuscript.",
-      "statement_digest": "332f297a0003824a6e4d8c62e216e785578287014f46662278ff93bd94f2660e",
+      "statement_digest": "b28420616b0152880bd8aa9a2b4d28f07edc1c5d78067489ce63d9efd5b8d3d3",
       "terminal_digest": "bcc9ed1c6e0149398bf8de7e04dc7f0042dad7d3995c866f7445df272926ecbc"
     },
     {
@@ -129,7 +129,7 @@
       "hypotheses": "V is a fixed smooth real function on T^10/S^1 and eps -> 0+.",
       "conclusion": "Z_{eps,V} ~ K eps^{7/2} sum_{i=1}^6 e^{-V(s_i)}, mu_{eps,V} converges weakly to the weighted sum of point masses at the six binary states, conditional rescaled vertex coordinates converge in law to the product quartic-Gaussian law, and U/eps converges in law to Gamma(7/2, 1).",
       "cautions": "Absent from Lean. Proved analytically in the manuscript from thm:graph and lem:comparison via dominated convergence.",
-      "statement_digest": "ea2b20ee81fb9f2ab93dda9846c812fdc867a82ab75dc6b74db4290aa620037a"
+      "statement_digest": "547f77297f1330b50eb1cc745b8ab02a9e6470f0ca3a6edb647edc31ca34b7a7"
     },
     {
       "manuscript_label": "thm:cap",
@@ -163,7 +163,7 @@
       "hypotheses": "Positive normal Hessian along every open arc, incident arcs occupying whole line germs L_i at each vertex, U_{eff,i}(x) = q_i(x) + O(|x|^5) with nonnegative homogeneous quartic q_i vanishing precisely on L_i whose spherical Hessian is positive definite on the tangent space of S^{d-1} at each zero direction, vertex balls of radius delta below the scale at which incident arcs are straight segments, and smooth perturbation V.",
       "conclusion": "Vertex mass scales as eps^{f/2 + d/4} m_i e^{-V(i)} with U/eps -> Gamma(f/2 + d/4, 1), total mass Z_{eps,V} ~ eps^{f/2+d/4} sum_i m_i e^{-V(i)}, capacity (for every family of plateau sets) scales as eps^{(N+1)/2} to the graph electrical network, and capacitary mean hitting times scale as eps^{-(d+2)/4}.",
       "cautions": "Absent from Lean. Proved analytically in the manuscript by generalizing lem:comparison, thm:mass, thm:cap, and thm:time.",
-      "statement_digest": "1e4f685e9c0a21f3e20ead66f4f1f90314a01a2a6f454711a4da450ae292ce63"
+      "statement_digest": "40b8e54a551083bee761c3fd9419245ad4fff4a440090809582de2e29d642cb9"
     },
     {
       "manuscript_label": "prop:three-torus",
