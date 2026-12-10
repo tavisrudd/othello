@@ -237,6 +237,12 @@ main = "chordal_conference_reconstruction.tex"
 lane = "clebsch"
 
 [[paper]]
+id = "icosahedral_cubic_pencil"
+dir = "papers/icosahedral-cubic-pencil"
+main = "icosahedral_cubic_pencil.tex"
+lane = "clebsch"
+
+[[paper]]
 id = "complete_repair_ports"
 dir = "papers/compositional-recovery"
 main = "compositional_recovery.tex"
