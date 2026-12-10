@@ -75,3 +75,13 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+*** Input from C1422 (2026-12-09): a sixth Clebsch paper pending
+:PROPERTIES:
+:ID: org:01a25ddd-1cbf-77a9-895a-867439fd19c6
+:ADDED: [2026-12-09 Wed 19:51]
+:END:
+=papers/icosahedral-cubic-pencil/= is proposed as Clebsch Paper VI (capstone; chordal-conference-
+reconstruction stays V), pending Tavis's confirmation and a passing cold read 2. If confirmed, the
+joint series-map pass adds item VI to every paper's coda and README series list ("five-paper" ->
+"six-paper") and the poem line VI; see notes/C1422/index.org, "Series framing".
