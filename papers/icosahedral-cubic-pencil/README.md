@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](icosahedral_cubic_pencil.pdf) · [TeX source](icosahedral_cubic_pencil.tex) · [Verification guide](verification/README.md)
 
-**The cubic threefolds invariant under the icosahedral group A₅, acting irreducibly on ℙ⁴, form a pencil X_t = {s + t·c = 0} spanned by the Segre cubic s and the six-nodal conference cubic c. We prove that every member, singular or not, is the Pfaffian of a skew 6×6 matrix of linear forms equivariant for the binary icosahedral group acting on Sym⁵ of its natural representation. These matrices form a projective line, which maps to the pencil by the explicit cubic map t = 3ρ(ρ² + 3)/(5 − 9ρ²), branched exactly over the two chordal and the two five-cusp members; a smooth member has exactly three such presentations and no others. For a smooth member over a field of characteristic zero, these three presentations are a torsor under the A₅-fixed subgroup of the intermediate Jacobian, a group scheme of order three with the Galois module structure of the kernel of the dual of a three-isogeny φ: R_z → E_z; here z = 9/t² is a Hauptmodul for X₀(3). Over ℚ(t) the torsor class is, up to sign, the descent image of an explicit section of R_z. We also prove that the intermediate Jacobian of every smooth member is isogenous over its field of definition to R_z⁵, and that the Fermat and Klein cubics are exactly the members at the complex multiplication points z = −3 and z = 5 ± 8√−11.**
+**The cubic threefolds invariant under the icosahedral group A₅, acting irreducibly on ℙ⁴, form a pencil, spanned by the Segre cubic and the six-nodal conference cubic and containing the Fermat and Klein cubics. We prove that every member is the Pfaffian of a skew matrix of linear forms equivariant for the binary icosahedral group, as Ballard, Duncan and Zhang expected; this gives a second proof that the smooth members are A₅-unirational. A smooth member has exactly three such presentations, and the number three is arithmetic: the presentations form a torsor under the A₅-fixed part of the intermediate Jacobian, a group of order three with the Galois structure of the kernel of a three-isogeny of elliptic curves parametrized by the modular curve X₀(3). The same curves govern the whole pencil. The intermediate Jacobian of each smooth member is isogenous to the fifth power of one of them, and the Fermat and Klein cubics are exactly the members at two complex multiplication points of X₀(3).**
 
 ## Method
 
@@ -26,6 +26,17 @@ Ballard, Duncan and Zhang stated the Pfaffian property of the smooth members as 
 | Torsor theorem, classification of presentations, equivariant Siegel locus | proved in the manuscript, with cited results on instanton bundles | reading      |
 
 From the paper directory, `make check` verifies the hashes, replays the evidence programs and builds the manuscript. TeX comes from the paper's Nix flake; the evidence programs use `uv` with pinned SymPy 1.14.0 and NumPy 2.5.4, and PARI/GP 2.17.3 from nixpkgs.
+
+## Clebsch: Rigidity from Sparse Shadows
+
+This is Paper VI of the six-paper series *Clebsch: Rigidity from Sparse Shadows*. The order is expository: each paper is logically independent of the others.
+
+- **I.** [*Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus*](https://doi.org/10.5281/zenodo.21652792)
+- **II.** [*Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients*](https://doi.org/10.5281/zenodo.21682217)
+- **III.** [*The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity*](https://doi.org/10.5281/zenodo.21682515)
+- **IV.** [*Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code*](https://doi.org/10.5281/zenodo.21783970)
+- **V.** [*Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil*](https://doi.org/10.5281/zenodo.21895530)
+- **VI.** *Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil* (this paper)
 
 ## AI assistance
 
