@@ -2,10 +2,10 @@
 
 **Lane:** `clebsch`
 
-**Date:** 2026-08-15
+**Date:** 2026-12-10
 
 > **LIVE MAP ONLY.** This is the routing and state surface for the active
-> five-paper numbered series plus its research-only successor tracks.
+> six-paper numbered series plus its research-only successor tracks.
 > Per-task detail belongs in the task cards under `notes/clebsch-tasks/`;
 > proof-level detail belongs in the dated notes those cards link to;
 > completed and superseded detail belongs in the archives linked below.
@@ -42,18 +42,22 @@ not substitutes for a paper's local gates.
 ## Numbered series decision
 
 The public series is *Clebsch: Rigidity from Sparse Shadows* and has exactly
-five numbered papers:
+six numbered papers (Paper VI added 2026-12-09 by Tavis's decision; C1422):
 
 1. Paper I — `clebsch-rigidity`;
 2. Paper II — `clebsch-factorization`;
 3. Paper III — alias `passages`, rooted at `clebsch-passages`;
 4. Paper IV — alias `q13-passant-code`, rooted at `q13-passant-code`;
 5. Paper V — *Chordal and Conference Cubics: Reconstruction and a Residual
-   \(C_2\)-Torsor*, rooted at `papers/chordal-conference-reconstruction/`.
+   \(C_2\)-Torsor*, rooted at `papers/chordal-conference-reconstruction/`;
+6. Paper VI — *Equivariant Pfaffian Presentations of the Icosahedral Cubic
+   Pencil*, rooted at `papers/icosahedral-cubic-pencil/`, the capstone. Poem line
+   VI: "in one line of forms, every shadow comes to rest." (line V then ends with
+   a semicolon).
 
 The numbered-paper streams are concurrent. An explicit selector such as
 `go clebsch paper I`, `go clebsch paper III`, `go clebsch paper IV`, or
-`go clebsch paper V` selects only that paper's stream; it does not pause,
+`go clebsch paper V`, or `go clebsch paper VI` selects only that paper's stream; it does not pause,
 reorder, or absorb work in the other papers. An unqualified `go clebsch` with
 no carried task or paper selection must ask which paper stream the user wants.
 
@@ -73,15 +77,25 @@ reactivated solely by explicit user decision (C552).
 | Paper III (`passages`) — *Hitchin’s Icosahedral Incidence Double Cover and Operator Realizations of the Clebsch Cubic* | `papers/clebsch-passages/` | GitHub/DOI v1 and v2 remain under the former title; C943’s authority revision, deterministic PDF, complete release gate, all three Lean source-closure replays, and sealed cold-referee reread pass; the terminology mirror is exported and verified (C943 closed); remaining route work is the arithmetic, marked-sheet-transport, and harmonic gap-class rows before C823 | [C943](../clebsch-tasks/c943-series-conference-terminology.md); [C815](../clebsch-tasks/c815-four-shadow-lean-formalization.md); [C897 dossier](../clebsch-tasks/c897-paper-iii-reviewer-dossier.md) |
 | Paper IV — *Reconstructing \(\operatorname{PG}(2,13)\), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code* | `papers/q13-passant-code/` | C943’s cross-reference/coda revision has a sealed cold-referee ACCEPT and green warning-free 16-page deterministic manuscript gate; the aggregate evidence gate remains pre-existingly blocked by C834’s missing shared Lean `StructuralUpgrade.lean` source; manuscript-only standalone pre-release published 2026-08-03, DOI `10.5281/zenodo.21783971`; the terminology mirror is exported and verified (C943 closed) | [C943](../clebsch-tasks/c943-series-conference-terminology.md); [C834](../clebsch-tasks/c834-paper-iv-full-lean-release-closure.md), then [C857](../clebsch-tasks/c857-paper-iv-lean-standards-closure.md); [C901](../clebsch-tasks/c901-paper-iv-reviewer-dossier.md) |
 | Paper V — *Chordal and Conference Cubics: Reconstruction and a Residual \(C_2\)-Torsor* | `papers/chordal-conference-reconstruction/` | C943’s conventional-terminology authority revision has a sealed cold-referee ACCEPT and green 23-page `make check`; it distinguishes the residual chordal-line torsor from the global-negation/Frobenius torsor explicitly, and the terminology mirror is exported and verified (C943 closed); original relative Chow crown remains quarantined as C908; Lean remains deferred by user instruction; the Zenodo record still needs a forward release to replace its former title | [C943](../clebsch-tasks/c943-series-conference-terminology.md); [C904](../clebsch-tasks/c904-paper-v-publishable-round-trip.md); [C918](../clebsch-tasks/c918-summary-paper-v-links-and-series-epigraph.md); [C926](../clebsch-tasks/c926-paper-v-conference-node-completeness.md); [C927](../clebsch-tasks/c927-determinantal-node-count.md) |
+| Paper VI — *Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil* | `papers/icosahedral-cubic-pencil/` | v0.1.0 released 2026-12-10: concept DOI `10.5281/zenodo.25031479` (v1 `10.5281/zenodo.25031480`); mirror `~/src/math-papers/icosahedral-cubic-pencil` tags v0.1.0, v0.1.1 (DOI badge); two Fable cold reads (R&R → accept after minor revision), visual check, style-guide first-release check, release gate green in authority and mirror; no Lean development (see the formal-standard decision below); its own series coda carries the six-line poem and a hexagon programme map | [C1422](../C1422/index.org) (paper; ready to close); successors C1428, C1431–C1435 |
 | 37-page mega-paper | `papers/clebsch-code/` | preserved unchanged as fallback only | C552 if explicitly reactivated |
 
-All five manuscripts carry the same front matter and closing apparatus since
-C919 (2026-08-19): no series banner, Roman number, or epigraph on page 1, and
+All six manuscripts carry the same front matter and closing apparatus (Papers
+I–V since C919, 2026-08-19; Paper VI from its first release): no series banner, Roman number, or epigraph on page 1, and
 an unnumbered `Clebsch: Rigidity from Sparse Shadows` coda after the
 mathematical conclusion holding the poem, the programme map, and the paper's
 place in the programme. The convention is recorded in `papers/style-guide.md`;
 the per-paper detail is in `../2026-08-19-c919-series-apparatus-completion.md`.
-Every forward release of any of the five must carry it.
+Every forward release of any of the six must carry it. Papers I–V still show the
+five-line poem and a five-paper list until C1420's joint series-map pass adds
+Paper VI (decision recorded on C1420 and C1422).
+
+**Open decision (Tavis): the formal standard and Paper VI.** The standard above
+requires every numbered paper to map each assertion to a kernel-checked Lean
+declaration. Paper VI was released without a Lean development (its evidence is
+exact SymPy/PARI certificates plus cited instanton-bundle results), as Paper V's
+Lean is deferred by instruction. Decide whether Paper VI is likewise deferred,
+exempt, or owes a formalization card.
 
 Local aggregate replay per paper root:
 
@@ -155,6 +169,15 @@ any of the above.
 | [C896 — corrected universal finite-group socle theorem](../clebsch-tasks/c896-corrected-universal-socle-theorem.md) | queued future mathematics; independent of Paper II | run `q=9,25` and exponent-three reconnaissance, then attempt a carry/borrow theorem only if the data support one |
 | [C968 — sparse-shadow reconstruction and canonicalization](../clebsch-tasks/c968-sparse-shadow-reconstruction-canonicalization.md) | Papers I, II, IV, and V canonicalization, full automorphism, reconstruction, independent replay, zero-allocation, golden/backend gates green; Paper III remains at its exact source gate | the owning Paper-III stream must freeze its complete named export; then resume that adapter's action/arithmetic and reference-orbit gates |
 | [C1102 — cubic-phase codes companion note (writing task)](../clebsch-tasks/c1102-cubic-phase-codes-companion-note.md) | 12-page draft exported to `~/src/math-papers/clebsch-cubic-phase` (`5ab613c`); clean; standalone checks/PDF identity pass; report `notes/2026-09-07-c1102-export-preparation/REPORT.md` | blind audience comparison and author publication decision; no public release yet |
+| [C1422 — Paper VI: icosahedral cubic pencil](../C1422/index.org) | released v0.1.0/v0.1.1; acceptance met | close the card (`c set 1422 done`) after the author's release; card records reports, decisions and export |
+| [C1420 — Clebsch series repairs and joint series-map pass](../C1420/index.org) | todo; now also owns adding Paper VI and poem line VI to Papers I–V | after C1418; one forward release per paper |
+| [C1419 — clebsch-rigidity release chain](../C1419/index.org) | todo; owns the uncommitted AI-disclosure edit in `papers/clebsch-rigidity/` (Tavis's text; untouched) | author decision on the disclosure edit, then the chain |
+| [C1428 — universal section of R over Q(h)](../C1428/index.org) | started; ξ = ±κ(P₂) is now Paper VI Thm B(iii) | generic Mordell–Weil lattice; why P₂ (Paper VI open problem 1) |
+| [C1431 — equivariant Torelli for the pencil](../C1431/index.org) | todo | arithmetic group Γ; Aut(X_t) = A₅ off Fermat/Klein; point counts determine z? |
+| [C1432 — Klein's cubic at 11; collision primes](../C1432/index.org) | todo | PSL₂(11) → conic stabilizer of the Clebsch hexagon; A₁₀ vs DLR's A₂; B₃/𝔽₇ at the Klein/(−8) collision prime 7 |
+| [C1433 — instanton reconstructs the icosahedron](../C1433/index.org) | todo | uniqueness of the invariant twisted quintic; Hitchin full-text read |
+| [C1434 — cubic-phase magic via a_p(R_z)](../C1434/index.org) | todo | dictionary from clebsch-cubic-phase observables to point counts; closed forms at p ≡ 2 mod 3 |
+| [C1435 — Bring's curve and the Segre cubic](../C1435/index.org) | todo | explain Braden–Disney-Hogg's two unexplained quotient isomorphisms by S₆; correspondence with the member z = −2 (shared 50a) |
 | [C1006 — extremal-shell publication routing](../clebsch-tasks/c1006-extremal-shell-publication-routing.md) | queued; C1005/C1008 plus C1010 parity and universal one-bit packets frozen; decision only | test one-bit coherent generation against C968 and banked families, then choose Paper IV strengthening, series synthesis, spinoff, or reusable-lemma status |
 
 C756 optional stuck-state/review reading:
@@ -226,7 +249,7 @@ export gate when exporting; the old base-reseal diagnosis is not a live blocker.
 
 ## Lane boundaries
 
-This lane owns the five Clebsch paper roots, the preserved mega-paper
+This lane owns the six Clebsch paper roots, the preserved mega-paper
 fallback, Clebsch checkers/reports, the top-level `sparse-shadow/` Cargo project
 under C968, and exact Clebsch queue rows. It does not
 own Baer, alternate-orbit, gem-mining, golden, crowns, or (as of 2026-08-15)
