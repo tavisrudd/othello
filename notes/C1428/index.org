@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1428
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1422 recent-advances connections, sec 7 (Alpoge claims as working conjectures, user request 2026-12-09)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
 :ID: org:01a25d87-401d-7401-9a2d-0eaa7c2fc638
 :ADDED: [2026-12-09 Wed 18:17]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 18:41]
+  Agent: opus-5.5-medium
+  Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
 :END:
 #+title: C1428 — Universal section of the K3 elliptic surface R_{h^2} over Q(h): generic Mordell-Weil and the Theorem P torsor as a descent image
 #+date: 2026-12-09
@@ -52,3 +57,9 @@ Stop on a decided answer or a proved obstruction.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- 2026-12-09: C1426 found explicit sections of R over Q(h) (images of the D_h points x = (h+1)/2 -> P1,
+  x = 2/(h-1) -> P2).  =notes/C1428/universal.gp= / =universal.out=: for all 34 irreducible members with
+  h = a/b, a, b <= 7, the Theorem P presentation field equals the Kummer field delta(P2), and never
+  delta(P1) alone.  Evidence for xi = delta(P2) over Q(h).  Exact generic proof
+  (=generic.gp=: factor the delta(P2) cubic over Q(rho)) in progress.

@@ -8,6 +8,7 @@
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
 - [2026-12-09 Wed 12:33] [[file:../C1413/index.org][C1413]] — Triage closed: archive packet (option 3). Math re-verified; serial-schedule safety pre-empted by Agievich ePrint 2026/1881. Spin-offs for Tavis: half-delta divsteps (1140->900, ~21%/inversion) on BoringSSL CL 107008; variable-time wNAF for u2*Q in verify (~6-12%, also P-256) as a separate upstream suggestion. Cross-curve census cancelled. Report notes/C1413/report--triage.org.
+- [2026-12-09 Wed 19:00] [[file:../C1429/index.org][C1429]] — Report notes/C1429/report.md: six openings; card 1 allocated as C1430 (cubic-threefolds); cards 2-6 await Tavis
 * COMMENT meta
 :PROPERTIES:
 :LANE: gem-mining

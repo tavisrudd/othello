@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1429
 :LANE:     gem-mining
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   User request 2026-12-09: review notes/recent-advances-in-math.org against papers/summary/ABSTRACTS.md and README.md, same tactic as C1422 sec 7
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-09 Wed 18:29]
+  Agent: opus-5.5-medium
+  Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+- Card state STARTED → DONE [2026-12-09 Wed 19:00]
+  Note: Report notes/C1429/report.md: six openings; card 1 allocated as C1430 (cubic-threefolds); cards 2-6 await Tavis
   Agent: opus-5.5-medium
   Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
 :END:
@@ -47,10 +51,15 @@ cubic pencil (C1422) is already covered; skip it.
   where a few lines of computation decide viability; record them per
   notes/research-reproducibility-conventions.md.
 
-* TODO Openings from the 2025-2026 advances brief across the paper portfolio (Alpoge/OpenAI claims as working conjectures, backfilled)
+* DONE Openings from the 2025-2026 advances brief across the paper portfolio (Alpoge/OpenAI claims as working conjectures, backfilled)
 :PROPERTIES:
 :ID: org:01a25d91-db4f-7555-8bda-7a462b98b2ef
 :ADDED: [2026-12-09 Wed 18:29]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 19:00] \\
+  Agent: opus-5.5-medium
+  Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
 :END:
 
 1. Read the briefing and both summary files completely.
