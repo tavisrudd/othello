@@ -1,0 +1,4 @@
+k4seed140405_kappa4_vals3 fit 8.9e-16  E(q) 1.6e-15  converge<1e-4 0  <1e-3 0  <1e-2 15  of 5200
+k4seed140408_kappa4_vals3 fit 8.9e-16  E(q) 1.4e-15  converge<1e-4 0  <1e-3 0  <1e-2 0  of 5200
+k4seed140409_kappa4_vals3 fit 5.0e-16  E(q) 9.0e-16  converge<1e-4 0  <1e-3 0  <1e-2 0  of 5200
+k4seed140416_kappa4_vals3 fit 9.0e-16  E(q) 1.3e-15  converge<1e-4 0  <1e-3 0  <1e-2 0  of 5200

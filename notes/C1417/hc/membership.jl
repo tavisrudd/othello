@@ -2,11 +2,15 @@
 # Y's witness points (labels >= 20 in witness_top output; one monodromy orbit, m_5_3.txt) are moved
 # by a parameter homotopy to a random slice through each test point q. The number of endpoints that
 # converge to q is the multiplicity of Y at q (0 means q is not on Y).
-# Usage: ./run.sh T membership.jl SEED WITNESS.txt ../testpoints.txt OUT.txt
+# Usage: ./run.sh T membership.jl SEED WITNESS.txt ../testpoints.txt OUT.txt [Y|tori|hex]
+# For tori (degree 1 each) the count is the number of tori through q; for hex it is the sum of
+# multiplicities over the hexagon spaces through q.
 using HomotopyContinuation, LinearAlgebra, Random, Printf
 
 P = 5; DIM = 3
 SEED = parse(Int, ARGS[1]); WIT = ARGS[2]; TP = ARGS[3]; OUT = ARGS[4]
+SEL = length(ARGS) >= 5 ? ARGS[5] : "Y"   # Y: labels >= 20; tori: label 4; hex: labels 5, 6
+keep(lab) = SEL == "Y" ? lab >= 20 : SEL == "tori" ? lab == 4 : (lab == 5 || lab == 6)
 SQ = [(1, 0), (0, 1), (1, 1)]
 pts = [(i, j) for i in 0:P-1 for j in 0:P-1]
 nr = length(SQ) * (P - 1)
@@ -33,8 +37,8 @@ Ef = System(E; variables = [a; b])
 
 lines = filter(l -> !startswith(l, "#"), readlines(WIT))
 Y = [ComplexF64[complex(parse.(Float64, split(t, ","))...) for t in split(l)[2:end]]
-     for l in lines if parse(Int, split(l)[1]) >= 20]
-@info "Y witness points" length(Y)
+     for l in lines if keep(parse(Int, split(l)[1]))]
+@info "selected witness points" SEL length(Y)
 
 trng = MersenneTwister(SEED + 99)
 open(OUT, "w") do io
