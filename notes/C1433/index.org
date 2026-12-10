@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1433
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1422 reconstruction-connections discussion 2026-12-09, item 4
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
+:ID: org:01a25dd3-8782-7592-8023-dc9115da5ffe
+:ADDED: [2026-12-09 Wed 19:41]
+:END:
+#+title: C1433 — An A5-invariant instanton (equivariant Pfaffian presentation) on a smooth icosahedral pencil member reconstructs the icosahedron P(U), its twelve vertices and the six axes; link to Hitchin's Vector bundles and the icosahedron
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25dd3-8782-7592-8023-dc90703913f1
+:ADDED: [2026-12-09 Wed 19:41]
+:END:
+
+Successor of C1422 (paper =papers/icosahedral-cubic-pencil/=, Theorem 3.2 and Lemma on fixed
+instantons). An equivariant presentation carries V = Sym⁵U; question: is the 2.A5-invariant rational
+normal quintic in P(V) unique, so that the presentation (equivalently the A5-invariant instanton E,
+V = H⁰-type space of its resolution) recovers P(U), the twelve icosahedral vertices (roots of Klein's
+f), and the six axes Ω (antipodal pairs)? Relation to Hitchin, "Vector bundles and the icosahedron"
+(arXiv:0906.4208; cached) and to clebsch-passages (Hitchin's incidence cover). Also: how the three
+presentations of one member differ in what they reconstruct (same Ω? different U-structures?).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25dd3-8782-7592-8023-dc8f2934325a
+:ADDED: [2026-12-09 Wed 19:41]
+:END:
+
+- Allowed paths: =notes/C1433/=; paper edits only with a separate go-ahead.
+- Acceptance: a proof (or counterexample) that the invariant twisted quintic in P(Sym⁵U) is unique,
+  with an exact certificate if computational; the reconstruction map presentation → (P(U), 12
+  vertices, Ω) made explicit and checked on the Segre, conference and Klein fibres; a recorded
+  comparison with Hitchin's paper read at full text.
+
+* TODO An A5-invariant instanton (equivariant Pfaffian presentation) on a smooth icosahedral pencil member reconstructs the icosahedron P(U), its twelve vertices and the six axes; link to Hitchin's Vector bundles and the icosahedron
+:PROPERTIES:
+:ID: org:01a25dd3-8782-7592-8023-dc8e58852f3a
+:ADDED: [2026-12-09 Wed 19:41]
+:END:
+
+1. Invariant rational normal quintics in P(V): classify via 2.A5-equivariant maps P¹ → P⁵ of
+   degree 5 (Hom spaces), exact.
+2. Reconstruction map and its behaviour across the three presentations of a member.
+3. Read Hitchin 0906.4208 at full text; record overlap.
+Stop on step 1 decided and step 2 explicit.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

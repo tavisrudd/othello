@@ -1,0 +1,60 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1432
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1422 reconstruction-connections discussion 2026-12-09, item 1; prime11-lit.md found no predecessor
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
+:ID: org:01a25dd3-8710-7752-94e6-7b0c7dd0d10d
+:ADDED: [2026-12-09 Wed 19:41]
+:END:
+#+title: C1432 — Klein's cubic at 11 as the characteristic-zero source of the Clebsch deep-hole reconstruction: PSL2(11) specializes to the conic stabilizer; singular locus = squared deep-hole conic; A10 versus DLR's A2
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25dd3-8710-7752-94e6-7b0bde59cecb
+:ADDED: [2026-12-09 Wed 19:41]
+:END:
+
+Successor of C1422 (paper =papers/icosahedral-cubic-pencil/=). Inputs: notes/C1422/link-checks.md
+sec. 1 (exact: Klein member 9s+(4±√−11)c reduces at (√−11) to 9s±4c, the chordal member; its twelve
+F11-singular points = squares of the conic points of the golden eigenspace W_4; (P(W_4), frame,
+conic) ≅ clebsch-rigidity's (PG(2,11), A, XZ=Y²) by 60 maps); verification/prime11 (Paper II cubic is
+the same reduction); verification/klein/klein.py (exact PSL2(11) Weil model and A5 inside it);
+notes/C1422/prime11-lit.md (no predecessor found; DLR §4.5.2 says the singular point of Klein mod 11
+is A2, our checks say length 11, i.e. A10).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25dd3-8710-7752-94e6-7b0a745a3289
+:ADDED: [2026-12-09 Wed 19:41]
+:END:
+
+- Allowed paths: =notes/C1432/=; paper edits to =papers/icosahedral-cubic-pencil/= only with a
+  separate go-ahead.
+- Acceptance: exact certificates (research-reproducibility conventions) for (a) a model of Klein's
+  cubic over Z[(1+√−11)/2] in the pencil whose reduction at √−11 is the chordal member, (b) the
+  reduction of the PSL2(11) Weil model at 11 equal to the PSL2(11) ⊂ PGL2(11) stabilizing the
+  Clebsch conic, compatible with (a), (c) singular locus = image of the deep-hole conic under
+  squaring, (d) singularity type of Klein's standard model mod 11 (A10 vs A2) with exact Milnor/
+  Tjurina number; a primary-text check of Adler 1992 (Comm. Algebra) for a char-11 remark.
+
+* TODO Klein's cubic at 11 as the characteristic-zero source of the Clebsch deep-hole reconstruction: PSL2(11) specializes to the conic stabilizer; singular locus = squared deep-hole conic; A10 versus DLR's A2
+:PROPERTIES:
+:ID: org:01a25dd3-8710-7752-94e6-7b0964a518f5
+:ADDED: [2026-12-09 Wed 19:41]
+:END:
+
+1. Integral model: clear denominators of the Klein member over O = Z[(1+√−11)/2]; reduce at (√−11).
+2. Reduce the Weil-representation matrices of klein.py mod the prime above 11 (ζ11 → 1 is not
+   enough: use the modular reduction of the 5-dim rep = Sym⁴ of the natural rep); match with the
+   conic stabilizer of clebsch-rigidity.
+3. Singular-locus identity and the A10 computation for the standard model; literature check of Adler.
+Stop on (a)-(d) certified or a failed step with its exact obstruction.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
