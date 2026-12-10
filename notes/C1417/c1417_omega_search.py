@@ -103,11 +103,27 @@ def classify(z, tol=1e-6):
     return info
 
 
+START_ON_Y = False   # --start-on-Y: first land on X by Gauss-Newton on F alone; keep only generic-phase landings
+
+
+def f_only(t):
+    f = BM.T @ zof(t)
+    return np.concatenate([f.real, f.imag])
+
+
 def run(args):
-    global GROUND
-    seed, K, wt, GROUND = args
+    global GROUND, START_ON_Y
+    seed, K, wt, GROUND, START_ON_Y = args
     rng = np.random.default_rng(seed)
     t0 = rng.uniform(-np.pi, np.pi, N - 1)
+    start_info = {}
+    if START_ON_Y:
+        s0 = least_squares(f_only, t0, method="lm", xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=20000)
+        c0 = classify(zof(s0.x))
+        start_info = {"start_F": float(np.linalg.norm(f_only(s0.x))), "start_distinct_z2": c0["distinct_z2"]}
+        if start_info["start_F"] > 1e-10 or c0["distinct_z2"] < 20:
+            return {"seed": seed, "converged": False, "skipped_start": True, **start_info}
+        t0 = s0.x + 0.05 * rng.standard_normal(N - 1)   # small kick off the Y point
     m = K + 1
     sol = least_squares(residual, t0, args=(m, wt), method="lm", xtol=1e-15, ftol=1e-15,
                         gtol=1e-15, max_nfev=20000)
@@ -118,6 +134,7 @@ def run(args):
     out = {"seed": seed, "F_residual": fres, "kappa": kap,
            "sigma_tail": [float(x) for x in s[-m - 1:]]}
     out.update(classify(z))
+    out.update(start_info)
     out["converged"] = bool(fres < 1e-10 and s[-m] < 1e-8)
     return out
 
@@ -131,8 +148,9 @@ def main():
     ap.add_argument("--procs", type=int, default=16)
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-ground", action="store_true")
+    ap.add_argument("--start-on-Y", action="store_true")
     a = ap.parse_args()
-    jobs = [(a.seed0 + i, a.kappa, a.weight, 0.0 if a.no_ground else 1.0) for i in range(a.starts)]
+    jobs = [(a.seed0 + i, a.kappa, a.weight, 0.0 if a.no_ground else 1.0, a.start_on_Y) for i in range(a.starts)]
     with mp.Pool(a.procs) as pool:
         res = pool.map(run, jobs, chunksize=8)
     conv = [r for r in res if r["converged"]]
@@ -145,7 +163,7 @@ def main():
         summary[key] = summary.get(key, 0) + 1
     others = [r for r in conv if r["distinct_z2"] > 2]
     doc = {"schema_version": 1, "bundle": "c1417_omega_search", "order": N, "kappa_target": a.kappa,
-           "weight": a.weight, "ground": not a.no_ground, "seeds": [a.seed0, a.seed0 + a.starts - 1], "starts": a.starts,
+           "weight": a.weight, "ground": not a.no_ground, "start_on_Y": a.start_on_Y, "seeds": [a.seed0, a.seed0 + a.starts - 1], "starts": a.starts,
            "converged": len(conv), "summary": dict(sorted(summary.items())),
            "candidates_more_than_two_values": others[:50], "all": res,
            "note": "sampled evidence only; classification tolerance 1e-6 on z^2 values"}
