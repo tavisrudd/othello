@@ -34,7 +34,9 @@ before the next release):**
    `https://ems.press/journals/jems/issues/2262` is titled "Volume 27, No. 4 (2025)"; Crossref
    (`api.crossref.org/works/10.4171/JEMS/1398`) gives vol. 27, no. 4, pp. 1563–1618 with
    published-print 2023-12-12, which is the online date. Bibitem fix: print year 2025, published
-   online 2023 (not yet applied).
+   online 2023 (not yet applied). AGZV vol. II supplied by Tavis 2026-12-10 (cache key
+   `ISBN:0817631852`); read in `notes/C1412/agzv-read.md`. Watanabe 2009: not obtainable (Tavis,
+   2026-12-10); stays cited, if at all, through Lin; closed as not needed.
 
 **Cross-lane context from this session.** The ten oscillators are classically the ten nodes of the
 Segre cubic, a member of the A₅ cubic pencil (see `papers/summary/THREADS.md`, cards C1421/C1422 in
