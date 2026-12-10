@@ -235,6 +235,16 @@
       "terminal_digest": "6e677117d955ef535522931485bb742008837186759c0b514c7b7a713c695796"
     },
     {
+      "manuscript_label": "prop:six-arrhenius",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Order-six quotient torus T^6/S^1, generator L_{eps,0} with U = E + 6, Hessians H_m, H_s, dodecahedral graph G on the 20 minima with Laplacian Delta_G = 3I - A_G and eigenvalues mu_k; Michel's interaction matrix Upsilon.",
+      "hypotheses": "The landscape of thm:six-census (Morse, 20 global minima, 30 index-one saddles at one level forming G); V = 0.",
+      "conclusion": "-L_{eps,0} has exactly 20 eigenvalues in [0, eps_0]; lambda_0 = 0 and lambda_k = varkappa mu_k e^{-DeltaE/eps}(1 + O(eps)), varkappa = |lambda_-(H_s)|/(2 pi) sqrt(det H_m/|det H_s|); lambda_1 ~ (3 - sqrt 5) varkappa e^{-DeltaE/eps}, a triple eigenvalue to leading order.",
+      "cautions": "Absent from Lean. Imports Michel 2019 (Thm 7.1 with Thms 2.8, 5.8) through the registry key Michel:witten-laplacian; the root column is retained (type II class), so Upsilon^* Upsilon is varkappa times the full graph Laplacian, not the grounded one.",
+      "statement_digest": "5e0fbcb06a0cd3ddc9e46044c0e9060f371cfd434f667daf828e009e2574bc14"
+    },
+    {
       "manuscript_label": "lem:neumann",
       "coverage": "absent",
       "declarations": [],

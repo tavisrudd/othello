@@ -48,6 +48,10 @@ before the next release):**
    Done 2026-12-10: one sentence at the end of the intro's Strategy of proof; a paragraph in Appendix C
    (toolchain, entry point, the two `thm:graph` conventions, fragments, axiom policy).
 8. Numbered order-six Arrhenius statement; display Michel's Υ.
+   Done 2026-12-10 (`michel-upsilon.md`): `prop:six-arrhenius` with proof displaying Υ = √ϰ Bᵀ (root
+   column retained, type II) and Υ*Υ = ϰΔ_G; paper's claim and constant confirmed; the six other
+   defects of the old paragraph fixed by the rewrite; prefactor renamed κ → ϰ (notation item 6).
+   New claim-map and ledger rows (`eq:sixgap` moved from the thm:six-census ledger row).
 9. Unverified literature: Arnold–Gusein-Zade–Varchenko, Watanabe books, Bovier–den Hollander,
    Helffer–Klein–Nier, Landim–Marcondes–Seo print year.
    Status 2026-12-10: none of the first four is cited in `body.tex` (AGZV and Watanabe 2009 enter

@@ -30,7 +30,7 @@ where $V$ is a fixed smooth real function on $\mathbb T^n/S^1$. Its unique rever
  \item[(C)] \emph{Network.} Capacities between the binary states (the least Dirichlet energy of a function with prescribed values at the states, in electrical terms an effective conductance) are those of an electrical network on the doubled $K_6$: $\varepsilon^{-5}$ times the capacity converges to the network energy with arc conductances given by an explicit integral, which tend as $\delta\downarrow0$ to full-arc conductances, equal at $V=0$ to $g=\sqrt{30}\pi^4/96$ (Theorem~\ref{thm:cap}).
  \item[(D)] \emph{Dynamics.} On the timescale $\varepsilon^{-3/2}$, the stationary diffusion observed through the index of the junction neighbourhood it occupies converges, at every fixed neighbourhood radius and in finite-dimensional distributions, to the six-state Markov chain with generator \eqref{eq:chain}, and the diffusion started from the stationary law conditioned on one neighbourhood converges to the chain started at that state; at $V=0$ every pair of states is joined at rate $2g/K$ (Theorems~\ref{thm:time} and~\ref{thm:markov}, Corollary~\ref{cor:conditioned-start}).
  \item[(E)] \emph{General junctions.} For a nonnegative potential on a flat torus whose zero set is a finite graph of geodesic arcs with positive normal Hessian, each arc joining two distinct vertices, the arcs entering each vertex along whole lines and meeting there at a nondegenerate quartic junction with the same number $d>2$ of soft directions at every vertex, the analogues of (B)--(D) hold, with vertex masses of order $\varepsilon^{f/2+d/4}$, capacities of order $\varepsilon^{(N+1)/2}$ and timescale $\varepsilon^{-(d+2)/4}$; $d=2$ is marginal (Theorems~\ref{thm:general} and~\ref{thm:general-markov}).
- \item[(F)] \emph{Six oscillators.} The order-six conference matrix, coupling six oscillators, has exactly $132$ critical points modulo rotation, all Morse; its $20$ minima are joined by $30$ index-one saddles in the pattern of the dodecahedron, and switching is Arrhenius, with exponentially small spectral gap (Theorem~\ref{thm:six-census} and Section~\ref{sec:six}, \eqref{eq:sixgap}).
+ \item[(F)] \emph{Six oscillators.} The order-six conference matrix, coupling six oscillators, has exactly $132$ critical points modulo rotation, all Morse; its $20$ minima are joined by $30$ index-one saddles in the pattern of the dodecahedron, and switching is Arrhenius, with exponentially small spectral gap (Theorem~\ref{thm:six-census} and Proposition~\ref{prop:six-arrhenius}).
 \end{enumerate}
 
 \paragraph{Scope.} The dynamical statements concern finite-dimensional distributions of the stationary process and of the process started in one valley from the conditioned stationary law, or from laws whose densities relative to it are uniformly integrable as $\varepsilon\downarrow0$. They rest on resolvent convergence in $L^2(\mu_{\varepsilon,V})$, whereas the resolvent theorems of Lee and Seo~\cite[Thm.~3.5]{leeseo} and of Landim, Lee and Seo~\cite[Thm.~2.2]{landimleeseo} hold uniformly over initial laws concentrated in a well and over starting points in it, respectively, the former for the law of the order process in path space. No path-space, holding-time or pointwise-start convergence is claimed, and no rate in $\varepsilon$. The hitting-time limit is for the capacitary start. The spectral bound of Section~\ref{sec:times} is one-sided, because higher-energy local minima at ten oscillators have not been excluded (exploratory numerics find none); such minima carry exponentially small stationary mass and affect none of (B)--(E), but reading (D) as switching on the timescale $\varepsilon^{-3/2}$ from every initial condition requires their exclusion.
@@ -504,18 +504,56 @@ At order six, the signed conference matrix $C_6$ with positive pentagon coupling
 \]
 (about $0.5\%$ of $|E_{\min}|=6$, so the Arrhenius regime sets in only for $\varepsilon\ll 0.03$). Because the minima are nondegenerate with $\det H_m=9$, the partition function with the minimum energy subtracted is asymptotic to $20(2\pi\varepsilon)^{5/2}/3$.
 
-By Theorem~\ref{thm:six-census} the only local minima are the $20$ global minima at energy $-6$, all with the same Hessian determinant, and the $30$ symmetry-equivalent index-one saddles at level $-6+\Delta E$ connect the $20$ minima into a single connected component. Michel's Theorem~7.1~\cite{michel} concerns a Morse function on a compact manifold and a class of minima in his labeling that has a single height ($p(\alpha)=1$) and consists of type-II minima, those whose associated deeper minimum lies at the same level. Here $\phi=E/2$ is Morse on the compact quotient torus by Theorem~\ref{thm:six-census}. Every minimum has height $\Delta E/2$, because all minima lie at one level and all index-one saddles at another, so $p(\alpha)=1$ for every class. Every minimum is global, so each is of type II. Conjugating $\varepsilon(-L_{\varepsilon,0})$ by $e^{-E/(2\varepsilon)}$ gives the Witten Laplacian $\Delta_{\phi,h}^{(0)}$ with $\phi=E/2$ and $h=\varepsilon$. By Michel's Theorem~7.1, which gives the singular values of the interaction matrix, combined with his Theorems~2.8 and~5.8, which turn them into eigenvalues~\cite{michel}, the $20$ small eigenvalues of $-L_{\varepsilon,0}$ are asymptotic to those of the dodecahedral graph Laplacian multiplied by the common edge rate $\kappa e^{-\Delta E/\varepsilon}$, where
+On the quotient $\mathbb T^6/S^1$, a flat $5$-torus, let $L_{\varepsilon,0}=\varepsilon\Delta-\nabla E\cdot\nabla$ be the generator \eqref{eq:generator} with $U=E+6$ and $V=0$. Write $H_m$ and $H_s$ for the Hessians of $E$ on the quotient at a minimum and at an index-one saddle, $\lambda_-(H_s)$ for the negative eigenvalue of $H_s$, and $\Delta_G=3I-A_G$ for the Laplacian of the dodecahedral graph $G$ on the $20$ minima, with eigenvalues $0=\mu_0<\mu_1\le\cdots\le\mu_{19}$.
+
+\begin{proposition}[Order-six Arrhenius law]\label{prop:six-arrhenius}%
+\coverage{absent}%
+\uses{thm:six-census}%
+There is $\varepsilon_0>0$ such that for $0<\varepsilon\le\varepsilon_0$ the operator $-L_{\varepsilon,0}$ has exactly $20$ eigenvalues in $[0,\varepsilon_0]$. They are $0=\lambda_0<\lambda_1\le\cdots\le\lambda_{19}$ with
 \[
- \kappa=\frac{|\lambda_-(H_s)|}{2\pi}\sqrt{\frac{\det H_m}{|\det H_s|}}.
+ \lambda_k=\varkappa\,\mu_k\,e^{-\Delta E/\varepsilon}\bigl(1+O(\varepsilon)\bigr),\qquad
+ \varkappa=\frac{|\lambda_-(H_s)|}{2\pi}\sqrt{\frac{\det H_m}{|\det H_s|}},\qquad k=1,\ldots,19.
 \]
-Writing $a=\tfrac12(\sqrt{2\sqrt2-1}+\sqrt2-1)$ and $b=\tfrac12(\sqrt{2\sqrt2-1}-\sqrt2+1)$ for the saddle coordinates in Appendix~\ref{app:six}, the saddle Hessian factorization gives $|\lambda_-(H_s)|=2-2a$ and
+In particular the spectral gap satisfies
+\begin{equation}\label{eq:sixgap}
+ \lambda_1\sim (3-\sqrt5)\,\varkappa\, e^{-\Delta E/\varepsilon},
+\end{equation}
+and $\lambda_1=\lambda_2=\lambda_3$ to leading order.
+\end{proposition}
+
+The proof applies Michel's generalized Eyring--Kramers theorem~\cite{michel}, which allows minima and saddles at common levels. In his labelling one global minimum is chosen as a root and every other minimum is classified relative to it. The only input from this paper is the landscape of Theorem~\ref{thm:six-census}; the content of the proof is the identification of Michel's interaction matrix with a multiple of the incidence matrix of $G$.
+
+\begin{proof}
+\emph{Reduction to the Witten Laplacian.} Put $\phi=E/2$ and $h=\varepsilon$, and let $\Delta_\phi=-h^2\Delta+|\nabla\phi|^2-h\Delta\phi$ be the semiclassical Witten Laplacian on functions in Michel's normalization~\cite[(2.1)]{michel}. A direct computation gives $e^{\phi/h}\Delta_\phi e^{-\phi/h}=h(-h\Delta+2\nabla\phi\cdot\nabla)=\varepsilon(-L_{\varepsilon,0})$, and $v\mapsto e^{-\phi/h}v$ is unitary from $L^2(e^{-E/\varepsilon}\dvol)$ onto $L^2(\dvol)$. Hence the spectrum of $-L_{\varepsilon,0}$ is $\varepsilon^{-1}$ times that of $\Delta_\phi$. The function $\phi$ is Morse on the compact manifold $\mathbb T^6/S^1$, which has no boundary, so Michel's framework applies~\cite[Section~2]{michel}. In particular $\Delta_\phi$ has exactly $20$ eigenvalues in $[0,\varepsilon_0h]$, the lowest equal to $0$; this gives the count in the statement.
+
+\emph{Michel's labelling.} By Theorem~\ref{thm:six-census} the only critical points of $E$ below the saddle level $E_s=-6+\Delta E$ are the $20$ nondegenerate minima. By Morse theory the sublevel set $\{E<E_s\}$ therefore has $20$ components, one well around each minimum. The two descending trajectories of each saddle end at the two distinct endpoints of an edge of $G$, so every saddle is separating in Michel's sense~\cite[Definition~2.1]{michel}, the separating saddle values are the single value $\sigma_2=E_s/2$ together with the fictive value $\sigma_1=+\infty$, and two minima share at most one saddle. Choose any minimum $\underline m$ as the root $m_{1,1}$. The other $19$ minima are the minima $m_{2,j}$ of the wells not containing $\underline m$. For each of them $\sigma(m)=\sigma_2$, its height is $S(m)=\sigma_2-\phi(m)=\Delta E/2$, and the component of $\{\phi<\sigma_1\}$ containing it is the whole torus, so its associated minimum is $\hat m(m)=\underline m$. Since $\phi(\hat m(m))=\phi(m)$, each non-root minimum is of type~II~\cite[Definition~2.3]{michel}. The closures of the $20$ wells meet at the saddles and $G$ is connected, so the $19$ non-root minima form one equivalence class $\alpha$~\cite[Definition~2.5]{michel}, of type~II, with $p(\alpha)=1$~\cite[(2.16)]{michel}; the root forms the excluded class $\{\underline m\}$. All $30$ saddles lie in $\mathcal V^{(1)}_\alpha$, the augmented set $\widehat{\mathcal U}^{(0)}_\alpha$ consists of all $20$ minima, root included, and for each saddle $s$ the points $m_1(s),m_2(s)$ are the two endpoints of the corresponding edge, with $m_2(s)=\underline m$ on the three edges at the root~\cite[Lemma~3.3]{michel}.
+
+\emph{The interaction matrix.} Every set $\widehat H_\alpha(m)$ is $\{m\}$, so Michel's weights are $h_\phi(m)=|\det\operatorname{Hess}\phi(m)|^{1/4}=(\det H_m/2^5)^{1/4}$ at every minimum, including the root, and $h_\phi(s)=(|\det H_s|/2^5)^{1/4}$ at every saddle; the negative eigenvalue of $\operatorname{Hess}\phi(s)$ is $\hat\lambda_1(s)=\lambda_-(H_s)/2$~\cite[(4.7)]{michel}. Theorem~7.1 of~\cite{michel} applies to $\alpha$ and concerns the matrix $\Upsilon^\alpha$ with rows indexed by the saddles and columns by $\widehat{\mathcal U}^{(0)}_\alpha$,
+\[
+ \Upsilon^\alpha_{s,m}=\pi^{-1/2}|\hat\lambda_1(s)|^{1/2}\Bigl(\frac{h_\phi(m_1(s))}{h_\phi(s)}\delta_{m,m_1(s)}-\frac{h_\phi(m_2(s))}{h_\phi(s)}\delta_{m,m_2(s)}\Bigr).
+\]
+Because the weights are equal across minima and across saddles, and the dimensional factors $2^{-5}$ cancel in the ratio,
+\[
+ \Upsilon^\alpha=\sqrt\varkappa\,B^\top,\qquad
+ \Bigl(\frac{|\hat\lambda_1(s)|}{\pi}\,\frac{h_\phi(m)^2}{h_\phi(s)^2}\Bigr)^{1/2}
+ =\Bigl(\frac{|\lambda_-(H_s)|}{2\pi}\sqrt{\frac{\det H_m}{|\det H_s|}}\Bigr)^{1/2}=\sqrt\varkappa ,
+\]
+where $B\in\R^{20\times30}$ is the incidence matrix of $G$ oriented by $s\mapsto(m_1(s),m_2(s))$: $B_{m,s}=1$ if $m=m_1(s)$, $-1$ if $m=m_2(s)$, and $0$ otherwise. Each minimum lies on three edges and adjacent minima share exactly one, so
+\[
+ \Upsilon^{\alpha,*}\Upsilon^\alpha=\varkappa\,BB^\top=\varkappa\,(3I-A_G)=\varkappa\,\Delta_G .
+\]
+The root column is part of $\Upsilon^\alpha$: the type~II quasimodes of the class combine the non-root wells with the root well, so the full Laplacian $\Delta_G$ appears, not the Laplacian grounded at $\underline m$. Since $G$ is connected, the kernel of $\Delta_G$ is spanned by the constants and the nonzero singular values of $\Upsilon^\alpha$ are $\sqrt{\varkappa\mu_k}$, $k=1,\ldots,19$, which is the number $\#\mathcal U^{(0)}_\alpha=19$ required by the theorem.
+
+\emph{From singular values to eigenvalues.} By~\cite[Theorem~7.1]{michel} the interaction matrix $\mathbf L^\alpha$ has exactly $19$ singular values $\rho_{\alpha,k}(h)=h^{1/2}\zeta_{\alpha,k}(h)e^{-\Delta E/(2h)}$, where $\zeta_{\alpha,k}$ has a classical expansion with leading term $\sqrt{\varkappa\mu_k}$. By~\cite[Theorems~5.8 and~2.8]{michel} the nonzero small eigenvalues of $\Delta_\phi$ are the eigenvalues $\rho_{\alpha,k}(h)^2$ of $\mathbf M^\alpha=\mathbf L^{\alpha,*}\mathbf L^\alpha$, up to a factor $1+O(e^{-c/h})$, and the excluded root class contributes the eigenvalue $0$. Thus the eigenvalues of $\Delta_\phi$ are $h\,\varkappa\mu_k\,e^{-\Delta E/h}(1+O(h))$, and dividing by $h=\varepsilon$ gives the formula for $\lambda_k$. The smallest nonzero root of the characteristic polynomial $\lambda(\lambda-5)^4(\lambda-3)^4(\lambda-2)^5(\lambda^2-6\lambda+4)^3$ of $\Delta_G$ is $\mu_1=3-\sqrt5$, a triple root, which gives \eqref{eq:sixgap}.
+\uses{thm:six-census}%
+\imports{Michel:witten-laplacian}%
+\end{proof}
+
+The rate $\varkappa e^{-\Delta E/\varepsilon}$ is the Eyring--Kramers rate across a single saddle, so Proposition~\ref{prop:six-arrhenius} says that, to leading order, the slow spectrum is that of the symmetric random walk on the dodecahedron that jumps along each edge at this rate. With the saddle coordinates $a=\tfrac12(\sqrt{2\sqrt2-1}+\sqrt2-1)$ and $b=\tfrac12(\sqrt{2\sqrt2-1}-\sqrt2+1)$ of Appendix~\ref{app:six}, the Hessian factorization gives $\det H_m=9$, $|\lambda_-(H_s)|=2-2a$ and
 \[
  |\det H_s|=(2-2a)(2+2b)(12ab)(2a^2-2b^2+2a+2b),
 \]
-whence $\kappa\approx0.0308782$. The dodecahedral Laplacian has characteristic polynomial $\lambda(\lambda-5)^4(\lambda-3)^4(\lambda-2)^5(\lambda^2-6\lambda+4)^3$, whose smallest nonzero root is $3-\sqrt5$. Thus the six-oscillator spectral gap obeys
-\begin{equation}\label{eq:sixgap}
- \lambda_1\sim (3-\sqrt5)\kappa e^{-\Delta E/\varepsilon}.
-\end{equation}
+whence $\varkappa\approx0.0308782$.
 Whereas six oscillators exhibit classical exponential Arrhenius metastability across an energy barrier, ten oscillators produce a polynomial entropic bottleneck across zero-energy arcs.
 
 \section{Conclusion and open problems}\label{sec:open}

@@ -16,6 +16,7 @@ digraph manuscript {
   "lem:slice" [fillcolor="#ffffff", tooltip="absent"];
   "lem:trace" [fillcolor="#ffffff", tooltip="absent"];
   "lem:tube-limit" [fillcolor="#ffffff", tooltip="absent"];
+  "prop:six-arrhenius" [fillcolor="#ffffff", tooltip="absent"];
   "prop:three-torus" [fillcolor="#ffffff", tooltip="absent"];
   "thm:bridge" [fillcolor="#fde8c8", tooltip="fragment"];
   "thm:cap" [fillcolor="#ffffff", tooltip="absent"];
@@ -29,10 +30,12 @@ digraph manuscript {
   "thm:time" [fillcolor="#fde8c8", tooltip="fragment"];
   "Bovier:capacitary-identity" [shape=note, fillcolor="#eeeeee"];
   "Halmos:two-subspaces" [shape=note, fillcolor="#eeeeee"];
+  "Michel:witten-laplacian" [shape=note, fillcolor="#eeeeee"];
   "six-mode-dodecahedron" [shape=note, fillcolor="#eeeeee"];
   "ten-mode-metastability" [shape=note, fillcolor="#eeeeee"];
   "Bovier:capacitary-identity" -> "thm:time" [style=dotted];
   "Halmos:two-subspaces" -> "thm:bridge" [style=dotted];
+  "Michel:witten-laplacian" -> "prop:six-arrhenius" [style=dotted];
   "lem:comparison" -> "thm:general" [style=solid];
   "lem:comparison" -> "thm:markov" [style=solid];
   "lem:comparison" -> "thm:mass" [style=solid];
@@ -70,5 +73,7 @@ digraph manuscript {
   "thm:mass" -> "thm:time" [style=solid];
   "thm:poincare" -> "thm:general-markov" [style=dashed];
   "thm:poincare" -> "thm:general-markov" [style=solid];
+  "thm:six-census" -> "prop:six-arrhenius" [style=dashed];
+  "thm:six-census" -> "prop:six-arrhenius" [style=solid];
   "thm:time" -> "thm:general" [style=dashed];
 }
