@@ -113,3 +113,10 @@ Progress 2026-12-10:
   applied (exponent count in the key idea, no forward references, synchronization paragraph moved
   up, Verification paragraph split out, lineage moved to a Section 2 "Context" paragraph, local
   search claim checked by rerunning it: 1000/1000 starts end at E = -15). Next: Sections 2-6.
+- Sections 2-6 done (a3e7ceb00): thm:bridge is now the order-ten arc theorem (general identity one
+  sentence, citing the companion); eq:wgeneral and eq:opticalresistance removed; thm:cap stated for
+  the valley balls, plateau sets defined in Appendix A beside thm:general-cap; Section 4 and 5
+  openings for the primary reader; RLCT / Wang-Zhu moved to Section 8's metastability paragraph;
+  switching time in physical units (Section 6); README lede = new abstract; boxes removed.
+  `thm:main` coverage stays absent (Tavis, 2026-12-10). Next: Section 7 (merged mechanism theorem
+  with hypothesis-check lemma), Section 8 (switching), order six to statements, open problems.
