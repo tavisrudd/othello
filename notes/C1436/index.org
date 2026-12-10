@@ -105,3 +105,14 @@ source-only and axiom-log modes, README layout.
 Clebsch-series strictness is the goal where feasible; the scoping report flags each infeasible row
 with its narrowest fallback and cost. Toolchain: the latest stable Lean 4 release (not an rc) with
 the matching tagged Mathlib revision.
+
+*** Step 1 delivered (2026-12-09): scoping report
+:PROPERTIES:
+:ID: org:01a25e70-be96-7021-8325-cafa3219237f
+:ADDED: [2026-12-09 Wed 22:32]
+:END:
+[[file:scoping-report.md][scoping-report.md]]: strict series standard feasible for the finite/algebraic core
+only; geometric imports, analytic Hauptmodul and CM steps are research-scale. Options: (1) strict
+Tier 1 core + packaging, ~6-8 agent-weeks; (2) plus strict-feasible Tier 2 and Tier 3 deductions behind
+hypothesis interfaces, ~14-20 agent-weeks, needs a per-row waiver; (3) full strictness, multi-year.
+Toolchain: Lean v4.36.0, Mathlib tag v4.36.0. Stopped for the author's scope decision.
