@@ -82,7 +82,44 @@ links below are framings or possible future tools, ranked by expected value.
 - Record ranks (1.5): the Selmer test's specialization ranks of R_z are 1 to 4, nowhere near the
   record range.
 
+## 7. Working-conjecture mode (per the task owner, 2026-12-09)
+
+Alpöge's unrefereed claims have been reliable on other papers. Treat them as conjectures to
+specialize, then backfill each specialization with a direct proof, or find another route to it.
+Specializations to the pencil, ranked:
+
+1. **Effective Faltings / Mordell (1.4) → the ℚ-lines of each member.**
+   - Specialization: S_h(ℚ) is finite modulo elliptic curves in S_h, and computable.
+   - Concrete target: the lines meeting the base line ℓ₀, which are parametrized by the genus-two
+     curve D_h: y² = f_h(x²) of `sym5-fano-family`. Its Jacobian splits as R_{h²} × (a second
+     elliptic factor).
+   - Backfill: elliptic Chabauty, or Chabauty on the second factor when its rank is 0 or 1, for
+     specific members. It links to `sym5-fano-selmer`, which counts lines fixed by twisted
+     Frobenius over finite fields.
+   - Expected value: medium–high. It is a computation with a definite answer, and it adds
+     arithmetic content the paper lacks.
+2. **Effective Zilber–Pink (1.4) → special families of cubic threefolds.**
+   - Specialization: the intermediate-Jacobian locus contains finitely many maximal special
+     subvarieties, so an enumeration programme is well posed.
+   - Backfill for our case, cheap: H₁ ≅ W₅ ⊗ U with W₅ absolutely irreducible. So the commutant of
+     A₅ in Sp₁₀ is Sp(U) ≅ SL₂, and the A₅-equivariant Siegel locus is a Shimura curve. The pencil
+     fills a component of it, identified with X₀(3) in gate 4. This makes "the pencil is a maximal
+     special curve of its type" a short theorem for the paper.
+   - Larger programme: run the Wei–Yu groups through the same commutant test to list every
+     positive-dimensional special family of group-symmetric cubic threefolds. PSL₂(11), with
+     absolutely irreducible 5-dimensional representations over ℚ(√−11), gives only a point.
+3. **Effective Zilber–Pink / Masser–Zannier style, on Theorem P's torsion multisection.**
+   - The ρ-line is a torsion multisection of the universal J^{(2)}. If the Selmer test's universal
+     section P_univ ∈ R(ℚ(h)) exists, unlikely-intersection results constrain where P_univ is
+     torsion.
+   - Backfill target: find P_univ (the generic Mordell–Weil group of the K3 surface R over ℚ(h)).
+     This is the same next step as in selmer-test.md.
+4. **ERH (1.4).** Would only let the class-group certificates skip `bnfcertify`. A speed-up, not a
+   new result.
+
 ## Next
 
-Only item 1 is worth acting on now, as one paragraph of framing in the paper. Item 2 becomes
-actionable if Alpöge's proofs appear. Discovery track: no entry. Everything here was looked for.
+Act now on item 1 of §1, as one paragraph of framing in the paper, and on §7 item 2's cheap
+backfill as a proposition. The best new direction is §7 item 1 (ℚ-lines through D_h). It is
+backfillable member by member and needs a new card. Discovery track: no entry. Everything here was
+looked for.
