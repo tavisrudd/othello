@@ -238,3 +238,21 @@ confirms) the series coda.
 - NOT done (needs Tavis's go-ahead): =materialize= into ~/src/math-papers/icosahedral-cubic-pencil,
   mirror gate replay, lightweight tag, papers/summary authority update (row + abstract), and the
   C1420 series-map pass in Papers I–V.
+
+*** Export 2026-12-09 (Tavis: "do it")
+:PROPERTIES:
+:ID: org:01a25e03-838b-7678-b18a-d9d7f81e0c5e
+:ADDED: [2026-12-09 Wed 20:33]
+:END:
+- Mirror materialized at ~/src/math-papers/icosahedral-cubic-pencil from authority c5b9f0911
+  (content_sha256 b54e2cf8a2c61da2ad64d306d7df7b7a6585aefd5194f261d524d201ffca9755); git init on
+  main, initial commit 22cdc9f; forward commit force-tracking the three PARI .out certificates (the
+  exporter-generated .gitignore ignores *.out, which dropped them); =verify= OK (46 tracked files).
+- Mirror release gate =make check= exit 0 on a clean tree, tree clean afterwards, tracked PDF equal to
+  the authority byte for byte. Lightweight tag v0.1.0 on the mirror HEAD.
+- Summary: authority de80b4996 (row, map node IP, ABSTRACTS entry; no novelty sentence since the paper
+  has no ledger); math-papers-summary mirror 4d08b2a (copied after checking the mirror equalled the
+  previous authority).
+- Tavis's: push, GitHub release, Zenodo deposit; then add the concept-DOI badge line to the README.
+- Tooling issue to raise: the exporter's generated .gitignore ignores *.out, so any paper whose
+  certificates are .out files loses them on materialize unless force-added in the mirror.
