@@ -10,6 +10,14 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 [[lean_lib]]
 name = "IcosahedralCubicPencil"
 roots = [
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.ProjectiveLineFive",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.TriangleSignCertificate",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PencilForms",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PfaffianMap",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.SpecialFibres",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.KleinReductionEleven",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.CentralCharacterPfaffian",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.AffineFixedPointTorsor",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 
