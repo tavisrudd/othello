@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1428
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1422 recent-advances connections, sec 7 (Alpoge claims as working conjectures, user request 2026-12-09)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+:ID: org:01a25d87-401d-7401-9a2d-0eaa7c2fc638
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+#+title: C1428 — Universal section of the K3 elliptic surface R_{h^2} over Q(h): generic Mordell-Weil and the Theorem P torsor as a descent image
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25d87-401d-7401-9a2d-0ea9a1d04f29
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+
+Open question from notes/C1422/selmer-test.md: the Theorem P torsor class xi_h of every tested
+rational member is a descent class delta(P) of a rational point of R_{h^2}, and specialization ranks
+are 1-4.  Is xi = delta(P_univ) for a universal section P_univ in R(Q(h))?  R_{h^2} is the twist by
+d = h^2 - 5 of a rational elliptic surface, hence a K3 elliptic surface over the h-line.  Relevance:
+Zilber-Pink / Masser-Zannier for the torsion multisection (notes/C1422/recent-advances-connections.md
+sec 7 item 3); a positive answer constructs rational points on R_z from Pfaffian geometry.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25d87-401d-7401-9a2d-0ea872320312
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+
+- Allowed paths: =notes/C1428/=.
+- Acceptance: generic Mordell-Weil lattice of R over Q-bar(h) and over Q(h) (rank via Shioda-Tate
+  from the singular fibres, explicit generators), and a decided answer to whether some section P has
+  phi-hat^{-1}(P) equal to the rho-trisection of Theorem A; exact certificates.
+
+* TODO Universal section of the K3 elliptic surface R_{h^2} over Q(h): generic Mordell-Weil and the Theorem P torsor as a descent image
+:PROPERTIES:
+:ID: org:01a25d87-401d-7401-9a2d-0ea7c96ca017
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+
+1. Singular fibres of R over the h-line, Picard number bound, Shioda-Tate rank bound.
+2. Search sections (x polynomial in h of degree <= 4, y degree <= 6) guided by specializations;
+   certify generators and the Mordell-Weil lattice.
+3. Compute delta(P) generically and compare with the rho-cubic; decide.
+Stop on a decided answer or a proved obstruction.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

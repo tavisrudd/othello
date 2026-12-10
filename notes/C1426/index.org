@@ -1,0 +1,64 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1426
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1422 recent-advances connections, sec 7 (Alpoge claims as working conjectures, user request 2026-12-09)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+:ID: org:01a25d87-3f47-7650-a1ea-8bfc6ff24c6f
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 18:18]
+  Agent: opus-5.5-medium
+  Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+:END:
+#+title: C1426 — Rational lines on the A5 pencil members: D_h(Q) via the elliptic quotients (effective-Faltings specialization, backfilled)
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25d87-3f47-7650-a1ea-8bfb29e7f8a1
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+
+Specialization of Alpoge's claimed effective Faltings/Mordell (notes/recent-advances-in-math.org
+item 1.4; working-conjecture mode, notes/C1422/recent-advances-connections.md sec 7 item 1), to be
+backfilled by direct proof.  Every member X_h of the A5 pencil contains the base line l0; the lines
+meeting l0 are parametrized by the genus-two curve D_h: y^2 = f_h(x^2) of `sym5-fano-family`
+(sec:cycles, citing Rudd sec 2.3), with quotients R_{h^2} (via (x,y) -> (x^2,y)) and a second elliptic
+curve E'_h (via (x,y) -> (x^2, xy)).  If E'_h(Q) or R_{h^2}(Q) has rank 0, D_h(Q) is finite and
+determined by torsion preimages; otherwise use elliptic Chabauty / Mordell-Weil sieve or record as
+open.  Selmer test ranks of R_z: notes/C1422/selmer-test.md.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25d87-3f47-7650-a1ea-8bfaf61078d2
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+
+- Allowed paths: =notes/C1426/=.  No manuscript edits.
+- Acceptance: for every rational h = a/b with 1 <= a, b <= B (B fixed in the report, at least 7),
+  either D_h(Q) provably determined (with method) or listed as open with the obstruction (ranks);
+  the resulting Q-lines of X_h meeting l0 listed with their A5-orbit structure; exact certificates
+  per notes/research-reproducibility-conventions.md (replay command, SHA-256, independent check).
+
+* TODO Rational lines on the A5 pencil members: D_h(Q) via the elliptic quotients (effective-Faltings specialization, backfilled)
+:PROPERTIES:
+:ID: org:01a25d87-3f47-7650-a1ea-8bf908788584
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+
+1. Extract f_h and the explicit maps D_h -> R_{h^2}, D_h -> E'_h from `sym5-fano-family` and its
+   verification files; certify j(E'_h) and the isogeny class of E'_h over Q(h).
+2. Per member: ranks of R_{h^2} and E'_h (PARI ellrank, record GRH-conditional upper bounds as such),
+   D_h(Q) by the rank-0 quotient when available, else elliptic Chabauty or open.
+3. Translate points of D_h(Q) to Q-lines of X_h; count A5-orbits; compare with the twisted-Frobenius
+   line counts of `sym5-fano-selmer` where applicable.
+Stop when the table over the stated box is complete and certified.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

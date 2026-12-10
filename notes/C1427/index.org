@@ -1,0 +1,68 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1427
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1422 recent-advances connections, sec 7 (Alpoge claims as working conjectures, user request 2026-12-09)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+:ID: org:01a25d87-3fbb-73fa-b650-1352816c59eb
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 18:18]
+  Agent: opus-5.5-medium
+  Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+:END:
+#+title: C1427 — Special families of cubic threefolds: the A5 pencil as the A5-equivariant Shimura curve, and the commutant test over the Wei-Yu groups (effective Zilber-Pink specialization)
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25d87-3fbb-73fa-b650-1351efa7a1ac
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+
+Specialization of Alpoge's claimed effective Zilber-Pink for mixed Shimura varieties
+(notes/recent-advances-in-math.org item 1.4; notes/C1422/recent-advances-connections.md sec 7 item 2).
+Backfill for the A5 pencil: H_1(J, Q) = W5 (x) U with W5 absolutely irreducible, so the commutant of A5
+in Sp_10 is Sp(U) = SL2 and the A5-equivariant Siegel locus is a Shimura curve; the pencil fills a
+component (identified with X0(3) in notes/C1422/gate4.md sec 2; Hartlieb Prop 5.7 has specialness).
+Programme: run the groups acting on smooth cubic threefolds (Wei-Yu, notes/C1422/gate4-lit.md Q5)
+through the same commutant test to list every positive-dimensional special family of group-symmetric
+cubic threefolds.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25d87-3fbb-73fa-b650-13505fe375b6
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+
+- Allowed paths: =notes/C1427/=.  No manuscript edits (a proposition for the C1422 paper is drafted
+  in the report only).
+- Acceptance: (a) a proof that the A5-equivariant ppav locus (type W5 (x) U, principal polarization)
+  is one-dimensional, that the pencil's period map lands in it and is dominant onto a component, with
+  the integral structure (six-axis lattice, golden sheet) pinned; (b) a table over the Wei-Yu groups
+  and their subgroups G with a G-action on a smooth cubic threefold: character of G on H^{2,1}, the
+  commutant of G in Sp_10(R), dimension of the G-equivariant Shimura locus, and whether the G-cubics
+  fill it; exact group-character certificates.
+
+* TODO Special families of cubic threefolds: the A5 pencil as the A5-equivariant Shimura curve, and the commutant test over the Wei-Yu groups (effective Zilber-Pink specialization)
+:PROPERTIES:
+:ID: org:01a25d87-3fbb-73fa-b650-134ff1b6d16d
+:ADDED: [2026-12-09 Wed 18:17]
+:END:
+
+1. Prove (a): commutant computation, Shimura datum, dimension; compare with the pencil (degree of
+   the map X0(3)-component <- pencil line).
+2. For (b): list G (Wei-Yu maximal groups and subgroups acting faithfully), compute the H^{2,1}
+   character from the Jacobian ring (Griffiths residues), the commutant type (unitary/symplectic/
+   orthogonal factors), and the Shimura dimension; compare with the dimension of the family of
+   G-invariant cubics.
+3. Flag every G where dim(Shimura locus) = dim(G-cubic family) > 0: these are special families.
+Stop when the table is complete and the A5 case is a written proposition.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
