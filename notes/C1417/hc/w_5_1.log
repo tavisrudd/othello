@@ -1,0 +1,347 @@
+┌ Info: solving
+│   P = 5
+│   DIM = 1
+│   SEED = 1417
+│   nvars = 24
+└   neqs = 24
+┌ Info: progress
+│   npaths = 20000
+│   nfinite = 14254
+│   length(keep) = 29
+└   nsing_on_X = 7733
+┌ Info: progress
+│   npaths = 40000
+│   nfinite = 28555
+│   length(keep) = 58
+└   nsing_on_X = 15362
+┌ Info: progress
+│   npaths = 60000
+│   nfinite = 42689
+│   length(keep) = 83
+└   nsing_on_X = 23032
+┌ Info: progress
+│   npaths = 80000
+│   nfinite = 56931
+│   length(keep) = 113
+└   nsing_on_X = 30766
+┌ Info: progress
+│   npaths = 100000
+│   nfinite = 71301
+│   length(keep) = 145
+└   nsing_on_X = 38509
+┌ Info: progress
+│   npaths = 120000
+│   nfinite = 85557
+│   length(keep) = 174
+└   nsing_on_X = 46176
+┌ Info: progress
+│   npaths = 140000
+│   nfinite = 99899
+│   length(keep) = 212
+└   nsing_on_X = 53893
+┌ Info: progress
+│   npaths = 160000
+│   nfinite = 114148
+│   length(keep) = 240
+└   nsing_on_X = 61581
+┌ Info: progress
+│   npaths = 180000
+│   nfinite = 128475
+│   length(keep) = 270
+└   nsing_on_X = 69214
+┌ Info: progress
+│   npaths = 200000
+│   nfinite = 142784
+│   length(keep) = 306
+└   nsing_on_X = 76792
+┌ Info: progress
+│   npaths = 220000
+│   nfinite = 157103
+│   length(keep) = 337
+└   nsing_on_X = 84523
+┌ Info: progress
+│   npaths = 240000
+│   nfinite = 171236
+│   length(keep) = 360
+└   nsing_on_X = 92101
+┌ Info: progress
+│   npaths = 260000
+│   nfinite = 185490
+│   length(keep) = 383
+└   nsing_on_X = 99752
+┌ Info: progress
+│   npaths = 280000
+│   nfinite = 199658
+│   length(keep) = 417
+└   nsing_on_X = 107375
+┌ Info: progress
+│   npaths = 300000
+│   nfinite = 213819
+│   length(keep) = 457
+└   nsing_on_X = 115011
+┌ Info: progress
+│   npaths = 320000
+│   nfinite = 228108
+│   length(keep) = 488
+└   nsing_on_X = 122767
+┌ Info: progress
+│   npaths = 340000
+│   nfinite = 242443
+│   length(keep) = 519
+└   nsing_on_X = 130395
+┌ Info: progress
+│   npaths = 360000
+│   nfinite = 256692
+│   length(keep) = 547
+└   nsing_on_X = 138053
+┌ Info: progress
+│   npaths = 380000
+│   nfinite = 270916
+│   length(keep) = 568
+└   nsing_on_X = 145648
+┌ Info: progress
+│   npaths = 400000
+│   nfinite = 285159
+│   length(keep) = 599
+└   nsing_on_X = 153419
+┌ Info: progress
+│   npaths = 420000
+│   nfinite = 299439
+│   length(keep) = 625
+└   nsing_on_X = 161036
+┌ Info: progress
+│   npaths = 440000
+│   nfinite = 313761
+│   length(keep) = 647
+└   nsing_on_X = 168557
+┌ Info: progress
+│   npaths = 460000
+│   nfinite = 328047
+│   length(keep) = 680
+└   nsing_on_X = 176255
+┌ Info: progress
+│   npaths = 480000
+│   nfinite = 342334
+│   length(keep) = 710
+└   nsing_on_X = 183855
+┌ Info: progress
+│   npaths = 500000
+│   nfinite = 356591
+│   length(keep) = 743
+└   nsing_on_X = 191504
+┌ Info: progress
+│   npaths = 520000
+│   nfinite = 370870
+│   length(keep) = 762
+└   nsing_on_X = 199104
+┌ Info: progress
+│   npaths = 540000
+│   nfinite = 385113
+│   length(keep) = 786
+└   nsing_on_X = 206756
+┌ Info: progress
+│   npaths = 560000
+│   nfinite = 399321
+│   length(keep) = 810
+└   nsing_on_X = 214371
+┌ Info: progress
+│   npaths = 580000
+│   nfinite = 413629
+│   length(keep) = 851
+└   nsing_on_X = 222087
+┌ Info: progress
+│   npaths = 600000
+│   nfinite = 427914
+│   length(keep) = 883
+└   nsing_on_X = 229790
+┌ Info: progress
+│   npaths = 620000
+│   nfinite = 442202
+│   length(keep) = 909
+└   nsing_on_X = 237479
+┌ Info: progress
+│   npaths = 640000
+│   nfinite = 456412
+│   length(keep) = 935
+└   nsing_on_X = 245107
+┌ Info: progress
+│   npaths = 660000
+│   nfinite = 470681
+│   length(keep) = 961
+└   nsing_on_X = 252816
+┌ Info: progress
+│   npaths = 680000
+│   nfinite = 484995
+│   length(keep) = 981
+└   nsing_on_X = 260498
+┌ Info: progress
+│   npaths = 700000
+│   nfinite = 499167
+│   length(keep) = 1024
+└   nsing_on_X = 267964
+┌ Info: progress
+│   npaths = 720000
+│   nfinite = 513422
+│   length(keep) = 1046
+└   nsing_on_X = 275636
+┌ Info: progress
+│   npaths = 740000
+│   nfinite = 527745
+│   length(keep) = 1075
+└   nsing_on_X = 283351
+┌ Info: progress
+│   npaths = 760000
+│   nfinite = 542030
+│   length(keep) = 1099
+└   nsing_on_X = 291028
+┌ Info: progress
+│   npaths = 780000
+│   nfinite = 556404
+│   length(keep) = 1128
+└   nsing_on_X = 298808
+┌ Info: progress
+│   npaths = 800000
+│   nfinite = 570671
+│   length(keep) = 1157
+└   nsing_on_X = 306476
+┌ Info: progress
+│   npaths = 820000
+│   nfinite = 585006
+│   length(keep) = 1180
+└   nsing_on_X = 314138
+┌ Info: progress
+│   npaths = 840000
+│   nfinite = 599431
+│   length(keep) = 1215
+└   nsing_on_X = 321885
+┌ Info: progress
+│   npaths = 860000
+│   nfinite = 613731
+│   length(keep) = 1250
+└   nsing_on_X = 329442
+┌ Info: progress
+│   npaths = 880000
+│   nfinite = 627987
+│   length(keep) = 1276
+└   nsing_on_X = 337048
+┌ Info: progress
+│   npaths = 900000
+│   nfinite = 642265
+│   length(keep) = 1296
+└   nsing_on_X = 344757
+┌ Info: progress
+│   npaths = 920000
+│   nfinite = 656468
+│   length(keep) = 1330
+└   nsing_on_X = 352463
+┌ Info: progress
+│   npaths = 940000
+│   nfinite = 670666
+│   length(keep) = 1353
+└   nsing_on_X = 360096
+┌ Info: progress
+│   npaths = 960000
+│   nfinite = 684866
+│   length(keep) = 1383
+└   nsing_on_X = 367694
+┌ Info: progress
+│   npaths = 980000
+│   nfinite = 699049
+│   length(keep) = 1409
+└   nsing_on_X = 375275
+┌ Info: progress
+│   npaths = 1000000
+│   nfinite = 713263
+│   length(keep) = 1437
+└   nsing_on_X = 382773
+┌ Info: progress
+│   npaths = 1020000
+│   nfinite = 727623
+│   length(keep) = 1478
+└   nsing_on_X = 390535
+┌ Info: progress
+│   npaths = 1040000
+│   nfinite = 741852
+│   length(keep) = 1515
+└   nsing_on_X = 398137
+┌ Info: progress
+│   npaths = 1060000
+│   nfinite = 756113
+│   length(keep) = 1541
+└   nsing_on_X = 405759
+┌ Info: progress
+│   npaths = 1080000
+│   nfinite = 770361
+│   length(keep) = 1566
+└   nsing_on_X = 413374
+┌ Info: progress
+│   npaths = 1100000
+│   nfinite = 784540
+│   length(keep) = 1593
+└   nsing_on_X = 421019
+┌ Info: progress
+│   npaths = 1120000
+│   nfinite = 798821
+│   length(keep) = 1614
+└   nsing_on_X = 428798
+┌ Info: progress
+│   npaths = 1140000
+│   nfinite = 813097
+│   length(keep) = 1643
+└   nsing_on_X = 436553
+┌ Info: progress
+│   npaths = 1160000
+│   nfinite = 827315
+│   length(keep) = 1675
+└   nsing_on_X = 444245
+┌ Info: progress
+│   npaths = 1180000
+│   nfinite = 841620
+│   length(keep) = 1712
+└   nsing_on_X = 451955
+┌ Info: progress
+│   npaths = 1200000
+│   nfinite = 855882
+│   length(keep) = 1738
+└   nsing_on_X = 459545
+┌ Info: progress
+│   npaths = 1220000
+│   nfinite = 870160
+│   length(keep) = 1769
+└   nsing_on_X = 467153
+┌ Info: progress
+│   npaths = 1240000
+│   nfinite = 884460
+│   length(keep) = 1792
+└   nsing_on_X = 474789
+┌ Info: progress
+│   npaths = 1260000
+│   nfinite = 898647
+│   length(keep) = 1812
+└   nsing_on_X = 482518
+┌ Info: progress
+│   npaths = 1280000
+│   nfinite = 912943
+│   length(keep) = 1844
+└   nsing_on_X = 490184
+┌ Info: progress
+│   npaths = 1300000
+│   nfinite = 927189
+│   length(keep) = 1879
+└   nsing_on_X = 497805
+┌ Info: progress
+│   npaths = 1320000
+│   nfinite = 941481
+│   length(keep) = 1904
+└   nsing_on_X = 505518
+┌ Info: progress
+│   npaths = 1340000
+│   nfinite = 955686
+│   length(keep) = 1929
+└   nsing_on_X = 513173
+┌ Info: progress
+│   npaths = 1352078
+│   nfinite = 964287
+│   length(keep) = 1950
+└   nsing_on_X = 517787
+P=5 DIM=1 paths=1352078 finite=964287 kept=1950 singular_on_X=517787 unique=1950
