@@ -120,3 +120,9 @@ Progress 2026-12-10:
   switching time in physical units (Section 6); README lede = new abstract; boxes removed.
   `thm:main` coverage stays absent (Tavis, 2026-12-10). Next: Section 7 (merged mechanism theorem
   with hypothesis-check lemma), Section 8 (switching), order six to statements, open problems.
+- Section 7/8 merge done (5f96414a8, fixes 9e431c5c5): Section 7 "Local mixing and switching"
+  (ten oscillators; thm:markov includes the conditioned start); Section 8 "The mechanism" with one
+  thm:general (items 1-4; thm:general-markov and cor:conditioned-start retired), lem:ten-check, cube
+  example; single proof of thm:general at the end of Appendix A (Steps 1-14), prop:three-torus after
+  it. Independent check `merge-check.md`: correct with minor issues, all fixed. Next: order six to
+  statements (Section 9), open problems (Section 10), new figure, then a fresh cold read.
