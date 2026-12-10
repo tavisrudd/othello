@@ -92,3 +92,18 @@ Order of work:
    the chain curve.
 4. Fresh cold read against the brief; release only after Tavis's sign-off.
 
+Progress 2026-12-10:
+- Audience made explicit for every reviewer at the top of `paper-brief.md` ("The paper is written for
+  Steven Strogatz"); voice reference `strogatz-voice.md` (seven of his papers read; the sync-basin
+  paper unreachable). Read it before any front-matter or section-opening rewrite.
+- Order item 1, major 2 done: `thm:general-cap` (Appendix A, after `lem:tube-limit`) proves the
+  capacity limit once for every family of plateau sets, with a full upper-bound test function and a
+  summed lower bound; `thm:cap`, `thm:general` Step 4, `lem:general-cyl`(iii) and `lem:profile` now
+  cite it; the three "same argument / word for word" proofs are gone; "Arcs and tubes" paragraph
+  proves that distinct arcs meet only at endpoints; δ₁ is defined in `thm:general` and (R3) is
+  δ₀ ≤ δ₁. Independent check: `general-cap-check.md`.
+- Order item 1, major 4 done (trusted-execution option): Appendix B and C and `evidence.json` say
+  that the boundary Jacobian ranks and obstructions, the orbit points and the Hessian characteristic
+  polynomials are trusted SymPy executions with no replay; only G(10,2) and the rational subset are
+  replayed. A replay of the three remains possible (would be an Ergodis-first computation).
+
