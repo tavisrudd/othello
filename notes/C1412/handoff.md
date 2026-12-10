@@ -74,3 +74,21 @@ lane `clebsch`). The junction quartic is not the Igusa quartic (different member
 pencil, C1422 transfer study).
 
 Resume with: `go C1412 conference-networks deferred round 4 (literature, structure, notation)`
+
+## Round 5 (from 2026-12-10): the spine rewrite
+
+Governing documents, read first: `paper-brief.md` (audience, core rule, standing decisions),
+`spine-plan.md` revision 2 (adopted spine), `off-spine-holding.md` (what leaves), referee report 7
+(`cold-referee-report-7.md`). Round 4 items 1–9 are done (see above); report-7 major 3 (choice of
+constants) is done (1afccf91b).
+
+Order of work:
+1. Correctness: report-7 major 2 (capacity limit proved once in general form, inside the merged
+   mechanism theorem), major 4 (order-six trust labels: trusted SymPy executions or a replay).
+2. Rewrite section by section along the spine, gates green and committed after each: abstract
+   (~200 words) and introduction (Main Theorem for ten oscillators, valleys = cylinders); Sections
+   2–6; merged mechanism theorem with hypothesis-check lemma; order six to statements; open problems.
+3. New figure (phasors of a binary and a mid-arc state; junction cartoon); simulation panel against
+   the chain curve.
+4. Fresh cold read against the brief; release only after Tavis's sign-off.
+
