@@ -19,6 +19,11 @@ round-6 fixes came from report 6's own suggestions and were not re-read cold.
 before the next release):**
 1. Γ-convergence / Kramers–Smoluchowski literature (Peletier–Savaré–Veneroni, Arnrich et al.,
    Herrmann–Niethammer, Evans–Tabrizian, Seo–Tabrizian), dumbbell domains, a survey reference.
+   Done 2026-12-10 (`literature-round7.md`): Landim survey, a PDE-predecessor sentence and a soft
+   dumbbell sentence in Related work; nine bibitems. Open for Tavis: the report recommends adding
+   Peletier–Savaré–Veneroni to the `thm:markov` ledger framework wording and Jimbo–Morita to the
+   `thm:time` prior-work wording (ledger rows are Tavis's decision; not applied). Jimbo–Morita is
+   cited without pages (Crossref and the secondary disagree).
 2. Move the proof of `thm:general-markov` to Appendix A; state `thm:markov` first; one δ₀.
    Done 2026-12-10: `thm:markov` stated first, then `thm:general-markov`, whose proof is now the last
    part of Appendix A (`\proves`); δ₀ is fixed once in the Appendix A standing conventions (the
