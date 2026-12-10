@@ -379,10 +379,10 @@
       "coverage": "absent",
       "declarations": [],
       "objects": "Sheared junction cylinders around the vertices of the graph of thm:general.",
-      "hypotheses": "Hypotheses of thm:general; delta_f small enough that the cylinders are pairwise disjoint; 0 < delta <= delta_0.",
+      "hypotheses": "Hypotheses of thm:general; delta_0, delta_f chosen as in the choice of constants of Appendix A (which makes the cylinders pairwise disjoint); 0 < delta <= delta_0.",
       "conclusion": "(i) cylinders are plateau sets (P1)-(P2); (ii) cylinder and total masses scale as eps^{f/2+d/4} with limits m_i e^{-V(i)} and Z_0; (iii) capacity limit eps^{-(N+1)/2} C -> sum g_{e,delta,V}(b_i - b_j)^2; (iv) conductance bounds and g_{e,delta,V} - g_{e,V} = O(delta^d).",
       "cautions": "Absent from Lean. Item (iii) transfers the plateau-set proof of thm:cap with N - 1 transverse coordinates by reference.",
-      "statement_digest": "2c427b7b83ae444d64610d7113d1eaaa2c8395af97f34ca21d0b7bc7fc1d5919"
+      "statement_digest": "2624e144943553daa93bd2c742bc7b85bf8b224860917860d8966af39a091797"
     }
   ],
   "machinery": [
