@@ -12,7 +12,7 @@ The equivariant skew matrices are written down once in the binary model of the i
 
 ## Earlier work
 
-Ballard, Duncan and Zhang stated the Pfaffian property of the smooth members as expected. Tschinkel and Zhang proved it for the Klein, Segre and six-nodal cubics under larger groups. Hartlieb proved that the intermediate Jacobians are isogenous to fifth powers of elliptic curves and lie on a special curve. The complex multiplication of the Fermat and Klein Jacobians is due to Roulleau, van Geemen and Yamauchi, and Adler.
+Ballard, Duncan and Zhang stated the Pfaffian property of the smooth members as expected. Tschinkel and Zhang proved it for the Klein, Segre and six-nodal cubics under larger groups; restricted to the binary icosahedral group, their decomposition for the Schur cover of S₅ already gives the two-dimensional space of equivariant matrices, with the Segre and six-nodal presentations as a basis. New here are the Pfaffian map and its branch locus, the presentations of every other member, the classification for smooth members, and the torsor theorem. Hartlieb proved that the intermediate Jacobians are isogenous to fifth powers of elliptic curves and lie on a special curve. The complex multiplication of the Fermat and Klein Jacobians is in Roulleau and in van Geemen and Yamauchi.
 
 ## Verification
 
