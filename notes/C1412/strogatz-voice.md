@@ -5,6 +5,11 @@ key-idea paragraph) and section openings of `papers/conference-noise-metastabili
 actual prose of Strogatz and his rigorous-synchronization coauthors. Every quotation below was
 copied from the extracted text of the paper named; page numbers are the arXiv/journal page.
 
+Use: principles, not phrases. `paper-brief.md` ("Appeal to him, do not ape him") governs; where a
+recommendation below conflicts with it or with `papers/style-guide.md` (theorem placement, words of
+feeling), those win. The Gibbs-measure gloss in Section 5 uses another normalization; the paper's is
+proportional to exp(-U/ε-V).
+
 ## 1. Sources actually read
 
 | Paper                                                                                                                                       | Key / source                                                         | Parts read                                                                       |

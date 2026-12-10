@@ -19,6 +19,13 @@ and why it is true, in his language, without wading through metastability machin
   request, not of the paper, unless it fixes a gap in a proof. Report it as "belongs in an appendix".
 - The voice reference for the primary reader is `notes/C1412/strogatz-voice.md` (how his own best
   papers are written), together with the v0.2.0 release text.
+- **Appeal to him, do not ape him** (Tavis, 2026-12-10). Borrow his principles: phenomenon
+  first, a named expectation that fails, a picture, numbers instead of adjectives, a plain line
+  between what is proved and what is believed. Do not borrow his signature phrases ("razor's edge",
+  "trusting intuition here can be dangerous", "mysteries abound", "much remains to be learned"),
+  his openings with a myth or an anecdote, or his words of feeling ("sadly", "remarkably"). Where his
+  habits conflict with `papers/style-guide.md`, the style guide wins: the precise Main Theorem stays
+  in the introduction, and the paper does not call its own results surprising.
 
 ## Decisions
 
