@@ -39,9 +39,9 @@ S = cplx(DIM, nr); s0 = cplx(DIM)
 slice = S * a - s0
 R = cplx(2nr - DIM, length(E))
 sq = R * E
-F = System([slice; sq]; variables = [a; b])
+F = System([slice; sq]; variables = [a; b], variable_groups = [a, b])
 @info "solving" P DIM SEED nvars = 2nr neqs = length(F)
-res = solve(F; variable_groups = [a, b], show_progress = false, seed = UInt32(SEED))
+res = solve(F; start_system = :total_degree, show_progress = false, seed = UInt32(SEED))
 sols = solutions(res; only_nonsingular = false)
 Ef = System(E; variables = [a; b])
 keep = [s for s in sols if norm(Ef(s), Inf) < 1e-8 && all(isfinite, s)]
