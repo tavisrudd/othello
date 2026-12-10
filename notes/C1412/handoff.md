@@ -20,6 +20,10 @@ before the next release):**
 1. Γ-convergence / Kramers–Smoluchowski literature (Peletier–Savaré–Veneroni, Arnrich et al.,
    Herrmann–Niethammer, Evans–Tabrizian, Seo–Tabrizian), dumbbell domains, a survey reference.
 2. Move the proof of `thm:general-markov` to Appendix A; state `thm:markov` first; one δ₀.
+   Done 2026-12-10: `thm:markov` stated first, then `thm:general-markov`, whose proof is now the last
+   part of Appendix A (`\proves`); δ₀ is fixed once in the Appendix A standing conventions (the
+   halving and `δ₀ ≤ ¼ min L_e` moved there) and both Markov theorems refer to `thm:poincare`'s δ₀.
+   Claim rows of both re-reviewed (unchanged text), digests refreshed.
 3. Three-torus example as a complete statement with explicit constants (∫e^{-q} = Γ(1/4)³/2).
 4. Soft-topology statement (expected time outside valleys → 0).
 5. Error bars for figure panels (b)–(c); Rust version for the simulation data.
@@ -37,6 +41,7 @@ before the next release):**
    online 2023 (not yet applied). AGZV vol. II supplied by Tavis 2026-12-10 (cache key
    `ISBN:0817631852`); read in `notes/C1412/agzv-read.md`. Watanabe 2009: not obtainable (Tavis,
    2026-12-10); stays cited, if at all, through Lin; closed as not needed.
+   Done 2026-12-10: AGZV Thm 7.6 cited beside Lin at the RLCT sentence; LMS year fixed (b3af6be54).
 
 **Cross-lane context from this session.** The ten oscillators are classically the ten nodes of the
 Segre cubic, a member of the A₅ cubic pencil (see `papers/summary/THREADS.md`, cards C1421/C1422 in
