@@ -206,3 +206,15 @@ Follow-up cards (all clebsch lane)
 Next on this card: cold read 2 (fresh fable reader, style guide first, journal report), then the
 first-release item-by-item style-guide check, ej+tt closeout with mystery ledger, and (after Tavis
 confirms) the series coda.
+
+*** Decision 2026-12-09 (Tavis): Clebsch Paper VI confirmed
+:PROPERTIES:
+:ID: org:01a25de3-520a-7565-96e3-4cbac07f28d5
+:ADDED: [2026-12-09 Wed 19:58]
+:END:
+- =icosahedral-cubic-pencil= is Paper VI, the capstone of "Clebsch: Rigidity from Sparse Shadows";
+  =chordal-conference-reconstruction= stays Paper V.
+- Poem line VI (Tavis chose option 1): "in one line of forms, every shadow comes to rest."
+  Line V's final full stop becomes a semicolon.
+- The series coda goes into this paper after cold read 2 clears; the series-list edits in Papers
+  I-V run in C1420's joint series-map pass.

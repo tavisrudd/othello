@@ -85,3 +85,11 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
 reconstruction stays V), pending Tavis's confirmation and a passing cold read 2. If confirmed, the
 joint series-map pass adds item VI to every paper's coda and README series list ("five-paper" ->
 "six-paper") and the poem line VI; see notes/C1422/index.org, "Series framing".
+
+*** Decision 2026-12-09 (Tavis): Paper VI confirmed
+:PROPERTIES:
+:ID: org:01a25de3-5223-7021-893f-89f1a39a960d
+:ADDED: [2026-12-09 Wed 19:58]
+:END:
+=icosahedral-cubic-pencil= is Clebsch Paper VI; poem line VI: "in one line of forms, every shadow
+comes to rest." (line V ends with a semicolon). The joint series-map pass adds VI everywhere.
