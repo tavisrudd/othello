@@ -10,6 +10,18 @@ The source-only mode checks the Lean sources, the claim map and the expected
 axiom list against each other and against the manuscript.  The axiom-log mode
 additionally parses the captured standard output of the axiom-audit module and
 requires it to equal the expected axiom list exactly.
+
+Two kinds of manuscript statement have no semantic label of their own:
+
+* The starred introduction theorems (`theoremA`, `theoremB`, `theoremC`) are
+  restatements.  The claim map records them as `starred_aliases`, and the
+  checker requires that record to equal the labels cited by `\\ref` in each
+  starred heading, and every cited label to be a numbered environment.
+* Mathematical assertions in running prose are recorded as `prose_claims` rows.
+  Each row carries a verbatim manuscript passage as its anchor.  The anchor must
+  occur exactly once in the manuscript, after comments are removed and
+  whitespace is normalized, and its digest must match the recorded one, so the
+  check fails as soon as the passage is edited or removed.
 """
 
 from __future__ import annotations

@@ -28,8 +28,6 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.InvariantCubicCertificate",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.InvariantCubicForms",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PfaffianPresentationFormula",
-  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.TransvectantEquivarianceEntries",
-  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.TransvectantEquivariance",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PresentationCharacteristic",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]

@@ -93,7 +93,7 @@ commutative ring; statements about the Pfaffian map are over a field in which
   `Pf(aN₀ + bN_∞)`, and the characteristic-`p` instance (`p ≥ 7`, algebraically
   closed) are separate terminals.
 * The chordal presentation: `5N₀ + N_∞ = 4Q₁`, `3 Pf(Q₁) = -2(5s + 3√5 c)`, and
-  `g · Q₁ = (det g)⁷ Q₁` for every `2 × 2` matrix `g`; the symmetry
+  `Q₁` is fixed by the two generators of the binary icosahedral group; the symmetry
   `(ρ, t) ↦ (-ρ, -t)`; and the Fricke involution `t ↦ 1/(3t)` does not preserve
   the branch values.
 * Theorem `thm:pfaffian`, items (2) and (3).  Integral Bézout identities
