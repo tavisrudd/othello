@@ -1,0 +1,56 @@
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+I 0 (1, 1, 1) {x: -2 - sqrt(3), y: 2 - sqrt(3)} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+I 0 (1, 1, 1) {x: -2 + sqrt(3), y: sqrt(3) + 2} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+I 0 (1, 1, -1) {x: -1, y: 1} z^2 values: 1 vertex
+I 0 (1, -1, 1) {x: -1, y: 1} z^2 values: 1 vertex
+I 0 (1, -1, -1) {x: y} z^2 values: 2 arc
+I 0 (-1, 1, 1) {x: -1, y: 1} z^2 values: 1 vertex
+I 0 (-1, 1, -1) {x: y} z^2 values: 2 arc
+I 0 (-1, -1, 1) {x: y} z^2 values: 2 arc
+I 0 (-1, -1, -1) {x: 1, y: -1} z^2 values: 1 vertex
+I 1 (1, 1, 1) {x: -2 - sqrt(3), y: 2 - sqrt(3)} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+I 1 (1, 1, 1) {x: -2 + sqrt(3), y: sqrt(3) + 2} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+I 1 (1, 1, -1) {x: -1, y: 1} z^2 values: 1 vertex
+I 1 (1, -1, 1) {x: -1, y: 1} z^2 values: 1 vertex
+I 1 (1, -1, -1) {x: y} z^2 values: 2 arc
+I 1 (-1, 1, 1) {x: -1, y: 1} z^2 values: 1 vertex
+I 1 (-1, 1, -1) {x: y} z^2 values: 2 arc
+I 1 (-1, -1, 1) {x: y} z^2 values: 2 arc
+I 1 (-1, -1, -1) {x: 1, y: -1} z^2 values: 1 vertex
+I 2 (1, 1, 1) {x: -2 - sqrt(3), y: 2 - sqrt(3)} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+I 2 (1, 1, 1) {x: -2 + sqrt(3), y: sqrt(3) + 2} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+I 2 (1, 1, -1) {x: -1, y: 1} z^2 values: 1 vertex
+I 2 (1, -1, 1) {x: -1, y: 1} z^2 values: 1 vertex
+I 2 (1, -1, -1) {x: y} z^2 values: 2 arc
+I 2 (-1, 1, 1) {x: -1, y: 1} z^2 values: 1 vertex
+I 2 (-1, 1, -1) {x: y} z^2 values: 2 arc
+I 2 (-1, -1, 1) {x: y} z^2 values: 2 arc
+I 2 (-1, -1, -1) {x: 1, y: -1} z^2 values: 1 vertex
+I 4 (1, 1, 1) {x: -2 - sqrt(3), y: 2 - sqrt(3)} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+I 4 (1, 1, 1) {x: -2 + sqrt(3), y: sqrt(3) + 2} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+I 4 (1, 1, -1) {x: -1, y: 1} z^2 values: 1 vertex
+I 4 (1, -1, 1) {x: -1, y: 1} z^2 values: 1 vertex
+I 4 (1, -1, -1) {x: y} z^2 values: 2 arc
+I 4 (-1, 1, 1) {x: -1, y: 1} z^2 values: 1 vertex
+I 4 (-1, 1, -1) {x: y} z^2 values: 2 arc
+I 4 (-1, -1, 1) {x: y} z^2 values: 2 arc
+I 4 (-1, -1, -1) {x: 1, y: -1} z^2 values: 1 vertex
+II None (1, 1, 1, 1) {x: -2 - sqrt(3), y: -7 - 4*sqrt(3)} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+II None (1, 1, 1, 1) {x: -2 + sqrt(3), y: -7 + 4*sqrt(3)} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+II None (1, 1, 1, -1) {x: -1, y: -1} z^2 values: 1 vertex
+II None (1, 1, -1, 1) {x: -1, y: -1} z^2 values: 1 vertex
+II None (1, 1, -1, -1) {y: 1} z^2 values: 2 arc
+II None (1, -1, 1, 1) {x: -1, y: -1} z^2 values: 1 vertex
+II None (1, -1, 1, -1) {y: 1} z^2 values: 2 arc
+II None (1, -1, -1, 1) {y: 1} z^2 values: 2 arc
+II None (1, -1, -1, -1) {x: 1, y: -1} z^2 values: 1 vertex
+II None (-1, 1, 1, 1) {x: -1, y: -1} z^2 values: 1 vertex
+II None (-1, 1, 1, -1) {y: 1} z^2 values: 2 arc
+II None (-1, 1, -1, 1) {y: 1} z^2 values: 2 arc
+II None (-1, 1, -1, -1) {x: 1, y: -1} z^2 values: 1 vertex
+II None (-1, -1, 1, 1) {y: 1} z^2 values: 2 arc
+II None (-1, -1, 1, -1) {x: 1, y: -1} z^2 values: 1 vertex
+II None (-1, -1, -1, 1) {x: 1, y: -1} z^2 values: 1 vertex
+II None (-1, -1, -1, -1) {x: 2 - sqrt(3), y: -7 + 4*sqrt(3)} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+II None (-1, -1, -1, -1) {x: sqrt(3) + 2, y: -7 - 4*sqrt(3)} z^2 values: 3 OTHER not-unimodular (complex ground state, not real)
+cases 48 non-arc UNIMODULAR solutions 0
