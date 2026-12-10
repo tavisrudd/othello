@@ -1,7 +1,7 @@
 {
   "schema": "clebsch-orientation-statement-identity-v3",
   "main_source": "clebsch_passages.tex",
-  "main_source_sha256": "7861e843b8f8d2b24c22aa9ddd4c38aba7185cf3572915b6cb23948a76d35ce3",
+  "main_source_sha256": "de11e03907abf5aa6657530a1f167d3c8f16ed52e9016a1b8a4701d1cccc4995",
   "section_sha256": {
     "sections/01-introduction.tex": "f17c4d12fdafa7b3600e22911f249ae4df0825d0decada4c8a638fa3a4e6ca08",
     "sections/02-orientation-cover.tex": "83f0383011b14c71538be61c30ea0e3e8b46ee8ed12c6a13b984de93d3c16b96",
@@ -10,10 +10,10 @@
     "sections/05-conference-operator.tex": "18604cbd791bc4de6f5c4f2af0ebd0e20989c5f30ad135197fa02f0d8225232a",
     "sections/05-harmonic-realization.tex": "ff31d4c161f152b306c07da6a70a5b355097dc9e777f90b4faacce555effc67b",
     "sections/09-conclusion.tex": "2387335535c272df273fa0a53617f8727a2c0bc84edb06f41c3cf759fe2fcd67",
-    "sections/09-programme-coda.tex": "57c185951559e185994d92ee5e40906c5607c4f82db9896fc0f703c3fdb6a40b",
+    "sections/09-programme-coda.tex": "df783c932381ef0a6b21bb8b2114710fb285841cecf6896ec43bbcfa0406e090",
     "sections/07-marking-ambiguities.tex": "c3c61ac68747a3d5fe7f0f17e99940e219adee6691e2e323bf9c19bfb0396a79",
     "sections/08-verification.tex": "6d53a727f76bf8dcc13d74fe83f5a03aa5d9ba8e280600b5ba92adaf25f936cc",
-    "sections/10-references.tex": "dbedb7c5dc41fbb3608c27d4e897a38ca8771fe1d1869a9b80cad8075c768ee4"
+    "sections/10-references.tex": "7e19ce7a2e0bbaa6729e3e640ae5ed945a0e807a3bcb2292108f283af33284eb"
   },
   "statement_count": 11,
   "statements": [
