@@ -1,0 +1,71 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1430
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1429 opening 1.1 (notes/C1429/report.md), user request 2026-12-09
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+:ID: org:01a25dad-725a-74c6-ab7d-1415584898c2
+:ADDED: [2026-12-09 Wed 18:59]
+:END:
+#+title: C1430 — Rational isogeny partners in the cubic pencil of cubic-stabilization-irrationality: J(X_t) ~ J(X_u) only for u = +-t (Zilber-Pink specialization, backfilled by Mazur-Kenku)
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25dad-725a-74c6-ab7d-1414d60d663f
+:ADDED: [2026-12-09 Wed 18:59]
+:END:
+
+Source: notes/C1429/report.md opening 1.1 (and proposed card 1).  Working-conjecture mode: effective
+Zilber-Pink for Y(1)^8 (Alpoge, 7 Dec 2026 statements; notes/recent-advances-in-math.org 1.4) predicts
+that in the rational pencil of `cubic-stabilization-irrationality` the intermediate Jacobians
+J(X_t), J(X_u) are geometrically isogenous only for u = +-t, outside a finite explicit set.  The
+paper has: separated first stabilizations at squarefree integers prime to six (Theorem "Separated
+first stabilizations", cubic_stabilization_irrationality.tex:128); finiteness of partners for fixed t
+by a unit-equation count (Corollary "Finiteness within the rational pencil", :1338) with the caveat
+"necessary candidates, not a classification of the partners" (:1379).  J(X_t) ~ E0 x E1 x E2 x E+ x E-
+(:985; j-table :990): j(E1), j(E2) rational in s^2 = 16t^2/27, E+- conjugate over Q(sqrt3).
+Viability scan: notes/C1429/pencil_isogeny_scan.gp (t = a/b, a, b <= 60: no partners).  Known
+near-coincidences: j(E2) invariant under t -> 27/(16t); j(E1) under s^2 -> 1 - s^2 (no rational pairs:
+27 is not a sum of two rational squares; over Q(i) there are).  Backfill references (Mazur-Kenku,
+Bilu-Parent-Rebolledo and the level-13 case, Kenku's classification of rational cyclic isogenies)
+were named from memory: check at source first (lit cache, notes/literature-audit-conventions.md).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25dad-725a-74c6-ab7d-1413aded40a6
+:ADDED: [2026-12-09 Wed 18:59]
+:END:
+
+- Allowed paths: =notes/C1430/=.  Manuscript edits to =papers/cubic-stabilization-irrationality/= only
+  after the proof gate passes and with the task owner's go-ahead (read papers/style-guide.md first).
+- Gate: a proof that for t, u in Q^x, J(X_t) and J(X_u) geometrically isogenous implies u = +-t or
+  (t, u) in an explicit finite list, with a replayable certificate bundle (resultants of modular
+  correspondences, CM list) per notes/research-reproducibility-conventions.md and an independent
+  check; corollary: X_t x P^1 pairwise nonbirational over C for all rational parameters outside the
+  list.
+
+* TODO Rational isogeny partners in the cubic pencil of cubic-stabilization-irrationality: J(X_t) ~ J(X_u) only for u = +-t (Zilber-Pink specialization, backfilled by Mazur-Kenku)
+:PROPERTIES:
+:ID: org:01a25dad-7258-7703-b72c-2caf6c5459f2
+:ADDED: [2026-12-09 Wed 18:59]
+:END:
+
+1. Source check of the cited theorems (Mazur, Kenku; Bilu-Parent-Rebolledo + level 13; the list of
+   rational cyclic isogeny degrees).
+2. Matching analysis of the factors: E_i(t) ~ E_k(u) with i, k in {1, 2} (rational j: Phi_N curves for
+   the Kenku degrees; positive-genus levels give finitely many j); matches with E+- (split Cartan
+   normalizer argument, prime-power levels by bounded check); CM parameters and parameters where two
+   factors of one member are isogenous, as a finite explicit set.
+3. Resultants: the two simultaneous conditions intersect in a finite scheme except along u = +-t;
+   certify.
+4. Explain or record the involutions t -> 27/(16t) and s^2 -> 1 - s^2; test partners over Q(i) as the
+   first beyond-Q check.
+Stop at the gate or a counterexample (a rational pair u != +-t).
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
