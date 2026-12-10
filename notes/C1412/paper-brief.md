@@ -3,6 +3,23 @@
 Standing author decisions for `papers/conference-noise-metastability`. Every revision round, worker
 and referee triage reads this first; a decision here changes only with Tavis's word.
 
+## Read this first: who the paper is for
+
+**The paper is written for Steven Strogatz.** Its primary reader is Strogatz and the
+rigorous-synchronization mathematicians around him (Kuramoto landscapes, global synchronization on
+dense and random graphs). It was written to draw him in. Every reviewer, referee persona and worker
+judges the front matter (title, abstract, introduction, Main Theorem, key idea) and every main-text
+section opening as that reader would: does a Kuramoto mathematician see the phenomenon, the theorem
+and why it is true, in his language, without wading through metastability machinery?
+
+- A cold or referee reader is **not** asked to review as a metastability probabilist (Bovier, Landim
+  personas) unless the brief for that read says so explicitly. Probabilists are the *verifiers*: they
+  check the appendices, and their demands do not move into the main text.
+- A request that adds machinery, generality or method literature to the main text is a defect of the
+  request, not of the paper, unless it fixes a gap in a proof. Report it as "belongs in an appendix".
+- The voice reference for the primary reader is `notes/C1412/strogatz-voice.md` (how his own best
+  papers are written), together with the v0.2.0 release text.
+
 ## Decisions
 
 - **Acknowledgment stays** (Tavis, 2026-12-10). The Strogatz acknowledgment is kept as written,
