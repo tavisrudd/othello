@@ -1,0 +1,436 @@
+{"h": "1", "z": "1", "fibre": "reducible [1, 2]", "N": 196}
+{"h": "1/2", "z": "1/4", "disc K": 55917, "disc F": 6213, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 109], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 1, "Kummer image hit": 1}
+{"h": "1/3", "z": "1/9", "disc K": 18117, "disc F": 2013, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 61], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "1/4", "z": "1/16", "disc K": 923589, "disc F": 102621, "conductor f primes": [3], "bad primes 3N": [2, 3, 79, 433], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 1, "Kummer image hit": 1}
+{"h": "1/5", "z": "1/25", "disc K": 837, "disc F": 93, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 31], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "1/6", "z": "1/36", "disc K": 4702509, "disc F": 522501, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 139, 179], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "1/7", "z": "1/49", "disc K": 545157, "disc F": 60573, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 61, 331], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "2", "z": "4", "disc K": 837, "disc F": 93, "conductor f primes": [3], "bad primes 3N": [2, 3, 31], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 1, "Kummer image hit": 1}
+{"h": "2/3", "z": "4/9", "disc K": 273429, "disc F": 30381, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 19, 41], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "2/5", "z": "4/25", "disc K": 18333, "disc F": 2037, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 97], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 1, "Kummer image hit": 1}
+{"h": "2/7", "z": "4/49", "disc K": 959421, "disc F": 959421, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 241, 1327], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 3, "Kummer image hit": 1}
+{"h": "3", "z": "9", "disc K": -243, "disc F": -3, "conductor f primes": [3], "bad primes 3N": [2, 3], "unramified outside 3N": 1, "rank bounds": [1,1], "#basis": 2, "combinations tried": 4, "Kummer image hit": 1}
+{"h": "3/2", "z": "9/4", "disc K": 34749, "disc F": 429, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "3/4", "z": "9/16", "disc K": 17253, "disc F": 213, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 71], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "3/5", "z": "9/25", "disc K": 133893, "disc F": 1653, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 29], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 1, "Kummer image hit": 1}
+{"h": "3/7", "z": "9/49", "disc K": 530469, "disc F": 6549, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 37, 59], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 15, "Kummer image hit": 1}
+{"h": "4", "z": "16", "disc K": -12771, "disc F": -1419, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 43], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 1, "Kummer image hit": 1}
+{"h": "4/3", "z": "16/9", "disc K": 202797, "disc F": 22533, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 29, 37], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 11, "Kummer image hit": 1}
+{"h": "4/5", "z": "16/25", "disc K": 225957, "disc F": 225957, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 109, 691], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 10, "Kummer image hit": 1}
+{"h": "4/7", "z": "16/49", "disc K": 8279037, "disc F": 919893, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 103, 229], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 1, "Kummer image hit": 1}
+{"h": "5", "z": "25", "disc K": -1755, "disc F": -195, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "5/2", "z": "25/4", "disc K": -17955, "disc F": -1995, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "5/3", "z": "25/9", "disc K": 9045, "disc F": 1005, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 67], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "5/4", "z": "25/16", "disc K": 75405, "disc F": 75405, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 457], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "5/6", "z": "25/36", "disc K": 4172445, "disc F": 463605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 31, 997], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "5/7", "z": "25/49", "disc K": 500445, "disc F": 55605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11, 337], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "6", "z": "36", "disc K": -52731, "disc F": -651, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 31], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 4, "Kummer image hit": 1}
+{"h": "6/5", "z": "36/25", "disc K": 1708533, "disc F": 21093, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 79, 89], "unramified outside 3N": 1, "rank bounds": [4,4], "#basis": 4, "combinations tried": 31, "Kummer image hit": 1}
+{"h": "6/7", "z": "36/49", "disc K": 7668837, "disc F": 94677, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19, 151], "unramified outside 3N": 1, "rank bounds": [4,4], "#basis": 4, "combinations tried": 45, "Kummer image hit": 1}
+{"h": "7", "z": "49", "disc K": -5643, "disc F": -627, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "7/2", "z": "49/4", "disc K": -13659, "disc F": -13659, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 29, 157], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "7/3", "z": "49/9", "disc K": -1971, "disc F": -219, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 73], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "7/4", "z": "49/16", "disc K": 402597, "disc F": 44733, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 31, 37], "unramified outside 3N": 1, "rank bounds": [3,3], "#basis": 3, "combinations tried": 1, "Kummer image hit": 1}
+{"h": "7/5", "z": "49/25", "disc K": 92853, "disc F": 10317, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19, 181], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"h": "7/6", "z": "49/36", "disc K": 3611277, "disc F": 401253, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 131, 1021], "unramified outside 3N": 1, "rank bounds": [2,2], "#basis": 2, "combinations tried": 5, "Kummer image hit": 1}
+{"summary": {"H": 7, "members": 35, "reducible fibre": 1, "unramified outside 3N": 34, "ramified at a good prime": 0, "Kummer hit": 34, "Kummer miss": 0, "rank timeouts": 0}}
+{"h": "1", "z": "1", "fibre": "reducible [1, 2]", "N": 196}
+{"h": "1/2", "z": "1/4", "disc K": 55917, "disc F": 6213, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 109], "unramified outside 3N": 1}
+{"h": "1/3", "z": "1/9", "disc K": 18117, "disc F": 2013, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 61], "unramified outside 3N": 1}
+{"h": "1/4", "z": "1/16", "disc K": 923589, "disc F": 102621, "conductor f primes": [3], "bad primes 3N": [2, 3, 79, 433], "unramified outside 3N": 1}
+{"h": "1/5", "z": "1/25", "disc K": 837, "disc F": 93, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 31], "unramified outside 3N": 1}
+{"h": "1/6", "z": "1/36", "disc K": 4702509, "disc F": 522501, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 139, 179], "unramified outside 3N": 1}
+{"h": "1/7", "z": "1/49", "disc K": 545157, "disc F": 60573, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 61, 331], "unramified outside 3N": 1}
+{"h": "1/8", "z": "1/64", "disc K": 1654653, "disc F": 1654653, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 11, 13, 19, 29], "unramified outside 3N": 1}
+{"h": "1/9", "z": "1/81", "disc K": 165741, "disc F": 165741, "conductor f primes": [], "bad primes 3N": [2, 3, 101, 547], "unramified outside 3N": 1}
+{"h": "1/10", "z": "1/100", "disc K": 4043397, "disc F": 4043397, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 37, 73, 499], "unramified outside 3N": 1}
+{"h": "1/11", "z": "1/121", "disc K": 3330909, "disc F": 370101, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 19, 43, 151], "unramified outside 3N": 1}
+{"h": "1/12", "z": "1/144", "disc K": 75497157, "disc F": 8388573, "conductor f primes": [3], "bad primes 3N": [2, 3, 719, 3889], "unramified outside 3N": 1}
+{"h": "1/13", "z": "1/169", "disc K": 6500277, "disc F": 722253, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 163, 211], "unramified outside 3N": 1}
+{"h": "1/14", "z": "1/196", "disc K": 139909869, "disc F": 15545541, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 67, 79, 89], "unramified outside 3N": 1}
+{"h": "1/15", "z": "1/225", "disc K": 235197, "disc F": 26133, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 31, 281], "unramified outside 3N": 1}
+{"h": "1/16", "z": "1/256", "disc K": 238726629, "disc F": 26525181, "conductor f primes": [3], "bad primes 3N": [2, 3, 31, 223, 1279], "unramified outside 3N": 1}
+{"h": "1/17", "z": "1/289", "disc K": 5853, "disc F": 5853, "conductor f primes": [], "bad primes 3N": [2, 3, 17, 1951], "unramified outside 3N": 1}
+{"h": "1/18", "z": "1/324", "disc K": 42493893, "disc F": 42493893, "conductor f primes": [], "bad primes 3N": [2, 3, 13, 673, 1619], "unramified outside 3N": 1}
+{"h": "1/19", "z": "1/361", "disc K": 3297261, "disc F": 3297261, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 19, 41, 2437], "unramified outside 3N": 1}
+{"h": "1/20", "z": "1/400", "disc K": 582962373, "disc F": 64773597, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 1543, 1999], "unramified outside 3N": 1}
+{"h": "1/21", "z": "1/441", "disc K": 44288829, "disc F": 4920981, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 19, 29, 229], "unramified outside 3N": 1}
+{"h": "1/22", "z": "1/484", "disc K": 853575597, "disc F": 94841733, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 41, 59, 1867], "unramified outside 3N": 1}
+{"h": "1/23", "z": "1/529", "disc K": 63731637, "disc F": 7081293, "conductor f primes": [3], "bad primes 3N": [2, 3, 23, 661, 3571], "unramified outside 3N": 1}
+{"h": "1/24", "z": "1/576", "disc K": 1208981349, "disc F": 134331261, "conductor f primes": [3], "bad primes 3N": [2, 3, 103, 151, 2879], "unramified outside 3N": 1}
+{"h": "1/25", "z": "1/625", "disc K": 88966053, "disc F": 9885117, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 71, 4219], "unramified outside 3N": 1}
+{"h": "2", "z": "4", "disc K": 837, "disc F": 93, "conductor f primes": [3], "bad primes 3N": [2, 3, 31], "unramified outside 3N": 1}
+{"h": "2/3", "z": "4/9", "disc K": 273429, "disc F": 30381, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 19, 41], "unramified outside 3N": 1}
+{"h": "2/5", "z": "4/25", "disc K": 18333, "disc F": 2037, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 97], "unramified outside 3N": 1}
+{"h": "2/7", "z": "4/49", "disc K": 959421, "disc F": 959421, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 241, 1327], "unramified outside 3N": 1}
+{"h": "2/9", "z": "4/81", "disc K": 2635773, "disc F": 2635773, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 313, 401], "unramified outside 3N": 1}
+{"h": "2/11", "z": "4/121", "disc K": 5897613, "disc F": 5897613, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 601, 3271], "unramified outside 3N": 1}
+{"h": "2/13", "z": "4/169", "disc K": 123309, "disc F": 13701, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 4567], "unramified outside 3N": 1}
+{"h": "2/15", "z": "4/225", "disc K": 183993093, "disc F": 20443677, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 59, 6079], "unramified outside 3N": 1}
+{"h": "2/17", "z": "4/289", "disc K": 303746949, "disc F": 33749661, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 17, 37, 131, 211], "unramified outside 3N": 1}
+{"h": "2/19", "z": "4/361", "disc K": 9676773, "disc F": 1075197, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 199, 1801], "unramified outside 3N": 1}
+{"h": "2/21", "z": "4/441", "disc K": 707834997, "disc F": 78648333, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 31, 43, 71, 277], "unramified outside 3N": 1}
+{"h": "2/23", "z": "4/529", "disc K": 1018763109, "disc F": 113195901, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 19, 23, 139, 157], "unramified outside 3N": 1}
+{"h": "2/25", "z": "4/625", "disc K": 158038077, "disc F": 158038077, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 3121, 16879], "unramified outside 3N": 1}
+{"h": "3", "z": "9", "disc K": -243, "disc F": -3, "conductor f primes": [3], "bad primes 3N": [2, 3], "unramified outside 3N": 1}
+{"h": "3/2", "z": "9/4", "disc K": 34749, "disc F": 429, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13], "unramified outside 3N": 1}
+{"h": "3/4", "z": "9/16", "disc K": 17253, "disc F": 213, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 71], "unramified outside 3N": 1}
+{"h": "3/5", "z": "9/25", "disc K": 133893, "disc F": 1653, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 29], "unramified outside 3N": 1}
+{"h": "3/7", "z": "9/49", "disc K": 530469, "disc F": 6549, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 37, 59], "unramified outside 3N": 1}
+{"h": "3/8", "z": "9/64", "disc K": 14585589, "disc F": 180069, "conductor f primes": [3], "bad primes 3N": [2, 3, 193, 311], "unramified outside 3N": 1}
+{"h": "3/10", "z": "9/100", "disc K": 35913213, "disc F": 443373, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 43, 491], "unramified outside 3N": 1}
+{"h": "3/11", "z": "9/121", "disc K": 3294837, "disc F": 40677, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 13, 149], "unramified outside 3N": 1}
+{"h": "3/13", "z": "9/169", "disc K": 6449949, "disc F": 79629, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 19, 127], "unramified outside 3N": 1}
+{"h": "3/14", "z": "9/196", "disc K": 138976317, "disc F": 1715757, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 31, 971], "unramified outside 3N": 1}
+{"h": "3/16", "z": "9/256", "disc K": 237507957, "disc F": 2932197, "conductor f primes": [3], "bad primes 3N": [2, 3, 31, 41, 769], "unramified outside 3N": 1}
+{"h": "3/17", "z": "9/289", "disc K": 18930429, "disc F": 233709, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 17, 31, 359], "unramified outside 3N": 1}
+{"h": "3/19", "z": "9/361", "disc K": 29567997, "disc F": 365037, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 271, 449], "unramified outside 3N": 1}
+{"h": "3/20", "z": "9/400", "disc K": 581059413, "disc F": 7173573, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 181, 1201], "unramified outside 3N": 1}
+{"h": "3/22", "z": "9/484", "disc K": 851273469, "disc F": 10509549, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 1453, 2411], "unramified outside 3N": 1}
+{"h": "3/23", "z": "9/529", "disc K": 63574389, "disc F": 784869, "conductor f primes": [3], "bad primes 3N": [2, 3, 23, 397, 659], "unramified outside 3N": 1}
+{"h": "3/25", "z": "9/625", "disc K": 88780293, "disc F": 1096053, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19, 41, 67], "unramified outside 3N": 1}
+{"h": "4", "z": "16", "disc K": -12771, "disc F": -1419, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 43], "unramified outside 3N": 1}
+{"h": "4/3", "z": "16/9", "disc K": 202797, "disc F": 22533, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 29, 37], "unramified outside 3N": 1}
+{"h": "4/5", "z": "16/25", "disc K": 225957, "disc F": 225957, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 109, 691], "unramified outside 3N": 1}
+{"h": "4/7", "z": "16/49", "disc K": 8279037, "disc F": 919893, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 103, 229], "unramified outside 3N": 1}
+{"h": "4/9", "z": "16/81", "disc K": 2570901, "disc F": 2570901, "conductor f primes": [], "bad primes 3N": [2, 3, 389, 2203], "unramified outside 3N": 1}
+{"h": "4/11", "z": "16/121", "disc K": 1065501, "disc F": 118389, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19, 31, 67], "unramified outside 3N": 1}
+{"h": "4/13", "z": "16/169", "disc K": 11387973, "disc F": 11387973, "conductor f primes": [], "bad primes 3N": [2, 3, 13, 19, 241, 829], "unramified outside 3N": 1}
+{"h": "4/15", "z": "16/225", "disc K": 182382813, "disc F": 20264757, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 1109, 6091], "unramified outside 3N": 1}
+{"h": "4/17", "z": "16/289", "disc K": 301680477, "disc F": 33520053, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 17, 1117, 1429], "unramified outside 3N": 1}
+{"h": "4/19", "z": "16/361", "disc K": 471582189, "disc F": 52398021, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 19, 751, 1789], "unramified outside 3N": 1}
+{"h": "4/21", "z": "16/441", "disc K": 704685069, "disc F": 78298341, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 199, 11923], "unramified outside 3N": 1}
+{"h": "4/23", "z": "16/529", "disc K": 112776213, "disc F": 112776213, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 23, 79, 181, 239], "unramified outside 3N": 1}
+{"h": "4/25", "z": "16/625", "disc K": 1417881213, "disc F": 157542357, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19, 127, 3109], "unramified outside 3N": 1}
+{"h": "5", "z": "25", "disc K": -1755, "disc F": -195, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13], "unramified outside 3N": 1}
+{"h": "5/2", "z": "25/4", "disc K": -17955, "disc F": -1995, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19], "unramified outside 3N": 1}
+{"h": "5/3", "z": "25/9", "disc K": 9045, "disc F": 1005, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 67], "unramified outside 3N": 1}
+{"h": "5/4", "z": "25/16", "disc K": 75405, "disc F": 75405, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 457], "unramified outside 3N": 1}
+{"h": "5/6", "z": "25/36", "disc K": 4172445, "disc F": 463605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 31, 997], "unramified outside 3N": 1}
+{"h": "5/7", "z": "25/49", "disc K": 500445, "disc F": 55605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11, 337], "unramified outside 3N": 1}
+{"h": "5/8", "z": "25/64", "disc K": 13962645, "disc F": 1551405, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 59, 1753], "unramified outside 3N": 1}
+{"h": "5/9", "z": "25/81", "disc K": 157605, "disc F": 157605, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 19, 79], "unramified outside 3N": 1}
+{"h": "5/11", "z": "25/121", "disc K": 3222045, "disc F": 358005, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 29, 823], "unramified outside 3N": 1}
+{"h": "5/12", "z": "25/144", "disc K": 73427445, "disc F": 8158605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 13, 43, 139], "unramified outside 3N": 1}
+{"h": "5/13", "z": "25/169", "disc K": 705405, "disc F": 705405, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 13, 31, 37, 41], "unramified outside 3N": 1}
+{"h": "5/14", "z": "25/196", "disc K": 15233205, "disc F": 15233205, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 13, 191, 409], "unramified outside 3N": 1}
+{"h": "5/16", "z": "25/256", "disc K": 235060245, "disc F": 26117805, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 251, 991], "unramified outside 3N": 1}
+{"h": "5/17", "z": "25/289", "disc K": 18757845, "disc F": 2084205, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 17, 19, 71, 103], "unramified outside 3N": 1}
+{"h": "5/18", "z": "25/324", "disc K": 41978805, "disc F": 41978805, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 29, 31, 283], "unramified outside 3N": 1}
+{"h": "5/19", "z": "25/361", "disc K": 29352645, "disc F": 3261405, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19, 89, 349], "unramified outside 3N": 1}
+{"h": "5/21", "z": "25/441", "disc K": 43894845, "disc F": 4877205, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19, 109, 157], "unramified outside 3N": 1}
+{"h": "5/22", "z": "25/484", "disc K": 94073205, "disc F": 94073205, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 479, 13093], "unramified outside 3N": 1}
+{"h": "5/23", "z": "25/529", "disc K": 143445, "disc F": 143445, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 23, 73, 131], "unramified outside 3N": 1}
+{"h": "5/24", "z": "25/576", "disc K": 1200753045, "disc F": 133417005, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 37, 421, 571], "unramified outside 3N": 1}
+{"h": "6", "z": "36", "disc K": -52731, "disc F": -651, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 31], "unramified outside 3N": 1}
+{"h": "6/5", "z": "36/25", "disc K": 1708533, "disc F": 21093, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 79, 89], "unramified outside 3N": 1}
+{"h": "6/7", "z": "36/49", "disc K": 7668837, "disc F": 94677, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19, 151], "unramified outside 3N": 1}
+{"h": "6/11", "z": "36/121", "disc K": 50743989, "disc F": 626469, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 367, 569], "unramified outside 3N": 1}
+{"h": "6/13", "z": "36/169", "disc K": 100455957, "disc F": 1240197, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 73, 809], "unramified outside 3N": 1}
+{"h": "6/17", "z": "36/289", "disc K": 298219077, "disc F": 3681717, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 17, 67, 1409], "unramified outside 3N": 1}
+{"h": "6/19", "z": "36/361", "disc K": 467265429, "disc F": 5768709, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 29, 61, 1087], "unramified outside 3N": 1}
+{"h": "6/23", "z": "36/529", "disc K": 1008673317, "disc F": 12452757, "conductor f primes": [3], "bad primes 3N": [2, 3, 23, 37, 43, 2609], "unramified outside 3N": 1}
+{"h": "6/25", "z": "36/625", "disc K": 1410428133, "disc F": 17412693, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 1879, 3089], "unramified outside 3N": 1}
+{"h": "7", "z": "49", "disc K": -5643, "disc F": -627, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19], "unramified outside 3N": 1}
+{"h": "7/2", "z": "49/4", "disc K": -13659, "disc F": -13659, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 29, 157], "unramified outside 3N": 1}
+{"h": "7/3", "z": "49/9", "disc K": -1971, "disc F": -219, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 73], "unramified outside 3N": 1}
+{"h": "7/4", "z": "49/16", "disc K": 402597, "disc F": 44733, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 31, 37], "unramified outside 3N": 1}
+{"h": "7/5", "z": "49/25", "disc K": 92853, "disc F": 10317, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19, 181], "unramified outside 3N": 1}
+{"h": "7/6", "z": "49/36", "disc K": 3611277, "disc F": 401253, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 131, 1021], "unramified outside 3N": 1}
+{"h": "7/8", "z": "49/64", "disc K": 13002309, "disc F": 1444701, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 271, 1777], "unramified outside 3N": 1}
+{"h": "7/9", "z": "49/81", "disc K": 149253, "disc F": 149253, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 13, 43, 89], "unramified outside 3N": 1}
+{"h": "7/10", "z": "49/100", "disc K": 33474573, "disc F": 3719397, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11, 41, 2749], "unramified outside 3N": 1}
+{"h": "7/11", "z": "49/121", "disc K": 345693, "disc F": 345693, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 11, 139, 829], "unramified outside 3N": 1}
+{"h": "7/12", "z": "49/144", "disc K": 71326629, "disc F": 7925181, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 31, 61, 127], "unramified outside 3N": 1}
+{"h": "7/13", "z": "49/169", "disc K": 6195069, "disc F": 688341, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 199, 1153], "unramified outside 3N": 1}
+{"h": "7/15", "z": "49/225", "disc K": 11119653, "disc F": 1235517, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 269, 1531], "unramified outside 3N": 1}
+{"h": "7/16", "z": "49/256", "disc K": 25706973, "disc F": 25706973, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 1231, 6961], "unramified outside 3N": 1}
+{"h": "7/17", "z": "49/289", "disc K": 18497349, "disc F": 2055261, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 17, 151, 349], "unramified outside 3N": 1}
+{"h": "7/18", "z": "49/324", "disc K": 41460261, "disc F": 41460261, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 19, 463, 1571], "unramified outside 3N": 1}
+{"h": "7/19", "z": "49/361", "disc K": 29027997, "disc F": 3225333, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 31, 79, 439], "unramified outside 3N": 1}
+{"h": "7/20", "z": "49/400", "disc K": 63499197, "disc F": 63499197, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 19, 571, 1951], "unramified outside 3N": 1}
+{"h": "7/22", "z": "49/484", "disc K": 839710989, "disc F": 93301221, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 13, 1009, 2371], "unramified outside 3N": 1}
+{"h": "7/23", "z": "49/529", "disc K": 62784909, "disc F": 6976101, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 23, 59, 3583], "unramified outside 3N": 1}
+{"h": "7/24", "z": "49/576", "disc K": 1192493637, "disc F": 132499293, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 149, 15601], "unramified outside 3N": 1}
+{"h": "7/25", "z": "49/625", "disc K": 9760917, "disc F": 9760917, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 769, 4231], "unramified outside 3N": 1}
+{"h": "8", "z": "64", "disc K": -16107, "disc F": -16107, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 13, 59], "unramified outside 3N": 1}
+{"h": "8/3", "z": "64/9", "disc K": -157491, "disc F": -17499, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 307], "unramified outside 3N": 1}
+{"h": "8/5", "z": "64/25", "disc K": 1217133, "disc F": 135237, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 61, 739], "unramified outside 3N": 1}
+{"h": "8/7", "z": "64/49", "disc K": 6778269, "disc F": 753141, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 73, 181], "unramified outside 3N": 1}
+{"h": "8/9", "z": "64/81", "disc K": 2302773, "disc F": 2302773, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 31, 2251], "unramified outside 3N": 1}
+{"h": "8/11", "z": "64/121", "disc K": 48655917, "disc F": 5406213, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 541, 3331], "unramified outside 3N": 1}
+{"h": "8/13", "z": "64/169", "disc K": 97569549, "disc F": 10841061, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 13, 71, 661], "unramified outside 3N": 1}
+{"h": "8/15", "z": "64/225", "disc K": 175863933, "disc F": 19540437, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 877, 1061], "unramified outside 3N": 1}
+{"h": "8/17", "z": "64/289", "disc K": 32592981, "disc F": 32592981, "conductor f primes": [], "bad primes 3N": [2, 3, 17, 1381, 7867], "unramified outside 3N": 1}
+{"h": "8/19", "z": "64/361", "disc K": 51242853, "disc F": 51242853, "conductor f primes": [], "bad primes 3N": [2, 3, 19, 1741, 9811], "unramified outside 3N": 1}
+{"h": "8/21", "z": "64/441", "disc K": 692007597, "disc F": 76889733, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 2141, 11971], "unramified outside 3N": 1}
+{"h": "8/23", "z": "64/529", "disc K": 999799389, "disc F": 111088821, "conductor f primes": [3], "bad primes 3N": [2, 3, 23, 29, 89, 14347], "unramified outside 3N": 1}
+{"h": "8/25", "z": "64/625", "disc K": 1399957533, "disc F": 155550837, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 1303, 3061], "unramified outside 3N": 1}
+{"h": "9", "z": "81", "disc K": -1539, "disc F": -19, "conductor f primes": [3], "bad primes 3N": [2, 3, 19], "unramified outside 3N": 1}
+{"h": "9/2", "z": "81/4", "disc K": -34587, "disc F": -427, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 61], "unramified outside 3N": 1}
+{"h": "9/4", "z": "81/16", "disc K": -1539, "disc F": -19, "conductor f primes": [3], "bad primes 3N": [2, 3, 19], "unramified outside 3N": 1}
+{"h": "9/5", "z": "81/25", "disc K": 6237, "disc F": 77, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11], "unramified outside 3N": 1}
+{"h": "9/7", "z": "81/49", "disc K": 43173, "disc F": 533, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 41], "unramified outside 3N": 1}
+{"h": "9/8", "z": "81/64", "disc K": 1297053, "disc F": 16013, "conductor f primes": [3], "bad primes 3N": [2, 3, 67, 239], "unramified outside 3N": 1}
+{"h": "9/10", "z": "81/100", "disc K": 3495717, "disc F": 43157, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 103, 419], "unramified outside 3N": 1}
+{"h": "9/11", "z": "81/121", "disc K": 328941, "disc F": 4061, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 31, 131], "unramified outside 3N": 1}
+{"h": "9/13", "z": "81/169", "disc K": 665253, "disc F": 8213, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 43, 191], "unramified outside 3N": 1}
+{"h": "9/14", "z": "81/196", "disc K": 14490981, "disc F": 178901, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 29, 31, 199], "unramified outside 3N": 1}
+{"h": "9/16", "z": "81/256", "disc K": 25153821, "disc F": 310541, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 37, 109], "unramified outside 3N": 1}
+{"h": "9/17", "z": "81/289", "disc K": 2016333, "disc F": 24893, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 17, 31, 73], "unramified outside 3N": 1}
+{"h": "9/19", "z": "81/361", "disc K": 3176901, "disc F": 39221, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 19, 431], "unramified outside 3N": 1}
+{"h": "9/20", "z": "81/400", "disc K": 62641917, "disc F": 773357, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 19, 31, 101], "unramified outside 3N": 1}
+{"h": "9/22", "z": "81/484", "disc K": 92266533, "disc F": 1139093, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 487, 2339], "unramified outside 3N": 1}
+{"h": "9/23", "z": "81/529", "disc K": 6905493, "disc F": 85253, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 23, 641], "unramified outside 3N": 1}
+{"h": "9/25", "z": "81/625", "disc K": 9677637, "disc F": 119477, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 157, 761], "unramified outside 3N": 1}
+{"h": "10", "z": "100", "disc K": -36195, "disc F": -36195, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 19, 127], "unramified outside 3N": 1}
+{"h": "10/3", "z": "100/9", "disc K": -10395, "disc F": -1155, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11], "unramified outside 3N": 1}
+{"h": "10/7", "z": "100/49", "disc K": 5571045, "disc F": 619005, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 29, 1423], "unramified outside 3N": 1}
+{"h": "10/9", "z": "100/81", "disc K": 2092605, "disc F": 2092605, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 61, 2287], "unramified outside 3N": 1}
+{"h": "10/11", "z": "100/121", "disc K": 45909045, "disc F": 5101005, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11, 13, 37, 101], "unramified outside 3N": 1}
+{"h": "10/13", "z": "100/169", "disc K": 93796245, "disc F": 10421805, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 149, 4663], "unramified outside 3N": 1}
+{"h": "10/17", "z": "100/289", "disc K": 31888605, "disc F": 31888605, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 17, 269, 1129], "unramified outside 3N": 1}
+{"h": "10/19", "z": "100/361", "disc K": 50367405, "disc F": 50367405, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 19, 31, 43, 229], "unramified outside 3N": 1}
+{"h": "10/21", "z": "100/441", "disc K": 682417845, "disc F": 75824205, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 421, 12007], "unramified outside 3N": 1}
+{"h": "10/23", "z": "100/529", "disc K": 988327845, "disc F": 109814205, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 23, 509, 757], "unramified outside 3N": 1}
+{"h": "11", "z": "121", "disc K": -28971, "disc F": -3219, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 29, 37], "unramified outside 3N": 1}
+{"h": "11/2", "z": "121/4", "disc K": -69387, "disc F": -69387, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 101, 229], "unramified outside 3N": 1}
+{"h": "11/3", "z": "121/9", "disc K": -46683, "disc F": -5187, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 13, 19], "unramified outside 3N": 1}
+{"h": "11/4", "z": "121/16", "disc K": -612171, "disc F": -68019, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 41, 79], "unramified outside 3N": 1}
+{"h": "11/5", "z": "121/25", "disc K": 5373, "disc F": 597, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 199], "unramified outside 3N": 1}
+{"h": "11/6", "z": "121/36", "disc K": 1741149, "disc F": 193461, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 59, 1093], "unramified outside 3N": 1}
+{"h": "11/7", "z": "121/49", "fibre": "reducible [1, 2]", "N": 106851668}
+{"h": "11/8", "z": "121/64", "disc K": 5373, "disc F": 597, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 43, 199], "unramified outside 3N": 1}
+{"h": "11/9", "z": "121/81", "disc K": 122901, "disc F": 122901, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 71, 577], "unramified outside 3N": 1}
+{"h": "11/10", "z": "121/100", "disc K": 28867293, "disc F": 3207477, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11, 13, 31, 379], "unramified outside 3N": 1}
+{"h": "11/12", "z": "121/144", "disc K": 64837557, "disc F": 7204173, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 19, 211, 599], "unramified outside 3N": 1}
+{"h": "11/13", "z": "121/169", "disc K": 5722677, "disc F": 635853, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 181, 1171], "unramified outside 3N": 1}
+{"h": "11/14", "z": "121/196", "disc K": 125543709, "disc F": 13949301, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 859, 5413], "unramified outside 3N": 1}
+{"h": "11/15", "z": "121/225", "disc K": 10497573, "disc F": 1166397, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 251, 1549], "unramified outside 3N": 1}
+{"h": "11/16", "z": "121/256", "disc K": 24453741, "disc F": 24453741, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 13, 19, 61, 541], "unramified outside 3N": 1}
+{"h": "11/17", "z": "121/289", "disc K": 17704197, "disc F": 1967133, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 17, 283, 331], "unramified outside 3N": 1}
+{"h": "11/18", "z": "121/324", "disc K": 813957, "disc F": 813957, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 11, 181, 1499], "unramified outside 3N": 1}
+{"h": "11/19", "z": "121/361", "disc K": 28042389, "disc F": 3115821, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 19, 421, 2467], "unramified outside 3N": 1}
+{"h": "11/20", "z": "121/400", "disc K": 61561677, "disc F": 61561677, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 67, 163, 1879], "unramified outside 3N": 1}
+{"h": "11/21", "z": "121/441", "disc K": 42299469, "disc F": 4699941, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 31, 97, 521], "unramified outside 3N": 1}
+{"h": "11/23", "z": "121/529", "disc K": 61350237, "disc F": 6816693, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 23, 277, 631], "unramified outside 3N": 1}
+{"h": "11/24", "z": "121/576", "disc K": 1167528789, "disc F": 129725421, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 31, 89, 2239], "unramified outside 3N": 1}
+{"h": "11/25", "z": "121/625", "disc K": 9572997, "disc F": 9572997, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 11, 607, 751], "unramified outside 3N": 1}
+{"h": "12", "z": "144", "disc K": -641763, "disc F": -7923, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 139], "unramified outside 3N": 1}
+{"h": "12/5", "z": "144/25", "disc K": -420147, "disc F": -5187, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 13, 19], "unramified outside 3N": 1}
+{"h": "12/7", "z": "144/49", "disc K": 4000509, "disc F": 49389, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 101, 163], "unramified outside 3N": 1}
+{"h": "12/11", "z": "144/121", "disc K": 42456717, "disc F": 524157, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 379, 461], "unramified outside 3N": 1}
+{"h": "12/13", "z": "144/169", "disc K": 89089389, "disc F": 1099869, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 523, 701], "unramified outside 3N": 1}
+{"h": "12/17", "z": "144/289", "disc K": 279154269, "disc F": 3446349, "conductor f primes": [3], "bad primes 3N": [2, 3, 17, 883, 1301], "unramified outside 3N": 1}
+{"h": "12/19", "z": "144/361", "disc K": 443581677, "disc F": 5476317, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19, 151, 157], "unramified outside 3N": 1}
+{"h": "12/23", "z": "144/529", "disc K": 974212029, "disc F": 12027309, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 23, 41, 61, 229], "unramified outside 3N": 1}
+{"h": "12/25", "z": "144/625", "disc K": 1369808253, "disc F": 16911213, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 31, 61, 271], "unramified outside 3N": 1}
+{"h": "13", "z": "169", "disc K": -1107, "disc F": -123, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 41], "unramified outside 3N": 1}
+{"h": "13/2", "z": "169/4", "disc K": -1114371, "disc F": -123819, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 149, 277], "unramified outside 3N": 1}
+{"h": "13/3", "z": "169/9", "disc K": -86211, "disc F": -9579, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 31, 103], "unramified outside 3N": 1}
+{"h": "13/4", "z": "169/16", "disc K": -160467, "disc F": -160467, "conductor f primes": [], "bad primes 3N": [2, 3, 13, 89, 601], "unramified outside 3N": 1}
+{"h": "13/5", "z": "169/25", "disc K": -6963, "disc F": -6963, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 13, 211], "unramified outside 3N": 1}
+{"h": "13/6", "z": "169/36", "disc K": 338877, "disc F": 37653, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 13, 163], "unramified outside 3N": 1}
+{"h": "13/7", "z": "169/49", "disc K": 191349, "disc F": 21261, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 19, 373], "unramified outside 3N": 1}
+{"h": "13/8", "z": "169/64", "disc K": 7734069, "disc F": 859341, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 151, 271], "unramified outside 3N": 1}
+{"h": "13/9", "z": "169/81", "disc K": 104253, "disc F": 104253, "conductor f primes": [], "bad primes 3N": [2, 3, 13, 19, 31, 59], "unramified outside 3N": 1}
+{"h": "13/10", "z": "169/100", "disc K": 25640253, "disc F": 2848917, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 19, 151, 331], "unramified outside 3N": 1}
+{"h": "13/11", "z": "169/121", "disc K": 2528037, "disc F": 280893, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 109, 859], "unramified outside 3N": 1}
+{"h": "13/12", "z": "169/144", "disc K": 60355989, "disc F": 6706221, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 19, 29, 4057], "unramified outside 3N": 1}
+{"h": "13/14", "z": "169/196", "disc K": 13286613, "disc F": 13286613, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 13, 43, 127, 811], "unramified outside 3N": 1}
+{"h": "13/15", "z": "169/225", "disc K": 10073133, "disc F": 1119237, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 13, 223, 239], "unramified outside 3N": 1}
+{"h": "13/16", "z": "169/256", "disc K": 212408757, "disc F": 23600973, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 73, 97, 101], "unramified outside 3N": 1}
+{"h": "13/17", "z": "169/289", "disc K": 17165709, "disc F": 1907301, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 17, 29, 1993], "unramified outside 3N": 1}
+{"h": "13/18", "z": "169/324", "disc K": 38815701, "disc F": 38815701, "conductor f primes": [], "bad primes 3N": [2, 3, 13, 37, 241, 1451], "unramified outside 3N": 1}
+{"h": "13/19", "z": "169/361", "disc K": 27375597, "disc F": 3041733, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 19, 37, 67, 409], "unramified outside 3N": 1}
+{"h": "13/20", "z": "169/400", "disc K": 542274453, "disc F": 60252717, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 13, 1567, 1831], "unramified outside 3N": 1}
+{"h": "13/21", "z": "169/441", "disc K": 41490117, "disc F": 4610013, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 509, 3019], "unramified outside 3N": 1}
+{"h": "13/22", "z": "169/484", "disc K": 89389461, "disc F": 89389461, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 11, 13, 31, 61, 2251], "unramified outside 3N": 1}
+{"h": "13/23", "z": "169/529", "disc K": 6709341, "disc F": 6709341, "conductor f primes": [], "bad primes 3N": [2, 3, 13, 23, 619, 3613], "unramified outside 3N": 1}
+{"h": "13/24", "z": "169/576", "disc K": 1150730037, "disc F": 127858893, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 79, 199, 2711], "unramified outside 3N": 1}
+{"h": "13/25", "z": "169/625", "disc K": 85019733, "disc F": 9446637, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 739, 4261], "unramified outside 3N": 1}
+{"h": "14", "z": "196", "disc K": -1150011, "disc F": -127779, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 191, 223], "unramified outside 3N": 1}
+{"h": "14/3", "z": "196/9", "disc K": -1789803, "disc F": -198867, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 151, 439], "unramified outside 3N": 1}
+{"h": "14/5", "z": "196/25", "disc K": -185523, "disc F": -185523, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 13, 67, 71], "unramified outside 3N": 1}
+{"h": "14/9", "z": "196/81", "disc K": 1494141, "disc F": 1494141, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 11, 19, 2383], "unramified outside 3N": 1}
+{"h": "14/11", "z": "196/121", "disc K": 38241909, "disc F": 4249101, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 409, 3463], "unramified outside 3N": 1}
+{"h": "14/13", "z": "196/169", "disc K": 9265773, "disc F": 9265773, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 11, 13, 59, 4759], "unramified outside 3N": 1}
+{"h": "14/15", "z": "196/225", "disc K": 157295493, "disc F": 17477277, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 929, 6271], "unramified outside 3N": 1}
+{"h": "14/17", "z": "196/289", "disc K": 269750277, "disc F": 29972253, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 17, 19, 421, 1249], "unramified outside 3N": 1}
+{"h": "14/19", "z": "196/361", "disc K": 431953749, "disc F": 47994861, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 61, 163, 1609], "unramified outside 3N": 1}
+{"h": "14/23", "z": "196/529", "disc K": 106377213, "disc F": 106377213, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 23, 31, 79, 14479], "unramified outside 3N": 1}
+{"h": "14/25", "z": "196/625", "disc K": 1350025893, "disc F": 150002877, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 29, 43, 101, 397], "unramified outside 3N": 1}
+{"h": "15", "z": "225", "disc K": -93555, "disc F": -1155, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11], "unramified outside 3N": 1}
+{"h": "15/2", "z": "225/4", "disc K": -1843155, "disc F": -22755, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 37, 41], "unramified outside 3N": 1}
+{"h": "15/4", "z": "225/16", "disc K": -2572155, "disc F": -31755, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 29, 73], "unramified outside 3N": 1}
+{"h": "15/7", "z": "225/49", "disc K": 52245, "disc F": 645, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 43], "unramified outside 3N": 1}
+{"h": "15/8", "z": "225/64", "disc K": 5009445, "disc F": 61845, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19, 31], "unramified outside 3N": 1}
+{"h": "15/11", "z": "225/121", "disc K": 2239245, "disc F": 27645, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 19, 97], "unramified outside 3N": 1}
+{"h": "15/13", "z": "225/169", "disc K": 5009445, "disc F": 61845, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 13, 19, 31], "unramified outside 3N": 1}
+{"h": "15/14", "z": "225/196", "disc K": 112464045, "disc F": 1388445, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 151, 613], "unramified outside 3N": 1}
+{"h": "15/16", "z": "225/256", "disc K": 203297445, "disc F": 2509845, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 61, 211], "unramified outside 3N": 1}
+{"h": "15/17", "z": "225/289", "disc K": 16527645, "disc F": 204045, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 17, 61, 223], "unramified outside 3N": 1}
+{"h": "15/19", "z": "225/361", "disc K": 26587845, "disc F": 328245, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 79, 277], "unramified outside 3N": 1}
+{"h": "15/22", "z": "225/484", "disc K": 787809645, "disc F": 9726045, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11, 211, 439], "unramified outside 3N": 1}
+{"h": "15/23", "z": "225/529", "disc K": 489645, "disc F": 6045, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 23, 31], "unramified outside 3N": 1}
+{"h": "16", "z": "256", "disc K": -1917891, "disc F": -213099, "conductor f primes": [3], "bad primes 3N": [2, 3, 251, 283], "unramified outside 3N": 1}
+{"h": "16/3", "z": "256/9", "disc K": -2842803, "disc F": -315867, "conductor f primes": [3], "bad primes 3N": [2, 3, 211, 499], "unramified outside 3N": 1}
+{"h": "16/5", "z": "256/25", "disc K": -67203, "disc F": -7467, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19, 131], "unramified outside 3N": 1}
+{"h": "16/7", "z": "256/49", "disc K": -52107, "disc F": -52107, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 11, 1579], "unramified outside 3N": 1}
+{"h": "16/9", "z": "256/81", "disc K": 1092021, "disc F": 1092021, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 149, 349], "unramified outside 3N": 1}
+{"h": "16/11", "z": "256/121", "disc K": 3688581, "disc F": 3688581, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 13, 271, 349], "unramified outside 3N": 1}
+{"h": "16/13", "z": "256/169", "disc K": 76636557, "disc F": 8515173, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 19, 31, 61, 79], "unramified outside 3N": 1}
+{"h": "16/15", "z": "256/225", "disc K": 148544253, "disc F": 16504917, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 13, 79, 487], "unramified outside 3N": 1}
+{"h": "16/17", "z": "256/289", "disc K": 258718077, "disc F": 28746453, "conductor f primes": [3], "bad primes 3N": [2, 3, 17, 29, 41, 8059], "unramified outside 3N": 1}
+{"h": "16/19", "z": "256/361", "disc K": 418355469, "disc F": 46483941, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 1429, 1549], "unramified outside 3N": 1}
+{"h": "16/21", "z": "256/441", "disc K": 640053549, "disc F": 71117061, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 1949, 12163], "unramified outside 3N": 1}
+{"h": "16/23", "z": "256/529", "disc K": 937809117, "disc F": 104201013, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 23, 31, 67, 2389], "unramified outside 3N": 1}
+{"h": "16/25", "z": "256/625", "disc K": 147446517, "disc F": 147446517, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 19, 37, 151, 463], "unramified outside 3N": 1}
+{"h": "17", "z": "289", "disc K": -16827, "disc F": -16827, "conductor f primes": [], "bad primes 3N": [2, 3, 17, 71, 79], "unramified outside 3N": 1}
+{"h": "17/2", "z": "289/4", "disc K": -2883411, "disc F": -320379, "conductor f primes": [3], "bad primes 3N": [2, 3, 17, 269, 397], "unramified outside 3N": 1}
+{"h": "17/3", "z": "289/9", "disc K": -219051, "disc F": -24339, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 17, 19, 61], "unramified outside 3N": 1}
+{"h": "17/4", "z": "289/16", "disc K": -4068603, "disc F": -452067, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 17, 19, 103], "unramified outside 3N": 1}
+{"h": "17/5", "z": "289/25", "disc K": -266787, "disc F": -29643, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 17, 41, 241], "unramified outside 3N": 1}
+{"h": "17/6", "z": "289/36", "disc K": -3711123, "disc F": -412347, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 17, 97, 109], "unramified outside 3N": 1}
+{"h": "17/7", "z": "289/49", "disc K": -119691, "disc F": -13299, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 13, 17, 31], "unramified outside 3N": 1}
+{"h": "17/8", "z": "289/64", "disc K": 187581, "disc F": 187581, "conductor f primes": [], "bad primes 3N": [2, 3, 17, 31, 2017], "unramified outside 3N": 1}
+{"h": "17/9", "z": "289/81", "disc K": 53853, "disc F": 53853, "conductor f primes": [], "bad primes 3N": [2, 3, 17, 29, 619], "unramified outside 3N": 1}
+{"h": "17/10", "z": "289/100", "disc K": 38613, "disc F": 38613, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 17, 61, 211], "unramified outside 3N": 1}
+{"h": "17/11", "z": "289/121", "disc K": 1896237, "disc F": 210693, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 17, 79, 127], "unramified outside 3N": 1}
+{"h": "17/12", "z": "289/144", "disc K": 48607749, "disc F": 5400861, "conductor f primes": [3], "bad primes 3N": [2, 3, 17, 431, 4177], "unramified outside 3N": 1}
+{"h": "17/13", "z": "289/169", "disc K": 4552389, "disc F": 505821, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 17, 139, 1213], "unramified outside 3N": 1}
+{"h": "17/14", "z": "289/196", "disc K": 104124717, "disc F": 11569413, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 17, 691, 5581], "unramified outside 3N": 1}
+{"h": "17/15", "z": "289/225", "disc K": 8978013, "disc F": 997557, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 17, 19, 37, 43], "unramified outside 3N": 1}
+{"h": "17/16", "z": "289/256", "disc K": 192677157, "disc F": 21408573, "conductor f primes": [3], "bad primes 3N": [2, 3, 17, 19, 379, 991], "unramified outside 3N": 1}
+{"h": "17/18", "z": "289/324", "disc K": 298221, "disc F": 298221, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 11, 17, 1291], "unramified outside 3N": 1}
+{"h": "17/19", "z": "289/361", "disc K": 2852733, "disc F": 2852733, "conductor f primes": [], "bad primes 3N": [2, 3, 13, 17, 19, 193, 379], "unramified outside 3N": 1}
+{"h": "17/20", "z": "289/400", "disc K": 512278533, "disc F": 56919837, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 17, 29, 59, 853], "unramified outside 3N": 1}
+{"h": "17/21", "z": "289/441", "disc K": 39432717, "disc F": 4381413, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 17, 479, 3049], "unramified outside 3N": 1}
+{"h": "17/22", "z": "289/484", "disc K": 2128869, "disc F": 236541, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 17, 19, 37, 2131], "unramified outside 3N": 1}
+{"h": "17/23", "z": "289/529", "disc K": 57934629, "disc F": 6437181, "conductor f primes": [3], "bad primes 3N": [2, 3, 17, 19, 23, 31, 3643], "unramified outside 3N": 1}
+{"h": "17/24", "z": "289/576", "disc K": 1108188837, "disc F": 123132093, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 17, 31, 73, 2591], "unramified outside 3N": 1}
+{"h": "17/25", "z": "289/625", "disc K": 82142613, "disc F": 9126957, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 17, 613, 709], "unramified outside 3N": 1}
+{"h": "18", "z": "324", "disc K": -335907, "disc F": -4147, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 29], "unramified outside 3N": 1}
+{"h": "18/5", "z": "324/25", "disc K": -596403, "disc F": -7363, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 37, 199], "unramified outside 3N": 1}
+{"h": "18/7", "z": "324/49", "disc K": -390339, "disc F": -4819, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 61, 79], "unramified outside 3N": 1}
+{"h": "18/11", "z": "324/121", "disc K": 3027213, "disc F": 37373, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19, 281], "unramified outside 3N": 1}
+{"h": "18/13", "z": "324/169", "disc K": 7638381, "disc F": 94301, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 181, 521], "unramified outside 3N": 1}
+{"h": "18/17", "z": "324/289", "disc K": 27331101, "disc F": 337421, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 17, 19, 43, 59], "unramified outside 3N": 1}
+{"h": "18/19", "z": "324/361", "disc K": 44745453, "disc F": 552413, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 373, 1481], "unramified outside 3N": 1}
+{"h": "18/23", "z": "324/529", "disc K": 101708541, "disc F": 1255661, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 23, 211, 541], "unramified outside 3N": 1}
+{"h": "18/25", "z": "324/625", "disc K": 2949453, "disc F": 36413, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 13, 2801], "unramified outside 3N": 1}
+{"h": "19", "z": "361", "disc K": -25899, "disc F": -25899, "conductor f primes": [], "bad primes 3N": [2, 3, 19, 89, 97], "unramified outside 3N": 1}
+{"h": "19/2", "z": "361/4", "disc K": -4318083, "disc F": -479787, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19, 31, 67], "unramified outside 3N": 1}
+{"h": "19/3", "z": "361/9", "disc K": -322083, "disc F": -35787, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 79, 151], "unramified outside 3N": 1}
+{"h": "19/4", "z": "361/16", "disc K": -6016491, "disc F": -668499, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 19, 61, 281], "unramified outside 3N": 1}
+{"h": "19/5", "z": "361/25", "disc K": -412587, "disc F": -45843, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 19, 37, 59], "unramified outside 3N": 1}
+{"h": "19/6", "z": "361/36", "disc K": -6514371, "disc F": -723819, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 31, 43, 181], "unramified outside 3N": 1}
+{"h": "19/7", "z": "361/49", "disc K": -329643, "disc F": -36627, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 29, 421], "unramified outside 3N": 1}
+{"h": "19/8", "z": "361/64", "disc K": -256947, "disc F": -256947, "conductor f primes": [], "bad primes 3N": [2, 3, 19, 41, 2089], "unramified outside 3N": 1}
+{"h": "19/9", "z": "361/81", "fibre": "reducible [1, 2]", "N": 228456228}
+{"h": "19/10", "z": "361/100", "disc K": 1276437, "disc F": 1276437, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 19, 139, 3061], "unramified outside 3N": 1}
+{"h": "19/11", "z": "361/121", "disc K": 1493829, "disc F": 165981, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 19, 61, 907], "unramified outside 3N": 1}
+{"h": "19/12", "z": "361/144", "disc K": 41185557, "disc F": 4576173, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 359, 607], "unramified outside 3N": 1}
+{"h": "19/13", "z": "361/169", "disc K": 33237, "disc F": 3693, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 19, 1231], "unramified outside 3N": 1}
+{"h": "19/14", "z": "361/196", "disc K": 94478589, "disc F": 10497621, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 619, 5653], "unramified outside 3N": 1}
+{"h": "19/15", "z": "361/225", "disc K": 8297613, "disc F": 921957, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 191, 1609], "unramified outside 3N": 1}
+{"h": "19/16", "z": "361/256", "disc K": 180464949, "disc F": 20051661, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 919, 1039], "unramified outside 3N": 1}
+{"h": "19/17", "z": "361/289", "disc K": 1659333, "disc F": 1659333, "conductor f primes": [], "bad primes 3N": [2, 3, 13, 17, 19, 157, 271], "unramified outside 3N": 1}
+{"h": "19/18", "z": "361/324", "disc K": 34404693, "disc F": 34404693, "conductor f primes": [], "bad primes 3N": [2, 3, 19, 1259, 9109], "unramified outside 3N": 1}
+{"h": "19/20", "z": "361/400", "disc K": 493907733, "disc F": 54878637, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 19, 149, 11161], "unramified outside 3N": 1}
+{"h": "19/21", "z": "361/441", "disc K": 38174949, "disc F": 4241661, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 461, 3067], "unramified outside 3N": 1}
+{"h": "19/22", "z": "361/484", "disc K": 746558397, "disc F": 82950933, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 19, 29, 71, 1033], "unramified outside 3N": 1}
+{"h": "19/23", "z": "361/529", "disc K": 56441637, "disc F": 6271293, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 23, 523, 571], "unramified outside 3N": 1}
+{"h": "19/24", "z": "361/576", "disc K": 1082290869, "disc F": 120254541, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 19, 229, 15913], "unramified outside 3N": 1}
+{"h": "19/25", "z": "361/625", "disc K": 80393013, "disc F": 8932557, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 31, 139, 691], "unramified outside 3N": 1}
+{"h": "20", "z": "400", "disc K": -4553955, "disc F": -505995, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 61, 79], "unramified outside 3N": 1}
+{"h": "20/3", "z": "400/9", "disc K": -6163155, "disc F": -684795, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 71, 643], "unramified outside 3N": 1}
+{"h": "20/7", "z": "400/49", "disc K": -801195, "disc F": -801195, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 31, 1723], "unramified outside 3N": 1}
+{"h": "20/9", "z": "400/81", "disc K": 38805, "disc F": 38805, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 13, 199], "unramified outside 3N": 1}
+{"h": "20/11", "z": "400/121", "disc K": 2255205, "disc F": 2255205, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 19, 41, 193], "unramified outside 3N": 1}
+{"h": "20/13", "z": "400/169", "disc K": 59630445, "disc F": 6625605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 13, 89, 709], "unramified outside 3N": 1}
+{"h": "20/17", "z": "400/289", "disc K": 231447645, "disc F": 25716405, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 13, 17, 19, 631], "unramified outside 3N": 1}
+{"h": "20/19", "z": "400/361", "disc K": 384926445, "disc F": 42769605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 73, 139, 281], "unramified outside 3N": 1}
+{"h": "20/21", "z": "400/441", "disc K": 1661445, "disc F": 184605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 31, 397], "unramified outside 3N": 1}
+{"h": "20/23", "z": "400/529", "disc K": 890010045, "disc F": 98890005, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 23, 449, 14683], "unramified outside 3N": 1}
+{"h": "21", "z": "441", "disc K": -344331, "disc F": -4251, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 109], "unramified outside 3N": 1}
+{"h": "21/2", "z": "441/4", "disc K": -6240483, "disc F": -77043, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 61, 421], "unramified outside 3N": 1}
+{"h": "21/4", "z": "441/16", "disc K": -23571, "disc F": -291, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 97], "unramified outside 3N": 1}
+{"h": "21/5", "z": "441/25", "disc K": -595107, "disc F": -7347, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 31, 79], "unramified outside 3N": 1}
+{"h": "21/8", "z": "441/64", "disc K": -58563, "disc F": -723, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 241], "unramified outside 3N": 1}
+{"h": "21/10", "z": "441/100", "disc K": 5003613, "disc F": 61773, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 59, 349], "unramified outside 3N": 1}
+{"h": "21/11", "z": "441/121", "disc K": 1026189, "disc F": 12669, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 41, 103], "unramified outside 3N": 1}
+{"h": "21/13", "z": "441/169", "disc K": 3411477, "disc F": 42117, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 101, 139], "unramified outside 3N": 1}
+{"h": "21/16", "z": "441/256", "disc K": 166567509, "disc F": 2056389, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 43, 839], "unramified outside 3N": 1}
+{"h": "21/17", "z": "441/289", "disc K": 13967397, "disc F": 172437, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 17, 229, 251], "unramified outside 3N": 1}
+{"h": "21/19", "z": "441/361", "disc K": 23450229, "disc F": 289509, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19, 31, 283], "unramified outside 3N": 1}
+{"h": "21/20", "z": "441/400", "disc K": 473167413, "disc F": 5841573, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 1249, 1559], "unramified outside 3N": 1}
+{"h": "21/22", "z": "441/484", "disc K": 721826397, "disc F": 8911437, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19, 79, 1979], "unramified outside 3N": 1}
+{"h": "21/23", "z": "441/529", "disc K": 54762237, "disc F": 676077, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 19, 23, 29, 409], "unramified outside 3N": 1}
+{"h": "21/25", "z": "441/625", "disc K": 78428493, "disc F": 968253, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11, 13, 37, 61], "unramified outside 3N": 1}
+{"h": "22", "z": "484", "disc K": -6608763, "disc F": -734307, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 73, 479], "unramified outside 3N": 1}
+{"h": "22/3", "z": "484/9", "disc K": -8617131, "disc F": -957459, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 439, 727], "unramified outside 3N": 1}
+{"h": "22/5", "z": "484/25", "disc K": -1248243, "disc F": -1248243, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 19, 61, 359], "unramified outside 3N": 1}
+{"h": "22/7", "z": "484/49", "disc K": -11660571, "disc F": -1295619, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 13, 139, 239], "unramified outside 3N": 1}
+{"h": "22/9", "z": "484/81", "disc K": -633027, "disc F": -633027, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 79, 2671], "unramified outside 3N": 1}
+{"h": "22/13", "z": "484/169", "fibre": "reducible [1, 2]", "N": 148674526}
+{"h": "22/15", "z": "484/225", "disc K": 113516613, "disc F": 12612957, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11, 641, 937], "unramified outside 3N": 1}
+{"h": "22/17", "z": "484/289", "disc K": 223749, "disc F": 24861, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 17, 8287], "unramified outside 3N": 1}
+{"h": "22/19", "z": "484/361", "disc K": 364909077, "disc F": 40545453, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 19, 787, 1321], "unramified outside 3N": 1}
+{"h": "22/21", "z": "484/441", "disc K": 575772597, "disc F": 63974733, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 1721, 12391], "unramified outside 3N": 1}
+{"h": "22/23", "z": "484/529", "disc K": 95734461, "disc F": 95734461, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 23, 2161, 14767], "unramified outside 3N": 1}
+{"h": "22/25", "z": "484/625", "disc K": 1237818213, "disc F": 137535357, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 19, 139, 17359], "unramified outside 3N": 1}
+{"h": "23", "z": "529", "disc K": -491643, "disc F": -54627, "conductor f primes": [3], "bad primes 3N": [2, 3, 23, 131, 139], "unramified outside 3N": 1}
+{"h": "23/2", "z": "529/4", "disc K": -178659, "disc F": -19851, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 13, 23, 509], "unramified outside 3N": 1}
+{"h": "23/3", "z": "529/9", "disc K": -5211, "disc F": -579, "conductor f primes": [3], "bad primes 3N": [2, 3, 23, 193], "unramified outside 3N": 1}
+{"h": "23/4", "z": "529/16", "disc K": -1347, "disc F": -1347, "conductor f primes": [], "bad primes 3N": [2, 3, 23, 31, 449], "unramified outside 3N": 1}
+{"h": "23/5", "z": "529/25", "disc K": -91203, "disc F": -91203, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 23, 43, 101], "unramified outside 3N": 1}
+{"h": "23/6", "z": "529/36", "disc K": -14143923, "disc F": -1571547, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 23, 79, 349], "unramified outside 3N": 1}
+{"h": "23/7", "z": "529/49", "disc K": -887571, "disc F": -98619, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 23, 71, 463], "unramified outside 3N": 1}
+{"h": "23/8", "z": "529/64", "disc K": -12736251, "disc F": -1415139, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 19, 23, 37, 61], "unramified outside 3N": 1}
+{"h": "23/9", "z": "529/81", "disc K": -63147, "disc F": -63147, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 23, 31, 97], "unramified outside 3N": 1}
+{"h": "23/10", "z": "529/100", "disc K": -2528307, "disc F": -280923, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 23, 29, 3229], "unramified outside 3N": 1}
+{"h": "23/11", "z": "529/121", "disc K": 486837, "disc F": 54093, "conductor f primes": [3], "bad primes 3N": [2, 3, 11, 13, 19, 23, 73], "unramified outside 3N": 1}
+{"h": "23/12", "z": "529/144", "disc K": 22778469, "disc F": 2530941, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 23, 191, 631], "unramified outside 3N": 1}
+{"h": "23/13", "z": "529/169", "disc K": 301701, "disc F": 301701, "conductor f primes": [], "bad primes 3N": [2, 3, 13, 19, 23, 67, 79], "unramified outside 3N": 1}
+{"h": "23/14", "z": "529/196", "disc K": 7875813, "disc F": 7875813, "conductor f primes": [], "bad primes 3N": [2, 3, 7, 11, 23, 41, 5821], "unramified outside 3N": 1}
+{"h": "23/15", "z": "529/225", "disc K": 6641973, "disc F": 737997, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 23, 127, 149], "unramified outside 3N": 1}
+{"h": "23/16", "z": "529/256", "disc K": 150881157, "disc F": 16764573, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 23, 751, 1063], "unramified outside 3N": 1}
+{"h": "23/17", "z": "529/289", "disc K": 12879189, "disc F": 1431021, "conductor f primes": [3], "bad primes 3N": [2, 3, 17, 23, 229, 2083], "unramified outside 3N": 1}
+{"h": "23/18", "z": "529/324", "disc K": 30363621, "disc F": 30363621, "conductor f primes": [], "bad primes 3N": [2, 3, 23, 1091, 9277], "unramified outside 3N": 1}
+{"h": "23/19", "z": "529/361", "disc K": 22126797, "disc F": 2458533, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 19, 23, 29, 367], "unramified outside 3N": 1}
+{"h": "23/20", "z": "529/400", "disc K": 449953893, "disc F": 49994877, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 23, 1471, 11329], "unramified outside 3N": 1}
+{"h": "23/21", "z": "529/441", "disc K": 35172117, "disc F": 3908013, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 23, 419, 3109], "unramified outside 3N": 1}
+{"h": "23/22", "z": "529/484", "disc K": 77135781, "disc F": 77135781, "conductor f primes": [], "bad primes 3N": [2, 3, 11, 23, 31, 61, 13597], "unramified outside 3N": 1}
+{"h": "23/24", "z": "529/576", "disc K": 1020773637, "disc F": 113419293, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 23, 1237, 2351], "unramified outside 3N": 1}
+{"h": "23/25", "z": "529/625", "disc K": 76242573, "disc F": 8471397, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 19, 23, 59, 229], "unramified outside 3N": 1}
+{"h": "24", "z": "576", "disc K": -9296451, "disc F": -114771, "conductor f primes": [3], "bad primes 3N": [2, 3, 67, 571], "unramified outside 3N": 1}
+{"h": "24/5", "z": "576/25", "disc K": -15233427, "disc F": -188067, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 41, 139], "unramified outside 3N": 1}
+{"h": "24/7", "z": "576/49", "disc K": -16971363, "disc F": -209523, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 211, 331], "unramified outside 3N": 1}
+{"h": "24/11", "z": "576/121", "disc K": 3009069, "disc F": 37149, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 29, 61], "unramified outside 3N": 1}
+{"h": "24/13", "z": "576/169", "disc K": 37324557, "disc F": 460797, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 269, 571], "unramified outside 3N": 1}
+{"h": "24/17", "z": "576/289", "disc K": 4012173, "disc F": 49533, "conductor f primes": [3], "bad primes 3N": [2, 3, 7, 11, 17, 19, 79], "unramified outside 3N": 1}
+{"h": "24/19", "z": "576/361", "disc K": 342548109, "disc F": 4228989, "conductor f primes": [3], "bad primes 3N": [2, 3, 19, 31, 37, 1229], "unramified outside 3N": 1}
+{"h": "24/23", "z": "576/529", "disc K": 830068317, "disc F": 10247757, "conductor f primes": [3], "bad primes 3N": [2, 3, 13, 23, 127, 2069], "unramified outside 3N": 1}
+{"h": "24/25", "z": "576/625", "disc K": 1201030173, "disc F": 14827533, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 277, 2549], "unramified outside 3N": 1}
+{"h": "25", "z": "625", "disc K": -682155, "disc F": -75795, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 31, 163], "unramified outside 3N": 1}
+{"h": "25/2", "z": "625/4", "disc K": -10995, "disc F": -10995, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 733], "unramified outside 3N": 1}
+{"h": "25/3", "z": "625/9", "disc K": -849555, "disc F": -94395, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 29, 31], "unramified outside 3N": 1}
+{"h": "25/4", "z": "625/16", "disc K": -15553755, "disc F": -1728195, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 109, 151], "unramified outside 3N": 1}
+{"h": "25/6", "z": "625/36", "disc K": -19187955, "disc F": -2131995, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 89, 1597], "unramified outside 3N": 1}
+{"h": "25/7", "z": "625/49", "disc K": -138795, "disc F": -138795, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 19, 487], "unramified outside 3N": 1}
+{"h": "25/8", "z": "625/64", "disc K": -19376955, "disc F": -2152995, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 13, 61, 181], "unramified outside 3N": 1}
+{"h": "25/9", "z": "625/81", "disc K": -115995, "disc F": -115995, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 11, 19, 37], "unramified outside 3N": 1}
+{"h": "25/11", "z": "625/121", "disc K": -14595, "disc F": -14595, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 11, 139], "unramified outside 3N": 1}
+{"h": "25/12", "z": "625/144", "disc K": 11575845, "disc F": 1286205, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 4513], "unramified outside 3N": 1}
+{"h": "25/13", "z": "625/169", "disc K": 1926045, "disc F": 214005, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 13, 1297], "unramified outside 3N": 1}
+{"h": "25/14", "z": "625/196", "disc K": 56714445, "disc F": 6301605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 61, 71, 97], "unramified outside 3N": 1}
+{"h": "25/16", "z": "625/256", "disc K": 14810205, "disc F": 14810205, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 131, 7537], "unramified outside 3N": 1}
+{"h": "25/17", "z": "625/289", "disc K": 238005, "disc F": 26445, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 17, 41, 43], "unramified outside 3N": 1}
+{"h": "25/18", "z": "625/324", "disc K": 27978405, "disc F": 27978405, "conductor f primes": [], "bad primes 3N": [2, 3, 5, 7, 13, 103, 199], "unramified outside 3N": 1}
+{"h": "25/19", "z": "625/361", "disc K": 20653245, "disc F": 2294805, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 19, 59, 2593], "unramified outside 3N": 1}
+{"h": "25/21", "z": "625/441", "disc K": 33413445, "disc F": 3712605, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 13, 79, 241], "unramified outside 3N": 1}
+{"h": "25/22", "z": "625/484", "disc K": 663631245, "disc F": 73736805, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 11, 359, 13693], "unramified outside 3N": 1}
+{"h": "25/23", "z": "625/529", "disc K": 50817645, "disc F": 5646405, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 23, 101, 3727], "unramified outside 3N": 1}
+{"h": "25/24", "z": "625/576", "disc K": 984936645, "disc F": 109437405, "conductor f primes": [3], "bad primes 3N": [2, 3, 5, 7, 11, 41, 2311], "unramified outside 3N": 1}
+{"summary": {"H": 25, "members": 399, "reducible fibre": 4, "unramified outside 3N": 395, "ramified at a good prime": 0, "Kummer hit": 0, "Kummer miss": 0, "rank timeouts": 0}}
