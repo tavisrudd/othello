@@ -120,3 +120,11 @@ only; geometric imports, analytic Hauptmodul and CM steps are research-scale. Op
 Tier 1 core + packaging, ~6-8 agent-weeks; (2) plus strict-feasible Tier 2 and Tier 3 deductions behind
 hypothesis interfaces, ~14-20 agent-weeks, needs a per-row waiver; (3) full strictness, multi-year.
 Toolchain: Lean v4.36.0, Mathlib tag v4.36.0. Stopped for the author's scope decision.
+
+*** Decision 2026-12-09 (Tavis): Option 1
+:PROPERTIES:
+:ID: org:01a25e8a-6202-7081-8b13-550ca347e474
+:ADDED: [2026-12-09 Wed 23:00]
+:END:
+Strict Tier 1 core plus the m1-style standalone package and metadata (scoping-report.md section 7,
+Option 1). Arithmetic and geometric tiers are out of this milestone.
