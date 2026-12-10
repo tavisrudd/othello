@@ -228,6 +228,10 @@ source = "papers/icosahedral-cubic-pencil"
 paper_ids = ["icosahedral_cubic_pencil"]
 disposition = "active"
 
+[[repository.exclude_glob]]
+pattern = "lean/**"
+reason = "the paper-local Lean formalization is in progress and is exported once its milestone is complete"
+
 [[repository.rewrite]]
 path = "Makefile"
 old = ".PHONY: all check evidence hashes lint manuscript warnings clean distclean"
