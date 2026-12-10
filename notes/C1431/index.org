@@ -1,0 +1,61 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1431
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1422 capstone discussion 2026-12-09: closing reconstruction theorem for icosahedral-cubic-pencil (series Paper VI), item 3
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
+:ID: org:01a25dc8-f09b-7786-8488-b4b591a044ba
+:ADDED: [2026-12-09 Wed 19:29]
+:END:
+#+title: C1431 — Equivariant Torelli for the icosahedral cubic pencil: is the A5-period map P^1_z -> modular curve of degree one, and do point counts determine the member
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25dc8-f09b-7786-8488-b4b455f17cde
+:ADDED: [2026-12-09 Wed 19:29]
+:END:
+
+Successor of C1422 (paper =papers/icosahedral-cubic-pencil/=, commit 7351c6e47). Closing
+"reconstruction from a shadow" theorem for the Clebsch series capstone. Inputs in that paper:
+prop:equivariant-siegel (A5-fixed Siegel locus = upper half-plane, commutant SL(M)), prop:hauptmodul
+(z Hauptmodul of X0(3)), prop:isogeny (J(X_z) ~ R_z^5), thm:torsor. Six-axis lattice model:
+=cubic-stabilization-m1= companion (lem:relative-six-axis, prop:principal-gluing-packet).
+Question: the period map from the smooth locus of the z-line to its component Gamma\H of the
+A5-equivariant Siegel locus; is it of degree one, i.e. is Gamma (the stabilizer of the lattice in
+SL(M)) exactly the image of Gamma_0(3) under z -> (R_z -> E_z), so that z determines the member
+(equivariant Torelli)? Then: does #X(F_p) = 1+p+p^2+p^3-5p a_p(R_z) over enough p determine z
+(Frobenius traces determine R_z up to isogeny; isogeny class plus the 3-isogeny structure)?
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25dc8-f09b-7786-8488-b4b393063c1c
+:ADDED: [2026-12-09 Wed 19:29]
+:END:
+
+- Allowed paths: =notes/C1431/=. Paper edits to =papers/icosahedral-cubic-pencil/= only with a
+  separate go-ahead.
+- Acceptance: a proof or disproof that the equivariant period map has degree one (identify Gamma
+  from the six-axis lattice: stabilizer of L in SL(M) versus Gamma_0(3), with the golden 2-primary
+  gluing), exact certificates per research-reproducibility conventions; a precise statement of what
+  point counts determine (z, z up to Fricke, or isogeny class only), with proof.
+
+* TODO Equivariant Torelli for the icosahedral cubic pencil: is the A5-period map P^1_z -> modular curve of degree one, and do point counts determine the member
+:PROPERTIES:
+:ID: org:01a25dc8-f09b-7786-8488-b4b291f6b718
+:ADDED: [2026-12-09 Wed 19:29]
+:END:
+
+1. Compute Gamma = Stab_{SL(M)}(L) in the six-axis model; compare with Gamma_0(3) (and any 2-level
+   structure from the golden gluing); degree of P^1_z -> Gamma\H.
+2. Equivariant Torelli: X_z = X_z' (A5-equivariantly or not) iff z = z'? Use Clemens-Griffiths
+   Torelli plus step 1; account for z -> 729/z (Fricke) and complex conjugation.
+3. Point-count shadow: which data among {a_p(R_z)} determine z; test on the CM table.
+Stop on a decided degree in step 1 (with proof) and a stated answer for step 3.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
