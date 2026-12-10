@@ -252,3 +252,43 @@ batch-1) wired in. Full gate rerun: build success, =--source-only= and =--axiom-
 within {propext, Classical.choice, Quot.sound}, exact-target =--no-build= current. Build times:
 =EquivariantPresentationCertificate= 1:19 (2.2 GB), =PaperInterface= closure 1:12 (2.0 GB); the 12-minute
 module is gone. No row changed coverage status (17 absent, 9 fragment, 4 complete).
+
+*** Progress 2026-12-10: milestone step 2, batch 2
+:PROPERTIES:
+:ID: org:01a261cd-18a8-74a5-a97c-c14af4432118
+:ADDED: [2026-12-10 Thu 14:12]
+:END:
+Commit =588d9df9c=. Three of the five rows landed; =thm:klein= (location) and =prop:golden= (lattice part)
+were not started in Lean (see below). Checker =--source-only= and =--axiom-log= PASS; 39 terminals
+within {propext, Classical.choice, Quot.sound}; exact-target =--no-build= gate current.
+- lem:rational-rho (row =fragment=, was absent): =PaperInterface.SpecialMembers=:
+  =rationalRho_presentations_eq_roots= (field with 2,3,5 != 0 and zeta_5: the Pfaffian of aN_0 + bN_inf is
+  a non-zero multiple of s + t c at the six-point coordinates of every quartic iff a != 0 and
+  rho = sqrt5 b/a is a root of f_t). Module =PresentationRoots=. Gap: the Galois-set statement (Galois
+  action on presentations, descent datum, uniqueness of the isomorphism of S_3 covers).
+- prop:fermat forward (row =fragment=, was absent): =fermatMember_isomorphism= (ring with omega,
+  omega^2+omega+1 = 0: (2 omega+1)^2 = -3, sum_i l_i^3 = 9 (s + (2 omega+1) c) on H, and N l = 6 y,
+  so an explicit linear isomorphism H -> R^5 carries X_t, t^2 = -3, to the Fermat cubic when 6 is a
+  unit). Generated module =FermatMemberCertificate= (=verification/generate_fermat_certificate.py=,
+  =--check= mode; A_4-eigenform translates computed by the generator, Lean checks the identities).
+  Gap: the converse (Aut(Fermat), H^1(A_5, T), Schur).
+- rem:hartlieb (prose =rem-hartlieb=, fragment): =hartlieb_alternating_subgroup= (every A_5 in
+  C_3 x S_5 is {1} x A_5), =hartlieb_permutation_decomposition= (permutation action is 1 + 4),
+  =hartlieb_pencil_no_fixed_vector= (H has no fixed vector, so not isomorphic). Module
+  =AlternatingSubgroupProduct=. Gaps: irreducibility of the 4-summand; the C_3 x S_5 action on C^5 is
+  the cited model.
+- thm:klein location: not started. Route (scoping report): Weil representation over Q(zeta_11), the
+  A_5 = <ulu, u^2 l^6>, intertwiner P to the permutation model, pull-back of Klein's cubic. In Lean
+  this is a cubic identity in 5 variables with coefficients in a degree-10 (or larger, if the
+  normalized A_5 matrices need cube roots) cyclotomic field plus an invertibility certificate for P;
+  expected =linear_combination= size about 10^3 terms per identity. Estimate: 1-2 agent-days, build
+  likely within the 2-minute module cap if sharded by identity; feasibility of the field of definition
+  of P not yet checked in Python.
+- prop:golden lattice part: not started. Route: per gluing kernel (20 cases), integer certificates
+  checked by =decide=: basis of the overlattice, G G' = 1 for the Gram matrix (unimodular),
+  g B = B X_g for the two generators (A_5-stable), and Smith form U A V = D with unimodular U, V for
+  A = [X_a - 1; X_b - 1]; plus one generic Lean lemma reading {u : A u integral}/Z^10 as cyclic of order
+  d from the Smith form. Data: =verification/modular/lattice.py=. Estimate: about one agent-day; all
+  matrices are 10x10 or 20x10, so modules stay small.
+Build costs: slowest new module =AlternatingSubgroupProduct= (about 10 s elaboration); =PaperInterface=
+closure including all three new modules 21 s, 1.5 GB. No module above 1:20 or 2.2 GB in the package.
