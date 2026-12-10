@@ -42,7 +42,7 @@ def outside_constant() -> float:
 def crossing(curve):
     """First u where the conditioned agreement falls to 7/12 (linear interpolation)."""
     target = 7 / 12
-    for (u0, _, a0), (u1, _, a1) in zip(curve, curve[1:]):
+    for (u0, _, a0, *_), (u1, _, a1, *_) in zip(curve, curve[1:]):
         if a0 >= target > a1:
             return u0 + (a0 - target) * (u1 - u0) / (a0 - a1)
     return float("nan")
@@ -53,7 +53,7 @@ def main() -> None:
     runs = []
     for p in sorted(data.glob("eps-*.json"), key=lambda p: -float(p.stem[4:])):
         r = json.loads(p.read_text())
-        a1 = next(a for u, _, a in r["agreement"] if abs(u - 1.0) < 1e-9)
+        a1 = next(a for u, _, a, *_ in r["agreement"] if abs(u - 1.0) < 1e-9)
         runs.append(
             {
                 "eps": r["eps"],
@@ -61,6 +61,7 @@ def main() -> None:
                 "mean_residence_u": r["mean_residence_u"],
                 "mean_residence_u_se": r["mean_residence_u_se"],
                 "outside_fraction": r["outside_fraction"],
+                "outside_fraction_se": r["outside_fraction_se"],
                 "crossing_7_12": round(crossing(r["agreement"]), 4),
                 "conditioned_agreement_u1": a1,
                 "agreement": r["agreement"],
@@ -95,7 +96,7 @@ def main() -> None:
     tr = np.loadtxt(data / "trace" / "eps-0.0025-replica0.tsv")
     u, idx, m = tr[:, 0], tr[:, 1], tr[:, 2]
     core = m > 0.95
-    ax_t.scatter(u[core], idx[core], s=2.0, color=ink, lw=0, label="in a core ($m>0.95$)")
+    ax_t.scatter(u[core], idx[core], s=2.0, color=ink, lw=0, label="in an overlap set ($m>0.95$)")
     ax_t.scatter(u[~core], idx[~core], s=2.0, color="#b8c0c8", lw=0, label="outside")
     ax_t.set_yticks(range(1, 7))
     ax_t.set_ylim(0.5, 7.4)
@@ -114,6 +115,8 @@ def main() -> None:
     for r, c, ls, mk in zip(shown, blues, styles, markers):
         ag = np.array(r["agreement"])
         diff = ag[:, 2] - (1 / 6 + 5 / 6 * np.exp(-RATE * ag[:, 0]))
+        # band: +-2 standard errors across replicas
+        ax_a.fill_between(ag[:, 0], diff - 2 * ag[:, 3], diff + 2 * ag[:, 3], color=c, alpha=0.25, lw=0)
         ax_a.plot(
             ag[:, 0], diff, color=c, ls=ls, lw=1.3, marker=mk, ms=3, markevery=5,
             label=rf"$\varepsilon={r['eps']:g}$",
@@ -127,14 +130,15 @@ def main() -> None:
     # (c) fraction of samples outside every core versus c eps^{1/2}
     eps = np.array([r["eps"] for r in runs])
     out = np.array([r["outside_fraction"] for r in runs])
+    out_se = np.array([r["outside_fraction_se"] for r in runs])
     ee = np.geomspace(eps.min() / 1.3, eps.max() * 1.3, 50)
     ax_r.plot(ee, c_out * np.sqrt(ee), color="#c0392b", lw=1.4, label=rf"$c\,\varepsilon^{{1/2}}$, $c\approx{c_out:.2f}$")
-    ax_r.plot(eps, out, "o", ms=4, color=ink, label="simulation")
+    ax_r.errorbar(eps, out, yerr=2 * out_se, fmt="o", ms=4, color=ink, capsize=2, lw=1, label=r"simulation ($\pm2$ s.e.)")
     ax_r.set_xscale("log")
     ax_r.set_yscale("log")
     ax_r.set_xlabel(r"$\varepsilon$")
-    ax_r.set_ylabel("fraction outside every core")
-    ax_r.set_title("(c) mass outside the cores", fontsize=9, loc="left")
+    ax_r.set_ylabel("fraction outside every overlap set")
+    ax_r.set_title("(c) mass outside the overlap sets", fontsize=9, loc="left")
     ax_r.legend(fontsize=7, frameon=False, loc="upper left")
     fig.savefig(out_pdf)
 

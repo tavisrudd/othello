@@ -38,6 +38,9 @@ before the next release):**
    t·μ(E_δ^c) → 0, says why the paper stops at fdd (a tightness estimate is not proved) and what a
    pointwise start needs. No soft-topology theorem stated.
 5. Error bars for figure panels (b)–(c); Rust version for the simulation data.
+   Done 2026-12-10: the simulation now records per-replica standard errors; full deterministic rerun
+   (~2 h, 12 cores) reproduced every pooled value bit-for-bit; figure shows ±2 s.e. bands (b) and
+   bars (c); README records rustc 1.95.0; SHA256SUMS and evidence manifest refreshed.
 6. Notation pass (u, κ, ℓ, τ, "core", s_α vs s_i; spelling).
    Done 2026-12-10 except κ (renamed with item 8): six states indexed s_a/s_j (thm:graph digest
    refreshed after re-review), Weierstrass variable x, lag Δ_r, tail bound b_δ(R), left null vector w,
