@@ -16,6 +16,7 @@ digraph manuscript {
   "lem:slice" [fillcolor="#ffffff", tooltip="absent"];
   "lem:trace" [fillcolor="#ffffff", tooltip="absent"];
   "lem:tube-limit" [fillcolor="#ffffff", tooltip="absent"];
+  "prop:three-torus" [fillcolor="#ffffff", tooltip="absent"];
   "thm:bridge" [fillcolor="#fde8c8", tooltip="fragment"];
   "thm:cap" [fillcolor="#ffffff", tooltip="absent"];
   "thm:general" [fillcolor="#ffffff", tooltip="absent"];
@@ -52,12 +53,16 @@ digraph manuscript {
   "thm:cap" -> "thm:time" [style=dashed];
   "thm:cap" -> "thm:time" [style=solid];
   "thm:general" -> "lem:general-cyl" [style=dashed];
+  "thm:general" -> "prop:three-torus" [style=dashed];
+  "thm:general" -> "prop:three-torus" [style=solid];
   "thm:general" -> "thm:general-markov" [style=dashed];
   "thm:general" -> "thm:general-markov" [style=solid];
   "thm:general" -> "thm:poincare" [style=dashed];
   "thm:general" -> "thm:poincare" [style=solid];
   "thm:general-markov" -> "cor:conditioned-start" [style=dashed];
   "thm:general-markov" -> "cor:conditioned-start" [style=solid];
+  "thm:general-markov" -> "prop:three-torus" [style=dashed];
+  "thm:general-markov" -> "prop:three-torus" [style=solid];
   "thm:general-markov" -> "thm:markov" [style=solid];
   "thm:graph" -> "thm:cap" [style=solid];
   "thm:graph" -> "thm:markov" [style=solid];

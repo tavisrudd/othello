@@ -166,6 +166,16 @@
       "statement_digest": "1e4f685e9c0a21f3e20ead66f4f1f90314a01a2a6f454711a4da450ae292ce63"
     },
     {
+      "manuscript_label": "prop:three-torus",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Flat torus (R/2piZ)^3, U(x) = sum_{i<j} sin^2 x_i sin^2 x_j, V = 0; zero set = cube graph on {0,pi}^3 with doubled edges; junction quartic q = x1^2x2^2 + x1^2x3^2 + x2^2x3^2; cube Laplacian Delta.",
+      "hypotheses": "None beyond the stated U and V = 0 (the hypotheses of thm:general are verified in the proof with N = d = 3, f = 0).",
+      "conclusion": "Z_{eps,0} ~ 4 Gamma(1/4)^3 eps^{3/4}, Gibbs limit uniform on the eight vertices, U/eps => Gamma(3/4,1); full-arc conductance 2 and eps^{5/4} E tau_B -> limit tending to Gamma(1/4)^3/24 as delta -> 0; valley-index chain on timescale eps^{-5/4} with generator Q = 8 Gamma(1/4)^{-3} Delta, nonzero rates 16, 32, 48 times Gamma(1/4)^{-3} (multiplicities 3, 3, 1).",
+      "cautions": "Absent from Lean. Illustrative instance of thm:general and thm:general-markov; the mass m_i = Gamma(1/4)^3/2 is computed in closed form in the proof. Same modes of convergence as those theorems (no path-space statement).",
+      "statement_digest": "a7f6336a23cc82eff781e871230a224bc73b11787da325b3ce6db980771d53e6"
+    },
+    {
       "manuscript_label": "thm:poincare",
       "coverage": "absent",
       "declarations": [],

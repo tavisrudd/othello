@@ -25,6 +25,9 @@ before the next release):**
    halving and `δ₀ ≤ ¼ min L_e` moved there) and both Markov theorems refer to `thm:poincare`'s δ₀.
    Claim rows of both re-reviewed (unchanged text), digests refreshed.
 3. Three-torus example as a complete statement with explicit constants (∫e^{-q} = Γ(1/4)³/2).
+   Done 2026-12-10: `prop:three-torus` (Section 7) with proof; Z ~ 4Γ(1/4)³ε^{3/4}, conductance 2,
+   hitting-time limit Γ(1/4)³/24, generator 8Γ(1/4)^{-3}Δ_cube; ∫e^{-q} checked numerically (mpmath).
+   New claim-map and ledger rows; coverage snapshots and evidence manifest refreshed.
 4. Soft-topology statement (expected time outside valleys → 0).
 5. Error bars for figure panels (b)–(c); Rust version for the simulation data.
 6. Notation pass (u, κ, ℓ, τ, "core", s_α vs s_i; spelling).
