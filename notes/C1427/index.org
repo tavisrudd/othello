@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1427
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1422 recent-advances connections, sec 7 (Alpoge claims as working conjectures, user request 2026-12-09)
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-09 Wed 18:18]
+  Agent: opus-5.5-medium
+  Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+- Card state STARTED → DONE [2026-12-09 Wed 18:25]
+  Note: Part (b) pre-empted by Hartlieb Thm 0.4; part (a) sharpened: A5 Shimura curve = X(Gamma0(3) meet Gamma^2), period map open immersion, complement = cusps + Theorem A branch members; chordal points = icosahedral hyperelliptic Jacobian (evidence)
   Agent: opus-5.5-medium
   Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
 :END:
@@ -49,10 +53,15 @@ cubic threefolds.
   commutant of G in Sp_10(R), dimension of the G-equivariant Shimura locus, and whether the G-cubics
   fill it; exact group-character certificates.
 
-* TODO Special families of cubic threefolds: the A5 pencil as the A5-equivariant Shimura curve, and the commutant test over the Wei-Yu groups (effective Zilber-Pink specialization)
+* DONE Special families of cubic threefolds: the A5 pencil as the A5-equivariant Shimura curve, and the commutant test over the Wei-Yu groups (effective Zilber-Pink specialization)
 :PROPERTIES:
 :ID: org:01a25d87-3fbb-73fa-b650-134ff1b6d16d
 :ADDED: [2026-12-09 Wed 18:17]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-09 Wed 18:25] \\
+  Agent: opus-5.5-medium
+  Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
 :END:
 
 1. Prove (a): commutant computation, Shimura datum, dimension; compare with the pencil (degree of
@@ -66,3 +75,15 @@ Stop when the table is complete and the A5 case is a written proposition.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- 2026-12-09: report =notes/C1427/report.md=; bundle =notes/C1427/= (=shimura.py=, =chordal_point.gp=, =SHA256SUMS=).
+  - Part (b) PRE-EMPTED: Hartlieb arXiv:2304.03214v2 Thm 0.4/6.1 (Wei-Yu groups through the same
+    criterion: cyclic locus, A4 surface, A5 curve), Prop 5.7 (A5 curve special). Correction found:
+    Hartlieb's Lemma 5.5 proof / Rem 5.8 put Y6 in M_{H1}; false (its A5 is 4+1).
+  - Part (a) SURVIVES, sharpened: the A5-equivariant locus of the six-axis lattice type is
+    Gamma_0(3) meet Gamma^2 \ H (index 8, genus 0, cusps 2 and 6, two elliptic points of order 3);
+    the pencil's period map is an open immersion onto it; the complement is the cusps plus exactly
+    Theorem A's four branch members (five-A2 = elliptic points; chordal = icosahedral hyperelliptic
+    Jacobian y^2 = x(x^10+11x^5-1), J ~ E^5 with E the -2 twist of R'_5, tested at 73 primes = 1 mod 5).
+  - Extraction pass: six candidates, two cheap-tested (both pass), none allocated; folded into the
+    C1422 paper. A4 surface and Theorem P for A4 recorded as next questions.

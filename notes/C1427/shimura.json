@@ -1,0 +1,15 @@
+{
+ "T' = T (no extra lattice on an axis)": true,
+ "|K| = 6^4": true,
+ "stabilizer order in SL2(Z/6)": 18,
+ "stabilizer == {c = 0 mod 3} x {mod 2 in A3}": true,
+ "index in SL2(Z)": 8,
+ "-1 in Gamma_L": true,
+ "cusp width at infinity": 2,
+ "cusp width at 0": 6,
+ "cosets": 8,
+ "fixed cosets of S (elliptic points of order 2)": 0,
+ "fixed cosets of ST-type element of order 3 in PSL2 (elliptic points of order 3)": 2,
+ "number of cusps (widths sum to index)": 2,
+ "genus": "0"
+}

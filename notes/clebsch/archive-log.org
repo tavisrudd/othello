@@ -15,6 +15,7 @@
 - [2026-11-26 Thu 21:57] [[file:../C1241/index.org][C1241]] — Export residue scrubbed (fb3971824), q13 gate name (d4b518e11); 3 mirrors synced; sparse-shadow golden-contract path-only change signed off by user 2026-11-26
 - [2026-12-09 Wed 16:26] [[file:../C1418/index.org][C1418]] — chordal-conference-reconstruction rewritten, cold-read, repaired, retitled; v0.5.0 exported and pushed; deferred minors listed on the card
 - [2026-12-09 Wed 16:26] [[file:../C1421/index.org][C1421]] — Scoping: same A5 pencil across Clebsch, cubic-threefold and Sym5 papers; conditional go on the pencil paper (C1422)
+- [2026-12-09 Wed 18:25] [[file:../C1427/index.org][C1427]] — Part (b) pre-empted by Hartlieb Thm 0.4; part (a) sharpened: A5 Shimura curve = X(Gamma0(3) meet Gamma^2), period map open immersion, complement = cusps + Theorem A branch members; chordal points = icosahedral hyperelliptic Jacobian (evidence)
 * COMMENT meta
 :PROPERTIES:
 :LANE: clebsch

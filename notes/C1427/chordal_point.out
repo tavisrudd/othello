@@ -1,0 +1,5 @@
+j(R'_5) = 16384/5  j1(5) = 16384/5
+disc f = Mat([5, 25])
+primes tested p = 1 mod 5, p < 2000: 73
+MATCH twist delta = -2 : tr = 5 a_p(R'_5^delta)
+MATCH twist delta = -10 : tr = 5 a_p(R'_5^delta)
