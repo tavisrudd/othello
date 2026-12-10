@@ -62,3 +62,19 @@ Stop when the table over the stated box is complete and certified.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+*** Progress 2026-12-09
+:PROPERTIES:
+:ID: org:01a25d9b-bbe0-7574-8cdc-55b16000d4a8
+:ADDED: [2026-12-09 Wed 18:40]
+:END:
+- Report: notes/C1426/report.md (bundle: c1426.gp, c1426-output.txt, check_c1426.py, c1426-aut.gp,
+  SHA256SUMS; independent Python replay CHECK OK).
+- f_h = -(h-1)^2(h^2-5)/(36(h^2+3)^3) * g_h(v), explicit.  Both quotients of D_h are Q(h)-isomorphic
+  to R_{h^2}, so Jac(D_h) ~ R_{h^2}^2.
+- D_h has 8 generic Q(h)-points (x = +-(h+1)/2, +-2/(h-1)); their images are torsion for no rational
+  h other than 0 and 1, so rank R_{h^2}(Q) >= 1 for all rational h: the rank-0 quotient route never
+  applies.  Box a/b <= 7 (34 members) and the +-10 extension (125 members): all open, ranks 1..4 exact.
+- Lines meeting l0 also come from a second family over the cubic discriminant component (genus-4 G_h);
+  generic: 14 Q(h)-lines meeting l0, in A5-orbits 15+30+30.  Extra lines at h = 3, 7/3, 4 (and +-1/9).
+- X_h = X_{-h} over Q (q -> 2q).  Next: bielliptic quadratic Chabauty at z = 1, 9 needs Sage/Magma.

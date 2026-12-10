@@ -1,0 +1,7 @@
+h=2: reduced automorphism group order 2
+h=1/3: reduced automorphism group order 2
+h=7/3: reduced automorphism group order 2
+h=4: reduced automorphism group order 2
+h=-1: reduced automorphism group order 2
+h=3: reduced automorphism group order 2
+DONE
