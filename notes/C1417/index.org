@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1417
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1404 closeout: headline is a theorem modulo H3a; targeted search (report Sec. 15) supports it; Claim P route
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-09 Wed 13:33]
   Agent: opus-5.5-medium
   Session-ID: 7121d928-27cb-4d23-9b02-f1c83692b4a0
+- Card state STARTED → DONE [2026-12-10 Thu 10:31]
+  Note: H3a at order 26: exact on flat tori, hexagon spaces and isolated k=11 arcs; numerically certified on Y (deg 5200, trace-tested) and for completeness of the decomposition of X_C. Exact (C) and geometry of Y -> C1437. Report notes/C1417/2026-12-09-report.md
+  Agent: opus-5.5-medium
+  Session-ID: bac24b22-285b-4758-a687-1e4cdd1401a0
 :END:
 #+title: C1417 — Order-26 H3a: prove kappa>=6 forces z^2 two-valued (Claim P), closing the binary-vertex selection theorem
 #+date: 2026-12-09
@@ -54,15 +58,19 @@ between binary states; the arc lemma (13.2) and exact ray table (13.3) then give
   decomposition of the complexified ground locus only if cheaper routes fail.
 - Stop: proof or counterexample, or a written route assessment if all routes stall.
 
-* TODO Order-26 H3a: prove kappa>=6 forces z^2 two-valued (Claim P), closing the binary-vertex selection theorem
+* DONE Order-26 H3a: prove kappa>=6 forces z^2 two-valued (Claim P), closing the binary-vertex selection theorem
 :PROPERTIES:
 :ID: org:01a25c7e-0bdf-711c-80dc-facaec211666
 :ADDED: [2026-12-09 Wed 13:28]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-10 Thu 10:31] \\
+  Agent: opus-5.5-medium
+  Session-ID: bac24b22-285b-4758-a687-1e4cdd1401a0
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Report: =notes/C1417/2026-12-09-report.md= (status table Sec. 8, mystery ledger Sec. 9, closeout Sec. 10).
+Outcome: Claim P not proved directly; H3a settled instead through the numerical irreducible
+decomposition of the order-26 ground locus. Exact on the flat tori, hexagon spaces and isolated
+k = 11 arcs; numerically certified on Y (degree 5200, trace-tested) and for completeness. The exact
+proof of claim (C) on Y and the geometry of Y moved to C1437.

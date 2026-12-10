@@ -1,0 +1,8 @@
+# P=5 DIM=3 SEED=1417 witness=5915 t=[1.0, -1.0, 0.5] failures=Dict(-1.0 => 0, 0.5 => 0, 1.0 => 0)
+# class npts rel_nonlinearity  (|tr(1)+tr(-1)-2tr(0)| and |tr(.5)-(tr(0)+tr(1))/2|, relative to sum |a|)
+tori       325  3.609e-14  9.007e-15
+hexagon    390  3.617e-14  9.040e-15
+Y         5200  2.097e-14  5.251e-15
+all       5915  1.819e-14  4.551e-15
+ctl:Y-1   5199  7.280e-07  6.832e-08
+ctl:all-1hex  5914  2.612e-06  3.872e-07

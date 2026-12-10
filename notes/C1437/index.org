@@ -1,0 +1,62 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1437
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1417 closeout: H3a exact on tori, hexagon spaces and isolated arcs; (C) on Y numerical only
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: bac24b22-285b-4758-a687-1e4cdd1401a0
+:ID: org:01a26100-c7d4-7161-8447-33db55bacb84
+:ADDED: [2026-12-10 Thu 10:29]
+:END:
+#+title: C1437 — Order-26 Y: exact proof that the degree-5200 3-fold Y has no kappa jumps of its own (claim (C)), and the geometry of Y (degree, Calabi-Yau question)
+#+date: 2026-12-10
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26100-c7d4-7161-8447-33dab8464c80
+:ADDED: [2026-12-10 Thu 10:29]
+:END:
+
+Successor of C1417 (report =notes/C1417/2026-12-09-report.md=, Secs. 6-9). The complexified
+order-26 ground locus decomposes numerically as 325 flat 3-tori (degree 1), 78 hexagon spaces
+(degree 5), one irreducible 3-fold Y (degree 5200) and 1950 isolated k = 11 arcs, with no
+components of dimension 0 or 2. H3a (every real ground state with kappa >= 6 is a binary vertex or
+on a fully degenerate k = 5 arc) is exact on the tori, the hexagon spaces and the isolated arcs.
+The one piece without an exact argument is claim (C): Y has no kappa-jump locus of its own
+(kappa = 3 on Y away from the tori, hexagon spaces and vertices). Evidence for (C): two targeted
+searches (C1404 Sec. 15; C1417 Sec. 7.1), no landing with generic phases. Near the vertices (C) is
+exact by H1 (the vertex tangent cone is the cone over the smooth genus-11 K3).
+
+Open geometry (C1417 Mystery ledger): deg Y = 5200 = 2 x 130 x 20 (twice the total vertex
+multiplicity); is the projective closure of Y a Calabi-Yau 3-fold with 130 singular points modelled
+on the K3 cone?
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26100-c7d4-7161-8447-33d9cc6d3003
+:ADDED: [2026-12-10 Thu 10:29]
+:END:
+
+- Allowed paths: =notes/C1437/=; read-only use of =notes/C1417/= and =notes/C1404/=.
+- Accept: an exact proof of (C), with any computation as a committed certificate per
+  =notes/research-reproducibility-conventions.md=; or a real kappa-jump point of Y, with its effect
+  on the order-26 exponent picture.
+- Routes: Claim P4 (kappa >= 4 forces z^2 to take at most 6 values, which reduces (C) to finitely
+  many block types); explicit equations or a parametrization of Y (start from the vertex K3 cones
+  and the symmetry group); a restriction to the real points of Y only.
+- Secondary (does not gate acceptance): explain deg Y = 5200; decide the Calabi-Yau question
+  (canonical class of the closure, singularities at the 130 vertices). A Fable sub-agent is
+  justified for the geometry if the exact routes stall.
+- Stop: proof or counterexample of (C), or a written route assessment.
+
+* TODO Order-26 Y: exact proof that the degree-5200 3-fold Y has no kappa jumps of its own (claim (C)), and the geometry of Y (degree, Calabi-Yau question)
+:PROPERTIES:
+:ID: org:01a26100-c7d4-7161-8447-33d8b258165d
+:ADDED: [2026-12-10 Thu 10:29]
+:END:
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
