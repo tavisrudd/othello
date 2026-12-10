@@ -20,3 +20,16 @@ TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinParameter_mod_eleven: pro
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.matchingQuotientCubic_is_kleinReduction: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.affineFixedPoints_torsor: propext, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.torusInvariants_firstCohomology: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_hom_basis: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_integral_basis: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_pfaffian_formula: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_pfaffian_formula_ring: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_binary_pfaffian: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_sixPoint_coordinates: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_charP: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.invariantCubicForms_eq_span: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.invariantCubicForms_independent: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.chordalPresentation_transvectantOne: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.chordalPresentation_odd_symmetry: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.fricke_branchValues_not_stable: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_pfaffian_ne_zero: propext, Classical.choice, Quot.sound
