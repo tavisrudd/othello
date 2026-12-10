@@ -136,3 +136,22 @@ Toolchain: Lean v4.36.0, Mathlib tag v4.36.0. Stopped for the author's scope dec
 :END:
 Strict Tier 1 core plus the m1-style standalone package and metadata (scoping-report.md section 7,
 Option 1). Arithmetic and geometric tiers are out of this milestone.
+
+*** Milestone plan (Option 1), in order; one build owner at a time
+:PROPERTIES:
+:ID: org:01a25e8a-ae5d-76d8-b218-5ce65779efea
+:ADDED: [2026-12-09 Wed 23:01]
+:END:
+1. Package skeleton at =papers/icosahedral-cubic-pencil/lean/= (Lean v4.36.0, Mathlib v4.36.0
+   =fc4f59e5=), flake, README, PaperInterface + Verification.AxiomAudit, adapted
+   check_formal_artifact.py / claims.json / expected_axioms.txt; first guarded build with
+   =--cache-mode require= to validate the Mathlib cache. Then the S rows: def-pencil and
+   model-identity, thm:pfaffian (2) and (3) with tab:fibres, prop:klein-11,
+   [conclusion-generalization], def:presentation centre remark.
+2. M rows: inv-cubics-pencil, thm:pfaffian (1) with copied pfaffianSix, char-p clause,
+   rem:chordal-sl2, lem:rational-rho, prop:fermat forward, thm:klein location, rem:hartlieb,
+   prop:golden lattice part.
+3. L rows: rep-facts (irrep completeness), thm:pfaffian (5) with rem:singular-members.
+Deferred to milestone 2: thm:pfaffian (4) ramification clause, prop:singular.
+Open for the author: claims.json needs labels for unlabelled environments (ThmA-C, two remarks);
+prose-only claims need either environments or a checker extension (scoping report section 6).
