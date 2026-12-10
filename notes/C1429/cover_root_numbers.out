@@ -1,0 +1,4 @@
+  ***   Warning: new stack size = 512000000 (488.281 Mbytes).
+N(delta) = 24025  (paper: 155^2 = 24025)
+F_1: disc != 0: 1  conductor norm = 3851595000 = [2, 3; 3, 2; 5, 4; 11, 1; 31, 1; 251, 1]  root number w = 1  => 2-Selmer corank is even
+F_delta: disc != 0: 1  conductor norm = 11382492371184 = [2, 4; 3, 2; 11, 1; 31, 5; 251, 1]  root number w = -1  => 2-Selmer corank is odd

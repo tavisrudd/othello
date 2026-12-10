@@ -1,0 +1,7 @@
+  ***   Warning: new stack size = 512000000 (488.281 Mbytes).
+A1 j(E_+) - 6912 s/(s+1)^2 = 0
+A2 j(E_-) + 6912 s/(s-1)^2 = 0
+A3 j(E_2) + 6912 s^2/(s^2-1)^2 = 0
+B parameters: 2203  primes: 36 (11..397)  height bound N = 60
+B unseparated pairs: 0  min usable primes per parameter: 29
+C parameters with a possible CM factor: 0

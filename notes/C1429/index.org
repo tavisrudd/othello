@@ -61,3 +61,15 @@ cubic pencil (C1422) is already covered; skip it.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Progress 2026-12-09 (sub-agent pass): all three inputs and the C1422 precedent read; every portfolio
+paper paired against the briefing.  Six openings found, each backfillable without an unproved claim:
+cubic-stabilization-irrationality (isogeny partners in the rational pencil are only u = +-t;
+Mazur-Kenku), sym5-griffiths-level3 (root numbers w(F_1) = +1, w(F_delta) = -1 fix Selmer parity),
+ame_lu (deterministic witnesses from the machine-checked Dirichlet GRH), cm-divisor-threshold
+(integral Hodge on Jac(y^2 = x^9 - 1)), sym5-fano-family (density one to cofinite), and
+sym3-griffiths-cofinite (structured exceptional set for rational j).
+Viability tests committed here with outputs and SHA256SUMS: pencil_isogeny_scan.gp (0 unseparated
+pairs among 2203 parameters of height at most 60), cover_root_numbers.gp, second_fibre_curve.gp.
+report.md is NOT written yet: the sub-agent harness refused the write of a report file, so the full
+report text was returned to the coordinator to save as notes/C1429/report.md.  Card stays started.
