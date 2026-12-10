@@ -96,3 +96,12 @@ form used, no sorry, native_decide or project axiom, no deep import taken as a h
 PaperInterface entry plus Verification.AxiomAudit, claims.json row per theorem-like environment with
 an exact reviewer/machinery partition, exact expected_axioms.txt, check_formal_artifact.py
 source-only and axiom-log modes, README layout.
+
+*** Decision 2026-12-09 (Tavis): strictness and toolchain
+:PROPERTIES:
+:ID: org:01a25e6b-aded-7197-b1c3-864271d47249
+:ADDED: [2026-12-09 Wed 22:27]
+:END:
+Clebsch-series strictness is the goal where feasible; the scoping report flags each infeasible row
+with its narrowest fallback and cost. Toolchain: the latest stable Lean 4 release (not an rc) with
+the matching tagged Mathlib revision.
