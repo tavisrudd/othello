@@ -171,9 +171,19 @@
       "declarations": [],
       "objects": "A smooth nonnegative potential U on a compact flat N-torus whose zero set M is a finite graph of embedded geodesic arcs meeting at quartically singular vertices of common kernel dimension d > 2 and fast dimension f = N - d.",
       "hypotheses": "Positive normal Hessian along every open arc, incident arcs occupying whole line germs L_i at each vertex, U_{eff,i}(x) = q_i(x) + O(|x|^5) with nonnegative homogeneous quartic q_i vanishing precisely on L_i whose spherical Hessian is positive definite on the tangent space of S^{d-1} at each zero direction, a radius delta_1 at most a quarter of the least arc length and of the least distance between distinct vertices, less than half the injectivity radius, below the scale at which incident arcs are straight segments, vertex balls A_i^delta for 0 < delta <= delta_1, and smooth perturbation V.",
-      "conclusion": "Vertex mass scales as eps^{f/2 + d/4} m_i e^{-V(i)} with U/eps -> Gamma(f/2 + d/4, 1), total mass Z_{eps,V} ~ eps^{f/2+d/4} sum_i m_i e^{-V(i)}, capacity (for every family of plateau sets) scales as eps^{(N+1)/2} to the graph electrical network, and capacitary mean hitting times scale as eps^{-(d+2)/4}.",
-      "cautions": "Absent from Lean. Proved analytically in the manuscript by generalizing lem:comparison, thm:mass and thm:time; the capacity limit of item 2 is thm:general-cap (Appendix A).",
-      "statement_digest": "65311b90b8f479aa8660264bad5bf4e4659d21c14239011c3b646f148f4549f7"
+      "conclusion": "(1) Vertex mass scales as eps^{f/2 + d/4} m_i e^{-V(i)} with U/eps -> Gamma(f/2 + d/4, 1), total mass Z_{eps,V} ~ eps^{f/2+d/4} sum_i m_i e^{-V(i)}; (2) capacity (for every family of plateau sets) scales as eps^{(N+1)/2} to the graph electrical network, and capacitary mean hitting times scale as eps^{-(d+2)/4}; (3) for 0 < delta <= delta_0, at timescale eps^{-(d+2)/4}: L^2(mu_{eps,V}) resolvent convergence to (lambda - Q)^{-1} v lifted by iota_delta, semigroup convergence, and convergence of all finite-dimensional distributions of the stationary valley-index process to the stationary chain Q; (4) the same finite-dimensional convergence for the start from mu_{eps,V} conditioned on one cylinder (chain started at that vertex) and for starting densities uniformly integrable relative to it.",
+      "cautions": "Absent from Lean. Merged mechanism theorem (formerly thm:general, thm:general-markov and cor:conditioned-start). Proof in Appendix A: items 1-2 by generalizing lem:comparison, thm:mass and thm:time, with the capacity limit from thm:general-cap; items 3-4 by thm:poincare and the Appendix A lemmas. No path-space, holding-time, rate or eigenvalue statement.",
+      "statement_digest": "67bd26166af2a21cecbce29e252b1159b8cb2a8d74f97b844322e83984c23972"
+    },
+    {
+      "manuscript_label": "lem:ten-check",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "The order-ten energy U = E + 15 on the flat torus T^10/S^1, its six binary vertices and thirty arcs, the fast Hessian, and the radius delta_1 of Section 5.",
+      "hypotheses": "None beyond the order-ten conference matrix.",
+      "conclusion": "U satisfies the hypotheses of thm:general with N = 9, d = 4, f = 5: flat compact torus, zero set the doubled-K_6 graph of geodesic arcs joining distinct vertices, positive normal Hessian on open arcs, hypotheses (a) and (b) with q vanishing on the five incident lines and spherical Hessian 100 I; H_{f,i} = 6 I_5, m_i = K; delta_1 of Section 5 meets the conditions of thm:general.",
+      "cautions": "Absent from Lean (thm:graph, which it uses, is complete in Lean). Hypothesis check only; collects thm:graph, thm:bridge, eq:quartic and lem:comparison.",
+      "statement_digest": "162aa2a5904c936a9954107553fbed908bb027eac25b9c6342fa50f98896d3fa"
     },
     {
       "manuscript_label": "prop:three-torus",
@@ -182,8 +192,8 @@
       "objects": "Flat torus (R/2piZ)^3, U(x) = sum_{i<j} sin^2 x_i sin^2 x_j, V = 0; zero set = cube graph on {0,pi}^3 with doubled edges; junction quartic q = x1^2x2^2 + x1^2x3^2 + x2^2x3^2; cube Laplacian Delta.",
       "hypotheses": "None beyond the stated U and V = 0 (the hypotheses of thm:general are verified in the proof with N = d = 3, f = 0).",
       "conclusion": "Z_{eps,0} ~ 4 Gamma(1/4)^3 eps^{3/4}, Gibbs limit uniform on the eight vertices, U/eps => Gamma(3/4,1); full-arc conductance 2 and eps^{5/4} E tau_B -> limit tending to Gamma(1/4)^3/24 as delta -> 0; valley-index chain on timescale eps^{-5/4} with generator Q = 8 Gamma(1/4)^{-3} Delta, nonzero rates 16, 32, 48 times Gamma(1/4)^{-3} (multiplicities 3, 3, 1).",
-      "cautions": "Absent from Lean. Illustrative instance of thm:general and thm:general-markov; the mass m_i = Gamma(1/4)^3/2 is computed in closed form in the proof. Same modes of convergence as those theorems (no path-space statement).",
-      "statement_digest": "a7f6336a23cc82eff781e871230a224bc73b11787da325b3ce6db980771d53e6"
+      "cautions": "Absent from Lean. Illustrative instance of thm:general (items 1-3); the mass m_i = Gamma(1/4)^3/2 is computed in closed form in the proof. Same modes of convergence as thm:general (no path-space statement).",
+      "statement_digest": "6be72f13d2566ebb7fe4b811eaf59ff461136d2595f6310908bed688c2ea0c28"
     },
     {
       "manuscript_label": "thm:poincare",
@@ -209,8 +219,8 @@
       "objects": "The six-state generator (Q a)_i = (1/m_i) sum_j c_ij (a_j - a_i) on R^6 (chainGenerator) with weights m and conductances c; the resolvent map a -> lambda a - Q a; at V = 0 the weights K, conductances 2g between distinct states, and the explicit semigroup (P_t a)_i = mean(a) + e^{-12 g t/K}(a_i - mean(a)).",
       "hypotheses": "m_i nonzero (positive for invertibility), c symmetric (nonnegative for invertibility), lambda > 0.",
       "conclusion": "sum_i m_i b_i (Q a)_i = -(1/2) sum_ij c_ij (a_j - a_i)(b_j - b_i); Q self-adjoint in L^2(m); sum_i m_i (Q a)_i = 0 (pi proportional to m is invariant); lambda - Q is bijective on R^6; at V = 0, P_0 = I and d/dt P_t = Q P_t, and sum_i (1/6)(P_t e_i)_i = 1/6 + (5/6) e^{-12 g t/K}.",
-      "cautions": "Fragment. Lean proves facts about the limit chain only: its reversibility and invariant law, the well-definedness of a = (lambda - Q)^{-1} g, and at V = 0 its semigroup and the stationary autocorrelation stated after the theorem. Not formalized: the diffusion, the resolvent convergence eq:resolvent in L^2(mu_{eps,V}), the Stone-Weierstrass and spectral-theorem passage to semigroups, the finite-dimensional distribution limit, and the identification of the explicit P_t with e^{tQ} (uniqueness for the linear Kolmogorov equation).",
-      "statement_digest": "fe780fb06fc0bdee7c1649f1093b41409fdff75cd3ebe1781062a5b2d53b269e",
+      "cautions": "Fragment. Lean proves facts about the limit chain only: its reversibility and invariant law, the well-definedness of a = (lambda - Q)^{-1} g, and at V = 0 its semigroup and the stationary autocorrelation stated after the theorem. Not formalized: the diffusion, the conditioned start, the resolvent convergence eq:resolvent in L^2(mu_{eps,V}), the Stone-Weierstrass and spectral-theorem passage to semigroups, the finite-dimensional distribution limit, and the identification of the explicit P_t with e^{tQ} (uniqueness for the linear Kolmogorov equation).",
+      "statement_digest": "5f9e4501e671358f28f791e563b695439bc4c6348c183054483ae03661161d8d",
       "terminal_digest": "ab84f4520514a301588c635a3986432fa817c081024c88078b028de08c2d6078"
     },
     {
@@ -375,33 +385,13 @@
       "statement_digest": "4adb432d36f98ff8820d11199491898be93bc4b4a327d029a20168ac0d8d64d3"
     },
     {
-      "manuscript_label": "thm:general-markov",
-      "coverage": "absent",
-      "declarations": [],
-      "objects": "Finite quartic-junction graph M of thm:general on a compact flat N-torus with vertex set I, sheared junction cylinders, valley index iota_delta, chain generator Q with masses m_i e^{-V(i)} and full-arc conductances g_{e,V}.",
-      "hypotheses": "Hypotheses of thm:general (common d > 2, f = N - d, (a), (b), positive normal Hessian on open arcs, edges between distinct vertices), V smooth, 0 < delta <= delta_0, lambda > 0.",
-      "conclusion": "At timescale eps^{-(d+2)/4} and every fixed delta: L^2(mu_{eps,V}) resolvent convergence to (lambda - Q)^{-1} v lifted by iota_delta, semigroup convergence, and convergence of all finite-dimensional distributions of the stationary valley-index process to the stationary chain Q.",
-      "cautions": "Absent from Lean. No path-space, holding-time, rate or eigenvalue statement. Specializes to thm:markov at d = 4, f = 5, N = 9.",
-      "statement_digest": "c711e73cbbddb5450da608bde22bd69173a3cb2345eeb30eaa1fbd037094265e"
-    },
-    {
-      "manuscript_label": "cor:conditioned-start",
-      "coverage": "absent",
-      "declarations": [],
-      "objects": "Quartic-junction graph of thm:general-markov, vertex i, sheared junction cylinder A_i^delta, the diffusion with generator L_{eps,V} started from mu_{eps,V} conditioned on A_i^delta, valley index iota_delta, chain generator Q.",
-      "hypotheses": "Hypotheses of thm:general-markov; fixed 0 < delta <= delta_0 and vertex i.",
-      "conclusion": "Finite-dimensional distributions of iota_delta(X_{eps^{-(d+2)/4} t}) under the conditioned start converge to those of the chain with generator Q started at i; the same holds for initial laws on A_i^delta whose densities relative to the conditioned law are uniformly integrable as eps -> 0.",
-      "cautions": "Absent from Lean. Item (iii) is thm:general-cap applied to the cylinders, which are plateau sets by item (i).",
-      "statement_digest": "35660acbf60f2350b9b13a9d30723828462946e8b75760f5b0faf74ac0d3dad3"
-    },
-    {
       "manuscript_label": "lem:general-cyl",
       "coverage": "absent",
       "declarations": [],
       "objects": "Sheared junction cylinders around the vertices of the graph of thm:general.",
       "hypotheses": "Hypotheses of thm:general; delta_0, delta_f chosen as in the choice of constants of Appendix A (which makes the cylinders pairwise disjoint); 0 < delta <= delta_0.",
       "conclusion": "(i) cylinders are plateau sets (P1)-(P2); (ii) cylinder and total masses scale as eps^{f/2+d/4} with limits m_i e^{-V(i)} and Z_0; (iii) capacity limit eps^{-(N+1)/2} C -> sum g_{e,delta,V}(b_i - b_j)^2; (iv) conductance bounds and g_{e,delta,V} - g_{e,V} = O(delta^d).",
-      "cautions": "Absent from Lean. Item (iii) transfers the plateau-set proof of thm:cap with N - 1 transverse coordinates by reference.",
+      "cautions": "Absent from Lean. Item (iii) is thm:general-cap applied to the cylinders, which are plateau sets by item (i).",
       "statement_digest": "2624e144943553daa93bd2c742bc7b85bf8b224860917860d8966af39a091797"
     }
   ],
