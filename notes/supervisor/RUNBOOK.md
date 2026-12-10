@@ -287,3 +287,9 @@ any decision waiting on Tavis.
   forms are approved (standard and formal-proof; style guide); export checks accept either word
   for word. Keep all work off CPU cores 3 and 15 (`taskset -c 0-2,4-14,16-23`). Cold reads use a
   fresh Fable agent with a named-specialist persona and an item-by-item style-guide section.
+- 2026-12-09 late: Alpöge's unrefereed claims (and, more cautiously, OpenAI's) are used as working
+  conjectures: specialize to our objects, then backfill with direct proofs or alternative routes
+  (notes/recent-advances-in-math.org; notes/C1422/recent-advances-connections.md §7). Fable stays the
+  model for such scans; state deliverables such as tables of ruled-out cases in the original brief
+  as mathematical results, and send no mid-run messages about how an agent works (a safeguard
+  stopped one run that received such a message).
