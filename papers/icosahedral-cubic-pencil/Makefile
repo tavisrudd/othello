@@ -17,7 +17,7 @@ all: lint manuscript
 check: hashes evidence lint manuscript warnings
 
 hashes:
-	cd verification && for d in dictionary theorem-a modular klein universal-section; do (cd $$d && sha256sum -c --quiet SHA256SUMS) || exit 1; done
+	cd verification && for d in dictionary theorem-a modular klein universal-section prime11; do (cd $$d && sha256sum -c --quiet SHA256SUMS) || exit 1; done
 
 evidence:
 	cd verification/dictionary && $(UVPY) dictionary.py --check
@@ -29,6 +29,8 @@ evidence:
 	cd verification/klein && $(UVNP) klein_count.py | cmp - klein_count.json
 	cd verification/universal-section && $(GP) sections.gp < /dev/null | cmp - sections.out
 	cd verification/universal-section && $(GP) generic.gp < /dev/null | cmp - generic.out
+	cd verification/universal-section && $(GP) specialize.gp < /dev/null 2>/dev/null | cmp - specialize.out
+	cd verification/prime11 && python3 -I prime11.py --check
 
 lint:
 	$(PYTHON) ../scripts/lint_tex_spacing.py $(SOURCE)
