@@ -28,3 +28,6 @@ and referee triage reads this first; a decision here changes only with Tavis's w
 - **Spine adopted** (Tavis, 2026-12-10): `spine-plan.md` revision 2 (merged after the two spine
   reviews). Off-spine seeds are parked in `notes/C1412/off-spine-holding.md`; no companion paper is
   started until one of them grows a new theorem.
+- **Cold reads** (Tavis, 2026-12-10): every cold or referee reader of this paper is given this brief
+  (target statement and audience) and `spine-plan.md` revision 2 (the spine), together with
+  `papers/style-guide.md`, and judges the manuscript against them.
