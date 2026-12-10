@@ -84,15 +84,15 @@ If feasible, isolate Paper VI's Lean from the other papers as a standalone Lake 
 (own lakefile requiring only pinned Mathlib, toolchain, flake, README, verification/). The
 scoping report states per row whether this holds and the cost of any local re-proof.
 
-*** Decision 2026-12-09 (Tavis): hold Paper VI Lean to the m1 standard
+*** Decision 2026-12-09 (Tavis): m1 paper/Lean metadata standard, series proof standard
 :PROPERTIES:
-:ID: org:01a25e69-7b45-7487-9e86-a736995d51c9
-:ADDED: [2026-12-09 Wed 22:25]
+:ID: org:01a25e6a-b84c-7348-a728-4875d4dec4b6
+:ADDED: [2026-12-09 Wed 22:26]
 :END:
-Formal target is the standard of =papers/cubic-stabilization-m1/lean/=: Mathlib-only package,
-PaperInterface entry plus Verification.AxiomAudit, kernel-checked algebraic/logical deductions,
-deep literature theorems as explicit hypotheses of conditional interfaces (never Lean axioms,
-never reported as formalized), claims.json row per theorem-like environment with an exact
-reviewer/machinery partition, exact expected_axioms.txt, check_formal_artifact.py source-only and
-axiom-log modes. This supersedes, for Paper VI, the series standard's clause that cited steps be
-proved in Lean (notes/handoffs/2026-07-13-clebsch-lane.md, "Formal standard for the whole series").
+The proof standard stays the Clebsch series formal standard (notes/handoffs/2026-07-13-clebsch-lane.md,
+"Formal standard for the whole series"): every assertion kernel-checked, cited steps proved in the
+form used, no sorry, native_decide or project axiom, no deep import taken as a hypothesis. From
+=papers/cubic-stabilization-m1/lean/= adopt only the packaging and metadata: Mathlib-only package,
+PaperInterface entry plus Verification.AxiomAudit, claims.json row per theorem-like environment with
+an exact reviewer/machinery partition, exact expected_axioms.txt, check_formal_artifact.py
+source-only and axiom-log modes, README layout.
