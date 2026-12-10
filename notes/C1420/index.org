@@ -93,3 +93,22 @@ joint series-map pass adds item VI to every paper's coda and README series list 
 :END:
 =icosahedral-cubic-pencil= is Clebsch Paper VI; poem line VI: "in one line of forms, every shadow
 comes to rest." (line V ends with a semicolon). The joint series-map pass adds VI everywhere.
+
+*** Joint series-map pass, part 1: Paper VI added to Papers I-V (2026-12-09)
+:PROPERTIES:
+:ID: org:01a25e66-f303-701a-8667-b3b4b15ffaa1
+:ADDED: [2026-12-09 Wed 22:22]
+:END:
+Done in clebsch-rigidity, clebsch-factorization, clebsch-passages, q13-passant-code and
+chordal-conference-reconstruction: poem line V now ends with a semicolon and line VI follows;
+each programme map is the revised chordal-conference-reconstruction map plus a VI node above V
+(own node shaded, one shared caption); "six papers"; one coda paragraph on Paper VI with a
+RuddPencil2026 bibitem (concept DOI 10.5281/zenodo.25031479); README series lists say
+"six-paper", carry Paper V's revised title and a VI item; clebsch-passages' RuddCompanion2026
+entry updated to Paper V's revised title and DOI; front-matter dates December 2026. All five
+manuscripts build clean (no undefined references, no overfull boxes).
+Still open for item 5: the shared six-axis object and +-sqrt5 projectors identified once, one
+conference-matrix notation, the two-graph alignment identity proved once; the codas of
+clebsch-factorization and clebsch-passages still describe Paper V in its pre-revision terms
+("six-axis carrier", "metric chordal shadow", "additional marking"). Re-release of each paper
+still needs its cold read and export gates.
