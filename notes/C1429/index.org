@@ -1,0 +1,63 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1429
+:LANE:     gem-mining
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-12-09: review notes/recent-advances-in-math.org against papers/summary/ABSTRACTS.md and README.md, same tactic as C1422 sec 7
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+:ID: org:01a25d91-db4f-7555-8bda-7a498a9953ef
+:ADDED: [2026-12-09 Wed 18:29]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-09 Wed 18:29]
+  Agent: opus-5.5-medium
+  Session-ID: 425ada4b-328f-486c-8ddf-99a0e56b102f
+:END:
+#+title: C1429 — Openings from the 2025-2026 advances brief across the paper portfolio (Alpoge/OpenAI claims as working conjectures, backfilled)
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25d91-db4f-7555-8bda-7a48802dfa34
+:ADDED: [2026-12-09 Wed 18:29]
+:END:
+
+Inputs: notes/recent-advances-in-math.org (2025-2026 advances briefing; Alpoge RH/GRH
+machine-checked, Alpoge 7 Dec 2026 abc/effective-Mordell/Zilber-Pink/ERH/Serre-uniformity/torsion
+statements without proofs, OpenAI October 2026 bulk claims), papers/summary/ABSTRACTS.md and
+papers/summary/README.md (portfolio).  Tactic (user, 2026-12-09; precedent
+notes/C1422/recent-advances-connections.md sec 7 and cards C1426-C1428): treat Alpoge's unrefereed
+claims (and, more cautiously, OpenAI's) as working conjectures, specialize them to objects in our
+papers, and propose backfills: direct proofs of the specialization, or alternative routes.  The A5
+cubic pencil (C1422) is already covered; skip it.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25d91-db4f-7555-8bda-7a471aec9fdf
+:ADDED: [2026-12-09 Wed 18:29]
+:END:
+
+- Allowed paths: =notes/C1429/= only.  Read-only on papers/ and other notes.  No manuscript edits.
+- Acceptance: notes/C1429/report.md listing openings per paper (paper alias, the claim used, the exact
+  specialized statement, why it is nontrivial for that paper, backfill route, cost, expected value,
+  and a prior-art risk note), ranked; plus a list of papers checked with no opening.  Cheap tests only
+  where a few lines of computation decide viability; record them per
+  notes/research-reproducibility-conventions.md.
+
+* TODO Openings from the 2025-2026 advances brief across the paper portfolio (Alpoge/OpenAI claims as working conjectures, backfilled)
+:PROPERTIES:
+:ID: org:01a25d91-db4f-7555-8bda-7a462b98b2ef
+:ADDED: [2026-12-09 Wed 18:29]
+:END:
+
+1. Read the briefing and both summary files completely.
+2. For each paper, match its objects to claims and techniques in the briefing (techniques index).
+3. Specialize; reject what is vacuous, already known, or not backfillable.
+4. Rank by expected value; propose at most six new cards (titles + one-paragraph contracts) for the
+   coordinator to allocate; do not allocate them yourself.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
