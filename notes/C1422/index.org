@@ -256,3 +256,12 @@ confirms) the series coda.
 - Tavis's: push, GitHub release, Zenodo deposit; then add the concept-DOI badge line to the README.
 - Tooling issue to raise: the exporter's generated .gitignore ignores *.out, so any paper whose
   certificates are .out files loses them on materialize unless force-added in the mirror.
+
+*** Deposit 2026-12-10 (Tavis): concept DOI 10.5281/zenodo.25031479; v1 = 10.5281/zenodo.25031480 (v0.1.0, 2026-12-10)
+:PROPERTIES:
+:ID: org:01a25e16-9833-74f2-8f3b-d348bcea6705
+:ADDED: [2026-12-09 Wed 20:54]
+:END:
+- Checked via the Zenodo API (one version). README badge + "Originally published" line; summary row and
+  ABSTRACTS entry. Authority 84f6c613e; mirror sync 1105631 (verify OK, gate exit 0 on clean tree, PDF
+  byte-equal), tag v0.1.1; summary mirror 7511c49.
