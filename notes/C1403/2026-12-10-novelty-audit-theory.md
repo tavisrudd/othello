@@ -331,3 +331,12 @@ Surfaces repeating these verdicts: none checked or edited (write scope is this f
 report Sec. 2 closing paragraph ("No novelty claim is made here") remains consistent with this
 audit; any manuscript novelty sentence in `papers/conference-noise-metastability/` must first get a
 ledger row quoting 6.2.
+
+## Addendum (2026-12-10): AGZV vol. II read
+
+AGZV vol. II was supplied by Tavis and read at partial depth (cache key `ISBN:0817631852`, SHA-256
+`c52e3913…8ca303`; report `notes/C1412/agzv-read.md`). Changes to the verdicts above: T2b (Theorem A,
+non-coercive) is partly pre-empted for the exponent only, by Varchenko's Theorem 8.6 (p. 256), and only
+in charts where the principal part is R-nondegenerate (analytic phase); it gives no constant `c_p` and
+no limit law, and excludes curved zero cones. T1b, T1d (instance overlap only, pp. 200-201) and T4 are
+not pre-empted by AGZV. Watanabe 2009 remains unread (not obtainable, Tavis 2026-12-10).
