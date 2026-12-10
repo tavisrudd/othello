@@ -2020,3 +2020,4 @@ S₅ or cubic threefolds). Its 3-isogeny E_{5τ₀} → E_{15τ₀} (j = −25/2
 z = −2 ↔ −729/2. It records two isomorphisms between quotients of Bring's curve unexplained by S₅
 (transposition vs 4-cycle quotient, both j = −25/2; pp. 25, 30, 35): a candidate for S₆ / Segre
 geometry. Status: open lead.
+**Status update 2026-12-09:** graduated -> C1435.

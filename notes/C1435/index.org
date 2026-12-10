@@ -1,0 +1,63 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1435
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1422 Bring's-curve lead 2026-12-09 (discovery track; Tavis approved)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
+:ID: org:01a25e25-45cc-771c-911e-1a413c164e85
+:ADDED: [2026-12-09 Wed 21:10]
+:END:
+#+title: C1435 — Bring's curve and the Segre cubic: explain by S6 / the outer automorphism the two quotient isomorphisms of Bring's curve that its S5 does not (Braden-Disney-Hogg), and test a correspondence with the pencil member z = -2
+#+date: 2026-12-09
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a25e25-45cc-771c-911e-1a400a95ff3e
+:ADDED: [2026-12-09 Wed 21:10]
+:END:
+
+Graduated from the clebsch discovery track entry of 2026-12-09 ("Bring's curve on the Segre member").
+Inputs: notes/C1422/bring-curve-lit.md (Braden–Disney-Hogg, "Bring's curve: Old and New",
+arXiv:2208.13692v1, Eur. J. Math. 10 (2024); read at full text), notes/C1422/bring/bring_jfactor.gp
+(exact: j = -25/2 is j(R_z) at z = -2 and j(E_z) at z = -729/2 on X0(3)), and the paper
+papers/icosahedral-cubic-pencil (pencil X_t = {s + t c = 0}; t = 0 is the Segre cubic, Aut = S6).
+Facts: Bring's curve B = {Σx = Σx² = Σx³ = 0} ⊂ P⁴ lies on the Clebsch diagonal surface, the
+section x6 = 0 of the Segre cubic; Aut(B) = S5 is the point stabilizer in S6, while the pencil's
+symmetry is the transitive S5 = PGL2(F5); the outer automorphism of S6 exchanges the two classes.
+Jac(B) ~ (50a)^4 over Q (j = -25/2, rational 3-torsion); the paper's 3-isogeny E_{5τ0} → E_{15τ0} is
+our Fricke pair z = -2 ↔ -729/2. Open in the paper (pp. 25, 30, 35): two isomorphisms between
+quotients of B not induced by Aut(B), notably B/(transposition) ≅ B/(4-cycle), both j = -25/2.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a25e25-45cc-771c-911e-1a3f6ed099d8
+:ADDED: [2026-12-09 Wed 21:10]
+:END:
+
+- Allowed paths: =notes/C1435/=.
+- Acceptance: either an explicit correspondence (from the Segre cubic, S6 or its outer automorphism)
+  inducing each unexplained quotient isomorphism, with exact certificates, or a proof that no such
+  correspondence comes from S6 / the Segre cubic; and a decided answer, with certificate, on whether
+  B (or a quotient) and the member z = -2 are related by a correspondence beyond sharing 50a.
+  Literature check per literature-audit-conventions before any novelty claim.
+
+* TODO Bring's curve and the Segre cubic: explain by S6 / the outer automorphism the two quotient isomorphisms of Bring's curve that its S5 does not (Braden-Disney-Hogg), and test a correspondence with the pencil member z = -2
+:PROPERTIES:
+:ID: org:01a25e25-45cc-771c-911e-1a3e51bb74cb
+:ADDED: [2026-12-09 Wed 21:10]
+:END:
+
+1. Reproduce the two unexplained isomorphisms exactly (quotient models from the paper).
+2. Realize B inside the Segre cubic and list the elements of S6 (and of the outer-automorphism image
+   of the point-stabilizer S5) that preserve the relevant structures (Clebsch surface section, the
+   quadric, the double-six); test whether they induce the isomorphisms.
+3. Correspondence with the member z = -2: compare Jac(B) ~ 50a⁴ with J(X_{z=-2}) ~ 50a⁵ via Fano
+   surface / line correspondences; decide.
+Stop on 2 decided and 3 decided, or a proved obstruction.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
