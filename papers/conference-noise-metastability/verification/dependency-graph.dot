@@ -34,11 +34,11 @@ digraph manuscript {
   "Michel:witten-laplacian" [shape=note, fillcolor="#eeeeee"];
   "six-mode-dodecahedron" [shape=note, fillcolor="#eeeeee"];
   "ten-mode-metastability" [shape=note, fillcolor="#eeeeee"];
+  "Bovier:capacitary-identity" -> "thm:general" [style=dotted];
   "Bovier:capacitary-identity" -> "thm:time" [style=dotted];
   "Halmos:two-subspaces" -> "thm:bridge" [style=dotted];
   "Michel:witten-laplacian" -> "prop:six-arrhenius" [style=dotted];
   "lem:comparison" -> "lem:ten-check" [style=solid];
-  "lem:comparison" -> "thm:general" [style=solid];
   "lem:comparison" -> "thm:mass" [style=solid];
   "lem:general-cyl" -> "lem:profile" [style=solid];
   "lem:general-cyl" -> "thm:general" [style=solid];
