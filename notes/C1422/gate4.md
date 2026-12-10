@@ -82,10 +82,11 @@ The z = 27 member X_{t = ±1/√3} has J ~ R₂₇⁵ with j(R₂₇) = 54000 (C
 intermediate Jacobian is isogenous to that of the Fermat cubic, but it is not the Fermat cubic
 (§3.1). By Torelli it therefore has a different principally polarized Jacobian. It is not Klein's
 cubic, since the CM fields differ. It is not the C₃ × S₅ cubic Y₆ of Hartlieb Lemma 5.5: the unique
-A₅ in C₃ × S₅ acts on ℂ⁵ as 4 + 1, whereas the pencil's A₅ acts irreducibly. If one also uses the
-Wei–Yu list of maximal automorphism groups (not read at full text), only Aut(Fermat), PSL₂(11) and
-C₃ × S₅ contain A₅. Since N_{PGL₅}(A₅) = S₅ preserves X_t only for t ∈ {0, ∞}, this gives
-**Aut(X_t) = A₅ for every smooth member other than Fermat and Klein**, the z = 27 member included.
+A₅ in C₃ × S₅ acts on ℂ⁵ as 4 + 1, whereas the pencil's A₅ acts irreducibly. (Wei–Yu Example
+3.1(6) gives Y₆ as Σ₁⁶xᵢ³ = 0, x₁ + … + x₅ = 0, so the 4 + 1 action is confirmed; see gate4-lit.md.)
+Whether Aut(X₂₇) = A₅ is **open**. Wei–Yu classify the maximal groups only up to abstract
+isomorphism, so subgroups of C₃⁴ ⋊ S₅ that contain A₅ without normalizing it are not excluded by the
+argument N_{PGL₅}(A₅) = S₅ (correction after the full-text read).
 
 **Its A₅-equivariant endomorphism ring has discriminant −48 (`cm27.py`).** At z = 27 the norm axis has
 CM by ℤ[√−3], and the 3-isogeny is √−3 itself, so K₃ = ker(√−3) ⊗ H₃. On the six-axis lattice, √−3
@@ -154,7 +155,10 @@ subgroup, and its index-2 subgroup (over ℚ(t)) still contains the 3-Sylow. So 
 
 ### 5.2 Theorem P
 
-**Theorem P.** Let X be a smooth member over a field k of characteristic 0. The three 2.A₅-equivariant
+**Theorem P.** Let X be a smooth member over a field k of characteristic 0 (the sources work over ℂ;
+the statement transfers by the Lefschetz principle, because X, the A₅ action, M₀, J and c₂ are
+defined over a finitely generated subfield and are compatible with extension of algebraically closed
+fields). The three 2.A₅-equivariant
 Pfaffian presentations of Theorem A are the three A₅-invariant instanton bundles. Their second Chern
 classes are exactly the A₅-fixed points of the torsor J^{(2)} of Abel–Jacobi classes, which is a
 torsor under J^{A₅} ≅ ker φ̂ (a finite étale group scheme of order three). Its Galois character is
@@ -168,9 +172,11 @@ torsor under J^{A₅} ≅ ker φ̂ (a finite étale group scheme of order three)
    dimension six. By Theorem A §4.1(a), V = Sym⁵U, so the bundle lies in the ρ-line.
 3. By steps 1 and 2, the locally free stable moduli M₀ has exactly three A₅-fixed points (Theorem A:
    no smooth member is a branch value).
-4. c₂ : M₀ → J^{(2)} is an A₅-equivariant open immersion (secondary source: Xu, arXiv:1212.6790v1
-   §2, proof of Thm 2.1, citing Druel, Markushevich–Tikhomirov, Iliev–Markushevich and Beauville).
-   So it is injective on fixed points.
+4. c₂ : M₀ → J^{(2)} is an open immersion: Iliev–Markushevich Thm 3.2 with Cor 5.1 (degree one,
+   every smooth cubic), Druel Cor 2.6, and independently Beauville "Vector bundles on the cubic
+   threefold" Prop 5.2 (arXiv versions, read in part: notes/C1422/gate4-lit.md). Equivariance is
+   not stated in the sources; it follows from the functoriality of c₂. So c₂ is injective on fixed
+   points.
 5. (J^{(2)})^{A₅} is non-empty by step 3, so it is a torsor under J^{A₅}, which has order 3 by §5.1.
    Three injective points in a set of three give a bijection.
 6. Galois: J^{A₅} ≅ ker φ̂ (§5.1). The monodromy acts on the torsor affinely, with linear part the
@@ -185,14 +191,29 @@ torsor under J^{A₅} ≅ ker φ̂ (a finite étale group scheme of order three)
 1. The six-axis companion of `cubic-stabilization-m1`: lem:relative-six-axis and
    prop:principal-gluing-packet (own work; Lean coverage "fragment"). This includes the statement
    that the actual 2-primary kernel is golden.
-2. The open immersion c₂ : M₀ → J (Druel 2000, Markushevich–Tikhomirov 2001, Iliev–Markushevich
-   2000). Read only through Xu's summary; the primary full texts are not in the cache.
-3. Beauville's Pfaffian ↔ instanton correspondence, already used in gate 2 at partial-read depth.
+2. The open immersion c₂ : M₀ → J (item 4 of the proof), read in the arXiv versions: confirmed over
+   ℂ. Markushevich–Tikhomirov alone give only étaleness for a general cubic (their Thm 5.6).
+3. Beauville's Pfaffian ↔ instanton correspondence: confirmed, but assembled from "Determinantal
+   hypersurfaces" Thm B, Cor 2.4, Props 8.2 and 8.5, (8.6) and "Vector bundles" Prop 1.1, Cor 1.3.
+   The uniqueness of the minimal resolution ((1.6) there) supports step 1.
 
-Consequence worth recording: if Druel's description of the image of M₀ is used, so that every
-A₅-fixed point of J^{(2)} is the class of an instanton, then Theorem A's count of three *forces* the
-golden sheet, since the rational sheets give six fixed points. That would be an independent proof of
-the companion's exotic-sheet selection. It is not claimed here.
+**Second route to |J^{A₅}| = 3, independent of the lattice.** The closure M̄ of M₀ in the
+semistable moduli maps to J^{(2)} as the blow-up along a surface F₂ ≅ F (Druel Thm 4.8, Beauville
+Thm 6.3). The locally free stable locus maps onto J^{(2)} ∖ (F+F) (Beauville Cor 6.4). Let y be an
+A₅-fixed point of J^{(2)}.
+
+- If y ∈ F₂, it is an A₅-fixed line of X.
+- If y ∉ F₂, its unique preimage in M̄ is fixed. If that preimage is a strictly semistable class
+  I_ℓ ⊕ I_ℓ′, the pair {ℓ, ℓ′} is A₅-stable, so each line is fixed (A₅ has no subgroup of index two).
+
+A fixed line is a 2-dimensional invariant subspace of the irreducible W₅, which is impossible. So
+every A₅-fixed point of J^{(2)} is the class of an instanton, and Theorem A gives |J^{A₅}| = 3
+directly. The argument is due to the auditor (gate4-lit.md) and was checked here. It also uses the
+equivariance of the S-equivalence description.
+
+Consequence: Theorem A's count **forces the golden 2-primary sheet**, since the rational sheets give
+J^{A₅} = ℤ/6 (§5.1). This is an independent proof, through Pfaffians, of the six-axis companion's
+exotic-sheet selection.
 
 ## 6. Certificates
 
@@ -225,14 +246,14 @@ arithmetic, and these computations are small. SymPy 1.14.0 and NumPy 2.5.4 were 
 
 - The cited inputs of §5.3.
 - Wei–Yu.
-- The Klein location (C1421 evidence; gate 5).
+- The Klein location: certified exactly in gate 5 (notes/C1422/gate5.md).
 - Point counts are evidence for §4, not proof; the proof is the citation chain.
 
 ## 7. Literature gaps
 
-1. Primary full texts: Druel (c₂ image and compactification), Markushevich–Tikhomirov,
-   Iliev–Markushevich.
-2. Wei–Yu, the classification of automorphism groups of smooth cubic threefolds.
+1. Druel, Markushevich–Tikhomirov, Iliev–Markushevich, Beauville (both), Wei–Yu: read in part, in
+   their arXiv versions (gate4-lit.md); the published versions are unread. All work over ℂ.
+2. Aut(X₂₇) = A₅ is open (§3.2).
 3. Faltings–Chai I.2.7, standard; cited from memory.
 4. Hartlieb Lemma 5.5: the tension is resolved (§3.2), but the paper's own definition of M_{H₂} was
    not reread.
@@ -243,7 +264,7 @@ arithmetic, and these computations are small. SymPy 1.14.0 and NumPy 2.5.4 were 
 |----|---------|--------|
 | B1 | Why the Pfaffian map has degree three | **settled** (Theorem P, conditional on §5.3) |
 | B2 | Why the gate-2 resolvent equals the kernel character of φ̂ exactly | **settled**: the sign of the affine monodromy is the character of J^{A₅} = ker φ̂ |
-| B3 | Golden versus rational sheet | settled for the lattice (ℤ/3 versus ℤ/6); "the count forces golden" needs Druel's image statement (§5.3, open) |
+| B3 | Golden versus rational sheet | **settled**: the lattice gives ℤ/3 versus ℤ/6, and Theorem A's count forces golden through the Druel–Beauville image (§5.3) |
 | B4 | The −8 Heegner pair z = −23 ± 10√−2 and the Fricke-Fermat member z = −243 | new special smooth members (J ~ E_{√−2}⁵ and E_{(−27)}⁵); geometric meaning unknown. Cheap test: Eckardt points or Hessian factorization |
 | B5 | z = 27 fibre discriminant −2⁴3⁴11 (theorem-a A6) | still unexplained |
 | B6 | Is the Pfaffian ρ-line a modular curve? | **settled: no**. It branches over z = 5, which is neither a cusp nor an elliptic point of X₀(3) |

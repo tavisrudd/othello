@@ -105,12 +105,24 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
   - CM (complete for class number one): -27 (-3), 27 (-12), -3 (Fermat, -3/-27, EXACT), -243
     (-27/-3), Klein pair (-11), and a new Heegner pair z = -23 +- 10 sqrt(-2) (-8). Fermat occurs only
     at z = -3; the z = 27 member is not Fermat, Klein or Y6, has End(J)^{A5} of discriminant -48
-    (transfer T7 confirmed), Aut = A5 given Wei-Yu. Hartlieb Lemma 5.5 tension resolved (Y6 not a member).
+    (transfer T7 confirmed); Aut(X_27) = A5 is OPEN (Wei-Yu is up to abstract isomorphism).
+    Hartlieb Lemma 5.5 tension resolved (Y6 not a member).
   - J(X_h) ~_k R_z^5 for every smooth member (edge maps + extension over the smooth locus); point
     counts p <= 23 pass, twist pinned.
   - Theorem P (conditional on six-axis companion, Druel/M-T open immersion via Xu, Beauville): the
     three presentations are a torsor under J^{A5} = Z/3 = ker(phi^dual); lattice gives Z/3 for the
     golden 2-sheet and Z/6 for rational sheets. Gaps: Druel, M-T, I-M, Wei-Yu at full text.
+  - Literature read (=notes/C1422/gate4-lit.md=, arXiv versions, partial): c2 open immersion
+    confirmed over C (Iliev-Markushevich Thm 3.2 + Cor 5.1, Druel Cor 2.6, Beauville Prop 5.2);
+    image of bundles is J minus the divisor F+F (Beauville Cor 6.4), not J minus F. Second route:
+    every A5-fixed point of J is an instanton class, so Theorem A's count gives |J^{A5}| = 3 and
+    forces the golden 2-sheet independently of the six-axis companion.
+- Gate 5 (Fermat/Klein parameters), 2026-12-09: PASS, exact. Report: =notes/C1422/gate5.md=; bundle
+  =notes/C1422/gate5/=. Fermat h = -sqrt(-3) (gate4/fermat.py). Klein: the unique PSL2(11)-invariant
+  cubic of the odd Weil representation, pulled back through an A5 < PSL2(11), is the member with
+  z = 5 + 8 sqrt(-11) (conjugate class: 5 - 8 sqrt(-11)); point counts p = 23 agree outright.
+  Gates 1-5 done: card acceptance met. Next: paper directory (needs go-ahead); open: Klein rho
+  identification, Aut(X_27).
 
 Progress (2026-12-09, session end):
 - Gate 1 PASSED (46af8d783, =notes/C1422/gate1-priority.md=): Theorem A stated as expected in
