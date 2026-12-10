@@ -28,6 +28,13 @@ before the next release):**
 8. Numbered order-six Arrhenius statement; display Michel's Υ.
 9. Unverified literature: Arnold–Gusein-Zade–Varchenko, Watanabe books, Bovier–den Hollander,
    Helffer–Klein–Nier, Landim–Marcondes–Seo print year.
+   Status 2026-12-10: none of the first four is cited in `body.tex` (AGZV and Watanabe 2009 enter
+   only through Lin, `literature-round5.md` Sec. 4a), so nothing in the paper rests on them; the
+   books remain unreachable for agents. Landim–Marcondes–Seo: EMS Press issue page
+   `https://ems.press/journals/jems/issues/2262` is titled "Volume 27, No. 4 (2025)"; Crossref
+   (`api.crossref.org/works/10.4171/JEMS/1398`) gives vol. 27, no. 4, pp. 1563–1618 with
+   published-print 2023-12-12, which is the online date. Bibitem fix: print year 2025, published
+   online 2023 (not yet applied).
 
 **Cross-lane context from this session.** The ten oscillators are classically the ten nodes of the
 Segre cubic, a member of the A₅ cubic pencil (see `papers/summary/THREADS.md`, cards C1421/C1422 in
