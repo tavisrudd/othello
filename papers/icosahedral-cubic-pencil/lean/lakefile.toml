@@ -45,6 +45,8 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.KleinMemberData",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.KleinMemberCertificate",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.KleinMember",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralCertificate",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralGroupOrder",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 

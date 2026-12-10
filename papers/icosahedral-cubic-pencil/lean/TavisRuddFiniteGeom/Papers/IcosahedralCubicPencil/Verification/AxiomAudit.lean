@@ -48,3 +48,4 @@ exported by the reviewer interface.
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_pencil_no_fixed_vector
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.goldenSelection_lattice
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMember_location
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.binaryIcosahedral_group_facts
