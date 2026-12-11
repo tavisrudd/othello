@@ -76,3 +76,13 @@ exits 0 and the tree stays clean; both PDFs byte-identical to the authority afte
 one PDF bookmark on the first two passes); `verify` passes. Tagged `v0.15.0`. Summary mirror
 commit `800431f` (ABSTRACTS.md and README.md copied from the authority at ccc20628d; authority and
 mirror were identical beforehand). Pushing, the GitHub release and Zenodo remain Tavis's.
+
+## v0.15.1 (2026-12-10)
+
+README-only patch: Method and Verification brought in line with the v0.15.0 paper (arc theorem at
+order ten, optical resistance formula removed, order-six trust labels, varkappa, overlap sets).
+The README acknowledgment is unchanged pending Tavis's decision. Gates: audit `findings=0`,
+process-word grep empty. Mirror commit `22f07fd`, content SHA-256
+`d04fb04907128bd6aa0249949e58b742ca54afe61e8b27a46a5db4c77838b13b`. In the mirror `make check`
+exits 0 and the tree stays clean; both PDFs byte-identical to the authority; `verify` passes.
+Tagged `v0.15.1`. Summary mirror unchanged (abstract unchanged). Pushing remains Tavis's.
