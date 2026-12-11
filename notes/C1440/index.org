@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1440
+:LANE:     quantum-codes
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Ingest and adapt ~/Downloads/residue_code_lifting_research_packet.zip (10 Dec 2026) per user triage request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a26732-c93b-7491-92b5-be0b521ea810
+:ADDED: [2026-12-11 Fri 15:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-11 Fri 15:21]
+  User: tavis
+:END:
+#+title: C1440 — Residue code lifting packet: adapt code to repeatability standards and audit
+#+date: 2026-12-11
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26732-c93b-7491-92b5-be0a7ab825d0
+:ADDED: [2026-12-11 Fri 15:21]
+:END:
+
+Residue code lifting packet: adapt code to repeatability standards and audit
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26732-c93b-7491-92b5-be0966e0f060
+:ADDED: [2026-12-11 Fri 15:21]
+:END:
+
+Allowed paths: =notes/C1440/=.
+Acceptance gate:
+- All 6 modules adapted to canonical sorted JSON, no import-time side effects, canonical lexicographically-min graph isomorphism in =paley.py=, unified =run_bundle.py --check/--write=, and =SHA256SUMS= verified via =uv run --with sympy==1.14.0 --with numpy==2.5.4 --with networkx==3.7 python3 notes/C1440/run_bundle.py --check=. (DONE)
+- Priority audit against De Bruyn et al. (=arXiv:2611.25727=) and van Lint (1979) GQR codes, plus decision on splitting/cherry-picking Thms 3.1--3.2 and the $p=5$ Hankel collision (§6.2). (OPEN)
+
+Report: [[file:2026-12-11-c1440-residue-code-lifting.md][2026-12-11-c1440-residue-code-lifting.md]]
+Runner: =uv run --with sympy==1.14.0 --with numpy==2.5.4 --with networkx==3.7 python3 notes/C1440/run_bundle.py --check=
+
+* TODO Residue code lifting packet: adapt code to repeatability standards and audit
+:PROPERTIES:
+:ID: org:01a26732-c93a-7271-b7a3-933ffdac5216
+:ADDED: [2026-12-11 Fri 15:21]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
