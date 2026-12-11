@@ -463,3 +463,36 @@ Part 3 (thm:pfaffian (5), rem:singular-members): NOT started (context budget of 
   3. "No smooth member is a branch value" needs prop:singular (absent, milestone 2): record as a gap.
   4. char p >= 7 needs the N-valued multiplicity identity (gap above).
   Estimate 3-5 agent-days; module costs expected < 1 min each (all finite checks over 120 elements / small tensors).
+Progress 2026-12-11 (part 3, sub-step 1 landed; commit =b74c90d3d=): H = Sym^4 U.
+- New generated =SixPointCertificate= (=verification/generate_six_point_certificate.py=, =--check=; 41 s, 2.7 GB):
+  six-point matrix L over Z[zeta_5], adjugate of five rows (det 100 sqrt5), L T(g_S) = P_S L, L T(g~_T) = 25 P_T L,
+  label table i -> fractional linear map of M icoSL(i) M^-1 (M = [[1,3],[1,4]]) and its multiplicativity along icoNext.
+  New =SixPointEquivariance= (21 s): =sixPointPermutation= (hom G ->* Function.End (Fin 6) via icoIndexHom),
+  =sixPointCoordinates_quarticCoordinateAction= (lambda(T(g) x) = lambda(x) o sigma(g), induction on the index tree,
+  no closure induction), =sixPointCoordinates_injective=, =exists_sixPointCoordinates_eq= (image = sum-zero hyperplane),
+  =sixPointCoordinates_eq_of_eq_off= (any five forms determine the quartic).
+- Reviewer terminal =pfaffianTheorem_sixPoint_equivariance= (PaperInterface.EquivariantPresentationSpace) on row
+  =six-point-coordinates= (stays fragment: transvectant description lambda = (q^2, xi)_4 not formalized); cautions of
+  =thm:pfaffian= and =bi-irreducible-representations= narrowed (Sym^4U = H and the PSL_2(F_5) action on root pairs now
+  proved). Package: 47 terminals; 13 absent, 16 fragment, 4 complete. =--source-only= and =--axiom-log= PASS.
+- Defect fixed in the same commit: PaperInterface/EquivariantPresentationSpace.lean imported the deleted, untracked
+  module =TransvectantEquivariance= (since d5e27f8a1), so a clean build of the interface failed; earlier gates passed
+  only on stale build artefacts. Import now points at =SixPointEquivariance=.
+Plan for item (5) (exploration over F_61, scratch only, not evidence): Hom_G(Sym^4U, rho_r (x) rho_s) for the nine
+irreps is non-zero (dimension 1) exactly for (1,Sym^4U), (U,Sym^3U), (Sym^3U,U'), (3,3), (3,3'), (3',3') and
+wedge^2 Sym^3U; wedge^2 Sym^5U has dimension 2; every other same-central-sign block with d_r + d_s <= 6 is 0, and
+mixed-sign blocks vanish because -1 acts trivially on H. So in block form the only non-V lists with N != 0 are
+Sym^3U+U, Sym^3U+U' (two-parameter N), 3+3, 3+3', 3'+3' (one-parameter), 5+1 (rank <= 2, Pf = 0); mixed central
+character forces Pf = 0. Proposed Lean route:
+  (A) block form: V' = explicit block sum of the nine model irreps; per-block kernel certificates (about 22 small
+      Y E = D 1 - n l certificates as in =weightEquation_certificate=); Pf of the five non-zero families with an
+      explicit singular point over Q(zeta) (chordal ones at the rational normal quartic, 3+3' at a Segre or conference
+      node pulled back through the adjugate of L); singular point defined without derivatives:
+      x0 != 0 and for all y there is a with f(x0 + s y) = s^2 a + s^3 f(y) for all s.
+  (B) abstract V': Maschke (Mathlib, IsSemisimpleModule over MonoidAlgebra) + =binaryIcosahedral_irreps_complete=
+      to put any 6-dimensional V' in block form, plus Pf(P^T M P) = det P Pf(M) for 6x6 (not in Mathlib; route:
+      transvection/diagonal induction, =Matrix.diagonal_transvection_induction=, ring per elementary matrix).
+  (C) "smooth members have exactly three presentations": singular points of the four branch members (explicit), so
+      no smooth member is a branch value; then item (3) counts.
+  Estimates: (A) about 2 agent-days, (B) 2-3, (C) 0.5. Decision needed on statement shape (singular-point
+  definition; whether (A) lands as its own terminal before (B)).
