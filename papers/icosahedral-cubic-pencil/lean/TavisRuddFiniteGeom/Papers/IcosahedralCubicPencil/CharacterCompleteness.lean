@@ -14,7 +14,10 @@ representations whose characters are orthonormal for `⟪·, ·⟫` and `n` is t
 of conjugacy classes of `G`, then every irreducible representation of `G` is
 equivalent to one of them.
 
-Proof.  Characters are class functions.  The `n` characters `χᵢ`, viewed as
+`le_card_conjClasses_of_orthonormal`: representations with orthonormal characters are at
+most as many as the conjugacy classes (no hypothesis on `k` or on `|G|`).
+
+Proof of the first statement.  Characters are class functions.  The `n` characters `χᵢ`, viewed as
 functions on the `n` conjugacy classes, are linearly independent by orthonormality,
 hence a basis of the class functions.  If an irreducible `σ` were equivalent to no
 `ρᵢ`, Schur orthogonality (`Representation.char_orthonormal`) would give
@@ -60,6 +63,35 @@ theorem pairing_combination_right [Fintype G] {n : ℕ} (N : k) (a : Fin n → k
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun g _ => ?_
   ring
+
+/-- Representations whose characters are orthonormal for `⟪·, ·⟫` are at most as many as
+the conjugacy classes: their characters are linearly independent functions on the
+classes. -/
+theorem le_card_conjClasses_of_orthonormal {n : ℕ} {W : Fin n → Type*}
+    [∀ i, AddCommGroup (W i)] [∀ i, Module k (W i)] (ρ : ∀ i, Representation k G (W i))
+    (horth : ∀ i j, (Nat.card G : k)⁻¹ * ∑ g : G, (ρ i).character g * (ρ j).character g⁻¹ =
+      if i = j then 1 else 0) :
+    n ≤ Nat.card (ConjClasses G) := by
+  classical
+  have : Finite (ConjClasses G) := Finite.of_surjective ConjClasses.mk ConjClasses.mk_surjective
+  have := Fintype.ofFinite (ConjClasses G)
+  let c : Fin n → ConjClasses G → k := fun i =>
+    classFunctionOnClasses (ρ i).character (fun g h => Representation.char_conj _ g h)
+  have hc : ∀ i g, c i (ConjClasses.mk g) = (ρ i).character g := fun i g => rfl
+  have hli : LinearIndependent k c := by
+    rw [Fintype.linearIndependent_iff]
+    intro a ha j
+    have hpt : ∀ g : G, ∑ i, a i * (ρ i).character g = 0 := by
+      intro g
+      have := congrFun ha (ConjClasses.mk g)
+      rw [Finset.sum_apply] at this
+      simpa only [Pi.smul_apply, smul_eq_mul, hc, Pi.zero_apply] using this
+    have key := pairing_combination_left (Nat.card G : k)⁻¹ a (fun i => (ρ i).character)
+      (ρ j).character
+    simp only [hpt, zero_mul, Finset.sum_const_zero, mul_zero, horth] at key
+    simpa using key.symm
+  have := hli.fintype_card_le_finrank
+  rwa [Fintype.card_fin, Module.finrank_fintype_fun_eq_card, ← Nat.card_eq_fintype_card] at this
 
 variable [IsAlgClosed k] [Invertible (Nat.card G : k)]
 

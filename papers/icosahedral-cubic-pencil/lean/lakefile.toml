@@ -53,6 +53,8 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralCharacterData",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralClassCertificate",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralRepresentationCertificate",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralRepresentations",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralCharacterTable",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 
