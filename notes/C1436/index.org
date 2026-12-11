@@ -523,3 +523,28 @@ Next (2b, 2c), plan:
   2c. The five surviving families: Pf (or det = Pf^2) of the explicit block tensors, an explicit singular point over
       Q(zeta) per family; then the terminal for item (5) in block form.
   Then (B) abstract V' (Maschke + completeness, Pf(P^T M P) = det P Pf M) and (C) branch members.
+Progress 2026-12-11 (part 3, sub-steps 2b and 2c landed; commits =b2731d2b9=, =3ace06f44=): item (5) in block form.
+- =PfaffianSingularPoints= (8 s): =det_eq_pfaffianSix_sq= (copied from the shared library), line expansion
+  =pfaffianSix_add_smul= with =pfaffianSixDerivative=, =IsSingularPoint= (x0 != 0 and f(x0 + s y) = s^2 a + s^3 f(y)),
+  =isSingularPoint_pfaffianSix_of_pfaffianFour= (all 4x4 sub-Pfaffians of N(x0) vanish => singular),
+  =pfaffianFour_eq_zero_of_support= (N(x0) supported on <= 3 indices => all sub-Pfaffians vanish).
+- =BlockSumPresentations= (1:14, 2.1 GB): framing V' = list r : Fin o -> Fin 9 of summands, index Sigma i, irrepIndex (r i),
+  =irrepMatrix= (same homs as =binaryIcosahedralIrrep=, =binaryIcosahedralIrrep_apply=), =blockSumMatrix= (blockDiagonal'),
+  =IsBlockSumPresentation= (skew N_k, mu'(g)^T N(x) mu'(g) = N(T(g) x) for all g: the certificates' convention, which
+  is Hom_G(H, wedge^2 V'^dual) for the left action x -> T(g^-1) x). =modelBlock_eq_zero= (81-case dispatch onto the 16
+  zero-basis certificates), =modelBlock_four_eq_zero= (Sym4U diagonal: symmetric basis + skew), support lemma
+  =blockSum_entry_eq_zero_of_not_partner=, generic =det_eq_zero_of_rows_supported= (permutation pigeonhole), and
+  =blockSumPresentation_rankRule= / =blockSumPresentation_pfaffian_eq_zero=. Simplification vs the scratch rule: a
+  type's own columns always count when its diagonal Hom is non-zero (Sym4U excluded; it occurs at most once), which
+  reduces the arithmetic to m0 != 5 m4, m_U > 2 m_Sym3U or m_U' > 2 m_Sym3U; same five survivors.
+- =SurvivingBlockPresentations= (5 s): per family a coordinate vector e_k with N(e_k) supported on <= 3 basis vectors
+  (U+Sym3U: k=0; Sym3U+U': k=1; 2Sym2U: k=0; Sym2U+Sym2U': k=2 after killing the symmetric diagonals; 2Sym2U': k=3),
+  slices checked by kernel decide on the certified bases; =blockSumPresentation_singular= (V' = Sym5U, or for every
+  ordering of the basis the Pfaffian cubic has a singular point).
+- Reviewer terminal =pfaffianTheorem_blockSum_singular= (PaperInterface.PfaffianPresentations) on row =thm:pfaffian=
+  (stays fragment; conclusion and cautions updated, digests refreshed); axioms propext, Classical.choice, Quot.sound.
+  Package: 48 terminals; 13 absent, 16 fragment, 4 complete. =--source-only= and =--axiom-log= PASS.
+- Remaining for item (5): (B) abstract V' -> block sum (Maschke/IsSemisimpleModule + =binaryIcosahedralIrrep_complete=
+  + Pf(P^T M P) = det P Pf M, which the singular-point conclusion only needs up to a non-zero scalar); (C) "no smooth
+  member is a branch value" (needs prop:singular) for the three-presentations sentence.
+- One incidental observation logged to notes/2026-07-14-clebsch-discovery-track.md (which member 3+3' presents).

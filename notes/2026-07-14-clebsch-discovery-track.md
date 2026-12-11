@@ -2032,3 +2032,12 @@ the dynamics". So the Fricke observation is at most an index-level coincidence (
 X₀(3), Segre z = ∞ and conference z = 0, index the ten- and six-oscillator systems); the dynamical
 contrast is not explained by it, and Fricke is not a symmetry of either system. Status: open lead,
 downgraded to index-level only; retire unless a dynamical mechanism is proposed.
+
+**2026-12-11 — which member does `Sym²U ⊕ Sym²U'` present? (C1436, incidental)**
+Provenance: `papers/icosahedral-cubic-pencil/lean/.../SurvivingBlockPresentations.lean`, family 3; slice data from
+`verification/generate_block_presentation_certificates.py` (`Block(2, 7)`). The certified `Hom(H, Sym²U ⊗ Sym²U')`
+basis tensor has `k = 2` slice supported at the single entry `(1, 1)`, so the 3×3 block `A(x)` has rank one at the
+quartic `x = e₂` (`u²v²` direction), which is therefore a singular point of `det A`. The manuscript's remark
+`rem:singular-members` says only that this member is "the Segre or the conference cubic" (fixed by `t ↦ −t`).
+Evaluating `s`, `c` at the six-point coordinates of `e₂` (or comparing `det A` with `s`, `c` directly) should decide
+which, a one-line sharpening of the remark. Status: open lead.
