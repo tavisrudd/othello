@@ -417,3 +417,20 @@ Follow-up 2026-12-10 (author approved part 2 at 4-6 agent-days, then part 3):
 - Milestone-1 closeout state: no change in coverage since part 1 (42 terminals; 13 absent, 15 fragment,
   4 complete).
 
+Progress 2026-12-10 (part 2, sub-steps (a)-(d) landed; commits =7a6f97de7=, =c55d57587=):
+- (a) nine representations as matrix representations of G = binaryIcosahedralGroup: =BinaryIcosahedralRepresentations=
+  (Sym^n U via =symmetricPowerHom= of =BinarySymmetricPowers= (B_n(A^T), n <= 5), U' and Sym^2 U' via the Galois
+  twist hom =binaryIcosahedralTwist= (index hom through SL_2(F_5), image the group of zeta^2), U (x) U' as Kronecker
+  product), each identified with (f s)^-1 f(T_i) for a model matrix T_i over Z[zeta_5]. Deviation from plan: U (x) U'
+  is a Kronecker matrix rep (not Representation.tprod) so the generic matrix machinery applies.
+- (b),(c) generated =BinaryIcosahedralCharacterData= / =BinaryIcosahedralClassCertificate= /
+  =BinaryIcosahedralRepresentationCertificate= (generator =verification/generate_binary_icosahedral_characters.py=,
+  =--check=): inverse/class/conjugator tables against icoSL, traces = s * characterValue, orthonormality via class
+  sizes. =BinaryIcosahedralCharacterTable.binaryIcosahedralGroup_card_conjClasses= (= 9: <= by conjugators, >= by
+  =CharacterCompleteness.le_card_conjClasses_of_orthonormal=).
+- (d) irreducibility in EVERY characteristic != 2,3,5, no IsAlgClosed: =MatrixRepresentation.isIrreducible_matrixRepresentation=
+  (elementary Burnside: E_oo in span via the g_S weight projector, explicit spanning base columns/rows with adjugates,
+  norms | 30^200). So the char-p gap planned for (d) does NOT arise. Completeness:
+  =BinaryIcosahedralCharacterTable.binaryIcosahedralIrrep_complete= (IsAlgClosed, 2,3,5 != 0).
+- Costs: =BinaryIcosahedralRepresentationCertificate= 1:25, 3.5 GB (largest); others < 30 s. Axioms of the three
+  main theorems: propext, Classical.choice, Quot.sound. Not yet wired into PaperInterface/claims.json; (e) next.
