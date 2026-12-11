@@ -1,0 +1,134 @@
+{
+  "bridge_1_cubic_gluing_resolvent": {
+    "A5_preserves_K5_D5_D5bar_mod2": true,
+    "F4_identification": {
+      "D5_mod2": "omega",
+      "Q_A5_star_mod2_eq_K5": "1",
+      "Q_R10_mod2_eq_D5_bar": "omega^2 = omega + 1"
+    },
+    "W8_unipotent_product_identity": "T_{A_5*} * gamma_{W_3} * T_{R_10} = I_8 on e_0^perp / F_2 e_0",
+    "dim_A2_A5_fixed_over_F2": 1,
+    "gamma_W3_commutes_with_all_60_A5_mod2": true,
+    "phi_matrix_in_End_A5_W4": [
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ]
+    ],
+    "phi_satisfies_F4_relation_phi2_plus_phi_plus_1_eq_0": true,
+    "unique_A5_fixed_2_torsion_e0": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "bridge_2_blown_up_theta_lattice": {
+    "F2_rank_10_Segre_node_loops_on_Z2_10_saturation_quotient": 10,
+    "F2_rank_4_smoothed_ray_loops": 4,
+    "F2_rank_6_ray_face_loops": 6,
+    "all_10_vanishing_directions_odd_weight": true,
+    "direct_product_decomposition": "2^6 * 2^4 = 2^10",
+    "distinct_vanishing_directions_on_e0": 10,
+    "faithful_on_all_10_Segre_nodes": true,
+    "local_Picard_Lefschetz_group_order_mod2": 1024,
+    "vanishing_mod2_vectors_from_Tk_minus_I_on_e0": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    ]
+  }
+}

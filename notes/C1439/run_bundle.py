@@ -24,6 +24,7 @@ import level3_toroidal_chart  # noqa: E402
 import lift  # noqa: E402
 import modular_parameter  # noqa: E402
 import phase_audit  # noqa: E402
+import portfolio_bridges_resolvent_theta_lattice  # noqa: E402
 import r10_nodal_stratification  # noqa: E402
 import segre_marked_chart_theorem  # noqa: E402
 import segre_r10_voronoi_chart  # noqa: E402
@@ -45,6 +46,7 @@ RESULT_FILES = [
     "level20_fricke_r10_duality.json",
     "segre_marked_chart_theorem.json",
     "a5_fricke_overlap_theorems.json",
+    "portfolio_bridges_resolvent_theta_lattice.json",
 ]
 
 TRACKED_CODE = [
@@ -64,6 +66,7 @@ TRACKED_CODE = [
     "code/level20_fricke_r10_duality.py",
     "code/segre_marked_chart_theorem.py",
     "code/a5_fricke_overlap_theorems.py",
+    "code/portfolio_bridges_resolvent_theta_lattice.py",
 ]
 
 
@@ -86,6 +89,9 @@ def generate_all() -> dict[str, bytes]:
         "level20_fricke_r10_duality.json": canonical_json(level20_fricke_r10_duality.compute()),
         "segre_marked_chart_theorem.json": canonical_json(segre_marked_chart_theorem.compute()),
         "a5_fricke_overlap_theorems.json": canonical_json(a5_fricke_overlap_theorems.compute()),
+        "portfolio_bridges_resolvent_theta_lattice.json": canonical_json(
+            portfolio_bridges_resolvent_theta_lattice.compute()
+        ),
     }
 
 
