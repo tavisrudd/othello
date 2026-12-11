@@ -65,7 +65,7 @@ By the rectangle lemma every ground state is, up to a common phase, such a combi
 Along an arc the oscillators move together at constant energy; page~5 shows one hop.
 
 \end{minipage}
-\vfill{\color{gray}\small Companion to Tavis Rudd, \emph{Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators}, v0.16.2, doi:10.5281/zenodo.24986561. Labels mark each panel as exact, rigorous and local, a scaling heuristic, or a result from the paper.\hfill 1 / 5}\newpage
+\vfill{\color{gray}\small Companion to Tavis Rudd, \emph{Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators}, manuscript v0.16.0, companion v0.16.2,\newline doi:10.5281/zenodo.24986561. Labels mark each panel as exact, rigorous and local, a scaling heuristic, or a result from the paper.\hfill 1 / 5}\newpage
 \heading{02 / LOCAL GEOMETRY}{The junction opens up three extra directions}{A quadratic valley becomes quartic where five ground-state lines meet.}
 \begin{minipage}[t]{.49\linewidth}
 \kicker[exact rates; scaling]{On a regular arc: a thin tube}
@@ -212,7 +212,7 @@ with equality when $f'\propto1/w$: the voltage drops fastest where the tube is n
 \heading{05 / SWITCHING}{Hops become a random walk}{The waiting time is the stored mass divided by the escape conductance.}
 \begin{minipage}[t]{.49\linewidth}
 \kicker[exact]{One hop along an arc}
-A hop from one binary state to another follows an arc. Rows 1 and 2 turn together through half a turn against the apex and row 3; every frame has the same energy.
+An exact ground-state path between two binary states: rows 1 and 2 turn half a turn against the apex and row 3 at constant energy. A noisy trajectory does not follow such a path exactly.
 \begin{center}\includegraphics[width=.85\linewidth]{../figures/model-hop.pdf}\end{center}
 
 \kicker[from the paper]{Divide stored mass by escape conductance}
@@ -222,24 +222,20 @@ A hop from one binary state to another follows an arc. Rows 1 and 2 turn togethe
 \foreach \a in {-30,-15,0,15,30} {\draw[->,gold,thick] (\a:.46)--(\a:1.6);}
 \foreach \a in {150,165,180,195,210} {\draw[->,gold,thick] (\a:.46)--(\a:1.6);}
 \node[font=\small,below] at (0,-.86){10 escape arcs from each vertex};
-\end{tikzpicture}
+\end{tikzpicture}\qquad$\displaystyle\frac{K\varepsilon^{7/2}}{10g\varepsilon^5}=\boxed{\frac{K}{10g}\,\varepsilon^{-3/2}}$
 \end{center}
-\[
- \frac{K\varepsilon^{7/2}}{10g\varepsilon^5}
- =\boxed{\frac{K}{10g}\,\varepsilon^{-3/2}}.
-\]
-With $g_\delta$ in place of $g$ and then $\delta\to0$, this ratio is the mean first-passage time from the capacitary start (Theorem~6.1).
+With $g_\delta$ in place of $g$ and then $\delta\to0$, this ratio is, as $\varepsilon\to0$, the mean first-passage time from the capacitary start (Theorem~6.1).
 \end{minipage}\hfill
 \begin{minipage}[t]{.47\linewidth}
 \kicker[from the paper]{Two obstacles to a Markov chain}
-First passage is not yet switching. For the valley to act as a single state of a Markov chain, the oscillators must forget where they entered before they leave:
+First passage is not yet switching: inside a valley the oscillators must forget where they entered before they leave,
 \[
  \underbrace{c\,\varepsilon/\delta^2}_{\text{relaxation in a valley}}\ \gg\ \underbrace{\varepsilon^{3/2}}_{\text{switching}}\qquad(\varepsilon\le c_0\delta^4).
 \]
 The relaxation rate is a local Poincar\'e inequality, and it needs $d>2$ a second time: the horns must carry little mass.
 
 \smallskip
-Second, the valley average must match the arc profile at the mouth. Near a junction the resistance per unit length vanishes like $s^3$, so the horn within $\delta$ of the junction is a short resistor:
+Second, valley averages must match the arc profile at the mouth. At a junction the resistance per unit length vanishes like $s^3$ (page~4), so the horn is a short resistor:
 \begin{center}
 \begin{tikzpicture}[x=2.6cm,y=1.35cm,>=Latex]
 \draw[->,gray] (0,0)--(1.25,0) node[right,font=\small]{$s$};\draw[->,gray] (0,0)--(0,1.15);
@@ -250,11 +246,8 @@ Second, the valley average must match the arc profile at the mouth. Near a junct
 \node[font=\small,anchor=east,align=right] at (-.04,.32){\color{gold}horn resistance\\\color{gold}$\int_0^\delta s^3\,ds\asymp\delta^4$};
 \end{tikzpicture}
 \end{center}
-So valley averages and the arc profile differ by $O(\delta^2)$, and comparing two radii $\delta$ removes the error.
-
-\smallskip
-Started at equilibrium in a valley and observed at finitely many times $\varepsilon^{-3/2}t$, the oscillators then perform the random walk on the six states that jumps between each pair at rate $2g/K$.
+By the weighted Cauchy--Schwarz inequality of page~4, the squared change of the slice averages along the horn is at most the scaled Dirichlet energy, which stays bounded, times this resistance: the averages move by $O(\delta^2)$ between the core and the mouth. A separate step, the local Poincar\'e inequality again, identifies the core average with the valley mean; comparing two radii $\delta$ then removes the $O(\delta^2)$ error.
 \end{minipage}
-\result{\large\bfseries Six states, a jump rate $2g/K$ between each pair, on the timescale $\varepsilon^{-3/2}$.}
-\vfill{\small\color{gray}A visual guide to the proof in \emph{Noise Chooses Six States}, v0.16.2, Sections 1--7; the theorems and their full proofs are in the paper.\hfill 5 / 5}
+\result{\bfseries Started at equilibrium in a valley and observed at finitely many times $\varepsilon^{-3/2}t$, the valley record converges as $\varepsilon\to0$ to the random walk on the six states with jump rate $2g/K$ between each pair.}
+\vfill{\small\color{gray}A visual guide to the proof in \emph{Noise Chooses Six States} (manuscript v0.16.0, companion v0.16.2); full proofs are in the paper.\hfill 5 / 5}
 \end{document}
