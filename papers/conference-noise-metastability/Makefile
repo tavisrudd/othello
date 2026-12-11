@@ -41,6 +41,7 @@ illustrated:
 visual:
 	cd visual_proof && $(PDFLATEX) noise_visual_proof.tex && $(PDFLATEX) noise_visual_proof.tex
 	mkdir -p visual_proof/pages
+	rm -f visual_proof/pages/page-*.png
 	$(PDFSHELL) pdftoppm -r 220 -png visual_proof/noise_visual_proof.pdf visual_proof/pages/page
 
 clean:
