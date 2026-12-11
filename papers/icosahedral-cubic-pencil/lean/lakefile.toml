@@ -68,6 +68,8 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateTwistedSymmetricPower1",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateTwistedSymmetricPower2",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateKroneckerTwist",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PfaffianSingularPoints",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockSumPresentations",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 
