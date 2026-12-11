@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1439
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Ingest and adapt ~/Downloads/arithmetic_frames_theta_combined_packet.zip (10 Dec 2026) per user triage request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a26732-c8bb-7319-b365-f688e814a696
+:ADDED: [2026-12-11 Fri 15:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-11 Fri 15:21]
+  User: tavis
+:END:
+#+title: C1439 — Theta reconstruction packet: adapt code to repeatability standards and audit
+#+date: 2026-12-11
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26732-c8bb-7319-b365-f687593a3d19
+:ADDED: [2026-12-11 Fri 15:21]
+:END:
+
+Theta reconstruction packet: adapt code to repeatability standards and audit
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26732-c8bb-7319-b365-f686e1a259fc
+:ADDED: [2026-12-11 Fri 15:21]
+:END:
+
+Allowed paths: =notes/C1439/=.
+Acceptance gate:
+- All 5 scripts adapted to canonical sorted JSON, no import-time side effects, unified =run_bundle.py --check/--write=, and =SHA256SUMS= verified via =uv run --with sympy==1.14.0 python3 notes/C1439/run_bundle.py --check=. (DONE)
+- Literature/novelty audit against Grushevsky--Hulek, Grushevsky--Salvati Manni, and van Geemen--Yamauchi, plus decision on standalone paper vs. integration with the monodromy predecessor. (OPEN)
+
+Report: [[file:2026-12-11-c1439-theta-reconstruction.md][2026-12-11-c1439-theta-reconstruction.md]]
+Runner: =uv run --with sympy==1.14.0 python3 notes/C1439/run_bundle.py --check=
+
+* TODO Theta reconstruction packet: adapt code to repeatability standards and audit
+:PROPERTIES:
+:ID: org:01a26732-c8bb-7319-b365-f6855c9ffcf4
+:ADDED: [2026-12-11 Fri 15:21]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
