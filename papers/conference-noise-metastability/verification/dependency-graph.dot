@@ -13,6 +13,7 @@ digraph manuscript {
   "lem:neumann" [fillcolor="#ffffff", tooltip="absent"];
   "lem:profile" [fillcolor="#ffffff", tooltip="absent"];
   "lem:slice" [fillcolor="#ffffff", tooltip="absent"];
+  "lem:static" [fillcolor="#ffffff", tooltip="absent"];
   "lem:ten-check" [fillcolor="#ffffff", tooltip="absent"];
   "lem:trace" [fillcolor="#ffffff", tooltip="absent"];
   "lem:tube-limit" [fillcolor="#ffffff", tooltip="absent"];
@@ -34,7 +35,7 @@ digraph manuscript {
   "Michel:witten-laplacian" [shape=note, fillcolor="#eeeeee"];
   "six-mode-dodecahedron" [shape=note, fillcolor="#eeeeee"];
   "ten-mode-metastability" [shape=note, fillcolor="#eeeeee"];
-  "Bovier:capacitary-identity" -> "thm:general" [style=dotted];
+  "Bovier:capacitary-identity" -> "lem:static" [style=dotted];
   "Bovier:capacitary-identity" -> "thm:time" [style=dotted];
   "Halmos:two-subspaces" -> "thm:bridge" [style=dotted];
   "Michel:witten-laplacian" -> "prop:six-arrhenius" [style=dotted];
@@ -44,6 +45,11 @@ digraph manuscript {
   "lem:general-cyl" -> "thm:general" [style=solid];
   "lem:profile" -> "thm:general" [style=solid];
   "lem:slice" -> "thm:general" [style=solid];
+  "lem:static" -> "lem:general-cyl" [style=dashed];
+  "lem:static" -> "lem:general-cyl" [style=solid];
+  "lem:static" -> "thm:general" [style=solid];
+  "lem:static" -> "thm:poincare" [style=dashed];
+  "lem:static" -> "thm:poincare" [style=solid];
   "lem:ten-check" -> "thm:cap" [style=solid];
   "lem:ten-check" -> "thm:markov" [style=solid];
   "lem:trace" -> "thm:general" [style=solid];
@@ -58,17 +64,13 @@ digraph manuscript {
   "thm:bridge" -> "thm:cap" [style=dashed];
   "thm:cap" -> "thm:time" [style=dashed];
   "thm:cap" -> "thm:time" [style=solid];
-  "thm:general" -> "lem:general-cyl" [style=dashed];
-  "thm:general" -> "lem:general-cyl" [style=solid];
   "thm:general" -> "prop:three-torus" [style=dashed];
   "thm:general" -> "prop:three-torus" [style=solid];
   "thm:general" -> "thm:markov" [style=solid];
-  "thm:general" -> "thm:poincare" [style=dashed];
-  "thm:general" -> "thm:poincare" [style=solid];
   "thm:general-cap" -> "lem:general-cyl" [style=solid];
   "thm:general-cap" -> "lem:profile" [style=solid];
+  "thm:general-cap" -> "lem:static" [style=solid];
   "thm:general-cap" -> "thm:cap" [style=solid];
-  "thm:general-cap" -> "thm:general" [style=solid];
   "thm:graph" -> "lem:ten-check" [style=solid];
   "thm:graph" -> "thm:bridge" [style=solid];
   "thm:graph" -> "thm:main" [style=dashed];

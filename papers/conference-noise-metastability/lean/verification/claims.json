@@ -172,8 +172,18 @@
       "objects": "A smooth nonnegative potential U on a compact flat N-torus whose zero set M is a finite graph of embedded geodesic arcs meeting at quartically singular vertices of common kernel dimension d > 2 and fast dimension f = N - d.",
       "hypotheses": "Positive normal Hessian along every open arc, incident arcs occupying whole line germs L_i at each vertex, U_{eff,i}(x) = q_i(x) + O(|x|^5) with nonnegative homogeneous quartic q_i vanishing precisely on L_i whose spherical Hessian is positive definite on the tangent space of S^{d-1} at each zero direction, a radius delta_1 at most a quarter of the least arc length and of the least distance between distinct vertices, less than half the injectivity radius, below the scale at which incident arcs are straight segments, vertex balls A_i^delta for 0 < delta <= delta_1, and smooth perturbation V.",
       "conclusion": "(1) Vertex mass scales as eps^{f/2 + d/4} m_i e^{-V(i)} with U/eps -> Gamma(f/2 + d/4, 1), total mass Z_{eps,V} ~ eps^{f/2+d/4} sum_i m_i e^{-V(i)}; (2) capacity (for every family of plateau sets) scales as eps^{(N+1)/2} to the graph electrical network, and capacitary mean hitting times scale as eps^{-(d+2)/4}; (3) for 0 < delta <= delta_0, at timescale eps^{-(d+2)/4}: L^2(mu_{eps,V}) resolvent convergence to (lambda - Q)^{-1} v lifted by iota_delta, semigroup convergence, and convergence of all finite-dimensional distributions of the stationary valley-index process to the stationary chain Q; (4) the same finite-dimensional convergence for the start from mu_{eps,V} conditioned on one cylinder (chain started at that vertex) and for starting densities uniformly integrable relative to it.",
-      "cautions": "Absent from Lean. Merged mechanism theorem (formerly thm:general, thm:general-markov and cor:conditioned-start). Proof in Appendix A: items 1-2 by generalizing lem:comparison, thm:mass and thm:time, with the capacity limit from thm:general-cap; items 3-4 by thm:poincare and the Appendix A lemmas. No path-space, holding-time, rate or eigenvalue statement.",
+      "cautions": "Absent from Lean. Merged mechanism theorem (formerly thm:general, thm:general-markov and cor:conditioned-start). Items 1-2 are lem:static (with the capacity limit from thm:general-cap); items 3-4 are proved at the end of Appendix A from thm:poincare and the Appendix A lemmas. No path-space, holding-time, rate or eigenvalue statement.",
       "statement_digest": "7e4ad2aa79acbb0abe90a17209874deb5ada4a0a7e6006f0eb9cea326f99281b"
+    },
+    {
+      "manuscript_label": "lem:static",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "A vertex of the quartic junction graph of thm:general: the effective potential U_eff, the quartic q, the zero set near the vertex; vertex masses, total mass, capacities and capacitary hitting times.",
+      "hypotheses": "Hypotheses of thm:general.",
+      "conclusion": "There are r_1, C' > 0 with |U_eff - q| <= C'|x| q for |x| <= r_1, and M is the star of incident segments near each vertex; items 1 and 2 of thm:general hold (mass law and Gamma(f/2 + d/4) energy law; capacity limit and capacitary hitting time on the timescale eps^{-(d+2)/4}).",
+      "cautions": "Absent from Lean. Proof of items 1-2 of thm:general (Steps 1-5), placed first in Appendix A so that thm:poincare and the Appendix A lemmas depend on it rather than on thm:general; uses thm:general-cap for the capacity limit and the capacitary identity (Bovier) for the hitting time.",
+      "statement_digest": "d1f0c374a613c3dd99ac732f2d1844818e8bddf8c51bbfa5d18edc694ac15820"
     },
     {
       "manuscript_label": "lem:ten-check",
