@@ -56,3 +56,23 @@ exits 0 and the tree stays clean; both PDFs byte-identical; `verify` passes. Tag
 Summary mirror commit `1cf17d9` carries this abstract and the released chordal v0.4.0 abstract,
 built from the authority at f6038e17a plus the 715d6faad abstract change, so the unreleased
 C1418 Paper V text stays out of the public summary.
+
+## v0.15.0 (2026-12-10)
+
+Content: round 5 spine rewrite for the primary reader (Strogatz): abstract and introduction with
+the grid construction, Main Theorem `thm:main`, key idea as an exponent count, synchronization
+relation; new Figure 1 (phasors along one hop, selection by volume); simulation figure moved
+forward (agreement against the chain curve); `thm:general-cap` (capacity once, all plateau sets);
+one mechanism theorem `thm:general` with `lem:ten-check` and `lem:static`; order six to statements
+with the Michel proof in Appendix B (Weyl step for the O(eps) error); trust labels for order six;
+editor's final corrections; cold read 8 minor fixes R8-1 to R8-6 (R8-7, an order-six replay, is
+deferred). Exported at Tavis's request after the editor's approval and the cold mathematical read
+(report 8: minor revision, no blocking or substantive findings; its calibrated phase was not run).
+Gates: disclosure identical to the standard (sym5-griffiths-density); process-word grep empty;
+simulation manifest files tracked; audit `findings=0`. Mirror commit `a91a159`, content SHA-256
+`f0d3866ad923145538ac7e0a73a593d019af7530d3cbbc93a49930dfc4453365`. In the mirror `make check`
+exits 0 and the tree stays clean; both PDFs byte-identical to the authority after one extra
+`make manuscript` pass (stale untracked `.aux`/`.out` from v0.14.0 put the old section numbers in
+one PDF bookmark on the first two passes); `verify` passes. Tagged `v0.15.0`. Summary mirror
+commit `800431f` (ABSTRACTS.md and README.md copied from the authority at ccc20628d; authority and
+mirror were identical beforehand). Pushing, the GitHub release and Zenodo remain Tavis's.

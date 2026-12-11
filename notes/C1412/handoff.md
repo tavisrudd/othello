@@ -126,3 +126,7 @@ Progress 2026-12-10:
   example; single proof of thm:general at the end of Appendix A (Steps 1-14), prop:three-torus after
   it. Independent check `merge-check.md`: correct with minor issues, all fixed. Next: order six to
   statements (Section 9), open problems (Section 10), new figure, then a fresh cold read.
+- Released v0.15.0 (export-log.md). Deferred: R8-7 (stdlib replay of the order-six Jacobian ranks,
+  orbit distinctness and Hessian polynomials); the calibrated phase of cold read 8 was not run;
+  the README acknowledgment (longer origin narrative) awaits Tavis's decision. The exposition is
+  frozen per the editor; reopen only for a demonstrable error.
