@@ -42,7 +42,7 @@ So a configuration is a ground state exactly when its phasors lie in the $+3$ ei
 \node[align=left,anchor=west,font=\small] at (2.12,.08){Four sums on the circle\\form a rectangle.\\The difference spans\\are perpendicular.};
 \end{tikzpicture}
 \end{center}
-Since $|a_i+b_j|^2=1$, mixed differences make the row and column increments perpendicular. Each list therefore takes at most two values. If only one list varies, its three values are unit vectors summing to $1$ whose reciprocals also sum to $1$, which forces an opposite pair. Nothing else can happen.
+Since $|a_i+b_j|^2=1$, when both lists vary mixed differences make the row and column increments perpendicular, so each list takes at most two values. If only one list varies, its three values are unit vectors summing to $1$ whose reciprocals also sum to $1$, which forces an opposite pair. Nothing else can happen.
 
 \end{minipage}\hfill
 \begin{minipage}[t]{.50\linewidth}
@@ -66,7 +66,7 @@ Along an arc the oscillators move together: rows 1 and 2 turn through half a tur
 
 {\centering\includegraphics[width=.62\linewidth,trim={0 0 272 0},clip]{../figures/model.pdf}\par}
 \end{minipage}
-\vfill{\color{gray}\small Companion to Tavis Rudd, \emph{Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators}, December 2026, doi:10.5281/zenodo.24986561.\hfill 1 / 4}\newpage
+\vfill{\color{gray}\small Companion to Tavis Rudd, \emph{Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators}, v0.16.0, doi:10.5281/zenodo.24986561.\hfill 1 / 4}\newpage
 \heading{02 / LOCAL GEOMETRY}{The junction opens up three extra directions}{A quadratic valley becomes quartic where five ground-state lines meet.}
 \begin{minipage}[t]{.49\linewidth}
 \kicker{On a regular arc: a thin tube}
@@ -92,7 +92,7 @@ This changes what the noise can do. A direction with energy $ay^2$ lets fluctuat
 \end{minipage}\hfill
 \begin{minipage}[t]{.47\linewidth}
 \kicker{At a junction: a quartic horn}
-In coordinates $x=Mu$ on the four soft directions ($\sum u_i=0$, with $M$ the edge--vertex incidence matrix of $K_5$), the energy near a binary state begins at fourth order:
+In coordinates $x=Mu$ on the four soft directions ($\sum u_i=0$, with $M$ the edge--vertex incidence matrix of $K_5$), the effective energy in the soft directions, after minimizing over the five fast ones, begins at fourth order:
 \[
 q(x)=\frac{13(\sum u_i^2)^2-20\sum u_i^4}{8}.
 \]
@@ -186,7 +186,7 @@ So the tube around the arc carries Gaussian weight, per unit length,
 \node[font=\small,gold,anchor=west] at (.08,2.14){Resistance $\propto\sin^3(2\tau)$};
 \end{tikzpicture}
 \end{center}
-The tube is widest at the junctions and narrowest mid-arc; resistance per unit length is the reciprocal (both curves exact, teal on a log scale). In total,
+Widest near the junctions, narrowest mid-arc; resistance per unit length is the reciprocal (exact regular-arc limits, not junction widths; teal on a log scale). In total,
 \[
  R=\int_{0}^{L}\frac{ds}{w(s)},\qquad
  g=R^{-1}=\frac{\sqrt{30}\pi^4}{96},\quad ds=\sqrt{48/5}\,d\tau.
@@ -207,7 +207,7 @@ Hold the ends of an arc at voltages $a_i$ and $a_j$. For any profile $f$ between
 \[
  (a_i-a_j)^2\le\left(\int w|f'|^2 ds\right)\left(\int\frac{ds}{w}\right).
 \]
-with equality when $f'\propto1/w$: the voltage drops fastest where the tube is narrowest. In the nine-dimensional landscape a voltage that varied across the tube would cost an extra factor $\varepsilon^{-1}$, so at low noise the best profile is one-dimensional, and at fixed junction radius each arc conducts like a resistor of conductance $\varepsilon^5g$.
+with equality when $f'\propto1/w$: the voltage drops fastest where the tube is narrowest. Varying across the tube would cost an extra factor $\varepsilon^{-1}$, so at low noise the best profile is one-dimensional, and at fixed junction radius $\delta$ each arc conducts like a resistor of conductance $\varepsilon^5g_\delta$, with $g_\delta\to g$ as $\delta\to0$.
 \kicker{Divide stored mass by escape conductance}
 \begin{center}
 \begin{tikzpicture}[>=Latex]
@@ -221,7 +221,7 @@ with equality when $f'\propto1/w$: the voltage drops fastest where the tube is n
  \frac{K\varepsilon^{7/2}}{10g\varepsilon^5}
  =\boxed{\frac{K}{10g}\,\varepsilon^{-3/2}}.
 \]
-This ratio is the mean first-passage time from the capacitary start. Markov switching needs more: these capacities, local equilibration at each junction (a local Poincar\'e inequality) and matching horns to arcs (Section~7). Started at equilibrium in a valley and seen at finitely many times $\varepsilon^{-3/2}t$, the oscillators then perform the random walk on the six states jumping between each pair at rate $2g/K$.
+With $g_\delta$ in place of $g$ and then $\delta\to0$, this ratio is the mean first-passage time from the capacitary start. Markov switching needs these capacities, local equilibration (a Poincar\'e inequality) and horn-to-arc matching (Section~7). Started at equilibrium in a valley and seen at finitely many times $\varepsilon^{-3/2}t$, the oscillators then perform the random walk on the six states jumping between each pair at rate $2g/K$.
 \end{minipage}
-\vfill{\small\color{gray}Visual companion to \emph{Noise Chooses Six States}, Sections 1--7. Pictures encode, but do not replace, the analytic estimates.\hfill 4 / 4}
+\vfill{\small\color{gray}Visual companion to \emph{Noise Chooses Six States}, v0.16.0, Sections 1--7. Pictures encode, but do not replace, the estimates.\hfill 4 / 4}
 \end{document}
