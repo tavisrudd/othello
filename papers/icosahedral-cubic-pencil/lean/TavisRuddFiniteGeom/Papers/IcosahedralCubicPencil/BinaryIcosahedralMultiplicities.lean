@@ -16,9 +16,9 @@ Let `K` be a field with `2, 3, 5 ≠ 0`, `ζ ∈ K` a root of `ζ⁴ + ζ³ + ζ
 * `finrank_eq_sum_multiplicity_of_charZero`: in characteristic `0` the same identity holds
   in `ℕ`.  In characteristic `p ≥ 7` the first statement gives it only modulo `p`.
 * `binaryIcosahedralIrrep_central`: the central element `-1 = X₆` acts on representation `r`
-  by the sign `centralSign r = 1, -1, 1, -1, 1, -1, -1, 1, 1`.
+  by the sign `irrepCentralSign r = 1, -1, 1, -1, 1, -1, -1, 1, 1`.
 * `multiplicity_eq_zero_of_central`: if `-1` acts on `V` by a scalar `ε` different from
-  `centralSign r`, then `m_r = 0`.
+  `irrepCentralSign r`, then `m_r = 0`.
 * `sixDimensional_multiplicities_of_charZero`: in characteristic `0`, a six-dimensional `V`
   on which `-1` acts by `-1` has `2 m_U + 4 m_{Sym³U} + 6 m_{Sym⁵U} + 2 m_{U'} = 6` and no
   other constituent; one on which `-1` acts by `1` has
@@ -62,7 +62,7 @@ theorem matrixRepresentation_apply_of_eq_smul {G ι : Type*} [Monoid G] [Fintype
   rw [matrixRepresentation_apply, h, Matrix.smul_mulVec, Matrix.one_mulVec]
 
 /-- The sign by which the central element `-1` acts on each of the nine representations. -/
-def centralSign (K : Type*) [Field K] : Fin 9 → K := ![1, -1, 1, -1, 1, -1, -1, 1, 1]
+def irrepCentralSign (K : Type*) [Field K] : Fin 9 → K := ![1, -1, 1, -1, 1, -1, -1, 1, 1]
 
 variable {K : Type*} [Field K] (ζ : K) (hζ : ζ ^ 4 + ζ ^ 3 + ζ ^ 2 + ζ + 1 = 0) (h5 : (5 : K) ≠ 0)
   (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
@@ -73,9 +73,9 @@ theorem icoMember_six : ((icoMember ζ hζ h5 6 : binaryIcosahedralGroup ζ hζ 
     SpecialLinearGroup (Fin 2) K) = -1 :=
   icoElementK_minus ζ hζ h5
 
-/-- `-1` acts on representation `r` by `centralSign r`. -/
+/-- `-1` acts on representation `r` by `irrepCentralSign r`. -/
 theorem binaryIcosahedralIrrep_central (r : Fin 9) (v : irrepIndex r → K) :
-    binaryIcosahedralIrrep ζ hζ h5 h2 r (icoMember ζ hζ h5 6) v = centralSign K r • v := by
+    binaryIcosahedralIrrep ζ hζ h5 h2 r (icoMember ζ hζ h5 6) v = irrepCentralSign K r • v := by
   have hU : binaryIcosahedralMatrix ζ hζ h5 (icoMember ζ hζ h5 6) = -1 := by
     simp only [binaryIcosahedralMatrix, MonoidHom.comp_apply, Subgroup.coe_subtype,
       SpecialLinearGroup.coeMonoidHom_apply, icoMember_six, SpecialLinearGroup.coe_neg,
@@ -85,59 +85,59 @@ theorem binaryIcosahedralIrrep_central (r : Fin 9) (v : irrepIndex r → K) :
       SpecialLinearGroup.coeMonoidHom_apply, binaryIcosahedralTwist_icoMember ζ hζ h5 h2,
       icoElementK_minus (ζ ^ 2) (zeta_sq_root ζ hζ) h5, SpecialLinearGroup.coe_neg,
       SpecialLinearGroup.coe_one]
-  have hK : binaryIcosahedralKronecker ζ hζ h5 h2 (icoMember ζ hζ h5 6) = centralSign K 8 • 1 := by
+  have hK : binaryIcosahedralKronecker ζ hζ h5 h2 (icoMember ζ hζ h5 6) = irrepCentralSign K 8 • 1 := by
     simp only [binaryIcosahedralKronecker, MonoidHom.coe_mk, OneHom.coe_mk, hU, hU']
     ext ⟨a, b⟩ ⟨c, d⟩
     simp only [Matrix.kroneckerMap_apply, Matrix.neg_apply, Matrix.smul_apply, Matrix.one_apply,
-      Prod.mk.injEq, centralSign, smul_eq_mul]
+      Prod.mk.injEq, irrepCentralSign, smul_eq_mul]
     fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> simp
   fin_cases r
   · exact matrixRepresentation_apply_of_eq_smul
         ((symmetricPowerHom 0 (by norm_num)).comp (binaryIcosahedralMatrix ζ hζ h5))
       (icoMember ζ hζ h5 6) _
-          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [centralSign]) v
+          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [irrepCentralSign]) v
   · exact matrixRepresentation_apply_of_eq_smul
         ((symmetricPowerHom 1 (by norm_num)).comp (binaryIcosahedralMatrix ζ hζ h5))
       (icoMember ζ hζ h5 6) _
-          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [centralSign, pow_succ])
+          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [irrepCentralSign, pow_succ])
           v
   · exact matrixRepresentation_apply_of_eq_smul
         ((symmetricPowerHom 2 (by norm_num)).comp (binaryIcosahedralMatrix ζ hζ h5))
       (icoMember ζ hζ h5 6) _
-          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [centralSign, pow_succ])
+          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [irrepCentralSign, pow_succ])
           v
   · exact matrixRepresentation_apply_of_eq_smul
         ((symmetricPowerHom 3 (by norm_num)).comp (binaryIcosahedralMatrix ζ hζ h5))
       (icoMember ζ hζ h5 6) _
-          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [centralSign, pow_succ])
+          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [irrepCentralSign, pow_succ])
           v
   · exact matrixRepresentation_apply_of_eq_smul
         ((symmetricPowerHom 4 (by norm_num)).comp (binaryIcosahedralMatrix ζ hζ h5))
       (icoMember ζ hζ h5 6) _
-          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [centralSign, pow_succ])
+          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [irrepCentralSign, pow_succ])
           v
   · exact matrixRepresentation_apply_of_eq_smul
         ((symmetricPowerHom 5 (by norm_num)).comp (binaryIcosahedralMatrix ζ hζ h5))
       (icoMember ζ hζ h5 6) _
-          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [centralSign, pow_succ])
+          (by rw [MonoidHom.comp_apply, hU, symmetricPowerHom_neg_one]; simp [irrepCentralSign, pow_succ])
           v
   · exact matrixRepresentation_apply_of_eq_smul
         ((symmetricPowerHom 1 (by norm_num)).comp (binaryIcosahedralTwistMatrix ζ hζ h5 h2))
       (icoMember ζ hζ h5 6) _
-          (by rw [MonoidHom.comp_apply, hU', symmetricPowerHom_neg_one]; simp [centralSign, pow_succ])
+          (by rw [MonoidHom.comp_apply, hU', symmetricPowerHom_neg_one]; simp [irrepCentralSign, pow_succ])
           v
   · exact matrixRepresentation_apply_of_eq_smul
         ((symmetricPowerHom 2 (by norm_num)).comp (binaryIcosahedralTwistMatrix ζ hζ h5 h2))
       (icoMember ζ hζ h5 6) _
-          (by rw [MonoidHom.comp_apply, hU', symmetricPowerHom_neg_one]; simp [centralSign, pow_succ])
+          (by rw [MonoidHom.comp_apply, hU', symmetricPowerHom_neg_one]; simp [irrepCentralSign, pow_succ])
           v
   · exact matrixRepresentation_apply_of_eq_smul (binaryIcosahedralKronecker ζ hζ h5 h2)
       (icoMember ζ hζ h5 6) _ (hK) v
 
-/-- If `-1` acts on `V` by a scalar `ε ≠ centralSign r`, then `Hom_G(r, V) = 0`. -/
+/-- If `-1` acts on `V` by a scalar `ε ≠ irrepCentralSign r`, then `Hom_G(r, V) = 0`. -/
 theorem multiplicity_eq_zero_of_central {V : Type*} [AddCommGroup V] [Module K V]
     (σ : Representation K (binaryIcosahedralGroup ζ hζ h5) V) (ε : K)
-    (hε : ∀ w, σ (icoMember ζ hζ h5 6) w = ε • w) (r : Fin 9) (hr : centralSign K r ≠ ε) :
+    (hε : ∀ w, σ (icoMember ζ hζ h5 6) w = ε • w) (r : Fin 9) (hr : irrepCentralSign K r ≠ ε) :
     finrank K (Representation.IntertwiningMap (binaryIcosahedralIrrep ζ hζ h5 h2 r) σ) = 0 := by
   have hz : ∀ f : Representation.IntertwiningMap (binaryIcosahedralIrrep ζ hζ h5 h2 r) σ,
       f = 0 := by
@@ -146,7 +146,7 @@ theorem multiplicity_eq_zero_of_central {V : Type*} [AddCommGroup V] [Module K V
     ext v
     have h := Representation.IntertwiningMap.isIntertwining _ _ f (icoMember ζ hζ h5 6) v
     rw [binaryIcosahedralIrrep_central ζ hζ h5 h2 r v, hε, map_smul] at h
-    have h' : (centralSign K r - ε) • f v = 0 := by rw [sub_smul, h, sub_self]
+    have h' : (irrepCentralSign K r - ε) • f v = 0 := by rw [sub_smul, h, sub_self]
     have := (smul_eq_zero.1 h').resolve_left (sub_ne_zero.2 hr)
     simpa using this
   have : Subsingleton (Representation.IntertwiningMap (binaryIcosahedralIrrep ζ hζ h5 h2 r) σ) :=
@@ -220,20 +220,20 @@ theorem sixDimensional_multiplicities_of_charZero [CharZero K] {V : Type*} [AddC
   · intro hc
     have hc' : ∀ w, σ (icoMember ζ hζ h5 6) w = (-1 : K) • w := fun w => by rw [hc, neg_one_smul]
     have hz := fun r hr => multiplicity_eq_zero_of_central ζ hζ h5 h2 σ (-1) hc' r hr
-    have h0 : m 0 = 0 := hz 0 (by simp [centralSign, hneg.symm])
-    have h2' : m 2 = 0 := hz 2 (by simp [centralSign, hneg.symm])
-    have h4 : m 4 = 0 := hz 4 (by simp [centralSign, hneg.symm])
-    have h7 : m 7 = 0 := hz 7 (by simp [centralSign, hneg.symm])
-    have h8 : m 8 = 0 := hz 8 (by simp [centralSign, hneg.symm])
+    have h0 : m 0 = 0 := hz 0 (by simp [irrepCentralSign, hneg.symm])
+    have h2' : m 2 = 0 := hz 2 (by simp [irrepCentralSign, hneg.symm])
+    have h4 : m 4 = 0 := hz 4 (by simp [irrepCentralSign, hneg.symm])
+    have h7 : m 7 = 0 := hz 7 (by simp [irrepCentralSign, hneg.symm])
+    have h8 : m 8 = 0 := hz 8 (by simp [irrepCentralSign, hneg.symm])
     refine ⟨?_, h0, h2', h4, h7, h8⟩
     omega
   · intro hc
     have hc' : ∀ w, σ (icoMember ζ hζ h5 6) w = (1 : K) • w := fun w => by rw [hc, one_smul]
     have hz := fun r hr => multiplicity_eq_zero_of_central ζ hζ h5 h2 σ 1 hc' r hr
-    have h1 : m 1 = 0 := hz 1 (by simp [centralSign, hneg])
-    have h3' : m 3 = 0 := hz 3 (by simp [centralSign, hneg])
-    have h5' : m 5 = 0 := hz 5 (by simp [centralSign, hneg])
-    have h6 : m 6 = 0 := hz 6 (by simp [centralSign, hneg])
+    have h1 : m 1 = 0 := hz 1 (by simp [irrepCentralSign, hneg])
+    have h3' : m 3 = 0 := hz 3 (by simp [irrepCentralSign, hneg])
+    have h5' : m 5 = 0 := hz 5 (by simp [irrepCentralSign, hneg])
+    have h6 : m 6 = 0 := hz 6 (by simp [irrepCentralSign, hneg])
     refine ⟨?_, h1, h3', h5', h6⟩
     omega
 

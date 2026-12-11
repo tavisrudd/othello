@@ -14,23 +14,26 @@ U (x) U' their Kronecker product, the following data:
 * the index of the inverse of every element, read off SL_2(F_5);
 * a class map to nine classes, a representative of every class and, for every
   element, a conjugator onto the representative of its class (all in SL_2(F_5));
-* the value of every character on every class, as an element of Z[zeta_5].
+* the value of every character on every class, as an element of Z[zeta_5];
+* irreducibility witnesses for every representation (see below).
 
 Lean recomputes the scaled representation matrices from X~_i (the substitution
 matrices `binarySubstitution n` of `BinaryFormActions`, the Galois conjugate
 `modelConj 2` and the Kronecker product), so no representation matrix is tabulated
 here; it checks every table and every identity by kernel reduction:
 
-* the inverse, class and conjugator tables against `icoSL`;
+* the inverse, class and conjugator tables against `icoSL`, and the class sizes;
 * trace(M_r(X~_i)) = s_r * chi_r(class i), s_r the scale of representation r;
-* the 81 orthonormality sums  sum_i chi_a(i) chi_b(i^{-1}) = 120 delta_ab;
-* for every representation of dimension d with base index o, the Schur
-  coefficient identities  sum_i M(X~_{i^{-1}})_{o k} M(X~_i) = (120/d) s^2 E_{k o}
-  and  sum_i M(X~_{i^{-1}})_{l o} M(X~_i) = (120/d) s^2 E_{o l}.
+* the orthonormality sums  sum_c |c| chi_a(c) chi_b(c) = 120 delta_ab;
+* for every representation, with a base index o whose weight for g_S is simple:
+  the weight projector  sum_j lambda_o^{-j} M(g_S^j) = 5 s E_oo, and elements whose
+  base columns M(x) e_o, respectively base rows e_o^T M(y), form a matrix with the
+  listed adjugate and a determinant whose norm divides 30^200.
 
 Outputs (package-relative):
-`TavisRuddFiniteGeom/Papers/IcosahedralCubicPencil/BinaryIcosahedralCharacterData.lean`.
-Nothing generated here is trusted.
+`BinaryIcosahedralCharacterData.lean`, `BinaryIcosahedralClassCertificate.lean` and
+`BinaryIcosahedralRepresentationCertificate.lean` under
+`TavisRuddFiniteGeom/Papers/IcosahedralCubicPencil/`.  Nothing generated here is trusted.
 
 Usage (from the package root):
 

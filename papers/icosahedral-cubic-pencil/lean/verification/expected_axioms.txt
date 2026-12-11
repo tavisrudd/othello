@@ -41,3 +41,7 @@ TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.hartlieb_pencil_no_fixed_vecto
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.goldenSelection_lattice: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMember_location: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.binaryIcosahedral_group_facts: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.binaryIcosahedral_irreps_irreducible_orthonormal: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.binaryIcosahedral_irreps_complete: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.binaryIcosahedral_multiplicities: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.binaryIcosahedral_sixDimensional_constituents: propext, Classical.choice, Quot.sound
