@@ -58,6 +58,16 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralMultiplicities",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.SixPointCertificate",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.SixPointEquivariance",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockPresentations",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockGeneratorData",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateSymmetricPower0",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateSymmetricPower1",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateSymmetricPower2",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateSymmetricPower3",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateSymmetricPower4",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateTwistedSymmetricPower1",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateTwistedSymmetricPower2",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateKroneckerTwist",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 

@@ -44,7 +44,7 @@ carried out by kernel reduction over the stated finite domain.  Identities in
 in the power basis, and transported by the ring homomorphism sending its `ζ` to
 a root of the same polynomial in the target ring.
 
-Nineteen modules are generated from the manuscript's certificate
+Twenty-eight modules are generated from the manuscript's certificate
 `../verification/theorem-a/theorem_a.json` and from the action of `PSL₂(F₅)`
 on `P¹(F₅)`, by `verification/generate_presentation_certificates.py`
 (`PresentationTensors`, `EquivariantPresentationCertificate`,
@@ -59,7 +59,9 @@ the six-axis lattice model of `../verification/modular/lattice.py`
 (`BinaryIcosahedralCertificate`), and
 `verification/generate_binary_icosahedral_characters.py` (`BinaryIcosahedralCharacterData`,
 `BinaryIcosahedralClassCertificate`, `BinaryIcosahedralRepresentationCertificate`), and
-`verification/generate_six_point_certificate.py` (`SixPointCertificate`).  They contain data tables, cofactors and
+`verification/generate_six_point_certificate.py` (`SixPointCertificate`), and
+`verification/generate_block_presentation_certificates.py` (`BlockGeneratorData` and the eight
+`BlockCertificate*` modules).  They contain data tables, cofactors and
 certificate matrices; Lean re-checks every generated identity, by kernel
 reduction or by `ring`, so the generators are not trusted.  Each generator has
 a `--check` mode that regenerates the modules in memory and compares them with
