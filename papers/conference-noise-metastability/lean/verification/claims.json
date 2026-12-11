@@ -369,10 +369,10 @@
       "coverage": "absent",
       "declarations": [],
       "objects": "Slice averages at radius delta and tube limits F_e.",
-      "hypotheses": "Setting and subsequence of lem:tube-limit.",
+      "hypotheses": "Setting and subsequence of lem:tube-limit; 0 < delta <= delta_0 and eps_n <= c_0 delta^4.",
       "conclusion": "lim_n bar psi_{n,e}(delta) = F_e(delta) for every arc e (horn-to-tube trace matching), handling the curved slice and the chart change by volume averages.",
       "cautions": "General d > 2. Absent from Lean.",
-      "statement_digest": "4116f0b0573ae4a76b7c3c077a4ee8d6e2bc9bd71bcaa7f2f727779482e2acf2"
+      "statement_digest": "9f30795628f0cf84d17a956fafd85bdaef2249b9c9fd85f3ab1bf97e39b0e3f3"
     },
     {
       "manuscript_label": "lem:profile",

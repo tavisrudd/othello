@@ -17,7 +17,7 @@ TavisRudd.Papers.ConferenceNoiseMetastability.Verification.AxiomAudit
 ## Coverage
 
 This is a partial formal companion, not a complete formalization. The machine-checked claim inventory (`verification/claims.json`)
-lists all ten labelled theorem-like environments in the manuscript and
+lists every labelled theorem-like environment in the manuscript and
 classifies each as `absent`, `fragment`, `conditional_deduction`, or
 `complete`.
 
