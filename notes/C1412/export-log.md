@@ -119,3 +119,15 @@ editor's four-page format at Tavis's direction (no cramming, material by page ti
 `make visual` in the mirror leave the tree clean (companion PDF and five PNGs reproduced byte for
 byte); all three PDFs byte-identical to the authority; `verify` passes. Tagged `v0.16.1`.
 Pushing remains Tavis's.
+
+## v0.16.2 (2026-12-10)
+
+README rewritten per the reader's brief (grid opening, companion first, "The idea in brief" in
+place of the method inventory; acknowledgment unchanged at Tavis's direction); companion labels
+each panel by kind, page 5 shows the two obstacles to the Markov reduction, final refinements
+(horn estimate via the page-4 Cauchy-Schwarz bound, exact ground-state path, asymptotic
+statements, manuscript v0.16.0 / companion v0.16.2 in the footers). Manuscript unchanged.
+Gates: audit `findings=0`, process grep empty. Mirror commit `66710a4`, content SHA-256
+`53692d7e25b1a9d45ecf87a0c07fd9546726c276015f524ef5aad7759b027ef1`. `make check` and
+`make visual` leave the mirror clean; all three PDFs byte-identical; `verify` passes. Tagged
+`v0.16.2`. Both documents frozen per the editor. Pushing remains Tavis's.
