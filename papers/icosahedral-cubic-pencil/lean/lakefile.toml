@@ -48,6 +48,11 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralCertificate",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralGroupOrder",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.CharacterCompleteness",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.MatrixRepresentation",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinarySymmetricPowers",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralCharacterData",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralClassCertificate",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralRepresentationCertificate",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 
