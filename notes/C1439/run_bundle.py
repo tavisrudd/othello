@@ -21,6 +21,7 @@ import level3_toroidal_chart  # noqa: E402
 import lift  # noqa: E402
 import modular_parameter  # noqa: E402
 import phase_audit  # noqa: E402
+import r10_nodal_stratification  # noqa: E402
 import theta  # noqa: E402
 
 RESULT_FILES = [
@@ -33,6 +34,7 @@ RESULT_FILES = [
     "level2_five_adic_descent.json",
     "level3_toroidal_chart.json",
     "doors_1_to_4.json",
+    "r10_nodal_stratification.json",
 ]
 
 TRACKED_CODE = [
@@ -46,6 +48,7 @@ TRACKED_CODE = [
     "code/level2_five_adic_descent.py",
     "code/level3_toroidal_chart.py",
     "code/doors_1_to_4.py",
+    "code/r10_nodal_stratification.py",
 ]
 
 
@@ -62,6 +65,7 @@ def generate_all() -> dict[str, bytes]:
         "level2_five_adic_descent.json": canonical_json(level2_five_adic_descent.compute(mod_data)),
         "level3_toroidal_chart.json": canonical_json(level3_toroidal_chart.compute()),
         "doors_1_to_4.json": canonical_json(doors_1_to_4.compute()),
+        "r10_nodal_stratification.json": canonical_json(r10_nodal_stratification.compute()),
     }
 
 

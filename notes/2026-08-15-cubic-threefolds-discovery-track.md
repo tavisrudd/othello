@@ -467,4 +467,4 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Observed / musing:** The 5-dimensional boundary phase space $\{w \in \mathbb{C}^{10} : \sum_{j \ne i} w_{ij} = 0\}$ parametrizing 6-marked-node cubics $F_w$ is canonically the covector space of the regular matroid $R_{10}$, and the 10-nodal Segre cubic sits on the 4-zero weight vector `[-1,0,0,1,0,0,1,1,-1,-1]` (two signed triangles sharing a vertex).
 **Why it may matter / strongest question:** Does the matroid stratification of the $R_{10}$ covector arrangement (by zero-support patterns of $w_{ij}$) match the exact nodal stratification (6, 7, 8, 9, 10 nodes) and Voronoi cone walls of $\overline{\mathcal{I}}_5 \subset \overline{\mathcal{A}}_5^{\text{Vor}}$?
 **Evidence:** CHECKED (10-nodal Segre point and 4-zero rank-4 smoothing verified in `notes/C1439/results/doors_1_to_4.json`); OPEN for full stratification.
-**Status:** open lead
+**Status:** graduated -> C1439 (`notes/C1439/code/r10_nodal_stratification.py`, exact 4-line theorem $D_y F_w(p_{ab}) = -8w_{ab}(y_a+y_b+y_5)$ and full 9-stratum classification `6, 7, 8, 8, 9, 10` + 3 reducible)
