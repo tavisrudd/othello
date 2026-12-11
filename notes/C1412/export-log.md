@@ -131,3 +131,20 @@ Gates: audit `findings=0`, process grep empty. Mirror commit `66710a4`, content 
 `53692d7e25b1a9d45ecf87a0c07fd9546726c276015f524ef5aad7759b027ef1`. `make check` and
 `make visual` leave the mirror clean; all three PDFs byte-identical; `verify` passes. Tagged
 `v0.16.2`. Both documents frozen per the editor. Pushing remains Tavis's.
+
+## v0.17.0 (2026-12-11)
+
+Content: exposition tightening for the primary reader, from the triage in
+`notes/C1412/exposition-review-triage.md` (forward references out of Section 7; resistor argument
+before `thm:cap`; one δ₁; restoring rates; glosses; metastability-method literature moved to the
+head of Appendix A; abstract 3-vs-4 fix; illustrated abstract now verbatim from main.tex). An
+independent edit-mistake review found three slips (dangling m_i, an ambiguous "these two results",
+"one count"), all fixed before export. Statement digests refreshed after row review for
+`thm:bridge`, `thm:general`, `lem:ten-check`, `thm:poincare`. Exported at Tavis's request **without
+a fresh cold read**; the card gate still requires one before the next release. Gates: disclosure
+identical, process grep empty, audit `findings=0`. Authority commit `14ee593ea`. Mirror commit
+`77a4bca`, content SHA-256 `2e304ab766f4b016eb637038e58f1748624cedaa6359f7cba972814e33341ee9`; in the
+mirror `make check` exits 0 and the tree stays clean; main.pdf byte-identical to the authority;
+main_illustrated.pdf identical after a second build (the first mirror build ran on a stale .aux);
+exporter `verify` passes. Tagged `v0.17.0`. Summary mirror commit `4ecdcad` (ABSTRACTS.md).
+Pushing remains Tavis's.
