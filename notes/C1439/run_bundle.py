@@ -14,17 +14,19 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "code"))
 
 import geometry  # noqa: E402
+import level1_modular_global  # noqa: E402
 import lift  # noqa: E402
 import modular_parameter  # noqa: E402
 import phase_audit  # noqa: E402
 import theta  # noqa: E402
 
-MODULES: list[tuple[str, Callable[[], object]]] = [
-    ("theta.json", theta.compute),
-    ("phase_audit.json", phase_audit.compute),
-    ("geometry.json", geometry.compute),
-    ("lift.json", lift.compute),
-    ("modular_parameter.json", modular_parameter.compute),
+RESULT_FILES = [
+    "theta.json",
+    "phase_audit.json",
+    "geometry.json",
+    "lift.json",
+    "modular_parameter.json",
+    "level1_modular_global.json",
 ]
 
 TRACKED_CODE = [
@@ -34,7 +36,20 @@ TRACKED_CODE = [
     "code/geometry.py",
     "code/lift.py",
     "code/modular_parameter.py",
+    "code/level1_modular_global.py",
 ]
+
+
+def generate_all() -> dict[str, bytes]:
+    theta_data = theta.compute()
+    return {
+        "theta.json": canonical_json(theta_data),
+        "phase_audit.json": canonical_json(phase_audit.compute()),
+        "geometry.json": canonical_json(geometry.compute()),
+        "lift.json": canonical_json(lift.compute()),
+        "modular_parameter.json": canonical_json(modular_parameter.compute()),
+        "level1_modular_global.json": canonical_json(level1_modular_global.compute(theta_data)),
+    }
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -52,8 +67,9 @@ def write_bundle() -> None:
     for rel in TRACKED_CODE:
         p = ROOT / rel
         manifest_lines.append(f"{sha256_bytes(p.read_bytes())}  {rel}")
-    for fname, fn in MODULES:
-        payload = canonical_json(fn())
+    generated = generate_all()
+    for fname in RESULT_FILES:
+        payload = generated[fname]
         out_path = res_dir / fname
         out_path.write_bytes(payload)
         manifest_lines.append(f"{sha256_bytes(payload)}  results/{fname}")
@@ -74,7 +90,7 @@ def check_bundle() -> None:
         digest, rel = line.split("  ", 1)
         expected_hashes[rel] = digest
 
-    expected_keys = set(TRACKED_CODE) | {f"results/{f}" for f, _ in MODULES}
+    expected_keys = set(TRACKED_CODE) | {f"results/{f}" for f in RESULT_FILES}
     if set(expected_hashes) != expected_keys:
         raise SystemExit(f"manifest key mismatch: {sorted(expected_hashes)} != {sorted(expected_keys)}")
 
@@ -85,8 +101,9 @@ def check_bundle() -> None:
 
     with tempfile.TemporaryDirectory(prefix="c1439-check-") as tmp:
         tmp_dir = Path(tmp)
-        for fname, fn in MODULES:
-            payload = canonical_json(fn())
+        generated = generate_all()
+        for fname in RESULT_FILES:
+            payload = generated[fname]
             tmp_file = tmp_dir / fname
             tmp_file.write_bytes(payload)
             rel = f"results/{fname}"
