@@ -148,3 +148,17 @@ mirror `make check` exits 0 and the tree stays clean; main.pdf byte-identical to
 main_illustrated.pdf identical after a second build (the first mirror build ran on a stale .aux);
 exporter `verify` passes. Tagged `v0.17.0`. Summary mirror commit `4ecdcad` (ABSTRACTS.md).
 Pushing remains Tavis's.
+
+## v0.17.1 (2026-12-11)
+
+Content: notation pass approved by Tavis after the reader's re-review: vertex mass K → m_⋆ (scheme
+chosen by a Fable collision audit; K now only the usual Kuramoto coupling in Section 2; Lean
+terminals keep the argument name K, mapped in the thm:time and thm:markov claim rows), overlaps
+written as |s_jᵀz|/10, hitting time τ_B → T_B (ledger row approved), three-row neighbourhood table in
+Section 7 (cheap version of R13), companion footer stamp. Independent edit-mistake review: none
+found. Statement digests refreshed after row review (thm:main, thm:mass, thm:time, thm:general,
+prop:three-torus, lem:ten-check). Still no fresh cold read since v0.16.2. Authority commit
+`1c3448de5`. Mirror commit `eccfab0`, content SHA-256
+`0d4f7133e104c2d365b81308ea51a75dfdb5d9fa5f22e3cd5a35161ae5e2eac6`; mirror `make check` exits 0, tree
+clean, main, illustrated and companion PDFs byte-identical to the authority; exporter `verify`
+passes. Tagged `v0.17.1`. Summary unchanged (abstract has no K). Pushing remains Tavis's.
