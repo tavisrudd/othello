@@ -496,3 +496,30 @@ character forces Pf = 0. Proposed Lean route:
       no smooth member is a branch value; then item (3) counts.
   Estimates: (A) about 2 agent-days, (B) 2-3, (C) 0.5. Decision needed on statement shape (singular-point
   definition; whether (A) lands as its own terminal before (B)).
+Decision 2026-12-11 (Tavis): item (5) statement shape agreed (V' = V or the member has a singular point, singular
+point defined along lines without derivatives); block form lands first as its own terminal.
+Progress 2026-12-11 (part 3, sub-step 2a landed; commit =1bdb5ea13=): equivariant blocks.
+- =BlockPresentations= (generic): =blockEquation_sum=, =blockEntry_eq_zero=, =blockEquationCoeff_eq_zero_of_diagonal=,
+  =block_eq_combination= (a block fixed by g_S, g_T is a combination of =blockBasis pos n j=, from a certificate
+  Y E = D 1 - n l on the g_S weight positions and a selection of g_T equations).
+- Generator =verification/generate_block_presentation_certificates.py= (=--write/--check/--report=): =BlockGeneratorData=
+  (diagonality of the nine model matrices at g_S, scale norms) and eight =BlockCertificate*= modules, one terminal
+  =equivariantBlock_<r><S>= per pair (25 pairs: d_r + d_s <= 6, plus every diagonal r = s with d_r <= 5). All
+  denominators have norm dividing 30^200 (content-reduced), so the blocks hold for 2, 3, 5 != 0, not only char 0.
+  Non-zero Hom: (1,Sym4U), (U,Sym3U), (Sym3U,U'), (Sym2U,Sym2U), (Sym2U,Sym2U'), (Sym2U',Sym2U') one each;
+  diagonal Sym3U (1, skew), Sym4U (2, symmetric), U(x)U' (1, symmetric); all others 0.
+  Build: largest =BlockCertificateSymmetricPower4= 36 s, 4.8 GB; others 7-17 s. Source-only checker PASS (71 sources,
+  47 terminals; no new reviewer terminal yet).
+- Rank rule (scratch check over all multiplicity vectors with sum m_r d_r = 6): if for some type r the rows of its
+  summands can be non-zero only in fewer columns than rows (partners = types with non-zero Hom; own type counts only
+  if it has a skew diagonal Hom or m_r >= 2), det N = 0. Survivors are exactly V, Sym3U+U, Sym3U+U', 2 Sym2U,
+  Sym2U+Sym2U', 2 Sym2U'.
+Next (2b, 2c), plan:
+  2b. Block-diagonal framing: V' = Matrix.blockDiagonal' of the nine model homs over a family r : o -> Fin 9; an
+      equivariant N (mu'(g)^T N(T(g^-1) x) mu'(g) = N(x)) restricts to fixed blocks (hS, hT forms of the
+      =equivariantBlock_*= hypotheses via =symmetricPower_icoMember= etc. at icoNext 0 0, icoNext 1 0); the rank rule
+      in Lean (rows supported on fewer columns => det = 0) plus a decide over multiplicity vectors; use det (index-free)
+      rather than Pf for the vanishing cases.
+  2c. The five surviving families: Pf (or det = Pf^2) of the explicit block tensors, an explicit singular point over
+      Q(zeta) per family; then the terminal for item (5) in block form.
+  Then (B) abstract V' (Maschke + completeness, Pf(P^T M P) = det P Pf M) and (C) branch members.
