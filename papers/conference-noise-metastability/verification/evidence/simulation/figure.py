@@ -106,26 +106,35 @@ def main() -> None:
     ax_t.set_title(r"(a) one trajectory, $\varepsilon=2.5\times10^{-3}$", fontsize=9, loc="left")
     ax_t.legend(loc="upper center", ncol=2, fontsize=7, frameon=False, markerscale=3, handletextpad=0.2)
 
-    # (b) conditioned agreement minus the chain limit
+    # (b) conditioned agreement against the chain curve; inset: agreement minus the chain limit
     shown = [r for r in runs if r["eps"] in (0.01, 0.0025, 0.000625, 0.0003125)]
     blues = ["#9ec5e8", "#5b9bd5", "#2e6aa8", "#0b3a6e"]
     styles = [":", "-.", "--", "-"]
     markers = ["^", "s", "D", "o"]
-    ax_a.axhline(0, color="#c0392b", lw=1.4, label="chain limit")
+    uu = np.linspace(0, 6, 200)
+    ax_a.plot(uu, 1 / 6 + 5 / 6 * np.exp(-RATE * uu), color="#c0392b", lw=1.6, label="chain limit", zorder=3)
+    ax_a.axhline(1 / 6, color="#c0392b", lw=0.8, ls=(0, (2, 2)))
+    ax_in = ax_a.inset_axes([0.42, 0.42, 0.55, 0.42])
+    ax_in.axhline(0, color="#c0392b", lw=1.0)
     for r, c, ls, mk in zip(shown, blues, styles, markers):
         ag = np.array(r["agreement"])
-        diff = ag[:, 2] - (1 / 6 + 5 / 6 * np.exp(-RATE * ag[:, 0]))
-        # band: +-2 standard errors across replicas
-        ax_a.fill_between(ag[:, 0], diff - 2 * ag[:, 3], diff + 2 * ag[:, 3], color=c, alpha=0.25, lw=0)
         ax_a.plot(
-            ag[:, 0], diff, color=c, ls=ls, lw=1.3, marker=mk, ms=3, markevery=5,
+            ag[:, 0], ag[:, 2], color=c, ls="none", marker=mk, ms=2.6, markevery=3,
             label=rf"$\varepsilon={r['eps']:g}$",
         )
+        diff = ag[:, 2] - (1 / 6 + 5 / 6 * np.exp(-RATE * ag[:, 0]))
+        # band: +-2 standard errors across replicas
+        ax_in.fill_between(ag[:, 0], diff - 2 * ag[:, 3], diff + 2 * ag[:, 3], color=c, alpha=0.25, lw=0)
+        ax_in.plot(ag[:, 0], diff, color=c, ls=ls, lw=1.0)
     ax_a.set_xlim(0, 6)
+    ax_a.set_ylim(0, 1.02)
     ax_a.set_xlabel(r"lag $u$")
-    ax_a.set_ylabel("agreement minus chain limit")
-    ax_a.set_title("(b) approach to the chain", fontsize=9, loc="left")
-    ax_a.legend(fontsize=6.5, frameon=False, loc="upper right")
+    ax_a.set_ylabel("conditioned agreement")
+    ax_a.set_title("(b) agreement against the chain", fontsize=9, loc="left")
+    ax_a.legend(fontsize=6, frameon=False, loc="lower left")
+    ax_in.set_xlim(0, 6)
+    ax_in.tick_params(labelsize=6)
+    ax_in.set_title("minus chain limit", fontsize=6.5)
 
     # (c) fraction of samples outside every core versus c eps^{1/2}
     eps = np.array([r["eps"] for r in runs])
