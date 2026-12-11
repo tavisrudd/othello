@@ -107,3 +107,15 @@ In the mirror `make check` exits 0, `make visual` reproduces the companion PDF a
 pages byte for byte (tree clean afterwards); all three PDFs byte-identical to the authority;
 `verify` passes. Tagged `v0.16.0`. Summary mirror unchanged (abstract unchanged since v0.15.0).
 Pushing remains Tavis's.
+
+## v0.16.1 (2026-12-10)
+
+Visual companion in five pages (new 05 / SWITCHING: the hop along an arc, the waiting time, the
+random walk), so no page is crowded and each item sits under its page title; uncropped hop figure
+(`figures/model-hop.pdf`); README shows all five pages. Manuscript unchanged. Departs from the
+editor's four-page format at Tavis's direction (no cramming, material by page title). Gates: audit
+`findings=0`, process grep empty. Mirror commit `5aaf8ef`, content SHA-256
+`ce97bc9d63b54501c3ce7f85796a4c2eaf7beaa78933ba0e7983b8f2fddd2fb7`. `make check` and
+`make visual` in the mirror leave the tree clean (companion PDF and five PNGs reproduced byte for
+byte); all three PDFs byte-identical to the authority; `verify` passes. Tagged `v0.16.1`.
+Pushing remains Tavis's.
