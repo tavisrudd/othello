@@ -9,6 +9,7 @@ TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_branch_values: pro
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianMap_presentation_counts: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.presentationTable_entries: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.presentation_pfaffian_of_centralSign: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_blockSum_singular: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_triangleSign_constant_on_orbits: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_paleyTriangleCubic_invariant: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pencil_paleyTriangleCubic_odd_sign: propext, Classical.choice, Quot.sound

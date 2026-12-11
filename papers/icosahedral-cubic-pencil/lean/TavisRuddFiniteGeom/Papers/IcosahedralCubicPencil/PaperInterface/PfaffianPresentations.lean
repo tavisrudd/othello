@@ -1,5 +1,6 @@
 import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.SpecialFibres
 import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.CentralCharacterPfaffian
+import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.SurvivingBlockPresentations
 
 /-!
 # Reviewer terminals: the Pfaffian map and its fibres
@@ -15,7 +16,9 @@ These terminals cover items (2) and (3) of the Pfaffian theorem: the
 coprimality and degree of the map, surjectivity, non-vanishing of the Pfaffian
 coefficients, the discriminant, the branch values and the fibre counts; and
 the explicit entries of the table of presentations.  They also cover the
-block factorization behind the remark that the centre acts on `V'` by a scalar.
+block factorization behind the remark that the centre acts on `V'` by a scalar,
+and item (5) for a representation `V'` given as a direct sum of the nine model
+irreducible representations (`pfaffianTheorem_blockSum_singular`).
 -/
 
 namespace TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil
@@ -139,5 +142,24 @@ theorem presentation_pfaffian_of_centralSign {K : Type*} [Field K] (h2 : (2 : K)
       (m = 2 → pfaffianSix B = B 0 1 * (B 2 3 * B 4 5 - B 2 4 * B 3 5 + B 2 5 * B 3 4)) ∧
       (m = 4 → pfaffianSix B = (B 0 1 * B 2 3 - B 0 2 * B 1 3 + B 0 3 * B 1 2) * B 4 5) :=
   pfaffianSix_of_centralSign_fixed h2 m B hB
+
+/-- Item (5), for `V'` a direct sum of model irreducible representations.  Over a field with
+`2, 3, 5 ≠ 0` and a root `ζ` of `ζ⁴ + ζ³ + ζ² + ζ + 1`, let `V' = ⊕ᵢ ρ_{r i}` be a
+six-dimensional direct sum of the nine representations `Sym⁰U, …, Sym⁵U, U', Sym²U', U ⊗ U'`
+(`irrepMatrix`) of the binary icosahedral group, acting by block diagonal matrices, and let
+`N : H → ∧²V'^∨` be equivariant (`IsBlockSumPresentation`: skew Gram matrices with
+`μ'(g)ᵀ N(x) μ'(g) = N(T(g) x)` for every `g`).  Then `V' = Sym⁵U`, or for every ordering
+of the basis of `V'` the cubic `x ↦ Pf N(x)` has a singular point (`IsSingularPoint`:
+`x₀ ≠ 0` and `Pf N(x₀ + s y) = s² a + s³ Pf N(y)` along every line).  So a presentation
+whose Pfaffian cubic is smooth has `V' = Sym⁵U`. -/
+theorem pfaffianTheorem_blockSum_singular {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
+    (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) (ζ : K) (hζ : ζ ^ 4 + ζ ^ 3 + ζ ^ 2 + ζ + 1 = 0)
+    {o : ℕ} (r : Fin o → Fin 9) (hdim : ∑ i, irrepDim (r i) = 6)
+    {N : Fin 5 → Matrix (Σ i, irrepIndex (r i)) (Σ i, irrepIndex (r i)) K}
+    (hN : IsBlockSumPresentation ζ hζ h5 h2 r N) :
+    (o = 1 ∧ ∀ i, r i = 5) ∨ ∀ e : (Σ i, irrepIndex (r i)) ≃ Fin 6,
+      ∃ x₀ : Fin 5 → K,
+        IsSingularPoint (fun x => pfaffianSix (Matrix.reindex e e (blockForm N x))) x₀ :=
+  blockSumPresentation_singular ζ hζ h5 h2 h3 r hdim hN
 
 end TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil

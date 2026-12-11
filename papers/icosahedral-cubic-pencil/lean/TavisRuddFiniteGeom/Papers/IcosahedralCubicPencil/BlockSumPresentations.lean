@@ -530,7 +530,7 @@ theorem partner_columns (m : Fin 9 → ℕ) :
       (∑ t, if IsBlockPartner 1 t then m t * irrepDim t else 0) = m 3 * 4 ∧
       (∑ t, if IsBlockPartner 4 t then m t * irrepDim t else 0) = m 0 ∧
       (∑ t, if IsBlockPartner 6 t then m t * irrepDim t else 0) = m 3 * 4 := by
-  simp only [Fin.sum_univ_castSucc, Fin.sum_univ_eight]
+  simp only [Fin.sum_univ_castSucc]
   simp [IsBlockPartner, blockPartnerPairs, irrepDim]
 
 end RankRule

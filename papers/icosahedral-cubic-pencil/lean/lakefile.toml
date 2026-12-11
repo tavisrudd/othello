@@ -70,6 +70,7 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockCertificateKroneckerTwist",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PfaffianSingularPoints",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BlockSumPresentations",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.SurvivingBlockPresentations",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 

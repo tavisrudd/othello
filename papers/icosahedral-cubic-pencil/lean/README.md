@@ -160,11 +160,21 @@ commutative ring; statements about the Pfaffian map are over a field in which
   `2 s + 7 c = 10 (9 s + 4 c)` over `F₁₁`.
 * The remark after `def:presentation`: a skew form fixed by a non-scalar
   central sign has a block-diagonal Pfaffian, zero or a product.
+* Theorem `thm:pfaffian`, item (5), for `V'` a direct sum of the nine model
+  irreducible representations.  Kernel-checked certificates show that a block of
+  an equivariant `N` between two summands vanishes unless the pair of types is
+  one of eight; counting rows against partner columns then gives `det N(x) = 0`
+  for every `V'` other than `Sym⁵U` and five lists, and for each of those five a
+  quartic coordinate vector is a singular point of `Pf N`, since `N` there is
+  supported on three basis vectors.  So `V' = Sym⁵U` or the Pfaffian cubic has
+  a singular point.
 * The group theory of the presentation torsor: a non-empty fixed set of an
   affine action is a torsor under the invariants of the linear part, and
   `(V/L)^G ≅ H¹(G, L)` when `V^G = 0` and `G` is finite.
 
-Not formalized: items (4) and (5) of `thm:pfaffian`; the isomorphisms
+Not formalized: item (4) of `thm:pfaffian`; for item (5), the reduction of an
+arbitrary six-dimensional `V'` to a direct sum of the model representations and the
+count of presentations of a smooth member; the isomorphisms
 `Sym³U ≅ Sym³U'`, `Sym⁵U ≅ Sym⁵U'`, `Sym⁴U ≅ Sym⁴U'` and the identification of the
 `A₅`-representations with the listed ones; the multiplicity identity in `ℕ` in
 characteristic `p ≥ 7`; the transvectant formulas for `Q₁`, `Q₂`, `K` and the six-point
@@ -188,7 +198,7 @@ anchor and the statements of its terminals; `verification/refresh_claim_digests.
 records new digests after a row has been re-examined.
 
 Checked coverage snapshot: 19 environment claims and 14 prose claims; 13 absent;
-16 fragmentary; 0 conditional; 4 complete; 47 reviewer terminals, of which 0 are
+16 fragmentary; 0 conditional; 4 complete; 48 reviewer terminals, of which 0 are
 machinery serving no current manuscript claim.
 
 ## Building and checking
