@@ -41,6 +41,7 @@ Acceptance gate:
 - Literature/novelty audit against Grushevsky--Hulek, Grushevsky--Salvati Manni, CGHL, and van Geemen--Yamauchi, plus decision on paper scope/audience. (OPEN)
 
 Report: [[file:2026-12-11-c1439-theta-reconstruction.md][2026-12-11-c1439-theta-reconstruction.md]]
+Proof note: [[file:proof--segre-r10-marked-chart-theorem.md][proof--segre-r10-marked-chart-theorem.md]] (complete Complex Marked-Chart Theorem, normal convergence, $S_6$ stabilizer, and Level 1 modularity proof discharging Astra's review)
 Runner: =uv run --with sympy==1.14.0 python3 notes/C1439/run_bundle.py --check=
 
 * TODO Theta reconstruction packet: adapt code to repeatability standards and audit

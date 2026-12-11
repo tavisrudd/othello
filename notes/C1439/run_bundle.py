@@ -24,6 +24,7 @@ import lift  # noqa: E402
 import modular_parameter  # noqa: E402
 import phase_audit  # noqa: E402
 import r10_nodal_stratification  # noqa: E402
+import segre_marked_chart_theorem  # noqa: E402
 import segre_r10_voronoi_chart  # noqa: E402
 import theta  # noqa: E402
 
@@ -41,6 +42,7 @@ RESULT_FILES = [
     "segre_r10_voronoi_chart.json",
     "level10_hafnian_and_canonical.json",
     "level20_fricke_r10_duality.json",
+    "segre_marked_chart_theorem.json",
 ]
 
 TRACKED_CODE = [
@@ -58,6 +60,7 @@ TRACKED_CODE = [
     "code/segre_r10_voronoi_chart.py",
     "code/level10_hafnian_and_canonical.py",
     "code/level20_fricke_r10_duality.py",
+    "code/segre_marked_chart_theorem.py",
 ]
 
 
@@ -78,6 +81,7 @@ def generate_all() -> dict[str, bytes]:
         "segre_r10_voronoi_chart.json": canonical_json(segre_r10_voronoi_chart.compute()),
         "level10_hafnian_and_canonical.json": canonical_json(level10_hafnian_and_canonical.compute()),
         "level20_fricke_r10_duality.json": canonical_json(level20_fricke_r10_duality.compute()),
+        "segre_marked_chart_theorem.json": canonical_json(segre_marked_chart_theorem.compute()),
     }
 
 
