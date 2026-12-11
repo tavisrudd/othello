@@ -390,3 +390,30 @@ det, 3+3' the Segre or conference cubic, explicit singular points) also need the
 Decision needed: approve part 2 at 4-6 agent-days, or record thm:pfaffian (5) and rep-facts completeness as
 gaps for this milestone.
 
+Follow-up 2026-12-10 (author approved part 2 at 4-6 agent-days, then part 3):
+- Landed (commit =6c4a04e69=): =CharacterCompleteness= (general, any finite group G, k algebraically closed,
+  |G| invertible): =exists_equiv_of_orthonormal_characters= (irreducible rho_1..rho_n with orthonormal
+  characters and n = #conjugacy classes => every irreducible representation is equivalent to some rho_i);
+  helpers =classFunctionOnClasses=, =pairing_combination_left/right=. Uses Mathlib's
+  =Representation.char_orthonormal=; no CharZero needed (the contradiction is <chi_sigma, chi_sigma> = 1).
+  4 s build. Not yet a reviewer terminal (it serves the BI instantiation).
+- Remaining for part 2 (plan, about 3-4 agent-days left of the 4-6 estimate):
+  (a) the nine representations of BI as =Representation K G _=: Sym^n U for n = 0..5 via
+      g |-> binarySubstitution n (g^T) (a homomorphism; multiplicativity for n = 0..3 by =ring= as for 4, 5),
+      U' and Sym^2 U' by the Galois automorphism zeta |-> zeta^2 of the Z[zeta_5] model transported along
+      =icoIndex= (homomorphism by the right-multiplication induction used for the SL_2(F_5) isomorphism),
+      and 4 = U (x) U' (=Representation.tprod=, character the product);
+  (b) characters as model elements on the 120 elements (r^n chi = tr S_n(X~), kernel decide), an inverse
+      table, and the 81 orthonormality sums (about 10^4 model products, kernel decide, expected < 1 min);
+  (c) #ConjClasses = 9: explicit class map Fin 120 -> Fin 9 with conjugators (kernel decide) and separation
+      of classes by character values;
+  (d) irreducibility of the nine: from <chi, chi> = 1 via =FDRep.simple_iff_char_is_norm_one= (CharZero) and
+      the FDRep/Representation correspondence; in characteristic p >= 7 this criterion is not available in
+      Mathlib, so the char-p case is a recorded gap unless a Hom-dimension argument
+      (=card_inv_mul_sum_char_mul_char_eq_finrank= with =simple_iff_end_is_rank_one=) is built;
+  (e) multiplicities of a six-dimensional V' with central character from
+      =card_inv_mul_sum_char_mul_char_eq_finrank= and Maschke.
+- Part 3 not started; dependencies as recorded above (prop:singular for "no smooth member is a branch value").
+- Milestone-1 closeout state: no change in coverage since part 1 (42 terminals; 13 absent, 15 fragment,
+  4 complete).
+
