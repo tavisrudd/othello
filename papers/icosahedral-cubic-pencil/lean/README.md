@@ -44,7 +44,7 @@ carried out by kernel reduction over the stated finite domain.  Identities in
 in the power basis, and transported by the ring homomorphism sending its `ζ` to
 a root of the same polynomial in the target ring.
 
-Eighteen modules are generated from the manuscript's certificate
+Nineteen modules are generated from the manuscript's certificate
 `../verification/theorem-a/theorem_a.json` and from the action of `PSL₂(F₅)`
 on `P¹(F₅)`, by `verification/generate_presentation_certificates.py`
 (`PresentationTensors`, `EquivariantPresentationCertificate`,
@@ -58,7 +58,8 @@ the six-axis lattice model of `../verification/modular/lattice.py`
 `KleinMemberCertificate`), `verification/generate_binary_icosahedral_certificate.py`
 (`BinaryIcosahedralCertificate`), and
 `verification/generate_binary_icosahedral_characters.py` (`BinaryIcosahedralCharacterData`,
-`BinaryIcosahedralClassCertificate`, `BinaryIcosahedralRepresentationCertificate`).  They contain data tables, cofactors and
+`BinaryIcosahedralClassCertificate`, `BinaryIcosahedralRepresentationCertificate`), and
+`verification/generate_six_point_certificate.py` (`SixPointCertificate`).  They contain data tables, cofactors and
 certificate matrices; Lean re-checks every generated identity, by kernel
 reduction or by `ring`, so the generators are not trusted.  Each generator has
 a `--check` mode that regenerates the modules in memory and compares them with
@@ -116,6 +117,12 @@ commutative ring; statements about the Pfaffian map are over a field in which
   `7s = 30(K - 10 Cat)` and `7c = -10√5(K + 18 Cat)`, the non-vanishing of
   `Pf(aN₀ + bN_∞)`, and the characteristic-`p` instance (`p ≥ 7`, algebraically
   closed) are separate terminals.
+* The six-point model of `H`: over a field with `2, 3, 5 ≠ 0` containing `ζ`, the six-point
+  forms are a linear isomorphism from binary quartics `Sym⁴U` onto the sum-zero hyperplane
+  `H ⊂ K⁶`, any five of them determine the quartic, and they carry substitution by the
+  binary icosahedral group to the fractional linear action of `SL₂(F₅)` on the labels of
+  `P¹(F₅)` (through the isomorphism with `SL₂(F₅)` and conjugation by `[[1, 3], [1, 4]]`).
+  So `Sym⁴U ≅ H` equivariantly, the group acting on `H` through `PSL₂(F₅)`.
 * The chordal presentation: `5N₀ + N_∞ = 4Q₁`, `3 Pf(Q₁) = -2(5s + 3√5 c)`, and
   `Q₁` is fixed by the two generators of the binary icosahedral group; the symmetry
   `(ρ, t) ↦ (-ρ, -t)`; and the Fricke involution `t ↦ 1/(3t)` does not preserve
@@ -156,10 +163,9 @@ commutative ring; statements about the Pfaffian map are over a field in which
   `(V/L)^G ≅ H¹(G, L)` when `V^G = 0` and `G` is finite.
 
 Not formalized: items (4) and (5) of `thm:pfaffian`; the isomorphisms
-`Sym³U ≅ Sym³U'`, `Sym⁵U ≅ Sym⁵U'`, `Sym⁴U ≅ H` and the identification of the
+`Sym³U ≅ Sym³U'`, `Sym⁵U ≅ Sym⁵U'`, `Sym⁴U ≅ Sym⁴U'` and the identification of the
 `A₅`-representations with the listed ones; the multiplicity identity in `ℕ` in
-characteristic `p ≥ 7`; the statement that the binary icosahedral group permutes the six
-root pairs through `PSL₂(F₅)`; the transvectant formulas for `Q₁`, `Q₂`, `K` and the six-point
+characteristic `p ≥ 7`; the transvectant formulas for `Q₁`, `Q₂`, `K` and the six-point
 forms (they enter as tables); the irreducibility statements in
 the table of presentations, and every statement of the manuscript that rests
 on the geometry of cubic threefolds, intermediate Jacobians, modular curves or
@@ -180,7 +186,7 @@ anchor and the statements of its terminals; `verification/refresh_claim_digests.
 records new digests after a row has been re-examined.
 
 Checked coverage snapshot: 19 environment claims and 14 prose claims; 13 absent;
-16 fragmentary; 0 conditional; 4 complete; 46 reviewer terminals, of which 0 are
+16 fragmentary; 0 conditional; 4 complete; 47 reviewer terminals, of which 0 are
 machinery serving no current manuscript claim.
 
 ## Building and checking

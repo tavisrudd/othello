@@ -34,6 +34,7 @@ exported by the reviewer interface.
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_pfaffian_formula_ring
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_binary_pfaffian
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_sixPoint_coordinates
+#print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_sixPoint_equivariance
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_charP
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.invariantCubicForms_eq_span
 #print axioms TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.invariantCubicForms_independent

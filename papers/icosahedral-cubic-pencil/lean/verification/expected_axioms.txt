@@ -26,6 +26,7 @@ TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_pfaffian_formu
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_pfaffian_formula_ring: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_binary_pfaffian: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_sixPoint_coordinates: propext, Classical.choice, Quot.sound
+TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_sixPoint_equivariance: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.pfaffianTheorem_charP: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.invariantCubicForms_eq_span: propext, Classical.choice, Quot.sound
 TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.invariantCubicForms_independent: propext, Classical.choice, Quot.sound

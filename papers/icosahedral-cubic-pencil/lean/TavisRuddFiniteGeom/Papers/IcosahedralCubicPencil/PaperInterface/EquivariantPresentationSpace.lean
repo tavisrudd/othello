@@ -1,5 +1,5 @@
 import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PresentationCharacteristic
-import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.TransvectantEquivariance
+import TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.SixPointEquivariance
 
 /-!
 # Reviewer terminals: item (1) of the Pfaffian theorem and its characteristic
@@ -17,9 +17,14 @@ map `N : H → ∧²V^∨` is recorded by its five Gram matrices, and
 The six-point coordinates are the linear forms `λ_ω(ξ)` (`sixPointCoordinates`),
 and the forms `s`, `c` of the pencil are evaluated at `x_ω = λ_ω(ξ)`.
 
-The identification of `2A₅` with `SL₂(F₅)`, its order, the classification of its
-representations, and the statement that the group permutes the six root pairs
-through `PSL₂(F₅)` are not part of these terminals.
+`pfaffianTheorem_sixPoint_equivariance` identifies `H` with the permutation module:
+the six-point forms are a linear isomorphism from binary quartics onto the sum-zero
+hyperplane of `K⁶`, and they carry the substitution action of `2A₅` to the action of
+`PSL₂(F₅)` on the six labels of `P¹(F₅)`, through the isomorphism
+`binaryIcosahedralGroup_mulEquiv` of `2A₅` with `SL₂(F₅)` followed by conjugation by
+`M = [[1, 3], [1, 4]]`.  The order of `2A₅` and that isomorphism are the terminal
+`binaryIcosahedral_group_facts`; the classification of representations is in
+`PaperInterface.BinaryIcosahedralRepresentations`.
 -/
 
 namespace TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil
@@ -100,6 +105,36 @@ theorem pfaffianTheorem_sixPoint_coordinates {R : Type*} [CommRing R] (ζ : R)
         -10 * (1 + 2 * (ζ + ζ ^ 4)) * (kleinCubic x + 18 * catalecticant x) :=
   ⟨sixPointCoordinates_sum ζ hζ x, powerSumCubic_sixPoint ζ hζ x,
     paleyTriangleCubic_sixPoint ζ hζ x⟩
+
+/-- The six-point model of `H = Sym⁴ U`: the six-point forms `λ` are injective, their
+values are exactly the vectors of `K⁶` with coordinate sum zero, any five of them
+determine the quartic, and for every `g ∈ 2A₅` and every quartic `x`,
+`λ(T(g) x) = λ(x) ∘ σ(g)`, where `T(g)` is substitution by `g` on quartic coordinates and
+`σ : 2A₅ →* Function.End (Fin 6)` sends `g` to the fractional linear map of
+`M φ(g) M⁻¹` on the labels `∞, 0, …, 4` of `P¹(F₅)` (`φ = binaryIcosahedralGroup_mulEquiv`,
+`M = [[1, 3], [1, 4]]`).  Hence `λ` intertwines `ξ ↦ ξ ∘ g⁻¹` on quartics with the
+permutation action of `PSL₂(F₅)` on the sum-zero hyperplane `H`. -/
+theorem pfaffianTheorem_sixPoint_equivariance {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
+    (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) (ζ : K) (hζ : ζ ^ 4 + ζ ^ 3 + ζ ^ 2 + ζ + 1 = 0) :
+    Function.Injective (sixPointCoordinates ζ) ∧
+      (∀ y : Fin 6 → K, (∃ x, sixPointCoordinates ζ x = y) ↔ ∑ ω, y ω = 0) ∧
+      (∀ (ω₀ : Fin 6) (x y : Fin 5 → K),
+        (∀ ω, ω ≠ ω₀ → sixPointCoordinates ζ x ω = sixPointCoordinates ζ y ω) → x = y) ∧
+      ∃ σ : binaryIcosahedralGroup ζ hζ h5 →* Function.End (Fin 6),
+        (∀ g ω, σ g ω =
+          let A := sixPointRelabel * (binaryIcosahedralGroup_mulEquiv ζ hζ h5 h2 g :
+            Matrix (Fin 2) (Fin 2) (ZMod 5)) * sixPointRelabelInv
+          mobiusLabel (A 0 0) (A 0 1) (A 1 0) (A 1 1) ω) ∧
+        ∀ (g : binaryIcosahedralGroup ζ hζ h5) (x : Fin 5 → K),
+          sixPointCoordinates ζ (Matrix.mulVec (quarticCoordinateAction
+              ((g : Matrix.SpecialLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) x) =
+            sixPointCoordinates ζ x ∘ σ g :=
+  ⟨sixPointCoordinates_injective ζ hζ h5 h2 h3,
+    fun y => ⟨fun ⟨x, hx⟩ => hx ▸ sixPointCoordinates_sum ζ hζ x,
+      exists_sixPointCoordinates_eq ζ hζ h5 h2 h3 y⟩,
+    fun ω₀ _ _ h => sixPointCoordinates_eq_of_eq_off ζ hζ h5 h2 h3 ω₀ h,
+    sixPointPermutation ζ hζ h5 h2, sixPointPermutation_eq_mobiusLabel ζ hζ h5 h2,
+    sixPointCoordinates_quarticCoordinateAction ζ hζ h5 h2⟩
 
 /-- The characteristic clause for item (1) and the counts of item (3): over an
 algebraically closed field of prime characteristic `p ≥ 7`, the integers `2, 3, 5`

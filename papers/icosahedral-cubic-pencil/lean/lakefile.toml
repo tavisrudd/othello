@@ -56,6 +56,8 @@ roots = [
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralRepresentations",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralCharacterTable",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.BinaryIcosahedralMultiplicities",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.SixPointCertificate",
+  "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.SixPointEquivariance",
   "TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.PaperInterface",
 ]
 
