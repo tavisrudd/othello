@@ -25,9 +25,9 @@
       "declarations": [],
       "objects": "Ten identical Kuramoto oscillators coupled by the order-ten conference matrix, with noise of strength eps (V = 0); the ground-state network of U = E + 15; the stationary law mu_eps; the valleys (sheared junction cylinders tilde A_i^delta) and the valley record.",
       "hypotheses": "V = 0; for item 3, 0 < delta <= delta_0 fixed; start from mu_eps or from mu_eps restricted to one valley.",
-      "conclusion": "(1) Zero set of U = thirty arcs joining six binary states, two per pair (doubled K_6). (2) mu_eps -> uniform law on the six binary states. (3) On the timescale eps^{-3/2}, the valley record converges in finite-dimensional distributions to the random walk on six states with rate 2g/K between any two states, for the stationary start and for the valley-conditioned start (walk started at that state); the limit does not depend on delta and the record 0 has vanishing probability at each fixed time; the stationary same-valley probability at times 0 and eps^{-3/2} t tends to 1/6 + (5/6) e^{-12 g t / K}.",
+      "conclusion": "(1) Zero set of U = thirty arcs joining six binary states, two per pair (doubled K_6). (2) mu_eps -> uniform law on the six binary states. (3) On the timescale eps^{-3/2}, the valley record converges in finite-dimensional distributions to the random walk on six states with rate 2g/m_star between any two states, for the stationary start and for the valley-conditioned start (walk started at that state); the limit does not depend on delta and the record 0 has vanishing probability at each fixed time; the stationary same-valley probability at times 0 and eps^{-3/2} t tends to 1/6 + (5/6) e^{-12 g t / m_star}.",
       "cautions": "Absent as a combined statement; it restates, at V = 0, thm:graph (complete in Lean), thm:mass and thm:markov, whose rows carry the formal coverage. The rate and autocorrelation formula are computed from eq:chain at V = 0.",
-      "statement_digest": "f277b37759e897ddbb11eeaa87649242fbec3dce47c97d67bdb733a9f61daa5a"
+      "statement_digest": "fecf4203224a7ecdcc73cf3601adc7e8d415bfeb30de3776d204cc88521e7063"
     },
     {
       "manuscript_label": "thm:graph",
@@ -135,11 +135,11 @@
       "manuscript_label": "thm:mass",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The partition function Z_{eps,V}, the reversible Gibbs probability measure mu_{eps,V} on T^10/S^1, the finite vertex-mass constant K, and the rescaled local coordinates and energy defect U/eps.",
+      "objects": "The partition function Z_{eps,V}, the reversible Gibbs probability measure mu_{eps,V} on T^10/S^1, the finite vertex-mass constant m_star, and the rescaled local coordinates and energy defect U/eps.",
       "hypotheses": "V is a fixed smooth real function on T^10/S^1 and eps -> 0+.",
-      "conclusion": "Z_{eps,V} ~ K eps^{7/2} sum_{i=1}^6 e^{-V(s_i)}, mu_{eps,V} converges weakly to the weighted sum of point masses at the six binary states, conditional rescaled vertex coordinates converge in law to the product quartic-Gaussian law, and U/eps converges in law to Gamma(7/2, 1).",
+      "conclusion": "Z_{eps,V} ~ m_star eps^{7/2} sum_{i=1}^6 e^{-V(s_i)}, mu_{eps,V} converges weakly to the weighted sum of point masses at the six binary states, conditional rescaled vertex coordinates converge in law to the product quartic-Gaussian law, and U/eps converges in law to Gamma(7/2, 1).",
       "cautions": "Absent from Lean. Proved analytically in the manuscript from thm:graph and lem:comparison via dominated convergence.",
-      "statement_digest": "547f77297f1330b50eb1cc745b8ab02a9e6470f0ca3a6edb647edc31ca34b7a7"
+      "statement_digest": "193b00020287dbe0824b8c61cab1484c231818aa123e47fda5f7417a5acb0fa9"
     },
     {
       "manuscript_label": "thm:cap",
@@ -158,11 +158,11 @@
         "TavisRudd.Papers.ConferenceNoiseMetastability.firstPassage_limit",
         "TavisRudd.Papers.ConferenceNoiseMetastability.firstPassage_limit_symmetric"
       ],
-      "objects": "Arbitrary real functions T, N, Cap, massA, rest of the noise strength eps, and real constants K, w, G (or g); no diffusion, measure, capacity or hitting time is defined.",
+      "objects": "Arbitrary real functions T, N, Cap, massA, rest of the noise strength eps, and real constants K, w, G (or g), where the Lean constant K stands for the manuscript's vertex mass m_star; no diffusion, measure, capacity or hitting time is defined.",
       "hypotheses": "For all eps > 0: T(eps) Cap(eps) = N(eps) and massA(eps) <= N(eps) <= massA(eps) + rest(eps); as eps -> 0+: massA/eps^{7/2} -> K w, rest/eps^{7/2} -> 0, Cap/eps^5 -> G with G > 0 (symmetric case: w = 1 and G = sum of ten conductances g > 0).",
       "conclusion": "eps^{3/2} T(eps) -> K w / G as eps -> 0+; in the symmetric case the limit is K/(10 g).",
       "cautions": "Fragment, not conditional_deduction: the diffusion, the capacitary starting law, the hitting time, the capacity and the Gibbs measure do not exist in the package, so the Lean conclusion is about an abstract function T rather than E_nu T_B (a row whose objects are absent from the package is a fragment). The theorem is the limit arithmetic of the manuscript's proof: with T = E_nu T_B, Cap = cap(A,B), N = int h e^{-U/eps - V}, massA = mass of A, rest = mass outside the six balls, w = e^{-V(s_i)} and G = sum of truncated conductances at s_i, the premises are Bovier's capacitary identity, 0 <= h <= 1 with h = 1 on A and h = 0 on B, and the asymptotics of thm:mass and thm:cap; all of these, and the sequential limit delta -> 0, are proved in the manuscript only.",
-      "statement_digest": "9dc476395dbe144e1099e4894d89f82fb51ca2ebd9e224bcb151d501d8464760",
+      "statement_digest": "f6f7d547b3a37dc9f962c1f2d76ca832f61f59cb972f5014cbb4eb693bd712ba",
       "terminal_digest": "71b05390e07bf01dbad9c09409715a30404a0c489c6acc878bcd4ba31bb467c6"
     },
     {
@@ -191,9 +191,9 @@
       "declarations": [],
       "objects": "The order-ten energy U = E + 15 on the flat torus T^10/S^1, its six binary vertices and thirty arcs, the fast Hessian, and the radius delta_1 of Section 5.",
       "hypotheses": "None beyond the order-ten conference matrix.",
-      "conclusion": "U satisfies the hypotheses of thm:general with N = 9, d = 4, f = 5: flat compact torus, zero set the doubled-K_6 graph of geodesic arcs joining distinct vertices, positive normal Hessian on open arcs, hypotheses (a) and (b) with q vanishing on the five incident lines and spherical Hessian 100 I; H_{f,i} = 6 I_5, m_i = K. The radius delta_1 of Section 5 is the one thm:general adopts, so no separate check is needed.",
+      "conclusion": "U satisfies the hypotheses of thm:general with N = 9, d = 4, f = 5: flat compact torus, zero set the doubled-K_6 graph of geodesic arcs joining distinct vertices, positive normal Hessian on open arcs, hypotheses (a) and (b) with q vanishing on the five incident lines and spherical Hessian 100 I; H_{f,i} = 6 I_5, m_i = m_star. The radius delta_1 of Section 5 is the one thm:general adopts, so no separate check is needed.",
       "cautions": "Absent from Lean (thm:graph, which it uses, is complete in Lean). Hypothesis check only; collects thm:graph, thm:bridge, eq:quartic and lem:comparison.",
-      "statement_digest": "476997a98b5097c74ad5491cc99986a242ed586bb23793d04f59675ecc8ed3a8"
+      "statement_digest": "92747c64cf4c0330b6da0bc9788d649604de8ff69ca3c8ce17128ab01fe3ce88"
     },
     {
       "manuscript_label": "prop:three-torus",
@@ -226,7 +226,7 @@
         "TavisRudd.Papers.ConferenceNoiseMetastability.symmetricSemigroup_kolmogorov",
         "TavisRudd.Papers.ConferenceNoiseMetastability.symmetricSemigroup_autocorrelation"
       ],
-      "objects": "The six-state generator (Q a)_i = (1/m_i) sum_j c_ij (a_j - a_i) on R^6 (chainGenerator) with weights m and conductances c; the resolvent map a -> lambda a - Q a; at V = 0 the weights K, conductances 2g between distinct states, and the explicit semigroup (P_t a)_i = mean(a) + e^{-12 g t/K}(a_i - mean(a)).",
+      "objects": "The six-state generator (Q a)_i = (1/m_i) sum_j c_ij (a_j - a_i) on R^6 (chainGenerator) with weights m and conductances c; the resolvent map a -> lambda a - Q a; at V = 0 the weights K (the Lean name for the manuscript's vertex mass m_star), conductances 2g between distinct states, and the explicit semigroup (P_t a)_i = mean(a) + e^{-12 g t/K}(a_i - mean(a)).",
       "hypotheses": "m_i nonzero (positive for invertibility), c symmetric (nonnegative for invertibility), lambda > 0.",
       "conclusion": "sum_i m_i b_i (Q a)_i = -(1/2) sum_ij c_ij (a_j - a_i)(b_j - b_i); Q self-adjoint in L^2(m); sum_i m_i (Q a)_i = 0 (pi proportional to m is invariant); lambda - Q is bijective on R^6; at V = 0, P_0 = I and d/dt P_t = Q P_t, and sum_i (1/6)(P_t e_i)_i = 1/6 + (5/6) e^{-12 g t/K}.",
       "cautions": "Fragment. Lean proves facts about the limit chain only: its reversibility and invariant law, the well-definedness of a = (lambda - Q)^{-1} g, and at V = 0 its semigroup and the stationary autocorrelation stated after the theorem. Not formalized: the diffusion, the conditioned start, the resolvent convergence eq:resolvent in L^2(mu_{eps,V}), the Stone-Weierstrass and spectral-theorem passage to semigroups, the finite-dimensional distribution limit, and the identification of the explicit P_t with e^{tQ} (uniqueness for the linear Kolmogorov equation).",
