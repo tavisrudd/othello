@@ -434,3 +434,32 @@ Progress 2026-12-10 (part 2, sub-steps (a)-(d) landed; commits =7a6f97de7=, =c55
   =BinaryIcosahedralCharacterTable.binaryIcosahedralIrrep_complete= (IsAlgClosed, 2,3,5 != 0).
 - Costs: =BinaryIcosahedralRepresentationCertificate= 1:25, 3.5 GB (largest); others < 30 s. Axioms of the three
   main theorems: propext, Classical.choice, Quot.sound. Not yet wired into PaperInterface/claims.json; (e) next.
+Progress 2026-12-10 (part 2 complete; commits =15b299aa5= (e), =317c35980= wiring):
+- (e) =BinaryIcosahedralMultiplicities=: =finrank_eq_sum_multiplicity= (dim V = sum m_r d_r in K, any char != 2,3,5,
+  no IsAlgClosed), =multiplicity_eq_zero_of_central= (m_r = 0 off the central sign =irrepCentralSign=),
+  =finrank_eq_sum_multiplicity_of_charZero= and =sixDimensional_multiplicities_of_charZero= (eps = -1:
+  2m_U + 4m_{S3} + 6m_{S5} + 2m_{U'} = 6; eps = +1: m_1 + 3m_{S2} + 5m_{S4} + 3m_{S2'} + 4m_{UU'} = 6). General lemma
+  =CharacterCompleteness.character_eq_sum_of_orthonormal=. Maschke not needed in char 0.
+- Wiring: new reviewer module =PaperInterface.BinaryIcosahedralRepresentations=, new prose row
+  =bi-irreducible-representations= (fragment; anchor "The faithful irreducible representations of BI are ...") with
+  terminals =binaryIcosahedral_irreps_irreducible_orthonormal=, =binaryIcosahedral_irreps_complete=,
+  =binaryIcosahedral_multiplicities=, =binaryIcosahedral_sixDimensional_constituents=; cautions of thm:pfaffian and
+  binary-icosahedral-group updated (no coverage change for them). Package: 46 terminals; 13 absent, 16 fragment,
+  4 complete (19 environment + 14 prose rows). Checker =--source-only= PASS, =--axiom-log= PASS (log captured by
+  guarded-lean on =Verification/AxiomAudit.lean=; the queue's build log keeps only a tail), exact-target no-build
+  probes of all 11 touched targets current.
+- Recorded gaps (in the row cautions): Sym^3U = Sym^3U', Sym^5U = Sym^5U', Sym^4U = H and the identification of the
+  A_5 irreps 1,3,3',4,5 with Sym^0U, Sym^2U, Sym^2U', U(x)U', Sym^4U are not formalized; the multiplicity identity in N
+  (hence the six-dimensional equations) is char 0 only -- in char p >= 7 it holds mod p (needs Maschke/isotypic
+  decomposition or a bound sum m_r d_r <= dim V). Char-p IRREDUCIBILITY is NOT a gap (proved in all chars != 2,3,5).
+Part 3 (thm:pfaffian (5), rem:singular-members): NOT started (context budget of this session). Plan for a fresh agent:
+  1. H = Sym^4 U as G-representations (explicit intertwiner sum-zero hyperplane -> binary quartics; the quartic
+     coordinate action exists in =BinaryFormActions=), needed to talk about Hom_G(H, wedge^2 V'^dual) for V' a sum of
+     the nine.
+  2. For eps = -1 enumerate the seven solutions (V; U+S3; U'+S3; 3U; 2U+U'; U+2U'; 3U'); for each non-V case compute
+     Hom_G(H, wedge^2 V'^dual) (dimension by characters of wedge^2, then explicit basis in the Z[zeta_5] model) and show
+     every Pfaffian is singular/reducible (paper: S3U+U -> chordal; 3+3 -> SO_3 det; 3+3' -> Segre/conference) via
+     explicit singular points; eps = +1 (A_5-reps) similarly or via presentation_pfaffian_of_centralSign.
+  3. "No smooth member is a branch value" needs prop:singular (absent, milestone 2): record as a gap.
+  4. char p >= 7 needs the N-valued multiplicity identity (gap above).
+  Estimate 3-5 agent-days; module costs expected < 1 min each (all finite checks over 120 elements / small tensors).
