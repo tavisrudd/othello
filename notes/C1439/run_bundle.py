@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "code"))
 import geometry  # noqa: E402
 import level1_modular_global  # noqa: E402
 import level2_five_adic_descent  # noqa: E402
+import level3_toroidal_chart  # noqa: E402
 import lift  # noqa: E402
 import modular_parameter  # noqa: E402
 import phase_audit  # noqa: E402
@@ -29,6 +30,7 @@ RESULT_FILES = [
     "modular_parameter.json",
     "level1_modular_global.json",
     "level2_five_adic_descent.json",
+    "level3_toroidal_chart.json",
 ]
 
 TRACKED_CODE = [
@@ -40,6 +42,7 @@ TRACKED_CODE = [
     "code/modular_parameter.py",
     "code/level1_modular_global.py",
     "code/level2_five_adic_descent.py",
+    "code/level3_toroidal_chart.py",
 ]
 
 
@@ -54,6 +57,7 @@ def generate_all() -> dict[str, bytes]:
         "modular_parameter.json": canonical_json(mod_data),
         "level1_modular_global.json": canonical_json(level1_modular_global.compute(theta_data)),
         "level2_five_adic_descent.json": canonical_json(level2_five_adic_descent.compute(mod_data)),
+        "level3_toroidal_chart.json": canonical_json(level3_toroidal_chart.compute()),
     }
 
 

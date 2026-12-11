@@ -34,8 +34,11 @@ Theta reconstruction packet: adapt code to repeatability standards and audit
 
 Allowed paths: =notes/C1439/=.
 Acceptance gate:
-- All 5 scripts adapted to canonical sorted JSON, no import-time side effects, unified =run_bundle.py --check/--write=, and =SHA256SUMS= verified via =uv run --with sympy==1.14.0 python3 notes/C1439/run_bundle.py --check=. (DONE)
-- Literature/novelty audit against Grushevsky--Hulek, Grushevsky--Salvati Manni, and van Geemen--Yamauchi, plus decision on standalone paper vs. integration with the monodromy predecessor. (OPEN)
+- All 5 upstream scripts adapted to canonical sorted JSON, no import-time side effects, unified =run_bundle.py --check/--write=, and =SHA256SUMS= verified via =uv run --with sympy==1.14.0 python3 notes/C1439/run_bundle.py --check=. (DONE)
+- Level 1 (=level1_modular_global.py=): exact individual modular forms $A(q), B(q)$, global smooth IJ on $\mathbb{H}$, explicit $\{-1,0,1\}$ $\mathrm{Sp}_{10}(\mathbb{Z})$ splitting to $E_{\zeta_3}^5$ at $h^2=-27$. (DONE)
+- Level 2 (=level2_five_adic_descent.py=): unconditional 5-adic Raynaud uniformization at $h=\pm\sqrt{5}$, exact order-2 Galois descent $g(x)=2/x$, mod-5 Hankel bridge to C1440. (DONE)
+- Level 3 (=level3_toroidal_chart.py=): multivariable 10-dim toroidal chart on $\overline{\mathcal{I}}_5 \subset \overline{\mathcal{A}}_5^{\text{Vor}}$ at the 6-nodal boundary ($M = 27(J_6-46I_6)$, Kodaira--Spencer ranks $25, 29, 35$). (DONE)
+- Literature/novelty audit against Grushevsky--Hulek, Grushevsky--Salvati Manni, CGHL, and van Geemen--Yamauchi, plus decision on paper scope/audience. (OPEN)
 
 Report: [[file:2026-12-11-c1439-theta-reconstruction.md][2026-12-11-c1439-theta-reconstruction.md]]
 Runner: =uv run --with sympy==1.14.0 python3 notes/C1439/run_bundle.py --check=
