@@ -13,6 +13,7 @@ from typing import Callable
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "code"))
 
+import doors_1_to_4  # noqa: E402
 import geometry  # noqa: E402
 import level1_modular_global  # noqa: E402
 import level2_five_adic_descent  # noqa: E402
@@ -31,6 +32,7 @@ RESULT_FILES = [
     "level1_modular_global.json",
     "level2_five_adic_descent.json",
     "level3_toroidal_chart.json",
+    "doors_1_to_4.json",
 ]
 
 TRACKED_CODE = [
@@ -43,6 +45,7 @@ TRACKED_CODE = [
     "code/level1_modular_global.py",
     "code/level2_five_adic_descent.py",
     "code/level3_toroidal_chart.py",
+    "code/doors_1_to_4.py",
 ]
 
 
@@ -58,6 +61,7 @@ def generate_all() -> dict[str, bytes]:
         "level1_modular_global.json": canonical_json(level1_modular_global.compute(theta_data)),
         "level2_five_adic_descent.json": canonical_json(level2_five_adic_descent.compute(mod_data)),
         "level3_toroidal_chart.json": canonical_json(level3_toroidal_chart.compute()),
+        "doors_1_to_4.json": canonical_json(doors_1_to_4.compute()),
     }
 
 
