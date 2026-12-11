@@ -86,3 +86,11 @@ process-word grep empty. Mirror commit `22f07fd`, content SHA-256
 `d04fb04907128bd6aa0249949e58b742ca54afe61e8b27a46a5db4c77838b13b`. In the mirror `make check`
 exits 0 and the tree stays clean; both PDFs byte-identical to the authority; `verify` passes.
 Tagged `v0.15.1`. Summary mirror unchanged (abstract unchanged). Pushing remains Tavis's.
+
+## v0.15.2 (2026-12-10)
+
+README-only patch: the acknowledgment sentence "The mathematical question answered here was not
+among the questions posed at the outset." removed to match the manuscript (Tavis); the other
+README acknowledgment sentences stand. Gates: audit `findings=0`. Mirror commit `6e42864`, content
+SHA-256 `e37036255d1f806dda147e4bb3b0ff1d1aaf50b94c5b5f449f562ac7f90d9985`. `make check` exits 0,
+tree clean, both PDFs byte-identical, `verify` passes. Tagged `v0.15.2`. Pushing remains Tavis's.
