@@ -448,3 +448,23 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Observed / musing:** on the untwisted Legendre model with basis lifting `(P_0, P_1)`, every Galois matrix mod 4 has lower-right entry `1 (mod 4)`, excluding `-I` and full `\Gamma(2) = I + 2 M_2(Z_2)`. Any density-one criterion formulated via generic 2-adic image on this family must use the actual mod-4 subgroup rather than full `\Gamma(2)`.
 **Evidence:** proved (Lemma `lem:kummer` in `notes/C1393/prelim/c1393-prelim.tex`)
 **Status:** logged observation (potential note to Shnidman–Sweeting alongside Ellenberg–Logan–Srinivasan Cor 4.6)
+
+### 2026-12-11 — Mod-8 parity dichotomy for Paley theta characteristics and regular two-graph siblings
+
+**Provenance:** C1439 Door 4 probe (`notes/C1439/code/doors_1_to_4.py`, commit `54eacc00f`).
+**Was I looking for this?:** no — expected all Paley prime powers $q \equiv 1 \pmod 4$ (including $q = 9$) to give odd theta triple points in $\mathcal{A}_q$; the mod-8 split and general two-graph mechanism were incidental.
+**Observed / musing:** On $L_q = \operatorname{Aug}(\mathbb{Z}^{q+1})$ with Paley phase graph $D_q$, vertex degrees $(q-1)/2$ are always even, so complementing all bits changes the quadratic exponent by $|E(D_q)| = q(q-1)/4 \pmod 2$. Thus $q \equiv 5 \pmod 8$ gives an odd 2-torsion point with forced $\nabla\Theta_q \equiv 0$ (verified at $q=5, 13$), whereas $q \equiv 1 \pmod 8$ gives an even 2-torsion point (nonvanishing theta constant $108$ at $q=9$).
+**Structural mechanism:** Any switching-invariant regular two-graph on $n \equiv 2 \pmod 4$ vertices whose isolated-vertex representative has all even vertex degrees and odd edge count, with a transitive automorphism group on the $n$ vertices, forces an odd 2-torsion triple point ($\nabla\Theta \equiv 0$) on a 1-parameter family in $\mathcal{A}_{n-1}$.
+**Predicted siblings:** Non-Paley regular two-graphs on $n = 14, 26, 30, 38, \dots$ vertices (e.g. from Steiner systems / symplectic/unitary two-graphs) — predicted to yield non-Paley 1-parameter families inside $G_{\text{null}} \subset \mathcal{A}_{n-1}$ whenever $|E|$ is odd.
+**Discriminator / falsifier:** Check whether the leading cubic shell is nonzero (and irreducible) for a non-Paley regular two-graph on $n=26$ or $n=30$; if $\Theta_3$ vanishes identically or factors, it degenerates into $\mathcal{R}_{n-1}$ or higher multiplicity.
+**Evidence:** CHECKED (at $q=5, 9, 13$ in `notes/C1439/results/doors_1_to_4.json`); REASONED for non-Paley siblings.
+**Status:** open lead
+
+### 2026-12-11 — Row-sum-zero boundary phase space on $K_5$ is the exact $R_{10}$ covector space
+
+**Provenance:** C1439 partial read of `arXiv:2507.15704v4` §9.3 (SHA-256 `0b22fe30...`) alongside `notes/C1439/code/doors_1_to_4.py`.
+**Was I looking for this?:** no — was checking whether `arXiv:2507.15704v4` used explicit theta charts for cubic threefolds; noticed in passing that Prop. 9.3's vanishing-cycle relations $\sum_{j\ne i} \gamma_{ij} = 0$ on $K_5$ are literally the 5 row-sum-zero equations of C1439 Thm 6.1.
+**Observed / musing:** The 5-dimensional boundary phase space $\{w \in \mathbb{C}^{10} : \sum_{j \ne i} w_{ij} = 0\}$ parametrizing 6-marked-node cubics $F_w$ is canonically the covector space of the regular matroid $R_{10}$, and the 10-nodal Segre cubic sits on the 4-zero weight vector `[-1,0,0,1,0,0,1,1,-1,-1]` (two signed triangles sharing a vertex).
+**Why it may matter / strongest question:** Does the matroid stratification of the $R_{10}$ covector arrangement (by zero-support patterns of $w_{ij}$) match the exact nodal stratification (6, 7, 8, 9, 10 nodes) and Voronoi cone walls of $\overline{\mathcal{I}}_5 \subset \overline{\mathcal{A}}_5^{\text{Vor}}$?
+**Evidence:** CHECKED (10-nodal Segre point and 4-zero rank-4 smoothing verified in `notes/C1439/results/doors_1_to_4.json`); OPEN for full stratification.
+**Status:** open lead
