@@ -468,3 +468,23 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Why it may matter / strongest question:** Does the matroid stratification of the $R_{10}$ covector arrangement (by zero-support patterns of $w_{ij}$) match the exact nodal stratification (6, 7, 8, 9, 10 nodes) and Voronoi cone walls of $\overline{\mathcal{I}}_5 \subset \overline{\mathcal{A}}_5^{\text{Vor}}$?
 **Evidence:** CHECKED (10-nodal Segre point and 4-zero rank-4 smoothing verified in `notes/C1439/results/doors_1_to_4.json`); OPEN for full stratification.
 **Status:** graduated -> C1439 (`notes/C1439/code/r10_nodal_stratification.py`, exact 4-line theorem $D_y F_w(p_{ab}) = -8w_{ab}(y_a+y_b+y_5)$ and full 9-stratum classification `6, 7, 8, 8, 9, 10` + 3 reducible)
+
+### 2026-12-11 — Quadratic 5-Hafnian tangent cone of $\overline{\mathcal{I}}_5$ along $\mathcal{D}_5$ vs. `arXiv:2307.05238v2` Theorem 5
+
+**Provenance:** C1439 DOF 5 check (`notes/C1439/code/level10_hafnian_and_canonical.py`).
+**Was I looking for this?:** no — was computing the 10-dim tangent cone of $\overline{\mathcal{I}}_5$ at $E_{\zeta_3}^5 \in \mathcal{D}_5$; noticed that the 5 principal $4\times 4$ Hafnians $\operatorname{Hf}(M^{(r)}) = 0$ are completely independent of $(\tau_1,\dots,\tau_5) \in \mathcal{D}_5$ and have full Jacobian rank 5 at $M_1$.
+**Observed / musing:** The $O(\epsilon^2)$ odd-theta-gradient equations around ANY diagonal matrix $\tau_0 \in \mathcal{D}_5$ are $\operatorname{Hf}(M^{(r)}) = 0$ ($r=1,\dots,5$), cutting out a *quadratic* (hence singular along $\mathcal{D}_5$) 5-dim cone in $\mathbb{C}^{10}_{\text{off-diag}}$ whose generic cubic $F_{M_1}$ has five $A_2$ singularities. Meanwhile `arXiv:2307.05238v2` Theorem 5 states that any irreducible component of $G_{\text{null}}$ containing $\mathcal{D}_g$ is locally smooth along $\mathcal{D}_g$.
+**Why it may matter / strongest question:** How do these reconcile? Hunch: in `2307.05238v2` Theorem 5, smoothness along $\mathcal{D}_5$ holds on the *reducible* component $\vartheta_{\text{null}}^{(4)} \times \mathcal{A}_1$ (where one row/col vanishes linearly), or for a *different* odd characteristic, whereas $\overline{\mathcal{I}}_5$ is singular along $\mathcal{D}_5$ with quadratic Hafnian tangent cone — check the exact proof of Theorem 5 in `arXiv:2307.05238v2` during the full-text literature audit!
+**Evidence:** CHECKED (all 5 Hafnians = 0, Jacobian rank 5, five $A_2$ points verified in `notes/C1439/results/level10_hafnian_and_canonical.json`); OPEN on exact comparison with `2307.05238v2` Thm 5 proof.
+**Status:** open lead
+
+### 2026-12-11 — Odd-weight regular matroid Voronoi cone theta charts in $\mathcal{A}_g$ beyond $g=5$ ($R_{10}$)
+
+**Provenance:** C1439 DOF 1 solution (`notes/C1439/code/segre_r10_voronoi_chart.py`).
+**Was I looking for this?:** no — was constructing the 10-variable theta chart for $R_{10}$ in $g=5$; noticed the general dimension-matching mechanism.
+**Observed / musing:** In dimension $g$, $\dim \operatorname{Sym}^2(\mathbb{C}^g) = \binom{g+1}{2}$ and $\nabla\Theta = 0$ imposes $g$ equations, so a Voronoi cone spanned by $m = \binom{g}{2}$ linearly independent rank-1 matrices $v_k v_k^T$ leaves *exactly* $g$ complementary phase directions. Whenever all $v_k \in \{-1,0,1\}^g$ have odd weight mod 2, $v_k \cdot u \in \mathbb{Z}+\frac{1}{2}$ for $u \in (\mathbb{Z}+\frac{1}{2})^g$, so all $s_k$-exponents are nonnegative integers and the 6-line all-orders normal-crossings theorem applies verbatim!
+**Structural mechanism:** Regular matroid $R$ of rank $g$ on $m = \binom{g}{2}$ elements with an all-odd-weight unimodular realization in $\{-1,0,1\}^g$ and an invertible $g\times g$ initial gradient Jacobian on the $g$ complementary entries of $\operatorname{Sym}^2$.
+**Predicted siblings:** $g=4$ ($m=6$): $M(K_4)$ gives $\mathcal{A}_1 \times \mathcal{H}_3$; $g=5$ ($m=10$): $R_{10}$ gives $\overline{\mathcal{I}}_5$; $g=6$ ($m=15$): check whether a regular matroid of rank 6 on 15 elements (e.g. $R_{12}$ extensions or graphic/cographic 15-edge matroids) admits an odd-weight realization with invertible $6\times 6$ Jacobian, giving an explicit 15-dim component of $G_{\text{null}} \subset \mathcal{A}_6$!
+**Discriminator / falsifier:** Enumerate rank-6 regular matroids on 15 elements (or $K_6$ / $K_{3,4}$ / $R_{12}+3$): check whether shell-0 has a binary phase matrix with vanishing gradient and nonzero $6\times 6$ Jacobian determinant.
+**Evidence:** CHECKED for $g=5$ ($R_{10}$, $|\det J| = 2^{15}$); OPEN hunch for $g \ge 6$.
+**Status:** open lead

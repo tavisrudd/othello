@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "code"))
 
 import doors_1_to_4  # noqa: E402
 import geometry  # noqa: E402
+import level10_hafnian_and_canonical  # noqa: E402
 import level1_modular_global  # noqa: E402
 import level2_five_adic_descent  # noqa: E402
 import level3_toroidal_chart  # noqa: E402
@@ -37,6 +38,7 @@ RESULT_FILES = [
     "doors_1_to_4.json",
     "r10_nodal_stratification.json",
     "segre_r10_voronoi_chart.json",
+    "level10_hafnian_and_canonical.json",
 ]
 
 TRACKED_CODE = [
@@ -52,6 +54,7 @@ TRACKED_CODE = [
     "code/doors_1_to_4.py",
     "code/r10_nodal_stratification.py",
     "code/segre_r10_voronoi_chart.py",
+    "code/level10_hafnian_and_canonical.py",
 ]
 
 
@@ -70,6 +73,7 @@ def generate_all() -> dict[str, bytes]:
         "doors_1_to_4.json": canonical_json(doors_1_to_4.compute()),
         "r10_nodal_stratification.json": canonical_json(r10_nodal_stratification.compute()),
         "segre_r10_voronoi_chart.json": canonical_json(segre_r10_voronoi_chart.compute()),
+        "level10_hafnian_and_canonical.json": canonical_json(level10_hafnian_and_canonical.compute()),
     }
 
 
