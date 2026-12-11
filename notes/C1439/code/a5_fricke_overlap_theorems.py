@@ -159,9 +159,43 @@ def compute_theorem_a_a5_fixed_line() -> dict[str, Any]:
     dim_sym3_a5 = tr_sym3_sum // 60
     assert dim_sym3_a5 == 2
 
+    # Clebsch-passages sheet-swapping coset N_{S_6}(A_5) \ A_5 = PGL_2(F_5) \ PSL_2(F_5) (order 60):
+    A5_keys = {key(M) for M in A5}
+    norm_coset = []
+    for k, M in S6.items():
+        if k in A5_keys:
+            continue
+        Minv = M.inv()
+        if all(key(M * A * Minv) in A5_keys for A in A5[:5]):
+            if all(key(M * A * Minv) in A5_keys for A in A5):
+                norm_coset.append(M)
+    assert len(norm_coset) == 60
+    assert all(int(M.det()) == -1 for M in norm_coset)
+    c_vec = sp.Matrix(fixed_def_vec)
+    assert all(signed_perm_mat(M) * c_vec == -c_vec for M in norm_coset)
+    # Every sheet-swapper shifts D_5 by Q_{R_10} mod 2, i.e., sigma -> sigma + 1/2 (s -> -s),
+    # multiplying eps_D5(w) by (-1)^{shell(w)} and negating all 10 smoothing signs together!
+    Q_R10_mod2 = Q_R10.applyfunc(lambda x: int(x) % 2)
+    for M in norm_coset:
+        diff_mod2 = (M * D5 * M.T - D5).applyfunc(lambda x: int(x) % 2)
+        assert diff_mod2 == Q_R10_mod2
+    M_swap = norm_coset[0]
+    for w in product((-3, -1, 1, 3), repeat=5):
+        if w[0] < 0:
+            continue
+        q_val = sum((sum(a * b for a, b in zip(v, w))) ** 2 for v in V)
+        shell = (q_val - 10) // 8
+        if shell <= 3:
+            wM = tuple(int(x) for x in (sp.Matrix([w]) * M_swap))
+            assert L20.eps_D5(wM) == ((-1) ** shell) * L20.eps_D5(w)
+
     return {
         "order_S6": len(S6),
         "order_Stab_D5_mod2": len(A5),
+        "order_normalizer_coset_PGL2_minus_PSL2": len(norm_coset),
+        "sheet_swappers_all_det_minus_one": True,
+        "sheet_swappers_negate_c_and_shift_D5_by_Q_R10_mod2": True,
+        "sheet_swapper_phase_equals_minus_one_to_shell_le_3": True,
         "all_det_plus_one": True,
         "transitive_on_6_forms": True,
         "exact_theta_phase_preserved_with_plus_one": True,
