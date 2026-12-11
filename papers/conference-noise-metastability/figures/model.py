@@ -85,10 +85,10 @@ def draw_volume(ax) -> None:
     for x in (-cx, cx):
         ax.plot(x, 0, "o", color=TEAL, ms=5)
         ax.text(x, 0.9, "binary state", ha="center", fontsize=8.5, color=INK)
-        ax.text(x, -1.02, r"weight $\sim\varepsilon^{7/2}$", ha="center", fontsize=8.5, color=INK)
+        ax.text(x, -1.02, r"weight $\asymp\varepsilon^{7/2}$", ha="center", fontsize=8.5, color=INK)
     ax.text(0, 0.3, "arc", ha="center", fontsize=8.5, color=INK)
-    ax.text(0, -0.42, r"conductance $\sim\varepsilon^{5}$", ha="center", fontsize=8.5, color=INK)
-    ax.text(0, -1.42, r"waiting time $\sim\varepsilon^{7/2}/\varepsilon^{5}=\varepsilon^{-3/2}$", ha="center", fontsize=9, color=INK)
+    ax.text(0, -0.42, r"conductance $\asymp\varepsilon^{5}$", ha="center", fontsize=8.5, color=INK)
+    ax.text(0, -1.42, r"waiting time $\asymp\varepsilon^{7/2}/\varepsilon^{5}=\varepsilon^{-3/2}$", ha="center", fontsize=9, color=INK)
     ax.set_xlim(-2.5, 2.5)
     ax.set_ylim(-1.6, 1.25)
     ax.set_title("(d) selection by volume (schematic)", fontsize=9.5, loc="center")

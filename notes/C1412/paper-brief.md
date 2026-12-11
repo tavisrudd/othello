@@ -29,8 +29,10 @@ and why it is true, in his language, without wading through metastability machin
 
 ## Decisions
 
-- **Acknowledgment stays** (Tavis, 2026-12-10). The Strogatz acknowledgment is kept as written,
-  even when a referee or the style guide's "no process details" rule flags it.
+- **Acknowledgment** (Tavis, 2026-12-10, revised the same day). The Strogatz acknowledgment keeps
+  its first sentence with its public link; the second sentence ("The mathematical question answered
+  here was not among the questions posed at the outset.") is removed. The README acknowledgment is
+  a separate passage and is unchanged until Tavis decides.
 - **Audience** (Tavis, 2026-12-10: "this was written to lure Steven in"; "far more likely to be read
   by mathematicians than physicists"):
   - *Primary reader:* Steven Strogatz and the rigorous-synchronization mathematicians around him
