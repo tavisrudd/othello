@@ -56,21 +56,14 @@ def compute() -> dict[str, Any]:
         G_polys.append(sp.expand(poly))
         G_grads.append(grad_vec)
 
-    # 3. Exact 6x6 node-smoothing matrix M_{i,m} = G_i(v_m) = 27 * (J_6 - 46 * I_6).
-    M = sp.Matrix([[G_polys[i].subs(nodes[m]) for m in range(6)] for i in range(6)])
-    expected_M = 27 * (sp.ones(6, 6) - 46 * sp.eye(6))
-    assert M == expected_M
-    det_M = int(M.det())
-    assert det_M == 3191771075112610560
-    assert int(M.rank()) == 6
-
-    # 4. Exact first-order multivariable phase lift over Q: solve g_0(delta_w^{(i)}) + G_grads[i][:5] = 0
+    # 3. Exact first-order multivariable phase lift over Q: solve g_0(delta_w^{(i)}) + G_grads[i][:5] = 0
     # using the fixed rank-5 initial Jacobian J_k = 2 - 4 * 1_{k in e} (fixing 5 free columns to 0).
     chosen_cols = (0, 1, 2, 3, 4)
     J_mat = sp.Matrix([[2 - 4 * int(r in E5[col]) for col in chosen_cols] for r in range(5)])
     assert int(J_mat.rank()) == 5
     J_inv = J_mat.inv()
     first_order_lifts: list[list[str]] = []
+    G_tilde_polys: list[sp.Expr] = []
     for i in range(6):
         rhs = -sp.Matrix(G_grads[i][:5])
         sol = J_inv * rhs
@@ -83,8 +76,18 @@ def compute() -> dict[str, Any]:
         g_lin.append(-sum(g_lin))
         assert [g_lin[k] + G_grads[i][k] for k in range(6)] == [0] * 6
         first_order_lifts.append([str(val) for val in dw])
+        # True first-order cubic tangent cone derivative includes the shell-0 phase-lift correction
+        # (dw does NOT have zero row sums, so its shell-0 cubic adjusts node evaluations!).
+        corr = sum(-sp.Rational(1, 3) * dw[k] * (X[a] + X[b] + X[5]) ** 3 for k, (a, b) in enumerate(E5))
+        G_tilde_polys.append(sp.expand(G_polys[i] + corr))
 
-    # 5. Full 10-dimensional Kodaira-Spencer rank in H^0(P^4, O(3)) (dim 35):
+    # 4. TRUE 6x6 node-smoothing matrix M_tilde_{i,m} = G_tilde_i(v_m) = -1080 * I_6 (EXACTLY DIAGONAL!).
+    M_tilde = sp.Matrix([[G_tilde_polys[i].subs(nodes[m]) for m in range(6)] for i in range(6)])
+    assert M_tilde == -1080 * sp.eye(6)
+    det_M = int(M_tilde.det())
+    assert det_M == (-1080) ** 6
+
+    # 5. Full 10-dimensional Kodaira-Spencer rank in H^0(P^4, O(3)) (dim 35) using true G_tilde_polys:
     # gl_5 * c has dim 25; + 4 boundary deformations = 29; + 6 independent smoothings = 35.
     mons = [sp.prod(x[i] for i in t) for t in combinations_with_replacement(range(5), 3)]
     assert len(mons) == 35
@@ -99,7 +102,7 @@ def compute() -> dict[str, Any]:
         to_vec(-sum(a[k] * X[i] * X[j] * (X[i] + X[j] + 2 * X[5]) for k, (i, j) in enumerate(E5)))
         for a in R.nullspace()
     ]
-    smooth_vecs = [to_vec(g, scale=24) for g in G_polys]
+    smooth_vecs = [to_vec(g, scale=24) for g in G_tilde_polys]
 
     from sympy.polys.matrices import DomainMatrix
 
@@ -122,7 +125,7 @@ def compute() -> dict[str, Any]:
         },
         "node_hessian_ranks": node_hess_ranks,
         "node_smoothing_det": det_M,
-        "node_smoothing_matrix": [[int(M[i, j]) for j in range(6)] for i in range(6)],
+        "node_smoothing_matrix": [[int(M_tilde[i, j]) for j in range(6)] for i in range(6)],
         "node_smoothing_rank": 6,
     }
 
