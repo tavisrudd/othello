@@ -13,6 +13,7 @@ from typing import Callable
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "code"))
 
+import a5_fricke_overlap_theorems  # noqa: E402
 import doors_1_to_4  # noqa: E402
 import geometry  # noqa: E402
 import level10_hafnian_and_canonical  # noqa: E402
@@ -43,6 +44,7 @@ RESULT_FILES = [
     "level10_hafnian_and_canonical.json",
     "level20_fricke_r10_duality.json",
     "segre_marked_chart_theorem.json",
+    "a5_fricke_overlap_theorems.json",
 ]
 
 TRACKED_CODE = [
@@ -61,6 +63,7 @@ TRACKED_CODE = [
     "code/level10_hafnian_and_canonical.py",
     "code/level20_fricke_r10_duality.py",
     "code/segre_marked_chart_theorem.py",
+    "code/a5_fricke_overlap_theorems.py",
 ]
 
 
@@ -82,6 +85,7 @@ def generate_all() -> dict[str, bytes]:
         "level10_hafnian_and_canonical.json": canonical_json(level10_hafnian_and_canonical.compute()),
         "level20_fricke_r10_duality.json": canonical_json(level20_fricke_r10_duality.compute()),
         "segre_marked_chart_theorem.json": canonical_json(segre_marked_chart_theorem.compute()),
+        "a5_fricke_overlap_theorems.json": canonical_json(a5_fricke_overlap_theorems.compute()),
     }
 
 

@@ -56,3 +56,51 @@ Choosing $\delta e^{8 C_0 \varepsilon} < 1$, quadratic growth of $E(w) \ge (\|w\
 In `level1_modular_global.py`, $\mathcal{A}(z) = \theta_0(z) v^3 A(v^4)$ is a finite linear combination of harmonic coset theta series of the positive-definite even lattice $K = 4L \oplus \langle 2 \rangle$ (rank 6, level 192, $\det K = 2^{22}\cdot 3$) with degree-3 harmonic polynomial $H_x(w)$, hence holomorphic on $\mathbb{H}$ and at all cusps of $\Gamma_0(192)$ of weight $6/2 + 3 = 6$. Under $\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(192)$, Scheithauer Prop. 4.5 gives quadratic character $\chi_K(d) = \left(\frac{(-1)^3 \det K}{d}\right) = \left(\frac{-3}{d}\right)$ times the sign $\left(\frac{-1}{d}\right)$ from $\theta_{K, d\gamma, H_x} = \theta_{K, \pm\gamma, H_x} = (\pm 1)^3 \theta_{K, \gamma, H_x}$ (since $d$ is odd and $H_x$ has odd degree 3), yielding total character $\left(\frac{3}{d}\right)$.
 
 For $\mathcal{G}(z) = g(z)\theta_{A_2}(8z)$ with $g(z) = \eta(2z)^5\eta(8z)^9/(\eta(z)^2\eta(4z)^2)$: Ono Thm 1.64–1.65 (`level1_modular_global.json`) certifies that $g(z)$ is a holomorphic cusp form of weight 5 on $\Gamma_0(192)$ with character $\left(\frac{(-1)^5 \cdot 2^{28}}{d}\right) = \left(\frac{-1}{d}\right)$ and minimum cusp-order numerator $9/8 > 0$ across all 14 divisors $c \mid 192$; $\theta_{A_2}(8z)$ is a holomorphic lattice theta series of weight 1 on $\Gamma_0(24) \supseteq \Gamma_0(192)$ with character $\left(\frac{-3}{d}\right)$. Thus $\mathcal{A}(z) - \mathcal{G}(z) \in M_6(\Gamma_0(192), (3/\cdot))$ has valence bound $6\cdot 384 / 12 = 192$ and vanishes through $v^{326}$ ($3 + 4\cdot 81 = 327 > 192$), proving $\mathcal{A} \equiv \mathcal{G}$ identically.
+
+---
+
+## 4. Signed $S_6$ & $A_5$-Fixed-Line Theorem inside the 10-Variable Segre Chart
+
+Replacing the base phase $D_\triangle$ (stabilizer order 36) by the pentagon adjacency matrix $D_5 = \{(0,1),(0,4),(1,2),(2,3),(3,4)\}$ leaves all 6 shell-0 signs unchanged ($\varepsilon_{D_5}(u_j) = \varepsilon_{D_\triangle}(u_j)$ for $j=0,\dots,5$), hence preserves the Segre cubic $F_0 = F_{\text{Segre}}$ and the $5\times 5$ phase-lift Jacobian $|\det J_{5\times 5}| = 2^{15}$ identically, while enlarging the exact stabilizer to the full icosahedral group $A_5 \subset S_6$.
+
+**Theorem 3 (Intrinsic recovery of the $X_0(3)$ pencil from $A_5$-symmetry inside $\operatorname{Def}(Y_0)$).**
+*Certified by `a5_fricke_overlap_theorems.py` (`theorem_a_a5_fixed_line`):*
+1. *Signed $S_6$ and $A_5$ actions:* Under the signed node-smoothing action $(M \cdot c)_k = \operatorname{sgn}(M v_k)\, c_{\pi(k)}$ of $S_6 = \operatorname{Aut}(Y_0) \subset \mathrm{GL}_5(\mathbb{Z})$ on $\operatorname{Def}(Y_0) \cong \mathbb{C}^{10}$,
+   $$\dim \operatorname{Def}(Y_0)^{S_6} = 0, \qquad \dim \operatorname{Def}(Y_0)^{A_5} = 1,$$
+   where $A_5 = \operatorname{Stab}_{S_6}(D_5 \bmod 2)$ has order 60, acts transitively on all 6 signed shell-0 linear forms $U_6$ (outer $A_5 \cong \mathrm{PSL}_2(\mathbb{F}_5) \subset S_6$), has $\det(M) = +1$, preserves $Q_{R_{10}} = \sum_{k=1}^{10} v_k v_k^T$ and $a = b = \mathbf{1}_5$, and preserves the exact theta phase $\varepsilon_{D_5}(w M) = +\varepsilon_{D_5}(w)$ for all odd $w \in \mathbb{Z}^5$. The unique $A_5$-fixed tangent line in $\operatorname{Def}(Y_0)$ is spanned by
+   $$c = (-1,-1,-1,-1,-1,+1,+1,+1,+1,+1).$$
+2. *All-orders vanishing of gradient and transverse phase lift:* On the period and gradient representations,
+   $$\dim (\mathbb{C}^5)^{A_5} = 0, \qquad \dim (\operatorname{Sym}^2 \mathbb{C}^5)^{A_5} = 1 \quad (\text{spanned uniquely by } Q_{R_{10}}).$$
+   In particular, the 5-dimensional complementary phase space $W_{\text{comp}} \subset \operatorname{Sym}^2(\mathbb{C}^5)$ has $(W_{\text{comp}})^{A_5} = 0$. Therefore, along the equal-smoothing $A_5$-fixed line $s_1 = \dots = s_{10} = s$ ($\Omega_{R_{10}}(\sigma) = \sigma Q_{R_{10}} + \frac{1}{2} D_5$), the theta gradient $\nabla_z \vartheta_{\mathbf{1},\mathbf{1}}(0, \Omega_{R_{10}}(\sigma))$ vanishes identically to all orders with **zero phase lift** $P_{\text{lift}}(s) \equiv 0$.
+3. *Identification with the $X_0(3)$ modular pencil:* On the $D_5$ chart, the first-order node-smoothing diagonal is $\widetilde{M}_{D_5} = 24 \operatorname{diag}(-1,-1,-1,-1,-1,+1,+1,+1,+1,+1)$, so the equal-smoothing line $s_1 = \dots = s_{10} = s$ has first-order smoothing vector proportional to $c$. Moreover $\dim (\operatorname{Sym}^3 (\mathbb{C}^5)^*)^{A_5} = 2$ (spanned by $F_{R_{10},0} = F_{\text{Segre}}$ and $F_{R_{10},1}$), so the unique $A_5$-fixed analytic germ inside the 10-variable Segre chart is locally biholomorphic to the $h = \infty$ cusp germ of the $X_0(3)$ modular pencil (C1422). $\square$
+
+---
+
+## 5. Explicit Marked Fricke $\mathrm{Sp}_{10}(\mathbb{Z})$ Duality & All-Orders Proof of All 4 Eta–Theta Identities
+
+**Theorem 4 (Marked Fricke involution unifying both cusps of $X_0(3)$).**
+*Let $Q_{A_5^*} = I_5 + J_5$, $Q_{R_{10}} = \sum_{k=1}^{10} v_k v_k^T$, and $D_5$ be the pentagon adjacency matrix. Define*
+$$\gamma_{W_3} := \begin{pmatrix} I_5 & -D_5 \\ 2 D_5^{-1} & -I_5 \end{pmatrix}.$$
+*Then (certified by `a5_fricke_overlap_theorems.py`, `theorem_b_fricke_duality`):*
+1. $\gamma_{W_3} \in \mathrm{Sp}_{10}(\mathbb{Z})$ has all entries in $\{-1, 0, +1\}$, satisfies $\gamma_{W_3}^2 = -I_{10}$, preserves the odd theta characteristic $a = b = \mathbf{1}_5 \pmod 2$, and satisfies the exact identity
+   $$\gamma_{W_3} \cdot \left(\tau Q_{A_5^*} + \frac{1}{2} D_5\right) = \left(-\frac{1}{12\tau}\right) Q_{R_{10}} + \frac{1}{2} D_5 \qquad (\forall \tau \in \mathbb{H}),$$
+   arising from the single lattice identity $D_5 Q_{A_5^*}^{-1} D_5 = \frac{1}{3} Q_{R_{10}}$.
+2. Let $M_1 := \tau^{-1}(C \Omega_{A_5^*}(\tau) + D)^T = 2 Q_{A_5^*} D_5^{-1}$ ($\det M_1 = 96$). Pulling back the $A_5^*$ cubic basis $(F_1, F_2)$ of `theta.py` by $y \mapsto M_1 y$ satisfies the exact polynomial identities
+   $$F_1(M_1 y) = \frac{1}{3} F_{R_{10},1}(y), \qquad F_2(M_1 y) = -F_{R_{10},0}(y).$$
+3. Since $\vartheta_{\mathbf{1},\mathbf{1}}(0, \Omega) = 0$ and $\nabla_z \vartheta_{\mathbf{1},\mathbf{1}}(0, \Omega) = 0$ identically along both families, Igusa's theta transformation law gives
+   $$\Theta_{3, R_{10}}\!\left(y;\, \Omega_{R_{10}}\!\left(-\frac{1}{12\tau}\right)\right) = \det\!\big(-i(C \Omega_{A_5^*}(\tau) + D)\big)^{1/2} (-i\tau)^3\, \Theta_{3, A_5^*}\!\left(M_1 y;\, \Omega_{A_5^*}(\tau)\right).$$
+   Combining $\det(M_1)^{1/2} = 4\sqrt{6}$, Level 1's proved identities $f_A(\tau) = \eta(2\tau)^9 \theta_{A_2}(2\tau)$ and $f_B(\tau) = -9\eta(2\tau)^3\eta(6\tau)^6\theta_{A_2}(2\tau)$, and the classical Fricke laws $\eta(-1/(6\tau)) = \sqrt{-6i\tau}\,\eta(6\tau)$, $\eta(-1/(2\tau)) = \sqrt{-2i\tau}\,\eta(2\tau)$, $\theta_{A_2}(-1/(6\tau)) = (-2\sqrt{3}i\tau)\theta_{A_2}(2\tau)$ yields, with exact scalar constant $1$,
+   $$s^{5/4}\widetilde{A}(s) = \eta(2\sigma)^6\eta(6\sigma)^3\theta_{A_2}(2\sigma), \qquad s^{5/4}\widetilde{B}(s) = \eta(6\sigma)^9\theta_{A_2}(2\sigma) \qquad (\sigma = -1/(12\tau))$$
+   **to all orders**, completing the unconditional all-orders proof of the entire 4-term geometric progression $\eta(2\tau)^{9-3k}\eta(6\tau)^{3k}\theta_{A_2}(2\tau)$ ($k=0,1,2,3$). $\square$
+
+---
+
+## 6. Explicit 6-Ray Face Overlap Transition Formula ($R_{10}$ Chart $\leftrightarrow$ $A_5^*$ Chart)
+
+**Theorem 5 (Closed-form overlap transition along the 6-ray face).**
+*Consider the 6-ray face $F_6 = \{v_1, v_2, v_3, v_4, v_6, v_9\}$ (1-based numbering) with primitive relation $(-1,1,-1,1,-1,1)$ and complementary smoothed rays $S_4 = \{v_5, v_7, v_8, v_{10}\}$. Certified by `a5_fricke_overlap_theorems.py` (`theorem_c_six_ray_overlap`):*
+1. The unimodular basis change $F_{\text{mat}} \in \mathrm{GL}_5(\mathbb{Z})$ ($\det = -1$) with rows $(-v_1, v_2, -v_3, v_4, -v_6)$ preserves $a = \mathbf{1}_5$ and transforms $\sum_{k \in F_6} v_k v_k^T$ identically to $Q_{A_5^*} = I_5 + J_5$.
+2. On the 6-nodal boundary stratum $\{s_k = 0 : k \in F_6\}$, every odd vector $w \in (2\mathbb{Z}+1)^5$ outside the 10 $A_5^*$ shell-0 pairs has $|v_k \cdot w| \ge 3$ for at least one $k \in F_6$, so the entire infinite $R_{10}$ theta series **truncates identically to the 10 $A_5^*$ shell-0 terms**: 6 Segre pairs (with $|v_r \cdot w| = 1$ for all $r \in S_4$) and 4 uniquely paired smoothed terms (each $r \in S_4$ hits $|v_r \cdot w^{(r)}| = 3$ on exactly one pair and $1$ on all other 9).
+3. Consequently, on $\{s_k = 0 : k \in F_6\}$, the lifted cubic $F_s$ coincides identically with the 6-nodal $A_5^*$ cubic $F_W$ with 10 weights
+   $$W_j = \varepsilon_{D_5}(w^{(j)}) e^{\frac{1}{16} (w^{(j)})^T P(\alpha(s)) w^{(j)}} \quad (j \in \text{Segre}_6), \qquad W_r = \varepsilon_{D_5}(w^{(r)})\, s_r\, e^{\frac{1}{16} (w^{(r)})^T P(\alpha(s)) w^{(r)}} \quad (r \in S_4),$$
+   where $\alpha(s_5, s_7, s_8, s_{10})$ is uniquely determined by the 5 linear gradient equations $\sum_{m=1}^{10} W_m w^{(m)} = 0$. Since the 6 Segre vectors have rank 5, the affine projection $(s_5, s_7, s_8, s_{10}) \mapsto (W_5/W_1, W_7/W_1, W_8/W_1, W_{10}/W_1)$ onto the 4-dimensional projective moduli space $\mathbb{P}(\ker G) \cong \mathbb{P}^4$ of 6-nodal cubics has first-order Jacobian $\operatorname{diag}(-1,+1,+1,+1)$ at $s = 0$, giving an explicit all-orders local biholomorphism gluing the 10-node $R_{10}$ chart to the 6-node $A_5^*$ chart. $\square$
