@@ -286,15 +286,15 @@ where $\D_{\varepsilon,V}(h,f)$ is the polarized form. By the maximum principle 
 \coverage{fragment}%
 \lean{firstPassage_limit, firstPassage_limit_symmetric}%
 \uses{thm:cap}%
-For the diffusion \eqref{eq:generator}, with $\tau_B$ the hitting time of $B$,
+For the diffusion \eqref{eq:generator}, with $T_B$ the hitting time of $B$,
 \begin{equation}\label{eq:time}
- \lim_{\varepsilon\downarrow0}\varepsilon^{3/2}\mathbb E_{\nu_{A,B}}\tau_B
+ \lim_{\varepsilon\downarrow0}\varepsilon^{3/2}\mathbb E_{\nu_{A,B}}T_B
  =\frac{K e^{-V(s_i)}}{\sum_{e\ni i}g_{e,\delta,V}}.
 \end{equation}
 In the sequential limit $\delta\downarrow0$, the truncated conductances $g_{e,\delta,V}$ are replaced by $g_{e,V}$. At $V=0$ this limit equals $K/(10g)$.
 \end{theorem}
 \begin{proof}
-The mean hitting time $u(x)=\mathbb E_x\tau_B$ solves $-L_{\varepsilon,V}u=1$ on $B^c$ with $u=0$ on $B$. Green's identity, as in~\cite[Eq.~(2.27)]{bovier}, gives
+The mean hitting time $u(x)=\mathbb E_xT_B$ solves $-L_{\varepsilon,V}u=1$ on $B^c$ with $u=0$ on $B$. Green's identity, as in~\cite[Eq.~(2.27)]{bovier}, gives
 \[
  \int u\dd e_{A,B}=\D_{\varepsilon,V}(h,u)=\int h e^{-U/\varepsilon-V}\dvol.
 \]
@@ -322,7 +322,23 @@ In the local orthogonal coordinates $(x,y)\in\R^4\times\R^5$ at $s_i$ of Section
 \[
  \widetilde A_i^\delta=\bigl\{(x,y):|x|\le\delta,\ |y-y_i(x)|\le\delta_f\bigr\},
 \]
-where $\delta_f>0$ is fixed small enough that $D^2_{yy}U(x+y_i(x)+Y)\ge c_1 I$ uniformly on $\widetilde A_i^\delta$ (the order in which $\delta_0$, $\delta_f$ and the later constants are chosen is fixed at the start of Appendix~\ref{app:poincare}). These cylinders are the valleys of the Main Theorem. We use them rather than the balls $A_i^\delta$ of Sections~\ref{sec:capacity} and~\ref{sec:times} because the local relaxation estimate below needs their product structure, a soft ball times a fast fibre; for capacities and masses the two are interchangeable. The cylinders at different binary states are pairwise disjoint, the capacity limit of Theorem~\ref{thm:cap} holds for them (Lemma~\ref{lem:general-cyl}), and their masses have the asymptotics of Theorem~\ref{thm:mass}, because $\widetilde A_i^\delta$ and $A_i^\delta$ differ only in regions of mass $O(\varepsilon^4)$ along the arcs and exponentially small mass off $\M$. Write $\mu_i^{\varepsilon,\delta}$ for $\mu_{\varepsilon,V}$ conditioned on $\widetilde A_i^\delta$ and $Z_i^{\varepsilon,\delta}=\int_{\widetilde A_i^\delta}e^{-U/\varepsilon-V}\dvol$.
+where $\delta_f>0$ is fixed small enough that $D^2_{yy}U(x+y_i(x)+Y)\ge c_1 I$ uniformly on $\widetilde A_i^\delta$ (the order in which $\delta_0$, $\delta_f$ and the later constants are chosen is fixed at the start of Appendix~\ref{app:poincare}). These cylinders are the valleys of the Main Theorem. We use them rather than the balls $A_i^\delta$ of Sections~\ref{sec:capacity} and~\ref{sec:times} because the local relaxation estimate below needs their product structure, a soft ball times a fast fibre; for capacities and masses the two are interchangeable (Table~\ref{tab:neighbourhoods}). The cylinders at different binary states are pairwise disjoint, the capacity limit of Theorem~\ref{thm:cap} holds for them (Lemma~\ref{lem:general-cyl}), and their masses have the asymptotics of Theorem~\ref{thm:mass}, because $\widetilde A_i^\delta$ and $A_i^\delta$ differ only in regions of mass $O(\varepsilon^4)$ along the arcs and exponentially small mass off $\M$. Write $\mu_i^{\varepsilon,\delta}$ for $\mu_{\varepsilon,V}$ conditioned on $\widetilde A_i^\delta$ and $Z_i^{\varepsilon,\delta}=\int_{\widetilde A_i^\delta}e^{-U/\varepsilon-V}\dvol$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright}p{.17\linewidth}>{\raggedright}p{.25\linewidth}>{\raggedright}p{.18\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+Neighbourhood of $s_i$ & Definition & Used in & Why the choice does not change the limit\\
+\midrule
+Ball $A_i^\delta$ & closed ball of radius $\delta$ about $s_i$ & Theorems~\ref{thm:cap} and~\ref{thm:time} & capacity and mass limits are those of the cylinders\\
+Cylinder $\widetilde A_i^\delta$ (valley) & $|x|\le\delta$, $|y-y_i(x)|\le\delta_f$ & Main Theorem, Theorems~\ref{thm:poincare} and~\ref{thm:markov} & the Markov limit does not depend on $\delta\in(0,\delta_0]$\\
+Overlap set & overlap $m_i>0.95$ & simulation (Figure~\ref{fig:switching}) & contains $\widetilde A_i^\delta$ for small $\delta$; the difference has vanishing mass\\
+\bottomrule
+\end{tabular}
+\caption{The three kinds of neighbourhood of a binary state used in the main text. The truncated conductances $g_{e,\delta,V}$ of the balls and the full conductances $g_{e,V}$ of the Markov limit differ by $O(\delta^4)$.}
+\label{tab:neighbourhoods}
+\end{table}
 
 \begin{theorem}[Local Poincar\'e inequality at a quartic junction]\label{thm:poincare}%
 \coverage{absent}%
@@ -393,7 +409,7 @@ Fix a smooth perturbation $V$ on the torus and consider the diffusion $L_{\varep
   m_i=(2\pi)^{f/2}(\det H_{f,i})^{-1/2}\int_{\R^d}e^{-q_i(x)}\dd x<\infty.
  \]
  The partition function satisfies $Z_{\varepsilon,V}\sim\varepsilon^{f/2+d/4}\sum_im_ie^{-V(i)}$, the zero-noise Gibbs measure $\mu_{\varepsilon,V}$ concentrates on the vertices with weights proportional to $m_i e^{-V(i)}$, and under $\mu_{\varepsilon,V}$ the scaled energy defect $U/\varepsilon$ converges in law to $\operatorname{Gamma}(f/2+d/4,1)$.
- \item For every family of plateau sets (Appendix~\ref{app:poincare}) and every fixed $\delta\in(0,\delta_1]$, $\varepsilon^{-(N+1)/2}\mathcal C_{\varepsilon,V}^\delta(a)$ converges to $\sum_{e=ij}g_{e,\delta,V}(a_i-a_j)^2$, with $L=L_e$, the length of $e$, and $w_e(s)=(2\pi)^{(N-1)/2}/\sqrt{\det H_\perp(s)}$ in \eqref{eq:conductances}, and the sequential limit $\delta\downarrow0$ replaces $g_{e,\delta,V}$ by the finite positive full-arc conductance $g_{e,V}$. For the capacitary starting law $\nu_{A,B}$ of Theorem~\ref{thm:time}, $\varepsilon^{(d+2)/4}\mathbb E_{\nu_{A,B}}\tau_B$ converges to $m_i e^{-V(i)}/\sum_{e\ni i}g_{e,\delta,V}$, and then to $m_i e^{-V(i)}/\sum_{e\ni i}g_{e,V}$ as $\delta\downarrow0$.
+ \item For every family of plateau sets (Appendix~\ref{app:poincare}) and every fixed $\delta\in(0,\delta_1]$, $\varepsilon^{-(N+1)/2}\mathcal C_{\varepsilon,V}^\delta(a)$ converges to $\sum_{e=ij}g_{e,\delta,V}(a_i-a_j)^2$, with $L=L_e$, the length of $e$, and $w_e(s)=(2\pi)^{(N-1)/2}/\sqrt{\det H_\perp(s)}$ in \eqref{eq:conductances}, and the sequential limit $\delta\downarrow0$ replaces $g_{e,\delta,V}$ by the finite positive full-arc conductance $g_{e,V}$. For the capacitary starting law $\nu_{A,B}$ of Theorem~\ref{thm:time}, $\varepsilon^{(d+2)/4}\mathbb E_{\nu_{A,B}}T_B$ converges to $m_i e^{-V(i)}/\sum_{e\ni i}g_{e,\delta,V}$, and then to $m_i e^{-V(i)}/\sum_{e\ni i}g_{e,V}$ as $\delta\downarrow0$.
  \item \emph{Markov-chain limit.} Let $\widetilde A_i^\delta$, $\iota_\delta$, $\pi$ and $Q$ be defined as in Section~\ref{sec:poincare}, with the vertex set $\mathcal I$ in place of the six binary states, the local coordinates $(x,y)\in\R^d\times\R^f$ at each vertex, $\widetilde m_i=m_ie^{-V(i)}$ with the $m_i$ of item~1, and the conductances of item~2; let $\delta_0$ be the constant of Theorem~\ref{thm:poincare}. Fix $\lambda>0$, $\delta\in(0,\delta_0]$ and $\mathsf v\in\R^{\mathcal I}$, put $\mathsf v_\delta=\mathsf v_{\iota_\delta}$, $L_\varepsilon=\varepsilon^{-(d+2)/4}L_{\varepsilon,V}$, $f_{\varepsilon,\delta}=(\lambda-L_\varepsilon)^{-1}\mathsf v_\delta$ and $a=(\lambda-Q)^{-1}\mathsf v$. Then
 \begin{equation}\label{eq:general-resolvent}
   \lim_{\varepsilon\downarrow0}\bigl\|f_{\varepsilon,\delta}-a_{\iota_\delta}\bigr\|_{L^2(\mu_{\varepsilon,V})}=0 ,
@@ -1231,7 +1247,7 @@ The last term tends to $0$ by Step~8, and the first is small for large $M$ by un
 On the flat torus $(\R/2\pi\Z)^3$ let $U(x)=\sum_{i<j}\sin^2x_i\sin^2x_j$ and $V=0$. The zero set $\M$ is the cube graph on the eight points of $\{0,\pi\}^3$ with every edge doubled, and the hypotheses of Theorem~\ref{thm:general} hold with $N=d=3$ and $f=0$. As $\varepsilon\downarrow0$:
 \begin{enumerate}
  \item $Z_{\varepsilon,0}\sim4\,\Gamma(\tfrac14)^3\,\varepsilon^{3/4}$, the Gibbs measure converges to the uniform law on the eight vertices, and $U/\varepsilon$ converges in law to $\operatorname{Gamma}(3/4,1)$;
- \item every full arc has conductance $g_e=2$, and for $A$, $B$ and $\nu_{A,B}$ as in Section~\ref{sec:times}, $\varepsilon^{5/4}\mathbb E_{\nu_{A,B}}\tau_B$ converges to a limit that tends to $\Gamma(\tfrac14)^3/24$ as $\delta\downarrow0$;
+ \item every full arc has conductance $g_e=2$, and for $A$, $B$ and $\nu_{A,B}$ as in Section~\ref{sec:times}, $\varepsilon^{5/4}\mathbb E_{\nu_{A,B}}T_B$ converges to a limit that tends to $\Gamma(\tfrac14)^3/24$ as $\delta\downarrow0$;
  \item the valley index on the timescale $\varepsilon^{-5/4}$ converges, in the sense of Theorem~\ref{thm:general}(3), to the chain with generator $Q=8\,\Gamma(\tfrac14)^{-3}\Delta$, where $(\Delta a)_i=\sum_{j\sim i}(a_j-a_i)$ is the Laplacian of the cube; the nonzero eigenvalues of $-Q$ are $16$, $32$ and $48$ times $\Gamma(\tfrac14)^{-3}$, with multiplicities $3$, $3$ and $1$.
 \end{enumerate}
 \end{proposition}
