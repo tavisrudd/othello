@@ -133,10 +133,32 @@ What the closeout found:
 |--------------------------------------------------------------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------|
 | Second binary class                                                                  | Settled                | f_orth ≡ f_ar + R mod B (§3)                                                                                      |
 | Is R itself (word zero) realized by an F₂[ε]-model?                                  | Open                   | Construct a quadratic form over F₂[ε] with non-reduced nucleus behaviour, or show R needs Baer sum; C1447 stage 3 |
-| Z_TI has H¹ = 64 at q = 2 (62 beyond the models)                                     | Open                   | Is it a genuine non-embeddable first-order Klingenberg polar space or a missing intrinsic axiom? 64 = 2⁶ is suggestive. Needs a symmetry decomposition under Sp₆(2); C1447 stage 3 |
+| Z_TI has H¹ = 64 at q = 2 (62 beyond the models)                                     | Partly settled (§6a): excess = incidence image (56) + 6 | Is it a genuine non-embeddable first-order Klingenberg polar space or a missing intrinsic axiom? 64 = 2⁶ is suggestive. Needs a symmetry decomposition under Sp₆(2); C1447 stage 3 |
 | dim B = 294 (q = 2), 1799 (q = 3)                                                    | Open, cheap            | Expected 6·#points − dim ker Φ; identify ker Φ as a module (reviewer: height kernel 41 at q = 2, not 21)          |
 | Even-q prediction dim H¹ = 2 beyond q = 2                                            | Open                   | q = 4 needs a sparse or symmetry-reduced solver (232k unknowns)                                                   |
 | Group-cohomology bridge                                                              | Open                   | Restate by isogeny type and coefficient module; reviewer's dim H²(Sp₆(2), sp₆) ≥ 2 is consistent with the two models |
+
+## 6a. Structure of the plane-local excess at q = 2 (`code/ti_excess_q2.py`)
+
+For f ∈ Z_TI, the obstruction to being an embedded class is one bit per TI line:
+o_L(f) = G_L(u) + G_L(w) + G_L(u + w), with u and w in two different planes through L. The map
+o: Z_TI → F₂^{TI lines} has kernel Z_emb. Exact ranks (`results/ti_excess_q2.json`):
+
+| Space                                                                    | dim |
+|--------------------------------------------------------------------------|----:|
+| Z_TI                                                                     | 358 |
+| O = image of o (= dim Z_TI − dim Z_emb)                                  |  62 |
+| incidence image {L ↦ Σ_{v∈L} φ(v)} of point functions φ                  |  56 |
+| O + incidence image                                                      |  62 |
+| span of "L TI-singular for Q and Q anisotropic on L^⊥/L", over the 64 quadratic forms Q polarizing to ω |  21 |
+| O + that span                                                            |  63 |
+
+So O contains the full incidence image, with 6 more dimensions, the same count as V* and as the
+affine space of quadratic forms polarizing to ω. At q = 2, each class in Z_TI behaves like a point
+function plus a quadratic-form choice. That is a characteristic-2 signature again: on the residue
+PG(1, 2) of a line, a function that is not linear is a quadratic form. Whether these classes are
+realized by first-order Klingenberg polar spaces that cannot be embedded stays open. It is not
+needed for the embedded theorem.
 
 ## 7. Reproducibility
 
@@ -147,6 +169,8 @@ What the closeout found:
 | results/formcarry_q2.json           | 3c5319c007af3a66b21207d778ea6507dc6db12d1ad24d013778464a1c434049   |
 | results/formcarry_q2_classes.json   | a0328a82b08c0f8985fe91280c7c0cd61dec8734a828d48b2aa3e2c12ad1e736   |
 | results/formcarry_q3_emb.json       | cfc487ae6ebe61ae522cc4291c0b67ad48b5e27345717914d36bb898f8fcaefc   |
+| code/ti_excess_q2.py                | 4566c8351fbac4d771f8ad14b2469c09605b587aba8e9aa68cce28430ff49343   |
+| results/ti_excess_q2.json           | 482b21a806dab9ca29f397bbd0a8ac64f3f23e0f2f9de40fcf1fed9af9912d3a   |
 
 Replay (from `notes/C1447`, prefix `uv run --no-project --with python-flint==0.9.0 --with numpy python -I`):
 `code/formcarry_h1.py 2`, `code/formcarry_q2_classes.py`, and
