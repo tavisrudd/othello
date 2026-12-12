@@ -1,6 +1,6 @@
 # Editorial charter — A K3 period for the density of sample skewness at zero
 
-**Proposed** · `skewness-k3` · C1445 · Tavis Rudd · 11 December 2026
+**Approved scope for the first preprint** · `skewness-k3` · C1445 · Tavis Rudd · 11 December 2026
 
 Research snapshot `237d4be1bee2fff23fdf61474b8a9ed8d66ac740` · Private brief before drafting
 
@@ -41,6 +41,6 @@ Use the positive fourth root. This is the unadjusted signed statistic. Zero is a
 
 ## Decisions and review
 
-The audience, scope, title and optional corollary await Tavis’s approval under the supplied workflow. The author may prefer a statistics-led note if a broader distribution result emerges. The current balance of technical work favors the period audience. See `editorial-evidence.md` for four calibration reads and the evidence inventory. The charter is separate from those comparisons.
+Tavis approved the focused period preprint on 11 December. Defer the optional switching corollary to revisions. The preparation notes below describe the pre-drafting baseline. See `2026-12-11-first-preprint.md` for the completed manuscript and reviews. The author may prefer a statistics-led note if a broader distribution result emerges. The current balance of technical work favors the period audience. See `editorial-evidence.md` for four calibration reads and the evidence inventory. The charter is separate from those comparisons.
 
 No manuscript, abstract, README, rendered article or approved paper ledger exists. The earlier section checks and certificate replay concern the research notes. A fresh end-to-end review and an original-source priority audit remain open. After approval and a frozen draft, have independent cold mathematical and literary readers infer the question, audience, mechanism, result and limits before showing them this charter. Record mismatches privately, adjudicate them, and recheck the revised draft and evidence. Revisit the charter if the proof, claims or intended venue materially change.

@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1445
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a standalone short paper card and an audience-calibrated editorial brief from C1439 using 01-editorial-guidance-workflow.zip. Include a visual explanation.
 :CREATED_BY: gpt-6.3-astra-high
 :SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :ID: org:01a2682d-4680-75ac-a561-b82eadd0a882
 :ADDED: [2026-12-11 Fri 19:55]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-11 Fri 20:21]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 #+title: C1445 — skewness-k3 — short paper on the exact density at zero for six normal observations
 #+date: 2026-12-11
@@ -20,9 +25,9 @@
 :ADDED: [2026-12-11 Fri 19:55]
 :END:
 
-Tavis requested a short standalone paper and a proposed editorial charter. The research comes from C1439. Primary readers proposed here are arithmetic geometers working on periods and special values. Give small-sample statisticians a self-contained entry through the exact statistic and its local density.
+Tavis requested a short standalone paper and a proposed editorial charter. The research comes from C1439. Primary readers are arithmetic geometers working on periods and special values. Give small-sample statisticians a self-contained entry through the exact statistic and its local density.
 
-The [[file:editorial-brief.md][proposed editorial charter]] and [[file:editorial-evidence.md][reader calibration and research inputs]] are private. No author decision is recorded yet.
+The [[file:editorial-brief.md][editorial charter]] and [[file:editorial-evidence.md][reader calibration and research inputs]] are private. Tavis approved the focused period preprint, deferring the switching application to revision. See [[file:2026-12-11-first-preprint.md][version, review and export record]].
 
 Start at [[file:../C1439/2026-12-11-c1439-skewness-bound.md][the theorem and interval certificate]]. Freeze the research inputs at =237d4be1bee2fff23fdf61474b8a9ed8d66ac740=. The dependency order is [[file:../C1439/2026-12-11-c1439-conference-segre.md][sphere and quartic]], [[file:../C1439/2026-12-11-c1439-skewness-period.md][absolute period]], [[file:../C1439/2026-12-11-c1439-skewness-cycle.md][cycle and CM normalization]], [[file:../C1439/2026-12-11-c1439-skewness-odd-primes.md][odd valuations]], then the final bound. This card can proceed independently of the wider C1439 reconstruction programme.
 
@@ -32,15 +37,17 @@ Start at [[file:../C1439/2026-12-11-c1439-skewness-bound.md][the theorem and int
 :ADDED: [2026-12-11 Fri 19:55]
 :END:
 
-Private work under =notes/C1445/=. Read C1439 and the shared literature cache as needed. No edits to other papers or lanes. Proposed paper alias =skewness-k3=. Tavis owns approval of the audience, mathematical claims, scope and venue. The present request covers preparation, with manuscript work after charter approval.
+Scope covers =notes/C1445/=, =papers/skewness-k3/=, the two exporter registry entries and the matching summary and local copies per export conventions. Tavis owns public release and venue. No publication or DOI is recorded.
 
-The result to verify is the exact central ordinate of the continuous density of uncorrected skewness for six iid normal observations. The normalization of the real period and the elimination of the last scalar must both survive. The switching rate in =conference-noise-metastability= is an optional consequence. Exclude any claim to the entire distribution.
+The result to verify is the exact central ordinate of the continuous density of uncorrected skewness for six iid normal observations. The normalization of the real period and the elimination of the last scalar must both survive. The switching rate in =conference-noise-metastability= is reserved for a later revision. Exclude any claim to the entire distribution.
 
 * TODO skewness-k3 — short paper on the exact density at zero for six normal observations
 :PROPERTIES:
 :ID: org:01a2682d-4680-75ac-a561-b82b3957104f
 :ADDED: [2026-12-11 Fri 19:55]
 :END:
+
+Local v0.1.0 is tagged and verified. Items 2 and 3 are complete. Item 4 has two cold reports and an adjudicated revision. Pending author review, public metadata and the broader literature audit. No priority claim.
 
 1. Audit priority separately for the ordinate, the equivalent integral and the exact period normalization. Record search coverage and source depth under the repository literature conventions. Verify the original imported statements, including the discriminant and lattice convention.
 2. Obtain an independent end-to-end mathematical read of the pinned chain without the prior reviews. Trace every factor from the coarea formula through the two integral models to the analytic intervals. Replay the certificate and check correspondence with its estimates. Record unresolved issues with exact locations.
