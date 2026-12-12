@@ -1,0 +1,232 @@
+{
+  "alphabet": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "eta": [
+    "1/8",
+    "1",
+    "2"
+  ],
+  "first_width_gap": {
+    "budget": "4/3",
+    "product_optima": [
+      {
+        "D": 30,
+        "blocks": [
+          [
+            "1",
+            2
+          ],
+          [
+            "5/2",
+            4
+          ],
+          [
+            "4",
+            1
+          ]
+        ],
+        "error": "1",
+        "labels": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            6
+          ]
+        ],
+        "q0": 0,
+        "r_H": 15,
+        "r_T": 14
+      },
+      {
+        "D": 30,
+        "blocks": [
+          [
+            "3/2",
+            4
+          ],
+          [
+            "3",
+            2
+          ],
+          [
+            "4",
+            1
+          ]
+        ],
+        "error": "1",
+        "labels": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6
+          ]
+        ],
+        "q0": 0,
+        "r_H": 15,
+        "r_T": 14
+      }
+    ],
+    "product_optimal_labelled_partitions": 12,
+    "weights": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "width_optimum": {
+      "D": 32,
+      "blocks": [
+        [
+          "4/3",
+          3
+        ],
+        [
+          "8/3",
+          3
+        ],
+        [
+          "4",
+          1
+        ]
+      ],
+      "error": "4/3",
+      "labels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "q0": 4,
+      "r_H": 14,
+      "r_T": 13
+    }
+  },
+  "per_n": {
+    "4": {
+      "budgets": 174,
+      "dp_comparisons": 522,
+      "dp_exact_budget_hits": 279,
+      "dp_rounded_cost_ties": 183,
+      "dp_width_gaps": 3,
+      "equal_mean_merges": 213,
+      "inputs": 35,
+      "labelled_partitions": 525,
+      "noncontiguous_partitions": 245,
+      "positive_exact_budget_hits": 174,
+      "product_ties": 61,
+      "product_ties_with_width_variation": 6,
+      "strict_best_product_width_gaps": 0
+    },
+    "5": {
+      "budgets": 500,
+      "dp_comparisons": 1500,
+      "dp_exact_budget_hits": 534,
+      "dp_rounded_cost_ties": 618,
+      "dp_width_gaps": 9,
+      "equal_mean_merges": 1424,
+      "inputs": 56,
+      "labelled_partitions": 2912,
+      "noncontiguous_partitions": 2016,
+      "positive_exact_budget_hits": 366,
+      "product_ties": 206,
+      "product_ties_with_width_variation": 38,
+      "strict_best_product_width_gaps": 0
+    },
+    "6": {
+      "budgets": 1303,
+      "dp_comparisons": 3909,
+      "dp_exact_budget_hits": 954,
+      "dp_rounded_cost_ties": 1485,
+      "dp_width_gaps": 126,
+      "equal_mean_merges": 9622,
+      "inputs": 84,
+      "labelled_partitions": 17052,
+      "noncontiguous_partitions": 14364,
+      "positive_exact_budget_hits": 702,
+      "product_ties": 499,
+      "product_ties_with_width_variation": 57,
+      "strict_best_product_width_gaps": 0
+    },
+    "7": {
+      "budgets": 3256,
+      "dp_comparisons": 9768,
+      "dp_exact_budget_hits": 1564,
+      "dp_rounded_cost_ties": 3598,
+      "dp_width_gaps": 190,
+      "equal_mean_merges": 66076,
+      "inputs": 120,
+      "labelled_partitions": 105240,
+      "noncontiguous_partitions": 97560,
+      "positive_exact_budget_hits": 1204,
+      "product_ties": 1222,
+      "product_ties_with_width_variation": 201,
+      "strict_best_product_width_gaps": 1
+    }
+  },
+  "schema": 1,
+  "totals": {
+    "budgets": 5233,
+    "dp_comparisons": 15699,
+    "dp_exact_budget_hits": 3331,
+    "dp_rounded_cost_ties": 5884,
+    "dp_width_gaps": 328,
+    "equal_mean_merges": 77335,
+    "inputs": 295,
+    "labelled_partitions": 125729,
+    "noncontiguous_partitions": 114185,
+    "positive_exact_budget_hits": 2446,
+    "product_ties": 1988,
+    "product_ties_with_width_variation": 302,
+    "strict_best_product_width_gaps": 1
+  },
+  "worst_product_ratio": {
+    "case": {
+      "D": 36,
+      "budget": "2/3",
+      "eta": "1",
+      "minimum": 32,
+      "weights": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    "ratio": "9/8"
+  }
+}
