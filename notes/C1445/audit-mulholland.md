@@ -1,0 +1,57 @@
+# C1445 · Mulholland and the normal skewness law · 11 December 2026
+
+**0 full text reads.** Of three original papers, one partial (1965, p. 721), two abstract/metadata only (1970, 1977, complete published summaries). **1970 is the direct general comparator.** It explicitly treats functions on a hypersphere and an endpoint expansion with remainder bounds. **1977 claims the leading singular terms for skewness itself.** Give credit for that result even though its printed coefficients remain unchecked. One later partial read verifies a moment recursion across sample sizes. Fixed-size recursion, ODE and exact continuation remain **unresolved in the originals**. No priority verdict, graph inference or ledger change.
+
+## What can actually be compared
+
+Local working texts dated 11 December, read directly in notes/C1445. sampling-literature.md (full local note, especially A–C) and 2026-12-11-full-distribution.md (partial, §§1–5 through the minimality argument and §6 through §6.5). External read counts exclude these inputs. Letters below identify the access records.
+
+1. **M65 → M70.** M65 explicitly includes interior skewness singularities in its motivation. Its Theorem 1 gives a $C^N$ density for a $C^{N+1}$ submersion with compactly supported $C^N$ input density inside the coordinate domain. Theorem 2 allows finitely many critical points with nonsingular Hessians and extra local regularity. The available page stops at hypothesis (IV). Applied chartwise, the relevant dimension for $n$ normal observations is $n-2$, hence four at six. The regular-level assertion gives smoothness there. It does not by itself imply real analyticity. The unprojected statistic has translation and scale degeneracies, so applying the isolated-point hypotheses directly to raw observations would be unjustified.
+2. **M70 → M77.** M70's summary puts ratios of quadratic forms inside a general spherical theory. It separates a singular function from a smoother remainder, reports examples with zero remainder, and suggests moment information for approximating the remainder elsewhere. Its examples concern serial correlation. Its appendix treats an endpoint expansion with integral remainder and bounds. Thus both spherical localization and systematic endpoint expansion already have direct precedents. Neither the degree of smoothness left over, nor the available number of terms at an interior saddle, nor convergence follows from this summary. M77 mentions a previous method without identifying the paper in its summary. The link to M70 is a strong inference. M77 explicitly separates leading density singularities from moment-fitted corrections for the CDF calculations at sizes 4–12 and uses Gram–Charlier for 13–25. Approximation of the distribution does not imply approximation of the leading coefficients.
+3. **What to match in the originals.** The following is my normalization check from C1445 §§4, 6.2–6.4, **not a transcription of M77**. Use signed $t=m_3/m_2^{3/2}$ with divisor $n$. At $t_k=(n-2k)/\sqrt{k(n-k)}$ the positive and negative tangent dimensions are $k-1,n-k-1$. At six the Hessian has absolute eigenvalue $2c_k=18/\sqrt{k(6-k)}$ on the unit sphere. Including multiplicity and dividing by area gives $K_k=3\binom6k/(8c_k^2)$. With $x=t-t_k$ the singular parts of the density to leading order are
+
+   | $t_k$ | signature dimensions | multiplicity | leading term modulo regular terms |
+   |---|---|---|---|
+   | $4/\sqrt5$ | 0,4 | 6 | $5(-x)_+/36$ |
+   | $1/\sqrt2$ | 1,3 | 15 | $5x\log\lvert x\rvert/(9\pi)$ |
+   | $0$ | 2,2 | 20 | $-5(-x)_+/6$, equivalently $-5\lvert x\rvert/12$ |
+
+   Reflect for negative locations. At zero the jump in slope is twice the right slope. At the middle positive knot the lower limit of the radial primitive contributes $x\log|x|/2$ on either side, giving $15\pi/(Sc_2^2)=5/(9\pi)$ for $S=8\pi^2/3$. Matching that coefficient alone does not match the common finite part of the derivative. Generally §6.4 distinguishes one-sided powers of degree $(n-4)/2$ (left for odd $k$, right for even $k$ and odd $n$) and logarithms times that power for both even. Treat the whole leading classification as exposed to overlap. Check M70 for higher singular terms even if M77 only uses the first.
+4. **Exact moments.** M77's recurrence is stated to derive from G's density recursion. N (7) explicitly uses $\mu_{n,2s-2j}$ for $0\le j\le s$ to compute $\mu_{n+1,2s}$. My check from N (6) gives
+   \[
+   T_{n+1}=\sqrt{(n+1)/n}(1-z^2)^{3/2}T_n+
+   [3z(1-z^2)+(1-n)z^3]/\sqrt n,
+   \]
+   in law, with independent symmetric $z$, $z^2\sim\mathrm{Beta}(1/2,(n-1)/2)$. Choosing $2j$ shift factors and $i$ cubic factors gives $z^{2(j+i)}(1-z^2)^{3s-j-i}$, exactly the two rising-factorial indices of (7). In particular $j=0$ retains the same moment order at the smaller size. Iterating gives exact moments at six, but this is a different recurrence from C1445 (3), which uses only orders $m+2,m,m-2$ at six, or §6.5's fixed-size elimination with exceptional seeds. This checks the attribution's mathematical content independently of N's problematic blanket smoothness statement preceding (6).
+5. **Remaining test.** Look for a closed differential system at unchanged $n$ as in (1), or at six an equation equivalent to $(Ag')'+Bg=0$ for $g=f'$. For (4) distinguish even an arbitrary finite expansion from a convergent analytic correction determined by the system, with upper-contour phase $e^{i\pi(k-1)/2}$ and the same regular germ across the knot. At six the real correction vanishes at $k=2$ despite the logarithm, and starts at $-5h/6$ at $k=3$. No inspected passage supplies those constructions. The inaccessible bodies prevent excluding them, including any additional fixed-size formula.
+
+## Source and access ledger
+
+- **M70 · abstract/metadata only.** H. P. Mulholland, [On singularities of sampling distributions, in particular for ratios of quadratic forms](https://academic.oup.com/biomet/article-abstract/57/1/155/284499), published Biometrika 57(1), 155–174, April 1970. Oxford indexed Summary D, including its description of the appendix. No appendix text read. DOI 10.1093/biomet/57.1.155, JSTOR 10.2307/2334945.
+- **M77 · abstract/metadata only** for the original, **secondary only** for the actual recurrence via N §4 p. 7 (7), [7]. H. P. Mulholland, [On the null distribution of √b₁ for samples of size at most 25, with tables](https://academic.oup.com/biomet/article-abstract/64/2/401/384939), published Biometrika 64(2), 401–409, August 1977. Oxford indexed Summary B. DOI 10.1093/biomet/64.2.401, JSTOR 10.2307/2335708.
+- **M65 · partial.** H. P. Mulholland, [On the degree of smoothness and on singularities in distributions of statistical functions](https://doi.org/10.1017/S0305004100039074), published Cambridge Philosophical Society 61(3), 721–739, July 1965. Cambridge Core introduction extract and reference (4), plus [Freiburg indexed scan, PDF p. 26](https://home.mathematik.uni-freiburg.de/mildenberger/veranstaltungen/ss12/nash-williams.pdf#page=26), printed p. 721 §1 through Theorem 2 (IV), indexed text only, no image verification. The file ends there. Pages 722–739 not covered.
+- **N · partial.** Nakagawa, Hashiguchi & Ono, [Fourier cosine series preprint v2](https://arxiv.org/pdf/2103.11712v2), shared key arXiv:2103.11712, PDF SHA-256 rechecked 56e93baf83b952111c1752db9c8e06cc841c92e8a2c9731eedffcf6c447341f2. Extracted §4 definition p. 5, p. 7 (6)–(7) including layout, reference [7] in extracted bibliography. No journal version comparison.
+- **G · secondary only.** R. C. Geary, Biometrika 34 (1947), 68–97, published citation via M65 reference (4), density recurrence via N p. 7 (6) and attribution in M77 Summary. Original outside this check.
+
+## Retrieval and limits
+
+11 December 2026 Pacific. Web search, medium response, no date filter. Counts are returned citation markers with repeats, not unique works or an exhaustive screen. Selected titles, URLs and snippet text inspected for original pages, theorem statements or explicit reproductions of the singular coefficients or recurrence. J returned an explicit empty result. Initial A/B formatting failed, counts use successful repeats. A and M located the same scan, A also the Cambridge article. B and D supplied the summaries.
+
+```text
+A 18 "Mulholland" "smoothness" 1965 singularities skewness sample distribution pdf
+B 6 "Mulholland" "singular terms" skewness 1977 401 Biometrika pdf
+D 12 "Mulholland" "hypersphere" singularities 1970 Biometrika skewness pdf
+E 8 "Mulholland" "singularities" "skewness" leading terms of density hypersphere log sample 1977 singularities formula
+G 15 "On singularities of sampling distributions" "Mulholland" 1970 pdf "theorem" singular function
+H 16 "Mulholland (1970)" singularities "density" logarithmic quadratic forms theorem expansions
+I 11 "Mulholland (1977)" "singularities" skewness approximation terms sample b1 Geary 1977 density
+J 0 "On the null distribution" "Mulholland" 1977 "singular" samples site:jstor.org
+K 4 "On singularities of sampling distributions" "hypersphere" Mulholland "singular" filetype:pdf
+L 2 "On the null distribution" "Mulholland" "Geary" "singularities" filetype:pdf 401 skewness n
+M 9 "On the degree of smoothness" "Mulholland" "Theorem 2" singularities Hessian p(x) 722 statistical
+```
+
+- OpenAlex GET `https://api.openalex.org/works/https://doi.org/{DOI}` for the three primary DOIs above. Checked author ID and location landing/PDF URLs. M65, M70, M77 respectively 1, 2, 2 locations, all PDF fields null. Both Oxford direct web opens inaccessible, indexed summaries available. `https://www.jstor.org/stable/{2334945,2335708}` returned titles and tag-manager markup only. Shared litcache list filtered by `mulholland|smoothness and on singularities` (case insensitive), get misses for all five primary and alternate DOIs (M65 lowercase), hit N. No new PDF downloaded.
+- Author discovery GET `https://api.openalex.org/works?filter=author.id:A5110458112,to_publication_date:1977-12-31&select=title,doi,publication_year&per_page=100`. 61 records, 21 title hits on `smooth|singular|hyperspher|skew|sampling|sample|distribut` case insensitive. Checked those titles, years and DOIs for explicit sampling singularities, smoothness or the requested statistic, retained M65, M70, M77. Author disambiguation and title coverage unverified.
+- Crossref `/works?query.title=On%20the%20degree%20of%20smoothness%20and%20on%20singularities%20in%20distributions%20of%20statistical%20functions&rows=1&select=DOI,title,page` returned one exact title, M65. GET `/works/{DOI}` for each primary, reference field lengths 13, 0, 0 in chronological order. Spot check only, first three matches per record on `mulholland` case insensitive or literal `57.1.155` or `0039074`. M65 keys themselves match. No conclusion from reference metadata.
+- zbMATH Open `https://api.zbmath.org/v1/document/_search?search_string=` with URL-encoded `doi:10.1093/biomet/57.1.155` gave one title match 0193.48003, empty editorial contributions, direct web open of https://zbmath.org/3307989 inaccessible. `doi:10.1093/biomet/64.2.401`, `doi:10.1017/S0305004100039074`, `doi:10.1017/s0305004100039074`, `au:mulholland.hugh-p & ti:smoothness`, `au:mulholland.hugh-p & ti:null distribution` returned HTTP 404, treated as gaps. MathSciNet, Google Scholar and citation graphs not covered. Stopped at public indexed originals and the cached recurrence under the timebox.
