@@ -1,0 +1,101 @@
+#+title: C1015 · Adversarial erasures in both charts
+#+date: 2026-12-12
+
+Private extension of [[file:2026-12-12-punctured-cubes.org][the punctured-cube theorem]], revision f244f1179.
+All mathematical inputs here are elementary or proved there. No outside
+texts used or priority claim made in this deduction.
+
+* Theorem
+
+From F_q^× retain an arbitrary subset S of size M≥7q/8 for q=2^d≥8.
+For each of the two label coordinates t and 1/t, require concurrence
+of the secants of all surviving pairs in each nonzero translation
+direction. A labelled arc over any field meeting these tests is
+[1:σ(t):σ(t)²] up to projectivity for a field embedding σ. Each embedding
+works, giving exactly d labelled classes whenever one exists.
+The same conclusion holds with at most 8(M−1)−6d+12 pair occurrences,
+selected from the labels alone *after* S is known. Thus the number of
+individual secants required stays linear under arbitrary erasures,
+at the expense of using more directions. This is reconstruction of
+the labelled restriction. No incidence with an erased vertex is assumed.
+
+* Forcing characteristic two
+
+In any fixed partition into affine binary three-cubes one cube has at
+least seven survivors, by averaging. Choose seven, putting the excluded
+vertex at the local origin. Use the 9+3 test edges of the first chart
+of the punctured-cube argument for d=3 on these seven vertices. This
+forces characteristic two. Global translation directions restrict to
+the indicated local directions.
+
+* A linear set of tests for each dense chart
+
+Translate the surviving labels of this chart to a subset T containing
+0. The missing labels still number at most q/8. First, every function
+f:T→F_2 with f(0)=0 satisfying
+  f(x)+f(y)=f(x+y)       whenever x,y,x+y belong to T
+extends uniquely to an additive function on F_q. To define it at z,
+take f(x)+f(x+z) for any pair in T. For two choices x,y find w with
+w,w+z,w+x,w+y in T by the union bound. The triples involving w+x
+give f(w)+f(w+z)=f(x)+f(x+z), and likewise for y. The definition agrees
+on T. Additivity follows by taking w,w+z,w+z+z' in T. This works
+unchanged for values in any vector space of characteristic two.
+
+Consequently the binary matrix of nontrivial triple equations on the M−1
+variables has rank M−1−d. Select a row basis. For each x≠0 in T retain
+the root edge {0,x} in direction x. For each selected triple {x,y,z}
+with z=x+y retain *all three* opposite edges, {x,z} in direction y,
+{y,z} in direction x and {x,y} in direction z. Every variable occurs
+in some basis row. Indeed density gives a nontrivial triple containing
+it, so its column cannot vanish on a row basis. Thus each root edge
+has a disjoint partner. The characteristic tests already have at least
+three pairs in each of their directions.
+
+Each root centre C_x is off the arc and distinct from the others by the
+root star. Choose a root vector R and lift x to R+D_x with D_x along
+C_x, putting D_0=0. For a selected triple the two parent lines force
+the lift at z projectively to be R+D_x+D_y. The third opposite edge
+fixes the scale. Indeed C_z lies on the chord {x,y} and the root chord
+{0,z}. Those two chords meet at [D_x+D_y] in characteristic two.
+Thus D_z=D_x+D_y by uniqueness of the root lift. This uses independence
+of R,D_x,D_y from the arc. Each chart costs at most (M−1)+3(M−1−d).
+
+The row-basis equations imply all triple equations by binary linearity.
+Extend D uniquely as just proved. Undo the translation. We have affine
+additive lifts in each original chart. Their constants are nonzero since
+three surviving nonzero labels x,y,x+y exist by density and vanishing
+of the constant would make them collinear.
+
+* Recovering missing equations
+
+For the lifted charts U,V the function U(t)∧V(1/t) on F_q^× is zero
+on S, hence supported on at most q/8−1 arguments. The only possible
+character exponents modulo q−1 in its expansion are 0 or single cyclic
+runs of ones. Thus every coefficient strictly between q/4 and 3q/8
+vanishes. Indeed the most significant bit is zero, the next is one,
+the next is zero, and another lower bit is one. There are q/8−1
+consecutive missing exponents. If the function is supported at k>0
+arguments, take the first k of these coefficient equations. Fourier
+inversion gives a Vandermonde matrix on the distinct inverse arguments,
+times a nonsingular diagonal. Thus every value is zero. When q=8
+there are no erased arguments and the conclusion is immediate.
+
+The reciprocal lemma of the punctured-cube note now applies on the whole
+group. Its proof requires the two spans, independent origins (deduced
+there) and the exterior-product identities. Nonvanishing at the
+previously missing arguments follows from the resulting model.
+The additive extensions give the two poles over K, and two retained
+centres from each chart recover the nucleus. Normalize with any surviving
+label, say t₀, in place of 1. The coordinates are σ(t/t₀),σ(t/t₀)².
+These ratios generate the full field since a proper binary subfield has
+at most q/2 elements. Thus the embedding lands in K and is determined
+on the labels, and rescaling by σ(t₀) gives the claimed model.
+
+* Lower bound
+
+For these labels any universal test set must use at least M pair
+occurrences. Over the algebraic closure in characteristic two, if some
+label is used at most once it can move freely or along its unique chord,
+keeping centres fixed. Avoiding finitely many forbidden positions still
+gives infinitely many choices, inequivalent since four other labels form
+a fixed frame. This proves order-optimality in the pair count only.
