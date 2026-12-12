@@ -1,0 +1,146 @@
+#+title: C1015 · A conic from two punctured cubes
+#+date: 2026-12-12
+
+Private research note. Supersedes the sparse bounds in [[file:2026-12-12-two-charts.md][the one-deletion note]]
+(85829f42c). The proof here is self-contained. No external works read in full
+for this new deduction. See the [[file:2026-12-12-two-charts-geometry-audit.md][geometric comparison]] for context only.
+No priority or optimality assertion.
+
+* The smaller input
+
+Fix q = 2^d, d ≥ 3, and labels t in F_q^×. An arc means distinct points
+P_t in PG(2,K), K any field, with no three collinear. Use both coordinates
+x=t and x=1/t. In each choose any ordered binary basis. A direction a in
+that coordinate gives the matching of unordered pairs {x,x+a} with both
+ends nonzero, omitting a. A block asks only that its indicated secants
+concur. No locations of centres or other incidences are specified.
+
+*Theorem.* Use the d basis directions in each coordinate and the sum of
+the first two basis directions in the first. These 2d+1 blocks force,
+up to projectivity over K,
+  P_t = [1 : σ(t) : σ(t)^2]
+for a field embedding σ from F_q to K. Each embedding works, and gives a
+different labelled projective class. Thus there are d classes if K contains
+F_q, otherwise none. The same conclusion holds with just 4q−5−2d
+listed pairs, counted with their block occurrences, chosen as below.
+
+In the regular hyperoval model these are the points remaining after
+deleting the nucleus N and the two conic points at 0 and ∞. They determine
+a unique completion *with the full prescribed labelled incidences*.
+Unlabelled completions or arbitrary extra arc points are a different issue.
+
+* A punctured cube is enough
+
+Identify x with its support in the chosen basis. Root the cube at the full
+set. Describe each vertex by the set S of bits removed. Only S=all is
+absent. At a nonroot vertex keep the edges to the parents obtained by
+undoing the least and the greatest removal, once if these coincide.
+Each direction occurs at least d times (at depth one and at depth two).
+The number of selected edges is d+2(q−2−d) per chart.
+
+Let C_i be the centre of the selected edges of direction i. Each is off
+the arc by two disjoint edges. They are pairwise distinct by the root star.
+Choose a vector R at the root. At each neighbour choose the unique lift
+R+D_i differing from R by a vector along C_i. This is possible because
+the centre is distinct from both endpoints.
+
+Every retained vertex S has lift R+Σ_{i in S} D_i. Induct on depth.
+For an extremal pair i,j let T=S minus those two indices. The other
+three vertices T,T+i,T+j are known. Their lifts give an independent
+triple H,H+D_i,H+D_j. The two lines from T+i and T+j in directions
+j and i therefore meet at [H+D_i+D_j]. These are exactly the two required
+parent edges of S. This also proves all the untested parallel-edge
+concurrences. Returning to the original bit convention, lifts are
+A+Σ ε_i B_i, with B_i=−D_i. A is at this stage only a vector.
+
+Write a,b,c for the first three basis elements. For the extra direction
+a+b retain just the two diagonals of the face based at c with steps a,b
+and the chord {a,b}. If 2 is invertible the first two meet at
+[M+B_3], with M=A+(B_1+B_2)/2. Both M+B_3 and M are nonzero by
+independence of the respective endpoints. Concurrence puts M+B_3
+on the vector plane of the chord {a,b}. It already contains M. Thus
+it contains B_3 and the lift A+B_1+B_3, violating the arc condition.
+This proves characteristic two even in the seven-point case. We have
+two affine additive lifts. Neither constant can vanish, since the lifts
+at a,b,a+b would then be dependent.
+
+* The two invisible origins
+
+In an algebraic closure identify the labels with a copy of F_q. Write
+  U(t)=A+Σ B_i t^{2^i},     V(w)=E+Σ F_i w^{2^i}.
+Here the letters B_i now denote linearized coefficients, with indices
+in Z/d. The powers form a basis for scalar additive maps by degree and
+dimension. Both families span dimension three. On the multiplicative
+group U(t) ∧ V(1/t)=0. A nonzero difference 2^j−2^i modulo q−1 has
+a cyclic binary string consisting of one proper run of ones, starting at
+i and stopping before j. Thus the ordered pair is unique. Comparing
+characters gives
+  B_i ∧ E = B_{i+1} ∧ F_i,     A ∧ F_i = B_i ∧ F_{i+1},
+  B_j ∧ F_i = 0   for j outside {i−1,i,i+1}.
+All signs are in characteristic two.
+
+Crucially A and E cannot be proportional. Otherwise project to the
+two-dimensional quotient by their common line. Every projected B_j
+wedges to zero with every projected F_i for j ≠ i, including adjacent
+indices by the displayed equations. The same holds
+at equal indices. Indeed, if B_i projects nontrivially, the full
+equality B_i ∧ E = B_{i+1} ∧ F_i is nonzero and puts F_i in span(B_i,E).
+This is impossible since both projected lists span the quotient.
+
+Put H=span(A,E). Choose B_i outside H. The first identity puts nonzero
+F_i in span(B_i,E). It cannot be along E since the second identity
+would put B_i in H. Now the second identity puts F_i in span(A,B_i),
+so F_i is along B_i. The converse holds by interchanging the charts.
+The successor B_{i+1} is in span(B_i,E) with nonzero E coefficient,
+and F_{i+1} in span(B_i,A) with nonzero A coefficient. Neither can lie
+outside H, as then they would be proportional. Thus they lie along E,A
+respectively.
+
+At i−1 the identities give
+  B_{i−1} ∧ E = B_i ∧ F_{i−1},     A ∧ F_{i−1} = B_{i−1} ∧ F_i.
+Wedge with B_i to put the predecessors in span(B_i,E) and span(B_i,A)
+respectively. If either lies outside H, both are along B_i, impossible
+in the first equality. Inside H they are multiples of E and A, so the
+two equalities kill both. All remaining coefficients are multiples of B_i
+by nonadjacency. A nonzero one forces a nonzero successor along E or A,
+impossible since the successor is another remaining index or i−1.
+
+This leaves just U(t)=A+B_i t^{2^i}+B_{i+1} t^{2^{i+1}} in a basis.
+The proof includes d=3, with no nonadjacent indices.
+
+* Descent and completion
+
+In this basis the two chart origins are P_0=[1:0:0] and P_∞=[0:0:1].
+They are K-points by the cube construction. For any nonzero direction a
+the first centre is [0:1:σ(a)] in this model, by adding the two endpoint
+vectors, where σ(t)=t^{2^i}. In the second chart interchange the outer
+coordinates. The lines joining two different centres in each family
+intersect at N=[0:1:0], thus a K-point too. The labelled frame
+P_0,N,P_∞,P_1 now normalizes over K to the standard frame. Hence σ(t) is
+in K for all t. These reconstructions are intrinsic: changing the root
+lift rescales all lifts together. The frame gives distinct classes for
+distinct embeddings, and the Frobenius powers exhaust them. The displayed
+model realizes the specified blocks and every omitted reference incidence.
+
+To see uniqueness even among arbitrary completions to the full labelled
+incidences, the chord from P_a to the missing P_0 must pass through the
+centre for a. Two such lines determine P_0 in the recovered model, and
+the reciprocal version determines P_∞. Likewise for each translation
+centre its line to P_∞ must contain N, as must the corresponding line
+from a reciprocal centre to P_0. These lines are distinct.
+
+* Consequences for one deletion
+
+If just N was deleted, keep the full basis blocks and extra direction.
+The additional pairs {0,a} and their reciprocal analogues force the
+two poles as above. If just P_∞ was deleted, the first-family blocks
+include {0,a} and the reciprocal blocks include {0,N} in the original
+labels. Thus P_0 is fixed and N lies on the line joining P_0 to the
+reciprocal centres. Take one further reciprocal block after shifting
+the finite origin to any s ≠ 0. In the reference it contains {s,N}
+and the pairs {s+u,s+v} where 1/u+1/v=1/r for fixed r ≠ 0. The latter
+pairs have centre [1:s+r:s²], by direct substitution before applying σ.
+Two such chords exist and determine it. Its join to P_s locates N by
+intersection with the first line. This gives 2d+2 blocks for the second
+deletion type, over every field. Fractional linear substitutions on the
+conic act via the symmetric square fixing N, covering all conic deletions.
