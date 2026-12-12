@@ -7,8 +7,8 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={What Survives Stabilization?},pdfauthor={Tavis Rudd},
- pdfsubject={A visual guide to cubic threefolds, rationality and reconstruction},pdflang={en}}
+\hypersetup{pdftitle={Where does this fit in the recent literature?},pdfauthor={Tavis Rudd},
+ pdfsubject={A guide to recent work on rationality and reconstruction of cubic threefolds},pdflang={en}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
 \definecolor{red}{HTML}{AD3D28}
@@ -57,9 +57,9 @@
 \mono{VISUAL GUIDE / CUBIC THREEFOLDS}\par
 \vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}What survives\\stabilization?\par}
+{\sizeat{36}{40}Where does this\\fit in the recent\\literature?\par}
 \vspace{15pt}
-{\sizeat{15}{19}A guide to rationality and reconstruction\par}
+{\sizeat{15}{19}Cubic threefolds after one stabilization\par}
 \vspace{32pt}
 {\sizeat{13}{16}One-Stabilization Irrationality and\\Hodge Conservation for Fano Threefolds\par}
 \vspace{11pt}
@@ -87,7 +87,7 @@ Give a cubic one free variable. Can you still tell which cubic you started with?
 {A fractional power of $z$ changes when $z$ goes once around zero. What can a change of coordinates hide?}
 \begin{panel}
 \sub{The two exponents}{from the paper}
-In \caipaper, Jiaji Cai computes the fractional powers in formal solutions of the quantum connection. Compare the cubic's rank-two even block with that of a curve of positive genus.
+In \caipaper, \textbf{Jiaji Cai} computes the fractional powers in formal solutions of the quantum connection. Compare the cubic's rank-two even block with that of a curve of positive genus.
 \begin{fig}
 \foreach \x/\name in {3/{cubic threefold},9/{curve}}{
  \node at(\x,5.1){\name};
@@ -104,7 +104,7 @@ In \caipaper, Jiaji Cai computes the fractional powers in formal solutions of th
 \node at(3,.26){$z^{-1/6},\ z^{-5/6}$};
 \node at(9,.26){$z^{-1/2},\ z^{-1/2}$};
 \end{fig}
-\captionline{Each label gives the exponent $a$. The corresponding point is $e^{2\pi i a}$. The double dot records multiplicity two. See Cai, \S\S1 and 3, for the calculation and Theorem 1 for symplectic irrationality.}
+\captionline{Each label gives the exponent $a$. The corresponding point is $e^{2\pi i a}$. The double dot records multiplicity two. See \textbf{Cai}, \S\S1 and 3, for the calculation and Theorem 1 for symplectic irrationality.}
 \end{panel}\hfill
 \begin{panel}
 \sub{Try shifting by an integer}{visual proof}
@@ -120,7 +120,7 @@ Multiplying $z^a$ by $z^k$ shifts the exponent by $k$. Could integer shifts move
 \end{fig}
 \captionline{Each strip repeats after one unit. The dots sit at offsets $1/6$, $3/6$ and $5/6$ in every strip. No blue dot ever lines up with a red one.}
 \medskip
-This proves the mismatch of exponent classes. Cai uses a blowup comparison to turn that mismatch into an irrationality theorem for the cubic itself.
+This proves the mismatch of exponent classes. \textbf{Cai} uses a blowup comparison to turn that mismatch into an irrationality theorem for the cubic itself.
 \end{panel}
 \takeaway{One free variable raises the dimension. A surface can now enter the blowup calculation.}
 
@@ -130,19 +130,19 @@ This proves the mismatch of exponent classes. Cai uses a blowup comparison to tu
 \sub{Two routes through the blowup}{from the paper}
 The formal proof in the \paperlink{https://doi.org/10.5281/zenodo.22088961}{25 August deposit} (Theorem 1.1 and \S2) keeps independent parameters for the centre. The current proof counts whole rank-two blocks with distinct exponent classes.
 \begin{fig}
-\node at(6,5.03){Iritani's formal blowup decomposition};
+\node at(6,5.03){\textbf{Iritani}'s formal blowup decomposition};
 \draw[->,blue](5.26,4.65)--(2.9,3.82);
 \draw[->,gold](6.74,4.65)--(9.1,3.82);
 \node[blue]at(2.9,3.42){formal base change};
 \node[gold]at(9.1,3.42){analytic comparison};
 \node at(2.9,2.75){Rudd};
-\node at(9.1,2.75){Gong and Xu};
+\node at(9.1,2.75){\textbf{Gong} and \textbf{Xu}};
 \draw[->,blue](2.9,2.32)--(5.26,1.38);
 \draw[->,gold](9.1,2.32)--(6.74,1.38);
 \node at(6,.92){each count survives a blowup};
 \node at(6,.32){in dimension four};
 \end{fig}
-\captionline{\kind{illustration}\enspace The arrows omit the comparison proofs. The two counts are defined differently. See \S\S3--4 of the main paper and Theorem 3.6 and Corollary 3.7 of the independent September proof by Gong and Xu, \gongpaper.}
+\captionline{\kind{illustration}\enspace The arrows omit the comparison proofs. The two counts are defined differently. See \S\S3--4 of the main paper and Theorem 3.6 and Corollary 3.7 of the independent September proof by \textbf{Gong} and \textbf{Xu}, \gongpaper.}
 \end{panel}\hfill
 \begin{panel}
 \sub{Count along the chain}{local argument}
@@ -168,7 +168,7 @@ No sequence of these moves takes $2$ to $0$. The cubic stays irrational after on
 {A variety is stably rational if adjoining some number of independent variables makes its function field rational. How many are needed?}
 \begin{panel}
 \sub{Two explicit cubics}{local argument}
-Tschinkel and Zhang construct smooth cubics $X_1,X_3$ over $\Q$ and prove stable rationality in \tzpaper, \S5, Propositions 5.1 and 5.3 at $r=0$. Write $\ell$ for the least number of variables.
+\textbf{Tschinkel} and \textbf{Zhang} construct smooth cubics $X_1,X_3$ over $\Q$ and prove stable rationality in \tzpaper, \S5, Propositions 5.1 and 5.3 at $r=0$. Write $\ell$ for the least number of variables.
 \begin{fig}
 \node[blue]at(4,4.85){one-stabilization theorem};
 \draw[blue,thick,->](.9,3.95)--(6.1,3.95)node[midway,above]{$\ell\ge 2$};
@@ -224,9 +224,9 @@ Compare smooth complex cubic threefolds $X,Y$. Write $J$ for the intermediate Ja
 \draw[gold,->](9.15,2.26)--(6.7,1.17);
 \node at(6,.7){$J(X)$ and $J(Y)$ are isogenous};
 \end{fig}
-\captionline{Left, Theorem 1.3 of the main paper applies to every such pair. Right, Voisin requires that $X$ have no cohomological decomposition of the diagonal for the first arrow. For the second, take $J(X)$ simple. Both Jacobians have dimension five.}
+\captionline{Left, Theorem 1.3 of the main paper applies to every such pair. Right, \textbf{Voisin} requires that $X$ have no cohomological decomposition of the diagonal for the first arrow. For the second, take $J(X)$ simple. Both Jacobians have dimension five.}
 \medskip
-In \voisinpaper, Proposition 1.6 and Theorem 1.3(a), Voisin obtains $X\cong Y$ for very general $X$ in the full moduli space and any such stably birational $Y$.
+In \voisinpaper, Proposition 1.6 and Theorem 1.3(a), \textbf{Voisin} obtains $X\cong Y$ for very general $X$ in the full moduli space and any such stably birational $Y$.
 \end{panel}\hfill
 \begin{panel}
 \sub{Seven directions, nine parameters}{local argument}

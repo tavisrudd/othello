@@ -1,4 +1,4 @@
-#+title: What survives stabilization? · Literature comparison guide
+#+title: Where does this fit in the recent literature? · Literature comparison guide
 #+date: 2026-12-12
 
 * Purpose and scope
