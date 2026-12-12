@@ -35,7 +35,7 @@ To verify, differentiate using a closed contour around $u_2,u_3$ in a small para
 \[
  d_u\left[\frac{(5/18)u^4-(7/6)u^2+(2s/9)u+2/3}{Q^{3/2}}\right].
 \]
-Indeed the numerator over $Q^{5/2}$ is $3(1-s^2)+2sQ-5Q^2/36$. The contour period of the exact differential is zero. As $s\uparrow1$, $u_1\to-2,\ u_2,u_3\to1$ and $I\to\pi/\sqrt3$ by mapping the shrinking interval affinely to $[0,1]$ and using the arcsine integral. The bounded solution is unique since the indicial root zero is repeated and reduction of order gives the logarithmic solution. Thus
+Indeed the numerator over $Q^{5/2}$ is $3(1-s^2)+2sQ-5Q^2/36$. The contour encloses two simple roots, so the square root returns to the same branch and the contour period of the exact differential is zero. As $s\uparrow1$, $u_1\to-2,\ u_2,u_3\to1$ and $I\to\pi/\sqrt3$ by mapping the shrinking interval affinely to $[0,1]$ and using the arcsine integral. The bounded solution is unique since the indicial root zero is repeated and reduction of order gives the logarithmic solution. Thus
 \[
  I(s)=\frac\pi{\sqrt3}\ {}_2F_1(1/6,5/6;1;(1-s)/2).
 \]
@@ -53,7 +53,7 @@ $\Omega'=dt\wedge dx/y$ is holomorphic, as follows from Weierstrass adjunction, 
 
 Take the closure of the compact ovals over $0<t<b,\ t\ne a$ and orient by $\Omega'$. It determines an integral two-cycle after capping on the resolution. Here are details of the capping. In the singular Weierstrass model the oval shrinks to a single node at each endpoint, since $s=1$ there. At $a$ the two smaller roots coincide. Away from that node the two sides limit to the same smooth real sheet with consistent orientation. This follows also from the inequality selecting the interval between the two larger roots, which is locally automatic at every smooth point of the limiting oval on the real surface. In particular the largest simple root is an ordinary turning point and creates no boundary. The family is bounded in the affine chart.
 
-On the resolution the closure of its lift is compact semialgebraic. Triangulating compatibly with the exceptional sets gives an integral relative two-cycle with boundary supported on the exceptional curves over those three nodes. Each such set is a chain of complex projective lines resolving a singularity of type $A_{m-1}$ for $I_m$. Its integral first homology is zero. Cap the boundary inside these chains to form $\Gamma$. They contribute zero to the integral of a holomorphic two-form. The logarithm at the saddle is integrable. Consequently
+On the resolution the closure of its lift is compact semialgebraic. Triangulating compatibly with the exceptional sets gives an integral relative two-cycle with boundary supported on the exceptional curves over those three nodes. Each such set is a chain of complex projective lines resolving a singularity of type $A_{m-1}$ for $I_m$. Its integral first homology is zero. Cap the boundary with integral chains in the complex exceptional curves to form $\Gamma$. They contribute zero to the integral of a holomorphic two-form. The logarithm at the saddle is integrable. Consequently
 \[
  \boxed{\int_\Gamma\Omega'=\int_0^b\oint_{\gamma_t}\frac{dx}{y}\,dt
              =\frac{2\pi}5 d
@@ -82,7 +82,7 @@ The answer is
 Here is a local calculation to distinguish the four candidates. For each of $p=3,5$, work over $\mathbf Z_p$. The section class orthogonally projected away from $L$ has square $-1/15$. Its multiple by 15 lies in the algebraic lattice locally, since the $p$-primary discriminant group of $L$ is killed by $p$. Thus locally the algebraic lattice contains
 $L\oplus\langle-15\rangle$ with index $p$. The index also follows immediately by the determinants.
 
-On the three-dimensional elementary $p$-part record the bilinear form by multiplying its values by $p$ and reducing modulo $p$. The added generator has square $-15/p$ in this convention. At three the other two generators come from $A_5(-1),A_2(-1)$ and have squares $-10,-2$ respectively. At five they come from the two $A_4(-1)$ factors with squares $-4,-4$. These numbers follow from the first fundamental weight of $A_m$ of norm $m/(m+1)$, doubled for the order-three vector in $A_5$. Passing to the overlattice removes a hyperbolic plane, since it replaces the discriminant space by the perpendicular to an isotropic line modulo that line. Its one-dimensional determinant class is therefore minus the original determinant. Unimodularity of K3 cohomology reverses the discriminant form on the primitive orthogonal complement, so the transcendental line has square class equal to the original determinant at each prime. These classes are
+On the three-dimensional elementary $p$-part record the bilinear form by multiplying its values by $p$ and reducing modulo $p$. For the new rank-one summand with basis $e$ of square $-15$, the discriminant generator $e/p$ has square $-15/p$ in this convention. At three the other two generators come from $A_5(-1),A_2(-1)$ and have squares $-10,-2$ respectively. At five they come from the two $A_4(-1)$ factors with squares $-4,-4$. These numbers follow from the first fundamental weight of $A_m$ of norm $m/(m+1)$, doubled for the order-three vector in $A_5$. Passing to the overlattice removes a hyperbolic plane, since it replaces the discriminant space by the perpendicular to an isotropic line modulo that line. Its one-dimensional determinant class is therefore minus the original determinant. Unimodularity of K3 cohomology reverses the discriminant form on the primitive orthogonal complement, so the transcendental line has square class equal to the original determinant at each prime. These classes are
 \[
  (-10)(-2)(-5)=-100\pmod3,\qquad
  (-4)(-4)(-3)=-48\pmod5 ,
@@ -93,7 +93,7 @@ An even binary lattice of determinant 120 has even off-diagonal entry. Write its
 
 ## 5. Mystery ledger and relation to the earlier surface
 
-The rank and lattice are settled in the argument above, with the determinant and local distinctions checked independently. The Euler characteristic check is $6+4+10+4=24$. The elliptic period and the real cap argument are new research steps pending independent review. The published surface $S$ in `skewness-k3` has $T(S)=\operatorname{diag}(6,20)$, so this is a different complex K3 surface with the same CM field. There is an index-three embedding
+The rank and lattice are settled in the argument above, with the determinant and local distinctions checked independently. The Euler characteristic check is $6+4+10+4=24$. A separate cold read checked the exact differential, real cap argument and discriminant calculation. It recommended minor clarifications, incorporated above. That read took the Gauss identity and the earlier absolute normalization as inputs. The published surface $S$ in `skewness-k3` has $T(S)=\operatorname{diag}(6,20)$, so this is a different complex K3 surface with the same CM field. There is an index-three embedding
 \[
  T(S')(3)=\operatorname{diag}(6,180)\ \subset
  T(S)=\operatorname{diag}(6,20)
