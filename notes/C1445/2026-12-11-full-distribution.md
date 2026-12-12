@@ -9,7 +9,7 @@ Take independent observations from a common nondegenerate normal law. Let $T=m_3
  a=1/\sqrt2,\qquad b=4/\sqrt5,\qquad
  A=t(t^2-a^2)(t^2-b^2),\qquad B=(35t^3-40t)/9.
 \]
-The following statements are working theorems. They require no numerical fitting. Priority is separate.
+The main reconstruction theorem is in Section 6. It starts at the maximum and determines the sampling law for every $n\ge3$ by a fixed-size system, including the exact real corrections across all internal singularities. Sections 1–5 give the particularly small six-sample equation. Section 7 identifies a Shimura equation at five. The following statements are working theorems. They require no numerical fitting. Priority is separate.
 
 1. The continuous even density is supported on $[-b,b]$. On the **whole line in distributions**, $g=f'$ satisfies
 \[
@@ -28,7 +28,7 @@ For $0\le t\le b$ the exact density and distribution function are
  \boxed{ f(t)=\int_t^b H(s)\,ds,\qquad
  \Pr(T\le t)=1-\int_t^b(s-t)H(s)\,ds .}
 \]
-Use evenness for the density, reflection for the CDF and constant CDF tails. The integrals split at $a$ if necessary. Both analytic solutions are fixed by their normalization alone. Section 5 gives convergent series and the connection at the middle singularity.
+Use evenness for the density, reflection for the CDF and constant CDF tails. The integrals split at $a$ if necessary. Both analytic solutions are fixed by their normalization alone. Section 5 gives the connection at the middle singularity and a single real Gauss hypergeometric formula for $H$ in (8).
 3. The complete list of finite singularities of the density is $0,\pm a,\pm b$. The slopes on the positive side at $0$ and from the interior at $b$ are $-5/12$ and $-5/36$. At $a$ we have
 \[
  g(a+x)=\frac{5}{9\pi}\log|x|+C+O(|x|\log(1/|x|)).
@@ -161,7 +161,7 @@ Thus the two are real parts of a single continued complex solution with the same
 \[
  C=-\frac5{36}\frac{[U_b,V_a]}{A'(a)} .
 \]
-The same value is $-5[U_0,V_a]/(12A'(a))$ on the left. The Wronskians are constant and $[U_a,V_a]=A'(a)$. In particular the regular parts do not require an undetermined global matching parameter. Merely solving the distributional equation would not by itself justify equality of the two finite parts, since a jump in $g$ is invisible to multiplication of its derivative by $A$ at $a$.
+The same value is $-5[U_0,V_a]/(12A'(a))$ on the left. The Wronskians are constant and $[U_a,V_a]=A'(a)$. In particular the regular parts do not require an undetermined global matching parameter. Merely solving the distributional equation locally would not by itself justify equality of the two finite parts, since a jump in $g$ is invisible to multiplication of its derivative by $A$ at $a$.
 
 The equations and the regular-singular expansions give analyticity everywhere else in the support. For a check at zero the recurrence gives $U_0(t)=1+25t^2/36+O(t^4)$, hence
 \[
@@ -170,6 +170,58 @@ The equations and the regular-singular expansions give analyticity everywhere el
 The leading coefficient of $L$ has no other finite zero. At infinity power behavior $g\sim t^\lambda$ has $\lambda=-5/3,-7/3$.
 
 For minimality, local continuation around $a$ adds a nonzero multiple of $U_a$ to $g$. Consequently $g'/g$ cannot be rational, since solutions of a rational first-order homogeneous equation have scalar monodromy. Thus $g,g'$ are independent over $\mathbf C(t)$. If $f$ satisfied an order-at-most-two homogeneous equation over this field, write $f=p g+q g'$ with rational coefficients. Comparing derivatives gives, on setting $q=A r$, $p=-A r'$ and $Lr=-1$. There is no such rational function. At a pole of order $k>0$ away from the roots of $A$, the second derivative term has a unique highest pole. At a simple root its combined leading coefficient is $k^2 A'$ times the leading Laurent coefficient. A polynomial of degree $m\ge0$ is impossible by the nonzero top coefficient $m(m+4)+35/9$ in degree $m+3$. This proves minimality separately on both intervals.
+
+### 5.1. One real hypergeometric formula on the whole positive support
+
+The two $U$'s are unnecessary in the final answer. Put $z=10t^2$ and use primes in this subsection for $z$ derivatives. Define
+\[
+\begin{aligned}
+ P&=z(z-5)(z-32),& N&=z^3(z-5)^2(z-32)^5,\\
+ F&=5z^3+40z^2-640z+2304,&
+ G&=(10z^2-200z+480)F-3PF',\\
+ v&=\tfrac12\left(1-\frac{G}{10F^{3/2}}\right).
+\end{aligned}
+\]
+On $0<t<b$ except $a$ we have
+\[
+ \boxed{H(t)=-f'(t)=\frac5{\sqrt3\,F(z)^{1/4}}
+ {}_2F_1\left(\tfrac16,\tfrac56;1;v(z)\right).} \tag{8}
+\]
+Every radical here is real positive, with the **signed** $G$ in the definition of $v$. The function is the ordinary Gauss series about zero. In particular $f$ decreases strictly over the entire positive support. Section 1 with (8) gives density and CDF by a single real quadrature, without complex continuation even internally.
+
+**Origin and direct proof.** The reciprocal of the degree-ten covering $H_{10}$ in [Vidūnas and Filipuk, p. 11](https://arxiv.org/pdf/1204.2730#page=11), after setting their argument to $3z/(z-32)$, suggests
+$4v(1-v)=-N/(4F^3)$. The signed lift matters because the covering passes through one. The proof below checks everything from polynomials. By multiplication
+\[
+ \begin{aligned}
+ G^2&=100F^3+25N,\qquad PN'= (10z^2-200z+480)N,\\
+ -36F(PF')'+45P(F')^2+(140z-1600)F^2&=125N/P.
+ \end{aligned}
+\]
+The first two identities give the suggested substitution and
+$Pv'=10\sqrt F\,v(1-v)$ by differentiation and cancellation. In the coordinate $z$ the equation is $(P g_z)' +(35z/36-100/9)g=0$. To see (8), take $Y$ solving
+\[
+ (v(1-v)Y_v)_v-\tfrac5{36}Y=0.
+\]
+For $W=Y(v(z))$ this becomes
+\[
+ W''+\left(P'/P-F'/(2F)\right)W'
+       +\frac{125N}{144F^2P^2}W=0.
+\]
+Substitution $W=F^{1/4}g$ and the last polynomial identity give exactly the required equation. The normalized analytic solution of the Gauss equation is the series in (8).
+
+On $[0,32]$, $F=5z^3+40(z-8)^2-256$ is positive by splitting at four. Since $N\le0$, we have $0\le v\le1$, with neither endpoint attained away from $0,5,32$. The values of $F$ there are $48^2,27^2,432^2$, and $v$ takes values $0,1,0$, respectively. Thus $v$ rises from zero to one, then falls to zero. The endpoint factors $5/12$ and $5/36$ in (8) follow at once. Uniqueness of the regular solution at each end proves the formula on both intervals. This also supplies an independent analytic matching check.
+
+**Exact finite part.** At the saddle $1-v=125(z-5)^2/432+O((z-5)^3)$. By [DLMF 15.8.10](https://dlmf.nist.gov/15.8.E10) with $m=0$, the Gauss series equals
+\[
+ \frac{-\log(1-v)+\log432}{2\pi}
+ +O\big((1-v)|\log(1-v)|\big).
+\]
+Indeed the denominator follows from reflection and
+$2\psi(1)-\psi(1/6)-\psi(5/6)=\log432$ by the [digamma multiplication formula](https://dlmf.nist.gov/5.5.E9) at two and three. Since $dz/dt=10\sqrt2$ at $a$, the common constant in Section 5 is
+\[
+ \boxed{C=\frac5{9\pi}\log\!\frac{25\sqrt{10}}{216}.}
+\]
+This fixes the full analytic-log germ using elementary constants. In particular the regular solutions at the two outer ends have known connection coefficients with the Frobenius basis at the interior saddle.
 
 ## 6. A reconstruction theorem for every sample size
 
@@ -222,7 +274,9 @@ At an interior critical value set $\alpha=(k-1)/2,\ \beta=(n-k-1)/2$ so that $\n
 \]
 Here $W(U,V)$ is the vector angular average including the volume Jacobian. It is analytic by termwise averaging a convergent power series, with $W(0,0)=E_k$. The permutation action identifies all these charts. For a local domain one may impose also $U=c_k|u|^2\le 2R$, an inactive cutoff for $|x|<R/2$ on the given range. Choose $R$ small enough that the product lies in the Morse chart.
 
-The rest $Y-I$ is analytic across $x=0$. Here are details avoiding any assumption about analytic partitions of unity. It is smooth by submersion on the compact remainder, including the transverse boundary $V=R$. Apply the divergence proof of (1) on that remainder against test functions supported near zero. Only the flux at $V=R$ occurs, with $U=R+x$ bounded away from zero. This is analytic in $x$ by integrating analytic densities on fixed angular spheres. Thus the remainder satisfies
+**Analytic remainder lemma.** The rest $Y-I$ is analytic across $x=0$.
+
+*Proof.* Here are details avoiding any assumption about analytic partitions of unity. It is smooth by submersion on the compact remainder, including the transverse boundary $V=R$. Apply the divergence proof of (1) on that remainder against test functions supported near zero. Only the flux at $V=R$ occurs, with $U=R+x$ bounded away from zero. This is the only inhomogeneous term and is analytic in $x$ by integrating analytic densities on fixed angular spheres. Thus the remainder satisfies
 \[
  xF'=P(x)F+q(x)
 \]
@@ -236,6 +290,8 @@ Continue (5) from $x>0$ through the upper half-plane with lower bound zero. For 
 This formula proves existence and normalization. No Morse coordinate series is required to compute $Z_k$.
 
 ### 6.3. Why the leading term determines the correction
+
+Existence comes first from the local integral above. Only now do we use the residue to prove uniqueness and remove the need for Morse coordinates in the algorithm.
 
 Write $P(h)=-h\mathcal R(t_k-h)=\sum_{j\ge0}P_j h^j$. Both the physical vector and the continuation solve the same homogeneous system on the left, so $h^\nu Z_k$ does too. This also holds at the maximum by the shell computation. Therefore $P_0 E_k=\nu E_k$. The rank bound implies the only possible eigenvalues are $\nu,0$ when $\nu\ne0$. When $\nu=0$ ($n=4$), the rank bound alone would not suffice. In this case $\ker\mathcal B(t_k)$ is the line spanned by $E_k$ and $\operatorname{im}P_0$ is contained in it. Thus $P_0^2=0$. For all $n\ge3$ and $m\ge1$, $(m+\nu)I-P_0$ is invertible, even at $n=3$ where $\nu=-1/2$. The convergent recursion is
 \[
@@ -255,9 +311,35 @@ The same calculation gives more than the jump. Write $x=t-t_k$ and let a regular
 | $k$ even, $n$ odd | $\mathbf1_{x>0}(-1)^{(n-k-1)/2} K x^\nu Z(-x)$ |
 | $k$ even, $n$ even | $\displaystyle (-1)^{k/2+\nu}\frac{K}{\pi}x^\nu\log|x|\, Z(-x)$ |
 
-For odd $k$, $\alpha$ is a positive integer. The integral (5) with fixed lower bound zero extends analytically, giving the first row. Reflection exchanges the roles of the two blocks and negates the odd symmetric functions. Under this reflection $Z_k(h)$ changes to the correspondingly signed $Z_{n-k}(-h)$ by uniqueness, giving the second row. For the third row subtract the displayed term from both real germs. Its jump is exactly (4), since $\log(-h+i0)=\log h+i\pi$. Continuation through the lower half-plane gives the conjugate equality. Thus the difference is single-valued on a punctured disk. It has at most polynomial growth by the simple-pole system (integrate first radially and then along a bounded angle). It has no pole since along the positive real radius (5) is bounded for $\nu>0$ and at worst logarithmic for $\nu=0$. The singularity is removable. For even $n$ this explains the alternating logarithms and derivative jumps, and for odd $n$ the alternating sides of the fractional powers. Restart each continuation from the actual real germ on the last interval.
+For odd $k$, $\alpha$ is a positive integer. The integral (5) with fixed lower bound zero extends analytically, giving the first row. Reflection exchanges the roles of the two blocks and negates the odd symmetric functions. Under this reflection $Z_k(h)$ changes to the correspondingly signed $Z_{n-k}(-h)$ by uniqueness, giving the second row. For the third row subtract the displayed term from both real germs. Its jump is exactly (4), since $\log(-h+i0)=\log h+i\pi$ makes the physical minus continued jump of $x^\nu\log|x|$ equal to $-i\pi(-1)^\nu h^\nu$. Continuation through the lower half-plane gives the conjugate equality. Thus the difference is single-valued on a punctured disk. It has at most polynomial growth by the simple-pole system (integrate first radially and then along a bounded angle). It has no pole since along the positive real radius (5) is bounded for $\nu>0$ and at worst logarithmic for $\nu=0$. The singularity is removable. For even $n$ this explains the alternating logarithms and derivative jumps, and for odd $n$ the alternating sides of the fractional powers. Restart each continuation from the actual real germ on the last interval.
 
 Checks in small dimensions are direct. At three, (1) becomes $((t^2-1/2)f)'=tf$ and the normalized solution is $1/(\pi\sqrt{1/2-t^2})$ in the support. At four, $K_2=1/2$ gives central term $-\log|t|/(2\pi)$ to leading order. At six $K_1=5/36,K_2=5/9,K_3=5/6$ recover all three constants of Section 4.
+
+### 6.5. Fixed-size moment recursion, including the exceptional indices
+
+There is another way to reconstruct the measure without crossing singularities. Put $\mu_j=E[T^j]$ and $H_j(m)=\langle Q_j,t^m\rangle$ for $m\ge0$, using compact support. From (2),
+\[
+\begin{aligned}
+ H_3(m)&=n\mu_{m+1}/3,\\
+ 12 H_4(m)&=n(n+3m)\mu_{m+1}
+          -\tfrac32 n(n-2)m\mu_{m-1},\\
+ 3(j+1)H_{j+1}(m)
+   &=j(n-2j+6+3m) H_j(m)\\
+   &\quad +m(m-1)(n-j+1)
+   \{(n-j+2) H_{j-2}(m-2)-3 H_{j-1}(m-2)\}
+       \qquad(4\le j\le n).
+\end{aligned}
+\]
+The convention for the $j=4$ term is
+$m(m-1)H_2(m-2)=nm\mu_{m-1}/2$ even when $m=1$, since it denotes pairing with $M_2'$. In other terms omit negative indices with zero multipliers. Here $H_{n+1}(m)=0$ and the coefficient of $\mu_{m+1}$ in its expansion is
+\[
+ \frac{n}{(n+1)3^{n-2}}\prod_{j=3}^n(n-2j+6+3m).
+\]
+All other moments are of lower order. For odd $m\ge1$ the coefficient is nonzero for every even $n$. For odd $n$ it vanishes precisely at odd $m\le(n-6)/3$. Thus the recurrence determines all even moments from the mass and finitely many specified seeds. These additional seeds, first needed at $n=9$, can always be computed by Gaussian pairings. Explicitly for $l\ge1$,
+\[
+ \mu_{2l}=\frac{n^l E[(\sum_i Y_i^3)^{2l}]}{\prod_{r=0}^{3l-1}(n-1+2r)}
+\]
+with the Gaussian $Y$ of Section 3. In particular this method uses only rational arithmetic at any fixed moment index. At six the shorter recurrence (3) is preferable.
 
 ## 7. Five observations give a symmetric square
 
@@ -291,6 +373,27 @@ Only this product has pure half-integral powers in the endpoint germ, and the co
 
 For the K3 interpretation and the primitive real period see `five-sample-geometry.md`. The explicit ordinary differential equation now fixes its absolute real solution by transport from the endpoint. An evaluation in CM Gamma constants would still require comparison of differentials. A rank-20 identification on its own does not supply that comparison.
 
+### 7.1. The discriminant-ten Shimura equation
+
+The differential equation also identifies the projective period coordinate. Put
+\[
+ w=9/(2t^2),\qquad D_0=w(w-2)(w-27).
+\]
+Here $w$ denotes a new base coordinate, unrelated to the homogenizing variable in the geometric model. The coefficient $P$ becomes $3(w-2)(w-27)/(8w^2)$. Writing $y(t)=Y(w)$ transforms (6) to
+\[
+ Y''+\frac{D_0'}{2D_0}Y'+\frac{3(10-w)}{16wD_0}Y=0.
+\]
+Indeed the first derivative coefficient is the logarithmic derivative in $w$ of $\sqrt{P}\,dw/dt$, and the constant term is $R/(P(dw/dt)^2)$. Putting $F=D_0^{1/4}Y$ gives
+\[
+ F''+\frac{3w^4-119w^3+3157w^2-7296w+10368}
+ {16w^2(w-2)^2(w-27)^2}F=0. \tag{7}
+\]
+For a direct check the reduced potential is the previous constant term minus $D_0''/(4D_0)$ plus $3(D_0')^2/(16D_0^2)$.
+
+This is the exact Schwarzian equation of $X^*_{10}(1)$ in [Yifan Yang, p. 24, display after (32)](https://arxiv.org/pdf/1110.6284#page=24). It agrees in its accessory parameter as well as its local exponents. The values $w=0,\infty,2,27$ are the points of CM discriminants $-3,-8,-20,-40$ respectively. Thus the center, positive endpoint and positive interior singularity give $-8,-20,-40$ in that order. The center has the field indicated by the Mukai surface. These are statements about the differential equation. They do not yet identify the integral lattices of two geometric variations.
+
+**Corollary.** The order three in Section 7 is minimal over $\mathbf C(t)$ on every interval in the support. Indeed the projective monodromy of the uniformizing equation is a cofinite Fuchsian group, since the ratio of a suitable pair of independent solutions is the inverse uniformizing coordinate. The rational substitution has degree two and is unramified away from the removed points, so the pulled-back projective image has finite index. The scalar gauge does not affect this image. Such a group is Zariski dense in $\mathrm{PSL}_2(\mathbf C)$ since a proper algebraic subgroup is finite or virtually solvable and a finite-area hyperbolic orbifold group is non-elementary. The symmetric square is irreducible, hence the continuations of any nonzero solution span all three dimensions. An equation of smaller order with rational coefficients cannot contain them, even after removing its extra singular points. All intervals in the interior have nonzero density by submersion on each regular fiber.
+
 ## 8. Independent checks and applications
 
 **A fourth moment off the differential equation.** For the Gaussian $Y$ of Section 3 write $P_{ij}=\delta_{ij}-1/6$ and $W=\sum_i Y_i^3$. Expanding $E W^4$ gives four labelled cubic vertices. Any internal Wick pairing contributes zero after summation, since $P_{ii}$ is constant and $\sum_i P_{ij}=0$. Opposite edge multiplicities must be equal, and the three multiplicities incident to the first vertex sum to three. The three types up to permutation are $(3,0,0),(2,1,0),(1,1,1)$ with total pairing counts $108,1944,1296$, by $(3!)^4/(a!b!c!)^2$ for each ordering. Their respective contractions are
@@ -319,7 +422,7 @@ Here $\lambda$ is the rate to each other state. The decay rate is $6\lambda$ and
 The extra-juice and Tao-style pass asked which inputs can be removed, which operator orders are forced, and whether six is a dimension accident.
 
 1. **Settled in this argument.** The distribution is fixed by geometry at the endpoints and crossings. The central Gamma normalization is unnecessary for the distribution algorithm. Conversely the algorithm evaluates the central height as a convergent period integral. It does not give an independent proof of the Gamma evaluation.
-2. **Settled in this argument.** The two cancellations at six give an order-two operator on the derivative. Logarithmic monodromy and the rational inhomogeneous equation exclude smaller orders. The five-sample order-three operator has a different explanation via the symmetric square. The degree and determinant arguments give an explicit order bound in every dimension.
-3. **Settled in this argument.** The real connection is a beta integral. It includes the terms that disappear if one simply continues the analytic branch. The rank-one residue argument includes the nilpotent case in dimension two of the sphere. Separate checks reproduced the six-sample calculation and tested both the connection and the resonance argument. These are research checks, with no full independent referee verification yet.
-4. **Open.** Minimal orders at general $n$, geometric identification of the six-sample second-order system, and an absolute CM evaluation at five. Neither the scalar ODE nor the symmetry argument identifies an elliptic family giving an integral comparison of differentials.
+2. **Settled in this argument.** The two cancellations at six give an order-two operator on the derivative. Logarithmic monodromy and the rational inhomogeneous equation exclude smaller orders. The five-sample order-three operator has a different explanation via the symmetric square. The discriminant-ten comparison gives irreducibility and minimal order three at five. The degree and determinant arguments give an explicit order bound in every dimension.
+3. **Settled in this argument.** The real connection is a beta integral. It includes the terms that disappear if one simply continues the analytic branch. The rank-one residue argument includes the nilpotent case in dimension two of the sphere. Separate checks reproduced the six-sample calculation and tested both the connection and the resonance argument. An independent cold read of the first assembled proof recommended minor revision and identified no blocking defect. Section 6.5 and the Shimura comparison were added subsequently. The external Gamma evaluation and the source of the switching formulas were outside that review.
+4. **Open.** Minimal orders at general $n$, integral geometric realization of the explicit six-sample hypergeometric pullback, and an absolute CM evaluation at five. Neither the scalar ODE nor the symmetry argument identifies an elliptic family giving an integral comparison of differentials.
 5. **Open priority.** See `sampling-literature.md`. An exact distribution by recursion in sample size already exists. The objects to compare are the fixed-size system, the scalar reductions, minimality and the full connection constants. The original historical sources and forward citations need checking before a novelty claim. No numerical experiments or generated evidence enter this report.

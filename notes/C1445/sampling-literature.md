@@ -82,3 +82,35 @@ Q38  18  "Lawford" exact distribution sample skewness preprint "skewness" geomet
 ```
 
 Supplement, same date. A further combined web search used `"skewness" "differential equation" sample skewness exact density normal samples Geary recurrence Mulholland differential equations b1` and `"sample skewness" "recurrence" exact moments distribution density skewness normal six Nakagawa Geary D-finite`. The opening excerpts led back to E and the [technical report for G](https://www.keisu.t.u-tokyo.ac.jp/data/2014/METR14-13.pdf#page=16) and a [Wiley secondary excerpt](https://catalogimages.wiley.com/images/db/pdf/0471743917.01.pdf#page=194) attributing spline formulas to Geary. Snippets only, no new mathematical input. Verify what is approximated in the original. The algebraic comparison for five was also checked in the [Brandhorst–Hashimoto published PDF](https://numdam.org/item/10.5802/ahl.88.pdf#page=15) via the web PDF index, search `70a`, §6.4 p. 799, table and Mukai model. Partial only. The real twist is essential for the statistical cycle.
+
+Final targeted follow-up, same date. Two combined web searches in English, medium responses, title and snippet checks, with these queries.
+
+```text
+"frequency distribution" Geary 1947 "all sizes" skewness b1 1947 pdf jstor 68 97 frequency distribution archive Biometrika R.C. Geary 34 exact solution
+"on the null distribution" "Mulholland" 1977 density exact skewness pdf singular terms pdf 401 equations
+"skewness" "Geary" "spline" 6 skewness Geary formulae splines samples derivative pdf
+"sample skewness" "holonomic" skewness P-recursive ODE standardized residuals Jarque-Bera normal distribution Lawford 2026 Picard-Fuchs
+"skewness" "elementary symmetric functions" Geary exact law moments normal skewness recursions differential equations on the sphere sample cube
+"sample skewness" spherical integration by parts moments recurrence standardized third moment linear recurrence orders even moments distribution normal 2026
+```
+
+Retained B, C and D above. [JSTOR issue](https://www.jstor.org/stable/i315411) confirmed pagination for B. The Oxford extract for C explicitly describes leading singular terms. Stopped after the historical originals remained at the metadata or summary level. Claims of a first exact distribution or first location of the singularities would be unjustified. The specific comparisons for the next audit are (1), (3), (4), Section 6.5 and the symmetric square (6).
+
+## Equation identification, 11 December
+
+Two further positive searches led directly to the substitutions in Sections 5.1 and 7.1. These are identifications with known equations. No claims about whether these equations have already been used on normal samples. Web search with medium responses except the two covering lookups (short). Queries were
+
+```text
+Shimura curve discriminant 10 Schwarzian "27" Elkies Heun equations "2" elliptic points 27/2 Yang X10* periods 2 2 2 3
+Shimura curve X10* differential equation 2 27 t=2 elliptic points Schwarzian Yang Shimura CM tables discriminant 10 accessory parameter
+"Herfurtner" "32" "5" Picard Fuchs 3 cusps "Heun" type II 5 32 differential equation elliptic surfaces 10
+"Heun" "32/5" "Herfurtner" elliptic surfaces accessory parameter 4 singular fibers II Heun equation signature 3 infinity
+"32/5" "Heun" 1/6 5/6 Picard Fuchs elliptic curves Belyi 5 32
+"P31" "32/5" "10" Vidunas Heun 10 H_ coverings 8 1 1 5 4 1 site:arxiv.org
+site:arxiv.org Classification coverings Vidunas Heun-to-hypergeometric reductions maier heun parameters 32/5 2013
+```
+
+- [Yang, Schwarzian differential equations and Hecke eigenforms on Shimura curves](https://arxiv.org/pdf/1110.6284#page=24), partial, abstract and indexed PDF pp. 23–24, search `discriminant 10`. The four CM values and the equation after (32) agree including the accessory parameter. The [Pacific Journal comparison](https://msp.org/pjm/2014/269-2/pjm-v269-n2-p14-s.pdf#page=13), Lemma 11(1), search `27`, independently lists the same values. The [2016 Heun paper](https://doi.org/10.1112/blms/bdw055) was a title and abstract lead only.
+- [Vidūnas and Filipuk, A classification of coverings yielding Heun-to-hypergeometric reductions](https://arxiv.org/pdf/1204.2730#page=11), partial, abstract and indexed PDF, searches `P31`, `32/5`, `degree 10`, `H1` and `H7`, pp. 3–4, 9 and 11, especially the displayed rational functions H7–H10. Retain H10 with widths 5,3,2. The polynomial substitution and real branch are verified directly in the research note.
+- NIST DLMF, partial. [15.8.10](https://dlmf.nist.gov/15.8.E10) and [5.5.9](https://dlmf.nist.gov/5.5.E9), checked the exact TeX formulas at the corresponding `.tex` URLs. The regularized hypergeometric function coincides with the ordinary one at lower parameter one.
+- Cache misses on arXiv:1110.6284 and arXiv:1204.2730. Web PDF text only, no local fetch. No full reads. Stopped after matching and checking the formulas.
