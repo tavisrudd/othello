@@ -1,0 +1,6 @@
+[    0.2s] q=3: points=364 pairs=21840 TI lines=3640
+[   11.2s] dim B = 1799, dim(B + F f_ar) = 1800
+[   13.4s] emb: 254800 rows
+[   26.1s] emb: projection (20100, 21840) built
+[  662.7s] emb: {'rows': 254800, 'rank_upper_bound': 20040, 'arith_in_Z': True, 'B_in_Z': True, 'projection_rows': 20100, 'projected_rank_lower_bound': 20040, 'H1_dim_upper_bound': 1, 'H1_certified_1': True}
+[  663.1s] derived-d checks: arith=True Phi_h=True

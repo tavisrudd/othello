@@ -116,6 +116,29 @@ the odd half and confirms it: H¹ = F₃·f_ar exactly. The card's original "dim
 4. Literature: the defining-characteristic H²(Sp_{2n}(q), adjoint) for small p, and Klingenberg
    polar spaces of rank ≥ 3 (only James 1995 is known).
 
+## 5a. Card gate status and the proof route for odd q
+
+The card's acceptance asked for a computed rank-3 table at q ∈ {2, 3} plus a proof sketch or a
+counterexample. Both the table and a counterexample are in hand. dim H¹ = 2 at q = 2 contradicts
+the card's "dimension 1 uniformly" headline, so the card's stop condition ("a counterexample
+(dimension > 1)") is met. The counterexample is explained by a second arithmetic model, not by a
+non-arithmetic thickening, so the rigidity idea survives in the revised form of §3.
+
+Proof route for odd q (successor work, not attempted here):
+
+1. Invariant step (analogue of Lemma P). Show that the Sp₆(q)-invariants of Z_emb/B are F_q·f_ar.
+   This is a finite computation for each q, and the C1444 Lemma P proof suggests a uniform
+   elementary argument through lifted root groups. Gap: the long-root and short-root subgroups of
+   Sp₆ need separate carry lemmas.
+2. Reduction to invariants (analogue of the PG perspectivity step). Show that every class in
+   Z_emb/B is invariant under a root subgroup, and then under all of Sp₆(q). Gap: the PG argument
+   uses a point outside a hyperplane, and a Lagrangian plane has no external point orthogonal to
+   all of it (reviewer). A candidate replacement is a transvection t_v fixing v^⊥ pointwise,
+   together with condition (★) on the lines of v^⊥.
+3. Rank induction from W(5, q) to W(2n−1, q) through point residues x^⊥/x ≅ W(2n−3, q). Gap:
+   rank 2 is not rigid (Hjelmslev quadrangles), so the induction must start at rank 3 and use
+   residues of rank ≥ 3 only.
+
 ## 6. Closeout (`ej` + `tt`) and mystery ledger
 
 What the closeout found:
@@ -169,6 +192,7 @@ needed for the embedded theorem.
 | results/formcarry_q2.json           | 3c5319c007af3a66b21207d778ea6507dc6db12d1ad24d013778464a1c434049   |
 | results/formcarry_q2_classes.json   | a0328a82b08c0f8985fe91280c7c0cd61dec8734a828d48b2aa3e2c12ad1e736   |
 | results/formcarry_q3_emb.json       | cfc487ae6ebe61ae522cc4291c0b67ad48b5e27345717914d36bb898f8fcaefc   |
+| results/formcarry_q3_emb_seed2.json | aba0ee2cee0d200165311f0022fbc1e821ea8ea8916213038431067acac5f5b4   |
 | code/ti_excess_q2.py                | 4566c8351fbac4d771f8ad14b2469c09605b587aba8e9aa68cce28430ff49343   |
 | results/ti_excess_q2.json           | 482b21a806dab9ca29f397bbd0a8ac64f3f23e0f2f9de40fcf1fed9af9912d3a   |
 
@@ -178,5 +202,5 @@ Replay (from `notes/C1447`, prefix `uv run --no-project --with python-flint==0.9
 `results/formcarry_q3_emb.log`). The q = 3 certificate is sound regardless of the seed: the rows
 annihilate B + F·f_ar exactly, so rank ≤ 20040, and the projected rank 20040 is a lower bound.
 Independent replay: the reviewer's in-memory binary elimination reproduced the q = 2 Z_emb numbers.
-The q = 3 row has no independent replay yet. A second seed would be the cheapest one.
+Seed replay: `code/formcarry_h1.py 3 2 --variant emb` (independent projection and random gauge h) gives the same certificate, H¹ = 1 (`results/formcarry_q3_emb_seed2.json`). An implementation-independent ternary replay is still missing.
 FLINT and numpy are used because Ergodis exposes no general F_q rank kernel (C1444 precedent).
