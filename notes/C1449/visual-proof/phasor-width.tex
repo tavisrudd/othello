@@ -1,0 +1,295 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{282820}
+\definecolor{cobalt}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
+\newcommand{\sub}[1]{{\sz{16}{18}#1\par}\smallskip}
+\newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sz{23}{26}#3\par}\vspace{5pt}
+ {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
+\newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
+ {\centering\sz{13}{16}\bfseries #1\par}
+ \vspace{14pt}\mono{C1449 / PRIVATE TECHNICAL DRAFT}\hfill\mono{\pageno/4}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
+\newcommand{\D}{\mathcal D}
+\tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
+ ghost/.style={ochre,dashed,thick},every node/.style={inner sep=2pt}}
+\newcommand{\stacks}[3]{%
+ \draw[axis] (-.35,0)--(#2,0) node[right] {$\lambda$};
+ \foreach \x/\lab/\height in {#1}{
+  \draw[secondary] (\x,0)--++(0,-.10) node[below] {$\lab$};
+  \foreach \i in {1,...,\height}{
+   \ifnum\height=1
+    \fill[cobalt] (\x,{.34*\i}) circle (2.6pt);
+   \else
+    \draw[red,thick,fill=white] (\x-.065,{.34*\i-.065}) rectangle ++(.13,.13);
+   \fi}}
+ \node[anchor=west] at (-.35,1.57) {$#3$};}
+\begin{document}
+\color{ink}\sz{10.5}{12.6}
+\mono{C1449 / PRIVATE TECHNICAL DRAFT}\par
+\vfill
+\begin{minipage}[c]{.46\linewidth}
+ {\sz{35}{39}How Wide Is a\\Phasor Recurrence?\par}
+ \vspace{13pt}
+ {\sz{15}{19}A visual guide to the conditional proof\par}
+ \vspace{25pt}
+ For the moments of a sum of independent phasors, the candidate
+ minimum shift span is
+ \[
+   r_{\min}=\frac{\D-q_0}{2}.
+ \]
+ The parity argument gives the upper bound. Equality is conditional on
+ the Bessel rank lemma in packet \S2.3.
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.96cm,y=1.65cm]
+ \stacks{0/{-6}/2,1/{-4}/1,2/{-2}/3,3/0/2,4/2/3,5/4/1,6/6/2}{6.7}{(1,1,2,2,4)}
+ \end{tikzpicture}
+ \vspace{10pt}
+ \raggedright
+ \captionline{Exact counts at the displayed frequencies. Each marker is one
+ occupation vector. Height separates vectors at a shared frequency.
+ Plate 1 includes the remaining positive frequencies, $8$ and $10$.}
+\end{minipage}
+\vfill\ruleline\vspace{10pt}
+\mono{SOURCE / C1445 ALGORITHMIC PACKET, SECTIONS 2.3 AND 2.6}\hfill\mono{FOUR PLATES}
+
+\plate{1}{COLLISIONS}{One frequency can carry several occupations}
+{Equal weights first group the sign choices. Different occupations can then land at the same signed sum.}
+\begin{panel}
+\sub{Count the occupations}
+Let $H_w=|\sum_i w_i e^{i\theta_i}|^2$ for positive fixed weights
+and independent uniform phases. Write $a_m=\mathbb E H_w^m$.
+For each distinct weight $a_j$, let $n_j$ be its multiplicity and
+let $k_j$ count the minus signs in that group. Set
+\[
+ \D=\prod_j(n_j+1),\qquad
+ \lambda_{\mathbf k}=\sum_j(n_j-2k_j)a_j,\qquad
+ q_\lambda=\#\{\mathbf k:\lambda_{\mathbf k}=\lambda\}.
+\]
+\medskip
+\begin{tikzpicture}[x=1.25cm,y=1.6cm]
+\stacks{0/4/1,1/6/1,2/8/1,3/10/2,4/12/1,5/14/1,6/16/1}{6.65}{(3,1,1,1,10)}
+\end{tikzpicture}
+\captionline{Exact positive frequencies. With the $10$ sign positive,
+the $3$ and the triple of $1$'s contribute $\pm3$ and one of
+$3,1,-1,-3$. The two ways to add zero land at $10$.
+Here $\D=16$, $q_0=0$, and seven frequencies carry eight occupations.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the size of each stack}
+The involution $k_j\mapsto n_j-k_j$ pairs the positive and
+negative stacks. Zero contributes $q_0$ occupations, leaving
+\[
+  \sum_{\lambda>0}q_\lambda=(\D-q_0)/2 .
+\]
+Each dot is a singleton. An outlined square is one member of a collision.
+\medskip
+
+\begin{tikzpicture}[x=1.30cm,y=1.6cm]
+\stacks{0/0/2,1/2/3,2/4/1,3/6/2,4/8/1,5/10/1}{5.75}{(1,1,2,2,4)}
+\end{tikzpicture}
+\captionline{Exact nonnegative frequencies. The two pairs contribute
+one value each from $\{-2,0,2\}$ and $\{-4,0,4\}$, and the last
+weight contributes $\pm4$. At $2$ the three contributions
+$(2,-4,4),(-2,0,4),(2,4,-4)$ give the same sum.
+Here $\D=18$, $q_0=2$, and five positive frequencies carry eight occupations.}
+\end{panel}
+\takeaway{Both examples have candidate width eight, conditional on the Bessel rank lemma.}
+
+\plate{2}{PARITY}{One image carries the even-step dynamics}
+{The Taylor coefficients alternate parity, so we can store the state immediately after the even-to-odd map.}
+\begin{panel}
+\sub{Two maps alternate}
+Take $y_j=I_0(a_j t)$ and $z_j=y_j'/a_j$. In the coordinates
+$Y_{\mathbf k}=\prod_j y_j^{n_j-k_j}z_j^{k_j}$ the Bessel equation gives
+\[
+ Y'=(A_0+t^{-1}A_1)Y,\qquad (A_1)_{\mathbf k,\mathbf k}=-|\mathbf k|.
+\]
+The constant matrix $A_0$ changes $k_j$ by one, with row coefficients
+$(n_j-k_j)a_j$ and $k_ja_j$. Its eigenvalues are $\lambda_{\mathbf k}$,
+by taking symmetric powers of the two eigenlines of each matrix
+$\left(\begin{smallmatrix}0&a_j\\a_j&0\end{smallmatrix}\right)$.
+\medskip
+
+$A_0$ exchanges even and odd coordinates and is symmetric after
+diagonal rescaling (scale each coordinate by
+$\sqrt{\prod_j\binom{n_j}{k_j}}$). Thus the two off-diagonal blocks
+have the same rank. Their ranks add to $\D-q_0$, so each has rank
+$r=(\D-q_0)/2$.
+
+\medskip
+Writing $Y=\sum_{h\ge0}u_ht^h$ gives
+$(hI-A_1)u_h=A_0u_{h-1}$ for $h>0$.
+Since $y_j$ is even and $z_j$ odd, $u_h$ has the parity of $h$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read one output per pair of steps}
+Write $R_p(h)=(hI-A_{1,p})^{-1}$ on parity $p\in\{e,o\}$.
+The stored state is $v_m=A_{oe}u_{2m}\in\operatorname{im} A_{oe}$.
+\medskip
+
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node (v) at (.8,2) {$v_m$};
+ \node (o) at (4.4,2) {$u_{2m+1}$};
+ \node (e) at (8.65,2) {$u_{2m+2}$};
+ \node (next) at (11.45,2) {$v_{m+1}$};
+ \node (out) at (8.65,.35) {$b_{m+1}=c u_{2m+2}$};
+ \draw[flow] (v)--node[above] {$R_o(2m+1)$}(o);
+ \draw[flow] (o)--node[above] {$R_e(2m+2)A_{eo}$}(e);
+ \draw[flow] (e)--node[above] {$A_{oe}$}(next);
+ \draw[ghost,->] (e)--node[right] {$c$}(out);
+\end{tikzpicture}
+\captionline{Exact map sequence. The row $c$ selects $\mathbf k=0$.
+The dashed arrow reads the scalar coefficient from the even vector.}
+\medskip
+
+Expanding phase averages gives
+$F(t)=cY(t)=\sum_{m\ge0}b_m t^{2m}$ with
+$b_m=a_m/(4^m(m!)^2)$. Indeed the multinomial expansion of $H_w^m$
+pairs only equal occupation counts from the two conjugate factors,
+giving the coefficients of $\prod_j I_0(a_jt)^{n_j}$.
+
+\medskip
+The $r+1$ outputs $b_{m+1},\ldots,b_{m+r+1}$ are rational rows in
+the same $r$-dimensional state $v_m$. A row dependence gives a
+recurrence after clearing denominators and shifting the start index.
+The ratios of the factorial gauges between integer shifts are rational
+in $m$, so the shift span is preserved in either direction.
+\end{panel}
+\takeaway{The parity image gives a recurrence of width at most $(\D-q_0)/2$.}
+
+\plate{3}{LEADING SYMBOL}{A recurrence puts a degree budget on the frequencies}
+{Turn a shift in the moment index into a differential operator on the Bessel generating function.}
+\begin{panel}
+\sub{Translate the shifts}
+Let $\sum_{j=0}^{s}P_j(m)a_{m+j}=0$ be a nonzero eventual recurrence
+over $\mathbb C$, indexed from its first shift. Its width $s$ is the
+distance between its first and last shifts. Multiply by a common
+polynomial vanishing at each exceptional nonnegative index.
+With $\Theta=t\partial_t$ the following operator annihilates $F$:
+\[
+ L=\sum_{j=0}^s t^{2(s-j)}P_j(\Theta/2-j)
+           \prod_{\ell=0}^{j-1}(\Theta-2\ell)^2 .
+\]
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node (a) at (1.4,1.6) {$b_{m+j}t^{2(m+j)}$};
+ \node (b) at (6.2,1.6) {$\displaystyle\frac{P_j(m)a_{m+j}}{4^m(m!)^2}t^{2(m+j)}$};
+ \node (c) at (6.2,0) {$\displaystyle\frac{P_j(m)a_{m+j}}{4^m(m!)^2}t^{2(m+s)}$};
+ \draw[flow] (a)--node[above] {Euler factors}(b);
+ \draw[flow] (b)--node[right] {multiply by $t^{2(s-j)}$}(c);
+\end{tikzpicture}
+\captionline{Exact coefficient action. On $t^{2(m+j)}$ the squared factors
+supply $4^j((m+j)!/m!)^2$. The same factors kill the Taylor terms with
+index less than $j$.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the largest power of $t$}
+Put $d=\max_j\deg P_j$ and $p_j=[m^d]P_j(m)$ for the polynomials after
+clearing exceptions. In normal form with all derivatives on the right,
+$\Theta^k$ has top term $t^k\partial_t^k$. Thus the top coefficient
+power of $t$ in $L$ is $h_0=2s+d$, with coefficient polynomial
+in the derivative variable $\xi$
+\[
+ [t^{h_0}]L(t,\xi)
+    =2^{-d}\xi^d\underbrace{\sum_{j=0}^s p_j(\xi^2)^j}_{Q(\xi^2)}.
+\]
+The leading terms for different $j$ have different derivative orders
+$d+2j$, so this polynomial is nonzero.
+\medskip
+
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node (w) at (1.5,1) {shift span $s$};
+ \node (degree) at (6.6,1) {$\deg Q\le s$};
+ \node (root) at (6.6,-.25) {$\text{root at }\lambda^2$};
+ \draw[flow] (w)--(degree);
+ \draw[ghost,->] (root)--node[right] {uses Plate 4}(degree);
+\end{tikzpicture}
+\captionline{The degree budget is unconditional. The last plate supplies the
+multiplicity charged to this budget at each positive frequency.}
+\end{panel}
+\takeaway{A width-$s$ recurrence gives a nonzero polynomial $Q$ of degree at most $s$ in the squared frequency.}
+
+\plate{4}{FORMAL MULTIPLICITY}{Each independent mode costs one root multiplicity}
+{The Bessel rank lemma lets the recurrence operator act on the whole formal scalar solution space.}
+\begin{panel}
+\sub{From vector modes to scalar modes}
+\textbf{Bessel rank lemma (assumed).} The minimal scalar differential order
+of $F$ over $\mathbb C(t)$ is $\D$.
+\medskip
+
+Then $c$ is cyclic. If its first $\D$ iterated derivative rows were dependent
+before order $\D$, the dependence would give a lower-order operator
+annihilating $F$. The resulting order-$\D$ scalar operator annihilates all
+outputs $cY$ of the system. Right division by this operator shows
+that $L$ also annihilates all these outputs, since a nonzero remainder
+would annihilate $F$ at smaller order.
+\medskip
+
+For each scale, the formal modified Bessel modes at infinity have
+leading factors $e^{\pm a_jt}t^{-1/2}$ and independent leading vectors
+in the two eigenlines. Products give $q_\lambda$ independent vector
+modes with factor $e^{\lambda t}t^{-n/2}$, where $n=\sum_j n_j$.
+The invertible derivative-row matrix makes scalar projection injective
+on formal solutions. After removing $e^{\lambda t}$, echelonization
+by leading powers yields $q_\lambda$ distinct powers $\alpha$ of $t$.
+\medskip
+
+\captionline{Review gap. The rank lemma is the global input. Packet \S2.3
+proposes to exclude linkages of distinct scales by their adjoint
+exponential parts. The identity-component and possible central-twist
+steps still need an audit for this draft.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Count roots of the indicial polynomial}
+At $\lambda>0$, let $b$ be the multiplicity of $\lambda$ in the top
+symbol of $L$. Conjugating by $e^{\lambda t}$ replaces
+$\partial_t$ by $\partial_t+\lambda$. Write the result as
+$\sum_k B_k(t)\partial_t^k$ and let
+$M=\max_{B_k\ne0}(\deg B_k-k)$.
+\[
+\begin{array}{ccc}
+ k & \deg B_k & \deg B_k-k\\ \hline
+ b & h_0 & h_0-b\\
+ k>b & \le h_0 & <h_0-b
+\end{array}
+\]
+\captionline{Exact degree bounds after conjugation. At degree $h_0$
+the translated symbol starts at derivative order $b$.
+Only orders $k\le b$ can attain $M$.}
+\medskip
+
+The coefficient at power $t^{\alpha+M}$ on a series starting
+with $t^\alpha$ is its leading coefficient times
+\[
+ \sum_{\deg B_k-k=M} [t^{\deg B_k}]B_k\;
+                   \alpha(\alpha-1)\cdots(\alpha-k+1).
+\]
+This polynomial is nonzero by distinct falling-factorial degrees.
+It has degree at most $b$ and vanishes at the $q_\lambda$ distinct
+leading powers, so $b\ge q_\lambda$.
+Since $\lambda>0$, $\xi^d$ is a unit at $\lambda$ and squaring is
+locally invertible there. Thus $Q$ has multiplicity at least
+$q_\lambda$ at $\lambda^2$.
+\end{panel}
+\takeaway{Assuming Bessel rank, $s\ge\deg Q\ge\sum_{\lambda>0}q_\lambda=(\D-q_0)/2$. The upper bound on Plate 2 matches.}
+\end{document}
