@@ -26,7 +26,7 @@ and `papers/clebsch-series-figures/series-figures.tex`, which the plan lists as 
   manuscripts through the paper's own `make check` and `make tit-check`, which pin
   `SOURCE_DATE_EPOCH`; the rendered bibliography was inspected in the extracted text. That cleared
   all seven of the paper's `stale-bbl` findings and all three of its `citation-title-drift` findings.
-- **Step 23.** `papers/papers-index.md` and `notes/2026-07-31-results-summary-snapshot.md` named
+- **Step 23.** `papers/papers-index.md` and `notes/work-summary-results-snapshot.md` named
   Clebsch rigidity, Clebsch factorization and beyond-four PRS by superseded titles;
   `notes/2026-07-31-work-summary.md` had a stale generated region. All corrected, the last by
   `paper-facts.py generate`. The order-13 passant code row is deliberately left drifting, because

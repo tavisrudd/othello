@@ -2,7 +2,7 @@
 
 **Lane:** `cubic-threefolds`
 
-Programme lens: [results summary snapshot](2026-07-31-results-summary-snapshot.md).
+Programme lens: [results summary snapshot](work-summary-results-snapshot.md).
 
 ## Question
 

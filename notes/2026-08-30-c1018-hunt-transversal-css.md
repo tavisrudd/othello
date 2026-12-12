@@ -229,7 +229,7 @@ Three instances were then computed that no repository document classifies:
 
 ## 7. Repository prior art consulted
 
-Read in full from `notes/2026-07-31-results-summary-snapshot.md`:
+Read in full from `notes/work-summary-results-snapshot.md`:
 
 - **"Symmetry reduction in exact quantum-code distance computation"** (the gross
   code `[[144,12,12]]` and passant `[78,36,12]_2` symmetry study). Prior art for

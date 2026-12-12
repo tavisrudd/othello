@@ -317,7 +317,7 @@ work under the previous core would have needed a hand-written `GF(p^h)` in the d
   be run.** Recorded here as open ("not settled over all six-arcs, which would need a separate
   census"), it is already answered inside this repository, which is why the entry is a
   cross-repository consistency failure rather than a mathematical gap. The portfolio results
-  snapshot (`notes/2026-07-31-results-summary-snapshot.md`) states the bound of ten
+  snapshot (`notes/work-summary-results-snapshot.md`) states the bound of ten
   triple-concurrence points as a theorem over every field in which two is invertible, proved from
   scratch and machine-checked in Lean, together with a rigid equality case: attaining ten forces
   every chord into exactly one non-concurrent matching, gives five such matchings one-factorizing

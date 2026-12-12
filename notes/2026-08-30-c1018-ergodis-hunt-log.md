@@ -8,7 +8,7 @@
 `~/.cache/ergodis/`; bulk output to `~/.cache/ergodis/` or `/tmp/persistent`,
 never tmpfs; crosswalk conventions — computational results only, no bridge
 inflation, negatives with exact searched domain and stop condition. Every
-wave MUST check `notes/2026-07-31-results-summary-snapshot.md` (the
+wave MUST check `notes/work-summary-results-snapshot.md` (the
 authoritative self-contained portfolio summary, 2026-08-29 revision) for
 repository prior art via targeted section reads, cite it by section, and
 mark anything it already settles as prior art rather than a hunt result —

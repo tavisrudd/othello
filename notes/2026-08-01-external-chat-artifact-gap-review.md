@@ -8,7 +8,7 @@ Cross-lane read-only review. Sources reviewed:
   outputs (dated 2026-07-29).
 
 Compared against `notes/`, `papers/`, `lean/` in this repository and the standalone mirrors under
-`~/src/math-papers/`, plus `notes/2026-07-31-results-summary-snapshot.md`.
+`~/src/math-papers/`, plus `notes/work-summary-results-snapshot.md`.
 
 ## Headline
 

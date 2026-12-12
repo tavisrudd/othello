@@ -54,8 +54,11 @@ deposited work.
   Choosing one chordal member is a residual \(C_2\) marking. The singular
   fibre inventory in characteristic zero uses a Gröbner-basis computation.
   `icosahedral-cubic-pencil` gives the equivariant Pfaffian presentations
-  and identifies their three-element torsor on smooth characteristic-zero
-  fibres with the Galois module of a three-isogeny kernel over \(X_0(3)\).
+  on smooth characteristic-zero fibres. The three presentations form a torsor
+  under the fixed subgroup \(J(X_t)^{A_5}\). Its acting group is isomorphic
+  as a Galois module to the kernel of the dual three-isogeny. Over \(\mathbb Q(t)\)
+  the torsor is nontrivial and agrees up to sign with the inverse image of
+  the explicit section \(P_2\).
 - `conference-noise-metastability` gives finite-dimensional convergence of
   the occupied states, from stationarity or stationarity localized near a
   selected state, on the \(\varepsilon^{-3/2}\) timescale. Thirty

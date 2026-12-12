@@ -148,7 +148,7 @@ the title/snippet screen, not by an individual source verdict.
 | Claim–proof–novelty ledger | Created the owning rows with this audit's limited coverage. No universal priority assertion. |
 | Paper README | Inspected the finite-cost and composition descriptions; no erroneous coset-weight contrast or assertion that earlier recovery methods lacked coefficients. Unchanged. |
 | Public portfolio authority `papers/summary/README.md` | Inspected the complete-ports entry (around line 809) and selected table rows. It states positive theorem content and does not repeat the corrected source comparisons. Its old bundled-Ergodis link/older abstract are a separate stale surface; noted here, not edited across lanes. |
-| `notes/2026-07-31-results-summary-snapshot.md` | Inspected complete-ports transfer/composition passage around lines 2438–2468 and targeted matches. It does not repeat the corrected comparison. Historical snapshot unchanged; not cited as evidence for the paper. |
+| `notes/work-summary-results-snapshot.md` | Inspected complete-ports transfer/composition passage around lines 2438–2468 in the 6 September snapshot (`38856002b`, before the rename) and targeted matches. It does not repeat the corrected comparison. Historical snapshot unchanged; not cited as evidence for the paper. |
 | Earlier positioning report | The historical C976 audit is not rewritten. This report supersedes any implication that S03 discusses only fixed cosets, or that recovery-method predecessors omit coefficients. |
 
 ## Closeout and mystery ledger

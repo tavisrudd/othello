@@ -14,7 +14,7 @@ certify the distance with the Ergodis CSS distance tools.
 
 ## Candidate selection
 
-The repository's own qLDPC frontier (`notes/2026-07-31-results-summary-snapshot.md`, "Exact
+The repository's own qLDPC frontier (`notes/work-summary-results-snapshot.md`, "Exact
 distances of large quantum codes") already closes the bivariate-bicycle codes `[[288,12,18]]`,
 `[[360,12,24]]`, `[[784,24,24]]` and the gross code `[[144,12,12]]`, plus the two structured
 concept evolution (SCE) lifted-product candidates `R2Elite01 = [[1496,194,20]]` and

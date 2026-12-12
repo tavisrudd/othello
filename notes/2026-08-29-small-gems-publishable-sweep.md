@@ -15,7 +15,7 @@ Hadamard-order-668 residual multiplier census.
 Sources scanned, all with bounded reads:
 
 1. Every discovery-track file under `notes/` (entry headers plus every non-`open lead` status).
-2. `notes/2026-07-31-results-summary-snapshot.md`: "Unassigned adjacent results", "Two open
+2. `notes/work-summary-results-snapshot.md`: "Unassigned adjacent results", "Two open
    programmes", and each paper section's "Material outside the current manuscript",
    "Related negatives", "What is not claimed", and "outside the current paper spines".
 3. `notes/2026-07-07-codex-task-queue-archive.md`, rows marked `REPORTED 2026-08`, filtered to

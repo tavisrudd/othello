@@ -1,7 +1,7 @@
 # Portfolio screen for Bill Macready
 
 **Date:** 2026-09-12
-**Source:** `notes/2026-07-31-results-summary-snapshot.md` (dated 2026-09-06), read in full.
+**Source:** `notes/work-summary-results-snapshot.md` (dated 2026-09-06), read in full.
 **Purpose:** which of Tavis's mathematical results would interest Bill Macready, and why.
 
 **Reader profile assumed.** Coauthor of the No Free Lunch theorems for optimization and

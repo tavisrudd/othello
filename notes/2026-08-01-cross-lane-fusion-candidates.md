@@ -18,7 +18,7 @@ Companion: `2026-08-01-external-chat-artifact-gap-review.md`.
   Frobenius-equivariant eight-arc paper and the repair-ports paper are both about repair diversity of
   MDS codes with no link in either direction.
 - **The Schur--Sarkisov spine is unassigned to a manuscript.** Recorded as such in
-  `2026-07-31-results-summary-snapshot.md`; it proves the Schur-product flag identity and the
+  `work-summary-results-snapshot.md`; it proves the Schur-product flag identity and the
   self-dual middle slice at q=11 but uses only two slices.
 
 ## Ranking

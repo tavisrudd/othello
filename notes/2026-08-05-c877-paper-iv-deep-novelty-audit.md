@@ -363,7 +363,7 @@ PG(2,q) — that is the screened citing set at M-1 plus the C179 object ledger �
 
 ### A manuscript-facing text error, not a literature matter
 
-`notes/2026-07-31-results-summary-snapshot.md` § "Minimum-word reconstruction of PG(2,13) from a
+`notes/work-summary-results-snapshot.md` § "Minimum-word reconstruction of PG(2,13) from a
 binary conic code" says: "The underlying passant-line/internal-point incidence graph is the graph
 `X.182.1` in Conder and Potočnik's census of semisymmetric graphs". That sentence conflates two
 different graphs. At q = 13 there are 78 internal points and 78 passant lines and every row and

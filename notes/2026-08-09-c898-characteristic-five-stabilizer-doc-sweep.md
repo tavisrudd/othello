@@ -16,13 +16,13 @@ claim and was repaired:
   explicitly restricted to distinct roots.
 
 The named snapshot was inspected and changed **not at all**:
-`notes/2026-07-31-results-summary-snapshot.md` discusses the `q=11` case, where
+`notes/work-summary-results-snapshot.md` discusses the `q=11` case, where
 the `A5` wording is correct. Its separate priority sentence names Dye's
 stabilizer in that same order-eleven context, so it is not an all-field claim.
 
 ## Search scopes and classifications
 
-1. `notes/2026-07-31-results-summary-snapshot.md`, inspected around the
+1. `notes/work-summary-results-snapshot.md`, inspected around the
    Clebsch rigidity and priority-boundary sections: **correct**, q=11-specific
    `A5` claims.
 2. `notes/*.md`, excluding task cards, handoffs, and archives, searched for

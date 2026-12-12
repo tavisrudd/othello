@@ -214,7 +214,7 @@ Surfaces checked but not edited:
 * notes/2026-08-12-c909-epilogue-integration-blueprint-quantum-audit.md
   already records the conservative MINOR/MAJOR split and is consistent with
   this report.
-* notes/2026-07-31-results-summary-snapshot.md records exact small-point
+* notes/work-summary-results-snapshot.md records exact small-point
   \(\nu _6=2\) but still says global atom transport is conditional. The
   notes/cubic-threefolds-tasks/c907-quantum-monodromy-stabilization.md summary mentions
   \(V_{14}\) and should be synchronized with the eventual ledger row.

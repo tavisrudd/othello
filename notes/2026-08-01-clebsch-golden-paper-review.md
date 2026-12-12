@@ -1494,7 +1494,7 @@ building around the spine is only the time spent, which this objective prices at
 
 # Follow-up 6 (same date): the portfolio snapshot and the C756 first pass
 
-Sources: `notes/2026-07-31-results-summary-snapshot.md` (read in full) and
+Sources: `notes/work-summary-results-snapshot.md` (read in full) and
 `notes/2026-08-01-c756-all-k-conic-filling.md` with its task card. Everything below marked
 *snapshot-claimed* is material I could not verify against the reviewed manuscripts; the
 C756 note's Lemmas 1–3 and LP bound I did verify (details in §15.2).

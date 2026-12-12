@@ -105,7 +105,7 @@ Two derived invariants used throughout:
 Read in full before formulating anything below.  Everything in this subsection
 is repository prior art and is **not** claimed as a hunt result.
 
-* `notes/2026-07-31-results-summary-snapshot.md`, section *High-Weight Cosets
+* `notes/work-summary-results-snapshot.md`, section *High-Weight Cosets
   of Generalized and Extended Reed--Solomon Codes* (lines 1983--2162), and in
   particular its subsections *Redundancy three — all fields*, *Redundancy five
   — complete all-field classification*, *Redundancy six — all-field existence

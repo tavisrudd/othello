@@ -25,7 +25,7 @@ families; dated reports supply the subsequent Golden/operator layer.
    strong coverage obstructions and exceptional `q=64` three-layer examples;
    the infinite-family `O(sqrt(q))` problem remains open.
 
-Primary baseline: `notes/2026-07-31-results-summary-snapshot.md`.
+Primary baseline: `notes/work-summary-results-snapshot.md`.
 
 ## Repair, reliability and code products
 
@@ -105,7 +105,7 @@ Primary supplements:
     frame-to-grid reduction, Node-Kayles boundary law and extensive exact
     obstruction data.
 
-Primary baseline: `notes/2026-07-31-results-summary-snapshot.md`, section
+Primary baseline: `notes/work-summary-results-snapshot.md`, section
 “The cap game on odd projective planes.”
 
 ## Invariant-theoretic shadows of point configurations
@@ -135,7 +135,7 @@ Primary baseline: `notes/2026-07-31-results-summary-snapshot.md`, section
     stratum as the only refinement failure. No second quadratic-form invariant
     exists.
 
-Primary baseline: `notes/2026-07-31-results-summary-snapshot.md`, section
+Primary baseline: `notes/work-summary-results-snapshot.md`, section
 "The Gram–discriminant shadow of four points and its Dickson tower."
 
 ## Arc degree bounds, transversal designs and exact constants
@@ -248,7 +248,7 @@ Primary baseline: `notes/2026-07-31-results-summary-snapshot.md`, section
     unlocated, and no work citing both literatures was found. Provisional
     (unvetted mining-lane result).
 
-Primary baseline: `notes/2026-07-31-results-summary-snapshot.md`, sections
+Primary baseline: `notes/work-summary-results-snapshot.md`, sections
 "Unassigned adjacent results" and "Two open programmes."
 
 ## Matching cautions

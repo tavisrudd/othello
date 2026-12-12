@@ -267,7 +267,7 @@ community most likely to referee it and currently the one least addressed by its
 
 ### C. Golden-operator programme — items touching this territory
 
-The programme's own record at `notes/2026-07-31-results-summary-snapshot.md` § "Priority: five
+The programme's own record at `notes/work-summary-results-snapshot.md` § "Priority: five
 clean pre-emptions in this programme" already documents five pre-emptions, two near-verbatim, and I
 did not re-audit those; they are listed in the completeness statement as **already recorded, not
 re-verified**. What follows are the items in my scope that record does not cover, each searched at
@@ -542,7 +542,7 @@ S2 bulk   "mu-geodetic" + LDPC                                                  
 Internal project documents read at full text, listed separately because they are not literature:
 `papers/clebsch-passages/literature-boundaries.md`, `papers/clebsch-passages/sections/05-golden-operator.tex`
 (theorem statements and proof of `thm:aligned-faithfulness`), and
-`notes/2026-07-31-results-summary-snapshot.md` §§ 3 and 5 including the programme's priority note.
+`notes/work-summary-results-snapshot.md` §§ 3 and 5 including the programme's priority note.
 
 ## Query hygiene — bound for part of this round, lifted mid-round
 

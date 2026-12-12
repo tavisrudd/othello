@@ -94,7 +94,7 @@ BSW correctly.
   Open, OpenAlex, Crossref, and source-level searches found no exact precursor for the quantitative
   criterion below... This is negative search evidence, not a claim of historical priority." No change
   needed.
-- `notes/2026-07-31-results-summary-snapshot.md`, lines 445–460 (the clebsch-rigidity "Priority
+- `notes/work-summary-results-snapshot.md`, lines 445–460 in the 31 August revision (`5a530d5c6`, before the rename) (the clebsch-rigidity "Priority
   boundary" paragraph). Reads: "The q=11 six-arc itself is classical, with Edge (1956),
   Blokhuis–Seress–Wilbrink (1992), and Korchmáros (1981) as prior names; Dye (1991) supplies the
   ten-Brianchon bound and the A₅ stabilizer, although that bound and its equality case are now proved
