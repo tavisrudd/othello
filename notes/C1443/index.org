@@ -74,6 +74,10 @@ Stop: pilot accepted, or a statement-fidelity problem that needs Tavis.
 Order: before C1436 sub-step B (Tavis 2026-12-11).
 
 **** Step 1 finding (2026-12-11): what the thm:klein hypotheses must carry
+:PROPERTIES:
+:ID: org:01a267e9-8615-738c-a8d4-f18d3a190534
+:ADDED: [2026-12-11 Fri 18:41]
+:END:
 - The "if" direction is the location computation (Weil representation of PSL_2(F_11) over
   Z[zeta_11], A_5 generators, intertwiner P, (z-5)^2 = -704; scoping size M). It is Option 1 scope
   of C1436 and not started, so the pilot must build it first. The earlier 2-3 day pilot estimate
