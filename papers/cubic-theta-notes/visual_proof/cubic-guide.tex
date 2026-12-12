@@ -1,0 +1,671 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Cubic at the Boundary},
+ pdfauthor={Tavis Rudd},
+ pdfsubject={A visual guide to Theta Reconstruction of Cubic Threefolds and Their Degenerations},
+ pdfkeywords={cubic threefolds, intermediate Jacobians, theta functions, nodal reconstruction}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{cobalt}{HTML}{254C87}
+\definecolor{vermilion}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
+\newcommand{\sub}[1]{{\sz{16}{18}#1\par}\vspace{6pt}}
+\newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/cubic-theta-notes}{\mono{github.com/tavisrudd/cubic-theta-notes}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sz{22}{25}#3\par}\vspace{4pt}
+ {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
+ {\centering\sz{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/8}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright
+ \abovedisplayskip=8pt\belowdisplayskip=8pt}{\end{minipage}}
+\newenvironment{fig}[1]{\par\vspace{9pt}\begingroup\centering
+ \begin{tikzpicture}[x=1cm,y=1cm]
+ \path[use as bounding box] (0,0) rectangle (12,#1);}
+ {\end{tikzpicture}\par\endgroup\vspace{6pt}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\tikzset{
+ >=Stealth,line cap=round,line join=round,
+ every node/.style={inner sep=2pt,font=\sz{10.5}{12.6}},
+ axis/.style={secondary,line width=.45pt},
+ structure/.style={cobalt,line width=1.2pt},
+ auxiliary/.style={ochre,densely dashed,line width=1.05pt},
+ exception/.style={vermilion,line width=1.1pt,dash dot},
+ flow/.style={axis,->},
+ dot/.style={circle,fill=cobalt,draw=cobalt,inner sep=0pt,minimum size=4.4pt},
+ hollow/.style={circle,fill=white,draw=ochre,line width=.9pt,inner sep=0pt,minimum size=5.1pt},
+ apex/.style={diamond,fill=vermilion,inner sep=0pt,minimum size=5.7pt}
+}
+\begin{document}
+\color{ink}\sz{10.5}{12.6}
+\mono{VISUAL PROOF / CUBIC THREEFOLDS}\par
+\vfill
+\begin{minipage}{.455\linewidth}\raggedright
+{\sz{38}{41}The Cubic at\\the Boundary\par}
+\vspace{13pt}
+{\sz{15}{19}A visual guide to the proof\par}
+\vspace{24pt}
+{\sz{13}{16}Theta Reconstruction of Cubic Threefolds\\and Their Degenerations\par}
+\vspace{10pt}
+\mono{Tavis Rudd / December 2026}
+\vspace{19pt}
+
+Take a line through a node. Two intersections with the cubic already
+lie at the node. Where does the third one go? In some directions the
+whole line lies in the cubic. Those directions form a canonical curve.
+The working notes use the theta function to read both the cubic and
+its nodes at the limit of intermediate Jacobians.
+\end{minipage}\hfill
+\begin{minipage}{.505\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \path[use as bounding box] (0,0) rectangle (13,7.3);
+ \coordinate (p) at (6.05,6.6);
+ \coordinate (c) at (3.1,1.65);
+ \coordinate (u) at (9.2,1.96);
+ \fill[cobalt!4] (2,.55)--(11.3,1.02)--(12.55,3.29)--(3.25,2.82)--cycle;
+ \draw[axis] (2,.55)--(11.3,1.02)--(12.55,3.29)--(3.25,2.82)--cycle;
+ \draw[cobalt,line width=1.25pt]
+   (c) .. controls (3.75,2.58) and (5.46,2.84) .. (6.5,2.35)
+       .. controls (7.15,2.03) and (7.66,2.12) .. (8.1,2.55)
+       .. controls (8.73,3.11) and (10.87,2.98) .. (10.54,2.25)
+       .. controls (9.85,1.15) and (7.65,1.2) .. (6.48,1.56)
+       .. controls (5.26,1.94) and (3.12,1.1) .. (c);
+ \draw[structure] (p)--(c) (p)--(6.5,2.35) (p)--(8.1,2.55);
+ \draw[auxiliary] (p)--(u);
+ \node[apex] at (p) {};
+ \node[above=3pt] at (p) {$p$};
+ \node[dot] at (c) {};
+ \node[dot] at (6.5,2.35) {};
+ \node[dot] at (8.1,2.55) {};
+ \node[hollow] at (u) {};
+ \node[below left=2pt,cobalt] at (c) {$C_p$};
+ \node[below right=2pt,ochre] at (u) {$u$};
+ \node[above right,ochre] at (7.48,4.48) {$\ell_u$};
+ \node[below,secondary] at (7.9,.65) {space of directions from \(p\)};
+\end{tikzpicture}
+\vspace{11pt}
+\raggedright
+\captionline{Schematic projection from the node \(p\). The solid generators
+lie in the cubic. Their directions form the exact complete intersection
+\(C_p=V(Q,D)\) in \(\mathbb P^3\) for \(F=x_0Q+D\).
+The dashed line shows a direction outside this curve.}
+\end{minipage}
+\vfill
+\ruleline\vspace{10pt}
+\repo\hfill\mono{A visual guide in eight plates}
+
+\plate{1}{THE NODE AND THE RAY}{A node gives two directions}
+{The same vanishing cycle labels a toroidal divisor and, in the residue frame, points to the node of the cubic.}
+\begin{panel}
+\sub{Circle a critical value}
+Work over \(\C\). A cubic \(X=V(F)\subset\mathbb P(V)\) with only
+ordinary double points has independent local smoothing parameters
+\(t_i\) on a ten-dimensional equation slice. Near its \(i\)-th node the
+local Milnor fiber is \(\sum_{j=1}^4 y_j^2=t_i\).
+\begin{fig}{5.55}
+ \begin{scope}[shift={(2.95,2.56)}]
+  \draw[axis] (-1.8,0)--(1.85,0) (0,-1.8)--(0,1.85);
+  \draw[structure] (0,0) circle (1.12);
+  \node[apex] at (0,0) {};
+  \node[below] at (0,-1.88) {real two-plane in the Milnor ball};
+  \node[cobalt,anchor=west] at (.99,1.13) {$t_i>0$};
+  \node[vermilion,below left=3pt] at (0,0) {$t_i=0$};
+ \end{scope}
+ \begin{scope}[shift={(9.05,2.56)}]
+  \draw[axis] (-1.79,0)--(1.85,0) (0,-1.8)--(0,1.85);
+  \draw[axis,dotted] (0,0) circle (1.12);
+  \draw[structure,->] (12:1.12) arc (12:328:1.12);
+  \node[apex] at (0,0) {};
+  \node[cobalt,above right] at (35:1.14) {$t_i$};
+  \node[below] at (0,-1.88) {complex smoothing disk};
+ \end{scope}
+\end{fig}
+\captionline{The circle at left is the real section \(y_3=y_4=0\)
+of the vanishing three-sphere. At \(t_i=0\) it collapses to the diamond.
+The loop at right gives positive monodromy.}
+\medskip
+
+Choose an adapted symplectic marking. In the \(A\)-half the primitive
+cycle has column \(m_i\) up to sign. A positive loop adds \(m_i m_i^t\)
+to the period matrix. Thus \(\rho_i=\mathbb R_{\ge0}m_i m_i^t\).
+\end{panel}\hfill
+\begin{panel}
+\sub{Evaluate a linear form at the node}
+For the projective volume numerator \(\omega\), take the double-pole
+residue of \(\ell\omega/F^2\). The \(A\)-periods give the comparison
+\(L_F\colon\C^5\to V\):
+\[
+ \ell(L_F e_j)=\int_{A_j}\operatorname{Res}_{X_F}
+                        \frac{\ell\omega}{F^2}.
+\]
+\begin{fig}{4.75}
+ \node at (2.2,4.02) {marked Lie space};
+ \node at (9.75,4.02) {equation space};
+ \draw[axis] (.55,1.2)--(4,1.2) (8,1.2)--(11.45,1.2);
+ \draw[structure,->] (1.15,1.2)--(3.25,3.28) node[above left] {$m_i$};
+ \draw[structure,->] (8.55,1.2)--(10.67,3.28);
+ \node[apex] at (10.67,3.28) {};
+ \node[above right] at (10.68,3.29) {$p_i$};
+ \draw[flow] (4.8,2.28)--(7.25,2.28) node[midway,above] {$L_F$};
+ \node[below] at (2.35,1.02) {square to label \(\rho_i\)};
+ \node[below] at (9.75,1.02) {projectivize to locate \(p_i\)};
+\end{fig}
+\captionline{Schematic linear comparison. The point on the right is
+the line \([L_Fm_i]\). Squaring the vector on the left removes its sign.}
+\medskip
+
+In the Milnor ball, the simple-pole period on the vanishing sphere
+scales as \(\lambda\) to first order. The double pole differentiates
+in \(\lambda\), leaving a nonzero multiple of \(\ell(p_i)\).
+The residue-frame argument in the notes extends \(L_F\) invertibly
+across the node divisors.
+\end{panel}
+\takeaway{The cycle can shrink while its double-pole period still reads the node.}
+
+\plate{2}{FOURIER SURVIVAL}{The cubic term survives}
+{Cross out the modes with positive boundary exponent. Now differentiate the two surviving frequencies twice.}
+\begin{panel}
+\sub{Keep the modes with exponent zero}
+Use toroidal coordinates \((s,Z)\) in the marked chart, with
+\(\Omega=Z+\sum_i(\log s_i)m_i m_i^t/(2\pi\ii)\).
+For an invariant odd characteristic \([a,b]\), every
+\(\nu_i=w^tm_i\) is odd for \(w\in 2\Z^5+a\).
+Divide theta by \(\prod_i s_i^{1/8}\). A mode contributes
+\[
+ \exp\!\left(\tfrac{\pi\ii}{4}w^tZw+\pi\ii w^tz+\tfrac{\pi\ii}{2}w^tb\right)
+ \prod_i s_i^{(\nu_i^2-1)/8}.
+\]
+\begin{fig}{4.8}
+ \draw[axis] (1.0,2.65)--(11,2.65);
+ \node[anchor=west] at (.02,3.27) {pairing};
+ \node[anchor=west] at (.02,1.45) {exponent};
+ \foreach \x/\nu/\ex in {2.07/-5/3,3.73/-3/1,5.39/-1/0,7.05/1/0,8.71/3/1,10.37/5/3}{
+   \node[above=4pt] at (\x,2.65) {$\nu$};
+   \node at (\x,1.46) {$\ex$};}
+ \foreach \x in {2.07,3.73,8.71,10.37}{
+   \draw[vermilion,line width=.95pt] ($(\x,2.65)+(-.09,-.09)$)--($(\x,2.65)+(.09,.09)$)
+    ($(\x,2.65)+(-.09,.09)$)--($(\x,2.65)+(.09,-.09)$);}
+ \foreach \x in {5.39,7.05} \node[dot] at (\x,2.65) {};
+ \draw[structure] (5.39,1.06)--(5.39,.83)--(7.05,.83)--(7.05,1.06);
+ \node[below,cobalt] at (6.22,.71) {survive on \(s_i=0\)};
+\end{fig}
+\captionline{Exact exponents for one ray. Each dot represents all lattice
+modes with the indicated pairing. Crosses vanish on that divisor.
+At an intersection keep the modes that pass every active test.}
+\end{panel}\hfill
+\begin{panel}
+\sub{The same multiplier on both survivors}
+\begin{fig}{3.9}
+ \node[cobalt,anchor=east] at (2.75,3.13) {$e^{-\pi\ii z_1}$};
+ \node[cobalt,anchor=east] at (2.75,1.26) {$e^{\pi\ii z_1}$};
+ \node[anchor=west] at (8.65,3.13) {$-\pi^2 e^{-\pi\ii z_1}$};
+ \node[anchor=west] at (8.65,1.26) {$-\pi^2 e^{\pi\ii z_1}$};
+ \draw[structure,->] (3,3.13)--(8.42,3.13) node[midway,above] {$\partial_{z_1}^2$};
+ \draw[structure,->] (3,1.26)--(8.42,1.26) node[midway,above] {$\partial_{z_1}^2$};
+\end{fig}
+\captionline{Exact in a basis with \(m_i=e_1\). Both arrows multiply by
+\(-\pi^2\). Acting on the whole normalized theta function along the
+ray therefore gives \(\partial_{m_i}^2\widehat\theta=-\pi^2\widehat\theta\)
+on \(s_i=0\).}
+\medskip
+
+Let \(G=d\widehat\theta(0)\) and let \(T\) be the cubic Taylor term,
+written also in polarized form. Take one more derivative. On \(G=0\)
+the identity gives \(T(m_i,m_i,-)=0\). Thus \([m_i]\) is a singular
+point of \(V(T)\).
+\medskip
+
+The working jet argument identifies \(T(z)=cF(L_Fz)\) with \(c\) a
+unit. On smooth fibers the heat equation and residue conormal identify
+the partial quadrics, with integrability forcing scalar proportionality
+generically. To see why the scalar survives, take a general one-node
+point. The two frequencies give
+\[
+  e^{\pi\ii z_1}h(z')-e^{-\pi\ii z_1}h(-z'),
+  \qquad T=2\pi\ii z_1 h_2+2h_3 ,
+\]
+where \(h_j\) are homogeneous terms of the translated genus-four theta
+function and \(G=0\) forces \(h_0=h_1=0\). Clifford and Riemann
+singularity give \(h_2\ne0\) there. A zero of the scalar would have
+to be divisorial, so this test on the one-node locus suffices.
+\end{panel}
+\takeaway{Two opposite frequencies give the same second derivative, so a ray becomes a singular direction of the cubic jet.}
+
+\plate{3}{PROJECTION}{Project from the recovered node}
+{On a line through the node, divide out the known double intersection and read the residual linear equation.}
+\begin{panel}
+\sub{Restrict the cubic to one line}
+Put \(p=[1:0:0:0:0]\), write \(F=x_0Q(x)+D(x)\) and
+let \(u\in\mathbb P^3\) be a direction. On
+\(\ell_u\colon [s:t]\mapsto[s:tu]\) the restriction is
+\[
+ F(s,tu)=t^2\bigl(sQ(u)+tD(u)\bigr).
+\]
+\begin{fig}{6.2}
+ \foreach \y in {4.99,3.12,1.25}
+   \draw[axis] (.6,\y)--(7.83,\y);
+ \foreach \y in {4.99,3.12,1.25}
+   \node[apex] at (2.25,\y) {};
+ \node[above=5pt] at (2.25,4.99) {$p=[1:0]$};
+ \node[dot] at (5.7,4.99) {};
+ \node[above=5pt,cobalt] at (5.7,4.99) {$[-D(u):Q(u)]$};
+ \node[hollow,minimum size=9pt] at (2.25,3.12) {};
+ \node[apex] at (2.25,3.12) {};
+ \node[above=5pt,ochre] at (2.25,3.12) {third point at \(p\)};
+ \draw[structure,line width=2pt] (.6,1.25)--(7.83,1.25);
+ \node[apex] at (2.25,1.25) {};
+ \node[above=5pt,cobalt] at (5.7,1.25) {whole line};
+ \node[anchor=west] at (8.27,4.99) {$Q(u)\ne0$};
+ \node[anchor=west] at (8.27,3.12) {$Q(u)=0,\ D(u)\ne0$};
+ \node[anchor=west] at (8.27,1.25) {$Q(u)=D(u)=0$};
+\end{fig}
+\captionline{Incidence on three projective lines drawn at the same scale.
+Hold the diamond fixed and let \(Q(u)\) vanish. The residual point
+first meets the diamond. The residual equation vanishes identically
+when both coefficients vanish. Positions away from the diamond are schematic.}
+\medskip
+
+The last row gives \(C_p=V(Q,D)\), a canonical genus-four curve
+of type \((3,3)\) on the smooth quadric. At a remaining node the
+local equation is the suspension \(x'_0Q+D|_{Q=0}\), so the
+other nodes appear as nodes of \(C_p\).
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep one ray of the period}
+For \(v=m_i\), the corresponding boundary divisor has a
+genus-four period obtained on \(v^\perp/\Z v\). One keeps the lower
+block in a basis with \(v=e_1\). Collino--Murre identify it with
+\(\Jac(C_p)\) when the other nodes are smoothed. The notes extend the
+projection by the integral map on toroidal cones sending a square
+to the square of its projected vector.
+\begin{fig}{4.4}
+ \node at (2.1,3.58) {boundary with ray \(\rho_i\)};
+ \node at (9.67,3.58) {extended stable Torelli point};
+ \node at (2.1,1.6) {$\bigl(\bar J(X),\rho_i\bigr)$};
+ \node at (9.67,1.6) {$\bar t_4(C_p)$};
+ \draw[structure,->] (3.95,1.6)--(7.95,1.6)
+  node[midway,above] {contract \(v\)};
+ \node[below,cobalt] at (9.67,1.06) {$C_p\ \,\leadsto\,\ (X,p)$};
+\end{fig}
+\captionline{The ray is selected before the stabilizer quotient.
+A different ray of the same period can give a different curve.}
+\medskip
+
+A proper union of components of bidegree \((a,b)\) meets its
+complement in \(a(3-b)+b(3-a)\ge3\) points. The stable Torelli
+criterion of Caporaso--Viviani makes the entire fiber at \(C_p\)
+a singleton. Read \(Q\) and \(D\bmod Q\cdot H^0(\mathcal O(1))\)
+from the canonical ideal. Changing the lift of \(D\) shifts \(x_0\).
+\end{panel}
+\takeaway{One ray of the period recovers a pointed cubic through a genus-four curve.}
+
+\plate{4}{SMOOTHING THE NODES}{Read the smoothing directions}
+{The ray coordinate vanishes once when its node persists. The heat equation supplies five independent transverse equations.}
+\begin{panel}
+\sub{Exponentiate the Picard--Lefschetz logarithm}
+Put \(M_i=m_i m_i^t\). The marked period has the expression
+\[
+ \Omega=\Psi+\sum_i\frac{\log t_i}{2\pi\ii}M_i,
+ \qquad
+ s_i=t_i\exp(2\pi\ii h_i),\quad
+ \Psi=Z+\sum_i h_iM_i.
+\]
+The \(M_i\) extend to an integral basis of the symmetric translation
+lattice on the vanishing span. This uses the simple unimodular cycle
+system. The cycles can have relations even though their squares
+are independent.
+\begin{fig}{5.65}
+ \foreach \x/\u/\v/\name in {2.46/t_i/t_j/{equation slice},9.53/s_i/s_j/{marked period chart}}{
+   \begin{scope}[shift={(\x,2.82)}]
+   \draw[structure] (-1.63,0)--(1.63,0);
+   \draw[auxiliary] (0,-1.42)--(0,1.42);
+   \node[apex] at (0,0) {};
+   \node[below left] at (0,-.06) {both};
+   \node[above,cobalt] at (1.13,0) {$\v=0$};
+   \node[above,ochre] at (0,1.51) {$\u=0$};
+   \node[below] at (0,-1.72) {\name};
+   \end{scope}}
+ \draw[flow] (4.65,2.82)--(7.33,2.82)
+     node[midway,above] {period map};
+\end{fig}
+\captionline{Schematic two-coordinate sections. The dashed and
+solid divisors pull back individually with order one.
+Independence on the cubic slice gives their transverse crossings.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Cut out the marked tenfold}
+Let \(T(z)=A_3(z,z,z)\) with \(A_3\) symmetric. In the
+full symmetric period variation \(B\), the heat equation reads
+\[
+ d_ZG(B)=\frac{3}{2\pi\ii}
+             \sum_{j,l}B_{jl}A_3(e_j,e_l,-).
+\]
+The dual of this map sends the coordinate vectors to the five polar
+quadrics of the recovered cubic. If a nontrivial combination vanished,
+the cubic would omit a variable and have a triple vertex, excluded
+for a cubic with at worst nodes.
+\begin{fig}{4.8}
+ \node at (2.15,3.86) {symmetric variations};
+ \draw[axis] (2.15,3.55)--(2.15,2.86);
+ \draw[structure,->] (2.15,2.86)--(6.43,2.86) node[midway,above] {regular part \(W\)};
+ \draw[auxiliary,->] (2.15,2.86)--(2.15,1.14)
+     node[midway,left=3pt] {span of \(M_i\)};
+ \draw[structure,->] (6.43,2.86)--(10.95,2.86)
+    node[midway,above] {$d_ZG$};
+ \node[anchor=west] at (11,2.86) {$\C^5$};
+ \node[hollow] at (2.15,1.04) {};
+ \node[right=5pt] at (2.15,1.04) {maps to zero};
+\end{fig}
+\captionline{The ray squares are in the kernel by the Fourier test
+on Plate 2. Hence the rank is still five on the complement \(W\).}
+\medskip
+
+In the marked argument, \(S=V(G)\) is smooth of dimension \(15-5=10\)
+and transverse to every boundary intersection. Taking \([T]\) in a
+local projective slice gives a left inverse. The inverse function
+theorem identifies the equation slice with \(S\) as analytic germs.
+\end{panel}
+\takeaway{In the marked chart, the five gradient equations leave each node smoothing free.}
+
+\plate{5}{THE CHARACTERISTIC}{Recognize the mark from a ray}
+{At a specified ray, ask for an ordinary node of the theta cubic. This is a rank-four test on a genus-four theta coefficient.}
+\begin{panel}
+\sub{Look at the quadratic coefficient}
+In the two-frequency expression for a candidate odd characteristic
+\(\beta\), write \(h_\beta\) for its genus-four coefficient.
+A zero gradient gives the cubic
+\[
+ 2\pi\ii z_1(h_\beta)_2(z')+2(h_\beta)_3(z').
+\]
+At \([1:0:0:0:0]\), its affine quadratic term is
+\(2\pi\ii(h_\beta)_2\). The point is ordinary exactly when
+this quadric is nonsingular.
+\begin{fig}{5.8}
+ \coordinate (A) at (2.6,1.0);
+ \coordinate (B) at (7.1,1.0);
+ \coordinate (C) at (8.7,4.4);
+ \coordinate (D) at (4.2,4.4);
+ \fill[cobalt!5] (A)--(B)--(C)--(D)--cycle;
+ \foreach \a/\b in {A/B,D/C} \draw[structure] (\a)--(\b);
+ \foreach \a/\b in {A/D,B/C} \draw[auxiliary] (\a)--(\b);
+ \draw[structure] ($(A)!.5!(D)$)--($(B)!.5!(C)$);
+ \draw[auxiliary] ($(A)!.5!(B)$)--($(D)!.5!(C)$);
+ \foreach \p/\n/\pos in {A/{z_{00}}/below left,B/{z_{01}}/below right,C/{z_{11}}/above right,D/{z_{10}}/above left}{
+  \node[dot] at (\p) {};
+  \node[\pos=3pt] at (\p) {$\n$};}
+ \node[cobalt,anchor=west] at (8.35,2.0) {one ruling};
+ \node[ochre,anchor=west] at (9.02,3.4) {other ruling};
+\end{fig}
+\captionline{The two rulings of the Segre quadric drawn as a grid.
+The corner labels give the exact equation \(z_{00}z_{11}-z_{01}z_{10}=0\).
+The grid records incidence, rather than a real drawing of the quadric.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Test a twist of a ruling}
+The specialization argument in the notes identifies \(h_\beta\) with
+a determinant-of-cohomology theta equation at a ruling pencil twisted by
+a multidegree-zero two-torsion class. At the ruling, the differential of
+the cohomology matrix is cup product. Its four entries are the products
+of bases for \(L=\mathcal O_{C_p}(1,0)\) and
+\(M=\mathcal O_{C_p}(0,1)\):
+\[
+ H^0(L)\otimes H^0(M)\simeq H^0(\omega_{C_p}).
+\]
+\begin{fig}{4.5}
+ \node[anchor=east] at (3.85,2.53)
+  {$\begin{pmatrix}z_{00}&z_{01}\\z_{10}&z_{11}\end{pmatrix}$};
+ \draw[structure,->] (4.45,2.53)--(7.0,2.53)
+  node[midway,above] {determinant};
+ \node[anchor=west] at (7.36,2.53) {$z_{00}z_{11}-z_{01}z_{10}$};
+ \draw[auxiliary] (8.02,1.93)--(10.48,1.93);
+ \node[below] at (9.25,1.75) {rank four};
+\end{fig}
+\captionline{The two products in the determinant use opposite corners of
+the grid. Four independent entries make the quadric nonsingular.}
+\medskip
+
+The determinant test in the notes allows only \(L\) and \(M\) in these
+multidegrees. They do not differ by two-torsion, since
+\(H^0(C_p,L^2M^{-2})=0\). The twist is therefore trivial. The remaining
+possible change upstairs toggles \(b_1\) with \(a_1=1\), so it changes
+parity. This gives the proposed recognition test among ray-invariant
+odd characteristics.
+\end{panel}
+\takeaway{The ordinary node at one ray singles out the characteristic used by the marked inverse.}
+
+\plate{6}{EXHAUSTION AND DESCENT}{Account for the whole germ}
+{A local inverse on one slice identifies an incoming family. The proposed open immersion needs every incoming branch and its symmetries.}
+\begin{panel}
+\sub{Intersect a branch with the boundary}
+Let \(Y\) be the reduced coarse second Voronoi closure of the
+smooth cubic intermediate Jacobians. At a nodal period of positive
+torus rank each ten-dimensional branch meets the boundary in dimension
+nine, by the product of the local boundary parameters and its translates.
+The proper extension theorem used in the notes
+gives two possible general rank-one sources for these intersections.
+\begin{fig}{5.8}
+ \node[anchor=west] at (.22,4.85) {A\enspace project from a node};
+ \node[anchor=west] at (.22,2.12) {B\enspace project to the separating boundary};
+ \begin{scope}[shift={(8.2,4.11)}]
+  \node[dot] (left) at (-.85,0) {};
+  \node[dot] (right) at (1.15,0) {};
+  \foreach \angle in {24,42,63}
+    \draw[structure] (left) to[out=\angle,in={180-\angle}] (right);
+  \draw[structure] (left) to[out=-35,in=215] (right);
+  \node[right=6pt] at (right) {no bridge};
+ \end{scope}
+ \begin{scope}[shift={(8.2,1.36)}]
+  \draw[exception] (-.85,0)--(1.15,0);
+  \node[apex] at (.15,0) {};
+  \node[dot,label=left:{$E$}] at (-.85,0) {};
+  \node[dot,label=right:{$C_3$}] at (1.15,0) {};
+  \node[below,vermilion] at (.15,-.21) {bridge};
+ \end{scope}
+\end{fig}
+\captionline{Dual graphs. A uses an illustrative cut with four
+edges in a reducible \((3,3)\) curve. All proper cuts of the actual
+projection curve have at least three edges. B has one separating node
+between an elliptic curve and a hyperelliptic genus-three curve.}
+\medskip
+
+Project along a fixed ray. A B limit would put a stable
+curve with a separating node in the Torelli fiber of \(C_p\).
+That fiber is a singleton by Plate 3. For A, the same singleton
+fiber and properness force the projected curves to approach \(C_p\),
+and the canonical ideals bring the pointed cubics into the local slice.
+\end{panel}\hfill
+\begin{panel}
+\sub{Use the general point, then take the quotient}
+At a general A point properness identifies the whole period germ
+with the one-node image. Each branch through the original center
+therefore shares a ten-dimensional open piece with the slice image.
+Analytic continuation puts that branch in the slice image.
+This is the exhaustion step of the working argument.
+\begin{fig}{4.65}
+ \node[anchor=west] at (.24,3.91) {marked chart\quad \(S=V(G)\subset U\)};
+ \node[anchor=west] at (.24,.92) {reduced coarse germ\quad \(S/G_o\subset U/G_o\)};
+ \draw[flow] (4.74,3.42)--(4.74,1.39);
+ \node[anchor=west] at (5.01,2.41) {take the effective quotient};
+ \node[anchor=east,cobalt] at (11.85,3.91) {$G_o\simeq\Aut_{\mathbb P(V)}(X)$};
+\end{fig}
+\captionline{Here \(G_o\) is the arithmetic point stabilizer after
+central sign rigidification. The diagram uses the stabilizer
+identification claimed in the notes.}
+\medskip
+
+Arithmetic transformations permute the rays and transport the jet.
+The characteristic test keeps \(S\) invariant. The notes use the
+projective action on the residue frame to test the kernel and
+naturality on a slice to lift every projective automorphism.
+The stack comparison uses this actual action, with no level structure
+or boundary roots. The marked result concerns the full \emph{reduced}
+inverse image of the coarse germ. These are the analytic steps toward
+the proposed algebraic open immersions into the reduced coarse image
+and the schematic rigidified stack image.
+\end{panel}
+\takeaway{The proposed open immersion needs the whole reduced germ and the effective stabilizer.}
+
+\plate{7}{ONE ELLIPTIC TAIL}{One cusp leaves a vertex}
+{Projection from an ordinary cusp gives a canonical curve on a quadric cone. Its equation is read from two different Taylor orders.}
+\begin{panel}
+\sub{Find the missing direction in the Hessian}
+At the cusp write \(F=x_0q(z)+p(z)\), where \(q\) has rank three.
+For a generator \(v\) of its kernel, \(p(v)\ne0\).
+The genus-four curve \(C=V(q,p)\) misses the vertex \([v]\).
+\begin{fig}{6.65}
+ \coordinate (v) at (5.73,5.88);
+ \draw[axis] (v)--(1.55,.88) (v)--(9.91,.88);
+ \draw[axis,densely dotted] (v)--(5.73,.26);
+ \foreach \y/\r/\depth in {1.12/3.98/.54,2.52/2.80/.38,3.99/1.58/.22}{
+  \draw[structure,densely dotted] ({5.73-\r},\y) arc (180:0:\r\space and \depth);
+  \draw[structure] ({5.73-\r},\y) arc (180:360:\r\space and \depth);}
+ \draw[auxiliary] (v)--(8.59,.54);
+ \foreach \x/\y in {6.83/3.83,7.68/2.25,8.50/.73} \node[dot] at (\x,\y) {};
+ \node[apex] at (v) {};
+ \node[above=3pt] at (v) {$[v]$};
+ \node[anchor=west,ochre] at (8.28,2.97) {one ruling line};
+ \node[anchor=west,cobalt] at (9.12,1.95) {$C$};
+\end{fig}
+\captionline{Schematic view of the cone, with a general ruling drawn
+dashed. Its three intersections with the cubic section lie away
+from the vertex. The dotted arcs indicate the far side.}
+\medskip
+
+The known product description for a smooth core and tail gives
+\(E\times\Jac(C)\); in the notes the boundary version uses
+\(E\times\bar t_4(C)\). On the weighted cusp modification of
+\(y^3+Ay+B\) the weights are \((2,3)\).
+The exceptional line keeps the elliptic modulus, including the nodal tail.
+\end{panel}\hfill
+\begin{panel}
+\sub{Differentiate at the vertex}
+Use the normalized even ruling theta function \(h\) on the core.
+In the dualizing frame put \(Q=h''(0)\) and \(K=h^{(4)}(0)\). The
+working jet identity reads
+\[
+ C=V\bigl(Q(z,z),K(v,z,z,z)\bigr),\qquad
+ v\in\ker Q,\quad K(v,v,v,v)\ne0 .
+\]
+On a ruling write \(w(y)=w_0+yv\). Put \(H(y)=K(w(y),w(y),w(y),w(y))\).
+Abel tangent identities in the notes give \(H'(y_j)=0\) at the
+three roots of the section on that ruling.
+\begin{fig}{4.35}
+ \draw[auxiliary] (.92,2.46)--(11.12,2.46);
+ \foreach \x/\j in {3.45/1,6.05/2,8.65/3}{
+   \node[dot] at (\x,2.46) {};
+   \node[above=5pt] at (\x,2.46) {$y_\j$};
+   \node[below=5pt] at (\x,2.46) {$H'(y_\j)=0$};}
+ \node[below] at (6.05,.81) {$H'(y)=4K(v,v,v,v)\prod_j(y-y_j)$};
+\end{fig}
+\captionline{One affine ruling coordinate, with three distinct
+roots. The displayed factorization is exact. The collinear positions
+schematize the roots, which may be complex.}
+\medskip
+
+If the vertex coefficient vanished, \(H'\) would have degree at most
+two and would vanish identically. The residue identities give
+\(H(y_j)=c P'(y_j)^2\) with \(c\ne0\) and \(P=\prod_j(y-y_j)\).
+The partial fraction relation \(\sum_j1/P'(y_j)=0\) rules out equal
+nonzero squares. Hence the vertex coefficient survives.
+The proposed one-cusp immersion also uses the nodal inverse.
+\end{panel}
+\takeaway{The Hessian gives the cone, and the derivative toward its vertex gives the cubic section.}
+
+\plate{8}{TWO LABELLED TAILS}{Two tails remember a contact}
+{A theta-line gives a square on the quartic. Its two roots supply an assignment to the elliptic factors, and the choices meet at a double root.}
+\begin{panel}
+\sub{Choose which contact goes first}
+In the marked product \(E_1\times E_2\times\bar t_3(D)\),
+\(D\) is an irreducible nodal plane quartic (allowing a smooth one)
+or two smooth transverse conics. A theta-line \(L=0\) cuts out
+the square of a binary quadratic. Write the restriction as
+\(A^2B^2\); choosing the contact \(A=0\) first specifies the
+ordered endpoints in the plane reconstruction
+\[
+  F=XYL+XA^2+YB^2+C,\qquad D=V(A^2B^2-LC).
+\]
+\begin{fig}{5}
+ \foreach \sx/\d/\lab in {2.8/1/{distinct contacts},9.15/0/{double contact}}{
+  \begin{scope}[shift={(\sx,1.66)},x=1.22cm,y=.83cm]
+    \draw[axis] (-1.69,0)--(1.69,0);
+    \draw[structure,samples=61,domain=-1.47:1.47,variable=\x]
+         plot ({\x},{.65*(\x*\x-\d)^2});
+    \node[below] at (0,-.91) {\lab};
+  \end{scope}}
+ \node[dot] at (1.58,1.66) {};
+ \node[hollow] at (4.02,1.66) {};
+ \node[below=4pt,cobalt] at (1.58,1.66) {$-\sqrt\delta$};
+ \node[below=4pt,ochre] at (4.02,1.66) {$+\sqrt\delta$};
+ \node[hollow,minimum size=8pt] at (9.15,1.66) {};
+ \node[dot] at (9.15,1.66) {};
+ \node[below=4pt] at (9.15,1.66) {$0$};
+ \node[right] at (11.2,1.66) {$L$};
+\end{fig}
+\captionline{Same-scale real affine plots of \(y=(x^2-\delta)^2\) for
+\(\delta=1,0\), against \(L\colon y=0\). These are local contact
+models. The two markers coalesce while their multiplicities add.}
+\medskip
+
+A general smooth quartic has \(28\) bitangents, giving \(56\) marked
+choices. If \(J\) indexes nodes on the line, first pass to the line
+cover by adjoining a square root of each smoothing parameter for
+\(i\in J\). At double contact there is one point of local contact
+degree two over the line cover.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep both elliptic-to-core rows}
+After eliminating three mixed coordinates and removing the node
+factors, two pairings in the remaining columns have analytic matrix
+coefficients. At coincidence the cyclic basis puts the equations in
+the form
+\[
+ ad+bc=0,\qquad ac+\delta bd=0 .
+\]
+Discard the components where an elliptic factor splits off.
+Where \(b,d\ne0\), divide by them. The first equation makes
+\(a/b=-c/d\). The second squares that common value to \(\delta\).
+\begin{fig}{4.37}
+ \node[anchor=east] at (3.1,2.76) {$\lambda=a/b$};
+ \node[anchor=west] at (8.94,2.76) {$-\lambda=c/d$};
+ \draw[structure] (3.36,2.76)--(5.17,2.76);
+ \draw[auxiliary] (6.89,2.76)--(8.65,2.76);
+ \node at (6.03,2.76) {$\lambda^2=\delta$};
+ \draw[flow] (6.03,2.36)--(6.03,1.68);
+ \node[below] at (6.03,1.6) {at \(b=d=0\), keep \(\lambda\)};
+\end{fig}
+\captionline{The two contact directions are tracked by separate
+rows. At the product both ratios lose their denominators.
+The finite normalization proposed in the notes retains their value.}
+\medskip
+
+The proposed chart is
+\(\delta=\lambda^2,\ a=\lambda b,\ c=-\lambda d\),
+with \(b,d\) free. Its diagonal has ideal \((b,d)\); there
+\(\lambda\) selects the contact. The coarse normalization takes the
+chart stabilizer quotient. Over these products the proposed
+two-cusp open image has \(J=\varnothing\). The proposed GIT inverse
+forgets the assignment and also covers nodal contacts, with
+\(A_3\) at the corresponding endpoints.
+\end{panel}
+\takeaway{At a contact collision the normalization retains the square root that distinguishes the two labelled choices.}
+
+\end{document}
