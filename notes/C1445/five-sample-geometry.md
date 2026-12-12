@@ -139,3 +139,22 @@ The remaining central-value question is the absolute comparison of this
 specific residue with a CM differential. For the full law, Section 7 of
 `2026-12-11-full-distribution.md` now supplies the explicit symmetric-square
 equation and the normalized global solution.
+
+## Comparison with the C1439 junction report
+
+Read `notes/C1439/2026-12-11-c1439-junction-k3-periods.md` in full on 11 December. Its §2.3 proposes
+\[
+ d_5\stackrel{?}{=}
+ \frac{\Gamma(1/8)\Gamma(3/8)}{6\pi\,\Gamma(5/8)\Gamma(7/8)}.
+\]
+Treat this as a candidate. The reported numerical agreement has not been independently certified here. In particular the factor $1/6$ is open. The integral cycle in §2.2 of that report agrees with the norm-ten class above. The two residue conventions differ by a factor of two from the radial equation. When comparing over number fields, track also the Euclidean volume normalization, which incurs $\sqrt5$ on passing to a rational difference basis of the centered hyperplane.
+
+The endpoint-normalized symmetric square and the discriminant-ten Shimura uniformization in Sections 7 and 7.1 of `2026-12-11-full-distribution.md` supply another precise target. In that notation the conjecture is equivalent to
+\[
+ \Re (uv)_{\mathrm{cont}}(0)
+ =\frac{\sqrt{15}}{16}\frac{\Gamma(1/8)\Gamma(3/8)}
+ {\Gamma(5/8)\Gamma(7/8)} .
+\]
+Indeed multiply the proposed value by $\pi(15/4)^{3/2}/5$. This reduces the problem to the scale of one connection coefficient between the elliptic points of discriminants $-20$ and $-8$, with prescribed real continuation past the point of discriminant $-40$. Neither the differential equation nor the CM field alone determines this arithmetic evaluation.
+
+At four the finite part in §7 of the junction report follows in Section 6.6 of the distribution note. At eight and ten the fixed-size system determines the densities without nested recursion. It does not establish the proposed higher CM interpretations. Finite Frobenius samples alone do not prove those identifications.

@@ -341,6 +341,24 @@ All other moments are of lower order. For odd $m\ge1$ the coefficient is nonzero
 \]
 with the Gaussian $Y$ of Section 3. In particular this method uses only rational arithmetic at any fixed moment index. At six the shorter recurrence (3) is preferable.
 
+### 6.6. The four-sample finite part
+
+The same system settles the small logarithm question in §7 of the C1439 junction report. At $n=4$ we have $Q_4=(1-t^2)f'-(2/3)tf$. Equation (2) at $j=4$ is $0=-4f'-4(tf)''-4Q_4-12tQ_4'$, giving
+\[
+ t(1-3t^2/4)f''+(1-9t^2/4)f'-(2/3)t f=0.
+\]
+Put $s=3t^2/4$. This becomes $s(1-s)f_{ss}+(1-2s)f_s-2f/9=0$. The endpoint shell in Section 6 has value $1/(2\sqrt3)$. Regularity at $s=1$ therefore yields
+\[
+ f_4(t)=\frac1{2\sqrt3}\,{}_2F_1(1/3,2/3;1;1-3t^2/4),
+ \qquad 0<|t|<2/\sqrt3 .
+\]
+The same zero-balanced expansion as in Section 5.1 now uses
+$2\psi(1)-\psi(1/3)-\psi(2/3)=\log27$. Hence
+\[
+ f_4(t)=\frac1{2\pi}\log(6/|t|)+O(t^2|\log|t||).
+\]
+In the unscaled sphere convention of that report $p_4(v)=2 f_4(2v)$, giving exactly $\pi^{-1}\log(3/|v|)+o(1)$.
+
 ## 7. Five observations give a symmetric square
 
 Let $a_5=1/\sqrt6,\ b_5=3/2$ and
@@ -424,5 +442,5 @@ The extra-juice and Tao-style pass asked which inputs can be removed, which oper
 1. **Settled in this argument.** The distribution is fixed by geometry at the endpoints and crossings. The central Gamma normalization is unnecessary for the distribution algorithm. Conversely the algorithm evaluates the central height as a convergent period integral. It does not give an independent proof of the Gamma evaluation.
 2. **Settled in this argument.** The two cancellations at six give an order-two operator on the derivative. Logarithmic monodromy and the rational inhomogeneous equation exclude smaller orders. The five-sample order-three operator has a different explanation via the symmetric square. The discriminant-ten comparison gives irreducibility and minimal order three at five. The degree and determinant arguments give an explicit order bound in every dimension.
 3. **Settled in this argument.** The real connection is a beta integral. It includes the terms that disappear if one simply continues the analytic branch. The rank-one residue argument includes the nilpotent case in dimension two of the sphere. Separate checks reproduced the six-sample calculation and tested both the connection and the resonance argument. An independent cold read of the first assembled proof recommended minor revision and identified no blocking defect. Section 6.5 and the Shimura comparison were added subsequently. The external Gamma evaluation and the source of the switching formulas were outside that review.
-4. **Open.** Minimal orders at general $n$, integral geometric realization of the explicit six-sample hypergeometric pullback, and an absolute CM evaluation at five. Neither the scalar ODE nor the symmetry argument identifies an elliptic family giving an integral comparison of differentials.
+4. **Open.** Minimal orders at general $n$, an explicit correspondence between the two six-sample K3 surfaces, and an absolute CM evaluation at five. See `2026-12-11-elliptic-slope.md` for the actual elliptic period, its integral over the skewness parameter and the second rank-20 lattice. Neither the scalar ODE nor the symmetry argument identifies an elliptic family giving an integral comparison of differentials.
 5. **Open priority.** See `sampling-literature.md`. An exact distribution by recursion in sample size already exists. The objects to compare are the fixed-size system, the scalar reductions, minimality and the full connection constants. The original historical sources and forward citations need checking before a novelty claim. No numerical experiments or generated evidence enter this report.
