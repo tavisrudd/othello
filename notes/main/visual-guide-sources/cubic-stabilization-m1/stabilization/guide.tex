@@ -1,0 +1,293 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What Survives Stabilization?},pdfauthor={Tavis Rudd},
+ pdfsubject={A visual guide to cubic threefolds, rationality and reconstruction},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\kind}[1]{{\sizeat{9.5}{11.5}\color{secondary}\itshape #1}}
+\newcommand{\sub}[2]{\par\noindent\hbox to \linewidth{{\sizeat{16}{18}#1}\hfil\hspace{6pt}\kind{#2}}\par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/cubic-stabilization-m1}{\mono{github.com/tavisrudd/cubic-stabilization-m1}}}
+\newcommand{\paperlink}[2]{\href{#1}{\textcolor{blue}{\textbf{#2}}}}
+\newcommand{\sharppaper}{\paperlink{https://doi.org/10.5281/zenodo.21937490}{Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds}}
+\newcommand{\thetapaper}{\paperlink{https://doi.org/10.5281/zenodo.25111797}{Theta Reconstruction of Cubic Threefolds and Their Degenerations}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}[1][1]{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=#1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\A}{\mathbf A}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\newcommand{\caipaper}{\paperlink{https://arxiv.org/abs/2608.01577}{The cubic threefold is symplectically irrational}}
+\newcommand{\gongpaper}{\paperlink{https://arxiv.org/abs/2609.21642v1}{Irrationality of the first stabilization of a complex smooth cubic threefold}}
+\newcommand{\tzpaper}{\paperlink{https://arxiv.org/abs/2608.20029v2}{Universal torsors over quartic del Pezzo surfaces and stable rationality}}
+\newcommand{\voisinpaper}{\paperlink{https://arxiv.org/abs/2611.14417v2}{On the stable birational type of Fano threefolds}}
+\newcommand{\pencilpaper}{\paperlink{https://doi.org/10.5281/zenodo.25031479}{Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil}}
+\newcommand{\selmerpaper}{\paperlink{https://doi.org/10.5281/zenodo.24802771}{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve}}
+\mono{VISUAL GUIDE / CUBIC THREEFOLDS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}What survives\\stabilization?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A guide to rationality and reconstruction\par}
+\vspace{32pt}
+{\sizeat{13}{16}One-Stabilization Irrationality and\\Hodge Conservation for Fano Threefolds\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}\par
+\vspace{16pt}
+Give a cubic one free variable. Can you still tell which cubic you started with? Give it a second. Ask again.
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\sizeat{12}{15}}]
+\foreach \x/\lab in {1.3/{cubic},5.6/{one variable},10.8/{two variables}}
+ \node[secondary] at (\x,6.2){\lab};
+\foreach \y/\t in {5/5,3.6/7,2.2/11,.8/13}{
+ \node at (1.3,\y){$\mathcal X_{\t}$};
+ \draw[->,secondary](1.95,\y)--(4.2,\y);
+ \node[blue]at(5.6,\y){$\mathcal X_{\t}\times\PP^1$};
+ \draw[->,gold,thick](7,\y)--(10.1,3+.22*\y-.64);}
+\node at(10.76,3.0){$\PP^5$};
+\end{tikzpicture}\par\vspace{9pt}\raggedright
+\captionline{\kind{from the paper}\enspace Each arrow adds a free variable. The four middle entries are pairwise nonbirational over $\C$. One more variable makes all four rational over $\Q$. See plate 3 and Theorem 1.3 of the rationalization paper.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in five plates}
+
+\plate{1}{CAI / THE CUBIC}{A turn around zero}
+{A fractional power of $z$ changes when $z$ goes once around zero. What can a change of coordinates hide?}
+\begin{panel}
+\sub{The two exponents}{from the paper}
+In \caipaper, Jiaji Cai computes the fractional powers in formal solutions of the quantum connection. Compare the cubic's rank-two even block with that of a curve of positive genus.
+\begin{fig}
+\foreach \x/\name in {3/{cubic threefold},9/{curve}}{
+ \node at(\x,5.1){\name};
+ \draw[secondary!60] (\x,2.65)circle(1.6);
+ \foreach \a in {0,60,...,300}\fill[secondary] (\x,2.65)++(\a:1.6)circle(1.3pt);
+ \node[secondary,right]at(\x+1.68,2.65){$1$};}
+\foreach \a/\lab in {60/{-5/6},-60/{-1/6}}{
+ \draw[blue,->,thick](3,2.65)--++(\a:1.6);
+ \fill[blue](3,2.65)++(\a:1.6)circle(3pt)node[right=3pt]{$\lab$};}
+\draw[red,->,thick](9,2.65)--(7.4,2.65);
+\draw[red,thick](7.4,2.65)circle(5pt);
+\fill[red](7.4,2.65)circle(2pt);
+\node[red,below]at(8.75,2.22){$-1/2$ twice};
+\node at(3,.26){$z^{-1/6},\ z^{-5/6}$};
+\node at(9,.26){$z^{-1/2},\ z^{-1/2}$};
+\end{fig}
+\captionline{Each label gives the exponent $a$. The corresponding point is $e^{2\pi i a}$. The double dot records multiplicity two. See Cai, \S\S1 and 3, for the calculation and Theorem 1 for symplectic irrationality.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Try shifting by an integer}{visual proof}
+Multiplying $z^a$ by $z^k$ shifts the exponent by $k$. Could integer shifts move either of the two cubic exponents onto the curve's exponent?
+\begin{fig}
+\foreach \y/\a/\lab/\col in {4.38/1/{-5/6}/blue,2.7/3/{-1/2}/red,1.02/5/{-1/6}/blue}{
+ \node[left]at(1.8,\y){$\lab$};
+ \draw[secondary!40](2.1,\y)--(11.3,\y);
+ \foreach \k in {0,1,2}{
+ \fill[\col] (2.1+3.06*\k+.51*\a,\y)circle(3pt);}}
+\foreach \x in {2.1,5.16,8.22,11.28}\draw[secondary!65,dashed](\x,.5)--(\x,4.9);
+\foreach \x/\l in {2.1/-1,5.16/0,8.22/1,11.28/2}\node[below]at(\x,.5){$\l$};
+\end{fig}
+\captionline{Each strip repeats after one unit. The dots sit at offsets $1/6$, $3/6$ and $5/6$ in every strip. No blue dot ever lines up with a red one.}
+\medskip
+This proves the mismatch of exponent classes. Cai uses a blowup comparison to turn that mismatch into an irrationality theorem for the cubic itself.
+\end{panel}
+\takeaway{One free variable raises the dimension. A surface can now enter the blowup calculation.}
+
+\plate{2}{RUDD / GONG AND XU}{What can a surface contribute?}
+{If a smooth complex cubic threefold $X$ became rational after one stabilization, blowups and blowdowns would connect $X\times\PP^1$ to $\PP^4$.}
+\begin{panel}
+\sub{Two routes through the blowup}{from the paper}
+The formal proof in the \paperlink{https://doi.org/10.5281/zenodo.22088961}{25 August deposit} (Theorem 1.1 and \S2) keeps independent parameters for the centre. The current proof counts whole rank-two blocks with distinct exponent classes.
+\begin{fig}
+\node at(6,5.03){Iritani's formal blowup decomposition};
+\draw[->,blue](5.26,4.65)--(2.9,3.82);
+\draw[->,gold](6.74,4.65)--(9.1,3.82);
+\node[blue]at(2.9,3.42){formal base change};
+\node[gold]at(9.1,3.42){analytic comparison};
+\node at(2.9,2.75){Rudd};
+\node at(9.1,2.75){Gong and Xu};
+\draw[->,blue](2.9,2.32)--(5.26,1.38);
+\draw[->,gold](9.1,2.32)--(6.74,1.38);
+\node at(6,.92){each count survives a blowup};
+\node at(6,.32){in dimension four};
+\end{fig}
+\captionline{\kind{illustration}\enspace The arrows omit the comparison proofs. The two counts are defined differently. See \S\S3--4 of the main paper and Theorem 3.6 and Corollary 3.7 of the independent September proof by Gong and Xu, \gongpaper.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Count along the chain}{local argument}
+Use the main paper's exponent count $I$. Blowing up a smooth centre $Z$ of codimension $r$ adds $r-1$ copies of $I(Z)$. In dimension four all three possible contributions vanish.
+\begin{fig}
+\foreach \x/\l in {1.55/centre,5.6/copies,10.12/change}\node[secondary]at(\x,4.98){\l};
+\foreach \y/\l/\n in {3.95/point/3,2.75/curve/2,1.55/surface/1}{
+\node at(1.55,\y){\l};
+\foreach \i in {1,...,\n}\node[draw=blue,circle,inner sep=2.1pt]at(5.6+\i-.5-.5*\n,\y){$0$};
+\node at(10.12,\y){$+\,0$};}
+\draw[secondary!50](.4,.86)--(11.6,.86);
+\node[blue]at(3,.28){$I(X\times\PP^1)=2$};
+\node at(6,.28){$\ne$};
+\node[red]at(9,.28){$I(\PP^4)=0$};
+\end{fig}
+\captionline{The vanishing for centres and the endpoint counts are inputs from \S\S3--4. Each circle represents a whole copy of the centre's count. A blowdown subtracts the same zero.}
+\medskip
+No sequence of these moves takes $2$ to $0$. The cubic stays irrational after one stabilization.
+\end{panel}
+\takeaway{The product with a line doubles the cubic count. Every allowed change of model preserves it.}
+
+\plate{3}{TSCHINKEL AND ZHANG / EXACT LEVEL TWO}{When the second variable changes everything}
+{A variety is stably rational if adjoining some number of independent variables makes its function field rational. How many are needed?}
+\begin{panel}
+\sub{Two explicit cubics}{local argument}
+Tschinkel and Zhang construct smooth cubics $X_1,X_3$ over $\Q$ and prove stable rationality in \tzpaper, \S5, Propositions 5.1 and 5.3 at $r=0$. Write $\ell$ for the least number of variables.
+\begin{fig}
+\node[blue]at(4,4.85){one-stabilization theorem};
+\draw[blue,thick,->](.9,3.95)--(6.1,3.95)node[midway,above]{$\ell\ge 2$};
+\foreach \x/\v in {1/0,3.5/1,6/2,8.5/3,11/4}{
+\node at(\x,3.06){$\v$};
+\draw[secondary!60](\x,2.65)--(\x,2.49);}
+\draw[secondary!60](.7,2.58)--(11.4,2.58);
+\draw[gold,thick,->](11.1,1.95)--(5.9,1.95)node[midway,below]{$\ell\le 2$};
+\draw[ink,thick](6,3.06)circle(.42);
+\node[gold]at(8.12,.64){quartic del Pezzo fibration};
+\end{fig}
+\captionline{The generic quartic del Pezzo surface becomes rational with two variables over the function field of the base line. The lower bound of plate 2 extends by descent to characteristic zero. It excludes $\ell=1$ and hence also $\ell=0$.}
+\medskip
+Theorems 1.2 and 7.1 of \sharppaper\ give exact level two for both examples over every characteristic-zero field.
+\end{panel}\hfill
+\begin{panel}
+\sub{Infinitely many classes become one}{from the paper}
+The cover uses another family, $\mathcal X_t$ in equation (1) of the rationalization paper with $B=ty^3$. Take positive squarefree integers $t$ prime to six. Distinct parameters differ at a prime dividing just one.
+\begin{fig}
+\node[secondary]at(2,4.8){$t$};
+\foreach \i/\l in {1/5,2/7,3/11,4/13}{
+\node at(2,5.06-.94*\i){$\l$};
+\node at(2+1.9*\i,4.8){$p=\l$};
+\foreach \j in {1,2,3,4}{
+\ifnum\i=\j
+\node[blue,draw=blue,circle,inner sep=2pt]at(2+1.9*\j,5.06-.94*\i){$1$};
+\else
+\node[secondary]at(2+1.9*\j,5.06-.94*\i){$\ne 1$};
+\fi}}
+\node at(5.8,.42){potential toric rank of $J(\mathcal X_t)$ at $p$};
+\end{fig}
+\captionline{\kind{exact example}\enspace Choose two rows. In the column labelled by the first row's prime, the first rank is $1$ and the second is $0$ or $3$. See \S6 for the local formula.}
+\medskip
+An isogeny would preserve these ranks. Birational first stabilizations would give such an isogeny by plate 4. Yet every $\mathcal X_t\times\PP^2$ is rational over $\Q$ (Theorem 1.3 of the rationalization paper).
+\end{panel}
+\takeaway{Infinitely many different first stabilizations belong to one stable birational class.}
+
+\plate{4}{VOISIN / RECONSTRUCTION}{How much of the family do we need?}
+{The previous examples are special. For a very general complex cubic threefold, even its stable birational class determines its equation up to coordinates.}
+\begin{panel}
+\sub{Two ways to reach an isogeny}{from the paper}
+Compare smooth complex cubic threefolds $X,Y$. Write $J$ for the intermediate Jacobian. A rational Hodge isomorphism on $H^3$ gives an isogeny of Jacobians by clearing denominators.
+\begin{fig}
+\node[blue]at(2.8,5){one stabilization};
+\node at(2.8,4.26){$X\times\PP^1\sim_{\rm bir}Y\times\PP^1$};
+\node[gold]at(9.15,5){any stabilization};
+\node at(9.15,4.26){$X\sim_{\rm stab}Y$};
+\draw[blue,->](2.8,3.88)--(2.8,3.06);
+\draw[gold,->](9.15,3.88)--(9.15,3.06);
+\node at(2.8,2.68){$H^3(X,\Q)\cong H^3(Y,\Q)$};
+\node at(9.15,2.68){$J(X)\longrightarrow J(Y)$ nonzero};
+\draw[blue,->](2.8,2.26)--(5.3,1.17);
+\draw[gold,->](9.15,2.26)--(6.7,1.17);
+\node at(6,.7){$J(X)$ and $J(Y)$ are isogenous};
+\end{fig}
+\captionline{Left, Theorem 1.3 of the main paper applies to every such pair. Right, Voisin requires that $X$ have no cohomological decomposition of the diagonal for the first arrow. For the second, take $J(X)$ simple. Both Jacobians have dimension five.}
+\medskip
+In \voisinpaper, Proposition 1.6 and Theorem 1.3(a), Voisin obtains $X\cong Y$ for very general $X$ in the full moduli space and any such stably birational $Y$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Seven directions, nine parameters}{local argument}
+A special family might lie entirely in the exceptional set. Test its own period directions. Each direction contracts a cubic in five variables to a linear form, imposing at most five conditions.
+\begin{fig}
+\node at(6,5.02){$35$ coefficients of a cubic};
+\foreach \i in {0,...,6}{
+\foreach \j in {0,...,4}{
+\ifnum\i=6
+\draw[gold,thick](1.8+1.2*\i,1.8+.53*\j)rectangle ++(.96,.4);
+\else
+\fill[blue](1.8+1.2*\i,1.8+.53*\j)rectangle ++(.96,.4);
+\fi}}
+\draw[blue](1.8,1.56)--(1.8,1.33)--(8.76,1.33)--(8.76,1.56);
+\node[blue]at(5.28,.87){six directions give at most $30$ conditions};
+\node[gold]at(9.46,.87){$+5$};
+\end{fig}
+\captionline{Six directions leave at least five coefficients free. Seven could leave just one, the scale of the equation. The diagram counts available conditions. They need not be independent.}
+\medskip
+In \S6 of the working notes \thetapaper, seven directions suffice in a specific family to recover a very general cubic from its isogeny class. In a fixed nine-dimensional family the diagonal obstruction also holds. There a very general member is determined even by its stable birational class among smooth cubics.
+\end{panel}
+\takeaway{Seven directions suffice for the isogeny test. The stable birational argument needs an additional input.}
+
+\plate{5}{THE ICOSAHEDRAL PENCIL}{What does the invariant remember?}
+{On this pencil the intermediate Jacobian is isogenous to the fifth power of an elliptic curve $R_z$. Compare three smooth members over $\C$.}
+\begin{panel}
+\sub{Separate Klein from both neighbours}{local argument}
+Use Theorem C and Table 2 of \pencilpaper. The elliptic curves have complex multiplication. The discriminant $D$ of the order gives the field $\Q(\sqrt D)$.
+\begin{fig}
+\foreach \x/\lab in {1.9/member,6.7/$D$,10/field}\node[secondary]at(\x,4.98){\lab};
+\foreach \y/\n/\v in {3.88/Fermat/{-3},2.64/Fricke partner/{-27},1.04/Klein/{-11}}{
+\node at(1.9,\y){\n};
+\node at(6.7,\y){$\v$};
+\draw[secondary!40](3.8,\y)--(5.95,\y);}
+\draw[blue](7.5,3.88)--(8,3.26)--(7.5,2.64);
+\node[blue]at(10,3.26){$\Q(\sqrt{-3})$};
+\draw[secondary!50,dashed](.4,1.88)--(11.6,1.88);
+\node[red]at(10,1.04){$\Q(\sqrt{-11})$};
+\end{fig}
+\captionline{An isogeny of elliptic curves identifies their rational endomorphism algebras. An isogeny of their fifth powers would have at least one nonzero elliptic component, itself an isogeny.}
+\medskip
+The fields differ across the dashed line. By the main paper's Theorem 1.3, Klein's first stabilization cannot be birational to either of the other two.
+\end{panel}\hfill
+\begin{panel}
+\sub{Now try the top two rows}{exact example}
+The Fricke involution interchanges the ends of a three-isogeny. Start with the Fermat member and apply $z\mapsto729/z$ (Propositions 4.1--4.2 of the pencil paper).
+\begin{fig}
+\node[blue]at(2.55,4.78){Fermat};
+\node[blue]at(9.45,4.78){Fricke partner};
+\node at(2.55,3.75){$z=-3$};
+\node at(9.45,3.75){$z=-243$};
+\draw[blue,->](4.05,3.75)--(7.95,3.75)node[midway,above]{$729/(-3)$};
+\node at(2.55,2.45){$R_{-3}$};
+\node at(9.45,2.45){$R_{-243}$};
+\draw[blue,->](4.05,2.45)--(7.95,2.45)node[midway,above]{degree $3$};
+\node at(6,1.14){isomorphic rational $H^3$};
+\node[secondary]at(6,.39){different cubic threefolds};
+\end{fig}
+\captionline{Only $z=-3$ gives the Fermat cubic. The two elliptic fifth powers are isogenous, so the rational Hodge structures agree. This leaves birationality after one stabilization undecided.}
+\end{panel}
+\par\vspace{8pt}\hr\vspace{7pt}
+\captionline{\kind{from the paper}\enspace A different Fricke pair, $-11$ and $-729/11$, leads to the same elliptic fifth power up to isogeny. Its two Fano cycles give a basis of a rank-two $7$-adic Selmer lattice. See \selmerpaper, Theorem 1.1 (computer-assisted) and \S2. This is an arithmetic distinction between cycles. No birational invariance of those classes is asserted.}
+\takeaway{The test separates Klein from Fermat. It cannot separate Fermat from its Fricke partner.}
+\end{document}
