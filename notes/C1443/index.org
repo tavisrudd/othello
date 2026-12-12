@@ -105,3 +105,44 @@ Order: before C1436 sub-step B (Tavis 2026-12-11).
 - Pilot stays thm:klein; build the location computation first (Option 1 scope shared with C1436),
   then exactness from one hypothesis structure (Adler: the projective linear automorphisms of
   Klein's cubic are the Weil matrices of PSL_2(F_11) up to scalar).
+
+**** Correction and design (2026-12-11)
+:PROPERTIES:
+:ID: org:01a267f2-70ac-7624-8c61-61dc199f2555
+:ADDED: [2026-12-11 Fri 18:51]
+:END:
+Correction: the location direction is already formalized
+(=TavisRuddFiniteGeom.Papers.IcosahedralCubicPencil.kleinMember_location=, row thm:klein, fragment;
+the pulled-back cubic identity and the inverse of P in the computable Z[zeta_11] model). The step 1
+claim that location was unstarted was wrong (it came from the stale scoping-report table). The
+pilot is the exactness direction only.
+
+Scratch check (not evidence; =scratchpad/c1443/a5pairs.py=): PSL_2(F_11) (order 660) has 2640 pairs
+(x, y) with x^2 = y^3 = (xy)^5 = 1, x, y != 1; all generate an A_5; 4 conjugacy orbits of 660 each
+= 2 subgroup classes (11 + 11 subgroups) x {inner, outer} labelling (2640 = 22 x |Aut A_5|).
+
+Hypothesis (draft, Adler 1978 in its weakest usable form): over a field K, the group of invertible
+5x5 matrices A with Klein(A x) = kappa Klein(x) for some kappa != 0, modulo non-zero scalars, is
+finite of cardinality at most 660. Fidelity: Adler gives Aut(Klein) = PSL_2(F_11) over C; a linear
+automorphism acting trivially on the (non-degenerate) cubic is scalar, so the projective linear
+automorphisms inject into Aut and have order <= 660. Matsumura-Monsky is not needed for this
+direction. Lean then shows the 660 Weil classes are distinct automorphisms, so they are all of them.
+
+Deduction (projective-equivalence form): given invertible A, kappa != 0 with
+Klein(A y) = kappa (s + t c)(y) on H:
+1. sigma |-> [A rho(sigma) A^-1] is a hom A_5 -> projective automorphisms of Klein = Weil image;
+   pull back to psi : A_5 -> PSL_2(F_11) (needs T a projective hom and injective).
+2. Finite: x0 := psi(a0) is conjugate to a fixed involution; for the 48 admissible y, a witness k in
+   the centralizer maps (x, y) to one of 4 reference pairs. Replace A by T(k) A (Klein semi-invariant)
+   and, for the outer labelling, A by A rho(tau) with tau odd in PGL_2(F_5) (sends t to -t).
+3. Reference intertwiners P_1 (existing kleinIntertwiner) and P_2 (other class; new certificate)
+   with P_i rho(sigma) P_i^-1 proportional to T(phi_i sigma) on generators (new certificate; today
+   only the cubic pullback is checked).
+4. B = P_i^-1 A satisfies B rho(sigma) B^-1 = nu(sigma) rho(sigma); nu is a character of A_5, trivial
+   (orders 2, 3, 5 on generators). The commutant of rho(a0), rho(b0) on H is the scalars (explicit
+   linear certificate), so A = mu P_i; then s + t c is proportional to s + t_i c, so t = t_i
+   (s, c independent on H; exists in the package as part of the invariant-cubic rows).
+Cost drivers: the Weil projective hom on PSL_2(F_11) by the index-tree method used for the binary
+icosahedral group: 660 stored 5x5 matrices over Z[zeta_11] and 1320 generator products, sharded
+across modules (estimated the largest certificate of the package); everything else is small.
+Estimate: 6-9 agent-days.
