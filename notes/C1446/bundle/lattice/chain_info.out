@@ -1,0 +1,6 @@
+D1 (nef vs known curves, 20 reflections) D^2 0 D.F 2 nonzero: Th0:2 Ph2:2 Xi1:1 Xi2:1 Ps0:2 la6:2 O:1
+DT (nef vs known curves, 52 reflections) D^2 0 D.F 7 nonzero: Th0:7 Ph1:2 Ph2:5 Xi0:2 Xi1:1 Xi2:4 Ps0:5 Ps1:2 la0:1 la5:1 la6:4
+DT.D1 = 2  DTnef.D1nef = 2
+vertical curves of D1-fibration: 21  reflections used 33
+DT in D1-fibration: DT.D1 = 2  nonzero intersections: Th0:5 Ph1:2 Ph2:3 Xi0:2 Xi2:3 Ps0:3 Ps1:2 la0:1 la6:4 M1:1
+new curves vs old: M1.O,M2.O,M3.O = 0 0 1  M.Xi1: [1, 1, 1]  M.Xi2: [1, 1, 1]

@@ -1,0 +1,23 @@
+(a) u-fibration
+   5*u - 1 = 0 : (0, 0, 2) I2 (x1 points)
+   20*u - 9 = 0 : (0, 0, 3) I3 (x1 points)
+   4*u - 1 = 0 : (0, 0, 4) I4 (x1 points)
+   u = 0 : (0, 0, 6) I6 (x1 points)
+   infinity : (3, 5, 9) III*
+(b) quartic pencil t = x/(u-1/4)
+   432*t - 3125 = 0 : (0, 0, 1) I1 (x1 points)
+   2*t + 5 = 0 : (0, 0, 2) I2 (x1 points)
+   16*t - 135 = 0 : (0, 0, 3) I3 (x1 points)
+   t = 0 : (3, 4, 8) IV* (x1 points)
+   infinity : (4, 5, 10) II*
+(c) Gamma_1(8) universal curve (8-torsion point (0,0))
+   2*d - 1 = 0 : (0, 0, 4) I4 (x1 points)
+   d - 1 = 0 : (0, 0, 8) I8 (x1 points)
+   d = 0 : (0, 0, 8) I8 (x1 points)
+   8*d**2 - 8*d + 1 = 0 : (0, 0, 1) I1 (x2 points)
+   infinity : (0, 0, 2) I2
+(d) Rogers-Wan-Zucker surface, k-fibration
+   k = 0 : (0, 0, 2) I2 (x1 points)
+   k - 1 = 0 : (0, 0, 4) I4 (x1 points)
+   k + 1 = 0 : (2, 3, 10) I4* (x1 points)
+   infinity : (2, 3, 8) I2*

@@ -1,0 +1,7 @@
+i*sqrt2 |Phi0| = 2T  |Phi0|/(pi^2 a^2) = 0.0605110217653365893084904048049  minpoly(deg<=8): None  of square: [-390625, 5800, -16]
+i/sqrt2 |Phi0| = 4T  |Phi0|/(pi^2 a^2) = 0.10576585576127563087014444398  minpoly(deg<=8): None  of square: [390625, -5800, 16]
+D - (4/25)(3sqrt3-sqrt2) a^2   = -2.6728e-51
+a(i sqrt2)^2 - 3F2(z0)         = 0.0
+D - 16(sqrt2-1)K^2/(3pi^2)     = 1.3364e-51
+algebraic identity (4/25)(3sqrt3-sqrt2)*sqrt((1-k^2k'^2)/(1+8x0))*4/pi^2... ratio check: 1.0
+P0 = D/16; (3sqrt3-sqrt2) a^2/(100 P0) = 1.0

@@ -1,0 +1,6 @@
+tau = i*sqrt2  v = [-6, 1, 0] v^2 = -12
+   norm-6 vectors [[0, 0, -1], [0, 0, 1]]  norm-12 vectors [[-6, -1, 0], [6, 1, 0]]  e1.e2 = 0
+   p2/Phi0 = -12   p1/Phi0 = -6*sqrt(2)*I
+tau = i/sqrt2  v = [-3, 2, 0] v^2 = -12
+   norm-6 vectors [[0, 0, -1], [0, 0, 1]]  norm-12 vectors [[-3, -2, 0], [3, 2, 0]]  e1.e2 = 0
+   p2/Phi0 = -6   p1/Phi0 = -3*sqrt(2)*I

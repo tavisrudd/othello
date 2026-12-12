@@ -74,4 +74,10 @@ remaining: an explicit correspondence that tracks form and norm-10 real cycle (f
 Not proved. New: the real cycle is eliminated (d5 = ||omega_0||/pi^2 by the rank-two Riemann relation; I4 = 6 T^2
 checked to 3e-11); T(X/S5) = <6>+<12>; X/S5 is 3-isogenous to the Gamma1(8) = Rogers-Wan-Zucker K3 and lies on the
 Gamma0(3)+ hypergeometric family at tau = i sqrt2. Remaining: one explicit elliptic parameter (note section 6).
+
+2026-12-11 explicit-fibrations pass: [[file:2026-12-11-c1446-explicit-fibrations.md][C1446 explicit fibrations note]].
+Not proved. Certified T in [0.2990369, 0.2991281]. Candidate is equivalent to d5 = (4/25)(3 sqrt3 - sqrt2) 3F2(1/3,1/2,2/3;1,1;z0);
+predicted 16 = 10 (period index) x 2(3 sqrt3 - sqrt2)/125 (form constant, unproved) x 100/(3 sqrt3 - sqrt2) (Chowla-Selberg).
+Explicit two-step chain to a IV*,IV*,I6 fibration found, but without 3-torsion; the Gamma0(3)+ fibration is still to locate.
 - [[file:2026-12-11-c1446-correspondence.md][C1446 correspondence note]]
+- [[file:2026-12-11-c1446-explicit-fibrations.md][C1446 explicit fibrations note]]
