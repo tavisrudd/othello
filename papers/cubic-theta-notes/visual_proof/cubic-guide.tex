@@ -72,6 +72,8 @@ Take a line through a node. Two intersections with the cubic already
 lie at the node. Where does the third one go? In some directions the
 whole line lies in the cubic. Those directions form a canonical curve.
 Can the limiting intermediate Jacobian tell us which lines to draw?
+The working notes propose to recover the cubic throughout the local
+period image, including its smoothing directions and symmetries.
 The argument is provisional.
 \end{minipage}\hfill
 \begin{minipage}{.505\linewidth}
@@ -612,26 +614,28 @@ ordered endpoints in the plane reconstruction
 \[
   F=XYL+XA^2+YB^2+C,\qquad D=V(A^2B^2-LC).
 \]
-\begin{fig}{5}
- \foreach \sx/\d/\lab in {2.8/1/{distinct contacts},9.15/0/{double contact}}{
-  \begin{scope}[shift={(\sx,1.66)},x=1.22cm,y=.83cm]
-    \draw[axis] (-1.69,0)--(1.69,0);
-    \draw[structure,samples=61,domain=-1.47:1.47,variable=\x]
-         plot ({\x},{.65*(\x*\x-\d)^2});
-    \node[below] at (0,-.91) {\lab};
+\begin{fig}{4.55}
+ \foreach \sx/\d/\lab in {1.94/1/{first choice},5.96/1/{exchange},9.98/0/{collision}}{
+  \begin{scope}[shift={(\sx,1.64)},x=.98cm,y=.53cm]
+    \draw[axis] (-1.72,0)--(1.72,0);
+    \draw[structure,samples=71,domain=-1.4:1.4,variable=\x]
+         plot ({\x},{(\x*\x-\d)^2});
+    \node[below] at (0,-1.56) {\lab};
   \end{scope}}
- \node[dot] at (1.58,1.66) {};
- \node[hollow] at (4.02,1.66) {};
- \node[below=4pt,cobalt] at (1.58,1.66) {$-\sqrt\delta$};
- \node[below=4pt,ochre] at (4.02,1.66) {$+\sqrt\delta$};
- \node[hollow,minimum size=8pt] at (9.15,1.66) {};
- \node[dot] at (9.15,1.66) {};
- \node[below=4pt] at (9.15,1.66) {$0$};
- \node[right] at (11.2,1.66) {$L$};
+ \foreach \x in {.96,6.94}{
+   \node[dot] at (\x,1.64) {};
+   \node[below=4pt,cobalt] at (\x,1.64) {$E_1$};}
+ \foreach \x in {2.92,4.98}{
+   \node[hollow] at (\x,1.64) {};
+   \node[below=4pt,ochre] at (\x,1.64) {$E_2$};}
+ \node[hollow,minimum size=8pt] at (9.98,1.64) {};
+ \node[dot] at (9.98,1.64) {};
+ \node[below=4pt] at (9.98,1.64) {$E_1,E_2$};
 \end{fig}
-\captionline{Same-scale real affine plots of \(y=(x^2-\delta)^2\) for
-\(\delta=1,0\), against \(L\colon y=0\). These are local contact
-models. The two markers coalesce while their multiplicities add.}
+\captionline{Follow the solid dot. The line stays fixed as the two tails
+exchange contacts. The last plot brings the contacts together.
+Local models \(y=(x^2-\delta)^2\) against \(y=0\), at the same scale
+with \(\delta=1,1,0\).}
 \medskip
 
 A general smooth quartic has \(28\) bitangents, giving \(56\) marked
@@ -651,7 +655,7 @@ Near a collision the cyclic basis gives
 Discard the components where an elliptic factor splits off.
 Where \(b,d\ne0\), divide by them. The first equation makes
 \(a/b=-c/d\). The second squares that common value to \(\delta\).
-\begin{fig}{3.97}
+\begin{fig}{3.4}
  \node[anchor=east] at (3.1,2.76) {$\lambda=a/b$};
  \node[anchor=west] at (8.94,2.76) {$-\lambda=c/d$};
  \draw[structure] (3.36,2.76)--(5.17,2.76);
@@ -660,20 +664,24 @@ Where \(b,d\ne0\), divide by them. The first equation makes
  \draw[flow] (6.03,2.36)--(6.03,1.68);
  \node[below] at (6.03,1.6) {at \(b=d=0\), keep \(\lambda\)};
 \end{fig}
-\captionline{At the product both denominators vanish. The proposed normalization
-keeps the common ratio \(\lambda=a/b=-c/d\) as a coordinate.}
+\captionline{Both denominators vanish at the product. Keep the ratio as a coordinate.}
 \medskip
 
-Put \(a=\lambda b,\ c=-\lambda d\), with \(b,d\) free.
-On the diagonal \(b=d=0\) the two pairings become dependent along
-the contact directions. These are the eigenlines
-\([\pm\sqrt\delta:1]\). Squaring their separation gives the contact
-discriminant up to a unit. This is why \(\lambda\) selects a contact.
+Set \(a=\lambda b,\ c=-\lambda d,\ \delta=\lambda^2\).
+The smooth chart with \(\lambda,b,d\) free and the other parameters
+unchanged maps finitely to the residual image since \(\lambda\)
+satisfies a monic equation. The ratio gives the generic inverse,
+so this is the normalization.
+\medskip
+
+On \(b=d=0\) the pairings become dependent in the contact directions,
+the eigenlines \([\pm\sqrt\delta:1]\). Their squared separation gives
+the contact discriminant up to a unit. Thus \(\lambda\) selects a contact.
 \medskip
 
 Take the stabilizer quotient for the coarse normalization.
 The proposed two-cusp open image here has \(J=\varnothing\).
-The proposed GIT inverse forgets the assignment and also covers
+A separate argument for the GIT inverse forgets the assignment and treats
 nodal contacts, with \(A_3\) at the corresponding endpoints.
 \end{panel}
 \takeaway{Two assignments give way to one ramified point. The contact parameter \(\lambda\) survives the collision.}
