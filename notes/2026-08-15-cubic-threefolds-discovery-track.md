@@ -488,3 +488,13 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Discriminator / falsifier:** Enumerate rank-6 regular matroids on 15 elements (or $K_6$ / $K_{3,4}$ / $R_{12}+3$): check whether shell-0 has a binary phase matrix with vanishing gradient and nonzero $6\times 6$ Jacobian determinant.
 **Evidence:** CHECKED for $g=5$ ($R_{10}$, $|\det J| = 2^{15}$); OPEN hunch for $g \ge 6$.
 **Status:** open lead
+
+### 2026-12-11 — The boundary of one skewness family occurs inside the preceding complex family
+
+**Provenance.** C1445 order audit. Beauville, arXiv:1102.1255v1, p. 1 opening display and p. 2 lemma (full text, cache SHA-256 557d09118be20062669cb0d3ef1ec995198e75dbb064322161caab713331ae11), compared with `notes/C1445/2026-12-11-minimal-differential-order.md` §3 and `2026-12-11-full-distribution.md` §7.1 in that directory.
+**Was I looking for this?** No. The question was whether special symmetric complete intersections already supply the rank and monodromy theorem.
+**Observed.** The infinity section $p_1=p_2=p_3=0$ in $n+1$ coordinates admits the linear coordinates $(y_1+u,\dots,y_n+u,-nu)$ with $\sum y_i=0$. Then $p_2(y)=-n(n+1)u^2$ and $p_3(y)=n(n+1)(n+2)u^3$. Over $\mathbf C$ this is the compactified $n$-observation fibre at $t^2=-(n+2)^2/(n+1)$. This is outside the probability interval.
+**Gem signal.** The $S_7$ sextic occurs at six, and the six-coordinate K3 of `skewness-k3` occurs at five at $t^2=-49/6$, corresponding to $9/(2t^2)=-27/49$ in the Shimura coordinate. Does the resulting change of model make the real-cycle comparison across sample sizes explicit?
+**Cheapest discriminator.** Check the CM identification and the descent twist at the five-sample parameter, then compare the differential and integral cycle. The displayed substitution alone does not identify the real periods.
+**Evidence.** REASONED by the two displayed power-sum expansions. The period comparison is OPEN.
+**Status.** Open lead.
