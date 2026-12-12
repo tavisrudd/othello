@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1460
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested continuation of the C1455 boundary argument after updating cards and the lane outline. Keep this comparison and proof review private.
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 08:44]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 08:55]
+  Note: Private audit completed, including full original referee read and targeted checks of polynomial forcing, joint independence and finite-index translations. See 2026-12-12-uncut-audit.md. Priority open.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -36,7 +40,7 @@ The [[file:../C1455/2026-12-12-sunset-order-v0.1.0.md][sunset-order deposit]] co
 
 Keep the audit and any new proofs under =notes/C1460/=. Link from C1445, C1455 and the lane index and findings outline. No paper or mirror changes. Algorithms stay private for the coordinated Ergodis release.
 
-* STARTED Audit the uncut sunset equation, affine monodromy and optimal nonlinear order
+* DONE Audit the uncut sunset equation, affine monodromy and optimal nonlinear order
 :PROPERTIES:
 :ID: org:01a26aea-b955-737d-8977-6192ab23a028
 :ADDED: [2026-12-12 Sat 08:41]
@@ -45,6 +49,17 @@ Keep the audit and any new proofs under =notes/C1460/=. Link from C1445, C1455 a
 - State "STARTED"       from "TODO" [2026-12-12 Sat 08:44] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- State "DONE"       from "STARTED" [2026-12-12 Sat 08:55] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 Check the measure, rational forcing, extra logarithm, translation group, field of coefficients and integral normalization, including the two-edge case. Obtain a fresh referee read and compare with explicit prior statements. Record corrections, the strongest justified result, limits of the search and open questions in a dated report. Stop before release preparation.
+
+Read the [[file:2026-12-12-uncut-audit.md][audit, referee response and mystery ledger]] and [[file:2026-12-12-source-comparison.md][bounded comparison and convention check]]. The original argument passed with minor clarifications. Three private extensions have targeted checks.
+
+- [[file:2026-12-12-polynomial-source.md][Polynomial source]] for all positive lists after clearing the closed operator.
+- [[file:2026-12-12-joint-order.md][Joint jet independence]] under the stated inequivalence and coefficient-field conditions.
+- [[file:2026-12-12-discrete-translations.md][Actual translation lattice]] of finite index for distinct subset sums and certain further arithmetic cases.
+
+The first small case for an exact index is three edges. The lifts of closed generators still need to be identified. Combined referee review and priority remain separate gates before publication.
