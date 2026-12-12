@@ -68,34 +68,71 @@ their applicable locations. No separate visual companion in this first deposit.
 
 * Review and revision
 
-- [ ] Freeze the exact review revision. Follow =review-workflow.md= and use the
+- [X] Freeze the exact review revision. Follow =review-workflow.md= and use the
   context envelope and role prompts in =prompts/=. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use =notes/visual-proof-design.md= for the plate
+- [X] For a visual companion, use =notes/visual-proof-design.md= for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
-- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+- [X] Resolve correctness blockers. Verify affected claims and the reader's route
   through the rendered version. Record outstanding preferences or accepted limits.
   Stop once the brief is met and no substantive unresolved issue remains.
 
 * Before export
 
-- [ ] Record the disposition of the checklist on the owning card. A first release
+- [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Review and release disposition
+
+- Frozen assembled source =d790aca21521565da20374f70a66a892b10ba9aa=. Two
+  fresh independent Astra readers received the manuscript, rendered PDF,
+  README and cold role prompts. They recorded their inferences before seeing
+  the charter. Both returned minor revision, unchanged after the separate
+  calibration. See the [[file:2026-12-12-mathematical-referee.org][mathematical report]] and [[file:2026-12-12-literary-referee.org][literary report]].
+- Both inferred the intended reader, recognition question, transfer of
+  ranks, classification and its scope. Keep the four-step proof, binary
+  example, diagonal, affine power argument and the row dictionary in §1.1.
+  No claim of priority beyond the questions in the specified versions.
+- Owner Astra. Apply local substitutions with a 5% prose budget. M1 and
+  literary 2 separate the ring from the adjacency choice. §1.3 names both
+  pairs and both edge tests. M2 and literary minor 1 reserve D_f for the
+  relation and use w_f throughout §4. Checked the two image signs and
+  the zero-word argument. Literary 1 puts isotropic linearity in the abstract
+  and beside the main theorem. Include the fifteen fibres in the opening.
+- P1 and literary 3. The carry obstruction is now Lemma 5.3 immediately
+  after the height lemma, with a direct pointer from Corollary 3.1. The
+  height proof only splits disjoint supports, so the implication holds
+  before the plane result. Rechecked projection, the prime-field telescoping
+  sum and every use of the lemma. Added context for Lück and Drake from
+  the [[file:../C1444/2026-12-12-marked-quotient-comparison.md][existing comparison]], with no dependence on either proof.
+- Accepted the remaining minor suggestions on theorem order, label and
+  README equivalence. No scope change. No figures or companion planned
+  for this deposit. No unresolved correctness issue identified. Further
+  novelty assessment remains limited by the recorded primary-source access.
+- Revised source =394586222094bb622a3f6a9f39f37955984de200=.
+  TeX word counts 12476 to 12724 (+2.0%, same seven files, wc -w).
+  Rendered 25 pages. Read the graph argument and supporting proofs, checked
+  the abstract, theorem, ring table in prose, graph counts, references and
+  disclosure in the rendered text or pages. Both the initial assembled PDF
+  and the revision passed make check. The revision passed the author,
+  licence, disclosure, metadata and sixteen-path allowlist checks.
+  Authority main.pdf SHA-256
+  =c36eb8f065b76fbd634f1dbf0779236d3f71a3f555bec9a6234950dc4fdd30d9=.

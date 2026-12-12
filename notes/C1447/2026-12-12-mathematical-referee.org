@@ -1,0 +1,290 @@
+#+title: Cold mathematical referee report — symplectic-graph-reconstruction
+#+date: 2026-12-12
+#+options: toc:nil
+
+* Source and coverage
+
+I read /Recognizing Symplectic Graphs from Affine Designs/, working notes,
+December 2026, at d790aca21521565da20374f70a66a892b10ba9aa. I checked the
+inspected files against that snapshot. Under papers/symplectic-graph-reconstruction
+I read main.tex, including its abstract and bibliography, and the six inputs
+reconstruction.tex, gluing.tex, classification.tex, embedded.tex,
+projective.tex and affine.tex in assembly order. I inspected the rendered
+main.pdf, pp. 1–25, using Poppler, and read README.md.
+
+This is an independent cold reading. I used the supplied style and referee
+instructions. No venue, charter, calibration, claim map, prior review or
+external source text informed the judgment. I did no literature search,
+build or artifact replay. The mathematical evidence consists of the paper's
+arguments. I report the limits on attribution separately below.
+
+* Cold identity
+
+- Reader. The title and the 120-vertex puzzle on p. 1 address algebraic
+  graph theorists and finite geometers who know incidence designs. The
+  second natural readership becomes apparent in §1.3, where projective
+  points over local rings acquire affine coordinates.
+- Question. The abstract and the final paragraph before §1.1 ask what an
+  unlabelled graph can recover when each fibre chooses its own directions
+  and every supported pair chooses its own matching. The two rings are the
+  first test of whether the graph detects more than its parameters.
+- Result. Theorem 1.1 on p. 2 characterizes the gluings that admit a
+  translation presentation with linear defects on totally isotropic lines.
+  For each adjacency rule separately, in rank at least three there are two
+  passing types in odd characteristic. In characteristic two there is the
+  zero class and a projective line of nonzero classes up to Frobenius.
+  Definition 1.2 and the display following it on p. 3 specify the target.
+- Mechanism. The abstract promises common coordinates. The paragraph after
+  Theorem 1.1 first explains how to get them. Projecting lists of levels
+  transfers ranks between fibres. The other half of the explanation first
+  comes into focus in Theorem 3.2 and the opening of §4, pp. 8–10.
+  Interchanging two differences isolates a quadratic term. The remaining
+  obstruction to removing the shifts by changing origins is a Witt carry.
+- Boundaries. The support, ordinary affine geometry, inverse matchings and
+  diagonal convention appear on p. 2. The graph family is prescribed.
+  The common-neighbour data alone do not characterize it. The abstract
+  distinguishes the rank-two ring assertion from higher-rank recognition.
+  The first citations on p. 1 locate the motivating questions. The
+  reported computation there motivates an example and supplies no premise
+  to the proofs.
+
+* Summary and contribution
+
+The author first reconstructs the partition and the reflexive test relation
+from either graph. At maximum double-perpendicular size, each point of the
+residue line contributes a full set of q lifts. This equality recovers
+incidence between directions, forces affine level maps, and makes their
+slopes removable by rescaling. The resulting translation data admit an
+explicit isomorphism criterion. A second argument computes the quotient by
+changes of origin and then the action on that quotient. The smaller test on
+matched pairs succeeds exactly for q greater than two in the stated rank
+range. The binary example even rules out a presentation by an unrestricted
+pair function.
+
+* Significance and scope
+
+I consider the combination of an intrinsic test and an exact orbit count
+a substantial contribution for a specialist readership, subject to the
+usual check of priority. In particular, a count taken only above isotropic
+lines controls choices on nonisotropic lines. In even characteristic the
+latter lines still detect the vanishing of the extra coefficient by a
+second count (§3.2). This gives a concrete graph interpretation to part of
+the algebraic classification. Theorems 5.1 and 6.1 also pose and solve a
+well-defined local-to-global problem that a finite geometer can use
+independently of the graphs.
+
+The construction for arbitrary three-ideal rings and the separation of the
+two specified rings already make sense in rank two. I see no claim of a
+rank-two classification of arbitrary gluings or of recognition among all
+divisible design graphs. The caution about singular lifts on p. 9 is apt.
+
+* Correctness and evidence
+
+** Graph reconstruction and the smaller test
+
+I checked the two rows of the table on p. 3. For the opening example
+\(s=8,\ u=4,\ N_4=15,\ N_3=7,\ N_2=3\), giving degree 92 and
+common-neighbour counts 76 and 70 for X. For Y the same-fibre excess
+remains positive even when \(s-2u=0\). Thus recovering fibres before
+recovering D is legitimate. In Theorem 1.3 fixing the residue action fixes
+every parallel class individually, including the class indexed by the
+fibre itself. Intersecting hyperplanes through a pair and comparing
+independent differences forces a scalar even over the binary field.
+Varying the two endpoint levels then identifies the scalars along every
+orthogonality edge. Substitution gives the minus sign in the formula for
+the target pair function.
+
+In Proposition 1.4 the kernel after restriction to \(L^\perp\) is
+\(L/kz\) at residue z. This gives exactly q lifts whenever the prescribed
+function is linear. In §2 the corresponding upper bound uses the number
+of distinct directions, before any identification of coordinates. Equality
+gives full projected list spaces of equal size. The transfer argument
+therefore needs no assumption that the block bijections preserve addition.
+
+I checked the delicate sliced version in §2.5. Conditioning on y recovers
+the rank of \(S\cup\{y\}\), with one dimension removed. The candidate
+\(w'\) is chosen independently of y. The image of the residue line in the
+z-fibre meets the image plane of \(M+kz\) only at the image of z, which is
+off the secant. Two auxiliary y's therefore give distinct planes with just
+the secant in common. There are \(q-1\) choices, exactly enough starting
+at q = 3. On the slice every coordinate except y is nonconstant, and a
+second choice also recovers the omitted slope equation. Coning walks of
+length at most five uses only \(d\ge6\). I find no missing small-rank case.
+
+In §2.6 the nonzero polar form on \(T/L\) fixes the coefficient of the
+quadratic refinement. Its agreement with the value at \(x+y\) is exactly
+the matching equation. The linear extension has two choices when it
+exists. Together with the two choices at each endpoint this proves six
+versus four. The height independence in Proposition 1.4 makes this an
+isomorphism obstruction because the partition and D have already been
+recovered.
+
+** Rings, the quotient and isomorphism types
+
+I checked the radical-coordinate model locally. The annihilator of a
+nonzero radical generator is the maximal ideal, so the digit is well
+defined. Residual unit multiplication accounts for the quotient by the
+residue vector. The kernels defined by \(\ell(z/x)\) are complementary
+and distinct by nondegeneracy of the multiplication pairing with a
+nonzero functional. In Corollary 3.1 it is essential that x and y can be
+nonorthogonal. The three evaluations are legitimate for every
+\(t\in\langle x,y\rangle^\perp\), so the argument really does recover
+the negative carry on every line.
+
+Equation (6) and Lemma 4.1 give the advertised extension. For two meeting
+nonsingular lines the common perpendicular still has form rank at least
+two at \(n=3\). Thus the normalized exceptional coefficient propagates
+even at the lower bound. In Lemma 4.3 each exterior contraction has the
+single primitive \(f(t,-)\) on the plane. In Lemma 4.4 the zero diagonal
+makes the extended bilinear form alternating in characteristic two as
+well. The triangular construction proves surjectivity without dividing
+by two. The inverse image of \(k\omega\) and the scalar quotient contribute
+opposite dimension changes, giving \(n(2n+1)\). I also checked the cross
+term in the singular lift calculation and the change of quadratic
+refinement in §4.5.
+
+In §3.3 the matrix error is alternating and hence absorbed by a height.
+The multiplier cancels in transport of each generator. The residual
+actions are common scaling and field automorphism. Zero and the point at
+infinity contribute two types in even characteristic, and orbit counting
+on the affine parameter gives the stated sum, including four types at
+q = 2. The same isomorphism equation gives the claimed kernel sizes.
+
+** Completeness of the projective and affine arguments
+
+I checked the reductions behind Theorem 5.1. Lemma 5.3 constructs a vector
+space because the defect vanishes on proportional pairs, which is needed
+for distributivity in the scalar argument. In Proposition 5.4, after the
+two normalizations, contraction forces every remaining block into the
+one-dimensional image of e. The independent-pair graph omits proportional
+pairs, but triangles and the explicitly filled four-cycles account for all
+cycles. The final potential recovers all \(q-1\) normalized defect values
+on each remaining line. In §5.4 the difference of complementary projections
+is a coboundary. Comparing the two perspectivities therefore acts on the
+same quotient class and supplies both shears and rescalings.
+
+The issue in Theorem 6.1 is that invariance of a class supplies individual
+lifts without a group section. Lemma 6.4 kills two successive commutators
+by equivariance for additive maps, with no assumption of k-bilinearity.
+The dilation first isolates a complement modulo \(K_1\). Lemma 6.6 then
+identifies its inverse image geometrically. In particular the commutator
+with the lift of \(\chi\) acts trivially on every \(\Lambda_L\) because
+both actions there are translations. This makes the simultaneous centre
+condition credible for all directions at once.
+
+Equations (16)–(17) establish linearity across words. When the power
+vanishes, the averaged additive section has homogeneous centres, and the
+orbit of one affine point gives the rest of the height. Each residual
+line representative is then constant on the affine translates after
+normalization at infinity, hence linear. The carry matrix has power
+\(k_a\), fixing the normalization. For q = 2 I checked the dimension
+\(14-8=6\) and the sole nonzero carry coordinate on the line missing the
+coordinate points. These arguments close the classification without a
+finite search.
+
+** Imports and uncertainties
+
+I accepted standard projective geometry, Nakayama's lemma and the stated
+elementary properties of length-two Witt vectors, including the lift of
+field automorphisms. Their uses respect the dimension, locality and
+finite-field hypotheses. I did not independently check the wording of
+the problems in [1] and [3], the attribution of the small example, the
+diagonal convention in [2], or the wider priority of §§4–6. The paper
+gives specific version and section references for the graph comparisons.
+I found no internal contradiction in those comparisons. Their external
+accuracy remains unassessed. No certificate, trusted execution or formal
+proof is required by the presented argument.
+
+* Exposition and organization
+
+The opening example earns its space. It gives an immediate reason to care
+about a second invariant, and Theorem 1.1 is visible on p. 2. The strongest
+passages are §§2.2–2.5, where the sliced count explains exactly which
+information is lost, and the example at the top of p. 22, where an
+off-line centre changes a square even for the zero word. The latter makes
+the extra condition in Lemma 6.7 necessary to the reader. The abstract
+and README agree on the main scope. The README gives the linearity
+qualification more explicitly. I saw no display or table defect that
+impeded checking the mathematics.
+
+* Major comments
+
+No blocking or substantive mathematical finding. In particular I would
+retain the separate binary arguments and the proof that the power scalar
+varies linearly with the word. Both are needed for the stated generality.
+
+* Minor comments and optional improvement
+
+1. *M1 — minor, §1.3, p. 4, reconstruction.tex lines 190–197.*
+   The final “respectively” can pair the two adjacency conditions with
+   the two functions. This would leave the reader with only two of the
+   four graphs required in Corollary 3.1. The preceding digit calculation
+   gives both rules for each ring. Associate the ordered pair
+   \((X_0,Y_0)\) explicitly with the dual numbers and
+   \((X_{f_{\rm Sp}},Y_{f_{\rm Sp}})\) with the Witt ring.
+
+2. *M2 — minor, §§1.3 and 4.3–4.5, pp. 3 and 12–13.*
+   \(D_f\) denotes the reflexive relation and later the projective word.
+   In particular \(D_f=0\) in Lemma 4.4 would be impossible for the
+   earlier object. The local definitions resolve the proof, but the
+   collision complicates tracing the graph invariant into (7)–(8).
+   Reserve \(D_f\) for the relation and give the word a distinct symbol
+   throughout §4.
+
+3. *P1 — preference, Corollary 3.1 and the end of §5.4, pp. 8 and 18.*
+   The citation to Theorem 5.1 is valid but makes the opening ring
+   question appear to require the entire affine classification. The
+   directness argument in projective.tex lines 338–348 uses only the
+   coordinate carry formula and the disjoint-support steps of Lemma 5.2.
+   Those steps force a hypothetical height to be linear, while summing
+   the scalar carries over the prime field produces \(p[1]\ne0\).
+   Point the corollary specifically to this argument. This gives the
+   ring reader a short independent route without duplicating a proof.
+
+* Editorial recommendation
+
+*Minor revision.* I would support publication for a specialist audience
+after resolving M1 and M2. The sharp recognition threshold and complete
+orbit calculation justify the length. The most delicate reductions work
+at the stated endpoints, and the two local ambiguities can be removed
+without changing a theorem or adding a proof. P1 is optional. This
+recommendation concerns the supplied mathematics and exposition, with
+external attribution and priority left open as specified above.
+
+* Calibrated pass — d790aca21
+
+I read the full approved 12 December C1447 brief, the claims and selected
+source notes in 2026-12-12-graph-priority.md and the disposition and §§2–3
+of 2026-12-12-marked-quotient-comparison.md. The frozen proofs remain the
+mathematical evidence. The comparisons are selective and I have not
+verified the external originals.
+
+** Fit and priorities
+
+The inferred reader, question and proof match the first working-notes
+deposit. The row numbering, diagonal convention and rank transfer before
+compatible coordinates are especially well placed for design theorists.
+Keep the identity matching on the diagonal distinct from the vanishing
+pair-function diagonal. The text already does this. The direct all-lines
+argument in Corollary 3.1 preserves rank two. The binary example and the
+higher-rank restriction are clear. No broader result is needed.
+
+1. *M1 first, minor.* Make both ordered graph pairs explicit on p. 4.
+   Check against §1.1 (Construction 1 gives Y, Construction 2 gives X)
+   and §3.1 (compare X with X and Y with Y across rings). This is the
+   one ambiguity most likely to change the reader's mathematical claim.
+2. *M2 second, minor.* Rename only the projective word in §4. Check
+   (7)–(8), Lemmas 4.3–4.4 and §4.5 against the relation on p. 3.
+3. *P1 remains optional.* A precise pointer to the last paragraph of
+   §5.4 suffices. Keep the supporting proofs in this deposit.
+
+** Judgment after calibration
+
+*Minor revision, unchanged.* I give greater weight to Theorem 6.1 than
+to a possible priority claim for Theorem 5.1. The comparison records a
+classical coordinatization route in higher dimension. Here the affine
+invariant class itself produces the translation group, and its actual
+power coefficient permits subtraction of the carry. Exponent alone
+cannot select that coefficient. The manuscript makes no sweeping priority
+claim. Its version-specific answers are appropriate given the journal
+access gap. No new correctness issue or conflict with the charter emerged.

@@ -1,0 +1,90 @@
+#+title: symplectic-graph-reconstruction — private literary referee report
+#+date: 2026-12-12
+#+subtitle: Independent cold read · d790aca21521565da20374f70a66a892b10ba9aa
+
+* First reading
+
+- Reader :: A finite geometer or algebraic graph theorist interested in how much of a divisible design survives in its graph. I expect fluency with projective duality, parallel classes and semilinear maps. A reader arriving from graphs over rings has a particularly good reason to stay.
+- Question :: Given the symplectic incidence pattern and ordinary affine fibres, how can a graph reveal whether independently scrambled directions and level matchings fit one system of coordinates? Once they do, which choices can an isomorphism erase?
+- Result :: In rank at least three, attaining the full double-perpendicular count over every pair of distinct orthogonal residues characterizes translations whose shifts satisfy the isotropic-line condition. For each adjacency rule, odd characteristic leaves the two ring types. In characteristic two there is a zero class and a projective line of nonzero classes up to field automorphisms.
+- Mechanism :: Common-neighbour counts recover the fibres. Equality leaves exactly q choices above each point of a line. The resulting bijections of lists of levels preserve the sizes of all coordinate projections, hence ranks. Two planes then recover a line the test could never sample directly. After the slopes are removed, the remaining problem is which shifts survive changes of origin. Taking differences in either order isolates a quadratic term in characteristic two. The all-line problem leaves just the Witt carry modulo heights.
+- Boundaries :: The support and fibre geometry are hypotheses. X and Y are classified separately. Matched pairs suffice for q > 2. Over the binary field six can drop to four on changing the heights alone. Rank two gets the ring construction and separation, without the general recognition or enumeration assertion. The singular lifts in §4.5 give a pairing model only.
+- What stayed with me :: The two rings that open the paper both pass the count. Even extending it to nonisotropic lines leaves them tied. The same extension can detect the extra characteristic-two coefficient. That division of labour between counting and changing coordinates is the clearest reason to keep reading after Theorem 1.1.
+
+* Evidence and limits
+
+I checked the nine supplied files byte for byte against the specified snapshot under papers/symplectic-graph-reconstruction. I read main.tex including the abstract and bibliography, reconstruction.tex, gluing.tex, classification.tex, embedded.tex, projective.tex and affine.tex in assembly order, README.md and the rendered main.pdf, pp. 1–25. I inspected the table, theorem and proof breaks, displays and final pages in Poppler renders. I used the supplied editorial prompts and style guide.
+
+Cold stage. No venue specified. Audience calibration and charter comparison are deferred. No claim map, outside sources, prior assessments or authorial intentions entered this reading. I assume the mathematics provisionally. I have assessed the account of its dependencies and scope. I have not checked priority, original citations, a build or a proof independently.
+
+* Summary and contribution
+
+The paper answers the ring construction and partition questions as it attributes them to Kabanov and to Bhowmik and Goryainov. The general inverse problem gives the article its shape. Theorem 1.1 combines recognition, the sharp limit of a cheaper test and enumeration. Theorem 1.3 describes the coordinate freedom for pair functions even before imposing the line condition. Theorem 3.2 supplies the quotient needed to count types. The distinction matters because recognizing the existence of coordinates still leaves a genuine isomorphism problem.
+
+* Significance and scope
+
+The most persuasive contribution for the inferred reader is the passage from arbitrary block permutations to a short list of geometric models using a statistic recoverable from either graph. In §2.2 an arbitrary permutation preserves precisely the feature that matters for the next step, the number of different projected lists. This is an idea a reader could carry to another incidence problem. The binary example earns its place by exhibiting what information the restriction to matched pairs discards. The small ring puzzle also has independent value. Its answer survives below the rank threshold of the main theorem.
+
+* Correctness as communicated
+
+I see no reason from this reading to withhold the paper for a mathematical defect. The proof explicitly recovers D, spends the rank hypothesis in §2.3, and spends the field-size hypothesis twice in §2.5. Proposition 1.4 makes the final inference in §2.6 stronger than failure of the embedded condition. The change in the count rules out any pair function. The positive and negative cases are admirably well matched. Two readings of the prose could nevertheless give a wrong account of what was proved. I would resolve both before circulation as a finished article.
+
+* Exposition and organization
+
+Page 2 gets to the exact theorem in good time. The argument on pp. 5–8 is exceptionally well paced. The first interruption is earlier, between defining D and finding out which pairs are edges, when the reader must translate the numbering conventions of another paper. The more serious pause comes on p. 8. The answer to the opening puzzle sends me to a theorem on p. 15 whose proof in turn invokes p. 19. The little argument I wanted is already on pp. 16 and 18.
+
+The second half rewards attention. Equations (5) and (6) explain why the exceptional class occurs. Proposition 5.4 occupies almost exactly p. 17, with a useful change of viewpoint at the displayed difference of two values of g. The paragraph below Theorem 6.1 gives a good reason to endure the group notation. I especially appreciated seeing the power of a lifted translation read from one column on p. 24. The final proof closes the plane calculation cleanly. A reader coming back from there has to reconstruct the connection to the graphs. The best place to supply it is at the transition on p. 9. I would keep the present section order.
+
+** Passages to protect
+
+- The first paragraph on p. 1. The degree and common-neighbour tie make an honest question before any terminology appears.
+- The projection paragraph in §2.2 and the two planes in §2.3. The first buys exactly the rank the second needs.
+- The last paragraph of §2.6 and the nonisotropic count on p. 9. Each makes a limitation visible inside the graph.
+- The example atop p. 22. Even the zero word can give a nontrivial square if the centre is misplaced. This makes the preceding technical distinction necessary to the reader.
+
+* Major comments
+
+1. *State the target of recognition where the reader first needs it.* High editorial priority, local remedy. Abstract, §1.1 and Theorem 1.1, pp. 1–3. The abstract gives a true implication about translations. The theorem names a stronger target by pointing to Definition 1.2, which defines a property of f. The presentation itself comes in the prose below it. A reader can easily take arbitrary translations as the converse. Use the README's phrase about the linearity condition on isotropic lines in the abstract and give the operational meaning of “embedded” beside the theorem. Put X and Y immediately after D. Move the matrix numbering and dimension dictionary down to recover space. Keep the diagonal convention and the distinction between the two adjacency rules in view. The risk in shortening is losing the condition that distinguishes the tested class from general pair functions.
+
+2. *Separate the two correspondences on p. 4.* High priority for precision, a sentence-level repair. In §1.3 “give X_f, Y_f with f = 0 and f = f_Sp respectively” makes it easy to assign zero to X and the Witt digit to Y. Pair each adjacency condition with its graph letter in one clause. Then assign f by ring, explicitly for both graphs. Check that the reader can name all four combinations before Theorem 1.3. Preserve the restriction to a nonzero radical element for Y.
+
+3. *Give the opening puzzle its own short route to the answer.* Medium priority, substantial gain. Corollary 3.1, §3.3 and the end of §5.4, pp. 8–9, 16, 18. The contradiction uses only that the carry cannot be a height defect. Identify the last paragraph of §5.4 and Lemma 5.2 as the independent proof of that fact, or place the directness argument just after that lemma and refer back. The disjoint-support argument followed by the sum giving p[1] is a particularly satisfying answer to page 1. At the graph-to-algebra transition, connect the two rings' identical counts to the remaining question of removing the carry by changing origins. This gives the reader a reason to follow the longer exhaustion argument. Preserve the distinction between proving one class nonzero and proving that it spans the all-line quotient. Only the latter needs the full calculation here.
+
+* Minor comments
+
+1. *Notation, pp. 3 and 12–13.* D_f first denotes a reflexive relation and later a projective word. “D_f = 0” made me look back. Use a distinct symbol such as w_f for the word throughout §§4.3–4.5, including (7)–(8). Keep the minus sign in the carry identity. The risk is an incomplete change across the two proofs.
+2. *Hierarchy, pp. 8–9.* Theorem 3.2 opens with the kernel dimension and ends with singular lifts. The displayed decomposition is the part needed immediately. Lead with it and group the dimension with its automorphism consequence if revising. Keep choice independence visible since §3.3 uses it. This is a preference.
+3. *README and abstract.* The README gives the sharper description of recognition and an excellent binary example. Its “extra parameter” leaves the general even-field equivalence unspecified and the positive matched-pair range implicit. Trade that phrase for the projective-line orbit description and state q > 2 beside the exception. Preserve the separate rank thresholds. In the abstract use the guide's first-person result form for the main implication.
+4. *Source locator.* Corollary 3.1 in classification.tex lacks a semantic label. Give the ring separation its own stable identifier so it can be cited independently of the order of §3. No change to the statement is needed.
+
+* Suggested opening architecture
+
+Keep the order-four puzzle intact. Give the partition into fifteen affine fibres as the first thing the graph does remember. Credit the known computational distinction and place the general construction question beside it. Then let the freedom to scramble the matching data lead to the precise recognition question, with the isotropic-line qualification attached to the shifts. Reserve the exact count for the theorem and the translation between matrix conventions for the construction. That sequence lets the reader ask how far the recovered partition takes us before learning the notation.
+
+* Literary scores
+
+The scale runs from 5 for competent writing with substantial friction through 7 for good specialist prose and 9 for exceptional work to 10 for a rare benchmark. These are cold judgments of the assembled text.
+
+| Dimension | /10 | Evidence |
+|-----------+-----+----------|
+| Structure |   8 | Early theorem, graph results gathered by p. 9, indirect route to separation |
+| Spine |   8 | Compelling recognition argument, less explicit reason for the length of §§5–6 |
+| Clarity |   8 | Projection argument and sliced variant are transparent, target initially deferred |
+| Elegance |   9 | Two planes recover the missing line, mixed differences isolate one coefficient |
+| Precision of expression |   7 | Excellent boundaries in the proofs, crossed correspondences in §1.3 |
+| Surprise and delight |   9 | Six versus four above the same residues, the single remaining binary line on p. 24 |
+| Rhythm |   8 | Four well-proportioned steps, matrix conventions interrupt the first definition |
+| Economy |   8 | Little repetition in the long proofs, repeated setup of representatives on p. 3 |
+
+* Editorial recommendation
+
+*Minor revision.* The article has a convincing specialist readership, a memorable problem and an unusually lucid central proof. The first two major comments prevent specific misreadings. The third makes the payoff of the opening accessible without a second proof. I would ask for those local changes and a notation check, then stop. I see no literary case for a new section, a general introduction to Witt rings or a wholesale rewrite. Mathematical acceptance and priority remain for the mathematical referee and editor.
+
+* Calibrated assessment · d790aca21 · 12 December 2026
+
+*Minor revision stands.* The approved C1447 brief confirms the inferred audience, question and bottleneck. The title fits a specialist working paper. The opening earns “recognizing” by restricting the input on p. 2. Keep the rank-two ring argument and the rank-three recognition and classification in one deposit, including §§4–6. I used the brief's selective exemplar evidence provisionally and the frozen proofs for scope. No change to scores.
+
+1. *Essential for accurate interpretation.* Resolve “respectively” on p. 4 first. Each ring supplies both X and Y. Only the ring selects zero or the Witt digit. In the abstract and beside Theorem 1.1, attach the isotropic-line linearity condition to the shifts, as the README does. Proposition 1.4 explains why translations alone leave a condition to check.
+2. *Essential for this audience.* I withdraw the suggestion to move the matrix dictionary out of the construction. Kabanov's row numbering lets readers check both constructions, and the Ishizuka–Kharaghani comparison makes the diagonal convention consequential. Keep these together in §1.1. A paragraph break after defining D suffices. Preserve the identity matching there, the nonzero diagonal graph blocks and the zero diagonal of f.
+3. *Adjacent-reader help.* Following the Bhowmik–Goryainov emphasis on the partition, bring the README's fifteen fibres into the opening puzzle. The intersection count in §1.2 and radical identification in §1.3 then supply enough explanation. A second digit tutorial or another warning about equal parameters would be redundant.
+4. *Lower priority after calibration.* Keep Corollary 3.1's all-lines proof in place. Point specifically to the directness paragraph on p. 18 and Lemma 5.2. That suffices to expose the short route for rank two. Distinguish the projective word from the relation D_f in §4. No broader result, separate paper or extra verification discussion is needed for this release.
