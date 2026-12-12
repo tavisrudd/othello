@@ -505,3 +505,9 @@ id = "sunset_congruence"
 dir = "papers/sunset-monodromy"
 main = "sunset-congruence.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "symplectic_graph_reconstruction"
+dir = "papers/symplectic-graph-reconstruction"
+main = "main.tex"
+lane = "gem-mining"
