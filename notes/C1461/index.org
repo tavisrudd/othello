@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1461
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis continued the C1460 discrete monodromy calculation. Private mathematical follow-up.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26afc-d5d7-732b-9682-475571bba253
+:ADDED: [2026-12-12 Sat 09:01]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 09:02]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1461 — Determine the exact uncut translation lattice at three edges and test five edges
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26afc-d5d7-732b-9682-47542d7e2d44
+:ADDED: [2026-12-12 Sat 09:01]
+:END:
+
+The [[file:../C1460/2026-12-12-discrete-translations.md][stabilizer argument]] proves full rank. Compare the actual shifts of the positive chain to the vanishing lattice of [[file:../C1459/2026-12-12-congruence.md][the closed pencil]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26afc-d5d7-732b-9682-4753a6190938
+:ADDED: [2026-12-12 Sat 09:01]
+:END:
+
+Private research under =notes/C1461/= with links in the lane findings. No exports or paper changes. Work by hand on positive masses with distinct subset sums.
+
+* STARTED Determine the exact uncut translation lattice at three edges and test five edges
+:PROPERTIES:
+:ID: org:01a26afc-d5d7-732b-9682-4752f335a21c
+:ADDED: [2026-12-12 Sat 09:01]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-12 Sat 09:02] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+
+Prove the meridian lifts on a common determination, bound the integral kernel from both sides and test the five-edge extension. Record proof, independent checks and exact limitations.
