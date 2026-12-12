@@ -30,13 +30,15 @@ In particular the orbit is never saturated. The full index is a multiple of $g$,
 
 ## 2. Transport between rays
 
+**Transport lemma.** The rank-$d$ ray summand at positive grouped coordinates with distinct group values continues to a flat subsystem on the indicated grouped punctured domain. Its continuation across further equalities contains the residue line, but can be larger than the intrinsic summand of that more symmetric ray. The domain retracts to its angular torus by convexity in the log radii, so the $V_i$ commute and their product gives diagonal positive transport.
+
 The smooth projective family used in C1455 extends to the above punctured domain of $q$ parameters. After inversion of torus coordinates one may use the same family with $\phi_q=(\sum x_i)(\sum q_i/x_i)$ as in the real-cut note. In the original coordinates take $s=1$ and squared masses $q_i$. The first round of boundary blowups in C1455 remains smooth relatively by the separated prefix and suffix derivatives, since the coefficients are nonzero. No torus critical value equals one by the triangle inequality for the complex square roots. Thus the compact family and its residue line are defined throughout, even when different group values meet.
 
 We justify preservation of the distinguished summand on a fixed ray. Trivialize the middle local system on the universal cover of this connected parameter domain. At a positive point consider the subspace $T$ of C1456 along the ray. Its dimension is
 \[
  d=\operatorname{rank}N^2=D-b-c
 \]
-in the notation for the tensor nilpotent in C1455, and it is the span of all nearby values of the top line along the ray, under flat identification. Indeed the annihilator of this span gives functionals whose periods vanish as germs. The injectivity argument in C1456 §2 excludes any such nonzero functional on $T$.
+where $D=B(1)$, $b=[x^{\lfloor n/2\rfloor}]B$, $c=[x^{\lfloor(n-1)/2\rfloor}]B$ for $B(x)=\prod_j(1+\cdots+x^{n_j})$, and $N$ is the tensor nilpotent in C1455, and it is the span of all nearby values of the top line along the ray, under flat identification. Indeed the annihilator of this span gives functionals whose periods vanish as germs. The injectivity argument in C1456 §2 excludes any such nonzero functional on $T$.
 
 This subspace is locally constant on the real positive points where the group values are distinct. To see this, choose finitely many loops in the punctured momentum line at one such point whose translates of the largest-threshold vanishing sphere span $T$. Such loops exist by irreducibility and the nonzero rational vanishing line. Keep base $s=1$ and squared masses $q_i$ for choosing loops, allowing $s$ to vary around them. Each compact loop continues unchanged for nearby masses, even if a collision of enclosed punctures splits. The positive vanishing sphere varies continuously as well. Transporting these classes gives a flat independent list in the new ray summand. Its dimension is unchanged by C1455 and C1456, so the list spans. We use only loops themselves surviving, without an assumption of a locally trivial family of puncture sets.
 
@@ -44,12 +46,12 @@ On an open positive box the top line therefore takes values in a fixed subspace 
 
 ## 3. Compute the pairing
 
-Normalize the period as in the real-cut note, and use its variable $u=(\sum m_i)^2/s$. On the complex span of the $V^a\delta$ define $\mathcal L$ by taking the limit of the $j$th Euler derivative of the period at $u\uparrow1$ divided by the positive denominator in (4) of that note. The limit is linear and depends only on the homology class. That formula gives
+Normalize the period as in the real-cut note, and use its variable $u=(\sum m_i)^2/s$. On the complex span of the $V^a\delta$ define $\mathcal L$ by taking the limit of the $j$th Euler derivative ($j=\lfloor(n-1)/2\rfloor$) of the period at $u\uparrow1$ divided by the positive denominator in (4) of that note. The limit is linear and depends only on the homology class. That formula gives
 \[
                     \mathcal L(V^a\delta)=(-2\pi i)^h\chi(\bar a).
 \]
 
-If $(\delta,x)=0$, then $x$ is invariant under the first threshold monodromy by C1456 §3. Its period is single valued there and meromorphic by regular singularity of the geometric system, with an algebraic residue section. For $x$ in the domain of $\mathcal L$ this implies $\mathcal L(x)=0$. Indeed at even $n$ no Laurent term can grow precisely as $(1-u)^{-1/2}$, and the limit is finite. At odd $n$ the denominator grows as $(1-u)^{-1}$. The Euler derivative order $j\ge1$ rules out a leading simple pole, since a pole of the original function would increase in order by $j$ and a holomorphic function stays holomorphic.
+If $(\delta,x)=0$, then $x$ is invariant under the first threshold monodromy by C1456 §3. Indeed for this isometry $M$, $\ker(M-I)=\im(M^{-1}-I)^\perp=(\mathbb Q\delta)^\perp$. Its period is single valued there and meromorphic by regular singularity of the geometric system, with an algebraic residue section. For $x$ in the domain of $\mathcal L$ this implies $\mathcal L(x)=0$. Indeed at even $n$ no Laurent term can grow precisely as $(1-u)^{-1/2}$, and the limit is finite. At odd $n$ the denominator grows as $(1-u)^{-1}$. The Euler derivative order $j\ge1$ rules out a leading simple pole, since a pole of the original function would increase in order by $j$ and a holomorphic function stays holomorphic.
 
 We determine the proportionality without assuming any coefficient in the local Picard–Lefschetz formula. Put $U=\prod V_j$ and $x_*=(U-I)^h\delta$. This is the diagonal monodromy in the parameter $t=1/s$. The polynomial $\chi(k\mathbf 1)=(k+1)^n-2k^n+(k-1)^n$ has $h$th forward difference $n!$. Hence
 \[
@@ -58,7 +60,7 @@ We determine the proportionality without assuming any coefficient in the local P
 \]
 by the signed factorial formula. This calibrates the functional on the entire orbit span and yields $(\delta,V^a\delta)=\sigma\chi(\bar a)$. Monodromy invariance gives (1). Reversing the real orientation of the sphere in both arguments does not affect (1).
 
-For a smooth complete intersection $W$ as in §1, let $\mathcal O_W(c)$ denote the restricted line bundle of multidegree $c$. Its Euler characteristic is $\chi(c)$ by the two-term Koszul resolution with ranks $1,2,1$ on the ambient product and the identity $\chi(\mathbb P^1,\mathcal O(k))=k+1$. The Euler pairing of two such line bundles uses the difference of their degrees. This gives the asserted matrix on the mirror side. We next prove nondegeneracy on the orbit span and determine precisely which integral combinations are zero.
+For a smooth complete intersection $W$ as in §1, let $\mathcal O_W(c)$ denote the restricted line bundle of multidegree $c$. Its Euler characteristic is $\chi(c)$ by the length-two Koszul resolution with ranks $1,2,1$ on the ambient product and the identity $\chi(\mathbb P^1,\mathcal O(k))=k+1$. The Euler pairing of two such line bundles uses the difference of their degrees. This gives the asserted matrix on the mirror side. We next prove nondegeneracy on the orbit span and determine precisely which integral combinations are zero.
 
 ## 4. Integral presentation and the rank
 
@@ -91,6 +93,6 @@ the last isomorphism being multiplication by $v^2$ as a module map. Under the fi
 
 ## 5. Exact divisibility on the invariant line
 
-The class $(U-I)^h\delta$ corresponds to $v^{h+2}=v^n$ in $v^2R_0$. Its coefficient at $v_1^{n_1}\cdots v_l^{n_l}$ is $n!/\prod_j n_j!$. This monomial spans the rational line in (2) by the factorial theorem, so $\gamma$ corresponds up to sign to that monomial divided by $\prod_j n_j!$. The homogeneous grading in the $v$ variables is integral. In particular cancellation among lower degrees cannot enlarge the attainable top group. The degree-$n$ part of $v^2R_0$ is generated by products of $v^2$ with monomials two steps below the top. A deficit of two in one variable gives coefficient one and a deficit of one in each of two variables gives coefficient two. Thus the subgroup of top coefficients is $2\mathbb Z$ when all groups are singletons and $\mathbb Z$ otherwise. This proves (2).
+The class $(U-I)^h\delta$ corresponds to $v^{h+2}=v^n$ in $v^2R_0$. Its coefficient at $v_1^{n_1}\cdots v_l^{n_l}$ is $n!/\prod_j n_j!$. This monomial spans the rational line in (2) by the factorial theorem, so after rationalizing (3), $\gamma$ corresponds up to sign to that monomial divided by $\prod_j n_j!$. The homogeneous grading in the $v$ variables is integral. In particular cancellation among lower degrees cannot enlarge the attainable top group. The degree-$n$ part of $v^2R_0$ is generated by products of $v^2$ with monomials two steps below the top. A deficit of two in one variable gives coefficient one and a deficit of one in each of two variables gives coefficient two. Thus the subgroup of top coefficients is $2\mathbb Z$ when all groups are singletons and $\mathbb Z$ otherwise. This proves (2).
 
 For all distinct masses each coordinate operator has $(V_i-I)^2=0$ on $T$. For $h$ different indices, the product of their $V_i-I$ applied to $\delta$ is $\pm2\gamma$ by (3), while the diagonal operation gives $\pm n!\gamma$. In the equal-mass case there is just the diagonal operator and its top intersection index is $n!$. For $n=3$ the index is two for any pattern with at least two distinct values and six when all are equal.
