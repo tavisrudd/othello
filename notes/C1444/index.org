@@ -55,13 +55,76 @@ Acceptance gate:
 Report: [[file:2026-12-11-c1444-deformation-ceiling.md][2026-12-11-c1444-deformation-ceiling.md]]
 Runner: =nix shell nixpkgs#python3 -c python3 notes/C1444/run_bundle.py --check= (or =python3 notes/C1444/run_bundle.py --check=, Python 3.13.18 stdlib only; Ergodis-first rationale recorded in report)
 
-* TODO Ingest packet, adapt repeatability bundle, verify proofs, and run priority audit
+* DONE Ingest packet, adapt repeatability bundle, verify proofs, and run priority audit
 :PROPERTIES:
 :ID: org:01a267f9-5475-7263-833e-daedf2a4d547
 :ADDED: [2026-12-11 Fri 18:58]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-11 Fri 19:46] \\
+  User: tavis
+:END:
 
-1. Locate/confirm whether the preceding =rank5_report= source/code packet exists in =~/Downloads/= or archives; otherwise record its PDF-only provenance boundary.
-2. Adapt =verify.py=, =verify_strategies.py=, =integrate.py=, =decode.py=, =tower.py= into a reproducible bundle with =run_bundle.py --check/--write= and =SHA256SUMS= under =notes/C1444/=.
-3. Perform full proof verification (Thms 1–6 + Lem 3 constants + =rank5_report= Thms 1, 3, 7, 8, Prop 9) and bounded literature/priority audit.
-4. Write dated report =notes/C1444/2026-12-11-c1444-deformation-ceiling.md= with paper-architecture recommendation and concrete go/no-go on the three upgrade tracks (odd-$p$ Witt-carry cohomology, Dikstein–Dinur quotient-valued coboundary expansion, Ergodis exact small-rank certificates).
+Completed in commits =c1567e75b= and =ddc132d5f=. Full write-up, proof verification, literature source register, Mystery Ledger, and 17-file SHA-256/byte-count manifest recorded in [[file:2026-12-11-c1444-deformation-ceiling.md][2026-12-11-c1444-deformation-ceiling.md]].
+
+* EV-ranked plan of attack (2026-12-11)
+:PROPERTIES:
+:ID: org:01a26825-796f-75bc-8d31-8d2fbc2b52be
+:ADDED: [2026-12-11 Fri 19:46]
+:END:
+
+Ranked by expected value (mathematical payoff × P(success) / effort). Do not chase sharp asymptotic GHZ capacity $\lambda_{\mathrm{GHZ}}$ directly unless Rank 2 yields a new upper-bound mechanism; keep unrelated Astra threads (Conway 99-graph, Golay, golden six-arc) out of =C1444=.
+
+** NEXT [Rank 1 — Highest EV] Prove all-$q$, all-$r \ge 4$ Desarguesian cohomology collapse ($H^1_{\mathrm{ext}} = \F_q \cdot \kappa^{(q)}$) and all-$q$ constructive integrator
+:PROPERTIES:
+:ID: org:01a26825-796f-75bc-8d31-8d2ec9a1507c
+:ADDED: [2026-12-11 Fri 19:46]
+:END:
+- *Why #1 EV:* High P(success), very high payoff, low–medium cost. Already certified with explicit matrix orthogonality at $r=4$ for $q \in \{2,3,4\}$ (including $\mathrm{GR}(4,2)=W_2(\F_4)$) and proved analytically for $q=2$, all $r \ge 3$; the all-$q$ Scalar Integration Lemma and $\kappa^{(q)} \in \ker(\mathrm{ext})$ are already proved.
+- *Steps:*
+  1. Prove the $r=4$ Desargues base case ($\ker(\text{ext}) = C_4^{(q)} \oplus \F_q \kappa^{(q)}$) analytically for every prime power $q \ge 2$ (connecting directly to square-zero extensions / $H^2_{\mathrm{AQ}}(\F_q,\F_q) \cong \F_q$).
+  2. Extend the hyperplane induction from $r=4$ to all $r \ge 5$, yielding an explicit all-$q$ constructive integrator completing Theorem G2's polynomial-time $W_n(\F_q)$ Hensel tower decoder.
+  3. Cheap bonus check: compute minimum dual block weight and geometric support characterization of $(C_4^{(3)})^\perp$ (odd-$q$ analogue of Pasch quadrilaterals) and add to =code/general_q_check.py=.
+- *Stop condition:* Complete analytic proof + verified constructive integrator for $q = 3, 4$ (or exact obstruction at $r \ge 5$), committed with passing =run_bundle.py --check=.
+
+** TODO [Rank 2 — Highest Ceiling] Test and prove/refute dimension-independent coboundary expansion of the tangent-quotient complex $V/\langle x\rangle \to V/L$
+:PROPERTIES:
+:ID: org:01a26825-796f-75bc-8d31-8d2dd79bf029
+:ADDED: [2026-12-11 Fri 19:46]
+:END:
+- *Why #2 EV:* Very high TCS/HDX ceiling, medium P(success), medium cost. Dikstein–Dinur (=arXiv:2304.01608=) handles constant coefficient groups $\Gamma$, not non-constant quotient sheaves with $H^1 = \F_q$. Either a positive dimension-independent bound (mod $\F_q \kappa^{(q)}$) or a clean counterexample family is publishable.
+- *Fast falsification gate first:* Test on $\PG(3,2)$, $\PG(4,2)$, and $\PG(3,3)$ whether glued half-space / low-rejection far-from-codeword words exist and whether Dikstein–Dinur color-restriction + short cones contracts the tangent-quotient norm.
+- *Stop condition:* Either a proved dimension-independent soundness theorem (via adapted Dikstein–Dinur cones) or an explicit counterexample family with $\Pr(\text{reject}) \to 0$ at $\Omega(1)$ relative distance.
+
+** TODO [Rank 3 — De-risking Gate] Close 3-service citation-graph priority audit and settle =rank5_report= provenance
+:PROPERTIES:
+:ID: org:01a26825-796f-75bc-8d31-8d2c45bf2202
+:ADDED: [2026-12-11 Fri 19:46]
+:END:
+- *Why #3 EV:* High P(success), high risk-reduction, low cost; required before locking manuscript framing or novelty claims.
+- *Steps:*
+  1. Run OpenAlex + Crossref + Semantic Scholar forward-citation closure per =notes/literature-audit-conventions.md= on pinned seeds BKM (=arXiv:2211.13741=) and Dikstein–Dinur (=arXiv:2304.01608=), specifically checking whether any 2023–2026 work already improved BKM's explicit GHZ exponent from $1/1028$ toward $1/25$.
+  2. Confirm whether the upstream =rank5_report= source/code zip exists; if not, decide whether to re-derive the rank-4 $2^{30}$ boundary census in Ergodis or keep the rank-5 extremum out of the primary paper.
+- *Stop condition:* Updated source register in dated report with 3-service counts and clear novelty/provenance verdicts.
+
+** TODO [Rank 4 — Ergodis-Native Benchmarks] Exact finite-rank certificates via native Ergodis
+:PROPERTIES:
+:ID: org:01a26825-796f-75bc-8d31-8d2bf9bfedab
+:ADDED: [2026-12-11 Fri 19:46]
+:END:
+- *Why #4 EV:* Medium–high payoff, controllable compute, native Ergodis substrate (no ad hoc Python loops; custom C kernel on dedicated =ergodis-private= branch only if native Ergodis cannot express it).
+- *Sub-targets in local EV order:*
+  1. Exact classical GHZ optimum $v_3$ (and probe $v_4$) modulo kernel translations + player/coordinate symmetries — either certifies $31/64$ optimal or raises $\lambda_{\mathrm{GHZ}}$ lower bound directly.
+  2. Rank-5 optimizer uniqueness ($P_5 = 100$) via the exact slack-900 budget from =rank5_report.pdf= Thm 7 (tests uniqueness of the 83,328-element $S_5$-orbit).
+  3. Tighten/close rank-6 lifting interval $[248, 270]$ using projected rank-5 moments.
+- *Stop condition:* Independently verifiable exact certificate bundle committed under =notes/C1444/=.
+
+** TODO [Rank 5 — Synthesis & Graduation] Lock paper architecture and lane graduation after Ranks 1–3
+:PROPERTIES:
+:ID: org:01a26825-796f-75bc-8d31-8d2a95f5bc29
+:ADDED: [2026-12-11 Fri 19:46]
+:END:
+- *Decision point:* Choose between one unified flagship monograph or two tightly paired papers:
+  - *Paper A (Algebraic / Coding / HDX — strongest internal substance & lowest priority risk):* All-$q$ Projective Deformation Codes — Desarguesian exterior-check presentation with unique Witt-carry $H^1 = \F_q$, exact distance $q\frac{q^{r-2}-1}{q-1}$, full-threshold local patch & all-order $W_n(\F_q)$ Hensel tower decoders, plus Rank 2 coboundary-expansion result.
+  - *Paper B (TCS / Additive Combinatorics / Finite Geometry — broadest cross-community hook):* Arithmetic Incidence Lifting over Finite Local Rings and Parallel Repetition — two-way transfer (Thms 1–2), uniform $p=0$ vs $p\ne 0$ dichotomy with explicit $q^{-r/(8p+9)}$ bound (41× over BKM at $p=q=2$), asymptotic refutation of symmetric lifts ($\sqrt{10}>3$, $1114^{1/6}\approx 3.2197$), plus Rank 4 exact GHZ/lifting certificates.
+- Decide with Tavis whether to graduate =C1444= out of =gem-mining= into a dedicated paper lane.
