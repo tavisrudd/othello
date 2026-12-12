@@ -23,7 +23,7 @@ For the converse put $d=\lfloor\sqrt{TL}/20\rfloor$, $a=L/(2T)\le1/2$. If $P$ of
 \]
 For the first inequality, a larger extrapolated value would let a rescaled polynomial agree with the Chebyshev polynomial at the exterior point while having smaller modulus at all its alternating extrema, forcing too many roots. Constants are immediate. For the second, $2\operatorname{arctanh}\sqrt a\le3\sqrt a$ on this range by the power series, and $3/(20\sqrt2)<0.11$. Taking $E\le e^{-L}$ is impossible since $e^{-0.89L}+e^{-0.39L}<0.9$ for $L\ge\log10$. Thus $E_d(x^T)>\epsilon$.
 
-By the packet's duality argument there are probabilities matching through $d$ with lag-$T$ gap $2E_d(x^T)$. Indeed a norm-one signed measure attaining the quotient norm and annihilating polynomials through $d$ has positive and negative masses $1/2$ each. Double the two parts. This proves the first necessity. Sufficiency in exact arithmetic follows by using the truncated expansion through $\lceil\sqrt{T\log(2/\epsilon)}\rceil$, or just using all $T$ moments if shorter.
+By the packet's duality argument there are probabilities matching through $d$ with lag-$T$ gap $2E_d(x^T)$. Indeed a norm-one signed measure attaining the quotient norm and annihilating polynomials through $d$ has positive and negative masses $1/2$ each. Double the two parts. This proves the first necessity. Sufficiency in exact arithmetic follows by using the truncated expansion through $\lceil\sqrt{T\log(2/\epsilon)}\rceil$. If this reaches $T$, use the prefix through $T-1$. Only $x^T$ then needs approximation and dropping its last Chebyshev term costs $2^{1-2T}<e^{-T}$ for $T\ge3$, which covers the stated range.
 
 ## Necessary precision
 
