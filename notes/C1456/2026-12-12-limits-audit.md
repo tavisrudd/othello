@@ -1,0 +1,170 @@
+# C1456 · Geometric Hodge numbers and limits: bounded comparison
+
+12 December 2026 · private · **5 works, 0 full text, 5 partial**. No priority
+verdict, exhaustive search, proof review, or card change. The question is whether
+these works provide geometric proofs of Hodge numbers for arbitrary-dimensional
+Hulek–Verrill/banana varieties or their semistable limits, and in particular
+whether a Hodge–Tate limit determines the generic fixed-mass summand. Here
+“dimension two” means two-dimensional space-time; the three-loop banana has a
+complex K3 surface. Put n = number of masses, ℓ = n−1 and d = n−2.
+
+**Result.** The checked all-loop toric account [1] computes Hodge data for a
+larger deformation family and identifies a MUM point; [2] treats the five-parameter
+threefold and its mirror. Neither checked passage supplies a semistable
+fixed-mass model with Tate strata and a calculation of the distinguished
+summand in every dimension. For three loops, [3] explicitly supplies four
+periods on the *two-parameter* three-equal-mass locus and the four-distinct-mass
+family has four parameters; [4,5] furnish complementary differential-system
+information. These are useful comparison points, not an all-positive-fixed-ray
+rank theorem. Full K3 Hodge numbers 1,20,1 and horizontal/transcendental ranks
+are different invariants. The absence of a result in passages checked is not an
+absence claim about the literature.
+
+## Comparison and source register
+
+All claims below are restricted to identified passages. Cached PDF hashes were
+recomputed with sha256sum; cache presence is not evidence of reading. HTML-only
+sources were accessed in the web reader and **not cached or hashed**: the user
+restricted all writes to this one report, so the cache's normal ingest/register
+operation was not authorized. Their versioned arXiv identifiers and URLs permit
+recovery, but these HTML reads lack byte-level reproducibility. No PDF was
+fetched for them. All five cache keys were queried with litcache get first.
+
+1. **Albrecht Klemm, Christoph Nega, Reza Safari**, *The ℓ-loop banana
+   amplitude from GKZ systems and relative Calabi–Yau periods*,
+   https://arxiv.org/abs/1912.06201 · preprint v2, **partial**: §2.2.1
+   (2.15)–(2.16), §2.2.2 (2.19)–(2.20) and following MUM discussion.
+   Cache `arXiv:1912.06201`, PDF SHA-256
+   `d45ebe5f464d30d9299e9089050411cd4321c5fc50d507f62174a9e75a288388`.
+   At (2.15) the paper uses toric combinatorics to count deformations and
+   displays dimensions for low loops; its general hypersurface family has
+   ℓ² complex deformations, whereas the physical slice has ℓ+1 independent
+   parameters. At (2.16) it associates a MUM point to Batyrev coordinates,
+   and after (2.20) states horizontal log-degree counts near that point. This
+   is not a computation of all pure Hodge numbers of the physical fixed-mass
+   variation, nor an explicit semistable resolution of its infinity fiber with
+   the full strata calculation. In particular the physical family is a special
+   subfamily, not the generic ℓ²-parameter family. The paper's published version
+   is not rechecked for this report; the preprint is the source characterized.
+
+2. **Philip Candelas, Xenia de la Ossa, Pyry Kuusela, Joseph McGovern**,
+   *Mirror Symmetry for Five-Parameter Hulek-Verrill Manifolds*,
+   https://arxiv.org/abs/2111.02440 · preprint v3, **partial**: introduction
+   around (1.3), §2.2 opening and §4 opening at large complex structure.
+   Cache `arXiv:2111.02440`, PDF SHA-256
+   `db69cace3e8cce40529a6873b7979a4dd0ef0c6253161adf7758207ac8ddc9fc`.
+   The authors describe the threefold small resolution and its mirror as a
+   (1,1) complete intersection in (P¹)^5, and use a 12-dimensional period
+   vector near large complex structure. This is the d=3 case, not a theorem
+   for arbitrary d or for all fixed mass rays. Mirror complete intersection
+   and banana variety must not be identified as the same model: mirror Hodge
+   numbers exchange indices. The checked passage does not construct the
+   fixed-ray semistable fiber or identify the relevant limiting summand.
+
+3. **Claude Duhr and Sara Maggio**, *Feynman integrals, elliptic integrals and
+   two-parameter K3 surfaces*, https://arxiv.org/html/2502.15326v1 · preprint
+   v1 (21 February 2025), **partial**: abstract, §2 around (16)–(17), §3.2
+   around (31), (39), §4.2 (65)–(73), (96), and conclusion. Web HTML; cache
+   `arXiv:2502.15326` not present; no cached bytes/hash. In §4.2 they take
+   three masses equal and one different, exhibit a four-component local
+   period basis near the two-variable MUM point with intersection form (69),
+   and verify the factorized modular expressions by their differential system.
+   The variables are two independent mass ratios. A fixed ratio of the two
+   physical masses defines a one-parameter curve therein; (67) alone does not
+   prove its restricted period functions remain independent, nor identify
+   the rank of the local system generated by one period. Their three-period
+   diagonal example in §3.2 belongs to their traintrack family, not automatically
+   to every banana mass ray. Equality of all four masses is a further special
+   locus. The lattice/form discussion gives an actionable route for a separate
+   geometric test of such restrictions; it is not a proof here.
+
+4. **Claude Duhr and Sara Maggio**, *Three-loop banana integrals with three
+   equal masses*, https://arxiv.org/html/2511.19245v1 · preprint v1
+   (24 November 2025), **partial**: abstract, §2 around (25)–(27), §3.2
+   independence paragraph and Appendix C opening. Web HTML; cache
+   `arXiv:2511.19245` not present; no cached bytes/hash. They describe
+   factorization of the relevant K3 periods and prove independence of certain
+   differential one-forms in the canonical system. That independence is a
+   statement about differential letters over a function field, not a proof of
+   independence of the four closed periods on an arbitrary fixed mass ray.
+   The nonlinear quadratic relation (25) also must not be mistaken for a
+   constant linear relation among the four period functions.
+
+5. **Sebastian Pögel, Toni Teschke, Xing Wang, Stefan Weinzierl**, *The
+   unequal-mass three-loop banana integral*,
+   https://arxiv.org/html/2507.23594v2 · preprint v2 (4 November 2025),
+   **partial**: abstract, §5 opening and §6 opening. Web HTML; cache
+   `arXiv:2507.23594` not present; no cached bytes/hash. The authors work with
+   four unequal masses, construct an ε-factorized differential system, and
+   expand near the simultaneous four-variable MUM point. The filtration used
+   in their Baikov construction is Hodge-inspired; the passage does not claim
+   it is a geometric semistable model or a computation of a fixed-ray limiting
+   mixed Hodge structure. Their result is for a multivariable system, with
+   regulator and lower sectors, so its total basis size is not automatically
+   the rank of the closed holomorphic-period summand at fixed masses.
+
+## What transfers, and what is missing
+
+* A smooth projective semistable model whose every multiple intersection has
+  Tate cohomology supplies, via the weight spectral sequence, a Hodge–Tate
+  limit on total cohomology; the construction, projectivity and all strata
+  must be checked. Restricting to a subvariation also requires a limiting
+  sub-mixed-Hodge-structure and a rank calculation. Hodge–Tate alone does not
+  give those ranks: it specifies types of graded pieces, not their dimensions.
+* Conversely generic pure Hodge numbers of a smooth fiber are not the Hodge
+  numbers of its singular central fiber; and the limit filtration belongs to
+  nearby cohomology. A MUM assertion for the top block does not automatically
+  establish that the entire middle-cohomology limit is Hodge–Tate.
+* For d=2, a smooth K3 has full H² type (1,20,1); the holomorphic-form
+  summand can have type (1,r−2,1), with r depending on the invariant lattice
+  and on what variation is actually generated. A multivariable dimension,
+  fixed-ray monodromy rank, and a single fiber's transcendental rank can differ.
+  Positive repeated masses must be handled by their own invariant cycles or
+  local system; mere specialization of independent partial derivatives is
+  insufficient. None of these last deductions is attributed to [1]–[5].
+* The C1455 Hodge reading records the proposed folded-binomial multivariable
+  profile and its separate leading-log and fixed-ray caveats. We use it as
+  task context only; the excluded Bönisch papers, original Hulek–Verrill paper,
+  and Kotlewski thesis were not consulted anew in this comparison.
+
+## Mystery ledger · ej + tt
+
+* **Settled:** three-equal-mass two-parameter rank four is a concrete test case,
+  but [3]'s rank does not establish rank four after fixing the mass ratio.
+  The independence claim in [4] concerns a different cohomology problem.
+* **Open:** for a fixed positive mass ray, determine the monodromy-invariant
+  rational subspace generated by the holomorphic form and its Hodge filtration;
+  in the three-equal case use [3]'s explicit period system and intersection form
+  to test whether its pullback is irreducible or splits. Special mass ratios
+  require separate treatment. This is a proposed gate, not a result of this audit.
+* **Open:** exhibit the actual semistable model, check projectivity, ordinary
+  crossings and Tate cohomology of every stratum, and compare its limiting
+  mixed Hodge structure with the distinguished summand. A multivariable MUM
+  expansion does not close that geometric gate.
+
+## Search and access record
+
+Search performed 12 December 2026 using web search and the shared cache.
+Four queries in the first batch and four in the second; selected by title,
+abstract and snippets for closest geometric, limiting, distinct-mass and
+repeated-mass relevance. Web result listings are variable-ranked and were
+not exhaustively screened; no citation-graph closure was attempted. Stopped
+at five compared works, as requested. MathSciNet, zbMATH and Google Scholar
+not covered. No conclusions about sources beyond the checked passages.
+
+Queries, verbatim:
+
+    Hulek Verrill varieties degeneration infinity mixed Hodge structure Hodge Tate banana varieties
+    banana graph motive limiting mixed hodge structure maximal unipotent degeneration arbitrary masses geometry
+    Hulek Verrill Calabi Yau hodge numbers arbitrary dimensions complete intersection Hodge numbers
+    sunset banana fixed masses differential equation repeated masses Hodge numbers motive geometry
+    banana graph motive mixed hodge structure degeneration sunset K3 equal unequal masses Picard rank geometry
+    banana integral three loop unequal masses K3 Picard number 16 equal masses 19 lattice
+    K3 banana graph arbitrary masses Picard lattice hodge transcendental lattice
+    banana graph hypersurface degeneration mixed Tate limit all loops Bloch Kerr Vanhove
+
+All five selected cache keys were queried before accessing the uncached texts.
+[1] and [2] were already cached; [3]–[5] were not. Web HTML made their selected
+passages accessible. The bibliography and read-depth register above is the
+complete set of works individually compared; search snippets are discovery
+only. No people were contacted.
