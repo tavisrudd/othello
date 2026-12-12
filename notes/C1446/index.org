@@ -69,3 +69,9 @@ Lawford arXiv:2609.29976 read in full: no pre-emption. Card stays open.
 2026-12-11 follow-up (narrowed to Conjecture 3): [[file:2026-12-11-c1446-conjecture3-followup.md][C1446 Conjecture 3 follow-up]].
 Not proved. Target restated as d5 = 16 int_0^inf f(iy) dy; disk form and cubic-pencil base change proved;
 remaining: an explicit correspondence that tracks form and norm-10 real cycle (follow-up §5).
+
+2026-12-11 correspondence pass: [[file:2026-12-11-c1446-correspondence.md][C1446 correspondence note]].
+Not proved. New: the real cycle is eliminated (d5 = ||omega_0||/pi^2 by the rank-two Riemann relation; I4 = 6 T^2
+checked to 3e-11); T(X/S5) = <6>+<12>; X/S5 is 3-isogenous to the Gamma1(8) = Rogers-Wan-Zucker K3 and lies on the
+Gamma0(3)+ hypergeometric family at tau = i sqrt2. Remaining: one explicit elliptic parameter (note section 6).
+- [[file:2026-12-11-c1446-correspondence.md][C1446 correspondence note]]
