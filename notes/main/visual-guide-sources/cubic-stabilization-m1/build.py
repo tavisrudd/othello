@@ -16,7 +16,7 @@ from selenium.webdriver.firefox.service import Service
 HERE = Path(__file__).resolve().parent
 TITLE = "The obstruction that survives an extra dimension"
 URL = "https://github.com/tavisrudd/cubic-stabilization-m1"
-COUNT = 10  # Includes the cover
+COUNT = 12  # Includes the cover
 
 
 def print_guide():

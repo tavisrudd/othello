@@ -1,0 +1,244 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two Proofs, One Cubic Threefold},pdfauthor={Tavis Rudd},
+ pdfsubject={Comparing the cubic theorem with Gong and Xu},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\kind}[1]{{\sizeat{9.5}{11.5}\color{secondary}\itshape #1}}
+\newcommand{\sub}[2]{\par\noindent\hbox to \linewidth{{\sizeat{16}{18}#1}\hfil\hspace{6pt}\kind{#2}}\par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/cubic-stabilization-m1}{\mono{github.com/tavisrudd/cubic-stabilization-m1}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/4}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}[1][1]{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=#1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\A}{\mathbf A}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\aug}{\href{https://doi.org/10.5281/zenodo.22088961}{\textcolor{blue}{25 August 2026}}}
+\newcommand{\sep}{\href{https://doi.org/10.5281/zenodo.22702749}{\textcolor{blue}{11 September 2026}}}
+\newcommand{\gx}{\href{https://arxiv.org/abs/2609.21642v1}{\textcolor{blue}{18 September 2026}}}
+\newcommand{\src}[1]{\href{https://arxiv.org/pdf/2609.21642v1}{\textcolor{blue}{#1}}}
+\newcommand{\our}[1]{\href{https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf}{\textcolor{blue}{#1}}}
+\newcommand{\Iexp}{I_{\rm exp}}
+\newcommand{\Ilat}{I_{\rm lat}}
+\newcommand{\nc}{n_{\rm cub}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / ONE STABILIZATION}\par\vfill
+\begin{minipage}[c]{.466\linewidth}
+{\sizeat{34}{38}Two proofs, one\\cubic threefold\par}
+\vspace{15pt}
+{\sizeat{15}{19}How does the argument differ from\\the proof by Gong and Xu?\par}
+\vspace{29pt}
+{\sizeat{13}{16}One-Stabilization Irrationality and Hodge\\Conservation for Fano Threefolds\par}
+\vspace{10pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}
+\hfill\kind{from the paper}\par\vspace{14pt}
+{\centering\sizeat{15}{19}For every smooth complex cubic threefold $X$,\\
+$X\times\PP^1$ is irrational.\par}
+\vspace{19pt}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[secondary!55] (1,0)--(1,4.6);
+\foreach \y in {4.35,2.3,.25}\draw[blue,fill=white,thick](1,\y)circle(3.4pt);
+\node[right] at(1.43,4.55){\aug};
+\node[right] at(1.43,3.99){Rudd, v0.15.0 \quad The cubic theorem};
+\node[right] at(1.43,2.5){\sep};
+\node[right] at(1.43,1.94){Rudd, v0.20.0 \quad All seventeen families and rational $H^3$};
+\node[right] at(1.43,.45){\gx};
+\node[right] at(1.43,-.11){Gong and Xu, arXiv v1 \quad An independent cubic proof};
+\end{tikzpicture}\par
+\vspace{16pt}
+\raggedright\captionline{\textbf{The core cubic proof was public on \aug.} See Theorem 1.1 and \S2 of that deposit. The plates compare the current \our{Fano manuscript} with \src{Gong and Xu, v1}. The dates link to the archived versions.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in four plates}
+
+\plate{1}{THE SHARED PROBLEM}{A curve can look just like a cubic}
+{Blowups can insert pieces of lower-dimensional varieties. A useful count must recognize the cubic even when a curve has the very same ranks.}
+\begin{panel}
+\sub{A tie at twelve}{exact example}
+Take a smooth cubic threefold $X$ and a smooth curve $C$ of genus five.
+Compare the factors at eigenvalue zero at the small quantum point.
+The cubic has two other factors of rank one. The curve has no others.
+\begin{fig}
+\foreach \y/\lab in {3.65/X,1.9/C}{
+ \node[left]at(.95,\y){$\lab$};
+ \foreach \i in {0,1}\draw[blue,line width=1pt,fill=blue!7]({1.5+.81*\i},\y)circle(.26);
+ \foreach \i in {0,...,9}\draw[gold,fill=gold!17]({3.4+.81*\i},\y)++(-.21,-.21)rectangle++(.42,.42);}
+\node[blue] at(1.9,4.63){two even};
+\node[secondary] at(7,4.63){ten odd};
+\node at(6.1,.66){$2+10=12$ in each row};
+\end{fig}
+\captionline{The two circles also give the Hodge-class part in these examples. The squares are $H^3(X)$ above and $H^1(C)$ below.}
+\medskip
+Even the two-dimensional leading operators look alike. Each has one nonzero nilpotent arrow. To separate these factors we must read more of the quantum connection.
+\end{panel}\hfill
+\begin{panel}
+\sub{Listen for the gap}{local argument}
+Gong and Xu adopt Cai’s calculation for the cubic and the curve.
+After the lattice modification, compare the roots of the residue polynomial.
+\begin{fig}
+\foreach \y/\lab in {3.85/X,1.7/C}{
+ \node at(.75,\y){$\lab$};\draw[secondary!70](1.8,\y)--(11,\y);}
+\foreach \x/\name in {3.34/{1/6},9.46/{5/6}}{
+ \draw[fill=blue,blue](\x,3.85)circle(3.2pt);
+ \node[below] at(\x,3.65){$\name$};}
+\draw[solidline](3.34,4.19)--(3.34,4.52)--(9.46,4.52)--(9.46,4.19);
+\node[above,blue]at(6.4,4.55){gap $2/3$};
+\draw[red,thick](6.4,1.7)circle(5pt);\fill[red](6.4,1.7)circle(2.1pt);
+\node[below]at(6.4,1.43){$1/2$ twice};
+\end{fig}
+\captionline{The drawing uses Gong and Xu's representatives. Rudd's are $-1/6,-5/6$ and $-1/2,-1/2$. Reducing modulo one gives the same unordered classes in each row.}
+\medskip
+The top row has distinct classes since $2/3$ is not an integer.
+In the lower row the two classes coincide.
+See \our{Rudd, §§3–4} and \src{Gong and Xu, Lemmas 4.1 and 4.3}.
+\end{panel}
+\takeaway{A rank test alone cannot distinguish the two rows. The residue can.}
+
+\plate{2}{THE TWO COUNTS}{What earns one mark?}
+{The difference is easiest to see before any blowup. Ask what information each definition needs to count one occurrence.}
+\begin{panel}
+\sub{Rudd · exponent classes}{from the paper}
+The current proof retains the central test of \aug. Work with the generic even quantum connection.
+Split it over an algebraic closure. Keep a whole generalized eigenspace at a time and subtract its eigenvalue from its leading operator.
+\begin{fig}
+\node at(6,4.76){whole even factor of rank two};
+\draw[solidline,->](6,4.33)--(6,3.72);
+\node at(6,3.28){centred operator $N\ne0$, $N^2=0$};
+\draw[solidline,->](6,2.85)--(6,2.22);
+\node at(6,1.8){residue gap $\rho_1-\rho_2\notin\mathbf Z$};
+\node[blue]at(6,.67){one contribution to $\Iexp$};
+\end{fig}
+\captionline{The gap test never asks for the full cohomological rank or for a specified pair of roots. See \our{Rudd, §2}.}
+\medskip
+The cubic passes. The genus-five curve fails at the last step.
+So would any eligible factor with exponents $0,-1$. That last example will matter on plate 4.
+\end{panel}\hfill
+\begin{panel}
+\sub{Gong and Xu · a fixed polynomial}{from the paper}
+On the maximal spectral locus use the reduced spectral cover. A sheet records one eigenvalue. Test each connected component, keeping both full and Hodge-class ranks.
+\begin{fig}
+\node at(6,4.76){full rank $12$, Hodge-class rank $2$};
+\draw[solidline,->](6,4.33)--(6,3.72);
+\node at(6,3.28){nonempty locus $N\ne0$, logarithmic lattice there};
+\draw[solidline,->](6,2.85)--(6,2.22);
+\node at(6,1.8){$\det(TI-R^\sharp)=(T-1/6)(T-5/6)$};
+\node[blue]at(6,.67){add the component's covering degree to $\nc$};
+\end{fig}
+\captionline{The degree counts the sheets at a generic point. The lattice and polynomial tests are on the Hodge-class part. See \src{Gong and Xu, Definition 3.1}.}
+\medskip
+The curve gives $(T-1/2)^2$, so it fails. How does the small calculation give a generic count? \our{Rudd, §2} uses persistence of the cyclic double root and flatness. Gong and Xu apply \src{Corollary 3.3}.
+\end{panel}
+\takeaway{One proof asks whether two classes differ. The other specifies the ranks and the polynomial.}
+
+\plate{3}{BIRATIONAL INVARIANCE}{Why can we count before and after a blowup?}
+{A rank-two piece can disappear inside a larger primary factor if eigenvalues collide. Each proof must keep the pieces separate.}
+\begin{panel}
+\sub{Separate the copies}{from the paper}
+Blow up a smooth centre $Z$ of codimension $r$ in a smooth projective variety $Y$. Iritani's comparison gives the ambient piece and $r-1$ copies of the centre.
+\begin{fig}
+\node[left]at(1.8,4.7){$Y$};
+\node[left]at(1.8,3.35){$Z_1$};
+\node[left]at(1.8,2){$Z_2$};
+\foreach \y in {4.7,3.35,2}\draw[secondary!45](2,\y)--(11.3,\y);
+\foreach \x in {2.6,4.1,5.6}\fill[blue](\x,4.7)circle(3pt);
+\foreach \x/\y in {6.7/3.35,7.8/3.35,9.4/2,10.5/2}
+ \draw[red,thick](\x,\y)circle(3pt);
+\node at(6.1,.63){$r=3\qquad I(\mathrm{Bl}_ZY)=I(Y)+2I(Z)$};
+\end{fig}
+\captionline{\kind{illustration}\enspace The dots depict separated spectra. Their positions and numbers are schematic. The number of centre copies is exact.}
+\medskip
+\our{Rudd, §3} uses formal base change, independent unit shifts and regular lattice transport. \src{Gong and Xu, Theorem 3.6 and Corollary 3.7} construct a local non-Archimedean analytic comparison on open sets, with control of convergence and lattices.
+\end{panel}\hfill
+\begin{panel}
+\sub{Follow the count}{local argument}
+Each paper proves zero contribution from the centres in a fourfold factorization. Apply either count $I$ to the three possible moves.
+\begin{fig}
+\foreach \y/\lab/\num in {4.7/point/3,3.32/curve/2,1.94/surface/1}{
+ \node[right]at(.4,\y){\lab};
+ \node at(4.7,\y){$I(Y)$};
+ \node at(6.15,\y){$+$};
+ \foreach \j in {1,...,\num}{
+   \ifnum\j>1 \node at({6+.98*\j},\y){$+$};\fi
+   \node[red]at({6.49+.98*\j},\y){$0$};}
+ \node at(10.7,\y){$=I(Y)$};}
+\node at(6,.6){blow down by reading each row backwards};
+\end{fig}
+\captionline{The vanishing theorems do the geometric work. Weak factorization then chains these equalities together.}
+\medskip
+For a smooth cubic $X$, the two eigenvalues of the projective-line factor give two separated copies of the counted block. Projective four-space has five simple factors. Rationality would force $2=0$.
+See \our{Rudd, §§3–4} and \src{Gong and Xu, §4}.
+\end{panel}
+\takeaway{Both arguments use the same fourfold constraint. The proof of compatibility with blowups is different.}
+
+\plate{4}{BEYOND THE CUBIC}{Where do the two papers go next?}
+{One direction asks what survives throughout the Fano classification. Another asks how differently a variety and its powers can behave.}
+\begin{panel}
+\sub{Rudd · all seventeen families}{from the paper}
+By \sep, the result covered every smooth complex Fano threefold of Picard rank one. In degree two at index two the residue roots are $-1,0$. The exponent test fails, but the canonical lattice distinguishes them.
+\begin{fig}
+\draw[secondary](1.55,4.18)--(10.45,4.18);
+\foreach \x/\v in {2.4/{-1},9.6/0}{\draw[blue,fill=white,thick](\x,4.18)circle(3.3pt);\node[above]at(\x,4.5){$\v$};}
+\draw[axis](2.4,3.83)--(5.78,2.32);\draw[axis](9.6,3.83)--(6.22,2.32);
+\draw[red,thick](6,2.16)circle(4pt);\fill[red](6,2.16)circle(1.5pt);
+\node at(6,1.53){one class modulo the integers};
+\node at(6,.54){two roots in the canonical lattice};
+\end{fig}
+\captionline{\kind{exact example}\enspace The squared gap is $1$. It contributes to $\Ilat$ even though it contributes nothing to $\Iexp$.}
+\medskip
+The lattice count detects five families. Odd dimension on factors of even rank three detects four more. The other eight are rational. In the nine detected families, birational first stabilizations force isomorphic rational third Hodge structures. See \our{Rudd, §§5 and 7}.
+\end{panel}\hfill
+\begin{panel}
+\sub{Gong and Xu · powers and quotients}{from the paper}
+Gong and Xu also obtain the genus-eight case (Remark 5.2). Their \gx\ preprint combines the cubic theorem with stably rational examples. Its application concerns a smooth complex Fano variety $W$. Here $m$ counts copies of $W$, not projective coordinates.
+\begin{fig}
+\node at(2.15,4.6){$W$};
+\node at(6,4.6){$W\times W$};
+\node at(9.85,4.6){$W^m,\ m\ge3$};
+\foreach \x/\n in {2.15/1,6/2,9.85/3}{
+ \foreach \i in {1,...,\n}
+  \draw[blue,thick,fill=blue!5]({\x+.79*(\i-(\n+1)/2)},3.48)circle(.29);}
+\node[red]at(2.15,2.55){irrational};
+\node[blue]at(6,2.55){rational};
+\node[blue]at(9.85,2.55){rational};
+\draw[axis](6,2.17)--(6,1.35)node[midway,right]{quotient by exchange};
+\node at(6,.77){$\mathrm{Sym}^2W$ is rational too};
+\end{fig}
+\captionline{\kind{illustration}\enspace Circles stand for factors. The last group shows $m=3$. Rationality of the symmetric square is a separate assertion.}
+\medskip
+The same $W$ is stably rational. These are existence statements for a particular example. See \src{Gong and Xu, Corollary 1.3 and §5}.
+\end{panel}
+\takeaway{The cubic result is shared. The Fano classification and conservation of rational $H^3$ go further.}
+\end{document}

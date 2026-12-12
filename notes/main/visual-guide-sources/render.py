@@ -1,5 +1,6 @@
 """Rebuild the print companions from private sources in an isolated directory."""
 import argparse
+import re
 import shutil
 import subprocess
 import tempfile
@@ -37,6 +38,15 @@ def render(alias, action):
             targets.append(tree / 'golden-ratio')
         for directory in targets:
             subprocess.run(['make', action], cwd=directory, check=True)
+        if alias == 'cubic-stabilization-m1':
+            # The Firefox build checks the primary guide. Check the TeX guides here.
+            readme = (work / 'README.md').read_text()
+            for companion in ('comparison', 'afterwards'):
+                prefix = f'visual_proof/{companion}/'
+                pages = re.findall(r'\]\(' + re.escape(prefix) + r'pages/(page-\d+\.png)\)\]'
+                                   r'\(' + re.escape(prefix) + r'guide\.pdf\)', readme)
+                if pages != [f'page-{n}.png' for n in range(1, 6)]:
+                    raise ValueError(f'{companion}: unexpected README sequence {pages}')
         if action == 'update':
             for relative in outputs:
                 shutil.copyfile(tree / relative, public / relative)

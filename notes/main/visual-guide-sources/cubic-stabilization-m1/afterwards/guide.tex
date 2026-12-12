@@ -1,0 +1,214 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two Steps, Many Partners},pdfauthor={Tavis Rudd},
+ pdfsubject={A visual guide to consequences of one-stabilization irrationality},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\kind}[1]{{\sizeat{9.5}{11.5}\color{secondary}\itshape #1}}
+\newcommand{\sub}[2]{\par\noindent\hbox to \linewidth{{\sizeat{16}{18}#1}\hfil\hspace{6pt}\kind{#2}}\par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/cubic-stabilization-m1}{\mono{github.com/tavisrudd/cubic-stabilization-m1}}}
+\newcommand{\basepaper}[1]{\href{https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf}{#1}}
+\newcommand{\sharppaper}[1]{\href{https://github.com/tavisrudd/cubic-stabilization-irrationality}{#1}}
+\newcommand{\axespaper}[1]{\href{https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf}{#1}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/4}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}[1][1]{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=#1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\A}{\mathbf A}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / CUBIC THREEFOLDS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Two steps,\\many partners\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to related work\par}
+\vspace{32pt}
+{\sizeat{13}{16}One-Stabilization Irrationality and\\Hodge Conservation for Fano Threefolds\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\sizeat{12}{14}}]
+\path[use as bounding box](0,0)rectangle(12,7);
+\foreach \x/\name in {.15/{X},4.18/{X\times\PP^1},8.18/{X\times\PP^2}}{
+ \draw[secondary] (\x,2.8) rectangle ++(3.05,2.25);
+ \node at (\x+1.525,5.48) {$\name$};}
+\node[red] at (1.68,3.91) {irrational};
+\node[red] at (5.71,3.91) {irrational};
+\node[blue] at (9.71,3.91) {rational};
+\draw[->,blue,thick](3.3,3.91)--(4.08,3.91);
+\draw[->,blue,thick](7.33,3.91)--(8.08,3.91);
+\node[secondary] at (3.69,3.3) {$\times\PP^1$};
+\node[secondary] at (7.7,3.3) {$\times\PP^1$};
+\end{tikzpicture}\par\vspace{10pt}\raggedright
+\captionline{\kind{from the paper}\enspace For the smooth cubic family on plate 1, two extra coordinates suffice and one fails. A second $\PP^1$ gives a variety birational to $X\times\PP^2$.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in four plates}
+
+\plate{1}{THE TWO BOUNDS}{When does the first door open?}
+{Fix a characteristic-zero field $k$. The two bounds meet on a particular three-parameter family of smooth cubics.}
+\begin{panel}
+\sub{The cubic family}{from the paper}
+Let $B(x,y)=\lambda x^3+\mu x^2y+\nu y^3$. Define $X_B\subset\PP^4_k$ by
+\[
+\begin{aligned}
+0={}&(z-x)u^2+6yuv+3(z+x)v^2-z^3\\
+ &+\tfrac34(x^2+3y^2)z+B(x,y).
+\end{aligned}
+\]
+Assume $X_B$ is smooth. Its coefficients give three parameters; over $\C$ the family has three-dimensional image in cubic moduli.
+\medskip
+For any extension $K/k$, let $\ell_K(X_B)$ be the least $m\ge0$ such that $(X_B)_K\times\PP^m$ is $K$-rational.
+\medskip
+\captionline{\sharppaper{Two-Variable Rationalization}, Theorem 1.1 and equation (1).}
+\end{panel}\hfill
+\begin{panel}
+\sub{Close two doors, open one}{local argument}
+\begin{fig}
+\draw[axis](.6,1.25)--(11.2,1.25);
+\foreach \x/\n in {2/0,5.7/1,9.4/2}{\draw[secondary](\x,1.12)--(\x,1.38);\node at (\x,.7){$m=\n$};}
+\node[red] at (2,2.35){not rational};
+\node[red] at (5.7,2.35){not rational};
+\node[blue] at (9.4,2.35){rational};
+\draw[red,thick](1.45,2.85)--(2.55,3.95)(1.45,3.95)--(2.55,2.85);
+\draw[red,thick](5.15,2.85)--(6.25,3.95)(5.15,3.95)--(6.25,2.85);
+\draw[blue,thick](8.86,3.3)--(9.23,2.94)--(10.05,3.91);
+\end{fig}
+\captionline{The first-stabilization obstruction also excludes $m=0$. A rational $X$ would make $X\times\PP^1$ rational.}
+\medskip
+The lower bound is \basepaper{One-Stabilization Irrationality}, Theorem 1.1, over $\C$, transferred to characteristic zero by finite descent. The upper bound is \sharppaper{Two-Variable Rationalization}, Theorem 1.1.
+\end{panel}
+\takeaway{For every extension $K/k$, the smooth member $(X_B)_K$ has exact level $\ell_K=2$.}
+
+\plate{2}{THE UPPER BOUND}{A surface carries the second step}
+{The rationalization is a separate construction. Follow the generic fibre of the displayed cubic family.}
+\begin{panel}
+\sub{Project to a line}{from the paper}
+Projection to $[x:y]$ gives a generic fibre over $F=k(x/y)$. After contracting a distinguished line, that fibre is birational to a smooth quartic del Pezzo surface $S/F$.
+\begin{fig}
+\node[blue] at (2.6,4.45) {$X_B$};
+\node at (9.25,4.45) {$\PP^1_k$};
+\draw[->,blue,thick](3.1,4.45)--(8.5,4.45);
+\node[secondary] at (5.8,4.83) {projection $[x:y]$};
+\draw[secondary](9.25,4.05)--(9.25,1.55);
+\node at (6.45,1.65) {generic fibre $\sim_F S$};
+\draw[blue,thick](2.1,1.15) ellipse (1.35 and .65);
+\node at (2.1,1.15) {$S/F$};
+\node[secondary] at (2.1,.32) {intersection of two quadrics};
+\end{fig}
+\captionline{\kind{illustration}\enspace The ellipse denotes the generic surface schematically. The construction is in \sharppaper{Two-Variable Rationalization}, \S5.}
+\end{panel}\hfill
+\begin{panel}
+\sub{The quotient has two faces}{from the paper}
+$S$ has an $F$-point and a stably permutation Picard lattice. For a minimal surface the Cox construction gives two birational maps. In the nonminimal case one uses contraction.
+\begin{fig}
+\node at (5.8,4.6) {$Z/T_3$};
+\draw[->,blue,thick](5.1,4.1)--(2.5,2.65)node[midway,above left]{$\sim_F$};
+\draw[->,gold,thick](6.5,4.1)--(9.1,2.65)node[midway,above right]{$\sim_F$};
+\node[blue] at (2.15,2) {$\PP^4_F$};
+\node[gold] at (9.25,2) {$S\times(T_0/T_3)$};
+\node[secondary] at (2.15,1.1) {rational quotient};
+\node[secondary] at (9.25,1.1) {generically trivial torsor};
+\end{fig}
+\captionline{$Z$ is the projective Cox model. $T_0$ has rank five and the saturated $T_3$ has rank three. The remaining rank-two torus is rational.}
+\medskip
+Thus $S\times\PP^2$ is $F$-rational. Since $F=k(\PP^1)$, the generic-fibre construction makes $X_B\times\PP^2$ $k$-rational. See \sharppaper{Two-Variable Rationalization}, Theorem 1.2 and \S\S4--5.
+\end{panel}
+\takeaway{The lower bound and the rationalization use different inputs. Together they pin down the level.}
+
+\plate{3}{SEPARATING PARTNERS}{The second step forgets what the first remembers}
+{Inside the cubic family set $B=ty^3$. Take positive squarefree integer parameters prime to six.}
+\begin{panel}
+\sub{A prime distinguishes two}{exact example}
+For a parameter $t$, let $\rho_p(t)$ be the potential toric rank of the intermediate Jacobian at $p$. The exact local formula in \sharppaper{Two-Variable Rationalization}, \S6, gives:
+\begin{fig}
+\node at (2.5,4.5) {$t=5$};\node at (9.5,4.5) {$t=7$};
+\node at (6,3.55) {choose $p=5$};
+\draw[blue,thick](1.1,2.25)rectangle(3.9,2.95);
+\draw[gold,thick](8.1,2.25)rectangle(10.9,2.95);
+\node at (2.5,2.6) {$\rho_5(5)=1$};\node at (9.5,2.6) {$\rho_5(7)=0$};
+\node[secondary] at (2.5,1.2) {$5\mid 5$};
+\node[secondary] at (9.5,1.2) {$5\nmid 7(16\cdot7^2-27)$};
+\end{fig}
+\captionline{For distinct allowed parameters, a prime dividing exactly one gives rank $1$ there and rank $0$ or $3$ on the other. Potential rank is invariant under geometric isogeny.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Carry the distinction forward}{local argument}
+Write $Y_n=X_n\times\PP^1$. The rank test distinguishes the intermediate Jacobians up to isogeny over $\C$. If $Y_m$ and $Y_n$ were birational, rational Hodge conservation would identify $H^3(X_m,\Q)$ and $H^3(X_n,\Q)$, forcing those Jacobians to be isogenous.
+\begin{fig}
+\node at (6,4.6) {$Y_m\sim_{\rm bir}Y_n$};
+\draw[->,blue,thick](6,4.1)--(6,3.2);
+\node at (6,2.8) {$H^3(X_m,\Q)\cong H^3(X_n,\Q)$};
+\draw[->,blue,thick](6,2.35)--(6,1.5);
+\node[red] at (6,1.05) {$J(X_m)\sim J(X_n)$: impossible};
+\end{fig}
+\captionline{The Hodge identification is rational; no integral or polarized identification is asserted. See \basepaper{One-Stabilization Irrationality}, Theorem 1.3, and \sharppaper{Two-Variable Rationalization}, Theorem 1.3.}
+\end{panel}
+\takeaway{Infinitely many irrational $Y_n$ are pairwise nonbirational over $\C$, yet $Y_n\times\PP^1$ is rational over $\Q$.}
+
+\plate{4}{THE OTHER PENCIL}{A vanishing test can miss the obstruction}
+{Now change families: take the smooth locus of the nonstandard $A_5$-invariant cubic pencil.}
+\begin{panel}
+\sub{Six axes produce a class}{from the paper}
+Let $W_5$ be the five-dimensional irreducible representation of $A_5$. Its invariant cubics form a two-dimensional vector space, hence a projective pencil. For a smooth complex member $X$, the companion constructs an algebraic primitive minimal class on its intermediate Jacobian.
+\begin{fig}
+\node at (1.7,4.25) {six axes};
+\node at (6,4.25) {minimal class};
+\node at (10.2,4.25) {Voisin's criterion};
+\draw[->,blue,thick](2.65,4.25)--(4.75,4.25);
+\draw[->,blue,thick](7.3,4.25)--(8.65,4.25);
+\draw[->,blue,thick](10.2,3.7)--(10.2,2.6);
+\node[blue] at (9.1,1.9) {universally $CH_0$-trivial};
+\node[secondary] at (9.1,1.1) {$X$ and $X\times\PP^1$};
+\end{fig}
+\captionline{\kind{illustration}\enspace Arrows summarize inputs and conclusions, not the proof of the integral class. See the \axespaper{six-axis companion}, Theorem 1.1 and \S3.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Two tests, different answers}{local argument}
+Universal $CH_0$-triviality means that for every field extension $L/\C$, the degree map $CH_0(V_L)\to\mathbf Z$ is an isomorphism. It is a necessary condition for a smooth proper variety to be rational, but here it does not decide rationality.
+\begin{fig}
+\node at (6,4.7) {$V=X\times\PP^1$};
+\draw[blue,thick](1,2)rectangle(5.3,3.7);
+\draw[red,thick](6.7,2)rectangle(11,3.7);
+\node[blue] at (3.15,3.2) {$CH_0$: passes};
+\node[red] at (8.85,3.2) {rationality: fails};
+\node at (3.15,2.5) {six-axis companion};
+\node at (8.85,2.5) {one-step theorem};
+\end{fig}
+\captionline{Both statements apply to each smooth complex member of this $A_5$ pencil. No inclusion in the three-parameter family, or level-two upper bound here, is claimed.}
+\end{panel}
+\takeaway{Universal $CH_0$-triviality and irrationality after one stabilization can coexist.}
+\end{document}
