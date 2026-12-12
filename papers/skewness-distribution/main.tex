@@ -52,6 +52,9 @@ an index-two inclusion of K3 periods and divisibility by five in
 the K3 intersection pairing. For seven observations we give
 a presentation of the monodromy group and prove thinness in
 signature $(1,4)$ by reduction across twelve walls.
+In its determinant-one subgroup, matrix residues and finite
+quotients of odd order each separate elements. Every attainable
+residue occurs with every value in every such quotient.
 \end{abstract}
 
 \section{Recovering a density across a critical value}
@@ -173,6 +176,8 @@ and reduction argument in Section~\ref{sec:thin}.
 For seven observations go directly from Proposition~\ref{prop:sign-lattice}
 and \eqref{eq:action} to Section~\ref{sec:seven}. Only its final
 Zariski density assertion needs Theorem~\ref{thm:group}.
+Sections~\ref{sec:quotients}--\ref{sec:nilpotent} then use
+only the presentation and Gram matrix of Section~\ref{sec:seven}.
 
 \subsection{How many derivatives are necessary?}
 
@@ -275,6 +280,21 @@ an open set of null directions. Keeping track of the words used
 to enter that region gives the presentation in
 Theorem~\ref{thm:seven}.
 
+This presentation gives two ways to record an element of the
+determinant-one subgroup with finite data. Reduce its matrix
+entries modulo an integer, or map it into a finite
+group of odd order. Even complete knowledge
+of one matrix residue leaves every value in every odd-order
+quotient possible (Theorem~\ref{thm:independent}). A tower
+of surface subgroups starting in genus 19 has trivial
+intersection, yet every stage has the full image of the
+determinant-one subgroup at every modulus. At two
+the picture changes. The determinant-one subgroup has two
+independent characters to $\mathbf F_2$, both detected by
+matrix reduction modulo eight. Together they account
+for every nilpotent quotient obtainable by matrix reduction
+(Theorem~\ref{thm:nilpotent}).
+
 \input{system}
 \input{connection}
 \input{six}
@@ -353,6 +373,8 @@ divisor one, proving cyclicity.
 
 \input{congruences}
 \input{seven}
+\input{quotients}
+\input{nilpotent}
 \input{disclosure}
 \input{references}
 \end{document}

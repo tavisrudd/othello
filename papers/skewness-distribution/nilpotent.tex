@@ -1,0 +1,255 @@
+\section{What survives at two}\label{sec:nilpotent}
+
+The odd-order restriction of Theorem~\ref{thm:independent}
+cannot be dropped. We determine the obstruction for nilpotent
+quotients. Throughout, a congruence quotient factors through
+some finite reduction of the indicated matrix group.
+
+\begin{theorem}\label{thm:nilpotent}
+The largest nilpotent congruence quotient of $G$ is
+$(\Z/2)^2$. It is given by the spinor norm modulo unit
+squares at two.
+\end{theorem}
+
+The two characters can be read modulo eight. The issue is
+whether combining reductions, possibly at many primes, can
+detect a larger 2-group. We first compute the image at two,
+then use two of the triples from Section~\ref{sec:three-triples}
+to bound what the odd primes can add.
+
+\subsection{The full image at powers of two}
+
+Let $O$ be the isometry group of the lattice over $\Z_2$, with
+$Q$ as in Section~\ref{sec:three-triples}. Its reduction acts by
+permutations of the six coordinates in the hexagon description.
+Indeed $Q$ modulo two is half the Hamming weight modulo two,
+as one sees on the basis and by polarization. The polar radical
+is the all-ones line, whose generator has $Q=1$. Thus an isometry
+acting trivially on the symplectic quotient is trivial, since
+adding the radical generator changes $Q$. There are
+$15\cdot8\cdot3\cdot2=720$ symplectic bases of this quotient.
+The six swaps already generate the faithful coordinate $S_6$,
+which therefore accounts for every isometry modulo two.
+
+\begin{proposition}\label{prop:dyadic}
+The closure of $\Gamma$ in $O$ is the subgroup $O^*$ on which
+determinant equals the sign of the permutation modulo two.
+For $k\ge1$,
+\[
+ |\Gamma\bmod 2^k|=720\cdot 2^{10(k-1)}.
+\]
+\end{proposition}
+\begin{proof}
+Each reflection meets the sign condition. In the kernel layer
+from $2^{r+1}$ to $2^r$, $r\ge1$, write an element as $I+2^rX$
+and retain $X$ modulo two. This embeds the layer additively
+in the endomorphisms of $V=\Lambda/2\Lambda$.
+Preservation of $Q$ gives $(z,Xz)=0$ modulo two. Thus $(y,Xz)$
+is alternating and descends to the four-dimensional symplectic
+quotient, giving at most six parameters. Maps into the radical
+account for five more, reduced to four by the trace-zero
+condition from determinant one. Indeed a projection onto the
+radical has trace one.
+
+For the matching lower bound take the products of the reflections
+in $b,c$ and in $a,c$. Each pair spans a unimodular plane by
+its odd pairing. On the plane the product $M$ has trace
+$t=13,43$ respectively, so
+\[
+ M^3=(t^2-1)M-tI.
+\]
+This gives $3I$ modulo four for the first pair and $5I$ modulo
+eight for the second. As the complement is fixed we obtain
+the plane projection in layers one and two respectively.
+Squaring preserves the symbol $X$ from layer $r$ to $r+1$
+for $r\ge2$.
+
+Conjugation now gives in every layer the projections
+\[
+ z\longmapsto (z,w)v+(z,v)w
+\]
+for pairs of edges sharing a vertex in the complete graph.
+The five edges from one vertex form a basis. Their ten unordered
+pairs give independent symbols. Indeed the displayed map from
+$\bigwedge^2 V$ to endomorphisms is injective. A bivector in
+the kernel contracts to zero against every functional vanishing
+on the polar radical, hence lies in the exterior square of
+that one-dimensional radical. This proves equality at every
+layer and gives the closure by successive lifting.
+\end{proof}
+
+\subsection{Two commuting rotations}
+
+Write $L_\infty$ for the closure of $G$ at two. By
+Proposition~\ref{prop:dyadic} it consists of the determinant-one
+isometries with even permutation. We first show that all its
+continuous finite 2-group quotients are elementary abelian.
+
+Recall why the spinor norm, the product of the $Q$-values
+in a reflection factorization modulo squares, is well defined
+here. Over $\Q_2$ any isometry factors into reflections by
+matching vectors of equal nonzero norm and then restricting
+to the orthogonal complement. One of the sum and difference
+has nonzero norm and its reflection matches the vectors up
+to sign. In the Clifford algebra $v^2=Q(v)$, negative
+conjugation by $v$ realizes the reflection. An even word
+acting trivially therefore commutes with all vectors and is
+scalar. Indeed only the empty even monomial in an orthogonal
+basis survives averaging over conjugation by the basis vectors.
+These monomials span the even part by the Clifford relations.
+Multiplication by the reversed word now gives a square.
+This proves independence of the factorization.
+
+The norm factors through reduction modulo eight. An isometry
+congruent to the identity modulo eight has a square root by
+the convergent binomial series. The root is orthogonal since
+taking adjoints replaces the argument by its inverse and
+therefore inverts the series value. On $G$ the norm takes
+unit classes, with $AB_0,AC$ giving $3,5$. These generate
+the four classes of odd units modulo squares, distinguished
+modulo eight.
+
+The unimodular plane on $a,c$ splits integrally. Its complement
+contains another unimodular plane since the polar rank modulo
+two is four. This second plane represents every odd unit.
+Start with an odd value, which exists by polarization, and
+correct one binary digit at a time by adding $2^r$ times a
+vector paired oddly with the current one, starting at $r=1$.
+Choose $u',v'$ in it of values $1,3$. The two commuting
+rotations $T_{u'}T_{v'}$ and $T_aT_c$ have independent spinor
+classes. They and $T_aT_{u'}$ lie in $L_\infty$. Indeed each
+reflection here reduces to a swap, since a nonradical vector
+of odd value has weight two.
+
+These rotations generate every continuous finite 2-group
+quotient of $L_\infty$. Otherwise some nonzero character to
+$\mathbf F_2$ would kill both, by taking a maximal subgroup
+of that quotient. But there are only two independent such
+characters by density of $G$ and the abelianization in
+Section~\ref{sec:surfaces}. The spinor characters exhaust
+them. Now $T_aT_{u'}$ inverts both rotations, so in the
+abelian image each squares to one.
+
+\subsection{Odd and mixed moduli}
+
+We need two bounds in finite 2-group quotients at odd moduli.
+For the even subgroup of $abc$ the images of $AC,B_0C$
+square to one. For the even subgroup of $abf$ the image of
+$AB_0$ squares to one. Here $T_v$ denotes the reflection in
+$v$, and a pair such as $ab$ denotes $T_aT_b$. We prove the bounds allowing an
+additional elementary abelian 2-group coordinate in either
+reduction. This small allowance will handle mixed moduli.
+
+First consider a single odd prime $q$. We may discard normal
+subgroups of odd order, including the higher congruence kernel.
+Outside the exceptional primes in Section~\ref{sec:three-triples}
+the residual even group contains $\mathrm{PSL}_2(\mathbf F_q)$,
+with one possible exception for $abf$ at five.
+To see this, return to the fixed point lists in
+Lemma~\ref{lem:ternary}. In the case of order prime to $q$
+the products $ab$ and $ac$ or $af$ have orders greater than
+two by their traces, and have distinct fixed axes perpendicular
+to the respective pair planes. A degenerate pair plane would
+give a nonidentity unipotent product. The list $(2,2,m)$
+has just one axis for elements of order greater than two.
+In the other lists $ab$ must have order three, four or five.
+Its trace $t=10$ must be $-1,0$ or satisfy $t^2+t-1=0$
+respectively. This leaves $11,5,109$. For $abc$ the first
+two are exceptional and the trace 13 of $bc$ excludes 109.
+For $abf$ the trace 34 of $af$ gives order six at 11 and
+excludes 109. At five for $abf$ the orders of $AF,FB_0,AB_0$
+are $3,2,4$ by traces $34,73,10$. The resulting group is
+solvable as a quotient of the rotation group of the cube,
+with triangle presentation $(3,2,4)$.
+
+At three both triples are triangular with sign diagonal in
+suitable bases. For $abf$ see Section~\ref{sec:three-triples},
+and for $abc$ the radical is $b$ with $a,c$ orthogonal modulo
+three. At five for $abc$ the radical is $c$. On the graded
+spaces $C$ acts trivially on the plane and negates $c$.
+Thus $AC,B_0C$ square to one there, and the plane group is
+dihedral since $AB_0$ has order four. At 11 for $abc$ the
+plane rotations have traces $-1,-1,2$ on the three pair
+products, hence generate a group of order dividing three.
+At 61 for $abf$ the plane rotations have order dividing 62,
+and we discard the odd part. The radical is fixed at both
+11 and 61 in these respective cases.
+
+\paragraph{Combining the odd primes.}
+For a product of odd prime powers discard the odd kernels
+simultaneously by intersecting with their product. This
+intersection has odd order and dies in every 2-group quotient.
+Include the odd part of the plane rotations at 61 in this step.
+We are left with solvable coordinates at the exceptional primes
+and at five for $abf$, and groups containing
+$\mathrm{PSL}_2(\mathbf F_q)$ at the other primes. The derived
+series of the remaining simultaneous image stabilizes at a
+perfect subgroup. It projects trivially to the solvable factors
+and onto $\mathrm{PSL}_2(\mathbf F_q)$ at the other factors.
+It fills the product of these simple groups. Indeed they have
+distinct orders $q(q^2-1)/2$, and a subgroup projecting onto
+each of a collection of pairwise nonisomorphic nonabelian
+simple groups fills their product. Induct on the number of
+factors, since the kernel of projection away from the last
+one either fills that factor or gives a surjection from the
+preceding product to it.
+
+This perfect subgroup dies in any 2-group quotient. Removing
+it leaves at most a sign at each of its coordinates. We now
+have the stated involution bounds on all coordinates except
+possibly $abf$ at five. There $(AF)^2$ is supported on that
+coordinate alone and has order three. Squaring it again gives the
+supported copy of the five-coordinate of $AF$, since this
+coordinate itself has order three. Both die in a 2-group quotient. Modulo its normal closure on that coordinate,
+$AB_0=(AF)(FB_0)$ becomes $FB_0$ and therefore squares to one.
+The square of $AB_0$ was already trivial on every other
+coordinate. Thus it belongs to the normal closure of the
+supported element in the simultaneous group, since conjugation
+there realizes every conjugation on the five-coordinate.
+This proves both bounds.
+
+\begin{lemma}\label{lem:common}
+Write $L$ and $B$ for the images of $G$ at $2^k$ and an odd
+modulus respectively, with $k\ge3$. In the simultaneous image
+inside $L\times B$, the subgroup supported on the first
+coordinate projects onto $A_6$ modulo two.
+\end{lemma}
+\begin{proof}
+Quotienting
+each projection by the elements supported on its side alone
+gives isomorphic groups, since each coordinate then determines
+the other. This common quotient is a 2-group. Otherwise it
+surjects onto $A_6$, since $L$ reduces onto that simple group
+with 2-group kernel. Such a map on $B$ must factor through one
+odd prime power. Indeed for two coordinates the two projection
+kernels commute and are normal, so one dies in any nonabelian
+simple quotient. Iterate this argument.
+
+The resulting map to $A_6$ coincides up to automorphism with
+reduction modulo two. There the even subgroup of $abc$ maps
+onto $A_4$. But it cannot map onto $A_4$ at any odd prime.
+The discarded odd kernels die since $A_4$ has no nontrivial
+normal subgroup of odd order. The remaining local images
+for this triple are 2-groups or have a perfect subgroup of
+index at most two.
+
+This proves that the common quotient is a 2-group.
+Since $A_6$ has no nontrivial 2-group quotient, the supported
+subgroup must map onto $A_6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nilpotent}]
+Adjoin modulus eight and use Lemma~\ref{lem:common}.
+The subgroup supported on the dyadic side is normal in $L$.
+Its stable derived subgroup
+is normal in $L$, perfect and still maps onto $A_6$. Killing
+it leaves a dyadic 2-group, elementary by the preceding
+spinor argument. The two odd-modulus bounds now apply with
+this extra coordinate. In any 2-group quotient $AC,B_0C,AB_0$
+all square to one. The first two generate by the maximal
+subgroup test, since they span the abelianization modulo two.
+Their product with the second inverted is $AB_0$, so they
+commute. The spinor classes attain the bound. Finally a finite
+nilpotent group is a product of its Sylow subgroups, and
+Theorem~\ref{thm:independent} excludes all odd factors.
+\end{proof}

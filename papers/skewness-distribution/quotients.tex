@@ -1,0 +1,355 @@
+\section{Two ways to separate monodromy elements}\label{sec:quotients}
+
+Keep seven observations. Write $\Gamma$ for the monodromy group
+and $G$ for its subgroup of determinant one, using the original
+reflections for the determinant. We can distinguish two elements
+of $G$ by reducing their matrices modulo a suitable integer.
+We can also distinguish them using finite groups of odd order.
+How much does either test tell us about the other?
+
+\begin{theorem}\label{thm:independent}
+For every $N\ge 1$ and every surjection $\pi:G\to H$ onto
+a finite group of odd order, the simultaneous map
+\[
+ G\longrightarrow (G\bmod N)\times H,\qquad
+ g\longmapsto (g\bmod N,\pi(g))
+\]
+is onto. There is a descending sequence of normal subgroups of
+$G$ of $3$-power index with trivial intersection. Each is the
+fundamental group of a closed oriented surface and has the same
+image as $G$ at every modulus. The first surface has genus 19.
+\end{theorem}
+
+In particular, fixing any attainable matrix residue leaves
+every value in $H$ possible. The arithmetic step will be to
+exclude one-dimensional characters, even when a character
+could depend on several primes together. For instance, each
+of the nine genus-three surface groups below has index three
+in $G$. Its three cosets in $G$ have identical reductions at
+every modulus.
+
+\subsection{The surfaces}\label{sec:surfaces}
+
+We write $A,B_0,C,D,E,F$ for the abstract generators
+represented by the six reflections. Their projective actions
+are the point symmetries of Section~\ref{sec:seven}.
+Put $J=PAB_0C$.
+Theorem~\ref{thm:seven} gives
+\[
+ PA B_0 C J=1,\qquad P^3=A^2=B_0^2=C^2=J^2=1 .
+\]
+Any finite quotient of $\Gamma$ of order $m$ retaining these
+five orders has kernel a surface group of genus $1+m/3$.
+Indeed, take the regular covering of the five-punctured sphere
+with these peripheral permutations and fill in the punctures.
+Above a puncture of order $e$ there are $m/e$ boundary loops,
+each of degree $e$. Filling kills exactly the conjugates of
+the five power relations in the covering group. The resulting
+closed surface has Euler characteristic $-3m+m/3+4m/2=-2m/3$.
+
+The subgroup $G$ itself has a useful intermediate description.
+In the double cover for the determinant, the four involutions
+interchange the sheets and $P$ preserves them. Filling over
+the four branch points gives a double cover of the sphere
+branched at four points, hence a torus. Above the remaining
+point there are two punctures, each with a peripheral relation
+of order three. Thus $G$ is the orbifold group of a torus with
+two cone points of order three.
+
+For example, send $P$ to a three-cycle in $S_3$ and
+$A,B_0,C$ independently to transpositions. Then $J$ goes to
+a transposition. This gives nine kernels of genus three, since
+the $2\cdot 3^3$ surjections are identified in sixes by the
+automorphisms of $S_3$. These exhaust the normal torsion-free
+subgroups of index six, since the only other group of order
+six is cyclic and four involutions there have trivial product.
+No smaller index is possible, since the cyclic groups of orders
+two and three must act freely on the cosets.
+
+For any odd prime $\ell$ a character $G\to\mathbf F_\ell$
+is determined by its values $p_0,b_0,c_0$ on $P,AB_0,AC$.
+Indeed, keeping track of parity gives the generators
+$P,APA,AB_0,AC$. In the abelianization $[APA]=-[P]$ by squaring
+$J=P(AB_0)(AC)^{-1}A$. Conversely, for any three values with
+$3p_0=0$, the affine transformations
+\[
+ P(x)=x+p_0,\quad A(x)=-x,\quad
+ B_0(x)=-x-b_0,\quad C(x)=-x-c_0
+\]
+satisfy the presentation. Thus the character extends to a
+dihedral action of $\Gamma$, onto the group of order $2\ell$
+if the character is nonzero. The same construction with values
+in an arbitrary abelian group gives $G_{\rm ab}=\Z^2\oplus\Z/3$.
+
+At $\ell=3$ the nine kernels above correspond to the projective
+classes with $p_0\ne0$.
+Taking $(p_0,b_0,c_0)=(1,0,0),(1,1,0),(1,0,1)$ already
+spans the character space. Consequently
+their intersection $G_1$ is the kernel of reduction of $G_{\rm ab}$
+modulo three. It has index 54 in $\Gamma$, giving genus 19.
+For $j\ge1$ take $G_{j+1}$ to be the kernel of abelianization
+modulo three in $G_j$. These subgroups are characteristic in $G$.
+The genera satisfy $g_{j+1}=1+(g_j-1)3^{2g_j}$ for $j\ge1$.
+
+This tower separates elements by the surface argument of
+Koberda and Suciu \cite[Proposition~4.2]{KS}. Here is a
+combinatorial version. Triangulate the genus-19 surface and
+lift the triangulation. A shortest essential closed edge path
+is simple, since otherwise splitting it gives a shorter essential
+loop. A nonseparating simple loop has nonzero homology modulo
+three by crossing it once. A separating essential loop has
+only nonseparating lifts to the next cover. Indeed, the homology
+modulo three splits as the direct sum $U\oplus V$ of the
+homologies of the two sides. Both have positive dimension.
+The lifted sides are indexed by the cosets of $U$ and $V$,
+and the lifted boundary circles by $U\oplus V$. Thus the
+incidence graph is complete bipartite with both parts of size
+greater than one. Removing one edge leaves it connected.
+In either case a shortest essential path cannot lift closed
+through two more stages. Since projection preserves length and
+essentiality, the minimum length increases strictly every two
+stages. This proves trivial intersection.
+
+\subsection{A test on three reflections}\label{sec:tripletest}
+
+Call a character congruence if it factors through reduction at
+some modulus. We prove
+\[
+ \operatorname{Hom}_{\rm cong}(G,\mathbf F_\ell)=0
+ \qquad(\ell\ \text{odd}).
+\]
+If the character is congruence, its dihedral extension is
+congruence too. Adjoin modulus four to detect the determinant.
+We will restrict to triples of reflections whose images
+still generate the dihedral group. A triple will be denoted
+by its directions, for example $abf$ means $T_1,T_2,T_6$.
+In each case the directions span a primitive sublattice by
+the single relation of Section~\ref{sec:seven}.
+
+\begin{lemma}\label{lem:local-sign}
+For any such triple there is a prime power $q^r$ for which
+the image of the triple contains a normal subgroup $K$ of
+images of even words, with a surjection
+$\phi:K\to\mathbf F_\ell$ on which each reflection acts
+by negation.
+\end{lemma}
+\begin{proof}
+Keep a minimal set of prime-power coordinates through which
+the dihedral map of the triple factors. In this simultaneous
+image, the subgroup supported on a chosen coordinate has
+nontrivial normal image in the dihedral group by minimality.
+It therefore maps onto at least the translations.
+Intersect it with the inverse image of the translations.
+Projection to the chosen coordinate is injective on this
+intersection. Its image $K$ is normal since the whole
+simultaneous image projects onto the local image. Transporting
+the translation map gives $\phi$ with the asserted action,
+even if the local projection alone does not determine the
+dihedral map.
+\end{proof}
+
+To use the lemma, filter $K$ by intersections with a normal
+series of the local group. On the deepest intersection still
+mapping onto the line, $\phi$ factors through the next layer.
+Thus a $q$-group kernel can be discarded for $q\ne\ell$.
+When $q=\ell$, a layer of matrices over $\mathbf F_q$ must
+have the determinant character as a composition factor if it
+is to contribute. We use this for congruence layers, by sending
+$I+q^i X$ to $X\bmod q$ for $i\ge1$, and for triangular kernels,
+by taking successive block superdiagonals.
+
+\begin{lemma}\label{lem:ternary}
+Suppose $q\ge5$, the Gram matrix on the three directions is
+nonsingular modulo $q$, the half norms are units and the graph
+joining nonorthogonal directions is connected. Then
+Lemma~\ref{lem:local-sign} is impossible if $\ell>3$.
+For $\ell=3$ it requires that all pair products have order
+two or three modulo $q$.
+\end{lemma}
+\begin{proof}
+The triple acts on the three-dimensional span $W$ and fixes its
+orthogonal complement. It acts absolutely irreducibly on $W$.
+Subtracting a reflected vector from a vector in a nonzero
+invariant subspace gives some direction, and connectedness
+then gives all three. When $\ell=q$ the higher layers lie in
+the skew-adjoint algebra of $W$ by expanding the isometry
+identity. This algebra is $\bigwedge^2 W$, hence $W$ twisted
+by determinant. Irreducibility excludes the required line.
+We may therefore work modulo $q$.
+
+The even image $R$ acts faithfully on the conic of isotropic
+lines. A projectivity trivial there is scalar, and the only
+scalar in $\mathrm{SO}_3$ is the identity. The conic is a
+projective line over $\mathbf F_q$. Indeed, diagonalize the
+form and put the last coordinate equal to one. Two sets of
+$(q+1)/2$ values intersect, giving a point from which to
+parametrize. Thus $R\subset\mathrm{PGL}_2(\mathbf F_q)$.
+We have $K\triangleleft R$ and $\phi$ is invariant under $R$.
+
+If $q$ divides $|R|$, an element of order $q$ fixes just one
+point. The fixed points of all such elements cannot coincide,
+since the full triple normalizes $R$ and would preserve a line.
+Put two of them at zero and infinity. Taking powers gives the
+two elementary unipotent groups over the prime field. Thus
+$R$ contains $\mathrm{PSL}_2(\mathbf F_q)$, a nonabelian
+simple group of index at most two in $R$. Intersecting $K$
+with this subgroup rules out $\phi$.
+
+Otherwise $R$ cannot be cyclic. A nontrivial cyclic rotation
+group of order prime to $q$ has a unique common fixed axis
+in $W$ over the algebraic closure, which the full triple
+would preserve. Over that closure each nonidentity element
+fixes two points of the conic, and a nontrivial point
+stabilizer is cyclic by the multiplier in the affine group.
+If $e_i$ are the stabilizer orders on the exceptional orbits,
+counting fixed points gives
+\[
+ \sum_i(1-1/e_i)=2-2/|R|.
+\]
+Two terms would give the cyclic case. Three give
+$(2,2,m),(2,3,3),(2,3,4)$ or $(2,3,5)$.
+
+Take $k\in K$ with $\phi(k)\ne0$. Both its fixed points
+have stabilizer order divisible by $\ell$. Unless $\ell=3$
+and the list is $(2,3,3)$, the points must lie in the same
+orbit. Their cyclic stabilizers coincide, since each fixes
+both points. An element carrying one point to the other
+therefore interchanges them, conjugating $k$ to $k^{-1}$.
+This contradicts invariance of $\phi$. In the tetrahedral
+case $(2,3,3)$ all nonidentity elements have order two or three.
+\end{proof}
+
+\subsection{The exceptional primes}\label{sec:three-triples}
+
+The character tells us which triple to use. If $p_0\ne0$
+then $\ell=3$ and we test $abf$. If $p_0=0$ we test $acd$,
+leaving only the possible character primes 13 and 103.
+We use $abc$ to exclude both. The residue prime $q$ supplied
+by Lemma~\ref{lem:local-sign} may change with the triple.
+
+Set $Q(z)=(z,z)/2$ with the divided pairing of
+Section~\ref{sec:seven}. The product of reflections in $v,w$
+has determinant one and trace
+\[
+ t_{vw}=\frac{(v,w)^2}{Q(v)Q(w)}-2
+\]
+on their span. We need only three triples. The last column
+gives the traces for the first direction paired with each
+of the other two.
+\[
+\begin{array}{c|r|c|c}
+ \text{triple}&\det\operatorname{Gram}&
+ \text{primes to check separately}&\text{traces}\\ \hline
+ abf&366&2,3,61&10,34\\
+ acd&5150&2,3,5,103&43,78\\
+ abc&660&2,3,5,11&10,43
+\end{array}
+\]
+Outside the indicated primes the hypotheses of
+Lemma~\ref{lem:ternary} follow from the Gram matrix. We will
+use the first two rows at $\ell=3$. In either row the two
+traces cannot both belong to $\{-2,-1\}$ outside its indicated
+primes, by reducing the two displayed integers. This excludes
+the last case of the lemma, since an order-two or order-three
+rotation has plane trace $-2$ or $-1$.
+
+At two there is a common description of the reduction. Identify
+$\Lambda/2\Lambda$ with the even-weight subspace of
+$\mathbf F_2^6$ by mapping the six directions to the pairs
+\[
+ a=12,\quad c=23,\quad b=34,\quad f=45,\quad d=56,\quad e=61 .
+\]
+A pair denotes the sum of its coordinate vectors. On both sides
+the only relation is the sum around the hexagon. The pairing
+is the dot product, since adjacent edges pair to one and other
+distinct edges to zero. Each $Q$ on a direction is odd, so
+each reflection reduces to the corresponding swap, since its formula is
+$z\mapsto z-(z,v)v/Q(v)$ for direction $v$. In $abf$
+and $acd$ one swap is disjoint from both others, hence central.
+It cannot negate the required character.
+
+At any prime the action on the quotient by the ternary span
+is trivial. When that span is degenerate we use the flag
+formed by its radical and the span itself. The kernel on
+the graded spaces is a group of order a power of the residue
+characteristic.
+
+\paragraph{The triple $abf$ at $\ell=3$.}
+If $p_0\ne0$, then $F=PAP^{-1}$ differs from $A$ in the
+dihedral group, so the triple surjects. At 61 the radical is
+fixed and the plane on $a,f$ has determinant $-32$. Since
+32 is nonsquare modulo 61, the plane is anisotropic. Its
+orthogonal group has order $2(61+1)$, prime to three.
+Here we use the norm form of the quadratic field extension,
+with the norm-one multipliers and conjugation.
+
+At three the basis $b,a,f,c,d$ makes the three reflections
+upper triangular modulo three. The diagonals are independent
+single sign changes on the first three coordinates. The
+required character is the product of all three signs. The
+diagonal quotient has order prime to three. On the strictly
+upper triangular layers and the higher congruence layers every
+simple factor is a ratio of two coordinate characters, by
+the triangular flag and its dual. None gives the product
+of all three.
+
+\paragraph{The triple $acd$ when $p_0=0$.}
+Here $D=(PAB_0)C(PAB_0)^{-1}$ acts by $x\mapsto -x+2b_0-c_0$.
+If the character is nonzero, one of $C,D$ differs from $A$.
+At 103 the radical is fixed and the $a,c$ minor is $-205$.
+Its negative is a nonsquare modulo 103. The ambient plane
+group has order $208$, leaving only $\ell=13,103$ possible.
+
+At three use the ternary form $-I_3$ with
+$a=e_1$, $c=e_2+e_3$, $d=e_1+e_2$. The reflections generate
+the signed permutation group, since one coordinate sign change
+and two signed adjacent swaps give all sign changes. They fix
+the orthogonal complement. For $\ell=3$ the higher layers
+cannot contribute the determinant character. Restriction to
+the diagonal signs is semisimple and a matrix entry involves
+at most two signs. In the residual image the normal diagonal
+2-group can be discarded for every odd $\ell$. This kills
+the action of the first reflection, which must negate $\phi$.
+
+At five the ternary radical is $U=\langle c,d\rangle$.
+On the graded spaces $T_1$ acts by $I,-1,I$ respectively.
+It becomes central, which suffices except at $\ell=5$.
+To treat five, the two other reflections act on $U$ with
+product of trace $14=-1\bmod5$ and order three. This gives
+the irreducible plane of $S_3$, since that product has no
+eigenline over $\mathbf F_5$. On the graded line of the
+ternary quotient both reflections act trivially. Thus the
+graded image is $C_2\times S_3$ of order prime to five.
+Its modules here are the sign line for the first factor,
+the plane $U$ and trivial lines. On the triangular and higher
+layers the constituents come from Hom spaces between these
+modules. To obtain the first sign, one argument must be the
+sign line and the other a trivial line or $U$. Neither case
+gives the sign of $S_3$ as well. This excludes the required
+character.
+
+\paragraph{The triple $abc$ at $\ell=13,103$.}
+Here $p_0=0$ and the triple surjects by construction.
+At two its swaps generate $S_4$. At $q=3,5,11$ the ternary
+radical is a line and the plane quotient is nondegenerate
+(use respectively $ac,ab,ab$). Even allowing scalar action
+on the radical, the prime factors divide $2q(q-1)(q+1)$,
+which excludes both remaining values of $\ell$. This completes
+the proof of character vanishing.
+
+\begin{proof}[Proof of Theorem~\ref{thm:independent}]
+If $D_N$ is the kernel of reduction and $K$ the kernel of
+$\pi$, then $G/(D_N K)$ is a congruence quotient of odd
+order. If nontrivial it has a quotient of prime order by
+the odd order theorem \cite{FT}, contradicting character
+vanishing. Thus $D_N K=G$, as required. For the surface
+tower of Section~\ref{sec:surfaces} one only needs that a
+nontrivial finite 3-group has a quotient of order three.
+\end{proof}
+
+Equivalently, the profinite completion surjects onto the product
+of the congruence completion and the inverse limit of all
+odd-order quotients. Combine finitely many residue conditions
+by taking a least common multiple and finitely many odd-order
+conditions by intersecting their kernels. The simultaneous
+image is dense by the theorem and closed by compactness.
