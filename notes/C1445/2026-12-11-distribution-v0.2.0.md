@@ -2,6 +2,10 @@
 
 11 December 2026, local working-notes release candidate. Author controls publication. The all-versions DOI remains 10.5281/zenodo.25112671. No new version DOI assigned here.
 
+## Publication verified
+
+Published on 12 December 2026 UTC. GitHub release v0.2.0 points to `a2a3c29`. The Zenodo versions API returned v0.1.0 (10.5281/zenodo.25112672) and v0.2.0 (10.5281/zenodo.25114290). The concept DOI resolves to v0.2.0. Downloaded the deposited zip from record 25114290, verified its listed MD5 `4e605bfa0c8021aa5660058423d06b31` and checked the paths and bytes of all 23 files against the clean local release. The earlier preparation notes below describe the state before the author's push.
+
 ## Scope and checks
 
 - Source `8d4da6f9a`, local standalone `a2a3c29` with lightweight tag `v0.2.0`, summary `2392ce4`. No push, public tag, GitHub release or deposit. The 25-page PDF has SHA-256 `409f20e1c0f4bdcf31d2a20d86111a9112c650ef763aceefe7ee092bfdada364`.
