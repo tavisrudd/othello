@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1462
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested continuation of the local sunset-order revision, retaining the existing DOI. No external publication.
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 09:24]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 09:36]
+  Note: Prepared sunset-order v0.2.0 at 1145db7 and summary at c6237c6. Local only, inspected and verified. See 2026-12-12-sunset-order-v0.2.0.md.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -36,7 +40,7 @@ Extend the [[file:../C1455/2026-12-12-sunset-order-v0.1.0.md][closed-period rele
 
 Use =notes/C1462/=, =papers/sunset-order/=, the paper entries in =papers/summary/= and corresponding local exports. Keep the arithmetic and integral group proofs, finite covers and Ergodis algorithms private.
 
-* STARTED Extend sunset-order v0.2.0 to the uncut integral and sharp nonlinear order
+* DONE Extend sunset-order v0.2.0 to the uncut integral and sharp nonlinear order
 :PROPERTIES:
 :ID: org:01a26b11-8f49-7045-8f5a-d960eddff02e
 :ADDED: [2026-12-12 Sat 09:24]
@@ -45,6 +49,11 @@ Use =notes/C1462/=, =papers/sunset-order/=, the paper entries in =papers/summary
 - State "STARTED"       from "TODO" [2026-12-12 Sat 09:24] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- State "DONE"       from "STARTED" [2026-12-12 Sat 09:36] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 Prove the analytic and monodromy inputs in the manuscript without unpublished dependencies. Check source attribution, obtain fresh review, validate rendered pages and gates, then sync and verify locally. Stop before any push or publication.
+
+[[file:2026-12-12-sunset-order-v0.2.0.md][Local release record, source checks, reader reports and mystery ledger]]. The standalone commit 1145db7 carries lightweight tag v0.2.0. The summary is at c6237c6. No push or deposit.

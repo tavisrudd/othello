@@ -10,7 +10,7 @@ The mirror-field computation concerns a different curve over a quadratic field.
 
 | Question | Current answer |
 |----------+----------------|
-| [[#period-routes][What changes when a period has a boundary?]] | The closed sunset order is public. For the positive chain the private argument gives one more homogeneous solution and a polynomial source. |
+| [[#period-routes][What changes when a period has a boundary?]] | The closed sunset order is public. The local v0.2.0 revision proves the positive chain needs one more homogeneous solution and gives a polynomial source. |
 | [[#stabilization-papers][How many projective factors make a cubic rational?]] | One never suffices for a smooth complex cubic threefold. Two suffice on the sharpness family. |
 | [[#pencil-papers][What integral geometry does the intermediate Jacobian carry?]] | Divisor products give the minimal class on the six-axis pencil. The theta divisor of every smooth complex cubic threefold has distinct integral defects at two and three. |
 | [[file:../C1310/report--fano-configuration-and-moving-class.org::#lattice][What generates the Fano surface divisor lattice?]] | The fifteen genus-two curves and one incidence class on a non-CM member. The curves alone have index six. |
@@ -343,8 +343,9 @@ choose the integration cycle first.
 - Integral structure of closed cycles. Private [[file:../C1458/sunset/sunset-monodromy.pdf][monodromy proof]] and
   [[file:../C1458/sunset/integral-guide.pdf][visual guide]]. For the five-edge case see the [[file:../C1459/2026-12-12-congruence-closeout.md][hypotheses for level 48]],
   [[file:../C1459/sunset/sunset-congruence.pdf][congruence proof]] and [[file:../C1459/sunset/level-guide.pdf][guide]].
-- Positive chain. The [[file:../C1455/2026-12-12-uncut-affine.md][private uncut argument]] studies the forcing term,
-  affine monodromy and the least order even allowing nonlinear equations.
+- Positive chain. The [[file:../C1462/2026-12-12-sunset-order-v0.2.0.md][local sunset-order v0.2.0 release]] includes polynomial
+  forcing, nonlinear order and joint independence. The [[file:../C1455/2026-12-12-uncut-affine.md][original argument]]
+  and subsequent integral calculations remain private research notes.
   The [[file:../C1460/2026-12-12-uncut-audit.md][C1460 audit]] leads to the [[file:../C1460/2026-12-12-polynomial-source.md][threshold cancellation]],
   [[file:../C1460/2026-12-12-joint-order.md][joint independence for different mass lists]] and [[file:../C1460/2026-12-12-discrete-translations.md][integral loop translations]].
   See the [[file:../C1460/2026-12-12-source-comparison.md][source comparison]] before making priority claims.
