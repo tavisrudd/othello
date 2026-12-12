@@ -1,0 +1,408 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,top=14mm,bottom=15mm,left=15mm,right=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{stix2}
+\usepackage[scale=.88]{plex-mono}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,tikz,microtype}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric,intersections}
+\definecolor{navy}{HTML}{282820}
+\definecolor{teal}{HTML}{254C87}
+\definecolor{tealpale}{HTML}{E4E3D9}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{plum}{HTML}{AD3D28}
+\definecolor{muted}{HTML}{514F45}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Why Fifteen Lines Force the Golden Ratio},
+ pdfauthor={Tavis Rudd},
+ pdfsubject={A visual guide to Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus},
+ pdflang={en}}
+\pagestyle{empty}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{teal}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/clebsch-rigidity}{\mono{github.com/tavisrudd/clebsch-rigidity}}}
+\newcommand{\atlasline}{\par{\color{atlasrule}\hrule height .8pt}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\color{navy}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\heading}[4]{%
+ \def\platenumber{\number\numexpr#1\relax}%
+ \noindent\mono{VISUAL PROOF / #1 / #2}\par\vspace{8pt}%
+ {\sizeat{22}{25}#3\par}\vspace{4pt}%
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\atlasline\vspace{13pt}}
+\newcommand{\sub}[1]{\par\vspace{1mm}{\sizeat{16}{18}#1\par}\vspace{.5mm}}
+\newcommand{\smallnote}[1]{{\sizeat{9.5}{11.5}\color{muted}#1\par}}
+\newcommand{\takeaway}[1]{\par\vfill\atlasline\vspace{10pt}%
+ {\centering\sizeat{13}{16}\bfseries #1\par}%
+ \vspace{15pt}\noindent\repo\hfill\mono{\platenumber/6}\par}
+\newcommand{\colA}{\begin{minipage}[t]{.483\textwidth}\vspace{0pt}\raggedright}
+\newcommand{\colB}{\end{minipage}\hfill\begin{minipage}[t]{.483\textwidth}\vspace{0pt}\raggedright}
+\newcommand{\finishcols}{\end{minipage}}
+\newenvironment{figureblock}{\par\smallskip\begingroup\centering}{\par\endgroup\smallskip}
+\tikzset{vertexpt/.style={rectangle,rounded corners=.6pt,fill=navy,text=white,inner sep=1.2pt,minimum size=8pt},pt/.style={circle,fill=navy,inner sep=1.8pt},lab/.style={font=\small},plusline/.style={draw=teal,line width=1.1pt},minusline/.style={draw=gold,dashed,line width=.9pt},arr/.style={-{Stealth[length=2.4mm]},draw=muted,line width=.8pt}}
+\def\drawmatch#1#2;{\draw[teal,line width=1pt] (v#1)--(v#2);}
+\definecolor{atlaspaper}{HTML}{FFFFFF}
+\definecolor{atlasrule}{HTML}{F0F0EF}
+\pagecolor{atlaspaper}
+\begin{document}
+\fontsize{10.5}{12.6}\selectfont
+\input{cover.tex}
+\fontsize{10.5}{12.6}\selectfont
+\heading{01}{SYNDROMES}{What the chords leave behind}{Can the syndromes that are hardest to decode reveal the geometry of the code itself? In order eleven, a conic of deep holes forces a hexagon.}
+\colA
+\sub{A whole projective plane, point by point}
+Take the following six columns of a parity-check matrix (entries in $\F_{11}$):
+\[
+H=\begin{pmatrix}1&1&1&1&0&1\\10&9&4&8&1&1\\0&1&7&5&4&7\end{pmatrix}.
+\]
+\begin{figureblock}
+\begin{tikzpicture}[x=.60cm,y=.385cm]
+\draw[gray!23!atlaspaper,step=1] (0,0) grid (10,10);
+\foreach \n in {0,2,4,6,8,10}{\node[font=\small,below] at (\n,-.12){\n};\node[font=\small,left] at (-.2,\n){\n};}
+\node[font=\small,above] at (5,10.4){$[1:Y:Z]$};
+\node[font=\small,right] at (10.25,0){$Y$};\node[font=\small,left] at (-.8,5){$Z$};
+\draw[gray!30!atlaspaper] (-.3,-2.1) rectangle (11.3,-1.1);
+\node[font=\small,anchor=east] at (-.45,-1.6){$X=0$};
+\node[font=\small,below] at (5,-2.1){$[0:1:t]$ ($t=0,\ldots,10$)};
+\node[font=\small,below] at (11,-2.1){$[0:0:1]$};
+\input{plane.tex}
+\draw[plum,densely dotted,line width=.9pt] (0,0) circle[radius=5pt];
+\end{tikzpicture}
+\end{figureblock}
+{\small\begin{tikzpicture}[baseline=-.5ex]\draw[teal,fill=tealpale] (0,0) circle[radius=3pt];\end{tikzpicture}\enspace missed (12)\quad
+\begin{tikzpicture}[baseline=-.5ex]\fill[gray!55!atlaspaper] (0,0) circle[radius=1.6pt];\end{tikzpicture}\enspace one chord (90)\quad
+\begin{tikzpicture}[baseline=-.5ex]\fill[navy!78!atlaspaper] (0,0) circle[radius=2.4pt];\end{tikzpicture}\enspace two (15)\quad
+\begin{tikzpicture}[baseline=-.5ex]\node[diamond,fill=gold,inner sep=1.7pt]{};\end{tikzpicture}\enspace three (10)}
+\par\smallnote{The six numbered squares are the columns. All 133 directions are plotted exactly by residues, not by Euclidean incidence. The circled direction is $[1:0:0]$. The displayed columns have all twenty triple determinants nonzero. For a chord $lX+mY+nZ=0$, substitution of $[1:t:t^2]$ gives discriminant $m^2-4ln$. The fifteen discriminants are $2,6,7,8,10$, each three times: all nonsquares. No chord meets the conic (including infinity).}
+\colB
+\sub{Why a missed point is a deep hole}
+For $C=\ker H$ the distance from a word to $C$ is the least weight of an error with the same syndrome $s$. In projective space this asks how many column directions are needed to span $[s]$.
+\begin{figureblock}
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,font=\normalsize]
+\coordinate (a) at (0,0);\coordinate (b) at (3.4,0);\coordinate (c) at (1.4,2.55);
+\fill[tealpale] (a)--(b)--(c)--cycle;
+\draw[teal,line width=1pt] (a)--(b)--(c)--cycle;
+\foreach \v/\l/\a in {a/h_i/below,b/h_j/below,c/h_k/above}{\fill[navy] (\v) circle(2.4pt) node[\a]{$\l$};}
+\fill[gold] (1.5,0) circle(2.2pt) node[below=3pt]{$s_2$};
+\filldraw[teal,fill=atlaspaper,line width=.9pt] (1.55,.85) circle(3pt) node[above left=2pt]{$s_3$};
+\node[align=left,anchor=west] at (4.0,2.15){$w=1$: a column};
+\node[align=left,anchor=west] at (4.0,1.28){$w=2$: on a chord};
+\node[align=left,anchor=west] at (4.0,.41){$w=3$: on no chord};
+\draw[arr] (3.96,2.15)--(1.52,2.55);\draw[arr] (3.96,1.28)--(1.63,.04);\draw[arr] (3.96,.41)--(1.67,.83);
+\end{tikzpicture}
+\end{figureblock}
+\smallnote{Incidence schematic for a noncollinear triple; $w=3$ requires avoidance of \emph{all} fifteen chords, not just the three pictured.}
+For instance, the circled syndrome $s=(1,0,0)$ has
+\[
+ s=7h_0+4h_1+h_2,\qquad w(s)=3.
+\]
+Every three columns form a basis. For a missed direction none of the three coefficients can vanish, so each of the $\binom63=20$ triples gives one nearest error.
+
+The twelve unhit directions are $[1:t:t^2]$ and $[0:0:1]$: the conic $XZ=Y^2$. This is an exact example. The inverse theorem must explain why \emph{any} six-arc whose missed points lie on a quadratic is equivalent to this one.
+\finishcols
+\takeaway{The decoder's maximum-distance locus is the part of the plane the chords fail to reach.}
+\newpage
+\heading{02}{COUNTING}{When three chords meet}{Three chords meeting at one point cover one more point than if their three pairwise intersections were distinct.}
+\colA
+\sub{Count once, then correct the overcount}
+At a point off a six-arc, concurrent chords have disjoint endpoint pairs. Hence only the following local patterns occur.
+\begin{figureblock}
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,font=\normalsize]
+\foreach \x/\i in {0/1,3.15/2,6.3/3}{
+  \begin{scope}[shift={(\x,0)}]
+  \foreach \a in {1,...,\i}{\draw[teal,line width=1.1pt] ({(\a-1)*60-30}:1)--({(\a-1)*60+150}:1);}
+  \fill[gold] (0,0) circle(2.4pt);
+  \node[below] at (0,-1.05){$i=\i$};
+  \end{scope}}
+\node at (0,-1.75){$1-0=1$};\node at (3.15,-1.75){$2-1=1$};\node at (6.3,-1.75){$3-3=0$};
+\node[font=\small,color=muted] at (3.15,-2.25){incidences minus pairs of chords};
+\end{tikzpicture}
+\end{figureblock}
+Let $n_i$ be the number of off-arc points on $i$ chords and write $c=n_3$. There are 15 chords with 10 off-arc points each; any four vertices give three disjoint chord pairs.
+\[
+\underbrace{n_1+2n_2+3n_3}_{\text{incidences}}=150,\qquad
+\underbrace{n_2+3n_3}_{\text{pairs}}=3\binom64=45.
+\]
+The number of covered off-arc points is therefore $150-45+c$. Subtract it from $133-6=127$:
+\[
+\boxed{|\U(A)|=22-c.}
+\]
+Notice the direction of the correction: triple concurrency \emph{reduces} the uncovered set. The problem is now to bound $c$.
+\colB
+\sub{One chord can take part in at most two triples}
+Fix a chord $uv$. Its other four vertices form a complete quadrangle. The three possible partners for $uv$ are the three pairings of those four points.
+\begin{figureblock}
+\begin{tikzpicture}[x=1.08cm,y=.82cm,font=\normalsize]
+\coordinate (a) at (0,0);\coordinate (b) at (4,0);\coordinate (c) at (3,2);\coordinate (d) at (1,3);
+\coordinate (D1) at (7,0);\coordinate (D2) at (1.8,1.2);\coordinate (D3) at (1.6,4.8);
+% the second diagonal point is computed below by exact path intersection
+\path[name path=ac] (a)--(c);\path[name path=bd] (b)--(d);\path[name intersections={of=ac and bd,by=D2}];
+\draw[plusline] (a)--(D1) (d)--(D1);
+\draw[gold,dashed,line width=1pt] (a)--(c) (b)--(d);
+\draw[plum,dash dot,line width=1pt] (a)--(D3) (b)--(D3);
+\draw[muted,dashed] (D1)--(D2);
+\foreach \v/\l/\a in {a/A/below,b/B/below,c/C/right,d/D/left}{\fill[navy] (\v) circle(2pt) node[\a]{$\l$};}
+\foreach \v/\l/\a in {D1/d_1/right,D2/d_2/below,D3/d_3/above}{\filldraw[fill=atlaspaper,draw=navy,line width=.8pt] (\v) circle(3pt) node[\a=2pt]{$\l$};}
+\end{tikzpicture}
+\end{figureblock}
+These diagonal points cannot all lie on $uv$. Normalize the quadrangle to the three coordinate points and $[1:1:1]$. Its diagonal points are
+\[
+[1:1:0],\quad[1:0:1],\quad[0:1:1].
+\]
+Their determinant is $-2$, nonzero in odd characteristic. The drawing reflects this projective incidence, not coordinates over $\F_{11}$.
+
+Each of the $c$ concurrent matchings uses three chords, and each chord occurs in at most two. Thus $3c\le 2\cdot15$, i.e. $c\le10$ (Dye's edge bound). At equality each chord is used twice, so the five nonconcurrent matchings partition all fifteen chords.
+\finishcols
+\takeaway{At least twelve points escape the chords. Equality leaves a one-factorization of $K_6$.}
+\newpage
+\heading{03}{RIGIDITY}{Twelve holes force ten concurrences}{Even an arbitrary quadratic containing the holes is enough. The delicate case is a pair of lines.}
+\colA
+\sub{Why no line can hold seven holes}
+A chord has no holes. A nonchord through one vertex contains that vertex and at least five other covered points: the ten chords of the remaining vertices give a proper edge colouring of $K_5$, which requires five colours.
+
+Now suppose a line disjoint from the arc meets its fifteen chords in only five points. Each point must collect three disjoint chords, giving a one-factorization of $K_6$. Send the line to infinity. By uniqueness of that factorization, three of the direction classes may be labelled
+\[
+\color{teal}01|23|45,\qquad\color{gold}02|14|35,\qquad\color{plum}03|15|24.
+\]
+\begin{figureblock}
+\begin{tikzpicture}[x=1.13cm,y=1.02cm,font=\normalsize]
+\coordinate (p0) at (0,0);\coordinate (p1) at (2.6,0);\coordinate (p2) at (0,1.8);\coordinate (p3) at (5.1,1.8);\coordinate (p4) at (2.6,3.25);\coordinate (p5) at (5.1,3.25);
+\draw[teal,line width=1.5pt] (p0)--(p1) (p2)--(p3) (p4)--(p5);
+\draw[gold,dashed,line width=1.5pt] (p0)--(p2) (p1)--(p4) (p3)--(p5);
+\draw[plum,dash dot,line width=1.2pt] (p0)--(p3) (p1)--(p5) (p2)--(p4);
+\foreach \i/\a/\l in {0/below left/{(0,0)},1/below/{(x,0)},2/above left/{(0,y)},3/right/{(a,y)},4/above left/{(x,b)},5/above right/{(a,b)}}{\fill[navy] (p\i) circle(2.1pt) node[\a,inner sep=2pt]{$p_\i\,\l$};}
+\node[font=\small,anchor=west,color=teal] at (6.5,2.94){horizontal};
+\node[font=\small,anchor=west,color=gold] at (6.5,2.30){vertical};
+\node[font=\small,anchor=west,color=plum,align=left] at (6.5,1.55){third direction\\must be parallel};
+\end{tikzpicture}
+\end{figureblock}
+The first two direction classes force the displayed coordinates, with $xy\ne0$. Parallelism in the third class imposes the two determinants
+\[
+ ab-ay+xy=0,\qquad ab-ay-xy=0.
+\]
+Subtract: $2xy=0$, impossible in odd characteristic. Thus every line has at least six covered points and at most $12-6=6$ holes. This affine drawing is schematic; the determinant equations are over the field.
+\colB
+\sub{The squeeze}
+A nonsingular conic has twelve rational points. A split degenerate conic is the union of two lines and can contain at most twelve holes by the line bound; other degenerate cases contain no more.
+\begin{figureblock}
+\begin{tikzpicture}[font=\normalsize,x=1.18cm,y=1.18cm]
+\node[font=\bfseries] at (1.65,2.6){Nonsingular};\node[font=\bfseries] at (5.9,2.6){Degenerate};
+\draw[teal,line width=1pt] (1.65,1.2) ellipse(1.35 and .88);
+\foreach \a in {0,30,...,330}{\fill[teal] ({1.65+1.35*cos(\a)},{1.2+.88*sin(\a)}) circle(2pt);}
+\draw[muted] (4.25,.2)--(7.3,2.1) (4.25,2.1)--(7.3,.2);
+\foreach \i in {0,1,...,5}{\fill[teal] ({4.4+.55*\i},{.293+.3426*\i}) circle(2pt);\fill[teal] ({4.4+.55*\i},{2.007-.3426*\i}) circle(2pt);}
+\node at (1.65,-.2){at most 12 holes};\node at (5.9,-.2){at most $6+6$ holes};
+\end{tikzpicture}
+\end{figureblock}
+So conic containment implies $|\U(A)|\le12$. Page 2 gives the opposite inequality. Neither bound can be strict:
+\[
+\underbrace{12\le 22-c}_{c\le10}=|\U(A)|\le12
+\quad\Longrightarrow\quad c=10.
+\]
+The equality case is the classical Clebsch hexagon, unique up to projectivity by Dye's theorem. Page 4 shows the golden-parameter mechanism behind that uniqueness.
+
+In $\F_{11}$ its fifteen chords avoid the associated nonsingular conic (Edge--Dye; the example on page 1 also verifies this directly). That conic already has twelve points. Hence it is the entire uncovered locus, and the original containing quadratic cannot be degenerate: two distinct conics without a common component share at most four points.
+\finishcols
+\takeaway{The inverse theorem starts with no symmetry assumption. The extremal count forces the exceptional geometry.}
+\newpage
+\begingroup
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\heading{04}{NORMAL FORM}{The golden ratio is forced}{The five unused matchings leave just enough freedom to normalize the hexagon. The remaining concurrences remove it.}
+At equality the five nonconcurrent matchings are a one-factorization. Relabel locally by $1,\dots,6$ so that the nonconcurrent matchings are
+\[
+12|36|45,\quad 13|24|56,\quad 14|26|35,\quad 15|23|46,\quad 16|25|34.
+\]
+All other matchings concur. Use the coordinate triangle $P_1,P_3,P_5$ and the concurrence of $12|34|56$ as the unit point $[1:1:1]$. This is a projective frame, so we may write
+\[
+ P_1=[1:0:0],\quad P_3=[0:1:0],\quad P_5=[0:0:1];\qquad
+ P_2=[x:1:1],\quad P_4=[1:y:1],\quad P_6=[1:1:z].
+\]
+\begin{figureblock}
+\begin{minipage}[t]{.238\textwidth}\centering
+{\bfseries\color{teal}Normalize}\par
+\begin{tikzpicture}[scale=.88]\input{gold0.tex}\end{tikzpicture}\par
+$12|34|56$\par\small Unit concurrence gives the three coordinate forms.
+\end{minipage}\hfill
+\begin{minipage}[t]{.238\textwidth}\centering
+{\bfseries\color{teal}Equate}\par
+\begin{tikzpicture}[scale=.88]\input{gold1.tex}\end{tikzpicture}\par
+$14|23|56$\par\small $Y=yZ,\ X=xZ,\ X=Y$\par\normalsize $\boxed{x=y}$
+\end{minipage}\hfill
+\begin{minipage}[t]{.238\textwidth}\centering
+{\bfseries\color{teal}Add}\par
+\begin{tikzpicture}[scale=.88]\input{gold2.tex}\end{tikzpicture}\par
+$15|26|34$\par\small $Y=0,\ X=Z$ on $26$\par\normalsize $\boxed{x+z=2}$
+\end{minipage}\hfill
+\begin{minipage}[t]{.238\textwidth}\centering
+{\bfseries\color{teal}Multiply}\par
+\begin{tikzpicture}[scale=.88]\input{gold3.tex}\end{tikzpicture}\par
+$14|25|36$\par\small $Y=yZ,\ X=xY,\ Z=zX$\par\normalsize $\boxed{xyz=1}$
+\end{minipage}
+\end{figureblock}
+\smallnote{Each panel depicts the exact incidence in the real golden normal form in a barycentric chart; the concurrent-line equations beneath it are algebraic identities and apply over the finite field. Hollow dots are concurrence points, not arc vertices.}
+\begin{minipage}[t]{.49\textwidth}
+\sub{One polynomial remains}
+Eliminate $y$ and $z$ from the three displayed relations:
+\[
+ x^2(2-x)=1\quad\Longleftrightarrow\quad (x-1)(x^2-x-1)=0.
+\]
+The root $x=1$ would put $P_2=P_4$, violating the arc condition. Thus $x=y=\varphi$ and $z=2-\varphi$ with $\varphi^2=\varphi+1$.
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\textwidth}
+\sub{The two roots give one projective class}
+Over $\F_{11}$ the roots are $4$ and $8=1-4$. The matrix
+$\left(\begin{smallmatrix}-1&1&0\\0&1-\varphi&\varphi\\0&1&0\end{smallmatrix}\right)$
+interchanges the two normalized sets, with a relabelling. The paper checks the remaining determinants and the unique self-polarity; Dye's equality theorem also gives uniqueness and the $A_5$ stabilizer.
+\end{minipage}
+\takeaway{The golden quadratic is a consequence of three incidence relations, not a parameter chosen in advance.}
+\endgroup
+\newpage
+\heading{05}{DECODER AMBIGUITY}{Two matchings make a hexagon}{The decoder sees ten triple concurrences. Their five missing matchings contain a second copy of the geometry.}
+\colA
+\sub{Recover five matchings from ten triple points}
+A weight-two syndrome on $i$ chords has exactly $i$ nearest errors, one per chord. In the Clebsch case $n_3=10$, and the two incidence sums on page 2 yield $n_2=15$, $n_1=90$. Each of the ten triple points reveals a perfect matching of the six coordinate positions. The five other perfect matchings are
+\begin{figureblock}
+\begin{tikzpicture}[scale=.91,font=\small]
+\foreach \i/\ma in {0/{01,23,45},1/{02,14,35},2/{03,15,24},3/{04,13,25},4/{05,12,34}}{
+\begin{scope}[xshift=2.5cm*\i]
+\foreach \j in {0,...,5}{\coordinate (v\j) at ({90-60*\j}:1);}
+\foreach \e in \ma {\expandafter\drawmatch\e;}
+\foreach \j in {0,...,5}{\node[circle,draw=navy,fill=atlaspaper,text=navy,inner sep=1.1pt,minimum size=12pt] at (v\j){\j};}
+\node[below] at (0,-1.05){$T_\i$};
+\end{scope}}
+\end{tikzpicture}
+\end{figureblock}
+These are the matchings from the five self-polar triangles (Edge and Dye). They partition the 15 edges, as forced by equality on page 2.
+\sub{Overlay two of them}
+\begin{figureblock}
+\begin{tikzpicture}[scale=1.00,font=\normalsize]
+\foreach \j/\l in {0/0,1/1,2/4,3/5,4/3,5/2}{\coordinate (v\l) at ({90-60*\j}:1.48);}
+\draw[teal,line width=1.6pt] (v0)--(v1) (v4)--(v5) (v3)--(v2);
+\draw[gold,dashed,line width=1.6pt] (v1)--(v4) (v5)--(v3) (v2)--(v0);
+\draw[plum,dash dot,line width=1pt] (v0)--(v5) (v1)--(v3) (v4)--(v2);
+\foreach \j in {0,4,3}{\node[circle,fill=tealpale,draw=teal,inner sep=3pt] at (v\j){\j};}
+\foreach \j in {1,5,2}{\node[circle,fill=gold!12!atlaspaper,draw=gold,inner sep=3pt] at (v\j){\j};}
+\node[anchor=west,align=left] at (2.1,1.05){\color{teal}$T_0=01|23|45$};
+\node[anchor=west,align=left] at (2.1,.47){\color{gold}$T_1=02|14|35$};
+\node[anchor=west,align=left] at (2.1,-.1){\color{plum}$05|13|24$};
+\node[anchor=west,align=left] at (2.1,-.8){alternating supports\\$034\mid125$};
+\end{tikzpicture}
+\end{figureblock}
+The opposite-vertex matching is not in the five: it uses one edge from each of the other three. Its two missing $T$'s recover the pair we started with. The corresponding three chords concur at a Brianchon point.
+\colB
+\sub{Ten pairs, ten points, ten support pairs}
+Alternating colours around the cycle split its vertices into two triples. The table records the triple containing 0, with the other given by complementation. All ten entries are distinct.
+\begin{figureblock}
+\begin{tabular}{c c@{\qquad}c c}
+\toprule
+$T_iT_j$ & triple & $T_iT_j$ & triple\\\midrule
+01&034&12&045\\
+02&025&13&015\\
+03&035&14&013\\
+04&024&23&012\\
+24&014&34&023\\\bottomrule
+\end{tabular}
+\end{figureblock}
+A concrete instance: in the coordinates of page 1 the matching $05|13|24$ has common point $[1:3:3]$. The same alternating cycle identifies its complementary support pair $034|125$.
+\begin{figureblock}
+\begin{tikzpicture}[scale=1.00,font=\normalsize]
+\foreach \i/\a in {01/90,23/18,04/-54,12/-126,34/162}{\coordinate (p\i) at (\a:1.75);}
+\foreach \i/\a in {24/90,14/18,13/-54,03/-126,02/162}{\coordinate (p\i) at (\a:.8);}
+\draw[muted] (p01)--(p23)--(p04)--(p12)--(p34)--cycle (p01)--(p24) (p23)--(p14) (p04)--(p13) (p12)--(p03) (p34)--(p02) (p24)--(p13)--(p02)--(p14)--(p03)--cycle;
+\draw[teal,line width=1.3pt] (p01)--(p23) (p01)--(p34) (p01)--(p24);
+\foreach \i in {01,23,04,12,34,24,14,13,03,02}{\node[circle,draw=muted,fill=atlaspaper,inner sep=2.2pt] at (p\i){\i};}
+\node[circle,draw=teal,fill=tealpale,inner sep=2.2pt] at (p01){01};
+\node[anchor=west,align=left] at (2.15,.4){Two indices per vertex.\\Join disjoint pairs.};
+\node[anchor=west,align=left,font=\small] at (2.15,-.7){01 meets 23, 24, 34\\in the Petersen graph.};
+\end{tikzpicture}
+\end{figureblock}
+This bijection respects the $A_5$ action. The twenty supports themselves form two ten-element orbits exchanged by complementation (the paper verifies the action explicitly). The unordered bipartition is intrinsic; choosing which part is positive is not.
+\finishcols
+\takeaway{Nearest-error ambiguity recovers the matchings, the complementary triples and their Petersen incidence.}
+\newpage
+\begingroup
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\heading{06}{THE CONFERENCE OPERATOR}{A pentagon makes the rows orthogonal}{The conic has twelve points, paired into six axes. The same structure reappears in the signs of triples of code coordinates.}
+\colA
+\sub{From a pair of lifts to a sign}
+The $A_5$ action pairs conic points fixed by the same Sylow $5$-subgroup. The two nontrivial five-valent orbitals of the twelve points choose opposite lifts in every other fibre (the stabilizer $C_5$ acts regularly on the five other axes).
+\begin{figureblock}
+\begin{tikzpicture}[x=1.06cm,y=1.06cm,font=\normalsize]
+\foreach \x/\l in {0/i,2.1/j,4.45/i,6.55/j}{\draw[muted,dotted] (\x,0)--(\x,1.5);\foreach \y/\s in {1.5/+,0/-}{\node[circle,draw=navy,fill=atlaspaper,inner sep=2.4pt] (n\x\s) at (\x,\y) {};\def\labelside{left}
+\if j\l\def\labelside{right}\fi
+\node[font=\small,\labelside=4pt] at (\x,\y){$\l^\s$};}}
+\draw[plusline] (0,1.5)--(2.1,1.5) (0,0)--(2.1,0);
+\draw[minusline] (4.45,1.5)--(6.55,0) (4.45,0)--(6.55,1.5);
+\node at (1.05,-.42){$B_{ij}=+1$};\node at (5.5,-.42){$B_{ij}=-1$};
+\end{tikzpicture}
+\end{figureblock}
+On fibre-odd functions these two patterns act by opposite signs. Reversing the chosen lift at $i$ switches row and column $i$. Exchanging orbitals negates the matrix.
+\sub{Normalize at one axis}
+\begin{minipage}[c]{.43\linewidth}\centering
+\begin{tikzpicture}[scale=.90,font=\small]
+\coordinate (v0) at (0,0);\foreach \i in {1,...,5}{\coordinate (v\i) at ({90-72*(\i-1)}:1.58);}
+\foreach \i in {1,...,5}{\draw[plusline] (v0)--(v\i);}
+\draw[plusline] (v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+\draw[minusline] (v1)--(v3)--(v5)--(v2)--(v4)--cycle;
+\foreach \i in {0,...,5}{\node[circle,draw=navy,fill=atlaspaper,inner sep=2.8pt] at (v\i){\i};}
+\end{tikzpicture}
+\par{\centering\fontsize{9.5}{11.5}\selectfont\color{muted}Solid $+$; dashed $-$.\par}
+\end{minipage}\hfill\begin{minipage}[c]{.54\linewidth}
+Choose lifts with $B_{0i}=1$. The stabilizer of $0^+$ cycles the other five axes, so the side signs and diagonal signs are each constant. They must be opposite. Equal signs would give two disconnected cliques or a bipartite crown graph. The orbital is connected by the subgroup argument in the paper; an invariant bipartition is impossible because the transitive group $A_5$ has no quotient of order two.
+\end{minipage}
+\textbf{The six actual fibres.}
+The polar of $h_i=[X_i:Y_i:Z_i]$ cuts the conic at $Z_i-2Y_i t+X_i t^2=0$. The six pairs (including infinity) are
+\[
+(0,9),\ (3,4),\ (1,7),\ (6,10),\ (2,\infty),\ (5,8).
+\]
+These are the classical fixed-point pairs. The pentagon uses a cyclic relabelling.
+\colB
+\sub{Why $B^2=5I$}
+Each row contains five unit signs. For row $0$ against any other row, the products on the remaining four positions are two $+$ and two $-$. For two pentagon vertices only two cases remain.
+\begin{figureblock}
+\begin{tikzpicture}[font=\normalsize,x=1.06cm,y=1.06cm]
+\foreach \shift/\u/\v/\lab in {0/1/2/Adjacent,4.55/1/3/Diagonal}{
+\begin{scope}[xshift=\shift cm]
+\foreach \i in {1,...,5}{\coordinate (v\i) at ({90-72*(\i-1)}:1.22);}
+\draw[muted!65!atlaspaper] (v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+\foreach \i in {1,...,5}{\ifnum\i=\u\relax\node[circle,draw=navy,fill=navy,text=white,inner sep=3pt] at (v\i){\i};\else\ifnum\i=\v\relax\node[circle,draw=navy,fill=navy,text=white,inner sep=3pt] at (v\i){\i};\else
+\pgfmathtruncatemacro{\dA}{mod(\i-\u+5,5)}\pgfmathtruncatemacro{\dB}{mod(\i-\v+5,5)}
+\pgfmathtruncatemacro{\sg}{((\dA==1)||(\dA==4))==((\dB==1)||(\dB==4))}
+\ifnum\sg=1\node[circle,draw=teal,fill=tealpale,inner sep=3pt] at (v\i){$+$};\else\node[circle,draw=gold,fill=gold!12!atlaspaper,inner sep=3pt] at (v\i){$-$};\fi
+\fi\fi}
+\node[circle,draw=teal,fill=tealpale,inner sep=3pt] at (0,0){$+$};
+\node[below] at (0,-1.4){\lab};
+\end{scope}}
+\end{tikzpicture}
+\end{figureblock}
+A sign at $k$ is the product $B_{ik}B_{kj}$. The apex contributes $+1$. On the pentagon, the remaining three vertices give $+1,-1,-1$ in either case. The off-diagonal sums vanish.
+\[
+(B^2)_{ij}=1+1-1-1=0\quad(i\ne j,\ i,j\ne0),\qquad
+\boxed{B^2=5I.}
+\]
+\sub{Triangles retain the switching class}
+The sign $c_{ijk}=B_{ij}B_{jk}B_{ki}$ does not change when a lift is switched: each flipped sign occurs twice. These signs, up to a common reversal, agree with the support bipartition under the paper's equivariant identification. For each pair,
+\[
+ \sum_{k\ne i,j}c_{ijk}=B_{ij}(B^2)_{ij}=0.
+\]
+Thus every pair lies in two positive and two negative triples. Conversely in the gauge $B_{0i}=1$, $B_{ij}=c_{0ij}$, and the four-point identity (every edge occurs twice in the four faces of a tetrahedron) determines the other triangle signs. The same signed pair balance then forces $B^2=5I$.
+\finishcols
+\takeaway{Since $B^2=5I$ and $B$ is not scalar, $\mathbb Z[B]\simeq\mathbb Z[\sqrt5]$: the missed points have recovered a golden order.}
+%\vspace{1mm}{\footnotesize\color{muted}Source: \href{https://github.com/tavisrudd/clebsch-rigidity}{Rudd, manuscript (December 2026)}, especially the rigidity theorem, universal chord defect, Clebsch normal form, Brianchon--support dictionary and support cubic/conference theorem. Classical inputs are identified in the text; the full proofs and further results are in the manuscript.}
+\endgroup
+\end{document}

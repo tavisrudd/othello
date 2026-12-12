@@ -1,0 +1,18 @@
+\coordinate (p1) at (0.00000,0.00000);
+\coordinate (p2) at (1.74128,1.00884);
+\coordinate (p3) at (4.20000,0.00000);
+\coordinate (p4) at (2.45872,1.00884);
+\coordinate (p5) at (2.10000,3.65000);
+\coordinate (p6) at (2.10000,0.58530);
+\coordinate (b) at (2.10000,1.21667);
+\draw[gray!45!atlaspaper] (p1)--(p3)--(p5)--cycle;
+\draw[teal,line width=1.2pt] (p1)--(b)--(p2);
+\draw[gold,dashed,line width=1.2pt] (p3)--(b)--(p4);
+\draw[plum,dash dot,line width=1.2pt] (p5)--(b)--(p6);
+\fill[navy] (p1) circle[radius=1.8pt] node[below left,font=\small,inner sep=1.4pt] {$P_1$};
+\fill[navy] (p2) circle[radius=1.8pt] node[above left,font=\small,inner sep=1.4pt] {$P_2$};
+\fill[navy] (p3) circle[radius=1.8pt] node[below right,font=\small,inner sep=1.4pt] {$P_3$};
+\fill[navy] (p4) circle[radius=1.8pt] node[above right,font=\small,inner sep=1.4pt] {$P_4$};
+\fill[navy] (p5) circle[radius=1.8pt] node[above,font=\small,inner sep=1.4pt] {$P_5$};
+\fill[navy] (p6) circle[radius=1.8pt] node[below,font=\small,inner sep=1.4pt] {$P_6$};
+\filldraw[fill=atlaspaper,draw=navy,line width=.7pt] (b) circle[radius=2pt];
