@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1455
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Private C1449 continuation. Test two successive Laplace descents against C1450 and C1454. Characterize the degree cost separately from shift width.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a2697f-1c60-74ef-a474-f11e35ff7770
+:ADDED: [2026-12-12 Sat 02:04]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 02:04]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1455 — Determine minimum recurrence degree and radial scalar order for weighted planar walks
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2697f-1c60-74ef-a474-f11d7dcf0ccc
+:ADDED: [2026-12-12 Sat 02:04]
+:END:
+
+Resolve the free-width degree problem left in [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §8]]. Double Laplace transformation via [[file:../C1450/2026-12-12-scalar-cauchy.md][C1450]] may remove two layers of the local nilpotent. Use [[file:../C1454/2026-12-12-even-variation.md][C1454]] for resonance. Private until coordinated with Ergodis.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2697f-1c60-74ef-a474-f11cf7a5c25d
+:ADDED: [2026-12-12 Sat 02:04]
+:END:
+
+Work only under notes/C1455/. Require a proof or precise surviving obstruction, check scalar cyclicity and half-line endpoints, distinguish arbitrary width from simultaneous minimization, and record an independent review and bounded literature comparison.
+
+* TODO Determine minimum recurrence degree and radial scalar order for weighted planar walks
+:PROPERTIES:
+:ID: org:01a2697f-1c60-74ef-a474-f11bf298f41e
+:ADDED: [2026-12-12 Sat 02:04]
+:END:
+
+Use the tensor system with nilpotent residue, transform twice, compare to scalar Cauchy order and the degree of recurrence coefficients. Check the two-step case and the zero-frequency issue separately. Stop at verified formulas or identify where descent fails.
