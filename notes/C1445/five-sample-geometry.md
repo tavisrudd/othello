@@ -158,3 +158,11 @@ The endpoint-normalized symmetric square and the discriminant-ten Shimura unifor
 Indeed multiply the proposed value by $\pi(15/4)^{3/2}/5$. This reduces the problem to the scale of one connection coefficient between the elliptic points of discriminants $-20$ and $-8$, with prescribed real continuation past the point of discriminant $-40$. Neither the differential equation nor the CM field alone determines this arithmetic evaluation.
 
 At four the finite part in §7 of the junction report follows in Section 6.6 of the distribution note. At eight and ten the fixed-size system determines the densities without nested recursion. It does not establish the proposed higher CM interpretations. Finite Frobenius samples alone do not prove those identifications.
+
+An equivalent derivative target eliminates the independent scales of the two solutions. Put $r=v/u$ for the endpoint Frobenius pair of (6), continuing over $a_5$ in the upper half-plane. The Wronskian $W=uv'-u'v$ has $\sqrt{-P}\,W=-5/4$ on $(a_5,b_5)$ by the endpoint exponents and $P'(b_5)=25/4$. At zero $\sqrt{-P}=i\sqrt{3/8}$ on this path, so $W(0)=5i/\sqrt6$. Since $uv=W r/r'$, the candidate is equivalent to
+\[
+ -\Im\frac{r(0)}{r'(0)}
+ =\frac{3\sqrt{10}}{80}\,
+ \frac{\Gamma(1/8)\Gamma(3/8)}{\Gamma(5/8)\Gamma(7/8)}.
+\]
+Nonzero central density guarantees $u(0)v(0)\ne0$ on the continued branch. The ratio $r$ is a projective uniformizing coordinate with the two fixed points of the endpoint monodromy sent to zero and infinity. Its scale cancels. This is a specific derivative evaluation at the discriminant-minus-eight point on the double cover of the Shimura base.
