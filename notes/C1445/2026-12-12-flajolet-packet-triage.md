@@ -56,16 +56,16 @@ The upper stationary point $t=t_+(c)>1/2$ solves $18c^2t(1-t)=1$ near the transi
  c_j=(e^{-1}+o(1))n^{j+1}d_j.
 \]
 
-In a uniform pairing on $N=2j$ cubic vertices the factorial moments of the number of loops are $(N)_{\underline r}3^r/\prod_{i=1}^r(3N-2i+1)\to1$ for fixed $r$. This gives a Poisson limit of mean one. Parallel edges are allowed. To discard disconnections and bridges, count subsets of size $k\le N/2$ with $\ell=0,1$ crossing edges. Their expected number is
+In a uniform pairing on $N=2j$ cubic vertices the factorial moments of the number of loops are $(N)_{\underline r}3^r/\prod_{i=1}^r(3N-2i+1)\to1$ for fixed $r$. This gives a Poisson limit of mean one. Parallel edges are allowed. To discard disconnections and bridges, count nonempty proper subsets of size $1\le k\le N/2$ with $\ell=0,1$ crossing edges. With $(-1)!!=1$, their expected number is
 
 \[
  \binom Nk\binom{3k}\ell\binom{3(N-k)}\ell\ell!
  \frac{(3k-\ell-1)!!(3(N-k)-\ell-1)!!}{(3N-1)!!}
 \]
 
-when $k\equiv\ell\bmod2$. Omit $k=1,\ell=1$, already excluded by looplessness. For fixed $k$ these are $O(N^{(\ell-k)/2})$, starting at $k=2,3$ respectively. Dividing consecutive admissible terms gives a ratio bounded by $C(k+2)/N$ for $k\le N/4$ (the binomial ratio is $O((N/k)^2)$ and the double factorial ratio $O((k/N)^3)$). Sum geometrically up to a sufficiently small constant fraction, then use Stirling, with log bound $-NH(k/N)/2+O(\log N)$ for binary entropy $H$. Thus the remaining cuts have total probability $O(1/j)$. On connected bridgeless graphs a cycle through any edge makes its label uniform under unrestricted flows. Losing at most $3j/n$ by the union bound proves the estimate. Using the probability of a *simple* graph here would give the wrong constant.
+when $k\equiv\ell\bmod2$. Omit $k=1,\ell=1$, which occurs precisely at a vertex with a loop. For fixed $k$ the remaining terms are $O(N^{(\ell-k)/2})$, starting at $k=2,3$ respectively. Dividing consecutive admissible terms gives a ratio bounded by $C(k+2)/N$ for $k\le N/4$ (the binomial ratio is $O((N/k)^2)$ and the double factorial ratio $O((k/N)^3)$). Sum geometrically up to a sufficiently small constant fraction, then use Stirling, with log bound $-NH(k/N)/2+O(\log N)$ for binary entropy $H$. Under the uniform pairing law the probability of any remaining cut is $O(1/j)$. A loopless pairing with none of these cuts is connected and bridgeless. On such a graph a cycle through any edge makes its label uniform under unrestricted flows. Losing at most $3j/n$ by the union bound proves the estimate. Using the probability of a *simple* graph here would give the wrong constant.
 
-**Small blocks.** If $C$ bounds $c$ from above, choose a fixed $0<\delta<1/(18 C^2)$ sufficiently small, then put $K=\lfloor\delta m\rfloor$. A component on $2j$ vertices is large if $j>K$. In the exponential formula let $S(q)$ be the all-small contribution normalized by $b_1^q/q!$ with $q\le m$ remaining pairs of vertices. For multiplicities $r_j$, $2\le j\le\delta m$, its terms are $(q)_{\underline L}\prod_j(c_j/b_1^j)^{r_j}/r_j!$ with $L=\sum jr_j\le q$. Then uniformly
+**Small blocks.** If $C$ bounds $c$ from above, choose a fixed $0<\delta<1/(18 C^2)$ sufficiently small, then put $K=\lfloor\delta m\rfloor$. A component on $2j$ vertices is large if $j>K$. In the exponential formula let $S(q)$ be the all-small contribution normalized by $b_1^q/q!$ with $0\le q\le m$ remaining pairs of vertices. For multiplicities $r_j$, $2\le j\le K$, its terms are $(q)_{\underline s}\prod_{j=2}^K\frac{(c_j/b_1^j)^{r_j}}{r_j!}$ with $s=\sum_{j=2}^K jr_j\le q$. Then uniformly
 
 \[
  S(q)=\exp(15 q^2/n)+o(1).
@@ -73,30 +73,30 @@ when $k\equiv\ell\bmod2$. Omit $k=1,\ell=1$, already excluded by looplessness. F
 
 Indeed the majorants $n^{j+1}d_j(m/b_1)^j$ have successive ratio $(mn/b_1)(54j+15/(2j+2))$ below a fixed number less than one for $3\le j\le\delta m$ with $\delta$ small. Their sum is $O(n^{-1/2})$, since the first term is that small. Exponentiating the majorants, the total from profiles with at least one $3\le j\le K$ is bounded by $e^{O(1)}(e^{O(n^{-1/2})}-1)=o(1)$. For $j=2$ replace $(q)_{\underline{2r}}$ by $q^{2r}$ for fixed $r$ with uniform absolute error $o(1)$ after scaling, then dominate by a bounded exponential series. The four-vertex count is tight when $c\to c_0\in(0,c_*)$, with Poisson limit of mean $15c_0^2$ by marking those blocks. Indeed $\sup_{[\delta,1]}F_{c_0}<0$ by strict monotonicity in $c$ and the maximum calculation below. No fixed upper bound holds with probability tending to one.
 
-**One large block.** For $u=j/m$ in a compact interior interval, Stirling gives
+**One large block.** The exact contribution to $R_{n,m}$ from profiles with one large block is $L=\sum_{j=K+1}^m (m)_{\underline j}(c_j/b_1^j)S(m-j)$. For $u=j/m$ in a compact interior interval, Stirling gives
 
 \[
  (m)_{\underline j} c_j/b_1^j
  =(1+o(1))\frac{n e^{-1}}{\sqrt{2\pi m u(1-u)}}\,e^{m F_c(u)}.
 \]
 
-Here $d_j\sim (54j/e)^j/\sqrt{2\pi j}$ and replacing $b_1$ by $3n^2$ costs $1+o(1)$. Multiply the exact left side by $S(m-j)$ and sum from $K+1$ to $m$ to obtain the one-large-component term $L$. Two or more large blocks with fractions $u_i$ and sum $u$ lose $m(u\log u-\sum u_i\log u_i)$ in the exponent compared with a single block. Merging just two costs at least $2m\delta\log 2$. There are at most $1/\delta$ large parts, so the profile count and all extra powers of $n$ are polynomial in $m$. Stirling with $O(\log m)$ errors covers endpoints. At $c_*$, $F_c'(u)=\log(18c^2u(1-u))$ and $F_c(t)=-\log(1-t)-2t=0$ show that $t$ is the unique maximizer on $[\delta,1]$, with both endpoints strictly below. Shrink the neighborhood of $c_*$ after fixing $\delta$. The gap off a small neighborhood of $t$ stays uniformly positive relative to $F_c(t)$ even when this value is negative. Thus profiles with several large components contribute $o(L)$ on both sides. Since $F_c''(t)=-(2t-1)/(t(1-t))$, lattice Laplace summation on the $\sqrt m$ scale gives, uniformly near $c_*$,
+Here $d_j\sim (54j/e)^j/\sqrt{2\pi j}$ and replacing $b_1$ by $3n^2$ costs $1+o(1)$. Two or more large blocks with fractions $u_i$ and sum $u$ lose $m(u\log u-\sum u_i\log u_i)$ in the exponent compared with a single block. Merging just two costs at least $2m\delta\log 2$. There are at most $1/\delta$ large parts, so the profile count and all extra powers of $n$ are polynomial in $m$. Stirling with $O(\log m)$ errors covers endpoints. At $c_*$, $F_c'(u)=\log(18c^2u(1-u))$ and $F_c(t)=-\log(1-t)-2t=0$ show that $t$ is the unique maximizer on $[\delta,1]$, with both endpoints strictly below. After fixing $\delta$, choose a sufficiently small fixed $\varepsilon>0$. For $|c-c_*|\le\varepsilon$ the gap off a small neighborhood of $t$ stays uniformly positive relative to $F_c(t)$ even when this value is negative. Thus profiles with several large components contribute $o(L)$ on both sides. Since $F_c''(t)=-(2t-1)/(t(1-t))$, lattice Laplace summation on the $\sqrt m$ scale gives uniformly in this range
 
 \[
  L=(1+o(1))\frac{n\,\exp(-1+mF_c(t)+15c^2(1-t)^2)}{\sqrt{2t-1}},
  \qquad R_{n,m}=S(m)+L+o(L).
 \]
 
-For example, on $|j-mt|\le m^{1/2+1/10}$ the cubic Taylor error tends uniformly to zero, and the quadratic upper bound controls the rest of the neighborhood. Let $J$ be the largest component size in vertex pairs. Conditional on $J>K$, the large component is unique with probability tending to one and $(J-mt_+(c))/\sqrt m$ tends to a centered normal with limiting variance $t_*(1-t_*)/(2t_*-1)$ when $c\to c_*$. Centering instead at $mt_*$ works for bounded $h_n$ below but need not work throughout $c\to c_*$. Finally $Q_{n,m}/R_{n,m}=D_{n,1}^m/D_{n,m}=\exp(-9c^2+o(1))$ by expanding $D_{n,m}=\prod_{i=0}^{3m-1}(n-1+2i)$.
+For example, on $|j-mt|\le m^{1/2+1/10}$ the cubic Taylor error tends uniformly to zero, and the quadratic upper bound controls the rest of the neighborhood. Let $J$ be the largest component size in vertex pairs. Conditional on $J>K$, the large component is unique with probability tending to one and $(J-mt_+(c))/\sqrt m$ tends to a centered normal with limiting variance $t_*(1-t_*)/(2t_*-1)$ when $c\to c_*$. Centering instead at $mt_*$ works for bounded $h_n$ below but need not work throughout $c\to c_*$. Finally $Q_{n,m}/R_{n,m}=D_{n,1}^m/D_{n,m}=\exp(-9c^2+o(1))$ uniformly for $|c-c_*|\le\varepsilon$, by expanding $D_{n,m}=\prod_{i=0}^{3m-1}(n-1+2i)$.
 
-**Location and weights.** Set
+**Location and weights.** For the fixed $\varepsilon$ above, the following relative estimate holds as $n\to\infty$ uniformly over all positive integers $m$ with $|m/\sqrt n-c_*|\le\varepsilon$. Write $\Phi_n(x)=xF_{x/\sqrt n}(t_+(x/\sqrt n))$. Combining the estimates for $S(m)$, $L$ and the radial ratio gives
 
 \[
- h_n=m-c_*\sqrt n+\frac{\log n}{2t_*},\qquad
- A=\frac{\exp(-1+15 c_*^2((1-t_*)^2-1))}{\sqrt{2t_*-1}}.
+ Q_{n,m}=(1+o(1))e^{6c^2}\bigl(1+n\mathcal A(c)e^{\Phi_n(m)}\bigr),
+ \qquad \mathcal A(c)=\frac{\exp(-1+15c^2((1-t)^2-1))}{\sqrt{2t-1}}.
 \]
 
-The derivative of $mF_{m/\sqrt n}(t_+)$ at $c_*\sqrt n$ is $2t_*$, with second derivative $O(1/\sqrt n)$ nearby. For bounded $h_n$ this yields
+Set $h_n=m-c_*\sqrt n+\log n/(2t_*)$ and $A=\mathcal A(c_*)$. For $t_x=t_+(x/\sqrt n)$, stationarity gives $\Phi_n'(x)=-\log(1-t_x)$ and implicit differentiation gives $x\Phi_n''(x)=2t_x/(2t_x-1)$. Thus the slope at $c_*\sqrt n$ is $2t_*$ and the second derivative is $O(1/\sqrt n)$ nearby. For bounded $h_n$ this yields
 
 \[
  Q_{n,m}=e^{6c_*^2}\left(1+A e^{2t_*h_n}+o(1)\right).
