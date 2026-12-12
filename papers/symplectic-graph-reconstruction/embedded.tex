@@ -214,54 +214,6 @@ identifies their common kernel in vector dimension $d\geq4$ with
 $C_d\oplus k\kappa$, where $C_d=\im\delta$. Here $d=2n\geq6$.
 \end{proof}
 
-\subsection{Heights with zero word}
-
-We need the height kernel in arbitrary dimension. Coordinate
-three-spaces determine the heights on the coordinate lines, and the
-other lines then determine the remaining heights.
-
-\begin{lemma}\label{emb:height-kernel}
-Let $W$ be a vector space over $k$ of dimension $m\geq3$. A homogeneous
-height $h(x)\in W/\langle x\rangle$ for $x\ne0$ satisfies $\delta h=0$
-if and only if $h(x)=Tx\bmod\langle x\rangle$ for some $T\in\End(W)$.
-The endomorphism is unique modulo scalars.
-\end{lemma}
-
-\begin{proof}
-Every endomorphism gives zero word. Conversely, zero word says that
-for independent $x,y$, with any representatives,
-\begin{equation}\label{emb:height-relation}
- h(x+y)-h(x)-h(y)\in\langle x,y\rangle .
-\end{equation}
-Fix a basis $e_1,\ldots,e_m$. Subtract the height of an endomorphism
-taking each $e_i$ to a representative of $h(e_i)$. Henceforth the
-height vanishes on the coordinate points. For each nonzero $x$ it has
-a representative supported on the nonzero coordinates of $x$. Indeed,
-if $x$ has at least two such coordinates, write $x=x'+x_i e_i$ with
-$x_i\ne0$ and $x'_i=0$. By \eqref{emb:height-relation} the height of
-$x$ agrees with that of $x'$ modulo $\langle x',e_i\rangle$, proving
-the assertion by induction on the support size.
-
-On each coordinate three-space $U$ this gives heights in
-$U/\langle x\rangle$ with zero word. By the three-dimensional case,
-Lemma~\ref{lem:heightkernel}, they come from an endomorphism of $U$.
-It is diagonal since the coordinate heights vanish. For each $i>1$
-write $h(e_1+e_i)=a_i e_i\bmod\langle e_1+e_i\rangle$, possible by
-the support assertion. Subtract the height of
-$\diag(0,a_2,\ldots,a_m)$. On each $\langle e_1,e_i,e_j\rangle$
-with $1<i<j$ the remaining diagonal endomorphism is scalar, since it
-preserves the spans of $e_1+e_i$ and $e_1+e_j$. Thus the height
-vanishes on every vector of support size at most two.
-
-For larger supports assume vanishing on smaller ones. Splitting off
-$x_i e_i$ as before shows that $h(x)$ lies in the span of $e_i$
-modulo $\langle x\rangle$ for every $i$ in the support. Two distinct
-such $e_i$ are independent modulo $\langle x\rangle$, since $x$ has
-a third nonzero coordinate. Hence $h(x)=0$. Finally, an endomorphism
-preserving every point is diagonal in our basis, and preservation of
-each $\langle e_1+e_i\rangle$ makes its diagonal constant.
-\end{proof}
-
 \subsection{Pair functions with zero word}
 
 \begin{lemma}\label{emb:alternating}
@@ -289,8 +241,8 @@ orthogonal $t,x$. Thus for independent $x,y$,
  \omega\bigl(t,h_0(x+y)-h_0(x)-h_0(y)\bigr)=0
  \qquad(t\in\langle x,y\rangle^\perp).
 \]
-Taking the perpendicular again gives \eqref{emb:height-relation}.
-Lemma~\ref{emb:height-kernel} yields $h_0(x)=Tx\bmod\langle x\rangle$.
+Taking the perpendicular again gives $\Delta h_0(x,y)\in\langle x,y\rangle$, hence $\delta h_0=0$.
+Lemma~\ref{lem:heightkernel} yields $h_0(x)=Tx\bmod\langle x\rangle$.
 The bilinear form $\beta(x,y)=\omega(Tx,y)$ agrees with $f$ on
 orthogonal pairs. In particular $\beta(x,x)=0$ for every $x$, so
 $\beta$ is alternating, including in characteristic two.
@@ -343,7 +295,7 @@ Proposition~\ref{emb:extension} gives the asserted direct sum for
 $Z_{\rm emb}$ in both characteristics.
 
 For the dimension count, $\Phi_h=0$ implies $\delta h=0$ by
-\eqref{emb:images}. By Lemma~\ref{emb:height-kernel}, $h$ comes
+\eqref{emb:images}. By Lemma~\ref{lem:heightkernel}, $h$ comes
 from an endomorphism $T$ unique modulo scalars. Consider the linear
 map from endomorphisms to alternating forms given by
 \[
