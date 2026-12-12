@@ -326,6 +326,20 @@ Its Shadow Sisters*
 - *Status:* standalone LaTeX manuscript + PDF + Python standard-library verification bundle (`verify_optimal.py`, `replay.sh`, `SHA256SUMS`); literature audit and cold referee review completed in C1398.
 - *Owns:* exact coordinate-field minimality for full signed-permutation representations (`thm:general`), the Galois-field non-compression obstruction (`cor:galois`), the three-point stabilizer and exact capacity formula $m_n(r)$ for the congruence-Borel $3$-adic path group $H_n$ (`lem:stabilizer`, `lem:capacity`, `thm:formula`), the two-sided block minimum $4\cdot 3^{2n}$ (`thm:pair`), and conditional symmetric-fifth Selmer rank lower bounds (`cor:rank`, `cor:asym`, with the explicit R3 scope qualifier that minimality is for a specified representation, not the entire Selmer group).
 
+**`skewness-k3`** — *A K3 Period for the Density of Sample Skewness at Zero*
+- *Lane:* `cubic-threefolds` (C1445; research in C1439).
+- *Status:* released by the author. [Manuscript, visual companion and verification](skewness-k3/README.md) · [DOI](https://doi.org/10.5281/zenodo.25111166).
+- *Owns:* the exact central density `f_G(0) = P^{1/4}/√640 = 0.68910…` of unadjusted sample
+  skewness for six iid normal observations, with `P` the Gamma product of the Kronecker character
+  of discriminant −120; the one-sided slopes `∓5/12`; the real cycle on the five-nodal Hashimoto
+  K3 (transcendental lattice `diag(6,20)`); the elliptic-period comparison fixing `(d/D)^{24}` as a
+  power of two, closed by a certified rational interval.
+- *Cross-paper link:* `notes/C1439/2026-12-11-c1439-conference-segre.md` proves that the
+  binary-state Gibbs mass of `conference-noise-metastability` is `m⋆ = (4π^{9/2}/√15)·d`, so this
+  paper evaluates that constant in closed form (≈ 122.877, inside the QMC diagnostic range). The
+  junction quartic there is the same five-nodal quartic, and the defect map is the classical
+  five-point parametrization of the Segre cubic. Neither paper yet cites the other.
+
 ## Engineering / methods track — unnumbered spin-off
 
 **— · `lean-proof-engineering-at-scale`** — Lean proof engineering for large generated-certificate
