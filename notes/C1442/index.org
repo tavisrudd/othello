@@ -1,0 +1,74 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1442
+:LANE:     priority
+:TODO_STATE: WAITING
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested priority tracking after the C1439 reading of Voisin arXiv:2611.14417v2. He is following up with Voisin and is already in touch with Gong and Xu.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a267be-b96d-739e-9f92-d0329e61c279
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+:LOGBOOK:
+- Card state TODO → WAITING [2026-12-11 Fri 17:55]
+  Note: Tavis is handling author contact. Await his update or a public revision.
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1442 — Track Tavis’s Voisin follow-up and the Gong–Xu overlap for cubic-stabilization-m1
+#+date: 2026-12-11
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a267be-b96d-739e-9f92-d031b6426c9d
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+
+2026-12-11. Tavis is already in touch with Gong and Xu and is following
+up with Claire Voisin himself. This card tracks the outcome. The
+independent overlap is known. No priority dispute is inferred.
+
+- [[https://doi.org/10.5281/zenodo.22088961][2026-08-25]] =cubic-stabilization-m1= explicitly asserts first-stabilization
+  irrationality for every smooth complex cubic threefold.
+- [[https://doi.org/10.5281/zenodo.22702749][2026-09-11]] version 0.20.0 records the seventeen-family result and
+  rational H³ conservation for the nine irrational families. The
+  archived =sections/07-torelli.tex= already states very-general
+  cubic/quartic cancellation after one stabilization and credits
+  Voisin's earlier Torelli theorem. ZIP verified against Zenodo MD5,
+  SHA-256 76248d18ca48de863a1e2cc4ef2e6b2bc6f3883f57dffeac60bd5236c645a737.
+- [[https://arxiv.org/abs/2609.21642][2026-09-18 Gong–Xu]], Thm. 1.1, same first-stabilization cubic result.
+  Recorded in the paper README. C1439 read the introduction and theorem
+  in part, SHA-256 e9e7e390524950b10d2627efefd8d48a9bc471e0d0bf1943af1c54e3bcce787f.
+- [[https://arxiv.org/abs/2611.14417v2][Voisin]], November 10, revised December 2. Introduction credits
+  Gong–Xu [15] for that result. Theorem 1.3(a,b) proves the stronger
+  arbitrary-stabilization conclusion for very general cubic and quartic
+  threefolds. Proposition 3.5 and Theorem 4.1 explain the distinct
+  hypotheses. Full v2 read, cache arXiv:2611.14417v2, SHA-256
+  43e288fa3693e6c75f95e260134a486b9682c3070b5e1677f4d7b186b01bfbe5.
+
+Dates above use the versions containing the statements. Concept DOI
+creation dates alone do not determine when a result appeared.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a267be-b96d-739e-9f92-d030db17ca2b
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+
+Allowed paths under =notes/C1442/= only. Tavis owns correspondence.
+Record a dated disposition from him or a relevant public revision.
+No contact, release or manuscript edits are authorized by this card.
+
+* TODO Track Tavis’s Voisin follow-up and the Gong–Xu overlap for cubic-stabilization-m1
+:PROPERTIES:
+:ID: org:01a267be-b96d-739e-9f92-d02f78dcde7c
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+
+Wait for Tavis's update or a new public version. Check the relevant
+citation and scope if the text changes. Record the public reference
+or short outcome, including whether further action is wanted, and
+close once Tavis regards follow-up as complete. Keep private messages
+out of the repository.

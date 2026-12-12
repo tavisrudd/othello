@@ -1,0 +1,17 @@
+#+title: priority lane archive log
+
+* Completions
+:PROPERTIES:
+:ID: org:01a267be-91db-74d7-923c-50f3ba92669d
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+
+=c set <ID> done --note ...= appends a dated receipt here.
+
+* COMMENT meta
+:PROPERTIES:
+:LANE: priority
+:KIND: lane-archive
+:ID: org:01a267be-91db-74d7-923c-50f2d85c4430
+:ADDED: [2026-12-11 Fri 17:54]
+:END:

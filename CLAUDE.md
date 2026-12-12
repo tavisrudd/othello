@@ -84,6 +84,7 @@ with no lane selected — ask which lane. An explicit alias switches lanes.
 | `kayles` | `notes/kayles/index.org` | `notes/handoffs/2026-07-04-node-kayles-games.md` (dormant) |
 | `nofil` | `notes/nofil/index.org` | `notes/handoffs/2026-07-17-nofil-paper.md` |
 | `paper-frob-eq` | `notes/paper-frob-eq/index.org` | `notes/handoffs/2026-07-14-alternate-orbit-repair.md` |
+| `priority` | `notes/priority/index.org` | Published-paper priority, attribution and follow-up |
 | `quantum-codes` | `notes/quantum-codes/index.org` | `notes/handoffs/2026-08-25-quantum-codes.md` |
 | `reed-solomon` | `notes/reed-solomon/index.org` | `notes/handoffs/2026-07-22-reed-solomon-deep-holes.md` |
 | `relconic` | `notes/relconic/index.org` | `notes/handoffs/2026-07-17-c210.md` |

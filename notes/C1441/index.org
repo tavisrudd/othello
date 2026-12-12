@@ -1,0 +1,66 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1441
+:LANE:     priority
+:TODO_STATE: NEXT
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested priority tracking after C1439 identified the exact Segre construction, Hashimoto quartic and clebsch-passages connection.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a267be-b90e-70df-b9d1-38562a2778c6
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-11 Fri 17:55]
+  Note: Ready for the conference-noise-metastability attribution decision from C1439.
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1441 — Triage the 10/6 and Hashimoto quartic attribution in conference-noise-metastability
+#+date: 2026-12-11
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a267be-b90e-70df-b9d1-3855da38762e
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+
+2026-12-11. The December 8 release of =conference-noise-metastability=
+([[https://doi.org/10.5281/zenodo.24986562][Zenodo]]) treats ten oscillators, six binary states, thirty arcs,
+weak-noise selection and switching. C1439 found an exact historical
+match for the static quartic and its projective construction. Current
+assessment is a citation opportunity. The matched passages concern
+geometry and do not establish the stochastic conclusions.
+
+See [[file:../C1439/2026-12-11-c1439-conference-segre.md][C1439 proof and sources]], especially §6 at commit 742ef6e62.
+The ten balanced rows and the six signed Joubert coordinates are
+classical. See Howard–Millson–Snowden–Vakil §§1.1–1.2 and 1.6,
+=clebsch-passages= (OPER-2), [[https://arxiv.org/abs/0904.0072][Hashimoto]] Prop. 3.1 and Thm. 4.15,
+and [[https://arxiv.org/abs/1604.02567][Dolgachev]] §3, Prop. 3, Example 4 and Thm. 1.
+The energy quartic equals -5/2 times the five-nodal member
+p4 - (13/20) p2^2. The rank-20 K3 is known as well. C1439's
+measure and skewness formula is a separate, unpublished question.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a267be-b90e-70df-b9d1-3854e30726d0
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+
+Allowed paths under =notes/C1441/= only. Record a decision for the
+published wording, with the precise passages and recommended credit.
+Route any manuscript change to =conference-networks=.
+
+* TODO Triage the 10/6 and Hashimoto quartic attribution in conference-noise-metastability
+:PROPERTIES:
+:ID: org:01a267be-b90e-70df-b9d1-385377db79b3
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+
+Compare the simplex and quartic passages in =conference-noise-metastability=
+with the cited sources and the attribution pass on [[file:../C1407/index.org][C1407]].
+Decide whether to add historical credit at the next revision or leave
+the text as is. Distinguish the old algebraic configuration from its
+dynamical use and check if any stronger claim actually needs correction.
+Record the disposition and any linked follow-up, then close the card.

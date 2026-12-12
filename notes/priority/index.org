@@ -1,0 +1,32 @@
+#+title: priority lane
+
+* Lane
+:PROPERTIES:
+:ID: org:01a267be-91cd-77b5-baa6-bb7688bbeae8
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+
+Track questions of priority, attribution and independent overlap affecting
+released papers, including author follow-up. Keep a dated record of the
+specific statements, public versions and evidence, whose follow-up it is,
+and the next decision. Separate a citation opportunity from a competing
+claim or an error. Use the paper's own lane for manuscript changes.
+
+* Routing
+:PROPERTIES:
+:ID: org:01a267be-91cd-77b5-baa6-bb75e4b88d7a
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
+
+Use =c --lane priority next= for open work. Read the card before acting.
+Keep external correspondence with Tavis unless he explicitly delegates it.
+Record outcomes here without duplicating private correspondence.
+
+* COMMENT meta
+:PROPERTIES:
+:LANE: priority
+:KIND: lane-entry
+:SCHEDULING_SCHEMA: 1
+:ID: org:01a267be-91cd-77b5-baa6-bb747fd58852
+:ADDED: [2026-12-11 Fri 17:54]
+:END:
