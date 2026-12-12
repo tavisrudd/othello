@@ -1,7 +1,7 @@
 * COMMENT meta
 :PROPERTIES:
 :CARD_ID:  C1444
-:LANE:     quantum-codes
+:LANE:     gem-mining
 :TODO_STATE: TODO
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
