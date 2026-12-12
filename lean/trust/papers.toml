@@ -493,3 +493,15 @@ id = "sunset_order"
 dir = "papers/sunset-order"
 main = "sunset-order.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sunset_monodromy"
+dir = "papers/sunset-monodromy"
+main = "sunset-monodromy.tex"
+lane = "cubic-threefolds"
+
+[[paper]]
+id = "sunset_congruence"
+dir = "papers/sunset-monodromy"
+main = "sunset-congruence.tex"
+lane = "cubic-threefolds"

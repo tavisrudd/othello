@@ -1005,3 +1005,11 @@ paper_ids = ["sunset_order"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "sunset-monodromy"
+source = "papers/sunset-monodromy"
+paper_ids = ["sunset_monodromy", "sunset_congruence"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
