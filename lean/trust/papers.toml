@@ -469,3 +469,9 @@ adopted_labels = [
 ]
 manifest = "lean/verification/claims.json"
 manifest_labels = "claims[].manuscript_label"
+
+[[paper]]
+id = "skewness_k3"
+dir = "papers/skewness-k3"
+main = "main.tex"
+lane = "cubic-threefolds"

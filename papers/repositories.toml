@@ -973,3 +973,11 @@ release_output_policy = "immutable-source"
 [[repository.exclude_path]]
 path = "claim-ledger.md"
 reason = "private proof and priority ledger"
+
+[[repository]]
+name = "skewness-k3"
+source = "papers/skewness-k3"
+paper_ids = ["skewness_k3"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
