@@ -10,7 +10,7 @@ Let $n\ge2$, $h=n-2$ and fix arbitrary positive masses. Use C1455 notation
 \]
 Let $G(s)=\mathbb E(s-H)^{-1}$ for the squared length $H$ of the planar walk with these steps. The associated projective sunset period equation has order $d$.
 
-**Theorem.** For $n\ge3$ the complex monodromy representation of the minimal equation remains irreducible on every finite cover of the smooth parameter curve. It is the period representation of a rank-$d$ rational summand of $H^h$ of the resolved projective hypersurface. The complex Zariski closure in the period representation is the full group preserving the middle pairing,
+**Theorem.** For $n\ge3$ the complex monodromy representation of the minimal equation remains irreducible on every finite cover of the smooth parameter curve. It is the period representation of a rank-$d$ rational summand of $H^h$ of the resolved projective hypersurface. Explicitly the solution representation is $T^\vee$, identified with $T$ by the nondegenerate middle pairing. The complex Zariski closure in the period representation is the full group preserving the middle pairing,
 \[
  \begin{cases}
  \operatorname{Sp}_d(\mathbb C)& n\text{ odd},\\
@@ -21,7 +21,7 @@ This includes repeated masses and accidental coincidences of thresholds. At $n=2
 
 ## 2. Irreducible after every finite pullback
 
-Let $n\ge3$ and $X_s$ be the family of C1455 Proposition 5.1 over a smooth connected open curve $C$. Write $\mathcal H=R^h f_*\mathbb C$ for its middle cohomology. The family has $h^{h,0}=1$. Lemma 6.1 of that proof gives a simple complex subsystem $T\subset\mathcal H$ containing this moving line, generated fibrewise on the line by the residue $\eta_s$. A simple subsystem containing the line is unique, since any two intersect in a nonzero subsystem. The line itself can move inside this flat bundle.
+Let $n\ge3$ and $X_s$ be the family of C1455 Proposition 5.1 over a smooth connected open curve $C$ on which the scalar equation is ordinary and the horizontal Gysin restriction of C1455 is defined. Further puncturing preserves monodromy images by surjectivity on fundamental groups. Write $\mathcal H=R^h f_*\mathbb C$ for its middle cohomology. The family has $h^{h,0}=1$. Lemma 6.1 of that proof gives a simple complex subsystem $T\subset\mathcal H$ containing this moving line, generated fibrewise on the line by the residue $\eta_s$. A simple subsystem containing the line is unique, since any two intersect in a nonzero subsystem. The line itself can move inside this flat bundle.
 
 The restriction of the torus functional gives a nonzero period of $T$ by the Gysin argument in that note. The map from $T^*$ to germs of multivalued functions given by evaluating flat functionals on $\eta$ is injective. Its kernel is invariant by continuation and cannot be the entire simple dual. Every such function solves the equation of $G$, because the orbit of the torus functional spans $T^*$. Thus $\dim T\le d$. For the converse inequality we do not need an algebraic projector onto $T$. Analytically the vectors
 \[
@@ -33,7 +33,7 @@ Take any connected finite étale cover $C'\to C$. The same geometric argument gi
 
 ## 3. One rational vanishing line
 
-Write $s_*=(\sum m_i)^2$. Among signed sums up to overall reversal this threshold has a single realization. In the projective torus all the $y_i=m_i x_i$ are equal there at the unique singular point, by the critical point calculation in C1455. The boundary charts remain smooth at this nonzero value. In real angle coordinates near the aligned point with $\theta_n=0$,
+Write $s_*=(\sum m_i)^2$. Among signed sums up to overall reversal this threshold has a single realization. In the projective torus all the $y_i=m_i x_i$ are equal there at the unique singular point, by the critical point calculation in C1455. The boundary charts remain smooth at this nonzero value by the local calculation in the proof of C1455 Proposition 5.1, which needs only $s\ne0$ at the boundary. In real angle coordinates near the aligned point with $\theta_n=0$,
 \[
  H=s_*-\sum_{i<j}m_i m_j(\theta_i-\theta_j)^2+O(|\theta|^4).
 \]
