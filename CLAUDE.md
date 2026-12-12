@@ -321,6 +321,10 @@ Ordinary forward commits and local fast-forward-only updates are allowed.
 Still ask before architecture choices, validation-gate changes, scope pivots, destructive git,
 history rewrites, non-fast-forward changes, `git push`, or a real n=16 run.
 
+When setting an origin for a new repository, always configure the local
+remote URL in SSH form, e.g. `git@github.com:tavisrudd/<repo>.git`. This
+sets the URL for Tavis. Do not open an SSH connection.
+
 Never use ssh, and never `git push` to any remote, even when asked to "push to
 mirror" (that means a local mirror sync). Mirror pushes, GitHub repositories,
 releases and DOIs are Tavis's.
