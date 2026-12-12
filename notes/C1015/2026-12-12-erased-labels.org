@@ -8,6 +8,7 @@ texts used or priority claim made in this deduction.
 * Theorem
 
 From F_q^× retain an arbitrary subset S of size M≥7q/8 for q=2^d≥8.
+Thus at most q/8−1 of the q−1 labels may be erased.
 For each of the two label coordinates t and 1/t, require concurrence
 of the secants of all surviving pairs in each nonzero translation
 direction. A labelled arc over any field meeting these tests is
@@ -15,7 +16,7 @@ direction. A labelled arc over any field meeting these tests is
 works, giving exactly d labelled classes whenever one exists.
 The same conclusion holds with at most 8(M−1)−6d+12 pair occurrences,
 selected from the labels alone *after* S is known. Thus the number of
-individual secants required stays linear under arbitrary erasures,
+individual secants required stays linear under these erasures,
 at the expense of using more directions. This is reconstruction of
 the labelled restriction. No incidence with an erased vertex is assumed.
 
@@ -36,7 +37,7 @@ f:T→F_2 with f(0)=0 satisfying
   f(x)+f(y)=f(x+y)       whenever x,y,x+y belong to T
 extends uniquely to an additive function on F_q. To define it at z,
 take f(x)+f(x+z) for any pair in T. For two choices x,y find w with
-w,w+z,w+x,w+y in T by the union bound. The triples involving w+x
+w,w+z,w+x,w+y in T by the union bound. At least q−4(q−M)≥q/2 choices remain. The triples involving w+x
 give f(w)+f(w+z)=f(x)+f(x+z), and likewise for y. The definition agrees
 on T. Additivity follows by taking w,w+z,w+z+z' in T. This works
 unchanged for values in any vector space of characteristic two.
@@ -51,8 +52,7 @@ it, so its column cannot vanish on a row basis. Thus each root edge
 has a disjoint partner. The characteristic tests already have at least
 three pairs in each of their directions.
 
-Each root centre C_x is off the arc and distinct from the others by the
-root star. Choose a root vector R and lift x to R+D_x with D_x along
+A disjoint partner puts C_x off the arc. The root star separates the centres. Choose a root vector R and lift x to R+D_x with D_x along
 C_x, putting D_0=0. For a selected triple the two parent lines force
 the lift at z projectively to be R+D_x+D_y. The third opposite edge
 fixes the scale. Indeed C_z lies on the chord {x,y} and the root chord
@@ -75,8 +75,11 @@ runs of ones. Thus every coefficient strictly between q/4 and 3q/8
 vanishes. Indeed the most significant bit is zero, the next is one,
 the next is zero, and another lower bit is one. There are q/8−1
 consecutive missing exponents. If the function is supported at k>0
-arguments, take the first k of these coefficient equations. Fourier
-inversion gives a Vandermonde matrix on the distinct inverse arguments,
+arguments t₁,…,t_k, take the first k coefficient equations. For each
+exterior coordinate with values g_i at those arguments, they read
+  Σ_i (g_i t_i^{−q/4−1}) (t_i^{−1})^j = 0,    0 ≤ j < k.
+Fourier inversion here is just summing powers on the multiplicative
+group. The matrix is Vandermonde on distinct inverse arguments,
 times a nonsingular diagonal. Thus every value is zero. When q=8
 there are no erased arguments and the conclusion is immediate.
 
@@ -84,7 +87,8 @@ The reciprocal lemma of the punctured-cube note now applies on the whole
 group. Its proof requires the two spans, independent origins (deduced
 there) and the exterior-product identities. Nonvanishing at the
 previously missing arguments follows from the resulting model.
-The additive extensions give the two poles over K, and two retained
+Changing a root lift scales that entire chart and its unique extension.
+Thus the two poles are intrinsic over K, and two retained
 centres from each chart recover the nucleus. Normalize with any surviving
 label, say t₀, in place of 1. The coordinates are σ(t/t₀),σ(t/t₀)².
 These ratios generate the full field since a proper binary subfield has
@@ -99,3 +103,20 @@ label is used at most once it can move freely or along its unique chord,
 keeping centres fixed. Avoiding finitely many forbidden positions still
 gives infinitely many choices, inequivalent since four other labels form
 a fixed frame. This proves order-optimality in the pair count only.
+
+* Independent check and mystery ledger · ej + tt
+
+Fresh Astra report on e40180789 and f244f1179. Accept with minor
+revisions. The referee checked the local lifting, the Fourier interval,
+descent, lower bound and q=8,16,32 endpoints. Clarifications above give
+the exact budget, translate intersection size, use of partner edges,
+Vandermonde equations and scale independence. No literature verdict.
+
+The lower bound is sharp in order. A fixed sparse design selected before
+adversarial deletion has a different obstruction. To tolerate e deletions
+each label needs at least e+2 distinct neighbours: otherwise remove all
+but at most one and use the same moving-point argument. Hence it needs
+at least (q−1)(e+2)/2 edges. For e=q/8−1 the complete two charts have
+the correct quadratic order before deletion. After deletion the linear
+bound above suffices. The largest correctable erasure budget and best
+constants remain open. The gap size is a sufficient Fourier test only.
