@@ -2,7 +2,7 @@
 
 11 December 2026 · Research theorem and finite certificate. No priority claim. This note finishes the chain in `2026-12-11-c1439-conference-segre.md` (CS), `2026-12-11-c1439-skewness-period.md` (SP), `2026-12-11-c1439-skewness-cycle.md` (SC), and `2026-12-11-c1439-skewness-odd-primes.md` (OP). Source comparisons are in those notes. No new external reading here.
 
-For $G=m_3/m_2^{3/2}$, with divisor six in both centered moments of six iid standard normals, put
+For $G=m_3/m_2^{3/2}$, with divisor six in both centered moments of six iid standard normals, put $d=f_G(0)$ and
 \[
  P=\prod_{a=1}^{119}\Gamma(a/120)^{(\frac{-120}{a})}.
 \]
@@ -14,7 +14,7 @@ The exponent is the Kronecker character. The positive real values are
 \]
 The last two are in the normalization of `conference-noise-metastability` used in CS. This concerns a single ordinate and the untilted rate to each other state.
 
-**Why a short interval suffices.** SP converts the real projective integral to a K3 period. SC determines the integral dual vector, normalizes the two CM products, and proves rationality of the 24th power of the algebraic multiplier. OP determines every odd valuation. Consequently $(d\sqrt{640}/P^{1/4})^{24}$ is an integral power of two, including negative exponents. We prove it lies strictly between $1/2$ and $2$ by rational bounds independent of that arithmetic constraint. Only the power one remains. The elementary estimates below have intentionally generous margins.
+**Why a short interval suffices.** SP converts the real projective integral to a K3 period. SC determines the integral dual vector, normalizes the two CM products, and proves rationality of the 24th power of the algebraic multiplier. OP determines every odd valuation. Consequently $(d\sqrt{640}/P^{1/4})^{24}$ is an integral power of two, including negative exponents. We prove it lies strictly between $1/2$ and $2$ by rational bounds independent of that arithmetic constraint. Hence $k=0$ in OP. The elementary estimates below have intentionally generous margins.
 
 ## 1. Sphere side
 
@@ -23,7 +23,7 @@ For uniform $u$ on the unit three-sphere of $U=\mathbf1^\perp\subset\mathbf R^5$
  \frac1Q=\frac45\sum_{n=0}^{N-1}z^n+\frac{z^N}{Q},\qquad N=40 .
 \]
 
-**Polynomial part.** For independent standard real Gaussians $X_i$, compute formally $\mathbf E(\sum(X_i+T)^4)^k$ as a polynomial in $T$, using one independent auxiliary scalar with formal variance $-1/5$. In precise terms the last evaluation sends $T^{2j}$ to $(2j-1)!!(-1/5)^j$ and odd powers to zero. This gives the Gaussian moment for covariance $I-J/5$, by the exponential generating function, hence for the orthogonal projection onto $U$. The one-coordinate row has entry $\binom{4k}{2j}(4k-2j-1)!!$ at power $2j$. Combine five rows by binomial convolution in the moment order and ordinary convolution in $T$. Divide by $\mathbf E\|X_U\|^{4k}=4^k(2k+1)!$ for the sphere moment. The affine binomial transform gives the moments of $z$. The script checks the first two nonconstant moments against direct Gaussian pairings and checks monotonicity and positivity through order 40.
+**Polynomial part.** For independent standard real Gaussians $X_i$, compute formally $\mathbf E(\sum(X_i+T)^4)^k$ as a polynomial in $T$, using one independent auxiliary scalar with formal variance $-1/5$. In precise terms the last evaluation sends $T^{2j}$ to $(2j-1)!!(-1/5)^j$ and odd powers to zero. This gives the Gaussian moment for covariance $I-J/5$, by the exponential generating function, hence for the orthogonal projection onto $U$. The one-coordinate row has entry $\binom{4k}{2j}(4k-2j-1)!!$ at power $2j$. Combine five rows by binomial convolution in the moment order and ordinary convolution in $T$. Divide by $\mathbf E\|X_U\|^{4k}=4^k(2k+1)!$ for the sphere moment. The affine binomial transform gives the moments of $z$. The script checks the first two nonconstant moments of $p_4$ against direct Gaussian pairings and checks monotonicity and positivity through order 40.
 
 **Remainder outside caps.** Around each of the ten unit directions $\pm(e_i-\mathbf1/5)/\sqrt{4/5}$ take angular radius $\arcsin(9/20)$. They are disjoint since the largest distinct dot product is $1/4$, smaller than the cosine of twice the radius. Outside, $M=\max u_i^2\le(4/5)(1-(9/20)^2)=319/500$. For $M\le1/2$ use $p_4\le M$. Otherwise use $p_4\le M^2+(1-M)^2$. Both give $Q\ge1/4$. The expectation of the outside tail is between zero and $4(4/5)^N$.
 
@@ -81,4 +81,4 @@ Omit `--check` to regenerate the adjacent JSON. Its `poly` and `tail` rows bound
 
 ## Mystery ledger
 
-The ej + tt pass asked whether one really needs a numerical CM identification or a computation at the wild prime. The independent interval and odd valuations remove both needs. There is no residual scalar in this chain, conditional on the preceding proofs. The value at other skewness arguments and priority in the statistics literature are separate questions.
+A separate cold reader checked the constants, independently replayed the certificate under CPython 3.14.3 and verified both hashes. The proof remains conditional on the stated companion inputs. The ej + tt pass asked whether one really needs a numerical CM identification or a computation at the wild prime. The independent interval and odd valuations remove both needs. There is no residual scalar in this chain, conditional on the preceding proofs. The value at other skewness arguments and priority in the statistics literature are separate questions.
