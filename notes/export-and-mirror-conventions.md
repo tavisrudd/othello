@@ -63,6 +63,13 @@ never merged back.
 
 ## Paper export to `~/src/math-papers/`
 
+Before export, check the private record required by `notes/editorial/checklist.md`
+for this alias and revision. Verify the approved scope, review disposition and
+applicable validation results. Keep that record outside the export allowlist.
+For a presentation or metadata correction, carry forward the approved scope
+and record the affected checks. Confirm the local version tag points at the
+verified mirror commit and include it in the handoff.
+
 ### Commit messages in a published repository are published prose
 
 Every commit message in a repository that will be public — the paper

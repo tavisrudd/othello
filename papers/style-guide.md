@@ -6,6 +6,16 @@ The aim is expert-speed exposition: accessible across adjacent disciplines
 without diluting the mathematics or making specialists wade through textbook
 background.
 
+## Required editorial brief
+
+Follow `notes/editorial/checklist.md` for each paper and release round. Keep
+the charter, audience calibration, decisions and issue ledger in private notes.
+Before drafting or substantial revision, establish whom the result serves,
+what that reader needs to understand and what the paper will leave out.
+Record the author's approval. Compare an independent reader's first impression
+to the approved brief only after the cold pass. Preserve the scope of prior
+approvals when making routine corrections.
+
 ## Stylistic model
 
 The primary model is Milnor's reader-first transparency, held inside Serre's

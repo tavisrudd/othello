@@ -154,6 +154,12 @@ below still apply.
 
 ## Paper prose: load on demand
 
+For every paper, including working notes, follow `notes/editorial/checklist.md`.
+Keep a private editorial brief with the audience, central result, proof idea,
+scope and evidence. Record author approval before drafting or substantially
+revising. Reuse approved decisions. Link the brief and review disposition from
+the owning card. Prefer local subagents for reviews and comparisons.
+
 Before any task that works directly on a manuscript under `papers/`, read
 `papers/style-guide.md` completely. This is a routed read, not startup context.
 

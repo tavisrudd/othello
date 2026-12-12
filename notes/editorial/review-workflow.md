@@ -1,0 +1,27 @@
+# Editorial and review workflow
+
+## Authority
+
+The human author owns the mathematical claims, audience and scope, author attestation and release. The mathematical referee tests correctness and evidence; the literary referee tests communication and fit. Neither edits the manuscript. The managing editor adjudicates findings and gives a coherent revision brief; the revising author executes it and reports residual issues. A mathematical blocker is never overridden by taste. A literary preference is never an automatic instruction. If verification contradicts a claim, escalate to the author and block release until resolved.
+
+## Cycle
+
+1. Freeze source revision, claim map, artifacts and rendered PDF if available. Draft and approve the charter; identify protected passages and scope. For a new paper, first approve charter, then draft the manuscript. Keep a copy of the previous version.
+2. Cold pass: independent readers see the manuscript and only necessary source/evidence access, not the charter, prior criticisms, author intentions or another report. Ask each to infer question, principal result, mechanism, audience, and boundaries before reading closely. Record exact version and inferences. If venue is part of the actual submission context, supply it and note this.
+3. Calibrated pass: reveal approved charter, style guide, relevant convention exemplars and evidence map. Ask each reader to complete its distinct mandate. Mathematical reviewer may inspect original sources and verification artifacts. Literary reviewer assumes correctness provisionally and flags perceived contradictions for the editor rather than inventing fixes. Do not compel a fixed number of findings.
+4. The managing editor merges duplicate findings, checks grounds, chooses disposition and repair, approves an edit brief in priority order and sets a revision budget. Return scope disputes to the author. No unsourced strengthening, proof alteration by a literary reviewer, or deletion of a dependency. Defer merely optional changes; do not require the reviser to answer every report in the published text.
+5. Revising author works from the approved brief, charter, style guide, baseline manuscript and relevant evidence. Prefer correction or replacement before addition. Maintain semantic labels, evidence mapping, citations, hypotheses and formal correspondences. Produce revised source, rendered build (if tools available), a concise change log and verification status. If the requested change alters mathematics, report and return it for validation. Do not silently invent missing proofs or citations.
+6. Validate: fresh mathematical checks for affected claims and a literary comparison of before/after without the referee dialogue. Read the main line and selected difficult proofs. Check source and rendered output, all protected passages, full evidence map, claim/README/abstract consistency, and release policies. Use independent primary-audience and adjacent-reader blind comparisons for substantial reorganizations when practical; interpret each against its own role.
+7. Stop when all blocking findings are resolved, substantive audience-relative issues are resolved or author-accepted with reasons, and the revised version communicates the charter. No minimum iteration count. Minor preferences can remain. Reopen only for a genuinely new material defect, new mathematics or a changed charter. Never release a manuscript with an unresolved correctness blocker or an inaccurate attestation.
+
+## Issue ledger (private)
+
+Use stable IDs rather than rendered theorem numbers. Each issue records: source revision, reviewer role, location/label, severity (blocking / substantive / minor / preference), actual defect, evidence or counterexample, reader consequence, smallest sufficient remedy, duplication relationship, editor disposition (accept / accept alternative / reject with reason / defer / escalate), assigned change, verification result and status. Track one issue per distinct defect. Link claims and dependencies. Record all rebuttal explanations here; the paper is not a response letter.
+
+An editorial complaint is substantive if an intended reader would misunderstand the theorem, miss the central idea, or be unable to evaluate the proof. It is a preference if an alternative is plausible but the existing prose works. Lack of familiarity outside the primary audience is not itself a defect. A mathematical gap is blocking when the claim fails or a necessary step or input is unsupported; a routine reconstruction is not automatically a gap. If unresolved, state exactly what is unknown.
+
+## Change budget and metrics
+
+Measure prose words separately from equations, references, tables and appendices using a consistent method; compare the same source scope. Do not set a universal manuscript word count. Net prose growth over 5% in a round triggers a written justification and a check for duplicate explanation. For new proofs, necessary expansion takes precedence. The editor records additions, deletions, moves and any changed claims; relocation is not deletion of evidence. Inspect before/after reading routes, not only diff size. The best revision may be a surgical correction or no change.
+
+A release checklist is a separate gate, not a reason for manuscript text. Preserve actual source verification, attribution, toolchain evidence, claim IDs, metadata and human approval as specified in the style guide.
