@@ -32,9 +32,12 @@
   {\sizeat{22}{25}#2\par}}
 \newcommand{\head}[3]{\plateheading{#1}{#2}\vspace{4pt}
   {\sizeat{12}{14}#3\par}\vspace{11pt}\hr\vspace{13pt}}
-\newcommand{\sub}[1]{\par\vspace{3pt}{\sizeat{16}{18}#1\par}\vspace{3pt}}
-\newcommand{\captiontext}[2]{\hr\vspace{3pt}
-  {\sizeat{9.5}{11.5}\color{muted}\mono{FIGURE #1}\enspace #2\par}}
+\newcommand{\argument}[1]{{\color{muted}\fontsize{9.5}{11.5}\selectfont\itshape\mbox{#1}}}
+\newcommand{\paneltitle}[2]{\noindent\hbox to \linewidth{%
+  \fontsize{16}{18}\selectfont #1\hskip 6pt plus 1fil\argument{#2}}\par}
+\newcommand{\sub}[2]{\par\vspace{3pt}\paneltitle{#1}{#2}\vspace{3pt}}
+\newcommand{\captiontext}[3][]{\hr\vspace{3pt}
+  {\sizeat{9.5}{11.5}\color{muted}#1\mono{FIGURE #2}\enspace #3\par}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\vspace{0pt}
   \raggedright\setlength{\parskip}{5pt}}{\end{minipage}}
 \newcommand{\leftcol}{\begin{panel}}
@@ -45,7 +48,7 @@
   \vspace{15pt}\footer{\number\numexpr\value{page}-1\relax/9}}
 \newcommand{\paper}[5]{\par\begingroup\setlength{\parskip}{2.5pt}
   {\sizeat{9}{11}\ttfamily\color{red}#1\par}
-  {\sizeat{16}{18}#2\par}#3\par
+  \paneltitle{#2}{from the paper}#3\par
   {\sizeat{10.5}{12.6}\href{https://github.com/tavisrudd/#5}{\textit{#4}}\par}
   \endgroup\vspace{3mm}\hr\vspace{3mm}}
 \newcommand{\verseLine}[2]{\makebox[8.8mm][l]{\sizeat{10}{12}\ttfamily\color{red}#1}#2\par}
@@ -77,6 +80,7 @@
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
 \centering
+\makebox[\linewidth][r]{\argument{exact example}}\par
 \includegraphics[width=.90\linewidth,clip]{cover-artwork.pdf}\par
 \vspace{10pt}\hr\vspace{5pt}
 \raggedright
