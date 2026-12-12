@@ -38,6 +38,7 @@
       "questions": 64,
       "rank": 3,
       "rate_lower_bound": 0.785345163098,
+      "rate_rth_power": "31/64",
       "wins": 31
     },
     {
@@ -101,6 +102,7 @@
       "questions": 256,
       "rank": 4,
       "rate_lower_bound": 0.802170109024,
+      "rate_rth_power": "106/256",
       "wins": 106
     },
     {
@@ -212,6 +214,7 @@
       "questions": 1024,
       "rank": 5,
       "rate_lower_bound": 0.79636979101,
+      "rate_rth_power": "328/1024",
       "wins": 328
     },
     {
@@ -419,6 +422,7 @@
       "questions": 4096,
       "rank": 6,
       "rate_lower_bound": 0.804922759012,
+      "rate_rth_power": "1114/4096",
       "wins": 1114
     }
   ]

@@ -353,8 +353,44 @@ def exterior_cohomology_p(p: int, r: int) -> dict:
                         if c_a:
                             big[base + qk] = (big[base + qk] + val * c_a) % p
             ext_checks.append(big)
-    rank_ext = len(rref_p(ext_checks, ncols, p)[1])
-    dim_C = (N1 - r - 1) * (r - 1)
+    R_ext, pivs_ext = rref_p(ext_checks, ncols, p)
+    rank_ext = len(pivs_ext)
+    # Independent matrix cross-check: directly build G_C and kappa and verify
+    # H_ext @ G_C^T == 0 and H_ext @ kappa == 0, plus dim(G_C) and dim(G_C + kappa).
+    projs = [x[0] for x in pn]
+    gen_C = []
+    for pt_i in range(N1):
+        for coord in range(r):
+            row = [0] * ncols
+            for li, (key, i0, j0, thirds) in enumerate(lines):
+                if pt_i not in key:
+                    continue
+                Pmat = projs[li]
+                for ti, (c, iz, lam) in enumerate(thirds):
+                    coeff = lam if pt_i == iz else ((-1) % p if pt_i == i0 else ((-c) % p if pt_i == j0 else 0))
+                    if coeff:
+                        base = (li * (p - 1) + ti) * (r - 2)
+                        for qk in range(r - 2):
+                            row[base + qk] = (row[base + qk] + coeff * Pmat[qk][coord]) % p
+            gen_C.append(row)
+    kappa = [0] * ncols
+    for li, (key, i0, j0, thirds) in enumerate(lines):
+        x0, y0 = pts[i0], pts[j0]
+        Pmat = projs[li]
+        for ti, (c, iz, lam) in enumerate(thirds):
+            z0 = pts[iz]
+            kv = [(x0[k] + c * y0[k] - lam * z0[k]) // p % p for k in range(r)]
+            base = (li * (p - 1) + ti) * (r - 2)
+            for qk in range(r - 2):
+                kappa[base + qk] = sum(Pmat[qk][k] * kv[k] for k in range(r)) % p
+    dim_C = len(rref_p(gen_C, ncols, p)[1])
+    dim_Ck = len(rref_p(gen_C + [kappa], ncols, p)[1])
+    assert dim_C == (N1 - r - 1) * (r - 1) and dim_Ck == dim_C + 1
+    for h in R_ext:
+        nz = [(idx, val) for idx, val in enumerate(h) if val != 0]
+        assert sum(val * kappa[idx] for idx, val in nz) % p == 0
+        for g_row in gen_C:
+            assert sum(val * g_row[idx] for idx, val in nz) % p == 0
     h1_ext = (ncols - rank_ext) - dim_C
     assert h1_ext == 1
     return {
@@ -363,10 +399,12 @@ def exterior_cohomology_p(p: int, r: int) -> dict:
         "r": r,
         "dim_E": ncols,
         "dim_C": dim_C,
+        "dim_C_plus_kappa": dim_Ck,
         "full_dual_dim": ncols - dim_C,
         "exterior_checks_rank": rank_ext,
         "ker_ext_dim": ncols - rank_ext,
         "H1_ext_dim": h1_ext,
+        "orthogonality_verified_H_ext_vs_C_and_kappa": True,
         "kappa_exterior_verified_planes": planes_kappa_ok,
     }
 
@@ -557,6 +595,7 @@ def f4_checks() -> tuple[dict, dict]:
     lines = pg_lines_f4(r, pts)
     N1, Lcnt = len(pts), len(lines)
     ncols = Lcnt * 3 * (r - 2)
+    projs4 = []
     nps_list = []
     for _, i0, j0, _ in lines:
         M = [list(pts[i0]), list(pts[j0])]
@@ -578,7 +617,16 @@ def f4_checks() -> tuple[dict, dict]:
                     M[rr] = [ADD4[M[rr][k]][MUL4[f][M[row][k]]] for k in range(r)]
             pivs.append(col)
             row += 1
-        nps_list.append([c for c in range(r) if c not in pivs])
+        nonpivs = [c for c in range(r) if c not in pivs]
+        nps_list.append(nonpivs)
+        Pmat = []
+        for np_col in nonpivs:
+            vec = [0] * r
+            vec[np_col] = 1
+            vec[pivs[0]] = M[0][np_col]
+            vec[pivs[1]] = M[1][np_col]
+            Pmat.append(vec)
+        projs4.append(Pmat)
 
     basis: dict[int, tuple[int, int]] = {}
 
@@ -661,7 +709,89 @@ def f4_checks() -> tuple[dict, dict]:
                                 hi ^= 1 << col
             insert_vec((lo, hi))
 
-    dim_C = (N1 - r - 1) * (r - 1)
+    # Independent bit-packed F_4 cross-check: directly compute dim C_4^(4) and dim(C_4^(4) + F_4 kappa^(4)),
+    # and explicitly verify dot_F4(h, v) == 0 for every exterior check basis vector h against G_C and kappa^(4).
+    def dot_f4(u: tuple[int, int], v: tuple[int, int]) -> int:
+        # (a0 + a1 w)(b0 + b1 w) = (a0 b0 + a1 b1) + (a0 b1 + a1 b0 + a1 b1) w in F_4
+        a0, a1 = u
+        b0, b1 = v
+        c0 = ((a0 & b0).bit_count() ^ (a1 & b1).bit_count()) & 1
+        c1 = ((a0 & b1).bit_count() ^ (a1 & b0).bit_count() ^ (a1 & b1).bit_count()) & 1
+        return c0 | (c1 << 1)
+
+    c_basis: dict[int, tuple[int, int]] = {}
+
+    def insert_into(target_basis: dict[int, tuple[int, int]], v: tuple[int, int]) -> bool:
+        lo, hi = v
+        while lo | hi:
+            col = (lo | hi).bit_length() - 1
+            val = ((lo >> col) & 1) | (((hi >> col) & 1) << 1)
+            if col in target_basis:
+                bv = mul_vec_f4(target_basis[col], val)
+                lo ^= bv[0]
+                hi ^= bv[1]
+            else:
+                target_basis[col] = mul_vec_f4((lo, hi), INV4[val])
+                return True
+        return False
+
+    gen_vecs_f4: list[tuple[int, int]] = []
+    for pt_i in range(N1):
+        for coord in range(r):
+            lo = hi = 0
+            for li, (key, i0, j0, thirds) in enumerate(lines):
+                if pt_i not in key:
+                    continue
+                Pmat = projs4[li]
+                for ti, (c, iz, lam) in enumerate(thirds):
+                    coeff = lam if pt_i == iz else (1 if pt_i == i0 else (c if pt_i == j0 else 0))
+                    if coeff:
+                        base = (li * 3 + ti) * (r - 2)
+                        for qk in range(r - 2):
+                            val = MUL4[coeff][Pmat[qk][coord]]
+                            if val:
+                                col = base + qk
+                                if val & 1:
+                                    lo ^= 1 << col
+                                if val & 2:
+                                    hi ^= 1 << col
+            gen_vecs_f4.append((lo, hi))
+            insert_into(c_basis, (lo, hi))
+
+    k_lo = k_hi = 0
+    for li, (key, i0, j0, thirds) in enumerate(lines):
+        x0, y0 = pts[i0], pts[j0]
+        Pmat = projs4[li]
+        for ti, (c, iz, lam) in enumerate(thirds):
+            z0 = pts[iz]
+            kv = [
+                gr_div2(gr_sub(gr_add(LIFT4[x0[k]], gr_mul(LIFT4[c], LIFT4[y0[k]])), gr_mul(LIFT4[lam], LIFT4[z0[k]])))
+                for k in range(r)
+            ]
+            base = (li * 3 + ti) * (r - 2)
+            for qk in range(r - 2):
+                s = 0
+                for k in range(r):
+                    s = ADD4[s][MUL4[Pmat[qk][k]][kv[k]]]
+                if s:
+                    col = base + qk
+                    if s & 1:
+                        k_lo ^= 1 << col
+                    if s & 2:
+                        k_hi ^= 1 << col
+    kappa_vec_f4 = (k_lo, k_hi)
+    dim_C = len(c_basis)
+    assert dim_C == (N1 - r - 1) * (r - 1)
+    assert insert_into(c_basis, kappa_vec_f4)
+    dim_Ck = len(c_basis)
+    assert dim_Ck == dim_C + 1
+
+    # Verify orthogonality H_ext * (C_4^(4) + F_4 kappa^(4)) = 0 explicitly
+    for h_vec in basis.values():
+        assert dot_f4(h_vec, kappa_vec_f4) == 0
+        for g_vec in gen_vecs_f4:
+            assert dot_f4(h_vec, g_vec) == 0
+
     rank_ext = len(basis)
     h1_ext = (ncols - rank_ext) - dim_C
     assert h1_ext == 1
@@ -671,10 +801,12 @@ def f4_checks() -> tuple[dict, dict]:
         "r": 4,
         "dim_E": ncols,
         "dim_C": dim_C,
+        "dim_C_plus_kappa": dim_Ck,
         "full_dual_dim": ncols - dim_C,
         "exterior_checks_rank": rank_ext,
         "ker_ext_dim": ncols - rank_ext,
         "H1_ext_dim": h1_ext,
+        "orthogonality_verified_H_ext_vs_C_and_kappa": True,
         "kappa_exterior_verified_planes": planes_kappa_ok,
     }
     return dim_rec_f4_r3, cohom_f4

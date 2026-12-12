@@ -53,7 +53,7 @@ Acceptance gate:
 - All-$q$ mathematical upgrade: proved Lemmas A–B and Theorems G1–G2 (exact $d_{\min}(C_r^{(q)}) = q\frac{q^{r-2}-1}{q-1}$, full-threshold local patch decoder, and all-order $W_n(\F_q)$ Hensel tower decoder for every prime power $q \ge 2$), and certified exact Desarguesian cohomology collapse $\dim_{\F_q} H^1_{\mathrm{ext}}(\PG(3,\F_q)) = 1$ (spanned by Witt carry $\kappa^{(q)}$) for $q \in \{2,3,4\}$. (DONE; analytic all-$q$, all-$r \ge 4$ proof of $H^1_{\mathrm{ext}} = \F_q \kappa^{(q)}$ and coboundary-expansion adaptation are next OPEN targets)
 
 Report: [[file:2026-12-11-c1444-deformation-ceiling.md][2026-12-11-c1444-deformation-ceiling.md]]
-Runner: =python3 notes/C1444/run_bundle.py --check=
+Runner: =nix shell nixpkgs#python3 -c python3 notes/C1444/run_bundle.py --check= (or =python3 notes/C1444/run_bundle.py --check=, Python 3.13.18 stdlib only; Ergodis-first rationale recorded in report)
 
 * TODO Ingest packet, adapt repeatability bundle, verify proofs, and run priority audit
 :PROPERTIES:

@@ -39,6 +39,7 @@ def compute(data_dir: Path | None = None) -> dict:
             "rank": r,
             "wins": wins,
             "questions": N * N,
+            "rate_rth_power": f"{wins}/{N * N}",
             "rate_lower_bound": round((wins / (N * N)) ** (1.0 / r), 12),
             "growth_base_lower_bound": round(wins ** (1.0 / r), 12),
             "heights": tables,

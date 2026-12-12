@@ -4,15 +4,18 @@
 - **Lane:** `gem-mining`
 - **Card:** `notes/C1444/index.org`
 - **Upstream source:** `~/Downloads/deformation_ceiling_research_packet.zip` (SHA-256 `adc4b95553eb19288478b84a507faa6803e2fd36e85db06addd8b6ede5b2b89f`; 21/21 internal `SHA256SUMS` verified independently)
-- **Replay command (from repo root, stdlib Python 3 only):**
+- **Replay command (from repo root, NixOS stdlib Python 3.13.18, zero third-party deps):**
   ```sh
+  nix shell nixpkgs#python3 -c python3 notes/C1444/run_bundle.py --check
+  # or directly when Python 3 is on PATH (/home/tavis/.nix-profile/bin/python3):
   python3 notes/C1444/run_bundle.py --check
   ```
 - **Regenerate command:**
   ```sh
   python3 notes/C1444/run_bundle.py --write
   ```
-- **Tracked checksum manifest:** `notes/C1444/SHA256SUMS` (17 entries covering runner, 6 scripts, 4 GHZ witness tables, and 6 canonical JSON certificates).
+- **Ergodis-first rationale (`AGENTS.md`):** Stdlib Python is used here because (i) this task adapts the upstream stdlib Python packet scripts (`verify.py`, `verify_strategies.py`, `integrate.py`, `decode.py`, `tower.py`) to canonical JSON repeatability standards, and (ii) `general_q_check.py` performs finite-field / Galois-ring ($\F_p, \F_4, \mathrm{GR}(4,2)$) exact RREF and Hensel tower linear algebra that Ergodis does not natively express. Future large-scale exhaustive searches (exact classical GHZ $v_3, v_4$, rank-5 optimizer uniqueness via slack-900 budget, rank-6 $[248, 270]$) will use native Ergodis first.
+- **Tracked checksum manifest:** `notes/C1444/SHA256SUMS` (17 entries; full hashes and byte counts in §2.3 below).
 
 ---
 
@@ -40,15 +43,38 @@ All 6 certificates in `notes/C1444/results/` regenerate deterministically under 
 | `code/integrate.py` | `results/integrate.json` | Constructive hyperplane integrator: 100 exact recoveries and 100 single-block corruption rejections for each $r \in \{3,4,5,6\}$ (`seed=20261210`). | Finite randomized checks supporting the analytic theorem of `rank5_report.pdf`. |
 | `code/decode.py` | `results/decode.json` | 954 threshold-correct line decodes ($56, 280, 324, 294$ for $r=3..6$; full-word decode at $r=5$) at $2e+s = d_{\min}-1$, plus exact half-distance midpoint ambiguity witnesses (`seed=144`). | Finite randomized trials supporting `report.tex` Thm 5. |
 | `code/tower.py` | `results/tower.json` | 16 complete nonlinear framed Hensel tower reconstructions mod $2^n$ across $(r,n)\in\{(3,5),(4,4),(5,3)\}$ at $2e+s = d_{\min}-1$ plus last-digit minimum-distance witnesses (`seed=20261210`). | Requires complete framed vector-valued residuals, not incidence support alone. |
-| `code/general_q_check.py` | `results/general_q_check.json` | General-$q$ dimensions ($q=2,3,4,5$), exact $\PG(2,3)$ & $\PG(2,5)$ plane minimum weights, exact $\dim H^1_{\mathrm{ext}}(\PG(3,\F_q)) = 1$ for $q=2,3,4$ with Witt-carry check, mod-$3^n$ distance witnesses ($d_{\min}=3,12$), and 10/10 mod-$3^4$ Hensel tower reconstructions on $\PG(2,3)$ at $2e+s=2<3$. | Exact linear algebra for listed $(q,r)$; analytic proofs for all $q$ in §4 below. |
+| `code/general_q_check.py` | `results/general_q_check.json` | General-$q$ dimensions ($q=2,3,4,5$), exact $\PG(2,3)$ & $\PG(2,5)$ plane minimum weights, exact $\dim H^1_{\mathrm{ext}}(\PG(3,\F_q)) = 1$ for $q=2,3,4$ with direct generator-rank + explicit matrix orthogonality $H_{\mathrm{ext}} \cdot (C_4^{(q)} \oplus \F_q \kappa^{(q)}) = 0$ and per-plane Witt-carry check, mod-$3^n$ distance witnesses ($d_{\min}=3,12$), and 10/10 mod-$3^4$ Hensel tower reconstructions on $\PG(2,3)$ at $2e+s=2<3$. | Exact linear algebra for listed $(q,r)$ with explicit matrix orthogonality cross-check; analytic proofs for all $q$ in §4 below. |
 
-### 2.2 Proof Spot-Check Notes on `report.tex`
+### 2.2 Proof Spot-Check & Upstream Scope Notes
 
 - **Theorem 1 (Two-way GHZ/line transfer):** Sound. Note an immediate sharpenable observation in §4: even the *exact* $r=2$ GHZ optimum $v_2 = 10/16$ already gives growth base $4\sqrt{10/16} = \sqrt{10} \approx 3.1623 > 3$, refuting asymptotic optimality of the $S_r$-symmetric integral construction without needing any heuristic rank-6 search.
 - **Theorem 2 (Finite-pattern transfer over local rings):** Sound. Because $C$ is simple (nonzero, pairwise nonproportional columns), all points $(C_i, x)$ ($i \in [m], x \in k^r$) are strictly distinct projectively in $\PG(d+r-1, k)$, and $[I_d; A]$ is injective for every $A \in k^{r \times d}$. Finiteness of $\mathcal{T}$ holds because $R, d, m$ are fixed.
 - **Lemma 3 (Uniform carry obstruction) & Theorem 4 (Arithmetic dichotomy):** Sound. Verified against full text of Reiher–Schoen (`arXiv:2308.10245` Thm 1.2): for $\varepsilon \in (0, 1/2)$, $|A'| \ge (1-\varepsilon) K^{-1/2} |A|$ and $|A' - A'| \le 2^{33}\varepsilon^{-9} K^4 |A'|$. Choosing $\varepsilon = 1/4$ gives explicit constant $c = 2^{51}$ in Lemma 3. Petridis's Plünnecke–Ruzsa inequality applied to $A = -S', B = S'$ with $|A + B| = |S' - S'| \le D|S'|$ yields $|(p+1)S'| \le D^{p+1}|S'|$. The local-ring non-zero-divisor check ($p(a-b)=0 \implies a \equiv b \pmod{\mathfrak{m}^r}$ since $R \setminus \mathfrak{m} = R^\times$ and $p \ne 0$) plus $p \in \mathfrak{m}$ makes distinct residue translates of $p\cdot S'$ disjoint, yielding $(|S'|/3)^2 \le |(p+1)S'| \le D^{p+1}|S'|$ and $\gamma_R(r) \le c_p q^{-r/(8p+9)}$.
 - **Theorems 5 & 6 (Local patch & nonlinear Hensel tower decoders):** Sound.
+- **Excluded upstream C++ files:** Upstream `ghz_search.cpp` and `search.cpp` are intentionally excluded from the deterministic repeatability bundle because the upstream README notes their heuristic search paths depend on C++ STL PRNG and floating-point implementation details; only the exact witness tables `data/ghz_r{3..6}.txt` are load-bearing and independently verified on all $4^r$ inputs by `code/verify_strategies.py`.
 - **Provenance boundary:** `background/rank5_report.pdf` is included only as a compiled PDF in the upstream zip; its LaTeX source and rank-4 boundary census scripts (`hyperplanes.py`, `hyperplane_bounds.cpp`, `independent_census.cpp`) are not yet ingested.
+
+### 2.3 Tracked Artifact Manifest (`notes/C1444/SHA256SUMS`)
+
+| Path (under `notes/C1444/`) | Bytes | SHA-256 |
+|---|---:|---|
+| `run_bundle.py` | 4591 | `ad5c8a07f470c4e4ae536011bb03b62336483bd0c76dc524a79b4628ad718d6c` |
+| `code/decode.py` | 7048 | `2db12427cf2e563f075f7dcfd122b1fcaf02e536e4fb1e90f7da6cef3e1b9864` |
+| `code/general_q_check.py` | 38927 | `b67c8793c464d2a2665e17462ab0903a6e1e879b3c4414bd43739566a02ae943` |
+| `code/integrate.py` | 3932 | `94d20eedbf05b9cb1f6a2b7b2eb23d66bf58d50f370dfdd342b1135d07592308` |
+| `code/tower.py` | 4091 | `4a529270bfe4314848d520fe763c479255a02a939836d5795588cb6eb6e89e9c` |
+| `code/verify.py` | 5780 | `d793531fe03a5bffecc4075299dbf807e6aa9b232623cf041100c8fe8ed67d62` |
+| `code/verify_strategies.py` | 1829 | `bbed33b0e526ce3d690c8020a03c74e3a290a2067269da9e104a0fa13dc00de9` |
+| `data/ghz_r3.txt` | 190 | `94786237647d4007b010c1e04ed0b7c58e8b46a3bb0ec9548dd226114f24fb93` |
+| `data/ghz_r4.txt` | 606 | `8ade2822ad2b13455ae50801565025df921cbd77eeb40ffa966386fd3d6fa1e7` |
+| `data/ghz_r5.txt` | 5518 | `55abaf51b339d3763646d9154191f57daad0ba331c64fe76e55cd4bc361d5e61` |
+| `data/ghz_r6.txt` | 39057 | `bcbfbb8e6d7195164ff517ad3a78b3275a2244808a8357898c6a67a90d28c1e6` |
+| `results/decode.json` | 1202 | `9915aebaeb4d770add4297eeb91d7af4ec05c465040774449c89c4792e557d32` |
+| `results/general_q_check.json` | 3786 | `84e7b519dc34b42d30e160af913a195f29719295c8ad8e1d5e13b3dc6d2b7b0e` |
+| `results/ghz_witnesses.json` | 6089 | `2b4405558e0f44d2fb99aa9b89ff122f4c4028e622bf47169e2c7c9161d48eea` |
+| `results/integrate.json` | 486 | `f770a6e40131b47cd7dd211104a20ac3af9d652e12e005c7eadc6f9f5859eeff` |
+| `results/tower.json` | 622 | `e673e6156240992887a7536a1c46b65331f242c49fbd09284f10c486a43a51ad` |
+| `results/verify.json` | 2883 | `d2dd3005365ab991d8861406869be8687808682fdfd28378de26ca6f59a8610d` |
 
 ---
 

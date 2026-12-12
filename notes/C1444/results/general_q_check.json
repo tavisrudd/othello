@@ -71,11 +71,13 @@
     {
       "H1_ext_dim": 1,
       "dim_C": 30,
+      "dim_C_plus_kappa": 31,
       "dim_E": 70,
       "exterior_checks_rank": 39,
       "full_dual_dim": 40,
       "kappa_exterior_verified_planes": 15,
       "ker_ext_dim": 31,
+      "orthogonality_verified_H_ext_vs_C_and_kappa": true,
       "q": 2,
       "r": 4,
       "ring": "Z/4"
@@ -83,11 +85,13 @@
     {
       "H1_ext_dim": 1,
       "dim_C": 105,
+      "dim_C_plus_kappa": 106,
       "dim_E": 520,
       "exterior_checks_rank": 414,
       "full_dual_dim": 415,
       "kappa_exterior_verified_planes": 40,
       "ker_ext_dim": 106,
+      "orthogonality_verified_H_ext_vs_C_and_kappa": true,
       "q": 3,
       "r": 4,
       "ring": "Z/9"
@@ -95,11 +99,13 @@
     {
       "H1_ext_dim": 1,
       "dim_C": 240,
+      "dim_C_plus_kappa": 241,
       "dim_E": 2142,
       "exterior_checks_rank": 1901,
       "full_dual_dim": 1902,
       "kappa_exterior_verified_planes": 85,
       "ker_ext_dim": 241,
+      "orthogonality_verified_H_ext_vs_C_and_kappa": true,
       "q": 4,
       "r": 4,
       "ring": "GR(4,2)=W_2(F_4)"
