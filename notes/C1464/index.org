@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1464
+:LANE:     build-sys
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a follow-up for later after sunset-monodromy v0.1.0. Avoid DOI copy/paste and investigate enabling Zenodo archiving before the first GitHub release.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26b6c-ce7c-7153-a73a-b13981c3133c
+:ADDED: [2026-12-12 Sat 11:03]
+:END:
+#+title: C1464 — Look up Zenodo DOIs by GitHub repository and support repository sync and release archiving
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26b6c-ce7c-7153-a73a-b13843ee5961
+:ADDED: [2026-12-12 Sat 11:03]
+:END:
+
+Deferred by Tavis. Make a GitHub owner/repository sufficient to recover the all-versions DOI and immutable first release after publication. Separately investigate the pre-release steps of refreshing Zenodo's repository list and enabling automatic release archiving for a named repository.
+
+Public lookup tested 2026-12-12 without credentials. GET https://zenodo.org/api/records with the following q parameter (URL encode it once).
+
+#+begin_example
+metadata.related_identifiers.identifier:https\:\/\/github.com\/tavisrudd\/sunset-monodromy\/*
+#+end_example
+
+Validate the exact GitHub owner/repository and tagged tree in metadata.related_identifiers, the release archive and expected authorship. A title or mere citation is insufficient. Follow links.versions with size=25 through all pages. Use conceptdoi for the citation, and the first release's DOI and publication_date for the immutable original line. Never infer IDs by arithmetic. Two verified regression cases from the public API follow.
+
+- tavisrudd/sunset-monodromy, concept 10.5281/zenodo.25133022, v0.1.0 10.5281/zenodo.25133023 on 2026-12-12.
+- tavisrudd/sunset-order, concept 10.5281/zenodo.25128649, v0.1.0 10.5281/zenodo.25128650, v0.2.0 10.5281/zenodo.25130889. Three releases at lookup time.
+
+[[https://help.zenodo.org/docs/vcs/enable-repository/][Zenodo workflow]] and [[https://github.com/zenodo/zenodo-rdm/blob/7f80f79f2698d26c7399891edf90b93142b1a6b3/invenio.cfg#L1035][provider config]]. The [[https://github.com/inveniosoftware/invenio-vcs/blob/3645261f33b12dd2ab573bfc39f9c8b4b5e37838/invenio_vcs/views/vcs.py#L157-L210][Invenio VCS handlers]] use POST /api/user/vcs/github/repositories/sync and POST /api/user/vcs/github/repositories/{repository_id}/enable. These require login and a connected provider. The [[https://github.com/inveniosoftware/invenio-vcs/blob/3645261f33b12dd2ab573bfc39f9c8b4b5e37838/invenio_vcs/assets/semantic-ui/js/invenio_vcs/index.js#L195-L205][UI]] takes the ID from its repository entry. Verify the ID mapping, authentication support and current hosted behavior before relying on this. Token support unconfirmed. No account changes or authenticated tests performed.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26b6c-ce7c-7153-a73a-b137ec29212e
+:ADDED: [2026-12-12 Sat 11:03]
+:END:
+
+Scope for later work is notes/C1464/, a focused helper and tests under papers/scripts/, and notes/export-and-mirror-conventions.md. Follow that guide before any mirror work. Default to read-only. Do not store or log credentials. Actual account changes need explicit authorization for the named repository. GitHub releases, pushes and DOI publication remain Tavis's.
+
+* TODO Look up Zenodo DOIs by GitHub repository and support repository sync and release archiving
+:PROPERTIES:
+:ID: org:01a26b6c-ce7c-7153-a73a-b136f7cb3299
+:ADDED: [2026-12-12 Sat 11:03]
+:END:
+
+1. Deliver read-only lookup with fixtures for both cases, paging, conflicting concepts, false prefix matches and a release still awaiting indexing. Report missing or ambiguous data instead of guessing. Demonstrate the correct badge, original-release line and shared companion metadata.
+2. Establish whether a supported account API can sync and enable a single explicitly selected repository before the first release. Keep sync separate from enablement. Test idempotence, missing privileges and reauthorization with mocks. Never auto-enable every new repository.
+3. If a supported authenticated workflow is unavailable, keep public lookup usable on its own and document the manual Sync now and toggle steps. Record the evidence and remaining gap here.
