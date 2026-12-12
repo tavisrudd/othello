@@ -29,3 +29,23 @@ the private extension and secondary ring puzzle.
 
 Cover plus seven plates. Give actual examples throughout where schematic
 incidence suffices. Exact counts, no private claims or electronic edition.
+
+* Author direction and abstract coverage
+
+Tavis requires the primary companion to tell the whole paper's story.
+Include the ring headline directly and also give it a secondary visual proof.
+The exclusion of the puzzle above concerns the main narrative, not this
+additional approved supplement.
+
+| Abstract claim | Source | Main guide |
+| Symplectic gluings and two ordinary adjacency rules | §1.1–2 | 1 |
+| Ring dictionary in rank at least two | §1.3 | 1 |
+| Compatible translations with linear defects exactly at the full count | Theorem 1.1 and Proposition 1.4 | 2–5 |
+| Restricted test exactly for q greater than two | §2.5–6 | 6 |
+| Two odd types and split plus projective orbits in even characteristic | Theorems 1.3 and 3.2 | 7 |
+| Ring separation for rank at least two | Corollary 3.1 and Lemma 5.3 | 7 |
+
+Secondary cover and five plates. Work in rank two over the binary field.
+Build both graphs X, recognize fibres, constrain isomorphisms to changes
+of origin, take the defect on three coordinates and sum line bits over
+the Fano plane. The last step proves the carry cannot be absorbed.

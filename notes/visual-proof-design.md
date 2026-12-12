@@ -7,11 +7,14 @@ at the figure. The pages together should explain why the argument works.
 
 ## Before drawing
 
-- [ ] Center the guide on the paper's headline theorem or the main results
-  of the covered manuscript. Identify the statement by label. The cover
-  question, central diagram and last plate should all serve that result.
-  Use a small example to illuminate the main proof. Reserve a guide about
-  a secondary result for an explicitly requested supplement.
+- [ ] The main guide tells the story of the whole paper. Read the current
+  abstract and introduction first. List **every abstract headline** in the
+  private plan and map each one to its theorem or passage and to the plate
+  where the reader learns the result, including its range and exceptions.
+  Build the sequence around the paper's question, decisive idea and answer.
+  Use examples to illuminate that argument. An interesting visual subset
+  can have a separate, clearly labelled secondary guide. It never counts
+  toward the main guide's coverage.
 - [ ] Pin the public source revision. Read the paper's private editorial brief.
   Write down the primary reader, their question, the one inference worth
   remembering and the strongest conclusion the guide may draw.
@@ -302,6 +305,11 @@ reader's place and make the starting state recoverable.
 
 ## Sign-off
 
+- [ ] **Headline coverage.** Compare the final main guide alone with the
+  current abstract, claim by claim. Can the reader retell the paper's
+  argument and state each headline with the right hypotheses? Restore
+  missing results, even when their proofs are less pictorial. Mark where
+  the guide uses a result proved in the manuscript. Repeat after revisions.
 - [ ] **Mathematics.** Check each figure, formula, caption and conclusion
   against the pinned passage. Recheck signs, exceptional cases, counts,
   normalizations, arrows and legend against the drawing itself. For restyles,
