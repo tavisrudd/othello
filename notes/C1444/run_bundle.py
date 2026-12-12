@@ -12,6 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "code"))
 
+import collapse_allq  # noqa: E402  (needs python-flint; see report replay command)
 import decode  # noqa: E402
 import general_q_check  # noqa: E402
 import integrate  # noqa: E402
@@ -27,6 +28,7 @@ TRACKED_INPUTS = [
     "code/decode.py",
     "code/tower.py",
     "code/general_q_check.py",
+    "code/collapse_allq.py",
     "data/ghz_r3.txt",
     "data/ghz_r4.txt",
     "data/ghz_r5.txt",
@@ -40,6 +42,7 @@ RESULT_FILES = [
     "decode.json",
     "tower.json",
     "general_q_check.json",
+    "collapse_allq.json",
 ]
 
 
@@ -59,6 +62,7 @@ def generate_all() -> dict[str, bytes]:
         "decode.json": canonical_json(decode.compute()),
         "tower.json": canonical_json(tower.compute()),
         "general_q_check.json": canonical_json(general_q_check.compute()),
+        "collapse_allq.json": canonical_json(collapse_allq.compute()),
     }
 
 

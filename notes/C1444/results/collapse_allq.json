@@ -1,0 +1,372 @@
+{
+  "direct_h1_ext": [
+    {
+      "H1_ext_dim": 1,
+      "dim_C": 30,
+      "dim_C_formula": 30,
+      "dim_E": 70,
+      "exterior_checks_rank": 39,
+      "q": 2,
+      "r": 4
+    },
+    {
+      "H1_ext_dim": 1,
+      "dim_C": 105,
+      "dim_C_formula": 105,
+      "dim_E": 520,
+      "exterior_checks_rank": 414,
+      "q": 3,
+      "r": 4
+    },
+    {
+      "H1_ext_dim": 1,
+      "dim_C": 240,
+      "dim_C_formula": 240,
+      "dim_E": 2142,
+      "exterior_checks_rank": 1901,
+      "q": 4,
+      "r": 4
+    },
+    {
+      "H1_ext_dim": 1,
+      "dim_C": 100,
+      "dim_C_formula": 100,
+      "dim_E": 465,
+      "exterior_checks_rank": 364,
+      "q": 2,
+      "r": 5
+    },
+    {
+      "H1_ext_dim": 1,
+      "dim_C": 280,
+      "dim_C_formula": 280,
+      "dim_E": 2604,
+      "exterior_checks_rank": 2323,
+      "q": 2,
+      "r": 6
+    }
+  ],
+  "dual_min_weight_r4": [
+    {
+      "dim_C_perp": 40,
+      "dual_dim_per_quadrilateral": [
+        1
+      ],
+      "min_dual_block_weight": 4,
+      "planar_quadrilaterals": 105,
+      "q": 2,
+      "quadrilateral_span_rank": 39,
+      "quadrilateral_words_exterior_only": true,
+      "r": 4
+    },
+    {
+      "dim_C_perp": 415,
+      "dual_dim_per_quadrilateral": [
+        1
+      ],
+      "min_dual_block_weight": 4,
+      "planar_quadrilaterals": 9360,
+      "q": 3,
+      "quadrilateral_span_rank": 414,
+      "quadrilateral_words_exterior_only": true,
+      "r": 4
+    }
+  ],
+  "integrator": [
+    {
+      "corruptions_rejected": 20,
+      "exact_recoveries": 20,
+      "q": 2,
+      "r": 4,
+      "trials": 20
+    },
+    {
+      "corruptions_rejected": 20,
+      "exact_recoveries": 20,
+      "q": 3,
+      "r": 4,
+      "trials": 20
+    },
+    {
+      "corruptions_rejected": 10,
+      "exact_recoveries": 10,
+      "q": 4,
+      "r": 4,
+      "trials": 10
+    },
+    {
+      "corruptions_rejected": 5,
+      "exact_recoveries": 5,
+      "q": 5,
+      "r": 4,
+      "trials": 5
+    },
+    {
+      "corruptions_rejected": 10,
+      "exact_recoveries": 10,
+      "q": 2,
+      "r": 5,
+      "trials": 10
+    },
+    {
+      "corruptions_rejected": 5,
+      "exact_recoveries": 5,
+      "q": 3,
+      "r": 5,
+      "trials": 5
+    },
+    {
+      "corruptions_rejected": 2,
+      "exact_recoveries": 2,
+      "q": 4,
+      "r": 5,
+      "trials": 2
+    }
+  ],
+  "lemma_p": [
+    {
+      "codim_C3": 1,
+      "codim_formula": 1,
+      "dim_C3": 6,
+      "dim_E3": 7,
+      "dim_invariants_E3_mod_C3": 1,
+      "generator_maps_preserve_C_and_kappa_class": true,
+      "generators": [
+        "3-cycle",
+        "diag(w,1,1)",
+        "transposition",
+        "transvection"
+      ],
+      "k": 1,
+      "kappa_outside_C3": true,
+      "modulus": null,
+      "p": 2,
+      "q": 2,
+      "subgroup_invariant_dims": {
+        "identity": 1,
+        "monomial": 1,
+        "transvection_only": 1
+      }
+    },
+    {
+      "codim_C3": 8,
+      "codim_formula": 8,
+      "dim_C3": 18,
+      "dim_E3": 26,
+      "dim_invariants_E3_mod_C3": 1,
+      "generator_maps_preserve_C_and_kappa_class": true,
+      "generators": [
+        "3-cycle",
+        "diag(w,1,1)",
+        "transposition",
+        "transvection"
+      ],
+      "k": 1,
+      "kappa_outside_C3": true,
+      "modulus": null,
+      "p": 3,
+      "q": 3,
+      "subgroup_invariant_dims": {
+        "identity": 8,
+        "monomial": 1,
+        "transvection_only": 4
+      }
+    },
+    {
+      "codim_C3": 29,
+      "codim_formula": 29,
+      "dim_C3": 34,
+      "dim_E3": 63,
+      "dim_invariants_E3_mod_C3": 1,
+      "generator_maps_preserve_C_and_kappa_class": true,
+      "generators": [
+        "3-cycle",
+        "diag(w,1,1)",
+        "transposition",
+        "transvection"
+      ],
+      "k": 2,
+      "kappa_outside_C3": true,
+      "modulus": [
+        1,
+        1,
+        1
+      ],
+      "p": 2,
+      "q": 4,
+      "subgroup_invariant_dims": {
+        "identity": 29,
+        "monomial": 1,
+        "transvection_only": 17
+      }
+    },
+    {
+      "codim_C3": 70,
+      "codim_formula": 70,
+      "dim_C3": 54,
+      "dim_E3": 124,
+      "dim_invariants_E3_mod_C3": 1,
+      "generator_maps_preserve_C_and_kappa_class": true,
+      "generators": [
+        "3-cycle",
+        "diag(w,1,1)",
+        "transposition",
+        "transvection"
+      ],
+      "k": 1,
+      "kappa_outside_C3": true,
+      "modulus": null,
+      "p": 5,
+      "q": 5,
+      "subgroup_invariant_dims": {
+        "identity": 70,
+        "monomial": 1,
+        "transvection_only": 16
+      }
+    },
+    {
+      "codim_C3": 236,
+      "codim_formula": 236,
+      "dim_C3": 106,
+      "dim_E3": 342,
+      "dim_invariants_E3_mod_C3": 1,
+      "generator_maps_preserve_C_and_kappa_class": true,
+      "generators": [
+        "3-cycle",
+        "diag(w,1,1)",
+        "transposition",
+        "transvection"
+      ],
+      "k": 1,
+      "kappa_outside_C3": true,
+      "modulus": null,
+      "p": 7,
+      "q": 7,
+      "subgroup_invariant_dims": {
+        "identity": 236,
+        "monomial": 1,
+        "transvection_only": 36
+      }
+    },
+    {
+      "codim_C3": 373,
+      "codim_formula": 373,
+      "dim_C3": 138,
+      "dim_E3": 511,
+      "dim_invariants_E3_mod_C3": 1,
+      "generator_maps_preserve_C_and_kappa_class": true,
+      "generators": [
+        "3-cycle",
+        "diag(w,1,1)",
+        "transposition",
+        "transvection"
+      ],
+      "k": 3,
+      "kappa_outside_C3": true,
+      "modulus": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "p": 2,
+      "q": 8,
+      "subgroup_invariant_dims": {
+        "identity": 373,
+        "monomial": 2,
+        "transvection_only": 193
+      }
+    },
+    {
+      "codim_C3": 554,
+      "codim_formula": 554,
+      "dim_C3": 174,
+      "dim_E3": 728,
+      "dim_invariants_E3_mod_C3": 1,
+      "generator_maps_preserve_C_and_kappa_class": true,
+      "generators": [
+        "3-cycle",
+        "diag(w,1,1)",
+        "transposition",
+        "transvection"
+      ],
+      "k": 2,
+      "kappa_outside_C3": true,
+      "modulus": [
+        1,
+        0,
+        1
+      ],
+      "p": 3,
+      "q": 9,
+      "subgroup_invariant_dims": {
+        "identity": 554,
+        "monomial": 2,
+        "transvection_only": 190
+      }
+    },
+    {
+      "codim_C3": 1072,
+      "codim_formula": 1072,
+      "dim_C3": 258,
+      "dim_E3": 1330,
+      "dim_invariants_E3_mod_C3": 1,
+      "generator_maps_preserve_C_and_kappa_class": true,
+      "generators": [
+        "3-cycle",
+        "diag(w,1,1)",
+        "transposition",
+        "transvection"
+      ],
+      "k": 1,
+      "kappa_outside_C3": true,
+      "modulus": null,
+      "p": 11,
+      "q": 11,
+      "subgroup_invariant_dims": {
+        "identity": 1072,
+        "monomial": 2,
+        "transvection_only": 100
+      }
+    },
+    {
+      "codim_C3": 1838,
+      "codim_formula": 1838,
+      "dim_C3": 358,
+      "dim_E3": 2196,
+      "dim_invariants_E3_mod_C3": 1,
+      "generator_maps_preserve_C_and_kappa_class": true,
+      "generators": [
+        "3-cycle",
+        "diag(w,1,1)",
+        "transposition",
+        "transvection"
+      ],
+      "k": 1,
+      "kappa_outside_C3": true,
+      "modulus": null,
+      "p": 13,
+      "q": 13,
+      "subgroup_invariant_dims": {
+        "identity": 1838,
+        "monomial": 2,
+        "transvection_only": 144
+      }
+    }
+  ],
+  "projected_h1_ext": [
+    {
+      "H1_ext_dim": 1,
+      "checks_annihilate_C_and_kappa": true,
+      "dim_C_formula_plus_1": 461,
+      "dim_C_plus_kappa": 461,
+      "dim_E": 7260,
+      "exterior_check_rows": 38720,
+      "projected_rank_lower_bound": 6799,
+      "q": 3,
+      "r": 5
+    }
+  ],
+  "schema": "c1444-collapse-allq-v1",
+  "seed": 20261211
+}

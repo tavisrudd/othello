@@ -4,7 +4,11 @@
 - **Lane:** `gem-mining`
 - **Card:** `notes/C1444/index.org`
 - **Upstream source:** `~/Downloads/deformation_ceiling_research_packet.zip` (SHA-256 `adc4b95553eb19288478b84a507faa6803e2fd36e85db06addd8b6ede5b2b89f`; 21/21 internal `SHA256SUMS` verified independently)
-- **Replay command (from repo root, NixOS stdlib Python 3.13.18, zero third-party deps):**
+- **Replay command (from repo root; since §6, `code/collapse_allq.py` needs python-flint 0.9.0 (FLINT, LGPL), run through uv):**
+  ```sh
+  uv run --no-project --with python-flint==0.9.0 python notes/C1444/run_bundle.py --check
+  ```
+- **Pre-§6 replay (stdlib only; valid for the first six certificates):**
   ```sh
   nix shell nixpkgs#python3 -c python3 notes/C1444/run_bundle.py --check
   # or directly when Python 3 is on PATH (/home/tavis/.nix-profile/bin/python3):
@@ -15,18 +19,19 @@
   python3 notes/C1444/run_bundle.py --write
   ```
 - **Ergodis-first rationale (`AGENTS.md`):** Stdlib Python is used here because (i) this task adapts the upstream stdlib Python packet scripts (`verify.py`, `verify_strategies.py`, `integrate.py`, `decode.py`, `tower.py`) to canonical JSON repeatability standards, and (ii) `general_q_check.py` performs finite-field / Galois-ring ($\F_p, \F_4, \mathrm{GR}(4,2)$) exact RREF and Hensel tower linear algebra that Ergodis does not natively express. Future large-scale exhaustive searches (exact classical GHZ $v_3, v_4$, rank-5 optimizer uniqueness via slack-900 budget, rank-6 $[248, 270]$) will use native Ergodis first.
-- **Tracked checksum manifest:** `notes/C1444/SHA256SUMS` (17 entries; full hashes and byte counts in §2.3 below).
+- **Tracked checksum manifest:** `notes/C1444/SHA256SUMS` (full hashes and byte counts in §2.3 below).
 
 ---
 
 ## 1. Executive Summary
 
-Three high-EV moves were executed on `C1444`:
+Three high-EV moves were executed on `C1444` in the first session, followed by the Rank 1 push in the second:
 
 1. **Move 1 (Repeatability Ingestion & Proof Audit):** Adapted all 5 upstream stdlib Python scripts (`verify.py`, `verify_strategies.py`, `integrate.py`, `decode.py`, `tower.py`) plus the 4 upstream GHZ witness tables (`ghz_r3.txt`..`ghz_r6.txt`, SHA-256 identical to upstream) into a side-effect-free, canonical-JSON bundle under `notes/C1444/` gated by `run_bundle.py --check`. Spot-checked all 6 theorems of `report.tex` line by line: all 6 proofs are sound.
    - **Key finding from full-text comparison against BKM (`arXiv:2211.13741`):** `report.tex` Lemma 3 achieves $\mathrm{val}(\mathrm{GHZ}^{\otimes r}) \le c \cdot 2^{-r/25}$ in 10 lines via a single Cauchy–Schwarz step on $S = A \cup B \cup C$, Reiher–Schoen BSG (`arXiv:2308.10245` Thm 1.2, explicit constant $2^{33}\varepsilon^{-9}$), Petridis Plünnecke–Ruzsa, and the disjoint-translate trick $S' + p\cdot S' \subseteq (p+1)S'$. By contrast, BKM's FOCS 2023 proof pays two Cauchy–Schwarz steps plus Gowers's Freiman-8 homomorphism lemma to obtain $2^{-r/1028 + O(1)}$. Thus Lemma 3 is a **41× explicit exponent improvement over BKM** ($1/25$ vs $1/1028$) while simultaneously generalizing uniformly to every finite commutative local ring $(R, \mathfrak{m}, \F_q)$ with $p \ne 0$, independent of $|R|$ and ramification index.
 2. **Move 2 (Literature & Priority Audit):** Verified every citation in `report.tex` (including all three 2026 arXiv preprints: `arXiv:2610.30455`, `arXiv:2608.16439`, `arXiv:2603.08016`) and cached 5 load-bearing PDFs in `/tmp/persistent/tavis/lit-search/`. **2 sources were read at full text** (`arXiv:2211.13741`, `arXiv:2308.10245`), **3 at partial text** (`arXiv:2304.01608`, `arXiv:2610.30455`, `arXiv:2603.08016`), and **4 at abstract/metadata level**. No pre-emption was located for the two-way projective-lifting $\leftrightarrow$ parallel-repetition transfer, the uniform local-ring dichotomy, the 4-line + 1-arithmetic-bit dual presentation, the rank-5 extremum $P_5 = 100$, or the full-threshold local/tower decoders. MathSciNet is explicitly recorded as **NOT COVERED**.
 3. **Move 3 (All-$q$ Extension — Analytic Theorems + Exact Certificates for $q = 2, 3, 4, 5$):** Generalized the deformation-code distance, local patch decoder, and all-order Hensel tower decoder from binary $\PG(r-1, 2)$ over $\Z/2^n$ to **every finite field $\F_q$ and every Witt tower $W_n(\F_q)$** (in particular $\Z/p^n$), with complete self-contained analytic proofs (Lemmas A–B and Theorems G1–G2 below). Furthermore, exact linear-algebra computation uncovered a striking **Desarguesian cohomology collapse**: although on a single plane $\PG(2, \F_q)$ the internal codimension is $(q-2)(q^2-2) + 1$ ($1, 8, 29, 70$ for $q = 2, 3, 4, 5$), in $\PG(3, \F_q)$ the exterior plane checks alone have rank $\dim E_4^{(q)} - \dim C_4^{(q)} - 1$ for every tested $q \in \{2, 3, 4\}$ (including the non-prime Galois ring $\mathrm{GR}(4,2) = W_2(\F_4)$!), collapsing $\dim_{\F_q} H^1_{\mathrm{ext}}(\PG(3, \F_q)) = 1$, spanned by the Witt-vector carry cocycle $\kappa^{(q)}$.
+4. **Rank 1 (second session, §6):** proved the all-$q$ hyperplane step and the reduction of the $r=4$ base to Lemma P (a $\GL_3$-invariance statement on $\PG(2,q)$). Lemma P is certified for $q \in \{2,3,4,5,7,8,9,11,13\}$, which gives $\dim H^1_{\mathrm{ext}} = 1$ for all $r \ge 4$ at those $q$. Also delivered: an all-$q$ constructive integrator, and the minimum dual weight $4$ (quadrilaterals) for all $q$.
 
 ---
 
@@ -58,7 +63,7 @@ All 6 certificates in `notes/C1444/results/` regenerate deterministically under 
 
 | Path (under `notes/C1444/`) | Bytes | SHA-256 |
 |---|---:|---|
-| `run_bundle.py` | 4591 | `ad5c8a07f470c4e4ae536011bb03b62336483bd0c76dc524a79b4628ad718d6c` |
+| `code/collapse_allq.py` | 39613 | `42a75839db0e4e22c0dc0839c2958d72eaeb00704ab11b4b001e38f728d877ef` |
 | `code/decode.py` | 7048 | `2db12427cf2e563f075f7dcfd122b1fcaf02e536e4fb1e90f7da6cef3e1b9864` |
 | `code/general_q_check.py` | 38927 | `b67c8793c464d2a2665e17462ab0903a6e1e879b3c4414bd43739566a02ae943` |
 | `code/integrate.py` | 3932 | `94d20eedbf05b9cb1f6a2b7b2eb23d66bf58d50f370dfdd342b1135d07592308` |
@@ -69,12 +74,14 @@ All 6 certificates in `notes/C1444/results/` regenerate deterministically under 
 | `data/ghz_r4.txt` | 606 | `8ade2822ad2b13455ae50801565025df921cbd77eeb40ffa966386fd3d6fa1e7` |
 | `data/ghz_r5.txt` | 5518 | `55abaf51b339d3763646d9154191f57daad0ba331c64fe76e55cd4bc361d5e61` |
 | `data/ghz_r6.txt` | 39057 | `bcbfbb8e6d7195164ff517ad3a78b3275a2244808a8357898c6a67a90d28c1e6` |
+| `results/collapse_allq.json` | 7682 | `23ad5648cd6fe71e68df99d9cc6ac84ccf24f9552f7445fbd463c05732961eec` |
 | `results/decode.json` | 1202 | `9915aebaeb4d770add4297eeb91d7af4ec05c465040774449c89c4792e557d32` |
 | `results/general_q_check.json` | 3786 | `84e7b519dc34b42d30e160af913a195f29719295c8ad8e1d5e13b3dc6d2b7b0e` |
 | `results/ghz_witnesses.json` | 6089 | `2b4405558e0f44d2fb99aa9b89ff122f4c4028e622bf47169e2c7c9161d48eea` |
 | `results/integrate.json` | 486 | `f770a6e40131b47cd7dd211104a20ac3af9d652e12e005c7eadc6f9f5859eeff` |
 | `results/tower.json` | 622 | `e673e6156240992887a7536a1c46b65331f242c49fbd09284f10c486a43a51ad` |
 | `results/verify.json` | 2883 | `d2dd3005365ab991d8861406869be8687808682fdfd28378de26ca6f59a8610d` |
+| `run_bundle.py` | 4801 | `df8229cf4b4e4e089ffc14b2fb901e6e05e574d5e60e5a70ccc0b74ac235dcf6` |
 
 ---
 
@@ -169,8 +176,117 @@ Moreover, the inclusion $\kappa^{(q)} \in \ker(\text{exterior plane checks})$ ho
 | Mystery / Open Feature | Status after `ej`+`tt` pass | Evidence gap / next owning move |
 |---|---|---|
 | **M1. Lemma 3 vs BKM exponent** ($1/25$ vs $1/1028$) | **Settled** — verified against full text of `arXiv:2211.13741` and `arXiv:2308.10245` Thm 1.2 (explicit constant $c = 2^{51}$ at $\varepsilon = 1/4$). | Check whether a direct 3-set Plünnecke/BSG refinement improves $1/(8p+9)$ further, and run 3-service citation-graph closure on BKM before claiming the best explicit GHZ exponent in print. |
-| **M2. All-$q$ exterior-check cohomology collapse** ($H^1_{\mathrm{ext}}(\PG(r-1,\F_q)) = \F_q \cdot \kappa^{(q)}$ for $r \ge 4$) | **Discovered & certified** for $q = 2, 3, 4$ at $r = 4$; $\kappa^{(q)} \in \ker(\text{ext})$ proved for all $q, r$; conceptual link to Desargues + $H^2_{\mathrm{AQ}}(\F_q, \F_q) \cong \F_q$ identified. | **Open proof target:** write an elementary all-$q$, all-$r \ge 4$ proof (Desargues $r=4$ base case + hyperplane induction for $r \ge 5$, extending the all-$q$ scalar integration lemma). |
-| **M3. Minimum dual block supports of $(C_4^{(q)})^\perp$ for $q \ge 3$** | **Open** — for $q=2$ they are 4-line Pasch quadrilaterals spanning the exterior dual; the exact minimum block weight and geometry for $q \ge 3$ is not yet computed. | Small exact computation on $\PG(2,3)$ exterior dual ($16$-dim nullspace on 13 lines) to find minimum dual block weight and geometric characterization. |
+| **M2. All-$q$ exterior-check cohomology collapse** ($H^1_{\mathrm{ext}} = \F_q\kappa^{(q)}$, $r \ge 4$) | **Settled for $q \in \{2,3,4,5,7,8,9,11,13\}$ and all $r \ge 4$ (§6). The all-$q$ case is reduced to Lemma P**, via Lemma S, Theorem H (hyperplane step) and Theorem B (perspectivity reduction). There are direct cross-checks at $(3,5)$, $(2,5)$ and $(2,6)$. | **Open:** an analytic Lemma P for all $q$, i.e. $(E_3/C_3)^{\GL_3(\F_q)} = \F_q[\kappa_3]$, inside the $(q-1)$-dimensional Singer space $E^S$. **Lead:** $[\kappa]$ is the infinitesimal shadow of the nonsplit extension $\GL_3(W_2(\F_q)) \to \GL_3(\F_q)$, so Lemma P should follow from the known $H^1$/$H^2$ of $\GL_3(q)$ with adjoint and natural coefficients (literature check needed: Sah; Cline–Parshall–Scott).
+| **M3. Minimum dual block supports of $(C_4^{(q)})^\perp$** | **Settled.** The minimum block weight is $4$ for every $q$. Weight-$4$ supports are exactly the planar quadrilaterals, and each carries exactly a $1$-dimensional space of exterior scalar words (analytic, §6.6). For $q = 2, 3$, all weight-$4$ words are exterior and span the exterior-check hyperplane of $C_4^\perp$ (rank $414/415$ at $q = 3$). | For $q \ge 4$, it is computed only that quadrilateral words exist. Whether they span all exterior checks, which would extend the "4-line + 1 arithmetic check" presentation to all $q$, is unchecked. That span is the scalar plane statement $(\operatorname{im}\delta_0)^\perp = \langle\text{quadrilaterals}\rangle$ on $\PG(2,q)$.
 | **M4. Dimension-independent coboundary expansion of $V/\langle x\rangle \to V/L$** | **Boundary pinned** — full-text/intro check of Dikstein–Dinur (`arXiv:2304.01608`) confirms it treats only constant coefficient groups $\Gamma$; our near-codeword bound extends to all $q$ (Thm G1(3)). | **Open proof target:** test whether Dikstein–Dinur color-restriction + short cones adapts to the tangent-quotient sheaf $V/\langle x\rangle \to V/L$ (mod $\F_q \kappa^{(q)}$). |
 | **M5. Exact classical GHZ values $v_3, v_4$ and rank-5/6 lifting optima** | **Open** — `verify.py` certifies $v_1=3/4, v_2=10/16$; $r=3..6$ are lower witnesses only; note $v_2 = 10/16$ already beats the symmetric base-3 ceiling ($\sqrt{10} > 3$). | Candidate Ergodis exact search targets: exact $v_3(\mathrm{GHZ})$, rank-5 optimizer uniqueness (slack-900 budget), rank-6 interval $[248, 270]$. |
 | **M6. Missing source/code of `background/rank5_report.pdf`** | **Open provenance boundary** — PDF only in upstream zip. | Locate/ingest preceding rank-5 packet zip if available, or re-derive the rank-4 $2^{30}$ boundary census independently under `C1444`. |
+| **M7. Monomial threshold in Lemma P** | **Open (new).** The monomial subgroup $T \rtimes S_3$ alone already forces the invariants down to $1$ dimension for $q \le 7$, but leaves $2$ for $q \in \{8,9,11,13\}$. Transvection-only invariant dimensions are irregular ($193$, $190$ for $q = 8, 9$ versus $100$, $144$ for $q = 11, 13$). | The extra monomial-invariant class for $q \ge 8$ is unidentified. Next move: compute it explicitly and test whether it is a Frobenius-twisted or cubic-character class. This would also say which minimal subgroup an analytic proof of Lemma P must use. |
+| **M8. $\kappa_3 \notin C_3$ for all $q$** | **Certified per $q$** for the nine listed values; this is needed for the direct sum. | An analytic proof is sketched only: a von Staudt chain $1+1+\dots+1$ ($p$ terms) on a lifted frame forces the lifted point $(1:p:0) \neq (1:0:0)$ over $W_2$. Write it out in full. |
+
+---
+
+## 6. Rank 1 — The All-$q$ Collapse: Hyperplane Induction, Perspectivity Reduction, Lemma P
+
+*Added 2026-12-11 (second session; Claude Opus 5.5).* The earlier session ended without completing this rank. This section is the work done on it.
+
+**Summary.** For every prime power $q$ and every $r \ge 4$, $\ker(\mathrm{ext}_r) = C_r^{(q)} \oplus \F_q\kappa^{(q)}$ is reduced, by analytic arguments, to one finite statement about the plane $\PG(2,q)$. This is **Lemma P**: the $\GL_3(\F_q)$-invariants of $E_3/C_3$ are exactly $\F_q[\kappa_3]$. Lemma P is certified by exact rank computation for $q \in \{2,3,4,5,7,8,9,11,13\}$, so the collapse theorem holds for those $q$ and every $r \ge 4$. An analytic proof of Lemma P for all $q$ remains the single open step.
+
+### 6.1 Notation
+
+For a $2$-space $L$ and an $\F_q$-space $M$, let $Q(L;M) = \mathrm{Homog}_1(L,M)/\mathrm{Hom}(L,M)$. Here $\mathrm{Homog}_1(L,M)$ is the space of maps $g$ with $g(tv) = t\,g(v)$ for $t \in \F_q$. The map $g \mapsto \big(g(x_0 + c y_0) - g(x_0) - c\,g(y_0)\big)_{c \in \F_q^\times}$ is an isomorphism $Q(L;M) \cong M^{q-1}$. Hence $E_r = \bigoplus_L Q(L;V/L)$, and a word $d$ has a well-defined *defect* $d(u,v) \in V/\langle u,v\rangle$ on independent pairs. The maps in this setup are as follows.
+
+- **Coboundary.** For point heights $h_x \in V/\langle x\rangle$, $\delta h$ restricts the homogeneous extension of $h$ to each line, taken modulo $L$.
+- **Carry word.** $\kappa$ is built from coordinatewise Teichmüller lifts in $W_2(\F_q)$: $\kappa_{L;c} = p^{-1}(\hat x_0 + \hat c\hat y_0 - \hat\lambda_c\hat z_c) \bmod L$.
+- **Exterior checks.** For each plane $P$ and each $a \in \mathrm{ann}(P)$, the check requires $a \circ d|_P \in \operatorname{im}\delta_0^P$, the scalar coboundary on $P$.
+- **Internal projection.** For a hyperplane $U$ and a point $e \notin U$, write $d^{U,e}$ for the $U$-internal projection along $e$, namely the image of $d_L$ in $Q(L;U/L)$ for each line $L \subset U$.
+
+### 6.2 Lemma S (vector integration, all $q$)
+
+*Let $W$ and $M$ be $\F_q$-spaces and $f \in \bigoplus_{L \subset W} Q(L;M)$. If $f$ is integrable on every plane of $W$, then $f = [g|_L]_L$ for some $g \in \mathrm{Homog}_1(W,M)$.*
+
+*Proof.* Let $c(x,y)$ be the defect of $f$, with $c = 0$ on dependent pairs. On any line, $c$ is the coboundary of a representative of $f_L$; on any plane, it is the coboundary of the plane primitive. Therefore $c$ is a symmetric $2$-cocycle on $(W,+)$. Put the group law $(x,a)+(y,b) = (x+y,\,a+b+c(x,y))$ on $A = W \times M$. Then $t\cdot(x,a) = (tx,ta)$ is an $\F_q$-scalar action, for three reasons:
+
+1. $c(tx,ty) = t\,c(x,y)$, so each $t\cdot$ is an automorphism.
+2. $c(sx,tx) = 0$, so the action distributes over $s+t$.
+3. $(st)\cdot = s\cdot(t\cdot)$.
+
+So $A$ is an $\F_q$-vector space and $A \to W$ is $\F_q$-linear. A linear section $x \mapsto (x,g(x))$ gives the required $g$.
+
+*Constructive form.* Take an $\F_p$-section $g_p$ built along an $\F_p$-basis. Then $g(x) = -\sum_{t \in \F_q^\times} t^{-1} g_p(tx)$ is the $\F_q^\times$-average, using $1/(q-1) = -1$. $\square$
+
+*Corollary.* Let $d \in \ker(\mathrm{ext})$ and $a \ne 0$. Then $a \circ d$ is integrable on the whole hyperplane $\ker a$.
+
+### 6.3 Theorem H (hyperplane step, all $q$, $r \ge 4$)
+
+*Write $V = U \oplus \langle e\rangle$ and let $d \in \ker(\mathrm{ext}_V)$. If $d^{U,e} \in C_U + \F_q\kappa_U$, then $d \in C_V + \F_q\kappa_V$.*
+
+*Proof.* Use coordinates with $U = \{x_r = 0\}$ and $e = e_r$, so that $\kappa_V$ projects to $\kappa_U$. The proof subtracts coboundaries in four steps.
+
+**(a) Internal part.** Subtract $t\kappa_V + \delta h^U$, where $d^{U,e} = \delta_U h^U + t\kappa_U$ is the hypothesis. After this, $d^{U,e} = 0$.
+
+**(b) Scalar part on $U$-lines.** Let $\varepsilon \in \mathrm{ann}(U)$ with $\varepsilon(e) = 1$. The scalar word $\varepsilon \circ d$ on $U$-lines passes every plane check inside $U$. By Lemma S it equals $\delta g$, and subtracting $\delta(g\,e)$ makes $d = 0$ on every line of $U$.
+
+**(c) Radial lines.** Every point other than $e$ lies on exactly one line $\langle e,u\rangle$. On each such line, use the heights at the points $u + se$ ($s \ne 0$) to cancel $d$ on that line. These heights do not affect the lines of $U$.
+
+**(d) Remaining lines.** Let $M$ be a line with $e \notin M$ and $M \not\subset U$. Put $P = \langle M,e\rangle$; then $\mathrm{ann}(P) \ne 0$ because $r \ge 4$. For each $a \in \mathrm{ann}(P)$, the primitive of $a \circ d|_P$ vanishes at $e$. It is linear on the radial lines and on $P \cap U$, so it is $0$. Hence $d_M = f_M \otimes e$ with $f_M \in Q(M;\F_q)$.
+
+Now take any plane $P' \not\ni e$. There is an $a \in \mathrm{ann}(P')$ with $a(e) = 1$, because $\dim\mathrm{ann}(P') > \dim\mathrm{ann}(P' + \langle e\rangle)$. So $f$ is integrable on $P'$.
+
+For independent $u,u' \in U$, define $D(u,u') := $ the defect of $f$ on the pair $(e+u,\,u'-u)$. A primitive on any plane $P' \not\ni e$ through the three points gives $D(u,u') = g(e+u') - g(e+u)$. Therefore $D$ is antisymmetric. It is also additive on every triangle whose vertices are linearly independent or collinear on an affine line. This uses $\dim U \ge 3$. Any other triangle telescopes through a fourth vector outside the span.
+
+The independence graph on $U \setminus 0$ is connected, and its cycles are generated by triangles. So $D(u,u') = a(u') - a(u)$ for a single function $a$. Put $A|_U = 0$ and $A(s(e+u)) = s\,a(u)$. Then $\delta(A\,e)$ equals $f$ on the lines $M$ and vanishes on lines of $U$ and lines through $e$. $\square$
+
+*Corollary (induction).* $d^{U,e} \in \ker(\mathrm{ext}_U)$, because exterior checks of $U$ extend by $a(e) = 0$. Hence the theorem at $r = 4$ implies the theorem for all $r \ge 4$.
+
+### 6.4 Theorem B (the $r = 4$ base reduces to Lemma P)
+
+Let $r = 4$ and $d \in \ker(\mathrm{ext})$. For a plane $U$, define $\rho_U(d) := [d^{U,e}] \in E_U/C_U$. Four claims show that $\rho_U(d)$ is a $\GL(U)$-invariant class.
+
+1. **$\rho_U$ does not depend on $e$.** Take $e' = e + u_0$. Then $d^{U,e} - d^{U,e'}$ has blocks $[g|_L]\cdot(u_0 \bmod L)$, where $g$ is the primitive of $\varepsilon\circ d$ on $U$. This equals $\delta_U(g\,u_0)$, which lies in $C_U$.
+2. **$\rho_U$ is gauge-invariant.** $(\delta H)^{U,e} = \delta_U(\text{projection of } H \text{ along } e) \in C_U$.
+3. **$\rho$ is natural under perspectivities.** Let $U'$ be another plane and $e \notin U \cup U'$, and let $\pi: U' \to U$ be the projection along $e$. Choose the gauge in which $d$ vanishes on all lines through $e$, as in step (c). On a plane $K = \langle L,e\rangle$, the exterior primitive is then constant along $e$, so $d^{U',e}_{L'} = \pi^* d^{U,e}_{\pi L'}$. This gives $\rho_{U'} = \pi^*\rho_U$.
+4. **Double perspectivities generate $\GL(U)$.** Let $U'$ be the graph of $t \in U^*$, with $\ker t = \ell$. Take $e_2 = e_1 + s c$. Then $\pi_{e_2}\circ\pi_{e_1}^{-1} = \mathrm{id} - s\,t(\cdot)\,c$. Choosing $c \in \ell$ gives every transvection with axis $\ell$. Choosing $c \notin \ell$ gives every dilation with axis $\ell$, since its factor $1 - s\,t(c)$ takes every nonzero value. Transvections and dilations generate $\GL(U)$.
+
+So $\rho_U(d) \in (E_U/C_U)^{\GL(U)}$. **Lemma P** then gives $\rho_U(d) = t[\kappa_U] = t\,\rho_U(\kappa_V)$, and Theorem H finishes the proof.
+
+The relation $\kappa \notin C_r$ is inherited from $\kappa_3 \notin C_3$ by restriction to a plane, and $\kappa_3 \notin C_3$ is certified for each listed $q$.
+
+**Main Theorem (C1444).** For $q \in \{2,3,4,5,7,8,9,11,13\}$ and every $r \ge 4$, $\ker(\mathrm{ext}_r) = C_r^{(q)} \oplus \F_q\kappa^{(q)}$, so $\dim H^1_{\mathrm{ext}} = 1$. For any other $q$, the same conclusion holds as soon as Lemma P$(q)$ holds.
+
+### 6.5 Lemma P: certificates, controls and a structural bound
+
+| $q$ | $\dim E_3$ | $\dim C_3$ | $\operatorname{codim} C_3$ | $\dim (E_3/C_3)^{\GL_3}$ | identity control | transvection only | monomial subgroup |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 7 | 6 | 1 | **1** | 1 | 1 | 1 |
+| 3 | 26 | 18 | 8 | **1** | 8 | 4 | 1 |
+| 4 | 63 | 34 | 29 | **1** | 29 | 17 | 1 |
+| 5 | 124 | 54 | 70 | **1** | 70 | 16 | 1 |
+| 7 | 342 | 106 | 236 | **1** | 236 | 36 | 1 |
+| 8 | 511 | 138 | 373 | **1** | 373 | 193 | 2 |
+| 9 | 728 | 174 | 554 | **1** | 554 | 190 | 2 |
+| 11 | 1330 | 258 | 1072 | **1** | 1072 | 100 | 2 |
+| 13 | 2196 | 358 | 1838 | **1** | 1838 | 144 | 2 |
+
+Each codimension equals $(q-2)(q^2-2)+1$ (asserted). The identity control returns the full codimension, so the rank machinery is not degenerate.
+
+The method is as follows. $\GL_3$ is generated by $\mathrm{diag}(\omega,1,1)$, a $3$-cycle, a transposition and $I + E_{12}$. The invariant space is computed as the dimension of $\{w : (T_g - 1)w \in C\}$ minus $\dim C$, from FLINT $\F_p$-ranks of the $\F_p$-expansion. Before that, each generator is checked to preserve $C$ and to fix $[\kappa]$.
+
+**Structural bound (Singer).** Let $S = \F_{q^3}^\times$, a $p'$-group acting regularly on lines modulo scalars. Averaging over $S$ shows $(E/C)^{\GL_3} \hookrightarrow E^S$, and $\dim E^S = q-1$. Also $E^S \cap C = \delta(\mathrm{Pts}^S) = 0$, because the centraliser of $S$ in $\mathfrak{pgl}_3$ already fills the $2$-dimensional space $\mathrm{Pts}^S$. So Lemma P asks for a $1$-dimensional subspace of an explicit $(q-1)$-dimensional space.
+
+The conceptual reading is $\mathrm{Exal}_{\Z}(\F_q,\F_q) \cong \F_q$. The **Carry Lemma** holds by Maschke averaging over $\F_q^\times$: the symmetric $2$-cocycles $c$ on $(\F_q,+)$ with $c(\lambda s,\lambda t) = \lambda c(s,t)$ form exactly $\F_q\cdot c_W$, where $c_W$ is the Witt carry. This lemma is the expected engine of an all-$q$ proof of Lemma P, but no such proof is written yet.
+
+### 6.6 Direct cross-checks, integrator and the bonus dual-weight result
+
+- **Direct $H^1_{\mathrm{ext}}$.** The exact ranks give $\dim H^1_{\mathrm{ext}} = 1$ at $(q,r) = (2,4), (3,4), (4,4), (2,5), (2,6)$. At $(3,5)$ the same value is certified by a seeded row projection: its rank $6799$ is an exact lower bound, and it meets the exact upper bound $\dim E - \dim(C + \F_q\kappa)$, with $H$ annihilating $C + \kappa$ chunk by chunk. This is a direct check of Theorem H at $q = 3$.
+- **Constructive integrator** (`Integrator` in `code/collapse_allq.py`). It follows §6.3–6.4 literally. The base case solves $d^{U,e} = \delta_U h + t\kappa_U$ on one plane, a system of size $O(q^2)$, so the integrator does not depend on Lemma P at run time. Steps (b)–(d) are explicit formulas, so the total work is polynomial in the input size, with no dense global solve.
+  - It recovers $t$ and the word exactly on seeded trials for $(q,r) \in \{2,3,4,5\} \times \{4\}$ and $\{2,3,4\} \times \{5\}$.
+  - It rejects every single-block corruption in those trials.
+  - It replaces the dense solve $\delta h^{(k)} = d^{(k)}$ in Theorem G2's tower decoder, for all $q$.
+- **Bonus: minimum dual words of $C_4^\perp$.**
+  - *Analytic lower bound (private-point lemma, all $q$).* If a support line has at least $q-1$ private points, its block is $0$, because $\delta_L$ restricted to heights on those points is surjective. So the minimum block weight is at least $4$, and weight $4$ forces a planar quadrilateral with no three lines concurrent.
+  - *Weight exactly 4, all $q$.* Every quadrilateral carries exactly a $1$-dimensional space of exterior scalar dual words. A function that is linear on the four lines is linear on the whole plane, so the relevant rank is $4q-5$ on $4q-4$ unknowns. For $r \ge 4$ this means the minimum block weight is exactly $4$ for every $q$.
+  - *Computed for $q = 2, 3$.* All weight-$4$ words are exterior (there are $9360$ quadrilaterals for $q = 3$). They span exactly the exterior-check space, of rank $414 = \dim C^\perp - 1$ for $q = 3$.
+  - *Consequence.* The "4-line + 1 arithmetic check" dual presentation extends from $q = 2$ to $q = 3$: $C_4^\perp = \langle\text{quadrilateral words}\rangle \oplus \F_q\cdot\chi_\kappa$.
+
+**Replay.** `uv run --no-project --with python-flint==0.9.0 python notes/C1444/run_bundle.py --check`. The `--check` run regenerates every certificate, including `results/collapse_allq.json`. FLINT (LGPL) is used because Ergodis exposes no general dense $\F_q$ rank or nullspace kernel.

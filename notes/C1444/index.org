@@ -75,10 +75,15 @@ Completed in commits =c1567e75b= and =ddc132d5f=. Full write-up, proof verificat
 
 Ranked by expected value (mathematical payoff × P(success) / effort). Do not chase sharp asymptotic GHZ capacity $\lambda_{\mathrm{GHZ}}$ directly unless Rank 2 yields a new upper-bound mechanism; keep unrelated Astra threads (Conway 99-graph, Golay, golden six-arc) out of =C1444=.
 
-** NEXT [Rank 1 — Highest EV] Prove all-$q$, all-$r \ge 4$ Desarguesian cohomology collapse ($H^1_{\mathrm{ext}} = \F_q \cdot \kappa^{(q)}$) and all-$q$ constructive integrator
+** DONE [Rank 1 — Highest EV] Prove all-$q$, all-$r \ge 4$ Desarguesian cohomology collapse ($H^1_{\mathrm{ext}} = \F_q \cdot \kappa^{(q)}$) and all-$q$ constructive integrator
 :PROPERTIES:
 :ID: org:01a26825-796f-75bc-8d31-8d2ec9a1507c
 :ADDED: [2026-12-11 Fri 19:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT" [2026-12-11 Fri 20:39] \\
+  Agent: opus-5.5-medium
+  Session-ID: 2421736b-eb46-400e-b5ec-41b8fd273bae
 :END:
 - *Why #1 EV:* High P(success), very high payoff, low–medium cost. Already certified with explicit matrix orthogonality at $r=4$ for $q \in \{2,3,4\}$ (including $\mathrm{GR}(4,2)=W_2(\F_4)$) and proved analytically for $q=2$, all $r \ge 3$; the all-$q$ Scalar Integration Lemma and $\kappa^{(q)} \in \ker(\mathrm{ext})$ are already proved.
 - *Steps:*
@@ -86,6 +91,26 @@ Ranked by expected value (mathematical payoff × P(success) / effort). Do not ch
   2. Extend the hyperplane induction from $r=4$ to all $r \ge 5$, yielding an explicit all-$q$ constructive integrator completing Theorem G2's polynomial-time $W_n(\F_q)$ Hensel tower decoder.
   3. Cheap bonus check: compute minimum dual block weight and geometric support characterization of $(C_4^{(3)})^\perp$ (odd-$q$ analogue of Pasch quadrilaterals) and add to =code/general_q_check.py=.
 - *Stop condition:* Complete analytic proof + verified constructive integrator for $q = 3, 4$ (or exact obstruction at $r \ge 5$), committed with passing =run_bundle.py --check=.
+- *Result (2026-12-11, second session; report §6):* The stop condition is met for $q = 3, 4$, and also for $q \in \{2,5,7,8,9,11,13\}$.
+  - Proved analytically, for all $q$: Lemma S (vector integration); Theorem H (the hyperplane step, so the theorem at $r = 4$ implies it for all $r \ge 4$); Theorem B (the $r = 4$ base reduces to *Lemma P*, $(E_3/C_3)^{\GL_3(\F_q)} = \F_q[\kappa_3]$, via perspectivity naturality and double perspectivities generating $\GL(U)$).
+  - Certified Lemma P by exact rank computation for the nine $q$ above, with controls. This gives $\dim H^1_{\mathrm{ext}} = 1$ for all $r \ge 4$ at those $q$.
+  - Direct cross-check at $(q,r) = (3,5)$ by seeded projection: rank $6799$, giving $H^1 = 1$.
+  - The constructive all-$q$ integrator (=Integrator= in =code/collapse_allq.py=) recovers words exactly and rejects corruptions at $r = 4, 5$ for $q \le 5$.
+  - Bonus: the minimum dual block weight is $4$ for every $q$, with supports exactly the planar quadrilaterals. At $q = 3$ the quadrilateral words span the exterior-check hyperplane ($414/415$).
+  - =run_bundle.py --check= passes (uv + python-flint 0.9.0).
+
+** TODO [Rank 1b] Analytic Lemma P for all $q$: $(E_3/C_3)^{\GL_3(\F_q)} = \F_q[\kappa_3]$
+:PROPERTIES:
+:ID: org:01a26855-da7d-7569-ab54-25e1da92d3b9
+:ADDED: [2026-12-11 Fri 20:39]
+:END:
+- *Why:* This is the only step between the certified range ($q \le 13$) and the all-$q$ theorem. Everything else in report §6 is analytic.
+- *Leads:*
+  1. Work in the $(q-1)$-dimensional Singer space $E^S$, which contains all invariants. The carry lemma (symmetric homogeneous cocycles on $\F_q$ are exactly $\F_q c_W$) should be the engine.
+  2. Identify $[\kappa]$ with the nonsplit extension $\GL_3(W_2(\F_q)) \to \GL_3(\F_q)$, and use the known $H^1$/$H^2$ of $\GL_3(q)$ and $\SL_3(q)$ with natural and adjoint coefficients (Sah; Cline–Parshall–Scott). A literature check comes first.
+  3. Explain the monomial threshold: the monomial subgroup already suffices for $q \le 7$ but leaves $2$ dimensions for $q \ge 8$ (mystery M7).
+- *Cheap extension:* use the Singer reduction to certify $q \in \{16,17,19,23,25\}$, with matrices around $10^4$ columns.
+- *Stop condition:* A written all-$q$ proof of Lemma P checked against the certificates, or an explicit $q$ where Lemma P fails. In the failure case, also test whether the $r = 4$ base theorem still holds there.
 
 ** TODO [Rank 2 — Highest Ceiling] Test and prove/refute dimension-independent coboundary expansion of the tangent-quotient complex $V/\langle x\rangle \to V/L$
 :PROPERTIES:
