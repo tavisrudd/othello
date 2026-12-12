@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1461
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis continued the C1460 discrete monodromy calculation. Private mathematical follow-up.
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 09:02]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 09:16]
+  Note: Exact shifts at three and five edges, quartic cover and uniform odd-edge test. Private proofs and referee response in 2026-12-12-translation-closeout.md.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -36,7 +40,7 @@ The [[file:../C1460/2026-12-12-discrete-translations.md][stabilizer argument]] p
 
 Private research under =notes/C1461/= with links in the lane findings. No exports or paper changes. Work by hand on positive masses with distinct subset sums.
 
-* STARTED Determine the exact uncut translation lattice at three edges and test five edges
+* DONE Determine the exact uncut translation lattice at three edges and test five edges
 :PROPERTIES:
 :ID: org:01a26afc-d5d7-732b-9682-4752f335a21c
 :ADDED: [2026-12-12 Sat 09:01]
@@ -45,6 +49,11 @@ Private research under =notes/C1461/= with links in the lane findings. No export
 - State "STARTED"       from "TODO" [2026-12-12 Sat 09:02] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- State "DONE"       from "STARTED" [2026-12-12 Sat 09:16] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 Prove the meridian lifts on a common determination, bound the integral kernel from both sides and test the five-edge extension. Record proof, independent checks and exact limitations.
+
+Start with the [[file:2026-12-12-translation-closeout.md][indices, review and mystery ledger]]. The [[file:2026-12-12-meridian-lifts.md][actual lifts]] determine the three-edge answer. The [[file:2026-12-12-five-edge-kernel.md][five-edge calculation]] gives the sharp level on the orbit lattice and the [[file:2026-12-12-quartic-cover.md][degree-four cover]]. A [[file:2026-12-12-odd-kernel.md][uniform power of two and finite membership test]] applies at every larger odd count. All results here assume distinct subset sums.

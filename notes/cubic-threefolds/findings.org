@@ -348,6 +348,11 @@ choose the integration cycle first.
   The [[file:../C1460/2026-12-12-uncut-audit.md][C1460 audit]] leads to the [[file:../C1460/2026-12-12-polynomial-source.md][threshold cancellation]],
   [[file:../C1460/2026-12-12-joint-order.md][joint independence for different mass lists]] and [[file:../C1460/2026-12-12-discrete-translations.md][integral loop translations]].
   See the [[file:../C1460/2026-12-12-source-comparison.md][source comparison]] before making priority claims.
+- Actual shifts. For odd edge counts and distinct subset sums of the
+  positive masses, the [[file:../C1461/2026-12-12-translation-closeout.md][private translation results]] give indices two
+  and 3,145,728 in full homology at three and five edges respectively.
+  At five edges a [[file:../C1461/2026-12-12-quartic-cover.md][rational quartic]] records the four shift classes.
+  The [[file:../C1461/2026-12-12-odd-kernel.md][odd-edge bound and membership test]] use the closed group above.
 
 * Integral Hodge classes on six elliptic factors
 :PROPERTIES:
