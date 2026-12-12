@@ -1,0 +1,30 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+[    0.2s] q=3: points=364 pairs=21840 TI lines=3640
+[   18.5s] dim B = 1799, dim(B + F f_ar) = 1800
+[   21.1s] emb: 254800 rows
+[   36.3s] emb: projection (20100, 21840) built
+[  605.9s] emb: {'rows': 254800, 'rank_upper_bound': 20040, 'arith_in_Z': True, 'B_in_Z': True, 'projection_rows': 20100, 'projected_rank_lower_bound': 20040, 'H1_dim_upper_bound': 1, 'H1_certified_1': True}
+[  606.3s] derived-d checks: arith=True Phi_h=True
+	Command being timed: "taskset -c 0-2,4-14,16-23 uv run --no-project --with python-flint==0.9.0 --with numpy python -I code/formcarry_h1.py 3 1 --variant emb"
+	User time (seconds): 853.41
+	System time (seconds): 225.97
+	Percent of CPU this job got: 177%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:06.68
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2253008
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 54758
+	Minor (reclaiming a frame) page faults: 31791572
+	Voluntary context switches: 3995
+	Involuntary context switches: 14839
+	Swaps: 0
+	File system inputs: 425473
+	File system outputs: 74
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

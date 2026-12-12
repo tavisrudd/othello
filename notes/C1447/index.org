@@ -60,3 +60,12 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+*** 2026-12-12 stage 2b: form-carry complex
+- Report: =2026-12-12-c1447-formcarry-report.md=; fresh Codex review (gpt-6.3-astra, medium) of the
+  full card: =2026-12-12-c1447-review-codex-astra.md=.
+- W(5,2): H^1_emb = 2 (exact), spanned by the Sp6(Z/4) and parabolic-quadric Q(6,Z/4) form
+  carries (char-2 special isogeny). W(5,3): H^1_emb = 1 (certified), spanned by the Sp6(W_2) class.
+  Polar-intrinsic plane-local variant: H^1_TI = 64 at q=2 (open).
+- The headline "dim = 1 uniformly" is false at even q; revised conjecture: H^1 counts the W_2-models
+  (group schemes up to isogeny with the same building).
