@@ -43,7 +43,7 @@ Why do the four lengths 1, 2, 3, 4 give the same order as 1, 2, 3, 5, while 1, 1
 
 ## Scope
 
-The sunset graph has two vertices joined by n parallel edges. We work in dimension two with unit propagator powers and fixed positive masses. The closed result proves the order prediction in [Lairez and Vanhove, equation (4.6)](https://arxiv.org/abs/2209.10962v2). The locations and multiplicities of apparent singularities are a separate question. The uncut result uses the positive projective integral with the same masses.
+The sunset graph has two vertices joined by n parallel edges. We work in dimension two with unit propagator powers and fixed positive masses. The closed result proves the order prediction in [Lairez and Vanhove, equation (4.6)](https://arxiv.org/abs/2209.10962). The locations and multiplicities of apparent singularities are a separate question. The uncut result uses the positive projective integral with the same masses.
 
 ## Build
 
