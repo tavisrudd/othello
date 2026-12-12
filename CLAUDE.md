@@ -427,6 +427,9 @@ rg -n 'C210|210' ..
 
 ## Org cards (`c`), lanes, and task IDs
 
+Default to Org (`.org`) for new documents inside `notes/C<ID>/`, including
+reports, briefs and reviews. Preserve existing links when converting a document.
+
 All live task state is managed by the `c` CLI (shared contract: `~/src/agentic-workflow/ORG-CARDS.org`;
 local lifecycle details: `notes/task-lifecycle-conventions.md`):
 
