@@ -29,7 +29,7 @@
 :ADDED: [2026-12-12 Sat 02:04]
 :END:
 
-Resolve the free-width degree problem left in [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §8]]. Double Laplace transformation via [[file:../C1450/2026-12-12-scalar-cauchy.md][C1450]] may remove two layers of the local nilpotent. Use [[file:../C1454/2026-12-12-even-variation.md][C1454]] for resonance. Private until coordinated with Ergodis.
+Resolve the free-width degree problem left in [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §8]]. Double Laplace transformation via [[file:../C1450/2026-12-12-scalar-cauchy.md][C1450]] may remove two layers of the local nilpotent. Use [[file:../C1454/2026-12-12-even-variation.md][C1454]] for resonance. The algorithms remain private for Ergodis.
 
 * Scope and gate
 :PROPERTIES:
@@ -52,4 +52,6 @@ Work only under notes/C1455/. Require a proof or precise surviving obstruction, 
 
 Use the tensor system with nilpotent residue, transform twice, compare to scalar Cauchy order and the degree of recurrence coefficients. Check the two-step case and the zero-frequency issue separately. Stop at verified formulas or identify where descent fails.
 
-See [[file:2026-12-12-order-closeout.md][order and degree closeout]], the private ten-page proof and seven-plate guide under =sunset/=, and the three-step frontier note. Global consequences continue in C1456–C1458.
+See [[file:2026-12-12-order-closeout.md][order and degree closeout]] and the [[file:2026-12-12-sunset-order-v0.1.0.md][confirmed sunset-order release]] at https://doi.org/10.5281/zenodo.25128649 (all versions). This supersedes the original private status for the closed theorem and its recurrence corollary.
+
+The [[file:2026-12-12-uncut-affine.md][uncut Feynman argument]] is private. [[file:../C1460/index.org][C1460]] owns its review. The [[file:../cubic-threefolds/findings.org::#period-routes][period outline]] separates this question from the integral results of C1456–C1459.

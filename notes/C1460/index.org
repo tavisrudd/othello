@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1460
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested continuation of the C1455 boundary argument after updating cards and the lane outline. Keep this comparison and proof review private.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26aea-b956-7222-ad37-f7a6f9754fea
+:ADDED: [2026-12-12 Sat 08:41]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 08:44]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1460 — Audit the uncut sunset equation, affine monodromy and optimal nonlinear order
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26aea-b956-7222-ad37-f7a5afc8280a
+:ADDED: [2026-12-12 Sat 08:41]
+:END:
+
+The [[file:../C1455/2026-12-12-sunset-order-v0.1.0.md][sunset-order deposit]] covers closed periods. The positive integration chain also has a boundary. Test the [[file:../C1455/2026-12-12-uncut-affine.md][private argument including §5]] against the closed theorem and the [[file:../C1458/sunset/sunset-monodromy.tex][monodromy proof]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26aea-b956-7222-ad37-f7a469c637c2
+:ADDED: [2026-12-12 Sat 08:41]
+:END:
+
+Keep the audit and any new proofs under =notes/C1460/=. Link from C1445, C1455 and the lane index and findings outline. No paper or mirror changes. Algorithms stay private for the coordinated Ergodis release.
+
+* STARTED Audit the uncut sunset equation, affine monodromy and optimal nonlinear order
+:PROPERTIES:
+:ID: org:01a26aea-b955-737d-8977-6192ab23a028
+:ADDED: [2026-12-12 Sat 08:41]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-12 Sat 08:44] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+
+Check the measure, rational forcing, extra logarithm, translation group, field of coefficients and integral normalization, including the two-edge case. Obtain a fresh referee read and compare with explicit prior statements. Record corrections, the strongest justified result, limits of the search and open questions in a dated report. Stop before release preparation.

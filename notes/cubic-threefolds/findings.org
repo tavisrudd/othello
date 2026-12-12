@@ -10,6 +10,7 @@ The mirror-field computation concerns a different curve over a quadratic field.
 
 | Question | Current answer |
 |----------+----------------|
+| [[#period-routes][What changes when a period has a boundary?]] | The closed sunset order is public. The positive Feynman chain adds a logarithm at infinity. Its consequences are under private review. |
 | [[#stabilization-papers][How many projective factors make a cubic rational?]] | One never suffices for a smooth complex cubic threefold. Two suffice on the sharpness family. |
 | [[#pencil-papers][What integral geometry does the intermediate Jacobian carry?]] | Divisor products give the minimal class on the six-axis pencil. The theta divisor of every smooth complex cubic threefold has distinct integral defects at two and three. |
 | [[file:../C1310/report--fano-configuration-and-moving-class.org::#lattice][What generates the Fano surface divisor lattice?]] | The fifteen genus-two curves and one incidence class on a non-CM member. The curves alone have index six. |
@@ -316,6 +317,35 @@ must be restricted to actual center maps.
 #+end_quote
 
 [[file:../../papers/cubic-stabilization-m1/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf][PDF]] · [[file:../../papers/cubic-stabilization-m1/companions/cubic-framed-monodromy/cubic_framed_monodromy.tex][Manuscript source]] · [[https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf][GitHub PDF]] · [[https://doi.org/10.5281/zenodo.21909943][Collection DOI]]
+
+* From sample skewness to Feynman integrals
+:PROPERTIES:
+:CUSTOM_ID: period-routes
+:ID: org:01a26aed-803d-70be-b79c-9e2993d3e2ec
+:ADDED: [2026-12-12 Sat 08:44]
+:END:
+
+The Segre cubic enters [[https://doi.org/10.5281/zenodo.25111166][skewness-k3]] through the density at zero for six
+normal observations. [[https://doi.org/10.5281/zenodo.25112671][skewness-distribution]] reconstructs the law for each
+sample size. [[file:../C1445/index.org][C1445]] records the versions. Its [[file:../C1445/2026-12-12-distribution-v0.8.0.md][seven-observation result]]
+concerns the skewness group, with index 480 and level 30.
+
+For weighted observations and phasors, follow the [[file:../C1453/2026-12-12-ergodis-handoff.md][Ergodis handoff]].
+Computation and inversion remain private for coordinated release. The
+[[file:../C1445/2026-12-12-ai-packet-triage.md][attention questions]] lead separately to [[file:../C1445/2026-12-12-finite-attention-queries.md][finite experiments]].
+
+For the sunset graph in dimension two with unit propagator powers,
+choose the integration cycle first.
+
+- Closed cycles. [[https://doi.org/10.5281/zenodo.25128649][sunset-order]] gives the least scalar order for positive
+  masses, including repeated masses. See the [[file:../C1455/2026-12-12-order-closeout.md][proof and source map]] and
+  [[file:../C1455/2026-12-12-sunset-order-v0.1.0.md][first deposit]]. The order alone does not locate the apparent singularities.
+- Integral structure of closed cycles. Private [[file:../C1458/sunset/sunset-monodromy.pdf][monodromy proof]] and
+  [[file:../C1458/sunset/integral-guide.pdf][visual guide]]. For the five-edge case see the [[file:../C1459/2026-12-12-congruence-closeout.md][hypotheses for level 48]],
+  [[file:../C1459/sunset/sunset-congruence.pdf][congruence proof]] and [[file:../C1459/sunset/level-guide.pdf][guide]].
+- Positive chain. The [[file:../C1455/2026-12-12-uncut-affine.md][private uncut argument]] studies the forcing term,
+  affine monodromy and the least order even allowing nonlinear equations.
+  [[file:../C1460/index.org][C1460]] owns the checks, including the top logarithm and its normalization.
 
 * Integral Hodge classes on six elliptic factors
 :PROPERTIES:

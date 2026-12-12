@@ -42,6 +42,9 @@ minus-nineteen twist of 324c2.
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
+For skewness, weighted recovery, sunset periods and the uncut Feynman
+integral, start with the [[file:findings.org::#period-routes][period outline and disclosure boundaries]].
+
 Cards live at =notes/C<ID>/index.org=. =next/C<ID>= links open TODO, NEXT
 and WAITING work; =active/C<ID>= links STARTED work. Change state only with
 =c set=; DONE and CANCELLED cards have no status link.
