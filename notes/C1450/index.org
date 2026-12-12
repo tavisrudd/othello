@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1450
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
@@ -25,6 +25,10 @@
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 - Card state TODO → STARTED [2026-12-12 Sat 01:19]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 01:28]
+  Note: Proved all-length scalar order and the odd local multiplicity via the explicit polynomial kernel. Private notes and bounded comparison under C1450.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -50,12 +54,19 @@ Packet §§5.2–5.4, candidate D. Depends on the full formal Bessel rank in [[f
 
 Work under =notes/C1450/= only. For odd n determine whether the −1 eigenspace at a signed sum λ of the minimal scalar Cauchy equation has dimension q_λ in the occupation convention of C1449. Separate the vector statement from the scalar result. Give a proof, a counterexample or a precise obstruction to descent.
 
-* TODO Test whether scalar phasor monodromy retains collision multiplicity
+* DONE Test whether scalar phasor monodromy retains collision multiplicity
 :PROPERTIES:
 :ID: org:01a26938-937c-76d8-a186-e1383ea69a91
 :ADDED: [2026-12-12 Sat 00:47]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 01:28] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 Start with G(s) = E[1/(s−∑ w_i cos θ_i)] and compute the projected residue for colliding weights. Check the system at infinity and the scalar upper bound. For the lower bound handle the half-line distribution, endpoint terms at t = 0, inverse transform of a cleared minimal operator, injectivity of the fractional-power transform and regular singular subquotients. Include balanced λ = 0 and distinguish an ordinary point from a possible apparent singularity.
 
 Send only a verified local claim to C1451. Record the even-dimensional resonance barrier separately. Defer Jordan structure and global groups.
+
+Result, 12 December 2026. The [[file:2026-12-12-scalar-cauchy.md][direct descent argument]] proves candidate D, including balanced sums at zero. The stronger all-parity scalar order is D−b where b is the central coefficient of the occupation enumerator. The first coordinate loses exactly b polynomial solutions. The endpoint argument uses the jump of a logarithmic solution, avoiding any extra point mass. See [[file:2026-12-12-cauchy-literature.md][bounded comparison]] for prior Fourier rank formulas and limits. Cold review passed after minor clarifications. C1451 can use the odd multiplicity statement. Even local Jordan structure and global groups remain outside this card.

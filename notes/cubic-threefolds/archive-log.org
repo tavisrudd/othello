@@ -90,6 +90,7 @@
 - [2026-12-09 Wed 15:51] [[file:../C1423/index.org][C1423]] — a-line variation MC_{-1}(Sym^7 V) has full O(14) monodromy; Tate screens forced by orthogonal parity (det ~ chi_{Q(sqrt a)}); rational (4,4) points atypical; p=13 is the one decisive test (C1425)
 - [2026-12-09 Wed 15:58] [[file:../C1416/index.org][C1416]] — Sym7 packet reviewed: math correct (gaps listed), screens parity-forced, certificates independently replayed in PARI (208/208); obstruction folded into sym5-griffiths-all-depth v0.1.6; p=13 test is C1425
 - [2026-12-12 Sat 01:19] [[file:../C1449/index.org][C1449]] — The separation lemma proves exact all-weight recurrence width, sharp support size and positive singularity survival. Private proof, elimination, comparison and six visual plates under notes/C1449.
+- [2026-12-12 Sat 01:28] [[file:../C1450/index.org][C1450]] — Proved all-length scalar order and the odd local multiplicity via the explicit polynomial kernel. Private notes and bounded comparison under C1450.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
