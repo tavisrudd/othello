@@ -49,6 +49,9 @@ reader and scope and flag unverified decisions before substantial revision.
 - [ ] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
 - [ ] Resolve correctness blockers. Verify affected claims and the reader's route
   through the rendered version. Record outstanding preferences or accepted limits.
   Stop once the brief is met and no substantive unresolved issue remains.

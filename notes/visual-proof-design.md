@@ -1,38 +1,340 @@
-# Visual proof series — design specification
+# Visual proof companions · White Atlas
 
-## Identity
-A modern mathematical atlas, not an infographic or presentation deck. Each plate explains an inference. Retain the author's terminology, mathematical claims and distinctions between exact geometry, schematic incidence, real realizations and imported results. Use the oscillator companion as a literary calibration reference: imaginative but economical exposition. Do not introduce decorative scholarly vocabulary.
+This is the working standard for a paper's printable visual proof or guide.
+Use it with `notes/editorial/checklist.md` and `papers/style-guide.md`.
+A reader should be able to work out at least one important step by looking
+at the figure. The pages together should explain why the argument works.
 
-## Format and typography
-- A4 landscape (297 × 210 mm); 15 mm side margins, 14 mm top and 15 mm bottom. Two columns each 48.3% of text width, with an open gutter. Full-width sequences are appropriate when comparing related constructions.
-- STIX Two Text and STIX Two mathematical family; the reference LaTeX uses the `stix2` Type 1 package. IBM Plex Mono for running labels, numbering and metadata.
-- Interior body: 10.5 pt / 12.6 pt; captions: 9.5 pt / 11.5 pt. Use regular-weight serif page headings and subheads; bold reserved for meaningful emphasis and concluding observations.
-- Display equations separated from surrounding prose; prefer additional whitespace to boxes when possible. Size mathematical labels to be readable at normal page size, not only on zoom.
+## Before drawing
 
-## White Atlas palette
-| Role | Hex |
-|---|---|
-| Paper | #FFFFFF |
-| Ink | #282820 |
-| Cobalt | #254C87 |
-| Vermilion | #AD3D28 |
-| Ochre | #94712B |
-| Caption/secondary ink | #514F45 |
-| Subtle rule (7% ink on white, approximately) | #F0F0EF |
+- [ ] Pin the public source revision. Read the paper's private editorial brief.
+  Write down the primary reader, their question, the one inference worth
+  remembering and the strongest conclusion the guide may draw.
+- [ ] Decide what this companion covers. A guide may explain a single proof
+  in a collection. Say which one. For working notes, preserve provisional
+  status on the cover, beside the relevant claims and in the README.
+- [ ] Make a private plate plan. For each page record its input, the operation
+  the reader can see, the conclusion, the next question and the manuscript
+  label or passage that licenses it. Identify any imported theorem or
+  computation needed to cross the gap. Keep this record out of the PDF.
+- [ ] Choose a small example that exhibits the difficult step. Carry it across
+  plates while it earns its place. Choose the plate count from the argument.
+  In a restyle preserve approved mathematics, prose, scope and plate count.
+  Escalate a suspected error separately.
+- [ ] Check the actual repository name, public landing URL, formal title,
+  byline and date. Keep unpublished arguments and drafts in the private card.
 
-The web Atlas edition retains its warm paper #F2EEE3; Carbon is #181819 with ivory ink #EAE4D8. White is the proof-series print background. Use rules as quiet alignment cues, never as heavy panel borders. Figures may use stronger lines where they carry information.
+## Voice · Conway's playfulness and Milnor's clarity
 
-## Mathematical figures
-Use deterministic vector drawings from source data or constructions. Distinguish semantic roles by colour **and** shape, stroke pattern, labels or explicit signs. Cobalt generally marks established structure, ochre intermediate or complementary classes, vermilion exceptions or contradictions; local mathematical legends take precedence. Never assume a colour has a universal meaning when a figure defines it differently. Test grayscale, including faint point markers and captions. Use solid, dashed and dash-dot strokes for distinct line families; avoid relying on hue alone. Preserve aspect ratios when scaling figures; use available space before reducing text. A 20–30% increase is a target where the layout allows, not a requirement for every figure.
+**Aim for surprise and delight through the mathematics.** Give the reader
+a small puzzle they can solve with you. John Milnor's clarity comes from
+showing the object and making each choice intelligible. Take from John Conway
+the pleasure of trying a move and discovering that it does more than you
+expected. Let the reader see the trick just before you say what it proves.
+Use these as principles. Write in the author's own voice.
 
-## Plate anatomy
-Running header `VISUAL PROOF / NN / SUBJECT`; narrative heading; one concise orienting sentence; two-column inference sequence; captions adjacent to their figures. Conclude with the existing observation below a faint rule. Page number `n/N` counts proof plates, excluding the cover. No artificial section counts or fictitious scholarly apparatus.
+### How to stage a discovery
 
-## Cover and publication metadata
-Unnumbered cover: narrative title, description `A visual guide to the proof`, formal paper title, author and date. One central mathematical motif with a caption stating what is exact and what is schematic. Use an asymmetrical two-column layout and ample whitespace, without sacrificing legibility. Running series identifier where it is real publication metadata. Link the cover and every interior footer to the GitHub repository landing page, not a source file. Embed descriptive PDF metadata.
+1. **Put something in the reader's hands.** A point, a chord, a sign, a
+   little square of a lattice. Name it in ordinary mathematical English.
+   Give a reason to care before introducing the machinery.
+2. **Make the obstruction visible.** What would be lost by a natural
+   operation? Which two choices still look the same? A genuine question
+   beats a generic promise of insight.
+3. **Invite a move.** Draw a line, follow one arc, cover a row, pair two
+   terms, exchange the contacts or shrink an interval. Use a short
+   imperative when the reader can perform it on the page.
+4. **Leave a moment to notice.** Put the relevant marks next to one
+   another. Keep a repeated figure fixed while changing one thing. Let
+   the eye find the invariant before the prose gives the explanation.
+5. **Pay it off precisely.** State what was forced, why, and what remains
+   undecided. Use the unexpected consequence as the last line when it
+   carries the reader into the next plate. End the final plate with the
+   mathematical answer.
+
+These are choices for pacing. Avoid imposing a five-part script on every
+page. A picture can do the work of a paragraph. A single equation can
+be a better punch line than another picture.
+
+### What each line of prose does
+
+| Place | Job | Example |
+|---|---|---|
+| Cover | Give a concrete reason to open the guide | How much of a cubic survives a node? |
+| Heading | Pose a question the page will answer, or name the decisive move | Which terms survive at the boundary? |
+| Orientation | Tell the reader where to look and what to try | Set the smoothing parameter to zero. Follow the two columns that remain. |
+| Subhead | Start the next inference | Differentiate twice along the ray |
+| Caption | Decode a visible mark and tell the reader what it establishes | The two solid columns have exponent zero. Every dashed column carries a positive power of the smoothing parameter. |
+| Closing line | Give a result that the heading alone did not reveal | The two signs give the same second derivative. The ray has picked out a singular direction of the cubic. |
+
+The example presupposes an invariant odd characteristic and a vanishing
+normalized gradient. Put these hypotheses on the plate. A reader should
+be able to tell exactly when the closing line applies.
+
+**Worked miniature.** In the theta example, label three pairs of Fourier
+modes by their odd frequencies. Write the corresponding powers underneath.
+
+```text
+frequency along the ray       ±1        ±3        ±5
+power of s                     0         1         3
+```
+
+“Set $s=0$. Only the first pair survives. The two signs still look
+different. Differentiate twice along the ray and both give $-\pi^2$.”
+Now show the one mathematical bridge. For the normalized series on that
+divisor, $D_m^2\widehat\theta=-\pi^2\widehat\theta$. Take one more
+derivative at the origin. When the gradient vanishes, the cubic term
+satisfies $T(m,m,-)=0$. Each frequency can stand for many summands.
+The table shows the first three pairs of frequency classes.
+
+**A different rhythm.** A plate about an exact period can open with
+an interval drawn over a sparse arithmetic grid. “How many
+digits do we need?” Let the reader count the grid points. “One point
+lies inside. We can stop.” Give the proved denominator bound and the
+strict endpoints. The surprise is that a coarse estimate can decide an
+exact value once the possible answers are discrete.
+
+### Voice check
+
+- [ ] Read the headings, figures and closing lines in order. Can a reader
+  retell the proof? Then read the prose aloud. Alternate short instructions
+  with complete explanations. Cut duplicate orientation.
+- [ ] Find the moment the reader discovers something. Does the figure
+  give them enough information to see it? Replace “remarkable”, “clearly”
+  or “the key insight” with the step that earns the reaction.
+- [ ] Use the primary community's terms. Explain the unfamiliar transition
+  once. Give symbols a visible referent. Keep a symbol's meaning fixed.
+  Save bold for a decisive inference. Avoid slogans, forced whimsy,
+  workshop narration, generic suspense and a row of rhetorical questions.
+- [ ] Preserve hypotheses, equivalence conventions, signs, scale and
+  quantifiers. Say when the drawing illustrates a theorem proved elsewhere.
+  Keep necessary qualifications next to the inference. Distinguish
+  evidence, estimates, proposed arguments and exact deductions.
+
+## Drawing and composition · Edward Tufte and Oliver Byrne
+
+The reference is a modern mathematical atlas. Keep the atmosphere of the
+existing guides. Use these influences to decide what to draw and what to omit.
+
+**Edward Tufte · make comparison easy.** Put words next to their objects.
+Align related quantities. Prefer a direct label at a curve, point or area to
+a trip across the page to a key. Use small multiples when a single change
+matters. Lock the frame, scale, viewpoint and shared objects so that the
+change is the first thing the reader sees. If the scale changes, show the
+factor or name the magnification. Show a scale, baseline, units or uncertainty
+when a reader could reasonably infer a magnitude. Remove redundant axes,
+framing, icons and repeated labels. Quiet space can separate two steps
+more clearly than a box. Use the freed area to enlarge the actual argument.
+
+**Oliver Byrne · let geometry carry a deduction.** A segment, angle, patch or
+point can act as a symbol. Give it a stable colour **and** an independent
+shape, line pattern, sign or label. Carry that same mark through the
+construction, the adjacent equation and the next panel. Pair corresponding
+pieces by position and form. When the proof is about equality or
+cancellation, let the reader trace which pieces match. For a correspondence
+across dimensions name the projection and what it forgets.
+
+**Example.** Show a bitangent with contacts $p$ and $q$ twice at the same
+scale. Keep the line and quartic fixed. Move the solid marker from $p$ to
+$q$ and the open marker the other way. Label the first elliptic tail beside
+the solid marker. The two drawings explain why one bitangent can give two
+marked choices. State the distinct-contact and labelling hypotheses. If
+the curves are sketches, say so. A separate formula or argument must
+supply the count of bitangents and the local branch assertion.
+
+- [ ] Every figure lets the reader check a relation, carry out a construction
+  or see the failure of a tempting inference. Replace a generic flow diagram
+  by the actual mathematical objects when possible.
+- [ ] Draw reproducibly in vectors from exact source data or explicit
+  constructions. Use TikZ or an equivalent source. Keep equal units equal.
+  A schematic can use invented coordinates only when its caption makes
+  clear which relations are represented. Verify every claimed incidence.
+- [ ] Signal exact drawing, projected view, schematic incidence, numerical
+  estimate, real slice or imported fact where the reader needs the distinction.
+  A real slice of a complex variety cannot certify the complex assertion.
+- [ ] Keep line ends, dots, arrowheads, labels and captions separate. Put
+  a label in nearby open space. A short leader can resolve ambiguity.
+  Use solid, dashed and dash-dot strokes for distinct families. Test thin
+  curves and open points on white and in grayscale.
+- [ ] Scale diagrams up before shrinking labels. When improving a small figure,
+  try a 20–30% increase if space permits. Preserve aspect ratio. A TikZ
+  bounding box neither clips stray marks nor proves that they fit.
+
+## White Atlas · print layout
+
+Use a white A4 landscape sheet, 297 × 210 mm. Margins are 15 mm left,
+right and bottom, 14 mm top. The live area is 267 × 181 mm. Keep the
+header, body and footer on one common grid. Use STIX Two Text and Math
+and IBM Plex Mono. The reference pdfLaTeX packages are `stix2` and
+`plex-mono` with T1 encoding. Use regular serif headings, modest emphasis,
+and no automatic running page numbers.
+
+| Element | Size / leading in pt | Placement |
+|---|---|---|
+| Running label, date, URL, number | 9 / 11 mono | Cobalt, consistent baselines |
+| Cover title | 36 / 40 | Narrative, often two lines |
+| Cover description | 15 / 19 | A visual guide to the proof |
+| Formal paper title | 13 / 16 | Exact title, with natural breaks |
+| Plate heading | 22 / 25 | Regular serif, 23 / 26 also fits the sunset series |
+| Orientation | 12 / 14 | Usually one sentence |
+| Panel subhead | 16 / 18 | Regular serif |
+| Body and ordinary figure labels | 10.5 / 12.6 | Ragged right, no paragraph indent |
+| Caption | 9.5 / 11.5 | Secondary ink in its own column |
+| Closing observation | 13 / 16 | Centered bold beneath a quiet rule |
+
+The skewness guides give the preferred proportions. Adjust cover title
+breaks and figure heights to the material. Keep related plates consistent.
+If a page overflows, cut repetition or rebalance the figure and text before
+changing type. Keep displays clear of the prose, typically 6 pt above and
+below. Use faint 0.8 pt horizontal rules for alignment.
+
+| Role | Hex | Typical use |
+|---|---|---|
+| Paper | `#FFFFFF` | Print background |
+| Ink | `#282820` | Prose, equations, main labels |
+| Cobalt | `#254C87` | Established structure, links, running labels |
+| Vermilion | `#AD3D28` | Selected object, exception or contradiction |
+| Ochre | `#94712B` | Intermediate or complementary class |
+| Secondary ink | `#514F45` | Captions and subsidiary lines |
+| Quiet rule | `#F0F0EF` | Approximate 7% ink on white |
+
+Preserve local mathematical colour meanings once introduced. Use darker
+ink for small text on light fills. Give data strokes enough contrast.
+Reserve pale rules for separation. Local illustrative legends take
+precedence over the typical colour roles.
+
+### Cover
+
+Use an unnumbered sheet with a genuine subject identifier at the upper left,
+for example `VISUAL PROOF / SAMPLE SKEWNESS`. Give the left side a narrative
+title, the guide description, formal title, author and month/year. Add a short
+question if the construction needs an invitation. Use the right side for
+one generous mathematical motif with its own caption. The skewness cover
+uses widths 46.6% and 50%, centered vertically with open space above and
+below. Keep the motif and caption together. Avoid decorative panels and
+invented series numbers. Preserve the manuscript's status and attribution.
+
+### Interior plate
+
+1. Set `VISUAL PROOF / 01 / SUBJECT` at upper left. Use two digits for
+   the plate in the header. Start at 01 after the cover.
+2. Leave about 8 pt to the heading, 4 pt to the orienting sentence,
+   11 pt to the rule and 13 pt to the panels.
+3. Top-align two panels of 48.3% live width each, about 129 mm, leaving
+   a 9.1 mm open gutter. Use one full-width sequence for a comparison
+   that needs the space. A column figure around 120 × 54 mm is a useful
+   starting point. Keep each caption immediately adjacent. Align shared
+   baselines and repeated constructions optically.
+4. Use flexible space before the closing rule, then about 10 pt to the
+   centered mathematical observation and 14–15 pt to the footer. If the
+   observation wraps, keep the footer baseline fixed and shorten the body.
+
+### Footer and PDF identity
+
+Follow the **skewness** footer on every new guide, including multi-guide
+repositories. The two items share one baseline at the bottom margin.
+
+```text
+cover    github.com/tavisrudd/<repository>                 A visual guide in six plates
+plate    github.com/tavisrudd/<repository>                                         1/6
+```
+
+The words “cover” and “plate” above label the examples. They do not print.
+Flush left, show the real host, owner and repository in cobalt mono with
+a live HTTPS link to the repository landing page. Flush right, give the
+actual count in words on the cover, then `n/N` on each plate. Count each
+guide independently. The cover is PDF page 1 and plate 1 is PDF page 2.
+Keep the center empty. Avoid a second running title or extra page number.
+
+In TeX, for example, use `\href{https://github.com/tavisrudd/skewness-k3}{\mono{github.com/tavisrudd/skewness-k3}}`
+followed by `\hfill\mono{1/6}`. Substitute the correct repository and
+number. Verify the exported slug against the public destination. Flag an
+unavailable destination in the private brief. Set the PDF title to the guide
+title, author to the actual author, subject to the guide's relation to the
+formal paper title and language to the actual language. Hide link borders.
+
+## README and reproducible build
+
+Put a relative PDF link in the top navigation. After the opening paragraph,
+give the reader a short `## Visual companion` section with a question, the
+precise scope, status where relevant, and a link to the PDF. Embed the
+cover and **every** plate in reading order. Each image opens the PDF.
+
+```markdown
+[![Plate 1. The two solid columns have exponent zero and survive on the divisor.](visual_proof/pages/page-2.png)](visual_proof/cubic-guide.pdf)
+```
+
+Adapt the example to the actual figure. Give each image distinct alt text
+describing the mathematical action or conclusion. Include essential
+conditions in words. With several guides, give each a descriptive heading,
+its own PDF link and separate page paths. Count covers when reporting
+images, exclude them when reporting plates.
+
+1. Keep the TeX, vector inputs, final PDF and page images under
+   `visual_proof/`. Start from a working paper's preamble and layout
+   commands. Replace the metadata, footer target, labels and page total.
+2. Build the complete PDF in isolation with the paper's pinned tools and
+   fixed dates. Render the README images from that PDF, typically with
+   `pdftoppm -png -r 180`. Keep the entire page and the white background.
+3. Provide an explicit update command and a check that rebuilds without
+   modifying tracked files. Compare bytes and file sets. Catch missing,
+   changed and surplus pages. Document the commands in the paper.
+4. Inspect the final rendered files after the last edit. Store decisions and
+   verification in the private review record. Leave approved pages alone
+   once the requested changes pass.
 
 ## Interactive edition
-Use the same typography and palette semantics. Controls reveal an operation (e.g. select a chord, change a matching, inspect a determinant), not dashboard-style cards. Keep figure and caption rules confined to their own grid columns, with a clear gutter. Use responsive navigation with compact breadcrumbs (no Home prefix), 7% separators, and no permanently visible index scrollbar. Preserve keyboard and touch access. Use stable URLs and actual mathematical data.
 
-## Approval checklist
-Compile the entire document; preserve proof plate count and mathematical prose except explicitly approved changes. Inspect every page at normal reading size for clipping, overlaps, contrast, labels, spacing and equation legibility; check grayscale, links and numbering. Avoid additional editorial or mathematical changes after the requested refinements are resolved.
+Keep the print typography and mathematical encodings. The web Atlas uses
+warm paper `#F2EEE3`. Carbon uses `#181819` with ivory ink `#EAE4D8`.
+Check contrast in both. Let a control perform a mathematical operation,
+such as selecting a chord, changing a matching or inspecting a determinant.
+Use actual data and stable URLs. Keep each figure and caption rule within
+its column, with an open gutter. Use responsive navigation, compact
+breadcrumbs without a Home prefix, 7% separators and no permanently visible
+index scrollbar. Check keyboard, touch and narrow screens. Preserve the
+reader's place and make the starting state recoverable.
+
+## Sign-off
+
+- [ ] **Mathematics.** Check each figure, formula, caption and conclusion
+  against the pinned passage. Recheck signs, exceptional cases, counts,
+  normalizations, arrows and legend against the drawing itself. For restyles,
+  compare with the approved text. Verify that the last page answers the
+  opening question within the advertised scope.
+- [ ] **Reading.** Run the voice check. Read the sequence as thumbnails for
+  continuity and pacing. Have another reader explain the most delicate
+  inference using just the guide. Address substantive ambiguities.
+- [ ] **Print.** Compile all pages. Resolve missing glyphs, bad references,
+  overflows and material spacing warnings. Inspect **every** page at normal
+  reading size in colour and grayscale. Check collisions, clipping, whitespace,
+  contrast, small markers, labels, baselines, equation breaks and footer fit.
+  A clean log cannot detect two overlapping TikZ labels.
+- [ ] **Navigation.** Check title, author, date, status, PDF metadata, number
+  of plates, header and footer sequence. Test every page's repository link.
+  Inspect the README at reading width. Check alt text, relative paths,
+  image order and count, PDF links and existing DOI links.
+- [ ] **Delivery.** Run the paper's check from the authoritative source.
+  Preserve mandatory text and compare the disclosure with the standard.
+  Follow `notes/export-and-mirror-conventions.md` for local synchronization.
+  Verify the export from the pinned commit, replay the checks in the clean
+  standalone repository and check the local tag. Tavis handles remote
+  pushes, releases and DOI publication.
+
+## Calibration shelf
+
+- **The original Clebsch example** (`clebsch-I-geometry-from-absence.pdf`)
+  lets you join six points in pairs, then asks what the fifteen lines
+  *miss*. That reversal is the model for a cover question.
+- **The original oscillator source** (`noise_visual_proof.tex`) sets the
+  imaginative, economical rhythm. Use the White Atlas print palette above.
+- **House template.** Open
+  `papers/skewness-k3/visual_proof/skewness_visual_proof.tex` and its PDF
+  together. Use the preamble, first two pages and footer as the reference.
+  See also `papers/skewness-distribution/visual_proof/distribution_visual_proof.tex`.
+- **Publication examples.** See `papers/conference-noise-metastability/README.md`
+  for embedded plates and `papers/sunset-monodromy/` for multiple guides.
+  Check all counts against the new files.
+
+The originals illustrate the intended effect. This guide and the in-tree
+templates supply the details needed to work without the originals.
