@@ -77,7 +77,7 @@
 \end{tikzpicture}
 \par\vspace{12pt}\raggedright
 \captionline{Three distinct positive masses. In the integral basis
-$\gamma,\delta$, the translates of the sphere $\delta$ generate exactly
+$\gamma,\delta$, the mass windings of the sphere $\delta$ generate exactly
 the points with even first coordinate. The shaded fundamental cell has
 area two in lattice units. The drawing uses an oblique basis for clarity.}
 \end{minipage}
@@ -88,7 +88,7 @@ area two in lattice units. The drawing uses an oblique basis for clarity.}
 {Transport a cycle around a loop in momentum squared. How much of the integral isometry group do such loops generate?}
 \begin{panel}
 \sub{A sphere collapses}
-The sunset graph has $n\ge3$ parallel edges with masses $m_i>0$.
+In two spacetime dimensions take $n\ge3$ parallel edges with masses $m_i>0$.
 Its resolved hypersurface has complex dimension $h=n-2$. Write
 $s$ for momentum squared. On the positive part use logarithms
 $r_i$ with $r_n=0$.
@@ -139,6 +139,11 @@ angles. This torus is $\gamma$.
 \stopfig
 \captionline{Exact local model for $h=1$ with $z_1=t/z_2$. The sphere uses the positive ray. In every dimension the common point has all phases zero, with complementary radial and angular tangents. See \S4.}
 \end{panel}
+\par\vspace{14pt}\ruleline\vspace{9pt}
+Let $T$ be the rational part of middle homology carrying the homogeneous periods of the resolved compact fibre $X_s$.
+Put $\Lambda=H_h(X_s,\Z)/\mathrm{torsion}$. When all subset sums of the masses are distinct,
+momentum loops generate a subgroup of finite index in the integral isometry group of $T\cap\Lambda$.
+Plates 4--5 ask a different question about the index of a lattice of cycles inside $T\cap\Lambda$.
 \takeaway{An intersection of absolute value one makes both cycles primitive in integral homology.}
 
 \plate{2}{THE FACTORIAL}{A volume and a finite difference give the integer $n!$}
@@ -149,13 +154,14 @@ Set $w(r)=\max_i r_i-\min_i r_i$ including $r_n=0$. Since
 $\log f=w+O(1)$, the leading volume is controlled by $w\le1$.
 \startfig
 \begin{tikzpicture}[scale=2.33]
+ \fill[secondary!6] (0,0)--(1,0)--(0,-1)--(-1,-1)--cycle;
  \fill[cobalt!13] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
  \fill[ochre!19] (0,0)--(0,1)--(-1,0)--(-1,-1)--cycle;
  \draw[axis] (-1.27,0)--(1.43,0) node[right] {$r_1$};
  \draw[axis] (0,-1.24)--(0,1.33) node[left] {$r_2$};
  \draw[cobalt,thick] (-1,-1)--(0,-1)--(1,0)--(1,1)--(0,1)--(-1,0)--cycle;
  \draw[ghost] (-1,-1)--(0,0);
- \foreach \x/\y/\i in {-.51/0/1,0/-.51/2,.5/.5/3}
+ \foreach \x/\y/\i in {-.44/.19/1,.21/-.4/2,.5/.5/3}
    \node[fill=white,inner sep=1.5pt] at (\x,\y) {min $r_{\i}$};
  \node[below right] at (1,0) {$1$};
  \node[above left] at (-1,0) {$-1$};
@@ -195,6 +201,9 @@ The weight calculation in \S\S3--4 gives a single longest block.
 The equal-radii torus is the inverse image of the barycentre of
 the corresponding crossing simplex, with multiplicity one. Its
 class spans the bottom line of that block.
+Since $\log U$ is skew adjoint, the top power has kernel
+$\gamma^\perp$. With radial and angular frames ordered as in \S4,
+$(\delta,\gamma)=(-1)^{h(h-1)/2}$. The shift in $\log s$ gives
 \[
                    (U-I)^h\delta=(-1)^h n!\,\gamma .
 \]
@@ -203,13 +212,18 @@ class spans the bottom line of that block.
 
 
 \plate{3}{THE INTERSECTION NUMBERS}{Three exponential terms count every intersection}
-{Wind $q_i=m_i^2/s$ around zero $a_i$ times, using equal windings for equal masses. Call the transported sphere $\delta_a$.}
+{Near $q_i=m_i^2/s=0$ the mass windings commute. Write $\delta_a$ for the sphere after $a_i$ turns in each slot, equal within each mass group.}
 \begin{panel}
 \sub{Read a branch at the threshold}
 Put $u=s_*/s$ and let $P_a$ denote the continued sphere period
 in the normalization of \S5. Differentiate with $(u\partial_u)^j$
 for $j=\lfloor(n-1)/2\rfloor$. In the resulting singular term
-we divide by the same positive function on every branch. It grows
+on the span of the translates, use the same positive divisor on every branch. For $p_i=m_i/\sum m_j$ this is
+\[
+       \sum_{k\ge1} k^j u^k\sum_{|\alpha|=k}
+          \binom{k}{\alpha}^{\!2}\prod_i p_i^{2\alpha_i}.
+\]
+It grows
 like $(1-u)^{-1}$ for odd $n$ and $(1-u)^{-1/2}$ for even $n$.
 \startfig
 \begin{tikzpicture}[x=1.12cm,y=1.05cm]
@@ -291,7 +305,9 @@ of \S6 the three terms on plate 3 multiply by
                  t-2+t^{-1}=t^{-1}(t-1)^2=t^{-1}v^2 .
 \]
 Multiplying by $t^{-1}$ is invertible. Quotienting by the kernel
-of multiplication by $v^2$ leaves its image.
+of multiplication by $v^2$ leaves its image. The matrix rank
+is $\dim T$ by the Jordan chain count. Thus the translates span $T$
+and the radical consists exactly of relations among the cycles.
 \startfig
 \begin{tikzpicture}[x=.98cm,y=1.14cm]
  \node[anchor=east] at (0,.7) {diagonal};
@@ -326,8 +342,8 @@ in either order. The square $v^2$ includes both.
 \captionline{A dot means a variable is already present. The other
 products contain a repeated variable and vanish. Each path contributes one copy of the same top monomial.}
 \medskip
-For a group of $n_j$ equal masses the corresponding variable may
-have degree up to $n_j$. Filling both gaps in that variable gives
+For a group of $n_j$ equal masses we impose $v_j^{n_j+1}=0$.
+The maximum degree in that variable is $n_j$. Filling both gaps in that variable gives
 coefficient one. The top monomial now represents
 $\pm(\prod n_j!)\gamma$ by comparison with the diagonal.
 \end{panel}
@@ -404,7 +420,6 @@ $192$ is a discriminant, and the square-root argument does not apply.
 {Let $\Gamma$ be the group obtained by varying only $s$ on the saturated period lattice. We want the local transformation in every sphere used in the proof.}
 \begin{panel}
 \sub{Follow the punctures}
-The lattice contains all integral cycles in the rational period space.
 The nonzero finite thresholds are the distinct nonzero values
 $(\sum_i\pm m_i)^2$. A turn of a squared mass changes the sign of
 its square root. Away from collisions the points can exchange places.
@@ -427,6 +442,10 @@ its square root. Away from collisions the points can exchange places.
 \end{tikzpicture}
 \stopfig
 \captionline{Schematic braid of two moving punctures, with others omitted. The curves cross only in projection. The initial and final punctured planes are the same. The base point $s_0$ stays beyond all thresholds.}
+\medskip
+For $1,2,3,10,20$, keep $1,2,3$ together because $1+2=3$.
+The other values can each move separately since each exceeds the sum
+of all earlier values.
 \end{panel}\hfill
 \begin{panel}
 \sub{Carry the small loop with them}
@@ -440,20 +459,22 @@ access path as well as the small loop.
   \foreach \xx in {2.3,6}{\hole{\xx}{\y}}
   \fill[ink] (8.1,\y) circle(2.6pt);
   \draw[cobalt] (8.1,\y).. controls (7.5,\y+1) and (\x+1,\y+1.2)..(\x,\y+.8);
-  \draw[flow] (\x,\y+.8) arc[start angle=90,end angle=410,x radius=.6,y radius=.8];
+  \draw[cobalt] (\x,\y) ellipse [x radius=.6,y radius=.8];
+  \draw[flow] (\x,\y+.8) arc[start angle=90,end angle=180,x radius=.6,y radius=.8];
   \node[left] at (0,\y) {$\name$};}
  \node[below=5pt] at (8.1,0) {$s_0$};
 \end{tikzpicture}
 \stopfig
-\captionline{Schematic based meridians. Any extra winding of the
+\captionline{Schematic based meridians. Retrace each access path on return. Any extra winding of the
 access path only conjugates by a momentum loop. The bundle of
 punctured planes makes the fibre group normal, so $VMV^{-1}\in\Gamma$
 even if $V$ itself lies outside $\Gamma$.}
 \medskip
-A collision is allowed when the mass parts can move independently
-while preserving all signed-sum equalities. In $1,2,3,10,20$ keep
-$1,2,3$ together. The other two mass values move independently
-because each exceeds the sum of all earlier values. See \S7.
+For distinct mass values $a_j$ of multiplicities $n_j$, test every
+relation $\sum b_ja_j=0$ with integral $|b_j|\le n_j$. Require
+$\sum_{j\in I} b_ja_j=0$ in each part $I$. This preserves all existing
+collisions. Perturb the loops to avoid new ones. We need two parts
+for odd $n$, or two parts of one edge each for even $n$ (\S7).
 \end{panel}
 \takeaway{The conjugated transformation belongs to the fixed-mass group and acts in the direction $V\delta$.}
 
@@ -489,7 +510,8 @@ period space and gives finite index.}
 \begin{panel}
 \sub{Agree in the plane, differ in space}
 A diagonal translate $w=U^k\delta$ can be chosen outside $P$
-with $(u,w)\ne0$. Write $w=w_0+r$, where $w_0\in P$ has integer
+with $(u,w)\ne0$. Indeed each tail spans dimension $h+1>2$, and
+the pairing is a nonzero polynomial in $k$. Write $w=w_0+r$, where $w_0\in P$ has integer
 coordinates by evenness of $\chi$. The line through $r$ is the radical of
 $P+\Q w$, perpendicular to the whole three-space.
 \startfig
@@ -513,6 +535,8 @@ removes a possible minus sign.}
 \medskip
 For $(x,w_0)\ne0$, applying $A^{-1}$ leaves a nonzero displacement
 along $r$. The word fixes $r$ and is the identity on the quotient.
+The transported unit crossing on plate 1 makes each of $u,v,w$
+a generator of the corresponding integral variation image.
 \end{panel}
 \takeaway{With Zariski density from \S2, the shear meets the Singh--Venkataramana criterion for finite index.}
 
@@ -549,7 +573,7 @@ give a rational totally isotropic plane, as verified in \S10.
 \sub{Generate each radical}
 The unipotent radical at $r$ fixes that vector and acts trivially on the successive quotients of $0\subset\Q r\subset r^\perp\cap W\subset W$. Its transformations $E_r(x)$ in \S10 add their
 parameters $x$ in the three-dimensional space
-$(W\cap r^\perp)/\Q r$. Here $R_v$ denotes reflection in $v$.
+$(W\cap r^\perp)/\Q r$. The reflection is $R_v(y)=y-B(y,v)v$.
 \startfig
 \begin{tikzpicture}[x=1.18cm,y=1.04cm]
  \node at (0,2) {$R_{v'}R_v$};
@@ -586,11 +610,10 @@ A quadratic space of matrices with square $2\det$ realizes them.
  \foreach \x/\y/\a/\b/\c/\d in {0/0/0/0/0/1,5/0/1/0/2/1,0/3/0/1/0/1,5/3/1/1/2/3}{
   \node[anchor=east] at (\x,\y) {$(\a,\b)$};
   \node at (\x+1.54,\y) {$\begin{pmatrix}1&\c\\ \b&\d\end{pmatrix}$};}
- \draw[flow] (2.73,0)--(3.67,0);
- \draw[flow] (2.73,3)--(3.67,3);
+ \draw[flow] (2.73,0)--(3.67,0) node[midway,above] {$\cdot F$};
+ \draw[flow] (2.73,3)--(3.67,3) node[midway,above] {$\cdot F$};
  \draw[flow] (1.52,.78)--(1.52,2.22) node[midway,left] {$L\cdot$};
  \draw[flow] (6.54,.78)--(6.54,2.22) node[midway,right] {$L\cdot$};
- \node at (3.2,1.5) {$\cdot F$};
 \end{tikzpicture}
 \stopfig
 \captionline{Each pair labels the first two windings. The remaining
@@ -601,9 +624,13 @@ Write $F=X(1,0)$, $L=X(0,1)$ for the lower right and upper left
 matrices of the diagram, with $X(x,y)$ the matrix at $(x,y)$.
 The product $R_XR_I$ acts by $Y\mapsto XYX$. Comparing $X=LF$
 with the two possible orders for $L$ and $F$ isolates a commutator
-on each side. For a fifth sphere, these let us reduce
-the projection to upper triangular form in two ways. The reductions
-keep its component outside the four-space fixed.
+on each side.
+\medskip
+
+Write the fifth sphere $z=\delta_{0,0,2}=P+q$ with projection $P$
+onto this four-space and nonzero perpendicular component $q$.
+The two commutator actions reduce $P$ to upper triangular form in
+two ways, preserving the same $q$.
 \end{panel}\hfill
 \begin{panel}
 \sub{Compare the two diagonals}
@@ -626,15 +653,18 @@ scalar on the diagonal.
 \stopfig
 \captionline{Exact values for four edges. One turn gives the same
 difference twice. Two turns give opposite differences and nonzero
-traces. The three parameters now span, as on plate 8.}
+traces. The reductions give two roots $z_1,z_2$.}
 \medskip
 For two turns the projection is
 $\left(\begin{smallmatrix}1&8\\4&9\end{smallmatrix}\right)$.
 Its determinant is $-23$. Reducing the first column gives
 $(1,0)^t$ and forces the other diagonal entry to be $-23$.
-For all even $n\ge4$, the signed Euclidean reduction in \S11 uses
-the congruence $3^{n-2}\equiv1\pmod8$ to control the ambiguous signs.
-The argument proves finite index without computing the group index.
+Thus $I,z_1,z_2$ are independent modulo $r$. Subtracting the roots
+cancels $q$ and leaves a nonscalar diagonal. The traces are the
+nonzero coefficients in $R_{z_i}(I)=I-\operatorname{tr}(P_i)z_i$
+for the reduced projections $P_i$. This supplies three parameters
+as on plate 8, and $R_L$ supplies the opposite radical.
+For general even $n$, \S11 controls the signs using $3^{n-2}\equiv1\pmod8$.
 \end{panel}
 \takeaway{With distinct subset sums the fixed-mass group has finite index for every $n\ge3$. Some collisions are allowed too.}
 \end{document}
