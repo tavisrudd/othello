@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -302,7 +303,12 @@ def main() -> int:
     args = parser.parse_args()
 
     check_public_surface()
-    subprocess.run(["make", "-C", "visual_proof", "check"], cwd=PAPER, check=True)
+    guide_hashes = (PAPER / "verification/guide.sha256").read_text(encoding="ascii")
+    expected = "".join(
+        f"{hashlib.sha256((PAPER / name).read_bytes()).hexdigest()}  {name}\n"
+        for name in sorted(GUIDE_BINARIES)
+    )
+    require(guide_hashes == expected, "visual guide checksum or inventory mismatch")
     check_metadata_and_formal_boundary()
     examples = run(["python3", "verification/replay_examples.py", "--check"], PAPER)
     require(examples.returncode == 0,

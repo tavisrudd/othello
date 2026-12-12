@@ -70,7 +70,7 @@ for this recursion; in particular, the zero-functional nonconfinement cost
 
 ## Visual companion
 
-Labelled recovery costs and their exact composition. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+Labelled recovery costs and their exact composition. Read the [print guide](visual_proof/guide.pdf).
 
 [![Cover. A missing symbol and the helper equations that can recover it.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 

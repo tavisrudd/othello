@@ -50,14 +50,12 @@ verification/explicit-examples.checksums.json
 verification/explicit-examples.json
 verification/explicit-examples.md
 verification/formal-boundary.json
+verification/guide.sha256
 verification/imported-sources.json
 verification/replay_examples.py
 verification/test_annotations.py
 verification/verify_release.py
-visual_proof/Makefile
-visual_proof/build.py
 visual_proof/guide.pdf
-visual_proof/interactive.html
 visual_proof/pages/page-1.png
 visual_proof/pages/page-2.png
 visual_proof/pages/page-3.png
@@ -67,4 +65,3 @@ visual_proof/pages/page-6.png
 visual_proof/pages/page-7.png
 visual_proof/pages/page-8.png
 visual_proof/pages/page-9.png
-visual_proof/tools.nix
