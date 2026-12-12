@@ -22,7 +22,15 @@
 \newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
 \newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
-\newcommand{\sub}[1]{{\sizeat{16}{18}#1\par}\vspace{6pt}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
 \newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
 \newcommand{\repo}{\href{https://github.com/tavisrudd/symplectic-graph-reconstruction}{\mono{github.com/tavisrudd/symplectic-graph-reconstruction}}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
@@ -96,7 +104,7 @@ other. What would the seven lines of the Fano plane have to say?
 \fano
 \end{tikzpicture}\par\vspace{12pt}
 \raggedright
-\captionline{Seven nonzero binary triples, with three on each line.
+\captionline{\argumentlabel{exact example} Seven nonzero binary triples, with three on each line.
 The dashed circle is the line of even-weight triples. Each of its
 three points is the sum of the other two.}
 \end{minipage}
@@ -106,7 +114,7 @@ three points is the sum of the other two.}
 \plate{1}{THE RING DIGIT}{Two rings, one block rule}
 {Reduce a primitive four-vector modulo the maximal ideal. Its residue picks a fibre and its second digit picks a vertex.}
 \begin{panel}
-\sub{Eight lifts over each nonzero residue}
+\sub{Eight lifts per residue}{local argument}
 Use $V=\F^4$ and the form
 \[
  \omega(x,t)=x_1t_3+x_2t_4-x_3t_1-x_4t_2.
@@ -132,7 +140,7 @@ All terms in this last equation are bits. The quotient by each residue
 leaves the corresponding evaluation well defined.
 \end{panel}\hfill
 \begin{panel}
-\sub{One bit decides which levels match}
+\sub{Which levels match?}{visual proof}
 Rows are the two values of $\omega(t,a)$ on $F_x$. Columns are the two
 values of $\omega(x,b)$ on $F_t$. Each level has four vertices.
 \begin{fig}
@@ -158,7 +166,7 @@ to $X$.
 \plate{2}{THE FIBRES}{Find the fibres from the graph}
 {Count common zero tests first. The two possible counts tell us where the eight-vertex fibres are.}
 \begin{panel}
-\sub{Three common tests, two intersection sizes}
+\sub{Three common tests}{visual proof}
 Each vertex has $7\cdot4=28$ zero tests, since $x^\perp$ has seven
 nonzero vectors. Take two distinct vertices $P,Q$.
 \begin{fig}
@@ -186,7 +194,7 @@ independent, so two vertices survive in each.
 \]
 \end{panel}\hfill
 \begin{panel}
-\sub{The residue permutation is symplectic}
+\sub{The residue map is symplectic}{local argument}
 The degree is $120-28=92$. For distinct vertices, 76 common neighbours
 identify pairs in one fibre and 70 identify pairs in different fibres.
 Between distinct fibres an incomplete $X$ block identifies orthogonality.
@@ -216,7 +224,7 @@ the inverse of this automorphism.
 \plate{3}{THE HEIGHTS}{A relabelling can only move the origin}
 {Every binary level partition has a fixed label. Follow three independent labels to see what can happen to a vertex.}
 \begin{panel}
-\sub{Three tests give three bits}
+\sub{Three tests give three bits}{visual proof}
 For each $t\in x^\perp\setminus\{0\}$, take the $D$-neighbours in $F_x$
 of vertices of $F_t$. The two distinct subsets obtained are the two
 levels of $a\mapsto\omega(t,a)$, also when $t=x$. An isomorphism fixing
@@ -240,7 +248,7 @@ so the map is $a\mapsto a+h(x)$ for a height
 $h(x)\in V/\langle x\rangle$.
 \end{panel}\hfill
 \begin{panel}
-\sub{Read the change at the zero vertices}
+\sub{Read the zero vertices}{local argument}
 In $X_0$, for $x\perp t$, the two vertices with heights zero are in
 relation $D$. Their images in $X_W$ must still be in relation $D$.
 The block rule on Plate 1 forces
@@ -264,7 +272,7 @@ look for three choices of $x$ that make the $t$-height disappear.
 \plate{4}{THE LINE EQUATION}{Add the three tests on a line}
 {Work in $U=\langle e_1,e_2,e_3\rangle$. Choose the test residue using the normal of the line.}
 \begin{panel}
-\sub{Use one test residue three times}
+\sub{Use one residue three times}{local argument}
 Write $L=\langle x,y\rangle\subset U$ and $z=x+y$. The unique nonzero
 normal $n_L\in U^*$ vanishes on $L$. Extend it by zero on $e_4$ and choose
 $t$ with $\omega(t,-)=n_L$ on $V$ for this extension. Then $t$ is
@@ -286,7 +294,7 @@ The terms involving $h(t)$ cancel because $x+y+z=0$. Only the
 three normal evaluations of the point heights remain.
 \end{panel}\hfill
 \begin{panel}
-\sub{The other side is a carry}
+\sub{The carry on a line}{local argument}
 The lifted equality $[x]+[y]-[z]=2[x\odot y]$ holds coordinatewise
 over $\Z$, where $\odot$ means coordinatewise product. Pair with $[t]$
 and read the digit in $2(\Z)$. Addition and subtraction of
@@ -314,7 +322,7 @@ coordinates. The only shared $1$ contributes the only carry.}
 \plate{5}{THE PARITY CHECK}{Seven lines give a contradiction}
 {Read the carries by line. Read the height contributions by point.}
 \begin{panel}
-\sub{Exactly one line carries}
+\sub{Exactly one line carries}{visual proof}
 \begin{fig}
 \begin{scope}[scale=1.24]
 \fano
@@ -334,7 +342,7 @@ vanishes. The dashed line has normal \bits{111}, and Plate 4 gives
 its carry as one.
 \end{panel}\hfill
 \begin{panel}
-\sub{Every point height cancels}
+\sub{Every point height cancels}{visual proof}
 Fix a point $v$. The three lines through it have the three nonzero
 normals in the two-dimensional space of forms on $U$ vanishing at $v$.
 Their sum is zero. For example, at $v=\bits{110}$ the normals are
