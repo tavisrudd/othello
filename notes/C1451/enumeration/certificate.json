@@ -1,0 +1,126 @@
+{
+  "constructions": {
+    "distinct_quarter_even": {
+      "cases": 244,
+      "hits": 208,
+      "max_deviation_instance": [
+        [
+          4
+        ],
+        4
+      ],
+      "max_n_times_deviation": "66/172817",
+      "subsets_per_oracle": 711904
+    },
+    "distinct_quarter_odd": {
+      "cases": 244,
+      "hits": 208,
+      "max_deviation_instance": [
+        [
+          4
+        ],
+        0
+      ],
+      "max_n_times_deviation": "261275/209012",
+      "subsets_per_oracle": 1423808
+    },
+    "forced_balanced_pair": {
+      "cases": 244,
+      "hits": 416,
+      "max_deviation_instance": [
+        [
+          4,
+          4,
+          4
+        ],
+        12
+      ],
+      "max_n_times_deviation": "27555/11763751177",
+      "subsets_per_oracle": 190336
+    },
+    "packet_balanced_pair": {
+      "cases": 244,
+      "hits": 400,
+      "max_deviation_instance": [
+        [
+          4,
+          4,
+          4
+        ],
+        0
+      ],
+      "max_n_times_deviation": "2088/1236800155",
+      "subsets_per_oracle": 45352
+    },
+    "packet_balanced_single": {
+      "cases": 244,
+      "hits": 400,
+      "max_deviation_instance": [
+        [
+          1,
+          1,
+          4
+        ],
+        2
+      ],
+      "max_n_times_deviation": "5579/554",
+      "subsets_per_oracle": 23048
+    },
+    "packet_monodromy": {
+      "cases": 244,
+      "hits": 208,
+      "max_deviation_instance": [
+        [
+          4,
+          4,
+          4
+        ],
+        12
+      ],
+      "max_n_times_deviation": "6153/346",
+      "subsets_per_oracle": 23792
+    },
+    "packet_quarter": {
+      "cases": 244,
+      "hits": 208,
+      "max_deviation_instance": [
+        [
+          4,
+          4,
+          4
+        ],
+        12
+      ],
+      "max_n_times_deviation": "1754/346000029",
+      "subsets_per_oracle": 711904
+    }
+  },
+  "coverage": {
+    "endpoint": 68,
+    "instances": 244,
+    "m=1": 14,
+    "m=2": 60,
+    "m=3": 170,
+    "midpoint": 18,
+    "no_solution": 84,
+    "repeat": 160
+  },
+  "domain": {
+    "lengths": [
+      1,
+      2,
+      3
+    ],
+    "order": "nondecreasing",
+    "targets": "0 through sum inclusive",
+    "values": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "packet_verify_sha256": "9f07b26d5f602897a48ad8541c1474c06d8267f4827f5f49341e8b7c2b23652b",
+  "rows_sha256": "f100beb5b5cf58415d10e7f53933081533e747fff1a27e6eef32813175357234",
+  "schema": 1
+}
