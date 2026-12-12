@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pikepdf
 from selenium import webdriver
@@ -55,7 +56,9 @@ def build(tmp):
         doc.save(pdf, deterministic_id=True)
     links = subprocess.check_output(["pdfinfo", "-url", pdf], text=True)
     linked = {int(row.split()[0]) for row in links.splitlines() if row.rstrip().endswith(URL)}
-    if linked != set(range(1, COUNT + 1)) or "file://" in links:
+    local = any(urlsplit(line.split()[-1]).scheme == "file"
+                for line in links.splitlines()[1:] if line.strip())
+    if linked != set(range(1, COUNT + 1)) or local:
         raise ValueError(f"Check the repository links on the {COUNT} pages: {linked}")
     subprocess.run(["pdftoppm", "-png", "-r", "180", pdf, tmp / "plate"], check=True)
     images = [f"page-{n}.png" for n in range(1, COUNT + 1)]
