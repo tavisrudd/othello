@@ -340,10 +340,10 @@ choose the integration cycle first.
 - Closed cycles. [[https://doi.org/10.5281/zenodo.25128649][sunset-order]] gives the least scalar order for positive
   masses, including repeated masses. See the [[file:../C1455/2026-12-12-order-closeout.md][proof and source map]] and
   [[file:../C1455/2026-12-12-sunset-order-v0.1.0.md][first deposit]]. The order alone does not locate the apparent singularities.
-- Integral structure of closed cycles. Private [[file:../C1458/sunset/sunset-monodromy.pdf][monodromy proof]] and
-  [[file:../C1458/sunset/integral-guide.pdf][visual guide]]. For the five-edge case see the [[file:../C1459/2026-12-12-congruence-closeout.md][hypotheses for level 48]],
-  [[file:../C1459/sunset/sunset-congruence.pdf][congruence proof]] and [[file:../C1459/sunset/level-guide.pdf][guide]].
-- Positive chain. The [[file:../C1462/2026-12-12-sunset-order-v0.2.0.md][local sunset-order v0.2.0 release]] includes polynomial
+- Integral structure of closed cycles. Local [[file:../C1463/2026-12-12-sunset-monodromy-v0.1.0.md][sunset-monodromy v0.1.0]] contains the
+  [[file:../../papers/sunset-monodromy/sunset-monodromy.pdf][integral proof]] and [[file:../../papers/sunset-monodromy/sunset-congruence.pdf][congruence proof]]. Use odd edge count with distinct subset sums for the finite test.
+  The five-edge lattice index 192 and least ambient congruence level 48 measure different things.
+- Positive chain. [[https://doi.org/10.5281/zenodo.25130889][sunset-order v0.2.0]] includes polynomial
   forcing, nonlinear order and joint independence. The [[file:../C1455/2026-12-12-uncut-affine.md][original argument]]
   and subsequent integral calculations remain private research notes.
   The [[file:../C1460/2026-12-12-uncut-audit.md][C1460 audit]] leads to the [[file:../C1460/2026-12-12-polynomial-source.md][threshold cancellation]],
@@ -353,7 +353,7 @@ choose the integration cycle first.
   positive masses, the [[file:../C1461/2026-12-12-translation-closeout.md][private translation results]] give indices two
   and 3,145,728 in full homology at three and five edges respectively.
   At five edges a [[file:../C1461/2026-12-12-quartic-cover.md][rational quartic]] records the four shift classes.
-  The [[file:../C1461/2026-12-12-odd-kernel.md][odd-edge bound and membership test]] use the closed group above.
+  The [[file:../C1461/2026-12-12-odd-kernel.md][odd-edge bound and membership test]] use the closed group above. See the [[file:../main/2026-12-12-sunset-d-review.md][shifts review]] for the revised congruence argument.
 
 * Integral Hodge classes on six elliptic factors
 :PROPERTIES:
