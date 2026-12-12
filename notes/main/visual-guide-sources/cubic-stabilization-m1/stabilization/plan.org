@@ -1,0 +1,75 @@
+#+title: What survives stabilization? · Literature comparison guide
+#+date: 2026-12-12
+
+* Purpose and scope
+
+Tavis approved this fourth guide to =cubic-stabilization-m1= for readers
+comparing the 2026 results on cubic threefolds. Use public work only,
+including the December arithmetic geometry papers. Mark working notes as
+such. Distinguish theorems, deductions from published inputs and limits of
+the tests. The question throughout is what adjoining one variable preserves
+and what a second variable can erase.
+
+This is the literature comparison. The other three guides explain the main
+proof, compare the two proofs with Gong and Xu in detail, and trace our
+applications. Keep the comparison's chronology on public deposits. The
+25 August version contains the core formal cubic argument. Use the current
+paper for the mathematics. Keep personal correspondence out of the deck.
+
+* Five plates following the cover
+
+The cover tracks four members of the arithmetic pencil indexed by 5, 7,
+11 and 13 through two stabilizations. Return to these rows on plate 3.
+
+1. Cai, arXiv:2608.01577v1 (3 August), Theorem 1 and §§1, 3.
+   Draw the powers on a circle, then let the reader shift exponents
+   by integers. The mismatch is visible. The symplectic irrationality
+   result concerns the cubic itself.
+2. Compare the formal proof (25 August, 10.5281/zenodo.22088961, Theorem
+   1.1 and §2) with the independent analytic argument of Gong and Xu
+   (18 September, arXiv:2609.21642v1, Theorem 3.6 and Corollary 3.7).
+   Surface centres enter in dimension four. Walk through the zero
+   contributions and the endpoint counts 2 and 0 of the current formal
+   proof. Do not identify the two invariants.
+3. Tschinkel and Zhang, arXiv:2608.20029v2, Propositions 5.1 and 5.3 at
+   r=0, supply the examples and stable rationality. The upper bound from
+   =cubic-stabilization-irrationality= (Theorems 1.2 and 7.1) combines
+   with the lower bound to give level two. Its separate arithmetic pencil
+   (Theorem 1.3, §6) gives infinitely many first-stabilization classes
+   inside a single stable class.
+4. Voisin, arXiv:2611.14417v2 (November, revised 2 December), Proposition
+   1.6 and Theorem 1.3(a). Compare the two routes to an isogeny. Keep the
+   diagonal and simplicity assumptions visible on the stable route.
+   The working notes =cubic-theta-notes= §6 recover a very general member
+   of a specific seven-dimensional family from its isogeny class. A fixed
+   nine-dimensional family also gives stable birational reconstruction.
+   The count 35 minus 30 explains the limitation of the linear test.
+5. What does the invariant remember? Combine =icosahedral-cubic-pencil=
+   (Theorem C, Propositions 4.1–4.2, Table 2) with Theorem 1.3 of
+   =cubic-stabilization-m1=. The CM fields separate Klein from Fermat
+   and its Fricke partner. Fermat and the partner have matching rational
+   third Hodge structures despite being different cubics. This leaves
+   their first-stabilization comparison undecided by this test. End with
+   the distinct reciprocal pair from =sym5-fano-selmer= (Lemma 2.2,
+   Theorem 1.1). Its two Fano cycles give a Selmer basis. No birational
+   invariance assertion for the classes.
+
+* Open source question
+
+Tavis also recalled a November Tschinkel–Zhang paper. The joint August
+paper has v1 on 20 August and v2 on 28 August. The November paper has
+not yet been identified. Keep this question open for a title or identifier.
+Do not attribute another result to that paper until its text is checked.
+
+* Files and checks
+
+- Source in =guide.tex= here. First assembled at =ce6a26299=.
+- Public assets under =papers/cubic-stabilization-m1/visual_proof/stabilization/=.
+  Keep the TeX, this plan and the local HTML sources private.
+- Rebuild from the repository root with
+  =python3 notes/main/visual-guide-sources/render.py update cubic-stabilization-m1=.
+  Repeat with =check= and run the series label checker.
+- Show each cover, then thumbnail controls inside the details summary.
+  Check the full images and keyboard controls in Firefox. Tavis will
+  verify GitHub's own rendering. Link related paper titles in bold blue.
+  Keep the main title plain and the live repository footer free of underlines.
