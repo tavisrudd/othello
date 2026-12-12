@@ -1,0 +1,1 @@
+{"H1_ext_int_upper_bound": 0, "arith_class_in_E_int": false, "arith_outside_C_int": false, "checks_annihilate_C_int_and_arith": true, "dim_C_int": 0, "dim_E_int": 14560, "exterior_check_rows": 53760, "points": 364, "projected_rank_lower_bound": 14560, "q": 3, "seed": 1, "ti_lines": 3640, "ti_planes": 1120, "upper_bound_rank": 14560}
