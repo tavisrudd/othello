@@ -63,3 +63,12 @@ Then give each eventual article an author-approved editorial brief. Identify one
 ## Private snapshot record
 
 The five ZIPs in the local dispatch folder were assembled from `0a2fadbfb4e7e454252f5537f88bbe5dc583de09`. Each includes a reading order and manifest with input and output digests and excerpt ranges. A and D share the historical closed-proof PDFs. B omits previous reviewer advice and unrelated sections. C contains only the graph and probability derivation. E is for directed research. These are private working copies for Tavis to share selectively. They contain no prior review reports. Never use a review copy as the manuscript authority.
+
+
+## Follow-up dispatch
+
+Private directory `~/Downloads/priority-2026-12-12-followup/` at `4677a1d3b`. Each ZIP opens with `00-START-HERE.md` containing the complete prompt. Use separate fresh chats. C-comparison has first priority, then C-peaks-referee and D-comparison. The first two contain only the graph, window and conditional limit arguments. The last contains the four revised shifts notes and three supporting PDFs. No previous review or private algorithm code is included. Member bytes, CRCs and prompt filenames checked. SHA-256 digests follow.
+
+- C-comparison.zip `960058cd5343e16d5d72bd4c68ba9e0b094f04230255f6e0d1878cb3d2e25ec2`
+- C-peaks-referee.zip `0974bdaf2a4220491eb746105ddb3e436e0694644b5ed1c8cde12a257117c751`
+- D-comparison.zip `8ad701f24d05fca25e91e42870d617989ae403a7871af9db322576b42f03a044`
