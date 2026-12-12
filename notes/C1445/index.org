@@ -37,6 +37,8 @@ Zenodo confirms =skewness-distribution= v0.1.0 on 2026-12-12. All versions use h
 
 Private follow-up to Opus's C1446 report. [[file:2026-12-11-moment-order-and-five.md][Sharp even-moment recurrence order]] proves minimal shift width floor((n-1)/2) for all n, proves the five-sample recurrence and absolute-moment relation, and gives the normalization linking the symmetric-square equation to C1446 §3.3. Conjecture 3 on the absolute period scale remains open. No public changes from this follow-up.
 
+Private order theorem. [[file:2026-12-11-minimal-differential-order.md][Minimal differential order on every interval]] proves the general linear and algebraic orders for the density and its derivatives, the algebraic monodromy group, optimal moment coefficient degree, characteristic-function order and a double Fourier representation. See §12 for checks and remaining gates. Supersedes the open general-order questions in the earlier reports. No change to =skewness-distribution= or its local tag. Priority review remains open.
+
 Start at [[file:../C1439/2026-12-11-c1439-skewness-bound.md][the theorem and interval certificate]]. Freeze the research inputs at =237d4be1bee2fff23fdf61474b8a9ed8d66ac740=. The dependency order is [[file:../C1439/2026-12-11-c1439-conference-segre.md][sphere and quartic]], [[file:../C1439/2026-12-11-c1439-skewness-period.md][absolute period]], [[file:../C1439/2026-12-11-c1439-skewness-cycle.md][cycle and CM normalization]], [[file:../C1439/2026-12-11-c1439-skewness-odd-primes.md][odd valuations]], then the final bound. This card can proceed independently of the wider C1439 reconstruction programme.
 
 * Scope and gate
