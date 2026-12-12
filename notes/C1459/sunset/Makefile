@@ -5,7 +5,7 @@ export SOURCE_DATE_EPOCH
 export FORCE_SOURCE_DATE := 1
 
 .PHONY: all check
-all: sunset-congruence.pdf
+all: sunset-congruence.pdf level-guide.pdf
 
 sunset-congruence.pdf: ../2026-12-12-congruence.md ../2026-12-12-five-edges.md
 
@@ -27,5 +27,7 @@ sunset-congruence.pdf: ../2026-12-12-congruence.md ../2026-12-12-five-edges.md
 	mv "$$build/$@" "$@"
 
 check: all
+	test "$$(pdfinfo level-guide.pdf | awk '/^Pages:/ {print $$2}')" = 8
+	pdftotext level-guide.pdf - | awk '/PRIVATE TECHNICAL DRAFT/ { n++ } END { exit n!=8 }'
 	pdftotext sunset-congruence.pdf - | awk '/Private working notes/ { a=1 } /The factor at three/ { b=1 } /The rank-two endpoint/ { c=1 } END { exit !(a*b*c) }'
 	pdfinfo sunset-congruence.pdf | awk '/^Pages:/ {print}'
