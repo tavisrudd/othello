@@ -81,3 +81,5 @@ predicted 16 = 10 (period index) x 2(3 sqrt3 - sqrt2)/125 (form constant, unprov
 Explicit two-step chain to a IV*,IV*,I6 fibration found, but without 3-torsion; the Gamma0(3)+ fibration is still to locate.
 - [[file:2026-12-11-c1446-correspondence.md][C1446 correspondence note]]
 - [[file:2026-12-11-c1446-explicit-fibrations.md][C1446 explicit fibrations note]]
+
+2026-12-12 independent handoff. The [[file:../main/2026-12-12-five-sample-e-return.md][two-embedding proof review and corrected paragraphs]] gives a route around the earlier fibration search. Use the corrected split at 02:191 and the explicit loop before assembling the argument. The [[file:2026-12-12-five-sample-e-replay/README.md][exact separation replay]] confirms the numerical step. Next have a fresh reader check the combined proof under the stated imports. A short companion for arithmetic geometers would keep the five-sample scale argument distinct from the six-sample result in =skewness-k3=. Approval of scope and publication remains with Tavis.

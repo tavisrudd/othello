@@ -8,6 +8,48 @@
 
 With the repair, the geometric and arithmetic argument gives $R=(T/T_*)^2\in\mathbf Q_{>0}$ and $8R\in\mathbf Z$, with $T_*=4kK(k)^2/15$. An independently accepted enclosure strictly inside $7/8<R<9/8$ then proves $T=T_*$. The divisor-five statistic gives $d_5=20T/\pi^2$. The elliptic expression for $d_5$ follows from these links. The eta-period identification uses the ratio of the two special values, and each special value gives the Gamma expression on its own side. The numeric gate is left to Tavis.
 
+## Coordinator's corrected reading copy · C1446 in clebsch
+
+Use the frozen 02 text with the following substitutions. They supersede the
+unqualified acceptance in the returned report. The direct arithmetic replay
+is now complete. These are private research notes for the proof owner.
+
+**02:116, persistent fibres and loop.** Approach 1 along the real interval
+from the basepoint, make one small positive circuit around 1 and retrace
+the approach, avoiding 0. On the small disc at 1 remove fixed open discs
+in the base $t$ around $0,1,\infty$. The torus and collapsing sphere at
+the entry point are compact and avoid those fibres. Choose the discs
+small enough to miss the cycles and take the parameter disc small enough
+that their boundaries consist of regular fibres. Away from a Milnor ball
+at the moving node the remaining proper family, including its boundary,
+is a submersion over the disc. It is differentiably trivial there by the
+proper submersion theorem with boundary. The local variation is the
+ordinary quadratic Picard–Lefschetz reflection. Including these cycles
+in the resolved fibres gives $\delta'=\delta+(\delta\cdot S)S$ on their
+classes without needing simultaneous resolution of the removed fibres.
+The intersection computation in 02:114 then gives $\delta\cdot\delta'=1$.
+
+**02:191, after the definition of $Q$.** Measure the differential using
+the two continuous coordinate derivations in the smooth source chart.
+They kill the constant uniformizer and preserve the valuation filtration,
+so extend to the completion. Put $a=v(Q)$. If $e+a<2y'$ the two terms in
+$F_X$ have unequal valuations, giving $v(F_X)=e+a$. For $a\le y'$ the
+differentiated equation yields $d+y'-a\ge d$. For $a>y'$ use
+$ds\wedge dQ=ds\wedge dX$ instead. The direct estimate gives
+$d+a-y'>d$. When $e+a\ge2y'$ we have $a\ge2y'-e$ and the two direct
+estimates give at least $d+\max(-y',y'-e)\ge d-e/2$.
+
+**02:224–237.** The C1446 replay bundle at `notes/C1446/2026-12-12-five-sample-e-replay/README.md`
+contains the evidence, commands and independent separation check. The
+returned script reproduced all 15 entries and both sums under two Python
+versions. Thus $7/8<R<9/8$. With the corrected denominator argument,
+$8R$ is the sole integer strictly between 7 and 9. Positivity gives
+$T=T_*$, hence $d_5=16kK(k)^2/(3\pi^2)$ under the imports below.
+This removes dependence on the optional $4R$ strengthening. The
+original C1446 closed-form note, item 6, already records its Lawford
+comparison. The remaining task is an independent read of the combined
+proof, including these substitutions, before release.
+
 ## Required repair and finite-place check
 
 1. In the Hensel version, write $a=v(Q)$ and $y'=v(Y')$. If $e+a<2y'$ and $a\le y'$, use the differentiated bound $d+y'-a$. If $e+a<2y'$ and $a>y'$, use $ds\wedge dQ=ds\wedge dX$ directly to get $d+a-y'>d$. In the other branch use $d+\max(-y',y'-e)\ge d-e/2$. For Hensel, measure the extended derivatives in the same two coordinate directions. The coordinate derivations kill a constant uniformizer, preserve its valuation filtration and extend continuously to the completion.
@@ -21,7 +63,7 @@ With the repair, the geometric and arithmetic argument gives $R=(T/T_*)^2\in\mat
 3. **Two CM embeddings (02:128–160).** The cubic nome and the weight-four inversion fix the relative normalization of the two rows independently of $T$. Each integral transcendental lattice is $\langle6,12\rangle$ and admits a reflection to match the Hodge orientation. The complex isomorphism descends to a number field by taking an algebraic point of the finite-type graph locus. The unique norm-12 axes have nonzero real periods, so the algebraic pullback scalar is real and its square is choice-independent. Conjugation carries the isomorphism, the equation of its source, the form and $b_\pm$ together. Both comparisons give the same positive squared ratio, proving rationality without conjugating any transcendental period. The glue distinction between the two source markings is consistent with this argument and unnecessary for rationality.
 4. **Enclosure and modular dependence (02:200–237, 03:13–23).** The chamber substitution gives the AGM integrand. The sign of $3(H')^2-2HH''$ gives the claimed midpoint and trapezoid directions. On the right, $q^2-s^2=4B\ge0$ and $q>0$ give $q\ge s$, as the prior review requests. The returned audit's numerical pass is a reported result. I checked neither the table nor its accumulation, the numerical tail cutoff, or the $T_*$ enclosure. Eta inversion on the positive imaginary axis gives $P_0=\sqrt8\,L(f,2)/(4\pi^2)$ by Mellin continuation. Using the $K$ value alone gives the Gamma expression for $d_5$ after the period gate. Using the $L$ value alone gives the Gamma expression for $16P_0$.
 
-## Imports and remaining risk
+## Imports and remaining risk at the time of the non-numeric review
 
 - Checked the published case 70a model, action and invariant lattice, and the characteristic-zero elliptic fibre table, section-to-lattice quotient and additive torsion injection. The input needed from 70a is the complex model and the rank of the fixed space for the symplectic kernel. The real slice and the quotient lattice have their own arguments. The oriented Shioda–Inose statement is confirmed in Shimada's Theorem 1.0.5. [Brandhorst–Hashimoto, §6.4](https://www.numdam.org/item/10.5802/ahl.88.pdf#page=15), [Schütt–Shioda, §4.5](https://arxiv.org/pdf/0907.0298#page=14), [Theorem 6.3](https://arxiv.org/pdf/0907.0298#page=23), [Lemma 7.8](https://arxiv.org/pdf/0907.0298#page=35), [Shimada, Theorem 1.0.5](https://home.hiroshima-u.ac.jp/ichiro-shimada/preprints/tssK3/singK3.pdf#page=4).
 - Matched signature three in the cubic nome, the inversion normalization and $E_4$. Matched $L(f,2)=H^2/(192\pi)$ in the final row of Theorem 5 for the doubled exponents at 1 and 8, with $q=e^{2\pi i\tau}$. Matched $K(k)=\sqrt{(2+\sqrt2)/(128\pi)}\,H$ with elliptic nome $e^{-\pi\sqrt2}$ and the modulus convention. These are theorem imports. [Berndt–Bhargava–Garvan, (1.7), Theorem 2.10, Corollary 3.4 and Theorem 4.2](https://qseries.org/fgarvan/papers/alternativebases.pdf), [Rogers–Wan–Zucker, arXiv:1303.2259v2, Theorem 5](https://arxiv.org/pdf/1303.2259#page=10), [Wan–Zucker, (53)](https://carmamaths.org/resources/jon/LatticeSums/Ksums.pdf#page=14).
@@ -32,6 +74,6 @@ With the repair, the geometric and arithmetic argument gives $R=(T/T_*)^2\in\mat
 
 Read `~/Downloads/E-period-check.md` in full and compared it with all members of `~/Downloads/priority-2026-12-12-followup/E-period-check.zip` and the current `notes/main/2026-12-12-five-sample-e-review.md`. All six member hashes agree with the manifest, including candidate digest `02262dfa8f7b8986af8461b1b4800a34a874d3b540671221763186d85f790e91`. Source N matches at snapshot `68d479fdaf4f51579977957c95ba711ccaf6b439`. The current review adds an Appendix D note after that snapshot. The returned audit describes itself as a re-audit by the candidate's author. Sol independently checked the geometric marking and CM transfer. Terra independently checked the printed gap and the local repair. C1446's card lists `clebsch`, while this review was requested with the `cubic-threefolds` label and the report path under `notes/main/`.
 
-## Mystery ledger
+## Mystery ledger before the coordinator’s replay
 
 The norm-12 real axis and the two unequal real scale factors account for the apparent marking ambiguity. Rationality and the repaired finite-place estimate explain why a coarse enclosure can determine the scale. The exact remaining evidence is the accepted strict enclosure and the explicit geometric justification for transport on the stated loop. The optional $4R$ bound supplies no additional acceptance condition.
