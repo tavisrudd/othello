@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
-[**Open the manuscript (PDF) →**](clebsch_rigidity.pdf) · [Computational companion (PDF)](clebsch_rigidity_computational_companion.pdf) · [Verification guide](verification/README.md)
+[**Open the manuscript (PDF) →**](clebsch_rigidity.pdf) · [Computational companion (PDF)](clebsch_rigidity_computational_companion.pdf) · [Verification guide](verification/README.md) · [Visual companion (PDF)](visual_proof/guide.pdf)
 
 ## Summary
 
@@ -21,6 +21,30 @@ decoder ambiguity and the orbital pentagon. Uniformly, any *k*-arc whose
 uncovered locus is a nonsingular conic satisfies
 2*k* − 3 ≤ *q* ≤ (*k*(*k* − 1) + 3)/3, reducing each fixed-*k* existence
 problem to finitely many fields.
+
+## Visual companion
+
+Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+
+[![Cover. Six marked points and the geometry forced by their missing directions.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+
+[![Plate 1. Nearest-word decoding and its translation into projective geometry.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+[![Plate 2. Six points, fifteen chords and twelve uncovered directions.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+
+[![Plate 3. Triple chord intersections and the secant coverage count.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+[![Plate 4. Pairings of six vertices bound triple concurrences along each chord.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+
+[![Plate 5. A quadratic containing the holes forces an extremal concurrence pattern.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+
+[![Plate 6. A projective frame and three concurrences determine the coordinates.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
+
+[![Plate 7. The golden quadratic fixes the configuration over F₁₁.](visual_proof/pages/page-8.png)](visual_proof/guide.pdf)
+
+[![Plate 8. Nearest-error supports recover matchings and hexagon combinatorics.](visual_proof/pages/page-9.png)](visual_proof/guide.pdf)
+
+[![Plate 9. Paired conic directions recover the signs of the conference operator.](visual_proof/pages/page-10.png)](visual_proof/guide.pdf)
 
 ## Verification and formal companion
 

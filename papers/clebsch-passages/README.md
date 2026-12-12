@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515) · Originally published 2026-07-29 ([10.5281/zenodo.21682516](https://doi.org/10.5281/zenodo.21682516))
 
-[Read the paper (PDF).](clebsch_passages.pdf)
+[Read the paper (PDF).](clebsch_passages.pdf) · [Visual companion (PDF)](visual_proof/guide.pdf)
 
 The rational twist in Hitchin's double cover of the projective space of
 harmonic cubics is a discriminant rather than a fitted constant: the two
@@ -34,6 +34,24 @@ degree-six zonal harmonics.
 The fixed-icosahedron Clebsch charts in the first theorem are conjugate
 charts over `Q(sqrt(5))`; they are not presented as rational subspaces of
 the standard rational harmonic space.
+
+## Visual companion
+
+The conjugate configurations, triangle cubic and switching rigidity. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+
+[![Cover. Two conjugate icosahedral configurations associated with one cubic.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+
+[![Plate 1. Six axes give two conjugate icosahedral configurations.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+[![Plate 2. A two-sheeted cover illustrates why branch data alone does not fix a square class.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+
+[![Plate 3. Triangle products appear in the Pfaffian of a skew commutator.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+[![Plate 4. Vertex sign switches preserve all triangle products.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+
+[![Plate 5. An aligned four-set reduces outside vertices to sign cuts.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+
+[![Plate 6. Three outside vertices force rigidity; six vertices admit a counterexample.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
 
 ## Source
 

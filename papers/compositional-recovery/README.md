@@ -4,7 +4,7 @@
 
 ## Read the paper
 
-[**Open the paper (PDF) →**](compositional_recovery.pdf)
+[**Open the paper (PDF) →**](compositional_recovery.pdf) · [Visual companion (PDF)](visual_proof/guide.pdf)
 
 **Title:** *Exact Compositional Transfer of Bounded Linear Recovery*
 
@@ -67,6 +67,28 @@ escape costs recomputed at newly formed composite boundaries. At rank one
 the state has an explicit projective description. A single scalar threshold is not sufficient input
 for this recursion; in particular, the zero-functional nonconfinement cost
 `rho_T(I)+d(I⊥)` loses the required functional labels.
+
+## Visual companion
+
+Labelled recovery costs and their exact composition. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+
+[![Cover. A missing symbol and the helper equations that can recover it.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+
+[![Plate 1. Different helper supports recover a failed symbol.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+[![Plate 2. Recovery supports answer distinct availability, price and capacity questions.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+
+[![Plate 3. A quotient identifies coefficient choices yielding the same information.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+[![Plate 4. Joint recovery pays for the union of helper coordinates.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+
+[![Plate 5. An F₄ example shows why unlabelled recovery costs can fail to compose.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+
+[![Plate 6. Functional labels separate the exact cost across disjoint blocks.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
+
+[![Plate 7. Zero and nonzero outside labels give distinct ways confinement can fail.](visual_proof/pages/page-8.png)](visual_proof/guide.pdf)
+
+[![Plate 8. A dual-distance condition transfers minimal recovery supports.](visual_proof/pages/page-9.png)](visual_proof/guide.pdf)
 
 ## Ergodis companion
 

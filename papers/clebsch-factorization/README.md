@@ -5,7 +5,7 @@
 This directory contains the manuscript
 *Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients*.
 
-[Read the paper (PDF).](clebsch_factorization.pdf)
+[Read the paper (PDF).](clebsch_factorization.pdf) · [Visual companion (PDF)](visual_proof/guide.pdf)
 
 Restriction to a conic forgets how its marked points were paired into
 secants.  The paper classifies the full projective matching orbits whose
@@ -20,6 +20,24 @@ point is the only completely reducible Chow point, while `q-2` nonmatching
 orbits retain the same trade.  Complete reducibility therefore restores the
 faithfulness lost off the matching carrier.  A uniform modular argument
 excludes every other matching orbit without a field census.
+
+## Visual companion
+
+Conic restriction, matching trades and the cubic that orients their sheets. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+
+[![Cover. Pairing marked conic points in two ways with the same restriction.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+
+[![Plate 1. Switching pairs changes secant products but preserves their conic restriction.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+[![Plate 2. Equal low-degree moments give a signed relation among evaluation columns.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+
+[![Plate 3. Matching orbits over F₇ and F₁₁ yield two sheets with identical quadratic data.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+[![Plate 4. The first nonzero signed moment is a translation-invariant cubic.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+
+[![Plate 5. The determinant character constrains the classification of two-valued trades.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+
+[![Plate 6. Quadratic balance persists along a conic-fibre direction after factorization is lost.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
 
 ## Files
 

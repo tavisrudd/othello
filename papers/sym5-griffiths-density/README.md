@@ -4,11 +4,35 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](sym5_griffiths_density.pdf) · [TeX source](sym5_griffiths_density.tex) · [Verification guide](verification/README.md)
+[Manuscript (PDF)](sym5_griffiths_density.pdf) · [TeX source](sym5_griffiths_density.tex) · [Verification guide](verification/README.md) · [Visual companion (PDF)](visual_proof/guide.pdf)
 
 **We prove that the symmetric-fifth summand of the rational Griffiths group of codimension-three cycles on E⁵ is infinite-dimensional, both over $`\overline{\mathbb Q}`$ and over ℂ, for almost all elliptic curves E/ℚ.**
 
 This holds with natural density one both among elliptic curves ordered by naive height and among rational j-invariants ordered by height. Explicitly, it holds for every curve with good reduction at 23 and a₂₃(E) = ±3. The result extends to thin families: if a rational function f has a simple preimage of 12 modulo 23 at a point of 𝔽₂₃ where its reduction is regular, the conclusion holds for j = f(v) for a density-one set of rational parameters v, ordered by height. The proof amplifies a single computer-assisted local nonvanishing of an integral 7-adic Abel–Jacobi class along towers of 3-isogenies. Chebotarev's density theorem and a sieve then yield the density results.
+
+## Visual companion
+
+From a local Abel–Jacobi class at 23 to density-one results for elliptic curves. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+
+[![Cover. A local nonzero class at 23 and paths in a three-isogeny tower.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+
+[![Plate 1. Cycles on a fifth power of an elliptic curve and symmetric-fifth cohomology.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+[![Plate 2. Finite arithmetic at 23 detects two coordinates of a local class.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+
+[![Plate 3. A three-isogeny path returns to the certificate residue.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+[![Plate 4. Quadratic twisting distinguishes sibling paths by opposite signs.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+
+[![Plate 5. A cyclic Galois motion and sibling signs distinguish paths.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+
+[![Plate 6. An orbit of dimension nine cannot fit in the six-dimensional torsion bound.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
+
+[![Plate 7. A finite Frobenius test propagates the certificate to other primes.](visual_proof/pages/page-8.png)](visual_proof/guide.pdf)
+
+[![Plate 8. One certificate prime covers a residue class of j-invariants.](visual_proof/pages/page-9.png)](visual_proof/guide.pdf)
+
+[![Plate 9. A sieve over a positive-density set of primes yields density one.](visual_proof/pages/page-10.png)](visual_proof/guide.pdf)
 
 ## Method
 
