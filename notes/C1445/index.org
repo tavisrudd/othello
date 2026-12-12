@@ -22,6 +22,8 @@
 
 Tavis requested a short standalone paper and a proposed editorial charter. The research comes from C1439. Primary readers proposed here are arithmetic geometers working on periods and special values. Give small-sample statisticians a self-contained entry through the exact statistic and its local density.
 
+The [[file:editorial-brief.md][proposed editorial charter]] and [[file:editorial-evidence.md][reader calibration and research inputs]] are private. No author decision is recorded yet.
+
 Start at [[file:../C1439/2026-12-11-c1439-skewness-bound.md][the theorem and interval certificate]]. Freeze the research inputs at =237d4be1bee2fff23fdf61474b8a9ed8d66ac740=. The dependency order is [[file:../C1439/2026-12-11-c1439-conference-segre.md][sphere and quartic]], [[file:../C1439/2026-12-11-c1439-skewness-period.md][absolute period]], [[file:../C1439/2026-12-11-c1439-skewness-cycle.md][cycle and CM normalization]], [[file:../C1439/2026-12-11-c1439-skewness-odd-primes.md][odd valuations]], then the final bound. This card can proceed independently of the wider C1439 reconstruction programme.
 
 * Scope and gate
