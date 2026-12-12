@@ -67,6 +67,8 @@ Private [[file:2026-12-12-sunset-packet-triage.md][Packet V sunset triage]]. Gen
 
 Start at [[file:../C1439/2026-12-11-c1439-skewness-bound.md][the theorem and interval certificate]]. Freeze the research inputs at =237d4be1bee2fff23fdf61474b8a9ed8d66ac740=. The dependency order is [[file:../C1439/2026-12-11-c1439-conference-segre.md][sphere and quartic]], [[file:../C1439/2026-12-11-c1439-skewness-period.md][absolute period]], [[file:../C1439/2026-12-11-c1439-skewness-cycle.md][cycle and CM normalization]], [[file:../C1439/2026-12-11-c1439-skewness-odd-primes.md][odd valuations]], then the final bound. This card can proceed independently of the wider C1439 reconstruction programme.
 
+Private [[file:../main/editorial-briefs/skewness-distribution.md][skewness-distribution editorial brief and review gate]] · [[file:../editorial/checklist.md][required checklist]]. This covers the distribution paper only. Keep the approved =skewness-k3= charter separate.
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a2682d-4680-75ac-a561-b82c64f964ff

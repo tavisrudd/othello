@@ -57,6 +57,8 @@ Formalization targets, in order of tractability:
    or record the exact gap.
 Precedent: Paper V's Lean is deferred by instruction; this card is Tavis's explicit choice for VI.
 
+Private [[file:../main/editorial-briefs/icosahedral-cubic-pencil.md][icosahedral-cubic-pencil editorial brief and review gate]] · [[file:../editorial/checklist.md][required checklist]]. The manuscript and formal supplement have separate evidence boundaries.
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a25e60-2f14-7319-97c7-b2fd99b0c7f2

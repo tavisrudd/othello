@@ -33,6 +33,8 @@ Deferred items from the second cold referee read of =conference-noise-metastabil
 5. Exposition: a statement of main results in the introduction; notation collisions f, τ, κ, L, h, a/b, ρ.
 Every statement change needs claim-row re-review and a single-label digest refresh. A fresh cold read is required before the next release. Every cold referee read for this paper also checks conformance with =papers/style-guide.md= item by item (Tavis, 2026-12-09), excluding the wording of the mandatory AI-disclosure block.
 
+Private [[file:../main/editorial-briefs/conference-noise-metastability.md][conference-noise-metastability editorial brief and review gate]] · [[file:../editorial/checklist.md][required checklist]]. The standing reader and scope decisions in =paper-brief.md= remain authoritative.
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a25b80-7bf7-77e8-9201-07f95417c052

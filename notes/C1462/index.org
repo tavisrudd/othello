@@ -32,6 +32,8 @@
 
 Extend the [[file:../C1455/2026-12-12-sunset-order-v0.1.0.md][closed-period release]] using the [[file:../C1460/2026-12-12-uncut-audit.md][positive-chain argument]]. Retain the concept DOI, title and initial-release link.
 
+Private [[file:../main/editorial-briefs/sunset-order.md][sunset-order editorial brief and review gate]] · [[file:../editorial/checklist.md][required checklist]]. The presentation-only export =v0.2.1= at =daa8aee= retains the mathematics. Both guide builds and the footer links passed.
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a26b11-8f49-7045-8f5a-d961cb951d6c

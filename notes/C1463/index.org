@@ -32,6 +32,8 @@
 
 Use the [[file:../main/2026-12-12-priority-coordination.md][priority plan]] and [[file:../main/2026-12-12-sunset-a-review.md][closed arithmetic review]]. The private C1458 and C1459 proofs and guides at 0a2fadbfb supply the inputs. Check their use of C1455 against =sunset-order= v0.2.0. Readers are arithmetic geometers and Feynman-period specialists.
 
+Private [[file:../main/editorial-briefs/sunset-monodromy.md][sunset-monodromy editorial brief and review gate]] · [[file:../editorial/checklist.md][required checklist]]. The presentation-only export =v0.1.3= at =8a82c41= retains the approved closed scope. Both guide builds and all footer links passed.
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a26b56-9e47-716a-a07c-9f3a32d863b7
