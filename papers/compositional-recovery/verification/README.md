@@ -89,6 +89,9 @@ infer formal coverage from prose or from older external libraries.
 
 `verification/distribution-files.txt` is the explicit shipped-file manifest.
 Every listed text file is scanned for private paths and workflow identifiers.
+The only binary files are the manuscript PDF, the guide PDF and the nine
+numbered page images. The verifier runs `make -C visual_proof check` to
+rebuild the guide in Firefox and compare the PDF and each PNG byte for byte.
 In a standalone checkout, the verifier also requires the Git tracked-file set
 to equal that manifest, apart from the exporter's optional `.gitignore`,
 `PROVENANCE.md`, and `export-manifest.json`.  Those files are scanned when
