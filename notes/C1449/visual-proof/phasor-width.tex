@@ -6,6 +6,9 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How many moments does a recurrence need?},
+ pdfauthor={Tavis Rudd},pdfsubject={Minimum recurrence width for the moments of a planar walk with prescribed step lengths}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{cobalt}{HTML}{254C87}
 \definecolor{red}{HTML}{AD3D28}
@@ -25,7 +28,7 @@
  {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
 \newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
  {\centering\sz{13}{16}\bfseries #1\par}
- \vspace{14pt}\mono{C1449 / PRIVATE TECHNICAL DRAFT}\hfill\mono{\pageno/4}}
+ \vspace{14pt}\mono{C1449 / PRIVATE TECHNICAL DRAFT}\hfill\mono{\pageno/6}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
 \newcommand{\D}{\mathcal D}
 \tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
@@ -43,41 +46,52 @@
  \node[anchor=west] at (-.35,1.57) {$#3$};}
 \begin{document}
 \color{ink}\sz{10.5}{12.6}
-\mono{C1449 / PRIVATE TECHNICAL DRAFT}\par
+\mono{VISUAL PROOF / PLANAR WALKS}\par
 \vfill
-\begin{minipage}[c]{.46\linewidth}
- {\sz{35}{39}How Wide Is a\\Phasor Recurrence?\par}
- \vspace{13pt}
- {\sz{15}{19}A visual guide to the conditional proof\par}
- \vspace{25pt}
- For the moments of a sum of independent phasors, the candidate
- minimum shift span is
- \[
-   r_{\min}=\frac{\D-q_0}{2}.
- \]
- The parity argument gives the upper bound. Equality is conditional on
- the Bessel rank lemma in packet \S2.3.
+\begin{minipage}[c]{.455\linewidth}
+ {\sz{35}{40}How many moments\\does a recurrence need?\par}
+ \vspace{14pt}
+ {\sz{15}{19}A visual guide to the proof\par}
+ \vspace{28pt}
+ {\sz{13}{16}Minimum Recurrence Width for the Moments\\of a Planar Walk with Prescribed Step Lengths\par}
+ \vspace{9pt}
+ \mono{Tavis Rudd / December 2026}
 \end{minipage}\hfill
-\begin{minipage}[c]{.49\linewidth}
+\begin{minipage}[c]{.505\linewidth}
  \centering
- \begin{tikzpicture}[x=.96cm,y=1.65cm]
- \stacks{0/{-6}/2,1/{-4}/1,2/{-2}/3,3/0/2,4/2/3,5/4/1,6/6/2}{6.7}{(1,1,2,2,4)}
+ \begin{tikzpicture}[x=1.18cm,y=1.18cm]
+ \coordinate (P0) at (0,0);
+ \coordinate (P1) at (1,0);
+ \coordinate (P2) at (1,1);
+ \coordinate (P3) at (2.2,2.6);
+ \coordinate (P4) at (3.8,1.4);
+ \coordinate (P5) at (6.2,4.6);
+ \draw[flow,line width=1.25pt] (P0)--node[below] {$1$} (P1);
+ \draw[flow,line width=1.25pt] (P1)--node[left] {$1$} (P2);
+ \draw[flow,line width=1.25pt] (P2)--node[above left] {$2$} (P3);
+ \draw[flow,line width=1.25pt] (P3)--node[above right] {$2$} (P4);
+ \draw[flow,line width=1.25pt] (P4)--node[below right] {$4$} (P5);
+ \draw[white,line width=4pt] (P0)--(P5);
+ \draw[red,->,dashed,line width=1.15pt] (P0)--node[pos=.67,above left] {$Z$} (P5);
+ \node[left] at (P0) {start};
+ \node[right] at (P5) {finish};
  \end{tikzpicture}
- \vspace{10pt}
- \raggedright
- \captionline{Exact counts at the displayed frequencies. Each marker is one
- occupation vector. Height separates vectors at a shared frequency.
- Plate 1 includes the remaining positive frequencies, $8$ and $10$.}
+ \par\vspace{13pt}\raggedright
+ \captionline{One walk with step lengths $1,1,2,2,4$, drawn to scale.
+ Randomize the five directions independently and uniformly.
+ For $H=|Z|^2$, a polynomial recurrence for $\mathbb E H^m$
+ needs at least nine terms. Counting distinct positive signed
+ sums alone would suggest only six.}
 \end{minipage}
 \vfill\ruleline\vspace{10pt}
-\mono{SOURCE / C1445 ALGORITHMIC PACKET, SECTIONS 2.3 AND 2.6}\hfill\mono{FOUR PLATES}
+\mono{C1449 / PRIVATE TECHNICAL DRAFT}\hfill\mono{SIX PLATES}
 
-\plate{1}{COLLISIONS}{One frequency can carry several occupations}
+\plate{1}{COLLISIONS}{Why do five frequencies count as eight?}
 {Equal weights first group the sign choices. Different occupations can then land at the same signed sum.}
 \begin{panel}
-\sub{Count the occupations}
+\sub{Count minus signs at each length}
 Let $H_w=|\sum_i w_i e^{i\theta_i}|^2$ for positive fixed weights
-and independent uniform phases. Write $a_m=\mathbb E H_w^m$.
+and independent uniform phases. Write $M_m=\mathbb E H_w^m$.
 For each distinct weight $a_j$, let $n_j$ be its multiplicity and
 let $k_j$ count the minus signs in that group. Set
 \[
@@ -93,6 +107,11 @@ let $k_j$ count the minus signs in that group. Set
 the $3$ and the triple of $1$'s contribute $\pm3$ and one of
 $3,1,-1,-3$. The two ways to add zero land at $10$.
 Here $\D=16$, $q_0=0$, and seven frequencies carry eight occupations.}
+\medskip
+
+We seek a fixed relation $\sum_{j=0}^s P_j(m)M_{m+j}=0$ for
+all sufficiently large $m$, with polynomial coefficients and
+$P_0P_s\ne0$. Its width is $s$.
 \end{panel}\hfill
 \begin{panel}
 \sub{Keep the size of each stack}
@@ -112,13 +131,20 @@ one value each from $\{-2,0,2\}$ and $\{-4,0,4\}$, and the last
 weight contributes $\pm4$. At $2$ the three contributions
 $(2,-4,4),(-2,0,4),(2,4,-4)$ give the same sum.
 Here $\D=18$, $q_0=2$, and five positive frequencies carry eight occupations.}
-\end{panel}
-\takeaway{Both examples have candidate width eight, conditional on the Bessel rank lemma.}
+\medskip
 
-\plate{2}{PARITY}{One image carries the even-step dynamics}
+Why count a stack more than once? The upper bound comes from
+linear algebra. For the lower bound we show that all the
+different choices in the stack survive in the scalar equation.
+\end{panel}
+\takeaway{Both walks have minimum width eight. Count every marker above a positive frequency.}
+
+\plate{2}{PARITY}{How parity gives an upper bound}
 {The Taylor coefficients alternate parity, so we can store the state immediately after the even-to-odd map.}
 \begin{panel}
 \sub{Two maps alternate}
+The modified Bessel function is
+$I_0(x)=\sum_{m\ge0}(x/2)^{2m}/(m!)^2$.
 Take $y_j=I_0(a_j t)$ and $z_j=y_j'/a_j$. In the coordinates
 $Y_{\mathbf k}=\prod_j y_j^{n_j-k_j}z_j^{k_j}$ the Bessel equation gives
 \[
@@ -137,6 +163,8 @@ have the same rank. Their ranks add to $\D-q_0$, so each has rank
 $r=(\D-q_0)/2$.
 
 \medskip
+Write $A_{oe}$ for the part sending even coordinates to odd
+ones and $A_{eo}$ for the reverse map.
 Writing $Y=\sum_{h\ge0}u_ht^h$ gives
 $(hI-A_1)u_h=A_0u_{h-1}$ for $h>0$.
 Since $y_j$ is even and $z_j$ odd, $u_h$ has the parity of $h$.
@@ -164,7 +192,7 @@ The dashed arrow reads the scalar coefficient from the even vector.}
 
 Expanding phase averages gives
 $F(t)=cY(t)=\sum_{m\ge0}b_m t^{2m}$ with
-$b_m=a_m/(4^m(m!)^2)$. Indeed the multinomial expansion of $H_w^m$
+$b_m=M_m/(4^m(m!)^2)$. Indeed the multinomial expansion of $H_w^m$
 pairs only equal occupation counts from the two conjugate factors,
 giving the coefficients of $\prod_j I_0(a_jt)^{n_j}$.
 
@@ -172,20 +200,162 @@ giving the coefficients of $\prod_j I_0(a_jt)^{n_j}$.
 The $r+1$ outputs $b_{m+1},\ldots,b_{m+r+1}$ are rational rows in
 the same $r$-dimensional state $v_m$. A row dependence gives a
 recurrence after clearing denominators and shifting the start index.
-The ratios of the factorial gauges between integer shifts are rational
-in $m$, so the shift span is preserved in either direction.
+The ratio between the factorial factors at any two fixed shifts is
+rational in $m$, so the width is unchanged.
 \end{panel}
-\takeaway{The parity image gives a recurrence of width at most $(\D-q_0)/2$.}
+\takeaway{The rank of either map gives a recurrence of width at most $(\D-q_0)/2$.}
 
-\plate{3}{LEADING SYMBOL}{A recurrence puts a degree budget on the frequencies}
+\plate{3}{SEPARATION}{How can a scalar equation see all the modes?}
+{The recurrence acts on a single product of Bessel functions. We need to show that the same equation holds for every product of the given degrees.}
+\begin{panel}
+\sub{Look along the oscillating direction}
+Rotate the variable to get $F(it)=\prod_j J_0(a_jt)^{n_j}$.
+At scale $a$ the equation $y''+y'/t+a^2y=0$ has two
+solutions $h_\pm\sim t^{-1/2}e^{\pm iat}$, with expansions
+in inverse powers to every order. Products of these choices
+give $\D$ columns of a fundamental matrix $\Phi$.
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k/\col in {0/cobalt,1/red,2/ochre}{
+ \pgfmathsetmacro{\h}{3.85-1.40*\k}
+ \draw[secondary!55] (1.25,\h)--(7.1,\h);
+ \draw[\col,line width=1pt,domain=0:5.8,samples=150] plot ({1.25+\x},{\h+.37*cos((\k+1)*360*\x/2.9)});
+ \node[left] at (1.21,\h) {$\lambda_{\the\numexpr\k+1\relax}$};
+ \draw[flow] (7.32,\h)--(8.65,\h);}
+ \node[anchor=west] at (8.89,3.85) {$c_{\lambda_1}$};
+ \node[anchor=west] at (8.89,2.45) {$c_{\lambda_2}$};
+ \node[anchor=west] at (8.89,1.05) {$c_{\lambda_3}$};
+ \node at (5.35,.19) {average against $e^{-i\lambda t}$};
+\end{tikzpicture}
+\captionline{Schematic separation by frequency. A column with $k_j$
+minus choices at scale $a_j$ oscillates at $\lambda_{\mathbf k}$.
+Columns at the same frequency stay together.}
+\medskip
+
+For a rational row $b(t)$ let $V$ consist of the constant vectors
+$c$ with $b\Phi c=0$ identically. Divide such a relation by the
+highest remaining power of $t$. A sum of pure oscillations
+tends to zero. Average against $e^{-i\lambda t}$ on $[T,2T]$
+and let $T$ grow. Each frequency has zero coefficient. Repeat
+at every lower power.
+\end{panel}\hfill
+\begin{panel}
+\sub{Rule out an invisible remainder}
+For each frequency component $c_\lambda$, we know $b\Phi c_\lambda$
+and its derivatives decay faster than any power. Why should
+they vanish identically? Stack the rows for successive derivatives
+of $b\Phi$ until the first dependence, writing the stack as
+$B(t)\Phi(t)$. The rows of $B$ are rational.
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[cobalt,line width=1.1pt] (1.25,.6)--(10.8,.6);
+ \node[cobalt,above] at (1.7,.6) {$V$};
+ \draw[ghost] (6.2,3.9)--(6.2,.6);
+ \draw[red,->,line width=1.1pt] (6.2,3.9)--(8.7,.6);
+ \fill[cobalt] (8.7,.6) circle(2.4pt);
+ \fill[ink] (6.2,3.9) circle(2.4pt);
+ \node[above] at (6.2,3.9) {$c_\lambda$};
+ \node[left] at (6.15,2.1) {distance};
+ \node[right] at (7.65,2.45) {$-R B\Phi c_\lambda$};
+ \node[below] at (8.7,.55) {$c_\lambda-RB\Phi c_\lambda$};
+\end{tikzpicture}
+\captionline{A distance estimate, drawn schematically. The solid
+arrow reaches the same subspace $V$ for every sufficiently
+large $t$. Its length tends to zero.}
+\medskip
+
+The stack satisfies a closed linear system, so by uniqueness
+its kernel at every large $t$ is precisely $V$. A rational right
+inverse $B^+$ exists. Put $R=\Phi^{-1}B^+$. The leading columns
+of $\Phi$ are independent after removing the oscillations and
+$t^{-n/2}$, so $R$ grows at most polynomially. Since $B\Phi R=I$,
+the arrow proves $c_\lambda\in V$.
+\end{panel}
+\takeaway{Every rational relation splits by frequency. We can multiply each component by $e^{i\lambda u}$ and keep the relation.}
+
+\plate{4}{ONE LOOP}{Separate the steps even when their sums coincide}
+{One loop around zero mixes the two choices at each step length. Watch how a single change moves the frequency.}
+\begin{panel}
+\sub{The logarithm changes one choice at a time}
+At length $a$ the regular solution $J=J_0(at)$ is real, so it
+uses both conjugate waves $h_+,h_-$. The second solution
+$J\int^t ds/(sJ^2)$ gains $2\pi i J$ on going around zero.
+The loop is $I+N_a$ with $N_a^2=0$. The image and kernel
+of $N_a$ are the line spanned by $J$, so both off-diagonal
+entries are nonzero in the wave basis.
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \i in {0,1,2,3}{
+  \foreach \j in {0,1}{
+   \coordinate (p\i\j) at ({2.45+2.3*\i},{3.7-2.35*\j});
+   \node[fill=white,inner sep=4pt] (a\i\j) at (p\i\j) {$(\i,\j)$};}}
+ \foreach \i/\k in {0/1,1/2,2/3}{
+  \foreach \j in {0,1}{
+   \draw[cobalt,<->,thick] (a\i\j)--(a\k\j);}}
+ \foreach \i in {0,1,2,3}{\draw[ochre,dashed,<->,thick] (a\i0)--(a\i1);}
+ \draw[red,line width=.95pt] (p30) ellipse (.65 and .40);
+ \draw[red,line width=.95pt] (p01) ellipse (.65 and .40);
+ \node at (5.92,4.56) {change one sign on a unit step};
+ \node at (5.92,.38) {change the sign on the step of length three};
+\end{tikzpicture}
+\captionline{Exact slice for $(1,1,1,3,10)$ with the last sign
+positive. A node records minus counts at lengths one and three.
+The circled nodes have the same total frequency $10$.}
+\medskip
+
+Continuation preserves $V$ from Plate 3. The logarithm of the
+tensor product loop also preserves $V$, since it is a polynomial in
+the loop. This logarithm adds the individual $N_a$ actions on
+the tensor factors. Its non-diagonal entries follow the arrows.
+\end{panel}\hfill
+\begin{panel}
+\sub{Conjugate by the phases from Plate 3}
+For $U(u)=\operatorname{diag}(e^{i\lambda_{\mathbf k}u})$,
+conjugating the logarithm by $U(u)$ multiplies each entry
+by $e^{i(\lambda_{\rm out}-\lambda_{\rm in})u}$.
+An arrow changing a single choice at length $a$ therefore
+has frequency $2a$ or $-2a$.
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[axis] (.3,.85)--(11.8,.85);
+ \foreach \x/\lab in {1/{-6},4/{-2},5.5/0,7/2,10/6}{
+  \draw[secondary] (\x,.85)--(\x,.7) node[below] {$\lab$};}
+ \foreach \x in {1,10}{\draw[ghost,->] (\x,.9)--(\x,3.35);}
+ \foreach \x in {4,7}{\draw[flow] (\x,.9)--(\x,2.36);}
+ \draw[secondary,->] (5.5,.9)--(5.5,1.66);
+ \node at (5.5,4.33) {frequency change on the slice};
+ \node at (1,3.64) {length $3$};
+ \node at (10,3.64) {length $3$};
+ \node at (4,2.75) {length $1$};
+ \node at (7,2.75) {length $1$};
+\end{tikzpicture}
+\captionline{Positions are exact. Heights just separate the labels.
+Each change has its own frequency, even at nodes with the
+same total. Allowing the last sign to change adds two more
+frequencies, $-20$ and $20$.}
+\medskip
+
+Independence of these exponentials isolates each raising and
+lowering operator on $V$. Their commutators give diagonal
+operators with entries $n_j-2k_j$ up to nonzero factors.
+Interpolation isolates any occupied node. The arrows reach
+all nodes, so a nonzero $V$ contains the whole space.
+\end{panel}
+\takeaway{An equation for the regular product holds on all $\D$ modes. Rotating back gives the same conclusion for $F$.}
+
+\plate{5}{LEADING SYMBOL}{How does a shift become a polynomial root?}
 {Turn a shift in the moment index into a differential operator on the Bessel generating function.}
 \begin{panel}
 \sub{Translate the shifts}
-Let $\sum_{j=0}^{s}P_j(m)a_{m+j}=0$ be a nonzero eventual recurrence
+Let $\sum_{j=0}^{s}P_j(m)M_{m+j}=0$ be a nonzero eventual recurrence
 over $\mathbb C$, indexed from its first shift. Its width $s$ is the
 distance between its first and last shifts. Multiply by a common
 polynomial vanishing at each exceptional nonnegative index.
-With $\Theta=t\partial_t$ the following operator annihilates $F$:
+With $\Theta=t\partial_t$ the following operator annihilates $F$.
 \[
  L=\sum_{j=0}^s t^{2(s-j)}P_j(\Theta/2-j)
            \prod_{\ell=0}^{j-1}(\Theta-2\ell)^2 .
@@ -193,8 +363,8 @@ With $\Theta=t\partial_t$ the following operator annihilates $F$:
 \medskip
 \begin{tikzpicture}[x=1cm,y=1cm]
  \node (a) at (1.4,1.6) {$b_{m+j}t^{2(m+j)}$};
- \node (b) at (6.2,1.6) {$\displaystyle\frac{P_j(m)a_{m+j}}{4^m(m!)^2}t^{2(m+j)}$};
- \node (c) at (6.2,0) {$\displaystyle\frac{P_j(m)a_{m+j}}{4^m(m!)^2}t^{2(m+s)}$};
+ \node (b) at (6.2,1.6) {$\displaystyle\frac{P_j(m)M_{m+j}}{4^m(m!)^2}t^{2(m+j)}$};
+ \node (c) at (6.2,0) {$\displaystyle\frac{P_j(m)M_{m+j}}{4^m(m!)^2}t^{2(m+s)}$};
  \draw[flow] (a)--node[above] {Euler factors}(b);
  \draw[flow] (b)--node[right] {multiply by $t^{2(s-j)}$}(c);
 \end{tikzpicture}
@@ -222,42 +392,52 @@ $d+2j$, so this polynomial is nonzero.
  \node (degree) at (6.6,1) {$\deg Q\le s$};
  \node (root) at (6.6,-.25) {$\text{root at }\lambda^2$};
  \draw[flow] (w)--(degree);
- \draw[ghost,->] (root)--node[right] {uses Plate 4}(degree);
+ \draw[ghost,->] (root)--node[right] {Plate 6}(degree);
 \end{tikzpicture}
-\captionline{The degree budget is unconditional. The last plate supplies the
-multiplicity charged to this budget at each positive frequency.}
+\captionline{The degree cannot exceed the width. Plate 6 shows how many times
+each squared frequency must occur as a root.}
 \end{panel}
 \takeaway{A width-$s$ recurrence gives a nonzero polynomial $Q$ of degree at most $s$ in the squared frequency.}
 
-\plate{4}{FORMAL MULTIPLICITY}{Each independent mode costs one root multiplicity}
-{The Bessel rank lemma lets the recurrence operator act on the whole formal scalar solution space.}
+\plate{6}{MULTIPLICITY}{Why a single frequency can force a triple root}
+{When several solutions share an exponential, their distinct leading powers force a repeated root.}
 \begin{panel}
-\sub{From vector modes to scalar modes}
-\textbf{Bessel rank lemma (assumed).} The minimal scalar differential order
-of $F$ over $\mathbb C(t)$ is $\D$.
-\medskip
+\sub{Count the modes at one frequency}
+Apply an equation for $F$ to the product system, replacing
+derivatives by rational rows. After rotation this gives a
+row $b$ as on Plate 3. Its kernel contains the regular product.
+Plate 4 shows that the row vanishes identically. Thus the
+equation holds on \emph{all} the product solutions.
 
-Then $c$ is cyclic. If its first $\D$ iterated derivative rows were dependent
-before order $\D$, the dependence would give a lower-order operator
-annihilating $F$. The resulting order-$\D$ scalar operator annihilates all
-outputs $cY$ of the system. Right division by this operator shows
-that $L$ also annihilates all these outputs, since a nonzero remainder
-would annihilate $F$ at smaller order.
 \medskip
+The same argument for the scalar output itself gives zero
+kernel, since its row is nonzero. Its first $\D$ derivative rows
+are therefore invertible as a stack by Plate 3. They recover
+every formal vector from its scalar output and derivatives.
+Rotate back formally. At $\lambda$, remove
+$e^{\lambda t}t^{-n/2}$ from the $q_\lambda$ independent
+scalar series, where $n=\sum n_j$.
 
-For each scale, the formal modified Bessel modes at infinity have
-leading factors $e^{\pm a_jt}t^{-1/2}$ and independent leading vectors
-in the two eigenlines. Products give $q_\lambda$ independent vector
-modes with factor $e^{\lambda t}t^{-n/2}$, where $n=\sum_j n_j$.
-The invertible derivative-row matrix makes scalar projection injective
-on formal solutions. After removing $e^{\lambda t}$, echelonization
-by leading powers yields $q_\lambda$ distinct powers $\alpha$ of $t$.
 \medskip
-
-\captionline{Review gap. The rank lemma is the global input. Packet \S2.3
-proposes to exclude linkages of distinct scales by their adjoint
-exponential parts. The identity-component and possible central-twist
-steps still need an audit for this draft.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \i in {0,1,2}{
+  \foreach \j in {0,1,2,3,4,5}{
+   \ifnum\j<\i
+    \node[secondary] at ({1.2+\j*1.02},{2.75-.76*\i}) {$0$};
+   \else
+    \ifnum\j=\i
+      \node[red] at ({1.2+\j*1.02},{2.75-.76*\i}) {$\bullet$};
+    \else
+      \node[cobalt] at ({1.2+\j*1.02},{2.75-.76*\i}) {$*$};
+    \fi
+   \fi}}
+ \foreach \j in {0,1,2,3,4,5}{\node at ({1.2+\j*1.02},3.53) {\ifnum\j=0 $1$\else $t^{-\j}$\fi};}
+ \foreach \i in {0,1,2}{
+  \node[right] at (7.43,{2.75-.76*\i}) {$\alpha_{\i}=-n/2-\i$};}
+\end{tikzpicture}
+\captionline{Schematic elimination for three series. Each dot
+marks a first nonzero coefficient. Pivots may skip columns.
+The resulting leading exponents $\alpha$ are distinct.}
 \end{panel}\hfill
 \begin{panel}
 \sub{Count roots of the indicial polynomial}
@@ -290,6 +470,14 @@ leading powers, so $b\ge q_\lambda$.
 Since $\lambda>0$, $\xi^d$ is a unit at $\lambda$ and squaring is
 locally invertible there. Thus $Q$ has multiplicity at least
 $q_\lambda$ at $\lambda^2$.
+
+\medskip
+For the cover walk we have $q_2=3$, so $(x-4)^3$ divides
+$Q(x)$. Counting all the roots gives degree at least eight.
+A real polynomial with $l$ nonzero terms has at most $l-1$
+positive roots counted with multiplicity by Rolle's theorem
+and induction. Apply this to a nonzero real or imaginary part
+of $Q$. Even with skipped shifts, nine terms are necessary.
 \end{panel}
-\takeaway{Assuming Bessel rank, $s\ge\deg Q\ge\sum_{\lambda>0}q_\lambda=(\D-q_0)/2$. The upper bound on Plate 2 matches.}
+\takeaway{Every recurrence has $s\ge\deg Q\ge\sum_{\lambda>0}q_\lambda=(\D-q_0)/2$. Plate 2 gives equality for the shortest one.}
 \end{document}
