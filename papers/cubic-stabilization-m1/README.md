@@ -42,7 +42,7 @@ cohomology fiber. The odd-dimension and Hodge refinements keep the full fiber.
 
 ## Visual companion
 
-The numerical obstruction to rationality after one stabilization of a smooth complex cubic threefold. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+The numerical obstruction to rationality after one stabilization of a smooth complex cubic threefold. Read the [print guide](visual_proof/guide.pdf).
 
 [![Cover. An obstruction survives passing from X to X × P¹.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 

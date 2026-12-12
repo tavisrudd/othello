@@ -23,7 +23,7 @@ excludes every other matching orbit without a field census.
 
 ## Visual companion
 
-Conic restriction, matching trades and the cubic that orients their sheets. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+Conic restriction, matching trades and the cubic that orients their sheets. Read the [print guide](visual_proof/guide.pdf).
 
 [![Cover. Pairing marked conic points in two ways with the same restriction.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 

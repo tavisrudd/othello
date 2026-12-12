@@ -64,8 +64,8 @@ def build(tmp):
     images = [f"page-{n}.png" for n in range(1, COUNT + 1)]
     readme = (HERE.parent / "README.md").read_text()
     embeds = re.findall(r"\[!\[[^\]]+\]\(visual_proof/pages/([^)]+)\)\]\(visual_proof/guide.pdf\)", readme)
-    if embeds != images or "](visual_proof/interactive.html)" not in readme:
-        raise ValueError("Check the interactive link and README page order")
+    if embeds != images or "visual_proof/interactive.html" in readme:
+        raise ValueError("Check for a private HTML link or incorrect README page order")
     pages = HERE / "pages"
     extra = [p.name for p in pages.glob("*.png") if p.name not in images]
     if extra:

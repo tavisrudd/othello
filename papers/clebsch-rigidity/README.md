@@ -26,7 +26,7 @@ problem to finitely many fields.
 
 ### Geometry from absence
 
-Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [print guide](visual_proof/guide.pdf).
 
 [![Cover. Six marked points and the geometry forced by their missing directions.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 
@@ -50,7 +50,7 @@ Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [pri
 
 ### Why Fifteen Lines Force the Golden Ratio
 
-The [second guide](visual_proof/golden-ratio/guide.pdf) follows the incidence argument in six plates. How do ten triple concurrences force a quadratic equation? The last two plates trace the consequence for decoder ambiguity and the conference matrix. Run `make -C visual_proof/golden-ratio check` to verify the PDF and images.
+The [second guide](visual_proof/golden-ratio/guide.pdf) follows the incidence argument in six plates. How do ten triple concurrences force a quadratic equation? The last two plates trace the consequence for decoder ambiguity and the conference matrix.
 
 [![Cover. Twelve missed directions constrain the six points that drew the chords.](visual_proof/golden-ratio/pages/page-1.png)](visual_proof/golden-ratio/guide.pdf)
 

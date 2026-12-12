@@ -37,7 +37,7 @@ the standard rational harmonic space.
 
 ## Visual companion
 
-The conjugate configurations, triangle cubic and switching rigidity. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+The conjugate configurations, triangle cubic and switching rigidity. Read the [print guide](visual_proof/guide.pdf).
 
 [![Cover. Two conjugate icosahedral configurations associated with one cubic.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 

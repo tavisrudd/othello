@@ -66,18 +66,14 @@
     "verification/verify_passages_lean.py",
     "verification/verify_release.py",
     "verification/verify_scaffold.py",
-    "visual_proof/Makefile",
-    "visual_proof/build.py",
     "visual_proof/guide.pdf",
-    "visual_proof/interactive.html",
     "visual_proof/pages/page-1.png",
     "visual_proof/pages/page-2.png",
     "visual_proof/pages/page-3.png",
     "visual_proof/pages/page-4.png",
     "visual_proof/pages/page-5.png",
     "visual_proof/pages/page-6.png",
-    "visual_proof/pages/page-7.png",
-    "visual_proof/tools.nix"
+    "visual_proof/pages/page-7.png"
   ],
   "schema": "clebsch-passages-release-files-v1"
 }

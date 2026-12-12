@@ -12,7 +12,7 @@ This holds with natural density one both among elliptic curves ordered by naive 
 
 ## Visual companion
 
-From a local Abel–Jacobi class at 23 to density-one results for elliptic curves. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+From a local Abel–Jacobi class at 23 to density-one results for elliptic curves. Read the [print guide](visual_proof/guide.pdf).
 
 [![Cover. A local nonzero class at 23 and paths in a three-isogeny tower.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 
