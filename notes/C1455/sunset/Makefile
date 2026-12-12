@@ -4,7 +4,7 @@ export SOURCE_DATE_EPOCH
 export FORCE_SOURCE_DATE := 1
 
 .PHONY: all check
-all: sunset-order.pdf
+all: sunset-order.pdf sunset-guide.pdf
 
 %.pdf: %.tex Makefile
 	@set -eu; build=$$(mktemp -d .build.XXXXXX); \
@@ -16,5 +16,7 @@ all: sunset-order.pdf
 	mv "$$build/$@" "$@"
 
 check: all
+	test "$$(pdfinfo sunset-guide.pdf | awk '/^Pages:/ {print $$2}')" = 8
+	pdftotext sunset-guide.pdf - | awk '/PRIVATE TECHNICAL DRAFT/ { n++ } END { exit n!=8 }'
 	pdftotext sunset-order.pdf - | awk '/Private working notes/ { draft=1 } END { exit !draft }'
 	pdfinfo sunset-order.pdf | awk '/^Pages:/ {print}'
