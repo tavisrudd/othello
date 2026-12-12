@@ -168,3 +168,46 @@ Paths: =papers/icosahedral-cubic-pencil/lean/verification/generate_weil_eleven_c
 =WeilElevenRepresentation=, =KleinLinearAutomorphisms=, =KleinMemberExactness=; =lakefile.toml= roots.
 Build notes: dense model products OOM (15.5 GB); rotation-based steps + one theorem per 15 indices: Edges0
 4:12, 5.5 GB. Group certificate OOM even on Nat tuples; probing per conjunct (=GroupProbe=, scratch, to delete).
+
+**** Session end 2026-12-11 (resume Tuesday): state and next steps
+:PROPERTIES:
+:ID: org:01a26852-4a37-71aa-a165-ae302c7687de
+:ADDED: [2026-12-11 Fri 20:35]
+:END:
+Done and verified:
+- Design approved: weak Adler hypothesis =AdlerBound K= (projective linear automorphisms of Klein's
+  cubic finite, card <= 660); projective-equivalence statement; Matsumura-Monsky as a written caution.
+- Generator =verification/generate_weil_eleven_certificate.py= runs clean (all Python asserts: X_i = g T(A_i)
+  integral, coefficients <= 2, 1320 edge relations, witnesses of norm 11^k, Klein invariance, 4 reference
+  pairs, Galois zeta -> zeta^-1, 48 admissible pairs, commutant coefficients with denominator <= 2).
+- Kernel builds that passed: =WeilElevenData=, =WeilElevenModelBlock0-3=, =WeilElevenModel=, =WeilElevenEdges0=
+  (old table encoding; 4:12, 5.5 GB), =WeilElevenGroupCertificate= (list tables; 2:27, 13.1 GB peak).
+- No change to the checker: =conditional_deduction= coverage already exists and is reported separately.
+
+Memory findings (the blocker):
+- Dense 5x5 model products in one theorem: OOM (15.5 GB). Fixed: rotation-based steps
+  (=mulZeta=, =weilStepU/W=, =mulGauss=) and one theorem per 15 indices.
+- Random access into 660-long =![...]= vectors is superlinear in kernel memory; all long tables are now
+  =List= + =List.getD=. The group certificate still peaked at 13.1 GB: next time shard its conjuncts into
+  separate theorems/ranges (as for edges) and measure before the full queue. The system ran critically low
+  on memory at 02:58 UTC (Claude Code reaped the waiting client); run one target at a time.
+
+Not yet compiled (expect fix rounds): =PslElevenGroup= (first errors: unsolved goals at the
+=NatMatrix.toMatrix_*= simp proofs, =x.toMatrix= field notation on the =abbrev NatMatrix= (use
+=NatMatrix.toMatrix x=), =ext= on =Matrix (Fin 2) ...=); =WeilElevenRepresentation=,
+=KleinLinearAutomorphisms=, =KleinMemberExactness= (main theorem =isProjectivelyKlein_iff=),
+=PencilCommutant=, =WeilElevenCertificate=, =WeilElevenEdges1-3= (need rebuild on list data),
+=PaperInterface/KleinMembersExactness= (terminal =kleinMember_exactness=).
+
+Uncommitted on purpose (unvalidated; do not stage until the chain builds): the generator; generated
+=WeilElevenData=, =WeilElevenModelBlock0-3=, =WeilElevenModel=, =WeilElevenEdges0-3=,
+=WeilElevenGroupCertificate=, =WeilElevenCertificate=, =PencilCommutant=; handwritten =PslElevenGroup=,
+=WeilElevenRepresentation=, =KleinLinearAutomorphisms=, =KleinMemberExactness=,
+=PaperInterface/KleinMembersExactness=; =lakefile.toml= roots (all under
+=papers/icosahedral-cubic-pencil/lean/=).
+
+Next (in order): shard/measure =WeilElevenCertificate= and the group certificate; fix =PslElevenGroup=;
+rebuild edges 1-3 one at a time; compile the handwritten chain; then claims.json row thm:klein ->
+=conditional_deduction= (hypotheses: AdlerBound; cautions: projective equivalence vs isomorphism via
+Matsumura-Monsky), reviewer module + axiom audit, README snapshot, cold fidelity read of =AdlerBound=
+against Adler 1978 (not in the literature cache; fetch first).
