@@ -458,6 +458,49 @@ The full proof is in `2026-12-12-lemma-p-elementary-proof.md`. It was drafted by
   - Script SHA-256: `b4524c9aa714…`.
   - The strict rows are the proof's conditions. The `relax+Kd` rows show the wrong value at $q = 4$ when the centre is not constrained to lie on $\tilde\ell_\infty$.
 
+### 6.11 Corollary: $H^2(\GL_3(\F_q), \mathfrak{gl}_3/\F_q)$ for all $q \notin \{2,3,4,8\}$ (2026-12-12)
+
+**Digit-sum lemma.** Let $q = p^k$ and let $s = \sum_{i=1}^m p^{a_i}$ with $0 \le a_i < k$. If $(q-1) \mid s$, then $m \ge k(p-1)$.
+
+*Proof.* Write $\sigma_p$ for the base-$p$ digit sum, so $\sigma_p(s) \le m$. If $n = A + p^k B$, then $n \equiv A + B \pmod{q-1}$ and $\sigma_p(A+B) \le \sigma_p(A) + \sigma_p(B) = \sigma_p(n)$. Folding repeatedly reaches a number in $[1, q-1]$ that is $\equiv s$, and the digit sum never increases on the way. If $(q-1) \mid s$, that number is $q-1$, whose digit sum is $k(p-1)$. ∎
+
+**Weight vanishing.** Use the Lyndon–Hochschild–Serre spectral sequence $H^a(M, H^b(U, X))$, where $M$ is the Levi factor and $U$ the unipotent radical. The Levi factor contains a central $p'$-element $z$, and $H^a(M, Y) = H^a(M, Y^{z})$. So a term with no $z$-eigenvalue equal to $1$ vanishes. Over $\overline{\F}_p$, the eigenvalues of $z$ on $H^b(U,\F_p) \otimes X$ are $\lambda^{s}$, where $s$ is a sum of $m$ powers of $p$ and $\lambda$ generates $\F_q^\times$. For $b = 0, 1, 2$ the number of powers is $m \le 1, 2, 3$. This uses $H^1(U) = U^*$; $H^2(U) = \Lambda^2 U^* \oplus \beta U^*$ for $p$ odd; and $H^2(U) = S^2U^*$ for $p = 2$. The two cases are:
+
+| Case                                 | $z$                          | Weight on the coefficient | Weight on $U$                               |
+|--------------------------------------|------------------------------|---------------------------|---------------------------------------------|
+| $\mathrm{Pts} = \mathrm{Ind}_{G_x}^G N$ | $\mathrm{diag}(1,\lambda,\lambda)$ | $N$: $\lambda$            | $U_x$: $\lambda^{-1}$, so $U_x^*$ has $\lambda^{p^i}$ |
+| $E = \mathrm{Ind}_{G_L}^G Q(L;V/L)$  | $\mathrm{diag}(\lambda,\lambda,1)$ | $Q$: $\lambda^{-1}$       | $U_L$: $\lambda$                            |
+
+By the lemma, a $z$-fixed vector in degree $\le n$ needs $k(p-1) \le n+1$. Hence:
+- $E^G = 0$ for $q \ne 2$;
+- $H^1(G,E) = 0$ and $H^1(G,\mathrm{Pts}) = 0$ for $q \notin \{2,3,4\}$;
+- $H^2(G,\mathrm{Pts}) = 0$ for $q \notin \{2,3,4,8\}$.
+
+All three use Shapiro's lemma.
+
+**Corollary.** For every prime power $q \notin \{2,3,4,8\}$,
+$$\dim_{\F_q} H^2(\GL_3(\F_q),\ \mathfrak{gl}_3/\F_q I) = 1,$$
+and the group is spanned by the class of $1 \to (1+pM_3)/(1+p\F_q) \to \GL_3(W_2(\F_q))/(1+p\F_q) \to \GL_3(\F_q) \to 1$.
+
+For $q = 8$ the dimension is at least $1$. For $p \ne 3$ the coefficient module is $\mathfrak{sl}_3$.
+
+*Proof.* The two short exact sequences of §6.7 and the vanishings above give $(E_3/C_3)^G \cong H^1(G,C_3) \cong H^2(G,K)$, with $K \cong \mathfrak{gl}_3/\F_q$ by Lemma B. Lemma P (§6.10) gives $(E_3/C_3)^G = \F_q[\kappa_3]$. §6.7 Step 4 identifies the image of $[\kappa_3]$ as the $W_2$-lifting class. For $q = 8$, only $H^1(G,\mathrm{Pts}) = 0$ is available, which gives injectivity. ∎
+
+**Consistency.** For $p > 3$ this agrees with UGA VIGRE Algebra Group Theorem 1.2.5 (arXiv:1110.0228v2) through the restriction to $\SL_3$.
+
+**Literature check (bounded; no novelty claim).** No source was located that computes this group for $p \in \{2,3\}$.
+
+| Source                                                                                                  | Read depth                                                                                     | What it covers                                                                                                                                  |
+|---------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| UGA VIGRE Algebra Group, arXiv:1110.0228v2                                                              | partial (see §6.7)                                                                             | Adjoint case only for $p > 3$.                                                                                                                  |
+| D. Stewart, *The second cohomology of simple $SL_3$-modules*, arXiv:0907.4626 (Comm. Algebra 40(12))     | `abstract/metadata only`, via a search snippet                                                 | Finite groups $\SL_3(q)$ only for $p > 7$.                                                                                                      |
+| McNinch, Theorem C                                                                                      | `secondary only`, via a search snippet of arXiv:math/0006105                                   | $\dim H^2(G, \mathfrak g^{[d]}) = 1$ for the algebraic group, with $p > h$.                                                                     |
+| arXiv:2108.13652                                                                                        | `abstract/metadata only`                                                                       | The Lie algebra $\mathfrak{sl}_3$ in characteristic $3$, not the finite group.                                                                  |
+
+Query (standard and extended web search): "second cohomology SL_3(q) characteristic 2 OR characteristic 3 adjoint module H^2 …".
+
+Not covered: Bell 1978 and Dempwolff 1973, which treat natural modules (not read); Sah 1977; MathSciNet. **A pre-submission gate stays open:** a full audit under `notes/literature-audit-conventions.md` is required before any "new" or "to our knowledge" sentence.
+
 **Source.** D. Keppens, *On the history of ring geometry (with a thematical overview of literature)*, arXiv:2003.02881v1. Cache key `arXiv:2003.02881`, SHA-256 `235e04a4b3f1…`. Read depth: partial, namely the §§ on Hjelmslev planes (Cronheim, Artmann), spaces over local rings (Lück, Machala) and embeddings, plus the bibliography entries [A17], [E13] and [J34].
 
 **Replay.** `uv run --no-project --with python-flint==0.9.0 python notes/C1444/run_bundle.py --check`. The `--check` run regenerates every certificate, including `results/collapse_allq.json`. FLINT (LGPL) is used because Ergodis exposes no general dense $\F_q$ rank or nullspace kernel.
