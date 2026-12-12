@@ -1,6 +1,6 @@
 {
   "title": "The Picard-Fuchs Order of the Two-Dimensional Sunset Pencil",
-  "description": "We determine the Picard-Fuchs order of the two-dimensional sunset pencil for every list of two or more positive masses. The order depends only on the multiplicities of equal masses and agrees with the formula predicted by Lairez and Vanhove for distinct masses. Coincidences among signed sums of distinct masses can merge thresholds while preserving the order. The same number is the least scalar differential order of the associated planar walk’s radial Cauchy transform and the minimum coefficient degree of a polynomial recurrence for its moments when the shift width is unrestricted.",
+  "description": "We determine the differential orders of the closed periods and the uncut Feynman integral of the two-dimensional sunset graph with unit propagator powers and arbitrary positive masses. The closed order d depends only on mass multiplicities and proves the formula conjectured by Lairez and Vanhove for distinct masses. The uncut integral has least homogeneous linear order d + 1 and least order d with polynomial forcing. Even nonlinear polynomial differential equations over the closed period field require order at least d. We give a joint independence result for several mass lists and an interpretation of d in terms of polynomial recurrences for planar walk moments.",
   "creators": [
     {
       "name": "Rudd, Tavis",
@@ -16,6 +16,7 @@
     "Picard-Fuchs equations",
     "sunset pencil",
     "Feynman integrals",
+    "algebraic independence",
     "planar random walks",
     "moment recurrences"
   ],
