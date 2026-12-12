@@ -22,6 +22,8 @@ completion line from each =c set ID done --note RESULT=.
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
+[[file:../main/2026-12-12-priority-coordination.md][December DOI order]] · After B, [[file:../C1015/index.org][C1015]] runs alongside C1445. Review the ten-line pencil theorem now. The nine-point balance problem is separate. D follows this pair.
+
 Use =c --lane relconic next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.
 - Legacy lane handoff and context: [[file:../handoffs/2026-07-17-c210.md][2026-07-17-c210.md]]

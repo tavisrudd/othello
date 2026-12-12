@@ -4,9 +4,22 @@
 
 This is a dispatch plan for Tavis and the agents. Card state stays in `c`. The release groupings below are proposals for author approval. No agent publishes. The `priority` lane remains for attribution and overlap issues on released work.
 
-## First dispatch
+## Deposit order
 
-**A is ready locally.** See `notes/C1463/2026-12-12-sunset-monodromy-v0.1.0.md` for the verified tag, both manuscripts and both guides. Publish this before the new portfolio links.
+**A → B → (C1015 and C in parallel) → D → C880.** This is the order for the December priority deposits. The letters name the private packets. Research and review can overlap. Only D needs A mathematically. Start the two parallel reviews while B is being checked. Within that pair take the first verified result. If an earlier proof stalls, advance the next independent one and retain the open check on its own card.
+
+| Turn | Lane and source cards | Handoff |
+|---|---|---|
+| A | `cubic-threefolds` C1463 | [sunset-monodromy v0.1.0](https://doi.org/10.5281/zenodo.25133023) published. Concept DOI [10.5281/zenodo.25133022](https://doi.org/10.5281/zenodo.25133022). No new deposit needed for the badge. |
+| B · next | `gem-mining` C1444 → C1447 | Check projective Theorem C first, then its use in embedded symplectic rigidity. One proposed collection. The projective part can stand alone. |
+| Parallel 1 | `relconic` C1015 | Universal ten-line pencil theorem over every field. Check the human proof and regular-case attribution. Exclude the unresolved nine-point completion. |
+| Parallel 2 · C | `cubic-threefolds` C1445 | Gaussian skewness window. Check sharp precedents and the two peak widths independently. Keep algorithms private. |
+| D | `cubic-threefolds` C1460 → C1461 | Actual shifts of the uncut integral. Compare prior work, then decide the release format after A. No seven-edge prerequisite. |
+| Last | `clebsch` C880 | Recheck the fixed-test upper constant $9/8$ for a proposed `clebsch-passages` revision. The optimal constant remains open. |
+
+Use `c ID` for live card state. These are research sources and priorities, not instructions to reopen closed cards. Approval of a new manuscript, release grouping or revision scope stays with Tavis. C1446 runs separately with its existing team. The `priority` lane tracks attribution issues. C1464 in `build-sys` is deferred automation.
+
+## Review handoffs
 
 **B** requires the primitive normalization and carry check before release. See `2026-12-12-rigidity-b-review.md` for the zero-word counterexample and local repairs.
 
@@ -29,9 +42,9 @@ This is a dispatch plan for Tavis and the agents. Card state stays in `c`. The r
 | D | C1460–61, readers of A interested in the actual integral | Pure translations, exact three- and five-edge indices and the quartic action. | Needs A and the relevant uncut and discrete lemmas. Hold for a separate disclosure decision after A. No wait for seven edges. |
 | E | C1446, K3 and special-function specialists | Only advance the exact five-observation formula if the marked form scale and correspondence close. | Existing team retains ownership. The interval alone cannot settle the multiplier. Under pressure preserve the reduction for later. |
 
-**Architecture recommendation for Tavis.** One new provisional collection each for A, B and C, with D sharing A's version history when coherent. This keeps three different audiences legible and avoids one deposit per lemma. Approve the scope and intended audience before starting a new paper or export. A fallback is a narrower theorem within the approved scope. A scope change beyond it returns to Tavis. Use new release cards in the owning lanes for approved work, with exact allowed paths. Refer to closed research cards as sources.
+**Architecture recommendation for Tavis.** Keep B and C as separate working notes, C1015 as an independent short note, and consider D as a later version of `sunset-monodromy`. This keeps three different audiences legible and avoids one deposit per lemma. Approve the scope and intended audience before starting a new paper or export. A fallback is a narrower theorem within the approved scope. A scope change beyond it returns to Tavis. Use new release cards in the owning lanes for approved work, with exact allowed paths. Refer to closed research cards as sources.
 
-**If quota tightens.** With one release left, take the first of A or B that clears, preferring A on a tie. With two, aim for both. With three, add C if sound or D if ready. If only a short session remains, finish a nearly cleared item and leave a pinned handoff. Avoid opening another large context. A snapshot in Downloads, a Git commit and a local tag each leave the public timestamp outstanding.
+**If quota tightens.** Finish B first if clear. Use the parallel pair in readiness order, then D and C880. A local tag still needs Tavis to publish it.
 
 ## Local release loop
 
@@ -45,7 +58,7 @@ This is a dispatch plan for Tavis and the agents. Card state stays in `c`. The r
 
 ## Public baseline and holds
 
-For older reserves see `2026-12-12-older-results-review.md`. C1015 and C880 have the shortest paths to a focused mathematical disclosure if the first batch stalls.
+For the C1015 proof locators and the short C880 argument see `2026-12-12-older-results-review.md`.
 
 Zenodo versions API checked 12 December 2026. The latest versions seen were [sunset-order v0.2.0](https://zenodo.org/records/25130889), [skewness-distribution v0.8.0](https://zenodo.org/records/25127697), [cubic-theta-notes v0.1.1](https://zenodo.org/records/25114287) and [skewness-k3 v0.1.1](https://zenodo.org/records/25115764). Reuse them as public references. Do not spend the remaining quota redepositing existing results.
 
