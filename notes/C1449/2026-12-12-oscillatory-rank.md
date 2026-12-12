@@ -92,7 +92,15 @@ For the regular vector solution expand $Y(t)=\sum_l y_l t^l$. Each coefficient i
 \]
 The states $v_m=A_0y_{2m}$ belong to one fixed $r$-dimensional subspace. Both $v_{m+1}$ and the output $[t^{2m+2}]F$ are rational linear functions of $v_m$ over $\mathbb C(m)$ by two steps. Therefore $r+1$ consecutive outputs have a rational dependence over this field. Clearing denominators, shifting the starting index and restoring the factorials gives an eventual recurrence of width at most $r$.
 
-Conversely, for a recurrence of width $b$ multiply by a common polynomial to cover all $m\ge0$, preserving $p$ up to a nonzero constant. Write $\Theta=t\partial_t$. Then
+**No exceptional indices.** For moments of any compactly supported finite measure $\mu$ with no atom at zero, an eventual recurrence in this convention holds at all $m\ge0$ without increasing its degree. Indeed on a compact interval containing the support and zero put $E=x\partial_x$ and
+\[
+ \mathcal L(f)=\sum_j\int x^j P_j(E)f(x)\,d\mu(x).
+\]
+It vanishes on $x^M$ times any polynomial for some $M$. Since $\mathcal L$ is continuous in the $C^d$ norm, it also vanishes on $x^M$ times any smooth function. Approximate the highest derivative uniformly by polynomials and integrate back, matching the lower jets at one endpoint. Thus $\mathcal L$ vanishes on smooth functions zero near zero. For a fixed smooth cutoff $\chi$ supported near zero and equal to one there,
+$\mathcal L(f)=\mathcal L(\chi(x/\epsilon)f)$.
+All fixed Euler derivatives in this expression are uniformly bounded on a shrinking support, so the result tends to zero by absence of an atom. Take $f=x^m$. Here the law of $H$ qualifies since conditioning on all but one angle gives zero chance of exact cancellation. This argument retains the original degree in the zero-frequency inequality below.
+
+Conversely, given a recurrence of width $b$, write $\Theta=t\partial_t$. Then
 \[
  L=\sum_{j=0}^b t^{2(b-j)}P_j(\Theta/2-j)
       \prod_{\ell=0}^{j-1}(\Theta-2\ell)^2
