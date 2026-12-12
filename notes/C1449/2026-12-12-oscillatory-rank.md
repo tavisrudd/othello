@@ -119,9 +119,36 @@ For $n\ge2$, $H$ is a nonconstant real analytic function on the torus. Its criti
 \]
 If $f_H$ were smooth near $\lambda^2>0$, split with a cutoff there. The near part after setting $v=h-x^2$ is smooth in $x$ by integration against $v^{-1/2}$. In the far part the kernel including the indicator is smooth with bounded derivatives for $x$ near $\lambda$. This contradicts the localized Fourier result. The argument includes the outer endpoint by zero extension. For $n=1$ the power is a point mass and the moment statement remains valid.
 
-## 7. Checks and Mystery ledger · ej + tt
+**Check of the delayed term.** For unscaled $(3,1,1,1,10)$ the frequency $10$ comes from reversing the length three or all three unit lengths. The relative phases in the circular mean are $i$ and $-i$ after removing the common phase, by the two quadratic stationary points of $\cos\theta$ (each gives $e^{\mp i\pi/4}/\sqrt{2\pi at}$). Substitution in §2 gives $c_1^\pm=\mp i/(8a)$. Thus the constant terms cancel while the next coefficient after removal of the common factors is
+\[
+ \frac18\big[(-1/3+3+1/10)-(1/3-3+1/10)\big]=2/3.
+\]
+The two independent solutions still demand a double root at $100$.
+
+## 7. A finite bound that takes account of collisions
+
+One can improve the delay bound without constructing an annihilator. In $\mathcal O$, entry $(j,k)$, starting at row zero and using the derivative-count columns, has degree at most $j-|k|$ in $z=1/t$. Indeed each derivative increases the degree by at most one, and reaching $k$ needs at least $|k|$ constant-matrix steps. Hence
+\[
+ \deg_z\det\mathcal O\le \binom D2-\sum_k|k|=D(D-1-n)/2.
+\]
+For one length class this forces the determinant to be constant. More information is in the opposite end of the determinant. At each $\lambda$ choose a basis of scalar amplitudes by elimination and let the successive delays be $0=K_{\lambda,1}<\cdots<K_{\lambda,q_\lambda}$. At least one has delay zero because each individual wave product starts with nonzero coefficient. Then
+\[
+ \operatorname{ord}_{z=0}\det\mathcal O
+ =\sum_\lambda\left(\binom{q_\lambda}2+\sum_i K_{\lambda,i}\right).
+\]
+To see this, compute the Wronskian $\det(\mathcal O\Phi)$ in the chosen constant basis. Factor the exponentials and powers $t^{-n/2-K_{\lambda,i}}$ from its columns. By Leibniz, a column with leading power $\alpha=-n/2-K_{\lambda,i}$ is a sum of vectors
+$(\binom jh(i_{\rm c}\lambda)^{j-h})_{0\le j<D}$ with coefficients of leading form $z^h(\alpha^{\underline h}+O(z))$, after normalizing its first amplitude to one. Here $i_{\rm c}=\sqrt{-1}$ and entries at $j<h$ are zero. In a block with one frequency, the selected $h$ must be distinct, so the first possible order is $\binom{q_\lambda}2$. Its coefficient is nonzero. The falling factorial matrix is Vandermonde in the distinct powers of that block, and all the selected column vectors together are independent by Hermite interpolation at the distinct frequencies. Dividing by $\det\Phi$ removes the common leading powers and exponentials. This proves the identity.
+
+The delay of any nonzero combination in a block is at most its last $K$. Subtracting the unavoidable delays $0,1,\ldots,q_\mu-1$ for every block gives the explicit bound
+\[
+ K_{\lambda,\max}\le q_\lambda-1+
+ D(D-1-n)/2-2\sum_\mu\binom{q_\mu}2.
+\]
+The physical sum needs no extra terms beyond this test. One still has to distinguish its first surviving coefficient from the last possible one in the whole block.
+
+## 8. Checks and Mystery ledger · ej + tt
 
 - Settled by the separation lemma. Full real-axis expansions do not by themselves exclude a flat remainder. The rational right inverse transfers the estimate to the distance from a **constant** space. The only conjugation frequencies needed are the distinct single lengths doubled.
 - Settled in §5. Even arbitrary extra shifts cannot save a leading coefficient. Width, minimal number of shifts, and the exact polynomial of the leading coefficients at minimum width follow together. The two span-eight examples in `elimination/` (commit e22906814) distinguish multiplicities from counting singular locations. The proof does not use the calculations.
-- Open. The indicial bound at zero is generally crude for the coefficient degree. The least degree across arbitrary widths, and the least at minimum width, are distinct questions. The delay bound need not be sharp. The even resonant local scalar problem belongs beyond the first C1450 gate.
+- Open. The indicial bound at zero is generally crude for the coefficient degree. The least degree across arbitrary widths, and the least at minimum width, are distinct questions. The determinant identity in §7 improves the uniform delay bound. Sharp delay for the physical scalar combination is open. The even resonant local scalar problem belongs beyond the first C1450 gate.
 - Reviewed. A fresh referee accepted the analytic argument subject to exposition changes incorporated above. The elimination replay matched the certificate and passed 56 row identities, seven leading polynomials and 175 direct moment checks. See `2026-12-12-width-audit.md` for the comparison with prior constructions and for the remaining coverage gaps. No public release.

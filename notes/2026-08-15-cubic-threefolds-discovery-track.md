@@ -498,3 +498,13 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Cheapest discriminator.** Check the CM identification and the descent twist at the five-sample parameter, then compare the differential and integral cycle. The displayed substitution alone does not identify the real periods.
 **Evidence.** REASONED by the two displayed power-sum expansions. The period comparison is OPEN.
 **Status.** Open lead.
+
+### 2026-12-12 — One Bessel loop could separate different multidegrees too
+
+**Provenance.** C1449, `notes/C1449/2026-12-12-oscillatory-rank.md` §§3–4, proof revision 4be8a29e2.
+**Was I looking for this?** No. The question concerned one fixed multidegree and the width of a scalar recurrence.
+**Observed.** The polynomial lower bound on singular values of the fundamental matrix persists under finite direct sums of symmetric powers. Leading powers at infinity can now differ by half-integers. The same double-length frequencies isolate the individual Lie algebra actions.
+**Gem signal.** Casimir operators for the individual factors should separate the multidegrees. This would turn the one-loop argument into a direct proof of algebraic independence of all regular Bessel functions and first derivatives at distinct positive scales over the rational function field. It would be a proof method, with no novelty claim for the independence statement.
+**Cheapest discriminator.** Include the degree-zero summand and check the projection of a putative inhomogeneous polynomial identity to each joint Casimir eigenspace.
+**Evidence.** REASONED extension, no external comparison.
+**Status.** Open lead.

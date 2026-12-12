@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1449
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 00:53]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 01:19]
+  Note: The separation lemma proves exact all-weight recurrence width, sharp support size and positive singularity survival. Private proof, elimination, comparison and six visual plates under notes/C1449.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -38,13 +42,24 @@ Packet §§2.2–2.4 and 2.6 propose A, B and C. The [[file:../C1445/2026-12-11-
 
 Work under =notes/C1449/= only. Decide whether the minimum shift span of an eventual polynomial recurrence over ℂ for moments of H = |∑ w_i exp(iθ_i)|² equals (D−q₀)/2. Report A, B and C separately with proofs, counterexamples or the first unresolved lemma. Keep the independent scalar calculations reproducible. Check prior results including Verrill before any priority claim.
 
-* TODO Determine minimal phasor recurrence width when signed sums collide
+* DONE Determine minimal phasor recurrence width when signed sums collide
 :PROPERTIES:
 :ID: org:01a26938-9329-70c5-a7f5-90d093fb88af
 :ADDED: [2026-12-12 Sat 00:47]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 01:19] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 1. First compare actual scalar elimination with the seven §2.6 examples. The discriminating cases (3,1,1,1,10) and (1,1,2,2,4) predict width 8 with only 7 and 5 distinct positive frequencies. Verify the eliminated recurrence against direct moments. Parity ranks and guessed recurrences alone cannot prove minimality.
 2. Audit A over ℂ(t). Exclude diagonal identifications and finite twists for distinct Bessel scales, prove irreducibility and cyclicity, and check independent formal scalar solutions at repeated frequencies.
 3. For C verify both the compressed parity state and its scalar output. Check factorial rescaling, initial indices and the indicial multiplicity bound after exponential conjugation. Distinguish shift span from degree and sparsity.
 4. Separately test B for n ≥ 2 and λ ≠ 0. Check the observability determinant bound, localization and the Abel integral at the outer endpoint. Recover the delayed term in §2.2. B is unnecessary for C. Pass rank findings to C1450 and surviving statements to C1451.
+
+Result, 12 December 2026. The [[file:2026-12-12-oscillatory-rank.md][direct proof]] gives A, B and C. Even allowing arbitrarily many skipped shifts still requires r+1 leading terms. Separation on the real axis and one loop at zero replace the proposed differential Galois classification. The two span-eight examples have different numbers of positive singularities. Independent cold review found no substantive gap. The final determinant refinement in §7 is a separate hand argument.
+
+[[file:elimination/2026-12-12-c1449-elimination.md][Exact elimination]] reproduced all seven upper bounds and the packet’s delayed 2/3 term is derived in the proof. See the [[file:2026-12-12-width-audit.md][bounded literature comparison]] for the prior weighted construction, special cases and scope limits. No priority assertion.
+
+The private [[file:visual-proof/phasor-width.pdf][visual proof]] now has a cover and six plates including the missing rank argument. Reviewed in colour and grayscale and checked by a fresh specialist. Rebuild from Othello with =nix develop ./papers/skewness-distribution#manuscript-pdf --command make -B -C notes/C1449/visual-proof check=. No standalone release or public links. Transfer A to C1450 and B and C to C1451. Keep separate from =skewness-distribution=.
