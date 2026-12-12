@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1450
+:LANE:     cubic-threefolds
+:TODO_STATE: WAITING
+:CARD_PRIORITY: B
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26938-937c-76d8-a186-e13b67bd1eb5
+:ADDED: [2026-12-12 Sat 00:47]
+:DEPENDS_ON: C1449
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1449 [2026-12-12 Sat 00:47]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state TODO → WAITING [2026-12-12 Sat 00:47]
+  Note: Needs a proved Bessel product rank statement or a replacement from C1449.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1450 — Test whether scalar phasor monodromy retains collision multiplicity
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26938-937c-76d8-a186-e13a54b80126
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Packet §§5.2–5.4, candidate D. Depends on the full formal Bessel rank in [[file:../C1449/index.org][C1449]] or a substitute on the target family. It does not need the recurrence formula or the radial density theorem.
+
+[[file:../C1445/2026-12-12-algorithmic-packet-triage.md][Private triage]] and [[file:../C1445/algorithmic-packet/research_report.md][packet]]. Keep private for the coordinated Ergodis release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26938-937c-76d8-a186-e139d25f69a4
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Work under =notes/C1450/= only. For odd n determine whether the −1 eigenspace at a signed sum λ of the minimal scalar Cauchy equation has dimension q_λ in the occupation convention of C1449. Separate the vector statement from the scalar result. Give a proof, a counterexample or a precise obstruction to descent.
+
+* TODO Test whether scalar phasor monodromy retains collision multiplicity
+:PROPERTIES:
+:ID: org:01a26938-937c-76d8-a186-e1383ea69a91
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Start with G(s) = E[1/(s−∑ w_i cos θ_i)] and compute the projected residue for colliding weights. Check the system at infinity and the scalar upper bound. For the lower bound handle the half-line distribution, endpoint terms at t = 0, inverse transform of a cleared minimal operator, injectivity of the fractional-power transform and regular singular subquotients. Include balanced λ = 0 and distinguish an ordinary point from a possible apparent singularity.
+
+Send only a verified local claim to C1451. Record the even-dimensional resonance barrier separately. Defer Jordan structure and global groups.

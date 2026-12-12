@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1453
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:CARD_PRIORITY: B
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26938-945d-7183-8a30-e5c1314fbcc9
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+#+title: C1453 — Certify moment costs, adjoints and finite time approximation bounds
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26938-945d-7183-8a30-e5c07d075895
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Packet §§3–4 extend the private [[file:../C1445/2026-12-11-fast-weighted-moments.md][fast moment derivation]]. Ergodis C1669 owns software release planning. This card owns the mathematical specifications for the independent checks. Only the comparison with optimal recurrence width needs C1449.
+
+[[file:../C1445/2026-12-12-algorithmic-packet-triage.md][Private triage]] and [[file:../C1445/algorithmic-packet/research_report.md][packet]]. Keep private for the coordinated Ergodis release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26938-945d-7183-8a30-e5bfb13a1d65
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Work under =notes/C1453/= only. Give a checked cost and accuracy table, exact small input oracles and failure cases for the selected methods. Separate arithmetic from bit costs, finite-time absolute error from density recovery, and theorem claims from timing. Pass supported checks to Ergodis C1669. No software release or benchmark claim.
+
+* TODO Certify moment costs, adjoints and finite time approximation bounds
+:PROPERTIES:
+:ID: org:01a26938-945d-7183-8a30-e5be0abbe5b0
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+1. Start with rational phasor weights. Verify the prime-power recovery bound, including the unit-total edge case, prime selection, series divisions and output sizes. For rational linear losses bound the scaled signed gradient and recover centered residues. Check the adjoint by an independent directional derivative.
+2. Compare the weighted skewness triangular oracle with the fast inverse-factorial transform, subset recursion and equal weights. Track denominators, coefficient growth and the adjoint of centering. Keep any faster bit bound conditional until checked.
+3. Audit the cluster error certificates, including the lower weight bound for skewness. Use exact rational comparisons for geometric rounding, track the size of the grid and prove the product approximation on its stated feasible set. Test the Jacobi alternative against the Taylor bound, explicitly accounting for moment conditioning. Report unresolved numerical issues separately.

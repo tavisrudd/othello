@@ -1,0 +1,11 @@
+64 exact subset-sum instances: quarter-target, distinct near-uniform balanced, odd monodromy reductions passed.
+Hankel collision (3,1,1,1,10): leading coefficient 0; next coefficient 2/3
+weights=[1, 1]: D=3, q0=1, predicted width=1, distinct positive frequencies=1; parity ranks verified
+weights=[1, 2]: D=4, q0=0, predicted width=2, distinct positive frequencies=2; parity ranks verified
+weights=[1, 2, 3]: D=8, q0=2, predicted width=3, distinct positive frequencies=3; parity ranks verified
+weights=[1, 1, 1, 1]: D=5, q0=1, predicted width=2, distinct positive frequencies=2; parity ranks verified
+weights=[3, 1, 1, 1, 10]: D=16, q0=0, predicted width=8, distinct positive frequencies=7; parity ranks verified
+weights=[1, 2, 4, 7]: D=16, q0=2, predicted width=7, distinct positive frequencies=7; parity ranks verified
+weights=[1, 1, 2, 2, 4]: D=18, q0=2, predicted width=8, distinct positive frequencies=5; parity ranks verified
+24 exact modular moment comparisons passed (no floating point).
+These checks test finite algebra and reductions, not the differential-Galois or minimality proofs.

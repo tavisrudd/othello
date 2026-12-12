@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1451
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:CARD_PRIORITY: B
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26938-93c3-77d5-a540-d55162d2ec63
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+#+title: C1451 — Classify the counting cost of singularities and recurrence width
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26938-93c3-77d5-a540-d550d662e0b7
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Packet §§1, 5.1 and 5.4. The fixed-target reductions can proceed immediately. Only the stronger conclusions use B and C from [[file:../C1449/index.org][C1449]] or D from [[file:../C1450/index.org][C1450]].
+
+[[file:../C1445/2026-12-12-algorithmic-packet-triage.md][Private triage]] and [[file:../C1445/algorithmic-packet/research_report.md][packet]]. Keep private for the coordinated Ergodis release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26938-93c3-77d5-a540-d54f5f7bf5a8
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Work under =notes/C1451/= only. Produce a theorem table for binary rational inputs with target, output representation, reduction type, promise, membership, hardness and dependency explicit. A restricted family theorem is useful independently. Stop at the strongest justified scope for each row.
+
+* TODO Classify the counting cost of singularities and recurrence width
+:PROPERTIES:
+:ID: org:01a26938-93c3-77d5-a540-d54e7fc72126
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+1. Rebuild the tagged SUBSET SUM bijections, including endpoints, repeated labelled inputs, the two padding cases 2T−A = 0 or > 0 after complementation, and bit cost of near equality. Separate the distinct balanced family from quarter-target padding.
+2. Check quotient Hessians and phases at weighted sphere skewness 2/√3 and phasor power 1/4. Prove equivalence on the constructed families, fix the exact normalization extracting integer counts, and distinguish promise membership from unrestricted detection.
+3. Audit the width deficit q₀/2 and factor of two at balanced targets. Require C on the reduction family for width hardness, B for unrestricted phasor membership and D at λ = 1/2 for scalar monodromy hardness. Avoid claims about arbitrary skewness membership or a whole monodromy group. Reproduce finite examples by independent enumeration.

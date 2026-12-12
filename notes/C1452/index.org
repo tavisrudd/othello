@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1452
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:CARD_PRIORITY: B
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26938-9409-7452-9bf1-4721dcea47e0
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+#+title: C1452 — Decide cancellation at colliding weighted skewness critical values
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26938-9409-7452-9bf1-4720963ba5bf
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Packet §§2.1 and 2.5 address the unresolved collision case in [[file:../C1445/2026-12-11-fast-weighted-moments.md][C1445 §6]]. Work on the whitened residual sphere orthogonal to √w, with positive algebraic weights summing to one. The phasor Bessel system does not supply an annihilator for this problem.
+
+[[file:../C1445/2026-12-12-algorithmic-packet-triage.md][Private triage]] and [[file:../C1445/algorithmic-packet/research_report.md][packet]]. Keep private for the coordinated Ergodis release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26938-9409-7452-9bf1-471fd21623fa
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Work under =notes/C1452/= only. Derive an effective decision test for smoothness at one critical value or identify exactly where effectivity fails. A certified nonzero annihilator for the physical law and a finite test at a leading cancellation are the first useful milestone. No uniform bound or recurrence classification is assumed.
+
+* TODO Decide cancellation at colliding weighted skewness critical values
+:PROPERTIES:
+:ID: org:01a26938-9409-7452-9bf1-471ef984cdeb
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Start by testing whether the existing subset moment system gives a scalar annihilator for the characteristic function, with initial terms and the real cycle accounted for. Use (3,1,1,1,10)/16 at subset mass 3/16. The singleton and the triple give opposite leading phases. Check both signs of time and compute the first surviving skewness term independently of the Bessel example. After the frequency shift, bound the allowed first nonzero stationary phase order using the indicial polynomial at infinity. Give exact algebraic comparisons after common factors are removed.
+
+Audit the localization step from formal cancellation to smoothness. Compare with the generic and repeated-class cases. Record separately what a uniform non-cancellation theorem would still require.

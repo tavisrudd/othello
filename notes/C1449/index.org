@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1449
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26938-9329-70c5-a7f5-90d36dc2ca57
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+#+title: C1449 — Determine minimal phasor recurrence width when signed sums collide
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26938-9329-70c5-a7f5-90d23f1ec7f5
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Packet §§2.2–2.4 and 2.6 propose A, B and C. The [[file:../C1445/2026-12-11-fast-weighted-moments.md][C1445 derivation]] gives efficient prefixes and treats generic frequencies. The new question concerns positive weights with arbitrary additive coincidences. For each distinct a_j with multiplicity n_j let D = ∏(n_j+1). Count occupation vectors k with 0 ≤ k_j ≤ n_j and ∑(n_j−2k_j)a_j = λ by q_λ.
+
+[[file:../C1445/2026-12-12-algorithmic-packet-triage.md][Private triage]] and [[file:../C1445/algorithmic-packet/research_report.md][packet]]. Keep private for the coordinated Ergodis release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26938-9329-70c5-a7f5-90d15295213e
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+Work under =notes/C1449/= only. Decide whether the minimum shift span of an eventual polynomial recurrence over ℂ for moments of H = |∑ w_i exp(iθ_i)|² equals (D−q₀)/2. Report A, B and C separately with proofs, counterexamples or the first unresolved lemma. Keep the independent scalar calculations reproducible. Check prior results including Verrill before any priority claim.
+
+* TODO Determine minimal phasor recurrence width when signed sums collide
+:PROPERTIES:
+:ID: org:01a26938-9329-70c5-a7f5-90d093fb88af
+:ADDED: [2026-12-12 Sat 00:47]
+:END:
+
+1. First compare actual scalar elimination with the seven §2.6 examples. The discriminating cases (3,1,1,1,10) and (1,1,2,2,4) predict width 8 with only 7 and 5 distinct positive frequencies. Verify the eliminated recurrence against direct moments. Parity ranks and guessed recurrences alone cannot prove minimality.
+2. Audit A over ℂ(t). Exclude diagonal identifications and finite twists for distinct Bessel scales, prove irreducibility and cyclicity, and check independent formal scalar solutions at repeated frequencies.
+3. For C verify both the compressed parity state and its scalar output. Check factorial rescaling, initial indices and the indicial multiplicity bound after exponential conjugation. Distinguish shift span from degree and sparsity.
+4. Separately test B for n ≥ 2 and λ ≠ 0. Check the observability determinant bound, localization and the Abel integral at the outer endpoint. Recover the delayed term in §2.2. B is unnecessary for C. Pass rank findings to C1450 and surviving statements to C1451.
