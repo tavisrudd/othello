@@ -27,6 +27,11 @@ listed pairs, counted with their block occurrences, chosen as below.
 In the regular hyperoval model these are the points remaining after
 deleting the nucleus N and the two conic points at 0 and ∞. They determine
 a unique completion *with the full prescribed labelled incidences*.
+Here the full lists are defined in PG(2,q) using the q+2 labels
+[1:t:t²], P_∞=[0:0:1] and N=[0:1:0]. For each point off that set,
+take all pairs whose chords contain it. A completion adds the missing
+labels to form an arc and realizes each list by concurrent chords.
+For a deletion, simply drop all pairs using the deleted label.
 Unlabelled completions or arbitrary extra arc points are a different issue.
 
 * A punctured cube is enough
@@ -51,15 +56,15 @@ triple H,H+D_i,H+D_j. The two lines from T+i and T+j in directions
 j and i therefore meet at [H+D_i+D_j]. These are exactly the two required
 parent edges of S. This also proves all the untested parallel-edge
 concurrences. Returning to the original bit convention, lifts are
-A+Σ ε_i B_i, with B_i=−D_i. A is at this stage only a vector.
+A+Σ ε_i J_i, with J_i=−D_i. A is at this stage only a vector.
 
 Write a,b,c for the first three basis elements. For the extra direction
 a+b retain just the two diagonals of the face based at c with steps a,b
 and the chord {a,b}. If 2 is invertible the first two meet at
-[M+B_3], with M=A+(B_1+B_2)/2. Both M+B_3 and M are nonzero by
-independence of the respective endpoints. Concurrence puts M+B_3
+[M+J_3], with M=A+(J_1+J_2)/2. Both M+J_3 and M are nonzero by
+independence of the respective endpoints. Concurrence puts M+J_3
 on the vector plane of the chord {a,b}. It already contains M. Thus
-it contains B_3 and the lift A+B_1+B_3, violating the arc condition.
+it contains J_3 and the lift A+J_1+J_3, violating the arc condition.
 This proves characteristic two even in the seven-point case. We have
 two affine additive lifts. Neither constant can vanish, since the lifts
 at a,b,a+b would then be dependent.
@@ -77,7 +82,9 @@ i and stopping before j. Thus the ordered pair is unique. Comparing
 characters gives
   B_i ∧ E = B_{i+1} ∧ F_i,     A ∧ F_i = B_i ∧ F_{i+1},
   B_j ∧ F_i = 0   for j outside {i−1,i,i+1}.
-All signs are in characteristic two.
+All signs are in characteristic two. In using these equations recall that
+a nonzero decomposable bivector determines the plane spanned by its
+factors: wedging with a vector vanishes exactly on that plane.
 
 Crucially A and E cannot be proportional. Otherwise project to the
 two-dimensional quotient by their common line. Every projected B_j
@@ -131,6 +138,10 @@ from a reciprocal centre to P_0. These lines are distinct.
 
 * Consequences for one deletion
 
+*Corollary.* After deleting N, 2d+1 full matching blocks suffice.
+After deleting a conic point, 2d+2 suffice. In either case the field,
+classification and unique completion statements are unchanged.
+
 If just N was deleted, keep the full basis blocks and extra direction.
 The additional pairs {0,a} and their reciprocal analogues force the
 two poles as above. If just P_∞ was deleted, the first-family blocks
@@ -143,4 +154,27 @@ pairs have centre [1:s+r:s²], by direct substitution before applying σ.
 Two such chords exist and determine it. Its join to P_s locates N by
 intersection with the first line. This gives 2d+2 blocks for the second
 deletion type, over every field. Fractional linear substitutions on the
-conic act via the symmetric square fixing N, covering all conic deletions.
+conic cover all conic deletions. Explicitly the substitution
+(u,v) ↦ (αu+βv,γu+δv) with αδ−βγ nonzero sends (u²,uv,v²) by
+the matrix with rows (α²,0,β²), (αγ,αδ+βγ,βδ), (γ²,0,δ²).
+Its determinant is (αδ−βγ)³ and it fixes the projective point N.
+
+* Review · ej + tt and mystery ledger
+
+A fresh Astra referee read f244f1179 in full and recommended minor
+revision. Clarified the completion lists, changed the cube notation,
+added the bivector criterion and recorded both block counts and the
+explicit coordinate action. The referee checked all cases, including d=3.
+No literature verdict was requested.
+
+- Settled. Two missing chart origins might coincide. Projection modulo
+  their putative common line forces both additive images into one line
+  in the quotient, contradicting spanning.
+- Settled. One incomplete diagonal test already forces characteristic
+  two, which avoids a separate seven-vertex exception.
+- Stronger scope. The character support has a long gap. The
+  [[file:2026-12-12-erased-labels.org][erasure extension]] exploits it to recover data beyond one deletion.
+- Open. Is the extra sum direction dispensable in some or all dimensions?
+  No lower bound on the number of directions follows from the linear
+  lower bound on pair occurrences. A test would need to exclude pairs
+  of compatible cubes in odd characteristic, or exhibit one.
