@@ -47,7 +47,9 @@ def build(target, temporary):
         pages = sorted(temporary.glob("page-*.png"))
         if len(pages) != PAGE_COUNTS[target]:
             raise SystemExit(f"Expected {PAGE_COUNTS[target]} pages in {target}, got {len(pages)} pages")
-        outputs.update({source.parent / f"{target}-pages" / page.name: page for page in pages})
+        for page in pages:
+            number = int(page.stem.split("-")[-1])
+            outputs[source.parent / f"{target}-pages" / f"page-{number}.png"] = page
     return outputs
 
 
@@ -57,7 +59,8 @@ def main():
     parser.add_argument("--update", action="store_true")
     args = parser.parse_args()
 
-    os.environ.update(SOURCE_DATE_EPOCH="1797033600", FORCE_SOURCE_DATE="1")
+    os.environ.update(SOURCE_DATE_EPOCH="1797033600", FORCE_SOURCE_DATE="1",
+                      LC_ALL="C", TZ="UTC")
     with tempfile.TemporaryDirectory() as directory:
         outputs = {}
         for target in SOURCES:
