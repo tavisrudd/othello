@@ -99,6 +99,32 @@ The geometric mean of the two expressions is $4\sqrt{30}|c_{13}c_{25}|\prod_a\Om
 \]
 Here all terms are positive and $w=2$. Consequently $\prod_a\Omega_a=\pi^2P^{1/2}/(120\sqrt{30})$. Substitution proves the claim. For the last formula see the Roy source in SP, partial, slides 6–10 including (1) and the definitions of $F$ and the lattice discriminant. This comparison is our inference.
 
+## 6. A rational power of the remaining factor
+
+In fact
+\[
+ \boxed{\alpha^{24}\in\mathbf Q_{>0},\qquad d^{24}\in P^6\,\mathbf Q_{>0}.}
+\]
+This uses the ramification of two in the CM field. It gives no height bound for the rational number.
+
+**Independence of the degree-two arrows.** Fix the two algebraic surfaces $S,A$ with $A$ one of the products in §5, and fix their normalized top forms. The comparison
+\[
+ \phi=g^*(f^*)^{-1}:T(S)_{\mathbf Q}\longrightarrow T(A)_{\mathbf Q}
+\]
+is a rational Hodge isometry, integral with integral inverse after inverting two. Indeed resolve each degree-two map by point blowups. These add only algebraic classes, and pullback on transcendental parts scales the pairing by two with inverse given by half the pushforward, by the projection formula and equality of ranks. Both integral maps on the transcendental lattices before division come from integral pullback and pushforward, with orthogonality to divisors again by projection. The image of $\omega$ is $c_{ab}\nu_a\wedge\nu_b$ by construction.
+
+Two such comparisons differ on the source by a Hodge isometry of $\langle6,20\rangle$ over $\mathbf Z[1/2]$. It preserves orientation by complex linearity on the period line. Its eigenvalues are a norm-one pair in $K_0=\mathbf Q(\sqrt{-30})$, since the two isotropic lines of that rational plane are defined over $K_0$. Each eigenvalue and its inverse is integral outside two by the characteristic polynomial. The unique prime over two in this quadratic field is fixed by conjugation, so norm one also forces valuation zero there. Thus the eigenvalues are global units, necessarily $\pm1$. The action on the holomorphic form can change only by sign. This applies also if the two intermediary Kummer surfaces differ.
+
+**The two unordered pairs are Galois stable as a set.** The four curves in §5 are exactly the four isomorphism classes with endomorphism ring $\mathcal O$. Indeed any complex lattice with this endomorphism ring scales to a fractional ideal by taking its rational span as a one-dimensional $K_0$-space. The ideal classes were enumerated in SP. The endomorphisms and degree-three isogenies in question can be tested over $\overline{\mathbf Q}$: a complex isogeny of algebraic elliptic curves has finite kernel in algebraic torsion and the isomorphism of its quotient to the target is algebraic over $\overline{\mathbf Q}$. Thus conjugating the models permutes these four classes.
+
+Within the four classes a degree-three isogeny pairs precisely $1$ with $3$ and $2$ with $5$. Indeed an index-three lattice inclusion up to homothety between two fractional ideals differs by the unique prime ideal $I_3$ above the ramified prime three. The relation $I_2I_5\sim I_3$ from §5 and $I_a^2=(a)$ establish the matching. Consequently every Galois element preserves it as a set.
+
+**Descent.** The normalized $\omega$ is defined over $\mathbf Q(\sqrt5)$ by its residue formula and changes at most by sign. An elliptic isomorphism between a conjugate model and its new representative takes the discriminant-one differential to a twelfth root of unity times the chosen one, by weight twelve. Apply the Galois element to the algebraic arrows and their differential identities, identify the conjugated products, and then compare the resulting arrows over $\mathbf C$ with the fixed arrows. The preceding isometry argument applies to these two comparisons on each fixed product. Swapping factors gives only a sign. Thus Galois permutes $c_{13}^{12},c_{25}^{12}$. In particular $(c_{13}c_{25})^{12}$ is rational. By §5,
+\[
+ \alpha^{24}=128^{-12}\left|(c_{13}c_{25})^{12}\right| .
+\]
+This argument compares separately constructed algebraic correspondences. It requires no action of an arbitrary field automorphism of $\mathbf C$ on Betti cohomology.
+
 ## Mystery ledger
 
-An independent referee accepted §§1–4 conditional on SP and CS with minor clarifications. The integral norm argument above incorporates its simplification. Section 5 is an additional calculation outside that read. The ej + tt check replaces the parity ambiguity by two local topological computations. The ruling difference at the double quadric has square $-1$ after primitive projection and pullback. The five independent node contributions give $-5/2$. The remaining rational vector is forced. No cycle index remains undetermined. An explicit comparison of the algebraic two-form with a normalized product of CM differentials is still needed for the numerical algebraic multiplier of the Gamma product.
+An independent referee accepted §§1–4 conditional on SP and CS with minor clarifications. The integral norm argument above incorporates its simplification. Sections 5–6 are additional calculations outside that read. The ej + tt check replaces the parity ambiguity by two local topological computations. The ruling difference at the double quadric has square $-1$ after primitive projection and pullback. The five independent node contributions give $-5/2$. The remaining rational vector is forced. No cycle index remains undetermined. The remaining positive rational number is not evaluated. An explicit comparison of the algebraic two-form with normalized products of CM differentials, or an arithmetic denominator and height bound together with certified intervals, would finish that task. Rationality alone does not certify a numerical match.
