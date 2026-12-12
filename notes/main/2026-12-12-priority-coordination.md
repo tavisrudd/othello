@@ -13,7 +13,7 @@ This is a dispatch plan for Tavis and the agents. Card state stays in `c`. The r
 | A | `cubic-threefolds` C1463 | [sunset-monodromy v0.1.0](https://doi.org/10.5281/zenodo.25133023) published. Concept DOI [10.5281/zenodo.25133022](https://doi.org/10.5281/zenodo.25133022). No new deposit needed for the badge. |
 | B · next | `gem-mining` C1444 → C1447 | Joined proof review passed with minor revisions applied. Compare the marked quotient against prior coordinatization results. One proposed collection. The projective part can stand alone. |
 | Parallel 1 | `relconic` C1015 | Universal ten-line pencil theorem over every field. Check the human proof and regular-case attribution. Exclude the unresolved nine-point completion. |
-| Parallel 2 · C | `cubic-threefolds` C1445 | Gaussian skewness window. Check sharp precedents and the two peak widths independently. Keep algorithms private. |
+| Parallel 2 · C | `cubic-threefolds` C1445 | Gaussian skewness window. Both reports returned. Keep the graph proof and use the sharp independent-sum comparison for attribution. Keep algorithms private. |
 | D | `cubic-threefolds` C1460 → C1461 | Actual shifts of the uncut integral. Compare prior work, then decide the release format after A. No seven-edge prerequisite. |
 | Last | `clebsch` C880 | Recheck the fixed-test upper constant $9/8$ for a proposed `clebsch-passages` revision. The optimal constant remains open. |
 
@@ -25,7 +25,7 @@ Use `c ID` for live card state. These are research sources and priorities, not i
 
 **C1015** starts with the blind proof review, followed by the regular-case comparison in a separate fresh chat. The two can run at once. See `notes/C1015/2026-12-12-pencil-dispatch.md` for replay results and coverage.
 
-**C** retained both terms in the uniformity review. See `notes/C1445/2026-12-12-skewness-window-review.md`. The reduction in the returned comparison passed a separate check conditional on the imported tail estimates. See `notes/C1445/2026-12-12-skewness-window-comparison.md`. Keep the graph proof for relative control of a rare component. Check both conditional widths independently. The two formats of the original referee report count as one review.
+**C** received both follow-ups. See `notes/C1445/2026-12-12-skewness-window-comparison.md`, `2026-12-12-bm-input.md` and `2026-12-12-skewness-peaks-disposition.md` in that directory. The Borovkov–Mogul’skii tail input checked against the Russian original. The conversion to moments needs centering, localization and a radial correction. It recovers the sample asymptotics. Keep the separate relative estimate for a rare graph component. The peaks reader accepts both conditional Gaussian limits subject to clarifying uniformity and the transform argument. No priority conclusion.
 
 **E · separate** keeps its existing C1446 team. See `2026-12-12-five-sample-e-review.md`. The new argument via two embeddings and a denominator bound deserves review before more fibration work. Verify the imports and numerical enclosures.
 
@@ -42,7 +42,7 @@ Use `c ID` for live card state. These are research sources and priorities, not i
 |---|---|---|---|
 | A | C1456–59, fixed-mass sunset arithmetic. Arithmetic geometers and Feynman period specialists | Integral sphere orbit and finite index for the stated fixed-mass hypotheses. Include the odd-edge membership criterion and five-edge least level 48 if cleared. | Check the earlier closed-period dependency against the public `sunset-order`. Give exact credit for pre-existing matrices. If only the five-edge computation fails, keep the independent general theorem. |
 | B | C1444 and C1447, finite geometers and coding theorists | All prime powers, projective rank at least four, exterior checks modulo coboundaries and the Witt carry. The joined review covers the embedded symplectic theorem with its characteristic-two exception. | Projective theorem can stand alone. Exclude the conjecture for all buildings, expansion, unverified cohomology deductions and rank-five census. Keep the general-field question C1448 for later. |
-| C | C1445, probabilists and analytic combinatorialists | Positive centered flow count, moment transition and the shifted coexistence window with its two-atom law under moment bias. | Uniformity check passed. Verify the tail theorem used for comparison and check the new peak widths separately. No sampling code or digit algorithms. |
+| C | C1445, probabilists and analytic combinatorialists | Positive centered flow count, moment transition and the shifted coexistence window with its two-atom law under moment bias. | Uniformity check passed. Credit the independent-sum route. Preserve the stronger component estimate and both signs of shifts of order $\sqrt m$. No sampling code or digit algorithms. |
 | D | C1460–61, readers of A interested in the actual integral | Pure translations, exact three- and five-edge indices and the quartic action. | Needs A and the relevant uncut and discrete lemmas. Hold for a separate disclosure decision after A. No wait for seven edges. |
 | E · independent | C1446, K3 and special-function specialists | Five-observation formula if the new scale argument passes verification. | Existing team retains ownership. The interval only decides the multiplier after the ratio and denominator proofs. |
 
@@ -87,7 +87,7 @@ The five ZIPs in the local dispatch folder were assembled from `0a2fadbfb4e7e454
 Private directory `~/Downloads/priority-2026-12-12-followup/`. The local `00-DISPATCH.md` lists sending order. Every ZIP includes its full prompt in `00-START-HERE.md`. Use a separate fresh conversation per check. Preserve returned reports and avoid repeating a completed assignment.
 
 1. Send `B-comparison.zip` first. It uses the repaired proof at `68d479fda`.
-2. Start `C1015-referee.zip` first. Send `C1015-comparison.zip` in a separate chat without waiting. Both use `dba4d55ce` and run alongside the C checks. Both C1015 digests are in the pencil dispatch. `C-comparison-report.md` has returned. Keep `C-peaks-referee.zip` independent.
+2. Start `C1015-referee.zip` first. Send `C1015-comparison.zip` in a separate chat without waiting. Both use `dba4d55ce`. The pencil dispatch records both digests. The C comparison and peaks reports have returned. Skip those two ZIPs.
 3. Then use `D-comparison.zip` before C880. The C and D snapshots are from `4677a1d3b`.
 4. The C1446 team can use `E-period-check.zip` now, independently of the queue. It supplies the new proof candidate, the underlying excerpts and the list of imports to verify.
 
