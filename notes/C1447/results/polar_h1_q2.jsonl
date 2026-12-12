@@ -1,0 +1,3 @@
+{"H1_ext_dim": 1, "dim_C": 100, "dim_E": 465, "dim_Pts": 124, "dim_ker_delta": 24, "exterior_checks_rank": 364, "kappa_outside_C": true, "kind": "pg5", "lines": 155, "planes": 155, "points": 31, "q": 2, "r": 5}
+{"H1_ext_dim": 15, "H1_ext_int_dim": 1, "arith_class_in_E_int": true, "dim_C": 274, "dim_C_int": 14, "dim_E": 1260, "dim_E_int": 630, "dim_Pts": 315, "dim_ker_delta": 41, "dim_ker_ext_int": 15, "exterior_checks_rank": 971, "kappa_in_E_int": false, "kappa_outside_C": true, "kind": "sp6", "lines": 315, "planes": 135, "points": 63, "q": 2, "r": 6}
+{"H1_ext_dim": 16, "dim_C": 140, "dim_E": 420, "dim_Pts": 175, "dim_ker_delta": 35, "exterior_checks_rank": 264, "kappa_outside_C": true, "kind": "qplus6", "lines": 105, "planes": 30, "points": 35, "q": 2, "r": 6}
