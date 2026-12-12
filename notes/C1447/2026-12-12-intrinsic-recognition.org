@@ -1,0 +1,272 @@
+#+title: Recovering both geometries from a divisible design graph
+#+date: 2026-12-12
+
+Private C1447 research after the =symplectic-graph-reconstruction= release.
+Reference version =394586222=, unchanged in the DOI patch. No priority assertion.
+
+* The claim
+
+Write \(N_i=(q^i-1)/(q-1)\), \(d=2n\ge6\), \(m=d-1\),
+\(s=q^m,\ u=s/q,\ w=u/q,\ N=N_m,\ M=N_{m-1},\ v=sN_d\).
+Here \(q\) is a prime power. Take an ordinary simple graph. Require exactly
+the parameters in §1.2 of the released paper for the chosen rule X or Y.
+In particular the larger common-neighbour count on distinct vertices,
+together with equality, must be an equivalence relation with \(N_d\)
+classes of size \(s\). These are the fibres. All ranks below are over
+the reals.
+
+1. For X put \(B=J-X\), with J the all-ones matrix and X its adjacency
+   matrix. For Y put \(B=Y\). Test that every fibre block has rank at
+   most q. In case Y exclude all-ones blocks.
+2. Let A be the zero-one support of the blocks. Put \(D=B\) for X.
+   For Y complement the blocks on the support to obtain D, leaving
+   unsupported blocks zero. Require all diagonal blocks supported.
+3. Over each pair of distinct residues with \(A_{xy}=1\), require
+   \(|\{P,Q\}^{DD}|=q(q+1)\) for every \(P\in F_x,Q\in F_y\).
+   A superscript D means common neighbours in the reflexive relation D.
+
+These conditions are necessary and sufficient for a graph in Theorem 1.1
+of the release passing its full test. Thus the very same classification
+holds starting with these graph checks alone. No residue geometry,
+affine designs, labelling or matching maps are supplied. Step 1 measures
+the ranks of small blocks of the input, without searching through
+permutations or testing isomorphisms. There is no claim that the
+common-neighbour parameters alone force any of the three tests.
+
+A second formulation starts directly from arbitrary affine designs with
+the numerical parameters in §1.1 over an arbitrary symmetric design with
+the indicated parameters and reflexive symmetric support. In that family
+the single full double count suffices. This removes both classical
+hypotheses of the released theorem simultaneously.
+
+* Extract the affine designs
+
+Necessity is immediate in the coordinates of the paper. A supported
+block of D is a matching of q equal parts, of rank q. Its complement
+has rank q too, since the q by q matrix J minus I is invertible.
+The remaining work proves sufficiency.
+
+Let E be the equivalence matrix of the fibres. Set \(b=u\) for X and
+\(b=s-u\) for Y. For either rule the rows of B have sum \(Nb\) and
+the parameter table gives
+\[
+ B^2=u^2 I+(\ell_1-\ell_2)E+\ell_2J,\qquad
+ \ell_2=M b^2/s,\quad \ell_1=(N b^2-u^2)/s.
+\]
+For X these are intersection counts in the reflexive complement.
+The term \(u^2\) equals \(Nb-\ell_1\). Since B commutes with J and
+\(\ell_1>\ell_2\), it commutes with E. Each block thus has constant
+row and column sum \(a_{xt}\). The symmetric quotient matrix a satisfies
+\[
+ \sum_t a_{xt}=Nb,\qquad \sum_t a_{xt}^2=Nb^2,\qquad
+ \sum_t a_{xt}a_{yt}=M b^2\quad(x\ne y).
+\]
+
+For any nonzero block of sum h its squared Frobenius norm is sh and
+its operator norm h by regularity. Rank at most q forces \(h\ge u\).
+For Y the complement on a nonzero block has the same rank, since on
+constants each acts by a nonzero scalar and on the orthogonal complement
+they differ by sign. Thus \(h\le s-u\) for Y. In either rule every term in
+\(\sum_t a_{xt}(a_{xt}-b)=0\) has the same weak sign. Consequently
+\(a=bA\). For X every diagonal block is supported by reflexivity.
+For Y the argument has not excluded a zero diagonal block by rank
+alone, hence the explicit support test. Now A is the incidence matrix
+of a symmetric \(2\text{-}(N_d,N,M)\) design with a null polarity.
+
+Each supported block C of D has q singular values u and all others
+zero, by equality in the norm bound. Its bipartite graph is a disjoint
+union of q complete bipartite graphs of side u. Indeed the multiplicity
+of the top singular value counts connected components, by the kernel
+of the bipartite graph Laplacian. Each component uses at least u
+vertices per side. Each such block therefore matches two partitions.
+Symmetry makes opposite matchings inverse, and the diagonal of D forces
+the diagonal matching to identify equal parts.
+
+Write \(P_t=CC^t/u^2\) for the projection onto the functions constant
+on the parts of column t in row x, \(P_0=J_s/s\). On vectors orthogonal
+to constants the diagonal block equation for \(B^2\) gives
+\(\sum_{t\sim x}(P_t-P_0)=I-P_0\), also in Y since complementation
+changes only the sign there. The summands are orthogonal projections,
+necessarily pairwise orthogonal by testing a vector in any one image.
+So \(P_tP_{t'}=P_0\) for distinct indices. Every two levels from
+different partitions meet in w vertices. Each pair of distinct vertices
+agrees in exactly M partitions by the off-diagonal entries of the sum.
+These are precisely the affine-design properties used below.
+
+* Singular lines on the residues
+
+Write \(x^\perp\) for a row of A viewed as a point set. For any
+distinct x,y put \(T=x^\perp\cap y^\perp\) and \(L=T^\perp\).
+Thus \(L\) is the design line. Two distinct elements of L have common
+perpendicular exactly T by cardinality. Their neighbourhoods outside
+T are disjoint, so
+\[
+ |L|\le (N_d-M)/(N-M)=q+1.
+\]
+For adjacent x,y the first D-perpendicular meets every fibre above T
+in w points by independent partitions. Only fibres indexed by L can
+contribute to the second perpendicular. A survivor in one such fibre
+has a prescribed level at every label in T. At most q survive since
+two distinct vertices agreeing there disagree at every other label.
+Hence equality in the test forces a full line and q survivors in each
+of its fibres. The line lies in T and is totally singular by symmetry.
+Outside T the q+1 neighbourhoods partition its complement. Thus every
+block meets the line in one or all points. Two points on any one of
+these lines determine it.
+
+For any \(P\in F_x\) and any singular line L on x, the set of vertices
+agreeing with P throughout \(L^\perp\) has size q. These are exactly
+the survivors over x for a pair starting at P with second endpoint
+over another point of L. Distinct lines give distinct sets of agreement
+labels, since \(L^{\perp\perp}=L\).
+
+* Recover every residue line without classifying polar spaces
+
+At x use the singular lines through x as new points. Two such directions
+are perpendicular if every point on one is perpendicular to every
+point on the other. It suffices to test one pair different from x by
+the one-or-all property. The resulting symmetric design has parameters
+\((N_{d-2},N_{d-3},N_{d-4})\) and is reflexive. Indeed there are
+\((N-1)/q\) directions and \((M-1)/q\) in each perpendicular. For
+different directions represented by y,z the triple intersection
+\(x^\perp\cap y^\perp\cap z^\perp\) has size \(N_{d-3}\). Sum the
+intersection counts with \(z^\perp\) over the q+1 points of the line
+xy. The sum is \((q+1)M=N+q\,|x^\perp\cap y^\perp\cap z^\perp|\).
+Removing x and dividing by q gives the claimed common count.
+
+In the diagonal level of any P in \(F_x\), all \(u-1=(q-1)M\) other
+vertices are accounted for by the q-point sets just obtained. Thus
+every distinct pair in this level has a unique direction. Its agreement
+labels, apart from x, consist of the q points per direction perpendicular
+to that direction in the new design.
+
+Take two distinct directions a,b. Choose P,Q of direction a, and let R
+run through the q points of direction b through Q, including Q itself.
+The q directions of PR are distinct. Indeed if two coincided, the two
+choices of R would have that same direction by transitivity of agreement,
+forcing it to be b and then forcing PQ to have direction b. None is b.
+Every label common to the perpendiculars of a and b is an agreement
+label of PR. Hence all q directions, together with b, lie on the design
+line through a,b. The same disjointness bound as before gives equality.
+
+Now fix nonadjacent a,b in the original design and put
+\(T=a^\perp\cap b^\perp\). Projection from a identifies T with the
+direction design at a. Each singular line on a has exactly one point
+perpendicular to b, and this bijection preserves perpendicularity.
+For \(x\in T\) put \(H_x=T\cap x^\perp\) and \(C_x=H_x^\perp\)
+in the ambient design. We claim
+\[
+ |C_x|=1+q(q+1)=N_3,\qquad
+ C_x\cap C_y=T^\perp\quad(x\ne y\text{ in }T).
+\]
+Indeed \(H_x\) contains x and corresponds at x to the common neighbours
+of the two directions xa and xb. The full line of those directions
+therefore gives the first formula. For the second let \(c\in C_x\cap C_y\).
+Then \(S=T\cap c^\perp\) contains \(H_x\cup H_y\) and is closed under
+joining perpendicular pairs in T. Such a pair has its ambient singular
+line in T, which coincides with its design line there by the size bound.
+
+Here is the closure argument. Work within T.
+Take z outside \(H_x\cup H_y\) in T. Unless y is on the design line xz
+in T there exists \(u\in H_x\cap H_z\) outside \(H_y\). The singular
+line uz meets \(H_y\) at a point different from u. Thus z belongs to S.
+Consequently only points of the line xy could be missing. For any such
+missing z choose \(v\in H_z\) outside \(H_x\) and off xy. This is possible
+since \(|H_z\setminus H_x|=q^{d-4}>q+1\). Now v belongs to S, and the
+singular line vz meets \(H_x\) away from v. This brings z into S as well.
+This proves the second formula.
+
+With \(h=|T^\perp|\), the union of the \(C_x\) has size
+\(h+N_{d-2}(N_3-h)\le N_d\). Since \(N_d=q^2 N_{d-2}+q+1\),
+this forces \(h\ge q+1\). Thus every residue line is full.
+
+Apply Dembowski–Wagner to the symmetric design. Its lines have the
+extremal size \((N_d-M)/(N-M)=q+1\), so it is the point-hyperplane
+design of \(\mathrm{PG}(d-1,q)\). The null polarity is symplectic.
+Indeed by projective duality it comes from a nondegenerate sesquilinear
+form, and vanishing on the diagonal forces skew symmetry by expansion.
+Scaling one argument then forces the companion automorphism to be
+trivial. This also works for q even.
+
+* Recover ordinary affine geometry inside each fibre
+
+Call a set S of direction labels closed in a fibre if the lists of
+levels on S take exactly \(1+(q-1)|S|\) different values. This is the
+minimum possible. Indeed constant functions and the centred real
+functions of each label are pairwise orthogonal subspaces, of total
+dimension \(1+(q-1)|S|\), inside the functions of the list. Equality
+means that their sum is precisely the algebra of functions of the list.
+Thus intersections of closed sets are closed. The intersection of the
+two sums is the sum for the common labels by orthogonality, and is an
+algebra containing all functions of each common label. Products of
+level indicators generate every function of the common list.
+
+Fix a fibre x. Its labels now form \(\mathbf P(x^\perp)\).
+Every hyperplane through x is \(T=L^\perp\) for a singular line L
+on x. It is closed because each list has exactly q preimages by the
+endpoint count. Intersecting gives every subspace through x.
+
+We need one transfer rule. On a singular line L choose three distinct
+points x,y,z. Put \(T=L^\perp\). In every fibre t over T, the level
+labelled z is a function of the two levels labelled x,y. Indeed choose
+arbitrary such levels by varying endpoints P,Q in the fibres x,y.
+Every survivor over z must match the entire intersection in the t
+fibre, so the z level is constant there. This function is a Latin
+square. Holding the y level fixed, two different x levels cannot give
+the same z level, since the intersection of the y and z levels has
+size w, already exhausted by one x,y intersection. The symmetric
+argument gives the other variable.
+
+Fix Q in the y fibre. The matching permutations and those Latin squares
+therefore give coordinatewise bijections taking the T lists in the
+x fibre into the T lists in the z fibre. Both sets have \(s/q\) members,
+so the map is onto. Every subset of T has the same list cardinality
+in the two fibres. In particular closedness transfers across L.
+
+For any totally isotropic line in the labels of a single fibre the
+Latin-square argument gives exactly \(q^2\) lists on the line. Thus
+the line is closed. For a nonsingular two-space U in \(x^\perp\),
+choose \(z\in x^\perp\cap U^\perp\) independent of x. This uses
+\(d\ge6\). With \(L=\langle x,z\rangle\) we have \(U\cap L=0\).
+The label plane of \(U+kx\) is closed in the x fibre. That of
+\(U+kz\) is closed in the z fibre, and lies in \(L^\perp\), so is
+closed in the x fibre by transfer. Their intersection is the desired
+line. All label lines are therefore closed. In particular two levels
+in distinct directions determine the full list along their label line,
+since they already give \(q^2\) possibilities.
+
+Complete the fibre by adjoining the hyperplanes of the label space
+\(\mathrm{PG}(m-1,q)\) as ideal points. Extend a level in direction i
+by all ideal points containing i, and add the block of all ideal points.
+This gives \(N_{m+1}\) blocks on \(N_{m+1}\) points, each block of size
+\(N_m\). Two distinct blocks meet in \(N_{m-1}\) points. For different
+directions this is \(w+N_{m-2}\), and parallel blocks share their
+ideal part. The dual is therefore a symmetric design with those
+parameters. Every dual line has q+1 points. For parallel levels or
+a level and the ideal block use the whole parallel class and the ideal
+block. For two different directions take the unique containing level in
+each direction of their label line, which exists by closedness and also
+contains the common ideal points. The general disjointness bound on
+a design line applies here as well, by taking the sets of incident
+blocks of the points on that line.
+
+Dembowski–Wagner on the dual now identifies the completion as projective.
+Removing the ideal hyperplane gives the ordinary affine geometry, with
+the original parallel classes. The released recognition theorem applies
+unchanged. In particular the double count supplies all label and
+matching compatibility with the recovered symplectic support.
+
+* Evidence and limits
+
+The external input used twice is the ordinary all-lines Dembowski–Wagner
+theorem, in projective dimensions at least five. See W. M. Kantor,
+[[https://pages.uoregon.edu/kantor/PAPERS/DembWag.pdf][Variations on the Dembowski–Wagner theorem]], European J. Combin. 25 (2004),
+239–241, opening statement on p. 239 and reference [3]. Partial read,
+no new end-to-end read. Shared cache =10.1016/S0195-6698(03)00109-4=,
+SHA-256 =75a50db6fcaf4d08cdef557a9c43443a8c0659b22cdd72ddfd2a99625c87a24f=.
+The 1960 original was not inspected. We do not invoke Kantor's
+singular-line variant or classification of finite polar spaces.
+No computational evidence. Sol supplied the local triangle obstruction
+and Terra the projection argument for biregular blocks. The extremal
+quotient argument, full local pencils, ambient union count and closed
+label algebra give the stronger conclusion here.
