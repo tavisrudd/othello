@@ -304,7 +304,9 @@ plate    github.com/tavisrudd/<repository>                                      
 
 The words “cover” and “plate” above label the examples. They do not print.
 Flush left, show the real host, owner and repository in cobalt mono with
-a live HTTPS link to the repository landing page. Flush right, give the
+a live HTTPS link to the repository landing page. Never underline a footer
+link. Check the rendered PDF and PNGs for a rule beneath the URL, including
+on the cover. Flush right, give the
 actual count in words on the cover, then `n/N` on each plate. Count each
 guide independently. The cover is PDF page 1 and plate 1 is PDF page 2.
 Keep the center empty. Avoid a second running title or extra page number.
