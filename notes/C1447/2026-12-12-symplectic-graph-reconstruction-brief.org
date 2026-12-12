@@ -96,7 +96,7 @@ their applicable locations. No separate visual companion in this first deposit.
 - [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
 
@@ -136,3 +136,11 @@ their applicable locations. No separate visual companion in this first deposit.
   licence, disclosure, metadata and sixteen-path allowlist checks.
   Authority main.pdf SHA-256
   =c36eb8f065b76fbd634f1dbf0779236d3f71a3f555bec9a6234950dc4fdd30d9=.
+- Export verified. No private-reference findings. All 16 source files
+  byte-identical, 18 tracked including the two exporter records. Mirror
+  =cedfd4dd339ab017c8f95d708f03734d217bff3f=, lightweight =v0.1.0=.
+  The clean mirror passed make check and manifest verification before
+  and after the rebuild. Exported-content SHA-256
+  =7fed9801bb78f932151f8e7cea6e0cb0634de803a41b99c929b9668b9ad56ed3=.
+  The catalogue and abstract were copied to the local summary mirror.
+  No push. Tavis owns publication and the DOI.
