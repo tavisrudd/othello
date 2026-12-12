@@ -1,0 +1,29 @@
+# B · Projective and embedded symplectic rigidity · Review disposition
+
+12 December 2026 · Private handoff for C1444 and C1447
+
+**Hold the uncorrected proof.** The reviewer accepts both statements with the repairs below. I checked the main defect against the full source, including the two normalization sites and the lift used in the orthogonal model. The proposed correction works locally without changing the field or dimension ranges. The lane lead should integrate it and recheck the joined proof before treating the packet as ready. This is an erratum for an internal proof. No published paper is implicated by this check.
+
+## Required change to C1444 §6.3
+
+In `notes/C1444/2026-12-11-c1444-deformation-ceiling.md`, after Theorem H(c), the word vanishes on all lines in $U$ and all lines through $e$. The primitive of its scalar restriction to a plane is still ambiguous by a linear functional.
+
+For example let $d=0$, $U=\langle e_1,e_2,e_3\rangle$, $e=e_4$, $u=e_1$, $u'=e_1+e_2$. On $\langle e+e_1,e_2,e_3\rangle$ the functional $g=e_2^*$ has zero defect, yet $g(e+u')-g(e+u)=1$. Thus the displayed equality for $D$ as written fails even for the zero word. The missing term is $-g(u'-u)$.
+
+**Proposed insertion.** On each vector three-space $K$ choose the homogeneous scalar primitive $g$ given by the exterior check. Its restriction to $K\cap U$ is linear, since all defects there vanish. Subtract a linear functional extending this restriction, prescribing also its value $g(e)$ at $e$ whenever $e\in K$. The prescriptions are compatible because $e\notin U$. This leaves all defects unchanged. Denote the normalized primitive again by $g$.
+
+- If $e\in K$, the normalized function vanishes on every radial line in $K$, by linearity there and its two zero values. The common kernel of the annihilators of $K=\langle M,e\rangle$ in $V/M$ is $K/M$, producing $d_M=f_M\otimes(e\bmod M)$. Set $f$ zero on lines of $U$.
+- For independent $u,u'$ choose $w\in U\setminus\langle u,u'\rangle$. The plane spanned by $e+u,e+u',w$ misses $e$. Contract with an annihilator taking value one at $e$. Now $g(u'-u)=0$, so the formula for $D$ follows. A common normalized primitive telescopes on every independent triangle. Split a dependent triangle through a vector outside its span. In the complete multipartite independence graph every chordless cycle of length at least four is a four-cycle alternating between two parts. A vertex in a third part fills it by triangles. Hence $D$ integrates. Put $A=0$ also on $\langle e\rangle$.
+- In §6.4(3), only normalize at $e$. Radial linearity then gives $g(x+se)=g(x)$. The earlier vanishing on $U$ is not assumed in that perspectivity argument.
+
+**Before H(a).** Write $\partial(p\widetilde b)=b$ for digit extraction and lift any row $a$ annihilating the plane to $\widetilde a$ over $W_2(k)$. On this plane $g(x)=-\partial(\widetilde a[x])$ is defined and homogeneous. Its defect $g(x+y)-g(x)-g(y)$ is $a\kappa(x,y)$. This proves that subtracting the carry preserves the exterior checks. Under a general inclusion $i$ with linear retraction $\pi$, the discrepancy between projected and internal carries is the coboundary of $x\mapsto \pi\partial(\widetilde i[x]-[ix])$. Projection preserves the class.
+
+## Short checks to retain in the combined proof
+
+1. **C1444 §6.2 and elementary Lemma P.** Scalar multiplication by zero is the zero endomorphism. Define the invariance spaces for the affine stabilizer when using that stronger result. In Lemma 8 extend the independent-pair commutator calculation to $b\in ka$, $a\ne0$, by subtracting the values at $(a,b+c)$ and $(a,c)$ with $c\notin ka$. Prime-field additivity suffices. Keep Lemma 9's restriction to centres on the distinguished lifted line. The review gives an explicit failure without it. Lemma 12 may average a splitting over the order $q-1$ dilation group. For Lemma 13 include all linear corrections to lifted basis vectors.
+2. **C1447 §§4–7.** Keep the zero diagonal. With the two opposite difference conventions write $d(f_{\rm Sp})=-\kappa$, so $d(f'-\Phi_h+a f_{\rm Sp})=0$ when $d(f')=\delta h+a\kappa$. In the orthogonal lift first fix $Q_0(a,b)=a\cdot b$ and $r_0=\sqrt{Q_0}$. Establish change of choice after this calculation. The review gives an elementary alternative connectivity proof and a separate free-diagonal variant. Neither is needed to enlarge the scope.
+3. **Decision.** Keep the targets at projective $r\ge4$ and embedded symplectic $n\ge3$ over finite fields. Exclude general buildings, free-diagonal variants and unverified implementation equivalences from the first deposit. The supplied review did not validate numerical experiments, the alternative coordinatization proof or priority.
+
+## Evidence
+
+Read `~/Downloads/Packet-B-rigidity-review-0a2fadbf.md` in full, SHA-256 `0c0b6a5af206add22314c1820dad72fbb20554638973dfea2741c94bf6b2d8ba`. The counterexample, normalization, carry and secondary corrections above come from that review. Verified the B manifest's three supplied hashes and all three source hashes against `0a2fadbfb4e7e454252f5537f88bbe5dc583de09`. Projective, elementary and symplectic supplied excerpts contain 75, 128 and 261 lines respectively. The original source files still matched their pinned bytes at this check. This disposition leaves the owning teams' files unchanged.
