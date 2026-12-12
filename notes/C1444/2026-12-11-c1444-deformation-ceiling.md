@@ -362,6 +362,81 @@ Two classical results bear on it. Both are known here only through Keppens's sur
 
 **A new route to Lemma P for all q (our inference).** Build a Lück space from each word $d \in \ker(\mathrm{ext}_4)$ and verify Axioms I–VI; Axioms I, IV and V carry the work. Counting neighbour classes forces $|L| = q^2$. Then $L \in \{\F_q[\varepsilon], W_2(\F_q), \F_q[\varepsilon;\sigma]\}$, and $\F_q$-homogeneity must exclude the twisted case. This would cover $p = 2, 3$ with no $H^2$ bound.
 
+### 6.9 The collapse for every $q$ via Lück's coordinatization (geometric route)
+
+*Added 2026-12-11 (third session).* This section proves the collapse theorem for **every** prime power $q$ and every $r \ge 4$. It goes around Lemma P and around the $H^2$ bound that §6.7 still lacks at $p = 2, 3$. The input is Lück 1970, Satz 4 with (3.14); see `lit/2026-12-11-luck-1970-extraction.md`.
+
+**Construction.** Fix $r \ge 4$ and $d \in \ker(\mathrm{ext}_r)$. Points are written with canonical representatives. Define an incidence structure $\mathcal G(d)$ as follows.
+- *Points:* pairs $(x,a)$ with $x \in \PG(V)$ and $a \in V/\langle x\rangle$.
+- *Neighbours:* $(x,a) \sim (x',a')$ if and only if $x = x'$.
+- *Lines:* pairs $(L,g)$ with $g \in \mathrm{Homog}_1(L, V/L)$ and $[g] = d_L$ in $Q(L;V/L)$. Since $Q(L;V/L) = \mathrm{Homog}_1/\mathrm{Hom}$, the lines over $L$ form an affine space over $\mathrm{Hom}(L,V/L)$.
+- *Incidence:* $(z,c) \in (L,g)$ if and only if $z \in L$ and $c \equiv g(z) \pmod L$.
+
+Concretely, the line through $(x_0,a)$ and $(y_0,b)$ has $g(z_c) = \lambda_c^{-1}(a + c\,b + d_{L;c})$.
+
+**Subspace models.** Let $W \le V$. When $\dim W \ge 3$, the word $d \bmod W$ is integrable on $W$: the exterior checks for $a \in \mathrm{ann}(W)$ make it integrable on every plane of $W$, and Lemma S does the rest. So there is $F_W \in \mathrm{Homog}_1(W, V/W)$ with $[F_W|_M] = d_M \bmod W$ for every line $M \subseteq W$. Put
+$$S_W = \{(z,c) : z \in W,\ c \bmod W = F_W(z)\}.$$
+When $\dim W = 2$, $S_W$ is a line. When $\dim W = 1$, it is a single point.
+
+**Lemma 1 (closure).** $S_W$ is closed under joins: two non-neighbour points of $S_W$ span a line contained in $S_W$. Moreover, the closure of $\dim W$ points lying over a basis of $W$ is exactly the $S_W$ through them.
+- *Join closure.* A line $(M,g)$ through two non-neighbour points of $S_W$ has $M \subseteq W$. Then $g \bmod W$ and $F_W|_M$ have the same class and agree at two independent points, so they are equal.
+- *The closure covers $W$.* The underlying set of the closure is join-closed, so it is all of $W$. Over a point $u \in W$, the closure contains the coset $c + M/\langle u\rangle$ for each line $M \ni u$ in $W$. Starting from one point and alternating directions fills $c + W/\langle u\rangle$.
+
+**Lemma 2 ($\mathcal G(d)$ satisfies Lück's Axioms I–VI).**
+- **Axiom I.** For non-neighbours $(x,a)$ and $(y,b)$, a line through both must lie over $L = x \vee y$. The line is then unique, because $g$ is fixed up to an element of $\mathrm{Hom}(L,V/L)$ by its values at $x$ and $y$.
+- **Axiom II.** Each line carries $q+1 \ge 3$ pairwise non-neighbour points.
+- **Axiom III.** If $P \sim P'$ and $Q \sim Q'$, then $P \vee Q$ and $P' \vee Q'$ lie over the same $L$, so they are neighbours.
+- **Axiom IV (Veblen–Young).**
+  - *Setup.* Take $P_1, P_2, Q_1, Q_2, R$ over $x_1, x_2, y_1, y_2, z$, with the hypotheses of Axiom IV. Then $x_1, x_2, z$ span a plane $\Pi$, and $y_1 \in x_1z \setminus\{x_1\}$, $y_2 \in x_2z$ and $y_1 \ne y_2$. So the lines $A = x_1x_2$ and $B = y_1y_2$ are distinct and meet at a point $w$. A point over $w$ lying on both lifted lines exists if and only if $g_A(w) \equiv g_B(w) \pmod \Pi$.
+  - *The exterior primitive.* Fix $a \in \mathrm{ann}(\Pi)$. The exterior check gives a function $G$ on $\Pi$ with $[a\circ g_M] = [G|_M]$. So $\varphi_M := a\circ g_M - G|_M$ is linear on each of the four lifted lines $A$, $B$, $C = P_1\vee R$ and $D = P_2 \vee R$.
+  - *Matching values.* Shared points force the $\varphi_M$ to agree: $\varphi_A = \varphi_C$ at $x_1$, $\varphi_A = \varphi_D$ at $x_2$, $\varphi_C = \varphi_D$ at $z$, $\varphi_C = \varphi_B$ at $y_1$, and $\varphi_D = \varphi_B$ at $y_2$. Each $a(\cdot)$ is well defined because $a$ vanishes on $\Pi$.
+  - *Conclusion.* Let $\Lambda \in \Pi^*$ interpolate the values at $x_1, x_2, z$. Then $\Lambda$ equals $\varphi_A$, $\varphi_C$ and $\varphi_D$, and therefore also $\varphi_B$, which it matches at $y_1 \ne y_2$. Hence $a(g_A(w)) = a(g_B(w))$ for every $a \in \mathrm{ann}(\Pi)$.
+- **Axiom V.** Let $U$ be the closure of an independent set over $W$, so $U \subseteq S_W$, and let $(M,g)$ meet $U$ in two points.
+  - If the two points are non-neighbours, the line lies in $U$.
+  - If they are neighbours $(z,c) \ne (z,c')$, then $c - c' \in (M \cap W)/\langle z\rangle$, which forces $M \subseteq W$. The line is then a neighbour of $U$, since $U$ covers $W$ by Lemma 1.
+- **Axiom VI.** Any $r$ points over a basis of $V$ form a basis, by Lemma 1 with $W = V$.
+
+**Coordinatization.** Since $r \ge 4$, $\mathcal G(d)$ is desarguesian (Lück (3.14)). Satz 4 then gives $\mathcal G(d) \cong S(\Lambda, \Lambda^r)$ for a unique local ring $\Lambda$.
+- *Counting.* $\Lambda$ is finite, since it has at least $|\Lambda|^{r-1}$ points. The fibre over $(1{:}0{:}\dots{:}0)$ is $\{\langle(1,\rho)\rangle : \rho \in \mathrm{rad}^{r-1}\}$, so $|\mathrm{rad}\,\Lambda| = q$. Lines have $q+1$ residue points, so $\Lambda/\mathrm{rad} = \F_q$ by Wedderburn. Nakayama gives $\mathrm{rad}^2 = 0$.
+- *Characteristic $p^2$.* The unit group splits as $(1+\mathrm{rad}) \rtimes H$ with $H \cong \F_q^\times$ cyclic, and $\mathrm{rad} = p\Lambda$. So $\Lambda = H\cup\{0\} + pH$ is commutative and $\Lambda \cong W_2(\F_q)$.
+- *Characteristic $p$.* $K = H \cup \{0\}$ is a coefficient field, because elements of $H$ commute and $(a+b)^q = a+b$. Then $\Lambda = K \oplus \varepsilon K$ with $\varepsilon a = \sigma(a)\varepsilon$, which is the twisted dual numbers $\F_q[\varepsilon;\sigma]$.
+
+**Standard words.** In canonical coordinates, the line families of the model spaces are:
+
+| Ring                                    | Line family                                                                                        |
+|-----------------------------------------|----------------------------------------------------------------------------------------------------|
+| $\F_q[\varepsilon]$                     | $\mathcal G(0)$                                                                                    |
+| $W_2(\F_q)$                             | $\mathcal G(\kappa)$, since $\hat x_0 + \hat c\hat y_0 = \hat\lambda_c\hat z_c + p\,\kappa_{L;c}$  |
+| $\F_q[\varepsilon;\sigma]$              | $g(z_c) = \sigma(\lambda_c)^{-1}(A + \sigma(c)B)$                                                  |
+
+For $\F_q[\varepsilon;\sigma]$, the fibre coordinate is $\Phi(\hat x + \varepsilon a) = \sigma(a) \bmod x$, which is well defined because $\hat x\varepsilon = \varepsilon\sigma^{-1}(\hat x)$.
+
+**Rigidity.** Let $\psi : \mathcal G(d) \to S(\Lambda,\Lambda^r)$ be an isomorphism.
+1. *Covering the identity.* $\psi$ induces a collineation of $\PG(V)$, induced by a semilinear map (FTPG). That map lifts to an automorphism of $S(\Lambda,\Lambda^r)$: use any matrix lift, together with the Witt Frobenius or the coordinatewise $\tau$ on $\F_q[\varepsilon;\sigma]$, where $\sigma$ and $\tau$ commute. So we may assume $\psi$ covers the identity.
+2. *Fibre maps are affine.* On each fibre $V/\langle x\rangle$, $\psi$ permutes the cosets of $M/\langle x\rangle$ (lines) and of $\Pi/\langle x\rangle$ (planes). The fundamental theorem of affine geometry then makes it semi-affine. For $q = 2$ the planes are what make this work. The semilinear part fixes every 1-dimensional subspace, so it is a scalar: $\psi_x(a) = \mu_x a + h_x$.
+3. *Comparing coefficients.* Compare the line through $(x_0,a)$ and $(y_0,b)$ with its image, as an identity in $a, b \in V/L$.
+   - *Twisted target.* The coefficients give $\mu_z\lambda^{-1} = \sigma(\lambda)^{-1}\mu_{x_0}$ and $\mu_z\lambda^{-1}c = \sigma(\lambda)^{-1}\sigma(c)\mu_{y_0}$. Hence $c = \sigma(c)\,\mu_{y_0}/\mu_{x_0}$. At $c = 1$ this gives $\mu_{y_0} = \mu_{x_0}$, and then $\sigma = \mathrm{id}$. **So twisted dual numbers never occur.**
+   - *Untwisted target.* $\mu$ is constant and $\mu\,d = d' - \delta h$, where $d' \in \{0, \kappa\}$.
+
+**Theorem C (all $q$).** *For every prime power $q$ and every $r \ge 4$, $\ker(\mathrm{ext}_r) = C_r^{(q)} \oplus \F_q\kappa^{(q)}$ and $\dim H^1_{\mathrm{ext}} = 1$.*
+
+The direct sum needs $\kappa_r \notin C_r$. If $\kappa = \delta h$, shifting by $h$ gives $\mathcal G(\kappa) \cong \mathcal G(0)$. Then $S(W_2(\F_q), W_2^r) \cong S(\F_q[\varepsilon], \F_q[\varepsilon]^r)$, which contradicts the uniqueness of $\Lambda$ in Satz 4, since the two rings have characteristics $p^2$ and $p$. The proof of Theorem H subtracts only coboundaries, so $\kappa_3 \in C_3$ would force $\kappa_4 \in C_4$. **Hence M8 also holds for all $q$.**
+
+**Status and caveats.**
+1. This proof is complete in outline but has not yet had an independent check. The steps most worth a cold check are Lemma 1's covering argument, Axiom V, and the reduction of the rigidity step to covering the identity.
+2. It uses Lück at full text, read through a sub-agent's transcription. The statements used are Satz 4 and (3.14).
+3. Lemma P, the statement about plane invariants, remains open at $p = 2, 3$ as a standalone result. Its role in the main theorem is now taken by Theorem C.
+4. The §6.7 cohomological route stays valuable. It identifies $[\kappa]$ with the $W_2$-lifting class in $H^2(\GL_3(q),\mathfrak{pgl}_3)$.
+
+**The Cronheim classification, triangulated (Cronheim itself not read).** Three secondary sources agree, and none of them is Cronheim's paper:
+- **Keppens.** arXiv:2003.02881v1, read in part; see §6.8.
+- **Lorimer.** *Dual numbers and topological Hjelmslev planes*, Canad. Math. Bull. 26(3) (1983), Remark 4.4. Read at full text from a PDF Tavis supplied in `~/Downloads`. It says: "In Cronheim [4] all finite Hjelmslev rings with jacobson radical nilpotent of degree 2—the uniform H-rings—and hence all finite uniform desarguesian PH-planes, were determined."
+- **A web-search snippet.** It attributes to Cronheim the statement that every finite uniform chain ring with $R/J \cong \mathrm{GF}(q)$ is $\mathrm{GF}(q)[x;\sigma]/(x^2)$ or $W_2(q)$, giving $r+1$ classes of order $q^2$ for $q = p^r$. The supporting source is presumably Keppens's companion survey (arXiv:2003.02900) or Havlicek–Blunck–Zanella (arXiv:1304.1338). Its read depth is `abstract/metadata only`.
+
+This agrees with the self-contained ring classification in the coordinatization step above. Theorem C does not depend on Cronheim; he matters only for priority.
+
+**Framing.** Theorem C is literally "Lück + length-2 ring classification, linearized". That confirms §6.8's priority verdict. The paper should state the collapse as a corollary of Lück's coordinatization, with the rigidity step as our contribution.
+
 **Source.** D. Keppens, *On the history of ring geometry (with a thematical overview of literature)*, arXiv:2003.02881v1. Cache key `arXiv:2003.02881`, SHA-256 `235e04a4b3f1…`. Read depth: partial, namely the §§ on Hjelmslev planes (Cronheim, Artmann), spaces over local rings (Lück, Machala) and embeddings, plus the bibliography entries [A17], [E13] and [J34].
 
 **Replay.** `uv run --no-project --with python-flint==0.9.0 python notes/C1444/run_bundle.py --check`. The `--check` run regenerates every certificate, including `results/collapse_allq.json`. FLINT (LGPL) is used because Ergodis exposes no general dense $\F_q$ rank or nullspace kernel.
