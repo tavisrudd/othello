@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1463
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis prioritized A first in the December 12 priority plan. Verify the public dependencies and integrate the returned Packet A review. Separate scope decision for export.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26b56-9e47-716a-a07c-9f3cddea5dad
+:ADDED: [2026-12-12 Sat 10:39]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 10:39]
+  Note: A first. Map the v0.2.0 public dependencies and resolve the private review points.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1463 — Check closed sunset monodromy for a separate working-notes release
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26b56-9e47-716a-a07c-9f3b77f2d490
+:ADDED: [2026-12-12 Sat 10:39]
+:END:
+
+Use the [[file:../main/2026-12-12-priority-coordination.md][priority plan]] and [[file:../main/2026-12-12-sunset-a-review.md][closed arithmetic review]]. The private C1458 and C1459 proofs and guides at 0a2fadbfb supply the inputs. Check their use of C1455 against =sunset-order= v0.2.0. Readers are arithmetic geometers and Feynman-period specialists.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26b56-9e47-716a-a07c-9f3a32d863b7
+:ADDED: [2026-12-12 Sat 10:39]
+:END:
+
+For the initial check use =notes/C1463/= and the card status link. Keep the private inputs unchanged. Record the approved public boundary before creating a new paper. Do not publish or push.
+
+* TODO Check closed sunset monodromy for a separate working-notes release
+:PROPERTIES:
+:ID: org:01a26b56-9e47-716a-a07c-9f39c6683308
+:ADDED: [2026-12-12 Sat 10:39]
+:END:
+
+Verify the dependency chain, state the two inclusions in the momentum image separately, identify the public generator and congruence inputs and explain the weight-zero and integral steps. Keep the level, lattice index and winding order distinct. Record unresolved conditions explicitly.
