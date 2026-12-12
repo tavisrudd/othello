@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1462
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested continuation of the local sunset-order revision, retaining the existing DOI. No external publication.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26b11-8f4a-729d-9c71-f776568423ae
+:ADDED: [2026-12-12 Sat 09:24]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 09:24]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1462 — Extend sunset-order v0.2.0 to the uncut integral and sharp nonlinear order
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26b11-8f49-7045-8f5a-d9623035fa30
+:ADDED: [2026-12-12 Sat 09:24]
+:END:
+
+Extend the [[file:../C1455/2026-12-12-sunset-order-v0.1.0.md][closed-period release]] using the [[file:../C1460/2026-12-12-uncut-audit.md][positive-chain argument]]. Retain the concept DOI, title and initial-release link.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26b11-8f49-7045-8f5a-d961cb951d6c
+:ADDED: [2026-12-12 Sat 09:24]
+:END:
+
+Use =notes/C1462/=, =papers/sunset-order/=, the paper entries in =papers/summary/= and corresponding local exports. Keep the arithmetic and integral group proofs, finite covers and Ergodis algorithms private.
+
+* STARTED Extend sunset-order v0.2.0 to the uncut integral and sharp nonlinear order
+:PROPERTIES:
+:ID: org:01a26b11-8f49-7045-8f5a-d960eddff02e
+:ADDED: [2026-12-12 Sat 09:24]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-12 Sat 09:24] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+
+Prove the analytic and monodromy inputs in the manuscript without unpublished dependencies. Check source attribution, obtain fresh review, validate rendered pages and gates, then sync and verify locally. Stop before any push or publication.
