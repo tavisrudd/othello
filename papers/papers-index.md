@@ -246,6 +246,10 @@ of Eight-Arcs*
   packaging are present. Lean and independent external review remain open. No GitHub/DOI action
   is included; full-complex reconstruction remains a scope remark.
 
+**Working notes · `symplectic-graph-reconstruction`** — *Recognizing Symplectic Graphs from Affine Designs*
+- Published 2026-12-12. [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction) · [DOI](https://doi.org/10.5281/zenodo.25136068).
+- Classifies the tested gluings on classical affine fibres over the symplectic design for rank at least three. Ring separation starts in rank two.
+
 **Active unnumbered candidate · `high_weight_grs_cosets`** — *High-Weight Cosets of Generalized and
 Extended Reed--Solomon Codes*
 - *Status:* 42-page archival manuscript and 31-page IEEE TIT version with a public verification
