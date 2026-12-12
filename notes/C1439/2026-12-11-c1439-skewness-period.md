@@ -1,6 +1,6 @@
 # C1439 · The six-observation skewness density is an absolute CM period
 
-11 December 2026 · Research proof. This settles the integration-class question in `2026-12-11-c1439-conference-segre.md` (CS) §§4–6 up to determining the precise integral vector. It proves an algebraic-multiple formula. The algebraic number is **not yet evaluated**. No historical or priority claim. No computation is used.
+11 December 2026 · Research proof. This settles the integration-class question in `2026-12-11-c1439-conference-segre.md` (CS) §§4–6 up to determining the precise integral vector. The subsequent `2026-12-11-c1439-skewness-cycle.md` determines that vector and reduces the remaining multiplier to two algebraic differential comparisons. This note proves an algebraic-multiple formula. The algebraic number is **not yet evaluated**. No historical or priority claim. No computation is used.
 
 ## Result
 
@@ -95,4 +95,4 @@ Zero complete external reads for this note. The given proof uses the normalizati
 
 ## Mystery ledger
 
-An independent referee checked §§1–3 and the factors in CS and recommended minor clarifications, incorporated above. Section 4 is a subsequent local computation. The ej + tt pass asked whether an arbitrary relative class could contaminate the integral and which part of the period normalization the CM field controls. The blowup and tube settle the former and leave only one anti-invariant period coordinate. The exponent and cancellation of $\pi$ are fixed. Determining $\alpha$ exactly still requires an explicit differential comparison and a cycle index, or a direct integral evaluation. This is a result for the value at zero only. It gives no formula for the full skewness density.
+An independent referee checked §§1–3 and the factors in CS and recommended minor clarifications, incorporated above. Section 4 is a subsequent local computation. The ej + tt pass asked whether an arbitrary relative class could contaminate the integral and which part of the period normalization the CM field controls. The blowup and tube settle the former and leave only one anti-invariant period coordinate. The exponent and cancellation of $\pi$ are fixed. The subsequent cycle calculation leaves the differential comparison as the outstanding step for determining $\alpha$ exactly. This is a result for the value at zero only. It gives no formula for the full skewness density.
