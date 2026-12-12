@@ -41,3 +41,15 @@ Conjugation by $\widehat U$ sends the direction to $Uv_a=v_{a+\mathbf1}$ and cha
                      =\pm(v_a,u).
 \]
 This number is even, so either sign agrees modulo four. Hence conjugation takes $D_a$ to $D_{a+\mathbf1}$ modulo $4L$, proving normality there and the word form. No exact sign choice or integral normality of this affine subgroup is required.
+
+## Relative sign for the general finite test
+
+For the higher-power test one can fix the relative sign by comparing two stems. This refinement is independent of the preceding modulo-four calculation. Put $\sigma=(-1)^{(n-2)(n-1)/2}$, so $(u,v_{e_i})=2\sigma$ by the Gram formula. Then $\epsilon=\sigma\epsilon'$. Thus one can use $\epsilon=1$, $\epsilon'=\sigma$ after reversing all columns if necessary.
+
+Indeed take $i$ the smallest mass. Its single flip gives the second largest squared threshold since the smaller of the two subsums is at least this mass, with equality just for this split. Let the positive counterclockwise physical meridian have linear action $M=T_u^\lambda$, $\lambda=\pm1$. The positive-root upper stem to the second threshold gives direction $v_{e_i}$. The complementary stem to the negative root is homotopic in the upper half-plane of the root variable to the large upper semicircle from $R$ to $-R$ followed by upper access along the negative axis. In momentum this means the counterclockwise large circle followed by lower access. Lower access differs from upper access by prepending the clockwise physical meridian, since only the physical puncture intervenes. Small adjustments at the terminal point do not affect its vanishing line.
+
+Accordingly the extra based path before the upper stem has transport $M^{-1}U^{-1}$ in the left convention. Pulling the vanishing line back to the base point gives
+\[
+                Uv_{-e_i}=\pm U M v_{e_i}.
+\]
+Indeed its other description is the complementary binary direction $v_{\mathbf1-e_i}$. The two integral vectors are primitive by unit intersection and transport. Now $v_{-e_i}=2u-v_{e_i}$, so comparison of the independent coefficients forces $\lambda=-\sigma$. The positive physical meridian crosses the slit from below to above on return, whereas the clockwise large circle crosses from above to below on departure. Along the regular lip the jump is the same transported coarea period, and $M$ fixes $u$. Thus the former has column $-\epsilon'u$ while the latter has column $\epsilon'Uu$. Taking the $\lambda$ power gives $\epsilon=-\lambda\epsilon'$ as claimed. With this sign the Gram identity above gives the integral formula $\widehat U D_a\widehat U^{-1}=D_{a+\mathbf1}$, even before reduction.

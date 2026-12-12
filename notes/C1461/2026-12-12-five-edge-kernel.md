@@ -69,3 +69,19 @@ At odd primes an even simpler argument applies. For each endpoint $a$ the linear
 ## Checks on the index
 
 The ten neighbours generate exactly the codimension-two space after dividing by two. The two other coordinates require divisibility by four. Thus the index in $L$ is $2^{10}4^2$. Multiplying by $[\Lambda:L]=192$ from F §1 gives the claimed index. No marking of $\Lambda$ beyond C1459 was used. In particular the displayed Smith factors are for $L/K$, not a determination of $\Lambda/K$.
+
+## Sharp depth of the column rule on the closed group
+
+On the given closed group $\Gamma$, the column modulo $K$ is determined by the linear matrix **modulo eight on $L$**, and four does not suffice. This is different from the level on full homology needed to recognize $\Gamma$.
+
+Indeed if the linear image is the identity modulo eight on $L$, write its lift in the meridian word form, retaining the column modulo four. The winding exponent is a multiple of eight because $K[2]\subset E_2$ and the winding has order eight modulo $E_2$. The argument of §1 now goes through unchanged. The column is in $K$, so taking quotients of two lifts proves sufficiency. For necessity take a product of the sixteen even binary lifts, once each. The parity sum relation in layer zero makes the linear matrix the identity modulo four on $L$. Only the empty vertex contributes a column, and all linear factors act trivially modulo two. Thus the resulting column is $u\bmod 2L$, outside $K$. The same example for the odd vertices contributes $Uu\bmod 2L$.
+
+## Four cosets and a square
+
+Allow all loops now, with no requirement that the closed periods return. Their shifts are **exactly**
+\[
+                     K+\mathbb Zu+\mathbb ZUu .
+\]
+Modulo $K$ they visit four classes, on which the closed group induces the eight symmetries of a square by the affine action. In particular the subgroup of closed elements admitting an actual zero-column lift has index four in $\Gamma$.
+
+Indeed $u,Uu$ give two independent elements of order two modulo $K$, by reduction modulo two and the description of $W$. Every binary transvection fixes both classes since its correction to an endpoint is in $K$ by §1. The winding exchanges them. To see this last assertion, F §5 gives $(U^2-I)/2=I+\bar U$ modulo two on $L$, hence $(U^2-I)u\in K$. Thus the induced affine generators on the plane over $\mathbb F_2$ are the two independent translations, the identity for interior vertices, and the coordinate swap followed by one translation. They generate the full semidirect product of the translation plane by the swap, a dihedral group of order eight. The orbit of zero is the whole plane. Within every coset all shifts occur by composition with actual pure translations. The induced action factors through $\Gamma$ since the pure kernel acts trivially there. The stabilizer index follows by orbit size. By F §5 the linear swap is detected already modulo two, so this dihedral quotient has the same sharp depth eight on $L$ just proved for the column.
