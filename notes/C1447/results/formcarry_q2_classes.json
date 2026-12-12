@@ -1,0 +1,1 @@
+{"R_in_Z_emb": true, "dim_B": 294, "f_ar_in_Z_emb": true, "f_orth_in_Z_emb": true, "f_orth_mod_B": "1*f_ar + 1*R", "q": 2, "rank_B+R": 295, "rank_B+R+f_orth": 296, "rank_B+f_ar": 295, "rank_B+f_ar+R": 296, "rank_B+f_ar+R+f_orth": 296, "rank_B+f_ar+f_orth": 296, "rank_B+f_orth": 295}
