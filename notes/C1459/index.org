@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1459
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Private C1458 continuation. Determine what the integral translate lattice forces for congruence images, including primes dividing its discriminant. No release.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a269d1-34ea-718a-af81-7f5b6652eaa0
+:ADDED: [2026-12-12 Sat 03:34]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 03:34]
+  Note: Private continuation of the integral sphere calculation.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1459 — Determine the congruence closure of odd-edge sunset monodromy at fixed generic masses
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a269d1-34ea-718a-af81-7f5a62405f98
+:ADDED: [2026-12-12 Sat 03:34]
+:END:
+
+Determine the congruence closure of odd-edge sunset monodromy at fixed generic masses
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a269d1-34ea-718a-af81-7f59141ff23a
+:ADDED: [2026-12-12 Sat 03:34]
+:END:
+
+Work only in notes/C1459/. Use the private C1458 lattice and bundle theorems. Prove the generator statement from the Lauricella complement with source checks. Give rigorous local images or exact obstructions at bad primes, the simultaneous statement, independent review and limits. No export.
+
+* TODO Determine the congruence closure of odd-edge sunset monodromy at fixed generic masses
+:PROPERTIES:
+:ID: org:01a269d1-34ea-718a-af81-7f586279f6f3
+:ADDED: [2026-12-12 Sat 03:34]
+:END:
+
+1. Distinguish the saturation from the translate lattice. For pairwise distinct subset sums, test whether mass conjugates and the diagonal generate the full one-parameter group.
+2. Determine which integral symplectic transformations they generate after closure at odd primes, including degenerate reductions. Test the discriminant action and the prime two separately. Stop at a proved formula or a precise obstruction.
