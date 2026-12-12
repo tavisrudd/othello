@@ -1,5 +1,9 @@
 # C1445 · skewness-distribution · 11 December 2026
 
+## Publication update
+
+Zenodo's record and versions API confirmed one release on 2026-12-12, v0.1.0, DOI 10.5281/zenodo.25112672. Cite all versions via 10.5281/zenodo.25112671. The README and portfolio update in ◊dd4206306◊ was verified and copied into the local mirrors. Paper ◊4b42b0c◊ has local tag ◊v0.1.1◊ with the same PDF as v0.1.0. Summary ◊97b15f4◊ matches the authority. The preparation record below describes the earlier pre-deposit state.
+
 ## Decision and local release
 
 Tavis approved a separate working-notes release of the reconstruction at fixed sample size and the six-observation solution. Ten pages, version `v0.1.0`. Keep the comparison of two K3 surfaces, the five-specific analysis, the junction material and Opus's C1446 work private. No change to `skewness-k3` or its DOI. Public repositories, push, publication, author review and Zenodo belong to Tavis. No public action taken.
