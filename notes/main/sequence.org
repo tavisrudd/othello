@@ -6,7 +6,7 @@ B → (C1015 and C in parallel) → D → C880. Prepare independent reviews conc
 Offer Tavis one verified release at a time. Within the parallel pair, take the first ready.
 A blocked comparison should leave the independent work moving.
 
-1. B · gem-mining · [[file:../C1444/index.org][C1444]] projective rigidity, then [[file:../C1447/index.org][C1447]] embedded symplectic rigidity. [[file:../C1444/2026-12-12-marked-quotient-comparison.md][Marked comparison]] complete with access gaps. Check priority and review the [[file:../C1447/2026-12-12-c1447-graph-reconstruction.md][graph reconstruction]] before author scope approval.
+1. B · gem-mining · [[file:../C1444/index.org][C1444]] projective rigidity, then [[file:../C1447/index.org][C1447]] embedded symplectic rigidity. [[file:../C1444/2026-12-12-marked-quotient-comparison.md][Marked comparison]] complete with access gaps. [[file:../C1447/2026-12-12-graph-priority.md][Graph priority and two proof reviews]] complete with journal access limits. Next seek author approval for one graph-led working-notes deposit. A fresh review of the assembled manuscript follows drafting.
 2. Parallel work
    - relconic · [[file:../C1015/index.org][C1015]] · [[file:../C1015/2026-12-12-two-charts-geometry-audit.md][Geometric comparison]]. Isolate arbitrary-field reconstruction and sparse subfield recovery from same-order conicity.
    - C · cubic-threefolds · [[file:../C1445/index.org][C1445]] · [[file:../C1445/2026-12-12-skewness-release-readiness.md][Window review]]. Independently check relative rare-component and multiple-large-block bounds.
