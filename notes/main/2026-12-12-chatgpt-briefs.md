@@ -1,5 +1,7 @@
 # Private ChatGPT dispatch · 12 December 2026
 
+**Historical dispatch.** Use local subagents by default. Only use the external packet instructions below on explicit request. The current preparation standard is `notes/editorial/checklist.md`.
+
 Keep each ZIP private. Use one ZIP and one task per fresh conversation. Never upload to a public repository. For every new packet, put the complete common instruction, the one applicable prompt, the reading order, scope, privacy and return instructions together in `00-START-HERE.md` at the ZIP root. Include all necessary inputs and a source manifest. Check the extracted instructions against the actual filenames. No separate prompt should be needed. For a literature task include the search-record requirements below. Keep directed questions and prior feedback out of cold reads.
 
 ## Common instruction
