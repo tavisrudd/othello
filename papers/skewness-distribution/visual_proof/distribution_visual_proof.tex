@@ -21,7 +21,15 @@
 \newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
 \newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
-\newcommand{\sub}[1]{{\sizeat{16}{18}#1\par}\vspace{6pt}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
 \newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
 \newcommand{\repo}{\href{https://github.com/tavisrudd/skewness-distribution}{\mono{github.com/tavisrudd/skewness-distribution}}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
@@ -76,7 +84,7 @@
 \node[red] at (9.65,1.45) {below the mean};
 \end{tikzpicture}
 \par\vspace{12pt}\raggedright
-\captionline{For six observations there are five critical values of skewness $t$.
+\captionline{\argumentlabel{exact example} For six observations there are five critical values of skewness $t$.
 Each column shows one standardized sample where skewness is stationary.
 The curves give the exact roots of $x^2=1+tx$. Equal observations are
 spread sideways. Plate 2 explains why there are only two heights.}
@@ -88,7 +96,7 @@ spread sideways. Plate 2 explains why there are only two heights.}
 \plate{1}{THE SPHERE}{What remains when we remove location and scale?}
 {A normal sample gives a uniform direction. The fraction of directions between two levels of skewness is a probability.}
 \begin{panel}
-\sub{Project the sample, then fix its length}
+\sub{Project and fix the length}{local argument}
 Take $n\ge3$ independent observations from the same nondegenerate
 normal distribution. With $m_j=\frac1n\sum_i(X_i-\bar X)^j$, set
 $x_i=(X_i-\bar X)/\sqrt{m_2}$. Then $\sum x_i=0$ and $\sum x_i^2=n$.
@@ -109,7 +117,7 @@ $x_i=(X_i-\bar X)/\sqrt{m_2}$. Then $\sum x_i=0$ and $\sum x_i^2=n$.
 \node[below left] at (9.45,1.92) {$X-\bar X\mathbf 1$};
 \node at (3.3,.46) {centered hyperplane};
 \end{fig}
-\captionline{Schematic projection along the all-ones vector. Dividing the
+\captionline{\argumentlabel{illustration} The projection along the all-ones vector is drawn schematically. Dividing the
 residual by $\sqrt{m_2}$ puts $x$ on the sphere of radius $\sqrt n$.}
 \medskip
 The projected Gaussian has the same spread in every direction in
@@ -120,7 +128,7 @@ The signed skewness is the cubic
 \]
 \end{panel}\hfill
 \begin{panel}
-\sub{Read a probability from six arcs}
+\sub{Read six arcs}{exact example}
 For three observations the sphere is a circle. Write its coordinates
 as $x_{j+1}=\sqrt2\cos(\theta+2\pi j/3)$ for $j=0,1,2$. Using
 $4\cos^3 u=3\cos u+\cos 3u$, the single-angle terms cancel, giving $\sqrt2\,T=\cos 3\theta$.
@@ -157,7 +165,7 @@ At a regular value,
 \plate{2}{THE CRITICAL VALUES}{At a stationary point the sample has just two heights}
 {If every motion along the sphere leaves skewness unchanged to first order, the same quadratic equation holds at every coordinate.}
 \begin{panel}
-\sub{Two constraints give two roots}
+\sub{Two constraints give two roots}{local argument}
 At a stationary point the gradient is a combination of the two
 normals $\mathbf 1$ and $x$. Write $x_i^2=A+Bx_i$. Averaging gives
 $1=A$. Multiplying by $x_i$ and averaging again gives $T=B$.
@@ -187,7 +195,7 @@ $s$, then $kr+(n-k)s=0$. Hence
 \]
 \end{panel}\hfill
 \begin{panel}
-\sub{Count the ways to reach one level}
+\sub{Count the stationary samples}{local argument}
 For $n=6$ and $k=2$ the formula on the left gives $T=1/\sqrt2$.
 Choose the two observations that take the high value. The remaining
 four must take the low value.
@@ -231,7 +239,7 @@ local coordinates in which
 \plate{3}{RECONSTRUCTION}{Why does crossing a critical value require a correction?}
 {The differential equations take us around a singularity. On the far side, the integral includes a piece that no real sample can reach.}
 \begin{panel}
-\sub{Start at the maximum and move left}
+\sub{Start at the maximum}{local argument}
 Alongside $f$ carry $M_j(t)=f(t)\,\mathrm E[e_j(x)\mid T=t]$, where
 $e_j$ sums the products of $j$ distinct coordinates. On each open
 interval $Y=(f,M_4,\ldots,M_n)^{\mathsf T}$ satisfies the same
@@ -251,7 +259,7 @@ $n-2$ linear differential equations (Section 2).
 \node[blue] at (3.49,2.09) {$Y^+$};
 \node[red] at (1.75,1.94) {corrected};
 \end{fig}
-\captionline{First crossing, drawn schematically. From the right of $t_2$,
+\captionline{\argumentlabel{illustration} A schematic view of the first crossing. From the right of $t_2$,
 follow the upper semicircle. Call the result $Y^+$. Correct it before
 moving on to the next interval.}
 \medskip
@@ -267,7 +275,7 @@ multiplicity. The analytic vector $Z_k$ starts with the weights
 $(1,e_4,\ldots,e_n)^{\mathsf T}$ at the stationary sample.
 \end{panel}\hfill
 \begin{panel}
-\sub{Remove the impossible interval}
+\sub{Remove the impossible interval}{local argument}
 By Plate 2, $T-t_k=U-V$ with $U=\|u\|^2$ and $V=\|v\|^2$.
 At $t_k+h$ we may start at $V=0$. At $t_k-h$ we must start at
 $V=h$, since $U=V-h$ cannot be negative.
@@ -306,7 +314,7 @@ $\cos(\pi\alpha)$.
 \plate{4}{SIX OBSERVATIONS}{A corner at zero and two vertical tangents}
 {At $k=2$ the correction is imaginary, so we keep the real part. At $k=3$ the density correction is real and changes the slope.}
 \begin{panel}
-\sub{Match the two sides of the saddle}
+\sub{Match across the saddle}{from the paper}
 At six observations the positive critical values are $a=1/\sqrt2$
 and $b=4/\sqrt5$. From the maximum $b$ move left across $a$ to
 zero. Reflection of the sample gives the negative half.
@@ -328,7 +336,7 @@ zero. Reflection of the sample gives the negative half.
 \node[red,right] at (8.33,3.59) {vertical tangent};
 \draw[red,->] (8.61,3.4)--(8.04,2.83);
 \end{fig}
-\captionline{Schematic density. The five critical values are placed
+\captionline{\argumentlabel{illustration} A schematic view of the density. The five critical values are placed
 to scale. At $\pm a$ the height stays finite even as the slope
 becomes unbounded.}
 \medskip
@@ -341,7 +349,7 @@ alone allows different constants. Plate 3 fixes the match because
 the imaginary correction leaves the real part unchanged.
 \end{panel}\hfill
 \begin{panel}
-\sub{Integrate once for height, twice for probability}
+\sub{Integrate once, then twice}{local argument}
 Since $f(b)=0$, the integral of $H$ from $t$ to $b$ gives $f(t)$.
 For the probability above $t$, integrate the height $f(u)$ over
 $t\le u\le b$. Each $H(s)$ now contributes over a whole interval of $u$.
@@ -378,7 +386,7 @@ It makes the left slope exceed the right slope by $K_3=5/6$.
 \plate{5}{MONODROMY}{What is the lowest possible order of an equation for the density?}
 {Plate 3 took a half-turn around a critical value. A full turn leads back to the same input, but it can change the solution.}
 \begin{panel}
-\sub{A loop can change the solution}
+\sub{Continue around a loop}{from the paper}
 Begin with the density on one open interval. Continue it around
 loops in the complex $t$-plane that avoid the critical values.
 The resulting linear actions on solutions form the monodromy group.
@@ -393,7 +401,7 @@ The resulting linear actions on solutions form the monodromy group.
 \node[blue] at (2.03,3.26) {one loop};
 \node[blue] at (9.98,3.26) {another loop};
 \end{fig}
-\captionline{Schematic paths for six observations. Follow a stem out and
+\captionline{\argumentlabel{illustration} Representative paths for six observations. Follow a stem out and
 back. A full turn can change the derivatives even at the same point.}
 \medskip
 A differential equation with coefficients rational in $t$ holds
@@ -408,7 +416,7 @@ of smaller order, if linear and homogeneous, could not accommodate
 $r$ independent solutions. What if we allow products of derivatives?
 \end{panel}\hfill
 \begin{panel}
-\sub{Look for a relation among the first $r$ entries}
+\sub{Relations among derivatives}{local argument}
 For a typical base point record $(f,f',\ldots,f^{(r-1)})$ after
 each loop. For $n\ge4$, Section 7 determines the smallest algebraic
 set containing these lists. Every polynomial relation holds on that set.
@@ -428,7 +436,7 @@ set containing these lists. Every polynomial relation holds on that set.
 \node[rotate=90] at (6.68,3.33) {last derivative};
 \node at (9.05,.32) {odd $n$};
 \end{fig}
-\captionline{Schematic views. In the odd case, each vertical line
+\captionline{\argumentlabel{illustration} Two schematic views of the derivative lists. In the odd case, each vertical line
 fixes the shorter list. A marked intersection supplies a possible
 last entry on the quadratic surface.}
 \medskip
@@ -448,7 +456,7 @@ Thus no polynomial relation can constrain the shorter list.
 \plate{6}{SEVEN OBSERVATIONS}{Can two finite tests see different things?}
 {At seven observations the loop actions have integer matrices. In the subgroup $G$ of determinant one we can test these actions in two ways.}
 \begin{panel}
-\sub{Fix the first result and vary the second}
+\sub{Vary the second result}{local argument}
 Reduce a matrix modulo $N$, or send it by a surjection $\pi$ to a
 finite group $H$ of odd order. Let $D_N$ and $K$ consist of elements
 sent to the identity by the first and second tests, respectively.
@@ -463,7 +471,7 @@ sent to the identity by the first and second tests, respectively.
 \node at (6,4.93) {one fixed residue};
 \node at (6,.29) {attainable matrix residues};
 \end{fig}
-\captionline{Schematic product. Each dot represents a possible pair.
+\captionline{\argumentlabel{illustration} A product drawn with illustrative row and column counts. Each dot represents a possible pair.
 The highlighted column still contains every value in $H$. The numbers
 of rows and columns are illustrative.}
 \medskip
@@ -479,7 +487,7 @@ of $D_N$ to change its second result to any value you want,
 without changing its residue.
 \end{panel}\hfill
 \begin{panel}
-\sub{Shrink a subgroup without losing any residue}
+\sub{Shrink the subgroup}{local argument}
 Starting with $G$, repeatedly take the kernel of abelianization
 modulo three. The resulting quotients $G/G_j$ have odd order, so the left panel
 applies. By Section 14, $G_1$ is the fundamental group of a genus-19
@@ -514,7 +522,7 @@ two steps and no fixed essential loop survives all the covers.
 \plate{7}{THREE LETTERS}{Why can two attainable matrices be incompatible?}
 {For seven observations, the same word acts on three letters at two different primes. The permutations have to agree.}
 \begin{panel}
-\sub{Follow the same swaps twice}
+\sub{Follow the same swaps twice}{local argument}
 Each loop gives a word in six reflections $T_a,\ldots,T_f$.
 Modulo three, watch the three axes of a signed permutation
 matrix. Modulo five, watch the action on a different space,
@@ -549,7 +557,7 @@ all three letters in both actions. Equality on the six generators
 therefore forces equality for every loop.
 \end{panel}\hfill
 \begin{panel}
-\sub{Even permutations still have three choices}
+\sub{Three even permutations}{local argument}
 Prescribe the identity at three and $T_cT_d$ at five.
 Separately both matrices occur and all their sign tests agree.
 But one permutation is the identity and the other is a
@@ -586,7 +594,7 @@ the extra factor of three when $15$ divides the modulus.
 \plate{8}{THE INTEGRAL TEST}{How can one modulus decide all of them?}
 {Take an integral isometry at seven observations. For each modulus we may choose a different word to match it.}
 \begin{panel}
-\sub{First remove a matching word}
+\sub{First remove a matching word}{local argument}
 Suppose a word matches the matrix modulo $30$. Divide by
 that word. The new matrix is the identity modulo $2,3,5$.
 Its determinant is $+1$. Its spinor norm, the product of the
@@ -618,7 +626,7 @@ matrix modulo seven. All conditions in Theorem 16.1 now hold
 with the three word parities zero.
 \end{panel}\hfill
 \begin{panel}
-\sub{Count the possibilities modulo thirty}
+\sub{Count modulo thirty}{local argument}
 The integral isometries realize the eight independent
 signs listed in Section 17.3. Words give only three independent
 signs. Theorem 17.3 counts the remaining choices after the
