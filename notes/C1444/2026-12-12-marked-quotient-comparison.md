@@ -65,7 +65,7 @@ Web search on 12 December 2026. Counts below are returned title/URL rows per que
 5. 7 rows · `"Bhowmik" "Goryainov" "precisely three ideals" "isomorphic" "Problem" X(2e rings graphs canonical partition arxiv new solution` · `"Divisible design graphs from symplectic graphs" 2026 "Bhowmik" site:arxiv.org OR site:sciencedirect.com OR site:link.springer.com OR site:onlinelibrary.wiley.com`
 6. 18 rows · `"Kabanov constructed" "divisible design graphs" isomorphisms arxiv gluing copies affine` · `"Bhowmik" "symplectic" "isomorphic" "divisible design graphs" ring Kabanov isomorphism automorphisms arxiv Nov 2026`
 7. 21 rows · `Hjelmslev plane "translation" lifted translations collineation group transitive uniform "Desarguesian" finite p power AGL Klingenberg planes` · `"Polar spaces over rings" local "symplectic" James embedding first order characteristic two deformation point neighborhood Klingenberg maps`
-8. 1 rows · `"Polar spaces over rings with absolute stable range condition" James "isometry" polar mappings Klingenberg`
+8. 1 row · `"Polar spaces over rings with absolute stable range condition" James "isometry" polar mappings Klingenberg`
 
 Resolved bibliographic leads by Crossref title lookup for the translation-group paper and bibliographic lookup for the polar mapping paper. Used DOI-specific Crossref and OpenAlex work endpoints for James and the OpenAlex DOI endpoint for Cronheim. These were work lookups, not citation counts. No negative rests on enumeration of a citation graph. MathSciNet, Google Scholar, zbMATH and full three-service forward closure are not covered here. A next search should include the parallel-class matching literature and later conference versions before asserting graph priority.
 
