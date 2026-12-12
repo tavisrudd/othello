@@ -7,11 +7,16 @@ at the figure. The pages together should explain why the argument works.
 
 ## Before drawing
 
+- [ ] Center the guide on the paper's headline theorem or the main results
+  of the covered manuscript. Identify the statement by label. The cover
+  question, central diagram and last plate should all serve that result.
+  Use a small example to illuminate the main proof. Reserve a guide about
+  a secondary result for an explicitly requested supplement.
 - [ ] Pin the public source revision. Read the paper's private editorial brief.
   Write down the primary reader, their question, the one inference worth
   remembering and the strongest conclusion the guide may draw.
-- [ ] Decide what this companion covers. A guide may explain a single proof
-  in a collection. Say which one. For working notes, preserve provisional
+- [ ] Decide what this companion covers. In a collection, name the main
+  theorem or manuscript covered by each guide. For working notes, preserve provisional
   status on the cover, beside the relevant claims and in the README.
 - [ ] Make a private plate plan. For each page record its input, the operation
   the reader can see, the conclusion, the next question and the manuscript

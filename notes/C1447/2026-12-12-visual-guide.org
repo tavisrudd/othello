@@ -1,0 +1,31 @@
+#+title: Recognizing Symplectic Graphs from Affine Designs · plate plan
+
+Pinned public working notes, local mirror =37493e8=, source =e9d5ecdce=.
+Tavis Rudd, December 2026. See the [[file:2026-12-12-symplectic-graph-reconstruction-brief.org][editorial brief]].
+For finite geometers and graph theorists. Explain Theorem 1.1, label
+=thm:recognition=. How does the full count determine which gluings admit
+compatible coordinates, and how many types survive? Show how matching
+lists preserves rank before we can identify field coordinates. The guide
+uses ordinary affine fibres and symplectic support throughout. Exclude
+the private extension and secondary ring puzzle.
+
+1. §1.1–2. Compare two matched binary levels in a block and count common
+   neighbours to recover the partition. How do we test a pair?
+2. §2 Step 1. Two affine tests intersect. Passing back gives a sharp
+   capacity of q per point of a line. What information does equality give?
+3. §2 Step 2. Hold a level fixed. Highlight a projection of two lists,
+   count distinct triples and transfer ranks for every subset.
+4. §2 Step 3. Two seven-point planes have three labels in common in the
+   binary rank-three example. Transfer gives a second plane in the same
+   fibre. Their intersection handles the untested lines. Import fundamental
+   projective geometry. How do level bijections change?
+5. §2 Step 4 and Proposition 1.4. Follow slopes round a triangle. Rescale
+   to pure shifts, then show how to test their defects by linearity.
+6. §2 smaller test. Compare two third points with one. Use the actual binary
+   obstruction, including the unmatched count. Cite the sliced proof.
+7. §3 and Theorems 1.3, 3.2. Show the quotient by heights and scaling,
+   with Frobenius orbits over four elements. Answer the opening question.
+   Import the exhaustion of the quotient proved in §§4–6.
+
+Cover plus seven plates. Give actual examples throughout where schematic
+incidence suffices. Exact counts, no private claims or electronic edition.
