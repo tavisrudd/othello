@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1453
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 01:44]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 02:24]
+  Note: Exact and approximate methods checked with six replay bundles. Private handoff to C1669. Timings, noisy inversion and release separate.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -38,12 +42,19 @@ Packet §§3–4 extend the private [[file:../C1445/2026-12-11-fast-weighted-mom
 
 Work under =notes/C1453/= only. Give a checked cost and accuracy table, exact small input oracles and failure cases for the selected methods. Separate arithmetic from bit costs, finite-time absolute error from density recovery, and theorem claims from timing. Pass supported checks to Ergodis C1669. No software release or benchmark claim.
 
-* TODO Certify moment costs, adjoints and finite time approximation bounds
+* DONE Certify moment costs, adjoints and finite time approximation bounds
 :PROPERTIES:
 :ID: org:01a26938-945d-7183-8a30-e5be0abbe5b0
 :ADDED: [2026-12-12 Sat 00:47]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 02:24] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 1. Start with rational phasor weights. Verify the prime-power recovery bound, including the unit-total edge case, prime selection, series divisions and output sizes. For rational linear losses bound the scaled signed gradient and recover centered residues. Check the adjoint by an independent directional derivative.
 2. Compare the weighted skewness triangular oracle with the fast inverse-factorial transform, subset recursion and equal weights. Track denominators, coefficient growth and the adjoint of centering. Keep any faster bit bound conditional until checked.
 3. Audit the cluster error certificates, including the lower weight bound for skewness. Use exact rational comparisons for geometric rounding, track the size of the grid and prove the product approximation on its stated feasible set. Test the Jacobi alternative against the Taylor bound, explicitly accounting for moment conditioning. Report unresolved numerical issues separately.
+
+Private completion report and six replay bundles in [[file:2026-12-12-ergodis-handoff.md][Ergodis handoff]]. See the exact-transform, certified-clustering, width-gap and finite-time notes for the proofs and their review records. Ergodis C1669 owns the software release.
