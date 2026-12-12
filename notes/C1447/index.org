@@ -73,3 +73,15 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
   Polar-intrinsic plane-local variant: H^1_TI = 64 at q=2 (open).
 - The headline "dim = 1 uniformly" is false at even q; revised conjecture: H^1 counts the W_2-models
   (group schemes up to isogeny with the same building).
+
+*** 2026-12-12 stage 3: all-q symplectic rigidity theorem
+:PROPERTIES:
+:ID: org:01a26b19-ddba-7360-8741-775be0aef265
+:ADDED: [2026-12-12 Sat 09:33]
+:END:
+- Proof: =2026-12-12-c1447-symplectic-rigidity-proof.md= (mixed differences + C1444 Theorem C):
+  for n >= 3 and every q, Z_emb(W(2n-1,q)) = B + k f_Sp (p odd), B + k f_Sp + k R (p = 2);
+  f_O = f_Sp + R mod B; dim B = (2n-1)N - n(2n+1).
+- Fresh adversarial referee (gpt-6.3-astra, high): accepted after minor repairs, all applied
+  (=2026-12-12-c1447-proof-review-codex-astra.md=). Conditional on C1444 Theorem C.
+- Reach review: =2026-12-12-c1447-reach-ceiling-codex-astra.md=.

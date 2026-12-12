@@ -2,15 +2,21 @@
 
 **Lane**: `gem-mining` · Card C1447 · 2026-12-12 · Claude Opus 5.5
 
-Status: proof candidate written by the main session from the route proposed in
+Status: **accepted after minor repairs** by a fresh adversarial referee (gpt-6.3-astra, high effort;
+`2026-12-12-c1447-proof-review-codex-astra.md`). All required repairs are applied: §0 coordinates
+and digit map, (C) citation chain, §6a proof of (K), corrected diagonal count, the interpolation
+sentence in Step 4, and choice independence in §7. Conditional on C1444 Theorem C. The proof was
+originally written by the main session from the route proposed in
 `2026-12-12-c1447-reach-ceiling-codex-astra.md` §4. Every step below was rechecked here. Two
 points the route left implicit are made explicit: the role of the diagonal convention in Step 5,
 and the exact imported statements. The proof awaits a fresh adversarial review.
 
 ## 0. Setting and statement
 
-Let k = F_q with q = p^e, let V = k^{2n} with n ≥ 3, and let ω be a nondegenerate alternating
-form. Every point of PG(V) is a point of the polar space W(2n−1, q), and two points are collinear
+Let k = F_q with q = p^e, let V = k^{2n} with n ≥ 3, and let ω be the standard alternating form
+ω(x, y) = Σᵢ xᵢ y_{i+n} − x_{i+n} yᵢ. Coordinates are fixed as symplectic coordinates: this
+matters for f_Sp, whose definition needs the lifted form to reduce to ω (referee 3.1). The digit
+map pW₂(k) → k is p[a] ↦ a. Every point of PG(V) is a point of the polar space W(2n−1, q), and two points are collinear
 in it exactly when they are orthogonal.
 
 **Pair functions.** A pair function f assigns f(x, y) ∈ k to every ordered pair of orthogonal
@@ -45,12 +51,14 @@ Moreover, for p = 2 the class of the parabolic-quadric model Q(2n, W₂(k)) sati
 f_O ≡ f_Sp + R mod B (§7).
 
 Imported results, from C1444 report `notes/C1444/2026-12-11-c1444-deformation-ceiling.md`:
-- **(C)** Theorem C (all q, r ≥ 4): ker(ext_r) = C_r ⊕ F_q κ on PG(r − 1, q). The proof is in §§6.9
-  and 6.10, and the elementary all-q proof is in `notes/C1444/2026-12-12-lemma-p-elementary-proof.md`.
-  The statement includes κ ∉ C_r.
-- **(K)** ker δ = 𝔭𝔤𝔩_r: a height h with δh = 0 on every line of PG(r − 1, q) has the form
-  h(x) = Ax mod x. C1444 states this "by the proof of Lemma B". It is checked numerically here
-  for PG(5, 2) and PG(5, 3) (§8).
+- **(C)** Theorem C (all q, r ≥ 4): ker(ext_r) = C_r ⊕ F_q κ on PG(r − 1, q). The statement
+  includes κ ∉ C_r. Its all-q proof is in C1444 §6.10: Lemma P, proved elementarily in
+  `notes/C1444/2026-12-12-lemma-p-elementary-proof.md`, combined with C1444's Theorems B and H.
+  C1444 §6.9 has an alternative proof via Lück.
+- **(K)** ker δ = 𝔭𝔤𝔩_r for every r ≥ 3: a height h with δh = 0 on every line of PG(r − 1, q) has
+  the form h(x) = Ax mod x. C1444 proves only the rank-3 case, via the proof of Lemma B. The
+  general-rank reduction to rank 3 is proved in §6a below (supplied by the referee, checked here).
+  It is also confirmed numerically for PG(5, 2) and PG(5, 3) (§8).
 
 ## 1. Membership of the generators
 
@@ -161,8 +169,10 @@ By (C), with r = 2n ≥ 6, d = δh + aκ for a height h and a ∈ k.
 
 **Derived words of the generators** (from §1): the derived word of Φ_h is δh, and that of f_Sp is
 −κ, because [λ][z] − [x₀] − [c][y₀] = −pκ_{L,c}. Both hold on all lines. Derivation is linear.
-Hence f'' := f' − Φ_h + a f_Sp has derived word 0, meaning G^{f''}_{x,y} ≡ 0 for every independent
-pair.
+Hence f'' := f' − Φ_h + a f_Sp has derived word 0. This means G^{f''}_{x,y} ≡ 0 for every
+independent pair, not only for canonical bases. A zero canonical word makes w ↦ f''(t, w) agree on
+each line with the linear interpolant of its values on the canonical basis, so the defect vanishes
+for every basis (referee 3.6).
 
 ## 6. Step 5: zero word forces an alternating form
 
@@ -186,10 +196,35 @@ too). So f'' = Φ_{A'} ∈ B, and
 
   f = Φ_h − a f_Sp + Φ_{A'} + γR ∈ B + k f_Sp (+ k R).
 
-**Why the convention matters.** In characteristic 2, ℓ(x)ℓ(y) restricted to orthogonal pairs is
-antisymmetric, homogeneous and has zero defect off the diagonal. Under the convention f(t, t) = 0,
-it fails linearity at t ∈ L for TI L whenever ℓ|_L ≠ 0, so it is not in Z. Without the convention
-it would add 2n spurious dimensions for q > 2.
+**Why the convention matters.** In characteristic 2, symmetric forms such as ℓ(x)ℓ(y), or
+A₀(x, y) = a·d, are antisymmetric on orthogonal pairs, homogeneous and have zero defect off the
+diagonal. Under the convention f(t, t) = 0, ℓ⊗ℓ fails linearity at t ∈ L for a TI line L with
+ℓ|_L ≠ 0: its defect is nonzero at a point of L and zero off L, and the points off L span L^⊥. So
+ℓ⊗ℓ is not in Z. If homogeneous diagonal values were allowed instead, the extra diagonals would be
+exactly D = ℓ² + C·Q₀. This adds **2n + 1** dimensions, including at q = 2; the referee computed
+the free-diagonal dim Z = 303 = 296 + 7 at W(5, 2) (referee 3.8). The convention is part of the
+definition of Z and matches the code, where var(x, x) contributes nothing.
+
+## 6a. Proof of (K) in every rank ≥ 3
+
+**Lemma.** Let r ≥ 3. A homogeneous height h with δh = 0 on every line of PG(r − 1, q) satisfies
+h(x) ≡ Ax mod x for an endomorphism A, which is unique modulo scalars.
+
+*Proof (referee 3.7, checked here).* Subtract the linear height e_i ↦ h(e_i), so that h(e_i) ≡ 0.
+Zero word means h(x + y) − h(x) − h(y) ∈ ⟨x, y⟩ for independent x, y. Write x = x' + x_i e_i. By
+induction on support size, h(x) has a representative in span(supp x): we have
+h(x) ≡ h(x') mod ⟨x', e_i⟩, and h(x') has a representative in span(supp x').
+
+So on every coordinate three-space U = ⟨e_i, e_j, e_k⟩, h restricts to an internal height of
+PG(U) with zero word. By the rank-3 case (C1444 Lemma B, ker δ = 𝔭𝔤𝔩₃), it is D_U x mod x, and
+D_U is diagonal because the coordinate points have height 0. Subtract one global diagonal
+endomorphism that matches h at e₁ + e_i for every i > 1. Then on each U = ⟨e₁, e_i, e_j⟩, D_U is
+scalar, so h vanishes on U. Every vector of support at most 2 lies in such a U, so h vanishes on
+it.
+
+For support ≥ 3, assume h(x') = 0 for smaller supports. Then h(x) ∈ ⟨x, e_i⟩ mod x for every
+i ∈ supp x, and the intersection of these spaces is ⟨x⟩, so h(x) ≡ 0. Uniqueness: an endomorphism
+that preserves every one-dimensional subspace is a scalar. ∎
 
 ## 7. Independence, and the orthogonal model
 
@@ -216,6 +251,16 @@ and the symplectic ω̂ differ by 2(Σ X_{i+n}Y_i + Z_x Z_y). Dividing by 2 and 
 On orthogonal pairs, a·d = b·c in characteristic 2. Taking A(x, y) = a·d, which has
 A(x, x) = a·b = Q(x), gives f_O = f_Sp + R + Φ_h.
 
+**Independence of the choices (Q, A)** (referee 3.9). The computation above uses Q₀(a, b) = a·b and
+A₀(x, y) = a·d. For any other admissible pair (Q, A), write r = r₀ + ℓ with ℓ = √(Q + Q₀), which is
+linear. Then
+
+  R + R₀ = r₀⊗ℓ + ℓ⊗r₀ + (A + A₀ + ℓ⊗ℓ).
+
+Choose w with ω(·, w) = ℓ. The first two terms equal Φ_h for h(x) = r₀(x)w. The bracket is
+alternating, since its diagonal is Q + Q₀ + ℓ² = 0, so it also lies in B. Hence the class of R,
+and the congruence f_O ≡ f_Sp + R mod B, do not depend on the choice.
+
 ## 8. Numerical cross-checks
 
 | Check                                                              | Result | Source                                 |
@@ -225,7 +270,7 @@ A(x, x) = a·b = Q(x), gives f_O = f_Sp + R + Φ_h.
 | f_O ≡ f_Sp + R mod B at q = 2                                      | ✓      | `results/formcarry_q2_classes.json`    |
 | dim B = (2n − 1)N − n(2n + 1): 294 and 1799                        | ✓      | §9 below                               |
 | 𝒟(R) = 1, 𝒟(f_Sp) = 𝒟(Φ_h) = 0 at q = 2                          | ✓      | `code/detector_q2.py` → `results/detector_q2.json`   |
-| (K): dim ker δ on PG(5, q) = 35 for q = 2, 3                       | KCHECK | `code/polar_h1.py pg6 q`               |
+| (K): dim ker δ on PG(5, q) = 35                                    | ✓ q=2 (`results/pg6_q2_kerdelta.json`); q=3 referee in-memory only | `code/polar_h1.py pg6 q` |
 
 ## 9. Corollary: the coboundary module
 
