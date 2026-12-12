@@ -14,6 +14,8 @@ Write $\mathcal N$ for the nodal moduli space including the smooth locus, and $Y
 
 There are two different obstructions. A stabilizer could move $S$ in the uniformization. Even if it preserves $S$, the global closure could have other local branches. Sections 1–4 treat the first, and §5 treats the second.
 
+Section 8 also gives an intrinsic test for membership in the nodal boundary of $Y$, and identifies its normalization with an open genus-four stable curve locus.
+
 ## 1. A genus-four test that works on reducible curves
 
 Let $C\subset Q=\mathbf P^1\times\mathbf P^1$ be a reduced nodal divisor of type $(3,3)$. Put $L=\mathcal O_C(1,0)$ and $M=\mathcal O_C(0,1)$. They have total degree three and $LM=\omega_C$. Each has two sections, and multiplication
@@ -119,6 +121,28 @@ For a fixed ray, first consider the induced **projective** action. Under the dis
 
 That image has dimension nine. Indeed the open one-node locus in the slice has dimension nine, and the canonical complete-intersection reconstruction makes its map to smooth curve moduli locally quasi-finite by the finite slice quotient. Smooth curve Torelli preserves this dimension. At a regular image point of this variation a pointwise stabilizer must fix at least nine tangent directions in the ten-dimensional symmetric square of a four-space. Its action on the four-space is of finite order. Among four eigenvalues all but at most one of their ten unordered products with repetition must equal one. At least three eigenvalues therefore square to one. They must have the same sign, since otherwise at least two mixed products fail. The fourth must have that same sign as well. Thus the action is $\pm1$, and the integral symplectic action is determined by it. This proves agreement up to sign in the **marked family**, hence on the contracted degeneration with its monodromies by transport. Changing the lift by a path changes both markings by corresponding monodromies. No choice of a preferred sign on the coarse period is asserted.
 
+## 8. Recognizing the nodal boundary inside the full closure
+
+There is a converse which starts without a cubic or its characteristic. Let $\mathcal W\subset\overline{\mathcal M}_4$ be the open locus of stable curves whose canonical embedding is a complete intersection of a smooth quadric and a cubic in $\mathbf P^3$. Openness follows from the relative canonical construction in §5. Denote extended curve Torelli in genus four by $\bar t_4$.
+
+**One-ray recognition of the image.** Let $y$ be any point of $Y$ in the ambient toroidal boundary. The following are equivalent.
+
+1. $y=\bar J(X)$ for a nodal cubic $X$.
+2. For some ray $\rho$ at $y$, the ray projection $\pi_\rho(y)$ lies in $\bar t_4(\mathcal W)$.
+3. This holds for every ray at $y$.
+
+In particular, within $Y$ the projected genus-four period in (2) determines the entire pair $(y,\rho)$ up to the toroidal equivalence. There is no assertion about arbitrary points of the ambient compactification.
+
+*Proof.* CGHL Corollary 0.2 places every $y$ here in the matroidal locus. Thus the local chart, its individual coordinate boundary divisors and the ray projection are available before knowing (1), by the unimodular-squares argument and the ray projection lemma of MR. The forward implication to (3) is MR §6, and (3) implies (2).
+
+Assume (2) and write the projected point as $\bar t_4(C)$ for $C\in\mathcal W$. Take an irreducible ten-dimensional branch of the inverse image of $Y$ through a chosen lift in the finite chart, dominating a local branch downstairs. Such a lift exists by finiteness and surjectivity of the chart quotient, with the lifts of the central point conjugate. It is not contained in the ambient boundary. **Intersect with the specific coordinate divisor for $\rho$**, not just the boundary union. Every component of that intersection has dimension nine and its image still has dimension nine by finiteness. Section 5 therefore gives points of generic A or generic B approaching the chosen lift in that divisor. In particular those general points have rank one, since neither divisorial image has generic rank greater than one.
+
+Type B is impossible along this divisor by the separating-node argument of §5, using the hypothesized projection and the 3-edge-connectivity of $C$. Along type A the projected smooth curves converge to $C$ by properness and singleton Torelli. The pointed cubics consequently converge to the cubic obtained from the canonical ideal of $C$ as $x_0 Q+D=0$. That cubic has an ordinary node at the vertex and exactly one further ordinary node for each node of $C$ by the suspension calculation in MR §1. Continuity of the period map on $\mathcal N$ identifies its period with $y$, proving (1). With (1) established, the ray on $X$ is determined up to its automorphisms because MR recovers the pointed cubic from its projected curve. $\square$
+
+**Normalized boundary.** Let $B_{\rm nod}$ denote the reduced boundary inside the open image of $\mathcal N$, meaning the locus of cubics having at least one node. Its normalization is naturally isomorphic to $\mathcal W$ on coarse spaces. Under this identification the chosen-ray projection is $\bar t_4|_{\mathcal W}$. A curve with $j$ nodes corresponds to a cubic with $j+1$ nodes.
+
+Indeed in the slice, normalizing the boundary separates its coordinate divisors. Taking the finite quotient of their disjoint union by the stabilizer gives the normalization downstairs. It is normal and finite over the boundary and generically an isomorphism since the general cubic there has a single node. Equivalently the normalization parametrizes cubics with one of their nodes selected, up to automorphisms. This is the reduced marked-singularity incidence space modulo projectivities, as the local critical-point sections give the indicated disjoint branches. Projection and the canonical construction are mutually inverse on these spaces. Both constructions are algebraic in families locally in frames. For projection, move the marked node to the vertex and take the complete intersection in the space of directions. For the inverse take the relative canonical embedding, the quadric line and the cubic line modulo linear multiples of that quadric as in §5. The frame choices and changes of representatives only change projective coordinates. They therefore induce inverse coarse morphisms, including at objects with stabilizer. The ray projection identity is MR §6. We do not need an immersion theorem for $\bar t_4$ on the whole of $\overline{\mathcal M}_4$.
+
 ## Mystery ledger
 
 After the coarse embedding argument the extra-juice and Tao-style pass asked how many rays are needed, what kernel survives, and what the analytic germ says algebraically.
@@ -126,7 +150,8 @@ After the coarse embedding argument the extra-juice and Tao-style pass asked how
 1. **Settled.** Ordinary quadratic behavior at one chosen ray suffices once all local monodromies preserve the odd characteristic. The parity check removes the last ambiguity. On reducible curves the size-one cup product required the cut estimate, even though only the two ruling multidegrees occur.
 2. **Settled.** The chart stabilizer at positive torus rank is exactly the projective automorphism group after dividing by the sign. The nonzero vanishing lattice is what forces a scalar to be a sign.
 3. **Settled.** The exclusion of type B and properness at generic type A give the whole reduced germ. The graph and étale argument upgrades the analytic statement to an algebraic open immersion.
-4. **Limits.** The proof does not classify additional singular characteristics whose cubic jets fail the ordinary-node test. It does not require excluding them. It makes no claim for worse singularities or for the whole wonderful compactification. The outstanding gate for significance is the literature comparison, especially unpublished boundary work.
+4. **Settled.** Within the full closure one ray determines membership in the nodal boundary. Its normalization is the smooth-quadric canonical locus in stable genus four. The proof uses intersection with that individual divisor upstairs.
+5. **Limits.** The proof does not classify additional singular characteristics whose cubic jets fail the ordinary-node test. It does not require excluding them. It makes no claim for worse singularities or for the whole wonderful compactification. The outstanding gate for significance is the literature comparison, especially unpublished boundary work.
 
 ## Source record
 
