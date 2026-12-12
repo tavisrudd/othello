@@ -121,6 +121,29 @@ overrides this guide's card-closing permissions and reports through the mailbox 
 supervisor follows `notes/supervisor/RUNBOOK.md` (Claude: the `supervise` skill). Read them only
 when supervising or supervised.
 
+## Visual proof companions: load on demand
+
+Before planning, creating or revising a visual proof, read
+`notes/visual-proof-design.md` in full. It governs the series across lanes.
+Use the White Atlas print standard, including A4 landscape, STIX Two and
+IBM Plex Mono, and the specified palette, plate structure and checks.
+Each plate should make a mathematical inference visible. Distinguish
+exact drawings, projections, schematics, imported results and estimates.
+
+- Use `~/Downloads/clebsch-I-geometry-from-absence.pdf` as the visual
+  exemplar for cover, layout, figures and typography when available.
+- Use `~/Downloads/noise_visual_proof.tex` for the pace and language of
+  the explanation only. Its colours, typography and layout are superseded.
+  A related source lives in
+  `papers/conference-noise-metastability/visual_proof/noise_visual_proof.tex`.
+
+The repository specification remains usable without the local examples.
+Compile and inspect every plate in colour and grayscale, including links,
+metadata and numbering. Use a verified repository landing page. Flag a
+missing public destination in private drafts. Preserve existing mathematics,
+approved prose and plate count when restyling. The paper and release rules
+below still apply.
+
 ## Paper prose: load on demand
 
 Before any task that works directly on a manuscript under `papers/`, read
