@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1466
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-12. Review ~/Downloads/03-portfolio-editorial-plan.zip against the current portfolio, individual assessment triage and December release plan. Separate reusable editorial standards from author decisions, prioritize revisions and propose routing. No bulk manuscript edits.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26b95-00ca-742c-8831-7d7894c5d55a
+:ADDED: [2026-12-12 Sat 11:47]
+:END:
+#+title: C1466 — Triage portfolio editorial plan and sequence cross-paper revisions
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26b95-00ca-742c-8831-7d772ffb1dec
+:ADDED: [2026-12-12 Sat 11:47]
+:END:
+
+Triage portfolio editorial plan and sequence cross-paper revisions
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26b95-00ca-742c-8831-7d768f93f474
+:ADDED: [2026-12-12 Sat 11:47]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Triage portfolio editorial plan and sequence cross-paper revisions
+:PROPERTIES:
+:ID: org:01a26b95-00ca-742c-8831-7d752ed15c4e
+:ADDED: [2026-12-12 Sat 11:47]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

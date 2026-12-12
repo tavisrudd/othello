@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1465
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-12. Review ~/Downloads/02-individual-paper-assessments.zip. Map proposed assessments to live paper aliases, check stale premises and priority or correctness risks, rank interventions by audience and expected value. Route findings to owning lanes. No blanket rewrite or approved scope implied.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26b95-0031-77e6-ae78-8ea30e1453ea
+:ADDED: [2026-12-12 Sat 11:47]
+:END:
+#+title: C1465 — Triage individual paper assessments against current manuscripts and editorial briefs
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26b95-0031-77e6-ae78-8ea2f1eced08
+:ADDED: [2026-12-12 Sat 11:47]
+:END:
+
+Triage individual paper assessments against current manuscripts and editorial briefs
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26b95-0031-77e6-ae78-8ea181062185
+:ADDED: [2026-12-12 Sat 11:47]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Triage individual paper assessments against current manuscripts and editorial briefs
+:PROPERTIES:
+:ID: org:01a26b95-0031-77e6-ae78-8ea0e6cf4b46
+:ADDED: [2026-12-12 Sat 11:47]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
