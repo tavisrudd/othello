@@ -211,6 +211,8 @@
     "gamma_squared_eq_minus_I10": true,
     "igusa_constant_match": {
       "det_M1_sqrt": "4*sqrt(6)",
+      "direct_genus5_theta3_check_tau_0p25i_rel_err": "2.07209e-18",
+      "direct_genus5_theta3_phase_on_tau3": "i * det(-i(C*Omega+D))^(1/2) * tau^3 = det(-i(C*Omega+D))^(1/2) * (-i*tau)^3",
       "f_A_tilde_from_f_B": "-96*sqrt(6) * (-i*tau)^(11/2) * f_B(tau) = (-24) * (4*sqrt(6)) * (-i*tau)^(11/2) * f_B(tau)",
       "f_B_tilde_from_f_A": "32*sqrt(6) * (-i*tau)^(11/2) * f_A(tau) = (8) * (4*sqrt(6)) * (-i*tau)^(11/2) * f_A(tau)",
       "numerical_rel_err_At": "1.08527e-30",

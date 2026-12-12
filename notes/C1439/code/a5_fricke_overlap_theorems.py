@@ -300,6 +300,76 @@ def compute_theorem_b_fricke_duality() -> dict[str, Any]:
     err_Bt = abs(f_Bt - (32 * mp.sqrt(6) * factor * f_A)) / abs(f_Bt)
     assert err_At < mp.mpf("1e-20") and err_Bt < mp.mpf("1e-20")
 
+    # Direct genus-5 theta-cubic evaluation at tau = 0.25i (sigma = i/3) on y = (1, 2, -1, 3, 0):
+    tau_im = mp.mpc(0, "0.25")
+    sig_im = -1 / (12 * tau_im)
+    q_a5 = mp.exp(1j * mp.pi * tau_im / 4)
+    q_r10 = mp.exp(1j * mp.pi * sig_im / 4)
+    y_test = [1, 2, -1, 3, 0]
+    y_a5 = [sum(int(M1[i, j]) * y_test[j] for j in range(5)) for i in range(5)]
+
+    max_q = 220
+    b_a5 = int((max_q - 4) ** 0.5)
+    if b_a5 % 2 == 0:
+        b_a5 -= 1
+    rng_a5 = range(-b_a5, b_a5 + 1, 2)
+    val_a5 = mp.mpf(0)
+    for w0 in range(1, b_a5 + 1, 2):
+        for w1 in rng_a5:
+            s1 = w0 * w0 + w1 * w1
+            if s1 > max_q:
+                continue
+            for w2 in rng_a5:
+                s2 = s1 + w2 * w2
+                if s2 > max_q:
+                    continue
+                for w3 in rng_a5:
+                    s3 = s2 + w3 * w3
+                    if s3 > max_q:
+                        continue
+                    for w4 in rng_a5:
+                        qv = s3 + w4 * w4 + (w0 + w1 + w2 + w3 + w4) ** 2
+                        if qv > max_q:
+                            continue
+                        dot = w0 * y_a5[0] + w1 * y_a5[1] + w2 * y_a5[2] + w3 * y_a5[3] + w4 * y_a5[4]
+                        if dot == 0:
+                            continue
+                        val_a5 += L20.eps_D5((w0, w1, w2, w3, w4)) * (q_a5**qv) * (dot**3)
+
+    b_r10 = int(((max_q / 1.145) - 4) ** 0.5)
+    if b_r10 % 2 == 0:
+        b_r10 -= 1
+    rng_r10 = range(-b_r10, b_r10 + 1, 2)
+    val_r10 = mp.mpf(0)
+    for w0 in range(1, b_r10 + 1, 2):
+        for w1 in rng_r10:
+            for w2 in rng_r10:
+                b3 = w0 * w0 + w1 * w1 + w2 * w2 + (w0 - w1 + w2) ** 2
+                if b3 > max_q:
+                    continue
+                for w3 in rng_r10:
+                    b4 = b3 + w3 * w3 + (w1 - w2 + w3) ** 2
+                    if b4 > max_q:
+                        continue
+                    for w4 in rng_r10:
+                        qv = (
+                            b4
+                            + w4 * w4
+                            + (-w0 + w1 + w4) ** 2
+                            + (w2 - w3 + w4) ** 2
+                            + (w0 + w3 - w4) ** 2
+                        )
+                        if qv > max_q:
+                            continue
+                        dot = w0 * y_test[0] + w1 * y_test[1] + w2 * y_test[2] + w3 * y_test[3] + w4 * y_test[4]
+                        if dot == 0:
+                            continue
+                        val_r10 += L20.eps_D5((w0, w1, w2, w3, w4)) * (q_r10**qv) * (dot**3)
+
+    expected_im = 4 * mp.sqrt(6) * ((-1j * tau_im) ** (mp.mpf(11) / 2)) * val_a5
+    err_direct_theta3 = abs(val_r10 - expected_im) / abs(val_r10)
+    assert err_direct_theta3 < mp.mpf("1e-14")
+
     return {
         "gamma_W3": [[int(gamma[i, j]) for j in range(10)] for i in range(10)],
         "in_Sp10_Z": True,
@@ -319,6 +389,8 @@ def compute_theorem_b_fricke_duality() -> dict[str, Any]:
             "f_B_tilde_from_f_A": "32*sqrt(6) * (-i*tau)^(11/2) * f_A(tau) = (8) * (4*sqrt(6)) * (-i*tau)^(11/2) * f_A(tau)",
             "numerical_rel_err_At": mp.nstr(err_At, 6),
             "numerical_rel_err_Bt": mp.nstr(err_Bt, 6),
+            "direct_genus5_theta3_check_tau_0p25i_rel_err": mp.nstr(err_direct_theta3, 6),
+            "direct_genus5_theta3_phase_on_tau3": "i * det(-i(C*Omega+D))^(1/2) * tau^3 = det(-i(C*Omega+D))^(1/2) * (-i*tau)^3",
         },
     }
 
