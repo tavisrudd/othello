@@ -1,5 +1,7 @@
 # Reconstructing the Distribution of Sample Skewness at Fixed Sample Size
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25112671-blue.svg)](https://doi.org/10.5281/zenodo.25112671) · Originally published 2026-12-12 ([10.5281/zenodo.25112672](https://doi.org/10.5281/zenodo.25112672))
+
 Tavis Rudd · Working notes · December 2026
 
 [Manuscript (PDF)](main.pdf) · [TeX source](main.tex) · [Build instructions](verification/README.md)
@@ -27,7 +29,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Reconstructing the Distribution of Sample Skewness at Fixed Sample Size*, working notes, December 2026.
+Tavis Rudd, *Reconstructing the Distribution of Sample Skewness at Fixed Sample Size*, working notes, December 2026, DOI [10.5281/zenodo.25112671](https://doi.org/10.5281/zenodo.25112671).
 
 ## License
 
