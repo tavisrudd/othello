@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1452
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 01:28]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 01:54]
+  Note: Proved all-weight survival and sharp orders. Two-occupation cancellation is controlled by odd reciprocal power sums. Private visual proof built and reviewed.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -38,12 +42,18 @@ Packet §§2.1 and 2.5 address the unresolved collision case in [[file:../C1445/
 
 Work under =notes/C1452/= only. Derive an effective decision test for smoothness at one critical value or identify exactly where effectivity fails. A certified nonzero annihilator for the physical law and a finite test at a leading cancellation are the first useful milestone. No uniform bound or recurrence classification is assumed.
 
-* TODO Decide cancellation at colliding weighted skewness critical values
+* DONE Decide cancellation at colliding weighted skewness critical values
 :PROPERTIES:
 :ID: org:01a26938-9409-7452-9bf1-471ef984cdeb
 :ADDED: [2026-12-12 Sat 00:47]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 01:54] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 Start by testing whether the existing subset moment system gives a scalar annihilator for the characteristic function, with initial terms and the real cycle accounted for. Use (3,1,1,1,10)/16 at subset mass 3/16. The singleton and the triple give opposite leading phases. Check both signs of time and compute the first surviving skewness term independently of the Bessel example. After the frequency shift, bound the allowed first nonzero stationary phase order using the indicial polynomial at infinity. Give exact algebraic comparisons after common factors are removed.
 
 Audit the localization step from formal cancellation to smoothness. Compare with the generic and repeated-class cases. Record separately what a uniform non-cancellation theorem would still require.
+Result, 12 December 2026. [[file:2026-12-12-airy-transfer.md][Three-ray Airy argument]]. No accidental smoothing occurs for any positive whitened weights. The characteristic order is D−2 and the even-moment width is (D−q₀)/2−1. The two direct terms at the requested height have first surviving ratio 99 to 31. [[file:2026-12-12-two-way-delay.md][Sharp two-occupation delay]] with extremizers and [[file:visual-proof/hidden-collision.pdf][six private proof plates]]. The weighted six-entry example is C³ with logarithmically singular fourth derivative at zero. All three private arguments or visual guides had independent cold reads. [[file:2026-12-12-airy-audit.md][Bounded comparison]], no priority verdict.

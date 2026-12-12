@@ -125,7 +125,7 @@ $\lambda=1-2p$, $r=\sqrt{1-\lambda^2}$.
 \captionline{The two roots for $p=1/4$. Distances from zero and the
 vertical masses are in the exact ratios $1:3$ and $3:1$.}
 \medskip
-Substitution gives the critical value
+Substitution gives the strictly increasing function of $\lambda$
 \[
  h(\lambda)=\frac{2\lambda}{\sqrt{1-\lambda^2}} .
 \]
@@ -179,8 +179,8 @@ when these counts agree and the sizes differ by two modulo four.
 \begin{tikzpicture}[x=1.25cm,y=1.22cm]
  \draw[secondary,->] (-2.2,0)--(2.2,0) node[right] {real};
  \draw[secondary,->] (0,-1.55)--(0,1.65) node[above] {imaginary};
- \draw[red,->,line width=1.5pt] (0,0)--(-1.5,0) node[above=6pt] {$i^2=-1$};
- \draw[cobalt,->,line width=1.5pt] (0,0)--(1.5,0) node[below=6pt] {$i^4=1$};
+ \draw[red,->,line width=1.5pt] (0,0)--(-1.5,0) node[above=6pt] {$A:\ i^2=-1$};
+ \draw[cobalt,->,line width=1.5pt] (0,0)--(1.5,0) node[below=6pt] {$B:\ i^4=1$};
  \node[anchor=west] at (3,.6) {$A=\{1,15\}$};
  \node[anchor=west] at (3,-.6) {$B=\{3,3,5,5\}$};
 \end{tikzpicture}
@@ -202,7 +202,7 @@ small interval avoiding the other critical values.
 {Adding two variables turns the angular cubic into a sum of independent one-variable phases.}
 \begin{panel}
 \sub{Each sign becomes a stationary point}
-Consider the oscillatory integral with phase
+Consider the integral over $\mathbb R^n$, taken in the oscillatory sense, with phase
 \[
  \Psi(y)=\sum_j w_j(y_j^3/3-y_j)
 \]
@@ -257,6 +257,8 @@ Two-dimensional stationary phase multiplies the first surviving
 coefficient by $\pi/\rho$, the positive volume factor and
 $(r^3/3)^{-\nu-K}$. Indeed the two equations are
 $m^2+R^2=1$ and $2m+Rh=0$. No other height is stationary here.
+At a fixed height each missing term vanishes for every $R$ near $r$.
+Differentiating it in stationary phase still gives zero.
 \end{panel}
 \takeaway{The baseline power changes by one. The number of missing powers stays the same.}
 
@@ -264,10 +266,15 @@ $m^2+R^2=1$ and $2m+Rh=0$. No other height is stationary here.
 {The logarithm turns a product of scalar corrections into a sum. Changing a sign keeps exactly the odd differences.}
 \begin{panel}
 \sub{One equation for both problems}
-For the Airy factor, put $x=2w\rho/3$ and remove the
-common scale. For a planar walk projected to a line, one
-step contributes the circular average of $e^{iwt\cos\theta}$
-with $x=wt$. After a power rescaling, both equations read
+Project a planar walk with independent uniform directions
+to $S=\sum w_j\cos\theta_j$. Its characteristic function is
+the product of the circular means $J_0(w_j t)$. Selecting
+$\theta_j=\pi$ instead of $0$ gives total height $\lambda$
+for the selected mass $p$, and relative phase $i$ per selection.
+Thus Plate 2 applies with baseline $t^{-n/2}$.
+\medskip\par
+Put $x=ws$ for one weight $w$, with $s=t$ for the walk
+and $s=2\rho/3$ for Airy. After rescaling, both equations read
 \[
  u''+(1+c/x^2)u=0.
 \]
@@ -315,11 +322,17 @@ coefficient of $x^{-j}$ is $-b_j/[j(2i)^j]$.
 \captionline{Subtract the conjugate logarithm. Each even coefficient is real
 and cancels. Each odd one is purely imaginary and survives.}
 \medskip
-After leading cancellation only the entries selected on one
-side and unselected on the other matter. Call these lists $A,B$.
-In both models a selection exchanges one wave for its conjugate.
-Taking the ratio of the normalized products and then its logarithm
-preserves the order of the first difference since $\log(1+v)=v+O(v^2)$.
+A selection exchanges $F$ for $\overline F$ in both models.
+For two cancelling occupations let $Q_A,Q_B$ be the normalized
+products, with $A,B$ listing just the respective exclusive choices.
+Then for nonzero constants $d_j$,
+\[
+ \log\frac{Q_A}{Q_B}
+ =\sum_{j>0\ {\rm odd}}\frac{d_j}{s^j}
+   \left(\sum_{a\in A}a^{-j}-\sum_{b\in B}b^{-j}\right).
+\]
+This starts at the order of $Q_A-Q_B$ since $Q_B$ starts at one
+and $\log(1+v)=v+O(v^2)$.
 \end{panel}
 \takeaway{Since $x$ scales with $w$, the delay is the first odd index $j$ where the two sums of $w^{-j}$ differ.}
 
@@ -416,6 +429,24 @@ Divide by three to get the first odd coefficient.}
 The two phases cancel at the outset. Plates 4 and 5 now give
 $K=3=N-3$. Even with just two occupations, the upper bound
 is reached here.
+\startfig
+\begin{tikzpicture}[x=1.14cm,y=.98cm]
+ \draw[secondary,->] (-1.92,0)--(1.95,0);
+ \draw[cobalt,very thick] (-1.6,-1)--(0,0)--(1.6,-1);
+ \node at (0,.48) {equal weights};
+ \node at (0,-1.36) {$-|x|$};
+ \begin{scope}[xshift=6.6cm]
+ \draw[secondary,->] (-1.92,0)--(1.95,0);
+ \draw[red,very thick,dashed,domain=.005:1.6,samples=50] plot(\x,{1.6*(\x/1.6)^4*ln(\x/3.2)});
+ \draw[red,very thick,dashed,domain=.005:1.6,samples=50] plot(-\x,{1.6*(\x/1.6)^4*ln(\x/3.2)});
+ \node at (0,.48) {cover weights};
+ \node at (0,-1.36) {$x^4\log|x|$};
+ \end{scope}
+\end{tikzpicture}
+\stopfig
+\captionline{Singular terms only, up to nonzero factors and scale.
+With equal weights all $\binom63$ balanced phases agree, so
+$t^{-2}$ survives and gives a corner.}
 \end{panel}\hfill
 \begin{panel}
 \sub{Return to the density}

@@ -87,3 +87,14 @@ For arbitrary $m\ge1$ concatenate the blocks $16^j\{1,2,4,7\}$ for $0\le j<m$. H
 
 - Settled. Two colliding occupations can hide arbitrarily many orders. The sharp ceiling in terms of their differing entries is $N-3$, reached with distinct positive algebraic lengths and a chosen positive target or at balance. The logarithmic recurrence explains why the phasor and cubic observables agree on this entire stratum despite having different first correction constants.
 - Open. A rational construction attaining this two-way ceiling for every odd delay would require control of rational points beyond the implicit function argument. The block construction proves unbounded delay over the rationals with growing multiplicity. No equality of the two observable delays is asserted for general multiple collisions.
+
+## 6. Visual proof and regularity at six observations
+
+For the six-entry example in §4, use an even smooth cutoff around zero excluding the other critical values. Since the real even transform has a nonzero leading $c|t|^{-5}$ with remainder $O(|t|^{-6})$, three derivatives of the density are continuous by absolute Fourier inversion. The fourth derivative in distributions near zero is
+\[
+ \frac{c}{\pi}\int_1^\infty\cos(tx)\,\frac{dt}{t}+O(1)
+ =-\frac{c}{\pi}\log|x|+O(1).
+\]
+The remainder in the first equality is continuous after inversion. The cosine integral identity follows by splitting at $1/|x|$ and integration by parts at infinity. It holds distributionally as well by truncation, using the integrable local majorant $C+|\log|x||$ for the truncated integrals. Thus the density is $C^3$ and fails to be $C^4$. Its singular term modulo $C^4$ is $-c\,x^4\log|x|/(24\pi)$, since the cosine integral plus $\log|x|$ has a finite two-sided limit. This is the last plate of `visual-proof/hidden-collision.pdf`.
+
+The six plates explain the two-occupation result through this example. They concern the projected planar displacement and the whitened sphere. The case of more than two occupations and the inverse problem are outside the visual proof. Rebuild from the repository root with `nix develop ./papers/skewness-distribution#manuscript-pdf --command make -C notes/C1452/visual-proof -B check`. A fresh standalone reader checked the seven pages including the cover, and the revised plates spell out projection, the product quotient and the differentiated remainder. Rendering checked in color and grayscale. Private working title, with no public landing page.

@@ -93,6 +93,7 @@
 - [2026-12-12 Sat 01:28] [[file:../C1450/index.org][C1450]] — Proved all-length scalar order and the odd local multiplicity via the explicit polynomial kernel. Private notes and bounded comparison under C1450.
 - [2026-12-12 Sat 01:44] [[file:../C1454/index.org][C1454]] — Even scalar variation has square zero and rank equal to the occupation count. The finite local classification is complete in both parities.
 - [2026-12-12 Sat 01:45] [[file:../C1451/index.org][C1451]] — Classified target detection, normalized counts on the promised family, exact widths, deficits and finite scalar variation ranks. Private, bounded literature comparison only.
+- [2026-12-12 Sat 01:54] [[file:../C1452/index.org][C1452]] — Proved all-weight survival and sharp orders. Two-occupation cancellation is controlled by odd reciprocal power sums. Private visual proof built and reviewed.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
