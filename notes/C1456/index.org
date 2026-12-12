@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1456
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Private C1455 continuation. Test simplicity on finite covers, the unique maximal threshold and the semistable limit at infinity. No change to any release.
 :CREATED_BY: gpt-6.3-astra-high
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 02:37]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 03:36]
+  Note: All positive fixed rays: full algebraic group, Hodge profile and primitive n! comparison. See 2026-12-12-group-closeout.md and C1458 §§1–6.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -35,10 +39,15 @@ Determine the sunset monodromy group and Hodge numbers at fixed positive masses
 
 Work under notes/C1456/ only. Use C1455 projective comparison and infinity calculation. Require a proof or exact obstruction for all positive masses, separate Zariski density from arithmetic index, check fixed-ray Hodge ranks against the cited multivariable counts and obtain independent proof review. Private, no export.
 
-* TODO Determine the sunset monodromy group and Hodge numbers at fixed positive masses
+* DONE Determine the sunset monodromy group and Hodge numbers at fixed positive masses
 :PROPERTIES:
 :ID: org:01a2699d-2c14-7537-8c7a-5c3a0d02083f
 :ADDED: [2026-12-12 Sat 02:37]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 03:36] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 1. Pull back the holomorphic line to finite covers and test if it forces strong irreducibility. At the unique largest signed square use the local vanishing cycle and compute the connected algebraic group.
