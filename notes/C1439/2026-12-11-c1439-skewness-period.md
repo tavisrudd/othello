@@ -1,6 +1,6 @@
 # C1439 · The six-observation skewness density is an absolute CM period
 
-11 December 2026 · Research proof. This settles the integration-class question in `2026-12-11-c1439-conference-segre.md` (CS) §§4–6 up to determining the precise integral vector. The subsequent `2026-12-11-c1439-skewness-cycle.md` determines that vector and reduces the remaining multiplier to two algebraic differential comparisons. This note proves an algebraic-multiple formula. The algebraic number is **not yet evaluated**. No historical or priority claim. No computation is used.
+11 December 2026 · Research proof. This settles the integration-class question in `2026-12-11-c1439-conference-segre.md` (CS) §§4–6 up to determining the precise integral vector. The subsequent `2026-12-11-c1439-skewness-cycle.md` determines that vector and reduces the remaining multiplier to two algebraic differential comparisons. This note proves an algebraic-multiple formula. The final evaluation $\alpha=1/\sqrt{640}$ is proved separately in `2026-12-11-c1439-skewness-odd-primes.md` and `2026-12-11-c1439-skewness-bound.md`. No historical or priority claim. No computation is used.
 
 ## Result
 
