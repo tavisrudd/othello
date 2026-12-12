@@ -62,6 +62,10 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
 
 *** 2026-12-12 stage 2b: form-carry complex
+:PROPERTIES:
+:ID: org:01a26aeb-0371-7412-aacf-679a17b19837
+:ADDED: [2026-12-12 Sat 08:41]
+:END:
 - Report: =2026-12-12-c1447-formcarry-report.md=; fresh Codex review (gpt-6.3-astra, medium) of the
   full card: =2026-12-12-c1447-review-codex-astra.md=.
 - W(5,2): H^1_emb = 2 (exact), spanned by the Sp6(Z/4) and parabolic-quadric Q(6,Z/4) form
