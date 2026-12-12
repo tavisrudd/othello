@@ -9,7 +9,7 @@ sentence in Step 4, and choice independence in §7. Conditional on C1444 Theorem
 originally written by the main session from the route proposed in
 `2026-12-12-c1447-reach-ceiling-codex-astra.md` §4. Every step below was rechecked here. Two
 points the route left implicit are made explicit: the role of the diagonal convention in Step 5,
-and the exact imported statements. The proof awaits a fresh adversarial review.
+and the exact imported statements. The combined proof uses the normalized primitives in C1444 §§6.3–6.4.
 
 ## 0. Setting and statement
 
@@ -31,13 +31,16 @@ G^f_{x,y}(t) = f(t, x + y) − f(t, x) − f(t, y).
 **The complex.**
 - Z = Z_emb is the set of antisymmetric pair functions f such that, for every TI line
   L = ⟨x, y⟩, the function t ↦ G^f_{x,y}(t) is linear on L^⊥.
-  This is equivalent to the condition coded in `code/formcarry_h1.py`, which uses one canonical
-  basis per line and normalized third points. By homogeneity, G for any basis of L is a
-  combination of those G and a term linear in t.
+  Here TI means totally isotropic. It suffices to test one basis x₀,y₀ and the q−1
+  points x₀+c y₀. For fixed t, subtract from f(t,·) the linear interpolant of its two
+  basis values. The remainder is zero on the two axes, and its values on the other
+  points are the tested defects. Homogeneity then recovers every defect on the line
+  as a linear combination with coefficients independent of t.
+
 - B = {Φ_h}, where Φ_h(x, y) = ω(x, h(y)) + ω(h(x), y) for heights h: points → V. Heights are
   extended homogeneously and are relevant only modulo the point.
 - f_Sp(x, y) = p⁻¹ ω̂([x], [y]) mod p. Here ω̂ is the standard form over W₂(k), and [x] is the
-  coordinatewise Teichmüller lift of the normalized vector x.
+  coordinatewise Teichmüller lift of x. Multiplicativity gives the prescribed homogeneity.
 - For p = 2 only: fix a quadratic form Q polarizing to ω, put r = √Q (homogeneous of degree 1),
   and choose a bilinear form A with A(x, x) = Q(x), so A + Aᵀ = ω. Put
   R(x, y) = r(x) r(y) + A(x, y).
@@ -140,12 +143,14 @@ Let L = ⟨x, y⟩ and M = ⟨u, v⟩ be perpendicular nonsingular planes. Apply
 dimension ≥ 4. Then γ is the same for all bases of L, so γ is a function γ(L) on nonsingular
 planes, and it is constant along the relation L ~ M ⟺ M ⊆ L^⊥.
 
-**Connectivity.** For a symplectic transvection τ = τ_v, the space L^⊥ ∩ v^⊥ is fixed pointwise by
-τ and lies in (τL)^⊥. It has dimension ≥ 2n − 3 ≥ 3. It is either L^⊥ (if v ∈ L) or a hyperplane of
-the nondegenerate L^⊥, with a radical of dimension ≤ 1. Either way it contains a nonsingular plane
-M, and L ~ M ~ τL. So each component of the relation is closed under all transvections. These
-generate Sp(V), which is transitive on nonsingular planes, so the relation is connected and γ is
-constant.
+**Connectivity.** If nonsingular two-spaces L,N meet in a nonzero vector, their
+common perpendicular has codimension at most one in the symplectic space L^⊥.
+A hyperplane there has a one-dimensional radical, so the common perpendicular
+has rank at least 2n − 4 ≥ 2. Thus L and N have a common nonsingular neighbour.
+For any L,N choose nonzero x ∈ L and y ∈ N and take z outside x^⊥ ∪ y^⊥.
+Two proper subspaces cannot exhaust a vector space, even over the binary field.
+Consecutive spaces in L, ⟨x,z⟩, ⟨z,y⟩, N are nonsingular and meet nontrivially.
+Apply the common-neighbour argument to each consecutive pair. Thus γ is constant.
 
 R has c^R_{x,y} = √ω(x, y), so γ_R = 1. Put f' = f − γR. Then G^{f'}_{x,y} is linear on ⟨x, y⟩^⊥
 for **every** independent pair: by Lemmas 1 and 2 when the plane is nonsingular, and because
@@ -162,13 +167,13 @@ L^⊥. Then d = (d_{L,c}) is a C1444 word on all lines of PG(2n − 1, q).
 **Exterior checks.** Let P be a plane of PG(V) and a ∈ ann(P). Since ann(P) = ω(P^⊥, ·), write
 a = ω(t, ·) with t ∈ P^⊥. For each line L ⊂ P we have t ∈ L^⊥, so
 a(d_{L,c}) = λ f'(t, z) − f'(t, x₀) − c f'(t, y₀). This is the C1444 scalar coboundary δ₀ of the
-point function g(w) = f'(t, w) on P, which is defined because t ⊥ P. (The coefficients λ, −1, −c
-match `collapse_allq.py`.) Hence d ∈ ker(ext_{2n}).
+point function g(w) = f'(t, w) on P, which is defined because t ⊥ P. Hence d ∈ ker(ext_{2n}).
 
 By (C), with r = 2n ≥ 6, d = δh + aκ for a height h and a ∈ k.
 
 **Derived words of the generators** (from §1): the derived word of Φ_h is δh, and that of f_Sp is
-−κ, because [λ][z] − [x₀] − [c][y₀] = −pκ_{L,c}. Both hold on all lines. Derivation is linear.
+−κ, because taking the digit of [λ][z] − [x₀] − [c][y₀] and projecting modulo L gives
+−κ_{L,c}. The carry uses the opposite difference to G. Both identities hold on all lines. Derivation is linear.
 Hence f'' := f' − Φ_h + a f_Sp has derived word 0. This means G^{f''}_{x,y} ≡ 0 for every
 independent pair, not only for canonical bases. A zero canonical word makes w ↦ f''(t, w) agree on
 each line with the linear interpolant of its values on the canonical basis, so the defect vanishes
@@ -179,7 +184,7 @@ for every basis (referee 3.6).
 Fix a point t. For x, y ∈ t^⊥, G^{f''}_{x,y}(t) = 0 says that w ↦ f''(t, w) is additive on t^⊥.
 Together with homogeneity, it is a linear form on t^⊥, and it vanishes at t by the diagonal
 convention. The linear forms on t^⊥ are the ω(w, ·)|_{t^⊥} with w ∈ V/t, and vanishing at t means
-w ∈ t^⊥. So there is h₀(t) ∈ t^⊥/t with
+w ∈ t^⊥. Therefore there is a unique class h₀(t) ∈ t^⊥/⟨t⟩, homogeneous in t by uniqueness, with
 
   f''(t, y) = ω(h₀(t), y)   for y ⊥ t,   and   ω(h₀(t), t) = 0.
 
@@ -190,15 +195,15 @@ for some A ∈ End V.
 
 Put β(x, y) = ω(Ax, y). For orthogonal x, y: f''(x, y) = ω(h₀(x), y) = β(x, y), because ω(x, y) = 0.
 Also β(x, x) = ω(Ax, x) = ω(h₀(x), x) = 0 for all x. **This is where the diagonal convention is
-essential.** So β is alternating. Every alternating form is ω(A'x, y) + ω(x, A'y) for some A'
-(take the bilinear part above the diagonal in a symplectic basis; this works in characteristic 2
-too). So f'' = Φ_{A'} ∈ B, and
+essential.** So β is alternating. Take T to be the strictly upper triangular part of the matrix of β, so β = T − Tᵀ.
+Define A' by ω(A'x, y) = T(x, y). Then β(x, y) = ω(A'x, y) + ω(x, A'y), also in
+characteristic two. So f'' = Φ_{A'} ∈ B, and
 
   f = Φ_h − a f_Sp + Φ_{A'} + γR ∈ B + k f_Sp (+ k R).
 
-**Why the convention matters.** In characteristic 2, symmetric forms such as ℓ(x)ℓ(y), or
-A₀(x, y) = a·d, are antisymmetric on orthogonal pairs, homogeneous and have zero defect off the
-diagonal. Under the convention f(t, t) = 0, ℓ⊗ℓ fails linearity at t ∈ L for a TI line L with
+**Why the convention matters.** In characteristic 2, the symmetric form ℓ(x)ℓ(y) and the bilinear form
+A₀(x, y) = a·d are antisymmetric on orthogonal pairs and have zero defect with their
+original diagonal values. Under the convention f(t, t) = 0, ℓ⊗ℓ fails linearity at t ∈ L for a TI line L with
 ℓ|_L ≠ 0: its defect is nonzero at a point of L and zero off L, and the points off L span L^⊥. So
 ℓ⊗ℓ is not in Z. If homogeneous diagonal values were allowed instead, the extra diagonals would be
 exactly D = ℓ² + C·Q₀. This adds **2n + 1** dimensions, including at q = 2; the referee computed
@@ -223,7 +228,7 @@ scalar, so h vanishes on U. Every vector of support at most 2 lies in such a U, 
 it.
 
 For support ≥ 3, assume h(x') = 0 for smaller supports. Then h(x) ∈ ⟨x, e_i⟩ mod x for every
-i ∈ supp x, and the intersection of these spaces is ⟨x⟩, so h(x) ≡ 0. Uniqueness: an endomorphism
+i ∈ supp x, and two distinct support basis vectors are independent modulo ⟨x⟩. Thus the intersection is ⟨x⟩ and h(x) ≡ 0. Uniqueness: an endomorphism
 that preserves every one-dimensional subspace is a scalar. ∎
 
 ## 7. Independence, and the orthogonal model
@@ -240,16 +245,22 @@ This uses nine pair values. It was checked numerically at q = 2:
 then gives −aκ ∈ C_{2n}, so a = 0 by κ ∉ C (C). Hence the sums in the theorem are direct. For p odd
 the second step alone suffices.
 
-**The orthogonal model (p = 2).** On V ⊕ k, take Q̂ = Σ x_i x_{i+n} + z² over W₂(k), whose
-reduction is the parabolic quadric Q(2n, q) ≅ W(2n − 1, q). Lift each point x to a singular vector
-X̂ = ([x] + 2h(x), [r(x)]). This is possible: the mod-2 condition Q(x) + r(x)² = 0 holds, and the
-mod-4 correction is solved by h(x) because x ≠ 0 and ω is nondegenerate. The polar form b̂ of Q̂
-and the symplectic ω̂ differ by 2(Σ X_{i+n}Y_i + Z_x Z_y). Dividing by 2 and reducing mod 2:
+**The orthogonal model (p = 2).** For this calculation fix x = (a,b), y = (c,d),
+Q₀(x) = a·b, r₀ = √Q₀ and A₀(x,y) = a·d. On the free module of rank 2n+1 over
+W₂(k) take Q̂ = Σ X_i X_{i+n} + Z². Its reduction has the unique singular point
+above each projective x with last coordinate r₀(x). This follows from
+Q₀(x) + r₀(x)² = 0 and bijectivity of squaring. The polar form reduces to ω.
+Lift each representative to X̂ = ([x] + 2h(x), [r₀(x)]), interpreting 2h via
+the digit ideal. The correction to the digit of Q̂ is ω(x,h(x)), so singularity
+can be imposed since x ≠ 0. Choose once on each projective point and extend
+homogeneously. An arbitrary refinement of ω cannot replace Q₀ at this step.
 
-  f_O(x, y) = f_Sp(x, y) + Φ_h(x, y) + b·c + r(x) r(y)     (x = (a, b), y = (c, d)).
+The lifted polar form differs from the standard lifted alternating form by
+2(Σ X_{i+n}Y_i + Z_x Z_y). Taking its digit on orthogonal pairs gives
 
-On orthogonal pairs, a·d = b·c in characteristic 2. Taking A(x, y) = a·d, which has
-A(x, x) = a·b = Q(x), gives f_O = f_Sp + R + Φ_h.
+  f_O(x,y) = f_Sp(x,y) + Φ_h(x,y) + b·c + r₀(x)r₀(y).
+
+Since a·d = b·c on these pairs, f_O = f_Sp + R₀ + Φ_h.
 
 **Independence of the choices (Q, A)** (referee 3.9). The computation above uses Q₀(a, b) = a·b and
 A₀(x, y) = a·d. For any other admissible pair (Q, A), write r = r₀ + ℓ with ℓ = √(Q + Q₀), which is
@@ -274,9 +285,12 @@ and the congruence f_O ≡ f_Sp + R mod B, do not depend on the choice.
 
 ## 9. Corollary: the coboundary module
 
-If Φ_h = 0, the argument of Step 5 with f'' = 0 gives δh = 0, so h = Ax mod x by (K). Then
-ω(Ax, y) + ω(x, Ay) vanishes on orthogonal pairs. An alternating form that vanishes on all
-orthogonal pairs is a scalar multiple μω, so A ∈ 𝔤𝔰𝔭(V). Hence ker Φ ≅ 𝔤𝔰𝔭(V)/kI = Lie(PGSp(V)),
+If Φ_h = 0, its derived word in §5 gives δh = 0, so h = Ax mod x by (K). Then
+ω(Ax, y) + ω(x, Ay) vanishes on orthogonal pairs. Write this form as ω(Tx,y). Its vanishing
+for all y ∈ x^⊥ forces Tx ∈ ⟨x⟩ for each x. Thus T is scalar and A ∈ 𝔤𝔰𝔭(V).
+The triangular construction in §6 maps endomorphisms onto alternating forms.
+Taking the inverse image of kω and then dividing by scalar endomorphisms
+therefore gives dimension (2n)² − binom(2n,2). Hence ker Φ ≅ 𝔤𝔰𝔭(V)/kI = Lie(PGSp(V)),
 of dimension n(2n + 1), and
 
   dim B = (2n − 1)N − n(2n + 1),   N = (q^{2n} − 1)/(q − 1).
@@ -287,7 +301,7 @@ This gives 294 for W(5, 2) and 1799 for W(5, 3), both as computed.
 
 1. Lemma 1 at p = 2: the cross-plane identity δ₁(a) = δ₂(a), and the use of perfectness.
 2. (DD): the nine-term identity and the absence of diagonal pairs.
-3. Connectivity, via transvections, at n = 3.
+3. Connectivity by common perpendiculars at n = 3, including q = 2.
 4. Step 4: that the derived d satisfies C1444's exterior checks exactly in C1444's normalization.
 5. (K) for general r: C1444 proves it only "by the proof of Lemma B".
 6. Step 5: the use of the diagonal convention, and the claim that every alternating form is a Φ.
