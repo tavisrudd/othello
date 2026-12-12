@@ -170,6 +170,44 @@ supply the count of bitangents and the local branch assertion.
   try a 20–30% increase if space permits. Preserve aspect ratio. A TikZ
   bounding box neither clips stray marks nor proves that they fit.
 
+## What the reader can verify
+
+Aim for a visual proof whenever the reader can do the decisive work on
+the page. Give them a move to make, show why it is legal, and let the
+picture expose what stays fixed or what goes wrong. A guide can contain
+complete visual proofs of individual claims. State each claim at the
+scale the panel actually establishes.
+
+Use this one vocabulary in print, in the page images and in private
+interactive versions. Read the two columns independently.
+
+| Panel label | What the reader can do here |
+|---|---|
+| *visual proof* | Verify the whole stated claim from the diagram and the accompanying reasoning, under the printed hypotheses. |
+| *local argument* | Check one deduction in a larger proof. Name the inputs and say which step remains. |
+| *exact example* | Check one specified case using exact data. Say what, if anything, generalizes. |
+| *illustration* | See the idea or the incidence pattern. Say what the drawing omits, distorts or assumes. |
+| *heuristic* | Follow a plausible inference, such as a scaling estimate. Identify the unproved step. |
+| *numerical evidence* | Inspect an approximation or observation. Give its range and precision or uncertainty. |
+| *from the paper* | Locate a result used without proof here. Give the theorem or section and the relevant hypotheses. |
+
+- [ ] Put one label at the **right edge of every mathematical panel**,
+  aligned on the first baseline of the panel heading as in
+  `clebsch-rigidity`. Use lowercase STIX Two Text italic, 9.5/11.5 pt,
+  secondary ink #514F45, with at least 6 pt of clear space. Shorten
+  the heading to fit. Keep labels unboxed. Reserve the cobalt running
+  line for navigation. A single argument filling a plate takes one label.
+- [ ] If a drawing only illustrates a rigorous panel, start its caption
+  with *illustration* in the same style and identify the limitation.
+  Give any other differently supported inset its own appropriate caption
+  label. For a standalone diagram without a heading, including a mathematical
+  cover figure, use the same caption convention or align the label at the
+  top right above the figure. Pure ornament needs no argument label.
+- [ ] On the final PDF and PNGs check the label, the actual inference
+  and the caption together. Have a reader say what the drawing proves
+  unaided. Downgrade the label or complete the argument if they need
+  an unseen lemma. Recheck long headings, collisions and grayscale.
+
 ## White Atlas · print layout
 
 Use a white A4 landscape sheet, 297 × 210 mm. Margins are 15 mm left,
@@ -188,6 +226,7 @@ and no automatic running page numbers.
 | Plate heading | 22 / 25 | Regular serif, 23 / 26 also fits the sunset series |
 | Orientation | 12 / 14 | Usually one sentence |
 | Panel subhead | 16 / 18 | Regular serif |
+| Argument label | 9.5 / 11.5 | Secondary italic, flush right on the panel subhead baseline |
 | Body and ordinary figure labels | 10.5 / 12.6 | Ragged right, no paragraph indent |
 | Caption | 9.5 / 11.5 | Secondary ink in its own column |
 | Closing observation | 13 / 16 | Centered bold beneath a quiet rule |
