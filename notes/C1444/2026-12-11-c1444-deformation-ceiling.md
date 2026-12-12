@@ -331,4 +331,33 @@ The last equality is Theorem 1.2.5 of the UGA VIGRE Algebra Group paper (arXiv:1
 
 The arXiv abstract page gives J. Algebra 360 (2012), 21–52 as the published version of the VIGRE paper; only the arXiv v2 was read. Further sources were named by these papers or by search snippets and were not read; their read depth is `abstract/metadata only`. They are Burichenko, *2-cohomologies of the groups SL(n, q)*, Algebra Logic 47(6) (2008), as printed in Manoharmayum's bibliography, whose abstract snippet treats $S^2(V)$, not the adjoint; Sah 1974/1977; Bell; and McNinch, Theorem C. Nothing here is an absence claim, so the audit conventions bind only through attribution.
 
+### 6.8 Priority check: Klingenberg and Hjelmslev geometry (Rank 3 slice)
+
+*Added 2026-12-11 (third session).* This was a bounded check of whether the collapse theorem is a known result in ring geometry. **Verdict: it is very likely the first-order, $\F_q$-linear shadow of two classical theorems.** It is not a verbatim pre-emption, but it must not be presented as conceptually new.
+
+Two classical results bear on it. Both are known here only through Keppens's survey: the primary papers were not read, so their read depth is `secondary only`.
+
+- **Lück 1970 and Machala.** Keppens, §"spaces over arbitrary rings", says that Lück "proves that in an axiomatically defined PK–space of dimension at least three, the theorem of Desargues holds and that it must be isomorphic to a space derived from a module over a local ring. Hence all projective Klingenberg spaces of dimension ≥ 3 are desarguesian". Machala proved the same independently. Here a PK-space is a projective Klingenberg space. The citations as printed by Keppens are [J34] Lück H.-H., *Projektive Hjelmslevräume*, J. Reine Angew. Math. 243, 121–158 (1970), and Machala [J35]–[J39].
+- **Cronheim 1978.** Keppens, §Hjelmslev planes, says that Cronheim "obtained a complete classification of all finite uniform desarguesian projective Hjelmslev planes … They are either planes over a ring of twisted dual numbers over GF(q) … or over a truncated Witt ring $W_2(q)$ of length 2." The citation as printed is [E13] Cronheim A., *Dual numbers, Witt vectors, and Hjelmslev planes*, Geom. Dedicata 7, 287–302 (1978).
+
+**The dictionary below is our inference and has not been checked against the primary papers.**
+
+| Classical statement                                                 | Our statement                                                                                                                                                                |
+|---------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Level-2 thickening of $\PG(n,q)$                                    | A word $d \in E_r$: the line defects of lifted points                                                                                                                         |
+| Ring $\F_q[t]/t^2$ (dual numbers)                                   | The coboundaries $C_r$, i.e. $\PG(r-1, \F_q[\varepsilon])$ with the point lifts moved                                                                                         |
+| Ring $W_2(\F_q)$                                                    | The class $\F_q^\times\kappa$                                                                                                                                                 |
+| Twisted dual numbers $\F_q[t;\sigma]/t^2$                           | $\sigma$-semilinear defects. These lie outside our $\F_q$-homogeneous $E_r$ by construction, which explains why the certificates find only one class.                         |
+| Desargues is automatic in dimension $\ge 3$ (Lück, Machala)          | The collapse holds at $r \ge 4$, i.e. projective dimension $\ge 3$. The threshold matches.                                                                                    |
+| Many non-Desarguesian Hjelmslev planes exist                        | $\operatorname{codim} C_3 - 1 = (q-2)(q^2-2)$ non-arithmetic plane deformations                                                                                              |
+
+**What remains ours, provisionally.**
+1. The linear, cohomological formulation is ours: the code $C_r$, the exterior checks, $\dim H^1_{\mathrm{ext}} = 1$, and the exact plane codimension $(q-2)(q^2-2)+1$.
+2. The identification of the invariant class with the $W_2$-lifting class in $H^2(\GL_3(q),\mathfrak{pgl}_3)$ (§6.7) is ours.
+3. The coding consequences are ours: Theorems G1 and G2, the integrator, and the dual presentation by quadrilaterals.
+
+**Effect on the programme.** The collapse theorem drops from a headline to a framing lemma. A manuscript must cite Lück, Machala and Cronheim and present the collapse as their linearization. The coding and expansion results (Ranks 2 and 4) carry the novelty. Before any manuscript claim, Lück [J34] and Cronheim [E13] must be read at full text. They are probably behind paywalls (Crelle and Geom. Dedicata), so this is NOT COVERED here. The open question to settle on reading them is whether either already contains a first-order or linear version.
+
+**Source.** D. Keppens, *On the history of ring geometry (with a thematical overview of literature)*, arXiv:2003.02881v1. Cache key `arXiv:2003.02881`, SHA-256 `235e04a4b3f1…`. Read depth: partial, namely the §§ on Hjelmslev planes (Cronheim, Artmann), spaces over local rings (Lück, Machala) and embeddings, plus the bibliography entries [A17], [E13] and [J34].
+
 **Replay.** `uv run --no-project --with python-flint==0.9.0 python notes/C1444/run_bundle.py --check`. The `--check` run regenerates every certificate, including `results/collapse_allq.json`. FLINT (LGPL) is used because Ergodis exposes no general dense $\F_q$ rank or nullspace kernel.
