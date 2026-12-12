@@ -53,7 +53,8 @@ masses. Two Laplace transforms each shorten every surviving Jordan
 chain by one place. The resulting count gives the minimum order for
 one torus period. A resolution of the pencil and the holomorphic
 residue line then show that this same equation has a primitive with
-no extra spatial poles.
+no extra spatial poles. The order is also the minimum coefficient
+degree in a polynomial recurrence for the walk moments.
 \end{abstract}
 
 \section{One period and a projective question}
@@ -201,7 +202,7 @@ remain proper after this pullback.
 \noindent\emph{Oscillatory bases.}
 On the positive ray choose conjugate solutions
 \[
- h_\pm(t)=t^{-1/2}e^{\pm\ii at}
+ h_\pm(t)\sim t^{-1/2}e^{\pm\ii at}
  \left(1+\sum_{\nu\ge1}c_\nu^\pm t^{-\nu}\right)
 \]
 where the expansion is asymptotic with all derivatives. To see this
@@ -215,9 +216,15 @@ is a contraction in the supremum norm on a sufficiently distant tail.
 Successive powers are determined uniquely since applying
 $\partial_t^2+a^2$ to $e^{\ii at}t^{-\nu}$ gives leading coefficient
 $-2\ii a\nu$ at degree $-\nu-1$ for $\nu>0$. Truncation after degree
-$-j$ leaves residual $O(t^{-j-2})$. The error and its derivative tend
-to zero, so the same tail equation with that forcing term bounds both
-by $O(t^{-j-1})$. The equation gives the higher derivatives. The leading
+$-j$ leaves residual $O(t^{-j-2})$. The error $E_j$ and its derivative tend
+to zero. The tail equation with this forcing term gives, for
+$B_j(T)=\sup_{t\ge T}|E_j(t)|$,
+\[
+ B_j(T)\le C_j T^{-j-1}+(4aT)^{-1}B_j(T).
+\]
+Absorb the last term for large $T$ and differentiate the integral once
+to obtain $E_j,E_j'=O(t^{-j-1})$. The differential equation and the
+differentiated residual give the higher derivatives. The leading
 Wronskian proves independence.
 
 At zero the regular solution $y_0=f_a(-t^2/4)$ has value one and the
@@ -315,6 +322,9 @@ Restoring a factorial by a Laplace integral is easy for the series.
 The issue is the \emph{minimum} order after the transform. An identity
 valid on the open ray might leave a delta function when extended by
 zero. We first check the extension, then count the dimensions lost.
+By the polynomial differential module of a function or distribution
+we mean its orbit under the Weyl algebra $\C[u]\langle\partial_u\rangle$,
+the span of its successive derivatives with polynomial coefficients.
 
 \begin{lemma}\label{lem:lap}
 Let $Y'=(A+R/u)Y$ be a rationally simple system of size $r$ with
@@ -342,12 +352,12 @@ Write $f_+$ for extension by zero to the real line. A polynomial
 differential operator killing $f_+$ gives a row killing the chosen
 solution on the open ray. Such a row is zero by simplicity, since
 the rows killing a fixed solution form a differential submodule.
-Conversely, choose $v_1$ with $Jv_1=v$. Near zero
+Conversely, choose $v_1$ with $Jv_1=v$. Since $J^2v_1=0$, near zero
 \[
-             ePv_1+f\log(-u)
+             eP\exp(J\log(-u))v_1=ePv_1+f\log(-u)
 \]
-is a solution output on the plane cut along the positive ray. The
-jump between its two boundary distributions equals $\pm2\pi\ii f_+$.
+is a solution output on the plane cut along the positive ray. Its two boundary values converge
+locally in distributions. The jump between them equals $\pm2\pi\ii f_+$.
 The logarithm is locally integrable and differentiation commutes with
 the distributional boundary limits. Thus a polynomial operator giving
 the zero row kills the jump too. Away from zero the claim is immediate.
@@ -438,11 +448,12 @@ localized ambient module let $Z=[u^{-1}]$. Then
 \[
          [1]=(sI-L_0)^{-1}N Z,\qquad \partial_s Z=-[1].
 \]
-Only the combinations $NZ$ are needed. They span a space of dimension
-$\rank N=D-b$, so they give coordinates on the entire transformed
-module. No divergent integral of $u^{-1}Y$ is used here.
+Only the combinations $NZ=(sI-L_0)[1]$ are needed. Since the entries
+of $Z$ form a basis in the localized ambient module, $q\mapsto qNZ$
+has kernel the left kernel of $N$. Its image therefore has dimension
+$\rank N=D-b$, giving coordinates on the entire transformed module. No divergent integral of $u^{-1}Y$ is used here.
 
-Set $S=\im N$, write $s=1/t$ and put
+Set $S=\im N$, write $s=1/t$ for $t>0$ and put
 \[
  U(t)=(sI-L_0)W(s)\big|_{s=1/t},\qquad
  \phi(t)=\E e^{tH}=\frac1t\int_0^\infty e^{-u/t}F(u)\,\dd u=eU(t).
@@ -565,9 +576,10 @@ up $(a,z_1)$. The two charts give
 \]
 In the first chart the equation is smooth and the strict transform
 of $a=0$ is absent. In the second one boundary factor has disappeared
-and the new strict transform is $w=0$. When $B_0$ is a unit the same
-calculation starts with $a=s z_1\cdots z_h$. Both charts stay smooth
-for $s\ne0$. Points with $A$ a unit already give a smooth hypersurface
+and the new strict transform is $w=0$. This chart can still be singular.
+The recursion ends with $wb=s$, smooth for $s\ne0$. When $B_0$ is a
+unit the calculation starts with $a=s z_1\cdots z_h$ and both charts
+are immediately smooth for $s\ne0$. Points with $A$ a unit already give a smooth hypersurface
 at the boundary whenever they lie on it. This verifies inductively
 that each centre is smooth of codimension two, lies in every strict
 hypersurface, and that the final boundary charts are smooth. The
@@ -625,7 +637,8 @@ Exactly one acts by one, and the choice is constant by connectedness.
 \begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
 Shrink the parameter curve by finitely many points so that the
 cohomologies and maps used below are local systems, using algebraic
-stratification for the open families. Consider the Gysin sequence
+stratification for the open families. Only the subsystem carrying
+the residue will be needed. Consider the Gysin sequence
 \[
  H^p(Z)\longrightarrow H^p(Z\setminus X_s)
  \xrightarrow{\Res} H^{p-1}(X_s)(-1)\longrightarrow H^{p+1}(Z).
@@ -654,11 +667,19 @@ continuations. Differentiating against flat functionals therefore
 shows that the same operator kills $[\omega_s]$ under the
 Gauss--Manin connection.
 
-This vanishing holds algebraically. By de Rham comparison the
-algebraic section vanishes analytically on a dense open, hence on the
-generic fibre. Differentiation in $s$ at fixed projective coordinates
-computes the connection on top forms because the family is open in
-a product. The generic complement is affine, the standard open
+To pass to the generic fibre, write $f:U\to S_0$ for the open
+family over this curve. After shrinking $S_0$ further if necessary,
+relative algebraic de Rham comparison identifies the bundle with
+connection
+\[
+ \big(\mathcal H^p_{\rm dR}(U/S_0)^{\rm an},\nabla\big)
+ \simeq\big(R^p f^{\rm an}_*\C\otimes\mathcal O_{S_0^{\rm an}},\dd\big).
+\]
+The restriction and Gysin maps are horizontal. The lift of $\partial_s$
+at fixed projective coordinates preserves the localized coordinate
+rings, so its Lie derivative represents the connection on top forms.
+Thus the algebraic section vanishes analytically on a dense open and
+hence on the generic fibre. The generic complement is affine, the standard open
 $D_+(F_s)$. Global regular differential forms thus compute its de Rham
 cohomology. Vanishing gives an actual global primitive as in
 \eqref{eq:cert}. For $n=2$ the same conclusion follows from the
@@ -670,7 +691,8 @@ Finally vary the distinct mass values with a fixed equality pattern.
 On a common open of de Rham base change the wedge of the first $d+1$
 successive classes, starting with derivative zero, vanishes on a
 Zariski dense set by the positive real result. The first $d$ are
-independent there by the scalar lower bound. This gives the same
+independent over $\C(s)$ at each positive specialization in this
+base-change locus by the scalar lower bound. This gives the same
 order at the generic point. The rank descends to the rational parameter
 field by extension of scalars, including the field of squared masses
 since the family and form depend only on these squares.
@@ -722,7 +744,9 @@ orders. The table follows by multiplying the three factors in
 Thus even the number of different masses does not determine the
 answer. The two middle counts depend on the multiplicities.
 
+\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
 \bibitem{BD} K. B\"onisch, C. Duhr, F. Fischbach, A. Klemm and C. Nega,
 \emph{Feynman integrals in dimensional regularization and extensions
 of Calabi--Yau motives}, \href{https://arxiv.org/abs/2108.05310v1}{arXiv:2108.05310v1}.
