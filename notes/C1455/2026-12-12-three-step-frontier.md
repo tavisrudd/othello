@@ -4,13 +4,13 @@
 
 ## 1. Result
 
-Take three positive lengths $a,b,c$. Let $l$ be the number of distinct lengths and let $\epsilon=1$ if the largest is the sum of the other two, zero otherwise. Define
+Take three positive lengths $a,b,c$, independent uniform angles $\theta_i$, $H=|a e^{i\theta_1}+b e^{i\theta_2}+c e^{i\theta_3}|^2$ and $M_j=\mathbb E H^j$. Recurrence coefficients are polynomials over $\mathbb C$. Let $l$ be the number of distinct lengths and let $\epsilon=1$ if the largest is the sum of the other two, zero otherwise. Define
 \[
                    r=l+1-\epsilon,\qquad k=l-1-\epsilon=r-2 .
 \]
 Use the eventual moment recurrence convention of C1449, with width $w$ the spread between extreme shifts and degree $m$ the maximum degree of its polynomial coefficients.
 
-**Theorem.** A nonzero recurrence with width at most $w$ and degree at most $m$ exists if and only if
+**Theorem.** For $w,m\in\mathbb Z_{\ge0}$ a nonzero recurrence with width at most $w$ and degree at most $m$ exists if and only if
 \[
                         w\ge r,\qquad m\ge2,\qquad w+m\ge2r .
 \]
@@ -20,7 +20,7 @@ Thus the distinct unbalanced case has minimal pairs $(4,4),(5,3),(6,2)$, where e
 \[
                     \sum_{j=0}^m A_j(s)D^j,\qquad \deg A_j\le w.
 \]
-Remove any common power of $s$. Extracting coefficients or going in the reverse direction preserves the order and the width after reindexing. The separate minima are $m=2$ and $w=r$. For width use C1449 or §3 below. We analyze the cost of requiring both bounds.
+The recurrence term $P_j(k)M_{k+j}$ corresponds to $s^j P_j(-D-1-j)G$. Remove any common power of $s$. Extracting coefficients or going in the reverse direction preserves the order and the width after reindexing. The separate minima are $m=2$ and $w=r$. For width use C1449 or §3 below. We analyze the cost of requiring both bounds.
 
 ## 2. The elliptic equation
 
@@ -68,7 +68,7 @@ Let $J$ be the product of the simple factors of $Q$ away from zero and those thr
 \]
 Thus at the duplicated square of a two-value input $Q$ cancels one copy. At three equal lengths $Q=-3(s-a^2)^2$ cancels two. A zero threshold is simple in $R$ and cancels a simple zero of $Q$. There are no other common roots. In particular $p=D\log T-D\log J$.
 
-At a nonzero threshold, in the local coordinate $x=\log(s/s_0)$ so $D=\partial_x$, $p$ has residue $1$ and $q$ has at most a simple pole. For the latter assertion there is a local solution holomorphic and nonzero at the threshold. When $1-\lambda$ vanishes, use the regular solution at $\lambda=1$. When $E$ vanishes, use the solution $\lambda^{-1/2}\,{}_2F_1(1/2,1/2;1;1/\lambda)$ at infinity, verified by substitution. The product $E\lambda$ is nonzero there. These arguments allow multiple ramification. A second solution has a logarithm by reduction of order from the simple Wronskian pole, so every annihilator must have leading coefficient vanishing there. This gives $w\ge r$ directly.
+At a nonzero threshold, in the local coordinate $x=\log(s/s_0)$ so $D=\partial_x$, $p$ has residue $1$ and $q$ has at most a simple pole. For the latter assertion there is a local solution holomorphic and nonzero at the threshold. When $1-\lambda$ vanishes, use the regular solution at $\lambda=1$. When $E$ vanishes, use the solution $\lambda^{-1/2}\,{}_2F_1(1/2,1/2;1;1/\lambda)$ at infinity, verified by substitution. The product $E\lambda$ is nonzero there. These arguments allow multiple ramification. A second solution has a logarithm by reduction of order from the simple Wronskian pole. By right division by $L$ and minimality, every annihilator is a left multiple of $L$ and kills this logarithmic solution too. It cannot have an ordinary point there. Consequently the polynomial leading coefficient must vanish. This gives $w\ge r$ directly.
 
 At each root $\alpha$ of $J$ both solutions are holomorphic, with Wronskian of order one. The value $\lambda$ is ordinary, $D\lambda=0$ and $D\log E=1/2$ there. Choose a solution $y$ nonzero at the point. Its logarithmic derivative is $\beta=-1/4$. Hence in the same local coordinate
 \[
@@ -106,7 +106,7 @@ At every true point take the principal part $j=g_0/x+O(1)$, where $g_0$ is the l
  j=-1/x^2+j_{-1}/x+j_0+\cdots,\qquad
  j_{-1}=g_0-p_0-\beta .
 \]
-There is a rational $j$ with these principal parts bounded at both ends, unique up to an additive constant $K$. Use the $u_\alpha$ for simple parts and $D u_\alpha$ for negative double parts.
+There is a rational $j$ with these principal parts and no other poles, bounded at both ends, unique up to an additive constant $K$. Use the $u_\alpha$ for simple parts and $D u_\alpha$ for negative double parts.
 
 The coefficients of $D^3,D^2,D,1$ are respectively
 \[
@@ -116,7 +116,7 @@ At true points the prescribed terms remove everything beyond simple poles. At ap
 \[
                      j_0=q_0+g_0\beta+g_1+j_{-1}p_0 ,
 \]
-where $g_1$ is the linear coefficient of $g$ in $x$. Again regularity of the constant coefficient follows from the nonzero analytic solution.
+where $g_1$ is the linear coefficient of $g$ in $x$. For example the potential double pole of the third coefficient at an apparent point has coefficient $-2\beta+\beta+g_0-p_0-j_{-1}$, zero by design. Its simple coefficient is the displayed right side minus $j_0$. Again regularity of the constant coefficient follows from the nonzero analytic solution.
 
 The two equations are affine linear in $C,K$. Varying $C$ by one adds one to $g$ and $L_T+L_J$ to $j$ in the stated partial fraction convention. The resulting change in the right side minus left side at $\alpha$ is exactly $\beta-2\operatorname{fp}_\alpha L_J$. These two changes are distinct by §4, while changing $K$ by one has the same effect at both points. Thus the equations have a unique solution. Multiplication by $T$ now gives an order-four operator with width at most $r$. All coefficients are bounded before clearing at zero and infinity. This completes the proof.
 
