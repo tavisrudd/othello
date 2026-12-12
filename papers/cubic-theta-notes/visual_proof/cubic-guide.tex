@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc,shapes.geometric}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The Cubic at the Boundary},
+\hypersetup{pdflang={en},pdftitle={The Cubic at the Boundary},
  pdfauthor={Tavis Rudd},
  pdfsubject={A visual guide to Theta Reconstruction of Cubic Threefolds and Their Degenerations},
  pdfkeywords={cubic threefolds, intermediate Jacobians, theta functions, nodal reconstruction}}
@@ -61,7 +61,7 @@
 \begin{minipage}{.455\linewidth}\raggedright
 {\sz{38}{41}The Cubic at\\the Boundary\par}
 \vspace{13pt}
-{\sz{15}{19}A visual guide to the proof\par}
+{\sz{15}{19}A visual guide to the working notes\par}
 \vspace{24pt}
 {\sz{13}{16}Theta Reconstruction of Cubic Threefolds\\and Their Degenerations\par}
 \vspace{10pt}
@@ -71,8 +71,8 @@
 Take a line through a node. Two intersections with the cubic already
 lie at the node. Where does the third one go? In some directions the
 whole line lies in the cubic. Those directions form a canonical curve.
-The working notes use the theta function to read both the cubic and
-its nodes at the limit of intermediate Jacobians.
+Can the limiting intermediate Jacobian tell us which lines to draw?
+The argument is provisional.
 \end{minipage}\hfill
 \begin{minipage}{.505\linewidth}
 \centering
@@ -128,7 +128,8 @@ local Milnor fiber is \(\sum_{j=1}^4 y_j^2=t_i\).
   \node[apex] at (0,0) {};
   \node[below] at (0,-1.88) {real two-plane in the Milnor ball};
   \node[cobalt,anchor=west] at (.99,1.13) {$t_i>0$};
-  \node[vermilion,below left=3pt] at (0,0) {$t_i=0$};
+  \node[vermilion,anchor=east] at (-.99,-1.13) {$t_i=0$};
+  \draw[vermilion,thin] (-1,-.99)--(-.12,-.12);
  \end{scope}
  \begin{scope}[shift={(9.05,2.56)}]
   \draw[axis] (-1.79,0)--(1.85,0) (0,-1.8)--(0,1.85);
@@ -159,7 +160,7 @@ residue of \(\ell\omega/F^2\). The \(A\)-periods give the comparison
 \]
 \begin{fig}{4.75}
  \node at (2.2,4.02) {marked Lie space};
- \node at (9.75,4.02) {equation space};
+ \node at (9.75,4.02) {ambient vector space \(V\)};
  \draw[axis] (.55,1.2)--(4,1.2) (8,1.2)--(11.45,1.2);
  \draw[structure,->] (1.15,1.2)--(3.25,3.28) node[above left] {$m_i$};
  \draw[structure,->] (8.55,1.2)--(10.67,3.28);
@@ -173,9 +174,10 @@ residue of \(\ell\omega/F^2\). The \(A\)-periods give the comparison
 the line \([L_Fm_i]\). Squaring the vector on the left removes its sign.}
 \medskip
 
-In the Milnor ball, the simple-pole period on the vanishing sphere
-scales as \(\lambda\) to first order. The double pole differentiates
-in \(\lambda\), leaving a nonzero multiple of \(\ell(p_i)\).
+Vary the Milnor level \(\sum y_j^2=\lambda\) with numerator fixed.
+The simple-pole period scales as \(\lambda\) to first order.
+Differentiating in \(\lambda\) gives the double pole. At the node
+the derivative is a nonzero multiple of \(\ell(p_i)\).
 The residue-frame argument in the notes extends \(L_F\) invertibly
 across the node divisors.
 \end{panel}
@@ -187,7 +189,7 @@ across the node divisors.
 \sub{Keep the modes with exponent zero}
 Use toroidal coordinates \((s,Z)\) in the marked chart, with
 \(\Omega=Z+\sum_i(\log s_i)m_i m_i^t/(2\pi\ii)\).
-For an invariant odd characteristic \([a,b]\), every
+For an odd characteristic \([a,b]\) fixed by every ray translation,
 \(\nu_i=w^tm_i\) is odd for \(w\in 2\Z^5+a\).
 Divide theta by \(\prod_i s_i^{1/8}\). A mode contributes
 \[
@@ -211,9 +213,15 @@ Divide theta by \(\prod_i s_i^{1/8}\). A mode contributes
 \captionline{Exact exponents for one ray. Each dot represents all lattice
 modes with the indicated pairing. Crosses vanish on that divisor.
 At an intersection keep the modes that pass every active test.}
+\medskip
+
+Which characteristic do we use? Start with a smooth cubic. Translate
+the unique triple point of its theta divisor to zero. This selects an odd characteristic
+\(\alpha\) fixed by every ray translation. Its normalized gradient
+vanishes along the family by continuation.
 \end{panel}\hfill
 \begin{panel}
-\sub{The same multiplier on both survivors}
+\sub{Why the sign disappears}
 \begin{fig}{3.9}
  \node[cobalt,anchor=east] at (2.75,3.13) {$e^{-\pi\ii z_1}$};
  \node[cobalt,anchor=east] at (2.75,1.26) {$e^{\pi\ii z_1}$};
@@ -234,7 +242,7 @@ the identity gives \(T(m_i,m_i,-)=0\). Thus \([m_i]\) is a singular
 point of \(V(T)\).
 \medskip
 
-The working jet argument identifies \(T(z)=cF(L_Fz)\) with \(c\) a
+For \(\alpha\) the notes propose \(T(z)=cF(L_Fz)\) with \(c\) a
 unit. On smooth fibers the heat equation and residue conormal identify
 the partial quadrics, with integrability forcing scalar proportionality
 generically. To see why the scalar survives, take a general one-node
@@ -332,7 +340,8 @@ Put \(M_i=m_i m_i^t\). The marked period has the expression
 The \(M_i\) extend to an integral basis of the symmetric translation
 lattice on the vanishing span. This uses the simple unimodular cycle
 system. The cycles can have relations even though their squares
-are independent.
+are independent. Let \(W\) complement the span of the \(M_i\)
+among symmetric variations.
 \begin{fig}{5.65}
  \foreach \x/\u/\v/\name in {2.46/t_i/t_j/{equation slice},9.53/s_i/s_j/{marked period chart}}{
    \begin{scope}[shift={(\x,2.82)}]
@@ -390,9 +399,9 @@ theorem identifies the equation slice with \(S\) as analytic germs.
 {At a specified ray, ask for an ordinary node of the theta cubic. This is a rank-four test on a genus-four theta coefficient.}
 \begin{panel}
 \sub{Look at the quadratic coefficient}
-In the two-frequency expression for a candidate odd characteristic
-\(\beta\), write \(h_\beta\) for its genus-four coefficient.
-A zero gradient gives the cubic
+Take an odd \(\beta\) fixed by every individual ray translation
+with vanishing normalized gradient. Write \(h_\beta\) for its
+genus-four coefficient as on Plate 2. The cubic term of the normalized theta function is
 \[
  2\pi\ii z_1(h_\beta)_2(z')+2(h_\beta)_3(z').
 \]
@@ -417,16 +426,16 @@ this quadric is nonsingular.
 \end{fig}
 \captionline{The two rulings of the Segre quadric drawn as a grid.
 The corner labels give the exact equation \(z_{00}z_{11}-z_{01}z_{10}=0\).
-The grid records incidence, rather than a real drawing of the quadric.}
+The grid records which lines meet.}
 \end{panel}\hfill
 \begin{panel}
 \sub{Test a twist of a ruling}
-The specialization argument in the notes identifies \(h_\beta\) with
-a determinant-of-cohomology theta equation at a ruling pencil twisted by
-a multidegree-zero two-torsion class. At the ruling, the differential of
+Up to a unit and a linear change of coordinates, the notes identify
+\(h_\beta\) with a determinant-of-cohomology theta equation at a ruling
+pencil twisted by a multidegree-zero two-torsion class. At the ruling, the differential of
 the cohomology matrix is cup product. Its four entries are the products
 of bases for \(L=\mathcal O_{C_p}(1,0)\) and
-\(M=\mathcal O_{C_p}(0,1)\):
+\(M=\mathcal O_{C_p}(0,1)\). Indeed
 \[
  H^0(L)\otimes H^0(M)\simeq H^0(\omega_{C_p}).
 \]
@@ -436,8 +445,8 @@ of bases for \(L=\mathcal O_{C_p}(1,0)\) and
  \draw[structure,->] (4.45,2.53)--(7.0,2.53)
   node[midway,above] {determinant};
  \node[anchor=west] at (7.36,2.53) {$z_{00}z_{11}-z_{01}z_{10}$};
- \draw[auxiliary] (8.02,1.93)--(10.48,1.93);
- \node[below] at (9.25,1.75) {rank four};
+ \draw[auxiliary] (7.46,1.93)--(9.76,1.93);
+ \node[below] at (8.61,1.75) {rank four};
 \end{fig}
 \captionline{The two products in the determinant use opposite corners of
 the grid. Four independent entries make the quadric nonsingular.}
@@ -475,7 +484,6 @@ gives two possible general rank-one sources for these intersections.
  \end{scope}
  \begin{scope}[shift={(8.2,1.36)}]
   \draw[exception] (-.85,0)--(1.15,0);
-  \node[apex] at (.15,0) {};
   \node[dot,label=left:{$E$}] at (-.85,0) {};
   \node[dot,label=right:{$C_3$}] at (1.15,0) {};
   \node[below,vermilion] at (.15,-.21) {bridge};
@@ -525,7 +533,7 @@ and the schematic rigidified stack image.
 \takeaway{The proposed open immersion needs the whole reduced germ and the effective stabilizer.}
 
 \plate{7}{ONE ELLIPTIC TAIL}{One cusp leaves a vertex}
-{Projection from an ordinary cusp gives a canonical curve on a quadric cone. Its equation is read from two different Taylor orders.}
+{Projection from an ordinary cusp gives a canonical curve on a quadric cone. Read the cone and the cubic section at different Taylor orders.}
 \begin{panel}
 \sub{Find the missing direction in the Hessian}
 At the cusp write \(F=x_0q(z)+p(z)\), where \(q\) has rank three.
@@ -543,15 +551,16 @@ The genus-four curve \(C=V(q,p)\) misses the vertex \([v]\).
  \node[apex] at (v) {};
  \node[above=3pt] at (v) {$[v]$};
  \node[anchor=west,ochre] at (8.28,2.97) {one ruling line};
- \node[anchor=west,cobalt] at (9.12,1.95) {$C$};
+ \node[anchor=west,cobalt] at (9.12,1.95) {point of \(C\)};
+ \draw[axis] (9.08,1.97)--(7.82,2.22);
 \end{fig}
-\captionline{Schematic view of the cone, with a general ruling drawn
-dashed. Its three intersections with the cubic section lie away
-from the vertex. The dotted arcs indicate the far side.}
+\captionline{Follow the dashed ruling from the vertex. The dots mark its three
+intersections with \(C\). The rings show only their heights on the
+cone, with the far side dotted.}
 \medskip
 
-The known product description for a smooth core and tail gives
-\(E\times\Jac(C)\); in the notes the boundary version uses
+For a smooth core and tail the known product is
+\(E\times\Jac(C)\). At the boundary the notes use
 \(E\times\bar t_4(C)\). On the weighted cusp modification of
 \(y^3+Ay+B\) the weights are \((2,3)\).
 The exceptional line keeps the elliptic modulus, including the nodal tail.
@@ -588,7 +597,7 @@ The partial fraction relation \(\sum_j1/P'(y_j)=0\) rules out equal
 nonzero squares. Hence the vertex coefficient survives.
 The proposed one-cusp immersion also uses the nodal inverse.
 \end{panel}
-\takeaway{The Hessian gives the cone, and the derivative toward its vertex gives the cubic section.}
+\takeaway{The Hessian gives the cone. Differentiate the quartic toward the vertex to get the cubic section.}
 
 \plate{8}{TWO LABELLED TAILS}{Two tails remember a contact}
 {A theta-line gives a square on the quartic. Its two roots supply an assignment to the elliptic factors, and the choices meet at a double root.}
@@ -598,7 +607,7 @@ In the marked product \(E_1\times E_2\times\bar t_3(D)\),
 \(D\) is an irreducible nodal plane quartic (allowing a smooth one)
 or two smooth transverse conics. A theta-line \(L=0\) cuts out
 the square of a binary quadratic. Write the restriction as
-\(A^2B^2\); choosing the contact \(A=0\) first specifies the
+\(A^2B^2\). Choosing the contact \(A=0\) first specifies the
 ordered endpoints in the plane reconstruction
 \[
   F=XYL+XA^2+YB^2+C,\qquad D=V(A^2B^2-LC).
@@ -633,17 +642,16 @@ degree two over the line cover.
 \end{panel}\hfill
 \begin{panel}
 \sub{Keep both elliptic-to-core rows}
-After eliminating three mixed coordinates and removing the node
-factors, two pairings in the remaining columns have analytic matrix
-coefficients. At coincidence the cyclic basis puts the equations in
-the form
+After elimination and removal of the node factors, two pairings
+remain. Their matrices depend analytically on both columns.
+Near a collision the cyclic basis gives
 \[
  ad+bc=0,\qquad ac+\delta bd=0 .
 \]
 Discard the components where an elliptic factor splits off.
 Where \(b,d\ne0\), divide by them. The first equation makes
 \(a/b=-c/d\). The second squares that common value to \(\delta\).
-\begin{fig}{4.37}
+\begin{fig}{3.97}
  \node[anchor=east] at (3.1,2.76) {$\lambda=a/b$};
  \node[anchor=west] at (8.94,2.76) {$-\lambda=c/d$};
  \draw[structure] (3.36,2.76)--(5.17,2.76);
@@ -652,20 +660,22 @@ Where \(b,d\ne0\), divide by them. The first equation makes
  \draw[flow] (6.03,2.36)--(6.03,1.68);
  \node[below] at (6.03,1.6) {at \(b=d=0\), keep \(\lambda\)};
 \end{fig}
-\captionline{The two contact directions are tracked by separate
-rows. At the product both ratios lose their denominators.
-The finite normalization proposed in the notes retains their value.}
+\captionline{At the product both denominators vanish. The proposed normalization
+keeps the common ratio \(\lambda=a/b=-c/d\) as a coordinate.}
 \medskip
 
-The proposed chart is
-\(\delta=\lambda^2,\ a=\lambda b,\ c=-\lambda d\),
-with \(b,d\) free. Its diagonal has ideal \((b,d)\); there
-\(\lambda\) selects the contact. The coarse normalization takes the
-chart stabilizer quotient. Over these products the proposed
-two-cusp open image has \(J=\varnothing\). The proposed GIT inverse
-forgets the assignment and also covers nodal contacts, with
-\(A_3\) at the corresponding endpoints.
+Put \(a=\lambda b,\ c=-\lambda d\), with \(b,d\) free.
+On the diagonal \(b=d=0\) the two pairings become dependent along
+the contact directions. These are the eigenlines
+\([\pm\sqrt\delta:1]\). Squaring their separation gives the contact
+discriminant up to a unit. This is why \(\lambda\) selects a contact.
+\medskip
+
+Take the stabilizer quotient for the coarse normalization.
+The proposed two-cusp open image here has \(J=\varnothing\).
+The proposed GIT inverse forgets the assignment and also covers
+nodal contacts, with \(A_3\) at the corresponding endpoints.
 \end{panel}
-\takeaway{At a contact collision the normalization retains the square root that distinguishes the two labelled choices.}
+\takeaway{Two assignments give way to one ramified point. The contact parameter \(\lambda\) survives the collision.}
 
 \end{document}

@@ -4,12 +4,38 @@
 
 Tavis Rudd · Working notes · December 2026
 
-[Manuscript (PDF)](main.pdf) · [TeX source](main.tex) · [Verification guide](verification/README.md)
+[Manuscript (PDF)](main.pdf) · [Visual companion (PDF)](visual_proof/cubic-guide.pdf) · [TeX source](main.tex) · [Verification guide](verification/README.md)
 
 On a smooth cubic threefold, a triple point of the theta divisor remembers
 the equation of the cubic. At a singular limit even the meaning of the
 Taylor coefficients depends on the choice of coordinates. The notes start
 by pairing a node with a boundary direction in the period space.
+
+## Visual companion
+
+Draw a line through a node. Two intersections with the cubic are already
+spoken for. What happens to the third? [The Cubic at the Boundary](visual_proof/cubic-guide.pdf)
+follows the proposed reconstruction in these working notes. Six plates
+trace the argument at ordinary nodes. The last two show what changes
+when one or two elliptic tails appear.
+
+[![Cover. Lines contained in the cubic through a node trace a curve in the space of directions.](visual_proof/pages/page-1.png)](visual_proof/cubic-guide.pdf)
+
+[![Plate 1. A shrinking cycle labels a boundary ray and its double-pole period locates the node.](visual_proof/pages/page-2.png)](visual_proof/cubic-guide.pdf)
+
+[![Plate 2. Frequencies minus one and one survive on a divisor and acquire the same factor after two derivatives.](visual_proof/pages/page-3.png)](visual_proof/cubic-guide.pdf)
+
+[![Plate 3. The residual point returns to the node or the entire line lies in the cubic. The latter directions form a genus-four curve.](visual_proof/pages/page-4.png)](visual_proof/cubic-guide.pdf)
+
+[![Plate 4. Each boundary divisor pulls back with multiplicity one while five independent gradient equations cut out the marked germ.](visual_proof/pages/page-5.png)](visual_proof/cubic-guide.pdf)
+
+[![Plate 5. The four corner products of two ruling pencils give a rank-four determinant that detects the ordinary node.](visual_proof/pages/page-6.png)](visual_proof/cubic-guide.pdf)
+
+[![Plate 6. The projection curve has no separating edge. This excludes a competing branch before the stabilizer quotient.](visual_proof/pages/page-7.png)](visual_proof/cubic-guide.pdf)
+
+[![Plate 7. The Hessian gives the cone and a quartic derivative recovers the three points on a general ruling.](visual_proof/pages/page-8.png)](visual_proof/cubic-guide.pdf)
+
+[![Plate 8. The two assignments of contacts to labelled tails merge at a double root of the contact quadratic.](visual_proof/pages/page-9.png)](visual_proof/cubic-guide.pdf)
 
 ## Abstract
 
@@ -44,7 +70,9 @@ than the geometric arguments.
 ## Verification
 
 Run `make check` with Nix, uv and GNU Make. This checks the finite
-certificates and compares a fresh build with the tracked PDF.
+certificates and compares fresh builds with both tracked PDFs and the
+nine embedded images. Use `make visual` to check the guide alone and
+`make update-visual` to regenerate it and the images from the TeX source.
 `make verify` runs the finite checks alone. See the
 [verification guide](verification/README.md) for the inputs, exact
 domains and limits of those checks.
