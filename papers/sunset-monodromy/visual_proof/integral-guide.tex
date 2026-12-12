@@ -21,7 +21,8 @@
 \newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
 \newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
-\newcommand{\sub}[1]{{\sz{16}{18}#1\par}\smallskip}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\sz{9.5}{11.5}\itshape #1}}
+\newcommand{\sub}[2]{\par\noindent\hbox to \linewidth{{\sz{16}{18}#1}\hfil\hspace{6pt}\argumentlabel{#2}}\par\smallskip}
 \newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
  \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
@@ -77,7 +78,7 @@
  \hole{2.18}{-3}\node[right=5pt] at (2.18,-3) {outside the span over $\Z$};
 \end{tikzpicture}
 \par\vspace{12pt}\raggedright
-\captionline{Three distinct positive masses. In the integral basis
+\captionline{\argumentlabel{from the paper} Three distinct positive masses. In the integral basis
 $\gamma,\delta$, the mass windings of the sphere $\delta$ generate exactly
 the points with even first coordinate. The shaded fundamental cell has
 area two in lattice units. The drawing uses an oblique basis for clarity.}
@@ -88,7 +89,7 @@ area two in lattice units. The drawing uses an oblique basis for clarity.}
 \plate{1}{THE TWO CYCLES}{One crossing fixes the unit of measurement}
 {Transport a cycle around a loop in momentum squared. How much of the integral isometry group do such loops generate?}
 \begin{panel}
-\sub{A sphere collapses}
+\sub{A sphere collapses}{local argument}
 In two spacetime dimensions take $n\ge3$ parallel edges with masses $m_i>0$.
 Its resolved hypersurface has complex dimension $h=n-2$. Write
 $s$ for momentum squared. On the positive part use logarithms
@@ -111,10 +112,10 @@ the level of the proper, strictly convex $\log f$ is a sphere $\delta$.
  \node at (8.7,-2.95) {$s=s_*$};
 \end{tikzpicture}
 \stopfig
-\captionline{Schematic for three edges. The level circle shrinks to a single ordinary double point. A loop in $s$ about $s_*$ gives the Picard--Lefschetz transformation in $\delta$.}
+\captionline{\argumentlabel{illustration} Schematic for three edges. The level circle shrinks to a single ordinary double point. A loop in $s$ about $s_*$ gives the Picard--Lefschetz transformation in $\delta$.}
 \end{panel}\hfill
 \begin{panel}
-\sub{A torus crosses it once}
+\sub{A torus crosses it once}{local argument}
 Two real $h$-dimensional cycles can meet in points on this complex
 $h$-dimensional hypersurface. At large $s$, put $t=1/s$. Near a deepest crossing of the resolved
 fibre at infinity there are $h+1$ coordinates with
@@ -150,7 +151,7 @@ Plates 4--5 ask a different question about the index of a lattice of cycles insi
 \plate{2}{THE FACTORIAL}{A volume and a finite difference give the integer $n!$}
 {Let $U$ transport cycles once around $t=0$. The top difference $(U-I)^h$ detects the highest power of the logarithm in a period.}
 \begin{panel}
-\sub{Measure the positive sphere}
+\sub{Measure the positive sphere}{local argument}
 Set $w(r)=\max_i r_i-\min_i r_i$ including $r_n=0$. Since
 $\log f=w+O(1)$, the leading volume is controlled by $w\le1$.
 \startfig
@@ -178,7 +179,7 @@ from $-1$ to $0$ and let each other free coordinate range from
 $r_i$ to $r_i+1$. Every piece has volume one.}
 \end{panel}\hfill
 \begin{panel}
-\sub{Compare the two periods}
+\sub{Compare the two periods}{local argument}
 Let $\eta_s$ be the residue form on the fibre. Coarea turns the
 sphere period into the derivative of the sublevel volume. Uniform
 radial slope bounds in \S4 justify the derivative asymptotic.
@@ -215,7 +216,7 @@ $(\delta,\gamma)=(-1)^{h(h-1)/2}$. The shift in $\log s$ gives
 \plate{3}{THE INTERSECTION NUMBERS}{Three exponential terms count every intersection}
 {Near $q_i=m_i^2/s=0$ the mass windings commute. Write $\delta_a$ for the sphere after $a_i$ turns in each slot, equal within each mass group.}
 \begin{panel}
-\sub{Read a branch at the threshold}
+\sub{Read a branch at the threshold}{from the paper}
 Put $u=s_*/s$ and let $P_a$ denote the continued sphere period
 in the normalization of \S5. Differentiate with $(u\partial_u)^j$
 for $j=\lfloor(n-1)/2\rfloor$. In the resulting singular term
@@ -241,7 +242,7 @@ like $(1-u)^{-1}$ for odd $n$ and $(1-u)^{-1/2}$ for even $n$.
  \node[anchor=south] at (7,.36) {$s=s_*$};
 \end{tikzpicture}
 \stopfig
-\captionline{Schematic. A diagonal winding is a loop in $u$. Independent
+\captionline{\argumentlabel{illustration} Schematic. A diagonal winding is a loop in $u$. Independent
 windings take place in the mass coordinates before returning to
 the ray. Each branch then approaches the same threshold from below.}
 \medskip
@@ -253,7 +254,7 @@ Finiteness of the limit forces zero, giving proportionality to
 intersection with $\delta$.
 \end{panel}\hfill
 \begin{panel}
-\sub{The three coefficients}
+\sub{The three coefficients}{local argument}
 The Mellin calculation in \S5 reduces the branch dependence to
 the coefficient of $z_1\cdots z_n$ in
 \[
@@ -291,7 +292,7 @@ including the orientation sign $\sigma=(-1)^{h(h+1)/2}$.
 \plate{4}{THE INTEGRAL LATTICE}{Two missing factors decide which multiples occur}
 {Write $L$ for the integer span of all $\delta_a$. For distinct masses the lattice reaches $2\gamma$ even when the diagonal difference gives $n!\gamma$.}
 \begin{panel}
-\sub{Keep the integer coordinates}
+\sub{Keep the integer coordinates}{from the paper}
 Let $t_i$ act by one turn of slot $i$. In the distinct case set
 $v_i=(t_i-1)\prod_{j<i}t_j$, $v=\sum_i v_i=\prod_i t_i-1$.
 The triangular substitution is invertible over $\Z$ because its
@@ -323,7 +324,7 @@ and the radical consists exactly of relations among the cycles.
 \captionline{Exact products for five edges. The top monomial corresponds to $\pm\gamma$ after passing to rational coefficients. Only its even multiples occur in the ideal.}
 \end{panel}\hfill
 \begin{panel}
-\sub{Count the two possible orders}
+\sub{Count the two possible orders}{local argument}
 In a squarefree product two missing variables can be restored
 in either order. The square $v^2$ includes both.
 \startfig
@@ -353,7 +354,7 @@ $\pm(\prod n_j!)\gamma$ by comparison with the diagonal.
 \plate{5}{THE FULL INDEX}{For five distinct masses the index grows to 192}
 {In odd middle dimension with distinct masses the period space fills middle homology. Its free integral lattice $\Lambda$ is unimodular.}
 \begin{panel}
-\sub{Which subsets contain which?}
+\sub{Containment of subsets}{local argument}
 In the squarefree ring a degree-$k$ monomial is a $k$-element
 subset. Multiplication by $v^2$ adds any two unused elements with
 coefficient two. Each degree gives a separate block.
@@ -381,7 +382,7 @@ operations to these blocks and their transposes. Zero directions
 are removed when passing to $L$.
 \end{panel}\hfill
 \begin{panel}
-\sub{Read the diagonal products}
+\sub{Read the diagonal products}{local argument}
 Temporarily divide the entries by two. Subtracting columns
 $134$ and $234$ gives $e_1-e_2$. All coordinate differences arise
 this way, so the column lattice contains every vector of sum zero.
@@ -420,7 +421,7 @@ $192$ is a discriminant, and the square-root argument does not apply.
 \plate{6}{FIXED MASSES}{A mass loop can move a momentum loop}
 {Let $\Gamma$ be the group obtained by varying only $s$ on the saturated period lattice. We want the local transformation in every sphere used in the proof.}
 \begin{panel}
-\sub{Follow the punctures}
+\sub{Follow the punctures}{local argument}
 The nonzero finite thresholds are the distinct nonzero values
 $(\sum_i\pm m_i)^2$. A turn of a squared mass changes the sign of
 its square root. Away from collisions the points can exchange places.
@@ -442,14 +443,14 @@ its square root. Away from collisions the points can exchange places.
  \node[rotate=90,above] at (-.28,2.18) {mass loop};
 \end{tikzpicture}
 \stopfig
-\captionline{Schematic braid of two moving punctures, with others omitted. The curves cross only in projection. The initial and final punctured planes are the same. The base point $s_0$ stays beyond all thresholds.}
+\captionline{\argumentlabel{illustration} Schematic braid of two moving punctures, with others omitted. The curves cross only in projection. The initial and final punctured planes are the same. The base point $s_0$ stays beyond all thresholds.}
 \medskip
 For $1,2,3,10,20$, keep $1,2,3$ together because $1+2=3$.
 The other values can each move separately since each exceeds the sum
 of all earlier values.
 \end{panel}\hfill
 \begin{panel}
-\sub{Carry the small loop with them}
+\sub{Carry the small loop with them}{local argument}
 Let $M$ act by a small momentum loop about $s_*$ reached from
 $s_0$. Let $V$ be the action of a permitted mass loop. Carry the
 access path as well as the small loop.
@@ -466,7 +467,7 @@ access path as well as the small loop.
  \node[below=5pt] at (8.1,0) {$s_0$};
 \end{tikzpicture}
 \stopfig
-\captionline{Schematic based meridians. Retrace each access path on return. Any extra winding of the
+\captionline{\argumentlabel{illustration} Schematic based meridians. Retrace each access path on return. Any extra winding of the
 access path only conjugates by a momentum loop. The bundle of
 punctured planes makes the fibre group normal, so $VMV^{-1}\in\Gamma$
 even if $V$ itself lies outside $\Gamma$.}
@@ -482,7 +483,7 @@ for odd $n$, or two parts of one edge each for even $n$ (\S7).
 \plate{7}{ODD EDGE COUNT}{Three transvections produce a shear}
 {For odd $n\ge5$ the pairing is alternating. Two independently movable parts let us find a pair of spheres with intersection of absolute value two.}
 \begin{panel}
-\sub{Choose the first two directions}
+\sub{Choose the first two directions}{local argument}
 Assign $+1$ to some parts and $-1$ to the others, using both signs.
 For $u=\delta$ and $v=\delta_a$, the outside products of $\chi(a)$
 vanish, leaving $|(u,v)|=2$. A transvection in direction $u$ adds $\epsilon(x,u)u$ to $x$,
@@ -509,7 +510,7 @@ Euclidean reduction. For three edges this plane already fills the
 period space and gives finite index.}
 \end{panel}\hfill
 \begin{panel}
-\sub{Agree in the plane, differ in space}
+\sub{Agree in the plane}{local argument}
 A diagonal translate $w=U^k\delta$ can be chosen outside $P$
 with $(u,w)\ne0$. Indeed each tail spans dimension $h+1>2$, and
 the pairing is a nonzero polynomial in $k$. Write $w=w_0+r$, where $w_0\in P$ has integer
@@ -529,7 +530,7 @@ $P+\Q w$, perpendicular to the whole three-space.
  \node at (.86,.38) {$P$};
 \end{tikzpicture}
 \stopfig
-\captionline{Schematic projection along the radical. Modulo $r$, the
+\captionline{\argumentlabel{illustration} Schematic projection along the radical. Modulo $r$, the
 fourth power of the third transvection agrees with a word $A$ in
 the first two. Its square reaches level two, and squaring again
 removes a possible minus sign.}
@@ -544,7 +545,7 @@ a generator of the corresponding integral variation image.
 \plate{8}{EVEN EDGE COUNT}{Five reflections give finite index in two opposite radicals}
 {Rescale the pairing to $B=\sigma(\, ,\, )$ so each sphere has square two. Suppose three masses each occur once and can move independently.}
 \begin{panel}
-\sub{Find a five-dimensional space}
+\sub{Find a five-dimensional space}{local argument}
 In the three free slots the pairing of two spheres is
 $2(1+t_1t_2+t_1t_3+t_2t_3)$, with $t$ the difference of their
 windings. Use the five spheres below. Their reflections lie in
@@ -571,7 +572,7 @@ vectors $r$ and $w_++w_--2v$ are independent of square zero. They
 give a rational totally isotropic plane, as verified in \S10.
 \end{panel}\hfill
 \begin{panel}
-\sub{Generate each radical}
+\sub{Generate each radical}{local argument}
 The unipotent radical at $r$ fixes that vector and acts trivially on the successive quotients of $0\subset\Q r\subset r^\perp\cap W\subset W$. Its transformations $E_r(x)$ in \S10 add their
 parameters $x$ in the three-dimensional space
 $(W\cap r^\perp)/\Q r$. The reflection is $R_v(y)=y-B(y,v)v$.
@@ -603,7 +604,7 @@ enlargement lemma in \S10 then extend this one dimension at a time.
 \plate{9}{TWO SINGLETON MASSES}{The second turn separates the last two directions}
 {Keep two singleton masses free and wind all remaining masses together. The four-edge case shows why the construction in \S11 works.}
 \begin{panel}
-\sub{Use four roots as matrices}
+\sub{Use four roots as matrices}{local argument}
 On the first two slots the pairings are $2+2(x-x')(y-y')$.
 A quadratic space of matrices with square $2\det$ realizes them.
 \startfig
@@ -634,7 +635,7 @@ The two commutator actions reduce $P$ to upper triangular form in
 two ways, preserving the same $q$.
 \end{panel}\hfill
 \begin{panel}
-\sub{Compare the two diagonals}
+\sub{Compare the diagonals}{local argument}
 Put $r=F-I$. Perpendicularity to $r$ means an upper triangular
 projection. Modulo $r$ only the diagonal remains. To obtain the
 third parameter, the two reductions must differ by more than a

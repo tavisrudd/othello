@@ -20,7 +20,8 @@
 \newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
 \newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
-\newcommand{\sub}[1]{{\sz{16}{18}#1\par}\smallskip}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\sz{9.5}{11.5}\itshape #1}}
+\newcommand{\sub}[2]{\par\noindent\hbox to \linewidth{{\sz{16}{18}#1}\hfil\hspace{6pt}\argumentlabel{#2}}\par\smallskip}
 \newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
 \newcommand{\repo}{\href{https://github.com/tavisrudd/sunset-order}{\mono{github.com/tavisrudd/sunset-order}}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
@@ -86,7 +87,7 @@
  \kept{3.17}{-1.2}\node[right=5pt] at (3.17,-1.2) {survives};
  \end{tikzpicture}
  \par\vspace{14pt}\raggedright
- \captionline{Exact Jordan chains for four distinct positive masses.
+ \captionline{\argumentlabel{from the paper} Exact Jordan chains for four distinct positive masses.
  The arrows act to the left. Taking the image removes the last point
  of each row. Taking the image twice leaves six of the sixteen points.
  Six is the least differential order of the projective period equation.}
@@ -97,7 +98,7 @@
 \plate{1}{THE TORUS PERIOD}{One closed cycle gives a planar walk}
 {A graph with two vertices and four edges has three independent loops. Four planar steps also have three free angles after fixing a common rotation.}
 \begin{panel}
-\sub{The projective question}
+\sub{The projective question}{from the paper}
 For $n\ge2$ parallel edges with positive masses $m_i$, set
 \[
  F_s=\Big(\prod x_i\Big)
@@ -116,7 +117,7 @@ $\Omega_0$ the contraction of the volume form by the Euler field.
  \foreach \x in {0,4}{\fill[ink] (\x,0) circle (3pt);}
 \end{tikzpicture}
 \stopfig
-\captionline{The sunset graph with $s=p_{\rm ext}^2$. Curvature only separates
+\captionline{\argumentlabel{illustration} The sunset graph with $s=p_{\rm ext}^2$. Curvature only separates
 the edges. The four labels specify the lengths in the walk at right.}
 \medskip
 
@@ -125,7 +126,7 @@ that makes $\omega_s$ exact, with the primitive regular everywhere
 on $U_s=\mathbb P^{n-1}\setminus\{F_s=0\}$. Integrating over a chain with boundary can give an extra boundary term.
 \end{panel}\hfill
 \begin{panel}
-\sub{A cycle detected at infinity}
+\sub{A cycle detected at infinity}{local argument}
 Set $x_i=e^{\mathrm i\theta_i}/m_i$ and fix one angle. The expression
 in brackets becomes $H-s$ for
 \[
@@ -154,7 +155,7 @@ nonzero constant, $G$ is the integral of $\omega_s$ on the torus.}
 \plate{2}{COUNTING STATES}{Equal masses and equal sums have different effects}
 {A balanced signed sum is a coincidence of frequencies. Repeating a mass changes the number of coordinates in the product system.}
 \begin{panel}
-\sub{Remove two factorials}
+\sub{Remove two factorials}{local argument}
 Let $M_r=\E H^r$. In expanding $H^r$, an angle survives integration
 only when its exponents match in the two conjugate factors. Thus
 \[
@@ -182,7 +183,7 @@ since $\vartheta=u\,d/du$ gives $\vartheta^2 y=a^2u y$.
 They are indexed by the number of differentiated copies.}
 \end{panel}\hfill
 \begin{panel}
-\sub{Count by level}
+\sub{Count by level}{local argument}
 For each distinct mass $a_j$ of multiplicity $n_j$, choose $k_j$
 differentiated copies, $0\le k_j\le n_j$. Level is the total $\sum k_j$.
 The level counts are the coefficients of
@@ -216,7 +217,7 @@ from six to four.}
 \plate{3}{THE OSCILLATORY BASIS}{A loop separates the masses even when sums coincide}
 {Substitute $u=-t^2/4$. The equation of one Bessel factor has two waves at infinity, with phases $e^{\pm\mathrm i a t}$ and common size $t^{-1/2}$.}
 \begin{panel}
-\sub{What can a rational observation miss?}
+\sub{What can a row miss?}{from the paper}
 The waves have expansions to all orders with derivatives (Section 2).
 Choose a rational row $r$ of the product system and a matrix $\Phi$
 of independent solutions built from the waves. A product column has frequency
@@ -250,7 +251,7 @@ since the first factor grows at most polynomially. Thus the frequency
 parts really belong to $V$.
 \end{panel}\hfill
 \begin{panel}
-\sub{What changes one sign?}
+\sub{What changes one sign?}{local argument}
 At zero one solution is regular and the other contains a logarithm.
 A loop adds a multiple of the regular solution to the second. In the
 wave basis the regular solution has both signs, so the logarithm of
@@ -289,7 +290,7 @@ so a nonzero row has $V=0$ and its derivatives span every row.
 \plate{4}{THE LOWER LIMIT}{A Laplace transform can lose one place per chain}
 {Extending a function by zero before differentiating can create a point mass. The local logarithm tells us when an equation survives this extension.}
 \begin{panel}
-\sub{Take a jump across the positive ray}
+\sub{Jump across the positive ray}{local argument}
 Consider a simple system $Y'=(A+R/u)Y$ of size $r$, with local
 solution matrix $P(u)\exp(J\log u)$, $P$ meromorphic and $J$
 nilpotent. Take a nonzero output $f$ with at most exponential growth, along with its derivatives. Assume $eP$ is holomorphic for its constant row $e$.
@@ -319,7 +320,7 @@ Taking boundary values commutes with distributional differentiation.
 Every polynomial differential equation of the row therefore kills this extension as well.
 \end{panel}\hfill
 \begin{panel}
-\sub{Which poles are missing?}
+\sub{Which poles are missing?}{local argument}
 In the local coordinates of $P$, differentiation takes a row
 $q$ to $q'+qJ/u$. From constant rows we obtain simple poles whose
 coefficients annihilate $\ker J$. Higher poles with the same restriction
@@ -357,7 +358,7 @@ In the cases at hand this gives the positive order
 \plate{5}{TWO TRANSFORMS}{Restore a factorial, then restore another}
 {The first transform gives a system on the image of $N$. The rank of the second is the dimension of the image of $N^2$.}
 \begin{panel}
-\sub{What is being transformed?}
+\sub{What is transformed?}{from the paper}
 For $t>0$ and $s>(\sum m_i)^2$,
 \[
  \begin{aligned}
@@ -386,7 +387,7 @@ unit arrows. Its first vector $v_0=N^2v_2$ has a logarithmic partner
 both before and after the first transformation.}
 \end{panel}\hfill
 \begin{panel}
-\sub{Count what survives}
+\sub{Count what survives}{local argument}
 Every chain runs from some level $k$ to level $n-k$. This follows
 by the raising and lowering calculation of Section 2. A chain contributes
 one point to level $\lfloor n/2\rfloor$. Those long enough to survive
@@ -417,7 +418,7 @@ and we subtract the middle count twice.
 \plate{6}{RESOLVING THE PENCIL}{Remove a boundary factor without adding a pole}
 {For $n\ge3$ we need a smooth compact hypersurface carrying the residue. The changes of coordinates must leave the original open set untouched.}
 \begin{panel}
-\sub{The two ends of a chart}
+\sub{Two ends of a chart}{local argument}
 Blow up coordinate subspaces where at least two coordinates vanish,
 starting with points. All centres are in $F_s=0$. In a chart with
 a chosen ordering write
@@ -451,7 +452,7 @@ coordinates $a,b$ for the two factors and $z_1,\ldots,z_h$ for the
 vanishing boundary coordinates.
 \end{panel}\hfill
 \begin{panel}
-\sub{One blowup, two charts}
+\sub{One blowup, two charts}{local argument}
 The local equation is $ab=s z_1\cdots z_h$. Replace the centre
 $a=z_1=0$ by its directions. Put $Z'=z_2\cdots z_h$.
 \startfig
@@ -487,7 +488,7 @@ form up to scale, the residue $\eta_s$.
 \plate{7}{RETURN TO THE PROJECTIVE QUESTION}{Why one cycle detects the whole relation}
 {The geometric input is a one-dimensional space of holomorphic top forms. The full middle cohomology can be much larger.}
 \begin{panel}
-\sub{Follow the residue}
+\sub{Follow the residue}{from the paper}
 Work over the smooth parameter range. Deligne's semisimplicity and
 fixed part theorems give flat projections respecting Hodge types.
 Lemma 6.1 explains how to choose them even with repeated isomorphic
@@ -504,7 +505,7 @@ summands. Just one projection acts as the identity on the top line.
  \node at (2.67,-.32) {may occur};
 \end{tikzpicture}
 \stopfig
-\captionline{Schematic containment of the residue line in a simple
+\captionline{\argumentlabel{illustration} Schematic containment of the residue line in a simple
 local system $\mathcal T$. The top line can move inside $\mathcal T$
 as $s$ varies. Only the enclosing subsystem must be flat.}
 \medskip
@@ -515,7 +516,7 @@ the original torus integral is nonzero. Its kernel under restriction
 through the residue image must therefore vanish.
 \end{panel}\hfill
 \begin{panel}
-\sub{Why ambient classes disappear}
+\sub{Ambient classes disappear}{local argument}
 Let $p=n-1$ and let $Z$ be the resolved ambient variety. Exactness
 of the Gysin sequence makes the ambient classes the kernel of residue.
 \startfig
