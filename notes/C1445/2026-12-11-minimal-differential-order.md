@@ -18,7 +18,7 @@ More generally the least order for $f^{(s)}$, $s\ge0$, is
 \[
  n-2-h-\#\{0\le d<s:3d\le n-6,\ d\equiv n\bmod 2\}.
 \]
-For $n=3,\ldots,12$ the density orders are $1,2,3,3,5,5,6,7,8,8$. At six the derivative has order two. At nine the density and first derivative have order six and the second derivative has order five. This is distinct from the shift width of the even moments in `2026-12-11-moment-order-and-five.md`.
+For $n=3,\ldots,12$ the density orders are $1,2,3,3,5,5,6,7,8,8$. At six the derivative has order two. At nine the density and first derivative have order six and the second derivative has order five. Sections 7–9 give the algebraic monodromy group, the sharp order even allowing nonlinear polynomial equations, and the least possible coefficient degree in a recurrence for the even moments. This degree equals the linear differential order. The least shift width from `2026-12-11-moment-order-and-five.md` is a different quantity.
 
 The proof separates two issues. We show that the continuations of each physical vector generate the **entire** rational system, even for an interval where neither neighboring singularity appears from the inside. Then we count the solutions whose first coordinate or its derivative vanishes.
 
@@ -192,6 +192,48 @@ To see this, the orthogonal group is transitive on nonzero vectors of each fixed
 
 Finally the projection of this quadric forgetting just the last jet coordinate is dominant. The direction forgotten cannot lie in $R_s$ at a generic point. Otherwise some nonzero polynomial solution in $R_s$ would have its first $r_s-1$ jet entries zero there, whereas the Wronskian of a basis of that polynomial space is generically nonzero and its dimension is at most $r_s-1$. A quadratic equation along a nonradical direction is nonconstant on a generic parallel line, so it has a complex root there. Thus no polynomial relation in the shorter jet is possible. This proves the sharp lower bound and the quadratic equation attains it.
 
-**Algebraic changes of parameter.** Both orders persist over any finite algebraic extension of $\mathbf C(t)$. Remove its branch points and possible extra poles before continuing. The remaining monodromy on a chosen sheet comes from a subgroup of finite index, whose Zariski closure contains the identity component of (5). Indeed finitely many cosets of its closure cover the whole group. In the orthogonal case $\operatorname{SO}(H)$ still acts transitively on nonzero vectors of a given norm for $b\ge3$. One may correct a determinant by reflection in a nonisotropic vector perpendicular to the target. The orbit closures used above are therefore unchanged. The quadric for odd $n$ spans the whole vector space even when the right side is zero, because isotropic vectors span a complex nondegenerate quadratic space of dimension at least three. Thus the linear bound also persists. At three use the arcsine formula directly. A nonconstant algebraic substitution is covered by the chain rule on its unramified locus.
+**Algebraic changes of parameter.** Both orders persist over any finite algebraic extension of $\mathbf C(t)$. Remove its branch points and possible extra poles before continuing. The remaining monodromy on a chosen sheet comes from a subgroup of finite index, whose Zariski closure contains the identity component of (5). Indeed finitely many cosets of its closure cover the whole group. In the orthogonal case $\operatorname{SO}(H)$ still acts transitively on nonzero vectors of a given norm for $b\ge3$. One may correct a determinant by reflection in a nonisotropic vector perpendicular to the target. The orbit closures used above are therefore unchanged. The quadric for odd $n$ spans the whole vector space even when the right side is zero, because isotropic vectors span a complex nondegenerate quadratic space of dimension at least three. Thus the linear bound also persists. At three use the arcsine formula directly. For a nonconstant algebraic substitution the chain rule gives the same conclusion on the unramified locus over a common function field containing the substitution. No descent to the rational field of a new parameter alone is asserted.
 
 Every proper right factor of a minimal scalar operator, even after such a field extension, has only polynomial solutions in $t$. Its local solutions give a proper stable subspace. If it contained a vector projecting nontrivially to $H$, the connected group orbit would span the whole space by the preceding argument. Thus it lies in $R_s$. Conversely any subspace of $R_s$ has a monic rational annihilator of the corresponding order by the Wronskian construction. It right-divides the minimal operator by differential division and the dimension bound on solutions of a nonzero remainder. In particular the scalar equation after the polynomial part has disappeared is absolutely irreducible.
+
+## 9. Simultaneous optimality of the moment recurrence
+
+This closes the degree question left by `2026-12-11-moment-order-and-five.md`. For polynomial-coefficient linear recurrences on $a_k=E[T^{2k}]$, the **least possible maximal coefficient degree is $n-2-h$**, even if arbitrarily many shifts are permitted. It is achieved at the least shift width $r=\lfloor(n-1)/2\rfloor$, with exactly $r+1$ terms. Thus there is no tradeoff between these three minima.
+
+For the lower bound let the maximal degree be $d$. By the distributional argument in Section 1 of that note the density $\rho(w)=f(\sqrt w)/\sqrt w$ of $T^2$ on $w>0$ satisfies
+\[
+ \sum_j P_j(-\partial_w\circ w)\big(w^j\rho(w)\big)=0 .
+\]
+The operator has order exactly $d$, since the coefficient of $\partial_w^d$ is $(-w)^d\sum_j [k^d]P_j(k)w^j$. Substitute $w=t^2$ and multiply the solution by $t$ on the positive axis. This gives an order-$d$ equation for $f$ there. The linear theorem forces $d\ge n-2-h$.
+
+For the matching upper bound use the unnormalized recurrence $H_{n+1}(m)$ of that note with $m=2k+2r-1$. Treat its entries as formal coefficient polynomials in $m$ in front of the symbols $\mu_{m+1-2i}$, **before** evaluating any moments. Its common factor is, up to a scalar,
+\[
+ \prod_{d\ge0,\ 3d\le n-6,\ d\equiv n\bmod2}(m-d). \tag{6}
+\]
+Indeed for any such $d$ set $J_d=(n+6+3d)/2$. The coefficient array of $H_j$ at $m=d$ vanishes identically for $j\ge J_d+1$. To see this, in the recursion
+\[
+\begin{aligned}
+ 3(j+1)H_{j+1}(m)
+ &=j(n-2j+6+3m)H_j(m)\\
+ &\quad+m(m-1)(n-j+1)
+ \{(n-j+2)H_{j-2}(m-2)-3H_{j-1}(m-2)\}
+\end{aligned}
+\]
+the first term vanishes at $j=J_d$. At $d=0,1$ the second line vanishes at all such rows because $J_d\ge6$ and the exceptional row involving $H_2$ never enters this step. At larger $d$, the second line vanishes for every $j\ge J_d$ by induction, since $J_{d-2}=J_d-3$. Thus the zero propagates through row $n+1$. This proves divisibility coefficient by coefficient, including coefficients carried formally at negative moment labels. The original degree was $n-2$ and the factors are distinct. No further common polynomial is possible by the lower bound. The factors are nonzero for $m=2k+2r-1$, $k\ge0$, so the forward recurrence still runs from $k=0$.
+
+**Explicit minimal equation.** Divide out (6) and apply the displayed differential operator to $\rho$. This constructs a minimal order equation on the squared variable without solving for any periods. Its top derivative coefficient is a nonzero multiple of
+\[
+ w^{n-2-h}\prod_{i=1}^{r}\left(w-\frac{(n-2i)^2}{i(n-i)}\right)
+\]
+by the leading-polynomial theorem in the companion note. There are no additional finite singularities away from zero. The same equation pulled back by $w=t^2$ with the multiplier $t$ works on the negative intervals as well by reflection. It need not be interpreted distributionally through $w=0$.
+
+## 10. Two further consequences
+
+**The norm in the odd case.** The quadratic relation in Section 8 has a topological normalization. For odd $n\ge5$ the intersection form of Section 7 gives
+\[
+ B(F_j,F_j)=2(-1)^{(n-3)/2}\left(1-(-1)^j\binom{n-1}j\right),
+ \qquad 1\le j\le n-2. \tag{7}
+\]
+Indeed $B(V_j,V_j)=2(-1)^{(n-3)/2}\binom nj$. At odd $j$ the right germ $F_{j-1}$ is fixed by $T_j$ and hence perpendicular to $V_j$. At even $j$ the left germ $F_j$ is fixed and perpendicular instead. Since $F_j-F_{j-1}=V_j$, the norm increases by the signed square of $V_j$ at odd indices and decreases by it at even indices. Summing from $F_0=0$ gives (7). In particular the physical quadrics are never isotropic. At five the central norm is ten, agreeing with the independent real-cycle computation in `five-sample-geometry.md`. The same norm applies after differentiation because the discarded subspace is radical.
+
+**The characteristic function.** The least order over $\mathbf C(z)$ for $\Phi(z)=E[e^{izT}]$ is exactly $n-1$. In fact this holds for the Fourier transform of any polynomial multiple of $f$ whose density retains all $n-1$ singularities. To see the lower bound, clear denominators and invert the Fourier transform. An order-$a$ equation in $z$ gives a nonzero equation in $t$ with polynomial coefficients of degrees at most $a$, since commuting derivatives past powers of $t$ only lowers those powers. Each $t_k$ has to be a root of its leading derivative coefficient, using the zero-extended distribution and analyticity at ordinary points. For the upper bound the undivided scalar equation $Q_{n+1}=0$ of the released notes has coefficients of degrees at most $n-1$ by the recursion, starting with $Q_3=ntf/3$ and increasing the maximal degree by at most one in each row. It holds on the whole line. Fourier transformation therefore gives order at most $n-1$. Polynomial multiplication before transformation is constant-coefficient differentiation afterwards, so all such transforms lie in the same rational differential span. For example every derivative of $\Phi$ has the same order, since multiplying by $t^j$ preserves the nonanalytic terms, including a one-sided power or logarithm at zero when present.
