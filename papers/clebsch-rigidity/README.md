@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
-[**Open the manuscript (PDF) →**](clebsch_rigidity.pdf) · [Computational companion (PDF)](clebsch_rigidity_computational_companion.pdf) · [Verification guide](verification/README.md) · [Visual companion (PDF)](visual_proof/guide.pdf)
+[**Open the manuscript (PDF) →**](clebsch_rigidity.pdf) · [Computational companion (PDF)](clebsch_rigidity_computational_companion.pdf) · [Verification guide](verification/README.md) · [Geometry from absence (PDF)](visual_proof/guide.pdf) · [Golden ratio proof (PDF)](visual_proof/golden-ratio/guide.pdf)
 
 ## Summary
 
@@ -22,7 +22,9 @@ uncovered locus is a nonsingular conic satisfies
 2*k* − 3 ≤ *q* ≤ (*k*(*k* − 1) + 3)/3, reducing each fixed-*k* existence
 problem to finitely many fields.
 
-## Visual companion
+## Visual companions
+
+### Geometry from absence
 
 Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
 
@@ -45,6 +47,24 @@ Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [pri
 [![Plate 8. Nearest-error supports recover matchings and hexagon combinatorics.](visual_proof/pages/page-9.png)](visual_proof/guide.pdf)
 
 [![Plate 9. Paired conic directions recover the signs of the conference operator.](visual_proof/pages/page-10.png)](visual_proof/guide.pdf)
+
+### Why Fifteen Lines Force the Golden Ratio
+
+The [second guide](visual_proof/golden-ratio/guide.pdf) follows the incidence argument in six plates. How do ten triple concurrences force a quadratic equation? The last two plates trace the consequence for decoder ambiguity and the conference matrix. Run `make -C visual_proof/golden-ratio check` to verify the PDF and images.
+
+[![Cover. Twelve missed directions constrain the six points that drew the chords.](visual_proof/golden-ratio/pages/page-1.png)](visual_proof/golden-ratio/guide.pdf)
+
+[![Plate 1. Syndromes outside the chords correspond to the hardest decoding errors.](visual_proof/golden-ratio/pages/page-2.png)](visual_proof/golden-ratio/guide.pdf)
+
+[![Plate 2. A triple concurrence changes how many points the fifteen chords cover.](visual_proof/golden-ratio/pages/page-3.png)](visual_proof/golden-ratio/guide.pdf)
+
+[![Plate 3. Twelve holes force ten triple concurrences.](visual_proof/golden-ratio/pages/page-4.png)](visual_proof/golden-ratio/guide.pdf)
+
+[![Plate 4. The five unused matchings force the golden quadratic in a projective normal form.](visual_proof/golden-ratio/pages/page-5.png)](visual_proof/golden-ratio/guide.pdf)
+
+[![Plate 5. Two matchings join to form a hexagon.](visual_proof/golden-ratio/pages/page-6.png)](visual_proof/golden-ratio/guide.pdf)
+
+[![Plate 6. A signed pentagon makes distinct rows of the conference matrix orthogonal.](visual_proof/golden-ratio/pages/page-7.png)](visual_proof/golden-ratio/guide.pdf)
 
 ## Verification and formal companion
 
