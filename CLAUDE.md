@@ -137,6 +137,14 @@ exact drawings, projections, schematics, imported results and estimates.
   A related source lives in
   `papers/conference-noise-metastability/visual_proof/noise_visual_proof.tex`.
 
+For a paper README with a visual companion, follow the embedding pattern in
+`papers/conference-noise-metastability/README.md`. Link the companion PDF in
+the opening navigation. After the lede, give a short Visual companion section
+with the scope, PDF link and all pages in order as relative PNG embeds with
+specific mathematical alt text. Regenerate the images from the same final
+PDF and verify links, order and correspondence. Keep drafts on the private
+card until the paper scope is approved.
+
 The repository specification remains usable without the local examples.
 Compile and inspect every plate in colour and grayscale, including links,
 metadata and numbering. Use a verified repository landing page. Flag a
