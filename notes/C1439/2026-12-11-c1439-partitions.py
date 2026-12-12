@@ -192,6 +192,11 @@ def generate():
     blocks=[96,1,2,4,8,16,128,256,512]
     proof=contradiction(blocks)
     check_dual(blocks,proof)
+    masks=[[reduce(xor,(n for m,j,n in proof if j==k and m>>i&1),0)
+            for k in range(10)] for i in range(10)]
+    assert all(masks[i][j]==masks[j][i] for i,j in pairs)
+    assert (sum(dot(masks[i][i],1<<(i-5)) for i in range(5,10))+
+            sum(dot(masks[i][j],rays[i]&rays[j]) for i,j in pairs))%2==1
     hashes=[]
     for p in partitions():
         q=p
@@ -203,7 +208,7 @@ def generate():
         verify_primal(q,w)
         hashes.append(digest([p,q,w]))
     assert len(hashes)==len(set(hashes))==750
-    return dict(schema=1,rays=Y,nine_blocks=blocks,dual_rows=proof,
+    return dict(schema=2,rays=Y,masks=masks,nine_blocks=blocks,dual_rows=proof,
                 eight_count=len(hashes),eight_witness_digest=digest(hashes))
 
 if __name__=='__main__':
