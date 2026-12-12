@@ -1,0 +1,184 @@
+{
+  "binary_sign_controls": [
+    {
+      "best_sign_ghz_wins": 23,
+      "random_controls_passed": 10,
+      "rank": 3,
+      "seed": 20261210,
+      "sum_over_8_signs": 140,
+      "symmetric_preserved_lines": 4,
+      "total_tuples": 64
+    },
+    {
+      "best_sign_ghz_wins": 71,
+      "random_controls_passed": 10,
+      "rank": 4,
+      "seed": 20261210,
+      "sum_over_8_signs": 428,
+      "symmetric_preserved_lines": 20,
+      "total_tuples": 256
+    },
+    {
+      "best_sign_ghz_wins": 233,
+      "random_controls_passed": 10,
+      "rank": 5,
+      "seed": 20261210,
+      "sum_over_8_signs": 1580,
+      "symmetric_preserved_lines": 100,
+      "total_tuples": 1024
+    },
+    {
+      "best_sign_ghz_wins": 719,
+      "random_controls_passed": 10,
+      "rank": 6,
+      "seed": 20261210,
+      "sum_over_8_signs": 5336,
+      "symmetric_preserved_lines": 381,
+      "total_tuples": 4096
+    }
+  ],
+  "exact_carry_optima": [
+    {
+      "best_wins": 3,
+      "p": 2,
+      "r": 1,
+      "strategies": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "tag_preserved": 3,
+      "tag_wins": 3,
+      "total_tuples": 4
+    },
+    {
+      "best_wins": 10,
+      "p": 2,
+      "r": 2,
+      "strategies": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ],
+      "tag_preserved": 10,
+      "tag_wins": 10,
+      "total_tuples": 16
+    },
+    {
+      "best_wins": 7,
+      "p": 3,
+      "r": 1,
+      "strategies": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ]
+        ]
+      ],
+      "tag_preserved": 7,
+      "tag_wins": 7,
+      "total_tuples": 9
+    }
+  ],
+  "schema": "c1444-verify-v1"
+}

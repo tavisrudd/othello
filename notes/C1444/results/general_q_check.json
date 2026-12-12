@@ -1,0 +1,182 @@
+{
+  "dimensions": [
+    {
+      "codim_C": 1,
+      "dim_C": 6,
+      "dim_C_plus_kappa": 7,
+      "dim_E": 7,
+      "lines": 7,
+      "points": 7,
+      "q": 2,
+      "r": 3,
+      "ring": "Z/4"
+    },
+    {
+      "codim_C": 40,
+      "dim_C": 30,
+      "dim_C_plus_kappa": 31,
+      "dim_E": 70,
+      "lines": 35,
+      "points": 15,
+      "q": 2,
+      "r": 4,
+      "ring": "Z/4"
+    },
+    {
+      "codim_C": 8,
+      "dim_C": 18,
+      "dim_C_plus_kappa": 19,
+      "dim_E": 26,
+      "lines": 13,
+      "points": 13,
+      "q": 3,
+      "r": 3,
+      "ring": "Z/9"
+    },
+    {
+      "codim_C": 415,
+      "dim_C": 105,
+      "dim_C_plus_kappa": 106,
+      "dim_E": 520,
+      "lines": 130,
+      "points": 40,
+      "q": 3,
+      "r": 4,
+      "ring": "Z/9"
+    },
+    {
+      "codim_C": 29,
+      "dim_C": 34,
+      "dim_C_plus_kappa": 35,
+      "dim_E": 63,
+      "lines": 21,
+      "points": 21,
+      "q": 4,
+      "r": 3,
+      "ring": "GR(4,2)=W_2(F_4)"
+    },
+    {
+      "codim_C": 70,
+      "dim_C": 54,
+      "dim_C_plus_kappa": 55,
+      "dim_E": 124,
+      "lines": 31,
+      "points": 31,
+      "q": 5,
+      "r": 3,
+      "ring": "Z/25"
+    }
+  ],
+  "exterior_cohomology_r4": [
+    {
+      "H1_ext_dim": 1,
+      "dim_C": 30,
+      "dim_E": 70,
+      "exterior_checks_rank": 39,
+      "full_dual_dim": 40,
+      "kappa_exterior_verified_planes": 15,
+      "ker_ext_dim": 31,
+      "q": 2,
+      "r": 4,
+      "ring": "Z/4"
+    },
+    {
+      "H1_ext_dim": 1,
+      "dim_C": 105,
+      "dim_E": 520,
+      "exterior_checks_rank": 414,
+      "full_dual_dim": 415,
+      "kappa_exterior_verified_planes": 40,
+      "ker_ext_dim": 106,
+      "q": 3,
+      "r": 4,
+      "ring": "Z/9"
+    },
+    {
+      "H1_ext_dim": 1,
+      "dim_C": 240,
+      "dim_E": 2142,
+      "exterior_checks_rank": 1901,
+      "full_dual_dim": 1902,
+      "kappa_exterior_verified_planes": 85,
+      "ker_ext_dim": 241,
+      "q": 4,
+      "r": 4,
+      "ring": "GR(4,2)=W_2(F_4)"
+    }
+  ],
+  "plane_min_weights": {
+    "pg23": {
+      "exterior_min_block_weight": 4,
+      "exterior_min_weight_codewords": 26,
+      "exterior_scalar_dim": 10,
+      "internal_dim": 18,
+      "internal_dual_dim": 8,
+      "internal_support_counts_by_weight": {
+        "1": 0,
+        "2": 0,
+        "3": 52,
+        "4": 13
+      },
+      "q": 3
+    },
+    "pg25": {
+      "internal_dim": 54,
+      "internal_dual_dim": 70,
+      "pgl_reduced_internal_counts": {
+        "1": {
+          "found": 0,
+          "tested_orbit_fixed": 1
+        },
+        "2": {
+          "found": 0,
+          "tested_orbit_fixed": 1
+        },
+        "3": {
+          "found": 0,
+          "tested_orbit_fixed": 29
+        },
+        "4": {
+          "found": 0,
+          "tested_orbit_fixed": 406
+        },
+        "5": {
+          "found": 4,
+          "tested_orbit_fixed": 3654
+        }
+      },
+      "q": 5
+    }
+  },
+  "schema": "c1444-general-q-v1",
+  "ternary_tower": {
+    "distance_witnesses": [
+      {
+        "d_min": 3,
+        "modulus": 81,
+        "precision_exp": 4,
+        "q": 3,
+        "r": 3,
+        "witness_changed_blocks": 3
+      },
+      {
+        "d_min": 12,
+        "modulus": 27,
+        "precision_exp": 3,
+        "q": 3,
+        "r": 4,
+        "witness_changed_blocks": 12
+      }
+    ],
+    "pg23_mod81_tower_decoder": {
+      "d_min": 3,
+      "modulus": 81,
+      "precision_exp": 4,
+      "q": 3,
+      "r": 3,
+      "seed": 20261211,
+      "threshold_2e_plus_s": 2,
+      "trials_passed": 10
+    }
+  }
+}

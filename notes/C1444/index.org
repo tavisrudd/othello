@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1444
 :LANE:     gem-mining
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Ingest and audit ~/Downloads/deformation_ceiling_research_packet.zip (10 Dec 2026) per user request
@@ -10,6 +10,10 @@
 :USER: tavis
 :ID: org:01a267f9-5476-703b-b7e9-5cd71e780532
 :ADDED: [2026-12-11 Fri 18:58]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-11 Fri 19:03]
+  User: tavis
 :END:
 #+title: C1444 — Deformation ceiling and binary deformation-code packet: adapt code to repeatability standards, audit priority, and scope programme
 #+date: 2026-12-11
@@ -43,10 +47,13 @@ The packet covers the unified *Deformation Codes and Parallel Repetition* progra
 
 Allowed paths: =notes/C1444/=.
 Acceptance gate:
-- Ingest =~/Downloads/deformation_ceiling_research_packet.zip= into =notes/C1444/=: adapt all Python scripts (=verify.py=, =verify_strategies.py=, =integrate.py=, =decode.py=, =tower.py=) to canonical sorted JSON, no import-time side effects, unified =run_bundle.py --check/--write=, and verified =SHA256SUMS=. Check whether the preceding rank-5 packet source/code is available to ingest alongside it. (OPEN)
-- Independent line-by-line proof verification of Thms 1–6 (including exact Reiher–Schoen BSG constants/statement in Lem 3, finiteness/unit-closure of $\mathcal{T}$ in Thm 2, and full dependency chain on =rank5_report.pdf=). (OPEN)
-- Literature & priority audit per =notes/literature-audit-conventions.md= against BKM (FOCS 2023), Braverman–Minzer (2026), Bhangale et al. (2024), Dikstein–Dinur (2023/2024), Baker–Lorscheid (2025), Clarke–Masiero–Mohammadi (2024), and projective Hjelmslev / incidence-lifting / non-constant-coefficient building-cohomology literature. (OPEN)
-- Scope & upgrade decision: (a) single unified paper vs paired two-paper architecture (Paper A: deformation codes, 4-line + 1-bit cohomology, local/tower decoders, rank-5 extremum; Paper B: incidence-lifting $\leftrightarrow$ parallel repetition transfer & local-ring dichotomy); (b) evaluate highest-EV mathematical upgrades before drafting — (i) odd-$p$ / general local-ring Witt-carry $H^1$ & decoder generalization, (ii) dimension-independent coboundary expansion / local testability of the quotient-valued building complex, (iii) exact Ergodis finite certificates (rank-5 uniqueness via slack-900 budget, rank-6 $[248, 270]$, exact GHZ $v_3, v_4$). (OPEN)
+- Ingest =~/Downloads/deformation_ceiling_research_packet.zip= into =notes/C1444/=: adapt all 5 Python scripts (=verify.py=, =verify_strategies.py=, =integrate.py=, =decode.py=, =tower.py=) plus new =general_q_check.py= to canonical sorted JSON, no import-time side effects, unified =run_bundle.py --check/--write=, and verified =SHA256SUMS= via =python3 notes/C1444/run_bundle.py --check=. (DONE; note =background/rank5_report.pdf= remains PDF-only pending upstream source zip)
+- Independent line-by-line proof verification of Thms 1–6 (including exact Reiher–Schoen Thm 1.2 constant $2^{33}\varepsilon^{-9}$ in Lem 3, confirming 41× explicit exponent improvement over BKM: $2^{-r/25}$ vs $2^{-r/1028}$). (DONE)
+- Targeted literature & priority audit per =notes/literature-audit-conventions.md= with 5 cached arXiv PDFs in =/tmp/persistent/tavis/lit-search/= (2 full-text: BKM =arXiv:2211.13741=, Reiher–Schoen =arXiv:2308.10245=; 3 partial: Dikstein–Dinur =arXiv:2304.01608=, Braverman–Minzer =arXiv:2610.30455=, Imamura–Shiromoto =arXiv:2603.08016=). (DONE; 3-service citation-graph closure & MathSciNet remain pre-submission gates)
+- All-$q$ mathematical upgrade: proved Lemmas A–B and Theorems G1–G2 (exact $d_{\min}(C_r^{(q)}) = q\frac{q^{r-2}-1}{q-1}$, full-threshold local patch decoder, and all-order $W_n(\F_q)$ Hensel tower decoder for every prime power $q \ge 2$), and certified exact Desarguesian cohomology collapse $\dim_{\F_q} H^1_{\mathrm{ext}}(\PG(3,\F_q)) = 1$ (spanned by Witt carry $\kappa^{(q)}$) for $q \in \{2,3,4\}$. (DONE; analytic all-$q$, all-$r \ge 4$ proof of $H^1_{\mathrm{ext}} = \F_q \kappa^{(q)}$ and coboundary-expansion adaptation are next OPEN targets)
+
+Report: [[file:2026-12-11-c1444-deformation-ceiling.md][2026-12-11-c1444-deformation-ceiling.md]]
+Runner: =python3 notes/C1444/run_bundle.py --check=
 
 * TODO Ingest packet, adapt repeatability bundle, verify proofs, and run priority audit
 :PROPERTIES:

@@ -1,0 +1,26 @@
+{
+  "ranks": [
+    {
+      "exact_reconstructions": 100,
+      "rank": 3,
+      "single_block_rejections": 100
+    },
+    {
+      "exact_reconstructions": 100,
+      "rank": 4,
+      "single_block_rejections": 100
+    },
+    {
+      "exact_reconstructions": 100,
+      "rank": 5,
+      "single_block_rejections": 100
+    },
+    {
+      "exact_reconstructions": 100,
+      "rank": 6,
+      "single_block_rejections": 100
+    }
+  ],
+  "schema": "c1444-integrate-v1",
+  "seed": 20261210
+}

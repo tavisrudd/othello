@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "d_min": 2,
+      "distance_witnesses_passed": 8,
+      "full_reconstructions_passed": 8,
+      "modulus": 32,
+      "precision_exp": 5,
+      "rank": 3
+    },
+    {
+      "d_min": 6,
+      "distance_witnesses_passed": 6,
+      "full_reconstructions_passed": 6,
+      "modulus": 16,
+      "precision_exp": 4,
+      "rank": 4
+    },
+    {
+      "d_min": 14,
+      "distance_witnesses_passed": 2,
+      "full_reconstructions_passed": 2,
+      "modulus": 8,
+      "precision_exp": 3,
+      "rank": 5
+    }
+  ],
+  "schema": "c1444-tower-v1",
+  "seed": 20261210,
+  "total_full_reconstructions": 16
+}
