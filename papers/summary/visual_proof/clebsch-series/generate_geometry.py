@@ -70,5 +70,4 @@ ax.add_collection(PolyCollection(projected[faces[order]],facecolors=colors[order
 ax.set_aspect('equal');ax.autoscale_view();ax.axis('off')
 fig.subplots_adjust(left=0,right=1,bottom=0,top=1)
 fig.savefig(root/'clebsch-surface.pdf',bbox_inches='tight',pad_inches=.03)
-fig.savefig('/tmp/surface-preview.png',dpi=130,bbox_inches='tight',pad_inches=.03)
 plt.close(fig)

@@ -30,7 +30,7 @@ check update:
 		mkdir -p pages; \
 		cp "$$work/guide.pdf" guide.pdf; \
 		for page in $(PAGE_FILES); do cp "$$work/pages/$$page" "pages/$$page"; done; \
-		for file in pages/*; do test -e "$$work/$$file" || rm -f "$$file"; done; \
+		diff -qr pages "$$work/pages"; \
 	else \
 		cmp guide.pdf "$$work/guide.pdf"; \
 		diff -qr pages "$$work/pages"; \
