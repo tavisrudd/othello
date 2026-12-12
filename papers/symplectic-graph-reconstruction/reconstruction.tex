@@ -7,13 +7,18 @@ symplectic pairing is nonzero. The result has 120 vertices, each with
 The same counts come out, down to the two possible numbers of common
 neighbours. Can one tell which ring was used?
 
+The graph remembers fifteen affine spaces of eight vertices each.
+What distinguishes the rings is how the spaces fit together.
+Corollary~\ref{cor:rings} gives the answer by a short calculation with
+the carry in addition.
+
 Bhowmik and Goryainov report a computational distinction in this example
 \cite[Introduction, Examples 1 and 2]{BG}. Kabanov finds small ring examples
 inside a construction with affine designs and asks whether the construction
 includes all of them \cite[\S\S5 and 7]{K}. We give the matchings explicitly
 for every ring in \cite{BG}. They also give a uniform answer to the partition
 problem in \cite[\S4, Problem 1]{BG}. We use the indicated preprint versions
-for both questions. The two rings above remain distinguishable over every
+for both questions. The two ring constructions remain distinguishable over every
 finite residue field and in every symplectic rank at least two.
 
 The converse question takes us beyond rings. If we scramble the directions
@@ -41,13 +46,18 @@ In each row choose \emph{any} bijection $\phi_x$ from $\mathbf P(x^\perp)$ to th
 of its parallel classes, viewed as projective points in the dual translation space of $F_x$.
 For each $x\perp t$ match the blocks of $\phi_x(t)$ bijectively to those of $\phi_t(x)$,
 inversely in reverse order, identically on the diagonal. Call a pair related by $D$ when its
-residues are orthogonal and its blocks are matched. Thus $D$ is reflexive. To form Kabanov's
-matrix, number the directions separately in each fibre from $1$ to $N_{d-1}$. In row $x$,
-column $t$, enter the number of $\phi_x(t)$ when $x\perp t$ and zero otherwise. Only the
-support must be symmetric. The affine dimension called $d$ in \cite[\S5]{K} is $2e-1$, with
-$e=n$, hence one less than our $d$. Construction 1 of \cite{K} gives $Y$ by using unmatched
-blocks on the support of $A$. Each diagonal block is nonzero. Construction 2 fills the
-unsupported blocks and gives $X$, the complement of $D$.
+residues are orthogonal and its blocks are matched. Thus $D$ is reflexive.
+The simple graph $X$ joins exactly the pairs outside $D$.
+The graph $Y$ keeps just the edges of $X$ over orthogonal residues.
+In particular both use unmatched pairs within each fibre.
+
+To use Kabanov's matrix notation, number the directions separately in
+each fibre from $1$ to $N_{d-1}$. In row $x$, column $t$, enter the number
+of $\phi_x(t)$ when $x\perp t$ and zero otherwise. Only the support must
+be symmetric. The affine dimension called $d$ in \cite[\S5]{K} is
+$2e-1$ with $e=n$, one less than our $d$. Construction 1 of \cite{K}
+gives $Y$ by using unmatched blocks on the support of $A$. Construction 2
+fills the unsupported blocks and gives $X$.
 
 The diagonal matters here. A convention with zero diagonal blocks, as in
 the auxiliary construction in \cite[\S2.5]{IK}, would lose one direction
@@ -56,7 +66,10 @@ specify which of $X,Y$ we are considering.
 
 For a set $S$ of vertices let $S^D$ be the vertices related by $D$ to
 every member of $S$. We will recover the residues and $D$ from the graph.
-Here is the test that uses them.
+The test asks when coordinates turn every
+matching into a translation of levels, with the shifts satisfying a
+linearity condition on each totally isotropic line. We give the precise
+coordinate rule in \S\ref{sec:pairs}.
 
 \begin{theorem}[Recognition and classification]\label{thm:recognition}
 Let $n\ge3$. A gluing admits the embedded pair-function presentation
@@ -116,7 +129,7 @@ For each residue $t$ the tests from all fibres recover every affine hyperplane
 as a subset of $F_t$. Thus the ordinary affine geometry required here can
 itself be checked from these sets.
 
-\subsection{Pair functions and the ring construction}
+\subsection{Pair functions and the ring construction}\label{sec:pairs}
 
 \begin{definition}\label{def:embedded}
 A \emph{pair function} $f$ on orthogonal vector pairs is antisymmetric,
@@ -137,16 +150,16 @@ Define the reflexive symmetric relation
  \quad\Longleftrightarrow\quad
  x\perp y\quad\text{and}\quad f(x,y)+\omega(a,y)+\omega(x,b)=0.
 \]
-The independent choices of representatives cancel. The simple graph $X_f$ is the complement
-of this relation and $Y_f$ restricts $X_f$ to pairs with $x\perp y$. Include tests inside one
-fibre. Omitting them would erase one hyperplane direction.
-
-Set $F_x=V/kx$ and choose a representative for each projective point. Label $\phi_x(t)$ by
+These choices of representatives cancel in the equation. We call the
+resulting graphs $X_f,Y_f$. For the chosen representatives, label $\phi_x(t)$ by
 the functional $a\mapsto\omega(t,a)$. Match its level $u$ to level $u-f(x,t)$ of $\phi_t(x)$.
 The reverse rule is its inverse and the diagonal is the identity. This realizes $D_f$ in the
 construction above.
-For a finite commutative ring with identity and precisely three ideals as
-in \cite{BG}, the unique proper nonzero ideal is the radical. Its square is zero by
+
+For a finite commutative ring with identity and precisely three ideals
+as in \cite{BG}, take primitive vectors (at least one unit coordinate)
+modulo multiplication by units. For $X$ require a nonzero pairing, and
+for $Y$ require a nonzero pairing in the radical. In such a ring the unique proper nonzero ideal is the radical. Its square is zero by
 Nakayama's lemma, and each of its nonzero elements generates it. With residue field $k$,
 choose a generator $r$ of the radical and one lift $u_x$ of each representative. All
 vertices over $x$ are $[u_x+r\widetilde a]$ for $a\in V/kx$ as we verify below. For $x\perp
@@ -189,12 +202,14 @@ square-zero with generator $p$. We apply brackets coordinatewise to vectors.
 Let $\widehat\omega$ be the same standard alternating form over this ring.
 For $k[\epsilon]/\epsilon^2$ write a vertex as $[x+\epsilon a]$. For $W_2(k)$ write it as
 $\langle [x]+p\widetilde a\rangle$ with inner brackets denoting Teichmüller lifts. The
-residual unit ambiguity is precisely the height quotient and simultaneous scaling. Expanding
-the pairing shows that the nonzero and nonzero-radical adjacency conditions of \cite{BG} give
-$X_f,Y_f$ with $f=0$ and $f=f_{\rm Sp}$ respectively, where
+residual unit ambiguity is precisely the height quotient and simultaneous
+scaling. Put
 \[
  f_{\rm Sp}(x,y)=\partial\widehat\omega([x],[y])\qquad(x\perp y).
-\] In particular the mixed-characteristic model exists also for nonprime $q$.
+\]
+With the indicated lifts the dual numbers give $(X_0,Y_0)$, since pairing
+the constant lifts of orthogonal vectors gives zero. The Witt ring gives
+$(X_{f_{\rm Sp}},Y_{f_{\rm Sp}})$, also for nonprime $q$.
 
 \subsection{Which changes of coordinates are invisible?}
 For an invertible semilinear $g$ with

@@ -1,12 +1,14 @@
 \section{Separating and counting the graphs}\label{sec:classes}
 
 \subsection{The two rings}
-\begin{corollary}
+\begin{corollary}\label{cor:rings}
 For every $n\ge2$, in each of the two constructions the graphs over
 $k[\epsilon]/(\epsilon^2)$ and $W_2(k)$ are nonisomorphic.
 \end{corollary}
 \begin{proof}
-By Theorem~\ref{thm:iso} it suffices to show $f_{\rm Sp}\notin B$.
+The common-neighbour counts agree. Theorem~\ref{thm:iso} asks whether
+changing the origin in every fibre can absorb the digit of the pairing.
+To rule this out it suffices to show $f_{\rm Sp}\notin B$.
 Suppose $f_{\rm Sp}=\Phi_h$. For independent $x,y$ put
 $L=\langle x,y\rangle$, with no orthogonality assumption on $x,y$.
 For every $t\in L^\perp$, take the equation at $(t,x+y)$ and subtract
@@ -16,7 +18,8 @@ the equations at $(t,x)$ and $(t,y)$. Bilinearity over $W_2(k)$ gives
  =\omega\big(t,h(x+y)-h(x)-h(y)\big).
 \]
 Thus modulo $L$ the negative carry is the defect of $h$ on every line.
-This contradicts Theorem~\ref{thm:projective} in dimension $d\ge4$.
+Lemma~\ref{lem:carry-nonzero} rules this out already in three coordinates.
+Its proof uses only the height calculation just before it.
 \end{proof}
 
 \subsection{The extra parameter in characteristic two}
@@ -30,8 +33,7 @@ $A((a,b),(c,e))=a\cdot e$ in the two coordinate halves.
 Here is the algebraic input to the classification.
 
 \begin{theorem}\label{thm:embedded}
-For $n\ge3$ the height map $\Phi:h\mapsto\Phi_h$ has kernel of
-dimension $n(2n+1)$, and
+For $n\ge3$ we have
 \[
  Z_{\rm emb}=
  \begin{cases}
@@ -39,6 +41,7 @@ dimension $n(2n+1)$, and
  B\oplus k f_{\rm Sp}\oplus k R & (p=2).
  \end{cases}
 \]
+The height map $\Phi:h\mapsto\Phi_h$ has kernel of dimension $n(2n+1)$.
 In characteristic two the class of $R$ modulo $B$ is independent of
 $Q,A$. For the quadratic form
 $\widehat Q=\sum_{i=1}^n X_i X_{i+n}+Z^2$ over $W_2(k)$ the digit

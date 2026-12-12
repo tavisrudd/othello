@@ -12,7 +12,9 @@ The graph remembers a partition into fifteen affine spaces. Between two spaces o
 
 Start with ordinary affine fibres on the symplectic design. Assign the directions and match their levels arbitrarily. In rank at least three, one count detects when coordinates can be chosen so that the matchings become translations satisfying a linearity condition on isotropic lines.
 
-For either adjacency rule, the graphs passing the test have exactly two isomorphism types in odd characteristic. In characteristic two there is an extra parameter. Over the binary field there are four types. A separate example reveals a limit of the test. Checking only matched pairs can miss a graph with **six** double perpendiculars for matched pairs and **four** for unmatched pairs over the same two points.
+For either adjacency rule, the graphs passing the test have exactly two isomorphism types in odd characteristic. In characteristic two there is one split type and a projective line of further types modulo field automorphisms. Over the binary field this gives four types.
+
+When the field has more than two elements we can restrict the test to matched pairs. Over the binary field a separate example explains the restriction. Checking only matched pairs can miss a graph with **six** double perpendiculars for matched pairs and **four** for unmatched pairs over the same two points.
 
 Sections 1–3 give the construction, recognition proof and classification. Sections 4–6 prove the algebraic results used to count the types.
 

@@ -171,7 +171,7 @@ of Theorem~\ref{thm:projective}.
 A word assigns to each line $L$ a homogeneous map $L\to V/L$ of
 degree one, taken modulo linear maps. Its defect at a basis $x,y$ of
 $L$ is the difference $\Delta_{x,y}$ of any representative. For the
-word $D_f$, choose a basis $x,y$ on each $L$ and define the
+word $w_f$, choose a basis $x,y$ on each $L$ and define the
 representative $m_L$ by
 \[
  \omega(t,m_L(ax+by))=f(t,ax+by)-a f(t,x)-b f(t,y)
@@ -182,7 +182,7 @@ uniqueness gives homogeneity in $ax+by$. A change of basis changes
 only the linear interpolant, so the class of $m_L$ is well defined.
 In particular, for every basis $u,v$ of $L$,
 \begin{equation}\label{emb:word}
- \omega(t,D_f(u,v))=G^f_{u,v}(t)\qquad(t\in L^\perp).
+ \omega(t,w_f(u,v))=G^f_{u,v}(t)\qquad(t\in L^\perp).
 \end{equation}
 These defects determine the word, since a homogeneous map with zero
 defects is additive also on dependent pairs and hence linear.
@@ -192,12 +192,12 @@ $w\mapsto h(w)\bmod L$, extended by zero at $0$. The carry word
 $\kappa$ has defect $\partial([u]+[v]-[u+v])\bmod L$. Thus
 \eqref{emb:height-defect} and \eqref{emb:carry-defect} give
 \begin{equation}\label{emb:images}
- D_{\Phi_h}=\delta h,\qquad D_{f_{\rm Sp}}=-\kappa .
+ w_{\Phi_h}=\delta h,\qquad w_{f_{\rm Sp}}=-\kappa .
 \end{equation}
 
 \begin{lemma}\label{emb:exterior}
 For $f\in Z_{\rm all}$ there are a height $h$ and a unique $a\in k$
-such that $D_f=\delta h+a\kappa$.
+such that $w_f=\delta h+a\kappa$.
 \end{lemma}
 
 \begin{proof}
@@ -217,7 +217,7 @@ $C_d\oplus k\kappa$, where $C_d=\im\delta$. Here $d=2n\geq6$.
 \subsection{Pair functions with zero word}
 
 \begin{lemma}\label{emb:alternating}
-The functions $f\in Z_{\rm all}$ with $D_f=0$ are precisely the
+The functions $f\in Z_{\rm all}$ with $w_f=0$ are precisely the
 restrictions of alternating bilinear forms on $V$ to orthogonal pairs.
 They all belong to $B$.
 \end{lemma}
@@ -283,7 +283,7 @@ allowing these diagonals adds $d+1$ dimensions even over $\F_2$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:embedded}]
 For $f\in Z_{\rm all}$ use Lemma~\ref{emb:exterior} to write
-$D_f=\delta h+a\kappa$. By \eqref{emb:images} the function
+$w_f=\delta h+a\kappa$. By \eqref{emb:images} the function
 $f-\Phi_h+a f_{\rm Sp}$ has zero word, so it lies in $B$ by
 Lemma~\ref{emb:alternating}. Conversely, if $a f_{\rm Sp}\in B$,
 then $-a\kappa\in C_d$ by \eqref{emb:images}, forcing $a=0$ by

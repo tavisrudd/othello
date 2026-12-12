@@ -1,6 +1,15 @@
 \section{Projective words and exterior checks}
 \label{sec:projective}
 
+A word records how a projective line lifts, up to a linear change
+on that line. The ring models belong to the classical geometry of
+Hjelmslev spaces. For the higher-rank coordinatization theorem see
+L\"uck \cite[(3.14) and Satz~4]{Luck}. We give an elementary argument
+with the point and line coordinates fixed. In the plane it will extract
+a scalar from powers of translations. For the classical restrictions on
+translation groups of uniform Hjelmslev planes see
+Drake \cite[Theorem~2.6]{Drake}.
+
 \subsection{Line defects and the carry}
 
 Let $k=\F_q$ have characteristic $p$, and let $V$ be an $r$-dimensional
@@ -151,6 +160,24 @@ equal, so the remaining height is zero. Finally, an endomorphism
 inducing zero height preserves each coordinate point and each point
 $\langle e_i+e_j\rangle$. It is diagonal by the first condition and
 scalar by the second.
+\end{proof}
+
+\begin{lemma}\label{lem:carry-nonzero}
+For $r\ge3$ the carry word $\kappa$ does not belong to $C_r$.
+\end{lemma}
+
+\begin{proof}
+Project to a
+coordinate three-space along its coordinate complement. This sends
+coboundaries to coboundaries and $\kappa$ to $\kappa_3$. If
+$\kappa_3=\delta h$, the height defect vanishes on pairs with disjoint
+coordinate supports by \eqref{eq:projective-carry}. The proof of
+Lemma~\ref{lem:heightkernel} only uses such pairs, so $h$ comes from a
+linear map. But on $x=e_1+e_3$, $y=e_2+te_3$, the carry is the digit of
+$[1]+[t]-[1+t]$ times $e_3$ modulo $\langle x,y\rangle$, which misses
+$e_3$. That digit is nonzero for some $t\in\F_p$, since summing
+$[1]+[t]-[1+t]$ over $t\in\F_p$ gives $p[1]\ne0$. This contradicts
+$\delta h=0$.
 \end{proof}
 
 \subsection{Scalar integration and the hyperplane step}
@@ -335,14 +362,5 @@ $\ker(\mathrm{ext}_4)=C_4+k\kappa$.
 
 For $r>4$, projection to a hyperplane preserves the exterior checks.
 Induction and Proposition~\ref{prop:projective-hyperplane} then give
-$\ker(\mathrm{ext}_r)=C_r+k\kappa$. To see directness, project to a
-coordinate three-space along its coordinate complement. This sends
-coboundaries to coboundaries and $\kappa$ to $\kappa_3$. If
-$\kappa_3=\delta h$, the height defect vanishes on pairs with disjoint
-coordinate supports by \eqref{eq:projective-carry}. The proof of
-Lemma~\ref{lem:heightkernel} only uses such pairs, so $h$ comes from a
-linear map. But on $x=e_1+e_3$, $y=e_2+te_3$, the carry is the digit of
-$[1]+[t]-[1+t]$ times $e_3$ modulo $\langle x,y\rangle$, which misses
-$e_3$. That digit is nonzero for some $t\in\F_p$, since summing
-$[1]+[t]-[1+t]$ over $t\in\F_p$ gives $p[1]\ne0$. This contradicts
-$\delta h=0$ and completes the proof of Theorem~\ref{thm:projective}.
+$\ker(\mathrm{ext}_r)=C_r+k\kappa$. Directness follows from
+Lemma~\ref{lem:carry-nonzero}. This proves Theorem~\ref{thm:projective}.
