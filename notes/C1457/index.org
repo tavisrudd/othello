@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1457
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Private C1456 continuation. Compare multi-parameter mass monodromy with the ambient line bundles on the complete-intersection mirror, using the real cut and threshold.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a269aa-56fb-7220-94a9-08518b972da3
+:ADDED: [2026-12-12 Sat 02:51]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 02:51]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1457 — Compute the sunset vanishing sphere orbit and its integral pairing
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a269aa-56fb-7220-94a9-0850ce6e56a2
+:ADDED: [2026-12-12 Sat 02:51]
+:END:
+
+Compute the sunset vanishing sphere orbit and its integral pairing
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a269aa-56fb-7220-94a9-084f0ecae903
+:ADDED: [2026-12-12 Sat 02:51]
+:END:
+
+Private C1456 continuation under notes/C1457/ only. Prove or delimit the integral intersection formula for coordinate translates, the rank on fixed positive rays including repeated masses, and its mirror interpretation. Separate the orbit lattice from its saturation. Require independent review and bounded source checks. No release.
+
+* TODO Compute the sunset vanishing sphere orbit and its integral pairing
+:PROPERTIES:
+:ID: org:01a269aa-56fb-7220-94a9-084ecc6b5c04
+:ADDED: [2026-12-12 Sat 02:51]
+:END:
+
+1. Use the positive cut, its Mellin transform and monodromy at one Morse threshold to determine every pairing between mass translates of the vanishing sphere.
+2. Compare with Euler pairings on the complete intersection of two multidegree-one divisors. Test whether the orbit spans exactly the fixed-ray summand and track every possible saturation issue. Stop at explicit theorems or precise obstructions.
