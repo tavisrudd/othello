@@ -443,6 +443,17 @@ This agrees with the self-contained ring classification in the coordinatization 
 
 **Framing.** Theorem C is literally "Lück + length-2 ring classification, linearized". That confirms §6.8's priority verdict. The paper should state the collapse as a corollary of Lück's coordinatization, with the rigidity step as our contribution.
 
+### 6.10 Lemma P for every $q$ by an elementary proof, and what follows (2026-12-12)
+
+The full proof is in `2026-12-12-lemma-p-elementary-proof.md`. It was drafted by a Fable sub-agent from the main session's sketch, and the main session spot-checked Lemmas 4, 6, 8, 12 and 14. It uses no Lück, no Cronheim and no $H^2$ input.
+
+- **Lemma P holds for every $q$, in a stronger form.** Invariance under the line stabiliser $B_0 \cong \mathrm{AGL}_2(q)$ alone forces $w \in C + \F_q\kappa$. The engine is a lifted translation group $\tilde T$, an abelian extension of $\F_q^2$ by $\F_q^2$. Its $p$-th power map is $t_w\cdot\mathrm{id}$, with $t_w$ linear in $w$, $t_{\kappa} = 1$ and $t_C = 0$. When $t_w = 0$, a split section integrates $w$. The case $q = 2$ is a direct count.
+- **Theorem C now has a proof without Lück.** Lemma P with Theorems B and H gives $\ker(\mathrm{ext}_r) = C_r \oplus \F_q\kappa$ for every $q$ and every $r \ge 4$. Lemma 14 gives $\kappa \notin C$. The §6.9 proof via Lück stays as the conceptual explanation.
+- **A cohomology corollary (novelty unchecked).** By §6.7, $(E/C)^G \cong H^1(G,C) \cong H^2(G,K)$ whenever four conditions hold: $E^G = 0$, $H^1(G,E) = 0$, $H^1(G,\mathrm{Pts}) = 0$ and $H^2(G,\mathrm{Pts}) = 0$. Here $K = \mathfrak{gl}_3/\F_q$. The central-torus weight argument of Step 2 also covers $H^2(G_x,N)$: a nonzero term needs a sum of two or three powers of $p$ to be $\equiv 0 \bmod q-1$, which happens only for $q \in \{2,3,4,8\}$. Hence:
+  $$\dim_{\F_q} H^2(\GL_3(\F_q),\ \mathfrak{gl}_3/\F_q) = 1 \quad \text{for every } q \notin \{2,3,4,8\},$$
+  and the dimension is at least $1$ for $q = 8$. For $p > 3$ this agrees with the UGA VIGRE Algebra Group's Theorem 1.2.5. For $p = 2, 3$ that paper excludes these primes, so the statement may be new. A bounded literature check is needed first (Bell 1978, Dempwolff 1973). The weight argument for $H^2(G_x,N)$ should also be written out in full before any claim.
+- **The open item is an independent check of the elementary proof.** The steps most worth checking are Lemma 9 (centres and the homology commutator), Lemma 10 (linearity), and the normal-form step in Lemma 12.
+
 **Source.** D. Keppens, *On the history of ring geometry (with a thematical overview of literature)*, arXiv:2003.02881v1. Cache key `arXiv:2003.02881`, SHA-256 `235e04a4b3f1…`. Read depth: partial, namely the §§ on Hjelmslev planes (Cronheim, Artmann), spaces over local rings (Lück, Machala) and embeddings, plus the bibliography entries [A17], [E13] and [J34].
 
 **Replay.** `uv run --no-project --with python-flint==0.9.0 python notes/C1444/run_bundle.py --check`. The `--check` run regenerates every certificate, including `results/collapse_allq.json`. FLINT (LGPL) is used because Ergodis exposes no general dense $\F_q$ rank or nullspace kernel.
