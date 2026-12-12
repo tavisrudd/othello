@@ -1,177 +1,166 @@
 # Portfolio results summary snapshot
 
-**Snapshot dated 2026-09-17, with cubic-threefold and preprint updates through 2026-12-07.**
+**2026-12-12 · 45 manuscripts, including companions**
 
-A self-contained summary of the major results of an ongoing programme in
-finite geometry, coding theory, combinatorial game theory, and algebraic and
-arithmetic geometry. It is written
-to be read on its own: every statement below is given with the hypotheses it
-needs, and no external file is required to follow it.
+This snapshot updates the December 7 results baseline (`dc8fdef39`, committed
+December 8). A public deposit can be a working draft. Mathematical hypotheses
+and evidence limits apply at the claim level. The December refresh covers the
+catalogue and the specific corrections recorded here. The historical sections
+retain earlier proof detail, scope boundaries, and research checkpoints.
 
-Each section names the manuscript the results are destined for, or says that
-they are not currently assigned to one. Where relevant, the summary identifies
-the role of human proofs, Lean 4 verification, and exhaustive finite checks.
-Several manuscripts are publicly available as Zenodo
-preprints. The current catalogue of 34 manuscripts, including companions,
-records the preprint DOIs and original posting dates where available. See
-`papers/summary/README.md` and `papers/summary/ABSTRACTS.md`.
+[Changes since December 7](#changes-since-december-7) ·
+[Algebraic geometry](#algebraic-geometry-and-hodge-theory) ·
+[Arithmetic and periods](#arithmetic-geometry-and-periods) ·
+[Clebsch and conference matrices](#clebsch-and-conference-matrices) ·
+[Finite geometry](#finite-geometry-and-reedsolomon-codes) ·
+[Quantum and recovery](#quantum-information-and-linear-recovery) ·
+[Historical detail](#historical-detail)
 
-**Update, 2026-09-05–06.** The arcs manuscript is now titled *Secant defects
-with prescribed holes: arcs, caps, and matching designs*. Its completed cap
-section proves a secant-local coverage inequality, a `PG(3,q)` corollary, and
-the plane-fan bounds \(\Lambda(A)\ge 2T_\ell+2T_\ell^2/(k-2)\) and
-\(\Lambda(A)\ge r(x)^2-1\). The manuscript build is warning-free and
-reproducible. A separate, literature-checked skeleton manuscript records
-secant--hyperplane defects of complete caps; its exact scan finds only five
-one-step exclusions over its stated finite domain, so it makes no broader
-asymptotic claim.
+[Portfolio catalogue](../papers/summary/README.md) ·
+[Abstracts](../papers/summary/ABSTRACTS.md) ·
+[Common threads](../papers/summary/THREADS.md) ·
+[Verification guide](../papers/summary/VERIFICATION.md)
 
-The optimisation programme also acquired two sharply delimited results. For
-finite structural causal models, the contextual lowering and an unmaterialized
-compositional reduction are exact, but flat-carrier compilation has no measured
-economic advantage: the best repaired like-for-like result is `6.8x`, and the
-amortized arm loses throughout its tested range. For explicit linear leakage
-protocols, a new exact analyser returns labelled recovery and leakage costs
-with coefficient witnesses, verifies freshness assumptions, and benchmarks 54
-of 75 published linear gadgets with no disagreement; the remaining 21 cases
-are explicitly budget-limited.
+## Changes since December 7
 
-**Update, 2026-09-07–12.** *Two-Variable Rationalization and Sharp
-Stabilization of Cubic Threefolds* now gives exact stabilization level two for
-every smooth member of its displayed three-parameter cubic family, and
-separates the first stabilizations of a positive-density arithmetic pencil
-family. Its finite-index and rank-four Cox-descent refinements are stated with
-their descent hypotheses and limitations. Ergodis now has a typed finite
-weighted-rule contract with source-bound least-fixpoint certificates. A Lean
-oracle turns an independently checked external certificate into a kernel-checked
-least-fixedness proof for the caller's supplied formal program; the retained
-four-node min-plus example reaches distances \([0,3,2,6]\) after four rounds.
-This certifies finite ground replay, not the Rust compiler or arbitrary external
-programs.
+The README and abstracts now have 45 matching entries. The baseline README
+had 26 manuscript rows. The 19 catalogue additions include previously
+deposited work.
 
-**Update, 2026-09-13.** Ergodis's recursive rules path now has a demand-driven,
-semi-naive evaluator for its admitted positive two-atom Boolean programs, so it
-no longer materializes the full product space before evaluation. It agrees exactly
-with the grounded evaluator on the retained fixtures and 3,000 generated programs,
-and with both compiled and interpreted Soufflé on 52 deterministic closure and
-same-generation cases. In the whole-process comparison it reaches 0.11 times the
-compiled Soufflé wall time on sparse closure at `N=4096`, and 0.20 times on dense
-closure at `N=1024`; the corresponding Ergodis peaks are 427 MB versus 282 MB and
-84 MB versus 31 MB, so the result is a bounded workload comparison rather than a
-general Datalog-engine claim.
+- `sunset-order` treats the two-dimensional pencil with unit propagator
+  powers and at least two positive masses. The closed order \(d\) depends
+  only on multiplicities. For distinct masses it is
+  \(2^n-\binom{n+1}{\lfloor(n+1)/2\rfloor}\), including collisions of signed
+  mass sums. The uncut integral over \(\mathbb C(s)\) has least homogeneous
+  order \(d+1\), and least order \(d\) with polynomial forcing. Joint
+  independence through derivative order \(d-1\) for each integral assumes
+  different mass multisets, each with distinct subset sums.
+- `skewness-distribution` gives sharp scalar orders on intervals between
+  critical values and sharp even-moment recurrence bounds. At six samples
+  one real hypergeometric integral gives the density, and K3 periods explain
+  the congruence defects at 2 and 5. At seven samples the integral monodromy
+  is thin and its matrix congruence closure has index 480 and exact level
+  30. Odd-order quotients separate elements of determinant-one monodromy
+  and miss an involution in its integral congruence closure. `skewness-k3`
+  separately evaluates the six-sample density at zero, approximately
+  \(0.68910\), with a certified interval fixing the scale of the period
+  comparison.
+- `cubic-theta-notes` gives provisional theta-jet reconstruction arguments
+  for nodal and cuspidal cubics. With labelled elliptic tails and a general
+  smooth plane quartic, the two-tail calculation gives 56 marked branches.
+  The two contacts of a given bitangent give the same limiting cubic.
+- `chordal-conference-reconstruction` recovers the six points, the group,
+  and the pencil from the conference cubic or the pair of chordal cubics.
+  Choosing one chordal member is a residual \(C_2\) marking. The singular
+  fibre inventory in characteristic zero uses a Gröbner-basis computation.
+  `icosahedral-cubic-pencil` gives the equivariant Pfaffian presentations
+  and identifies their three-element torsor on smooth characteristic-zero
+  fibres with the Galois module of a three-isogeny kernel over \(X_0(3)\).
+- `conference-noise-metastability` gives finite-dimensional convergence of
+  the occupied states, from stationarity or stationarity localized near a
+  selected state, on the \(\varepsilon^{-3/2}\) timescale. Thirty
+  minimum-energy arcs connect six binary states. The general flat-torus
+  theorem assumes straight arcs, nondegenerate quartic junctions, and a
+  common number \(d>2\) of soft directions, giving timescale
+  \(\varepsilon^{-(d+2)/4}\).
+- `sym5-griffiths-all-depth` removes the restriction to depths divisible
+  by three for 176c2 under its companion hypotheses. The fixed-space degree
+  theorem in `optimal-selmer-fields` is unconditional for full signed
+  permutation representations. Its application to Selmer ranks assumes
+  the tower's detector and Galois-image hypotheses.
+- `secant_hyperplane_defects` records five exclusions at the counting bound
+  in the specified dimensions and fields. `m0n-forgetful-rigidity` gives a
+  separate recognition theorem for ordered moduli configurations, with its
+  own field thresholds and certified small-field cases.
 
-The certificate boundary now includes round-independent support witnesses and
-ranked relation certificates, a carrier-generic convergence theorem, and an exact
-Boolean-to-min-plus lift. A direct-addressed checker plus a membership bitmap
-reduces checking time by 1.3--1.7x for the large sparse trace cases and 1.15--1.3x
-for ranked certificates; dense relations see no material gain. Certificate-format
-measurements identify rank-run round blocks as the useful next binary encoding:
-0.250--1.064 bytes per derived tuple against 5 bytes for the packed baseline and
-11.50 bytes for the current JSON at the largest measured row. The encoding is not
-yet part of the core wire format. Native and WASM conformance, manifest generation,
-and the public documentation/export guards are green; no public release has been
-made.
+## Manuscript catalogue
 
-**Update, 2026-09-16–17.** Ergodis's demand evaluator now chooses between direct and sparse
-addressing for its join index and membership test by a measured preparation-time policy, while
-preserving exact output and zero-allocation derivation. An independent audit re-derived 1,394 A/B
-values and found no code defect. A follow-on workspace change reserves address space from the
-caller's row bound and commits memory from derived rows: peak resident set falls by 3.1--29.6x
-on six memory cohorts, and the derivation loop is 1.6--1.8% cheaper in instructions. On the
-`blocks` closure at `N=4096`, the whole-process ratio against compiled Soufflé moves from 3.244 to
-0.852 at the default row bound, with peak resident set from 527 MB to 18 MB and preparation from
-123.2 ms to 14.8 ms. These are bounded comparisons for the admitted positive two-atom Boolean
-rule language and tested workloads; C1198's result is gated but not yet independently audited.
+All 45 entries have public Zenodo deposits. **Working** marks public notes
+or drafts so described in the catalogue. **Added** marks a catalogue addition
+since the baseline. **DOI** gives the concept DOI, the date links to the first
+deposit, and a version label gives a specific December 12 deposit. The two
+companions of `cubic-stabilization-m1` share the parent DOI.
 
-**How to read the length.** Sections are not sized in proportion to the
-mathematics they contain. Each one carries its scope boundaries, its priority
-concessions, its refuted predecessors and its explicitly unclaimed
-strengthenings alongside the results themselves, because those are the parts a
-reader cannot reconstruct and most easily assumes away. A long section
-therefore signals how much delimiting a result needed, not how much was proved,
-and the density of theorem-grade content is well below what the volume of prose
-suggests.
+### Algebraic geometry and Hodge theory
 
-The results are grouped as follows.
+| Manuscript | Result, scope and evidence | Public deposit |
+|---|---|---|
+| [`cubic-stabilization-m1`](../papers/summary/ABSTRACTS.md#one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds) | `X × P¹` rational ⇔ `X` rational; birational `X × P¹ ≃ Y × P¹` implies `H³(X,Q) ≅ H³(Y,Q)` (and `X ≅ Y` for very general cubics/quartics). All 17 smooth complex Picard-rank-one Fano threefold families. | [DOI](https://doi.org/10.5281/zenodo.21909943) · [2026-08-12](https://doi.org/10.5281/zenodo.21909944) |
+| [`cubic-stabilization-irrationality`](../papers/summary/ABSTRACTS.md#two-variable-rationalization-and-sharp-stabilization-of-cubic-threefolds) | `S × A²` rational for stably rational dP₄; 3-param smooth cubics have exact level 2; `∞` nonbirational `X_t × P¹` with rational `X_t × P²`. Characteristic-zero fields; smooth cubics and Tschinkel–Zhang series `X_{j,r}`. | [DOI](https://doi.org/10.5281/zenodo.21937490) · [2026-08-14](https://doi.org/10.5281/zenodo.21937491) |
+| [`cubic-theta-notes`](../papers/summary/ABSTRACTS.md#theta-reconstruction-of-cubic-threefolds-and-their-degenerations) · Working, Added | Provisional reconstruction from theta jets. A general marked two-tail product gives 56 proposed local branches indexed by bitangent and contact. Nodal cubics and up to two cusps, with separate period variation and tangent cone calculations. | [DOI](https://doi.org/10.5281/zenodo.25111797) · [2026-12-12](https://doi.org/10.5281/zenodo.25111798) · [v0.1.1](https://doi.org/10.5281/zenodo.25114287) |
+| [`six-axis-cubic-pencil`](../papers/summary/ABSTRACTS.md#integral-divisor-products-on-the-nonstandard-a₅-invariant-cubic-pencil) · Companion | Every smooth member is universally `CH₀`-trivial via all-degree graph saturation; `X × P¹` stays irrational. Every smooth member of the nonstandard `A₅`-invariant cubic pencil. | [DOI](https://doi.org/10.5281/zenodo.21909943) · [2026-08-12](https://doi.org/10.5281/zenodo.21909944) |
+| [`cubic-gluing-resolvent`](../papers/summary/ABSTRACTS.md#the-discriminant-resolvent-of-the-a₅-cubic-pencil) · Added | Identifies the five-sheet packet of stable principal gluing kernels (three rational, two golden) with the root and discriminant resolvents `X₀(6)` and `r² = T` of the ordered `E[2]`-torsor; common Galois closure in `Γ₀(3) ∩ Γ(2)`. The nonstandard `A₅`-invariant pencil of cubic threefolds, with `T = 81t²` for the signed cubic parameter `t`. | [DOI](https://doi.org/10.5281/zenodo.22051120) · [2026-08-22](https://doi.org/10.5281/zenodo.22051121) |
+| [`cm-divisor-threshold`](../papers/summary/ABSTRACTS.md#ramification-and-integral-products-of-divisors-on-abelian-varieties) | Ramification criterion for the divisor-product index in every codimension; divided powers of divisors generate. Integral Hodge in every degree on the cube of the Jacobian of y² = x⁷ − 1. Maximal-order full RM or CM for the threshold. Finite computations for the Jacobian application. | [DOI](https://doi.org/10.5281/zenodo.24785809) · [2026-12-03](https://doi.org/10.5281/zenodo.24785810) |
+| [`elliptic-integral-hodge`](../papers/summary/ABSTRACTS.md#the-integral-hodge-conjecture-in-codimension-at-most-four-for-products-of-elliptic-curves) | Integral Hodge classes of codimension or dimension at most 4 are algebraic; all degrees with each non-CM isogeny class at most 9 times; all powers of a product of four curves, with exact divisor-quotient exponent `D^m`. Every product of complex elliptic curves; ten or more factors in one non-CM isogeny class open in codimension five. | [DOI](https://doi.org/10.5281/zenodo.24770027) · [2026-12-03](https://doi.org/10.5281/zenodo.24770028) |
+| [`blown-up-theta-lattice`](../papers/summary/ABSTRACTS.md#integral-cohomology-and-modular-decomposition-for-the-theta-divisor-of-a-cubic-threefold) | `IH³(Θ,Z)` is free of rank 130 with `(Z/2)¹⁰` saturation quotient; `Rσ_*Z_M[4]` has central map `×(−3)` and mod-3 RHL failure. Theta divisor `Θ` of every smooth complex cubic threefold. | [DOI](https://doi.org/10.5281/zenodo.22036585) · [2026-08-21](https://doi.org/10.5281/zenodo.22036586) |
+| [`discrepancy-one-flips`](../papers/summary/ABSTRACTS.md#standard-flips-of-discrepancy-one-extremal-j-normalization-and-the-meijer-aperture-at-ν--1) | Proves Givental-cone membership and supplies the `ε = 1/2` Barnes sector, extending Shen–Shoemaker through discrepancy one. Every standard flip with `r = s + 1`, `s ≥ 1` (all codim-2 blow-ups). | [DOI](https://doi.org/10.5281/zenodo.21924798) · [2026-08-13](https://doi.org/10.5281/zenodo.21924799) |
+| [`hodge-atom-marker-ledger`](../papers/summary/ABSTRACTS.md#hodge-atoms-as-occurrence-indexed-marker-ledgers) | Recovers the Hodge-atom chemical formula as the universal fold of an occurrence groupoid; effective quotient gives one-step rank-2 bundle obstruction. Smooth projective `d`-folds with explicit quantum-cohomological provider records. | [DOI](https://doi.org/10.5281/zenodo.22036390) · [2026-08-21](https://doi.org/10.5281/zenodo.22036391) |
+| [`cubic-framed-monodromy`](../papers/summary/ABSTRACTS.md#framed-formal-monodromy-of-cubic-threefolds) · Companion | Unconditional counts `ν₆(X) = 2`, `ν₆(X × P¹) = 4`; blow-up and birational invariance conditional on two explicit comparison hypotheses. Smooth projective varieties of dimension `≤ 4` (conditional invariance). | [DOI](https://doi.org/10.5281/zenodo.21909943) · [2026-08-12](https://doi.org/10.5281/zenodo.21909944) |
 
-1. *Reconstructing the Clebsch code and its golden orientation from its
-   deep-hole syndrome locus* — how a six-point arc in the plane of order eleven
-   is recovered from coarse decoding data.
-2. *Quadratic trade rigidity and cubic orientation in conic matching quotients* —
-   what survives when a matching of conic points is restricted to the conic.
-3. *Golden descent and operator realizations of the Clebsch cubic* — two
-   realizations of the same four-dimensional space, joined by a marked
-   orientation source theorem, and the conference operator that carries it
-   through the classical Clebsch–Segre shadows.
-4. *Minimum-word reconstruction of \(\operatorname{PG}(2,13)\) from a binary
-   conic code* — a code whose minimum words reconstruct the geometry and the
-   full symmetry group they came from. It was earlier titled *A binary
-   [78,36,12] code from the passant lines of a conic over \(\mathbb F_{13}\)*.
-5. *The Golden Companion Correspondence* — the marked chordal member of the
-   same \(A_5\)-invariant cubic pencil as the conference member in sections 1
-   and 3, with an exact oriented return to the six-axis carrier.
-6. The cubic-threefold stabilization programme — the exotic cubic realization
-   of the golden carrier. For every smooth complex cubic threefold \(X\), the
-   product \(X\times\mathbf P^1\) is irrational; every smooth \(A_5\)-invariant
-   cubic threefold in Roulleau's pencil is universally \(CH_0\)-trivial; and
-   every smooth member of a displayed three-parameter cubic family has exact
-   stabilization level two. The latter paper also separates the first
-   stabilizations of a positive-density arithmetic pencil family. The
-   one-stabilization epilogue and the exact-level-two paper are separate
-   manuscripts. An older all-\(m\) route remains only as a conditional research
-   programme.
-7. The golden conference operator source programme — one marked order-six
-   conference operator and the cubic, polar, determinantal, fermionic,
-   anomaly, and lattice shadows it generates. This is a source-development
-   body of mathematics feeding future forward versions of the paper in
-   section 3, not a manuscript of its own.
-8. *Secant defects with prescribed holes: arcs, caps, and matching
-   designs*.
-9. *Integral Secant Distributions and Improved Bounds for Complete
-   \((k,n)\)-Arcs* — exact integer degree envelopes and modular-lift
-   improvements for complete higher arcs.
-10. *High-Weight Cosets of Generalized and Extended Reed–Solomon Codes*.
-11. *Exact Transfer of Bounded Linear Recovery and Relative Weight
-   Hierarchies* — local memory, exact rank-stratified transfer, and
-   compositional recovery costs.
-12. *Local-Unitary Rigidity and Quantitative Rounding for Stabilizer AME
-   States* — every product-unitary intertwiner of a stabilizer absolutely
-   maximally entangled state is local Clifford.  The transversal-group half of
-   this material now stands alone as *Diagonal Isoduality and Transversal
-   Clifford Groups of MDS–CSS Codes*.
-13. *Frobenius-equivariant pair extension and robust repair of eight-arcs* —
-   extending Frobenius-invariant arcs by conjugate point pairs.
-14. *Semilinear rigidity of four-point-frame continuation graphs* — an abstract
-   graph that remembers its ambient plane.
-15. *The Clebsch Schur--Sarkisov spine* — the conic deep-hole port
-   Schur-generates the two outer Fano modules, while the conic-link code is
-   their defect-two jet modification.
-16. *The discrepancy-one case of the Shen--Shoemaker extremal flip spectrum* —
-   a short standalone correction note that supplies the two steps their proof
-   chain omits, so their conclusions cover every codimension-two blow-up.
-17. Unassigned adjacent results: a bridge from Brouwer's exceptional
-   exterior-set census to the Clebsch hexagon, a residual-multiplier exclusion
-   for Hadamard matrices of order 668 together with the class-exclusion
-   programme at the new smallest open order 2092, a certified finite no-go for
-   diagonal transversal non-Clifford gates, certified eliminations for
-   projective planes of order twelve, the query complexity of reconstructing an
-   aligned design, and a ladder of binary codes along the exceptional root
-   systems that is proved but closed as a publication route.
-18. Two open programmes with substantial partial results: complete arcs of
-    square-root size relative to a conic, and the outcome of the cap game on
-    odd projective planes.
-19. *The Gram–discriminant shadow of four points and its Dickson tower* — the
-    square-class coloring that a four-point Veronese Gram determinant induces
-    on unordered four-subsets of a projective line, the family of hyperelliptic
-    covers whose Frobenius traces control it, and the reconstruction theorem it
-    forces. Not currently assigned to a manuscript.
+### Arithmetic geometry and periods
 
-The first five sections are the five numbered papers of *Clebsch: Rigidity from
-Sparse Shadows*, in that order. The separately titled MDS--CSS
-transversal-groups paper is an unnumbered companion whose Clebsch code is a
-worked application. The first three released series papers carry the titles
-under which versions one and two were published; where a forward version has
-changed a title, the section says so.
+| Manuscript | Result, scope and evidence | Public deposit |
+|---|---|---|
+| [`sunset-order`](../papers/summary/ABSTRACTS.md#the-picardfuchs-order-of-the-two-dimensional-sunset-pencil) · Working, Added | Proves the conjectured closed order d for distinct positive masses and determine it for all multiplicities. The uncut integral has homogeneous order d + 1 and order d with polynomial forcing. Nonlinear polynomial equations over the closed period field still require order d. Closed periods and the uncut integral in two dimensions, n ≥ 2 edges with unit propagator powers. | [DOI](https://doi.org/10.5281/zenodo.25128649) · [2026-12-12](https://doi.org/10.5281/zenodo.25128650) · [v0.2.0](https://doi.org/10.5281/zenodo.25130889) |
+| [`skewness-distribution`](../papers/summary/ABSTRACTS.md#reconstructing-the-distribution-of-sample-skewness-at-fixed-sample-size) · Working, Added | A system of n − 2 equations reconstructs the density. The least linear and polynomial differential orders agree for even n and differ by one for odd n. The integral monodromy groups at six and seven are thin. At six, K3 periods explain the congruence defects at 2 and 5. At seven, the congruence closure has index 480 and exact level 30. In determinant-one monodromy, matrix residues and odd-order quotients are independent. The congruence closure contains an involution invisible in every odd-order quotient. Signed sample skewness for n ≥ 3 independent draws from one nondegenerate normal distribution. Both central moments use divisor n. | [DOI](https://doi.org/10.5281/zenodo.25112671) · [2026-12-12](https://doi.org/10.5281/zenodo.25112672) · [v0.8.0](https://doi.org/10.5281/zenodo.25127697) |
+| [`skewness-k3`](../papers/summary/ABSTRACTS.md#a-k3-period-for-the-density-of-sample-skewness-at-zero) · Added | The central density of unadjusted sample skewness is a fourth root of a Gamma product divided by √640. Five linking numbers enter the normalization of a K3 period. Six independent draws from one nondegenerate normal distribution. The density has one-sided slopes ±5/12 at zero. | [DOI](https://doi.org/10.5281/zenodo.25111166) · [2026-12-12](https://doi.org/10.5281/zenodo.25111167) · [v0.1.1](https://doi.org/10.5281/zenodo.25115764) |
+| [`sym3-griffiths-cofinite`](../papers/summary/ABSTRACTS.md#infinite-dimensional-griffiths-groups-of-e³-for-cofinitely-many-bounded-degree-j-invariants) | The rational Griffiths group of one-cycles on `E³` over `ℚ̄` is infinite-dimensional; also proved for `j = 13027640977/21609` without Cadoret or Serre. Every bounded degree of `j`, outside a finite ineffective exceptional set; no local valuation, sign, or Galois-image hypotheses. | [DOI](https://doi.org/10.5281/zenodo.24956772) · [2026-12-07](https://doi.org/10.5281/zenodo.24956773) |
+| [`sym5-fano-selmer`](../papers/summary/ABSTRACTS.md#fano-surfaces-of-cubic-threefolds-and-a-rank-two-selmer-group-for-the-symmetric-fifth-power-of-an-elliptic-curve) | Two Fano cycles span the integral Selmer lattice of `Sym⁵T_7(E)(−2)` over `Z_7`. Its rank and the central order of `L(Sym⁵E, s)` are both two. 176c2 over Q. The discrete seven-primary Bloch–Kato quotient vanishes and the real factor equals one. The normalized leading coefficient is conjecturally a 7-unit. | [DOI](https://doi.org/10.5281/zenodo.24802771) · [2026-12-04](https://doi.org/10.5281/zenodo.24802772) |
+| [`sym5-fano-heights`](../papers/summary/ABSTRACTS.md#finite-height-contributions-of-two-fano-cycles-on-the-fifth-power-of-an-elliptic-curve) · Working, Added | Computer-assisted: `L''(Sym⁵E,3)/(2ΩR)` matches `1/(2¹³·11³)` to relative `5·10⁻⁴⁵`, with the heights computed independently of the L-value; dual Selmer index five at five if the Selmer rank is two. The two Fano cycles of 176c2 on `E⁵`. | [DOI](https://doi.org/10.5281/zenodo.24852205) · [2026-12-05](https://doi.org/10.5281/zenodo.24852206) |
+| [`sym5-fano-family`](../papers/summary/ABSTRACTS.md#selmer-rank-in-a-symmetric-fifth-power-family) · Working, Added | Selmer rank and Griffiths-group rank at least two for `Sym⁵` of density one of the curves `E_u`, exceptions `O(H^{3/2} log H)`; rests on a companion paper for the seed fibre. The same two Fano cycles across a one-parameter family. | [DOI](https://doi.org/10.5281/zenodo.24882643) · [2026-12-06](https://doi.org/10.5281/zenodo.24882644) |
+| [`sym5-griffiths-tower`](../papers/summary/ABSTRACTS.md#induced-galois-representations-in-the-symmetric-fifth-griffiths-group-of-an-elliptic-curve) · Working, Added | For `E` = 176c2 (non-CM), the conjugates of Fano cycles along a 3-isogeny tower span absolutely irreducible induced Galois representations of dimension 3ⁿ in the `Sym⁵` Griffiths summand of `E⁵`, with exact fields of definition; the summand is infinite-dimensional over `ℚ̄` and `ℂ`. One nonvanishing at 23 is a displayed hypothesis, proved with computer assistance in a companion paper and recomputed independently. Fano cycles along a 3-isogeny tower on `X₀(3)`. | [DOI](https://doi.org/10.5281/zenodo.24886193) · [2026-12-06](https://doi.org/10.5281/zenodo.24886194) |
+| [`sym5-griffiths-all-depth`](../papers/summary/ABSTRACTS.md#all-depth-griffiths-classes-and-selmer-growth-in-a-symmetric-fifth-power) · Added | For 176c2 and every depth n ≥ 1, embeds induced representations of dimension 3ⁿ into the symmetric-fifth Griffiths group and the 17-adic Selmer direct limit. Conditional on the companion Fano-cycle construction, trace identity and 3-adic transport model. Uses finite-state Kummer certificates and a one-step Frobenius return. | [DOI](https://doi.org/10.5281/zenodo.24990695) · [2026-12-08](https://doi.org/10.5281/zenodo.24990696) |
+| [`sym5-griffiths-density`](../papers/summary/ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q) · Working, Added | For a density-one set of `E/ℚ`, for every `E` with good reduction at 23 and `a₂₃ = ±3`, and for density-one parameters in thin families `j = f(v)` (e.g. `j = 1728 − dv²` when `−d ∈ ℚ₂₃^{×2}` or `d ∈ ℚ₄₇^{×2}`), the `Sym⁵` summand of the rational Griffiths group of `E⁵` is infinite-dimensional over `ℚ̄` and `ℂ`; the certificates at 23 and 47 are proved in the paper with computer assistance. Local certificates, 3-isogeny towers of Fano-surface cycles, Chebotarev propagation from rational lifts, and a sieve. | [DOI](https://doi.org/10.5281/zenodo.24909205) · [2026-12-07](https://doi.org/10.5281/zenodo.24909206) |
+| [`sym5-griffiths-exceptional`](../papers/summary/ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-all-but-finitely-many-rational-j-invariants) · Working, Added | For all but finitely many rational `j` (not effective) and every `E` with that `j`, the `Sym⁵` summand of the rational Griffiths group of `E⁵` is infinite-dimensional over `ℚ̄` and `ℂ`. Mod-ℓ Abel–Jacobi torsor with full affine monodromy, Galois-image criterion, affine monodromy gonality bound, change of coefficient prime. | [DOI](https://doi.org/10.5281/zenodo.24942644) · [2026-12-07](https://doi.org/10.5281/zenodo.24942645) |
+| [`sym5-griffiths-level3`](../papers/summary/ABSTRACTS.md#three-adic-images-and-the-level-three-exceptional-curves-of-the-symmetric-fifth-griffiths-problem) · Added | Reduces the level-three exceptional locus over `ℚ` from eight modular-sheet curves to three via 3-adic Galois images (RSZB) and Elkies; splits `Jac(Y) ~ E₀ × Jac(C₂)` with `E₀(ℚ) ≅ ℤ`, globally excludes `d = 31, 93`, constructs cubic-field elliptic covers (rank bounds `≤ 2, ≤ 3`), and proves global `H₁` denominator/parity obstructions plus a height `≤ 5×10⁶` exclusion. Level-nine modular images, 2-descent in `ℚ(∛2)`, cyclic-reduction Mordell–Weil sieve, and local/bounded `H₁` filters (GAP, PARI/GP, Python/SymPy, C++17). | [DOI](https://doi.org/10.5281/zenodo.24955034) · [2026-12-07](https://doi.org/10.5281/zenodo.24955035) |
+| [`optimal-selmer-fields`](../papers/summary/ABSTRACTS.md#optimal-fields-for-signed-permutation-selmer-representations) · Added | For a full signed-permutation representation with permutation group H, the optimal degree for r invariant dimensions is 2ʳ times the least index of a pointwise r-coordinate stabilizer in H. The symmetric-fifth Selmer application assumes the tower's detector and Galois image and yields rank ≥ r + 2 in solvable-normal-closure degree ≤ (27/4) 2ʳ r³ for r ≥ 2. | [DOI](https://doi.org/10.5281/zenodo.24989954) · [2026-12-08](https://doi.org/10.5281/zenodo.24989955) |
+| [`sym5-fano-second-fibre`](../papers/summary/ABSTRACTS.md#a-second-leading-term-comparison-for-a-symmetric-fifth-power) · Working, Added | At the fibre `u = 3/2`, under stated inputs (finite height coefficients, local factors at 2 and 3), the normalized ratio is within relative `1.13·10⁻⁶` of `405/29³`; under the leading-term hypotheses it lies in one of eight square classes. The same two Fano cycles at a second fibre. | [DOI](https://doi.org/10.5281/zenodo.24886283) · [2026-12-06](https://doi.org/10.5281/zenodo.24886284) |
+| [`sym3-bst-comparison`](../papers/summary/ABSTRACTS.md#a-symmetric-cube-leading-term-comparison-for-the-buhlerschoentop-cycles) · Working, Added | For `Sym³` of 39a4 at `t = 5/2`, under stated hypotheses on the heights and the `L`-value evaluation, `L″(2)/(2ΩR)` agrees with `1/638976` to about thirteen digits, and every other rational in the certified interval has denominator above `1.5×10¹³`. Buhler–Schoen–Top's projected Ceresa cycles. | [DOI](https://doi.org/10.5281/zenodo.24886219) · [2026-12-06](https://doi.org/10.5281/zenodo.24886220) |
+
+### Clebsch and conference matrices
+
+| Manuscript | Result, scope and evidence | Public deposit |
+|---|---|---|
+| [`clebsch-rigidity`](../papers/summary/ABSTRACTS.md#reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus) | Uncovered conic recognizes `[6,3,4]₁₁` Clebsch code and recovers polarity, `A₅`, and `B² = 5I`; conic-filling `k`-arcs satisfy `2k−3 ≤ q ≤ (k(k−1)+3)/3`. Every `k`-arc (`k ≥ 4`), every finite field; companion proves `q = 11` unique for `k = 6`. | [DOI](https://doi.org/10.5281/zenodo.21652792) · [2026-07-28](https://doi.org/10.5281/zenodo.21652793) |
+| [`clebsch-factorization`](../papers/summary/ABSTRACTS.md#quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients) | Two-valued strength-two trade classifies `B₃/F₇` and `H₃/F₁₁` on the matching carrier; signed cubic orients sheets; `q − 2` off-carrier orbits share the trade. Full `PGL₂(q)`-orbits of perfect matchings, every odd prime power `q`. | [DOI](https://doi.org/10.5281/zenodo.21682217) · [2026-07-29](https://doi.org/10.5281/zenodo.21682218) |
+| [`clebsch-passages`](../papers/summary/ABSTRACTS.md#the-clebsch-cubic-hitchins-icosahedral-double-cover-and-conference-matrix-rigidity) | Function field `Q(P(H))(√(5J₀))` and Stein eq. `z² = 5J₀`; 4 operator cubics; aligned 4-sets reconstruct every two-graph on `n ≥ 7` vertices. Characteristic-zero incidence cover; all two-graphs on `n ≥ 7` vertices (sharp). | [DOI](https://doi.org/10.5281/zenodo.21682515) · [2026-07-29](https://doi.org/10.5281/zenodo.21682516) |
+| [`chordal-conference-reconstruction`](../papers/summary/ABSTRACTS.md#chordal-and-conference-cubics-golden-frame-determinants-of-the-icosahedral-pencil) | `A₅`-invariant cubic pencil `⟨s, c⟩` with chordal members `5s ± 3√5·c` as golden frame determinants; reconstruction of the six points from the conference cubic or the chordal pair; singular members in characteristic zero (computer-assisted); `∑ m² = 16a + n(n−1)(n−2)(6−n)/6`; `Dₙ∨` as the least `(I+S)/2`-stable lattice, with a nonsplit `F₄A₅`-module at `n = 6`. Fields of characteristic other than 2, 3, 5; two-graphs of any order; symmetric conference matrices. | [DOI](https://doi.org/10.5281/zenodo.21895530) · [2026-08-12](https://doi.org/10.5281/zenodo.21895531) |
+| [`icosahedral-cubic-pencil`](../papers/summary/ABSTRACTS.md#equivariant-pfaffian-presentations-of-the-icosahedral-cubic-pencil) · Added | Every member of the `A₅`-invariant cubic pencil is equivariantly Pfaffian; a smooth member has exactly three presentations, a torsor under `J^{A₅}`, a group of order three with the Galois module of a three-isogeny kernel over `X₀(3)`; `J ~ R_z⁵`; Fermat at `z = −3`, Klein at `z = 5 ± 8√−11`. Every member, characteristic 0 or `p ≥ 7`; torsor theorem for smooth members in characteristic 0. | [DOI](https://doi.org/10.5281/zenodo.25031479) · [2026-12-10](https://doi.org/10.5281/zenodo.25031480) |
+| [`conference-cut-spectra`](../papers/summary/ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) | Order 6 is the unique nontrivial cut-constant symmetric conference order (`{1/5, 4/5, 4/5}`); Hermitian triangle holonomy gives exact Pareto frontier and Frobenius stability. Every symmetric conference matrix and balanced half; Hermitian order 6. | [DOI](https://doi.org/10.5281/zenodo.21766747) · [2026-08-03](https://doi.org/10.5281/zenodo.21766748) |
+| [`conference-noise-metastability`](../papers/summary/ABSTRACTS.md#noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators) · Added | Arbitrarily weak noise selects the six binary states of a degenerate ground-state network; on timescale `ε^{−3/2}` the dynamics converge to a six-state Markov chain with arc conductance `√30·π⁴/96`, so switching is polynomially slow with no barrier. Ten identical Kuramoto oscillators with conference-matrix couplings (`C² = 9I`), under any fixed smooth perturbation `εV`; six oscillators relax at Arrhenius rates. | [DOI](https://doi.org/10.5281/zenodo.24986561) · [2026-12-08](https://doi.org/10.5281/zenodo.24986562) |
+| [`clebsch-cubic-phase`](../papers/summary/ABSTRACTS.md#strength-two-trades-and-transversal-cubic-gates-the-clebsch-cubic-phase-codes-and-their-magic) | Strength-two trades yield `[[2p,p−1,2]]_p` cubic-phase codes; `[[22,10,2]]₁₁` is non-product across every bipartition; `[[14,6,2]]₇` beats independent distillation menu. Translation family for all primes `p ≥ 5`; conic examples at `p = 7, 11` under stated noise model. | [DOI](https://doi.org/10.5281/zenodo.22666172) · [2026-09-08](https://doi.org/10.5281/zenodo.22666173) |
+| [`q13-passant-code`](../papers/summary/ABSTRACTS.md#reconstructing-pg213-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code) | Weighted pair concurrences of the 364 minimum words of the `[78,36,12]₂` passant-line code recover the code, `PG(2,13)`, its conic, and polarity. Binary passant-line conic code over `F₁₃`. | [DOI](https://doi.org/10.5281/zenodo.21783970) · [2026-08-04](https://doi.org/10.5281/zenodo.21783971) |
+
+### Finite geometry and Reed–Solomon codes
+
+| Manuscript | Result, scope and evidence | Public deposit |
+|---|---|---|
+| [`high_weight_grs_cosets`](../papers/summary/ABSTRACTS.md#high-weight-cosets-of-generalized-and-extended-reedsolomon-codes) | Complete classification of weight `≥ r−1` cosets (plus odd-binary `r ∈ {6,7}` Lucas carrier), all MDS/NMDS extensions, and geometric NMDS enumerators. Every characteristic, `r ≥ 6`, arbitrary multipliers & deletion `A`, above explicit `q`-bound. | [DOI](https://doi.org/10.5281/zenodo.21682069) · [2026-07-29](https://doi.org/10.5281/zenodo.21682070) |
+| [`arcs_complete_outside_conic`](../papers/summary/ABSTRACTS.md#secant-defects-with-prescribed-holes-arcs-caps-and-matching-designs) | Pointwise-nonnegative secant-defect identity; zero defect ⇒ `MATCH(k,⌊k/2⌋,1)` design; `\|A\| ≥ √(2q) + 3/2 − 8/√(2q)` outside `q+1` holes; `PG(3,q)` cap bound. Every `k`-arc (`k ≥ 3`) in every finite projective plane and any disjoint hole set. | [DOI](https://doi.org/10.5281/zenodo.21682567) · [2026-07-29](https://doi.org/10.5281/zenodo.21682568) |
+| [`secant_hyperplane_defects`](../papers/summary/ABSTRACTS.md#secanthyperplane-defects-of-complete-caps) · Added | Every hyperplane carries a prescribed quadratic share of a complete cap's overlap loss, so section sizes lie in a finite admissible set; excludes complete caps of sizes 31, 37, 97 in `PG(4,7)`, `PG(4,8)`, `PG(4,16)` and 293, 387 in `PG(6,8)`, `PG(6,9)`, each at the counting bound. Complete caps in `PG(d,q)`; also caps complete outside a prescribed hole set. | [DOI](https://doi.org/10.5281/zenodo.22556906) · [2026-09-07](https://doi.org/10.5281/zenodo.22556907) |
+| [`integral_secant_arcs`](../papers/summary/ABSTRACTS.md#integral-secant-distributions-and-line-code-obstructions-for-complete-kn-arcs) | Integer degree envelopes sharpen classical incidence bounds on rational equality families; ternary three-line obstruction gives `t_{2q/3+1}(2,q) ≥ q²/3 + 5q/3 − o(q)`. Rational equality families `λ = uv` with external coverage; `q = 3^h` asymptotically. | [DOI](https://doi.org/10.5281/zenodo.22087679) · [2026-08-25](https://doi.org/10.5281/zenodo.22087680) |
+| [`continuation-graph-rigidity`](../papers/summary/ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs) | Uncoloured continuation graph determines the field and extends every isomorphism uniquely to a semilinear equivalence; optimal `O(n²)` recognition with coordinate certificate. Four-point frames in `PG(2,F)` for every field with `\|F\| ≥ 9`, finite or infinite; finite census closes `5 ≤ q < 9`. | [DOI](https://doi.org/10.5281/zenodo.22651105) · [2026-09-08](https://doi.org/10.5281/zenodo.22651106) |
+| [`m0n-forgetful-rigidity`](../papers/summary/ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) · Added | Every isomorphism `Gₙ(F) → Gₙ(F′)` forces `F ≅ F′` and is uniquely induced by `Sₙ × Iso(F,F′)`, so `Aut(Gₙ(F)) ≅ Sₙ × Aut(F)`; sharp clique bound `\|C\| ≤ 10` at `n = 5`; deterministic `O(\|V\| + \|E\|·n²)` recognizer. `n ≥ 7` with `\|F\| ≥ n`, `n = 6` with `\|F\| ≥ 10`, `n = 5` with `\|F\| ≥ 14`, plus computed small fields. | [DOI](https://doi.org/10.5281/zenodo.24607948) · [2026-11-27](https://doi.org/10.5281/zenodo.24607949) |
+| [`equivariant-robust-completion`](../papers/summary/ABSTRACTS.md#frobenius-equivariant-pair-extension-and-robust-repair-of-eight-arcs) | Carrierwise conjugate-pair counts with exact collision corrections: every invariant 8-arc extends (`≥ 4` pairs over `F₂₅`, min `32` for 2-fixed-point profile; `≥ 319` for `s ≥ 7`). Quadratic Frobenius-invariant 8-arcs in `PG(2,s²)` for every prime power `s ≥ 5`. | [DOI](https://doi.org/10.5281/zenodo.22051735) · [2026-08-22](https://doi.org/10.5281/zenodo.22051736) |
+
+### Quantum information and linear recovery
+
+| Manuscript | Result, scope and evidence | Public deposit |
+|---|---|---|
+| [`ame_lu`](../papers/summary/ABSTRACTS.md#robust-local-unitary-rigidity-of-stabilizer-ame-states) | Every product-unitary intertwiner is factorwise Clifford; robust rounding within `min{O(q⁻¹ᐟ²), O(m⁻¹ᐟ²)}`; `O(m³ + log q)` prime-field recognition & marginal tests. Arbitrary additive stabilizer `AME(2m,q)` states, every prime power `q = pᵉ`, `m ≥ 2`. | [DOI](https://doi.org/10.5281/zenodo.21681856) · [2026-07-29](https://doi.org/10.5281/zenodo.21681857) |
+| [`mds_css_transversal_groups`](../papers/summary/ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes) | Conductor dimension fixes `F_q² ⋊ T` vs. `F_q² ⋊ SL₂(q)` over odd primes; over `F_{p^e}`, additive conductors give `GL_d(K_C)`, `Sp_{2d}(K_C)`, or `GU_{2d}(K₀)` (with `[K_C:K₀] = 2`) and full Clifford preimage. Linear `[2m,m,m+1]_q` MDS codes (`m ≥ 2`): odd primes (`F_q`-linear case) and all prime powers `q = pᵉ` (additive-label trichotomy). | [DOI](https://doi.org/10.5281/zenodo.21766797) · [2026-08-03](https://doi.org/10.5281/zenodo.21766798) |
+| [`compositional-recovery`](../papers/summary/ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery) | Associative labelled-cost composition with witnesses; outer target-touching dual weight `> r+1` confines all minimal repair supports of size `≤ r` without inner-dual-distance hypotheses. Represented inner encoders, compatible outer codes, and any fixed nonzero helper-recoverable target space. | [DOI](https://doi.org/10.5281/zenodo.22051903) · [2026-08-22](https://doi.org/10.5281/zenodo.22051904) |
+
+## Historical detail
+
+Use the catalogue above for current manuscript titles, deposits, and claims.
+The adjacent results and research frontiers preserve their earlier evidence
+and stop conditions.
+
+- Clebsch series. [Syndrome locus](#reconstructing-the-clebsch-code-and-its-golden-orientation-from-its-deep-hole-syndrome-locus) · [Matching quotients](#quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients) · [Golden descent](#golden-descent-and-operator-realizations-of-the-clebsch-cubic) · [Chordal and conference cubics](#chordal-and-conference-cubics) · [Conference-operator source work](#the-golden-conference-operator-source-programme).
+- Cubic threefolds. [Stabilization and arithmetic](#the-cubic-threefold-stabilization-programme-the-exotic-cubic-realization) · [Schur–Sarkisov spine](#the-clebsch-schur--sarkisov-spine).
+- Codes and games. [Adjacent results](#adjacent-results-and-release-boundaries) · [Aligned-design queries](#the-query-complexity-of-reconstructing-an-aligned-design) · [Two historical frontiers](#two-historical-research-frontiers) · [Gram–discriminant tower](#the-gramdiscriminant-shadow-of-four-points-and-its-dickson-tower).
+- [Ergodis and exact quantum distance through December 7](#ergodis-decision-engines-and-exact-quantum-distance-through-december-7) · [Status at the December 7 baseline](#status-at-the-december-7-baseline).
 
 ## *Reconstructing the Clebsch code and its golden orientation from its deep-hole syndrome locus*
 
@@ -516,7 +505,7 @@ smaller residual pencil, hence at least \((q-3)/2\) against a required bound of
 four, so that first-order dual route fails for every odd \(q\ge13\).
 
 The binary code attached to the \(q=13\) passant lines grew out of this
-material and is now the separate paper of section 4 below.
+material and now appears separately in `q13-passant-code`.
 
 Side results: the dual code is again a Clebsch hexagon code (a self-duality
 phenomenon, not coordinate-for-coordinate); the two icosahedral hexads are
@@ -753,7 +742,7 @@ A note proving two independent results on the same Clebsch four-space. Its
 released versions one and two carry the earlier title *Arithmetic and harmonic
 realizations of the Clebsch cubic*; the forward version renamed it because it
 now also carries a bounded selection of the conference-operator material of
-section 6, running as one chain from the incidence descent
+the stabilization programme below, running as one chain from the incidence descent
 \(\sqrt{5J_0}\) through the relation \(C^2=5I\) to the triangle and
 middle-exterior cubics, the commutator Pfaffian and cross-golden determinant,
 the Joubert–Segre and Segre–Igusa shadows, and back to the degree-six harmonic
@@ -1192,10 +1181,12 @@ four orbit-Gram concurrence rows. A focused reread found no counterexample or
 field, sign, polarity, or reconstruction defect. Full Lean closure and public
 release remain open.
 
-## *The Golden Companion Correspondence*
+## Chordal and conference cubics
 
-The fifth numbered Clebsch paper closes the marked round trip among the first
-three papers. The five-dimensional residue of the quadratic-trade paper is the
+The earlier *Golden Companion Correspondence* version of
+`chordal-conference-reconstruction` gives a marked round trip among
+`clebsch-rigidity`, `clebsch-factorization`, and `clebsch-passages`. The
+current catalogue records the revised pencil reconstruction and its hypotheses. The five-dimensional residue of the quadratic-trade paper is the
 **chordal** member of the same \(A_5\)-invariant cubic pencil whose
 **conference** member appears in Papers I and III. Its
 rational-normal-quartic singular locus recovers the original six-axis carrier,
@@ -1401,9 +1392,9 @@ primitive relative class therefore exists on the present smooth exotic marked
 base with no extra cover, the four cusp widths becoming \(2,2,6,6\), and all
 local mod-two theta residues vanish.
 
-### The one open crown, and the routes that are closed
+### The historical relative-lift parity question
 
-What remains on the smooth family is a single parity question: whether the
+The earlier relative-lift programme isolated a parity question: whether the
 relative rationally connected Abel–Jacobi lift has odd index. The dichotomy is
 exact — index one versus two on the unordered-theta side — because a Hecke conic
 already supplies a degree-two closed point on a proper compactified generic
@@ -1602,8 +1593,7 @@ actual relative isogeny, and the marking of the actual geometric kernel.
 ## The golden conference operator source programme
 
 The results in this section are proved and available, but they are **not** a
-manuscript. They are the source body from which forward versions of the paper
-in section 3 draw; the legacy working title *The golden conference operator and
+manuscript. They are the source body from which forward versions of `clebsch-passages` draws; the legacy working title *The golden conference operator and
 its shadow sisters* survives only as a label for the programme. Read the
 priority note at the end of this section before quoting any of it: a
 literature audit found five clean pre-emptions, two of them close to verbatim.
@@ -2736,8 +2726,13 @@ Stichtenoth self-dual TVZ theorem.
   Pointed duality exchanges repair and failure.
 
 - The standard pointed polynomial forgets the repair-radius filtration.
-  Exact \(q=9\) coefficient differences demonstrate that two targets can
-  agree at the full-polynomial level while differing at bounded radius.
+  Two represented \(4\times7\) matrices over \(\mathbb F_7\) have identical
+  complete pointed subset profiles. Their two successful triples at radius
+  three are disjoint in one case and share a helper in the other, giving
+  reliability polynomials \(2s^3-s^6\) and \(2s^3-s^5\), respectively. The
+  earlier field-nine comparison illustrates the boundary. This result
+  belongs to the historical recovery programme outside the public
+  `compositional-recovery` manuscript.
 
 ### Quartic-nucleus and harmonic family
 
@@ -2773,7 +2768,14 @@ Stichtenoth self-dual TVZ theorem.
   O(n^{-1/4}),\qquad O(n^{-1/3}).
   \]
 
-### The compiler the theory licenses: ergodis
+### Ergodis, decision engines, and exact quantum distance through December 7
+
+The following internal record carries forward the December 7 baseline.
+The benchmark domains, scope limitations, and publication checkpoints
+refer to their original runs. The current portfolio catalogue links to
+the public software documentation.
+
+#### The compiler licensed by the transfer theory
 
 The transfer and composition theorems above say that a large finite search
 state is redundant in an exactly describable way: the coarsest congruence that
@@ -2950,7 +2952,7 @@ oversize files, a dirty tree, an unrecorded tag, a broken replay command, a push
 to the public destination — is tested and passes. It is licensed under the GNU
 Affero General Public License, with commercial licensing on request; the
 observational compiler, and therefore every benchmark claim above, is in the
-freely available part. **Nothing has been published, pushed, or released.**
+freely available part. At that checkpoint the experiment had no public release.
 
 **Recursive rules and checked certificates.** The recursive backend now has a
 demand-driven semi-naive path for positive two-atom Boolean rules. Its append-only
@@ -2971,7 +2973,7 @@ the remaining cost is index-bucket enumeration and unification. The measured
 round-block encoding is a private format experiment, not a claim about the current
 wire protocol.
 
-### The compiler as a dynamic decision engine, and a quantum decoder
+#### The compiler as a dynamic decision engine, and a quantum decoder
 
 A separate exploration asked whether the same quotient principle survives when
 the problem's *structure* is fixed but its *data* changes continuously — a
@@ -3044,7 +3046,7 @@ repaired. **Every surface-code number taken before that repair is withdrawn.**
 Every repetition-code number, which is the entire decoder comparison above, is
 unaffected, because that family never used the defective construction.
 
-### Structural causal models as a second context language
+#### Structural causal models as a second context language
 
 The same quotient primitive was pointed at a third kind of context: the set of
 future *interventions* on a finite structural causal model. Two low-level states
@@ -3075,7 +3077,7 @@ surviving directions follow directly: a compositional lowering along the model's
 graph so the carrier is never materialized, and a non-idempotent edit vocabulary,
 which is the only setting in which shortest path earns its keep.
 
-### Symmetry reduction in exact quantum-code distance computation
+#### Symmetry reduction in exact quantum-code distance computation
 
 The same "compile the symmetry, then search" principle applies to computing the
 minimum distance of a quantum CSS code exactly, which is an integer program
@@ -3242,9 +3244,8 @@ parameter is definitionally the classical coset-leader/syndrome weight, and a
 rescaling theorem shows raw coefficient values are arbitrary coordinate gauge,
 so no minimum-access or minimum-bandwidth claim follows from them.
 
-The manuscript is assembled and has survived several independent readings. Its
-remaining obstacles are specialist citation review and publication
-infrastructure, not missing central mathematics.
+The public `compositional-recovery` preprint carries the composition and
+confinement theorems. The extensions record the earlier research programme.
 
 ## *Local-Unitary Rigidity and Quantitative Rounding for Stabilizer AME States*
 
@@ -3490,7 +3491,7 @@ legal conjugate-pair extensions. After choosing one extension, exactly 4179
 alternate pair repairs remain. This is reach of the general rational-six-arc
 count, not another Clebsch characterization.
 
-The manuscript exists and its foundational theorem chain is complete. The exact
+The public `equivariant-robust-completion` preprint contains the foundational theorem chain. The exact
 minimum for \(PG(2,25)\) is proved and its extremal set classified; the
 orbit-replacement graph is the natural next object and is untouched.
 
@@ -3669,8 +3670,8 @@ r(k)\le k\binom{k-2}{2},
 \]
 but their exact values and asymptotics remain open.
 
-The manuscript exists with full written proofs. Its planned formalization has
-not yet been built, and that is its largest remaining gate.
+The written proof is public in `continuation-graph-rigidity`. This earlier
+checkpoint recorded the formalization as pending.
 
 ## *The Clebsch Schur--Sarkisov spine*
 
@@ -3953,9 +3954,7 @@ trace-field statement.
 
 ## *Standard Flips of Discrepancy One: Extremal \(J\)-Normalization*
 
-This is a short standalone correction note, published locally with a DOI, and
-the only externally released item to come out of the stabilization programme so
-far. Shen and Shoemaker compute the extremal quantum spectrum of a standard flip
+The standalone correction note `discrepancy-one-flips` is a public preprint. Shen and Shoemaker compute the extremal quantum spectrum of a standard flip
 and show that the Gamma-class decomposition attached to the
 Belmans–Fu–Raedschelders semiorthogonal decomposition is a decomposition into
 asymptotic classes. Their identification of an explicit hypergeometric series
@@ -3983,7 +3982,7 @@ nonzero-eigenvalue ray and the tame ray. With those two inputs repaired, their
 conclusions extend to every standard flip of discrepancy one. Nothing else in
 their argument is altered.
 
-## Unassigned adjacent results
+## Adjacent results and release boundaries
 
 ### Brouwer's exceptional exterior sets: a bridge, and a rediscovery
 
@@ -4364,9 +4363,11 @@ lower-bound routes, the polynomial method and a covering argument, are both
 closed for stated reasons. Every exactly measured family costs between 2.25 and
 3 alignment tests per recovered bit while the entropy floor licenses 1.2326, so
 the remaining mechanism worth trying is a bound from the distance distribution of
-the alignment code itself. None of this is in any manuscript.
+the alignment code itself. The public `clebsch-passages` manuscript includes
+the adaptive leading term `n²/2`. The fixed-test minima and bounds above
+retain their original evidence limits.
 
-## Two open programmes
+## Two historical research frontiers
 
 ### Complete arcs of square-root size relative to a conic
 
@@ -4890,7 +4891,13 @@ classicality concession above written in from the start, so that the Wronskian
 isomorphism is cited as the mechanism and the norm identity appears as an
 organizing lemma rather than a headline.
 
-## Status summary
+## Status at the December 7 baseline
+
+This dated roll-up preserves the previous proof and evidence record.
+Publication statements and research frontiers here describe that
+checkpoint. See the December 12 catalogue for current releases and the
+historical detail for the corrected aligned-design and pointed-Tutte
+statements.
 
 - ***Reconstructing the Clebsch code and its golden orientation from its
   deep-hole syndrome locus:*** mathematics complete, including the golden
