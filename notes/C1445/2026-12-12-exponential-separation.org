@@ -3,8 +3,7 @@
 
 Private proof candidate. Inputs are §§1–2 of [[file:2026-12-12-flajolet-packet-triage.md][the moment note]] at de79ae88a.
 The graph estimates below spell out the uniform margins checked independently
-by Sol and Terra. The polynomial transfer is new in this note and needs its
-own referee check. No external works used in this deduction.
+by Sol and Terra. The polynomial transfer received a separate referee check at 0e6fab47f. No external works used in this deduction.
 
 * Statement
 
@@ -30,7 +29,7 @@ of c_*, the following hold uniformly in positive integer m as n grows.
 3. Along c→c₀ in this neighborhood, conditionally on Y≤D,
    √m log(Y/a(c)) converges to N(0,1). Conditionally on Y>D,
    √m log(Y/b(c)) converges to N(0,1+2t_+(c₀)/(2t_+(c₀)−1)).
-   The same holds for ratio minus one. These are weak limits.
+   The same holds for √m times the respective ratio minus one, i.e. √m(Y/a(c)−1) and √m(Y/b(c)−1). These are weak limits.
 
 * Graph estimates and cutoff
 
@@ -76,7 +75,7 @@ The following provide quantitative details for the proof in the moment note.
   uniform gap off any fixed neighborhood. Endpoint costs are polynomial.
 - With two or more large fractions u_i of total u, Stirling gives a
   polynomial times exp(l(F_x(u)−u log u+Σ u_i log u_i)). There are at
-  most 1/δ parts and only polynomially many profiles. Merging two costs
+  most 1/δ parts and only polynomially many profiles. Splitting one combined part into two costs
   at least η=2δ log 2 in rate, by monotonicity in both masses.
   As u≥δ, this gives M_l≤exp(lF_x(v)−ηl/2) for large l. Shrink the
   x-neighborhood to have |F_x(v)|<η/4. Thus M_l is exponentially small
@@ -97,6 +96,8 @@ the same γ. In particular omitted rows have exponential total loss.
 
 Set H(l)=n^{l/2}(2l)! b_1^l/(l! D_{n,l}), where
 D_{n,l}=2^{3l} Γ((n−1)/2+3l)/Γ((n−1)/2). Then E Y^l = H(l)R_l.
+In particular, with ν=(n−1)/2, duplication gives
+  H(l)=(√n b_1/2)^l Γ(l+1/2) Γ(ν)/(√π Γ(ν+3l)).
 For g=0,1 define a linear functional T_g on powers y^k by
   T_g(y^k)= Σ_{s/m in I_g} w_s f_s(k),
   w_s=(m)_s A_s/R_m,
@@ -109,11 +110,14 @@ H(l+1)/H(l) is bounded. The graph estimates bound R_{l+1}/R_l by
 a constant since the rate lF_x(v) has bounded derivative. No positivity
 of T_g on nonnegative polynomials is assumed.
 
-* Two exponential tests
+* High centred differences
 
 Let p_0=a, p_1=b. For each g and s in its rows write
   f_s(z)=p_g^z exp(B_s(z)),   B_s(0)=0.
-On |z|≤ρm≤ρ₀m,
+Choose ρ₀ small so that 1−s/m>2ρ₀ for retained rows. Every falling
+factor and both varying gamma arguments have strictly positive real part
+on this disc. Gamma has no zeros there. Hence f_s has an analytic
+logarithm with value zero at zero. On |z|≤ρm≤ρ₀m,
   |B_s(z)| ≤ C₀ ((h+|c−c_*|+1/m)|z|+|z|²/m).
 Indeed the first log derivative at zero is log(12c/(1−s/m))+O(1/m)
 by the factorial ratios, or by gamma duplication and Stirling. The
@@ -130,14 +134,20 @@ of exp(B_s) at zero. Integrate the jth derivative over the unit j-cube.
 On circles of radius T r₀ around real points in [0,2r₀], Cauchy bounds
 the derivative by j! (T r₀)^−j exp(r₀) if
   C₀ ((h+|c−c_*|+1/m)(T+2)+(T+2)² r₀/m) ≤ 1.
-Take T large first, h and the neighborhood small next, then r₀/m
-sufficiently small. Use j!≤(2r₀)^j and Σ w_s≤1.
+Indeed T>2b exp(L+1) gives the bound via
+  e^{r₀} (2p_g/T)^j ≤ exp(−Lr₀),
+using j!≤(2r₀)^j and Σ w_s≤1. Fix T first, h and the neighborhood
+small next and then r₀/m small enough for the displayed constraint
+and (T+2)r₀≤ρ₀m.
+
+* Polynomial separation
 
 Put z=(y−a)/(b−a), θ=(D−a)/(b−a) and
   P(z)=∫₀^z [u(1−u)]^{r₀−1}du / Beta(r₀,r₀),
   W(z)=[z(1−z)]^{r₀}.
-For real z, |1_{z>θ}−P(z)|≤C₁^{r₀} W(z). On z≤θ integrate from 0
-and use |1−z|≥1−θ, and on z>θ integrate from 1 using z≥θ.
+For real z, |1_{z>θ}−P(z)|≤C₁^{r₀} W(z). For z<0 bound the absolute
+numerator by |z|^{r₀}(1−z)^{r₀−1}/r₀. For 0≤z≤θ use z^{r₀}/r₀.
+Reflection z↦1−z and θ↦1−θ handles the other side.
 The inverse beta constant grows at most exponentially. W is nonnegative.
 After the affine substitution, W vanishes to order r₀ at both p_g.
 P vanishes to this order at a and P−1 at b. In the ordinary power basis
@@ -147,10 +157,16 @@ by binomial expansion. All constants here depend only on a,b,D.
 Choose L larger than log(C₁ C₂)+2. Fix h, hence the row gap γ, then make
 r₀/m small enough that 2r₀≤αm and all omitted-row errors after multiplying
 by these coefficient norms and C₁^{r₀} remain exponentially small.
-The difference bounds give E_m W exponentially small even after this
-multiplier, and E_m P=T_1(1)+O(exp(−κm)). Thus
+The high-difference and omitted-row errors for C₁^{r₀} E_m W and
+E_m P−T_1(1) are bounded up to absolute factors by
+  exp(−(L−log(C₁C₂))r₀) + exp(−γm+r₀ log(C₁C₂ max(1,C)²)).
+Choose r₀ the largest even integer below a small fixed multiple of m.
+Thus both errors are O(exp(−κm)) for a fixed κ>0, and
   Pr_m(Y>D)=T_1(1)+O(exp(−κm))=L_m/R_m+O(exp(−κm)).
-The complement matches S_m/R_m. Shrink the c-neighborhood once more
+The complement matches S_m/R_m to the same precision. The smaller
+graph probability is at least a positive constant times
+n^−1 exp(−m|F_c(t)|), by the two estimates for S_m,L_m.
+Shrink the c-neighborhood once more
 so |F_c(t)|<κ/4 and both relative errors are exponentially small.
 This proves assertions 1 and 2 by the graph estimates.
 
@@ -169,4 +185,34 @@ transforms at k/√m. For fixed u, squeeze the transform at u using
 convexity for the upper bound between adjacent lattice points. For
 the lower bound extrapolate the secant from the two preceding points
 whose spacings are 1/√m. The same Taylor estimates apply to each.
-Convergence of moment generating functions gives assertion 3.
+All these real transforms exist eventually because m+u√m>0 for each
+fixed real u and the statistic is bounded for each n. Convergence of
+moment generating functions gives assertion 3.
+
+* Review and mystery ledger · ej + tt
+
+Sol checked the rare-component coefficients, prefactor and limits of
+the older one-sided sample argument. Terra independently checked
+the entropy loss and cutoff. Both were targeted checks. Astra then
+read 0e6fab47f with the moment input and recommended minor revision.
+The edits above give the analytic logarithm, constants, real-line
+envelope and the two errors separately. No external priority judgment.
+
+- Settled. The smaller graph term can be below the total moment error.
+  The high differences act on exact rows before any such approximation.
+  Individual rows need not be moment sequences of positive measures.
+- Further consequence. For any compact interval of thresholds strictly
+  between a and b the constants work simultaneously, since the envelope
+  only needs a lower bound for min(θ,1−θ). Subtracting the two endpoint
+  probabilities bounds the tilted mass throughout the gap by O(e^−κm).
+  Shrinking the neighborhood again makes even that bound exponentially
+  small relative to either peak. This also gives conditional exponential
+  concentration away from any fixed neighborhoods of the two centres
+  by the same envelope bound for E_m W at positive distance from both.
+  For the latter assertion choose L to absorb the reciprocal of the
+  positive lower bound for |z(1−z)| on the excluded region before
+  choosing h. The neighborhood may depend on that distance.
+- Open. No optimal exponential rate, maximal window or coupling with
+  graph components is claimed. In particular an extreme individual
+  observation on the sample side is a separate question. The literature
+  check for this polynomial argument and an assembled-paper read remain.
