@@ -149,11 +149,10 @@ This paper was released and circulated in August 2026; the version of 25 August 
 ## AI assistance
 
 This project was developed with extensive assistance from OpenAI Codex and
-Anthropic Claude in proof exploration, literature research, exact computation,
-formal verification, and drafting. AI-assisted adversarial review identified, in
-particular, the need to restrict to even cohomology and to distinguish the
-exponent-class count from the stronger count requiring canonical-lattice
-preservation. The author checked the arguments, computations, code, and cited
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, symbolic and finite computation, code and
+formal-proof development, verification, and manuscript drafting and revision.
+The author checked the resulting arguments, computations, code, and cited
 sources, reviewed and edited all AI-assisted material, and assumes
 responsibility for all content.
 
