@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1459
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Private C1458 continuation. Determine what the integral translate lattice forces for congruence images, including primes dividing its discriminant. No release.
 :CREATED_BY: gpt-6.3-astra-high
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 03:34]
   Note: Private continuation of the integral sphere calculation.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 03:58]
+  Note: All odd generic fixed rays have a finite membership test. Exact three-edge group and five-edge level 48 and index, discriminant order, reviewed private PDFs. See 2026-12-12-congruence-closeout.md.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -36,10 +40,15 @@ Determine the congruence closure of odd-edge sunset monodromy at fixed generic m
 
 Work only in notes/C1459/. Use the private C1458 lattice and bundle theorems. Prove the generator statement from the Lauricella complement with source checks. Give rigorous local images or exact obstructions at bad primes, the simultaneous statement, independent review and limits. No export.
 
-* TODO Determine the congruence closure of odd-edge sunset monodromy at fixed generic masses
+* DONE Determine the congruence closure of odd-edge sunset monodromy at fixed generic masses
 :PROPERTIES:
 :ID: org:01a269d1-34ea-718a-af81-7f586279f6f3
 :ADDED: [2026-12-12 Sat 03:34]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 03:58] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 1. Distinguish the saturation from the translate lattice. For pairwise distinct subset sums, test whether mass conjugates and the diagonal generate the full one-parameter group.
