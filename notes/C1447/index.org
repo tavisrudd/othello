@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1447
 :LANE:     gem-mining
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1444 ceiling pass 2026-12-12: lever 1 (extend Lemma P/Theorem C beyond PG; polar-space rank-3 test first)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d8d555a6-b321-4e9d-a7ef-e5f22be69f4e
 :ID: org:01a2692b-1bb9-76c8-a4f2-6d7061b4d107
 :ADDED: [2026-12-12 Sat 00:32]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 00:34]
+  Agent: opus-5.5-medium
+  Session-ID: d8d555a6-b321-4e9d-a7ef-e5f22be69f4e
 :END:
 #+title: C1447 — Building rigidity: first-order thickenings of rank>=3 Moufang buildings are arithmetic (W_2); explain dim H^2(G(F_q), adjoint)=1
 #+date: 2026-12-12
