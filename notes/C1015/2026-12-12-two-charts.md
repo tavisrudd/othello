@@ -55,7 +55,12 @@ Put $W=\operatorname{span}_K L(\mathbf F_q)$, of dimension two or three. For eac
 \[
  \lambda=\frac{[p_s,U,V]}{[n,p_s+U,D]} .
 \]
-Both numerator and denominator are nonzero by the arc condition. Compare with another pair at the same $r$, using primes for its vectors. Cross multiplication gives a quadratic polynomial in $p_s$ vanishing on $A+L(\mathbf F_q)$. Taking two finite differences in additive directions kills terms of degree at most one. The resulting bilinear form vanishes on $W\times W$ by linearity.
+Both numerator and denominator are nonzero by the arc condition. Compare with another pair at the same $r$, using primes for its vectors. Cross multiplication gives a quadratic polynomial in $p_s$ vanishing on $A+L(\mathbf F_q)$. Taking two finite differences in additive directions kills terms of degree at most one. The resulting bilinear form vanishes on $W\times W$ by linearity. In detail, for $x,z\in W$ it gives
+\[
+ [x,U,V][n,z,D']+[z,U,V][n,x,D']
+ =
+ [x,U',V'][n,z,D]+[z,U',V'][n,x,D].
+\]
 
 **Exclude dimension three.** Evaluate that form at $n,z$ for arbitrary $z$. This gives
 \[
@@ -79,7 +84,7 @@ For distinct pairs of this color the sums are different, since their sum determi
 \]
 The slope of $Z(w)Z(w')$ equals the intercept on the vertical axis of the original chord for $u=1/w,v=1/w'$. It depends only on $w+w'$ by the concurrence at $s=0$. No three of the $Z$ are collinear since the coordinate change interchanges two homogeneous coordinates. Every four distinct nonzero labels summing to zero therefore form a parallelogram by their two independent pairs of parallel sides. Thus $\Delta(a)=Z(w+a)+Z(w)$ depends only on $a$ whenever both arguments are nonzero. Distinct pairs of the same difference are disjoint. These differences are additive by telescoping along $w,w+a,w+a+b$ with none zero. Hence $Z(w)+\Delta(w)$ is independent of $w\ne0$. Assign that value to $Z(0)$ to extend the affine additive chart.
 
-Return to homogeneous coordinates $[1:x:y]$. The reciprocal lift is $(Z_1(w),1,Z_2(w))$, so its constant $E$ is independent of $A=(1,0,0)$. The lemma applies. Since $B_{i+1}$ lies along $E$, its $x$ coordinate is nonzero. The $x$ coordinate of $B_i$ must be zero: otherwise $F_i\parallel B_i$ would contradict the constant middle coordinate in the reciprocal lift. Thus $B_i$ represents exactly $n$. This proves the second case.
+Return to homogeneous coordinates $[1:x:y]$. The reciprocal lift is $(Z_1(w),1,Z_2(w))$, so its constant $E$ is independent of $A=(1,0,0)$. Both charts span dimension three since their common projective points already contain an arc of size $q-1$. The lemma applies. Since $B_{i+1}$ lies along $E$, its $x$ coordinate is nonzero. The $x$ coordinate of $B_i$ must be zero: otherwise $F_i\parallel B_i$ would contradict the constant middle coordinate in the reciprocal lift. Thus $B_i$ represents exactly $n$. This proves the second case.
 
 ## 4. Descent, uniqueness and scope
 
@@ -97,13 +102,15 @@ Each square is now an affine parallelogram. Indeed the two differences around ei
 \[
  A+\sum_i \epsilon_i B_i,\qquad \epsilon_i\in\{0,1\}.
 \]
-In odd characteristic the diagonals of each square on the first two directions meet at the projective point represented by its midpoint. For the squares based at $0$ and at the third basis label these vectors are $A+(B_1+B_2)/2$ and $A+B_3+(B_1+B_2)/2$. They cannot represent the same point. Otherwise the first midpoint would represent $C_3$, yet it lies on the diagonal through the zero label and the label with bits one and two, whose secant cannot contain $C_3$ by the arc condition. The extra matching requires that very coincidence. In characteristic two both coordinate systems already give the required affine additive charts. Apply §2.
+In characteristic different from two the diagonals of each square on the first two directions meet at the projective point represented by its midpoint. For the squares based at $0$ and at the third basis label these vectors are $A+(B_1+B_2)/2$ and $A+B_3+(B_1+B_2)/2$. They cannot represent the same point. Otherwise the first midpoint would represent $C_3$, yet it lies on the diagonal through the zero label and the label with bits one and two, whose secant cannot contain $C_3$ by the arc condition. The extra matching requires that very coincidence. In characteristic two both coordinate systems already give the required affine additive charts. Apply §2.
 
-**Deletion of a conic point.** In the first translation family take the same $d+1$ directions. For the other concurrences of §3 it suffices to take every $r\ne0$ at just the labels $s$ of binary weight at most two in this basis. Indeed the mixed differences at zero on two basis directions require only those labels. The diagonal of the polar form is automatically zero. Bilinearity therefore gives the entire identity on $W$. The dimension-two argument needs only weight zero and one. The final slope argument needs only weight zero. This gives at most $d+1+(q-1)(1+d+\binom d2)$ blocks. The recovery of the missing vertex with all original incidences then follows from the reconstructed model.
+**Deletion of a conic point.** In the first translation family take the same $d+1$ directions. For the other concurrences of §3 it suffices to take every $r\ne0$ at just the labels $s$ of binary weight at most two in this basis. Indeed the mixed differences at zero on two basis directions require only those labels. The diagonal of the polar form is automatically zero. Bilinearity therefore gives the entire identity on $W$. The dimension-two argument needs only weight zero and one. The final slope argument needs only weight zero. This gives at most $d+1+(q-1)(1+d+\binom d2)$ blocks.
+
+**Descent with only the selected blocks.** Section 4 needs two different omitted labels. With the nucleus deleted, the two translation families omit $P_\infty$ and $P_0$ respectively. With $P_\infty$ deleted, the finite translation family omits $N$ and an $s=0$ block omits $P_r$ for $r\ne0$. Select one block of each kind. Each has at least two pairs, so both centers are defined over $K$. Joining each center to its omitted label gives two different lines by the reconstructed model over the closure. Their intersection descends the missing vertex to $K$. Frame normalization gives all remaining incidences without assuming any additional concurrence.
 
 ## Review and mystery ledger
 
-A cold mathematical referee read the full-design proof at revision 2d9da2e1c and recommended acceptance after minor revisions, without a priority verdict. The definition of a block, predecessor equations, additive extension and order of descent were clarified. §5 is a later strengthening. The old order-ten priority question and this reconstruction question are distinct. The obstruction in §1 explains why a third binary direction is useful. Sharp block counts and the history of this reconstruction remain open. The simultaneous recovery of an entire subfield uses the overlap of the two coordinate systems, even though one translation family alone allows many additive maps.
+A cold mathematical referee read the full-design proof at revision 2d9da2e1c and recommended acceptance after minor revisions, without a priority verdict. The definition of a block, predecessor equations, additive extension and order of descent were clarified. A second independent referee at 21f81ceed accepted the sparse argument subject to minor revision. The descent paragraph now uses only the selected blocks. The polarization formula, spanning condition and characteristic-zero case are explicit. The old order-ten priority question and this reconstruction question are distinct. The obstruction in §1 explains why a third binary direction is useful. Sharp block counts and the history of this reconstruction remain open. The simultaneous recovery of an entire subfield uses the overlap of the two coordinate systems, even though one translation family alone allows many additive maps.
 
 ## Sources and priority boundary
 
