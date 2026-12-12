@@ -5,7 +5,13 @@ import tempfile
 
 here = Path(__file__).resolve().parent
 base = here.parents[1] / 'visual-guide-sources' / here.name
-source = (base / 'comparison/guide.tex').read_text()
+# Freeze the original four-plate inputs so promotion does not reapply the insert.
+def original(name):
+    return subprocess.check_output(
+        ['git', 'show', 'e55cb46bd4116861ea5abb50074f6af6b7302f19:./' + name], cwd=base, text=True)
+
+
+source = original('comparison/guide.tex')
 for old, new in [
     (r'\pageno/4', r'\pageno/5'),
     ('in four plates', 'in five plates'),
@@ -28,7 +34,7 @@ for old, new in [
 with tempfile.TemporaryDirectory() as work:
     tmp = Path(work)
     (tmp / 'guide.tex').write_text(source)
-    make = (base / 'supplement.mk').read_text()
+    make = original('supplement.mk')
     for old, new in [('1 2 3 4 5)', '1 2 3 4 5 6)'), (' = 5;', ' = 6;'), ('n <= 5', 'n <= 6')]:
         assert make.count(old) == 1
         make = make.replace(old, new)

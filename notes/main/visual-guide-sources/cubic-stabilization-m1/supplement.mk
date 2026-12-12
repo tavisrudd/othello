@@ -7,7 +7,11 @@ export FORCE_SOURCE_DATE := 1
 export LC_ALL := C
 export TZ := UTC
 
-PAGE_FILES := $(addprefix page-,$(addsuffix .png,1 2 3 4 5))
+PAGE_NUMBERS := 1 2 3 4 5
+ifeq ($(notdir $(CURDIR)),comparison)
+PAGE_NUMBERS += 6
+endif
+PAGE_FILES := $(addprefix page-,$(addsuffix .png,$(PAGE_NUMBERS)))
 
 .PHONY: check update
 check update:
@@ -20,9 +24,9 @@ check update:
 		fi; \
 	done; \
 	if grep -E 'Overfull|Missing character|LaTeX (Font )?Warning' "$$work/guide.log"; then exit 1; fi; \
-	test "$$(pdfinfo "$$work/guide.pdf" | awk '/^Pages:/ {print $$2}')" = 5; \
+	test "$$(pdfinfo "$$work/guide.pdf" | awk '/^Pages:/ {print $$2}')" = $(words $(PAGE_NUMBERS)); \
 	pdfinfo -url "$$work/guide.pdf" > "$$work/links"; \
-	awk -v url="$(REPO_URL)" '$$3 == url { count[$$1]++ } END { for (n = 1; n <= 5; n++) if (count[n] != 1) exit 1 }' "$$work/links"; \
+	awk -v url="$(REPO_URL)" '$$3 == url { count[$$1]++ } END { for (n = 1; n <= $(words $(PAGE_NUMBERS)); n++) if (count[n] != 1) exit 1 }' "$$work/links"; \
 	mkdir "$$work/pages"; \
 	pdftoppm -png -r 180 "$$work/guide.pdf" "$$work/pages/page"; \
 	if [ "$@" = update ]; then \

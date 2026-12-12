@@ -33,7 +33,7 @@
  {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
  {\centering\sizeat{13}{16}\bfseries #1\par}
- \vspace{15pt}\repo\hfill\mono{\pageno/4}}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
 \newenvironment{fig}[1][1]{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=#1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
  \path[use as bounding box] (0,0) rectangle (12,5.4);}
@@ -70,19 +70,21 @@ $X\times\PP^1$ is irrational.\par}
 \vspace{19pt}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-\draw[secondary!55] (1,0)--(1,4.6);
-\foreach \y in {4.35,2.3,.25}\draw[blue,fill=white,thick](1,\y)circle(3.4pt);
-\node[right] at(1.43,4.55){\aug};
-\node[right] at(1.43,3.99){Rudd, v0.15.0 \quad The cubic theorem};
+\draw[secondary!55] (1,0)--(1,6.5);
+\foreach \y in {6.4,4.35,2.3,.25}\draw[blue,fill=white,thick](1,\y)circle(3.4pt);
+\node[right] at(1.43,6.6){\href{https://doi.org/10.5281/zenodo.21974256}{\textcolor{blue}{17 August 2026}}};
+\node[right] at(1.43,6.04){Rudd, v0.8.0 \quad Rank-two residue discriminant};
+\node[right] at(1.43,4.55){\textbf{\aug}};
+\node[right] at(1.43,3.99){Rudd, v0.15.0 \quad Faithful base change in the cubic proof};
 \node[right] at(1.43,2.5){\sep};
 \node[right] at(1.43,1.94){Rudd, v0.20.0 \quad All seventeen families and rational $H^3$};
 \node[right] at(1.43,.45){\gx};
 \node[right] at(1.43,-.11){Gong and Xu, arXiv v1 \quad An independent cubic proof};
 \end{tikzpicture}\par
 \vspace{16pt}
-\raggedright\captionline{\textbf{The core cubic proof was public on \aug.} See Theorem 1.1 and \S2 of that deposit. The plates compare the current \our{Fano manuscript} with \src{Gong and Xu, v1}. The dates link to the archived versions.}
+\raggedright\captionline{\textbf{The core formal proof was public on \aug.} See Theorem 1.1 and \S2 of that deposit. The plates compare the current \our{Fano manuscript} with \src{Gong and Xu, v1}. Rudd circulated versions in August. The timeline records deposits and the arXiv submission.}
 \end{minipage}
-\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in four plates}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in five plates}
 
 \plate{1}{THE SHARED PROBLEM}{A curve can look just like a cubic}
 {Blowups can insert pieces of lower-dimensional varieties. A useful count must recognize the cubic even when a curve has the very same ranks.}
@@ -144,7 +146,7 @@ Split it over an algebraic closure. Keep a whole generalized eigenspace at a tim
 \captionline{The gap test never asks for the full cohomological rank or for a specified pair of roots. See \our{Rudd, §2}.}
 \medskip
 The cubic passes. The genus-five curve fails at the last step.
-So would any eligible factor with exponents $0,-1$. That last example will matter on plate 4.
+So would any eligible factor with exponents $0,-1$. That last example will matter on plate 5.
 \end{panel}\hfill
 \begin{panel}
 \sub{Gong and Xu · a fixed polynomial}{from the paper}
@@ -163,7 +165,57 @@ The curve gives $(T-1/2)^2$, so it fails. How does the small calculation give a 
 \end{panel}
 \takeaway{One proof asks whether two classes differ. The other specifies the ranks and the polynomial.}
 
-\plate{3}{BIRATIONAL INVARIANCE}{Why can we count before and after a blowup?}
+\plate{3}{THE BLOWUP COMPARISON}{Why isn’t convergence enough?}
+{Iritani gives a formal change of coordinates. \href{https://arxiv.org/pdf/2508.05105v2}{\textcolor{blue}{KKPY, Theorem 4.5}} asserts an isomorphism on analytic domains. What does the cubic proof need?}
+\begin{panel}
+\sub{Keep two classes apart}{local argument}
+Rudd stays with formal series. Suppose two curve classes in the centre have the same image in the ambient variety. Sending both variables to $q$ would erase $x-y$.
+\begin{fig}
+\foreach \y/\a/\b/\c in {4.55/x/s/a,2.95/y/t/b}{
+ \node at(1.4,\y){$\c\a$};
+ \draw[axis](1.97,\y)--(4.5,\y);
+ \node[blue] at(5.55,\y){$\c q e^{\b}$};
+ \draw[axis](6.5,\y)--(9.1,\y);
+ \node at(10.2,\y){$\c$};}
+\node[secondary] at(7.8,5.03){read off};
+\node[secondary] at(7.8,4.08){$[qs]$};
+\node[secondary] at(7.8,2.48){$[qt]$};
+\node at(6,1.15){$ax+by\longmapsto q\,(ae^s+be^t)$};
+\node at(6,.35){zero image $\Longrightarrow a=b=0$};
+\end{fig}
+\captionline{Read the coefficients in the image of the sum. The source coefficients $a,b$ are scalars. Only the target has the independent divisor variables $s,t$.}
+\medskip
+For each finite group of terms with the same image, restrict the divisor variables to a line that gives distinct exponents. Successive derivatives give an invertible Vandermonde matrix. Each centre copy thus keeps its own information. Independent unit shifts then separate the spectra.
+\par\medskip
+\our{Rudd, §3}, faithful centre coordinates. See also \aug, Lemma 2.3.
+\end{panel}\hfill
+\begin{panel}
+\sub{Land inside the disc}{exact example}
+Gong and Xu need actual points. A series can converge and still miss its target. In the open unit disc its valuation must be positive. Take codimension $r=2$ and degree $d=4$.
+\begin{fig}
+\node at(6,4.85){$v(q)=1,\qquad v(\lambda)=-1$};
+\draw[blue!65,line width=2pt](6,2.35)--(11.2,2.35);
+\draw[secondary,->](.65,2.35)--(11.6,2.35);
+\draw[solidline,->](2.65,2.65) to[bend left=25]node[above]{$\times\,\lambda^{-2}$}(9.35,2.65);
+\draw[secondary,fill=white,thick](6,2.35)circle(3pt);
+\foreach \x/\y/\c in {2.65/-1/red,9.35/+1/blue}{
+ \fill[\c](\x,2.35)circle(3pt);
+ \node[\c]at(\x,1.7){$\y$};}
+\node at(6,1.7){$0$};
+\node[red]at(2.65,.75){$q^{-1}$ lies outside};
+\node[blue]at(9.35,.75){$\lambda^{-2}q^{-1}$ lies inside};
+\end{fig}
+\captionline{The axis records valuation. If this degree-four term occurs, its initial value is $c q^{-1}$ with $v(c)=0$. Grading adds $2$ to its valuation.}
+\medskip
+This checks one coordinate. The proof also controls convergence, absorbs divisor shifts and checks local invertibility. On the Hodge-class base, after possible finite étale torus covers and $u\mapsto\lambda^2u$, the comparison and its inverse preserve the lattices at $u=0$.
+\par\medskip
+\src{Gong and Xu, Lemma 3.5 and Theorem 3.6}.
+\end{panel}
+\par\vspace{11pt}
+\captionline{The same question arises for projective bundles. \href{https://arxiv.org/pdf/2508.05105v2\#page=47}{\textcolor{blue}{KKPY, Theorem 4.11}} refers back to the argument for Theorem 4.5. The example above concerns blowups.}
+\takeaway{Rudd can count with formal variables. Gong and Xu show where the variables can take values.}
+
+\plate{4}{BIRATIONAL INVARIANCE}{Why can we count before and after a blowup?}
 {A rank-two piece can disappear inside a larger primary factor if eigenvalues collide. Each proof must keep the pieces separate.}
 \begin{panel}
 \sub{Separate the copies}{from the paper}
@@ -203,7 +255,7 @@ See \our{Rudd, §§3–4} and \src{Gong and Xu, §4}.
 \end{panel}
 \takeaway{Both arguments use the same fourfold constraint. The proof of compatibility with blowups is different.}
 
-\plate{4}{BEYOND THE CUBIC}{Where do the two papers go next?}
+\plate{5}{BEYOND THE CUBIC}{Where do the two papers go next?}
 {One direction asks what survives throughout the Fano classification. Another asks how differently a variety and its powers can behave.}
 \begin{panel}
 \sub{Rudd · all seventeen families}{from the paper}

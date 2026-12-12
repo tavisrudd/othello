@@ -41,12 +41,16 @@ def render(alias, action):
         if alias == 'cubic-stabilization-m1':
             # The Firefox build checks the primary guide. Check the TeX guides here.
             readme = (work / 'README.md').read_text()
-            for companion in ('comparison', 'afterwards'):
+            for companion, count in [('comparison', 6), ('afterwards', 5)]:
                 prefix = f'visual_proof/{companion}/'
                 pages = re.findall(r'\]\(' + re.escape(prefix) + r'pages/(page-\d+\.png)\)\]'
                                    r'\(' + re.escape(prefix) + r'guide\.pdf\)', readme)
-                if pages != [f'page-{n}.png' for n in range(1, 6)]:
+                if pages != [f'page-{n}.png' for n in range(1, count + 1)]:
                     raise ValueError(f'{companion}: unexpected README sequence {pages}')
+                for name in pages:
+                    relative = Path(companion) / 'pages' / name
+                    if relative not in outputs:
+                        outputs.append(relative)
         if action == 'update':
             for relative in outputs:
                 shutil.copyfile(tree / relative, public / relative)
