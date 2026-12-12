@@ -452,7 +452,11 @@ The full proof is in `2026-12-12-lemma-p-elementary-proof.md`. It was drafted by
 - **A cohomology corollary (novelty unchecked).** By §6.7, $(E/C)^G \cong H^1(G,C) \cong H^2(G,K)$ whenever four conditions hold: $E^G = 0$, $H^1(G,E) = 0$, $H^1(G,\mathrm{Pts}) = 0$ and $H^2(G,\mathrm{Pts}) = 0$. Here $K = \mathfrak{gl}_3/\F_q$. The central-torus weight argument of Step 2 also covers $H^2(G_x,N)$: a nonzero term needs a sum of two or three powers of $p$ to be $\equiv 0 \bmod q-1$, which happens only for $q \in \{2,3,4,8\}$. Hence:
   $$\dim_{\F_q} H^2(\GL_3(\F_q),\ \mathfrak{gl}_3/\F_q) = 1 \quad \text{for every } q \notin \{2,3,4,8\},$$
   and the dimension is at least $1$ for $q = 8$. For $p > 3$ this agrees with the UGA VIGRE Algebra Group's Theorem 1.2.5. For $p = 2, 3$ that paper excludes these primes, so the statement may be new. A bounded literature check is needed first (Bell 1978, Dempwolff 1973). The weight argument for $H^2(G_x,N)$ should also be written out in full before any claim.
-- **The open item is an independent check of the elementary proof.** The steps most worth checking are Lemma 9 (centres and the homology commutator), Lemma 10 (linearity), and the normal-form step in Lemma 12.
+- **Independent check: PASSED (2026-12-12).** An adversarial sub-agent checked every lemma. It found one misstatement: Lemma 9 part 4 needs the centre to lie on $\tilde\ell_\infty$. It also flagged four terse steps. All five are fixed in the proof file. Its numerical replay of Lemma 10 gives $t_{c\kappa+\delta R} = c$ for $q = 3, 4$, which confirms linearity, $t_\kappa = 1$ and $t_C = 0$.
+  - Replay: `uv run --no-project --with python-flint==0.9.0 python notes/C1444/code/lemma_p_tw_check.py <q> 1`.
+  - Output: `results/lemma_p_tw_check.txt`, SHA-256 `553c8a94e8a6…`.
+  - Script SHA-256: `b4524c9aa714…`.
+  - The strict rows are the proof's conditions. The `relax+Kd` rows show the wrong value at $q = 4$ when the centre is not constrained to lie on $\tilde\ell_\infty$.
 
 **Source.** D. Keppens, *On the history of ring geometry (with a thematical overview of literature)*, arXiv:2003.02881v1. Cache key `arXiv:2003.02881`, SHA-256 `235e04a4b3f1…`. Read depth: partial, namely the §§ on Hjelmslev planes (Cronheim, Artmann), spaces over local rings (Lück, Machala) and embeddings, plus the bibliography entries [A17], [E13] and [J34].
 
