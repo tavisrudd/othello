@@ -8,9 +8,11 @@ at the figure. The pages together should explain why the argument works.
 ## Before drawing
 
 - [ ] The main guide tells the story of the whole paper. Read the current
-  abstract and introduction first. List **every abstract headline** in the
-  private plan and map each one to its theorem or passage and to the plate
-  where the reader learns the result, including its range and exceptions.
+  abstract and introduction first. Identify the **key headlines** and
+  trace them to the paper and to the plates that explain them. Select
+  supporting results for their explanatory value. Leave a detail in the
+  manuscript if it interrupts the story or crowds out a visual inference.
+  Follow the story even when the abstract lists results in a different order.
   Build the sequence around the paper's question, decisive idea and answer.
   Use examples to illuminate that argument. An interesting visual subset
   can have a separate, clearly labelled secondary guide. It never counts
@@ -305,11 +307,11 @@ reader's place and make the starting state recoverable.
 
 ## Sign-off
 
-- [ ] **Headline coverage.** Compare the final main guide alone with the
-  current abstract, claim by claim. Can the reader retell the paper's
-  argument and state each headline with the right hypotheses? Restore
-  missing results, even when their proofs are less pictorial. Mark where
-  the guide uses a result proved in the manuscript. Repeat after revisions.
+- [ ] **Story and exposition.** Read the final main guide alone. Can a
+  reader retell the argument and state the key headlines of the current
+  abstract with the right hypotheses? Give the hard transition space,
+  cut catalogue prose and mark results used from the manuscript. Repeat
+  after revisions.
 - [ ] **Mathematics.** Check each figure, formula, caption and conclusion
   against the pinned passage. Recheck signs, exceptional cases, counts,
   normalizations, arrows and legend against the drawing itself. For restyles,

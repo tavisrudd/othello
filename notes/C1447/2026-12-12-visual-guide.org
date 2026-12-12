@@ -32,7 +32,8 @@ incidence suffices. Exact counts, no private claims or electronic edition.
 
 * Author direction and abstract coverage
 
-Tavis requires the primary companion to tell the whole paper's story.
+Tavis prioritizes exposition and the key headlines. The central thread is
+the passage from counting to coordinates to isomorphism types.
 Include the ring headline directly and also give it a secondary visual proof.
 The exclusion of the puzzle above concerns the main narrative, not this
 additional approved supplement.
