@@ -63,6 +63,8 @@ Private follow-ups. Read the [[file:2026-12-12-ai-packet-triage.md][packet triag
 
 Private Flajolet follow-up. [[file:2026-12-12-flajolet-packet-triage.md][Packet triage and crossover calculation]] derives a candidate logarithmic shift and a two-point limit for moment-biased sample skewness. Compare against sharp results for independent sums before a paper decision. Sampling, digit representations and Borel quadrature stay private for Ergodis.
 
+Private [[file:2026-12-12-sunset-packet-triage.md][Packet V sunset triage]]. General operator construction and the sharp relative-error bound for repeated positive-chain queries stay with Ergodis. The three-step tradeoff and width formula already have local proofs.
+
 Start at [[file:../C1439/2026-12-11-c1439-skewness-bound.md][the theorem and interval certificate]]. Freeze the research inputs at =237d4be1bee2fff23fdf61474b8a9ed8d66ac740=. The dependency order is [[file:../C1439/2026-12-11-c1439-conference-segre.md][sphere and quartic]], [[file:../C1439/2026-12-11-c1439-skewness-period.md][absolute period]], [[file:../C1439/2026-12-11-c1439-skewness-cycle.md][cycle and CM normalization]], [[file:../C1439/2026-12-11-c1439-skewness-odd-primes.md][odd valuations]], then the final bound. This card can proceed independently of the wider C1439 reconstruction programme.
 
 * Scope and gate
