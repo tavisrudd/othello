@@ -21,7 +21,10 @@
 \newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
 \newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
-\newcommand{\sub}[1]{{\sz{16}{18}#1\par}\vspace{6pt}}
+\newcommand{\argumentlabel}[1]{\mbox{\color{secondary}\sz{9.5}{11.5}\itshape #1}}
+\newcommand{\sub}[2]{\par
+ \noindent\hbox to \linewidth{\sz{16}{18}#1\hskip 6pt\hfil\argumentlabel{#2}}\par
+ \vspace{6pt}}
 \newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
 \newcommand{\repo}{\href{https://github.com/tavisrudd/cubic-theta-notes}{\mono{github.com/tavisrudd/cubic-theta-notes}}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
@@ -106,7 +109,7 @@ The argument is provisional.
 \end{tikzpicture}
 \vspace{11pt}
 \raggedright
-\captionline{Schematic projection from the node \(p\). The solid generators
+\captionline{\argumentlabel{illustration} Schematic projection from the node \(p\). The solid generators
 lie in the cubic. Their directions form the exact complete intersection
 \(C_p=V(Q,D)\) in \(\mathbb P^3\) for \(F=x_0Q+D\).
 The dashed line shows a direction outside this curve.}
@@ -118,7 +121,7 @@ The dashed line shows a direction outside this curve.}
 \plate{1}{THE NODE AND THE RAY}{A node gives two directions}
 {The same vanishing cycle labels a toroidal divisor and, in the residue frame, points to the node of the cubic.}
 \begin{panel}
-\sub{Circle a critical value}
+\sub{Circle a critical value}{from the paper}
 Work over \(\C\). A cubic \(X=V(F)\subset\mathbb P(V)\) with only
 ordinary double points has independent local smoothing parameters
 \(t_i\) on a ten-dimensional equation slice. Near its \(i\)-th node the
@@ -152,7 +155,7 @@ cycle has column \(m_i\) up to sign. A positive loop adds \(m_i m_i^t\)
 to the period matrix. Thus \(\rho_i=\mathbb R_{\ge0}m_i m_i^t\).
 \end{panel}\hfill
 \begin{panel}
-\sub{Evaluate a linear form at the node}
+\sub{Evaluate a linear form at the node}{from the paper}
 For the projective volume numerator \(\omega\), take the double-pole
 residue of \(\ell\omega/F^2\). The \(A\)-periods give the comparison
 \(L_F\colon\C^5\to V\):
@@ -172,7 +175,7 @@ residue of \(\ell\omega/F^2\). The \(A\)-periods give the comparison
  \node[below] at (2.35,1.02) {square to label \(\rho_i\)};
  \node[below] at (9.75,1.02) {projectivize to locate \(p_i\)};
 \end{fig}
-\captionline{Schematic linear comparison. The point on the right is
+\captionline{\argumentlabel{illustration} Schematic linear comparison. The point on the right is
 the line \([L_Fm_i]\). Squaring the vector on the left removes its sign.}
 \medskip
 
@@ -188,7 +191,7 @@ across the node divisors.
 \plate{2}{FOURIER SURVIVAL}{The cubic term survives}
 {Cross out the modes with positive boundary exponent. Now differentiate the two surviving frequencies twice.}
 \begin{panel}
-\sub{Keep the modes with exponent zero}
+\sub{Keep the modes with exponent zero}{local argument}
 Use toroidal coordinates \((s,Z)\) in the marked chart, with
 \(\Omega=Z+\sum_i(\log s_i)m_i m_i^t/(2\pi\ii)\).
 For an odd characteristic \([a,b]\) fixed by every ray translation,
@@ -223,7 +226,7 @@ the unique triple point of its theta divisor to zero. This selects an odd charac
 vanishes along the family by continuation.
 \end{panel}\hfill
 \begin{panel}
-\sub{Why the sign disappears}
+\sub{Why the sign disappears}{local argument}
 \begin{fig}{3.9}
  \node[cobalt,anchor=east] at (2.75,3.13) {$e^{-\pi\ii z_1}$};
  \node[cobalt,anchor=east] at (2.75,1.26) {$e^{\pi\ii z_1}$};
@@ -263,7 +266,7 @@ to be divisorial, so this test on the one-node locus suffices.
 \plate{3}{PROJECTION}{Project from the recovered node}
 {On a line through the node, divide out the known double intersection and read the residual linear equation.}
 \begin{panel}
-\sub{Restrict the cubic to one line}
+\sub{Restrict the cubic to one line}{local argument}
 Put \(p=[1:0:0:0:0]\), write \(F=x_0Q(x)+D(x)\) and
 let \(u\in\mathbb P^3\) be a direction. On
 \(\ell_u\colon [s:t]\mapsto[s:tu]\) the restriction is
@@ -288,7 +291,7 @@ let \(u\in\mathbb P^3\) be a direction. On
  \node[anchor=west] at (8.27,3.12) {$Q(u)=0,\ D(u)\ne0$};
  \node[anchor=west] at (8.27,1.25) {$Q(u)=D(u)=0$};
 \end{fig}
-\captionline{Incidence on three projective lines drawn at the same scale.
+\captionline{\argumentlabel{illustration} Incidence on three projective lines drawn at the same scale.
 Hold the diamond fixed and let \(Q(u)\) vanish. The residual point
 first meets the diamond. The residual equation vanishes identically
 when both coefficients vanish. Positions away from the diamond are schematic.}
@@ -300,7 +303,7 @@ local equation is the suspension \(x'_0Q+D|_{Q=0}\), so the
 other nodes appear as nodes of \(C_p\).
 \end{panel}\hfill
 \begin{panel}
-\sub{Keep one ray of the period}
+\sub{Keep one ray of the period}{from the paper}
 For \(v=m_i\), the corresponding boundary divisor has a
 genus-four period obtained on \(v^\perp/\Z v\). One keeps the lower
 block in a basis with \(v=e_1\). Collino--Murre identify it with
@@ -331,7 +334,7 @@ from the canonical ideal. Changing the lift of \(D\) shifts \(x_0\).
 \plate{4}{SMOOTHING THE NODES}{Read the smoothing directions}
 {The ray coordinate vanishes once when its node persists. The heat equation supplies five independent transverse equations.}
 \begin{panel}
-\sub{Exponentiate the Picard--Lefschetz logarithm}
+\sub{Exponentiate the logarithm}{local argument}
 Put \(M_i=m_i m_i^t\). The marked period has the expression
 \[
  \Omega=\Psi+\sum_i\frac{\log t_i}{2\pi\ii}M_i,
@@ -358,12 +361,12 @@ among symmetric variations.
  \draw[flow] (4.65,2.82)--(7.33,2.82)
      node[midway,above] {period map};
 \end{fig}
-\captionline{Schematic two-coordinate sections. The dashed and
+\captionline{\argumentlabel{illustration} Schematic two-coordinate sections. The dashed and
 solid divisors pull back individually with order one.
 Independence on the cubic slice gives their transverse crossings.}
 \end{panel}\hfill
 \begin{panel}
-\sub{Cut out the marked tenfold}
+\sub{Cut out the marked tenfold}{local argument}
 Let \(T(z)=A_3(z,z,z)\) with \(A_3\) symmetric. In the
 full symmetric period variation \(B\), the heat equation reads
 \[
@@ -400,7 +403,7 @@ theorem identifies the equation slice with \(S\) as analytic germs.
 \plate{5}{THE CHARACTERISTIC}{Recognize the mark from a ray}
 {At a specified ray, ask for an ordinary node of the theta cubic. This is a rank-four test on a genus-four theta coefficient.}
 \begin{panel}
-\sub{Look at the quadratic coefficient}
+\sub{Look at the quadratic coefficient}{visual proof}
 Take an odd \(\beta\) fixed by every individual ray translation
 with vanishing normalized gradient. Write \(h_\beta\) for its
 genus-four coefficient as on Plate 2. The cubic term of the normalized theta function is
@@ -426,12 +429,11 @@ this quadric is nonsingular.
  \node[cobalt,anchor=west] at (8.35,2.0) {one ruling};
  \node[ochre,anchor=west] at (9.02,3.4) {other ruling};
 \end{fig}
-\captionline{The two rulings of the Segre quadric drawn as a grid.
-The corner labels give the exact equation \(z_{00}z_{11}-z_{01}z_{10}=0\).
-The grid records which lines meet.}
+\captionline{\argumentlabel{illustration} The grid shows how the two rulings of the Segre quadric intersect.
+The corner labels give the exact equation \(z_{00}z_{11}-z_{01}z_{10}=0\).}
 \end{panel}\hfill
 \begin{panel}
-\sub{Test a twist of a ruling}
+\sub{Test a twist of a ruling}{from the paper}
 Up to a unit and a linear change of coordinates, the notes identify
 \(h_\beta\) with a determinant-of-cohomology theta equation at a ruling
 pencil twisted by a multidegree-zero two-torsion class. At the ruling, the differential of
@@ -466,7 +468,7 @@ odd characteristics.
 \plate{6}{EXHAUSTION AND DESCENT}{Account for the whole germ}
 {A local inverse on one slice identifies an incoming family. The proposed open immersion needs every incoming branch and its symmetries.}
 \begin{panel}
-\sub{Intersect a branch with the boundary}
+\sub{Intersect a branch with the boundary}{local argument}
 Let \(Y\) be the reduced coarse second Voronoi closure of the
 smooth cubic intermediate Jacobians. At a nodal period of positive
 torus rank each ten-dimensional branch meets the boundary in dimension
@@ -491,7 +493,7 @@ gives two possible general rank-one sources for these intersections.
   \node[below,vermilion] at (.15,-.21) {bridge};
  \end{scope}
 \end{fig}
-\captionline{Dual graphs. A uses an illustrative cut with four
+\captionline{\argumentlabel{illustration} Dual graphs. A shows a sample cut with four
 edges in a reducible \((3,3)\) curve. All proper cuts of the actual
 projection curve have at least three edges. B has one separating node
 between an elliptic curve and a hyperelliptic genus-three curve.}
@@ -504,7 +506,7 @@ fiber and properness force the projected curves to approach \(C_p\),
 and the canonical ideals bring the pointed cubics into the local slice.
 \end{panel}\hfill
 \begin{panel}
-\sub{Use the general point, then take the quotient}
+\sub{From a branch to the quotient}{from the paper}
 At a general A point properness identifies the whole period germ
 with the one-node image. Each branch through the original center
 therefore shares a ten-dimensional open piece with the slice image.
@@ -537,7 +539,7 @@ and the schematic rigidified stack image.
 \plate{7}{ONE ELLIPTIC TAIL}{One cusp leaves a vertex}
 {Projection from an ordinary cusp gives a canonical curve on a quadric cone. Read the cone and the cubic section at different Taylor orders.}
 \begin{panel}
-\sub{Find the missing direction in the Hessian}
+\sub{Find the missing direction in the Hessian}{from the paper}
 At the cusp write \(F=x_0q(z)+p(z)\), where \(q\) has rank three.
 For a generator \(v\) of its kernel, \(p(v)\ne0\).
 The genus-four curve \(C=V(q,p)\) misses the vertex \([v]\).
@@ -556,7 +558,7 @@ The genus-four curve \(C=V(q,p)\) misses the vertex \([v]\).
  \node[anchor=west,cobalt] at (9.12,1.95) {point of \(C\)};
  \draw[axis] (9.08,1.97)--(7.82,2.22);
 \end{fig}
-\captionline{Follow the dashed ruling from the vertex. The dots mark its three
+\captionline{\argumentlabel{illustration} Follow the dashed ruling from the vertex. The dots mark its three
 intersections with \(C\). The rings show only their heights on the
 cone, with the far side dotted.}
 \medskip
@@ -568,7 +570,7 @@ For a smooth core and tail the known product is
 The exceptional line keeps the elliptic modulus, including the nodal tail.
 \end{panel}\hfill
 \begin{panel}
-\sub{Differentiate at the vertex}
+\sub{Differentiate at the vertex}{local argument}
 Use the normalized even ruling theta function \(h\) on the core.
 In the dualizing frame put \(Q=h''(0)\) and \(K=h^{(4)}(0)\). The
 working jet identity reads
@@ -587,7 +589,7 @@ three roots of the section on that ruling.
    \node[below=5pt] at (\x,2.46) {$H'(y_\j)=0$};}
  \node[below] at (6.05,.81) {$H'(y)=4K(v,v,v,v)\prod_j(y-y_j)$};
 \end{fig}
-\captionline{One affine ruling coordinate, with three distinct
+\captionline{\argumentlabel{illustration} One affine ruling coordinate, with three distinct
 roots. The displayed factorization is exact. The collinear positions
 schematize the roots, which may be complex.}
 \medskip
@@ -604,7 +606,7 @@ The proposed one-cusp immersion also uses the nodal inverse.
 \plate{8}{TWO LABELLED TAILS}{Two tails remember a contact}
 {A theta-line gives a square on the quartic. Its two roots supply an assignment to the elliptic factors, and the choices meet at a double root.}
 \begin{panel}
-\sub{Choose which contact goes first}
+\sub{Choose which contact goes first}{from the paper}
 In the marked product \(E_1\times E_2\times\bar t_3(D)\),
 \(D\) is an irreducible nodal plane quartic (allowing a smooth one)
 or two smooth transverse conics. A theta-line \(L=0\) cuts out
@@ -645,7 +647,7 @@ cover by adjoining a square root of each smoothing parameter for
 degree two over the line cover.
 \end{panel}\hfill
 \begin{panel}
-\sub{Keep both elliptic-to-core rows}
+\sub{Keep both elliptic-to-core rows}{local argument}
 After elimination and removal of the node factors, two pairings
 remain. Their matrices depend analytically on both columns.
 Near a collision the cyclic basis gives
