@@ -81,19 +81,27 @@ Let (K) be a field, let (L_0,\ldots,L_{2m-1}) be lines in
 \(\operatorname{PG}(2,K)\) with no three concurrent, and let \(\mathcal F\)
 be a one-factorization of (K_{2m}). Suppose that for every factor
 \(M\in\mathcal F\) there is a transversal (T_M) containing all (m) star
-points (L_i\cap L_j) with (ij\in M).
+points (L_i\cap L_j) with (ij\in M), and assume \(m\ge2\).
+The star points are distinct by the carrier hypothesis. No transversal is a
+carrier, since each factor has an edge avoiding any given vertex. Each factor
+determines a unique transversal, and distinct factors meet each carrier at
+different star points, so their transversals are distinct.
 
 **Star-factorization interpolation theorem.** Choose defining forms
 \(\ell_i,t_M\), put (P=\prod_i\ell_i) and
 \(Q=\prod_{M\in\mathcal F}t_M\). There are nonzero scalars (c_i), unique
-up to common scaling, such that
+for these fixed defining forms, such that
 
 \[
  Q=\sum_i c_i\frac{P}{\ell_i}.
 \]
 
-For every edge (ij\in M), restriction to (T_M) and cancellation of the
-two simple poles at (L_i\cap L_j) give
+For every edge (ij\in M), restrict this identity to (T_M). At (L_i\cap L_j),
+the terms other than (i) and (j) vanish to order at least two. The sum of
+terms (i) and (j) is \((c_i\ell_j+c_j\ell_i)\prod_{k\ne i,j}\ell_k\),
+and the product is nonvanishing there. Thus the linear section
+\(c_i\ell_j+c_j\ell_i\) vanishes to order at least two on (T_M), hence
+identically there. The carrier forms are independent in pairs, so
 
 \[
  t_M\ \doteq\ c_j\ell_i+c_i\ell_j.
@@ -159,11 +167,12 @@ This has three useful general forms.
    one-factorization containing just one Hamilton pair has all its
    transversals in one pencil.
 3. Fix vertex (0), label a factor by its partner (k) at (0), and attach
-   the triple \(\{i,j,k\}\) whenever (ij\in M_k\). In characteristic two,
-   (1) makes the three corresponding transversal forms collinear in their
-   parameter plane. Therefore it is enough that these triples have connected
-   closure under union of triples sharing two labels. A Hamilton pair implies
-   this closure condition, but is not necessary.
+   the triple \(\{i,j,k\}\) whenever \(ij\in M_k\) avoids (0). In
+   characteristic two, (1) makes the three corresponding transversal forms
+   collinear in their parameter plane. It is enough that these triples have
+   connected closure under union of triples sharing two labels. One can also
+   combine triples from different base vertices by identifying labels with
+   their factors before taking closure.
 
 The factor (2) in (2) is the invariant mechanism behind the odd/characteristic-
 two split seen in the seven-concurrence calculation. It replaces a normalized
@@ -171,38 +180,80 @@ ratio accident by a projective parity holonomy.
 
 ## Universal order-ten pencil theorem
 
-The Hamilton-pair theorem admits a complete order-ten closure.
+> **Theorem.** Let \(K\) be a field, and let \(L_0,\ldots,L_9\) be ten distinct
+> lines in \(\operatorname{PG}(2,K)\) with no three concurrent. Fix a
+> one-factorization of \(K_{10}\). If the five star points of each factor
+> are collinear, then the nine transversals of that factorization form a pencil.
 
-> **Theorem.** Let (L_0,\ldots,L_9) be ten lines in
-> \(\operatorname{PG}(2,K)\) with no three concurrent. If the edges of
-> (K_{10}) admit a one-factorization such that the five star points belonging
-> to every factor are collinear, then the nine factor transversals form a
-> pencil. This holds over every field and for every one-factorization of
-> (K_{10}).
+Choose any two factors \(A,B\). Their union is an alternating ten-cycle or
+the disjoint union of a four-cycle and a six-cycle. Let \(W=\langle t_A,t_B\rangle\)
+and write \(q_i=u_i\bmod W\). By (1), the endpoint classes of each alternating
+edge are negatives, so within a component the classes alternate by distance
+parity. For any factor \(M\) and any edge \(ij\in M\), we also have
+\[
+ t_M\in W\quad\Longleftrightarrow\quad q_i+q_j=0.
+\]
+In particular, a zero sum on one edge forces a zero sum on every edge of
+that factor. The two generators of \(W\) are independent, so if all the
+factor forms lie in \(W\), its annihilator is their common point over \(K\).
 
-Here (m=5) is odd. Thus the preceding theorem makes the pencil conclusion
-immediate as soon as the factorization has one Hamilton pair. The direct
-rooted lemma proved below handles the complementary case without a global
-one-factorization census.
+In the ten-cycle case the Hamilton-pair theorem applies with \(m=5\).
+For cycle type \(4+6\), write the alternating classes on the two cycles as
+\(p,-p\) and \(q,-q\), respectively. Neither \(p\) nor \(q\) is zero, since
+otherwise the carrier forms on that cycle lie in \(W\), contradicting the
+independence of any three carrier forms.
 
-- If at least one pair of factors is Hamilton, the odd-half theorem gives the
-  pencil directly.
-- If no pair is Hamilton, every factor pair has
-  cycle type (4+6). Its parity constraints are the twelve triples of the
-  Steiner triple system (AG(2,3)) on the nine factor forms. Adding any other
-  collinear triple makes the two-point closure all nine, so a non-pencil
-  realization would have to be an exact projective representation of
-  (AG(2,3)). Ziegler's classical coordinatization says that such a
-  representation exists precisely when the field contains a root of
-  \(\omega^2-\omega+1\); it is not restricted to characteristic three.
-  The exceptional factorization itself has the transparent affine form
+In characteristic two the classes on the six-cycle are equal. Every
+perfect matching has an edge internal to those six vertices because only
+four vertices lie outside. That edge has zero sum, so its factor lies in
+\(W\).
+
+In characteristic different from two, take the chord between two opposite
+vertices of the six-cycle. Its endpoints have distance three and their
+classes sum to zero, so the chord's factor \(C\) lies in \(W\). It differs
+from \(A\) and \(B\). If \(C\) had no edge joining the cycles, its edges on
+the four-cycle would have to be the two diagonals, since \(A\) and \(B\) use
+all four sides. Each diagonal has sum \(\pm2p\ne0\), a contradiction.
+A joining edge of \(C\) has zero sum and therefore \(q=\pm p\). There are
+now five vertices of each sign. Every perfect matching has an edge crossing
+between the two odd parts, so every factor lies in \(W\).
+
+In characteristic different from two, the pencil conclusion in either
+cycle case makes the hypotheses impossible. Every graph edge has zero
+quotient sum, and the three sums on any triangle force all its classes
+to vanish. Its three carrier forms would then lie in \(W\).
+
+### The affine residue and its earlier geometric obstruction
+
+The rooted classification below identifies the Hamilton-free factorization
+with the affine plane \(\operatorname{AG}(2,3)\). Its factors have the form
   \[
   M_a=\{\{\infty,a\}\}\cup
       \{\{x,y\}:x+y=-a\},\qquad a\in\mathbf F_3^2,
   \]
-  and automorphism-group order 432. Thus the appearance of the affine-plane
-  shadow is structural, not an accidental isomorphism found after the census.
-  Write (z=u_\infty). The edge \(\infty a\in M_a\) and (1) give
+and the design has automorphism-group order 432. For distinct \(a,b\), let
+\(L=a+D\) be their affine line with direction \(D\). The four-cycle of
+\(M_a,M_b\) uses \(\infty\) and the three points of \(L\). On the other two
+cosets of \(D\), both matchings exchange the cosets, by \(x\mapsto-a-x\)
+and \(x\mapsto-b-x\), respectively. The cosets are thus the two parts of
+the six-cycle. For a base \(x\) in one coset, the three vertices \(y\) in
+the other coset give the three factor labels \(-x-y\) on \(L\). These
+odd-distance edges force the three forms of \(L\) into the pair's pencil.
+Every affine line arises this way. A base on the four-cycle gives only two
+labels.
+
+An extra collinear triple whose affine labels span the affine plane would
+force all nine forms into one pencil. Closure under affine third points
+follows from the forced triples. Translating one of the extra labels to zero leaves two
+independent vectors, which generate all of \(\mathbf F_3^2\) by taking third
+points, first giving negatives and then sums. In characteristic two the
+argument with the six-cycle above already proves the pencil conclusion.
+The characteristic-two triples at \(\infty\) alone give the twelve separate
+Steiner blocks. The earlier closure replay takes triples over all ten bases.
+
+For the geometric obstruction in characteristic different from two, assume
+the transversals are not a pencil, so the collinear triples are exactly the
+affine triples. Write \(z=u_\infty\). The edge \(\infty a\in M_a\) and (1) give
 
   \[
   u_a=-z+s_at_a
@@ -220,11 +271,10 @@ one-factorization census.
   (012) and (036) meet only at Hesse point (0), while (138) avoids
   that point. Their three vector planes have zero total intersection.
   Therefore (z=0) whenever (2\ne0), impossible for a carrier defining
-  form. In characteristic two, the universal characteristic-two triple
-  closure already forces the nine transversals to be a pencil. This kills the
-  exceptional class over every field without coordinates or row reduction.
+  form.
 
-  Only six instances of (1) are used. In affine-point labels they are the
+  Once these incidences are established, the three-plane calculation uses
+  six instances of (1). In affine-point labels they are the
   three edges \(\infty0,\infty1,\infty3\) and
 
   \[
@@ -246,7 +296,8 @@ one-factorization census.
   (u_\infty=0\). Those computations are no longer load-bearing for the
   theorem.
 
-The global 396-class census can now be removed from the load-bearing proof.
+### Rooted classification of the Hamilton-free factorization
+
 Fix one factor (F), and regard its five edges as the vertices of a (K_5).
 For every other factor (G), the assumed absence of a Hamilton pair means that
 (F\cup G) has cycle type (4+6). Let (s(G)) be the pair of (F)-edges in its
@@ -257,29 +308,24 @@ four original graph edges between the two (F)-edges indexed by (e) give
  2d_e+\sum_{f\cap e=\varnothing}d_f=4.             \tag{2a}
 \]
 
-The nonnegative integral solutions with (\sum d_e=8) have only two
-(S_5)-orbits, and this needs no finite search. The disjointness graph on
-(E(K_5)) is the Petersen graph. Its adjacency operator (A) acts by (-2) on
-the four-dimensional standard module
+The disjointness graph on \(E(K_5)\) is the Petersen graph, with adjacency
+operator \(A\). To solve (2a), work over the rationals, independently of
+the characteristic of \(K\). Summing gives \(\sum_e d_e=8\). With
+\(r_i=\sum_{j\ne i}d_{ij}\), the disjoint sum in (2a) is
+\(8-r_i-r_j+d_{ij}\). Thus \(3d_{ij}=r_i+r_j-4\) and \(\sum_i r_i=16\),
+giving
 
 \[
- (a_i)_{i=0}^4\longmapsto (a_i+a_j)_{ij},
- \qquad \sum_i a_i=0,
-\]
-
-while it acts by (3) on constants. Hence all rational solutions of (2a) have
-the form
-
-\[
- d_{ij}=\frac45+a_i+a_j=x_i+x_j,
- \qquad \sum_i x_i=2.                              \tag{2b}
+ x_i=\frac{r_i-2}{3},\qquad d_{ij}=x_i+x_j,\qquad
+ \sum_i x_i=2.                                     \tag{2b}
 \]
 
 Because every (x_i+x_j) is integral, all (x_i) have the same fractional
 part. Pair sums make that fractional part either (0) or (1/2), and the sum
 of five (x_i) rules out (1/2). Thus the (x_i) are integers. Nonnegativity of
-all pair sums rules out a negative entry: a unique negative entry would force
-the other four to be at least one and make their sum exceed two. Therefore
+all pair sums rules out a negative entry. If one entry is \(-k\) with
+\(k\ge1\), the other four are at least \(k\), making the sum at least \(3k>2\).
+Therefore
 the only partitions of two are
 
 \[
@@ -385,8 +431,10 @@ only (10) and (7). Hence the two cycles must meet in exactly zero or three
 edges. The rooted certificate independently enumerates all 243 potential-code
 words and checks the displayed weight distribution.
 
-This reduction has a direct rooted completion lemma. After fixing endpoint
-labels on the five edges of (F), the star pattern has 640 exact-cover
+This reduction has a direct rooted completion lemma. Fix endpoint labels
+on the five edges of (F) and one representative of each quota pattern by
+fixing its distinguished pair or two-part. Permutations of the five base
+edges lift to vertex permutations. The star representative has 640 exact-cover
 completions. Their numbers of Hamilton pairs away from (F) are respectively
 (0,12,16), with multiplicities (16,192,432). The sixteen Hamilton-free
 completions form one orbit under the explicit
@@ -817,7 +865,7 @@ carrier line, so the deletion version remains a distinct extension problem.
 
 ## Exact finite certificate
 
-The load-bearing finite lemma now has the smaller pure-Python bundle
+The rooted classification has the pure-Python bundle
 `c1015_zero_hamilton_rooted.py`, `c1015_zero_hamilton_rooted.json`, and
 `c1015_zero_hamilton_rooted.sha256`. Replay from the repository root with
 
