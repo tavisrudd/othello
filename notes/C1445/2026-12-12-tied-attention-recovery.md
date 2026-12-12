@@ -59,7 +59,7 @@ Consequently cluster $j$ has matching error at most $C_j |P-P'|^{1/n_j}$. The co
 
 Here are details to avoid both a noiseless-jet assumption and an oracle for $\mu$. Normalize all nonzero response differences on the full compact parameter space by their $L^2(\mu)$ norms. This family has compact closure in $C(B)$. Indeed, two sequences of caches have convergent subsequences. For distinct limits the denominator stays positive by injectivity. Equality of responses forces proportional partition functions, equality at zero fixes the ratio, and generic lines distinguish finite atomic measures. For identical limits apply (1) there. The normalized functions are bounded and equicontinuous, so compactness follows. The closure still consists of unit $L^2(\mu)$ functions.
 
-On a known bounded query box containing the support take a countable dense list of continuous vector tests in the sup-norm unit ball, for instance normalized rational polynomials. Restrict to the box throughout the compactness argument, enlarging $B$ as needed. Define
+Take all vector polynomials with rational coefficients, composed on the output side with Euclidean projection onto the closed unit ball. This countable list of globally bounded continuous tests is dense in the continuous sup-norm unit ball on any compact query box by polynomial approximation and nonexpansiveness of projection. The estimator needs no box size. For the proof fix any such box containing the support and enlarge $B$ as needed. Define
 \[
  \|g\|_*=\sum_{a\ge1}2^{-a}|\mathbb E_\mu\,\phi_a(Q)\cdot g(Q)|.
 \]
