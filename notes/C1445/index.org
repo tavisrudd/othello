@@ -37,7 +37,7 @@ Start at [[file:../C1439/2026-12-11-c1439-skewness-bound.md][the theorem and int
 :ADDED: [2026-12-11 Fri 19:55]
 :END:
 
-Scope covers =notes/C1445/=, =papers/skewness-k3/=, the two exporter registry entries and the matching summary and local copies per export conventions. Tavis owns public release and venue. No publication or DOI is recorded.
+Scope covers =notes/C1445/=, =papers/skewness-k3/=, the two exporter registry entries and the matching summary and local copies per export conventions. Tavis owns public release and venue. Zenodo records v0.1.0 on 2026-12-12. All versions use https://doi.org/10.5281/zenodo.25111166 and the first release is https://doi.org/10.5281/zenodo.25111167.
 
 The result to verify is the exact central ordinate of the continuous density of uncorrected skewness for six iid normal observations. The normalization of the real period and the elimination of the last scalar must both survive. The switching rate in =conference-noise-metastability= is reserved for a later revision. Exclude any claim to the entire distribution.
 
@@ -47,7 +47,7 @@ The result to verify is the exact central ordinate of the continuous density of 
 :ADDED: [2026-12-11 Fri 19:55]
 :END:
 
-Local v0.1.0 is tagged and verified. Items 2 and 3 are complete. Item 4 has two cold reports and an adjudicated revision. Pending author review, public metadata and the broader literature audit. No priority claim.
+Published v0.1.0. The Zenodo versions API confirmed one release and the two identifiers above. The paper and portfolio carry the DOI metadata in =d6d67ea73=. Items 2 and 3 are complete. Item 4 has two cold reports and an adjudicated revision. The broader literature audit remains open. No priority claim.
 
 1. Audit priority separately for the ordinate, the equivalent integral and the exact period normalization. Record search coverage and source depth under the repository literature conventions. Verify the original imported statements, including the discriminant and lattice convention.
 2. Obtain an independent end-to-end mathematical read of the pinned chain without the prior reviews. Trace every factor from the coarea formula through the two integral models to the analytic intervals. Replay the certificate and check correspondence with its estimates. Record unresolved issues with exact locations.
