@@ -1,0 +1,422 @@
+\section{Vanishing cycles and the interval solutions}\label{sec:cycles}
+
+Assume $n\ge4$ and put $m=n-3$. Fix a basepoint $\tau$ in the
+upper half-plane and use upper paths throughout. We first show that
+the corrections in \eqref{eq:jump} span the solution space. Each
+correction is the period of a sum of spheres, one for each choice
+of the positive coordinates at a critical point. To compute the
+monodromy we will intersect these spheres two at a time.
+For the order proofs retain Lemma~\ref{lemma:span} and the
+matrices \eqref{eq:action}. The integral basis in
+Proposition~\ref{prop:sign-lattice} will also matter in
+Section~\ref{sec:thin}.
+
+\subsection{The one relation among the corrections}
+
+In the space $W$ of vector solution germs at $\tau$, let $F_j$ be
+the continuation of $Y$ from $(t_{j+1},t_j)$, with $F_0=F_{n-1}=0$.
+Put $V_k=F_k-F_{k-1}$. On the left of $t_k$, with $u=t_k-t>0$,
+\begin{equation}\label{eq:cycle-germ}
+ V_k=\ii^{k-1}K_k u^\nu Z_k(u),\qquad 1\le k\le n-1 .
+\end{equation}
+At the lower endpoint we use the reflected shell, writing its
+analytic factor on the right as $Z_{n-1}(-x)$ for $x=t-t_{n-1}>0$.
+Continuing $x^\nu$ above zero and subtracting gives the phase
+$-e^{\ii\pi\nu}=\ii^{n-2}$.
+
+\begin{lemma}\label{lemma:span}
+The $V_k$ span $W$ and their only relation up to scalars is
+$\sum_{k=1}^{n-1}V_k=0$. In particular $F_1,\ldots,F_{n-2}$
+form a basis.
+\end{lemma}
+\begin{proof}
+Given a relation $\sum_k a_k V_k=0$, place the solution
+$\sum_{k\le j}a_k V_k$ on $(t_{j+1},t_j)$ and zero on the exterior
+intervals. We claim that this gives a distributional solution of
+\eqref{eq:system} on the whole line. Near $t_k$ subtract $a_kY$,
+which already solves the system in distributions by
+Proposition~\ref{prop:system}. The two remaining pieces are upper
+continuations of one another.
+
+For any such continuation $U$ the bracket $\B U$ has the same finite
+limit on both sides. Indeed, complete $Z_k(u)$ to a holomorphic frame.
+The first column of the system matrix in this frame is
+$(\nu/u,0,\ldots,0)^t$ by \eqref{eq:cycle-germ}. Only the first row
+can have a pole, by the residue assertion of
+Proposition~\ref{prop:system}. Thus the other coordinates extend
+analytically across zero and the first satisfies
+$y'=(\nu y+g(u))/u$ with $g$ analytic. Integrating after multiplication
+by $u^{-\nu}$ gives an analytic part and a multiple of $u^\nu$,
+with a possible $u^\nu\log u$ term at integral $\nu$. Since $\nu\ge0$,
+$U$ is locally integrable and $\B(t)Z_k(u)=O(u)$ kills the first
+coordinate in the limit. Integration by parts now gives the claim.
+
+A compactly supported solution is determined by the mass of its first
+entry. Pair \eqref{eq:system} with $t^q$ for $q=0,1,\ldots$, inserting
+a cutoff equal to one near the support. The coefficient of the
+degree-$q$ moment of $M_j$ on the right, after moving the term from
+$3D(jtM_j)$ across, is $j(j+n-3+3q)$. The other moments have degree
+$q-1$ or come from $M_{j-2}$ at degree $q$. Thus, given the degree-$q$
+moment of $f$ and all earlier moments, ascending in $j$ determines
+the whole column at degree $q$. The entry $M_3=ntf/3$ gives the
+next moment of $f$. Vanishing of all moments forces a compactly
+supported distribution to vanish by its entire Fourier transform.
+
+The construction is injective on relations, since successive
+differences recover $a_k V_k$ and each $V_k$ is nonzero.
+Telescoping gives one relation, hence all of them. Now
+$\dim W=n-2$ and $F_j=\sum_{k\le j}V_k$.
+\end{proof}
+
+\subsection{Spheres and their periods}
+
+Write $Q$ for the complex affine quadric $\sum x_i=0$,
+$\sum x_i^2=n$, and $X$ for the fibre of $T$ over $\tau$ in $Q$.
+For the intersection calculation we deform the equations to
+\[
+ \sum p_i x_i=0,\qquad \sum p_i x_i^2=1,\qquad
+ T=\sum p_i x_i^3,\qquad p_i>0,\quad \sum p_i=1 .
+\]
+The original equations have $p_i=1/n$. For the real Morse
+problem with positive weights see Givental~\cite[Lemma~1]{Givental}.
+The multiplier equations
+over $\C$ give $x_i^2=1+Tx_i$ as in Lemma~\ref{lem:critical}.
+Both roots must occur. For a nonempty proper subset $A$ of
+$\{1,\ldots,n\}$ put $p(A)=\sum_{i\in A}p_i$. The two constraints
+give the roots $\sqrt{(1-p(A))/p(A)}$ on $A$ and its negative
+reciprocal off $A$, allowing all choices of the positive block $A$.
+The corresponding value is
+\[
+ a_A=\frac{1-2p(A)}{\sqrt{p(A)(1-p(A))}} .
+\]
+The tangent space splits into the two blockwise spaces of weighted
+sum zero. On them the constrained Hessian is the weighted quadratic
+form times three times the difference of the roots, taken in opposite
+orders. Thus every point is Morse with $|A|-1$ positive squares.
+
+Homogenize the three fibre equations with one extra coordinate.
+At infinity dependence of the three gradients in the $x_i$ would
+put all $x_i$ among the roots of one nonzero polynomial of degree at
+most two. The vanishing of both weighted sums of degrees one and two
+then forces all $x_i=0$, since every nonempty block has positive
+weight. Thus the projective fibres are smooth and transverse to the
+hyperplane at infinity there. Proper smooth transport of the
+compactified pairs gives transport on the affine fibres, also as the
+$p_i$ vary. Over a small disk about a critical value the same argument
+applies outside disjoint Morse balls, taking their boundaries
+transverse to the nearby fibres.
+
+At equal weights divide a constant volume form on the centered
+hyperplane by $\dd(\sum x_i^2)$ on $Q$, scaling the result $\Omega$
+to give normalized oriented volume on the real sphere. On a regular
+fibre use the form $\omega$ defined by $\dd T\wedge\omega=\Omega$.
+The period of $(1,e_4,\ldots,e_n)^t\omega$ over the real level,
+oriented by this convention, is $F_j$ by integration along fibres.
+Periods over compact cycles continue by transport.
+
+For $|A|=k$ take the vanishing sphere $\delta_A$ on the left of
+$t_k$ by substituting $u=\ii u'$ in \eqref{eq:morse} and taking
+$|u'|^2+|v|^2=(t_k-t)/c_k$ in real variables. Orient it so that
+the leading first period has phase $\ii^{k-1}$. Put
+$\Delta_k=\sum_{|A|=k}\delta_A$, transporting to $X$.
+Then
+\begin{equation}\label{eq:cycle-period}
+ \int_{\delta_A}(1,e_4,\ldots,e_n)^t\omega
+ =\frac{V_k}{\binom nk},\qquad
+ \int_{\Delta_k}(1,e_4,\ldots,e_n)^t\omega=V_k .
+\end{equation}
+Indeed the rotation contributes $\ii^{k-1}$ to the volume form.
+Radial integration gives the shell factor $K_k(t_k-t)^\nu/\binom nk$.
+On the round sphere the fraction $z$ of squared radius in the $v$
+block has beta parameters $((n-k-1)/2,(k-1)/2)$ by polar integration
+in the two blocks. The arguments of the angular average in
+\eqref{eq:local} are therefore $(-(t_k-t)(1-z),(t_k-t)z)$.
+This is exactly the integral for $Z_k$ in the proof of
+Theorem~\ref{thm:reconstruct}. At the endpoints $z$ is identically
+one or zero. This proves equality of the germs with their full
+normalizations. Since $\Omega$ transforms by sign, every permutation
+$\pi$ sends $\delta_A$ to $\operatorname{sgn}(\pi)\delta_{\pi A}$.
+
+\subsection{The integral relation}
+
+\begin{proposition}\label{prop:sign-lattice}
+The lattice $L=H_m(X,\Z)$ has generators $\delta_A$ and the single
+relation $\sum_A\delta_A=0$. Its sign sublattice
+$\Lambda=\{x\in L:\pi x=\operatorname{sgn}(\pi)x\text{ for all }\pi\}$
+is primitive, generated by the $\Delta_k$ with sole relation
+$\sum_k\Delta_k=0$. Periods identify $\Lambda\otimes\C$ with $W$,
+and the oriented real levels form an integral basis of $\Lambda$.
+\end{proposition}
+\begin{proof}
+Use the function $|T-\tau|^2$ on $Q$. We may take $\Re\tau>0$
+by upper transport. Choose a closed disk centered at $\tau$
+containing all critical values in its interior. Outside it lift
+radial contraction in the proper smooth family preserving the
+divisor at infinity. Lifts exist on each compact radial segment
+by properness, and preserve the affine complement since the fields
+are tangent to the divisor. Fixing the disk during contraction fixes
+$X$ pointwise. Over the disk remove a small open tubular
+neighborhood of that divisor in the compactified family. The tube
+can be taken fibrewise near infinity by submersivity there and on
+the divisor. Its boundary maps submersively to the disk and pushing
+out along the normal radii preserves the homotopy type of the affine
+pair $(Q,X)$. Indeed this second deformation stays in each fibre,
+so it truncates $X$ by the same retraction. Thus no boundary
+handles occur.
+
+A small initial sublevel retracts to $X$. Off $X$ the only critical
+points are the nodes. The quadratic part at each is the real part
+of a nonsingular complex quadratic form, of index $m+1$. Disjoint
+balls give separate handles even at a common height. Relative Morse
+theory gives
+\[
+ H_{m+1}(Q,X;\Z)=\bigoplus_A\Z e_A,\qquad
+ \partial e_A=\delta_A .
+\]
+Here $e_A$ is the disk swept out by the vanishing sphere on the
+straight segment from $a_A$ to $\tau$, oriented by its boundary.
+Indeed, except at the node the disk lies strictly below the attaching
+height. In Morse coordinates its tangent at the node is a maximal
+negative space, so it projects with degree $\pm1$ onto its own
+descending disk and misses the other nodes at that height. The
+change of basis from the handles is triangular with unit diagonal
+up to signs. These segments are upper paths, and the disks transform
+by sign times permutation, using equivariant transport.
+
+For $x=y+\ii z\in Q$ with $y,z$ real we have $y\perp z$ and
+$|y|^2=n+|z|^2$. Shrinking $z$ to zero and rescaling $y$ gives
+a deformation retraction onto
+$S^{m+1}$. The exact sequence therefore gives
+\[
+ \Z=H_{m+1}(Q,\Z)\longrightarrow\bigoplus_A\Z e_A
+ \xrightarrow{\ \partial\ } L\longrightarrow 0 .
+\]
+The image of the sphere has a unit coefficient. Indeed the last
+handles lie over $t_{n-1}=-t_1$ since $\Re\tau>0$. At each of
+these points the restriction of $|T-\tau|^2$ to the real sphere
+has negative definite Hessian. Its tangent thus projects
+isomorphically onto the descending space. This gives local degree
+$\pm1$ in each last handle, unchanged by any earlier handles.
+
+The sphere transforms by sign, so its coefficients depend only on
+$|A|$. Taking boundary and then periods gives a relation among the
+$V_k$. Lemma~\ref{lemma:span} forces the coefficients to be equal,
+hence all equal to $1$ up to overall sign. This proves the presentation
+of $L$, in particular its freeness.
+
+Twist the action by sign. For a lift of an invariant class to the
+free permutation module, the difference between any translate and
+the lift is a multiple of the all-ones vector. These multiples give
+a homomorphism $S_n\to\Z$, necessarily zero. Thus the lift is constant
+on each size, giving the asserted presentation of $\Lambda$. It is
+saturated as an intersection of kernels on $L$. By
+\eqref{eq:cycle-period} and Lemma~\ref{lemma:span} the period map
+is an isomorphism after complexification. Real levels transform by
+sign, so the level on $(t_{j+1},t_j)$ represents
+$\sum_{k\le j}\Delta_k$ by its period $F_j$. These successive sums
+form an integral basis.
+\end{proof}
+
+\subsection{Intersections of the individual spheres}
+
+Use the complex orientation of $X$ and set
+\[
+ \sigma=(-1)^{m(m+1)/2},\qquad B(x,y)=\sigma(x\cdot y).
+\]
+We use the same letter for the induced form on $W$ via
+Proposition~\ref{prop:sign-lattice}. We determine its radical later.
+For a related subset incidence formula on an affine Fermat fibre
+of different dimension see \cite[\S3.2, (16)]{AMV}.
+
+\begin{proposition}\label{prop:cycle-intersections}
+For nonempty proper subsets $A,A'$ one has
+\begin{equation}\label{eq:cycle-intersections}
+ B(\delta_A,\delta_{A'})
+ =(-1)^{|A'|-|A|}
+ \bigl(\mathbf1_{A\subseteq A'}+(-1)^m\mathbf1_{A'\subseteq A}\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Vary the positive $p_i$, orienting the local spheres continuously
+by the same phase convention with a continuously oriented real
+volume form. The paths may leave each critical value vertically
+into the upper half-plane. Thus even when two real values exchange
+order the spheres vary continuously, using disjoint Morse balls
+at coincidence. Their intersection numbers are constant.
+For incomparable labels choose the weights so that the two
+nonempty differences have equal weight. The spheres at the common
+value are disjoint. On the diagonal multiplication by $\ii$ identifies
+the tangent and normal bundles of the local sphere, with orientation
+factor $(-1)^{m(m-1)/2}$ from interleaving their frames. Hence the
+self-intersection is this sign times $\chi(S^m)$, as required.
+
+\paragraph{A chart for nested subsets.}
+Suppose $A\subsetneq A'$. By giving the coordinates in
+$A'\setminus A$ small weights we bring the two critical points and
+all intermediate ones into a single chart.
+Write these coordinates as $z_1,\ldots,z_d$ and give them weights
+$\varepsilon\rho_i$ with $\rho_i>0$. Give the remaining coordinates
+weights $wq_j$, where $w=1-\varepsilon\sum_i\rho_i$ and the positive
+$q_j$ sum to one and have distinct subset sums. On the remaining
+quadric $\sum q_j y_j=0$, $\sum q_j y_j^2=1$ take real analytic
+Morse coordinates at the point with positive block $A$, writing
+\[
+ \sum q_j y_j^3=a+\sum_{j=1}^{\ell}\eta_j u_j^2,\qquad
+ \ell=m+1-d,\qquad \eta_j=\pm1 .
+\]
+Both blocks are nonempty. There are $|A|-1$ plus signs, and
+$\ell=0$ is allowed. Put $S_r=\sum_i\rho_i z_i^r$ and set
+\[
+ x_j=\mu+\lambda y_j,\qquad
+ \mu=-\varepsilon S_1/w,\qquad
+ \lambda^2=(1-\varepsilon S_2)/w-\mu^2,\qquad \lambda\to1 .
+\]
+This solves the two constraints. With
+$v=(w\lambda^3/\varepsilon)^{1/2}u$ we have exactly
+\[
+ \frac{T-a}{\varepsilon}=g_\varepsilon(z)+\sum_j\eta_j v_j^2,
+ \qquad
+ g_\varepsilon=
+ \frac{\varepsilon S_3+w(\mu^3+3\mu\lambda^2+\lambda^3a)-a}
+ {\varepsilon}.
+\]
+On bounded sets the numerator vanishes at $\varepsilon=0$, giving
+an analytic extension with
+\[
+ g_0=\sum_i H_i(z_i),\qquad
+ H_i(z)=\rho_i\bigl(z^3-\tfrac32az^2-3z+a/2\bigr).
+\]
+Every fixed compact set of $(z,v)$ lies in the chart for sufficiently
+small positive $\varepsilon$, since $\lambda$ stays near one and
+$u=O(\sqrt\varepsilon)$. The two critical arguments of each cubic
+are the roots of $z^2-az-1=0$. Write $U_i$ for its local maximum
+at the negative root and $L_i$ for its local minimum at the positive
+root. The extreme points of the resulting cluster, with all maxima
+or all minima, correspond to $A$ and $A'$ respectively. Indeed the
+signs persist at the continued Morse points. For every label $J$
+outside $A\subseteq J\subseteq A'$ the scaled value
+$(a_J-a)/\varepsilon$ tends to infinity in absolute value, by
+distinctness of the subset sums of the $q_j$.
+
+\paragraph{Two spheres in the limiting chart.}
+Take a common upper value $\xi$ for the scaled function and put
+$\alpha=\xi-\sum_i U_i$, $\beta=\xi-\sum_i L_i$. Then
+$0<\arg\beta<\arg\alpha<\pi$. On the first sphere use
+$s\in S^m\subset\R^{d+\ell}$ and lift
+\[
+ H_i(z_i)=U_i+\alpha s_i^2,\qquad
+ v_j=\begin{cases}
+ \sqrt\alpha\,s_{d+j}&\eta_j=1,\\
+ \sqrt{-\alpha}\,s_{d+j}&\eta_j=-1 .
+ \end{cases}
+\]
+Choose increasing real Morse coordinates $w_i$ at the maxima with
+$H_i=U_i-w_i^2$. Start each lift by
+$w_i=\sqrt{-\alpha}\,s_i$, taking the argument of the square root
+to be $(\arg\alpha-\pi)/2$. On the second sphere replace
+$(U_i,\alpha)$ by $(L_i,\beta)$ and start in increasing coordinates
+$H_i=L_i+w_i^2$ with $w_i=\sqrt\beta\,s_i$, taking
+$\arg\sqrt\beta=(\arg\beta)/2$. The lifts extend along the finite rays since all
+critical values are real. Each gives an embedded sphere, as the
+two sheets for opposite signs are distinct away from zero and
+the local root coordinate is regular at zero. Scaling all increments
+to zero gives the two vanishing disks.
+
+These parametrizations with the ordinary orientation of $S^m$ give
+the prescribed orientations up to a \emph{common} sign. Indeed
+$\sqrt\alpha=\ii\sqrt{-\alpha}$ and likewise for $\beta$, so upper
+transport from the left rotates exactly the positive directions
+by $\ii$ relative to the negative ones. The real chart has the
+same orientation at both points, the cubic coordinates are increasing
+at both ends, and division by the differential of the negative
+squared radius gives the same radial sign.
+
+The compact disks compute the intersections for small positive
+$\varepsilon$. To see this, truncate each segment just outside a
+small Morse ball at its critical end. The swept spheres on the
+truncated segments have compact neighborhoods on which the limiting
+function is submersive. Move the segments with their critical values,
+keeping $\xi$ fixed. Submersivity lifts this variation and that of
+$\varepsilon$ to a smooth vector field near the swept spheres,
+chosen in the parameter Morse charts at the truncated ends and
+extended by a partition of unity. A cutoff in a slightly larger
+compact neighborhood gives a common time of existence. Reattach
+the local disks in the Morse charts. The two boundary spheres now
+vary in the same smooth family over $\xi$. In a common compact
+neighborhood of their union, submersivity gives a single local
+trivialization by integrating a lift of the parameter direction.
+Each sphere then varies by a homotopy, regardless of the separate
+fields used on the segments. Thus the intersection number is unchanged. For $\varepsilon>0$ the path from
+$a+\varepsilon\xi$ to $\tau$ lies in the upper half-plane.
+
+\paragraph{The sign at the common point.}
+The two lines in each quadratic coordinate are distinct, so all
+$v_j$ vanish at an intersection. In each cubic value plane equality
+of imaginary parts forces the same squared sphere coordinate on
+both sides. Its value is determined by
+\[
+ U_i+\alpha r_i=L_i+\beta r_i,\qquad
+ r_i=\frac{U_i-L_i}{\sum_j(U_j-L_j)} .
+\]
+These numbers sum to one. Exactly one sheet is common in each
+coordinate. Indeed continue the meeting value in the upper
+half-plane to the gap $(L_i,U_i)$. The two lifts from the maximum
+give the left and middle real roots, those from the minimum the
+middle and right roots. By the chosen square roots the middle root
+has $s_i>0$ on the first sphere and $s_i<0$ on the second. Thus
+there is a single intersection. The diagram records the two
+pairs of sheets at a real value in the gap. The signs above the arrows
+are the signs of $s_i$.
+\[
+\begin{array}{ccccc}
+ & U_i && L_i &\\[-2pt]
+ {}^-\swarrow && \searrow^{+}\quad{}^-\swarrow && \searrow^{+}\\
+ \text{left} && \text{middle} && \text{right}
+\end{array}
+\]
+
+Use $H_1,\ldots,H_{d-1},v_1,\ldots,v_\ell$ as holomorphic fibre
+coordinates there, solving for the last cubic. Eliminate $s_d$
+on both spheres. The two orientation signs of these charts have
+product $-1$ because the omitted coordinates have opposite signs.
+For each of the first $d-1$ coordinates the tangent pair is
+$(\alpha,-\beta)$ up to positive factors, with positive planar
+determinant. In each quadratic coordinate the angle from the first
+tangent to the second is $(\arg\beta-\arg\alpha)/2$, giving negative
+determinant. Interleaving the two tangent frames now gives the
+transverse intersection sign
+\[
+ (-1)^{1+\ell+m(m-1)/2}=\sigma(-1)^d .
+\]
+This proves \eqref{eq:cycle-intersections} by graded symmetry.
+\end{proof}
+
+\subsection{The local monodromy matrices}
+
+Take the meridians $T_k$ based along straight upper paths to
+the $t_k$. These paths have disjoint interiors, so the meridians
+generate the fundamental group of the punctured plane.
+For a counterclockwise circuit the Picard--Lefschetz formula
+\cite[Theorem~2]{Ebeling} gives the local action
+$x\mapsto x-B(\delta_A,x)\delta_A$. Indeed its sign exponent
+$m(m-1)/2$ gains $m$ when the vanishing cycle moves to the first
+slot. The exterior of the Morse balls is trivial over the disk,
+so at a common value the local twists have disjoint supports and
+their contributions add. For $x\in\Lambda$ the numbers
+$B(\delta_A,x)$ agree at fixed size $k$ by the two sign actions.
+Consequently on $W$ we have
+\[
+ T_k x=x-\frac{B(V_k,x)}{\binom nk}V_k .
+\]
+The coefficient is integral on $\Lambda$. For a fixed $A$ of
+size $k$ there are $\binom{n-k}{j-k}$ supersets of size $j>k$
+and $\binom kj$ subsets of size $j<k$. Summing
+\eqref{eq:cycle-intersections} gives
+\begin{equation}\label{eq:action}
+ (T_k-I)V_j=
+ \begin{cases}
+ (-1)^{j-k+1}\binom{n-k}{j-k}V_k & j>k,\\
+ \bigl((-1)^n-1\bigr)V_k & j=k,\\
+ (-1)^{n+k-j}\binom kj V_k & j<k .
+ \end{cases}
+\end{equation}

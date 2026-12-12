@@ -32,16 +32,18 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How can we recover the distribution of sample skewness for a given number
-of independent observations from a common normal distribution?
-We prove that for every sample size $n\ge3$, a linear differential system
-of dimension $n-2$ determines the density from its upper endpoint.
-Integration by parts on a sphere gives the system. At each critical value
-we give the correction that converts analytic continuation into the
-density on the next interval. For six observations the derivative of
-the density satisfies a minimal second-order equation. A single real
-integral of a Gauss hypergeometric function gives the density and,
-with a linear weight, the distribution function.
+We prove that a system of $n-2$ differential equations reconstructs
+the density of signed sample skewness from its upper endpoint for
+$n\ge3$ independent observations from a common normal distribution.
+How many derivatives does the density alone require?
+On every interval between critical values we determine the least
+order of a linear differential equation and of a polynomial differential
+equation. Allowing nonlinear terms saves exactly one derivative for
+odd $n$ and none for even $n$. The proof follows the density around
+the critical values and computes how its continuations transform.
+We also obtain sharp bounds for recurrences of the even moments.
+For six observations the density has order three, its derivative
+has order two and one real hypergeometric integral gives the density.
 \end{abstract}
 
 \section{Recovering a density across a critical value}
@@ -72,7 +74,8 @@ Write $M_j$ for the signed density defined by
 \[
  \int\phi(t)M_j(t)\,\dd t=\E[e_j(x)\phi(T)] .
 \]
-We carry the $n-2$ entries of $Y=(f,M_4,\ldots,M_n)^t$ together.
+Where $f(t)>0$, the ratio $M_j(t)/f(t)$ represents the conditional
+mean of $e_j(x)$ given $T=t$. We carry the $n-2$ entries of $Y=(f,M_4,\ldots,M_n)^t$ together.
 For $n=3$ this means $Y=(f)$.
 
 \begin{theorem}[Reconstruction at fixed sample size]\label{thm:reconstruct}
@@ -119,7 +122,10 @@ fits \cite[(8.2)]{Geary} impose zero slope at zero and finite matching
 slopes at $1/\sqrt2$. We obtain a right slope of $-5/12$ at zero and
 a logarithmic divergence at $1/\sqrt2$.
 
-Mulholland's moment recursion also changes the sample size. Both formulas appear in
+Fisher \cite[\S\S2--5]{Fisher} gave a recursion across sample sizes
+and a conversion from moments of the unstandardized third central
+moment. Mulholland's moment recursion also changes the sample size.
+Geary's and Mulholland's formulas appear in
 \cite[\S4, (6)--(7)]{NHO}, where Nakagawa, Hashiguchi and Ono use
 moments to approximate densities and distribution functions by Fourier
 cosine series. Their six-observation example gives a concrete instance
@@ -142,9 +148,101 @@ phase and scale of the missing solution at a critical value. The system
 then gives all its coefficients, including in the cases where logarithms
 occur.
 
+\paragraph{Reading paths.}
+Section~4 can be read on its own for the six-observation law.
+For moments, go from Sections~2--3 to Section~\ref{sec:moments}.
+Only the lower bound on coefficient degree there needs the linear
+order theorem proved in Sections~\ref{sec:cycles}--\ref{sec:linear}.
+
+\subsection{How many derivatives are necessary?}
+
+Even at six the answer depends on what we observe. We propagate
+four functions, yet three derivatives suffice for an equation in
+the density alone. Its slope needs only two. To ask whether shorter
+equations exist, take the analytic germ of the density on any one
+of the open intervals $(t_{j+1},t_j)$. A linear equation here is
+homogeneous. A polynomial differential equation for $g$ is a
+nonzero polynomial relation among $g,g',\ldots,g^{(a)}$.
+The order is the highest derivative index used, counting $g$ as
+index zero. Coefficients are rational functions of the argument.
+
+The drop from the system dimension is controlled by a small set
+of polynomial degrees. Put
+\[
+ D_n=\{d\in\Z_{\ge0}:3d\le n-6,\ d\equiv n\pmod 2\},\quad
+ h=|D_n|,\quad r=n-2-h.
+\]
+For $s\ge0$ put $r_s=r-\#\{d\in D_n:d<s\}$.
+\begin{theorem}[Least differential orders]\label{thm:orders}
+On each such interval and for every integer $s\ge0$, the least
+linear order for $f^{(s)}$ is $r_s$. Its least polynomial
+differential order is $r_s$ for even $n$ and $r_s-1$ for odd $n$.
+These orders hold over $\C(t)$ and over every finite algebraic
+extension of it.
+\end{theorem}
+
+Counting degrees separately for even and odd $n$ gives
+$r=\lceil n/3\rceil+\lceil n/2\rceil-2$.
+For example $D_6=\{0\}$, so the first differentiation saves an
+order and further differentiation saves none. At $n=3$ the arcsine
+formula in Section~2 proves the theorem directly. Every derivative
+is a nonzero rational multiple of the density and is algebraic.
+
+There is a second way to measure the size of the equations.
+For a recurrence $\sum_{j=0}^a P_j(k)a_{k+j}=0$ with polynomial
+coefficients and $P_0P_a\ne0$, call $a$ the width and count one
+term for each nonzero polynomial.
+\begin{theorem}[Moments and Fourier transform]\label{thm:moments}
+Put $w=\lfloor(n-1)/2\rfloor$. Every recurrence over $\C[k]$
+for $a_k=\E[T^{2k}]$, even one valid only for sufficiently large
+$k$, has width at least $w$, at least $w+1$ terms and maximum
+coefficient degree at least $r$. One recurrence over $\Q[k]$
+attains all three bounds for every $k\ge0$. The characteristic
+function $\Phi(z)=\E[e^{\ii zT}]$ and each of its derivatives
+have least linear order $n-1$ over $\C(z)$.
+\end{theorem}
+
+\subsection{Why parity enters}
+
+For $n\ge4$ let $W$ be the complex space of vector solution germs
+of \eqref{eq:system} at a basepoint in the upper half-plane.
+Continuation around loops acts linearly on $W$. This action is
+the monodromy of the system. Section~\ref{sec:cycles} realizes
+solutions as integrals over cycles and equips $W$ with their
+intersection form $B$ up to sign. Its symmetry depends on the
+dimension $n-3$ of the cycles.
+
+\begin{theorem}[Algebraic monodromy]\label{thm:group}
+The radical of $B$ is the space $R$ of polynomial vector solutions,
+of dimension $2h$. The Zariski closure of monodromy is the full
+group preserving $B$ and fixing $R$ pointwise. On the quotient
+of dimension $b=n-2-2h$ this gives the symplectic group for even
+$n$ and the orthogonal group for odd $n$.
+\end{theorem}
+
+For odd $n$ the squared length of a solution supplies a quadratic
+relation between derivatives. For even $n$ the form is alternating
+and every vector has zero self-pairing. Sections~\ref{sec:linear}
+and~\ref{sec:group} show that the continuations of a single density
+germ already rule out any further saving in order. Section~\ref{sec:moments}
+uses this fact and the real singularities to prove
+Theorem~\ref{thm:moments}. Finally, at six observations the integral
+group exhibits a distinction invisible to differential order.
+The action on the derivative is faithful even projectively, with
+image of index ten in $\operatorname{PSL}_2(\Z)$. Thus no nonidentity
+element acts by a pure shear into $R$, although the algebraic closure
+contains all these shears. This gives infinite index on the full lattice
+despite surjectivity modulo every integer prime to $30$
+(Theorem~\ref{thm:thin}).
+
 \input{system}
 \input{connection}
 \input{six}
+\input{cycles}
+\input{linear}
+\input{group}
+\input{moments}
+\input{thin}
 \input{disclosure}
 \input{references}
 \end{document}

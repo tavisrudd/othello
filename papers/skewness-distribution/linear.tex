@@ -1,0 +1,136 @@
+\section{The least linear order}\label{sec:linear}
+
+Let $n\ge4$. The continuations of any one physical vector span $W$.
+The drop in order from $n-2$ therefore comes entirely from solutions
+that disappear when we take the first coordinate and differentiate.
+We count these solutions by their polynomial degrees.
+
+\subsection{Generation from a single interval}
+
+\begin{lemma}\label{lemma:cyclic}
+For each $1\le j\le n-2$, the monodromy orbit of $F_j$ spans $W$.
+\end{lemma}
+
+\begin{proof}
+It suffices to recover $V_1$. Indeed, by \eqref{eq:action} of
+Section~\ref{sec:cycles}, $(T_k-I)V_1=(-1)^{n+k-1}kV_k$ for $k>1$,
+and the $V_k$ span $W$ by Lemma~\ref{lemma:span}.
+We have $F_1=V_1$. For $j>1$, summing \eqref{eq:action} over the
+terms of $F_j=V_1+\cdots+V_j$ gives
+\[
+ (T_1-I)F_j
+ =\left((-1)^n-\sum_{q=0}^{j-1}(-1)^q\binom{n-1}{q}\right)V_1
+ =\left((-1)^n+(-1)^j\binom{n-2}{j-1}\right)V_1,
+\]
+where the sum telescopes by Pascal's identity. Since
+$1\le j-1\le n-3$, the binomial coefficient exceeds one.
+Thus the orbit span contains $V_1$ in every case.
+\end{proof}
+
+\subsection{Polynomial solutions}
+
+Write $R\subset W$ for the space of polynomial vector solutions.
+Let $\ell_0$ select the first coordinate and put
+\[
+ \ell_{s+1}=\ell_s'+\ell_s\G,\qquad W_s=\ell_s W
+ \qquad(s\ge0).
+\]
+Thus $W_s$ is a complex space of scalar germs, and $\ell_sY=D^sf$
+when $Y$ has first entry $f$.
+
+\begin{lemma}\label{lemma:polynomial-solutions}
+We have $\dim R=2h$ and $\dim\ker(\ell_0|_W)=h$.
+The space $\ell_0R$ has a basis of polynomials of distinct degrees
+$d\in D_n$, one for each $d$. For every $s\ge0$,
+\[
+ \ker(\ell_s|_W)=\{Y\in R\mid \deg(\ell_0Y)<s\},
+ \qquad \dim W_s=r_s,
+\]
+with $\deg 0=-\infty$.
+\end{lemma}
+
+\begin{proof}
+If $f$ is polynomial, so are $M_1,M_2,M_3$ by
+Proposition~\ref{prop:system}. Solving \eqref{eq:system} successively
+for $M_{j+1}'$ shows that every entry is polynomial. It remains to
+count the polynomial solutions and determine their first entries.
+
+Group the coefficients by the difference $p$ between the row index
+and the degree. Put $a_{j,p}=[t^{j-p}]M_j$, with zero for negative
+degrees. We use $M_3$ in place of $f$, so that
+\[
+ a_{1,p}=a_{n+1,p}=0,\qquad
+ a_{2,p}=-\tfrac32 a_{3,p}\quad(p\le2),\qquad a_{3,3}=0.
+\]
+The last condition makes $f=3M_3/(nt)$ polynomial. For
+$\max(3,p)\le j\le n$, the coefficient of $t^{j-p}$ in
+\eqref{eq:system} gives
+\begin{equation}\label{eq:polynomial-diagonal}
+\begin{aligned}
+ 3(j+1)(j+1-p)a_{j+1,p}
+   &=j(n-2j+3p-6)a_{j,p}\\
+   &\quad +(n-j+2)(n-j+1)a_{j-2,p-2}\\
+   &\quad -3(n-j+1)(j+1-p)a_{j-1,p-2}.
+\end{aligned}
+\end{equation}
+These are all the coefficient equations.
+
+Take the diagonals in increasing order of $p$, starting with zero
+for all sufficiently negative $p$, as any polynomial solution must.
+Within each diagonal descend from $j=n$. The coefficient of $a_{j,p}$
+vanishes only at
+\[
+ J_p=(n+3p-6)/2.
+\]
+We claim that $a_{j,p}=0$ for $j>J_p$ and that an integral $J_p$ in
+the range of rows gives one free coefficient before we impose
+$a_{3,3}=0$. Indeed, by induction the diagonal $p-2$ vanishes above
+$J_{p-2}=J_p-3$. Thus both terms from that diagonal vanish for
+$j\ge J_p$. Descending from $a_{n+1,p}=0$ gives zeros above $J_p$
+and the identity $0=0$ at $j=J_p$ if this row occurs. Below it,
+division determines every entry. Copying row three into row two
+with the factor $-3/2$ preserves the asserted vanishing.
+
+For $p\le2$, write $p=2-d$. Then $J_p=(n-3d)/2$ is an integer
+between $3$ and $n$ precisely for $d\in D_n$. With earlier diagonals
+fixed, $a_{3,p}$ depends on the free coefficient with nonzero slope,
+since $3(j+1)(j+1-p)$ never vanishes on the descent to row three.
+Thus we can prescribe $[t^d]f=3a_{3,p}/n$ arbitrarily, and later
+diagonals can affect only lower degrees.
+
+At $p=3$ we must impose $a_{3,3}=0$. For even $n$ all odd diagonals
+up to this point vanish, since none admits an integral $J_p$.
+For odd $n$, the free coefficient at $J_3=(n+3)/2$ again reaches
+row three with nonzero multiplier. The condition fixes it uniquely
+and places no restriction on earlier choices.
+
+For $4\le p\le n$ the free coefficients occur exactly when
+$J_p$ is integral and $p\le J_p\le n$, or equivalently when
+$p-4\in D_n$. These $h$ choices leave $f$ unchanged. There are no
+further rows to solve. Thus the first $h$ parameters give the stated
+basis of first entries by taking them one at a time, and the last
+$h$ give the kernel of $\ell_0$. Finally $D^sf=0$ exactly when
+$f$ is a polynomial of degree less than $s$. The distinct leading
+degrees give kernel dimension $h+\#\{d\in D_n\mid d<s\}$.
+\end{proof}
+
+\subsection{Scalar equations}
+
+\begin{proof}[Proof of the linear assertion of Theorem~\ref{thm:orders} over $\C(t)$]
+Continuation commutes with $\ell_s$, so by Lemma~\ref{lemma:cyclic}
+the continuations of $\ell_sF_j$ span $W_s$ for every $j$.
+Any homogeneous linear equation over $\C(t)$ satisfied by this germ
+holds for all these continuations. We may move the basepoint to an
+ordinary point of the equation and perturb paths to avoid its extra
+singularities without changing continuation in the vector system.
+The order is therefore at least $\dim W_s=r_s$.
+
+Conversely, the $r_s+1$ rational rows
+$\ell_s,\ldots,\ell_{s+r_s}$ all annihilate the values of solutions
+in $\ker(\ell_s|_W)$. At every ordinary point of the system these
+values span a space of dimension $n-2-r_s$ by uniqueness of solutions.
+Hence the row rank is at most $r_s$ there, and thus also over $\C(t)$
+since every larger minor vanishes identically. A rational dependence
+among the rows gives an equation of order at most $r_s$ for all of
+$W_s$.
+\end{proof}

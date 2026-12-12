@@ -1,0 +1,153 @@
+\section{Algebraic monodromy and differential order}\label{sec:group}
+
+For $n\ge4$ the continuations of a physical germ $f^{(s)}$ are
+Zariski dense in $W_s$ when $n$ is even and in a quadric when $n$ is
+odd. To see why the order drops by exactly one in the odd case,
+we compute the group on $W$ and then express the quadric in jets.
+
+\begin{proof}[Proof of Theorem~\ref{thm:group}]
+Write $G$ for the complex Zariski closure of monodromy. With $B$ the
+normalized intersection form of Section~\ref{sec:cycles}, we have
+\[
+ T_k x=x-\frac{B(V_k,x)}{\binom nk}V_k .
+\]
+They preserve $B$ and generate monodromy. Since the $V_k$ span $W$
+by Lemma~\ref{lemma:span}, the radical of $B$ is the common fixed space.
+
+This space is precisely $R$. Polynomial solutions are fixed.
+Conversely, a fixed solution is single-valued and hence holomorphic
+at every finite pole by the local expansion in the proof of
+Lemma~\ref{lemma:span}. At infinity use $M_3$ in place of $f$ in
+\eqref{eq:system}. Since $M_2=-3M_3/(2t)$, the bracket matrix is
+$t\operatorname{diag}(3,\ldots,n)+O(1)$ and the right-hand matrix is
+bounded. The connection is therefore $O(1/t)$. Integration along
+radii from a fixed circle bounds the solution by a power of $|t|$,
+also after returning to $f=3M_3/(nt)$. Thus each entry is polynomial.
+
+Choose a complement $H$ to $R$. Since $B$ is nondegenerate on $H$,
+the group of isometries fixing $R$ pointwise is
+\[
+ \operatorname{Hom}(H,R)\rtimes
+ \begin{cases}
+   \operatorname{Sp}(H),& n\text{ even},\\
+   \operatorname{O}(H),& n\text{ odd}.
+ \end{cases}
+\]
+The additive factor acts by adding an arbitrary linear function of
+the $H$ coordinate to the $R$ coordinate. To see that $G$ contains
+this whole group, write $u^*=B(u,\cdot)$.
+
+For even $n$, the powers of $T_k$ are Zariski dense in the line
+$I+aV_kV_k^*$, $a\in\C$, since $(V_kV_k^*)^2=0$. At this point the
+even case also follows from Brown and Humphries~\cite[Theorem~7.1]{BH}.
+Indeed the directions span and every two distinct directions pair
+nontrivially by \eqref{eq:action}. We give a direct Lie algebra
+calculation. For $u=V_i$, $v=V_j$ with $i<j$,
+$\operatorname{Lie}(G)$ contains both squares $uu^*,vv^*$ and hence
+\[
+ [uu^*,vv^*]=B(u,v)(uv^*+vu^*).
+\]
+Thus it contains $uv^*+vu^*$ for all $u,v\in W$ by bilinearity.
+
+For odd $n$, $T_k$ is a reflection since $B(V_k,V_k)=2\binom nk$.
+For the same pair $u,v$, the product of the two off-diagonal
+coefficients in \eqref{eq:action} is
+\[
+ p=\frac{4B(u,v)^2}{B(u,u)B(v,v)}
+   =\binom{n-i}{j-i}\binom ji>4.
+\]
+Indeed for $j=i+1$ the product is $(n-i)(i+1)\ge2(n-1)$,
+and for $j-i\ge2$ each factor is at least $j-i+1$.
+Thus the plane spanned by $u,v$ is nondegenerate. On it $T_iT_j$
+has determinant one and trace $p-2>2$, and it fixes the orthogonal
+complement pointwise. Its powers are infinite and hence Zariski dense
+in the special orthogonal group of the plane, isomorphic to $\C^\times$.
+The Lie algebra of this group is spanned by $uv^*-vu^*$.
+Again the spanning lemma gives all such operators on $W$.
+
+On $H$ these operators span the full symplectic or orthogonal Lie
+algebra. Indeed $X\mapsto B(X\,\cdot,\cdot)$ identifies these algebras
+with the symmetric or alternating bilinear forms, respectively.
+For $u\in R$ and $v\in H$ both formulas give $uv^*$. These maps span
+$\operatorname{Hom}(H,R)$. Equality of Lie algebras gives equality of
+identity components. The symplectic group is connected, and in the
+orthogonal case any $T_k$ supplies the other component.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:orders} for $n\ge4$]
+Fix an interval and put $g=\ell_s F_j=f^{(s)}$ there. By
+Section~\ref{sec:linear}, $\ker\ell_s\subset R$, so $B$ descends to a
+form $B_s$ on $W_s=\ell_s W$ with radical $R_s=\ell_s R$.
+Identify $W_s=R_s\oplus H$ via $\ell_s$. All maps $H\to R_s$ lift to
+maps $H\to R$, and the $H$ coordinate of $g$ is nonzero since $F_j$
+generates $W$.
+
+We can allow coefficients in a finite extension of $\C(t)$ from the
+outset. Remove the branch values and the poles of the coefficients
+in addition to the singularities. The loops returning to a chosen
+sheet give a subgroup of finite index in monodromy, since removing
+extra ordinary points does not change the image of all loops.
+Its Zariski closure contains $G^\circ$, the identity component of $G$,
+as finitely many translates of the closure cover $G$.
+
+In even sample size $\operatorname{Sp}(H)$ is transitive on nonzero
+vectors by extension to symplectic bases. The maps to $R_s$ supply any
+radical coordinate. Thus the continuations of $g$ on that sheet are
+Zariski dense in $W_s$. In odd sample size their closure is
+\[
+ Q=\{x\in W_s\mid B_s(x,x)=B_s(g,g)\}.
+\]
+Indeed $b=n-2-2h\ge3$ for odd $n\ge5$ by the definition of $D_n$.
+Two nonzero vectors of the same norm in $H$ are related by an isometry.
+For nonzero norm extend each to an orthogonal basis with the remaining
+vectors of norm one. For zero norm complete each to a hyperbolic pair
+and take an orthonormal basis of its complement. Since $b\ge3$, there
+is a nonisotropic vector perpendicular to the target. Reflection in
+this vector fixes the target and reverses the determinant. Thus
+$\operatorname{SO}(H)$ suffices. For zero norm, scaling a nonzero
+isotropic vector to zero also gives the missing radical points in the
+closure. In either case $Q$ spans $W_s$. For nonzero norm rescale an
+orthonormal basis, and for zero norm use $e_i\pm\ii e_j$ from such a
+basis, with $i\ne j$. The radical coordinates are free.
+
+At a generic ordinary point $t$ the jet
+$J_t x=(x(t),Dx(t),\ldots,D^{r_s-1}x(t))^t$ identifies $W_s$ with
+$\C^{r_s}$ by the nonvanishing of the Wronskian. Any polynomial
+relation over the extension persists on the chosen sheet, hence
+vanishes at fixed $t$ on the entire orbit closure in jet coordinates.
+We may choose $t$ so that a nonzero coefficient stays nonzero.
+The spanning assertion excludes homogeneous linear relations of order
+below $r_s$ in both parities. For even $n$ it also excludes all
+polynomial relations of lower order by density. The linear equation
+of Section~\ref{sec:linear} attains the bound.
+
+For odd $n$ the equation of $Q$ in jets is rational. Let $A(t)$ have
+as columns the jets of a basis of $W_s$, and let $S$ be the Gram
+matrix of $B_s$ in that basis. Then $z=J_tg$ satisfies
+\[
+ z^t A(t)^{-t} S A(t)^{-1}z=B_s(g,g).
+\]
+Continuation replaces $A$ by $AM$ with $M^tSM=S$ and $\det M=\pm1$.
+Thus $A^{-t}SA^{-1}$ and $(\det A)^2$ are single-valued. The simple
+pole bound of Proposition~\ref{prop:system} and the estimate at infinity
+above give at most power growth on sectors of bounded angle at every
+puncture by radial integration. This holds also for the jets since
+the derivative rows are rational.
+Hence $(\det A)^2$ extends meromorphically and is not identically zero.
+The entries of $A^{-t}SA^{-1}$ are polynomials in the entries of $A$
+divided by $(\det A)^2$, so they too have at most power growth.
+They are therefore meromorphic on the sphere and rational.
+
+Finally, forgetting the last jet coordinate maps $Q$ dominantly to
+$\C^{r_s-1}$. Indeed the forgotten direction $w=J_t^{-1}e_{r_s}$
+lies outside $R_s$ for generic $t$. The first $\dim R_s\le r_s-1$
+jet entries already separate the elements of $R_s$ by their Wronskian.
+On a line $x+aw$ the terms of positive degree in the norm are
+\[
+ 2aB_s(x,w)+a^2B_s(w,w).
+\]
+This is nonconstant for generic $x$, even if $w$ is isotropic, so a
+generic line meets $Q$ over $\C$. Thus the shorter jet is algebraically
+independent over the extension. The rational quadratic relation has
+exactly the least possible order $r_s-1$.
+\end{proof}

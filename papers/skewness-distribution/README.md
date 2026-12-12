@@ -6,13 +6,17 @@ Tavis Rudd · Working notes · December 2026
 
 [Manuscript (PDF)](main.pdf) · [TeX source](main.tex) · [Build instructions](verification/README.md)
 
-How can we recover the distribution of sample skewness for a given number of independent observations from a common normal distribution? We prove that for every sample size n ≥ 3, a linear differential system of dimension n − 2 determines the density from its upper endpoint. Integration by parts on a sphere gives the system. At each critical value we give the correction that converts analytic continuation into the density on the next interval. For six observations the derivative of the density satisfies a minimal second-order equation. A single real integral of a Gauss hypergeometric function gives the density and, with a linear weight, the distribution function.
+We prove that a system of n − 2 differential equations reconstructs the density of signed sample skewness from its upper endpoint for n ≥ 3 independent observations from a common normal distribution. How many derivatives does the density alone require? On every interval between critical values we determine the least order of a linear differential equation and of a polynomial differential equation. Allowing nonlinear terms saves exactly one derivative for odd n and none for even n. The proof follows the density around the critical values and computes how its continuations transform. We also obtain sharp bounds for recurrences of the even moments. For six observations the density has order three, its derivative has order two and one real hypergeometric integral gives the density.
 
 ## Reading guide
 
 For six observations, start with Section 4. The density has a corner at zero and a vertical tangent at skewness 1/√2. Section 4.3 gives one real formula for the negative slope on both sides of that tangent. Section 4.2 shows how to integrate it to obtain a density or a tail probability.
 
 For arbitrary sample size, Theorem 1.1 gives the reconstruction. Section 2 derives the equations on the sphere of standardized observations. Section 3 identifies the part of the integral that changes as we cross a critical value.
+
+For moments, go from Sections 2–3 to Section 8. Only the lower bound on coefficient degree needs the linear order theorem.
+
+For minimal orders, start with Theorem 1.2. Sections 5–7 explain why parity matters and how a single interval determines the lower bounds. Section 8 treats moments and the characteristic function. Section 9 gives the integral monodromy group at six observations.
 
 ## Verification
 

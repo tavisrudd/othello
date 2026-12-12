@@ -1,0 +1,156 @@
+\section{Even moments and the characteristic function}\label{sec:moments}
+
+The singularities of the law of $T^2$ determine how many shifts a
+recurrence for $a_k=\E[T^{2k}]$ needs. The differential order of a
+single density germ bounds the degrees of its coefficients. To attain
+both bounds we shall remove a common polynomial factor from the
+recurrence given by \eqref{eq:q}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:moments}]
+We use the same argument as Marumo, Oaku and Takemura
+\cite[\S3.1]{MOT} for sums of beta variables. Each singularity of a
+density must be a zero of the leading coefficient of any linear
+differential equation with polynomial coefficients that it satisfies
+on the line. Indeed, near an ordinary point of an equation of
+positive order, write the equation as a
+first-order system. Multiplying a distributional solution by the inverse
+of an analytic fundamental matrix gives a distribution with derivative
+zero, hence a constant. For order zero the solution itself vanishes
+where the coefficient is nonzero.
+
+Extend $f$ by zero off its support. At each interior $t_i$ the singular
+term in Corollary~\ref{cor:germs} has nonzero first component to leading
+order since $Z_i(0)$ has first entry one. At $t_1$ the nonzero
+one-sided term in Theorem~\ref{thm:reconstruct} meets the zero density
+on the right. Reflection gives the other endpoint. These singularities
+persist upon multiplication by any nonzero polynomial. A zero of finite
+order only raises the exponent of the one-sided power or logarithmic
+term.
+
+\emph{Lower bounds for recurrences.}
+Let $\rho$ be the law of $T^2$. By symmetry its density for $x>0$ is
+$f(\sqrt x)/\sqrt x$. Thus the two preimages contribute equally.
+The analytic change of variable and the nonvanishing multiplier preserve
+all $w=\lfloor(n-1)/2\rfloor$ distinct positive singularities
+\[
+ b_i=t_i^2=\frac{(n-2i)^2}{i(n-i)},\qquad 1\le i\le w .
+\]
+Shift the index and clear denominators in any nonzero recurrence to get
+\[
+ \sum_{j=0}^s P_j(k)a_{k+j}=0\quad(k\ge N),\qquad
+ P_j\in\C[k],\quad P_0P_s\ne0,\quad d=\max_j\deg P_j .
+\]
+Take $N\ge0$. With $\theta=x\partial_x$ and formal transpose
+$\theta^*=-\partial_x\circ x$, put
+\[
+ U=\sum_{j=0}^s P_j(\theta^*)(x^j\rho),\qquad
+ A(x)=\sum_{j=0}^s \bigl([k^d]P_j(k)\bigr)x^j .
+\]
+Pairing $U$ with $x^k$ gives the left side of the recurrence.
+Hence $x^NU$ annihilates all polynomials. Its Fourier transform is
+entire by compact support and has zero Taylor series at the origin.
+Fourier injectivity gives $x^NU=0$, so $U=0$ on $x>0$.
+
+The coefficient of $\partial_x^d\rho$ in $U$ is $(-x)^dA(x)$, with
+$A\ne0$. Thus $A(b_i)=0$ for every $i$, and $s\ge w$. At equality
+\[
+ A(x)=c\prod_{i=1}^w(x-b_i),\qquad c\ne0 .
+\]
+After division by $c$ the coefficients alternate strictly in sign,
+so every $P_j$ has degree $d$. Even for $s>w$, a nonzero real or
+imaginary part of $A$ has at least $w+1$ terms. Indeed, dividing by
+the lowest power of $x$ and differentiating removes one term and
+loses at most one positive root by Rolle's theorem. Induction gives
+the assertion and hence the same term bound for the recurrence.
+
+On $0<t<t_1$ away from the critical values, substitute $x=t^2$ and
+$\rho(t^2)=f(t)/t$ in $U=0$. Since $\partial_x=(2t)^{-1}D$, this
+gives a rational equation of order exactly $d$ for $f$.
+Theorem~\ref{thm:orders} gives $d\ge r=n-2-h$ for $n\ge4$.
+For $n=3$ the nonzero arcsine density gives $d\ge1=r$.
+
+\emph{Attaining the bounds.}
+Write $\mu_p=\E[T^p]$ and $H_j(\ell)=\langle Q_j,t^\ell\rangle$
+for positive odd $\ell$. Pair \eqref{eq:q} on the whole line,
+using $\langle tQ_j',t^\ell\rangle=-(\ell+1)H_j(\ell)$. This gives
+\begin{equation}\label{eq:moment-rows}
+\begin{aligned}
+ H_3(\ell)&=n\mu_{\ell+1}/3,\\
+ 12H_4(\ell)&=n(n+3\ell)\mu_{\ell+1}
+             -\tfrac32 n(n-2)\ell\mu_{\ell-1},\\
+ 3(j+1)H_{j+1}(\ell)
+   &=j(n-2j+6+3\ell)H_j(\ell)\\
+   &\quad+\ell(\ell-1)(n-j+1)
+   \bigl((n-j+2)H_{j-2}(\ell-2)-3H_{j-1}(\ell-2)\bigr),
+\end{aligned}
+\end{equation}
+for $4\le j\le n$ in the last row. Omit terms with zero
+multiplier before evaluating a negative index, subject to the
+following convention. At $j=4$ replace
+$\ell(\ell-1)H_2(\ell-2)$ by $n\ell\mu_{\ell-1}/2$ throughout,
+since $Q_2''=M_2'=-nf'/2$. In particular this contribution remains
+at $\ell=1$ when the other second derivatives pair to zero.
+
+Expand each row formally in symbols $\mu_{\ell+1-2i}$, retaining
+polynomials in $\ell$ as coefficients. In $H_j$ we have
+$0\le i\le\lfloor(j-2)/2\rfloor$ and degrees at most $j-3$.
+Indeed the unshifted term adds at most one degree. Each shift adds
+one to $i$ and at most two degrees, coming from at least two rows
+earlier. The exceptional term at $j=4$ has $i=1$ and degree one.
+For $H_{n+1}$ the coefficient of $\mu_{\ell+1}$ comes entirely from
+the unshifted terms and equals
+\[
+ \frac{n}{(n+1)3^{n-2}}\prod_{j=3}^n(n-2j+6+3\ell).
+\]
+
+Every coefficient in this final row is divisible by
+$\prod_{q\in D_n}(\ell-q)$. To see this, put
+$J_q=(n+6+3q)/2$, an integer between $6$ and $n$. At $\ell=q$
+all coefficients of $H_j$ vanish for $j\ge J_q+1$. Indeed the
+unshifted multiplier in \eqref{eq:moment-rows} vanishes at $j=J_q$.
+For $q=0,1$ the shifted terms vanish for every $j\ge J_q$ by the
+factor $\ell(\ell-1)$. For $q\ge2$ use induction on $q$ in $D_n$.
+Since $J_{q-2}=J_q-3$, both shifted rows already vanish at $q-2$
+for $j\ge J_q$. The vanishing therefore propagates to $H_{n+1}$.
+This argument concerns coefficients alone, even when a formal moment
+index is negative.
+
+Now set $\ell=2k+2w-1$ in $H_{n+1}(\ell)=0$. For $k\ge0$ all
+surviving indices are even and at least $2k$. In expanding the
+pairings, a shift below zero from $\ell=1$ carries a zero multiplier
+after the $H_2$ replacement. The coefficient of $a_{k+w}$ displayed
+above is nonzero since $6-n+3(2w-1)>0$. The common factor is also
+nonzero since $2w-1>(n-6)/3$. Dividing it out gives a recurrence over
+$\Q[k]$ of width at most $w$ and degree at most $n-2-h$. The lower
+bounds force equality in both and exactly $w+1$ terms. In particular
+the resulting equation $U=0$ for $\rho$ has order $r$ and leading
+coefficient proportional to $x^r\prod_{i=1}^w(x-b_i)$.
+
+For example $n=6$ gives $w=2$, $D_6=\{0\}$. Set $\ell=m+1$
+for even $m\ge2$. Substitution in \eqref{eq:moment-rows} gives
+$H_7(m+1)$ equal to $6(m+1)/7$ times the left side minus
+the right side of \eqref{six-moments}, with the factor multiplying
+the whole difference. Cancelling $m+1$ leaves exactly the cubic
+coefficients in that recurrence.
+
+\emph{Characteristic function.}
+Use the Fourier convention $\Phi(z)=\E[e^{\ii zT}]$. In the expression
+for $Q_j$ in derivatives of $f$ the polynomial coefficients have
+degrees at most $j-2$ for $j\ge3$. This holds for $Q_3=ntf/3$,
+and in \eqref{eq:q} only multiplication by $t$ can raise the degree.
+Thus the nonzero equation $Q_{n+1}=0$ on the line transforms to an
+equation of order at most $n-1$ for $\Phi$. Indeed Fourier
+transformation interchanges $t,D$ with $-\ii\partial_z,-\ii z$,
+respectively, by an invertible substitution on differential operators.
+Successive differentiation expresses every derivative in the
+$\C(z)$-span of $\Phi,\ldots,\Phi^{(n-2)}$. Thus any $n$ consecutive
+derivatives are dependent over $\C(z)$.
+
+Conversely, clear denominators in an order-$a$ equation for
+$\Phi^{(p)}$, $p\ge0$, and invert the Fourier transform. This gives
+a nonzero equation for $(\ii t)^p f$ whose coefficients have degree
+at most $a$, since commuting $D$ past a power of $t$ only lowers
+that power in the correction term. Its leading coefficient must
+vanish at all $n-1$ points $t_i$, including zero when $n$ is even.
+Hence $a\ge n-1$.
+\end{proof}
