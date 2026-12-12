@@ -50,10 +50,10 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Fix the positive masses of a sunset graph and vary only the external
+Fix the positive masses of a sunset graph with $n\ge3$ edges and vary only the external
 momentum squared. We prove that the monodromy of its closed period
 system has finite index in the integral isometry group for generic
-masses at every loop count. We give explicit sufficient conditions
+masses at every loop count from two onwards. We give explicit sufficient conditions
 that allow some equal masses and threshold collisions. For every
 positive mass list the complex Zariski closure is the full symplectic
 or orthogonal group according to parity.
@@ -158,7 +158,8 @@ The Hodge numbers of the period summand are
 \[
                  h^{j,h-j}(T)=B_{\min(j,h-j)} .
 \]
-For positive monodromy $U$ in $t=1/s$ about zero,
+For $U$ acting by homological transport once counterclockwise in
+$t=1/s$ about zero,
 $(U-I)^h$ has a single nonzero Smith invariant, $n!$, on both
 $\Lambda$ and $\Lat$.
 \end{theorem}
@@ -209,8 +210,8 @@ Singh and Venkataramana \cite{SV}. In the orthogonal case five
 spheres supply opposite integral unipotent radicals in a quadratic
 subspace, and we enlarge that subspace using reflections. The
 conditions for the conjugation argument appear in
-Section~\ref{sec:transfer}. Section~\ref{sec:two} lowers the even
-case to two free singleton masses.
+Section~\ref{sec:transfer}. Section~\ref{sec:two} proves the even
+case with only two independently movable singleton masses.
 
 \paragraph{Relation to existing results.}
 Iritani \cite[Theorem 5.7]{Iq} relates positive real periods and
@@ -558,13 +559,20 @@ have a unique common point, since the corresponding boundary divisors
 in the permutohedral charts specify a complete flag. Their simultaneous
 overlap may be taken in the chosen chart away from all the other
 neighbourhoods. Let $K$ be the nerve of this cover, of dimension
-at most $h$. A partition of unity gives the first map in
+at most $h$. A partition of unity gives the top left arrow in
 \[
- H^h(|K|,\Q)\longrightarrow H^h(\mathcal X,\Q)
- \xrightarrow{\sim} H^h(X_0,\Q)\xrightarrow{\rm sp} H^h_{\lim}.
+ \begin{array}{ccccc}
+ H^h(|K|,\Q)&\longrightarrow&H^h(\mathcal X,\Q)&
+       \xrightarrow{\ \mathrm{res}\ }&H^h(X_t,\Q)\\
+ \downarrow&&\downarrow\scriptstyle{\sim}&&\Vert\\
+ W_0 H^h(X_0,\Q)&\lhook\joinrel\longrightarrow&H^h(X_0,\Q)&
+       \xrightarrow{\ \mathrm{sp}\ }& H^h_{\lim}.
+ \end{array}
 \]
-The last two maps compose to restriction to a nearby fibre,
-after marking. The top cochain taking value one on the selected
+Here the right column uses a marking of the nearby fibre. The
+left vertical map restricts incidence cochains to the central
+components. The diagram commutes by this restriction on the left
+and the definition of specialization on the right. The top cochain taking value one on the selected
 oriented simplex and zero elsewhere maps to the incidence cochain
 of that point in $E_1^{h,0}$ of the closed-component resolution.
 Indeed restrict the alternating cochain complex of the open cover
@@ -684,6 +692,10 @@ transform. On the positive chamber the equations hold classically.
 \subsection{Recovering the logarithmic series}
 
 We will need the coefficients in all log variables independently.
+A contour shift would require control of the simultaneous remainder
+in every variable. Instead we bound the local solution space of
+\eqref{eq:fc} and recover the coefficients from the Mellin transform
+one Laurent coefficient at a time.
 Work in $\mathcal A=\C[z_1,\ldots,z_n]/(z_i^2)$, with the relations
 imposed for every $i$, and use $\topc$ for top coefficient. Put
 \begin{align}
@@ -780,7 +792,7 @@ $\sum p_i=1$ and $0<u<1$. Thus $u=s_*/s$. Put
 \]
 
 \begin{proposition}\label{prop:functional}
-The limit at the aligned threshold is
+Restrict to the ray before differentiating in $u$. The limit at the aligned threshold is
 \[
           \lim_{u\uparrow1}
          \frac{D_u^j P_b(p^2u)}{\sum_{k\ge1}k^j W_k u^k}
@@ -881,7 +893,11 @@ integral local system, hence their intersection.
 
 At an additional equality between groups the continued system
 can contain more than the intrinsic period system of that ray.
-We use the lemma with the actual multiplicities at the base point.
+For example, four masses $1,2,3,10$ have the additive relation
+$1+2=3$ and rank six. Moving the last value down to three preserves
+the ambient Betti number but gives multiplicities $1,1,2$, of
+intrinsic rank five by \eqref{eq:rank}. We use the lemma with the
+actual multiplicities at the base point.
 
 \subsection{Calibrating the threshold functional}
 
@@ -969,7 +985,8 @@ First, multiplication by $v$ on $R_0\otimes\Q$ has chains of lengths
 $n+1-2k$ with multiplicities $B_k-B_{k-1}$ for
 $0\le k\le\lfloor n/2\rfloor$, where $B_{-1}=0$. This is the
 symmetric power decomposition in \cite[\S2]{Order}. Passing to
-$v^2R_0$ retains the positive lengths $h+1-2k$. Each remaining chain
+$v^2R_0$ retains the positive lengths $h+1-2k$. The nilpotents $\log U$ and $U-I$ have identical chain lengths
+since one is the other times a commuting unit. Each remaining chain
 contributes one dimension to each weight $2k,2k+2,\ldots,2h-2k$
 of the monodromy filtration centred at $h$. Thus \eqref{eq:hodge}
 sums the multiplicities through $\min(j,h-j)$ and telescopes to
@@ -1007,10 +1024,12 @@ The finite index conclusion of Theorem~\ref{th:main} holds if there
 exists a compatible partition with the following property.
 \begin{itemize}
 \item For odd $n$, it has at least two parts.
-\item For even $n$, it has at least three parts of size $N_I=1$.
+\item For even $n$, it has at least two parts of size $N_I=1$.
 \end{itemize}
 \end{theorem}
 
+Section~10 treats the even case with three such parts by a short
+construction. Section~\ref{sec:two} treats the full even case.
 For example, keep $1,2,3$ together and take singletons for each
 subsequent entry in $1,2,3,10,20$ or $1,2,3,10,20,40$. Each of
 these later entries exceeds the sum of all its predecessors. Thus
@@ -1127,6 +1146,18 @@ a discriminant, where the argument gives no such index formula.
 
 \section{Three transvections in the symplectic case}
 
+We use Singh and Venkataramana \cite[Theorem 1.2]{SV} in the
+following form. Let $L$ be a free integral lattice with nondegenerate
+alternating integral pairing. A Zariski dense subgroup of $\Sp(L)$
+has finite index if it contains three transvections $C_i$ whose
+image generators $(C_i-I)L=\Z w_i$ are independent, have at least
+one nonorthogonal pair, and satisfy the following condition. On
+$W=\sum\Q w_i$ their restrictions must generate a group containing
+a nonidentity transformation fixing the radical pointwise and
+inducing the identity on the quotient by it. The radical is then
+a line. The criterion uses an integral basis of $L$ and requires
+no unimodularity.
+
 Suppose $n$ is odd and the partition in Theorem~\ref{th:ext} has
 at least two parts. Assign a sign to each part using both signs,
 giving a winding vector $a$. For $u=\delta$ and $v=\delta_a$ the
@@ -1205,7 +1236,13 @@ the parameter. Thus the integral radical has bounded denominators
 in rational coordinates, and clearing denominators in
 \eqref{eq:rad} supplies a full lattice of integral parameters.
 
-We use the opposite radicals theorem \cite[Theorem 1]{Ven}. If
+We use Venkataramana's opposite radicals theorem \cite[Theorem 1]{Ven}.
+For a semisimple $\Q$-simple $G\subset\operatorname{SL}_N$ of real
+rank at least two, take opposite proper rational parabolics. The
+subgroups of their unipotent radicals in $G(\Z)$ congruent to the
+identity at any common positive level generate a subgroup of finite
+index in $G(\Z)$. Here the representation uses a basis of $L_W$.
+If
 $\dim W\ge5$ and $W$ contains a rational totally isotropic plane,
 then $\SO(W)$ is absolutely almost simple of real rank at least two.
 The stabilizers of two nonorthogonal rational isotropic lines are
@@ -1213,9 +1250,14 @@ opposite by a Witt splitting. An integral subgroup containing
 finite-index subgroups of both radicals has finite index in
 $\SO(L_W)$. Indeed the parameter recovery above shows that the
 subgroups contain the congruence parts of both radicals for a common
-sufficiently divisible level. We use determinant-one restrictions
+sufficiently divisible level. In fact the rational linear projection
+of $(E_r(x)-I)r'$ giving the parameter takes matrices divisible by
+that level into any prescribed full parameter sublattice. We use
+determinant-one restrictions
 of elements acting trivially on $W^\perp$ throughout. The lattice
-$L_W\oplus L_{W^\perp}$ is commensurable with $\Lat$.
+$L_W\oplus L_{W^\perp}$ is commensurable with $\Lat$. Their
+stabilizers are commensurable too, since the sublattices of any
+fixed finite index in a lattice form a finite set.
 
 \begin{lemma}\label{lem:enlarge}
 Suppose $\Gamma$ is Zariski dense in the orthogonal group and
@@ -1231,7 +1273,7 @@ hold on a nonempty open subset of the complex quadric of square
 two, where the given orbit is Zariski dense. The chosen $z$ is
 rational. Then $W'=W+\Q z$ is nondegenerate of dimension one higher.
 Intersect a rational totally isotropic plane of $W$ with $z^\perp$
-to obtain a rational isotropic line $\Q r$ orthogonal to $z$.
+and take a rational isotropic line $\Q r$ in that intersection.
 
 The old finite-index subgroup supplies parameters spanning
 $(W\cap r^\perp)/\Q r$ in \eqref{eq:rad}. Conjugating by $R_z$
@@ -1253,6 +1295,7 @@ map, whose image has order at most two.
 
 \subsection{Finding the five vectors}
 
+For the shorter construction assume three singleton parts are available.
 Use three singleton parts and set all other winding numbers to
 zero. At least one slot is unused. On the three coordinates
 Theorem~\ref{th:pair} simplifies to
@@ -1286,14 +1329,9 @@ All these operations fix $W^\perp$ pointwise. The criterion gives
 the arithmetic subgroup on $W$ and Lemma~\ref{lem:enlarge} finishes
 the proof of Theorem~\ref{th:ext} by Theorem~\ref{th:all}.
 
-\paragraph{Limits of the argument.}
+\paragraph{Why two turns?}
 A winding of size one in place of two in $w_\pm$ would give
 $B(v,w_\pm)=0$ and both extra parameters would be lost.
-More generally the conditions on parts are sufficient. Failure of
-the construction gives no thinness conclusion. The finite-index
-result supplies neither the index of the group nor its congruence
-level. Those questions remain distinct from the integral lattice
-comparison of Theorem~\ref{th:pair}.
 
 
 \section{Two freely movable singleton masses suffice}\label{sec:two}
@@ -1308,7 +1346,9 @@ partition have size one.
 \end{theorem}
 
 \begin{proof}
-Combine the remaining parts into a single part of size $m=n-2$.
+Keep $B=\sigma(\, ,\, )$. Retain the two singleton parts and
+combine all other parts into one of size $m=n-2$. Compatibility
+is preserved on taking unions by summing \eqref{eq:rel}.
 Let $\delta_{x,y,t}$ denote the translates in the three parts.
 The four roots $\delta_{x,y,0}$ for $x,y\in\{0,1\}$ have pairings
 $2+2(x-x')(y-y')$. Identify their span $W_0$ with $M_2(\Q)$ of
@@ -1357,8 +1397,7 @@ For $g=1$ and $(a,b)\equiv(1,0)\pmod4$, the sign must be positive.
 Indeed $FLF^{-1}L^{-1}$ reduces modulo four to
 $\left(\begin{smallmatrix}3&0\\2&3\end{smallmatrix}\right)$,
 central of order two in the image of $H$ by multiplication with
-both generators. Its action on $(1,0)^t$ has nonzero second component
-modulo four. Thus only the identity reduction can occur in $H'$
+both generators. It sends $(1,0)^t$ to $(3,2)^t$ modulo four. Thus only the identity reduction can occur in $H'$
 for the desired column operation. Inverting gives the corresponding
 statement for prescribed primitive first columns up to sign.
 
@@ -1375,7 +1414,7 @@ since its pairing with $X(x,y)$ is
    3^m(1-x)(1-y)+(1+x)(1+y)-2^{m+1}xy
              =a+c-2b(x+y)+2axy .
 \]
-Thus $\det P=-D$ and $q=z-P$ has square $2+2D$. This makes $W$
+Thus $\det P=ac-2b^2=(b+1)^2-4^m-2b^2=-D$ and $q=z-P$ has square $2+2D$. This makes $W$
 nondegenerate of dimension five with a rational totally isotropic
 plane.
 
@@ -1415,6 +1454,13 @@ give $P=\left(\begin{smallmatrix}1&4\\2&3\end{smallmatrix}\right)$.
 Here reduction modulo four forces the diagonals $(-1,5)$ and
 $(-5,1)$ with the same difference $-6$. This explains the choice
 of two turns.
+
+\paragraph{Limits of the argument.}
+The conditions on parts are sufficient. Failure of the construction
+gives no thinness conclusion. The finite-index result supplies neither
+the index of the group nor its congruence level. Those questions
+remain distinct from the integral lattice comparison of
+Theorem~\ref{th:pair}.
 
 \begin{thebibliography}{99}
 \bibitem{BD} K. B\"onisch, C. Duhr, F. Fischbach, A. Klemm and C. Nega,
