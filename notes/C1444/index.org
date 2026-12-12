@@ -1,0 +1,60 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1444
+:LANE:     quantum-codes
+:TODO_STATE: TODO
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Ingest and audit ~/Downloads/deformation_ceiling_research_packet.zip (10 Dec 2026) per user request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a267f9-5476-703b-b7e9-5cd71e780532
+:ADDED: [2026-12-11 Fri 18:58]
+:END:
+#+title: C1444 — Deformation ceiling and binary deformation-code packet: adapt code to repeatability standards, audit priority, and scope programme
+#+date: 2026-12-11
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a267f9-5476-703b-b7e9-5cd670ff2cca
+:ADDED: [2026-12-11 Fri 18:58]
+:END:
+
+Deformation ceiling and binary deformation-code packet (source: =~/Downloads/deformation_ceiling_research_packet.zip=, 10 Dec 2026).
+
+The packet covers the unified *Deformation Codes and Parallel Repetition* programme across two layers:
+1. =report.tex= (§§1–6):
+   - Thm 1 (Two-way transfer): exact asymptotic rate equivalence $\lim_r \rho_r^{1/r} = \lim_r v_r^{1/r}$ between binary projective line lifting mod 4 and repeated classical GHZ games.
+   - Thm 2 (Finite-pattern transfer): exact rate equivalence for any fixed simple spanning configuration $C \in \F_q^{d\times m}$ over any fixed finite commutative local ring $R$.
+   - Lem 3 + Thm 4 (Uniform carry obstruction & mixed-characteristic dichotomy): $p \ne 0$ in $R \implies \rho_C(r) \le c_p q^{-r/(8p+9)}$ (independent of $|R|$ and ramification index) via local-ring BSG + Plünnecke–Ruzsa + $p\cdot S' \subseteq \mathfrak{m}^r$; $p = 0$ in $R \implies \rho_C(r) = 1$ via Teichmüller/Hensel coefficient field.
+   - §4 witnesses: exact small optima ($v_1 = 3/4, v_2 = 10/16$) and verified rank-6 GHZ witness ($1114/4096$, rate base $1114^{1/6} \approx 3.2197 > 3$), already refuting asymptotic optimality of the $S_r$-symmetric integral lift (base $\le 3$) at $r=2$ ($\sqrt{10} > 3$).
+   - Thm 5 (Full-threshold local patch decoder): exact half-distance error-and-erasure decoding ($2e + s < 2^{r-1} - 2$) from local Fano-plane $[7,4,3]$-Hamming + internal parity checks, plus near-codeword local-testability lower bound.
+   - Thm 6 (Nonlinear Hensel tower decoder): polynomial-time all-order framed residual reconstruction mod $2^n$ preserving the exact same threshold $2e + s < 2^{r-1} - 2$ at every precision.
+2. =background/rank5_report.pdf= (PDF only in this archive; preceding source/code zip needed for full ingestion):
+   - Thm 1 & Thm 3: all-rank 4-line Pasch quadrilateral dual presentation generating a codimension-1 hyperplane of $C_r^\perp$, with one global internal Fano parity bit $\pi_P$ spanning $H^1 = \F_2$ and separating the mixed-characteristic carry coset $D_r = \kappa + C_r$ from $C_r$.
+   - Thm 7–8 & Prop 9: sharp rank-5 lifting optimum $P_5 = 100$ ($B_{\min} = 55$) via integer second-moment certificate + dual-verified rank-4 boundary census ($2^{30}$), attained by a rigid $S_5$-equivariant integral configuration recovering its basis; all-rank ($r \ge 5$) infinitesimal rigidity of the $S_r$ family; rank-6 interval $[248, 270]$.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a267f9-5476-703b-b7e9-5cd5b8647441
+:ADDED: [2026-12-11 Fri 18:58]
+:END:
+
+Allowed paths: =notes/C1444/=.
+Acceptance gate:
+- Ingest =~/Downloads/deformation_ceiling_research_packet.zip= into =notes/C1444/=: adapt all Python scripts (=verify.py=, =verify_strategies.py=, =integrate.py=, =decode.py=, =tower.py=) to canonical sorted JSON, no import-time side effects, unified =run_bundle.py --check/--write=, and verified =SHA256SUMS=. Check whether the preceding rank-5 packet source/code is available to ingest alongside it. (OPEN)
+- Independent line-by-line proof verification of Thms 1–6 (including exact Reiher–Schoen BSG constants/statement in Lem 3, finiteness/unit-closure of $\mathcal{T}$ in Thm 2, and full dependency chain on =rank5_report.pdf=). (OPEN)
+- Literature & priority audit per =notes/literature-audit-conventions.md= against BKM (FOCS 2023), Braverman–Minzer (2026), Bhangale et al. (2024), Dikstein–Dinur (2023/2024), Baker–Lorscheid (2025), Clarke–Masiero–Mohammadi (2024), and projective Hjelmslev / incidence-lifting / non-constant-coefficient building-cohomology literature. (OPEN)
+- Scope & upgrade decision: (a) single unified paper vs paired two-paper architecture (Paper A: deformation codes, 4-line + 1-bit cohomology, local/tower decoders, rank-5 extremum; Paper B: incidence-lifting $\leftrightarrow$ parallel repetition transfer & local-ring dichotomy); (b) evaluate highest-EV mathematical upgrades before drafting — (i) odd-$p$ / general local-ring Witt-carry $H^1$ & decoder generalization, (ii) dimension-independent coboundary expansion / local testability of the quotient-valued building complex, (iii) exact Ergodis finite certificates (rank-5 uniqueness via slack-900 budget, rank-6 $[248, 270]$, exact GHZ $v_3, v_4$). (OPEN)
+
+* TODO Ingest packet, adapt repeatability bundle, verify proofs, and run priority audit
+:PROPERTIES:
+:ID: org:01a267f9-5475-7263-833e-daedf2a4d547
+:ADDED: [2026-12-11 Fri 18:58]
+:END:
+
+1. Locate/confirm whether the preceding =rank5_report= source/code packet exists in =~/Downloads/= or archives; otherwise record its PDF-only provenance boundary.
+2. Adapt =verify.py=, =verify_strategies.py=, =integrate.py=, =decode.py=, =tower.py= into a reproducible bundle with =run_bundle.py --check/--write= and =SHA256SUMS= under =notes/C1444/=.
+3. Perform full proof verification (Thms 1–6 + Lem 3 constants + =rank5_report= Thms 1, 3, 7, 8, Prop 9) and bounded literature/priority audit.
+4. Write dated report =notes/C1444/2026-12-11-c1444-deformation-ceiling.md= with paper-architecture recommendation and concrete go/no-go on the three upgrade tracks (odd-$p$ Witt-carry cohomology, Dikstein–Dinur quotient-valued coboundary expansion, Ergodis exact small-rank certificates).
