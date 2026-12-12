@@ -127,3 +127,24 @@ After checking the two eigenspaces and the birational map, the extra-juice and T
 3. **Settled.** The complex quadratic denominator cuts out a smooth K3 of maximal Picard rank. **Open.** A more explicit value of $d$ would require, for example, identifying the real integration class and computing its period. No closed evaluation or novelty verdict is claimed.
 
 Classical comparison, partial read on 2026-12-11, zero complete external reads for this note. [Dolgachev, *Corrado Segre and nodal cubic threefolds*, §2](https://arxiv.org/abs/1501.06432) describes the quadrics through five points, the ten lines and the Segre equation. Cache `arXiv:1501.06432` v1, SHA-256 `98a898303e06a395bad95888a826e677a955d4b8fc88914c6ede54e31406601e`. The construction and measure computation above are given directly. No numerical experiment is used.
+
+## 6. Attribution addendum and the exact link to `clebsch-passages`
+
+**The quartic, the five-point map and the K3 rank have direct precedents.** With $p_j=\sum u_i^j$ on $p_1=0$ the exact normalization is
+\[
+ \mathcal Q=-\tfrac52\left(p_4-\tfrac{13}{20}p_2^2\right).
+\]
+This is the five-nodal member of the Hashimoto pencil. [Hashimoto, Proposition 3.1 and Theorem 4.15](https://arxiv.org/pdf/0904.0072) gives $t_4=(20:-13)$, the node orbit and the transcendental lattice $\operatorname{diag}(6,20)$ on its minimal resolution. [Dolgachev, Proposition 3, Example 4 and Theorem 1](https://sites.lsa.umich.edu/idolga/wp-content/uploads/sites/1334/2024/08/icosahedron-Dolgachev.pdf) explicitly gives the Segre quadric-section construction. In our proof the quadric avoids the contracted nodes and cuts the exceptional planes in conics, so the smooth surface of §5 is the resolved model. Alternatively birational smooth K3 surfaces are isomorphic. The rank computation in §5 is an independent check. The parameter $1/2$ of the Clebsch Hessian is a different member.
+
+There is a direct formula using `papers/clebsch-passages/sections/05-conference-operator.tex`, theorem `thm:operator-shadows`. Use its six signed Joubert cubics $J_T(x)=\sum_{|S|=3}\epsilon_T(S)x_S$ with the chosen junction at 6. Their coefficients at $ab6$ are the six pentagon columns of §3 up to ordering and common sign, since the even permutations of the other five act transitively and the edge signs are a pentagon and its complement. Opposite triples have opposite signs. Thus with the matching orientation
+\[
+ J_T(u,x_6)=x_6\langle t_T,b(u)\rangle-F_{t_T}(u),\qquad
+ \boxed{\mathcal Q(u)=\tfrac14\sum_T(\partial_6 J_T(u,0))^2}.
+\]
+Here $t_T$ is the edge column. The last identity follows from $TT^t=12P$. It explains precisely why the Joubert map with the sixth label placed at infinity occurs in the switching constant. The two six-sets are related by the classical outer action. [Howard–Millson–Snowden–Vakil, §§1.1–1.2, 1.6 and 2](https://math.stanford.edu/~vakil/files/sixjan2308.pdf) give the pentagons and signed triangle construction. The attribution boundary of `clebsch-passages` already calls this geometry classical.
+
+**What this changes.** Credit the exact static quartic and the Segre model to the sources above when discussing this connection. Section 4 concerns the measure, the Jacobian and the rate. The cited geometric statements do not assert an oscillator dynamics, an entropic selection law, or that rate identity. In `conference-noise-metastability` the $13/20$ calculation is a derived local energy formula. Its relevance here is the oscillator normalization and estimates around its five zeros. Treat the possible addition of a historical citation separately from any question about the proof. No priority verdict for the density formula.
+
+Extra-juice and Tao-style follow-up to the ledger. The exact polar sum and the identification of the pole surface are settled. The lattice has determinant 120 by Hashimoto, reducing the search for a modular description. An absolute period still needs a comparison with the real chain. The two cheap checks were matching the pencil parameter with its sign and deriving the factor $1/4$ directly from the polarized Joubert coefficients.
+
+Additional readings on 2026-12-11, all partial. Hashimoto via browser PDF, §§3–4 specified above, no local hash. Dolgachev via the journal PDF and `arXiv:1604.02567`, §3, SHA-256 `0bc06f72c3b3f09be0911078b6c65d4350b5ea6e59ad59bb60a1145d5a85ffc9`. Howard–Millson–Snowden–Vakil via the author copy, cache `10.1016/j.jcta.2008.01.004`, SHA-256 `a875f0bccccc42db97703e9cadf52648a3f4e41b429abd0b05ef84bf6725043c`.
