@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1450
 :LANE:     cubic-threefolds
-:TODO_STATE: WAITING
+:TODO_STATE: STARTED
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
@@ -18,6 +18,13 @@
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 - Card state TODO → WAITING [2026-12-12 Sat 00:47]
   Note: Needs a proved Bessel product rank statement or a replacement from C1449.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state WAITING → TODO [2026-12-12 Sat 01:19]
+  Note: C1449 supplies full scalar rank without differential Galois assumptions.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state TODO → STARTED [2026-12-12 Sat 01:19]
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
