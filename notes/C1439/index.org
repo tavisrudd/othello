@@ -44,6 +44,20 @@ Report: [[file:2026-12-11-c1439-theta-reconstruction.md][2026-12-11-c1439-theta-
 Proof note: [[file:proof--segre-r10-marked-chart-theorem.md][proof--segre-r10-marked-chart-theorem.md]] (complete Complex Marked-Chart Theorem, normal convergence, $S_6$ stabilizer, and Level 1 modularity proof discharging Astra's review)
 Runner: =uv run --with sympy==1.14.0 python3 notes/C1439/run_bundle.py --check=
 
+** Reconstruction results, 2026-12-11
+:PROPERTIES:
+:ID: org:01a267d3-425e-72f5-b299-2ee423eafd2b
+:ADDED: [2026-12-11 Fri 18:17]
+:END:
+
+Read these in order for the proposed complex nodal theorem.
+
+1. [[file:2026-12-11-c1439-nodal-reconstruction.md][Marked inverse and pointed recovery]] gives the residue frame, cubic jet and ray projection.
+2. [[file:2026-12-11-c1439-unmarked-embedding.md][Unmarked embedding]] proves characteristic recognition, stabilizer descent, the whole reduced germ, and a one-ray criterion for the nodal boundary inside the intermediate-Jacobian closure.
+3. [[file:2026-12-11-c1439-embedding-comparison.md][Literature comparison and scope]] records the exact comparison and coverage gaps. Priority remains open.
+
+Other results are separate from the embedding proof. See [[file:2026-12-11-c1439-seven-directions.md][seven-direction variational reconstruction]], [[file:2026-12-11-c1439-conference-segre.md][the conference defect and skewness formula]], [[file:2026-12-11-c1439-dihedral-minimal-class.md][the dihedral minimal-class argument]] and [[file:2026-12-11-c1439-cyclic-transfer.md][its conditional cyclic extension]].
+
 * TODO Theta reconstruction packet: adapt code to repeatability standards and audit
 :PROPERTIES:
 :ID: org:01a26732-c8bb-7319-b365-f6855c9ffcf4
