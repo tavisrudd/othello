@@ -2,7 +2,7 @@
 
 **Lane**: `gem-mining` · 12 December 2026 · New argument for independent review
 
-**Outcome.** All the ring graphs in [BG] v1 admit the affine-design construction in [K] v2. This answers the last question of [K, §7] in those versions. Conversely, within that construction on classical affine fibres over the symplectic design, one graph test forces the embedded pair-function presentation in rank at least three. The test allows arbitrary labellings of the parallel classes and arbitrary bijections of their blocks.
+**Outcome.** All the ring graphs in [BG] v1 admit the affine-design construction in [K] v2. This answers the last question of [K, §7] in those versions. Within that construction on classical affine fibres over the symplectic design, one graph test forces the embedded pair-function presentation in rank at least three. The test allows arbitrary labellings of the parallel classes and arbitrary bijections of their blocks.
 
 External full texts read end to end for this comparison **0**. [K] is V. V. Kabanov, [Construction of divisible design graphs using affine designs](https://arxiv.org/abs/2502.12503), **partial**, v2, §§3–5, 7 and reference [1], in particular the hypotheses, constructions, ring comparison and final question. Cache `arXiv:2502.12503`, SHA-256 `4c666341dafbd40b67e748f831307cb08d0a06b3c43fe438221fa48274bbdbc3`. [BG] has the same **partial** primary read, version, locators and hash as §6 of `2026-12-12-c1447-graph-reconstruction.md` (called G below). This is a mathematical implication about those texts, not a first-solution claim. For search coverage see `2026-12-12-graph-priority.md`.
 
@@ -10,7 +10,7 @@ External full texts read end to end for this comparison **0**. [K] is V. V. Kaba
 
 Keep G's notation $d=2n$, $k=\mathbf F_q$, $N_j=(q^j-1)/(q-1)$. Use the projective points of the symplectic vector space $V$ to index the rows and columns. The symmetric design matrix $A$ has entry one exactly for $x\perp t$, including the diagonal. Each row has $N_{d-1}$ ones, any two different rows have $N_{d-2}$ common ones. Give every fibre $F_x$ the ordinary affine geometry of dimension $d-1$. Its hyperplanes have $N_{d-1}$ parallel classes, with $q$ blocks each. Two blocks in different classes meet in $q^{d-3}$ points. These are [K]'s affine designs with parameter $r=q^{d-3}$.
 
-In each row choose **any** bijection $\phi_x$ from $\mathbf P(x^\perp)$ to the directions of its parallel classes, viewed as projective points in the dual translation space of $F_x$. For each $x\perp t$ match the blocks of $\phi_x(t)$ bijectively to those of $\phi_t(x)$, inversely in reverse order, identically on the diagonal. Call a pair related by $D$ when its residues are orthogonal and its blocks are matched. Thus $D$ is reflexive. Construction 1 of [K] gives $Y$ by using unmatched blocks on the support of $A$. Each diagonal block is nonzero. Construction 2 fills the unsupported blocks and gives $X$, the complement of $D$.
+In each row choose **any** bijection $\phi_x$ from $\mathbf P(x^\perp)$ to the directions of its parallel classes, viewed as projective points in the dual translation space of $F_x$. For each $x\perp t$ match the blocks of $\phi_x(t)$ bijectively to those of $\phi_t(x)$, inversely in reverse order, identically on the diagonal. Call a pair related by $D$ when its residues are orthogonal and its blocks are matched. Thus $D$ is reflexive. To form [K]'s matrix, number the directions separately in each fibre from $1$ to $N_{d-1}$. In row $x$, column $t$, enter the number of $\phi_x(t)$ when $x\perp t$ and zero otherwise. Only the support must be symmetric. The affine dimension called $d$ in [K, §5] is $2e-1$, with $e=n$, hence one less than our $d$. Construction 1 of [K] gives $Y$ by using unmatched blocks on the support of $A$. Each diagonal block is nonzero. Construction 2 fills the unsupported blocks and gives $X$, the complement of $D$.
 
 **Explicit answer for [K, §7].** Set $F_x=V/kx$ and choose a representative for each projective point. Label $\phi_x(t)$ by the functional $a\mapsto\omega(t,a)$. Match its level $u$ to level $u-f(x,t)$ of $\phi_t(x)$. The reverse rule is its inverse and the diagonal is the identity. This is exactly G's equation. For a ring in [BG] choose a generator $r_0$ of the radical and one lift $u_x$ of each representative. All vertices over $x$ are $[u_x+r_0\widetilde a]$ for $a\in V/kx$ by G §5. For $x\perp t$ define $f(x,t)$ as the digit in the radical of the ring pairing of $u_x,u_t$ under $r_0\widetilde c\leftrightarrow c$. Extend by homogeneity. Alternation gives zero diagonal. The ring pairing of the lifted vertices has digit
 \[
@@ -32,7 +32,11 @@ The counts in G §1 hold for this entire gluing family. Indeed in a common test 
 
 Here $S^D$ means the vertices related to every member of $S$. In (*) include both matched and unmatched endpoints. The theorem does not assume a pair function, linear matchings, or any agreement between direction labels in different fibres. It does assume the symplectic design and ordinary affine fibres. It does not classify all graphs with the same parameters.
 
-G §3 gives necessity for every lifted pair. For sufficiency we first recover the direction labels, then the matching maps.
+Here $Z_{\rm emb}$ consists of the separately homogeneous antisymmetric pair functions on orthogonal pairs, zero on dependent pairs, for which
+\[
+ t\longmapsto f(t,\alpha x+\beta y)-\alpha f(t,x)-\beta f(t,y)
+\]
+is linear on $L^\perp$ for every totally isotropic $L=\langle x,y\rangle$ and all $\alpha,\beta$. By the calculation in G §3 this gives the full double count for every lifted pair above such a basis, independently of the two heights. This proves necessity. For sufficiency we first recover the direction labels, then the matching maps.
 
 ### Step 1. Equality in the double-perpendicular bound
 
@@ -49,6 +53,8 @@ For distinct $x,z\in\mathbf P(L)$ take a third point $y$ on the line and fix $Q\
 
 Choose an origin in each fibre. Consider the list of values of a vertex in $F_x$ at its directions indexed by $t\in\mathbf P(T)$, and likewise in $F_z$. By (*) the coordinatewise bijections just described carry the first set of lists into the second. Both have cardinality $q^{d-2}$ by Step 1, so the inclusion is equality. The same cardinalities therefore agree on projection onto **any** subset of coordinates. The cardinality on a subset is $q$ to the rank of that set of linear functionals. Thus on $\mathbf P(T)$ the labelled configurations $\phi_x,\phi_z$ have the same rank on every subset.
 
+We will also use a sliced version. If one coordinate $y$ is held fixed, the input lists and the corresponding output lists have size $q^{d-3}$ each. On either side their projection onto a coordinate set $S$ has size $q^{\operatorname{rank}(S\cup\{y\})-1}$. Indeed the list before slicing is linear, and the nonzero evaluation at $y$ takes every value equally often, also after projection onto $S\cup\{y\}$. Thus if we know only the correspondence on a slice, we can still transfer ranks after adjoining $y$.
+
 ### Step 3. Nonisotropic lines and field coordinates
 
 Fix $x$ and a nonisotropic two-space $M\subset x^\perp$. Choose $z\in x^\perp\cap M^\perp$ independent of $x$, possible since $d\ge6$. Then $L=\langle x,z\rangle$ is totally isotropic, $M\subset T$ and $M\cap L=0$ by nondegeneracy on $M$.
@@ -62,7 +68,7 @@ Now $\phi_x$ sends **all** lines to lines. The fundamental theorem of projective
 
 ### Step 4. Why the bijections must be affine
 
-Use the representatives $z=\alpha x+\beta y$ of Step 2 with $\alpha\beta\ne0$. For $Q=(y,b)$ fixed, (*) says that for each $a$ there is $e$ such that
+Use the representatives $z=\alpha x+\beta y$ of Step 2 with $\alpha\beta\ne0$. In the display, $t$ runs through the chosen representatives of the projective points of $T$. For $Q=(y,b)$ fixed, (*) says that for each $a$ there is $e$ such that
 \[
  \rho_{zt}(\omega(t,e))
   =\alpha\rho_{xt}(\omega(t,a))+\beta\rho_{yt}(\omega(t,b)),
@@ -78,13 +84,13 @@ Include $r_{xx}=1$ and $r_{tx}=r_{xt}^{-1}$. Thus the product around each orthog
 
 Let $s_x$ be the product along any path from $x$ to the base. Then $r_{xt}=s_x/s_t$. Rescaling heights at $x$ by $s_x$ makes all slopes one. The shifts are now antisymmetric and zero on the diagonal. Write them as $-f(x,t)$ and extend from the chosen representatives by separate homogeneity. This is precisely the presentation of G §1. Apply G §3 to get $f\in Z_{\rm emb}$. ∎
 
-**Consequence.** For each of the two ordinary graphs, within these gluings satisfying (*), there are exactly two types in odd characteristic. In characteristic two there are zero, the pure exceptional direction, and one type for each Frobenius orbit of slopes in $k$. This uses G §4 and its embedded classification input. The argument through Step 4 is independent of that input.
+**Consequence for $n\ge3$.** For each of the two ordinary graphs, within these gluings satisfying (*), there are exactly two types in odd characteristic. In characteristic two there are zero, the pure exceptional direction, and one type for each Frobenius orbit of slopes in $k$. This uses G §4 and its embedded classification input. The argument through Step 4 is independent of that input.
 
 ## 3. The smaller test and its binary boundary
 
-**Sharpening.** For $q>2$, testing (*) only when $P\,D\,Q$ suffices. For $q=2$ it fails in general.
+**Sharpening for $n\ge3$.** For $q>2$, testing (*) only when $P\,D\,Q$ suffices. For $q=2$ it fails in general.
 
-For the positive assertion, Step 1 still applies since each orthogonal block has matched endpoints. In Step 2 keep $Q\in F_y$ fixed and let $P$ range over the matched hyperplane in $F_x$. The $y$-coordinate of the list is fixed, so it is fixed on the image side as well. The two sets of lists with this restriction have size $q^{d-3}$, and the correspondence is again onto. For any index set $S$ the projected cardinality is now $q^{\operatorname{rank}(S\cup\{y\})-1}$. Thus the ranks agree after adjoining $y$ to every set.
+For the positive assertion, Step 1 still applies since each orthogonal block has matched endpoints. In Step 2 keep $Q\in F_y$ fixed and let $P$ range over the matched hyperplane in $F_x$. The $y$-coordinate of the list is fixed, so it is fixed on the image side as well. The sliced argument in Step 2 therefore transfers ranks after adjoining $y$ to every set.
 
 In Step 3 choose three different points $u,v,w$ of $\mathbf P(M)$. In the image plane under $\phi_x$ let $w'$ on the line $wx$ map to the intersection of the image of that line with the secant joining $\phi_x(u),\phi_x(v)$. This secant misses $\phi_x(x)$ because $ux$ is totally isotropic and $v$ is outside it. For **each** $y$ on $\mathbf P(L)$ other than $x,z$, rank transfer after adjoining $y$ gives
 \[
@@ -94,13 +100,13 @@ Here all labels are in $\mathbf P(T)$. The line $\phi_z(\mathbf P(L))$ meets the
 
 Step 4 now acts on affine hyperplanes of $T^*$ with prescribed value at $y$. Translate each to the same vector space $(T/ky)^*$. Every hyperplane direction is still preserved since the remaining coordinates run through all nonzero directions of $T/ky$. Each $t\ne y$ is a nonconstant evaluation. The same comparison at $t=z$ makes $\rho_{xz}$ affine and gives the slope identity except at $y$. Choosing a different third point covers the missing coordinate.
 
-**Binary example.** Over $\mathbf F_2$ take as $F_x$ the vector space of functions on $x^\perp$ with
+**Binary example for $n\ge3$.** Over $\mathbf F_2$ take as $F_x$ the vector space of functions on $x^\perp$ with
 \[
  h(u+v)=h(u)+h(v)+h(x)\omega(u,v).
 \]
 Fix a quadratic refinement $Q$ of $\omega$. Every such function is uniquely $\ell+cQ$ restricted to $x^\perp$, with $\ell$ linear there and $\ell(x)=c(1+Q(x))$. Uniqueness uses the nonzero polar form on $x^\perp/kx$. This gives dimension $d-1$. The nonzero vectors $t\in x^\perp$ label all nonzero functionals by evaluation. Indeed linear members separate distinct cosets of $kx$ and a member with $h(x)=1$ separates $t$ from $t+x$ and detects $x$.
 
-Match equal evaluations, so $(x,h_x)\,D\,(y,h_y)$ when $x\perp y$ and $h_x(y)=h_y(x)$. For distinct orthogonal $x,y$ put $z=x+y$. Over a common test residue $t\in T$ the two endpoint evaluation conditions force the value at $z$ to be the sum of the two values, because $x\perp y$. Thus the double test over $z$ requires
+Match equal evaluations, so $(x,h_x)\,D\,(y,h_y)$ when $x\perp y$ and $h_x(y)=h_y(x)$. For distinct orthogonal $x,y$ put $z=x+y$. Over a common test residue $0\ne t\in T$ the two endpoint evaluation conditions force the value at $z$ to be the sum of the two values, because $x\perp y$. Thus the double test over $z$ requires
 \[
  h_z|_T=(h_x+h_y)|_T.
 \]
@@ -111,4 +117,4 @@ The prescribed function has polar coefficient $c=h_x(x)+h_y(y)$ on $T$ and value
 * **Settled.** An explicit sign and direction choice works in [K] for every [BG] ring. The recovered parallel classes can enforce field coordinates even if their initial assignments are scrambled. The all-pairs test is exact for the classical affine fibres over the symplectic design.
 * **Settled.** The place where the smaller test spends $q>2$ is the choice of two different third points on a line. The binary example is an actual obstruction. This does not affect G's smaller test once the pair-function presentation is given.
 * **Open.** Arbitrary nonclassical affine designs, different residue designs and a classification of the binary matched-only gluings are outside this conclusion. Rank two suffices for the construction dictionary, while recognition here uses $n\ge3$.
-* **Review.** An independent targeted check supported the four-step proof and supplied the smaller-test argument and binary example, expanded here. The previous referee reviewed G, not this extension. A fresh read of these written arguments remains necessary.
+* **Review.** An independent targeted check supported the four-step proof and supplied the smaller-test argument and binary example, expanded here. The previous referee reviewed G, not this extension. The subsequent blind referee report in `2026-12-12-graph-gluing-referee-astra.md` recommended minor revision. The rank restrictions, local criterion, row labels, evaluation conventions and sliced argument are explicit in this revision. The counts in G are independent.
