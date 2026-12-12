@@ -10,7 +10,7 @@ We prove that a system of n − 2 differential equations reconstructs the densit
 
 ## Visual companion
 
-Why does a formula for the density need a correction when it crosses a critical value? The first four plates follow the probability on a sphere and show exactly which part of an integral must be removed. The last two plates follow a solution around a full loop and ask what its derivatives and its matrix entries can tell us. The [visual guide](visual_proof/distribution_visual_proof.pdf) collects all seven pages. The [manuscript](main.pdf) gives the proofs.
+Why does a formula for the density need a correction when it crosses a critical value? The first four plates follow the probability on a sphere and show exactly which part of an integral must be removed. Plates 5 and 6 follow a solution around a loop. The last two plates explain why the matrices at three and five must agree on a permutation and how one modulus tests all the others. The [visual guide](visual_proof/distribution_visual_proof.pdf) collects all nine pages. The [manuscript](main.pdf) gives the proofs.
 
 ![Cover. Five critical values for six observations, with repeated entries shown at the two roots of a quadratic.](visual_proof/pages/page-1.png)
 
@@ -25,6 +25,10 @@ Why does a formula for the density need a correction when it crosses a critical 
 ![Plate 5. A loop can change the solution. Projecting a quadratic surface explains the one-derivative saving for odd sample sizes.](visual_proof/pages/page-6.png)
 
 ![Plate 6. Every attainable matrix residue can occur with every value of an odd-order quotient. A path around a cut explains how a sequence of covers separates elements.](visual_proof/pages/page-7.png)
+
+![Plate 7. A loop permutes three letters in the same way at three and five. Only three of nine pairs with matching signs agree.](visual_proof/pages/page-8.png)
+
+![Plate 8. The square classes at three and five determine the sign at seven. The three factors of the index multiply to 480.](visual_proof/pages/page-9.png)
 
 ## Reading guide
 

@@ -7,8 +7,8 @@ The two targets can also be run separately.
 - `make manuscript` runs three passes in a temporary directory and
   compares the resulting PDF byte for byte with main.pdf.
 - `make visual` runs two passes on visual_proof/distribution_visual_proof.tex,
-  then renders the cover and six plates at 180 dpi. It compares the PDF
-  and all seven PNG files with the copies used in the README.
+  then renders the cover and eight plates at 180 dpi. It compares the PDF
+  and all nine PNG files with the copies used in the README.
 
 Both builds check the final log for warnings, overfull boxes and missing
 characters. After editing the sources, `make update` replaces the two

@@ -34,8 +34,8 @@ def build(name, tmp):
     if name == "visual":
         run("pdftoppm", "-r", "180", "-png", pdf.name, "page", cwd=tmp)
         pages = sorted(tmp.glob("page-*.png"))
-        if len(pages) != 7:
-            raise SystemExit(f"Expected the cover and six plates, got {len(pages)} pages")
+        if len(pages) != 9:
+            raise SystemExit(f"Expected the cover and eight plates, got {len(pages)} pages")
         outputs.update({src.parent / "pages" / p.name: p for p in pages})
     return outputs
 
