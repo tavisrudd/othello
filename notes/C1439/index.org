@@ -28,6 +28,10 @@ Theta reconstruction packet: adapt code to repeatability standards and audit
 
 Current mathematical target (2026-12-11) is the open immersion for all complex nodal cubics. Read [[file:2026-12-11-c1439-nodal-reconstruction.md][the marked proof]], [[file:2026-12-11-c1439-unmarked-embedding.md][the unmarked proof]] and [[file:2026-12-11-c1439-embedding-comparison.md][the comparison and remaining literature gaps]] together.
 
+Research extensions (2026-12-11) include [[file:2026-12-11-c1439-nodal-stack.md][the rigidified nodal stack]], [[file:2026-12-11-c1439-one-cusp.md][one cusp via a vertex derivative]] and [[file:2026-12-11-c1439-double-cusp.md][the 56 branches at two elliptic tails]]. The latter records the recovered Havasi thesis link. The mixed node and cusp case remains open.
+
+The [[file:2026-12-11-c1439-partitions.md][partition certificate]] upgrades the variational result to unconditional stable birational rigidity on a fixed nine-dimensional Segre family. All disjoint partitions into eight or fewer blocks lose this particular degree-two obstruction. Seven-dimensional stable birational rigidity remains open.
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a26732-c8bb-7319-b365-f686e1a259fc
