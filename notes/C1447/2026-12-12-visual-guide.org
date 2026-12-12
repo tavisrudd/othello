@@ -75,3 +75,5 @@ Reviewed fourteen plates including covers, colour and grayscale. The
 pinned build reproduces the manuscript, both PDFs and fourteen PNGs.
 Checked PDF titles, author, repository links on every page and ordered
 README image links. The manuscript PDF and mandatory blocks are unchanged.
+
+Local delivery verified at =e0da1e689=, tag =v0.2.0=. See the [[file:../main/2026-12-12-visual-guide-review.org][portfolio checks]].

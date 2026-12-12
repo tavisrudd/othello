@@ -1,0 +1,73 @@
+#+title: Visual proof and guide review · 12 December 2026
+
+* Editorial scope
+
+Presentation pass across the released guides. Preserve the audience and
+mathematical scope of each paper. The argument label describes what a
+reader can check in that panel. The [[file:../visual-proof-design.md][design standard]] defines all seven
+labels, with the right-aligned serif italic from =clebsch-rigidity=.
+Use a separate caption label for a merely illustrative diagram inside a
+deduction. A guide can give a visual proof of an individual claim while
+referring to the paper for other steps.
+
+- [[file:../C1447/2026-12-12-visual-guide.org][symplectic-graph-reconstruction]] adds the recognition and classification
+  guide and the independent binary Fano proof. Both are linked from the
+  catalogue and abstracts. Private research extensions remain excluded.
+- =conference-noise-metastability= also corrects plates 2–3 against
+  =body.tex=. Four soft widths of order ε^{1/4} supply a power ε^{4/4}.
+  Together with the five stiff widths the exponent is 7/2. The previous
+  guide printed 2/5 and 5/5. The manuscript already had the correct scale.
+- =cubic-stabilization-m1= uses the approved formal-proof disclosure from
+  =q13-passant-code= in the main TeX source and README, authorized in chat.
+  Only that block changed in each. Checked page 31 of the rebuilt paper.
+  The two companion articles retain their approved disclosures.
+- =compositional-recovery= keeps the Firefox source privately with the
+  other printable editions. Tavis approved release verification of the PDF
+  and nine PNGs by exact named SHA-256 list. The private renderer still
+  compares all ten outputs. The local mirror retires the earlier HTML and
+  support files in a separate forward commit. Earlier history is preserved.
+
+* Replays
+
+- From the workspace root run
+  =uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py=.
+  Typography review covered 22 guides and 165 pages. The check matched
+  318 panel headings. A test copy with a removed heading label was flagged
+  on the correct page. Captions and the mathematical scope of the claims
+  require editorial inspection.
+- The Firefox print check for each private edition uses
+  =python3 notes/main/visual-guide-sources/render.py check ALIAS=.
+  TeX editions use the paper build. Checked printed labels, colour and
+  grayscale, footer annotations, author metadata, README image order and
+  matching public file bytes. No interactive HTML in the current mirrors.
+- =python3 papers/scripts/check_summary.py= passed for 49 manuscripts,
+  45 repositories and seven subject areas. Summary has its own forward
+  commit. All paper tags are local. Tavis controls pushes and deposits.
+
+* Local delivery
+
+Paper mirrors passed exporter audit, release replay and manifest verification.
+Source is the pinned monorepo revision for each export. Only the summary
+uses direct file copies. Concurrent uncommitted Lean work in
+=icosahedral-cubic-pencil= is outside this revision.
+
+| Paper directory | Guides | Pages | Source | Local mirror | Tag |
+|----------------+--------+-------+--------+--------------+-----|
+| arcs_complete_outside_conic | 1 | 5 | =36f9dcb2d= | =e931c2d27= | v0.7.1 |
+| chordal-conference-reconstruction | 1 | 5 | =36f9dcb2d= | =6e3bfc931= | v0.6.1 |
+| clebsch-factorization | 1 | 7 | =36f9dcb2d= | =96d1d7e6a= | v0.9.1 |
+| clebsch-passages | 1 | 7 | =36f9dcb2d= | =69067eaf9= | v0.11.1 |
+| clebsch-rigidity | 2 | 17 | =36f9dcb2d= | =039129935= | v0.11.1 |
+| compositional-recovery | 1 | 9 | =1a84918d1= | =a9cf323d5= | v0.6.0 |
+| conference-noise-metastability | 1 | 6 | =48c05a302= | =1c31a0d1c= | v0.17.3 |
+| cubic-stabilization-m1 | 1 | 10 | =48c05a302= | =970a50567= | v0.21.0 |
+| cubic-theta-notes | 1 | 9 | =fe93eebde= | =73a5cff1f= | v0.2.1 |
+| icosahedral-cubic-pencil | 1 | 5 | =48c05a302= | =6b114da4d= | v0.2.1 |
+| q13-passant-code | 1 | 5 | =36f9dcb2d= | =0f2dad0b1= | v0.6.1 |
+| skewness-distribution | 1 | 9 | =fe93eebde= | =10e08de0d= | v0.8.1 |
+| skewness-k3 | 1 | 7 | =fe93eebde= | =7dfe9ab5b= | v0.1.2 |
+| sunset-monodromy | 2 | 18 | =fe93eebde= | =2b3dc24c5= | v0.1.4 |
+| sunset-order | 1 | 8 | =fe93eebde= | =9dcdce84c= | v0.2.2 |
+| sym5-griffiths-density | 1 | 10 | =36f9dcb2d= | =0443be142= | v0.8.1 |
+| symplectic-graph-reconstruction | 2 | 14 | =fe93eebde= | =e0da1e689= | v0.2.0 |
+| summary | 2 | 14 | =0b8f48e36= | =f4da947bc= | — |
