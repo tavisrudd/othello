@@ -22,13 +22,14 @@
 \newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
 \newcommand{\sub}[1]{{\sz{16}{18}#1\par}\smallskip}
 \newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/sunset-order}{\mono{github.com/tavisrudd/sunset-order}}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
  \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
  {\sz{23}{26}#3\par}\vspace{5pt}
  {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
 \newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
  {\centering\sz{13}{16}\bfseries #1\par}
- \vspace{14pt}\href{https://github.com/tavisrudd/sunset-order}{\mono{VISUAL PROOF / SUNSET PERIODS}}\hfill\mono{\pageno/7}}
+ \vspace{14pt}\repo\hfill\mono{\pageno/7}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
 \newcommand{\D}{\mathcal D}
 \tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
@@ -63,7 +64,7 @@
 \color{ink}\sz{10.5}{12.6}
 \abovedisplayskip=10pt\belowdisplayskip=10pt
 \abovedisplayshortskip=8pt\belowdisplayshortskip=9pt
-\href{https://github.com/tavisrudd/sunset-order}{\mono{VISUAL PROOF / SUNSET PERIODS}}\par
+\mono{VISUAL PROOF / SUNSET PERIODS}\par
 \vfill
 \begin{minipage}[c]{.455\linewidth}
  {\sz{34}{39}How a walk counts\\the order of a\\sunset period\par}
@@ -91,7 +92,7 @@
  Six is the least differential order of the projective period equation.}
 \end{minipage}
 \vfill\ruleline\vspace{10pt}
-\mono{VISUAL PROOF / SUNSET PERIODS}\hfill\mono{SEVEN PLATES}
+\repo\hfill\mono{A visual guide in seven plates}
 
 \plate{1}{THE TORUS PERIOD}{One closed cycle gives a planar walk}
 {A graph with two vertices and four edges has three independent loops. Four planar steps also have three free angles after fixing a common rotation.}
