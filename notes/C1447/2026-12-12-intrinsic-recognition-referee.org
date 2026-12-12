@@ -1,0 +1,144 @@
+#+title: Referee report on Recovering both geometries from a divisible design graph
+#+date: 2026-12-12
+
+* Summary and contribution
+
+The note gives a graph criterion for the full-test class of
+=symplectic-graph-reconstruction= in symplectic rank at least three.
+The common-neighbour data identify the fibres. A real rank bound on
+their blocks forces matchings between parallel classes. Equality in the
+double-perpendicular bound then recovers both the symplectic polarity
+on the residues and the ordinary affine geometry in every fibre.
+The most interesting step uses pairs in a single diagonal level to
+prove that even the lines of the local direction design are full.
+
+* Significance and scope
+
+Both classical geometry hypotheses are genuinely eliminated. In the
+graph version even the designs are outputs. In the design version the
+parallel classes, their incidence parameters and the matching convention
+remain inputs. This is a substantial extension of the domain of the
+recognition theorem. It gives no characterization by common-neighbour
+parameters alone. I assessed the argument against reconstruction.tex
+and gluing.tex, taking the stated all-lines Dembowski–Wagner theorem
+and the released enumeration as inputs. I made no external priority or
+citation audit.
+
+* Correctness
+
+** From the graph to the designs (lines 49–94)
+
+The table in reconstruction.tex, lines 101–127, gives the stated
+matrix identity in both cases, using \((q-1)N=s-1\) and \(N-M=u\).
+Commutation with E forces a common row and column sum in each block.
+The rank estimate \(sh\le qh^2\) gives the lower bound on a nonzero
+block. The complement argument for Y uses precisely the exclusion of
+full blocks. The sign argument then fixes every nonzero sum. Equality
+forces q components, each complete by the size constraint.
+
+On the mean-zero space the projection sum is the identity, so distinct
+images are orthogonal. On the whole space the sum of the uncentred
+projections is \(I+(N-1)J_s/s\). Its off-diagonal entries count
+agreements divided by u, giving \((N-1)/q=M\). Thus the required
+resolutions and agreement counts are available before using any
+coordinates.
+
+** Residues (lines 96–189)
+
+The endpoint bound is sound. Any label outside T separates all
+survivors in one fibre, since two different vertices already agree
+on M labels. At an endpoint the prescribed list is realized by the
+endpoint itself, and equality of that list suffices. This works even
+when the endpoints are unmatched. The q-point agreement classes for
+distinct directions through a fixed vertex meet only there, since
+their distinct M-element label sets cannot both be agreement sets
+of one distinct pair. Their sizes exhaust its diagonal level.
+
+The triangle argument supplies q distinct directions in addition to b.
+Projection from a onto T preserves incidence by one-or-all. The closure
+argument for \(C_x\cap C_y\) uses only singular joins. In particular,
+if \(H_x\cap H_z\subseteq H_y\), then y lies on the local line xz by
+definition, and any two points on that line determine it by equality
+of common-neighbour counts. The exceptional points can therefore be
+confined to xy. The union estimate gives
+\((N_{d-2}-1)(q+1-h)\le0\), as required. The passage from a projective
+null polarity to an alternating form works in characteristic two.
+
+** Fibres and the released theorem (lines 191–257)
+
+The orthogonal direct sums for two closed label sets intersect in the
+sum for their intersection. This is an algebra since both larger sums
+are algebras. The common level indicators generate all common lists.
+The Latin rule follows from equal positive intersection sizes and the
+existence of a survivor for every endpoint choice. Fixing Q gives a
+coordinatewise injection, hence a bijection by the endpoint counts.
+This transports the second plane into the first fibre. The intersection
+of the two planes gives the missing nonsingular label line.
+
+In the completion each ordinary point has replication N and each ideal
+point has replication \(1+qM=N\). The dual line through different
+directions contains the q+1 asserted blocks, since their common ideal
+points contain the entire label line. Thus the second use of the
+all-lines theorem is justified. Removing the ideal block preserves
+the given parallel classes. This supplies exactly the input of
+reconstruction.tex, lines 38–52 and 74–91. The full-test argument in
+gluing.tex, lines 9–114, now applies without a further compatibility
+hypothesis.
+
+** Rank three and the binary field
+
+At \(d=6,q=2\) the local design has parameters \((15,7,3)\).
+The escape choice in line 175 has \(7-3=4>3\) candidates before
+excluding the line. Each \(C_x\) has seven points and the union bound
+is \(h+15(7-h)\le63\), forcing \(h\ge3\). For every rank three
+case \(q^2>q+1\). The space \(x^\perp\cap U^\perp\) has vector
+dimension \(d-3\ge3\), enough for z. A binary line has the one third
+point needed for full transfer. The slope argument in gluing.tex
+also works since five vectors in dimension six have a nonzero common
+perpendicular. The two choices of third point used for the smaller
+test never enter. The binary example there, lines 147–173, explains
+why the full quantifier matters.
+
+* Exposition and organization
+
+The order of the proof is effective. The local direction design and
+the later projective space of fibre labels deserve separate notation.
+An explicit distinction between their points would make the transition
+from agreement classes to residue lines easier to follow.
+
+* Major comments
+
+No major mathematical correction is needed. I would make the following
+two inferences explicit before publication.
+
+1. At lines 36–40 state the arbitrary-design version with the exact
+   hypotheses. Specify N partitions of s points into q parts of size u,
+   cross-intersections w, a bijective assignment to supported columns
+   in each row, inverse matchings and identity diagonal. Pair agreement
+   follows from the centred spaces having dimension \(N(q-1)=s-1\)
+   in total. Alternatively invoke graph recognition after observing
+   that these data give the parameter table and the block tests.
+2. At lines 162–164 write \(\pi_x\) for projection of
+   \(x^\perp\setminus\{x\}\) to directions at x and A,B for xa,xb.
+   Then \(H_x=\{x\}\cup\pi_x^{-1}(A^\perp\cap B^\perp)\) and
+   \(C_x=\{x\}\cup\pi_x^{-1}((A^\perp\cap B^\perp)^\perp)\),
+   with right-hand perps local. Indeed \(x\in H_x\) confines \(C_x\)
+   to \(x^\perp\), and one-or-all gives the second equality.
+   This explains the factor q without presuming ambient projectivity.
+
+* Minor comments
+
+- At lines 108–110 specify that a prescribed level exists conditional
+  on survival. One outside label suffices for injectivity.
+- At lines 143–149 say that the b-class through Q excludes P and that
+  each common local direction contributes all q of its residue labels.
+- At line 242 include the replication counts above. At \(q=2\) the
+  exclusion of all-ones Y blocks is redundant since \(b=u\) and the
+  lower bound alone suffices.
+
+* Editorial recommendation
+
+Accept after minor revision. The proof establishes the intrinsic
+criterion throughout the stated range. The revisions clarify the
+scope of the second formulation and a change of incidence spaces.
+Neither requires a new hypothesis or a new classification result.

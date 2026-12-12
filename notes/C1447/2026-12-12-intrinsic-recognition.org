@@ -34,10 +34,20 @@ permutations or testing isomorphisms. There is no claim that the
 common-neighbour parameters alone force any of the three tests.
 
 A second formulation starts directly from arbitrary affine designs with
-the numerical parameters in §1.1 over an arbitrary symmetric design with
-the indicated parameters and reflexive symmetric support. In that family
-the single full double count suffices. This removes both classical
-hypotheses of the released theorem simultaneously.
+N partitions of s points into q levels of size u in each fibre, with
+every two levels of different partitions meeting in w points. Start
+with any reflexive symmetric support giving a \(2\text{-}(N_d,N,M)\)
+symmetric design. In each row assign the N partitions bijectively to
+the supported columns. Match the levels by arbitrary bijections, inverse
+in reverse order, identical on the diagonal. Define D by matched levels
+on the support. Use unmatched levels on the support for Y and all
+pairs outside D for X. In that family the single full double count
+suffices. Indeed the centred level spaces are mutually orthogonal
+of total dimension \(N(q-1)=s-1\). Their projections sum to the
+projection off constants, giving exactly M agreements for distinct
+points. The paper's common-neighbour calculation uses only these
+intersections and agreements. All the block tests hold by construction.
+This removes both classical hypotheses of the release simultaneously.
 
 * Extract the affine designs
 
@@ -106,7 +116,9 @@ T are disjoint, so
 For adjacent x,y the first D-perpendicular meets every fibre above T
 in w points by independent partitions. Only fibres indexed by L can
 contribute to the second perpendicular. A survivor in one such fibre
-has a prescribed level at every label in T. At most q survive since
+can exist only if each intersection in the first perpendicular lies in
+a single level for that survivor direction. If so every label in T
+prescribes a unique level. At most q survive since
 two distinct vertices agreeing there disagree at every other label.
 Hence equality in the test forces a full line and q survivors in each
 of its fibres. The line lies in T and is totally singular by symmetry.
@@ -142,6 +154,8 @@ to that direction in the new design.
 
 Take two distinct directions a,b. Choose P,Q of direction a, and let R
 run through the q points of direction b through Q, including Q itself.
+This set excludes P, since the direction of PQ is a. Each common
+perpendicular direction supplies all q of its labels to the agreements.
 The q directions of PR are distinct. Indeed if two coincided, the two
 choices of R would have that same direction by transitivity of agreement,
 forcing it to be b and then forcing PQ to have direction b. None is b.
@@ -159,9 +173,17 @@ in the ambient design. We claim
  |C_x|=1+q(q+1)=N_3,\qquad
  C_x\cap C_y=T^\perp\quad(x\ne y\text{ in }T).
 \]
-Indeed \(H_x\) contains x and corresponds at x to the common neighbours
-of the two directions xa and xb. The full line of those directions
-therefore gives the first formula. For the second let \(c\in C_x\cap C_y\).
+Let \(\pi_x\) send \(x^\perp\setminus\{x\}\) to directions at x,
+and write A',B' for the directions xa,xb. Use the local perpendicular
+inside the inverse images below. Then
+\[
+ H_x=\{x\}\cup\pi_x^{-1}(A'^\perp\cap B'^\perp),\qquad
+ C_x=\{x\}\cup\pi_x^{-1}((A'^\perp\cap B'^\perp)^\perp).
+\]
+The first equality follows from one-or-all. Since \(x\in H_x\), every
+point in \(C_x\) is on \(x^\perp\), giving the second equality by the
+same rule. The inverse image takes q points per direction. The full
+local line therefore proves the first formula. For the second let \(c\in C_x\cap C_y\).
 Then \(S=T\cap c^\perp\) contains \(H_x\cup H_y\) and is closed under
 joining perpendicular pairs in T. Such a pair has its ambient singular
 line in T, which coincides with its design line there by the size bound.
@@ -239,7 +261,8 @@ Complete the fibre by adjoining the hyperplanes of the label space
 \(\mathrm{PG}(m-1,q)\) as ideal points. Extend a level in direction i
 by all ideal points containing i, and add the block of all ideal points.
 This gives \(N_{m+1}\) blocks on \(N_{m+1}\) points, each block of size
-\(N_m\). Two distinct blocks meet in \(N_{m-1}\) points. For different
+\(N_m\). An ordinary point belongs to N blocks and an ideal point to
+\(1+qM=N\). Two distinct blocks meet in \(N_{m-1}\) points. For different
 directions this is \(w+N_{m-2}\), and parallel blocks share their
 ideal part. The dual is therefore a symmetric design with those
 parameters. Every dual line has q+1 points. For parallel levels or
@@ -286,18 +309,18 @@ the equal-part matching description. An unsupported block is constant.
 For sufficiency retain the parameter calculation through the three
 identities for a. In a partially filled adjacency block write C for
 its zero positions viewed as a zero-one matrix. It has constant row
-and column sum h with (0<h<s). Two rows of C with a common 1 agree
+and column sum h with \(0<h<s\). Two rows of C with a common 1 agree
 everywhere by the forbidden rectangle. Thus its bipartite components
 are complete of side h. There are at least two. Subtract the indicators
 of two column components and extend by zero outside this column fibre,
 obtaining a nonzero vector z of sum zero on every fibre. In the
-specified row fibre the norm of Bz equals (h|v|), since B acts
-there by C or its complement. But (B^2z=u^2z), so (hle u).
+specified row fibre the norm of Bz equals \(h\|z\|\), since B acts
+there by C or its complement. But \(B^2z=u^2z\), so \(h\le u\).
 
 For X the empty adjacency block was excluded. Thus every nonzero
 quotient entry of B is at most u. For Y every nonzero entry is at
-least (s-u), even in a full adjacency block. In both cases
-(sum_t a_{xt}(a_{xt}-b)=0) forces every nonzero entry to equal b.
+least \(s-u\), even in a full adjacency block. In both cases
+\(\sum_t a_{xt}(a_{xt}-b)=0\) forces every nonzero entry to equal b.
 In particular a full adjacency block in Y has been ruled out.
 All supported blocks of D are now q matched complete components of
 side u, so the projection argument applies unchanged. This proves
@@ -305,3 +328,28 @@ equivalence of the two lists of tests on the stated parameter domain.
 The prohibition can be checked by grouping equal row supports in
 each complementary block and checking disjointness between distinct
 supports, without enumerating all rectangles.
+
+* Mystery ledger and review
+
+- The [[file:2026-12-12-intrinsic-recognition-referee.org][cold mathematical report]] covers =a59d47304= through both
+  geometries. Minor revision. Added the full design input, projection
+  identities, conditional survival and replication counts. The subsequent
+  forbidden-rectangle proof was checked separately against both row
+  sums and the two complementary adjacency conventions. The cold
+  recommendation does not cover that addition.
+- ej. The rank bound can disappear entirely. The forbidden rectangle
+  gives equal or disjoint supports. The parameter identity bounds the
+  size of any partial component by u, which forces equality in every
+  partial block. For Y at q=2 the rank formulation can omit its
+  all-ones exclusion because \(b=u\) and every nonzero entry is at least u.
+- tt. The diagonal level of one fibre realizes a direction for every pair,
+  forcing all local lines, including nonsingular ones. The union count
+  then fills the ambient lines. The identical q in the list size and
+  the number of points over one direction comes from saturation at
+  both endpoints, independent of field coordinates.
+- Open. Does testing matched pairs suffice in the larger family for
+  q greater than two? Endpoint agreement still follows, but arbitrary
+  choices of two levels at a third test fibre need justification.
+  Can any of the remaining support or rectangle conditions be derived
+  from the other tests? No such implication is claimed. A dedicated
+  priority and primary-source audit is needed before a public revision.
