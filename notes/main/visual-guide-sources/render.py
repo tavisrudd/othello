@@ -41,7 +41,7 @@ def render(alias, action):
         if alias == 'cubic-stabilization-m1':
             # The Firefox build checks the primary guide. Check the TeX guides here.
             readme = (work / 'README.md').read_text()
-            for companion, count in [('comparison', 6), ('afterwards', 5)]:
+            for companion, count in [('comparison', 6), ('afterwards', 6)]:
                 prefix = f'visual_proof/{companion}/'
                 pages = re.findall(r'\]\(' + re.escape(prefix) + r'pages/(page-\d+\.png)\)\]'
                                    r'\(' + re.escape(prefix) + r'guide\.pdf\)', readme)

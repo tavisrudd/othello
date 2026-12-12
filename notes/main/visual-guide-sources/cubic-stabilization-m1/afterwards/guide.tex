@@ -27,16 +27,18 @@
 \newcommand{\sub}[2]{\par\noindent\hbox to \linewidth{{\sizeat{16}{18}#1}\hfil\hspace{6pt}\kind{#2}}\par\vspace{6pt}}
 \newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
 \newcommand{\repo}{\href{https://github.com/tavisrudd/cubic-stabilization-m1}{\mono{github.com/tavisrudd/cubic-stabilization-m1}}}
-\newcommand{\basepaper}[1]{\href{https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf}{#1}}
-\newcommand{\sharppaper}[1]{\href{https://github.com/tavisrudd/cubic-stabilization-irrationality}{#1}}
-\newcommand{\axespaper}[1]{\href{https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf}{#1}}
+\newcommand{\basepaper}{\href{https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf}{\textit{One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds}}}
+\newcommand{\sharppaper}{\href{https://doi.org/10.5281/zenodo.21937490}{\textit{Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds}}}
+\newcommand{\axespaper}{\href{https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf}{\textit{Integral Divisor Products on the Nonstandard $A_5$-Invariant Cubic Pencil}}}
+\newcommand{\thetapaper}{\href{https://doi.org/10.5281/zenodo.25111797}{\textit{Theta Reconstruction of Cubic Threefolds and Their Degenerations}}}
+\newcommand{\framedpaper}{\href{https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf}{\textit{Framed Formal Monodromy of Cubic Threefolds}}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
  \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
  {\sizeat{22}{25}#3\par}\vspace{4pt}
  {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
  {\centering\sizeat{13}{16}\bfseries #1\par}
- \vspace{15pt}\repo\hfill\mono{\pageno/4}}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
 \newenvironment{fig}[1][1]{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=#1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
  \path[use as bounding box] (0,0) rectangle (12,5.4);}
@@ -53,11 +55,15 @@
 \begin{minipage}{.466\linewidth}
 {\sizeat{36}{40}Two steps,\\many partners\par}
 \vspace{15pt}
-{\sizeat{15}{19}A visual guide to related work\par}
+{\sizeat{15}{19}Three applications of the first-stabilization paper\par}
 \vspace{32pt}
 {\sizeat{13}{16}One-Stabilization Irrationality and\\Hodge Conservation for Fano Threefolds\par}
 \vspace{11pt}
-\mono{Tavis Rudd / December 2026}
+\mono{Tavis Rudd / December 2026}\par
+\vspace{15pt}
+Three further papers build on these two theorems. Irrationality gives a
+lower bound. Rational Hodge conservation lets us tell cubics apart.
+In some families we can even recover the cubic from its first stabilization.
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
 \centering
@@ -76,7 +82,7 @@
 \end{tikzpicture}\par\vspace{10pt}\raggedright
 \captionline{\kind{from the paper}\enspace For the smooth cubic family on plate 1, two extra coordinates suffice and one fails. A second $\PP^1$ gives a variety birational to $X\times\PP^2$.}
 \end{minipage}
-\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in four plates}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in five plates}
 
 \plate{1}{THE TWO BOUNDS}{When does the first door open?}
 {Fix a characteristic-zero field $k$. The two bounds meet on a particular three-parameter family of smooth cubics.}
@@ -93,7 +99,9 @@ Assume $X_B$ is smooth. Its coefficients give three parameters; over $\C$ the fa
 \medskip
 For any extension $K/k$, let $\ell_K(X_B)$ be the least $m\ge0$ such that $(X_B)_K\times\PP^m$ is $K$-rational.
 \medskip
-\captionline{\sharppaper{Two-Variable Rationalization}, Theorem 1.1 and equation (1).}
+\captionline{We use the family in \sharppaper, equation (1). Its Theorem 1.1 gives the exact stabilization level.}
+\medskip
+\captionline{The companion \framedpaper\ computes the monodromy counts unconditionally. Its alternative proof of irrationality requires the reconstruction-tail and residual divisor-tagging hypotheses.}
 \end{panel}\hfill
 \begin{panel}
 \sub{Close two doors, open one}{local argument}
@@ -109,12 +117,12 @@ For any extension $K/k$, let $\ell_K(X_B)$ be the least $m\ge0$ such that $(X_B)
 \end{fig}
 \captionline{The first-stabilization obstruction also excludes $m=0$. A rational $X$ would make $X\times\PP^1$ rational.}
 \medskip
-The lower bound is \basepaper{One-Stabilization Irrationality}, Theorem 1.1, over $\C$, transferred to characteristic zero by finite descent. The upper bound is \sharppaper{Two-Variable Rationalization}, Theorem 1.1.
+We carry the lower bound of \basepaper, Theorem 1.1, to characteristic zero by finite descent. The rationalization on the next plate attains that bound.
 \end{panel}
 \takeaway{For every extension $K/k$, the smooth member $(X_B)_K$ has exact level $\ell_K=2$.}
 
 \plate{2}{THE UPPER BOUND}{A surface carries the second step}
-{The rationalization is a separate construction. Follow the generic fibre of the displayed cubic family.}
+{Where do the two extra coordinates come from? Look at the generic fibre of a projection.}
 \begin{panel}
 \sub{Project to a line}{from the paper}
 Projection to $[x:y]$ gives a generic fibre over $F=k(x/y)$. After contracting a distinguished line, that fibre is birational to a smooth quartic del Pezzo surface $S/F$.
@@ -129,7 +137,7 @@ Projection to $[x:y]$ gives a generic fibre over $F=k(x/y)$. After contracting a
 \node at (2.1,1.15) {$S/F$};
 \node[secondary] at (2.1,.32) {intersection of two quadrics};
 \end{fig}
-\captionline{\kind{illustration}\enspace The ellipse denotes the generic surface schematically. The construction is in \sharppaper{Two-Variable Rationalization}, \S5.}
+\captionline{\kind{illustration}\enspace The ellipse denotes the generic surface schematically. See \sharppaper, \S5.}
 \end{panel}\hfill
 \begin{panel}
 \sub{The quotient has two faces}{from the paper}
@@ -145,7 +153,7 @@ $S$ has an $F$-point and a stably permutation Picard lattice. For a minimal surf
 \end{fig}
 \captionline{$Z$ is the projective Cox model. $T_0$ has rank five and the saturated $T_3$ has rank three. The remaining rank-two torus is rational.}
 \medskip
-Thus $S\times\PP^2$ is $F$-rational. Since $F=k(\PP^1)$, the generic-fibre construction makes $X_B\times\PP^2$ $k$-rational. See \sharppaper{Two-Variable Rationalization}, Theorem 1.2 and \S\S4--5.
+Thus $S\times\PP^2$ is $F$-rational. Since $F=k(\PP^1)$, the generic-fibre construction makes $X_B\times\PP^2$ $k$-rational. The surface result is Theorem 1.2 of the same paper.
 \end{panel}
 \takeaway{The lower bound and the rationalization use different inputs. Together they pin down the level.}
 
@@ -153,7 +161,7 @@ Thus $S\times\PP^2$ is $F$-rational. Since $F=k(\PP^1)$, the generic-fibre const
 {Inside the cubic family set $B=ty^3$. Take positive squarefree integer parameters prime to six.}
 \begin{panel}
 \sub{A prime distinguishes two}{exact example}
-For a parameter $t$, let $\rho_p(t)$ be the potential toric rank of the intermediate Jacobian at $p$. The exact local formula in \sharppaper{Two-Variable Rationalization}, \S6, gives:
+For a parameter $t$, let $\rho_p(t)$ be the potential toric rank of the intermediate Jacobian at $p$. The local formula in \sharppaper, \S6, gives the two values below.
 \begin{fig}
 \node at (2.5,4.5) {$t=5$};\node at (9.5,4.5) {$t=7$};
 \node at (6,3.55) {choose $p=5$};
@@ -175,15 +183,15 @@ Write $Y_n=X_n\times\PP^1$. The rank test distinguishes the intermediate Jacobia
 \draw[->,blue,thick](6,2.35)--(6,1.5);
 \node[red] at (6,1.05) {$J(X_m)\sim J(X_n)$: impossible};
 \end{fig}
-\captionline{The Hodge identification is rational; no integral or polarized identification is asserted. See \basepaper{One-Stabilization Irrationality}, Theorem 1.3, and \sharppaper{Two-Variable Rationalization}, Theorem 1.3.}
+\captionline{Theorem 1.3 of \sharppaper\ uses rational Hodge conservation from Theorem 1.3 of \basepaper.}
 \end{panel}
 \takeaway{Infinitely many irrational $Y_n$ are pairwise nonbirational over $\C$, yet $Y_n\times\PP^1$ is rational over $\Q$.}
 
 \plate{4}{THE OTHER PENCIL}{A vanishing test can miss the obstruction}
-{Now change families: take the smooth locus of the nonstandard $A_5$-invariant cubic pencil.}
+{On a different pencil every smooth cubic passes the zero-cycle test. What happens after one stabilization?}
 \begin{panel}
 \sub{Six axes produce a class}{from the paper}
-Let $W_5$ be the five-dimensional irreducible representation of $A_5$. Its invariant cubics form a two-dimensional vector space, hence a projective pencil. For a smooth complex member $X$, the companion constructs an algebraic primitive minimal class on its intermediate Jacobian.
+Let $W_5$ be the five-dimensional irreducible representation of $A_5$. Its invariant cubics form a projective pencil. In the companion \axespaper\ we construct an algebraic primitive minimal class on the intermediate Jacobian of each smooth complex member $X$.
 \begin{fig}
 \node at (1.7,4.25) {six axes};
 \node at (6,4.25) {minimal class};
@@ -194,21 +202,49 @@ Let $W_5$ be the five-dimensional irreducible representation of $A_5$. Its invar
 \node[blue] at (9.1,1.9) {universally $CH_0$-trivial};
 \node[secondary] at (9.1,1.1) {$X$ and $X\times\PP^1$};
 \end{fig}
-\captionline{\kind{illustration}\enspace Arrows summarize inputs and conclusions, not the proof of the integral class. See the \axespaper{six-axis companion}, Theorem 1.1 and \S3.}
+\captionline{\kind{illustration}\enspace The arrows summarize Theorem 1.1 and \S3 of the companion.}
 \end{panel}\hfill
 \begin{panel}
 \sub{Two tests, different answers}{local argument}
-Universal $CH_0$-triviality means that for every field extension $L/\C$, the degree map $CH_0(V_L)\to\mathbf Z$ is an isomorphism. It is a necessary condition for a smooth proper variety to be rational, but here it does not decide rationality.
+Universal $CH_0$-triviality means that for every field extension $L/\C$, the degree map $CH_0(V_L)\to\mathbf Z$ is an isomorphism. Every smooth proper rational variety satisfies this condition.
 \begin{fig}
 \node at (6,4.7) {$V=X\times\PP^1$};
 \draw[blue,thick](1,2)rectangle(5.3,3.7);
 \draw[red,thick](6.7,2)rectangle(11,3.7);
 \node[blue] at (3.15,3.2) {$CH_0$: passes};
 \node[red] at (8.85,3.2) {rationality: fails};
-\node at (3.15,2.5) {six-axis companion};
-\node at (8.85,2.5) {one-step theorem};
+\node at (3.15,2.5) {integral minimal class};
+\node at (8.85,2.5) {quantum obstruction};
 \end{fig}
-\captionline{Both statements apply to each smooth complex member of this $A_5$ pencil. No inclusion in the three-parameter family, or level-two upper bound here, is claimed.}
+\captionline{Combine the companion’s zero-cycle theorem with Theorem 1.1 of \basepaper. Both apply to every smooth complex member of this pencil.}
 \end{panel}
 \takeaway{Universal $CH_0$-triviality and irrationality after one stabilization can coexist.}
+
+\plate{5}{RECOVERING THE CUBIC}{When does one stabilization remember the cubic?}
+{Take a very general source $X_s$ in a fixed family satisfying the period hypothesis below, and any smooth complex cubic threefold $Y$.}
+\begin{panel}
+\sub{Read the cohomology}{local argument}
+Suppose the first stabilizations are birational. In the working notes \thetapaper\ we apply rational Hodge conservation from \basepaper, Theorem 1.3.
+\begin{fig}
+\node at (6,4.65) {$X_s\times\PP^1\sim_{\rm bir}Y\times\PP^1$};
+\draw[->,blue,thick](6,4.18)--(6,3.42);
+\node[blue] at (6,3) {$H^3(X_s,\Q)\cong H^3(Y,\Q)$};
+\draw[->,blue,thick](6,2.54)--(6,1.78);
+\node at (6,1.38) {$J(X_s)$ and $J(Y)$ are isogenous};
+\end{fig}
+\captionline{Apply a Tate twist to the rational Hodge isomorphism. Clearing denominators on the integral lattices gives an isogeny.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Recover the equation}{from the paper}
+Take an irreducible algebraic family of smooth cubic threefolds over a smooth complex base. At one point let $D$ be the image of the family's period differential. The hypothesis is that the cubics annihilating $D$ by contraction form a one-dimensional space. The equation of the fibre at that point spans this line.
+\begin{fig}
+\node at (6,4.65) {$J(X_s)$ and $J(Y)$ are isogenous};
+\draw[->,blue,thick](6,4.18)--(6,3.42);
+\node[secondary] at (6,3) {restricted isogeny criterion};
+\draw[->,blue,thick](6,2.54)--(6,1.78);
+\node[blue] at (6,1.38) {$X_s\cong Y$ projectively};
+\end{fig}
+\captionline{For very general $s$, the restricted isogeny criterion carries the target equation into the source's one-dimensional contraction kernel. The comparison corollary combines the two panels.}
+\end{panel}
+\takeaway{For these very general sources, birational first stabilizations force projectively isomorphic cubics.}
 \end{document}

@@ -7,10 +7,7 @@ export FORCE_SOURCE_DATE := 1
 export LC_ALL := C
 export TZ := UTC
 
-PAGE_NUMBERS := 1 2 3 4 5
-ifeq ($(notdir $(CURDIR)),comparison)
-PAGE_NUMBERS += 6
-endif
+PAGE_NUMBERS := 1 2 3 4 5 6
 PAGE_FILES := $(addprefix page-,$(addsuffix .png,$(PAGE_NUMBERS)))
 
 .PHONY: check update
