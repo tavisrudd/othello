@@ -65,3 +65,7 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
 proved via Rogers–Wan–Zucker Theorem 5; the remaining step is one period identity
 T = (1/5) int_0^1 K(k)/sqrt(1+k) dk (equivalently d5 = 8 L(f,1)/pi), checked to 100 digits.
 Lawford arXiv:2609.29976 read in full: no pre-emption. Card stays open.
+
+2026-12-11 follow-up (narrowed to Conjecture 3): [[file:2026-12-11-c1446-conjecture3-followup.md][C1446 Conjecture 3 follow-up]].
+Not proved. Target restated as d5 = 16 int_0^inf f(iy) dy; disk form and cubic-pencil base change proved;
+remaining: an explicit correspondence that tracks form and norm-10 real cycle (follow-up §5).
