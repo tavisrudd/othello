@@ -11,11 +11,11 @@ It proves something stronger. Write $B_0 \cong \mathrm{AGL}_2(q)$ for the stabil
 ## 0. Conventions
 
 - **Space.** $U = W \oplus \F_q e_3$ with $W = \F_q^2$. Vectors are $x = (u,s)$, and $\varphi(x) = s$. Put $\ell_\infty = \PG(W)$ and $O = \langle e_3\rangle$. A line $L \neq W$ is *affine*; then $L \cap W = \langle a\rangle$ is its direction, and $L = \langle a, x_0\rangle$ with $\varphi(x_0) = 1$.
-- **Heights.** $\mathrm{Pts}$ is the space of maps $h$ on $U \setminus 0$ with $h(v) \in U/\langle v\rangle$ and $h(tv) = t\,h(v)$.
-- **Words.** $E = \bigoplus_L Q(L;U/L)$, with $(\delta h)_L = [h|_L \bmod L]$.
+- **Heights.** $\mathrm{Pts}$ is the space of maps $h$ on $U \setminus 0$ with $h(v) \in U/\langle v\rangle$ and $h(tv) = t\,h(v)$ for $t\ne0$.
+- **Words.** $Q(L;U/L)$ consists of degree-one homogeneous maps $L\to U/L$ modulo linear maps. Put $E = \bigoplus_L Q(L;U/L)$, $(\delta h)_L = [h|_L \bmod L]$ (extended by zero at the origin), and $C=\operatorname{im}\delta$.
 - **Action of $G = \GL(U)$.** $(g\cdot h)(v) = g\,h(g^{-1}v)$ and $(g\cdot w)_L = g\circ w_{g^{-1}L}\circ g^{-1}$. The map $\delta$ is equivariant.
 - **Kernel.** $K = \ker\delta = \{v \mapsto Av \bmod v : A \in \mathfrak{gl}_3\} \cong \mathfrak{gl}_3/\text{scalars}$, with $g\cdot A = gAg^{-1}$.
-- **Invariant words.** $\mathrm{Inv} = \{w : g\cdot w - w \in C\ \forall g\}$ and $\mathrm{Inv}_0 = \{w \in \mathrm{Inv} : w_W = 0\}$.
+- **Invariant classes.** For $J\le G$ write $\mathrm{Inv}(J)=\{w\in E:w-g\cdot w\in C\ \forall g\in J\}$ and $\mathrm{Inv}_0(J)=\{w\in\mathrm{Inv}(J):w_W=0\}$. Abbreviate $\mathrm{Inv}=\mathrm{Inv}(B_0)$ and $\mathrm{Inv}_0=\mathrm{Inv}_0(B_0)$.
 - **The geometry $\mathcal G(w)$.**
   - Points are pairs $(v,c)$ with $c \in U/\langle v\rangle$, modulo $(v,c) \sim (tv,tc)$.
   - Lines are pairs $(L,\gamma)$ with $\gamma \in \mathrm{Homog}_1(L,U/L)$ and $[\gamma] = w_L$.
@@ -31,7 +31,7 @@ It proves something stronger. Write $B_0 \cong \mathrm{AGL}_2(q)$ for the stabil
   - $K_1 = \{x \mapsto \varphi(x)b : b \in W\}$.
   - $K_d = \{x \mapsto \varphi(x)\,m e_3\}$.
 
-From Lemma 2 on, assume only that $w - g\cdot w \in C$ for every $g \in B_0$ and that $w_W = 0$. Lemmas 5–12 also assume $q \ge 3$.
+Write $p=\operatorname{char}\F_q$ and $[f,g]=fgf^{-1}g^{-1}$. Lemmas 2–12 take $w\in\mathrm{Inv}_0$, with $q\ge3$ in Lemmas 5–12.
 
 ## 1. Gauge and the lifted line at infinity
 
@@ -41,9 +41,9 @@ From Lemma 2 on, assume only that $w - g\cdot w \in C$ for every $g \in B_0$ and
 
 After the gauge, $\tilde\ell_\infty := (W,0)$ is a line of $\mathcal G(w)$.
 
-**Lemma 2 (stabiliser of $\tilde\ell_\infty$).** Let $\tilde B = \{(g,h) : g \in B_0,\ \varphi(h(z)) = 0\ \forall z \in W\}$. Then $\tilde B$ is the stabiliser of $\tilde\ell_\infty$ in $\pi^{-1}(B_0)$, $\pi(\tilde B) = B_0$, and $\tilde B \cap K = K_B$.
+**Lemma 2 (stabiliser of $\tilde\ell_\infty$).** Let $\tilde B = \{(g,h)\in\tilde A_w : g \in B_0,\ \varphi(h(z)) = 0\ \forall z \in W\setminus 0\}$. Then $\tilde B$ is the stabiliser of $\tilde\ell_\infty$ in $\pi^{-1}(B_0)$, $\pi(\tilde B) = B_0$, and $\tilde B \cap K = K_B$.
 
-*Proof.* $(g,h)$ sends $(W,0)$ to $(W, \varphi\circ h|_W)$. For any lift $(g,h_0)$, $(\delta h_0)_W = 0$, so $\varphi\circ h_0|_W = \lambda$ is linear on $W$. Subtracting $A(u,s) = (0,\lambda(u)) \in K$ gives a lift in $\tilde B$. An element $A \in K$ fixes $\tilde\ell_\infty$ exactly when $AW \subseteq W$. ∎
+*Proof.* $(g,h)$ sends $(W,0)$ to $(W, \varphi\circ h|_W)$. Each $g\in B_0$ has a lift $(g,h_0)$ by $w\in\mathrm{Inv}(B_0)$. For this lift, $(\delta h_0)_W = 0$, so $\varphi\circ h_0|_W = \lambda$ is linear on $W$. Subtracting $A(u,s) = (0,\lambda(u)) \in K$ gives a lift in $\tilde B$. An element $A \in K$ fixes $\tilde\ell_\infty$ exactly when $AW \subseteq W$. ∎
 
 **Lemma 3 (action on $\tilde\ell_\infty$).** Let $Y$ be the space of homogeneous maps $y$ on $W\setminus 0$ with $y(z) \in W/\langle z\rangle$. Define $\eta(g,h) = h|_W$ on $\tilde B$, and put $\tilde N = \tilde B \cap \pi^{-1}(N_0)$.
 1. $\eta(\tilde b\tilde b') = \eta(\tilde b) + M\cdot\eta(\tilde b')$, where $M$ is the $\GL_2$-part of $\pi(\tilde b)$.
@@ -51,16 +51,16 @@ After the gauge, $\tilde\ell_\infty := (W,0)$ is a line of $\mathcal G(w)$.
 3. An element $\tilde n \in \tilde N$ fixes $\tilde\ell_\infty$ pointwise if and only if $\eta(\tilde n) = 0$.
 4. $\eta(K_B) = Y_0 := \{z \mapsto Mz \bmod z\}$, and $\ker\eta \cap K = K_1 \oplus K_d$.
 
-*Proof.* Part 1 is the product law. For part 2, $tI$ acts trivially on $Y$. For part 3, the element $(z,c)$ is sent to $(tz,\ tc + h(tz)) \sim (z,\ c + h(z))$. For part 4, $Mz \in \langle z\rangle$ for all $z$ forces $M = \mu I$, and then $A \equiv \begin{psmallmatrix}0&b\\0&m-\mu\end{psmallmatrix}$. ∎
+*Proof.* Part 1 is the product law. For part 2, every scalar $sI$ with $s\ne0$ acts trivially on $Y$ by homogeneity, so the two terms from $\tilde b$ and $\tilde b^{-1}$ cancel in the conjugation formula. For part 3, if $\pi(\tilde n)|_W=sI$, a point $(z,c)$ on $\tilde\ell_\infty$ is sent to $(sz,\ sc + h(sz)) \sim (z,\ c + h(z))$. For part 4, $Mz \in \langle z\rangle$ for all $z$ forces $M = \mu I$, and then $A \equiv \begin{psmallmatrix}0&b\\0&m-\mu\end{psmallmatrix}$. ∎
 
 **Lemma 4 (lifted dilation; Singer averaging).** There is $\hat d \in \tilde N$ with $\pi(\hat d) = d$, $\eta(\hat d) = 0$ and $\hat d^{\,q-1} \in K_1$.
 
-*Proof.* Let $\tilde d$ lift $d$, put $y = \eta(\tilde d)$, and let $S_2 = \F_{q^2}^\times$ act on $W = \F_{q^2}$.
+*Proof.* Choose $\tilde d\in\tilde N$ lifting $d$ by Lemma 2, put $y = \eta(\tilde d)$, and let $S_2 = \F_{q^2}^\times$ act on $W = \F_{q^2}$.
 - Each $s \in S_2$ lifts to $\tilde s \in \tilde B$, and $\tilde s\tilde d\tilde s^{-1} = k\tilde d$ with $k \in K_B$, because $d$ commutes with $s$. So $s\cdot y - y \in Y_0$.
 - $|S_2|$ is prime to $p$, so the average $\bar y$ is $S_2$-invariant and $\bar y - y \in Y_0$.
-- Regularity of $S_2$ gives $\bar y(z) = z\cdot\bar y(1) \in Y_0$, so $y \in Y_0$.
+- Choose $b\in\F_{q^2}$ representing $\bar y(1)$ modulo $\F_q$. Invariance gives $\bar y(z)=zb\bmod\langle z\rangle$ for all $z\ne0$. Multiplication by $b$ is $\F_q$-linear, so $\bar y\in Y_0$ and hence $y\in Y_0$.
 
-Correct $\tilde d$ by $k \in K_B$ with $\eta(k) = y$; then $\hat d_0^{\,q-1} = \varphi(b_0 + m_0e_3)$. Correct once more by $\varphi m_0e_3$, which $d$ fixes: the $(q-1)$ copies sum to $-\varphi m_0e_3$, leaving $\varphi b_0$. ∎
+Choose $k\in K_B$ with $\eta(k)=y$ and set $\hat d_0=k^{-1}\tilde d$. Now $\eta(\hat d_0)=0$, so by Lemma 3 we have $\hat d_0^{\,q-1}=(1,\varphi(b_0+m_0e_3))$. Set $\hat d=(1,\varphi m_0e_3)\hat d_0$. Since $d$ fixes $\varphi m_0e_3$, the $q-1$ copies of this correction sum to $-\varphi m_0e_3$, leaving $\hat d^{\,q-1}=(1,\varphi b_0)$. ∎
 
 ## 2. The lifted translation group ($q \ge 3$)
 
@@ -70,65 +70,123 @@ Correct $\tilde d$ by $k \in K_B$ with $\eta(k) = y$; then $\hat d_0^{\,q-1} = \
 
 **Lemma 6.** $\bar R := \mathrm{Fix}_T/K_1$ is abelian.
 
-*Proof.* $\bar R$ is a central extension of $W$ by $\bar K_d \cong \F_q$. Its commutator is a biadditive alternating pairing $\omega$ with $\omega(Ma,Mb) = \omega(a,b)$, because $B_0$ acts trivially on $\bar K_d$.
-- For independent $a,b$, the matrix $\mathrm{diag}(1,t')$ shows $\omega(a,sb) = c$ for every $s \ne 0$. Additivity with $s_1, s_2, s_1+s_2$ all nonzero, which exists since $q \ge 3$, gives $c = 2c$, so $c = 0$.
-- For dependent pairs, pass through a third, independent vector. ∎
+*Proof.* By Lemma 5, $\bar R$ is a central extension of $W$ by $\bar K_d \cong \F_q$. Its commutator is therefore well defined on $W$ and alternating and biadditive over $\F_p$. Conjugation by a lift of $\mathrm{diag}(M,1)$ acts by $M$ on $W$ and trivially on $\bar K_d$, so $\omega(Ma,Mb)=\omega(a,b)$.
+
+For independent $a,b$, rescaling $b$ makes $\omega(a,sb)$ constant, say $c$, for $s\ne0$. Take $s_1,s_2,s_1+s_2$ all nonzero, possible since $q>2$. Additivity gives $c=2c$, hence $c=0$. If $a\ne0$ and $b\in\F_q a$, choose $u\notin\F_q a$. Then $\omega(a,b)=\omega(a,b+u)-\omega(a,u)=0$. The case $a=0$ follows from additivity. ∎
 
 **Lemma 7 (definition of $\tilde T$).** Let $\bar\delta$ be conjugation by $\hat d$ on $\bar R$, and $\bar R_1 = \{\bar\delta(r)r^{-1}\}$. Then $\bar R = \bar K_d \times \bar R_1$. Let $\tilde T$ be the preimage of $\bar R_1$. Then $|\tilde T| = q^4$, $\tilde T \cap K = K_1$, $\pi(\tilde T) = T$, and $\tilde T \trianglelefteq \tilde B$.
 
-*Proof.* The map $r \mapsto \bar\delta(r)r^{-1}$ is an endomorphism. It induces $t - 1$ on $W$ and kills $\bar K_d$. For normality, take $\tilde g \in \tilde B$. Then $\tilde g\hat d\tilde g^{-1} = \hat d f'$ with $f' \in \mathrm{Fix}_T$, and $f'$ acts trivially on the abelian group $\bar R$. So conjugation by $\tilde g$ commutes with $\bar\delta$ and preserves $\bar R_1$. ∎
+*Proof.* The endomorphism $r\mapsto\bar\delta(r)r^{-1}$ kills $\bar K_d$ and induces the invertible map $t-1$ on $W$. Thus its kernel is exactly $\bar K_d$ and its image projects isomorphically to $W$, giving the product decomposition. The preimage in $\mathrm{Fix}_T$ has kernel $K_1$ over $T$, hence order $q^4$.
+
+Conjugation by $\tilde B$ preserves $K_1$ since $g\cdot(\varphi b)=\varphi Mb$ for $g\in B_0$ with linear part $M$. For $\tilde g\in\tilde B$, write $\tilde g\hat d\tilde g^{-1}=\hat d f'$. Then $\pi(f')$ is a translation since $tI$ is central in $\GL_2$, and $\eta(f')=0$ by Lemma 3. Hence $f'\in\mathrm{Fix}_T$ and acts trivially on the abelian quotient $\bar R$. So conjugation by $\tilde g$ commutes there with $\bar\delta$ and preserves $\bar R_1$. ∎
 
 **Lemma 8.** $\tilde T$ is abelian, and there is a scalar $t_w \in \F_q$ with $f^p = (1, \varphi\cdot t_w a)$ for every $f \in \tilde T$ over $\tau_a$.
 
-*Proof.* The commutator gives $\omega_1 : W\times W \to W \cong K_1$, equivariant for $\GL_2$. Write $\omega_1(a,sb) = \alpha(s)a + \beta(s)b$. Equivariance under $\mathrm{diag}(1,t')$ gives $\alpha(t's) = \alpha(s)$, so $\alpha$ is constant on $\F_q^\times$. It is also additive in $s$, so with $s_1, s_2, s_1+s_2$ all nonzero, as in Lemma 6, $\alpha = 0$; by symmetry $\omega_1(a,b) \in \langle a\rangle\cap\langle b\rangle = 0$. The $p$-th power map $P : W \to W$ is then additive and $\GL_2$-equivariant. The fixed space of $a\mapsto a$, $b \mapsto a+b$ gives $P(a) = c(a)a$, and additivity makes $c$ constant. ∎
+*Proof.* By Lemmas 5 and 7, $\tilde T$ is a central extension of $W$ by $K_1\simeq W$. Its commutator $\omega_1:W\times W\to W$ is alternating and $\F_p$-biadditive, and is $\GL_2$-equivariant by conjugation in $\tilde B$.
 
-**Lemma 9 (centres).** Fix $a \ne 0$. For an affine line $L \ni a$, let $\Lambda_L = \{(L,\gamma) : \gamma(a) \equiv 0 \bmod L\}$. This is a torsor under $\{\varphi|_L\, e : e \in U/L\}$.
-1. Each $f \in \mathrm{Fix}_T$ over $\tau_{sa}$ translates every $\Lambda_L$ by some $\varepsilon_L(f)$. The map $\varepsilon_L$ is additive, and $\varepsilon_L(\varphi u') = u' \bmod L$.
-2. $f$ over $\tau_a$ fixes every lifted line over every affine $L$ through $(a,v)$ exactly when $\varepsilon_L(f) \equiv v$ for all $L$. In that case $(a,v)$ is called the *centre* of $f$, and it is unique.
-3. Every $f \in \tilde T \setminus K_1$ has a centre on $\tilde\ell_\infty$, and centres are $\tilde B$-equivariant.
-4. $\tilde T = \{f \in \mathrm{Fix}_T : f \in K_1$, or $f \notin K$ and $f$ has a centre **on $\tilde\ell_\infty$**, i.e. $v \in W/\langle a\rangle\}$. *(Corrected after the independent check: without "on $\tilde\ell_\infty$" the statement is false, since multiplying by $\varphi m e_3 \in K_d$ moves the centre off $\tilde\ell_\infty$.)*
+For independent $a,b$ write $\omega_1(a,sb)=\alpha(s)a+\beta(s)b$. Rescaling $b$ by $t'\ne0$ gives $\alpha(t's)=\alpha(s)$. Thus $\alpha$ is additive and constant on $\F_q^\times$, so it vanishes by Lemma 6's argument. Now $\omega_1(a,b)\in\langle b\rangle$, and interchanging the inputs puts it in $\langle a\rangle$ too. For $a\ne0$ and $b\in\F_q a$ pick $c\notin\F_q a$. Then
+$$
+\omega_1(a,b)=\omega_1(a,b+c)-\omega_1(a,c)=0.
+$$
+Additivity covers $a=0$, proving commutativity.
 
-*Proof.* For part 1, $f$ fixes $(a,0)$ because $\eta(f) = 0$, so $f$ preserves each $\Lambda_L$. It acts on $\Lambda_L$ by translation because $\tau_{sa}$ is trivial on $U/L$ and $\varphi\circ\tau^{-1} = \varphi$. For part 2, lines through $(a,v)$ are $\gamma + \lambda$ with $\lambda(a) = v$, and $\lambda(x - \varphi(x)a) = \lambda(x) - \varphi(x)v$.
+Since $W$ has exponent $p$, $f^p\in K_1$, and changing the lift by an element of the central subgroup $K_1$ of exponent $p$ leaves $f^p$ unchanged. The resulting map $P:W\to W$ is additive and $\GL_2$-equivariant. For $a\ne0$ the shear fixing $a$ and sending a complementary $b$ to $a+b$ has fixed space $\langle a\rangle$, so $P(a)=c(a)a$. Transitivity on nonzero vectors makes $c(a)$ constant. ∎
 
-For part 3, take the homology $\chi : a \mapsto t'a$, $b \mapsto b$, $e_3 \mapsto e_3$ with $t' \ne 1$, and its lift $\tilde\chi \in \tilde B$ fixing $(a,0)$. Such a lift exists: any lift sends $(a,0)$ to $(a, h(a))$ with $h(a) \in W/\langle a\rangle$, and a $K_B$-correction with $Ma \equiv -h(a)$ removes this. The map $\chi$ is the identity on $U/\langle a\rangle$, so it fixes every line $L \ni a$ and acts trivially on $U/L$. Hence $\tilde\chi$ acts on each $\Lambda_L$ as a translation. Then $f_a = [\tilde\chi, f_0]$, with $f_0$ over $\tau_{a/(t'-1)}$, lies in $\tilde T$, lifts $\tau_a$, and has $\varepsilon = 0$. A general $f$ over $\tau_a$ is $f_a\varphi b'$, whose centre is $(a, b' \bmod a)$.
+**Lemma 9 (centres).** Fix $a\ne0$. For each affine $L$ containing $a$, let $\Lambda_L$ be the lifted lines over $L$ through $(a,0)$. Their representatives have $\gamma(a)=0$ and form a torsor under $\{\varphi|_L\,e:e\in U/L\}$.
+1. On the subgroup of $\mathrm{Fix}_T$ over $\{\tau_{sa}:s\in\F_q\}$, the action on each $\Lambda_L$ is by translations with additive parameter $\varepsilon_L(f)\in U/L$, and $\varepsilon_L(\varphi u')=u'\bmod L$.
+2. For $f\in\mathrm{Fix}_T$ over $\tau_a$, call $(a,v)$ with $v\in U/\langle a\rangle$ a *centre* if $f$ fixes every lifted line through $(a,v)$ whose residue line is affine. This holds exactly when $\varepsilon_L(f)=v\bmod L$ for every such $L$. The centre, if it exists, is unique.
+3. Every $f\in\tilde T\setminus K_1$ has a centre on $\tilde\ell_\infty$, and these centres are $\tilde B$-equivariant.
+4. For $f\in\mathrm{Fix}_T$ over a nonidentity translation, $f\in\tilde T$ exactly when it has a centre **on $\tilde\ell_\infty$**, that is, $v\in W/\langle a\rangle$ for translation vector $a$. Over the identity, $\tilde T\cap K=K_1$.
 
-For part 4, write $f = k f'$ with $k = \varphi(b' + me_3)$ and $f' \in \tilde T$. Both $f$ and $f'$ have centres on $\tilde\ell_\infty$, so $me_3 \equiv v'' \bmod L$ with $v'' \in W$, for every affine $L \ni a$. Since $\bigcap_L L/\langle a\rangle = 0$, this forces $m = 0$. ∎
+*Proof.* A representative can always be made zero at $a$ by adding a linear map. The remaining freedom is exactly the stated torsor action. For part 1, $f$ fixes $(a,0)$ and preserves $L$. Since $\tau_{sa}$ is trivial on $U/L$ and preserves $\varphi$, $f$ preserves differences in the torsor. The translation parameters therefore add, and the kernel formula follows from the action on representatives.
+
+For part 2, add to such a $\gamma$ a linear map $\lambda$ with $\lambda(a)=v\bmod L$. Under $f$ the change in $\gamma+\lambda$ at $x$ is
+$$
+\varphi(x)\varepsilon_L(f)+\lambda(x-\varphi(x)a)-\lambda(x)
+=\varphi(x)(\varepsilon_L(f)-v)\pmod L.
+$$
+This proves the criterion. Two distinct affine lines of direction $a$ already intersect in $\langle a\rangle$ as vector spaces, so the reductions determine $v\bmod a$ uniquely.
+
+For part 3, complete $a$ to a basis $a,b$ of $W$ and take $\chi$ scaling $a$ by $t'\in\F_q^\times\setminus\{1\}$ and fixing $b,e_3$. Choose a lift $\tilde\chi\in\tilde B$ fixing $(a,0)$. Indeed any lift in $\tilde B$ sends $(a,0)$ to $(a,h(a))$ with $h(a)\in W/\langle a\rangle$, and postcomposition by a kernel matrix in $K_B$ with $Ma\equiv-h(a)\bmod a$ removes this height. Since $\chi$ induces the identity on $U/\langle a\rangle$ and preserves $\varphi$, $\tilde\chi$ also translates each $\Lambda_L$.
+
+By Lemma 7 choose $f_0\in\tilde T$ over $\tau_{a/(t'-1)}$. Normality gives
+$$
+f_a=\tilde\chi f_0\tilde\chi^{-1} f_0^{-1}\in\tilde T,\qquad \pi(f_a)=\tau_a.
+$$
+The two actions on each torsor commute, so $\varepsilon_L(f_a)=0$. Every $f\in\tilde T$ over $\tau_a$ is $(1,\varphi b')f_a$ for some $b'\in W$, with centre $(a,b'\bmod a)$ by parts 1 and 2. Conjugation by $\tilde B$ transports the incidence condition and preserves $\tilde\ell_\infty$, giving equivariance by uniqueness.
+
+For part 4, every $f\in\mathrm{Fix}_T$ over $\tau_a$ is $(1,\varphi(b'+me_3))f_a$ by Lemma 5. Its unique centre is therefore $(a,b'+me_3\bmod a)$, on $\tilde\ell_\infty$ exactly when $m=0$. This is precisely membership in $\tilde T$ by Lemma 7. ∎
+
+The restriction on the centre matters even for $w=0$. In characteristic two with $q>2$ and $m\ne0$, $f=(\tau_a,\varphi m e_3)$ has centre $(a,m e_3\bmod a)$ off $\tilde\ell_\infty$. By the product law its square is $(1,\varphi m e_3+\varphi m(e_3+a))=(1,\varphi m a)$, whereas the pure translation squares to the identity.
 
 ## 3. The invariant $t$ and the split case ($q \ge 3$)
 
 **Lemma 10 (linearity).** The map $w \mapsto t_w$ is $\F_q$-linear on $\mathrm{Inv}_0$.
 
-*Proof.* By Lemma 9, part 4, membership $(\tau_a,h) \in \tilde T_w$ with centre $(a,v)$ is a jointly linear condition in $(w,h,v)$. The conditions are $\delta h = w - \tau_a w$, $h|_W = 0$, $v \in W/\langle a\rangle$, and $\gamma\circ\tau_a^{-1} + h|_L \equiv \gamma$ for all lines through $(a,v)$. With a linear choice of line representatives, the last condition reads $h|_L = \gamma_w - \gamma_w\circ\tau^{-1} + \varphi\,(v - \gamma_w(a)) \bmod L$. The constraint $v \in W/\langle a\rangle$ is essential: with $v$ free, the computed $t$ is wrong at $p = 2$. The $p$-th power is $(1, N_a h)$ with $N_a = \sum_{i<p}\tau_a^i$, which is linear in $h$. ∎
+*Proof.* Fix $a\ne0$. By Lemma 9(4), for $w\in\mathrm{Inv}_0$ the lifts $(\tau_a,h)\in\tilde T_w$ with centre $(a,v)$ are exactly the solutions of
+$$
+\delta h=w-\tau_a\cdot w,\qquad h|_W=0,\qquad v\in W/\langle a\rangle,
+$$
+together with the following equation on every affine $L$ containing $a$. Choose a representative $\gamma_w$ of $w_L$ linearly in $w$. Adding a linear map with value $v-\gamma_w(a)$ at $a$ gives a line through $(a,v)$. Its invariance reads
+$$
+h|_L=\gamma_w-\gamma_w\circ\tau_a^{-1}+\varphi|_L\,(v-\gamma_w(a))\pmod L.
+$$
+These equations are jointly linear in $(w,h,v)$ and admit a solution above every $w$ by Lemmas 7 and 9. The product law gives $(\tau_a,h)^p=(1,N_a h)$ with $N_a=\sum_{i=0}^{p-1}\tau_a^i$ acting on heights. All solutions over the same $w$ give the same power by Lemma 8. Hence the linear map $(w,h,v)\mapsto(N_a h)(e_3)=t_w a$ in $U/\langle e_3\rangle\simeq W$ descends to $w$. Since $a\ne0$, this proves linearity of $t_w$. ∎
 
 **Lemma 11 (coboundaries).** If $w \in \mathrm{Inv}_0 \cap C$, then $t_w = 0$.
 
-*Proof.* Write $w = \delta H$ with $\varphi\circ H|_W = 0$. Then $f = (\tau_a, H - \tau_a\cdot H) = S_H^{-1}(\tau_a,0)S_H$ satisfies $\eta(f) = 0$, has centre $(a, H(a))$, and $f^p = 1$. ∎
+*Proof.* Write $w=\delta H$. Since $w_W=0$, $\varphi\circ H|_W$ is linear. Subtract the kernel matrix of Lemma 2 to make this restriction zero. For $a\ne0$, the element $f=S_H^{-1}(\tau_a,0)S_H=(\tau_a,H-\tau_a\cdot H)$ fixes $\tilde\ell_\infty$ pointwise and has centre $(a,H(a))$ on it, since the pure translation for the zero word has centre $(a,0)$. Thus $f\in\tilde T$ by Lemma 9(4), and $f^p=1$ gives $t_w=0$. ∎
 
 **Lemma 12 (split case).** If $w \in \mathrm{Inv}_0$ and $t_w = 0$, then $w \in C$.
 
-*Proof.*
-- **$\F_q$-structure.** $\tilde T$ is an $\F_p$-space, and $\delta = $ conjugation by $\hat d$ satisfies $\delta^{q-1} = 1$. Let $\mu$ be the minimal polynomial of $t$ over $\F_p$. Then $\mu(\delta)^2 = 0$, and $\mu$ divides the separable polynomial $X^{q-1}-1$, so $\mu(\delta) = 0$. Hence $\tilde T$ is an $\F_q$-space, and the sequence $K_1 \to \tilde T \to W$ is $\F_q$-linear.
-- **Section.** Choose an $\F_q$-linear section $\sigma$. Each $s\cdot\sigma(a)$ is a product of conjugates $\hat d^{\,i}\sigma(a)\hat d^{-i}$. These all have the same geometric centre, because $\hat d$ fixes $\tilde\ell_\infty$ pointwise: $(a,v) \mapsto (ta,tv) \sim (a,v)$. Additivity of $\varepsilon$ then gives $\varepsilon_L(\sigma(sa)) = s\,v_a$, so $v_{sa} = s\,v_a$.
-- **Height.** Set $H((a,1))$ to be the fibre coordinate of $\sigma(a)(O,0)$, and $H(z) = v_z$ on $W$.
-- **Normal form.** After shifting by $S_H$, every $\sigma(a)$ becomes $(\tau_a, 0)$, with centre $(a,0)$.
-- **Conclusion.** Lifted lines over an affine $L$ of direction $a$ through the centre are fixed by all $(\tau_{sa},0)$. So $\gamma(rx_0 + sa) = r\gamma(x_0)$, which is linear. Hence $w - \delta H = 0$. ∎
+*Proof.* By Lemma 8, $\tilde T$ is abelian of exponent $p$. Write it additively as an $\F_p$-space. Conjugation $D$ by $\hat d$ satisfies $D^{q-1}=1$ since $\hat d^{q-1}\in K_1$ is central in $\tilde T$. On the quotient $W$ it induces multiplication by $t$. Average any $\F_p$-linear section $\sigma_0$ of $\tilde T\to W$ by setting
+$$
+\sigma(a)=\frac1{q-1}\sum_{i=0}^{q-2}D^{-i}\sigma_0(t^i a).
+$$
+Each summand projects to $a$, and $q-1$ is invertible in $\F_p$. Cyclic reindexing gives $\sigma(ta)=D\sigma(a)$. Thus $\sigma$ is an additive section. For $a\ne0$ let $(a,v_a)$ be the centre of $\sigma(a)$. For $s=t^i$ we have $\sigma(sa)=D^i\sigma(a)$. By Lemma 9 and pointwise fixation of $\tilde\ell_\infty$ by $\hat d$, these centres are the same lifted point, so $v_{sa}=s v_a$.
+
+Define a height $H$ by $H(z)=v_z$ for $0\ne z\in W$ and
+$$
+\sigma(b)(e_3,0)=(e_3+b,H(e_3+b)),
+$$
+extending homogeneously on affine points. Write $\sigma(a)=(\tau_a,h_a)$. Applying $\sigma(a)\sigma(b)=\sigma(a+b)$ to $(e_3,0)$ gives
+$$
+H(e_3+a+b)=\tau_a H(e_3+b)+h_a(e_3+a+b)
+$$
+in the target fibre. Hence $h_a-H+\tau_a\cdot H$ vanishes on affine points. It vanishes on $W$ too, since $h_a|_W=0$ and $H(z)\in W/\langle z\rangle$ there. Thus $S_H$ turns the section into pure translations with centres $(a,0)$ for $a\ne0$, and leaves the block at $W$ zero.
+
+On an affine $L=\langle a,x_0\rangle$ choose a representative $\gamma$ of $(w-\delta H)_L$ with $\gamma(a)=0$ by adding a linear map. For every $s\ne0$ the lifted line contains $(sa,0)$ and hence is fixed by $(\tau_{sa},0)$. Since $\tau_{sa}$ acts trivially on $U/L$, $\gamma(x_0+sa)=\gamma(x_0)$ for all $s$. Homogeneity gives $\gamma(rx_0+sa)=r\gamma(x_0)$ for $r\ne0$, and the same holds for $r=0$ since $\gamma(a)=0$. Thus every block is zero and $w=\delta H$. ∎
 
 ## 4. The carry word
 
-**Lemma 13 (model).** Write $\Lambda = W_2(\F_q)$ and $\hat{}$ for the coordinatewise Teichmüller lift. The map $\Phi(v,c) = \langle\hat v + p\tilde c\rangle$ identifies $\mathcal G(\kappa)$ with the geometry of free summands of $\Lambda^3$. Every $\Theta \in \GL_3(\Lambda)$ acts on $\mathcal G(\kappa)$ as an element of $\tilde A_\kappa$. In particular $\kappa \in \mathrm{Inv}$.
+**Lemma 13 (model).** Write $\Lambda = W_2(\F_q)$, $\hat x$ for coordinatewise Teichmüller lift and $\partial(p\tilde b)=b$ for digit extraction, where $\tilde b$ is any lift of $b$. The map $\Phi(v,c) = \langle\hat v + p\tilde c\rangle$ identifies $\mathcal G(\kappa)$ with the geometry of free rank-one and rank-two summands of $\Lambda^3$. Every $\Theta \in \GL_3(\Lambda)$ acts on $\mathcal G(\kappa)$ as an element of $\tilde A_\kappa$. In particular $\kappa \in \mathrm{Inv}(G)$.
 
-*Proof.* The point map is well defined because $(1+p\hat s)(\hat v + p\tilde c) = \hat v + p(c + sv)^\sim$. For a summand $M = \Lambda\hat x_0 + \Lambda\hat y_0$, put $\gamma_M(sx_0+ry_0) = p^{-1}(\hat s\hat x_0 + \hat r\hat y_0 - (sx_0+ry_0)^\wedge)$. Then $[\gamma_M] = \kappa_L$, and $\Theta$ preserves rank-2 summands. ∎
+*Proof.* A generator of a rank-one summand reduces to some $v\ne0$ and has the form $\hat v+p\tilde c$. Multiplication by $\hat t$ for $t\ne0$ scales both $v$ and $c$ by $t$, and multiplication by $1+p\tilde s$ changes $c$ to $c+sv$. These account for all units, giving precisely the point equivalence.
 
-**Lemma 14.** Take $M_\infty = \Lambda^2 \oplus 0$. Then $\gamma_{M_\infty} = 0$, so $\kappa_W = 0$ and $H_\infty = 0$, i.e. $\kappa_0 = \kappa \in \mathrm{Inv}_0$ directly. Then $t_{\kappa_0} = 1$ for $q \ge 3$, and $\kappa \notin C$.
+Fix a basis $x,y$ of $L$. Every rank-two summand reducing to $L$ has a basis
+$$X=\hat x+p\tilde b,\qquad Y=\hat y+p\tilde c.$$
+Indeed, lifts in the summand of a residue basis have invertible change-of-basis matrix. Conversely every such pair spans a summand, since one can complete its reduction to a basis and lift the third vector. For $v=sx+ry$ set
+$$
+\gamma_M(v)=\partial(\hat s\hat x+\hat r\hat y-\hat v)+sb+rc\pmod L,
+\qquad M=\Lambda X+\Lambda Y.
+$$
+This map is homogeneous by multiplicativity. The vectors of $M$ above $v$ are $\hat s X+\hat r Y$ plus arbitrary elements of $pM$. Since $\partial(pM)=L$, membership of $\hat v+p\tilde u$ in $M$ is exactly $u\equiv\gamma_M(v)\bmod L$.
 
-*Proof.* Put $\theta_a = \begin{psmallmatrix}I&\hat a\\0&1\end{psmallmatrix}$. It fixes $M_\infty$ pointwise and fixes the summands through $\langle(\hat a,0)\rangle$, so after the shift it lies in $\tilde T$. Its $p$-th power is $\theta_a^p = \begin{psmallmatrix}I&p\hat a\\0&1\end{psmallmatrix}$, which acts as the element $\varphi\cdot a$ of $K_1$. So $t_{\kappa_0} = 1$, and Lemma 11 then gives $\kappa_0 \notin C$. ∎
+For $v_1,v_2\in L$ the defect $\gamma_M(v_1+v_2)-\gamma_M(v_1)-\gamma_M(v_2)$ equals
+$\partial(\hat v_1+\hat v_2-\widehat{v_1+v_2})\bmod L$, since the scalar carries multiply $x,y$. Thus $[\gamma_M]=\kappa_L$ independently of the basis. Varying $b,c$ gives every linear correction $L\to U/L$. Two choices give the same representative precisely when the changes in $b,c$ belong to $L$, which amounts to a basis change congruent to the identity modulo $p$. This proves the line bijection and incidence correspondence.
+
+If $\Theta$ reduces to $g$, define $h(gv)=\partial(\Theta\hat v-\widehat{gv})\bmod gv$. This is homogeneous and $\Theta$ sends $(v,u)$ to $(gv,gu+h(gv))$. By incidence the representative over $gL$ is $g\gamma_M g^{-1}+h|_{gL}\bmod gL$. Its class is $\kappa_{gL}$, giving $\delta h=\kappa-g\cdot\kappa$. Every $g$ lifts, since an invertible reduction implies a unit determinant. ∎
+
+**Lemma 14.** The summand $M_\infty = \Lambda^2 \oplus 0$ has $\gamma_{M_\infty}=0$, so $\kappa \in \mathrm{Inv}_0$. For $q\ge3$, $t_\kappa=1$ and $\kappa\notin C$.
+
+*Proof.* The formula for $\gamma_{M_\infty}$ takes values zero modulo $W$. For $q\ge3$ and $a\ne0$ put $\theta_a = \begin{psmallmatrix}I&\hat a\\0&1\end{psmallmatrix}$. It lifts $\tau_a$, fixes $M_\infty$ pointwise and stabilises every summand through $\langle(\hat a,0)\rangle$, since it adds multiples of $(\hat a,0)$. Its centre $(a,0)$ lies on $\tilde\ell_\infty$, so Lemma 9(4) puts its action in $\tilde T$. Its $p$-th power is $\begin{psmallmatrix}I&p\hat a\\0&1\end{psmallmatrix}$, acting by $\varphi a\in K_1$. Thus $t_\kappa=1$, and Lemma 11 excludes $\kappa\in C$. ∎
 
 ## 5. Lemma P
 
-**Theorem.** For every $q \ge 3$, $\mathrm{Inv} = C \oplus \F_q\kappa$. More strongly, $B_0$-invariance alone gives $w \in C + \F_q\kappa$.
+**Theorem.** For every $q \ge 3$, $\mathrm{Inv}(G)=\mathrm{Inv}(B_0)= C \oplus \F_q\kappa$.
 
-*Proof.* Apply Lemma 1. The map $t$ is linear (Lemma 10), $t_{\kappa_0} = 1$ (Lemma 14), and $t(w - t_w\kappa_0) = 0$. Lemma 12 then gives $w - t_w\kappa_0 \in C$. ∎
+*Proof.* By Lemma 1 it suffices for the upper bound to take $w\in\mathrm{Inv}_0$. Lemmas 10 and 14 give $t_{w-t_w\kappa}=0$, so $w-t_w\kappa\in C$ by Lemma 12. Conversely $C+\F_q\kappa\subseteq\mathrm{Inv}(G)\subseteq\mathrm{Inv}(B_0)$ by Lemma 13, and Lemma 14 gives directness. ∎
 
 **Lemma 15 ($q = 2$).** $E = C \oplus \F_2\kappa$.
 
-*Proof.* $\dim E = 7$ and $\dim C = 6$. The sum $s(w) = \sum_L w_L$ vanishes on $C$, since the three functionals on $U/\langle x\rangle$ sum to $0$. For $\kappa$, take $\kappa_L = (x \wedge y) \bmod L$, the bitwise AND; it is nonzero only on $\{110,101,011\}$, so $s(\kappa) = 1$. ∎
+*Proof.* Each of the seven lines contributes one coordinate, identified with $\F_2$ by the unique nonzero functional on $U/L$. Thus $\dim E=7$, while $\dim C=7\cdot2-(9-1)=6$ by the kernel formula. For each point $x$ the three lines through it give the three distinct nonzero forms on $U/\langle x\rangle$, whose sum is zero. Hence $\sum_L w_L$ vanishes on $C$. The carry on a basis $x,y$ is their bitwise AND modulo $L$. On each of the six lines containing a coordinate point choose that point as $x$, so the carry lies in $L$. On the remaining line $110,101$ give $100$ outside the line. Thus $\sum_L\kappa_L=1$, proving the decomposition. Lemma 13 again gives both invariant spaces. ∎
