@@ -1,0 +1,165 @@
+\begin{proof}[Proof of Theorem~\ref{thm:periods}]
+Take the upper determinations of Section~\ref{sec:cycles} and put
+\[
+ g_j=\ell_0 F_j,\qquad v_j=\ell_0 V_j=g_j-g_{j-1},\qquad
+ y=(v_1,v_2).
+\]
+We use the normalization of \eqref{eq:cycle-period}, with
+$\dd T\wedge\omega=\Omega$ and total mass one on the real sphere.
+In particular the first period of the oriented real level is the
+positive density on its interval.
+
+\emph{The constants of integration.}
+At $a$ the slopes $g_1',g_2'$ have the same finite part by
+Section~\ref{sec:six}. Continuing $\log(t-a)$ from right to left
+above $a$ adds $\ii\pi$ to $\log|t-a|$. The logarithmic coefficient
+in \eqref{six-saddle} is $K_2/\pi=5/(9\pi)$ and its analytic factor
+is $U_a$, normalized by $U_a(a)=1$. Thus
+\[
+ g_1'-g_2'=\frac{5\ii}{9}U_a\qquad(0<t<a).
+\]
+The densities agree at $a$, so integration from $a$ back to zero gives
+$g_1(0)=d-\ii L$. All limits here are from above. They exist since
+solutions of \eqref{six-equation} have at most logarithmic growth at
+each finite singularity. By continuity at zero and the reflection
+$g_4(t)=\overline{g_1(-\bar t)}$ from evenness, we obtain
+\[
+ (g_1(0),g_2(0),g_3(0),g_4(0))=(d-\ii L,d,d,d+\ii L).
+\]
+For the coefficients of \eqref{six-equation}, $A(t)>0$ and $B(t)<0$
+on $(0,a)$. Wherever $U_a$ stays positive from $t$ to $a$,
+\[
+ -A(t)U_a'(t)=\int_t^a -B(s)U_a(s)\,\dd s>0.
+\]
+Thus $U_a$ increases as we move left from $a$ and cannot reach zero.
+In particular $L>0$, and $d>0$ by Theorem~\ref{six-gauss}.
+
+Write $w_j$ for the columns of the quotient map in
+Section~\ref{sec:thin}, so that
+\[
+ (w_1\ w_2\ w_3\ w_4\ w_5)=
+ \begin{pmatrix}1&0&-2&3&-2\\0&1&-2&2&-1\end{pmatrix}.
+\]
+The vectors $S_j=V_j-(V_1,V_2)w_j$ belong to $R_\Z$. Thus
+$v_j=yw_j+r_j$ with $r_j=\operatorname{per}(S_j)$ constant.
+Since the kernel of the slope observation is $R$ by
+Lemma~\ref{lemma:polynomial-solutions}, the entries of $y'$ form
+a basis of solutions of \eqref{six-equation}. Evaluating the
+primitives at zero with $g_0=g_5=0$ gives
+\[
+ (r_1,\ldots,r_5)=(0,0,2d,-3d+2\ii L,d-2\ii L).
+\]
+
+\emph{A path integral.}
+The two primitives in $y$ acquire translations under continuation.
+To obtain a quadratic relation among these translations we integrate
+the determinant of $y$ and its differential around the five punctures,
+both on one large circle and on five small loops.
+
+For the counterclockwise meridian $T_j$ of Section~\ref{sec:cycles},
+\eqref{eq:action} adds $v_j\lambda_j$ to $y$. The pairing on the
+quotient is $-30$ times the determinant, so the minus sign in the
+transvection gives the positive factor in
+\[
+ \lambda_j=\frac{30}{\binom6j}(-w_{j,2},w_{j,1}),\qquad
+ M_j=I+w_j\lambda_j,\qquad c_j=r_j\lambda_j .
+\]
+Thus $T_j$ sends $y$ to $yM_j+c_j$ with $\det M_j=1$.
+For based loops write $hg$ for
+$g$ followed by $h$. The second path continues $yM_g+c_g$, so
+\[
+ M_{hg}=M_hM_g,\qquad c_{hg}=c_g+c_hM_g .
+\]
+Write $[x,y]=x_1y_2-x_2y_1$ for rows and $y_*$ for the initial
+value at the basepoint. On the universal cover the holomorphic
+one-form $[y,\dd y]$ is closed. Its integral along the lift of $g$
+depends only on the based homotopy class. To remove the terms in
+$y_*$ from the composition law, put
+\[
+ z_g=\int_g [y,\dd y]-[c_g,y_*M_g].
+\]
+On the second path the integrand becomes
+$[y,\dd y]+[c_g,\dd y\,M_g]$. The extra integral is
+$[c_g,(y_*M_h+c_h-y_*)M_g]$, so cancellation of the basepoint terms
+gives
+\begin{equation}\label{eq:period-composition}
+ z_{hg}=z_g+z_h+[c_g,c_hM_g].
+\end{equation}
+
+Suppose a loop goes out along a stem, makes a circuit and returns
+along the stem. If the two branches tend to the same row $k$ at the
+tip and the circuit integral tends to zero, then $k=kM_g+c_g$.
+On the return the row is $yM_g+c_g$, so the two stem integrals
+sum in the limit to $-[c_g,(k-y_*)M_g]$. We get
+\begin{equation}\label{eq:period-tip}
+ z_g=-[c_g,kM_g]=[k,c_g].
+\end{equation}
+At $t_j$ the logarithmic bound on $y'$ gives a finite limit along
+the stem. On a circle of radius $\epsilon$ both the variation of $y$
+and the integral are $O(\epsilon(1+|\log\epsilon|))$.
+Since $v_j$ vanishes at $t_j$
+by \eqref{eq:cycle-germ}, we have $kw_j=-r_j$ and hence
+\[
+ z_{T_j}=[k,r_j\lambda_j]=-\frac{30}{\binom6j}r_j^2 .
+\]
+
+\emph{The outer circuit.}
+Use $P=T_1T_2T_3T_4T_5=AB_0CDE$ as in Section~\ref{sec:thin}.
+The counterclockwise boundary of a thin neighborhood of the straight
+upper stems, entered from above the basepoint, visits the leftmost
+tip first and proceeds to the right. Shrinking the neighborhood
+gives the traversal $E,D,C,B_0,A$. Expanding it gives a large
+counterclockwise circle in the $t$-plane reached along an upward
+stem. Thus the two paths represent the same based loop.
+
+At infinity substitution of $t^\rho$ in \eqref{six-equation} gives
+$\rho(\rho+4)+35/9=0$, with roots $-5/3,-7/3$. This regular
+singularity has nonintegral exponent difference, so
+$y'=O(|t|^{-5/3})$ on sectors of bounded angle. The row has a finite
+limit along the stem. Both its variation and the integral on the
+circle of radius $R$ are $O(R^{-2/3})$, so \eqref{eq:period-tip}
+applies at infinity too. From $PV_1=-V_5$ and $PV_2=V_4+5V_5$ in
+Section~\ref{sec:thin} we have
+\[
+ M_P=\begin{pmatrix}2&-7\\1&-3\end{pmatrix},\qquad
+ c_P=(u,v)=(-r_5,r_4+5r_5)=(-d+2\ii L,2d-8\ii L).
+\]
+The fixed row $k=c_P(I-M_P)^{-1}$ gives
+\[
+ z_P=[k,c_P]=\frac{7u^2+5uv+v^2}{3}=\frac{d^2-12L^2}{3}.
+\]
+
+Now apply \eqref{eq:period-composition} in traversal order.
+Only $E,D,C$ contribute, since $r_1=r_2=0$. Their successive
+increments to the translation are
+\[
+ c_E=r_5(5,-10),\qquad c_DM_E=r_4(6,-14),\qquad
+ c_CM_DM_E=r_3(6,-15).
+\]
+The determinants of the numerical rows in pairs $(E,D),(E,C),(D,C)$
+are $-10,-15,-6$. Adding these cross terms to the three local
+integrals with their basepoint corrections gives
+\[
+ z_P=-5r_5^2-2r_4^2-\tfrac32r_3^2
+     -10r_5r_4-15r_5r_3-6r_4r_3
+     =7d^2-12L^2 .
+\]
+Equating the two values gives $24L^2=20d^2$. Positivity fixes
+$L=\sqrt{5/6}\,d$.
+
+Finally $V_1,\ldots,V_4$ form an integral basis of $\Lambda$ by
+Proposition~\ref{prop:sign-lattice}. Replacing $V_3,V_4$ by $S_3,S_4$
+preserves this basis over $\Z$. Since $w_1,w_2$ form a basis of
+the quotient, $S_3,S_4$ form a basis of $R_\Z$.
+The periods of $S_3,S_3+S_4$ are $2d,-d+2\ii L$. Their real
+linear independence gives the asserted isomorphism onto $\mathcal L$.
+After division by $2d$ the lattice has basis $1,\theta$ with
+\[
+ \theta=-\tfrac12+\ii\sqrt{5/6},\qquad
+ 12\theta^2+12\theta+13=0.
+\]
+A multiplier must send $1$ to $m+n\theta$ with $m,n\in\Z$.
+Its product with $\theta$ is $(m-n)\theta-13n/12$, which belongs
+to the lattice exactly when $12\mid n$. The multiplier ring is
+therefore $\Z+12\theta\Z=\Z+2\sqrt{-30}\,\Z$.
+\end{proof}

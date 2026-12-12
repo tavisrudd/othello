@@ -44,6 +44,9 @@ the critical values and computes how its continuations transform.
 We also obtain sharp bounds for recurrences of the even moments.
 For six observations the density has order three, its derivative
 has order two and one real hypergeometric integral gives the density.
+At six we also evaluate a second period in terms of the density at zero
+and show that the transcendental cycles of a K3 surface give a
+sublattice of index two in the resulting period lattice.
 \end{abstract}
 
 \section{Recovering a density across a critical value}
@@ -235,6 +238,11 @@ contains all these shears. This gives infinite index on the full lattice
 despite surjectivity modulo every integer prime to $30$
 (Theorem~\ref{thm:thin}).
 
+The derivative forgets the additive constants of the continued
+density. At six these constants recover a lattice of periods.
+Theorems~\ref{thm:periods} and~\ref{thm:tubes} determine its scale
+and compare it with the periods of the surface at infinity.
+
 \input{system}
 \input{connection}
 \input{six}
@@ -243,6 +251,74 @@ despite surjectivity modulo every integer prime to $30$
 \input{group}
 \input{moments}
 \input{thin}
+
+\section{A second period for six observations}\label{sec:periods}
+
+We return to the singular slope in Section~\ref{sec:six}. Continue
+the density from the outer positive interval past $a=1/\sqrt2$
+through the upper half-plane. Its value at zero has real part
+$d=f(0)$. How large is its imaginary part?
+
+Let $U_a$ be the solution of \eqref{six-equation} analytic at $a$
+with $U_a(a)=1$. In this section $L$ denotes the number
+\[
+ L=\frac59\int_0^a U_a(t)\,\dd t .
+\]
+The integral converges by the logarithmic bound at zero.
+On the integral radical $R_\Z$ of Section~\ref{sec:thin}, the
+first entry of every vector period is constant by
+Lemma~\ref{lemma:polynomial-solutions}, since $D_6=\{0\}$.
+Write $\operatorname{per}:R_\Z\to\C$ for this entry.
+
+\begin{theorem}\label{thm:periods}
+The continued density has value $d-\ii L$ at zero, where
+\[
+ \boxed{L=\sqrt{5/6}\,d.}
+\]
+The map $\operatorname{per}$ identifies $R_\Z$ with the lattice
+\[
+ \mathcal L=2d\,\Z+(-d+2\ii L)\,\Z.
+\]
+Its multiplier ring $\{z\in\C:z\mathcal L\subseteq\mathcal L\}$
+is $\Z+2\sqrt{-30}\,\Z$.
+\end{theorem}
+
+With the Kronecker character $\chi(j)=\bigl(\frac{-120}{j}\bigr)$,
+the evaluation of $d$ in \cite[Theorem~1.1]{SkewK3} gives
+\[
+ L=\frac1{16\sqrt3}
+ \left(\prod_{j=1}^{119}\Gamma(j/120)^{\chi(j)}\right)^{1/4}
+\]
+with the positive fourth root. The proof of the ratio uses only analytic
+continuation and the integral matrices. The K3 surface enters in
+the interpretation of the lattice in the next section.
+
+\input{periods}
+\input{tubes}
+
+\begin{corollary}\label{cor:all-tubes}
+Allow tubes over all integral two-cycles of the surface at infinity.
+Their scalar periods form the lattice
+\[
+ \mathcal L_{\rm all}=\tfrac d3\Z+\tfrac{\ii L}5\Z,\qquad
+ \mathcal L_{\rm all}/\mathcal L\simeq\Z/60\Z .
+\]
+\end{corollary}
+\begin{proof}
+The integral middle lattice of a K3 surface is unimodular by
+Poincar\'e duality. Its restriction to the dual of the primitive
+transcendental lattice is surjective, since any integral functional
+on a primitive sublattice extends to the whole lattice.
+The holomorphic form pairs trivially with the algebraic classes.
+Hence all tube periods are obtained by projecting to the dual
+transcendental lattice. In the orthogonal basis of squares $6,20$
+this divides the respective periods $2d,4\ii L$ of
+Theorem~\ref{thm:tubes} by $6,20$. In the resulting basis the
+generators of $\mathcal L$ have columns $(6,0)^t,(-3,10)^t$.
+The determinant is $60$ and the entries have greatest common
+divisor one, proving cyclicity.
+\end{proof}
+
 \input{disclosure}
 \input{references}
 \end{document}

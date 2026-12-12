@@ -1,0 +1,127 @@
+\section{Tubes at infinity}\label{sec:tubes}
+
+Take $n=6$ and write $p_j(x)=\sum_i x_i^j$. At a regular value $\tau$
+the fibre $X$ of Section~\ref{sec:cycles} has projective closure
+\[
+ \bar X=\{
+ p_1(x)=0,\quad p_2(x)=6w^2,\quad p_3(x)=6\tau w^3\}\subset\Pj^6 .
+\]
+At $w=0$ we obtain the fixed sextic surface
+$S=\{p_1=p_2=p_3=0\}\subset\Pj^5$.
+Dependence of the three gradients there would give at most two
+distinct coordinates. The first two power sums would then force
+all coordinates to vanish. Thus $\bar X$ is smooth and $S$ is a
+smooth complete intersection of degrees two and three in $\Pj^4$,
+hence a K3 surface by adjunction and weak Lefschetz.
+
+Identify $H_2(S,\Z)$ with $H^2(S,\Z)$ by duality. Write $h$ for the
+hyperplane class and $T(S)=\operatorname{NS}(S)^\perp$ for the
+transcendental lattice. Taking the positively oriented normal circle
+over a two-cycle on $S$ gives a three-cycle in $X$, its \emph{tube}.
+
+\begin{theorem}\label{thm:tubes}
+The tubes over $T(S)$ form a sublattice of index two in $R_\Z$.
+There is an orthogonal basis $\alpha,\beta$ of $T(S)$ of squares
+$6,20$ whose tubes have respective periods $2d,4\ii L$. Thus
+\[
+ \operatorname{per}(\operatorname{tube} T(S))
+     =2d\,\Z+4\ii L\,\Z\subset\mathcal L .
+\]
+The class $(h+\alpha+\beta)/2$ is integral and its tube represents
+the nonzero coset.
+\end{theorem}
+
+\begin{proof}
+Dolgachev describes the construction of $S$ as a quadric section
+of the Segre cubic
+\cite[Proposition~3, Example~4 and Theorem~1]{Dolgachev}.
+In the coordinates of \emph{A K3 Period for the Density of Sample
+Skewness at Zero} \cite[Section~2]{SkewK3}, the quadrics through
+the five frame points $[e_i-\mathbf1/5]$ in
+$\{p_1(u)=0\}\subset\Pj^4$ give a birational morphism from their
+blowup to the Segre cubic $\{p_1(x)=p_3(x)=0\}$. The quadratic
+coordinates $x=Y(u)$ satisfy
+\[
+ 3p_2(Y(u))=-\tfrac52\bigl(p_4(u)-\tfrac{13}{20}p_2(u)^2\bigr).
+\]
+The quartic on the right is Hashimoto's $t_4$. Its only singularities
+are nodes at the five frame points, and its minimal resolution has transcendental
+lattice $\operatorname{diag}(6,20)$
+\cite[Proposition~3.1 and Theorem~4.15]{Hashimoto}.
+Each frame point is a simple base point of the quadrics. Thus the
+pullback divisor of $S$ is the total transform of the quartic minus
+twice each exceptional plane. This is precisely the strict transform,
+the minimal resolution of the five nodes. The Segre cubic is normal
+since it is a hypersurface with isolated nodes. Hence the proper
+birational morphism is an isomorphism over the generic point of the
+divisor $S$. Its restriction is birational, so the two smooth K3
+surfaces are isomorphic.
+
+With integral coefficients the sequence of $(\bar X,X)$ and the
+Thom isomorphism give
+\[
+ H_4(\bar X)\longrightarrow H_2(S)
+ \xrightarrow{\operatorname{tube}} H_3(X)
+ \longrightarrow H_3(\bar X)\longrightarrow H_1(S)=0 .
+\]
+By weak Lefschetz and duality the hyperplane section generates
+$H_4(\bar X)$ and maps to $h$. Also $H_2(\bar X)=\Z$, so universal
+coefficients and duality give torsion-free $H_3(\bar X)$.
+Intersections in $X$ are computed in $\bar X$. Since the map on
+third homology is surjective and the compact pairing is nondegenerate,
+the tubes identify $H_2(S)/\Z h$ with the full radical in $H_3(X)$.
+
+Its intersection with $\Lambda$ is exactly $R_\Z$. Indeed, for
+$x\in\Lambda$ the two sign actions of Section~\ref{sec:cycles} give
+\[
+ B(\Delta_k,x)=\binom6k B(\delta_A,x)\qquad (|A|=k).
+\]
+Thus if $x$ pairs trivially with $\Lambda$, it pairs trivially
+with every $\delta_A$. These generate $H_3(X)$ by
+Proposition~\ref{prop:sign-lattice}.
+
+Coordinate permutations preserve the equations of $S$ and act by
+sign on the ambient volume, hence on the holomorphic residue.
+Together with its conjugate this form spans $T(S)\otimes\C$.
+Since $T(S)$ is orthogonal to $h$, the equivariant tube map
+embeds $T(S)$ in $R_\Z$.
+
+Both lattices have rank two. Every lift of a class of $R_\Z$ to
+$H_2(S)$ therefore has the form $y+qh$ with $y\in T(S)\otimes\Q$
+and $q\in\Q$. Adding its image under a transposition gives $2qh$.
+Since $h^2=6$, $h$ is primitive, so $2q\in\Z$. If $q\in\Z$ then
+$y\in T(S)$ by primitivity of the orthogonal complement. Thus
+$q\bmod\Z$ embeds $R_\Z/\operatorname{tube} T(S)$ in
+$\tfrac12\Z/\Z$.
+
+The shortest period decides the index. The scalar form $\omega$ of
+Section~\ref{sec:cycles} is, up to a fixed nonzero factor, the double
+residue on $w=1$ of
+\[
+ \frac{\Omega_{\rm proj}}
+ {w(p_2-6w^2)(p_3-6\tau w^3)} ,
+\]
+where $\Omega_{\rm proj}$ is constant volume on the six-dimensional
+space $p_1=0$ contracted with the Euler field. Numerator and
+denominator both have degree six. The double residue therefore
+extends $\omega$ up to scale to $\bar X$ with a simple pole along
+$S$ from the factor $w$. Integration around the normal circle
+gives $2\pi\ii$ times the period of the residue of $\omega$ on $S$.
+Thus the tube periods $z,z'$
+of the orthogonal generators $\alpha,\beta$ satisfy
+$z^2/6+(z')^2/20=0$ by isotropy of the holomorphic two-form in the
+dual basis. If the index is $k$, comparison of areas gives
+\[
+ \sqrt{10/3}\,|z|^2=k\,4dL,\qquad |z|^2=2kd^2
+\]
+by Theorem~\ref{thm:periods}. In $\mathcal L$ an odd coefficient
+of $-d+2\ii L$ gives squared length at least $d^2+4L^2>4d^2$,
+and a nonzero even coefficient gives length at least $4L>2d$.
+Since $k\le2$, we have $k=2$ and $z=\pm2d$, whence $z'=\pm4\ii L$.
+
+Choose signs giving $z=2d$ and $z'=4\ii L$. The period $d+2\ii L$
+lies in the nonzero coset. In a lift $y+qh$ of its class we have
+$y=(\alpha+\beta)/2$ by real linear independence and
+$q\equiv1/2\bmod\Z$ by the injection above. Adjusting the lift by
+a multiple of $h$ gives $(h+\alpha+\beta)/2$.
+\end{proof}
