@@ -434,6 +434,9 @@ local lifecycle details: `notes/task-lifecycle-conventions.md`):
   (`SCHEDULING_SCHEMA: 1`), `notes/<lane>/archive-log.org`, and status symlinks under
   `notes/<lane>/active/` (`STARTED`) and `notes/<lane>/next/` (`TODO`/`NEXT`/`WAITING`).
   `DONE` and `CANCELLED` cards have no status symlink. Do not maintain a second status list.
+- Keep authored work order in the owning lane's `sequence.org`. Use
+  `notes/main/sequence.org` in context mode for cross-lane paper order. Link
+  to it from lane entries. Keep evidence and scope decisions in reports.
 - Create tasks with `c --lane <lane> new "TITLE" --origin "REASON"` (or reserve blocks with
   `c allocate`); never derive, reuse, or renumber an ID. Reservations commit automatically to
   the orphan branch `_meta_c_state` (seeded from `notes/codex-task-id-allocations.json` at

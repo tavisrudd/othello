@@ -42,7 +42,7 @@ minus-nineteen twist of 324c2.
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-[[file:../main/2026-12-12-priority-coordination.md][December DOI order]] · A is published. After B, [[file:../C1445/index.org][C1445]] (C, skewness window) runs alongside C1015. Then D uses [[file:../C1460/index.org][C1460]] and [[file:../C1461/index.org][C1461]] for actual shifts. C880 follows D.
+[[file:../main/sequence.org][Cross-lane paper sequence]] · =c --lane main next=
 
 For skewness, weighted recovery, sunset periods and the uncut Feynman
 integral, start with the [[file:findings.org::#period-routes][period outline and disclosure boundaries]].

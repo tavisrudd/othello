@@ -22,7 +22,7 @@ completion line from each =c set ID done --note RESULT=.
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-[[file:../main/2026-12-12-priority-coordination.md][December DOI order]] · B is next after published A. Start with [[file:../C1444/index.org][C1444]] projective Theorem C, then [[file:../C1447/index.org][C1447]] embedded symplectic rigidity. Hand off to the C1015 and C1445 pair.
+[[file:../main/sequence.org][Cross-lane paper sequence]] · =c --lane main next=
 
 Use =c --lane gem-mining next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.

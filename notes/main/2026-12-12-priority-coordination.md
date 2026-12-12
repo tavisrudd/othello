@@ -1,23 +1,11 @@
-# Priority coordination · 12 December 2026
+# December review evidence and scope decisions · 12 December 2026
 
 **Objective.** Before quota runs short, make as many independent, defensible mathematical results publicly citable as possible. Measure coverage by the claims a reader can actually locate and check in the deposited version. A DOI records disclosure. It cannot decide who first established a theorem.
 
-This is a dispatch plan for Tavis and the agents. Card state stays in `c`. The release groupings below are proposals for author approval. No agent publishes. The `priority` lane remains for attribution and overlap issues on released work.
+Use `c --lane main next` or `notes/main/sequence.org` for the live order.
+This note records the source comparisons, release boundaries and frozen packet receipts. All groupings need author approval.
 
-## Deposit order
-
-**A → B → (C1015 and C in parallel) → D → C880.** This is the order for the December priority deposits. The letters name the private packets. Research and review can overlap. Only D needs A mathematically. Start the two parallel reviews while B is being checked. Within that pair take the first verified result. If an earlier proof stalls, advance the next independent one and retain the open check on its own card.
-
-| Turn | Lane and source cards | Handoff |
-|---|---|---|
-| A | `cubic-threefolds` C1463 | [sunset-monodromy v0.1.0](https://doi.org/10.5281/zenodo.25133023) published. Concept DOI [10.5281/zenodo.25133022](https://doi.org/10.5281/zenodo.25133022). No new deposit needed for the badge. |
-| B · next | `gem-mining` C1444 → C1447 | Joined proof review passed with minor revisions applied. Compare the marked quotient against prior coordinatization results. One proposed collection. The projective part can stand alone. |
-| Parallel 1 | `relconic` C1015 | Retire the standalone pencil bid. Check priority for the all-order reconstruction of regular hyperoval deletions, including sparse matching hypotheses. |
-| Parallel 2 · C | `cubic-threefolds` C1445 | Gaussian skewness window. Both reports returned. Keep the graph proof and use the sharp independent-sum comparison for attribution. Keep algorithms private. |
-| D | `cubic-threefolds` C1460 → C1461 | Actual shifts of the uncut integral. Compare prior work, then decide the release format after A. No seven-edge prerequisite. |
-| Last | `clebsch` C880 | Recheck the fixed-test upper constant $9/8$ for a proposed `clebsch-passages` revision. The optimal constant remains open. |
-
-Use `c ID` for live card state. These are research sources and priorities, not instructions to reopen closed cards. Approval of a new manuscript, release grouping or revision scope stays with Tavis. C1446 runs separately with its existing team. The `priority` lane tracks attribution issues. C1464 in `build-sys` is deferred automation.
+**Published baseline.** C1463, [sunset-monodromy v0.1.0](https://doi.org/10.5281/zenodo.25133023), [concept DOI](https://doi.org/10.5281/zenodo.25133022).
 
 ## Review handoffs
 
@@ -32,13 +20,13 @@ Use `c ID` for live card state. These are research sources and priorities, not i
 **D** received both reports. Lead with the embedded subgroup of actual changes fixing every closed period. Recheck simultaneous congruence descent before relying on equality at five edges. See `2026-12-12-sunset-d-review.md` and `2026-12-12-sunset-d-comparison.md`. A revision of `sunset-monodromy` requires a scope decision.
 
 1. **Coordinator** dispatches independent local readers with a pinned revision and bounded question. Use `notes/editorial/checklist.md`. No routine ZIPs or manual ChatGPT handoff. Preserve the older snapshots by hash and use the self-contained prompt convention only when Tavis requests an external packet.
-2. **Local leads** retain their own proof files. Compare B first. Advance C1015 and C independently in parallel, then D and C880. Only the coordinator edits shared registration and portfolio files, in release order.
+2. **Local leads** retain their own proof files. Only the coordinator edits shared registration and portfolio files, in release order.
 3. **Sol and Terra** own independent checks, source comparisons and scoped edits in disjoint paths. The coordinator assigns owners, triages findings and keeps the release order current. Send a short finding with a locator and remedy. Do not spend two full contexts on an unchanged proof. A fresh local Astra or Fable handles the required journal-style cold read of each first-release manuscript. Existing private note reports and outside feedback do not automatically cover the final assembled version.
-4. **Keep one item ready for Tavis at a time.** Send the first verified candidate immediately, regardless of letter. While Tavis handles that release, finish the next independent one. If B stalls, continue both parallel reviews.
+4. **Keep one item ready for Tavis at a time.** Send the first verified candidate immediately, regardless of letter. While Tavis handles that release, finish the next independent one. Keep the order in the main sequence.
 
-## What earns the next deposit
+## Scope and evidence by packet
 
-| Order | Source and reader | Smallest coherent public scope | Cut line |
+| Packet | Source and reader | Smallest coherent public scope | Cut line |
 |---|---|---|---|
 | A | C1456–59, fixed-mass sunset arithmetic. Arithmetic geometers and Feynman period specialists | Integral sphere orbit and finite index for the stated fixed-mass hypotheses. Include the odd-edge membership criterion and five-edge least level 48 if cleared. | Check the earlier closed-period dependency against the public `sunset-order`. Give exact credit for pre-existing matrices. If only the five-edge computation fails, keep the independent general theorem. |
 | B | C1444 and C1447, finite geometers and coding theorists | All prime powers, projective rank at least four, exterior checks modulo coboundaries and the Witt carry. The joined review covers the embedded symplectic theorem with its characteristic-two exception. | Projective theorem can stand alone. Exclude the conjecture for all buildings, expansion, unverified cohomology deductions and rank-five census. Keep the general-field question C1448 for later. |
@@ -47,8 +35,6 @@ Use `c ID` for live card state. These are research sources and priorities, not i
 | E · independent | C1446, K3 and special-function specialists | Five-observation formula if the new scale argument passes verification. | Existing team retains ownership. The interval only decides the multiplier after the ratio and denominator proofs. |
 
 **Architecture recommendation for Tavis.** Keep B and C as separate working notes, C1015 as a possible independent reconstruction note, and consider D as a later version of `sunset-monodromy`. This keeps three different audiences legible and avoids one deposit per lemma. Approve the scope and intended audience before starting a new paper or export. A fallback is a narrower theorem within the approved scope. A scope change beyond it returns to Tavis. Use new release cards in the owning lanes for approved work, with exact allowed paths. Refer to closed research cards as sources.
-
-**If quota tightens.** Finish B first if clear. Use the parallel pair in readiness order, then D and C880. A local tag still needs Tavis to publish it.
 
 ## Local release loop
 
@@ -69,13 +55,13 @@ Zenodo versions API checked 12 December 2026. The latest versions seen were [sun
 - **Hold for Ergodis C1669.** C1449–54 and the private weighted, inference, conditioning and digit material stay coordinated with a usable software release. Target the phasor prefix, adjoint and inverse demo first. C1668 is a separate pilot. No blanket authorization to release algorithms.
 - **C1439.** The one- and two-cusp work and nine-dimensional application have provisional coverage. Preserve the incomplete A3 modification and full five-elliptic normalization privately. Keep the seven-dimensional stable birational question separate.
 - **C1441 and C1442.** Check the 10/6 attribution before any conference revision. Tavis owns external contact. If the switching-mass bridge clears and the audience approves, include it in a future `conference-noise-metastability` revision. A genuine correction takes precedence over optional new material.
-- **Next reserve.** C1440 sparse lifts after the direct overlap check. Tied attention recovery needs a focused priority review. Defer further seven- or eight-observation group calculations, Borel geometry, new commercial work and optional formalization during the deposit sprint.
+- **Deferred leads.** C1440 sparse lifts after the direct overlap check. Tied attention recovery needs a focused priority review. Defer further seven- or eight-observation group calculations, Borel geometry, new commercial work and optional formalization during the deposit sprint.
 
 ## After the timestamps
 
 Return to research before final editorial decisions. In each area try to settle the issue that would change the story. For the sunset results test seven-edge branching. For finite geometry attack dimension-independent testing modulo the carry. For high moments identify the large observation behind the upper atom. For cubic geometry verify the full inverse at collisions and tackle the A3 modification. For Ergodis measure end-to-end time, memory, exact bit costs and numerical stability.
 
-Then give each eventual article an author-approved editorial brief. Identify one primary community, the question it already cares about, the nearest prior answer and the strongest change we can prove. Decide what to split or combine at that point. Rewrite the abstract and introduction, design explanatory visuals, conduct fresh mathematical and audience reads and preserve a precise crosswalk to the dated working notes. A working-notes collection need not dictate the final paper boundaries.
+Revisit each existing editorial brief when the mathematics changes. Identify one primary community, the question it already cares about, the nearest prior answer and the strongest change we can prove. Decide what to split or combine at that point. Rewrite the abstract and introduction, design explanatory visuals, conduct fresh mathematical and audience reads and preserve a precise crosswalk to the dated working notes. A working-notes collection need not dictate the final paper boundaries.
 
 ## Private snapshot record
 

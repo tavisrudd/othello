@@ -22,7 +22,7 @@ completion line from each =c set ID done --note RESULT=.
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-[[file:../main/2026-12-12-priority-coordination.md][December DOI order]] · After D, [[file:../C880/index.org][C880]] is the last planned deposit step. Check the fixed-test bound for =clebsch-passages= before proposing a revision.
+[[file:../main/sequence.org][Cross-lane paper sequence]] · =c --lane main next=
 
 Use =c --lane clebsch next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.

@@ -22,7 +22,7 @@ completion line from each =c set ID done --note RESULT=.
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-[[file:2026-12-12-priority-coordination.md][December DOI order]] · A is published. Take B next, then C1015 and C in parallel, then D, then C880.
+[[file:sequence.org][Cross-lane paper sequence]] · =c --lane main next=
 
 Use =c --lane main next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.
