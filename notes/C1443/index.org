@@ -94,3 +94,14 @@ Order: before C1436 sub-step B (Tavis 2026-12-11).
   Aut(Fermat) = mu_3^5/mu_3 x| S_5 (provable, or a hypothesis), the same Matsumura-Monsky bridge, and
   complements of A_5 through H^1(A_5, T) (scoping size L). It reuses more existing work but is
   larger.
+
+**** Decision 2026-12-11 (Tavis: "yc mi proceed"): pilot shape
+:PROPERTIES:
+:ID: org:01a267ef-b4d3-72c9-b174-463786c47d14
+:ADDED: [2026-12-11 Fri 18:48]
+:END:
+- Matsumura-Monsky: thm:klein is stated in Lean for projective equivalence (linear substitution
+  up to scalar); the abstract-isomorphism bridge is a written caution on the row, not a hypothesis.
+- Pilot stays thm:klein; build the location computation first (Option 1 scope shared with C1436),
+  then exactness from one hypothesis structure (Adler: the projective linear automorphisms of
+  Klein's cubic are the Weil matrices of PSL_2(F_11) up to scalar).
