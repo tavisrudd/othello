@@ -2,6 +2,10 @@
 
 11 December 2026 local · working notes. Tavis selected the second six-observation period, scalar lattice and K3 tube-index theorem. No comparison with a second K3, no five-sample evaluation, no algorithms or application package. The Ergodis coordination stays separate. This release uses the existing concept DOI 10.5281/zenodo.25112671.
 
+## Publication verified
+
+Released on GitHub at 2026-12-12 06:30:56 UTC. Zenodo has v0.1.0, v0.2.0 and v0.3.0. The concept DOI now resolves to v0.3.0, DOI 10.5281/zenodo.25114448. Verified archive MD5 24b78eb919073db863148262afbec08b, directory suffix ed9d71a, exact path set and all 25 files byte for byte against git objects at the local tag. No public metadata change needed.
+
 ## Mathematical scope
 
 Theorem 10.1 compares the two integrals by evaluating the same alternating path integral around five critical values and at infinity. The ratio is independent of skewness-k3. Its Theorem 1.1 then gives the absolute value with prefactor $1/(16\sqrt3)$. Theorem 11.1 identifies the integral index, signs up to choice of orthogonal basis and half-sum class. Corollary 11.2 treats all integral tube periods, a group of scalars, without claiming that the full homology has rank two.
