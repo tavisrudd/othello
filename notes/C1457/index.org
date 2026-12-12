@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1457
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Private C1456 continuation. Compare multi-parameter mass monodromy with the ambient line bundles on the complete-intersection mirror, using the real cut and threshold.
 :CREATED_BY: gpt-6.3-astra-high
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 02:51]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 03:36]
+  Note: Integral Gram matrix, orbit presentation, line index and odd distinct full index proved. See 2026-12-12-lattice-closeout.md and C1458 §§5–8.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -35,10 +39,15 @@ Compute the sunset vanishing sphere orbit and its integral pairing
 
 Private C1456 continuation under notes/C1457/ only. Prove or delimit the integral intersection formula for coordinate translates, the rank on fixed positive rays including repeated masses, and its mirror interpretation. Separate the orbit lattice from its saturation. Require independent review and bounded source checks. No release.
 
-* TODO Compute the sunset vanishing sphere orbit and its integral pairing
+* DONE Compute the sunset vanishing sphere orbit and its integral pairing
 :PROPERTIES:
 :ID: org:01a269aa-56fb-7220-94a9-084ecc6b5c04
 :ADDED: [2026-12-12 Sat 02:51]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 03:36] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 1. Use the positive cut, its Mellin transform and monodromy at one Morse threshold to determine every pairing between mass translates of the vanishing sphere.
