@@ -1,5 +1,7 @@
 # The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25128649-blue.svg)](https://doi.org/10.5281/zenodo.25128649) · Originally published 2026-12-12 ([10.5281/zenodo.25128650](https://doi.org/10.5281/zenodo.25128650))
+
 Tavis Rudd · Working notes · December 2026
 
 [Manuscript (PDF)](sunset-order.pdf) · [Visual companion (PDF)](visual_proof/sunset-guide.pdf) · [TeX source](sunset-order.tex) · [Build instructions](#build)
@@ -45,7 +47,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil*, working notes, December 2026.
+Tavis Rudd, *The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil*, working notes, December 2026, DOI [10.5281/zenodo.25128649](https://doi.org/10.5281/zenodo.25128649).
 
 ## License
 
