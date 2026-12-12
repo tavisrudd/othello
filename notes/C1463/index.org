@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1463
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis prioritized A first in the December 12 priority plan. Verify the public dependencies and integrate the returned Packet A review. Separate scope decision for export.
 :CREATED_BY: gpt-6.3-astra-high
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 10:39]
   Note: A first. Map the v0.2.0 public dependencies and resolve the private review points.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 10:52]
+  Note: Local sunset-monodromy v0.1.0 ready at 048266e. See 2026-12-12-sunset-monodromy-v0.1.0.md for checks and scope. Tavis owns publication.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -36,10 +40,15 @@ Use the [[file:../main/2026-12-12-priority-coordination.md][priority plan]] and 
 
 Tavis approved a separate local =sunset-monodromy= release for arithmetic geometers and Feynman-period specialists, through the five-edge level 48 calculation. Include only closed cycles. Keep the later affine work and all algorithms private. Use =notes/C1463/=, the card status link, =papers/sunset-monodromy/=, the paper registries, portfolio summary, and their local exports. Keep the private inputs unchanged. Do not publish or push.
 
-* TODO Check closed sunset monodromy for a separate working-notes release
+* DONE Check closed sunset monodromy for a separate working-notes release
 :PROPERTIES:
 :ID: org:01a26b56-9e47-716a-a07c-9f39c6683308
 :ADDED: [2026-12-12 Sat 10:39]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 10:52] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 Verify the dependency chain, state the two inclusions in the momentum image separately, identify the public generator and congruence inputs and explain the weight-zero and integral steps. Keep the level, lattice index and winding order distinct. Record unresolved conditions explicitly.
