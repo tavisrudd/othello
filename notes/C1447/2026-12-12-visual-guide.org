@@ -50,3 +50,28 @@ Secondary cover and five plates. Work in rank two over the binary field.
 Build both graphs X, recognize fibres, constrain isomorphisms to changes
 of origin, take the defect on three coordinates and sum line bits over
 the Fano plane. The last step proves the carry cannot be absorbed.
+
+* Editorial review and release scope
+
+The December 12 revision adds two companions to the published scope.
+=recognition-guide.pdf= takes the main result, =fano-proof.pdf= takes
+the separate binary puzzle. No new theorem or private generalization.
+The label key is in [[file:../visual-proof-design.md][the design standard]]. In particular the plane
+sketches illustrate incidence only. The coefficient diagrams now show the
+actual fields of sizes three and four before taking orbits.
+
+A fresh Astra referee read both companions unaided before comparing with
+the paper. The reader reconstructed the seven-line cancellation and the
+rank transfer. Accept the supplement with minor changes and revise the
+main guide. All points addressed in =6c383bb95=.
+- Name both ring graphs, delimit the rank and construction, identify the
+  imported fibre count. Mark the ternary dots as a sample.
+- Show why loop products are one by coning short walks. Cite §2.6 for
+  admissibility of the binary evaluation space.
+- Restore open markers, distinguish schematic incidence from a proof and
+  supply exact examples where the picture permits it.
+
+Reviewed fourteen plates including covers, colour and grayscale. The
+pinned build reproduces the manuscript, both PDFs and fourteen PNGs.
+Checked PDF titles, author, repository links on every page and ordered
+README image links. The manuscript PDF and mandatory blocks are unchanged.
