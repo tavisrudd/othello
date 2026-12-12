@@ -75,6 +75,21 @@ Let $H$ be the algebraic closure of the monodromy on this span. Projection onto 
 
 Clear denominators in a hypothetical polynomial relation of order below $d$ over $K$. Express its coefficients as polynomials in entries of a closed fundamental matrix over $\mathbb C(s)$. Continue the identity along loops. At each ordinary point in a small disk, it is polynomial in the monodromy matrices and translation columns, so holds on $H$. Restrict to translations. The entire closed fundamental matrix is unchanged, and the first $d$ jet entries of $I$ are translated by its invertible Wronskian matrix times an arbitrary complex vector. The polynomial must vanish identically in those entries. Its coefficients vanish throughout the disk. This contradicts the choice of a nonzero relation.
 
+## 5. An exact check at infinity
+
+There is a direct way to read the closed random walk back from the uncut integral. Let $U$ continue germs counterclockwise around $t=1/s=0$, based on the negative axis, and let $G_0(s)=\mathbb E(1/(s-H))$ be the random walk germ in the paper. Then
+\[
+ (U-1)^{n-1}I=(-1)^n n!\,(2\pi i)^{n-1}G_0.
+ \tag{2}
+\]
+This is a normalization check and an alternative witness to nonsplitting. The top logarithm is not asserted to be a new expansion result.
+
+First $(U-1)I\in V$. The restriction of $(U-1)^{n-2}$ to $V$ has one-dimensional image by the closed block calculation. For $n=2$ this is all of $V$. For $n\ge3$ the image is the period of the crossing torus by C1458, equation `eq:top`. To check that this period is proportional to $G_0$ as a germ, use the permutation chart there. On the projective torus the successive ratios $t_i$ are monomial coordinates of determinant $\pm1$. Take fixed small radii for all of them. For $|s|$ large the compact deformation from the original angular torus to those radii misses the pole since the Laurent polynomial stays bounded on the deformation. In the crossing chart put $z_1=t_1/(AB_0)$ and $z_i=t_i$ for $i>1$, as in C1458. The unit can be deformed to its value at the origin on a sufficiently small polydisk, keeping the product of the moduli bounded below on the torus. For $|t|$ sufficiently small the resulting product torus therefore still computes the same integral.
+
+Up to sign the form $s\omega_s$ there is a holomorphic unit times $\bigwedge d\log z_i/(t/\prod z_i-1)$. At fixed other coordinates the apparent pole at $z_1=0$ cancels, and the only enclosed pole is $z_1=t/\prod_{i>1} z_i$. The residue theorem gives the crossing period times a constant. For small positive $t$, interpolate the remaining radii logarithmically to $t^{1/(n-1)}$ on the fibre. All coordinates stay small, giving exactly the crossing torus. Dividing both integrals by $s$ proves the claimed proportionality.
+
+Finally $I$ has a regular singular unipotent expansion of log degree at most $n-1$ by the extension above. In the coordinate $t$ the coefficient of $t(\log t)^{n-1}$ is $(-1)^n n$ by (1), as $t=-1/R$. Taking $n-1$ forward differences with step $2\pi i$ and using $G_0=t+O(t^2)$ gives (2). Equivalently, the full coefficient function of $(\log t)^{n-1}$ is $(-1)^n n G_0(s)$. This determines every inverse-momentum coefficient of the highest log from the walk.
+
 ## Mystery ledger · ej + tt + Feynman
 
 - The missing logarithm comes from choosing the lowest of $n$ logarithmic coordinates. The leading volume is independent of mass multiplicities. This proves nonsplitting for all positive lists without proving any coefficient formula for a generic operator.
