@@ -1,0 +1,41 @@
+# C1460 · Uncut source and extension comparison
+
+12 December 2026. **Zero external works read end to end in this pass. Five partial reads.** This is a bounded comparison of named claims, including a sign check against the printed equations. No priority verdict, citation-graph census or statement of absence. Previous depth for the closed problem is recorded separately under C1455. Do not count the working notes as outside sources.
+
+## Consequence for attribution
+
+An inhomogeneous equation, a new logarithmic solution, monodromy by addition of periods and the abstract extension-group mechanism all have substantial precedent. Cite them. Focus further comparison on the common minimal operator over every positive specialization, sharp nonlinear order over enlarged fields, separation of systems in the same variable, and the integral kernel of the map from uncut to closed monodromy. Finite index of this kernel in a lattice is a different assertion from its complex span after taking an algebraic closure. The stabilizer calculation warrants comparison with arithmetic lattice cocycle vanishing and integral monodromy of normal functions before a public novelty claim.
+
+### Positive-chain literature
+
+1. [Bönisch et al., Analytic Structure of all Loop Banana Amplitudes](https://arxiv.org/abs/2008.10574v3). **Partial**, Terra, cached `arXiv:2008.10574` v3, SHA-256 `30aa3560e698a1c2464648af0e39590356d3a4147613f4cb56b8c3fb215f4379`. §§3.1, 3.3–3.6 and 4.2–4.3. Equal masses, pp. 9–12, (3.6), (3.9)–(3.11) give the source in the inverse variable and the extra logarithm with closed leading period. See pp. 20–22 for transport in the enlarged basis. Generic multivariable discussion pp. 25–29, (4.14), includes explicit low-loop calculations. Distinguish the numerically inferred patterns in this version from the following work.
+2. [Bönisch et al., Feynman Integrals in Dimensional Regularization and Extensions of Calabi-Yau Motives](https://arxiv.org/abs/2108.05310v1). **Partial**, Terra, cached `arXiv:2108.05310` v1, SHA-256 `4d90f41d832c8ab4dd903399c3245e3fb8f018acd00ee7f3f10db09cbe173098`. §§3.3–3.3.1, 4.4, 5.1–5.2. See (3.94)–(3.95) for period additions and an equal-mass example, (5.19)–(5.22) for the general large-momentum representation and equal-mass coefficient proof, (5.30)–(5.31) for the multivariable system. A system with one extra solution does not directly establish minimality after restriction to each mass ray.
+3. [Vanhove, The multiloop sunset to all orders](https://arxiv.org/abs/2603.03183v2). **Partial**, Sol and primary check, cached `arXiv:2603.03183` v2, SHA-256 `c0d096179ad2dfe8d82cf7d44290a033ad16c8538eb8fa63900d73b974b8915b`. Sol read §1 p. 2, §2 p. 4, §§2.2–2.3 pp. 6–7, §3 pp. 8–9, excerpts of §4 pp. 10–12 around (44)–(45), (50)–(52) and Remark 4.2. I checked PDF pages 4, 6, 8, 9 and 11 directly. Equations (30)–(32) already state a generic inhomogeneous order. Proposition 3.1 (38) permits momentum logarithms. If its polynomial operator annihilates the closed period and is the minimal order, our argument forces **every positive power of the momentum logarithm to cancel**. This does not rule out logarithms of masses in the coefficients. Equation (39) has the familiar factorial constant in the unit-mass normalization.
+
+### A sign check, independent of priority
+
+This calculation is ours, using exactly the printed v2 formulas. In (7) separate a positive common scale $\lambda$ by $X_j=\lambda e^{x_j}/m_j$, $x_n=0$. The measure and reciprocal sum leave $d\lambda\,dx/(\sum m_j e^{-x_j})$. Integrating $\lambda$ at negative $s=p^2$ gives our positive $I$. Use (36) to fix the cut normalization $G_0=1/s+\cdots$. Set $t=1/s$, $n=L+1$. Compare coefficients of $(\log t)^L$ throughout, so an additive branch constant cannot affect the test.
+
+- In (18)–(23) only $k=1$ contributes. For $m=\sum r_i$, (19) gives $c_1(m)=(-1)^{m+1}$. The product of mass terms contributes $(-1)^m$, and the prefactor is $-1/s$. Each logarithm in (22) has coefficient **plus one** on $\log t$. The elementary symmetric polynomial therefore contributes $n$. The result as printed is $+n G_0$.
+- In (52) the factor is $-n(-\log p^2)^L$ times the closed period. This gives $-nG_0$ in the same variable.
+- The real positive integral requires $(-1)^n n G_0$ by C1455 §5. Already at $t=-1/R$ the leading coefficient follows from positivity and the chamber volume. Thus (18) fails this check for odd $n$ and (52) for even $n$ if read literally in the (7), (36) normalization. The two-edge elementary integral and the three-edge positive asymptotic test opposite parities. An initial delegated extraction put a parity factor in both printed coefficients. The direct page check corrects it. Recheck against any later version before citing a discrepancy. This affects attribution of a sign only. The extra log and the closed nature of its coefficient have precedent.
+
+### Extension theory
+
+4. [Hardouin, Unipotent radicals of Tannakian Galois groups in positive characteristic](https://www.math.univ-toulouse.fr/~hardouin/compunipsmf.pdf). **Partial**, author's 16-page web PDF, version unpinned, title, web text around Theorem 2 on p. 3 and bibliography [9] on p. 16. No local bytes, cache key or hash for this web-only excerpt. The characteristic-zero discussion points to the next source. The extra hypotheses of Theorem 2 here need not be imposed.
+5. [Hardouin, Hypertranscendance et groupes de Galois aux différences](https://arxiv.org/abs/math/0609646v2). **Partial**, cached `arXiv:math/0609646` v2, SHA-256 `2335137ada45e844c30458ba35d933db25b836a806e0dc0ba6eadfbdd7ed90a9`. §2 opening and Theorem 2.1, Corollary 2.2, printed pp. 6–7. Checked the theorem statements on PDF page 8. Theorem 2.1 already describes the unipotent radical by the smallest subobject whose removal splits the extension of the unit by a semisimple object. For a nonsplit extension by a simple representation this gives the entire translation space. The application still requires a proof of nonsplitting and identification of the actual sunset representation. This abstract theorem by itself concerns algebraic groups, without a finite-index conclusion on integral loop images.
+
+## Search record
+
+Web search on 12 December, separate medium-result queries. Counts below are parsed hit blocks, including duplicates, page fragments and mirrors. Discovery only. The initial title and URL previews covered up to four hits per query. For queries 1–4 I expanded up to seven title and URL previews, for 5 up to six including snippet prefixes, and for 7–8 four URL and snippet prefixes. I looked for an explicit uncut fixed-mass equation, translation or independence theorem, or a general extension theorem. The only new primary promotion from the previews was the Hardouin trail via query 5. The three physics checks were targeted from C1455. Other previews are abstract/metadata only at most. No inference from remaining hits or from version dates of search snippets.
+
+1. 20 hits for `banana Feynman integrals "differential Galois" algebraic independence maximal cut sunrise inhomogeneous`
+2. 28 hits for `sunset Feynman integrals algebraic independence nonlinear differential equation periods banana monodromy Vanhove`
+3. 28 hits for `inhomogeneous linear differential equation unipotent radical algebraic independence Bertrand Hardouin irreducible module`
+4. 20 hits for `"banana" "inhomogeneous" Picard Fuchs all loop unequal masses extension Feynman Vanhove 2026`
+5. 21 hits for `"extensions" differential Galois groups "unipotent radical" semisimple Hardouin Bertrand algebraic independence integrals antiderivatives`
+6. 13 hits for `"banana" integrals differential equations "algebraic independence" monodromy differential Galois periods Pögel Weinzierl`
+7. 18 hits for `"banana" "inhomogeneous term" unequal masses dimension two banana Feynman Picard Fuchs polynomial mass logarithms sunrises all orders`
+8. 18 hits for `"sunset" "source term" polynomial unequal masses Picard Fuchs 2026 logarithms arbitrary loop banana integrals Vanhove`
+
+The next audit should target the stabilizer theorem and compare an explicit forcing calculation against earlier single-variable methods. The present comparison does not settle priority for those questions.
