@@ -17,10 +17,12 @@ with `update`, then run `check` and inspect the rendered pages. The update
 copies only the existing public output names. For a page-count change,
 adjust the output inventory and the corresponding README sequence together.
 
-For a read-only check of the printed argument labels, run
+For a read-only check of the cover byline and printed argument labels, run
 `uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py`
 from the repository root. Append one or more PDF paths to limit the check.
-The report counts headed panels, not caption labels. It checks for a label
+The cover check verifies the author and month/year line, its left margin,
+colour, size and regular monospace style. Check the actual date visually.
+The report counts headed panels, excluding caption labels. It checks for a label
 on each page and looks for the seven approved labels beside STIX headings
 on the two- and four-column grids. It flags unexpected sizes, ink, baselines,
 gaps and right edges. Custom layouts need a visual review. PDF geometry

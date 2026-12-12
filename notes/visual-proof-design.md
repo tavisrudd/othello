@@ -268,6 +268,14 @@ uses widths 46.6% and 50%, centered vertically with open space above and
 below. Keep the motif and caption together. Avoid decorative panels and
 invented series numbers. Preserve the manuscript's status and attribution.
 
+Follow the `sunset-monodromy` cover. Set the story title first, then a short
+description of the guide, then the formal paper title. Leave 9–11 pt before
+the single left-aligned byline, in regular 9 pt IBM Plex Mono, cobalt
+`#254C87`. Use the guide's month in full and a four-digit year, for example
+`Tavis Rudd / December 2026`. Keep the author line free of possessives,
+manuscript labels and release status. Put any necessary status in the
+description. Give historical dates their own caption, with a source.
+
 ### Interior plate
 
 1. Set `VISUAL PROOF / 01 / SUBJECT` or `VISUAL GUIDE / 01 / SUBJECT`

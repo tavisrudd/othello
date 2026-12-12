@@ -1,6 +1,7 @@
 """Read-only typography audit for White Atlas PDFs, run from the repository root."""
 from collections import Counter
 from pathlib import Path
+import re
 import sys
 
 import pymupdf
@@ -27,6 +28,23 @@ def audit(path, counts, issues):
             if page.number == 0:
                 if not labels:
                     issues.append(f"{prefix} check cover")
+                names = [s for s in spans if "Tavis" in s["text"]]
+                if len(names) != 1:
+                    issues.append(f"{prefix} expected one author line")
+                    continue
+                x, y = names[0]["origin"]
+                byline = sorted((s for s in spans if abs(s["origin"][1] - y) < 1
+                                 and s["origin"][0] < page.rect.width / 2),
+                                key=lambda s: s["origin"][0])
+                line = " ".join(" ".join(s["text"] for s in byline).split())
+                if not re.fullmatch(r"Tavis Rudd / (January|February|March|April|May|June|July|"
+                                    r"August|September|October|November|December) [0-9]{4}", line):
+                    issues.append(f"{prefix} byline: {line}")
+                if abs(x - page.rect.width * 15 / 297) > 1 or any(
+                        abs(s["size"] - 9) > .18 or s["color"] != 0x254C87
+                        or "mono" not in s["font"].lower()
+                        or re.search("italic|bold", s["font"], re.I) for s in byline):
+                    issues.append(f"{prefix} byline typography")
                 continue
             # Header fragments split around punctuation, maths and small caps.
             # Use the two-column grid, or four columns on a subdivided row.
