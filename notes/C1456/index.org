@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1456
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Private C1455 continuation. Test simplicity on finite covers, the unique maximal threshold and the semistable limit at infinity. No change to any release.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a2699d-2c14-7537-8c7a-5c3d70169e35
+:ADDED: [2026-12-12 Sat 02:37]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 02:37]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1456 — Determine the sunset monodromy group and Hodge numbers at fixed positive masses
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2699d-2c14-7537-8c7a-5c3c29f0e388
+:ADDED: [2026-12-12 Sat 02:37]
+:END:
+
+Determine the sunset monodromy group and Hodge numbers at fixed positive masses
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2699d-2c14-7537-8c7a-5c3b15b4bb27
+:ADDED: [2026-12-12 Sat 02:37]
+:END:
+
+Work under notes/C1456/ only. Use C1455 projective comparison and infinity calculation. Require a proof or exact obstruction for all positive masses, separate Zariski density from arithmetic index, check fixed-ray Hodge ranks against the cited multivariable counts and obtain independent proof review. Private, no export.
+
+* TODO Determine the sunset monodromy group and Hodge numbers at fixed positive masses
+:PROPERTIES:
+:ID: org:01a2699d-2c14-7537-8c7a-5c3a0d02083f
+:ADDED: [2026-12-12 Sat 02:37]
+:END:
+
+1. Pull back the holomorphic line to finite covers and test if it forces strong irreducibility. At the unique largest signed square use the local vanishing cycle and compute the connected algebraic group.
+2. At infinity finish resolving the pencil with both factors. Check projectivity, ordinary crossings, Tate strata and the filtration on the distinguished summand. Derive the fixed-mass Hodge numbers or locate the missing input. Include special and repeated masses.
