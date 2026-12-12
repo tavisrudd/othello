@@ -4,7 +4,7 @@
 
 ## 1. Cost model and results
 
-Inputs are positive integer numerators $b_i$, total $B=\sum_i b_i$, normalized weights $w_i=b_i/B$, prefix index $M\ge1$ and, for a gradient, integer loss coefficients $\ell_0,\ldots,\ell_M$ with common positive divisor in the formula $\mathcal L=\sum_j\ell_j m_j/E$ ($E$ is the supplied denominator). Let $L$ be the least common multiple of the numerators of the **reduced** weights, and put
+Inputs are positive integer numerators $b_i$, total $B=\sum_i b_i$, normalized weights $w_i=b_i/B$, prefix index $M\ge1$ and, for a gradient, integer loss coefficients $\ell_0,\ldots,\ell_M$ with common positive denominator in the formula $\mathcal L=\sum_j\ell_j m_j/E$ ($E$ is the supplied denominator). Let $L$ be the least common multiple of the numerators of the **reduced** weights, and put
 \[
  h=\log_2(2+E+\sum|\ell_j|),\qquad
  s_H=1+\log_2(2M)+M\log_2 B,\qquad
@@ -16,6 +16,8 @@ Use $h=O(1)$ when computing only moments. A prefix includes index zero. All-zero
 |---|---:|---:|
 | $m_j=\mathbb E H^j$ or prefix and gradient of a rational linear loss | $\widetilde O(n+M)$ | $\widetilde O((n+M)(s_H+h))$ |
 | $m_j=\mathbb E T^{2j}$ or prefix and gradient of a rational linear loss | $\widetilde O(n+M)$ | $\widetilde O((n+M)(s_T+h))$ |
+
+Explicitly $T=\sum x_i^3/\sqrt{w_i}$ for $x$ uniform on the unit sphere perpendicular to $(\sqrt{w_i})_i$. The arithmetic column counts ring operations on the moment and reverse maps. Modulus selection, integer preprocessing, gcds and exact reconstruction are charged in the bit column.
 
 The gradient is for a specified algebraic extension with the normalization held fixed. On the simplex it represents all directional derivatives with $\sum\delta_i=0$. For positive unconstrained inputs $b$ the chain rule is $(g-\mathbf1(w^t g))/B$ for the weight gradient $g$. This only requires writing a common denominator and a dot product, covered by the bounds. A derivative of a discrete rescaling factor such as an LCM is never used.
 
@@ -50,7 +52,7 @@ These are the derivatives by $dF=F\,d\log F$. Use a reversed convolution and mul
 \]
 The strict second inequality gives unique centered lifts even with mixed signs. The smaller forward bound can fail for derivatives. In `phasor/` a fourth power at $b_1=2$ has value $16$ and derivative $32$. Modulo $27$ the derivative lifts to $5$. This is a fixed-total derivative before the simplex correction.
 
-**Output cost.** At $b=(1,B-1)$ with prime $B>2M$, $A_j\equiv\binom{2j}{j}\pmod B$ by Vandermonde, hence the reduced denominator is $B^{2j}$. This gives $\Omega(M^2\log B)$ bits just for the prefix in the worst case. The bit bound is tight up to logarithmic factors on this family. A small positive relative input change bounded by $\eta<1$ changes each phasor moment by a factor between $(1-\eta)^{2j}$ and $(1+\eta)^{2j}$ by positivity and homogeneity. That bound does not certify a floating implementation using logarithms and exponentials.
+**Output cost.** At $b=(1,B-1)$ with prime $B>2M$, $A_j\equiv\binom{2j}{j}\pmod B$ by Vandermonde, hence the reduced denominator is $B^{2j}$. This gives $\Omega(M^2\log B)$ bits just for the prefix in the worst case. The bit bound is tight up to logarithmic factors on this family. A relative perturbation of the normalized weights themselves bounded in absolute value by $\eta<1$ changes each phasor moment by a factor between $(1-\eta)^{2j}$ and $(1+\eta)^{2j}$ by positivity and homogeneity. That bound does not certify a floating implementation using logarithms and exponentials.
 
 ## 3. Remove the radial factor before modular reduction
 
@@ -60,7 +62,7 @@ Let
  D_j=\prod_{v=0}^{3j-1}(n-1+2v),\qquad Z_j=D_j m_j .
 \]
 Here $m_j=\mathbb E T^{2j}$. Let $C=\sum_i\sqrt{y_i}\,G_i^3$ for independent standard normals $G_i$. Orthogonal decomposition as in C1445 gives
-$C=U^3+3UR^2+R^3T$, with independent standard normal $U$, chi-square $R^2$ of $n-1$ degrees of freedom and sphere variable $T$. Let $P_m(y)=\mathbb E C^{2m}$, a homogeneous integer polynomial of degree $m$ by independence and parity. Put $k=m-j$. Direct expansion gives
+$C=G^3+3GR^2+R^3T$, with independent standard normal $G$, chi-square $R^2$ of $n-1$ degrees of freedom and sphere variable $T$. Let $P_m(y)=\mathbb E C^{2m}$, a homogeneous integer polynomial of degree $m$ by independence and parity. Put $k=m-j$. Direct expansion gives
 \[
  P_m(y)=\sum_{j=0}^m H_{mj}Z_j,\qquad
  H_{mj}=\binom{2m}{2j}\sum_{l=0}^{2k}\binom{2k}{l}3^l
@@ -70,7 +72,7 @@ Use $(-1)!!=1$. The radial expectation contained a factor $D_j$ in **every** ter
 \[
  U_j=L^j Z_j\in\mathbb Z,\qquad m_j=\frac{U_j}{L^j D_j}.
 \]
-Hereafter $U_j$ denotes this integer, distinct from the Gaussian $U$. The scaled triangular entries are $L^{m-j}H_{mj}$ and the raw inputs are $P_m(x)$. This is also a direct slower oracle. Entry construction by the displayed sum takes $O(M^3)$ arithmetic operations with factorials, pairings and consecutive products precomputed or updated. Intermediate sizes have the bounds below.
+The scaled triangular entries are $L^{m-j}H_{mj}$ and the raw inputs are $P_m(x)$. This is also a direct slower oracle. Entry construction by the displayed sum takes $O(M^3)$ arithmetic operations with factorials, pairings and consecutive products precomputed or updated. Intermediate sizes have the bounds below.
 
 **Coefficient sizes.** Use the coefficient one-norm and
 \[
@@ -98,7 +100,7 @@ Use $A(u)=\sum_j (6j-1)!!\,u^j/(216^j(2j)!)$, and let $I$ be the coefficient lis
  \left[\mathcal B_e^{-1}\left(
  \frac{\mathcal B_d(R)}{\mathcal B_d(I)}\right)\right]_j .\quad} \tag{1}
 \]
-The formula is a linear transformation from $R$ for fixed $L,n$. To see it even before imposing weight normalization, the triangular columns of §3 in exponential-series coordinates are
+**Polynomial extension lemma.** For fixed $L,n$ formula (1) gives the scaled triangular solution as a polynomial in arbitrary inputs $x_i$. Its dependence on the raw list $R$ is linear. To see it even before imposing weight normalization, the triangular columns of §3 in exponential-series coordinates are
 \[
  \sum_{m\ge j} H_{mj}\frac{v^m}{216^m(2m)!}
  =\frac{v^j}{216^j(2j)!}
@@ -120,7 +122,7 @@ The exponent may be overestimated within a constant factor in bit length or chos
  [y^{2j}]v(y)^{-(n-1)/2}v'(y).
 \]
 Here $I_j^{\rm list}$ denotes the $j$th entry of $I$, not a separate column. Compute $v$ through degree $2M+1$. Newton, square root and the logarithm and exponential for the signed half-power require only units at the constant term and integer divisors covered by the prime bound.
-3. For each factorial conversion clear its unit denominator. A split after $h$ coefficients gives numerator $N=N_1 Q_2+z^h N_2$, with $Q_2=\prod_{i=h}^M(1+d_i z)$ for the first conversion. The left block uses shifts $1,\ldots,h-1$ and the right one $h+1,\ldots,M$. Invert by $N_1=N/Q_2\bmod z^h$ and subtraction. Recurse on the balanced halves in either direction. Use the same rule for $e$. No differences of the shifts occur as divisors. Divide by $\mathcal B_d(I)$, whose constant is one, and restore the integer factors in (1).
+3. For each factorial conversion clear its unit denominator. A split after $h$ coefficients gives numerator $N=N_1 Q_2+z^h N_2$, with $Q_2=\prod_{i=h}^M(1+d_i z)$ for the first conversion. The left block uses shifts $1,\ldots,h-1$ and the right one $h+1,\ldots,M$. Invert by $N_1=N/Q_2\bmod z^h$ and subtraction. Dividing the difference by $z^h$ just removes $h$ zero coefficients. Recurse on the balanced halves in either direction. Use the same rule for $e$. No differences of the shifts occur as divisors. Divide by $\mathcal B_d(I)$, whose constant is one, and restore the integer factors in (1).
 4. Lift $U_j$ to integers and return $U_j/(D_j L^j)$, reducing by a gcd if desired. The estimate in §3 proves the unique lift. In particular $p$ can divide $L$, $B$, or some $D_j$. A modular method dividing by any of them would have required additional restrictions.
 
 **Adjoint.** Form the loss numerator
@@ -138,6 +140,13 @@ All ring precisions are $O(s_T+h)$ bits. Computing reduced numerators and their 
 
 ## 5. The sphere denominator can cost this much
 
-Every pure power $y_i^j$ in the top part of $Z_j$ has coefficient $(6j-1)!!$. Choose $n-1$ distinct primes $p_i>\max(n,6M)$ as the first $n-1$ input numerators. Choose the last integer $b_n\in[1,n]$ so that none of the primes divides the total $B$. This is possible because each excludes at most one candidate. Then $y_i=B/p_i$ has valuation $-1$ at $p_i$, and all other $y$'s have nonnegative valuation there. For $j\le M$ the pure power is the only term of valuation $-j$ in $Z_j$, with unit coefficient. Division by $D_j$ can only increase the denominator valuation. Thus the reduced denominator of $m_j$ is divisible by $(\prod_{i<n}p_i)^j$.
+Every pure power $y_i^j$ in the top part of $Z_j$ has coefficient $(6j-1)!!$. Choose $n-1$ distinct primes $p_i>\max(n,6M)$ as the first $n-1$ input numerators. Choose the last integer $b_n\in[1,n]$ so that none of the primes divides the total $B$. This is possible because each excludes at most one candidate. Then $y_i=B/p_i$ has valuation $-1$ at $p_i$, and all other $y$'s have nonnegative valuation there. For $j\le M$ the pure power is the only term of valuation $-j$ in $Z_j$, with unit coefficient. Thus $v_{p_i}(m_j)=-j-v_{p_i}(D_j)$ exactly. Thus the reduced denominator of $m_j$ is divisible by $(\prod_{i<n}p_i)^j$.
 
 Here $L$ lies between $\prod p_i$ and $n\prod p_i$, and $\log(B(n+6M))=O(\log L)$ on this family. The exact prefix alone requires $\Omega(M^2\log L)$ bits. For $M\ge n$ this matches the upper bound up to logarithmic factors. This is a worst-case comparison for exact rational output. There is no claimed lower bound of that size for every input or for rounded answers.
+
+## 6. Checks and Mystery ledger · ej + tt
+
+- The independent calculation in `sphere/` (b8315f2c1) checked seven input vectors through degree ten, 42 moments by four methods and every entry of the reverse linear centering check. The empirical denominator bound follows from the integer triangular proof in §3. The skipped modular inverses in §4 explain why no exclusion of primes dividing $L$ or $D_j$ is required.
+- The independent modular checks in `phasor/` (c2c1debe5) and `scaled/` (c9341681b) use small correctness oracles. The phasor checks include 251 directional comparisons across 83 cases. The scaled sphere checks include 33 positions, 40 losses and 253 coordinates per precision, including $23$ dividing both the scale and radial factors. Their test precisions use oracle information. The production bounds in §§2 and 4 are independent of that information. Replayed all three committed hash manifests and checks locally.
+- A fresh reader verified the algebra and bit bounds including the off-simplex extension. The extra factor $L$ in the signed gradient denominator and the exact valuation in §5 are essential distinctions from simply knowing the moment denominators.
+- Still open. No claim of near-optimal bit cost when $n\gg M$, no timing or floating stability guarantee, and no estimate of the precision needed to infer nearly coincident weights from noisy moments. Common input denominators can be large. Use the separate finite-time bounds for approximation questions.
