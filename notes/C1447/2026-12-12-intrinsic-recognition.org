@@ -347,9 +347,132 @@ supports, without enumerating all rectangles.
   then fills the ambient lines. The identical q in the list size and
   the number of points over one direction comes from saturation at
   both endpoints, independent of field coordinates.
-- Open. Does testing matched pairs suffice in the larger family for
+- Initially open, settled below. Does testing matched pairs suffice in the larger family for
   q greater than two? Endpoint agreement still follows, but arbitrary
   choices of two levels at a third test fibre need justification.
   Can any of the remaining support or rectangle conditions be derived
   from the other tests? No such implication is claimed. A dedicated
   priority and primary-source audit is needed before a public revision.
+
+* The sharp matched-pair threshold for arbitrary affine designs
+
+Under steps 1 and 2, or in the arbitrary-design formulation above,
+impose step 3 only for \(P\,D\,Q\). The restricted test suffices in
+every odd characteristic. It fails in every even characteristic.
+Both assertions hold for each adjacency rule and all \(d=2n\ge6\).
+The released threshold \(q>2\) assumes ordinary affine spaces. There
+is no contradiction.
+
+** Positive result
+
+All the residue arguments still hold. Over each adjacent pair every P
+has a matched Q. Thus the singular lines are full and every endpoint
+agreement class used in the direction argument has size q. In particular
+the support is symplectic, with no parity restriction.
+
+In any fibre t, all totally isotropic label lines are still closed.
+Take such a line L in the labels of t. Choose two distinct x,y on L,
+both different from t, even when t lies on L. Prescribe arbitrary
+levels for x,y in the t fibre. In the x fibre the required level
+at t can be imposed together with any level at y. In the y fibre
+impose the required level at t together with the matching level at x.
+Both intersections have size w. Thus the prescribed levels occur for
+matched endpoints. For each z on L the survivors above z force the
+z level on the whole intersection inside the t fibre. Two independent
+levels therefore determine the entire list, and all \(q^2\) lists occur.
+In particular, agreement on two labels implies agreement on their
+entire totally isotropic line.
+
+Now work in one fibre x. For distinct P,Q let I be the M labels on
+which they agree. If they agree at x, the partition of the diagonal
+level into the directions from the residue argument shows that I is
+a hyperplane \(L^\perp\). If they disagree at x, then I contains at
+most one point on each projective line through x by the preceding
+closure. There are exactly M such lines, so it contains one on each.
+
+Split \(x^\perp=kx\oplus W\) with W symplectic of dimension \(d-2\).
+The set I is the projectivized graph of a homogeneous scalar function
+\(g:W\to k\), with \(g(0)=0\). Indeed each nonzero v in W has a
+unique correction \(v+g(v)x\) representing a member of I. For
+independent perpendicular v,w their corrected representatives are
+perpendicular. Their sum therefore belongs to the same graph. This
+gives orthogonal additivity, also for dependent pairs by homogeneity.
+For odd q the scalar lemma in §4 of the release makes g linear.
+For completeness, decompose W into hyperbolic planes. On any one
+plane compare a pair u,v with a pair on another plane having opposite
+symplectic product. The defect on the first pair is the negative
+of the defect on the other by orthogonal additivity on the sums.
+It therefore depends only on the product. Replacing both u and v
+by their negatives preserves the product and negates the defect.
+Thus each plane has zero defect in odd characteristic, and additivity
+across the planes proves linearity.
+
+Consequently every agreement set is a hyperplane. In particular if
+two lists agree on two independent labels they agree on the whole
+label line. All label lines are closed. The ideal-point completion
+above recovers ordinary affine spaces, and the matched-pair refinement
+of the released theorem applies since odd q is greater than two.
+
+** Counterexample in all even characteristics
+
+Let Q be a quadratic form on V with polar form \(\omega\), and put
+\(r=\sqrt Q\). Its defect on u,v is \(\sqrt{\omega(u,v)}\).
+Choose a nonzero representative x of each residue. In the x fibre
+take all functions on \(x^\perp\) of the form
+\[
+ h=\ell+c r,\qquad c\in k,\quad\ell\in(x^\perp)^*,
+ \qquad \ell(x)=c^2+c r(x).
+\]
+Thus \(h(x)=c^2\). For each c there are \(q^{d-2}\) linear forms,
+and the coefficient is recovered from the value at x. Scaling x by
+a multiplies h by a under the natural identification, since
+\((ah)(ax)=a^2h(x)\). Match equal evaluations
+\(h_x(y)=h_y(x)\) on orthogonal pairs.
+
+Here are the design checks. The labels over x index evaluations at all
+projective points of \(x^\perp\). At x, prescribing the level determines
+c by bijectivity of squaring. At any other point there is one free
+linear evaluation for each c. This gives level size u. Two independent
+labels with x in their span determine the value at x by linear
+interpolation on their totally isotropic span, since x is radical.
+This determines c and one more evaluation, giving w choices. Otherwise
+for each c they impose two further linear constraints, giving
+\(q q^{d-4}=w\) choices. Thus these are affine designs of exactly
+the required parameters. They need not be ordinary affine spaces.
+
+Fix distinct perpendicular x,y, \(L=\langle x,y\rangle\), \(T=L^\perp\).
+Every common test function over a nonzero t in T is linear on L.
+It follows that survivors over \(z=\alpha x+\beta y\ne0\) are exactly
+the functions satisfying
+\[
+ h_z|_T=(\alpha h_x+\beta h_y)|_T.
+\]
+Every t occurs. These are all possible residue points by taking the
+second perpendicular on the support. Since \(T/L\) has nonzero form
+rank \(d-4\), the coefficient of r on the right is uniquely determined
+by its defect. Calling it \(c_z=\alpha c_x+\beta c_y\), the prescribed
+value at z is
+\[
+ c_z^2+\alpha\beta\big(h_x(y)+h_y(x)\big).
+\]
+It must equal \(c_z^2\). If it does, subtract \(c_zr\) and extend the
+linear remainder from T to \(z^\perp\), in exactly q ways. Otherwise
+there is no extension. Matched endpoints therefore give \(q(q+1)\)
+and unmatched endpoints over the same residues give exactly \(2q\).
+The failure is intrinsic by recovery of D and the partition. In fact
+there is no pair-function presentation at all, by height independence
+in the released Proposition 1.4. For even \(q>2\) the example cannot
+be realized with all fibres ordinary and symplectic support, by the
+released matched-pair theorem.
+
+** Mystery ledger update
+
+The parity obstruction in the larger family is settled. The value
+\(h(x)=c^2\) compensates for the square-root defect under arbitrary
+rescaling and addition of matched lifts. This is what the binary
+example conceals when squaring is the identity. In the agreement-set
+argument the only possible extra term is \(c\sqrt Q\) by the same
+scalar lemma. Whether these local terms classify all even-field
+matched-only gluings remains open. The rank-free rectangle variant
+and this section are private follow-up results beyond the first
+referee's scope. No additional priority claim.
