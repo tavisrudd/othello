@@ -728,16 +728,14 @@ For the regular matching design the theorem forces every canonical
 one-factorization line, and at that point the field boundary is classical
 rather than new: Nagy's theorem that the Ree unital \(R(3)\) embeds in
 \(\operatorname{PG}(2,K)\) exactly when the field of eight elements is a
-subfield of \(K\), uniquely and inside a subplane of order eight, applies
-directly. The internal combinatorics were recomputed independently and agree:
-the regular matching design has exactly 28 one-factorizations, each block lies
-in four of them, and each pair shares exactly one block, a
-\(2\)-\((28,4,1)\) design, while the nonhyperoval class has a single
-one-factorization. What would be publishable is the automatic completion from
-secant concurrences to the Ree-unital line structure, not the field boundary
-itself; whether every rank-three realization of the regular design forces those
-collinearities is open, and the literature-priority verdict on this material is
-explicitly bounded and provisional.
+subfield of \(K\), with uniqueness up to relabelling and projectivity,
+applies directly. For the qualification on ambient automorphisms see
+`C1015/2026-12-12-ambient-extension.md`. The finite even pencil precedent
+is recorded in `C1015/2026-12-12-pencil-comparison.md`. The stronger
+research direction is now the reconstruction of a regular hyperoval from
+either full deletion for every \(q=2^d\ge8\). Two reciprocal additive
+parametrizations force the field embedding and the labelled coordinates.
+See `C1015/2026-12-12-two-charts.md` for the proof and evidence boundary.
 
 ## *Golden descent and operator realizations of the Clebsch cubic*
 
@@ -4936,16 +4934,11 @@ statements.
   transversals in a pencil, by an interpolation identity plus a three-line Hesse
   tripod that replaces an earlier 396-class census. For the regular design this
   forces the canonical one-factorization lines and hands the field boundary to
-  Nagy's Ree-unital embedding theorem; the publishable part would be the
-  automatic completion to the unital line structure, and the priority verdict
-  there is bounded and provisional. The live frontier is the nine-point gain
-  balance: the missing tenth carrier exists exactly when the thirty-six edge
-  gains are balanced, and twenty-eight fixed-base triangle products are a
-  complete frame-free test, so a single triangle with nonunit holonomy would be a
-  projectively intrinsic counterexample needing no coordinate normalization.
-  Either that balance is forced by the prescribed matching concurrences, or such
-  a triangle exists; neither is settled. No manuscript edit has been made, and
-  the integration decision is deferred behind that attempt.
+  Nagy's Ree-unital embedding theorem, subject to the separate ambient
+  qualification above. The full regular nine-point designs force the tenth
+  point. One near-factorization alone can fail to do so. The all-order
+  reconstruction argument in `C1015/2026-12-12-two-charts.md` supersedes
+  the earlier open question. Its priority remains under review.
 - ***Golden descent and operator realizations of the Clebsch cubic:*** two
   recognition theorems are proved and machine-checked but not yet in the
   manuscript — the golden conference switching class is characterized by nonzero

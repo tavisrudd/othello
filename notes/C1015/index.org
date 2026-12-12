@@ -21,7 +21,9 @@
 
 Legacy queue status at cutover: =[IN PROGRESS; UNIVERSAL K10 PENCIL THEOREM AND THREE-HESSE-LINE HUMAN PROOF LANDED; NINE-POINT GAIN BALANCE OPEN; NO MANUSCRIPT OR ERGODIS SOURCE EDITS]=
 
-star interpolation plus parity-pencil closure classifies all 396 one-factorizations, and for the regular class this forces all 28 Ree lines and Nagy's exact `F_8` boundary; the next mathematical gate is whether nine-point matching concurrence forces balanced edge gain → `notes/2026-08-30-c1015-match9-global-obstruction.md`.
+December follow-up. The [[file:2026-12-12-pencil-referee.md][pencil review]] led to a shorter argument. The [[file:2026-12-12-pencil-comparison.md][comparison]] retires the order-ten standalone priority proposal. See the [[file:2026-12-12-ambient-extension.md][ambient-field qualification]] before using admissibility. The earlier [[file:../2026-08-30-c1015-match9-global-obstruction.md][report]] records the change.
+
+The [[file:2026-12-12-two-charts.md][reciprocal-chart proof]] recovers both regular deletions for every binary order at least eight. A single nine-point schedule need not extend. See the [[file:2026-12-12-triangular-completion.md][order-eight certificate route]] and the [[file:2026-12-12-two-charts-comparison.md][bounded comparison]]. Next compare the sparse hypotheses with geometric embedding results, then settle the intended reader and scope with Tavis. This is a new candidate on the original deletion question, separate from the retired priority claim.
 
 - Lane handoff: [[file:../handoffs/2026-07-17-c210.md][2026-07-17-c210.md]]
 - Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]

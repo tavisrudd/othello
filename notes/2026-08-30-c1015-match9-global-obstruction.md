@@ -6,8 +6,10 @@
 transversal one-factorization of (K_{10}) is a pencil, over every field.
 For the regular matching design this forces every canonical
 one-factorization line, after which Nagy's theorem gives the exact field
-boundary. The nine-point extension and broader literature-priority audit remain open;
-the geometric closest-seed and graph-shadow bounded sweeps are closed. No
+boundary. The two regular nine-point deletions are now covered by the
+all-size proof in `C1015/2026-12-12-two-charts.md`. See the final section for
+the revised publication assessment and the ambient-field qualification.
+At the original reporting date the geometric closest-seed and graph-shadow bounded sweeps are closed. No
 manuscript, summary,
 mirror, formal, release, or Ergodis source edits are authorized.
 
@@ -47,7 +49,8 @@ refining all six-local tests.
 
 Nagy, _Embeddings of Ree unitals in a projective plane over a field_, proves
 that the Ree unital `R(3)` embeds in `PG(2,K)` if and only if `F_8` is a
-subfield of `K`, and then the embedding is unique and contained in an
+subfield of `K`, and then the embedding is unique up to design automorphism
+and ambient projectivity, and contained in an
 order-eight subplane. In the regular-hyperoval model its 63 dual points are
 exactly the 63 perfect-matching centers. Its 28 dual lines are exactly the 28
 one-factorizations of `K_10`, each collecting nine matching centers.
@@ -67,11 +70,8 @@ Thus the first literature-priority question is now the **Ree bridge**:
 > either of its nine-point deletions, force the nine centers in each canonical
 > one-factorization to be collinear?
 
-If yes, Nagy's theorem replaces the entire regular-class coordinate
-classification and adds uniqueness, admissibility, and subplane containment.
-The publishable contribution would be the automatic completion from secant
-concurrences to the Ree-unital line structure, not the already classical `F_8`
-boundary. Nagy's odd-characteristic factor `2` and characteristic-two cubic
+The ten-point implication gives the field and subplane conclusions.
+Admissibility requires the ambient qualification below. Nagy's odd-characteristic factor `2` and characteristic-two cubic
 `v^3+v^2+1` closely parallel the C1003 calculation; checking whether the seven
 blocks are a literal super O'Nan shadow is mandatory before a novelty claim.
 
@@ -829,13 +829,10 @@ for a linear form (\ell_0). On (P=0), the remaining nine intersections
 therefore lie on (\ell_0=0). Conversely, a completion supplies (2) from the
 ten-carrier interpolation theorem.
 
-Thus the nine-point frontier is now exact: it asks whether the prescribed
-matching concurrences force this edge-gain to be balanced. A single triangle
-with nonunit holonomy is a projectively intrinsic obstruction; no coordinate
-normalization or field-specific elimination is needed to state it. Accidental
-incidences require the scheme-theoretic version of the residual statement and
-remain to be checked before promoting the criterion without the faithful-
-realization qualifier.
+The complete regular deletion forces balance, by the reconstruction in
+`C1015/2026-12-12-two-charts.md`. In contrast one near-factorization
+alone can have triangle product $-1$ over the field of nine elements.
+The residual criterion above keeps its expected-incidence hypothesis.
 
 ## Application to the Ree bridge
 
@@ -845,23 +842,29 @@ and the 27 resulting five-factor pencil sets have connected two-point-overlap
 closure. The theorem therefore forces the nine centers of every
 one-factorization to be collinear over **every field**, not only in
 characteristic two. Consequently
-the 63 matching centers automatically acquire all 28 lines of the canonical
-`2-(28,4,1)` incidence design identified with the Ree unital `R(3)`. Nagy's
-embedding theorem now supplies the full conclusion directly: a rank-three
-realization exists only when (K) contains \(\mathbf F_8\), and then it is
-unique, admissible, and contained in an order-eight subplane. In particular,
-odd characteristic is excluded without the seven-equation calculation. The
-new step is precisely the missing implication from matching concurrence alone
-to Nagy's line hypothesis.
+the 63 matching centers acquire the 28 prescribed lines. Each such line
+misses the arc. A center outside its factorization shares an edge with
+a factor on the line, so it cannot lie on the line as well. This reflects
+incidence. Use the external-point and external-line model described above
+for the identification with the Ree unital, rather than its parameters alone.
+Nagy's Theorem 1(i)–(ii) gives the subfield and subplane, with uniqueness
+up to relabelling and projectivity. The regular hyperoval supplies the converse.
+
+The previous unrestricted assertion of ambient admissibility is withdrawn.
+For this embedding the condition is surjectivity of the restriction
+$\operatorname{Aut}(K)\to\operatorname{Aut}(\mathbf F_8)$.
+See `C1015/2026-12-12-ambient-extension.md` for the check against the
+published definition and the imperfect-field obstruction from the comparison.
+This has no effect on the field criterion. Fixed labels instead give three
+projective classes by the coordinate-frame argument of the two-chart note.
 
 The nonhyperoval class has one one-factorization and no Hamilton pair, although
 its full triple-overlap closure is still connected; the second form of the
 theorem would force its nine centers collinear if such a characteristic-two
 realization existed. Its nonexistence remains supplied by the C1003 algebra.
 
-This proves the full ten-point Ree bridge. It does **not** yet prove that an
-arbitrary nine-point deletion realization reconstructs the missing tenth
-carrier line, so the deletion version remains a distinct extension problem.
+The separate two-chart proof reconstructs the tenth point directly for
+both regular deletions and applies to every binary order at least eight.
 
 ## Exact finite certificate
 
@@ -1262,8 +1265,8 @@ Manuscript language such as "new" or "to our knowledge" is not yet authorized.
    one-factorization having one Hamilton pair. A direct rooted classification,
    independent of the 396-class census, identifies the complementary case as
    the affine (AG(2,3)) factorization, which the six-equation Hesse tripod
-   kills. Determine whether a nine-point realization itself reconstructs the
-   missing tenth carrier line.
+   kills. Both regular nine-point deletions now reconstruct the
+   missing carrier by the reciprocal-chart argument.
 3. Determine the actual carrier of the obstruction: seven displayed blocks,
    their vertex/block incidence shadow, or a smaller invariant subdiagram.
 4. Test relabellings and deletions to decide whether the certificate is a
@@ -1439,13 +1442,10 @@ not needed for the order-ten theorem.
   fewer cannot supply three distinct vector-plane constraints and their
   endpoint eliminations. Whether a fundamentally different five-equation
   obstruction exists is not needed and has not been claimed.
-- **Nine-point deletion completion — reduced, still open.** The missing line
-  exists exactly when the 36 edge gains (4) are balanced; 28 fixed-base
-  triangle products are a complete frame-free test. AF+BG then constructs the
-  missing line from the degree-eight star adjoint. The remaining evidence gap
-  is to prove that the prescribed matching concurrences force balance, or to
-  realize one nonunit triangle holonomy as a counterexample. Accidental extra
-  incidences also require the scheme-theoretic cleanup stated above.
+- **Nine-point deletion completion — settled for the full regular designs.**
+  See `C1015/2026-12-12-two-charts.md` for both deletion orbits, a
+  counterexample with one schedule, and the distinction between the two.
+  The general adjoint test retains the incidence hypotheses above.
 - **Odd near-factorization adjoint theorem — settled generalization.** The
   balance-to-completion implication and its AF+BG proof work for every odd
   (n), not only (n=9): a balanced transversal realization of a
@@ -1507,15 +1507,13 @@ not needed for the order-ten theorem.
   bound. The earlier output-sort failure does not reproduce on this grouped
   campaign. No Ergodis source was edited.
 
-## Publication decision after proof
+## Publication decision after the December comparison
 
-The universal (K_{10}) pencil theorem clears the threshold for a short
-standalone representation paper if the literature-priority audit stays clean. Its spine
-would be interpolation, the general odd-half Hamilton-pair theorem, the unique
-zero-Hamilton (K_{10}) residue, and the Hesse obstruction; Ree rigidity would
-be the marquee application.
-It also strengthens the arcs equality paper by replacing the regular
-characteristic-two coordinate classification with automatic Ree completion
-plus Nagy's theorem. The best integration decision should follow the
-nine-point completion attempt and literature-priority audit, but the theorem no longer
-needs an infinite-family extension to justify standalone treatment.
+Retire the standalone order-ten priority proposal. The comparison in
+`C1015/2026-12-12-pencil-comparison.md` records the direct finite even
+precedent and the short field-independent deduction. Preserve the alternative
+proof and the graph results. The new candidate concerns labelled realization
+of punctured regular hyperovals for all binary orders at least eight.
+See `C1015/2026-12-12-two-charts.md` for the proof, including the sparse
+variant, and its companion comparison for the remaining attribution risks.
+The ambient admissibility issue is a separate qualification.
