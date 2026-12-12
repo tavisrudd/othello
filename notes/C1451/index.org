@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1451
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 01:24]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 01:45]
+  Note: Classified target detection, normalized counts on the promised family, exact widths, deficits and finite scalar variation ranks. Private, bounded literature comparison only.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -38,12 +42,18 @@ Packet §§1, 5.1 and 5.4. The fixed-target reductions can proceed immediately. 
 
 Work under =notes/C1451/= only. Produce a theorem table for binary rational inputs with target, output representation, reduction type, promise, membership, hardness and dependency explicit. A restricted family theorem is useful independently. Stop at the strongest justified scope for each row.
 
-* TODO Classify the counting cost of singularities and recurrence width
+* DONE Classify the counting cost of singularities and recurrence width
 :PROPERTIES:
 :ID: org:01a26938-93c3-77d5-a540-d54e7fc72126
 :ADDED: [2026-12-12 Sat 00:47]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 01:45] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 1. Rebuild the tagged SUBSET SUM bijections, including endpoints, repeated labelled inputs, the two padding cases 2T−A = 0 or > 0 after complementation, and bit cost of near equality. Separate the distinct balanced family from quarter-target padding.
 2. Check quotient Hessians and phases at weighted sphere skewness 2/√3 and phasor power 1/4. Prove equivalence on the constructed families, fix the exact normalization extracting integer counts, and distinguish promise membership from unrestricted detection.
 3. Audit the width deficit q₀/2 and factor of two at balanced targets. Require C on the reduction family for width hardness, B for unrestricted phasor membership and D at λ = 1/2 for scalar monodromy hardness. Avoid claims about arbitrary skewness membership or a whole monodromy group. Reproduce finite examples by independent enumeration.
+Result, 12 December 2026. [[file:2026-12-12-fixed-targets.md][Proof and classification table]]. [[file:enumeration/][Independent finite checks]] and [[file:2026-12-12-hardness-audit.md][bounded comparison]]. The elementary skewness argument stays on its cardinality promise. The separate C1452 proof now supplies unconditional membership in the whitened model. C1454 gives the even scalar variation rank. The distinct quarter and balanced constructions survive exponentially small perturbation. No global group, numerical detection or strong NP-hardness claim.

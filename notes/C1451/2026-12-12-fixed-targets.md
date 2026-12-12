@@ -1,6 +1,6 @@
 # C1451 · Hard global invariants, attainable near equal weights
 
-12 December 2026 · Private research. Uses the reductions in the supplied `algorithmic_research_packet` §§1, 5.1 and 5.4, the width and non-cancellation proofs in C1449 and the odd scalar theorem in C1450. New here relative to that packet are distinct quarter-target padding, the near-equal odd family, exact membership of width as a counting function and a single separation statement. No priority claim.
+12 December 2026 · Private research. Uses the reductions in the supplied `algorithmic_research_packet` §§1, 5.1 and 5.4, the width and non-cancellation proofs in C1449 and the odd scalar theorem in C1450. The all-parity and unrestricted extensions now use the separate proofs in C1454 and C1452. New here relative to that packet are distinct quarter-target padding, the near-equal odd family, exact membership of width as a counting function and a single separation statement. No priority claim.
 
 ## 1. Inputs, observables and results
 
@@ -18,15 +18,16 @@ Let $r$ denote the minimum shift span of an eventual nonzero recurrence over $\m
 | Function or decision | Complexity | Restriction already sufficient | Proof input |
 |---|---|---|---|
 | Singular density at the target for $H$ or $X$ | NP-complete | distinct, $n=4m$, $\delta<2^{-n}$ | local calculation below, C1449 for unrestricted membership |
-| Singular density for $T$ | NP-complete on the indicated restriction, NP-hard in general | distinct, $n=4m$, $\delta<2^{-n}$ | local calculation only |
+| Singular density for $T$ | NP-complete | distinct, $n=4m$, $\delta<2^{-n}$ | local calculation for hardness, C1452 §§4, 8 for unrestricted membership |
 | Normalized leading coefficient for each density | #P-complete on the restriction, parsimoniously | same | §2 |
 | $q_0/2=2^{n-1}-r$ for distinct weights | #P-complete, parsimoniously | distinct, even $n$, $\delta<2^{-n}$ | C1449 for width interpretation |
 | $r<2^{n-1}$ | NP-complete | same | C1449 |
 | $r$ itself | in #P, #P-complete under a single query and polynomial-time postprocessing | same | C1449 |
 | Multiplicity of $-1$ in scalar local monodromy at $s=1/2$ | #P-complete, parsimoniously, on odd $n$ | distinct, $n=4m+1$, $\delta<4/(3n)$ | C1450 |
-| Nonidentity of the same local monodromy | NP-complete on odd $n$ | same | C1450 |
+| Rank of local variation $M_{1/2}-I$ | #P-complete, parsimoniously | distinct, $n=4m$, $\delta<2^{-n}$ | C1450, C1454 |
+| Nonidentity of the same local monodromy | NP-complete | same | C1450, C1454 |
 
-The first three rows also hold on the odd restriction of the last two. All restricted domains are polynomial-time recognizable. One may extend each restricted function by zero on malformed inputs. No hardness of a global monodromy group or noisy numerical measurement follows. The recurrence and Cauchy equations are specified only by the weights. The size of an expanded equation plays no role in the reductions.
+The first three and last two rows also hold on the indicated odd restriction. All restricted domains are polynomial-time recognizable. One may extend each restricted function by zero on malformed inputs. No hardness of a global monodromy group or noisy numerical measurement follows. The recurrence and Cauchy equations are specified only by the weights. The size of an expanded equation plays no role in the reductions.
 
 ## 2. The leading coefficient is an integer count after normalization
 
@@ -52,7 +53,7 @@ For $T$ the Lagrange equation after division by $3\sqrt{w_i}$ is $u_i^2=T u_i+1$
 
 The coefficient formula now follows from the ordinary nondegenerate stationary phase formula, or directly from the Morse normal form. In quadratic coordinates the density at the origin picks up $1/\sqrt{|\det B|}$. The Fourier transform of the cutoff amplitude is integrable with all polynomial moments. Completing the square against it and using the one-dimensional Fresnel integral in each coordinate gives the stated constant and an error smaller by a factor $t^{-1}$. Away from the finitely many relevant points, integration by parts in a direction differentiating the phase gives rapid decay. If $N=0$, compactness and submersion charts give smooth density near the target. If $N>0$, every contribution has the same phase, so rapid decay is impossible even with an arbitrarily small cutoff. This proves the equivalence for all three densities on the stated restrictions.
 
-The exact integer output is $C_Y$ divided by the entire known nonzero factor multiplying $N$. It is defined as that count, with no encoding of transcendental numbers or rounding convention required. In unrestricted instances different sizes may cancel at this order. C1449 §§3–6 rule out cancellation to all orders for the phasor frequencies, so exact positive-target detection for $H,X$ has subset certificates even without proximity or distinctness.
+The exact integer output is $C_Y$ divided by the entire known nonzero factor multiplying $N$. It is defined as that count, with no encoding of transcendental numbers or rounding convention required. In unrestricted instances different sizes may cancel at this order. C1449 §§3–6 rule out cancellation to all orders for the phasor frequencies, so exact positive-target detection for $H,X$ has subset certificates even without proximity or distinctness. The independent Airy argument of C1452 §§4, 8 gives the corresponding certificate for $T$. For clarity, C1451's elementary local calculation on its own proves the skewness equivalence only under a size restriction.
 
 ## 3. A counting source and the tags
 
@@ -84,7 +85,7 @@ Any size-$m$ subset using a pad falls short since $\min D_l>S$. The tags give ex
 
 After division by the total, the relative deviations $nw_i-1$ differ by at most $4C/B$ from $1/(4m)$ for tags and $-1/(4m+2)$ for pads. Indeed their numerators before normalization differ from the corresponding limiting ones by at most $C$ in the raw weights, and the denominator after scaling by $4mB$ differs from one by $U/(mB)$. The strict slack is $4/(3n)-1/(4m)=(4m-3)/(12mn)>1/(25n^2)\ge4C/B$, giving the required $\delta<4/(3n)$. Taking $B$ still larger gives any prescribed positive additive tolerance above the bound $1/(4m)$. For arbitrary subset size the minimum of $|n/(4k)-1|$ over integers $1\le k\le n$ is $1/(4m)$ for $n=4m+1$, by testing the two nearest integers $m,m+1$. Thus this is also the sharp infimum for **any** quarter witness. At equality the maximizing entries must all agree for a size-$m$ witness. For $m=1$ equality can occur with distinct weights.
 
-For these odd, distinct instances C1450 identifies the count at the fixed point $1/2$ with the entire multiplicity of $-1$ in the minimal scalar equation. For arbitrary positive weights and odd $n$, guessing the occupation counts in fixed-length binary blocks without duplicate encodings shows membership in #P. The eigenvalues are then all $\pm1$ and the local action is semisimple, proving the decision statement as well.
+For these odd, distinct instances C1450 identifies the count at the fixed point $1/2$ with the entire multiplicity of $-1$ in the minimal scalar equation. For arbitrary positive weights and odd $n$, guessing the occupation counts in fixed-length binary blocks without duplicate encodings shows membership in #P. The eigenvalues are then all $\pm1$ and the local action is semisimple, proving the odd decision statement as well. By C1454 the rank of variation in the even case is exactly the same occupation count, now the number of unipotent blocks of size two. Thus both exact rank and nonidentity have the same simple membership tests across all sizes. The even distinct construction gives parsimonious hardness arbitrarily near uniform weights. These are local invariants of the minimal scalar equation.
 
 ## 5. A balanced split and the complexity of width
 
@@ -93,6 +94,8 @@ Complement the source target first if necessary to arrange $2T_0\ge A$. For the 
 For a parsimonious reduction **to the deficit**, before tagging append one extra source entry $A+1$ and increase the original target by $A+1$. It must be selected. With the updated values, $2T_0-A>0$ automatically, even at either original endpoint. Tag this new list. Append two distinct entries $V,V+c$ with $V>S$. The half total is $U+V$. Exactly one large entry is selected. Selecting $V$ asks for $U$ and selecting $V+c$ asks for $S-U$. All balanced subsets have exactly half the cardinality by the one-per-pair condition and complementation. They total $2N_0$. All entries are distinct. Adding a common integer larger than the residual total forces half cardinality and preserves the solutions. As before one may take the common offset large enough for $\delta<2^{-n}$ with polynomial bit length.
 
 By C1449 the deficit $2^{n-1}-r=q_0/2$ on distinct weights therefore counts the original witnesses exactly. It is in #P by fixing the first sign positive and guessing the remaining signs. Positivity of the deficit is NP-complete. More generally for repeated lengths $r$ itself is a #P function by guessing one occupation vector with positive signed sum. The reduction computing $N_0=2^{n-1}-r$ needs a single answer followed by polynomial-time subtraction. It is **not** parsimonious to raw width, which is always positive for a valid input. This impossibility concerns reductions producing valid inputs. A parsimonious reduction exploiting malformed zero outputs instead would decide satisfiability by testing validity, hence imply P = NP. The decision test $r<2^{n-1}$ for unrestricted instances is automatic with any repeated length since $D<2^n$, and otherwise equivalent to a balanced split.
+
+By C1452 the skewness width $r_T=r-1$ on **every** normalized input here. Count strictly positive occupation sums smaller than one to see directly that $r_T$ is in #P. Its maximum on distinct inputs is $2^{n-1}-1$ (choose superincreasing entries), so the deficit, decision and one-query reductions are identical with this shifted threshold. The unrestricted fixed-target result does not make the unrestricted leading coefficient a positive count.
 
 ## 6. What this separates
 
@@ -105,4 +108,4 @@ The moments themselves have an independent elementary polynomial-time oracle. Fo
 - Settled in the reductions. Repeated zero padding is unnecessary. The hardness survives pairwise distinct weights and exponentially small perturbation for the even quarter and balanced targets.
 - Settled in the odd family. A quarter cannot occur arbitrarily close to the uniform point at fixed odd size. The reduction reaches the sharp infimum plus arbitrary slack. This explains why merely adding a common offset cannot handle the odd monodromy target.
 - Settled. The number of positive occupations makes width itself a counting function. Width and its deficit have different reduction types. No global group invariant is inferred from the local result.
-- The independent enumeration in `enumeration/` at 87fc6f09a reproduced 244 source cases and seven constructions. Two exhaustive oracles visited 3,130,144 subsets each. The recorded maximum of $n\delta$ for the new odd family is $261275/209012<4/3$. The finite tests use a fixed offset and do not establish arbitrary precision. Independent cold review accepted the proof with minor clarifications now incorporated. General skewness membership beyond a cardinality promise is a C1452 question.
+- The independent enumeration in `enumeration/` at 87fc6f09a reproduced 244 source cases and seven constructions. Two exhaustive oracles visited 3,130,144 subsets each. The recorded maximum of $n\delta$ for the new odd family is $261275/209012<4/3$. The finite tests use a fixed offset and do not establish arbitrary precision. Independent cold review accepted the proof with minor clarifications now incorporated. The subsequent unrestricted skewness and even scalar conclusions use the separate cold-reviewed C1452 and C1454 proofs. The bounded comparison in `2026-12-12-hardness-audit.md` leaves the unequal-step source open. No priority verdict.
