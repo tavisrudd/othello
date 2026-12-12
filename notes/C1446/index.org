@@ -59,3 +59,9 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+2026-12-11 report: [[file:2026-12-11-c1446-d5-closed-form.md][C1446 d5 closed-form report]]
+(bundle =bundle/=). Status: d5 = (20/pi^2) T proved (discriminant reduction); D = 8 L(f,1)/pi
+proved via Rogers–Wan–Zucker Theorem 5; the remaining step is one period identity
+T = (1/5) int_0^1 K(k)/sqrt(1+k) dk (equivalently d5 = 8 L(f,1)/pi), checked to 100 digits.
+Lawford arXiv:2609.29976 read in full: no pre-emption. Card stays open.
