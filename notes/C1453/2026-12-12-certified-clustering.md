@@ -4,6 +4,8 @@
 
 ## 1. What is being approximated?
 
+**Theorem.** Given $n\ge3$ positive normalized rational weights, a nonnegative rational squared distortion budget (or rational time and error tolerances defining one of the tests below), and independently rational accuracy $0<\epsilon\le1$, return a partition feasible even with exact equality at the boundary. For either true width the returned objective can be guaranteed at most $1+\epsilon$ times optimum in time $2^{O(\epsilon^{-2}\log(2/\epsilon))}$ times a polynomial in total input bit length. This algorithm need not compute the output's width. For the product alone the time is polynomial also in $1/\epsilon$.
+
 Let $w_i>0$ sum to one. Partition them arbitrarily, replace each block by its arithmetic mean $\bar w_i$ and put $\delta=w-\bar w$. The squared distortion is $E=\sum\delta_i^2$. We study the normalized phasor amplitude $\mathbb E\cos(t|\sum w_i e^{i\theta_i}|)$ for independent uniform phases and the characteristic function of the whitened cubic $T_w=\sum x_i^3/\sqrt{w_i}$ for the uniform unit vector $x\perp\sqrt w$. With $\mu=\min w_i$, the following are uniform absolute error certificates for $|t|\le T$.
 
 | Observable | Bound |
@@ -11,7 +13,7 @@ Let $w_i>0$ sum to one. Partition them arbitrarily, replace each block by its ar
 | Planar return | $E T^2/2$ |
 | Whitened sphere | $E(9T/(8\mu^{5/2})+2T^2/\mu^3)$ |
 
-The constant $\mu$ also bounds each mean below. To certify an error at most $\epsilon$ use the corresponding test on $E$. At $T=0$ every partition qualifies. At positive rational $T,\epsilon,\mu,E$ even the second test needs no numerical root. Subtract $2ET^2/\mu^3$ from $\epsilon$, reject a negative remainder and compare the squares of nonnegative sides.
+The constant $\mu$ also bounds each mean below. To certify an error at most $\tau$ use the corresponding test on $E$. At $T=0$ every partition qualifies. At positive rational $T,\tau,\mu,E$ even the second test needs no numerical root. Subtract $2ET^2/\mu^3$ from $\tau$, reject a negative remainder and compare the squares of nonnegative sides.
 
 **Planar proof.** For $f(v)=\cos(t\|v\|)$ on $\mathbb R^2$, the radial and tangential Hessian eigenvalues are $-t^2\cos(t\|v\|)$ and $-t\sin(t\|v\|)/\|v\|$. Both have modulus at most $t^2$, with the continuous limit at zero by the power series. Along $w(s)=\bar w+s\delta$ the displacement derivative is $\sum\delta_i e^{i\theta_i}$ and its expected squared norm is $E$. The mean first derivative at zero vanishes by block permutations and $\sum_{\rm block}\delta_i=0$. Integrate the second derivative bound. This argument works through zero displacement without differentiating a norm there. The coefficient $1/2$ is optimal uniformly as $T\downarrow0$ since the mean squared displacement changes by exactly $E$.
 
@@ -32,7 +34,7 @@ Take $n\ge3$. Optimize among **all** mean-replacement partitions satisfying the 
  D=\prod_j(n_j+1),\quad
  q=\#\{(k_j):0\le k_j\le n_j,\ \sum_j(n_j-2k_j)\bar w^{(j)}=0\}.
 \]
-Here $\bar w^{(j)}$ runs over the distinct means. The true minimal moment recurrence widths are $r_H=(D-q)/2$ for phasor power and $r_T=r_H-1$ for the whitened cubic. The two width objectives have identical minimizers.
+Here $\bar w^{(j)}$ runs over the distinct means. By C1449 `2026-12-12-oscillatory-rank.md` §§1, 5 and C1452 `2026-12-12-airy-transfer.md` §§1, 2, 6 for all positive lengths including repetitions and arbitrary sum collisions, the true minimal moment recurrence widths are $r_H=(D-q)/2$ for phasor power and $r_T=r_H-1$ for the whitened cubic. The two width objectives have identical minimizers.
 
 For $D$ alone, a contiguous optimum exists after sorting. With sizes fixed, order the centers and exchange each crossing assignment. The change in squared cost on replacing crossed assignments by ordered ones is $-2(y-x)(v-u)$ at $x\le y$, $u\le v$. Refit centers by averaging. Merge equal centers without changing their assignments' error. This decreases the product since $(a+1)(b+1)>a+b+1$ for positive sizes. The argument proves no such contiguity claim for the true widths.
 
@@ -81,10 +83,10 @@ After division by $D$ the level size is the middle atom of a sum of independent 
  \frac{1+\epsilon/4}{1-1/\sqrt{n+1}-2/(n+1)}
  \ \le\ 1+\epsilon.
 \]
-For smaller $n$ enumerate all set partitions, compare squared errors exactly and count balanced occupation vectors of each feasible output, merging equal means first. This takes $2^{O(\epsilon^{-2}\log(2/\epsilon))}$ times polynomial input cost, using the elementary bounds $n^n$ on partitions and $2^n$ on occupations. Thus an efficient polynomial-time approximation scheme in the parameterized sense (EPTAS) exists for **either exact width objective** on the certified feasible set. The exponent of input size is independent of $\epsilon$. The dependence on accuracy is exponential in this proof. No fully polynomial guarantee for the true widths is claimed.
+Indeed the two subtracted terms in the denominator sum to at most $5\epsilon/32$. For smaller $n$ enumerate all set partitions, compare squared errors exactly and count balanced occupation vectors of each feasible output, merging equal means first. This takes $2^{O(\epsilon^{-2}\log(2/\epsilon))}$ times polynomial input cost, using the elementary bounds $n^n$ on partitions and $2^n$ on occupations. Thus an efficient polynomial-time approximation scheme in the parameterized sense (EPTAS) exists for **either exact width objective** on the certified feasible set. The exponent of input size is independent of $\epsilon$. The dependence on accuracy is exponential in this proof. No fully polynomial guarantee for the true widths is claimed.
 
 ## 4. Limits and Mystery ledger · ej + tt
 
-- The grid targets $D$, and no tie rule among exact product minimizers always gives the optimal width. In `clustering/` at b8e9f995c the normalized vector $(1,1,2,2,3,3,4)/16$ with exact squared budget $1/192$ has product-optimal widths $(15,14)$ even after best tie-breaking. Another feasible partition has $D=32$ instead of $30$, but four balanced occupations and widths $(14,13)$. The independent finite oracle checked all labelled partitions in the stated domain, including noncontiguous ones. Its 15,699 grid comparisons passed on replay. The example is a specific computational counterexample. The guarantees in §§1–3 are analytic.
+- The grid targets $D$, and no tie rule among exact product minimizers always gives the optimal width. In `clustering/` at b8e9f995c the normalized vector $(1,1,2,2,3,3,4)/16$ with exact squared budget $1/192$ has product-optimal widths $(15,14)$ even after best tie-breaking. The partition $(1,1,2),(2,3,3),(4)$ in integer units has balance equation $i+2j+3k=6$ in the three selection counts. This feasible partition has $D=32$ instead of $30$, but four balanced occupations and widths $(14,13)$. The independent finite oracle checked all labelled partitions in the stated domain, including noncontiguous ones. Its 15,699 grid comparisons passed on replay. The example is a specific computational counterexample. The guarantees in §§1–3 are analytic.
 - The product approximation is fully polynomial. The stronger asymptotic width guarantee comes from an antichain estimate, independently of any oracle for the #P-complete counts. This resolves why a near-optimum can be returned without evaluating the objective exactly.
-- Open. Contiguity for the actual optimum and a fully polynomial algorithm for the width objective have not been established. The width decision for arbitrary weights and the optimization over output partitions are different problems. No claim about optimizing against the unknown true amplitude error instead of the stated certificate.
+- Settled by `2026-12-12-width-gap.md`. No contiguous optimum need exist for true width, and an FPTAS for it would imply P = NP. This note's independent cold reader verified the approximation and concentration arguments. The width decision for arbitrary weights and the optimization over output partitions are different problems. No claim about optimizing against the unknown true amplitude error instead of the stated certificate.
