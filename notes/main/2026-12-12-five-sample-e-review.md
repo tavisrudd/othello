@@ -58,6 +58,14 @@ The direct bound using $dQ$ in the first branch is worth making explicit. The in
 
 **Optional stronger separation.** Equality $v_2(R)=-3$ in the appendix estimates requires $v(s)=v(s-4)=2$, $h=5$ and an actual loss in the unit-$X$ case. Set $s=4w$ and normalize with $\kappa^2=2^5$. At infinity the coefficients before normalization are $-s^2(500-225s+27s^2)$ and $3125s^3(4-s)^2$. After division by $\kappa^2,\kappa^4$ they reduce to $0,\bar w^3(1-\bar w)^2$. Since $Y$ reduces to zero, $\bar X^2=\bar w^3(1-\bar w)^2$. Both $\bar w$ and $1-\bar w$ are units, so $\bar w$ is a square. Lifting a square root and differentiating shows $v(dw)>0$, hence $v(ds)>2$, excluding equality. Rationality would then give $4R\in\mathbb Z$. The weaker bound is already sufficient.
 
+## Appendix D · enclosure check
+
+A separate hand check found the derivative estimates sufficient for $H'>0$ and $3(H')^2-2HH''>0$. Thus $J$ decreases and is convex, so the midpoint rule gives a lower bound and the trapezoidal rule gives an upper bound. The tail estimates with coefficient $0.356$ and upper bound $0.0135$ also pass.
+
+On the right, spell out $q^2-s^2=4B\ge0$ and $q>0$, which justify $H\le q+s$. Integrate $(q+s)''\le875$ using $(q+s)'(0)<16$ and $h\le1/80$ to obtain $q+s\le1/4+25h$.
+
+The weighted sums allow the stated $0.003$ errors. This checks the implication from the table. The AGM entries and $T_*$ still need independent certification. Conditional on those bounds and the ratio identity, $8R\in\mathbb Z$ already forces $R=1$. There is no need to depend on the optional stronger separation.
+
 ## Mystery ledger · ej + tt
 
-The lost scale has a proposed independent determination. The statistical normalization matches exactly, and eta inversion removes reliance on a numerical functional-equation sign. Pending are independent scrutiny of the complete argument including the enclosure, a check of the stated geometric and special-value imports, and the owning team's Lawford comparison. The old two-step fibration remains an obstruction for that pencil alone. Nothing here authorizes releasing a density formula.
+The lost scale has a proposed independent determination. The statistical normalization matches exactly, and eta inversion removes reliance on a numerical functional-equation sign. Pending are an independent check of the full argument and numerical certification of the enclosure inputs, a check of the stated geometric and special-value imports, and the owning team's Lawford comparison. The old two-step fibration remains an obstruction for that pencil alone. Nothing here authorizes releasing a density formula.

@@ -11,7 +11,7 @@ This is a dispatch plan for Tavis and the agents. Card state stays in `c`. The r
 | Turn | Lane and source cards | Handoff |
 |---|---|---|
 | A | `cubic-threefolds` C1463 | [sunset-monodromy v0.1.0](https://doi.org/10.5281/zenodo.25133023) published. Concept DOI [10.5281/zenodo.25133022](https://doi.org/10.5281/zenodo.25133022). No new deposit needed for the badge. |
-| B · next | `gem-mining` C1444 → C1447 | Check projective Theorem C first, then its use in embedded symplectic rigidity. One proposed collection. The projective part can stand alone. |
+| B · next | `gem-mining` C1444 → C1447 | Joined proof review passed with minor revisions applied. Compare the marked quotient against prior coordinatization results. One proposed collection. The projective part can stand alone. |
 | Parallel 1 | `relconic` C1015 | Universal ten-line pencil theorem over every field. Check the human proof and regular-case attribution. Exclude the unresolved nine-point completion. |
 | Parallel 2 · C | `cubic-threefolds` C1445 | Gaussian skewness window. Check sharp precedents and the two peak widths independently. Keep algorithms private. |
 | D | `cubic-threefolds` C1460 → C1461 | Actual shifts of the uncut integral. Compare prior work, then decide the release format after A. No seven-edge prerequisite. |
@@ -21,26 +21,30 @@ Use `c ID` for live card state. These are research sources and priorities, not i
 
 ## Review handoffs
 
-**B** requires the primitive normalization and carry check before release. See `2026-12-12-rigidity-b-review.md` for the zero-word counterexample and local repairs.
+**B** has cleared the joined mathematical read. The normalization, carry and symplectic reduction are repaired at `68d479fda`. See `2026-12-12-rigidity-b-review.md`. Next compare the exact marked quotient, then decide scope and obtain a fresh read of the assembled manuscript.
 
-**C** retained both terms after the independent uniformity review. See `notes/C1445/2026-12-12-skewness-window-review.md` for the response and a new conditional normal limit at each atom. Check the latter independently and compare the whole result against sharp independent-sum asymptotics. The two returned formats were one review.
+**C1015** has two independent packets for the human proof and regular-case attribution. See `notes/C1015/2026-12-12-pencil-dispatch.md` for replay results and coverage.
+
+**C** retained both terms in the uniformity review. See `notes/C1445/2026-12-12-skewness-window-review.md`. The returned comparison identifies an independent-sum route. Check its relative estimates and both conditional widths before deciding which statements lead. The two formats of the original referee report count as one review.
+
+**E · separate** keeps its existing C1446 team. See `2026-12-12-five-sample-e-review.md`. The new argument via two embeddings and a denominator bound deserves review before more fibration work. Verify the imports and numerical enclosures.
 
 **D** retained all four results after correcting the squaring rule and strengthening congruence descent. See `2026-12-12-sunset-d-review.md`. Keep separate from the frozen A release. A new release needs a scope decision.
 
 1. **Tavis** can use a fresh ChatGPT conversation for each follow-up. Every future ZIP carries its entire prompt and instructions in `00-START-HERE.md`. The old dispatch at `0a2fadbfb4e7` stays frozen. See `2026-12-12-chatgpt-briefs.md` for assembly instructions.
-2. **Local leads** retain their own proof files. Resolve B in parallel with directed comparisons for C and D. Only the coordinator edits shared registration and portfolio files, in release order.
-3. **Sol and Terra**, when needed, take separate bounded questions such as reproducing a disputed calculation or checking an imported hypothesis. Send a short finding with a locator and remedy. Do not spend two full contexts on an unchanged proof. A fresh local Astra or Fable handles the required journal-style cold read of each first-release manuscript. ChatGPT supplies useful additional scrutiny. Existing private note reports and outside feedback do not automatically cover the final assembled version.
-4. **Keep one item ready for Tavis at a time.** Send the first verified candidate immediately, regardless of letter. While Tavis handles that release, finish the next independent one. A blocker in A should leave B and C moving.
+2. **Local leads** retain their own proof files. Compare B first. Advance C1015 and C independently in parallel, then D and C880. Only the coordinator edits shared registration and portfolio files, in release order.
+3. **Sol and Terra** own independent checks, packet preparation and scoped edits in disjoint paths. The coordinator assigns owners, triages findings and keeps the release order current. Send a short finding with a locator and remedy. Do not spend two full contexts on an unchanged proof. A fresh local Astra or Fable handles the required journal-style cold read of each first-release manuscript. ChatGPT supplies useful additional scrutiny. Existing private note reports and outside feedback do not automatically cover the final assembled version.
+4. **Keep one item ready for Tavis at a time.** Send the first verified candidate immediately, regardless of letter. While Tavis handles that release, finish the next independent one. If B stalls, continue both parallel reviews.
 
 ## What earns the next deposit
 
 | Order | Source and reader | Smallest coherent public scope | Cut line |
 |---|---|---|---|
 | A | C1456–59, fixed-mass sunset arithmetic. Arithmetic geometers and Feynman period specialists | Integral sphere orbit and finite index for the stated fixed-mass hypotheses. Include the odd-edge membership criterion and five-edge least level 48 if cleared. | Check the earlier closed-period dependency against the public `sunset-order`. Give exact credit for pre-existing matrices. If only the five-edge computation fails, keep the independent general theorem. |
-| B | C1444 and C1447, finite geometers and coding theorists | All prime powers, projective rank at least four, exterior checks modulo coboundaries and the Witt carry. Include the embedded symplectic theorem with its characteristic-two exception once its use of Theorem C is checked. | Projective theorem can stand alone. Exclude the conjecture for all buildings, expansion, unverified cohomology deductions and rank-five census. Keep the general-field question C1448 for later. |
+| B | C1444 and C1447, finite geometers and coding theorists | All prime powers, projective rank at least four, exterior checks modulo coboundaries and the Witt carry. The joined review covers the embedded symplectic theorem with its characteristic-two exception. | Projective theorem can stand alone. Exclude the conjecture for all buildings, expansion, unverified cohomology deductions and rank-five census. Keep the general-field question C1448 for later. |
 | C | C1445, probabilists and analytic combinatorialists | Positive centered flow count, moment transition and the shifted coexistence window with its two-atom law under moment bias. | Uniformity check passed. Compare with sharp independent-sum asymptotics and check the new peak widths separately. No sampling code or digit algorithms. |
 | D | C1460–61, readers of A interested in the actual integral | Pure translations, exact three- and five-edge indices and the quartic action. | Needs A and the relevant uncut and discrete lemmas. Hold for a separate disclosure decision after A. No wait for seven edges. |
-| E | C1446, K3 and special-function specialists | Only advance the exact five-observation formula if the marked form scale and correspondence close. | Existing team retains ownership. The interval alone cannot settle the multiplier. Under pressure preserve the reduction for later. |
+| E · independent | C1446, K3 and special-function specialists | Five-observation formula if the new scale argument passes verification. | Existing team retains ownership. The interval only decides the multiplier after the ratio and denominator proofs. |
 
 **Architecture recommendation for Tavis.** Keep B and C as separate working notes, C1015 as an independent short note, and consider D as a later version of `sunset-monodromy`. This keeps three different audiences legible and avoids one deposit per lemma. Approve the scope and intended audience before starting a new paper or export. A fallback is a narrower theorem within the approved scope. A scope change beyond it returns to Tavis. Use new release cards in the owning lanes for approved work, with exact allowed paths. Refer to closed research cards as sources.
 
@@ -80,8 +84,17 @@ The five ZIPs in the local dispatch folder were assembled from `0a2fadbfb4e7e454
 
 ## Follow-up dispatch
 
-Private directory `~/Downloads/priority-2026-12-12-followup/` at `4677a1d3b`. Each ZIP opens with `00-START-HERE.md` containing the complete prompt. Use separate fresh chats. C-comparison has first priority, then C-peaks-referee and D-comparison. The first two contain only the graph, window and conditional limit arguments. The last contains the four revised shifts notes and three supporting PDFs. No previous review or private algorithm code is included. Member bytes, CRCs and prompt filenames checked. SHA-256 digests follow.
+Private directory `~/Downloads/priority-2026-12-12-followup/`. Every ZIP includes its full prompt in `00-START-HERE.md`. Use a separate fresh conversation per check. Preserve returned reports and avoid repeating a completed assignment.
 
+1. Send `B-comparison.zip` first. It uses the repaired proof at `68d479fda`.
+2. Run `C1015-referee.zip` and `C1015-comparison.zip` at `dba4d55ce` alongside the C checks. Both C1015 digests are in the pencil dispatch. `C-comparison-report.md` has returned. Keep `C-peaks-referee.zip` independent.
+3. Then use `D-comparison.zip` before C880. The C and D snapshots are from `4677a1d3b`.
+4. The C1446 team can use `E-period-check.zip` now, independently of the queue. It supplies the new proof candidate, the underlying excerpts and the list of imports to verify.
+
+SHA-256 receipts
+
+- B-comparison.zip `e1ede0147ccf803262f58ea8bc937a80568fffbeee2ebba63b788bee3c13319e`
 - C-comparison.zip `960058cd5343e16d5d72bd4c68ba9e0b094f04230255f6e0d1878cb3d2e25ec2`
 - C-peaks-referee.zip `0974bdaf2a4220491eb746105ddb3e436e0694644b5ed1c8cde12a257117c751`
 - D-comparison.zip `8ad701f24d05fca25e91e42870d617989ae403a7871af9db322576b42f03a044`
+- E-period-check.zip `ef07b0474986926d1154901c9cb409768d482e2a249fddb344059e9da5b0cef2`
