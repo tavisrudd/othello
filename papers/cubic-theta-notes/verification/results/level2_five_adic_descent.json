@@ -1,0 +1,64 @@
+{
+  "component_group_smith_Q": [
+    1,
+    1,
+    1,
+    1,
+    6
+  ],
+  "descent_involution_on_Omega": [
+    5,
+    2,
+    1,
+    4,
+    3,
+    0
+  ],
+  "descent_matrix_on_L": [
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "exact_j_invariant": "488095744/125",
+  "g_action_on_c_s": {
+    "c": "-c",
+    "s": "+s"
+  },
+  "hankel_mod5_exact_match": true,
+  "j_match_mod_5_pow": 15,
+  "qE_unit_mod_5_pow_15": 22549930479,
+  "qE_valuation_at_5": 3,
+  "q_over_lambda_mod_5_pow_15": 10928226747
+}

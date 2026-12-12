@@ -1,0 +1,19 @@
+{
+  "schema": "cubic-theta-notes-evidence-v1",
+  "evidence": {
+    "theta": {
+      "role": "Finite theta, congruence, matrix and lift calculations. Floating-point comparisons are diagnostic only.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "make verify"
+      ]
+    },
+    "partitions": {
+      "role": "Nine-block parity contradiction and 750 checked integral eight-block extensions in the disjoint partition test.",
+      "checksum_manifest": "verification/partitions.sha256",
+      "commands": [
+        "make verify"
+      ]
+    }
+  }
+}
