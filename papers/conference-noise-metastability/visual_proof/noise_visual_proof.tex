@@ -146,7 +146,7 @@ Inside an arc, eight restoring forces act across it. At a binary state three of 
 \quad\longrightarrow\quad
 \underbrace{5}_{\text{quadratic}}+\underbrace{4}_{\text{soft}}.
 \]
-This changes what the noise can do. A direction with energy $ay^2$ lets fluctuations spread over a width of order $\varepsilon^{1/2}$; a direction with energy $bx^4$ lets them spread much further, over $\varepsilon^{2/5}$.
+This changes what the noise can do. A direction with energy $ay^2$ lets fluctuations spread over a width of order $\varepsilon^{1/2}$; a direction with energy $bx^4$ lets them spread much further, over $\varepsilon^{1/4}$.
 \end{panel}\hfill
 \begin{panel}
 \kicker{At a junction: a quartic horn}{local argument}
@@ -185,8 +185,8 @@ The shaded region $q\le1$ bulges at the junction and thins along the line, but i
 \node[font=\sizeat{10.5}{12.6},anchor=west] at (-.2,.37){Junction core};
 \foreach \i in {0,...,4} {\fill[cobalt!80] (.51*\i,-.34) rectangle ++(.32,.32);}
 \foreach \i in {0,...,3} {\fill[ochre!85] (.92*\i,-1.22) rectangle ++(.58,.58);}
-\node[font=\sizeat{10.5}{12.6},anchor=west] at (-.2,-1.55){$5$ fast widths and $4$ soft widths};
-\node[anchor=west,font=\large] at (-.2,-2.08){$\varepsilon^{5/2}\varepsilon^{5/5}=\varepsilon^{7/2}$};
+\node[font=\sizeat{10.5}{12.6},anchor=west] at (-.2,-1.55){$5$ fast widths of $\varepsilon^{1/2}$ and $4$ soft widths of $\varepsilon^{1/4}$};
+\node[anchor=west,font=\large] at (-.2,-2.08){$\varepsilon^{5/2}\cdot\varepsilon^{4/4}=\varepsilon^{7/2}$};
 \end{tikzpicture}
 \end{drawing}
 Along an arc the noise explores eight narrow directions: weight of order $\varepsilon^4$ per piece of arc. A junction carries weight $m_\star\varepsilon^{7/2}$, provided the quartic integral below is finite:
@@ -214,7 +214,7 @@ Doubling the radius halves each width, so the cross-section shrinks by $2^{-3}$,
 \[
  \int_1^\infty r^{-3}\,dr<\infty.
 \]
-Here the four soft directions matter: in the slice of plate 2 the horn has infinite area. A uniform bound $U\gtrsim q(x)+|Y|^2$, with $Y$ the five stiff directions, turns the rescaling $x=\varepsilon^{2/5}X$, $Y=\varepsilon^{1/2}Z$ into a theorem by dominated convergence:
+Here the four soft directions matter: in the slice of plate 2 the horn has infinite area. A uniform bound $U\gtrsim q(x)+|Y|^2$, with $Y$ the five stiff directions, turns the rescaling $x=\varepsilon^{1/4}X$, $Y=\varepsilon^{1/2}Z$ into a theorem by dominated convergence:
 \[
  m_\star=\left(\frac\pi3\right)^{5/2}\int_{\mathbb R^4}e^{-q(X)}\,dX.
 \]
