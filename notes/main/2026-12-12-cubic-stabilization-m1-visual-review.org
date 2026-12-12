@@ -1,0 +1,345 @@
+#+title: cubic-stabilization-m1 · visual review and dated proof comparison
+#+date: 2026-12-12
+
+* Editorial decision and evidence
+
+Use the current proof to explain the mathematics. Anchor the core cubic
+argument in the [[https://doi.org/10.5281/zenodo.22088961][25 August 2026 archive]], Theorem 1.1 and §2. A reader can
+check the theorem on PDF p. 1 and the argument on p. 11. Plate 2 locates
+the same test in the current proof. The first-release badge has a separate
+bibliographical purpose. Keep the date of the guide itself on the byline.
+
+| What readers can check | Direct evidence | Scope |
+| Core proof public on 25 August | v0.15.0 §2, C1442 archive pointer | Generic even exponent count, all smooth complex cubic threefolds |
+| Classification and Hodge result public by 11 September | [[https://doi.org/10.5281/zenodo.22702749][v0.20.0]], Theorems 1.2–1.3 | 17 families for rationality, nine for rational H³ |
+| Other public proof submitted 18 September | [[https://arxiv.org/abs/2609.21642][arXiv version history]], v1 Theorem 1.1 | Cubic theorem in common, different follow-through |
+
+The live arXiv abstract and version listing showed v1 on 12 December
+(metadata only). The section sources of the current standalone v0.22.0
+compare byte-for-byte with v0.20.0 (git diff v0.20.0 v0.22.0 -- sections/).
+Use the current manuscript for formal comparison and link the dated versions
+for chronology. The release history attributes independence. The dates
+establish the public sequence, leaving private discovery dates open.
+
+* Guide review and changes
+
+The primary audience is an algebraic geometer assessing the obstruction.
+The main guide opens with the two incompatible counts. The first cold read
+flagged the need to explain the ruled case. We drew the blowup in the
+correct slope coordinates, separated the shear parameter from other uses
+of k, and gave the tensor calculation including the elliptic case. The
+projective-space roots now have clearance. The two closing plates explain
+resonance, eight rational versus five plus four detected families, and
+cancellation for rational third cohomology. The last step needs descent.
+The guide points to the manuscript where the full comparison is used.
+
+The independent review of the two supplements recommended minor revision.
+Both TeX guides and all ten rendered pages were read in full. Manuscripts
+were consulted selectively (current §§1–5 and 7, v0.15.0 §2, v0.20.0
+statements, Gong–Xu §§1 and 3–5, cubic-stabilization-irrationality §§1
+and 3–6 and the six-axis companion §§1 and 3). Cai and Voisin are cited
+through these sources. No independent audit of their results is implied.
+
+- Comparison. The genus-five curve and the cubic give the same ranks.
+  The gap and the two definitions explain what each invariant detects.
+  The revision credits Cai through Gong and Xu, identifies persistence
+  and flatness versus their Corollary 3.3, and writes every zero summand
+  in the blowup formula. The last plate shows where the resonance test
+  extends the classification and marks the symmetric-square conclusion
+  as a separate result. No general equality of the invariants is claimed.
+- Applications. The lower and upper bounds meet on a specific family.
+  The revision corrects the reference to equation (1), separates the
+  minimal Cox construction from contraction, marks the birational maps
+  and states generic triviality of the torsor. The last two plates use
+  potential toric ranks and then a different pencil for the zero-cycle
+  question. Related papers have their own publication dates.
+
+* Reproduction and local handoff
+
+From the monorepo root run
+=python3 notes/main/visual-guide-sources/render.py check cubic-stabilization-m1=,
+=uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py=
+and =python3 papers/scripts/check_summary.py=. All passed. Firefox and the
+pinned TeX build reproduced the three companions. We inspected the revised
+plates, including both supplementary covers and the birational diagrams.
+The label and byline pass covered 24 guides, 177 pages and 340 headed
+panels. The summary pass counted 49 manuscripts, 45 repositories and 7 areas.
+
+Local mirror receipt at close. All listed PDF and PNG bytes matched their
+source, README sequences and page repository links passed, tracked HTML
+guides were absent and paper tags pointed at clean local heads. Earlier
+unchanged paper tags are included for context. The summary has no paper
+version tag. All publication remains with Tavis.
+
+| Directory | PDFs | PNGs | Source | Local mirror | Tag |
+|-----------+------+------+--------+--------------+-----|
+| arcs_complete_outside_conic | 1 | 5 | =0aba4f49f= | =37c8d374c= | v0.7.2 |
+| chordal-conference-reconstruction | 1 | 5 | =8a46048e4= | =73c6499b4= | v0.6.2 |
+| clebsch-factorization | 1 | 7 | =8a46048e4= | =f1c4c0b9d= | v0.9.2 |
+| clebsch-passages | 1 | 7 | =8a46048e4= | =0a528b41c= | v0.11.2 |
+| clebsch-rigidity | 2 | 17 | =0aba4f49f= | =b5fed7911= | v0.11.2 |
+| compositional-recovery | 1 | 9 | =0aba4f49f= | =93ff1fa57= | v0.6.1 |
+| conference-noise-metastability | 1 | 6 | =48c05a302= | =1c31a0d1c= | v0.17.3 |
+| cubic-stabilization-m1 | 3 | 22 | =e55cb46bd= | =0571137dc= | v0.22.0 |
+| cubic-theta-notes | 1 | 9 | =fe93eebde= | =73a5cff1f= | v0.2.1 |
+| icosahedral-cubic-pencil | 1 | 5 | =8a46048e4= | =26af9ada7= | v0.2.2 |
+| q13-passant-code | 1 | 5 | =8a46048e4= | =9b2fbc006= | v0.6.2 |
+| skewness-distribution | 1 | 9 | =0aba4f49f= | =e20ad3454= | v0.8.2 |
+| skewness-k3 | 1 | 7 | =fe93eebde= | =7dfe9ab5b= | v0.1.2 |
+| sunset-monodromy | 2 | 18 | =fe93eebde= | =2b3dc24c5= | v0.1.4 |
+| sunset-order | 1 | 8 | =fe93eebde= | =9dcdce84c= | v0.2.2 |
+| sym5-griffiths-density | 1 | 10 | =8a46048e4= | =be7a028d4= | v0.8.2 |
+| symplectic-graph-reconstruction | 2 | 14 | =0aba4f49f= | =c44e93ba3= | v0.2.1 |
+| summary | 2 | 14 | =9a8ded101= | =db9eeb9be= | — |
+
+* What the dates establish
+
+Read depth in this check: 0 sources read in full. Seven primary mathematical texts
+were read in part, counting five versions of cubic-stabilization-m1 separately,
+one related sharpness paper and Gong–Xu v1. Metadata and internal records are
+listed below. This is a comparison of dated public texts, without a global
+priority search or a referee verdict on either proof.
+
+The dated comparison supports earlier public documentation of the cubic
+statement and of the specified August proof texts relative to the Gong–Xu
+submission. The record gives no discovery dates, completion order, earliest
+private circulation, knowledge of the other work, or basis for a dispute.
+The description “independent” occurs in the local release history. Dates alone
+cannot establish it. Keep the archive dates separate from local Git dates.
+The arXiv submission time is neither an announcement date nor a discovery date.
+
+* What changed in the proof
+
+1. [[https://doi.org/10.5281/zenodo.21909944][12 August, first deposit, v0.1.0]]. Despite the family-specific title,
+   Theorem 1.2 (PDF p. 2) already quantifies over *every* smooth complex cubic
+   threefold. Theorem 1.1 concerns the special pencil and universal CH₀-triviality.
+   Section 4 actually presents an argument, ending on p. 15. It counts
+   primitive-sixth framed formal-monodromy eigenvalues in the small even
+   connection, obtaining ν₆(X)=2 and ν₆(X×ℙ¹)=4 versus zero for ℙ⁴.
+   Corollary 4.12 includes genus eight. The later revision below is a material
+   qualification to any assertion about the completeness of that proof.
+2. [[https://doi.org/10.5281/zenodo.21974256][17 August, v0.8.0]]. Theorem 1.1, §4, uses ordinary Hodge atoms and
+   imported decomposition and irrationality results. The modified residue
+   separates the cubic (discriminant 4/9) from the genus-five curve (0).
+   The introduction explicitly flags dependence on an unrefereed preprint.
+   Section 5 separately makes the stronger framed argument conditional on
+   reconstruction-tail invariance (5.7R) and divisor-tagging specialization
+   (5.7T). This affects framed birational invariance and ν₆(V₁₄)=2. The §4
+   cubic argument and the stabilized birational argument for genus eight
+   are separate. “Hodge atom” here does not establish conservation of H³.
+3. [[https://doi.org/10.5281/zenodo.22088961][25 August, v0.15.0]]. Theorem 1.1, §2, uses a generic even quantum
+   D-module, keeping each center occurrence separately. Lemma 2.3 proves
+   faithful center base change with independent target parameters. A rank-two
+   block with nonzero square-zero centered leading term is marked when its
+   exponents differ modulo integers. Proposition 2.9 excludes all centers
+   through dimension two. The proof on p. 11 compares 2 with 0.
+   Corollaries 1.2–1.3 give the threefold criterion and genus-eight consequence.
+   This is the clearest August anchor for the formal proof used in the comparison.
+4. [[https://doi.org/10.5281/zenodo.22701521][11 September, v0.19.0]] already contains the classification and Hodge
+   statements, despite the cubic-only Zenodo title. [[https://doi.org/10.5281/zenodo.22702749][v0.20.0]], the clean
+   reference requested in C1442, records them under the broader title the
+   same day. Use “by 11 September” for these statements. Theorem 1.1 remains
+   the all-cubics result. Theorem 1.2 says that for every smooth complex
+   Picard-rank-one Fano threefold, rationality is equivalent to rationality
+   after one stabilization. Eight families are rational. Of the nine
+   irrational families, five are detected by the rank-two lattice count,
+   including resonant cases, and four by odd dimensions on even-rank-three
+   factors. Theorem 1.3 concerns any two members of those nine families
+   (index two degrees 1,2,3 or index one genera 2,3,4,5,6,8). Birational
+   first stabilizations imply isomorphic H³ over ℚ as Hodge structures.
+   The proof in §7 retains the odd representation and cancels two copies.
+   Integral and polarized identifications lie outside the conclusion.
+   Corollary 8.1 uses an additional rational generic Torelli input. For a
+   very general cubic or quartic and any smooth hypersurface of the same
+   degree in ℙ⁴, birational first stabilizations are equivalent to isomorphism.
+
+* Comparison with [[https://arxiv.org/abs/2609.21642v1][Gong–Xu v1]]
+
+** Shared conclusions and proof ingredients
+
+- Theorem 1.1 has the same all-smooth-complex-cubics quantifier and exactly
+  one ℙ¹. Remark 5.2 also obtains the genus-eight V₁₄ result by birational
+  transfer, compare v0.15.0 Corollary 1.3 and v0.20.0 Corollary 6.2.
+- Both later proofs isolate the rank-two cubic contribution, distinguish
+  the curve residue, exclude surface centers, and use weak factorization
+  through dimension four. Both obtain counts 1 on the cubic and 2 on its
+  product with ℙ¹, versus 0 on ℙ⁴. Gong–Xu Corollary 3.7 and v0.20.0 §3
+  both have the blowup correction (codimension − 1) times the center count.
+  Even the sharpness example agrees. Blow up ℙ⁵ along a cubic threefold
+  in a hyperplane to obtain a rational fivefold with count 1. Compare
+  Gong–Xu Remark 4.7 with v0.20.0 Appendix B following Theorem B.3.
+- The two published residue formulas use different signs. Gong–Xu uses
+  (T−1/6)(T−5/6) and (T−1/2)² for the cubic and curve. Rudd's §4 cubic
+  polynomial is (T+1/6)(T+5/6). Both cubic discriminants are 4/9 and both
+  exponent pairs agree as unordered classes modulo ℤ. The curve has
+  discriminant zero. This comparison of the displayed formulas is my
+  inference. It supplies no identification of the global invariants.
+
+** Distinct contributions
+
+- Gong–Xu §§2–3 construct an analytic count n_cub. Definition 3.1 sums
+  spectral covering degrees with full rank 12, Hodge-class rank 2,
+  the required nonscalar locus and a logarithmic modified lattice with
+  the specified exact polynomial. Rudd's I_exp tests exponent separation
+  on generic even blocks, and I_lat tests nonzero discriminant. The
+  rank-12 and exact-polynomial filters are specific to Gong–Xu here.
+- Gong–Xu Theorem 3.6 is a substantive analytic result in its own right.
+  After possible finite étale Novikov-torus covers and restriction to
+  nonempty connected admissible opens, the full blowup and product-side
+  connections are identified with constant loop rescaling u ↦ λ²u.
+  The comparison and inverse are regular at zero and preserve the full
+  and Hodge-class lattices. The theorem has no rank-two restriction.
+  Their §3.2 addresses analytic evaluation and domains. Rudd uses formal
+  generic center embeddings and regular lattice transport. Preserving
+  Hodge-class subbundles in the analytic comparison is different from
+  recovering rational H³ of the two endpoints in Rudd's Theorem 1.3.
+- Gong–Xu Corollaries 1.2–1.3 and §5 give an irrational smooth stably
+  rational complex Fano variety X with X^m rational for every m≥2 and
+  Sym² X rational. They take X=Y×ℙ^l at the last irrational stabilization
+  of a stably rational cubic Y. The self-products have lm>l projective
+  coordinates, and Sym² X is birational to Y×ℙ^(2l+3). Their argument
+  leaves l unspecified. Avoid attributing this package to every Y×ℙ¹.
+  Corollary 5.1 separately treats every cubic's first product as a smooth
+  irrational Fano fourfold of Picard rank 2, index 2 and anticanonical
+  degree 192, some stably rational.
+- The self-product and symmetric-square application goes beyond the
+  cubic-stabilization-m1 statements compared here. Distinguish the separate
+  [[https://doi.org/10.5281/zenodo.22088598][25 August sharpness paper]], cubic-stabilization-irrationality,
+  which gives explicit X₁,X₃ of level two and irrational fourfolds becoming
+  rational after one more variable over ℚ. Combining those examples with
+  the §5 reasoning specializes l to 1. This is a joint deduction, not
+  evidence of an August announcement of the self-product or Sym² results.
+- Conversely, the seventeen-family theorem, rational H³ conservation,
+  very-general cancellation and additive spectra on K₀(Var_ℂ)/(ℒ−1)
+  are separate v0.20.0 results. Gong–Xu's main theorem settles the cubic
+  case. Neither cubic theorem implies stable irrationality.
+
+* Primary-source audit
+
+Checked with the shared litcache get command before network access for
+arXiv:2609.21642 and each version DOI below. The PDF was cached. Each
+Zenodo DOI missed. Zenodo provides software ZIPs, outside the PDF cache
+format. I used read-only API GETs in memory and checked each archive's
+published MD5, then byte-compared its root manuscript TeX, PDF and all
+sections/*.tex with the local standalone Git tag. All compared files
+matched. The archive check itself was read-only.
+ZIP hashes below identify the entire archived source, including the sections.
+The printed page references use PDF page indices. Metadata response hashes
+describe the bytes seen here and can change as records are updated.
+
+** Ting Gong and Shitan Xu, Irrationality of the first stabilization of a complex smooth cubic threefold
+Read depth: partial. [[https://arxiv.org/pdf/2609.21642v1][v1 PDF]], 22 pages via cached pdftotext extraction.
+§1 and acknowledgements, §2 Proposition 2.6 statement and §2.4 Definition 2.7
+and Lemma 2.8, §3 opening, Definition 3.1, Proposition 3.2 statement,
+§3.2 Lemmas 3.4–3.5 statements, Theorem 3.6 statement and proof ending,
+Corollary 3.7, §4 Lemma 4.1 statement and opening, Proposition 4.2,
+Lemma 4.3 statement and opening, Lemma 4.4 through Remark 4.7, §5 through
+Remark 5.2. The analytic estimates and external inputs were not independently
+reproved or fully refereed.
+- Cache =arXiv:2609.21642=, independently rehashed PDF SHA-256
+  =e9e7e390524950b10d2627efefd8d48a9bc471e0d0bf1943af1c54e3bcce787f=.
+  Extraction SHA-256 =dd13862bcda822fc3f70d9246f41430cb5af44dbe9b78807ae0b84752d13c2f0=.
+- Read depth: abstract/metadata only for [[https://arxiv.org/abs/2609.21642v1][arXiv v1 submission history]]
+  and [[https://arxiv.org/abs/2609.21642][unversioned listing]]. v1 submitted 18 September 2026,
+  11:33:15 UTC. Versioned HTML SHA-256
+  =11156c125c22844191b424a1b523fb9b5935800763ab7256f3f8d2c79438453a=.
+
+** 2026-08-12 · v0.1.0 · Irrationality after one stabilization of universally CH0-trivial cubic threefolds
+Read depth: partial. §1, 01-introduction lines 21–46. §4, 04-one-step lines 1–25, 100–118, 172–193, 319–337 and 404–end. PDF locators pp. 1–2, 15–16.
+- [[https://doi.org/10.5281/zenodo.21909944][Version DOI]] · [[https://zenodo.org/api/records/21909944][Zenodo metadata]] · [[https://zenodo.org/api/records/21909944/files/tavisrudd/cubic-stabilization-epilogue-v0.1.0.zip/content][ZIP checked]].
+- Record created 2026-08-12T21:51:44.950480+00:00. Tag commit =f42dc28c448eba5f852fa954b1d5144f10829ba9=.
+- Metadata response SHA-256 =13c1592343477ddeaa7d6d44c9e07da554cd9c0cb65309166915f4bfb794d388=.
+- ZIP md5:22178ae312553dd952c04081130c80bc verified. SHA-256 =2cda23a019a9a2e09320c48cdc73eb433376a8cc0c224198bd0d3cfdf18216d0=.
+- Archived PDF SHA-256 =e4ce21c67b4604e8e4d8fd267088482ac995f75896d1ff00b01bf658b39cb238=.
+- Root manuscript TeX SHA-256 =0ab50e2dab6ed0aef233d28fc5118848c354558cc08d27f6fd8f45fe6734116b=.
+
+** 2026-08-17 · v0.8.0 · Irrationality of cubic threefolds after one stabilization
+Read depth: partial. §1 lines 12–64. §4, 04-atomic-one-step lines 4–22 and 1064–1083. §5, 05-framed-monodromy lines 1–29 and hypothesis locators. PDF pp. 2, 31, 37, 40 and 46.
+- [[https://doi.org/10.5281/zenodo.21974256][Version DOI]] · [[https://zenodo.org/api/records/21974256][Zenodo metadata]] · [[https://zenodo.org/api/records/21974256/files/tavisrudd/cubic-stabilization-epilogue-v0.8.0.zip/content][ZIP checked]].
+- Record created 2026-08-17T05:41:19.925506+00:00. Tag commit =8b1e1499b90e7d08005b550f5fc8956fb98cc75a=.
+- Metadata response SHA-256 =1c85a8d3300d784a36da5fcb9fd726cc0175af3e2b7ffa55d950074291aa5123=.
+- ZIP md5:3230ac5d9ef3e3142693c9721e09719d verified. SHA-256 =3e2e906a3b369f0a490fdfe1c841c7afeea8cb871b098a16284cc549db3a68ef=.
+- Archived PDF SHA-256 =0fcff2cdf09060129393f096953db81583befed49120438365a1d8094566e29e=.
+- Root manuscript TeX SHA-256 =16071c1c3e508c7b2070bbdfa7297a88e1c83b0cfae5f68b524c7d17f1fe7866=.
+
+** 2026-08-25 · v0.15.0 · Irrationality of cubic threefolds after one stabilization
+Read depth: partial. §1 lines 9–76. §2, 02-qdm-marker operation and marker locators, lines 237–270, 632–658 and 700–end. PDF pp. 1–2, 5, 11. README opening.
+- [[https://doi.org/10.5281/zenodo.22088961][Version DOI]] · [[https://zenodo.org/api/records/22088961][Zenodo metadata]] · [[https://zenodo.org/api/records/22088961/files/tavisrudd/cubic-stabilization-m1-v0.15.0.zip/content][ZIP checked]].
+- Record created 2026-08-25T02:05:50.423330+00:00. Tag commit =e5c7c5f14696017fc9b27b3de9104da2353efe67=.
+- Metadata response SHA-256 =85d0f0e5cf2c9902a81ec62d4c4a698dceb5845569e3636c619598db16c31a4c=.
+- ZIP md5:28c3a81566e119326b3ce2f5c8a1a4b8 verified. SHA-256 =f92129406dac260bec7b3c4c6fc496f5b62b5e5c857113db76dfab839c29d38a=.
+- Archived PDF SHA-256 =a57e85cdc3522d484585e11fb8a8b2ff31eb272abad6dace60e6b611b1a0c6c8=.
+- Root manuscript TeX SHA-256 =3acfaf3400b27f24576faa6d8e7cb6a82f025d20af9f04ab720b99ffbc932c10=.
+
+** 2026-09-11 · v0.19.0 · Irrationality of cubic threefolds after one stabilization
+Read depth: partial. §1 lines 37–74 and §7 proof locator (06-hodge-conservation lines 253, 278). PDF search for Theorem 1.3, proof of 1.2 and Corollary 8.1. The deposit title is narrower than the archived text.
+- [[https://doi.org/10.5281/zenodo.22701521][Version DOI]] · [[https://zenodo.org/api/records/22701521][Zenodo metadata]] · [[https://zenodo.org/api/records/22701521/files/tavisrudd/cubic-stabilization-m1-v0.19.0.zip/content][ZIP checked]].
+- Record created 2026-09-11T05:13:14.725928+00:00. Tag commit =69722adeb2291df23b3069a55a65d365d0f39b66=.
+- Metadata response SHA-256 =f2f1422030337a812593d53c54b9ecfb93b7cba17038a7a882e8f5b39dea2c47=.
+- ZIP md5:3c2b2e1daa0c80a16b136b5991c6bac0 verified. SHA-256 =80988c261c84db31ecef40042e667b4a438cf1745abcea700fcb61a6d2fd4d02=.
+- Archived PDF SHA-256 =4b7c631e4715d200960ce5327ac66eb6ee280ba6c2d2eae5d469634af49ebcfc=.
+- Root manuscript TeX SHA-256 =aeb44982326a7438f958c3a157f1189698c0321f9fd0cdeb2d53d582361e0cec=.
+
+** 2026-09-11 · v0.20.0 · One-stabilization irrationality and Hodge conservation for Fano threefolds
+Read depth: partial. §1 lines 8–108. §2 residue definitions (02-qdm-marker lines 312–343), §3 center and operation formulas (03-blowup-centers, Lemma 3.1 locator, lines 187–209), §4 cubic residue, product lemma and proof ending, §5 endpoint table and proof of Theorem 1.2. §6 opening and applications ending. §7 selection, operations and proof of Theorem 1.3 (06-hodge-conservation lines 150–182, 253–279). §8 Corollary 8.1 and proof. Appendix B operations, Theorem B.3 and dimension-five discussion (04-motivic lines 85–135 and 153–180). PDF locators pp. 1–2, 9, 14–16, 21, 25. README opening.
+- [[https://doi.org/10.5281/zenodo.22702749][Version DOI]] · [[https://zenodo.org/api/records/22702749][Zenodo metadata]] · [[https://zenodo.org/api/records/22702749/files/tavisrudd/cubic-stabilization-m1-v0.20.0.zip/content][ZIP checked]].
+- Record created 2026-09-11T06:18:52.601723+00:00. Tag commit =cfa8672dd95413a62dbf262af6bbfb243a5adc02=.
+- Metadata response SHA-256 =670faf7a75a926c33ef5765089f033963d20db3bea077e8ef3739d7e5f0401d4=.
+- ZIP md5:2a9f70cb3bb3c8ae909dc6c24db4f76e verified. SHA-256 =76248d18ca48de863a1e2cc4ef2e6b2bc6f3883f57dffeac60bd5236c645a737=.
+- Archived PDF SHA-256 =f771e0242accac52f69a24ef140a5aed75fceb937cc413fc93464d376557f15a=.
+- Root manuscript TeX SHA-256 =50c88e3038358599a7eb6fbcf24b5cf690c200b4e3ec630a411a9c879478c742=.
+
+** 2026-08-25 · v0.7.0 · Sharpness of Irrationality after One Stabilization for Cubic Threefolds
+Read depth: partial. Separate cubic-stabilization-irrationality, §1 lines 42–101 and 152–161, thm:cubic-level and cor:affine-line. Used only to delimit the related fourfold example.
+- [[https://doi.org/10.5281/zenodo.22088598][Version DOI]] · [[https://zenodo.org/api/records/22088598][Zenodo metadata]] · [[https://zenodo.org/api/records/22088598/files/tavisrudd/cubic-stabilization-irrationality-v0.7.0.zip/content][ZIP checked]].
+- Record created 2026-08-25T01:12:23.871239+00:00. Tag commit =4255cbc53a2fa0c24ecba3f1ea64dc37308cf895=.
+- Metadata response SHA-256 =cdc991b1a430af183d36c51378c233b182b1925d9cc36faaf92c17eac73c2aca=.
+- ZIP md5:e10b0b26cef0a11228715f9b40145157 verified. SHA-256 =229a86edd290098c80a105b5d5a2d284a8192299f5be34681a3fab865a984d5e=.
+- Archived PDF SHA-256 =be5beefe4e7435e5a0717f4cc2f4957b1a52fa2087bfda73819659345769847b=.
+- Root manuscript TeX SHA-256 =81ef9a71d27bb7c646c6e38f165ca5b9af84c912886c0d24446931104632b454=.
+
+* Additional evidence and limits
+
+- [[https://zenodo.org/api/records/22702749/versions][Zenodo version index]], read depth: abstract/metadata only. Default
+  first ten records screened on version, record ID and publication date
+  to locate v0.19.0 adjacent to v0.20.0. The parameter size=30 yielded
+  HTTP 400. The default endpoint worked. Web-reader access to the two
+  August landing pages failed, resolved by official API and ZIP access.
+- Intermediate cubic-stabilization-m1 local tags, read depth: partial,
+  a targeted search of sections/01-introduction.tex for “Hodge conservation”,
+  thm:hodge-conservation, thm:fano-one-step-classification,
+  thm:generic-cancellation and “seventeen families” in v0.15.0–v0.19.0.
+  Only v0.19.0 matched. Introduction SHA-256 for v0.16.0
+  =ec51759d81e4ed97d724f2165fb920d21e4c3707a4e08dd0d5d335fa55b959d5=,
+  for v0.17.0 and v0.18.0
+  =e25eec00e77231de7521b97ec85b16cd05fc93924dc01b737ef27204a4dbe689=.
+  This limited screen cannot establish the earliest appearance in any medium.
+- For application overlap I also searched sections/*.tex in v0.1.0,
+  v0.8.0, v0.15.0 and v0.20.0 with case-insensitive ERE
+  =symmetric square|self.product|self.power|Sym\^2|rational powers|192\b=.
+  One unrelated elliptic self-product hit. The conclusion compares the
+  identified statements and allows for equivalent consequences elsewhere.
+- No citation-graph search or worldwide absence claim. No inference from
+  private correspondence. No outside result cited within a primary paper
+  is independently certified here. The statements about imported inputs
+  describe the cited manuscript's dependencies.
+
+** Internal cross-checks
+Read depth: partial for each item below. SHA-256 values identify the files read.
+The evidence for dated statements above is the archived text itself.
+- notes/C1442/index.org, lines 26–62, archive pointer and checksum.
+  =97c0d75c52f4c3b2a05bbf93cd7bc97c7dae36466542c6701c94c2d4d89ba1ae=
+- notes/C1303/index.org, lines 22–33, 43–71 and 91–126, version leads.
+  =cff5c944819569a048c0304ae3de31fbb17f3a372470637a0ca0bd8ed7f7f560=
+- notes/C1309/report--formal-kkpy-4-5-analysis.org, source list and
+  lines 27–33 on analytic transport. =6dedd13574c20bba93e65bd09bf412dd0fb9235f3dd5ee5c1bee3e7d626a1278=
+- notes/C1304/report--applications.org, lines 68–89, later application context.
+  =67e2d1be4052dc3cdec408f31f5d2c3f8eb8251c2e9e34df2e6dccb02046d436=
+- papers/cubic-stabilization-m1/README.md at monorepo 0904c4079, opening and release history.
+  =46ee9fdc337244ccf6ec26ba3eba70a8c5a3db3d18e279b89e25403efa2c1cec=
+- Locator-only checks, read depth: partial. notes/C907/index.org line 14
+  =27d7507df056f336e26a4e98a430e7b4dc826abbdac2f065b55163978b110cad=,
+  notes/C1309/index.org line 39
+  =96b0d0b8cbabeb4c98e8e93d6d1c7f5d14776ee1755fa7fa79fcdd0ead0398c6=,
+  papers/cubic-stabilization-irrationality/README.md opening
+  =ecd8ea321086753229a106863b2631145e612de0c6bdfc4c8ffcc8da512c2cd8=.
