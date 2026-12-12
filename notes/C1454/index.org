@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1454
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Private continuation of C1449, C1450 and C1451. Resolve the deferred resonant case using the dual equation and the polynomial projection kernel. No global group claim.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26969-e556-7025-bd15-5d500a8f97a5
+:ADDED: [2026-12-12 Sat 01:41]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 01:41]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1454 — Compute the even local variation rank after scalar descent
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26969-e556-7025-bd15-5d4f2c002440
+:ADDED: [2026-12-12 Sat 01:41]
+:END:
+
+The odd local multiplicity in [[file:../C1450/2026-12-12-scalar-cauchy.md][C1450]] follows from nonresonance. Even sizes have integral exponents. Use the irreducible Bessel product in [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449]]. The counting consequences belong to C1451. Private until coordinated with Ergodis.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26969-e556-7025-bd15-5d4e399e8af0
+:ADDED: [2026-12-12 Sat 01:41]
+:END:
+
+Work only in notes/C1454/. Determine the Jordan type at finite signed sums for the minimal scalar Cauchy equation. Include n=2 and balance, an independent cold review and a precise account of omissions. No global group classification.
+
+* TODO Compute the even local variation rank after scalar descent
+:PROPERTIES:
+:ID: org:01a26969-e556-7025-bd15-5d4d6cd18d36
+:ADDED: [2026-12-12 Sat 01:41]
+:END:
+
+Test the dual residue obstruction by taking a principal part back to the Bessel product. Check separately whether a logarithmic coefficient can land in the polynomial kernel of projection. Stop at the scalar finite local result or a sharp obstruction.
