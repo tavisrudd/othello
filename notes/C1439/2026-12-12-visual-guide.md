@@ -62,3 +62,23 @@ disclosure matches `skewness-k3` and the original mandatory README blocks
 are unchanged. The tracked certificate inputs are present. Export audit
 reported zero findings. The change adds a complete guide to an existing
 deposit. The proposed local content tag is `v0.2.0`.
+
+## Second pass and local delivery
+
+After seeing the brief, the referee found that the opening understated
+the whole-germ result and the last figure left the exchange implicit.
+The final cover states the scope. Plate 8 holds a bitangent fixed for
+two assignments, then merges the contacts. The text explains finiteness
+and generic invertibility and separates the GIT argument. Only the cover
+and last image changed. Both were inspected again in colour and grayscale.
+
+- Source `bc4db4553ccaebd96a9e8d8200c94fcefba4e19c` passed the affected
+  `make visual` after the full source gate above. Export audit was clean.
+- Local mirror `6c301400a67ebe05e0a359d81526133f3501e0c4` passed
+  `make check` from a clean tree and remained clean. Verified lightweight
+  tag `v0.2.0`. Remote publication remains with Tavis.
+- Exporter verification matched all 81 tracked files, content SHA-256
+  `c62dad0babfd845ae5492f52d3f9a9ab03f25a9723cd640f5fac560f39e8871f`.
+  Compared both PDFs, the disclosure, changed sources and all nine images
+  byte for byte with the authority. Guide PDF SHA-256
+  `fb2aead4f72e0459386b7efa9e35dd7fad85e3dfd2724b4afb83d1d023b963b8`.
