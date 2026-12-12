@@ -72,3 +72,21 @@ Mechanism (proposed 2026-12-11, approved in the same exchange):
 4. Debt ledger; cold fidelity read; commit.
 Stop: pilot accepted, or a statement-fidelity problem that needs Tavis.
 Order: before C1436 sub-step B (Tavis 2026-12-11).
+
+**** Step 1 finding (2026-12-11): what the thm:klein hypotheses must carry
+- The "if" direction is the location computation (Weil representation of PSL_2(F_11) over
+  Z[zeta_11], A_5 generators, intertwiner P, (z-5)^2 = -704; scoping size M). It is Option 1 scope
+  of C1436 and not started, so the pilot must build it first. The earlier 2-3 day pilot estimate
+  ignored this; the realistic size is location M + exactness M (two A_5 classes in PSL_2(F_11),
+  Schur "subgroup determines the member up to t -> -t") plus the hypothesis interface.
+- Adler (1978) is statable as pure linear algebra over C: every A in GL_5(C) with
+  Klein(A x) = lambda Klein(x) is a scalar times a Weil matrix T_g. One hypothesis structure, no
+  geometry.
+- Matsumura-Monsky enters only to identify abstract isomorphism of the cubics with projective
+  equivalence. Stating that in Lean needs schemes, Proj and smoothness; the narrow option is to
+  state thm:klein for projective equivalence and record the Matsumura-Monsky bridge as an informal
+  caution on the row. Decision needed from Tavis.
+- Alternative pilot: the prop:fermat converse (forward direction already proved). It needs
+  Aut(Fermat) = mu_3^5/mu_3 x| S_5 (provable, or a hypothesis), the same Matsumura-Monsky bridge, and
+  complements of A_5 through H^1(A_5, T) (scoping size L). It reuses more existing work but is
+  larger.
