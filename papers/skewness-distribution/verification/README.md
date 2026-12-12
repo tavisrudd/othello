@@ -1,13 +1,18 @@
-# Reproducing the manuscript
+# Reproducing the manuscript and visual companion
 
 From the repository root with Nix flakes enabled, run `make check`.
-The locked environment supplies Python and pdfLaTeX. The build runs
-three passes in a temporary directory, checks the final log for warnings,
-overfull boxes and missing characters, then compares the resulting PDF
-byte for byte with main.pdf.
+The locked environment supplies Python, pdfLaTeX and Poppler.
+The two targets can also be run separately.
 
-After editing the source, `make update` replaces main.pdf with the new
-build. Run `make check` again before committing.
+- `make manuscript` runs three passes in a temporary directory and
+  compares the resulting PDF byte for byte with main.pdf.
+- `make visual` runs two passes on visual_proof/distribution_visual_proof.tex,
+  then renders the cover and six plates at 180 dpi. It compares the PDF
+  and all seven PNG files with the copies used in the README.
+
+Both builds check the final log for warnings, overfull boxes and missing
+characters. After editing the sources, `make update` replaces the two
+PDFs and the page images. Run `make check` again before committing.
 
 The build verifies the typesetting. The derivations, including the
 polynomial identities and the choice of the real branch in Section 4,

@@ -4,9 +4,27 @@
 
 Tavis Rudd · Working notes · December 2026
 
-[Manuscript (PDF)](main.pdf) · [TeX source](main.tex) · [Build instructions](verification/README.md)
+[Manuscript (PDF)](main.pdf) · [Visual companion (PDF)](visual_proof/distribution_visual_proof.pdf) · [TeX source](main.tex) · [Build instructions](verification/README.md)
 
 We prove that a system of n − 2 differential equations reconstructs the density of signed sample skewness from its upper endpoint for n ≥ 3 independent observations from a common normal distribution. How many derivatives does the density alone require? On every interval between critical values we determine the least order of a linear differential equation and of a polynomial differential equation. Allowing nonlinear terms saves exactly one derivative for odd n and none for even n. The proof follows the density around the critical values and computes how its continuations transform. We also obtain sharp bounds for recurrences of the even moments. For six observations the density has order three, its derivative has order two and one real hypergeometric integral gives the density. We evaluate a second period in terms of the density at zero. For this sample size the integral monodromy group is thin. Its image modulo N has index gcd(N, 10)² in the reduction of the integral isometries fixing the radical pointwise. The two exceptional primes come from an index-two inclusion of K3 periods and divisibility by five in the K3 intersection pairing. For seven observations we give a presentation of the monodromy group and prove thinness in signature (1, 4) by reduction across twelve walls. In its determinant-one subgroup, matrix residues and finite quotients of odd order each separate elements. Every attainable residue occurs with every value in every such quotient.
+
+## Visual companion
+
+Why does a formula for the density need a correction when it crosses a critical value? The first four plates follow the probability on a sphere and show exactly which part of an integral must be removed. The last two plates follow a solution around a full loop and ask what its derivatives and its matrix entries can tell us. The [visual guide](visual_proof/distribution_visual_proof.pdf) collects all seven pages. The [manuscript](main.pdf) gives the proofs.
+
+![Cover. Five critical values for six observations, with repeated entries shown at the two roots of a quadratic.](visual_proof/pages/page-1.png)
+
+![Plate 1. Centering and rescaling put the sample on a sphere. For three observations, six arcs give a probability of one third.](visual_proof/pages/page-2.png)
+
+![Plate 2. A line meets a parabola twice. Choosing the two higher entries of a six-observation sample gives fifteen stationary points.](visual_proof/pages/page-3.png)
+
+![Plate 3. Continuing around a critical value adds a segment where a squared radius would be negative. Removing it gives the crossing rule.](visual_proof/pages/page-4.png)
+
+![Plate 4. The six-observation density has a corner and two vertical tangents. A triangular integration region explains how to obtain tail probabilities.](visual_proof/pages/page-5.png)
+
+![Plate 5. A loop can change the solution. Projecting a quadratic surface explains the one-derivative saving for odd sample sizes.](visual_proof/pages/page-6.png)
+
+![Plate 6. Every attainable matrix residue can occur with every value of an odd-order quotient. A path around a cut explains how a sequence of covers separates elements.](visual_proof/pages/page-7.png)
 
 ## Reading guide
 
@@ -28,7 +46,7 @@ Sections 14–15 use this presentation and the Gram matrix. Section 14 construct
 
 ## Verification
 
-With Nix flakes enabled, run `make check` to rebuild the manuscript and compare the PDF byte for byte. The mathematical arguments are in the text.
+With Nix flakes enabled, run `make check` to rebuild the manuscript, visual companion and seven embedded images and compare each file byte for byte. The mathematical arguments are in the text.
 
 ## AI assistance
 

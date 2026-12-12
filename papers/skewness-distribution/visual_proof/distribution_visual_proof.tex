@@ -1,0 +1,514 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Does the Density Cross a Critical Value?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Reconstructing the Distribution of Sample Skewness at Fixed Sample Size}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\sub}[1]{{\sizeat{16}{18}#1\par}\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/skewness-distribution}{\mono{github.com/tavisrudd/skewness-distribution}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\lowmark}[1]{\draw[red,fill=white,line width=1.05pt] #1 circle(2.45pt);}
+\newcommand{\highmark}[1]{\fill[blue] #1 circle(2.55pt);}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / SAMPLE SKEWNESS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How does the density\\cross a critical value?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{32pt}
+{\sizeat{13}{16}Reconstructing the Distribution of Sample Skewness\\at Fixed Sample Size\par}
+\vspace{5pt}
+{\sizeat{11}{14}Working Notes\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[axis] (.32,4)--(12.45,4) node[right] {$t$};
+\foreach \k in {1,...,5}{
+ \pgfmathsetmacro{\r}{sqrt((6-\k)/\k)}
+ \pgfmathsetmacro{\X}{6.4+2.85*(\r-1/\r)}
+ \draw[secondary!55,densely dotted] (\X,{4-1.5/\r})--(\X,{4+1.5*\r});}
+\foreach \sgn/\style in {1/solidline,-1/other}{
+ \draw[\style,domain=-1.92:1.92,samples=70] plot ({6.4+2.85*\x},{4+.75*(\x+\sgn*sqrt(4+\x*\x))});}
+\foreach \k in {1,...,5}{
+ \pgfmathsetmacro{\r}{sqrt((6-\k)/\k)}
+ \pgfmathsetmacro{\X}{6.4+2.85*(\r-1/\r)}
+ \pgfmathsetmacro{\Y}{4+1.5*\r}
+ \pgfmathsetmacro{\Z}{4-1.5/\r}
+ \pgfmathtruncatemacro{\m}{6-\k}
+ \foreach \i in {1,...,\k}{\highmark{({\X+.28*(\i-(\k+1)/2)},\Y)}}
+ \foreach \i in {1,...,\m}{\lowmark{({\X+.28*(\i-(\m+1)/2)},\Z)}}
+ \node[fill=white,inner sep=2pt] at (\X,4) {$t_{\k}$};}
+\node[blue] at (3.1,6.55) {above the mean};
+\node[red] at (9.65,1.45) {below the mean};
+\end{tikzpicture}
+\par\vspace{12pt}\raggedright
+\captionline{For six observations there are five critical values of skewness $t$.
+Each column shows one standardized sample where skewness is stationary.
+The curves give the exact roots of $x^2=1+tx$. Equal observations are
+spread sideways. Plate 2 explains why there are only two heights.}
+\end{minipage}
+\vfill
+\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{THE SPHERE}{What remains when we remove location and scale?}
+{A normal sample gives a uniform direction. The fraction of directions between two levels of skewness is a probability.}
+\begin{panel}
+\sub{Project the sample, then fix its length}
+Take $n\ge3$ independent observations from the same nondegenerate
+normal distribution. With $m_j=\frac1n\sum_i(X_i-\bar X)^j$, set
+$x_i=(X_i-\bar X)/\sqrt{m_2}$. Then $\sum x_i=0$ and $\sum x_i^2=n$.
+\begin{fig}
+\fill[blue!6] (1,.9)--(8.85,.9)--(11.5,3.15)--(3.65,3.15)--cycle;
+\draw[blue!65] (1,.9)--(8.85,.9)--(11.5,3.15)--(3.65,3.15)--cycle;
+\draw[blue] (5.05,2.03) ellipse (2.27 and .91);
+\draw[secondary,dashed] (5.05,2.03)--(5.05,5.05) node[above] {$\mathbf 1$};
+\draw[secondary,->] (5.05,2.03)--(9.45,4.84);
+\draw[other,->] (9.45,4.84)--(9.45,2.03);
+\draw[secondary,->] (5.05,2.03)--(9.45,2.03);
+\draw[solidline,->] (5.05,2.03)--(7.32,2.03);
+\fill[ink] (5.05,2.03) circle(1.9pt) node[below] {$0$};
+\highmark{(7.32,2.03)}
+\node[below right,blue] at (7.32,2.03) {$x$};
+\node[above] at (9.45,4.84) {$X$};
+\node[right] at (9.45,3.86) {$-\bar X\mathbf 1$};
+\node[below left] at (9.45,1.92) {$X-\bar X\mathbf 1$};
+\node at (3.3,.46) {centered hyperplane};
+\end{fig}
+\captionline{Schematic projection along the all-ones vector. Dividing the
+residual by $\sqrt{m_2}$ puts $x$ on the sphere of radius $\sqrt n$.}
+\medskip
+The projected Gaussian has the same spread in every direction in
+this hyperplane. Thus $x$ is uniform on a sphere of dimension $n-2$.
+The signed skewness is the cubic
+\[
+ T=\frac{m_3}{m_2^{3/2}}=\frac1n\sum_i x_i^3 .
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Read a probability from six arcs}
+For three observations the sphere is a circle. Write its coordinates
+as $x_{j+1}=\sqrt2\cos(\theta+2\pi j/3)$ for $j=0,1,2$. Using
+$4\cos^3 u=3\cos u+\cos 3u$, the single-angle terms cancel, giving $\sqrt2\,T=\cos 3\theta$.
+\begin{fig}
+\begin{scope}[shift={(3.25,2.68)}]
+\draw[blue!65] (0,0) circle(2.12);
+\foreach \a in {0,60,...,300}{
+ \draw[secondary!45,dashed] (0,0)--(\a:2.12);
+ \draw[highlight,line width=3.4pt] (\a+20:2.12) arc[start angle=\a+20,delta angle=20,radius=2.12];}
+\draw[axis] (0,0)--(2.76,0);
+\draw[solidline] (0,0)--(40:2.12);
+\draw[->,blue] (1.02,0) arc(0:40:1.02);
+\node at (20:1.32) {$\theta$};
+\end{scope}
+\draw[secondary,->] (6.22,2.68)--(7.5,2.68) node[midway,above] {$T$};
+\draw[secondary] (9, .56)--(9,4.8);
+\draw[highlight,line width=3.4pt] (9,1.62)--(9,3.74);
+\foreach \y/\lab in {.56/{-1/\sqrt2},1.62/{-1/(2\sqrt2)},3.74/{1/(2\sqrt2)},4.8/{1/\sqrt2}}{
+ \draw[ink] (8.87,\y)--(9.13,\y) node[right] {$\lab$};}
+\end{fig}
+\captionline{The marked interval is $|\cos 3\theta|\le 1/2$.
+Each of its six arcs spans $20^\circ$. A uniform angle lands in
+their union with probability $120^\circ/360^\circ=1/3$.}
+\medskip
+In higher dimensions, bands replace arcs. The density $f(t)$ measures
+how much probability a narrow band carries per unit of skewness.
+At a regular value,
+\[
+ f(t)=\lim_{h\downarrow0}\frac{\Pr(t<T<t+h)}h .
+\]
+\end{panel}
+\takeaway{To find the law of skewness, measure the part of a sphere on which the cubic falls in a given interval.}
+
+\plate{2}{THE CRITICAL VALUES}{At a stationary point the sample has just two heights}
+{If every motion along the sphere leaves skewness unchanged to first order, the same quadratic equation holds at every coordinate.}
+\begin{panel}
+\sub{Two constraints give two roots}
+At a stationary point the gradient is a combination of the two
+normals $\mathbf 1$ and $x$. Write $x_i^2=A+Bx_i$. Averaging gives
+$1=A$. Multiplying by $x_i$ and averaging again gives $T=B$.
+\begin{fig}
+\begin{scope}[shift={(5.1,1.16)},x=2.25cm,y=1.35cm]
+\draw[axis] (-1.58,0)--(2.12,0) node[right] {$x_i$};
+\draw[axis] (0,-.4)--(0,2.98);
+\draw[solidline,domain=-1.47:1.68,samples=60] plot (\x,{\x*\x});
+\draw[other] (-1.52,{1-1.52/sqrt(2)})--(1.98,{1+1.98/sqrt(2)});
+\foreach \x in {-.707107,1.414214}{
+ \draw[secondary,densely dotted] (\x,0)--(\x,{\x*\x});
+ \fill[red] (\x,{\x*\x}) circle(2.8pt);}
+\node[below] at (-.707107,0) {$s=-1/\sqrt2$};
+\node[below] at (1.414214,0) {$r=\sqrt2$};
+\node[blue,left] at (-1.59,2.24) {$x_i^2$};
+\node[gold,right] at (1.95,2.4) {$1+Tx_i$};
+\end{scope}
+\end{fig}
+\captionline{Exact intersections for $T=1/\sqrt2$. The roots have product
+$-1$ and sum $T$. Centering forces both signs to occur.}
+\medskip
+If $k$ entries equal the positive root $r$ and the other $n-k$ equal
+$s$, then $kr+(n-k)s=0$. Hence
+\[
+ r=\sqrt{\frac{n-k}{k}},\qquad s=-1/r,\qquad
+ t_k=r+s=\frac{n-2k}{\sqrt{k(n-k)}} .
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the ways to reach one level}
+For $n=6$ and $k=2$ the formula on the left gives $T=1/\sqrt2$.
+Choose the two observations that take the high value. The remaining
+four must take the low value.
+\begin{fig}
+\foreach \i in {1,...,6}{
+ \coordinate (p\i) at ({3.08+2.03*cos(150-60*\i)},{2.65+2.03*sin(150-60*\i)});
+ \node at ({3.08+2.48*cos(150-60*\i)},{2.65+2.48*sin(150-60*\i)}) {$\i$};}
+\foreach \i in {1,...,5}{
+ \pgfmathtruncatemacro{\start}{\i+1}
+ \foreach \j in {\start,...,6}{\draw[secondary!65] (p\i)--(p\j);}}
+\draw[solidline,line width=2pt] (p1)--(p3);
+\foreach \i in {1,3}{\highmark{(p\i)}}
+\foreach \i in {2,4,5,6}{\lowmark{(p\i)}}
+\draw[axis] (5.65,2.65)--(6.75,2.65);
+\foreach \i in {1,...,6}{
+ \pgfmathsetmacro{\X}{6.72+.76*\i}
+ \draw[secondary!50,densely dotted] (\X,1.05)--(\X,4.25);
+ \node at (\X,.63) {$\i$};}
+\draw[secondary] (7.1,2.52)--(11.67,2.52);
+\foreach \i in {1,3}{\highmark{({6.72+.76*\i},4.16)}}
+\foreach \i in {2,4,5,6}{\lowmark{({6.72+.76*\i},1.70)}}
+\node[blue] at (8.24,4.8) {$r$};
+\node[red,fill=white,inner sep=1.3pt] at (10.52,1.18) {$s$};
+\end{fig}
+\captionline{Each of the 15 edges selects one pair. Edge $13$ gives the
+sample on the right, with filled dots at twice the distance from zero.}
+\medskip
+Write $p,q$ for the sums of the coordinate changes in the two groups.
+Tangency gives $p+q=rp+sq=0$, hence $p=q=0$. This leaves $k-1$
+free changes above the mean and $n-k-1$ below. The constrained
+Hessian has diagonal weights proportional to $2x_i-t_k$, hence
+$r-s$ above and $s-r$ below. By the Morse lemma we can choose
+local coordinates in which
+\[
+ T-t_k=\underbrace{\|u\|^2}_{k-1\text{ directions}}
+       -\underbrace{\|v\|^2}_{n-k-1\text{ directions}} .
+\]
+\end{panel}
+\takeaway{The $t_k$ decrease from maximum to minimum. Each of the $\binom nk$ critical points at level $t_k$ has the same local model.}
+
+\plate{3}{RECONSTRUCTION}{Why does crossing a critical value require a correction?}
+{The differential equations take us around a singularity. On the far side, the integral includes a piece that no real sample can reach.}
+\begin{panel}
+\sub{Start at the maximum and move left}
+Alongside $f$ carry $M_j(t)=f(t)\,\mathrm E[e_j(x)\mid T=t]$, where
+$e_j$ sums the products of $j$ distinct coordinates. On each open
+interval $Y=(f,M_4,\ldots,M_n)^{\mathsf T}$ satisfies the same
+$n-2$ linear differential equations (Section 2).
+\begin{fig}
+\draw[axis] (.4,1.35)--(11.41,1.35) node[right] {$t$};
+\draw[solidline,->] (10.88,1.35)--(8.05,1.35);
+\draw[solidline,->] (8.05,1.35) arc(0:97:2.05);
+\draw[solidline,->] (97:2.05) ++(6,1.35) arc(97:180:2.05);
+\draw[highlight,->] (3.95,1.35)--(1.16,1.35);
+\foreach \x/\a in {3.95/{t_k-h},8.05/{t_k+h},10.88/{t_1}}{
+ \fill[ink] (\x,1.35) circle(2pt) node[below=4pt] {$\a$};}
+\lowmark{(6,1.35)}
+\node[below=4pt] at (6,1.35) {$t_k$};
+\node at (6,4.38) {upper half of the complex $t$-plane};
+\node[blue] at (9.52,1.94) {real solution};
+\node[blue] at (3.49,2.09) {$Y^+$};
+\node[red] at (1.75,1.94) {corrected};
+\end{fig}
+\captionline{First crossing, drawn schematically. From the right of $t_2$,
+follow the upper semicircle. Call the result $Y^+$. Correct it before
+moving on to the next interval.}
+\medskip
+At the maximum $t_1$, Plate 2 gives only negative squares.
+The radius of the level $t_1-h$ is $\sqrt h$ in local coordinates.
+Ball volume scales as $h^{(n-2)/2}$, so its derivative starts with
+$h^\nu$, where $\nu=(n-4)/2$. The starting solution is
+\[
+ Y(t_1-h)=K_1h^\nu Z_1(h).
+\]
+Here and at later crossings, $K_k$ accounts for volume and
+multiplicity. The analytic vector $Z_k$ starts with the weights
+$(1,e_4,\ldots,e_n)^{\mathsf T}$ at the stationary sample.
+\end{panel}\hfill
+\begin{panel}
+\sub{Remove the impossible interval}
+By Plate 2, $T-t_k=U-V$ with $U=\|u\|^2$ and $V=\|v\|^2$.
+At $t_k+h$ we may start at $V=0$. At $t_k-h$ we must start at
+$V=h$, since $U=V-h$ cannot be negative.
+\begin{fig}
+\begin{scope}[shift={(2.45,1.59)}]
+\fill[blue!5] (0,0) rectangle (3.7,3.58);
+\draw[axis] (-.45,0)--(5.28,0) node[right] {$V$};
+\draw[axis] (0,-1.25)--(0,3.61) node[above] {$U$};
+\draw[secondary,densely dotted] (3.25,3.55)--(3.25,0) node[below] {$R$};
+\draw[other] (0,.7904)--(3.25,3.2604) node[right] {$t_k+h$};
+\draw[solidline] (1.04,0)--(3.25,1.6796) node[right] {$t_k-h$};
+\draw[highlight,dashed] (0,-.7904)--(1.04,0);
+\foreach \x/\y in {0/-.7904,1.04/0}{\fill[red] (\x,\y) circle(2.2pt);}
+\node[below right] at (1.04,0) {$h$};
+\node[left] at (0,-.7904) {$-h$};
+\draw[red,<-] (.58,-.35)--(2.34,-.96) node[right] {extra interval};
+\node[blue,right] at (4.87,1.78) {real domain};
+\end{scope}
+\end{fig}
+\captionline{Both local integrals end at $V=R$. Only the red segment
+$0<V<h$ must be removed. Away from the stationary points the
+integral continues unchanged (Section 3).}
+\medskip
+After angular averaging, an analytic factor multiplies
+$U^{\alpha-1}V^{\beta-1}$, with $\alpha=(k-1)/2$, $\beta=(n-k-1)/2$.
+On the extra segment $U$ approaches a negative number from above.
+The factor $U^{\alpha-1}$ acquires phase $e^{i\pi(\alpha-1)}$.
+Subtracting the segment gives the opposite sign, hence $e^{i\pi\alpha}$.
+Setting $V=hw$ extracts $h^{\alpha+\beta-1}=h^\nu$. Section 3
+identifies the remaining integral with $K_k Z_k(h)$.
+The real part of the correction therefore carries the factor
+$\cos(\pi\alpha)$.
+\end{panel}
+\takeaway{For $2\le k\le n-2$ and small $h>0$, \quad $Y(t_k-h)=Y^+(t_k-h)+e^{i\pi(k-1)/2}K_kh^\nu Z_k(h)$.}
+
+\plate{4}{SIX OBSERVATIONS}{A corner at zero and two vertical tangents}
+{At $k=2$ the correction is imaginary, so we keep the real part. At $k=3$ the density correction is real and changes the slope.}
+\begin{panel}
+\sub{Match the two sides of the saddle}
+At six observations the positive critical values are $a=1/\sqrt2$
+and $b=4/\sqrt5$. From the maximum $b$ move left across $a$ to
+zero. Reflection of the sample gives the negative half.
+\begin{fig}
+\draw[axis] (.28,.78)--(11.65,.78) node[right] {$t$};
+\draw[secondary,dotted] (6,.78)--(6,4.36);
+\foreach \sgn in {-1,1}{
+ \begin{scope}[shift={(6,.78)},xscale=\sgn]
+ \draw[other] (1.9764,0)--(1.9764,3.04);
+ \draw[solidline] (0,3.58) .. controls (.83,2.94) and (1.9764,2.23) .. (1.9764,1.66)
+   .. controls (1.9764,1.09) and (3.85,.30) .. (5,0);
+ \draw[highlight] (1.9764,1.07)--(1.9764,2.26);
+ \end{scope}}
+\foreach \x/\l in {1/{-b},4.0236/{-a},6/0,7.9764/a,11/b}
+ {\node[below] at (\x,.71) {$\l$};}
+\highmark{(6,4.36)}
+\node[above] at (6,4.42) {corner};
+\node[blue] at (2.45,2.99) {$f(t)$};
+\node[red,right] at (8.33,3.59) {vertical tangent};
+\draw[red,->] (8.61,3.4)--(8.04,2.83);
+\end{fig}
+\captionline{Schematic density. The five critical values are placed
+to scale. At $\pm a$ the height stays finite even as the slope
+becomes unbounded.}
+\medskip
+Set $H=-f'$ on the positive half. Near $a$, Section 4 gives
+\[
+ H(t)=-\frac5{9\pi}\log|t-a|+C_H+o(1).
+\]
+The same $C_H$ occurs on both sides. The differential equation
+alone allows different constants. Plate 3 fixes the match because
+the imaginary correction leaves the real part unchanged.
+\end{panel}\hfill
+\begin{panel}
+\sub{Integrate once for height, twice for probability}
+Since $f(b)=0$, the integral of $H$ from $t$ to $b$ gives $f(t)$.
+For the probability above $t$, integrate the height $f(u)$ over
+$t\le u\le b$. Each $H(s)$ now contributes over a whole interval of $u$.
+\begin{fig}
+\begin{scope}[shift={(3.15,.72)}]
+\fill[blue!9] (0,0)--(5,0)--(5,4.1)--cycle;
+\draw[axis] (0,0)--(5.75,0) node[right] {$s$};
+\draw[axis] (0,0)--(0,4.46) node[above] {$u$};
+\draw[solidline] (0,0)--(5,4.1)--(5,0);
+\draw[other] (1.54,0)--(1.54,1.263);
+\draw[highlight,<->] (3.6,0)--(3.6,2.952);
+\node[right,red] at (3.68,1.38) {$s-t$};
+\node[above left] at (2.8,2.3) {$u=s$};
+\foreach \x/\l in {0/t,1.54/a,3.6/s,5/b}\node[below] at (\x,-.05) {$\l$};
+\node[left] at (-.06,0) {$t$};
+\node[right] at (5.12,3.8) {$s=b$};
+\end{scope}
+\end{fig}
+\captionline{Exact region $t\le u\le s\le b$ with separately scaled axes,
+shown for $0<t<a$. Split at the dashed line to integrate through the saddle.}
+\medskip
+Reading the triangle by vertical slices gives, for $0\le t\le b$,
+\[
+ f(t)=\int_t^b H(s)\,ds,\qquad
+ \Pr(T>t)=\int_t^b(s-t)H(s)\,ds .
+\]
+The logarithm is integrable. For evaluation, Section 4.3 gives
+one convergent Gauss series for $H$ on both intervals. At zero
+the correction in Plate 3 starts with $-K_3h$ in the density.
+It makes the left slope exceed the right slope by $K_3=5/6$.
+\end{panel}
+\takeaway{Symmetry makes the two slopes at the corner equal and opposite. Thus $f'(0-)=5/12$ and $f'(0+)=-5/12$.}
+
+\plate{5}{MONODROMY}{What is the lowest possible order of an equation for the density?}
+{Plate 3 took a half-turn around a critical value. A full turn leads back to the same input, but it can change the solution.}
+\begin{panel}
+\sub{A loop can change the solution}
+Begin with the density on one open interval. Continue it around
+loops in the complex $t$-plane that avoid the critical values.
+The resulting linear actions on solutions form the monodromy group.
+\begin{fig}
+\draw[axis] (.46,1.34)--(11.5,1.34) node[right] {$t$};
+\foreach \x in {1.35,3.68,6,8.32,10.65}{\lowmark{(\x,1.34)}}
+\foreach \x in {3.68,8.32}{
+ \draw[solidline] (6,4.41)--(\x,2.22);
+ \draw[solidline,->] (\x,2.22) arc(90:310:.88);
+ \draw[solidline] (\x,2.22) arc(90:-50:.88);}
+\fill[ink] (6,4.41) circle(2.3pt) node[above=3pt] {same base point};
+\node[blue] at (2.03,3.26) {one loop};
+\node[blue] at (9.98,3.26) {another loop};
+\end{fig}
+\captionline{Schematic paths for six observations. Follow a stem out and
+back. A full turn can change the derivatives even at the same point.}
+\medskip
+A differential equation with coefficients rational in $t$ holds
+after every loop. Its order is the highest derivative it uses.
+Sections 5--7 show that the continued densities span a space of
+dimension
+\[
+ r=\lceil n/3\rceil+\lceil n/2\rceil-2 .
+\]
+Elimination gives a linear equation of order $r$. An equation
+of smaller order, if linear and homogeneous, could not accommodate
+$r$ independent solutions. What if we allow products of derivatives?
+\end{panel}\hfill
+\begin{panel}
+\sub{Look for a relation among the first $r$ entries}
+For a typical base point record $(f,f',\ldots,f^{(r-1)})$ after
+each loop. For $n\ge4$, Section 7 determines the smallest algebraic
+set containing these lists. Every polynomial relation holds on that set.
+\begin{fig}
+\fill[blue!7] (.6,1.25) rectangle (5.29,4.58);
+\foreach \x in {1.1,1.8,...,4.9}\draw[blue!40] (\x,1.25)--(\x,4.58);
+\foreach \y in {1.65,2.2,...,4.45}\draw[blue!40] (.6,\y)--(5.29,\y);
+\node[fill=white,inner sep=5pt] at (2.94,2.92) {all of $\mathbb C^r$};
+\node at (2.94,.54) {even $n$};
+\draw[solidline] (9.05,3.26) ellipse (1.92 and 1.36);
+\draw[secondary,->] (6.68,1.27)--(11.54,1.27);
+\foreach \x in {-1.32,-.54,.24,1.02}{
+ \pgfmathsetmacro{\y}{1.36*sqrt(1-(\x/1.92)^2)}
+ \draw[other,->] ({9.05+\x},4.85)--({9.05+\x},1.32);
+ \foreach \d in {-1,1}\fill[red] ({9.05+\x},{3.26+\d*\y}) circle(2.15pt);}
+\node[below] at (9.1,1.23) {shorter list};
+\node[rotate=90] at (6.68,3.33) {last derivative};
+\node at (9.05,.32) {odd $n$};
+\end{fig}
+\captionline{Schematic views. In the odd case, each vertical line
+fixes the shorter list. A marked intersection supplies a possible
+last entry on the quadratic surface.}
+\medskip
+For even $n$ the set is all of $\mathbb C^r$. No polynomial
+equation of order below $r$ is possible. For odd $n$, loops
+preserve a quadratic form. The set is exactly its level surface,
+with equation rational in $t$.
+\smallskip
+
+Section 7 proves that the last derivative actually occurs in
+this equation. For a generic shorter list it leaves a nonconstant
+polynomial in one unknown. Over $\mathbb C$ this has a root.
+Thus no polynomial relation can constrain the shorter list.
+\end{panel}
+\takeaway{At six observations the least orders are both three. At seven the least linear order is five and the least polynomial order is four.}
+
+\plate{6}{SEVEN OBSERVATIONS}{Can two finite tests see different things?}
+{At seven observations the loop actions have integer matrices. In the subgroup $G$ of determinant one we can test these actions in two ways.}
+\begin{panel}
+\sub{Fix the first result and vary the second}
+Reduce a matrix modulo $N$, or send it by a surjection $\pi$ to a
+finite group $H$ of odd order. Let $D_N$ and $K$ consist of elements
+sent to the identity by the first and second tests, respectively.
+\begin{fig}
+\fill[blue!9] (5.43,.69) rectangle (6.57,4.45);
+\foreach \i in {0,...,6}{
+ \foreach \j in {0,...,2}{
+  \highmark{({1.95+1.35*\i},{1.33+1.22*\j})}}}
+\foreach \j in {0,...,2}{
+ \draw[red,line width=1pt] (6,{1.33+1.22*\j}) circle(5pt);}
+\node[left] at (1.3,2.55) {$H$};
+\node at (6,4.93) {one fixed residue};
+\node at (6,.29) {attainable matrix residues};
+\end{fig}
+\captionline{Schematic product. Each dot represents a possible pair.
+The highlighted column still contains every value in $H$. The numbers
+of rows and columns are illustrative.}
+\medskip
+The key arithmetic input (Section 14) is that no matrix reduction
+of $G$ maps onto a cyclic group of odd prime order.
+Now $G/(D_NK)$ is a quotient of both the matrix image and $H$.
+If nontrivial, it would have a prime-order quotient by the
+Feit--Thompson odd order theorem. Thus $D_NK=G$.
+\smallskip
+
+It follows that $\pi(D_N)=H$. Multiply a matrix by an element
+of $D_N$ to change its second result to any value you want,
+without changing its residue.
+\end{panel}\hfill
+\begin{panel}
+\sub{Shrink a subgroup without losing any residue}
+Starting with $G$, repeatedly take the kernel of abelianization
+modulo three. The resulting quotients $G/G_j$ have odd order, so the left panel
+applies. By Section 14, $G_1$ is the fundamental group of a genus-19
+surface. Each later cover keeps loops with zero homology modulo three.
+\begin{fig}
+\foreach \j in {0,...,3}{
+ \foreach \k in {0,...,3}{
+  \draw[secondary!50] (3,{.85+1.16*\j})--(9,{.85+1.16*\k});}}
+\draw[solidline,line width=1.65pt] (3,4.33)--(9,.85)--(3,.85);
+\draw[solidline,line width=1.65pt,preaction={draw=white,line width=4pt}] (3,.85)--(9,4.33);
+\draw[highlight,dashed] (3,4.33)--(9,4.33);
+\foreach \j in {0,...,3}{
+ \highmark{(3,{.85+1.16*\j})}
+ \lowmark{(9,{.85+1.16*\j})}}
+\node at (6,4.91) {cut this edge};
+\node[left] at (2.73,2.59) {one side};
+\node[right] at (9.27,2.59) {other side};
+\end{fig}
+\captionline{Cut along a separating loop. Each side contributes an
+independent homology coordinate modulo three. A lifted boundary
+circle joins each pair of lifted sides. The diagram shows part of
+this graph. The heavy path bypasses the cut.}
+\medskip
+Triangulate the surface. A shortest essential edge loop is simple,
+since splitting at a repeat would give a shorter one. A nonseparating loop has nonzero
+homology modulo three, so it cannot lift closed to the next cover.
+A separating loop lifts to nonseparating loops by the bypass above.
+It cannot lift closed twice. Thus the shortest length grows every
+two steps and no fixed essential loop survives all the covers.
+\end{panel}
+\takeaway{Every nonidentity element eventually leaves the tower, yet every $G_j$ has the full image of $G$ at every modulus.}
+\end{document}
