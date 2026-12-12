@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1458
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Private C1457 continuation. Test the integral sphere Gram formula against symplectic and orthogonal arithmeticity criteria, keeping collisions and rank-one cases separate.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a269af-698c-7055-b572-fa96ff0b9964
+:ADDED: [2026-12-12 Sat 02:57]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 02:57]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1458 — Test arithmeticity of fixed-mass sunset monodromy via the sphere orbit
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a269af-698b-7069-8791-4f018ddb7fa5
+:ADDED: [2026-12-12 Sat 02:57]
+:END:
+
+Test arithmeticity of fixed-mass sunset monodromy via the sphere orbit
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a269af-698b-7069-8791-4f0077a15b56
+:ADDED: [2026-12-12 Sat 02:57]
+:END:
+
+Work only in notes/C1458/. Test finite index on the saturated integral period lattice of C1456–C1457. Require a rigorous argument, precise hypotheses on masses, arithmeticity and Picard–Lefschetz source checks, independent review, and an explicit list of unresolved cases. Private research, no release.
+
+* TODO Test arithmeticity of fixed-mass sunset monodromy via the sphere orbit
+:PROPERTIES:
+:ID: org:01a269af-698b-7069-8791-4eff44955e63
+:ADDED: [2026-12-12 Sat 02:57]
+:END:
+
+Transfer conifold conjugates to the fixed momentum group by normality over the threshold configuration stratum. Test symplectic transvection triples and the split orthogonal parabolic criterion on the C1457 Gram matrix. Treat arbitrary distinct noncolliding masses first, then repeated groups where valid. Stop at proved strata or exact obstructions.
