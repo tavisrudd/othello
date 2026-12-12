@@ -4,7 +4,7 @@
 
 Tavis Rudd · Working notes · December 2026
 
-[Integral monodromy (PDF)](sunset-monodromy.pdf) · [Congruence images (PDF)](sunset-congruence.pdf) · [First visual guide](visual_proof/integral-guide.pdf) · [Second visual guide](visual_proof/level-guide.pdf) · [Build instructions](#build)
+[Integral monodromy (PDF)](sunset-monodromy.pdf) · [Congruence images (PDF)](sunset-congruence.pdf) · [First visual guide](visual_proof/integral-guide.pdf) · [Second visual guide](visual_proof/level-guide.pdf) · [Build instructions](#build) · [GitHub repository](https://github.com/tavisrudd/sunset-monodromy)
 
 Keep the masses of a sunset graph fixed and move the squared momentum around its singular values. Which changes of the integration cycles can these loops produce?
 
@@ -24,45 +24,45 @@ Take masses 1, 2, 4, 8 and 16. Every subset has a different sum. The period latt
 
 The [first guide](visual_proof/integral-guide.pdf) starts with two cycles meeting once. That crossing fixes the integral scale for every intersection that follows.
 
-![Cover. A vanishing sphere and its translates.](visual_proof/integral-pages/page-1.png)
+[![Cover. A vanishing sphere and its translates.](visual_proof/integral-pages/page-1.png)](visual_proof/integral-guide.pdf)
 
-![Plate 1. The crossing torus meets the vanishing sphere once.](visual_proof/integral-pages/page-2.png)
+[![Plate 1. The crossing torus meets the vanishing sphere once.](visual_proof/integral-pages/page-2.png)](visual_proof/integral-guide.pdf)
 
-![Plate 2. A volume and a finite difference give the factorial.](visual_proof/integral-pages/page-3.png)
+[![Plate 2. A volume and a finite difference give the factorial.](visual_proof/integral-pages/page-3.png)](visual_proof/integral-guide.pdf)
 
-![Plate 3. Three exponential terms encode the intersection numbers.](visual_proof/integral-pages/page-4.png)
+[![Plate 3. Three exponential terms encode the intersection numbers.](visual_proof/integral-pages/page-4.png)](visual_proof/integral-guide.pdf)
 
-![Plate 4. Two factors determine the integer span of the translates.](visual_proof/integral-pages/page-5.png)
+[![Plate 4. Two factors determine the integer span of the translates.](visual_proof/integral-pages/page-5.png)](visual_proof/integral-guide.pdf)
 
-![Plate 5. The five-edge translate lattice has index 192.](visual_proof/integral-pages/page-6.png)
+[![Plate 5. The five-edge translate lattice has index 192.](visual_proof/integral-pages/page-6.png)](visual_proof/integral-guide.pdf)
 
-![Plate 6. A mass loop transports a momentum loop.](visual_proof/integral-pages/page-7.png)
+[![Plate 6. A mass loop transports a momentum loop.](visual_proof/integral-pages/page-7.png)](visual_proof/integral-guide.pdf)
 
-![Plate 7. Three transvections produce a shear for odd edge count.](visual_proof/integral-pages/page-8.png)
+[![Plate 7. Three transvections produce a shear for odd edge count.](visual_proof/integral-pages/page-8.png)](visual_proof/integral-guide.pdf)
 
-![Plate 8. Five reflections give opposite radicals for even edge count.](visual_proof/integral-pages/page-9.png)
+[![Plate 8. Five reflections give opposite radicals for even edge count.](visual_proof/integral-pages/page-9.png)](visual_proof/integral-guide.pdf)
 
-![Plate 9. A second turn separates two directions with just two singleton masses.](visual_proof/integral-pages/page-10.png)
+[![Plate 9. A second turn separates two directions with just two singleton masses.](visual_proof/integral-pages/page-10.png)](visual_proof/integral-guide.pdf)
 
 ## Why the level is forty-eight
 
 The [second guide](visual_proof/level-guide.pdf) follows the five-edge calculation from the sphere lattice back to the full lattice. The local tests at two and three require moduli 16 and 3.
 
-![Cover. Why the level is forty-eight.](visual_proof/level-pages/page-1.png)
+[![Cover. Why the level is forty-eight.](visual_proof/level-pages/page-1.png)](visual_proof/level-guide.pdf)
 
-![Plate 1. The question of membership at fixed masses.](visual_proof/level-pages/page-2.png)
+[![Plate 1. The question of membership at fixed masses.](visual_proof/level-pages/page-2.png)](visual_proof/level-guide.pdf)
 
-![Plate 2. Thirty-two spheres suffice to generate the sphere subgroup.](visual_proof/level-pages/page-3.png)
+[![Plate 2. Thirty-two spheres suffice to generate the sphere subgroup.](visual_proof/level-pages/page-3.png)](visual_proof/level-guide.pdf)
 
-![Plate 3. The group fixes a vector with its sign at three.](visual_proof/level-pages/page-4.png)
+[![Plate 3. The group fixes a vector with its sign at three.](visual_proof/level-pages/page-4.png)](visual_proof/level-guide.pdf)
 
-![Plate 4. The pairing graph splits twelve dimensions in half at two.](visual_proof/level-pages/page-5.png)
+[![Plate 4. The pairing graph splits twelve dimensions in half at two.](visual_proof/level-pages/page-5.png)](visual_proof/level-guide.pdf)
 
-![Plate 5. Six commutators supply the missing direction.](visual_proof/level-pages/page-6.png)
+[![Plate 5. Six commutators supply the missing direction.](visual_proof/level-pages/page-6.png)](visual_proof/level-guide.pdf)
 
-![Plate 6. The diagonal turn contributes eight cosets at two.](visual_proof/level-pages/page-7.png)
+[![Plate 6. The diagonal turn contributes eight cosets at two.](visual_proof/level-pages/page-7.png)](visual_proof/level-guide.pdf)
 
-![Plate 7. Level eight fails for every possible marking of the ambient lattice.](visual_proof/level-pages/page-8.png)
+[![Plate 7. Level eight fails for every possible marking of the ambient lattice.](visual_proof/level-pages/page-8.png)](visual_proof/level-guide.pdf)
 
 ## Build
 

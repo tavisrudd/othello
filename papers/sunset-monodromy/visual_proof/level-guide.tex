@@ -9,7 +9,8 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Why the level is forty-eight},
  pdfauthor={Tavis Rudd},pdflang={en},pdfsubject={Congruence Images of the Fixed-Mass Sunset Group}}
-\newcommand{\repolink}[1]{\href{https://github.com/tavisrudd/sunset-monodromy}{\mono{#1}}}
+\newcommand{\repofooter}{\makebox[0pt][l]{\makebox[\linewidth]{%
+ \href{https://github.com/tavisrudd/sunset-monodromy}{\mono{github.com/tavisrudd/sunset-monodromy}}}}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{cobalt}{HTML}{254C87}
 \definecolor{red}{HTML}{AD3D28}
@@ -29,7 +30,7 @@
  {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
 \newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
  {\centering\sz{13}{16}\bfseries #1\par}
- \vspace{14pt}\repolink{VISUAL PROOF / SUNSET CONGRUENCE}\hfill\mono{\pageno/7}}
+ \vspace{14pt}\repofooter\mono{VISUAL PROOF / SUNSET CONGRUENCE}\hfill\mono{\pageno/7}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
 \newcommand{\D}{\mathcal D}
 \tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
@@ -74,7 +75,7 @@
 \color{ink}\sz{10.5}{12.6}
 \abovedisplayskip=10pt\belowdisplayskip=10pt
 \abovedisplayshortskip=8pt\belowdisplayshortskip=9pt
-\repolink{VISUAL PROOF / SUNSET CONGRUENCE}\par
+\mono{VISUAL PROOF / SUNSET CONGRUENCE}\par
 \vfill
 \begin{minipage}[c]{.44\linewidth}
  {\sz{32}{37}Why the level\\is forty-eight\par}
@@ -95,7 +96,7 @@
  meets six columns.}
 \end{minipage}
 \vfill\ruleline\vspace{10pt}
-\repolink{VISUAL PROOF / SUNSET CONGRUENCE}\hfill\mono{SEVEN PLATES}
+\repofooter\mono{VISUAL PROOF / SUNSET CONGRUENCE}\hfill\mono{SEVEN PLATES}
 
 \plate{1}{THE QUESTION}{How much information decides membership?}
 {Fix five positive masses with all subset sums distinct. Varying momentum squared around loops transports the cycles of the sunset hypersurface.}
