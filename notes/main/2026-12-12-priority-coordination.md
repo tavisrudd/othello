@@ -6,6 +6,8 @@ This is a dispatch plan for Tavis and the agents. Card state stays in `c`. The r
 
 ## First dispatch
 
+Packet A has a returned review. The three release edits and the remaining checks are in `2026-12-12-sunset-a-review.md`.
+
 1. **Tavis** can upload A and B to separate fresh ChatGPT conversations today. Use `00-DISPATCH.md` in `~/Downloads/priority-2026-12-12-private/`. Run C alongside them if capacity allows. The same briefs live in `notes/main/2026-12-12-chatgpt-briefs.md`. Keep the mathematical review and the directed literature search in separate chats. Return the reports with the packet letter and source revision.
 2. **Astra, local coordinator**, prepare the sunset scope and public dependency check first. **Current finite-geometry lead**, prepare the exact all-field-size theorem chain in parallel. Each lead owns their source files. Use existing proofs, definitions and working figures. Avoid a new derivation or editorial rewrite unless a specific defect requires it. Only the coordinator edits shared registration and portfolio files, in release order.
 3. **Sol and Terra**, when needed, take separate bounded questions such as reproducing a disputed calculation or checking an imported hypothesis. Send a short finding with a locator and remedy. Do not spend two full contexts on an unchanged proof. A fresh local Astra or Fable handles the required journal-style cold read of each first-release manuscript. ChatGPT supplies useful additional scrutiny. Existing private note reports and outside feedback do not automatically cover the final assembled version.
