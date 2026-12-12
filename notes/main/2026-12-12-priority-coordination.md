@@ -23,9 +23,9 @@ Use `c ID` for live card state. These are research sources and priorities, not i
 
 **B** has cleared the joined mathematical read. The normalization, carry and symplectic reduction are repaired at `68d479fda`. See `2026-12-12-rigidity-b-review.md`. Next compare the exact marked quotient, then decide scope and obtain a fresh read of the assembled manuscript.
 
-**C1015** has two independent packets for the human proof and regular-case attribution. See `notes/C1015/2026-12-12-pencil-dispatch.md` for replay results and coverage.
+**C1015** starts with the blind proof review, followed by the regular-case comparison in a separate fresh chat. The two can run at once. See `notes/C1015/2026-12-12-pencil-dispatch.md` for replay results and coverage.
 
-**C** retained both terms in the uniformity review. See `notes/C1445/2026-12-12-skewness-window-review.md`. The returned comparison identifies an independent-sum route. Check its relative estimates and both conditional widths before deciding which statements lead. The two formats of the original referee report count as one review.
+**C** retained both terms in the uniformity review. See `notes/C1445/2026-12-12-skewness-window-review.md`. The reduction in the returned comparison passed a separate check conditional on the imported tail estimates. See `notes/C1445/2026-12-12-skewness-window-comparison.md`. Keep the graph proof for relative control of a rare component. Check both conditional widths independently. The two formats of the original referee report count as one review.
 
 **E · separate** keeps its existing C1446 team. See `2026-12-12-five-sample-e-review.md`. The new argument via two embeddings and a denominator bound deserves review before more fibration work. Verify the imports and numerical enclosures.
 
@@ -42,7 +42,7 @@ Use `c ID` for live card state. These are research sources and priorities, not i
 |---|---|---|---|
 | A | C1456–59, fixed-mass sunset arithmetic. Arithmetic geometers and Feynman period specialists | Integral sphere orbit and finite index for the stated fixed-mass hypotheses. Include the odd-edge membership criterion and five-edge least level 48 if cleared. | Check the earlier closed-period dependency against the public `sunset-order`. Give exact credit for pre-existing matrices. If only the five-edge computation fails, keep the independent general theorem. |
 | B | C1444 and C1447, finite geometers and coding theorists | All prime powers, projective rank at least four, exterior checks modulo coboundaries and the Witt carry. The joined review covers the embedded symplectic theorem with its characteristic-two exception. | Projective theorem can stand alone. Exclude the conjecture for all buildings, expansion, unverified cohomology deductions and rank-five census. Keep the general-field question C1448 for later. |
-| C | C1445, probabilists and analytic combinatorialists | Positive centered flow count, moment transition and the shifted coexistence window with its two-atom law under moment bias. | Uniformity check passed. Compare with sharp independent-sum asymptotics and check the new peak widths separately. No sampling code or digit algorithms. |
+| C | C1445, probabilists and analytic combinatorialists | Positive centered flow count, moment transition and the shifted coexistence window with its two-atom law under moment bias. | Uniformity check passed. Verify the tail theorem used for comparison and check the new peak widths separately. No sampling code or digit algorithms. |
 | D | C1460–61, readers of A interested in the actual integral | Pure translations, exact three- and five-edge indices and the quartic action. | Needs A and the relevant uncut and discrete lemmas. Hold for a separate disclosure decision after A. No wait for seven edges. |
 | E · independent | C1446, K3 and special-function specialists | Five-observation formula if the new scale argument passes verification. | Existing team retains ownership. The interval only decides the multiplier after the ratio and denominator proofs. |
 
@@ -84,10 +84,10 @@ The five ZIPs in the local dispatch folder were assembled from `0a2fadbfb4e7e454
 
 ## Follow-up dispatch
 
-Private directory `~/Downloads/priority-2026-12-12-followup/`. Every ZIP includes its full prompt in `00-START-HERE.md`. Use a separate fresh conversation per check. Preserve returned reports and avoid repeating a completed assignment.
+Private directory `~/Downloads/priority-2026-12-12-followup/`. The local `00-DISPATCH.md` lists sending order. Every ZIP includes its full prompt in `00-START-HERE.md`. Use a separate fresh conversation per check. Preserve returned reports and avoid repeating a completed assignment.
 
 1. Send `B-comparison.zip` first. It uses the repaired proof at `68d479fda`.
-2. Run `C1015-referee.zip` and `C1015-comparison.zip` at `dba4d55ce` alongside the C checks. Both C1015 digests are in the pencil dispatch. `C-comparison-report.md` has returned. Keep `C-peaks-referee.zip` independent.
+2. Start `C1015-referee.zip` first. Send `C1015-comparison.zip` in a separate chat without waiting. Both use `dba4d55ce` and run alongside the C checks. Both C1015 digests are in the pencil dispatch. `C-comparison-report.md` has returned. Keep `C-peaks-referee.zip` independent.
 3. Then use `D-comparison.zip` before C880. The C and D snapshots are from `4677a1d3b`.
 4. The C1446 team can use `E-period-check.zip` now, independently of the queue. It supplies the new proof candidate, the underlying excerpts and the list of imports to verify.
 
