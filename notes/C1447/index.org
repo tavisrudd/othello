@@ -85,3 +85,4 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
 - Fresh adversarial referee (gpt-6.3-astra, high): accepted after minor repairs, all applied
   (=2026-12-12-c1447-proof-review-codex-astra.md=). Conditional on C1444 Theorem C.
 - Reach review: =2026-12-12-c1447-reach-ceiling-codex-astra.md=.
+- December DOI route B. The [[file:../main/2026-12-12-rigidity-b-review.md][joined proof review]] checked the embedded theorem together with [[file:../C1444/index.org][C1444]] Theorem C. Use =68d479fda= and retain the quotient height domain and zero diagonal. Compare prior polar-space results before manuscript framing. The general building question stays separate.

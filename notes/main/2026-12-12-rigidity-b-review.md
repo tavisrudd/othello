@@ -2,9 +2,20 @@
 
 12 December 2026 · Private handoff for C1444 and C1447
 
-**Hold the uncorrected proof.** The reviewer accepts both statements with the repairs below. I checked the main defect against the full source, including the two normalization sites and the lift used in the orthogonal model. The proposed correction works locally without changing the field or dimension ranges. The lane lead should integrate it and recheck the joined proof before treating the packet as ready. This is an erratum for an internal proof. No published paper is implicated by this check.
+**The proof hold is lifted at `68d479fda`.** The earlier zero-word objection is valid for the frozen first dispatch. The repairs below are now in the two proof sources and the elementary Lemma P file. A fresh local referee read the joined mathematical argument. The remaining release questions are prior work, author scope and review of the assembled manuscript. No published paper was implicated.
 
-## Required change to C1444 §6.3
+## Joined review and disposition
+
+* Projective calculations `51899d3b9`, symplectic reduction `1292aac2d`, elementary translation proof `2a0f22424`. The latter handles dependent pairs by prime-field additivity, centres on the distinguished lifted line, averaging an additive section, arbitrary linear changes of summand lifts and the binary count.
+* A fresh Astra cold referee read the full proof excerpts at `2a0f22424`. Accept after minor revision. The strongest step was the affine-stabilizer invariant from powers of lifted translations. No major comments. The referee found both reductions sound, including the binary rank-four base and the zero-diagonal symplectic result at rank three. This is a proof review, with no opinion on external priority.
+* All three minor points applied at `68d479fda`. The projective kernel for rank three is now stated separately from the rank-four reduction. The symplectic height domain is the quotient at each point. The elementary dilation needs only a power. Any lift of the generator has its $(q-1)$st power in an additive kernel killed by $p$. Taking its $q$th power therefore produces the same dilation, with trivial point-height displacement and order dividing $q-1$. This is valid for the binary field too.
+* Checked the proof dependencies in order. Rank-three height kernel → affine-stabilizer Lemma P → rank-four double perspectivities and hyperplane induction → embedded symplectic completion. The general height kernel uses the rank-three result independently. The $R$ detector and carry nonvanishing prove directness. Keep the projective rank $r\ge4$, symplectic rank $n\ge3$, all finite fields and zero diagonal. The comparison packet omits experiments and the unrestricted-diagonal variant. No new computational claims or changes to proof gates.
+
+## Mystery ledger · ej + tt
+
+The missing primitive values are free linear data, now harmless after normalization. The new dilation shortcut removes Singer averaging in Lemma 4. The characteristic-two correction arises from the single quadratic-refinement direction after the mixed-difference check. The precise novelty beyond coordinatization, abstract lift classification and polar-space results is unresolved. Test the marked quotient and the elementary proof separately. A comparison showing prior coverage would change the framing. No claim for all buildings or group cohomology follows from this review.
+
+## Frozen review · projective correction
 
 In `notes/C1444/2026-12-11-c1444-deformation-ceiling.md`, after Theorem H(c), the word vanishes on all lines in $U$ and all lines through $e$. The primitive of its scalar restriction to a plane is still ambiguous by a linear functional.
 
@@ -26,4 +37,4 @@ For example let $d=0$, $U=\langle e_1,e_2,e_3\rangle$, $e=e_4$, $u=e_1$, $u'=e_1
 
 ## Evidence
 
-Read `~/Downloads/Packet-B-rigidity-review-0a2fadbf.md` in full, SHA-256 `0c0b6a5af206add22314c1820dad72fbb20554638973dfea2741c94bf6b2d8ba`. The counterexample, normalization, carry and secondary corrections above come from that review. Verified the B manifest's three supplied hashes and all three source hashes against `0a2fadbfb4e7e454252f5537f88bbe5dc583de09`. Projective, elementary and symplectic supplied excerpts contain 75, 128 and 261 lines respectively. The original source files still matched their pinned bytes at this check. This disposition leaves the owning teams' files unchanged.
+Read `~/Downloads/Packet-B-rigidity-review-0a2fadbf.md` in full, SHA-256 `0c0b6a5af206add22314c1820dad72fbb20554638973dfea2741c94bf6b2d8ba`. The counterexample, normalization, carry and secondary corrections above come from that review. Verified the B manifest's three supplied hashes and all three source hashes against `0a2fadbfb4e7e454252f5537f88bbe5dc583de09`. Projective, elementary and symplectic supplied excerpts contain 75, 128 and 261 lines respectively. The original source files still matched their pinned bytes at this check. This describes the original snapshot. The joined review above supersedes its proof hold.
