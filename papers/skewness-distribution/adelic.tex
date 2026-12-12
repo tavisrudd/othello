@@ -1,0 +1,729 @@
+\section{Which matrices occur at every modulus?}\label{sec:adelic}
+
+At seven observations even a complete list of the images at
+prime powers would leave a question. Can two matrices, each
+of which occurs separately, occur together? For example,
+prescribe the identity at three and $T_cT_d$ at five.
+Both have determinant one and trivial spinor norm. Yet one
+of them fixes three letters and the other cyclically permutes
+those same letters. No word has both reductions.
+
+We describe the three letters and prove that after matching
+signs this is the only condition linking different primes.
+Section~\ref{sec:index} gives the resulting index at any
+modulus. In particular, for an integral isometry there is a
+single test. Its reduction must occur modulo $30$.
+
+Keep the pairing of Section~\ref{sec:seven} and put
+$Q(v)=(v,v)/2$. Use the reflections $T_a,\ldots,T_f$,
+each with determinant $-1$. Write $O_p=O(\Lambda\otimes\Z_p)$.
+The closure of $\Gamma$ in $\prod_p O_p$ consists of all tuples
+that can be matched by words modulo any finite list of prime
+powers. A subgroup \emph{supported at $p$} has identity
+coordinates everywhere else.
+
+\subsection{The compatibility rule}\label{sec:rule}
+
+Let $x,y,z$ count letters modulo two in the respective pairs
+$af,be,cd$. By Theorem~\ref{thm:seven} and the three conjugacies
+in its proof these give the full abelianization of $\Gamma$.
+Write $\epsilon=x+y+z$. A word has determinant $(-1)^\epsilon$
+and spinor norm $3^y5^z$ modulo squares.
+
+At an odd prime split the lattice orthogonally into blocks
+of scales $p^i$, that is, blocks with Gram matrix $p^i$ times
+a matrix with unit determinant. The graded spaces
+carry the resulting nonsingular forms over $\mathbf F_p$
+after division by the scale. In order of increasing scale the
+reduction of an integral isometry is lower block triangular.
+Indeed its adjoint is integral, so the block from scale $p^j$
+to $p^i$ for $i<j$ is divisible by $p^{j-i}$. The diagonal
+blocks therefore give actions on the graded spaces.
+Use $B_3$ for the signed permutations of three axes, with
+separate parities for sign changes and for permutations of axes.
+
+\begin{theorem}\label{thm:adelic}
+A tuple in $\prod_p O_p$ belongs to the closure of $\Gamma$
+exactly when a single choice of $x,y,z$ satisfies the following
+conditions. The graded bases are given just below.
+\begin{enumerate}
+\item At two require membership in $O^*$ of
+Proposition~\ref{prop:dyadic}, determinant $(-1)^\epsilon$
+and spinor norm $3^y5^z$ over $\Q_2$.
+\item At three the scales are $1,3,9$ with dimensions $3,1,1$.
+The first action lies in $B_3$ with sign-change parity $x$
+and permutation parity $z$. The last two signs are
+$(-1)^y$ and $+1$.
+\item At five the scales are $1,5$ with dimensions $3,2$.
+The first action lies in $B_3$ with sign-change parity $y$
+and permutation parity $x$. The second lies in the $S_3$
+generated there by $T_c,T_d$ and has parity $z$.
+\item The permutation of the three axes at three equals the
+permutation on the second space at five. Identify the two
+copies of $S_3$ by matching the ordered generators $T_c,T_d$.
+\item At every $p\ge7$ require determinant $(-1)^\epsilon$
+and spinor norm $3^y5^z$ over $\Q_p$. At seven require also
+trivial action on the radical line modulo seven.
+\end{enumerate}
+For the closure of $G$ add $\epsilon=0$.
+\end{theorem}
+
+We prove the theorem in four steps. We compute the two small
+graded groups, lift them, construct independent actions at
+all primes from seven on, and determine the common quotients
+at the remaining three primes.
+
+\subsection{The three letters}\label{sec:graded}
+
+The determinant of the divided pairing on $\Lambda$ is
+$9450$, by the reversal minors in Section~\ref{sec:seven}.
+The reversal basis has index eight. In the calculations
+below we project orthogonally off each earlier block before
+dividing the form on a later block.
+
+At three split off $M=\langle a,c,d\rangle$ of determinant 5150.
+The projected $b,e$ have Gram matrix divided by three congruent
+to
+\[
+ \begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+Splitting off the projected $b$ gives the middle line, and the
+last line is represented modulo three by $b+e$. By the
+determinants the lattice is isometric to
+$-I_3\perp\langle-3\rangle\perp\langle-9\rangle$ (lift orthogonal
+bases and unit square roots). Modulo three on $M$ take
+$a=e_1,c=e_2+e_3,d=e_1+e_2$. Thus $f$ projects to $a+c-d=e_3$.
+The three reflections in $a,c,d$ generate all signed
+permutations, hence the full $O_3(3)$ (the vectors of norm $-1$
+are the six signed coordinate vectors). They fix the complement.
+The two reflections in $b,e$ negate the middle line and act
+trivially on the other graded pieces. All six fix the last line.
+This gives $B_3\times C_2\times1$, of order 96.
+
+At five split off $M=\langle a,b,f\rangle$ of determinant 366.
+Project $c,d$ off $M$. Their Gram matrix divided by five is
+congruent to
+\[
+ \begin{pmatrix}2&4\\4&2\end{pmatrix}.
+\]
+The first space has orthonormal basis $b,b-a,f+b-a$. Here $b,e$
+act by first and third coordinate sign changes and $a,f$ by
+adjacent swaps. On the second space $c,d$ give reflections with
+product of order three, independently of the first. Thus the
+graded image is $B_3\times S_3$, of order 288. In these bases the
+sign coordinates and the simultaneous permutations in
+Theorem~\ref{thm:adelic} agree on all six generators.
+
+\subsection{Lifting at three and five}\label{sec:lift35}
+
+We must show that every isometry in the kernel of the graded
+action is obtained as a limit. Ordinary divisibility by $p$ would
+miss the off-diagonal blocks. For weights $w_i$ equal to the
+scale exponents give a matrix entry $p^s E_{ij}$ degree
+$2s+w_i-w_j$. The degree of a matrix is the minimum over its
+nonzero entries, taking the valuation for $s$. Degrees add as
+lower bounds under multiplication. Adjoint preserves degree in
+diagonal bases. Write $K_n$ for isometries whose difference from
+identity has degree at least $n$, for $n\ge1$. Thus $K_1$ is the
+graded kernel. The successive layers are those of skew-adjoint
+matrices of like degrees, by the Cayley bijection
+$X\mapsto(1+X/2)(1-X/2)^{-1}$. Indeed a positive-degree matrix is
+topologically nilpotent, the inverse transform is
+$g\mapsto2(g-1)(g+1)^{-1}$, and both transforms preserve the
+first symbol. Here a symbol means the class in the layer of the
+given degree modulo the next degree. Commutators induce the
+matrix bracket.
+
+At three in the diagonal basis above write
+\[
+ X_i=E_{4i}-3E_{i4},\quad Y=E_{54}-3E_{45},\quad Z_i=E_{5i}-9E_{i5}
+ \quad(1\le i\le3).
+\]
+In degrees $1+2j$ the symbols are $3^j X_i,3^j Y$. In degrees
+$2+2j$ they are $3^j Z_i$ and $3^{j+1}(E_{ih}-E_{hi})$ for $1\le
+i<h\le3$. In degree one the complement component of $f=a+c-d+e-b$
+has nonzero middle projection $-2b$ modulo the last line.
+Multiply its reflection by an element of the $acd$ group matching
+the first graded reflection. This leaves a nonzero $X$ component
+and no $Y$ component, since $f$ has unit half norm and pairs with
+the middle line in $3\Z_3$. Conjugates span all $X_i$. Also
+$T_eT_b$ sends $b$ to $b+(b+e)$ modulo three, giving the last
+symbol $Y$ after subtracting $X$ components. Now
+\[
+ [Y,X_i]=Z_i,\quad [X_i,X_h]=-3(E_{ih}-E_{hi}),\quad
+ [X_i,Z_i]=3Y,\quad [Y,Z_i]=-3X_i.
+\]
+These brackets with degree one give all successive layers,
+including after multiplication of the second entry by powers of
+three. No cubing assumption at the first layer is needed.
+
+At five the first layer is $\operatorname{Hom}(\bar M,\bar N)$
+for the later plane $N$, and the second is $\mathfrak{so}(\bar
+M)\oplus\mathfrak{so}(\bar N)$ with a factor five. The element
+$(T_aT_c)^2$ lies in $K_1$ and sends $a$ to $a+6c$ modulo five.
+Its first symbol has rank one. Indeed $T_a$ is block diagonal and
+$T_c$ is a shear from $M$ in direction $c$ followed by a
+reflection on the plane modulo five. The first symbol therefore
+takes values in the line of $c$. Conjugates span the first layer
+since both natural modules are irreducible under their
+independent factors (the order-three element has no eigenline on
+the second). For first symbols $X,Y$ the bracket gives
+\[
+ (Y^*X-X^*Y,\ YX^*-XY^*)
+\]
+using the unit forms. Rank-one maps with a common nonisotropic
+target give all the first summand alone, and those with a common
+nonisotropic source give all the second alone. Fifth powers raise
+the degree by two and preserve the symbol in these
+identifications, since $(1+Z)^5=1+5Z$ up to terms of degree at
+least $n+3$ for $Z$ of degree $n\ge1$. Thus every layer is full.
+
+Completeness gives $K_1$ at both primes. Modulo $p$ its size is
+$p^7$ at three and $p^6$ at five, by the freely chosen strictly
+lower blocks in skew-adjoint coordinates. For ordinary congruence
+levels from $p^k$ to $p^{k+1}$, $k\ge1$, the Cayley bijection on
+$p^k$ times the integral skew-adjoint lattice gives size
+$p^{10}$.
+
+\subsection{Independent actions from seven on}\label{sec:supported}
+
+Fix $p\ge7$. We show that the closure contains, supported at $p$, the entire subgroup with
+determinant one, trivial spinor class and trivial radical action when
+$p=7$.
+
+\paragraph{Three directions suffice to start.} Use $abc$ except
+at 11, where we use $abf$. The respective determinants are 660
+and 366, so the ternary span $W$ is unimodular. By the odd-prime
+analysis in Section~\ref{sec:nilpotent} the residual even triple
+contains $\mathrm{PSL}_2(p)$ in the action on the conic. This
+subgroup occurs supported at $p$ already modulo $p$. To see this
+first take any finite list of other prime powers. In the even
+triple their simultaneous image has no composition factor
+$\mathrm{PSL}_2(p)$. Indeed the other odd local images have only
+solvable factors and possibly $\mathrm{PSL}_2(q)$ for a different
+prime $q\ge5$ by the same analysis. At two the triple has
+residual group inside $S_4$ for $abc$ and a disjoint swap and two
+overlapping swaps for $abf$, and the kernel is a 2-group. The
+assertion for a subdirect product follows by induction, since the
+kernel over the earlier coordinates projects to a \emph{normal}
+subgroup of the last factor.
+
+The subgroup obtained at $p$ by fixing the other coordinates
+pointwise is normal. The quotient is also a quotient of the other
+image, so this subgroup must contain the simple group. Fix a
+prescribed element of the simple group in the residual image at
+$p$. The closed subsets of the compact adelic triple closure
+prescribing this element and the identity at finitely many other
+prime powers have the finite intersection property. Compactness
+gives the supported assertion. Work inside the closure of the
+triple here, so the complement of $W$ is fixed.
+
+All the principal layers on $W$ occur supported too. Take a
+supported lift $I+Y$ of a nonidentity unipotent. Since
+$Y^3=0\bmod p$, the binomial expansion gives
+\[
+ (I+Y)^p=I+p(Y-Y^2/2)\pmod {p^2}.
+\]
+The endpoint term $Y^p$ is divisible by $p^2$ for $p\ge7$, and
+the symbol is nonzero. The conjugate symbols under the triple
+span the skew-adjoint algebra, by absolute irreducibility of the
+ternary reflection action and its determinant twist
+(Lemma~\ref{lem:ternary}). Powering by $p$ passes from each
+positive layer to the next, giving the assertion. In particular
+all integral orthogonal transvections in a split plane of $W$
+with parameters in its complement in $W$ occur supported, since
+their reductions have order one or $p$ and hence lie in
+$\mathrm{PSL}_2(p)$. Here and below $W$ contains a hyperbolic
+plane by isotropy modulo $p$ and nonsingular lifting.
+
+\paragraph{Extending the parameters.} For an isotropic vector $u$ and $h\perp u$ put
+\[
+ E_u(h)v=v+(v,u)h-(v,h)u-Q(h)(v,u)u.
+\]
+These isometries add their parameters modulo $u$. Fix a
+hyperbolic basis $u,v$ of a plane in $W$, $(u,v)=1$, and let $M$
+be its complement in the full lattice. We claim that every
+$E_u(h),E_v(h)$ for $h\in M$ occurs supported.
+
+Take either of two further directions $t$ completing the triple
+to a basis. Write $t=z+r$ in $W\perp W^\perp$. Both projections
+are nonzero modulo $p$, by the pairings with the triple and the
+integral basis. We will use an integral reflection derived from
+$T_t$ that fixes a primitive isotropic vector of $W$ and moves a
+transverse parameter in direction $r$.
+
+Work first modulo $p$. Let $\delta$ be the $Q$-value of a
+generator of the perpendicular line in $W$ to a hyperbolic plane.
+Choose
+\[
+ C=\delta b^2,\qquad C+Q(r)=\delta a^2,\qquad ab\ne0 .
+\]
+Indeed a nonzero difference of squares has $p-1$ representations
+and at most four use a zero entry. For zero take $a=b=1$. Choose
+$s$ in $W$ with
+\[
+ (s,z)=Q(r)-Q(z),\qquad Q(s)=C.
+\]
+For anisotropic $z$ the linear condition leaves a nonsingular
+binary plane representing every value. For isotropic $z$ the
+prescribed pairing is $Q(r)=Q(t)\ne0$ and adding multiples of $z$
+achieves any desired value. Now $s^\perp$ in $W$ is split by the
+choice of class, $Q(s+z)=C+Q(r)$ and $T_t(s+z)=s-r$.
+
+Lift $s$ integrally preserving the pairing equation, possible
+since $z$ is primitive. Choose $w$ in $W$ perpendicular to $z$
+with unit $Q$-value of class $\delta$. Modulo $p$ this uses a
+nondegenerate binary plane if $z$ is anisotropic, and the very
+definition of $\delta$ otherwise. Lift the linear equation as
+before. Then $T_{s+z}T_w$ belongs to the supported ternary group.
+It has square spinor class and determinant one. Indeed on the
+finite ternary special orthogonal group the spinor kernel is
+precisely $\mathrm{PSL}_2(p)$, since it contains this perfect
+group, the conic action embeds in $\mathrm{PGL}_2(p)$ and both
+spinor values occur by products of unit reflections. Reduction of
+integral unit reflections respects spinor classes.
+
+Conjugate this supported product by the global $T_t$. We obtain
+$T_{s-r}T_w$ supported. Since $T_w$ preserves $W$, conjugation
+gives all ternary transvections on $T_{s-r}W$. Take a primitive
+isotropic vector $u'$ in $W\cap s^\perp$, possible by the
+residual splitting. The reflection fixes $u'$ and sends the
+parameter $s$ to a vector with $W^\perp$ component
+\[
+ \frac{2Q(s)}{Q(s)+Q(r)}r,
+\]
+a unit multiple of $r$. Subtract the old parameter in $W$ to get
+$E_{u'}(r)$ up to unit scaling of the parameter. More precisely
+one may start with every multiple of $s$, hence gets every
+multiple of $r$. The supported ternary group moves the line of
+$u'$ to either fixed hyperbolic line. Indeed the finite
+projective special linear group is transitive on the conic, and
+integral isotropic lifts of a given line are related by ternary
+transvections (in a hyperbolic basis normalize the coordinate
+that is a unit). This proves the extension assertion since the
+two $r$ form a basis of $W^\perp$.
+
+\paragraph{Generation by transvections.} The supported
+transformations above belong to the special orthogonal spinor
+kernel and fix the radical modulo $p$. Their parameters add and
+can be halved, so the spinor assertion follows even without a
+reflection formula. They generate the entire integral subgroup
+with these properties. For $h\in M$ with $Q(h)$ a unit the
+product
+\[
+ E_u(h) E_v(h/Q(h)) E_u(h)
+\]
+sends $v\mapsto-Q(h)u$, $u\mapsto-v/Q(h)$ and acts on $M$ by
+$T_h$. This follows by substitution. With $h$ and a unit multiple
+of $h$ we therefore obtain every diagonal action
+$D(\lambda):u\mapsto\lambda u,\ v\mapsto\lambda^{-1}v$ for square
+units $\lambda$, trivial on $M$.
+
+For an isometry $g$ in the asserted kernel, write $g u=\alpha
+u+\beta v+m$. Its pairing ideal is the unit ideal. If neither
+coefficient is a unit, choose a parameter paired to $m$ by a unit
+and apply $E_u$ to make $\alpha$ a unit. Interchange the two
+lines if needed. A transvection then removes $m$ and isotropy
+leaves a multiple of $u$. The stabilizer of this line is
+generated by $E_u(M)$, $D(\lambda)$ and $O(M)$, directly by
+clearing the $M$ component of the image of $v$. The remaining
+isometry of $M$ has determinant one and trivial radical action.
+Match an orthogonal basis of its unimodular part by reflections
+of unit $Q$ (one of the sum and difference always has unit
+value). The possible last scale-seven line cannot be negated.
+Thus the $M$ action is a product of an even number of such
+reflections. Remove it with the displayed three-transvection
+products, in pairs. What remains is $D(\lambda)$ of trivial
+spinor class, so $\lambda$ is a square by writing the diagonal as
+a product of two reflections in the hyperbolic plane. This proves
+the supported assertion.
+
+\subsection{The common quotients}\label{sec:glue}
+
+For three and five consider the full simultaneous image. The
+common quotient of the two projections is obtained from either by
+dividing by its subgroup supported away from the other (the
+elementary subdirect product argument of Lemma~\ref{lem:common},
+also valid for compact groups). Every finite quotient at three
+has order divisible only by two and three. Consequently the
+common quotient factors through $B_3\times S_3$ at five. We have
+already exhibited the common quotient
+\[
+ C_2^2\times S_3,\qquad (x,y,\text{permutation from }c,d).
+\]
+A strictly larger one would also project to the permutation $S_3$
+on the three axes at five. Indeed $B_3\simeq C_2\times S_4$ by
+the central inversion and action on four body diagonals. The
+kernel of the displayed quotient on the five-side is the $A_4$
+inside $S_4$, whose only proper subgroups normal in $S_4$ lie in
+the Klein four-group, the kernel of the axis permutation there.
+
+Such an extra permutation quotient is impossible at three. Its
+sign would be $x$. The map onto its translation subgroup $C_3$ on
+the inverse image of $A_3$ would have conjugation character $x$.
+On the three-side filter by the graded kernel and the layers of
+Section~\ref{sec:lift35}. On restricting to the independent
+diagonal sign changes of the first space, realized by $acd$
+modulo three, $x$ is the product of all three. If the graded
+kernel contributes nontrivially, take the deepest layer subgroup
+with nontrivial translation image, which exists by continuity.
+Its quotient by the next subgroup would have to supply this
+character. No layer has it as a constituent. In fact they occur
+in Hom spaces on the graded lines, on which at most two of the
+signs occur in each matrix entry. Thus this permutation quotient
+factors through the graded group at three. In $B_3\times C_2$ the
+diagonal signs are a normal 2-group and must die in any
+surjection to $S_3$. This contradicts the prescribed sign. Hence
+the common quotient is exactly the one displayed. In particular,
+once the three signs agree, the two permutations of that parity
+have three possibilities each. Exactly three of the nine pairs
+agree.
+
+The joint group at three and five has only solvable finite
+quotients. At two the residual group is $S_6$ with pro-2 kernel,
+so every solvable finite quotient is a 2-group (the residual
+$A_6$ is perfect). Theorem~\ref{thm:nilpotent} implies that all
+such quotients for $\Gamma$ factor through the three signs.
+Indeed the image of $G$ factors through its two unit square
+classes, invariant under conjugation, and $A$ has order two. All
+three signs occur on both sides. The common quotient therefore
+gives exactly the parity matching in Theorem~\ref{thm:adelic}.
+
+Finally the supported groups of Section~\ref{sec:supported} can
+be used independently at each remaining prime. There is no
+problem lifting a specified word parity. At two the signs are
+already determined continuously by the determinant and the two
+spinor classes. Thus any tuple on the first three primes just
+obtained can be approximated by words with precisely the
+prescribed parity. The residual differences elsewhere are in the
+supported kernels. Taking finite projections and using
+compactness proves Theorem~\ref{thm:adelic}.\hfill$\square$
+
+
+\subsection{Which primes suffice for solvable quotients?}
+
+\begin{corollary}\label{cor:solvable}
+For $\Gamma$ and for $G$, a finite congruence quotient is
+solvable if and only if the quotient map factors through
+reduction modulo $3^a5^b$ for some $a,b\ge0$.
+\end{corollary}
+\begin{proof}
+The joint image at three and five has only solvable finite
+quotients by its graded groups and the prime-power kernels.
+It detects all three parities. By Theorem~\ref{thm:adelic}
+the kernel of projection onto this joint image in the closure
+is the product of the supported subgroups at the other primes.
+
+For $p\ge7$ these subgroups are perfect. In fact the diagonal
+$D(4)$ of Section~\ref{sec:supported} scales the two families
+of transvection parameters by $4$ and $1/4$. Both multipliers
+differ from one by a unit, so each generator is a commutator.
+
+At two take a reduction modulo $2^l$, $l\ge3$, and let
+$D_\infty$ be the last term of the derived series of the
+local image. The solvable quotient by $D_\infty$ is a
+2-group by the perfectness of $A_6$ and the 2-group kernel
+of reduction modulo two. As in Section~\ref{sec:glue}, the
+parities exhaust this quotient. Thus $D_\infty$ is exactly
+the parity kernel and is perfect. Since the parities are
+visible modulo eight, this is the image of the supported
+subgroup at two. Every solvable congruence quotient therefore
+kills all the supported subgroups in question. It factors
+through the joint projection, and continuity gives the two
+finite exponents.
+\end{proof}
+
+\section{The index inside the integral group}\label{sec:index}
+
+Which integral isometries can be approximated by words?
+Let $\Gamma_N$ and $O_N$ be the reductions of $\Gamma$ and
+$O(\Lambda)$ modulo $N$. In particular $O_N$ requires one
+integral lift over $\Z$. It may be smaller than a product of
+local groups.
+
+\begin{theorem}\label{thm:level}
+An integral isometry lies in the congruence closure of
+$\Gamma$ exactly when its reduction modulo $30$ belongs
+to $\Gamma_{30}$. The index of this closure is $480$ and
+the least level is $30$. The same holds for $G$ inside
+$\mathrm{SO}(\Lambda)$.
+\end{theorem}
+
+We first explain why seven can be left out of the level,
+even though the form degenerates modulo seven. We then count
+the residue classes at arbitrary moduli, including those
+that omit one or more of $2,3,5$.
+
+\subsection{An integral test at three primes}
+
+The rational spinor class of an integral isometry is of the form
+\begin{equation}\label{eq:globalspin}
+ (-1)^s3^y5^z7^j,\qquad s,y,z,j\in\mathbf F_2 .
+\end{equation}
+At each odd unimodular prime one can match an orthogonal
+basis by reflections of unit norm as in
+Section~\ref{sec:supported}. At seven the same argument
+leaves a single line of scale seven. Unit reflections fix
+the radical modulo seven while the reflection in this
+line negates it. Thus the radical sign is $(-1)^j$.
+At two the whole group is generated by $O^*$ and $-I$.
+The former has unit spinor classes, and the latter has
+class $9450/2^5$, or $21$. This proves \eqref{eq:globalspin}.
+
+Suppose now that an integral isometry agrees with a word
+modulo $30$. Divide by the word. The resulting matrix has
+determinant one and lies in $O^*$ at two. At both three
+and five its spinor class is trivial because the principal
+kernel is pro-$p$ and the spinor norm is continuous. Indeed
+near the identity one can take a square root as in
+Section~\ref{sec:nilpotent}. Valuations first give $y=z=0$.
+The remaining unit $(-1)^s7^j$ is a square at three, forcing
+$s=0$, and then at five, forcing $j=0$. Thus even the
+radical sign at seven is positive. The graded actions at
+three and five are identities. Theorem~\ref{thm:adelic}
+with all parities zero proves the membership assertion.
+Its converse is immediate.
+
+\subsection{Counting the word images}\label{sec:countwords}
+
+For $N>1$ let $R_N$ be the rank of the following binary
+linear forms on $(\epsilon,y,z)$.
+Use $\epsilon$ always. Include $y$ if $4\mid N$ and $z$ if
+$8\mid N$. Include both $y,z$ if three or five divides $N$.
+For each prime divisor $p\ge7$ include the Legendre bit
+of $3^y5^z$ at $p$, with nonsquares represented by one.
+Put $r_{p,l}=R_{p^l}$. Write $[A]$ for one if $A$ holds
+and zero otherwise.
+
+\begin{proposition}\label{prop:orders}
+For $N>1$ the order of $\Gamma_N$ is
+\[
+ 2^{R_N}\,3^{-[15\mid N]}
+ \prod_{p^l\Vert N}\frac{m_{p,l}}{2^{r_{p,l}}},
+ \qquad
+ \begin{array}{c|l}
+ p&m_{p,l}\\\hline
+ 2&720\cdot2^{10(l-1)}\\
+ 3&96\cdot3^{7+10(l-1)}\\
+ 5&288\cdot5^{6+10(l-1)}\\
+ 7&2^{r_{7,l}}\,7^6(7^2-1)^2\,7^{10(l-1)}/2\\
+ p>7&2^{r_{p,l}}\,p^4(p^2-1)(p^4-1)\,p^{10(l-1)}/2 .
+ \end{array}
+\]
+The reduction of $G$ has half this order.
+\end{proposition}
+\begin{proof}
+The numbers $m_{p,l}$ are the single-prime orders. For two,
+three and five use Proposition~\ref{prop:dyadic} and
+Sections~\ref{sec:graded}--\ref{sec:lift35}.
+
+For the last two rows count hyperbolic pairs and the isometries
+of their complements. In dimension five the nonsingular form
+has $p^4-1$ nonzero isotropic vectors and $p^3$ hyperbolic
+mates for each. The ternary complement has orthogonal group
+of order $2p(p^2-1)$. At seven the nonsingular quotient is
+split of dimension four, since the $abcf$ minor is
+$-2715\equiv1\bmod 7$. It has $(p^2-1)(p+1)$ nonzero isotropic
+vectors, $p^2$ mates per vector and split plane complement
+with group of order $2(p-1)$. The vector counts follow by
+adjoining a hyperbolic plane and counting solutions of
+$xy=-Q(m)$, starting with a line or a split plane.
+At seven there are also $7^4$ translations into the radical
+with radical action fixed. They lift by the Cayley transform
+on mixed blocks. Isometries of the nonsingular quotient lift
+by unit reflections. Divide the two residual orders by four
+for the kernel of determinant and spinor norm, since both
+square classes of unit norms occur. Each further layer
+contributes $p^{10}$ as in Section~\ref{sec:lift35}.
+
+The forms defining $R_N$ record just the parities visible
+in the indicated reductions. At two the cubes of the pair
+products $bc,ac$ are trivial modulo two with spinor classes
+$15,5$. Modulo four the remaining ambiguity is precisely
+$5$. Indeed the $ac$ cube and its conjugates generate the
+layer from eight to four and the kernel at eight has trivial
+spinor class. At odd primes the principal kernel is pro-$p$,
+so the spinor classes are already visible at the first level.
+The local conditions of Theorem~\ref{thm:adelic} now give
+equal fibers of size $m_{p,l}/2^{r_{p,l}}$ for each visible
+choice. For each of the $2^{R_N}$ simultaneous choices,
+matching the permutations at three and five costs one further
+factor of three when both primes occur. This proves the
+formula. Even at modulus two the permutation sign detects
+the determinant on $\Gamma$.
+\end{proof}
+
+\subsection{Counting the integral images}
+
+Besides the determinant bit $\epsilon$ and the four spinor
+bits in \eqref{eq:globalspin}, use three further characters.
+Write $t$ for the permutation sign modulo two, $h$ for the
+sign on the last graded line at three and $k$ for the spinor
+bit on the second graded space at five, using its unit form
+$Q/5$. In each case the trivial value is zero.
+
+Let $S_N$ be the rank on $(\epsilon,s,y,z,j,t,h,k)$ of
+the rows selected by the following table. Use every
+applicable row.
+\[
+\begin{array}{c|l}
+\text{condition}&\text{binary linear forms}\\\hline
+ N>2&\epsilon\\
+ 2\mid N&t\\
+ 4\mid N&y+s+j\\
+ 8\mid N&z+s+j\\
+ 3\mid N&y,\ s+z,\ h\\
+ 5\mid N&z,\ y+j,\ k\\
+ 7\mid N&j,\ s+y+z\\
+ p\mid N,\ p>7\text{ prime}&
+ \text{Legendre bit of }(-1)^s3^y5^z7^j\text{ at }p
+\end{array}
+\]
+Restricting these forms to $s=j=h=k=0$ and $t=\epsilon$
+recovers $R_N$.
+
+\begin{theorem}\label{thm:ambient}
+For $N>1$ the index in the integral reduction is
+\[
+ [O_N:\Gamma_N]=2^{S_N-R_N}5^{[5\mid N]}3^{[15\mid N]} .
+\]
+The determinant-one index is the same except at $N=2$,
+where it is two.
+\end{theorem}
+
+\begin{proof}
+We first show that the eight characters really are independent
+on integral isometries. The lattice contains an integral
+hyperbolic plane. Indeed put
+\[
+ u=-2a+3b-2c+d,\qquad v_0=c-2a-b,\qquad v=v_0-Q(v_0)u .
+\]
+We have $Q(u)=0$ and $(u,a),(u,b),(u,c)=4,6,15$ respectively,
+so $(u,v)=1$ and $Q(v)=0$. Write $M$ for the integral
+orthogonal complement. The transvections $E_u(m),E_v(m)$
+of Section~\ref{sec:supported} with $m\in M$ are integral.
+They have trivial spinor class by halving parameters over
+$\Q$. We can prescribe their parameters independently
+modulo any finite list of powers of distinct primes.
+
+The reflections $T_a,T_b,T_c$ realize all $(\epsilon,y,z)$
+with $s=j=h=k=0$. The reflection in $u-v$ has class $-1$.
+Together with $-I$ of class $21$ this accounts for $s,j$.
+To see that the other three bits are free, we construct
+isometries with $s=j=0$.
+
+\begin{enumerate}
+\item To change $t$ alone take $m\in M$ reducing to the
+nonzero polar radical modulo two and vanishing modulo
+three and five. Then $Q(m)$ is odd. Modulo two $E_u(m)$
+sends $w$ to $w+(w,u)(u+m)$. This is the swap of the
+weight-two vector $u+m$, which is nonradical of odd
+$Q$-value.
+\item To change $h$ with $k=0$, use the scale-nine line
+in the local complement $M$ at three. Its generator $m_3$
+can be scaled to give $Q(m_3)/9\equiv1\bmod9$, since
+$-1/2$ is a square unit at three. Choose $m\in M$ agreeing
+with it modulo $81$. Then for some integer $b'$
+\[
+ w=m+9u+9b'v,\qquad Q(w)=9 .
+\]
+The pairing of $w$ with the lattice is divisible by nine,
+so $T_w$ is integral. It reverses the last graded line at
+three. At five its norm is a unit, so it fixes the second
+graded space.
+\item To change $k$, choose $m\in M$ with
+$Q(m)\equiv-15\bmod225$ and pairings divisible by $15$.
+At three use the scale-three line, since $-5$ has the
+unit class of $Q/3$ there. At five the nonsingular plane
+represents $-3$ for $Q/5$. Approximate these local vectors
+modulo nine and 25 respectively. Now
+$w=m+15u+15b'v$ can be given $Q(w)=-15$ with integral
+$b'$. The reflection is integral and its spinor bit on
+the plane is one, since $-3$ is nonsquare at five.
+Compose with the reflection in $u-v$ to remove the negative
+real sign without changing $k$.
+\end{enumerate}
+In the last two constructions the indicated higher-scale
+summands can be taken in $M$ because the hyperbolic plane
+is unimodular. Splitting it off removes only a hyperbolic
+plane in the first graded space. These constructions give
+the claimed independence.
+
+Each selected character is visible in the reduction. At
+odd primes the two spinor bits are valuation and unit class.
+Removing the valuation factor in \eqref{eq:globalspin}
+gives the displayed rows. At two the identity kernel modulo
+four already lies in $O^*$. The two spinor rows follow from
+the proof of Proposition~\ref{prop:orders} and the dyadic
+square-class identity $[-1]=[7]=[3][5]$. At modulus two
+alone we retain just $t$. Thus $2^{S_N}$ choices occur.
+
+\paragraph{Counting with the characters fixed.}
+It remains to compare the two kernels, where all visible
+characters are zero. Let $K_p$ denote the kernel in the
+single-prime reduction of \emph{monodromy} at the power of
+$p$ dividing $N$. By Theorem~\ref{thm:adelic} the joint
+monodromy kernel has order
+\[
+ 3^{-[15\mid N]}\prod_{p\mid N}|K_p|.
+\]
+Indeed we can take all word parities zero. At three and
+five each permutation then ranges over the three even
+permutations, with the equality condition if both occur.
+
+For integral isometries there is no room to enlarge the
+local kernel at two. Modulo two it already contains all
+even permutations, and at higher levels the two signs
+force membership in $O^*$. At three the last sign fixes
+the last line and the other graded groups are already full.
+At primes from seven on the determinant and spinor kernel
+suffices, since at seven the valuation bit also fixes the
+radical.
+
+At five the plane with Gram matrix in
+Section~\ref{sec:graded} is anisotropic. Its orthogonal
+group has order 12, by the norm-one action of
+$\mathbf F_{25}^\times$ and conjugation. Both square classes
+are represented, so the specified $S_3$ is the kernel of
+the plane spinor bit. The plane determinant is the valuation
+bit of the full spinor norm, as is seen by lifting
+reflections on the two spaces. Thus with the characters
+zero the plane gives the same three rotations. On the
+ternary space the kernel of determinant and spinor norm
+has order $240/4=60$, against $48/4=12$ inside $B_3$.
+The coordinate sign changes and swaps realize both bits
+independently. The graded kernel is already full.
+This gives the upper bound $5^{[5\mid N]}\prod|K_p|$.
+
+Both missing factors are attained by integral transvections.
+If $15\mid N$, prescribe a parameter nonzero in the
+unimodular complement of the hyperbolic plane modulo three
+and zero at all other prime powers of $N$. This gives an
+element of order three on the first graded space, hence
+a three-cycle on its axes since the sign subgroup is a
+2-group. The other graded actions are trivial. Its powers
+supply all three mismatches, filling the product of the
+$K_p$. At five, whenever present, the same construction
+gives an element of order five on the ternary space, with
+all visible characters zero. Its five powers give distinct
+cosets of the signed permutations, of order 48. This
+attains the bound.
+
+Taking the ratio of the two counts proves the formula.
+For $N>2$ determinant is visible on both groups. For
+$N=2$ the scalar $-I$ changes determinant without changing
+the residue, whereas $G$ reduces to $A_6$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:level}]
+At $30$ the ranks are eight and three. The index is therefore
+$2^5\cdot5\cdot3=480$. For a proposed level omitting two,
+use the transvection changing $t$ alone. For a level omitting
+three, use the unmatched three-cycle, and for one omitting
+five use the element of order five on the ternary space.
+In each case choose the parameter to vanish at the entire
+proposed level and at the other two test primes. This gives
+a determinant-one isometry congruent to the identity at the
+proposed level but outside the closure. Thus every level
+is divisible by $30$.
+\end{proof}

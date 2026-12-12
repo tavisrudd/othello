@@ -52,6 +52,9 @@ an index-two inclusion of K3 periods and divisibility by five in
 the K3 intersection pairing. For seven observations we give
 a presentation of the monodromy group and prove thinness in
 signature $(1,4)$ by reduction across twelve walls.
+An integral isometry can be matched by monodromy at every
+modulus exactly when it can be matched modulo $30$. This
+congruence closure has index $480$.
 In its determinant-one subgroup, matrix residues and finite
 quotients of odd order each separate elements. Every attainable
 residue occurs with every value in every such quotient.
@@ -176,7 +179,7 @@ and reduction argument in Section~\ref{sec:thin}.
 For seven observations go directly from Proposition~\ref{prop:sign-lattice}
 and \eqref{eq:action} to Section~\ref{sec:seven}. Only its final
 Zariski density assertion needs Theorem~\ref{thm:group}.
-Sections~\ref{sec:quotients}--\ref{sec:nilpotent} then use
+Sections~\ref{sec:quotients}--\ref{sec:index} then use
 only the presentation and Gram matrix of Section~\ref{sec:seven}.
 
 \subsection{How many derivatives are necessary?}
@@ -295,6 +298,18 @@ matrix reduction modulo eight. Together they account
 for every nilpotent quotient obtainable by matrix reduction
 (Theorem~\ref{thm:nilpotent}).
 
+Can a single integral matrix pass every congruence test?
+At seven observations it suffices to check just one modulus,
+$30$, and the matrices that pass form a subgroup of index
+$480$ in the integral orthogonal group. Checking the primes
+separately misses a condition. Reduction modulo three acts
+on three axes, and reduction modulo five also gives a
+permutation of three letters. The two permutations must
+agree, even when all signs already agree.
+Theorem~\ref{thm:adelic} proves that these are all the
+compatibility conditions. Theorem~\ref{thm:ambient} gives
+the index at each modulus.
+
 \input{system}
 \input{connection}
 \input{six}
@@ -375,6 +390,7 @@ divisor one, proving cyclicity.
 \input{seven}
 \input{quotients}
 \input{nilpotent}
+\input{adelic}
 \input{disclosure}
 \input{references}
 \end{document}
