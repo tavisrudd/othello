@@ -11,6 +11,16 @@
 * All three minor points applied at `68d479fda`. The projective kernel for rank three is now stated separately from the rank-four reduction. The symplectic height domain is the quotient at each point. The elementary dilation needs only a power. Any lift of the generator has its $(q-1)$st power in an additive kernel killed by $p$. Taking its $q$th power therefore produces the same dilation, with trivial point-height displacement and order dividing $q-1$. This is valid for the binary field too.
 * Checked the proof dependencies in order. Rank-three height kernel → affine-stabilizer Lemma P → rank-four double perspectivities and hyperplane induction → embedded symplectic completion. The general height kernel uses the rank-three result independently. The $R$ detector and carry nonvanishing prove directness. Keep the projective rank $r\ge4$, symplectic rank $n\ge3$, all finite fields and zero diagonal. The comparison packet omits experiments and the unrestricted-diagonal variant. No new computational claims or changes to proof gates.
 
+## Release comparison · finite geometers
+
+Use the elementary proof in the proposed short notes. Keep the following questions distinct when the comparison returns.
+
+1. **Projective.** Lück's coordinatization and the length-two ring classification already explain the two geometric models. Check whether an abstract isomorphism can always be adjusted to fix the residue data, preserve the specified fibre coordinates up to one scalar and induce exactly the allowed height changes. State explicitly which step still needs a proof. See `notes/C1444/lit/2026-12-11-luck-1970-extraction.md` and `notes/C1444/lit/2026-12-12-cronheim-access.md`. The latter records an access gap. The elementary proof does not rely on Cronheim.
+2. **Affine.** Compare the elementary argument under the smaller affine stabilizer independently, including its detection of the carry by powers of lifted translations. Even a prior classification of the models would leave this proof comparison open.
+3. **Embedded symplectic.** With zero diagonal and the stated domain of heights, check for a prior classification modulo their image $B$. The target quotient has basis $[f_{\rm Sp}]$ in odd characteristic and $[f_{\rm Sp}],[R]$ in characteristic two, with $[f_O]=[f_{\rm Sp}]+[R]$ there. Identification of the underlying polar spaces alone would leave the relation between these specified classes to explain.
+
+Retain one proposed deposit if the comparison supports it. Exclude the scratch ranks in the elementary note and all claims of priority based on absence of a source.
+
 ## Mystery ledger · ej + tt
 
 The missing primitive values are free linear data, now harmless after normalization. The new dilation shortcut removes Singer averaging in Lemma 4. The characteristic-two correction arises from the single quadratic-refinement direction after the mixed-difference check. The precise novelty beyond coordinatization, abstract lift classification and polar-space results is unresolved. Test the marked quotient and the elementary proof separately. A comparison showing prior coverage would change the framing. No claim for all buildings or group cohomology follows from this review.
