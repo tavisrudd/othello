@@ -146,3 +146,25 @@ Cost drivers: the Weil projective hom on PSL_2(F_11) by the index-tree method us
 icosahedral group: 660 stored 5x5 matrices over Z[zeta_11] and 1320 generator products, sharded
 across modules (estimated the largest certificate of the package); everything else is small.
 Estimate: 6-9 agent-days.
+
+**** Decision 2026-12-11 (Tavis): hypothesis wording approved
+:PROPERTIES:
+:ID: org:01a267fc-c499-70d3-8017-8d56a6fddfc0
+:ADDED: [2026-12-11 Fri 19:02]
+:END:
+The Adler hypothesis is the weak form above (projective linear automorphisms of Klein's cubic,
+modulo scalars, finite of order <= 660). Rationale agreed: smallest trusted content, one-step
+fidelity to Adler 1978, and exactly the statement the strict linear-automorphism computation would
+discharge later. Build approved.
+
+**** WIP 2026-12-11 (uncommitted until the build passes)
+:PROPERTIES:
+:ID: org:01a2682c-ffc1-73e2-81b4-3248cccc052f
+:ADDED: [2026-12-11 Fri 19:55]
+:END:
+Paths: =papers/icosahedral-cubic-pencil/lean/verification/generate_weil_eleven_certificate.py=; generated
+=WeilElevenData=, =WeilElevenModelBlock0-3=, =WeilElevenModel=, =WeilElevenEdges0-3=,
+=WeilElevenGroupCertificate=, =WeilElevenCertificate=, =PencilCommutant=; handwritten =PslElevenGroup=,
+=WeilElevenRepresentation=, =KleinLinearAutomorphisms=, =KleinMemberExactness=; =lakefile.toml= roots.
+Build notes: dense model products OOM (15.5 GB); rotation-based steps + one theorem per 15 indices: Edges0
+4:12, 5.5 GB. Group certificate OOM even on Nat tuples; probing per conjunct (=GroupProbe=, scratch, to delete).
