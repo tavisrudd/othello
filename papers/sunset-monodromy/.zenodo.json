@@ -1,0 +1,24 @@
+{
+  "title": "Integral Monodromy of the Two-Dimensional Sunset Pencil",
+  "description": "We study how the closed periods of a two-dimensional sunset graph change as the external momentum varies with the masses held fixed. For at least three positive masses with distinct subset sums, we prove finite index in the integral isometry group of the saturated period lattice. We compute the pairings of the translates of a vanishing sphere and give sufficient conditions for finite index at some collisions. The companion note determines the congruence images for odd edge counts with distinct subset sums. For five such masses the least congruence level is 48.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "integral monodromy",
+    "sunset pencil",
+    "Feynman integrals",
+    "vanishing cycles",
+    "arithmetic groups",
+    "congruence subgroups"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}
