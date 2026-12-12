@@ -199,6 +199,15 @@ the mirror. Force-add it in the authority first.
 
 ## The portfolio summary
 
+Run `python3 papers/scripts/check_summary.py` at the repository root to
+recount the portfolio and check the catalogue, abstracts, navigation, DOI
+links and Mermaid map against the active paper repositories. Give every
+manuscript its own map node, including companions with separate abstracts.
+Use the repository name with hyphens changed to underscores as its node ID.
+For a repository with multiple manuscripts append `__` and the similarly
+normalized PDF stem to each ID. Review the subject assignments and rendered
+diagram separately. The checker compares the recorded categories.
+
 `papers/summary/` is the authority for the public portfolio summary published at
 `~/src/math-papers/math-papers-summary`. Edit it there and nowhere else; the
 mirror is downstream like any other. Every paper export updates the summary
