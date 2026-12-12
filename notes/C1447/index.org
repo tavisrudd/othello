@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1447
+:LANE:     gem-mining
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1444 ceiling pass 2026-12-12: lever 1 (extend Lemma P/Theorem C beyond PG; polar-space rank-3 test first)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8d555a6-b321-4e9d-a7ef-e5f22be69f4e
+:ID: org:01a2692b-1bb9-76c8-a4f2-6d7061b4d107
+:ADDED: [2026-12-12 Sat 00:32]
+:END:
+#+title: C1447 — Building rigidity: first-order thickenings of rank>=3 Moufang buildings are arithmetic (W_2); explain dim H^2(G(F_q), adjoint)=1
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2692b-1bb9-76c8-a4f2-6d6fbcb3e993
+:ADDED: [2026-12-12 Sat 00:32]
+:END:
+
+Source: C1444 report §§6.7, 6.9–6.11 and =notes/C1444/2026-12-12-lemma-p-elementary-proof.md=. For PG(r-1,q) with r >= 4, every first-order thickening that passes the exterior checks is a coboundary plus a multiple of the Witt carry class $\kappa$ (Theorem C). The plane invariants are $\F_q\kappa$ (Lemma P, which needs only $\mathrm{AGL}_2$-invariance). By §6.11, this gives $\dim H^2(\GL_3(q), \mathfrak{gl}_3/\F_q) = 1$ for $q \notin \{2,3,4,8\}$.
+
+Conjecture: the same rigidity holds for every Moufang spherical building of rank >= 3. Every first-order thickening would be arithmetic, coming from $W_2(\F_q)$. Through the §6.7 bridge (point and line modules induced from parabolic subgroups, central-torus weight vanishing), this would give $\dim H^2(G(\F_q), \text{adjoint}) = 1$ uniformly, small $p$ included. It would explain the observation in the UGA VIGRE Algebra Group paper (arXiv:1110.0228) that every computed $H^2$ has dimension at most one.
+
+The elementary Lemma P proof looks portable, with root groups in place of translations. The proof via Lück suggests checking the literature on Hjelmslev and Klingenberg polar spaces (Hanssens–Van Maldeghem and related work) first.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2692b-1bb9-76c8-a4f2-6d6e5b465fd9
+:ADDED: [2026-12-12 Sat 00:32]
+:END:
+
+Allowed paths: =notes/C1447/=.
+
+Stages:
+1. Bounded literature check: Hjelmslev and Klingenberg polar spaces and buildings over local rings; $H^2(G(q), \text{adjoint})$ for small $p$.
+2. Define the thickening complex (words on lines and on singular planes) for a rank-3 polar space, such as $Sp_6(q)$ or $O_7(q)$, and compute $H^1_{\mathrm{ext}}$ for small $q$ with the C1444 rank machinery.
+3. If the rank-3 polar data shows a one-dimensional collapse, port the Lemma P argument (lifted root groups, carry lemma).
+
+Acceptance: a computed table for at least one rank-3 polar type at $q \in \{2,3\}$, plus either a proof sketch with an explicit gap list or a counterexample.
+
+Stop: a counterexample (dimension > 1), or a written proof for one non-type-A family.
+
+* TODO Building rigidity: first-order thickenings of rank>=3 Moufang buildings are arithmetic (W_2); explain dim H^2(G(F_q), adjoint)=1
+:PROPERTIES:
+:ID: org:01a2692b-1bb9-76c8-a4f2-6d6dd83c69d9
+:ADDED: [2026-12-12 Sat 00:32]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

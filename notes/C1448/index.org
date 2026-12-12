@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1448
+:LANE:     gem-mining
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1444 ceiling pass 2026-12-12: lever 4 (Lueck route works over any field; Kaehler differentials for imperfect/char 0)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8d555a6-b321-4e9d-a7ef-e5f22be69f4e
+:ID: org:01a2692b-1bef-7022-a864-7c3dbfb7f712
+:ADDED: [2026-12-12 Sat 00:32]
+:END:
+#+title: C1448 — General-field collapse: H^1_ext(PG(r-1,k)) = Exal_Z(k,k) for any field k, r>=4; higher levels via chain rings
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2692b-1bef-7022-a864-7c3c23e90827
+:ADDED: [2026-12-12 Sat 00:32]
+:END:
+
+Source: C1444 §6.9, the coordinatization route via Lück, which works over any local ring. Conjecture: for any field $k$ and $r \ge 4$, the first-order thickenings of $\PG(r-1,k)$ that pass the exterior checks, taken modulo coboundaries, correspond to square-zero commutative extensions of $k$ by $k$. These are classified by $\mathrm{Exal}_{\Z}(k,k)$, which is one-dimensional ($W_2$) for perfect $k$ of characteristic $p$, and is governed by Kähler differentials for imperfect $k$ or characteristic $0$. Twisted dual numbers and derivation-twisted rings should be exactly the excluded non-homogeneous forms.
+
+A second part is higher levels: level-$n$ thickenings correspond to chain rings of length $n$ with residue field $k$, unramified (Galois rings) or ramified ($\Z_p[\pi]/\pi^n$). These connect to the Hensel tower decoder, Theorem G2 of C1444.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2692b-1bef-7022-a864-7c3b129c3a4e
+:ADDED: [2026-12-12 Sat 00:32]
+:END:
+
+Allowed paths: =notes/C1448/=.
+
+Stages:
+1. Restate the construction of $\mathcal G(d)$ and the Theorem C rigidity over an arbitrary field. Identify where finiteness was used: the counting of $|\mathrm{rad}|$ and Wedderburn. Replace those steps with a structural argument.
+2. Classify local rings $\Lambda$ with $\mathrm{rad}^2 = 0$, $\mathrm{rad} \cong k$ and residue field $k$, up to the homogeneity constraint. Match them with $\mathrm{Exal}_{\Z}(k,k)$ together with the twisted forms.
+3. Level $n$: state and test the chain-ring correspondence, with a small computation at $\Z/p^3$ against a ramified length-3 ring for $q = p = 2, 3$.
+
+Acceptance: a written theorem with proof for arbitrary $k$ at level 2, plus a tested conjecture at level $n$.
+
+Stop: a theorem, or an explicit counterexample field.
+
+* TODO General-field collapse: H^1_ext(PG(r-1,k)) = Exal_Z(k,k) for any field k, r>=4; higher levels via chain rings
+:PROPERTIES:
+:ID: org:01a2692b-1bef-7022-a864-7c3ace13da4f
+:ADDED: [2026-12-12 Sat 00:32]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
