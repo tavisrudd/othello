@@ -155,4 +155,4 @@ The ej + tt pass asked which contact choices actually reconstruct ordinary cusps
 
 1. **Settled.** The lost rank is exactly one smoothing-root factor per node on the line. The Veronese wedge cancels the apparent extra pole at coalescence. The 56 choices persist with multiplicities.
 2. **Settled.** Trivial ray monodromy distinguishes the image of ordinary two-cusp cubics inside this normalization. The other labels have a specific stable specialization on the diagonal.
-3. **Open.** Whether the rational GIT inverse is regular in all directions at the ramified choices requires a transverse analysis at $A_3$. Three cusps lead to a different product and need a new gradient analysis. Priority is a separate audit.
+3. **Follow-up.** See `2026-12-11-c1439-transverse-inverse.md` for the additional column rescalings and the GIT inverse in all directions at ramified choices. Three cusps lead to a different product and need a new gradient analysis. The literature comparison is `2026-12-11-c1439-reconstruction-audit.md`.
