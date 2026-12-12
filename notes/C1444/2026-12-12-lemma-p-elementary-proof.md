@@ -53,14 +53,9 @@ After the gauge, $\tilde\ell_\infty := (W,0)$ is a line of $\mathcal G(w)$.
 
 *Proof.* Part 1 is the product law. For part 2, every scalar $sI$ with $s\ne0$ acts trivially on $Y$ by homogeneity, so the two terms from $\tilde b$ and $\tilde b^{-1}$ cancel in the conjugation formula. For part 3, if $\pi(\tilde n)|_W=sI$, a point $(z,c)$ on $\tilde\ell_\infty$ is sent to $(sz,\ sc + h(sz)) \sim (z,\ c + h(z))$. For part 4, $Mz \in \langle z\rangle$ for all $z$ forces $M = \mu I$, and then $A \equiv \begin{psmallmatrix}0&b\\0&m-\mu\end{psmallmatrix}$. ∎
 
-**Lemma 4 (lifted dilation; Singer averaging).** There is $\hat d \in \tilde N$ with $\pi(\hat d) = d$, $\eta(\hat d) = 0$ and $\hat d^{\,q-1} \in K_1$.
+**Lemma 4 (lifted dilation).** There is $\hat d\in\tilde N$ with $\pi(\hat d)=d$, $\eta(\hat d)=0$ and $\hat d^{q-1}=1$.
 
-*Proof.* Choose $\tilde d\in\tilde N$ lifting $d$ by Lemma 2, put $y = \eta(\tilde d)$, and let $S_2 = \F_{q^2}^\times$ act on $W = \F_{q^2}$.
-- Each $s \in S_2$ lifts to $\tilde s \in \tilde B$, and $\tilde s\tilde d\tilde s^{-1} = k\tilde d$ with $k \in K_B$, because $d$ commutes with $s$. So $s\cdot y - y \in Y_0$.
-- $|S_2|$ is prime to $p$, so the average $\bar y$ is $S_2$-invariant and $\bar y - y \in Y_0$.
-- Choose $b\in\F_{q^2}$ representing $\bar y(1)$ modulo $\F_q$. Invariance gives $\bar y(z)=zb\bmod\langle z\rangle$ for all $z\ne0$. Multiplication by $b$ is $\F_q$-linear, so $\bar y\in Y_0$ and hence $y\in Y_0$.
-
-Choose $k\in K_B$ with $\eta(k)=y$ and set $\hat d_0=k^{-1}\tilde d$. Now $\eta(\hat d_0)=0$, so by Lemma 3 we have $\hat d_0^{\,q-1}=(1,\varphi(b_0+m_0e_3))$. Set $\hat d=(1,\varphi m_0e_3)\hat d_0$. Since $d$ fixes $\varphi m_0e_3$, the $q-1$ copies of this correction sum to $-\varphi m_0e_3$, leaving $\hat d^{\,q-1}=(1,\varphi b_0)$. ∎
+*Proof.* Take any lift $\tilde d\in\tilde N$ by Lemma 2 and put $\hat d=\tilde d^q$. Then $d^q=d$. Since $\eta$ is additive on $\tilde N$, $\eta(\hat d)=q\eta(\tilde d)=0$. Also $\tilde d^{q-1}\in K_B$, an additive group killed by $p$. Raising to the $q$th power gives $\hat d^{q-1}=1$. ∎
 
 ## 2. The lifted translation group ($q \ge 3$)
 
@@ -139,7 +134,7 @@ These equations are jointly linear in $(w,h,v)$ and admit a solution above every
 
 **Lemma 12 (split case).** If $w \in \mathrm{Inv}_0$ and $t_w = 0$, then $w \in C$.
 
-*Proof.* By Lemma 8, $\tilde T$ is abelian of exponent $p$. Write it additively as an $\F_p$-space. Conjugation $D$ by $\hat d$ satisfies $D^{q-1}=1$ since $\hat d^{q-1}\in K_1$ is central in $\tilde T$. On the quotient $W$ it induces multiplication by $t$. Average any $\F_p$-linear section $\sigma_0$ of $\tilde T\to W$ by setting
+*Proof.* By Lemma 8, $\tilde T$ is abelian of exponent $p$. Write it additively as an $\F_p$-space. Conjugation $D$ by $\hat d$ satisfies $D^{q-1}=1$ by Lemma 4. On the quotient $W$ it induces multiplication by $t$. Average any $\F_p$-linear section $\sigma_0$ of $\tilde T\to W$ by setting
 $$
 \sigma(a)=\frac1{q-1}\sum_{i=0}^{q-2}D^{-i}\sigma_0(t^i a).
 $$

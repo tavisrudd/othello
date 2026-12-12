@@ -37,8 +37,10 @@ G^f_{x,y}(t) = f(t, x + y) − f(t, x) − f(t, y).
   points are the tested defects. Homogeneity then recovers every defect on the line
   as a linear combination with coefficients independent of t.
 
-- B = {Φ_h}, where Φ_h(x, y) = ω(x, h(y)) + ω(h(x), y) for heights h: points → V. Heights are
-  extended homogeneously and are relevant only modulo the point.
+- The domain of Φ is the space of heights h(x) ∈ V/⟨x⟩ on nonzero vectors with
+  h(tx) = t h(x) for t ≠ 0. Its dimension is (2n − 1) times the number of projective points.
+  Set B = im Φ, where Φ_h(x, y) = ω(x, h(y)) + ω(h(x), y). The choice of representatives
+  drops out because ω(x,y) = 0. The kernel in §9 uses this quotient domain.
 - f_Sp(x, y) = p⁻¹ ω̂([x], [y]) mod p. Here ω̂ is the standard form over W₂(k), and [x] is the
   coordinatewise Teichmüller lift of x. Multiplicativity gives the prescribed homogeneity.
 - For p = 2 only: fix a quadratic form Q polarizing to ω, put r = √Q (homogeneous of degree 1),

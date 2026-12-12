@@ -140,6 +140,8 @@ For each $(1,b,c)$ with $b,c \in \F_q^\times$, write $h_{(1,b,c)} \equiv (0, u(b
 
 From $h_{(1,1,1)} = 0$, $u(1) = v(1) = 0$. Setting $b = 1$ gives $w(t) = -v(t)$, so $v(tb) = b v(t) + t u(b)$ for all $b,t \in \F_q^\times$. Symmetry in $(b,t)$ gives $t(u(b)-v(b)) = b(u(t)-v(t))$; setting $t=1$ forces $u(b) = v(b)$ for all $b \in \F_q^\times$. Dividing $v(tb) = b v(t) + t v(b)$ by $tb$ shows $D(t) := v(t)/t$ is a group homomorphism $D : (\F_q^\times, \cdot) \to (\F_q, +)$. Because $\gcd(q-1, q) = 1$, $D \equiv 0$, hence $u \equiv v \equiv w \equiv 0$ and $h \equiv 0$ on every point of $\PG(2, \F_q)$. Conversely, perturbing one non-frame point $h_x$ in one direction $u \notin \langle x\rangle$ preserves $\langle x, u\rangle$ and breaks the other $q$ lines through $x$. $\square$
 
+**Rank-three kernel (consequence of Lemma B).** With no broken lines the preceding subtraction leaves the zero height. Thus $\ker\delta$ on the rank-three point heights consists precisely of $x\mapsto Ax\bmod\langle x\rangle$, with $A$ unique modulo scalars. This is the only part of Lemma B used by the elementary proof of Lemma P. Theorem B in §6.4 is the separate rank-four reduction.
+
 **Theorem G1 (All-$q$ exact minimum block distance & full-threshold local patch decoder).** *For every prime power $q \ge 2$ and every $r \ge 3$, let $t = (q^{r-2}-1)/(q-1)$ be the number of planes through a line. Then:*
 1. *$d_{\min}(C_r^{(q)}) = q \cdot t = q\frac{q^{r-2}-1}{q-1}$.*
 2. *For any received word $w$ of known affine class with $e$ erroneous line blocks and $s$ erased line blocks satisfying $2e + s < q t$, the separable plane patch-score minimizer $S_L(a)$ recovers the unique true coordinate $d_L$ at every line $L$ (in time polynomial in $q^r$ for fixed $q$).*
