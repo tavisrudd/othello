@@ -270,3 +270,38 @@ No computational evidence. Sol supplied the local triangle obstruction
 and Terra the projection argument for biregular blocks. The extremal
 quotient argument, full local pencils, ambient union count and closed
 label algebra give the stronger conclusion here.
+
+* A forbidden rectangle replaces the block-rank tests
+
+The two adjacency rules admit the same local prohibition. Replace
+the rank and all-ones tests of step 1 by the following. In the original
+simple adjacency matrix forbid a two-row, two-column submatrix with
+exactly one 1, where the rows lie in one fibre and the columns in one
+fibre. Allow those two fibres to coincide, and allow overlap between
+row and column sets. In case X require every block of the original
+adjacency to be nonempty. In case Y keep the step 2 requirement that
+each diagonal block is nonempty. All these tests are necessary by
+the equal-part matching description. An unsupported block is constant.
+
+For sufficiency retain the parameter calculation through the three
+identities for a. In a partially filled adjacency block write C for
+its zero positions viewed as a zero-one matrix. It has constant row
+and column sum h with (0<h<s). Two rows of C with a common 1 agree
+everywhere by the forbidden rectangle. Thus its bipartite components
+are complete of side h. There are at least two. Subtract the indicators
+of two column components and extend by zero outside this column fibre,
+obtaining a nonzero vector z of sum zero on every fibre. In the
+specified row fibre the norm of Bz equals (h|v|), since B acts
+there by C or its complement. But (B^2z=u^2z), so (hle u).
+
+For X the empty adjacency block was excluded. Thus every nonzero
+quotient entry of B is at most u. For Y every nonzero entry is at
+least (s-u), even in a full adjacency block. In both cases
+(sum_t a_{xt}(a_{xt}-b)=0) forces every nonzero entry to equal b.
+In particular a full adjacency block in Y has been ruled out.
+All supported blocks of D are now q matched complete components of
+side u, so the projection argument applies unchanged. This proves
+equivalence of the two lists of tests on the stated parameter domain.
+The prohibition can be checked by grouping equal row supports in
+each complementary block and checking disjointness between distinct
+supports, without enumerating all rectangles.
