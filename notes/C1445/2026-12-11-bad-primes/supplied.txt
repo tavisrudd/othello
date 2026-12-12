@@ -1,0 +1,4 @@
+p=2: image=24, full=96, kernel=4, index=4
+p=3: image=1944, full=1944, kernel=81, index=1
+p=5: image=3000, full=75000, kernel=25, index=25
+B0^4 D B0 C^2 mod 5: (1, 0, 0, 1, 1, 4, 4, 1)
