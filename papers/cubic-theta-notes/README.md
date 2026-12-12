@@ -1,5 +1,7 @@
 # Theta Reconstruction of Cubic Threefolds and Their Degenerations
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25111797-blue.svg)](https://doi.org/10.5281/zenodo.25111797) · Originally published 2026-12-12 ([10.5281/zenodo.25111798](https://doi.org/10.5281/zenodo.25111798))
+
 Tavis Rudd · Working notes · December 2026
 
 [Manuscript (PDF)](main.pdf) · [TeX source](main.tex) · [Verification guide](verification/README.md)
@@ -58,7 +60,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Theta Reconstruction of Cubic Threefolds and Their Degenerations*, working notes, December 2026.
+Tavis Rudd, *Theta Reconstruction of Cubic Threefolds and Their Degenerations*, working notes, December 2026, DOI [10.5281/zenodo.25111797](https://doi.org/10.5281/zenodo.25111797).
 
 ## License
 

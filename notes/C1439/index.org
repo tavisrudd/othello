@@ -26,7 +26,7 @@
 
 Theta reconstruction packet: adapt code to repeatability standards and audit
 
-The [[file:2026-12-11-c1439-working-notes.md][first working-notes collection and review record]] covers the local v0.1.0 export of cubic-theta-notes. Keep the general A3 modification and full five-elliptic normalization private pending proofs. Author release and DOI outstanding.
+The [[file:2026-12-11-c1439-working-notes.md][first working-notes collection and review record]] covers the local v0.1.0 export of cubic-theta-notes. Keep the general A3 modification and full five-elliptic normalization private pending proofs. Zenodo lists [[https://doi.org/10.5281/zenodo.25111797][all versions]] and [[https://doi.org/10.5281/zenodo.25111798][v0.1.0, published 2026-12-12]].
 
 The first mixed result (2026-12-11) is a proposed [[file:2026-12-11-c1439-mixed-reconstruction.md][open immersion for one cusp and any number of nodes]]. It includes the full exceptional line, the rigidified stack weights and the scheme fiber of the period graph at a stabilizer-free cuspidal cubic. The nodal inputs are [[file:2026-12-11-c1439-nodal-reconstruction.md][the marked proof]], [[file:2026-12-11-c1439-unmarked-embedding.md][the unmarked proof]] and [[file:2026-12-11-c1439-embedding-comparison.md][the first literature comparison]].
 
