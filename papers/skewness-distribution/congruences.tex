@@ -221,3 +221,41 @@ a sublattice of index four. Over $\Q$ the third condition is
 automatic. After extending scalars to $\C$, the two parameters for the
 scalar extension in Section~\ref{sec:periods} are obtained by applying
 $\operatorname{per}$ to the columns of $c_P$.
+
+\subsection{A factorization through the period tori}
+
+For a lattice $\mathcal A$ write $E(\mathcal A)=\C/\mathcal A$.
+These tori come from periods of two-cycles. Put $s=\ii\sqrt{30}$,
+so $\ii L=sd/6$, and write $\mathcal L_*=\langle d,\ii L\rangle_\Z$.
+
+\begin{corollary}
+The complex multiplication endomorphism $[-2s]$ of
+$E(\mathcal L_T)$ factors through cyclic isogenies of degrees
+$2,4,15$ in that order, followed by an isomorphism. The intermediate
+tori have lattices $\mathcal L$ and $\mathcal L_*$. The point
+defining the degree-four step is the obstruction at the third cusp.
+\end{corollary}
+
+\begin{proof}
+The obstruction of Proposition~\ref{prop:extensions} for the
+identity map is the class of $\operatorname{tube}\beta$ modulo
+$4R_\Z$, up to sign. Under $r\mapsto\operatorname{per}(r)/4$
+modulo $\mathcal L$ it gives $\ii L$, of exact order four since
+its coordinates before division are $(3,2)$ in the $S_3,S_4$ basis.
+Adjoining $\ii L$ to $\mathcal L$ gives $\mathcal L_*$. Thus
+\[
+ \mathcal L_T\ \overset{2}{\subset}\ \mathcal L\
+ \overset{4}{\subset}\ \mathcal L_*\
+ \overset{15}{\subset}\ \mathcal L_{\rm all}.
+\]
+The last quotient has coprime coordinate orders three and five.
+Multiplication by $-2s$ takes $d/3,\ii L/5$ to $-4\ii L,2d$,
+so identifies the last torus with the first. The total kernel
+is $\Z/6\Z\oplus\Z/20\Z$ by the endpoint bases.
+\end{proof}
+
+The first, third and last lattices have basis ratios $s/3,s/6,s/10$.
+Each has multiplier ring $\Z[s]$, since for $j=3,6,10$ the product
+$(m+ns/j)s/j$ lies in $\Z+\Z s/j$ precisely when $j\mid n$ for
+$m,n\in\Z$. Thus the factorization passes through the order
+$\Z[2s]$ of Theorem~\ref{thm:periods}.

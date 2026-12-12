@@ -6,7 +6,7 @@ Tavis Rudd · Working notes · December 2026
 
 [Manuscript (PDF)](main.pdf) · [TeX source](main.tex) · [Build instructions](verification/README.md)
 
-We prove that a system of n − 2 differential equations reconstructs the density of signed sample skewness from its upper endpoint for n ≥ 3 independent observations from a common normal distribution. How many derivatives does the density alone require? On every interval between critical values we determine the least order of a linear differential equation and of a polynomial differential equation. Allowing nonlinear terms saves exactly one derivative for odd n and none for even n. The proof follows the density around the critical values and computes how its continuations transform. We also obtain sharp bounds for recurrences of the even moments. For six observations the density has order three, its derivative has order two and one real hypergeometric integral gives the density. We evaluate a second period in terms of the density at zero. For this sample size the integral monodromy group is thin. Its image modulo N has index gcd(N, 10)² in the reduction of the integral isometries fixing the radical pointwise. The two exceptional primes come from an index-two inclusion of K3 periods and divisibility by five in the K3 intersection pairing.
+We prove that a system of n − 2 differential equations reconstructs the density of signed sample skewness from its upper endpoint for n ≥ 3 independent observations from a common normal distribution. How many derivatives does the density alone require? On every interval between critical values we determine the least order of a linear differential equation and of a polynomial differential equation. Allowing nonlinear terms saves exactly one derivative for odd n and none for even n. The proof follows the density around the critical values and computes how its continuations transform. We also obtain sharp bounds for recurrences of the even moments. For six observations the density has order three, its derivative has order two and one real hypergeometric integral gives the density. We evaluate a second period in terms of the density at zero. For this sample size the integral monodromy group is thin. Its image modulo N has index gcd(N, 10)² in the reduction of the integral isometries fixing the radical pointwise. The two exceptional primes come from an index-two inclusion of K3 periods and divisibility by five in the K3 intersection pairing. For seven observations we give a presentation of the monodromy group and prove thinness in signature (1, 4) by reduction across twelve walls.
 
 ## Reading guide
 
@@ -20,7 +20,9 @@ For minimal orders, start with Theorem 1.2. Sections 5–7 explain why parity ma
 
 Sections 10–11 explain how the density at zero determines a second integral and how the lattice of periods compares with that of the K3 surface. The absolute evaluation of the density at zero is in [A K3 Period for the Density of Sample Skewness at Zero](https://doi.org/10.5281/zenodo.25111166).
 
-Section 12 determines every congruence image. A single cyclic quotient of order ten accounts for both exceptional primes. The final proposition relates the obstruction to splitting at the third cusp to a K3 cycle.
+Section 12 determines every congruence image. A single cyclic quotient of order ten accounts for both exceptional primes. The obstruction to splitting at the third cusp selects a cyclic isogeny of degree four.
+
+Section 13 treats seven observations. It uses the vanishing cycles in Section 5 and the density of the monodromy group in Section 7. The twelve walls give an explicit reduction procedure and a group presentation.
 
 ## Verification
 
