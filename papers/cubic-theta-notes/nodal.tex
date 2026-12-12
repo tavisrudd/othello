@@ -1,0 +1,962 @@
+\section{Reconstruction on the nodal locus}\label{sec:nodal}
+
+At a smooth cubic threefold the projectivized tangent cone at the
+triple point of the theta divisor recovers the cubic. At a nodal
+limit the theta function needs a scalar normalization. Each node
+then has two descriptions. It is a singular direction of the cubic
+Taylor term and it labels a ray of the toroidal boundary. Keeping
+one ray gives access to a genus-four curve even when the vanishing
+cycles satisfy relations.
+
+Work over $\C$ and let $\Pj(V)$ parametrize lines in a five-dimensional
+space. Let $\mathscr N$ be the quotient by $\PGL(V)$ of the open set
+of projective cubic equations with at worst ordinary double points,
+including smooth cubics. Write $N$ for its coarse space. In the coarse
+second Voronoi compactification $\overline{\mathcal A}_5^{\rm Vor}$
+let $Y$ be the \emph{reduced} closure of the smooth cubic
+intermediate Jacobians. For stacks use the second Voronoi toroidal
+stack with its arithmetic charts, rigidified by the central sign,
+without level structure or roots along the boundary. In it let
+$\mathscr Y$ be the schematic closure of the image of the smooth
+cubic stack, using the schematic image of the period morphism.
+
+\begin{theorem}[Proposed nodal open immersion]\label{thm:nodal-open}
+The intermediate Jacobian gives algebraic open immersions
+\[
+       \bar J\colon N\longrightarrow Y,\qquad
+       \mathscr N\longrightarrow\mathscr Y .
+\]
+At a cubic with $k$ nodes the full reduced inverse image of the
+germ of $Y$ in a toroidal uniformization is a single smooth tenfold.
+The five components of one normalized odd theta gradient cut it out, transversely to
+every intersection of the $k$ local boundary divisors. Each divisor
+pulls back with multiplicity one to the smoothing divisor of the
+corresponding node. The arithmetic point stabilizer after
+rigidification is the projective automorphism group of the cubic.
+The coarse open has finite quotient singularities and is normal
+and Cohen--Macaulay.
+\end{theorem}
+
+The marked inverse uses a frame of residue periods and the
+rank-one theorem of
+Collino--Murre \cite[Theorem~6.4]{H2}. To forget the marking we
+identify the first Fourier coefficient with a determinant of
+cohomology on a possibly reducible curve. A separate argument
+using the proper extension and boundary divisors of
+\cite[Theorems~0.1 and~0.4]{H2} rules out further branches of $Y$.
+No description of the extension rows at torus rank two is required.
+
+\subsection{Projection and independent node parameters}
+
+Mark a node $p=[1:0:0:0:0]$. In coordinates $x=(x_1,\ldots,x_4)$
+write
+\[
+        F=x_0Q(x)+D(x),\qquad C_p=V(Q,D)\subset\Pj^3 .
+\]
+The quadric $Q=0$ is smooth. Off $p$ a singular point projects to
+$C_p$ and satisfies $x_0\,\dd Q+\dd D=0$, determining $x_0$
+uniquely when soluble. Use $Q$ as a local coordinate and absorb
+terms divisible by $Q$ in a change of $x_0$. The local equation
+becomes $x'_0 Q+D|_{Q=0}$. Thus $C_p$ is reduced and nodal, with
+exactly $k-1$ nodes. The suspension works in families preserving
+$p$ as a node and identifies the other smoothing parameters up to
+units. See also \cite[Theorems~2.1.1 and~2.1.18]{H1} for projection.
+
+Write $C=C_p$ and identify the quadric with $\Pj^1\times\Pj^1$.
+The divisor $C$ has type $(3,3)$ and arithmetic genus four.
+Adjunction and restriction give the complete canonical embedding
+by $\omega_C=\mathcal O_C(1,1)$. A nonempty proper union of
+components of type $(a,b)$ meets its complement in
+\begin{equation}\label{eq:nodal-cut}
+             a(3-b)+b(3-a)=3a+3b-2ab\ \geq\ 3
+\end{equation}
+points. In particular $C$ is connected and stable and its dual
+graph is 3-edge-connected.
+
+\begin{lemma}\label{lem:nodal-parameters}
+Quadrics, hence also cubics, evaluate independently at the $k$
+nodes. The critical values $t_i$ at the nodes are part of a
+coordinate system on a transverse projective slice.
+\end{lemma}
+\begin{proof}
+For $k>0$ let $Z_C$ be the nodes of $C$ and
+$\nu\colon\widetilde C\to C$ its normalization. On the quadric
+there is an exact sequence
+\[
+ 0\longrightarrow\mathcal O_Q(-1,-1)
+ \longrightarrow\mathcal I_{Z_C/Q}(2,2)
+ \longrightarrow\nu_*(\omega_{\widetilde C}\otimes
+                    \nu^*\mathcal O_C(1,1))\longrightarrow0 .
+\]
+Indeed the conductor times $\omega_C$ gives
+$\nu_*\omega_{\widetilde C}$ by the opposite-residue description
+at a node. The outer $H^1$ groups vanish by the product formula
+and duality on each component. All $(2,2)$ sections lift to
+quadrics in the directions $x$, so they separate the other nodes
+and vanish at $p$. Add $x_0^2$ and then multiply by a linear form
+avoiding the nodes. In particular $k\leq 1+9=10$.
+
+Choose a representative of the projective equation locally.
+The differentials of the Morse critical values are evaluations up
+to units. The discriminant has reduced equation $\prod_i t_i=0$.
+The cubics are stable by \cite[Theorem~1.1(1)]{H2}. Orbit tangents
+kill the evaluations, so independence persists on a slice of
+dimension $34-24=10$.
+\end{proof}
+
+\subsection{The residue frame at the boundary}
+
+Mark the integral middle homology of a nearby smooth fiber
+symplectically. Disjoint Milnor balls give orthogonal vanishing
+cycles. Take the first $r$ vectors of the $A$ half to span their
+saturation $I$ and denote their columns in the $A$ half by
+$m_i\in\Z^5$. Each $m_i$ is primitive and nonzero. At the Segre
+cubic this follows from the integral realization of $R_{10}$
+in \cite[Proposition~9.3]{V3}. Smooth all but the specified node
+and transport along the connected one-node locus, which is open
+in the incidence projective bundle over the marked point.
+
+In the normalized periods Picard--Lefschetz gives
+\begin{equation}\label{eq:nodal-period}
+       \Omega=\Psi+\sum_i\frac{\log t_i}{2\pi\ii}m_i m_i^t .
+\end{equation}
+For each $h\in\Z^5$, $\exp(2\pi\ii h^t\Omega h)$ is bounded and
+single-valued. Its extension has divisor supported on the coordinate
+hyperplanes with multiplicities $(h^tm_i)^2$ by winding. Divide
+out these monomials, take logarithms of the units and polarize to
+obtain holomorphic $\Psi$. On the complementary block
+$\operatorname{Im}\Psi$ stays positive definite by the minimum
+principle applied to each nonzero real vector there.
+
+For the homogeneous projective volume numerator $\omega$ put
+\[
+ R_F(\ell)=\Res_{X_F}\frac{\ell\,\omega}{F^2},\qquad
+ \ell(L_F e_j)=\int_{A_j}R_F(\ell),\qquad \ell\in V^* .
+\]
+Griffiths residues identify $V^*$ with $F^2H^3$ on smooth fibers,
+so $L_F\colon\C^5\to V$ is invertible there. Its entries are
+single-valued since the $A$ cycles are fixed by monodromy.
+
+\begin{lemma}\label{lem:nodal-frame}
+The frame $L_F$ extends holomorphically and invertibly. On $t_i=0$
+we have $[L_Fm_i]=p_i$, the corresponding node.
+\end{lemma}
+\begin{proof}
+At a single node the obstruction to moving an $A$ cycle outside
+the Milnor ball lies in the middle homology of the Milnor fiber
+relative to its boundary. Lefschetz duality identifies this group
+with $\Z$ by intersection with the vanishing sphere, hence the
+obstruction vanishes. The exterior including its boundary varies
+smoothly. A compact residue tube for the exterior cycle at the
+center stays in the complement and computes the nearby integrals
+by isotopy. This gives holomorphic extension, and Hartogs covers
+the remaining intersections of codimension at least two.
+
+In a Milnor ball take Morse coordinates with denominator
+$(\sum y_j^2-t_i)^2$ and numerator $\phi(y,t)\,\dd^4 y$.
+Here $\phi(0,t)$ is a unit times the value of $\ell$ at the
+critical point. Freeze the numerator. The simple-pole residue
+integral at level $\lambda$ is
+\[
+             c\lambda\bigl(\phi(0,t)+O(\lambda)\bigr),\qquad c\ne0 .
+\]
+Indeed $y=\sqrt\lambda\,s$ reduces it to integration on the real
+unit three-sphere, with odd moments zero and nonzero constant
+moment. Cauchy's formula for the double pole differentiates in
+$\lambda$ at $t_i$. This proves the node formula including the
+nonzero factor, independently of the other balls.
+
+At the Segre cubic the balanced sign vectors span the sum-zero
+space by pair differences. Thus the frame is invertible there
+and at nearby one-node points. On the one-node locus the rank
+test is independent of the adapted basis. Take $A_1$ vanishing.
+The transition is triangular in blocks with diagonal $\pm1$ and,
+up to transpose, $C'\Omega_{44}+D'$ for a symplectic basis change
+on $A_1^\perp/\Z A_1$. The lower four-by-four period $\Omega_{44}$
+has limit in Siegel space, so this determinant is a unit.
+Changing equation representative or ambient frame also contributes
+units. A zero of $\det L_F$ would give a divisor supported on
+the discriminant and hence vanishing on an open part of the
+one-node locus. Connectedness and the Segre test exclude this.
+\end{proof}
+
+The rays are therefore distinct and the squares $m_i m_i^t$
+are linearly independent by Lemma~\ref{lem:nodal-parameters}.
+
+\subsection{Contraction and integral toroidal coordinates}
+
+\begin{lemma}\label{lem:nodal-contraction}
+For $v=m_i$, in $v^\perp/\Z v$ the remaining cycles are the
+vanishing cycles of $C_{p_i}$ up to individual signs and one
+symplectic identification. The $m_i$ form a simple unimodular
+system, meaning that there are no zero or parallel columns and
+each independent subset spans a saturated sublattice.
+\end{lemma}
+\begin{proof}
+Set $v=e_1$. On $t_i=0$ with all other nodes smoothed, the lower
+block $\Omega_{44}$ represents $J(C_{p_i})$ by
+\cite[Theorem~6.4]{H2}. On the universal cover the two lifts to
+Siegel space agree after one constant integral symplectic change.
+The closed analytic equality sets for countably many changes
+cover the domain, so one has interior by Baire's theorem.
+
+Around $t_j=0$ the two monodromies now differ by an element
+fixing the whole common period image pointwise. This group is
+finite since it fixes a Siegel point. Both monodromies preserve
+the image setwise and normalize this group. Thus for monodromies
+$M,N$ the differences $M^nN^{-n}$ belong to a finite group.
+Two agree, giving equal positive powers. Unipotence gives equal
+logarithms. By \eqref{eq:nodal-period} and the suspension these
+are the transvection operators of the projected cycle and the
+curve cycle with the same multiplicity one. This identifies the
+vectors up to signs.
+
+Cutting a smooth curve fiber along any independent subset of
+the vanishing circles leaves it connected, since a separation
+would give an oriented boundary relation. Arcs joining the two
+copies of a point of each cut circle give intersection-dual loops
+after gluing. This proves saturation for the curve. In a nonempty
+independent subset upstairs, contract one primitive $v$ and apply
+this result to the others, then adjoin $v$ again.
+\end{proof}
+
+The lattice dicing theorem \cite[\S\S4--4.1]{nodal-mv} makes the
+cone $\sigma$ of these squares a second Voronoi cone. We need
+integral coordinates on it, also for other matroidal cones below.
+
+\begin{lemma}\label{lem:nodal-squares}
+The squares of a simple unimodular system extend to an integral
+basis of symmetric matrices, counting off-diagonal entries once.
+\end{lemma}
+\begin{proof}
+Work on the saturated span. Contract $v=e_1$ and orient parallel
+quotient columns alike. Complete a projected column $b$ to a
+quotient basis from the system. Taking determinants with two
+distinct lifts $(a,b)$ shows that their first entries differ by
+one, so there are at most two. The doubled $b$'s are independent.
+Otherwise take a minimal circuit of length $d\geq3$ among them
+and complete all but one to a quotient basis. In the determinant
+of the lifted circuit and the added columns, the cofactors of the
+first entries of the circuit are $\pm1$ by unimodularity and
+minimality. Switching the lifts independently gives a range of
+length $d$, impossible for determinants in $\{0,1,-1\}$.
+
+Project the squares to the lower block. After simplification the
+quotient is unimodular, by adjoining $v$ to independent lifts.
+Its distinct squares extend to a basis by induction from rank one.
+Subtract a chosen lift's square from its duplicate's square.
+Modulo $vv^t$ the differences in the first row are the doubled
+$b$'s up to signs, a saturated independent set. This completes
+the basis upstairs.
+\end{proof}
+
+Choose a complement $W$ to the squares in the complex symmetric
+matrices, using this integral completion on $I$ and all remaining
+block coordinates. Log the nonzero torus coordinates locally.
+Before the finite stabilizer quotient the smooth chart $U$ has
+coordinates $(s,Z)$ given on its interior by
+\begin{equation}\label{eq:nodal-chart}
+ \Omega=Z+\sum_i\frac{\log s_i}{2\pi\ii}m_i m_i^t,\qquad Z\in W .
+\end{equation}
+Writing $\Psi=Z+\sum_i h_i m_i m_i^t$ gives a lift on the original
+deformation base with $s_i=t_i\exp(2\pi\ii h_i)$. Thus the center
+lies on precisely the stratum of $\sigma$, including when the
+$m_i$ are dependent. The lift agrees on coarse spaces with the
+proper extension of \cite[Theorem~0.1]{H2} wherever compared, by
+separatedness.
+
+\subsection{Normalized theta and the marked inverse}
+
+Mumford's theorem \cite[\S5]{nodal-beauville} gives a unique
+singularity of multiplicity three on the theta divisor of a smooth
+cubic intermediate Jacobian. For a symmetric divisor this point is
+fixed by inversion. Translating it to zero singles out an odd
+characteristic $\alpha=[a,b]$ locally constant in a marking and
+invariant under monodromy. Under $\Omega\mapsto\Omega+mm^t$
+the lower half changes modulo two by $(1+a^tm)m$. Thus
+$a^tm_i$ is odd for each $i$.
+
+For any such invariant odd characteristic divide theta by
+$\prod_i s_i^{1/8}$. With integral representatives the result,
+up to constant, is
+\begin{equation}\label{eq:nodal-theta}
+ \begin{aligned}
+ \widehat\theta_{[a,b]}(z;s,Z)
+    &=\sum_{w\in2\Z^5+a} E_w(z,Z)
+        \prod_i s_i^{((w^tm_i)^2-1)/8},\\
+ E_w(z,Z)
+    &=\exp\!\left(\frac{\pi\ii}{4}w^tZw+\pi\ii w^tz+
+                    \frac{\pi\ii}{2}w^tb\right).
+ \end{aligned}
+\end{equation}
+The exponents are nonnegative integers. Adding a sufficiently
+large multiple of $\sum_i m_i m_i^t$ to $\operatorname{Im}Z$
+makes it uniformly positive definite on a small closed neighborhood,
+by positivity of the complementary block. Bounding $|s_i|$ by a
+sufficiently small common radius therefore gives a Gaussian majorant
+times an exponential linear in $|w|$ on compact $z$ sets.
+This proves normal convergence with derivatives on smaller
+neighborhoods. On $s_i=0$ only $|w^tm_i|=1$ survives.
+
+Denote the gradient at zero by $G$ and the cubic Taylor term by
+$T$, using $\alpha$ unless indicated. The period family has $G=0$
+by continuation. On $s_i=0$ the second derivative in the direction
+$m_i$ multiplies every surviving term by $-\pi^2$. Hence on $G=0$
+the polar $T(m_i,m_i,-)$ vanishes, using polarization for the
+trilinear notation.
+
+\begin{proposition}\label{prop:nodal-jet}
+Along the lifted family $T(z)=cF(L_Fz)$ for a holomorphic unit $c$.
+The slice maps isomorphically as an analytic germ onto
+$S=V(G)\subset U$, a smooth tenfold transverse to every coordinate
+boundary intersection.
+\end{proposition}
+\begin{proof}
+We first identify the particular projectivity on smooth fibers.
+In the Griffiths Jacobian ring $R$ the two Hodge pieces are
+$R_1,R_4$. Differentiating residues in a cubic direction $D$
+gives multiplication by $-2D$ modulo the next filtration step.
+The socle pairing in degree five identifies the dual period
+differential up to scalar with
+$\Sym^2 R_1\to R_2$ by multiplication
+\cite[\S4, (15) and the following paragraph, p.~10]{V2}.
+The conormal is thus spanned by the five partial quadrics of $F$,
+in the frame where residue covectors are $\ell\circ L_F$.
+
+By the heat equation applied to $G=0$, all partial quadrics of
+$T$ lie in this conormal. In ambient coordinates the gradient
+of the transported cubic has the form $A\nabla F$. Integrability
+requires $A\operatorname{Hess}F$ symmetric identically. The
+condition that this forces $A$ scalar is open by matrix rank.
+For $F=\sum x_j^3+(\sum x_j)^3$ a nonzero critical vector would
+satisfy $x_j=\pm\ii\sum x_j$ with nonzero sum, which is impossible.
+On the sum-zero hyperplane the Hessians are multiples of
+$\diag(x_j)$, forcing $A$ diagonal by varying each pair of
+entries independently. The all-ones term then forces $A$ scalar.
+Proportionality extends by the two-by-two coefficient minors.
+Lemma~\ref{lem:nodal-frame} lets us divide by a nonzero coefficient
+of $F(L_Fz)$ locally even at the boundary. This gives holomorphic
+$c$, nonzero on smooth fibers by triple multiplicity.
+
+At a one-node point take $m=e_1$, absorbing all regular terms into
+the regular period block. Changing the $A$ basis integrally and
+the $B$ basis dually reindexes the series. Changing boundary units
+rescales the normalization by a unit. The two surviving frequencies
+give, by oddness,
+\begin{equation}\label{eq:nodal-frequencies}
+       e^{\pi\ii z_1}h(z')-e^{-\pi\ii z_1}h(-z'),
+       \qquad z'\in\C^4 .
+\end{equation}
+Here $h$ is a translated theta function of the smooth genus-four
+Jacobian by \cite[Theorem~6.4]{H2}. The gradient gives
+$h(0)=\dd h(0)=0$. By Riemann singularity and Clifford a degree-three
+bundle on this curve has at most two sections, so $h_2\ne0$,
+where subscripts denote homogeneous Taylor terms. Thus
+$2\pi\ii z_1 h_2$ survives in $T$. A zero of $c$ would now be
+supported in codimension at least two, impossible on the smooth base.
+
+At the center write $T(z)=A_3(z,z,z)$. Permitting all symmetric
+variations $B$ of the regular part in \eqref{eq:nodal-theta} gives
+\[
+   \dd_ZG(B)=\frac{3}{2\pi\ii}
+          \sum_{j,l} B_{jl} A_3(e_j,e_l,-),
+\]
+counting both off-diagonal entries. This map is onto since the
+dual polar quadrics are independent. A missing variable would
+give a cone with a triple vertex. The map kills each $m_i m_i^t$,
+so already has rank five on $W$. This gives smoothness and
+transversality.
+
+Finally identify the central spaces using $L_{F_0}$. The action
+of $\PGL(V)$ near the identity times a transverse slice is locally
+invertible at the central equation by finiteness of the stabilizer.
+Apply the slice projection of this inverse to $[T]$. Since the
+frame varies invertibly, the projectivity relating the two
+equations stays near the chosen identification. This gives a
+holomorphic left inverse on the slice. The differential is
+injective and both germs are smooth of dimension ten, so the
+inverse function theorem gives the assertion.
+\end{proof}
+
+\subsection{Recovering a pointed cubic from a ray}
+
+\begin{lemma}\label{lem:nodal-ray}
+At a matroidal cone a chosen ray $\rho=\R_{\geq0}vv^t$, $v$
+primitive, specifies a local branch of the normalized rank-one
+boundary before stabilizer identifications. The abelian quotient
+on its rank-one open extends on this branch to a coarse map
+$\pi_\rho$ to $\overline{\mathcal A}_4^{\rm Vor}$. At a nodal
+period this gives the extended Torelli point $\bar t_4(C_p)$ of
+the projection curve for the corresponding node.
+\end{lemma}
+\begin{proof}
+With $v=e_1$ pass to $v^\perp/\Z v$ and
+$q\colon I\to I/\Z v$. On the rank-one open keep the lower
+four-by-four block. On center translations the integral map is
+$B\mapsto qBq^t$. Its image cone is generated by the remaining
+projected squares. After deleting zeros and repetitions up to
+sign the system is unimodular by lifting and adjoining $v$.
+Hence this is a second Voronoi cone \cite[\S4.1]{nodal-mv}.
+
+A target monomial pulls back by composing its exponent functional
+with this integral map. Nonnegativity on the image cone makes it
+regular, and its pairing with $vv^t$ is zero, so it restricts
+to the chosen divisor. Keep the abelian block and the extension
+rows other than the first. Complementary positivity persists.
+On the dense rank-one open a change of adapted lift acts on the
+quotient by a symplectic change, with remaining translations
+discarded or absorbed by target equivalence. Thus the maps agree
+in the coarse target by separatedness, also on common refinements
+of overlaps of cusp charts on the normalized branch.
+
+Keep $p$ and smooth the other nodes. The assertion there is
+\cite[Theorem~6.4]{H2}. Projection gives a stable family across
+the other parameters, so extension of curve Torelli to second
+Voronoi and separatedness give the same limit
+\cite[Introduction]{H2}.
+\end{proof}
+
+By Caporaso--Viviani \cite[Theorem~2.1.7, Example~5.1.4 and
+Theorem~5.1.5(2)]{nodal-cv}, the \emph{whole} stable Torelli
+fiber at this curve is a singleton by 3-edge-connectivity.
+Indeed equality in second Voronoi implies equality for their map
+to stable semiabelic pairs via the normalization map
+\cite[Introduction]{nodal-cv}. The canonical ideal recovers the
+unique quadric line and the cubic line modulo linear multiples
+of $Q$. The choices in $x_0 Q+D$ amount to a projectivity in the
+directions and scaling and shifting $x_0$. This recovers $(X,p)$.
+For six nodes compare \cite[\S2, Corollary~5]{nodal-ht}.
+
+Equal coarse periods admit a common cone representative. Choose
+the same ray on both sides to recover isomorphic pointed cubics.
+Different rays need not give isomorphic curves. Positive torus
+rank separates singular cubics from smooth ones, where smooth
+Torelli applies. Thus $\bar J$ is injective on complex points.
+
+\subsection{Recognizing the characteristic on one divisor}
+
+Write $L=\mathcal O_C(1,0)$ and $M=\mathcal O_C(0,1)$. Both
+have degree three and two sections, $LM=\omega_C$, and
+\[
+ H^0(L)\otimes H^0(M)\longrightarrow H^0(\omega_C)
+\]
+is an isomorphism by restriction from the quadric. Also
+$H^0(C,L^2M^{-2})=0$ since $H^0(Q,\mathcal O(2,-2))$ and
+$H^1(Q,\mathcal O(-1,-5))$ vanish. The same holds on exchanging
+the rulings. In particular the rulings cannot differ by two-torsion.
+
+\begin{lemma}\label{lem:nodal-rulings}
+In the multidegree of $L$ or $M$ the determinant-of-cohomology
+theta equation on the Picard space of $C$ has an ordinary double
+point at a line bundle $N'$ exactly when $N'=L$ or $M$.
+\end{lemma}
+\begin{proof}
+The Euler characteristic is zero. Use a sufficiently positive
+auxiliary divisor in the smooth locus meeting every component to
+represent cohomology by a square map of bundles. Splitting off an
+invertible block leaves a matrix vanishing at $N'$ of size
+$h^0(N')$. Its differential along $\xi\in H^1(\mathcal O_C)$
+is cup product from $H^0(N')$ to $H^1(N')$, the obstruction to
+lifting a section. By duality the linear entries are the products
+of sections of $N'$ and $\omega_C(N')^{-1}$.
+
+Sizes zero and at least three cannot give a double point. At size
+one suppose the two nonzero sections have zero product. Their
+component supports are disjoint. Take $N'$ of multidegree that
+of $L$. On the support $D$ of its section, of type $(a,b)$,
+the section must vanish at all attachments to the complement.
+Counting zeros on each normalized component gives
+$b\geq 3a+3b-2ab\geq3$ by \eqref{eq:nodal-cut}. Hence $b=3$
+and $a=2$, leaving a single $(1,0)$ component. The dual section
+there has degree one and must vanish at three attachments, a
+contradiction. Interchange the factors for the other multidegree.
+
+At size two a nonsingular determinant quadratic requires four
+independent linear entries, so multiplication is an isomorphism.
+Both pencils are generated even at nodes because their products
+generate the canonical system. Their product map followed by Segre
+is the canonical embedding, whose quadric is unique. Thus these
+are the rulings. Conversely the ruling multiplication isomorphism
+gives the nonsingular determinant quadratic.
+\end{proof}
+
+Fix $v=m_1=e_1$ and take the remaining cycles adapted to $I$.
+On $s_1=0$ every invariant odd characteristic $\beta$ gives
+\eqref{eq:nodal-frequencies} with coefficient $h_\beta$, now
+depending on the other boundary parameters as well. If its
+gradient vanishes then $h_\beta(0)=\dd h_\beta(0)=0$ and
+\begin{equation}\label{eq:nodal-mixed}
+       T_\beta=2\pi\ii z_1(h_\beta)_2(z')+2(h_\beta)_3(z').
+\end{equation}
+Ordinariness at $[v]$ is exactly nonsingularity of $(h_\beta)_2$.
+
+\begin{lemma}\label{lem:nodal-specialization}
+At the center $h_\alpha$ is the Picard theta equation at a ruling
+up to a unit and an invertible linear change in the Lie coordinates.
+For $h_\beta$ the ruling is twisted by a multidegree-zero
+two-torsion bundle $\eta$. This twist is trivial exactly when
+$\beta-\alpha$ projects to zero in $(v^\perp/\Z v)/2$.
+\end{lemma}
+\begin{proof}
+Keep the first node and smooth the others over a disk of parameter
+$\tau$, taking their smoothing parameters to be units times $\tau$.
+For one node use the constant family. Trivialize the smooth quadrics
+analytically and order their rulings. Over the punctured disk use
+the simultaneous period identification of
+Lemma~\ref{lem:nodal-contraction}, made before restriction to the
+disk. The center of the translated Jacobian theta function
+$h_\alpha$ is a singular point. Its quadratic term is nonsingular
+by Proposition~\ref{prop:nodal-jet} and \eqref{eq:nodal-mixed}.
+Lemma~\ref{lem:nodal-rulings} identifies it with one ruling, the
+same one throughout by continuity and disjointness.
+
+We describe the coordinates in which the translation specializes.
+The curve vanishing circles generate a primitive lattice $I'$ on
+the first $r-1$ axes. In a family $xy=\tau$ up to a unit, a
+relative dualizing differential has form
+$f(x,y,\tau)\,\dd x/x$. Its circle period extends with limit
+$2\pi\ii$ times the residue. These periods give all graph residues
+subject to the vertex sum conditions. Indeed the seams have the
+oriented vertex relations, and the edges outside a spanning tree
+give independent generators by intersection with lifts of the
+fundamental graph cycles. Cutting all necks identifies
+$(I')^\perp/I'$ with the direct sum of the homologies of the
+normalized components. The kernel of the residue map consists of
+regular forms there, and every compatible set of residues occurs
+by the residue theorem on each component. The remaining $A$
+cycles modulo $I'$ are Lagrangian there, with invertible period
+pairing on these forms. Representatives off the necks have
+extending periods by exterior integration. Hence $A$ normalization
+gives an invertible frame across the disk for the dual of the
+bundle of dualizing differentials.
+
+For the curve family $\pi$ use the relative identity Picard group,
+with multidegree zero at the center. It is smooth since
+$H^2(\mathcal O)=0$. Its Lie bundle $R^1\pi_*\mathcal O$ is the
+dual just described, and its exponential is holomorphic by
+exponentiating additive cocycles. One can rigidify bundles locally
+at a smooth section. Use $u\mapsto\exp(2\pi\ii u)$ with kernel
+$\Z$ and the trace pairing $\omega\mapsto\int u\wedge\omega$ on
+smooth fibers, taking Poincar\'e duals to give the cycle integrals.
+Thus the lattice in these coordinates is precisely
+$\Z^4+\Omega_{44}\Z^4$.
+
+The difference of the characteristics is a half-period. Invariance
+under each node loop separately makes it orthogonal modulo two
+to each $m_j$. Since these span $I$ integrally, representatives
+can be chosen with $\Delta a$ zero on the first $r$ entries.
+Dropping the first pair leaves the holomorphic argument shift
+\[
+                 u=\tfrac12(\Omega_{44}\Delta a'+\Delta b')
+\]
+without logarithms. Changing $b_1$ only changes a scalar.
+Exponentiating $u$ gives a section $\eta$ of the identity Picard
+group. Its square is trivial at the center by semicontinuity.
+Indeed a nonzero section of a multidegree-zero bundle on a
+connected reduced nodal curve is nowhere zero on a component
+where it is nonzero, and this propagates through all nodes.
+A trivial projected class thus stays trivial. If a nonzero class
+became trivial, local invertibility of multiplication by two at
+the identity would make it trivial nearby.
+
+Finally compare $h_\alpha$ on the whole Lie bundle with the
+pullback by the exponential of the determinant section translated
+by the ruling. Their divisors agree with multiplicities on smooth
+fibers by the Jacobian theta equation. Neither contains the
+central fiber, by the ordinary node for $h_\alpha$ and the ruling
+multiplication isomorphism for the determinant. On that connected
+Lie fiber neither vanishes identically on any open set. Thus
+closure gives equality of divisors on the smooth total space and
+a local unit quotient even near translated arguments. The theta
+shift formula gives $h_\beta$ by translation by $u$ times a unit.
+The extra exponential has no logarithm in its quadratic period
+term or pairing with the first period column since $\Delta a$
+vanishes on $I$. The removed boundary powers agree. This proves
+the comparison also at the twist.
+\end{proof}
+
+\begin{proposition}\label{prop:nodal-characteristic}
+At a nodal period of positive torus rank, $\alpha$ is the unique
+odd characteristic invariant under all individual ray translations
+whose normalized gradient vanishes and whose cubic has an ordinary
+node at one specified ray.
+\end{proposition}
+\begin{proof}
+Existence follows from Proposition~\ref{prop:nodal-jet}. By
+Lemmas~\ref{lem:nodal-rulings} and~\ref{lem:nodal-specialization}
+the twist must again give a ruling. The other ruling is excluded
+by $H^0(C,L^2M^{-2})=0$. Thus the projected difference vanishes.
+Upstairs the only possible differences modulo two are $0$ and $v$.
+The latter toggles $b_1$, changing parity since $a_1=1$.
+\end{proof}
+
+At smooth periods uniqueness follows directly from the unique
+triple point. The test leaves open which other invariant
+characteristics have zero gradient and degenerate quadratic term
+in \eqref{eq:nodal-mixed}.
+
+\subsection{Arithmetic stabilizers and the slice}
+
+Use the cusp supported on $I$, so the relative interior of
+$\sigma$ is positive definite there. The toroidal chart first
+divides by all integral center translations $\Sym_r(\Z)$ in
+symmetric matrix coordinates. The residual action is properly
+discontinuous \cite[\S2.1 and \S2.2, Step~1]{nodal-ma}.
+Logging the nonzero torus coordinates picks one lift. Each
+residual point stabilizer element has a unique adjustment fixing
+the chosen logarithms modulo
+\[
+       K_\sigma=\Sym_r(\Z)\cap\operatorname{span}_{\R}\sigma
+                =\sum_i\Z m_i m_i^t
+\]
+by Lemma~\ref{lem:nodal-squares}. Let $\Gamma_o$ denote the
+symplectic stabilizer of the lifted center $o$ modulo these
+translations, retaining the sign. It is finite. Write
+$G_o=\Gamma_o/\{\pm1\}$.
+
+A representative with symplectic blocks $A,B,C,D$ preserves $I$
+and permutes the rays. The change of theta variable
+$P=(C\Omega+D)^{-t}$ extends invertibly. Indeed $C$ kills $I$,
+and the diagonal blocks of the triangular denominator are the
+inverse transpose of the lattice action on $I$ and the usual
+denominator on the complementary abelian period. The symplectic
+identities give $D^t A m=m$ and $C^t A m=0$ for $m\in I$, so
+$Pm=Am$. The theta transformation formula transports the
+characteristic with its affine correction and multiplies theta
+by a unit including a quadratic exponential. Normalization
+preserves this assertion by taking local eighth roots of the
+ratios of corresponding boundary coordinates, which are units.
+The translations removed act trivially on invariant characteristics.
+Consequently gradient vanishing and, there, the cubic up to scale
+and linear change are transported. By
+Proposition~\ref{prop:nodal-characteristic} every stabilizer
+element fixes $\alpha$ and preserves $S$.
+
+\begin{proposition}\label{prop:nodal-stabilizer}
+The projective action on the cubic jet gives an isomorphism
+\[
+            G_o\simeq H=\Aut_{\Pj(V)}(X)
+\]
+respecting rays and nodes. The lifted period map on an
+$H$-invariant slice is equivariant for the inverse isomorphism.
+\end{proposition}
+\begin{proof}
+The linear changes $P$ compose by the automorphy law and are
+insensitive to $K_\sigma$. Suppose first that $I\ne0$ and $P(o)$
+is scalar. Permutation of signed primitive vectors forces the
+scalar to be a sign. Remove that sign. The action on $I$ is now
+trivial and so is the action on $I^\perp/I$, since a group
+automorphism of the abelian quotient is determined by its
+differential. By duality the last graded action is trivial.
+The representative is unipotent and some power lies in
+$K_\sigma$. Taking the unipotent logarithm puts it in the real
+translation span, hence in $K_\sigma$ by integrality.
+
+At a smooth period a scalar $\lambda$ on the abelian tangent
+acts by $\lambda^2$ on its symmetric square, the Siegel tangent.
+On $S$ differentiate the transformation of $[T]$ modulo the
+projective orbit. The central projectivity is the identity and
+the varying frame contributes only an orbit tangent. The
+differential of recovery modulo the orbit is an isomorphism by
+Proposition~\ref{prop:nodal-jet}, so the action on $T_o S$ is
+trivial. Thus $\lambda^2=1$ and the group automorphism is that
+sign.
+
+Linearize the finite $H$ action and choose an invariant transverse
+complement. For $h\in H$ lift its slice action on the smooth part
+to universal covers. Comparing homology markings gives a constant
+symplectic transformation conjugating positive node loops to
+positive node loops up to paths. It preserves the cone, extends
+to the chart and fixes $o$ by continuity. Path changes give
+precisely the ambiguity of removed monodromies. Change of variables
+in Griffiths residues gives $h$ projectively in the residue frames,
+since determinants and equation representatives contribute scalars.
+The frames extend invertibly, so the same holds at the center.
+This proves surjectivity and identifies the actual comparison of
+markings with the inverse homomorphism. Equivariance on the smooth
+part extends holomorphically.
+\end{proof}
+
+For a fixed ray the corresponding subgroup is $\Aut(C_p)$.
+Indeed every curve automorphism extends by the canonical ideal
+construction. A projectivity fixing the curve pointwise fixes
+the space of directions pointwise since a connected spanning
+curve in the union of projective eigenspaces lies in a single
+one. The remaining scaling and shift of $x_0$ are trivial by
+comparison in $x_0Q+D$, since $Q\nmid D$.
+
+On $v^\perp/\Z v$ the action agrees up to sign with the action
+of the projection curve isomorphisms in the marked family. To
+see this, keep $p$ and smooth the other nodes. On the universal
+cover use Lemma~\ref{lem:nodal-contraction}. The two constant
+symplectic transformations take each source period to the same
+target period, so their ratio fixes the common period image
+pointwise. This image has dimension nine. Indeed reconstruction
+from the canonical ideal and finiteness of the slice quotient give
+local quasi-finiteness from the nine-dimensional one-node slice
+to curve moduli, and smooth Torelli preserves dimension. At a
+regular image point the ratio fixes at least nine tangent
+directions in the symmetric square of a four-space. Its action
+on the four-space has finite order. All but at most one of the
+ten unordered eigenvalue products with repetition equal one.
+At least three eigenvalues square to one and have the same sign,
+since otherwise two mixed products fail. The fourth must have
+that sign too. This proves agreement up to sign, also on the
+contracted degeneration by transport of monodromies. Changing
+paths changes both markings correspondingly.
+
+By stability the quotient of the slice by $H$ gives the coarse
+germ and its stack quotient gives the analytic stack germ.
+Indeed the action map from the group times the slice is locally
+invertible at the identity and at each central stabilizer element.
+Properness of the stable action keeps isomorphisms of nearby objects
+near these elements, leaving exactly the slice action. By
+Propositions~\ref{prop:nodal-jet} and~\ref{prop:nodal-stabilizer}
+the local coarse image is $S/G_o$, a closed analytic subgerm of
+$U/G_o$ since averaging lifts invariant functions across restriction
+to $S$. Equivalently the coarse orbit relations agree by naturality
+in one direction and pointed recovery in the other. For the stack
+we need the actual stabilizer comparison above.
+
+\subsection{Exhaustion of the reduced germ}
+
+\begin{proposition}\label{prop:nodal-exhaustion}
+The germ of $Y$ at $\bar J(X)$ is $S/G_o$. Its reduced inverse
+image in $U$ is $S$.
+\end{proposition}
+\begin{proof}
+The proper model of \cite[Theorems~0.1, 0.4 and~6.2--6.4]{H2}
+dominates $Y$. Each nine-dimensional component of the intersection
+of $Y$ with the ambient toroidal boundary must be dominated by a
+divisor of that model by dimension. Two noncontracted boundary
+divisors have general image in the interior of the abelian moduli
+space. The other two give the following general rank-one points,
+in the notation of \cite[Introduction, Theorem~0.4]{H2}.
+\begin{itemize}
+\item Type A comes from a general one-node cubic.
+\item Type B has abelian quotient $E\times J(C_3)$, where $E$ is
+elliptic and $C_3$ is smooth hyperelliptic of genus three.
+\end{itemize}
+Lower-dimensional intersections give no further such components.
+
+At a general A point the entire germ is the one-node local image.
+Indeed omit the images of the other boundary divisors and of the
+complement of the general one-node open in the $A_1$ divisor.
+They miss a dense open of A by the descriptions and dimension.
+On that one-node open the coarse model is unchanged
+\cite[Theorem~6.4]{H2}. The fiber is a singleton by pointed
+recovery. Properness puts the preimage of a sufficiently small
+target neighborhood in any prescribed neighborhood of that
+source point. The slice description there gives the assertion.
+
+Suppose $k>0$. A sequence of general B points approaching the
+nodal period would, on lifting and passing to a subsequence, lie
+on a fixed ray divisor. By Lemma~\ref{lem:nodal-ray} its projected
+limit is $\bar t_4(C_p)$. The projected points are Torelli images
+of stable curves formed by attaching $E$ to $C_3$. The separating
+boundary divisor of this splitting type is proper, so the limiting
+Torelli fiber would contain a curve with a separating node. This
+contradicts the singleton fiber and \eqref{eq:nodal-cut}.
+
+For general A points approaching on a fixed divisor, properness
+of stable curve moduli and the same singleton fiber force their
+projected curves to converge to $C_p$. Their pointed cubics
+converge to $(X,p)$ as well. In a finite deformation chart for
+$C_p$ the relative canonical system stays very ample. Trivialize
+its space of sections. In degrees two and three the restrictions
+to pluricanonical sections are surjective at $C_p$ by its
+complete-intersection ideal. Base change and openness give nearby
+kernels of ranks one and five. The quadric stays smooth, and the
+cubics modulo its linear multiples form a line. Local choices of
+$Q,D$ cut out the family by persistence of the complete intersection
+and equality of Hilbert polynomials. The equations $x_0Q+D$ vary
+holomorphically and the choices change them by pointed projectivities.
+This proves continuity in coarse moduli.
+
+Every analytic branch of $Y$ through the period has dimension ten.
+None is contained in the ambient boundary. Downstairs the boundary
+is locally set-theoretically principal by taking the product of
+the translates of $\prod_i s_i$. It therefore meets the branch
+in dimension nine, giving general A points arbitrarily close
+by exclusion of B. All sufficiently close such points belong to
+the local slice image by the continuity just proved, since any
+contrary sequence has a subsequence on a fixed divisor. At each
+such point the whole germ is the one-node local image and its
+source lies in the open slice neighborhood. Thus the branch and
+the closed local image share an open piece of dimension ten.
+The identity theorem on an irreducible representative puts the
+branch in that image.
+
+At a smooth cubic period lift approaching smooth cubic periods
+locally in Siegel space. Finiteness of the characteristics and
+uniqueness at the limit force the same characteristic nearby.
+The marked inverse puts these periods in $S$. They are dense
+locally in $Y$, giving the assertion also there. Finally $S$ is
+$G_o$-invariant, so the reduced inverse image is exactly $S$.
+\end{proof}
+
+\subsection{Algebraic extension and inertia}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:nodal-open}]
+On smooth families the algebraic polarized Albanese of the Fano
+surface gives the period morphism. The comparison is functorial.
+The relative universal line gives pullback to the incidence
+followed by integration over its projective-line fibers from
+middle cohomology to first cohomology of the Fano surface with
+the Tate twist. This map of integral variations commutes with
+base change and projectivities. The polarized fiberwise
+isomorphism \cite[Chapter~5, \S3.1, (3.1) and Corollary~3.3]{V1}
+therefore identifies the analytic families by their filtrations
+and lattices, or dually by the cylinder map on Albanese varieties.
+A translation in the choice of base line has no effect.
+
+Take the reduced closure of the smooth coarse graph over $N$
+with proper toroidal target. Every analytic point is a limit of
+smooth graph points, so the local holomorphic extensions give
+singleton fibers. The projection is proper quasi-finite and
+birational to the normal stable quotient $N$, hence an isomorphism.
+By Proposition~\ref{prop:nodal-exhaustion} the map to $Y$ induces
+isomorphisms of analytic germs and thus of completed local rings
+at complex points. It is \'etale and injective on complex points.
+Any nonempty off-diagonal in its fiber square would have a complex
+point, so this is an open immersion.
+
+The schematic image and its closure defining $\mathscr Y$ are
+reduced. A function whose power vanishes on pullback vanishes
+there since the source is reduced, also after \'etale localization.
+Thus in the \'etale toroidal atlas the germ is exactly $S$,
+a regular immersion in the smooth chart. Its coarse space locally
+is the reduced quotient above. This argument gives no reducedness
+assertion for schematic pullback through the ramified coarse
+quotient or for a joint system of gradient ideals.
+
+Identify the common coarse open with $N$ and denote its inverse
+image in $\mathscr Y$ by $\mathscr V$. Analytically we have the
+equivalence of quotient germs given by the equivariant slice
+isomorphism. To extend algebraically, in
+$\mathscr P=\mathscr N\times\mathscr V$ keep the finite graph
+morphism over the open product with smooth source. It is finite
+by base change of the finite diagonal of the separated
+Deligne--Mumford target. Its fibers retain the isomorphisms
+between objects, which taking only the image could lose.
+
+Take the relative normalization of $\mathscr P$ in this graph
+\cite[Tag~0BAZ]{nodal-stacks}. In \'etale charts take reduced
+support closure and integral closure in the generic finite
+algebras of the graph. This is finite by excellence, descends by
+\'etale compatibility and recovers the original graph over the
+open by normality. Its support lies over equal coarse points by
+separatedness.
+
+In an analytic atlas such a finite normal extension with dense
+open preimage is unique. Indeed an isomorphism over the open
+extends on finite algebra generators, locally bounded by their
+monic equations, by removability on the normal sources. Density
+makes the extensions inverse. Algebraic normalization analytifies
+to such an extension since normality persists and no component
+lies over the complement. Over a common small coarse neighborhood
+including all group translates, the analytic equivalence gives
+another such graph. On pulling back to both atlases this is the
+disjoint union of graphs indexed by the target group, even where
+several values coincide. The comparison on the open is the smooth
+period comparison above. Uniqueness makes the extensions compatible
+with both groupoids.
+
+Both projections of the normalized graph are therefore analytically
+local equivalences over these coarse neighborhoods. Their stabilizer
+maps are isomorphisms, so they are representable, and completions
+in charts give \'etaleness. Each has singleton geometric fibers
+over complex objects. Checking missing image and off-diagonal on
+complex points gives isomorphisms. This proves the algebraic stack
+assertion.
+
+The completed coarse ring is the invariant ring of a regular
+power series ring by a finite group. It is integrally closed.
+A system of parameters remains one upstairs by finiteness and
+is regular there. The Reynolds splitting descends regularity
+also modulo each preceding parameter ideal, proving
+Cohen--Macaulayness.
+\end{proof}
+
+\subsection{Recognizing the nodal boundary inside the closure}
+
+Let $\mathcal W\subset\overline{\mathcal M}_4$ denote the coarse
+locus of stable curves canonically embedded as complete intersections
+of a smooth quadric and a cubic in $\Pj^3$. It is open by the
+relative canonical construction in the proof of
+Proposition~\ref{prop:nodal-exhaustion}.
+
+\begin{corollary}\label{cor:nodal-recognition}
+For $y\in Y$ in the ambient toroidal boundary the following
+conditions are equivalent.
+\begin{enumerate}
+\item $y$ is the period of a nodal cubic.
+\item For some ray $\rho$ at $y$ one has
+$\pi_\rho(y)\in\bar t_4(\mathcal W)$.
+\item The same holds for every ray at $y$.
+\end{enumerate}
+Within $Y$ a projection satisfying the second condition determines
+the pair $(y,\rho)$ up to toroidal equivalence.
+\end{corollary}
+\begin{proof}
+By \cite[Corollary~0.2]{H2} every such point is matroidal, so
+Lemmas~\ref{lem:nodal-squares} and~\ref{lem:nodal-ray} apply
+before knowing the first condition. The first implies the third
+by projection. Assume the second, with projected curve $C$.
+
+In the finite chart take a ten-dimensional irreducible branch
+of the inverse image dominating a branch downstairs through the
+chosen lift. Such a branch exists by finiteness, surjectivity and
+conjugacy of the central lifts. Intersect it with the specific
+coordinate divisor for $\rho$. The branch is not contained in
+the boundary, so each intersection component has dimension nine,
+also after finite projection. Thus general A or B points approach
+on this divisor by the boundary description in
+Proposition~\ref{prop:nodal-exhaustion}. At rank one there is
+only one primitive ray, so their projections are the actual
+abelian quotients. Type B is excluded as before by the singleton
+fiber at $C$ and absence of separating nodes. Along A the projected
+curves converge to $C$ and the pointed cubics converge to the
+equation $x_0Q+D$ constructed from its ideal. This has an ordinary
+node at the vertex and precisely one further node per node of $C$
+by suspension. Continuity gives its period $y$. Pointed recovery
+then identifies the ray up to automorphisms.
+\end{proof}
+
+\begin{corollary}\label{cor:nodal-normal-boundary}
+The normalization of the reduced nodal boundary in $\bar J(N)$
+is $\mathcal W$ on coarse spaces. Its ray projection is
+$\bar t_4|_{\mathcal W}$. A curve with $j$ nodes gives a cubic
+with $j+1$ nodes.
+\end{corollary}
+\begin{proof}
+In the slice separate the coordinate divisors and take the finite
+quotient of their disjoint union by the stabilizer. This space is
+normal, finite over the boundary and generically an isomorphism
+since a general member has one node. Local critical-point sections
+identify it with the reduced incidence of a cubic with one selected
+node modulo projectivities. Projection and reconstruction are
+inverse algebraic constructions locally in frames. Move the marked
+node to the vertex for projection, and use the relative canonical
+embedding and the quadric and residual cubic lines for reconstruction.
+Changes of frames and representatives give projectivities, so the
+maps descend to inverse coarse morphisms also at stabilizer points.
+Lemma~\ref{lem:nodal-ray} gives the projection statement.
+\end{proof}
+
+Finally let $Z_{\rm gr}$ be the reduced closure of the smooth graph
+in the product of cubic GIT moduli with $Y$, using the projective
+GIT compactification. The preimages of $N$ and $\bar J(N)$ are
+the same open set, with both projections isomorphisms there.
+Indeed the graph over $N$ and the inverse graph over $\bar J(N)$
+are each closed over their respective opens by separatedness
+and contain the dense smooth graph. Thus on any proper resolution
+dominating GIT the period can land in this open only over the
+corresponding GIT point. For a punctured algebraic curve of smooth
+cubics with limiting period in the toroidal boundary, the GIT
+limit is nodal exactly when one ray passes
+Corollary~\ref{cor:nodal-recognition}. The projection then recovers
+that limit even for a poorly reducing family of equations. This
+criterion concerns moduli points. It supplies no preferred embedded
+family or extension of a marking. The cusp cases in
+Sections~\ref{sec:one} and~\ref{sec:two} require separate arguments.

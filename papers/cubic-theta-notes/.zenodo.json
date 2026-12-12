@@ -1,0 +1,25 @@
+{
+  "title": "Theta Reconstruction of Cubic Threefolds and Their Degenerations",
+  "description": "Working notes. How much of a singular cubic threefold can one recover from a limit of intermediate Jacobians? We study the cubic Taylor term of a theta function after rescaling it at the boundary. We give working arguments for an open immersion on the nodal locus and describe how to recover cubics with one or two cusps and additional nodes. For two labelled elliptic tails and a general smooth plane quartic, the calculation gives 56 marked local branches, one for each choice of a bitangent and one of its two contacts. We track the choices as the quartic acquires nodes. Near the Segre cubic we give an isogeny criterion in seven period directions and an argument for stable birational rigidity of a very general member of a specific nine-dimensional family among smooth cubic threefolds. Other sections treat minimal curve classes and a tangent cone at a product of five elliptic curves.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "cubic threefolds",
+    "intermediate Jacobians",
+    "theta functions",
+    "toroidal compactifications",
+    "plane quartics",
+    "stable birational equivalence",
+    "Segre cubic"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

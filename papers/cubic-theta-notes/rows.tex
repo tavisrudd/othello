@@ -1,0 +1,55 @@
+\section{Two checks on the rank-two coordinates}\label{sec:rows}
+
+We use the extension theorem of Casalaina-Martin, Grushevsky, Hulek
+and Laza \cite{H2,P1}. The following calculations explain why we
+recover extension data directly from the projections. They concern
+the conventions of \cite[pp.~305--312]{P1}.
+
+\subsection{The role of the elliptic tail}
+
+Lemma~7.4 of \cite{P1} concerns a cubic with precisely one node and one cusp.
+It interprets the period as the image of a point over the cubic in the
+modified moduli space. We check the scope of the rank-one assertion
+when the point over the cubic is allowed to vary. In the proof the tail is smooth. With that restriction the rank agrees with the one node of the projected canonical cone curve. The full exceptional fiber also has a nodal elliptic tail. The product formula in Section~\ref{sec:one} then gives torus rank \emph{two}. This conclusion only needs continuity on the split locus. Smooth the core node on a fixed cone, use the ordinary one-cusp product with smooth elliptic tail, and let both the curve parameter and the elliptic parameter degenerate independently. One loop identifies the branches of the core node. The other identifies the branches of the rational nodal tail. Their seam vectors belong to different direct summands. Properness of the wonderful model over GIT realizes the limit over the given cubic. Equivalently a nodal tail pair in the discriminant cover contributes an additional anti-invariant loop. The one-node/one-cusp configuration with the elliptic modulus specialized to infinity has dimension seven, so this observation alone does not produce an extra eight-dimensional component.
+
+\subsection{Two independent extension rows}
+
+For the two-ray cone $\sigma_{1+1}$ the two Jacobian coordinates can be exchanged and negated. More precisely, the gluing description on pp.~306--307 of
+\cite{P1} translates the abelian base by $b$ across one pair of
+opposite faces of the $\Pj^1\times\Pj^1$ bundle and by $z$ across
+the other. Thus these are the two extension rows under the principal
+polarization. We stay on the open two-ray stratum, with multiplicative
+coordinate $x\in\C^*$, away from the third ray. Projecting along a ray drops its row. In \cite[Theorem~7.2]{P1} the displayed A11b locus imposes $z=2(p+q)-K_C$ and $b=-z$ on the genus-three Jacobian. Even allowing signs and permutation, this forces the \emph{same Kummer point} in both projections. The relation is closed on the two-ray stratum.
+
+Here is a test using the two projections of a single cubic. Take a general smooth plane quartic $D$ with trivial automorphism group and a transverse line $L=0$ meeting it at four distinct points $p,q,r,s$. Factor its binary restriction into the quadratic with zeros $p,q$ and that with zeros $r,s$. Lift to $Q_1,Q_2$ and write
+\[
+ D:\ Q_1Q_2-LC=0,\qquad V:\ XYL+XQ_1+YQ_2+C=0 ,
+\]
+where $X,Y$ in the polynomial denote the first two homogeneous coordinates. The two coordinate points are ordinary nodes by the distinct roots. Away from $L=0$ completing the product excludes other singularities by smoothness of $D$. On $L=0$ a singularity off the joining line would require a common root. On the joining line only the endpoints are singular.
+
+Projecting from the first endpoint gives a genus-four canonical curve
+\[
+ YL+Q_1=YQ_2+C=0 .
+\]
+Its normalization is $D$, via projection from the second endpoint. Indeed on $L\ne0$ eliminate $Y$. Over $r,s$ it has the two branches at the second endpoint since $Y=-Q_1/L$ has simple poles there, and over $p,q$ it is regular by $Y=-C/Q_2$. The opposite projection interchanges the pairs. Thus the two extension rows are
+\[
+ \boxed{\quad \pm[p-q],\qquad \pm[r-s]\quad}
+\]
+up to exchange. This uses the one-node projection to the Jacobian on the open of the boundary and continuity of its lower period block, as in the ray projection of Section~\ref{sec:nodal}. For a nodal curve the gluing torus has class the difference of the two branch points by restriction of the Poincar\'e bundle. There is no appeal to the rank-two classification. Equality up to sign would give two distinct equivalent effective divisors of degree two on the nonhyperelliptic $D$. This is impossible. The base $J(D)$ is indecomposable and nonhyperelliptic and can be chosen general, so the other three displayed families with hyperelliptic or decomposable base cannot supply these generic points.
+
+The issue can also be seen in the Case A11 Gauss calculation. To impose $b=[p-q]$ use the two divisors $q+r$ and $p+r$ sharing one point, with the same canonical line. In the convention $\theta(u)+x\theta(u+b)=0$ with symmetric theta divisor, the involution exchanging the two sections covers $u\mapsto-u-b$ (exchange the two summands by inversion of the fiber coordinate, up to a constant sign). For $u=q+r-\kappa$, $2\kappa=K_D$, subtracting its image gives $2u+b=2(q+r)+(p-q)-K_D=r-s$ because the four points are collinear. Taking complementary pairs instead generally fails the required difference condition. We make no claim here of a full corrected formula for the multiplicative coordinate or all components.
+
+Compare the two branch pairs in \cite[\S4.1.11, (4.1.49)--(4.1.51)]{H1}.
+Identifying the pairs pointwise as in the discussion preceding
+\cite[Corollary~13.6.1]{P2} would give the same difficulty if the
+pairs are taken to be the gluing points on the common normalization.
+In fact, for a very general line section the two differences are
+integrally independent. The cover ordering the intersections is connected
+by full symmetric monodromy. A general projection is connected and simply
+branched, so its transpositions generate the symmetric group. A relation
+at a very general point would therefore hold identically for some
+fixed nonzero pair of integers, by countability. Interchanging $p,q$
+and subtracting forces a fixed multiple of $p-q$ to vanish if the first
+coefficient is nonzero. This is impossible with $p$ fixed and $q$ varying.
+Interchanging $r,s$ then gives the same conclusion for the second
+coefficient.

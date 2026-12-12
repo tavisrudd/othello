@@ -1,0 +1,1056 @@
+\section{Two elliptic tails and the contacts of a plane quartic}\label{sec:two}
+
+A bitangent of a smooth plane quartic gives two ways to assign its
+contacts to two labelled elliptic curves. The assignments can coalesce.
+When the quartic acquires a node, even the line can vary on a ramified
+cover. We propose that these two operations describe the normalization
+of the cubic period image along the products below. The inverse to
+cubic GIT forgets the assignment. Its extension across a nodal contact
+requires a separate change of scale in each elliptic coordinate.
+
+Write \(Y\) for the reduced second Voronoi closure of the complex
+intermediate Jacobians of smooth cubic threefolds and
+\(\nu\colon\widetilde Y\to Y\) for its normalization. Work first in a
+marked toroidal chart at
+\[
+ P=E_1\times E_2\times\bar t_3(D).
+\]
+Each \(E_i\) denotes the period of a stable one-pointed genus-one
+curve, including the nodal curve. Here \(\bar t_3\) is the extended
+curve period map and \(D\) is an irreducible plane quartic with at
+most ordinary nodes, or the union of two smooth transverse conics.
+The product germ \(Z\) allows all three diagonal blocks to vary.
+It has dimension eight. A \emph{theta-line} cuts out a nonzero square
+of a binary quadratic. Its contacts are the two roots of the quadratic,
+with multiplicity. For a given line let \(J\) index the nodes on it.
+Then \(|J|\leq 2\).
+
+\begin{theorem}[Proposed normalization over the product]\label{thm:two-normalization}
+In the marked chart the normalization of the reduced period germ has
+one smooth ten-dimensional germ for each theta-line with one contact
+selected. A double contact gives one point. Scheme-theoretically the
+inverse image of \(Z\) is the incidence of these choices. Locally one
+first adjoins independent square roots of the node parameters for
+\(i\in J\) to obtain the line, then a root of its contact quadratic.
+On passing to the coarse space one takes the quotient of the disjoint
+normalized germs by the chart stabilizer, allowing permutations.
+\end{theorem}
+
+For general \(D\) in each stratum the columns headed by \(e\) count
+marked points of local degree \(e\) over \(Z\). The four-node row
+refers to the conic pair. The total degree in each row is \(56\).
+\[
+\begin{array}{c@{\qquad}ccc@{\qquad}r}
+\toprule
+ \#\text{nodes}&e=1&e=2&e=4&\text{branches}\\
+\midrule
+0&56&0&0&56\\
+1&32&12&0&44\\
+2&16&16&2&34\\
+3&8&12&6&26\\
+4&8&0&12&20\\
+\bottomrule
+\end{array}
+\]
+
+Let \(W_2\) be the coarse space obtained on the stable cubic stack
+with at most two ordinary cusps and otherwise only nodes by making the
+independent weight \((2,3)\) modifications of Section~\ref{sec:one}
+at the cusps. Retain each complete exceptional line.
+
+\begin{theorem}[Proposed inverse statements]\label{thm:two-inverses}
+The period map induces an algebraic open immersion
+\(W_2\hookrightarrow\widetilde Y\). Over the products above its image
+consists of the choices with \(J=\varnothing\), up to chart
+identifications. With weights \((4,6)\) the analogous statement holds
+for the stack and the normalized rigidified period stack.
+
+The rational inverse from \(\widetilde Y\) to cubic GIT is regular
+near the entire fiber over \(P\). At each marked choice it gives the
+plane construction below. Each smooth contact gives an \(A_2\)
+endpoint and each nodal contact an \(A_3\) endpoint, counted separately
+even at coincidence. The nodes off the line persist.
+\end{theorem}
+
+The arguments use the marked charts, determinant specialization,
+smooth theta cubic theorem and the nodal and mixed inverse statements
+of Sections~\ref{sec:nodal} and~\ref{sec:one}. The open immersion
+depends on those inverse statements. The regularity assertion at
+ramified choices uses Theorem~\ref{thm:two-normalization}. We give
+the local arguments for both theorems below. For the product geometry
+see \cite[Corollary~5.3 and Lemma~5.6]{H3} and
+\cite[\S\S4.1.17, 4.1.32, (4.1.86), (4.1.128)--(4.1.129)]{H1},
+the latter for the split case and the indicated one-node extension
+under its hypotheses. For the ambient extension and boundary see
+\cite[Theorem~0.1 and Corollaries~0.2--0.4]{H2}.
+
+\subsection{Plane reconstruction and the singular endpoints}
+
+Choose the two coordinate points of \(X,Y\) as ordered endpoints
+and write \(z\) for the other three coordinates. Singularity at
+both points gives an equation
+\[
+ XYL(z)+XQ_2(z)+YQ_1(z)+C(z)=0.
+\]
+If \(L=0\) identically, the joining line is singular. For \(L\ne0\)
+the rank-three tangent quadrics require both binary quadrics modulo
+\(L\) to have rank one. Translating \(X,Y\) by linear forms gives
+the form of \cite[\S5, (5.1) and the discussion following it]{H4},
+\begin{equation}\label{eq:two-plane}
+ XYL+XA^2+YB^2+C=0,\qquad D\colon A^2B^2-LC=0,
+\end{equation}
+where \(C\) now denotes the translated cubic. The first contact is
+\(L=A=0\), the second \(L=B=0\). Off \(L=0\), multiplication by
+\(L\) completes the product
+\((LX+B^2)(LY+A^2)\). Thus a singularity there is the suspension of
+the plane singularity by a product of two variables.
+
+At a cusp the cubic on the kernel of the tangent quadric is nonzero,
+so \(C\) is nonzero at its contact. The plane curve is smooth there.
+Over \(L=0\) with \(z\ne0\) both \(A,B\) would have to vanish at a
+singular point, and then \(C=0\) as well. On \(z=0\) the derivative
+in the plane variables is \(XY\,\dd L\). Consequently two cusps
+and otherwise nodes give a reduced nodal quartic and a line avoiding
+its nodes. Every component has even degree by intersection with this
+line at smooth contacts. These are exactly the two kinds of quartic
+allowed above.
+
+Conversely, given the quartic, the line and the ordered contacts,
+lift the two binary linear factors to \(A,B\), absorbing the scalar
+of the restriction. Division of the difference by \(L\) determines
+\(C\). With \(L\) fixed, multiplying \(Q_2,Q_1\) modulo \(L\) by
+\(k,l\) is achieved by substituting \(X/l,Y/k\) and multiplying the
+equation by \(kl\). Adding multiples of \(L\) to these quadrics is
+achieved by translations, which preserve \(Q_1Q_2-LC\). Together
+with changes of plane frame these exhaust the projectivities fixing
+the ordered endpoints, up to overall scalar. In particular the
+discriminant and the marked line are intrinsic. The constructions
+are analytic inverses in local equation frames, since the ordered
+factors lift analytically even when they coincide. The ordered
+stabilizer is trivial if \(\Aut D=1\), as the two nonzero binary
+squares force the residual scalings and then the translations.
+
+We also need the same construction at contacts on nodes. At the
+first such contact take plane coordinates \(L,A,t\) with contact
+\((0,0,1)\), and put
+\[
+ B(0,0,1)=c,\qquad C(L,A,1)=\alpha L+\beta A+O(2).
+\]
+In \(X=1\), the critical equations in \(Y,L\) give \(L=-B^2\)
+and determine \(Y\). The residual function is \(A^2+C\) with
+this substitution. On its critical curve in \(A\) we have
+\[
+ L=-c^2t^2+O(t^3),\qquad A=-\tfrac12\beta t^2+O(t^3).
+\]
+The residual quartic coefficient is
+\(-(\alpha c^2+\beta^2/4)\), nonzero by nondegeneracy of the
+plane tangent cone \(c^2 A^2-L(\alpha L+\beta A)\). The endpoint
+is \(A_3\). The other endpoint has the same test with \(A,B\)
+exchanged. At coincidence \(c=0\) forces \(\beta\ne0\), so both
+endpoints are \(A_3\). The derivative in \(A\) at the common
+contact also excludes a further singularity over it, since both
+squares have zero derivative there. All these cubics are stable by
+\cite[Theorem~1.1(1)]{H2}.
+
+\subsection{The finite incidence over plane quartics}
+
+By adjunction \(D\) is canonical of arithmetic genus three. Its
+plane equation slice has dimension six by stability. The nodes
+smooth independently. Indeed for the normalization \(\pi\) the
+conductor formula gives
+\[
+ \mathcal I_{\mathrm{nodes}/D}(4)
+   =\pi_*\bigl(\omega_{D^\nu}\otimes\pi^*\mathcal O_D(3)\bigr).
+\]
+Its first cohomology vanishes and plane quartics restrict
+surjectively. The dual graph is a vertex with loops or two vertices
+joined by four edges. The coedges \(m_i\) form a simple unimodular
+system, with any two extending to an integral basis. As in
+Section~\ref{sec:one}, the corresponding toroidal ray parameters
+pull back to node parameters times units, each with multiplicity one.
+
+\begin{lemma}\label{lem:two-line}
+Near a theta-line the line incidence over the quartic slice is the
+smooth cover given by \(t_i^2=s_i\) for \(i\in J\), where \(s_i\)
+smooths node \(i\). The ordered contact cover is smooth also at a
+double contact.
+\end{lemma}
+\begin{proof}
+Work first with plane equations. Write the moving line as \(y=0\)
+in affine coordinates with finite contacts, and choose a local sign in
+\[
+ F(x,0)=q(x)^2,\qquad G(x)=F_y(x,0).
+\]
+Restriction is surjective and nonzero binary squares form a smooth
+locus of codimension two. The line varies in dimension two, so the
+smooth incidence has the dimension of the equation space. At every
+nodal contact \(p\) we have \(q(p)=G(p)=0\). Choose the transverse
+direction with \(G'(p)\ne0\) simultaneously at these points, possible
+by the invertible Hessians. Let \(r_p\) be the nearby root of \(G\)
+and set \(u_p=q(r_p)\). At \((r_p,0)\) the value is \(u_p^2\) and
+the gradient is \((2u_p q'(r_p),0)\). The nearby critical value
+is divisible by \(u_p^2\) since the critical point moves from
+\((r_p,0)\) by \(O(u_p)\). For \(K=\operatorname{Hess}_p F\) the
+quadratic correction gives leading multiplier
+\[
+ 1-2q'(p)^2(K^{-1})_{xx}=-G'(p)^2/\det K\ne0 .
+\]
+Thus \(u_p\) gives the required root up to a unit.
+
+Test the differential to this root cover with \(F\) fixed and the
+line moving by \(y=\epsilon l(x)\), \(l\) affine linear. Keeping
+\(x\) fixed and allowing the leading coefficient of \(q\) to vary
+gives \(2q\dot q=Gl\). At a smooth contact \(l\) vanishes to at
+least its multiplicity in \(q\). At a nodal contact of multiplicity
+\(m\) the bound is \(m-1\). For \(m=1\),
+\[
+ \dot u_p=\left(\frac{G'(p)}{2q'(p)}
+       -\frac{q'(p)F_{yy}(p)}{G'(p)}\right)l(p)
+\]
+has nonzero multiplier by \(\det K\ne0\). For \(m=2\) we already
+have \(l(p)=0\), and \(\dot u_p=\dot q(p)\) is a nonzero multiple
+of \(l'(p)\). Killing the root differentials therefore forces
+\(q\mid l\), hence \(l=0\). Equal dimensions prove the local
+isomorphism. The quadratic varies freely on the incidence, so its
+discriminant vanishes simply at a double root. Adjoining one root
+there gives a smooth cover. These statements pass to a projective
+slice since the incidence and the double-root condition are invariant.
+\end{proof}
+
+No line is a component, so projection from the closed square
+condition in the dual plane is proper locally. The lemma makes it
+finite. Over smooth quartics its degree is \(28\) by odd theta
+characteristics. The ordered degree is \(56\), as in
+\cite[Proposition~2.6 and Remark~2.7]{two-FV}. In order of increasing
+node count the numbers of lines with \(|J|=0,1,2\) are
+\[
+ (28,0,0),\quad(16,6,0),\quad(8,8,1),\quad
+ (4,6,3),\quad(4,0,6).
+\]
+For the irreducible cases compare
+\cite[\S\S3.1--3.3, table and Lemma~3.3.1]{T1}.
+Indeed two nodes determine their joining line. Projection from one
+of \(k\) nodes gives a double cover on the normalization of genus
+\(3-k\), with \(8-2k\) branch values. These give the lines through
+just that node, including ramification over the node itself. A line
+joining another node has distinct residual branches. The local
+degrees \(2^{|J|}\) give the remaining count. For two conics a line
+through just one intersection fails parity on the two components.
+The six joining lines have degree four each and the other lines are
+common tangents.
+
+To see that the contacts are generically distinct in every row,
+at a smooth double contact vary \(q\) and correct the critical
+values off the line by \(y\) times a cubic. At a nodal double
+contact keep the node at the origin with \(q(0)=G(0)=0\) and
+give \(q\) a nonzero linear term. Use correcting cubics vanishing
+at the origin. Cubics interpolate at the at most four specified
+points, so the implicit function theorem preserves the other
+nodes. Ordinary nodes are open in these equisingular families.
+Thus coincidence cuts a proper subset on each incidence component,
+and finiteness gives the asserted genericity. Doubling the line
+counts gives the displayed branch table once the period germs
+are identified.
+
+\subsection{The diagonal period chart}
+
+We first recover the plane equation from a single odd theta function
+whose line avoids the nodes. This proves local invertibility of the
+marked curve period map even for two conics. It also fixes the plane
+frame needed to measure vanishing in the other characteristics.
+
+\begin{lemma}\label{lem:two-diagonal}
+The marked genus-three period map on the plane slice is a local
+isomorphism at \(D\). Every normalized even theta constant is a
+unit there and every normalized odd theta function has a simple
+zero at the origin. The finite normalized cover of odd labels is the
+theta-line incidence, with gradient equal projectively to the line.
+\end{lemma}
+\begin{proof}
+Use the specialization of Section~\ref{sec:one}. For characteristic
+\([\alpha,\beta]\), write
+\(\epsilon_i=\alpha^t m_i\bmod 2\) in \(\{0,1\}\). Removing
+\(\prod_i s_i^{\epsilon_i/8}\) leaves exponents
+\[
+ \frac{(\xi^t m_i)^2-\epsilon_i}{8},\qquad
+ \xi\in 2\Z^3+\alpha .
+\]
+An Eulerian orientation of the mod-two circulation lifts it to one
+with values \(0,\pm1\), giving a surviving frequency. Distinct
+frequencies cannot cancel identically. The graph has even valencies.
+On the quadratic base change the degree-one bridges range over
+the \(2^\rho\) even subgraphs, where \(\rho\) is the cycle rank.
+For each, the square roots of the dualizing bundle twisted down
+by those bridges number \(2^{2g_0+\rho}\), with \(g_0\) the sum
+of the normalization genera. Thus the determinant comparison of
+Section~\ref{sec:one} accounts for \(2^6\) labels. Interpolation
+on the degree-one bridges and matching on the others reduce their
+equations to spin determinants on partial normalizations.
+
+A spin bundle there has at most one independent section. On an
+irreducible curve two independent sections would give three
+independent products in the full canonical space, by the inclusion
+of differentials from the partial normalization. Their quadratic
+relation would put the quartic on a conic. On two conics, after
+cutting \(a\) edges the degree on each component is
+\(1-a/2<4-a\), precluding a section supported on only one
+component. Thus two independent sections would have nonconstant
+ratio on each component and yield the same contradiction. With
+one section the determinant differential is its nonzero square.
+Parity now gives the assertions about orders.
+
+Choose a line avoiding all nodes, which exists by the counts above.
+Its unordered contact divisor \(p+h\) defines the invertible odd
+spin bundle \(\eta=\mathcal O_D(p+h)\), including \(p=h\).
+The line cover is locally trivial here. A loop around each node
+parameter maps to its chart meridian with winding one and zero
+winding at the other rays. These meridians generate the local
+fundamental group off the boundary. Thus the label transported from
+the smooth family is invariant on the ambient chart already, and its
+normalized series there is single-valued. Write it as
+\[
+ \theta(z)=L(z)+h_3(z)+h_5(z)+\cdots,\qquad H=\ker L,
+\]
+using homogeneous parts. The determinant differential identifies
+\(L\) with the line up to scalar.
+
+For distinct contacts the Abel derivatives \(P_1,P_2\) at \(p,h\)
+span \(H\). The normal Abel coordinate on the symmetric square is
+the sum of the primitives of the line differential. Both start
+in order three with nonzero coefficient. Substitution in
+\(\theta=0\) gives \(h_3|_H=A_0 z_1^3+B_0 z_2^3\) in this basis,
+with \(A_0 B_0\ne0\). At coincidence use
+\(\sigma=t+s,\ \pi=ts\) for two local parameters. The linear
+images of these coordinates are independent by the canonical
+immersion, the \(\sigma\) direction representing the contact.
+The normal primitive starts with a nonzero multiple of \(t^5+s^5\).
+Its cubic part in symmetric coordinates is
+\(a\sigma\pi^2+b\pi^3\), \(a\ne0\), since terms of order six
+can contribute only to \(\pi^3\) in this degree. The restricted
+theta cubic has the same form up to sign. These Abel computations
+use only the smooth locus at the contacts and the smooth
+determinant divisor.
+
+Consequently contraction of \(h_3|_H\) gives a surjection
+\(\Sym^2 H\to H^*\) with kernel generated by \(P_1P_2\), also
+when the two directions agree. Choose a holomorphic generator on
+the ambient chart. On decomposable tensors in this kernel put
+\begin{equation}\label{eq:two-jet}
+ \begin{aligned}
+ Q_i&=\partial_{P_i}h_3,&
+ WL+\partial_{P_1}\partial_{P_2}h_3&=0,\\
+ C&=Wh_3+\partial_{P_1}\partial_{P_2}h_5,&
+ \mathcal D&=Q_1Q_2-LC .
+ \end{aligned}
+\end{equation}
+These prescriptions for \(W,C,\mathcal D\) are linear in the
+symmetric tensor, using evaluation on a vector \(n\) with \(L(n)=1\)
+to compute \(W\). The restriction of each \(Q_i\) is a nonzero
+square up to scalar, vanishing at the opposite contact. In
+particular \(\mathcal D\ne0\).
+
+We verify that \(\mathcal D\) recovers the smooth canonical quartic.
+For the difference surface interpretation see
+\cite[\S4.4, Theorem~4.2 and the following paragraph]{T2}.
+Writing subscripts for directional derivatives, form
+\[
+ S=\theta_{P_1}\theta_{P_2}
+      -\theta(\theta_{P_1P_2}+W\theta).
+\]
+The derivatives of the exponential automorphy factors cancel,
+so \(S\) is a section of \(2\Theta\). It vanishes to order at least
+four with quartic part \(\mathcal D\) by \eqref{eq:two-jet}.
+For subtraction \(m\colon D\times D\to\Jac D\),
+\[
+ m^*\mathcal O(\Theta_\eta)
+       \simeq(\eta\boxtimes\eta)(\Delta).
+\]
+Indeed for general \(r\), \(\eta(-r)\) has no sections and
+\(\eta(r)\) has unique divisor \(p+h+r\). The theta condition
+at \(t-r\) is vanishing at \(t\) of that section, with multiplicities
+by Serre duality and the evaluation determinant for \(\eta(r-t)\).
+Continuity, symmetry and see-saw give the formula.
+
+After dividing out the fourth diagonal power, \(m^*S\) lies in
+\(H^0((K_D\boxtimes K_D)(-2\Delta))=0\). Indeed a symmetric tensor
+vanishing along the diagonal would give a quadric containing \(D\).
+For an alternating tensor its first normal derivative evaluates the
+form on a canonical lift and its derivative. Vanishing everywhere
+for a nonzero form would put every tangent through the projective
+kernel point, impossible by separability of projection in
+characteristic zero. Thus \(S\) vanishes on \(D-D\), and
+\(\mathcal D\) vanishes on all Abel tangent directions. Its degree
+and nonvanishing identify the quartic.
+
+The identity extends from smooth curves in the family in the
+invertible dualizing frame of Section~\ref{sec:one}. Project the
+recovered equation to the chosen plane slice using the central
+frame identification. This gives a holomorphic left inverse on
+the marked slice. Both spaces have dimension six, proving local
+invertibility.
+
+Finally the correspondence of odd labels with lines on smooth
+curves extends by uniqueness of finite normalization. Around ray
+\(i\) the lower half-characteristic changes by \(m_i\bmod 2\)
+exactly for \(\epsilon_i=0\). By Lemma~\ref{lem:two-line} these
+indices are precisely \(J\). Their translations are independent
+since any at most two of the coedges extend to a basis. Thus the
+label cover has the indicated independent roots. Its nonzero
+gradient represents the incident line by continuity.
+\end{proof}
+
+\subsection{Two equations after removing the node factors}
+
+The genus-five zero-gradient locus in the interior is set-theoretically
+the union of the cubic closure and the split locus
+\(\mathcal A_1\times\theta_{\rm null}^{(4)}\)
+\cite[table preceding Proposition~7 and \S5, Theorem~5]{T3}.
+We use this equality only on the interior. At \(P\) a normalized
+odd gradient vanishes exactly for the three odd factors, by
+Lemma~\ref{lem:two-diagonal} and the elliptic leading terms of
+Section~\ref{sec:one}. Thus there are \(28\) labels on a common
+marked root cover. Work for each on its own line cover. The odd
+elliptic functions \(f,g\) have derivative one at zero, with limit
+\(\sin(\pi x)/\pi\) in the corresponding nodal variable.
+
+Absorb the mixed heat constant \(1/(2\pi\ii)\) into the period
+blocks \(w,u,v\) between the elliptics, from the first to the
+curve, and from the second to the curve respectively. For arguments
+\(x,y,z\) the normalized theta function has mixed expansion
+\begin{equation}\label{eq:two-heat}
+ \Theta=\exp\bigl(w\partial_x\partial_y+
+       \partial_x\partial_u+\partial_y\partial_v\bigr)
+          f(x)g(y)\theta(z).
+\end{equation}
+Here \(\partial_u,\partial_v\) act on \(z\). The formula follows
+termwise, since the removed toroidal factors are independent of
+the mixed entries. The linear parts of the gradients at zero are
+\(L(v),L(u),wL\). Use the first two and evaluation on \(n\) to
+eliminate the components normal to \(H\) and \(w\), leaving
+\(U,V\in H\).
+
+For the last two evaluations take a frame modulo \(n\) containing
+all \(m_i\) for \(i\in J\). At \(t_i=0\) only frequencies with
+\(\xi^t m_i=0\) survive, so \(L(m_i)=0\) there. Even before
+elimination and for arbitrary mixed blocks the row in direction
+\(m_i\) is divisible by \(t_i\), since a nonzero even pairing
+costs at least one power of \(t_i\). Divide this row by \(t_i\).
+This is necessary when taking closure from the interior.
+
+Both remaining equations vanish identically for \(U=0\). Indeed
+set \(u=w=0\) and solve the even theta constant equation on the
+last two blocks for the normal component of \(v\). Uniqueness in
+the eliminated equations, then continuity across the root divisors,
+gives the assertion. Likewise for \(V=0\). The equations thus have
+the form
+\[
+ U^t M_1 V=U^t M_2 V=0
+\]
+with analytic matrices depending on all free coordinates. The two
+elliptic signs negate \(U,V\) separately. Each equation is odd in
+each column, so averaging makes the matrices invariant. The
+eliminated \(w\) is odd in each column and \(u,v\) transform as
+\(U,V\).
+
+\begin{lemma}\label{lem:two-wedge}
+On the diagonal the divided matrices span a two-dimensional pencil
+of symmetric forms on \(H\). Its annihilator in \(\Sym^2H\) is
+generated by the product of the contact directions with multiplicity.
+\end{lemma}
+\begin{proof}
+Before division the bilinear terms are the two contractions of
+\(h_3|_H\) in the frame projected along \(n\), by
+\eqref{eq:two-heat}. The \(wL\) term dies on \(H\).
+We compute the common factor of their exterior product, initially
+for smooth curves with distinct contacts \(p,h\). In the coordinates
+of Lemma~\ref{lem:two-line} write
+\(P_a=(1,a,0)\) and \(\ell_a(Z)=Z_1-aZ_0\).
+The coefficient of the cube of the \(P_p\) coordinate in the basis
+\(P_p,P_h\) is a unit times
+\[
+ (p-h)^2G(p).
+\]
+Indeed an adjunction frame gives Abel derivative
+\((1,x,y)\,\dd x/F_y\) up to common scale. In the parameter
+with differential \(\dd x/F_y\) the second derivative of \(y\)
+at contact is \(-F_{xx}F_y\). Its primitive gives the cubic
+coefficient, and \(F_{xx}=2q'(p)^2\) there. The scalar is a unit
+through specialization by the invertible frame and nonzero
+gradient. The formula at \(h\) is symmetric.
+
+The square of the coordinate denominator cancels \((p-h)^2\).
+Thus contraction in \(P_p,P_h\) gives, up to units,
+\begin{equation}\label{eq:two-squares}
+ G(p)\ell_h^2,\qquad G(h)\ell_p^2 .
+\end{equation}
+Returning the contracting directions to a regular frame divides
+the wedge by \(p-h\) up to a unit. The wedge
+\(\ell_h^2\wedge\ell_p^2\) has exactly one such factor, since
+the quadratic Veronese map is immersive. Hence the full common
+factor in a regular frame is \(G(p)G(h)\).
+
+At a node on the line \(G(x)\) is a unit times \(x-r_p\) locally.
+The product of evaluations therefore contains just \(q(r_p)\)
+up to a unit from that node, even when both contacts approach it.
+By Lemma~\ref{lem:two-line} this contributes \(t_i\) once.
+There are no other zeros. The row divisions remove the whole
+factor. The annihilator on the dense ordinary locus consequently
+extends with its stated generator.
+\end{proof}
+
+\subsection{Exact local equations and normalization}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-normalization}]
+For distinct contacts the central pencil is spanned by the two
+coordinate squares in the contact basis. Its determinant has two
+simple roots. Choose both singular members holomorphically and
+factor each rank-one matrix into left and right covectors using
+a nonzero entry. The covectors on each side are independent.
+Applying them to their respective columns is an analytic coordinate
+change with invertible differential at zero, even though the
+matrices away from the diagonal can depend on both columns and
+need not be symmetric. The equations become exactly
+\[
+ U_1V_1=U_2V_2=0 .
+\]
+Two components split off an elliptic factor. The other two are
+smooth with ordered directions \((p,h)\) and \((h,p)\) in the
+mixed blocks.
+
+At coincidence the central pencil is spanned by \(z_2^2,z_1z_2\)
+with contact \([1:0]\). Choose an invertible member \(N\) and
+an independent member \(M\). Subtract half the trace from
+\(N^{-1}M\), obtaining a nonscalar \(T\) with
+\(T^2=\delta I,\ \delta=-\det T\). Take a cyclic basis
+\((e,Te)\) on the right and the reversed dual basis for \(N\)
+on the left. In coordinates \((a,b),(c,d)\) the equations are
+\begin{equation}\label{eq:two-cyclic}
+ ad+bc=0,\qquad ac+\delta bd=0 .
+\end{equation}
+All basis choices can be made invariant under the elliptic signs.
+On the diagonal the eigenlines are exactly the contact directions,
+since evaluation there makes the two pairings dependent. In the
+cyclic basis these lines are \([\pm\sqrt\delta:1]\). The change
+of basis has invertible limit. Squaring the separation shows that
+\(\delta\) restricts to the quadratic discriminant times a unit.
+By Lemma~\ref{lem:two-line} it can replace a diagonal coordinate
+even at a nodal collision. Write \(s\) for the other seven.
+
+Off the split components both \(b,d\) are nonzero by
+\eqref{eq:two-cyclic}. The residual closure is the finite image
+\begin{equation}\label{eq:two-normal}
+ (s,\lambda,b,d)\longmapsto
+ (s,\delta=\lambda^2,a=\lambda b,b,c=-\lambda d,d).
+\end{equation}
+It is generically invertible from a smooth germ, hence gives its
+normalization. For this one label on the line cover the reduced
+image ring and its conductor in the normalization are
+\[
+ R\oplus\lambda(b,d)R,\qquad
+ R=\C\{s,\delta,b,d\},\qquad
+ \mathfrak c=(b,d)\C\{s,\lambda,b,d\}.
+\]
+Indeed multiplication by \(\lambda\) tests membership in the
+conductor. The diagonal ideal pulls back to \((b,d)\), also in
+the simple-root cases if \(b,d\) denote the surviving coordinates.
+On the diagonal the double cover identifies with contact selection
+by the eigenlines, or by normality of the two finite covers agreeing
+where the contacts separate. Thus the description includes the
+scheme structure at a collision.
+
+We check which solutions belong to the reduced period closure.
+First take a smooth quartic with distinct contacts and smooth tails.
+Locally the only elliptic splittings are the two block splittings,
+by uniqueness of the polarized indecomposable factors and local
+finiteness of the product charts. The latter also follows from
+properness of the product map on Satake compactifications. The
+remaining decomposition type \(2+3\) has dimension nine, too small
+to contain a ten-dimensional component. The general point on each
+crossed component is therefore indecomposable and lies in \(Y\)
+by the genus-five equality. Every candidate above contains an
+open piece of this kind on varying the diagonal, by the finite
+incidence description. Analytic continuation proves containment.
+Conversely incoming smooth cubic periods have a singular odd
+characteristic and are indecomposable. There are only finitely
+many labels on a common cover, and the normalized gradient test
+excludes all but the three odd factors. All divisions are valid
+in the interior. Density now proves exhaustion for the reduced germ.
+
+Projection from the line root cover is finite. A nonidentity deck
+translation changes the label by a nonempty sum of independent
+\(m_i\) modulo two. A smooth cubic period has only one singular
+odd characteristic by the smooth theta theorem of
+Section~\ref{sec:nodal}. Hence projection is generically one-to-one
+on the stated normalizations. Different lines correspond to
+different label orbits, and the two simple-root choices on a fixed
+cover are distinct generically by their equations. We have a finite
+birational map from a disjoint union of smooth germs. Finally the
+quotient of this union by the finite chart group is normal, finite
+over the coarse germ and generically an isomorphism. This proves
+the coarse assertion as well.
+\end{proof}
+
+\begin{proposition}\label{prop:two-intersection}
+For smooth \(D\) without hyperflexes and smooth tails, any two
+distinct marked branches intersect scheme-theoretically in \(Z\).
+The same holds on the coarse space if \(\Aut D=1\) and the tails
+are distinct with \(j\ne0,1728\). Under these coarse hypotheses,
+allowing hyperflexes, the ring for a single hyperflex is the ring
+above with \(b,d\) replaced throughout by \(b^2,d^2\).
+\end{proposition}
+\begin{proof}
+Different ordered pairs have different first entries and different
+second entries, since the tangent at a smooth point is unique.
+The two tangent spaces thus meet in \(TZ\). Their intersection
+contains the smooth germ \(Z\), proving scheme equality. By Torelli
+the effective group under the coarse hypotheses consists of the
+two independent elliptic signs. Finite invariants are exact, so
+the quotients of the smooth branches embed and have transverse
+coordinates \(b^2,d^2\). In the ambient quotient the invariant
+entries of \(u^{\otimes2},v^{\otimes2}\) separate the tangent
+directions by the Veronese map. The same tangent argument applies.
+In \eqref{eq:two-normal} the signs fix \(\lambda\) and negate
+\(b,d\) independently, giving the asserted ring.
+\end{proof}
+
+\begin{proposition}\label{prop:two-monodromy}
+Fix distinct labelled elliptics. Over the moduli stack of smooth
+plane quartics without hyperflexes, with no homology marking of
+the quartic, the monodromy on the \(56\) choices is
+\((\Z/2)^{28}\rtimes\Sp_6(\F_2)\).
+\end{proposition}
+\begin{proof}
+On pairs the action is the full symplectic action on odd quadratic
+refinements. Indeed the nonhyperelliptic locus is open in genus
+three and paths in moduli can be moved off the excluded analytic
+subsets. Dehn twists in simple curves representing primitive lifts
+give all mod-two symplectic transvections. These generate the
+symplectic group, whose action on odd refinements is transitive
+and faithful since their differences span the dual.
+
+A fixed flag of point and line imposes four independent linear
+conditions for contact of order four in \(\Pj^{14}\). The flags
+vary in dimension three. The incidence is irreducible of dimension
+thirteen with finite fibers over smooth curves, and the Fermat
+quartic gives a smooth example. For two distinct such flags on a
+smooth curve the lines differ and neither contact is their
+intersection. Restriction to the union is onto, and the two
+allowed fourth powers must agree at the intersection, imposing
+one relation on their scalars. Thus the two flags impose eight
+conditions and the incidence has dimension at most twelve.
+A general hyperflex is therefore unique on its quartic. Its
+simple transverse loop from Lemma~\ref{lem:two-line} exchanges
+just one pair. Conjugation supplies all independent switches.
+\end{proof}
+
+\subsection{Recovering both elliptic moduli}
+
+We first work with \(J=\varnothing\). On the normalized chart,
+independent signs and the eliminated equations give
+\begin{equation}\label{eq:two-columns}
+ u=bP_1,\qquad v=dP_2,\qquad w=bdW
+\end{equation}
+with coefficients even in each parameter. On \(b=d=0\) the
+\(P_i\) lift the ordered contacts. We can use fixed linear
+functionals on the free columns for \(b,d\), nonzero on the
+respective central directions, since this changes each by a unit.
+By elliptic splitting and parity,
+\(\Theta(bX,dY,z)/(bd)\) is holomorphic and even in \(b,d\).
+Its linear jet vanishes. On the diagonal \eqref{eq:two-heat} gives
+\[
+ (XY+W)\theta+X\theta_{P_2}+Y\theta_{P_1}+\theta_{P_1P_2}.
+\]
+The linear part gives the relation for \(W\) in \eqref{eq:two-jet}.
+The cubic is \(XYL+XQ_2+YQ_1+C\), hence precisely the plane
+construction by Lemma~\ref{lem:two-diagonal}. On the dense smooth
+period open the cubic jet in this frame recovers the smooth cubic
+by the theta tangent cone theorem. Projection to a transverse
+equation slice near the central cubic is therefore holomorphic.
+
+\begin{lemma}\label{lem:two-scales}
+In moving versal coordinates \(A_1,B_1\) at the first endpoint,
+put \(r=b^2\). Then
+\[
+ A_1=r^2(A_*+O(r)),\qquad B_1=r^3(B_*+O(r)),
+ \qquad (A_*,B_*)=(-g_2(E_1)/4,-g_3(E_1)/4)
+\]
+for a smooth first tail in its period coordinate. The direction
+extends to the nodal modulus with simple discriminant zero. The
+second endpoint has the corresponding formula with \(d^2,E_2\).
+\end{lemma}
+\begin{proof}
+Keep \(d\) free. Write \(Z'=(Y,z)\), \(e=(W,P_1)\) and let \(G\)
+be the normalized even theta function of the last two blocks at
+\((dY,z)\) divided by \(d\), holomorphic also at \(d=0\).
+The rescaled expansion is
+\[
+ b^{-1} f\bigl(b(X+\partial_e)\bigr)G(Z').
+\]
+This operator is used to finite order in \(b\), allowing the data
+to depend on \(b^2\). Put \(f_i=f^{(i)}(0)\), \(f_1=1\),
+\(H_i=\partial_e^iG(0)\). The gradient equations read
+\[
+ \begin{aligned}
+ H_0&=-b^2 f_3 H_2/2-b^4 f_5 H_4/24+O(b^6),\\
+ G''(0)(e,-)&=-b^2 f_3 G^{(4)}(0)(e,e,e,-)/6+O(b^4).
+ \end{aligned}
+\]
+At \(b=0\) the cubic is
+\(XG''(0)[Z',Z']/2+G^{(4)}(0)[e,Z',Z',Z']/6\).
+At the central cusp the quadric has rank three, kernel \(e\),
+and \(H_4\ne0\) by the nonzero cubic on that kernel. The equations and
+openness preserve these properties along \(b=0\) nearby.
+
+Use six times the cubic jet at \(X=1\). Before scaling, the
+constant, linear and quadratic coefficients along \(Z'=\xi e\)
+are respectively
+\[
+ \begin{aligned}
+ &b^2 f_3 H_0+b^4 f_5 H_2/2+b^6 f_7 H_4/24+O(b^8),\\
+ &3(b^2 f_3 H_2+b^4 f_5 H_4/6)+O(b^6),\\
+ &3(H_2+b^2 f_3H_4/2)+O(b^4).
+ \end{aligned}
+\]
+At \(\xi=b^2T\) the three complementary derivatives are \(O(b^4)\)
+by the vector gradient equation and the linear formula with one
+\(e\) replaced by a complementary vector. Eliminating those variables
+using their invertible Hessian changes the value by \(O(b^8)\).
+Division by \(b^6 H_4\) gives, modulo \(b^2\),
+\[
+ T^3+f_3T^2+\tfrac12(f_5-f_3^2)T+
+ \tfrac1{12}f_3^3-\tfrac18 f_3f_5+\tfrac1{24}f_7 .
+\]
+Weierstrass preparation in \(\xi\) gives a monic cubic times a unit
+equal to \(H_4\) at \(\xi=b=0\). Comparing coefficients after
+\(\xi=rT\) shows divisibility of the lower coefficients by
+\(r,r^2,r^3\) in descending order. The unit leaves the indicated
+leading polynomial unchanged. Depression gives
+\[
+ A_*=\tfrac12 f_5-\tfrac56 f_3^2,\qquad
+ B_*=\tfrac1{24} f_7-\tfrac7{24}f_3f_5+\tfrac{35}{108}f_3^3 .
+\]
+Substitution of \(f(t)=\exp(kt^2)\sigma(t)\) cancels the exponential.
+Here \(\sigma(t)=t-g_2t^5/240-g_3t^7/840+O(t^9)\) by
+\(-(\log\sigma)''=\wp\) and the Weierstrass equation
+\cite[\S\S23.3, 23.6, especially (23.6.9)]{two-DLMF}.
+This gives the asserted pair.
+
+At the nodal tail, with \(q_0=\exp(2\pi\ii\tau_E)\), the first
+Fourier correction of Section~\ref{sec:one} gives
+\[
+ f(x)=\frac{\sin(\pi x)-q_0\sin(3\pi x)+O(q_0^3)}
+              {\pi(1-3q_0+O(q_0^3))}.
+\]
+The relative first coefficients of \(f_3,f_5,f_7\) are
+\(-24,-240,-2184\). Thus \(A_*,B_*\) have limits
+\(-\pi^4/3,-2\pi^6/27\) and relative first coefficients
+\(240,-504\). In particular
+\(4A_*^3+27B_*^2=-256\pi^{12}q_0+O(q_0^2)\).
+Interchanging the blocks proves the other formula, with the first
+scale now free.
+\end{proof}
+
+\subsection{The open immersion for two ordinary cusps}
+
+\begin{proof}[Proof of the open immersion in Theorem~\ref{thm:two-inverses}]
+In an equation slice the two cusp bases are jointly submersive.
+The perturbations \(X^3,X^2\ell(z)\), for a plane form nonzero
+on the first kernel, prescribe the first constant and kernel-linear
+terms independently and vanish to second order at the other end.
+Use \(Y\) for the other pair. Orbit directions die in both bases.
+The singular incidence \(F=\dd F=0\) is finite near the isolated
+singularities. After étale localization lift the idempotents of
+its special fiber to separate the pieces. In each cusp neighborhood
+the reduced length-two locus is the cusp center. The weighted
+filtration of Section~\ref{sec:one} is intrinsic on each piece.
+Thus the independent modifications descend under permutations,
+giving a proper modification with normal coarse space \(W_2\).
+
+To compare the moving frames of Lemma~\ref{lem:two-scales} with
+fixed versal coordinates, take the product of a full slice with
+the auxiliary frame choices at both ends, including projectivity,
+equation scalar, affine origins, axes and complementary triples.
+Transverse elimination and monic preparation in either frame give
+coordinates together with the same complementary slice variables
+and frame parameters by the jet surjection above. In each disjoint
+neighborhood multiple roots detect the discriminant and triple
+roots the center in either system. Since the tangent line to
+\(4A^3+27B^2=0\) is \(B=0\), the new \(B\) has no linear \(A\)
+term along the center. The leading terms of weights two and three
+are consequently units times \(A,B\), with equal cube and square
+of the multipliers by preservation of the discriminant. Pull this
+transition back along the recovered family using a local slice
+section. This comparison requires no versality of that family.
+
+The divided pairs thus map to the two full weighted lines. Where
+both entries are nonzero the coarse functions \(B/A,B^2/A^3\)
+give a radial coordinate and a direction coordinate. The former
+is \(r\) times a unit at the first end, and the latter gives
+\[
+ j=\frac{1728}{1+27B^2/(4A^3)}
+\]
+on the exceptional line. The other end uses \(d^2\). The weighted
+pairs themselves cover \(j=0,1728\), and the simple discriminant
+zero covers infinity. On the joint center the six remaining
+coordinates are those of the quartic with line and ordered contacts
+by \eqref{eq:two-plane}. Even at a hyperflex the discriminant of
+the contact quadratic varies independently of the node parameters,
+by correcting with \(L\) times a cubic at the off-line nodes.
+The ordered cover replaces that discriminant by the root separation.
+This identifies the center also at coincidence.
+
+In particular, for a smooth quartic with trivial automorphism
+group and distinct smooth tails with \(j\ne0,1728\), the coarse
+normalization germ in an ordered slice is the product of the two
+local weighted blowup charts and the six center directions.
+Indeed the two radial derivatives in \(b^2,d^2\) are units and
+the two direction coordinates recover the elliptic moduli, so
+the differential is invertible by blocks. Even at a hyperflex
+an exchange of the cusps exchanges the distinct tails and does
+not stabilize the decorated point.
+
+The map to \(W_2\) is invariant under the group preserving the
+chosen normalized germ by smooth Torelli and density. Its coarse
+fiber at the decorated cubic is isolated. Both radial parameters
+must vanish, and the diagonal construction then recovers all data
+up to finite chart groups and exchange. The resulting map of germs
+is finite, dominant by equal dimension and generically one-to-one
+by Torelli. Normality of \(W_2\) makes it an isomorphism. Conversely
+every decorated two-cusp cubic gives the required quartic and
+ordered data by the plane construction. The inverse germs agree
+on overlaps by separatedness and density of the smooth period
+map. Two such germs through the same decorated cubic must therefore
+give the same normalized point, and conversely the inverse at a
+normalized point determines the decorated cubic uniquely.
+
+No change of marking can turn a choice meeting a node into one
+avoiding all nodes. The latter label is invariant under every ray
+loop including the elliptic ones. The former has nontrivial
+translation at some ray. Chart changes conjugate these actions
+on the continuation of the unique smooth cubic label. The
+at-most-one-cusp locus of Sections~\ref{sec:nodal} and~\ref{sec:one}
+has irreducible marked germs, whereas these products have multiple
+marked branches. This proves the asserted image description.
+
+For algebraicity take the reduced graph closure of the smooth
+period map with proper target \(\widetilde Y\). The analytic germs
+give singleton fibers over \(W_2\) by density, hence the projection
+is proper and quasi-finite, thus finite. It is birational to the
+normal source, hence an isomorphism. The resulting injective
+local isomorphism is an algebraic open immersion.
+
+For the stack statement take the normalized branch atlas on the
+rigidified target. In weights \((4,6)\) the divided pairs give
+radial variables \(b,d\) up to units. The coordinate transitions
+above admit local roots of the unit multipliers. On \(b=d=0\)
+the other eight coordinates have invertible differential by the
+plane inverse and the two marked elliptic moduli, using the
+elliptic differential of Section~\ref{sec:one} and the Fourier
+calculation at infinity. Thus the atlas map is an isomorphism of
+germs. The finite actions are effective by the dense free open
+and have the same orbits by the coarse result. For each element
+of one group the equality loci with the elements of the other
+cover the irreducible atlas germ. One equality holds identically,
+and applying this in both directions identifies the actions even
+under exchange of the cusps. The normal finite graph argument
+of Section~\ref{sec:one} starting on the smooth free locus then
+algebraizes this identification.
+\end{proof}
+
+\subsection{Factoring a node parameter off the diagonal}
+
+For \(J\ne\varnothing\), the binary forms in \eqref{eq:two-squares}
+can vanish. To extend the cubic in all transverse directions we
+must assign the factors of each \(t_i\) to the appropriate columns.
+Use \eqref{eq:two-columns} on the normalized marked germ, again
+taking \(b,d\) to be fixed linear functionals on the free columns.
+The local equations and elimination show that the respective
+columns vanish when these coordinates vanish. On \(t_i=0\) in
+the diagonal chart the direction \(m_i\) represents the canonical
+node. Indeed the values of the dualizing frame in a logarithmic
+generator at the node are its residues, proportional to its
+periods around the vanishing loop.
+
+\begin{lemma}\label{lem:two-factors}
+For each contact \(k\) at node \(i\) there is a smooth divisor
+\(B_{ki}\) on the normalized germ. On \(B_{1i}\) one has
+\(t_i=w=0\) and \(P_1\in\C m_i\), and on \(B_{2i}\) the analogous
+assertion holds for \(P_2\). As divisors,
+\[
+ \operatorname{div}(t_i)=\sum_{k\text{ at node }i}B_{ki},
+\]
+with distinct summands even at a double contact.
+\end{lemma}
+\begin{proof}
+On the line cover set \(t_i=0,\ w=0\) and take \(u\) along
+\(m_i\) normalized by \(b\). Only zero frequencies in this
+direction remain, so the full theta function factors as
+\[
+ f(x)\Theta_{2D}(y,z\mathbin{|}v).
+\]
+This holds with the other node parameters free. Solve
+\(\Theta_{2D}(0,0\mathbin{|}v)=0\) for the normal component
+of \(v\). Uniqueness gives the eliminated solution. Every
+undivided gradient vanishes. All divided rows except possibly
+the \(i\)-th vanish as well, first for other \(t_j\ne0\) and then
+by continuity.
+
+Write \(V=dR\) with the chosen functional equal to one on \(R\).
+Divide the remaining row by \(bd\) using its bilinear presentation.
+At the center evaluation of the divided pencil on the first contact
+spans one dimension in the dual second column. This holds for the
+two squares and for \(\langle z_2^2,z_1z_2\rangle\) at \([1:0]\).
+Since the other row vanished identically, the \(i\)-th row is a
+nonzero functional with kernel the other contact. On the affine
+direction chart its derivative is invertible. We can therefore
+solve for \(R\) with all diagonal coordinates except \(t_i\),
+and \(b,d\), free.
+
+The resulting smooth ninefold lifts into the chosen normalization.
+For \(bd\ne0\) the nonsplit lift is unique. At a double root the
+cyclic parameter in \eqref{eq:two-normal} is the ratio of the
+first column coordinates in the cyclic basis. Indeed, write the prescribed first column as \(b\) times a
+direction nonzero at the center. The analytic change to the cyclic
+basis preserves this factor, and the limiting direction in that basis
+is \([0:1]\). The second coordinate after division by \(b\) is
+therefore a unit. The ratio extends, and its defining relations
+\eqref{eq:two-normal} hold by density. The second column gives the
+same lift by using the negative ratio. At simple roots the directions distinguish
+the choices. Projection back to the free parameters is the
+identity, so this gives an embedded divisor \(B_{1i}\) with
+smooth reduced intersection with the lifted diagonal. The condition
+on \(P_1\) extends from \(b\ne0\). Interchange columns for \(B_{2i}\).
+
+On the ordered diagonal write \(q(x)=a(x-p)(x-h)\) and let \(r\)
+be the local root of \(G\) at this node. At a double contact
+the restrictions of the two divisors are \(p=r\) and \(h=r\),
+respectively, by the canonical node direction. These are distinct
+smooth germs since both ordered roots vary freely with transverse
+coefficients fixed and \(G'(r)\ne0\). At a simple contact just
+one factor occurs. By Lemma~\ref{lem:two-line} the restriction
+of \(t_i\) is a unit times \(q(r)\). Each constructed divisor
+divides \(t_i\) in the regular local ring. More explicitly, the free transverse coordinates on the ninefold
+cut out its diagonal by setting \(b=d=0\). Hence this intersection
+has multiplicity one scheme-theoretically. If \(f_k\) are local
+equations of the distinct divisors and \(t_i=u\prod f_k\), restriction
+to the diagonal gives the factorization of \(q(r)\), up to a unit,
+with each indicated root factor occurring once. Cancelling in the
+regular local ring of the diagonal gives \(u|_{b=d=0}\) a unit.
+In particular \(u\) has nonzero residue at the center. This
+excludes an additional transverse factor. The same restriction distinguishes different nodes.
+\end{proof}
+
+\begin{proof}[Proof of regularity in Theorem~\ref{thm:two-inverses}]
+Let \(a_k\) define \(B_{ki}\) if contact \(k\) is nodal at the
+center and put \(a_k=1\) otherwise. Use the frame
+\[
+ \mathcal T(X,Y,z)=
+       \frac{\Theta(ba_1 X,da_2 Y,z)}{bd\,a_1a_2}.
+\]
+The factors \(b,d\) divide by elliptic splitting. On \(a_1=0\)
+the factorization in Lemma~\ref{lem:two-factors} gives \(f(0)=0\),
+and on \(a_2=0\) the other elliptic factor vanishes. All nonunit
+divisors in the denominator are distinct and reduced. Hence the
+quotient is holomorphic in the smooth chart including the argument
+variables, with no restriction on relative rates of approach.
+
+Take its cubic jet. On \(b=d=0\), initially where \(a_1a_2\ne0\),
+it is
+\[
+ XYL+X\,Q_2/a_2+Y\,Q_1/a_1+C/(a_1a_2)
+\]
+with \eqref{eq:two-jet}. Each coefficient group extends separately.
+The \(XY\) coefficient stays \(L\ne0\). By \eqref{eq:two-squares}
+and the restrictions of the divisors, \(G(p),G(h)\) contain
+exactly \(a_1,a_2\), respectively, up to units on the diagonal.
+Thus the two divided binary forms are nonzero squares up to units.
+The quartic discriminant is proportional to the plane equation
+on the dense ordinary locus. Linear dependence is closed, and
+the scalar remains a unit by the nonzero binary product. This
+gives \eqref{eq:two-plane} with precisely the singularities proved
+there.
+
+Stability is open, so the jet gives a holomorphic map to stable
+GIT near this point. It agrees with the smooth inverse on a dense
+open. Separatedness therefore gives compatibility with chart
+changes and descent to the coarse normalization. In the reduced
+algebraic graph closure with projective GIT target the fiber here
+is a singleton by analytic density. Properness gives finiteness
+near the fiber, and normality of \(\widetilde Y\) makes the
+birational projection an isomorphism there.
+\end{proof}
+
+\subsection{The graph over the reduced image}
+
+\begin{corollary}\label{cor:two-limits}
+Let \(\Gamma\) be the reduced closure of the smooth inverse graph
+in \(Y\times\mathrm{GIT}\). Its projection to \(Y\) is finite near
+\(P\). The set of its values at \(P\) is
+\[
+ \{\text{theta-lines of }D\}/\Aut_{\Pj^2}(D).
+\]
+For a general one-node quartic these are exactly \(22\) stable
+limits, \(16\) of type \(2A_2+A_1\) and six of type \(A_2+A_3\).
+\end{corollary}
+\begin{proof}
+By finiteness of \(\nu\) shrink around \(P\) so the regular inverse
+is defined on the entire preimage. Its graph maps finitely to
+\(Y\times\mathrm{GIT}\) by a closed embedding followed by base
+change of \(\nu\). Its reduced image is \(\Gamma\) by properness
+and density. Thus every limit occurs on one of the normalized
+charts and each chart supplies a limit. The fibers are finite.
+
+Exchange of the contacts interchanges the endpoints and preserves
+the cubic class. The endpoints are intrinsically the only
+singularities worse than nodes. Any cubic equivalence preserves
+their joining line and induces a projectivity of the plane quotient
+preserving the discriminant and carrying one theta-line to the
+other. Conversely the translations and scalings of
+\eqref{eq:two-plane} lift every such equivalence. For a general
+one-node quartic the genus-two normalization has no nonidentity
+automorphism preserving the general unordered pair to be glued.
+The canonical plane model thus has trivial stabilizer. The
+\(32\) unramified and \(12\) ramified choices give the indicated
+counts after forgetting the order.
+\end{proof}
+
+\begin{proposition}\label{prop:two-graph}
+Suppose \(D\) is smooth with trivial automorphism group and the
+elliptics are smooth, distinct and have \(j\ne0,1728\). The scheme
+fiber of \(\Gamma\to Y\) has \(28\) reduced points, including
+when \(D\) has hyperflexes. Each graph germ projects isomorphically
+onto the reduced germ for its one bitangent.
+\end{proposition}
+\begin{proof}
+At distinct contacts the two branches of that bitangent meet
+scheme-theoretically in \(Z\) by the tangent argument of
+Proposition~\ref{prop:two-intersection}, which uses only the two
+contacts in question. The maps to GIT agree there by endpoint
+exchange. They glue on the reduced union by the fiber product
+description of its local ring. At a hyperflex put \(B=b^2,D'=d^2\).
+The coarse ring is
+\[
+ R\oplus\lambda(B,D')R,\qquad
+ R=\C\{s,\delta,B,D'\},\qquad \lambda^2=\delta .
+\]
+A function on the normalization belongs to it exactly when its
+restriction to \(B=D'=0\) is even in \(\lambda\). Each GIT
+coordinate satisfies this condition by the same exchange on the
+diagonal. Thus in both cases the map descends and the graph germ
+projects by a closed immersion to \(Y\). Different lines give
+distinct points and the normalized charts exhaust the graph.
+Each fiber point is therefore reduced, although the graph germ
+itself is nonnormal.
+\end{proof}
+
+The scheme lengths for nodal quartics are undetermined here.
+The inverse calculation concerns precisely the indicated products
+and forgets both tail moduli on the diagonal. In particular the
+extension data for \(A_3+A_2\) in
+\cite[\S4.1.18, (4.1.92)--(4.1.93)]{H1} include a tail difference
+in general. The split products considered here do not describe that
+whole stratum. The ordinary-node tangent cone forces a nonzero
+quartic coefficient, so the calculation gives no \(A_4\) limit.
+The normalization statement is confined to the specified plane
+quartics. At a hyperelliptic core an even theta constant vanishes
+and the initial gradient enumeration no longer applies.

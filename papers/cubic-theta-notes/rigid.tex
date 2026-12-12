@@ -1,0 +1,588 @@
+\section{Restricted period variation and stable birational comparison}
+\label{sec:rigid}
+
+For a smooth complex cubic threefold $X$, write $J(X)$ for its principally
+polarized intermediate Jacobian. The polarization is used to interpret the
+infinitesimal period map, while the isogenies in this section are arbitrary
+isogenies of abelian varieties. A seven-dimensional algebraic family can
+have enough period directions to recover a very general member from its
+isogeny class. For one fixed nine-dimensional family, the same
+infinitesimal calculation combines with an obstruction to a cohomological
+decomposition of the diagonal to give a stable birational comparison
+with every smooth cubic threefold.
+
+\subsection{A criterion on a restricted period map}
+\label{sec:rigid-criterion}
+
+Let $V=T_0J(X)$ and identify $\Pj(V)$ with the ambient projective space by
+Griffiths residues. Let $D\subseteq\Sym^2 V$ be the image of the period
+differential along a family through $X$. Regard elements of $\Sym^2 V$
+as symmetric maps $V^*\to V$. For a cubic $P$ on $V$, use its symmetric
+trilinear polarization to define the contraction $P(B,-)\in V^*$ with
+$B\in\Sym^2 V$. In coordinates the contraction counts both entries of
+each off-diagonal pair. Put
+\begin{align*}
+ K(D)&=\{P\in\Sym^3 V^*\mid P(B,-)=0\text{ for all } B\in D\},\\
+ E(D)&=\{A\in\End(V)\mid AB=BA^t\text{ for all } B\in D\}.
+\end{align*}
+For a cubic equation $F$, the annihilation of $D$ by each polar quadric
+of $F$ means precisely that $F\in K(D)$. Indeed the Jacobian ring
+$R_F$ of a smooth cubic has $H^{2,1}\simeq (R_F)_1$ and
+$H^{1,2}\simeq (R_F)_4$ by residues. The period differential is
+multiplication by the equation deformation from degree one to degree
+four, up to scale. The socle pairing in degree five identifies the
+dual of the full differential with
+$\Sym^2(R_F)_1\to (R_F)_2$. Its kernel is the space of partial
+quadrics of $F$, which annihilate the restricted differential as well.
+See Section~\ref{sec:nodal} and \cite[\S4, proof of Theorem~4.1(a)]{V2}.
+
+\begin{proposition}[Restricted isogeny criterion]
+\label{prop:rigid-isogeny}
+Let $\mathcal X\to S$ be an irreducible complex algebraic family of
+smooth cubic threefolds over a smooth base. Suppose
+$\dim K(D)=1$ at one point of $S$. For a very general $s\in S$ the
+abelian variety $J(X_s)$ is simple. Every smooth complex cubic threefold
+$Y$ with $J(Y)$ isogenous to $J(X_s)$ is projectively isomorphic to $X_s$.
+Here very general means outside a countable union of proper closed
+algebraic subsets of the fixed base $S$.
+\end{proposition}
+
+\begin{lemma}
+\label{lem:rigid-scalar}
+If $K(D)=\C F$ with $F$ smooth, then $E(D)=\C I$.
+\end{lemma}
+\begin{proof}
+The contraction map has domain of dimension $35$ and imposes at most
+five equations for each direction, so $\dim D\ge7$. If $A\in E(D)$,
+then every polynomial in $A$ also belongs to $E(D)$. Suppose $A$ is
+nonscalar with a single eigenvalue. A suitable power of its nilpotent
+part gives $0\ne N\in E(D)$ with $N^2=0$. Choose $h$ with
+$\ell=N^th\ne0$. For every $B\in D$,
+\[
+ \ell^t B\ell=h^t N B N^t h=h^t B(N^t)^2h=0 .
+\]
+Thus $\ell^3\in K(D)$, which contradicts smoothness of the generator.
+
+If $A$ has more than one eigenvalue, a polynomial spectral projector
+splits $V=U\oplus W$ with $\dim U=1$ or $2$. The projector equation
+forces $D\subseteq\Sym^2 U\oplus\Sym^2 W$. Let $H$ be its annihilator
+in $\Sym^2 U^*\oplus\Sym^2 W^*$. The pure blocks of the five partial
+quadrics of $F$ lie in $H$. Their restrictions to $W$ have no common
+projective zero by smoothness of $F$. They therefore span at least
+$\dim W$ dimensions by the projective dimension theorem. For a $2+3$
+split, $\dim H\le3+6-7=2$, a contradiction. For a $1+4$ split,
+$\dim H\ge4$ by restriction to $W$. At least three independent members
+of $H$ then have zero $U$ component. Multiply them by a nonzero
+linear form on $U$. The resulting cubics have partials either in $H$
+or in $U^*\otimes W^*$, so they are independent members of $K(D)$.
+This contradicts its dimension.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rigid-isogeny}]
+The contraction kernel is defined by the algebraic Hodge filtration,
+its differential and the polarization. The condition $\dim K(D)=1$
+is open by the rank test and the inclusion of the equation. Shrink $S$
+to this nonempty open.
+
+Use the algebraic intermediate-Jacobian families, equivalently the
+Albanese families of the Fano surfaces of lines. Choose relative
+projective embeddings on open covers. A variable target cubic can
+be parameterized by the open space of smooth equations.
+Graphs of isogenies from the source family to this target family are
+parameterized by countably many algebraic spaces of finite type by
+relative Hilbert schemes with the graph and homomorphism conditions.
+Stratify these spaces by smooth locally closed pieces and stratify
+their projections using generic smoothness and Noetherian induction.
+Remove the closures of the images of the nondominant pieces. Each
+isogeny through a remaining source point then lies on a piece whose
+projection to $S$ is submersive there. A local analytic section
+through that point spreads the given isogeny over a neighborhood of
+the source, with the target cubic allowed to vary. The same argument
+with source equal to target spreads endomorphisms of the source
+family. Rational endomorphisms can be treated after clearing
+denominators.
+
+Pull the target polarization back by a spread isogeny. Relative to
+the source polarization it defines a flat rational self-adjoint
+endomorphism. The induced maps on the Hodge subspace $V^*$ and the
+quotient $V$ are $A^t$ and $A$. Compatibility with the derivative of
+the filtration gives $AB=BA^t$ for $B\in D$. By
+Lemma~\ref{lem:rigid-scalar}, $A$ is scalar. The transpose action
+gives the same scalar on $V^*$, while the two actions are conjugate
+by the real structure. Thus the scalar is real. The endomorphism
+acts by this scalar on the underlying real space, so rationality
+of the endomorphism makes the scalar rational. For the pulled-back
+polarization it is positive. The same argument rules out a proper
+positive-dimensional abelian subvariety of the source. Its
+polarization-orthogonal rational projector would have eigenvalues
+$0$ and $1$ and would give a nonscalar member of $E(D)$.
+
+Let $S_f\colon V_X\to V_Y$ be the tangent map of the isogeny at the
+point in question and $\mu$ its polarization multiplier. On the
+Hodge subspace and quotient the pullback acts by
+$S_f^t$ and $\mu S_f^{-1}$. Along each tangent vector of the base
+this gives
+\[
+ B_X S_f^t=\mu S_f^{-1}B_Y,
+ \qquad B_Y=\mu^{-1} S_f B_X S_f^t .
+\]
+The target equation pulled back along $S_f$ therefore belongs to
+$K(D)$ by the conormal formula for the target. Since $K(D)$ is the
+source equation line, $\Pj(S_f)$ identifies the cubics.
+\end{proof}
+
+Voisin proves the isogeny conclusion for a very general cubic in the
+full moduli space \cite[Theorem~4.1(a)]{V2}. The restricted criterion
+uses only the directions of $S$. The exceptional set is in the source
+base and the comparison holds with arbitrary smooth cubic targets.
+
+\begin{corollary}
+\label{cor:rigid-comparison}
+For a very general source in Proposition~\ref{prop:rigid-isogeny},
+let $Y$ be any smooth complex cubic threefold. If
+$X_s\times\Pj^1$ and $Y\times\Pj^1$ are birational, then
+$X_s\cong Y$ projectively. If $X_s$ has no cohomological decomposition
+of the diagonal, the same conclusion holds whenever $X_s$ and $Y$
+are stably birational.
+\end{corollary}
+\begin{proof}
+For the first assertion, rational Hodge conservation identifies the
+third cohomology as rational Hodge structures
+\cite[Theorem on rational Hodge conservation, \S1]{rigid-hodge}.
+After the Tate twist and clearing denominators this gives an
+isogeny of the intermediate Jacobians. For the stable birational
+assertion, smooth cubics are rationally connected with torsion-free
+$H^3(X_s,\Z)$. Voisin's comparison gives a nonzero homomorphism
+$J(X_s)\to J(Y)$ under the stated diagonal hypothesis
+\cite[Proposition~3.5]{V2}. Simplicity of the source and equality of
+dimensions make this an isogeny. Apply
+Proposition~\ref{prop:rigid-isogeny} in each case.
+\end{proof}
+
+\subsection{Seven directions at the Segre cubic}
+\label{sec:rigid-seven}
+
+Work in the Segre deformation slice with ten independent critical
+values, as in Sections~\ref{sec:nodal} and~\ref{sec:segre}. Write
+$(t_i,t'_i)_{i\in\Z/5\Z}$ for the node parameters in the integral
+vanishing frame where the two sets of columns are
+\[
+ e_i,\qquad v_i=e_{i-1}-e_i+e_{i+1}
+ \qquad (i\in\Z/5\Z).
+\]
+This is the $R_{10}$ realization of \cite[Proposition~9.3]{V3}.
+The node parameters have independent differentials on the transverse
+slice. Picard--Lefschetz gives normalized periods
+\begin{equation}
+\label{eq:rigid-period}
+ \Omega=\Psi+\frac{1}{2\pi\ii}\sum_i
+     \bigl((\log t_i)e_ie_i^t+(\log t'_i)v_iv_i^t\bigr)
+\end{equation}
+with $\Psi$ holomorphic across the node divisors. The inputs from
+Section~\ref{sec:nodal} here concern the forward period calculation.
+They give the node parameters, the period expansion and the extended
+residue frame, which sends the vanishing columns to the nodes.
+
+\begin{proposition}[Seven smoothing directions]
+\label{prop:rigid-seven}
+Fix a primitive fifth root of unity $\zeta$. Take an algebraic
+seven-dimensional subfamily of the Segre slice with smooth germ
+and local coordinates $r_0,\ldots,r_4,h,k$ at the Segre member.
+Suppose its first-order node parameters are
+\[
+ t_i=r_i+O(2),\qquad t'_i=h+\zeta^i k+O(2).
+\]
+Then $\dim K(D)=1$ on a nonempty open of the smooth-cubic locus.
+Such algebraic subfamilies exist. For any family with at most six
+period directions one has $\dim K(D)\ge5$.
+\end{proposition}
+\begin{proof}
+Put $B(t)=\sum_i t^i v_i v_i^t$ with representatives $0\le i<5$.
+The limiting space to be tested is
+\[
+ D_0=\langle e_ie_i^t\ (0\le i<5),\ B(1),\ B(\zeta)\rangle .
+\]
+For $E(D_0)$ the axes require a diagonal matrix and the adjacent
+entries $-2$ of $B(1)$ force all its diagonal entries to coincide.
+
+For $K(D_0)$ the axis contractions force $P$ to be square-free. Write
+$a_i$ for the coefficient on the triple $\{i-1,i,i+1\}$ and $b_i$ for
+that on $\{i-2,i,i+2\}$. These ten triples exhaust the square-free
+monomials. The condition from $B(t)$ is
+$\sum_i t^i\nabla P(v_i)=0$. The components of $\nabla P(v_i)$ at
+$i$, $i\pm1$ and $i\pm2$, respectively, are
+\[
+ a_i,\qquad -a_i,\qquad
+ -a_{i\pm1}-b_{i\pm2}+b_{i\mp1}.
+\]
+In a Fourier mode $(a_i,b_i)=x^i(a,b)$, where $x^5=1$, the $j$th
+component has the common factor $(tx)^j$ for $t=1,\zeta$.
+The remaining row acting on $(a,b)$ is
+\[
+ R_t(x)=
+ \bigl(1-(t+t^2)x-(t^{-1}+t^{-2})x^{-1},\,
+ t^{-2}(x^2-1)+t^2(x^{-2}-1)\bigr).
+\]
+For each $t$ the output modes are distinct as $x$ varies. Let
+$u=\zeta+\zeta^{-1}$ and $v=\zeta^2+\zeta^{-2}$, so that
+$v=-1-u$ and $u^2=1-u$. Substituting gives
+\[
+\begin{array}{c|ccccc}
+ x & 1 & \zeta & \zeta^2 & \zeta^{-2} & \zeta^{-1}\\ \hline
+ \det\binom{R_1(x)}{R_\zeta(x)}
+   & 0 & 4(2-v) & 2(2-u) & 6+2u & u-7
+\end{array}
+\]
+where, for example, the two rows at $\zeta^{-1}$ are
+$(1-2u,v-2)$ and $(v,u-v)$. Only the constant mode survives and there
+$R_1=(-3,0)$, so $K(D_0)$ is the line generated by the sum of the
+five monomials with coefficients $b_i$. This is the Segre equation
+in the limiting residue frame. The residue frame sends the ten
+vanishing columns to the nodes, so contraction of the Segre equation
+against the square of each column gives zero.
+
+An affine linear section of the transverse algebraic slice realizes
+the specified tangent space, since the node differential is an
+isomorphism. Along $r_i=h=\epsilon$ and $k=0$, all ten parameters are
+$\epsilon+O(\epsilon^2)$. Thus the fibers are smooth for sufficiently
+small nonzero $\epsilon$. Multiply the seven period derivatives by
+$2\pi\ii\epsilon$. Equation~\eqref{eq:rigid-period} gives exactly the
+seven generating matrices of $D_0$ in the limit, since the
+derivatives of $\Psi$ stay bounded. The limiting rank computation
+makes the kernel dimension at most one at nearby smooth points.
+Their equations belong to the kernel, giving equality. Finally
+$\dim K(D)\ge35-5\dim D$ gives the bound for six directions.
+\end{proof}
+
+The rank condition also holds for a nonempty Zariski open of tangent
+seven-planes in the ten node coordinates. In a Grassmannian chart
+around the specified plane, project the all-ones tangent vector to
+the variable seven-plane along a fixed complement. The ten entries of
+this projected vector stay nonzero on an open. In the limiting
+period derivatives one divides each coordinate of a direction by
+the corresponding entry of the projected vector. The contraction
+rank is then an open condition in the chart. Additional period
+directions preserve the criterion because they shrink $K(D)$ and
+still leave the equation. The lower bound for six directions concerns
+the linear contraction test.
+
+\subsection{A fixed family with nine smoothing parameters}
+\label{sec:rigid-nine}
+
+Identify $t'_0$ and $t'_1$ while keeping the other eight node
+parameters independent. The equality is taken in algebraic
+critical-value coordinates on an \'{e}tale neighborhood of the Segre
+slice.
+
+\begin{theorem}[Stable birational comparison on the fixed family]
+\label{thm:rigid-nine}
+\evidence{partitions}%
+Let $S$ be the nine-dimensional algebraic family obtained by this
+identification, with the slice and critical-value coordinates fixed.
+For a very general smooth cubic $X$ in $S$, the minimal curve class
+$[\Theta]^4/4!$ on $J(X)$ is nonalgebraic modulo two. In particular
+$X$ has no cohomological decomposition of the diagonal. Every smooth
+complex cubic threefold stably birational to $X$ is projectively
+isomorphic to $X$. The same conclusion holds if its intermediate
+Jacobian is isogenous to $J(X)$.
+\end{theorem}
+
+To realize the family algebraically, dehomogenize the universal
+equation of the slice in an affine neighborhood of each node.
+The critical equations give sections on a common \'{e}tale neighborhood
+by the nonsingular Hessians. Their critical values give ten
+\'{e}tale coordinates after shrinking, since their differentials are
+independent. By the Morse lemma each is a node parameter up to a
+unit, which changes only the holomorphic part of
+\eqref{eq:rigid-period}. The singularity incidence is proper over
+the slice. Near the Segre member its ten local pieces are cut out
+over the zero divisors of the critical values. Shrinking excludes
+the image of the remainder. Pull back the indicated coordinate
+diagonal and take the algebraic component through the Segre member.
+The germ is smooth and its discriminant support has simple normal
+crossings. The choices can be made over algebraic numbers. The
+smooth fibers give an algebraic family of principally polarized
+abelian varieties. The base admits a simple normal crossings
+compactification after resolution away from the Segre polydisk.
+
+On the equal-parameter arc, the nine rescaled period derivatives
+limit to the five axis squares, the three individual squares
+$v_iv_i^t$ for $i=2,3,4$, and $v_0v_0^t+v_1v_1^t$.
+Use the square-free coefficients $a_i,b_i$ from the preceding
+calculation. The individual gradients at $v_2,v_3,v_4$ give
+\[
+ a_2=a_3=a_4=0,\qquad b_4=b_1,\quad b_0=b_2,\quad
+ a_1=b_3-b_0,\quad a_0=b_3-b_1 .
+\]
+Components zero and two of $\nabla P(v_0)+\nabla P(v_1)$ give
+$a_0-a_1=0$ and $-2a_1-b_2+b_4=0$. Hence every $a_i$ vanishes and
+the $b_i$ are equal. The limiting kernel is a line and the rank
+argument of Proposition~\ref{prop:rigid-seven} applies. This proves
+the isogeny and simplicity assertions of
+Proposition~\ref{prop:rigid-isogeny} for this fixed family.
+
+\subsection{The obstruction for partitions of the ten rays}
+\label{sec:rigid-partitions}
+
+Index the columns as $(y_0,\ldots,y_9)=(e_0,\ldots,e_4,v_0,\ldots,v_4)$.
+Let $\mathcal P$ be a partition of their index set into nonempty
+blocks. Set $M=\mathbb Z_2^5$ and, for a nonempty subset $I$ of the blocks,
+let $L_I\subseteq M$ be the span of the rays in those blocks. Here
+$\mathbb Z_2$ denotes the $2$-adic integers. The spans are saturated
+in the unimodular realization \cite[Proposition~9.3]{V3}.
+For saturation in homology, choose one ray of an independent subset
+and pass to its symplectic orthogonal modulo that primitive ray.
+The other rays project to independent curve vanishing circles under
+the node projection of Section~\ref{sec:nodal}. Cutting along
+those circles leaves a connected surface, since a separation would
+give a relation among the circles. Arcs between opposite copies of
+each circle give integral intersection-dual loops after gluing.
+Thus the projected subset spans a saturated subgroup, and lifting
+back and adjoining the primitive ray gives saturation upstairs.
+View $L$ as a diagram under inclusion and let $N=M/L$, with $M$ the
+constant diagram.
+
+Locally a parameter attached to a block $B$ smooths its nodes
+simultaneously. Its monodromy logarithm is the sum of the node
+logarithms because the vanishing cycles pair to zero. In the
+vanishing frame the matrix is $\sum_{i\in B}y_iy_i^t$.
+The image over $\Q$ of a sum of these matrices is the span of the
+corresponding columns. Over $\R$ this follows by writing it as
+$YY^t$ and observing $\ker(YY^t)=\ker(Y^t)$, and the rational rank
+is the same. Thus $L$ is the tropical diagram of
+\cite[Definition~1.10]{V3} tensored with $\mathbb Z_2$. The
+nine-parameter family has this diagram with one pair and eight
+singletons. We use \cite[Theorem~1.11]{V3} in the following form. For a family
+of principally polarized fivefolds over a product of punctured disks
+with unipotent monodromy, assume the family extends algebraically over
+a quasi-projective base containing that product, with a simple normal
+crossings filling containing the full polydisk. If the minimal class
+$[\Theta]^4/4!$ is algebraic modulo two on a very general fiber, then
+the tropical diagram is formal at two. The smooth locus of the
+algebraic slice and its filling above supply these bases. The local
+monodromies are unipotent upper shears. The paired logarithm has
+rank two by independence of its two columns, and the theorem puts
+no rank-one requirement on the individual logarithms.
+
+Write $TS^2 L$ for the subdiagram of tensors fixed by exchanging
+the factors. The diagonal of $t\in TS^2 L_I$ in the fixed basis
+of $M$ projects into $2N_I$. For example $x\otimes x$ has diagonal
+congruent to $x$ modulo two, and symmetrized pairs have even diagonal.
+These tensors on a basis generate $TS^2 L_I$. Let
+$\gamma\colon TS^2 L\to N$ be the diagonal in $N$ divided by two.
+Division here is unique since $N_I$ is torsion-free.
+
+\begin{lemma}[Diagram test]
+\label{lem:rigid-diagram}
+For every such partition, the degree-two obstruction
+$\delta\in\operatorname{Ext}^2(\bigwedge^2 L,L)$ vanishes if and only
+if $\gamma$ extends to a diagram map $L\otimes L\to N$. Formality
+at two implies this vanishing.
+\end{lemma}
+\begin{proof}
+The diagram of a partition is the restriction of the diagram on
+nonempty ray subsets along the union-of-blocks functor. Normalized
+continuous cochains of the dual lattices, cup products, kernels of
+differentials and truncations are all formed objectwise. Thus
+restriction preserves the extension representing $\delta$ and the
+identification of its class in the proof of
+\cite[Theorem~7.5]{V3}. We give the calculation on the restricted
+diagram.
+
+Let $C^\bullet$ be the normalized cochain diagram at two.
+It has $H^1=L$, $H^2=\bigwedge^2 L$ and $d^0=0$. The two-extension
+for $\delta$ is
+\[
+ 0\longrightarrow L\longrightarrow C^1
+   \xrightarrow{d^1}\ker(d^2)
+   \longrightarrow\bigwedge^2 L\longrightarrow0 .
+\]
+Formality makes this extension zero. Bilinear cochains embed
+$L\otimes L$ in $\ker(d^2)$ and represent the cup product in
+degree two, given by exterior multiplication. Take its preimage
+$P$ under $d^1$. For $h\in P_I$ on $L_I^*$, the cochain
+$t=d^1h$ is symmetric since $t(a,b)=h(a)+h(b)-h(a+b)$.
+Every symmetric tensor is a coboundary
+because its class in $\bigwedge^2 L_I$ is zero. Replacing $C^1$ and
+$\ker(d^2)$ by $P$ and $L\otimes L$ gives a map of two-extensions
+with identity on the ends. Consequently $\delta=\mu\circ\eta$,
+where $\mu$ and $\eta$ are the classes of
+\begin{align*}
+ 0&\longrightarrow L\longrightarrow P
+     \xrightarrow{d^1}TS^2 L\longrightarrow0,\\
+ 0&\longrightarrow TS^2 L\longrightarrow L\otimes L
+     \longrightarrow\bigwedge^2 L\longrightarrow0 .
+\end{align*}
+
+Put $a_j=e_j^*|_{L_I}$. The evaluation map
+$h\mapsto\sum_j h(a_j)e_j$ from $P_I$ to $M$ is natural in $I$
+and agrees with the inclusion on $L_I$. The function
+$a\mapsto 2h(a)+t(a,a)$ is additive by the coboundary formula and
+continuous, hence belongs to $L_I$. Evaluating at the $a_j$ shows
+that the evaluation map induces $-\gamma$ on the quotients.
+Writing $\omega$ for the class of $0\to L\to M\to N\to0$ gives
+$\delta=-\omega\circ\gamma\circ\eta$.
+
+The constant diagram functor is right adjoint to evaluation at the
+terminal object, the set of all blocks. Evaluation is exact and
+$\bigwedge^2 L$ at that object is free. Thus
+$\operatorname{Ext}^q(\bigwedge^2 L,M)=0$ for $q>0$, as in
+\cite[Lemma~7.4]{V3}. The connecting map given by $\omega$ is an
+isomorphism from $\operatorname{Ext}^1(\bigwedge^2 L,N)$ to
+$\operatorname{Ext}^2(\bigwedge^2 L,L)$. The other connecting map
+takes $\gamma\in\Hom(TS^2 L,N)$ to $\gamma\circ\eta$. Its kernel
+consists of the maps extending to $L\otimes L$, as required.
+\end{proof}
+
+\begin{proposition}[Exact bounds for the partition test]
+\label{prop:rigid-partitions}
+\evidence{partitions}%
+The obstruction of Lemma~\ref{lem:rigid-diagram} is nonzero for
+the partition with $\{5,6\}$ as its only nonsingleton block. It
+vanishes for every disjoint partition into at most eight blocks.
+\end{proposition}
+\begin{proof}
+Write $\odot$ for entrywise product in the fixed basis. For each
+$i<j$ choose an unknown five-vector $T_{ij}$, over $\mathbb Z_2$ for the
+obstruction test. Prescribe
+\begin{align*}
+ T_{ii}&=(y_i\odot y_i-y_i)/2,\\
+ T_{ji}&=y_i\odot y_j-T_{ij}\qquad (i<j).
+\end{align*}
+The first formula represents $\gamma(y_i\otimes y_i)$ in the
+smallest quotient containing the ray. The second represents
+$\gamma$ on the symmetrization of the pair. A signed circuit is a
+minimal dependence $\sum_{i\in C}c_i y_i=0$ with $c_i=\pm1$.
+For every circuit and ray $j$, the equation is
+\begin{equation}
+\label{eq:rigid-circuit}
+ \sum_{i\in C}c_i T_{ij}\in L_{I(C,j)},
+\end{equation}
+where $I(C,j)$ consists of the blocks meeting $C\cup\{j\}$.
+A diagram extension gives these equations by lifting pair values
+at their smallest objects. Conversely, at every object the
+relations among the rays are generated by fundamental circuits
+with respect to a ray basis, by unimodularity.
+Equation~\eqref{eq:rigid-circuit} imposes the first-variable relations.
+The second-variable relations follow by exchanging factors.
+Off the diagonal $T_{ij}+T_{ji}=y_i\odot y_j$, and on the diagonal
+the discrepancy is $-y_i$, which lies in the local span.
+For a circuit in the second variable the entrywise products sum
+to zero, and the diagonal discrepancy also vanishes in the quotient.
+The pair values therefore descend to compatible bilinear maps
+on the lattice diagram. Their restrictions agree with $\gamma$
+by checking squares and symmetrized pairs on a basis. This proof
+also works over $\Z$.
+
+For the nine-block partition, the finite certificate gives 43
+triples $(C,j,n)$, each pairing \eqref{eq:rigid-circuit} with a
+binary functional $n$ annihilating the rays in the indicated blocks
+modulo two. As the spans are saturated, the resulting scalar
+equations are necessary over $\mathbb Z_2$. Number the coordinates and
+rays starting at zero and encode coordinate subsets by masks with
+coordinate zero in the least significant bit. The aggregate
+functional $H_{ij}$ is the binary sum of the $n$ for terms with
+second index $j$ and $i\in C$. The certificate yields
+\[
+ (H_{ij})=
+ \begin{pmatrix}
+  0&28&18&18&14& 0& 0&28&14& 0\\
+ 28&12&25&16& 9&21&21&12& 0&28\\
+ 18&25& 1&16& 9& 3& 0&26&27&17\\
+ 18&16&16&20& 4&22& 0& 6&22& 4\\
+ 14& 9& 9& 4&13& 3& 0&10& 3&13\\
+  0&21& 3&22& 3&21& 0& 0& 3&21\\
+  0&21& 0& 0& 0& 0&21& 0&21&21\\
+ 28&12&26& 6&10& 0& 0&12&22&28\\
+ 14& 0&27&22& 3& 3&21&22&24&24\\
+  0&28&17& 4&13&21&21&28&24& 0
+ \end{pmatrix}.
+\]
+Symmetry cancels the coefficients of every unknown. Pairing the
+diagonal with $T_{ii}$ and the strict upper triangle with
+$y_i\odot y_j$ gives total parity one. Thus the sum of the
+necessary scalar equations is inconsistent.
+
+An eight-block partition has one triple or two disjoint pairs.
+There are $\binom{10}{3}=120$ choices of the first kind and
+$3\binom{10}{4}=630$ of the second. The computation produces
+integer solutions of \eqref{eq:rigid-circuit} for all 750
+partitions by sparse elimination with unit pivots, using a
+simultaneous cyclic relabeling of the two pentagons where needed.
+The verification of each solution pairs the actual vector in
+\eqref{eq:rigid-circuit} with the annihilating normals with
+entries in $\{-1,0,1\}$ up to sign. These suffice since a basis
+of the ray span can be completed to a ray basis of $M$, whose
+dual vectors have entries in $\{-1,0,1\}$ by unimodularity.
+Rational span membership then implies integral span membership
+by saturation. The calculation can omit sets of more than six rays
+because the minimum cocircuit size is four, checked against all
+31 nonzero binary functionals. Minimal binary dependencies give
+the circuits by unimodularity, and the reconstructed integral
+relations are checked with their signs.
+
+Every partition with fewer blocks is a coarsening of an eight-block
+partition, obtained by joining blocks. Its union functor on objects
+restricts the corresponding map $L\otimes L\to N$. This yields
+vanishing for all the coarsenings by Lemma~\ref{lem:rigid-diagram}.
+\end{proof}
+
+The finite verification is in \texttt{verification/partitions.py}.
+With Python assertions enabled, run
+\texttt{python3 verification/partitions.py --check} from the
+manuscript directory. The script verifies the parity of the
+nine-block witness directly from its signed relations, separately
+from binary elimination, and checks all 750 reconstructed integer
+solutions against the annihilating normals. The compact certificate
+records the 43 triples of the nine-block witness under
+\nolinkurl{dual_rows} in \nolinkurl{verification/partitions.json} and a digest of the ordered
+eight-block solutions with their relabelings. The calculation uses
+integer and binary arithmetic and stops after the specified
+nine-block witness and all eight-block partitions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid-nine}]
+The locus of algebraicity modulo two of $[\Theta]^4/4!$ is a
+countable union of closed algebraic subsets of the smooth base.
+Indeed, after shrinking for a relative projective embedding, use
+products of relative Hilbert schemes parameterizing curves and
+allow all finite sums of their cycle classes. Signs disappear
+modulo two. The classes of flat families of curves are locally
+constant in the pulled-back cohomology local system, as is the
+divided polarization class. Equality modulo two selects connected
+components, and properness gives closed images in the base.
+Closures in the full smooth locus preserve properness of these
+subsets when the embedding is chosen on a dense open.
+
+A dominant component has proper and hence surjective image over
+the chosen open. Each fiber there then carries a sum of curves
+representing the minimal class modulo two. The complement cuts out
+a proper analytic subset of the product of punctured disks since
+this product is open in the analytic base. In particular the
+very general fiber there satisfies the algebraicity hypothesis
+of \cite[Theorem~1.11]{V3}.
+The tropical diagram would be formal at two. By
+Lemma~\ref{lem:rigid-diagram} this contradicts the nine-block
+witness of Proposition~\ref{prop:rigid-partitions}. Thus for a
+very general smooth member the minimal class is nonalgebraic
+modulo two and in particular is integrally nonalgebraic. The
+diagonal criterion for cubic threefolds then excludes a
+cohomological decomposition of the diagonal
+\cite[proof of Corollary~1.4]{V3}. The contraction calculation for
+the nine directions proves simplicity and isogeny rigidity, so
+Corollary~\ref{cor:rigid-comparison} gives the stable birational
+assertion.
+\end{proof}
+
+Nine is the minimum number of blocks for simultaneous success of
+the contraction test and this degree-two obstruction among
+disjoint partitions of these ten rays. For partitions with at most
+eight blocks the calculation establishes vanishing of this
+obstruction. The converse from vanishing to formality for the same
+lattice diagrams is stated as an announcement in
+\cite[Remark~7.6]{V3}. The stable birational comparison for the
+seven-dimensional family of Proposition~\ref{prop:rigid-seven}
+remains open here beyond the first stabilization and the conditional
+implication in Corollary~\ref{cor:rigid-comparison}. Its five divisors
+$h+\zeta^i k+O(2)=0$ have dependent normal directions.
+An obstruction using compatible data on several faces after
+resolving the arrangement would require an additional theorem.

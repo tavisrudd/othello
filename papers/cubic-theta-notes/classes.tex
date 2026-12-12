@@ -1,0 +1,374 @@
+\section{Minimal curve classes and cyclic transfer}\label{sec:classes}
+
+Let $X$ be a smooth cubic threefold over $\C$, and let $(J,\Theta)$ be
+its principally polarized intermediate Jacobian. Write
+$\gamma_J=\Theta^4/4!$ for the integral minimal curve class. An algebraic
+representative below is an integral one-cycle, allowed to have negative
+coefficients. Universal triviality of $CH_0(X)$ means that the degree map
+is an isomorphism after every extension of the ground field.
+
+\begin{theorem}\label{thm:classes-dihedral}
+Suppose that $X$ has an automorphism of order five, or that $S_3$ acts
+faithfully on $X$. Then $\gamma_J$ is algebraic and $X$ has universally
+trivial $CH_0$.
+\end{theorem}
+
+The theorem and the diagram statements below are proposed results.
+The argument first proves algebraicity after inverting an odd prime. Its
+essential integral step treats the mixed Künneth component without dividing
+by two. The Prym construction then removes the odd denominator.
+
+\subsection{A dihedral splitting}\label{sec:classes-splitting}
+
+Let $p$ be $3$ or $5$ and let
+$D_p=\langle r,t\mid r^p=t^2=1,\ trt=r^{-1}\rangle$ act by polarized
+origin-preserving automorphisms on a complex principally polarized abelian
+fivefold $J$. Put $R=\Z[1/p]$ and
+\[
+ e=\frac{1+r+\cdots+r^{p-1}}p,\qquad
+ F=(J^{\langle r\rangle})^0,\qquad P=(1-e)J,
+\]
+where the last expression denotes the image of a denominator-cleared
+multiple. Addition $F\times P\to J$ is an isogeny with kernel killed by
+$p$. The average $e$ is self-adjoint for the Rosati involution, so
+$P=F^\perp$. In particular the restriction polarization on $F$ has
+kernel $F\cap P$, which is killed by $p$. Here the kernel of
+$J\to F^\vee$ is connected by duality applied to $J/F$.
+
+On $P$ the rotation satisfies $1+r+\cdots+r^{p-1}=0$. Set
+$O=R[\zeta_p]$ and $S=R[\zeta_p+\zeta_p^{-1}]$. The dihedral algebra
+on this summand is
+\[
+ O\rtimes\langle t\rangle\simeq\End_S(O)\simeq M_2(S).
+\]
+Indeed $1,\zeta_p$ form an $S$-basis. Every $S$-linear endomorphism has
+a unique expression $z\mapsto az+b\bar z$ with $a,b\in O$, since the
+system obtained by evaluating at $1,\zeta_p$ has determinant
+$\zeta_p^{-1}-\zeta_p$, a unit after inverting $p$. In this basis $rt$
+interchanges $1$ and $\zeta_p$. The diagonal matrix units therefore
+split $P$ up to a $p$-power isogeny into two copies of an abelian variety
+$B$, with $rt$ exchanging the copies. More explicitly, the image of a
+$p$-power multiple of the first matrix unit is $B$, and the other image
+is its translate under $rt$. Addition gives an isogeny
+\[
+ F\times B\times B\longrightarrow J
+\]
+whose kernel is killed by a power of $p$. Its pushforward identifies
+homology over $R$. No product polarization is needed.
+
+\begin{proposition}\label{prop:classes-invariant}
+Assume that either $(\dim F,\dim B)=(1,2)$ or $(3,1)$. Every
+$D_p$-invariant Hodge class in $H_2(J,R)$ is represented by an algebraic
+one-cycle with coefficients in $R$.
+\end{proposition}
+
+\begin{proof}
+Use the integral Künneth decomposition on $F\times B\times B$ and
+transport the class through the isogeny. The mixed part between $F$ and
+$B\times B$ vanishes, since $r$ acts trivially on $H_1(F,R)$ and its
+average vanishes on $H_1(B\times B,R)$.
+
+The pure components on $B$ are algebraic by the integral Lefschetz
+$(1,1)$ theorem when $B$ is a surface, and are multiples of its
+fundamental class when $B$ is elliptic. The pure component on an elliptic
+$F$ is also algebraic. If $\dim F=3$, choose a maximal isotropic subgroup
+of the kernel of the restriction polarization. The quotient is a
+principally polarized threefold, and the quotient isogeny has $p$-power
+degree. Every principally polarized complex abelian threefold is a
+Jacobian or a product of Jacobians \cite{classes-oort-ueno}. The integral
+Hodge conjecture for one-cycles on products of Jacobians
+\cite[Theorem~1.2]{classes-beckmann} gives algebraicity on that quotient.
+Pullback and pushforward along the isogeny give inverse maps after
+inverting $p$ up to its degree. For the other composite, the sum of
+translations by kernel points acts as the degree on cohomology. Hence the
+pure class on $F$ is algebraic over $R$ as well.
+
+It remains to treat the mixed component of the two copies of $B$. Put
+$V=H_1(B,R)$. Exchange of factors acts on $V\otimes V$ as negative
+transposition, because both factors have homological degree one. The
+fixed lattice is the image of
+\[
+ \bigwedge{}^2 V\longrightarrow V\otimes V,\qquad
+ x\wedge y\longmapsto x\otimes y-y\otimes x.
+\]
+In a basis, a fixed tensor has zero diagonal and is uniquely a sum of
+these differences. Thus no division by two is involved. The map is an
+injective morphism of Hodge structures, so the preimage of the mixed
+Hodge class is a Hodge class in $H_2(B,R)$. It is represented by a
+one-cycle $D$ over $R$, using Lefschetz $(1,1)$ for a surface or the
+fundamental class for an elliptic curve. If $i_1,i_2$ are the factor
+inclusions and $\Delta$ is the diagonal, then
+\[
+ \Delta_*D-(i_1)_*D-(i_2)_*D
+\]
+has precisely the required mixed component and zero pure components.
+Push the resulting cycle forward to $J$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classes-dihedral}]
+For an order-five automorphism, the action extends to a dihedral action
+and its fixed abelian subvariety is elliptic
+\cite[Sections~1.2--1.4 and Proposition~1.5]{classes-vangeemen}.
+The exceptional smooth member in \cite[Remark~1.3]{classes-vangeemen} is
+also covered. In the equation
+\[
+ x_0^3+x_1^2x_3+x_1x_2^2+x_2x_4^2+x_3^2x_4=0
+\]
+the permutation $(1\,4)(2\,3)$ preserves the cubic and inverts the
+rotation with eigenvalues $1,\zeta_5,\zeta_5^2,\zeta_5^3,\zeta_5^4$.
+The fixed tangent space on $J$ has dimension one. Thus
+$(\dim F,\dim B)=(1,2)$.
+
+For a faithful $S_3$ action, take its normal subgroup of order three as
+the rotation subgroup. A reflection exchanges the two primitive
+third-root eigenspaces on $T_0J$, so their common dimension $b$ satisfies
+$\dim F=5-2b$. The rotation acts nontrivially on $J$. For instance, the
+Griffiths residue description identifies $H^{2,1}(X)$ with linear forms
+up to a common character, so its projective action detects the linear
+projective automorphism of $X$. Hence $b=1$ or $2$, and the two cases in
+Proposition~\ref{prop:classes-invariant} apply.
+
+In either case the minimal class is invariant, so some $p$-power multiple
+of $\gamma_J$ is algebraic. The Prym construction gives an algebraic
+representative of $2\gamma_J$ for every smooth cubic threefold
+\cite[proof of Corollary~4.4 and discussion of Theorem~4.5]{classes-voisin}.
+Since $p$ is odd, B\'ezout's identity gives an integral algebraic
+representative of $\gamma_J$. Voisin's criterion
+\cite[Theorem~1.7]{classes-voisin} then gives universal triviality of
+$CH_0(X)$.
+\end{proof}
+
+The same conclusion includes fibers with extra endomorphisms. In addition,
+the integral Hodge conjecture for one-cycles holds for every finite
+product of intermediate Jacobians covered by the theorem, with distinct
+factors allowed \cite[Theorem~1.1 and Corollary~4.1(ii)]{classes-beckmann}.
+
+\subsection{Cyclic symmetry and a fourfold input}\label{sec:classes-cyclic}
+
+Suppose that $X$ has an order-three automorphism $g$ whose action on
+$T_0J$ has eigenvalue multiplicities $(1,2,2)$ for
+$1,\omega,\bar\omega$. Put $E=(J^g)^0$ and $P=(1-g)J=E^\perp$.
+The norm $1+g+g^2$ is multiplication by three on $E$ and zero on $P$,
+so $E\cap P$ is killed by three. This intersection is the kernel of
+both restriction polarizations. If $\Theta|_E$ has degree $a$, then
+$E[a]=E\cap P$ and $a=1$ or $3$. The value $a=1$ would split the
+principal polarization, contrary to indecomposability of the
+intermediate Jacobian of a smooth cubic. Consequently $a=3$, the
+restriction $L=\Theta|_P$ has type $(1,1,1,3)$, and the common kernel is
+fixed pointwise by $g$.
+
+Every subgroup of order three in this kernel is maximal isotropic and
+$g$-stable. Quotienting by one gives an isogeny $q\colon P\to A$ to a
+principally polarized fourfold $(A,\theta_A)$ with
+$q^*\theta_A=L$. The descended action satisfies $g^2+g+1=0$ and has
+signature $(2,2)$ on $T_0A$. Write $\gamma_A=\theta_A^3/3!$.
+
+\begin{proposition}\label{prop:classes-cyclic-equivalence}
+For each such choice of $A$, the following are equivalent.
+\begin{enumerate}
+\item $X$ has universally trivial $CH_0$.
+\item Some odd multiple of $\gamma_A$ is represented by an integral
+algebraic one-cycle on $A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $m\colon E\times P\to J$ be addition and let $\eta$ be the point
+class on $E$. Orthogonality gives $m^*\Theta=3\eta+L$, and therefore
+\[
+ m^*\gamma_J=q^*(\theta_A^4/4!)
+       +3\eta\,q^*(\gamma_A).
+\]
+Since $\deg q=3$, the first summand is three times the point class on $P$. Both isogenies
+have odd degree, so an odd multiple of $\gamma_A$ gives an odd multiple
+of $\gamma_J$ by pullback and pushforward. Together with algebraicity of
+$2\gamma_J$, B\'ezout gives algebraicity of $\gamma_J$ and the cubic
+criterion gives (1).
+
+Conversely, if (1) holds, that criterion gives an algebraic representative
+of $\gamma_J$. Pull it back along $m$, project to $P$, and push forward
+along $q$. The first summand integrates to zero along $E$, while the
+second becomes $3\deg(q)\gamma_A$. This is an odd multiple, giving (2).
+\end{proof}
+
+The following is a conditional input about principally polarized
+fourfolds. It is the balanced case of the assertion in
+\cite[Theorems~1 and 3(a)]{classes-hexagon}. For the conclusion below
+only algebraicity is needed. The stronger effective form would follow
+from the cited Theorem~3(a) by intersection with a general theta
+translate. Its deformation-theoretic inputs require independent
+verification.
+
+\begin{conjecture}[Balanced fourfold input]\label{conj:classes-balanced}
+For every principally polarized complex abelian fourfold $(A,\theta_A)$
+with an order-three polarization-preserving automorphism of signature
+$(2,2)$ and no invariant tangent directions, the class
+$9\theta_A^3/3!$ is represented by an integral algebraic one-cycle.
+\end{conjecture}
+
+\begin{corollary}\label{cor:classes-conditional}
+Assume Conjecture~\ref{conj:classes-balanced}. Then every smooth cubic
+threefold with an order-three automorphism of tangent multiplicities
+$(1,2,2)$ has universally trivial $CH_0$.
+\end{corollary}
+
+\begin{proof}
+The quotient $A$ constructed above satisfies the hypothesis, so
+Proposition~\ref{prop:classes-cyclic-equivalence} applies. The transfer
+can also be seen with explicit integral coefficients. If
+$i\colon P\hookrightarrow J$, then
+\begin{equation}\label{eq:classes-integral-transfer}
+ 3\gamma_J=[E]+i_*(L^3/3!).
+\end{equation}
+To check this, pull back along $m$, whose degree is nine. The left side
+becomes $3L^4/4!+9\eta L^3/3!$. The pullback of $[E]$ is nine times the
+class of $E$ times a point of $P$, while that of $i_*(L^3/3!)$ is nine
+times $\eta L^3/3!$. These expressions agree because
+$\int_P L^4/4!=3$. Pullback is injective on torsion-free integral
+cohomology. The divided powers are integral in the exterior lattice.
+
+If $Z$ represents $9\gamma_A$, then $q^*Z$ represents $9L^3/3!$ and
+\eqref{eq:classes-integral-transfer} gives
+\[
+ 27\gamma_J=9[E]+i_*q^*[Z].
+\]
+Subtract thirteen algebraic representatives of $2\gamma_J$ and apply
+Voisin's criterion. The input concerns a four-dimensional moving part
+and gives no conclusion for a five-dimensional moving part of signature
+$(4,1)$.
+\end{proof}
+
+\subsection{Restricted Segre monodromy diagrams}\label{sec:classes-segre}
+
+We describe the saturated monodromy lattices on two symmetry-fixed germs
+at the Segre cubic. For the lattice-diagram obstruction and its group
+cochain model we use \cite[Definition~1.10, Proposition~3.10 and
+Lemma~3.11]{V3}. A diagram is called formal at a prime if its group
+cochain diagram over $\Z_\ell$ is quasi-isomorphic to its cohomology
+diagram with zero differential.
+
+Let $H\simeq S_3$ be the normalizer in $A_5$ of a subgroup of order three.
+In the transitive six-point action a generator has cycle type $(3,3)$,
+since a point stabilizer has order ten. The involutions have fixed points
+and therefore preserve both cycles. Thus $H$ has two three-point
+orbits. Denote the coordinate vectors by $a_1,a_2,a_3$ and
+$b_1,b_2,b_3$, and work in their sum-zero five-space. This representation
+is $\mathbf 1\oplus 2\,\mathrm{Std}$. The invariant cubic forms have
+dimension eight. Indeed the symmetric-cube characters at the identity,
+a transposition and a three-cycle are $35,3,2$, whose average is eight.
+The smooth invariant forms are a nonempty open set in $\Pj^7$. The
+projective centralizer has dimension four, and smooth cubic stabilizers
+are finite. After quotienting by the projective centralizer, forgetting
+the marking has finite fibers, since a fixed finite stabilizer admits
+only finitely many embeddings of $H$. Thus the resulting
+locus has dimension three. Its members satisfy
+Theorem~\ref{thm:classes-dihedral}.
+
+Keep the indicated subgroup embeddings in a marked Segre chart. The
+pentagon subgroup $D_5$ has two orbits on the ten unordered pairs of the
+five-letter $A_5$ action, while $A_5$ is transitive. The corresponding
+$D_5$-, $S_3$- and $A_5$-fixed smoothing germs have dimensions two,
+three and one. The first two subgroups generate $A_5$, since their
+generated subgroup has order divisible by $30$ and $A_5$ has no subgroup
+of index two. Their fixed germs therefore meet scheme-theoretically in
+the $A_5$-fixed germ. The same invariant-space identity identifies the
+intersection of their tangent spaces with the tangent to that germ.
+Forgetting the markings can identify other translates.
+
+The ten Segre node rays can be represented by balanced sign vectors up
+to simultaneous sign. Put
+\[
+ u=\sum_{i=1}^3(a_i-b_i),\qquad
+ v_{ij}=u-2a_i+2b_j.
+\]
+The $H$-orbits are $A=\{u\}$, $B=\{v_{ii}\}$, and
+$C=\{v_{ij}\mid i\ne j\}$. The orientations can be chosen compatibly
+with the action on the node smoothing lines. At each node, averaging a
+local equation over its stabilizer gives an equivariant local parameter
+with the same first derivative. Transporting these equations across
+orbits identifies the smoothing parameters on the fixed germ. A boundary
+loop for an orbit has monodromy equal to the sum of the corresponding
+rank-one forms. The kernel of a sum of their positive semidefinite squares
+is the intersection of their kernels. Hence its saturated image is the
+saturation of the span of the associated node vectors.
+
+\begin{proposition}\label{prop:classes-segre-formality}
+The saturated monodromy lattices on the $H$-fixed germ form a primitive
+flag of ranks $1,3,5$. Its group cochain diagram is formal at every prime.
+\end{proposition}
+
+\begin{proof}
+The three vectors $v_{ii}$ are independent, since their first triples
+are the columns of $J_3-2I_3$, and their sum is $u$. Moreover
+\[
+ v_{12}+v_{23}+v_{31}=u,\qquad
+ v_{ij}+v_{ji}=u-v_{kk}
+\]
+for distinct $i,j,k$. Thus the off-diagonal vectors span the diagonal
+ones. Modulo the diagonal span, $v_{12}$ and $v_{13}$ are independent.
+Indeed the three coordinate pair-sums $x_{a_i}+x_{b_i}$ vanish on the
+diagonal vectors and yield two independent differences on these two
+off-diagonal vectors. The off-diagonal span consequently has rank five.
+The saturated images for nonempty unions of $A,B,C$ have ranks
+\[
+\begin{array}{c|rrrrrrr}
+ A&B&C&AB&AC&BC&ABC\\ \hline
+ 1&3&5&3&5&5&5
+\end{array}
+\]
+and form one primitive flag.
+
+Choose an integral basis of the full lattice adapted to the flag. At each
+vertex take cochains on the dual lattice. The adapted basis vectors of
+the original lattice give degree-one cocycles by evaluation. Send their
+ordered exterior products to the corresponding ordered cup products. Coordinate
+inclusions make these choices compatible across the diagram. At each
+vertex this map is a quasi-isomorphism by the cohomology of a free
+abelian group. It is an additive cochain map, so no strict graded
+commutativity of cup products is required. The construction works over
+$\Z_\ell$ for every prime $\ell$.
+\end{proof}
+
+For comparison, restricting only to the rotation gives four smoothing
+orbits, namely $A=\{u\}$ and
+\[
+ B_d=\{v_{i,i+d}\mid i\in\Z/3\},\qquad d\in\Z/3.
+\]
+Each triple has rank three and sums to $u$. Two different triples span
+the full five-space. To see this, suppose a linear form with coefficients
+$a_i',b_i'$ vanishes on both $B_d$ and $B_e$. Their difference gives
+$b_{i+d}'=b_{i+e}'$ for all $i$, so all $b_i'$ agree. The individual
+vanishing equations then force all $a_i'$ to agree, and finally force the
+common $a'$ and $b'$ to be equal. Such a form vanishes on the sum-zero
+space.
+
+\begin{proposition}\label{prop:classes-cyclic-formality}
+The cyclic fixed germ has a four-parameter smoothing boundary. Its
+saturated monodromy diagram is formal over $\Z_\ell$ for every prime
+$\ell$.
+\end{proposition}
+
+\begin{proof}
+After saturation the diagram factors through a poset with bottom the
+primitive line $U=\langle u\rangle^{\mathrm{sat}}$, three incomparable
+rank-three middle lattices, and top the full lattice $M$. Choose an
+integral retraction $M\to U$ and restrict it to each vertex. In the
+covariant group-cochain model this splits off the constant diagram for
+$U$. The complementary complex vanishes at the bottom and is extension
+by zero from the quiver with three arrows from the middle vertices to the
+top. Its vertex cohomology modules are free over $\Z_\ell$.
+
+A representation of this quiver with free vertex modules has projective
+dimension at most one. The standard resolution has the sum of the
+representable projectives tensored with the vertex modules in degree
+zero, and the sum over arrows of the projective at the head tensored with
+the module at the tail in degree one. Hence the higher Postnikov
+extensions between the free cohomology representations vanish and the
+bounded cohomology complex splits into its cohomology. The constant
+rank-one diagram splits by the cohomology of a circle. Extension by zero
+and pullback to the original indexing poset are exact, proving formality.
+\end{proof}
+
+The cyclic diagram therefore does not decide the algebraicity question in
+Proposition~\ref{prop:classes-cyclic-equivalence}. The conditional
+fourfold input remains the separate geometric issue.

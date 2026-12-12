@@ -1,0 +1,98 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array,graphicx,enumitem}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Pj}{\mathbb{P}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\providecommand{\Aut}{\operatorname{Aut}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\Sym}{\operatorname{Sym}}
+\providecommand{\Pic}{\operatorname{Pic}}
+\providecommand{\Gr}{\operatorname{Gr}}
+\providecommand{\GL}{\operatorname{GL}}
+\providecommand{\Sp}{\operatorname{Sp}}
+\providecommand{\PGL}{\operatorname{PGL}}
+\providecommand{\Hom}{\operatorname{Hom}}
+\providecommand{\End}{\operatorname{End}}
+\providecommand{\Spec}{\operatorname{Spec}}
+\providecommand{\Proj}{\operatorname{Proj}}
+\providecommand{\Jac}{\operatorname{Jac}}
+\providecommand{\Def}{\operatorname{Def}}
+\providecommand{\Res}{\operatorname{Res}}
+\providecommand{\im}{\operatorname{im}}
+\providecommand{\evidence}[1]{\ignorespaces}
+\title{Theta Reconstruction of Cubic Threefolds and Their Degenerations\\[.25em]\large Working Notes}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much of a singular cubic threefold can one recover from a limit
+of intermediate Jacobians? We study the cubic Taylor term of a theta
+function after rescaling it at the boundary. We give working arguments
+for an open immersion on the nodal locus and describe how to recover
+cubics with one or two cusps and additional nodes. For two labelled
+elliptic tails and a general smooth plane quartic, the calculation gives
+56 marked local branches, one for each choice of a bitangent and one of its
+two contacts. We track the choices as the quartic acquires nodes.
+Near the Segre cubic we give an isogeny criterion in seven period
+directions and an argument for stable birational rigidity of a very
+general member of a specific nine-dimensional family among smooth
+cubic threefolds. Other sections treat minimal curve classes and a
+tangent cone at a product of five elliptic curves.
+\end{abstract}
+
+\noindent\textbf{Scope.} These are provisional research notes.
+Theorem labels identify the claims under study. The arguments,
+particularly the extension and separation of branches at the boundary,
+remain subject to verification. Sections~\ref{sec:nodal}--\ref{sec:rows}
+pass from marked analytic charts to coarse spaces and rigidified
+stacks. The one-cusp argument uses nodal reconstruction. For two
+cusps the target is the normalization. The later sections can be
+read independently of this last step. The computations check finite
+steps only.
+
+{\small\tableofcontents}
+\clearpage
+\input{nodal}
+\input{one}
+\input{two}
+\input{rows}
+\input{segre}
+\input{rigid}
+\input{classes}
+\input{five}
+\input{binary}
+\input{optics}
+\input{disclosure}
+\begin{thebibliography}{99}
+\input{references}
+\input{nodal-refs}
+\input{two-refs}
+\input{segre-refs}
+\input{rigid-refs}
+\input{classes-refs}
+\end{thebibliography}
+\end{document}

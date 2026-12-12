@@ -1,0 +1,779 @@
+\section{The marked Segre chart and the six-axis pencil}\label{sec:segre}
+
+At the Segre cubic the ten node parameters account for ten of the
+fifteen entries of a symmetric period matrix. Five holomorphic units
+remain to be determined. We give a formula for them in one marking.
+The linear term of an odd theta function determines the units and its
+cubic term gives the deformation. On a coordinate divisor the two
+terms have proportional derivatives at the corresponding node. This
+identity locates the discriminant even when several parameters vanish.
+
+We work over \(\C\). For the integral marking of the vanishing cycles see
+\cite[Proposition~9.3]{V3}. The transverse slice and its five twists
+are described in \cite[Examples~4.7 and~4.14]{segre-mumford}.
+We use the extended period map of \cite[Theorem~0.1 and
+Corollaries~0.2 and~5.6]{H2}. Section~\ref{sec:nodal} treats the
+image germ for nodal cubics. Here we describe the marked slice
+explicitly and determine its icosahedral fixed curve.
+
+\subsection{The periods and the proposed local inverse}
+
+Number the coordinates of \(V=\C^5\) from \(0\) to \(4\) cyclically.
+For \(0\leq i<5\) put
+\[
+ v_{1+i}=e_i,\qquad v_{6+i}=e_{i-1}-e_i+e_{i+1},\qquad
+ R_k=v_kv_k^t,\qquad R=\sum_{k=1}^{10} R_k .
+\]
+Let \(D\) be the adjacency matrix of the pentagon in this order.
+Let \(E_m\) be the symmetric elementary matrices with ones in the two
+positions specified by the following unordered pairs, in order,
+\[
+ (0,4),\quad (1,3),\quad (1,4),\quad (2,4),\quad (3,4).
+\]
+Write \(P(\alpha)=\sum_m\alpha_m E_m\). In lexicographic upper
+triangular coordinates the columns \(R_1,\ldots,R_{10},E_1,\ldots,E_5\)
+have determinant \(-1\). Thus these are integral coordinates for
+symmetric matrices. For \(s_k=\exp(2\pi\ii\sigma_k)\ne0\) take
+\begin{equation}\label{eq:segre-period}
+ \Omega(s,\alpha)=\sum_{k=1}^{10}\sigma_k R_k+
+                   \frac{D}{2}+\frac{P(\alpha)}{4\pi\ii}.
+\end{equation}
+The \(s_k\) are the monomial coordinates of the \(R_{10}\) cone.
+Changing logarithms adds an integral combination of the \(R_k\).
+
+For an odd column \(w\in(2\Z+1)^5\) set \(n=(w-\mathbf1)/2\) and put
+\[
+ \epsilon(w)=(-1)^{\sum_i n_i n_{i+1}},\qquad
+ d_k(w)=\frac{(v_k^tw)^2-1}{8},\qquad d(w)=\sum_k d_k(w).
+\]
+Each \(v_k^tw\) is odd, hence \(d_k(w)\) is a nonnegative integer.
+Define
+\begin{equation}\label{eq:segre-series}
+ \begin{aligned}
+ b_w(s,\alpha)&=\epsilon(w)\exp(w^tP(\alpha)w/16)
+                         \prod_k s_k^{d_k(w)},\\
+ \Theta(x,s,\alpha)&=\sum_w b_w(s,\alpha)\exp(w^tx),\\
+ G(s,\alpha)&=\nabla_x\Theta(0,s,\alpha),\qquad
+ F(x,s,\alpha)=\frac16\sum_w b_w(s,\alpha)(w^tx)^3 .
+ \end{aligned}
+\end{equation}
+Indeed, take the characteristic with both halves \(\mathbf1/2\),
+write the summation vector as \(w/2\) and put \(x=\pi\ii z\).
+The lower half contributes \((-1)^{\sum n_i}\) up to a constant.
+The pentagon contributes the same linear sign times \(\epsilon(w)\),
+since every vertex has degree two. Removing the constant and
+\(\prod_k s_k^{1/8}\) gives \eqref{eq:segre-series}.
+In particular \(b_{-w}=-b_w\).
+
+\begin{theorem}[Proposed marked Segre chart]\label{thm:segre-chart}
+\evidence{theta}
+There is a unique holomorphic germ \(\alpha(s)\) with \(\alpha(0)=0\)
+and \(G(s,\alpha(s))=0\). The regular factors of the multiplicative
+periods are
+\begin{equation}\label{eq:segre-units}
+ \frac{\exp(2\pi\ii\Omega_{ij})}
+      {\prod_k s_k^{(v_k)_i(v_k)_j}}
+   =(-1)^{D_{ij}}\exp\bigl(P(\alpha(s))_{ij}/2\bigr).
+\end{equation}
+Let \(F_s=F(\,\cdot\,,s,\alpha(s))\) and \(X_s=V(F_s)\subset\Pj(V)\).
+Then \(Y_0=X_0\) is the Segre cubic, and \(s\mapsto X_s\) gives
+an isomorphism of germs onto the marked deformation space
+\(\Def(Y_0)\). The node at \([v_k]\) persists precisely on \(s_k=0\),
+where it stays at that point. For sufficiently small \(s\) with
+all \(s_k\ne0\) the principally polarized abelian variety of
+\eqref{eq:segre-period} is \(J(X_s)\).
+
+The chart is equivariant for \(S_6=\Aut(Y_0)\) acting on the
+marked germ as described below. On the corresponding local period
+image the cubic gives the inverse after taking the effective quotient.
+\end{theorem}
+
+The five functions in \eqref{eq:segre-units} depend on the marking.
+Even a change of complement can multiply the smoothing coordinates by
+units. We prove the theorem in the next three subsections.
+
+\subsection{Convergence and the central cubic}
+
+The first five rays give \(8d(w)\geq\|w\|^2-5\).
+Choose \(C\) with
+\(\lvert w^tP(\alpha)w\rvert/16\leq C\|\alpha\|_\infty\|w\|^2\).
+For \(|s_k|\leq\delta\), \(\|\alpha\|_\infty\leq\varepsilon\) and
+\(\|x\|\leq B\) a summand is bounded by
+\[
+ e^{5C\varepsilon}
+ (\delta e^{8C\varepsilon})^{d(w)}e^{B\|w\|}.
+\]
+Taking the base in parentheses less than one gives normal convergence
+on the closed polydisc, including its coordinate divisors. Cauchy's
+estimates on slightly smaller polydiscs give the same conclusion for
+every derivative. On the punctured polydisc the first five rays also
+give
+\[
+ \operatorname{Im}\Omega\ \geq\
+ \left(\frac{\log(1/\delta)}{2\pi}-C'\varepsilon\right)I_5>0
+\]
+after shrinking \(\delta\). Thus the periods define principally
+polarized fivefolds there.
+
+For an opposite pair use either representative in
+\(\epsilon(w)(w^tx)^j\) for odd \(j\). Write \(U\) for the matrix
+whose rows are \(\epsilon(w)w^t\) for \(d(w)=0\), ordered by the
+lexicographic representatives with \(w_0=1\). Testing
+\(\{\pm1\}^5\) against the last five rays gives
+\[
+ U=\begin{pmatrix}
+ 1&-1&-1&-1&1\\
+ -1&1&1&-1&-1\\
+ 1&1&-1&-1&-1\\
+ -1&-1&1&1&-1\\
+ -1&-1&-1&1&1\\
+ 1&1&1&1&1
+ \end{pmatrix}.
+\]
+The rows \(u_j^t\) sum to zero and the first five have determinant
+\(16\). Hence \(G(0,0)=0\). The \(m\)-th column of the phase derivative
+is
+\[
+ \partial_{\alpha_m}G(0,0)=
+ \frac18\sum_{j=0}^5 u_j(u_j^t E_m u_j).
+\]
+Its five columns have absolute determinant \(1\). The holomorphic
+implicit function theorem gives the asserted lift, and exponentiating
+\eqref{eq:segre-period} gives \eqref{eq:segre-units}.
+
+In coordinates \(Ux\) the cubic is one third of the sum of six cubes
+on the hyperplane of sum zero. In our coordinates it is
+\[
+ F_0=8(x_0x_1x_3+x_0x_2x_3+x_0x_2x_4+
+          x_1x_2x_4+x_1x_3x_4).
+\]
+At a singular point the six squares are equal. This gives the ten
+partitions into two triples, represented by the \(Uv_k\) up to sign.
+The diagonal Hessian on six-space is invertible there and its
+restriction to the hyperplane has just the radial kernel.
+These are ten ordinary nodes.
+
+\subsection{Persistence, versality and smooth fibres}
+
+Suppress \(\alpha(s)\) in \(b_w\). When \(s_k=0\), every surviving
+term has \((v_k^tw)^2=1\), so for every \(y\in V\)
+\[
+ D_yF_s(v_k)=\frac12\sum_w b_w(v_k^tw)^2(w^ty)
+            =\frac12 G(s,\alpha(s))^ty=0 .
+\]
+For the transverse derivative one can eliminate the phase derivative
+entirely. Subtract the zero linear term to obtain
+\begin{equation}\label{eq:segre-subtract}
+ F_s(v_k)=\frac13\sum_{\{w,-w\}} b_w
+              \bigl((v_k^tw)^3-v_k^tw\bigr).
+\end{equation}
+Every pair of degree zero drops out. Degree one requires
+\(w\in\{\pm1,\pm3\}^5\), with a single absolute pairing \(3\) and
+all others \(1\). Testing these columns gives one pair for each
+exceptional index. In the order of our rays this yields
+\[
+ \bigl(\partial_{s_j}F_s(v_k)|_{s=0}\bigr)_{k,j}
+    =8\diag(-1,-1,-1,-1,-1,1,1,1,1,1).
+\]
+Here \(F_s\) is the Taylor term. The sum of cubes over opposite
+pairs is \(3F_s\) and has diagonal entries of absolute value \(24\).
+The determinant \(2^{15}\) in the finite phase calculation uses
+\(8\partial_\alpha G\). Dividing the full Taylor term by eight
+gives the normalization with coefficient \(1/48\) in the full sum.
+
+Evaluation at the ten nodes kills the \(25\) infinitesimal linear
+changes of variables \(x_i\partial_jF_0\). These cubics are
+independent, as one sees by taking their coefficients in the \(35\)
+cubic monomials. The differential just computed supplies the remaining
+ten dimensions. Thus a slice to the projective orbit is parametrized
+by \(s\). This also gives abstract deformations. Indeed
+\(H^1(Y_0,\mathcal O)=H^2(Y_0,\mathcal O)=0\) and
+\(H^1(Y_0,\mathcal O(1))=0\) by the hypersurface sequence.
+The hyperplane bundle therefore extends uniquely up to isomorphism
+over infinitesimal deformations, and its five sections lift to give
+an embedding unique up to change of frame.
+
+Equivalently one can use the ten local critical values as
+coordinates. In an affine chart at each node, the implicit function
+theorem applied to the spatial gradient gives a unique nearby critical
+point. Its value has differential given by evaluation, up to the
+nonzero choice of local trivialization. It vanishes on \(s_k=0\),
+so it is \(s_k\) times a unit. The Hessian stays nonsingular.
+Properness excludes further singularities after shrinking the base.
+
+We use the genus-five triple-point theorem of Casalaina-Martin and
+Friedman and Casalaina-Martin, and Mumford's tangent-cone theorem,
+in the form recalled in \cite[pp.~4--5]{T4}, together with
+\cite[Theorem~1.1]{H3}. Indeed on a smooth fibre oddness and the
+vanishing gradient give multiplicity exactly three with smooth
+projectivized tangent cone \(X_s\). A product polarization would give
+a product of initial forms or a cone in fewer variables. The
+indecomposable fivefold therefore belongs to the closure of the
+intermediate-Jacobian locus. The only indecomposable boundary case
+inside \(\mathcal A_5\) is a hyperelliptic Jacobian. Its triple point
+corresponds to twice the hyperelliptic pencil. The Petri matrix for
+its three sections is the \(3\)-by-\(3\) Hankel matrix of the five
+quartic monomials on the base line, so the determinant tangent cone
+is singular along the rational normal quartic. This excludes that
+case. Mumford's theorem identifies the original smooth cubic with
+\(X_s\), giving the polarized identification.
+
+\subsection{The stabilizer and the fixed curve}
+
+In the six coordinates \(Ux\) the projective stabilizer is \(S_6\).
+One way to see the upper bound is to project from a node. Write the
+two triples as \(t+a_i,-t+b_i\), with each of \(a,b\) of sum zero.
+The directions of lines on the cubic through the node satisfy
+\(\sum a_i^2=\sum b_i^2\) and \(\sum a_i^3=-\sum b_i^3\).
+Thus \(b\) is a permutation of \(-a\) by Newton's identities.
+These six lines on the smooth quadric form two triples of rulings.
+Their stabilizer on the quadric has order at most \(2(3!)^2\).
+The action of the node stabilizer on the projection is faithful,
+since a transformation inducing the identity replaces \(t\) by
+\(\lambda t+\ell(a,b)\). Comparing the coefficient of \(t\) and
+then restricting the constant term to the quadric forces
+\(\lambda=1\) and \(\ell=0\). This gives the bound \(10\cdot72\).
+
+Let \(M\) permute the rows by \(u_i^t M=u_{\rho(i)}^t\), and write
+\(Mv_k=\nu_k v_{\pi(k)}\), \(\nu_k=\pm1\). To specify the two
+generators it suffices to solve the first five row equations for
+\(\rho=(0\,1)\) and \((0\,1\,2\,3\,4\,5)\). Both solutions are
+integral of determinant \(-1\). For either generator take
+\[
+ 2\delta=(0,0,1,0,1,1,1,0,0,0)^t,\qquad
+ S_M=\sum_j\delta_jR_j-\tfrac12(MDM^t-D).
+\]
+Direct substitution gives integral symmetric \(S_M\) and, modulo two,
+\begin{equation}\label{eq:segre-characteristic}
+ M^{-t}\mathbf1=\mathbf1,\qquad
+ -S_M M^{-t}\mathbf1+M\mathbf1+\diag(S_M)=\mathbf1 ,
+\end{equation}
+where \(\diag(S_M)\) is the diagonal column. These are the two
+characteristic equations for the symplectic matrix
+\[
+ \begin{pmatrix} M&S_M M^{-t}\\0&M^{-t}\end{pmatrix},
+ \qquad \Omega\longmapsto M\Omega M^t+S_M .
+\]
+In particular a lattice permutation alone need not fix the second
+half of the characteristic.
+
+Decompose uniquely
+\[
+ MP(\alpha)M^t=\sum_j(\ell_M\alpha)_jR_j+P(L_M\alpha).
+\]
+The integral basis above gives integral \(\ell_M\) and
+\(L_M\in\GL_5(\Z)\), since conjugation permutes the ray matrices.
+The action in all fifteen coordinates is
+\begin{equation}\label{eq:segre-action}
+ s'_{\pi(k)}=(-1)^{2\delta_{\pi(k)}}
+  \exp\bigl((\ell_M\alpha)_{\pi(k)}/2\bigr)s_k,\qquad
+ \alpha'=L_M\alpha .
+\end{equation}
+These formulas define an action on the germ. Indeed a word inducing
+the identity lattice matrix gives an integral translation in the
+span of the \(R_j\), since the offsets in that span compose by
+permutation and addition. Unimodularity makes its ray coefficients
+integers, so it acts trivially in \eqref{eq:segre-action}.
+
+By the theta transformation formula
+\cite[(21.5.9)]{segre-theta}, the unnormalized function at
+\((Mz,M\Omega M^t+S_M)\) differs by a constant factor from the
+original one. The lower left block is zero. Normalization introduces
+only a unit, locally a choice of the eighth roots of the units in
+\eqref{eq:segre-action}. Thus the gradient transforms by \(M^{-t}\)
+up to a unit, and the cubic by the corresponding substitution.
+The identities extend from the punctured chart by holomorphy.
+Uniqueness of the lift proves equivariance. On the graph of the lift
+the period map agrees with the extended period map by density of the
+smooth fibres. Projection to \(s\) inverts this graph parametrization.
+Taking the effective quotient gives the assertion of
+Theorem~\ref{thm:segre-chart} on the local image. Identification with
+the whole reduced image germ uses the exhaustion statement of
+Section~\ref{sec:nodal}.
+
+\begin{proposition}\label{prop:segre-fixed}
+\evidence{theta}
+The stabilizer \(H\) of \(D\bmod 2\) under \(D\mapsto MDM^t\)
+is a transitive \(A_5\) on the six forms. Its fixed germ in the
+marked deformation space is
+\[
+ s_1=\cdots=s_{10}=s,\qquad \alpha=0,\qquad
+ \Omega_R(\sigma)=\sigma R+D/2,\quad s=e^{2\pi\ii\sigma}.
+\]
+The other coset of \(H\) in its normalizer acts by \(s\mapsto-s\).
+\end{proposition}
+
+\begin{proof}
+We give the finite tests for this action. Among the \(720\)
+permutations of the rows of \(U\), the congruence \(MDM^t=D\bmod 2\)
+selects \(60\), all even, with one orbit on the six rows. An index-six
+subgroup of \(A_6\) is \(A_5\), by simplicity and the action on its
+cosets. In the signed evaluation representation the pullback of a
+deformation with values \(a_k\) has values \(\nu_k a_{\pi(k)}\).
+Intersecting the fixed spaces gives zero for \(S_6\) and the line
+spanned by \((-1,-1,-1,-1,-1,1,1,1,1,1)^t\) for \(H\).
+The action on the six rows is the action of \(A_5\) on its six
+Sylow five-subgroups, since a stabilizer of order ten normalizes
+its unique subgroup of order five. In particular the action is
+doubly transitive. Its sum-zero representation is irreducible,
+so the fixed space of symmetric period matrices is the line
+\(\C R\).
+
+On the \(32\) odd residue columns modulo four one has
+\(\epsilon(M^tw)=\epsilon(w)\) for each \(M\in H\).
+This proves phase invariance on the entire lattice. The group
+preserves \(R\) and has no fixed covector, since \(U\) identifies
+\(V\) with the sum-zero space of a transitive action. Thus every
+gradient coefficient on the indicated line vanishes. The implicit
+lift there is zero. The action \eqref{eq:segre-action} fixes this
+line pointwise, since for \(M\in H\) all offsets are integral.
+A finite action is linearizable at a fixed point by averaging local
+coordinates with the inverse tangent action. The fixed tangent
+dimension therefore proves equality of germs.
+
+Testing \(MHM^{-1}=H\) gives another \(60\) elements. For each,
+\(MDM^t-D\equiv R\bmod 2\), hence every offset is a half-integer
+modulo \(\Z\) by the integral basis. This proves the involution.
+\end{proof}
+
+\subsection{The six-ray face}
+
+There is a second use of the six-coordinate lattice, independent of
+the fixed curve. Set \(I=(1,2,3,4,6,9)\), \(J=(5,7,8,10)\), and
+let \(B^t=(-v_1,v_2,-v_3,v_4,-v_6)\). The sum of these
+five columns and \(v_9\) vanishes. With \(\mathbf1\) of length five,
+\[
+ \det B=-1,\qquad
+ B^{-t}\left(\sum_{k\in I}R_k\right)B^{-1}
+   =Q,\qquad Q=I_5+\mathbf1\mathbf1^t .
+\]
+
+\begin{proposition}\label{prop:segre-face}
+\evidence{theta}
+On \(s_k=0\) for \(k\in I\), the lifted series has exactly ten
+possible opposite pairs. Their projective coefficients give local
+coordinates in a projective four-space at the Segre point.
+\end{proposition}
+
+\begin{proof}
+The surviving columns are \(w=B^{-1}u\), where
+\(u\in\{\pm1\}^5\) and \(\sum u_i=\pm1\). They are odd since
+\(B\mathbf1\equiv\mathbf1\bmod2\). Choose \(u_0=1\), giving ten
+choices. Evaluation against the rays in \(J\) gives six pairs of
+degree zero. The other four columns, in the order \(J\), are
+\[
+ \begin{pmatrix}
+ -1&1&1&-1&-3\\
+ -1&1&-1&-1&-1\\
+ -1&-1&1&-1&-1\\
+ -1&-1&-1&-1&1
+ \end{pmatrix}
+\]
+written as rows. Each has absolute pairing \(3\) at its own ray
+and \(1\) at the other nine. Thus the ten weights are
+\[
+ W_w=\epsilon(w)e^{w^tP(\alpha(s))w/16}
+ \begin{cases}
+ 1& d(w)=0,\\
+ s_r& d_r(w)=1,\ r\in J .
+ \end{cases}
+\]
+They satisfy \(\sum W_w w=0\) and
+\(3F_s(x)=\sum W_w(w^tx)^3\). The six degree-zero columns have rank
+five with a relation using all six. Hence the kernel of the ten-column
+matrix has dimension five, and one degree-zero weight together with
+the four remaining weights determines a vector in this kernel.
+Divide by the first degree-zero weight in lexicographic order of \(u\).
+The four ratios have differential \(\diag(-1,1,1,1)\) by the signs
+above. This proves the boundary transition on the four-dimensional
+face. It makes no identification of the six transverse coordinates.
+\end{proof}
+
+\subsection{The two period lines and their cubic moments}
+
+Write \(\mathfrak H\) for the upper half-plane. The second line is
+\(\Omega_Q(\tau)=\tau Q+D/2\), with \(q=e^{2\pi\ii\tau}\).
+Use six coordinates on the sum-zero space by putting
+\[
+ X_i=x_i-\tfrac16\sum_{j=0}^4 x_j\quad(i<5),\qquad
+ X_5=-\tfrac16\sum_{j=0}^4 x_j .
+\]
+For distinct indices let \(C_{ij}=1\) if one index is \(5\) or if
+they are neighbours on the pentagon, and \(-1\) otherwise. Put
+\[
+ c(x)=\sum_{i<j<k} C_{ij}C_{jk}C_{ki} X_iX_jX_k,\qquad
+ p(x)=\sum_{i=0}^5 X_i^3,\qquad X_h=\{3c+hp=0\}.
+\]
+Here \(h\) indexes the pencil, while the earlier subscript \(s\)
+indexed deformations in the marked chart. The six axes are the
+projections of the coordinate axes onto the sum-zero space.
+They are singular points at \(h=0\). Indeed setting \(C_{ii}=0\)
+gives \(C^2=5I_6\), so for each pair \(i,j\) the coefficients of
+\(X_iX_jX_k\) sum to zero over \(k\ne i,j\).
+Thus translation along the all-ones vector preserves the cubic \(c\)
+in six variables, whose gradient vanishes at every coordinate point.
+
+For \(T=Q,R\) and \(u\in\mathfrak H\) use the unscaled cubic moment
+\[
+ \mathcal C_T(x,u)=
+ \sum_{\{w,-w\}}\epsilon(w)(w^tx)^3
+                  \exp(2\pi\ii u\,w^tTw/8).
+\]
+We use the same phase convention for both lines. For \(T=R\) let
+\(P_j(x)=\sum_{d(w)=j}\epsilon(w)(w^tx)^3\), again over pairs.
+Then \(P_0=3F_0\) and \(P_1\) is independent of \(P_0\) by
+\eqref{eq:segre-subtract}. Both are \(H\)-invariant. They span the
+invariant cubic space, since averaging
+\[
+ \frac{(\operatorname{tr}M)^3+
+       3\operatorname{tr}M\operatorname{tr}(M^2)+
+       2\operatorname{tr}(M^3)}6
+\]
+over the \(60\) matrices gives \(2\).
+
+\begin{lemma}[Marked Fricke transformation]\label{lem:segre-fricke}
+\evidence{theta}
+Put \(\sigma=-1/(12\tau)\), \(N=2QD^{-1}\). The matrix
+\[
+ \gamma=\begin{pmatrix}I_5&-D\\2D^{-1}&-I_5\end{pmatrix}
+ \in\Sp_{10}(\Z)
+\]
+satisfies \(\gamma^2=-I_{10}\), fixes the odd characteristic and
+takes \(\Omega_Q(\tau)\) to \(\Omega_R(\sigma)\).
+The gradient vanishes on both lines. The basis conversion is
+\[
+ c(Ny)=P_1(y)/3,\qquad p(Ny)=-P_0(y).
+\]
+There is a constant \(\kappa\) independent of \(\tau,y\) such that
+\begin{equation}\label{eq:segre-fricke}
+ \mathcal C_R(y,\sigma)=
+ \kappa\,4\sqrt6\,(-\ii\tau)^{5/2}\tau^3\,\mathcal C_Q(Ny,\tau),
+\end{equation}
+where the power is positive for imaginary positive \(\tau\).
+\end{lemma}
+
+\begin{proof}
+The circulant \(2D^{-1}\) has first row \((1,1,-1,-1,1)\).
+The upper and lower shears with blocks \(-D\) and \(2D^{-1}\),
+applied in that order, give \(\gamma\). Block multiplication gives
+the square and the characteristic formula of
+\cite[(21.5.9)]{segre-theta} fixes both halves, since \(D\mathbf1
+=2\mathbf1\), \(2D^{-1}\mathbf1=\mathbf1\), and the two diagonals
+are \(0,\mathbf1\). Using \(Q^{-1}=I_5-\mathbf1\mathbf1^t/6\)
+gives \(DQ^{-1}D=R/3\), whence
+\[
+ (\Omega_Q-D)(2D^{-1}\Omega_Q-I_5)^{-1}
+       =D/2-DQ^{-1}D/(4\tau).
+\]
+The gradient vanishes on the \(R\) line throughout \(\mathfrak H\)
+by the phase invariance in Proposition~\ref{prop:segre-fixed}.
+The transformation formula transfers this vanishing to the \(Q\)
+line. Consequently the quadratic exponential in that formula makes
+no contribution to the cubic term. The substitution on tangent
+vectors is \((2D^{-1}\Omega_Q-I_5)^t y=\tau Ny\), and
+\(\det N=96\). This proves \eqref{eq:segre-fricke} with a constant
+absorbing the choice of square root. The two polynomial identities
+follow by substituting \(Ny\) into \(c,p\) and comparing the \(35\)
+coefficients with the degree-one and degree-zero pair sums above.
+\end{proof}
+
+It follows that there are unique scalar functions \(f_A,f_B\)
+and \(\widetilde A,\widetilde B\) with
+\begin{equation}\label{eq:segre-moments}
+ \begin{aligned}
+ \mathcal C_Q(x,\tau)&=24\bigl(f_A(\tau)c(x)+f_B(\tau)p(x)\bigr),\\
+ \mathcal C_R(y,\sigma)&=s^{5/4}
+      \bigl(\widetilde A(s)P_0(y)+\widetilde B(s)P_1(y)\bigr).
+ \end{aligned}
+\end{equation}
+All fractional powers use the displayed upper half-plane parameters.
+Writing \(w_5=-\sum_{i=0}^4w_i\) identifies the first summation
+with odd vectors in the lattice \(L=\{w\in\Z^6:\sum_iw_i=0\}\).
+The norm is \(w^tQw\) in five coordinates and the linear form is
+\(w\cdot X\) in six. Since the six odd squares sum to \(6\bmod 8\),
+write \(f_A=q^{3/4}A(q)\), \(f_B=q^{3/4}B(q)\).
+
+\subsection{Four modular identities}
+
+Let \(\eta\) be the Dedekind eta function and put
+\(\theta_{A_2}(u)=\sum_{m,n\in\Z}
+ e^{2\pi\ii u(m^2+mn+n^2)}\).
+
+\begin{theorem}\label{thm:segre-modular}
+\evidence{theta}
+With the normalizations of \eqref{eq:segre-moments} one has
+\begin{equation}\label{eq:segre-eta}
+ \begin{aligned}
+ f_A(\tau)&=\eta(2\tau)^9\theta_{A_2}(2\tau),\\
+ f_B(\tau)&=-9\eta(2\tau)^3\eta(6\tau)^6\theta_{A_2}(2\tau),\\
+ s^{5/4}\widetilde A(s)&=
+    \eta(2\sigma)^6\eta(6\sigma)^3\theta_{A_2}(2\sigma),\\
+ s^{5/4}\widetilde B(s)&=\eta(6\sigma)^9\theta_{A_2}(2\sigma).
+ \end{aligned}
+\end{equation}
+The constant in \eqref{eq:segre-fricke} is \(\kappa=\ii\).
+\end{theorem}
+
+\begin{proof}
+We compare modular forms on \(\Gamma_0(192)\) for the first two
+identities. The common theta factor used to make their weights
+integral has constant term one. The last two identities then use
+only the change of marking.
+
+\smallskip
+\noindent\emph{The harmonic theta series.}
+Set \(\tau=4z\), \(v=e^{2\pi\ii z}\), so \(q=v^4\), and put
+\[
+ \theta_0(z)=\sum_{n\in\Z}v^{n^2},\qquad
+ \mathcal A(z)=\theta_0(z)f_A(4z),\qquad
+ \mathcal B(z)=\theta_0(z)f_B(4z).
+\]
+On the five-dimensional real space of \(L\) use the polynomial
+\[
+ H_X(w)=(w\cdot X)^3-\frac37(X\cdot X)(w\cdot w)(w\cdot X),
+\]
+with the dot product extended bilinearly. The Laplacians of the two
+terms before multiplication by \(3/7\) are respectively \(6\) and
+\(14\) times \((X\cdot X)(w\cdot X)\). The correction sums to zero
+on each norm shell by gradient vanishing. Extend \(H_X\) independently
+of the last coordinate to the positive even lattice
+\[
+ K=4L\oplus\langle2\rangle,\qquad
+ \det K=2^{22}\cdot3,\qquad \text{level}(K)=192 .
+\]
+Indeed the first Gram block is \(16Q\) and its inverse is
+\((I_5-\mathbf1\mathbf1^t/6)/16\). The level is the least multiplier
+making the inverse Gram matrix even integral.
+
+The signs are constant modulo \(4L\). Each odd residue class used
+here, paired with zero in the last discriminant factor, gives a
+coset \(\lambda\in K^*/K\) of order four and integral half-norm.
+Thus \(\mathcal A,\mathcal B\) are linear combinations of the
+harmonic theta series of these cosets. Poisson summation gives the
+weight \(6/2+3=6\) transformation of the vector of coset series.
+In fact the Fourier transform of a harmonic polynomial times a
+Gaussian has the same polynomial factor, with the additional inverse
+third power of the Gaussian parameter. The inversion therefore
+mixes the cosets by the finite Fourier matrix, while translation
+multiplies each by its half-norm phase. This also proves holomorphy
+at every cusp, since every transformed component is a linear
+combination of series with nonnegative exponents.
+
+For a matrix in \(\Gamma_0(192)\) with lower right entry \(d\),
+\cite[Proposition~4.5]{segre-weil} gives the lattice character
+\(\bigl(\frac{(-1)^3\det K}{d}\bigr)=\bigl(\frac{-3}{d}\bigr)\)
+and the permutation \(\lambda\mapsto d\lambda\). The half-norm phase
+is trivial. The dual convention gives the same result here, since
+\(d^{-1}\equiv d\bmod4\) and the character is real. Negation of
+the coset negates the cubic moment. This contributes
+\(\bigl(\frac{-1}{d}\bigr)\), giving
+\(\chi(d)=\bigl(\frac{3}{d}\bigr)\) for both forms.
+
+\smallskip
+\noindent\emph{The comparison forms.}
+Jacobi's product for \(\theta_0\) gives
+\[
+ g(z)=\theta_0(z)\eta(8z)^9
+   =\frac{\eta(2z)^5\eta(8z)^9}{\eta(z)^2\eta(4z)^2}.
+\]
+For the eta exponents \(r_m=(-2,5,-2,9)\) at \(m=1,2,4,8\)
+the sums \(\sum mr_m\) and \(\sum(192/m)r_m\) are \(72,216\)
+and \(\prod m^{r_m}=2^{28}\). The eta quotient criterion
+\cite[Theorems~1.64--1.65]{segre-ono} gives weight five and
+character \(\bigl(\frac{-1}{d}\bigr)\). At a cusp of denominator
+\(b\mid192\) the order is
+\[
+ \frac{192}{24b\gcd(b,192/b)}
+     \sum_m \frac{\gcd(b,m)^2 r_m}{m}.
+\]
+The sum has minimum \(9/8\) over the fourteen divisors.
+The ordinary rank-two lattice theta function \(\theta_{A_2}(8z)\)
+has weight one, level \(24\) and character
+\(\bigl(\frac{-3}{d}\bigr)\), by the same even lattice formula.
+Hence \(\mathcal A-g\theta_{A_2}(8z)\) has weight six and
+character \(\chi\). Also
+\[
+ \mathcal B(z)\eta(8z)^6+9\mathcal A(z)\eta(24z)^6
+\]
+is holomorphic of weight nine with a single character. Indeed the
+two eta powers have weight three, character
+\(\bigl(\frac{-1}{d}\bigr)\), positive cusp orders and congruence
+sums \((48,144)\) and \((144,48)\), respectively.
+
+\smallskip
+\noindent\emph{Finite comparison.}
+Write \(E_m(q)=\prod_{n\ge1}(1-q^{mn})\) in this paragraph.
+The exact coefficient comparisons are
+\[
+ \begin{aligned}
+ A(q)&\equiv E_2(q)^9\theta_{A_2}(2\tau)\pmod {q^{81}},\\
+ B(q)E_2(q)^6+9qA(q)E_6(q)^6&\equiv0\pmod {q^{81}} .
+ \end{aligned}
+\]
+For clarity, the finite sum runs over all odd \(w\in L\) of squared
+norm at most \(646=6+8\cdot80\), giving \(728224\) vectors.
+One evaluates the full signed third moment at
+\((1,1,1,-1,-1,-1)\) and \((1,1,-2,0,0,0)\) in six coordinates
+and solves the two equations with coefficient columns \(48c,48p\).
+The factor \(48\) includes both signs of a pair. A second calculation
+uses \((1,0,1,0,1,-3)\) and \((1,-1,2,-2,3,-3)\).
+It groups triples by sum, squared norm and residues modulo four,
+combining opposite sums by the binomial formula for third moments.
+Both calculations give the same counts and coefficients. The
+identities above use only factors of degree at most \(80\).
+
+The index is \(384\), so the valence bounds are \(192\) and \(288\).
+The first possible nonzero powers of \(v\) are respectively
+\(3+4\cdot81=327\) and \(5+4\cdot81=329\). Both forms vanish
+identically. Cancelling the common factors gives the first two
+identities of \eqref{eq:segre-eta}.
+
+\smallskip
+\noindent\emph{The scalar at the other cusp.}
+The substitution in Lemma~\ref{lem:segre-fricke} gives
+\(8f_A P_1-24f_B P_0\). Write \(t=-\ii\tau\). Eta inversion and
+Poisson summation for \(A_2\) give
+\[
+ \begin{aligned}
+ \eta(2\sigma)&=(6t)^{1/2}\eta(6\tau),&
+ \eta(6\sigma)&=(2t)^{1/2}\eta(2\tau),\\
+ \theta_{A_2}(2\sigma)&=2\sqrt3\,t\,\theta_{A_2}(2\tau).
+ \end{aligned}
+\]
+Consequently the proposed right sides at \(\sigma\), in the order
+\(P_0,P_1\), equal \(4\sqrt6\,t^{11/2}(-24f_B,8f_A)\).
+Equation~\eqref{eq:segre-fricke} gives the same pair up to
+\(\kappa\tau^3/t^3\). The coefficient of \(s^{5/4}P_0\) is one
+on both sides by the defining pair sum and the eta product.
+Thus \(\kappa=\ii\), proving both identities.
+\end{proof}
+
+\subsection{The parameter and the exceptional value}
+
+\begin{corollary}\label{cor:segre-pencil}
+\evidence{theta}
+For \(\tau\in\mathfrak H\) put
+\[
+ h=-27\left(\frac{\eta(6\tau)}{\eta(2\tau)}\right)^6 .
+\]
+Whenever \(X_h\) is smooth, the fivefold with period
+\(\Omega_Q(\tau)\) is isomorphic as a principally polarized
+abelian variety to \(J(X_h)\). The two coefficients in the first
+line of \eqref{eq:segre-moments} vanish together exactly when
+\[
+  2\tau\in\Gamma_0(3)\cdot z_*,\qquad
+  z_*=\frac{-3+\ii\sqrt3}{6}.
+\]
+At these parameters \(h^2=-27\).
+\end{corollary}
+
+\begin{proof}
+Away from the common zero, \eqref{eq:segre-eta} gives
+\(3f_B/f_A=h\), so the smooth tangent-cone argument applies.
+The only possible common zeros come from \(\theta_{A_2}\).
+This form has weight one and character \(\bigl(\frac{-3}{d}\bigr)\)
+on \(\Gamma_0(3)\). The matrix
+\(\left(\begin{smallmatrix}-1&-1\\3&2\end{smallmatrix}\right)\)
+fixes \(z_*\) and its automorphy factor including the character
+is \(-(3z_*+2)\ne1\). The resulting zero accounts for the full
+valence \(4/12=1/3\) at this elliptic point of order three.
+
+The eta quotient \(T(z)=(\eta(z)/\eta(3z))^{12}\) has trivial
+character on \(\Gamma_0(3)\), a simple pole at infinity and a
+simple zero at zero by \cite[Theorems~1.64--1.65]{segre-ono}.
+Thus \(T\) is a coordinate on \(X_0(3)\), with
+\[
+ h^2=729/T(2\tau),\qquad
+ T(-1/(3z))=729/T(z).
+\]
+The Fricke transform of \(z_*\) is \(z_*+1\), and the product
+expansion gives \(T(z_*)<0\). Hence \(T(z_*)=-27\).
+To check singularity at this value, impose \(X_5=-\sum_{i<5}X_i\)
+and adjoin \(h^2+27\) to the five partial derivatives of \(3c+hp\).
+In each chart \(X_j=1\), \(0\leq j<5\), the rational
+Gr\"obner basis gives a proper ideal. The routine
+\nolinkurl{verify_singular_at_h2_minus_27} in
+\nolinkurl{verification/code/level1_modular_global.py} performs
+these five reductions in graded reverse lexicographic order with
+\(h\) last. Conjugation exchanges the two
+roots, so both cubics are singular. This excludes a smooth member
+at the common zero.
+\end{proof}
+
+At \(2\tau=z_*\) the matrix with blocks \(A,B,C,D'\) recorded in
+\nolinkurl{verification/results/level1_modular_global.json}
+under \nolinkurl{sp10_splitting_at_z1} satisfies the integral
+symplectic equations and
+\[
+ A\Omega_Q+B=\tfrac12(1+\ii\sqrt3)(C\Omega_Q+D').
+\]
+Thus this particular period gives a product of five equianharmonic
+elliptic curves with product polarization.\evidence{theta}
+Section~\ref{sec:five} considers the product locus.
+At the opposite cusp \(h^{-1}\) is a local parameter on the marked
+line, since \(h^2=T(2\sigma)\) and \(T(2\sigma)=s^{-2}+O(1)\).
+The sign change \(s\mapsto-s\) is lost on passing to \(h^2\).
+In particular the identification with the modular parameter here
+concerns the squared parameter and the specified marked cusp germs.
+
+\subsection{The marking modulo two}
+
+\begin{corollary}\label{cor:segre-monodromy}
+\evidence{theta}
+On the mod-two symplectic lattice the ten node loops have joint
+image \((\Z/2)^{10}\) and kernel \(2\Z^{10}\) in winding numbers.
+The same is true on the saturation quotient of the integral
+Lefschetz map from degree three to degree five.
+\end{corollary}
+
+\begin{proof}
+Write \(T_B=\left(\begin{smallmatrix}I&B\\0&I\end{smallmatrix}\right)\).
+Increasing \(\sigma_k\) by one acts by \(T_{R_k}\).
+These upper blocks add, and the integral basis used in
+\eqref{eq:segre-period} remains a basis modulo two.
+In fact for \(e=(0,\mathbf1)\) the vectors
+\((T_{R_k}-I)e=(v_k,0)\bmod2\) are all distinct.
+For the symplectic lattice \(\Lambda\) with polarization \(\theta\),
+let \(L_3\) be exterior multiplication by \(\theta\) on
+\(\bigwedge^3\Lambda\). The symplectically natural isomorphism
+of \cite[Theorem~3.1]{segre-lattice} sends \(z\bmod2\) to
+\([(\theta^2/2)\wedge z]\) in
+\(\operatorname{Sat}(\im L_3)/\im L_3\). It transports precisely
+this action.
+\end{proof}
+
+One can also compare the two cusp loops on \(e^\perp/\F_2 e\).
+Here use the block diagonal action \(\diag(M,M^{-t})\) of \(H\)
+on the lattice, before adding the translations that correct the
+characteristic. In this action \(e\) is fixed. Modulo two the lower left block of \(\gamma\)
+is the all-ones matrix, which kills the sum-zero first component
+of \(e^\perp\). Thus \(T_Q,\gamma,T_R\) induce upper shears with
+blocks \(Q,D,R\) from \(\F_2^5/\langle\mathbf1\rangle\) to the
+sum-zero space. All three are invertible there. Indeed, in the
+first four coordinates with last input zero, their matrices are
+the leading \(4\)-by-\(4\) blocks. Identifying the spaces by \(Q\),
+direct multiplication gives
+\[
+ \omega=Q^{-1}D,\qquad \omega^2+\omega+1=0,\qquad
+ Q^{-1}R=1+\omega
+\]
+on this quotient. The three shears therefore multiply to the
+identity.\evidence{theta} This calculation concerns the marked
+two-torsion of the period family.
+
+\paragraph{Finite evidence.}
+The exact computations used here are reproduced by
+\nolinkurl{verification/run_bundle.py} with \nolinkurl{--check}.
+The outputs \nolinkurl{segre_r10_voronoi_chart.json} and
+\nolinkurl{segre_marked_chart_theorem.json} give the central
+calculation and the two generators. The former uses the triangle
+on \(0,1,3\) in place of the pentagon. Its six signed rows agree
+with \(U\), so the central cubic and phase derivative agree.
+The pentagon smoothing signs, invariant spaces, basis substitutions
+and face calculation use \nolinkurl{a5_fricke_overlap_theorems.json}.
+The finite modular comparisons use \nolinkurl{theta.json} and
+\nolinkurl{level1_modular_global.json}, and the mod-two matrices
+are in \nolinkurl{portfolio_bridges_resolvent_theta_lattice.json}.
+The identities on the upper half-plane use the transformation and
+valence arguments above. The polarized identification is over
+\(\C\) on smooth fibres. It gives no arithmetic descent.

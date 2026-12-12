@@ -1,0 +1,694 @@
+\section{One cusp and arbitrary nodes}\label{sec:one}
+
+Projection from an ordinary cusp gives a canonical genus-four curve on
+a quadric cone. The Hessian of the ruling theta function gives the cone.
+Differentiating the fourth Taylor term in the vertex direction gives the
+missing cubic section. The same direction couples the curve to the
+elliptic tail when the cusp smooths.
+
+Work over $\C$. Let $M$ be the coarse space of the stable equation stack
+of cubic threefolds with at most one $A_2$ and otherwise only $A_1$
+singularities. Stability here follows from \cite[Theorem~1.1(1)]{H2}.
+In a slice at a cusp, split off the nonsingular quadratic part and
+write the remaining equation as $y^3+Ay+B=0$. Form the weighted blowup
+of the cusp locus on the equation stack with weights $(2,3)$ on $(A,B)$,
+then take coarse space $W$. Keep the entire exceptional line. Its
+points over a cuspidal cubic $X$ correspond to stable one-pointed curves
+$E$ of genus one, with the discriminant direction corresponding to the
+nodal curve. Write $Y$ for the reduced closure of the smooth cubic
+intermediate Jacobians in the second Voronoi compactification.
+
+\begin{theorem}[Proposed one-cusp reconstruction]\label{thm:one-open}
+Subject to the nodal and smooth period inputs below, the period map
+extends to an algebraic open immersion $W\longrightarrow Y$. Its value
+at $(X,E)$ is the toroidal block sum
+\[
+                   E\times\bar t_4(C),
+\]
+where $C$ is the curve of projection from the cusp and $\bar t_4$ is
+the extended Torelli map. On a marked chart there the reduced inverse
+image of $Y$ is a smooth tenfold. The elliptic split divisor and the
+divisors of the individual nodes are independent coordinate
+hyperplanes. A nodal tail contributes one more independent boundary
+coordinate. There are no restrictions on the automorphisms, the defect
+of $X$ or the number of components of $C$.
+\end{theorem}
+
+We use the nodal open immersion of Section~\ref{sec:nodal}, its
+unimodular toroidal charts, and the smooth inputs there, in particular
+Torelli and the theta tangent cone theorem for smooth cubics. Thus
+smooth cubic periods are indecomposable, have a vanishing odd gradient
+and are recovered by the corresponding cubic jet. We use the classical
+one-cusp product for a smooth core and smooth tail
+\cite[Theorem~4.1, Proposition~5.2 and Corollary~5.3]{H3},
+\cite[\S4.1.2, (4.1.13)]{H1}. For the forward extension on the
+modified moduli space see \cite[Theorem~0.1 and Corollary~0.2]{H2}.
+The question here is whether the product accounts for the entire
+local period image. We test every characteristic before constructing
+the inverse.
+
+\subsection{The projection and its deformations}\label{subsec:one-cone}
+
+Write the equation as $x_0 q(z)+p(z)=0$ with the cusp at the first
+coordinate point. The form $q$ has rank three and $p(v)\ne0$ for a
+generator $v$ of its kernel. Thus $C=V(q,p)$ misses the vertex.
+This is the cusp projection of
+\cite[Proposition~3.1 and Corollaries~3.2--3.3]{H3}.
+Near a point of $C$, take $q$ as a local coordinate and absorb the
+terms of $p$ divisible by $q$ into $x_0$. The resulting suspension
+shows that $C$ has precisely the other nodes of $X$. Away from the
+cusp every singular point projects to $C$, by the $x_0$ derivative.
+Conversely the ideal of $C$ recovers $q$ up to scalar and $p$ up to
+scalar and a linear multiple of $q$. These choices give projectively
+equivalent cubics. Adjunction gives $\omega_C=\mathcal O_C(1)$
+and $p_a(C)=4$.
+
+On the resolution $\mathbf F_2$ let $S_-$ be the negative section,
+$F$ a fiber and $H=S_-+2F$. Every component is disjoint from $S_-$,
+hence has class $mH$ with $m\ge1$. The weights $m$ sum to three.
+A proper nonempty subcurve of weight $m$ meets its complement in
+$2m(3-m)=4$ nodes. Thus $C$ is connected and stable, and deleting
+up to three edges leaves its dual graph connected. For $n$ components,
+sum of normalization genera $g_\nu$ and $k$ nodes we have
+\[
+                k=4-g_\nu+n-1\le6.
+\]
+Equality means three smooth plane conic sections meeting transversally
+without triple points, since each weight-one component is a section
+of the ruling. The product of three general plane equations realizes
+this case. Its graph is a triangle with doubled edges, of cycle rank
+four. With the nodal tail the torus rank reaches five.
+The ruling bundle $L=\mathcal O_C(F)$ has degree $m$ on a component
+of weight $m$ and $L^{\otimes2}=\omega_C$, since $S_-$ misses $C$.
+
+In an equation slice the cusp parameters are independent. The terms
+$x_0^3$ and $x_0^2\ell(z)$ with $\ell(v)\ne0$ prescribe the constant
+and kernel-linear terms in the local deformation quotient. On the
+cusp stratum the projection and its inverse identify local slices
+with central frames fixed. Indeed the canonical frame can be
+trivialized in families, and the complete-intersection ideal gives
+constant ranks for the choices of $q,p$. Rank-three quadrics form a
+smooth orbit. On a fixed cone the cubic section varies in an open of
+$\Pj^{15}$ modulo the seven-dimensional projective group of the cone
+with finite point stabilizers. This gives eight parameters.
+
+The node smoothings are independent even on this eight-dimensional
+slice. For the node scheme $D$ and normalization $\nu$ the conductor
+gives
+\[
+ \mathcal I_{D/C}(3)=
+ \nu_*\bigl(\omega_{\widetilde C}\otimes\nu^*\mathcal O_C(2)\bigr).
+\]
+Its first cohomology vanishes by duality on each component.
+Sections of $\mathcal O_C(3)$ lift to cubics by the
+complete-intersection resolution. Their values at $D$ therefore
+prescribe all the first-order critical values.
+
+The weighted modification uses only the cusp's own discriminant,
+even when nodes are present. Set $I=(A,B)$ and $J=(A^2,B)$.
+Then $J/I^2$ is the conormal line of the tangent hyperplane $B=0$
+of $4A^3+27B^2=0$ along the center. This line is algebraic.
+At the unique cusp, evaluation at the singular section on the
+two-dimensional local deformation algebra singles out the subspace
+of deformations with zero constant term. Its annihilator gives the
+line in $I/I^2$ independently of frames. The ideals
+\[
+             \mathcal F_d=\sum_{2i+3j\ge d} I^i J^j
+             \qquad (i,j\ge0)
+\]
+give precisely the filtration by weight at least $d$. Their relative
+$\Proj$ construction is intrinsic and normal by the two local cyclic
+quotient charts. Finite slice quotients preserve normality. Changes of
+versal coordinates have leading terms $\alpha A,\beta B$ in these
+weights, with $\alpha^3=\beta^2$ on the center by preservation of the
+discriminant. Thus the exceptional modulus
+$1728\cdot4A^3/(4A^3+27B^2)$ in direction coordinates is intrinsic.
+
+\subsection{Separating the spin structures}\label{subsec:one-spin}
+
+\begin{lemma}\label{lem:one-spin}
+Let $C'$ be the partial normalization at a set $J_0$ of nodes and
+let $N^{\otimes2}=\omega_{C'}$. Allow $C'$ to be disconnected.
+If $h^0(C',N)\ge2$,
+then $J_0=\varnothing$ and $N=L$. In this case $h^0(C,L)=2$.
+\end{lemma}
+
+\begin{proof}
+Suppose a nonzero section has proper support of weight $m$. Let $d$ of
+the four cut edges and $a$ internal edges of the support be normalized,
+counting loops. The degree on the support is $m-d/2-a$, and the
+section must vanish at $4-d$ remaining attachments. Thus
+$m=2$, $d=4$, $a=0$. The isolated conic has spin degree $-1$.
+The weight-two side remains connected and the section trivializes
+its degree-zero bundle, since it is nonzero on every component.
+This gives only one section up to scalar.
+
+Two independent sections therefore have nonconstant ratio on each
+component. Their three products are independent in
+$H^0(\omega_{C'})\subset H^0(\omega_C)$ by the residue description of
+dualizing forms. The product relation gives a rank-three quadric
+containing $C$, necessarily its unique quadric. At every normalized
+node all three products vanish as sections of $\omega_C$ because the
+residues there vanish. Such a point would be the vertex. This excludes
+normalized nodes and, by the same argument, any base point of the
+pencil. The ratios give the ruling of the cone, so $N=L$.
+A third independent section would allow a pencil with a prescribed
+base point.
+\end{proof}
+
+Let $m_i$ be the coedges of the graph in the genus-four period block,
+represented by seam circles. They span a primitive lattice of rank
+$\rho=k-n+1$ and form a unimodular system as in
+Section~\ref{sec:nodal}. There are no zero or parallel coedges by the
+cut bound. We use the corresponding marked chart with separate ray
+coordinates $s_i$ for $m_i m_i^t$. Curve periods lift to it with each
+$s_i$ the associated smoothing coordinate times a unit by
+Picard--Lefschetz and the bounded exponential argument of
+Section~\ref{sec:nodal}.
+
+For any genus-four characteristic $[a,a']$ put
+$\epsilon_i=a^t m_i\bmod 2$ in $\{0,1\}$. After division by
+$\prod_i s_i^{\epsilon_i/8}$ the theta series has exponents
+\[
+       \frac{(w^t m_i)^2-\epsilon_i}{8},
+       \qquad w\in 2\Z^4+a .
+\]
+They are nonnegative half-integers. The normally convergent series
+of Section~\ref{sec:nodal} thus gives a holomorphic function after
+taking square roots of the ray parameters. On the central Lie space
+it is never identically zero. Indeed the parities on the edges give
+a mod-two cycle. Orient its support along Euler circuits to obtain
+an integral circulation with values $0,\pm1$. The coedges generate,
+so the circulation has the required parity in toric coordinates.
+Complete the other entries with the prescribed parities. This
+frequency survives with nonzero coefficient, and distinct Fourier
+frequencies cannot cancel identically.
+
+\begin{lemma}\label{lem:one-specialization}
+On the central Lie space each normalized series is, up to a unit, the
+pullback of the determinant theta equation of a spin bundle on a
+partial normalization. Exactly one of the $256$ labels has order two.
+Its Hessian defines the canonical cone. All others have order at most
+one.
+\end{lemma}
+
+\begin{proof}
+For a smooth curve use the ordinary theta equation and
+Lemma~\ref{lem:one-spin}. Otherwise smooth all nodes to first order
+on a disk of sections of the fixed cone. After quadratic base change
+resolve the singularities $xy=\tau^2$ of the total space, inserting
+a rational bridge $D_i$ at each node. Denote the relative dualizing
+bundle of this regular family by $\omega$.
+
+For each even subgraph $J_0$ take on the semistable central fiber
+the square roots of
+$\omega(-\sum_{i\in J_0}D_i)$. The root has degree one on the
+selected bridges and zero on the others. On each original normalized
+component its square is the canonical bundle with the retained
+branches added. These degrees are even since the full graph and
+$J_0$ have even valencies. Multiplication by two on the identity
+Picard group is surjective with kernel of size $2^{2g_\nu+\rho}$,
+by its extension of the normalization Jacobians by a rank-$\rho$
+torus. There are $2^\rho$ even subgraphs, hence $2^8$ choices in all.
+
+Each root extends locally with the specified square by smoothness of
+the relative Picard functor and \'etaleness of multiplication by two,
+rigidifying at a smooth section. To see distinctness generically,
+work over an algebraic disk germ after \'etale localization. Two
+extensions agreeing generically differ by a vertical divisor. Twice
+that divisor differs from the difference of bridge sums by a multiple
+of the fiber, since the intersection matrix is a connected graph
+Laplacian up to sign. Comparing parity on an original component and
+then on each bridge forces the two sets to coincide. The original
+divisor is then a multiple of the fiber. This accounts for every
+smooth theta characteristic.
+
+Remove the degree-one bridges and contract the degree-zero ones.
+The resulting bundle $N$ on $C'$ has square $\omega_{C'}$.
+The normalization sequence at the endpoints identifies the
+determinant equation, including twists from $\Pic^0 C$, with that
+for $N$ pulled back under $\Pic^0 C\to\Pic^0 C'$. On a degree-one
+bridge evaluation at the two ends is an isomorphism, with no first
+cohomology. On a degree-zero bridge a constant eliminates one
+matching equation and identifies the two values. The restriction
+map is surjective on Lie spaces.
+
+We spell out the comparison of this determinant with the series.
+The Lie bundle $R^1\pi_*\mathcal O$ of the identity Picard group
+is dual to the bundle of relative dualizing forms. Use as the first
+$\rho$ cycles of an $A$-basis the seams outside a spanning tree.
+On a plumbing neck $xy=t$ the period of $F(x,y,t)\,\dd x/x$
+extends by the constant Laurent coefficient to $2\pi\ii$ times
+the residue. Residue assignments are exactly circulations by the
+residue theorem and existence of forms with prescribed residues
+summing to zero on each component. The chosen periods detect all
+of them. On their kernel the remaining $A$-periods are invertible
+by choosing a Lagrangian on each normalized component away from
+the necks. The two seams at a bridge agree up to orientation and
+the bridge adds no regular forms. The quadratic change doubles
+logarithmic monodromy while the seam cycles stay primitive.
+
+Thus the normalized frame extends invertibly, with smooth Lie lattice
+$\Z^4+\Omega\Z^4$ in the convention of Section~\ref{sec:nodal}.
+The square roots of the $s_i$ are holomorphic on the changed disk.
+Tensoring the extended roots by the Lie exponential gives determinant
+equations in the same variables as the series, since degree-zero
+matching identifies the central identity Picard group with $\Pic^0 C$.
+The divisors agree with multiplicities off the center. Neither contains
+the central fiber. For the series we proved this by circulation.
+For the determinant the first possible term is the cup-product
+determinant on sections, by the calculation in Section~\ref{sec:nodal}.
+With no sections it is a unit, with one it has differential dual to
+the nonzero square of that section, and with two it is the rank-three
+quadratic determinant of the ruling products by Lemma~\ref{lem:one-spin}.
+The divisors therefore agree on the smooth total Lie space.
+
+The ruling extends on the cone family without any bridge correction.
+Its lift is unique, since trivialization on a degree-zero bridge
+composes the endpoint identifications independently of the
+trivialization. This proves the order and uniqueness assertions.
+\end{proof}
+
+The ruling label is invariant around each node separately by independent
+smoothing on the cone. The transvection formula for characteristics
+therefore gives $\epsilon_i=1$ at every node. Its normalized series
+has integral exponents. At a product with a smooth elliptic curve the
+only odd label with zero gradient is the odd elliptic label times
+this even ruling label. Indeed the even elliptic constants are
+nonzero and the odd elliptic zero is simple. The test includes all
+choices on the square-root cover.
+
+\subsection{The derivative at the vertex}\label{subsec:one-vertex}
+
+\begin{proposition}\label{prop:one-vertex}
+Let $h$ be the normalized ruling theta function in the dualizing frame,
+$Q=h''(0)$ and $T=h^{(4)}(0)$. For a generator $v$ of $\ker Q$,
+\[
+       C=V\bigl(Q(z,z),T(v,z,z,z)\bigr),\qquad T(v,v,v,v)\ne0 .
+\]
+\end{proposition}
+
+\begin{proof}
+First let $C$ be smooth. The ruling is the unique effective even
+theta characteristic. Equivalently, Clifford gives two sections,
+nonhyperellipticity excludes a base point, and the three products
+recover the unique quadric. By Riemann singularity $h$ has order two.
+It vanishes on $C-C$ because $L+r-s$ is effective. The quadratic
+term thus vanishes on the Abel tangents, giving the canonical cone.
+
+In fact $\partial_v h$ vanishes on $C-C$. For general $r,s$ on
+different ruling fibers $F_r,F_s$ the effective divisors of the
+corresponding bundle and its residual are
+\[
+                 r+F_s-s,\qquad s+F_r-r.
+\]
+Each bundle has one section up to scalar. Indeed $|L+r|$ has
+dimension one by Riemann--Roch, with fixed point $r$, and imposing
+$s$ drops dimension. The Abel differential gives the theta tangent
+hyperplane cut out by the product of the two sections. Its divisor
+$F_r+F_s$ is cut by a plane through the vertex. This proves the
+derivative identity by continuation. Since $Q(v,-)=0$, the cubic
+term of the derivative vanishes at every canonical point.
+
+To determine the coefficient at the vertex use the affine cone chart
+$w=(1,t,t^2,y)$ with $v$ the last basis vector. Write the curve
+equation as a monic cubic $P(t,y)=0$ in $y$. On any unramified
+branch the Abel derivative is
+\[
+             R(t)=\kappa\,w(t)/P_y(t,y(t)),\qquad \kappa\ne0 .
+\]
+The scalar is common to the three branches. The adjunction residue
+first eliminates the coordinate $z_2$ by $z_2-z_1^2$, then $y$ by
+$P$, leaving $\dd t/P_y$ times each linear coordinate. Expanding
+$h(\int_t^{t+\delta}R(s)\,\dd s)=0$ to order four and differentiating
+$Q(R,R)=0$ twice gives
+\[
+ \begin{aligned}
+ T(R,R,R,R)+4Q(R,R'')+3Q(R',R')&=0,\\
+ T(R,R,R,R)&=Q(R',R').
+ \end{aligned}
+\]
+These identities and $T(v,w,w,w)=0$ persist at the simple points
+of a general ruling of a nodal section. Indeed smooth on the fixed
+cone and move each such point by the implicit function theorem.
+Use the adjunction frame and the invertible period comparison of
+Lemma~\ref{lem:one-specialization}. The series normalization is
+constant in the Lie argument and the central $Q$ is still a nonzero
+multiple of the cone equation.
+
+No fiber is a component, so even for reducible $C$ a general ruling
+has three distinct roots $y_i$. Put $H(y)=T(w,w,w,w)$. Since
+$Q(w',w')$ is a nonzero constant and $Q(w,w')=Q(w,w)=0$, we obtain
+\[
+             H(y_i)=cP_y(t,y_i)^2,\qquad H'(y_i)=0
+\]
+with the same $c\ne0$ at all three roots. If $T(v,v,v,v)=0$,
+then $H'$ has degree at most two, so $H$ is constant. The three
+nonzero derivatives $P_y(t,y_i)$ would agree up to sign, contrary
+to $\sum_i 1/P_y(t,y_i)=0$ by partial fractions. Thus
+$H'(y)=4T(v,v,v,v)P(t,y)$. The cubic derivative vanishes on the
+reduced curve and is nonzero at the vertex, so the
+complete-intersection ideal gives the claimed scheme equality.
+\end{proof}
+
+\subsection{The gradient scheme and the reduced image}\label{subsec:one-gradient}
+
+Take first a smooth tail, with odd theta function $f$ normalized by
+$f'(0)=1$. Divide the mixed period column by $2\pi\ii$ to obtain $u$
+and put $\partial_u=\sum u_j\partial_{z_j}$. The mixed Taylor
+expansion of the distinguished normalized theta function is
+\[
+       \Theta(x,z)=\exp(\partial_x\partial_u)f(x)h(z).
+\]
+Here the diagonal periods vary and the removed ray factors are
+independent of $u$. The formula follows termwise from the series.
+
+\begin{proposition}\label{prop:one-crossing}
+On the marked chart the five zero-gradient equations for this label
+cut out two smooth tenfolds crossing normally in a smooth elevenfold.
+One is the elliptic split locus with $h(0)=0$. The other, denoted
+$S$, is the entire reduced lift of $Y$. Its mixed tangent direction
+at the product is $[v]$.
+\end{proposition}
+
+\begin{proof}
+The ordinary heat equation applies to variations of the regular
+genus-four period matrix. At the center adding a multiple of
+$m_i m_i^t$ to that matrix changes the function only by a scalar,
+since every surviving frequency satisfies $|w^t m_i|=1$.
+The differentials of $h(0)$ and $Q(v,v)$ therefore descend modulo
+the ray squares. The former is nonzero by $Q\ne0$. It kills the
+projected direction $vv^t$, on which the latter is a nonzero heat
+constant times $T(v,v,v,v)$ by Proposition~\ref{prop:one-vertex}.
+
+Write $u=bv+u'$ in a fixed splitting. Three complementary $z$-gradient
+equations solve for $u'$ by the invertible complementary Hessian.
+At $b=0$ their solution is $u'=0$. The $x$ equation there is
+$h(0)=0$, so it eliminates one regular period coordinate. In these
+eleven remaining variables the last equation, evaluated on $v$, is
+$bR_0=0$ with $R_0$ even in $b$ by the elliptic sign. At $b=0$
+implicit differentiation of the three solved equations gives $R_0$
+as the Schur complement of the invertible Hessian block on $h(0)=0$.
+Its derivative along the projected $vv^t$
+is that of $Q(v,v)$, since $Q(v,-)=0$ at the center. Consequently
+$b,R_0,s_1,\ldots,s_k$ form part of a regular parameter system.
+The branches are $b=0$ and $S=V(R_0)$. The linearized equations
+give $u'=0$ to first order at the product.
+
+For a smooth core the product belongs to $Y$ by the one-cusp limit
+cited above. Smoothing the nodes on the cone gives the assertion
+for every core. In the interior the genus-five gradient classification
+also describes the split component
+\cite[table before Proposition~7 and \S5, Theorem~5]{T3}.
+To test incoming periods at the boundary, pass to the finite root
+cover. Lemma~\ref{lem:one-specialization} excludes every competing
+label on a neighborhood, since their normalized gradients are
+holomorphic and nonzero at the center. Every smooth cubic period
+therefore lifts into $S$ by indecomposability. Such lifts are dense
+in the reduced inverse image by openness of the finite group
+quotient. This inverse image has dimension ten, hence equals the
+smooth irreducible $S$. In particular the chart group preserves $S$
+and the coarse germ is normal. This argument concerns the reduced
+lift through the ramified quotient. It gives no general reducedness
+assertion for the schematic pullback of the coarse image.
+\end{proof}
+
+On $S$ write $u=be$ with $e$ holomorphic and central value $v$.
+The function $b^{-1}\Theta(bX_0,z)$ extends across $b=0$ by parity,
+with zero linear jet. Its cubic jet at the central parameter is
+\begin{equation}\label{eq:one-recovery}
+          \tfrac12 X_0 Q(z,z)+\tfrac16 T(v,z,z,z).
+\end{equation}
+By Proposition~\ref{prop:one-vertex} this recovers $X$. For $b\ne0$
+at smooth cubic periods the jet gives the smooth equation in a
+changed frame. Project the family of equations to a transverse slice
+by the local inverse of the projective action map near the identity.
+
+On $S\cap V(b)$ the result identifies this ninefold with the product
+of the elliptic parameter and the eight-dimensional cone-section
+slice. Indeed the latter product maps into the intersection by
+continuity from smooth sections, using the marked period lift above.
+In the dualizing frame $Q$ is a unit times the cone and the cubic
+in \eqref{eq:one-recovery} is a unit times the defining section
+modulo the cone. The units and linear corrections vary holomorphically
+by constant rank of the ideal pieces, and the kernel generator $e$
+changes only by a unit. Thus the recovering projectivity varies
+holomorphically from the chosen central identification. Projection
+to the slice and retention of the elliptic variable give a left
+inverse, hence an isomorphism by dimension. This also proves the
+claim for reducible curves without invoking infinitesimal Torelli
+there.
+
+\subsection{The transverse scale and the nodal tail}\label{subsec:one-scale}
+
+The elliptic modulus disappears from \eqref{eq:one-recovery}.
+To recover it put $r=b^2$, $f_j=f^{(j)}(0)$ and
+$H_j=\partial_e^j h(0)$. In sign-equivariant coordinates the
+coefficients depend holomorphically on $r$ and the other parameters.
+The rescaled function is $b^{-1}f(b(X_0+\partial_e))h(z)$ in Taylor
+expansion. Its zero gradient gives
+\[
+ \begin{aligned}
+ H_0&=-r f_3H_2/2-r^2 f_5H_4/24+O(r^3),\\
+ h''(0)(e,-)&=-r f_3 h^{(4)}(0)(e,e,e,-)/6+O(r^2).
+ \end{aligned}
+\]
+Along $r=0$ the Hessian has rank three with kernel $e$ and $H_4\ne0$.
+Take six times the cubic jet on $X_0=1$. Its constant, linear and
+quadratic coefficients on $z=ye$ are respectively
+\[
+ \begin{aligned}
+ &r f_3 H_0+r^2 f_5 H_2/2+r^3 f_7 H_4/24+O(r^4),\\
+ &3(r f_3 H_2+r^2 f_5 H_4/6)+O(r^3),\\
+ &3(H_2+r f_3 H_4/2)+O(r^2).
+ \end{aligned}
+\]
+At $y=rT_0$ the three transverse derivatives are $O(r^2)$ by the
+vector equation above, replacing one $e$ in the linear term by the
+transverse vector. Eliminating the transverse variables by their
+invertible Hessian changes the value by $O(r^4)$. After division by
+$r^3 H_4$ the polynomial modulo $r$ is
+\[
+ T_0^3+f_3 T_0^2+\tfrac12(f_5-f_3^2)T_0
+       +f_3^3/12-f_3 f_5/8+f_7/24 .
+\]
+Indeed Weierstrass preparation before substitution has unit of value
+$H_4$ at $r=y=0$. Comparing coefficients after substitution gives
+successive factors $r,r^2,r^3$ in the three lower coefficients of
+the monic cubic. Depressing it gives $A=r^2(A_*+O(r))$ and
+$B=r^3(B_*+O(r))$ in this frame, where
+\begin{equation}\label{eq:one-depressed}
+ \begin{aligned}
+ A_*&=f_5/2-5f_3^2/6=-g_2/4,\\
+ B_*&=f_7/24-7f_3 f_5/24+35f_3^3/108=-g_3/4 .
+ \end{aligned}
+\end{equation}
+For the last equalities use $f(x)=\exp(\kappa x^2)\sigma(x)$ for
+the elliptic lattice in this coordinate. The exponential cancels upon
+substitution of $\sigma(x)=x-g_2x^5/240-g_3x^7/840+O(x^9)$, from
+$-(\log\sigma)''=\wp$ and the Weierstrass equation
+(\href{https://dlmf.nist.gov/23.6}{DLMF, \S23.6} and
+\href{https://dlmf.nist.gov/23.3}{\S23.3}).
+
+To pass to fixed versal coordinates, take the full equation slice
+times a neighborhood of the auxiliary choices of projectivity,
+scalar, affine origin, kernel axis and transverse frame. Both fixed
+and moving preparation give coordinates there with the same
+complementary parameters, by the constant and linear jet surjection.
+The transverse minor and the residual third derivative stay nonzero.
+In either system multiple and triple roots describe the same
+discriminant and center. The weighted transition of
+Section~\ref{subsec:one-cone} therefore applies before restriction to
+the recovered family, regardless of its versality. The two quotients
+$A/r^2,B/r^3$ extend, with leading values multiplied by units whose
+cube and square agree. They never vanish together near the product.
+Thus $(r,A/r^2,B/r^3)$ lifts to the weighted modification and gives
+precisely the tail modulus on the exceptional divisor.
+
+At infinity use $s_0=\exp(2\pi\ii\tau_E)$. The elliptic ray is a
+direct summand of the unimodular system. After removal of the initial
+powers the even elliptic limits are nonzero constants or nonzero
+multiples of $\cos(\pi x)$, and the normalized odd limit is
+$\sin(\pi x)/\pi$, by frequencies $0,\pm1$. The product belongs to
+$Y$ by continuity. The same unique label passes the gradient test,
+with integral exponents also in $s_0$ for arbitrary mixed column.
+Both regular heat variations were in the curve block, so
+Proposition~\ref{prop:one-crossing} and the split identification
+hold with $s_0$ free.
+
+Substitution of $f_3=-\pi^2,f_5=\pi^4,f_7=-\pi^6$ gives
+$(A_*,B_*)=(-\pi^4/3,-2\pi^6/27)$, the discriminant direction.
+The next Fourier pair gives
+\[
+ f(x)=\frac{\sin(\pi x)-s_0\sin(3\pi x)+O(s_0^3)}
+                {\pi(1-3s_0+O(s_0^3))}.
+\]
+Relative to their constant terms the three derivatives have linear
+coefficients $-24,-240,-2184$. Those of $A_*,B_*$ are $240,-504$,
+so on the split divisor in the moving frame
+\[
+                 4A_*^3+27B_*^2=-256\pi^{12}s_0+O(s_0^2).
+\]
+The fixed frame multiplies this by a unit. For $b\ne0$ and $s_0=0$
+the ray identity of Section~\ref{sec:nodal} gives a singularity at
+the elliptic coordinate point, tending to the cusp. Thus the
+discriminant of the divided coefficients vanishes along $s_0=0$
+by closure, and the displayed derivative makes it $s_0$ times a
+unit. This is the strict transform of the cusp discriminant.
+
+Likewise $s_i=0$ gives a singularity in direction $m_i$ by the
+frequency-square identity and zero gradient. The rescaling fixes
+these directions, which have zero elliptic entry, and the assertion
+extends across $b=0$. At the product they are distinct from each
+other and the cusp, hence exhaust the $k$ nodes. Each corresponding
+critical value is divisible by $s_i$ and has nonzero derivative
+on the split slice by independent smoothing and the curve period
+coordinates. Thus each is $s_i$ times a unit.
+
+\subsection{Descent and the stack weights}\label{subsec:one-descent}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one-open}]
+Compose the recovered lift with passage to $W$. It is invariant under
+the chart group by smooth Torelli on the dense smooth open and
+separatedness. The resulting map of analytic germs
+$(Y,o)\to(W,[X,E])$ has isolated central fiber. Upstairs that fiber
+lies in $b=0$, since the divided coefficients never vanish together.
+On the split slice the curve is fixed up to the finite slice group
+and the elliptic parameter up to its finite local group, including
+at infinity. Thus the germ map is finite. Its image has full dimension
+in the irreducible target germ, and outside the proper image of the
+nonsmooth-period locus it is one-to-one by smooth Torelli. Normality
+of $W$ gives an isomorphism.
+
+The inverse germs glue with each other and with the nodal extension
+by density. Two decorated points giving the same period coincide
+since the two maps from the common period germ to $W$ agree on the
+dense smooth open. For algebraicity take the reduced graph closure
+over $W$ in the proper toroidal target. The analytic extension and
+density give singleton fibers. The projection is proper, quasi-finite
+and birational over normal $W$, hence an isomorphism. The period
+morphism is \'etale by completed local rings and injective on complex
+points, hence an open immersion.
+\end{proof}
+
+For example, with one node and smooth tail the curve is irreducible
+by the cut bound. Its normalization $D$ has genus three and is
+nonhyperelliptic. Otherwise the degree-three ruling and degree-two
+map would give a birational map by coprimality onto a curve of
+bidegree $(2,3)$ of arithmetic genus two. If $p,q$ are the branches
+over the node, the rank-one datum is
+\[
+                   (E\times\Jac(D),\ (0,\pm[p-q])) .
+\]
+Indeed the gluing scalar identifies the two fibers and the ratio
+of the Poincar\'e restrictions gives the extension up to sign.
+Compare \cite[\S4.1.12, (4.1.59)--(4.1.60)]{H1}.
+Polarized decomposition and Torelli recover $E,D$. Equality of
+two differences makes the cross-sums linearly equivalent, hence equal
+as divisors by nonhyperellipticity. Thus one recovers the unordered
+pair and glues $C$. At infinity the rank is two. For several nodes
+the inverse uses the full toroidal point.
+
+\begin{proposition}[Stack refinement]\label{prop:one-stack}
+With the rigidified nodal comparison of Section~\ref{sec:nodal},
+the stack weighted blowup with weights $(4,6)$ maps by open immersion
+to the schematic closure of smooth cubic periods in the second
+Voronoi stack rigidified by the central sign.
+\end{proposition}
+
+\begin{proof}
+Use the presentation
+\[
+ A=t^4 a,\quad B=t^6 c,\quad (a,c)\ne(0,0),\qquad
+ (t,a,c)\sim(\lambda^{-1}t,\lambda^4a,\lambda^6c).
+\]
+The extended weighted Rees algebra for the doubled filtration,
+with the whole ring in negative degrees, is generated locally by
+$t,A/t^4,B/t^6$. Removing the common zero locus of the positive
+degrees and taking the grading quotient gives this smooth stack.
+It is the square root along the exceptional divisor of the separated
+$(2,3)$ stack modification, with radial coordinate $t^2$ downstairs.
+Its coarse space is $W$ by the even Veronese. Fixing a nonzero
+direction coordinate leaves a finite quotient including the original
+slice action.
+
+Lift $S$ by $t=b$, $a=A/b^4$, $c=B/b^6$ and take a local atlas
+at the image. The eight curve directions are identified on $b=0$.
+There the leading multipliers $\alpha,\beta$ can be absorbed by a
+scaling with $\lambda^2=\beta/\alpha$. The pair in
+\eqref{eq:one-depressed} recovers the marked elliptic period locally
+by integrating the Weierstrass differential over the continued
+central basis and taking the ratio. This gives a holomorphic left
+inverse even at $j=0,1728$. At infinity the discriminant has simple
+zero. The transverse atlas coordinate is a unit times $b$, so the
+map of smooth tenfold germs is invertible.
+
+Both finite chart groups act effectively. Indeed a dense open of
+smooth cubics has trivial stabilizer. For the Fermat cubic its
+Hessian divisor forces automorphisms to be monomial. They act
+faithfully on the slice of square-free cubic monomials, since a
+permutation fixing every triple is trivial and comparison of triples
+forces a diagonal element acting trivially to be scalar. Thus a
+finite slice has a dense free open, and trivial stabilizer is open
+by finite unramified inertia. On this open the rigidified period
+stabilizer is trivial by Section~\ref{sec:nodal}. Now the coarse
+isomorphism identifies the orbit relations. For each element on
+one side, the equality loci with elements on the other cover the
+irreducible germ, so one equality holds identically. Effectivity
+identifies the groups and their actions.
+
+Apply the finite graph argument of Section~\ref{sec:nodal} over
+the common coarse open, starting on the smooth free locus. In each
+pair of atlases the relative normalization in the finite graph is
+the disjoint union of the graphs of the identified action by
+uniqueness of normal finite extension. Thus both stack projections
+are isomorphisms. Agreement with the smooth morphism extends over
+stabilizers by the finite diagonal and normality.
+\end{proof}
+
+For a smooth core with $\Aut C=1$ and $j(E)\ne0,1728$ the remaining
+sign sends $b$ to $-b$. The coarse radial parameter is $b^2$.
+For comparison with the Weyl cover and root construction see
+\cite[Example~4.1 and \S7, (7.3)]{W1}. On the $A_2$ cover the two
+invariants have degrees two and three in a radial parameter, hence
+four and six in its square root. The weights alone do not determine
+inertia.
+
+\subsection{The graph over the cusp}\label{subsec:one-graph}
+
+\begin{corollary}\label{cor:one-graph}
+Let $Z$ be the reduced closure of the smooth graph in the product of
+the projective GIT quotient and $Y$, and $U$ the image of $W$.
+The preimages of $M$ and $U$ in $Z$ coincide and are isomorphic to
+$W$. Over a cuspidal cubic with trivial projective stabilizer the
+coarse scheme fiber is
+\[
+ \Spec_{\Pj^1}\bigl(\mathcal O_{\Pj^1}\oplus
+                      \mathcal O_{\Pj^1}(-1)\bigr)
+\]
+with square-zero second summand.
+\end{corollary}
+
+\begin{proof}
+Keeping the whole exceptional line makes $W\to M$ proper.
+The paired map to $M\times Y$ is proper by separatedness and an
+immersion by projection to $U$. Its image is the reduced graph over
+$M$ by density. Over $U$ the inverse followed by blowdown gives a
+closed graph, again the required closure. Every stable tail occurs
+by density of smooth cubics.
+
+Freeze the eight tangential coordinates in a slice with trivial
+stabilizer. Write $A=r^2a$, $B=r^3c$. On $a=1$ take invariants
+under $(r,c)\mapsto(-r,-c)$ before setting $A=B=0$. This leaves
+$\C[c^2,rc]/((rc)^2)$. On $c=1$ the order-three group acts by
+simultaneous scalar multiplication on $(r,a)$. Of its generators
+$r^3,r^2a,ra^2,a^3$ the first two are $B,A$, leaving
+$\C[a^3,ra^2]/((ra^2)^2)$. With $z=c^2$ in the first chart the
+second base coordinate is $z^{-1}$ and the second nilpotent generator
+is $z^{-1}$ times the first. These transitions give the splitting
+and the line bundle claimed.
+\end{proof}
+
+The graph is thus normal over this open before any normalization.
+The fiber calculation leaves open the case of a nontrivial cubic
+stabilizer, where one must also take the quotient on the base.
