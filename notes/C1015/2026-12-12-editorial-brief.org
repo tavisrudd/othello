@@ -1,0 +1,109 @@
+#+title: Proposed brief · Reconstructing a conic from two punctured cubes
+#+date: 2026-12-12
+
+* Decision requested
+
+Proposed standalone =punctured-conic-reconstruction=, Tavis Rudd,
+short working notes for finite geometers. No manuscript or baseline PDF.
+Author decision pending on audience, alias and one new DOI. Source freeze
+for the main argument 94091261f. Secondary erasure result e40180789.
+See [[file:2026-12-12-punctured-cubes.org][the proof]] and [[file:2026-12-12-erased-labels.org][the erasure argument]].
+Keep the retired order-ten priority proposal separate.
+
+* Identity
+
+How many secant incidences force an arc to come from a finite subfield?
+Give a drawing with seven points indexed by the nonzero binary triples.
+One corner is missing. Three directions still determine all its cube
+lifts. Now permute the labels by inversion and try to do this again.
+The price of succeeding twice is that the entire field is visible.
+
+Lead with the q−1 point theorem for q=2^d ≥ 8 over an arbitrary field.
+Prescribe 2d+1 blocks using just 4q−5−2d pair occurrences (21 for q=8).
+The set may have three missing hyperoval points, including both poles
+of the two charts. The conclusion gives the labelled model, existence
+exactly over fields containing F_q, and d projective classes. Explicitly
+exclude relabelling and semilinear equivalence. A single schedule cannot
+substitute for the two charts.
+
+1. Two parents determine each corner. Use only the two extremal edges.
+2. The extra diagonal on the damaged square forces characteristic two.
+3. Comparing reciprocal Frobenius powers rules out coinciding origins,
+   even though neither was supplied. This is the hardest step.
+4. Consecutive powers survive and give the standard quadratic embedding.
+5. The two centre lines supply the missing frame and descent. Deduce the
+   two one-deletion bounds and unique completion with full incidences.
+6. As a separate closing theorem allow arbitrary survivors of size ≥7q/8,
+   with tests chosen after erasure. Distinguish the number of chords from
+   the number of blocks. A gap in character support recovers the equations.
+
+* Audience and calibration
+
+Primary reader: finite geometers studying arcs, embeddings and rigidity
+in Desarguesian planes. A short specialist article in the class of
+/Designs, Codes and Cryptography/ or /Finite Fields and Their Applications/
+is a plausible fit. No submission decision. Assume projective frames,
+finite fields and elementary linear algebra. Give a combinatorial reader
+one explicit drawing of how a matching translates into a concurrence.
+Distinguish the ambient field K from the label field throughout.
+
+Calibration is provisional. The first two readings below are inherited
+from the dated comparison records with the indicated locators.
+
+- [[https://doi.org/10.1007/s00022-024-00720-x][Biondi–Durante–Penttila, Harmonic ovals]], §4 Lemma 4.5 and Theorem 4.15.
+  The finite two-tangent criterion starts with symmetries of an oval.
+  State exactly which ambient symmetries the problem does *not* supply.
+- [[https://doi.org/10.1016/j.ffa.2021.101875][Nagy, Embeddings of Ree unitals in a projective plane over a field]],
+  Theorem 1(i)–(ii), §2. Spell out equivalence before counting labelled
+  realizations. State the restriction on added incidences explicitly.
+- [[https://doi.org/10.1016/j.jcta.2018.06.006][Korchmáros–Pace–Sonnino, One-factorisations of complete graphs arising
+  from ovals in finite planes]], abstract and Theorem 5.5. Their input
+  is an oval in a finite plane. Present the reverse realization question
+  before introducing graph notation.
+
+Keep the root argument, the d=3 boundary, the quotient by a common
+origin, and descent in the main proof. Move deletion details and
+erasure recovery after it. Leave out the Hamilton census, computational
+and Lean history, and algorithmic side work. The guide should show the
+two-parent construction, the midpoint contradiction and the two runs
+of binary exponents, labelling which implications are only illustrated.
+
+* Editorial checks
+
+- [X] Owner, baseline, candidate alias, source locators and status above.
+- [X] Primary and adjacent readers, conventions, theorem and proof spine.
+- [X] Three positioning examples with section locators, provisional until
+  citation checks on the assembled text.
+- [X] Proof placement, protected material, exclusions and open questions.
+- [ ] Author approval of the new scope and DOI before assembly.
+- [ ] Apply [[file:../editorial/checklist.md][the full checklist]] at assembly including literature ledger,
+  evidence checks, fresh journal-style cold read, approval of changes,
+  release validation and the author's publication decision.
+
+The first independent referee on f244f1179 recommended minor revision.
+The scope and exposition fixes are in 94091261f. See the review section
+of the proof note. A research-note check does not cover a future paper.
+No absolute priority statement. Preserve the [[file:2026-12-12-two-charts-comparison.md][direct]] and
+[[file:2026-12-12-two-charts-geometry-audit.md][geometric]] comparison limits, especially the 1981 access gap.
+
+* Bounded positioning addendum
+
+This pass read zero external papers in full. The 2018 Korchmáros–Pace–
+Sonnino paper was read in part (published PDF, abstract and Theorem 5.5,
+cache =10.1016/j.jcta.2018.06.006=, SHA-256
+=30399d2ed0aee41d37cac7c184a7f512aabc4919ddd49dfb917d2b8bf947e401=).
+The other two calibration sources were secondary only this pass via
+the geometric comparison, which records its own partial depths and pins.
+Web search 12 December, first three indexed titles per query, 15 positions
+including duplicates, looking for direct realization from two sets of
+prescribed chord matchings with deleted vertices. These searches orient
+future work only. They cannot establish absence or originality. No
+structured citation closure, MathSciNet or zbMATH in this pass.
+
+#+begin_example
+"hyperoval" "embedding" partial "one-factorization" arc secants arbitrary field conic rigidity Korchmaros
+"conic" arc "one-factorizations" projective plane inverse additive matching secants rigid realization arbitrary fields
+"translation arcs" "two" additive arcs secants hyperoval direction subfield conic characteristic 2 incomplete
+linearized polynomials reciprocal functions finite fields additive map inverse Gold Frobenius inversion characterization ars
+"hyperoval" "punctured" conic embeddings involutions regular hyperovals finite projective plane deleted points reconstruct secants
+#+end_example
