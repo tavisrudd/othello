@@ -39,6 +39,8 @@ Packet A has a returned review. The three release edits and the remaining checks
 
 ## Public baseline and holds
 
+For older reserves see `2026-12-12-older-results-review.md`. C1015 and C880 have the shortest paths to a focused mathematical disclosure if the first batch stalls.
+
 Zenodo versions API checked 12 December 2026. The latest versions seen were [sunset-order v0.2.0](https://zenodo.org/records/25130889), [skewness-distribution v0.8.0](https://zenodo.org/records/25127697), [cubic-theta-notes v0.1.1](https://zenodo.org/records/25114287) and [skewness-k3 v0.1.1](https://zenodo.org/records/25115764). Reuse them as public references. Do not spend the remaining quota redepositing existing results.
 
 - **Hold for Ergodis C1669.** C1449–54 and the private weighted, inference, conditioning and digit material stay coordinated with a usable software release. Target the phasor prefix, adjoint and inverse demo first. C1668 is a separate pilot. No blanket authorization to release algorithms.
