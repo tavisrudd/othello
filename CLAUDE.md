@@ -208,6 +208,13 @@ other operation that writes under `~/src/math-papers/` or `~/src/lean/`, read
 `notes/export-and-mirror-conventions.md` completely. This is a routed read, not startup
 context.
 
+## Private ChatGPT work packets
+
+Put the full prompt and all instructions in `00-START-HERE.md` at the root of every
+ChatGPT work ZIP. Make the ZIP usable on its own, with the inputs, reading order,
+scope, source revision, privacy rules and requested output. Keep cold review and
+directed research in separate packets. Leave uploading to Tavis.
+
 ## Literature cache: load on demand
 
 Before re-fetching a paper for a literature task, read `/tmp/persistent/tavis/lit-search/README.md`
