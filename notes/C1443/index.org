@@ -1,0 +1,74 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1443
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-11: import classical theorems at least as stepping stones, starting with the pilot, if they are missing from the Lean ecosystem (checked: missing)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 45e3406e-744b-4514-8f8b-1942e90a1c6a
+:ID: org:01a267e8-6da1-7799-9591-84b0637d208e
+:ADDED: [2026-12-11 Fri 18:40]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-11 Fri 18:40]
+  Note: pilot first per Tavis 2026-12-11; ecosystem check done
+  Agent: opus-5.5-medium
+  Session-ID: 45e3406e-744b-4514-8f8b-1942e90a1c6a
+:END:
+#+title: C1443 — icosahedral-cubic-pencil Lean stepping stones: classical theorems as named conditional hypotheses (pilot thm:klein exactness from Matsumura-Monsky + Adler)
+#+date: 2026-12-11
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a267e8-6da1-7799-9591-84af7e3b0da6
+:ADDED: [2026-12-11 Fri 18:40]
+:END:
+
+C1436 (strict Option 1 milestone for papers/icosahedral-cubic-pencil) leaves the geometric half of
+the paper's spine out of reach of the series standard. Tavis 2026-12-11: import solid classical
+theorems "at least as stepping stones", starting with a pilot, provided they are missing from the
+Lean ecosystem. Check done: [[file:2026-12-11-lean-ecosystem-check.md][2026-12-11-lean-ecosystem-check.md]] (all candidates missing).
+
+Mechanism (proposed 2026-12-11, approved in the same exchange):
+1. Each classical input is a =structure= in a =Hypotheses/= module of the paper package, docstring
+   citing the exact source theorem (verified against the literature cache). Terminals take it as an
+   explicit argument. No =axiom= declaration anywhere.
+2. New claim-map coverage status =conditional= (between fragment and complete) listing the
+   hypotheses used; never counted as complete. Discharging a hypothesis = proving a theorem with the
+   same statement; downstream rows flip without rewrite.
+3. Debt ledger: per hypothesis a discharge route, cost, and class (dischargeable / out of reach in
+   current Mathlib).
+4. Statement fidelity: a cold reader checks each hypothesis statement against its source before
+   any conditional row counts.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a267e8-6da1-7799-9591-84ae51050930
+:ADDED: [2026-12-11 Fri 18:40]
+:END:
+
+- Allowed paths: =notes/C1443/=; =papers/icosahedral-cubic-pencil/lean/= (new =Hypotheses/=
+  module, pilot modules, =verification/check_formal_artifact.py= and =claims.json= for the
+  =conditional= status) per lean/AGENTS.md; one build owner at a time, shared with C1436.
+- Acceptance (pilot): the =thm:klein= exactness statement kernel-checked from named Matsumura–Monsky
+  and Adler hypothesis structures; checker accepts =conditional= rows and reports them separately;
+  axiom audit unchanged (propext, Classical.choice, Quot.sound); debt ledger rows for both
+  hypotheses; cold fidelity read of the two hypothesis statements against their sources.
+
+* TODO icosahedral-cubic-pencil Lean stepping stones: classical theorems as named conditional hypotheses (pilot thm:klein exactness from Matsumura-Monsky + Adler)
+:PROPERTIES:
+:ID: org:01a267e8-6da1-7799-9591-84adc2626f4f
+:ADDED: [2026-12-11 Fri 18:40]
+:END:
+
+1. Read the manuscript's =thm:klein= statement and proof; fix exactly which exactness claims the
+   hypotheses must carry (Aut(Klein) = PSL_2(F_11); automorphisms linear; the two A_5 classes and
+   "a subgroup determines the member up to t -> -t" are finite/Schur and stay strict).
+2. Fetch or locate Matsumura–Monsky and Adler 1978 in the literature cache; draft the two hypothesis
+   structures in the narrowest form the deduction uses; show Tavis the statements before building.
+3. Checker + claims.json =conditional= status; then the pilot terminal and its row.
+4. Debt ledger; cold fidelity read; commit.
+Stop: pilot accepted, or a statement-fidelity problem that needs Tavis.
+Order: before C1436 sub-step B (Tavis 2026-12-11).
