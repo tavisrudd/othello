@@ -42,6 +42,8 @@ The [[file:2026-12-11-c1439-partitions.md][partition certificate]] upgrades the 
 
 Private [[file:../main/editorial-briefs/cubic-theta-notes.md][cubic-theta-notes editorial brief and review gate]] · [[file:../editorial/checklist.md][required checklist]]. The proposed journal framing does not change the working-notes scope.
 
+[[file:2026-12-12-visual-guide.md][cubic-theta-notes visual companion · eight plates, editorial checks and local export]]
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a26732-c8bb-7319-b365-f686e1a259fc
