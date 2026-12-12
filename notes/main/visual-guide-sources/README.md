@@ -16,3 +16,14 @@ To revise an existing guide, edit the private sources, run the same command
 with `update`, then run `check` and inspect the rendered pages. The update
 copies only the existing public output names. For a page-count change,
 adjust the output inventory and the corresponding README sequence together.
+
+For a read-only check of the printed argument labels, run
+`uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py`
+from the repository root. Append one or more PDF paths to limit the check.
+The report counts headed panels, not caption labels. It checks for a label
+on each page and looks for the seven approved labels beside STIX headings
+on the two- and four-column grids. It flags unexpected sizes, ink, baselines,
+gaps and right edges. Custom layouts need a visual review. PDF geometry
+alone cannot establish whether a deduction is sound, a caption is needed
+or a drawing is only an illustration. Use the meaning and signoff checks
+in `notes/visual-proof-design.md`.

@@ -208,6 +208,11 @@ interactive versions. Read the two columns independently.
   unaided. Downgrade the label or complete the argument if they need
   an unseen lemma. Recheck long headings, collisions and grayscale.
 
+For a quick typography check from the repository root, run
+`uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py`.
+Append PDF paths to inspect individual companions. Review the rendered
+page whenever a custom layout falls outside the standard grid.
+
 ## White Atlas · print layout
 
 Use a white A4 landscape sheet, 297 × 210 mm. Margins are 15 mm left,
@@ -265,8 +270,9 @@ invented series numbers. Preserve the manuscript's status and attribution.
 
 ### Interior plate
 
-1. Set `VISUAL PROOF / 01 / SUBJECT` at upper left. Use two digits for
-   the plate in the header. Start at 01 after the cover.
+1. Set `VISUAL PROOF / 01 / SUBJECT` or `VISUAL GUIDE / 01 / SUBJECT`
+   at upper left to match the scope promised on the cover. Use two digits
+   for the plate in the header. Start at 01 after the cover.
 2. Leave about 8 pt to the heading, 4 pt to the orienting sentence,
    11 pt to the rule and 13 pt to the panels.
 3. Top-align two panels of 48.3% live width each, about 129 mm, leaving
