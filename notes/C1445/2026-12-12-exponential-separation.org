@@ -1,0 +1,172 @@
+#+title: C1445 · Recovering exponentially rare sample peaks from graph moments
+#+date: 2026-12-12
+
+Private proof candidate. Inputs are §§1–2 of [[file:2026-12-12-flajolet-packet-triage.md][the moment note]] at de79ae88a.
+The graph estimates below spell out the uniform margins checked independently
+by Sol and Terra. The polynomial transfer is new in this note and needs its
+own referee check. No external works used in this deduction.
+
+* Statement
+
+For n iid standard normals take ordinary sample skewness G with divisor n.
+Put Y=√n G² and bias the sample by Y^m / E Y^m. Write c=m/√n,
+F_c(u)=u log(18 c² u)−2u−(1−u)log(1−u), with endpoint limits.
+Let t=t_+(c)>1/2 solve 18 c² t(1−t)=1 and let c_* be the coexistence
+value F_{c_*}(t_*)=0. Write
+  a(c)=12c,   b(c)=12c/(1−t),   a=a(c_*),   b=b(c_*).
+
+Fix any threshold a<D<b. In a sufficiently small *fixed* neighborhood
+of c_*, the following hold uniformly in positive integer m as n grows.
+
+1. Under the tilted sample law, the probability of Y>D and under the
+   flow-weighted pairing law the probability of a component with more
+   than K=floor(δm) vertex pairs differ by O(exp(−κm)) for some κ>0.
+   The error is exponentially small *relative to either side probability*,
+   after shrinking the neighborhood. Fix a sufficiently small δ first.
+   There is no presumed coupling of the two laws.
+2. With r=n exp(−1+15c²((1−t)²−1)+mF_c(t))/√(2t−1), the probabilities
+   of Y>D and Y≤D are respectively r/(1+r) and 1/(1+r), each with
+   relative error O(m^(−1/2)), even when one is exponentially small.
+3. Along c→c₀ in this neighborhood, conditionally on Y≤D,
+   √m log(Y/a(c)) converges to N(0,1). Conditionally on Y>D,
+   √m log(Y/b(c)) converges to N(0,1+2t_+(c₀)/(2t_+(c₀)−1)).
+   The same holds for ratio minus one. These are weak limits.
+
+* Graph estimates and cutoff
+
+Use b_j=E[(R³G)^{2j}]/(2j)!, R² the independent residual chi-square
+with n−1 degrees of freedom, b_1=3(n−1)(n−2). Write c_j for the
+coefficient of z^j in log Σ b_i z^i. The moment note proves positivity
+by counting nowhere-zero flows, and defines d_j=(6j−1)!!/(2j)!.
+For each fixed n put
+  R_l=l! b_l/b_1^l=Σ_{s≤l} (l)_{s} A_s,
+  A_s=[z^s] exp(Σ_{j≥2} c_j z^j/b_1^j).
+Here (l)_s is falling. The size s counts vertex pairs outside two-vertex
+components. Write S_l,L_l,M_l for the exact parts of R_l with zero, one,
+or at least two components above floor(δl).
+
+For l near c_*√n put x=l/√n, v=t_+(x). Uniformly,
+  S_l=exp(15x²)(1+O(l^−1)),
+  L_l=n exp(−1+15x²(1−v)²+lF_x(v))/√(2v−1) · (1+O(l^−1/2)).
+The following provide quantitative details for the proof in the moment note.
+
+- For j>δl the connected coefficient divided by n^{j+1}d_j is
+  e^−1+O(1/j+j/n). In the loop factorial moments at order p the
+  factors are 3(N−i)/(3N−2i−1), 0≤i<p, N=2j. The first factor is
+  1+O(1/N) and the others at most one. Telescoping bounds the deviation
+  by O((1+p²)/N), also for p>N with moment zero. Sum inclusion-exclusion
+  against 1/p!. The remaining cuts cost O(1/j) by the cut estimate in
+  the moment note and forbidden flow labels cost at most 3j/n.
+- For small blocks use the note's geometric majorants with δ sufficiently
+  small so they still work with the factor exp(τj) for some fixed τ>0.
+  Thus in the small-block part on any p≤l pairs, weighting by exp(τs)
+  costs O(1) uniformly, since the j=2 term is bounded and j≥3 sum to
+  O(1/l). At τ=0 the j=2 sum is exp(15p²/n)+O(1/l), using
+  0≤p^{2i}−(p)_{2i}≤binom(2i,2)p^{2i−1} for p≥1 and summing with
+  (c_2/b_1²)^i/i!, where c_2/b_1²=15/n+O(n^−2). The p=0 case is exact.
+- With u=j/l near v and y=(j−lv)/√l the single-large-block summand is
+  n exp(−1+15x²(1−u)²+lF_x(u))/√(2π l u(1−u)) · (1+O(1/l)).
+  After factoring out exp(lF_x(v)), the error replacing the exponential
+  by its Gaussian is bounded by C |y|³ exp(−γ y²)/√l on a small fixed
+  interval about v, by Taylor's theorem and uniform concavity. The
+  prefactor varies relatively by O(|y|/√l). A Gaussian Riemann sum has
+  O(1/√l) error by integrating the absolute derivative. Off that interval
+  the loss is exponential relative to L_l, even for negative F_x(v).
+  Indeed v is the unique maximum on [δ,1] near coexistence, with a
+  uniform gap off any fixed neighborhood. Endpoint costs are polynomial.
+- With two or more large fractions u_i of total u, Stirling gives a
+  polynomial times exp(l(F_x(u)−u log u+Σ u_i log u_i)). There are at
+  most 1/δ parts and only polynomially many profiles. Merging two costs
+  at least η=2δ log 2 in rate, by monotonicity in both masses.
+  As u≥δ, this gives M_l≤exp(lF_x(v)−ηl/2) for large l. Shrink the
+  x-neighborhood to have |F_x(v)|<η/4. Thus M_l is exponentially small
+  relative to both S_l and L_l.
+
+* Keep the graph rows fixed while shifting the moment
+
+Fix a small h>0, with disjoint intervals I_0=[0,h], I_1=[t_*−h,t_*+h]
+bounded away from 1. Use fixed rows s/m in these intervals even at moment
+l=m+k. For 0≤k≤αm, α sufficiently small, the contribution of each row
+group to R_l equals S_l or L_l respectively, up to O(e^−γm R_l) for a
+γ>0. This follows directly from the last three estimates. For S_l the
+exponential weight controls s>hm. For L_l discard |j/l−v|>h/8 and
+small-block mass >hl/8, and take |v−t_*|<h/8 and α<h/8. The remaining
+rows are inside I_1. This also controls all rows s>m. Here and below
+one can first choose a fixed upper bound for α, then reduce it with
+the same γ. In particular omitted rows have exponential total loss.
+
+Set H(l)=n^{l/2}(2l)! b_1^l/(l! D_{n,l}), where
+D_{n,l}=2^{3l} Γ((n−1)/2+3l)/Γ((n−1)/2). Then E Y^l = H(l)R_l.
+For g=0,1 define a linear functional T_g on powers y^k by
+  T_g(y^k)= Σ_{s/m in I_g} w_s f_s(k),
+  w_s=(m)_s A_s/R_m,
+  f_s(z)=H(m+z)(m+z)_s / (H(m)(m)_s).
+By gamma interpolation these functions are analytic for |z|≤ρ₀m for a
+fixed ρ₀>0. The true tilted expectation differs from T_0+T_1 on powers
+through degree αm by O(e^−γm C^k) with C independent of α small.
+Indeed the omitted rows cost the bound above times E_m Y^k, and
+H(l+1)/H(l) is bounded. The graph estimates bound R_{l+1}/R_l by
+a constant since the rate lF_x(v) has bounded derivative. No positivity
+of T_g on nonnegative polynomials is assumed.
+
+* Two exponential tests
+
+Let p_0=a, p_1=b. For each g and s in its rows write
+  f_s(z)=p_g^z exp(B_s(z)),   B_s(0)=0.
+On |z|≤ρm≤ρ₀m,
+  |B_s(z)| ≤ C₀ ((h+|c−c_*|+1/m)|z|+|z|²/m).
+Indeed the first log derivative at zero is log(12c/(1−s/m))+O(1/m)
+by the factorial ratios, or by gamma duplication and Stirling. The
+second derivative is O(1/m) on the complex disc by the trigamma series
+and the sum of inverse squares for the s falling factors. Constants can
+be taken independent of small h since t_*<1.
+
+For any prescribed L>0 choose h and the c-neighborhood sufficiently
+small. Then for all large m and an even r₀ proportional to m with a
+sufficiently small constant of proportionality,
+  |T_g((y−p_g)^j)| ≤ exp(−Lr₀),     r₀≤j≤2r₀.
+Indeed the summand without w_s is p_g^j times the jth forward difference
+of exp(B_s) at zero. Integrate the jth derivative over the unit j-cube.
+On circles of radius T r₀ around real points in [0,2r₀], Cauchy bounds
+the derivative by j! (T r₀)^−j exp(r₀) if
+  C₀ ((h+|c−c_*|+1/m)(T+2)+(T+2)² r₀/m) ≤ 1.
+Take T large first, h and the neighborhood small next, then r₀/m
+sufficiently small. Use j!≤(2r₀)^j and Σ w_s≤1.
+
+Put z=(y−a)/(b−a), θ=(D−a)/(b−a) and
+  P(z)=∫₀^z [u(1−u)]^{r₀−1}du / Beta(r₀,r₀),
+  W(z)=[z(1−z)]^{r₀}.
+For real z, |1_{z>θ}−P(z)|≤C₁^{r₀} W(z). On z≤θ integrate from 0
+and use |1−z|≥1−θ, and on z>θ integrate from 1 using z≥θ.
+The inverse beta constant grows at most exponentially. W is nonnegative.
+After the affine substitution, W vanishes to order r₀ at both p_g.
+P vanishes to this order at a and P−1 at b. In the ordinary power basis
+and either translated basis their coefficient norms are at most C₂^{r₀}
+by binomial expansion. All constants here depend only on a,b,D.
+
+Choose L larger than log(C₁ C₂)+2. Fix h, hence the row gap γ, then make
+r₀/m small enough that 2r₀≤αm and all omitted-row errors after multiplying
+by these coefficient norms and C₁^{r₀} remain exponentially small.
+The difference bounds give E_m W exponentially small even after this
+multiplier, and E_m P=T_1(1)+O(exp(−κm)). Thus
+  Pr_m(Y>D)=T_1(1)+O(exp(−κm))=L_m/R_m+O(exp(−κm)).
+The complement matches S_m/R_m. Shrink the c-neighborhood once more
+so |F_c(t)|<κ/4 and both relative errors are exponentially small.
+This proves assertions 1 and 2 by the graph estimates.
+
+* Conditional laws
+
+For k=floor(u√m), u any fixed real, use the exact restricted moment
+ratio E[Y^{m+k} 1_side]/E[Y^m 1_side]. By the relative estimates this
+is H(m+k)/H(m) times S_{m+k}/S_m or L_{m+k}/L_m, up to 1+o(1).
+The smooth graph prefactors have ratios tending to one. The first two
+log derivatives of H at m are log(12c)+O(1/m) and 1/m+O(m^−2).
+The extra high-side phase Φ(m)=mF_c(t) has derivatives −log(1−t)
+and 2t/(m(2t−1)). Third derivatives are O(m^−2). Work in a smaller
+closed neighborhood so all shifts stay inside the estimates.
+Subtract k log a(c) or k log b(c) and obtain the claimed Gaussian log
+transforms at k/√m. For fixed u, squeeze the transform at u using
+convexity for the upper bound between adjacent lattice points. For
+the lower bound extrapolate the secant from the two preceding points
+whose spacings are 1/√m. The same Taylor estimates apply to each.
+Convergence of moment generating functions gives assertion 3.
