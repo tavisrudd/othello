@@ -2,6 +2,10 @@
 
 11 December 2026 local. Continuation of skewness-distribution §9 and §§10–11. The proof is in papers/skewness-distribution/congruences.tex. No numerical computations, external classification or new priority assertion. Every group comparison below uses the reduction of the integral strict group, since the alternating form itself vanishes modulo 2, 3 and 5.
 
+## Publication verified
+
+Released 2026-12-12 06:43:22 UTC. The concept DOI 10.5281/zenodo.25112671 now resolves to v0.4.0, 10.5281/zenodo.25114681. GitHub tag f62a6a0. The Zenodo versions endpoint returned v0.1.0 through v0.4.0. Fetched the deposited archive, verified MD5 5a9e948c96bf26b2fc61dca901273b44 and compared its entire 26-file path set and contents against the local tagged Git objects. All matched.
+
 ## Resolution of the bad primes
 
 The one-dimensional quotient the integral group fixes is the cyclic order-ten group of coinvariants. Over each prime power choose a pair of the actual vanishing cycles lifting a plane basis, namely $a,e$ away from five and $b,d$ at five. Both associated elementary parameters are units. This produces the entire plane group with zero shear, so the shear directions are exactly the radical components of the five displacements. The resulting image is the stabilizer of the quotient map. Its index is $\gcd(N,10)^2$, simultaneously at every modulus, giving congruence level 10 and index 100. In particular the index at every power of three is one. The quotient of rank two and the integral action of rank four are different.
