@@ -16,7 +16,7 @@ A loop can change the uncut Feynman integral by a closed period. Ask what change
 3. `2026-12-12-quartic-cover.md` describes the consequence for a reader who wants the geometry first. Without the requirement that the closed periods return, the shifts visit exactly four cosets modulo $K$. The permutation problem has the rational quartic model $s/a=z^2(2-z^2)$ with $a=(\sum m_i)^2$. Its normal closure has degree eight.
 4. `2026-12-12-odd-kernel.md` proves $2^{(n+1)/2}L\subseteq K$ and gives a finite test for the entire affine image for every odd $n\ge5$. The upper bound on the exponent is not claimed sharp. No test was run at seven.
 
-Dependencies are the original jump and nonsplitting proof in C1455, C1458 integral monodromy, C1459 closed congruence results and C1460 discrete finite index. In particular the passage back from local calculations uses the congruence subgroup theorem on the **closed group** via the finite action modulo $K$. No analogous theorem for the affine group is presumed.
+Use the jump and marking, C1458 integral monodromy and C1459 closed congruence results. The revised finite affine action lemma uses the congruence subgroup theorem on the **closed group** via the actions on $L/(K+mL)$. Neither a prior finite-index result for the translations nor a congruence theorem for the affine group is required. See `../main/2026-12-12-sunset-d-review.md` for the review and the layer-zero exception.
 
 ## Verification
 

@@ -2,6 +2,12 @@
 
 12 December 2026. Private. Use odd $n\ge3$, unit powers, dimension two, positive masses with all subset sums distinct. Use the integral notation of `../C1459/2026-12-12-congruence.md` §§1–2 and the identification $x\mapsto 2\pi i\int_x\eta_s$ of `../C1460/2026-12-12-discrete-translations.md`. The full closed lattice is $\Lambda$. The orbit lattice $L$ is spanned by the $v_a=V^a u$, $u=\delta$, with $V_i$ the positive turns of the squared masses, $U=\prod V_i$ the positive turn in $1/s$. Write $T_v x=x+v(v,x)$, taking inverse meridians when necessary. Use left operators and write an affine element as $(g,c)$ acting by $x\mapsto gx+c$. We seek the lattice $K$ of shifts with linear part the identity. These statements use the C1458 geometry and C1459 closed results, without any uncut family in the mass variables.
 
+**Marking.** Set $a=(\sum m_i)^2$, take $s_0=R^2>a$ on the upper bank and use residue denominator $S-s$. With the positive coarea orientation,
+\[
+ I(s)=\int_a^\infty h(t)\frac{dt}{t-s},\qquad I_+(s)-I_-(s)=2\pi i h(s).
+\]
+For the jump, subtract $h(s)$ locally and integrate the constant term on the two lips. Thus the physical direction in function coordinates is $2\pi i\int_\delta\eta_s$ with no extra factor of $s$. A positive turn of $1/s$ is clockwise in $s$. With left actions composition is $(g,c)(h,d)=(gh,c+gd)$.
+
 ## The actual generators
 
 Take the base point $s_0=R^2$ with $R>\sum m_i$. Choose the germ $I$ continued to the upper bank of the physical slit. There are lifts
