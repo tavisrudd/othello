@@ -1,0 +1,574 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Why the level is forty-eight},
+ pdfauthor={Tavis Rudd},pdflang={en},pdfsubject={Congruence Images of the Fixed-Mass Sunset Group}}
+\newcommand{\repolink}[1]{\href{https://github.com/tavisrudd/sunset-monodromy}{\mono{#1}}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{cobalt}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
+\newcommand{\sub}[1]{{\sz{16}{18}#1\par}\smallskip}
+\newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sz{23}{26}#3\par}\vspace{5pt}
+ {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
+\newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
+ {\centering\sz{13}{16}\bfseries #1\par}
+ \vspace{14pt}\repolink{VISUAL PROOF / SUNSET CONGRUENCE}\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
+\newcommand{\D}{\mathcal D}
+\tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
+ ghost/.style={ochre,dashed,thick},every node/.style={inner sep=2pt}}
+\newcommand{\startfig}{\par\vspace{10pt}\begingroup\centering}
+\newcommand{\stopfig}{\par\endgroup\vspace{10pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\point}[2]{\fill[cobalt] (#1,#2) circle (3pt);}
+\newcommand{\hole}[2]{\draw[red,line width=1pt,fill=white] (#1,#2) circle (3pt);}
+\newcommand{\sq}[2]{\draw[ochre,line width=1pt,fill=white] (#1,#2) ++(-3pt,-3pt) rectangle ++(6pt,6pt);}
+\newcommand{\refs}[1]{{\color{secondary}\sz{9.5}{11.5}#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\group}{\Gamma}
+\newcommand{\chart}{%
+ \begin{tikzpicture}[x=.49cm,y=-.49cm]
+ \foreach \i in {0,...,15}{
+   \node[secondary] at (-1.08,\i) {\sz{8.5}{10}$\i$};
+   \node[secondary] at (\i,-1.08) {\sz{8.5}{10}$\i$};
+   \foreach \j in {0,...,15}{
+    \pgfmathtruncatemacro{\dist}{
+     abs(mod(\i,2)-mod(\j,2))+
+     abs(mod(floor(\i/2),2)-mod(floor(\j/2),2))+
+     abs(mod(floor(\i/4),2)-mod(floor(\j/4),2))+
+     abs(floor(\i/8)-floor(\j/8))}
+    \ifnum\dist=0 \sq{\j}{\i}\fi
+    \ifnum\dist>2 \point{\j}{\i}\fi}}
+ \draw[secondary,thin] (-.54,-.54) rectangle (15.54,15.54);
+ \draw[secondary,dotted] (7.5,-.54)--(7.5,15.54) (-.54,7.5)--(15.54,7.5);
+ \node[anchor=west] at (16.32,1.4) {\mono{DISTANCE}};
+ \point{16.95}{3.04}\node[anchor=west] at (17.51,3.04) {one};
+ \sq{16.95}{4.52}\node[anchor=west] at (17.51,4.52) {five};
+ \node[anchor=west] at (16.32,6.67) {blanks};
+ \node[anchor=west] at (16.32,7.8) {have distance};
+ \node[anchor=west] at (16.32,8.93) {three};
+ \end{tikzpicture}}
+\begin{document}
+\color{ink}\sz{10.5}{12.6}
+\abovedisplayskip=10pt\belowdisplayskip=10pt
+\abovedisplayshortskip=8pt\belowdisplayshortskip=9pt
+\repolink{VISUAL PROOF / SUNSET CONGRUENCE}\par
+\vfill
+\begin{minipage}[c]{.44\linewidth}
+ {\sz{32}{37}Why the level\\is forty-eight\par}
+ \vspace{15pt}
+ {\sz{15}{19}A visual guide to the proof\par}
+ \vspace{28pt}
+ {\sz{13}{16}Congruence Images of the\\Fixed-Mass Sunset Group\par}
+ \vspace{10pt}
+ \mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\linewidth}
+ \centering\chart
+ \par\vspace{14pt}\raggedright
+ \captionline{The exact pairing graph for five edges after dividing by
+ two and reducing modulo two. Row $i$ is the four-bit expansion of $i$
+ extended to even parity by a fifth bit. Column $j$ is the bitwise
+ complement of row $j$. Every mark is a nonzero pairing. Each row
+ meets six columns.}
+\end{minipage}
+\vfill\ruleline\vspace{10pt}
+\repolink{VISUAL PROOF / SUNSET CONGRUENCE}\hfill\mono{SEVEN PLATES}
+
+\plate{1}{THE QUESTION}{How much information decides membership?}
+{Fix five positive masses with all subset sums distinct. Varying momentum squared around loops transports the cycles of the sunset hypersurface.}
+\begin{panel}
+\sub{Two lattices of cycles}
+In two spacetime dimensions the resolved compact fibre here is
+a complex threefold. Its middle homology $\Lambda$ modulo torsion has rank
+twelve, with a unimodular alternating intersection form.
+A sphere shrinks at the first threshold met from infinity.
+Winding the mass coordinates gives translates of that sphere.
+Their integer span $L$ has full rank.
+\startfig
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node at (0,0) {$L$};
+ \draw[flow] (.52,0)--(4.08,0) node[above,midway] {index $192$};
+ \node at (4.62,0) {$\Lambda$};
+ \draw[flow] (5.1,0)--(8.65,0) node[above,midway] {index $192$};
+ \node at (9.3,0) {$L^\vee$};
+ \draw[secondary] (0,-.45)--(0,-.72)--(9.3,-.72)--(9.3,-.45);
+ \node at (4.65,-1.21) {$D=L^\vee/L=(\Z/2)^{10}\oplus(\Z/6)^2$};
+\end{tikzpicture}
+\stopfig
+\captionline{The arrows are inclusions. The dual consists of rational
+cycles pairing integrally with $L$. The discriminant group $D$ measures
+the full gap. These lattice facts come from the integral monodromy
+note, illustrated there on plates 4--5.}
+\medskip
+Only the primes two and three divide $|D|$. At every other prime
+the transvections generate the full local symplectic group by the
+odd-prime argument in Part I, \S4.
+\end{panel}\hfill
+\begin{panel}
+\sub{A group of transformations}
+The momentum group $\Gamma$ has finite index in $\Sp(\Lambda)$.
+A level $N$ means every integral symplectic matrix congruent to the
+identity modulo $N$ is in $\Gamma$. Equivalently, membership can
+be read from reduction modulo $N$.
+\startfig
+\begin{tikzpicture}[x=1cm,y=.93cm]
+ \node at (.5,0) {$g\in\Sp(\Lambda)$};
+ \draw[flow] (1.97,.12)--(4,1.28);
+ \draw[flow] (1.97,-.12)--(4,-1.28);
+ \node at (5.28,1.33) {modulo $3$};
+ \node at (5.28,-1.33) {modulo $16$};
+ \draw[flow] (6.57,1.28)--(8.61,.12);
+ \draw[flow] (6.57,-1.28)--(8.61,-.12);
+ \node[right] at (8.65,0) {$g\in\Gamma$?};
+ \node[secondary] at (5.28,0) {both tests};
+\end{tikzpicture}
+\stopfig
+\captionline{The result to prove. The two local conditions are
+independent. Plate 3 finds the obstruction at three. Plates 4--7
+explain why sixteen is necessary and sufficient at two.}
+\medskip
+Bass, Milnor and Serre give the bridge from the simultaneous
+congruence image to the actual finite-index group. This uses
+finite index from \emph{Integral Monodromy of the Two-Dimensional Sunset Pencil}. See Part I, \S6.
+\medskip
+
+Part I of the companion treats odd edge counts and Part II
+specializes to five edges. Local groups are closures over the
+$p$-adic integers. The equal-mass pencil lies outside this calculation.
+\end{panel}
+\takeaway{The lattice index is $192$. The least group level is $48$. The group index is a third number, computed on plate 7.}
+
+\plate{2}{THE GENERATORS}{Infinitely many windings reduce to 32 spheres}
+{Let $s$ be momentum squared, $q_i=m_i^2/s$ and $v_a$ the vanishing sphere after $a_i$ turns around each $q_i=0$ near infinity.}
+\begin{panel}
+\sub{A recurrence in one slot}
+One turn acts by $V_i$ with $(V_i-I)^2=0$ on $L$.
+While the other windings stay fixed, write $w_j$ for the sphere
+at winding $j$ in slot $i$.
+\[
+        w_{j+2}=2w_{j+1}-w_j,\qquad |(w_j,w_{j+1})|=2 .
+\]
+\startfig
+\begin{tikzpicture}[x=1.52cm,y=.88cm]
+ \draw[secondary] (-1.57,0)--(4.61,0);
+ \foreach \i in {-1,0,1,2,3,4}{
+  \node[below=5pt] at (\i,0) {$w_{\i}$};}
+ \foreach \i in {-1,2,3,4}{\sq{\i}{0}}
+ \point{0}{0}\point{1}{0}
+ \draw[flow] (0,.22)..controls (0,1.42) and (2,1.42)..(2,.22);
+ \draw[ghost,->] (1,.22)..controls (1,2.53) and (3,2.53)..(3,.22);
+ \draw[flow] (1,-.84)..controls (1,-2.14) and (-1,-2.14)..(-1,-.84);
+ \node[anchor=west] at (2.32,-1.24) {reverse step};
+ \draw[secondary] (2.22,-1.24)--(1.22,-1.24);
+\end{tikzpicture}
+\stopfig
+\captionline{Starting with the two filled points, each step gives
+the next transvection by conjugation. A transvection in $w_{j+1}$
+or its inverse sends $w_j$ to $-w_{j+2}$, and changing the sign of a
+direction leaves its transvection unchanged.}
+\medskip
+Doing this in each of the five slots leaves only binary strings
+$a\in\{0,1\}^5$. The 32 vectors span rank twelve and have twenty independent integral
+relations. Their transvections $T_v(x)=x+v(v^tJx)$ generate $E$,
+where $J$ is the matrix of the intersection pairing on $L$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Which of these loops are allowed?}
+The mass turns are auxiliary. Moving the punctures of the momentum
+line carries one local transvection to its conjugate in the same
+fixed-mass group. Conversely, Goto's generators for the full
+parameter complement allow every loop to be written using the
+mass turns and one threshold meridian.
+\startfig
+\begin{tikzpicture}[x=1.08cm,y=.84cm]
+ \node at (4.6,3.54) {any momentum loop};
+ \draw[flow] (4.6,3.07)--(4.6,2.18);
+ \node at (4.6,1.81) {conjugated meridians and residual windings};
+ \draw[flow] (3.08,1.4)--(1.5,.31);
+ \draw[flow] (6.12,1.4)--(7.69,.31);
+ \node at (1.5,-.04) {$E$};
+ \node at (7.69,-.04) {$U^k$};
+ \node[secondary] at (1.5,-.84) {binary generators};
+ \node[secondary] at (7.69,-.84) {same turn in every slot};
+\end{tikzpicture}
+\stopfig
+The residual windings must all agree since each coordinate is a
+constant times $1/s$. Thus $U=V_1\cdots V_5$ is the remaining
+generator and $\Gamma=E\langle U\rangle$. It permutes the full
+set of sphere directions and normalizes $E$.
+\medskip
+
+Powers of the transvections and of $U$ can be approximated
+independently at different primes by the Chinese remainder theorem.
+The unipotent $U$ has prime-power order modulo each prime power.
+\end{panel}
+\takeaway{We can calculate the local groups separately, first for $E$, then with the diagonal turn $U$ restored.}
+
+\plate{3}{THE PRIME THREE}{The group fixes a vector, including its sign}
+{Here $\Lambda_3$ and $L_3$ denote the two lattices over the 3-adic integers. The index of $L_3$ in $\Lambda_3$ is three.}
+\begin{panel}
+\sub{A line in a two-dimensional quotient}
+Choose a symplectic basis in which $L_3$ replaces one vector $f$
+by $3f$ and keeps its partner $e$ and the other ten vectors.
+Modulo three the resulting hyperplane is perpendicular to $e$.
+The local discriminant plane $D_3=L_3^\vee/L_3$ has basis
+$e/3,f$ modulo $L_3$.
+\startfig
+\begin{tikzpicture}[scale=1.39]
+ \draw[secondary,->] (-1.54,0)--(1.62,0) node[right] {$e/3$};
+ \draw[secondary,->] (0,-1.5)--(0,1.63) node[above] {$f$};
+ \draw[cobalt,line width=1.1pt] (0,-1)--(0,1);
+ \foreach \i in {-1,1}{\foreach \j in {-1,0,1}{\sq{\i}{\j}}}
+ \foreach \j in {-1,0,1}{\point{0}{\j}}
+ \draw[flow] (1.11,.08)..controls(1.55,.21) and (1.55,.8)..(1.11,.94);
+ \node[anchor=west] at (2.17,1.05) {$e/3\mapsto e/3+f$};
+ \node[anchor=west] at (2.17,.36) {$f\mapsto f$};
+ \node[anchor=west] at (2.17,-.52) {order three};
+\end{tikzpicture}
+\stopfig
+\captionline{All nine classes, plotted with coordinates $-1,0,1$.
+The solid line is $\Lambda_3/L_3$. The arrow depicts one generator
+of the nontrivial unipotent group fixing that line pointwise.}
+\medskip
+Every sphere transvection acts trivially here. Part I, \S4
+proves the converse after closure. The local group generated by
+the transvections fills the kernel on $D_3$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Detect the action of $U$}
+In the squarefree ring for the sphere translates, $U-I$ multiplies
+by $v=\sum_i z_i$ in the triangular ring coordinates. The two factors of order three in the
+discriminant occur in degrees three and four.
+\startfig
+\begin{tikzpicture}[x=1.01cm,y=.91cm]
+ \foreach \i/\s in {3/123,2/124,1/134,0/234}{
+  \node at (0,\i) {$\s$};
+  \draw[flow] (.6,\i)--(3.43,1.5);}
+ \node at (4.18,1.5) {$1234$};
+ \node at (4.18,.73) {value $4$};
+ \draw[secondary] (5.62,-.1)--(5.62,3.1);
+ \foreach \j/\s in {0/1234,1/1235,2/1245,3/1345,4/2345}{
+  \node at (6.86,.83*\j-.16) {$\s$};
+  \node at (8.66,.83*\j-.16) {$4$};}
+ \node at (7.78,-1.05) {sum $20$};
+\end{tikzpicture}
+\stopfig
+\captionline{Each triple has coefficient one. Each quadruple
+contains four triples, hence gets coefficient four. The sum
+is $20\equiv2\pmod3$.}
+\medskip
+The all-ones triple vector belongs to the saturated image since
+it equals $v^3/6$. Each column of multiplication by $v^2$ from pairs
+to quadruples sums to six. Thus coordinate sum modulo three
+detects a nonzero class, so $U$ gives the missing order-three action.
+\medskip
+
+An isometry scaling $e\bmod3$ by $\lambda$ scales the class
+of $f$ by $\lambda^{-1}$. Fixing that class forces $\lambda=1$.
+The resulting condition is exactly stabilization of the nonzero
+vector $e$ in twelve dimensions. There are $3^{12}-1$ such vectors.
+\end{panel}
+\takeaway{The factor at three has level $3$ and index $3^{12}-1$. Stabilizing only the line would miss a factor of two.}
+
+
+\plate{4}{THE PRIME TWO}{The pairing graph splits the twelve dimensions in half}
+{The alternating form on $L_2$ is $J=2J_0$, where $J_0$ is unimodular. The cover shows $B=J_0\bmod2$ on the 32 spheres.}
+\begin{panel}
+\sub{Six neighbours per vertex}
+Index the 32 selected spheres by their binary labels. Two spheres pair to one under $B$
+precisely when their labels differ in one or five bits. Even and odd
+labels span isotropic spaces $P,Q$. They span all twelve dimensions,
+so each has dimension six and they pair perfectly.
+\startfig
+\begin{tikzpicture}[x=.81cm,y=.74cm]
+ \foreach \x/\s in {0/10000,2.2/01000,4.4/00100,6.6/00010,8.8/00001,11/11111}{
+  \draw[secondary] (5.5,3.4)--(\x,0);
+  \node[below=5pt] at (\x,0) {\ttfamily\sz{9.5}{11}\s};}
+ \foreach \x in {0,2.2,4.4,6.6,8.8}{\point{\x}{0}}
+ \sq{11}{0}\point{5.5}{3.4}
+ \node[above=4pt] at (5.5,3.4) {\ttfamily\sz{9.5}{11}00000};
+ \node[secondary] at (1.6,3.4) {even};
+ \node[secondary] at (1.6,.1) {};
+ \node[secondary] at (5.5,-1.37) {odd};
+\end{tikzpicture}
+\stopfig
+\captionline{The five bit flips and the complement. In the coordinates below,
+the six odd vertices have $x=0$ or $x$ of weight four. The five
+weight-four strings sum to zero and all six $q$ values vanish. We will use the integral half of their
+sum on plate 5.}
+\medskip
+For even strings $x$ put $q(x)=\wt(x)/2\bmod2$, with $\wt$ the
+number of ones. Label odd strings by the complement of $x$.
+The two sets of reduced vectors can each be written as
+$p_x=(1,x,q(x))$, using four coordinates for the even strings.
+The pairing across the two sets is $1+q(x+y)$.
+\end{panel}\hfill
+\begin{panel}
+\sub{What a layer measures}
+Let $K$ be the kernel of reduction modulo two on $(L_2,J_0)$.
+Write a member of $K$ as $I+SJ$. Layer $s$ counts the possible
+values of $2^{-s}S\bmod2$ when $2^s$ divides $S$.
+Each layer of $K$ consists of all symmetric matrices, of dimension
+$12\cdot13/2=78$.
+\startfig
+\begin{tikzpicture}[x=1.37cm,y=1.25cm]
+ \fill[cobalt!8] (0,1.6) rectangle (1.6,3.2);
+ \fill[ochre!12] (1.6,0) rectangle (3.2,1.6);
+ \draw[cobalt] (0,0) rectangle (3.2,3.2);
+ \draw[secondary] (0,1.6)--(3.2,1.6) (1.6,0)--(1.6,3.2);
+ \node at (.8,2.4) {$P$};
+ \node at (2.4,.8) {$Q$};
+ \node at (2.4,2.4) {$Y$};
+ \node at (.8,.8) {$Y^t$};
+ \node[anchor=west] at (3.7,2.87) {symmetric on $P$};
+ \node[anchor=west] at (3.7,2.21) {symmetric on $Q$};
+ \node[anchor=west] at (3.7,1.55) {mixed block $Y$};
+ \foreach \y/\m in {2.87/21,2.21/21,1.55/36,.63/78}{\node at (7.78,\y) {$\m$};}
+ \draw[secondary] (3.79,1.12)--(8.1,1.12);
+ \node[anchor=west] at (3.7,.63) {total};
+\end{tikzpicture}
+\stopfig
+\captionline{The lower mixed block is determined by the upper one.
+Layer zero for $E_2$, the closure of $E$ at two, is generated by the
+squares $p_xp_x^t$ separately in $P$ and $Q$.}
+\medskip
+Their rank per side is fifteen. The products of the six coordinates
+give eleven Boolean monomials of degree at most two and four
+independent cubic parts $x_iq$. See Part II, \S3.
+\end{panel}
+\takeaway{Layer zero has dimension $15+15=30$. The two parity sums are the only relations among the 32 squares.}
+
+\plate{5}{THE MISSING DIRECTION}{A product of six commutators fills the last gap}
+{The first two layers of $E_2$ omit directions. We need to know the precise layer where all 78 appear.}
+\begin{panel}
+\sub{The first lift gives 67}
+Squaring the vertex transvections recovers the first 30 directions
+in layer one. A commutator for each edge gives a mixed tensor
+$x\odot y=xy^t+yx^t$. The edge tensors fill 35 of 36 mixed
+directions. Their one missing test is the bilinear functional
+\[
+              H(p_x,p_y)=q(x+y)=B(p_x,p_y)+1 .
+\]
+A test vanishing on the six neighbours is a multiple of $q(x+y)$
+in each row. The ten possible nonzero positions per row force
+overlap, hence a common multiplier by Part II, \S3.
+\startfig
+\begin{tikzpicture}[x=.13cm,y=1cm]
+ \fill[cobalt!13] (0,0) rectangle (30,.86);
+ \fill[ochre!17] (30,0) rectangle (65,.86);
+ \draw[cobalt,thick] (0,0) rectangle (67,.86);
+ \draw[secondary] (30,0)--(30,.86) (65,0)--(65,.86);
+ \draw[red,dashed,thick] (67,0) rectangle (78,.86);
+ \node at (15,.43) {$30$};\node at (47.5,.43) {$35$};
+ \node at (72.5,.43) {$11$};
+ \node at (15,-.45) {squares};
+ \node at (47.5,-.45) {edges};
+ \node at (72.5,-.45) {missing};
+ \draw[secondary] (66,.9)--(61,1.49)--(52,1.49);
+ \node[left] at (52,1.49) {two parity products};
+\end{tikzpicture}
+\stopfig
+\captionline{Each parity relation lifts to the half-sum $R_P$ or $R_Q$ of
+its sixteen integral squares. No further relations remain.}
+\medskip
+Let $h$ be the first coordinate in $P$ and $\ell=B(v_b,\cdot)$ for
+any opposite vertex. The test $\ell^2+\ell h$ and its counterpart
+on $Q$ have the values below (Part II, \S3). Plate 6 defines $S_*$.
+\[
+ \begin{array}{c|cccc}
+    & \text{first }65 & R_P & R_Q & S_* \\ \hline
+   P &0&1&0&0\\
+   Q &0&0&1&0
+ \end{array}
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{The next lift gives 78}
+Two-edge paths give all the same-parity tensors in layer two.
+The mixed edge tensors recur by squaring. To pass the remaining
+test take $u=v_{00000}$ and let $w$ be half the sum of the six
+integral neighbours on plate 4.
+\startfig
+\begin{tikzpicture}[x=.87cm,y=.85cm]
+ \foreach \i in {0,...,5}{
+   \draw[secondary] (1.83*\i,3.05)--(4.575,1.23);
+   \pgfmathtruncatemacro{\idx}{\i+1}
+   \node at (1.83*\i,3.61) {$[T_u,T_{\idx}]$};}
+ \foreach \i in {0,...,4}{\point{1.83*\i}{3.05}}
+ \sq{9.15}{3.05}
+ \node at (4.575,.86) {multiply, then divide the parameter by four};
+ \draw[flow] (4.575,.49)--(4.575,-.27);
+ \node at (4.575,-.7) {$u\odot w$ plus squares and an edge tensor};
+\end{tikzpicture}
+\stopfig
+\captionline{The $T_i$ here are the six neighbour transvections
+in the order on plate 4, with integral pairings $2,2,2,2,2,30$
+against $u$. The commutator expansion modulo eight
+gives the displayed class in layer two. The other terms vanish
+under the missing mixed test.}
+\medskip
+Extend the test by bilinearity. On pairing with $u$ the constant
+term is the first coordinate in $Q$, given on integral lifts by
+the parity of the weight. Thus
+\[
+       H(u,w_Q)=\frac{5+15}{2}+\frac{5+5}{2}=1\pmod2 .
+\]
+This fills the gap. Squaring from a positive layer carries every
+direction up one layer.
+\end{panel}
+\takeaway{The deficits are $78-30=48$ and $78-67=11$. Hence $[K:E_2]=2^{48+11}=2^{59}$.}
+
+\plate{6}{THE DIAGONAL TURN}{Eight cosets come from one extra loop}
+{We have counted the group generated by the spheres. Restore the simultaneous winding $U$ to obtain the full local momentum group $\Gamma_2$.}
+\begin{panel}
+\sub{Track $U$ through the layers}
+Modulo two on $L_2$ the turn complements every bit, exchanging $P$
+and $Q$. In particular $U\notin K$. The six-neighbour relation
+gives $(U^2-I)/2\equiv I+\bar U\pmod2$.
+\startfig
+\begin{tikzpicture}[x=1.11cm,y=.87cm]
+ \foreach \i/\g/\d in {0/U/{outside $K$},1/{U^2}/{layer zero},2/{U^4}/{layer one},3/{U^8}/{layer two}}{
+   \node at (0,-\i*1.35) {$\g$};
+   \node[anchor=west] at (1.37,-\i*1.35) {\d};}
+ \foreach \i in {0,1,2}{\draw[flow] (0,-\i*1.35-.37)--(0,-\i*1.35-.96);}
+ \foreach \i/\s in {0/{exchanges halves},1/{mixed block},2/{quadratic test}}{
+   \hole{5.08}{-\i*1.35}\node[right=5pt] at (5.08,-\i*1.35) {\s};}
+ \point{5.08}{-4.05}\node[right=5pt] at (5.08,-4.05) {all directions present};
+\end{tikzpicture}
+\stopfig
+\captionline{Each arrow squares the element. An open circle marks
+a power outside $E_2$. The filled point belongs to $E_2$ because
+every direction is present from layer two onward.}
+\medskip
+The leading tensor of $U^2$ has a nonzero mixed block, so it misses
+layer zero of $E_2$. The first squaring could change the leading
+tensor, but here $(I+\bar U)^2=0$. Thus $U^4$ has that same tensor
+one layer deeper.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why the fourth power still fails}
+Write $C$ for the matrix pairing $P$ with $Q$ in the coordinates
+of plate 4 and $\beta$ for the polar form of $q$. The leading tensor is
+\[
+  S_*=\begin{pmatrix}C^{-1}&C^{-1}\\C^{-1}&C^{-1}\end{pmatrix},
+  \qquad C^{-1}=
+       \begin{pmatrix}0&0&1\\0&\beta^{-1}&0\\1&0&1\end{pmatrix}.
+\]
+The two parity tests vanish on $S_*$. Therefore the two extra
+directions of plate 5 cannot help. To separate the remaining
+squares and mixed tensors, test only the $P$ block, using the
+quadratic $at+q_{\rm hom}(x)$ on $(a,x,t)$.
+\startfig
+\begin{tikzpicture}[x=1cm,y=.98cm]
+ \node at (.2,1.88) {$p_x=(1,x,q(x))$};
+ \draw[flow] (1.95,1.88)--(3.78,1.88);
+ \node at (5.91,1.88) {$q(x)+q(x)$};
+ \node at (8.46,1.88) {$0$};
+ \node at (.2,0) {$C^{-1}$};
+ \draw[flow] (1.95,0)--(3.78,0);
+ \node at (5.91,0) {$1+1+1$};
+ \hole{8.46}{0}\node[right=5pt] at (8.46,0) {$1$};
+\end{tikzpicture}
+\stopfig
+\captionline{Evaluate on a vertex square and on the actual block.
+The three ones are the $at$ entry and the two symplectic pairs in
+$\beta^{-1}$. Linear terms of $q$ become squares, which see zero
+on the diagonal of $\beta^{-1}$. See Part II, \S5.}
+\medskip
+Since $U^4\notin E_2$ and $U^8\in E_2$, the diagonal turn supplies
+a cyclic quotient of order eight. To enter layer one, the exponent
+must be zero or four modulo eight. No element of $E_2$ can cancel
+the mixed block of $U^2$ in layer zero. Thus adjoining $U$ adds
+only $S_*$ in layer one.
+\end{panel}
+\takeaway{Restoring $U$ divides the local index by $8$. On the translate lattice the index is $2^{56}|\Sp_{12}(\F_2)|$.}
+
+\plate{7}{THE AMBIENT LATTICE}{Level eight fails for every possible marking}
+{We still have to pass from the sphere lattice $L_2$ to the unimodular lattice $\Lambda_2$ on which the level is measured.}
+\begin{panel}
+\sub{The index survives the change}
+The intermediate lattice $\Lambda_2$ gives a six-dimensional
+Lagrangian $A=2\Lambda_2/2L_2$ in $V=L_2/2L_2$.
+Conversely, $L_2/2\Lambda_2$ is a Lagrangian in the ambient reduction.
+\startfig
+\begin{tikzpicture}[x=1.13cm,y=.95cm]
+ \node at (0,3.1) {$\Sp(L_2,J_0)$};
+ \node at (7.23,3.1) {$\Sp(\Lambda_2)$};
+ \draw[flow] (3.64,1.05)--(.19,2.75);
+ \draw[flow] (3.64,1.05)--(7.04,2.75);
+ \node at (.33,1.67) {same index};
+ \node at (6.99,1.67) {same index};
+ \node at (3.64,.7) {common stabilizer};
+ \draw[flow] (3.64,-.54)--(3.64,.33);
+ \node at (3.64,-.92) {$\Gamma_2$};
+\end{tikzpicture}
+\stopfig
+\captionline{Inclusions of groups over the 2-adic integers. The two
+upper indices count the same number of Lagrangians in a twelve-dimensional symplectic space over $\F_2$. The index of $\Gamma_2$ is
+therefore the same in either group.}
+\medskip
+Every ambient isometry congruent to the identity modulo sixteen
+has parameter $S$ divisible by four. Indeed $2L_2^\vee\subset
+\Lambda_2$ and $2\Lambda_2\subset L_2$ cost at most two powers
+of two. Plate 5 supplies all such parameters.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why eight is too small}
+Suppose all ambient transvections of parameter eight belonged to
+$\Gamma_2$. A direction $x\in\Lambda_2$ gives the parameter
+$2(2x)(2x)^t$ on $L_2$. Consequently every square $aa^t$ with
+$a\in A$ would occur in layer one.
+\medskip
+
+By the table on plate 5, all the layer-one directions including
+$S_*$ give constant tests as the opposite vertex varies. For a vector whose
+projection to $P$ has first coordinate zero this forces that
+projection to pair constantly with every vertex of $Q$.
+Since the vertices span $Q$, only a one-dimensional space of
+functionals can take a constant value there. Such projections
+therefore lie on a single line.
+\startfig
+\begin{tikzpicture}[x=1.23cm,y=.85cm]
+ \node at (3.8,3.59) {$\dim A=6$};
+ \draw[flow] (3.13,3.16)--(1.05,2.13);
+ \draw[flow] (4.47,3.16)--(6.55,2.13);
+ \node at (1,1.66) {$\dim\pi_P A\le 1+1$};
+ \node at (6.6,1.66) {$\dim\pi_Q A\le 1+1$};
+ \draw[ghost,->] (1.2,1.27)--(3,.3);
+ \draw[ghost,->] (6.4,1.27)--(4.6,.3);
+ \node[red] at (3.8,-.06) {$6\le4$};
+\end{tikzpicture}
+\stopfig
+\captionline{One dimension for the line and at most one for the
+first coordinate. Applying the same argument to both halves
+contradicts $\dim A=6$. The lower bound uses no choice of marking.}
+\medskip
+The local levels are sixteen and three. Prime independence and
+density of the ambient integral group in the local product give
+the least level $16\cdot3=48$.
+\end{panel}
+\takeaway{For five positive masses with distinct subset sums the group index is $(3^{12}-1)\,2^{56}|\Sp_{12}(\F_2)|$.}
+\end{document}
