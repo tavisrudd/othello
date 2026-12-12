@@ -4,7 +4,7 @@ export SOURCE_DATE_EPOCH
 export FORCE_SOURCE_DATE := 1
 
 .PHONY: all check
-all: sunset-monodromy.pdf
+all: sunset-monodromy.pdf integral-guide.pdf
 
 %.pdf: %.tex Makefile
 	@set -eu; build=$$(mktemp -d .build.XXXXXX); \
@@ -16,5 +16,7 @@ all: sunset-monodromy.pdf
 	mv "$$build/$@" "$@"
 
 check: all
+	test "$$(pdfinfo integral-guide.pdf | awk '/^Pages:/ {print $$2}')" = 10
+	pdftotext integral-guide.pdf - | awk '/PRIVATE TECHNICAL DRAFT/ { n++ } END { exit n!=10 }'
 	pdftotext sunset-monodromy.pdf - | awk '/Private working notes/ { draft=1 } END { exit !draft }'
 	pdfinfo sunset-monodromy.pdf | awk '/^Pages:/ {print}'

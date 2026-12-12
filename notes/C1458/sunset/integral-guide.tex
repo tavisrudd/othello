@@ -1,0 +1,640 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What a vanishing sphere generates},
+ pdfauthor={Tavis Rudd},pdfsubject={Integral Monodromy of the Two-Dimensional Sunset Pencil}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{cobalt}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
+\newcommand{\sub}[1]{{\sz{16}{18}#1\par}\smallskip}
+\newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sz{23}{26}#3\par}\vspace{5pt}
+ {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
+\newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
+ {\centering\sz{13}{16}\bfseries #1\par}
+ \vspace{14pt}\mono{C1458 / PRIVATE TECHNICAL DRAFT}\hfill\mono{\pageno/9}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
+\newcommand{\D}{\mathcal D}
+\tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
+ ghost/.style={ochre,dashed,thick},every node/.style={inner sep=2pt}}
+\newcommand{\startfig}{\par\vspace{10pt}\begingroup\centering}
+\newcommand{\stopfig}{\par\endgroup\vspace{10pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\point}[2]{\fill[cobalt] (#1,#2) circle (3pt);}
+\newcommand{\hole}[2]{\draw[red,line width=1pt,fill=white] (#1,#2) circle (3pt);}
+\newcommand{\sq}[2]{\draw[ochre,line width=1pt,fill=white] (#1,#2) ++(-3pt,-3pt) rectangle ++(6pt,6pt);}
+\newcommand{\refs}[1]{{\color{secondary}\sz{9.5}{11.5}#1}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\torus}{\gamma}
+\begin{document}
+\color{ink}\sz{10.5}{12.6}
+\abovedisplayskip=10pt\belowdisplayskip=10pt
+\abovedisplayshortskip=8pt\belowdisplayshortskip=9pt
+\mono{VISUAL PROOF / INTEGRAL MONODROMY}\par
+\vfill
+\begin{minipage}[c]{.44\linewidth}
+ {\sz{33}{38}What a vanishing\\sphere generates\par}
+ \vspace{15pt}
+ {\sz{15}{19}A visual guide to the proof\par}
+ \vspace{29pt}
+ {\sz{13}{16}Integral Monodromy of the\\Two-Dimensional Sunset Pencil\par}
+ \vspace{9pt}
+ \mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}[c]{.528\linewidth}
+\centering
+\begin{tikzpicture}[x={(1.26cm,0cm)},y={(.43cm,1.25cm)}]
+ \draw[cobalt,fill=cobalt!6] (0,0)--(2,0)--(2,1)--(0,1)--cycle;
+ \foreach \j in {-2,...,3}{\draw[secondary!45] (-3.25,\j)--(4.25,\j);}
+ \foreach \i in {-3,...,4}{\draw[secondary!45] (\i,-2.25)--(\i,3.25);}
+ \draw[flow,line width=1pt,shorten >=4pt] (0,0)--(2,0) node[below,midway,yshift=-4pt] {$2\gamma$};
+ \draw[flow,line width=1pt,shorten >=4pt] (0,0)--(0,1) node[left,midway] {$\delta$};
+ \foreach \j in {-2,...,3}{
+  \foreach \i in {-2,0,2,4}{\point{\i}{\j}}
+  \foreach \i in {-3,-1,1,3}{\hole{\i}{\j}}}
+ \node[below left=3pt] at (0,0) {$0$};
+ \point{-1.6}{-3}\node[right=5pt] at (-1.6,-3) {in the span over $\Z$};
+ \hole{2.18}{-3}\node[right=5pt] at (2.18,-3) {outside the span over $\Z$};
+\end{tikzpicture}
+\par\vspace{12pt}\raggedright
+\captionline{Three distinct positive masses. In the integral basis
+$\gamma,\delta$, the translates of the sphere $\delta$ generate exactly
+the points with even first coordinate. The shaded fundamental cell has
+area two in lattice units. The drawing uses an oblique basis for clarity.}
+\end{minipage}
+\vfill\ruleline\vspace{10pt}
+\mono{C1458 / PRIVATE TECHNICAL DRAFT}\hfill\mono{NINE PLATES}
+
+\plate{1}{THE TWO CYCLES}{One crossing fixes the unit of measurement}
+{Transport a cycle around a loop in momentum squared. How much of the integral isometry group do such loops generate?}
+\begin{panel}
+\sub{A sphere collapses}
+The sunset graph has $n\ge3$ parallel edges with masses $m_i>0$.
+Its resolved hypersurface has complex dimension $h=n-2$. Write
+$s$ for momentum squared. On the positive part use logarithms
+$r_i$ with $r_n=0$.
+\[
+ f(r)=\Big(\sum_i m_i e^{r_i}\Big)\Big(\sum_i m_i e^{-r_i}\Big)=s .
+\]
+The minimum is $s_*=(\sum_i m_i)^2$ at the origin. Above it,
+the level of the proper, strictly convex $\log f$ is a sphere $\delta$.
+\startfig
+\begin{tikzpicture}[x=.95cm,y=.64cm]
+ \foreach \i/\rr in {0/2.1,4.35/1.12,8.7/0}{
+  \draw[secondary!65] (\i-1.8,0)--(\i+1.8,0);
+  \draw[secondary!65] (\i,-2.35)--(\i,2.35);
+  \draw[cobalt,thick] (\i,0) ellipse[x radius={.68*\rr},y radius=\rr];}
+ \fill[red] (8.7,0) circle(3pt);
+ \draw[flow] (1.65,1.35)--(2.94,1.35);
+ \draw[flow] (5.99,1.35)--(7.28,1.35);
+ \node at (0,-2.95) {$s>s_*$};\node at (4.35,-2.95) {$s\downarrow s_*$};
+ \node at (8.7,-2.95) {$s=s_*$};
+\end{tikzpicture}
+\stopfig
+\captionline{Schematic for three edges. The level circle shrinks to a single ordinary double point. A loop in $s$ about $s_*$ gives the Picard--Lefschetz transformation in $\delta$.}
+\end{panel}\hfill
+\begin{panel}
+\sub{A torus crosses it once}
+Two real $h$-dimensional cycles can meet in points on this complex
+$h$-dimensional hypersurface. At large $s$, put $t=1/s$. Near a deepest crossing of the resolved
+fibre at infinity there are $h+1$ coordinates with
+$\prod z_i=t$. Fixing every $|z_i|=t^{1/(h+1)}$ leaves $h$ free
+angles. This torus is $\gamma$.
+\startfig
+\begin{tikzpicture}[x=1.02cm,y=1.02cm]
+ \draw[secondary!65,->] (-2.8,0)--(2.72,0) node[below left] {$\Re z_2$};
+ \draw[secondary!65,->] (0,-2.25)--(0,2.45) node[left] {$\Im z_2$};
+ \draw[ochre,thick,dashed] (0,0) circle[radius=1.8];
+ \draw[cobalt,line width=1.1pt] (.22,0)--(2.48,0);
+ \node[cobalt] at (1.06,.4) {$\delta$};
+ \node[ochre] at (-1.88,1.62) {$\gamma$};
+ \hole{1.8}{0}
+ \draw[secondary] (1.95,.18)--(3,1.45)--(4.7,1.45);
+ \node[above,anchor=south west] at (3,1.45) {$z_2=\sqrt t$};
+ \node[anchor=west] at (3,.73) {radial tangent};
+ \draw[flow] (3.05,.29)--(5,.29);
+ \node[anchor=west] at (3,-.43) {angular tangent};
+ \draw[ochre,thick,dashed,->] (3.25,-2)--(3.25,-.86);
+ \node[anchor=west] at (3.75,-1.4) {$|(\delta,\gamma)|=1$};
+\end{tikzpicture}
+\stopfig
+\captionline{Exact local model for $h=1$ with $z_1=t/z_2$. The sphere uses the positive ray. In every dimension the common point has all phases zero, with complementary radial and angular tangents. See \S4.}
+\end{panel}
+\takeaway{An intersection of absolute value one makes both cycles primitive in integral homology.}
+
+\plate{2}{THE FACTORIAL}{A volume and a finite difference give the integer $n!$}
+{Let $U$ transport cycles once around $t=0$. The top difference $(U-I)^h$ detects the highest power of the logarithm in a period.}
+\begin{panel}
+\sub{Measure the positive sphere}
+Set $w(r)=\max_i r_i-\min_i r_i$ including $r_n=0$. Since
+$\log f=w+O(1)$, the leading volume is controlled by $w\le1$.
+\startfig
+\begin{tikzpicture}[scale=2.33]
+ \fill[cobalt!13] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+ \fill[ochre!19] (0,0)--(0,1)--(-1,0)--(-1,-1)--cycle;
+ \draw[axis] (-1.27,0)--(1.43,0) node[right] {$r_1$};
+ \draw[axis] (0,-1.24)--(0,1.33) node[left] {$r_2$};
+ \draw[cobalt,thick] (-1,-1)--(0,-1)--(1,0)--(1,1)--(0,1)--(-1,0)--cycle;
+ \draw[ghost] (-1,-1)--(0,0);
+ \foreach \x/\y/\i in {-.51/0/1,0/-.51/2,.5/.5/3}
+   \node[fill=white,inner sep=1.5pt] at (\x,\y) {min $r_{\i}$};
+ \node[below right] at (1,0) {$1$};
+ \node[above left] at (-1,0) {$-1$};
+ \node[anchor=west] at (1.73,.79) {$n=3$};
+ \node[anchor=west] at (1.73,.32) {three pieces};
+ \node[anchor=west] at (1.73,-.04) {area one each};
+ \node[anchor=west] at (1.73,-.65) {$\operatorname{vol}=3$};
+\end{tikzpicture}
+\stopfig
+\captionline{Exact section for three edges. In general, the piece with
+minimum $0$ is a unit cube. For minimum $r_i<0$, integrate $r_i$
+from $-1$ to $0$ and let each other free coordinate range from
+$r_i$ to $r_i+1$. Every piece has volume one.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Compare the two periods}
+Let $\eta_s$ be the residue form on the fibre. Coarea turns the
+sphere period into the derivative of the sublevel volume. Uniform
+radial slope bounds in \S4 justify the derivative asymptotic.
+\[
+ \left|\int_\delta s\eta_s\right|\sim
+       n(n-1)(\log s)^h,\qquad
+ \left|\int_\gamma s\eta_s\right|\longrightarrow(2\pi)^h.
+\]
+\startfig
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node at (0,0) {$n(n-1)$};
+ \draw[flow] (1,0)--(3.25,0) node[above,midway] {$h$ differences};
+ \node at (5.38,0) {$n(n-1)h!\,(2\pi)^h$};
+ \draw[flow] (7.4,0)--(9.56,0) node[above,midway] {$\div(2\pi)^h$};
+ \node at (10.12,0) {$n!$};
+\end{tikzpicture}
+\stopfig
+A turn shifts $\log s$ by $-2\pi i$. Taking $h$ differences
+removes the lower powers. Why does this ratio measure a cycle?
+The weight calculation in \S\S3--4 gives a single longest block.
+The equal-radii torus is the inverse image of the barycentre of
+the corresponding crossing simplex, with multiplicity one. Its
+class spans the bottom line of that block.
+\[
+                   (U-I)^h\delta=(-1)^h n!\,\gamma .
+\]
+\end{panel}
+\takeaway{The only nonzero diagonal entry in the Smith form of $(U-I)^h$ is $n!$.}
+
+
+\plate{3}{THE INTERSECTION NUMBERS}{Three exponential terms count every intersection}
+{Wind $q_i=m_i^2/s$ around zero $a_i$ times, using equal windings for equal masses. Call the transported sphere $\delta_a$.}
+\begin{panel}
+\sub{Read a branch at the threshold}
+Put $u=s_*/s$ and let $P_a$ denote the continued sphere period
+in the normalization of \S5. Differentiate with $(u\partial_u)^j$
+for $j=\lfloor(n-1)/2\rfloor$. In the resulting singular term
+we divide by the same positive function on every branch. It grows
+like $(1-u)^{-1}$ for odd $n$ and $(1-u)^{-1/2}$ for even $n$.
+\startfig
+\begin{tikzpicture}[x=1.12cm,y=1.05cm]
+ \draw[axis] (-1.3,0)--(8.25,0) node[right] {$u$};
+ \point{0}{0}\node[below=5pt] at (0,0) {$0$};
+ \hole{7}{0}\node[below=5pt] at (7,0) {$1$};
+ \draw[flow] (1.5,0) arc (0:347:1.5 and 1.15);
+ \node[above] at (0,1.19) {wind};
+ \draw[cobalt,thick] (1.64,.08).. controls (3.2,1.12) and (5,.98)..(6.32,0);
+ \draw[ghost] (1.64,-.08).. controls (3.2,-1.12) and (5,-.98)..(6.32,0);
+ \draw[flow] (6.34,0)--(6.84,0);
+ \node at (4.3,1.18) {one branch};
+ \node at (4.3,-1.16) {another};
+ \node[anchor=south] at (7,.36) {$s=s_*$};
+\end{tikzpicture}
+\stopfig
+\captionline{Schematic. A diagonal winding is a loop in $u$. Independent
+windings take place in the mass coordinates before returning to
+the ray. Each branch then approaches the same threshold from below.}
+\medskip
+After division by the common factor and $(-2\pi i)^h$, the limit
+vanishes on cycles perpendicular to $\delta$. Their single-valued periods are meromorphic.
+An integer pole order cannot match the half power. In the other
+case a pole would become at least double after differentiation.
+Finiteness of the limit forces zero, giving proportionality to
+intersection with $\delta$.
+\end{panel}\hfill
+\begin{panel}
+\sub{The three coefficients}
+The Mellin calculation in \S5 reduces the branch dependence to
+the coefficient of $z_1\cdots z_n$ in
+\[
+    e^{-2\pi i a\cdot z}
+       \left(\frac{\sin\pi Z}{\pi}\right)^2,
+       \qquad Z=\sum_i z_i .
+\]
+Here $z_i$ are formal variables with $z_i^2=0$. Expand the sine square using
+\[
+   4\sin^2(\pi Z)=2-e^{2\pi iZ}-e^{-2\pi iZ}.
+\]
+After stripping off $(-2\pi i)^h$, each
+variable contributes one linear term.
+\startfig
+\begin{tikzpicture}[x=1cm,y=.87cm]
+ \foreach \i/\weight/\idx/\term in
+  {1/1/{a-\mathbf1}/{\prod_i(a_i-1)},0/{-2}/{a}/{-2\prod_i a_i},-1/1/{a+\mathbf1}/{\prod_i(a_i+1)}}{
+  \node at (0,\i) {$\weight$};
+  \node at (2.1,\i) {$\idx$};
+  \draw[flow] (3.25,\i)--(4.7,\i);
+  \node at (6.5,\i) {$\term$};}
+ \node[secondary] at (0,1.87) {weight};
+ \node[secondary] at (2.1,1.87) {frequency};
+ \node[secondary] at (6.5,1.87) {contribution};
+ \draw[secondary] (8.38,1.24)--(8.6,1.24)--(8.6,-1.24)--(8.38,-1.24);
+ \node[right] at (8.69,0) {$\chi(a)$};
+\end{tikzpicture}
+\stopfig
+On the diagonal, $\chi(k\mathbf1)=(k+1)^n-2k^n+(k-1)^n$
+has $h$th difference $n!$. Plate 2 calibrates the pairing,
+including the orientation sign $\sigma=(-1)^{h(h+1)/2}$.
+\end{panel}
+\takeaway{Transport preserves intersection. Subtracting the windings gives $(\delta_a,\delta_b)=\sigma\chi(b-a)$.}
+
+\plate{4}{THE INTEGRAL LATTICE}{Two missing factors decide which multiples occur}
+{Write $L$ for the integer span of all $\delta_a$. For distinct masses the lattice reaches $2\gamma$ even when the diagonal difference gives $n!\gamma$.}
+\begin{panel}
+\sub{Keep the integer coordinates}
+Let $t_i$ act by one turn of slot $i$. In the distinct case set
+$v_i=(t_i-1)\prod_{j<i}t_j$, $v=\sum_i v_i=\prod_i t_i-1$.
+The triangular substitution is invertible over $\Z$ because its
+denominators have constant term one and nilpotent remainder.
+\[
+      R=\Z[v_1,\ldots,v_n]/(v_i^2),\qquad
+         L\simeq v^2R,\quad\delta\mapsto v^2 .
+\]
+To see the square, put $t=\prod_i t_i$. In the coefficient pairing
+of \S6 the three terms on plate 3 multiply by
+\[
+                 t-2+t^{-1}=t^{-1}(t-1)^2=t^{-1}v^2 .
+\]
+Multiplying by $t^{-1}$ is invertible. Quotienting by the kernel
+of multiplication by $v^2$ leaves its image.
+\startfig
+\begin{tikzpicture}[x=.98cm,y=1.14cm]
+ \node[anchor=east] at (0,.7) {diagonal};
+ \node[anchor=east] at (0,-.7) {separate slots};
+ \node at (1.05,.7) {$v^2$};\node at (1.05,-.7) {$v^2$};
+ \draw[flow] (1.77,.7)--(5.58,.7) node[midway,above] {$\times v^3$};
+ \draw[flow] (1.77,-.7)--(5.58,-.7) node[midway,above] {$\times v_1v_2v_3$};
+ \node[anchor=west] at (5.66,.7) {$120\,v_1v_2v_3v_4v_5$};
+ \node[anchor=west] at (5.66,-.7) {$2\,v_1v_2v_3v_4v_5$};
+\end{tikzpicture}
+\stopfig
+\captionline{Exact products for five edges. The top monomial corresponds to $\pm\gamma$ after passing to rational coefficients. Only its even multiples occur in the ideal.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the two possible orders}
+In a squarefree product two missing variables can be restored
+in either order. The square $v^2$ includes both.
+\startfig
+\begin{tikzpicture}[x=1.16cm,y=1.18cm]
+ \foreach \x/\y/\name in {0/0/{1,2,3},4/1.42/{1,2,3,4},4/-1.42/{1,2,3,5},8/0/{1,2,3,4,5}}{
+   \foreach \i in {1,...,5}{
+    \draw[secondary!60] (\x+.34*\i-.17,\y-.25) rectangle ++(.34,.5);}
+   \node at (\x+1.02,\y-.66) {$\{\name\}$};}
+ \foreach \x/\y/\s in {0/0/{1,2,3},4/1.42/{1,2,3,4},4/-1.42/{1,2,3,5},8/0/{1,2,3,4,5}}{
+   \foreach \i in \s {\fill[cobalt] (\x+.34*\i,\y) circle (2.9pt);}}
+ \draw[flow] (2.06,.16)--(3.98,1.3) node[midway,above left] {$v_4$};
+ \draw[flow] (6.06,1.3)--(7.98,.16) node[midway,above right] {$v_5$};
+ \draw[ghost,->] (2.06,-.16)--(3.98,-1.3) node[midway,below left] {$v_5$};
+ \draw[ghost,->] (6.06,-1.3)--(7.98,-.16) node[midway,below right] {$v_4$};
+\end{tikzpicture}
+\stopfig
+\captionline{A dot means a variable is already present. The other
+products contain a repeated variable and vanish. Each path contributes one copy of the same top monomial.}
+\medskip
+For a group of $n_j$ equal masses the corresponding variable may
+have degree up to $n_j$. Filling both gaps in that variable gives
+coefficient one. The top monomial now represents
+$\pm(\prod n_j!)\gamma$ by comparison with the diagonal.
+\end{panel}
+\takeaway{The index on the torus line is $2$ for distinct masses and $\prod n_j!$ as soon as some mass repeats.}
+
+\plate{5}{THE FULL INDEX}{For five distinct masses the index grows to 192}
+{In odd middle dimension with distinct masses the period space fills middle homology. Its free integral lattice $\Lambda$ is unimodular.}
+\begin{panel}
+\sub{Which subsets contain which?}
+In the squarefree ring a degree-$k$ monomial is a $k$-element
+subset. Multiplication by $v^2$ adds any two unused elements with
+coefficient two. Each degree gives a separate block.
+\startfig
+\begin{tikzpicture}[x=.9cm,y=.75cm]
+ \foreach \col/\a/\b/\c in {1/1/2/3,2/1/2/4,3/1/2/5,4/1/3/4,5/1/3/5,6/1/4/5,7/2/3/4,8/2/3/5,9/2/4/5,10/3/4/5}{
+   \node at (\col,6) {\sz{9.5}{11}$\a\b\c$};
+   \foreach \j in {\a,\b,\c}{\fill[cobalt] (\col,6-\j) circle (3pt);}}
+ \foreach \i in {1,...,5}{
+   \node[anchor=east] at (.27,6-\i) {$\i$};
+   \draw[secondary!35] (.55,5.5-\i)--(10.45,5.5-\i);}
+ \draw[secondary] (.55,5.5)--(10.45,5.5);
+ \draw[ochre,dashed,thick] (3.56,.62) rectangle (4.44,5.38);
+ \node[anchor=west] at (11,4.15) {dot $=2$};
+ \node[anchor=west] at (11,3.14) {blank $=0$};
+ \node[anchor=west] at (11,2.13) {$5\times10$};
+\end{tikzpicture}
+\stopfig
+\captionline{The exact $1$ to $3$ incidence block, with source
+subsets as rows. Column $134$ selects precisely rows $1,3,4$.
+The $0$ to $2$ block is a single row of ten twos.}
+\medskip
+By \S8 the Gram matrix is equivalent by integral row and column
+operations to these blocks and their transposes. Zero directions
+are removed when passing to $L$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the diagonal products}
+Temporarily divide the entries by two. Subtracting columns
+$134$ and $234$ gives $e_1-e_2$. All coordinate differences arise
+this way, so the column lattice contains every vector of sum zero.
+Each column has sum three. The columns therefore span a sublattice of index three.
+Restoring the twos multiplies the index by $2^5$.
+\startfig
+\begin{tikzpicture}[x=1.07cm,y=.94cm]
+ \foreach \y/\a/\b/\val in {3/0/2/2,2/1/3/96,1/2/4/96,0/3/5/2}{
+  \node at (0,\y) {$\a\to\b$};
+  \node at (8.1,\y) {$\val$};}
+ \foreach \i/\val in {1/6,2/2,3/2,4/2,5/2}{
+  \draw[cobalt,thick] (\i+.97,1.64) rectangle ++(.78,.72);
+  \draw[ghost] (\i+.97,.64) rectangle ++(.78,.72);
+  \node at (\i+1.36,2) {$\val$};\node at (\i+1.36,1) {$\val$};}
+ \draw[cobalt,thick] (1.97,2.64) rectangle ++(.78,.72);
+ \draw[ghost] (1.97,-.36) rectangle ++(.78,.72);
+ \node at (2.36,3) {$2$};\node at (2.36,0) {$2$};
+ \node[secondary] at (0,4) {degree};
+ \node[secondary] at (4.36,4) {diagonal entries};
+ \node[secondary] at (8.1,4) {product};
+\end{tikzpicture}
+\stopfig
+\captionline{Wilson's integral diagonal form in \S8. Complementing subsets pairs
+each solid row with a dashed transpose partner. The twelve entries
+multiply to the absolute discriminant.}
+\[
+ |\operatorname{disc} L|=(2\cdot96)^2,\qquad
+   [\Lambda:L]=\sqrt{|\operatorname{disc} L|}=192 .
+\]
+Unimodularity is essential. For four distinct masses the number
+$192$ is a discriminant, and the square-root argument does not apply.
+\end{panel}
+\takeaway{The line index is 2 and the lattice index is 192. How large is the group that moves the cycles?}
+
+
+\plate{6}{FIXED MASSES}{A mass loop can move a momentum loop}
+{Let $\Gamma$ be the group obtained by varying only $s$ on the saturated period lattice. We want the local transformation in every sphere used in the proof.}
+\begin{panel}
+\sub{Follow the punctures}
+The lattice contains all integral cycles in the rational period space.
+The nonzero finite thresholds are the distinct nonzero values
+$(\sum_i\pm m_i)^2$. A turn of a squared mass changes the sign of
+its square root. Away from collisions the points can exchange places.
+\startfig
+\begin{tikzpicture}[x=1.11cm,y=.91cm]
+ \draw[axis] (0,.06)--(9.6,.06);
+ \draw[axis] (0,4.28)--(9.6,4.28);
+ \foreach \x in {.6,8.9}{\draw[secondary,dotted] (\x,.1)--(\x,4.24);}
+ \draw[cobalt,line width=1pt] (6.4,.06)..controls (6.4,1.9) and (2.7,2.4)..(2.7,4.28);
+ \draw[white,line width=4pt] (2.7,.06)..controls (2.7,1.9) and (6.4,2.4)..(6.4,4.28);
+ \draw[ghost] (2.7,.06)..controls (2.7,1.9) and (6.4,2.4)..(6.4,4.28);
+ \foreach \y in {.06,4.28}{\hole{.6}{\y}\fill[ink] (8.9,\y) circle (2.8pt);}
+ \point{6.4}{.06}\point{2.7}{4.28}\sq{2.7}{.06}\sq{6.4}{4.28}
+ \node[below=5pt] at (.6,.06) {$0$};\node[below=5pt] at (6.4,.06) {$s_*$};
+ \node[below=5pt] at (8.9,.06) {$s_0$};
+ \node[above=5pt] at (2.7,4.28) {image of $s_*$};
+ \node[above=5pt] at (8.9,4.28) {base point};
+ \draw[flow] (-.28,.7)--(-.28,3.66);
+ \node[rotate=90,above] at (-.28,2.18) {mass loop};
+\end{tikzpicture}
+\stopfig
+\captionline{Schematic braid of two moving punctures, with others omitted. The curves cross only in projection. The initial and final punctured planes are the same. The base point $s_0$ stays beyond all thresholds.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Carry the small loop with them}
+Let $M$ act by a small momentum loop about $s_*$ reached from
+$s_0$. Let $V$ be the action of a permitted mass loop. Carry the
+access path as well as the small loop.
+\startfig
+\begin{tikzpicture}[x=1.11cm,y=.96cm]
+ \foreach \y/\x/\name in {2.84/6/{M},0/2.3/{VMV^{-1}}}{
+  \draw[secondary!45] (.48,\y)--(8.8,\y);
+  \foreach \xx in {2.3,6}{\hole{\xx}{\y}}
+  \fill[ink] (8.1,\y) circle(2.6pt);
+  \draw[cobalt] (8.1,\y).. controls (7.5,\y+1) and (\x+1,\y+1.2)..(\x,\y+.8);
+  \draw[flow] (\x,\y+.8) arc[start angle=90,end angle=410,x radius=.6,y radius=.8];
+  \node[left] at (0,\y) {$\name$};}
+ \node[below=5pt] at (8.1,0) {$s_0$};
+\end{tikzpicture}
+\stopfig
+\captionline{Schematic based meridians. Any extra winding of the
+access path only conjugates by a momentum loop. The bundle of
+punctured planes makes the fibre group normal, so $VMV^{-1}\in\Gamma$
+even if $V$ itself lies outside $\Gamma$.}
+\medskip
+A collision is allowed when the mass parts can move independently
+while preserving all signed-sum equalities. In $1,2,3,10,20$ keep
+$1,2,3$ together. The other two mass values move independently
+because each exceeds the sum of all earlier values. See \S7.
+\end{panel}
+\takeaway{The conjugated transformation belongs to the fixed-mass group and acts in the direction $V\delta$.}
+
+\plate{7}{ODD EDGE COUNT}{Three transvections produce a shear}
+{For odd $n\ge5$ the pairing is alternating. Two independently movable parts let us find a pair of spheres with intersection of absolute value two.}
+\begin{panel}
+\sub{Choose the first two directions}
+Assign $+1$ to some parts and $-1$ to the others, using both signs.
+For $u=\delta$ and $v=\delta_a$, the outside products of $\chi(a)$
+vanish, leaving $|(u,v)|=2$. A transvection in direction $u$ adds $\epsilon(x,u)u$ to $x$,
+with $\epsilon=\pm1$. The two transvections act on
+$P=\langle u,v\rangle$ by elementary matrices, allowing inverses.
+\startfig
+\begin{tikzpicture}[x=1.25cm,y=1.12cm]
+ \foreach \x in {0,5.15}{
+  \draw[axis] (\x-.45,0)--(\x+2.86,0);
+  \draw[axis] (\x,-.36)--(\x,2.82);
+  \draw[flow] (\x,0)--(\x+1,0) node[below=4pt] {$u$};
+  \draw[flow] (\x,0)--(\x,1) node[left=4pt] {$v$};}
+ \draw[ghost,->] (0,1)--(2,1);
+ \draw[flow] (0,0)--(2,1) node[above=4pt] {$v+2u$};
+ \draw[ghost,->] (6.15,0)--(6.15,2);
+ \draw[flow] (5.15,0)--(6.15,2) node[right=4pt] {$u+2v$};
+ \node at (1.1,-.96) {$\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)$};
+ \node at (6.25,-.96) {$\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)$};
+\end{tikzpicture}
+\stopfig
+\captionline{Exact column operations in the basis $u,v$. Together
+with $-I$ they generate the principal subgroup modulo two by
+Euclidean reduction. For three edges this plane already fills the
+period space and gives finite index.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Agree in the plane, differ in space}
+A diagonal translate $w=U^k\delta$ can be chosen outside $P$
+with $(u,w)\ne0$. Write $w=w_0+r$, where $w_0\in P$ has integer
+coordinates by evenness of $\chi$. The line through $r$ is the radical of
+$P+\Q w$, perpendicular to the whole three-space.
+\startfig
+\begin{tikzpicture}[x=1.1cm,y=1.13cm]
+ \fill[cobalt!7] (0,0)--(6,0)--(8,1.82)--(2,1.82)--cycle;
+ \draw[cobalt] (0,0)--(6,0)--(8,1.82)--(2,1.82)--cycle;
+ \point{1.9}{.92}\node[below=4pt] at (1.9,.92) {$x$};
+ \draw[flow] (2.06,.92)--(5.76,.92);
+ \point{5.9}{.92}\node[below=4pt] at (5.9,.92) {$Ax$};
+ \draw[ghost,->] (5.9,1.09)--(5.9,3.35);
+ \draw[flow] (2.02,1.03)--(5.75,3.42);
+ \hole{5.9}{3.5}\node[above=4pt] at (5.9,3.5) {$C_w^4 x$};
+ \node[right] at (6.13,2.59) {$4\epsilon(x,w_0)r$};
+ \node at (.86,.38) {$P$};
+\end{tikzpicture}
+\stopfig
+\captionline{Schematic projection along the radical. Modulo $r$, the
+fourth power of the third transvection agrees with a word $A$ in
+the first two. Its square reaches level two, and squaring again
+removes a possible minus sign.}
+\medskip
+For $(x,w_0)\ne0$, applying $A^{-1}$ leaves a nonzero displacement
+along $r$. The word fixes $r$ and is the identity on the quotient.
+\end{panel}
+\takeaway{With Zariski density from \S2, the shear meets the Singh--Venkataramana criterion for finite index.}
+
+\plate{8}{EVEN EDGE COUNT}{Five reflections give finite index in two opposite radicals}
+{Rescale the pairing to $B=\sigma(\, ,\, )$ so each sphere has square two. Suppose three masses each occur once and can move independently.}
+\begin{panel}
+\sub{Find a five-dimensional space}
+In the three free slots the pairing of two spheres is
+$2(1+t_1t_2+t_1t_3+t_2t_3)$, with $t$ the difference of their
+windings. Use the five spheres below. Their reflections lie in
+$\Gamma$ by plate 6.
+\startfig
+\begin{tikzpicture}[x=1.17cm,y=.92cm]
+ \foreach \y/\a/\b/\c/\f in {4/v/{(0,0,0)}/0/2,3/{v'}/{(1,0,0)}/0/2,2/z/{(0,1,0)}/{-2}/2,1/{w_+}/{(0,2,-2)}/0/{-6},0/{w_-}/{(0,-2,2)}/0/{-6}}{
+  \node at (0,\y) {$\a$};\node at (2.08,\y) {$\b$};
+  \node at (5.04,\y) {$\c$};\node at (7.62,\y) {$\f$};}
+ \node[secondary] at (0,4.96) {root};\node[secondary] at (2.08,4.96) {winding};
+ \node[secondary] at (5.04,4.96) {$B(r,\cdot)$};
+ \node[secondary] at (7.62,4.96) {$B(v,\cdot)$};
+ \draw[secondary!60] (-.65,4.5)--(8.62,4.5);
+ \draw[red] (4.62,1.6) rectangle (5.46,2.4);
+ \draw[ghost] (7.18,-.42) rectangle (8.06,1.42);
+\end{tikzpicture}
+\stopfig
+\captionline{Set $r=v'-v$. The solid mark identifies the root that
+moves the line of $r$. The dashed mark identifies the roots that
+fix $r$ and change the parameter $v$.}
+\medskip
+Their span $W$ is nondegenerate. The mutually perpendicular
+vectors $r$ and $w_++w_--2v$ are independent of square zero. They
+give a rational totally isotropic plane, as verified in \S10.
+\end{panel}\hfill
+\begin{panel}
+\sub{Generate each radical}
+The unipotent radical at $r$ fixes that vector and acts trivially on the successive quotients of $0\subset\Q r\subset r^\perp\cap W\subset W$. Its transformations $E_r(x)$ in \S10 add their
+parameters $x$ in the three-dimensional space
+$(W\cap r^\perp)/\Q r$. Here $R_v$ denotes reflection in $v$.
+\startfig
+\begin{tikzpicture}[x=1.18cm,y=1.04cm]
+ \node at (0,2) {$R_{v'}R_v$};
+ \draw[flow] (1,2)--(2.42,2);
+ \node at (3.32,2) {$E_r(v)$};
+ \draw[flow] (4.09,2.16)--(6,3.46) node[midway,above left] {$R_{w_+}$};
+ \draw[flow] (4.09,1.84)--(6,.54) node[midway,below left] {$R_{w_-}$};
+ \node[right] at (6.07,3.46) {$E_r(v+6w_+)$};
+ \node[right] at (6.07,.54) {$E_r(v+6w_-)$};
+ \draw[ghost,->] (3.32,1.57)--(3.32,-.04);
+ \node[below] at (3.32,-.12) {conjugate all three by $R_z$};
+\end{tikzpicture}
+\stopfig
+\captionline{Solid branches indicate conjugation. The three parameters
+span because the Gram matrix on $v,w_+,w_-$ is nonsingular.
+Independence of three integral parameters gives finite index in the
+radical at the line of $r$.}
+\medskip
+The reflected line is opposite since
+$B(r,R_zr)=-B(r,z)^2=-4$. Conjugation supplies the second radical.
+Venkataramana's theorem gives finite index on $W$. Density and the
+enlargement lemma in \S10 then extend this one dimension at a time.
+\end{panel}
+\takeaway{The winding of size two matters. Replacing it by one would give $B(v,w_\pm)=0$ and lose both extra parameters.}
+
+\plate{9}{TWO SINGLETON MASSES}{The second turn separates the last two directions}
+{Keep two singleton masses free and wind all remaining masses together. The four-edge case shows why the construction in \S11 works.}
+\begin{panel}
+\sub{Use four roots as matrices}
+On the first two slots the pairings are $2+2(x-x')(y-y')$.
+A quadratic space of matrices with square $2\det$ realizes them.
+\startfig
+\begin{tikzpicture}[x=1.19cm,y=1.13cm]
+ \foreach \x/\y/\a/\b/\c/\d in {0/0/0/0/0/1,5/0/1/0/2/1,0/3/0/1/0/1,5/3/1/1/2/3}{
+  \node[anchor=east] at (\x,\y) {$(\a,\b)$};
+  \node at (\x+1.54,\y) {$\begin{pmatrix}1&\c\\ \b&\d\end{pmatrix}$};}
+ \draw[flow] (2.73,0)--(3.67,0);
+ \draw[flow] (2.73,3)--(3.67,3);
+ \draw[flow] (1.52,.78)--(1.52,2.22) node[midway,left] {$L\cdot$};
+ \draw[flow] (6.54,.78)--(6.54,2.22) node[midway,right] {$L\cdot$};
+ \node at (3.2,1.5) {$\cdot F$};
+\end{tikzpicture}
+\stopfig
+\captionline{Each pair labels the first two windings. The remaining
+winding is zero. Multiply by $F$ on the right or $L$ on the left.
+The upper right entry of $F$ is two because of the pairing.}
+\medskip
+Write $F=X(1,0)$, $L=X(0,1)$ for the lower right and upper left
+matrices of the diagram, with $X(x,y)$ the matrix at $(x,y)$.
+The product $R_XR_I$ acts by $Y\mapsto XYX$. Comparing $X=LF$
+with the two possible orders for $L$ and $F$ isolates a commutator
+on each side. For a fifth sphere, these let us reduce
+the projection to upper triangular form in two ways. The reductions
+keep its component outside the four-space fixed.
+\end{panel}\hfill
+\begin{panel}
+\sub{Compare the two diagonals}
+Put $r=F-I$. Perpendicularity to $r$ means an upper triangular
+projection. Modulo $r$ only the diagonal remains. To obtain the
+third parameter, the two reductions must differ by more than a
+scalar on the diagonal.
+\startfig
+\begin{tikzpicture}[x=1.1cm,y=1.02cm]
+ \node[secondary] at (0,4.29) {turns};\node[secondary] at (3,4.29) {diagonal};
+ \node[secondary] at (7.04,4.29) {first minus second};
+ \foreach \y/\s/\d in {3/{(-1,5)}/{-6},2.1/{(-5,1)}/{-6},.75/{(1,-23)}/{24},-.15/{(-23,1)}/{-24}}{
+   \node at (3,\y) {$\s$};\draw[flow] (4.34,\y)--(6.1,\y);\node at (7.04,\y) {$\d$};}
+ \node at (0,2.55) {one};\node at (0,.3) {two};
+ \draw[red,dashed] (6.48,1.72) rectangle (7.62,3.37);
+ \draw[cobalt] (6.48,.38) rectangle (7.62,1.12);
+ \draw[cobalt] (6.48,-.52) rectangle (7.62,.22);
+ \node at (8.84,2.55) {equal};\node at (8.84,.3) {distinct};
+\end{tikzpicture}
+\stopfig
+\captionline{Exact values for four edges. One turn gives the same
+difference twice. Two turns give opposite differences and nonzero
+traces. The three parameters now span, as on plate 8.}
+\medskip
+For two turns the projection is
+$\left(\begin{smallmatrix}1&8\\4&9\end{smallmatrix}\right)$.
+Its determinant is $-23$. Reducing the first column gives
+$(1,0)^t$ and forces the other diagonal entry to be $-23$.
+For all even $n\ge4$, the signed Euclidean reduction in \S11 uses
+the congruence $3^{n-2}\equiv1\pmod8$ to control the ambiguous signs.
+The argument proves finite index without computing the group index.
+\end{panel}
+\takeaway{With distinct subset sums the fixed-mass group has finite index for every $n\ge3$. Some collisions are allowed too.}
+\end{document}
