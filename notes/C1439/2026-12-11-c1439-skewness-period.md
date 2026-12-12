@@ -51,9 +51,9 @@ Consequently $[M]=\mathrm{tube}(\beta)$ for an **integral** two-cycle class on $
  \frac{8\pi^2}{\sqrt5}d=2\pi i\int_\beta\omega,\qquad
  \boxed{d=\frac{i\sqrt5}{4\pi}\int_\beta\omega.}
 \]
-Thus an arbitrary relative period on the complement has been replaced in this case by an absolute period. The absence of $H_3(B)$ and cancellation at the exceptional planes do the work. High Picard rank alone would not justify this step.
+This expresses the complement period under consideration as a normal-circle factor times an absolute K3 period. The absence of $H_3(B)$ and cancellation at the exceptional planes do the work. High Picard rank alone would not justify this step.
 
-There is an additional restriction on the class. The intersection functional $\beta|_{T(S)}\in T(S)^*$ is unambiguous. Complex conjugation fixes $M$ pointwise and reverses the normal circle. Hence this functional is anti-invariant. It is nonzero by positivity and the period formula. On $T(S)$ conjugation has one eigenvalue of each sign by conjugation of the holomorphic line. For $\operatorname{diag}(6,20)$ every integral isometry preserves the unique shortest pair, hence the two axes. The functional is therefore an integral multiple of **one** dual coordinate. In particular the integral ambiguity in the period is only a single integer after identifying the real structure. This does not determine the multiplier of the algebraic differential.
+There is an additional restriction on the class. The intersection functional $\beta|_{T(S)}\in T(S)^*=\operatorname{Hom}(T(S),\mathbf Z)$, given by pairing integrally against transcendental classes, is unambiguous. Complex conjugation fixes $M$ pointwise and reverses the normal circle. Hence this functional is anti-invariant. It is nonzero by positivity and the period formula. On $T(S)$ conjugation has one eigenvalue of each sign by conjugation of the holomorphic line. For $\operatorname{diag}(6,20)$ every integral isometry preserves the unique shortest pair, hence the two axes. The functional is therefore an integral multiple of **one** dual coordinate. In particular the integral ambiguity in the period is only a single integer after identifying the real structure. This does not determine the multiplier of the algebraic differential.
 
 ## 3. The CM calculation
 
@@ -63,7 +63,7 @@ Write $x\sim y$ for equality up to a nonzero algebraic factor. Hashimoto's latti
 \]
 By Shioda–Inose the K3 and $E_{\tau_1}\times E_{\tau_2}$ map dominantly to the same Kummer K3. These comparisons can be made over $\overline{\mathbf Q}$. Indeed take algebraic elliptic models using the CM $j$-values. Existence of a dominant rational map over $\mathbf C$ between the resulting algebraic models implies existence over $\overline{\mathbf Q}$ by spreading out its equations and retaining the nonzero generic Jacobian on an open set. Pullbacks of nonzero top forms on resolutions are nonzero, and on these surfaces the spaces of holomorphic two-forms have dimension one. Pullback by a generically finite morphism preserves the rational span of periods of a given form, by pushforward on cycles and rational degree transfer. Resolving points of indeterminacy does not change the period span.
 
-For algebraic invariant differentials let $\Omega_j$ be a nonzero fundamental period of $E_{\tau_j}$. All periods on each elliptic curve lie in $\Omega_j\mathbf Q(\sqrt{-30})$. The product form has periods in $\Omega_1\Omega_2\mathbf Q(\sqrt{-30})$ by Künneth. It follows that
+For algebraic invariant differentials choose $\Omega_j$ such that the period lattice of $E_{\tau_j}$ is exactly $\Omega_j(\mathbf Z+\tau_j\mathbf Z)$. All periods on each elliptic curve lie in $\Omega_j\mathbf Q(\sqrt{-30})$. The product form has periods in $\Omega_1\Omega_2\mathbf Q(\sqrt{-30})$ by Künneth. It follows that
 \[
  \int_\beta\omega\sim\Omega_1\Omega_2 .
 \]
@@ -75,6 +75,16 @@ For clarity on conventions, the class number is four. The reduced primitive posi
 \]
 Equivalently the product version of Chowla–Selberg gives $\prod_{[\tau]}|\eta_{\rm Ded}(\tau)|^2\sim\pi^{-2} P^{1/2}$, and all four elliptic periods are algebraically proportional by isogeny. This checks the exponent independently of the name used for the CM period.
 
+## 4. A separate local check on the statistical density
+
+There is a cusp at the ordinate in question. In the normalization of CS,
+\[
+ f_G(x)=d-\frac5{12}|x|+O(x^2).
+\]
+Indeed $G=\sqrt6\sum y_i^3$ on the unit four-sphere in $\sum y_i=0$. At each balanced sign point $s/\sqrt6$ the tangent space splits into the two mean-zero triples. The quadratic Taylor term is $3(|z_+|^2-|z_-|^2)$ in orthonormal coordinates, since the ambient gradient projected to the hyperplane vanishes there. Use the Morse lemma with identity linear part for this quadratic form. After angular averaging the probability element in $u=3|z_+|^2$, $v=3|z_-|^2$ is a smooth weight on the quadrant with value $\pi^2/(9|S^4|)$ at its corner. This follows by angular symmetry of each Taylor expansion, or by averaging a smooth cutoff over the two circle actions. The density contribution is the integral of this weight along $u-v=x$ with measure $dv$ from $\max(0,-x)$ upwards. Its derivative has jump minus the corner weight, and the one-sided second derivatives are bounded. The rest is smooth near zero by coarea, since CS identifies all twenty critical points there. Thus the jump is $-20\pi^2/(9|S^4|)=-5/6$, and evenness gives the coefficient above.
+
+In particular a globally smooth approximation cannot match both one-sided slopes at zero. [Nakagawa, Hashiguchi and Ono v2](https://arxiv.org/pdf/2103.11712v2), partial, introduction and §4 including the definition and paragraph before (6), `arXiv:2103.11712` SHA-256 `56e93baf83b952111c1752db9c8e06cc841c92e8a2c9731eedffcf6c447341f2`, use this normalization. Their smoothness statement immediately before (6), interpreted as differentiability throughout the interval, fails here. This observation does not dispute the use of cosine approximation. [Mulholland 1977](https://doi.org/10.1093/biomet/64.2.401), abstract/metadata only via the reader's browser, explicitly treats singular terms. No assertion of novelty for the cusp, no claim that the particular value at zero was a century-old open problem, and no deduction about full densities from a central value.
+
 ## Source boundaries
 
 Zero complete external reads for this note. The given proof uses the normalization and geometry in CS. Additional references below are partial. Cache keys identify shared lit-search PDFs.
@@ -85,4 +95,4 @@ Zero complete external reads for this note. The given proof uses the normalizati
 
 ## Mystery ledger
 
-The ej + tt pass asked whether an arbitrary relative class could contaminate the integral and which part of the period normalization the CM field controls. The blowup and tube settle the former and leave only one anti-invariant period coordinate. The exponent and cancellation of $\pi$ are fixed. Determining $\alpha$ exactly still requires an explicit differential comparison and a cycle index, or a direct integral evaluation. This is a result for the value at zero only. It gives no formula for the full skewness density.
+An independent referee checked §§1–3 and the factors in CS and recommended minor clarifications, incorporated above. Section 4 is a subsequent local computation. The ej + tt pass asked whether an arbitrary relative class could contaminate the integral and which part of the period normalization the CM field controls. The blowup and tube settle the former and leave only one anti-invariant period coordinate. The exponent and cancellation of $\pi$ are fixed. Determining $\alpha$ exactly still requires an explicit differential comparison and a cycle index, or a direct integral evaluation. This is a result for the value at zero only. It gives no formula for the full skewness density.
