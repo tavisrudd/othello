@@ -1,0 +1,455 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How long can a singularity hide?},
+ pdfauthor={Tavis Rudd},pdfsubject={Delayed singularities in weighted skewness and planar walks}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{cobalt}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
+\newcommand{\sub}[1]{{\sz{16}{18}#1\par}\smallskip}
+\newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sz{23}{26}#3\par}\vspace{5pt}
+ {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
+\newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
+ {\centering\sz{13}{16}\bfseries #1\par}
+ \vspace{14pt}\mono{C1452 / PRIVATE TECHNICAL DRAFT}\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
+\newcommand{\D}{\mathcal D}
+\tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
+ ghost/.style={ochre,dashed,thick},every node/.style={inner sep=2pt}}
+\newcommand{\splitfig}{%
+\begin{tikzpicture}[x=.65cm,y=1cm]
+ \node[anchor=east] at (-.35,2.8) {$A$};
+ \node[anchor=east] at (-.35,1.3) {$B$};
+ \foreach \a/\b/\v in {0/1/1,1/16/15}{
+  \draw[cobalt,line width=1pt] (\a,2.46) rectangle (\b,3.14);
+  \node at ({(\a+\b)/2},2.8) {$\v$};}
+ \foreach \a/\b/\v in {0/3/3,3/6/3,6/11/5,11/16/5}{
+  \draw[red,line width=1pt] (\a,.96) rectangle (\b,1.64);
+  \node at ({(\a+\b)/2},1.3) {$\v$};}
+ \draw[secondary,dashed] (0,.73)--(0,.15) (16,.73)--(16,.15);
+ \draw[secondary,<->] (0,.35)--node[fill=white] {equal mass $16$} (16,.35);
+ \node at (8,4.48) {Two entries against four};
+ \node at (8,3.87) {$\displaystyle\frac11+\frac1{15}=\frac23+\frac25=\frac{16}{15}$};
+\end{tikzpicture}}
+\newcommand{\startfig}{\par\vspace{11pt}\begingroup\centering}
+\newcommand{\stopfig}{\par\endgroup\vspace{10pt}}
+\begin{document}
+\color{ink}\sz{10.5}{12.6}
+\abovedisplayskip=10pt\belowdisplayskip=10pt
+\abovedisplayshortskip=8pt\belowdisplayshortskip=9pt
+\mono{VISUAL PROOF / WEIGHTED SKEWNESS AND PLANAR WALKS}\par
+\vfill
+\begin{minipage}[c]{.455\linewidth}
+ {\sz{35}{40}How long can a\\singularity hide?\par}
+ \vspace{14pt}
+ {\sz{15}{19}A visual guide to the proof\par}
+ \vspace{28pt}
+ {\sz{13}{16}Delayed Singularities in Weighted Skewness\\and Planar Walks\par}
+ \vspace{9pt}
+ \mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}[c]{.505\linewidth}
+ \centering\splitfig
+ \par\vspace{13pt}\raggedright
+ \captionline{Exact lengths in units of $1/32$. Both groups have the same
+ total weight and the same sum of reciprocal weights. Six equal weights
+ give the normal skewness density a corner at zero. For the unequal weights above,
+ the first three terms of the Fourier expansion localized at zero vanish.
+ The fourth survives.}
+\end{minipage}
+\vfill\ruleline\vspace{10pt}
+\mono{C1452 / PRIVATE TECHNICAL DRAFT}\hfill\mono{SIX PLATES}
+
+\plate{1}{THE CENTERED SPHERE}{Two heights for the coordinates, one value for the cubic}
+{We start with a random point on a sphere. At a critical point of skewness the coordinates separate into two groups.}
+\begin{panel}
+\sub{A weighted model}
+Take $n\ge3$ positive weights with $\sum w_i=1$. Use the metric
+$\sum w_i\,dX_i^2$ and choose $X$ uniformly on
+\[
+  \sum w_i X_i=0,\qquad \sum w_i X_i^2=1.
+\]
+The statistic is $T=\sum w_i X_i^3$. For equal weights this gives
+the ordinary sample skewness of independent standard normals.
+Indeed centering projects a Gaussian onto the mean-zero plane
+and normalization leaves a uniform direction.
+\startfig
+\begin{tikzpicture}[x=1cm,y=.85cm,scale=1.27]
+ \draw[secondary] (0,0) circle [radius=1.36cm];
+ \draw[cobalt,thick] (0,0) ellipse [x radius=1.36cm,y radius=.42cm];
+ \draw[ghost] (0,-1.62)--(0,1.75) node[above] {$\sqrt w$};
+ \draw[flow] (0,0)--(1.1,-.25) node[right=9pt] {uniform direction};
+ \draw[red,thick,dashed] (1.1,-.25)--(1.1,1.37);
+ \draw[->,red] (0,0)--(1.1,1.37) node[right] {Gaussian};
+\end{tikzpicture}
+\stopfig
+\captionline{Schematic after the coordinate change $x_i=\sqrt{w_i}\,X_i$.
+Project a standard Gaussian perpendicular to $\sqrt w=(\sqrt{w_i})_i$
+and rescale its projection to length one.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Choose the upper group}
+At a critical point the multiplier equation is $3X_i^2=b+cX_i$.
+The constraints rule out one common coordinate. Let $p$ be
+the total weight at the larger root and put
+$\lambda=1-2p$, $r=\sqrt{1-\lambda^2}$.
+\startfig
+\begin{tikzpicture}[x=.96cm,y=1.14cm]
+ \draw[axis] (0,1.2)--(10.65,1.2) node[right] {$X_i$};
+ \draw[secondary] (4,1.08)--(4,1.32) node[below=5pt] {$0$};
+ \draw[cobalt,thick] (2,1.2)--(2,2.7) node[above] {mass $1-p$};
+ \fill[cobalt] (2,1.2) circle (2.7pt);
+ \draw[red,thick,dashed] (10,1.2)--(10,1.7) node[above] {mass $p$};
+ \draw[red,thick,fill=white] (9.9,1.1) rectangle (10.1,1.3);
+ \node[below=5pt] at (2,1.2) {$(-1+\lambda)/r$};
+ \node[below=5pt] at (10,1.2) {$(1+\lambda)/r$};
+\end{tikzpicture}
+\stopfig
+\captionline{The two roots for $p=1/4$. Distances from zero and the
+vertical masses are in the exact ratios $1:3$ and $3:1$.}
+\medskip
+Substitution gives the critical value
+\[
+ h(\lambda)=\frac{2\lambda}{\sqrt{1-\lambda^2}} .
+\]
+Several groups can have the same mass. Choices differing only
+by permutations of equal weights form one \emph{occupation}.
+We will compare two occupations at the same height.
+\medskip\par
+On the cover $p=1/2$, so both choices have height zero.
+At these critical points every coordinate is $+1$ or $-1$.
+\end{panel}
+\takeaway{The height determines the mass of the upper group. It can leave the group size undetermined.}
+
+\plate{2}{THE FIRST CANCELLATION}{When can the first term disappear?}
+{Localize the characteristic function $\mathbb E e^{itT}$ at a single height and let $t$ tend to positive infinity.}
+\begin{panel}
+\sub{The sign of each direction}
+For an upper group of size $l$, tangent vectors have weighted sum
+zero separately in the two groups. The constrained Hessian is
+diagonal on these two subspaces, with entries $6X_i-3h$.
+\startfig
+\begin{tikzpicture}[x=.98cm,y=1.05cm]
+ \draw[cobalt,thick] (0,1.3) parabola bend (1.25,0) (2.5,1.3);
+ \fill[cobalt] (1.25,0) circle (2.8pt);
+ \node[above] at (1.25,1.43) {upper group};
+ \node at (1.25,-.58) {$l-1$ directions};
+ \node at (1.25,-1.21) {$+6/r$};
+ \draw[red,thick,dashed] (7,0) parabola bend (8.25,1.3) (9.5,0);
+ \draw[red,thick,fill=white] (8.14,1.19) rectangle (8.36,1.41);
+ \node[above] at (8.25,1.43) {lower group};
+ \node at (8.25,-.58) {$n-l-1$ directions};
+ \node at (8.25,-1.21) {$-6/r$};
+\end{tikzpicture}
+\stopfig
+\captionline{Schematic quadratic sections. Every absolute eigenvalue
+equals $6/r$. Each positive direction contributes $e^{i\pi/4}$
+and each negative direction contributes $e^{-i\pi/4}$.}
+\medskip
+Stationary phase at each labelled point therefore gives the
+same positive constant times
+\[
+ e^{ith}\,t^{-(n-2)/2}\, e^{-i\pi n/4} i^l.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the labels, then add phases}
+An occupation selecting $k_j$ copies among $n_j$ equal entries
+contributes $\prod_j\binom{n_j}{k_j}$ identical terms.
+For exactly two occupations the leading terms cancel precisely
+when these counts agree and the sizes differ by two modulo four.
+\startfig
+\begin{tikzpicture}[x=1.25cm,y=1.22cm]
+ \draw[secondary,->] (-2.2,0)--(2.2,0) node[right] {real};
+ \draw[secondary,->] (0,-1.55)--(0,1.65) node[above] {imaginary};
+ \draw[red,->,line width=1.5pt] (0,0)--(-1.5,0) node[above=6pt] {$i^2=-1$};
+ \draw[cobalt,->,line width=1.5pt] (0,0)--(1.5,0) node[below=6pt] {$i^4=1$};
+ \node[anchor=west] at (3,.6) {$A=\{1,15\}$};
+ \node[anchor=west] at (3,-.6) {$B=\{3,3,5,5\}$};
+\end{tikzpicture}
+\stopfig
+\captionline{The cover example after removing the common factor.
+A half containing $15$ must also contain $1$ and nothing else.
+The other half is its complement. Both label counts are one.}
+\medskip
+Call the index of the first surviving power $t^{-K}$ after
+the common factor the \emph{delay}. Here $K\ge1$ if a term survives.
+\medskip\par
+To isolate the height we use $\mathbb E[\chi(T)e^{itT}]$ with
+a smooth cutoff $\chi$ equal to one near $h$ and zero outside a
+small interval avoiding the other critical values.
+\end{panel}
+\takeaway{To tell whether the density is smooth here we must look past the leading term.}
+
+\plate{3}{AIRY INTEGRALS}{Put the mean and the radius back}
+{Adding two variables turns the angular cubic into a sum of independent one-variable phases.}
+\begin{panel}
+\sub{Each sign becomes a stationary point}
+Consider the oscillatory integral with phase
+\[
+ \Psi(y)=\sum_j w_j(y_j^3/3-y_j)
+\]
+and exponential $e^{i\rho\Psi}$, $\rho>0$. It factors into
+one-dimensional Airy integrals. Each factor has two critical
+points, since the derivative of $y^3/3-y$ is $y^2-1$.
+\startfig
+\begin{tikzpicture}[x=2.4cm,y=2.02cm]
+ \draw[axis] (-2.04,0)--(2.24,0) node[right] {$y$};
+ \draw[axis] (0,-.98)--(0,1.02);
+ \draw[cobalt,very thick,domain=-2:2,samples=81] plot (\x,{\x*\x*\x/3-\x});
+ \draw[secondary,dashed] (-1,0)--(-1,.66667) (1,0)--(1,-.66667);
+ \node[below] at (-1,0) {$-1$};
+ \node[above] at (1,0) {$+1$};
+ \fill[cobalt] (-1,.66667) circle (2.6pt) node[above] {$2/3$};
+ \draw[red,thick,fill=white] (.961,-.717) rectangle (1.039,-.617);
+ \node[below] at (1,-.667) {$-2/3$};
+\end{tikzpicture}
+\stopfig
+\captionline{Exact graph. Assign $+1$ to the upper group. The weighted
+mean at that point is $-\lambda$ and the phase is $2\lambda/3$.}
+\medskip
+A local cutoff near those sign patterns gives the sum of their
+stationary expansions. We can compute each by multiplying the
+one-variable expansions. The value $2\lambda/3$ therefore
+collects exactly the same sign choices as the height $h(\lambda)$
+on the sphere.
+\end{panel}\hfill
+\begin{panel}
+\sub{The two extra directions preserve delay}
+Write $y_j=m+R X_j$ with $R>0$. Weighted polar coordinates
+supply a constant times $R^{n-2}\,dm\,dR$ and uniform angular
+measure. Expanding the cubic gives
+\[
+ \Psi=m^3/3-m+mR^2+R^3 T/3.
+\]
+\startfig
+\begin{tikzpicture}[x=1.18cm,y=1.13cm]
+ \node (a) at (0,1.6) {$e^{ith}t^{-\nu-K}$};
+ \node (b) at (7.1,1.6) {$e^{2i\rho\lambda/3}\rho^{-\nu-K-1}$};
+ \draw[flow] (a)--node[above] {integrate $m,R$} node[below] {$t=\rho R^3/3$} (b);
+ \node at (3.55,.15) {$\nu=(n-2)/2$};
+\end{tikzpicture}
+\stopfig
+At $T=h(\lambda)$ the two remaining variables have a stationary
+point at $m=-\lambda$, $R=r$. Their Hessian is
+\[
+ 2\begin{pmatrix}m&R\\R&-m\end{pmatrix},\qquad \det=-4 .
+\]
+A cutoff in $m,R$ isolates precisely the chosen patterns.
+Two-dimensional stationary phase multiplies the first surviving
+coefficient by $\pi/\rho$, the positive volume factor and
+$(r^3/3)^{-\nu-K}$. Indeed the two equations are
+$m^2+R^2=1$ and $2m+Rh=0$. No other height is stationary here.
+\end{panel}
+\takeaway{The baseline power changes by one. The number of missing powers stays the same.}
+
+\plate{4}{TWO WAVES}{Why do reciprocal weights appear?}
+{The logarithm turns a product of scalar corrections into a sum. Changing a sign keeps exactly the odd differences.}
+\begin{panel}
+\sub{One equation for both problems}
+For the Airy factor, put $x=2w\rho/3$ and remove the
+common scale. For a planar walk projected to a line, one
+step contributes the circular average of $e^{iwt\cos\theta}$
+with $x=wt$. After a power rescaling, both equations read
+\[
+ u''+(1+c/x^2)u=0.
+\]
+\startfig
+\begin{tikzpicture}[x=1.2cm,y=1.05cm]
+ \node (a) at (0,2.1) {Airy};
+ \node (b) at (6.3,2.1) {circular average};
+ \node (aa) at (0,1) {$c=5/36$};
+ \node (bb) at (6.3,1) {$c=1/4$};
+ \node (c) at (3.15,-.38) {$e^{ix}F(x),\quad e^{-ix}\overline{F(x)}$};
+ \draw[flow] (a)--(aa); \draw[flow] (b)--(bb);
+ \draw[flow] (aa)--(c); \draw[flow] (bb)--(c);
+\end{tikzpicture}
+\stopfig
+\captionline{Normalized formal waves with $F=1+O(1/x)$.
+The common factors and constant phases were taken out first.}
+\medskip
+For Airy, put $v=\sqrt z\,y$. Apart from the Jacobian the
+integral is $Y(z)=\int_{\mathbb R} e^{iw(v^3/3-zv)}\,dv$.
+Use $Y''+w^2zY=0$ with
+$Y=z^{-1/4}u(2wz^{3/2}/3)$ and $z^{3/2}=\rho$.
+For the circular mean use $y''+y'/x+y=0$ with $y=x^{-1/2}u(x)$.
+Both scalar equations follow by integration by parts.
+\end{panel}\hfill
+\begin{panel}
+\sub{Every odd power counts}
+Insert $(\log F)'=\sum_{j\ge1} b_j/( (2i)^j x^{j+1})$
+in the equation. Equating powers gives
+\[
+ b_1=-c,\qquad b_{j+1}=(j+1)b_j-
+ \sum_{\substack{p+q=j\\p,q\ge1}} b_p b_q.
+\]
+All $b_j$ are strictly negative by induction. In $\log F$ the
+coefficient of $x^{-j}$ is $-b_j/[j(2i)^j]$.
+\startfig
+\begin{tikzpicture}[x=1.4cm,y=1.06cm]
+ \node[left] at (-.7,1.6) {power};
+ \node[left] at (-.7,.38) {difference};
+ \foreach \x/\j in {0/1,1/2,2/3,3/4,4/5,5/6}{
+  \node at (\x,1.6) {$x^{-\j}$};
+  \ifodd\j \draw[red,thick] (\x,1.07)--(\x,.7); \node[red] at (\x,.38) {$\ne0$};
+  \else \node at (\x,.38) {$0$};\fi}
+\end{tikzpicture}
+\stopfig
+\captionline{Subtract the conjugate logarithm. Each even coefficient is real
+and cancels. Each odd one is purely imaginary and survives.}
+\medskip
+After leading cancellation only the entries selected on one
+side and unselected on the other matter. Call these lists $A,B$.
+In both models a selection exchanges one wave for its conjugate.
+Taking the ratio of the normalized products and then its logarithm
+preserves the order of the first difference since $\log(1+v)=v+O(v^2)$.
+\end{panel}
+\takeaway{Since $x$ scales with $w$, the delay is the first odd index $j$ where the two sums of $w^{-j}$ differ.}
+
+\plate{5}{THE ODD PART}{A polynomial puts a ceiling on the delay}
+{After deleting common entries, $A$ and $B$ have equal mass and disjoint sets of lengths. Put $N=|A|+|B|$.}
+\begin{panel}
+\sub{Turn the reciprocal sums into coefficients}
+Form a polynomial with negative roots from $A$ and positive
+roots from $B$,
+\[
+ P(z)=\prod_{a\in A}(1+z/a)\prod_{b\in B}(1-z/b).
+\]
+\startfig
+\begin{tikzpicture}[x=.48cm,y=1.5cm]
+ \draw[axis] (-16.7,0)--(7.2,0) node[right] {$z$};
+ \foreach \p in {-15,-1}{
+ \fill[cobalt] (\p,0) circle (2.8pt);
+ \node[below=4pt] at (\p,0) {$\p$};}
+ \foreach \p in {3,5}{
+ \draw[red,thick,fill=white] (\p-.17,-.08) rectangle ++(.34,.16);
+ \draw[red,thick,fill=white] (\p-.17,.17) rectangle ++(.34,.16);
+ \node[below=4pt] at (\p,0) {$\p$};}
+ \node[above] at (-8.3,.65) {simple roots};
+ \node[above] at (4,.65) {double roots};
+\end{tikzpicture}
+\stopfig
+\captionline{Roots for the cover example in integer units. The two positive roots
+each occur twice. Reflection across zero does not preserve the roots.}
+\medskip
+Expanding the logarithms, for odd $j$ we get
+\[
+ [z^j]\log P=\frac{1}{j}\left(\sum_{a\in A}a^{-j}
+                     -\sum_{b\in B}b^{-j}\right).
+\]
+The first odd power occurs at the same degree in $P$ and
+$\log P$. Indeed $P(z)/P(-z)$ has constant term one,
+and $\log(1+v)$ starts with $v$.
+\end{panel}\hfill
+\begin{panel}
+\sub{The last possible odd term drops out}
+The two group sizes differ by two modulo four, so $N$ is
+even. The coefficient just below the leading one is the
+leading coefficient times
+\[
+ \sum_{a\in A} a-\sum_{b\in B} b=0.
+\]
+\startfig
+\begin{tikzpicture}[x=1.05cm,y=1.2cm]
+ \draw[axis] (-.35,0)--(9.7,0) node[right] {degree};
+ \foreach \x/\j in {0/1,2/3,4/5,7/{N-3},9/{N-1}}{
+  \draw[secondary] (\x,.1)--(\x,-.1) node[below] {$\j$};}
+ \foreach \x in {0,2,4,7}
+  \draw[cobalt,thick,fill=white] (\x,.84) circle (3pt);
+ \node at (5.5,.84) {$\cdots$};
+ \draw[red,very thick] (8.87,.69)--(9.13,.99) (8.87,.99)--(9.13,.69);
+ \node at (3.5,1.65) {at least one is nonzero};
+ \node at (9,1.65) {zero};
+\end{tikzpicture}
+\stopfig
+\captionline{Schematic for even $N\ge10$. Only the odd coefficients
+are shown. For $N=4$ just the linear term can survive.}
+\medskip
+If all the odd coefficients vanished, $P$ would be even.
+Every root would have its opposite as a root. That would
+require a common length in $A$ and $B$, which we have
+already removed.
+\end{panel}
+\takeaway{Some odd coefficient survives by degree $N-3$. Two occupations can delay the singularity only that far.}
+
+\plate{6}{SIX OBSERVATIONS}{Two equal sums hide three orders}
+{Return to the weights $1,15,3,3,5,5$ in units of $1/32$. We can now locate the first surviving term exactly.}
+\begin{panel}
+\sub{Read the odd part}
+Use the integer units for the polynomial. A uniform change of
+scale does not change which coefficients vanish. Here
+\[
+ P(z)=(1+z)(1+z/15)(1-z/3)^2(1-z/5)^2 .
+\]
+\startfig
+\begin{tikzpicture}[x=1.1cm,y=1.18cm]
+ \node (a) at (0,2.5) {$[z]P=0$};
+ \node (b) at (4.2,2.5) {$[z^3]P=1024/3375$};
+ \node (c) at (8.5,2.5) {$[z^5]P=0$};
+ \node[align=center] (aa) at (0,.4) {equal inverse\\sums};
+ \node[align=center] (bb) at (4.2,.4) {different inverse\\cube sums};
+ \node[align=center] (cc) at (8.5,.4) {equal ordinary\\sums};
+ \draw[flow] (aa)--(a); \draw[red,->,very thick] (bb)--(b);
+ \draw[flow] (cc)--(c);
+\end{tikzpicture}
+\stopfig
+\captionline{Indeed $1+15^{-3}-2\cdot3^{-3}-2\cdot5^{-3}=1024/1125$.
+Divide by three to get the first odd coefficient.}
+\medskip
+The two phases cancel at the outset. Plates 4 and 5 now give
+$K=3=N-3$. Even with just two occupations, the upper bound
+is reached here.
+\end{panel}\hfill
+\begin{panel}
+\sub{Return to the density}
+Choose a smooth cutoff equal to one near zero and supported
+away from the other critical values. The localized transform
+has baseline $t^{-(6-2)/2}=t^{-2}$ for $t>0$.
+\startfig
+\begin{tikzpicture}[x=1.09cm,y=1.09cm]
+ \draw[axis] (-.45,0)--(9.8,0);
+ \foreach \x/\j in {0/2,3/3,6/4,9/5}{
+  \draw[secondary] (\x,.1)--(\x,-.1) node[below] {$t^{-\j}$};}
+ \foreach \x in {0,3,6}{
+  \draw[secondary,thick] (\x-.12,.66)--(\x+.12,.9) (\x-.12,.9)--(\x+.12,.66);}
+ \fill[red] (9,.78) circle (3pt);
+ \node at (3,1.43) {zero coefficients};
+ \node at (9,1.43) {nonzero};
+ \draw[flow] (0,2.13)--node[above] {three powers later} (9,2.13);
+\end{tikzpicture}
+\stopfig
+\captionline{The first surviving term is a nonzero constant times $t^{-5}$.
+The negative-time expansion is its conjugate.}
+\medskip
+The transform is integrable even after multiplication by
+$t^3$. Fourier inversion therefore gives three continuous
+derivatives. For the fourth derivative use an even cutoff. Symmetry
+makes the leading coefficient real, so the transform of that
+derivative has a nonzero $1/|t|$ tail plus an integrable remainder.
+The inverse tail is proportional near zero to
+\[
+ \int_1^\infty\frac{\cos(tx)}{t}\,dt
+   =-\log |x|+O(1).
+\]
+The equality follows by splitting at $t=1/|x|$. The fourth
+derivative is logarithmically singular.
+\end{panel}
+\takeaway{For these six weights the density is three times continuously differentiable at zero, but not four.}
+\end{document}
