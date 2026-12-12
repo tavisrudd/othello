@@ -1,0 +1,82 @@
+#+title: cubic-stabilization-m1 · private comparison preview
+#+date: 2026-12-12
+
+* Use
+
+Plate 3 asks why convergence alone leaves a question about the target.
+Read the two calculations horizontally. The first recovers coefficients
+before specialization. The second places a coordinate in the required open
+disc. Neither calculation alone establishes the full blowup formula.
+Preserve the distinction between the two general comparisons and the
+rank-two tests. The preview makes no claim about an error in KKPY or
+about the separate draft on formal atoms.
+
+From the repository root run
+=python3 notes/main/visual-guide-previews/cubic-stabilization-m1/preview.py=.
+This builds from the comparison source at e55cb46bd with one insert,
+renumbers the remaining plates and checks an independent second rendering.
+The source is private. For any later adoption the release inventory, embeds,
+footer count and print checks need to agree on six pages. Keep this file,
+the correspondence and the unpublished generalization out of any export.
+
+* What can be said about the dates
+
+Use the chronology and hashes in
+[[file:../../2026-12-12-cubic-stabilization-m1-visual-review.org][the dated comparison audit]]. In particular v0.8.0 on 17 August §4 uses
+an ordinary Hodge-atom argument and separates the cubic and genus-five
+curve by the residue discriminant. The anchor remains 25 August, v0.15.0
+Theorem 1.1, §2 and Lemma 2.3, for the formal proof with faithful centre
+coordinates. The theorem statement itself already occurs in v0.1.0. The
+earlier framed argument subsequently acquired qualifications.
+
+The author supplied contemporaneous correspondence in the 12 December
+session. The 14 August outgoing message describes the earlier framed
+approach. The 16 August question concerns the analytic passage and inverse
+in Theorem 4.11. The 18 August incoming reply explicitly discusses the
+paper. The outgoing response spells out 4/9 versus 0. On 25 August the
+author circulated the lower bound and sharpness work and requested
+feedback. The 26 August response addresses the sharpness approach only.
+This supports circulation. It does not establish endorsement, identify
+the version behind a moving URL, or establish which team finished first.
+Keep the exact dates of private drafts and recipients out of the guide.
+
+* Bounded source check on 12 December 2026
+
+Read depth for this addendum: no external paper read in full. Two partial
+external texts, dated manuscript checks as in the preceding audit, web
+metadata and snippets. Shared litcache hits on the unversioned arXiv keys.
+The versioned keys missed. Header and abstract histories confirm versions.
+
+- [[https://arxiv.org/abs/2508.05105][Katzarkov, Kontsevich, Pantev and Yu, v2]], partial. §4.2 Theorem 4.5,
+  Lemma 4.6 opening and proof ending, §4.3 Theorem 4.11 and its proof
+  (PDF p. 47). The last proof explicitly invokes the same reduction.
+  SHA-256 =2c5c9f0a2f9eaf230605eaf844c3b7d08e0181e6dbc921153156a071d616ff64=.
+- [[https://arxiv.org/abs/2609.21642][Gong and Xu, v1]], partial. §3.2 opening, Lemma 3.5, Theorem 3.6,
+  specialized parameters and grading calculation, convergence discussion
+  and conclusion as recorded earlier. The example sets r=2 and d=4 in
+  their formula for a nonzero term. It makes no assumption that such a term
+  occurs in a particular blowup. The theorem allows finite étale covers
+  and constant loop rescaling. The arXiv history lists 18 September.
+  SHA-256 =e9e7e390524950b10d2627efefd8d48a9bc471e0d0bf1943af1c54e3bcce787f=.
+- Current cubic-stabilization-m1, partial. §§2–3, especially
+  03-blowup-centers.tex lines 51–62 and 153–165. Additional scope check
+  of 09-general-operations.tex and 04-motivic.tex. Internal notes/C1309
+  analysis and revised draft consulted selectively for scope only.
+- [[https://math.washington.edu/people/ting-gong][UW profile]] and [[https://sites.google.com/msu.edu/shitan-xu/homepage][MSU homepage]], metadata only. The latter returned
+  an inaccessible page in the web reader. Checked indexed text and a
+  direct HTTP retrieval as well. No dated earlier public copy identified.
+  Web searches below were screened at title and snippet depth, including
+  mirrors of arXiv v1. Date filters also returned later pages. Stopped
+  after these searches and the profile and version-history checks. No
+  exhaustive claim about earlier circulation or worldwide priority.
+
+#+begin_example
+"Irrationality of the first stabilization" "Gong" August 2026 "Xu" preprint
+"Ting Gong" "Shitan Xu" cubic threefold August 23 draft pdf -site:arxiv.org
+"Shitan Xu" homepage preprints "cubic threefold"
+"Ting Gong" university washington homepage "stabilization" cubic threefold talk
+"Ting Gong" math washington algebraic geometry personal home page tgong2
+"Shitan Xu" algebraic geometry homepage mathematics 许世坦
+"Irrationality of the first stabilization of a complex smooth cubic threefold" before:2026-09-18
+"Gong" "Xu" "cubic threefold" before:2026-09-18 Hodge atom
+#+end_example

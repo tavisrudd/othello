@@ -1,0 +1,49 @@
+\plate{3}{THE BLOWUP COMPARISON}{Why isn’t convergence enough?}
+{Iritani gives a formal change of coordinates. \href{https://arxiv.org/pdf/2508.05105v2}{\textcolor{blue}{KKPY, Theorem 4.5}} asserts an isomorphism on analytic domains. What does the cubic proof need?}
+\begin{panel}
+\sub{Keep two classes apart}{local argument}
+Rudd stays with formal series. Suppose two curve classes in the centre have the same image in the ambient variety. Sending both variables to $q$ would erase $x-y$.
+\begin{fig}
+\foreach \y/\a/\b/\c in {4.55/x/s/a,2.95/y/t/b}{
+ \node at(1.4,\y){$\c\a$};
+ \draw[axis](1.97,\y)--(4.5,\y);
+ \node[blue] at(5.55,\y){$\c q e^{\b}$};
+ \draw[axis](6.5,\y)--(9.1,\y);
+ \node at(10.2,\y){$\c$};}
+\node[secondary] at(7.8,5.03){read off};
+\node[secondary] at(7.8,4.08){$[qs]$};
+\node[secondary] at(7.8,2.48){$[qt]$};
+\node at(6,1.15){$ax+by\longmapsto q\,(ae^s+be^t)$};
+\node at(6,.35){zero image $\Longrightarrow a=b=0$};
+\end{fig}
+\captionline{Read the coefficients in the image of the sum. The source coefficients $a,b$ are scalars. Only the target has the independent divisor variables $s,t$.}
+\medskip
+For each finite group of terms with the same image, restrict the divisor variables to a line that gives distinct exponents. Successive derivatives give an invertible Vandermonde matrix. Each centre copy thus keeps its own information. Independent unit shifts then separate the spectra.
+\par\medskip
+\our{Rudd, §3}, faithful centre coordinates. See also \aug, Lemma 2.3.
+\end{panel}\hfill
+\begin{panel}
+\sub{Land inside the disc}{exact example}
+Gong and Xu need actual points. A series can converge and still miss its target. In the open unit disc its valuation must be positive. Take codimension $r=2$ and degree $d=4$.
+\begin{fig}
+\node at(6,4.85){$v(q)=1,\qquad v(\lambda)=-1$};
+\draw[blue!65,line width=2pt](6,2.35)--(11.2,2.35);
+\draw[secondary,->](.65,2.35)--(11.6,2.35);
+\draw[solidline,->](2.65,2.65) to[bend left=25]node[above]{$\times\,\lambda^{-2}$}(9.35,2.65);
+\draw[secondary,fill=white,thick](6,2.35)circle(3pt);
+\foreach \x/\y/\c in {2.65/-1/red,9.35/+1/blue}{
+ \fill[\c](\x,2.35)circle(3pt);
+ \node[\c]at(\x,1.7){$\y$};}
+\node at(6,1.7){$0$};
+\node[red]at(2.65,.75){$q^{-1}$ lies outside};
+\node[blue]at(9.35,.75){$\lambda^{-2}q^{-1}$ lies inside};
+\end{fig}
+\captionline{The axis records valuation. If this degree-four term occurs, its initial value is $c q^{-1}$ with $v(c)=0$. Grading adds $2$ to its valuation.}
+\medskip
+This checks one coordinate. The proof also controls convergence, absorbs divisor shifts and checks local invertibility. On the Hodge-class base, after possible finite étale torus covers and $u\mapsto\lambda^2u$, the comparison and its inverse preserve the lattices at $u=0$.
+\par\medskip
+\src{Gong and Xu, Lemma 3.5 and Theorem 3.6}.
+\end{panel}
+\par\vspace{11pt}
+\captionline{The same question arises for projective bundles. \href{https://arxiv.org/pdf/2508.05105v2\#page=47}{\textcolor{blue}{KKPY, Theorem 4.11}} refers back to the argument for Theorem 4.5. The example above concerns blowups.}
+\takeaway{Rudd can count with formal variables. Gong and Xu show where the variables can take values.}
