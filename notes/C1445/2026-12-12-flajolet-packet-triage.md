@@ -6,7 +6,7 @@
 
 | Priority | Packet | Judgment and next test |
 |---|---|---|
-| 1 | §§2, 4 | Positive counting for centered moments plus a sharp transition. Check the uniform asymptotics below independently and audit high powers of divergent series, high moments of stretched-exponential sums and sparse random allocations. |
+| 1 | §§2, 4 | Positive counting for centered moments plus a sharp transition. The returned referee supports the uniform asymptotics below. Audit high powers of divergent series, high moments of stretched-exponential sums and sparse random allocations. |
 | 2 | §3 | Best software lead. Conditional sampling with a shared coefficient series adds a useful operation to `2026-12-11-fast-weighted-moments.md`. Benchmark a rational implementation against dense dynamic programming, including memory and exact draw costs. |
 | 3 | §7 | Short mathematical improvement below to the digit representation. Test the two constructions against each other before building a service. |
 | 4 | §§5–6 | Keep the six- and seven-sample Borel equations as a focused period question. The quadrature has a stronger error estimate below. Check arithmetic structure and integral models before inferring an elliptic interpretation. |
@@ -14,7 +14,7 @@
 
 ## 1. What the graph counts
 
-Use uncorrected signed skewness $G_n$, $n\ge3$, and independent standard normal $Z_i$. Write $X_i=\sqrt n(Z_i-\bar Z)$, $C_n=n^{-1}\sum X_i^3=R^3G_n$, where $R^2$ is independent of $G_n$ and has the chi-square law on $n-1$ degrees of freedom. Define
+Use divisor $n$ for both central moments and signed skewness $G_n=m_3/m_2^{3/2}$, $n\ge3$, and independent standard normal $Z_i$. Write $X_i=\sqrt n(Z_i-\bar Z)$, $C_n=n^{-1}\sum X_i^3=R^3G_n$, where $R^2=\sum_i(Z_i-\bar Z)^2$ is independent of $G_n$ and has the chi-square law on $n-1$ degrees of freedom. Define
 
 \[
  b_m=\mathbb E C_n^{2m}/(2m)!,\qquad
@@ -22,7 +22,13 @@ Use uncorrected signed skewness $G_n$, $n\ge3$, and independent standard normal 
  d_j=(6j-1)!!/(2j)! .
 \]
 
-Pair the slots at $2m$ labelled cubic vertices. For each pairing the Wick sum with propagator $n\delta_{ab}-1$ and vertex weights $1/n$ counts nowhere-zero flows over a group of order $n$. Indeed, choosing the delta terms on an edge set $S$ gives the sign $(-1)^{|E|-|S|}$ times $n^{|S|-|V|+k(S)}$, with isolated vertices counted. This is exclusion of the zero labels. The logarithm restricts to connected pairings. A cubic loop forces a bridge and hence zero contribution. This is the centered positive interpretation, distinct from using the uncentered product series for computation. For unequal weights the component factors involve $\sum_i w_i^{1-r}$ at cycle rank $r$. Signed exclusion alone gives no graphwise positivity there.
+Here $D_{n,m}=\mathbb E R^{6m}=\prod_{i=0}^{3m-1}(n-1+2i)$, so $(2m)!b_m=D_{n,m}\mathbb E G_n^{2m}$. The logarithm is formal. For $z>0$ the expectation of $\cosh(\sqrt z\,C_n)$ diverges along a cone on which the cubic is positive.
+
+Pair the distinguishable slots at $2m$ labelled cubic vertices. For each pairing the Wick sum with propagator $n\delta_{ab}-1$ and vertex weights $1/n$ counts nowhere-zero flows over the finite abelian group $\mathbb Z/n\mathbb Z$. Indeed, choosing the delta terms on an edge set $S$ gives the sign $(-1)^{|E|-|S|}$ times $n^{|S|-|V|+k(S)}$, with isolated vertices counted. This is exclusion of the zero labels. Choose labels outside a spanning forest freely and solve from its leaves to get the unrestricted count. Write $\phi_n(P)$ for the nowhere-zero count of a pairing $P$.
+
+Graph statements use $\Pr(P)=\phi_n(P)/[(2m)!b_m]$. Uniform pairing only estimates coefficients. Sample statements use the density $|G_n|^{2m}/\mathbb E|G_n|^{2m}$ relative to the ordinary Gaussian law. The two spaces have no assumed coupling.
+
+The logarithm restricts to connected pairings. A cubic loop forces a bridge and hence zero contribution. This is the centered positive interpretation, distinct from using the uncentered product series for computation. For unequal weights the component factors involve $\sum_i w_i^{1-r}$ at cycle rank $r$. Signed exclusion alone gives no graphwise positivity there.
 
 For the two-vertex component there are six loopless pairings. For four vertices the connected loopless types are the complete graph and a four-cycle with opposite edges doubled. After division by $4!$ the respective multiplicities are $54,81$. Their flow counts are $(n-1)(n-2)(n-3)$ and $(n-1)(n-2)^2$. Thus
 
@@ -31,18 +37,18 @@ For the two-vertex component there are six loopless pairings. For four vertices 
  \quad 0\le c_j\le n^{j+1}d_j.
 \]
 
-The §2.5 aggregate needs division by $(6m-1)!!$ if reported as an average. The polynomial can be evaluated at $n=1$ without defining a one-observation skewness.
+The total needs division by $(6m-1)!!$ if reported as an average. The polynomial can be evaluated at $n=1$ without defining a one-observation skewness.
 
-## 2. Beyond §4.1 · where both contributions survive
+## 2. Where both contributions survive
 
-**Hand derivation for review.** Throughout $c=m/\sqrt n$ denotes the actual ratio, including integer rounding. Put
+**Uniform expansion.** Throughout $c=m/\sqrt n$ denotes the actual ratio, including integer rounding. Put
 
 \[
  R_{n,m}=m!b_m/b_1^m,\quad Q_{n,m}=\frac{\mathbb E G_n^{2m}}{(2m-1)!!(\mathbb E G_n^2)^m},
  \quad F_c(t)=t\log(18c^2t)-2t-(1-t)\log(1-t).
 \]
 
-The positive local maximum $t=t_+(c)>1/2$ solves $18c^2t(1-t)=1$ near the transition. Define $t_*$ by $-\log(1-t_*)=2t_*$ in $(1/2,1)$, and $c_*=[18t_*(1-t_*)]^{-1/2}$. The packet gives $t_*\simeq0.797$, $c_*\simeq0.586$. Its log rate alone does not determine the relative weights.
+The upper stationary point $t=t_+(c)>1/2$ solves $18c^2t(1-t)=1$ near the transition. Define $t_*$ by $-\log(1-t_*)=2t_*$ in $(1/2,1)$, and $c_*=[18t_*(1-t_*)]^{-1/2}$. The exponential rate alone does not determine the relative weights.
 
 **Connected constant.** For $j\ge\delta m$ up to $m$ with fixed $\delta>0$ and $c$ in a compact positive range,
 
@@ -50,22 +56,22 @@ The positive local maximum $t=t_+(c)>1/2$ solves $18c^2t(1-t)=1$ near the transi
  c_j=(e^{-1}+o(1))n^{j+1}d_j.
 \]
 
-In a random pairing on $N=2j$ cubic vertices the factorial moments of the number of loops are $(N)_{\underline r}3^r/\prod_{i=1}^r(3N-2i+1)\to1$ for fixed $r$. This gives a Poisson limit of mean one. Parallel edges are allowed. To discard disconnections and bridges, count subsets of size $k\le N/2$ with $\ell=0,1$ crossing edges. Their expected number is
+In a uniform pairing on $N=2j$ cubic vertices the factorial moments of the number of loops are $(N)_{\underline r}3^r/\prod_{i=1}^r(3N-2i+1)\to1$ for fixed $r$. This gives a Poisson limit of mean one. Parallel edges are allowed. To discard disconnections and bridges, count subsets of size $k\le N/2$ with $\ell=0,1$ crossing edges. Their expected number is
 
 \[
  \binom Nk\binom{3k}\ell\binom{3(N-k)}\ell\ell!
  \frac{(3k-\ell-1)!!(3(N-k)-\ell-1)!!}{(3N-1)!!}
 \]
 
-when $k\equiv\ell\bmod2$. Omit $k=1,\ell=1$, already excluded by looplessness. For fixed $k$ these are $O(N^{(\ell-k)/2})$, starting at $k=2,3$ respectively. Dividing consecutive admissible terms gives a ratio bounded by $C(k+2)/N$ for $k\le N/4$ (the binomial ratio is $O((N/k)^2)$ and the double factorial ratio $O((k/N)^3)$). Sum geometrically up to a sufficiently small constant fraction, then use Stirling, with log bound $-NH(k/N)/2+O(\log N)$ for binary entropy $H$. Thus the remaining cuts have total probability $o(1)$. On connected bridgeless graphs a cycle through any edge makes its label uniform under unrestricted flows. Losing at most $3j/n$ by the union bound proves the estimate. Using the probability of a *simple* graph here would give the wrong constant.
+when $k\equiv\ell\bmod2$. Omit $k=1,\ell=1$, already excluded by looplessness. For fixed $k$ these are $O(N^{(\ell-k)/2})$, starting at $k=2,3$ respectively. Dividing consecutive admissible terms gives a ratio bounded by $C(k+2)/N$ for $k\le N/4$ (the binomial ratio is $O((N/k)^2)$ and the double factorial ratio $O((k/N)^3)$). Sum geometrically up to a sufficiently small constant fraction, then use Stirling, with log bound $-NH(k/N)/2+O(\log N)$ for binary entropy $H$. Thus the remaining cuts have total probability $O(1/j)$. On connected bridgeless graphs a cycle through any edge makes its label uniform under unrestricted flows. Losing at most $3j/n$ by the union bound proves the estimate. Using the probability of a *simple* graph here would give the wrong constant.
 
-**Small blocks.** Split at $\delta m$. In the exponential formula let $S(q)$ be the all-small contribution normalized by $b_1^q/q!$ with $q\le m$ remaining pairs of vertices. For multiplicities $r_j$, $2\le j\le\delta m$, its terms are $(q)_{\underline L}\prod_j(c_j/b_1^j)^{r_j}/r_j!$ with $L=\sum jr_j\le q$. Then uniformly
+**Small blocks.** If $C$ bounds $c$ from above, choose a fixed $0<\delta<1/(18 C^2)$ sufficiently small, then put $K=\lfloor\delta m\rfloor$. A component on $2j$ vertices is large if $j>K$. In the exponential formula let $S(q)$ be the all-small contribution normalized by $b_1^q/q!$ with $q\le m$ remaining pairs of vertices. For multiplicities $r_j$, $2\le j\le\delta m$, its terms are $(q)_{\underline L}\prod_j(c_j/b_1^j)^{r_j}/r_j!$ with $L=\sum jr_j\le q$. Then uniformly
 
 \[
  S(q)=\exp(15 q^2/n)+o(1).
 \]
 
-Indeed the majorants $n^{j+1}d_j(m/b_1)^j$ have successive ratio $(mn/b_1)(54j+15/(2j+2))$ below a fixed number less than one for $3\le j\le\delta m$ with $\delta$ small. Their sum starts at $O(n^{-1/2})$. For $j=2$ replace $(q)_{\underline{2r}}$ by $q^{2r}$ for fixed $r$ with uniform absolute error $o(1)$ after scaling, then dominate by a bounded exponential series. The four-vertex count is tight below threshold with Poisson limit of mean $15c^2$ for fixed limiting $c$. No fixed upper bound holds with probability tending to one.
+Indeed the majorants $n^{j+1}d_j(m/b_1)^j$ have successive ratio $(mn/b_1)(54j+15/(2j+2))$ below a fixed number less than one for $3\le j\le\delta m$ with $\delta$ small. Their sum is $O(n^{-1/2})$, since the first term is that small. Exponentiating the majorants, the total from profiles with at least one $3\le j\le K$ is bounded by $e^{O(1)}(e^{O(n^{-1/2})}-1)=o(1)$. For $j=2$ replace $(q)_{\underline{2r}}$ by $q^{2r}$ for fixed $r$ with uniform absolute error $o(1)$ after scaling, then dominate by a bounded exponential series. The four-vertex count is tight when $c\to c_0\in(0,c_*)$, with Poisson limit of mean $15c_0^2$ by marking those blocks. Indeed $\sup_{[\delta,1]}F_{c_0}<0$ by strict monotonicity in $c$ and the maximum calculation below. No fixed upper bound holds with probability tending to one.
 
 **One large block.** For $u=j/m$ in a compact interior interval, Stirling gives
 
@@ -74,14 +80,14 @@ Indeed the majorants $n^{j+1}d_j(m/b_1)^j$ have successive ratio $(mn/b_1)(54j+1
  =(1+o(1))\frac{n e^{-1}}{\sqrt{2\pi m u(1-u)}}\,e^{m F_c(u)}.
 \]
 
-Here $d_j\sim (54j/e)^j/\sqrt{2\pi j}$ and replacing $b_1$ by $3n^2$ costs $1+o(1)$. Multiply by $S(m-j)$. Two or more large blocks with fractions $u_i$ and sum $u$ lose $m(u\log u-\sum u_i\log u_i)$ in the exponent compared with a single block. This is uniformly positive on the scale $m$ for fixed cutoff, and the number of profiles is polynomial. Stirling with $O(\log m)$ errors covers endpoints. Near $c_*$ the part of $[\delta,1]$ outside a fixed neighborhood of $t$ has a strict gap. Since $F_c''(t)=-(2t-1)/(t(1-t))$, lattice Laplace summation on the $\sqrt m$ scale gives, uniformly near $c_*$,
+Here $d_j\sim (54j/e)^j/\sqrt{2\pi j}$ and replacing $b_1$ by $3n^2$ costs $1+o(1)$. Multiply the exact left side by $S(m-j)$ and sum from $K+1$ to $m$ to obtain the one-large-component term $L$. Two or more large blocks with fractions $u_i$ and sum $u$ lose $m(u\log u-\sum u_i\log u_i)$ in the exponent compared with a single block. Merging just two costs at least $2m\delta\log 2$. There are at most $1/\delta$ large parts, so the profile count and all extra powers of $n$ are polynomial in $m$. Stirling with $O(\log m)$ errors covers endpoints. At $c_*$, $F_c'(u)=\log(18c^2u(1-u))$ and $F_c(t)=-\log(1-t)-2t=0$ show that $t$ is the unique maximizer on $[\delta,1]$, with both endpoints strictly below. Shrink the neighborhood of $c_*$ after fixing $\delta$. The gap off a small neighborhood of $t$ stays uniformly positive relative to $F_c(t)$ even when this value is negative. Thus profiles with several large components contribute $o(L)$ on both sides. Since $F_c''(t)=-(2t-1)/(t(1-t))$, lattice Laplace summation on the $\sqrt m$ scale gives, uniformly near $c_*$,
 
 \[
- R_{n,m}=(1+o(1))\left[e^{15 c^2}+
- \frac{n\,\exp(-1+mF_c(t)+15c^2(1-t)^2)}{\sqrt{2t-1}}\right].
+ L=(1+o(1))\frac{n\,\exp(-1+mF_c(t)+15c^2(1-t)^2)}{\sqrt{2t-1}},
+ \qquad R_{n,m}=S(m)+L+o(L).
 \]
 
-For example, on $|j-mt|\le m^{1/2+1/10}$ the cubic Taylor error tends uniformly to zero, and the quadratic upper bound controls the rest of the neighborhood. Conditional on the large block its centered size in vertex pairs divided by $\sqrt m$ tends to a centered normal with limiting variance $t_*(1-t_*)/(2t_*-1)$ when $c\to c_*$. Finally $Q/R=D_{n,1}^m/D_{n,m}=\exp(-9c^2+o(1))$ by expanding $D_{n,m}=\prod_{i=0}^{3m-1}(n-1+2i)$.
+For example, on $|j-mt|\le m^{1/2+1/10}$ the cubic Taylor error tends uniformly to zero, and the quadratic upper bound controls the rest of the neighborhood. Let $J$ be the largest component size in vertex pairs. Conditional on $J>K$, the large component is unique with probability tending to one and $(J-mt_+(c))/\sqrt m$ tends to a centered normal with limiting variance $t_*(1-t_*)/(2t_*-1)$ when $c\to c_*$. Centering instead at $mt_*$ works for bounded $h_n$ below but need not work throughout $c\to c_*$. Finally $Q_{n,m}/R_{n,m}=D_{n,1}^m/D_{n,m}=\exp(-9c^2+o(1))$ by expanding $D_{n,m}=\prod_{i=0}^{3m-1}(n-1+2i)$.
 
 **Location and weights.** Set
 
@@ -96,7 +102,7 @@ The derivative of $mF_{m/\sqrt n}(t_+)$ at $c_*\sqrt n$ is $2t_*$, with second d
  Q_{n,m}=e^{6c_*^2}\left(1+A e^{2t_*h_n}+o(1)\right).
 \]
 
-Along $h_n\to h$ the probability of a macroscopic component tends to $w=A e^{2t_* h}/(1+A e^{2t_*h})$. Equal mass is centered at $h=-\log A/(2t_*)$ in the continuous interpolation. Integer phases matter. For $m=c_*\sqrt n+O(1)$ the unexpanded two-term formula gives probability tending to one.
+Along $h_n\to h$ the probability of a macroscopic component tends to $w=A e^{2t_* h}/(1+A e^{2t_*h})$. Equal mass is centered at $h=-\log A/(2t_*)$ in the continuous interpolation. Every fixed $h$ occurs subsequentially because $c_*\sqrt n-\log n/(2t_*)$ eventually increases to infinity in vanishing steps. Take its first crossing of each large integer minus $h$. Integer phases matter. For $m=c_*\sqrt n+O(1)$ the unexpanded two-term formula gives probability tending to one.
 
 **Statistical consequence.** Sample from the original law reweighted by $|G_n|^{2m}/\mathbb E |G_n|^{2m}$. Then $Y=\sqrt n\,G_n^2$ tends along the same subsequences to
 
@@ -104,7 +110,9 @@ Along $h_n\to h$ the probability of a macroscopic component tends to $w=A e^{2t_
  (1-w)\delta_{12c_*}+w\delta_{12c_* /(1-t_*)}.
 \]
 
-Indeed the $k$th tilted moment equals $(\sqrt n\,\mathbb E G_n^2)^k\prod_{i=1}^k(2m+2i-1)\,Q_{n,m+k}/Q_{n,m}$. Use $\mathbb E G_n^2=6(n-2)/((n+1)(n+3))$ and $e^{2t_*}=1/(1-t_*)$. This gives all fixed moments of the stated compactly supported law. There is no assumed coupling of samples to graphs. The ordinary probability tail in §4.4 is a different experiment. Substituting $H_3(Z)=Z^3-3Z$ in the independent-sum transition theorem gives cost $\inf_{0\le v\le x}((x-v)^2/12+v^{2/3}/2)$ after the packet's concentration sandwich. Its threshold $2^{7/4}$ concerns $n^{1/4}G_n$, without reweighting.
+Indeed the $k$th tilted moment equals $(\sqrt n\,\mathbb E G_n^2)^k\prod_{i=1}^k(2m+2i-1)\,Q_{n,m+k}/Q_{n,m}$. Use $\mathbb E G_n^2=6(n-2)/((n+1)(n+3))$ and $e^{2t_*}=1/(1-t_*)$. Bounded shifts remain in the window. This gives all fixed moments of the stated compactly supported law. For its atoms $a<b$, the expectation of $(Y-a)^2(Y-b)^2$ tends to zero. The second moment ensures uniform integrability of $Y$, so the limiting mean determines the two weights. There is no assumed coupling of samples to graphs.
+
+The ordinary probability tail in §4.4 is a different experiment. Substituting $H_3(Z)=Z^3-3Z$ in the independent-sum transition theorem gives cost $\inf_{0\le v\le x}((x-v)^2/12+v^{2/3}/2)$ after the packet's concentration sandwich. Its threshold $2^{7/4}$ concerns $n^{1/4}G_n$, without reweighting.
 
 ## 3. Private algorithms and checks
 
