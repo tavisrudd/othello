@@ -1,10 +1,10 @@
 # Private ChatGPT dispatch · 12 December 2026
 
-Keep each ZIP private. Use one ZIP and one task per fresh conversation. Never upload to a public repository. Paste the common instruction plus one prompt. When uploads are limited, start with A and B, then C. D depends on A. E is for a separate research pass if the five-sample team wants it.
+Keep each ZIP private. Use one ZIP and one task per fresh conversation. Never upload to a public repository. For every new packet, put the complete common instruction, the one applicable prompt, the reading order, scope, privacy and return instructions together in `00-START-HERE.md` at the ZIP root. Include all necessary inputs and a source manifest. Check the extracted instructions against the actual filenames. No separate prompt should be needed. For a literature task include the search-record requirements below. Keep directed questions and prior feedback out of cold reads.
 
 ## Common instruction
 
-> Read START.md and all the relevant mathematical files in the attached private ZIP. Report which files and ranges you actually read. Keep the snapshot private. Use public bibliographic search terms only. Do not send unpublished text or files to external services. Identify your report by the packet letter and source commit. Use precise page, equation or section locators. Put the decision, most serious issue and smallest actionable repair on the first page. Distinguish proved statements, proposals, numerical evidence and claims not checked. Return one Markdown report, with exact scripts and small reproducible evidence separately if needed. Never mark an unexecuted test as passed.
+> Read this file and all the relevant mathematical files in the attached private ZIP. Report which files and ranges you actually read. Keep the snapshot private. Use public bibliographic search terms only. Do not send unpublished text or files to external services. Identify your report by the packet letter and source commit. Use precise page, equation or section locators. Put the decision, most serious issue and smallest actionable repair on the first page. Distinguish proved statements, proposals, numerical evidence and claims not checked. Return one Markdown report, with exact scripts and small reproducible evidence separately if needed. Never mark an unexecuted test as passed.
 
 ## First pass · fresh mathematical reader
 
