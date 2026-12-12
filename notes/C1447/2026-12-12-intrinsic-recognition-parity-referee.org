@@ -1,0 +1,114 @@
+#+title: Private referee report — Recovering both geometries from a divisible design graph
+#+date: 2026-12-12
+
+I read all 478 lines of notes/C1447/2026-12-12-intrinsic-recognition.org
+at bcfe05b6f. I take the stated inputs from symplectic-graph-reconstruction,
+the orthogonal scalar lemma and ordinary Dembowski–Wagner as given.
+I assess the mathematics and exposition only. I make no priority judgment.
+
+* Summary and contribution
+
+The note recovers a symplectic support and ordinary affine fibres from
+graph parameters, local block tests and a double-perpendicular count.
+It gives a common forbidden submatrix for X and Y, with different
+nonemptiness provisions. Its strongest conclusion is the precise field
+boundary for restricting the count to matched endpoints when the initial
+fibres are arbitrary affine designs. Odd order suffices. Every even order
+admits a construction passing the restricted test and failing the full one.
+
+* Significance and scope
+
+The distinction between ordinary affine spaces and arbitrary affine
+designs has genuine mathematical content even above order two. The
+even-order construction explains why the released threshold cannot simply
+be carried over. Its two exact counts provide an intrinsic witness. The
+result remains conditional on the structural hypotheses. It neither
+classifies all even-order failures nor establishes minimal graph tests.
+
+* Correctness
+
+1. The block reduction works. Commutation with E gives both margins,
+   and the quotient moments give the required sum of terms a(a-b).
+   For the rectangle variant (297–330), any two intersecting zero
+   supports coincide, since a difference would exhibit three zeros and
+   one edge. Regularity makes both sides of every component have size h.
+   On the difference of two component indicators the opposite sides
+   have equal norms, and complementation changes only the sign. The
+   global norm identity therefore bounds h by u even if other row
+   fibres contribute. X excludes the one constant case that would
+   violate the upper bound. In Y a full block contributes strictly
+   positively to the moment sum and is impossible. A zero diagonal Y
+   block still requires the stated exclusion. The check works at q=2.
+
+2. The survivor bound uses all M prescribed labels and injects the
+   survivors into any remaining label. Saturation gives the endpoint
+   classes needed for the local direction design. In the local pencil
+   argument the q choices yield distinct directions other than b even
+   when R=Q is counted. The closure proof inside T uses only singular
+   joins and the already established local line sizes. Its strict
+   inequality survives the smallest case, 4 > 3. The union count
+   forces the missing lower bound on ambient lines. Both applications
+   of Dembowski–Wagner occur after all lines have been filled. The
+   closed-list algebra and transfer supply the required dual lines
+   in the completion without presupposing affine coordinates.
+
+3. The odd-order proof avoids importing unrestricted transfer into
+   the restricted test. At t on L there are still two distinct other
+   points of L. Their endpoint constraints involve separate partitions
+   in each endpoint fibre, so matching leaves all prescribed pairs
+   available at t. This proves closure on isotropic lines. For a pair
+   disagreeing at x, M agreements select exactly one point on each
+   line through x. The resulting homogeneous graph is additive on
+   perpendicular pairs. The two-plane defect argument applies since
+   dim W is at least four. Odd characteristic kills the defect, giving
+   hyperplanes and hence all line closures. The appeal to the released
+   matched-pair theorem now has both required geometries and q>2.
+
+4. The even-order construction (416–466) checks out. Under simultaneous
+   representative changes x to ax and y to by, both evaluations scale
+   by ab. The level counts split correctly according to whether the
+   two labels span x. For the second perpendicular, every t over T
+   actually occurs by the two-level intersection count. The restriction
+   of r to T has nonzero defect since the polar rank there is d-4.
+   Thus a different coefficient cannot repair a wrong diagonal value.
+   Evaluating the prescribed function at z gives the displayed cross
+   term, which vanishes for matched endpoints and for precisely the
+   two endpoint residues in the unmatched case. In each compatible
+   case the residual linear form extends across one dimension. This
+   proves q(q+1) versus 2q, including 6 versus 4 at q=2. Recovery of
+   the fibres and D makes this a counterexample for both graph rules
+   independently of the stronger assertion about pair functions.
+
+* Exposition and organization
+
+The order of the geometry arguments makes the dependence on full versus
+matched testing easy to check. The opening undersells the final result.
+A short statement there of the two thresholds, each with its fibre
+hypothesis, would help. Move the interim ledger after the mathematics
+if preparing a continuous account.
+
+* Major comments
+
+None. I found no gap requiring a change to the hypotheses, proof or
+conclusions of the forbidden-rectangle or sharp parity results.
+
+* Minor comments
+
+1. At 357–364 use “every even prime power” or “every field of even
+   order”. There is only one even field characteristic. Explicitly
+   include the equivalent rectangle conditions in the theorem statement.
+2. At 427–430 give the common factor ab for the matching equation.
+   At 450 cite the w choices for each t. These clarify why projective
+   representatives and the quantifier over tests introduce no exceptions.
+3. At 462–466 spell out the invariant supplied by Proposition 1.4 and
+   why the two counts violate it. The stronger exclusion of every
+   pair-function presentation relies on this imported assertion. The
+   counterexample to the restricted recognition criterion stands alone.
+
+* Editorial recommendation
+
+Accept after minor exposition revisions. The two new arguments are
+sound, the dimensional boundary is respected, and the explicit
+even-order witness pinpoints a substantial limit of the recognition
+method. No further mathematical condition or computation is needed
+for the parity conclusion.

@@ -33,6 +33,12 @@ the ranks of small blocks of the input, without searching through
 permutations or testing isomorphisms. There is no claim that the
 common-neighbour parameters alone force any of the three tests.
 
+The rank test can be replaced by a forbidden rectangle and a nonemptiness
+check, as proved below. For these graph tests the restriction to matched
+pairs in step 3 suffices exactly for odd q. With ordinary affine fibres
+and symplectic support given in advance, the released threshold is
+instead \(q>2\). The new distinction first occurs at q=4.
+
 A second formulation starts directly from arbitrary affine designs with
 N partitions of s points into q levels of size u in each fibre, with
 every two levels of different partitions meeting in w points. Start
@@ -356,9 +362,10 @@ supports, without enumerating all rectangles.
 
 * The sharp matched-pair threshold for arbitrary affine designs
 
-Under steps 1 and 2, or in the arbitrary-design formulation above,
+Under steps 1 and 2, their equivalent forbidden-rectangle formulation,
+or the arbitrary-design hypotheses above,
 impose step 3 only for \(P\,D\,Q\). The restricted test suffices in
-every odd characteristic. It fails in every even characteristic.
+every odd characteristic. It fails over every field of even order.
 Both assertions hold for each adjacency rule and all \(d=2n\ge6\).
 The released threshold \(q>2\) assumes ordinary affine spaces. There
 is no contradiction.
@@ -413,7 +420,7 @@ label line. All label lines are closed. The ideal-point completion
 above recovers ordinary affine spaces, and the matched-pair refinement
 of the released theorem applies since odd q is greater than two.
 
-** Counterexample in all even characteristics
+** Counterexample for every even prime power
 
 Let Q be a quadratic form on V with polar form \(\omega\), and put
 \(r=\sqrt Q\). Its defect on u,v is \(\sqrt{\omega(u,v)}\).
@@ -427,7 +434,8 @@ Thus \(h(x)=c^2\). For each c there are \(q^{d-2}\) linear forms,
 and the coefficient is recovered from the value at x. Scaling x by
 a multiplies h by a under the natural identification, since
 \((ah)(ax)=a^2h(x)\). Match equal evaluations
-\(h_x(y)=h_y(x)\) on orthogonal pairs.
+\(h_x(y)=h_y(x)\) on orthogonal pairs. Replacing x,y by ax,by and the functions by
+\(ah_x,bh_y\) multiplies both evaluations by ab, so the rule descends.
 
 Here are the design checks. The labels over x index evaluations at all
 projective points of \(x^\perp\). At x, prescribing the level determines
@@ -447,7 +455,10 @@ the functions satisfying
 \[
  h_z|_T=(\alpha h_x+\beta h_y)|_T.
 \]
-Every t occurs. These are all possible residue points by taking the
+Every projective t in T has exactly w common tests, by the intersection
+calculation for the two distinct labels x,y in that fibre. Hence all
+these restrictions are necessary. They suffice by linearity on L.
+These are all possible residue points by taking the
 second perpendicular on the support. Since \(T/L\) has nonzero form
 rank \(d-4\), the coefficient of r on the right is uniquely determined
 by its defect. Calling it \(c_z=\alpha c_x+\beta c_y\), the prescribed
@@ -460,8 +471,11 @@ linear remainder from T to \(z^\perp\), in exactly q ways. Otherwise
 there is no extension. Matched endpoints therefore give \(q(q+1)\)
 and unmatched endpoints over the same residues give exactly \(2q\).
 The failure is intrinsic by recovery of D and the partition. In fact
-there is no pair-function presentation at all, by height independence
-in the released Proposition 1.4. For even \(q>2\) the example cannot
+there is no pair-function presentation at all. By Proposition 1.4
+of the release the count for any pair function depends only on the two
+distinct residues, independently of the chosen lifts. Here the same
+two fibres give two different counts, and every graph isomorphism
+preserves both fibres as a partition and D. For even \(q>2\) the example cannot
 be realized with all fibres ordinary and symplectic support, by the
 released matched-pair theorem.
 
@@ -476,3 +490,10 @@ scalar lemma. Whether these local terms classify all even-field
 matched-only gluings remains open. The rank-free rectangle variant
 and this section are private follow-up results beyond the first
 referee's scope. No additional priority claim.
+
+The [[file:2026-12-12-intrinsic-recognition-parity-referee.org][second independent report]] on =bcfe05b6f= accepts both additions
+after minor exposition revisions. Applied the field-order wording,
+stated the two thresholds together, and expanded scaling, test counts
+and the height-independent invariant. At q=4 the counts are
+8 and 20 on the same two fibres, whereas no such example exists
+under the classical hypotheses of the release.
