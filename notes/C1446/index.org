@@ -1,0 +1,61 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1446
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1439 junction-k3 report: d5 = Gamma(1/8)Gamma(3/8)/(6 pi Gamma(5/8)Gamma(7/8)) numerically to 92 digits; companion to skewness-k3
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 8b640c70-36b6-4c97-9681-c19cec8cba7b
+:ID: org:01a2687a-a1bd-756e-82e1-e42aa485cdda
+:ADDED: [2026-12-11 Fri 21:19]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-11 Fri 21:20]
+  Agent: opus-5.5-medium
+  Session-ID: 8b640c70-36b6-4c97-9681-c19cec8cba7b
+:END:
+#+title: C1446 — Prove the five-sample central skewness density closed form on Mukai's S5 K3
+#+date: 2026-12-11
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2687a-a1bd-756e-82e1-e429384a584f
+:ADDED: [2026-12-11 Fri 21:19]
+:END:
+
+For five iid normal observations, the central density of unadjusted sample skewness is numerically
+d5 = Gamma(1/8)Gamma(3/8)/(6 pi Gamma(5/8)Gamma(7/8)) = 16(sqrt2-1)K(sqrt2-1)^2/(3 pi^2) = 0.6061151963...
+(92 digits; main-session 60-digit recheck agrees). d5 = |int_{X(R)} eta|/(2 pi^2 sqrt5) on Mukai's S5 K3 X
+(double cover of the Clebsch diagonal surface branched along Bring's curve), rho(X)=20,
+T = diag(10,20) (Brandhorst–Hashimoto), CM by Q(sqrt-2). Companion to =papers/skewness-k3=.
+
+Inputs: [[file:../C1439/2026-12-11-c1439-junction-k3-periods.md][C1439 junction-k3 report]] and =notes/C1439/junction-k3/=;
+=papers/skewness-k3/= (method template for n=6); adjacent prior work Lawford arXiv:2609.29976 (n=5 joint skewness–kurtosis density as one elliptic integral).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2687a-a1bd-756e-82e1-e42832ccb771
+:ADDED: [2026-12-11 Fri 21:19]
+:END:
+
+Allowed paths: =notes/C1446/=.
+Acceptance gate:
+- Full read of Lawford arXiv:2609.29976 and a recorded pre-emption verdict for the d5 closed form (literature-audit conventions).
+- A complete proof of the exact closed form, including the rational factor 1/6, or a precise statement of what remains unproved.
+- Reproducibility bundle under =notes/C1446/= (scripts, outputs, SHA-256, replay command), Ergodis-first or the reason it was not used; an independent numerical replay.
+- Report with Mystery ledger; recommendation on paper form (standalone companion vs forward version of =skewness-k3=).
+
+* TODO Prove the five-sample central skewness density closed form on Mukai's S5 K3
+:PROPERTIES:
+:ID: org:01a2687a-a1bc-723f-906b-ebeefed4b1f0
+:ADDED: [2026-12-11 Fri 21:19]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
