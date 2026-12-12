@@ -20,18 +20,22 @@ This is a new consequence of the uniform expansion, separate from the graph comp
  N\!\left(0,1+\frac{2t_*}{2t_*-1}\right).
 \end{aligned}
 \]
-The same statements hold replacing each logarithm by the ratio minus one. Thus each peak has relative width of order $m^{-1/2}$, or $n^{-1/4}$ in the window. The upper one has larger relative width. These are distributional statements, without a claim of pointwise density convergence.
+The same statements hold replacing each logarithm by the ratio minus one. Here width means the scale in the conditional weak limit. Each peak has relative width of order $m^{-1/2}$, or $n^{-1/4}$ in the window. The upper one has larger relative width. These are distributional statements, without a claim of pointwise density convergence.
 
-**Proof.** Denote tilted expectation by $E_m$. For integer $k=O(\sqrt m)$ of either sign, the exact moment identity gives
+**Proof.** Denote tilted expectation by $E_m$. Fix $B>0$. We use integer shifts $|k|\le B\sqrt m$ of either sign. For $k<0$ the tilt cancels the reciprocal power as long as $m+k\ge0$, which holds throughout this range for all sufficiently large $m$. The sample has $G_n\ne0$ almost surely for $n\ge3$, since its centered cubic is a nonzero polynomial of the Gaussian observations. The exact moment identity gives
 \[
  E_m(Y/a)^k=
  \frac{(\sqrt n\,\mathbb E G_n^2)^k}{a^k}
  \frac{(2m+2k-1)!!}{(2m-1)!!}
  \frac{Q_{n,m+k}}{Q_{n,m}} .
 \]
-The logarithm of the first two factors is $k^2/(2m)+o(1)$ by expanding the signed sum of logarithms. Indeed $2m\sqrt n\,\mathbb E G_n^2/a=1+O(\log n/m)$, and the Taylor remainder in the product is $O((1+|k|)^3/m^2)$.
+For $k=-j<0$ the double-factorial ratio is $\prod_{i=1}^j(2m-(2i-1))^{-1}$. For $k>0$ it is $\prod_{i=1}^k(2m+(2i-1))$. Since $2m\sqrt n\,\mathbb E G_n^2/a=1+O(\log n/m)$, both signs give the same logarithm for the first two factors up to the stated error,
+\[
+ \frac{k^2}{2m}+O_B\!\left(\frac{|k|\log n}{m}+\frac{(1+|k|)^3}{m^2}\right)
+ =\frac{k^2}{2m}+o(1).
+\]
 
-The shifted indices leave the bounded window. Use the two-term estimate on the fixed neighborhood of $c_*$ instead. At fixed $n$ write $\Phi(x)=x F_{x/\sqrt n}(t_+(x/\sqrt n))$. At $t=t_+(x/\sqrt n)$,
+A bounded phase covers fixed shifts. Shifts of order $\sqrt m$ can leave that window, but $(m+k)/\sqrt n$ stays in the fixed neighborhood of $c_*$ uniformly for $|k|\le B\sqrt m$. We use the relative two-term estimate for $Q$ on that whole neighborhood. At fixed $n$ write $\Phi(x)=x F_{x/\sqrt n}(t_+(x/\sqrt n))$. At $t=t_+(x/\sqrt n)$,
 \[
  \Phi'(x)=-\log(1-t),\qquad
  x\Phi''(x)=\frac{2t}{2t-1}.
@@ -50,9 +54,16 @@ Take $\ell=\lfloor u\sqrt m\rfloor$ for fixed $u>0$. At $k=-\ell$ the shifted la
 \]
 The wrong sides cost at most $(a/d)^\ell$ and $(d/b)^\ell$ respectively. Restriction followed by division by the side probabilities gives one-sided transforms of the two conditional variables, reversing the sign on the low side.
 
-For completeness, take any subsequential weak limit on the compactified line of either oriented variable $X_m$. The bound at $2u$ excludes mass at $+\infty$ and gives uniform integrability of $\exp(\ell X_m/\sqrt m)$, since $\lfloor2u\sqrt m\rfloor\ge2\ell$. On bounded sets the varying exponents converge uniformly, and the negative tail is uniformly negligible for $u>0$. Thus the limit transform on the finite line is $\exp(\sigma^2u^2/2)$. Letting $u\downarrow0$ rules out mass at $-\infty$ by dominated convergence using any fixed positive exponent. Exponential tilting at an interior $u_0>0$ now gives ordinary two-sided moment generating function uniqueness near zero. Undo the tilt and the low-side sign. The relative-error version follows by Taylor expansion.
+On the corresponding conditional spaces put $X_m=\sqrt m\log(a/Y)$ on the low side and $X_m=\sqrt m\log(Y/b)$ on the high side. Write $s_m(u)=\lfloor u\sqrt m\rfloor/\sqrt m$. For every fixed $u>0$ and all sufficiently large $m$,
+\[
+ e^{2s_m(u)X_m}\le 1+e^{s_m(2u)X_m},\qquad
+ e^{s_m(u)X_m}\mathbf1_{\{X_m<-K\}}\le e^{-uK/2}\quad(K>0).
+\]
+Indeed $s_m(2u)\ge 2s_m(u)$ and $s_m(u)\ge u/2$. The transform bound at $2u$ thus gives uniform integrability and excludes escape to $+\infty$. The second inequality controls the negative tail.
+
+Take any subsequential weak limit on the compactified line. On bounded sets the varying exponential functions converge uniformly. By the tail bounds the finite part of the limit has transform $\exp(\sigma^2u^2/2)$ for every $u>0$, with the stated variance on each side. Let $u\downarrow0$. The majorant $1+e^{u_0x}$ for $0<u\le u_0$ shows that the finite part has mass one. Exponential tilting at $u_0>0$ now gives uniqueness by the ordinary moment generating function on a neighborhood of zero. Undoing the tilt identifies the normal law. Reversing the low-side sign preserves it. Taylor expansion gives the relative-error version.
 
 ## Mystery ledger · ej + tt
 
 * Fixed shifts give the two atom weights. Shifts of order $\sqrt m$ recover both conditional widths without any sample-to-graph coupling. The extra variance is the curvature of the large contribution. A separate hand check agreed on both variances and the one-sided transform argument.
-* Open. Does the upper peak typically come from a single extreme observation? The graph calculation does not identify a sample coordinate. A directed comparison with sharp high-moment and stretched-exponential sum results is still needed. Do not infer novelty from the returned report. A future assembled manuscript needs its own fresh cold referee.
+* Open. Does the upper peak typically come from a single extreme observation? The graph calculation does not identify a sample coordinate. The independent-sum comparison and primary-source check are recorded in §4 of the returned comparison, `2026-12-12-skewness-window-comparison.md` and `2026-12-12-bm-input.md`. They address the total moment. The graph argument also gives relative control when the large component is rare. Do not infer novelty from the returned report. A future assembled manuscript needs its own fresh cold referee.
