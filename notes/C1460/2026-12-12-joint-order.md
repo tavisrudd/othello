@@ -37,6 +37,8 @@ on the Euclidean ray. This has virtually solvable monodromy.
 
 ## When the inequivalence is automatic
 
+Test this on the original punctured line before enlarging the field. A ramified cover can kill a reflection. We only use algebraic base change after proving independence.
+
 Different edge counts give different longest unipotent blocks at infinity. Different physical thresholds also suffice. At the larger threshold the corresponding pencil has nontrivial local monodromy, while the pencil with smaller threshold is smooth there. Both tests allow repeated masses.
 
 **For lists with distinct subset sums within each list, any two different mass multisets suffice, even at the same threshold.** Here is the extra argument.
