@@ -15,7 +15,7 @@ For tied values and arbitrary positive masses $p_i$, the degree in the highest d
 \]
 This includes zero entries of $h$. The condition is unchanged by common rescaling of the masses. Negative signs in $\lambda_i$ matter. The differential order remains $r$.
 
-**Proof.** In the unscaled coordinates $X_i=wz^{m_i}$, the projective image is the hypersurface
+**Proof.** In the unscaled coordinates $X_i=wz^{m_i}$, the projective image closure is the hypersurface
 $X^{h_+}-X^{h_-}=0$. Indeed all monomial relations are multiples of this one by grouping monomials with equal exponent and factoring differences of powers. Both terms have degree $D$. Distinct points exclude $D=1$.
 
 The order note identifies derivative degree with the function-field degree of the projection whose rows are $(p_i a_i^j)_i$, $0\le j\le r$. Its center is the point $u=[\lambda_i/p_i]$, by the leading coefficient in Lagrange interpolation on $r+2$ nodes of polynomials of degree at most $r$. Every entry is nonzero. Hence the center lies on the hypersurface precisely under the displayed product condition. If it lies there, it is smooth since a partial derivative in any coordinate with $h_i\ne0$ is nonzero on the torus.
@@ -30,7 +30,7 @@ Take $0,1,b,1+b$ for irrational $b>1$, and order the corresponding square coordi
 \]
 In contrast, the likelihood projection of the scaled square has rows $p_i(1,m_{i1},m_{i2})$ written as columns. Its center is $[h_i/p_i]$, so the same line computation gives a drop precisely at $R=1$. This is also the square case of the toric likelihood comparison in the audit.
 
-| Positive weights in that order, up to normalization | Derivative degree | Likelihood degree |
+| Positive weights in that order, up to normalization | Derivative degree | Generic complex likelihood degree |
 |---|---:|---:|
 | $1,1,1,1$ | 2 | 1 |
 | $b-1,b+1,b+1,b-1$ | 1 | 2 |
