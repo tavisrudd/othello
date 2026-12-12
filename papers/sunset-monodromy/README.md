@@ -1,5 +1,7 @@
 # Integral Monodromy of the Two-Dimensional Sunset Pencil
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25133022-blue.svg)](https://doi.org/10.5281/zenodo.25133022) · Originally published 2026-12-12 ([10.5281/zenodo.25133023](https://doi.org/10.5281/zenodo.25133023))
+
 Tavis Rudd · Working notes · December 2026
 
 [Integral monodromy (PDF)](sunset-monodromy.pdf) · [Congruence images (PDF)](sunset-congruence.pdf) · [First visual guide](visual_proof/integral-guide.pdf) · [Second visual guide](visual_proof/level-guide.pdf) · [Build instructions](#build)
@@ -77,7 +79,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Integral Monodromy of the Two-Dimensional Sunset Pencil*, working notes, December 2026.
+Tavis Rudd, *Integral Monodromy of the Two-Dimensional Sunset Pencil*, working notes, December 2026, DOI [10.5281/zenodo.25133022](https://doi.org/10.5281/zenodo.25133022).
 
 ## License
 
