@@ -144,3 +144,21 @@ their applicable locations. No separate visual companion in this first deposit.
   =7fed9801bb78f932151f8e7cea6e0cb0634de803a41b99c929b9668b9ad56ed3=.
   The catalogue and abstract were copied to the local summary mirror.
   No push. Tavis owns publication and the DOI.
+
+* Published record and metadata patch
+
+Zenodo concept =10.5281/zenodo.25136068= resolves to the entry for
+=Recognizing Symplectic Graphs from Affine Designs=. The records API and
+its versions list showed one release, =v0.1.0= on 12 December 2026,
+=10.5281/zenodo.25136069=. Tavis supplied the concept DOI.
+
+Authoritative README and index =e9d5ecdcebe7cc2ba42850fdf05c53e1810b5716=.
+Same reviewed scope, no manuscript or PDF changes. The protected-text
+comparison and export audit passed. The clean local mirror reproduced
+the same PDF, matched all 16 source files and verified the 18-file
+manifest. Mirror =37493e840026d7b6acbbd098b6c0006ef7d0c618=,
+lightweight tag =v0.1.1=, exported-content SHA-256
+=78beb35f4f37a7de986e9c0c5e7a23b69935d8bd219a46135a5e2f0923dd1075=.
+The summary has the finite-geometry entry, map node, concept and first
+release links at =49dbed618= with local summary mirror =55d235d=.
+The private extension is outside this release.
