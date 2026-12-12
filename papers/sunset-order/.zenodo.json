@@ -1,0 +1,23 @@
+{
+  "title": "The Picard-Fuchs Order of the Two-Dimensional Sunset Pencil",
+  "description": "We determine the Picard-Fuchs order of the two-dimensional sunset pencil for every list of two or more positive masses. The order depends only on the multiplicities of equal masses and agrees with the formula predicted by Lairez and Vanhove for distinct masses. Coincidences among signed sums of distinct masses can merge thresholds while preserving the order. The same number is the least scalar differential order of the associated planar walk’s radial Cauchy transform and the minimum coefficient degree of a polynomial recurrence for its moments when the shift width is unrestricted.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "Picard-Fuchs equations",
+    "sunset pencil",
+    "Feynman integrals",
+    "planar random walks",
+    "moment recurrences"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

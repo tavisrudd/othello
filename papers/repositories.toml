@@ -997,3 +997,11 @@ paper_ids = ["skewness_distribution"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "sunset-order"
+source = "papers/sunset-order"
+paper_ids = ["sunset_order"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"

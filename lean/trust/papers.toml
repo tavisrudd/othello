@@ -487,3 +487,9 @@ id = "skewness_distribution"
 dir = "papers/skewness-distribution"
 main = "main.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sunset_order"
+dir = "papers/sunset-order"
+main = "sunset-order.tex"
+lane = "cubic-threefolds"

@@ -1,0 +1,551 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How a walk counts the order of a sunset period},
+ pdfauthor={Tavis Rudd},pdfsubject={The Picard-Fuchs Order of the Two-Dimensional Sunset Pencil}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{cobalt}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
+\newcommand{\sub}[1]{{\sz{16}{18}#1\par}\smallskip}
+\newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sz{23}{26}#3\par}\vspace{5pt}
+ {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
+\newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
+ {\centering\sz{13}{16}\bfseries #1\par}
+ \vspace{14pt}\mono{VISUAL PROOF / SUNSET PERIODS}\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
+\newcommand{\D}{\mathcal D}
+\tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
+ ghost/.style={ochre,dashed,thick},every node/.style={inner sep=2pt}}
+\newcommand{\startfig}{\par\vspace{10pt}\begingroup\centering}
+\newcommand{\stopfig}{\par\endgroup\vspace{10pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\im}{im}
+\newcommand{\first}[2]{\draw[red,line width=1pt,fill=white] (#1,#2) ++(-3pt,-3pt) rectangle ++(6pt,6pt);}
+\newcommand{\second}[2]{\draw[ochre,line width=1pt,fill=white] (#1,#2) circle (3.4pt);}
+\newcommand{\kept}[2]{\fill[cobalt] (#1,#2) circle (3.25pt);}
+\newcommand{\chains}{%
+ \foreach \from/\to/\ht in {0/4/5,1/3/4,1/3/3,1/3/2,2/2/1,2/2/0}{
+  \ifnum\from<\to
+    \pgfmathtruncatemacro{\prev}{\to-1}
+    \foreach \i in {\from,...,\prev}{
+      \draw[->,secondary,shorten >=5pt,shorten <=5pt] ({\i+1},\ht)--(\i,\ht);
+      \ifnum\i<\prev\kept{\i}{\ht}\else\second{\i}{\ht}\fi}
+  \fi
+  \first{\to}{\ht}}
+}
+\newcommand{\barcode}[3]{%
+ \foreach \fr/\last/\yy in {0/4/5,1/3/4,1/3/3,1/3/2,2/2/1,2/2/0}{
+  \pgfmathtruncatemacro{\endcol}{\last-#1}
+  \ifnum\fr>\endcol\else
+    \draw[cobalt] (\fr,\yy)--(\endcol,\yy);
+    \foreach \cc in {\fr,...,\endcol}{\kept{\cc}{\yy}}
+  \fi}
+ \node at ({2-.5*#1},6.3) {#2};\node at ({2-.5*#1},-1.2) {$#3$};}
+\begin{document}
+\color{ink}\sz{10.5}{12.6}
+\abovedisplayskip=10pt\belowdisplayskip=10pt
+\abovedisplayshortskip=8pt\belowdisplayshortskip=9pt
+\mono{VISUAL PROOF / SUNSET PERIODS}\par
+\vfill
+\begin{minipage}[c]{.455\linewidth}
+ {\sz{34}{39}How a walk counts\\the order of a\\sunset period\par}
+ \vspace{15pt}
+ {\sz{15}{19}A visual guide to the proof\par}
+ \vspace{28pt}
+ {\sz{13}{16}The Picard--Fuchs Order of the\\Two-Dimensional Sunset Pencil\par}
+ \vspace{9pt}
+ \mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}[c]{.505\linewidth}
+ \centering
+ \begin{tikzpicture}[x=1.95cm,y=.87cm]
+ \chains
+ \foreach \k in {0,...,4}{\node[secondary] at (\k,5.85) {$\k$};}
+ \node[left] at (-.24,5.85) {\mono{LEVEL}};
+ \first{-.15}{-1.2}\node[right=5pt] at (-.15,-1.2) {first loss};
+ \second{1.46}{-1.2}\node[right=5pt] at (1.46,-1.2) {second loss};
+ \kept{3.17}{-1.2}\node[right=5pt] at (3.17,-1.2) {survives};
+ \end{tikzpicture}
+ \par\vspace{14pt}\raggedright
+ \captionline{Exact Jordan chains for four distinct positive masses.
+ The arrows act to the left. Taking the image removes the last point
+ of each row. Taking the image twice leaves six of the sixteen points.
+ Six is the least differential order of the projective period equation.}
+\end{minipage}
+\vfill\ruleline\vspace{10pt}
+\mono{VISUAL PROOF / SUNSET PERIODS}\hfill\mono{SEVEN PLATES}
+
+\plate{1}{THE TORUS PERIOD}{One closed cycle gives a planar walk}
+{A graph with two vertices and four edges has three independent loops. Four planar steps also have three free angles after fixing a common rotation.}
+\begin{panel}
+\sub{The projective question}
+For $n\ge2$ parallel edges with positive masses $m_i$, set
+\[
+ F_s=\Big(\prod x_i\Big)
+ \left[\Big(\sum x_i^{-1}\Big)\Big(\sum m_i^2 x_i\Big)-s\right].
+\]
+The variable $s$ is the external momentum squared. The sunset form is
+$\omega_s=\Omega_0/F_s$ on projective space of dimension $n-1$, with
+$\Omega_0$ the contraction of the volume form by the Euler field.
+\startfig
+\begin{tikzpicture}[x=1.28cm,y=1cm]
+ \foreach \h/\k in {2.05/1,.68/2,-.68/3,-2.05/4}{
+  \draw[cobalt,line width=1pt] (0,0)..controls(1,\h) and (3,\h)..(4,0)
+   node[midway,fill=white] {$m_{\k}$};}
+ \draw[axis,thick] (-1.68,0)--node[above] {$p_{\rm ext}$} (0,0);
+ \draw[axis,thick] (4,0)--node[above] {$p_{\rm ext}$} (5.68,0);
+ \foreach \x in {0,4}{\fill[ink] (\x,0) circle (3pt);}
+\end{tikzpicture}
+\stopfig
+\captionline{The sunset graph with $s=p_{\rm ext}^2$. Curvature only separates
+the edges. The four labels specify the lengths in the walk at right.}
+\medskip
+
+We want the least order of a rational differential operator in $s$
+that makes $\omega_s$ exact, with the primitive regular everywhere
+on $U_s=\mathbb P^{n-1}\setminus\{F_s=0\}$. Integrating over a chain with boundary can give an extra boundary term.
+\end{panel}\hfill
+\begin{panel}
+\sub{A cycle detected at infinity}
+Set $x_i=e^{\mathrm i\theta_i}/m_i$ and fix one angle. The expression
+in brackets becomes $H-s$ for
+\[
+                    H=\left|\sum m_i e^{\mathrm i\theta_i}\right|^2.
+\]
+The logarithmic differentials give uniform angles. This torus is a
+closed cycle for $|s|>(\sum m_i)^2$.
+\startfig
+\begin{tikzpicture}[x=1.14cm,y=1.14cm]
+ \draw[flow,line width=1.2pt] (0,0)--node[below] {$1$} (1,0);
+ \draw[flow,line width=1.2pt] (1,0)--node[right] {$2$} (1,2);
+ \draw[flow,line width=1.2pt] (1,2)--node[above] {$3$} (-2,2);
+ \draw[flow,line width=1.2pt] (-2,2)--node[left] {$4$} (-2,-2);
+ \draw[->,red,thick,dashed] (0,0)--node[below right] {$\sqrt H$} (-2,-2);
+ \fill[ink] (0,0) circle (2pt);\node[above=4pt] at (0,0) {start};
+ \node[right] at (1.94,.77) {$\displaystyle G(s)=\E\,\frac1{s-H}$};
+ \node[right] at (1.94,-.38) {$\displaystyle\phantom{G(s)}=\frac1s+\frac{\E H}{s^2}+\cdots$};
+\end{tikzpicture}
+\stopfig
+\captionline{One exact walk of lengths $1,2,3,4$ ends at $(-2,-2)$,
+so $H=8$. The expectation averages over all directions. Up to a fixed
+nonzero constant, $G$ is the integral of $\omega_s$ on the torus.}
+\end{panel}
+\takeaway{Every projectively exact relation annihilates $G$. Plates 6 and 7 will prove the converse.}
+
+\plate{2}{COUNTING STATES}{Equal masses and equal sums have different effects}
+{A balanced signed sum is a coincidence of frequencies. Repeating a mass changes the number of coordinates in the product system.}
+\begin{panel}
+\sub{Remove two factorials}
+Let $M_r=\E H^r$. In expanding $H^r$, an angle survives integration
+only when its exponents match in the two conjugate factors. Thus
+\[
+ M_r=\sum_{r_1+\cdots+r_n=r}
+ \binom r{r_1,\ldots,r_n}^{\!2}\prod_i m_i^{2r_i}.
+\]
+Dividing by $(r!)^2$ makes the sum a product of series,
+\[
+ F(u)=\sum_{r\ge0}\frac{M_r u^r}{(r!)^2}
+  =\prod_{i=1}^n f_{m_i}(u),\qquad
+ f_a(u)=\sum_{r\ge0}\frac{a^{2r}u^r}{(r!)^2}.
+\]
+Each factor has just two coordinates, $y=f_a$ and $\vartheta y$,
+since $\vartheta=u\,d/du$ gives $\vartheta^2 y=a^2u y$.
+\startfig
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \x/\y/\txt in {0/1.9/{y\,y},0/0/{\vartheta y\,\vartheta y},-2.8/.95/{y\,\vartheta y},2.8/.95/{\vartheta y\,y}}{
+  \node[cobalt] at (\x,\y) {$\txt$};}
+ \draw[<->,red,thick] (-1.9,.95)--node[above,ink] {same product} (1.9,.95);
+ \draw[secondary] (-2.3,1.32)--(-.52,1.82) (.52,1.82)--(2.3,1.32)
+ (-2.3,.58)--(-.65,.09) (.65,.09)--(2.3,.58);
+\end{tikzpicture}
+\stopfig
+\captionline{Two identical factors have only three symmetric coordinates.
+They are indexed by the number of differentiated copies.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Count by level}
+For each distinct mass $a_j$ of multiplicity $n_j$, choose $k_j$
+differentiated copies, $0\le k_j\le n_j$. Level is the total $\sum k_j$.
+The level counts are the coefficients of
+\[
+ B(z)=\prod_j(1+z+\cdots+z^{n_j}),\qquad D=B(1).
+\]
+\startfig
+\begin{tikzpicture}[x=1.06cm,y=.535cm]
+ \foreach \shift/\lab in {0/{1,2,3,4},6/{1,1,3,5}}{
+ \begin{scope}[xshift=\shift cm]
+ \node at (2,7.72) {$(\lab)$};
+ \foreach \x in {0,...,4}{\node at (\x,-.75) {$\x$};}
+ \draw[secondary] (-.4,0)--(4.4,0);
+ \ifnum\shift=0
+ \foreach \x/\h in {0/1,1/4,2/6,3/4,4/1}{\foreach \y in {1,...,\h}{\kept{\x}{\y}}}
+ \node at (2,-2) {$D=16$};
+ \else
+ \foreach \x/\h in {0/1,1/3,2/4,3/3,4/1}{\foreach \y in {1,...,\h}{\kept{\x}{\y}}}
+ \node at (2,-2) {$D=12$};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\stopfig
+\captionline{Exact level sizes. The left walk satisfies $1+4=2+3$.
+Changing $4$ to $5$ breaks the balance but leaves all sixteen
+coordinates. On the right the repeat changes the middle level
+from six to four.}
+\end{panel}
+\takeaway{The product gives an upper bound of $D$ states for $F$. To prove minimality we must detect every one.}
+
+\plate{3}{THE OSCILLATORY BASIS}{A loop separates the masses even when sums coincide}
+{Substitute $u=-t^2/4$. The equation of one Bessel factor has two waves at infinity, with phases $e^{\pm\mathrm i a t}$ and common size $t^{-1/2}$.}
+\begin{panel}
+\sub{What can a rational observation miss?}
+The waves have expansions to all orders with derivatives (Section 2).
+Choose a rational row $r$ of the product system and a matrix $\Phi$
+of independent solutions built from the waves. A product column has frequency
+$\lambda=\sum_j(n_j-2k_j)a_j$, where now $k_j$ counts minus signs.
+Let $V$ be the space of constant columns $\xi$ with $r\Phi\xi=0$.
+\startfig
+\begin{tikzpicture}[x=.83cm,y=.97cm]
+ \node at (0,2.52) {Two products at frequency zero};
+ \node[cobalt] at (-3,1.59) {$+1-2-3+4$};
+ \node[red] at (3,1.59) {$-1+2+3-4$};
+ \draw[flow] (-3,1.26)--(-.12,.25);
+ \draw[->,red,thick,dashed] (3,1.26)--(.12,.25);
+ \draw[axis] (-5,0)--(5.25,0) node[right] {$\lambda$};
+ \draw[ink] (0,.14)--(0,-.14) node[below] {$0$};
+\end{tikzpicture}
+\stopfig
+\captionline{Averaging against each conjugate frequency on $[T,2T]$
+as $T\to\infty$ separates different frequencies at every order. The
+two zero waves still share the same frequency.}
+\medskip
+
+Each frequency part of a zero output now decays faster than every
+power, as do its derivatives. Stack the independent derivative rows
+of $r$ in $C$. At large $t$, $\ker(C\Phi)=V$ by uniqueness.
+A rational right inverse $C^+$ gives
+\[
+ \operatorname{dist}(\xi_\lambda,V)
+ \le\|\Phi^{-1}C^+\|\,\|C\Phi\xi_\lambda\|\longrightarrow0
+\]
+since the first factor grows at most polynomially. Thus the frequency
+parts really belong to $V$.
+\end{panel}\hfill
+\begin{panel}
+\sub{What changes one sign?}
+At zero one solution is regular and the other contains a logarithm.
+A loop adds a multiple of the regular solution to the second. In the
+wave basis the regular solution has both signs, so the logarithm of
+the loop has nonzero entries in both off-diagonal positions.
+\startfig
+\begin{tikzpicture}[x=.58cm,y=1cm]
+ \draw[axis] (-9,0)--(9.2,0);
+ \foreach \a in {1,2,3,4}{
+   \draw[flow] (0,.23) .. controls (0,{.7*\a}) and ({2*\a},{.7*\a}) .. ({2*\a},.22);
+   \draw[->,red,dashed,thick] (0,.23) .. controls (0,{.7*\a}) and ({-2*\a},{.7*\a}) .. ({-2*\a},.22);
+   \foreach \sg in {-1,1}{
+   \pgfmathtruncatemacro{\dlt}{2*\sg*\a}
+   \draw (\dlt,.105)--(\dlt,-.105) node[below] {$\dlt$};}}
+ \node[below] at (0,-.105) {$0$};
+ \node at (0,2.88) {Frequency change from one flip};
+\end{tikzpicture}
+\stopfig
+\captionline{Exact changes for $1,2,3,4$. Arcs indicate one operation.
+The two directions are drawn with different strokes. All eight changes
+can be distinguished.}
+\medskip
+
+The space $V$ is invariant under a loop and under multiplying each
+frequency by $e^{\mathrm i\lambda x}$. Conjugate the logarithm of the
+loop by these phases. Its terms act one factor at a time. Their
+nonconstant frequencies are $\pm2a_j$, all distinct. Taking coefficients
+separates both moves in every factor.
+
+\medskip
+The commutators have one-dimensional joint weight spaces. Interpolation
+isolates any occupied coordinate in $V$. The moves then reach them all,
+so a nonzero row has $V=0$ and its derivatives span every row.
+\end{panel}
+\takeaway{Every nonzero rational row detects the entire $D$-dimensional system. This is the simplicity used in both transforms.}
+
+\plate{4}{THE LOWER LIMIT}{A Laplace transform can lose one place per chain}
+{Extending a function by zero before differentiating can create a point mass. The local logarithm tells us when an equation survives this extension.}
+\begin{panel}
+\sub{Take a jump across the positive ray}
+Consider a simple system $Y'=(A+R/u)Y$ of size $r$, with local
+solution matrix $P(u)\exp(J\log u)$, $P$ meromorphic and $J$
+nilpotent. Take a nonzero output $f$ with at most exponential growth, along with its derivatives. Assume $eP$ is holomorphic for its constant row $e$.
+\startfig
+\begin{tikzpicture}[x=1.28cm,y=1cm]
+ \draw[axis] (-1.4,0)--(7.1,0) node[right] {$u$};
+ \draw[secondary] (0,-1.55)--(0,1.7);
+ \draw[red,thick,dashed] (.1,0)--(6.6,0);
+ \draw[flow] (5.83,.33)--(.75,.33);
+ \draw[flow] (.75,-.33)--(5.83,-.33);
+ \draw[ink,fill=white] (0,0) circle (2.8pt);
+ \node[left] at (-.03,-.32) {$0$};
+ \node at (3.27,1.1) {$\log(-u)=\log u-\mathrm i\pi$};
+ \node at (3.27,-1.1) {$\log(-u)=\log u+\mathrm i\pi$};
+\end{tikzpicture}
+\stopfig
+\captionline{Boundary values for $u>0$. Below minus above gives
+$2\pi\mathrm i$ on the positive ray. There is no jump on the negative ray.}
+\medskip
+
+Choose $v_1$ with $Jv_1=v$ and $Jv=0$. If $f=ePv$, then
+\[
+ eP\exp(J\log(-u))v_1=ePv_1+f\log(-u).
+\]
+The jump is $2\pi\mathrm i$ times $f$ extended by zero.
+Taking boundary values commutes with distributional differentiation.
+Every polynomial differential equation of the row therefore kills this extension as well.
+\end{panel}\hfill
+\begin{panel}
+\sub{Which poles are missing?}
+In the local coordinates of $P$, differentiation takes a row
+$q$ to $q'+qJ/u$. From constant rows we obtain simple poles whose
+coefficients annihilate $\ker J$. Higher poles with the same restriction
+follow by differentiating again.
+\startfig
+\begin{tikzpicture}[x=1.6cm,y=.83cm]
+ \foreach \x/\lab in {0/{u^{-1}},1/{u^{-2}},2/{u^{-3}},3/{u^{-4}}}{
+  \node at (\x,3.5) {$\lab$};
+  \foreach \y in {0,1}{\first{\x}{\y}}
+  \foreach \y in {2,2.6}{\kept{\x}{\y}}}
+ \foreach \x in {0,1,2,3}{
+  \foreach \y in {0,1}{\draw[->,red,shorten <=6pt,shorten >=6pt] (\x,\y)--++(1,0);}}
+ \node[right] at (3.6,2.29) {available poles};
+ \node[right,align=left] at (3.89,.47) {missing on\\two chains};
+ \node[anchor=east] at (-.28,.5) {$\ker J$};
+\end{tikzpicture}
+\stopfig
+\captionline{Example with two chains of length two. Open squares are quotient directions.
+Each string starts with a simple pole and continues by differentiation. The
+arrows omit nonzero scalar factors.}
+\medskip
+
+Lemma 3.1 proves exactness. Taking principal parts on $\ker J$ gives
+a quotient with coefficients in $(\ker J)^*$. Its kernel is precisely
+the module generated by $e$. After transformation $\partial_u$ acts as multiplication by $s$.
+The entire Laurent system has rank $r$ over $\C(s)$ when $hI+R$ is
+invertible for negative integers $h$. Each missing string has rank one.
+In the cases at hand this gives the positive order
+\[
+                         r-\dim\ker J .
+\]
+\end{panel}
+\takeaway{The jump controls the endpoint. The principal parts count the loss exactly.}
+
+\plate{5}{TWO TRANSFORMS}{Restore a factorial, then restore another}
+{The first transform gives a system on the image of $N$. The rank of the second is the dimension of the image of $N^2$.}
+\begin{panel}
+\sub{What is being transformed?}
+For $t>0$ and $s>(\sum m_i)^2$,
+\[
+ \begin{aligned}
+ \phi(t)&=\frac1t\int_0^\infty e^{-u/t}F(u)\,du
+       =\sum_{r\ge0}\frac{M_r t^r}{r!},\\
+ G(s)&=\int_0^\infty e^{-st}\phi(t)\,dt
+       =\sum_{r\ge0}\frac{M_r}{s^{r+1}} .
+ \end{aligned}
+\]
+Write the product system as $\vartheta Y=(N+uL_0)Y$. On columns,
+$N$ lowers the level by one and $L_0$ raises it by one. The first transform has coordinates
+$U$ in $S=\im N$ with
+\[
+ tU'=N(I-tL_0)^{-1}U.
+\]
+Its local logarithm is governed by $N|_S$. Section 4 verifies the
+second application of Lemma 3.1 by rescaling level $k$ by $t^{-k}$.
+\startfig
+\begin{tikzpicture}[x=1.6cm,y=.82cm]
+ \foreach \i in {0,...,4}{\kept{\i}{0}\node[below=5pt] at (\i,0) {$v_{\i}$};}
+ \foreach \i in {1,...,4}{\draw[flow,shorten <=5pt,shorten >=5pt] (\i,0)--++(-1,0) node[midway,above] {$N$};}
+\end{tikzpicture}
+\stopfig
+\captionline{The longest chain for four steps, in a basis scaled to
+unit arrows. Its first vector $v_0=N^2v_2$ has a logarithmic partner
+both before and after the first transformation.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Count what survives}
+Every chain runs from some level $k$ to level $n-k$. This follows
+by the raising and lowering calculation of Section 2. A chain contributes
+one point to level $\lfloor n/2\rfloor$. Those long enough to survive
+one cut contribute one point to level $\lfloor(n-1)/2\rfloor$.
+\startfig
+\begin{tikzpicture}[x=.61cm,y=.56cm]
+ \barcode{0}{$F$}{16}
+ \begin{scope}[xshift=4.2cm]\barcode{1}{$\phi$}{10}\end{scope}
+ \begin{scope}[xshift=8.4cm]\barcode{2}{$G$}{6}\end{scope}
+ \draw[->,secondary] (2.83,6.3)--(7.54,6.3) node[midway,above] {$-6$};
+ \draw[->,secondary] (9.2,6.3)--(13.91,6.3) node[midway,above] {$-4$};
+\end{tikzpicture}
+\stopfig
+\captionline{Four distinct masses. The six rows have lengths
+$5,3,3,3,1,1$. After the first loss two rows disappear. The next
+loss therefore costs only four places.}
+\medskip
+
+With $b$ and $c$ the two level counts in that order, the least order is
+\[
+                      d=D-b-c .
+\]
+For $(1,1,3,5)$ it is $12-4-3=5$. For odd $n$ the two levels coincide
+and we subtract the middle count twice.
+\end{panel}
+\takeaway{For distinct masses the two subtractions combine by Pascal's identity to give the order in Lairez--Vanhove (4.6).}
+
+\plate{6}{RESOLVING THE PENCIL}{Remove a boundary factor without adding a pole}
+{For $n\ge3$ we need a smooth compact hypersurface carrying the residue. The changes of coordinates must leave the original open set untouched.}
+\begin{panel}
+\sub{The two ends of a chart}
+Blow up coordinate subspaces where at least two coordinates vanish,
+starting with points. All centres are in $F_s=0$. In a chart with
+a chosen ordering write
+\[
+ x_1=1,\qquad x_j=t_1\cdots t_{j-1},\qquad P_0=\prod t_i .
+\]
+The strict equation is $AB_0=sP_0$. Here $A=\sum m_i^2 x_i$ uses
+prefixes of the chart, and $B_0=P_0\sum x_i^{-1}$ uses suffixes.
+\startfig
+\begin{tikzpicture}[x=1.48cm,y=1cm]
+ \draw[secondary] (0,0)--(6,0);
+ \foreach \i in {1,2,4,6,7}{
+  \kept{\i-1}{0}\node[below=5pt] at (\i-1,0) {$t_{\i}$};}
+ \foreach \i in {3,5}{
+   \first{\i-1}{0}\node[below=5pt,red] at (\i-1,0) {$t_{\i}=0$};}
+ \draw[cobalt,thick] (-.16,.41)--(-.16,.68)--(1.16,.68)--(1.16,.41);
+ \draw[ochre,thick,dashed] (4.84,.41)--(4.84,.68)--(6.16,.68)--(6.16,.41);
+ \node at (.5,1.08) {$A$};
+ \node at (5.5,1.08) {$B_0$};
+ \node at (3,-1.35) {$A=m_1^2+m_2^2 t_1+m_3^2t_1t_2\qquad B_0=1+t_7+t_6t_7$};
+\end{tikzpicture}
+\stopfig
+\captionline{Exact restriction for eight edges on the stratum where
+only $t_3$ and $t_5$ vanish. At a common zero, differentiating in
+$t_2$ and $t_6$ gives two independent directions.}
+\medskip
+
+In general the first and last vanishing coordinates separate the
+variables in this way. Near a common zero we can use independent
+coordinates $a,b$ for the two factors and $z_1,\ldots,z_h$ for the
+vanishing boundary coordinates.
+\end{panel}\hfill
+\begin{panel}
+\sub{One blowup, two charts}
+The local equation is $ab=s z_1\cdots z_h$. Replace the centre
+$a=z_1=0$ by its directions. Put $Z'=z_2\cdots z_h$.
+\startfig
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node at (0,3.37) {$ab=s z_1 Z'$};
+ \draw[flow] (-.32,3.06)--(-2.96,1.84) node[midway,above left] {$z_1=av$};
+ \draw[->,ochre,dashed,thick] (.32,3.06)--(2.96,1.84) node[midway,above right] {$a=z_1w$};
+ \node at (-2.96,1.51) {$b=svZ'$};
+ \node at (2.96,1.51) {$wb=sZ'$};
+ \node[cobalt] at (-2.96,.83) {smooth};
+ \node[ochre] at (2.96,.83) {one fewer factor};
+ \draw[->,ochre,dashed,thick] (2.96,.52)--(2.96,-.31);
+ \node at (2.96,-.66) {repeat until $wb=s$};
+\end{tikzpicture}
+\stopfig
+\captionline{Exact local substitutions. The second chart may still be
+singular before the final step. Take $s\ne0$.}
+\medskip
+
+The exceptional factor cancels in the form. For example the first chart gives
+\[
+ \frac{da\wedge dz_1}{ab-s z_1 Z'}
+   =\frac{a\,da\wedge dv}{a(b-svZ')}
+   =\frac{da\wedge dv}{b-svZ'} .
+\]
+The other differentials and a nonzero local unit are suppressed.
+Proposition 5.1 proves that the strict hypersurface $X_s$ is smooth
+for $s$ outside zero and the squared signed sums $(\sum_i\pm m_i)^2$. Adjunction and connectedness give one holomorphic top
+form up to scale, the residue $\eta_s$.
+\end{panel}
+\takeaway{Every centre lies over the original pole. The original complement $U_s$ still sits inside the new complement.}
+
+\plate{7}{RETURN TO THE PROJECTIVE QUESTION}{Why one cycle detects the whole relation}
+{The geometric input is a one-dimensional space of holomorphic top forms. The full middle cohomology can be much larger.}
+\begin{panel}
+\sub{Follow the residue}
+Work over the smooth parameter range. Deligne's semisimplicity and
+fixed part theorems give flat projections respecting Hodge types.
+Lemma 6.1 explains how to choose them even with repeated isomorphic
+summands. Just one projection acts as the identity on the top line.
+\startfig
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[secondary] (0,0) ellipse (4.92 and 1.84);
+ \draw[cobalt,thick] (-1.38,0) ellipse (2.52 and 1.28);
+ \draw[red,thick] (-2.65,-.56)--(-.51,.51);
+ \fill[red] (-1.58,-.025) circle (2.6pt);
+ \node[right] at (-1.62,-.4) {$\eta_s$};
+ \node[cobalt] at (-2.31,.74) {$\mathcal T$};
+ \node at (2.67,.31) {other summands};
+ \node at (2.67,-.32) {may occur};
+\end{tikzpicture}
+\stopfig
+\captionline{Schematic containment of the residue line in a simple
+local system $\mathcal T$. The top line can move inside $\mathcal T$
+as $s$ varies. Only the enclosing subsystem must be flat.}
+\medskip
+
+The residue image contains the line, hence all of $\mathcal T$ by
+simplicity. On restriction to $U_s$ this subsystem survives because
+the original torus integral is nonzero. Its kernel under restriction
+through the residue image must therefore vanish.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why ambient classes disappear}
+Let $p=n-1$ and let $Z$ be the resolved ambient variety. Exactness
+of the Gysin sequence makes the ambient classes the kernel of residue.
+\startfig
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node (a) at (-4.31,2.95) {$H^p(Z)$};
+ \node (b) at (-.63,2.95) {$H^p(Z\setminus X_s)$};
+ \node (c) at (3.69,2.95) {$\im\operatorname{Res}$};
+ \node (d) at (3.69,.3) {$H^p(U_s)$};
+ \draw[flow] (a)--(b);
+ \draw[flow] (b)--node[above] {residue} (c);
+ \draw[flow] (b)--node[below left] {restriction} (d);
+ \draw[->,red,dashed,thick] (c)--node[right] {$\rho$} (d);
+ \draw[->,secondary] (a.south) |- node[above,pos=.67] {zero} (d.west);
+\end{tikzpicture}
+\stopfig
+\captionline{The dashed map exists because the bottom route is zero.
+Exceptional classes miss $U_s$, and $F_s$ trivializes the $n$th power
+of the hyperplane bundle there. We suppress the Tate twist.}
+\medskip
+
+Continue the torus functional around loops. Its orbit spans the dual
+of the simple image $\rho(\mathcal T)$, since this span is nonzero and
+invariant. An equation killing $G$ kills every continuation. It therefore
+kills the class of $\omega_s$ by differentiation against flat cycles.
+Relative de Rham comparison gives the zero class over $\C(s)$ (Section 6).
+Since $U_s$ is affine, there is a primitive regular on $U_s$.
+
+\medskip
+For $n=2$ the complement is a projective line minus two points.
+Its first cohomology has dimension one, so the nonzero torus integral
+already detects the full class.
+\end{panel}
+\takeaway{The least order for one walk integral is the least order for projective exactness, for every list of positive masses.}
+\end{document}

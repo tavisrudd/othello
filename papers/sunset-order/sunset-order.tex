@@ -1,0 +1,805 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Picard-Fuchs Order of the Two-Dimensional Sunset Pencil},
+ pdfauthor={Tavis Rudd}, pdfsubject={Working Notes v0.1.0 on the projective order conjecture of Lairez and Vanhove},
+ pdfkeywords={sunset graph, banana graph, Picard-Fuchs equation, planar random walk, moment recurrence},
+ pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\ad}{ad}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\W}{\mathcal W}
+\newcommand{\V}{\mathcal V}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\kz}{\mathbf 0}
+\newcommand{\ep}{\varepsilon}
+\title{The Picard--Fuchs Order of the\\Two-Dimensional Sunset Pencil\\[.25em]
+\large Working Notes v0.1.0}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the order formula conjectured by Lairez and Vanhove for the
+two-dimensional sunset pencil with unit propagator powers. For $n\ge2$
+edges with distinct positive masses, the least order of a nonzero differential
+operator in the external momentum squared that makes the projective form
+exact is $2^n-\binom{n+1}{\lfloor(n+1)/2\rfloor}$. The primitive has no
+additional spatial poles. We give the order for every pattern of repeated
+positive masses. Coincident signed sums can merge thresholds without
+lowering the order. Two Laplace transforms give the minimal order
+for one torus period by shortening each surviving Jordan chain
+one place at a time. The holomorphic residue on a resolution of the
+pencil shows that its minimal equation holds for all closed periods.
+For a planar random walk with these masses as step lengths, the same
+order is the least possible maximum degree of the polynomial coefficients
+in a recurrence for the moments of the squared displacement. We allow
+any finite width and require the recurrence only for sufficiently large
+indices.
+\end{abstract}
+
+\section{One period and a projective question}
+
+Consider a walk of four steps in independent uniform directions.
+For lengths $1,2,3,4$ the first and last lengths add to the same
+number as the two middle ones. This gives a balanced collinear walk.
+For $1,2,3,5$ there is no such balance, although $1+2=3$ still
+gives coincident signed sums. In both cases the Cauchy
+transform of the squared distance from the origin satisfies a linear
+differential equation of least order six. Repeat one length, as in
+$1,1,3,5$, and the order drops to five. What distinguishes these two
+kinds of coincidence?
+
+The same question arises for the sunset graph, also called the banana
+graph, with $n$ parallel edges and $n-1$ loops. We work in dimension
+two with unit propagator powers. Write $s$ for the external momentum
+squared, $m_i>0$ for the masses and $p=n-1$. Set
+\[
+ F_s=\Big(\prod_{i=1}^n x_i\Big)
+ \left[\Big(\sum_{i=1}^n x_i^{-1}\Big)
+       \Big(\sum_{i=1}^n m_i^2x_i\Big)-s\right],\qquad
+ U_s=\PP^{p}\setminus\{F_s=0\},\qquad \omega_s=\frac{\Omega_0}{F_s}.
+\]
+Here $F_s$ expands to a homogeneous polynomial and $\Omega_0$ is the
+contraction of $\dd x_1\wedge\cdots\wedge\dd x_n$ by the Euler field.
+We seek a nonzero operator $L\in\C(s)[\partial_s]$ of least order with
+\begin{equation}\label{eq:cert}
+                  L\omega_s=\dd_x\beta_s,\qquad
+                  \beta_s\in\Gamma(U_s,\Omega^{p-1}_{U_s/\C(s)})
+\end{equation}
+on the generic fibre. One may clear denominators in $s$. Regularity on
+$U_s$ matters because an extra polar divisor could meet a cycle of
+integration. The question concerns closed periods. For the uncut integral
+over a chain one must also account for its boundary.
+
+Let $a_1,\ldots,a_l$ be the distinct masses, of multiplicities
+$n_1,\ldots,n_l$. Define
+\begin{equation}\label{eq:counts}
+ B(z)=\prod_{j=1}^l(1+z+\cdots+z^{n_j}),\qquad
+ D=B(1),\qquad b=[z^{\lfloor n/2\rfloor}]B,\qquad
+ c=[z^{\lfloor(n-1)/2\rfloor}]B .
+\end{equation}
+For odd $n$ we use the same coefficient twice. For independent uniform
+angles $\theta_i$ define
+\[
+ H=\left|\sum_i m_i e^{\ii\theta_i}\right|^2,\qquad
+ M_k=\E H^k,\qquad G(s)=\E\frac{1}{s-H}.
+\]
+
+\begin{theorem}\label{th:main}
+For every list of $n\ge2$ positive masses the least order in
+\eqref{eq:cert} is
+\[
+                         d=D-b-c .
+\]
+The monic operator of that order is the minimal homogeneous scalar
+operator of the germ $G$ at infinity. Its rational differential module
+is simple. The same order holds with indeterminate mass values of the
+given multiplicities. In particular it is $n-1$ for equal masses and
+$2^n-\binom{n+1}{\lfloor(n+1)/2\rfloor}$ for distinct masses.
+\end{theorem}
+
+The last two formulas follow by taking $B=1+\cdots+z^n$ and
+$B=(1+z)^n$, respectively. In the examples above the two polynomials
+are $(1+z)^4$ and $(1+z+z^2)(1+z)^2$. They give $16-6-4=6$ and
+$12-4-3=5$, respectively.
+
+\paragraph{Context.}
+Lairez and Vanhove \cite[\S4, Conjecture 4.0.1]{LV} conjectured the
+generic order in (4.6) and computed examples through six edges, with a
+modular experiment for seven. Their (4.7)--(4.8) discuss the leading
+coefficient. We treat the order separately from the location and
+multiplicities of apparent singularities. The generic number also
+occurs in the multivariable period counts of B\"onisch and collaborators
+\cite[\S4.2]{BF}, \cite[\S2.1]{BD}. The issue here is whether a single
+direction of differentiation and a single closed cycle realize the
+full indicated order, even after specializing masses.
+
+Indeed, on setting $x_i=e^{\ii\theta_i}/m_i$ and fixing a common rotation,
+$\omega_s$ becomes a constant times the product angle measure divided
+by $H-s$. The torus avoids the pole for $|s|>(\sum m_i)^2$. Up to a
+fixed nonzero factor its period is
+\begin{equation}\label{eq:series}
+ G(s)=\sum_{k\ge0}\frac{M_k}{s^{k+1}},\qquad
+ M_k=\sum_{r_1+\cdots+r_n=k}
+ \binom{k}{r_1,\ldots,r_n}^{\!2}\prod_i m_i^{2r_i}.
+\end{equation}
+Expanding a power and its conjugate proves the formula, as only matching
+exponents survive integration. This is the weighted series of Vanhove
+\cite[(32), (36)]{V}. Any operator in \eqref{eq:cert} kills it.
+
+\paragraph{The two steps of the proof.}
+First divide the coefficients $M_k$ by $(k!)^2$. The new series factors
+into Bessel functions. We prove that every nonzero rational row of
+their tensor system is cyclic, even when signed sums of masses coincide.
+Restoring one factorial at a time gives the ranks
+\[
+ \underbrace{D}_{\sum M_k u^k/(k!)^2}\quad
+ \longrightarrow\quad\underbrace{D-b}_{\sum M_k t^k/k!}\quad
+ \longrightarrow\quad\underbrace{D-b-c}_{G(s)} .
+\]
+Each loss is the dimension of a kernel at the lower limit of a Laplace
+integral. Second, we show that analytic continuations of the torus
+functional detect the whole subsystem containing the form. This gives
+the converse implication from a scalar equation to \eqref{eq:cert}.
+For the walk recurrence alone, one can go directly from
+Section~\ref{sec:twice} to Section~\ref{sec:moments}.
+
+\section{How to separate coincident frequencies}\label{sec:bessel}
+
+Set $\vartheta=u\partial_u$ and $f_a(u)=\sum_{k\ge0}a^{2k}u^k/(k!)^2$.
+Then $\vartheta^2f_a=a^2u f_a$ and \eqref{eq:series} gives
+\[
+ F(u)=\sum_{k\ge0}\frac{M_k u^k}{(k!)^2}
+     =\prod_{j=1}^l f_{a_j}(u)^{n_j}.
+\]
+Use coordinates $(y,\vartheta y)$ for each two-dimensional system.
+On $\bigotimes_j\Sym^{n_j}\C^2$ index the coordinates by
+$k=(k_1,\ldots,k_l)$, $0\le k_j\le n_j$. Here $k_j$ counts the
+differentiated copies at mass $a_j$. In the regular product vector $Y$
+each coordinate is the corresponding product of the indicated entries.
+Writing $e_j$ for a unit multi-index, we have
+\begin{equation}\label{eq:tensor}
+ \vartheta Y=(N+uL_0)Y,\qquad
+ N_{k,k+e_j}=n_j-k_j,\qquad (L_0)_{k,k-e_j}=k_j a_j^2 .
+\end{equation}
+All unspecified entries are zero. Write $K_{kk}=|k|=\sum_j k_j$
+for the diagonal level matrix. Let $e$ denote the row at level zero and
+$v_0$ the corresponding coordinate column. Thus $F=eY$ and $Y(0)=v_0$.
+
+A row $r$ of a system $Y'=A Y$ differentiates by
+$r\mapsto r'+rA$. It is \emph{cyclic} if its successive derivatives
+span all the rows over the rational function field. A row system is
+simple precisely when every nonzero row is cyclic.
+
+\begin{lemma}\label{lem:cyclic}
+The rational row system in \eqref{eq:tensor} is simple.
+\end{lemma}
+
+\begin{proof}
+Pull back by $u=-t^2/4$. The equation for one factor becomes
+$y''+t^{-1}y'+a^2y=0$. Use the equivalent coordinates $(y,y'/a)$.
+The change is rational in $t$, and a proper rational subsystem would
+remain proper after this pullback.
+
+\smallskip
+\noindent\emph{Oscillatory bases.}
+On the positive ray choose conjugate solutions
+\[
+ h_\pm(t)\sim t^{-1/2}e^{\pm\ii at}
+ \left(1+\sum_{\nu\ge1}c_\nu^\pm t^{-\nu}\right)
+\]
+where the expansion is asymptotic with all derivatives. To see this
+directly, $v=\sqrt{t}\,h_+$ satisfies $v''+(a^2+1/(4t^2))v=0$.
+The integral equation
+\[
+ v(t)=e^{\ii at}-\int_t^\infty \frac{\sin(a(s-t))}{a}
+                              \frac{v(s)}{4s^2}\,\dd s
+\]
+is a contraction in the supremum norm on a sufficiently distant tail.
+Successive powers are determined uniquely since applying
+$\partial_t^2+a^2$ to $e^{\ii at}t^{-\nu}$ gives leading coefficient
+$-2\ii a\nu$ at degree $-\nu-1$ for $\nu>0$. Truncation after degree
+$-j$ leaves residual $O(t^{-j-2})$. The error $E_j$ and its derivative tend
+to zero. The tail equation with this forcing term gives, for
+$B_j(T)=\sup_{t\ge T}|E_j(t)|$,
+\[
+ B_j(T)\le C_j T^{-j-1}+(4aT)^{-1}B_j(T).
+\]
+Absorb the last term for large $T$ and differentiate the integral once
+to obtain $E_j,E_j'=O(t^{-j-1})$. The differential equation and the
+differentiated residual give the higher derivatives. The leading
+Wronskian proves independence.
+
+At zero the regular solution $y_0=f_a(-t^2/4)$ has value one and the
+second solution $y_0(t)\int^t(\tau y_0(\tau)^2)^{-1}\dd\tau$ has a
+logarithm. A loop has matrix $I+N_a$ with $N_a^2=0$ and
+$\ker N_a=\im N_a=\C y_0$. The real solution $y_0$ has two nonzero
+coefficients in the conjugate basis. Consequently \emph{both}
+off-diagonal entries of $N_a$ in that basis are nonzero.
+
+\smallskip
+\noindent\emph{Separate the frequency spaces.}
+Let $\Phi$ be the fundamental matrix of the pulled-back tensor system
+in these bases, with columns indexed now by the numbers of minus
+choices. Its expansion starts with
+\[
+ \Phi(t)=t^{-n/2}\big(U+O(t^{-1})\big)
+                \operatorname{diag}(e^{\ii\lambda_k t}),
+ \qquad \lambda_k=\sum_j(n_j-2k_j)a_j .
+\]
+The invertible matrix $U$ is induced by the pairs $(1,\pm\ii)^t$.
+For a nonzero rational row $r$ consider the constant subspace
+$V_r=\{\xi:r(t)\Phi(t)\xi\equiv0\}$. Write $\xi=\sum_\lambda\xi_\lambda$
+by equal frequencies. At the largest remaining power of $t$ in the zero
+output, a finite exponential sum tends to zero. Averaging against
+$e^{-\ii\lambda t}$ on $[T,2T]$ and letting $T\to\infty$ kills each
+coefficient separately. Repeating at every power shows that each
+$r\Phi\xi_\lambda$ and its derivatives decay faster than any power.
+
+To turn this decay into an identity, stack the derivative rows of $r$
+up to, but excluding, the first dependence into a matrix $C$. The
+matrix $C\Phi$ satisfies a first-order system by construction, hence
+its kernel at each sufficiently large $t$ is exactly $V_r$. Choose a
+rational right inverse $C^+$ by a nonzero minor. Then
+\[
+ \operatorname{dist}(\xi_\lambda,V_r)
+ \le \|\Phi^{-1}C^+\|\,\|C\Phi\xi_\lambda\|\longrightarrow0.
+\]
+Indeed subtracting $\Phi^{-1}C^+C\Phi\xi_\lambda$ puts $\xi_\lambda$
+in the kernel, and the first norm has at most polynomial growth.
+This excludes an undetected remainder smaller than every power. Thus
+$V_r$ is invariant under all $\operatorname{diag}(e^{\ii\lambda_k x})$,
+$x\in\R$.
+
+\smallskip
+\noindent\emph{Separate the individual masses.}
+The row is single valued, so $V_r$ is also invariant under a loop about
+zero and its nilpotent logarithm. This logarithm is the sum of the
+infinitesimal actions of $N_{a_j}$ on the respective symmetric powers.
+Conjugate by the diagonal operators just obtained. The only frequencies
+in $x$ are now
+\[
+                        0,\quad \pm2a_1,\ldots,\pm2a_l .
+\]
+They are distinct, even when the $\lambda_k$ coincide. Taking
+coefficients modulo $V_r$ gives invariance under the raising and
+lowering operators in each factor, since both off-diagonal coefficients
+are nonzero. Their commutators have one-dimensional joint weight spaces.
+Interpolation in the commutators isolates any nonzero coordinate, and
+raising and lowering reach every other coordinate. Thus a nonzero
+$V_r$ would be the entire space, impossible for $r\ne0$. Now $C\Phi$
+has zero kernel, so $C$ has $D$ rows. This proves cyclicity.
+\end{proof}
+
+\subsection*{Two counts from the grading}
+
+Near zero a fundamental matrix in \eqref{eq:tensor} is
+$P(u)\exp(N\log u)$ with $P(0)=I$ holomorphic. Substitution determines
+its coefficients by inverting $hI-\ad N$ for $h\ge1$, with inverse
+norm $O(1/h)$, giving convergence. The same construction works for
+a nilpotent residue and any holomorphic regular part by the power series
+majorant. In particular $Y=P v_0$. We will use
+\begin{equation}\label{eq:two}
+          \dim\ker N=b,\qquad \dim\ker(N|_{\im N})=c,\qquad
+          v_0\in\ker N\cap\im N^2 .
+\end{equation}
+
+Indeed $N$ is the total raising operator on the tensor of symmetric
+powers. In the inner product induced from the ordinary two-dimensional
+factors, $[N,N^*]=nI-2K$. For a highest vector $Nv=0$ of weight $h$,
+\[
+ N(N^*)^jv=j(h-j+1)(N^*)^{j-1}v.
+\]
+Taking norms gives a chain of length $h+1$. Its orthogonal complement
+is stable under both operators, so the chains exhaust the space. Each
+runs from level $k$ to level $n-k$ and meets level $\lfloor n/2\rfloor$
+once. Those of length at least two meet level $\lfloor(n-1)/2\rfloor$
+once, and the singletons miss that level. Counting by \eqref{eq:counts}
+proves the two dimensions. The chain starting at level zero has length
+$n+1\ge3$, giving the last assertion. In particular
+$\rank N^2=D-b-c$.
+
+\section{A Laplace transform with its endpoint}\label{sec:lap}
+
+Restoring a factorial by a Laplace integral is easy for the series.
+The issue is the \emph{minimum} order after the transform. An identity
+valid on the open ray might leave a delta function when extended by
+zero. We first check the extension, then count the dimensions lost.
+By the polynomial differential module of a function or distribution
+we mean its orbit under the Weyl algebra $\C[u]\langle\partial_u\rangle$,
+the span of its successive derivatives with polynomial coefficients.
+
+\begin{lemma}\label{lem:lap}
+Let $Y'=(A+R/u)Y$ be a rationally simple system of size $r$ with
+constant matrices, and suppose $hI+R$ is invertible for every negative
+integer $h$. Assume a local fundamental matrix has the form
+\[
+             P(u)\exp(J\log u),\qquad J\text{ nilpotent},
+\]
+where $P,P^{-1}$ are meromorphic at zero. Let $e$ be a constant row
+with $eP$ holomorphic there. Suppose a nonzero output $f$ on the
+positive ray is locally $ePv$ for $v\in\ker J\cap\im J$ and has at
+most exponential growth at infinity, as do all its derivatives.
+Then $\int_0^\infty e^{-su}f(u)\,\dd u$ has least homogeneous
+order $r-\dim\ker J$ if this number is positive. Both its polynomial
+differential module and its rational localization are simple.
+\end{lemma}
+
+\begin{proof}
+Let $\W=\C[u,u^{-1}]^{1\times r}$ with the above row action, and let
+$\V$ be its submodule generated by $e$ under $u$ and $\partial_u$.
+
+\smallskip
+\noindent\emph{The endpoint.}
+Write $f_+$ for extension by zero to the real line. A polynomial
+differential operator killing $f_+$ gives a row killing the chosen
+solution on the open ray. Such a row is zero by simplicity, since
+the rows killing a fixed solution form a differential submodule.
+Conversely, choose $v_1$ with $Jv_1=v$. Since $J^2v_1=0$, near zero
+\[
+             eP\exp(J\log(-u))v_1=ePv_1+f\log(-u)
+\]
+is a solution output on the plane cut along the positive ray. Its two boundary values converge
+locally in distributions. The jump between them equals $\pm2\pi\ii f_+$.
+The logarithm is locally integrable and differentiation commutes with
+the distributional boundary limits. Thus a polynomial operator giving
+the zero row kills the jump too. Away from zero the claim is immediate.
+This identifies $\V$ with the module generated by $f_+$. The same
+jump calculation sends any constant row $a\in\V$ with $aP$ holomorphic
+to the extension by zero of the corresponding component $aPv$.
+
+\smallskip
+\noindent\emph{The missing principal parts.}
+Each Jordan chain contributes one vector to a basis of $\ker J$.
+The missing poles in that direction form one string, which will
+cost one dimension after transformation.
+Send a row $a$ to the principal part of $(aP)|_{\ker J}$. This is a
+map of polynomial differential modules, because in the coordinates
+$q=aP$ the derivative acts by $q\mapsto q'+qJ/u$. We claim it gives
+\begin{equation}\label{eq:pp}
+ 0\longrightarrow\V\longrightarrow\W\longrightarrow
+  \big(u^{-1}\C[u^{-1}]\big)\otimes(\ker J)^*
+ \longrightarrow0 ,
+\end{equation}
+where regular terms in the last space are discarded. Surjectivity
+follows by extending prescribed principal parts to all columns,
+multiplying by $P^{-1}$ and truncating at sufficiently high degree.
+The map kills $e$.
+
+In fact its kernel lies in \emph{every} nonzero submodule $\mathcal A$
+of $\W$. First $\mathcal A$ contains $u^L\C[u]^{1\times r}$ for some
+$L\ge0$. At any nonzero point, the derivatives of a fixed nonzero
+row in $\mathcal A$ span the fibre. Otherwise there would be a local
+nonzero solution for which the analytic output has all derivatives
+zero there, contrary to cyclicity. The ideal of all maximal minors
+over the Laurent ring therefore has no common zero and is the unit
+ideal. Expressing the coordinate rows over the Laurent ring and
+clearing powers of $u$ proves the inclusion.
+
+Allow holomorphic coefficients at zero in the span of $\mathcal A$.
+The resulting span is stable under differentiation and, in $q$
+coordinates, contains every row of sufficiently high vanishing order.
+Differentiating monomials down, $hI+J$ is invertible for $h>0$, so
+the span contains all holomorphic rows. Differentiating constant rows
+produces all simple poles with coefficient in the row space of $J$.
+The matrices $J-hI$ for $h>0$ preserve this space invertibly, giving
+all higher poles of the same kind. These coefficients are precisely the
+rows annihilating $\ker J$. For a Laurent row in the kernel, return to
+the original coordinates and replace the finitely many local multipliers
+in such an expression by long enough Taylor polynomials. The remaining
+Laurent row vanishes to order at least $L$ and belongs to $\mathcal A$
+by the preceding paragraph. Taking $\mathcal A=\V$ proves
+\eqref{eq:pp}, and the stronger inclusion proves simplicity of $\V$.
+
+\smallskip
+\noindent\emph{The rank after transformation.}
+The Weyl algebra substitution $s=\partial_u$, $\partial_s=-u$ preserves
+simplicity. It acts on the indicated distributions by ordinary Laplace
+transformation, which is injective by Fourier uniqueness on a vertical
+line after exponential damping. Localizing at $\C(s)$ is exact and a
+nonzero localization of a simple module stays simple by clearing
+denominators.
+
+The last term of \eqref{eq:pp} is free of rank $\dim\ker J$ over
+$\C[s]$, generated by the simple poles. For the middle term write $[u^h]$
+for the column of the $r$ coordinate row symbols multiplied by $u^h$.
+All its relations over $\C[s]$ are generated by
+\begin{equation}\label{eq:pres}
+             (sI-A)[u^h]=(hI+R)[u^{h-1}],\qquad h\in\Z .
+\end{equation}
+Indeed these equations specify the action of $s$ on a vector-space
+basis and reduce any polynomial expression to that basis. Over $\C(s)$
+start at $[u^{-1}]$ and go down using $hI+R$ for $h<0$, up using
+$sI-A$ for $h\ge0$. This leaves $r$ free generators, since every
+assignment to them extends uniquely in both directions. Subtraction
+gives the asserted rank. As the transformed module is generated by
+one scalar function, the rank is exactly the dimension of the span
+of its derivatives, hence the least order.
+\end{proof}
+
+\section{Restoring the two factorials}\label{sec:twice}
+
+Apply Lemma~\ref{lem:lap} to \eqref{eq:tensor} with $A=L_0$ and
+$R=J=N$. The hypotheses follow from Lemma~\ref{lem:cyclic} and
+\eqref{eq:two}. The coefficients of each component of $Y$ are bounded
+by $(1+k)^n(\sum m_i)^{2k}/(k!)^2$, by the nonnegative product
+expansions. This also gives the growth required for each fixed derivative.
+The transformed rank is $D-b$. We need an explicit system to use
+the lemma again.
+
+Write $W(s)$ for the componentwise transform of $Y$. All constant
+rows belong to $\V$ by \eqref{eq:pp}, since $P$ is holomorphic.
+Their transforms really are $W$ by the jump calculation. In the
+localized ambient module let $Z=[u^{-1}]$. Then
+\[
+         [1]=(sI-L_0)^{-1}N Z,\qquad \partial_s Z=-[1].
+\]
+Only the combinations $NZ=(sI-L_0)[1]$ are needed. Since the entries
+of $Z$ form a basis in the localized ambient module, $q\mapsto qNZ$
+has kernel the left kernel of $N$. Its image therefore has dimension
+$\rank N=D-b$, giving coordinates on the entire transformed module. No divergent integral of $u^{-1}Y$ is used here.
+
+Set $S=\im N$, write $s=1/t$ for $t>0$ and put
+\[
+ U(t)=(sI-L_0)W(s)\big|_{s=1/t},\qquad
+ \phi(t)=\E e^{tH}=\frac1t\int_0^\infty e^{-u/t}F(u)\,\dd u=eU(t).
+\]
+The scalar identities follow by the series and $eL_0=0$. The column $U$
+is the realization of $NZ$ in $S$. Differentiation and then a change
+of grading give
+\begin{equation}\label{eq:phi}
+ tU'=N(I-tL_0)^{-1}U,\qquad U=t^K V,\qquad
+ V'=(A_1-K/t)V,\qquad A_1=N(I-L_0)^{-1}\big|_S .
+\end{equation}
+Indeed $S$ is graded and $[K,N]=-N$, $[K,L_0]=L_0$. The inverse in
+\eqref{eq:phi} is polynomial since $L_0$ is nilpotent. The system
+on $S$ is rationally simple and $eV=eU$.
+
+The coefficient bound above shows that $W(1/t)/t$ is holomorphic at
+zero and has value $v_0$. Consequently $U(0)=v_0$. The residue of
+the $U$ system is $N'=N|_S$, so a local fundamental matrix for $V$ is
+\[
+ t^{-K}P_1(t)\exp(N'\log t),\qquad P_1(0)=I_S
+\]
+with $P_1$ holomorphic. The regular $U$ is $P_1v_0$ by uniqueness
+of the power series with initial column $v_0$. The first row
+$et^{-K}P_1=eP_1$ is holomorphic and
+$v_0\in\ker N'\cap\im N'$ by \eqref{eq:two}. This explains the need
+for two raising steps in the original chain.
+
+Now apply Lemma~\ref{lem:lap} to $V$ with $R=-K|_S$ and $J=N'$.
+The negative-index matrices are invertible since the levels are
+nonnegative. The growth hypothesis follows from boundedness of $H$.
+For $\Re s>(\sum m_i)^2$ the transform of $\phi$ is $G(s)$ and its
+order is
+\[
+             \dim S-\dim\ker N'=(D-b)-c .
+\]
+This proves the scalar assertion of Theorem~\ref{th:main}. In
+particular \eqref{eq:cert} requires at least this many derivatives.
+
+\section{The residue of the projective form}\label{sec:geometry}
+
+A relation on one cycle need not imply a relation between de Rham
+classes. We construct a smooth projective family whose top Hodge line
+contains the residue and use the simplicity of the subsystem through
+this line. For $n=2$ the complement of two distinct points in $\PP^1$
+has first cohomology of dimension one, detected by the nonzero torus
+period. The affine argument in Section~\ref{sec:all} then applies
+directly. In this section assume $n\ge3$.
+
+\begin{proposition}\label{prop:resolution}
+There is a fixed smooth projective variety $Z$ obtained by blowups of
+$\PP^p$ in which the strict transform $X_s$ of $\{F_s=0\}$ is smooth
+and connected whenever
+\[
+            s\notin\{0\}\cup
+           \left\{\left(\sum_i\ep_i m_i\right)^2:\ep_i=\pm1\right\}.
+\]
+The blowups are isomorphisms over $U_s$. The pulled-back form has
+divisor $-X_s$. Its residue $\eta_s$ spans $H^{p-1,0}(X_s)$.
+\end{proposition}
+
+The geometry is related to the root-lattice construction of Hulek
+and Verrill \cite[\S3.2]{HV}, where the four-loop chart and the
+local blowup already occur. For the higher-dimensional birational
+model and discriminant see Kotlewski \cite[\S5.5.1]{Ko}. We detail
+the centres because their position relative to the original open
+set will control the primitive in \eqref{eq:cert}.
+
+\begin{proof}
+Blow up the coordinate subspaces of codimension at least two in order
+of increasing dimension, taking strict transforms throughout. They
+are contained in every original hypersurface. The resulting charts
+are indexed by permutations and, after relabelling, have coordinates
+\[
+           x_1=1,\qquad x_j=t_1\cdots t_{j-1}\quad (2\le j\le n).
+\]
+Indeed the blowup of the origin on $x_1=1$ chooses a pivot, say $x_2$,
+and divides the other coordinates by it. Only centres allowing that
+pivot meet this chart in strict transform, so the construction repeats
+on the remaining coordinates. Allowing every choice gives the stated
+cover.
+
+Put
+\[
+ A=m_1^2+\sum_{j=2}^n m_j^2 t_1\cdots t_{j-1},\qquad
+ B_0=1+\sum_{j=1}^{n-1}t_j\cdots t_{n-1},\qquad P_0=\prod_{i=1}^{p}t_i .
+\]
+The strict equation and form in these coordinates are
+\begin{equation}\label{eq:chart}
+       AB_0-sP_0=0,\qquad
+       \pm\frac{\dd t_1\wedge\cdots\wedge\dd t_p}{AB_0-sP_0}.
+\end{equation}
+This follows from the triangular transformation of logarithmic
+differentials. Neither factor vanishes identically on any boundary
+divisor. The two zero loci are globally the transforms of the
+hyperplanes in the original and reciprocal coordinates.
+
+On a boundary stratum let $i$ and $j$ be the first and last vanishing
+coordinates. The restriction of $A$ involves only coordinates before
+$i$, that of $B_0$ only coordinates after $j$. At a zero of $A$ one
+has $i>1$ and $\partial A/\partial t_{i-1}$ on the stratum is nonzero.
+The analogous derivative of $B_0$ with respect to $t_{j+1}$ is nonzero
+at a zero of $B_0$. These derivatives use disjoint variables. Thus
+near a common zero the equation, after absorbing a unit, is
+\[
+                         ab=s z_1\cdots z_h
+\]
+in independent coordinates, where the $z_i$ are the boundary
+coordinates vanishing there. These changes are independent of $s$
+and change the numerator only by a unit.
+
+In a fixed order on the toric boundary divisors blow up the
+intersection of each strict transform with the strict transform of
+$A=0$ whenever nonempty. In local coordinates the first step blows
+up $(a,z_1)$. The two charts give
+\[
+\begin{array}{lll}
+ z_1=av &\Longrightarrow& b=s v z_2\cdots z_h,\\
+ a=z_1 w&\Longrightarrow& wb=s z_2\cdots z_h .
+\end{array}
+\]
+In the first chart the equation is smooth and the strict transform
+of $a=0$ is absent. In the second one boundary factor has disappeared
+and the new strict transform is $w=0$. This chart can still be singular.
+The recursion ends with $wb=s$, smooth for $s\ne0$. When $B_0$ is a
+unit the calculation starts with $a=s z_1\cdots z_h$ and both charts
+are immediately smooth for $s\ne0$. Points with $A$ a unit already give a smooth hypersurface
+at the boundary whenever they lie on it. This verifies inductively
+that each centre is smooth of codimension two, lies in every strict
+hypersurface, and that the final boundary charts are smooth. The
+exceptional factor in each denominator cancels exactly the Jacobian.
+Thus the pulled-back form has no exceptional zero or pole.
+
+On the projective torus put $y_i=m_ix_i$. The relevant function is
+$(\sum_i m_i y_i)(\sum_i m_i/y_i)$. Away from value zero both factors
+are nonzero. Logarithmic differentiation at a critical point makes
+all $y_i^2$ equal, giving precisely the nonzero signed squares.
+This proves smoothness over the indicated base. All centres lie over
+the removed set, so $U_s$ embeds in $Z\setminus X_s$.
+
+By \eqref{eq:chart} and the cancellations, $K_Z(X_s)$ is trivial.
+The rational smooth projective variety $Z$ has $H^1(K_Z)=0$ by
+duality and $p\ge2$, and $H^0(K_Z)=0$. The sequence
+$0\to K_Z\to\mathcal O_Z\to\mathcal O_{X_s}\to0$ gives connectedness.
+Adjunction gives trivial canonical bundle on $X_s$, generated by
+the residue, proving the last assertion.
+\end{proof}
+
+\section{From one cycle to all periods}\label{sec:all}
+
+\begin{lemma}\label{lem:top}
+For a smooth projective family of varieties of dimension $h$ over a smooth
+connected algebraic curve, suppose $\dim H^{h,0}=1$. The top Hodge line
+is contained in an irreducible complex local subsystem of the middle
+cohomology. This subsystem can be taken to be the image of a flat
+projector of Hodge type $(0,0)$.
+\end{lemma}
+
+\begin{proof}
+Use Deligne's semisimplicity theorem and fixed part theorem
+\cite[(4.2.5)--(4.2.8)]{Del}. The algebra of flat endomorphisms has a
+constant Hodge structure for which composition and evaluation respect
+Hodge types. Over $\C$ it is precisely the commutant of the complex
+local system, by extension of scalars in the commuting equations.
+It is a product of matrix algebras by semisimplicity.
+
+Here is why multiplicities of isomorphic simple factors cause no
+problem. The grading by shifts of the first Hodge index gives a
+diagonalizable derivation, acting by $j$ on degree $j$. It kills the
+central idempotents by the product rule. On each matrix block such a
+derivation $\delta$ is inner. Indeed $C=\sum_i\delta(E_{i1})E_{1i}$
+satisfies $[C,E_{kl}]=\delta(E_{kl})$ for the matrix units. Since
+$\ad C$ is diagonalizable, the nilpotent part of $C$ is central and
+hence zero. The rank-one coordinate idempotents in an eigenbasis of
+$C$ now have degree zero.
+
+These flat primitive idempotents have simple images and sum to the
+identity. Each preserves the top line and acts there by zero or one.
+Exactly one acts by one, and the choice is constant by connectedness.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+Shrink the parameter curve by finitely many points so that the
+cohomologies and maps used below are local systems, using algebraic
+stratification for the open families. Only the subsystem carrying
+the residue will be needed. Consider the Gysin sequence
+\[
+ H^p(Z)\longrightarrow H^p(Z\setminus X_s)
+ \xrightarrow{\Res} H^{p-1}(X_s)(-1)\longrightarrow H^{p+1}(Z).
+\]
+The image of $H^p(Z)$ restricts to zero on $U_s$. Every blowup
+center lies over the deleted hypersurface, so the exceptional divisors
+supporting the extra classes miss $U_s$.
+The remaining positive-degree projective classes are
+generated by the hyperplane class. Its multiple by $n$ vanishes there,
+since $F_s$ trivializes $\mathcal O(n)$ on $U_s$.
+
+Consequently restriction factors through a flat map
+$\rho:\im\Res\to H^p(U_s)$. The residue image contains $\eta_s$.
+Its intersection with the simple subsystem $\T(-1)$ supplied by
+Lemma~\ref{lem:top} is a nonzero local subsystem, so it contains
+$\T(-1)$. Moreover $\rho(\eta_s)=[\omega_s]$ with the de Rham
+normalization of residue, and the torus period is nonzero by
+\eqref{eq:series}. Thus $\rho$ is injective on $\T(-1)$ and its
+image there is simple.
+
+Restrict the torus functional to this simple image. Its continuations
+span the dual since their span is invariant and nonzero. Removing
+additional points where a scalar equation has poles does not change
+this conclusion, since the fundamental group still surjects onto that
+of the earlier base. The minimal equation of $G$ kills all its
+continuations. Differentiating against flat functionals therefore
+shows that the same operator kills $[\omega_s]$ under the
+Gauss--Manin connection.
+
+To pass to the generic fibre, write $f:U\to S_0$ for the open
+family over this curve. After shrinking $S_0$ further if necessary,
+relative algebraic de Rham comparison identifies the bundle with
+connection
+\[
+ \big(\mathcal H^p_{\rm dR}(U/S_0)^{\rm an},\nabla\big)
+ \simeq\big(R^p f^{\rm an}_*\C\otimes\mathcal O_{S_0^{\rm an}},\dd\big).
+\]
+The restriction and Gysin maps are horizontal. The lift of $\partial_s$
+at fixed projective coordinates preserves the localized coordinate
+rings, so its Lie derivative represents the connection on top forms.
+Thus the algebraic section vanishes analytically on a dense open and
+hence on the generic fibre. The generic complement is affine, the standard open
+$D_+(F_s)$. Global regular differential forms thus compute its de Rham
+cohomology. Vanishing gives an actual global primitive as in
+\eqref{eq:cert}. For $n=2$ the same conclusion follows from the
+rank-one calculation preceding Proposition~\ref{prop:resolution}.
+The scalar lower bound gives minimality and uniqueness after making
+the operator monic.
+
+Finally vary the distinct mass values with a fixed equality pattern.
+On a common open of de Rham base change the wedge of the first $d+1$
+successive classes, starting with derivative zero, vanishes on a
+Zariski dense set by the positive real result. The first $d$ are
+independent over $\C(s)$ at each positive specialization in this
+base-change locus by the scalar lower bound. This gives the same
+order at the generic point. The rank descends to the rational parameter
+field by extension of scalars, including the field of squared masses
+since the family and form depend only on these squares.
+\end{proof}
+
+\section{A consequence for moments}\label{sec:moments}
+
+The order has a second interpretation that uses the polynomial
+simplicity in Lemma~\ref{lem:lap}. Consider recurrences
+\[
+ \sum_{j=0}^w P_j(k) M_{k+j}=0\qquad(k\text{ sufficiently large}),
+ \qquad P_j\in\C[k],\quad P_0P_w\ne0 .
+\]
+The width $w$ may vary.
+
+\begin{corollary}\label{cor:moment-degree}
+The minimum possible value of $\max_j\deg P_j$ is $D-b-c$.
+\end{corollary}
+
+\begin{proof}
+Writing $\Theta=s\partial_s$ and using \eqref{eq:series}, a recurrence
+says that $\sum_j s^jP_j(-\Theta-1-j)G$ is a Laurent polynomial.
+Multiply by a power of $s$ to obtain a polynomial. If nonzero, it
+would generate a nonzero submodule of polynomials in the simple
+polynomial differential module of $G$. This would force $G$ to be a
+polynomial, contrary to $G(s)\sim1/s$. Thus the operator annihilates
+$G$. It has order $\max_j\deg P_j$ since different shifts contribute
+different powers of $s$ to the leading derivative. Conversely, clear
+denominators of the minimal equation, multiply by a power of $s$ to
+put it in polynomial Euler form, and extract coefficients at infinity.
+Reindexing the least shift to zero gives a recurrence of degree at
+most $d$.
+\end{proof}
+
+For example six edges with three mass values allow three different
+orders. The table follows by multiplying the three factors in
+\eqref{eq:counts}.
+\[
+\begin{array}{ccccc}
+\toprule
+(n_1,n_2,n_3)&D&b&c&d\\
+\midrule
+(4,1,1)&20&4&4&12\\
+(3,2,1)&24&6&5&13\\
+(2,2,2)&27&7&6&14\\
+\bottomrule
+\end{array}
+\]
+Thus even the number of different masses does not determine the
+answer. The two middle counts depend on the multiplicities.
+
+\section*{AI assistance disclosure}
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\clearpage
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{BD} K. B\"onisch, C. Duhr, F. Fischbach, A. Klemm and C. Nega,
+\emph{Feynman integrals in dimensional regularization and extensions
+of Calabi--Yau motives}, \href{https://arxiv.org/abs/2108.05310v1}{arXiv:2108.05310v1}.
+\bibitem{BF} K. B\"onisch, F. Fischbach, A. Klemm, C. Nega and R. Safari,
+\emph{Analytic structure of all loop banana amplitudes},
+\href{https://arxiv.org/abs/2008.10574v3}{arXiv:2008.10574v3}.
+\bibitem{Del} P. Deligne, \emph{Th\'eorie de Hodge II},
+\href{https://doi.org/10.1007/BF02684692}{Publ. Math. IH\'ES \textbf{40} (1971), 5--57}.
+\bibitem{HV} K. Hulek and H. Verrill, \emph{On modularity of rigid and
+nonrigid Calabi--Yau varieties associated to the root lattice $A_4$},
+\href{https://arxiv.org/abs/math/0304169v5}{arXiv:math/0304169v5}.
+\bibitem{Ko} S. Kotlewski, \emph{Flux Compactifications and Feynman
+Integrals -- Calabi--Yau Geometries in Physics}, Mainz dissertation,
+\href{https://doi.org/10.25358/openscience-10735}{doi:10.25358/openscience-10735}.
+\bibitem{LV} P. Lairez and P. Vanhove, \emph{Algorithms for minimal
+Picard--Fuchs operators of Feynman integrals},
+\href{https://arxiv.org/abs/2209.10962v2}{arXiv:2209.10962v2}.
+\bibitem{V} P. Vanhove, \emph{The multiloop sunset to all orders},
+\href{https://arxiv.org/abs/2603.03183v2}{arXiv:2603.03183v2}.
+\end{thebibliography}
+\section*{License}
+\raggedright
+\setlength{\parskip}{.45em}
+Creative Commons Attribution 4.0 International
+
+Copyright (c) 2026 Tavis Rudd
+
+Unless otherwise noted, the contents of this repository are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You may share and adapt the material for any purpose, provided that appropriate
+credit is given, a link to the license is supplied, and changes are indicated.
+The full legal code controls:
+https://creativecommons.org/licenses/by/4.0/legalcode
+\end{document}
