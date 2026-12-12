@@ -43,6 +43,8 @@ Private continuation. [[file:2026-12-11-integral-monodromy.md][Integral Boolean 
 
 Private algorithms. [[file:2026-12-11-fast-weighted-moments.md][Fast moment generation and inversion]] derives a quasi-linear formal-series algorithm in both directions for the weighted sphere, sharp generic recurrence width, and exact reconstruction of positive weights from n−1 even moments. Includes packet comparisons and the six-sample membership test. Proof candidates only. Next test the transform against the independent subset recursion and the equal-weight law.
 
+Private applications. [[file:2026-12-11-rf-moment-applications.md][Radio-frequency calibration and receiver sweeps]] gives a power-only recovery formula for up to K independent waves plus unknown diffuse power from K+1 population moments. The practical gate is sample stability against existing fitting methods. No measured speedup or market validation.
+
 Start at [[file:../C1439/2026-12-11-c1439-skewness-bound.md][the theorem and interval certificate]]. Freeze the research inputs at =237d4be1bee2fff23fdf61474b8a9ed8d66ac740=. The dependency order is [[file:../C1439/2026-12-11-c1439-conference-segre.md][sphere and quartic]], [[file:../C1439/2026-12-11-c1439-skewness-period.md][absolute period]], [[file:../C1439/2026-12-11-c1439-skewness-cycle.md][cycle and CM normalization]], [[file:../C1439/2026-12-11-c1439-skewness-odd-primes.md][odd valuations]], then the final bound. This card can proceed independently of the wider C1439 reconstruction programme.
 
 * Scope and gate
