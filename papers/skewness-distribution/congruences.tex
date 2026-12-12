@@ -1,0 +1,220 @@
+\section{Which congruences detect the missing shears?}\label{sec:congruences}
+
+At six observations Section~\ref{sec:thin} gave an integral group
+containing no nonidentity pure shear. We now determine precisely
+which shears occur after reduction. The obstruction comes from
+one cyclic quotient of the lattice.
+
+We write $d_{\rm cyc}=V_4$ to distinguish this cycle from the
+density $d=f(0)$, and put $H=\Lambda/R_\Z$. Let $\mathcal G_N$ be the reduction modulo
+$N$ of the integral strict group. In any integral splitting its
+elements act by
+\[
+ (x,r)\longmapsto (Mx,r+cx),\qquad
+ M\in\operatorname{SL}_2(\Z/N\Z),\quad
+ c\in\operatorname{Hom}(H/ NH,R_\Z/NR_\Z).
+\]
+Indeed every such $M$ lifts by elementary operations as in
+Section~\ref{sec:thin}. We keep the integral radical in this
+definition. At primes dividing $30$ the original plane pairing
+itself reduces to zero.
+
+Put $J=\sum_{g\in\Gamma}(g-I)\Lambda$. The quotient
+$\Lambda_\Gamma=\Lambda/J$ is the largest quotient on which
+$\Gamma$ acts trivially, called the coinvariants.
+
+\begin{theorem}\label{thm:congruences}
+The coinvariants are cyclic of order ten. For every $N\ge2$ the
+image $\Gamma_N$ consists of exactly the elements of $\mathcal G_N$
+that preserve the quotient map
+\[
+ q_N:\Lambda/N\Lambda\longrightarrow
+ \Lambda_\Gamma/N\Lambda_\Gamma .
+\]
+In particular
+\[
+ \boxed{[\mathcal G_N:\Gamma_N]=\gcd(N,10)^2.}
+\]
+On the radical the kernel of the integral quotient map is
+\[
+ R_\Z\cap J=\operatorname{tube}\{x\in T(S):
+              (x,T(S))\subseteq5\Z\},
+\]
+where the parentheses denote the K3 intersection pairing.
+\end{theorem}
+
+\begin{proof}
+Use the generating list $a,b,c,d_{\rm cyc},e$ of Section~\ref{sec:thin}
+with sole relation $a+b+c+d_{\rm cyc}+e=0$. Write $(u,v)$ for coordinates
+on $H$ in the basis given by $a,b$. The five operators add a
+multiple of their respective generator, with multipliers
+\[
+ 5v,\quad -2u,\quad 3(u-v),\quad 2(-2u+3v),\quad 5(u-2v)
+\]
+by \eqref{eq:action}. Thus
+\[
+ J=\langle5a,2b,3c,2d_{\rm cyc},5e\rangle_\Z ,
+\]
+since $(gh-I)x=(g-I)hx+(h-I)x$ and inverse generators give
+the same images. Before imposing the sum relation, the five
+cyclic factors have orders $5,2,3,2,5$. The sum has order $30$,
+so the quotient has order ten. Explicitly the surjection
+\[
+ q:\ (a,b,c,d_{\rm cyc},e)\longmapsto(2,5,0,5,-12)\pmod {10}
+\]
+kills the relation and identifies the coinvariants with $\Z/10\Z$.
+
+\emph{The image over a prime power.}
+Let $K=\Z/p^m\Z$. Use the two lifts $a,e$ when $p\ne5$ and
+$b,d_{\rm cyc}$ when $p=5$. In each case their projections are a basis
+over $K$. Their span $H'$ splits the quotient map to $H\otimes K$.
+Since the transvection parameters are units for the chosen pair,
+the proof of Theorem~\ref{thm:thin} supplies the whole
+$\operatorname{SL}(H')$ acting with zero shear. In particular
+$H'$ is contained in the reduction $J_K$ of $J$.
+
+Write each generator vector as $h_j+r_j$ in this splitting.
+Factor its multiplier as $m_j\lambda_j$, where
+$(m_j)=(5,2,3,2,5)$ and each $\lambda_j$ is a primitive row
+on the plane. Put $U=\sum_j K m_j r_j$. Then
+$J_K=H'\oplus U$. Removing the plane part of each operator by
+left multiplication leaves the pure shear
+$x\mapsto m_j r_j\lambda_j(x)$ into the radical. Conjugating by
+the plane group supplies both coordinate rows in place of
+$\lambda_j$, because a primitive row completes to a determinant-one
+matrix over $K$. Powers and products therefore give every map
+$H'\to U$. These, together with the plane group, are exactly the
+elements preserving $q_{p^m}$, since the quotient is
+$(R_\Z\otimes K)/U$. The two columns of a shear are independent,
+so the index is the square of the quotient order.
+
+For composite $N$ the five operators differ from the identity
+by square-zero maps. Taking their powers isolates each prime
+power by the Chinese remainder theorem. This proves simultaneous
+surjectivity onto the indicated subgroups and gives the index.
+
+\emph{The obstruction in periods.}
+In the notation of Section~\ref{sec:periods} we have
+$S_3=c+2a+2b$, $S_4=d_{\rm cyc}-3a-2b$. Hence
+\[
+\begin{array}{c|cc}
+ & S_3&S_3+S_4\\ \hline
+ \operatorname{per}&2d&-d+2\ii L\\
+ q&4&3
+\end{array}
+\]
+Thus $q$ is onto on $R_\Z$. Its kernel there has basis
+$5S_3,\,S_3+2(S_3+S_4)$ since both map to zero and their
+determinant is ten. Their periods are $10d,4\ii L$. By
+Theorems~\ref{thm:periods} and~\ref{thm:tubes} these are the
+tubes of $5\alpha,\beta$, which generate exactly the stated
+sublattice because the Gram matrix is $\operatorname{diag}(6,20)$.
+\end{proof}
+
+\begin{corollary}
+The congruence closure of $\Gamma$ in the integral strict group,
+the intersection of the inverse images of all $\Gamma_N$, has
+index $100$ and exact level $10$.
+\end{corollary}
+\begin{proof}
+Preservation of $q$ modulo ten implies every condition on $q_N$.
+Thus the closure is the inverse image at ten and has index $100$.
+If it contained the kernel of reduction at $m$, it would be the
+inverse image of $\Gamma_m$, since it has the same image as
+$\Gamma$ at every modulus. Hence $\gcd(m,10)^2=100$, forcing
+$10\mid m$.
+\end{proof}
+
+The following chain displays the indices, with the smaller
+lattice on the left. Write $\mathcal L_T$ for the periods of
+the transcendental tubes.
+\[
+ \underbrace{10d\,\Z+4\ii L\,\Z}_{\operatorname{per}(R_\Z\cap J)}
+ \ \overset{5}{\subset}\
+ \underbrace{2d\,\Z+4\ii L\,\Z}_{\mathcal L_T}
+ \ \overset{2}{\subset}\
+ \mathcal L
+ \ \overset{60}{\subset}\
+ \mathcal L_{\rm all}.
+\]
+Thus the factor two in the coinvariants detects the half-class
+of Theorem~\ref{thm:tubes}. The factor five detects divisibility
+of the K3 pairing. The prime three, despite dividing the plane
+pairing in Section~\ref{sec:thin}, causes no loss in the image.
+
+\subsection{Why there are two extension parameters}
+
+The same class with period $4\ii L$ also detects an obstruction
+to splitting at a cusp. We explain this for the full integral
+representation, using the presentation of Theorem~\ref{thm:thin}.
+
+The three cusp stabilizers, up to conjugacy, are generated by
+$A,B_0,W_*=PAB_0$. Indeed the first two have widths five and
+two at infinity and zero. The third fixes one, with
+\[
+ \bar W_*=\begin{pmatrix}-4&3\\-3&2\end{pmatrix},\qquad
+ U^{-1}\bar W_*U=-\begin{pmatrix}1&-3\\0&1\end{pmatrix},
+ \qquad U=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+In the torsion-free quotient of the abelianization their images are
+$(1,0),(0,1),(1,1)$. These are primitive and pairwise
+nonproportional. Since stabilizers of rational cusps are cyclic in
+the modular group, the three elements generate distinct cusp
+stabilizers up to conjugacy. The widths exhaust the index ten.
+Indeed right translation by the unit translation on the ten cosets
+partitions them into cycles indexed by cusp orbits, with lengths
+equal to their widths, since the stabilizer of infinity in the
+full modular group is generated by that translation.
+
+\begin{proposition}
+Let $D'$ be a finite-rank free abelian group with trivial
+$\Gamma$-action. Consider extensions of $H$ by $D'$ as integral
+$\Gamma$-modules, up to isomorphisms fixing the ends. Every such
+extension splitting separately over $\langle A\rangle$ and
+$\langle B_0\rangle$ is obtained from
+\[
+ 0\longrightarrow R_\Z\longrightarrow\Lambda
+ \longrightarrow H\longrightarrow0
+\]
+by pushout along a unique map $\varphi:R_\Z\to D'$.
+It also splits at the third cusp if and only if
+$\varphi(\operatorname{tube}\beta)\in4D'$,
+where $\beta$ is as in Theorem~\ref{thm:tubes}.
+\end{proposition}
+
+\begin{proof}
+Split the underlying free abelian groups. Write the action as
+$(x,r)\mapsto(\bar g x,r+c_gx)$. Then
+$c_{gk}=c_g\bar k+c_k$. Changing the splitting changes $c_g$ by
+$s(\bar g-I)$ for a map $s:H\to D'$, up to the choice of sign of
+$s$. For $A$ this changes only the second column, by five times
+the first column of $s$. For $B_0$ it changes only the first
+column, by minus twice the second column of $s$. Thus the two
+splittings give a unique simultaneous normalization
+$c_A=c_{B_0}=0$. Now $c_P$ is arbitrary since the sole relation
+$P^3=I$ imposes $c_P(I+\bar P+\bar P^2)=0$, an identity.
+
+In $\Lambda$ the lifts $a,b$ already give this normalization.
+From $Pa=-e$ and $Pb=d_{\rm cyc}+5e$ the matrices in the basis $S_3,S_4$
+of the radical are
+\[
+ c_P=\begin{pmatrix}1&-5\\1&-4\end{pmatrix},\qquad
+ c_{W_*}=c_P\bar A\bar B_0=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+\]
+Pushout applies $\varphi$ to each column. Since $c_P$ is
+unimodular, every normalized pair of columns occurs exactly once.
+
+Write $x=\varphi(S_3)$ and $y=\varphi(S_4)$. The third cusp
+splits precisely when $(x-y,y)$ equals $s(\bar W_*-I)$ for some
+$s$. The integral row lattice of $\bar W_*-I$ is given by
+$u+3v\equiv0\pmod4$, since both rows satisfy this condition and
+the determinant is four. Coordinatewise this gives $x+2y\in4D'$.
+The class $\operatorname{tube}\beta=3S_3+2S_4$ has period
+$4\ii L$, and $3x+2y\equiv-(x+2y)\pmod{4D'}$, proving the claim.
+\end{proof}
+
+In particular for $D'=\Z$ splitting at the third cusp cuts out
+a sublattice of index four. Over $\Q$ the third condition is
+automatic. After extending scalars to $\C$, the two parameters for the
+scalar extension in Section~\ref{sec:periods} are obtained by applying
+$\operatorname{per}$ to the columns of $c_P$.

@@ -44,9 +44,12 @@ the critical values and computes how its continuations transform.
 We also obtain sharp bounds for recurrences of the even moments.
 For six observations the density has order three, its derivative
 has order two and one real hypergeometric integral gives the density.
-At six we also evaluate a second period in terms of the density at zero
-and show that the transcendental cycles of a K3 surface give a
-sublattice of index two in the resulting period lattice.
+We evaluate a second period in terms of the density at zero.
+For this sample size the integral monodromy group is thin. Its image modulo $N$ has
+index $\gcd(N,10)^2$ in the reduction of the integral isometries
+fixing the radical pointwise. The two exceptional primes come from
+an index-two inclusion of K3 periods and divisibility by five in
+the K3 intersection pairing.
 \end{abstract}
 
 \section{Recovering a density across a critical value}
@@ -156,6 +159,11 @@ Section~4 can be read on its own for the six-observation law.
 For moments, go from Sections~2--3 to Section~\ref{sec:moments}.
 Only the lower bound on coefficient degree there needs the linear
 order theorem proved in Sections~\ref{sec:cycles}--\ref{sec:linear}.
+For the second period at six, start with the slope and finite part
+in Section~4. Take the upper paths and \eqref{eq:action} from
+Section~\ref{sec:cycles}, the kernel of the slope from
+Lemma~\ref{lemma:polynomial-solutions} and the first matrices in
+Section~\ref{sec:thin}, then go directly to Sections~\ref{sec:periods}--\ref{sec:congruences}.
 
 \subsection{How many derivatives are necessary?}
 
@@ -235,13 +243,15 @@ The action on the derivative is faithful even projectively, with
 image of index ten in $\operatorname{PSL}_2(\Z)$. Thus no nonidentity
 element acts by a pure shear into $R$, although the algebraic closure
 contains all these shears. This gives infinite index on the full lattice
-despite surjectivity modulo every integer prime to $30$
-(Theorem~\ref{thm:thin}).
+despite surjectivity modulo every integer prime to $10$
+(Theorems~\ref{thm:thin} and~\ref{thm:congruences}).
 
 The derivative forgets the additive constants of the continued
 density. At six these constants recover a lattice of periods.
 Theorems~\ref{thm:periods} and~\ref{thm:tubes} determine its scale
 and compare it with the periods of the surface at infinity.
+Section~\ref{sec:congruences} uses these periods to identify
+the obstruction to surjectivity at two and five.
 
 \input{system}
 \input{connection}
@@ -319,6 +329,7 @@ The determinant is $60$ and the entries have greatest common
 divisor one, proving cyclicity.
 \end{proof}
 
+\input{congruences}
 \input{disclosure}
 \input{references}
 \end{document}
