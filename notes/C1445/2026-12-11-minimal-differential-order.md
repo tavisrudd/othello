@@ -141,3 +141,57 @@ Now allow a polynomial first coordinate. Work with $M_3=ntf/3$, so $M_2=-3M_3/(2
 At $p=3$ the divisibility constraint requires a check. If $n$ is even all preceding odd diagonals vanish and this diagonal is zero. If $n$ is odd, $J_3=(n+3)/2$ is integral between 3 and $n$. Its free entry propagates to row three with nonzero multiplier and is uniquely fixed by $a_{3,3}=0$. There is no condition on the preceding diagonals. From $p=4$ onwards solve as before, with row two never needed except for entries already specified. This proves that the possible nonzero degrees of polynomial first entries are exactly the $h$ values of $d$ above, with one dimension per degree in the associated filtration.
 
 Finally let $\ell_s$ denote the rational row taking $Y$ to $f^{(s)}$, starting with extraction of the first entry and iterating $\ell\mapsto\ell'+\ell\mathcal R$ where $Y'=\mathcal RY$. The dimension of the space of scalar solution germs $\ell_s W$ is $n-2$ minus the dimension of the solutions with first entry polynomial of degree $<s$, counting the zero entry as well. This gives the asserted number $r_s$. Every linear scalar equation over $\mathbf C(t)$ for the physical branch of $f^{(s)}$ must contain all these continuations by Section 5. Extra poles of a proposed equation can be avoided by small path perturbations. An order below $r_s$ is impossible. Conversely the $r_s+1$ successive rows starting at $\ell_s$ annihilate a common space of dimension $n-2-r_s$ at each ordinary point by evaluation on those solutions. Their maximal minors vanish identically, giving a rational dependence. This proves the upper bound and the theorem.
+
+## 7. The full algebraic monodromy group
+
+There is a stronger consequence. Let $R\subset W$ be the space of polynomial vector solutions. By Section 6 its dimension is $2h$. Put $b=\dim(W/R)=n-2-2h$. For $n\ge4$ there is a form $B$ on $W$, with radical $R$, alternating for even $n$ and symmetric for odd $n$. The complex Zariski closure of the monodromy on $W$ is **the entire group of isometries fixing $R$ pointwise**. In a splitting $W=R\oplus H$ this is
+\[
+ \operatorname{Hom}(H,R)\rtimes
+ \begin{cases}
+ \operatorname{Sp}(H),&n\text{ even},\\
+ \operatorname{O}(H),&n\text{ odd}.
+ \end{cases} \tag{5}
+\]
+No assertion about the index of an integral subgroup is intended.
+
+**The form.** In middle homology take the span $C$ of the $\Delta_k$. Each element transforms by sign under permutations. Thus its intersections with the individual oriented cycles at one height are equal. Equation (2) restricts to
+\[
+ (T_k-1)c=\frac{\epsilon_m}{\binom nk}(\Delta_k\cdot c)\Delta_k,\qquad c\in C.
+\]
+In particular $C$ is stable. The map to period germs $C\to W$ is onto by Section 2, and its kernel lies in the radical by this formula, since no $V_k$ vanishes. The intersection form therefore descends to $B$ and the displayed action holds with $V_k$ replacing $\Delta_k$. Its radical is exactly the common fixed space of the finite loops, which generate monodromy.
+
+A fixed solution is single-valued, hence holomorphic at each finite pole by the local frame argument of Section 2. At infinity use $M_3$ in place of $f$. In (1) the bracket matrix now has the form $t\operatorname{diag}(3,\ldots,n)+O(1)$ and the right matrix is bounded since $M_2=-3M_3/(2t)$. The connection is $O(1/t)$ there. A single-valued solution has at most polynomial growth, by integrating along radii from a fixed circle. Returning to $f$ preserves this bound. Thus the fixed space is $R$.
+
+**The Lie algebra for even $n$.** Abbreviate $v_j=V_j$ and $B(u,\cdot)$ by $u^*$. The powers of a single local transvection have Zariski closure containing its entire one-parameter subgroup. Hence the Lie algebra contains $v_jv_j^*$ for all $j$. Taking brackets gives $v_iv_j^*+v_jv_i^*$ whenever $i,j$ are adjacent, since $B(v_i,v_j)\ne0$. Induct on distance. Bracket the mixed tensor for $i,j$ with the square for $j+1$ to obtain the mixed tensor for $i,j+1$ times $B(v_j,v_{j+1})$ plus a multiple of the already known adjacent tensor for $j,j+1$. Thus all symmetric tensors act.
+
+**The Lie algebra for odd $n\ge5$.** Local transformations are orthogonal reflections. For two adjacent vectors $u=v_k$, $v=v_{k+1}$ the product of the two off-diagonal reflection coefficients is
+\[
+ \frac{4 B(u,v)^2}{B(u,u)B(v,v)}=(k+1)(n-k)>4 .
+\]
+Indeed their magnitudes follow from (3), and both norms have the same sign since the self-intersection of an oriented vanishing sphere is $2(-1)^{m/2}$, with disjoint spheres at one height. Their plane is nondegenerate. The product of reflections fixes its orthogonal complement and has determinant one and trace $(k+1)(n-k)-2>2$ on the plane. It has infinite order, so its powers are Zariski dense in the one-dimensional special orthogonal torus of the plane. Thus the Lie algebra contains $uv^*-vu^*$. Bracket two such tensors with a common middle vector $v$. Modulo their span this gives the outer pair tensor times $\pm B(v,v)\ne0$. Induction gives all alternating tensors.
+
+In both cases $v_i$ span $W$. Tensors on $H$ give the full classical Lie algebra there by nondegeneracy. Mixed tensors with one entry in $R$ give all maps $H\to R$, since $u^*=0$ for every $u\in R$. These are all infinitesimal isometries fixing $R$ pointwise. Equality of Lie algebras yields the full identity component of (5). The symplectic group is connected, and in the orthogonal case a single reflection supplies the other component. This proves (5).
+
+In particular the quotient of dimension $b$ is irreducible. An elementary way to see the subspace assertion is that any invariant subspace of $W$ containing a nonfixed vector contains some $V_k$ by the reflection or transvection formula, and hence all of $W$ by (3). Once $s$ exceeds every visible polynomial degree in Section 1, the scalar derivative equation realizes this irreducible quotient. If there are no such degrees this applies already at $s=0$.
+
+## 8. Even nonlinear polynomial equations have a sharp threshold
+
+By algebraic differential order of $g$ we mean the smallest $q\ge0$ for which a nonzero polynomial in $g,g',\ldots,g^{(q)}$ with coefficients in $\mathbf C(t)$ vanishes. Order zero means algebraic. Write $r_s$ for the linear order of $g=f^{(s)}$ in Section 1. On every stated interval the algebraic differential order is
+\[
+ \boxed{r_s\text{ for even }n,\qquad r_s-1\text{ for odd }n.}
+\]
+At three this follows directly from the arcsine law. For $n\ge4$ put $W_s=\ell_s W$. Its kernel of projection from $W$ lies in $R$, so it carries the descended form $B_s$ with radical the projected polynomial space $R_s$. Formula (5) projects onto the same full group for $W_s$, since all maps to a quotient of $R$ lift. The physical branch has nonzero projection to $H$ by Section 5.
+
+At a generic ordinary point $t$, evaluation of the jet through order $r_s-1$ identifies $W_s$ with $\mathbf C^{r_s}$ by the Wronskian of a basis of independent analytic germs. Any polynomial identity over $\mathbf C(t)$ persists on all continuations and hence, at fixed $t$, on the Zariski closure of their orbit. For even $n$ this is the whole jet space. Indeed any two nonzero vectors in $H$ are related by a symplectic basis change, and the maps to $R_s$ supply arbitrary radical coordinates. Therefore there is no relation of order below $r_s$.
+
+For odd $n\ge5$, $b\ge3$. The orbit closure in $W_s$ is the quadric
+\[
+ B_s(v,v)=B_s(g,g).
+\]
+To see this, the orthogonal group is transitive on nonzero vectors of each fixed norm by extending a normalized vector, or a hyperbolic pair in the isotropic case, to a basis. The radical coordinates are free. A nonzero isotropic orbit also has the zero vector in its closure, and the rank is at least three. This quadric has a rational equation in jets with constant right side. In fact write the form using the inverse jet matrix of a basis. Its entries are single-valued meromorphic functions of $t$ by monodromy invariance. To check meromorphicity at the punctures, the basis jets have at most power growth on sectors of bounded angle by the regular singular estimates in Section 7 and rationality of the jet rows. Their determinant changes by a sign under continuation, by (5) on the quotient. Its square is single-valued with at most power growth, hence meromorphic and not identically zero. The inverse matrix therefore also has at most power growth on those sectors. The form entries extend meromorphically to the sphere, hence are rational.
+
+Finally the projection of this quadric forgetting just the last jet coordinate is dominant. The direction forgotten cannot lie in $R_s$ at a generic point. Otherwise some nonzero polynomial solution in $R_s$ would have its first $r_s-1$ jet entries zero there, whereas the Wronskian of a basis of that polynomial space is generically nonzero and its dimension is at most $r_s-1$. A quadratic equation along a nonradical direction is nonconstant on a generic parallel line, so it has a complex root there. Thus no polynomial relation in the shorter jet is possible. This proves the sharp lower bound and the quadratic equation attains it.
+
+**Algebraic changes of parameter.** Both orders persist over any finite algebraic extension of $\mathbf C(t)$. Remove its branch points and possible extra poles before continuing. The remaining monodromy on a chosen sheet comes from a subgroup of finite index, whose Zariski closure contains the identity component of (5). Indeed finitely many cosets of its closure cover the whole group. In the orthogonal case $\operatorname{SO}(H)$ still acts transitively on nonzero vectors of a given norm for $b\ge3$. One may correct a determinant by reflection in a nonisotropic vector perpendicular to the target. The orbit closures used above are therefore unchanged. The quadric for odd $n$ spans the whole vector space even when the right side is zero, because isotropic vectors span a complex nondegenerate quadratic space of dimension at least three. Thus the linear bound also persists. At three use the arcsine formula directly. A nonconstant algebraic substitution is covered by the chain rule on its unramified locus.
+
+Every proper right factor of a minimal scalar operator, even after such a field extension, has only polynomial solutions in $t$. Its local solutions give a proper stable subspace. If it contained a vector projecting nontrivially to $H$, the connected group orbit would span the whole space by the preceding argument. Thus it lies in $R_s$. Conversely any subspace of $R_s$ has a monic rational annihilator of the corresponding order by the Wronskian construction. It right-divides the minimal operator by differential division and the dimension bound on solutions of a nonzero remainder. In particular the scalar equation after the polynomial part has disappeared is absolutely irreducible.
