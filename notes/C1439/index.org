@@ -34,6 +34,8 @@ The current proposed [[file:2026-12-11-c1439-two-cusp-normalization.md][open imm
 
 See the [[file:2026-12-11-c1439-reconstruction-audit.md][bounded literature audit and working ledger R1–R7]], including four complete reads, and the [[file:2026-12-11-c1439-rank-two-check.md][rank-two discrepancies and dependency check]]. The [[file:2026-12-11-c1439-five-hafnians.md][all-odd tangent cone at five elliptic factors]] has seven components. Its normalization question remains open.
 
+The [[file:2026-12-11-c1439-cross-field-checks.md][cross-field assessment]] includes the binary code reconstruction and the [[file:2026-12-11-c1439-conference-unitary.md][five-mode rigidity and amplitude variance theorem]]. For the exact six-normal skewness ordinate and switching rate, start with the [[file:2026-12-11-c1439-skewness-bound.md][final theorem and rational certificate]]. Its inputs in order are the [[file:2026-12-11-c1439-conference-segre.md][oscillator and Segre integral]], [[file:2026-12-11-c1439-skewness-period.md][absolute CM period]], [[file:2026-12-11-c1439-skewness-cycle.md][integral cycle and rational power]], and [[file:2026-12-11-c1439-skewness-odd-primes.md][odd valuations]]. Research results only. No priority claim for these connections.
+
 The [[file:2026-12-11-c1439-partitions.md][partition certificate]] upgrades the variational result to unconditional stable birational rigidity on a fixed nine-dimensional Segre family. All disjoint partitions into eight or fewer blocks lose this particular degree-two obstruction. Seven-dimensional stable birational rigidity remains open.
 
 * Scope and gate
