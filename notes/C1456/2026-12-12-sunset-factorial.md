@@ -4,13 +4,13 @@
 
 ## 1. Statement
 
-Let $n\ge3$, $p=n-1$, $h=n-2$, and take arbitrary positive masses $m_i$. Work over $s>(\sum m_i)^2$ on the resolved sunset hypersurface $X_s$, with local coordinate $t=1/s$ at infinity. Write $\Lambda=H_h(X_s,\mathbb Z)/{\rm tors}$, with the middle intersection pairing $(\, ,\, )$. Via Poincaré duality regard $T$ also as a rational subspace of middle homology. Write $U$ for the local monodromy on homology around $t=0$.
+Let $n\ge3$, $p=n-1$, $h=n-2$, and take arbitrary positive masses $m_i$. Work over $s>(\sum m_i)^2$ on the resolved sunset hypersurface $X_s$, with local coordinate $t=1/s$ at infinity. Write $\Lambda=H_h(X_s,\mathbb Z)/{\rm tors}$, with the middle intersection pairing $(\, ,\, )$. Via Poincaré duality regard $T$ also as a rational subspace of middle homology. Write $U$ for transport on homology around a positive loop in $t$ about zero. Transport the local torus constructed below and the loop along the positive real interval to the chosen base point. Use complex orientation and put the first tangent frame first in the intersection convention.
 
 **Theorem.** There are cycles $\delta,\gamma\in\Lambda\cap T$ represented by an $h$-sphere and an $h$-torus respectively, with $|(\delta,\gamma)|=1$, such that
 \[
-             (U-I)^h x=\pm n!\,(x,\gamma)\gamma,\qquad x\in\Lambda .
+             (U-I)^h x=(-1)^{h(h+1)/2} n!\,(x,\gamma)\gamma,\qquad x\in\Lambda .
 \]
-The sign depends on monodromy and pairing conventions and is common to the whole formula. In particular the unique nonzero Smith entry of $(U-I)^h$ is $n!$, both on full middle homology modulo torsion and on the saturated period lattice $\Lambda\cap T$. No choice of a basis of local series is involved. This is an invariant of one integral map, distinct from the index of the monodromy group.
+In particular the unique nonzero Smith entry of $(U-I)^h$ is $n!$, both on full middle homology modulo torsion and on the saturated period lattice $\Lambda\cap T$. No choice of a basis of local series is involved. This is an invariant of one integral map, distinct from the index of the monodromy group.
 
 We will also see that for the residue $\eta_s$ of $\omega_s$ from C1455, with the algebraic residue convention (coefficient of $df/f$),
 \[
@@ -34,7 +34,7 @@ In log coordinates the form is $\pm dr_1\wedge\cdots\wedge dr_p/(f-s)$ after com
    \left|\int_\delta s\eta_s\right|
       = V'(\log s),\qquad V(R)=\operatorname{vol}\{L\le R\}.
 \]
-Indeed $df/f=dL$ and the oriented area integral of $1/|\nabla L|$ is the derivative of sublevel volume. Its sign is fixed by orientation.
+Indeed the local polar parameter is $f-s$, so taking the residue of the scaled form divides the ambient volume by $df/s=dL$ along $f=s$. Then the oriented area integral of $1/|\nabla L|$ is the derivative of sublevel volume. Its sign is fixed by orientation.
 
 To differentiate the asymptotic, let $a(R,v)$ be the radius along a Euclidean unit direction $v$ at $L=R$. Then $a=(R+O(1))/w(v)$ uniformly, with $w(v)$ bounded away from zero. The radial derivative of $L$ at radius $a$ tends uniformly to $w(v)$ by bounding it between the secant slopes from $a/2$ and to $2a$. Thus $\partial_R a\to1/w(v)$ uniformly. Differentiating $\int a^p\,dv/p$ yields
 \[
@@ -67,7 +67,15 @@ For precise references see §6. We give the topological realization of the incid
 
 Let $D_i$ be the central components. Choose small neighbourhoods $O_i$ of them in the total space, with empty intersections whenever the corresponding components have empty intersection. This is possible by compactness, after shrinking the disk. The neighbourhoods cover that total space. The selected $p$ components through the crossing have unique common point, by the permutation charts and the fact that the blowups leave it alone. Take their simultaneous overlap inside this chart, away from all other components and their neighbourhoods. Fix a partition of unity $\rho_i$ subordinate to the cover. It maps the total space to the nerve, of dimension at most $h$. The cochain of value one on the chosen oriented maximal simplex and zero on the others defines the class of a point in its interior, extended by zero from the open simplex. Its pullback restricts on the central fibre to a weight-zero class. To verify this, compare the ordinary alternating cochain complex of the open cover to the alternating resolution by the closed components. Restrict on each intersection to the corresponding closed intersection. This commutes with the augmentations and takes the locally constant top cochain to the same incidence cochain. One may use singular cochains, triangulating the central fibre compatibly with its components for the closed resolution. The nerve pullback is the constant-cochain map of the open cover, as is seen by comparing with the open stars of the nerve under the partition of unity. No contractibility of the $O_i$ is required.
 
-Choose the weights on the selected simultaneous overlap proportional to the same smooth decreasing cutoff of $|z_i|^2$, positive for $|z_i|<\epsilon$, strictly decreasing there and zero beyond. For example cut off smoothly by $\exp[-1/(\epsilon^2-u)]$ for $u<\epsilon^2$. Such a choice can be made by using Hermitian norms of defining divisor sections equal to $|z_i|$ in a smaller chart, with $\epsilon$ sufficiently small that the simultaneous overlap lies inside it. The inverse image of the barycentre on the smooth fibre is then exactly $\gamma$. In radial logarithmic coordinates with their sum fixed the derivative of the normalized weights at equal radii is an invertible scalar map onto the tangent space of the simplex. Hence this is a regular preimage with multiplicity one. By the Thom class description its Poincaré dual is the restriction of that nerve class up to orientation. This proves the required membership in $W_0$.
+More precisely the maps are
+\[
+ H^h(|K|,\mathbb Q)\longrightarrow H^h(\mathcal X,\mathbb Q)
+ \xrightarrow{\sim} H^h(X_0,\mathbb Q)
+ \xrightarrow{\rm sp} H^h_{\lim}(\mathbb Q),
+\]
+where $K$ is the nerve, $\mathcal X$ the total space over the disk, $X_0$ its central fibre in the $t$ coordinate, and the middle arrow restriction. The last two maps compose to nearby-fibre restriction after marking the fibre. In $E_1^{h,0}$ of the closed-component resolution the incidence cochain is one on the selected point with the chosen ordering and zero elsewhere. At other intersections the constant-cochain comparison simply repeats a value over all connected components. We use weight compatibility only for specialization.
+
+Choose the weights on the selected simultaneous overlap proportional to the same smooth decreasing cutoff of $|z_i|^2$, positive for $|z_i|<\epsilon$, strictly decreasing there and zero beyond. For example cut off smoothly by $\exp[-1/(\epsilon^2-u)]$ for $u<\epsilon^2$. Such a choice can be made by using Hermitian norms of defining divisor sections equal to $|z_i|$ in a smaller chart, with $\epsilon$ sufficiently small that the simultaneous overlap lies inside it and the supports are strictly inside the chosen open neighbourhoods. The inverse image of the barycentre on the smooth fibre is then exactly $\gamma$. In radial logarithmic coordinates with their sum fixed the derivative of the normalized weights at equal radii is an invertible scalar map onto the tangent space of the simplex. Hence this is a regular preimage with multiplicity one. By the Thom class description its Poincaré dual is the restriction of that nerve class up to orientation. This proves the required membership in $W_0$.
 
 By the Hodge note §5 there is a unique longest block of size $h+1$ in the full cohomology and it is inside $T$. Thus the nonzero class just constructed generates its image line over the rationals. In particular $\gamma\in T$, with no need to project a primitive integral cycle into a possibly nonsaturated direct summand.
 
@@ -80,6 +88,8 @@ For clarity about the period argument, the semistable cohomology connection is r
               h!(2\pi)^h n(n-1).
 \]
 Dividing by the limiting absolute period of $\gamma$ in §3 gives $h! n(n-1)=n!$. The unit intersection and primitivity give exactly the claimed Smith entry, also on $\Lambda\cap T$ since both witnessing cycles lie there. In particular the counts are $6$ and $24$ for three and four edges, including equal masses.
+
+For the sign, orient the sphere at the intersection by increasing $\log|z_2|,\ldots,\log|z_p|$ in order and the torus by increasing the corresponding arguments. Then $(\delta,\gamma)=(-1)^{h(h-1)/2}$ from interleaving the two real frames. The leading residue periods in §§2–3 have the same orientation factor after removing $(2\pi i)^h$ on the torus, since the real residue has constant sign on the sphere and the same logarithmic coefficient at the intersection. The top term $(\log s)^h=(-\log t)^h$ supplies $(-1)^h$ in the $h$th forward difference. Thus $(U-I)^h\delta=(-1)^h n!\gamma$, yielding the indicated overall sign.
 
 ## 6. Source support
 
