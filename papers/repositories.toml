@@ -989,3 +989,11 @@ paper_ids = ["cubic_theta_notes"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "skewness-distribution"
+source = "papers/skewness-distribution"
+paper_ids = ["skewness_distribution"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"

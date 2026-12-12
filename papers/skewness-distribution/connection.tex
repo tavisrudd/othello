@@ -1,0 +1,166 @@
+\section{Continuing the real solution}
+
+We prove Theorem~\ref{thm:reconstruct}. The system becomes singular
+exactly where the integration domain changes. The part of the domain
+near a critical point gives the correction in \eqref{eq:jump}. The
+rest of the sphere contributes an analytic function.
+
+\subsection{The upper endpoint and the local integral}
+
+Put $d=n-2$. At $t_1$ the normal form \eqref{eq:morse} has only
+negative squares. Compactness confines the top levels to small
+neighborhoods of the $n$ maxima. In each neighborhood set
+$h=c_1|v|^2$. Radial integration in $\R^d$ contributes
+\[
+ \frac{\vol(S^{d-1})}{2c_1^{d/2}}h^{d/2-1}\,\dd h .
+\]
+The angular average of the volume Jacobian times the vector of
+weights $(1,e_4,\ldots,e_n)^t$ is analytic in $h$. Indeed the
+power series converges in a neighborhood of the origin and odd
+monomials in any coordinate integrate to zero. Its value at zero
+is $E_1$ since the coordinates are tangent to orthonormal ones.
+Summing over the maxima and dividing by $\vol(S^d)$ gives the
+claimed $K_1 h^\nu Z_1(h)$. The lower endpoint follows by reflection.
+
+Fix an interior $t_k$ and set
+\[
+ \alpha=(k-1)/2,\quad \beta=(n-k-1)/2,\quad
+ U=c_k|u|^2,\quad V=c_k|v|^2,\quad x=T-t_k=U-V .
+\]
+Now $\alpha,\beta>0$ and $\alpha+\beta=\nu+1$. Take small disjoint
+Morse neighborhoods $U\le 2R,\ V\le R$, identified by permutations.
+For $|x|<R/2$ integration in squared radii gives their total contribution
+to $Y$ as
+\begin{equation}\label{eq:local}
+ I(x)=\frac{K_k}{\mathrm B(\alpha,\beta)}
+ \int_{\max(0,-x)}^R
+ (v+x)^{\alpha-1}v^{\beta-1}W(v+x,v)\,\dd v ,
+\end{equation}
+where $\mathrm B$ is the beta function. Here $v$ denotes the scalar
+value of $V$. As at the endpoint, $W$ is the vector of angular
+averages including the Jacobian. It extends analytically through
+the coordinate axes and $W(0,0)=E_k$. We take $R$ small enough for
+its convergent expansion to apply on the entire domain.
+
+\begin{lemma}[Analytic remainder]\label{lem:remainder}
+The difference $Y(t_k+x)-I(x)$ is analytic through zero.
+\end{lemma}
+\begin{proof}
+Write $F$ for the difference. On the compact remainder of the
+sphere the map is a submersion near the level, also on its boundary.
+Indeed only the face $V=R$ meets these levels and $U=R+x>0$ there.
+It follows by submersion charts with boundary that $F$ is smooth.
+
+Apply the divergence argument of Proposition~\ref{prop:system} on
+the remainder to test functions supported near the level. The sole
+additional term is the boundary flux through $V=R$. Its density in
+$x$ is analytic, since on this face $U=R+x$ and it is obtained by
+integration of analytic functions over fixed angular spheres. Thus
+after multiplication by $x\B^{-1}$ the system has the form
+\[
+ xF'=P(x)F+q(x)
+\]
+with analytic coefficients.
+
+For completeness, a smooth solution of this last equation is analytic.
+Write $F_m,P_m,q_m$ for Taylor coefficients. For large $m$ the recursion
+\[
+ (mI-P_0)F_m=q_m+\sum_{j=1}^m P_j F_{m-j}
+\]
+has inverse matrix of norm $O(1/m)$. Multiply by $\rho^m$ with
+$\rho>0$ inside the convergence disks of $P,q$. The weighted right
+side is bounded by a constant times
+$1+\max_{i<m}\rho^i\|F_i\|$, so the weighted coefficients of $F$
+are bounded by induction. Subtract the resulting analytic solution.
+The difference is flat and solves the homogeneous equation. From
+$\epsilon$ to $x$ with the same sign and $0<|\epsilon|<|x|$, the
+evolution norm is bounded by $(|x|/|\epsilon|)^C$ for a local bound
+$C$ on $\|P\|$. Letting $\epsilon$ tend to zero kills the difference.
+\end{proof}
+
+\subsection{The interval lost under continuation}
+
+Continue \eqref{eq:local} from $x>0$ through the upper half-plane
+with lower bound zero. At $x=-h+\ii 0$ the part $v>h$ agrees with
+the real integral. The extra part $0<v<h$ has phase
+$e^{\ii\pi(\alpha-1)}$. These boundary integrals converge since
+$\alpha,\beta>0$. For example on a vertical approach, when $\alpha<1$
+the singular factor is bounded by $|v-h|^{\alpha-1}$, which is
+integrable near $h$. The ordinary differential equation is regular
+at $-h$, so this limit gives its continued value.
+
+By Lemma~\ref{lem:remainder} the rest cancels in the difference.
+Subtract the extra integral, put $v=hz$, and use
+$-e^{\ii\pi(\alpha-1)}=e^{\ii\pi\alpha}$. This proves \eqref{eq:jump}
+with
+\[
+ Z_k(h)=\frac1{\mathrm B(\beta,\alpha)}
+ \int_0^1 (1-z)^{\alpha-1} z^{\beta-1}
+              W(-h(1-z),hz)\,\dd z .
+\]
+In particular $Z_k$ is analytic and $Z_k(0)=E_k$.
+
+\subsection{Determining every coefficient}
+
+The integral proves existence. To compute the correction, only the
+system and $E_k$ are needed. Both terms being compared solve the
+homogeneous system on the left, so their difference does too.
+At the upper endpoint the same conclusion follows from the shell
+calculation. Put
+\[
+ P(h)=-h\G(t_k-h)=\sum_{j\ge0}P_j h^j,\qquad
+ Z_k(h)=\sum_{m\ge0}Z_{k,m}h^m .
+\]
+The leading equation is $P_0E_k=\nu E_k$. The image of $P_0$ lies
+in the line spanned by $E_k$, so $P_0^2=\nu P_0$. This includes
+$n=4$, where $P_0$ is nilpotent. For every $m\ge1$,
+\[
+ ((m+\nu)I-P_0)Z_{k,m}
+       =\sum_{j=1}^m P_j Z_{k,m-j}.
+\]
+The left matrix is invertible since $\nu\ge-1/2$ and the only
+possible eigenvalues of $P_0$ are $0,\nu$. This proves uniqueness
+and the reconstruction theorem.
+
+\begin{corollary}[Local forms]\label{cor:germs}
+Every $t_k$ is a singularity of the density. At an interior value
+write $x=t-t_k$, $K=K_k$, $Z=Z_k$. Up to addition of a single
+analytic germ through zero, the vector $Y(t_k+x)$ is given by
+\[
+\begin{array}{ll}
+ k\text{ odd}&
+ \mathbf1_{x<0}(-1)^{(k-1)/2}K(-x)^\nu Z(-x),\\[2pt]
+ k\text{ even},\ n\text{ odd}&
+ \mathbf1_{x>0}(-1)^{(n-k-1)/2}K x^\nu Z(-x),\\[2pt]
+ k\text{ even},\ n\text{ even}&
+ (-1)^{k/2+\nu}(K/\pi)x^\nu\log|x|\,Z(-x).
+\end{array}
+\]
+The terms with indicators are defined to be zero outside the
+indicated half-interval.
+\end{corollary}
+\begin{proof}
+When $k$ is odd, $\alpha$ is integral, so the integral with fixed
+lower bound zero extends analytically. This gives the first row.
+For the second row interchange $U,V$ and replace $x$ by $-x$.
+Restoring the original cutoff after this interchange changes the
+integral by an analytic germ, since both squared radii stay positive
+between the two upper limits. Now $\beta$ is integral. The correction on the right has coefficient
+$(-1)^\beta K$, and the substitution $z\mapsto1-z$ in the beta
+integral gives $Z(-x)$.
+
+For the last row the difference of the physical and continued
+values of $x^\nu\log|x|$ at $-h$ is $-\ii\pi(-1)^\nu h^\nu$.
+Thus subtracting the displayed term removes the entire jump in
+\eqref{eq:jump}. Lower continuation gives the conjugate equality.
+The two corrected continuations therefore agree on the negative
+radius. They glue there by the identity theorem, giving a single-valued
+holomorphic function on a punctured disk.
+It grows at most polynomially there by the simple-pole system,
+integrating first radially and then through a bounded angle.
+On the positive radius \eqref{eq:local} is bounded for $\nu>0$
+and at worst logarithmic for $\nu=0$. The singularity of the
+difference is therefore removable. The first entry of $E_k$ is one,
+so none of the singular terms disappears from the density. At the
+endpoints use the nonzero shell on one side and zero on the other.
+\end{proof}

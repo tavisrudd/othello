@@ -481,3 +481,9 @@ id = "cubic_theta_notes"
 dir = "papers/cubic-theta-notes"
 main = "main.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "skewness_distribution"
+dir = "papers/skewness-distribution"
+main = "main.tex"
+lane = "cubic-threefolds"

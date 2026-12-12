@@ -1,0 +1,150 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\M}{\mathcal M}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal R}
+\newcommand{\vol}{\operatorname{vol}}
+\title{Reconstructing the Distribution of Sample Skewness at Fixed Sample Size\\[.2em]\large Working Notes}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How can we recover the distribution of sample skewness for a given number
+of independent observations from a common normal distribution?
+We prove that for every sample size $n\ge3$, a linear differential system
+of dimension $n-2$ determines the density from its upper endpoint.
+Integration by parts on a sphere gives the system. At each critical value
+we give the correction that converts analytic continuation into the
+density on the next interval. For six observations the derivative of
+the density satisfies a minimal second-order equation. A single real
+integral of a Gauss hypergeometric function gives the density and,
+with a linear weight, the distribution function.
+\end{abstract}
+
+\section{Recovering a density across a critical value}
+
+Let $X_1,\ldots,X_n$ be independent observations from a common
+nondegenerate normal distribution. We study the signed statistic
+\[
+ T=\frac{m_3}{m_2^{3/2}},\qquad
+ m_j=\frac1n\sum_{i=1}^n(X_i-\overline X)^j,\qquad n\ge3 .
+\]
+Both moments have divisor $n$. Write $f$ for the density of $T$.
+For six observations, starting at the largest possible skewness and
+moving left, the density rises from zero with finite slope. At
+$1/\sqrt2$ its slope becomes infinite. At zero it has a corner.
+How can we recover the density on the far side of each singularity?
+For the explicit six-observation formula, see \eqref{six-law} and
+Theorem~\ref{six-gauss}.
+
+The critical values in decreasing order are
+\[
+ t_k=\frac{n-2k}{\sqrt{k(n-k)}}\qquad (1\le k\le n-1).
+\]
+They come from samples having only two distinct observations, with
+multiplicities $k$ and $n-k$. To describe a solution near each $t_k$,
+let $x_i=(X_i-\overline X)/\sqrt{m_2}$ and let $e_j$ be the elementary
+symmetric polynomial of degree $j$ in these standardized coordinates.
+Write $M_j$ for the signed density defined by
+\[
+ \int\phi(t)M_j(t)\,\dd t=\E[e_j(x)\phi(T)] .
+\]
+We carry the $n-2$ entries of $Y=(f,M_4,\ldots,M_n)^t$ together.
+For $n=3$ this means $Y=(f)$.
+
+\begin{theorem}[Reconstruction at fixed sample size]\label{thm:reconstruct}
+The support is $[t_{n-1},t_1]$. On the intervening open intervals
+$Y$ is real analytic and solves the same rational linear system
+\eqref{eq:system}. Put $\nu=(n-4)/2$. For $1\le k\le n-1$ let
+\[
+ c_k=\frac{3n}{2\sqrt{k(n-k)}},\qquad
+ K_k=\binom nk\frac{\pi^{(n-2)/2}}
+ {\vol(S^{n-2})\,c_k^{(n-2)/2}\,\Gamma((n-2)/2)} .
+\]
+Here $S^{n-2}$ is the unit sphere. Let $E_k$ be the column
+$(1,e_4,\ldots,e_n)^t$ evaluated on $k$ copies of
+$\sqrt{(n-k)/k}$ and $n-k$ copies of $-\sqrt{k/(n-k)}$.
+
+For each $1\le k\le n-2$ there is a unique analytic vector $Z_k$ at zero with $Z_k(0)=E_k$
+such that $h^\nu Z_k(h)$ solves the system in the coordinate
+$h=t_k-t$. For small $h>0$ start with
+\[
+ Y(t_1-h)=K_1 h^\nu Z_1(h).
+\]
+For $2\le k\le n-2$ let $Y^+$ be the continuation of the solution
+on the right of $t_k$ to the left through a small upper semicircle.
+Then
+\begin{equation}\label{eq:jump}
+ \boxed{Y(t_k-h)=Y^+(t_k-h)+
+    e^{\ii\pi(k-1)/2}K_k h^\nu Z_k(h).}
+\end{equation}
+Thus the endpoint and the system determine the whole distribution.
+\end{theorem}
+
+Take real parts in \eqref{eq:jump}. At even $k$ the real part of
+$Y^+$ alone gives the new vector of densities. At odd $k$ one must add or subtract a solution. In particular
+the corner at zero for six observations comes from a correction with
+$k=3$. Each continuation starts from the physical density on the
+preceding interval. All assertions at singularities concern one-sided
+limits or expansions, which may be unbounded.
+
+\paragraph{The small-sample problem.}
+Geary \cite[\S\S2--3]{Geary} identified the critical values and
+expressed the density using the density for one fewer observation.
+The slope at six illustrates a difficulty with approximations. Geary's
+fits \cite[(8.2)]{Geary} impose zero slope at zero and finite matching
+slopes at $1/\sqrt2$. We obtain a right slope of $-5/12$ at zero and
+a logarithmic divergence at $1/\sqrt2$.
+
+Mulholland's moment recursion also changes the sample size. Both formulas appear in
+\cite[\S4, (6)--(7)]{NHO}, where Nakagawa, Hashiguchi and Ono use
+moments to approximate densities and distribution functions by Fourier
+cosine series. Their six-observation example gives a concrete instance
+of the problem addressed here. Another exact integral representation
+follows by integrating Lawford's joint law of skewness and kurtosis
+\cite[\S3]{Lawford} over kurtosis.
+
+Mulholland's summaries \cite{Sphere,Mul} describe a theory of
+singularities on a hypersphere and an approximation to the skewness
+law combining leading singular terms with corrections fitted by
+moments. The critical points and their indices also occur in the study
+of regular simplex tensors \cite[\S5]{Wang}. For the local powers and
+logarithms with analytic multipliers, see the saddle point formulas of
+Kastner, Schnetz and Schreiber \cite[(26)--(27)]{KSS}.
+
+Our question is how to propagate the full solution from one
+interval to the next at a fixed $n$. The extra coordinates in $Y$ close
+the integration-by-parts equations. A local integral determines the
+phase and scale of the missing solution at a critical value. The system
+then gives all its coefficients, including in the cases where logarithms
+occur.
+
+\input{system}
+\input{connection}
+\input{six}
+\input{disclosure}
+\input{references}
+\end{document}

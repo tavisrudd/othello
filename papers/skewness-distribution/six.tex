@@ -1,0 +1,242 @@
+\section{Six observations}\label{sec:six}
+
+For six observations the slope of the density satisfies a second-order
+equation. Its two solutions of interest are regular at opposite ends of
+the positive support. A change of variable takes both ends to zero and
+expresses both solutions by the same Gauss series.
+
+Put
+\[
+ a=t_2=\frac1{\sqrt2},\qquad b=t_1=\frac4{\sqrt5},\qquad
+ A=t(t^2-a^2)(t^2-b^2),\qquad B=\frac{35t^3-40t}{9}.
+\]
+The density is even and has support $[-b,b]$. We write $g=Df$.
+
+\subsection{The equation for the slope}
+
+\begin{proposition}\label{six-ode}
+On the whole real line, in the sense of distributions,
+\begin{equation}\label{six-equation}
+ Lg=0,\qquad Lu=(Au')'+Bu.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the first row of \eqref{eq:q} the terms in $f$ without derivatives
+cancel when $n=6$. Starting with $M_3=2tf$, the next three entries are
+\[
+\begin{aligned}
+ Q_4&=(3-3t^2/2)g,\\
+ 15Q_5&=(30t^2-60)g+(18t^3-54t)g',\\
+ 18Q_6&=(62-70t^2)g+(180t-90t^3)g'
+                  +(-18+63t^2-18t^4)g''.
+\end{aligned}
+\]
+For the last row we return to \eqref{eq:system} and differentiate only
+twice. Indeed, $18(tM_6)'''=18tQ_6+54M_6''$, and the second term
+cancels the $54M_6''$ on the right. Substitution now gives
+\[
+ 0=18tQ_6+3Q_5'-2Q_4'=-18(Ag''+A'g'+Bg).
+\]
+No division by $A$ was needed at the critical values.
+\end{proof}
+
+The distributional equation also determines the moments
+$\mu_m=\mathbb E[T^m]$. By formal self-adjointness,
+$\int_{\R} f(t)(L t^m)'\,\dd t=0$, where we may multiply the test
+polynomial by a cutoff equal to one near the support. Thus for even $m\ge0$,
+\begin{equation}\label{six-moments}
+\begin{aligned}
+ (m+3)\bigl(m(m+4)+\tfrac{35}{9}\bigr)\mu_{m+2}
+ &= (m+1)\bigl(\tfrac{37}{10}m(m+2)+\tfrac{40}{9}\bigr)\mu_m\\
+ &\quad-\tfrac85 m^2(m-1)\mu_{m-2}.
+\end{aligned}
+\end{equation}
+Omit the last term at $m=0$. Starting from $\mu_0=1$ we obtain
+$\mu_2=8/21$ and $\mu_4=2048/5005$. The odd moments vanish by symmetry,
+so polynomial approximation on $[-b,b]$ gives uniqueness of the law.
+
+\subsection{Boundary values and reconstruction}
+
+Here $\nu=1$ and $(K_1,K_2,K_3)=(5/36,5/9,5/6)$.
+Theorem~\ref{thm:reconstruct} gives $f(b)=0$ and $g(b-)=-K_1$.
+At $t_3=0$, Corollary~\ref{cor:germs} gives a jump of $-K_3$ in $g$,
+so $g(0+)=-K_3/2$. At $a$ the same corollary gives a term
+$(K_2/\pi)x\log|x|$ in $f(a+x)$ to leading singular order. Hence
+\begin{equation}\label{six-saddle}
+ g(a+x)=\frac5{9\pi}\log|x|+C+
+ O\bigl(|x|\log(1/|x|)\bigr).
+\end{equation}
+The analytic part of the density is common to both sides, so the
+finite part $C$ is also common. This last conclusion needs the matching
+at $a$. Equation~\eqref{six-equation} alone would allow a jump in $g$,
+since $A(a)=0$.
+
+At any root $r$ of $A$ the indicial equation is $A'(r)\rho^2=0$.
+Write $U_r$ for the unique analytic solution of $LU_r=0$ with $U_r(r)=1$.
+In fact, if $A(r+x)=\sum A_i x^i$, $B(r+x)=\sum B_i x^i$ and
+$U_r(r+x)=\sum u_m x^m$, then for $m\ge1$
+\[
+ A_1m^2u_m=-m\sum_{i=2}^5 A_i(m+1-i)u_{m+1-i}
+             -\sum_{i=0}^3 B_i u_{m-1-i},
+ \qquad u_0=1,
+\]
+with negative subscripts on $u$ interpreted as zero. The series converges
+up to the nearest other root. A second solution
+$U_r\int \dd t/(A U_r^2)$ has a logarithmic singularity at $r$.
+Thus boundedness and the two slopes determine
+\[
+ H(t)=-g(t)=
+ \begin{cases}
+  \tfrac5{12}U_0(t),&0<t<a,\\
+  \tfrac5{36}U_b(t),&a<t<b.
+ \end{cases}
+\]
+In particular $U_0(t)=1+25t^2/36+O(t^4)$, whence
+\[
+ f(t)=f(0)-\frac5{12}|t|-\frac{125}{1296}|t|^3+O(|t|^5).
+\]
+The density is locally absolutely continuous, and its only singularities
+on the real line are $0,\pm a,\pm b$.
+
+Integrating from $b$ and interchanging the two integrations in the
+upper tail gives, for $0\le t\le b$,
+\begin{equation}\label{six-law}
+ f(t)=\int_t^b H(s)\,\dd s,\qquad
+ \Pr(T\le t)=1-\int_t^b(s-t)H(s)\,\dd s.
+\end{equation}
+Split the integrals at $a$ when $t<a$. For $t\ge0$ use
+$f(-t)=f(t)$ and $\Pr(T\le -t)=1-\Pr(T\le t)$, with $f(t)=0$
+and $\Pr(T\le t)=1$ for $t\ge b$.
+
+\subsection{One real formula on both intervals}
+
+Set $z=10t^2$. In the following change of variable primes denote
+$z$-derivatives. Put
+\[
+\begin{aligned}
+ P&=z(z-5)(z-32),& N&=z^3(z-5)^2(z-32)^5,\\
+ F&=5z^3+40z^2-640z+2304,&
+ G&=(10z^2-200z+480)F-3PF'.
+\end{aligned}
+\]
+Take positive real roots of $F$ and retain the sign of $G$ in
+\begin{equation}\label{six-argument}
+ v=\frac12\left(1-\frac{G}{10F^{3/2}}\right).
+\end{equation}
+
+\begin{theorem}\label{six-gauss}
+For $0<t<b$, $t\ne a$, the integrand in \eqref{six-law} is
+\begin{equation}\label{six-formula}
+ H(t)=\frac5{\sqrt3\,F(z)^{1/4}}\,
+ {}_2F_1\!\left(\frac16,\frac56;1;v(z)\right).
+\end{equation}
+The ordinary Gauss series at zero converges throughout both intervals.
+In particular $f$ is strictly decreasing on $[0,b]$.
+\end{theorem}
+
+The substitution comes from the degree-ten covering $H_{10}$ of
+Vid\=unas and Filipuk \cite[p.~11]{VF}. Its reciprocal at $3z/(z-32)$
+is $-N/(4F^3)$. Writing this as $4v(1-v)$ gives two choices of $v$
+which meet when the reciprocal reaches one.
+Formula~\eqref{six-argument} continues the choice through each meeting.
+
+\begin{proof}
+To check the algebra one can first factor
+\[
+ (10z^2-200z+480)^2-100F=100(z-8)P.
+\]
+Direct multiplication gives
+\[
+\begin{gathered}
+ G^2=100F^3+25N,\qquad PN'=(10z^2-200z+480)N,\\
+ -36F(PF')'+45P(F')^2+(140z-1600)F^2=125N/P.
+\end{gathered}
+\]
+The first line gives $4v(1-v)=-N/(4F^3)$ and, by differentiation,
+$Pv'=10\sqrt F\,v(1-v)$. Cancellation of $G$ extends across its
+zeros by continuity.
+
+On $[0,32]$ we have $F=5z^3+40(z-8)^2-256>0$, as one sees by
+splitting at $4$. Since $N<0$ on $(0,5)$ and $(5,32)$, we have
+$0<v<1$ there. At $z=0,5,32$ the values of $\sqrt F$ are
+$48,27,432$ and those of $v$ are $0,1,0$, respectively.
+The sign of $P$ thus makes $v$ increase to one and then decrease to zero.
+
+In the variable $z$, equation~\eqref{six-equation} reads
+\[
+ (P g_z)' +\left(\frac{35z}{36}-\frac{100}{9}\right)g=0.
+\]
+Let $Y$ solve the Gauss equation
+$(v(1-v)Y_v)_v-\tfrac5{36}Y=0$. Using the formula for $Pv'$,
+we obtain for $W(z)=Y(v(z))$
+\[
+ W''+\left(\frac{P'}P-\frac{F'}{2F}\right)W'
+       +\frac{125N}{144F^2P^2}W=0.
+\]
+Substitute $W=F^{1/4}g$. The second line of the polynomial identities
+gives precisely the displayed equation for $g$.
+The Gauss series in \eqref{six-formula} is analytic at $v=0$ with value
+one. Thus the right side is analytic at $t=0,b$ with respective values
+$5/12,5/36$. Uniqueness at each end proves \eqref{six-formula}.
+All coefficients of the series are positive, so \eqref{six-law} gives
+strict decrease.
+\end{proof}
+
+\subsection{The connection at the saddle}
+
+Near $z=5$ we have $1-v=125(z-5)^2/432+O((z-5)^3)$.
+The expansion at one \cite[Eq.~15.8.10, $m=0$]{DLMF} gives
+\[
+ {}_2F_1\!\left(\frac16,\frac56;1;v\right)
+ =\frac{-\log(1-v)+\log432}{2\pi}
+   +O\bigl((1-v)|\log(1-v)|\bigr).
+\]
+Indeed $\Gamma(1/6)\Gamma(5/6)=2\pi$ by reflection, and the
+digamma multiplication formula \cite[Eq.~5.5.9]{DLMF} for factors
+two and three gives $2\psi(1)-\psi(1/6)-\psi(5/6)=\log432$.
+Since $z-5=10\sqrt2\,x+10x^2$ for $t=a+x$, substituting in
+\eqref{six-formula} with $g=-H$ gives the finite part in \eqref{six-saddle},
+\[
+ C=\frac5{9\pi}\log\!\frac{25\sqrt{10}}{216}.
+\]
+This determines the entire local solution. In the original variable
+$t$, normalize the logarithmic solution by
+\[
+ V_a(a+x)=U_a(a+x)\left(\log|x|+
+ \int_0^x\left(\frac{A'(a)}{A(a+s)U_a(a+s)^2}-\frac1s\right)\dd s\right).
+\]
+The integrand is regular at zero, so $V_a$ has zero finite part.
+Consequently the exact connection near $a$ is
+\[
+ C U_a+\frac5{9\pi}V_a=
+ \begin{cases}
+ -\tfrac5{12}U_0,&t<a,\\
+ -\tfrac5{36}U_b,&t>a.
+ \end{cases}
+\]
+
+\subsection{Minimal orders}
+
+\begin{proposition}\label{six-minimal}
+On each of $(0,a)$ and $(a,b)$ the least orders of homogeneous linear
+differential equations over $\C(t)$ for $g$ and $f$ are two and three,
+respectively.
+\end{proposition}
+
+\begin{proof}
+Continuation around $a$ adds a nonzero multiple of $U_a$ to either
+branch of $g$. A first-order homogeneous equation has scalar monodromy,
+so $g,g'$ are independent over $\C(t)$. If $f$ satisfied an equation
+of order at most two, this independence would force $f=pg+qg'$ with
+$p,q\in\C(t)$. Write $q=Ar$. Differentiating and using
+\eqref{six-equation} gives $p=-Ar'$ and $Lr=-1$.
+
+At a pole of $r$ away from the roots of $A$, the term $Ar''$ alone
+has highest pole order. At a root $s$ of $A$, a leading term
+$c(t-s)^{-k}$ with $k>0$ gives $ck^2A'(s)(t-s)^{-k-1}$ in $Lr$.
+Thus $r$ would be a polynomial. For degree $m\ge0$ its leading
+coefficient is multiplied by $m(m+4)+35/9$ in degree $m+3$ of $Lr$.
+This excludes $Lr=-1$. Equation~\eqref{six-equation} and $g=Df$
+attain both orders.
+\end{proof}

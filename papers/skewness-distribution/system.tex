@@ -1,0 +1,114 @@
+\section{A closed system on the centered sphere}
+
+The centered Gaussian vector is isotropic on $\sum x_i=0$. Its
+direction is uniform, hence $x$ is uniform on the sphere of radius
+$\sqrt n$ in that hyperplane and $T=\sum_i x_i^3/n$.
+On the unit sphere with coordinates $y_i=x_i/\sqrt n$ the same
+function is $\sqrt n\sum_i y_i^3$.
+
+\begin{lemma}\label{lem:critical}
+The critical points at $t_k$ are precisely the $\binom nk$ permutations
+of the vector used for $E_k$, scaled to the unit sphere. In analytic
+coordinates tangent to orthonormal coordinates at the point,
+\begin{equation}\label{eq:morse}
+ T-t_k=c_k(|u|^2-|v|^2),\qquad
+ u\in\R^{k-1},\quad v\in\R^{n-k-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Tangential projection of the ambient gradient in the $x$ coordinates
+gives the critical equations $x_i^2=1+Tx_i$. Both roots occur
+since the sum is zero. For $k$ positive entries, the sum and norm
+give the two roots $r=\sqrt{(n-k)/k}$ and $s=-1/r$. Their sum is
+$t_k$. The tangent space consists of variations with zero sum in
+each block. In the unit sphere coordinates the constrained Hessian
+is the restriction of the diagonal matrix with entries $6x_i-3t_k$.
+These are $3(r-s)$ and $-3(r-s)$, giving \eqref{eq:morse} by the
+analytic Morse lemma.
+\end{proof}
+
+The sphere is connected and the $t_k$ decrease strictly, proving the
+support assertion. Submersion charts give smooth densities at regular
+values. Each critical level has measure zero since only finitely many
+points on it are critical. In particular all the signed measures used
+in the theorem have densities.
+
+\begin{proposition}\label{prop:system}
+Set $D=d/dt$. Complete $Y$ by
+\[
+ M_0=f,\qquad M_1=0,\qquad M_2=-nf/2,\qquad
+ M_3=ntf/3,\qquad M_{n+1}=0.
+\]
+For $3\le j\le n$ the following equations hold on the whole line in
+distributions.
+\begin{equation}\label{eq:system}
+\begin{aligned}
+ &3D\big[(j+1)M_{j+1}+(n-j+1)M_{j-1}+jtM_j\big]\\
+ &\hspace{12mm}=(n-j+2)(n-j+1)M_{j-2}+j(j+n-3)M_j .
+\end{aligned}
+\end{equation}
+Write the bracketed column as $\B(t)Y$ and the right side divided
+by three as $\mathcal C(t)Y$. Then
+\[
+ \det\B(t)=\frac{n\,n!}{6}\prod_{k=1}^{n-1}(t-t_k).
+\]
+Thus $Y'=\G Y$ off the critical values, where
+$\G=\B^{-1}(\mathcal C-\B')$ has at most simple finite poles.
+The residue at $t_k$ has image in the line spanned by $E_k$.
+\end{proposition}
+
+\begin{proof}
+The first three elementary symmetric functions have the stated values
+by Newton's identities. For the sphere of radius $\sqrt n$, tangential
+differentiation gives
+\begin{align*}
+ n\Delta_S e_j&=-(n-j+2)(n-j+1)e_{j-2}-j(j+n-3)e_j,\\
+ n\langle\nabla_S T,\nabla_S e_j\rangle
+ &=-3\big[(j+1)e_{j+1}+(n-j+1)e_{j-1}+jTe_j\big].
+\end{align*}
+Indeed $e_j$ is multiaffine, so its ambient Laplacian vanishes.
+Subtract the second derivative along $\mathbf1/\sqrt n$, using
+$\sum_i\partial_i e_j=(n-j+1)e_{j-1}$. The remaining radial term in
+the hyperplane follows from homogeneity of degree $j$ in dimension
+$n-1$. For the second formula the projected gradient of $T$ has
+entries $3(x_i^2-1-Tx_i)/n$. Collecting monomials gives
+\[
+ \sum_i x_i^2\partial_i e_j=e_1e_j-(j+1)e_{j+1}.
+\]
+Integration of the divergence of $\phi(T)\nabla_S e_j$ on the sphere
+for any smooth test function of compact support gives \eqref{eq:system}.
+
+The first column of $\B$ has degree at most two and the remaining
+columns degree at most one. Only the diagonal produces a term of
+degree $n-1$, with coefficient $n\prod_{j=4}^n j$. Evaluating the
+gradient pairing at a critical point gives $\B(t_k)E_k=0$.
+These $n-1$ distinct roots account for the entire determinant.
+At a simple root the kernel has dimension one. Multiplication by
+$\B$ removes the pole of $\G$, giving the residue assertion.
+\end{proof}
+
+In particular the system is analytic at every ordinary point. The
+following scalar consequence will also be useful. Put $Q_j=D^{j-3}M_j$
+for $j\ge3$, and interpret $Q_2''$ as $M_2'$ and $Q_1''$ as zero.
+Apply $D^{j-3}$ to \eqref{eq:system} to obtain
+\begin{equation}\label{eq:q}
+\begin{aligned}
+ 3(j+1)Q_{j+1}
+   &=(n-j+2)(n-j+1)Q_{j-2}''-3(n-j+1)Q_{j-1}''\\
+   &\quad+j(n-2j+3)Q_j-3jtQ_j'.
+\end{aligned}
+\end{equation}
+Starting at $Q_3=ntf/3$, the last equation $Q_{n+1}=0$ gives
+an order-$n-2$ equation for $f$. In fact the coefficient $p_j$
+of $D^{j-3}f$ in $Q_j$ obeys
+\[
+ (j+1)p_{j+1}=-jt p_j-(n-j+1)p_{j-1},\qquad
+ p_2=-n/2,\quad p_3=nt/3.
+\]
+At $t_k$ these are the elementary symmetric functions of the
+critical vector by the same gradient identity. Hence
+\[
+ p_{n+1}=\frac{(-1)^{n-2}n}{n+1}\prod_{k=1}^{n-1}(t-t_k)
+\]
+by comparison of leading coefficients. The order can drop if one
+uses fewer differentiations in the final equation.
