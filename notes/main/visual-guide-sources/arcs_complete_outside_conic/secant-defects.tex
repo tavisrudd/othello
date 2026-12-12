@@ -20,7 +20,8 @@
  \mono{VISUAL PROOF / #1 / #2}\par\vspace{8pt}
  {\fontsize{22}{25}\selectfont #3\par}\vspace{4pt}
  {\fontsize{12}{14}\selectfont #4\par}\vspace{11pt}\ruleline\vspace{13pt}}
-\newcommand{\sub}[1]{\par\vspace{4pt}{\fontsize{16}{18}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\argument}[1]{\mbox{\fontsize{9.5}{11.5}\selectfont\itshape\color{secondary}#1}}
+\newcommand{\sub}[2]{\par\vspace{4pt}{\fontsize{16}{18}\selectfont \makebox[\linewidth][l]{#1\hspace{6pt}\hfill\argument{#2}}\par}\vspace{4pt}}
 \newcommand{\capn}[1]{{\fontsize{9.5}{11.5}\selectfont\color{secondary}#1\par}}
 \newcommand{\leftcol}{\begin{minipage}[t]{.483\textwidth}\vspace{0pt}\raggedright}
 \newcommand{\rightcol}{\end{minipage}\hfill\begin{minipage}[t]{.483\textwidth}\vspace{0pt}\raggedright}
@@ -168,10 +169,10 @@
 \fill[secondary!40] (9,-1.5) circle[radius=1.3pt];
 \fill[secondary!40] (10,-1.5) circle[radius=1.3pt];
 \draw[cobalt,fill=white,line width=.8pt] (11,-1.5) circle[radius=2.5pt];
-\end{tikzpicture}\par\vspace{4mm}\raggedright\capn{COVERAGE BY RESIDUES. Exact Clebsch example over the field of eleven elements. The open circles are the prescribed holes; distinct shapes show collision indices. The guide develops the universal identity and its equality and stability consequences.}\end{minipage}\par\vfill
+\end{tikzpicture}\par\vspace{4mm}\raggedright\capn{\argument{exact example} Coverage by residues. The Clebsch example over the field of eleven elements. The open circles are the prescribed holes; distinct shapes show collision indices. The guide develops the universal identity and its equality and stability consequences.}\end{minipage}\par\vfill
 \ruleline\vspace{10pt}\atlasfooter{A visual guide in four plates}\newpage
 \header{01}{COVERAGE}{Every secant spends the same budget}{Prescribe the points allowed to remain uncovered; then count every secant incidence.}\leftcol
-\sub{An exact six-arc over $\F_{11}$}
+\sub{An exact six-arc over $\F_{11}$}{exact example}
 \begin{atlasfigure}\begin{tikzpicture}[x=.49cm,y=.43cm]\draw[secondary!22,step=1] (0,0) grid (10,10);\foreach \i in {0,2,4,6,8,10}{\node[below,font=\scriptsize] at (\i,0){\i};\node[left,font=\scriptsize] at (0,\i){\i};}\draw[secondary!30] (-.3,-2) rectangle (11.3,-1);\node[above] at (5,10.25){$[1:Y:Z]$};\node[left] at (-.3,-1.5){$X=0$};\draw[cobalt,fill=white,line width=.8pt] (0,0) circle[radius=2.5pt];
 \fill[secondary!40] (0,1) circle[radius=1.3pt];
 \fill[secondary!40] (0,2) circle[radius=1.3pt];
@@ -310,11 +311,12 @@
 Choose the conic $XZ=Y^2$ as $\mathcal H$. Every point outside the six-arc and the conic is covered. This arc is complete relative to $\mathcal H$, but it will turn out to have positive defect. Completion alone does not force the equality structure.
 
 \rightcol
-\sub{Two counts for an arbitrary projective plane}
+\sub{Two counts in any projective plane}{visual proof}
 Let $A$ be a $k$-arc in a plane of order $q$; no three of its points are collinear. A secant contains two arc points and $q-1$ others. At an off-arc point $x$ let $r(x)$ be the number of secants through it. Distinct secants through $x$ have disjoint endpoint pairs, so $r(x)\le m=\lfloor k/2\rfloor$.
 \begin{atlasfigure}\begin{tikzpicture}[x=1cm,y=.85cm]
 \draw[blue] (0,1.5)--(5.8,1.5);\foreach \x in {0,5.8}{\node[pt] at (\x,1.5){};}\foreach \x in {1,2,3,4,5}{\fill[ochre] (\x,1.5) circle(2pt);}\node[above] at (2.9,1.7){$q-1$ off-arc points};\node[below] at (2.9,1.25){one secant};
 \foreach \a in {0,60,120}{\draw[blue] (\a+180:1.35)++(3,-1.5)--++(\a:2.7);\node[pt] at ($(3,-1.5)+(\a:1.35)$){};\node[pt] at ($(3,-1.5)+(\a+180:1.35)$){};}\node[vmark,minimum size=5mm] at (3,-1.5){};\node[right] at (4.6,-1.5){$r(x)=3$};\end{tikzpicture}\end{atlasfigure}
+\capn{\argument{illustration} The dots on the upper line stand for the $q-1$ off-arc points.}
 Count incidences, first by secant and then by off-arc point:
 \[
 \sum_{x\notin A}r(x)=\binom{k}{2}(q-1).
@@ -328,7 +330,7 @@ These identities use only projective-plane incidence, not coordinates or a conic
 \finishcols\take{The two moments count incidences and collisions, independently of the shape of the prescribed holes.}
 \newpage
 \header{02}{LOCAL DEFECT}{The missing coverage has a shape}{Subtract the second moment with exactly the coefficient that makes the endpoint cases sharp.}\leftcol
-\sub{One occupied required point}
+\sub{One occupied required point}{visual proof}
 Write $N=\binom k2$, $\mathcal X_{\mathcal H}=\{x\notin A\cup\mathcal H:r(x)>0\}$ and $I_{\mathcal H}=\sum_{y\in\mathcal H}r(y)$. Subtract the collision and hole costs from the incidence budget:
 \[
 \Delta_{\mathcal H}=N(q-1)-\frac6m\binom k4-\frac{I_{\mathcal H}}m-|\mathcal X_{\mathcal H}|.
@@ -344,7 +346,7 @@ m(r-1)-2\binom r2=(r-1)(m-r).
 An uncovered required point contributes zero to both moments and is not in $\mathcal X_{\mathcal H}$. It contributes no term to this identity.
 
 \rightcol
-\sub{One allowed hole}
+\sub{One allowed hole}{local argument}
 An incidence spent on an allowed hole uses budget but does not occupy a required point. The corresponding calculation is
 \[
 (m-1)r-2\binom r2=r(m-r).
@@ -362,17 +364,17 @@ For $|\mathcal H|=q+1$ and relative completeness, $|\mathcal X_{\mathcal H}|=q^2
 \finishcols\take{A global coverage inequality is the sum of exact nonnegative local areas.}
 \newpage
 \header{03}{EQUALITY}{At equality every collision is maximal}{The same geometry decomposes a Kneser graph into concurrence cliques.}\leftcol
-\sub{A collision is an edge of a Kneser graph}
+\sub{A collision is an edge of a Kneser graph}{visual proof}
 Label the secants by the edges of $K_k$. Two secants with disjoint endpoint pairs meet in a unique off-arc point. These pairs are the edges of $KG(k,2)$. All secants through one point are a matching, and all their pairs form one clique in the Kneser graph.
 \begin{atlasfigure}\begin{tikzpicture}[x=.85cm,y=.85cm]
 \foreach \i in {0,...,5}{\node[pt,label={\i*60+90:$\i$}] (v\i) at (\i*60+90:1.5){};}
 \draw[blue] (v0)--(v3);\draw[blue] (v1)--(v4);\draw[blue] (v2)--(v5);\fill[ochre] (0,0) circle(3pt);\node[below=5pt] at (0,-1.7){three secants at $x$};
 \draw[arr] (2.1,0)--(3.6,0);\foreach \a/\b/\lab in {90/0/{03},210/1/{14},330/2/{25}}{\node[vmark] (k\b) at ($(5.5,0)+(\a:1.2)$){$\lab$};}\draw[blue] (k0)--(k1)--(k2)--cycle;\node[below=5pt] at (5.5,-1.7){one $K_3$};\end{tikzpicture}\end{atlasfigure}
-\capn{Incidence schematic. Vertices of the triangle on the right are secants, not points of the original arc.}
+\capn{\argument{illustration} Incidence schematic. Vertices of the triangle on the right are secants, not points of the original arc.}
 Every Kneser edge appears in exactly one concurrence clique. There is no overlap between their edge sets, although cliques can share vertices. This decomposition holds before imposing any equality or choosing $\mathcal H$.
 
 \rightcol
-\sub{Zero defect forces the whole design}
+\sub{Zero defect forces the whole design}{local argument}
 From plate 2, $\Delta_{\mathcal H}=0$ gives $r\in\{1,m\}$ at covered required points and $r\in\{0,m\}$ on the holes. Thus every point with $r\ge2$ supplies a maximum matching.
 \begin{atlasfigure}\begin{tikzpicture}[x=.9cm,y=.85cm]
 \foreach \i in {0,...,5}{\node[pt] (a\i) at (\i*60+90:1.25){};}
@@ -388,24 +390,24 @@ for each secant $\ell$. The second formula counts its disjoint partner secants, 
 \finishcols\take{Equality converts every concurrence into a block of a maximum-matching design.}
 \newpage
 \header{04}{STABILITY}{Remove a few secants, not the whole geometry}{The defect pays for deleting all nonmaximum collisions.}\leftcol
-\sub{The local deletion move}
+\sub{The local deletion move}{visual proof}
 At a bad concurrence of index $2\le r<m$, its clique in $KG(k,2)$ has $r$ vertices. Keep one secant and mark the other $r-1$ for deletion. No Kneser edge of the bad clique survives.
 \begin{atlasfigure}\begin{tikzpicture}[x=1cm,y=.88cm]
 \foreach \i in {0,...,4}{\node[vmark] (a\i) at (90+72*\i:1.45){$e_{\i}$};}\foreach \i in {0,...,3}{\pgfmathtruncatemacro{\j}{\i+1}\foreach \k in {\j,...,4}{\draw[secondary!60] (a\i)--(a\k);}}
 \foreach \i in {1,...,4}{\draw[vermilion,line width=1.3pt] ($(a\i.center)+(-.28,-.28)$)--($(a\i.center)+(.28,.28)$);}
 \draw[arr] (2,0)--(3.8,0);\node[vmark] at (5.4,0){$e_0$};\node[below] at (0,-1.9){$r-1$ marks};\node[below] at (5.4,-.5){no pair remains};\end{tikzpicture}\end{atlasfigure}
-\capn{Schematic of a bad clique with $r=5$. Marking vertices removes secants, not arc points.}
+\capn{\argument{illustration} Schematic of a bad clique with $r=5$. Marking vertices removes secants, not arc points.}
 The number of marks is $r-1$. Because $m-r\ge1$, the local required-point defect is at least $r-1$; the hole defect is at least as large. Summing pays for every mark. If a secant is marked several times, delete it only once.
 \[
 |D|\le m\Delta_{\mathcal H}.
 \]
 
 \rightcol
-\sub{From local moves to a global estimate}
+\sub{From local moves to a global estimate}{local argument}
 Let $G_{\mathrm{bad}}$ consist of the Kneser edges in nonmaximum concurrence cliques. The union $D$ of marked secants is a vertex cover of this graph. Thus two remaining secants with disjoint endpoints cannot meet at a bad centre.
 \begin{atlasfigure}\begin{tikzpicture}[x=.9cm,y=.8cm]
 \foreach \x/\y/\n in {0/0/a,2/1/b,4/0/c,1/-1/d,3/-1/e,6/0/f}{\node[vmark] (\n) at (\x,\y){$\n$};}\draw[red] (a)--(b)--(d)--(a);\draw[red] (b)--(c)--(e)--(b);\draw[blue] (c)--(f);\draw[vermilion,line width=1.2pt] ($(b.center)+(-.3,-.3)$)--($(b.center)+(.3,.3)$);\draw[vermilion,line width=1.2pt] ($(d.center)+(-.3,-.3)$)--($(d.center)+(.3,.3)$);\draw[vermilion,line width=1.2pt] ($(e.center)+(-.3,-.3)$)--($(e.center)+(.3,.3)$);\node[below] at (3,-1.7){a shared marked secant is deleted once};\end{tikzpicture}\end{atlasfigure}
-\capn{Schematic bad cliques (dashed) sharing a secant. The solid edge represents a collision that need not be removed.}
+\capn{\argument{illustration} Schematic bad cliques (dashed) sharing a secant. The solid edge represents a collision that need not be removed.}
 There is also an edge bound. For a bad centre,
 \[
 \binom r2\le\frac{m-1}{2}(r-1)(m-r).
