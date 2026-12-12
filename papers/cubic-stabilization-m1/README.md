@@ -136,7 +136,7 @@ Both proofs have to explain why a calculation on a cubic can rule out *every* po
 
 Here is the difficulty. Two distinct curve classes in the centre of a blowup can coincide in the ambient variety. If their parameters are `x` and `y`, replacing both by `q` turns `x − y` into zero. What else might disappear?
 
-The formal proof here keeps the two classes apart with independent parameters. **Gong** and **Xu** take an analytic route. They address a subtlety in [**KKPY**, Theorem 4.5](https://arxiv.org/pdf/2508.05105v2#page=45). Even if a change of coordinates converges, does it land in the domain where the comparison is valid?
+The formal proof here keeps the two classes apart with independent parameters. **Gong** and **Xu** take an analytic route. What do they need to check in [**KKPY**, Theorem 4.5](https://arxiv.org/pdf/2508.05105v2#page=45)? Even a convergent change of coordinates can land outside the domain where the comparison is valid.
 
 [Compare the current proofs (PDF)](visual_proof/comparison/guide.pdf). The core formal proof was public on **[25 August 2026](https://doi.org/10.5281/zenodo.22088961)** (Theorem 1.1 and §2). The [17 August version](https://doi.org/10.5281/zenodo.21974256) introduced the residue discriminant. The [11 September version](https://doi.org/10.5281/zenodo.22702749) covered all seventeen families and rational Hodge conservation. **Gong** and **Xu** submitted [their preprint](https://arxiv.org/abs/2609.21642) on 18 September.
 
