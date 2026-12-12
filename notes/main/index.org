@@ -24,6 +24,7 @@ completion line from each =c set ID done --note RESULT=.
 
 Use =c --lane main next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.
+- [[file:2026-12-12-priority-coordination.md][Priority deposit coordination]] and [[file:2026-12-12-chatgpt-briefs.md][private ChatGPT review and research briefs]] for the December mathematics releases.
 - Frozen legacy queue and archive: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]], [[file:../2026-07-07-codex-task-queue-archive.md][2026-07-07-codex-task-queue-archive.md]]
 
 * COMMENT meta
