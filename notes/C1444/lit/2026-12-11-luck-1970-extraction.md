@@ -4,7 +4,7 @@
 
 **Access:** Journal pp. 121–130 came from Tavis's screenshots in `~/screenshots/2026-12-11-23-39-11` through `-23-41-15`. Pp. 131–158 came from the scanned volume `~/Downloads/PPN243919689_0243.pdf`, which is image-only, with SHA-256 `4bffca3a07f79a07a16068f4f70f7f015eeef8595990e0dac592fc392d8ebf67`. Journal page n is PDF page n+5, and PDF page 125 is a different article inserted out of order.
 
-**Read depth:** full text, by a Claude sub-agent reading every page at 120 dpi. The proof pages 139–145 and 149–152 were read for their statements only. The quotations below are verbatim German as transcribed by the sub-agent. They have not been re-checked against the page images by the main session.
+**Read depth:** full text, by a Claude sub-agent reading every page at 120 dpi. The proof pages 139–145 and 149–152 were read for their statements only. The quotations below are verbatim German as transcribed by the sub-agent. The main session re-checked the load-bearing statements against the page images on 2026-12-11. These are Axioms I–VI (pp. 123–125), (3.14) (p. 134), the definition of "desarguessch" (p. 136) and Satz 4 with its uniqueness argument (p. 153). All match. Conditions 2 and 3 of "desarguessch" apply only when the space has a basis of exactly three points.
 
 ## Axioms (§1, pp. 123–125)
 

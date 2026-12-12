@@ -424,7 +424,7 @@ The direct sum needs $\kappa_r \notin C_r$. If $\kappa = \delta h$, shifting by 
 
 **Status and caveats.**
 1. This proof is complete in outline but has not yet had an independent check. The steps most worth a cold check are Lemma 1's covering argument, Axiom V, and the reduction of the rigidity step to covering the identity.
-2. It uses Lück at full text, read through a sub-agent's transcription. The statements used are Satz 4 and (3.14).
+2. It uses Lück at full text. The statements used are Axioms I–VI, (3.14), the definition of "desarguessch" and Satz 4. The main session checked each against the page images. In $\mathcal G(d)$ with $r \ge 4$, three independent points span only some $S_\Pi$, so no basis has exactly three points, and the rank-3 conditions 2 and 3 of "desarguessch" are vacuous.
 3. Lemma P, the statement about plane invariants, remains open at $p = 2, 3$ as a standalone result. Its role in the main theorem is now taken by Theorem C.
 4. The §6.7 cohomological route stays valuable. It identifies $[\kappa]$ with the $W_2$-lifting class in $H^2(\GL_3(q),\mathfrak{pgl}_3)$.
 
