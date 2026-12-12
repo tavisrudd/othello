@@ -68,8 +68,9 @@ $(K_2/\pi)x\log|x|$ in $f(a+x)$ to leading singular order. Hence
  O\bigl(|x|\log(1/|x|)\bigr).
 \end{equation}
 The analytic part of the density is common to both sides, so the
-finite part $C$ is also common. This last conclusion needs the matching
-at $a$. Equation~\eqref{six-equation} alone would allow a jump in $g$,
+constant $C$ remaining after subtraction of the logarithm, called the
+finite part, is also common. Locally, equation~\eqref{six-equation}
+alone would allow a jump in $g$,
 since $A(a)=0$.
 
 At any root $r$ of $A$ the indicial equation is $A'(r)\rho^2=0$.
@@ -135,7 +136,10 @@ The ordinary Gauss series at zero converges throughout both intervals.
 In particular $f$ is strictly decreasing on $[0,b]$.
 \end{theorem}
 
-The substitution comes from the degree-ten covering $H_{10}$ of
+The change to $z$ merges opposite roots of $A$, leaving three finite
+singularities, all with repeated exponent zero. A pullback of a
+single logarithmic singularity can produce all three. The substitution
+comes from the degree-ten covering $H_{10}$ of
 Vid\=unas and Filipuk \cite[p.~11]{VF}. Its reciprocal at $3z/(z-32)$
 is $-N/(4F^3)$. Writing this as $4v(1-v)$ gives two choices of $v$
 which meet when the reciprocal reaches one.
@@ -200,7 +204,11 @@ Since $z-5=10\sqrt2\,x+10x^2$ for $t=a+x$, substituting in
 \[
  C=\frac5{9\pi}\log\!\frac{25\sqrt{10}}{216}.
 \]
-This determines the entire local solution. In the original variable
+For numerical integration, the Gauss series at zero slows near $a$.
+There one can use the convergent expansion at one cited above and
+evaluate $1-v=-N/(16vF^3)$ to avoid subtraction of nearby numbers.
+
+The finite part determines the entire local solution. In the original variable
 $t$, normalize the logarithmic solution by
 \[
  V_a(a+x)=U_a(a+x)\left(\log|x|+

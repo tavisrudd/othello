@@ -33,6 +33,11 @@ values. Each critical level has measure zero since only finitely many
 points on it are critical. In particular all the signed measures used
 in the theorem have densities.
 
+Why carry the elementary symmetric functions? Each variable occurs at
+most linearly in $e_j$, so the ambient Laplacian kills it. Even after
+projection onto the sphere, the Laplacian and differentiation along
+the gradient of $T$ involve only nearby degrees, as the proof shows.
+
 \begin{proposition}\label{prop:system}
 Set $D=d/dt$. Complete $Y$ by
 \[
@@ -87,8 +92,11 @@ At a simple root the kernel has dimension one. Multiplication by
 $\B$ removes the pole of $\G$, giving the residue assertion.
 \end{proof}
 
-In particular the system is analytic at every ordinary point. The
-following scalar consequence will also be useful. Put $Q_j=D^{j-3}M_j$
+For example, at $n=3$ the system reads
+$(t^2-1/2)f'+tf=0$ in the interior. Normalization gives Geary's
+arcsine density $1/(\pi\sqrt{1/2-t^2})$ \cite[(3.6)--(3.7)]{Geary}.
+
+The following scalar consequence will also be useful. Put $Q_j=D^{j-3}M_j$
 for $j\ge3$, and interpret $Q_2''$ as $M_2'$ and $Q_1''$ as zero.
 Apply $D^{j-3}$ to \eqref{eq:system} to obtain
 \begin{equation}\label{eq:q}
