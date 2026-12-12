@@ -131,6 +131,8 @@ and arithmetic carry cocycle $\kappa^{(q)}_{L;c} = p^{-1}(\hat{x}_0 + \hat{c}\ha
 **Lemma B (Internal homogeneous minimum block weight on $\PG(2, \F_q)$).** *For every prime power $q \ge 2$, the internal deformation code $C_3^{(q)}$ on $\PG(2, \F_q)$ has exact minimum block weight $q$.*
 
 *Proof.* Suppose $h = (h_x \in V/\langle x\rangle)$ has at most $q - 1$ broken lines. The broken lines cover at most $(q-1)(q+1) = q^2 - 1$ points, leaving at least $q + 2$ clean points (every line through them is preserved). Since any line has only $q+1$ points, choose three non-collinear clean points $e_1, e_2, e_3$, take them as the standard basis, and subtract the unique $M \in \mathfrak{pgl}_3(\F_q)$ setting $h_{e_1} = h_{e_2} = h_{e_3} = h_{(1,1,1)} = 0$.
+Indeed the three coordinate heights prescribe the off-diagonal entries of the matrix, and the fourth height prescribes the two independent diagonal differences. On a coordinate line the height stays in that line since its two coordinate points have height zero and the line is preserved. In particular $w(t)$ below detects the whole remaining height at $(0,1,t)$ modulo that point.
+
 For each $(1,b,c)$ with $b,c \in \F_q^\times$, write $h_{(1,b,c)} \equiv (0, u(b,c), v(b,c)) \pmod{(1,b,c)}$.
 - Preservation of $\langle e_3, (1,b,0)\rangle$ (covector $(b,-1,0)$) forces $u(b,c) = u(b)$ and $h_{(1,b,0)} \equiv (0,u(b),0)$.
 - Preservation of $\langle e_2, (1,0,c)\rangle$ (covector $(c,0,-1)$) forces $v(b,c) = v(c)$ and $h_{(1,0,c)} \equiv (0,0,v(c))$.
@@ -201,13 +203,30 @@ For a $2$-space $L$ and an $\F_q$-space $M$, let $Q(L;M) = \mathrm{Homog}_1(L,M)
 - **Exterior checks.** For each plane $P$ and each $a \in \mathrm{ann}(P)$, the check requires $a \circ d|_P \in \operatorname{im}\delta_0^P$, the scalar coboundary on $P$.
 - **Internal projection.** For a hyperplane $U$ and a point $e \notin U$, write $d^{U,e}$ for the $U$-internal projection along $e$, namely the image of $d_L$ in $Q(L;U/L)$ for each line $L \subset U$.
 
+**The carry passes the checks.** Write $k=\F_q$, $[x]$ for coordinatewise Teichmüller lift and $\partial:pW_2(k)\to k$ for $\partial(p\widetilde z)=z$, with $\widetilde z$ any lift of $z$. We use $\Delta g(x,y)=g(x+y)-g(x)-g(y)$. On $L=\langle u,v\rangle$ take the homogeneous representative
+\[
+ g_L(su+tv)=\partial([s][u]+[t][v]-[su+tv])\pmod L .
+\]
+It vanishes at the two basis vectors and gives the displayed block coordinates. In its defect the scalar carries multiplying $u,v$ vanish modulo $L$, leaving
+\[
+ \kappa(x,y)=\partial([x]+[y]-[x+y])\pmod L .
+\]
+If $a$ annihilates a plane $P$, lift it to a row $\widetilde a$ over $W_2(k)$. On $P$ the scalar function $x\mapsto-\partial(\widetilde a[x])$ is defined and homogeneous. Taking its defect gives $a\kappa$. Thus $\kappa$ passes every exterior check, as does $\delta h$ by using the primitive $ah$ on $P$.
+
+**Change of coordinates.** For an injection $i:U\to V$ with retraction $\pi$ choose a matrix lift $\widetilde i$. Then $b_i(x)=\partial(\widetilde i[x]-[ix])$ is homogeneous. Subtracting the two carry formulas gives
+\[
+ \pi\kappa_V(ix,iy)=\kappa_U(x,y)+\Delta(\pi b_i)(x,y)
+ \pmod{\langle x,y\rangle}.
+\]
+Thus the class modulo coboundaries is intrinsic. For a coordinate inclusion take the coordinate lift, so the correction is zero.
+
 ### 6.2 Lemma S (vector integration, all $q$)
 
 *Let $W$ and $M$ be $\F_q$-spaces and $f \in \bigoplus_{L \subset W} Q(L;M)$. If $f$ is integrable on every plane of $W$, then $f = [g|_L]_L$ for some $g \in \mathrm{Homog}_1(W,M)$.*
 
 *Proof.* Let $c(x,y)$ be the defect of $f$, with $c = 0$ on dependent pairs. On any line, $c$ is the coboundary of a representative of $f_L$; on any plane, it is the coboundary of the plane primitive. Therefore $c$ is a symmetric $2$-cocycle on $(W,+)$. Put the group law $(x,a)+(y,b) = (x+y,\,a+b+c(x,y))$ on $A = W \times M$. Then $t\cdot(x,a) = (tx,ta)$ is an $\F_q$-scalar action, for three reasons:
 
-1. $c(tx,ty) = t\,c(x,y)$, so each $t\cdot$ is an automorphism.
+1. $c(tx,ty) = t\,c(x,y)$, so nonzero scalars act by automorphisms and zero acts by the zero endomorphism.
 2. $c(sx,tx) = 0$, so the action distributes over $s+t$.
 3. $(st)\cdot = s\cdot(t\cdot)$.
 
@@ -221,21 +240,25 @@ So $A$ is an $\F_q$-vector space and $A \to W$ is $\F_q$-linear. A linear sectio
 
 *Write $V = U \oplus \langle e\rangle$ and let $d \in \ker(\mathrm{ext}_V)$. If $d^{U,e} \in C_U + \F_q\kappa_U$, then $d \in C_V + \F_q\kappa_V$.*
 
-*Proof.* Use coordinates with $U = \{x_r = 0\}$ and $e = e_r$, so that $\kappa_V$ projects to $\kappa_U$. The proof subtracts coboundaries in four steps.
+*Proof.* Use coordinates with $U = \{x_r = 0\}$ and $e = e_r$, so that $\kappa_V$ projects to $\kappa_U$. The preceding coordinate calculation allows this choice. After the carry term is removed, we subtract only coboundaries.
 
-**(a) Internal part.** Subtract $t\kappa_V + \delta h^U$, where $d^{U,e} = \delta_U h^U + t\kappa_U$ is the hypothesis. After this, $d^{U,e} = 0$.
+**(a) Internal part.** Subtract $t\kappa_V + \delta h^U$, where $d^{U,e} = \delta_U h^U + t\kappa_U$ is the hypothesis. Extend the heights on $U$ by zero off $U$, here and in (b). After this, $d^{U,e} = 0$.
 
 **(b) Scalar part on $U$-lines.** Let $\varepsilon \in \mathrm{ann}(U)$ with $\varepsilon(e) = 1$. The scalar word $\varepsilon \circ d$ on $U$-lines passes every plane check inside $U$. By Lemma S it equals $\delta g$, and subtracting $\delta(g\,e)$ makes $d = 0$ on every line of $U$.
 
 **(c) Radial lines.** Every point other than $e$ lies on exactly one line $\langle e,u\rangle$. On each such line, use the heights at the points $u + se$ ($s \ne 0$) to cancel $d$ on that line. These heights do not affect the lines of $U$.
 
-**(d) Remaining lines.** Let $M$ be a line with $e \notin M$ and $M \not\subset U$. Put $P = \langle M,e\rangle$; then $\mathrm{ann}(P) \ne 0$ because $r \ge 4$. For each $a \in \mathrm{ann}(P)$, the primitive of $a \circ d|_P$ vanishes at $e$. It is linear on the radial lines and on $P \cap U$, so it is $0$. Hence $d_M = f_M \otimes e$ with $f_M \in Q(M;\F_q)$.
+**Normalization before (d).** For each vector three-space $K$ and $a\in\mathrm{ann}(K)$ choose a homogeneous primitive $g$ for $a\circ d|_K$. On $K\cap U$ it is linear, since all defects there vanish by (b) and (c). Subtract a linear functional on $K$ extending this restriction. When $e\in K$, prescribe also its value $g(e)$ at $e$. These prescriptions are compatible because $e\notin U$. The subtraction preserves every defect. We now have $g|_{K\cap U}=0$ and, when applicable, $g(e)=0$.
 
-Now take any plane $P' \not\ni e$. There is an $a \in \mathrm{ann}(P')$ with $a(e) = 1$, because $\dim\mathrm{ann}(P') > \dim\mathrm{ann}(P' + \langle e\rangle)$. So $f$ is integrable on $P'$.
+**(d) Remaining lines.** Let $M$ be a line missing $e$ and not contained in $U$. Put $P=\langle M,e\rangle$. For every $a\in\mathrm{ann}(P)$, the normalized primitive vanishes on $P$. Indeed every radial line in $P$ has zero defect, and the primitive is zero at $e$ and at its point in $U$. The common kernel of these contractions in $V/M$ is $P/M$. Hence $d_M=f_M\otimes(e\bmod M)$ for a unique $f_M\in Q(M;k)$. Define $f_M=0$ on lines in $U$.
 
-For independent $u,u' \in U$, define $D(u,u') := $ the defect of $f$ on the pair $(e+u,\,u'-u)$. A primitive on any plane $P' \not\ni e$ through the three points gives $D(u,u') = g(e+u') - g(e+u)$. Therefore $D$ is antisymmetric. It is also additive on every triangle whose vertices are linearly independent or collinear on an affine line. This uses $\dim U \ge 3$. Any other triangle telescopes through a fourth vector outside the span.
+On each plane $P'$ missing $e$ choose $a\in\mathrm{ann}(P')$ with $a(e)=1$. Its normalized primitive gives $f$ on every line there. For independent $u,u'\in U$ define $D(u,u')$ as the defect of $f$ on $(e+u,u'-u)$. A plane missing $e$ containing $e+u,e+u'$ exists by adjoining a vector in $U\setminus\langle u,u'\rangle$. On any such plane,
+\[
+ D(u,u')=g(e+u')-g(e+u)-g(u'-u)=g(e+u')-g(e+u).
+\]
+The last equality uses the normalization on $P'\cap U$. It gives antisymmetry. For three independent vectors their translates by $e$ span a plane missing $e$, so the sum around the triangle telescopes. For a dependent triangle of pairwise independent vectors split it through a fourth vector outside their span. Here $\dim U\ge3$ suffices.
 
-The independence graph on $U \setminus 0$ is connected, and its cycles are generated by triangles. So $D(u,u') = a(u') - a(u)$ for a single function $a$. Put $A|_U = 0$ and $A(s(e+u)) = s\,a(u)$. Then $\delta(A\,e)$ equals $f$ on the lines $M$ and vanishes on lines of $U$ and lines through $e$. $\square$
+The independence graph on $U\setminus\{0\}$ is complete multipartite, with one-spaces as parts. Every chordless cycle of length at least four is a four-cycle alternating between two parts. Coning to a vertex in a third part expresses it as a sum of triangles. Consequently the connected graph admits a potential $\alpha$ with $D(u,u')=\alpha(u')-\alpha(u)$. Set $A=0$ on $U$ and $\langle e\rangle$ and $A(s(e+u))=s\alpha(u)$ for $u\ne0$. Write a remaining line as $M=\langle e+u,v\rangle$ with $u,v\in U$ independent. The edges $(u,u+cv)$ give all $q-1$ defect coordinates, so $\delta(Ae)=d$ on $M$. This coboundary vanishes on $U$-lines by construction and on radial lines since they contain $e$. $\square$
 
 *Corollary (induction).* $d^{U,e} \in \ker(\mathrm{ext}_U)$, because exterior checks of $U$ extend by $a(e) = 0$. Hence the theorem at $r = 4$ implies the theorem for all $r \ge 4$.
 
@@ -243,16 +266,19 @@ The independence graph on $U \setminus 0$ is connected, and its cycles are gener
 
 Let $r = 4$ and $d \in \ker(\mathrm{ext})$. For a plane $U$, define $\rho_U(d) := [d^{U,e}] \in E_U/C_U$. Four claims show that $\rho_U(d)$ is a $\GL(U)$-invariant class.
 
-1. **$\rho_U$ does not depend on $e$.** Take $e' = e + u_0$. Then $d^{U,e} - d^{U,e'}$ has blocks $[g|_L]\cdot(u_0 \bmod L)$, where $g$ is the primitive of $\varepsilon\circ d$ on $U$. This equals $\delta_U(g\,u_0)$, which lies in $C_U$.
+1. **$\rho_U$ does not depend on $e$.** Rescale a second complementary vector to $e'=e+u_0$, which leaves its projection unchanged. Then $d^{U,e} - d^{U,e'}$ has blocks $[g|_L]\cdot(u_0 \bmod L)$, where $g$ is the primitive of $\varepsilon\circ d$ on $U$. This equals $\delta_U(g\,u_0)$, which lies in $C_U$.
 2. **$\rho_U$ is gauge-invariant.** $(\delta H)^{U,e} = \delta_U(\text{projection of } H \text{ along } e) \in C_U$.
-3. **$\rho$ is natural under perspectivities.** Let $U'$ be another plane and $e \notin U \cup U'$, and let $\pi: U' \to U$ be the projection along $e$. Choose the gauge in which $d$ vanishes on all lines through $e$, as in step (c). On a plane $K = \langle L,e\rangle$, the exterior primitive is then constant along $e$, so $d^{U',e}_{L'} = \pi^* d^{U,e}_{\pi L'}$. This gives $\rho_{U'} = \pi^*\rho_U$.
-4. **Double perspectivities generate $\GL(U)$.** Let $U'$ be the graph of $t \in U^*$, with $\ker t = \ell$. Take $e_2 = e_1 + s c$. Then $\pi_{e_2}\circ\pi_{e_1}^{-1} = \mathrm{id} - s\,t(\cdot)\,c$. Choosing $c \in \ell$ gives every transvection with axis $\ell$. Choosing $c \notin \ell$ gives every dilation with axis $\ell$, since its factor $1 - s\,t(c)$ takes every nonzero value. Transvections and dilations generate $\GL(U)$.
+3. **$\rho$ is natural under perspectivities.** Let $U'$ be another plane and $e \notin U \cup U'$, and let $\pi: U' \to U$ be the projection along $e$. Choose the gauge in which $d$ vanishes on all lines through $e$, as in step (c). Given $L'\subset U'$, put $L=\pi L'$ and $K=\langle L,e\rangle=\langle L',e\rangle$. Choose a nonzero annihilator of $K$ and subtract a linear functional from its primitive $g$ so that $g(e)=0$. We only need this one normalization here. Linearity on radial lines gives $g(x+se)=g(x)$ on $K$. The annihilator identifies both $U/L$ and $U'/L'$ with $k$ and commutes with projection. Thus $d^{U',e}_{L'}=\pi^*d^{U,e}_L$ and $\rho_{U'}=\pi^*\rho_U$.
+
+4. **Double perspectivities generate $\GL(U)$.** Let $U'$ be the graph of $t \in U^*$, with $\ker t = \ell$. Write the graph as $\{x+t(x)e_1:x\in U\}$ and take $e_2=e_1+sc$ with $c\in U$ and $1-s\,t(c)\ne0$, precisely the condition $e_2\notin U^\prime$. Then $\pi_{e_2}\circ\pi_{e_1}^{-1} = \mathrm{id} - s\,t(\cdot)\,c$. Choosing $c \in \ell$ gives every transvection with axis $\ell$. Choosing $c \notin \ell$ gives every dilation with axis $\ell$, since its factor $1 - s\,t(c)$ takes every nonzero value. Transvections and dilations generate $\GL(U)$.
 
 So $\rho_U(d) \in (E_U/C_U)^{\GL(U)}$. **Lemma P** then gives $\rho_U(d) = t[\kappa_U] = t\,\rho_U(\kappa_V)$, and Theorem H finishes the proof.
 
-The relation $\kappa \notin C_r$ is inherited from $\kappa_3 \notin C_3$ by restriction to a plane, and $\kappa_3 \notin C_3$ is certified for each listed $q$.
-
-**Main Theorem (C1444).** For $q \in \{2,3,4,5,7,8,9,11,13\}$ and every $r \ge 4$, $\ker(\mathrm{ext}_r) = C_r^{(q)} \oplus \F_q\kappa^{(q)}$, so $\dim H^1_{\mathrm{ext}} = 1$. For any other $q$, the same conclusion holds as soon as Lemma P$(q)$ holds.
+**Theorem C (all prime powers).** For every $q$ and every $r\ge4$,
+\[
+ \ker(\mathrm{ext}_r)=C_r^{(q)}\oplus\F_q\kappa^{(q)}.
+\]
+Indeed the elementary proof of Lemma P in `2026-12-12-lemma-p-elementary-proof.md` gives the rank-three invariant class and its nonvanishing, including the separate binary case. The preceding argument proves rank four. Apply the induction corollary to reach every higher rank. Restricting to a coordinate three-space and projecting along its coordinate complement takes coboundaries to internal coboundaries and the carry to its rank-three representative. This proves directness in every rank. The finite checks below are independent of this proof.
 
 ### 6.5 Lemma P: certificates, controls and a structural bound
 
@@ -448,7 +474,7 @@ This agrees with the self-contained ring classification in the coordinatization 
 The full proof is in `2026-12-12-lemma-p-elementary-proof.md`. It was drafted by a Fable sub-agent from the main session's sketch, and the main session spot-checked Lemmas 4, 6, 8, 12 and 14. It uses no Lück, no Cronheim and no $H^2$ input.
 
 - **Lemma P holds for every $q$, in a stronger form.** Invariance under the line stabiliser $B_0 \cong \mathrm{AGL}_2(q)$ alone forces $w \in C + \F_q\kappa$. The engine is a lifted translation group $\tilde T$, an abelian extension of $\F_q^2$ by $\F_q^2$. Its $p$-th power map is $t_w\cdot\mathrm{id}$, with $t_w$ linear in $w$, $t_{\kappa} = 1$ and $t_C = 0$. When $t_w = 0$, a split section integrates $w$. The case $q = 2$ is a direct count.
-- **Theorem C now has a proof without Lück.** Lemma P with Theorems B and H gives $\ker(\mathrm{ext}_r) = C_r \oplus \F_q\kappa$ for every $q$ and every $r \ge 4$. Lemma 14 gives $\kappa \notin C$. The §6.9 proof via Lück stays as the conceptual explanation.
+- **Theorem C now has a proof without Lück.** Lemma P with Theorems B and H gives $\ker(\mathrm{ext}_r) = C_r \oplus \F_q\kappa$ for every $q$ and every $r \ge 4$. Lemmas 14 and 15 give $\kappa \notin C$ for $q\ge3$ and $q=2$ respectively. The §6.9 proof via Lück stays as the conceptual explanation.
 - **A cohomology corollary (novelty unchecked).** By §6.7, $(E/C)^G \cong H^1(G,C) \cong H^2(G,K)$ whenever four conditions hold: $E^G = 0$, $H^1(G,E) = 0$, $H^1(G,\mathrm{Pts}) = 0$ and $H^2(G,\mathrm{Pts}) = 0$. Here $K = \mathfrak{gl}_3/\F_q$. The central-torus weight argument of Step 2 also covers $H^2(G_x,N)$: a nonzero term needs a sum of two or three powers of $p$ to be $\equiv 0 \bmod q-1$, which happens only for $q \in \{2,3,4,8\}$. Hence:
   $$\dim_{\F_q} H^2(\GL_3(\F_q),\ \mathfrak{gl}_3/\F_q) = 1 \quad \text{for every } q \notin \{2,3,4,8\},$$
   and the dimension is at least $1$ for $q = 8$. For $p > 3$ this agrees with the UGA VIGRE Algebra Group's Theorem 1.2.5. For $p = 2, 3$ that paper excludes these primes, so the statement may be new. A bounded literature check is needed first (Bell 1978, Dempwolff 1973). The weight argument for $H^2(G_x,N)$ should also be written out in full before any claim.
