@@ -80,8 +80,8 @@
  \captionline{One walk with step lengths $1,1,2,2,4$, drawn to scale.
  Randomize the five directions independently and uniformly.
  For $H=|Z|^2$, a polynomial recurrence for $\mathbb E H^m$
- needs at least nine terms. Counting distinct positive signed
- sums alone would suggest only six.}
+ has minimum width eight and needs nine terms. Counting distinct
+ positive signed sums alone would suggest only six terms.}
 \end{minipage}
 \vfill\ruleline\vspace{10pt}
 \mono{C1449 / PRIVATE TECHNICAL DRAFT}\hfill\mono{SIX PLATES}
@@ -212,8 +212,9 @@ rational in $m$, so the width is unchanged.
 Rotate the variable to get $F(it)=\prod_j J_0(a_jt)^{n_j}$.
 At scale $a$ the equation $y''+y'/t+a^2y=0$ has two
 solutions $h_\pm\sim t^{-1/2}e^{\pm iat}$, with expansions
-in inverse powers to every order. Products of these choices
-give $\D$ columns of a fundamental matrix $\Phi$.
+that differentiate term by term. Products of these choices
+give $\D$ columns of a fundamental matrix $\Phi$. They have
+$n=\sum_j n_j$ factors each.
 
 \medskip
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -271,7 +272,13 @@ its kernel at every large $t$ is precisely $V$. A rational right
 inverse $B^+$ exists. Put $R=\Phi^{-1}B^+$. The leading columns
 of $\Phi$ are independent after removing the oscillations and
 $t^{-n/2}$, so $R$ grows at most polynomially. Since $B\Phi R=I$,
-the arrow proves $c_\lambda\in V$.
+\[
+ \operatorname{dist}(c_\lambda,V)\ \le\
+ \underbrace{\|R\|}_{\text{polynomial growth}}\,
+ \underbrace{\|B\Phi c_\lambda\|}_{\text{rapid decay}}
+ \ \longrightarrow\ 0 .
+\]
+The distance on the left is constant, so $c_\lambda\in V$.
 \end{panel}
 \takeaway{Every rational relation splits by frequency. We can multiply each component by $e^{i\lambda u}$ and keep the relation.}
 
@@ -308,8 +315,10 @@ The circled nodes have the same total frequency $10$.}
 
 Continuation preserves $V$ from Plate 3. The logarithm of the
 tensor product loop also preserves $V$, since it is a polynomial in
-the loop. This logarithm adds the individual $N_a$ actions on
-the tensor factors. Its non-diagonal entries follow the arrows.
+the loop. Indeed the logarithm series stops because the
+loop minus the identity is nilpotent. Its logarithm $N$ adds
+the individual $N_a$ actions on the tensor factors. The
+off-diagonal entries follow the arrows.
 \end{panel}\hfill
 \begin{panel}
 \sub{Conjugate by the phases from Plate 3}
@@ -339,8 +348,14 @@ same total. Allowing the last sign to change adds two more
 frequencies, $-20$ and $20$.}
 \medskip
 
-Independence of these exponentials isolates each raising and
-lowering operator on $V$. Their commutators give diagonal
+Writing $D_0$ for the diagonal part gives
+\[
+ U(u)NU(-u)=D_0+\sum_j
+ \big(e^{2ia_ju}R_j+e^{-2ia_ju}L_j\big).
+\]
+Apply this to any vector in $V$ and reduce modulo $V$.
+Independence of the exponentials forces each raising and
+lowering operator $R_j,L_j$ separately to preserve $V$. Their commutators give diagonal
 operators with entries $n_j-2k_j$ up to nonzero factors.
 Interpolation isolates any occupied node. The arrows reach
 all nodes, so a nonzero $V$ contains the whole space.
@@ -365,7 +380,7 @@ With $\Theta=t\partial_t$ the following operator annihilates $F$.
  \node (a) at (1.4,1.6) {$b_{m+j}t^{2(m+j)}$};
  \node (b) at (6.2,1.6) {$\displaystyle\frac{P_j(m)M_{m+j}}{4^m(m!)^2}t^{2(m+j)}$};
  \node (c) at (6.2,0) {$\displaystyle\frac{P_j(m)M_{m+j}}{4^m(m!)^2}t^{2(m+s)}$};
- \draw[flow] (a)--node[above] {Euler factors}(b);
+ \draw[flow] (a)--node[above] {$P_j(\Theta/2-j)$}node[below] {and product}(b);
  \draw[flow] (b)--node[right] {multiply by $t^{2(s-j)}$}(c);
 \end{tikzpicture}
 \captionline{Exact coefficient action. On $t^{2(m+j)}$ the squared factors
@@ -455,7 +470,7 @@ $M=\max_{B_k\ne0}(\deg B_k-k)$.
 \]
 \captionline{Exact degree bounds after conjugation. At degree $h_0$
 the translated symbol starts at derivative order $b$.
-Only orders $k\le b$ can attain $M$.}
+Since $M\ge h_0-b$, only orders $k\le b$ can attain $M$.}
 \medskip
 
 The coefficient at power $t^{\alpha+M}$ on a series starting
