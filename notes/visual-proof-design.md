@@ -338,3 +338,26 @@ reader's place and make the starting state recoverable.
 
 The originals illustrate the intended effect. This guide and the in-tree
 templates supply the details needed to work without the originals.
+
+### Where the design came from
+
+The original Ergodis inspiration catalogue and design brief in
+`visual-guides-and-proofs-final.zip` add three useful tests for the series.
+
+- **Jacques Bertin, *Semiology of Graphics*.** Decide whether a mark shows
+  kind, order or magnitude. Keep that relationship stable. In the signed
+  pentagon the dashes identify negative entries. They carry no information
+  about length.
+- **Donald Knuth, *The Art of Computer Programming*.** Give a calculation
+  the typographic care of a diagram. Align the terms the reader compares
+  and place the boundary case where the reader is likely to need it.
+- **Bell Labs, IBM and Xerox PARC research publications, and Dieter Rams's
+  instrument design.** Use a disciplined grid. Make the value, scale
+  and operation visible together. An interactive control should behave
+  like a calibrated instrument.
+
+The catalogue also points to Byrne's 1847 *Euclid* and Tufte's
+*Envisioning Information*. The signed pentagon in *The Hidden Structure
+of Hard Problems* and the contact exchange in *The Cubic at the Boundary*
+illustrate their respective principles. Use the earlier Clebsch and
+oscillator examples for prose and the current print standard for layout.

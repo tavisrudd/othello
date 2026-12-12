@@ -25,6 +25,8 @@ in the owning card. Use `c --lane main next` for order.
 
 ## Presentation checks
 
+See `visual-guides-2026-12-12.md` for the two White Atlas collections, audience, scope and checks.
+
 The December 12 footer changes carry forward the existing mathematics. The
 repository URL sits on the left and the plate count on the right, matching
 `skewness-k3`. Both sets were rebuilt and checked in colour and grayscale.
