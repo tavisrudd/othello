@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1452
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested private triage and cards for algorithmic_research_packet.zip, following C1445. Coordinate disclosure with Ergodis.
@@ -10,6 +10,11 @@
 :SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :ID: org:01a26938-9409-7452-9bf1-4721dcea47e0
 :ADDED: [2026-12-12 Sat 00:47]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 01:28]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 #+title: C1452 — Decide cancellation at colliding weighted skewness critical values
 #+date: 2026-12-12
