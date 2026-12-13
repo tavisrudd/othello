@@ -1,0 +1,142 @@
+#+title: Astra referee report on Where should the extra bits go?
+#+date: 2026-12-13
+
+* Summary and contribution from the PDF alone
+:PROPERTIES:
+:ID: org:01a26ed8-1a4c-7107-93cc-480af795756f
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+I read the cover and all nine plates of notes/C1500/visual_proof/precision.pdf
+at f6340d60b before consulting the proofs. The cover invites me to spend
+eight extra bits in two ways. I understand the result as a worst-case
+lower bound across all such allocations, with a matching scale from a
+cited fixed design. Equal bills need not buy equal performance.
+
+* Significance and scope inferred on first reading
+:PROPERTIES:
+:ID: org:01a26ed8-1a4c-7107-93cc-480941951044
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+The guide addresses readers who know complex Fourier modes, norm duality
+and matrix factorizations. Even for them it is a map to the lower proof.
+I can follow the matrix argument on the page. I would need the draft for
+the analytic realization, endpoint integral estimates and upper design.
+The striking part is the split into a precision penalty per leading
+query and a separate charge at the ends, both surviving adaptive queries.
+I infer absolute constants, integer precision, adversarial relative
+errors, deterministic stopping and a whole log window of length at least
+one. The two-sided statement on the last plate assumes P at least 128.
+The additive uncertainty of order N can mask the endpoint term.
+I infer no optimality claim for either allocation on the cover.
+
+* Unaided retelling
+:PROPERTIES:
+:ID: org:01a26ed8-1a4c-7107-93cc-48080b75888e
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+1. Answer every query with the inverse square root. Success implies that
+   any two laws admitting this one path must have overlapping acceptable
+   predictions at every target. Adaptivity cannot separate them.
+2. Modulate the reference by opposite trigonometric ripples. A full
+   period exposes a peak. If every weighted reading missed unit height,
+   slightly enlarging the amplitude above tolerance would fool the
+   strategy. Below P bits even the peak fails to register.
+3. The surviving samples norm a d-dimensional band. Extend evaluation
+   by duality to get a contractive linear witness T. Its range contains
+   that band, leaving at most r dimensions after projection off it.
+4. Orthogonalize the weighted modes in descending order. Reverse and
+   conjugate the residual polynomials to preserve sample magnitudes and
+   put one at the constant term. Row norms now control a weighted sum
+   of squares.
+5. Average the first k using inverse squared pivots. Volume bounds all
+   pivots together. A square test grid and the same extension argument
+   bound the inverse trailing block, so dropping h pivots is affordable.
+6. The average shifts frequencies only downwards. Each low partner
+   stays in band with diagonal one. All high partners still go through T.
+7. Weight pairs reciprocally. The high trace costs at most D by rank
+   and square summability from r+1 onwards. The difference costs a
+   constant times D by sine cancellation. Thus D pays a harmonic sum.
+8. Choose h near the geometric mean of d and r+1. With few surplus
+   readings, taking logs charges the precision excess B. With many,
+   half the surplus base cost suffices. Save the other half.
+9. Count even intermediate readings and zero them out. An exponential
+   taper suppresses the exterior, so a peak inside would fool even the
+   cheap readings. Integrating with extra weight at the ends forces
+   additional readings. Charge them against the saved budget, then
+   invoke the fixed-grid upper result.
+
+* Correctness after comparison with the private proofs
+:PROPERTIES:
+:ID: org:01a26ed8-1a4c-7107-93cc-480717d1a043
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+I compared the above reading with proof.org (U statement and V1–V3),
+variable.org (W1–W3 and the charge argument) and endpoint.org (E1–E3).
+The lower proof agrees, including the direction of the perturbation
+inequality on plate 2, the use of the image of T even after multiplication
+by Q on plate 6, and the sign of the chord on plate 7. The guide's use of
+half the surplus on plate 8 is safe because 63/64 remains available on
+plate 9. The thin strip extends under the surplus block as required.
+Inserting m_* ≥ N+L/(8π²) into that strip and using |d−N| ≤ 1 gives
+(log 2)P²/(512π²) up to O(P), absorbed by O(N) for R ≥ 1.
+U at δ = 1/P supports the asserted upper scale by rounding up the
+common precision. I checked this implication from U, without re-proving
+its grid construction. The separate capped-count result in variable.org
+does not enter the guide's stated question.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ed8-1a4b-7739-bf03-650bb32f60cf
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+The most effective visual proof is the pairing on plate 6. I can count
+from 7 down to −16, then see why the eight arcs begin two steps away
+from 16. Plate 7 keeps exactly those eight denominators. Reversal on
+plate 4 is memorable because I can trace the circled one directly.
+The last plate packs two analytic imports and the cost comparison into
+a single page. The strip is especially useful here, though the final
+answer would be easier to retell if the guide named the achieving
+allocation as explicitly as it names the unsuccessful gambit.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ed8-1a4b-7739-bf03-650a7510402a
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+No major objection to this private guide. The borrowed steps are
+locatable and the closing inequality has the appropriate error terms.
+The visual proofs have local claims that a reader can verify. A claim
+to give a self-contained proof of both bounds would require considerably
+more, particularly the upper construction.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ed8-1a4b-7739-bf03-650991475edc
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+1. On plate 9, give the practical answer to the cover question alongside
+   U. At δ = 1/P one can spread the same P + log₂(1 + log P) + O(1)
+   bits over at most N[1 + O(1/R + 1/P)] fixed readings. This explains
+   both the upper P² contribution and the role of uniform precision.
+   It leaves open which allocations minimize the exact bill.
+2. On plate 3, say that T depends on the list of test angles. The
+   square grid on plate 5 needs its own T. The larger grid on plate 6
+   restores the rank argument. The existing instructions suffice on
+   rereading, but the distinction prevents dimension errors.
+3. State 1 ≤ h ≤ n at the reservation on plate 5 and r < h when forming
+   pairs. Plate 8 supplies these conditions in the nontrivial regime.
+   The early statement would keep a reader from trying the trace
+   argument with large r or a zero-length reservation.
+4. A short reminder on plate 9 that O(N) can hide the P² term for long
+   windows would help readers interpret the two-sided estimate.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ed8-1a4b-7739-bf03-65088b515fb8
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+Accept as a private lower-bound guide with minor clarifications. The
+reader can recover the unusual multiplier and rank argument, the
+endpoint accounting is sound, and the proposed changes clarify scope
+and notation without changing the mathematics or plate count. This is
+a reading report on the rendered PDF, independent of production checks.
