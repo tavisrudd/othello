@@ -1,0 +1,55 @@
+#+title: C1495 · Astra independent mathematical review · 13 December 2026
+
+* Cold referee report
+:PROPERTIES:
+:ID: org:01a26e81-51ed-7095-8c24-303ce57dc97d
+:ADDED: [2026-12-13 Sun 01:24]
+:END:
+
+Astra cold report, 408bd9db1, proof.org and iid-multiplicities.org
+
+Summary and contribution. For readers in probabilistic combinatorics and inverse problems the question is when differences identify a ternary-injective cube dictionary from exact partial data. Disjoint matchings correct E+I<D/4, sharp for all splits. Raw counts separate under E+2I<D/4, sharp for ties. Random sampling has a lattice transition governed by the weakest generator and strongest support-two peak.
+
+Significance and scope. The separation between polynomial uniqueness and exponential sampling for strict peaks matters. The latter is a rule-specific limitation. The statements require known n, exact coordinates, positive square observations and either adversarial errors or random sampling separately. I assessed neither priority nor efficiency.
+
+Correctness. The midpoint equals M/2−N/8. The shears preserve 3/4 overlap and the reflected midpoint construction spends errors in square units. Projection halves paired scores, with full support exceptional. For n≥5 low supports cannot share a projected edge. Telescoping the incident-edge error gives o(1) jointly at λ=O(log n). Equating the support-two rate to twice the generator rate gives s(1−log s)=3/4. Higher rates gain more than I per support. The two Stirling balances give the stated u,v and the strict event F<h at M=h accounts for ties. Prefix coupling controls low scores jointly and upper bounds use monotonicity only of individual scores. For repeated draws the averaged common-direction bound costs O(n^12(3/4)^n), and the truncated dense exponent Ω(n²) beats 3^n. The overlap-pattern count works by rational row span and torsion freeness.
+
+Exposition and organization. The progression from finite obstruction to random extremes to information bounds is clear. Separating weighted iid draws helps isolate the extra dependence.
+
+Major comments. No blocking defect found.
+
+Minor comments. Parenthesize the entire incident probability sum after “twice”. Explicitly carry the half-point exception into the dense uniform-set sandwich. Both are clarifications.
+
+Recommendation. Accept as a private mathematical result with minor editorial clarifications. The exact access conventions and tie law support this recommendation. Publication would require separate positioning.
+
+* Calibration after the cold report
+:PROPERTIES:
+:ID: org:01a26e81-51ed-7095-8c24-303b20fda0a3
+:ADDED: [2026-12-13 Sun 01:24]
+:END:
+
+I read the C1495 scope and gate after sending the report. The mathematical
+part passes for the two exact models. The centered shear preserves the
+total, so giving the maximum square does not remove the boundary ambiguity.
+At the raw boundary, the two scores differ by N/4−e−2i in lifted units.
+A tie alone proves failure of strict separation. The construction also
+reverses the order whenever the specified open interval contains an integer.
+
+The binary-weight example drops ternary injectivity while retaining
+ordinary distinctness. Regeneration and all common-point alignments test
+existence under the promise, and whole-source substitution defeats any
+test of channel honesty. These address the requested failure and detection
+questions separately.
+
+The transition covers Bernoulli retention, a uniform set of fixed size,
+and iid uniform draws with or without deduplication. For the supplement
+each repeated ordinary edge contributes a product and the single-class
+square contribution is C_x²/2. The sparse argument forbids two distinct
+affected edges per direction with high probability. In the dense regime
+independence is needed only within a matching of a Poisson prefix.
+This leaves dependent traces, noisy coordinates and general optimal
+sample complexity outside the conclusion.
+
+The comparison with DP11 and other prior work, charter, visual argument
+and use-case controls are separate card deliverables. This review makes
+no determination about them.
