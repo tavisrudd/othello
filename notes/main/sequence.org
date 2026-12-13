@@ -4,7 +4,8 @@
 
 13 December · [[file:../C1480/2026-12-13-export.org::*Zenodo deposits and metadata refresh][Four Zenodo deposits verified]]. Local v0.1.1 tags
 add the DOI badges. The updated portfolio and paper mirrors are
-ready for Tavis to push.
+ready locally. [[file:../C1480/2026-12-13-headlines.org][Follow-up revisions]] bring the three updated mirrors to
+v0.1.2. Keep =skewness-k3-five= at v0.1.1.
 
 For the deposited manuscripts see [[file:../C1480/2026-12-13-morning.org][the morning handoff]]. For new work
 start with [[*Next algorithm papers · 13 December][the seven targets and their briefs]].

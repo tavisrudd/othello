@@ -140,3 +140,14 @@ forms against the same standards as the first exports. Reviewed
 public path lists, process words, DOI records and v1 listings.
 No verification SHA256SUMS in these three trees. Summary check
 passed. No change to a guide, theorem, citation or author block.
+
+Authority 306afb095. Guarded plan and audit clear, sync and verify
+passed. Replayed manuscript and guide checks on the clean local
+mirrors, rechecked clean trees, PDF identity and tag targets.
+
+- =phasor-moments= · bc48485 · v0.1.2
+- =weighted-sphere-moments= · 6f15de6 · v0.1.2
+- =phasor-recurrences= · f229023 · v0.1.2
+- =math-papers-summary= · 2da812d · matches the authority tree
+
+Local only. No push or deposit. Existing DOI links preserved.
