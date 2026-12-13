@@ -1,0 +1,276 @@
+#+title: C1485 · One stream of fair bits for a fixed total
+
+* Question and provenance
+:PROPERTIES:
+:ID: org:01a26e3e-acb7-7171-aab1-b929bce0f048
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+
+Private development, [[file:index.org][C1485]] · [[file:../C1445/2026-12-12-flajolet-packet-triage.md][C1445 §3]]
+· [[file:~/Downloads/flajolet_research_packet.zip][research_report.md §§3.1–3.3]].
+Packet IV gives the conditional split, the adaptive arithmetic bound
+and the gradient and covariance idea. [[file:../../papers/phasor-moments/main.pdf][phasor-moments]]
+supplies the integer lifting method for a particular series. Here we
+work through the bit costs, an interval decoder using a single stream
+across the whole tree, the derivative lift and the covariance kernel.
+The interval principle and recursive generation are established tools.
+No priority, speedup, implementation or training claim.
+
+* Model and outputs
+:PROPERTIES:
+:ID: org:01a26e3e-acb7-7171-aab1-b928895664ef
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+
+Let n≥1 and M≥0. Fix a nonnegative integer s, independent of the
+problem size. Supply positive integer scores $b_i$, $B=\sum b_i$, and
+nonnegative integers $\alpha_0,\ldots,\alpha_M$ with $\alpha_0=1$.
+Use the formal polynomial
+\[
+ F(z)=\sum_{k=0}^M\frac{\alpha_k}{(k!)^s} z^k .
+\]
+Define $H_j(V)=(j!)^s [z^j]\prod_{i\in V}F(b_i z)$ for subsets of
+indices V, and $H_j$ for the full set. If $H_M=0$, report infeasible.
+Otherwise draw a vector K of nonnegative counts of sum M with law
+\[
+ {\mathbb P}(K=k)=\frac{1}{H_M}
+ \binom M{k_1,\ldots,k_n}^{s}\prod_i \alpha_{k_i} b_i^{k_i}.
+\]
+Zeros in the coefficient list are genuine exclusions. No convergence
+of any infinite extension is required. Let $\eta_i=\log b_i$ denote
+coordinates for differentiation in the positive orthant. Also consider
+the mean vector and the action of the covariance matrix on a given
+signed integer vector v. Rational directions reduce to this case by
+clearing one denominator.
+
+Positive rational scores can be cleared by a common factor. Rational
+base coefficients $a_k$ with $a_0=1$ can be encoded by choosing D
+with $\alpha_k=D^k(k!)^s a_k$ integral. A common denominator suffices.
+Both changes multiply all the weights at a fixed total by the same
+constant. The bit estimates below concern the resulting integer
+input. A large common denominator can dominate that cost. No bound
+in terms of the maximum original denominator alone follows.
+
+** Claim
+:PROPERTIES:
+:ID: org:01a26e3e-acb7-7171-aab1-b927b12b60ba
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+
+Put $A=\max(1,\max_{1\le j\le M}\lceil\alpha_j^{1/j}\rceil)$,
+with A=1 for M=0. Use
+\[
+ L=1+M\log_2(2(M+1)^s A B),\qquad
+ h=\lceil\log_2(2+\|v\|_\infty)\rceil .
+\]
+The following hold, assuming quasi-linear polynomial multiplication
+over finite commutative rings and quasi-linear integer multiplication
+and division as in phasor-moments §3. Tildes suppress polylogarithmic
+factors in total size. Treat M=0 separately, returning the zero vector,
+zero moments of the count vector and normalizer one in linear input
+cost. Below M≥1.
+
+1. One exact sample including feasibility testing takes
+   $\widetilde O(n+M)$ ring operations for the series calculations,
+   expected $\widetilde O((n+M)L)$ bit operations overall, and
+   at most $\mathcal H(K)+3$ fair bits in expectation, where
+   $\mathcal H$ is Shannon entropy in bits. There is no rejection
+   of candidate allocations. The random running time is unbounded
+   in general.
+2. All means and one covariance action cost
+   $\widetilde O(n+M)$ ring operations for polynomial work and
+   $\widetilde O((n+M)(L+h))$ bit operations in total. They are
+   exact rational outputs. No dense covariance is formed.
+3. Unless K is deterministic, the kernel of the covariance is the
+   span of the all-ones vector. If deterministic, every count equals
+   $M/n$ and the entire covariance vanishes.
+
+* Integer prefixes and an adaptive tree
+:PROPERTIES:
+:ID: org:01a26e3e-acb7-7171-aab1-b926d8a253e9
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+
+For each j, expansion gives an integer. Since each multinomial is at
+most $j!$ and its s-th power is at most $(j!)^s$ times the multinomial,
+the multinomial theorem gives
+\[
+ 0\le H_j(V)\le (j!)^s (AB)^j\le W:=(M!)^s(AB)^M .
+\]
+One need not compute any root for A. Choosing
+$A'=2^{\max(0,\max_{j\ge1}\lceil\operatorname{bitlength}(\alpha_j)/j\rceil)}$
+gives $A\le A'\le2A$ (use bitlength zero for zero).
+Use $W'=(M!)^s(A'B)^M$ in place of W for computation.
+Choose a prime $M<p\le2M$ and a power $P=p^a>W'$ of least sufficient
+exponent. For M=1 take p=2. All factorials through M are units.
+The bit length of P is $O(L)$. The sieve, binary powering, factorials
+and required scalar inverses fit the claimed bound. Precompute the
+factorials and inverse factorials modulo P and the truncated
+$c_j=[z^j]\log F$ once.
+
+At a node V requiring coefficients through m form
+$Q_V(z)=\prod_{i\in V}(1-b_i z)$. A balanced tree of these polynomials
+has total length $O(n)$ per level. In the ring modulo P compute
+\[
+ -zQ_V'/Q_V=\sum_{j\ge1} S_j(V)z^j,\qquad
+ S_j(V)=\sum_{i\in V}b_i^j,\qquad
+ \prod_{i\in V}F(b_i z)=\exp\left(\sum_{j=1}^m c_j S_j(V)z^j\right)
+ \pmod {z^{m+1}}.
+\]
+Multiply by the factorial powers, then take least nonnegative
+representatives. The integer bound makes this lift exact. The
+logarithm and exponential here are truncated formal series at
+constant terms one and zero respectively. Only the units 1 through m
+are needed. Polynomial division, inversion and exponentiation with
+doubling precision and the balanced product tree give
+$\widetilde O(|V|+m+1)$ ring work and
+$\widetilde O((|V|+m+1)L)$ bits of work. See the packing argument
+in phasor-moments Lemma 3.2 for multiplication without ring roots of
+unity. Even if a leading coefficient vanishes modulo P, the needed
+constant coefficient of Q remains one.
+
+Compute the root normalizer first. Starting with assigned mass M,
+split any active internal node V of mass m into children U and T.
+Compute both child prefixes only through m. The possible left masses
+j=0 through m have weights
+\[
+ w_j=\binom mj^s H_j(U)H_{m-j}(T),\qquad \sum_{j=0}^m w_j=H_m(V).
+\]
+Exact binomials can be generated in order by multiplying by $m-j$
+and dividing by $j+1$ to obtain the next one. Each uses $O(m+1)$
+bits, which is $O(L)$ even at s=0. The bound on their products
+follows from the positive sum. Skip zero weights. Conditional on a
+chosen j the two child distributions factor, by cancellation of the
+same multinomial factors. Never descend into an infeasible child.
+Return assigned counts at leaves, filling a mass-zero subtree with
+zeros. Disjoint active parents at each depth have total mass at most
+M and span at most n inputs, so all child prefix requests and all
+weight scans sum to $\widetilde O(n+M)$ operations. A binary tree
+has depth $O(\log(2n))$ when built by bisection. This also bounds
+storage for the tree and computed coefficient lists by
+$\widetilde O((n+M)L)$ bits, even if retained until the end.
+
+* Decode a whole vector with one random point
+:PROPERTIES:
+:ID: org:01a26e3e-acb7-7171-aab1-b9257665db8e
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+
+Fix a traversal and ascending j order. Partition $[0,H_M)$ into
+consecutive intervals of the weights at the first split. At every
+subsequent split partition the *current* interval in proportions
+$w_j/H_m(V)$. Its length is a multiple of $H_m(V)$. In fact the
+length equals an integer factor times the product of the normalizers
+of all outstanding nodes, initially just $H_M$. Splitting replaces
+one normalizer with a binomial power and two child normalizers.
+At a leaf absorb the normalizer into the integer factor. Thus all
+endpoints stay integral and the final interval for each feasible
+vector has its exact weight. Each vector selects exactly one sequence
+of splits. This argument also proves termination for n=1 and handles
+all forced branches without drawing a bit.
+
+Draw independent fair bits as needed to locate a uniform point
+$U_*\in[0,1)$ relative to the endpoints divided by $H_M$. Maintain the
+dyadic half-open interval determined by the bits already read.
+Compare against a boundary only while it lies strictly inside that
+dyadic interval. If so read bits just until the comparison is settled.
+Ignore null binary endpoint sequences, or adopt the terminating
+expansion for a dyadic boundary and decide by interval containment.
+No comparison reads a bit after the dyadic interval lies inside the
+eventual output interval, because no tested boundary lies strictly
+inside that output interval. A scan of consecutive boundaries is
+sufficient, stopping at the selected child. Thus previously consumed
+bits serve every later split without an independent draw.
+
+For a final interval of probability p, the part not yet covered by
+contained dyadic intervals of length $2^{-k}$ lies within $2^{-k}$
+of either end. If T is the total number of random bits, then
+\[
+ {\mathbb P}(T>k\mid K)\le\min(1,2^{1-k}/p).
+\]
+Write $-\log_2 p=a+f$, a integral and $0\le f<1$.
+Sum the bound for k=0 through a+1 and the geometric remainder to get
+$\mathbb E(T\mid K)\le a+2+2^f\le-\log_2 p+3$.
+Averaging proves the claimed bound. This is one additive constant
+for the vector. The count assumes an unbiased bit stream that charges
+only for bits consumed.
+
+** Bit cost of decisions
+:PROPERTIES:
+:ID: org:01a26e3e-acb7-7171-aab1-b924d32382d4
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+
+Write $H=H_M$ and $l=1+\lceil\log_2 H\rceil$. Every final boundary
+is a multiple of $1/H$, so $\Pr(T>l+q)\le 2^{-q}$ for $q\ge0$ by
+the union bound over at most H interior boundaries, each straddled
+by at most one dyadic interval of that depth. This tail bound
+also controls the extra working space for long comparisons.
+
+For a boundary $a/H$ and an existing prefix of t bits, exact integer
+products decide whether either endpoint of the current dyadic
+interval has already settled the comparison. If it has not, compute
+the binary digits of the rational boundary in blocks of l digits by
+integer division with remainder, starting at position t+1 using
+the remainder of $2^t a$ modulo H. Consume the random bits one by
+one, stopping at the first difference or as soon as a matching prefix
+ends the rational expansion. In the latter case the dyadic interval
+is on the right. On a mismatch to a zero bit the point is on the
+right, and on a mismatch to a one bit it is on the left. The possible
+exception of an alternative infinite binary expansion has probability
+zero. An exact comparison can equivalently be repeated at the end
+of each equal block. Keep the prefix in an appendable bit array
+rather than recopying it on every bit.
+
+One comparison costs $\widetilde O(L+T)$ bit operations on each
+terminating path, including an unused final block of rational digits.
+The number of comparisons is deterministically $O(n+M\log(2n))$.
+Since $l=O(L)$ and the excess has a geometric tail, even the extra
+polylogarithmic factors fit the expected bit bound. Expected storage
+is $\widetilde O((n+M)L)$ bits. No worst-case finite bit cap is
+claimed for non-dyadic probabilities.
+
+* One covariance action and its lift
+:PROPERTIES:
+:ID: org:01a26e3e-acb7-7171-aab1-b92385f07c13
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+
+Let $G(z)=\prod_i F(b_i z)$, $f_j=[z^j]G$. For $M>0$ put
+\[
+ R(t)=(M!)^s\sum_{k=1}^M k c_k f_{M-k}t^{k-1}.
+\]
+Differentiating the log-product identity shows
+$N_i:=b_i R(b_i)=\sum_{|k|=M} k_i w(k)$, where $w(k)$ is the full
+integer weight. Thus the mean is $N_i/H$. To take a directional
+derivative in log scores, replace each score by
+$b_i(1+\epsilon v_i)$ with $\epsilon^2=0$. Run the same power sums,
+series and multipoint evaluation in this ring of pairs. In particular
+the evaluation points move as well as the coefficients of R.
+Monic remainder trees do not need invertible differences of scores.
+A dual product is three ordinary products or fewer up to reuse,
+and each inversion reduces to inversion of its constant part.
+
+The derivatives satisfy
+\[
+ \dot H=\sum_k w(k)(v\cdot k),\qquad
+ \dot N_i=\sum_k w(k) k_i(v\cdot k),\qquad
+ (\operatorname{Cov}(K)v)_i=\frac{H\dot N_i-N_i\dot H}{H^2}.
+\]
+With $V_*=\max(1,\|v\|_\infty)$ the four lists $H,N_i,\dot H,\dot N_i$
+have absolute values at most $(M+1)^2 V_* W'$. Choose P strictly
+greater than twice this bound with the same prime condition.
+Centered lifts recover the integers before the final rational divisions.
+Neither H nor a score needs to be a unit modulo P. This gives the
+stated complexity by the preceding estimates. In particular the
+formal logarithm of H is never evaluated modulo P.
+
+Finally $v^\mathsf T\operatorname{Cov}(K)v=0$ exactly when $v\cdot K$
+is constant on the support. If some feasible vector has two different
+counts, every permutation is feasible since the same coefficient list
+is used at every position and all scores are positive. By putting those
+counts at any pair of positions and transposing them, constancy forces
+the corresponding entries of v equal. Conversely the all-ones direction
+always gives M. If no such allocation exists there is only the uniform
+integer vector. The dichotomy fails for arbitrary position-dependent
+coefficient supports.
