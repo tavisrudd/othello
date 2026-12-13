@@ -1,0 +1,376 @@
+#+title: C1491 · Sharp adaptive precision across accuracy and horizon
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a26e74-361b-704d-9859-1245cbe58601
+:ADDED: [2026-12-13 Sun 01:10]
+:END:
+
+Use [[file:2026-12-13-adaptive.org][the deterministic adaptive model]], with positive integers
+$4\sqrt{TL}\le p<T$, $L=\log(1/\epsilon)\ge\log10$, $A=TL/p$.
+A query at integer $1\le j\le p$ with $0<\delta\le1$ returns any
+real number within δ of $c_j=\int_0^1x^j\,d\nu(x)$ and costs
+$\log(1/\delta)$. The probability law is arbitrary. Repetitions
+are charged. Indices and computation are free. Require finite
+termination and uniform absolute error ε at all integer lags
+through T for every law and admissible transcript. Outputs need
+not form a single moment sequence.
+
+Put $D=\log(p/L)$ and $U=1/\epsilon$. The minimum worst-case
+total precision up to absolute constant factors is
+\[
+ B_*\asymp A^2+L\,\min(D,U)\,[1+|\log(D/U)|].                 \tag{1}
+\]
+Here minimum means infimum over deterministic algorithms. All logs
+are natural. For $D\le U$ the second term is $LD[1+\log(U/D)]$.
+For $D>U$ it becomes $LU[1+\log(D/U)]$. The first branch can
+be read as a local interpolation cost, the second as a search cost.
+The earlier fixed-accuracy answer is recovered by holding L fixed.
+
+We import two bounds already proved on this card. The common high-lag
+construction in [[file:proof.org][the fixed-design proof]] handles $p<t\le T$ at cost
+$O(A^2)$. For $p\le T/2$ the single-center argument of the adaptive
+note forces $\Omega(A^2)$ on some transcript. For $p>T/2$, $A<2L$.
+In that case the second term alone dominates a constant times $L^2$.
+Indeed $D>\log16>1$ and $v[1+\log(U/v)]$ increases on $[1,U]$.
+No sum of costs on different adversarial paths is needed.
+
+* Upper bound · spend precision where the curve varies
+:PROPERTIES:
+:ID: org:01a26e74-361b-704d-9859-12440aa2640e
+:ADDED: [2026-12-13 Sun 01:10]
+:END:
+
+Handle the first $\lceil L\rceil$ available lags directly, and start
+a geometric partition at the next power of two at least $\lceil L\rceil$,
+querying any intervening integers directly as well. This costs $O(L^2)$
+at radius $\epsilon/16$. Use successive dyadic intervals $[a,2a]$
+starting there, clipping the last to p. Their number n is comparable
+to D. Use the same radius for all endpoint tests below.
+
+Bisect the ordered list of intervals by count. On a contiguous group
+with endpoints l and r, query both. If the reported drop is at most
+$\epsilon/2$, use the left reading throughout. Monotonicity and the
+two errors give error at most $11\epsilon/16$. Otherwise split, or
+mark an individual leaf for interpolation. A failed test needs true
+drop greater than $3\epsilon/8$. At any depth there are $O(U)$ failures
+by disjoint interiors and total drop at most one. Nodes at depth i
+are therefore $O(\min(2^i,U))$. The depth is at most
+$\lceil\log_2 n\rceil$. Summing the level bounds costs
+$O(Ln)$ for $n\le U$ and $O(LU[1+\log(n/U)])$ otherwise.
+There are at most $k=O(\min(n,U))$ marked leaves.
+
+For a marked leaf starting at a, let $m_a=c_{a/2}-c_a$. Use two
+additional endpoint readings to obtain
+$\widehat m_a=\max(0,y_{a/2}-y_a)+\epsilon/8$.
+Then $m_a\le\widehat m_a\le m_a+\epsilon/4$ and
+$\sum m_a\le1$ by telescoping. Choose an integer
+\[
+ d_a=\max(1,\lceil\log_2(4\widehat m_a/\epsilon)\rceil).
+\]
+Write d for this integer. Subdivide that leaf into at most a constant
+number of integer intervals of length at most $a/4$. For $a<4$ take
+singletons. On each piece of length W use d equally spaced integer
+nodes rounded down, including both ends when $d\ge2$. For $d=1$ use
+the left end. If there are fewer than d integers, read them directly.
+
+Here is the interpolation error. For $0<x\le1$ put $v=-a\log x$.
+The remainder for $t\mapsto x^t$ at an integer in the piece is bounded by
+\[
+ e^{-v}(v/4)^d/d!\le 2^{-d}(e^{-v/2}-e^{-v}).
+\]
+Use the degree d term in $\exp(v/2)-1$. At $x=0$ everything vanishes.
+Integration gives error at most $\epsilon/4$. For $d\ge2$ the rounded
+nodes have adjacent distances at least $W/(2(d-1))$, since
+$W\ge d-1$. Bounding all numerator factors by W in each Lagrange
+polynomial gives a sum of absolute coefficients at the evaluation
+point of at most
+\[
+ (2(d-1))^{d-1}\frac{2^{d-1}}{(d-1)!}\le(4e)^{d-1}.
+\]
+Ask for radius $\epsilon/(4(4e)^d)$ at each node. This also handles
+the constant interpolant. Since $d=O(L)$, each reading costs $O(L)$.
+All individual errors are within budget, including duplicated endpoints.
+
+For k positive, concavity of log gives
+$\sum d_a=O(k[1+\log(1+U/k)])$. This expression increases with k.
+There is no such cost if k is zero. Thus interpolation, the search,
+the small lags and the imported high-lag construction give (1) from
+above. Replacing n by D within fixed factors changes the rate by
+at most a constant factor, even at the join.
+
+* A common analytic device for both lower bounds
+:PROPERTIES:
+:ID: org:01a26e74-361b-704d-9859-1243ee7a9160
+:ADDED: [2026-12-13 Sun 01:10]
+:END:
+
+The constructions use the same way to turn analytic functions into
+perturbations. Let $|\arg z|\le3\pi/4$, $z\ne0$, with the principal
+square root. Suppose F is analytic in a neighborhood of this punctured
+sector, real on the positive axis, and
+\[
+ |F(z)|\le C\min(|z|^{3/4},|z|^{-3/4}).
+\]
+Then F on the positive axis is the Laplace transform of a real
+integrable density f of mass zero on $u>0$ with
+\[
+ |f(u)|\le C E(u),\qquad E(u)=C_0\min(u^{-1/4},u^{-7/4}),       \tag{2}
+\]
+for an absolute constant $C_0$. Indeed integrate $F(z)e^{zu}/(2\pi i)$
+from infinity along the lower ray to zero and out along the upper
+ray. Conjugate symmetry gives reality. Integrating either power
+against $\exp(-ru/\sqrt2)$ gives (2) by scaling. For a positive
+Laplace argument t, integration in u first is absolutely justified
+by $\int_0^\infty\min(r^{3/4},r^{-3/4})/(t+r/\sqrt2)\,dr<\infty$.
+The remaining integral is that of $F(z)/(t-z)$ divided by $2\pi i$.
+Close clockwise inside the sector. Both circular ends vanish and the
+residue gives $F(t)$. Dominated convergence at t=0 gives mass zero.
+
+For any scale s, pushing the density through $x=e^{-u/s}$ gives
+moments $F(j/s)$. Denote the pushforward of $E(u)\,du$ by $E_s$.
+These are positive finite measures of fixed mass. For $s\le t\le2s$,
+$E_t\le2 E_s$, by expressing the density in the variable
+$u=-s\log x$ and using that E decreases.
+
+* Lower bound for up to order U scales
+:PROPERTIES:
+:ID: org:01a26e74-361b-704d-9859-1242d152ba3e
+:ADDED: [2026-12-13 Sun 01:10]
+:END:
+
+We first prove a bound of order
+$L\,\min(D,U)[1+\log(U/\min(D,U))]$. Choose an absolute large
+constant C, to be fixed independently of all parameters. Take
+$k=\lfloor\min(D,U/C)/2\rfloor$ dyadic bands beginning at
+$b=\lceil L\rceil$, with integer targets $b\le t<2^k b$.
+All these targets are at most p since $D>\log16$, $k\le D/2$
+and $b\le 1.5L$. We can suppose $U\ge4C$ so that $k\ge1$.
+The case of bounded U follows below. Put $H=\log(U/k)$.
+Then H is at least $\log(2C)$. The quantity $kH$ dominates
+an absolute multiple of the displayed scale factor without L,
+by considering $D\le U/C$, $U/C<D\le U$, and $D>U$ separately.
+
+Before any query, take a center containing mass measures
+$2\alpha E_s$ at $s=b,2b,\ldots,2^{k-1}b$, where
+$\alpha=c e^{-H/4}/k$ and c is an absolute constant in $(0,1)$
+small enough to keep the sum of masses below one. Complete at zero.
+This c depends only on (2). Query along its exact transcript.
+Let I be the distinct lags ever asked at radius $<\alpha$.
+Each costs at least $L/4$ since $\log(1/\alpha)=\log k+H/4-\log c$.
+
+For a target t outside I consider
+\[
+ F(z)=\frac{z}{(1+z)^2}
+ \prod_{j\in I}\frac{\sqrt z-\sqrt{j/t}}{\sqrt z+\sqrt{j/t}} .
+\]
+Each factor has modulus at most one throughout the sector. The
+prefactor is bounded by a constant times the majorant of (2) in
+the z variable, since $|1+z|\ge\cos(3\pi/8)(1+|z|)$.
+Enlarge $C_0$ once to absorb this absolute constant before fixing c.
+Thus the inverse density is dominated by E. At positive arguments
+$|F|\le1/4$. Perturb the center by plus or minus α times the
+pushforward at scale t. Both laws are positive by dyadic domination,
+have mass one, and reproduce the path within every tolerance.
+The expensive queries have zero perturbation.
+
+At lag t the half-gap is
+\[
+ \frac{\alpha}{4}\exp\left(-\sum_{j\in I}
+ \log\frac{\sqrt j+\sqrt t}{|\sqrt j-\sqrt t|}\right).
+\]
+Hence the sum must be at least
+$\log(\alpha/(4\epsilon))=3H/4+\log(c/4)\ge H/2$ if C is chosen
+large enough. For t in I use diagonal charge $H/2$ instead.
+
+Multiply the charges by $1/t$ and sum over targets. Each fixed j
+contributes at most an absolute constant. The diagonal is at most
+$H/(2b)\le1/2$. For $t\le j/4$ or $t\ge4j$ bound the log by
+$3\sqrt{\min(t/j,j/t)}$ and sum by integral comparison. In the
+middle use $1/t\le4/j$ and bound the log by
+$\log(9j/|t-j|)$. Summing through distances $1,\ldots,3j$
+costs $O(j)$ before division by j, by the integral bound for
+$\log((3j)!)$. Since the targets have harmonic sum at least
+$k\log 2$, this forces $\Omega(kH)$ expensive lags on this path.
+This proves the first branch and also the $LU$ lower bound for
+large D.
+
+* A movable component that agrees exactly with step responses
+:PROPERTIES:
+:ID: org:01a26e74-361b-704d-9859-1241db3da36a
+:ADDED: [2026-12-13 Sun 01:10]
+:END:
+
+A coarse answer can conceal a small moving mass. With arbitrarily
+precise answers, a single query in the tail might instead distinguish
+many locations at once. The next lemma prevents this by modifying
+the law to fit each of the previous precise answers exactly.
+
+Fix a proposed integer scale s and a finite list of earlier lags j
+different from s. Write $a=j/s$, splitting the list at one. Define
+\[
+ \eta_s=\sum_a \min(\sqrt a,1/\sqrt a),\quad
+ P_-=\prod_{a<1}\frac{\sqrt z-\sqrt a}{\sqrt z+\sqrt a},
+ \qquad
+ P_+=\prod_{a>1}\frac{\sqrt a-\sqrt z}{\sqrt a+\sqrt z}.
+\]
+Both products are bounded by one on the sector. The empty product
+is one. We want the step value one at the smaller lags and zero
+at the larger. Put
+\[
+ Q_s(z)=\frac{P_+}{P_++zP_-},\qquad g(z)=\frac1{1+z}.
+\]
+For sufficiently small $\eta_s$ this is well defined on the sector.
+In fact, for $r=|z|$,
+\[
+ |1-P_-|\le 2\eta_s/\sqrt r,\qquad
+ |1-P_+|\le 2\eta_s\sqrt r
+\]
+by telescoping, since $|\sqrt z+\sqrt a|\ge\max(\sqrt r,\sqrt a)$.
+The denominator differs from $1+z$ by at most $4\eta_s\sqrt r$,
+so its modulus is at least a fixed multiple of $1+r$. At every
+listed argument Q has exactly the prescribed value.
+
+The difference $Q_s-g$ has numerator $z(P_+-P_-)$ over
+$(1+z)(P_++zP_-)$. Bounding $|P_+-P_-|$ by the geometric mean
+of 2 and $2\eta_s(\sqrt r+1/\sqrt r)$ gives
+\[
+ |Q_s-g|\le C_1\sqrt{\eta_s}\min(r^{3/4},r^{-3/4}).          \tag{3}
+\]
+Thus the sequence $Q_s(j/s)$ consists of the moments of a signed
+mass-one measure. Start with the pushforward of $e^{-u}\,du$
+at scale s and add a zero-mass correction bounded in absolute measure
+by $C_1\sqrt{\eta_s}\,E_s$, using (2). The signed component will
+always be combined with a fixed positive reserve. Its individual
+positivity is unnecessary.
+
+* Many searchable blocks
+:PROPERTIES:
+:ID: org:01a26e74-361b-704d-9859-1240523e7c3d
+:ADDED: [2026-12-13 Sun 01:10]
+:END:
+
+Suppose $U\ge4C$ and $D/U$ exceeds a sufficiently large absolute
+constant. The remaining bounded range of $D/U\ge1$ is covered by
+the preceding $LU$ estimate. Let
+\[
+ m=\lfloor U/32\rfloor,\quad \gamma=8/U,\quad
+ h=\lfloor\sqrt{D/U}\rfloor .
+\]
+Take m consecutive blocks of h possible scales each, using the
+integers $s=R^l$, $l=1,\ldots,mh$, with integer $R=\lceil(C_2 h)^{24}\rceil$
+for a fixed large constant $C_2$. All scales lie below p since
+$mh\log R=O(U\sqrt{D/U}\log(D/U))\le D$ for sufficiently large
+$D/U$. In particular they are among the output lags.
+
+Set $\eta_0=c_2/h^2$, choosing $c_2>0$ sufficiently small once,
+then choosing $C_2$ sufficiently large. Reserve the same measure
+for every completion of the construction,
+\[
+ \gamma C_1\sqrt{\eta_0}\sum_s E_s.
+\]
+It has mass at most $m\gamma$ because $h C_1\sqrt{\eta_0}\int E\le1$.
+Add one movable component of mass γ per block and put the balance
+at zero, possible since $2m\gamma\le1/2$. A block assigned to s can
+use any correction (3) with $\eta_s\le\eta_0$. The reserve then
+makes the total law positive. This reserve and the balance are fixed
+before the algorithm starts.
+
+Call a query expensive if $\delta<2\gamma$. Every such query costs
+at least $L-\log16\ge L/2$ for the present large U. Other queries
+can be answered without narrowing any block. Indeed, at each
+positive lag j the baseline values $g(j/s)$ increase with s from
+zero to one. As the blocks occupy disjoint ordered intervals, the
+sum of their within-block ranges is at most one. For any completion,
+the sum of the absolute unscaled corrections at j is at most
+\[
+ C_1\sqrt{\eta_0}\sum_s\min((j/s)^{3/4},(s/j)^{3/4})\le1/16
+\]
+by two geometric series and the choice of $c_2$. Answer a cheap
+query with the common fixed contribution plus γ times the sum
+of baseline values at the smallest scale in each original block.
+This is within $2\gamma$ of every completion, including ones with
+later corrections.
+
+* The adversary and its cost
+:PROPERTIES:
+:ID: org:01a26e74-361b-704d-9859-123ffdbcdfb1
+:ADDED: [2026-12-13 Sun 01:10]
+:END:
+
+Each block starts active with all h choices. For active blocks
+maintain the list of all expensive queries so far. Every surviving
+choice lies on the same prescribed side of each of these queries
+within its block. Its $\eta_s$ from that list is less than
+$\eta_0/2$. A frozen block has one permanent signed component and
+always contributes its actual moments. These contributions and the
+common reserve and balance are known to the adversary.
+
+At an expensive query j, perform the following operations.
+
+1. Among all surviving active choices discard any s with
+   $|\log_R(j/s)|<1/3$. There is at most one. In each active block
+   keep the larger of the two sides $s<j$ and $s>j$ among the
+   remaining choices, breaking a tie arbitrarily. No block becomes
+   empty, since a singleton would already be frozen. At most one
+   block can lose choices by this operation including the discard.
+   Indeed the original block spans, enlarged by one third on
+   either side on the exponent axis, are disjoint.
+2. Answer using each active block's step value, γ if its choices
+   exceed j and zero otherwise. Add the actual frozen and fixed
+   contributions. Append j to the active lists. The total increment
+   in $\eta_s$ over all retained choices is at most
+   $2R^{-1/6}/(1-R^{-1/2})$, again by the two geometric series.
+   Choose $C_2$ so this bound is at most
+   $\eta_0/(4\log(2h))$ for every $h\ge2$. Thus no retained
+   $\eta_s$ exceeds $\eta_0$.
+3. Freeze any block reduced to one choice or containing a retained
+   choice with $\eta_s\ge\eta_0/2$. In the latter case select one
+   such choice. Use the exact step interpolation lemma on the list
+   through this query. The frozen component realizes every earlier
+   step answer for its block. All other blocks meet the invariant.
+
+At any finite stage, every retained choice can be used to complete
+its block by interpolating the expensive queries already asked.
+This realizes the whole transcript, including all cheap answers.
+If the algorithm stops with two choices $s<s'$ in an active block,
+complete all other blocks identically. At lag s the two baseline
+values are $1/2$ and at least $R/(R+1)$. The absolute correction
+per completion is at most $1/16$ before scaling. The response
+difference therefore exceeds $2\epsilon$ since $\gamma=8\epsilon$
+and R is large. Stopping is impossible.
+
+We can assume finite worst cost, otherwise the claim is immediate.
+An infinite run against this adversary would have only finitely many
+expensive queries. A completion after the last one realizes even the
+infinite tail of cheap replies, contradicting required termination.
+Thus all blocks must freeze. If Q expensive queries were used, the
+number of blocks frozen by reaching the increment threshold is at
+most $Q/(2\log(2h))$ by summing their charges. Discarded choices
+only reduce the available charge. Every other block needs at least
+$\log h/\log3$ reductions to reach one, since the retained larger
+side has size at least a third of the previous size even after the
+possible single deletion. At most one block undergoes a reduction
+per query. Hence $m=O(Q/\log h)$, yielding
+\[
+ B\ \ge\ \Omega(L m\log h)=\Omega(LU\log(D/U)).
+\]
+This proves the second branch for large U. When U is bounded above
+by the fixed constant $4C$, the elementary packing tree in the
+adaptive note gives $\Omega(\log(2+\log T))$, enough for the second
+term of (1) with absolute constants on that bounded range. This
+finishes the variable-accuracy proof.
+
+* Limits and dependencies
+:PROPERTIES:
+:ID: org:01a26e74-361b-704d-9859-123e4570d856
+:ADDED: [2026-12-13 Sun 01:10]
+:END:
+
+The lower bound concerns every deterministic adaptive scheme with
+pathwise guarantees. No distribution on replies, sampling law,
+finite-bit encoding or cost of choosing an index is assumed. The
+upper bound is a direct predictor. A positive output law is a
+separate question unless one uses additional slack and a feasible
+completion. Only (1) is asserted here. The proof uses analytic
+inequalities and constructions, with no numerical search.
