@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1498
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 release and Ergodis C1685. Establish the mathematical guarantees and usefulness of the two Packet IV methods separately.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 01:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 02:28]
+  Note: Digit bounds and nine-state control verified separately from the positive quadrature rate and guide. C1480 retains author and release decisions.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,10 +43,15 @@ Own notes/C1498/ only. Private proof and review work. Do not edit
 Ergodis or its demos. No manuscript before author scope approval.
 Do not assume a dedicated paper, priority, deployment or speedup.
 
-* TODO Validate prime-power digit extraction and positive resummation for skewness
+* DONE Validate prime-power digit extraction and positive resummation for skewness
 :PROPERTIES:
 :ID: org:01a26e78-bf6e-757d-878c-a647c04d4aaf
 :ADDED: [2026-12-13 Sun 01:15]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 02:28] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check the digit argument, state complexity and prime restrictions

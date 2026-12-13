@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1497
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 release and Ergodis C1684. Separate existing sunset-order results from the held computational algorithms.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 01:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 02:28]
+  Note: Positive-chain analysis, adaptive count and relative precision verified. No 16-mass run. C1480 retains author and release decisions.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,10 +43,15 @@ Own notes/C1497/ only. Private proof and review work. Do not edit
 Ergodis or its demos. No manuscript before author scope approval.
 Do not assume a dedicated paper, priority, deployment or speedup.
 
-* TODO Check certified repeated positive-chain evaluation and operator costs
+* DONE Check certified repeated positive-chain evaluation and operator costs
 :PROPERTIES:
 :ID: org:01a26e78-bf15-7216-b5b3-2e030ee56b50
 :ADDED: [2026-12-13 Sun 01:15]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 02:28] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check the first nontrivial normalization and relative accuracy near

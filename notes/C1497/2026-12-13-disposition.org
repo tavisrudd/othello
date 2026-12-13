@@ -76,8 +76,22 @@ The [[file:stability.org][relative measurement supplement]] at 03b01855d propose
 specific upper bound for the open input-precision question in the
 ledger. Its key estimate pairs the distances on either side of the
 nearest node in a local block. This cancels a small denominator
-even arbitrarily close to a measurement. Independent review pending.
+even arbitrarily close to a measurement. The [[file:astra-stability.org][stability review]] accepted
+the constants. The integer target convention was clarified at 1ad210974.
 The lower bound covers the leading common precision. The necessity
 of any extra bits, optimal cost for varying precision, and rounding
 of settings and weights remain unproved. None of these claims is
 included in the exact-data visual guide.
+
+** Final mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26ebb-339d-758a-a5a7-56643270f685
+:ADDED: [2026-12-13 Sun 02:28]
+:END:
+
+The local pairing removes the apparent pole in noise amplification
+near a measurement. Equal absolute scaling of the unknown measure
+still forces the leading common relative precision even with more
+measurements. The additive optimum and finite arithmetic cost are
+outside the guarantee. The proof checks produced no incidental
+lead separate from the requested cost question.

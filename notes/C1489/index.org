@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1489
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 coordinated algorithms release. Tavis requested all held mathematics in EV order, prioritizing solid proofs, visual guides and applied cases.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 00:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 02:28]
+  Note: Scalar order and resonance proofs, checks and eight-plate guide reviewed. C1480 retains author and release decisions.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,10 +43,15 @@ brief, worked examples and visual planning. No manuscript until the
 author approves its particular scope. No changes to Ergodis or demos.
 Keep prior work intact and public claims gated.
 
-* TODO Develop scalar order and local monodromy including even resonance
+* DONE Develop scalar order and local monodromy including even resonance
 :PROPERTIES:
 :ID: org:01a26e4b-247b-7361-a311-bc84a2796d8b
 :ADDED: [2026-12-13 Sun 00:25]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 02:28] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check the scalar order, kernel, resonant and nonresonant local variation
@@ -58,7 +67,7 @@ a precise comparison task. Withhold performance and priority claims.
 [[file:controls.org][Exact controls for C1677 and private visual plan]] at 0b1e016fc.
 [[file:brief.org][Proposed charter, dependency map, checklist and review status]].
 [[file:fable-review.org][Fable’s full referee report]] and [[file:review.org][disposition]] accepted the proof with minor edits.
-Post-review Y passed a separate check. Keep STARTED pending coordination.
+Post-review Y passed a separate check. C1480 retains coordination.
 No author approval to draft.
 
 ** Mystery ledger · ej and tt

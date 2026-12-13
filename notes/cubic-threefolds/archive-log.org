@@ -111,6 +111,11 @@
 - [2026-12-13 Sun 00:51] [[file:../C1486/index.org][C1486]] — Private proof, reviewed example, guide and proposed charter complete. Manuscript approval and software comparison remain separate under C1480.
 - [2026-12-13 Sun 02:01] [[file:../C1488/index.org][C1488]] — Private threshold and tie proofs, five reviews, guide retelling and corrections complete. C1480 retains author and publication decisions.
 - [2026-12-13 Sun 02:01] [[file:../C1491/index.org][C1491]] — Private fixed and adaptive proofs, unique 37-bit design, reviews, guide and Opus controls complete. C1480 retains author decisions.
+- [2026-12-13 Sun 02:28] [[file:../C1487/index.org][C1487]] — Private clustering proofs and six-plate guide reviewed and revised. C1480 retains author and release decisions.
+- [2026-12-13 Sun 02:28] [[file:../C1489/index.org][C1489]] — Scalar order and resonance proofs, checks and eight-plate guide reviewed. C1480 retains author and release decisions.
+- [2026-12-13 Sun 02:28] [[file:../C1490/index.org][C1490]] — Fixed-target proof, reflection control and corrected private guide reviewed. C1480 retains author and release decisions.
+- [2026-12-13 Sun 02:28] [[file:../C1497/index.org][C1497]] — Positive-chain analysis, adaptive count and relative precision verified. No 16-mass run. C1480 retains author and release decisions.
+- [2026-12-13 Sun 02:28] [[file:../C1498/index.org][C1498]] — Digit bounds and nine-state control verified separately from the positive quadrature rate and guide. C1480 retains author and release decisions.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
