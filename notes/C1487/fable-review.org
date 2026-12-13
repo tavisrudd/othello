@@ -1,0 +1,110 @@
+#+title: C1487 · Independent mathematical referee report · 13 December 2026
+
+* Original cold read
+:PROPERTIES:
+:ID: org:01a26e52-c9be-7673-98ec-db1cbcc91b6d
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+Verbatim message sent to the lead and Sol before opening the charter,
+other mathematical records or the revised draft.
+
+#+begin_quote
+Fable cold referee report, c2050deb4, notes/C1487/proof.org only. Summary and contribution — For approximation algorithms and recurrence researchers the question is how cheaply one can reduce the shift span by replacing positive normalized weights with block means under certified error. D admits an FPTAS. Counting balanced occupations changes the complexity for both H and H−1, yielding a parameter-only exponential approximation cost, unary-threshold NP-completeness, and an FPTAS obstruction even for partition output. Uncrossing and a rounded interval DP control D. Antichain concentration transfers accuracy. A near-uniform two-cloud reduction forces the exact ratio by counting and equal sizes by dyadic divisibility. Significance and scope — The separation explains why an interval algorithm can approximate large instances yet miss every optimum. Exact objective computation and true observable-error feasibility remain outside. Recurrence identifications and the source hardness are imports, taken as stated. Correctness — I find no material gap or counterexample. The transport derivatives, crossover T=√μ, mixed-test grid with strict upper endpoint and zero cases check. DP rounding handles merging and rational bit growth. Rectangle exceptions and odd-lattice halving work. At n=3 both widths remain positive and the feasible grand mean ties or wins by integrality. The reduction survives k=p=1, zero corrections and signed d. Assigned error equals E₀+2Δ. Window leakage is below 35k per cloud, and the loss in q dominates d². For d≠0 the odd part divides pa(a+1), contradicting the stated lower bound. The last exchange and partition-only FPTAS extraction are valid. Exposition and organization — Clear dependencies and honest scope. Major comments — None. Minor comments — At lines 194–197 state explicitly that for n=3, s≥2 implies H≥⌈6/4⌉=2, tying or exceeding the grand mean. At lines 382–383 recall that the smallest m consist of all lows plus the k smallest middle items, so their sum is mp+Δ, which makes the last exchange immediate. Optional at line 334 give 2/(.24)²<35 to explain the 50k slack. Recommendation — Accept as a private proof record with optional clarifications. No new proof or changed hypothesis required. Journal publication would separately require accessible references for width interpretation and research positioning. No independent novelty verdict.
+#+end_quote
+
+* Calibration after reading the charter
+:PROPERTIES:
+:ID: org:01a26e52-c9be-7673-98ec-db1b6be65ba4
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+I compared [[file:index.org][C1487]] and the clustering entry in [[file:../C1480/release.org][C1480]] with the initial
+record and reviewed the changes to [[file:proof.org][proof.org]] through =36cd4e11c=.
+This second pass addresses the mathematics only. The example, editorial
+brief and application comparison are separate deliverables.
+
+** Scope of the finite guarantee
+:PROPERTIES:
+:ID: org:01a26e52-c9be-7673-98ec-db1ab8ec8470
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+I understated the importance of the n=3 qualification on first reading.
+The initial wording allowed a reader to carry the finite ratio argument
+over to three inputs with infeasible grand mean. For w=(1,1,2)/4 and
+B=0 the two distinct means have counts 2 and 1. The balanced occupations
+are (2,0) and (0,1), hence D=6, q=2, H=2 and S=1. Both D≥8 and q≤D/4
+would fail here. Section 3 of the C1453 clustering note separately tests
+the five partitions. The revision at lines 196–198 correctly restricts
+the finite estimate to n≥4, gives the grand mean argument for n=3 and
+retains exact enumeration for small n in the approximation scheme.
+The main claims never depended on the ambiguous reading. The two other
+suggestions on leakage and the smallest m entries are also resolved.
+
+** Recurrence semantics
+:PROPERTIES:
+:ID: org:01a26e52-c9be-7673-98ec-db19f28a495c
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+I checked the statement and selected upper-bound passages of
+[[file:../C1449/2026-12-12-oscillatory-rank.md][C1449]] (lines 1–20, 93–95) and [[file:../C1452/2026-12-12-airy-transfer.md][C1452]] (lines 1–29, 61–63).
+The four local note hashes and the cached Karp PDF match the five
+SHA-256 values recorded in proof.org. These are statement checks for
+the two recurrence imports. I did not independently reprove their
+analytic lower bounds.
+
+- With lengths y, normalization makes λ=1−2Σu_j k_j. Thus q₀=q counts
+  vectors, including collisions, and the phasor sequence is the moments
+  of the squared modulus. Its minimum span is H. The planar certificate
+  controls the cosine of the modulus averaged over angles.
+- The map X ↦ x with x_i=√y_i X_i carries the weighted metric to the
+  Euclidean metric and the centered sphere to the unit sphere in
+  the hyperplane perpendicular to √y. It preserves uniform probability. The
+  weighted cubic becomes Σx_i³/√y_i. Its even moments indexed by m
+  have minimum span S. Both imports measure eventual polynomial
+  recurrences by the difference of their extreme nonzero shift indices.
+  Neither span furnishes a running time estimate.
+
+** Prior proof and reduction
+:PROPERTIES:
+:ID: org:01a26e52-c9be-7673-98ec-db1899826bfa
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+I read both [[file:../C1453/2026-12-12-certified-clustering.md][C1453 clustering]] and [[file:../C1453/2026-12-12-width-gap.md][C1453 width gap]] in full and compared
+the pair tags in [[file:../C1451/2026-12-12-fixed-targets.md][C1451]] §3 lines 60–67. I inspected the cached Karp
+scan directly, pp. 91 and 93–95, DOI 10.1007/978-1-4684-2001-2_9.
+Definition 5 and the Main Theorem cover item 18, integer equality
+with binary choices. Complementing a variable of coefficient −h adds
+h to the target and gives a positive coefficient h. Removing zeros
+preserves existence. Starting the ternary tags at exponent zero works
+because the entire low sum is smaller than L₀. Repeated original values
+cause no tag collisions.
+
+The certificate transfer is sound even for the mixed bound alone.
+With J=R² n! and R divisible by am, any attainable error above B in
+the distortion lattice is at least B+1/J. Rounding the mixed tolerance
+up by strictly less than 1/J cannot admit that next error since the
+multiplier is at least one. The nonnegative remainder check precedes
+squaring. For the grid DP, comparing feasible errors at a fixed cost
+uses only monotonicity. Refit and merging preserve feasibility and
+can only improve the product. Width comparison needs the additional
+fiber estimate and the subtraction of one for S.
+
+The hardness mechanism concerns choosing a partition. A polynomial
+bound on the unary threshold makes both the certificate check and
+the inverse accuracy polynomial. The integral gap of one suffices for
+witness extraction from the output partition. No general width oracle,
+constant relative gap, or computation in the cited examples is needed.
+
+** Disposition
+:PROPERTIES:
+:ID: org:01a26e52-c9be-7673-98ec-db17cf0f9c9e
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+Accept the revised private mathematical record. No open blocking
+objection. This assessment carries no priority, timing, implementation,
+or public release conclusion.
