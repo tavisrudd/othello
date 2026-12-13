@@ -92,3 +92,21 @@ and fresh priority work remain with the owners.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Additional question
+:PROPERTIES:
+:ID: org:01a2701e-9515-7538-8ec4-addf20d8e928
+:ADDED: [2026-12-13 Sun 08:56]
+:END:
+
+Tavis asked how Flajolet would use these results. Add a private
+mathematical interlude on scaling the same audit, keeping a single lost
+setting across repeated independent batches. This is our adaptation.
+Use a bivariate product to mark size and group count, factor the count
+polynomial, bound concentration and construct a matching recovery law.
+Record the rest of the research suggestions separately from proofs.
+13 December. No new full texts. Web query “Flajolet Sedgewick analytic
+combinatorics large powers saddle point generating functions Princeton”.
+[[https://ac.cs.princeton.edu/home/][Textbook overview]] and [[https://sedgewick.io/courses/analytic-combinatorics/][course overview]] search excerpts only, for
+the general method of marked enumeration and asymptotics. No attribution
+of these examples or the scaling argument to either author.

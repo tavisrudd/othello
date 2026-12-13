@@ -1,0 +1,96 @@
+\section{One missing setting across many audits}\label{sec:scale}
+
+An auditor repeats the six-document experiment independently in
+$N$ batches. Each batch must select three documents. The \emph{same}
+unknown multiplier applies to every batch. How much of the true
+joint law can one reconstruction still cover?
+
+Write $R_N$ for the smallest worst total variation distance over all
+reconstructions. A useful way to state the result is in terms of the
+overlap $1-R_N$. As $N\to\infty$,
+\[
+              1-R_N=\Theta\!\left(\sqrt{\frac{\log N}{N}}\right).
+\]
+Thus even the best dependent recovery loses almost all overlap.
+The logarithm matters. Looking just one standard deviation on either
+side of the mean would miss it.
+
+\subsection{Mark the choices, then take a power}
+
+In the spirit of Flajolet and Sedgewick's \emph{Analytic Combinatorics},
+mark each chosen document by $z$ and each chosen A document by a
+second variable $u$. For the weights of Section~\ref{sec:recovery},
+\[
+ D(u)=[z^3](1+uz/2)(1+uz)(1+2uz)(1+z)^3
+      =(1+u)(1+19u/2+u^2).
+\]
+This factorization turns a dependent selection into a simple count.
+Write $D(u)=\prod_{i=1}^3(1+a_i u)$ with $a_1=1$ and $a_2,a_3$
+the positive roots of $x^2-19x/2+1$. At multiplier $t$, the total
+A count $J$ has probability generating function
+\[
+ \left(\frac{D(tu)}{D(t)}\right)^N
+ =\prod_{i=1}^3(1-p_i+p_i u)^N,\qquad p_i=\frac{a_i t}{1+a_i t}.
+\]
+Hence $J$ has the law of three independent binomial counts added
+together. Conditional on $J$ the common factor $t^J$ cancels even
+across batches. It suffices to reconstruct this one count.
+The mean $\mu=tN D'(t)/D(t)$ sweeps from zero to $3N$.
+
+\paragraph{An adversary can move the peak.}
+Put $L=\log N$. Choose means in $[N,2N]$ spaced by $3\sqrt{NL}$.
+Intervals of radius $\sqrt{NL}$ around them are disjoint.
+For any proposed count distribution one interval has mass
+$O(\sqrt{L/N})$. At its corresponding tilt, Hoeffding's inequality
+for $3N$ independent indicators gives outside probability at most
+$2\exp(-2L/3)$. Overlap is bounded by the proposed mass inside
+plus the true mass outside. This proves the upper bound.
+
+\subsection{A single distribution that covers every peak}
+
+For $0\le j\le 3N$ put $d_j=1+\min(j,3N-j)$.
+Use the following unnormalized weights, with a sufficiently large
+fixed constant $K$,
+\[
+      w_j=\frac{1}{\sqrt{N d_j}}+
+          \sqrt{\frac{L}{N}}\,\mathbf 1_{\{d_j\le 4KL\}} .
+\]
+The first term has sum bounded above and below by positive constants
+by comparison with the integral of $x^{-1/2}$. The extra mass is
+$O(L^{3/2}/\sqrt N)=o(1)$. Normalization therefore changes the
+weights by bounded factors. Call the resulting distribution $q$.
+
+By reversal take $t\le1$, so $\mu\le 3N/2$. When $\mu\le KL$,
+Markov's inequality puts at least half the probability in
+$j\le 2KL$. Every such cell receives at least $c\sqrt{L/N}$ from
+$q$ for a constant $c>0$. Summing minima gives the required
+overlap, since the sum of minima is at least the smaller of this
+floor and the true mass there.
+
+For $\mu>KL$, write $J=X+Y$ with $X$ the binomial for $a_1=1$.
+Its mean $\lambda=Np_1$ satisfies $c_0\mu\le\lambda\le\mu$
+for some fixed $c_0>0$, since each $p_i/p_1$ is bounded on
+$0<t\le1$. Also $p_1\le1/2$ and $\operatorname{Var}Y\le\mu$.
+With probability at least $3/4$, $|Y-\mathbb EY|\le2\sqrt\mu$.
+
+For clarity, a binomial of mean $\lambda=Np$ with $p\le1/2$
+satisfies for integer $|k-\lambda|\le\lambda/2$,
+\[
+ \Pr(X=k)\ge \frac{c_1}{\sqrt\lambda}
+       \exp\!\left(-C\frac{(k-\lambda)^2}{\lambda}\right).
+\]
+Indeed the two-sided Stirling bounds give the prefactor times
+$\exp[-N\,\mathrm{KL}(k/N\Vert p)]$ for binary relative entropy,
+and $\log x\le x-1$ bounds the divergence by
+$(k/N-p)^2/[p(1-p)]$.
+
+Now take every integer $|j-\mu|\le b\sqrt{\mu L}$, with $b>0$
+small and fixed. On the stated event for $Y$, $k=j-Y$ differs
+from $\lambda$ by at most $(b\sqrt L+2)\sqrt\mu$. This is at most
+$\lambda/2$ for large $K$ and large $N$. Choosing $b$ sufficiently
+small makes the exponent cost at most $L/2$. Averaging over $Y$
+gives $\Pr(J=j)\ge c_2/\sqrt{N\mu}$. The first term in $w_j$
+gives the same lower bound up to a constant for $q_j$ since
+$d_j\le 1+j\le 1+2\mu$. There are order $\sqrt{\mu L}$ such
+cells. Summing their overlaps proves the other inequality.
+\hfill$\square$
