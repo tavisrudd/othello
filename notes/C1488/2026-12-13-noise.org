@@ -1,0 +1,237 @@
+#+title: C1488 · How accurate must power moments be to rule out opposite predictions?
+
+* Model
+:PROPERTIES:
+:ID: org:01a26e4e-31dc-7322-887d-9a7e40203456
+:ADDED: [2026-12-13 Sun 00:29]
+:END:
+
+Private proof for review. [[file:../C1453/2026-12-12-finite-time.md][C1453 finite-time results]] and its
+[[file:../C1453/2026-12-12-approximation-audit.md][approximation comparison]] give the radius identity, endpoint
+reduction and noiseless alternation threshold. Below we solve the
+saturation test with individual errors, derive its last-band asymptotic
+and give examples with indistinguishable measurements. No priority
+claim. All comparisons are analytic.
+
+A probability law μ on [0,1] describes the power h of a frequency
+$\sqrt h$. Predict $A_\mu(t)=\int\cos(t\sqrt h)\,d\mu(h)$ on $|t|\le T$,
+using its first K raw moments starting with the known mass one.
+At degree j=1 through K−1 an adversary may change the observation by
+at most $\delta_j\ge0$. The radius R is the infimum over all estimators
+of the worst absolute error over laws, compatible observations and
+times. Zero prediction has error at most one. Call R=1 saturation.
+
+Two laws are indistinguishable exactly when each moment difference
+has modulus at most $2\delta_j$, by taking the midpoint. The radius
+equals half of the maximum difference of the two responses over
+such pairs at time T, for T≥0. Indeed, for each compatible observation
+take the midpoint of the pointwise extrema. This is an allowed output,
+even continuous in t since all curves are 1-Lipschitz. The worst pair
+at a smaller absolute time is realized at T by scaling h by $(t/T)^2$,
+which only decreases moment discrepancies. For T=0 the radius is zero.
+For T>0 compactness gives attainment, for example by using the compact
+convex hull of the moment and response curve in finite dimension.
+Any estimator has at least the half-difference error for one of the
+two laws at their common observation.
+
+* An exact finite test
+:PROPERTIES:
+:ID: org:01a26e4e-31dc-7322-887d-9a7dfae6bf47
+:ADDED: [2026-12-13 Sun 00:29]
+:END:
+
+Let $J=\lfloor T/\pi\rfloor$ for T>0 and $x_j=(j\pi/T)^2$ for
+$j=0,\ldots,J$. The only laws attaining response +1 are supported
+on the even sites. Those attaining −1 are supported on the odd sites.
+Consequently saturation is a finite feasibility question. There are
+three regimes.
+
+1. J=0 gives strict improvement over error one. There is no odd site.
+2. $J\ge K$ gives saturation even with no measurement error. The
+   even and odd parts of the binomial row $\binom{2K}{l}$, separately
+   normalized by $2^{2K-1}$, give laws at
+   $h_l=((l-K)\pi/T)^2$ for $0\le l\le2K$. Their moment differences
+   vanish by the finite difference identity through degree $2K-1$
+   in l, and their responses are opposite.
+3. For $1\le J<K$, choose J distinct positive degrees from
+   $1,\ldots,K-1$. Call their set I. Interpolate $(-1)^j$ at $x_j$
+   with $P_I=1+\sum_{i\in I} c_i h^i$. Then
+   \[
+    R=1\quad\Longleftrightarrow\quad
+    \min_{|I|=J}\sum_{i\in I}\delta_i|c_i|\ \ge1.
+   \]
+   The minimum is over finitely many choices. This formula makes
+   no claim of polynomial enumeration cost.
+
+** Why sparse interpolation suffices
+:PROPERTIES:
+:ID: org:01a26e4e-31dc-7322-887d-9a7c5bba4ddf
+:ADDED: [2026-12-13 Sun 00:29]
+:END:
+
+First, R<1 exactly when some polynomial $p=\sum_{i=0}^{K-1} c_i h^i$
+has $(-1)^j p(x_j)\ge1$ at all sites and
+$\sum_{i\ge1}\delta_i|c_i|<1$. Such a polynomial would separate any
+two opposite laws by at least two, impossible for indistinguishable
+laws at this cost. Conversely form the convex hulls of the nonconstant
+moment vectors at the even and odd sites. Thicken each by the
+symmetric box of half widths $\delta_i$. In the absence of an
+indistinguishable pair the resulting compact convex sets are disjoint.
+A strict separating linear functional has even minimum minus odd
+maximum on the original hulls exceeding twice the box support function.
+Subtract the midpoint of these original extremes as constant and divide
+by half their gap. The resulting polynomial has the claimed properties.
+
+Any feasible polynomial must have at least J distinct positive roots,
+one between each pair of successive sites. It therefore has at least J
+nonconstant terms. Indeed any nonzero sum of m distinct powers has
+at most m−1 distinct positive roots by induction, dividing by its
+lowest power and applying Rolle's theorem to its derivative.
+This also proves that the interpolation on $1,h^{i_1},\ldots,h^{i_J}$
+is unique. A homogeneous solution would have zero constant term
+and J distinct positive roots with at most J remaining terms.
+
+Fix the signs of the nonzero coefficients of a feasible polynomial
+of cost less than one. Freeze all zero coefficients, including none
+of the constant term since $p(0)\ge1$. Let m count the current
+nonconstant terms. If fewer than m+1 independent site equalities
+are tight, move in a nonzero coefficient direction preserving those
+equalities. The cost is linear while signs are fixed. Choose a
+direction of nonincreasing cost. With strictly decreasing cost a
+boundary must be reached in finite distance since the cost stays
+nonnegative. With constant cost choose the sign that drives a changing
+coefficient to zero, or the constant to its lower bound. At the first
+boundary either a term disappears or another independent site equality
+is imposed. Once imposed, all equalities remain imposed, and lost terms
+stay absent. Thus the procedure terminates. Since $m\ge J$ and there
+are only J+1 site constraints, termination requires m=J and equality
+at every site. This proves the test including zero tolerances.
+
+* The last band and its exact adversaries
+:PROPERTIES:
+:ID: org:01a26e4e-31dc-7322-887d-9a7b940e6f9f
+:ADDED: [2026-12-13 Sun 00:29]
+:END:
+
+Let $N=K-1\ge1$ and $\pi N\le T<\pi(N+1)$. Now J=N. There is just
+one interpolant P of degree at most N, written in the ordinary
+Lagrange basis $L_j$ of all sites as $P=\sum_j(-1)^j L_j$.
+The degree-i coefficient of $L_j$, for $1\le i\le N$, has sign
+$(-1)^{i+j}$. Its numerator is a product of N linear factors with
+nonnegative roots. Deleting one root leaves at most one zero in
+the list, hence every degree from one to N has nonzero coefficient.
+Its denominator has N−j negative factors. In particular P has
+alternating nonzero coefficients.
+
+For equal tolerance δ the exact saturation threshold is
+\[
+ \delta_*=\frac1{P(-1)-1},\qquad R=1\quad\Longleftrightarrow\quad
+ \delta\ge\delta_* .
+\]
+For individual tolerances set $\Gamma=\sum_{i=1}^N\delta_i|[h^i]P|$.
+Define a linear functional $D(p)=\sum_{i=1}^N(-1)^i\delta_i[h^i]p$
+and weights $\lambda_j=D(L_j)$. They sum to zero. Their signs alternate
+if any tolerance is positive, and $\sum|\lambda_j|=D(P)=\Gamma$.
+When $\Gamma\ge1$, put masses $2|\lambda_j|/\Gamma$ on the even sites
+for one law, on the odd sites for the other. Each is a probability.
+Their degree-i difference is $2(-1)^i\delta_i/\Gamma$, by applying D
+to the interpolation of $h^i$. This realizes opposite predictions
+with common admissible observations. At $\Gamma=1$ every nonzero
+tolerance is used in full. This proves the last-band test directly.
+
+** A numerical scale from pencil and paper
+:PROPERTIES:
+:ID: org:01a26e4e-31dc-7322-887d-9a7a43d0103f
+:ADDED: [2026-12-13 Sun 00:29]
+:END:
+
+Set K=3 and $T=2\pi$. The three sites are 0, 1/4 and 1.
+Then $P=1-(32/3)h+(32/3)h^2$, so $\delta_*=3/64$.
+One law gives masses 27/32 and 5/32 at 0 and 1. The other puts
+everything at 1/4. Their first and second moments are respectively
+$(5/32,5/32)$ and $(8/32,2/32)$. The common measurement
+$(13/64,7/64)$ has errors exactly 3/64 in both coordinates.
+The predictions are +1 and −1. Even the first two noisy measurements
+happen to be moments of a genuine law. Indeed $m_1^2\le m_2\le m_1$
+allows a mixture of 0 and $m_2/m_1$ with upper mass $m_1^2/m_2$.
+
+At the same time with K≥3, the exact common threshold is
+\[
+ \delta_*(K,2\pi)=\frac{1/4-4^{-(K-1)}}4 .
+\]
+To see this, a pair of opposite laws must be a mixture on 0 and 1
+versus the point at 1/4. The mixture has constant positive-degree
+moment u. The best choice of u is the midpoint of the largest and
+smallest observed exact powers $4^{-i}$. Half of their spread is the
+smallest maximum discrepancy. Divide by two again to obtain the
+per-observation tolerance. Thus at δ=3/64 adding the cubic moment
+forces strict improvement. At δ≥1/16 no finite number of powers
+prevents saturation at this same time.
+
+* An exponential scale in the final band
+:PROPERTIES:
+:ID: org:01a26e4e-31dc-7322-887d-9a79db00b10b
+:ADDED: [2026-12-13 Sun 00:29]
+:END:
+
+For equal tolerances let $T=\pi(N+\theta)$ with $0\le\theta<1$.
+Uniformly for these θ as $N\to\infty$,
+\[
+ \delta_*=\sqrt{2\pi N}\,
+ \exp\{-N(\log 2+\pi/2)-\theta\pi/2\}\,(1+O(N^{-1})).
+\]
+This describes the threshold for *any* strict improvement over
+unit error. It does not ensure a practically useful margin.
+
+Proof. Put $a=1+\theta/N$ and $x_j=j^2/(aN)^2$. The contribution
+of the zero site to $P(-1)$ is
+\[
+ L_0(-1)=\prod_{j=1}^N(1+(aN/j)^2).
+\]
+For $j>0$, cancellation of the common numerator factors gives
+\[
+ \frac{|L_j(-1)|}{L_0(-1)}
+ =\frac{2(N!)^2}{(N+j)!(N-j)!}\frac{1}{1+(j/(aN))^2}.
+\]
+Here $\prod_{0\le k\le N,\ k\ne j}|j^2-k^2|=(N-j)!(N+j)!/2$
+by separating the two linear factors. Thus for
+$Y\sim\mathrm{Binomial}(2N,1/2)-N$,
+\[
+ \frac{P(-1)}{L_0(-1)}
+ =\frac{4^N}{\binom{2N}N}\,
+   \mathbb E\frac{1}{1+(Y/(aN))^2}
+ =\sqrt{\pi N}\,(1+O(N^{-1})).
+\]
+Use $1-u\le(1+u)^{-1}\le1$ for nonnegative u and
+$\mathbb E Y^2=N/2$, then Stirling's formula.
+
+For $g_a(x)=\log(a^2+x^2)$,
+\[
+ \log L_0(-1)=2N\log N-2\log(N!)
+       +\sum_{j=1}^N g_a(j/N).
+\]
+The trapezoid rule gives the last sum as
+$N\int_0^1g_a+(g_a(1)-g_a(0))/2+O(N^{-1})$ since the second
+derivative is uniformly bounded for $1\le a\le2$. Integration yields
+\[
+ L_0(-1)=
+ \frac{\sqrt{1+a^2}}{2\pi aN}
+ e^{N\{\log(1+a^2)+2a\arctan(1/a)\}}(1+O(N^{-1})).
+\]
+The expression in braces has derivative $2\arctan(1/a)$.
+Expansion at one gives the exponent and prefactor above after
+inverting $P(-1)-1$. This completes the calculation.
+
+* Limits on the interpretation
+:PROPERTIES:
+:ID: org:01a26e4e-31dc-7322-887d-9a780e37b3ed
+:ADDED: [2026-12-13 Sun 00:29]
+:END:
+
+For all laws the result separates an information limit from any
+particular numerical method. The two adverse laws need not correspond
+to walks with specified numbers of steps, Gaussian samples or known
+parametric spectra. No claim on the optimal sample size in such a
+subclass follows. A prefix containing m_0 through m_{K-1} has only
+K−1 noisy entries. The endpoint argument requires coordinatewise raw
+power errors. A change of basis also changes the error set.

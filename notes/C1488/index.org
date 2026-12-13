@@ -53,3 +53,7 @@ counterexample to overclaiming.
 Record evidence and limits, independent technical review, dispositions
 and a calibrated editorial brief. Give Opus one concrete example and
 a precise comparison task. Withhold performance and priority claims.
+
+- [[file:2026-12-13-noise.org][Exact finite test, extremal laws and exponential precision in the last band]].
+  Private proof for independent assessment. This concerns all laws
+  on a compact power interval with deterministic raw moment errors.
