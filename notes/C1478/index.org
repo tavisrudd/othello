@@ -56,3 +56,9 @@ release candidate. Publication and DOI decisions remain with Tavis.
    branches. Supply the analytic tail proof alongside the replay.
 3. Obtain a fresh cold referee report on the assembled manuscript, resolve
    findings and record the rendered and release checks in the brief.
+
+Private paper =skewness-k3-five= · [[file:../../papers/skewness-k3-five/main.pdf][manuscript]] · [[file:../../papers/skewness-k3-five/verification/README.md][replay]].
+[[file:astra-review.org][Mathematical report]] and [[file:fable-review.org][literary report]] cover =6de443245=.
+[[file:2026-12-12-brief.org][Charter, issue ledger and checklist]] record the revision =2e89caec7=.
+[[file:README.md][Visual companion and build]] · [[file:visual_proof/five.pdf][guide PDF]] · [[file:demo.org][demo notes]].
+Independent validation and author release gates remain open.

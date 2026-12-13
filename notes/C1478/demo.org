@@ -1,0 +1,43 @@
+#+title: C1478 · Show why the scale is exact
+#+date: 2026-12-13
+
+Private demonstration notes for [[file:../../papers/skewness-k3-five/main.pdf][skewness-k3-five]], revision =2e89caec7=.
+Use the [[file:visual_proof/five.pdf][eight plates]] alone. No implementation or new numerical data needed.
+
+* Three moves
+:PROPERTIES:
+:ID: org:01a26e4a-4cab-73c2-9175-938d32eedd67
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+1. On plate 3 hide the tick labels on the right. Which grid accepts
+   the real period 240T? The real step 2T takes 120 steps. The step
+   2√2 T takes 60√2, which is irrational. Restore the labels. The
+   axis with square 12 carries 24T, not the primitive real period.
+2. On plate 4 take z = 1/2 and r = 3/2 as a fixed-fibre example.
+   Solving λ = 1/27 gives t = −3 ± 2√2. The only common base point
+   of the circle and the interval is −3/2. There λ = 25/1296, so
+   the fibre cubic is positive at −1/9, negative at −λ and positive
+   at zero. Mark the first two roots. Both signs of W belong to the
+   sphere and just one to the torus. This example illustrates the
+   intersection only. For the circuit choose r near enough to 1 for
+   the whole approach as in =prop:marking=. A fixed r = 3/2 fails
+   for z sufficiently near 1.
+3. On plate 8 cover the integer ticks. The interval leaves many real
+   possibilities. Reveal the denominator from plate 7. Only the tick
+   at 8 remains. Return to the probability statement with the factor
+   20/π². The [[file:../../papers/skewness-k3-five/verification/README.md][replay]] supplies the rational bounds. An illustrative
+   curve alone cannot certify the integral.
+
+* Limits for a possible live demonstration
+:PROPERTIES:
+:ID: org:01a26e4a-4cab-73c2-9175-938c2365257a
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The interval and grid can be displayed from rational endpoints alone.
+The two-sheet view needs both choices of W, a visible branch convention
+and an explicit distinction between real slices and complex coordinates.
+Any parameter control must enforce 0 < z < 1, r > 1 and z(r+2+1/r) < 4.
+These examples would explain the proof. They would not compute an
+isomorphism or estimate a density from noisy data.

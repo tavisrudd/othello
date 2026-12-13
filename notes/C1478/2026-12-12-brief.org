@@ -50,8 +50,8 @@ sources before drafting and record passages and choices here.
 
 C1446's referee accepted the period argument under its imports. The
 verification record supplies the missing normalization and model details.
-A cold read of the assembled paper and the subsequent brief comparison
-remain pending. Record the exact revision, findings and resolutions here.
+The [[file:astra-review.org][mathematical]] and [[file:fable-review.org][literary]] reports cover the assembled paper.
+The local revision record below distinguishes further validation.
 
 * Before drafting or substantial revision
 :PROPERTIES:
@@ -85,16 +85,16 @@ remain pending. Record the exact revision, findings and resolutions here.
   context envelope and role prompts in `prompts/`. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
 - [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
@@ -110,7 +110,7 @@ remain pending. Record the exact revision, findings and resolutions here.
 :ADDED: [2026-12-12 Sat 22:56]
 :END:
 
-- [ ] Record the disposition of the checklist on the owning card. A first release
+- [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
@@ -252,3 +252,103 @@ the two cold assignments, later dispositions and revision authority.
   deprecation notice remains. Inspected every rendered page and
   the revised pages anew, including the two tables and appendix
   endpoints. Review, final validation and export gates remain open.
+
+* Coordinated revision and issue ledger · 13 December
+:PROPERTIES:
+:ID: org:01a26e4a-4ca0-7772-8045-1d8bd7a8f561
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The [[file:astra-review.org][mathematical referee]] at =2afcea2d6= and [[file:fable-review.org][literary referee]] at
+=cc4f6958e= read =6de443245= independently, then compared the paper
+with the brief. Both identified the density and absolute scale,
+the arithmetic geometry audience and the probability transition.
+Both recommended minor revision. The coordinating editor accepted
+the following changes within the charter. Terra applied them at
+=2e89caec7= without changing any theorem or mathematical argument.
+
+- Astra M1, minor. State normalized K3 period in the abstract and
+  README. Indeed the real period equals 120T = 6π²d₅ by §2.
+- Astra M2 and Fable 2, same minor issue. The fifteen samples are
+  values of J. Each uses two means and the target uses a separate
+  mean. Changed page 1 and the role in the evidence registry after
+  comparing the Appendix A formula against both branches of =sample=.
+  Verified both evidence references resolve. =make verify= passes.
+- Fable 1, moderate. At §4 start motivate the family by its 19
+  independent classes. The additional direction at two parameters
+  is a goal here. The actual lattice comparison and classification
+  remain in §5.2. Shorten the opening of §5 accordingly.
+- Fable 3, minor. Page 1 now specifies invariance of the quotient
+  under every Galois automorphism. The proof of =prop:rational=
+  still applies conjugation only to algebraic data.
+- Fable 4, optional. Flag the quotient when introducing the twisted
+  action. Ordinary orderings in §2.1 and the sign check in §2.2 stay.
+
+Eleven pages, revised SHA-256
+=d61e906eb4aa9704c30be726405705af7c55c5b376686f4e36dc257e01d9350a=.
+On the four pre-appendix TeX sources, removing TeX controls with
+one braced argument, inline and display math and equation blocks,
+the alphabetic word estimate fell from 2874 to 2862. The two PDF
+renders differ on pages 1, 3, 4 and 6 only. Inspected all four and
+checked unchanged label references and table placement. The revised
+=make update= and =make check= passed, including byte comparison and
+replay. Disclosure comparisons still pass. Both copies remain fixed
+in Git for blind validation.
+
+** White Atlas checks
+:PROPERTIES:
+:ID: org:01a26e4a-4ca0-7772-8045-1d8a37bc34f4
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The [[file:README.md][guide and accordion]] at =3f46c0821= follow the [[file:guide-plan.org][plan]] and also agree
+with the revised manuscript. [[file:visual_proof/five.pdf][PDF]] SHA-256
+=f7d1d02878af985da7609daf455be720f4dbd4d69da3f46efb397f44908cd08d=.
+The private byline, formal title, language, metadata, plate numbers
+and footer sequence were checked. Eight numbered plates plus cover.
+Checked the triple and paired corners, dual lattice steps, signs of
+the two crossings, one circuit, factors 12 and 6, both double-root
+branches, valuation losses and strict endpoints. The [[file:demo.org][demonstration]]
+keeps a fixed-fibre example separate from the loop condition.
+
+Read the guide independently of the article after composition.
+Inspected every page in color and grayscale. Corrected the sample
+labels, sign placements and plotted midpoint. The label checker
+finds 16 panels, one exact example, nine local arguments and six
+imports from the paper. =make check= in this card reproduced all
+nine 180 dpi images and the PDF byte for byte. The public-paper CLI
+excludes private cards, so used =papers/scripts/visual_accordion.py=
+through its =convert= function, including a second idempotence and
+path check. Firefox 159.0.1 tested all 17 image instances and every
+thumbnail jump and return with closed and open initial states at
+1120 px and in a 390 px frame. Checked the rendered cover and text
+at both widths. The private footer carries no invented URL.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a26e4a-4ca0-7772-8045-1d893c04bda1
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The ej + tt pass tested whether the real step and square-12 axis
+could differ, whether two lifts double the intersection, and whether
+the fixed-fibre example extends to the circuit. The dual lattice gives
+a factor of twelve, the branch selects just one lift, and the approach
+requires a radius adapted to its endpoint. The demo now explains all
+three. The coarse integer grid proves the scale. No genuine mystery
+remains for the stated density. Neither an optimal denominator nor
+explicit isomorphism equations are required. No incidental lead.
+
+** Remaining gates
+:PROPERTIES:
+:ID: org:01a26e4a-4ca0-7772-8045-1d8875c385ac
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+Independent validation of the revised paper and an independent
+retelling of the guide remain with the coordinator. No unresolved
+correctness objection was raised in the two reports. The cited
+orientation theorem was checked in Shimada. Original chapter access
+was limited as noted above. Public landing link, public summary
+entry, final author checks, export and local mirror checks are
+outstanding. No distribution, mirror, DOI or release authorized.
