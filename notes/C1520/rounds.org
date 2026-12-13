@@ -1,0 +1,79 @@
+#+title: C1520 · Five rounds of tests · 13 December
+
+* Rules before the probes
+:PROPERTIES:
+:ID: org:01a26ff3-e6b0-74c6-be69-ef593b131d9b
+:ADDED: [2026-12-13 Sun 08:09]
+:END:
+
+D distillation, P operational representation convergence, G gradient
+pairing, A attention retention, T tensor placement, O ordered
+reconstruction, M modular rank and S Stieltjes prediction.
+Each string ranks all eight best first. Use a qualitative value of
+information. A quick counterexample that could change a launch or
+research bet beats adding refinements to a stable theorem. Break ties
+by reach of the resulting decision. Ceiling means best credible
+impact surviving known restrictions. It can stay high after a failed
+probe. The final next bet discounts uncertainty, effort and redundancy.
+The starting ceiling is D P G A T O M S. Rounds update sequentially.
+
+* Round 1 · which benefits disappear under a better control?
+:PROPERTIES:
+:ID: org:01a26ff3-e6b0-74c6-be69-ef58e97a7a3f
+:ADDED: [2026-12-13 Sun 08:09]
+:END:
+
+Probe order G D M T P O S A. First attack free repair, then teacher
+information, modular dominance and placement cost. The attention
+theorem already has several independent checks.
+
+- G. Once a receiver has all surviving updates and can choose pairs
+  freely it can emulate the fixed policy. It can do strictly better
+  when opposite surviving updates came from broken pairs. Reserve
+  the claim for cases where selection has to precede the loss.
+- D and P. In the [[file:../C1519/checks.org::*One feature and a task outcome][sealed two-choice example]], split the two
+  possible worlds so the student and its calibration data are
+  identical. Change which latent direction the fresh task rewards,
+  keeping every observed teacher and student feature fixed. For any
+  selected direction v the two unit-strength sealed losses sum to
+  1/9 by orthogonality. Perfect observed agreement cannot identify
+  the better world. A real test needs unseen labels and a control
+  for access to label information. This weakens inference from
+  alignment while leaving an intervention test available.
+- T. Give a tensor one fixed producer at (0,0), fixed consumers at
+  (2,0),(0,2),(2,2) and one movable consumer at (0,0) or (1,1).
+  The hull cost is four either way. For a concrete traffic model
+  use independent shortest-path
+  delivery from the producer. Then the center adds exactly two
+  edge transmissions and the colocated consumer adds zero.
+  An arbitrarily small unary preference for the center selects the
+  worse traffic choice. A hardware cost claim needs a transport model.
+- M. For any fixed selected columns the global rank on that
+  subset modulo a prime is bounded above by the sum of ranks
+  over its disjoint pieces. The flow can only win by avoiding
+  enumeration or by beating the one-time full-matrix test.
+  Check the latter separately.
+
+Ceiling after 1 · D P A O G T M S. Pairing and placement lose
+broad systems interpretations. Their narrower mathematical questions
+remain. Next test whether the frozen teacher adds any signal.
+
+* Round 2 · does the teacher have anything useful to teach?
+:PROPERTIES:
+:ID: org:01a26ff3-e6b0-74c6-be69-ef577efed7cd
+:ADDED: [2026-12-13 Sun 08:09]
+:END:
+
+Probe order D P O A M S G T. Use an available pretrained model
+so we can compare real weights against a control before investing
+in training. Precommit the screening task. Use 8 groups of 8
+single English nouns, in listed order. Support positions 0–1,
+calibration 2–3, test 4–5 and reserved 6–7 per group. Predict group
+from ridge with identity class targets. Compare normalized CLS at
+blocks 4 and 12 of the same encoder, penalty 0.1, no intercept.
+Measure squared loss per query. Stop this teacher pairing if the
+teacher fails to lower calibration loss. Record top-one accuracy
+as secondary. Do not open the reserved test during screening.
+A positive result licenses testing adaptation, never a claim that
+distillation works generally. Use within-support-class owner swaps
+and uniform relabeling tests in later rounds.
