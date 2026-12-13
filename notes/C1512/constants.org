@@ -1,0 +1,223 @@
+#+title: C1512 · When the probe budget favors a full scan
+#+date: 2026-12-13
+
+For [[file:index.org][projective-block-recovery]], compare the existing
+[[file:../C1502/access.org][one-trial proof]], [[file:../C1502/confidence.org][amplification]] and [[file:../C1502/opus.org][Opus controls]].
+With binary labels the finite target count makes the advertised
+two-round first-order bound smaller than a scan at dimension 15.
+At dimension 14 it still favors a scan. At dimension 17 the
+single-trial example also beats the randomized nonadaptive lower
+bound. At 99% requested success the same example favors a scan
+under the stated amplification bound. These comparisons concern
+worst-case ceilings on indexed block reads. They give neither an
+optimal switching dimension for all algorithms nor a runtime estimate.
+
+* Cost and quantifiers
+:PROPERTIES:
+:ID: org:01a271aa-d60b-7559-8976-eca1dd2de39b
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+Let q be a prime power and r at least three. The index, frame,
+record convention and field operations are supplied. One probe
+returns the entire line record or reports an erasure. Fix the
+received array before drawing coins and promise \(2e+s<D\),
+with e replaced and s erased blocks. Each input must be recovered
+with the stated probability. Checking this promise on arbitrary
+arrays is a separate task.
+
+\[
+ U=(q^r-1)/(q-1),\quad J=(U-1)/q,\quad
+ B=UJ/(q+1),\quad D=J-1=qt .
+\]
+A punctured plane costs \(P=q^2+q\) reads. Its t copies through
+one target have disjoint line sets, so a full [[file:../C1502/patch.org][star]] costs
+\(S=1+tP=1+(q+1)D\), including the target. Caching can only
+reduce these upper bounds. The alternative [[file:../C1502/integration.org][full pass]] reads B records.
+
+* One trial with the existing constants
+:PROPERTIES:
+:ID: org:01a271aa-d60b-7559-8976-eca0cf5c233c
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+Take either upper bound T on the number of targets,
+\[
+ T_{\rm finite}=2U+\binom r2+(q^2+q+1)\binom r3,\qquad
+ T_{\rm coarse}=C_qU,\qquad C_q=2+2(2+q+q^2).
+\]
+The coarse count uses \(\binom rj\le2^r\le2U\).
+A damaged line meets \((q+1)(J-1)\) other lines. Each meeting
+determines one punctured plane at the other line. Sum these
+incidences over the damaged lines and divide by t. A random
+basis gives each target a uniform marginal, so the expected sum
+of contaminated plane fractions is bounded by
+\[
+ \frac{T}{B}(e+s)(q+1)\frac{J-1}{t}
+ \ \le\ \frac{T}{U} q(q+1)^2\frac{D-1}{J}
+ \ <\ A,\qquad A=\frac{T}{U}q(q+1)^2.
+\]
+An upward rounding of A is safe. Use the split into two risks
+of at most 1/6 each from the access proof. With k independent
+plane draws per target and H fallback stars allowed, take
+\[
+ k=1+\lceil\log_2(6A)\rceil,\qquad
+ H=\lceil6kA\rceil,\qquad Q=kPT+HS .
+\]
+Equivalently choose the least k with \(2^{k-1}\ge6A\).
+A fixed wrong value passes at most half the planes. Indeed j
+exact punctured fits predicting it require at least \(qj-1\)
+replacements by the distinct projection argument, so
+\(2qj\le qt+1\) and \(j\le\lfloor t/2\rfloor\).
+The first draw must be contaminated for a wrong unanimous result.
+The union bound costs at most \(A2^{1-k}\). Expected fallback
+count is at most \(kA\), so aborting before star \(H+1\) costs
+at most \(kA/H\). The probability bounds need no independence
+between targets. Abort also on failed decoding or integration.
+Under the promise a correct trial path encounters neither failure.
+
+The one-trial cap is \(\min(B,Q)\) by choosing the cheaper
+ceiling in advance. First-order recovery uses at most two rounds.
+For the [[file:../C1502/lift.org][lift]], count raw reads once. Use the same plane samples and
+cache across digits. Analyze the first bad prediction of the
+first plane on correct prefixes and charge each fallback target
+only once. The access proof thus keeps the same Q with an initial
+round and at most one further round per recovered digit. This
+does not make a long record the same byte size as a single digit.
+
+For fixed q the coarse choice gives
+\[
+ Q/U=kPC_q+H\left(\frac{q+1}{q}-\frac{q^2+q+1}{qU}\right),
+ \qquad B/U=(U-1)/(q(q+1)).
+\]
+In particular at q=2 one gets \(C_2=18,\ A=324,\ k=12,\ H=23328\)
+since \(1024<1944\le2048\). Here \(S=(3U-7)/2\), giving
+\(Q=36288U-81648\). At r=17 this exceeds B, while at r=18
+it is smaller. Use the finite count before choosing a reader.
+
+* A binary crossover for Opus
+:PROPERTIES:
+:ID: org:01a271aa-d60b-7559-8976-ec9f0054b012
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+Use \(q=2,\ U=2^r-1,\ P=6,\ T=T_{\rm finite}\).
+Keep the entire weighted promise at all three dimensions. All numbers
+below are hand substitutions into the same bound. No row
+requires a new trial design.
+
+| r | U | J | T | S | k | H | Q | B | smaller ceiling |
+|---+---+---+---+---+---+---+---+---+-----------------|
+| 14 | 16383 | 8191 | 35405 | 24571 | 9 | 2101 | 53535541 | 44731051 | full pass |
+| 15 | 32767 | 16383 | 68824 | 49147 | 9 | 2042 | 104074670 | 178940587 | adaptive |
+| 17 | 131071 | 65535 | 267038 | 196603 | 9 | 1998 | 407232846 | 2863245995 | adaptive |
+
+For r=14 and 15 respectively, the extra terms beyond \(2U\) are
+\(91+7\cdot364\) and \(105+7\cdot455\). Both have
+\(128U<108T\le256U\), so k=9. For the fallback ceilings,
+\[
+ \frac{972T}{U}
+ =\frac{34413660}{16383}=2100+\frac{9360}{16383},
+ \qquad
+ \frac{66896928}{32767}=2041+\frac{19481}{32767}.
+\]
+Thus \(Q=54T+HS\) is respectively
+\(1911870+51623671\) and \(3716496+100358174\).
+The r=15 ceiling saves 74865917 reads against the full pass.
+It still exceeds \(B/2\), so the lower bounds alone do not
+show an advantage over every deterministic or nonadaptive policy
+at this size.
+
+For r=17 retain the upward rounding \(18T/U<37\) in the Opus
+example. Here \(6\cdot37=222\), \(H=54\cdot37\) and
+\(Q=14420052+392812794\). Direct comparison gives
+\(6Q=2443397076<B\). The example with 30000 replacements and
+5533 erasures has cost 65533, one below D. Its two separate
+caps also permit the one-discrepancy coupling in the Opus note
+when erasures are learned by probing. Keep that claim separate
+from the full-promise deterministic lower bound.
+
+For a synthetic comparison first run the [[file:../C1502/opus.org::*A missing record and two silent replacements][35-record control]].
+At r=14 and 15 compare a packed sequential scan against two rounds
+of indexed reads on the same immutable first-order table. Use the
+same erasure markers and record order. At r=15 a valid first-order
+payload has thirteen binary coordinates per line. Record the actual
+number of distinct blocks, pages fetched, index cost, memory and
+elapsed time separately. If full verification is required, charge
+replay against every original record. A trial abort proves nothing
+about feasibility.
+
+* Confidence and lower-bound checks
+:PROPERTIES:
+:ID: org:01a271aa-d60b-7559-8976-ec9e2a3adb9c
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+For \(0<\delta\le1/3\), run independent trials in parallel.
+A strict majority of entire messages must agree. Treat an abort
+as a failed trial. Conditional on any fixed input, the failure count
+Z in m trials satisfies \(E[2^Z]\le(4/3)^m\). Failure requires
+\(Z\ge m/2\), including ties, giving the sufficient budget
+\[
+ m=\left\lceil\frac{2\log(1/\delta)}{\log(9/8)}\right\rceil,
+ \qquad \min(B,mQ).
+\]
+For \(\delta=1/3\) use the direct one-trial guarantee instead.
+Parallel trials preserve the round count. Distinct cached reads
+can cost less than the sum.
+
+For 99% success, 80 trials suffice. Indeed
+\((9/8)^5>9/5\) and \((9/5)^4>10\), hence
+\((8/9)^{40}<1/100\). At r=17 even eight copies of the
+displayed Q exceed B, while seven cost 2850629922 reads.
+The stated amplification bound cannot certify 99% with seven.
+Use the full pass there. To see the scale of this effect, keep
+the same rounded A=37 and k=9 for r at least 17. The ratio
+\(T/U\) decreases there since each binomial term grows by a factor
+below two and U more than doubles. Then
+\[
+ 3105-6993/U \ \le\ Q/U\ <\ 3108.
+\]
+At r=20, \(B/U=1048574/6\) is smaller than \(80Q/U\).
+At r=21, \(B/U=2097150/6\) exceeds it. This is a scale
+comparison only. These large tables are unnecessary for testing
+the arithmetic.
+
+The [[file:../C1502/access.org::*Lower bounds][transcript lower bounds]] concern worst-case probes. At fixed
+success at least two thirds they include \(B/2\) for deterministic
+adaptive recovery, \(B/6\) for nonadaptive randomized recovery
+without erasures, and \(B/3\) for nonadaptive randomized recovery
+when erasures are hidden until read. On exact uniform inputs the
+leaf count gives, with l digits of unknown height,
+\[
+ M l(r-2)(q-1)\ge l(r-1)(U-r-1)+\log_q(1-\delta).
+\]
+The logarithm exceeds minus one and the other terms are integers,
+so \(M\ge\lceil(r-1)(U-r-1)/((r-2)(q-1))\rceil\).
+For the [[file:../C1502/confidence.org::*A transcript that hides the alternative][high-confidence lower bound]], when \(0<M\le B/16\)
+the probability of a correct clean transcript with at most
+\(4MD/B\) support hits is at least \(2/3-1/4=5/12\).
+Each of those hits costs at most a factor four in masking
+probability, giving in all cases
+\[
+ M\ge\min\left(\frac B{16},\frac B{4D}\log_4\frac5{12\delta}\right).
+\]
+This stays positive throughout the stated range.
+For the [[file:../C1502/confidence.org::*Verifying the promise costs a full pass in order][promise test]] on arbitrary arrays the lower bound is instead
+\((1-2\delta)(B-s-e)\) in expectation on a yes instance,
+with \(s=D\bmod 2\) and \(e=(D-s)/2-1\). The scan certifies
+the radius by decoding and full replay. This does not establish
+which word was originally transmitted outside the promise.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a271aa-d60b-7559-8976-ec9d1b9772df
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+The coarse and finite binary crossovers differ because the
+fallback allowance scales with the target count per point.
+A small table can favor a scan even with two rounds available.
+Higher confidence can reverse the decision at the same table size.
+Both effects follow from the stated bounds. The best finite
+probe constants and the wall-time crossover remain open.
