@@ -19,7 +19,8 @@ set is a ball. For every C>1 it consists of infinitely many
 bounded shells, possibly including a central ball. Their radii
 have no finite accumulation. These are supports of the *local*
 component before adding observational noise. The actual limit
-also charges a common floor. No finite sampler is required to
+also charges a common floor of mass h/λ, which escapes compact
+sets in the local coordinates as the profile proof shows. No finite sampler is required to
 implement infinitely many pieces.
 
 * A linear test determines the maximizer
@@ -106,7 +107,8 @@ have infinite volume, a contradiction. Consequently the open
 radial set {w>t} is unbounded. It has finite volume by the height
 formula. It cannot include an unbounded interval of radii.
 Analyticity gives finitely many crossings on every compact
-interval, including at zero. Discarding null boundaries leaves
+interval, including at zero. Merge adjacent intervals separated
+only by isolated equality radii modulo null sets. This leaves
 infinitely many separated shells. Their widths must tend to zero.
 
 * A finite truncation bound
@@ -116,23 +118,18 @@ infinitely many separated shells. Their widths must tend to zero.
 :END:
 
 Although infinitely many shells occur, their mass decays rapidly.
-Choose b>0 with Pr_{Z∼G}(‖Z‖>b)<t. For every u in {w>t}, some
-z in D satisfies ‖u−z‖≤b. On the unit ball around u the kernel
-G(z−·) is bounded below by the positive value G((b+1)e₁). Thus
+Take a lower bound 0<τ≤t as below and choose b with
+ε=Pr_{Z∼G}(‖Z‖>b)<τ. Each occupied u with ‖u‖≥J sends
+at least τ−ε probability under Gaussian translation to D outside
+radius J−b, since w(u)≥t. For J>b, Tonelli gives
 \[
- \int_{B(u,1)} f\le
-    \frac{\varphi(0)}{G((b+1)e_1)}
-    \exp[-(\|u\|-b)_+^2/2].
+ (\tau-\varepsilon)\int_{\|u\|\ge J} f(u)\,du
+ \le \int_{D\cap\{\|z\|\ge J-b\}}(G*f)(z)\,dz
+ \le \Pr_{Z\sim\varphi}(\|Z\|\ge J-b).
 \]
-Indeed G*f at z is less than φ(z). Cover each annulus j≤‖u‖<j+1
-of the support by unit balls centered in it using a maximal
-one-separated set. There are O_d((1+j)^(d−1)) centers by volume
-of disjoint half-balls in a widened annulus. Summing from integer
-J≥1 bounds the discarded mass. Truncation preserves feasibility
-and loses at most that mass in H by L¹ contraction. For a bound
-independent of the unknown t, any strictly positive lower bound
-on t can be used in the choice of b. The next paragraph supplies
-one.
+Truncation preserves feasibility and loses at most the discarded
+mass by L¹ contraction. For bounding the value alone, use the
+[[file:2026-12-13-radial-lp.org][two-tail bound and finite certificates]] without estimating t.
 
 For any feasible f we have ∫f≤1 and G*f≤‖f‖∞.
 At the optimum h=λ(1−∫f)≤λ(1−H(f)).

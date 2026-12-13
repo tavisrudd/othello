@@ -143,8 +143,7 @@ around (5)–(6), Theorem 1 p. 4 including (18), (20), and
 The $d/2$ compression exponent has a direct precedent in their
 visible and blind coding results under their hypotheses and
 prior-averaged loss. Use the following as a uniform elementary
-control on the closed simplex. It is a private deduction needing
-independent review. No priority claim for the exponent or code.
+control on the closed simplex. Astra checked this private deduction. No priority claim for the exponent or code.
 
 For any $0<h\le1/4$, a single channel from length-N strings to
 strings via at most $O_k((\sqrt N/h)^d)$ messages changes every
@@ -235,7 +234,7 @@ privacy assumption. The decoder has no separate access to p
 or the raw observations.
 
 Taking $h=1/\log N$ for large N preserves both experiments'
-limiting risks and costs at most $(d/2)\log_2 N+
+limiting minimax risks and costs at most $(d/2)\log_2 N+
 O_k(\log\log N)$ bits per fixed-length message. In particular
 the proportional obstruction survives on its original order
 of limits. This changes no risk constant. Exact counts cost
