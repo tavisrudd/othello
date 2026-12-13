@@ -1,0 +1,104 @@
+#+title: C1524 · How far to move the log odds · 13 December 2026
+
+* Exact worst case
+:PROPERTIES:
+:ID: org:01a27011-a946-7702-a2e2-3ca138d744c6
+:ADDED: [2026-12-13 Sun 08:42]
+:END:
+
+Keep the law and notation of [[file:projection.org][the projection proof]]. Given exact
+interior inclusion targets b summing to m, add α(logit b−logit x)
+to the log weights, where x is the current marginal vector.
+Write K for KL(target law ∥ current law). Over all such problems
+and starting laws with K>0, the supremum of K_next/K is
+
+- 1−α for 0≤α≤1/2,
+- unbounded for α>1/2.
+
+Thus the half-step uniquely minimizes worst-case one-step loss
+among nonnegative constant steps. The result concerns the whole
+joint distribution, even though the update sees only marginals.
+
+For the upper bound K is convex in the log weights, being A plus
+an affine function. Interpolate between the unchanged weights
+in log coordinates and the proved half-step with coefficient 2α.
+
+For sharpness take one draw from three items. Start at probabilities
+(s,(1−s)/2,(1−s)/2) with uniform target. The first unnormalized
+updated weight is s^(1−α)(1−s)^α. The other two tend to 1/2 each.
+As s decreases to zero, K=log(1/s)/3+O(1) and the new divergence
+has leading coefficient (1−α)/3.
+
+For larger steps take one draw from two items with probabilities
+(s,1−s) and target (b,1−b). The new first log odds are exactly
+  (1−2α)logit s + 2α logit b.
+At fixed b in (0,1) the leading coefficients of log(1/s) before
+and after are b and (2α−1)(1−b). Now let b approach zero.
+Even a small fixed excess over half allows unlimited amplification.
+At α=1 and b=1/2 a nonuniform starting law simply swaps each time.
+At α=1/2 the two-item problem is solved in one pass.
+
+* Implementation consequence
+:PROPERTIES:
+:ID: org:01a27011-a946-7702-a2e2-3ca09b0d0a31
+:ADDED: [2026-12-13 Sun 08:42]
+:END:
+
+Start all weights at one. Then K₀=log binom(n,m)−H(target)≤n log 2
+regardless of how rare an item must become. After k half-steps,
+K_k≤2^(−k)n log 2. Stop early if the sum of binary divergences
+from b to the current marginals is at most the desired tolerance.
+This sum lies between K_k and 2K_k. No target normalizer is needed.
+
+For an exact positive arithmetic version write I_i and E_i for
+the total current unnormalized masses including and excluding i.
+Multiply each weight by sqrt(b_i E_i/((1−b_i) I_i)). This avoids
+subtracting an inclusion probability close to one. Computing both
+masses still requires care with dynamic range. No bit-cost bound.
+
+* Review and mystery ledger
+:PROPERTIES:
+:ID: org:01a27011-a945-76a6-ac47-a74025d15cb0
+:ADDED: [2026-12-13 Sun 08:42]
+:END:
+
+[[file:astra.org][Astra’s independent read]] accepted the base argument with minor changes.
+Applied the gap identity and zero-step correction in [[file:projection.org][the general proof]]
+and the cost and space qualifications in [[file:bandit.org][the bandit application]].
+A separate directed check by the same reviewer confirmed the
+interpolation and both limits above. It was not a fresh referee read.
+
+The ej and tt question was whether half is just convenient.
+The two boundary families settle it for constant steps. Adaptive
+steps, other objectives and finite precision are outside that result.
+The priority question remains open, especially odds-ratio iterations
+and scaling methods in survey sampling. No deployment or speed claim.
+
+* Initial comparison record
+:PROPERTIES:
+:ID: org:01a27011-a945-76a6-ac47-a73f908c4e47
+:ADDED: [2026-12-13 Sun 08:42]
+:END:
+
+Zero new full papers. Imported sources and depths in [[file:../C1523/priority.org][C1523]].
+Web screens on 13 December 2026 by title and URL, repeats included.
+Selected conditional Poisson fitting implementations for inspection.
+- 18 entries
+  - ="conditional Bernoulli" "iterative" weights given inclusion probabilities convergence odds fixed point conditional Poisson Chen Dempster Liu conditional logistic=
+  - ="hypersimplex" "external-field" marginals weights fast inverse convergence Anari maximum entropy iterative scaling preconditioned logistic=
+- 18 entries
+  - ="conditional Poisson" "odds" inclusion probabilities iterative fitting algorithms Aires Deville calibration inverse sampling adjustment weights=
+  - ="hypersimplex" "Cesari" marginal inversion fast algorithm maximum entropy logit mirror descent convergence conditional Bernoulli normalization 2026=
+- 18 entries
+  - =site:rdrr.io sampling UPmaxentropy conditional poisson initial probabilities updates inclusion logit=
+  - ="conditional Poisson sampling" iterative adjustment prescribed inclusion probabilities "logit" convergence exact fixed point inverse conditional Bernoulli=
+
+Partial web code reads. [[https://rdrr.io/cran/sampling/src/R/UPMEpiktildefrompik.R][sampling, UPMEpiktildefrompik]] lines 72–86,
+checked against [[https://raw.githubusercontent.com/cran/sampling/master/R/UPMEpiktildefrompik.R][raw source]] lines 1–16, SHA-256
+181c93db01d18cc80a5dfb8619be1d76316be59c83988ff439c31aad21d42585.
+It adds the inclusion residual directly to the auxiliary Bernoulli
+probability, then uses its odds. Our update adds half a logit
+difference to the auxiliary log odds. [[https://rdrr.io/cran/sampling/src/R/UPmaxentropy.R][UPmaxentropy]] lines 86–87 and
+[[https://rdrr.io/cran/jipApprox/src/R/maxEntropy.R][jipApprox maxEntropy]] lines 67 and 81–82 were checked for calls only.
+This control cannot settle attribution. Check primary fitting papers
+and convergence theorems before drafting.

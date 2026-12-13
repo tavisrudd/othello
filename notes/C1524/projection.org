@@ -18,6 +18,11 @@ with unrestricted correction v and
 
   G(v)=A(θ+v)+g(v),    g(v)=−min_{l≤y≤u} v·y.
 
+Write Δ(v)=G(v)−G(v*) for an optimal correction v*. With
+x*=μ(θ+v*), expansion of the log likelihood gives
+  Δ(v)=KL(p_{θ+v*} ∥ p_{θ+v}) + v·x* + g(v),
+since v*·x*+g(v*)=0 by box optimality as shown below.
+
 The minimum defining g is over the entire box, without a sum
 constraint. This is the piecewise linear penalty from the
 box constraints. Minimize G by the following repeated step.
@@ -121,9 +126,9 @@ fixed c, minimizing this joint majorant in w gives step 3 with
 the clipped z even before the sum is correct. The minimized
 function of c has derivative (Σz_i−m)/2 by uniqueness in w.
 It is n/2-Lipschitz. Bisection to bracket length 2ξ/n gives
-gap recurrence Δ_next≤Δ/2+ξ. Taking ξ=τ/4 and
-k≥max(0,ceil(log₂(2Δ₀/τ))) gives Δ_k≤τ, with no steps when
-the initial bound is already ≤τ. For a singleton box no scalar
+gap recurrence Δ_next≤Δ/2+ξ. Given an upper bound H on Δ₀ and
+tolerance τ>0, take no steps if H≤τ. Otherwise ξ=τ/4 and
+k≥ceil(log₂(2H/τ)) give Δ_k≤τ. For a singleton box no scalar
 search is necessary to determine the law.
 
 A direct stopping check uses current x and correction v. For

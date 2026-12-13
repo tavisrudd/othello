@@ -42,3 +42,8 @@ Private proof and comparison in notes/C1524/. Require independent review and ret
 :END:
 
 Use [[file:../C1523/index.org][the sharp imported spectrum]] to fit desired inclusion rates and test the box projection against the exact bandit contract.
+
+Read [[file:2026-12-13-fit.org][sharp constant-step result and open priority check]], [[file:projection.org][general box proof]],
+[[file:bandit.org][bandit contract]] and [[file:astra.org][independent review]]. Minor clarifications applied.
+Next compare published odds updates and convergence guarantees. Keep
+the sharpness result separate if the rule is already known.

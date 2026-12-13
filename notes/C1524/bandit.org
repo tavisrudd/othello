@@ -52,8 +52,14 @@ pass needs O(log(nT/η)) bisections of O(n) scalar operations each.
 There are O(log(nT/η)) marginal passes. C1485's product tree
 and derivative circuit, or a balanced product tree and reverse
 differentiation, give quasi-linear arithmetic per marginal pass
-with fast polynomial multiplication. Charge exponentials, logs
-and scalar sigmoid evaluations separately. The assertion is about
+with fast polynomial multiplication. Write L=log(nT/η) and P(n) for
+the arithmetic cost of a marginal pass. The combined cost is
+O(P(n)L+nL²) with unit exp, log and comparisons. Reuse the same
+circuit workspace each time plus O(n) scalars. Polynomial space
+suffices. The quasi-linear specialization assumes fast multiplication
+over the permitted arithmetic. Alternatively multiply directly
+with the degree-m truncation recurrence in O(nm) per pass including
+reverse differentiation, with no roots of unity. The assertion is about
 this projection alone. No improvement to the regret theorem or
 end-to-end complexity is inferred without accounting for the other
 linear algebra and sampling steps.
