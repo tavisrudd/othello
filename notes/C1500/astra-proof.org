@@ -1,0 +1,165 @@
+#+title: C1500 · Astra referee report on the precision price of almost critical sampling
+#+date: 2026-12-13
+
+Cold review of [[file:proof.org][proof.org]] at e798e2d33. I checked the model against
+C1497/stability.org, the reference branch against C1497/adaptive.org
+and the kernel integral against C1497/log-grid.org. The arguments
+needed from the latter two are also supplied in the proof.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ec7-ce43-7164-b89e-b8109bcf64f6
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+The note determines when an adversarial relative value oracle for
+positive Stieltjes transforms permits the leading count RL/π². The
+extra precision must diverge, and any divergence suffices. At fractional
+surplus δ above the stated finite threshold the least extra bits equal
+log₂(1+log(1/δ)) up to an absolute additive constant. A single transcript
+forces stable sampling of real trigonometric polynomials. A separate
+construction uses a nonuniform grid, analytic damping and a sinc factor.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ec7-ce43-7164-b89e-b80fc3ac0788
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+The strongest feature is the matching dependence on excess density
+despite arbitrary deterministic adaptation and nonlinear prediction.
+The upper bound pays a fixed length at the ends uniformly in δ. This
+matters when R grows very slowly compared with L. The finite theorem
+leaves a gap close to feasibility. It makes no claim about exact optimal
+constants, rounding costs, varying precision, or a normalized subclass
+of measures. I assess the internal mathematical result only.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ec7-ce43-7164-b89e-b80eee057f24
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+1. The unrestricted mass and scale agree with C1497. F(1) controls
+   F(s) for every fixed positive s by comparison of the denominators.
+   The two compatible scale factors have relative separation η. With
+   zero readings scaling is unrestricted. Padding a stopped branch is
+   harmless since matching the longer list implies matching the actual
+   transcript. For V1 the right semicircle has upward diameter and
+   clockwise orientation, giving the stated positive sign. Boundedness
+   gives vanishing large and excised small arcs, and symmetry cancels
+   the imaginary part. The resulting density is bounded above by a
+   constant times x^(−1/2), which suffices at both ends after weighting.
+   Each |a|<1 gives a genuine law. Only the numerical separation is
+   taken to the limit. Its value is sech of the potential, including
+   zero separation at a node. Termwise integration by positivity gives
+   π². For u≤2 the eightfold tail bound is at least 32/e>π², and
+   for u>2 the coefficient 2 exp(1/2)/(1−exp(−1)) is below 32.
+   Reflection uses a different omitted tail even at R=1.
+
+2. In V2 the even translate evaluated at iv is the real part by
+   conjugation. The interpolation signs follow from descending cosine
+   nodes for arguments strictly above 1, with equality at 1 handled
+   directly. The strip height times n is at most L. Failure of (1)
+   gives strict slack since ε/(K+ε)=η/(1+η). Thus a single a>ε
+   meets both constraints, even for a polynomial vanishing on the
+   samples. Boundedness of the complex polynomial on this strip follows
+   from periodicity and compactness of one closed period. Both laws
+   therefore produce the reference transcript under admissible errors.
+   The target covers an entire period. Real dimension yields r≥0 even
+   for n=0 or repeated settings.
+
+3. In V3 each real extension has row norm at most A and the same
+   absolute row sum controls complex inputs. The discrete low modes
+   are orthonormal with the given normalization. The high-coordinate
+   restriction on the image of T has kernel of dimension at least d,
+   hence rank at most m−d. Bessel bounds columns before weighting.
+   Pairing the weighted matrix with its range projection bounds the
+   trace by A√(r S), where S is the sum of inverse
+   squares over r<j≤n. For r>0 the sum is at most 1/r.
+   For r=0 the high block vanishes. Geometric sums from any starting
+   index give the claimed Abel estimate. The phase difference has
+   modulus twice the sine sum, so the constant is 1+2(1+π).
+   The case r≥n is automatic. This argument requires no extension of
+   the strategy itself.
+
+4. In U1 the phase length divided by τ is R+16+2e²−2 exp(−(R+8)/4)
+   before counting multiples of π. The real derivative is positive.
+   In the strip the imaginary part has the sign of v away from zero.
+   The gain E(u) sin(|v|/4) absorbs the loss from D, including equality
+   on the outer lines. For small imaginary phase the vertical real
+   phase moves by less than one radian, so cos(1)>e/6 suffices.
+   Otherwise sinh(y)/exp(y)≥(1−exp(−2))/2 for y≥1. The horizontal
+   bounds and absence of additional zeros follow.
+
+5. In U2 the residue signs agree with subtraction of the grid sum.
+   At a kernel pole the denominator derivative is −x and the numerator
+   has modulus √x. Fixing x first permits arbitrarily distant vertical
+   sides away from these poles. At x=0 the kernel is entire. Completing
+   the square gives the quoted Gaussian integral bound. The pole and
+   horizontal prefactors simplify to 12 exp(π/2)/π<20 and
+   6 exp(5π/4)/π<110, respectively. In the left tail the subtracted
+   tangent e^(−t/4)(1+(t−u)/4) decreases with t≥0. The adjacent
+   intervals remain outside the target region, with derivative
+   decreasing inward and Gaussian majorant increasing inward. The
+   resulting tail factor is exp(π/4−4τ)/2. Thus after division by ε
+   the total is bounded by 22 exp(−6)+55 exp(−12)<1/8. Integration
+   against μ occurs only after the uniform finite estimate.
+
+6. In U3 the endpoint derivative ratio is at most 3/2 by convexity.
+   The retained derivative bound gives 5(1+δ)/π<4 in the sinc
+   estimate. Two distances per unit interval and the integral tail
+   bound for inverse squares give C_δ as written. Positive integration
+   transfers the absolute coefficient bound to relative noise. The
+   on-grid shortcut also meets it.
+
+7. The implication for Δ follows from the two independent positive
+   corrections in V1. In particular NΔ≥1/(2π²) absorbs the integer
+   slack in r+1. For δ=exp(−2^b/16), the coefficient of 2^b in
+   2C_δ is 6 exp(π/4)/(16π)<1, with bounded remainder. The count
+   ratio tends to one in both independent limits. For the finite
+   budget the excess in the displayed sufficient count divided by N
+   is at most δ/2+49s≤δ. Integer flooring is safe, and replacing δ
+   by δ/2 in the logarithm changes the bit estimate by a bounded
+   amount. V applies directly to the budget or to a smaller maximum.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ec7-ce43-7164-b89e-b80d948e0c67
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+The separate necessity and sufficiency arguments make the result easy
+to audit. The order of the kernel estimate and integration is especially
+helpful. The symbols H and b serve different local purposes in different
+sections, which makes cross-referencing slightly harder.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ec7-ce43-7164-b89e-b80cd868d193
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+No mathematical correction required. The card separately requests a
+checkable example for Ergodis C1684. At the reviewed revision the proof
+contains no worked instance. Supply it in the task report before closure.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ec7-ce43-7164-b89e-b80bbd0cb52f
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+1. At the use of δ=exp(−2^b/16), give the coefficient computed above.
+   It makes the choice of 16 transparent.
+2. Rename the harmonic cutoff in U3 to avoid reusing the bit overhead b.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ec7-ce43-7164-b89e-b80a1b47b6bb
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+Accept the analytic result for the private record. The two bounds
+match in the declared range, and the finite gap and oracle restrictions
+are stated accurately. The minor suggestions affect readability only.
