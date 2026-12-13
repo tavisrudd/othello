@@ -1,0 +1,174 @@
+#+title: C1510 · What Gaussian experiment simulation transfers · 13 December 2026
+
+Zero of five works read at full text. Three partial reads and two
+abstract/metadata only. Bounded positive comparison for
+=ordered-reconstruction=. No priority verdict.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27068-2121-7549-8d30-e831937dea72
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+Credit unrestricted sample simulation and the stability of privacy
+under input randomization. Keep the [[file:2026-12-13-sharp-gap.org][inverse sample ratio result]]
+focused on the extra loss relative to a private mechanism knowing the
+law. It requires simultaneous control over a macroscopic parameter
+set. The elementary hinge check below isolates the scale of the loss.
+The [[file:2026-12-13-envelope-sources.org][empirical comparison]] already covers the upper bound.
+
+* What the primary results give
+:PROPERTIES:
+:ID: org:01a27068-2121-7549-8d30-e830dde1443a
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+All three are partial reads of preprint PDFs via shared litcache
+text extractions. Keys, versions and PDF SHA-256 follow.
+
+- Axelrod, Garg, Han, Sharan and Valiant, [[https://arxiv.org/abs/2201.04315v2][On the Statistical Complexity of Sample Amplification]],
+  =arXiv:2201.04315= v2, 18 September 2024,
+  =cdd4ca38815c06e49f1af375f06ec2da68b5b7db6c043b718bd3fc87e46ee8e4=.
+  Partial, §3 discussion after Definition 3.1 through the start of §4
+  and Theorem 6.2 statement. For unrestricted Gaussian location
+  with known positive definite covariance, increasing the sample from
+  n to n+m costs exactly the TV distance between centered normals
+  with covariances I/n and I/(n+m). The reverse deficiency vanishes
+  by deletion. Our n≥N is that free direction. Deleting all but N
+  observations usually gives disjoint output laws on different raw
+  blocks and fails every finite whole-block privacy factor.
+
+- Vuursteen, [[https://arxiv.org/abs/2411.01275v1][Optimal Private and Communication Constraint Distributed Goodness-of-Fit Testing for Discrete Distributions in the Large Sample Regime]],
+  =arXiv:2411.01275= v1, 2 November 2024,
+  =ae27f8ca862c4ecccf62c626f2d75aaabe2b1f64a3df8f0ad2edd78004543333=.
+  Partial, Theorem 3 and following explanation, Appendix A.2
+  Lemma 3 statement and start of proof, opening of Lemma 5.
+  Lemma 3 directly supplies preservation of local privacy by arbitrary
+  input simulation. Take the whole block as one input. Theorem 3
+  concerns a dimension-dependent experiment separation. The testing
+  risk and multiple-server setting do not give our joint synthesis loss.
+
+- Ouimet, [[https://arxiv.org/abs/2001.08512v4][A precise local limit theorem for the multinomial distribution and some applications]],
+  =arXiv:2001.08512= v4, 8 April 2021,
+  =3532143f133fd9c91272c2a229c7ac74553b75f5843bc93bd00729a865d3eb93=.
+  Partial, Theorem 3.2 statement including (3.23) and deficiency
+  definitions. With d free probabilities and ratio of largest to
+  smallest of all d+1 probabilities at most R, the Le Cam distance
+  from m multinomial trials to the normal count experiment is at
+  most \(C_R d/\sqrt m\). The covariance depends on the parameter.
+
+* Direct transfer and the failure of a single local comparison
+:PROPERTIES:
+:ID: org:01a27068-2121-7549-8d30-e82f22958117
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+For experiments E and F on a common parameter set define
+\[
+ D_a(E,F)=\inf_{K}\sup_p {\rm TV}(E_p K,F_p),
+ \qquad K_z\le a K_{z'}\quad\text{for all raw inputs }z,z'.
+\]
+Our block risk is one minus guaranteed overlap. In the following
+argument all kernels act on standard Borel spaces. Simulate E from
+E' before K and F' from F after K. The first simulation averages
+the pairwise inequalities over any two input distributions as in
+Lemma 3. The last integrates each inequality against a nonnegative
+function. TV contracts at both steps. Taking infima in both directions
+gives, with no privacy-factor multiplier,
+\[
+ |D_a(E,F)-D_a(E',F')|\le\Delta(E,E')+\Delta(F,F').
+\]
+Counts and strings interconvert exactly by uniform ordering conditional
+on counts. Thus on the ratio-restricted parameter set both empirical
+proportions experiments, m=n and m=N, may be replaced by
+\(N_d(p,\Sigma(p)/m)\), \(\Sigma(p)=\operatorname{diag}p-pp^\top\)
+in free coordinates, with combined error at most
+\(C_R d(n^{-1/2}+N^{-1/2})\). This gives no uniform boundary estimate.
+
+Fix an interior p₀ and take \(p=p_0+h/\sqrt N\) for bounded h.
+Center at p₀ and multiply by \(\sqrt N\Sigma(p_0)^{-1/2}\).
+For fixed C≥2 and n=⌊CN⌋ the transformed normals have common mean
+\(u=\Sigma(p_0)^{-1/2}h\) and covariances converging uniformly to
+I/C and I, respectively. TV convergence follows by continuity of
+positive definite Gaussian densities with a common integrable tail.
+
+On this bounded shift set even the private risk tends to zero when
+a→∞. Clip each coordinate of the input to radius \(a^{1/(4d)}\)
+and quantize at mesh \(a^{-1/(4d)}\). Among the J=O(√a) grid points
+release the chosen one with weight a and every other with weight one,
+normalizing by a+J−1. Add independent normal noise of covariance
+\((1-1/C)I\). This satisfies the factor on every input. The clipping
+probability vanishes uniformly, the wrong-index probability is at
+most J/a, and the conditional translation error of the added Gaussian
+vanishes with the mesh. The ideal sum has exactly the target law.
+The global problem cannot be priced by optimizing each such patch
+separately. The patches must share a single privacy floor.
+
+* Scale check for a positive Gaussian deficit
+:PROPERTIES:
+:ID: org:01a27068-2121-7549-8d30-e82ec7375a8f
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+Independent calculation for orientation. For s=C⁻¹ᐟ² and standard
+normal Z let \(d(t)=\mathbb E f(t+sZ)\) for nonnegative measurable
+f with finite expectations. The Gaussian density at mean t is
+\(e^{1/2}\) times the geometric mean of the densities at means t±s.
+Hence \(d(t)^2\le e\,d(t-s)d(t+s)\) by Cauchy–Schwarz. In the
+multinomial argument f plays the role of the nonnegative unused
+capacity below the cap at a fixed output.
+
+Let E be the integrated absolute error against \(t_+\) on [−2s,2s].
+Integrating on [s/4,s/2] and applying Cauchy–Schwarz again gives
+\[
+ 3s^2/32-E \le \int_{s/4}^{s/2}d(t)\,dt
+ \le \sqrt{e E (11s^2/32+E)} .
+\]
+Indeed the left translate sees zero target and the right translate
+sees area \(11s^2/32\). Thus E≥c/C for an absolute c>0. Conversely
+\(f(t)=t_+\) gives whole-line error \(s^2/2\). The nonnegative
+remainder \((t+v)_+-t_+-v\,1_{t>0}\) has triangular area \(v^2/2\).
+Average with v=sZ. If a bounded coefficient is desired, subtract
+the hinge at 1 to approximate the clipped ramp with error at most
+\(s^2\) by the triangle inequality. The same lower bound applies
+to that ramp when 2s≤1. This checks the local cost of a prescribed
+cap crossing. Establishing that many crossings are forced still
+requires the global overlap argument in the sharp-gap note.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a27068-2121-7549-8d30-e82d93e36183
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+13 December 2026, web search, first up to five returned title links
+per query, 32 displayed hits including duplicates. Manual title
+screen for explicit deficiency, privacy-preserving experiment transfer,
+a multinomial normal bound or a positive approximation obstruction.
+Counts refer to displayed hits, not unique sources.
+
+#+begin_example
+5  sample amplification Gaussian statistics experiments Le Cam deficiency optimal Axelrod Han Polyanskiy arxiv exact amplification lower
+5  simulation experiments Gaussian shift approximation convolution total variation deficiency Markov kernels Gaussian location theory asymptotic deficiency
+5  Bernoulli factory positive Bernstein polynomial approximation absolute value positive part saturation lower bound Gaussian positive convolution kernel
+2  "A Le Cam theory in distributed setting" constraints kernels deficiency local privacy Gaussian arxiv
+5  site:arxiv.org multinomial experiments multivariate normal Le Cam distance explicit Ouimet Carter deficient
+0  site:arxiv.org "Positive polynomial and rational approximation for Bernoulli factories" Lorentz class lower bound constraints
+5  "Positive polynomial and rational approximation for Bernoulli factories" arXiv authors
+5  site:arxiv.org/abs/2411.01275 distributed settings Gaussian multinomial title
+#+end_example
+
+Two metadata checks on the last branch.
+
+- [[https://hexagonmath.org/2612.01365v1][Positive polynomial and rational approximation for Bernoulli factories]],
+  abstract/metadata only, web title and Hexagon v1 identifier.
+  No paper bytes used or cached for this hit. Its approximation
+  hypotheses remain unchecked.
+- =arXiv:2612.01365= v1, [[https://arxiv.org/abs/2612.01365v1][Content-Aware Energy Modeling of Hybrid Video Encoders]],
+  abstract/metadata only, title from cached PDF header,
+  =6b96b8e9ce47fef94afd1ea91ec2dc26fd936667f7c8d47e8860c4edd017b44f=.
+  Identifier collision across services. Excluded by subject.
+
+The substantive comparisons above cover the displayed results only.
+No forward-citation closure or classification of approximation by
+positive polynomials. No pre-emption established in this comparison.
