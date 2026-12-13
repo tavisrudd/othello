@@ -66,7 +66,8 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    probabilities. How much can it protect them while releasing a
    useful synthetic log? The [[file:../C1510/2026-12-13-transition.org][fixed-error constant]] forces a [[file:../C1510/2026-12-13-rigidity.org][common law]].
    [[file:../C1510/2026-12-13-block.org][How much data can replace knowing the probabilities?]] Compare
-   this necessity result next. Opus has an [[file:../C1510/2026-12-13-three.org][exact three-draw switch]].
+   the [[file:../C1510/2026-12-13-sharp-gap.org][inverse-ratio loss]] against earlier sampling bounds. Opus
+   has an [[file:../C1510/2026-12-13-three.org][exact three-draw switch]].
    Credit [[file:../C1510/2026-12-13-envelope-sources.org][Asoodeh]] for the
    model, finite projection and leading budget term. The [[file:../C1510/2026-12-13-simplex.org][full alphabet]]
    matters. No split approved. In =ordered-reconstruction= the

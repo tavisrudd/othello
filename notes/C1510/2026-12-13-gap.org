@@ -55,7 +55,7 @@ small translates in Lebesgue measure by bounded density ratios.
 :ADDED: [2026-12-13 Sun 10:09]
 :END:
 
-Use p_j=p+jhb/√N for j=0,1/2,1,…,m. Choose a fixed small h>0.
+Use p_j=p+jhb/√N for \(j\in\{0,1/2\}\cup\{1,\ldots,m\}\). Choose a fixed small h>0.
 For brevity write M_j,P_j for the corresponding laws. Take the
 mth forward difference over integer j, multiplying its sign so
 that the coefficient of M₀ is −1. The other coefficients sum
@@ -121,6 +121,7 @@ P_{1/2}−P₀ contributes at least a constant times h², yielding
 \[
               c''h^2\le A'_m C^{m/2}h^m+B_m e.
 \]
+This holds for every sufficiently small fixed h.
 Choose h=δ_m C^(−m/(2(m−2))) with δ_m sufficiently small
 independently of C. The derivative term is absorbed. This gives
 the lower bound. First fix m and C, then take N to infinity.
@@ -137,5 +138,6 @@ Using only convergence lost all rate information. The half-shift
 test charges precisely the excess needed on the crossing shell.
 Astra checked the cubic case. Higher differences bring the exponent
 arbitrarily close to the empirical upper bound. The constants are
-order dependent. A matching C^−1 lower bound, the leading constant
+order dependent. The [[file:2026-12-13-sharp-gap.org][positive deficit proof]]
+now gives the matching inverse-ratio order. The leading constant
 and a fixed-ratio profile remain open here. No priority assertion.

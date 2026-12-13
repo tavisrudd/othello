@@ -107,9 +107,9 @@ is integrated by translation, with no density approximation.
 Cauchy–Schwarz on this same restricted measure and the positive
 deficit inequality give, after the N limit,
 \[
- c' h^2\le A_1 e+A_2 e^{A C h^2/2}\sqrt{e(e+h^2)} .
+ c' h^2\le A_1 e+A_2 \exp(A C h^2/2)\sqrt{e(e+h^2)} .
 \]
-Here the exponential uses the natural base. Choose h=δ/√C with
+Choose h=δ/√C with
 δ small and fixed. Dividing by h² bounds e/h² away from zero
 uniformly in C, proving the claim.
 

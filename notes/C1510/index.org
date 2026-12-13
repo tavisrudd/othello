@@ -148,3 +148,13 @@ strict positive liminf qualification. The exterior shell in the
 proof is essential. No numerical gap at a specified ratio is
 known here. Prioritize comparison with user-level private sampling
 and simulation of experiments before any claim of originality.
+
+[[file:2026-12-13-constant-sources.org][Fixed-shape comparison]] · Sol's vertex argument and exact
+Jeffreys domination rechecked. The limiting common distribution
+alone does not suffice at rare inputs. Preserve the reserve at
+the boundary and credit Xie and Barron for the coding penalty.
+
+[[file:2026-12-13-gap.org][Finite-difference rates]] · Fresh Astra accepted ff8bc3de4.
+Applied the index-set and order-of-limits clarifications. The
+[[file:2026-12-13-sharp-gap.org][positive deficit argument]] supersedes the power bound and gives
+the preferred proof. The exact fixed-ratio profile remains open.

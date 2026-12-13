@@ -8,7 +8,7 @@
 
 Recommend a separate paper under the working alias =private-multisampling=.
 Owner Tavis Rudd. No baseline manuscript or PDF. Source proofs
-197b05ec9, b50e95b7f, bcd333c9c and 3ec02453b. Proposal only. No author approval of
+197b05ec9, b50e95b7f, bcd333c9c, 3ec02453b and f4f7a8c75. Proposal only. No author approval of
 the split, title, scope or release. Keep =ordered-reconstruction=
 on the [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][existing brief]] with three signs first. The missing setting
 there is unavailable. Here the sampler sees the distribution and
@@ -69,9 +69,11 @@ logs, never a fraction of requests to edit in place.
    Explain why the row guarantee here is only in Fisher average.
 6. Payoff · [[file:2026-12-13-block.org][when data can replace the law]]. No fixed number of
    input examples per output suffices to attain that constant.
-   A block sampler varies smoothly with its input law. At a cap
-   crossing, the required shape changes too sharply. Explain why
-   a third difference sees the change even after averaging.
+   Lead this argument with the [[file:2026-12-13-sharp-gap.org][sharp inverse-ratio loss]]. The cap
+   applies before averaging over data. Compare three neighboring
+   input laws on the same outputs where clipping starts. Keep the
+   third-difference proof as a private independent route. Show the
+   empirical upper bound alongside the converse.
 
 Supporting section · [[file:2026-12-13-simplex.org][vanishing overlap]] needs a separate uniform
 tail argument. Give the exact asymptotic gain over the named
@@ -101,7 +103,10 @@ of the fitted law before using Fisher volume. Preserve that distinction
 at endpoints. See [[file:index.org][review dispositions]]. Mathematical extracts do
 not validate an assembled manuscript or substitute for a literary
 read. The fixed-band method and finite binary program are prior.
-Revisit after a focused comparison on the asymptotic results.
+The [[file:2026-12-13-constant-sources.org][comparison with prescribed floors]] explains why the limiting
+shape alone fails on constant strings. Credit Xie and Barron for
+the coding penalty. The proportional-block converse still needs
+a dedicated priority review.
 
 * Opus · what can be shown
 :PROPERTIES:

@@ -15,8 +15,9 @@ averaged over the input data, against P_p=p^⊗N in TV. Let B_blk
 be the best guaranteed overlap, taking the worst p.
 
 Then B_blk→B if and only if n/N→∞. More precisely, for every
-fixed C<∞, along n≤CN the limsup is strictly below B. No explicit
-size of this gap or optimal proportional-regime profile is claimed.
+fixed C<∞, along n≤CN the limsup is strictly below B. See the
+[[file:2026-12-13-sharp-gap.org][subsequent order bound]] for C≥2. No optimal proportional-regime
+profile is claimed.
 
 Consequently, at fixed 0<α<1 the same additive budget constant
 as for a known law is attainable precisely when n/N→∞. These
