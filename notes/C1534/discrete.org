@@ -1,0 +1,335 @@
+#+title: C1534 · How much is prompt feedback worth when buying parity measurements? · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a270b0-b514-76cb-829c-d6044c6e2c66
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+On ten vertices, forty adaptively chosen *distinct* half-set
+readings recover the signing class after any five announced
+erasures. Every fixed forty that survive one erasure must lose
+information on at least nine pairs of erasures. For the
+[[file:../C1526/bridges.org::*Forty readings for ten vertices][particular forty on file]] the exact number is 153.
+This comparison uses the actual allowed readings.
+
+A separate result for arbitrary scalar linear queries gives a
+sharp feedback-delay threshold in sufficiently long horizons.
+For two hidden bits and four probes, seeing just the first
+receipt before choosing the last probe buys exactly 1/16 bit
+and 1/32 additional whole-word success probability at half
+erasure rate. A different terminal decision can reverse the
+preference for learning the whole word.
+
+Private hand analysis. No external attribution or priority claim.
+The functional below is an explicit model choice. No equivalence
+to every active inference policy is assumed.
+
+* A free-energy objective with an exact certificate
+:PROPERTIES:
+:ID: org:01a270b0-b514-76cb-829c-d60358c724c3
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Let the unknown state X be uniform on \(\mathbb F_q^r\).
+Each of H slots purchases one scalar probe. With probability ε
+it returns a marked erasure, otherwise the exact requested
+symbol. The flags are independent of each other, the state and
+the policy's private coins. All receipts are available at final
+decision. Earlier choices use only receipts already delivered.
+Include realized coins in the conditioning throughout. For a
+fixed policy and seed the transcript Y is a word of H outputs
+over q+1 symbols. Issued commands can be reconstructed from the
+transcript and the policy.
+
+Take a uniform reference U on these transcripts. Use natural
+logs and write \(\mathcal H\) for entropy. Direct expansion gives
+\[
+ G=D_{\rm KL}(P_Y\Vert U)+\mathcal H(Y\mid X)
+   =H\log(q+1)-I(X;Y).
+\]
+The ambiguity term is H times binary erasure entropy, since
+the flags can be read from Y and X plus the flags determine Y.
+In particular an unpredictable erasure contributes no learning
+about X. To charge the actual decision, add a computation and
+acquisition cost and subtract β times terminal success probability,
+β≥0, all on the same scale. Success is scored after the action.
+No oracle reports correctness as part of Y.
+
+For row probes and a fixed transcript the posterior is uniform
+on the affine solutions of the received equations. Every such
+state generates the same decisions and has the same likelihood.
+With R the rank of successful rows the posterior entropy is
+\((r-R)\log q\) and the best entire-word success probability
+is \(q^{R-r}\). Elimination certifies both. A residual basis
+also certifies which target linear forms are already determined.
+Rank, recovery of a particular target, and the precision of the
+calculation are three separate questions.
+
+Conditional on *any* flag pattern with S successes, even arbitrary
+nonlinear probes have at most \(q^S\) different transcripts.
+Information is at most \(\min(r,S)\log q\) and whole-word
+success at most \(\min(1,q^{S-r})\), by counting nonempty cells
+of the uniform prior. Call equality for every pattern ideal.
+If \(0<\epsilon<1\), optimizing either criterion to this bound
+in expectation requires equality for every pattern almost surely
+over the seed. No policy can offset a shortfall on one pattern
+by exceeding the bound on another.
+
+* Without replacement · a design test from the full library
+:PROPERTIES:
+:ID: org:01a270b0-b514-76cb-829c-d602943eb9d6
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Take N indexed scalar rows of rank r. A probe consumes one
+index forever. The previous receipt is available at the next
+choice. Fix \(H=r+s\le N\). Then an ideal policy exists if and
+only if the *entire library* still spans after any s deletions.
+This is the [[file:../C1503/path.org][known loss criterion]] applied to the supply of
+possible probes. The chosen H need not form a fixed robust set.
+
+Indeed suppose every such deletion leaves rank r. After e
+erasures the library minus just the erased indices has rank at
+least \(r-(e-s)_+\), since each extra deletion costs at most
+one. If k successes have occurred with \(k<r,\ k+e<H\), that
+rank exceeds k. The k successful rows span at most k dimensions,
+so there is an unasked row outside their span. Choose any such
+row. Every new success increases rank by one until complete.
+Use arbitrary unused indices afterwards if the contract fixes H.
+This argument works pathwise for rank even without a probability
+model for erasures.
+
+Conversely suppose some s indices leave a deficient span. Erase
+exactly the requests in that set. At least r successes occur
+and no transcript can have full rank. This adaptive description
+gives a possible finite flag sequence along each realized path.
+Under independent flags the event of matching the rule has
+positive probability, at least \(\min(\epsilon,1-\epsilon)^H\)
+conditional on state and seed. Hence the ideal is impossible.
+For the rank claim one may equally fix the erased indices before
+any choices. For information calculations the stated independence
+of flags matters.
+
+** Ten vertices
+:PROPERTIES:
+:ID: org:01a270b0-b514-76cb-829c-d6013594099d
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Use the [[file:../C1504/clean.org][balanced trace model]] after valid rounding. The ten
+labelled vertices have \(N=\binom{10}{5}=252\) possible readings,
+each the parity of internal edge signs on five vertices. The
+unknown is the signing modulo switching and global reversal.
+The quotient has dimension \(r=35\), with a basis of 35 readings
+from the clean construction. Permuting labels preserves rank
+and acts transitively on the library. For any seven erased indices
+the expected number in a uniformly relabelled basis is
+\(7\cdot35/252<1\). Some basis avoids them all. The same holds
+for fewer erasures. Thus even H=42 is ideal under immediate
+feedback. H=40 suffices for the five-loss claim. No retries,
+arbitrary XOR queries or repeated indices are needed. The method
+can reach outside the original local list. It assumes access
+to any of the 252 bits on demand.
+
+Any fixed forty spanning rows give a binary code of length 40
+and dimension 35. Its five independent checks have only 31
+possible nonzero column syndromes. A zero column loses a single
+erasure. Without zero columns at least nine unordered pairs of
+columns coincide, since each repetition creates at least one
+pair. Equal columns leave one unknown bit after those two
+erasures. More explicitly the posterior dimension equals
+the number of erased columns minus their check rank, by varying
+a codeword only on the erased positions.
+
+For the [[file:../C1526/bridges.org][forty-reading check construction]], the three checks
+indexed by k≥3 each have five private singles. The all-double
+check including f(B) has ten private positions. The last check
+has eight private singles and five private doubles. The shared
+double and the base reading have distinct nonsingleton syndromes,
+each once. The multiplicities sum to \(3\cdot5+10+13+2=40\).
+Thus the losing pairs number
+\(3\binom52+\binom{10}2+\binom{13}2=153\).
+In bits the expected residual entropies are
+\[
+ \begin{aligned}
+ \text{fixed forty}&=153\epsilon^2+O(\epsilon^3),\\
+ \text{adaptive forty}&=\mathbb E[(E-5)_+]
+       =\binom{40}{6}\epsilon^6+O(\epsilon^7),
+       \qquad E\sim{\rm Binomial}(40,\epsilon).
+ \end{aligned}
+\]
+For a finite comparison the adaptive information advantage
+in bits is at least \(153\epsilon^2(1-\epsilon)^{38}\) against
+this list. On every other pattern its loss is no greater.
+The analogous whole-class success advantage is at least half
+this expression. These bounds price a sufficient feedback budget
+without extrapolating a small-ε expansion.
+
+* Arbitrary linear probes · what delay can be tolerated?
+:PROPERTIES:
+:ID: org:01a270b0-b514-76cb-829c-d60030711881
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Now allow any row, including reuse with fresh independent erasures.
+A probe issued at slot j is visible before choosing slot j+d,
+for a fixed integer d≥1. Thus d=1 means immediate feedback.
+All receipts are still awaited for the terminal decision.
+
+If \(d\le q+1\), an ideal policy exists for every r and H.
+Conversely if \(r\ge2,\ H\ge r+q\), this delay condition is
+necessary even with arbitrary nonlinear q-ary queries. The
+converse is for these horizons. At r=1 repeating a nonzero
+row suffices at every delay.
+
+** Constructing the pending rows
+:PROPERTIES:
+:ID: org:01a270b0-b514-76cb-829c-d5ff2e3bb6b6
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Work modulo the span of confirmed successes, in residual row
+dimension k. Just before issuing the next probe, at most d−1
+earlier rows are outstanding. At k≥d keep these independent.
+Append a new independent row. An erased receipt drops its row.
+A success quotients by that row and the other outstanding rows
+remain independent. At k=0 anything can be issued.
+
+For \(1\le k<d\) keep distinct labels in
+\(\mathbb F_q\cup\{\infty\}\) for the outstanding rows, using
+coordinates in which each is a nonzero multiple of
+\[
+       v_k(t)=(1,t,\ldots,t^{k-1}),\qquad v_k(\infty)=e_k .
+\]
+Any k distinct labels give independent rows by the Vandermonde
+identity, also when one is infinity by expanding at its last
+entry. At k=1 labels may represent the same nonzero row.
+The invariant starts empty or is entered from k=d with at most
+d−1 independent rows. Choose distinct labels and extend the
+correspondence on independent vectors to a change of basis.
+Append any free label, lifting the row to the original space.
+
+Erasure frees its label. On success with finite label a, the
+quotient by \(v_k(a)\) is represented by the map with components
+\(x_{i+1}-a x_i\) for \(1\le i<k\). Its kernel is precisely
+that line. It sends each other finite row to
+\((t-a)v_{k-1}(t)\) and infinity to the last unit vector for
+k>1. For success at infinity drop the last coordinate instead.
+At k=1 a success ends the task. Thus one can reuse a label as
+soon as its receipt arrives. In processing the final outstanding
+rows the same updates apply without further requests. Every
+successful row is innovative up to full rank.
+
+** Converse and a quantitative penalty
+:PROPERTIES:
+:ID: org:01a270b0-b514-76cb-829c-d5fefdc81cd1
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Let \(d\ge q+2\). Require the first r−2 slots to succeed and
+look at the next q+2 slots. None of those receives feedback from
+another in its block before its choice. Consider the patterns
+with just two block successes and all later probes erased.
+Fix the private seed. The first replies partition the states
+into at most \(N_0=q^{r-2}\) cells. Within each cell the block
+queries are fixed functions of the state, since only earlier
+prefix receipts can affect their choice.
+
+If every pair identifies the state then each cell contains at
+most q² states. Equality holds everywhere by counting. Within
+one cell with its uniform measure every pair of replies would
+then be uniform on q² possibilities. Each reply supplies a
+space of dimension q−1 of centered real functions of that reply.
+These spaces are orthogonal by pairwise independence. Their
+total dimension \((q+2)(q-1)>q^2-1\) is impossible.
+
+More precisely, within a cell of size m charge each pair m
+minus the number of distinct reply pairs on the cell. When
+m=q², total charge over all pairs is at least two. If only one
+unit were lost, every single reply would be balanced because
+each belongs to some perfect pair. The one defective pair would
+have one missing output and one doubled output, impossible with
+both margins balanced. For m>q² every pair loses at least m−q².
+Pad the partition by empty cells to \(N_0\). If total excess
+over q² in the large cells is e, at most 2e cells have size
+different from q². Total charge is therefore at least
+\(2N_0-4e+\binom{q+2}{2}e\ge2N_0\).
+
+For each pair pattern the fraction lost from perfect guessing
+equals its charge divided by \(q^r\). A transcript cell of size
+j≥1 contributes \(j\log j/q^r\) to posterior entropy and
+\(j\log j\ge2(j-1)\log 2\) for integer j≥1. Summing over those
+patterns, each of probability
+\(p_*=(1-\epsilon)^r\epsilon^{H-r}\), proves losses from the
+ideal of at least
+\[
+          2p_*/q^2\quad\text{in success},\qquad
+          4p_*\log 2/q^2\quad\text{in information}.
+\]
+All other patterns have nonnegative shortfall. Average over
+seeds for randomized policies.
+
+* One receipt has an exact price
+:PROPERTIES:
+:ID: org:01a270b0-b514-76cb-829c-d5fdc5726065
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Let q=r=2, H=4. With d=3 issue \(X_1,X_2,X_1+X_2\), then
+\(X_2\) if the first reply arrived successfully and \(X_1\)
+if erased. If the first succeeded, any additional success gives
+full rank. If erased, the other three rows are distinct nonzero
+vectors. With d≥4 fix the fourth query to \(X_1\). The only
+suboptimal pattern has slots one and four alone successful.
+It loses one bit and half the guessing probability. This attains
+both converse bounds even against nonlinear alternatives.
+
+Thus the exact extra cost justified for d=3 over d≥4 with
+whole-word reward β is at most
+\[
+       (\log 2+\beta/2)(1-\epsilon)^2\epsilon^2 .
+\]
+Below this price the faster receipt strictly wins, at equality
+the policies tie. For ε=1/2 the price is \((\log 2+\beta/2)/16\).
+The observation model, clock and terminal payoff matter. No
+extra precision in solving the fixed-list problem can supply
+the missing receipt.
+
+If the only terminal decision is \(X_1\), repeat that probe
+four times. At ε=1/2 the optimal error is 1/32 from the empty
+transcript alone. By contrast every ideal whole-word d=3 policy
+has error at least 3/32 on this decision. Its first three
+binary functions must identify the state in any pair. They are
+balanced and pairwise independent. On four states every balanced
+binary partition is one of \(X_1,X_2,X_1+X_2\) up to complementation.
+Thus two singleton success patterns among the first three leave
+\(X_1\) fair, as does no success. These three patterns each have
+probability 1/16. The displayed adaptive policy attains 3/32.
+This is a strict decision penalty for insisting on ideal whole-word
+learning.
+
+* Opus falsifiers and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270b0-b514-76cb-829c-d5fcece37a9a
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Check the four-slot policy on all sixteen masks, including the
+two identical probes in the fixed list. Charge receipt latency,
+waiting for the terminal data, probe choice and rank checks.
+For ten vertices generate the clean rows, verify the rank and
+syndrome multiplicities before comparing policies. Keep track
+of unused indices. The [[file:../C1502/access.org][fixed received array model]] does not grant
+an independent new erasure on rereading an index. Unknown flips,
+uncertain actuation and stale reports also require a different
+likelihood or the [[file:../C1532/uncertain.org][joint state model]].
+
+The free choice of parity probes is doing real work in the delay
+result. It is unavailable for the ten-vertex library. Immediate
+feedback there needs only the rank of the surviving supply.
+The nonlinear dimension obstruction explains the field-size
+threshold and yields a sharp four-slot price. Open questions
+include the best delayed policy with a restricted sensor library,
+the shorter horizons outside the converse and the best fixed
+forty for the physical model. No external priority assessment.
