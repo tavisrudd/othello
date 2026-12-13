@@ -1,0 +1,188 @@
+#+title: C1500 · Astra referee report on variable precision
+#+date: 2026-12-13
+
+Cold technical review of variable.org with proof.org as prerequisite,
+plus a separate check of control.org, all at 5ed4dd8ff.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99f8265521ae
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+The supplement prices a strategy's individual precision requests
+along one admissible branch. Its key advance is to convert the product
+of the sample weights into a bound for a polynomial multiplier with
+constant term one. This makes a Fourier trace test sensitive to the
+sum of extra bits even if a few settings receive enormous precision.
+It yields a matching estimate up to bounded additive error per leading
+query under the stated count cap, and for total charge when R≥P.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99f7ca648caa
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+The lower bound handles nonlinear deterministic strategies with
+adaptive precision and location, repeated samples and arbitrary
+positive settings. It answers the concentration question in this
+oracle model. The unrestricted positive laws and free exact settings
+matter. The argument gives no implementation cost or priority verdict.
+For R much smaller than P the upper estimate retains an O(P/R) term.
+The endpoint test in V1 counts even the cheap queries, so substituting
+the retained count there would require another argument.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99f661d01bb7
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+** W1
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99f5f9330f2a
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+The reference law is admissible and stopping makes its branch finite.
+For a unit polynomial, strict failure of (3) gives
+ε(1+2^{p_j})|f(θ_j)|<1 on every retained query. The discarded ones
+satisfy the same strict inequality since 1/2+ε≤3/4. A common increase
+from ε to a is therefore possible, even with no retained queries.
+The strip margin follows from ε cosh L<1. V2's bounded analytic
+perturbations give positive laws by the excised contour in V1.
+Their relative discrepancies at the reference replies are at most
+2^(−p_j), and the target at a maximum separates them. Induction
+preserves the stopping decision too. Thus the real weighted map is
+injective, including at n=0. Extending each evaluation separately
+and using sine and cosine gives the stated real T acting on complex
+columns with the same absolute row bounds.
+
+** W2
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99f49d2276fa
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+For d test points the scaled consecutive frequencies form a unitary
+matrix. Thus the Frobenius norm of the triangular inverse equals
+that of TU and is at most √d. This controls the last h reciprocal
+pivots by the determinant bound on the trailing block. Independently,
+Cauchy–Binet bounds the weighted volume because the product on
+each minor uses a subset of the weights and every weight is ≥1.
+Repeated rows of the unweighted matrix cause no problem.
+
+The pivot residual is monic after removing the row phase, weight
+and normalization. Its degree-l reversal has constant one even
+if its actual degree drops. A diagonal entry of UU* bounds the
+weighted sum of squares in each row. Taking the mean with weights
+ρ_l^(−2) then gives (4) with the stated square root. In (5) the
+terms besides B/k are uniformly bounded since M/k≤4 and
+(h/d) log(d/h)≤1. Injectivity ensures D>0 by applying T to the
+weighted sample vector of the shifted polynomial.
+
+** W3
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99f3fee0fe09
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+The two choices of T serve different purposes and need no consistency.
+For j≤h, the bottom shifted frequency is at least n−h−k+1=−n.
+Only the constant contributes to the diagonal coefficient. The
+projection of im T has dimension at most M−d because its kernel
+there contains all d low frequencies. Every column of Z belongs
+to im T. Normalization on the test grid bounds each projected
+column by D. The weighted trace costs at most
+D√(r Σ_{j>r} j^(−2))≤D for r positive and vanishes for r=0.
+The complex diagonal multiplier is independent of the summation
+frequency, so V3's sine cancellation survives unchanged.
+
+With x=d/(r+1)≥16 one has h≤n, h>r and h/(r+1)≥√x.
+The harmonic sum therefore gives D≥log x/(2(2π+3)).
+Passing from B/k to B/d loses at most a bounded additive amount
+because (h/d) log₂(1+log x) is bounded. For smaller x nonnegativity
+of B suffices. This verifies the coefficient one in (2).
+
+** Consequences
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99f2d5c5dc96
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+Under the cap, d≥N−1 and r+1≤δN+2 give d/(r+1) at least a
+constant times 1/δ in the stated regime. U at δ/2 fits the integer
+cap by the estimate in proof.org. The factor 1+δ and rounding each
+precision upward cost O(1) per leading query. With free count,
+rP/d exceeds √P−P/d in the large-surplus case. In the other case
+(2) gives the desired logarithmic term. The baseline rounding loss
+P/N is O(1/R). U at 1/P gives the asserted upper remainder after
+multiplication by the common precision. Both consequences follow.
+
+* Separate check of the Ergodis C1684 example
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99f115c2393a
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+The U formulas at the fixture's cited revision e798e2d33 agree
+with those reviewed here. Direct substitution gives τ=2π,
+0.9<δ<1 and C_δ<16 (use exp(π/4)<2.2 and log(5/δ)<1.8).
+The left endpoint lies in (−15.5,−15), the right in (16.5,17).
+Doubling yields integer indices −30 through 33 inclusive.
+
+At the midpoint the sine is −1. Reflection reverses both parity
+and the denominator sign while preserving the weight. The central
+pair has positive sinc and positive coefficients. For the normalized
+constant law U2 gives 1/512 and U3 bounds the signed pair's
+separation by 16/1024. Each individual error is at most 5/512.
+The central coefficient tends to one at a hit by differentiation
+of the sine. The nearby target remains off grid since adjacent
+spacings exceed 1/10 by the derivative bound. The rescaled laws
+at p=5 have difference-to-sum ratio 1/32, excluding accuracy 1/64.
+This verifies the analytic fixture without a numerical run.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99f0ac1bf24b
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+The sequence from one transcript through weighted volume to the
+shifted trace makes clear why the multiplier needs only downward
+frequencies. Keeping the analytic example separate helps distinguish
+the model guarantee from a future numerical validation.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99ef02148f18
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+None. The two charge objectives and their different validity ranges
+are stated consistently.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99eed968dbbc
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+For standalone use, explicitly restrict the statement before (2)
+to successful strategies. The inherited accuracy requirement is
+clear in context. In W1, “apply the argument of V2” would distinguish
+reuse of the perturbation from direct application of a common-noise
+lemma.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ecd-a7bf-77b3-86e6-99ed54d4a696
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+Accept the private technical result. The proof controls unbounded
+precision contrasts without a uniform cap and the upper construction
+matches in the claimed regimes. The two wording suggestions are
+optional. The remaining short-interval question does not affect
+these claims.
