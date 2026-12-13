@@ -1,0 +1,112 @@
+#+title: C1528 · Eight panels, one integer table · 13 December 2026
+
+* Problem and claim
+:PROPERTIES:
+:ID: org:01a27023-093c-777d-af2f-ce4c86a96860
+:ADDED: [2026-12-13 Sun 09:01]
+:END:
+
+Terra's proposed refactor for [[file:../C1497/controls.org][the 4,097-query fixture]] uses the
+[[file:../C1497/proof.org][positive Stieltjes representation]] F(g)=∫dμ(x)/(x+g) on x≥0.
+Assume nonzero positive measure and finite replies. For three masses
+(1,2,4), the original argument is s=49−g. All gaps are positive.
+
+The reference construction uses up to 617 distinct values at
+relative precision 2^(−81). Its controls already call for testing
+Chebyshev interpolation. Here is a specific version with 128 calls
+at relative error ≤2^(−32) on snapped inputs, followed by 16
+signed 32-by-32 products accumulated exactly into a signed 64-bit
+sum for each query. This is a sufficient budget, not a timing
+comparison or a proof that the reference needs its entire allowance.
+
+* Uniform error before quantization
+:PROPERTIES:
+:ID: org:01a27023-093c-777d-af2f-ce4b2cdd200a
+:ADDED: [2026-12-13 Sun 09:01]
+:END:
+
+Partition [2^(−12),16] into eight panels [b,4b] in geometric order.
+Put y=(2g/b−5)/3. Use the 16 roots of T₁₆ on [−1,1].
+For a kernel 1/(x+g), write P for its interpolation polynomial.
+The relative residual 1−(x+g)P(g) is a polynomial of degree at most
+16 vanishing at the nodes and equal to one at −x. Thus it equals
+
+  T₁₆(y) / T₁₆((−2x/b−5)/3).
+
+Its magnitude is at most 1/T₁₆(5/3)=2/(3¹⁶+3^(−16))<2^(−24).
+The same relative bound survives integration by positivity. Only
+finite sums of integrable kernel evaluations are interchanged.
+
+For θ_i=(2i−1)π/32 the exact cardinal weights are
+
+  ℓ_i(y)=[1+2 Σ_{k=1}^{15} cos(kθ_i) T_k(y)]/16.
+
+Discrete cosine orthogonality gives Σ ℓ_i²=(1+2 Σ T_k(y)²)/16
+with the latter sum from 1 to 15. Hence Σ|ℓ_i|≤√31<6 and each
+|ℓ_i|≤31/16. Within a panel all exact values differ by a factor
+at most four by direct kernel comparison.
+
+Keep these weights for the ideal roots. Evaluate F at dyadic gaps
+within relative 2^(−32) of the ideal gaps, to relative error
+2^(−32). The kernel ratio lies between 1/(1+2^(−32)) and
+1/(1−2^(−32)). Thus each supplied value differs from its ideal
+one by relative error at most η=2^(−30). This costs at most 24η
+relative error in a query. Use certified intervals to construct
+roots and weights. Refine or decline if a bound cannot be certified.
+
+* Range and final enclosure
+:PROPERTIES:
+:ID: org:01a27023-093c-777d-af2f-ce4a468e27f1
+:ADDED: [2026-12-13 Sun 09:01]
+:END:
+
+Scale each panel by a power of two so its largest supplied value
+lies in [1/2,1]. Then each scaled true target is at least
+1/[8(1+η)]. Round supplied scaled values and cardinal weights to
+multiples of 2^(−30) within q=2^(−31). Certified absolute error
+suffices even if a tie requires algebraic treatment. Both integer
+lists fit signed 32 bits. The sum of absolute integer products
+is at most (6+16q) 2^60, strictly below 2^63. This also controls
+partial sums in any order. Weight and node rounding together cost
+at most (16+6+16q)q in scaled absolute error. Relative cost is
+below 2^(−23). Therefore
+
+  2^(−24) + 24·2^(−30) + 2^(−23) < ε = 2^(−22).
+
+Undo the power of two and the common factor 2^60 exactly. For
+the resulting v use [v/(1+ε),v/(1−ε)]. Its width relative to its
+lower endpoint is 2ε/(1−ε)<2^(−20). Preserve outward rounding on
+display. The preconditions include validated node solves. This
+argument does not turn an uncontrolled quadrature into one.
+
+* Where the hardware helps
+:PROPERTIES:
+:ID: org:01a27023-093c-777d-af2f-ce49c5c4cd3c
+:ADDED: [2026-12-13 Sun 09:01]
+:END:
+
+Each panel has the same 512 normalized query positions from two
+octaves of 256 gaps, plus the final endpoint on the last panel.
+One 512×16 table occupies 32 KiB in 32-bit entries. Supply one
+extra row for the endpoint. Transpose the 8×16 node array so a
+single coefficient multiplies the corresponding node in all eight
+panels. Keep eight independent sums. This removes horizontal
+reductions and gathers from the inner product. A second schedule
+packs neighboring queries in lanes for uneven batches.
+
+On AVX-512F the signed widening multiply takes the even 32-bit
+positions into eight 64-bit results. Lay out the eight values in
+the low halves of eight 64-bit lanes and broadcast each coefficient.
+Accumulate at width 64. Do not use a saturating dot product.
+Compare a portable integer loop, AVX2, AVX-512 and a verified
+floating-point Clenshaw implementation. Count table generation,
+interval refinements, scaling, the 128 solves and final enclosure
+conversion. Report cold and amortized times separately at 1, 257
+and 4,097 queries. Also compare shared-grid validated quadrature
+and a single anchor with all moment costs included. If the node
+solves dominate, optimize their count and batch structure first.
+
+The same polynomial bound applies to positive trace and quadratic
+resolvents in [[file:../C1521/bayes.org::*3 · A scalar service for a Gaussian noise parameter][C1521]]. A different tolerance needs its own budget.
+A continuum integral of a polynomial uses integrated coefficients,
+not the finite query table. Log evidence still needs an anchor.
