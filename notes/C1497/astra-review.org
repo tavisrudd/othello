@@ -1,0 +1,210 @@
+#+title: C1497 · Astra independent mathematical referee report
+#+date: 2026-12-13
+
+I read [[file:proof.org][proof.org]] at 95df68859 and [[file:controls.org][controls.org]] at b9058c9d8
+in full, forming the recommendation before consulting the scope and
+gate. Line references below use those versions.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e90-c0f5-75d3-bb8a-ce825b0ee33a
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+I infer an audience of numerical analysts and approximation theorists
+asking what a certified below-threshold value costs, and what can be
+reused at the same masses. The note answers three different questions.
+
+1. From fixed exact Stieltjes data, a rational residual with alternating
+   signs gives the sharp relative recovery error. A stable enough panel
+   construction matches the resulting scalar count in order of magnitude.
+2. From an explicit positive rational mass list, one can enclose a
+   single value in polynomial bit cost, even for variable dimension.
+   The key step for negative momentum squared is rotating just one
+   complex integral before taking its imaginary part.
+3. Given the published order and module results of sunset-order,
+   closed scalarization costs polynomially many bit operations in the
+   grouped dimension and input size. That dimension can be exponential.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26e90-c0f5-75d3-bb8a-ce81d239f9a7
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+The most compelling result for computation is the second. It replaces
+a potentially expensive oscillatory integral by a fixed-strip problem
+and accounts for special-function evaluation. The first is attractive
+as a separate information theorem. Its indistinguishable witnesses
+are arbitrary positive measures. No such obstruction follows for a
+known mass list, adaptively selected data or a different oracle. The
+third result explains which resources constructing an operator could
+consume. It supplies neither a complexity lower bound nor the missing
+uncut data. I did no priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26e90-c0f5-75d3-bb8a-ce8078bb0989
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+- Lines 13–37. The zero coordinate supplies the exponential lower
+  bound on S in both directions. The substitution gives denominator
+  g+(8−g)u² and numerator 4 on the half interval. At g=9 the inverse
+  hyperbolic tangent is log(2)/2, at 8 the integrand is constant,
+  and at 4 the angle is π/4. Differentiation of the small-gap
+  expression gives gI'/I tending to 1/2. The uniform perturbation
+  estimate follows from sup S/(S−s) ≤ max(1,a/g). Its strict
+  η<1 condition protects the perturbed threshold as well.
+- Lines 45–93. The even rational symmetrization has denominator D
+  up to a constant. The decreasing phase spans m half-turns including
+  both endpoints. Cancellation at −g gives a proper partial fraction
+  expansion with exactly the allowed upper multiplicities. At the
+  truncated sites, D times each supplied kernel has degree at most
+  m−1. The two positive parts therefore agree on every datum, and
+  their common minimax answer for target values U,V is 2UV/(U+V).
+  Only the last signed residual changes with T, so the normalized
+  weighted average converges even if the weights vary. Sampled gaps
+  and repeated knots cause no exception. Taking both suprema in
+  either order is legitimate for the assembled rule. Equal log
+  endpoint distances yield the single-anchor optimum.
+- Lines 101–130. The log potential has finite whole-line integral
+  including at a sample. This gives necessity for every fixed design.
+  Sufficiency concerns existence of a design. Each panel residual
+  factor is at most 1/2. The weight sum is at most 2^k k^k/k!,
+  hence noise contributes ≤ ε/2 after the 3/2 value comparison.
+  Exact rational panel arithmetic has polynomial length for rational
+  targets, since products involve only polynomially many rational
+  differences. No stability claim for optimal partial fractions is
+  needed.
+- Lines 138–200. Normalization preserves polynomial length including
+  the gap. The enlarged width divided by the true value is bounded
+  by 2^(1−4B)(e²+2^B), sufficient after rescaling. The Jacobian r/2
+  times 2^n gives precisely the stated radial constant. Near zero the
+  logarithmic powers are integrable with r dr, and compact substrips
+  have strictly positive net decay at infinity. On the shifted ray
+  at z=−ipr the sinh integral is real. On the rotating arc its
+  modulus is bounded by integrating exp(−pr sinh(u)/√2). The segment
+  has modulus at most π/2. These estimates justify both boundary
+  passage and rotation, including the phase ω² and the sign.
+- Lines 208–232. Each Fourier mode has the shifted L¹ bound
+  2^(H+1) exp(−2πη|k|/h). The two tails use h/(1−exp(−h))≤2.
+  Both proposed cutoffs suffice. On the rotated strip the worst
+  cosine exceeds 1/2. On the positive branch 1−p≥2^(−B−1).
+  For t≤0 the factorial absorption costs O(B log B) bits and the
+  angular factor is bounded by e. For t≥0 at most B+1 Gaussian
+  constants cost (B+1)(B+2) bits, and absorbing e^(3t) costs
+  3(B+2)+log₂6 more. The stated H covers both and the prefactors.
+- Lines 240–303. The angular substitution produces sech u exactly.
+  In the scaled K integral use cos(Im u/b)≥1−1/(128b²) with
+  cosh(v/b)≥1+v²/(2b²). For y<1 set z=y exp(|v|/√2)/4.
+  Then exp(|v|)≤(4z/y)², giving the claimed constant since 32e<100.
+  For the complex integral cos(1/8)−sin(1/8)>1/√2 gives the needed
+  real part. Thus H' covers every inner tail. The outer factors,
+  counts and product errors fit L and q' with room to spare.
+  Huge final exponentials can be discarded by the one-sided test.
+  Otherwise their sector and a unit-width enclosure bound both
+  components by O(l+1). Rounding before Taylor expansion, rational
+  series of polynomial length, and guard bits for the polynomial
+  number of terms suffice. This argument charges cancellation in
+  absolute bits and uses the global lower bound only at the end.
+- Lines 311–384. I checked the stated imports against sunset-order,
+  especially the two order theorems, eq:pres, eq:phi and the second
+  Laplace application. I take those results as given. With residue
+  −K the h=0 relation gives the negative output sign and positive
+  connection. The derivative recursion and degree increments follow
+  directly. Projection onto a nonzero d-minor is injective on the
+  row span, so the relation extends across all columns. Clearing
+  inputs by common denominators bounds recurrence height growth
+  additively in bits. Evaluating polynomial rows even at singular
+  values of the original rational system is legitimate. The minor
+  degree bound guarantees a usable pivot among the stated integers.
+  The central convolution contains all k+1 binomial terms in both
+  positions when n≥2k+1. The parameter bound follows also for
+  repeated exceptions.
+
+* Controls and evidence
+:PROPERTIES:
+:ID: org:01a26e90-c0f5-75d3-bb8a-ce7ffcf1d708
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+1. The elementary controls cover both real branches, the removable
+   transition, two small gaps and s=−16 (g=25). Scaling preserves
+   the integration variables and divides the answer by four.
+   Declining on an uncertain threshold crossing is appropriate.
+2. Sixteen half-open dyadic groups of 256 and one endpoint give
+   4097 distinct requests. The ratio is 2^16. The proposed 28 panels
+   work, with 1+28·22=617 distinct nodes. P=81 already suffices for
+   the requested node error since 3·6^22 < 2^59. The returned lower
+   endpoint is positive and the stated width ratio is exact.
+3. The comparison correctly charges preprocessing, moment formation
+   and query costs and includes shared-grid and Chebyshev controls.
+   Overlap alone cannot validate either implementation. The proposed
+   stop criteria cover disagreement, budget failure and weak demand.
+   Before a timing study specify which 1 and 257 targets are used
+   and how declines count. An evenly spaced subset in request index
+   would keep the full range at 257.
+4. I matched all listed SHA-256 digests. I inspected the supplied
+   driver, series and strip test selectively and the final log entry.
+   The order 65536−24310=41226, threshold 136², step, count and
+   reported width agree. The negative-s strip test uses cos(a)−p sin(a)
+   and the K series indeed subtracts large quantities. No archive
+   code was executed. I did not validate any run or library semantics.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e90-c0f5-75d3-bb8a-ce7e4878fa2b
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+The two-mass example fixes the normalization early. The change from
+data recovery to actual mass inputs deserves a visible break, which
+the note supplies. For a wider readership I would put the bit theorem
+first and give the operator construction its own appendix.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26e90-c0f5-75d3-bb8a-ce7da55ab34d
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+None requiring mathematical revision within the stated scope. A
+practical speed claim would require independent evidence under the
+proposed controls. A sharp complexity claim for known masses would
+require a new lower bound in a specified information model.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26e90-c0f5-75d3-bb8a-ce7c2ac89735
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+- At line 170 pair θ with π−θ before expanding the cosine integral,
+  so positivity of the even series is explicit.
+- At line 101 say the count is minimized over designs fixed before
+  seeing the measure. Poorly located designs need not suffice.
+- At controls line 30 give P=81 as a concrete bridge between bounds.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e90-c0f5-75d3-bb8a-ce7be2c2d3d6
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+Accept the private mathematical record with optional clarifications.
+The proof gives a complete analytic upper bound and a sharp theorem
+in its stated oracle model. I would reserve a publication decision
+until the intended contribution and comparison literature are fixed.
+
+* Subsequent calibration
+:PROPERTIES:
+:ID: org:01a26e90-c0f5-75d3-bb8a-ce7a2039c446
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+After this verdict I checked C1497 and the sunset-order entry of
+C1480. The normalization, relative sensitivity, separate costs and
+reported-run boundaries answer the mathematical review request. The
+synthetic example is suitable for testing interest. Author approval,
+a publication charter and any implementation remain separate decisions.
