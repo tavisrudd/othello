@@ -1,0 +1,151 @@
+#+title: C1494 · Independent checks for compression and derivative degree
+#+date: 2026-12-13
+
+Private mathematical controls. [[file:compression.org][C1–C5]] and [[file:degree.org][A–F]] at 4c8da2c29.
+No new runs. Treat the following as separate experiments.
+
+* G · Unbounded separation on the same two rows
+:PROPERTIES:
+:ID: org:01a26e71-c0e9-7125-8d91-d4952573eddf
+:ADDED: [2026-12-13 Sun 01:07]
+:END:
+This supplements the algebra proof. Use two full rows 0,...,d and
+b,...,b+d for irrational 0<b<1, d≥1. Denote row polynomials by P,Q.
+Compare the degree of the tied derivative projection in C with that of
+the projection by (1,i,j) on positions i and row numbers j=0,1.
+The latter is the toric likelihood projection. See the separate source
+record in [[file:brief.org][the proposed brief]] for the scroll result. A direct verification
+for these examples avoids relying on a convention for the variables.
+
+In the latter projection a generic target fixes the second row share
+u=wQ/(P+wQ). Its other coordinate is
+\[
+ (1-u)\theta P/P+u\theta Q/Q .
+\]
+As a rational function of z it has exactly one simple pole per distinct
+root of PQ and none at infinity. Indeed the logarithmic residues before
+multiplying by z are the multiplicities weighted by 1−u and u, nonzero
+for generic u. The roots are nonzero, and w is recovered from u and z.
+Thus its degree is the number of distinct roots of PQ.
+
+1. Order the 2d+2 logits aᵢ increasingly and use positive masses
+   1/|∏_{j≠i}(aᵢ−aⱼ)|. Their alternating signs before taking absolute
+   values are constant on each row and opposite between rows. Comparing
+   leading coefficients in Lagrange interpolation gives identical raw
+   row moments of orders 0 through 2d and a difference of magnitude
+   one at 2d+1. In the notation of D, at z=1 the row functions P and
+   z^b Q therefore have vanishing sequence (0,2d+1). This uses
+   θ^k at 1, equivalent by triangularity to ordinary derivatives.
+   The determinant W=P(θ+b)Q−QθP has a zero of order exactly 2d
+   there and degree exactly 2d by C. No other zero is possible.
+   Common roots of P,Q or a repeated root of either would force W=0,
+   and neither polynomial vanishes at 1. Hence the likelihood degree
+   is 2d. C–D give derivative degree 2d−(2d−1)=1.
+2. Take P=Q=1+z+...+z^d. Their d roots are simple since they are the
+   nonidentity (d+1)-st roots of unity. Now W=bP². At each root the
+   vanishing sequence is (1,2) because z^b has nonzero derivative.
+   D gives zero defect everywhere. Derivative degree is 2d and
+   likelihood degree d.
+
+Thus the differences are unbounded in both directions at strictly positive
+masses. The tied differential order is always two. In the second example
+the ratio is two, so an assertion about unbounded ratios both ways would
+overstate this calculation.
+
+* Opus · a forward attention check
+:PROPERTIES:
+:ID: org:01a26e71-c0e9-7125-8d91-d49439ddb3d8
+:ADDED: [2026-12-13 Sun 01:07]
+:END:
+For [[file:~/src/ergodis-private/notes/C1680/index.org][Ergodis C1680]] keep the supplied 72-token scalar-key control.
+Its script uses keys i/71−1/2, i=0,...,71, center zero, uniform masses,
+two coordinates in [−1,1] sampled in sevenths with seed 887, and p=5.
+C1 gives 18 features. On |u|≤1, B=1/2, D≤2√2. If those moments match
+exactly, C4 gives
+\[
+ \|A-\widetilde A\|\le\frac{2\sqrt2\,e}{32\cdot64\cdot720}
+ <\frac1{180000}.
+\]
+The strict bound uses √2<10/7 and e<11/4 from its factorial series.
+With D bounded by twice the same V, this is a factor 64 improvement
+in the sufficient bound over the packet's Taylor expression. It needs
+no change to the retained tokens. This is a comparison of formulas,
+independent of any reported grid maximum.
+
+- First check the two-key p=0 control in C5 with τ=1/4. At B=log 2,
+  the exact gap is (3/4)(3/5)=9/20. Keep both value labels at each
+  projected key in the input and only the reverse labels in the subset.
+- For the supplied case check each of the 18 feature coordinates exactly
+  and report actual support. Distinguish that arithmetic from floating
+  evaluation. Test an intentionally rounded subset via C4, stating
+  denominator and vector numerator residuals separately. Include inputs
+  just inside and outside the certified ball and out-of-plane deviations
+  with a provable logit range. Record refusals separately from errors.
+- Compare full attention as reference, unweighted selection, positive
+  reweighting and C1647 on matched head inputs. Equalize stored bytes
+  including weights, projection, center and fallback. Use independently
+  held-out queries. Separate construction, update, evaluation, peak
+  memory and end-to-end latency. For p=5 and dᵥ=2, h=2 already gives
+  63 nominal features and h=3 gives 168. C1680's feature-count and
+  elimination-cost stops apply. No trained-head, speed or model-quality
+  conclusion follows. Architecture and code remain with Opus.
+
+* Private visual arguments
+:PROPERTIES:
+:ID: org:01a26e71-c0e9-7125-8d91-d493c04b519e
+:ADDED: [2026-12-13 Sun 01:07]
+:END:
+Separate provisional plans. The same colors must retain their meaning
+within each guide. Follow [[file:../visual-proof-design.md][White Atlas]], A4 landscape, STIX Two and
+IBM Plex Mono, with shape and line pattern redundant in grayscale.
+Use fixed axes across comparisons and a right-edge evidence label on
+each panel. No approved manuscript, baseline PDF or public destination
+for either proposal. Before drawing, pin the approved source, abstract,
+opening and landing page. Later check each plate in color and grayscale,
+links, metadata, numbering, generated images and the README accordion
+with mathematical alt text. No visual release is proposed here.
+
+** Positive matching · which two caches can look the same?
+:PROPERTIES:
+:ID: org:01a26e71-c0e9-7125-8d91-d4921825ea4a
+:ADDED: [2026-12-13 Sun 01:07]
+:END:
+Cover, exact example C5. Four tokens at two locations, paired by label.
+1. C1, local argument. Show a dependence among weighted columns and slide
+   the weights to the first zero. Compare all feature totals. The new
+   support answers the same polynomial tests. What about exponentials?
+2. C2, visual proof of the odds step. Display two equal unit bars with
+   a marked common share m after P tilting. Stretch the marked and
+   unmarked pieces in opposite directions by κ and renormalize.
+   The displayed product y+1/y≥2 forces the widest gap at m=1/2.
+3. C3 and C5, exact example then local argument. Place the two endpoint
+   labels in reverse order at ±log 2. Match the two center means and
+   calculate 9/20 for the mixture. Show the signed moment cancellations
+   used for higher degrees. Identify the supporting-hyperplane argument
+   as imported from C3.
+4. C4 and Opus, local argument. Compare the two degree-five node
+   products at fixed B=1/2 and mark the extra diameter improvement.
+   Label the certified query interval and a normal deviation. Finish
+   with the feature count 18, 63, 168 as dimension increases.
+
+** Derivative degree · the same rows with two projections
+:PROPERTIES:
+:ID: org:01a26e71-c0e9-7125-8d91-d491b4a269d3
+:ADDED: [2026-12-13 Sun 01:07]
+:END:
+Cover, exact example G with d=2 and b=√2/2, two interleaved triples.
+1. A, local argument. Cancel a common factor in the four-token example.
+   Color the vanished direction. Contrast the tied Vandermonde ratios
+   with this untied output. What information survives in a lower jet?
+2. B–C, local argument. Fix z and show the two column vectors and their
+   projective span. Let the reader expand the determinant in the target
+   coordinates and remove their common polynomial factor. Mark the
+   irreducibility argument as imported from C.
+3. D, local argument. Align derivative rows 0,1,2 against vanishing
+   orders (0,5). The least cost comes from rows 0,2, losing three powers.
+   Use (1,2) as a zero-loss control. Show how multiplicity changes degree.
+4. G, exact example. Alternate signs along the cover triples and match
+   moments through four. The degree-four determinant has all four
+   roots at one, counted with multiplicity. Compare degrees 1 and 4
+   against 4 and 2 after equalizing masses. The differential order stays
+   two and neither degree supplies a cache-size guarantee.
