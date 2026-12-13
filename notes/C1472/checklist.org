@@ -3,7 +3,7 @@
 
 Copied from notes/editorial/checklist.md at =f9151132f=. Completed
 entries refer to the pinned private revisions below. Open boxes identify
-later gates. Draft approved. No release decision.
+later gates. Local release approved. Public deposit remains with Tavis.
 
 * Before drafting or substantial revision
 :PROPERTIES:
@@ -63,7 +63,7 @@ later gates. Draft approved. No release decision.
 - [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
 
@@ -84,5 +84,5 @@ support reader choices, with incomplete coverage of later editions.
 for the independent literary read. See [[file:2026-12-12-draft.org][revision ledger]] for the
 rendered version, growth and review record. Items 8–10, 12 and 13
 completed at =fd8f606d4=. Item 11 completed with the visual
-companion. Item 14 remains open because this is private preparation.
+companion. Item 14 completed for the verified local export at =4e5756c=.
 The owning card records this disposition.

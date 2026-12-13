@@ -147,3 +147,19 @@ rendering awaits publication. Plan and audit found 19 public files,
 zero private references. The allowlist comprises the two manuscript
 sources, PDF, guide source, PDF, six PNGs, build script, Makefile,
 two flake files, ignore file, license, README and Zenodo metadata.
+
+Local mirror =~/src/math-papers/projective-nine-signs= on branch main.
+Lightweight tag =v0.1.0= resolves to =4e5756c4fbc310d9516277860b8490b4a0b6c19a=.
+The exporter added the manifest and provenance to the 19 files.
+Verification before and after the clean mirror build returned
+=fb069f08226e6cdfd76538269431cf87fe7a7be9ad1d723d5992edcefed4c783=.
+Both PDFs match the authority byte for byte. The mirror is clean.
+SSH-form origin configured locally. No push, release or deposit.
+
+Portfolio authority =c2ab0884d= and =6edb63c26=, mirror =cacadee=.
+Both editions of the atlas now include site 53 in Arithmetic Geometry.
+Checked location, title, GitHub landing page links and widened the
+region tabs after inspecting the first rendering. Atlas rebuild and
+catalogue checks passed, 53 manuscripts in 49 repositories and seven
+areas. All 15 changed summary files match. Publish the paper before
+the updated summary. Record concept and first-deposit DOIs later.

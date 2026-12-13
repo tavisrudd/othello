@@ -67,3 +67,7 @@ C1472 bounded-prime test and the joint density prediction.
 [[file:2026-12-12-ergodis.org][Ergodis review and tests]] · C1472 full-image argument, grouped prime
 selection, certificate size, tensor costs and proof search. Private
 recommendations only. Both reports await parent review.
+
+[[file:full-image-check.org][Independent full-image test]] at =73e8b3283= confirms the reduction
+under full projective image and gives a counterexample to removing
+that condition. Keep this extension separate from C1472 v0.1.0.
