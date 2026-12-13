@@ -128,3 +128,59 @@ verification, memory and denominator lengths. Check the output law,
 worst overlap and the path giving the same radius. Refuse the scan
 if a column's superlevel indices have a gap. This is a proposed
 benchmark for [[file:~/src/ergodis-private/notes/C1682/index.org][Ergodis C1682]], with no implementation or timing claim.
+
+* Continuous control · no parameter mesh
+:PROPERTIES:
+:ID: org:01a26e95-484a-7664-a6a9-cd78b6fb5b9e
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+The [[file:2026-12-13-binomial.org][finite polynomial construction]] now supplies a separate continuous
+answer. Use the original three-pulse case with $[a,b]=[0,1]$.
+The partition into counts $0$, $1,2$ and $3$ gives the matching
+lower bound $R=7/12$. With $F_v$ the binomial cumulative probabilities,
+the prefix values $A_0,\ldots,A_3$ are
+\[
+ 5/12,\quad5/12,\quad7/12,\quad1 .
+\]
+Indeed the best singleton interior probability is $4/9<R$, so
+the first two counts together beat splitting them. For the first
+three counts use the left end and the middle pair. For all four
+use the lower-bound partition. A higher total would contradict
+the verified radius.
+
+On $0\le v\le1$ the only competitive curves are
+\[
+ 0,\qquad 5/12-(1-v)^3,\qquad v^3-5/12 .
+\]
+The second prefix is dominated by the first, and the full prefix
+gives zero. The third curve becomes eligible at $2/3$ and is then
+negative. The first purchase starts at $v=1-(5/12)^{1/3}$ in
+column zero. The next switch is at $h=(3+\sqrt7)/6$, from
+$3h(1-h)=1/6$. Counts one and two now enter together. During
+the artificial extension only column three can contribute.
+It enters when its remaining height is $5/12$. Thus the output is
+\[
+ (5/12,\ (1-h)/6,\ h/6,\ 5/12).
+\]
+The direction of the scan biases the middle split. Reflecting the
+output gives another optimum. Averaging them gives the symmetric
+rule shown first. Keep the parameter slider distinct from the
+algorithm's exit coordinate v. The virtual extension contains no
+additional observations.
+
+** An adversary between the three test rows
+:PROPERTIES:
+:ID: org:01a26e95-484a-7664-a6a9-cd77cf2344b6
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+Switch from counts to all eight ordered sign patterns. The [[file:2026-12-13-patterns.org][exact cap]]
+allows putting $1/12$ each on a complementary nonconstant pair and
+zero on the other four interior patterns. This uses four patterns
+in total while preserving fair individual signs. Move $1/24$ from
+the one-positive member to the two-positive member. The new rule
+passes the three tests at $0,1/2,1$. Offer a fourth button at
+$p=(4-\sqrt7)/3$. The excess over $7/12$ is exactly $1/8-c$,
+since the smaller assigned mass $1/24$ fits inside its true probability.
+This is a deliberate failing control for testing the whole family.
