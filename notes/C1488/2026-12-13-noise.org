@@ -15,7 +15,7 @@ claim. All comparisons are analytic.
 
 A probability law μ on [0,1] describes the power h of a frequency
 $\sqrt h$. Predict $A_\mu(t)=\int\cos(t\sqrt h)\,d\mu(h)$ on $|t|\le T$,
-using its first K raw moments starting with the known mass one.
+using K raw moments starting with the known mass one, K an integer ≥1.
 At degree j=1 through K−1 an adversary may change the observation by
 at most $\delta_j\ge0$. The radius R is the infimum over all estimators
 of the worst absolute error over laws, compatible observations and
@@ -52,7 +52,7 @@ three regimes.
    normalized by $2^{2K-1}$, give laws at
    $h_l=((l-K)\pi/T)^2$ for $0\le l\le2K$. Their moment differences
    vanish by the finite difference identity through degree $2K-1$
-   in l, and their responses are opposite.
+   in l. Even indices give $(-1)^K$ and odd indices its negative.
 3. For $1\le J<K$, choose J distinct positive degrees from
    $1,\ldots,K-1$. Call their set I. Interpolate $(-1)^j$ at $x_j$
    with $P_I=1+\sum_{i\in I} c_i h^i$. Then
@@ -92,8 +92,8 @@ is unique. A homogeneous solution would have zero constant term
 and J distinct positive roots with at most J remaining terms.
 
 Fix the signs of the nonzero coefficients of a feasible polynomial
-of cost less than one. Freeze all zero coefficients, including none
-of the constant term since $p(0)\ge1$. Let m count the current
+of cost less than one. Freeze all zero coefficients.
+The constant term is positive since $p(0)\ge1$. Let m count the current
 nonconstant terms. If fewer than m+1 independent site equalities
 are tight, move in a nonzero coefficient direction preserving those
 equalities. The cost is linear while signs are fixed. Choose a
@@ -103,7 +103,9 @@ nonnegative. With constant cost choose the sign that drives a changing
 coefficient to zero, or the constant to its lower bound. At the first
 boundary either a term disappears or another independent site equality
 is imposed. Once imposed, all equalities remain imposed, and lost terms
-stay absent. Thus the procedure terminates. Since $m\ge J$ and there
+stay absent. Count tight sites plus lost terms. This integer grows
+strictly at each step and is bounded by J+1 plus K−1, even if deleting
+a column reduces the rank of old equalities. Thus the procedure stops. Since $m\ge J$ and there
 are only J+1 site constraints, termination requires m=J and equality
 at every site. This proves the test including zero tolerances.
 
@@ -151,9 +153,9 @@ One law gives masses 27/32 and 5/32 at 0 and 1. The other puts
 everything at 1/4. Their first and second moments are respectively
 $(5/32,5/32)$ and $(8/32,2/32)$. The common measurement
 $(13/64,7/64)$ has errors exactly 3/64 in both coordinates.
-The predictions are +1 and −1. Even the first two noisy measurements
-happen to be moments of a genuine law. Indeed $m_1^2\le m_2\le m_1$
-allows a mixture of 0 and $m_2/m_1$ with upper mass $m_1^2/m_2$.
+The predictions are +1 and −1. Every midpoint used in this proof is itself
+the full observed prefix of a genuine law, the equal mixture of the two
+laws. Requiring reported data to be realizable does not remove this pair.
 
 At the same time with K≥3, the exact common threshold is
 \[
@@ -233,5 +235,16 @@ particular numerical method. The two adverse laws need not correspond
 to walks with specified numbers of steps, Gaussian samples or known
 parametric spectra. No claim on the optimal sample size in such a
 subclass follows. A prefix containing m_0 through m_{K-1} has only
-K−1 noisy entries. The endpoint argument requires coordinatewise raw
-power errors. A change of basis also changes the error set.
+K−1 noisy entries. For the endpoint argument the allowed set of moment
+differences must admit the contraction $d_i\mapsto s^i d_i$ for
+$0\le s\le1$, or one needs a separate argument. Raw boxes and
+Euclidean balls admit it. An invertible basis change with the entire
+error set transported preserves the experiment.
+
+Here is a failure when we instead prescribe a new box in a different
+basis, suggested by the independent reader. Measure h within 1/2 and
+$h^2-h$ exactly. At $\pi$ the point masses at 0 and 1 have compatible
+data and opposite responses. At $T=\sqrt 2\pi$ the only candidate
+opposite pair consists of point masses at 0 and 1/2. Their exact
+readings differ by 1/4. Compactness makes the endpoint radius strictly
+less than one while the radius on the interval is one.
