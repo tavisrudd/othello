@@ -1,7 +1,7 @@
 #+title: C1467 — A quarter of the local group, or one rational letter
 #+date: 2026-12-12
 
-Private addendum after the referee report. Independent review pending.
+Private addendum after the referee report. Revised after [[file:rational-line-review.org][independent review]].
 
 * Statement
 :PROPERTIES:
@@ -25,7 +25,8 @@ Thus every rational cyclic 9-isogeny in scope supplies the level-three
 four-cycle on its own order-three line. More generally, the only
 obstruction on a specified rational line is a rational point of the
 normalized letters curve above that line. By Chebotarev the last column
-also gives the density of unramified rational primes giving a four-cycle
+also gives the density in the Galois extension cut out by the four letters
+of unramified rational primes giving a four-cycle
 on that line. A different line can still supply the global certificate.
 This says nothing by itself about the other coefficient primes.
 
@@ -39,7 +40,9 @@ The three lifts of L to cyclic order-nine subgroups are the three
 partitions of the four letters into pairs. Each partition sorts the
 letters by which of the two sheets they select on that lift. By the
 orientation rule of Lemma 7.1 in sym5-griffiths-exceptional, any two
-of these binary choices determine the third. Thus the action on lifts
+of these binary choices determine the third. In binary notation the letters are 000, 011, 101 and 110. The six
+sheets correspond to the six two-element subsets of the letters
+(Lemma 6.3(2)–(3) of sym5-griffiths-exceptional). Thus the action on lifts
 is the usual quotient S4 → S3 with kernel the Klein four group V.
 Complex conjugation acts as a transposition on the three lifts.
 Indeed in an eigenbasis with the first vector reducing to L the
@@ -54,7 +57,7 @@ we would have a rational point of Y at the given j, whereas the
 Thus G preserves a partition into two pairs and interchanges the pairs
 transitively. It contains a transposition, which must act within a pair.
 Conjugating by a pair exchange gives the other within-pair
-transposition. These generate the order-four kernel of the action on
+transposition. These generate the order-four kernel (distinct from V) of the action on
 the two pairs, so G is the full order-eight partition stabilizer.
 Of the four exchanges exactly two square to the simultaneous flip,
 hence are four-cycles.
@@ -81,8 +84,12 @@ in scope admitting a rational cyclic 9-isogeny, even where another
 row might have contributed. For the rational 3-isogeny locus the next
 target is the rational letters over rational lines. An exceptional
 image must yield such a letter at every rational line at once.
-This necessary condition need not suffice. No conclusion is drawn
-for curves without a rational line from this test alone.
+With two rational lines this is also sufficient for avoidance.
+Indeed a certifying element has determinant −1 modulo three. It fixes
+both rational lines and is diagonal in their basis, with distinct
+eigenvalues. It fixes no third line. With just one rational line the
+other fixed line of an individual element may be nonrational, and this
+argument gives no converse.
 
 * Mystery ledger
 :PROPERTIES:
@@ -95,5 +102,4 @@ transitive images have respectively two and six four-cycles in groups
 of orders eight and 24. The open issue is the actual rational support
 of the letters curve and the simultaneous constraint over distinct
 rational lines. The new deduction uses the imported oriented action,
-the reviewed point calculation and ordinary Chebotarev. No novelty
-search or independent review of this addendum has been made.
+the reviewed point calculation and ordinary Chebotarev. All referee comments addressed. No novelty search made.
