@@ -91,9 +91,13 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
 4. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. On charter approval align the
    existing guide and manuscript with the revised scope. Carry the
    heavy ending and the equal-mass qualification into every summary.
-5. Next independent proof · [[file:../C1511/index.org][C1511 · radial-moment-inversion]]. Pair the sixth reading with
-   [[file:../C1527/signal.tex][the stability limit]]. Test realistic precision and a bounded noise range.
-6. [[file:../C1525/index.org][C1525 · Fisher sensitivity]]. Compare trace-based convergence
+5. [[file:../C1511/index.org::*Receiver results and review map][C1511 · radial-moment-inversion]]. For the [[file:../C1511/receiver.org][two candidate channels]]
+   one bounded average changes sign. For an arbitrary three-path
+   channel [[file:../C1511/adaptive.org][six readings are necessary and sufficient]] in the declared
+   population model. [[file:../C1511/sampling.org][Sampling cost]] explains why exact identification
+   can still be impractical. Keep the [[file:../C1527/signal.tex][unbounded-noise obstruction]].
+   Expanded charter pending. Opus has the precision controls.
+6. Next independent proof · [[file:../C1525/index.org][C1525 · Fisher sensitivity]]. Compare trace-based convergence
    precedents, direct inversion and [[file:../C1528/hardware.org][batched actions]]. Move up on
    evidence of many independent losses at a fixed fit.
 7. [[file:../C1522/index.org][C1522]] · Check metric entropy for bounded histories before

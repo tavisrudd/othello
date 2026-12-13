@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1511
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 10:46]
   Note: Check sixth-reading precision, bounded noise and transform access.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → WAITING [2026-12-13 Sun 10:55]
+  Note: Private receiver proofs and worked cases reviewed. Expanded radial-moment-inversion charter awaits author decision before manuscript work.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -51,3 +55,74 @@ Open with two fits agreeing through five readings. Distinguish the two example t
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare direct moments and noisy transform access at the same threshold. Count acquisition and numerical precision.
+
+* Receiver results and review map
+:PROPERTIES:
+:ID: org:01a2708b-994d-7370-8701-1728d5b414a5
+:ADDED: [2026-12-13 Sun 10:55]
+:END:
+Private findings for =radial-moment-inversion=, 13 December.
+Keep the original [[file:../C1501/brief.org][proposed charter and editorial checklist]] and
+[[file:../C1501/visual_proof/radial.pdf][interior guide]] at threshold one. For [[file:~/src/ergodis-private/notes/C1694/index.org][Ergodis C1694]] use the
+[[file:../C1501/opus.org][algebraic pair]] at threshold 1/2. The two questions differ.
+Which candidate is present? How many readings identify any
+allowed channel? One sign can decide the first. Six readings
+are needed in the worst case for the second at three paths.
+
+** Evidence and dispositions
+:PROPERTIES:
+:ID: org:01a2708b-994d-7370-8701-1727f8388a95
+:ADDED: [2026-12-13 Sun 10:55]
+:END:
+1. [[file:direct.org][Raw precision]] · Sol at 994a40545. Fresh Astra verified the
+   gap, uncertainty budget and sample bounds by hand. Specified
+   isotropic independent broadening and the fifth-moment check
+   at df9e7e5bb. Keep the different sample criteria explicit.
+2. [[file:receiver.org][Opus controls and sign proof]] · Fresh Astra at 10a3d1cac
+   accepted the sign and caught a sum bound exceeding the claimed
+   Stieltjes upper limit. At 80c8b2ba6 both seventh-order Taylor
+   remainders have the same sign. Their difference costs at most
+   the larger bound. Substitution gives an upper bound below
+   1110 and a lower bound above 600. Clarified sample margin
+   and Laplace notation. No claim of best setting or timing.
+3. [[file:settings.org][Deterministic fixed settings]] · Fresh Astra at 414ba5f57
+   accepted the signed interpolation, contour argument and
+   sharp exponent conditional on [[file:../C1501/upper.org][C1501]]. Clarifications at
+   c8aa6d729. [[file:adaptive.org][Adaptive receivers]] · Fresh Astra at 783edebbb
+   accepted the uniform adversary assuming the [[file:../C1501/lower.org][regular fold]].
+   Tightened padding and separation wording at c8aa6d729.
+   Count exact positive Stieltjes settings or a prefix of moments
+   interleaved with them. No unrestricted measurement lower bound.
+4. [[file:sampling.org][Laguerre statistic and minimax risk]] · Fresh Astra at 31b4a07fb
+   accepted the constants, Gaussian comparison and density argument
+   under the linked hypotheses. Clarified scaling and risk constant
+   at df9e7e5bb. The rate concerns iid powers, with constants
+   depending on the bounded parameter box.
+5. [[file:anchors.org][Terra's comparison]] at 57e5fbf67 · Credit prior generic
+   pointwise and simultaneous sampling results. Distinguish
+   settings shared by all inputs, the deterministic adaptive
+   lower bound and statistical risk. Five partial primary checks
+   do not settle priority, especially for the statistical results.
+
+** Proposed change to the brief
+:PROPERTIES:
+:ID: org:01a2708b-994d-7370-8701-17268f5e1e8d
+:ADDED: [2026-12-13 Sun 10:55]
+:END:
+Keep one paper for planning. Open with two indistinguishable
+five-moment fits and a sixth-reading decision. Use the bounded
+sign to expose how much easier a two-candidate question can be.
+Then ask what the receiver needs without a shortlist. Make the
+sharp count and error exponent central for 2≤n≤7. Follow the
+original sign proof with the uniform transfer and adaptive
+obstruction. End with the sampling price. Keep the algorithm,
+all-size sufficient count and pair arithmetic in supporting
+sections. The higher-size sharp count is still open.
+
+This extends the [[file:../C1501/brief.org][proposal]] to measured data and receiver settings.
+Tavis has not approved the expanded scope. No public draft,
+guide change, implementation or export. The five technical reads
+do not replace independent mathematical and literary reads of
+the future assembled paper. The linked mystery ledgers distinguish
+the settled proof questions from practical settings, priority
+and optimal pair-testing cost.

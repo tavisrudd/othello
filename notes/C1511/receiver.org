@@ -38,7 +38,7 @@ absolute expectations therefore exceed 2·10^(−8).
 For example an absolute radius 10^(−8) suffices to read the sign.
 With independent draws and exact arithmetic N=6·10^16 suffices
 for a wrong-sign probability below .05 by variance ≤1 and
-Chebyshev. This is a conservative sufficient count. The
+Chebyshev at the sign margin 2·10^(−8). This is a conservative sufficient count. The
 [[file:sampling.org][Laguerre statistic]] gives a better explicit count if the
 noise family is specified. For unbounded noise, the sign is
 still exact at population level but the margin can tend to zero.
@@ -67,11 +67,12 @@ power moments and Δ for A minus B. Then
 \]
 Indeed in exponentiating the log series the only lower-order
 difference entering degree seven is the sixth times the first.
-Here |b₇|<.011 by the [[file:../C1501/upper.org::*Eight real directions][coefficient recurrence]], and |ΔP₇|<1
+Here P₇=Σ x_i⁷ and |b₇|<.011 by the [[file:../C1501/upper.org::*Eight real directions][coefficient recurrence]], and |ΔP₇|<1
 by the bounds on b,c. For the eighth use [[file:direct.org::*Scale, tolerance and unknown added noise][the exponential bound]]
 with μ=3.4 and t<.145, so the exponential factor is below 2.1.
 
-In the [[file:../C1527/signal.tex][Gaussian integral]] for R put r=st, h=4.6+2v,
+In the [[file:../C1527/signal.tex][Gaussian integral]] for R put r=s times the Laplace
+variable, h=4.6+2v,
 q=r/(s+hr). After subtracting the two residual Laplace transforms,
 expand through degree seven. The sixth term contributes
 \[
