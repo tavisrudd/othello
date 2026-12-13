@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1473
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested an Astra high review of other papers for results of interest or use to number theorists, following C1472.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26d8e-acb9-762d-a9b4-c2ed441570e4
+:ADDED: [2026-12-12 Sat 20:59]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 21:00]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1473 — Review the published portfolio for applications to number theory
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26d8e-acb9-762d-a9b4-c2ec62202faa
+:ADDED: [2026-12-12 Sat 20:59]
+:END:
+
+Review the published portfolio for applications to number theory
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26d8e-acb9-762d-a9b4-c2eb856181b1
+:ADDED: [2026-12-12 Sat 20:59]
+:END:
+
+Review the public papers across all fields, including the older work.
+Use papers/summary as the inventory and verify promising leads in the
+paper sources. Distinguish pending releases from public deposits.
+[[file:../C1472/index.org][C1472]] is the motivating example and already has its own card.
+Write a private Org report and coverage table under =notes/C1473/= only.
+
+* TODO Review the published portfolio for applications to number theory
+:PROPERTIES:
+:ID: org:01a26d8e-acb9-762d-a9b4-c2eac85fbece
+:ADDED: [2026-12-12 Sat 20:59]
+:END:
+
+Which number-theory questions can these papers answer or advance?
+For each strong lead give the target question, exact source theorem,
+mechanism, new consequence, missing step and smallest decisive test.
+Separate direct applications, plausible extensions and analogies.
+Rank by mathematical payoff, originality risk and cost to verify.
+Include a coverage record, negative findings and one recommended next move.
+Leave manuscripts, mirrors, other cards and sequencing unchanged.
