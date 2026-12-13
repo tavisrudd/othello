@@ -1,0 +1,156 @@
+#+title: Astra referee report on Which lines should we read? · 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ee7-4516-755f-82dd-b63dcf967c42
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+I read the rendered cover and nine plates of =visual_proof/access.pdf=
+at =f2bd41b69= before consulting the mathematical notes. I read this as
+a guide to a proof. The projective line array admits full-message recovery
+with two rounds of randomized probes. Its striking feature is how to
+afford a deterministic rescue when the fast test can be confidently wrong.
+A random basis bounds the expected number of rescues even against a
+fixed adversarial received word.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ee7-4516-755f-82dd-b63c035bbb01
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+At fixed field size the saving is quadratic in the point count versus
+both deterministic adaptive recovery and randomized fixed lists. This
+is a separation in worst-case indexed block probes under a strict
+weighted-distance promise. The success probability is per input. The
+reader should infer neither fast computation from finite search nor
+certification on arbitrary received arrays. I assess exposition and
+internal validity here, without a priority assessment.
+
+* Unaided retelling
+:PROPERTIES:
+:ID: org:01a26ee7-4516-755f-82dd-b63b207099d9
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+1. A point carries a vector modulo itself. One query gives all differences
+   from linearity on a line modulo that line, or an erasure. Quotients count
+   the points U, lines B, and degrees J and t. Linear changes of height
+   are invisible, so a projective frame can be fixed.
+2. In the binary plane changing the ringed point toward c changes two of
+   its three lines. Hide the base and corrupt the circle. The six visible
+   blocks fit the wrong word perfectly. The two other planes see clean data.
+3. The interpolation inputs yield distances q and q+1 for full and
+   exterior plane words. A target discrepancy can disappear in the exterior
+   quotient of at most one plane. The other rows are disjoint after
+   removing the target, so the star costs at least 1+(q−1)+(t−1)q=qt
+   differences. Weighted cost below qt gives a unique feasible target.
+4. A point change has support D=J−1. Restore the deterministic queries on
+   that support to fool the transcript if it touches too little. Alternatively
+   two nearby received arrays demanding opposite answers differ in only
+   one or two random positions. Shared coins require the fixed list to
+   hit one with probability at least a third.
+5. On coordinate triples a solution differs by a linear map. Match the
+   basis, leaving diagonal freedom. Pair overlaps fix diagonal differences,
+   and triangles make them differences of a single global list.
+6. Peel two alternative coordinates from a larger support. Each join
+   gives one projection after changing anchors. Their kernels intersect
+   in the point, so its height is determined. Restore the original frame.
+   Counting message choices against exact-input leaves forces linear cost.
+7. Sample punctured planes independently. Any failure or disagreement
+   triggers rescue. For the same wrong prediction on j distinct planes,
+   the common difference has just one possible exceptional plane. This
+   costs at least qj−1 errors, forcing j at most half the planes.
+8. A bad line contaminates at most one test per other line meeting it.
+   Sum these fractions over all lines. A single random basis places each
+   of the O_q(U) targets uniformly, shrinking the expected sum to a constant.
+9. A wrong consensus needs contamination followed by repeated matches.
+   A rescue just needs contamination as a necessary condition. Bound the
+   first event by a union bound and cap the second count using Markov.
+   The two failure allowances sum to a third. Even aborting trials use
+   O_q(U) queries, since the few permitted stars can be read in parallel.
+
+* Correctness and calibration against the notes
+:PROPERTIES:
+:ID: org:01a26ee7-4516-755f-82dd-b63a2a66eaf6
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+After the retelling I compared =access.org=, the interpolation and
+distance sections of =patch.org= and the confidence and certification
+statements in =confidence.org=. The plate arguments agree with the
+first-order, fixed-confidence specialization. In particular the rows
+on plate 3 give 1+1+2+2=6 including L. The three distinct planes at q=3
+on plate 7 illustrate a necessary cost, not the existence of such a
+corruption within every radius. On plate 8 the grid has 24 solid dots
+out of 35. On plate 9 the sum over targets must come before taking
+the basis average. That order is correct. There is no need for
+independent target locations or a union bound over possible wrong blocks.
+
+The two-round claim uses a single digit. The multi-digit result uses a
+common sample across stages, with at most one further round per recovered
+digit. The guide gives no argument for this extension. It also leaves out
+the sharp dependence on failure probability and the lower bound for
+certification. The last sentence about certification is appropriately
+limited. Finite search is enough for the probe bound claimed here.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ee7-4516-755f-82dd-b639df340c25
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+The cover asks for three lines. The reader can find them, then watch
+the same circle cause the error on plate 2 and the costly second round
+on plate 7. That delayed reuse explains why the rescue must exist.
+The paired transcripts on plate 4 and the two probability columns on
+plate 9 are especially effective. The diagrams and formulas were legible
+in the rendered colour PDF. I did not perform a build or release audit.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ee7-4516-755f-82dd-b6382bf7a8e5
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+No blocking error in the first-order argument. Two points matter for
+interpreting the result.
+
+1. Name the first-order case and the 2/3 guarantee on the cover or at
+   the first statement of the model. The full title also covers higher
+   precision in =access.org=. Readers should know where the two-round
+   proof ends. A scope sentence suffices. No extra plate is needed.
+2. Plate 5 needs the kernel assertion in the proof of the second
+   interpolation fact in =patch.org=, under “Two interpolation facts”.
+   Uniqueness of an extended block word alone on plate 3 would not
+   imply that all height differences come from linear maps. Plate 5
+   states the right input and credits the lemma. Give that precise
+   locator and identify this as the stronger conclusion about heights.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ee7-4516-755f-82dd-b63740fed617
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+- Plate 4 right relies on drawing the incident pair uniformly as in the
+  left panel. Repeat that draw before ordering its support. Random order
+  alone would distribute differences only on a fixed support.
+- Plate 3 left could put “determine the word” directly in the caption
+  for the two interpolation patterns. The calculation then follows
+  without having to supply the meaning of “uses”.
+- Plate 9 could specify that a trial with inconsistent reconstruction
+  fails. This affects only trials already charged for an incorrect target.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ee7-4516-755f-82dd-b63610ba13c5
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+Accept as a private visual guide after minor revisions. Its principal
+achievement is making the distinction between an exact fit and a
+trustworthy prediction visible. The probability calculation then answers
+the opening question at the claimed scale. The suggestions above clarify
+scope and imported results without changing the proof or its sequence.
