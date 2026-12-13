@@ -1,0 +1,149 @@
+#+title: C1492 · An explicit center for a continuous interval of translates
+#+date: 2026-12-13
+
+* From the radius to a density
+:PROPERTIES:
+:ID: org:01a26e90-2982-74ec-950d-186dd3f38bd5
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+Let g be a strictly positive even probability density on the real
+line, continuously differentiable with $g'(r)<0$ for $r>0$. Write
+$P_t(dx)=g(x-t)\,dx$ and fix $0\le t\le T$ with $T>0$. Among all
+probability laws Q, minimize $\sup_t {\rm TV}(P_t,Q)$, using half
+the absolute variation of the difference. Put
+\[
+ d(h)=2\int_0^{h/2}g(r)\,dr,\qquad
+ R=\max_{k\ge1}\frac{k}{k+1}d(T/k).
+\]
+Then R is the exact minimum. The construction below gives a density
+attaining it. For standard normal g and $T=2z$ this realizes the
+[[file:2026-12-13-radius.org][critical-window formula]] in the limiting location family. The density
+itself does not supply a finite-sample reconstruction of the detector.
+
+For $0\le s\le T$ define the budget
+\[
+ L(s)=1-R+\max\bigl(0,\ \max_{j\ge1}j[d(s/j)-R]\bigr).
+\]
+For an exit position $v\ge0$ define
+\[
+ E(v)=\max\bigl(0,\ \max_{0\le s\le\min(v,T)}
+                    \{L(s)-1+d(v-s)\}\bigr).
+\]
+When $E(v)>0$, let $\sigma(v)$ be the largest maximizing s.
+Otherwise set $\sigma(v)=-\infty$. For negative v use $E(v)=0$
+and the same sentinel. Our center is
+\[
+ q(x)=\int_0^\infty
+ {\bf1}\{x-r\le\sigma(x+r)\}\,[-g'(r)]\,dr.                 \tag{1}
+\]
+Equivalently take the infimum radius satisfying the inequality and
+evaluate g there. This last instruction uses monotonicity proved below.
+
+* Why those budgets arise
+:PROPERTIES:
+:ID: org:01a26e90-2982-74ec-950d-186ccc500200
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+The overlap of $P_s$ and $P_t$ is $1-d(|t-s|)$ by cutting at their
+midpoint. View one unit of mass as the area below a translated density.
+At position x a height $g(r)$ is covered by precisely the translates
+in $[x-r,x+r]$. Thus membership is consecutive. Along any chain of
+$k+1$ increasing shifts the union has area one plus the sum of d over
+the k gaps. Indeed at each step any overlap with an earlier set lies
+in the immediately preceding set. A law Q of radius at most λ can
+miss at most λ area from each member. To see this even for singular
+Q, use its absolutely continuous part to measure the overlaps. On
+each member the missed area is exactly the TV distance. So one unit
+of Q must cover at least $1+\sum d-(k+1)\lambda$ of the union.
+
+Use equally spaced shifts from zero to T. This forces $\lambda\ge R$.
+For a prefix ending at s and $\lambda=R$, the analogous largest
+required mass is $L(s)$ by concavity of d, including the singleton
+bound $1-R$. Since $d(h)\le g(0)h$ and $R>0$, terms with
+$j>g(0)T/R$ cannot improve the budget. The maximum defining R
+exists because its terms tend to zero. We have $0<R<1$,
+$L(0)=1-R$, $L(T)=1$ and L is nondecreasing and Lipschitz.
+
+On $[0,T]$ the exit budget satisfies
+\[
+ E(v)=L(v)-(1-R).                                           \tag{2}
+\]
+Indeed append one gap $v-s$ to any of the j-gap paths defining
+$L(s)$, allowing j zero. The concavity bound for $j+1$ gaps is
+attained by $s=jv/(j+1)$. Including zero gives (2).
+For $v>T$ use the same finite set of j and impose $s\le T$.
+For a given positive j the maximizing s is
+$\min(T,jv/(j+1))$ by concavity, and for zero it is zero.
+These formulas reduce E and the rightmost maximizer to a finite
+comparison even past the last observation.
+
+* The selected area costs one
+:PROPERTIES:
+:ID: org:01a26e90-2982-74ec-950d-186b777dde6b
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+E is continuous and locally Lipschitz by the finite formulas. It is
+nondecreasing and tends to one, using $L(T)=1$ in the maximand and
+$L(s)\le1$ in the upper bound. The selector σ is nondecreasing.
+Indeed for $s_2>s_1$ the difference
+$d(v-s_2)-d(v-s_1)$ increases strictly with $v\ge s_2$, since
+$d'(h)=g(h/2)$ decreases strictly. New allowed positions enter only
+on the right. This also proves the infimum version of (1), since
+$x-r$ decreases and $\sigma(x+r)$ increases with r. The feasible
+radii include every sufficiently large r.
+
+At a differentiability point v with $E(v)>0$, an active maximizer
+s is strictly smaller than v, because $L(v)\le1$ when v is allowed.
+Holding s fixed on a neighborhood gives a smooth lower bound
+touching E at v. Thus
+\[
+ E'(v)=g((v-\sigma(v))/2).
+\]
+Use zero for the displayed expression with the sentinel. The same
+identity holds almost everywhere on the zero set by monotonicity.
+
+In (1) change variables from $(x,r)$ to $(v,r)$ with $v=x+r$.
+At fixed v we take exactly $r\ge(v-\sigma(v))/2$ when σ is finite.
+Integrating $-g'$ over these radii gives $E'(v)$ almost everywhere,
+as g tends to zero. Integrating in v gives one. Thus q is a probability
+density. All sets here are measurable by monotonicity. All area
+integrations have nonnegative integrands.
+
+* Every translate gets enough overlap
+:PROPERTIES:
+:ID: org:01a26e90-2982-74ec-950d-186a9278798b
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+For shift t we must also have $x-r\le t\le v$. Since (1) selects a
+bottom interval of heights at every x, the overlap is exactly
+\[
+ \int_t^\infty g\big((v-\min(t,\sigma(v)))/2\big)\,dv .
+\]
+The same sentinel convention applies. Put
+$w=\inf\{v\ge t:\sigma(v)\ge t\}$. If w is finite, the integral
+through w is $E(w)-E(t)$ and the tail equals $1-d(w-t)$. The
+candidate s=t in $E(w)$ gives
+\[
+ E(w)-E(t)+1-d(w-t)\ \ge\ L(t)-E(t)=1-R .
+\]
+An endpoint value of the selector does not affect the integral.
+If w is infinite the overlap is $1-E(t)\ge1-R$. This completes
+the construction and the matching lower bound.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e90-2982-74ec-950d-186945efecff
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+The ordered-family path bound need not stop at an existence proof.
+The derivative of the mass already expired determines which heights
+to keep at each exit. The minimax density may be asymmetric. Averaging
+with its reflection about $T/2$ preserves optimality by convexity.
+A symmetric density alone does not settle uniqueness. The construction
+requires a strictly decreasing profile on the positive half-line.
+Flat pieces and asymmetric profiles have no claim here.
