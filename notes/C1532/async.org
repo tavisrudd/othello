@@ -45,7 +45,10 @@ when the outcome radius itself depends on the chosen command.
 Use worst absolute tracking distance in C norm at the *next*
 tick. At decision time t collect known contributions to
 \(d_t-\gamma d_{t-1}+\gamma\delta_t+\omega_t\) into m_t.
-Suppose the remaining possibilities form a ball of radius R_t.
+For this optimization require that the same m_t and uncertainty
+ball of radius R_t apply to every candidate command, conditional
+on the history. The sensor delay is one tick regardless of solve
+latency.
 Then
 \[
  \max\|d_{t+1}\|_C=\|m_t-\gamma c_t\|_C+R_t .
@@ -57,9 +60,12 @@ project f_t+m_t/γ onto it in C norm and subtract f_t. If only
 an outer ball is known this minimizes its certified bound.
 Correlations, stale information or hard constraints can make
 the true feasible set smaller. A finite set of compatible
-scenarios instead gives a smallest enclosing ball problem for
+scenarios with fixed centers instead gives a smallest enclosing ball problem for
 the correction center, constrained to the allowed commands.
-Include the full state and continuation checks separately.
+For exact command-dependent balls minimize
+\(\|m_t(c)-\gamma c\|_C+R_t(c)\) over the feasible commands.
+The center rule can fail in that case. Include the full state
+and continuation checks separately.
 
 For a single missed correction with all older numerical errors
 cleared and zero physical disturbances, d_{t+1}=γδ_t. If that
@@ -94,7 +100,9 @@ assumption that it has zero statistical mean. For timely exact
 f_t the current defect vanishes. If a current defect is already
 known it enters once. Keep IDs and do not count a late result
 twice. Previously known contributions can be updated by the
-same order-two recurrence, adding each new packet at its age.
+same order-two recurrence. For a newly verified packet of age
+j=t−i add \(\gamma\delta_i(h_j,h_{j-1})\) to both center
+coordinates before choosing the correction, with h_{−1}=0.
 With unconstrained cancellation the remaining error obeys
 \[
  \|d_{t+1}\|_C\le
@@ -114,7 +122,7 @@ For constant bounds D,P the right side is at most
 Thus the strip of possible tracking errors has a finite width
 even when no additional answers arrive, conditional on the
 uniform defect and physical bounds. If every missed exact solve
-finishes by the very next decision the numerical contribution
+is checked and available before correction dispatch on the next tick the numerical contribution
 is at most γD_t. For a fixed missed tick i, the reduction in
 this additive uncertainty budget from resolving it at t is
 γ|h_{t−i}|D_i. This prices a single next-decision certificate
@@ -164,7 +172,8 @@ memory, cancellations and unused completed results.
 The one-tick echo and sign reversal follow from the same
 characteristic polynomial as the delayed controller. The
 remaining uncertainty after a verified late result comes from
-the observation and physical execution model. A finite-horizon
+the observation and physical execution model and any unresolved
+computational defects. A finite-horizon
 objective with constraints and changing inference needs the
 joint model in [[file:uncertain.org][the uncertainty contract]]. There is no general
 claim that every stale computation should finish.
