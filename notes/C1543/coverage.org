@@ -1,0 +1,123 @@
+#+title: C1543 · A search miss with a quantitative meaning · 13 December 2026
+
+* What evidence does a failed search provide?
+:PROPERTIES:
+:ID: org:01a270c1-4e62-7674-9025-02f64d39e408
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+The randomness here is proposal generation on one fixed problem.
+[[file:bounds.org][Validation on future scenarios]] answers a different question.
+A long run of rejected moves proves little if the heuristic
+can systematically miss a better region. Ask for a lower bound
+on the probability of visiting a useful neighborhood of ANY
+remaining optimizer. If the resulting bound is vacuous, say so.
+
+Choose m of n items. Maximize deterministic f over all m-sets,
+with a proved bound L on the absolute change under one swap.
+Distance is the number of replacements. A radius-r hit around
+an optimum guarantees loss ≤Lr by a shortest path. More generally
+use a proved modulus ω(r) for the problem. With extra constraints
+require a valid implication from a hit to a checked feasible
+solution after any repair. A failed or censored evaluation cannot
+be silently counted as a fully evaluated draw.
+
+* An exact coverage calculation
+:PROPERTIES:
+:ID: org:01a270c1-4e62-7674-9025-02f5427c5249
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+A proposal on m-sets has probability proportional to the product
+of their positive weights. Any history-dependent proposal can
+be mixed with such a draw at a known probability. See the
+[[file:../C1524/projection.org][fixed-size fit]] and [[file:../C1525/audit.org][motion of the sampling law]].
+The fit can steer search. The actual draw law governs coverage.
+
+For a center Y let e_j(Y) be the elementary symmetric sum of
+degree j of its weights, zero outside range. Write Z=e_m(all).
+The ball has probability
+
+  q(Y)=Σ_{j=0}^r e_{m−j}(Y)e_j(complement Y)/Z.
+
+The minimum over all centers occurs at the m smallest weights.
+To see this replace i in a center by an outside k of larger
+weight. Pair sampled sets containing just one of the two by
+interchanging them. Only pairs with exactly m−r−1 other hits
+contribute a change, and their net contribution is proportional
+to w_k−w_i≥0. Iterate. With forced and forbidden center items
+choose the smallest remaining free weights. Truncated polynomial
+multiplication gives the sums in O(nm) arithmetic after selection.
+Use exact arithmetic or outward bounds, including sampler error.
+Total variation error η reduces a probability lower bound by η,
+floored at zero. A marginal fit guarantee alone does not certify
+the draw law.
+
+* A stopping rule valid after adaptive changes
+:PROPERTIES:
+:ID: org:01a270c1-4e62-7674-9025-02f4e88ab3b9
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+Fix an optimizer Y* by a deterministic tie break. Let q_i(Y)
+be a predictable lower bound for the conditional probability
+of a valid radius-r hit at step i. For a mixture one can multiply
+the ball probability by the share assigned to the known draw.
+No assumption about the other component is needed. Maintain a
+proved superset S_t of possible optimizers containing Y*. At
+any time certify loss ≤ω(r) with error probability at most δ
+over the entire run, 0<δ<1, once
+
+  max_{Y in S_t} Π_{i≤t}(1−q_i(Y)) ≤ δ.
+
+Proof. For Y* the indicator of no hit so far divided by the
+product is a nonnegative supermartingale starting at one.
+A sure hit ends the no-hit event, with ratio defined as zero.
+Conditional expectation proves the step. The probability it ever
+reaches 1/δ is ≤δ by stopping at the first crossing up to finite
+time and increasing the horizon. Loss above ω(r) at a crossing
+requires no hit. There is no union bound over centers. Retain the
+best checked score. If evaluating in parallel, count completed
+prefixes in draw order, never only the fastest completions.
+Changing radius after inspection needs simultaneous protection,
+for example a preallocated error budget over radii.
+
+A cheap sufficient bound multiplies the worst miss probabilities
+at each step. A stronger one partitions centers into cells and
+multiplies within-cell maxima before taking the largest product.
+Bounds on omitted cells require a valid exclusion proof. One
+fixed unknown optimum must explain the whole run.
+
+* Exact check and limits
+:PROPERTIES:
+:ID: org:01a270c1-4e62-7674-9025-02f36c7a44fd
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+For n=4,m=2,r=1 a miss requires the complementary pair. Alternate
+weights (3,3,1,1) and (1,1,3,3). Each normalizer is 22. The
+product of the two miss probabilities is 9/484 for EVERY center.
+Multiplying independent worst cases gives 81/484. Two uniform
+independent draws give 1/36. Precommitting to two complementary
+sets gives deterministic coverage, the stronger simple control.
+These comparisons concern a fixed problem and the sampling rule.
+
+A useful warning for [[file:../C1536/index.org][C1536]]. For uniform sampling at r=0 the
+hit probability is 1/binomial(n,m). For arbitrary scores an
+unseen set can be the only optimum. A flat search history cannot
+exclude it without enough coverage. Even an excellent expected
+information approximation is a different guarantee. Use the
+deterministic top-K theorem for that example whenever applicable.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270c1-4e62-7674-9025-02f214061179
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+- Settled. The least-covered center can be found without listing
+  all subsets. Rotating proposals can tighten a proof because the
+  optimizer cannot rotate along with them.
+- Open. Compare a few cells against deterministic covering codes,
+  partial enumeration and branch bounds on a real workload. Reject
+  the approach if Lr already spans the score range or obtaining
+  a certified proposal law costs more than direct proof.
+- Compare [[https://proceedings.mlr.press/v70/malherbe17a.html][Malherbe and Vayatis]] on Lipschitz optimization
+  (abstract) and [[https://doi.org/10.1007/s10479-005-5724-z][de Boer et al.]] on cross-entropy search
+  (abstract excerpt). The argument here concerns fixed-cardinality
+  weighted draws. No priority, empirical or speed claim.
