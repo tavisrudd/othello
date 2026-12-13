@@ -1,0 +1,135 @@
+#+title: attention-subset-cost · private assembly and review · 13 December 2026
+
+* Reader route and evidence
+:PROPERTIES:
+:ID: org:01a27048-a777-7154-8bc1-472463f1ef12
+:ADDED: [2026-12-13 Sun 09:42]
+:END:
+
+[[file:attention-subset-cost.pdf][Twelve-page draft]] · [[file:attention-subset-cost.tex][master source]] · [[file:brief.org][editorial record]]
+· [[file:opening.org][questions for Opus]] · [[file:../C1505/visual_proof/tokens.pdf][existing seven-token guide]].
+The author authorized this private pass. No publication, mirror or demo
+change. No claim of priority. This working assembly is not an export.
+
+- §1 [[file:game.tex][game]]. Theorems 1 and 2 use [[file:../C1505/unit.org][unit]] and [[file:../C1505/pool.org][pool]]. Read the
+  three-column table before the proof. The fixed-order probability
+  differs from random order. The server example requires simultaneous
+  success and retains every final answer.
+- §2 [[file:finished.tex][finished data]]. Theorem 3 uses [[file:../C1494/2026-12-13-support.org][the support proof]]. Equation A
+  recovers label masses. Equation B converts a finite set of queries
+  to a weight bound. Tied values use whole query segments.
+- §3 [[file:stream.tex][stream]]. Theorem 4 uses [[file:../C1494/2026-12-13-eviction.org][eviction]] and [[file:../C1494/2026-12-13-two-endings.org][fixed endings]].
+  Equation C separates the estimate on key sums from the one on
+  exponential probes. The sufficient equal-mass regime is retained.
+  The [[file:../C1494/2026-12-13-seven.org][mass-18 game]] checks that the finite effect persists when
+  the last token has much greater mass. No trained-network inference.
+- §4 [[file:construction.tex][construction]]. Theorem 5 uses [[file:../C1494/2026-12-13-construction.org][the rational construction]].
+  The worked case combines [[file:../C1508/precision.org][grid arithmetic]], [[file:../C1508/rare.org][rare flags]] and the
+  [[file:2026-12-13-control.org][answer-only comparison]]. These are hand calculations with no
+  performance result. The two partial periods can be verified by
+  seven additions of 73 mod 257 per displayed list.
+- Attribution follows [[file:../C1506/2026-12-13-decision.org][the comparison decision]], [[file:../C1506/ratios.org][He and Yu]],
+  [[file:../C1506/offline.org][WildCat]] and [[file:../C1494/comparison.org][Bayer and Teichmann]]. Carry the recorded partial
+  depths. No new external full texts. The mathematical referee
+  checked the self-contained arguments, not priority or the
+  publication record. [[file:../C1507/2026-12-13-decisions.org][Earlier qualifications]] still apply.
+
+* Independent cold reads at 0dbb30d6a
+:PROPERTIES:
+:ID: org:01a27048-a777-7154-8bc1-4723d719eec3
+:ADDED: [2026-12-13 Sun 09:42]
+:END:
+
+Two fresh Astra readers independently saw the five TeX files and
+eleven-page PDF. Withheld brief, prior reviews and author intentions.
+Both first recovered the approximation and streaming audience,
+eligible-original cost, free side information and refitting,
+and the role of the completed ratio. Both later received the brief.
+Reports below are summaries. The assembly editor owns all revisions.
+
+** Mathematical report
+:PROPERTIES:
+:ID: org:01a27048-a777-7154-8bc1-47222e6c3513
+:ADDED: [2026-12-13 Sun 09:42]
+:END:
+
+Minor revision. The principal result is the sharp peak lower bound
+despite unrestricted side information. The finite decision, probability
+and shared-cap laws give a concrete interpretation. Checked the
+three-probe argument, averaging and minimax, interpolation estimates,
+degree squeeze, two grids, separator and convolution error, random
+tapes, integer construction and fixed-width control. No blocker.
+Preserve the two-append motivation and the warning that it alone
+cannot establish survival when refitting is allowed.
+
+- M1 minor, abstract, also the literary reader's main concern. Unit
+  masses in the first example risked obscuring the assumptions of
+  the asymptotic theorem. Added positive masses, the bounded geometry
+  and a warning that the construction allows a heavy ending.
+- M2 clarification after validation. Stated nearest-grid rounding
+  before retained-weight arithmetic, including ties. The argument
+  bound uses this assumption. Checked rendered convention on p. 11.
+
+** Literary report
+:PROPERTIES:
+:ID: org:01a27048-a777-7154-8bc1-47218b7ea958
+:ADDED: [2026-12-13 Sun 09:42]
+:END:
+
+Minor revision. Structure 7, spine 8, clarity 8, elegance 9,
+precision 8, surprise 9, rhythm 7, economy 7. The equal-key example,
+deletion table, anchor ratio and two estimates in C make the
+restriction and mechanism legible. The reader accepted the sharp
+transition to divided differences for this audience. No substantive
+gap after the calibrated read and corrections.
+
+- L1 opening. Replaced unexplained rows with a direct comparison
+  between matching a ratio and preserving both sums.
+- L2 route. Supplied a way past the batch example and explained
+  what each ending forces before introducing two grids.
+- L3 worked case. The periodic rule now gives a checkable neutral
+  fraction and the eight-record saving. The alternative of cutting
+  the rule would discard a useful input-specific guarantee.
+- L4 missing finite weighted comparison. Restored the mass-18
+  control separately after the equal-mass length condition.
+
+* Validation and disposition
+:PROPERTIES:
+:ID: org:01a27048-a777-7154-8bc1-4720c84fc184
+:ADDED: [2026-12-13 Sun 09:42]
+:END:
+
+At 615f9c7ce both readers accepted the revisions, including the
+finite weighted control, 73,441 flags, 14→8 and 16→9 caps,
+query precision and the shared-cap argument. At 2e8d1ffe7 the
+final rounding convention was explicit. The revised draft grew
+from 4,703 to 5,280 words by the same proxy over five sources
+(alphabetic words of at least two letters excluding commands,
+formulae, tables and references). The 12 percent increase covers
+the weighted control, proof of the rare-flag saving, numerical
+rounding and exact integer range. The distinct answer-only budget
+cannot certify the retained weights. Removed repeated batch setup.
+
+Two pdflatex passes, TeX Live 2025, on attention-subset-cost.tex
+from this directory with a separate output directory. Checked
+rendered pages, title, references, breaks and the build log.
+No unresolved references or overfull boxes. Final PDF SHA-256
+cc038163cb7bf75ae1b86eb1d9e4662e6f80601869200999c6ace6d83c101bdd.
+No public README or guide was created or revised. Keep the existing
+private guide separate. A public version requires Tavis's charter
+decision, the public-source and attribution checks, guide alignment
+and the assembled release review. No attestation added or changed.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27048-a777-7154-8bc1-471f57d1ca95
+:ADDED: [2026-12-13 Sun 09:42]
+:END:
+
+The ej and tt pass asked whether the actual flag law earns its
+place and whether full numerical accuracy requires retaining any
+sources at all. Rare flags reduce the sufficient final support
+from nine to eight. Fifteen integer totals plus the count suffice
+for the number alone. Optimal support for this log, the sharp
+equal-mass length threshold and a practical crossover remain open.
+Opus owns measurements. No incidental result outside this work.
