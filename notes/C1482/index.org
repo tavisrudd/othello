@@ -60,3 +60,4 @@ The [[file:../C1479/phasor-recurrences.org][private brief]] governs the first dr
 All six applied under the [[file:edit-brief.org][revision brief]]. [[file:review.org::*13 December · Local revision and freeze][Disposition and checks]]
 cover the preserved baseline =c67a40c4c= and revision =5a7b4171c=.
 Leave open for independent validation and blind comparison. No export.
+- [[file:README.md][Private accordion · PDF, thumbnails and seven plates]]

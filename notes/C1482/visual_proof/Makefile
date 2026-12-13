@@ -4,7 +4,7 @@ SHELL := /bin/bash
 .PHONY: check update typeset
 
 check update:
-	nix develop 'path:../../../papers/phasor-recurrences#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
+	nix develop 'path:../../../papers/phasor-moments#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
 
 typeset:
 	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
@@ -15,5 +15,11 @@ typeset:
 	done; \
 	if grep -m 10 -E 'Overfull|Underfull|LaTeX Warning:|Package .* Warning:|Missing character:' "$$tmp/phasor-width.log"; then exit 1; fi; \
 	pdfinfo "$$tmp/phasor-width.pdf" | grep -E '^(Title|Author|Pages):'; \
-	if test "$(ACTION)" = update; then cp "$$tmp/phasor-width.pdf" phasor-width.pdf; \
-	else cmp "$$tmp/phasor-width.pdf" phasor-width.pdf; fi
+	test "$$(pdfinfo "$$tmp/phasor-width.pdf" | awk '/^Pages:/ {print $$2}')" = 8; \
+	mkdir "$$tmp/pages"; pdftoppm -r 180 -png "$$tmp/phasor-width.pdf" "$$tmp/pages/page"; \
+	if test "$(ACTION)" = update; then \
+	 mkdir -p pages; cp "$$tmp/phasor-width.pdf" phasor-width.pdf; \
+	 cp "$$tmp/pages/"*.png pages/; \
+	fi; \
+	cmp "$$tmp/phasor-width.pdf" phasor-width.pdf; \
+	diff -qr "$$tmp/pages" pages

@@ -225,3 +225,11 @@ checks above remain open.
 - No new mathematical mystery arose from the edits. The outstanding
   gate is independent validation of the two frozen presentations.
   The separate questions under C1480 remain outside this revision.
+
+Private accordion · 13 December. The unchanged guide PDF and eight
+180 dpi pages compare byte for byte after an isolated rebuild with
+=make -C visual_proof check= from this card. Converted the linked
+images with =papers/scripts/visual_accordion.py= via =convert= and
+verified idempotence. Firefox 157 loaded all 15 images at 1120 and
+390 px. Each thumbnail and return link passed with the fold initially
+open and initially closed. No public placement or footer URL yet.
