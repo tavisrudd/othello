@@ -5,8 +5,8 @@ Owner Tavis Rudd. Working alias =passant-sensor-mixture=, private only.
 [[file:proof.org][Proof A–H]] at f494c08f8 and [[file:opus.org][controls]] at a3ad57fce. No approved alias,
 scope, venue, baseline PDF or public destination. The [[file:../C1474/mixture-audit.org][C1474 comparison]]
 held a dedicated paper. This proof addresses the open collision and
-conditioning questions there. Keep the hold pending technical review,
-prior-art comparison and a decision on the value of this fixed model.
+conditioning questions there. [[file:fable-review.org][Review of the proof and certificate]] found no major defect.
+Keep the hold pending prior-art comparison and a decision on the value of this fixed model.
 
 * Identity and readers
 :PROPERTIES:

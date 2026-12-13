@@ -67,7 +67,8 @@ test]] at a3ad57fce. [[file:fable-review.org][Independent mathematical review an
 at 43025dbbf. [[file:brief.org][Proposed charter, calibration and checklist]] and [[file:guide.org][plate plan]]
 at d8819d572, with the pair-law qualification in cd03390bf. The
 [[file:certificate.org][data-dependent certificate]] at cd03390bf is a separate closeout
-supplement outside the frozen review.
+supplement. Fable checked it separately at c763314a7. Specified fixed
+weights for the limiting separation statement as suggested.
 
 Fable found no major defect. The review checked the published
 intersection inputs as assumptions, the all-simplex deduction, the
@@ -107,8 +108,7 @@ paper, public claim or priority result has been approved.
 - Closeout question. Can an incomplete numerical fit ever be certified
   without the worst-case design bound? The supplement gives a
   deterministic curvature check and interval-based inference on one
-  simultaneous moment event. It permits abstention. Independent review
-  of that extension, outward rounding, acceptance frequency and
+  simultaneous moment event. It permits abstention. Outward rounding, acceptance frequency and
   feasible sample budgets remain separate gates.
 - Two dead sensors allow an invisible transposition. The exact
   classification with one dead sensor lies outside the nonzero-gain

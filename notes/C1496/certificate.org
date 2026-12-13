@@ -122,7 +122,8 @@ panel costs no extra probability here since every deduction follows
 from the same event. Changing sample size by optional stopping would
 need a different simultaneous guarantee.
 
-On the moment event with fixed nonzero gains, candidates converging to z^* and t→0 allow
+On the moment event with fixed mixture weights and fixed nonzero gains,
+candidates converging to z^* and t→0 allow
 radii tending to zero in (1) if λ approaches the true minimum there.
 The gradient bound tends to zero and the limiting curvature is positive
 by proof C. With errors tending to zero the finitely many distinct
