@@ -535,3 +535,27 @@ id = "projective_nine_signs"
 dir = "papers/projective-nine-signs"
 main = "main.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "phasor_moments"
+dir = "papers/phasor-moments"
+main = "main.tex"
+lane = "cubic-threefolds"
+
+[[paper]]
+id = "phasor_recurrences"
+dir = "papers/phasor-recurrences"
+main = "main.tex"
+lane = "cubic-threefolds"
+
+[[paper]]
+id = "weighted_sphere_moments"
+dir = "papers/weighted-sphere-moments"
+main = "main.tex"
+lane = "cubic-threefolds"
+
+[[paper]]
+id = "skewness_k3_five"
+dir = "papers/skewness-k3-five"
+main = "main.tex"
+lane = "clebsch"

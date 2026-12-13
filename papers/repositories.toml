@@ -1053,3 +1053,35 @@ paper_ids = ["projective_nine_signs"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "phasor-moments"
+source = "papers/phasor-moments"
+paper_ids = ["phasor_moments"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+
+[[repository]]
+name = "phasor-recurrences"
+source = "papers/phasor-recurrences"
+paper_ids = ["phasor_recurrences"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+
+[[repository]]
+name = "weighted-sphere-moments"
+source = "papers/weighted-sphere-moments"
+paper_ids = ["weighted_sphere_moments"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+
+[[repository]]
+name = "skewness-k3-five"
+source = "papers/skewness-k3-five"
+paper_ids = ["skewness_k3_five"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
