@@ -1,0 +1,166 @@
+#+title: Astra referee report · Bit complexity of binomial reconstruction
+#+date: 2026-12-13
+
+* Cold reading and contribution
+:PROPERTIES:
+:ID: org:01a26eac-104c-7531-8e0d-229bd62c3c25
+:ADDED: [2026-12-13 Sun 02:11]
+:END:
+
+I read 2026-12-13-bits.org at ee4fa59be with 2026-12-13-rounding.org,
+checking the cited derivative, modes and ordered search rules in the
+binomial and search notes. I fixed the verdict before reading the brief.
+
+I infer an algorithms reader familiar with minimax estimation. Can one
+compute both a distribution and a short interval certifying its error
+when the adversary can choose any binomial bias in a rational interval?
+For m trials the answer costs (m+1) poly(B) bit operations with
+B = P + H + ceil(log₂(m+1)), endpoint size H and tolerance 2^{-P}.
+The proof combines a stable ordered partition and envelope search with
+short expansions for integrals and sums. The output represents a law
+on counts with uniform conditional placement. Sampling, measured speed
+and succinct output lie outside the theorem.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eac-104c-7531-8e0d-229ac55f5f76
+:ADDED: [2026-12-13 Sun 02:11]
+:END:
+
+The main gain is to charge for the hardest queries even when a block
+contains order m counts. A direct sum for every query could lose a
+factor m. Conditioning the block integral by its peak and using absolute
+mass errors near a switch address two quite different obstacles. This
+is substantive support for the binomial construction. The proof assumes
+the earlier exact radius and entry theorems. It supplies no corresponding
+evaluation algorithm for general ordered families. I make no priority
+assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26eac-104c-7531-8e0d-2299b2f4fbd5
+:ADDED: [2026-12-13 Sun 02:11]
+:END:
+
+1. Lines 35–83. At u=0 or 1 the one-sided tangent contribution to D
+   is nonnegative. Bounding the curvature along the real segment gives
+   the stated lower bound. The inequality d max(x,u) ≤ 2x|x-u|
+   follows from max(x,u) ≤ x+|x-u| and the two upper bounds on d.
+   Squaring and reflecting gives the factor 8. Hence the imaginary
+   contribution is at most D. Across the disk the real coordinate has
+   d at least 3d(s)/4, enough for the circle estimate. The Taylor
+   ratio is at most 1/2. Up to four halves of total length one give
+   at most 32K pieces and discarded length 2^{-K}, including a mode
+   at an endpoint. Clipping preserves the original expansion radius.
+
+2. Lines 91–137. Only coefficients below K are needed, with zero
+   coefficients above each factor's degree. Products, endpoint powers,
+   convolution sums and integration denominators all have polynomial
+   length. Repeated squaring uses logarithmically many multiplications.
+   Its expanded tree has n leaves and n−1 internal nodes, so the
+   downward relative loss is at most 2n·2^{1-p} ≤ 2^{-K}/8.
+   Binary exponents require only polynomial length. The scaled
+   truncation has magnitude at most two, hence this loss is safe even
+   if the unscaled coefficients are large. The tiny-value branch costs
+   at most A·2^{1-J} ≤ 2^{-K}/2 and can test the exponent before
+   shifting. Otherwise J+p+O(1) bits suffice. Integration weights
+   these uniform errors by total length at most one. The combined
+   constant is at most 4 against the stated 5.
+
+3. Lines 145–165. The derivative of a proper prefix is a negative
+   multiple of the integrand. Endpoint values fix the ratio, including
+   the constant integrand for m=1. The farther side permits length
+   1/(4n) and the declining base starts at least at 1/2, giving the
+   denominator lower bound 1/(8n). If that denominator is T, ratio
+   error is at most 2e/(T−e) ≤ 32me. With e=5·2^{-K} the condition
+   2e < 1/(8m) holds. Empty and full prefixes before scaling, p=0,1
+   and extension scaling in [0,1] introduce no endpoint problem.
+
+4. Lines 173–213. Inclusive [i,j] corresponds to half-open [i,j+1)
+   in the search. The derivative gives the stated sign and exponent
+   in the odds, with proper prefixes maximized at a, suffixes at b,
+   and the full block constant. For an interior block m≥2 the mode
+   bound gives |y|≤log m. For an explicit sufficient truncation take
+   D=ceil(log₂(m+1)) and L=q+4D+20. Per factorial the error is bounded by
+   m(2·3^{-L}+3(D+1)·3^{-2L}) < γ/32 using m≤2^D and D+1≤2^D.
+   Integer power sums telescope with exact divisions and polynomial
+   bit lengths. Six factorial errors divided by a positive block
+   length give less than γ/4, including empty sums for 0!. The
+   exponential terms are bounded by Euler's number times m and halve
+   past twice the argument magnitude. Rational Taylor summation thus
+   costs polynomial time. Clipping below at zero, the odds map and
+   logistic propagation together cost at most γ/2 in probability
+   location before interval clipping. Even allowing γ, the error
+   before final rounding is bounded by
+   (320/16384 + 1/64)·2^{-q} < 2^{-q-2}
+   from two prefixes and the m-Lipschitz block. Nearest rounding
+   and clipping therefore meet the oracle contract deterministically.
+
+5. Rounding import. The cut correction is at most δ/2 and supplies
+   4η(j−i)(l−k) against four errors. Repeated queries agree, so ties
+   and trivial quadrangles are safe. The perturbed ratio changes by
+   at most δ, the feasible penalty by at most 2δ from R, and any
+   prefix optimum by at most 3Nδ. The rational grid uses
+   a+(b−a)k/M or b+(k−M)/M. Exact comparison with the clipped j/m
+   takes O(B)-bit operands, including equality at b where the extension
+   begins. The correction for entries is bounded by δ and supplies
+   at least 4ξ per step for any ordered pair, including index −1.
+   Thus 5Nδ bounds each score error. Distinct first indices r<h
+   ensure that the earlier winner is real at r and the later system
+   remains below the threshold at h−1, even for fallback h=2M.
+   Ordered eligibility makes both comparisons valid. One winner is
+   exact, so the total decline of the intervening columns costs only
+   10Nδ. One more grid step and continuous entry discretization add
+   2m/M. Including the final query gives total absolute error at most
+   (11/512+2/128)ε. Normalization at most doubles this and TV halves
+   it. The common bracket width is at most 3δ+ε/8 < ε.
+
+6. The greatest requested q is 2P+5D+19 from ξ. Grid indices, dyadic
+   penalty and correction arithmetic, shared denominator and partition
+   indices all fit O(B) bits. Intermediate rationals may use poly(B)
+   bits. The deque scans and discrete stack require only the stated
+   O(N log(2N)(P+log(2N))) outer operations. No grid enumeration or
+   exact transcendental tie decision remains.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eac-104c-7531-8e0d-2298f280ba8f
+:ADDED: [2026-12-13 Sun 02:11]
+:END:
+
+The separation between analytic estimates and integer implementation
+is effective. The early description of the three queries in the
+rounding note is essential to reading the result. Retain that order.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a26eac-104c-7531-8e0d-2297d4ad2d92
+:ADDED: [2026-12-13 Sun 02:11]
+:END:
+
+No major issue. For ease of audit I would include the combined
+pre-rounding error in point 4 and specify the inclusive block convention
+where the log odds are introduced. The explicit L above is optional.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eac-104c-7531-8e0d-229624baede9
+:ADDED: [2026-12-13 Sun 02:11]
+:END:
+
+Accept as a private supporting result. The proof controls intermediate
+representations as well as the final error, and the rounding theorem
+handles ill-conditioned switch locations. The suggestions are expository.
+
+* Subsequent calibration
+:PROPERTIES:
+:ID: org:01a26eac-104c-7531-8e0d-2295474f8767
+:ADDED: [2026-12-13 Sun 02:11]
+:END:
+
+The revised reconstruction brief places the mathematical statistician
+first and the algorithms reader second. This note fits the latter
+particularly well. For the former, introduce the path witness, decoder
+and accuracy guarantee before referring readers to the bit proof.
+The scope matches the continuous binomial part of the brief. Neither
+an applied demonstration nor a general-family bit bound follows.
