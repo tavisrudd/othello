@@ -75,11 +75,15 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    verdict. Split approval pending. In =ordered-reconstruction=
    the setting was lost. Keep the three-sign opening, [[file:../C1510/2026-12-13-length.org][Fisher law]]
    and [[file:../C1510/2026-12-13-menu.org][menu bounds]] behind their own charter.
-2. Next independent comparison · [[file:../C1524/index.org][C1524 · fixed-budget selection]]. [[file:../C1524/2026-12-13-scaling.org][Adaptive lower bound and scaling comparison]].
-   The [[file:../C1524/2026-12-13-box.org][cyclic solver]] can reuse suffixes. In the [[file:../C1524/2026-12-13-passes.org][four-item control]] it
-   solves the problem in one sweep while simultaneous updates need
-   logarithmically many passes. Compare at equal accuracy and
-   pursue the 1994 and 2006 originals. No general priority verdict.
+2. [[file:../C1524/index.org::*Fixed-budget audit · proof and review map][C1524 · fixed-budget selection]] · [[file:../C1524/2026-12-13-variance.org::*Two updates with one marginal computation for a proposed retrieval audit][Ergodis C1675 audit]].
+   Pick 64 distinct collections from 4,096. Show why apparently
+   correct quotas can still leave rare collections underselected.
+   Two updates suffice to fit at the stated precision with one
+   marginal computation. Charge another to show achieved rates.
+   Separately the [[file:../C1524/2026-12-13-slow.org][dense comparison]] costs Θ(n log n) cyclic sweeps
+   versus bounded full steps at matched dual accuracy. Preserve
+   the [[file:../C1524/2026-12-13-passes.org][cyclic win against half steps]]. Opus owns measurements.
+   Check historical originals before any priority claim.
 3. [[file:../C1528/panels.org][C1497 and Ergodis C1684]]. First implementation bet. Test whether
    fewer expensive integral evaluations pay for setup at matched
    enclosure width. Opus can run it independently alongside
@@ -87,7 +91,7 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
 4. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. On charter approval align the
    existing guide and manuscript with the revised scope. Carry the
    heavy ending and the equal-mass qualification into every summary.
-5. [[file:../C1511/index.org][C1511 · radial-moment-inversion]]. Pair the sixth reading with
+5. Next independent proof · [[file:../C1511/index.org][C1511 · radial-moment-inversion]]. Pair the sixth reading with
    [[file:../C1527/signal.tex][the stability limit]]. Test realistic precision and a bounded noise range.
 6. [[file:../C1525/index.org][C1525 · Fisher sensitivity]]. Compare trace-based convergence
    precedents, direct inversion and [[file:../C1528/hardware.org][batched actions]]. Move up on
