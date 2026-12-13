@@ -1,0 +1,102 @@
+#+title: C1510 · A direct inverse-ratio proof inside the Gaussian profile · 13 December 2026
+
+* Reduce the proof to approximation of a single corner
+:PROPERTIES:
+:ID: org:01a2706a-f377-73a3-8dd6-341625d65c44
+:ADDED: [2026-12-13 Sun 10:19]
+:END:
+
+Use the [[file:2026-12-13-profile.org][exact profile]] B_C at fixed λ=L/V. Write B_∞ for
+the [[file:2026-12-13-transition.org][known-law value]], h₀=λ(1−B_∞), and T=min(φ,h₀).
+Thus ∫T=B_∞ and φ(r)=h₀ at a unique radius r>0. Then for
+every C≥1
+\[
+                c/C\le B_\infty-B_C\le K/C
+\]
+with c,K>0 depending only on d and λ. The finite-sample
+[[file:2026-12-13-sharp-gap.org][positive deficit proof]] is an independent route. Here the
+profile removes all moving-parameter and boundary arguments.
+
+Take an optimizer f and set h=‖f‖∞, q=G*f, e=B_∞−B_C.
+Then B_C≤min(1−h/λ,F(h)) where F(h)=∫min(φ,h).
+Thus e≥0 and h−h₀≤λe. If h<h₀, use
+F(h₀)−F(h)≥v_d r^d(h₀−h) to obtain |h−h₀|=O(e).
+Since ∫q=1−h/λ by [[file:2026-12-13-shells.org][saturation]], we get
+\[
+ \|q-\min(q,\varphi)\|_1=O(e),\qquad
+ \|\min(q,\varphi)-\min(h,\varphi)\|_1=F(h)-B_C=O(e).
+\]
+For the second estimate use F(h)≤F(h₀)+v_d r^d(h−h₀)₊.
+The same two mass bounds on F show ‖min(h,φ)−T‖₁=O(e).
+Consequently ‖q−T‖₁=O(e), and on any fixed bounded region
+the deficit u=h−q differs from (h₀−φ)₊ in L¹ by O(e).
+
+* A lower bound from positivity
+:PROPERTIES:
+:ID: org:01a2706a-f377-73a3-8dd6-3415bfbd5c42
+:ADDED: [2026-12-13 Sun 10:19]
+:END:
+
+Put s=δ/√C, with δ fixed sufficiently small, at most one.
+Along any unit ray the Gaussian translation identity gives
+\[
+                 u(z)^2\le \exp(Cs^2) u(z-sv)u(z+sv)
+\]
+for a unit direction v. Indeed u=G*(h−f) with nonnegative
+integrand, and the centered Gaussian kernel equals the geometric
+mean of the two translates times exp(Cs²/2). Apply Cauchy–Schwarz.
+This is the [[file:2026-12-13-block-simulation.org::*Scale check for a positive Gaussian deficit][scalar hinge comparison]] with a radial target.
+
+Take z=(r+t)v, s/4<t<s/2. Both u and its target are radial.
+The target on this interval is comparable to t, since the
+outward derivative at r is r h₀>0. On the inward translate it
+vanishes. On the outward translate its integral is O(s²).
+All three radial intervals lie between r/2 and 2r by the choice
+of δ, so the L¹ bound also holds against radial length there,
+including in dimension one. Integrate and use Cauchy–Schwarz
+again to obtain
+\[
+            c_2 s^2-O(e)\le O(\sqrt{e(s^2+e)}).
+\]
+Division by s² proves the lower bound.
+
+* A direct upper bound by shifting T
+:PROPERTIES:
+:ID: org:01a2706a-f377-73a3-8dd6-34142e4c2e84
+:ADDED: [2026-12-13 Sun 10:19]
+:END:
+
+T is feasible and lies below φ. Hence its overlap loss is at most
+half ‖G*T−T‖₁, since both T and G*T have the same mass and
+min(φ,G*T)≥min(T,G*T). For a unit vector v restrict T to
+parallel lines. Its second derivative along each line consists
+of the ordinary Gaussian second derivative outside the ball
+and jumps of the first derivative at sphere crossings.
+The total absolute mass integrated over lines is at most
+\[
+     K_0= E|Z^2-1|+2r h_0 v_{d-1}r^{d-1}
+\]
+for scalar standard normal Z and v₀=1. Indeed at most two
+crossings each cost ≤r h₀ and the transverse projection is
+a radius-r ball. In particular the first derivative on almost
+every line has bounded variation.
+
+The centered second difference at shifts ±tv is the integral
+of that line's second derivative measure against the translate
+of (t−|·|)₊, by integrating twice. Its L¹ norm is at most
+K₀ t² by Tonelli. Average this bound over Gaussian translations
+with covariance I/C and use symmetry to get
+‖G*T−T‖₁≤K₀ d/(2C). This proves the claim.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2706a-f377-73a3-8dd6-341372b55b59
+:ADDED: [2026-12-13 Sun 10:19]
+:END:
+
+The optimal deficit must approximate a ramp across a sphere.
+Gaussian smoothing cannot turn on that sharply. Conversely the
+same ramp smoothed without adjustment loses only the required
+order. The argument leaves the best coefficient open. It does
+not require finding the infinitely many shells, or taking their
+limits as C grows. No priority claim.
