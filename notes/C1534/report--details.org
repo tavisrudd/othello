@@ -1,0 +1,46 @@
+#+title: C1534 · Active inference across the portfolio
+#+date: 2026-12-13
+
+[[file:index.org][Return to C1534]].
+
+* Ranked experiments and limits
+:PROPERTIES:
+:ID: org:01a2716b-daa0-72da-b5e6-1eb7a806b1cc
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+Tavis widened the comparison to the entire portfolio. Read in
+the following order for applied value. Private proof notes only.
+1. [[file:agency.org][Batch diagnostics]]. For uniform fixed-size faults and one
+   independent test per item, certify how much information a
+   single parallel batch retains against adaptive testing.
+   Compare against a streaming top-K baseline before timing.
+2. [[file:ml.org][Private cache reports]]. The same three-way eviction problem
+   has four optimal policies as a miss becomes more expensive.
+   Put the time at which the true request is revealed on every
+   comparison. The width and memory transfers have separate models.
+3. [[file:discrete.org][Adaptive erasure recovery]]. Compare the same forty slots
+   with and without acknowledgments. Distinguish the finite
+   library from the unrestricted delay theorem. Connect to
+   [[file:../C1535/knowledge.org][the two-receiver experiment]].
+4. [[file:physics.org][conference-noise-metastability]]. Matched equilibrium
+   statistics leave a detectable temporal experiment. Earlier
+   is better for information than for a correct decision.
+   Strongest physics example. Separate from the solver claims.
+
+* Review corrections and scope
+:PROPERTIES:
+:ID: org:01a2716b-daa0-72da-b5e6-1eb651f83908
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+Two fresh Astra journal-style reads recommended minor revision.
+The first checked the sensing bounds, delay converse, binary
+losses, rate and information calculations conditional on the
+cited inputs. Applied all substantive clarifications in f4957aded.
+The second checked the private posterior envelope, execution
+limit, memory and recognition transfers. Restricted the width
+theorem to feasible joint improvement, isolated command coins
+and corrected the switch count in 40341268d. Mystery ledgers
+in each report. Findings answer the requested search directly.
+No priority verdict, new paper allocation or public changes.

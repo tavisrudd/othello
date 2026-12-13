@@ -52,22 +52,9 @@ Private in notes/C1521/. Provide ranked applications, genuine cost comparisons a
 
 Explore our results for Bayesian and variational computational gains. Include exact scope and strongest baseline. No product changes.
 
-Update 13 December · [[file:../C1523/priority.org][C1523 supersedes the Fisher recommendation]].
-Cesari and Colomboni give factor 2. The estimates below are historical.
-Start with [[file:../C1524/index.org][marginal fitting]] for the follow-up.
-
-[[file:bayes.org][Astra xhigh report]] at f430fe1de · [[file:astra-fisher.org][cold referee]] at a4ae79872.
-Original bound 12 accepted. Applied the quotient-gradient and
-operation-count clarifications. The referee's short proof improves
-the lower endpoint to 1/4. I checked the conditioning step, both
-endpoint polynomials and the cross-pair sum. On the event 01 there
-are m−1 high slots left. Off that event some low item is present.
-The bound w≥μ_i(1−μ_j)/(4t) supplies exactly the missing factor
-in the two-side variance comparison. Use 8 as the sharpened bound
-and keep the introductory 12 proof as an independent fallback.
-This bounds a condition number. It predicts no specific speedup.
-Next test literature on fixed-size sampling covariance and then
-finite-precision products against the same diagonal baseline.
+[[file:bayes.org][Bayesian and variational methods]] · [[file:astra-fisher.org][Fisher review]] · [[file:report--details.org::*Fisher review history][Fisher review history]].
+Use [[file:../C1523/priority.org][the imported factor 2]] for conditioning. Continue with
+[[file:../C1524/index.org][marginal fitting]]. No speedup follows from conditioning alone.
 
 * Related work on sensing, knowledge and decisions
 :PROPERTIES:

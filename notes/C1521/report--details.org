@@ -1,0 +1,27 @@
+#+title: C1521 · Bayesian speedups and the superseded Fisher estimates
+#+date: 2026-12-13
+
+[[file:index.org][Return to C1521]].
+
+* Fisher review history
+:PROPERTIES:
+:ID: org:01a2716b-d85c-771b-9741-6a6d04921f4a
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+Update 13 December · [[file:../C1523/priority.org][C1523 supersedes the Fisher recommendation]].
+Cesari and Colomboni give factor 2. The estimates below are historical.
+Start with [[file:../C1524/index.org][marginal fitting]] for the follow-up.
+
+[[file:bayes.org][Astra xhigh report]] at f430fe1de · [[file:astra-fisher.org][cold referee]] at a4ae79872.
+Original bound 12 accepted. Applied the quotient-gradient and
+operation-count clarifications. The referee's short proof improves
+the lower endpoint to 1/4. I checked the conditioning step, both
+endpoint polynomials and the cross-pair sum. On the event 01 there
+are m−1 high slots left. Off that event some low item is present.
+The bound w≥μ_i(1−μ_j)/(4t) supplies exactly the missing factor
+in the two-side variance comparison. Use 8 as the sharpened bound
+and keep the introductory 12 proof as an independent fallback.
+This bounds a condition number. It predicts no specific speedup.
+Next test literature on fixed-size sampling covariance and then
+finite-precision products against the same diagonal baseline.

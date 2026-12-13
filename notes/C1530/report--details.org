@@ -1,0 +1,69 @@
+#+title: C1530 · Drift, noise and delayed feedback
+#+date: 2026-12-13
+
+[[file:index.org][Return to C1530]].
+
+* Clock and audit experiments
+:PROPERTIES:
+:ID: org:01a2716b-da88-777a-918c-659dc974a816
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+1. Keep six equal occupancy probabilities. Slow switches across
+   a split into two triples by a factor of ten. Show the stationary
+   histogram and contrast autocorrelation together. Report which
+   data come from the limiting Markov chain. A physical simulation
+   would need a separate convergence study. The balanced feedback
+   requires full sensing and programmable potentials.
+2. Drive the 64-of-4,096 audit with the same centered contrast.
+   Track the 1,024-item group's expected share. At gain giving
+   linear coefficient +1/2, slower noise increases the leading
+   bias. At −1/2 it decreases it. Hold the disturbance channel
+   fixed and switch log odds to rate residuals. The mean bias
+   disappears under the stationary local assumptions. Keep
+   realization error separate.
+3. For cumulative quotas switch to [[file:sampled.org::*Paired audit for Opus][realized debt feedback]].
+   This changes the conditional law. Plot the running count
+   spread and report the swap-odds guarantee. Include biased
+   accounting and rare forced actions. Compare against the
+   [[file:control-sources.org][stronger offline baseline]] when the contract only requires
+   ex ante rates. Separate tests of [[file:lag.org][late Fisher corrections]]
+   should charge the residual checks and the latency of the
+   full loop. Do not compare algorithms at different gains
+   and attribute the result to numerical accuracy.
+
+* Controller reviews and limits
+:PROPERTIES:
+:ID: org:01a2716b-da88-777a-918c-659cce8c05ae
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+- [[file:switching.org][Equilibrium and switching]] · Fresh Astra checked 7126d5c96
+  against the published semigroup theorem. A single limiting
+  initial distribution requires convergent label laws. At
+  ada0f92ba the directed recheck confirmed the fix, fair-coin
+  failure and directional AB cycle statistic. Uniformity concerns
+  one-time predictions over predetermined schedules.
+- [[file:drift.org][Drift]] · Fresh Astra accepted e89db0514. Clarified which
+  signal is perturbed, the chosen triple, fixed gain and the
+  logit estimate at 49bf0b4fc. Stochastic forcing and the
+  deterministic sparse tracking bound have different hypotheses.
+- [[file:sampled.org][Sol's maximum-gap proof]] · Fresh Astra accepted fad8d3493
+  and verified the finite bound. Equal targets, bounded delay,
+  positive swap odds and accurate counts matter. The directed
+  check of [[file:control-sources.org][Terra's comparison]] at 440ca0755 confirmed the
+  sharp 1/21 coupling and delay threshold. At 49bf0b4fc fixed
+  the uniform interior condition, TV qualification and quota
+  convention. No priority verdict from these partial readings.
+- [[file:lag.org][One delayed Fisher step]] · Fresh Astra accepted the energy
+  estimates at 089f0b00e with wording changes. The certificate
+  controls distance to equilibrium, not distances between pairs
+  of trajectories. Stated the unforced qualification and spectral
+  comparison. Keep local nonlinear and fixed-metric assumptions.
+
+First follow-up if promoted · compare the equilibrium-preserving
+switching construction against randomized reversible kernels
+and time-dependent control, and the count law against extreme
+discrepancy results under conditional sampling. The strongest
+candidate for a dynamics paper is the clock and the bias it
+induces. Keep the quota proof independent until those checks.

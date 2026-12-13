@@ -1,0 +1,86 @@
+#+title: C1524 · Marginal fitting and retrieval audit
+#+date: 2026-12-13
+
+[[file:index.org][Return to C1524]].
+
+* Fitting proofs, prior rules and reviews
+:PROPERTIES:
+:ID: org:01a2716b-da70-704a-9d8f-64c93c0530c3
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+Read [[file:2026-12-13-fit.org][sharp constant-step result and open priority check]], [[file:projection.org][general box proof]],
+[[file:bandit.org][bandit contract]] and [[file:astra.org][independent review]]. Minor clarifications applied.
+Next compare published odds updates and convergence guarantees. Keep
+the sharpness result separate if the rule is already known.
+
+[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare marginal passes, integer sizes, attainable accuracy and actual sampling cost. Reuse depends on the weights staying fixed.
+
+[[file:comparison.org][Two positive literature matches]] · [[file:split.org][sharp inclusion/exclusion tradeoff, cycle and four-item control]].
+Treat the odds iteration as prior. Distinguish the split guarantee
+from adaptation and from the separate box projection. No novelty verdict.
+Astra independently checked the minimax proof, the printed update
+and both cycling and finite-horizon examples. Parent checked the
+tolerance and stopping-rule references. No public text changed.
+
+[[file:2026-12-13-scaling.org][Simultaneous scaling and adaptive sharpness]] · A published scaling
+rule yields the two exponents at smaller step sizes. Both historical
+originals remain access gaps. The four-item lower example and padding
+argument allow arbitrary choices of two common exponents.
+
+Astra checked [[file:2026-12-13-scaling.org][the adaptive proof]] at 8f84546cd including the two
+slope signs, the order of limits and arbitrary unbounded choices
+across inputs. Clarified finite-R marginals. The guarantee concerns
+two global nonnegative exponents chosen for a single step. It does
+not bound multi-step strategies or coordinate-specific corrections.
+
+[[file:2026-12-13-box.org][Bandit boxes and cyclic KL corrections]] · [[file:2026-12-13-passes.org][Pass count and checkpoint memory]].
+Fresh Astra accepted 3a283d3ed with minor clarifications. Applied
+the complement transform and charged a fresh marginal pass. The
+directed follow-up checked the recurrence and checkpoint argument
+and supplied the every-order and comparator refinements. On this
+family one sweep wins against log₂ T + O(1) exact simultaneous
+passes from zero. Use this as the losing control for Opus. Keep
+the general rate and the actual hardware comparison separate.
+
+* Retrieval audit, comparison limits and referee decisions
+:PROPERTIES:
+:ID: org:01a2716b-da70-704a-9d8f-64c893895bb7
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+Private comparison complete. Lead with [[file:2026-12-13-variance.org::*Two updates with one marginal computation for a proposed retrieval audit][the 64-of-4,096 retrieval audit]]
+for [[file:~/src/ergodis-private/notes/C1675/index.org][Ergodis C1675]]. Begin at uniform scores. Two updates need one
+marginal computation to fit, with a second if displaying actual
+final rates. The [[file:2026-12-13-variance.org::*Why the first update alone can fail][two-group control]] exposes the floor violation.
+Label auxiliary and achieved rates separately. The fit certificate
+requires the stated precision checks. The [[file:2026-12-13-variance.org::*Reusing the table for a draw][draw guarantee]] assumes
+exact sampling. Opus owns code and timing. Compare scalar and
+batched SIMD at matched accuracy including table traffic, checks
+and sampling. No public paper scope or speed claim approved.
+
+1. [[file:2026-12-13-slow.org][Every cyclic order can be slow]] · Astra accepted d13424b07
+   with minor changes applied at b255d3238. On this dense family
+   from zero correction every adaptive permutation takes Θ(n log n)
+   sweeps for inverse-polynomial dual error. The half step takes
+   O(log n) and the full step O(1) passes. The weak bandit test
+   already passes at initialization. Do not export this separation
+   to that test, repeats, hybrids or the distinct sparse workload.
+2. [[file:2026-12-13-cyclic-sources.org][Threshold start and upper bounds]] · Astra accepted 08917b39e
+   with minor changes and checked the fixed-box extension f221b125c
+   directly. The vertex spacing can be tiny. [[file:2026-12-13-singleton.org][Equality sweeps]]
+   passed independent Astra review at d5b383562 with minor changes
+   in b255d3238. Retain the [[file:2026-12-13-passes.org][reverse control]] against the half step.
+3. [[file:2026-12-13-full-step.org][Full odds and clipping]] · Astra accepted caa84b817 with
+   clarifications and rechecked the all-size argument at 6b897cb4d.
+   Credit the prior equality rule and [[file:2026-12-13-odds-sources.org][rejective expansions]].
+   Astra confirmed the deductions at d28384fbd conditional on
+   the expansions. Original-source gaps remain before priority.
+4. [[file:2026-12-13-variance.org][Finite proof and numerical contract]] · Fresh Astra reads at
+   46688d27b, 9e1961eaa and 0c9dc2082 accepted with minor changes.
+   Sol independently checked the sparse and centered estimates.
+   The final read checked the one-update obstruction and two-update
+   constants. Applied clarifications at 5812b479e. Directed Astra
+   follow-up verified the exact sampler and acceptance bound.
+   Earlier sufficient counts are superseded. The mystery ledger
+   distinguishes proved guarantees from measurements still owed.

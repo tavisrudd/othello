@@ -65,68 +65,19 @@ switch between fast and exact modes and an independent check.
 :ID: org:01a270a7-f696-710f-8d0c-ff66dd181f2c
 :ADDED: [2026-12-13 Sun 11:26]
 :END:
-Tavis clarified the task after allocation. Price the decision to
-compute under uncertainty, keep both modes certified, and allow
-a background exact result to inform next-tick correction. The
-creation log reflects the earlier actual-cause question. The
-current heading and this map govern. Private proposal only.
-
-1. [[file:uncertain.org][Start with the two uncertain channels]]. The sensor reports
-   a state. The actuator produces a result. Retain a joint law
-   or a compatible set over both, including shared causes,
-   missing receipts, timeouts and any committed work. Show the
-   hand control at radius 3.50, 3.30 and 3.00. Separate numerical
-   error, physical limits and model mismatch.
-2. [[file:modes.org][Price both proofs before dispatch]]. Certified approximate
-   provides a checked feasible action, quantitative loss or
-   state bound and admissible continuation. Certified exact
-   proves optimality for the declared model. A fast heuristic
-   can earn either certificate. A late optimum cannot authorize
-   an earlier deadline miss. Keep verification and fallback time.
-3. [[file:async.org][Use late results to correct the current decision]]. Bind the
-   result to its old snapshot and record the applied command.
-   In the delayed linear example a verified missed correction
-   contributes at two successive deadlines. The loss determines
-   the optimal correction. Use [[file:recourse.org][the uncertain reservation case]]
-   for irreversible commitments. A new solve cannot undo them.
-4. [[file:cadence.org][Reserve sustained capacity]]. In the stated scalar model,
-   exactly two E slots per nine ticks suffice in the worst case.
-   Test any proposed rolling budget by the finite inequality.
-   This prices guarantees with common deadlines, not throughput
-   for a background E job on every tick. Compare [[file:shift.org][the two-shift dispatch]] at hard deadlines versus priced losses.
-5. [[file:sources.org][Decision evidence]]. Use Halpern and Pass for the cost
-   of choosing a procedure and Pearl for the effect of acting.
-   The [[file:../2026-09-05-c1062-closeout-synthesis.md][C1062 review]] warns against assuming compilation saves
-   time. [[file:../2026-09-13-c1178-ergodis-framing.md][C1178]] and [[file:../2026-07-17-c252-decision-focused-fault-discovery.md][C252]] are closer to the budget and common
-   action questions. No priority claim from nine partial sources.
+[[file:uncertain.org][Sensor and actuator uncertainty]] · [[file:modes.org][cost of proof]] · [[file:async.org][late correction]] · [[file:recourse.org][commitments]].
+Use [[file:cadence.org][the scalar budget]] and [[file:shift.org][two-shift dispatch]]. A late exact result can
+inform the next tick. It cannot change the action already taken.
+[[file:sources.org][Decision evidence]] · [[file:../2026-09-05-c1062-closeout-synthesis.md][C1062]] · [[file:../2026-09-13-c1178-ergodis-framing.md][C1178]] · [[file:report--details.org::*Timing, uncertainty and worked decisions][Timing, uncertainty and worked decisions]].
 
 ** Review and limits
 :PROPERTIES:
 :ID: org:01a270a7-f696-710f-8d0c-ff65ada1325f
 :ADDED: [2026-12-13 Sun 11:26]
 :END:
-- Fresh Astra on modes.org 95d2332a5 required the product-law
-  restriction and consistent future-token accounting. Directed
-  recheck accepted 2a1cf51fc. Fresh Astra on cadence.org
-  39e5f35bf confirmed the sharp budget, including irregular
-  schedules. The follow-up at e0fd0670c verified the rational
-  plateaus and the almost-everywhere conclusion.
-- Fresh Astra on Sol's shift.org e49200cdd and a separate read
-  of recourse.org 4d3ab2497 and uncertain.org 20132d0e9 confirmed
-  the arithmetic and required explicit timing. Condition on all
-  information available before paying. Require the outcome before
-  both fallback deadlines. Addressed at e0fd0670c and 8f03e611d.
-- Fresh Astra on async.org afaad23c5 verified the causal
-  recurrence and uniform bound. For a projection to be minimax
-  require the same uncertainty ball across candidate commands.
-  If effectiveness depends on the command, optimize the radius
-  and center together. See b8ca6de0d and the policy-tree and
-  quadratic-loss checks at 05483c773. Directed recheck passed.
-
-The mystery ledgers separate analytic results from the still
-unknown prices of proof, contention and physical inference.
-[[file:../C1533/2026-12-13-budget.org][C1533]] gives the one-window replay test and compares prior
-work. Opus retains implementation choices. No Ergodis changes.
+Astra checked the proofs and timing corrections. [[file:report--details.org::*Controller review history][Controller review history]].
+See [[file:../C1533/2026-12-13-budget.org][C1533]] for replay and prior work. Proof cost, contention and
+physical inference remain unmeasured. Opus owns implementation.
 
 * Related work on sensing, knowledge and decisions
 :PROPERTIES:
