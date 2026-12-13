@@ -4,7 +4,9 @@
 Private theorem. Assumptions and notation as in [[file:2026-12-12-kummer-codes.org][the code construction]].
 Terra independently checked the [[file:kummer-review.org][distance-two criterion]] and the
 [[file:2026-12-12-factor-signs.org][factor law]], and derived the rational classification below.
-We give a shorter torsion test. No priority claim.
+We give a shorter torsion test. Sol independently checked the descent
+and matching bound at a32801af3. The list of odd-u residues below
+includes the correction for v congruent to two modulo four. No priority claim.
 
 * Classification
 :PROPERTIES:
@@ -88,7 +90,7 @@ Both original images contain \(-1\) and \(-3\) from the roots
 \(-4,-3\) in the first case and the root \(-16\) and point
 with \(U=-12\) in the second. It suffices to exclude 2.
 In the first case the possible residues modulo eight are 7, 2
-and 6. In the second, odd u gives 3 or 2 modulo eight.
+and 6. In the second, odd u gives 2, 3 or 6 modulo eight.
 For \(u=2w\) and v odd, division by four gives
 \((N/2)^2\equiv w^2+2\bmod8\), impossible.
 
