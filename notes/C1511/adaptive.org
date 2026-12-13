@@ -5,9 +5,9 @@
 :ID: org:01a27086-eef4-77ac-96cd-5dfaede6b082
 :ADDED: [2026-12-13 Sun 10:50]
 :END:
-Use the model and d=n+3 of [[file:settings.org][the fixed-setting proof]]. On any
-box containing a relative neighborhood of zero, d is the
-minimum worst-case number of exact population readings R(s)
+Use the model and d=n+3 of [[file:settings.org][the fixed-setting proof]]. For 2≤n≤7 on any
+bounded box containing a relative neighborhood of zero, d is the
+minimum worst-case number of exact population readings R(s) to identify all parameters
 even for a deterministic adaptive receiver. In fact allow the
 receiver to ask for successive power moments starting at order
 one, interspersed with arbitrary positive settings. Count each
@@ -18,7 +18,8 @@ queries about the distribution.
 Here is the stronger quantifier. There is a fixed interior
 channel A such that for *every* transcript at A of length at
 most d−1 there is another channel B matching all its answers.
-The possible B's stay at a common positive distance from A.
+There is ε>0 independent of the transcript such that one
+can always choose a matching B at distance at least ε from A.
 B may depend on the settings. An adaptive rule follows the same
 branch because its past replies agree, with no continuity
 assumption on the rule. This does not address randomized success
@@ -90,9 +91,9 @@ Put f(q)=E_b exp(−ρ q H)−E_a exp(−ρ q H) for the original
 powers. The [[file:../C1527/signal.tex][conditional Gaussian integral]] makes differences of
 actual R(s) equal to s times the displayed integral operator
 on f. Also the first k derivatives of f at zero encode the
-first k original moment differences. Hence matching the entire
-list is equivalent to P=0. Pad any short or repeated list with
-fresh settings so the square system applies.
+first k original moment differences. First discard repetitions and pad short lists with fresh
+settings. Matching the padded list is equivalent to P=0 and
+suffices to match the original transcript.
 
 On this fixed ball,
 \[

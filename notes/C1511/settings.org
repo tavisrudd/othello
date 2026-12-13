@@ -16,7 +16,7 @@ Write H for received power, m_j=E H^j, and
 For any d distinct positive numbers a_i and all sufficiently
 large S depending on the box and these numbers, the d readings
 R(S a_i) are bi-Lipschitz equivalent to the first d moments.
-Distances are maximum norms. Constants depend on S. In particular
+Here R(s)=sF(s) in C1527 notation. Distances are maximum norms. Constants depend on S. In particular
 the inverse for parameters is Hölder of order 1/d. This holds
 also for relative reading errors since R(s)≥s/(s+m_1).
 
@@ -61,13 +61,12 @@ powers still give an invertible matrix.
 :END:
 Write f(w)=Σ w^j/(j!)² and b_j=[w^j] log f(w). The entire function
 \[
- B(z)=E f(-zH)=e^{-sz} f(tz^2)\prod_i f(-z x_i)
+ B(z)=E f(-zH)=e^{-\tau z} f(tz^2)\prod_i f(-z x_i)
 \]
-uses s here only for the noise trace, as in the sign test.
+uses τ for the noise trace.
 The equality follows by the angular average there and analytic
 continuation. Absolute integrability on compact z sets follows
-from the bound exp(2√(|z|H)) and Gaussian tails. Below write τ
-for the trace. We show |ΔB|≤Cδ near z=0 and ≤Cδ(1+|z|)^N
+from the bound exp(2√(|z|H)) and Gaussian tails. We show |ΔB|≤Cδ near z=0 and ≤Cδ(1+|z|)^N
 along a horizontal ray just above the positive real axis.
 
 ** Transfer the sign test to smooth functions
@@ -83,7 +82,7 @@ Let k=deg Q≤n−1 and l=k+2. Its equations (1), (3), (4) give
  \int x^3 |D(x)Q(x)|\,dx=O(\delta)
 \]
 for polynomials through degree n+1, using the coefficient norm.
-Omit the noise term when β=0. Let g be smooth on the fixed path
+Set M=∏(β+r_i) even at β=0, where the noise term is omitted. Let g be smooth on the fixed path
 interval [0,L]. Interpolate by P of degree <l at zero twice
 and at every root of Q, counting multiplicities. The interpolation
 remainder is bounded by C||g||_{C^l} x²|Q(x)|, hence
@@ -212,8 +211,8 @@ exactly ΔR(s) and proves the claimed uniform expansion.
 :ADDED: [2026-12-13 Sun 10:49]
 :END:
 Take any d−1 distinct settings and scale all powers and noise
-eigenvalues by ρ. Undo the Vandermonde as above with S=1/ρ
-and d−1 rows. On compact neighborhoods of the [[file:../C1501/lower.org::*Two regular branches and controlled separation][two regular fits]]
+eigenvalues by ρ. Subtract one from each reading, invert the
+Vandermonde with d−1 rows and multiply row j by ρ^(−j). On compact neighborhoods of the [[file:../C1501/lower.org::*Two regular branches and controlled separation][two regular fits]]
 the resulting map tends in C¹ to the first d−1 moments.
 Indeed finite geometric division leaves a remainder of order
 ρ^d before rescaling even after one derivative. Couple the
@@ -246,5 +245,5 @@ vertical shift avoids the real path zeros without assuming
 positive definite noise. Fixed mixtures of early direct moments
 and transform settings cost the same total for sufficiency.
 The proof gives no practical crossover setting. Precision for
-the specific pair, adaptive count and behavior above seven
+the specific pair, [[file:adaptive.org][adaptive count]] and behavior above seven
 remain separate. No general priority claim.
