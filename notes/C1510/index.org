@@ -72,3 +72,15 @@ and [[file:2026-12-13-bridge.org::*Exact replay cost and controls][exact replay 
 are new private checks. Obtain an independent mathematical read,
 compare mixture results, then settle inclusion with Tavis. No draft
 approval or product change.
+
+Astra mathematical report on 7b2188c45 lines 1–299, followed by
+calibration against the proposed charter. Minor revision. The
+reviewer identified the component lower bound and attaining grid
+as the main advance. Checked partition transfer, mixture orientation,
+endpoint cases and expected replay costs. Applied the essential
+full-range condition, defined overlap and separated finite tolerance
+from asymptotic order. Second read passed the additional discrete
+entropy proof. The corresponding expected shared fair-bit order
+is now explicit. The bound concerns shared choices with conditionally
+independent batches, excluding local draws. No priority conclusion.
+These reads cover an application extract only.

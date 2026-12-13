@@ -11,8 +11,8 @@ fixed-budget application after the continuous theorem. Its four
 columns make a test the reader can do by hand. The same partition
 proves two different answers. A second question then earns a place
 in a supporting section. How much coordination is needed when one
-setting served many batches? Use the policy mixture below subject to
-independent review. Keep the [[file:../C1527/scale.tex][local probability proof]] in the
+setting served many batches? Use the reviewed policy mixture below subject to
+the inclusion decision. Keep the [[file:../C1527/scale.tex][local probability proof]] in the
 private collection as an independent control. The application needs
 neither fitted weights nor a claim about marginal fitting.
 
@@ -24,7 +24,8 @@ positive baseline weights, no surviving evidence about the multiplier
 and no additional samples. The task is randomized reconstruction of
 the law. It cannot identify the list drawn in a past audit. All
 numbers below concern synthetic policies and worst total variation,
-defined as half the sum of absolute differences.
+defined as half the sum of absolute differences. Overlap means one
+minus total variation.
 
 * A common continuous calculation
 :PROPERTIES:
@@ -161,6 +162,8 @@ changing all six weights cannot compete with the mixture.
 :ADDED: [2026-12-13 Sun 09:37]
 :END:
 
+For the rest of this argument restore the full range
+\(0\le t\le\infty\) including the two limiting laws.
 The setting is identical in every batch. The decision concerns the
 joint law of all N lists. Conditional on total score the multiplier
 again cancels. The polynomial is \(D^N\), leaving at most \(rN+1\)
@@ -197,7 +200,25 @@ independent component has its own mean within \(2w\) of at most
 one center. With fewer components than centers some window lies
 at least w from every component mean. The same tail estimate
 gives overlap at most \(4N^{-8}\) there, regardless of the mixing
-weights. This lower bound counts components, not bits of entropy.
+weights. This counts components. A discrete shared choice also requires
+entropy of order at least \(\log(1/a_N)\) bits. To see it,
+group the components according to the center within \(2w\) of
+their mean, leaving any others in a residual group. For each
+center, the associated group has probability at least
+\(c a_N-4N^{-8}\) if the worst overlap is at least \(c a_N\)
+for fixed \(c>0\). Indeed outside the group a component reaches
+the window with probability at most \(2N^{-8}\), and the truth
+misses it with probability at most \(2N^{-8}\).
+Of the J center groups, at least half have probability at most
+\(2/J\). These groups alone contribute at least
+\[
+   (J/2)(c a_N-4N^{-8})\log_2(J/2)
+\]
+bits for large N. Grouping can only decrease entropy and
+\(J=\Theta(1/a_N)\). The uniform construction below matches this
+order. This is entropy of the shared index, excluding private
+draws within batches. It says nothing about a continuous latent
+variable or about a simulator with unrestricted interbatch messages.
 
 ** A discrete policy choice achieves the rate
 :PROPERTIES:
@@ -295,7 +316,10 @@ Compare at matched joint TV and full-list output.
    grid center then has continuous risk between the grid optimum
    and that optimum plus ε. This costs a separate ordered solve on
    the grid. The much coarser policy mixture above buys an overlap
-   order, not additive ε accuracy.
+   order. It supplies no prescribed finite-N additive ε guarantee.
+   Indeed the excess risk of any decoder is at most the optimal
+   overlap, so even a bad decoder has vanishing additive excess
+   in this asymptotic regime.
 
 * Proposed charter and claim gates
 :PROPERTIES:
@@ -316,8 +340,9 @@ distinct from conditional reconstruction.
 - Evidence map. Use the [[file:../C1492/2026-12-13-centers.org][finite path theorem]], the [[file:../C1492/2026-12-13-binomial.org][continuous envelope]],
   the [[file:../C1492/2026-12-13-search.org][search]], [[file:../C1492/2026-12-13-rounding.org][rounding]] and [[file:../C1492/2026-12-13-bits.org][bit]] arguments for the parent. The
   [[file:../C1527/review.org][booklet review]] covers its own version only. The general
-  finite tilt transfer, tied control, policy count bound, discrete
-  replay and cost comparison here need independent review.
+  finite tilt transfer, tied control, policy count and shared entropy
+  bounds, discrete replay and cost comparison received independent
+  mathematical review. See [[file:index.org][the disposition]].
 - Calibration. No new external papers read in this pass. Carry
   [[file:../C1492/comparison.org][the provisional comparisons]] with their own depths and hashes.
   Apply entries 1, 2 and 3 respectively to the constant observation,
@@ -349,8 +374,12 @@ distinct from conditional reconstruction.
 The repeated-batch order can be attained by choosing an ordinary
 policy once. The matching lower bound explains the number of
 independent components needed even if the component laws differ by
-batch. Neither the number of random bits needed for optimal shared
-coordination nor the leading overlap constant follows. The grid
+batch. The discrete entropy lower bound also lower-bounds the
+expected shared fair bits, since the terminating bit strings form
+a prefix code and the shared index is their function. Uniform
+rejection matches the order for the stated overlap rate. The sharp
+constant, exact minimax replay cost and leading overlap constant
+remain open. The grid
 constant is deliberately loose. The six-document exact center is
 a mixture of witnesses, but no general finite-N equality is used.
 Compare exact count centers and policy mixtures before claiming one.
