@@ -1,6 +1,10 @@
 #+title: C1521 · Faster Bayesian and variational calculations
 #+date: 2026-12-13
 
+Update 13 December · [[file:../C1523/priority.org][C1523 supersedes the Fisher recommendation]].
+Cesari and Colomboni give factor 2. The estimates below are historical.
+Start with [[file:../C1524/index.org][marginal fitting]] for the follow-up.
+
 Private research note. A calculation below extends [[file:../C1485/2026-12-13-proof.org::*One covariance action and its lift][C1485]]. See the [[file:astra-fisher.org][independent review]] and [[file:index.org][disposition]]. The comparisons count operations. No run,
 priority claim or change to a release follows.
 

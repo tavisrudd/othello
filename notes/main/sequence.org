@@ -103,9 +103,13 @@ Record failures, remaining gaps and surviving results on the card.
   before [[file:../C1522/entropy.org][the sharp bit proof]] and [[file:../C1522/tracking.org][the tracking result]]. First check
   compact-domain entropy precedents. A separate candidate, outside
   the seven. Keep bit counts distinct from eligible record counts.
-- [[file:../C1521/bayes.org][C1521 · Bayesian and variational methods]] puts the fixed-size
-  Fisher solve first. [[file:../C1521/astra-fisher.org::*Major comments][The improved condition-number bound is 8]].
-  Check prior covariance bounds and finite precision before a speed claim.
+- [[file:../C1521/bayes.org][C1521 · Bayesian and variational methods]]. [[file:../C1523/priority.org][C1523 credits the sharper prior bound]].
+  Two private candidates outside the seven, in order of expected value.
+  1. [[file:../C1524/index.org][C1524]] · Fit inclusion rates while always selecting exactly m items.
+     Test the half-step against existing fitting methods and the bandit projection.
+  2. [[file:../C1525/index.org][C1525]] · When a Fisher solve is needed, bound its remaining error
+     after each step. Check prior conjugate-gradient bounds before promotion.
+
 Opus can run Ergodis [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] in parallel. No speed claim follows from a theorem.
 
 ** Overnight development order · 12–13 December

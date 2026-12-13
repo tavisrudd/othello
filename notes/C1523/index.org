@@ -42,3 +42,6 @@ Private comparison and analytical proofs in notes/C1523/. No product edits. Requ
 :END:
 
 Continue [[file:../C1521/index.org][C1521]]. Compare the normalized covariance bounds, probe sharpness and isolate what survives prior work.
+
+[[file:priority.org][Decision and bounded adjacent pass]] · [[file:sampling.org][source comparisons]] · [[file:astra.org][damping and residuals]] · [[file:extremes.org][iteration proof]].
+Use the imported factor 2. Continue [[file:../C1524/index.org][C1524]] first, then [[file:../C1525/index.org][C1525]].

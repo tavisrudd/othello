@@ -52,6 +52,10 @@ Private in notes/C1521/. Provide ranked applications, genuine cost comparisons a
 
 Explore our results for Bayesian and variational computational gains. Include exact scope and strongest baseline. No product changes.
 
+Update 13 December · [[file:../C1523/priority.org][C1523 supersedes the Fisher recommendation]].
+Cesari and Colomboni give factor 2. The estimates below are historical.
+Start with [[file:../C1524/index.org][marginal fitting]] for the follow-up.
+
 [[file:bayes.org][Astra xhigh report]] at f430fe1de · [[file:astra-fisher.org][cold referee]] at a4ae79872.
 Original bound 12 accepted. Applied the quotient-gradient and
 operation-count clarifications. The referee's short proof improves

@@ -1,0 +1,91 @@
+#+title: C1523 · Fisher comparison and adjacent results · 13 December 2026
+
+Zero full texts read for this comparison. Partial primary reads below
+and in [[file:sampling.org][Sol’s source record]]. This is a positive match. No global priority
+verdict. All changes are private. No release or manuscript claim.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27010-6b57-7515-92e7-a5c92228dc0c
+:ADDED: [2026-12-13 Sun 08:40]
+:END:
+
+Retire the [[file:../C1521/bayes.org][local 12 and 8 bounds]] as potential headlines. For a fixed
+number m of distinct selections with positive product weights, write
+C for indicator covariance, d for the marginal variances, D=diag(d)
+and M=D−ddᵀ/Σd. [[https://arxiv.org/abs/2607.13990v2][Cesari and Colomboni]] Theorem 1.1 (2), (3) and
+Corollary 1.2 already give M≤C≤2M. For the upper inequality apply
+C≤2D after subtracting the d-weighted mean. Adding the same PSD
+damping or restricting both forms preserves the comparison.
+
+On the contrast quotient the normalized spectrum sums to n because
+D⁻¹ᐟ²CD⁻¹ᐟ² has diagonal one and kills √d. Thus n−1 eigenvalues
+share only one unit of excess over 1. With m=1 and probabilities
+(1−2s,s,s), the contrast of the two small cells has eigenvalue
+1/(1−s), so the remaining eigenvalue tends to 2 as s decreases
+to zero. Even this simple family saturates the condition bound.
+
+* Single adjacent pass
+:PROPERTIES:
+:ID: org:01a27010-6b57-7515-92e7-a5c854f0f192
+:ADDED: [2026-12-13 Sun 08:40]
+:END:
+
+The source discussion around Theorem 1.1 and Corollaries 1.4–1.5
+resolves the earlier rounding conjecture. Credit that application too.
+The downstream bandit paper uses the comparison but solves a marginal
+box problem by ellipsoid. Two questions survived the cheap tests.
+
+1. Can one fit the rates without a Fisher solve? [[file:../C1524/projection.org][C1524]] halves the
+   dual gap and [[file:../C1524/bandit.org][matches the stated bandit projection tolerances]].
+   Highest value because the target and an actual solver are explicit.
+2. When a solve really is needed, how fast can the error fall?
+   [[file:extremes.org][C1525 proof]] uses the unit excess and matches the upper rate to
+   an absolute factor. [[file:../C1525/astra.org][Independent read]]. The categorical lower
+   example rules out interpreting this as a general solve lower bound.
+
+Do not promote ordinary diagonal scaling at zero damping as a separate
+win. [[file:astra.org][Astra’s comparison and residual analysis]] identifies a real difference
+with positive damping. A condition gap alone cannot predict runtime.
+
+* Audit trail
+:PROPERTIES:
+:ID: org:01a27010-6b57-7515-92e7-a5c79c0e7500
+:ADDED: [2026-12-13 Sun 08:40]
+:END:
+
+13 December 2026. Web title and URL screens, repeats included. Selected
+matches on fixed-size product laws, normalized covariance and inversion.
+- 18 entries
+  - ="spectral independence" "conditional Bernoulli" covariance lower bound product measure slice fixed size sampling spectral gap=
+  - ="covariance matrix" "k-DPP" eigenvalue lower bound diagonal preconditioner marginal probabilities fixed cardinality diagonal DPP=
+  - =negative correlations "one positive eigenvalue" covariance fixed-size weighted subsets product Lorentzian Rayleigh differences=
+- 19 entries
+  - ="entropy" "maximum entropy" "hypersimplex" concavity marginal probabilities Bernoulli conditional product Hessian uniform matroid stability=
+  - ="Rayleigh differences" elementary symmetric polynomial matrix Lorentzian one positive eigenvalue index spectral covariance=
+
+- [[https://airr.science/papers/ARR-2026-5P2KW45T778HQAJN/][AIRR listing]] and [[https://airr.science/papers/ARR-2026-1PNT6T3FZ49QC8WS/][second listing]], metadata or abstract only.
+  Discovery pointers, superseded by primary text for this comparison.
+- arXiv:2607.13990 v2, partial, §§1.1–1.3 in part, Theorem 1.1,
+  (3), Corollary 1.2 opening and rounding discussion. Cache hashes
+  and attribution in [[file:sampling.org][the companion]] for this and the bandit paper.
+- [[https://arxiv.org/abs/2606.00996v2][Anari, Haqi and Ma, On Rounding on the Hypersimplex]], partial,
+  introduction and Conjecture 3. The revised statement is conditional.
+  Cache arXiv:2606.00996 SHA-256
+  84d0a7af50e3bfd09b963d61e06e2a55bc9765f73dce2ce6a2f0a8919ff85ae9.
+- [[https://arxiv.org/abs/2608.12231v3][Bacchiocchi, Cesari and Colomboni]], partial, §5.1, Appendix B
+  and [[file:../C1524/bandit.org][selected algorithm and Appendix D.1 passages]]. One downstream use.
+  No exhaustive forward search, historical census or priority inference
+  for either successor. No independent audit of the imported proofs.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27010-6b57-7515-92e7-a5c62f573116
+:ADDED: [2026-12-13 Sun 08:40]
+:END:
+
+The ej and tt checks settle why a condition-only estimate misses so
+much. The trace forces an excess budget independent of dimension.
+Whether these deductions duplicate earlier iterations belongs to
+C1524 and C1525. Certified arithmetic and actual timings remain open.
+All observations answered the planned questions. No incidental lead.
