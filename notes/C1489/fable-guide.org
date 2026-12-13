@@ -1,0 +1,116 @@
+#+title: Fable · C1489 · How many changes can one loop reveal?
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eb2-2061-73b1-9ef4-18551180d72e
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Unaided read of visual_proof/loops.pdf at bfceabda5. A loop around a
+signed sum sees one independent variation for each occupation there.
+The hard case is even resonance. The guide explains separately why
+logs have to appear and why they survive scalar projection.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eb2-2061-73b1-9ef4-1854d7c038ad
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+The reader I infer knows regular singular systems, residues, symmetric
+powers and Jordan theory. The question concerns the whole solution space
+of a minimal scalar equation. The payoff is local classification and an
+inverse problem for separate classes. Simultaneous conjugacy stays open here.
+
+* Unaided retelling and correctness
+:PROPERTIES:
+:ID: org:01a26eb2-2061-73b1-9ef4-1853eb6e36a8
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+1. The two complementary subsets 14 and 23 move to opposite signed
+   sums when length four grows. At equality one loop surrounds both.
+   Equal lengths would instead be counted by occupation.
+2. Three equal slots give the pictured derivative coefficients. For
+   four distinct slots I count six chain bottoms. The general chain
+   theorem and Laplace endpoint result are imports, yielding order ten.
+3. Distinct pole degrees give distinct residue powers. Losing the one
+   regular column gives five invisible polynomials. The row test separates
+   a sixth constant. Minimal order then exhausts the scalar image.
+   Meromorphic representatives and the output-rank argument need background.
+4. A single sign flip cannot preserve a signed sum. Compression therefore
+   leaves n/2 on the diagonal. Odd n gives minus directions surviving a
+   fixed kernel after the imported reduction. Even n needs a log test.
+5. The square marks the resonant obstruction fixing V(0). Without the
+   log a pole would transform into a forbidden exponential times a rational
+   column for the dual. Simplicity and convergence are imported. The
+   injective obstruction gives as many independent changes as occupations.
+6. Transfer to the original system preserves block sizes. For four slots
+   inspect the linear term since the constant vanishes. A lost variation
+   would be polynomial. The factorial reversal including the terminal
+   zero would contradict simplicity again. Two double blocks and six
+   singletons use all ten dimensions at zero.
+7. At infinity the step into level zero dies. The surviving bottom at
+   level one tests nonzero under the scalar functional. I can subtract
+   the indicated kernel intersections and difference the ranks to recover
+   4,2,2,2. The gauge and the chain decomposition are supplied.
+8. Telescope the infinity counts, fill the middle from total finite ranks
+   less order, then invert the root multiplicities. Both sample rows give
+   masses 0 through 5 once, while the second moments are 9/2 and 11/2.
+   The germ is genuinely extra information.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eb2-2061-73b1-9ef4-1852c8dcc8fb
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+The two pole transformations are easy to confuse in prose alone. The
+arrows in 05 and 06 make their opposite directions legible. The cover
+question gets a definite answer at 06. Plates 07 and 08 earn their place
+by reusing the chains of 02.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26eb2-2061-73b1-9ef4-185146d4e1fd
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+State the range of n once at the start, including the one-slot boundary
+if intended. The import of the log-free representatives on 03 would be
+easier to trace with an explicit pointer. On 06 the assertion Q(0)=SC(0)
+uses the constant terms of the differential equation with the log
+derivative retained. Showing that relation beside SQ(0)=0 is essential
+and works here.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26eb2-2061-73b1-9ef4-1850cbc2acd0
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+On 07 the numbers subtracted at powers one and two agree for different
+reasons. Giving one calculation, e.g. four blocks longer than two minus
+one, would help. Name the new U on 07 as a fresh variable after the dual
+one on 05.
+
+* Calibration after the unaided read
+:PROPERTIES:
+:ID: org:01a26eb2-2061-73b1-9ef4-184f04a69d3b
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Checked proof.org at 232d7af3a including Y, the control table in
+controls.org and the audience in guide.org. T permits n ≥ 1.
+D and E support the two separate injectivity arguments. The nonzero
+first-degree test is specific to n=4 here. The general polynomial
+exclusion needs only Q(0) in the eigenspace, including at n=2.
+The powers on 07 use intersections with the invisible space, without
+identifying that space with a subset of coordinate chain ends.
+The printed recovery procedure agrees with Y. When n is odd the
+infinity class alone already suffices for multiplicities.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eb2-2061-73b1-9ef4-184e5e883a16
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Accept as a private visual guide. The key test is whether a reader can
+explain the two independent changes despite two zero constant terms.
+The diagram and the adjacent recurrence do that. The few scope and
+navigation suggestions are optional for this audience. No manuscript
+or release decision is implied.

@@ -1,0 +1,111 @@
+#+title: Fable · C1490 · A quarter of the power
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eb2-2070-73c8-8815-68c3e07988f0
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Unaided read of visual_proof/quarter.pdf at b32be902d. Four tiny changes
+can remove a density singularity at power 1/4 while preserving mean power
+and all six half-mass matches. A separate construction shows that deciding
+singularity can encode an exact subset choice even closer to equal weights.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eb2-2070-73c8-8815-68c24c06c1f7
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+A probability or applied mathematics reader can follow the receivers and
+the reduction. The exact coefficient needs familiarity with stationary
+phase and the complexity statement assumes standard counting classes.
+The test is exact and local. The moment gap gives no sampling bound.
+
+* Unaided retelling and correctness
+:PROPERTIES:
+:ID: org:01a26eb2-2070-73c8-8815-68c12c673b90
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+1. Only two terms can total 2b. Opposite offsets work four ways in A and
+   never in B. Off-diagonal phase terms vanish, so the common offset sums
+   and square sums explain the common mean.
+2. A slanted path has a velocity with a radial component. At positive
+   critical power the arrows therefore align. Reverse mass p to lose 2p
+   from unit length. Orienting by the resultant selects p=1/4 uniquely.
+3. Near equality fixes the number reversed and hence the signature.
+   Four identical phase arrows add. I can check the Hessian restriction
+   and determinant from the supplied formulas. Stationary phase supplies
+   the asymptotic. A nonzero leading term rules out local smoothness,
+   while no critical point gives smoothness. Cancellation outside the
+   promise leaves the answer undecided by that leading term.
+4. Both ways of choosing a labelled one survive as tags totaling 181.
+   The low part cannot carry. Quotient digits force one choice per row.
+5. The pads cannot appear and force total 4U. The large shift separates
+   sizes without changing which m choices work. I can check the strict
+   exponential bound. The source counting theorem is an import. The
+   odd family cannot support this construction at that precision.
+6. Return to the receivers. Opposite sums of two offsets still match in
+   six ways because reflection acts by complementation on pairs. Equal
+   sums within P would force a forbidden reflected partner.
+7. Angular averaging leaves the squared binomials 1,4,1 and a recurrence
+   with controlled integer sizes. Equal means leave the fourth-power
+   change to decide the second power moment. The three nonzero factors
+   give a cubic sum of −24 and the displayed positive difference.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eb2-2070-73c8-8815-68c04ece4178
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+The receiver comparison gives a concrete reason to care about a precise
+target. The switch of examples on 04 and return on 06 are explicit.
+The final factorization particularly rewards remembering the reflection.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26eb2-2070-73c8-8815-68bfcffa425e
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Keep the proximity promises distinct. The eight-path example qualifies
+for the analytic argument, while the complexity claim needs a growing
+family. A reader should not infer that the odd family inherits the
+exponential promise. The last paragraph on 05 supplies this safeguard.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26eb2-2070-73c8-8815-68bedf90562b
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Plate 03 could give the reduced Hessian diagonal and the rank-one vector
+right beside the determinant for readers unfamiliar with deleting a
+rotation coordinate. On 04 the example uses L=15 because 05 needs room
+for pads. Explaining that choice would connect the two plates sooner.
+
+* Calibration after the unaided read
+:PROPERTIES:
+:ID: org:01a26eb2-2070-73c8-8815-68bd8bfab2f3
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Checked proof.org at e99c4d7d3, opus.org and the audience and scope
+in guide.org. Sections B–D and G agree on the rotation quotient,
+positive Fourier sign, pad sizes, strict bound and prefix cost. The
+factor and sign of the receiver gap agree with opus.org. The intended
+focus on the even power case explains why the other laws, odd
+construction, width and rank results are absent.
+
+One wording risk emerged on 05. The phrase “positive binary fractions”
+can suggest dyadics. Section A allows rational numerator and denominator
+encoded in binary. Normalization by nB+4U does not ensure dyadic output.
+Also include distinctness explicitly in the list of input checks. The
+preceding construction establishes distinctness and the omission is
+easy to remedy without changing the argument.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eb2-2070-73c8-8815-68bc1f6435d9
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Accept for private use with the encoding clarification recommended on
+05 before wider circulation. The construction and receiver example
+answer the advertised question. A dyadic hardness claim would require
+different evidence. This review does not approve a manuscript or release.

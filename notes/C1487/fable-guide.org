@@ -1,0 +1,104 @@
+#+title: Fable · C1487 · Which fit gives the shorter recurrence?
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eb2-204c-750e-bc80-ac24d483529e
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Unaided read of visual_proof/clustering.pdf at c854aa6f0. The guide
+makes the distinction between optimizing a product and optimizing an
+actual width tangible. A larger count grid can give a shorter recurrence.
+The proof reverses that observation to encode an exact subset choice.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eb2-204c-750e-bc80-ac23f44f3b0e
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+I infer an algorithms reader comfortable with rational input, approximation
+schemes and reductions. They can start without knowing random walks. The
+claim concerns feasible partitions under a sufficient quadratic certificate.
+It does not optimize over all fits meeting the true response tolerance.
+
+* Unaided retelling and correctness
+:PROPERTIES:
+:ID: org:01a26eb2-204c-750e-bc80-ac224b71d56b
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+1. Square the gaps and divide by 256. A costs 1/256, B uses the whole
+   allowance of 4/(3·256). The supplied response estimate turns this
+   into a uniform guarantee. Its symmetry argument and especially the
+   separate sphere certificate depend on Section C.
+2. Complementing the count tuple exchanges the two strict sides. A misses
+   the target modulo three, B hits twice per slice. I get 15 versus 14
+   pairs, hence 14 versus 13 for the sphere using the imported width law.
+3. Uncrossing saves twice the rectangle area at fixed capacities.
+   Refit and merge to see why intervals suffice for D. Prefix minima add
+   exact errors at rounded charges. Each factor costs at most one extra
+   power of γ, so at most n powers are lost. Section A supplies bit cost.
+4. The four paths each visit rank three once. Each increasing path takes
+   at most one mass hit. The rings identify rank, even where mass differs.
+   The imported central bound makes the correction relatively small for
+   large n. Exhaust small n. The unary threshold bounds verifier work.
+5. A witness divides the middle items to achieve p and p+1. I can check
+   the sum and step vector. Section B supplies the input construction,
+   the two-group restriction and the numerator gap. The longer horizontal
+   run then costs more hits than d², forcing the intended ratio.
+6. The odd divisor must be both small by reduction and large for nonzero
+   d. This forces equal sizes. Imported separation fixes the outer items,
+   so the chosen middle sum recovers U. The crossed choice for U=2 is
+   necessary. With a polynomial threshold, half a unit of slack suffices
+   to recover a witness from a hypothetical fully polynomial scheme.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eb2-204c-750e-bc80-ac2192b6fb7c
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+The repeated cover grid and the late return of crossing assignments work
+especially well. The final conclusion answers both approximation questions.
+The greatest jump in pace is from the paths to the two algorithm regimes.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26eb2-204c-750e-bc80-ac20e4501d0f
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+No blocking issue. Plate 04 is the place I would pause. The binomial
+comparison needs the middle probability for the unweighted sum of counts.
+A short phrase about the two central ranks for odd n would prevent
+applying the comparison to one arbitrarily shifted window.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26eb2-204c-750e-bc80-ac1faf48d91c
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Plate 05 could identify the drawn endpoints as differences of count
+vectors. Their absolute coordinates need not solve a half-mass equation.
+On 03 make the positive rational accuracy convention explicit as on 04.
+
+* Calibration after the unaided read
+:PROPERTIES:
+:ID: org:01a26eb2-204c-750e-bc80-ac1e6c704b9f
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Checked proof.org at 42ee448c1, example.org and the coverage statement
+in guide.org. Section A replaces the summands one at a time using
+both central sites when n is odd, then halves by symmetry. This settles
+my concern about 04. Section B gives precisely the dyadic argument and
+crossed k=1 witness. The seven-link arithmetic agrees. The example
+compares two fits, which is enough for the cover question. The general
+sphere test and conversion of budgets in C remain imports. In particular
+the 2E planar test on 01 must stay confined to that model.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eb2-204c-750e-bc80-ac1d583d81e8
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+Accept as a private visual companion. An algorithms reader can reconstruct
+the two decisive comparisons and identify the cited inputs. The suggested
+clarifications are optional. This read does not approve a manuscript or
+release.
