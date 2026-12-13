@@ -1,0 +1,138 @@
+#+title: C1492 · Astra mathematical referee report on exact search and three polarities
+#+date: 2026-12-13
+
+* Cold reading and contribution
+:PROPERTIES:
+:ID: org:01a26e88-603a-775c-837f-db7178b05b69
+:ADDED: [2026-12-13 Sun 01:32]
+:END:
+
+I read 2026-12-13-centers.org and 2026-12-13-radius.org at c31f91213,
+with particular attention to centers lines 170–242. The review concerns
+these private extracts. I checked the finite mathematics directly,
+including the imported union argument. I read the limit argument for
+context. I did not audit priority, implementations, or the rest of C1492.
+
+Centers lines 9–16 address mathematical statisticians and optimization
+readers who need a single reconstruction law for ordered alternatives.
+How small can its worst total variation error be, and how can a reader
+verify optimality? Lines 18–34 turn overlap into interval coverage.
+Lines 42–92 identify the answer as maximum path weight per vertex
+and give matching certificates, a distribution and a path. Lines
+176–188 make the search finite independently of probability precision.
+Lines 202–209 turn the abstract problem into imputation after a fixed
+observation, with all biases allowed. Dependence buys exactly 7/24
+in worst TV for three lost signs.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26e88-603a-775c-837f-db7052b0bd2f
+:ADDED: [2026-12-13 Sun 01:32]
+:END:
+
+A checkable optimum is useful even when the search procedure is
+untrusted. The second search also avoids specifying a common
+denominator to bound the number of scans. Exact comparisons remain
+essential. The sign example shows a material cost of imposing a
+product law on the reconstruction despite independence under each
+true law. This is a conditional finite example. It does not quantify
+the cost of independence for the shrinking rectangle, for general
+kernels on random firing patterns, or for an estimator's risk.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26e88-603a-775c-837f-db6f9eb42a4a
+:ADDED: [2026-12-13 Sun 01:32]
+:END:
+
+The interval property guarantees that each new row adds precisely
+its TV distance from the preceding selected row to the union area
+(radius lines 54–66). In the reverse direction the last purchase
+expiring before j has exhausted the entire intersection with j at
+its buying index. Later purchases survive to j. This gives equality
+in the cost recurrence even with partial strips and tied end times.
+A predecessor is an actual buying index, so following those pointers
+does recover a maximizing path. At a failed test the terminal cost
+exceeds one, hence the winning excess is positive.
+
+For consecutive failed tests u<v, let A and B win respectively and
+write E for weight minus trial radius times vertex count. Then
+E_B(v)>0=E_A(v), while E_B(u)≤E_A(u). Subtracting forces B to have
+fewer vertices than A, even with a tie at u. There are only n−1
+possible failing lengths. An update gives a lower bound, so the first
+successful test is exact. This includes n=1 and identical rows.
+The window example correctly visits 0, 2/9 and 1/3 under its stated
+tie choice.
+
+Uniform lifting from counts preserves TV because the true conditional
+placement agrees on each positive-mass fiber. Null fibers cause no
+problem. The three selected rows have consecutive upper levels and
+adjacent distances 7/8, giving 7/12. The overlap split at first mass
+5/12 works including equality. At p=1/2 the two outer atoms can
+contribute at most 1/4 together, forcing interior mass at least 1/6.
+Each extreme model separately demands 5/12, fixing both outer masses.
+The product bound uses the smaller extreme atom, and fair signs attain
+the bound against any distribution since some vector has probability
+at least 1/8. This comparison allows unequal fixed probabilities.
+
+* Exposition, organization and major comments
+:PROPERTIES:
+:ID: org:01a26e88-603a-775c-837f-db6e86ce7415
+:ADDED: [2026-12-13 Sun 01:32]
+:END:
+
+No blocking or substantive findings. Keep the example in which a
+longer maximizer at zero loses at the next test. It explains why the
+proof needs strict length descent only between failures. The explicit
+change of parameter domain before the sign example is important.
+The direct continuum check avoids assuming that a finite subfamily
+determining a lower bound also determines an upper bound.
+
+* Minor comments and recommendation
+:PROPERTIES:
+:ID: org:01a26e88-603a-775c-837f-db6d6fef05ac
+:ADDED: [2026-12-13 Sun 01:32]
+:END:
+
+- A1 (minor, lines 228–234). Specify “unique among reflection-symmetric
+  count laws.” This is correct in the reduced space already in use.
+  On ordered sign vectors global sign reversal alone permits moving
+  ε between two one-positive vectors and making the mirrored transfer
+  on their complements. For 0<ε<1/32−1/36 each interior vector in the
+  central region still has true mass at least 1/32 and assigned mass
+  below that value. In the outer region a single endpoint suffices.
+  This verifies why the qualifier matters if the sentence is quoted.
+- A2 (preference, lines 231–234). The full family of optimal count
+  laws follows at little cost. Split the sixth arbitrarily. Reflect
+  both laws if necessary to have p≤1/2. In the central case the
+  interior overlap is at least min(1/6,3p²(1−p)) by summing the two
+  truncated masses. With the first term use 1/4+1/6. With the second
+  the total is at least 1−3p(1−p)²≥5/9, since p(1−p)² peaks at p=1/3
+  with value 4/27. The outer case is unchanged. This includes both extreme
+  splits and requires no symmetry of the proposed law.
+- A3 (minor, lines 176–179). Say “complete failed scan.” The proof
+  uses a global winner. An implementation stopping as soon as cost
+  exceeds one could return only a prefix winner. Verify that the
+  scan runs through n before using the update.
+
+I recommend minor revision for precision in A1 and A3. The mathematics
+passes as read. A2 is optional. The author can verify A1 against the
+count reduction and A3 against the terminal cost formula at lines 81–87.
+
+* Separate calibration
+:PROPERTIES:
+:ID: org:01a26e88-603a-775c-837f-db6c88785109
+:ADDED: [2026-12-13 Sun 01:32]
+:END:
+
+After the cold verdict I compared brief.org, including the proposed
+supplement and calibration passages. The methods reader and the half
+absolute sum convention agree. The extract answers the supplementary
+question of reconstruction, whereas the proposed lead concerns
+refitting nuisance after compression. Keep the scan in supporting
+material and the fixed-count example beside the conditional sign
+experiment if that scope is approved. The warning about inferring a
+critical limit from regional.org remains appropriate. The separate
+radius argument supplies its own evidence and the three-sign example
+cannot replace it. No approved charter, release decision or review of
+an assembled manuscript is implied.
