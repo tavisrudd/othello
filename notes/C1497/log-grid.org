@@ -1,0 +1,52 @@
+#+title: C1497 · The long-interval count constant
+#+date: 2026-12-13
+
+Private closeout corollary. Uses [[file:proof.org][the sharp fixed-design formula]]
+and, for deterministic adaptation only, [[file:adaptive.org][the transcript supplement]].
+Separate from the known-mass problem. No claim of priority.
+
+* Two independent limits
+:PROPERTIES:
+:ID: org:01a26e94-8cbf-76c2-a0f8-c56aa1daa992
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+Let N be the least number of exact coefficients sufficient for
+relative error ≤ ε simultaneously on a closed interval of positive
+gaps of log length R>0. Use unrestricted positive laws as in the
+proof and natural logarithms throughout. Then
+
+  N ~ R log(1/ε)/π²   as R→∞ and ε→0,
+
+with no condition on the relative rates. This applies to fixed
+designs and, conditional on the transcript argument, to deterministic
+adaptive acquisition. A geometric grid suffices at leading order.
+
+Indeed write f(u)=−log tanh(|u|/4), f(0)=∞. For u>0 expansion of
+the two logarithms gives f(u)=2 Σ_{k odd ≥1} exp(−ku/2)/k.
+By positivity and the odd Basel sum,
+
+  ∫_R f(u)du = 8 Σ_{k odd ≥1} 1/k² = π²,
+
+where the integral is over the real line. The error at log target t
+is sech(Σ_j f(t−t_j)) for log samples t_j. Integrating the necessary
+inequality Σ_j f(t−t_j) ≥ L = arcosh(1/ε) gives Nπ² ≥ RL.
+In the adaptive case apply it to the completed reference branch.
+
+Translate the interval to [0,R]. Fix 0<η<π². Choose A>0 large enough
+that 2∫_A^∞ f < η/2. Put h=(π²−η)/L. For sufficiently small ε,
+h<A and 2∫_0^h f < η/2. Use the points of hℤ in [−A,R+A].
+At every nonsampled t in [0,R] there are at least floor(A/h)
+points on each side, with the jth distance at most jh. Hence by
+monotonicity on the positive ray
+
+  h Σ_j f(t−t_j) ≥ 2h Σ_{j=1}^{floor(A/h)} f(jh)
+                  ≥ 2∫_h^A f(u)du ≥ π²−η.
+
+At samples the conclusion is immediate. This uses at most
+(R+2A)L/(π²−η)+1 points. First take both limits at fixed η,
+using L=log(1/ε)+O(1), then let η decrease to zero. Projecting
+the two padding sets onto their nearest endpoints only increases
+the potential if repeated visits are allowed. The unprojected grid
+uses distinct values. Neither construction prices approximate
+samples or the arithmetic of the optimal rational estimator.
