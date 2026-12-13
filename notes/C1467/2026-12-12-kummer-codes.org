@@ -1,0 +1,182 @@
+#+title: C1467 — Binary codes and simultaneous quadratic extensions of the projective 9-division field
+#+date: 2026-12-12
+
+Private research note for independent review. Separate from the approved
+certificate manuscript. No literature or priority claim.
+
+* Statement
+:PROPERTIES:
+:ID: org:01a26d7e-fdcc-70a0-8861-8173071f3a80
+:ADDED: [2026-12-12 Sat 20:42]
+:END:
+
+Let \(x=h+3,\ w=x^3-27,\ J(x)=(w+27)(w+3)^3/w\).
+Fix nonzero rational \(a_1,\ldots,a_n\) with pairwise distinct
+finite \(J(a_i)\) different from 0 and 1728. Put
+\[
+ q_i(x)=x^2+a_ix+a_i^2.
+\]
+Let C be a binary linear code of length n, dimension r and minimum
+distance at least three. For a basis \(c_1,\ldots,c_r\) put
+\(f_b=\prod_i q_i^{c_{bi}}\). For each rational j away from the
+branch and marked values let L be the splitting field of \(J(x)=j\),
+the projective 9-division field of an elliptic curve of invariant j.
+Adjoin to L the square roots of all \(f_b(x)\) at all twelve roots.
+
+For all but finitely many rational j the resulting extension has
+degree \(2^{8r}\), the maximum possible. In particular the r
+degree-256 extensions are linearly disjoint over L. No assumption
+of full specialized mod-nine image is required. The distance
+threshold is sharp as a uniform sufficient condition.
+
+The same conclusion holds over any fixed number field omitting
+\(\sqrt{-3}\), allowing marked parameters in that field, by the
+same argument over that field. In fact the constant-field issue in
+the proof below can also be handled geometrically.
+
+* The branch code
+:PROPERTIES:
+:ID: org:01a26d7e-fdcc-70a0-8861-8172d0f57c35
+:ADDED: [2026-12-12 Sat 20:42]
+:END:
+
+Use the modular facts in sym5-griffiths-exceptional, criterion.tex
+and levelthree.tex, before the avoider classification. On a generic
+triple \(x,\zeta x,\zeta^2x\) for a primitive cube root of unity,
+the product of the three q_i is \((x^3-a_i^3)^2\). Choose signs
+with product \(x^3-a_i^3\), and multiply these orientations for
+each row. The group is contained in \(W\rtimes G\), with
+\(W=M\otimes V\), \(V=\mathbb F_2^r\), M the four even-sign
+planes and \(G=\mathrm{PGL}_2(\mathbb Z/9)\). In particular each
+row costs at most eight binary choices. The modular splitting
+field is contained in the total field by definition.
+
+Write \(v_i\in V\) for the i-th column. At \(J(a_i)\) only the
+positions \(\zeta a_i,\zeta^2 a_i\) have odd valuation in \(q_i\).
+They are simple, and no other column is ramified there. The inertia
+element is the elementary two-sign flip \(e\) on those positions
+tensored with \(v_i\), trivial if the column is zero. Conjugation
+by geometric modular monodromy sweeps out all twelve flips since
+\(\mathrm{PSL}_2(\mathbb Z/9)\) is transitive on the twelve
+positions. The flips span M and the columns span V, so geometric
+monodromy contains W. The arithmetic group is the indicated full
+semidirect product, with constants unchanged. Over zero and 1728
+all square roots are units locally after modular splitting, and
+poles at infinity have even order. Geometric inertia there has
+unchanged order. These computations concern the generic cover.
+
+* A missing direction must ramify at least three times
+:PROPERTIES:
+:ID: org:01a26d7e-fdcc-70a0-8861-817146a769b9
+:ADDED: [2026-12-12 Sat 20:42]
+:END:
+
+Let H be any subgroup surjecting on the constant group, with
+\(N=H\cap W\ne W\). Let P be its image in G. Use the tower from
+[[file:2026-12-12-full-signs.org][the full-sign proof]], with base \(B=X_{W\rtimes P}\),
+\(m=[W:N]\), \(d=[G:P]\). For each i count the elementary
+flips e for which \(e\otimes v_i\notin N\), writing this count
+as \(r_i\). Translating the set over the d cosets counts every
+flip \(k_i=dr_i/12\) times, an integer. Above the i-th marked
+value each of these \(k_i\) base fibres contributes \(m/2\)
+to the relative ramification. Therefore
+\[
+ 2g(X_H)-2=2m(g(B)-1)+(m/2)\sum_i k_i+R_{\rm mod}.
+\]
+
+Choose one flip e and functional \(\lambda\) on W vanishing on N
+such that \(v\mapsto\lambda(e\otimes v)\) is nonzero. This is
+possible because the pure tensors with e elementary span W.
+Evaluating this functional on the columns produces a nonzero
+codeword. Hence at least three distinct \(k_i\) are positive.
+
+If the sum exceeds four the right hand side is positive. Otherwise
+some \(k_i=1\). For this i the translates of the missing flips
+partition the twelve positions. A part touching one triple omits
+at least two flips from N there, since any two sum to the third.
+As every translate has this property, no triple splits between
+parts. Primitivity on the four triples forces d equal to one or
+four. At any active triple its plane tensored with \(v_i\)
+injects into the corresponding fibre translation space: none
+of its three nonzero vectors belongs to the translated N.
+
+At zero use ST on its fixed line. At infinity use \(T^3\) on the
+line through \((0,1)\). As detailed in the full-sign proof, a
+base coset can be chosen in each case with that line active.
+In the first case it is fixed by ST. In the second its orbit
+length divides three. The specified elements cycle the three
+nonzero vectors on the embedded plane. Consequently the affine
+action on the fibre has at most \(m/4\) fixed points, since its
+linear part minus identity has rank at least two. Its remaining
+cycles have length three. At the cusp the actual relative generator
+may be T instead of its cube, which only increases the contribution.
+Each place thus contributes at least \(m/2\). Even when the sum is
+three this yields \(2g(X_H)-2\ge m/2>0\).
+
+Faltings on the finitely many quotient curves finishes the proof,
+using the actual decomposition subgroup at each deficient unbranched
+specialization. Over a field containing \(\sqrt{-3}\) work in the
+geometric group from the start. Replace G by its index-two modular
+subgroup. Its action on four lines is A4, still primitive. The
+twelve positions are transitive and ST and T are still present.
+Thus the same assertion holds over every fixed number field.
+
+* Why distance two fails
+:PROPERTIES:
+:ID: org:01a26d7e-fdcc-70a0-8861-8170ed885551
+:ADDED: [2026-12-12 Sat 20:42]
+:END:
+
+Take \(a_1=1,a_2=2\), with code generated by 11. Their J-values
+are \(12167/26\) and \(32768/19\), distinct and away from the
+modular branch values. Consider the smooth completion of
+\[
+ y^2=(x^2+x+1)(x^2+2x+4).
+\]
+It has genus one and good reduction at 5: both discriminants are
+units and the two quadratics have no common root modulo five.
+Taking \(y=x^2+3x/2+19/8\) leaves the linear difference
+\(9x/8+105/64\) between its square and the quartic. Thus
+\(x=-35/24\) gives a rational point reducing to \((0,-2)\)
+modulo five. Its difference from that rational point is nonzero
+in the kernel of good reduction, torsion-free by the formal
+logarithm over \(5\mathbb Z_5\). The curve therefore has positive
+rank. Infinitely many rational x give infinitely many distinct j,
+as the maps are finite. At each such unbranched j this root
+already has a rational square root, an extra relation independent
+of the triple products. Hence the degree is at most \(2^7\)
+infinitely often.
+
+* How many simultaneous extensions?
+:PROPERTIES:
+:ID: org:01a26d7e-fdcc-70a0-8861-816f81c524cd
+:ADDED: [2026-12-12 Sat 20:42]
+:END:
+
+Use the kernel of the binary matrix with all nonzero s-bit columns,
+each once, for \(s\ge2\). It has dimension \(2^s-1-s\) and minimum
+distance three. Thus seven marked branch values suffice for four
+independent degree-256 extensions. More generally the redundancy
+is only s at length \(2^s-1\). This is optimal among distance-three
+codes at that length by disjointness of radius-one balls. It does
+not assert optimality among all arithmetic constructions.
+
+At each good specialization, among primes splitting completely in L
+the \(8r\) free quadratic characters are jointly uniform by Chebotarev.
+More precisely one may count prime ideals of L, or rational primes
+with a choice of prime above them and the corresponding ordering
+of the roots. Over rational primes without this choice only
+conjugacy-invariant patterns are intrinsic.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26d7e-fdcc-70a0-8861-816e045bde3b
+:ADDED: [2026-12-12 Sat 20:42]
+:END:
+
+The threshold three comes from the two modular contributions in the
+borderline genus calculation. The positive-rank quartic shows degree
+loss infinitely often at distance two. This does not classify all
+distance-two inputs. For an individual such code the ranks of its
+low-weight curves and possible other quotient obstructions still
+matter. No computation or effective height bound enters the proof.
