@@ -11,7 +11,8 @@ and the following common model. An encoder broadcasts a word w of
 a binary linear code C. Each team sees its own unerased coordinates
 and its own erasure mask. Every pair of masks with at most s
 erasures TOTAL is possible for every word. No other signals.
-A fact is common knowledge if constant on the connected component
+An event is common knowledge at a world if true throughout its
+connected component
 of worlds under steps preserving either team's local view. This
 definition includes all finite orders of mutual knowledge.
 
@@ -23,7 +24,7 @@ team alone. Hence the exact common word is the coset
 
    w + D_s,   D_s = span{v in C : wt(v)≤s}.
 
-Every commonly known function of w factors through this coset,
+Every function of w commonly known at all worlds factors through this coset,
 including nonlinear decisions. In fact two local rules required
 to agree at every world also factor through it, since their
 common answer stays fixed across each step. Under a uniform
@@ -66,17 +67,19 @@ message, received as common knowledge. The message must separate
 any pair differing in two equal-syndrome positions, since one
 receiver can confuse them. In the largest class fix position 1.
 The zero word and the twelve words supported on {1,i}, i≠1,
-are pairwise confusable. Even 13 messages cannot suffice. Each
-translate of this clique within the 4096 even patterns would
-use each color once. Counting translates through each vertex
-would force 13 to divide 4096.
+are pairwise confusable. In fact at least 15 messages are needed.
+A color class of size M in the 4096 even patterns has minimum
+distance four. Every member has 78 distance-two neighbors outside.
+An outside vertex has at most six such neighbors in the class,
+since their flipped pairs must be disjoint. Hence 78M≤6(4096−M),
+so M≤292 and 14 classes cannot cover 4096 patterns.
 
 Assign distinct four-bit labels within each class, reusing labels
 between classes. Announce the XOR of labels at ones. Every
 confusable pair separates. Each receiver now
 decodes uniquely, so all 35 bits are common. This proves exactly
 four fixed-length bits, leaving the minimum alphabet between
-14 and 16. No assumption of a reliable public channel can be
+15 and 16. No assumption of a reliable public channel can be
 silently dropped. If both views are pooled privately the task
 is different again.
 
@@ -89,7 +92,7 @@ is different again.
 (abstract). Here knowing the facts in a cell is semantic. To make
 one linear fact algorithmically available, give a combination of
 visible rows and public XORs equalling its target row. A null
-vector of that observation matrix moving the target certifies
+vector of that observation matrix on message coordinates moving the target certifies
 ambiguity. Neither certificate prices the search. For a deadline
 use the [[file:../C1532/sources.org][Halpern–Pass comparison]] to price a procedure before
 assuming its output is available. In [[file:../C1522/entropy.org][C1522]] a state collision
@@ -111,5 +114,6 @@ needs a coloring of the even 13-cube at distance two. Conversely
 a coloring there extends to smaller classes by zero padding
 and translating odd parity to even by one fixed flip. Sum the
 colors modulo the palette size over classes. Only one class
-changes per confusing pair. Thus the reduction is exact.
+changes per confusing pair. Thus the reduction is exact. Dropping the parity bit gives
+the square of the binary 12-cube (distance one or two).
 No priority or chromatic-number claim beyond the bounds here.

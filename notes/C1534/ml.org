@@ -69,9 +69,10 @@ For fixed z and remaining labels i,j the conditional contribution is
 It is concave by the perspective inequality for entropy. Thus its
 minimum occurs at a vertex. The best vertex and command type at one
 report can be used at all three reports by permutation. This attains
-the lower bound over every channel and command. Independent random
-coins cannot improve it, since revealing the coins can only decrease
-conditional entropy and then gives a mixture of deterministic rules.
+the lower bound over every channel and command. Independent command
+coins drawn after Y cannot improve it. Revealing those coins lowers or preserves
+conditional entropy and gives a mixture of deterministic rules.
+The private channel’s internal randomness remains hidden.
 
 With just the report, I maximizes \(I(X;Y)\). Entropy again suffices
 to check the vertices. Differentiating the two information gains in
@@ -196,7 +197,10 @@ permits a signal encoder that knows the ending.
 :END:
 
 Use the fixed h,d,B and T-token prefix of [[file:../C1522/entropy.org][the bounded attention result]].
-Here h denotes key dimension. Let a hidden bit S be fair. An action
+Here h denotes key dimension. The length T is public. Keys x and
+values v have Euclidean norm at most one, and queries have norm
+at most B. Write Z and N for prefix averages of exp(q·x) and
+v exp(q·x) respectively. Let a hidden bit S be fair. An action
 chooses a query q and mark \(j=0,\ldots,d\). For a binary report the
 conditional probabilities of one given S=0,1 are respectively
 \[
@@ -251,7 +255,8 @@ expectation of \(\log(q(s|y)/p(s))\) under the true posterior compared
 with using the true posterior in the numerator. The two KL directions
 agree because these covariances coincide.
 
-For m groups of rows with transformed support-label rank k≥1, the
+Among instances admitting simultaneous strict improvement,
+for m groups of rows with transformed support-label rank k≥1, the
 sharp worst minimum appended width for some strict decrease in every
 group's mean gap is
 \[
@@ -282,6 +287,6 @@ to a common representation.
   prediction when every reference threshold may arrive later.
 - Open application gate. Measure who observes the ending and when,
   the conditional execution kernel, and which comparisons are
-  available after compression. Neither the four switches nor the
+  available after compression. Neither the three switches nor the
   bit lower bound can be asserted for a deployment without those
   assumptions. No empirical or priority claim here.
