@@ -70,4 +70,5 @@ controls and a reason to stop if the use case fails.
   supplements accepted in [[file:fable-adaptive.org][Fable’s technical review]].
 - [[file:guide.org][Separate oracle proposal, checklist and visual checks]] ·
   [[file:README.md][Private navigation]] · [[file:visual_proof/recovery.pdf][Eight-plate guide]].
-  Frozen for independent retelling at b755d1940.
+  [[file:astra-guide.org][Independent retelling]] at b755d1940.
+  [[file:guide.org::*Independent retelling and revision][Responses and checks]] at ec760abe1.

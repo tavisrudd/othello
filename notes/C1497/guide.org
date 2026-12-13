@@ -198,3 +198,32 @@ adaptive.org. The guide treats unrestricted positive weights only.
 - Independent retelling requested against the PDF alone. Author
   decision, any manuscript, approved public byline and destination,
   public review and export all remain outside this private gate.
+
+* Independent retelling and revision
+:PROPERTIES:
+:ID: org:01a26ea3-7289-72e5-b6b3-ed2ffffd79e9
+:ADDED: [2026-12-13 Sun 02:02]
+:END:
+
+[[file:astra-guide.org][Astra's retelling]] at de03752d5 recovered the argument at
+b755d1940 before consulting the proofs, including why the single
+fixed path suffices. Revision ec760abe1 resolves the guide issues.
+
+- On plate 5 the two functions agree in value and derivatives
+  through order k−1. Their difference vanishes through that order.
+  At setting 1 the two values are both 1, their difference 0.
+  Added nonempty E and m≥1 to the statement.
+- Plates 2 and 5 identify the logarithmic scale. Plate 5 locates
+  the extrema at 4. Plate 8 displays the odd Basel sum and the
+  grid comparison separately, including exact hits.
+- Changed the running line to VISUAL GUIDE. Rebuilt with make update
+  and make check. The PDF and nine PNGs reproduced. The label checker
+  passed all 16 panels. Inspected plates 2, 5 and 8 in colour and
+  grayscale, verified every header and compared all six other bodies
+  below the running line pixel for pixel against b755d1940 in both
+  colour modes. Rechecked every Firefox jump and return from both
+  starting states at 1120 and 390 pixels. All passed.
+
+The reviewed retelling and these local clarifications settle the
+private visual gate. No assembled manuscript, external release or
+public landing page is implied.
