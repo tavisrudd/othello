@@ -1,0 +1,193 @@
+#+title: C1484 · Astra technical review of the sign-flip enclosure
+#+date: 2026-12-13
+
+* Cold report on the private proof extract
+:PROPERTIES:
+:ID: org:01a26e39-5109-7596-9173-8cd9936510a2
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+I read only [[file:2026-12-13-proof.org][the proof extract]] at =20289cec8= for this report.
+The line references below use that revision.
+
+** Inferred reading
+:PROPERTIES:
+:ID: org:01a26e39-5109-7596-9173-8cd8c7ef1499
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+The reader implements exact paired randomization tests. How much of a
+grouped sign distribution suffices to decide an inclusive one-sided test?
+Exact lattice records, endpoint reservation and a sharp real-mass moment
+bound give a certified enclosure that tightens under refinement. Integer
+realizability, potentially exponential refinement and the need for a
+valid randomization design limit the conclusion.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e39-5109-7596-9173-8cd7e66ef606
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+The extract connects a geometric solution of the two-moment problem to
+composable records and adaptive refinement. For practitioners the key
+result is that the guarantees survive changes in child lattice spacing
+and integer rounding.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e39-5109-7596-9173-8cd6cf2c81b7
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+The six-block example shows how a coarse record can certify a decision.
+The peeled Cantelli comparison appropriately limits the inference about
+method superiority. I assessed neither priority nor speed.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e39-5109-7596-9173-8cd5c5da4007
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+By hand I obtain conditional Cantelli bounds 35/62 and 5/14, a peeled
+quadratic upper count 8/6 and the inclusive exact probability 3/64.
+The parity argument forces the peeled histogram. I found no counterexample
+to the record invariant, polygon partition, reflected cutoff, real-mass
+sharpness or monotonicity. The cases D=1, r=1, r=D, exhausted residual
+count, repeated endpoints and singleton children all work. Equality at
+the decision threshold is correctly treated.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e39-5108-716d-ba84-72899e823542
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+The decision, record and geometric bound follow in an effective order.
+Keep the comparison with peeled Cantelli near the six-block calculation.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e39-5108-716d-ba84-72889bc568f9
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+None.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e39-5108-716d-ba84-72875659f563
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+1. At lines 140–145 explicitly return 1 for μ=r in the left region.
+   A literal implementation might otherwise evaluate 0/0 for r≥2.
+2. Line 188 admits a short witness. Take two copies each of magnitudes
+   100 through 103, with one negative and normalized cutoff X≥2. The
+   histogram is (2,2,2,2). After reservation every feasible real histogram
+   is (1,2,2,1) + t(−1,3,−3,1) with |t|≤2/3. The residual tail is 3−2t.
+   Rounding and restoring gives [3,5], although integrality forces t=0
+   and exactly four successes.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e39-5108-716d-ba84-728619be959d
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+Accept the technical extract with minor clarification. The proof supports
+the guarantees stated. The division guard is worth making explicit
+before implementation. A finished paper would need its own review.
+
+* Directed calibration after the cold read
+:PROPERTIES:
+:ID: org:01a26e39-5108-716d-ba84-7285a523e440
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+I then read [[file:index.org][C1484]], [[file:../C1479/examples.org][C1479 case 2]] and [[file:replay/2026-12-13-paired.org][the paired replay report]] at
+=4d6a1c8b4= for the replay. This compares the mathematics with the task
+and demonstration. No approved manuscript brief or literary calibration
+was supplied for this pass.
+
+The inferred question matches the decision task. The replay reports
+a synthetic attainable cutoff with a deliberately selected witness.
+Its conditional range crosses 5%, its moment upper bound is below 5%,
+and its moment interval contains 3.5% strictly. The displayed decimals
+suffice to see these comparisons. The two conditional methods use the
+same cells. The replay demonstrates Cantelli with five fields. It gives
+no numerical comparison for the extra spacing field, endpoint peeling
+or the polygon construction. The witness realizes the original target.
+It does not supply a separate independently observed experiment. I read
+the report without running its checker or verifying the certificate.
+The card owner should retain these distinctions in any demo and verify
+the guard and witness against the hand calculations above.
+
+** Four lattice sites and integer feasibility
+:PROPERTIES:
+:ID: org:01a26e39-5108-716d-ba84-7284dc78b077
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+Assume a genuine record, normalized width D=3 and one reserved unit at
+each end. Write N, B, Q for remaining count, sum and sum of squares.
+Put K=(Q−B)/2, integral since each x(x−1) is even. With z the remaining
+count at 3 the three equations force the histogram in increasing order
+
+\[
+ (N-B+K-z,\ B-2K+3z,\ K-3z,\ z).
+\]
+
+Nonnegativity and integrality are equivalent to
+
+\[
+ \max(0,\lceil(2K-B)/3\rceil)\le z\le
+ \min(N-B+K,\lfloor K/3\rfloor),\qquad z\in\mathbb Z .
+\]
+
+At r=1,2,3 the residual tails are respectively B−K+z, K−2z and z.
+Add one success after evaluating the endpoints. At r=2 successive
+counts differ by two, so an optimal interval may contain unattainable
+integers. The example in the cold report has N=6, B=9, Q=19, K=5,
+forcing z=1. Use mathematical ceiling even with a negative numerator.
+
+** Exact spacing and its limit
+:PROPERTIES:
+:ID: org:01a26e39-5108-716d-ba84-7283da5b4f40
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+The restored histogram contains 0 and 3. Its interior count is
+(3B−Q)/2, as x(3−x) equals two at both interior sites and zero at
+the ends. This count is positive because the actual normalized
+differences have gcd one. Every candidate therefore contains 1 or 2
+and has the correct restored gcd. The peeled support alone need not.
+For D=2 the interior count is 2B−Q and the same argument applies.
+For D=1 the endpoints suffice. Handle a constant cell separately.
+
+At D=4, (1,4,0,4,1) and (2,0,6,0,2) both have count 10, sum 20,
+second sum 56 and extrema 0,4. Their spacings are 1 and 2 respectively.
+Thus extending the integer optimization by merely imposing a containing
+lattice can lose the exact recorded spacing.
+
+** Refinement and optimality
+:PROPERTIES:
+:ID: org:01a26e39-5108-716d-ba84-728241c84cc1
+:ADDED: [2026-12-13 Sun 00:06]
+:END:
+
+In common score units a nonsingleton child's spacing is an integer
+multiple of its parent's and its span cannot increase. Thus D≤3 passes
+to every nonconstant child. Feasible integer child histograms pool to
+a feasible integer parent histogram, with the correct gcd by the
+preceding argument. For a wider parent, any child using the integer
+rule has bounds inside its rounded real enclosure. The original
+monotonicity proof therefore still applies across that transition.
+
+For D≤3 the endpoints are best possible over individual integer
+histograms with the given record. This statement allows no inference
+that every candidate occurs for the fixed sign experiment or that
+separate cell extrema are jointly achievable. Reflection, a known
+observed assignment and further design information can constrain the
+choice. No claim of optimality for the full test follows.
