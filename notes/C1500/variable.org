@@ -17,7 +17,8 @@ integer P≥2. At each query the strategy chooses both its positive
 setting and an integer p_j≥1, possibly using all previous replies.
 The relative error allowance is 2^(−p_j). Charge p_j bits, with no
 charge for setting precision or computation. The strategy must stop
-on every transcript. We study its worst-case total charge.
+on every transcript and achieve relative error at most ε throughout
+the target interval on every admissible transcript. We study its worst-case total charge.
 
 On the reference branch y(s)=1/√s, retain only queries with p_j≥P.
 Let M be their count including repetitions. Write
@@ -68,7 +69,7 @@ For every real trigonometric polynomial f of degree at most n,
    A_j=2^{p_j-P}+\varepsilon,\qquad
    \theta_j=\frac{2\pi}R\log(s_j/g_0).                       \tag{3}
 \]
-Indeed, apply V2 first with all queries. For a unit polynomial
+Indeed, apply the argument of V2 first with all queries. For a unit polynomial
 violating (3) strictly, choose a>ε sufficiently close to ε to have
 a cosh(2π²n/R)<1 and a|f(θ_j)|≤1/(1+2^{p_j}) simultaneously on
 the finite branch. This is possible also on discarded queries
