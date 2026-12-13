@@ -1,0 +1,233 @@
+#+title: C1494 · How many original tokens must a positive attention summary keep?
+#+date: 2026-12-13
+
+* Approximate the output itself
+:PROPERTIES:
+:ID: org:01a26ead-bad0-7426-adc6-a5a58ef3fa29
+:ADDED: [2026-12-13 Sun 02:13]
+:END:
+
+Fix positive integers h,d and a real $B>0$. Take N tokens with
+keys $x_i$ in the Euclidean unit ball of dimension h and arbitrary
+values $v_i\in\mathbb R^d$ of Euclidean diameter at most one.
+Their positive masses ρ sum to one. For $\|u\|_2\le B$ write
+\[
+ Z_\rho(u)=\sum_i\rho_i e^{u\cdot x_i},\qquad
+ A_\rho(u)=\frac{\sum_i\rho_i v_i e^{u\cdot x_i}}{Z_\rho(u)} .
+\]
+A summary replaces ρ by a nonnegative probability ν on the original
+tokens. It must choose ν before seeing the query. It may optimize
+support and weights jointly, with exact real arithmetic allowed.
+The cost is the number of positive entries. The error is the
+supremum of $\|A_\rho-A_\nu\|_2$ on the query ball.
+
+Write $M_p=\binom{h+p}h$. For exact equality of all output derivatives
+of total order at most $p\ge0$ at zero, including the value, the
+worst minimum cost is
+\[
+                    \min(N,1+d M_p).
+\]
+For uniform error at most ε, put $L=\log(1/\varepsilon)$.
+As $\varepsilon\downarrow0$, the worst minimum cost is
+\[
+ (1+o(1))\min\left(N,\frac{d}{h!}
+                  \left(\frac{L}{\log L}\right)^h\right).        \tag{1}
+\]
+The relative estimate is uniform in N. A second model takes
+$v_i=x_i$ and allows diameter two. Then the exact derivative cost
+is $\min(N,M_{p+1})$ and the asymptotic (1) holds with d replaced
+by one, even when h is large but fixed.
+
+These are statements about selecting and reweighting existing
+key-value pairs. They give no lower bound against synthesized
+tokens, general sketches or a decoder with side information.
+The [[file:compression.org][original feature certificate]] gives a sharp error for a particular
+matching rule. Here the lower bound permits every choice of subset.
+
+* Linear constraints for a ratio
+:PROPERTIES:
+:ID: org:01a26ead-bad0-7426-adc6-a5a4dc1638e1
+:ADDED: [2026-12-13 Sun 02:13]
+:END:
+
+For arbitrary values multiply the output difference by the positive
+denominators. The result is
+\[
+ H(u)=\sum_{i,j}\rho_i\nu_j(v_i-v_j)e^{u\cdot(x_i+x_j)}.
+\]
+Its derivatives through p vanish at zero exactly when the output
+derivatives agree, since the multiplying scalar is analytic and one
+there. For each multi-index α with $|\alpha|\le p$, assign token j
+the d-vector
+\[
+        \sum_i\rho_i(v_i-v_j)(x_i+x_j)^\alpha .
+\]
+These are fixed columns once the input is given. Add a row of ones.
+The target is zero on the vector rows and one on the last row.
+The original masses are feasible by antisymmetry. While the
+positive columns are dependent, change their weights along a
+dependence until a weight first reaches zero. The last row forces
+both signs in every dependence. Thus $1+dM_p$ tokens suffice.
+No quadratic table of token pairs is needed to specify the columns.
+Expand $(x_i+x_j)^\alpha$ by the binomial formula, accumulating
+the ordinary and value-weighted input moments once.
+
+For any such summary replace the exponential in H by a polynomial
+of degree p in its argument. The polynomial terms vanish. If δ
+bounds the relative error of this polynomial for the exponential
+on $[-2B,2B]$, the remaining norm is at most
+$\delta Z_\rho Z_\nu$ by the value diameter. Thus the output error
+is at most δ. For example Taylor's formula gives
+\[
+ \delta_p=e^{4B}(2B)^{p+1}/(p+1)! .                           \tag{2}
+\]
+The same argument with the Chebyshev nodes of [[file:compression.org][C4]] divides this
+bound by $2^p$. A smaller row count has widened the approximation
+interval. Either certificate may win for specific numbers.
+
+For tied values $A_\rho=\nabla\log Z_\rho$. Equality through order p
+means that $\log Z_\rho-\log Z_\nu$ vanishes through order $p+1$,
+since the constant term is zero. Equivalently all key moments
+through degree $p+1$ agree, by exponentiating or taking logarithms.
+There are $M_{p+1}$ scalar rows including mass. The same elimination
+works, and the bound for the output error now uses $2\delta_p$.
+
+* An anchor makes the missing weights visible
+:PROPERTIES:
+:ID: org:01a26ead-bad0-7426-adc6-a5a3ffc79afc
+:ADDED: [2026-12-13 Sun 02:13]
+:END:
+
+Use one token of value zero and key zero with weight $1/2$.
+For each coordinate $j=1,\ldots,d$ include one group with value
+$e_j/\sqrt2$ on keys
+\[
+ x_\alpha=\alpha/p,\qquad
+ \alpha\in\mathbb Z_{\ge0}^h,\quad |\alpha|\le p ,
+\]
+for $p\ge1$. At $p=0$ use just the zero key. All keys are in the
+unit ball. We can use any nonempty selection of these labelled
+tokens and split the remaining half equally among those selected.
+If N exceeds $1+dM_p$, split existing tokens into identical copies
+with positive masses. If $N=1$ the assertions are immediate.
+
+Let $a_j=\sqrt2 A_j$ be the output coordinate in probability units
+and $a_0=1-\sum_{j=1}^d a_j$. For the original law $a_0>0$ and
+\[
+ \frac{a_j(u)}{a_0(u)}
+       =\sum_{\alpha} \frac{\rho_{j,\alpha}}{\rho_0}
+                         e^{u\cdot x_\alpha}.                 \tag{3}
+\]
+Equality of the output at zero requires a positive anchor weight
+in the summary. Through degree p it forces equality of the
+derivatives of (3), hence equality of the group weights relative
+to the anchor. Indeed the evaluations on the simplex lattice are
+independent on polynomials of degree at most p. The polynomials
+$\prod_i\binom{p x_i}{\beta_i}$ give a triangular matrix with unit
+diagonal in order of total degree. Any subset remains independent.
+The case $p=0$ is direct. This proves the claimed worst derivative
+cost. For tied values use the same simplex lattice at degree $p+1$
+with a single group and no extra anchor. Independence forces the
+weights by the key moments just proved necessary.
+
+* Reading coefficients from finitely many queries
+:PROPERTIES:
+:ID: org:01a26ead-bad0-7426-adc6-a5a298ebe03e
+:ADDED: [2026-12-13 Sun 02:13]
+:END:
+
+For $p\ge1$ put $z_l=\exp(Bl/p^2)$ for $0\le l\le p$ and
+$u_\beta=B\beta/p$ for $|\beta|\le p$. All queries are allowed.
+Given any coefficients $c_\alpha$, the values
+$\sum c_\alpha e^{u_\beta\cdot x_\alpha}$ are evaluations of
+$F(z)=\sum c_\alpha z^\alpha$ at the tuples $(z_{\beta_i})_i$.
+If their absolute values are at most t then
+\[
+ \sum_\alpha |c_\alpha|
+ \le t\,K_p,\qquad
+ K_p=\sum_{k=0}^p\frac{(2h(1+e^{B/p})p^2/B)^k}{k!}.             \tag{4}
+\]
+To see this expand F in the Newton basis $\prod_i\prod_{l<\gamma_i}(X_i-z_l)$.
+The coefficient at γ is the tensor divided difference on the
+box $0\le\beta_i\le\gamma_i$. In one variable the order-j
+functional uses weights $1/\prod_{l\ne b,0\le l\le j}(z_b-z_l)$
+at the first $j+1$ nodes. It extracts the leading coefficient
+through degree j by interpolation, and kills higher Newton terms
+since they vanish on those nodes. The product therefore extracts
+the indicated coefficient. Every required tuple lies in the simplex.
+
+Since $|z_b-z_l|\ge B|b-l|/p^2$, the absolute sum of these
+one-variable weights is at most $(2p^2/B)^j/j!$. Each basis
+polynomial of total degree k has coefficient absolute sum at most
+$(1+e^{B/p})^k$. Summing the bounds uses
+$\sum_{|\gamma|=k}1/\gamma!=h^k/k!$ and proves (4). For fixed
+B,h the terms increase up to p for all sufficiently large p.
+Bounding the sum by $p+1$ times its last term and integrating
+$\log x$ to estimate $\log p!$ yields
+$\log K_p=p\log p+O_{B,h}(p)$.
+
+* From output error to a compulsory support
+:PROPERTIES:
+:ID: org:01a26ead-bad0-7426-adc6-a5a192954476
+:ADDED: [2026-12-13 Sun 02:13]
+:END:
+
+For the arbitrary-value instance let $c=1/(1+e^B)$. Its anchor
+probability at every query is at least c. If output error is at
+most $\varepsilon<c/(2\sqrt{2d})$, the summary anchor probability
+is at least $c/2$ by the Euclidean bound on the sum of coordinate
+errors. Each label probability changes by at most $\sqrt2\varepsilon$.
+Thus the discrepancy in (3) is at most
+\[
+ C\varepsilon,\qquad C=2\sqrt2/c+2\sqrt{2d}/c^2,
+\]
+by subtraction of ratios using $a_j\le1$. Apply (4) to each group
+difference in (3), combining identical copies. An omitted labelled
+node has missing relative weight at least $1/(dM_p)$. Consequently
+\[
+ C K_p\varepsilon<1/(dM_p)
+\]
+forces every selected group node and the anchor to be represented.
+Here only the queries $u_\beta$ were used. The lower bound therefore
+survives even if the compressor knows that finite query set in advance.
+
+For tied values use the simplex lattice at degree p with equal masses,
+truncating or copying as before. The uniform output estimate integrates
+on the segment from zero to each query to give
+$|\log Z_\rho-\log Z_\nu|\le B\varepsilon$. Both logarithms lie
+in $[-B,B]$, so $|Z_\rho-Z_\nu|\le Be^B\varepsilon$. Formula (4)
+now forces retention of every distinct node when
+$Be^B K_p\varepsilon<1/M_p$. This part uses the full segments.
+A finite list of endpoints alone would require a different proof.
+
+* Asymptotics
+:PROPERTIES:
+:ID: org:01a26ead-bad0-7426-adc6-a5a0b8958cbb
+:ADDED: [2026-12-13 Sun 02:13]
+:END:
+
+For any fixed $0<\eta<1$ take
+$p_-=\lfloor(1-\eta)L/\log L\rfloor$ and
+$p_+=\lceil(1+\eta)L/\log L\rceil$. Then
+$p_\pm\log p_\pm=(1\pm\eta+o(1))L$. Both lower tests hold at
+$p_-$ for sufficiently small ε, since $\log M_p=O_h(\log p)$.
+At $p_+$ the Taylor bound (2), even doubled, is below ε.
+Finally $M_p\sim p^h/h!$. These bounds are independent of N
+except for taking the minimum with N, which cannot increase their
+relative distance from the asserted equivalent. Let η decrease
+to zero. This proves both cases of (1).
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26ead-bad0-7426-adc6-a59ffaad4f8a
+:ADDED: [2026-12-13 Sun 02:13]
+:END:
+
+The extra scalar moment rows in a direct match of numerators and
+denominator disappear when the target is their ratio. The first
+derivative test and the finite-query lower obstruction explain the
+same leading factor d. The tied model has a single potential even
+when the output has h coordinates. The constants in the lower tests
+depend on dimension and logit budget. This theorem gives no
+uniform growing-dimension or large-logit regime, optimal second
+term, finite-precision implementation or trained-model claim.
