@@ -1,0 +1,169 @@
+#+title: Astra referee report on positive attention support and irreversible eviction
+#+date: 2026-12-13
+
+* First reading, summary and contribution
+:PROPERTIES:
+:ID: org:01a26fd1-c0ba-7728-a8d5-03e9f28ad451
+:ADDED: [2026-12-13 Sun 07:32]
+:END:
+
+I read the four 2026-12-13 extracts support, eviction, two-endings and
+construction in notes/C1494 at aad28b757. My inferred reader works on
+approximation or streaming coresets. How many original key-value pairs
+must remain eligible when one positive reweighting must serve every
+bounded query? How much more does it cost to decide eligibility before
+the input ends?
+
+At fixed h,d and positive B, the offline and online leading multipliers
+of (L/log L)^h / h! are d and d+1, capped at N. For tied values both
+are one. The offline saving comes from matching the output ratio directly.
+A final token can make a missing prefix type detectable, even if the
+rule remembers the entire stream privately. Randomization with a hard
+cap and sufficiently high per-input success does not avoid this cost.
+The game restricts output eligibility. It yields neither a general memory
+lower bound nor a claim about synthesized tokens or trained models.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26fd1-c0ba-7728-a8d5-03e81093841f
+:ADDED: [2026-12-13 Sun 07:32]
+:END:
+
+The strongest contribution is the precise price of irreversible selection
+in a model where the decoder and the information available to the selector
+are clearly separated. The tied case and the final offline reduction are
+valuable controls. Together they explain which restriction costs a whole
+moment family. I would keep both. The equal-mass extension requires a
+long repeated suffix. It leaves the shorter equal-mass regime open.
+This report assesses internal arguments, without a priority assessment
+or a review of an assembled manuscript.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26fd1-c0ba-7728-a8d5-03e702d9ad6a
+:ADDED: [2026-12-13 Sun 07:32]
+:END:
+
+1. Support, lines 53–131. Multiplication by an analytic unit preserves
+   vanishing order. The mass row makes the dependence elimination legal.
+   Matching scalar and mixed moments separately suffices by expanding
+   both factors in the antisymmetric sum. Taylor's remainder costs one
+   factor exp(2B) for the derivative and another for relative error.
+   The monic Chebyshev factor on this interval is (2B)^(p+1)/2^p.
+   The tied potential uses normalization at zero to recover the missing
+   constant. The anchor and the triangular lattice recover all distinct
+   type masses, including at p=0. Duplicate indices need never be unique.
+2. Support, lines 139–219. The full Newton box for each index lies
+   inside the simplex of queries. Summing inverse factorial products
+   gives h^k/k!, leaving precisely p log p in log K_p. The ratio bound
+   uses a denominator at least c/2 and a product at least c²/2. Missing
+   relative mass is at least 1/(d M_p) independently of N. For tied
+   keys the segment integral is essential to the given proof. Taking
+   minima preserves both relative inequalities around the equivalent.
+3. Eviction, lines 56–114. The first-coordinate derivative is at least
+   sqrt(3) p, with leading coefficient 2^(2p−1). Deleting distance
+   factors in [0,1] preserves the lower bound. The missing top index
+   keeps first-coordinate interpolation within the p nodes. Substituting
+   Y pays at most max(1,2p sqrt(h)/B)^p. On sums of two constructed
+   keys, Y is directly bounded by 1+exp(B/sqrt(h)) coordinatewise.
+4. Eviction, lines 122–210. This is the most vulnerable inference.
+   The opposite-grid condition puts zero at one end of the label pair,
+   so the stated diameter bound holds also against a third vertex.
+   At zero the summary prefix probability is O(τ²) when εH≤1.
+   Rescaling the suffix to H then gives prefix mass O(1/τ). Since f is
+   between zero and one there, the convolution divided by H has total
+   variation O(τ²). Apply the expensive exponential expansion only to
+   the combined transform. The convolution alone pays the direct bound
+   on the sum box. Consequently (3) is o(τ), since its first term
+   divided by τ costs exp(−ξ p log p + 4p sqrt(log(p+1)) + O(p)).
+   The separator controls the interfering f-weight before the cardinal
+   test. This also works for d=1, when f and g coincide. Truncating
+   the prefix may remove a label entirely without invalidating either
+   test. The offline bound repairs the loss of one for small N.
+5. Two-endings, lines 17–105. With a common prefix tape, success for
+   ending l forces all types outside l. Two distinct successes require
+   the full prefix. Thus a cap below its distinct count makes the sum
+   of the d+1 probabilities at most one. Strict inequality above
+   1/(d+1) suffices even without a fixed margin. Equality remains
+   undecided. With b copies, N < r(b+1)(1+H₀) gives H < 2H₀+1 as
+   needed. Balanced offline counts lose only polynomial factors.
+6. Two-endings, lines 113–154. The perturbation bound applies to every
+   realized weighting by centering at one original value. Hence lifting
+   the output incurs at most ε extra across both laws. The mesh is
+   small compared with both p^(−2) and τ. The common prefix and the
+   absence of a replacement type in the suffix survive rounding.
+7. Construction, lines 46–141. Scaling covers degree p+1 and one mass
+   factor. Removing even one column with nonzero dependence coefficient
+   restores independence. Every reduced denominator divides a common
+   pivot determinant. Clearing this determinant once suffices for the
+   second pass over survivors. At p=0 the ratio rows already preserve
+   the mean. The residual inequality uses the correct multinomial
+   coefficients and exp(2B) reciprocal product bound. Its δ term uses
+   unit diameter, as stated.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26fd1-c0ba-7728-a8d5-03e6380b6cdc
+:ADDED: [2026-12-13 Sun 07:32]
+:END:
+
+The anchor example makes the offline constant intelligible. Preserve
+the separate estimates for transform error and convolution mass as the
+center of the online proof. A single introductory table could distinguish
+peak eligible count, final positive support, and the input assumptions
+for each bound. Present the two fixed endings before generalizing to d+1.
+Readers can then see why the success threshold changes while the support
+coefficient stays fixed.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26fd1-c0ba-7728-a8d5-03e542d5a51b
+:ADDED: [2026-12-13 Sun 07:32]
+:END:
+
+I found no blocking mathematical issue. One substantive strengthening
+is available within the same argument. In eviction (3) and the subsequent
+interference estimate, choose A so the direct bounds on the sum box and
+the opposite grid are both ≤ exp(Ap) for large p. These bounds precede
+the choice of τ. Set τ = exp(−Cp) with fixed C>A and retain H = τ^(−3).
+Dividing (3) by τ now costs at most
+
+  exp(−ξ p log p + 4Cp + O(p)) + O(exp(−(C−A)p)).
+
+The interference is O(exp(−(C−A)p)), still smaller than every inverse
+power. The grid separation check survives since Cp=o(L). Thus the
+equal-mass proof works already for liminf (log N)/(L/log L) > 3C,
+because log r = O(log p). In particular divergence of this ratio
+suffices without specifying C. This is an optional improvement to a
+sufficient condition. It establishes no necessary length threshold.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26fd1-c0ba-7728-a8d5-03e436e8ee64
+:ADDED: [2026-12-13 Sun 07:32]
+:END:
+
+- Eviction, lines 41–48. A cross-reference to the binomial expansion
+  in construction, lines 97–105, would make the upper bound self-contained
+  within the four extracts.
+- Two-endings, lines 23–25. Use “every distinct type present in the
+  prefix” to avoid reading “available” as “already retained”.
+- Construction, lines 24–34. Explicitly take p as supplied for the bit
+  bound. Choosing the first admissible degree for arbitrary real B and
+  ε is an analytic prescription. A supplied conservative degree also
+  works. The complexity claim need not include real-number comparisons.
+- Use different symbols for the suffix mass and the dyadic bit bound
+  if the four extracts are joined.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fd1-c0ba-7728-a8d5-03e3ce452c7e
+:ADDED: [2026-12-13 Sun 07:32]
+:END:
+
+Minor revision. The stated constants and quantifiers survive the tests
+above. The main editorial need is to keep the resource being charged
+visible when moving between the eviction theorem and the construction.
+The shorter equal-mass sufficient length is worth including if that
+extension is retained. No recommendation on novelty or release follows
+from this review of extracts.
