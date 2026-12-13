@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1515
 :LANE:     main
-:TODO_STATE: WAITING
+:TODO_STATE: NEXT
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -17,6 +17,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state STARTED → WAITING [2026-12-13 Sun 12:33]
   Note: Private controls and transmission comparison reviewed. Proposed balanced-trace-decoding charter awaits Tavis before manuscript drafting.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state WAITING → NEXT [2026-12-13 Sun 12:37]
+  Note: Tavis approved the C1504 editorial brief for balanced-trace-decoding on 13 December. Proceed through editorial checks and drafting.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -42,7 +46,7 @@ Can an instrument measuring only half the channels at once locate a changed coup
 :ADDED: [2026-12-13 Sun 07:31]
 :END:
 
-Private work in notes/C1515/. Target =balanced-trace-decoding=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/balanced-trace-decoding/. Opus owns implementation and timing.
+Private work in notes/C1515/. Target =balanced-trace-decoding=. Carry forward the linked decisions. Tavis approved the linked brief on 13 December 2026 for drafting under papers/balanced-trace-decoding/. Opus owns implementation and timing.
 
 * TODO Develop balanced-trace-decoding from half-network measurements
 :PROPERTIES:
@@ -78,7 +82,7 @@ Check the literature and hypotheses before settling the headline. Link the claim
 :ID: org:01a270e5-5b35-7254-aa6f-a230da386a0d
 :ADDED: [2026-12-13 Sun 12:33]
 :END:
-Retain [[file:../C1504/brief.org][the proposed charter]] and [[file:../C1504/2026-12-13-review.org][six earlier review dispositions]].
+Retain [[file:../C1504/brief.org][the approved charter]] and [[file:../C1504/2026-12-13-review.org][six earlier review dispositions]].
 The [[file:transport.org][transmission comparison]] is an optional application.
 Use [[file:../C1537/frontier.org][the physical tradeoff]] for partial budgets.
 

@@ -83,7 +83,7 @@ one public bit. At two replacements the 14-bit designs reach
 at most 25 after the message. The 13-bit pair-optimal witness
 reaches 26. The [[file:../C1515/transport.org][same frontier handles a transmission flip]]
 after clean acquisition. [[file:../C1515/index.org][C1515 · balanced-trace-decoding]]
-awaits the charter decision. Keep [[file:../C1538/index.org][adaptive readings]] separate.
+has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Keep [[file:../C1538/index.org][adaptive readings]] separate.
 
 1. A · [[file:../C1533/index.org][C1533 solver budgets]], then [[file:../C1540/index.org][C1540 eviction feedback]]
    and [[file:../C1547/index.org][C1547 predictions]]. Require credible timing and storage.
