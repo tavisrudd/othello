@@ -1,0 +1,165 @@
+#+title: C1540 · Can a controller earn points by evicting the wrong tokens?
+#+date: 2026-12-13
+
+* Opus handoff · one attention request
+:PROPERTIES:
+:ID: org:01a27149-c199-7504-8e73-2830ffd02f5d
+:ADDED: [2026-12-13 Sun 14:23]
+:END:
+
+Private design for [[file:index.org][C1540]]. Use the [[file:../C1534/ml.org][four-policy calculation]] with the
+[[file:../C1505/unit.org][seven-token attention instance]] and the [[file:../C1509/opening.org][attention-subset-cost opening]].
+The [[file:../C1534/programme.org][portfolio comparison]] identifies the decision this example tests.
+This is a constructed experiment. No service traces or performance
+measurements enter the example.
+
+Give a planner five slots and a private hint. An executor sees the last
+token and can tell the planner whether the answer failed. Ask the viewer
+to set a price on a failure. Then ask which part of the last token the
+planner will learn before its score closes.
+
+** Timeline to animate
+:PROPERTIES:
+:ID: org:01a27149-c199-7504-8e73-282f07b77bac
+:ADDED: [2026-12-13 Sun 14:23]
+:END:
+
+1. Before play, draw the compulsory label X uniformly from A, B, C.
+   A trusted source knows the chosen ending. Its special value is a
+   cyclic permutation of (20, −19, 0)/32 with zero at X. The planner
+   sees none of this. A hint correlated with X requires that upstream
+   source, even though the last token has yet to arrive.
+2. Choose a three-symbol sensor and a contingent command before receiving
+   the hint Y. For privacy factor two, sensor I reports the true label
+   with probability 1/2 and each other label with probability 1/4.
+   Sensor E uses 1/5 and 2/5 respectively. Draw once. Keep the sensor's
+   random coins hidden.
+3. Fill five slots with five ordinary tokens in a fixed order. Each label
+   contributes its coordinate vector divided by 32 at each key −1 and +1.
+   Show the sixth in an incoming tray. Commit to dropping both signs of
+   one label z(Y) before admitting token six. If it belongs to z, reject
+   it and evict its partner. Otherwise evict both members of z and admit
+   it. Four tokens remain in either case. The tray never becomes a sixth
+   resident slot. The two-sign restriction is part of the game.
+4. Admit the special token at key zero into the free slot. The executor
+   can reweight the retained originals. Failure F means that no such
+   weights achieve Euclidean error at most 1/8000 throughout
+   \(|u|\le\log(6/5)\). The linked proof gives F = 1 exactly when the
+   actual dropped label equals X. A miss here is loss of uniform attention
+   accuracy. It does not measure a memory fetch or a sampled query error.
+5. Close the planner's observation window at a marked time. Charge the
+   actual failure even if the receipt arrives later. In each experiment
+   choose a policy in advance to minimize residual uncertainty about X
+   in nats plus λ times failure probability. Specify the observations
+   available by that cutoff before choosing the policy.
+
+* Three views of one request
+:PROPERTIES:
+:ID: org:01a27149-c199-7504-8e73-282ea36e7dbf
+:ADDED: [2026-12-13 Sun 14:23]
+:END:
+
+Use λ = 1/4, perfect execution and Y = A. Both sensors make the reports
+uniform, so this branch illustrates the ex ante comparison. Keep X fixed
+for a replay of a recorded action. Reoptimizing can change the sensor
+and command, so show its probabilities as a separate comparison.
+
+- Receipt by cutoff, ending hidden. Sensor I gives posterior (1/2, 1/4,
+  1/4). Dropping A makes a failure identify X and leaves two equal
+  candidates on success. Residual entropy is (log 2)/2. This risky
+  choice wins because \(1/4<3\log(9/8)\), the first crossing. It fails
+  half the time.
+- Receipt late, ending hidden. Only Y counts as evidence. With the
+  same sensor I, dropping B instead leaves exactly the same uncertainty
+  about X and cuts failure from 1/2 to 1/4. This strict comparison
+  already defeats the previous winner. No eviction timing changed.
+- Ending by cutoff. Suppose the planner and executor share the cache
+  log, and that log includes the special value. The zero coordinate
+  reveals X even on success. Residual entropy vanishes for every policy.
+  For any positive λ choose E and drop A when Y = A, failing with
+  probability 1/5. No posterior entry can be smaller since each of
+  the other two is at most twice the smallest.
+
+The shared log is a counterexample to deploying the first rule wherever
+a miss bit exists. At λ = 1/4 the wrong observation model costs three
+extra failures per ten requests in expectation. The ending is still
+too late to undo an eviction. It arrives in time to change the objective
+used to design the next policy. A reveal outside the scoring window
+does neither for the completed request.
+
+* Separate the clocks
+:PROPERTIES:
+:ID: org:01a27149-c199-7504-8e73-282d82e72326
+:ADDED: [2026-12-13 Sun 14:23]
+:END:
+
+| Control | Change only this event | What to score |
+|---------+------------------------+---------------|
+| Late action | Command misses token six, uniform fallback executes | Use the fallback label for F even if the exact command arrives before scoring |
+| Actuator error | Command timely, actuator substitutes a uniform label | Record commanded and executed labels separately |
+| Late observation | Correct action timely, receipt arrives after scoring | Keep physical F, remove receipt from the evidence |
+| Full reveal | Planner can read the final value by cutoff | Set residual entropy to zero even if the receipt is late |
+
+Keep Y available in every row. In the first two rows hide substitution
+and the actual label from the planner. With independent timely probability
+p and conditional correct execution probability q on timely commands,
+both independent of X and Y, the probability of using the command is
+\(\rho=pq\). Otherwise draw uniformly, possibly matching the command.
+A nominal failure probability t becomes \((1-\rho)/3+\rho t\).
+Use the [[file:../C1534/ml.org][hidden-fallback entropy formula]] when the bit arrives. At p = 0
+a timely receipt still exists and failure is 1/3 for every policy.
+A late receipt alone leaves the failure law of the executed policy
+unchanged. Keep execution status off the planner's display.
+If timestamps, substitutions or missing receipts convey information on
+X, include them in a new observation model before scoring.
+
+* One interactive scene and its checks
+:PROPERTIES:
+:ID: org:01a27149-c199-7504-8e73-282c5901001a
+:ADDED: [2026-12-13 Sun 14:23]
+:END:
+
+1. Ask “Which pair would you throw away?” Show the tray, three labels
+   and their posterior bars. Lock the discard. Fan out the three possible
+   endings beside it. Mark the one impossible answer and link the two
+   feasible cells to their weight witnesses. For the unscaled ending
+   vector c, take r reciprocal to the discarded nonzero entry. Each
+   ordinary sign of label i gets weight \(1-r c_i\) and the last token
+   gets \(1+121r/60\). A query slider illustrates the answers. The proof
+   establishes the whole interval.
+2. Slide λ with only the receipt visible. Draw the four expected scores
+   and mark the lower envelope. Label each line by sensor and discarded
+   probability. In order the miss rates are 1/2, 2/5, 1/4, 1/5. Place ties
+   at \(3\log(9/8), h(1/3), 26\log 2-15\log 3\), with h binary entropy
+   in nats. Show both winners at a crossing.
+3. Reset λ to 1/4. Drag the ending across the score cutoff while leaving
+   the eviction fixed. Watch the uncertainty bars disappear. Offer
+   “Choose again under this rule” to compare 50 versus 20 expected
+   failures per hundred. Label both as model expectations. Hide the
+   original crossing marks whenever their assumptions change.
+
+For a live comparison, enumerate the nine (X,Y) cells per sensor,
+weighting by the channel and prior. Expand executed labels for fallback.
+Sum joint masses by what the planner sees before taking conditional
+entropy. Never condition on a debug field. Check each sensor's total
+mass, equal report frequencies, factor-two likelihood ratios and all
+three views above. Compare score intervals and show an unresolved tie
+if precision cannot separate them. Four lines suffice in the base case.
+
+Keep a private audit view with request ID, sensor, commanded and actual
+labels, report draw time, command cutoff, execution, token reveal,
+receipt arrival, planner access to X and score cutoff. Time solving,
+certificate checking and rendering separately. Distinguish playback
+time from computation. If comparing implementations, hold inputs,
+precision, stopping rule and hardware fixed and report cold and warm
+runs separately. A late exact result can audit the old snapshot under
+the [[file:../C1532/async.org][asynchronous contract]]. It cannot replace the logged action. Reusing Y
+draws no new report. Drawing another needs a separate privacy account.
+
+Only Y has the stated privacy guarantee. For a deterministic command,
+publishing (Y,F) exposes a joint event possible for X = z(Y) and
+impossible for another X under perfect execution. Use synthetic inputs
+in the public scene. Before describing any deployment, verify who can
+know X early, who sees the ending, whether logged access actually
+precedes scoring, the action kernel, the real loss and the report
+privacy boundary. The small comparison gives no evidence of a speedup.
