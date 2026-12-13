@@ -47,3 +47,7 @@ field. Require full rank even after one whole block disappears. Give
 a checkable algorithm, bounds on state and transition counts and a
 group-loss example. Separate measurement discovery from selection.
 Require independent proof review and specify the limits of the method.
+
+[[file:brief.org][Proposed charter]] · [[file:path.org][algorithm]] · [[file:width.org][sharp singleton cap]] · [[file:grouped.org][grouped cap]]
+· [[file:comparison.org][partial comparisons]] · [[file:opus.org][checkpoint controls]] · [[file:README.md][guide navigation]]
+· [[file:visual_proof/width.pdf][guide PDF]] · [[file:2026-12-13-review.org][review decisions and remaining gap]].

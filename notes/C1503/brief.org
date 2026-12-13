@@ -1,0 +1,134 @@
+#+title: C1503 · Proposed charter for surviving-block-loss
+#+date: 2026-12-13
+
+Tavis Rudd owns this decision. Private proposal awaiting approval.
+No manuscript, baseline PDF or public destination. Use [[file:index.org][the card]]
+for sources and reviews. Mathematical baseline 98b03895c and
+[[file:visual_proof/width.pdf][private guide]] e4a537423.
+
+* Reader and claim
+:PROPERTIES:
+:ID: org:01a26efa-5aa9-739b-977d-d07a8ec35ea5
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+Write for a parameterized algorithms journal. A reader who knows
+linear matroids wants the cheapest way to retain full rank when a
+whole purchase fails. For the coding theorist, show how a relation
+that uses every purchased coordinate protects against an erasure.
+A higher-dimensional purchase requires surjective projections
+onto its whole coefficient space.
+
+Lead with the nine [[file:opus.org][checkpoint racks]]. The three-rack plan recovers
+every fragment after one loss at cost seven. The optimizer must
+account for shared prices and shared outages. State [[file:path.org::*Known inputs and result][the algorithm]]
+for supplied row spaces of dimension at most b in rank r over a
+fixed finite field. For bounded b its rank factor is
+$2^{O(r\log(r+1))}$. Give the full varying-parameter bound beside it.
+Assume nonnegative integer prices, one identified erasure and
+correct surviving rows. Keep arithmetic acquisition out of scope.
+
+1. Interpret equality (P) as a local certificate of recoverability.
+2. Prove the equivalence by transporting relations through the cuts.
+3. Explain why projecting the relation space keeps every block
+   covered. This is the main difficulty. Prove [[file:grouped.org][the grouped bound (G)]].
+4. Compress independent choices separately within each state by
+   weighted exterior elimination. Include the merge order for space.
+5. Show how the tight [[file:width.org][singleton example (1)]] forces that much
+   memory in every ordering. The grouped cap may be off by one.
+6. Put replay, padding and the small binary exception in supporting
+   sections. A rank check certifies survival. Replay also checks cost.
+
+Retain the approved mandatory passages verbatim on any eventual
+draft. Cut product positioning, timings, prime forecasts and claims
+of optimal algorithmic dependence. No novelty assertion.
+
+* Provisional writing comparisons
+:PROPERTIES:
+:ID: org:01a26efa-5aa9-739b-977d-d079febaf1ce
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+Versions, passage locations, hashes and partial reads are recorded
+in [[file:comparison.org][the evidence ledger]].
+
+- Bentert and coauthors, §1.1 through Theorem 1. Start with the
+  failure model so the rank parameter has an operational meaning.
+- Kundu, Nandi and Saurabh, Theorem 2 and Corollary 1. Compare
+  bounds with the same field, budget and singleton assumptions
+  displayed together. Preserve their broader scope.
+- Fomin and coauthors, Theorem 3 and its completion argument.
+  Give the completion functional before the running time so the
+  role of the retained columns is clear.
+
+The following pre-draft checks cover only this proposal. Later
+gates apply to an approved manuscript.
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26efa-5aa9-739b-977d-d07844da11d1
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26efa-5aa9-739b-977d-d077997747ff
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26efa-5aa9-739b-977d-d07615aa1583
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.

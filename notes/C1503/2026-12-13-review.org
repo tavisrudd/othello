@@ -1,0 +1,49 @@
+#+title: C1503 · Private review disposition
+#+date: 2026-12-13
+
+* Evidence and decisions
+:PROPERTIES:
+:ID: org:01a26efa-5ab8-74f5-b97b-79dbf521a15d
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+1. [[file:astra-path.org][Path referee]]. Accepted the space objection. At 825391ce5 the
+   two sorted streams generate candidates lazily in price order.
+   Rechecking (P) for every successor and testing independence at
+   arrival avoids a stored array of incoming updates.
+2. [[file:astra-width.org][Singleton referee]]. Adopted the direct substitution at 47f656607.
+   The auxiliary length estimate is unnecessary for this implication.
+3. [[file:astra-grouped.org][Grouped referee]]. Accepted all three clarifications at 98b03895c.
+   Keeping the crossing block among survivors matters to the strict
+   inequality. The cap for every robust selection and the sharper
+   singleton cap for minimal ones have distinct quantifiers.
+4. [[file:astra-opus.org][Applied reader]]. At 98b03895c separated arithmetic evidence,
+   fixed the shuffle and proposed limits, added the eight-copy
+   control and separated feasibility time from optimality replay.
+5. [[file:astra-guide.org][Cold guide retelling]]. All local changes and repeat checks in
+   [[file:guide.org][guide QA]] at e4a537423. The ten pages explain the singleton
+   obstruction. The general grouped lower bound is separate.
+
+These are independent reads of private results. [[file:brief.org][Manuscript scope]]
+and source positioning remain pending. The algorithm assumes
+certified row lists. No timing or arithmetic experiment was run.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26efa-5ab8-74f5-b97b-79dad99cfd97
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+The ej and tt pass asked whether the spare dimension in (G) could
+be removed just by picking an order. The lower constructions persist
+in every order. For singletons (1) settles the question exactly for
+minimal solutions. For general groups the unresolved step is to
+force width K whenever the construction gives only K−1, or to
+strengthen the support bound at those ranks. The binary exception
+prevents a blanket reuse of the two-dimensional example. This is
+a gap in the width question alone. No lower bound on algorithms
+outside the path model follows.
+
+At the cost tie the direct plan and the XOR plan both minimize
+price. Showing the two recoveries makes that equality checkable
+without a solver. No unrelated discovery arose at closeout.
