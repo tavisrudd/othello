@@ -66,7 +66,8 @@ const atlas = {
    "color": "#805C18",
    "members": [
     "skewness_distribution",
-    "skewness_k3"
+    "skewness_k3",
+    "skewness_peaks"
    ],
    "window": [
     654,
@@ -106,7 +107,8 @@ const atlas = {
     "secant_hyperplane_defects",
     "m0n_forgetful_rigidity",
     "q13_passant_code",
-    "symplectic_graph_reconstruction"
+    "symplectic_graph_reconstruction",
+    "punctured_conic_reconstruction"
    ],
    "window": [
     0,
@@ -366,35 +368,43 @@ const atlas = {
    "headline": "For six independent normal draws, a K3 period gives the exact height of the sharp corner at zero in the skewness density.",
    "subject": null
   },
+  "skewness_peaks": {
+   "title": "Recovering Rare Peaks of Sample Skewness from Graph Moments",
+   "url": "https://github.com/tavisrudd/skewness-peaks",
+   "area": "ST",
+   "n": "29",
+   "headline": "Graph counts recover both peaks of moment-biased normal sample skewness near the transition, even the exponentially rare one.",
+   "subject": "Coding theory"
+  },
   "clebsch_rigidity__clebsch_rigidity": {
    "title": "Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus",
    "url": "https://github.com/tavisrudd/clebsch-rigidity",
    "area": "CL",
-   "n": "29",
+   "n": "30",
    "headline": "The twelve points missed by all fifteen chords identify the Clebsch code up to rescaling and permutation.",
-   "subject": "Coding theory"
+   "subject": "Finite geometry"
   },
   "clebsch_rigidity__clebsch_rigidity_computational_companion": {
    "title": "Computational Strengthenings of Clebsch Syndrome Rigidity",
    "url": "https://github.com/tavisrudd/clebsch-rigidity",
    "area": "CL",
-   "n": "30",
+   "n": "31",
    "headline": "Only over the field of eleven elements can the chords of a six-arc leave exactly a conic uncovered.",
-   "subject": "Finite geometry"
+   "subject": "Algebraic combinatorics"
   },
   "clebsch_factorization": {
    "title": "Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients",
    "url": "https://github.com/tavisrudd/clebsch-factorization",
    "area": "CL",
-   "n": "31",
+   "n": "32",
    "headline": "In two exceptional conic matching orbits, a cubic moment separates the sides after quadratic moments cancel.",
-   "subject": "Algebraic combinatorics"
+   "subject": "Algebraic geometry"
   },
   "clebsch_passages": {
    "title": "The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity",
    "url": "https://github.com/tavisrudd/clebsch-passages",
    "area": "CL",
-   "n": "32",
+   "n": "33",
    "headline": "The fibre over the cubic xyz reveals the factor of five in the equation of Hitchin’s double cover.",
    "subject": "Algebraic geometry"
   },
@@ -402,47 +412,47 @@ const atlas = {
    "title": "Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil",
    "url": "https://github.com/tavisrudd/chordal-conference-reconstruction",
    "area": "CL",
-   "n": "33",
+   "n": "34",
    "headline": "Together the two chordal cubics recover the six points of the icosahedral pencil, but neither does so alone.",
-   "subject": "Algebraic geometry"
+   "subject": "Spectral theory"
   },
   "conference_cut_spectra": {
    "title": "Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy",
    "url": "https://github.com/tavisrudd/conference-cut-spectra",
    "area": "CL",
-   "n": "34",
+   "n": "35",
    "headline": "Only symmetric conference matrices of orders two and six give the same exchange spectrum for every balanced cut.",
-   "subject": "Spectral theory"
+   "subject": "Quantum coding"
   },
   "clebsch_cubic_phase": {
    "title": "Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic",
    "url": "https://github.com/tavisrudd/clebsch-cubic-phase",
    "area": "CL",
-   "n": "35",
+   "n": "36",
    "headline": "No Clifford unitary can turn the ten-qudit Clebsch state over the field of eleven elements into a product state.",
-   "subject": "Quantum coding"
+   "subject": "Stochastic dynamics"
   },
   "conference_noise_metastability": {
    "title": "Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators",
    "url": "https://github.com/tavisrudd/conference-noise-metastability",
    "area": "CL",
-   "n": "36",
+   "n": "37",
    "headline": "Weak noise concentrates the equilibrium law at six junctions even though all thirty connecting arcs have the same minimum energy.",
-   "subject": "Stochastic dynamics"
+   "subject": "Algebraic geometry"
   },
   "icosahedral_cubic_pencil": {
    "title": "Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil",
    "url": "https://github.com/tavisrudd/icosahedral-cubic-pencil",
    "area": "CL",
-   "n": "37",
+   "n": "38",
    "headline": "In characteristic zero, each smooth cubic in the pencil admits exactly three equivariant Pfaffian presentations.",
-   "subject": "Algebraic geometry"
+   "subject": null
   },
   "high_weight_grs_cosets": {
    "title": "High-Weight Cosets of Generalized and Extended Reed–Solomon Codes",
    "url": "https://github.com/tavisrudd/high-weight-grs-cosets",
    "area": "FG",
-   "n": "38",
+   "n": "39",
    "headline": "For redundancy r > 5 and fields above an explicit size bound, we classify all cosets of weight at least r − 1.",
    "subject": null
   },
@@ -450,7 +460,7 @@ const atlas = {
    "title": "Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs",
    "url": "https://github.com/tavisrudd/arcs-complete-outside-conic",
    "area": "FG",
-   "n": "39",
+   "n": "40",
    "headline": "We account point by point for the gap between an arc’s secant coverage and its counting bound outside chosen holes.",
    "subject": null
   },
@@ -458,7 +468,7 @@ const atlas = {
    "title": "Integral Secant Distributions and Line-Code Obstructions for Complete (k,n)-Arcs",
    "url": "https://github.com/tavisrudd/integral-secant-arcs",
    "area": "FG",
-   "n": "40",
+   "n": "41",
    "headline": "On rational equality families, integer secant counts raise the arc size bound by a term linear in the plane order.",
    "subject": null
   },
@@ -466,7 +476,7 @@ const atlas = {
    "title": "Reconstructing Projective Frames from Their Continuation Graphs",
    "url": "https://github.com/tavisrudd/continuation-graph-rigidity",
    "area": "FG",
-   "n": "41",
+   "n": "42",
    "headline": "For fields with at least nine elements, the graph of incompatible fifth points recovers both frame and field.",
    "subject": null
   },
@@ -474,7 +484,7 @@ const atlas = {
    "title": "Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs",
    "url": "https://github.com/tavisrudd/equivariant-robust-completion",
    "area": "FG",
-   "n": "42",
+   "n": "43",
    "headline": "In PG(2,s²) for s > 4, every eight-arc invariant under the Frobenius involution admits a new conjugate pair.",
    "subject": null
   },
@@ -482,7 +492,7 @@ const atlas = {
    "title": "Secant–Hyperplane Defects of Complete Caps",
    "url": "https://github.com/tavisrudd/secant-hyperplane-defects",
    "area": "FG",
-   "n": "43",
+   "n": "44",
    "headline": "Counting overlaps in hyperplane sections rules out five sizes of complete caps at the counting bound.",
    "subject": null
   },
@@ -490,7 +500,7 @@ const atlas = {
    "title": "Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)",
    "url": "https://github.com/tavisrudd/m0n-forgetful-rigidity",
    "area": "FG",
-   "n": "44",
+   "n": "45",
    "headline": "For at least seven labels over a field with at least that many elements, the graph determines the field and all relabellings.",
    "subject": null
   },
@@ -498,7 +508,7 @@ const atlas = {
    "title": "Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code",
    "url": "https://github.com/tavisrudd/q13-passant-code",
    "area": "FG",
-   "n": "45",
+   "n": "46",
    "headline": "Pair counts from 364 minimum words recover the plane PG(2,13), its conic and its polarity without coordinates.",
    "subject": null
   },
@@ -506,15 +516,23 @@ const atlas = {
    "title": "Recognizing Symplectic Graphs from Affine Designs",
    "url": "https://github.com/tavisrudd/symplectic-graph-reconstruction",
    "area": "FG",
-   "n": "46",
+   "n": "47",
    "headline": "From rank two up, working notes distinguish the graphs over the dual numbers from those over length-two Witt rings.",
+   "subject": null
+  },
+  "punctured_conic_reconstruction": {
+   "title": "Reconstructing a Conic from Two Punctured Cubes",
+   "url": "https://github.com/tavisrudd/punctured-conic-reconstruction",
+   "area": "FG",
+   "n": "48",
+   "headline": "Seven prescribed chord concurrences force a labelled seven-arc onto a conic and recover the field of eight elements.",
    "subject": null
   },
   "ame_lu": {
    "title": "Robust Local-Unitary Rigidity of Stabilizer AME States",
    "url": "https://github.com/tavisrudd/ame-lu",
    "area": "QI",
-   "n": "47",
+   "n": "49",
    "headline": "For even n > 2, each factor of a product unitary between n-party stabilizer AME states must be Clifford.",
    "subject": null
   },
@@ -522,7 +540,7 @@ const atlas = {
    "title": "Exact Transversal Logical Groups of Quantum MDS–CSS Codes",
    "url": "https://github.com/tavisrudd/mds-css-transversal-groups",
    "area": "QI",
-   "n": "48",
+   "n": "50",
    "headline": "Over odd prime fields, the Schur square of a half-rate MDS code fixes its CSS transversal logical group.",
    "subject": null
   },
@@ -530,7 +548,7 @@ const atlas = {
    "title": "Exact Compositional Transfer of Bounded Linear Recovery",
    "url": "https://github.com/tavisrudd/compositional-recovery",
    "area": "QI",
-   "n": "49",
+   "n": "51",
    "headline": "Small tables of helper counts and recoverable linear combinations suffice to find a cheapest repair across blocks.",
    "subject": null
   },
@@ -1395,6 +1413,13 @@ const atlas = {
     30
    ],
    [
+    "skewness_peaks",
+    893,
+    458,
+    49,
+    30
+   ],
+   [
     "clebsch_rigidity__clebsch_rigidity",
     315,
     382,
@@ -1517,6 +1542,13 @@ const atlas = {
     "symplectic_graph_reconstruction",
     241,
     519,
+    49,
+    30
+   ],
+   [
+    "punctured_conic_reconstruction",
+    145,
+    436,
     49,
     30
    ],
@@ -1807,6 +1839,13 @@ const atlas = {
     427,
     49,
     30
+   ],
+   [
+    "skewness_peaks",
+    893,
+    458,
+    49,
+    30
    ]
   ],
   "fieldCL": [
@@ -1935,6 +1974,13 @@ const atlas = {
     "symplectic_graph_reconstruction",
     241,
     519,
+    49,
+    30
+   ],
+   [
+    "punctured_conic_reconstruction",
+    145,
+    436,
     49,
     30
    ]

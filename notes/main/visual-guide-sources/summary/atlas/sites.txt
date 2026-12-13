@@ -27,25 +27,27 @@ FI 25 874 663 Monodromy | sunset_monodromy__sunset_monodromy
 FI 26 932 698 Level 48 | sunset_monodromy__sunset_congruence
 ST 27 839 487 Skewness | skewness_distribution
 ST 28 767 443 K3 period | skewness_k3
-CL 29 349 398 Clebsch code | clebsch_rigidity__clebsch_rigidity
-CL 30 323 479 Six-arcs | clebsch_rigidity__clebsch_rigidity_computational_companion
-CL 31 396 511 Quadratic trades | clebsch_factorization
-CL 32 485 480 Double cover | clebsch_passages
-CL 33 436 382 Two cubics | chordal_conference_reconstruction
-CL 34 564 491 Cut spectra | conference_cut_spectra
-CL 35 462 552 Cubic phase | clebsch_cubic_phase
-CL 36 670 459 Ten oscillators | conference_noise_metastability
-CL 37 550 350 Icosahedral pencil | icosahedral_cubic_pencil
-FG 38 230 454 Deep holes | high_weight_grs_cosets
-FG 39 268 392 Missed points | arcs_complete_outside_conic
-FG 40 196 356 Integral secants | integral_secant_arcs
-FG 41 100 429 Continuations | continuation_graph_rigidity
-FG 42 153 394 Eight-arcs | equivariant_robust_completion
-FG 43 94 350 Caps | secant_hyperplane_defects
-FG 44 78 522 Forgetful maps | m0n_forgetful_rigidity
-FG 45 181 546 Conic code | q13_passant_code
-FG 46 256 535 Symplectic graphs | symplectic_graph_reconstruction
-QI 47 502 648 Local unitaries | ame_lu
-QI 48 406 666 Transversal gates | mds_css_transversal_groups
-QI 49 329 623 Repair costs | compositional_recovery
+ST 29 908 474 Rare peaks | skewness_peaks
+CL 30 349 398 Clebsch code | clebsch_rigidity__clebsch_rigidity
+CL 31 323 479 Six-arcs | clebsch_rigidity__clebsch_rigidity_computational_companion
+CL 32 396 511 Quadratic trades | clebsch_factorization
+CL 33 485 480 Double cover | clebsch_passages
+CL 34 436 382 Two cubics | chordal_conference_reconstruction
+CL 35 564 491 Cut spectra | conference_cut_spectra
+CL 36 462 552 Cubic phase | clebsch_cubic_phase
+CL 37 670 459 Ten oscillators | conference_noise_metastability
+CL 38 550 350 Icosahedral pencil | icosahedral_cubic_pencil
+FG 39 230 454 Deep holes | high_weight_grs_cosets
+FG 40 268 392 Missed points | arcs_complete_outside_conic
+FG 41 196 356 Integral secants | integral_secant_arcs
+FG 42 100 429 Continuations | continuation_graph_rigidity
+FG 43 153 394 Eight-arcs | equivariant_robust_completion
+FG 44 94 350 Caps | secant_hyperplane_defects
+FG 45 78 522 Forgetful maps | m0n_forgetful_rigidity
+FG 46 181 546 Conic code | q13_passant_code
+FG 47 256 535 Symplectic graphs | symplectic_graph_reconstruction
+FG 48 160 452 Punctured cubes | punctured_conic_reconstruction
+QI 49 502 648 Local unitaries | ame_lu
+QI 50 406 666 Transversal gates | mds_css_transversal_groups
+QI 51 329 623 Repair costs | compositional_recovery
 E 00 150 712 Ergodis | ERG
