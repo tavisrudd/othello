@@ -1,0 +1,182 @@
+#+title: C1532 · What did we see and what did our command actually do?
+
+* A model shared by the two certified modes
+:PROPERTIES:
+:ID: org:01a270a5-8ad3-71de-a000-e3f0b5866967
+:ADDED: [2026-12-13 Sun 11:23]
+:END:
+The controller receives a report, issues a command and may later
+receive evidence of execution. None of those three variables
+is the true plant state. Use one latent state s_t containing
+physical state, persistent sensor calibration, actuator health,
+pending effects and any common environment causing joint errors.
+Include remaining resources and observation times in the history.
+When the computation itself changes delay or resource use, the
+intervention includes the mode, cutoff and fallback policy.
+
+A finite probabilistic specification supplies an initial law,
+a command-conditioned joint kernel
+\[
+ K_m(s',r,d\mid s,\operatorname{do}(u))
+\]
+for next state, realized effect and latency, and an observation
+kernel O(y|s',r,d,s,u,m) including receipts, losses and timeouts.
+The timing diagram is prior history → choose mode and command
+policy → realize result and elapsed time → receive observation.
+A mode that sees a solve result before choosing the command is
+a policy tree. Split the step at that observation when needed.
+With belief b over s the new weights on s' after observing y
+are proportional to
+\[
+ \sum_{s,r,d} b(s)K_m(s',r,d\mid s,\operatorname{do}(u))
+                          O(y\mid s',r,d,s,u,m).
+\]
+Use only histories consistent with the information actually
+available when u was chosen. Include informative computation
+outcomes in the observation, without counting deterministic
+reprocessing of known data as a new physical measurement.
+For an impossible observation declare a model mismatch. This
+factorization permits shared causes. Independent sensor and
+actuator errors are an optional special case. Learning K from
+historical choices requires identifying assumptions, especially
+when operators override automated dispatch on difficult cases.
+Relate the action comparison to the [[file:sources.org][Halpern–Pass and Pearl checks]].
+
+For hard guarantees carry a compatible set instead, or alongside
+the belief. Propagate each compatible latent state through every
+admitted outcome of the issued command. Intersect with histories
+allowed by new reports and receipts, then project to current
+states. Keep persistent parameters coupled through time. If a
+receipt arrives late, attach it to its own command ID and update
+the joint history before projecting. A set over current physical
+variables alone can lose that information. Acknowledgment of
+receipt does not prove successful actuation. An empty set is a
+failed assumption. A robust guarantee is conditional on the
+declared support. A probabilistic certificate must state its
+risk and horizon. Per-tick failure probabilities need a joint
+argument, for example summable conditional budgets at most the
+declared total by a union bound.
+
+* What can be certified before and after an asynchronous solve
+:PROPERTIES:
+:ID: org:01a270a5-8ad3-71de-a000-e3efd7a4eca9
+:ADDED: [2026-12-13 Sun 11:23]
+:END:
+At tick t launch E on a versioned snapshot when a compute slot
+is reserved. Keep enough independent capacity for A, its checker
+and dispatch. If E is verified, current and admissible by the
+cutoff, use its action when preferred. Otherwise use the checked
+A only if its continuation tolerates every allowed execution
+outcome and the specified loss of timely E. If A is insufficient
+the controller must already have reserved a guaranteed E path
+or a separately certified contingency. A background task buys
+no authority to exceed the current deadline or resource cap.
+
+Charge launched work including aborted work. Keep a bound on
+in-flight work, its memory and interference with foreground
+checks. A slow E per tick requires matching throughput even if
+its latency can overlap several ticks. The [[file:cadence.org][rolling budget]]
+counts paid exact calls under its own timing contract. It does
+not let a controller spend on E every tick at the price of only
+the calls that finish before dispatch.
+
+Record the applied command, evidence and unconfirmed outcomes.
+A late exact result can certify a past optimum, a bound or a
+useful proposal. It cannot overwrite a commitment. At t+1 solve
+the remaining decision on the updated state of knowledge with
+the old actions fixed. Include still-pending physical effects,
+future reserve, current deadline and admissible recourse. Compare
+continuation policies that agree across indistinguishable histories.
+This is conditional optimal correction. A prior exact answer
+may be reused unchanged only after a validity check on the new
+problem. If the correction is itself approximate, certify its
+remaining regret and successor set. A guarantee of exact
+correction next tick needs a separate completion guarantee.
+
+* A hand-checkable correction under two uncertainties
+:PROPERTIES:
+:ID: org:01a270a5-8ad3-71de-a000-e3eef5a1deff
+:ADDED: [2026-12-13 Sun 11:23]
+:END:
+Use a signed tracking error, where overshooting zero also costs
+loss. At the previous tick the state was in [9,11]. A timely
+approximation commanded a reduction of 6. Its realized reduction
+was between 3 and 6, leaving [3,8] with no other disturbance.
+The previous nominal exact command of 10 comes back late.
+The new state sensor reads 6 with absolute error at most 1,
+so intersect to obtain [5,7]. This is a fresh decision.
+
+More generally let current error x be in [m−d,m+d]. The new
+command u in [0,U] produces x'=x−gu+w, with unknown effectiveness
+g in [l,h], 0<l≤h and |w|≤b. Assume every combination is
+allowed. A previous effectiveness does not constrain this
+one in this example. Write c=(h+l)/2 and a=(h−l)/2.
+The exact worst absolute next error is
+\[
+ R(u)=d+b+|m-cu|+a u .
+\]
+The endpoint scenarios attain both extremes. The slopes are
+−l then h, hence the exact minimax command is
+\(u^*=\operatorname{clip}(m/c,0,U)\). This is optimal for
+the stated one-tick objective. A different terminal loss,
+irreversible work or a continuation price changes the problem.
+If the lower gain can be zero the improving slope can vanish.
+
+Take U=10, l=1/2, h=1 and b=1/4. The robust optimum at the
+new tick is 8. Its two endpoint errors are −3.25 and +3.25.
+That pair of endpoint scenarios proves a lower bound of 3.25
+for every command by the opposite slopes. The following choices
+use the same uncertainty set and deadline.
+
+| Command | Meaning | Worst absolute error |
+|---------+---------+----------------------|
+| 10 | Replay old nominal optimum | 5.25 |
+| 4 | Subtract the old command from that optimum | 5.25 |
+| 7.8 | Candidate with checked loss gap 0.10 | 3.35 |
+| 8 | Newly optimized robust correction | 3.25 |
+
+For a radius of 3.5 the proposed A passes. For 3.30 the same A
+fails and E passes. A better certified approximation could also
+pass. At 3.00 even E fails, so buying more solve accuracy alone
+cannot help. If a better sensor narrows [5,7] to [5.5,6.5],
+the optimal radius falls to 2.75. If instead actuation can be
+guaranteed in [.6,.9], the center gain is unchanged and the
+radius is 2.45. These are conditional scenarios, not guaranteed
+values of acquiring a sensor whose report is still unknown.
+If one can choose a sensor before seeing its reading, price the
+whole observation tree and its delay.
+
+For contrast, before the fresh reading the interval [3,8] gives
+m=5.5, d=2.5, optimum 22/3 and minimum radius 55/12.
+The observation changes both the action and what is certifiable.
+Without actuator uncertainty but retaining gain .75 the [5,7]
+optimum radius would be only 1.25. Treating commanded results
+as observed results would give the wrong margin.
+
+* What Opus should compare
+:PROPERTIES:
+:ID: org:01a270a5-8ad3-71de-a000-e3ed41661c55
+:ADDED: [2026-12-13 Sun 11:23]
+:END:
+Show separate dials for sensor radius, effectiveness spread,
+solve allowance and deadline. Display the predicted successor
+interval and the realized observation as different objects.
+Keep old exact, naive correction, new robust optimum and checked
+approximation visible together. Test missing and conflicting
+receipts, late completion, simultaneous solve timeouts and poor
+execution in a shared stress state. Include setup, sensor and
+verification costs. The scalar oracle is simple enough that a
+direct exact formula should win. Use it to catch semantic errors,
+not to sell a timing gain. The [[file:shift.org][dispatch case]] tests discrete decisions.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270a5-8ad2-7072-8632-503906cb2c0d
+:ADDED: [2026-12-13 Sun 11:23]
+:END:
+The missed distinction is epistemic. Computational precision
+narrows bounds on a decision given a model. Better observations
+narrow the state set. Actuator guarantees narrow the transition
+set. Their effects can be separated exactly in this example.
+Joint calibration, persistent faults, expected optimality over
+a real horizon and any implementation advantage remain open.
