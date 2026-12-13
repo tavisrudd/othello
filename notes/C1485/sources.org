@@ -1,0 +1,196 @@
+#+title: C1485 · Fixed totals, exact draws and covariance actions · 2026-12-13
+
+* Scope and reading record
+:PROPERTIES:
+:ID: org:01a26e41-aab3-77fa-931a-e051c82ee694
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+
+Private positive comparison. Of six external works, zero were read at
+=full text= depth, five at =partial= depth from primary PDFs and one at
+=secondary only= depth. The claims below refer to the indicated passages
+and versions. This is a choice of controls and writing models. Priority,
+coverage of the literature and performance remain open.
+
+The internal target is [[file:~/Downloads/flajolet_research_packet.zip][research_report.md]] (=partial=, §§3.2–3.3 in the supplied ZIP).
+Write F(t) = Σ a_j t^j, with a_0 = 1 after normalization. On nonnegative
+vectors k with sum M give mass proportional to ∏ a_{k_i} b_i^{k_i}.
+Assume nonnegative coefficients through M, positive b_i and a positive
+normalizer Z_M. The proposed cost depends on fast access to the common
+prefix and suitable exact arithmetic. The comparisons below are my
+deductions where they specialize or extend a cited model.
+
+All five direct records give the cache key, PDF SHA-256 and line numbers
+in the corresponding Poppler text. Retrieve both paths with
+=python3 /tmp/persistent/tavis/lit-search/bin/litcache.py get KEY=.
+Access date 2026-12-13.
+
+* Which counts must a tree compute?
+:PROPERTIES:
+:ID: org:01a26e41-aab3-77fa-931a-e0503ec22400
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+
+** The split rule and a fair tree comparison
+:PROPERTIES:
+:ID: org:01a26e41-aab3-77fa-931a-e04f78281d60
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+
+Tarlow, Swersky, Zemel, Adams and Frey,
+[[https://arxiv.org/pdf/1210.4899][Fast Exact Inference for Recursive Cardinality Models]].
+=partial=, arXiv v1, abstract, §5 convolution and asymptotics passages,
+§5.3 “Drawing a Joint Sample” (lines 14–18, 614–618, 639–642, 655–668).
+Key =arXiv:1210.4899=.
+SHA-256 =62baf10356527cd1eeb3d40db2cd5622e536071e54c8d9e49f6e242260bc813b=.
+
+Their balanced binary cardinality model gives O(D log² D) time for
+marginals and a joint sample on D binary variables using FFT convolution.
+After inward messages and a root draw they “normalize this diagonal”
+where the child counts add to the sampled parent count. Here the root
+is fixed. For child coefficient arrays L and R that diagonal weighs
+j by L_j R_{m−j}. Credit the conditional draw explicitly.
+
+Use the same tree as a control. Cap all degrees at M and at each
+subtree's support bound. Retain child arrays for repeat draws, use direct
+products on short arrays and compare fast convolution on long ones.
+For F = 1+t, the entire node polynomial is already Q_A(−z) where
+Q_A(z) = ∏_{i∈A}(1−b_i z). Charge neither a power-sum conversion nor
+a formal exponential to this binary control. Extending the array control
+to general factors is our comparison design. Its cost needs a fresh
+count since a single leaf can now contribute M.
+
+For common F the question is how cheaply to obtain L and R through
+the realized m. Reuse Q_A. Recover power sums from −zQ'_A/Q_A, multiply
+coefficientwise by the coefficients of log F, then exponentiate as a
+series. Skip zero budgets. Both children can need m coefficients beyond
+the constant term, so the total such request at any depth is at most
+2M. Count the sizes of the Q_A separately. This is the step to isolate
+in a proof of soft-linear arithmetic.
+
+** Weighted subsets and repeated draws
+:PROPERTIES:
+:ID: org:01a26e41-aab3-77fa-931a-e04e8c3c1161
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+
+Ahmed, Zeng, Niepert and Van den Broeck,
+[[https://arxiv.org/pdf/2210.01941][SIMPLE: A Gradient Estimator for k-Subset Sampling]].
+=partial=, ICLR 2023 paper as posted in arXiv v2, 6 June 2024.
+Equation (7), Algorithms 1–2, Theorem 1 and Propositions 1–2, selected
+statements and accompanying explanations (lines 245–275, 320–343,
+372–377, 397–405).
+Key =arXiv:2210.01941=.
+SHA-256 =a60f0871919b2c67ffad83d33b924d9aab6593d771b2d898879e17708cfa488b=.
+
+For independent Bernoullis with odds b_i the common factor
+∏(1+b_i)^{-1} cancels under conditioning. Thus k=M gives exactly the
+weighted subset law. The authors isolate the O(nk) count probability
+table from the O(n) exact backward draw with that table available.
+Benchmark both one draw and draws sharing the table. Include k close
+to n via complements with reciprocal odds. Equation (7) uses the
+symmetric Jacobian of conditional marginals in logits. Exactness of
+that action alone implies no unbiasedness guarantee for a nonlinear
+loss evaluated after discrete sampling.
+
+** A different linear-time regime
+:PROPERTIES:
+:ID: org:01a26e41-aab3-77fa-931a-e04dfe7625c1
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+
+Bassino and Sportiello,
+[[https://ceur-ws.org/Vol-2113/paper9.pdf][Linear-time exact sampling of sum-constrained random variables]].
+=partial=, CEUR-WS Vol. 2113 paper 9, abstract, introduction around
+(2), end of §2 on the common decomposition parameter and opening of
+§3.2 through the choice following (28) (lines 14–25, 59–86, 586–597,
+666–709, also PDF p. 2 in layout extraction).
+Key =ceur:2113-paper9=.
+SHA-256 =6c5e44e94b6f988f4cf7d4cc8cab6df3420031a27a62f387f1b2fb8081976df1=.
+
+The introduction presents positive mixtures of convolution powers,
+sampling the mixing variables, rejection and a constrained draw for
+the simpler family. Its linear-time argument uses efficient mixture
+sampling and √m/σ of constant order for total variance σ². Section 3.2
+assumes a CLT regime, β_min below one and an integer target at the mean.
+These are comparison filters. The excerpts do not certify sufficiency
+for any particular implementation.
+
+When the series defines probabilities, choose x>0 with all F(b_i x)
+finite and use probabilities a_j (b_i x)^j / F(b_i x). The factor x^M
+cancels on conditioning. If x sets the required mean and the other
+conditions hold, include this route. A finite coefficient computation
+does not need that tuning. Even truncating each input at M preserves
+the conditional law, though decomposition and variance conditions
+would then have to be checked anew.
+
+* What does one stream of bits buy?
+:PROPERTIES:
+:ID: org:01a26e41-aab3-77fa-931a-e04ca1e8006c
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+
+Devroye and Gravel,
+[[https://arxiv.org/pdf/1502.02539][Random variate generation using only finitely many unbiased, independently and identically distributed random bits]].
+=partial=, arXiv v6, 11 November 2020, §2.2 interval description and
+opening of Algorithm 3, Theorem 3 and opening of its proof
+(lines 838–855, 1160–1170).
+Key =arXiv:1502.02539=.
+SHA-256 =42b836c652209bba4ae45077fb91f0d166fa92be1b6c6962f374f6f65c2ce033=.
+
+Han and Hoshi, [[https://doi.org/10.1109/18.556116][Interval algorithm for random number generation]],
+=secondary only= via Devroye and Gravel (=partial= as above), Algorithm 3
+and Theorem 3. Crossref supplied bibliographic metadata only. The original
+theorem numbering and wording were not checked.
+
+Theorem 3 bounds expected fair bits between H(p) and H(p)+3 for their
+interval algorithm. Take the symbol to be the whole vector. Fix an order
+for pending nodes and split choices. Each partial history owns one interval
+and subdivides it in conditional proportions. The resulting leaf lengths
+are joint probabilities. Keep the same dyadic cell throughout and consume
+a bit only when it straddles a relevant boundary. Then the first cell
+contained in a leaf ends the draw, as in the flat algorithm. Restarting
+on each split would compound the overhead. Specify exact endpoint tests,
+half-open intervals and deterministic branches. The expected bit bound
+does not price comparison arithmetic or bound the longest bit stream.
+
+* What does one covariance action cost?
+:PROPERTIES:
+:ID: org:01a26e41-aab3-77fa-931a-e04b7164460b
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+
+Pearlmutter, [[https://mural.maynoothuniversity.ie/id/eprint/5501/1/BP_fast%20exact.pdf][Fast Exact Multiplication by the Hessian]].
+=partial=, prepublication manuscript dated 9 June 1993, abstract and
+opening motivation (lines 1–37, 63–94). The DOI identifies the journal
+work. The hash pins the manuscript.
+Key =10.1162/neco.1994.6.1.147=.
+SHA-256 =9865fba4862ea10e26f8235433e8656985473740d1b470ad25bd8a7e48a078a4=.
+
+The abstract applies a directional differential operator to gradient
+equations at a cost comparable to a gradient evaluation. Here
+η_i = log b_i gives ∇ log Z_M = E K by finite differentiation. One
+more derivative in direction v gives Cov(K)v. Use δb_i = b_i v_i to
+differentiate the coefficient circuit. Compare with directional
+differentiation of the same gradient and, for subsets, the table-based
+marginal action above. Count setup, one direction and subsequent
+directions separately. Check v equal to the all-ones vector, which must
+give zero because the total is fixed. A dense matrix requires n² entries.
+
+* Writing calibrations
+:PROPERTIES:
+:ID: org:01a26e41-aab3-77fa-931a-e04a9454d8fb
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+
+- Follow §5.3 of Tarlow et al. in naming the one conditional choice
+  before giving its formula. Draw a diagonal or list its weights for
+  m=2 before charging for the prefixes.
+- Follow Propositions 1 and 2 of SIMPLE in keeping preparation and one
+  draw visibly separate. State what can be retained between draws.
+- Follow Theorem 3 of Devroye and Gravel in naming the random resource
+  in the statement itself. Use separate statements for field operations,
+  exact comparisons and expected fair bits. A floating FFT control needs
+  its own numerical accuracy disclosure.
+- Follow Pearlmutter's abstract in asking for the action first. Identify
+  the direction and the gradient circuit before listing derivative rules.
