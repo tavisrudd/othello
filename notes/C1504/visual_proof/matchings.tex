@@ -181,7 +181,7 @@ does not change. Reversing every sign also preserves a fourth trace.
 \foreach \i in {1,2,3} {\draw[other] (u\i)--(u4);\fill[ink] (u\i) circle(2.6pt);}
 \fill[ink] (u4) circle(2.6pt);
 \node[below left] at (u1) {$1$};\node[above] at (u2) {$2$};
-\node[below right] at (u3) {$3$};\node[right=3pt] at (u4) {$4$};
+\node[below right] at (u3) {$3$};\node[above right=2pt] at (u4) {$4$};
 \node[blue] at (3.18,2.98) {$a$};\node[blue] at (8.82,2.98) {$b$};
 \node[blue] at (6,.56) {$c$};
 \node[gold] at (5.6,3.44) {$0$};
@@ -508,10 +508,10 @@ coset has minimum weight at least $L/8$.
 \end{panel}\hfill
 \begin{panel}
 \sub{Recover the polynomial}{visual proof}
-Write $N=2hL$. A nearest-word error costs at least $L/16$ flips.
+Write $N=2hL$. Break nearest-word ties in a fixed order. A nearest-word error costs at least $L/16$ flips.
 Fewer than $N/64$ flips spoil fewer than $h/2$ evaluations.
 For decoded symbols $y_i$ at $t_i$, take $e=\lfloor h/2\rfloor$.
-Solve for monic $E$ of degree $e$ and $\deg Q<h+e$ with
+Use Berlekamp--Welch. Solve for monic $E$ of degree $e$ and $\deg Q<h+e$ with
 $Q(t_i)=E(t_i)y_i$.
 \begin{fig}
 \node at (6,4.56) {Values of $Q-Ep$};
@@ -548,7 +548,7 @@ now agrees with $GA$.
  \foreach \j in {1,...,\w}\foreach \i in {1,...,\h}
  \draw[secondary] (.36+.41*\j+\x,4.69-.41*\i) rectangle ++(.41,.41);
  \node at (.77+.205*\w+\x,.76) {$\lab$};}
-\foreach \j/\i in {1/2,4/3,8/8,1/5,3/5,4/5,5/5,6/5,8/5,6/7}{
+\foreach \j/\i in {1/2,4/3,7/8,1/5,2/5,3/5,4/5,6/5,8/5,6/7}{
  \fill[red] (.565+.41*\j,4.895-.41*\i) circle(2.25pt);}
 \draw[red,line width=1.4pt] (5.52,2.64) rectangle ++(1.64,.41);
 \foreach \j in {0,...,3} \fill[red] (5.725+.41*\j,2.845) circle(2.25pt);
@@ -557,9 +557,9 @@ now agrees with $GA$.
 \node at (9.85,2) {exact};
 \end{fig}
 \captionline{\argumentlabel{illustration}\quad
-Dots mark damage. After decoding rows, only the row of four dots
-may be wrong. Each column sees at most one such row in this
-example. Grid sizes omit the code rates.}
+Dots mark damage. Assume rows with one dot decode correctly.
+Only row five may then be wrong, so each column has at most one
+error. Grid sizes omit the code rates.}
 \gap
 Each unreliable row costs at least $N/64$ errors. With fewer
 than $N^2/4096$ damaged entries there are fewer than $N/64$

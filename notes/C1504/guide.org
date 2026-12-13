@@ -129,3 +129,31 @@ An unaided reader should first explain the numerical change, then
 how the four and three matchings play different roles, why errors
 cannot spread across squares and what is promised at ten vertices.
 Independent reading and any responses remain separate from this QA.
+
+* Independent reading and disposition, 13 December 2026
+:PROPERTIES:
+:ID: org:01a26f03-e600-7492-b4be-bb07b2dcee24
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+[[file:astra-guide.org][Astra's unaided retelling and comparison]] at 85443f84f accepted
+the private guide subject to minor revision. The reader recovered
+the argument and its limits. I applied all three suggestions.
+
+1. Plate 9 incorrectly put two damage marks on skipped diagonal
+   entries. In row, column order, moved (5,5) to (5,2) and (8,8)
+   to (8,7). All ten marks are now off the diagonal. Row five
+   still has six marks. The caption expressly assumes successful
+   decoding for the four rows with one error each. This is a
+   schematic, with the actual rates given in the argument.
+2. Plate 8 names Berlekamp–Welch and fixes the nearest-word tie order.
+3. Plate 2 raises the central label 4 clear of both dashed segments.
+
+Verified the three changed pages in colour and grayscale. The eight
+other PNGs are unchanged. Repeated the update and byte comparison,
+twenty-label check, metadata, page and text bounds, numbering and
+private link checks. Verified the README image order and repeated
+all ten thumbnail and return tests from both disclosure states in
+Firefox at 1120 and 390 pixels. All passed. Revised PDF SHA-256
+=7c255e2295d370985615e30f5239f4dfae4fd1e92aec061367e1685e49b37089=.
+No mathematical or release scope changed.
