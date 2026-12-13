@@ -1,0 +1,487 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Much Can Four Moments Hide?},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to Recovering a Cubic Gaussian Signal from Moments},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / Cubic moment recovery}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\se}{\operatorname{arsinh}}
+\newcommand{\skipline}{\par\vspace{7pt}}
+\newcommand{\myplot}[2]{\draw[#1] plot[domain=0:1,variable=\t,samples=121] ({\t},{#2});}
+\pgfmathdeclarefunction{monic}{1}{\pgfmathparse{#1*#1-.8*#1+.059375}}
+\pgfmathdeclarefunction{gap}{1}{\pgfmathparse{(monic(#1)/.321875)^2}}
+\pgfmathdeclarefunction{cheb}{1}{\pgfmathparse{8*(2*#1-1)^4-8*(2*#1-1)^2+1}}
+\newcommand{\contacts}{
+\begin{scope}[shift={(.8,.55)},x=10.55cm,y=4.4cm]
+\draw[axis] (0,0)--(1.04,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,1.08);
+\foreach \y in {0.5,1}{\draw[quiet] (0,\y)--(1,\y);
+\node[left] at (0,\y) {$\y$};}
+\node[left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\fill[red!12] plot[domain=0:1,variable=\t,samples=100] (\t,{1/(1+4*\t)})
+-- plot[domain=1:0,variable=\t,samples=100] (\t,{(1-gap(\t))/(1+4*\t)})--cycle;
+\myplot{solidline}{1/(1+4*\t)}
+\myplot{highlight,dashed}{(1-gap(\t))/(1+4*\t)}
+\foreach \t/\n in {.082786/-,.717214/+}{
+\draw[secondary,densely dotted] (\t,0) node[below] {$x_{\n}$}--(\t,{1/(1+4*\t)});
+\fill[blue] (\t,{1/(1+4*\t)}) circle[radius=2.7pt];}
+\node[blue] at (.62,.85) {$1/(1+4x)$};
+\draw[blue,->] (.53,.79)--(.357,.422);
+\node[red] at (.22,.12) {cubic};
+\draw[red,->] (.24,.16)--(.31,.398);
+\end{scope}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / POSITIVE MOMENT RECOVERY}\par\vfill
+\begin{minipage}{.467\linewidth}
+{\sizeat{36}{40}How much can four\\moments hide?\par}
+\vspace{18pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{30pt}
+{\sizeat{13}{16}Recovering a Cubic Gaussian Signal from Moments\par}
+\vspace{13pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.494\linewidth}
+\begin{fig}\contacts\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+Knowing the moments of orders zero to three fixes the average of the dashed cubic.
+Two carefully placed masses see no gap at all. A continuous law with
+the same moments sees a gap almost everywhere.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{FOUR OBSERVATIONS}{Where does the curve on the cover come from?}
+{Take four independent standard normals. Subtract their mean and double each residual to get $X_i$. Average the four cubes to get $C$.}
+\begin{panel}
+\sub{A cubic with one surviving term}{visual proof}
+The four rows below have the law of the $X_i$. Use independent
+standard normals $Z_1,Z_2,Z_3$ and read each row as a signed sum.
+\begin{fig}
+\foreach \x/\s in {1.4/1,3/2,4.6/3}
+  \node[blue] at (\x,5) {$Z_\s$};
+\node at (9,5.19) {coefficient in the cube};
+\node[red] at (9,4.4) {of $Z_1 Z_2 Z_3$};
+\foreach \y/\a/\b/\c in {4/+/+/+,3/+/-/-,2/-/+/-,1/-/-/+}{
+\foreach \x/\s in {1.4/\a,3/\b,4.6/\c}
+  \node at (\x,\y) {\large $\s$};
+\draw[secondary,->] (5.5,\y)--(7.55,\y);
+\node[red] at (9,\y) {$+6$};}
+\draw[secondary] (.6,.46)--(5.4,.46);
+\node[below] at (3,.46) {each column sums to zero};
+\end{fig}
+\captionline{Two rows agree in one sign and differ in two. Their covariance
+is $1-1-1=-1$. Each variance is three. These match the centered Gaussian vector.}
+\skipline
+In each pure cube or term with a repeated index, only one column
+supplies a sign. These terms cancel. The product of the three signs
+is always positive. Thus $C$ has the law of $6Z_1Z_2Z_3$.
+\end{panel}\hfill
+\begin{panel}
+\sub{A bounded input for the signal}{local argument}
+Measure the average cosine $\Psi(s)=\E\cos(\sqrt{s}\,C)$ at $s>0$.
+Integrate out $Z_3$ and then $Z_2$ with the Gaussian integral.
+\begin{fig}
+\node at (6,5) {$\E\exp(-18sZ_1^2 Z_2^2)$};
+\draw[secondary,->] (6,4.65)--(6,4.02);
+\node at (6,3.62) {$\E(1+36sZ_1^2)^{-1/2}$};
+\draw[secondary,->] (6,3.2)--(6,2.5);
+\node[blue] at (6,2.05) {$\E(1+72sU A B)^{-1}$};
+\draw[blue,thick] (1,.65)--(11,.65);
+\foreach \x/\s in {1/0,11/1}{\fill[blue] (\x,.65) circle(2pt) node[below] {$\s$};}
+\node[above,blue] at (6,.65) {$x=AB$};
+\end{fig}
+\captionline{Take $U$ exponential of mean one and $A,B$ independent
+arcsine variables, all independent. An arcsine variable is $\sin^2 t$
+for $t$ uniform on $[0,\pi/2]$.}
+\skipline
+By beta--gamma multiplication $UA$ has the law of $Z_1^2/2$.
+Averaging $(1+v B)^{-1}$ gives $(1+v)^{-1/2}$ by substituting
+$\tan t$. The bounded product $x$ is the only input whose law
+we will replace.
+\end{panel}
+\takeaway{At a fixed exponential draw $u$, the curve is $1/(1+72su x)$. The cover takes $72su=4$.}
+
+\plate{2}{MOMENT DATA}{Can two atoms pass four checks?}
+{Write $\mu$ for the law of $x=AB$. The first four moments include total mass. Suppose these four numbers are all we keep.}
+\begin{panel}
+\sub{Build the two atoms}{exact example}
+An arcsine variable has $j$th moment $\binom{2j}{j}/4^j$
+by the even sine integral. Independence squares this number.
+\begin{fig}
+\foreach \x/\j/\m in {1.5/0/1,4.4/1/{1/4},7.3/2/{9/64},10.2/3/{25/256}}{
+\node at (\x,5) {$j=\j$};
+\node[blue] at (\x,4.25) {$\m$};}
+\draw[quiet,thick] (.35,3.7)--(11.65,3.7);
+\draw[axis] (.6,.7)--(11.45,.7) node[right] {$x$};
+\node[below] at (.6,.7) {$0$}; \node[below] at (10.9,.7) {$1$};
+\foreach \t/\h/\s in {.082786/2.2087/-,.717214/.7913/+}{
+ \draw[red,line width=1.4pt] ({.6+10.3*\t},.7) node[below] {$x_{\s}$}--++(0,\h)
+ node[above] {$w_{\s}$};
+ \fill[red] ({.6+10.3*\t},{.7+\h}) circle(2.6pt);}
+\draw[dashed,blue] (3.175,.7)--(3.175,2.65) node[above] {mean};
+\end{fig}
+\captionline{The stem heights are proportional to the masses. The mean
+lies one quarter of the way across the interval.}
+\skipline
+Put $p(x)=x^2-\frac45x+\frac{19}{320}$.
+The four entries give $\E p(x)=\E[xp(x)]=0$.
+Use its roots $x_\pm=\frac25\pm\sqrt{161}/40$ and
+$w_\pm=(1\mp6/\sqrt{161})/2$. The masses sum to one
+and give mean $1/4$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why two more checks are free}{visual proof}
+Divide any polynomial $f$ of degree at most three by $p$. The
+quotient $q$ and remainder $h$ each have degree at most one.
+\begin{fig}
+\node at (6,5) {$f(x)=q(x)\,p(x)+h(x)$};
+\draw[secondary,->] (5.75,4.5)--(3.1,3.65);
+\draw[secondary,->] (6.25,4.5)--(8.9,3.65);
+\node[blue] at (3,3.3) {continuous law $\mu$};
+\node[red] at (9,3.3) {two atoms $\nu_2$};
+\node at (3,2.4) {$\int qp\dd\mu=0$};
+\node at (9,2.4) {$p(x_\pm)=0$};
+\draw[blue,->] (3,1.98)--(5.45,1.05);
+\draw[red,->] (9,1.98)--(6.55,1.05);
+\node at (6,.53) {$h(1/4)$};
+\end{fig}
+\captionline{The product term vanishes in two different ways. Both
+laws average the remaining line by evaluating it at the mean.}
+\skipline
+So the atoms match the two higher moments too. They form the
+two-node Gaussian quadrature rule. With $2r$ moments, the same
+division works with the monic degree-$r$ polynomial orthogonal
+to all lower powers and the rule on its roots (proof G).
+\end{panel}
+\takeaway{Every cubic has the same average under the two laws. The cover curve is a reciprocal.}
+
+\plate{3}{CANCELLATION}{How do we make a reciprocal behave like a cubic?}
+{Fix $t=72su>0$ and write $f(x)=1/(1+tx)$. Its pole lies outside $[0,1]$ at $x_0=-1/t$. For this plate take $t=4$.}
+\begin{panel}
+\sub{Aim just outside the interval}{local argument}
+Choose any quartic $H$ with $H(x_0)=1$. Then $1-H$ vanishes
+at the pole. Division by $1+4x$ leaves a polynomial of degree at most three.
+\begin{fig}
+\begin{scope}[shift={(2.92,.87)},x=8.2cm,y=3.7cm]
+\fill[blue!5] (0,-.08) rectangle (1,1.08);
+\draw[axis] (-.31,0)--(1.06,0) node[right] {$x$};
+\draw[dashed,secondary] (-.25,0) node[below] {$-1/4$}--(-.25,1);
+\draw[dotted,secondary] (-.25,1)--(1,1);
+\draw[solidline] plot[domain=-.25:1,samples=140,variable=\t] (\t,{cheb(\t)/23.5});
+\draw[highlight,dashed] plot[domain=-.25:1,samples=140,variable=\t] (\t,{gap(\t)});
+\fill[ink] (-.25,1) circle(2.6pt) node[above right] {$H(x_0)=1$};
+\node[below] at (0,-.07) {$0$};
+\node[below] at (1,0) {$1$};
+\node[red] at (.61,.72) {squared polynomial};
+\draw[red,->] (.83,.66)--(.965,.46);
+\node[blue] at (.19,.39) {Chebyshev};
+\draw[blue,->] (.19,.33)--(.045,-.0005);
+\end{scope}
+\end{fig}
+\captionline{The curves have the same height at the pole. On the shaded
+interval one oscillates about zero and the other stays nonnegative.}
+\skipline
+For the solid curve use $T_4(2x-1)/T_4(-3/2)$,
+where $T_j(\cos v)=\cos(jv)$. For the dashed curve use
+$p(x)^2/p(-1/4)^2$. Both normalizations are exact.
+\end{panel}\hfill
+\begin{panel}
+\sub{See what the moments miss}{exact example}
+Subtract the known cubic $g=(1-H)/(1+4x)$ from $f$.
+The residual $H/(1+4x)$ is all that remains to be averaged.
+\begin{fig}
+\begin{scope}[shift={(.92,1.55)},x=10.2cm,y=24cm]
+\draw[axis] (0,0)--(1.045,0) node[right] {$x$};
+\foreach \y in {.05,.1}{
+ \draw[quiet] (0,\y)--(1,\y);
+ \node[left] at (0,\y) {$\y$};}
+\draw[secondary] (0,-.041)--(0,.144);
+\myplot{solidline}{cheb(\t)/(23.5*(1+4*\t))}
+\myplot{highlight,dashed}{gap(\t)/(1+4*\t)}
+\foreach \t/\s in {.082786/-,.717214/+}{
+\fill[red] (\t,0) circle(2.35pt);
+\draw[red,dotted] (\t,0)--(\t,-.037) node[below] {$x_\s$};}
+\node[red] at (.53,.105) {nonnegative residual};
+\draw[red,->] (.70,.10)--(.972,.11);
+\node[blue] at (.29,-.044) {alternating residual};
+\end{scope}
+\end{fig}
+\captionline{Same horizontal interval as the shading at left, expanded
+vertical scale. The dots are zeros of the dashed residual.}
+\skipline
+The solid residual stays small for \emph{every} possible input law.
+The dashed residual vanishes at both nodes. The atoms therefore give
+the cubic average exactly, but underestimate the reciprocal average.
+\end{panel}
+\takeaway{One pole gives two useful cubics. One controls the worst disagreement. The other exhibits a real disagreement.}
+
+\plate{4}{THE SAME POLE AT EVERY ORDER}{What changes with $2r$ moments?}
+{Use $r$ Gaussian nodes on $[0,1]$ and let $p_r$ be their monic orthogonal polynomial. Assume the input law has positive density throughout.}
+\begin{panel}
+\sub{An upper bound for every law}{local argument}
+Let $b=\operatorname{arsinh}(1/\sqrt t)$. Then $2x_0-1=-\cosh(2b)$.
+Normalize $T_{2r}(2x-1)$ by its value $\cosh(4rb)$ there.
+\begin{fig}
+\begin{scope}[shift={(.84,2.6)},x=10.3cm,y=1.55cm]
+\draw[axis] (0,0)--(1.055,0) node[right] {$x$};
+\foreach \y in {-1,1}{
+\draw[secondary,dashed] (0,\y)--(1,\y);
+\node[left] at (0,\y) {$\y$};}
+\draw[solidline] plot[domain=180:0,samples=161,variable=\t] ({.5+.5*cos(\t)},{cos(8*\t)});
+\node at (.5,1.44) {$T_8(2x-1)$};
+\node[below left] at (0,0) {$0$};
+\node[below right] at (1,0) {$1$};
+\end{scope}
+\end{fig}
+\captionline{At $r=4$ the unnormalized curve reaches each dashed bound.
+Division by the large value at the pole shrinks all the peaks at once.}
+\skipline
+The numerator $1-H$ still vanishes at the pole. The quotient now has degree at most $2r-1$. Since $f\le1$, the residual is bounded in magnitude by
+$1/\cosh(4rb)\le2e^{-4rb}$. Every law with the same moments
+through $2r-1$ gives the same polynomial average. Two reciprocal
+averages can therefore differ by at most $4e^{-4rb}$.
+\end{panel}\hfill
+\begin{panel}
+\sub{A lower bound needs a witness}{local argument}
+Normalize $p_r^2$ instead. Proof G gives positive weights on the
+$r$ roots matching all $2r$ moments. Call that atomic law $\nu_r$.
+\begin{fig}
+\contacts
+\end{fig}
+\captionline{Back at $r=2$ and $t=4$, the dashed cubic touches the
+solid curve at both nodes. Their vertical difference is the dashed
+residual on plate 3.}
+\skipline
+For every $r$, the rule misses exactly
+\[
+ \int f\dd\mu-\int f\dd\nu_r
+   =\frac{1}{p_r(x_0)^2}\int_0^1\frac{p_r(x)^2}{1+tx}\dd\mu(x).
+\]
+This difference is positive. Can it be exponentially smaller than
+the upper bound at left?
+\end{panel}
+\takeaway{The square makes all errors point the same way, even when we average over different $t$.}
+
+\plate{5}{KEEPING THE GAP VISIBLE}{How small can the square get?}
+{Suppose $\mu$ gives every interval at least $c>0$ times its length in probability. Write $M=\max_{0\le x\le1}|p_r(x)|$.}
+\begin{panel}
+\sub{A peak needs room}{local argument}
+Expand $p_r$ in $T_j(2x-1)$. Cosine orthogonality bounds each
+coefficient by $2M$ and the constant by $M$.
+\begin{fig}
+\begin{scope}[shift={(.8,.75)},x=10cm,y=3.8cm]
+\draw[axis] (0,0)--(1.07,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,1.12);
+\draw[secondary,dotted] (0,1)--(.36,1);
+\node[left] at (0,1) {$M$};
+\fill[red!12] (.36,0) rectangle (.57,.5);
+\draw[secondary,dashed] (0,.5) node[left] {$M/2$}--(.57,.5);
+\draw[highlight] (.36,1)--(.57,.5);
+\draw[solidline] (0,.2) .. controls (.18,.26) and (.22,1) .. (.36,1)
+ .. controls (.55,1) and (.56,.58) .. (.72,.25)
+ .. controls (.82,.05) and (.92,.48) .. (1,.48);
+\draw[red,<->] (.36,.25)--(.57,.25);
+\node[red] at (.77,.65) {$1/(8r^3)$};
+\draw[red,->] (.74,.58)--(.51,.27);
+\end{scope}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad A slope bound protects
+one side of the maximum of $|p_r|$. The protected width is enlarged.
+At an endpoint choose the inward side.}
+\skipline
+From $|\sin(jv)|\le j|\sin v|$ we get $|T'_j|\le j^2$.
+Summing after the change of variable gives $|p'_r|\le4Mr^3$.
+On the marked width $|p_r|\ge M/2$. Therefore
+$\int p_r^2\dd\mu\ge cM^2/(32r^3)$.
+\end{panel}\hfill
+\begin{panel}
+\sub{How big can the divisor get?}{local argument}
+At the pole the magnitude of the $j$th Chebyshev term before
+multiplying by its coefficient is $\cosh(2jb)\le e^{2rb}$ for $j\le r$.
+\begin{fig}
+\begin{scope}[shift={(1.2,.6)},x=2.35cm,y=.2cm]
+\draw[axis] (0,0)--(4.43,0) node[right] {$j$};
+\foreach \y in {1,8,16}{\draw[quiet] (0,\y)--(4.25,\y);
+\node[left] at (0,\y) {$\y$};}
+\foreach \x in {0,1,2,3,4}{
+\draw[blue,line width=1.3pt] (\x,0) node[below] {$\x$}--(\x,{(2^\x+2^(-\x))/2});
+\fill[blue] (\x,{(2^\x+2^(-\x))/2}) circle(2pt);}
+\draw[red,dashed] (0,16)--(4.25,16);
+\node[red] at (2,19) {common ceiling $e^{2rb}$};
+\node[blue] at (1.5,9.8) {$\cosh(2jb)$};
+\end{scope}
+\end{fig}
+\captionline{An exact scale example at $r=4$, $2b=\log 2$.
+The same ceiling bounds every term, including the last.}
+\skipline
+Thus $|p_r(x_0)|\le(2r+1)M e^{2rb}$. Insert both estimates in the
+positive gap on plate 4. The unknown $M^2$ cancels. The gap is at least
+\[
+ \frac{c\,e^{-4rb}}{32r^3(2r+1)^2(1+t)} .
+\]
+\end{panel}
+\takeaway{Both bounds contain $e^{-4rb}$. The remaining losses are polynomial in $r$ and $1+t$.}
+
+\plate{6}{THE EXPONENTIAL MIXTURE}{Which part of the outer integral matters?}
+{Put $a=72s>0$, $t=au$ and $b=\operatorname{arsinh}(1/\sqrt{au})$. Multiply the preceding bounds by $e^{-u}$ and integrate over $u>0$.}
+\begin{panel}
+\sub{Two costs pull in opposite directions}{local argument}
+Large $u$ is rare. Small $u$ puts the pole far away and makes the
+approximation accurate. The exponent to minimize is $u+4rb$.
+\begin{fig}
+\begin{scope}[shift={(.77,.6)},x=3.22cm,y=.78cm]
+\draw[axis] (0,0)--(3.31,0) node[right] {$v/R$};
+\draw[axis] (0,0)--(0,5.91);
+\foreach \x in {1,2,3}\node[below] at (\x,0) {$\x$};
+\foreach \y in {1,2,3,4,5}\node[left] at (0,\y) {$\y$};
+\draw[dotted,secondary] (1,0)--(1,3)--(0,3);
+\draw[other] (0,0)--(3.14,3.14);
+\draw[red,dash dot,line width=1pt] plot[domain=.13:3.14,samples=110,variable=\t] (\t,{2/sqrt(\t)});
+\draw[solidline] plot[domain=.13:3.14,samples=110,variable=\t] (\t,{\t+2/sqrt(\t)});
+\fill[blue] (1,3) circle(2.7pt);
+\node[blue] at (1.78,4.74) {sum};
+\node[gold] at (2.91,2.26) {$v/R$};
+\node[red] at (2.52,.65) {$2/\sqrt{v/R}$};
+\end{scope}
+\end{fig}
+\captionline{The comparison function $(v+4r/\sqrt{av})/R$ has
+minimum three. The horizontal coordinate is $v/R$.
+The solid curve is the sum of the broken curves.}
+\skipline
+Set $R=(2r/\sqrt a)^{2/3}$. Differentiation gives the minimum
+$3R$ at $v=R$. Since $\operatorname{arsinh} z\ge z/\sqrt{1+z^2}$ for $z\ge0$,
+taking $v=u+1/a$ gives $u+4rb\ge3R-1/a$.
+\end{panel}\hfill
+\begin{panel}
+\sub{A unit interval suffices}{local argument}
+Put $J(\mu)=\int_0^\infty e^{-u}\int (1+aux)^{-1}\dd\mu(x)\dd u$. Let $W_r$ be its range width over all laws on $[0,1]$ matching the $2r$ moments.
+\begin{fig}
+\begin{scope}[shift={(.6,0)},x=.84cm,y=1cm]
+\node[anchor=west] at (0,5) {Upper bound for $W_r$};
+\fill[blue!10] (0,3.55) rectangle (9,4.45);
+\draw[solidline] (0,3.55)--(9,3.55);
+\draw[blue,dashed] (9,3.55)--(12.35,3.55);
+\node[blue] at (4.5,4) {$4e^{-3R+1/a}$};
+\node at (10.7,4) {tail};
+\foreach \x/\s in {0/0,3/R,9/3R}
+\draw (\x,3.55)--++(0,-.12) node[below] {$\s$};
+\node[anchor=west] at (0,2.34) {Lower bound for $J(\mu)-J(\nu_r)$};
+\fill[red!16] (3,.98) rectangle (4,1.82);
+\draw[secondary,->] (0,.98)--(12.35,.98) node[right] {$u$};
+\draw[highlight] (3,.98)--(4,.98);
+\draw[red,->] (6.15,1.52)--(4.1,1.52);
+\node[red,anchor=west] at (6.2,1.52) {keep $[R,R+1]$};
+\node[below] at (3,.98) {$R$};
+\node[below] at (4.2,.98) {$R+1$};
+\end{scope}
+\end{fig}
+\captionline{The intervals are drawn at $R=3$. The shaded bands show
+which parts of the integral enter each bound.}
+\skipline
+The upper integral is at most $4(3R e^{1/a}+1)e^{-3R}$ by the split
+at $3R$. For the lower bound $\operatorname{arsinh} z\le z$ gives
+$u+4rb\le3R+1$ on the unit interval. There $1+t\le1+a(R+1)$.
+Apply plate 5 and discard the other positive contributions.
+\end{panel}
+\takeaway{The Gaussian rule lies in the moment class. Its error and $W_r$ both have log $-3R+O(\log r)$ for fixed $a$ and $c$.}
+
+\plate{7}{WHAT FOUR MOMENTS BUY}{How close can a moment-only answer get?}
+{Return to the four Gaussian observations. We know the law for this check. Our comparison allows a rival to use any law with the same moments.}
+\begin{panel}
+\sub{Check the density assumption}{local argument}
+The arcsine density is $1/(\pi\sqrt{v(1-v)})$.
+For $0<x<1$ the density of $AB$ is
+\[
+ \frac{x^{-1/2}}{\pi^2}\int_x^1
+ \frac{v^{-1/2}\dd v}{\sqrt{(1-v)(v-x)}} .
+\]
+\begin{fig}
+\begin{scope}[shift={(1.05,.6)},x=9.6cm,y=3.65cm]
+\fill[blue!10] (.36,0) rectangle (1,1);
+\draw[axis] (0,0)--(1.085,0) node[right] {$v$};
+\draw[axis] (0,0)--(0,1.17) node[above] {$B$};
+\draw[secondary,dashed] (.36,0) node[below] {$x$}--(.36,1)--(0,1) node[left] {$1$};
+\draw[secondary] (1,0) node[below] {$1$}--(1,1);
+\draw[solidline] plot[domain=.36:1,samples=65,variable=\t] (\t,{.36/\t});
+\node[blue] at (.77,.84) {$B=x/v$};
+\draw[blue,->] (.77,.78)--(.66,.57);
+\node at (.68,.19) {$x\le v\le1$};
+\end{scope}
+\end{fig}
+\captionline{At $x=9/25$ only values $A=v$ in the shaded strip
+contribute. The product substitution has Jacobian $1/v$.}
+\skipline
+Drop $x^{-1/2}$ and $v^{-1/2}$ for a lower bound. With
+$v=x+(1-x)z$ the remaining integral is $\pi$.
+Thus $c=1/\pi$ works on the whole interval.
+\end{panel}\hfill
+\begin{panel}
+\sub{A check before taking limits}{exact example}
+At $s=1/100$, put $L=72sUAB$. Plate 2 gives
+$\E L=18/100$ and $\E L^2=1458/10000$ since $\E U^2=2$.
+\begin{fig}
+\begin{scope}[shift={(.75,0)},x=10cm,y=1cm]
+\node[anchor=west] at (0,4.69) {Bounds from the first two powers of $L$};
+\draw[axis] (0,2.28)--(1.05,2.28);
+\foreach \x/\s in {.125/.84,.375/.86,.625/.88,.875/.90}
+\draw[secondary] (\x,2.28)--++(0,-.12) node[below] {$\s$};
+\draw[blue,line width=2pt] (.21822,2.28)--(.88191,2.28);
+\foreach \x/\s in {.21822/{50/59},.88191/{163/181}}{
+\draw[blue] (\x,2.28)--(\x,3.32);
+\fill[blue] (\x,2.28) circle(2.7pt);
+\node[above,blue] at (\x,3.32) {$\s$};}
+\node at (.5,.84) {guaranteed enclosure for the signal};
+\end{scope}
+\end{fig}
+\captionline{Jensen gives the lower endpoint. Cauchy--Schwarz gives
+$\E[L/(1+L)]\ge(\E L)^2/\E[L+L^2]$, hence the upper endpoint.}
+\skipline
+With four moments the atoms on plate 2 already force a positive
+ambiguity. With $2r$ moments any single estimate can miss by at
+least $W_r/2$ in the worst case. The Gaussian rule misses by at
+most $W_r$. An evaluator given the explicit law can use more information.
+\end{panel}
+\takeaway{At fixed $s>0$, the Gaussian and minimax log errors both have leading term $-3(4/(72s))^{1/3}r^{2/3}$.}
+\end{document}
