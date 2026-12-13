@@ -103,6 +103,7 @@
 - [2026-12-12 Sat 08:55] [[file:../C1460/index.org][C1460]] — Private audit completed, including full original referee read and targeted checks of polynomial forcing, joint independence and finite-index translations. See 2026-12-12-uncut-audit.md. Priority open.
 - [2026-12-12 Sat 09:16] [[file:../C1461/index.org][C1461]] — Exact shifts at three and five edges, quartic cover and uniform odd-edge test. Private proofs and referee response in 2026-12-12-translation-closeout.md.
 - [2026-12-12 Sat 09:36] [[file:../C1462/index.org][C1462]] — Prepared sunset-order v0.2.0 at 1145db7 and summary at c6237c6. Local only, inspected and verified. See 2026-12-12-sunset-order-v0.2.0.md.
+- [2026-12-12 Sat 23:38] [[file:../C1479/index.org][C1479]] — Three provisional briefs, eight screen studies and the split comparison are linked on C1479. C1480 owns release decisions.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

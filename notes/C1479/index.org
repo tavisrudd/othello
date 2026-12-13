@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1479
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested private briefs and a fresh split assessment before deciding which papers accompany the next Ergodis release.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 23:08]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-12 Sat 23:38]
+  Note: Three provisional briefs, eight screen studies and the split comparison are linked on C1479. C1480 owns release decisions.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,10 +43,15 @@ Private planning in =notes/C1479/= only. Deliver three proposed
 briefs and reassess the split, audience, evidence and release order.
 No manuscript drafts or release decisions.
 
-* TODO Compare three editorial briefs for the Ergodis moment papers
+* DONE Compare three editorial briefs for the Ergodis moment papers
 :PROPERTIES:
 :ID: org:01a26e03-f41e-71b9-9c7c-3901b84af281
 :ADDED: [2026-12-12 Sat 23:08]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 23:38] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Compare =phasor-moments=, =phasor-recurrences= and
