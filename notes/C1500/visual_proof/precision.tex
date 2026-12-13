@@ -228,7 +228,7 @@ the maximum norm. Extend it to all of $\mathbb R^M$ by Hahn--Banach.
 One row of weights for one test angle. Seven inputs are shown.
 The coefficients may have either sign.}
 \gap
-Stack the rows into $T$. Write $v_b=(e^{ib\theta_j})_j$ and
+Stack the rows into $T$, which depends on the test angles. Write $v_b=(e^{ib\theta_j})_j$ and
 $e_b=(e^{ibu})_u$. By the sine and cosine identities,
 \[
              T\diag(A_j)v_b=e_b\qquad(-n\le b\le n).
@@ -314,7 +314,7 @@ orthogonal projection. Read across that row for any $k\le d$.
 \takeaway{We can average the reversed polynomials without losing the constant term.}
 
 \plate{5}{THE COST OF THE AVERAGE}{Which pivots can we afford to use?}
-{Reserve the last $h$ columns for a frequency shift. Average the first $k=d-h$ polynomials.}
+{Choose $1\le h\le n$. Reserve the last $h$ columns for a frequency shift. Average the first $k=d-h$ polynomials.}
 \begin{panel}
 \sub{One polynomial for all the readings}{local argument}
 Give $R_l$ weight $\rho_l^{-2}/W$, with
@@ -365,7 +365,7 @@ gains at most $\prod_j A_j$, since $A_j\ge1$. By Cauchy--Binet,
 The last $h$ diagonal entries invert. The outlined blocks are
 inverses by triangularity. Sizes are schematic.}
 \gap
-Use plate 3 now at $d$ equally spaced tests, so $TX$ is unitary.
+Build a fresh $T$ at $d$ equally spaced tests. Now $TX$ is unitary.
 Since $TU=(TX)G^{-1}$, the Frobenius norm of $G^{-1}$ is at most
 $\sqrt d$. Its corner determinant in modulus is at most $(d/h)^{h/2}$
 by averaging squared singular values.
@@ -373,7 +373,7 @@ by averaging squared singular values.
 \takeaway{The first $k$ pivots cost at most $(M/d)^{d/2}(d/h)^{h/2}\prod_j A_j$ in product.}
 
 \plate{6}{A ONE-SIDED SHIFT}{How far can we slide a mode?}
-{Return to the $4n+1$ tests. Multiply each input by $Q(z_j)$ and form $Z=T\diag(A_jQ(z_j))$. Its absolute row sums are at most $D$.}
+{Assume $r<h$. Return to the $T$ for $4n+1$ tests. Form $Z=T\diag(A_jQ(z_j))$. Its absolute row sums are at most $D$.}
 \begin{panel}
 \sub{Keep the bottom in view}{exact example}
 Use $n=16$, $d=33$, $M=34$. Reserve $h=9$, so $k=24$ and
@@ -478,7 +478,7 @@ The weighted diagonal difference costs at most $2(1+\pi)D$.
 \sub{Take the geometric mean}{local argument}
 Put $x=d/(r+1)$. For $x\ge16$ use
 $h=\lceil\sqrt{d(r+1)}\rceil$ and $k=d-h$. This gives
-$h\le n$, $k\ge d/2$ and $h/d\le2/\sqrt x$.
+$r<h\le n$, $k\ge d/2$ and $h/d\le2/\sqrt x$.
 \begin{fig}
 \draw[secondary] (.77,2.83)--(11.25,2.83);
 \foreach \i in {1,...,33}
@@ -591,10 +591,12 @@ most four before weighting. Thus
 The three charges are disjoint. Areas are schematic.
 The thin strip covers every counted reading beyond the first $d$.}
 \gap
-Its cost is at least $(\log 2)P^2/(512\pi^2)-O(P)$.
-Plate 8 uses the top block and $B$. In the other direction, the
-fixed grid in U with surplus parameter $1/P$ suffices. Write
-$H=N[P+\log_2(1+\log P)]$. E3 gives absolute $c,C>0$ below.
+The strip costs at least $(\log 2)P^2/(512\pi^2)-O(P)$.
+Plate 8 uses the top block and $B$. For the upper bound, U with
+$\delta=1/P$ uses at most $N[1+O(1/R+1/P)]$ fixed readings,
+all at $P+\log_2(1+\log P)+O(1)$ bits. Write
+$H=N[P+\log_2(1+\log P)]$. In E3, $c,C>0$ are absolute.
+For $R\ge P$, the $O(N)$ error can hide $P^2$.
 \end{panel}
 \takeaway{The least worst-case bit charge $S$ satisfies $H+cP^2-CN\le S\le H+CP^2+CN$.}
 \end{document}
