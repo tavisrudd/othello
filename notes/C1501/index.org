@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1501
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1474 §4 and C1480 held statistics and RF algorithms, clarify the three-wave threshold
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26ec4-c5b6-757f-a21c-91ae96c38bf4
+:ADDED: [2026-12-13 Sun 02:38]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 02:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1501 — Determine sharp radial moment requirements with unknown anisotropic Gaussian noise
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26ec4-c5b6-757f-a21c-91adb7123129
+:ADDED: [2026-12-13 Sun 02:38]
+:END:
+
+[[file:../C1474/2026-12-12-outward-applications.org::101][C1474 §4]] · [[file:../C1480/release.org][release inventory]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26ec4-c5b6-757f-a21c-91acb2e2a85d
+:ADDED: [2026-12-13 Sun 02:38]
+:END:
+
+Private proof, proposed brief, visual guide and examples under
+notes/C1501/ only. No manuscript, priority claim or implementation.
+
+* TODO Determine sharp radial moment requirements with unknown anisotropic Gaussian noise
+:PROPERTIES:
+:ID: org:01a26ec4-c5b6-757f-a21c-91ab05a1a122
+:ADDED: [2026-12-13 Sun 02:38]
+:END:
+
+Resolve whether six moments suffice at three paths. Prove sharpness
+or exhibit a counterexample. Test the broader threshold. Specify
+the population model and distinguish identification from numerical
+stability. Require independent checks before recommendation.
