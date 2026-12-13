@@ -1,0 +1,148 @@
+\section{Selecting the second batch}\label{sec:batches}
+
+We prove the constant-error upper bound in Theorem~\ref{thm:access}.
+For a point $X$
+its pencil consists of the lines through $X$. We will only expand
+a bounded number of stars, even if a different digit is difficult
+on each of many target lines.
+
+\subsection{A sample valid for every digit}
+
+Choose a uniformly random ordered basis over $\mathbb F_q$ and
+take the targets of Proposition~\ref{prop:integration}, making
+the index choices by a fixed coordinate rule. Each target is then
+marginally uniform on all lines. Put
+\[
+ A=C(q+1)^2,\qquad k=768A,\qquad H=48A .
+\]
+For $t<k$ use the deterministic full scan, which costs $O_q(U)$
+in this range because $B/U=(1+qt)/(q+1)$. Otherwise $D>16(q+1)^2$.
+In the first batch choose for each target $L$ a uniform sample of
+$k$ distinct planes through $L$. Probe every line of each sampled
+plane except $L$. Cache raw records and read each address only once.
+
+Give the original errors weight two and erasures weight one.
+For a plane $P$ through $L$, let $w_P$ be the total weight in $P$
+off $L$. Write
+\[
+ W_L=\sum_{P\supset L}w_P,\qquad
+ \mu_L=W_L/D,\qquad X_P=\min\{2,w_P/q\}.
+\]
+Each line meeting $L$ other than $L$ itself occurs in exactly one
+of these punctured planes, so $\mu_L<1$. Write $\overline X_L$ for
+the mean of $X_P$ over the sample. These weights and means are used
+only in the proof.
+
+\begin{lemma}\label{lem:sample}
+With probability at least $5/6$, every target satisfies
+$\overline X_L\le\mu_L+1/8$.
+\end{lemma}
+\begin{proof}
+Condition on the determining set. The population mean is at most
+$\mu_L$ since $D=qt$. The second moment is at most $2\mu_L$ since
+$X_P^2\le2X_P$. Two draws without replacement have covariance
+equal to the negative of the population variance divided by $t-1$,
+by summing centered products over distinct indices. Thus the
+sample mean has variance at most $2\mu_L/k$. Chebyshev's
+inequality gives a failure bound of $128\mu_L/k$ for this line.
+
+A fault contributes to the punctured stars of $(q+1)(J-1)$ lines,
+one pencil minus the faulty line at each of its points. Hence over
+all lines $\sum_L\mu_L<(q+1)D$. Averaging the conditional union
+bound over the random basis now costs only
+\[
+ \frac{128}{k}\,\frac{CU}{B}(q+1)D
+ \le \frac{128A}{k}=\frac16 .
+\]
+\end{proof}
+
+Process the first-order problem once, or the lifted problem digit by
+digit as in Proposition~\ref{prop:lift}. For each target use the
+punctured plane votes of Lemma~\ref{lem:votes} from the same sample,
+without a vote for $L$ itself. Accept a candidate if its score is at
+least $kq/4$. Lemma~\ref{lem:extract} implements this test.
+
+\begin{lemma}\label{lem:threshold}
+On the event of Lemma~\ref{lem:sample}, at any digit with the
+correct earlier prefix every acceptance is correct. Every
+inconclusive target satisfies $W_L>5D/8$.
+\end{lemma}
+\begin{proof}
+The current cost on each punctured plane is at most its original
+weight $w_P$. The true score there is at least $q-w_P$ and also
+at least $-q$, since there are at most $q$ votes. Summing the better
+bound gives a true score of at least
+\[
+             kq(1-\overline X_L)\ge kq(7/8-\mu_L)>-kq/8 .
+\]
+A wrong acceptance would give two distinct blocks with combined
+score greater than $kq/8>2$, contrary to Lemma~\ref{lem:votes}.
+If $\mu_L\le5/8$, the true score itself reaches $kq/4$.
+\end{proof}
+
+The estimate uses only the fixed raw fault weights. Thus even a
+digit chosen after seeing the earlier replies satisfies the same
+implication. There is no sum of failure probabilities over digits.
+
+\subsection{Why one request locates the others}
+
+Let $f_X$ be the total weight in the pencil of $X$. Call a point
+heavy if $f_X>D/8$. Its target degree is the number of determining
+lines passing through it.
+
+\begin{lemma}\label{lem:overlap}
+Any two distinct lines $L,M$ with $W_L,W_M>5D/8$ meet in a
+heavy point. With probability at least $5/6$ every heavy point
+has target degree at most $H$.
+\end{lemma}
+\begin{proof}
+The two punctured stars overlap in weight greater than $D/4$
+by \eqref{eq:promise}. For skew lines at most $(q+1)^2$ lines
+meet both, one per pair of points. Their weight is at most
+$2(q+1)^2<D/8$. Thus $L$ and $M$ meet, say at $X$. Every line
+meeting both away from $X$ lies in their plane. At most $q^2$
+lines of that plane avoid $X$, again contributing less than $D/8$.
+The remaining weight makes $X$ heavy.
+
+There are fewer than $8(q+1)$ heavy points since
+$\sum_X f_X<(q+1)D$. The input fixes their identities before
+the basis is drawn. The expected target degree of each fixed point
+is at most $CUJ/B=C(q+1)$. Markov's inequality and a union bound
+give failure probability at most $8A/H=1/6$.
+\end{proof}
+
+At the first digit with an inconclusive vote, choose one such
+target $L$ by a fixed rule. The second batch reads the full star
+of $L$. At each of its $q+1$ points of target degree at most $H$,
+include the full stars of all targets through that point in the
+same batch. The reader knows the degrees from the target list.
+It need never identify the heavy points.
+
+For all these targets use full star recovery at this and every
+later digit. Elsewhere continue the sample test. Abort on an
+uncovered inconclusive vote or an inconsistent integration.
+If no vote ever needs help, omit the second batch. In particular
+we do not run the final verification scan on a promised input.
+
+On the two simultaneous good events, any other inconclusive
+target at this or a later digit with correct prefix meets $L$
+at a heavy point of degree at most $H$. Its star is already
+included. All sampled acceptances and full star answers are
+correct. Proposition~\ref{prop:integration} therefore supplies
+the correct next digit in the original frame. Induction proves
+recovery with failure probability at most $1/3$.
+
+Even on failure the count of distinct probes is at most
+\[
+ \min\big\{B,\ CUk(q^2+q)+(1+(q+1)H)(1+t(q^2+q))\big\}.
+\]
+The constants serve the proof. Each sampled plane costs at most
+$q^2+q$ reads and each star at most $1+t(q^2+q)$. At fixed field
+size this is $O_q(U)$. We count uniform finite draws as primitives.
+Plane indices come from normalized directions in $V/L$. A random
+basis can be built by drawing successive independent uniform vectors
+until each extends the span, with at most two attempts in expectation
+per accepted vector. Random sampling precedes the probes.
+The work beyond record access is polynomial in $q,r,n$ per
+target and sampled plane, with the additional full star costs of
+Proposition~\ref{prop:star} per digit on the selected stars.

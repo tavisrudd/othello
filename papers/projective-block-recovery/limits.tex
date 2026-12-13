@@ -1,0 +1,106 @@
+\section{The cost of hiding one discrepancy}\label{sec:limits}
+
+We complete the proof of Theorem~\ref{thm:access}. Fix an exact
+array $A_0$. For every incident pair of a point $X$ and line $L_0$,
+there is another exact array $A_1$ differing from it precisely on
+the $D$ lines through $X$ other than $L_0$. This is the single
+point change of Proposition~\ref{prop:star}, made in the last digit
+in Proposition~\ref{prop:lift}. Write $S$ for this support. For a
+uniform incident pair, every line belongs to $S$ with probability
+$D/B$ by transitivity.
+
+\subsection{Determinism and fixed lists}
+
+Let $a=\lfloor(D-1)/2\rfloor$. Run a deterministic adaptive reader
+on $A_0$. If for some $S$ at most $a$ queries fall in $S$, take
+$A_1$ and restore the entries of $A_0$ on precisely those queries.
+This is a promised input for the other message, yet every answer
+on the original transcript is unchanged. Thus at least $a+1$
+queries must fall in each such support. Averaging gives a probe
+bound of $(a+1)B/D\ge B/2$.
+
+For a randomized fixed list erase the same $D-1$ uniformly chosen
+positions of $S$ in both arrays. The remaining discrepancy is
+uniform over all $B$ lines, averaging over the incident pair.
+Couple the reader's coins on the two inputs. For every fixed pair
+of inputs, the chance of being correct on both is at least $1/3$.
+This requires reading the discrepancy. Because the list is
+independent of the pair, a cap of $M$ probes gives probability at
+most $M/B$ of doing so. Thus $M\ge B/3$.
+
+Even if erasure locations were supplied for free, replacements
+alone would give $M\ge B/6$. Order $S$ uniformly. Replace the
+first $a$ entries of $A_0$ there by entries of $A_1$ on one input,
+and the first $D-a$ on the other. Each input has only $a$ errors
+relative to its own message. They differ at $D-2a\le2$ positions,
+each marginally uniform, so the same argument gives $2M/B\ge1/3$.
+
+\subsection{Confidence under adaptive access}
+
+Run $b$ independent copies of the two-batch algorithm with their
+respective first batches in parallel, then their second batches
+in parallel. Return a strict majority of identical messages if
+one exists. For each fixed promised input the number $Z$ of failed
+trials satisfies $\mathbb E 2^Z\le(4/3)^b$ by independence.
+The probability of $Z\ge b/2$ is at most $(4/(3\sqrt2))^b$.
+Thus $O(\log(1/\varepsilon))$ trials suffice. We may instead
+use the full array whenever that is cheaper.
+
+For the matching lower bound, the difficulty is that an adaptive
+reader might learn where $S$ lies. We follow its transcript on
+the exact $A_0$ and ask how much of that transcript a random
+corruption of $A_1$ could reproduce.
+
+Suppose $0<M\le B/16$. Choose the incident pair independently of
+the private coins. Let $N$ count distinct probes in $S$ on the
+transcript for $A_0$. Then $\mathbb E N\le MD/B$. With probability
+at least $2/3-1/4=5/12$, the reader returns the correct message
+and $N\le4MD/B\le D/4$. Given $S$, choose an independent uniform
+$a$-subset of $S$ and restore $A_0$ on it in $A_1$. For any of
+these successful transcripts the chance that this covers all its
+probes in $S$ is
+\[
+       \prod_{j=0}^{N-1}\frac{a-j}{D-j}\ \ge\ 4^{-N}.
+\]
+Indeed $a-j\ge D/2-N\ge D/4$. An empty product is one.
+On coverage, every answer on that transcript is unchanged, so
+the reader errs on the modified $A_1$. This distribution of
+inputs is independent of the coins. Consequently
+\[
+        \varepsilon\ge (5/12)\,4^{-4MD/B}.
+\]
+For $\varepsilon\le1/3$, $\log(5/(12\varepsilon))$ is bounded
+below by a positive constant times $\log(1/\varepsilon)$.
+Since $B/D=UJ/((q+1)(J-1))$, this proves the lower bound in
+this range of $M$. For $M>B/16$ it holds directly. Zero probes
+cannot distinguish two exact arrays. This proves
+Theorem~\ref{thm:access}.
+
+\subsection{When the promise must be tested}
+
+\begin{proposition}\label{prop:verification}
+Suppose a reader must decide on every input whether any message
+satisfies \eqref{eq:promise}. For error probability at most
+$\varepsilon<1/2$, some yes instance requires at least
+$(1-2\varepsilon)(B-s-e)$ expected probes, where
+$s=D\bmod 2$ and $e=(D-s)/2-1$. The bound holds even if erasure
+locations are given.
+\end{proposition}
+\begin{proof}
+Erase $s$ records and change $e$ others in an exact array.
+This is a yes instance. Changing any one pristine record now gives
+$e+1$ observed disagreements with the original. Any qualifying
+word would have at most $e$ and would therefore differ from the
+original in at most $2e+1+s=D-1$ places, an impossibility.
+Couple the two runs with the same coins. Their decisions must
+differ with probability at least $1-2\varepsilon$, so the changed
+record must be read with at least that probability on the yes
+instance. Sum over its pristine records.
+\end{proof}
+
+Full decoding followed by re-encoding and comparison attains the
+matching order for fixed error probability. The same hidden
+discrepancy has two roles. Under the promise the reader can
+locate uncertainty from the damage around it. At the boundary
+of the promise, a single extra change anywhere among the pristine
+records can decide membership.

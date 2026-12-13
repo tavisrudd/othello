@@ -1,0 +1,59 @@
+\section{A sparse set of determining lines}\label{sec:integration}
+
+Once we can repair a target line, how many targets do we need?
+A point of large support can be located by two projections from
+points of smaller support. We first have to put the small supports
+in a common frame.
+
+\begin{proposition}\label{prop:integration}
+For any ordered basis of $V$, there is a set of at most $CU$ lines,
+where $C=2+2(2+q+q^2)$, whose first-order records determine the
+normalized heights. Integration costs $U\,\mathrm{poly}(q,r)$
+field operations.
+\end{proposition}
+
+\begin{proof}
+Use coordinates in the chosen basis. Include all lines in the
+coordinate subspaces of dimensions two and three. For each point
+of support size at least four, choose two different indices in
+its support and include its joins to the corresponding coordinate
+points. Remove duplicates. The count is at most
+\[
+ 2U+\binom r2+\binom r3(q^2+q+1)\le CU ,
+\]
+since each binomial coefficient is at most $2^r\le 2U$.
+
+Solve the linear equations on points of support size at most three.
+Their number and the number of these equations are polynomial in
+$q,r$. Consider the difference of two solutions. Subtract one
+endomorphism matching its heights at the basis points.
+On each coordinate triple, Lemma~\ref{lem:plane} expresses the
+remaining difference as a linear map modulo point directions.
+Its three basis images are multiples of the corresponding basis
+vectors. Thus it acts diagonally there.
+
+The diagonal entries are defined only up to a common scalar shift.
+Their pairwise differences are fixed by the height of the sum
+of the two basis vectors. Hence the differences agree on overlaps
+of triples, and their oriented sum around every triangle vanishes.
+Taking one index as origin gives a single global diagonal realizing
+them all. Thus any solution on these small supports agrees with
+the transmitted heights up to a global endomorphism.
+
+Now work by increasing support. For a representative $x$ and a
+chosen index $i$, both $x_i e_i$ and $x-x_i e_i$ have known heights.
+The anchor change following \eqref{eq:record} gives $h(x)$ modulo
+the join of $x$ and $e_i$. The two joins intersect exactly in
+the point of $x$. Solving the two projections therefore determines
+$h(x)$ modulo that point. Induction extends the same choice of
+endomorphism to every point. Restore the original frame and pivots
+as in Section~\ref{sec:records}. Each step takes polynomial work
+in $q,r$. On inconsistent data the procedure may report failure.
+\end{proof}
+
+In particular the full first-order array is injective on normalized
+heights. One can recover deterministically by applying
+Proposition~\ref{prop:star} to every determining line and integrating.
+All stars together cost at most $B$ distinct reads and
+$U t\,\mathrm{poly}(q,r)=B\,\mathrm{poly}(q,r)$ field operations.
+The next question is how to avoid reading most of these stars.

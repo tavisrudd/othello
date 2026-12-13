@@ -1,0 +1,38 @@
+\section{Displacements and line records}\label{sec:records}
+
+Give each point $X$ its representative $x$ with first nonzero
+coordinate one. Call that coordinate its pivot. A height $h(x)$
+belongs to $V/X$. Extend heights by $h(ax)=a h(x)$ for nonzero
+scalars $a$. They vanish on the frame consisting of the $r$
+coordinate points and the all-ones point. When a vector is needed
+choose the representative of a height with zero pivot coordinate.
+
+On each line $L$ fix two different points as anchors, with
+representatives $x,y$. Write $x+cy=\lambda_c z_c$, where $z_c$ is
+the representative of the corresponding point, for each
+$c\in\mathbb F_q^\times$. The first-order line record is
+\begin{equation}\label{eq:record}
+  (\delta h)_{L;c}=\lambda_c h(z_c)-h(x)-c h(y)\pmod L
+  \qquad(c\in\mathbb F_q^\times).
+\end{equation}
+Here $\delta h$ denotes the defect array. Projection removes the
+ambiguity in each height. Over the binary field a record is simply
+the sum of the three heights modulo their line.
+
+A record determines the projected heights along the line up to
+a linear map on $L$. Indeed set both projected anchor heights to
+zero and assign the given defects at $x+cy$, extending homogeneously.
+This subtracts exactly the linear map matching the two anchor
+heights. Thus we can compute
+\[
+ h(u+v)-h(u)-h(v)\pmod L
+\]
+for any independent $u,v$ on $L$, including after a change of basis.
+
+Globally, adding $x\mapsto Mx\bmod X$ for any endomorphism $M$
+preserves the records. Each height assignment has a unique
+normalized representative modulo these additions. First subtract
+a map matching the coordinate heights, then a diagonal map matching
+the residual all-ones height. A map fixing these heights at zero
+is diagonal with equal diagonal entries and acts trivially.
+We will see that the records determine this representative.

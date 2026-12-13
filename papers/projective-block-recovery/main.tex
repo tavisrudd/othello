@@ -1,0 +1,137 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Two-Batch Recovery of Projective Line Records\\at the Unique Decoding Radius}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the number of records needed to recover a whole message
+from a corrupted array indexed by the lines of a finite projective
+space. Each record measures how the lifted points on one line depart
+from linearity. For a fixed field and $U$ points, we prove that two
+batches of randomized reads suffice with $O(U)$ probes at the full
+unique decoding radius. Both fixed randomized lists and deterministic
+adaptive strategies require $\Omega(U^2)$ probes for the same success
+probability of two thirds. The first inconclusive local vote locates
+a set of lines that covers every later request for additional data.
+The bounds hold at every finite precision when a probe returns the
+complete record. Deciding whether the input meets the fault promise
+requires order $U^2$ probes even with randomized adaptation.
+\end{abstract}
+
+\section{What can a second batch buy?}\label{sec:question}
+
+Suppose that two possible transmitted arrays differ only on lines
+through one point. Corrupting just under half those lines in each
+array can leave two received arrays that differ on as few as one
+or two records. A list of addresses chosen in advance has to find
+that discrepancy wherever it lies. A reader allowed a second batch
+can use the many misleading records in the first batch to decide
+where to look.
+
+Let $V=\mathbb F_q^r$ for a prime power $q$ and $r\ge3$. Points,
+lines and planes mean subspaces of dimensions one, two and three.
+Write
+\[
+ U=\frac{q^r-1}{q-1},\quad J=\frac{q^{r-1}-1}{q-1},\quad
+ B=\frac{UJ}{q+1},\quad t=\frac{q^{r-2}-1}{q-1},\quad D=qt=J-1.
+\]
+There are $U$ points and $B$ lines, with $J$ lines through a point
+and $t$ planes through a line. In particular $U=1+qJ$.
+
+In the first-order problem each point has an unknown displacement
+modulo its own direction. A record gives all defects of linearity of
+these displacements along one line, projected modulo that line.
+We fix a projective frame to make the message unique.
+Section~\ref{sec:records} gives the formula. Section~\ref{sec:lift}
+gives the corresponding records of lifted coordinates at precision
+$n\ge2$.
+
+The reader knows the index and can address any line. One probe
+returns the whole record or an erasure. The adversary fixes the
+received array before the reader draws private coins. Relative to
+the transmitted array there are $e$ replaced and $s$ erased records,
+where
+\begin{equation}\label{eq:promise}
+                       2e+s<D .
+\end{equation}
+A batch is a set of addresses chosen before seeing any reply to
+that batch. We count distinct addresses, imposing a worst-case cap
+even on unsuccessful runs. The required output is the entire
+normalized message. Failure includes declining to answer.
+
+\begin{theorem}\label{thm:access}
+For either record model the minimum distance in records is $D$.
+For $0<\varepsilon\le1/3$, the optimal randomized adaptive probe count
+for success probability at least $1-\varepsilon$ on every input
+satisfying \eqref{eq:promise} is
+\[
+                 \Theta_q\!\left(\min\{B,U\log(1/\varepsilon)\}\right).
+\]
+Two batches attain the upper bound. At success probability $2/3$,
+a randomized single batch needs at least $B/3$ probes and a
+deterministic adaptive reader needs at least $B/2$.
+The constants are independent of the precision.
+\end{theorem}
+
+At fixed $q$ the difference is between linear and quadratic cost in
+the number of points. Early stopping in a random order cannot give
+this saving. Reading the entire allowed prefix in parallel simulates
+any such rule with the same cap. What matters is the choice of
+addresses after the first replies.
+
+\paragraph{How to locate the second batch.}
+A sparse set of target lines determines the message. For each target
+we sample planes through it and ask what the other lines in each
+plane imply about the target record. A plane may determine only a
+projection. We give that information a vote alongside exact local
+predictions. Reading every line that meets a target, its \emph{star},
+would settle the vote, but doing that for every target would cost
+too much.
+
+Instead we randomize the determining set. With high probability
+every uncertain target sees more than half the total allowed fault
+weight in its star. Two such stars must overlap substantially.
+Their centers, which are lines, must meet at a point carrying many
+faults. From the first uncertain line we can therefore select a
+bounded number of stars covering all uncertain targets. This includes
+uncertainty that emerges only in a later digit. The digits still
+require successive computations.
+
+\paragraph{Related problems.}
+Han, Omiwade and Zheng~\cite[Algorithm~1]{han} retrieve additional
+Reed--Solomon symbols when a reconstruction fails a checksum.
+Rashmi, Shah, Ramchandran and Kumar~\cite[Theorems~2 and~4]{rashmi}
+give storage codes with reconstruction from any $k+s+2e$ nodes
+for dimension parameter $k$, $s$ erasures and $e$ errors.
+Here we compare the power of different access rules on the same
+array at its distance limit.
+
+Gur and Lachish~\cite[Section~2.5]{gur} share random samples across
+coordinates in a global decoder for exact codewords. In our problem
+even a deterministic sparse list suffices on exact words. The
+difficulty arises near the correction boundary. Goldberg's
+nonadaptive reductions~\cite[Theorems~1 and~2]{goldberg} concern
+linear systematic relaxed local decoding and linear relaxed local
+correction. A relaxed local answer may reject on noisy inputs.
+Our simultaneous guarantee charges any rejection to the failure
+probability of the whole reconstruction.
+
+\input{records}
+\input{planes}
+\input{integration}
+\input{lift}
+\input{batches}
+\input{limits}
+\input{disclosure}
+\input{references}
+\end{document}
