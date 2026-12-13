@@ -8,7 +8,7 @@ Take four independent Gaussian readings, subtract the mean, double each residual
 
 How quickly does that ambiguity shrink? The [seven plates](visual_proof/recovery.pdf) compare positive laws on the unit interval with identical initial moments. One polynomial controls the disagreement for every matching law. A second polynomial exhibits a gap of the same leading logarithmic order. The comparison assumes exact integration over the mixing variable and allows atomic competitors. Methods given the full distribution have additional information.
 
-This private guide covers the real quadrature theorem in sharp.org §1. Its references to proof G point to the Gaussian rule construction in proof.org. The separate modular algorithm is documented in proof.org §§B–E and sharp.org §2.
+This private guide covers the real quadrature theorem in sharp.org §1. Plate 4 uses the Gaussian rule construction in proof.org §G. The interval on plate 7 gives outer bounds using only normalization and the first two powers. Plates 3 and 4 establish a positive gap after matching all four moments. The separate modular algorithm is documented in proof.org §§B–E and sharp.org §2.
 
 [![Cover. A cubic touches a reciprocal at two nodes and lies below it elsewhere.](visual_proof/pages/page-1.png)](visual_proof/recovery.pdf)
 
@@ -52,7 +52,7 @@ This private guide covers the real quadrature theorem in sharp.org §1. Its refe
 
 <a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 7. The arcsine product density dominates a uniform density. At s equal to one hundredth the signal lies between 50 over 59 and 163 over 181.](visual_proof/pages/page-8.png)](visual_proof/recovery.pdf)
+[![Plate 7. The arcsine product density dominates a uniform density. At s equal to one hundredth the outer bounds are 50 over 59 and 163 over 181. The exact four-moment ambiguity remains unknown here.](visual_proof/pages/page-8.png)](visual_proof/recovery.pdf)
 
 </details>
 
