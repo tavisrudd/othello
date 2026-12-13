@@ -1,0 +1,126 @@
+#+title: C1502 · Astra referee report on confidence and block access
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ee2-0fb6-73c5-accd-31a4ee29c323
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+I reviewed confidence.org and access.org at 5dc068082. The notes
+determine the worst-case randomized adaptive probe complexity of
+recovering the normalized message on each fixed promised input.
+For fixed q the cost grows as U times the logarithm of inverse error
+until a full read is competitive. The lower bound uses partial
+restoration of a neighbouring codeword to preserve an adaptive
+transcript. The upper bound reuses sampled planes across digits.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ee2-0fb6-73c5-accd-31a389c887a9
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+The useful point is uniformity in precision. Even with very large
+answers to individual probes, the lower bound comes from identical
+answers on entire paths. The upper bound avoids paying for a union
+over digits. The result assumes indexed access to complete blocks,
+a fixed received word, and worst-case probe caps. It makes no
+optimality claim about bit complexity or the dependence on q.
+I take the cited local decoder, integration and lift results as given.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ee2-0fb6-73c5-accd-31a2c0a8beb1
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+The construction through an incident pair gives the requisite
+alternative to a fixed A. Reframing preserves the difference support,
+as do the nonzero last-digit scalings. Only the marginal D/B per
+line matters. In particular, the complete query path on A is
+independent of the chosen pair. Repeats can only reduce H.
+
+For positive M at most B/16, the joint probability of success on A
+and H at most 4MD/B is at least 2/3 minus 1/4. Restoring a uniform
+a-subset is legal since 2a < D. For H positive and at most D/4
+the smallest numerator in the product is at least D/2 minus H.
+For D equal to 2 or 3 this event forces H zero. Conditioning on
+the path and support leaves the restoration law intact. Averaging
+the per-input error guarantee is therefore justified even with
+fully adaptive queries. The logarithmic ratio in the final step
+has minimum log(5/4)/log(3) at delta equal to 1/3. Also B/D lies
+between U/(q+1) and 3U/(2(q+1)). The complementary budget case
+and the zero-query case complete the lower bound.
+
+The access proof uses the two distinct joins after solving on
+coordinate triples. Pair overlaps identify diagonal differences,
+so one frame correction suffices. For a fixed wrong prediction
+the punctured-plane cost yields 2qj at most qt+1, which excludes
+j above half even for odd t. In the process with true prefixes,
+the first sampled plane fixes the first possible unanimous error
+stage before fallback. The other independent samples need only
+match at that stage. This justifies the exponent 1-k without
+assuming independence across digits. Counting intersecting lines
+gives the asserted expectation A_q. The two failure allowances
+sum to 1/3 and the star cap bounds probes even on failed runs.
+Independent whole-message trials give the stated factor
+4/(3 sqrt(2)) per trial by Markov's inequality. Parallel execution
+retains two first-order rounds, and the full pass gives saturation.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ee2-0fb6-73c5-accd-31a1505de0ba
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+The separation followed by the explicit decoder makes the quantifiers
+easy to locate. Keeping amplification and the converse together in
+confidence.org works well. The distinction between random inputs
+for the proof and fixed inputs for the guarantee deserves retention.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ee2-0fb6-73c5-accd-31a0fd1ec9a0
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+None. I found no gap in the stated recovery theorem.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ee2-0fb6-73c5-accd-319f117d8041
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+1. In access.org line 30 replace “arbitrary failure probability”
+   with the range 0 < delta <= 1/3. The statement in confidence.org
+   already has the correct range.
+2. In confidence.org name the uniform incident pair directly.
+   This removes any suggestion that one needs a classification of
+   all minimum supports.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ee2-0fb6-73c5-accd-319e3eefcfb8
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+Accept the recovery result with minor wording edits. Both bounds
+use the same adversary and cost model, and the constants survive
+the endpoint cases. This recommendation concerns these private
+notes only.
+
+* Follow-up on verification at 63462549f
+:PROPERTIES:
+:ID: org:01a26ee2-0fb6-73c5-accd-319de529d250
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+The added section proves a stronger type of lower bound on a
+different problem. It controls expected probes on a single yes
+instance even with the erasure locations supplied. With the chosen
+parity, 2e+s equals D-2. One fresh substitution reaches equality
+with D. Any competing admissible word would be at distance at most
+2e+1+s = D-1 from the starting codeword. This also works at D=2
+and D=3 where e vanishes. For each pristine position separately,
+common coins give disagreement probability at least 1-2 delta
+and identical paths until that position is queried. Summing the
+hit probabilities on the same yes input bounds the expected number
+of distinct probes from below, hence also all probes. Since
+s+e <= D/2 and D <= B, the stated linear order for fixed delta
+follows. I recommend acceptance. For clarity use “exact codeword”
+in place of “valid array” at the start of the construction, since
+an already corrupted yes instance need not have the required slack.
