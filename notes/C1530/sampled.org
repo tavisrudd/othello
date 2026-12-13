@@ -247,12 +247,12 @@ stationary law. Periodicity and long-run quota balance coexist.
 :ADDED: [2026-12-13 Sun 11:07]
 :END:
 
-- A fixed law with exact conditional marginals and independent
-  draws has coordinate discrepancy variance \(T b_i(1-b_i)\)
+- Exact constant conditional marginals give martingale
+  differences, hence coordinate discrepancy variance \(T b_i(1-b_i)\)
   for constant b. Replacing the observed draw by its conditional
   mean can leave a computed state identically zero in this case.
 - If the recorded increment is \(b-X+\delta\) with nonzero
-  zero-sum bias δ and b+δ interior, (3) applies to the recorded
+  zero-sum bias δ and constant interior b+δ, (3) applies to the recorded
   balance. The true deficit divided by time converges almost
   surely to −δ. For two items and one draw take b=(1/2,1/2)
   and \(\delta=(1/20,-1/20)\). The first item receives 55 percent
@@ -315,8 +315,8 @@ Single-pair odds and one-swap repair explain the common quadratic
 exponent for the largest gap. The additive bounded remainder
 survives adaptive offsets and delays. The exact half-occupancy
 law explains why a stationary calculation can coexist with failure
-of distributional convergence from a fixed start. An arbitrary
-small TV floor can change the extreme-value scale. Remaining gaps
+of distributional convergence from a fixed start. An arbitrarily
+small uniform TV error bound can change the extreme-value scale. Remaining gaps
 include sharp maxima for unequal targets, useful dimension dependence
 of (3), and the cost of certifying rare swap probabilities at actual
 precision. The paired workload is a proposal for Opus.

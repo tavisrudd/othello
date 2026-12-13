@@ -72,7 +72,7 @@ respectively. All arrows except the last line obey every quota.
 Both arrows in that line fail. This obstruction is independent
 of computation and delay. More generally if each implemented
 round law differs in total variation by at most ε_t, the same
-event gives the lower bound max(0,1/21−ε₁−ε₂). It is a two-round
+event with quotas fixed at the original targets gives the lower bound max(0,1/21−ε₁−ε₂). It is a two-round
 test, with no claim that long-run discrepancy must diverge.
 
 A distinct stronger requirement fixes conditional item rates
@@ -81,7 +81,9 @@ For predictable p_i(t) matching the conditional probability, the
 expected squared cumulative discrepancy of item i equals
 \(\sum_t E[p_i(t)(1-p_i(t))]\) by conditioning the cross terms.
 Thus even a uniform second-moment bound fails when conditional
-targets stay interior indefinitely. A stabilizer that modifies
+targets stay uniformly bounded away from zero and one. Merely
+positive rates can have a finite variance sum, for example
+p₁(t)=2^(−t) for t≥1 with two items and one draw. A stabilizer that modifies
 conditional rates must account for this change explicitly.
 
 * Which feedback actually transfers?

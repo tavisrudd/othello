@@ -8,7 +8,10 @@
 Use the [[file:../C1525/audit.org][fixed-size audit]] with n=4096, m=64.
 Split off a quarter of the collections as one language group.
 The goal is equal expected coverage per item. Compare two
-controllers under the same persistent, centered disturbance.
+controllers driven by the same persistent, centered signal.
+In the population rule it perturbs a score increment. In the
+sampled rule it perturbs the score used for each draw. To isolate
+just the measured signal use the two population rules below.
 Use the [[file:switching.org][six-state oscillator controller]] as a controlled source
 of correlated noise, observed at the ends of blocks. This is a
 proposed coupling of models. No such coupling is assumed in
@@ -83,11 +86,12 @@ One can instead use the stationary expectation alone.
 :ID: org:01a27098-ae2b-77d4-b6db-4cd825391b38
 :ADDED: [2026-12-13 Sun 11:09]
 :END:
-In the limiting six-state chain take Z=+1 on three vertices
+In the limiting six-state chain take Z=+1 on one prescribed triple
 and −1 on the others. For cross-triple rate αr and block
 duration T the lag-j covariance is c^j with c=exp(−6αrT).
 Compare α=1 with α=1/10. The one-time law is identical.
-Taylor expansion and the geometric filter give uniformly
+For fixed gain strictly inside the stability range, Taylor
+expansion and the geometric filter give uniformly
 \[
  \theta_t=\sigma\sum_{j\ge0}\rho^j Z_{t-1-j}+O(\sigma^2),
  \quad
@@ -196,7 +200,9 @@ osc e_t≤a₀. This requires the new target to be known when
 issuing the update. Put E_t=osc(β_t−β*_t). Whenever
 E_{t−j}+(L+1)v/(1−q)≤.0004, the score segment to the new
 optimum stays at rates ≤exp(.0004)/32<.0313 by the averaging
-derivative of F. Consequently
+derivative of F. Indeed each derivative row averages the score
+increments, so subtracting that average from the increment at
+a given coordinate costs at most their oscillation. Consequently
 \[
  E_{t+1}\le q E_{t-j}+q(L+1)v/(1-q)+a_0 .
 \]
