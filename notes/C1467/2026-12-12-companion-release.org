@@ -1,0 +1,67 @@
+#+title: sym5-griffiths-certificates — v0.1.0 review and release
+#+date: 2026-12-12
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26d8b-a9a3-76cc-b14e-4c4d2e0250a2
+:ADDED: [2026-12-12 Sat 20:56]
+:END:
+
+Tavis approved the separate working notes, scope and local DOI preparation.
+[[file:editorial-brief.org][Brief]] and [[file:literature/2026-12-12-comparison.org][claim ledger, external calibration and partial literature audit]].
+First committed draft =3257afe05=. Release source =153d11010=. No categorical
+priority claim, no Lean companion or computational claims from the point
+search. Keep the row-one work and coded extensions separate. Only the
+author publishes and assigns the DOI.
+
+* Dispositions
+:PROPERTIES:
+:ID: org:01a26d8b-a9a3-76cc-b14e-4c4cb9d0bec9
+:ADDED: [2026-12-12 Sat 20:56]
+:END:
+
+[[file:companion-cold.org][Mathematical cold report]] on the recorded frozen hashes, then calibrated
+against brief and ledger, including the later split tables and the revised
+proof. [[file:companion-literary.org][Literary cold report]] on =3257afe05= with separate calibration.
+Both recommended minor revision. I accepted the following edits at
+=ddd810fd7=, =cbd5c3165= and =153d11010=.
+
+- M1/M2, substantive, abstract. A change of definition field changes the
+  action. Specify quartic irreducibility over Q. Cofinite success differs
+  from height-density one. State the root and cofinite qualifiers.
+  Checked against Theorems 1.2 and 1.3, README and summary abstract.
+- L1, navigation. Link the local test, prime projection and proper-subfield
+  argument. Preserve the explicit single-root lower bound.
+- L2/M minor 2. Separate orientation from partition using (34).
+  Two tables now separate cyclic orders from the signs at a line.
+  Specify the conditioning behind the independence across coefficients.
+- M minor 1 and calibrated correction. Section 1.1 now states integral
+  nonvanishing, checked against the Tate module in Section 4.1.
+  Reduction modulo the coefficient prime gives a sufficient test only.
+- L minor 3/M minor 4. Define admissibility by the five exclusions in
+  sym5-griffiths-exceptional, setting.tex, Lemma 3.1. The seven estimate
+  applies to the individual root. Preserve the other explicit hypotheses.
+- M minor 3. Both strata unbounded by reduction modulo two and the
+  rational parametrization. Sharpness after the missing-sign theorem
+  checked independently on calibration. The relative returns give
+  2+2+0. Bibliography fits on the last page. No outstanding blockers.
+
+* Validation and mystery ledger
+:PROPERTIES:
+:ID: org:01a26d8b-a9a3-76cc-b14e-4c4b867d58f5
+:ADDED: [2026-12-12 Sat 20:56]
+:END:
+
+Pinned make update and make check passed with identical 14-page PDF
+=27ae210994f6759e225ee56ff0bd499b679ca7831aab5721fbfd91c5d5fd6bed=.
+Reviewed the split tables and page flow. Source and README disclosures
+match the standard after whitespace normalization. Protected material
+unchanged. Export audit clean, ten source files. Atlas and inventory
+checks pass at 52 manuscripts. Public destination pending author action.
+
+The ej and tt pass settles sharpness and gives elementary unbounded
+examples of both prime-density regimes. The cycle groups on the obstructed
+loci, uniformity across coefficient primes for one fixed invariant and
+effective determination of all exceptional parameters remain open.
+The final discussion distinguishes these gaps. No prior-work exclusion
+claim follows from the focused audit. The imported papers remain inputs.
