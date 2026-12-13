@@ -7,6 +7,15 @@
 :ID: org:01a270d0-0634-7007-829b-1b69032c395b
 :END:
 
+Pair general results with the next Ergodis release. Lead with AI
+examples where a visual proof explains the advantage and a fair
+comparison at real scale shows when it matters.
+
+Rank by expected value across the programme. Prefer quick tests
+that can change a decision across several papers or demos. Weigh
+the likely benefit and chance of a solid proof against the cost
+of checking it. Re-rank when evidence changes or a blocker clears.
+
 1. [[file:../C1539/index.org][C1539 · compositional-recovery]] — exclude irrelevant helpers before pricing repairs.
 2. [[file:../C1512/index.org][C1512 · projective-block-recovery]] → [[file:../C1514/index.org][C1514 · surviving-block-loss]] if the repair choice changes.
 3. [[file:../C1531/index.org][C1531 switching]] → [[file:../C1542/index.org][C1542 observation time]] → [[file:../C1548/index.org][C1548 sampling]]. Check feasibility first.
