@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1518
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests a third round after C1517, push hard on representation convergence and distillation
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fd9-efba-744b-9c3c-baa91a5c915a
+:ADDED: [2026-12-13 Sun 07:41]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 07:41]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1518 — Astra xhigh deep pass on the Platonic Representation Hypothesis and distillation
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fd9-efba-744b-9c3c-baa82cb2fdf4
+:ADDED: [2026-12-13 Sun 07:41]
+:END:
+
+Astra xhigh deep pass on the Platonic Representation Hypothesis and distillation
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fd9-efba-744b-9c3c-baa771abed76
+:ADDED: [2026-12-13 Sun 07:41]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Astra xhigh deep pass on the Platonic Representation Hypothesis and distillation
+:PROPERTIES:
+:ID: org:01a26fd9-efba-744b-9c3c-baa64deebb93
+:ADDED: [2026-12-13 Sun 07:41]
+:END:
+
+After [[file:../C1517/index.org][the independent algorithm pass]], Astra xhigh tests the strongest
+representation-convergence and distillation ideas, including approaches
+independent of our portfolio. Separate evidence of aligned geometry from
+evidence a student can use the signal. Demand serious counterexamples,
+strong baselines and a decisive first experiment. Keep the theories,
+hypotheses and practitioner claims distinct. No training or product edits.

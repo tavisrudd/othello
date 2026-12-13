@@ -45,3 +45,5 @@ Astra xhigh reviews [[file:../C1509/index.org][C1509]] through [[file:../C1515/i
 Rank missed applications and cross-paper questions. State the smallest
 test that would change the order in [[file:../main/sequence.org][main]]. Keep proposals separate
 from established results. Leave implementation to Opus.
+
+[[file:opportunities.org][Astra xhigh report]] · follow-up [[file:../C1517/index.org][independent algorithms]] and [[file:../C1518/index.org][representations and distillation]].

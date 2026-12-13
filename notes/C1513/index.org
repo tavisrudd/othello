@@ -43,3 +43,5 @@ Private work in notes/C1513/. Target =stieltjes-precision=. Carry forward the li
 Use the finite supplement and the revised two-part proposal. Start with the two-site 8/17 witness. Check the common-transcript assumptions and the price of endpoint precision against the noiseless baseline.
 
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
+
+Test [[file:../C1516/opportunities.org::*3. Predict an attention intervention from aggregate replies][the attention application]] immediately after C1510. Require a real aggregate-only use before moving paper order.

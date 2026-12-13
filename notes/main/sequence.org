@@ -81,6 +81,7 @@ before selling a comparison. [[file:../C1516/index.org][C1516 · Astra xhigh]] t
 Advance the next independent brief if a comparison stalls. Keep every
 paper behind its own charter, proof, editorial and release gates.
 [[file:../C1517/index.org][C1517]] separately scouts algorithms from third-party results alone.
+[[file:../C1518/index.org][C1518]] tests representation convergence and knowledge distillation.
 Opus can run Ergodis [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] in parallel. No speed claim follows from a theorem.
 
 ** Overnight development order · 12–13 December

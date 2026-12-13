@@ -43,3 +43,5 @@ Private work in notes/C1510/. Target =ordered-reconstruction=. Carry forward the
 Use the revised recommendation and updated cost proof. Derive the three-sign optimum, then the interval algorithm and certified bit complexity. Keep the score-compression report separate. Test continuous worst cases, rather than just endpoints.
 
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
+
+Read [[file:../C1516/opportunities.org::*2. Reconstruct a sampler after its shared setting was lost][the missing sampler setting]] as an AI application. Check the unequal-odds case before promoting it.
