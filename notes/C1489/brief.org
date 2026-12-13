@@ -47,7 +47,8 @@ mechanism for the resonant case near the statement. Suggested order:
 4. Force all logarithms in the dual, then exclude polynomial variation
    columns in the primal (D–E). Keep both recurrences in the main proof.
 5. Use the grading at infinity to retain the long chain (I).
-6. Compare identical local tables with differing moments (X).
+6. Recover the multiplicity profile (Y), then compare identical local
+   tables with differing moments (X).
 
 Use R for the scalar order, q for occupation counts, and distinct symbols
 for a spectral projection and the local meromorphic gauge. Keep the
@@ -133,9 +134,9 @@ These excerpts calibrate the proposal. They supply no proof input.
 :ID: org:01a26e59-7d08-7797-bd15-e6ca8d00f85f
 :ADDED: [2026-12-13 Sun 00:41]
 :END:
-Independent technical read requested for 908adb24d. No findings or
-disposition assumed. A technical review cannot certify the future
-manuscript. Approval of scope, venue and split remains with Tavis.
+The [[file:review.org][cold technical report and disposition]] cover 908adb24d and a
+separate check of Y. This cannot certify the future manuscript. Approval
+of scope, venue and split remains with Tavis.
 Calibration is provisional. No novelty search or ledger verdict here.
 
 * Editorial checklist · 13 December 2026

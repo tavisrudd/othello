@@ -128,7 +128,8 @@ Laplace transforming the regular column after multiplying by t gives
 \]
 The factor t kills the endpoint term and eW=G. In each two-dimensional
 factor A is induced by the off-diagonal flip times aⱼ. In the ± basis
-of that flip, A on the full tensor is diagonal with entries λₖ.
+of that flip, A on the tensor of symmetric powers is diagonal with
+entries λₖ.
 The single-factor level operator becomes half the identity plus a purely
 off-diagonal matrix. Hence for spectral projection Pλ,
 \[
@@ -198,7 +199,7 @@ the displayed order gives
 \[
  t B'=tA^T B+(K^T-I)B .
 \]
-Therefore (tB)(−t) solves the dual equation of A, contradicting the
+Therefore −t B(−t) solves the dual equation of A, contradicting the
 rational-row consequence in A.
 
 Write zU′=(T+∑_{j≥1}Tⱼz^j)U. Holomorphic solutions with prescribed
@@ -240,6 +241,11 @@ both coefficients are holomorphic. At any negative lowest power, first
 the log term then the constant term must vanish since S has no negative
 integral eigenvalue. At degree zero Q(0)=S C(0)∈im P. This also applies
 to the nilpotent residue when n=2.
+For n=4 the equation for the log term gives S Q(0)=0, while S acts
+as the identity on im P. Thus Q(0)=0. A nonzero Q starts in degree
+one, since its leading degree must be an eigenvalue of S. Its first
+coefficient lies in im P and determines Q, as hI−S is invertible for
+h≥2.
 
 Suppose a variation column were a nonzero polynomial W=∑ cⱼ z^j.
 Then (A−λI)c₀=0. Equation (1) gives
@@ -286,10 +292,9 @@ For v∈ker Z the coefficient of x in the scalar reply eW is
 \[
  \ell(v)=e(I-H)^{-1}v .
 \]
-Every polynomial in the kernel of B has this coefficient zero. Here and
-below the kernel means the first-coordinate kernel identified in section
-B. The level-one vector u on the chain from zero satisfies Zu=0 and
-ℓ(u)=eHu≠0. Dimension b therefore makes the polynomial kernel exactly
+Every polynomial in the first-coordinate kernel from section B has this
+coefficient zero. The level-one vector u on the chain from zero satisfies
+Zu=0 and ℓ(u)=eHu≠0. Dimension b therefore makes the polynomial kernel exactly
 ker Z ∩ ker ℓ in these coordinates. The line of u is the bottom of a
 longest block, so it belongs to im Z^h for 0≤h<n.
 
@@ -332,3 +337,26 @@ apparent scalar poles do not affect this calculation.
   each selected mass once. Their second moments remain pairwise distinct
   by uniqueness of digits 0,1 in base 36 after subtracting the common
   baseline. No assertion about simultaneous conjugacy is needed.
+
+* Y · What the separate local classes recover
+:PROPERTIES:
+:ID: org:01a26e5a-594b-77c1-889d-d8de926a82c5
+:ADDED: [2026-12-13 Sun 00:42]
+:END:
+Assume all finite local classes and the infinity class are given for a
+member of this family. They determine the multiset of multiplicities
+of the distinct lengths, even when n was unknown.
+
+The longest block at infinity gives n. The sum of the finite variation
+ranks is D, since every occupation contributes once. The common matrix
+dimension is R, hence b=D−R. For each 0≤j<n/2, the number of infinity
+blocks of size at least n−2j is bⱼ by telescoping. For even n the
+missing middle coefficient is b. Symmetry b_{n−j}=bⱼ gives all of B.
+For odd n the infinity data alone already give the whole polynomial.
+
+For each h from n+1 down to 2 take the order of vanishing of B at a
+primitive h-th root of unity. Each factor (1−z^{nⱼ+1})/(1−z) contributes
+one exactly when h divides nⱼ+1. Subtract the counts already obtained
+for strict multiples of h. The remainder counts length classes of
+multiplicity h−1. This includes n=1. Section X shows why recovering the
+multiplicities still leaves ambiguity about the lengths themselves.

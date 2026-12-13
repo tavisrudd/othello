@@ -86,8 +86,9 @@ identifies the intended inference and the next issue.
    leave a pole, hence an exponential times a polynomial in the dual
    equation. Mark the simplicity exclusion as imported. Put the
    half-integer odd comparison alongside it. Which variations survive?
-5. /Project the log coefficient./ Local argument, E. For the two
-   independent log terms at zero mark Q(0) in the zero eigenspace.
+5. /Project the log coefficient./ Local argument, E. At n=4 both log
+   coefficients vanish at the center. Put their independent linear
+   coefficients in the zero eigenspace of A, the 1-eigenspace of S.
    Match the finite polynomial recursion with its reversed Laurent
    coefficients by the signed factorials. Simplicity excludes a nonzero
    polynomial in the variation image. Two length-two blocks and six
@@ -98,7 +99,8 @@ identifies the intended inference and the next issue.
    the four-chain. The quotient loses all but one bottom direction.
    Show the resulting 4,2,2,2 by matching ranks of powers, without
    implying the kernel is spanned by the displayed short-chain ends.
-   A second exact panel places the two three-step lists side by side,
+   A second exact panel first reads the recovered level counts in Y,
+   then places the two three-step lists side by side,
    with matching local classes and unequal second moments. End with
    the distinction between a local class and a branch.
 

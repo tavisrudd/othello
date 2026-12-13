@@ -57,9 +57,11 @@ a precise comparison task. Withhold performance and priority claims.
 [[file:proof.org][Proof T–X]] frozen at 908adb24d for independent technical review.
 [[file:controls.org][Exact controls for C1677 and private visual plan]] at 0b1e016fc.
 [[file:brief.org][Proposed charter, dependency map, checklist and review status]].
-Keep STARTED for findings and disposition. No author approval to draft.
+[[file:review.org][Technical review and disposition]] accepted the proof with minor edits.
+Post-review Y passed a separate check. Keep STARTED pending coordination.
+No author approval to draft.
 
-** Mystery ledger · preliminary
+** Mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a26e59-7cfb-750b-abe7-385bd2445b70
 :ADDED: [2026-12-13 Sun 00:41]
@@ -69,4 +71,5 @@ coordinate check. D–E distinguish missing logs from logs hidden in the
 kernel. I explains the surviving long chain at infinity. X separates
 local classes from the second moment even for exponentially many lists.
 The proof does not determine simultaneous conjugacy or the apparent
-coefficient poles. Review and post-review closeout remain pending.
+coefficient poles. The [[file:review.org][post-review pass]] settles exactly which
+multiplicity information can be extracted before assigning lengths.
