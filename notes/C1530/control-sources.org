@@ -1,0 +1,266 @@
+#+title: C1530 · Quota, signed debt and delayed service · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27097-8171-73ee-8555-8464d2227f70
+:ADDED: [2026-12-13 Sun 11:08]
+:END:
+
+Zero full-text reads. Seven partial primary checks. Positive
+comparison only. No priority verdict or forward-citation closure.
+
+Credit cumulative randomized rounding for offline prefix quotas,
+deficit scheduling and virtual queues for online service control,
+Gibbs log-activity adaptation for integrating empirical discrepancies
+and delayed gradient methods for the scalar gain boundary. Three
+distinctions matter for the [[file:../C1525/audit.org][64-slot audit]].
+
+1. Marginals, the joint law in each round, and its conditional
+   version given the past are successively stronger requirements.
+   Even offline, exact joint laws can prevent perfect prefix quotas.
+2. When the targets sum to the available slots, simultaneous
+   positive service slack is impossible. Centered signed debt
+   has an exact conservation law. Reflecting each coordinate at
+   zero discards it.
+3. A lag on the observed service residual changes the closed-loop
+   characteristic equation. Recomputing an old nominal fit alone
+   need not do so. Neither a [[file:../C1524/2026-12-13-variance.org][static fit bound]] nor the precision
+   of a [[file:../C1525/2026-12-13-decision.org][linear Fisher solve]] certifies stochastic tracking.
+
+* Strong offline comparator and an exact obstruction
+:PROPERTIES:
+:ID: org:01a27097-8171-73ee-8555-84638b59e6eb
+:ADDED: [2026-12-13 Sun 11:08]
+:END:
+
+For given rates p(t) on n items in [0,1] summing to m, put them
+on a star with an edge per item. Theorem 4 of the cumulative
+rounding source below gives m distinct items every round,
+unconditional inclusion probabilities p_i(t), and every cumulative
+item count at the floor or ceiling of its cumulative target.
+It also gives negative correlation inequalities at each vertex.
+With 64 banks of 64, if each bank has target sum one at every
+round, use a separate star per bank for one slot in each bank.
+For changing nonintegral bank targets these separate stars no
+longer enforce the exact total. Use the single star for the
+global guarantee. These comparisons use the given finite horizon
+of rates and do not require repeated independent selections.
+
+Here is a hand control for the stronger specification. Draw two
+of four items twice. Demand a product-weight law *unconditionally*
+at each time, with odds vectors (1,1,2,1/2) and (1,1,1,1).
+The normalizers are 7 and 6. Items 1 and 2 each have marginal
+1/2 twice. Thus perfect quota after round two forces both bits
+to flip. In particular the event that the two bits agree has to
+be preserved. Its probabilities are 2/7 and 1/3, so every coupling
+violates some quota with probability at least 1/21.
+
+The bound is exact. Write 13 for the pair {1,3}. Assign these
+masses, each listed mass applying to each arrow on its line.
+
+- 12→34 and 34→12 each receive 1/7.
+- 14→23 and 24→13 each receive 1/14.
+- 13→24 and 23→14 each receive 1/6.
+- 13→23 and 23→13 each receive 2/21.
+- 13→12 and 23→34 each receive 1/42.
+
+The row masses are the six pair products divided by seven.
+In particular rows 13 and 23 each have mass 2/7. Every column
+has mass 1/6. Cumulative targets for 3 and 4 are 17/14 and
+11/14, so their counts must be at least one and at most one
+respectively. All arrows except the last line obey every quota.
+Both arrows in that line fail. This obstruction is independent
+of computation and delay. More generally if each implemented
+round law differs in total variation by at most ε_t, the same
+event gives the lower bound max(0,1/21−ε₁−ε₂). It is a two-round
+test, with no claim that long-run discrepancy must diverge.
+
+A distinct stronger requirement fixes conditional item rates
+given the past. Then signed deviations are martingale differences.
+For predictable p_i(t) matching the conditional probability, the
+expected squared cumulative discrepancy of item i equals
+\(\sum_t E[p_i(t)(1-p_i(t))]\) by conditioning the cross terms.
+Thus even a uniform second-moment bound fails when conditional
+targets stay interior indefinitely. A stabilizer that modifies
+conditional rates must account for this change explicitly.
+
+* Which feedback actually transfers?
+:PROPERTIES:
+:ID: org:01a27097-8171-73ee-8555-84627f5627bf
+:ADDED: [2026-12-13 Sun 11:08]
+:END:
+
+Write A for the fixed-cardinality log partition, μ for its gradient
+and C for its covariance Hessian. At fixed target x, the signed
+update β←β+η(x−X) has conditional drift η(x−μ(β)) under an exact
+fresh law. The analogous schedule log partition and empirical
+service update already occur in the random-access source below.
+Here both x and X sum to m, so the score sum is conserved. The
+Hessian has the constant direction as kernel. Statements about
+invertibility or strong monotonicity require the quotient.
+
+For the deterministic local test, let B be a fixed symmetric
+positive definite gain on the quotient and observe the full
+residual d steps late. Linearization at μ(β*)=x gives
+\[
+ u_{t+1}=u_t-\eta B C_* u_{t-d}.
+\]
+The eigenvalues a of BC_* are those of the symmetric positive
+matrix \(B^{1/2}C_*B^{1/2}\). The earlier delayed-gradient
+threshold therefore applies with the largest a. With exact
+inverse Fisher gain each mode has a=1. A fixed approximation
+must be checked in the corresponding metric. A finite iterative
+solve depending on its right side is not automatically a fixed
+linear gain. If only B is computed at a delayed score and the
+mean residual is current, the derivative of B multiplies the
+zero residual at equilibrium. The deterministic first variation
+then has d=0 for a differentiable gain. This cancellation does
+not remove products with sample noise.
+
+For clarity the scalar stability check is elementary. Put g=ηa>0.
+The polynomial \(z^d(z-1)+g\) is stable for small positive g
+since the simple root at one moves inward and the others start
+at zero. A unit root \(z=e^{i\theta}\), 0<θ<2π, requires
+\((d+1/2)\theta=\pi/2\pmod{2\pi}\) and g=2 sin(θ/2).
+The first crossing is at \(2\sin(\pi/(4d+2))\).
+All such roots are simple. Implicit differentiation gives
+\[
+ \frac{d\log|z|}{d\log g}
+ =\Re\frac{z-1}{(d+1)z-d}
+ =\frac{(2d+1)(1-\cos\theta)}{|(d+1)z-d|^2}>0 .
+\]
+Thus every crossing is outward. Equality is marginal in the
+linear test. These are local deterministic statements. They do
+not establish a last-iterate noise bound or identify the mean
+of a nonlinear stochastic recursion with its deterministic orbit.
+
+* Primary anchors and read depth
+:PROPERTIES:
+:ID: org:01a27097-8171-73ee-8555-846195c5f289
+:ADDED: [2026-12-13 Sun 11:08]
+:END:
+
+All keys below are shared-cache arXiv PDFs. Hashes are SHA-256.
+
+- Paul Gölz, Dominik Peters and Ariel D. Procaccia,
+  [[https://arxiv.org/abs/2202.11061v2][In This Apportionment Lottery, the House Always Wins]],
+  depth =partial=, v2, 19 June 2024, key =arXiv:2202.11061=,
+  =3fc44d995da7ab4fe6de3a7f16dc5e65cd13e19161617875d7bb9227d6124f5e=.
+  Checked Theorem 4 p. 14 and §4.3 opening. The star application
+  uses the theorem's per-round and cumulative degree conditions.
+  It promises marginal and negative dependence properties,
+  insufficient to specify a product-weight subset law.
+
+- Javier Cembrano, Jose Correa, Svenja M. Griesbach and Victor
+  Verdugo, [[https://arxiv.org/abs/2510.14752v1][Online Proportional Apportionment]],
+  depth =partial=, v1, 16 October 2025, key =arXiv:2510.14752=,
+  =21aefe496e92439260a13d494b75f3d350ec375254c3ffe5e751fac4b0754f76=.
+  Checked introduction on online allocation, §3 deterministic
+  definition, Theorem 1 and Corollary 1, §4 (1) and Theorem 2.
+  One seat per selected positive-vote party, online choices and
+  integer round totals give a direct deterministic comparator
+  with cumulative deviations ≤(n−1)/2. Their exact global quota
+  plus ex ante proportionality theorem has cutoff n≤3 over all
+  instances. Do not infer the same lower bound for a restricted
+  sequence with constant total and uniformly positive rates.
+  Their ex ante condition (1) averages over allocation histories.
+
+- L. Jiang, D. Shah, J. Shin and J. Walrand,
+  [[https://arxiv.org/abs/0907.1266v1][Distributed Random Access Algorithm: Scheduling and Congesion Control]],
+  depth =partial=, v1, 7 July 2009, key =arXiv:0907.1266=,
+  =7f7e558e3cb1771b0ee2ce007ec957fea819297c5bc665b77ce2e477c7ff24f4=.
+  Checked abstract opening, §3.1 update (4), Theorems 1–2 and
+  the optimization discussion (24)–(27) including Lemma 8.
+  The schedule support is the independent sets of a conflict
+  graph. The objective is target dot activity parameters minus
+  log partition. Algorithm 1 integrates empirical arrival minus
+  service rates with shrinking gain and increasing intervals.
+  Rate stability there and the positive Harris recurrence result
+  for the second algorithm under additional slack concern their
+  own queues and schedules. Differentiate (24) or (27) directly
+  to get the negative covariance for the concave objective.
+  The sign in the cached rendering of (28) appears opposite.
+
+- Fengjiao Li, Jia Liu and Bo Ji,
+  [[https://arxiv.org/abs/1901.04891v3][Combinatorial Sleeping Bandits with Fairness Constraints]],
+  depth =partial=, v3, 20 November 2019, key =arXiv:1901.04891=,
+  =aa543305467c08907ec77f63d797582733db16a1e080c05749ea8222fcd0a0e2=.
+  Checked update (7), choice (8), discussion preceding §V and
+  Theorem 1 (10). Projected queue debt combines with optimistic
+  reward estimates in an argmax. Their strong stability bound
+  controls time-averaged expected total backlog under strict
+  feasibility with positive common slack. If all targets sum
+  to m then increasing every target simultaneously is infeasible.
+
+- Niv Giladi, Mor Shpigel Nacson, Elad Hoffer and Daniel Soudry,
+  [[https://arxiv.org/abs/1909.12340v2][At Stability's Edge]],
+  depth =partial=, ICLR 2020 version v2, 13 February 2020,
+  key =arXiv:1909.12340=,
+  =bb3a7f22b00e7760153155f1974b1e77e4f8b150b88fd850cc88b879fa76f949=.
+  Checked pp. 3–4 (3)–(6), Definition 1, conclusion opening and
+  Appendix B p. 13 setup and terminal calculation. Credit (6)
+  for the exact sine threshold for a linearized mean mode with
+  constant delay and no momentum. Appendix B's last display
+  drops the factor two seen in (6) and the preceding candidates.
+  The crossing calculation above verifies the main formula.
+
+- Yossi Arjevani, Ohad Shamir and Nathan Srebro,
+  [[https://arxiv.org/abs/1806.10188v1][A Tight Convergence Analysis for Stochastic Gradient Descent with Delayed Updates]],
+  depth =partial=, v1, 26 June 2018, key =arXiv:1806.10188=,
+  =138735f6e0ac4581a3aaec5d0354b8b4af280dcd285d9b0536aec55cd1a30ea3=.
+  Checked abstract opening and Theorem 1 p. 7. Their deterministic
+  delayed quadratic objective estimate uses a sufficient step
+  at most 1/(20μ(τ+1)) with smoothness μ and a stated burn-in.
+  This is a quantitative decay comparator for fixed curvature.
+
+- Arman Adibi et al.,
+  [[https://arxiv.org/abs/2402.11800v3][Stochastic Approximation with Delayed Updates: Finite-Time Rates under Markovian Sampling]],
+  depth =partial=, v3, 27 March 2024, key =arXiv:2402.11800=,
+  =83724aa887ae79b8b102fa417323a548f597cbd324f8c2ac13e131978d2f5a4b=.
+  Checked abstract opening, §§2.3–2.4 (6)–(9), Assumptions 1–4,
+  Theorems 1 and 2 through (15), §6 opening. Theorem 2 gives
+  last-iterate mean-square decay to a neighborhood under bounded
+  delays. The assumptions include a global strong drift toward
+  the root and a uniformly Lipschitz sample map. Even after
+  quotienting, the unprojected raw rate mismatch is bounded and
+  cannot have global quadratic inward drift. A nonconstant
+  discrete draw driven by a fixed random seed cannot be Lipschitz
+  on a connected score domain either. Verify the noise model
+  separately before transferring a rate.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27097-8171-73ee-8555-846079a4e09e
+:ADDED: [2026-12-13 Sun 11:08]
+:END:
+
+Web, 13 December 2026. Five heading and URL matches per query,
+55 including repeats. Selected primary statements on schedule
+feedback, exact allocation, linear delay and delayed stochastic
+approximation. Proofs and subsequent versions remain unaudited.
+
+- =site:arxiv.org random access CSMA dual algorithm queue update product form Gibbs scheduling service rates maximum entropy Jiang Walrand=
+- =site:arxiv.org multiple arms selection fairness quotas virtual queues stochastic bandit sleeping arms debt under fairness constraints=
+- =site:arxiv.org delay feedback discrete time consensus exact stability bound sin degree delay gradient descent quadratic Arjevani=
+- =site:arxiv.org delayed stochastic approximation finite time convergence bounded delays mean square constant step size strongly monotone=
+- =site:arxiv.org delay gradient descent "sin" stability 4τ+2 critical learning rate delay scalar x SGD Giladi=
+- =site:arxiv.org "delay" "4k+2" stability difference equation exact limit sine Levin May discrete delay=
+- =site:arxiv.org maximum entropy randomized algorithm convex hull vectors online stochastic gradient exponential family scheduling Shah Shin dual service rate CSMA=
+- =Giladi Hoffer delay "stability" learning rate delay asynchronous SGD sin arxiv maximal=
+- ="delay" "sin" stable learning rate discrete gradient descent critical delay stability  asynchronous SGD Kuruklis site:arxiv.org=
+- =site:arxiv.org cumulative rounding apportionment quota repeated lotteries exact marginals fixed cardinality Gölz Peters Procaccia=
+- =site:arxiv.org online randomized rounding cumulative proportional quota fixed cardinality uniform matroid online rounding discrepancy=
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27097-8171-73ee-8555-845fa221d1b6
+:ADDED: [2026-12-13 Sun 11:08]
+:END:
+
+The quota puzzle is settled for the two-round test by its sharp
+coupling. Under conditional calibration the martingale calculation
+gives a stronger obstruction in time. The sine threshold belongs
+to the linear modes. Uniform performance for delayed, changing
+targets with actual draws and approximate actuation requires its
+own proof and matched baseline. Nothing here certifies production
+behavior, running time or empirical sampling accuracy.
