@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1500
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1497 stability gap, private proof work for Ergodis C1684 under C1480
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26ebe-dd31-761d-a9c3-b1740fd3bf48
+:ADDED: [2026-12-13 Sun 02:32]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 02:32]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1500 — Determine the price of bounded relative noise at the optimal sample count
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26ebe-dd31-761d-a9c3-b1737c0fa606
+:ADDED: [2026-12-13 Sun 02:32]
+:END:
+
+[[file:../C1497/stability.org][C1497 noise bound]] · [[file:../C1497/astra-stability.org][independent review]] · [[file:../C1480/reading.org][release context]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26ebe-dd31-761d-a9c3-b17241ff7dcc
+:ADDED: [2026-12-13 Sun 02:32]
+:END:
+
+Private analysis only under notes/C1500/. No software changes,
+publication, manuscript drafting or novelty verdict.
+
+* TODO Determine the price of bounded relative noise at the optimal sample count
+:PROPERTIES:
+:ID: org:01a26ebe-dd31-761d-a9c3-b17185dc94e7
+:ADDED: [2026-12-13 Sun 02:32]
+:END:
+
+Can bounded additive precision overhead coexist with the sharp leading
+count? Try oversampling and prove the dependence on excess density.
+Seek a converse, including nonlinear or adaptive recovery, or state
+the precise restricted domain. Record any remaining gap and give a
+checkable example for Ergodis C1684. Require independent review.
