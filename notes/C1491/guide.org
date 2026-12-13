@@ -87,3 +87,38 @@ or QA has occurred. Later inspect every PDF and PNG in colour and
 grayscale, proof-test the central inference with a reader and check
 footer links, metadata, numbering, alt text and desktop and phone
 accordion navigation before sign-off.
+
+* Additional scope after the mathematical review
+:PROPERTIES:
+:ID: org:01a26e82-752f-730c-ab32-360393a9479b
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+The initial seven-plate route preceded the adaptive proof and the
+fixed-day allocation refinement. Separate the two reader questions.
+The first deliverable for Opus is a private White Atlas guide to the
+specific four-day experiment. Use the source records under C1491.
+Keep the general adaptive result separate from the integer allocation.
+
+1. A mixture of retention rates produces consecutive moments. Contrast
+   an exact synthetic law and uncertain readings, days 100 to 500.
+2. Price each reading. Draw approximation and propagated errors on
+   the same scale. Compare 43 to 44. Keep a control with equal 12 bits.
+3. Show the six signed lobes at the extrema of the shifted Chebyshev
+   polynomial. Form two laws at a common midpoint. Explain why an
+   upper estimate can be a matching lower bound for every predictor.
+4. Use the observed service threshold to show a global failure
+   need not preclude a one-sided answer at one data vector.
+5. Shift the polynomial interval left. Its first interior extremum
+   lands at zero. The missing linear coefficient eliminates day 100.
+6. Bound spending on the other days via three six-node tests. Then
+   show the unused first moment lies inside its generous tolerance
+   in the five-node witness. Keep the distinction between the
+   extremal readings and the synthetic observations.
+7. Move one bit. Show the transfer costs more than the available
+   slack. Give the exact scope and the decision at the proposed design.
+
+Use the revised route only after the five-node proof is checked.
+A possible separate general guide should give distinct panels for
+the common center, sparse interpolation and exact step corrections.
+The four-day problem does not prove an asymptotic rate.

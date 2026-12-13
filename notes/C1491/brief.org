@@ -226,3 +226,77 @@ The cold technical check above covers the proof record alone.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Revised recommendation after the adaptive proof
+:PROPERTIES:
+:ID: org:01a26e82-7522-7473-9483-76bb3d157efa
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+Keep =correlation-precision= provisional. For Tavis's decision, the
+[[file:2026-12-13-variable.org][uniform adaptive theorem at c0aab039a]] justifies reconsidering the
+initial fixed-only scope. My recommendation is a single analysis
+paper on fixed and adaptive prediction with the same input and loss.
+The precise transition is now available on both sides. Use the
+[[file:example.org][retention problem]] as a finite illustration. Keep the independent
+[[file:2026-12-13-allocation.org][integer allocation argument]] in an appendix or guide if approved.
+It optimizes a different, four-query experiment. No draft yet.
+
+The intended reader and calibration above apply to the moment
+problem. Supplement them before manuscript work with direct
+precedents for deterministic information complexity, ordered search
+and variable precision oracles. The earlier sources cannot settle
+priority for the adaptive results.
+
+Main proposed label =thm:adaptive-horizon=. Within the stated range,
+how many moment queries and how much accuracy can sequential choice
+save? The final-lag obstruction survives adaptive queries. On early
+lags the total variation of the decay curve lets the recorder find
+the few regions where accurate interpolation matters. The new proof
+has to force a search even against arbitrarily precise observations.
+
+1. Display the two rates side by side with the oracle definition.
+   At fixed tolerance and p proportional to T, count and precision
+   both drop from order log T to order log log T. Avoid any reading
+   as an improvement in measured wall time or storage.
+2. Give the common high-lag approximation. Direct interpolation
+   handles ordinary powers and their fractional residues.
+3. For the last target use [[file:2026-12-13-adaptive.org][the common dominating law at e9cb8574a]].
+   Explain why choosing adversaries after seeing the queries would
+   otherwise leave a gap. The two final laws must reproduce all replies.
+4. Start early lags with the fixed harmonic charge. Introduce the
+   adaptive tree by clipping its interpolation degree according to
+   the preceding block's mass. Keep the budget for tests themselves.
+5. Show why two early-lag regimes occur. A common center dominates
+   the perturbations over many scales. For long horizons a single
+   query can exclude positions in one block, but the remaining choices
+   can still interpolate every expensive reply exactly. Protect the
+   reserve, the freeze rule, and the bound on all finite prefixes.
+6. Close with exact query count and positive output. Move constants,
+   the standalone fixed-accuracy shortcut and the finite examples
+   to supporting material when they compete with the central proof.
+
+[[file:fable-adaptive.org][Fable on the adaptive center and retention controls]] and
+[[file:astra-variable.org][Astra on variable accuracy, exact queries and positive output]]
+found no substantive gap. Clarified the empty filter, query domain,
+direct fallback, sector majorant and the use of legal completions.
+These were private technical reviews. Retain the approval and
+assembled manuscript gates of the checklist.
+
+** Mystery ledger · adaptive extension
+:PROPERTIES:
+:ID: org:01a26e82-7522-7473-9483-76ba416e69a8
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+- Settled. A law chosen on the last line of an adaptive proof must
+  match all earlier answers. A fixed positive reserve and a correction
+  matching exact step answers preserve the transcript. This also works
+  with unlimited accuracy when pricing only the number of queries.
+- Settled. The early cost changes when log(p/L) reaches 1/ε. Below
+  that scale local variation determines the degree. Above it the cost
+  of locating the informative intervals dominates.
+- Open scope. Randomized algorithms with an allowed failure rate,
+  sample acquisition costs, finite-precision computation and efficient
+  construction of a compatible positive output require new guarantees.
+  No such extension is needed for the deterministic theorem.

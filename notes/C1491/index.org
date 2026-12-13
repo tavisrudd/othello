@@ -65,3 +65,19 @@ applied comparison for Opus. Use a private report if no paper is justified.
 - [[file:2026-12-13-adaptive.org][Separate adaptive follow-up]]. Its claims and review are distinct.
   Charter approval, research positioning and manuscript review remain
   pending. No numerical, publication or priority finding.
+
+* Adaptive guarantees · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e82-7511-714a-b102-d21e22f5bd20
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+- [[file:2026-12-13-adaptive.org][One common law for the last-lag obstruction]] · [[file:fable-adaptive.org][technical review]].
+- [[file:2026-12-13-variable.org][Matching adaptive rates at variable precision]] · [[file:astra-variable.org][independent review]].
+  Read the common-center proof first. The variable result subsumes
+  the initial adaptive upper bound and fixes the early-lag costs at
+  all admissible accuracies. It includes the count with exact replies.
+- [[file:brief.org::*Revised recommendation after the adaptive proof][Revised proposed scope]]. Do not treat provisional scope as approval.
+- [[file:2026-12-13-allocation.org][Separate finite design for the four prescribed days]].
+  Distinguish a lower bound for the original polynomial from the
+  minimax claim over all estimators.
