@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1521
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests an independent search for reusable results while C1520 continues
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26ff8-3779-7077-b42d-88f1d6488c40
+:ADDED: [2026-12-13 Sun 08:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 08:14]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1521 — Astra · computational speedups for Bayesian inference and variational methods
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26ff8-3779-7077-b42d-88f0c6253a1d
+:ADDED: [2026-12-13 Sun 08:14]
+:END:
+
+Astra · computational speedups for Bayesian inference and variational methods
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26ff8-3779-7077-b42d-88efeca6fcea
+:ADDED: [2026-12-13 Sun 08:14]
+:END:
+
+Private in notes/C1521/. Provide ranked applications, genuine cost comparisons and falsification tests.
+
+* TODO Astra · computational speedups for Bayesian inference and variational methods
+:PROPERTIES:
+:ID: org:01a26ff8-3779-7077-b42d-88ee8408967a
+:ADDED: [2026-12-13 Sun 08:14]
+:END:
+
+Explore our results for Bayesian and variational computational gains. Include exact scope and strongest baseline. No product changes.
