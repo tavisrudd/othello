@@ -142,14 +142,18 @@ by balancing. Conversely an optimizer and its reciprocal give
 ratios tending to $M^2$ after mixing, with replies (B1). Two
 positive targets in $[a,b]$ have minimax relative estimate
 $2ab/(a+b)$. Apply this to the extrema of the closure of the
-possible target values for each transcript. This proves (C4)
+possible target values for each transcript. Thus $\Lambda=M^2$ in (B3), since extended K extremizers give
+balanced data in (C3), and the mixed pairs give compatible actual
+observations with ratios tending to $M^2$. This proves (C4)
 even without assuming a linear prediction rule. The separation
 argument in balance.org supplies an equally good linear rule.
 
 Each lower witness in (C3) is a matrix positivity check. For an
 upper witness it suffices to majorize the target coordinate by
 $\sum c_i h_{\sqrt{s_i}}$ on the cone, checked by (C2) or the
-numerator sign on the half-line. Price positive coefficients at
+numerator sign on the half-line. For (C2) supply v with
+$a_i=2v_i\sum_j v_j/(w_i+w_j)$ after grouping coincident labels,
+where a is the majorant minus the target. Price positive coefficients at
 the upper box endpoints and negative ones at the lower endpoints.
 A strict numerical comparison requires rigorous enclosures or
 exact arithmetic. No complexity guarantee about solving this

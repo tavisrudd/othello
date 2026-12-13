@@ -9,7 +9,13 @@
 
 This shorter argument subsumes the adaptive comparison in
 [[file:balance.org][the transcript proof]]. It uses [[file:cone.org][the real data cone]] but neither
-a contour deformation nor a matrix optimization duality theorem.
+a contour deformation nor a matrix optimization duality theorem. Use strictly positive input
+values, deterministic finite stopping and a budget on the chosen
+list for every branch. Charge the list independently of the observed
+values. Outputs are unrestricted pointwise predictions with
+simultaneous worst relative loss. For the adaptive statement assume
+a single legal input gives the normalized value one at every site.
+This is stronger than finite-site feasibility.
 
 Suppose the closure of feasible normalized data at each finite list
 of distinct sites is a closed convex cone C. Its nonzero vectors have
@@ -130,8 +136,19 @@ Actual witnesses approaching it exist by mixing toward one and
 using the finite-site lemma. The nonzero constant alone is outside
 the original class.
 
+The minimum is not attained by an original law on this branch.
+Indeed attaining $3/5$ forces reciprocal saturation in (R1), so
+the normalized values in label order $(1,2,4)$ must be
+$(3/4,3/5,3/4)$. In (C1) the kernel contains $(1,-3,2)$.
+The numerator for (C2) is
+$(z+2)(z+4)-3(z+1)(z+4)+2(z+1)(z+2)=-3z$.
+Thus any finite-site representing law without an infinity term
+would need all its mass at zero. A nonzero atom there cannot give
+equal values at labels 1 and 4.
+
 The common normalized replies are $24/25$ and $24/25$. Reveal
-the two extreme targets on opposite sides of the estimate $15/17$.
+the two extreme targets on opposite sides of the normalized estimate $15/17$.
+The corresponding raw estimate is $15/34$.
 For arbitrary raw readings the rule is
 \[
                   \widehat F(4)=\frac{125}{544}(y_1+4y_{16}).

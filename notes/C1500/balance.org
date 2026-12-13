@@ -140,7 +140,7 @@ at infinity.
 Let $a_i=\sqrt{(1-\eta_i)/(1+\eta_i)}$. At $\sqrt{s_i}$ both
 $G_d$ and its reciprocal lie in $[a_i,1/a_i]$. Since
 $(1+\eta_i)a_i=(1-\eta_i)/a_i=\sqrt{1-\eta_i^2}$, both new
-transforms allow exactly the replies (B1), even when $\eta_i=0$.
+transforms admit the specific replies (B1), even when $\eta_i=0$.
 Determinism gives the identical list and stopping decision by
 induction. At g their ratio tends to $\Lambda$ as $d\downarrow0$.
 Two positive numbers force relative error at least their absolute
