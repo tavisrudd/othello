@@ -27,11 +27,12 @@
 \maketitle
 \begin{abstract}
 A high moment can be known to small relative error even if an entire
-peak of the contributing samples has been missed. We prove that for
-normal sample skewness biased by its $2m$th power, each of two peak
-probabilities agrees with an exact graph probability to exponentially
-small relative error. This holds in a fixed neighbourhood of the
-transition in $m/\sqrt n$, even when one peak is exponentially rare.
+peak of the contributing samples has been missed. Let $G$ be the skewness
+of a normal sample of size $n$. We prove that under bias by $G^{2m}$,
+the probabilities of the two peaks of $\sqrt n\,G^2$ each agree with
+an exact graph probability to exponentially small relative error. This
+holds in a fixed neighbourhood of the transition in $m/\sqrt n$, even
+when one peak is exponentially rare.
 We separate the peaks by applying a polynomial approximation to
 groups of terms held fixed across moment orders. Evaluating the graph
 probabilities by a saddle point gives relative error $O(m^{-1/2})$ on
@@ -67,14 +68,12 @@ $\QQ_m$ is independent of the orientations. Let $J$ be half the
 number of vertices in the largest component. Every component has
 even order by the degree sum.
 
-Put $c=m/\sqrt n$. Define $t_*\in(1/2,1)$ and $c_*$ by
+Put $c=m/\sqrt n$. Let $t_*$ be the unique root in $(1/2,1)$ of the first equation below, and define $c_*$ by the second.
 \[
  -\log(1-t_*)=2t_*,\qquad
  c_*=(18t_*(1-t_*))^{-1/2}.
 \]
-The difference of the two sides of the first equation increases
-from a negative value to infinity on this interval. For $c$ near $c_*$
-let $t=t(c)>1/2$ solve $18c^2t(1-t)=1$. The two centres are
+For $c$ near $c_*$ let $t=t(c)>1/2$ solve $18c^2t(1-t)=1$. The two centres are
 \[
  a(c)=12c,\qquad b(c)=\frac{12c}{1-t(c)}.
 \]
@@ -99,10 +98,12 @@ The graph enters through Gaussian pairings. Once we remove the random
 radius of the centred sample, each pairing contributes exactly its flow
 count. To get back from moments to events we need more than this
 identity at order $m$. We sort the graph sum into rows according to the
-number of vertices outside two-vertex components. Keep the row indices
-fixed as the order increases from $m$ to $m+k$. Each row then varies
-by an explicit factorial ratio. In one group of rows this ratio behaves
-roughly like $a^k$, in the other like $b^k$.
+number $2s$ of vertices outside two-vertex components. Hold $s$ fixed
+and increase the order from $m$ to $m+1$. In the normalized graph sum
+the row gains a factor $(m+1)/(m+1-s)$. Restoring the sample moment
+adds a common factor asymptotic to $12c$. For $s/m$ near zero or
+$t(c)$ the resulting multipliers are close to $a(c)$ or $b(c)$,
+respectively.
 
 What matters is how well this approximation survives repeated
 differencing. A polynomial flat at both centres can separate the two
