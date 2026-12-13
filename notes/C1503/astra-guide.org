@@ -1,0 +1,176 @@
+#+title: C1503 · Astra referee report on How much must cross the cut?
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ef4-bb62-7175-aa0a-610410b6444d
+:ADDED: [2026-12-13 Sun 03:31]
+:END:
+I read the cover and nine rendered plates of visual_proof/width.pdf at
+a6c5f8085 (blob 253aac1a7a70e28a9bdb3aefe3ddb9f6daaa915a) in order before
+opening either supporting note. The following retelling and assessment
+record that first reading.
+
+The guide asks how much linear information one can always get away with
+carrying across a cut in some cheapest purchase surviving any one loss.
+It separates recovery from full rank. For single nonzero rows of positive
+target rank r it gives an exact worst-case answer, the greatest d with
+2(q^d−1)/(q−1)−d ≤ r. A binary list of six rows forces the delicate second
+threshold even if the buyer can reorder it.
+
+* Unaided retelling
+:PROPERTIES:
+:ID: org:01a26ef4-bb62-7175-aa0a-610370742709
+:ADDED: [2026-12-13 Sun 03:31]
+:END:
+1. Over seven, two rows always suffice after any loss from the triple.
+   The weighted walk closes with all coefficients nonzero. This explains
+   why each row is dispensable, while one nonzero minor witnesses rank.
+2. Pass a space through each cut. Any two of the incoming space, block
+   and outgoing space must span the third. Zero ends then put each block
+   in the span of the others. Conversely prefix and suffix intersections
+   realize those rules for every redundant list.
+3. Track a partial basis as well. In a fixed cut and degree, a cheap
+   spanning set of wedges preserves the possibility of every completion
+   by linearity. Separately, τ relations covering every block give cuts
+   of dimension at most τ by taking spans of their running sums.
+4. Translate each of three binary basis vectors by the fourth. Two
+   relations cover the six rows, yet each of the three nonzero relations
+   misses a pair. The displayed walk reaches dimension two at cut 3.
+   One bad cut in this walk gives no lower bound on other walks.
+5. Let w be the minimum width for the order. Each step's triples project
+   onto all three spaces. If their dimension reaches w+1, each outside
+   space has dimension w and both equal A containing v. Taking the middle
+   entry to be φ(a)v keeps all projections onto when φ is nonzero and
+   1+φ(v) is nonzero. In higher dimension annihilate v with a nonzero
+   functional. In dimension one choose a scalar avoiding 0 and −1.
+   Match the two maps onto each shared cut by matching kernel bases and
+   lifts. Then follow each basis vector of the common domain to obtain
+   a relation. Only binary width one may need two domain coordinates.
+6. Regard the coefficient positions as points on the dual of the relation
+   space. The minimum covering dimension equals the minimum codimension
+   avoiding all these points. In an inclusion-minimal robust purchase,
+   each deletion has a fatal second deletion. The two coefficients
+   cannot be prescribed independently, so their nonzero functionals
+   agree projectively. Every point has multiplicity at least two.
+7. Quotient out a missing direction on a secant. Two marks merge or more,
+   the dimension drops by one and every avoiding space lifts with the
+   same codimension. Thus L−s cannot rise and τ cannot fall. At termination
+   all directions occur in dimension j ≥ τ. Consequently L−s ≥ N_τ−τ
+   and r ≥ 2L−s ≥ 2N_τ−τ, using s ≥ τ.
+8. Prescribe the relation space by evaluating linear forms on two copies
+   of every direction. Quotienting by it produces robust rows with each
+   pair indispensable. Add independent pairs to reach higher ranks.
+   Projecting back removes the added steps without increasing width.
+9. On the six original rows a binary width-one path adds the row, except
+   it may pause when the incoming value equals the row. No pauses would
+   give a forbidden relation of weight six. Through the first pause the
+   row sum vanishes, as it does from the last pause inclusive to the end.
+   Both stretches need four rows. The first pause would be at least
+   fourth and the last at most third. Hence width two is forced. Prune
+   an optimum for the upper bound and use the compulsory lists for
+   sharpness.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ef4-bb62-7175-aa0a-6102dd2e50ef
+:ADDED: [2026-12-13 Sun 03:31]
+:END:
+The payoff is a precise interface bound for the singleton case. The
+grouped opening teaches why rank alone cannot certify success. I would
+not infer an analogous sharp bound for larger blocks, a cost estimate
+for an implementation, or equality of width and τ on all binary lists.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ef4-bb62-7175-aa0a-610107a31dee
+:ADDED: [2026-12-13 Sun 03:31]
+:END:
+I could reconstruct both sensitive arguments. In plate 5 a surjection
+from a common domain can repeat or kill basis vectors. This is harmless
+because their images collectively span each block. Changing coordinates
+on the next domain preserves every surjection there and leaves the
+previously matched steps alone. Plate 9 counts the pause row in each
+vanishing stretch, including when the first and last pauses coincide.
+The drawing marks possible occupied positions, and the inequalities
+give the contradiction independently of colour. The three-copy warning
+correctly excludes a universal binary converse.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ef4-bb62-7175-aa0a-61008d15b5b5
+:ADDED: [2026-12-13 Sun 03:31]
+:END:
+The same six columns serve three distinct purposes, as coefficients,
+as dual points and as a sharp example. This made the return to the
+binary case easy to follow. The cover becomes legible in retrospect
+at plate 7. Plate 5 has the highest reading cost, but matching the two
+arrows onto the same space visibly explains the change of basis.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ef4-bb62-7175-aa0a-60fffe3e3eea
+:ADDED: [2026-12-13 Sun 03:31]
+:END:
+None for a guide to the width result. The basis compression argument
+is appropriately labelled local. The plates do not provide a complete
+algorithm analysis.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ef4-bb62-7175-aa0a-60fee8475958
+:ADDED: [2026-12-13 Sun 03:31]
+:END:
+- Plate 5 could make the equality case instant by writing
+  dim A = dim C = w beside C = A. Both dimension bounds follow from
+  the two determinations already printed.
+- Plate 7 could name monotonicity of N_j−j. Its successive difference
+  is q^j−1. This is the one small inequality I supplied while reading.
+- Plate 9 could say explicitly that projection of a padded path leaves
+  some order of the six rows. The text already covers every ordering.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ef4-bb62-7175-aa0a-60fd726b8bc7
+:ADDED: [2026-12-13 Sun 03:31]
+:END:
+Accept as a private visual guide to the sharp singleton theorem. The two
+places where the proof could have overreached both state the relevant
+restriction, and the six-row argument closes the exception directly.
+The suggestions above concern reading speed.
+
+* Calibration after the unaided read
+:PROPERTIES:
+:ID: org:01a26ef4-bb62-7175-aa0a-60fc9fd01f90
+:ADDED: [2026-12-13 Sun 03:31]
+:END:
+- Plates 1–3 agree with path.org, especially (P) and the replacement
+  argument in “Preserve the possibility of full rank”. I get minors
+  6, 2, 4 and weighted sum (14,7) before reduction on plate 1.
+  The guide leaves the grouped running time and replay procedure to
+  that note, consistent with its cover.
+- Plates 4–5 specialize width.org, “From a path to simultaneous
+  relations”. Plate 5 supplies a direct rank-one argument in place of
+  the general common-complement construction. At dimension w+1,
+  injectivity into both A × W and C × W forces both maps onto.
+  The graph over A has dimension w, covers W by φ ≠ 0 and covers C
+  because the last map has trivial kernel. In the binary width-one
+  case the two-coordinate domain must be used throughout the path.
+  The printed common-domain argument supports exactly that reading.
+- Plates 6–7 match “The projective obstruction”. The right-hand panel
+  on 6 states minimality where the factor two enters. Plate 7's final
+  rank inequality inherits that hypothesis. For a detached plate,
+  repeating “for a minimal purchase” in its closing line would help.
+- Plates 8–9 match “Equality for every rank and every order”. The
+  prescribed kernel at q = d = 2 is precisely the span of the two
+  coefficient rows on plate 4, so its nonzero weights are all four.
+  At the last pause the remaining sum equals the outgoing vector
+  because the final cut is zero and negation is trivial. This verifies
+  the suffix endpoint independently of the prefix argument. Padding
+  preserves this obstruction even with interleaved pairs. The sharper
+  statement in width.org applies in every order to each minimal feasible
+  selection for the upper bound and to the unique feasible selection
+  of each constructed instance for the lower bound.
+
+No change to the recommendation after calibration. This review concerns
+the frozen guide and its mathematical correspondence only.
