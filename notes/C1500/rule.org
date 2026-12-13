@@ -1,0 +1,142 @@
+#+title: C1500 · One supporting plane supplies the optimal linear rule
+#+date: 2026-12-13
+
+* The finite principle
+:PROPERTIES:
+:ID: org:01a26ee6-5090-7721-8145-d5eb2797fc30
+:ADDED: [2026-12-13 Sun 03:15]
+:END:
+
+This shorter argument subsumes the adaptive comparison in
+[[file:balance.org][the transcript proof]]. It uses [[file:cone.org][the real data cone]] but neither
+a contour deformation nor a matrix optimization duality theorem.
+
+Suppose the closure of feasible normalized data at each finite list
+of distinct sites is a closed convex cone C. Its nonzero vectors have
+strictly positive coordinates, the vector one is interior, and
+entrywise reciprocation preserves its nonzero part. Every interior
+point is realized by a law. For the Stieltjes class use $h_w=w F(w^2)$,
+as justified by (C1). Include the target among the distinct sites.
+Intervals below refer to the chosen relative tolerance, not to
+statistical confidence.
+
+Consider any nonempty finite list with tolerances $0\le\eta_i<1$.
+Collapse repetitions to the tightest tolerance, using only that reading
+in the rule. The common replies below still apply to the original
+list. Let $g$ denote the target label in these normalized coordinates.
+It may be a queried label. Form the box
+\[
+ B=\prod_i[1/b_i,b_i],\qquad b_i=\sqrt{(1+\eta_i)/(1-\eta_i)}
+\]
+on query coordinates. Let $M=\max h_g$ over $h\in C$ with queried
+coordinates in B. It exists since an unbounded feasible sequence
+could be normalized to a nonzero cone point with zero queried
+coordinates. We have $M\ge1$. Fix an optimizer u.
+
+For the given list the optimal relative error is
+$e=(M^2-1)/(M^2+1)$. An optimal linear predictor is explicit below.
+Against adaptive policies run the branch with normalized replies
+$\sqrt{1-\eta_i^2}$, legal for the one vector. This means the
+normalizing function itself must be a legal input, which here is
+$1/\sqrt s$. Use the list on that branch. The fixed predictor is
+no worse on any target in worst-case error than the adaptive one.
+As before, one can choose the coefficients separately for all
+targets. A policy choosing no query faces the unrestricted scale.
+
+* Existence of an upper price
+:PROPERTIES:
+:ID: org:01a26ee6-5090-7721-8145-d5eac0ac49b8
+:ADDED: [2026-12-13 Sun 03:15]
+:END:
+
+There are real numbers $a_i$ such that
+\[
+ h_g\le\sum_i a_i h_i \quad(h\in C),\qquad
+ \max_{x\in B}\sum_i a_i x_i=M.                              \tag{R1}
+\]
+To see it, embed C as the pairs (queried vector, target), duplicating
+a coordinate if needed. This is closed since no coordinate is lost.
+For $\epsilon>0$ its distance from $B\times[M+\epsilon,\infty)$
+is positive and attained. Indeed in any sequence of pairs of bounded
+distance the query coordinates stay bounded. The cone argument above
+then bounds the target as well. Separate by projecting on the joining
+segment of a nearest pair, with the linear functional nonnegative on
+the cone and strictly negative on the other set. The cone contains
+zero and is closed under scaling. The target coefficient is strictly
+negative by the ray and the common queried vector one. Normalize it
+to $-1$. This yields the first inequality and a box maximum below
+$M+\epsilon$.
+
+These coefficient vectors are bounded as $\epsilon\downarrow0$.
+Starting from one, perturb each queried coordinate by minus a fixed
+small $\rho>0$ times the sign of its coefficient. This is feasible
+in C by interiority, and the possibly duplicated target is at least
+$1-\rho$. Hence $\rho\sum|a_i|\le M+\epsilon-1+\rho$.
+Take a subsequence. The optimizer u forces equality in (R1).
+Thus each positive coefficient uses $u_i=b_i$, and each negative
+one uses $u_i=1/b_i$.
+
+* The reverse price from a derivative
+:PROPERTIES:
+:ID: org:01a26ee6-5090-7721-8145-d5e90c370613
+:ADDED: [2026-12-13 Sun 03:15]
+:END:
+
+For any $h\in C$ and $\tau\ge0$ the vector $(1/u+\tau h)^{-1}$
+belongs to C by the two reciprocal operations. Apply (R1).
+Equality at zero makes the right derivative of the slack nonnegative,
+so
+\[
+                \sum_i a_i u_i^2 h_i \le M^2 h_g.            \tag{R2}
+\]
+This identity is why the same coefficients control both tails of
+the relative error. For normalized readings z use
+\[
+ \widehat h_g=\sum_i c_i z_i,\qquad
+ c_i=\frac{(1-e)a_i}{1-\operatorname{sign}(a_i)\eta_i}.       \tag{R3}
+\]
+The smallest possible answer is at least $(1-e)h_g$ by (R1).
+At the opposite endpoints each nonzero term acquires the factor
+$(1+\operatorname{sign}(a_i)\eta_i)/(1-\operatorname{sign}(a_i)\eta_i)
+=u_i^2$. Thus (R2) bounds the largest answer by
+$(1-e)M^2h_g=(1+e)h_g$.
+
+Conversely u and $1/u$ admit the same normalized replies
+$\sqrt{1-\eta_i^2}$. Mix each slightly toward one to realize them
+as actual laws while preserving these replies. Their target ratio
+approaches $M^2$. This forces error at least e even for a nonlinear
+estimator and on the one adaptive branch. Only the theorem for the
+normalized class is asserted. Additional scale or mass constraints
+require checking its hypotheses afresh.
+
+* Two measurements for Opus
+:PROPERTIES:
+:ID: org:01a26ee6-5090-7721-8145-d5e8f984e49f
+:ADDED: [2026-12-13 Sun 03:15]
+:END:
+
+Use $s=1,16$ to predict $F(4)$, with relative tolerance $7/25$
+at each input. The normalized query labels are 1 and 4 and the
+target label is 2. The box is $[3/4,4/3]^2$. Both prices are $5/8$,
+since for $x\ge0$
+\[
+ \frac58\left(\frac1{1+x}+\frac4{16+x}\right)-\frac2{4+x}
+ =\frac{9(x-4)^2}{8(1+x)(16+x)(4+x)} .
+\]
+The atom of mass $20/3$ at x=4 meets both upper endpoints and
+gives normalized target $M=5/3$. The reciprocal vector has target
+$3/5$ and comes from the closed-cone expression $F(s)=3/20+3/(5s)$.
+Actual witnesses approaching it exist by mixing toward one and
+using the finite-site lemma. The nonzero constant alone is outside
+the original class.
+
+The common normalized replies are $24/25$ and $24/25$. Reveal
+the two extreme targets on opposite sides of the estimate $15/17$.
+For arbitrary raw readings the rule is
+\[
+                  \widehat F(4)=\frac{125}{544}(y_1+4y_{16}).
+\]
+The exact minimax relative error is $8/17$. The word supremum
+matters for the lower target. This example concerns a fixed list.
+The adaptive comparison uses the list from a policy's own common
+branch. It does not force a policy to use these two sites.
