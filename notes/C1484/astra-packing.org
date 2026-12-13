@@ -1,0 +1,147 @@
+#+title: C1484 · Astra referee report on integer packing
+
+* Cold report
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c2734d959a7
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+I sent this assessment before consulting the card or comparison notes.
+I read [[file:2026-12-13-packing.org][the packing argument]] at e8064db5b and used [[file:2026-12-13-proof.org][the first proof]] for
+supporting definitions.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c268a4f465a
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+I infer an audience of discrete moment and exact randomization test
+readers. What integer information about the tail survives compression
+to count, two sums, extrema and lattice? The theorem finds exactly the
+integer tail counts k admitting two lists on the grid, each with the
+specified count and first sum, whose second sums bracket Q. The proof
+combines an attained real envelope with integral cheapest increments
+and a convex packing maximum. Reflection covers overflow.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c2556f7ac82
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+The gain is a bounded number of arithmetic operations without scanning
+D sites. The four-site example correctly shows the limit of sharpness.
+The bracket may contain a k for which no integer list attains Q.
+I assessed neither literature priority nor running time.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c24073ee2e6
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+I found no counterexample. Real feasibility supplies capacity in both
+cases for the maximum. The inverse handles h=0 and b=M, including the
+transition to a full slot. The cases r=D and D=1 and the reflected
+inclusive threshold work. Equal count and first sum make each child's
+second-sum discrepancy scale by the squared slope. Pooling and reserving
+again preserve both signs. Exact small children can supply both lists.
+
+The nine-swap example has four successes including equality, against
+the rounded upper count of six out of 512. The growing family loses
+floor((m−1)/2) counts to rounding alone. The loss s(M−s) in packing
+proves the ceiling bound even outside the middle triangle. The ratio
+to D approaches 1/4 for the one-sided count gain. The probability gain
+in that family tends to zero. The square-root rounding is sound.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c2310420f65
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+The question, constructive proof, attainable decision and limitation
+make a persuasive sequence. The numerical example shows why a change
+in an upper count matters.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c22a2a8ae64
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+None.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c217ced2b4a
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+Spell out that the lists lie on the containing grid. They need not each
+regenerate its exact gcd. At lines 117–119 undo child normalization and
+restore endpoints before pooling. Use the actual list for a child whose
+range settles the tail. Specify that integer square root counts as one
+primitive and bit cost still depends on operand sizes.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c20fcab65e7
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+Accept as a private mathematical result with minor clarifications.
+Both implications and the refinement proof hold. This assessment
+leaves the case for independent publication open.
+
+* Calibrated assessment
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c1f0036aa88
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+I then consulted [[file:index.org][the card]], [[file:sources.org][the comparison]] and [[file:opus.org][the demonstration brief]].
+The intended user is a ranking engineer. Lead with the attainable
+nine-swap observation at 145 and the fixed 1% rule. Six possible
+successes out of 512 leave the decision open. Four certify rejection
+under independent randomized swaps and the sharp null, counting ties.
+The display should hold the event fixed while changing the bound.
+Describe this as a designed example. It supplies no estimate of gains
+at 256 blocks or of typical performance.
+
+The source notes credit the real envelope to Boros and Prékopa.
+Separate reservation, rounding, packing and exact small-grid counting
+in comparisons. Keep the four-site failure of bracketing visible.
+The source notes do not settle priority for integer packing. The
+card's proof goal for this step is met subject to the clarifications.
+The publication and performance gates remain open.
+
+** Optional strengthening found in the cold check
+:PROPERTIES:
+:ID: org:01a26e57-b1f0-76dc-b9d3-0c1e6b9e0b04
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+For every odd D=2m+1 with m≥2, add one x=2 to the growing family.
+Keep the observed flip at x=1. The same two-negative exclusion holds.
+Now N=m+3, J=m+4 and C=Q−J=m(m+1)+2>D after reservation, so the
+middle triangle applies. The packing inverse gives L=m+1, and the
+three residual successes attain the upper count. The rounded real
+upper count exceeds it by
+\[
+ m+1-\lceil C/D\rceil
+ =\lceil(m^2-1)/D\rceil=\lceil m^2/D\rceil.
+\]
+The last equality uses $4m^2\equiv1\pmod D$. A discrepancy would
+require $m^2\equiv1\pmod D$, forcing D to divide 3. Thus the
+finite ceiling bound itself is attained in every such odd width.
+
+** Follow-up check of b0dfdc85e
+:PROPERTIES:
+:ID: org:01a26e57-f867-7466-aeab-fb82f8cebb32
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+The revised all-width proof at lines 204–228 is correct for r=1.
+For C positive the preceding slot P=L−1 satisfies F(P)<C. Both
+quantities are even. Substituting F(P)=DP−s(D−1−s) into
+$P+1-\lceil(F(P)+2)/D\rceil$ gives the displayed floor exactly.
+Its numerator is nonnegative, so clipping the gain at zero causes
+no gap. The proposed p maximizes the residue product and is a valid
+residue for every D≥3. The construction attains equality since
+$C-D\ge p(p-1)$ and hence the real upper count is J−C/D.
+At D=3 the inverse reaches a full slot and gives gain zero. At D=4
+the real upper bound is all N=4 and packing gives three, a gain of
+one. At D=2 the moments determine the three masses uniquely.
+The extra site 1 guarantees the required spacing even for the
+smallest examples. This settles the finite maximum at r=1.
