@@ -1,0 +1,298 @@
+#+title: C1503 · How narrow can the path be?
+#+date: 2026-12-13
+
+Private analytic supplement to [[file:path.org][the one-loss algorithm]] and
+[[file:../C1476/2026-12-12-ergodis.org::266][the known-block optimization model]]. No implementation or
+priority claim. Write $N_j=(q^j-1)/(q-1)$, including $N_0=0$.
+
+* Sharp cap for one-dimensional blocks
+:PROPERTIES:
+:ID: org:01a26eec-f935-74bd-92ba-93fef93777d4
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+Let the target rank be $r>0$. Suppose every nonzero candidate
+has dimension one. In the algorithm one may use the width cap
+\[
+              d_*=\max\{d\ge1:2N_d-d\le r\}.                 \tag{1}
+\]
+Every inclusion-minimal feasible selection has a path of width
+at most $d_*$ in every order. Thus for nonnegative additive costs
+some optimum has this property. For every q and r there is an
+instance requiring this width for the only feasible selection,
+in every order. In particular it is $\log_q r+O(1)$ for fixed q.
+This is a limitation on the path certificate, not a complexity
+lower bound for selection by other means.
+
+The factor two applies to minimal feasible selections. For a
+fixed robust list without minimality, replace $2N_d-d$ by
+$N_d-d$ for an upper bound. The distinction comes from parallel
+columns on the relation side. We prove the statements below,
+including a small binary exception to a tempting general identity.
+
+* From a path to simultaneous relations
+:PROPERTIES:
+:ID: org:01a26eec-f935-74bd-92ba-93fd6068b2a2
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+For the ordered selected list $W_1,\ldots,W_l$ of nonzero spaces,
+assume full span and robustness against one deletion. Write
+$b=\max_i\dim W_i$ for this list. Use the notation
+\[
+ R=\ker\left(\bigoplus_i W_i\longrightarrow V,
+                    (w_i)\longmapsto\sum_iw_i\right).
+\]
+Let $\tau$ be the minimum dimension of a subspace of R projecting
+onto every $W_i$. Equivalently it is the fewest relations whose
+entries at each position span the corresponding block. Each
+projection of R is onto by robustness. Let $w$ be the least
+possible maximum $\dim U_i$ for
+\[
+ U_0=U_l=0,\qquad
+ U_{i-1}+W_i=U_{i-1}+U_i=W_i+U_i.                           \tag{P}
+\]
+Then
+\[
+ \lceil b/2\rceil\le w\le\tau,\qquad
+ \tau\le\max(b,w)+1.
+\]
+The first lower bound follows from $W_i\subseteq U_{i-1}+U_i$.
+The upper bound on w uses spans of partial sums of a family of
+$\tau$ relations, as in [[file:path.org::*A small solution with narrow cuts][the algorithm]]. We will obtain the stronger
+bound $\tau\le\max(b,w)$ unless $q=2$ and $w=b$.
+
+** The local problem
+:PROPERTIES:
+:ID: org:01a26eec-f935-74bd-92ba-93fcfc01a659
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+For one transition write $A=U_{i-1}$, $B=W_i$, $C=U_i$. Put
+\[
+     E=\{(u,v,z)\in A\oplus B\oplus C:u+v=z\}.
+\]
+All three projections are onto by (P). Their kernels $K_A,K_B,K_C$
+meet pairwise in zero since any two coordinates determine the third.
+Set $p=\max(\dim A,\dim B,\dim C)$ and $h=\dim E-p$. The least
+dimension of a subspace projecting onto all three is p except in
+the following case, when it is $p+1$.
+
+- The field is binary, all three kernels have dimension one,
+  and these lines lie in a common vector plane.
+
+To prove this, the three kernel dimensions are at least h.
+If $h=0$ take E itself. Otherwise choose h-spaces $H_i$ inside
+the respective kernels. It suffices to find a common complement
+to the $H_i$, since adding any kernel to that complement then
+fills E. Construct a linear map to a fixed h-space F restricting
+to an isomorphism on each $H_i$. Its kernel will do.
+
+The first two h-spaces are a direct sum. The intersection of
+$H_3$ with their sum projects injectively to each summand, hence
+is the graph of an isomorphism of two subspaces. Choose coordinates
+on both summands identifying the graph with
+$\{(x,x):x\in S\}$ for $S\subseteq F$. On their sum take
+$(x,y)\mapsto x+Ty$, with T and $I+T$ both invertible.
+For $q^h>2$ use multiplication by any element other than zero
+or $-1$ in $\mathbb F_{q^h}$. This map is injective on the graph.
+Extend on the rest of $H_3$ to an isomorphism by completing its
+image basis. This extends consistently to the sum of all three
+spaces because the graph is their prescribed overlap. Extend
+arbitrarily to E.
+
+For $q=2$, $h=1$ we can use three independent lines if any
+kernel has dimension greater than one. Indeed take one line
+from each of the other two. Their plane meets the larger kernel
+in at most a line, since distinct kernels meet trivially. Choose
+the third line outside that plane. Independent lines work by
+sending all three generators to one. The same works when all
+kernels are lines and independent. In the exceptional case their
+three nonzero vectors sum to zero. No functional takes value one
+on all three. A p-dimensional solution would be the kernel of
+such a functional since $p=\dim E-1$, so E itself is necessary.
+In particular the exception requires all three projection
+dimensions to equal p.
+
+** Joining the transitions
+:PROPERTIES:
+:ID: org:01a26eec-f935-74bd-92ba-93fb54edf2cf
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+Let $a$ be the largest of the local minimum dimensions along the
+path. At each transition take a map from $\mathbb F_q^a$ onto
+a local solution. The resulting three coordinate maps are onto.
+At an internal cut the maps to $U_i$ from its left and right
+steps may differ. Precompose the next triple by an automorphism
+of $\mathbb F_q^a$ to match them. Such an automorphism matches
+bases of kernels and corresponding lifts of a basis of $U_i$.
+Continue left to right. The equations $u+v=z$ now telescope
+from zero to zero on each basis vector of the common domain.
+Its images under the block maps give the required family of relations,
+spanning every
+block in projection. Thus $\tau\le a$. Conversely partial sums
+from a family of $\tau$ relations exhibit a path whose local
+minimum dimensions are at most $\tau$. Hence
+\[
+              \tau=\min_{\rm paths}\max_i
+                                  (\text{local minimum at }i).
+\]
+A local exception adds one to the global bound only if all three
+dimensions there equal $\max(b,w)$ on a narrowest path, forcing
+$b=w$. This proves the sharper claim.
+
+For singleton blocks, $w=\tau$ except possibly for $q=2$, $w=1$,
+$\tau=2$. Three copies of the same binary vector realize the
+exception. The path keeps that line between the endpoints,
+whereas the all-ones tuple is not a relation. For larger b
+both effects are real.
+
+- A direct sum $V=A\oplus C$ with the list $A,V,C$ has
+  $w=\max(\dim A,\dim C)$ and $\tau=\dim V$. The end cuts
+  are forced and achieve this width.
+- Over the binary field take a common line H and two copies of
+  a $(b-1)$-space T in $V=H\oplus T\oplus T$. Let A, B, C
+  be H plus respectively the first copy, the second copy and
+  the diagonal. Any two span V. The list $A,B,C$ has $w=b$
+  by its end cuts. Its middle transition has three kernel lines
+  from H whose nonzero vectors sum to zero. Here $E$ identifies
+  with R by negating the last component, so $\tau=b+1$.
+
+* The projective obstruction
+:PROPERTIES:
+:ID: org:01a26eec-f935-74bd-92ba-93fae380c9b6
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+Put $s=\dim R=\sum_i\dim W_i-r$. Inside $R^*$ let $S_i$
+be the image of $W_i^*$ under the dual of projection, of
+dimension $\dim W_i$. Let $\mathcal P$ consist of the distinct
+projective points of all $S_i$, of total cardinality L. They span
+$R^*$ because all coordinates together separate R. For a subspace
+$H\subseteq R$, the projection $H\to W_i$ is onto exactly when
+$H^\perp\cap S_i=0$. Consequently $\tau$ is the least codimension
+of a subspace avoiding $\mathcal P$. Avoiding means containing
+none of its points. In particular
+\[
+                     L-s\ge N_\tau-\tau.                    \tag{2}
+\]
+
+Here is a direct proof. Whenever two represented points have
+an unrepresented point X on their projective line, project to
+the quotient by X. No point is killed, the two become equal, and
+the resulting distinct points still span. Thus dimension drops
+by one and point count by at least one. The least avoiding
+codimension cannot decrease, since an avoiding space downstairs
+lifts to one of the same codimension upstairs. Iterate until
+no such X exists. The final set is full in its span. Indeed
+the union of its point directions with zero is closed under
+addition, by closure on every joining line. If the final
+dimension is j, its avoiding codimension is j, hence $j\ge\tau$.
+Now $L-s\ge N_j-j\ge N_\tau-\tau$. The last function is strictly
+increasing for positive integer j.
+
+For singletons $L\le l$ gives $r=l-s\ge N_\tau-\tau$.
+In a minimal robust selection, for every i there must be
+another j such that removing both loses rank. Indeed removing i
+alone keeps full span but cannot preserve robustness. For a
+pair the joint projection $R\to W_i\oplus W_j$ is onto exactly
+when the remaining blocks span V. This follows by cancelling
+any pair of entries by the remaining blocks, or conversely by
+using such cancellations to express the two omitted blocks.
+Dually the failure is exactly $S_i\cap S_j\ne0$. For singletons
+this means equality, so every point occurs at least twice.
+Thus $l\ge2L$ and, using (2) and $s\ge\tau$,
+\[
+             r\ge2L-s\ge 2N_\tau+s-2\tau\ge2N_\tau-\tau.
+\]
+Together with $w\le\tau$ this proves the upper bound in (1).
+
+* Equality for every rank and every order
+:PROPERTIES:
+:ID: org:01a26eec-f935-74bd-92ba-93f92607d50d
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+Take $d=d_*$ and first target rank $r_0=2N_d-d$. Make two
+distinct indexed copies of each projective point of
+$\mathbb F_q^d$. Pick equal nonzero representatives within each
+pair, denoted $v_i$. In $\mathbb F_q^{2N_d}$ take the subspace
+\[
+            R_0=\{(f(v_i))_i:f\in(\mathbb F_q^d)^*\}.
+\]
+It has dimension d. Use the images of the standard unit vectors
+in the quotient by $R_0$ as the row vectors, identifying the
+quotient with $\mathbb F_q^{r_0}$ by any basis. All rows are
+nonzero since an element of $R_0$ cannot be supported on just
+one copy. The relation space is exactly $R_0$. Its projections
+are onto each coordinate, so the list is robust. Each pair of
+copies has dependent joint projection, so the list is minimal.
+Every feasible selection therefore uses every row by monotonicity
+of robustness under adding rows. The dual points fill projective
+space and $\tau=d$.
+
+For $q>2$ or $d\ne2$ we already have $w=d$ in every order.
+For $q=d=2$ there are six rows. Every nonzero relation has
+weight four. Suppose a width-one path exists. Write $u_i$ for
+the unique nonzero vector of each nonzero cut, and zero for a
+zero cut. Let $v'_i$ be the row in the quotient. By (P) in a
+binary space,
+\[
+ u_i=u_{i-1}+v'_i\quad\text{or}\quad u_i=u_{i-1}=v'_i .
+\]
+Indeed with two distinct nonzero input directions the only
+third direction in their plane is their sum. With a zero cut
+or equal directions the alternatives follow immediately.
+The second rule must occur, since the first throughout would
+give a relation of weight six. At the first such position i
+the prefix through i sums to zero. At the last such position j
+the suffix from j sums to zero. Hence $i\ge4$ and $j\le3$,
+impossible. This completes the every-order proof.
+
+For $r>r_0$ add a direct summand of rank $r-r_0$ with two copies
+of each basis direction. These pairs are compulsory and the
+whole list is robust. Project any path back to the original
+quotient. Equal sums remain equal, and positions projecting to
+zero force identical adjacent cuts so can be dropped. This gives
+a path on the original list of no greater width. The upper bound
+already proved supplies equality. All candidates may have unit cost.
+
+* Higher-dimensional groups
+:PROPERTIES:
+:ID: org:01a26eec-f935-74bd-92ba-93f81bd924db
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+The same projective argument gives an instance-sensitive check
+for a general minimal robust list with $b_i=\dim W_i$. Each
+$S_i$ meets another nontrivially. In counting the union of
+projective points, at least $\lceil l/2\rceil$ repetitions must
+be discarded. Indeed each block participates at least once
+among points of multiplicity $m\ge2$, each costing $m-1\ge m/2$
+repetitions. Thus
+\[
+   N_\tau-\tau\le r+\sum_i(N_{b_i}-b_i)-\lceil l/2\rceil .
+\]
+This bound alone need not give (1), which also uses $l\ge2s$
+in the singleton case.
+
+For an explicit grouped lower family take $b\ge2$, $d\ge3$.
+In a dual space $E^*=H\oplus F$ of dimension $b-1+d$ take
+$\dim H=b-1$ and $\dim F=d$. For each point X of F use
+$S_X=H\oplus X$. Realize these subspaces by embedding E in
+$\bigoplus_X S_X^*$ by simultaneous restriction, then taking
+the ambient quotient by the image as the row space V and the
+images of the summands as blocks. Any one summand embeds since
+the remaining $S_X$ span $E^*$, so all blocks have dimension b.
+The relation space identifies with E and projects onto each
+block. Every two dual spaces meet in H, so the selection is
+minimal. Their union covers $E^*$, giving
+\[
+      l=N_d,\qquad r=bN_d-(b-1+d),\qquad
+      w=\tau=b-1+d .
+\]
+Indeed $\tau\ge b+2$ rules out the sole possible one-unit loss
+when $w=b$. This exhibits both a large block term and a logarithmic
+term in the same instance. It does not determine the optimal cap
+for all mixed dimensions.
