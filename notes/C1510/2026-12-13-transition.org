@@ -1,0 +1,176 @@
+#+title: C1510 · The privacy budget for a fixed error · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27058-f94b-7038-aef1-42af5912f436
+:ADDED: [2026-12-13 Sun 10:00]
+:END:
+
+Use the [[file:2026-12-13-simplex.org][closed categorical simplex model and notation]]. The user
+sets a maximum joint TV error α strictly between zero and one.
+How much privacy budget does the best possible sampler require?
+Here privacy compares any two input distributions and applies to
+the entire output sequence. All logarithms are natural.
+
+For standard normal density φ in d dimensions put
+\[
+ F(c)=\int_{\mathbb R^d}\min(\varphi(z),c)\,dz.
+\]
+On [0,φ(0)] this is continuous and strictly increasing from 0
+to 1 by dominated convergence and positivity of every strict
+superlevel ball below the peak. Write ε* for the infimum budget
+achieving worst error at most α. For fixed k=d+1≥2,
+\[
+ \varepsilon^*_N(\alpha)=\frac d2\log N+
+    \log\!\left(\frac{V F^{-1}(1-\alpha)}{\alpha}\right)+o(1).
+\]
+Compare [[file:2026-12-13-radius.org::*The direct comparator][Asoodeh v1]], Theorem 4.3 (54) for the leading logarithm
+with bounded remainder. The proposed refinement identifies the
+constant. Source depth and comparison limits are recorded in the
+[[file:2026-12-13-simplex.org::*Direct comparison and mystery ledger · ej and tt][simplex note]]. No priority conclusion.
+
+* One finite envelope for every input
+:PROPERTIES:
+:ID: org:01a27058-f94b-7038-aef1-42ae373ad8aa
+:ADDED: [2026-12-13 Sun 10:00]
+:END:
+
+On sequences let ov denote the sum of pointwise minima even for
+unnormalized arguments. Write a=exp(ε). For any private mechanism
+take g(y)=sup_p M_p(y)/a. Then g≤M_p≤ag for every p, hence its
+mass x lies in [1/a,1]. Conversely any such bounds imply privacy.
+For fixed g in this range the best possible overlap at p is
+\[
+ \min\{1-x+\operatorname{ov}(P_p,g),\operatorname{ov}(P_p,ag)\}.
+\]
+Indeed start at g. Each additional unit up to the sum of
+min((P_p−g)₊,(a−1)g) improves overlap one for one. This sum is
+exactly the difference of the two overlaps. Spend up to 1−x there
+and fill any residue within the remaining capacity in a fixed
+order. This simultaneous rule is measurable, and ax≥1 suffices.
+Maximizing the infimum over p of the display over all g is thus
+an exact finite variational formula. The feasible g form a compact
+set and the objective is continuous by uniform Lipschitz bounds.
+
+* Two upper bounds
+:PROPERTIES:
+:ID: org:01a27058-f94b-7038-aef1-42adf9fba470
+:ADDED: [2026-12-13 Sun 10:00]
+:END:
+
+Suppose a/N^(d/2)→L in (0,∞). Along any subsequence of optimal
+envelopes pass further to x→x₀. Average the two bounds separately
+over uniform Fisher volume on the interior √p_i≥λ=N^(−1/4).
+For any nonnegative measure G on sequences and fixed r>0, test
+whether the empirical law is within Fisher distance r/√N of p.
+As in the [[file:2026-12-13-simplex.org::*Upper bound by averaging tests][volume proof]], the average ov(P_p,G) is at most
+\[
+ \Pr(\chi_d>r)+o(1)+|G|\frac{v_d r^d}{V N^{d/2}}(1+o(1)),
+\]
+where χ_d is the norm of a standard d-dimensional Gaussian.
+
+Here is the uniform limit used in this argument and below. Along
+any sequence of interior laws pass to a subsequence with √p→u.
+The standardized vector with entries √N(p̂_i−p_i)/√p_i has
+covariance I−√p√pᵀ. Each centered summand after scaling is bounded
+in norm by 2/(√Nλ)=o(1). The triangular array central limit theorem
+in each fixed direction gives a normal limit with covariance
+I−uuᵀ, with zero-variance directions handled by Chebyshev.
+Its norm has the χ_d law. The maximum relative frequency error
+is O_P(1/(√Nλ))=o_P(1). Taylor expansion gives both √N times
+Fisher distance and √(2N KL(p̂∥p)) equal to this standardized
+norm plus o_P(1). Every subsequence admits the same scalar limits,
+giving uniform convergence at each continuity point.
+
+With G=g take r arbitrarily large after the limit. Its average
+overlap tends to zero although it may matter at an individual p.
+With G=ag take the infimum over fixed radii. We obtain
+\[
+ \limsup B_N\le\min\{1-x_0,F(Lx_0/V)\}
+\]
+on the chosen subsequence, because
+\(F(c)=\inf_{r>0}\{\Pr(\chi_d>r)+c v_d r^d\}\).
+Indeed the ball on which φ exceeds c gives equality, allowing
+limiting radii zero or infinity at the extremes.
+
+* A matching floor and cap
+:PROPERTIES:
+:ID: org:01a27058-f94b-7038-aef1-42ac9932fed0
+:ADDED: [2026-12-13 Sun 10:00]
+:END:
+
+Fix 0<x<1. Use uniform Fisher probability on the simplex, which
+in the first d probability coordinates has density
+\(1/(V\prod_i\sqrt{p_i})\) by the determinant of the metric
+diag(1/p₁,…,1/p_d)+11ᵀ/p_k. Denote its predictive law by J.
+For a sequence y of counts n_i (one specific ordered sequence),
+the Dirichlet integral yields
+\[
+ J(y)=\frac{\prod_i\Gamma(n_i+1/2)}{V\Gamma(N+k/2)} .
+\]
+For every interior p the probability that any count falls below
+√N/2 tends uniformly to zero by Chebyshev. On the complement
+Stirling's formula gives uniformly
+\[
+ \frac{J(y)}{P_p(y)}=(1+o(1))\frac{(2\pi/N)^{d/2}}{V}
+       \exp\{N\,\mathrm{KL}(\hat p\Vert p)\}.
+\]
+The numerator gamma factors contribute √(2π) n_i^{n_i} e^(−n_i)
+each. The denominator gamma factor contributes
+√(2π) N^(N+d/2) e^(−N). This is a likelihood ratio for strings,
+so no multinomial factor is needed.
+
+Use the [[file:2026-12-13-simplex.org::*Lower bound by boosting equal masses][boundary net]] of mesh 1/(√N log N).
+For each representative q reserve mass 1/a in g for P_q. Total
+reserved mass b is O(N^(−1/4)(log N)^d)=o(1) for fixed L.
+Set g=(x−b)J plus the reserved measures for sufficiently large N.
+At an excluded input the cap ag dominates a representative whose
+TV distance to the truth tends uniformly to zero by affinity.
+
+For interior inputs the overlap with ag is at least that with
+a(x−b)J. By the uniform limit above, taking expectation of the
+bounded clipped likelihood ratio gives the limit
+\[
+ E\min\{1,(Lx/V)(2\pi)^{d/2}e^{\chi_d^2/2}\}=F(Lx/V).
+\]
+Thus the finite formula gives liminf B_N≥min(1−x,F(Lx/V)).
+This lower bound and the upper bound agree after maximization.
+
+* Inversion and comparison
+:PROPERTIES:
+:ID: org:01a27058-f94b-7038-aef1-42ab401048c0
+:ADDED: [2026-12-13 Sun 10:00]
+:END:
+
+The unique optimum is the crossing 1−x=F(Lx/V) in (0,1).
+It lies strictly below the saturation point of F in its argument.
+The limiting overlap is continuous and strictly increasing with L.
+To obtain overlap 1−α take x=α, so L=V F^{-1}(1−α)/α.
+Squeezing the finite budget between log((L±η)N^(d/2)) for
+fixed 0<η<L and then letting η decrease to zero proves the claim
+by monotonicity of the feasible family.
+
+For Asoodeh's budget-dependent NML sampler, (48) and (53) give
+L_NML=V φ(0)(1−α)/α for the same limiting risk. The required
+log budget saving tends to
+\[
+ \log\frac{\varphi(0)(1-\alpha)}{F^{-1}(1-\alpha)}>0.
+\]
+Indeed F(c)>c/φ(0) for 0<c<φ(0), by integrating the pointwise
+comparison with cφ(z)/φ(0), strict away from the origin.
+The saving is additive at fixed error. No runtime comparison.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27058-f94b-7038-aef1-42aa7642bb3f
+:ADDED: [2026-12-13 Sun 10:00]
+:END:
+
+The common floor costs probability mass even when it has negligible
+average overlap. Sol identified the exact finite row formula and
+checked the floor qualification. At the optimum its limiting mass
+is the requested error itself. Boundary protection costs vanishing
+mass on the full closed simplex. The formula does not determine
+finite sample slack, growing-alphabet behavior or efficient
+sampling costs. The separate vanishing-overlap proof is needed
+when L tends to zero. No new external sources.
