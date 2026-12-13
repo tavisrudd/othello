@@ -14,7 +14,9 @@ The scalar certificate evolves as
 \]
 Here b>0 is a common worst-case allowance. If the contract
 allows every sequence 0≤b_t≤b, constant b is an admissible
-test and monotonicity makes it sufficient as well. This is a
+test and monotonicity makes it sufficient as well. For an
+adaptive policy the lower bound concerns its path under this
+persistent maximal disturbance. It may spend less on quiet paths. This is a
 minimum compute budget for the stated certificate, with no
 assertion that the underlying plant attains the upper envelope.
 Assume b≤1−e, otherwise even all E eventually fails.
@@ -86,7 +88,7 @@ For reduced 0<K/L≤1 the left limit B(p−) equals
 at positive multiples of L and only there in the left limit.
 Dominated convergence applies as before. If B(p)≤1<B(p−),
 the exact optimum p_* is p even among arbitrary nonperiodic,
-history-dependent schedules. This computation uses two rational
+history-dependent schedules. For rational a,e,b this test uses two rational
 inequalities, not enumeration of binary schedules.
 
 ** Two exact calls in nine ticks
@@ -113,6 +115,36 @@ The word begins with E to cover a start at the boundary. The
 online trigger in the companion note can spend later from
 a smaller observed error. Prefix economy and a rolling cap
 are distinct requirements.
+
+** A staircase in the required budget
+:PROPERTIES:
+:ID: org:01a270a2-545d-701e-9c53-b37f9cbef57a
+:ADDED: [2026-12-13 Sun 11:20]
+:END:
+Hold a,e fixed and vary b across [1−a,1−e]. Write F(p)=B(p)/b.
+The optimal exact fraction p_* is constant at a reduced rational
+p=K/L throughout the closed interval
+\[
+                 1/F(p^-)\ \le b\le\ 1/F(p).
+\]
+Indeed for any t<p some j has j(p−t)>1, giving a strictly
+larger term in F(t) than in F(p^−) and none smaller.
+Thus the lower endpoint also works. For 2/9 the interval is
+\[
+ \frac{1-z}{U+(a/e-1)z}\le b\le\frac{1-z}{U}.
+\]
+One can vary the disturbance budget over this whole range
+without changing the exact reservation calendar.
+
+These plateaus account for almost every b in the interval.
+Each term of F is a decreasing step function with finitely many
+rational jumps. Summing all jump sizes over p in (0,1] gives
+F(0)−F(1) by exchanging nonnegative sums. Thus the union of
+the jump intervals leaves a null set of values in [F(1),F(0)].
+Inversion on this compact interval is Lipschitz and preserves
+null sets. Equivalently almost every allowance admits an optimal
+periodic calendar. This assertion concerns Lebesgue measure on
+a scalar budget, not a probability distribution for the plant.
 
 * Opus test and mystery ledger · ej and tt
 :PROPERTIES:

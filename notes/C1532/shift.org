@@ -120,7 +120,8 @@ reserve for the worst allowed count. Repeated use of a cached
 exact assignment can invalidate that token model.
 
 For a *soft* contract let p be the conditional probability of
-H=1 given the information available at dispatch. Timely E over
+H=1 given the information just before choosing whether to
+pay for computation. Timely E over
 A saves \(d+p\) in expected loss. A net extra verified solve cost
 c, in the same units, is worthwhile for this criterion precisely
 when \(c<d+p\), with ties indifferent. For illustration set
@@ -133,7 +134,9 @@ last prior interval.
 If attempting E incurs c even on timeout, and time is reserved
 for a checked A fallback in either scenario under this soft
 contract, let \(q_h\) denote the conditional probability of a
-usable E result by the cutoff given H=h. The expected saving
+usable E result by the cutoff given that same information
+and H=h. Success or timeout may itself reveal information
+before physical dispatch. The expected saving
 before c becomes
 \[
             (1-p)q_0 d+p q_1(1+d).
@@ -172,7 +175,8 @@ No claim that the provider implements this controller.
    If the better witness is already available at lower cost, use
    it even on the light day.
 3. Extend to k repairs on k+1 resources, k≥2, replacing 4 by
-   k+1 in the loads and retaining the same afternoon demands.
+   k+1 in the loads and retaining the same afternoon demands
+   and capacities (3,0,…,0,1) on the extended resources.
    The first plan is within one job and has ratio k/(k+1),
    arbitrarily close to one. Rescue changes all k assignments.
    A fixed limit on the number of repairs allowed to move fails
